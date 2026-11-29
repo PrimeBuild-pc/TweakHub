@@ -33,6 +33,7 @@ jobs:
     outputs:
       tag: ${{ steps.source.outputs.tag }}
       commit: ${{ steps.source.outputs.commit }}
+      policy: ${{ steps.signing.outputs.policy }}
     env:
       DOTNET_VERSION: "10.0.x"
       CONFIGURATION: Release
@@ -112,8 +113,12 @@ jobs:
             'policy=test-signing' >> $env:GITHUB_OUTPUT
           } elseif ($env:RELEASE_POLICY -ceq 'release-signing') {
             'policy=release-signing' >> $env:GITHUB_OUTPUT
+          } elseif ($env:RELEASE_POLICY -ceq 'unsigned') {
+            # Explicit opt-in until SignPath issues the certificate; a missing variable still fails.
+            'policy=unsigned' >> $env:GITHUB_OUTPUT
+            'This release is **unsigned** (SIGNPATH_SIGNING_POLICY_SLUG=unsigned).' >> $env:GITHUB_STEP_SUMMARY
           } else {
-            throw 'Set SIGNPATH_SIGNING_POLICY_SLUG to release-signing after SignPath activates the release certificate.'
+            throw 'Set SIGNPATH_SIGNING_POLICY_SLUG to release-signing, or to unsigned until SignPath activates the release certificate.'
           }
 
       - name: Restore
@@ -130,12 +135,14 @@ jobs:
           dotnet publish ./TweakHub.csproj -c ${{ env.CONFIGURATION }} -r ${{ env.RUNTIME }} --self-contained true -p:PublishSingleFile=false -o ${{ env.OUTPUT_DIR }}
 
       - name: Package application binaries for signing
+        if: steps.signing.outputs.policy != 'unsigned'
         shell: pwsh
         run: |
           $files = @("$env:OUTPUT_DIR/TweakHub.exe", "$env:OUTPUT_DIR/TweakHub.dll")
           Compress-Archive -LiteralPath $files -DestinationPath "$env:RUNNER_TEMP/tweakhub-app.zip"
 
       - name: Upload unsigned application ZIP
+        if: steps.signing.outputs.policy != 'unsigned'
         id: unsigned-app
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -144,6 +151,7 @@ jobs:
           if-no-files-found: error
 
       - name: Sign application binaries with SignPath
+        if: steps.signing.outputs.policy != 'unsigned'
         id: signed-app
         uses: signpath/github-action-submit-signing-request@a2c5b60d9c75f073142b653c354b632eedce097b # v3.2
         with:
@@ -159,6 +167,7 @@ jobs:
           skip-decompress: true
 
       - name: Stage signed app for portable and installer builds
+        if: steps.signing.outputs.policy != 'unsigned'
         shell: pwsh
         run: |
           $archives = @(Get-ChildItem -LiteralPath "$env:RUNNER_TEMP/signpath/app" -File -Filter '*.zip')
@@ -181,6 +190,7 @@ jobs:
           if ($LASTEXITCODE) { throw 'Installer build failed.' }
 
       - name: Package installer for signing
+        if: steps.signing.outputs.policy != 'unsigned'
         shell: pwsh
         env:
           VERSION: ${{ steps.version.outputs.version }}
@@ -189,6 +199,7 @@ jobs:
           Compress-Archive -LiteralPath $installer -DestinationPath "$env:RUNNER_TEMP/tweakhub-installer.zip"
 
       - name: Upload unsigned installer ZIP
+        if: steps.signing.outputs.policy != 'unsigned'
         id: unsigned-installer
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -197,6 +208,7 @@ jobs:
           if-no-files-found: error
 
       - name: Sign installer with SignPath
+        if: steps.signing.outputs.policy != 'unsigned'
         id: signed-installer
         uses: signpath/github-action-submit-signing-request@a2c5b60d9c75f073142b653c354b632eedce097b # v3.2
         with:
@@ -212,6 +224,7 @@ jobs:
           skip-decompress: true
 
       - name: Verify Authenticode signatures
+        if: steps.signing.outputs.policy != 'unsigned'
         shell: pwsh
         env:
           VERSION: ${{ steps.version.outputs.version }}
@@ -262,6 +275,15 @@ jobs:
             if ($addedCertificate) { $store.Remove($certificate) }
             if ($store) { $store.Dispose() }
           }
+
+      - name: Stage unsigned installer
+        if: steps.signing.outputs.policy == 'unsigned'
+        shell: pwsh
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          New-Item -ItemType Directory -Path dist | Out-Null
+          Copy-Item -LiteralPath "installer/Output/TweakHub-Setup-$env:VERSION.exe" -Destination dist
 
       - name: Package portable ZIP and create SHA-256 checksums
         shell: pwsh
@@ -318,6 +340,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.build.outputs.tag }}
           BUILT_COMMIT: ${{ needs.build.outputs.commit }}
+          POLICY: ${{ needs.build.outputs.policy }}
         run: |
           $rows = git ls-remote "https://github.com/$env:GITHUB_REPOSITORY.git" "refs/tags/$env:TAG" "refs/tags/$env:TAG^{}"
           if ($LASTEXITCODE -or !$rows) { throw 'Could not resolve the release tag.' }
@@ -363,6 +386,9 @@ jobs:
 
           Free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
           '@
+          if ($env:POLICY -ceq 'unsigned') {
+            $notes += " TweakHub $env:TAG predates production signing.`n`nThe Windows x64 installer and portable archive are unsigned."
+          }
           gh release create $env:TAG @assets --repo $env:GITHUB_REPOSITORY --verify-tag --title "TweakHub $env:TAG" --generate-notes --notes $notes @kind
           if ($LASTEXITCODE) { throw 'GitHub Release creation failed. Existing release assets were not overwritten.' }
           'GitHub Release published with verified assets.' >> $env:GITHUB_STEP_SUMMARY
