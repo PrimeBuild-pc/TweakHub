@@ -126,6 +126,8 @@ namespace TweakHub.Models
         public string Command { get; set; } = string.Empty;
         public string Arguments { get; set; } = string.Empty;
         public string Category { get; set; } = string.Empty;
+        public string Glyph { get; set; } = "\uE8A7";
+        internal string Key => Arguments.Length == 0 ? Command : $"{Command} {Arguments}";
     }
 
     public enum ScriptLanguage

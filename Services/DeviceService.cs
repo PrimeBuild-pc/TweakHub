@@ -190,7 +190,8 @@ public sealed class DeviceService
     /// Playbook toggle: the saved instance id first, then the only device of the same class and name (instance ids change
     /// between PCs). Prints SKIPPED when the device is not on this PC, otherwise the instance id it changed.
     /// </summary>
-    internal static string BuildMatchingToggleScript(string id, string name, string deviceClass, bool enable) => $$"""
+    internal static string BuildMatchingToggleScript(string id, string name, string deviceClass, bool enable) =>
+        (enable ? "" : TrackedDisableFunction + "\n") + $$"""
         $device = Get-PnpDevice -InstanceId {{PowerShellService.Literal(id)}} -ErrorAction SilentlyContinue
         if (-not $device) {
             $device = @(Get-PnpDevice -Class {{PowerShellService.Literal(deviceClass.Length > 0 ? deviceClass : "-")}} -ErrorAction SilentlyContinue |
@@ -198,8 +199,9 @@ public sealed class DeviceService
             if ($device.Count -ne 1) { 'SKIPPED'; exit 0 }
             $device = $device[0]
         }
-        {{(enable ? "Enable" : "Disable")}}-PnpDevice -InstanceId $device.InstanceId -Confirm:$false -ErrorAction Stop
-        {{(enable ? OpenBatchKey(false) + "if ($journal) { $journal.DeleteValue($device.InstanceId, $false) }" : "")}}
+        {{OpenBatchKey(!enable)}}{{(enable
+            ? "Enable-PnpDevice -InstanceId $device.InstanceId -Confirm:$false -ErrorAction Stop\nif ($journal) { $journal.DeleteValue($device.InstanceId, $false) }"
+            : "if (-not (Disable-TrackedDevice $device)) { 'SKIPPED'; exit 0 }")}}
         $device.InstanceId
         """;
 
@@ -210,9 +212,11 @@ public sealed class DeviceService
         if (!result.Success) return (false, false, result.Error);
         var changed = result.Output.Trim().Split('\n').LastOrDefault()?.Trim() ?? string.Empty;
         if (changed is "SKIPPED" or "") return (true, true, string.Empty);
-        var disabled = LoadDisabled();
-        if (enable) disabled.Remove(changed); else disabled[changed] = name;
-        JsonStore.Save(DisabledPath, disabled);
+        if (enable)
+        {
+            var disabled = LoadDisabled();
+            if (disabled.Remove(changed)) JsonStore.Save(DisabledPath, disabled);
+        }
         return (true, false, string.Empty);
     }
 
@@ -358,27 +362,35 @@ public sealed class DeviceService
         reason is not ("Devices:UnusedNic" or "Devices:UnusedVpnOtherUser" or "Devices:UnusedVpnUnchecked"
             or "Devices:UnusedNicSlower" or "Devices:UnusedGpuAudio" or "Devices:UnusedOnboardAudio");
 
+    private const string TrackedDisableFunction = """
+        function Disable-TrackedDevice($device) {
+            $id = $device.InstanceId
+            $problem = (Get-PnpDeviceProperty -InstanceId $id -KeyName DEVPKEY_Device_ProblemCode -ErrorAction Stop).Data
+            if ($null -eq $problem) { throw 'Device state unavailable' }
+            if ($problem -eq 22) { return $false }
+            $journal.SetValue($id, 0)
+            $journal.Flush()
+            try {
+                Disable-PnpDevice -InstanceId $device.InstanceId -Confirm:$false -ErrorAction Stop | Out-Null
+                $journal.SetValue($id, 1)
+                return $true
+            } catch {
+                $now = (Get-PnpDeviceProperty -InstanceId $id -KeyName DEVPKEY_Device_ProblemCode -ErrorAction SilentlyContinue).Data
+                if ($null -ne $now -and $now -ne 22) { $journal.DeleteValue($id, $false) }
+                throw
+            }
+        }
+        """;
+
     /// <summary>One elevated script for the whole list; each line reports OK|id or FAIL|id|reason so partial runs stay tracked.</summary>
     internal static string BuildDisableManyScript(IEnumerable<string> instanceIds) =>
-        OpenBatchKey(true) + $$"""
+        OpenBatchKey(true) + TrackedDisableFunction + "\n" + $$"""
         foreach ($id in @({{string.Join(", ", instanceIds.Distinct(StringComparer.OrdinalIgnoreCase).Select(PowerShellService.Literal))}})) {
             try {
                 $device = Get-PnpDevice -InstanceId $id -PresentOnly -ErrorAction Stop
-                $problem = (Get-PnpDeviceProperty -InstanceId $id -KeyName DEVPKEY_Device_ProblemCode -ErrorAction Stop).Data
-                if ($null -eq $problem) { throw 'Device state unavailable' }
-                if ($problem -eq 22) { "SKIP|$id"; continue }
-                $journal.SetValue($id, 0)
-                $journal.Flush()
-                Disable-PnpDevice -InstanceId $device.InstanceId -Confirm:$false -ErrorAction Stop
-                $journal.SetValue($id, 1)
-                "OK|$id"
+                if (Disable-TrackedDevice $device) { "OK|$id" } else { "SKIP|$id" }
             } catch {
-                $reason = $_.Exception.Message
-                if ($journal.GetValue($id) -eq 0) {
-                    $now = (Get-PnpDeviceProperty -InstanceId $id -KeyName DEVPKEY_Device_ProblemCode -ErrorAction SilentlyContinue).Data
-                    if ($null -ne $now -and $now -ne 22) { $journal.DeleteValue($id, $false) }
-                }
-                "FAIL|$id|$reason"
+                "FAIL|$id|$($_.Exception.Message)"
             }
         }
         """;

@@ -8,7 +8,6 @@ namespace TweakHub;
 
 public partial class MainWindow : Window
 {
-    private readonly ThemeService _themeService = ThemeService.Instance;
     private bool _startupChecksStarted;
     // Sections keep their state between visits.
     private readonly Dictionary<string, System.Windows.Controls.Page> _pages = new();
@@ -16,9 +15,6 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        AppearanceStatusText.Text = _themeService.StatusText;
-        _themeService.PropertyChanged += ThemeService_PropertyChanged;
-        Closed += (_, _) => _themeService.PropertyChanged -= ThemeService_PropertyChanged;
         Loaded += MainWindow_Loaded;
         // Cached pages need no journal: drop it so visited pages are not held twice.
         MainFrame.Navigated += (_, _) => { while (MainFrame.CanGoBack) MainFrame.RemoveBackEntry(); };
@@ -37,16 +33,32 @@ public partial class MainWindow : Window
 
     internal static async Task<bool> RunPackageOperationAsync(Window? owner, Func<Task<bool>> operation)
     {
-        if (owner?.Content is not UIElement content) return await operation();
+        if (owner?.Content is not UIElement content) return await RunAsync();
         if (!content.IsEnabled) return false;
         void PreventClose(object? sender, System.ComponentModel.CancelEventArgs e) => e.Cancel = true;
         owner.Closing += PreventClose;
         content.SetCurrentValue(IsEnabledProperty, false);
-        try { return await operation(); }
+        try { return await RunAsync(); }
         finally
         {
             owner.Closing -= PreventClose;
             content.SetCurrentValue(IsEnabledProperty, true);
+        }
+
+        async Task<bool> RunAsync()
+        {
+            try
+            {
+                if (ToolDownloadService.IsWingetBusy)
+                    throw new WingetWaitException(L.Get("Tools:WingetStillRunning"));
+                return await operation();
+            }
+            catch (WingetWaitException ex)
+            {
+                if (owner is { IsVisible: true })
+                    await Views.Dialogs.AppDialog.ShowWarningAsync(owner, "WinGet", ex.Message);
+                return false;
+            }
         }
     }
 
@@ -68,7 +80,8 @@ public partial class MainWindow : Window
 
     private void Navigation_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
     {
-        if (args.SelectedItemContainer is NavigationViewItem { Tag: string destination }) Navigate(destination);
+        if (args.IsSettingsSelected) Navigate("settings");
+        else if (args.SelectedItemContainer is NavigationViewItem { Tag: string destination }) Navigate(destination);
     }
 
     private void Navigate(string destination)
@@ -113,11 +126,6 @@ public partial class MainWindow : Window
         foreach (var key in _pages.Where(pair => pair.Value != MainFrame.Content).Select(pair => pair.Key).ToList())
             _pages.Remove(key);
     }
-
-    private void AppearanceSettings_Click(object sender, RoutedEventArgs e) => SelectSection(SettingsItem);
-
-    private void ThemeService_PropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e) =>
-        AppearanceStatusText.Text = _themeService.StatusText;
 
     public void UpdateRegistryTweaksBadge()
     {

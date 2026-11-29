@@ -550,11 +550,13 @@
     <value>Script de terceros</value>
   </data>
   <data name="ScriptWarningMessage" xml:space="preserve">
-    <value>{0} lo ha creado Marius Heier, no TweakHub. PowerShell lo descargará del sitio del autor y lo ejecutará con permisos de administrador:
+    <value>{0} es obra de {2}, no de TweakHub. TweakHub descargó esta versión una sola vez desde el sitio del autor; es el mismo archivo que ejecuta el comando del autor:
 
 {1}
 
-TweakHub no puede comprobar lo que hace el script y el autor puede cambiarlo en cualquier momento. Si tienes dudas, léelo antes en la página oficial. Este aviso vuelve a aparecer cada vez que el autor cambia {0}.</value>
+SHA-256: {3}
+
+Si continúas, se ejecutará con permisos de administrador tras el aviso de UAC, y solo si el archivo sigue coincidiendo con este hash. TweakHub no puede comprobar lo que hace el script, y el hash solo cubre este script principal: lo que descargue mientras se ejecuta no se comprueba. Si tienes dudas, léelo antes en la página oficial. Este aviso vuelve a aparecer cada vez que el autor cambie {0}.</value>
   </data>
   <data name="LoadingInterrupts" xml:space="preserve">
     <value>Leyendo la configuración de interrupciones…</value>
@@ -816,7 +818,7 @@ TweakHub no puede comprobar lo que hace el script y el autor puede cambiarlo en 
     <value>Versiones antiguas de controladores</value>
   </data>
   <data name="DriversDescription" xml:space="preserve">
-    <value>Como "Select old drivers" de Driver Store Explorer: busca versiones antiguas de controladores de terceros que una versión más nueva reemplaza y que ningún dispositivo usa. Cada paquete se exporta a una copia de seguridad antes de que Windows lo elimine y se puede restaurar abajo. Nunca se proponen controladores en uso, de VPN, de máquinas virtuales ni de filtro. El análisis requiere derechos de administrador.</value>
+    <value>Busca paquetes antiguos de controladores de terceros reemplazados por una versión más reciente que ningún dispositivo utiliza. Cada paquete se exporta a una copia de seguridad antes de que Windows lo elimine y se puede restaurar abajo. Nunca se proponen controladores en uso, de VPN, de máquinas virtuales ni de filtro. El análisis requiere derechos de administrador.</value>
   </data>
   <data name="DriversScan" xml:space="preserve">
     <value>Analizar almacén de controladores</value>
@@ -954,19 +956,35 @@ La eliminación no se puede deshacer desde TweakHub. Un dispositivo quitado solo
   <data name="DriverSearchNone" xml:space="preserve"><value>La búsqueda no devolvió candidatos compatibles.</value></data>
   <data name="DriverSearchUnavailable" xml:space="preserve"><value>Búsqueda de controladores no disponible</value></data>
   <data name="DriverSearchPolicy" xml:space="preserve"><value>Acceso bloqueado por la directiva de Windows Update</value></data>
-  <data name="OpenSnappy" xml:space="preserve"><value>Abrir Snappy Driver Installer Origin</value></data>
-  <data name="OpenDse" xml:space="preserve"><value>Abrir Driver Store Explorer</value></data>
   <data name="BoosterExternal" xml:space="preserve"><value>¿Abrir el sitio oficial? Este producto externo incluye ofertas promocionales.</value></data>
-  <data name="DriverStoreHint" xml:space="preserve"><value>La pestaña Controladores incluye versiones anteriores, copias y restauración. Un paquete sin uso puede servir a un dispositivo desconectado o para revertir cambios. Elimínalo solo por un motivo concreto de mantenimiento. Eliminarlo no aporta el controlador que falta.</value></data>
   <data name="DriverInventoryUnavailable" xml:space="preserve"><value>Inventario de WinGet no disponible.</value></data>
   <data name="DriverInstallUnverified" xml:space="preserve"><value>No se pudo verificar la instalación.</value></data>
   <data name="DriverOpenManually" xml:space="preserve"><value>Abre {0} desde Inicio o su carpeta de instalación. No se encontró un acceso directo único.</value></data>
   <data name="UsbTopologyTitle" xml:space="preserve"><value>Topología USB</value></data>
   <data name="UsbExport" xml:space="preserve"><value>Exportar diagnóstico USB</value></data>
-  <data name="UsbTopologySummary" xml:space="preserve"><value>Controladores de host de Windows: {0}. Los números identifican puertos lógicos del concentrador. Comprueba los conectores físicos en el equipo.</value></data>
+  <data name="UsbControllerCountLabel" xml:space="preserve"><value>Controladores USB de Windows</value></data>
+  <data name="UsbTopologySummary" xml:space="preserve"><value>Los números identifican puertos lógicos del concentrador. Comprueba los conectores físicos en el equipo.</value></data>
   <data name="UsbSelectionHint" xml:space="preserve"><value>Selecciona un dispositivo para ver su velocidad negociada y el estado del enlace.</value></data>
   <data name="LogicalPort" xml:space="preserve"><value>Puerto lógico {0}</value></data>
   <data name="EmptyPort" xml:space="preserve"><value>Libre</value></data>
   <data name="UnknownUsbPath" xml:space="preserve"><value>Dispositivo superior no disponible</value></data>
   <data name="UsbInferredAttachment" xml:space="preserve"><value>{0} (inferido de la jerarquía de dispositivos PCI)</value></data>
+  <data name="UsbIdentify" xml:space="preserve"><value>Identificar conector</value></data>
+  <data name="UsbCancelIdentify" xml:space="preserve"><value>Cancelar identificación</value></data>
+  <data name="UsbConnectorName" xml:space="preserve"><value>Nombre del conector</value></data>
+  <data name="UsbConfirmConnector" xml:space="preserve"><value>Confirmar conector</value></data>
+  <data name="UsbForgetConnector" xml:space="preserve"><value>Quitar nombre</value></data>
+  <data name="UsbMappingHint" xml:space="preserve"><value>Identifica un conector físico o selecciona un puerto lógico que ya hayas localizado. USB 2 y USB 3 pueden mostrar puertos lógicos distintos.</value></data>
+  <data name="UsbConnectOne" xml:space="preserve"><value>Conecta un solo dispositivo al conector y espera la detección o selecciona Escanear. Si cambiaron varios puertos, desconecta el dispositivo de prueba y vuelve a empezar.</value></data>
+  <data name="UsbConnectorDetected" xml:space="preserve"><value>Se detectó: {0} · {1}. Nombra el conector físico para confirmarlo.</value></data>
+  <data name="UsbConnectorNameRequired" xml:space="preserve"><value>Escribe un nombre para el conector.</value></data>
+  <data name="UsbConnectorConfirmed" xml:space="preserve"><value>Conector guardado en este equipo.</value></data>
+  <data name="UsbConnectorForgotten" xml:space="preserve"><value>Nombre del conector eliminado.</value></data>
+  <data name="UsbPortError" xml:space="preserve"><value>Error de conexión</value></data>
+  <data name="DriverProblemsTab" xml:space="preserve"><value>Problemas de dispositivos</value></data>
+  <data name="DriverStoreTab" xml:space="preserve"><value>Almacén de controladores</value></data>
+  <data name="DriverHardwareIds" xml:space="preserve"><value>Identificadores de hardware</value></data>
+  <data name="DriverStatusColumn" xml:space="preserve"><value>Estado</value></data>
+  <data name="DriverOpenTool" xml:space="preserve"><value>Abrir</value></data>
+  <data name="DriverInstallAndOpen" xml:space="preserve"><value>Instalar y abrir</value></data>
 </root>

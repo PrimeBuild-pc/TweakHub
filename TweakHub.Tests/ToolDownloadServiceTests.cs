@@ -6,6 +6,40 @@ namespace TweakHub.Tests;
 
 public class ToolDownloadServiceTests
 {
+    [Test]
+    public void PortableDriverToolUsesLiveShortcutAndStaysOutOfWinGetActions()
+    {
+        var directory = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(directory);
+        try
+        {
+            var tool = new TweakHub.Models.ExternalTool { Name = "Driver Store Explorer", WingetId = "lostindark.DriverStoreExplorer" };
+            var executable = Path.Combine(directory, "Rapr.exe");
+            File.WriteAllText(executable, string.Empty);
+            var entries = new InstalledToolInventory.Entry[]
+            {
+                new(tool.WingetId, null, null, Path.Combine(directory, "old", "Rapr.exe")),
+                new(tool.WingetId, null, null, executable),
+                new(null, tool.Name + " unrelated", directory, null)
+            };
+            Assert.That(InstalledToolInventory.Find(tool, [entries[0], entries[2]]), Is.Null);
+            var installation = InstalledToolInventory.Find(tool, entries);
+            Assert.That(installation, Is.EqualTo(new InstalledTool(directory, executable)));
+            var item = new TweakHub.Views.ExternalToolsPage.ToolItem(tool, _ => { }, false, true, installation);
+            Assert.That(item.CanRunAction, Is.True);
+            Assert.That(item.CanUninstall, Is.False);
+            Assert.That(item.CanSelect, Is.False);
+            Assert.That(item.SecondaryAction, Is.Null);
+            Assert.That(new TweakHub.Views.ExternalToolsPage.ToolItem(tool, _ => { }, false, false).SecondaryAction, Is.Null);
+            File.Delete(executable);
+            item.UpdateInventory(true, InstalledToolInventory.Find(tool, entries));
+            Assert.That(item.LocalInstallation, Is.Null);
+            Assert.That(item.CanUninstall, Is.True);
+            Assert.That(item.ActionText, Does.EndWith(TweakHub.Localization.L.Get("Tools:UpdatePackage")));
+        }
+        finally { Directory.Delete(directory, recursive: true); }
+    }
+
     private sealed class TestWindow : System.Windows.Window
     {
         public bool WouldCancelClose()
@@ -74,12 +108,39 @@ public class ToolDownloadServiceTests
     {
         var item = new TweakHub.Views.ExternalToolsPage.ToolItem(new TweakHub.Models.ExternalTool { WingetId = "Example.App" }, _ => { }, null, true);
         Assert.That(item.CanSelect || item.CanRunAction || item.CanUninstall || item.IsSelected, Is.False);
-        item.IsInstalled = false;
+        item.UpdateInventory(false, null);
         Assert.That(item.CanRunAction, Is.True);
-        item.IsInstalled = true;
+        item.UpdateInventory(true, null);
         Assert.That(item.CanUninstall, Is.True);
-        item.IsInstalled = null;
+        item.UpdateInventory(null, null);
         Assert.That(item.CanSelect || item.CanRunAction || item.CanUninstall, Is.False);
+    }
+
+    [TestCase(true)]
+    [TestCase(false)]
+    public async Task StoppedOrTimedOutWaitKeepsWinGetLockedUntilWorkerExits(bool stopEarly)
+    {
+        using var stop = new CancellationTokenSource();
+        var worker = new TaskCompletionSource<bool>();
+        var waiting = ToolDownloadService.WaitForWingetAsync(_ => worker.Task,
+            stopEarly ? TimeSpan.FromMinutes(1) : TimeSpan.FromMilliseconds(50), stop.Token);
+        try
+        {
+            if (stopEarly) stop.Cancel();
+            await ExpectWaitException(waiting);
+            Assert.That(ToolDownloadService.IsWingetBusy, Is.True);
+            await ExpectWaitException(ToolDownloadService.WaitForWingetAsync(
+                _ => throw new AssertionException("another package operation started"), TimeSpan.FromSeconds(1), default));
+        }
+        finally { await Task.Run(() => worker.SetResult(true)); }
+        Assert.That(await ToolDownloadService.WaitForWingetAsync(_ => Task.FromResult(true), TimeSpan.FromSeconds(1), default), Is.True);
+
+        static async Task ExpectWaitException(Task operation)
+        {
+            try { await operation; }
+            catch (WingetWaitException) { return; }
+            Assert.Fail("Expected WinGet to stop waiting");
+        }
     }
 
     [Test]

@@ -214,6 +214,49 @@ public class UserDataServiceTests
         }
     }
 
+    [TestCase(false)]
+    [TestCase(true)]
+    public void FailedMigrationLeavesProfileUndoAndAppsAsTheyWere(bool failDuringCommit)
+    {
+        var root = Directory.CreateTempSubdirectory("TweakHubImportFailure-");
+        try
+        {
+            var oldRoot = Path.Combine(root.FullName, "Old");
+            var previous = new UserDataService(Path.Combine(oldRoot, "Data"));
+            var current = new UserDataService(Path.Combine(root.FullName, "New", "Data"));
+            previous.SaveFavoriteTweaks(["previous"]);
+            current.SaveFavoriteTweaks(["current"]);
+            File.WriteAllText(Path.Combine(oldRoot, "portable.flag"), "");
+            Directory.CreateDirectory(previous.UndoDirectory);
+            File.WriteAllText(Path.Combine(previous.UndoDirectory, "registry-backup.json"), """[{"old":true}]""");
+            Directory.CreateDirectory(current.UndoDirectory);
+            var currentUndo = Path.Combine(current.UndoDirectory, "registry-backup.json");
+            File.WriteAllText(currentUndo, "[]");
+
+            var oldApps = Directory.CreateDirectory(Path.Combine(oldRoot, "Apps")).FullName;
+            var currentApps = Directory.CreateDirectory(Path.Combine(root.FullName, "New", "Apps")).FullName;
+            var blockedSource = Path.Combine(oldApps, "tool.exe");
+            var blockedDestination = Path.Combine(currentApps, "tool.exe");
+            File.WriteAllText(Path.Combine(oldApps, "other.exe"), "another tool");
+            File.WriteAllText(blockedSource, "tool");
+            if (failDuringCommit) Directory.CreateDirectory(blockedDestination);
+            using (var sourceLock = failDuringCommit ? null : File.Open(blockedSource, FileMode.Open, FileAccess.Read, FileShare.None))
+                Assert.Catch<Exception>(() => current.ImportPreviousData(previous.DataDirectory, currentApps));
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(current.LoadFavoriteTweaks(), Is.EquivalentTo(new[] { "current" }));
+                Assert.That(File.ReadAllText(currentUndo), Is.EqualTo("[]"));
+                Assert.That(Directory.EnumerateFiles(currentApps, "*", SearchOption.AllDirectories), Is.Empty);
+                Assert.That(Directory.Exists(blockedDestination), Is.EqualTo(failDuringCommit));
+                Assert.That(Directory.Exists(Path.Combine(current.DataDirectory, "ProfileBackups")), Is.False);
+                Assert.That(Directory.EnumerateFiles(current.DataDirectory, "*.import-*", SearchOption.AllDirectories), Is.Empty);
+                Assert.That(File.ReadAllText(blockedSource), Is.EqualTo("tool"));
+            });
+        }
+        finally { root.Delete(true); }
+    }
+
     [Test]
     public void AdoptingLegacyUndoInPlaceKeepsTheProfileAndTheOriginalFiles()
     {

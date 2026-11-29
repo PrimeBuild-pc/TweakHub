@@ -550,11 +550,13 @@
     <value>Сторонний скрипт</value>
   </data>
   <data name="ScriptWarningMessage" xml:space="preserve">
-    <value>{0} создан Marius Heier, а не TweakHub. PowerShell загрузит его с сайта автора и выполнит с правами администратора:
+    <value>{0} создан автором {2}, а не TweakHub. TweakHub один раз скачал эту версию с сайта автора — это тот же файл, который запускает команда автора:
 
 {1}
 
-TweakHub не может проверить, что делает скрипт, а автор может изменить его в любой момент. Если сомневаетесь, сначала прочитайте его на официальной странице. Это предупреждение появляется снова каждый раз, когда автор изменяет {0}.</value>
+SHA-256: {3}
+
+Если продолжить, сценарий запустится с правами администратора после запроса UAC и только если файл по-прежнему совпадает с этим хэшем. TweakHub не может проверить, что делает сценарий, а хэш охватывает только этот основной сценарий: всё, что он скачивает во время работы, не проверяется. Если сомневаетесь, сначала прочитайте его на официальной странице. Это предупреждение появится снова, когда автор изменит {0}.</value>
   </data>
   <data name="LoadingInterrupts" xml:space="preserve">
     <value>Чтение параметров прерываний…</value>
@@ -816,7 +818,7 @@ TweakHub не может проверить, что делает скрипт, �
     <value>Старые версии драйверов</value>
   </data>
   <data name="DriversDescription" xml:space="preserve">
-    <value>Как «Select old drivers» в Driver Store Explorer: находит старые версии сторонних драйверов, которые заменены более новой версией и не используются ни одним устройством. Перед удалением Windows каждый пакет экспортируется в резервную копию, его можно восстановить ниже. Используемые драйверы, драйверы VPN, виртуальных машин и фильтров никогда не предлагаются. Для проверки нужны права администратора.</value>
+    <value>Находит старые пакеты сторонних драйверов, которые заменены более новой версией и не используются ни одним устройством. Перед удалением Windows каждый пакет экспортируется в резервную копию, его можно восстановить ниже. Используемые драйверы, драйверы VPN, виртуальных машин и фильтров никогда не предлагаются. Для проверки нужны права администратора.</value>
   </data>
   <data name="DriversScan" xml:space="preserve">
     <value>Проверить хранилище драйверов</value>
@@ -954,19 +956,35 @@ TweakHub не может проверить, что делает скрипт, �
   <data name="DriverSearchNone" xml:space="preserve"><value>Подходящих вариантов не найдено.</value></data>
   <data name="DriverSearchUnavailable" xml:space="preserve"><value>Поиск драйверов недоступен</value></data>
   <data name="DriverSearchPolicy" xml:space="preserve"><value>Доступ запрещён политикой Центра обновления Windows</value></data>
-  <data name="OpenSnappy" xml:space="preserve"><value>Открыть Snappy Driver Installer Origin</value></data>
-  <data name="OpenDse" xml:space="preserve"><value>Открыть Driver Store Explorer</value></data>
   <data name="BoosterExternal" xml:space="preserve"><value>Открыть официальный сайт? Этот сторонний продукт содержит рекламные предложения.</value></data>
-  <data name="DriverStoreHint" xml:space="preserve"><value>Предыдущие версии, резервные копии и восстановление доступны на вкладке драйверов. Пакет может быть нужен отключённому устройству или для отката. Удаляйте его только с конкретной целью обслуживания. Удаление не установит недостающий драйвер.</value></data>
   <data name="DriverInventoryUnavailable" xml:space="preserve"><value>Список пакетов WinGet недоступен.</value></data>
   <data name="DriverInstallUnverified" xml:space="preserve"><value>Не удалось подтвердить установку.</value></data>
   <data name="DriverOpenManually" xml:space="preserve"><value>Откройте {0} из меню «Пуск» или папки установки. Не удалось однозначно определить ярлык.</value></data>
   <data name="UsbTopologyTitle" xml:space="preserve"><value>Топология USB</value></data>
   <data name="UsbExport" xml:space="preserve"><value>Экспорт диагностики USB</value></data>
-  <data name="UsbTopologySummary" xml:space="preserve"><value>Контроллеры Windows: {0}. Номера обозначают логические порты концентратора. Физические разъёмы нужно проверить на ПК.</value></data>
+  <data name="UsbControllerCountLabel" xml:space="preserve"><value>Контроллеры USB Windows</value></data>
+  <data name="UsbTopologySummary" xml:space="preserve"><value>Номера обозначают логические порты концентратора. Физические разъёмы нужно проверить на ПК.</value></data>
   <data name="UsbSelectionHint" xml:space="preserve"><value>Выберите устройство для просмотра согласованной скорости и состояния соединения.</value></data>
   <data name="LogicalPort" xml:space="preserve"><value>Логический порт {0}</value></data>
   <data name="EmptyPort" xml:space="preserve"><value>Свободен</value></data>
   <data name="UnknownUsbPath" xml:space="preserve"><value>Родительское устройство неизвестно</value></data>
   <data name="UsbInferredAttachment" xml:space="preserve"><value>{0} (вывод по иерархии устройств PCI)</value></data>
+  <data name="UsbIdentify" xml:space="preserve"><value>Определить разъём</value></data>
+  <data name="UsbCancelIdentify" xml:space="preserve"><value>Отменить определение</value></data>
+  <data name="UsbConnectorName" xml:space="preserve"><value>Имя разъёма</value></data>
+  <data name="UsbConfirmConnector" xml:space="preserve"><value>Подтвердить разъём</value></data>
+  <data name="UsbForgetConnector" xml:space="preserve"><value>Удалить имя</value></data>
+  <data name="UsbMappingHint" xml:space="preserve"><value>Определите физический разъём или выберите уже проверенный логический порт. USB 2 и USB 3 могут использовать разные логические порты.</value></data>
+  <data name="UsbConnectOne" xml:space="preserve"><value>Подключите к разъёму одно устройство и дождитесь сканирования или запустите его. Если изменилось несколько портов, отключите тестовое устройство и начните заново.</value></data>
+  <data name="UsbConnectorDetected" xml:space="preserve"><value>Обнаружено: {0} · {1}. Введите имя физического разъёма для подтверждения.</value></data>
+  <data name="UsbConnectorNameRequired" xml:space="preserve"><value>Введите имя разъёма.</value></data>
+  <data name="UsbConnectorConfirmed" xml:space="preserve"><value>Разъём сохранён на этом ПК.</value></data>
+  <data name="UsbConnectorForgotten" xml:space="preserve"><value>Имя разъёма удалено.</value></data>
+  <data name="UsbPortError" xml:space="preserve"><value>Ошибка подключения</value></data>
+  <data name="DriverProblemsTab" xml:space="preserve"><value>Проблемы устройств</value></data>
+  <data name="DriverStoreTab" xml:space="preserve"><value>Хранилище драйверов</value></data>
+  <data name="DriverHardwareIds" xml:space="preserve"><value>ИД оборудования</value></data>
+  <data name="DriverStatusColumn" xml:space="preserve"><value>Состояние</value></data>
+  <data name="DriverOpenTool" xml:space="preserve"><value>Открыть</value></data>
+  <data name="DriverInstallAndOpen" xml:space="preserve"><value>Установить и открыть</value></data>
 </root>

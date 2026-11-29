@@ -85,6 +85,7 @@ public partial class App : Application
         ThemeService.Instance.PropertyChanged += ThemeService_PropertyChanged;
         EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent, new RoutedEventHandler(Window_Loaded));
         SystemEvents.UserPreferenceChanged += SystemEvents_UserPreferenceChanged;
+        SystemParameters.StaticPropertyChanged += SystemParameters_StaticPropertyChanged;
         ThemeManager.Current.ActualAccentColorChanged += SystemAccentColorChanged;
         DispatcherUnhandledException += App_DispatcherUnhandledException;
         base.OnStartup(e);
@@ -104,6 +105,7 @@ public partial class App : Application
         try
         {
             SystemEvents.UserPreferenceChanged -= SystemEvents_UserPreferenceChanged;
+            SystemParameters.StaticPropertyChanged -= SystemParameters_StaticPropertyChanged;
             ThemeManager.Current.ActualAccentColorChanged -= SystemAccentColorChanged;
             if (_dataLock is not null) ThemeService.Instance.PropertyChanged -= ThemeService_PropertyChanged;
         }
@@ -117,20 +119,21 @@ public partial class App : Application
 
     private void SystemEvents_UserPreferenceChanged(object sender, UserPreferenceChangedEventArgs e)
     {
-        // Theme changes usually surface as preference changes; refresh theme if we follow System.
-        try
-        {
-            Dispatcher.Invoke(() =>
-            {
-                ThemeService.Instance.RefreshSystemThemeIfNeeded();
-                foreach (Window window in Windows) ApplyWindows11Style(window);
-            });
-        }
-        catch
-        {
-            // Ignore theme refresh errors
-        }
+        QueueSystemThemeRefresh();
     }
+
+    private void SystemParameters_StaticPropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(SystemParameters.HighContrast)) QueueSystemThemeRefresh();
+    }
+
+    // Read WPF's system colours after it processes the theme notification.
+    private void QueueSystemThemeRefresh() =>
+        Dispatcher.InvokeAsync(() =>
+        {
+            try { ThemeService.Instance.RefreshSystemThemeIfNeeded(); }
+            catch { /* Keep the current palette if Windows cannot supply the new one. */ }
+        }, DispatcherPriority.Background);
 
     private void ThemeService_PropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
@@ -158,7 +161,7 @@ public partial class App : Application
 
         var darkMode = ThemeService.Instance.IsDark ? 1 : 0;
         var roundedCorners = 2;
-        var backdrop = !ThemeService.Instance.TransparencyEnabled || SystemParameters.HighContrast ? 1 : window is MainWindow ? 2 : 3;
+        var backdrop = !ThemeService.Instance.TransparencyEnabled || ThemeService.Instance.IsHighContrast ? 1 : window is MainWindow ? 2 : 3;
         DwmSetWindowAttribute(handle, 20, ref darkMode, sizeof(int));
         DwmSetWindowAttribute(handle, 33, ref roundedCorners, sizeof(int));
         if (OperatingSystem.IsWindowsVersionAtLeast(10, 0, 22621))

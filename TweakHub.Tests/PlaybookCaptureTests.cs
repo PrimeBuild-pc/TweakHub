@@ -65,6 +65,10 @@ public class PlaybookCaptureTests
         Assert.That(script, Does.Contain("FriendlyName -eq 'Realtek''s Audio'"), "Names are PowerShell literals");
         Assert.That(script, Does.Contain("$device.Count -ne 1) { 'SKIPPED'; exit 0 }"));
         Assert.That(script, Does.Contain("Disable-PnpDevice -InstanceId $device.InstanceId"));
+        var journalWrite = script.IndexOf("$journal.SetValue($id, 0)", StringComparison.Ordinal);
+        var flush = script.IndexOf("$journal.Flush()", StringComparison.Ordinal);
+        Assert.That(journalWrite, Is.GreaterThanOrEqualTo(0).And.LessThan(flush));
+        Assert.That(flush, Is.LessThan(script.IndexOf("Disable-PnpDevice -InstanceId $device.InstanceId", StringComparison.Ordinal)));
     }
 
     [Test]

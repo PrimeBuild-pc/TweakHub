@@ -10,6 +10,7 @@ using TweakHub.Views.Dialogs;
 namespace TweakHub.Services
 {
     public sealed record ToolProgress(string ToolName, int Percentage, string Message, bool IsCompleted = false, bool Success = false);
+    internal sealed class WingetWaitException(string message) : Exception(message) { }
 
     public class ToolDownloadService
     {
@@ -59,9 +60,10 @@ namespace TweakHub.Services
         /// </summary>
         public async Task<HashSet<string>?> GetInstalledWingetIdsAsync()
         {
-            var file = Path.Combine(Path.GetTempPath(), $"tweakhub-winget-{Guid.NewGuid():N}.json");
+            var file = Path.Combine(AppDataPath.TemporaryDirectory, $"tweakhub-winget-{Guid.NewGuid():N}.json");
             try
             {
+                Directory.CreateDirectory(AppDataPath.TemporaryDirectory);
                 using var process = Process.Start(new ProcessStartInfo
                 {
                     FileName = SystemTools.Winget,
@@ -155,9 +157,56 @@ namespace TweakHub.Services
 
         private async Task<bool> RunWinget(ExternalTool tool, string arguments, string action, IProgress<ToolProgress>? progress)
         {
-            if (string.IsNullOrWhiteSpace(arguments)) return false;
-
             var actionText = L.Get(action switch { "installation" => "Tools:ActionInstallation", "upgrade" => "Tools:UpdatePackage", _ => "Tools:ActionUninstall" });
+            using var stop = new CancellationTokenSource();
+            Views.ProgressWindow? window = null;
+            try
+            {
+                return await WaitForWingetAsync(token =>
+                {
+                    if (Application.Current?.MainWindow is { IsVisible: true } owner && owner.Dispatcher.CheckAccess())
+                    {
+                        window = new Views.ProgressWindow(tool.Name);
+                        window.EnableStopWaiting(stop.Cancel);
+                        window.Show();
+                    }
+                    return RunWingetProcessAsync(tool, arguments, action, actionText, progress, token);
+                }, TimeSpan.FromMinutes(15), stop.Token);
+            }
+            finally { if (window is { IsVisible: true }) window.Close(); }
+        }
+
+        private static readonly SemaphoreSlim WingetGate = new(1, 1);
+        internal static bool IsWingetBusy => WingetGate.CurrentCount == 0;
+
+        internal static async Task<bool> WaitForWingetAsync(Func<CancellationToken, Task<bool>> operation,
+            TimeSpan timeout, CancellationToken stop)
+        {
+            if (!WingetGate.Wait(0)) throw new WingetWaitException(L.Get("Tools:WingetStillRunning"));
+            using var wait = CancellationTokenSource.CreateLinkedTokenSource(stop);
+            wait.CancelAfter(timeout);
+            var worker = RunAndReleaseAsync(wait.Token);
+            try { return await worker.WaitAsync(wait.Token).ConfigureAwait(false); }
+            catch (OperationCanceledException) when (wait.IsCancellationRequested)
+            {
+                throw new WingetWaitException(L.Get(IsWingetBusy ? "Tools:WingetStillRunning" : "Tools:WingetWaitStopped"));
+            }
+
+            async Task<bool> RunAndReleaseAsync(CancellationToken token)
+            {
+                try { return await operation(token).ConfigureAwait(false); }
+                catch (Exception ex) when (token.IsCancellationRequested)
+                {
+                    Debug.WriteLine(ex);
+                    return false;
+                }
+                finally { WingetGate.Release(); }
+            }
+        }
+
+        private async Task<bool> RunWingetProcessAsync(ExternalTool tool, string arguments, string action, string actionText,
+            IProgress<ToolProgress>? progress, CancellationToken wait)
+        {
             Report(progress, tool.Name, 0, L.Format("Tools:StartingAction", actionText));
 
             try
@@ -175,17 +224,17 @@ namespace TweakHub.Services
                     }
                 };
 
-                process.OutputDataReceived += (_, e) => ReportWingetOutput(progress, tool.Name, e.Data);
-                process.ErrorDataReceived += (_, e) => ReportWingetOutput(progress, tool.Name, e.Data);
+                process.OutputDataReceived += (_, e) => { if (!wait.IsCancellationRequested) ReportWingetOutput(progress, tool.Name, e.Data); };
+                process.ErrorDataReceived += (_, e) => { if (!wait.IsCancellationRequested) ReportWingetOutput(progress, tool.Name, e.Data); };
                 process.Start();
                 process.BeginOutputReadLine();
                 process.BeginErrorReadLine();
-                await process.WaitForExitAsync();
+                await process.WaitForExitAsync().ConfigureAwait(false);
 
                 var success = process.ExitCode == 0;
                 if (!success && action == "uninstall" && process.ExitCode == WingetUserScopeWhileElevated)
-                    success = await UninstallWithoutElevationAsync(tool);
-                Complete(
+                    success = await UninstallWithoutElevationAsync(tool).ConfigureAwait(false);
+                if (!wait.IsCancellationRequested) Complete(
                     progress,
                     tool.Name,
                     success,
@@ -194,7 +243,7 @@ namespace TweakHub.Services
             }
             catch (Exception ex)
             {
-                Complete(progress, tool.Name, false, ex.Message);
+                if (!wait.IsCancellationRequested) Complete(progress, tool.Name, false, ex.Message);
                 return false;
             }
         }
@@ -215,13 +264,12 @@ namespace TweakHub.Services
                 try {
                     Register-ScheduledTask -TaskName $name -Action $action -Principal $principal -Force | Out-Null
                     Start-ScheduledTask -TaskName $name
-                    $end = (Get-Date).AddMinutes(5)
-                    do { Start-Sleep -Seconds 2 } while ((Get-ScheduledTask -TaskName $name).State -ne 'Ready' -and (Get-Date) -lt $end)
+                    do { Start-Sleep -Seconds 2 } while ((Get-ScheduledTask -TaskName $name).State -in @('Running', 'Queued'))
                 } finally {
                     Unregister-ScheduledTask -TaskName $name -Confirm:$false -ErrorAction SilentlyContinue
                 }
                 """;
-            var result = await PowerShellService.Instance.ExecuteScriptAsync(script, false, TimeSpan.FromMinutes(6));
+            var result = await PowerShellService.Instance.ExecuteScriptAsync(script, false);
             if (!result.Success) return false;
             var installed = await GetInstalledWingetIdsAsync();
             return installed is not null && !installed.Contains(tool.WingetId);

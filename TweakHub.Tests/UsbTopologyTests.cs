@@ -97,6 +97,29 @@ public class UsbTopologyTests
     }
 
     [Test]
+    public void IdentifiesOnlyOneNewlyOccupiedLogicalPort()
+    {
+        var controller = Device(Controller, "", "USBXHCI", -1);
+        var root = Device(Root, Controller, "USBHUB3", 0);
+        var before = UsbTopology.Build([controller, root], [(Root, 1, 0), (Root, 2, 0)], []);
+        var after = UsbTopology.Build([controller, root, Device(Storage, Root, "USBSTOR", 1)],
+            [(Root, 1, 1), (Root, 2, 0)], []);
+        var ambiguous = UsbTopology.Build([controller, root], [(Root, 1, 1), (Root, 2, 1)], []);
+        var failed = UsbTopology.Build([controller, root], [(Root, 1, 2), (Root, 2, 0)], []);
+        var inProgress = UsbTopology.Build([controller, root], [(Root, 1, 9), (Root, 2, 10)], []);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(after.DetectConnector(before)?.Port, Is.EqualTo(1));
+            Assert.That(after.DetectConnector(after), Is.Null);
+            Assert.That(ambiguous.DetectConnector(before), Is.Null);
+            Assert.That(failed.DetectConnector(before), Is.Null);
+            Assert.That(failed.PhysicalPortCandidates().First().HasError, Is.True);
+            Assert.That(inProgress.PhysicalPortCandidates().Any(port => port.HasError), Is.False);
+        });
+    }
+
+    [Test]
     public void RecomputesSharedUplinkFindingAfterMovingStorageToTheRoot()
     {
         var nodes = new[] { Device(Controller, "", "USBXHCI", -1), Device(Root, Controller, "USBHUB3", 0),

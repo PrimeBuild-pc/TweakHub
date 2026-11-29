@@ -298,6 +298,41 @@ public class RegistryServiceTests
     }
 
     [Test]
+    public async Task LegacyBackupRequiresMatchingExpectedTypeAndValue()
+    {
+        var id = Guid.NewGuid().ToString("N");
+        var subKey = $@"Software\TweakHubTests\{id}";
+        var path = $@"HKCU\{subKey}";
+        var dataPath = Path.Combine(Path.GetTempPath(), $"TweakHubTests-{id}");
+        try
+        {
+            using var key = Registry.CurrentUser.CreateSubKey(subKey);
+            key.SetValue("Setting", 5L, RegistryValueKind.QWord);
+            JsonStore.Save(Path.Combine(dataPath, "registry-backup.json"), new[]
+            {
+                new { KeyPath = path, ValueName = "Setting", Existed = true, Kind = RegistryValueKind.DWord, Data = "1" }
+            });
+            var service = new RegistryService(dataPath);
+            service.Initialize();
+            RegistryValueChange[] expected = [new(path, "Setting", 5)];
+
+            Assert.That(await service.RestoreValuesAsync(expected, expected), Is.False);
+            Assert.That(service.BackupCount, Is.EqualTo(1));
+            key.SetValue("Setting", 5, RegistryValueKind.DWord);
+            Assert.That(await service.RestoreValuesAsync(expected), Is.False);
+            Assert.That(service.BackupCount, Is.EqualTo(1));
+            Assert.That(await service.RestoreValuesAsync(expected, expected), Is.True);
+            Assert.That(key.GetValue("Setting"), Is.EqualTo(1));
+            Assert.That(service.BackupCount, Is.Zero);
+        }
+        finally
+        {
+            Registry.CurrentUser.DeleteSubKeyTree(subKey, false);
+            if (Directory.Exists(dataPath)) Directory.Delete(dataPath, true);
+        }
+    }
+
+    [Test]
     public void PresetCannotTakeOverAnIndividualActiveToggleBackup()
     {
         var id = Guid.NewGuid().ToString("N");

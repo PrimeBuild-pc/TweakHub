@@ -10,6 +10,28 @@ namespace TweakHub.Tests;
 public class ShortcutServiceTests
 {
     [Test]
+    public void QuickAccessKeepsAnEmptyPinListAndEveryShortcutHasItsOwnKeyAndGlyph()
+    {
+        var service = ShortcutService.Instance;
+        service.LoadSystemShortcuts();
+        var path = System.IO.Path.Combine(TestContext.CurrentContext.WorkDirectory, $"{Guid.NewGuid():N}.json");
+        try
+        {
+            var defaults = JsonStore.Load<QuickAccessPage.Preferences>(path).Pinned;
+            Assert.That(defaults, Has.Count.EqualTo(4));
+            Assert.That(defaults, Is.SubsetOf(service.SystemShortcuts.Select(shortcut => shortcut.Key)));
+            Assert.That(service.SystemShortcuts.Select(shortcut => shortcut.Key), Is.Unique);
+            Assert.That(service.SystemShortcuts.Select(shortcut => shortcut.Glyph), Is.Unique);
+            JsonStore.Save(path, new QuickAccessPage.Preferences { Pinned = [] });
+            Assert.That(JsonStore.Load<QuickAccessPage.Preferences>(path).Pinned, Is.Empty);
+        }
+        finally
+        {
+            System.IO.File.Delete(path);
+        }
+    }
+
+    [Test]
     public void ExternalToolCatalogueUsesOnlyCuratedWingetIdsOrHttpsPages()
     {
         var service = ShortcutService.Instance;
@@ -67,6 +89,8 @@ public class ShortcutServiceTests
     [TestCase("OpenBoardView", "https://github.com/OpenBoardView/OpenBoardView/releases/latest", "Monitoring & Diagnostics")]
     [TestCase("GoInterruptPolicy", "https://github.com/spddl/GoInterruptPolicy", "Latency & Input")]
     [TestCase("USB Latency Analyzer (CPU Direct)", "https://tools.mariusheier.com/cpudirect.html", "Latency & Input")]
+    [TestCase("USBView", "https://learn.microsoft.com/windows-hardware/drivers/debugger/usbview", "Latency & Input")]
+    [TestCase("Driver Booster Free", "https://www.iobit.com/en/driver-booster.php", "System Utilities")]
     [TestCase("DeepPoll", "https://tools.mariusheier.com/deeppoll.html", "Latency & Input")]
     [TestCase("DeepLog", "https://tools.mariusheier.com/deeplog.html", "Latency & Input")]
     [TestCase("USB Rig Profiles", "https://tools.mariusheier.com/rig.html", "Latency & Input")]

@@ -43,6 +43,8 @@
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="8"/>
                     <ColumnDefinition Width="*"/>
+                    <ColumnDefinition x:Name="AlternativeGap" Width="0"/>
+                    <ColumnDefinition x:Name="AlternativeColumn" Width="0"/>
                 </Grid.ColumnDefinitions>
                 <Button x:Name="PrimaryButton" Style="{StaticResource ModernButtonStyle}" HorizontalAlignment="Stretch"
                         MinHeight="34" IsDefault="True" Click="Primary_Click">
@@ -50,6 +52,9 @@
                         <DataTemplate><TextBlock Text="{Binding}" TextWrapping="Wrap" TextAlignment="Center"/></DataTemplate>
                     </Button.ContentTemplate>
                 </Button>
+                <Button x:Name="AlternativeButton" Grid.Column="2" Style="{StaticResource SecondaryButtonStyle}"
+                        HorizontalAlignment="Stretch" MinHeight="34" Visibility="Collapsed" Click="Alternative_Click"
+                        ContentTemplate="{Binding ContentTemplate, ElementName=PrimaryButton}"/>
                 <Button x:Name="SecondaryButton" Grid.Column="2" Style="{StaticResource SecondaryButtonStyle}"
                         HorizontalAlignment="Stretch" MinHeight="34" IsCancel="True"
                         ContentTemplate="{Binding ContentTemplate, ElementName=PrimaryButton}"/>

@@ -66,7 +66,7 @@ public sealed class SecurityService
     internal static readonly string[] FixableIds = ["Antivirus", "Signatures", "Firewall", "Uac", "Smb1", "RemoteDesktop"];
 
     // Everything here is readable without elevation; fixes run elevated separately.
-    private const string StatusScript = """
+    internal const string StatusScript = """
         $ErrorActionPreference = 'SilentlyContinue'
         function Reg($path, $name) { (Get-ItemProperty -LiteralPath $path -Name $name -ErrorAction SilentlyContinue).$name }
         function Iso($date) { if ($date) { ([datetime]$date).ToString('o') } }
@@ -100,8 +100,8 @@ public sealed class SecurityService
             BitLocker = (New-Object -ComObject Shell.Application).NameSpace($env:SystemDrive + '\').Self.ExtendedProperty('System.Volume.BitLockerProtection')
             SecureBoot = Reg 'HKLM:\SYSTEM\CurrentControlSet\Control\SecureBoot\State' 'UEFISecureBootEnabled'
             VbsStatus = $guard.VirtualizationBasedSecurityStatus
-            MemoryIntegrityRunning = if ($null -ne $guard.SecurityServicesRunning) { $guard.SecurityServicesRunning -contains 2 }
-            MemoryIntegrityConfigured = if ($null -ne $guard.SecurityServicesConfigured) { $guard.SecurityServicesConfigured -contains 2 }
+            MemoryIntegrityRunning = $(if ($null -ne $guard.SecurityServicesRunning) { $guard.SecurityServicesRunning -contains 2 })
+            MemoryIntegrityConfigured = $(if ($null -ne $guard.SecurityServicesConfigured) { $guard.SecurityServicesConfigured -contains 2 })
             MemoryIntegrityPolicy = Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\DeviceGuard' 'HypervisorEnforcedCodeIntegrity'
             LastUpdateDays = (Get-HotFix | Where-Object InstalledOn | ForEach-Object { ((Get-Date) - $_.InstalledOn).Days } | Measure-Object -Minimum).Minimum
         } | ConvertTo-Json -Depth 4 -Compress

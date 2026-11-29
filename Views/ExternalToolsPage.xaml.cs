@@ -1,4 +1,7 @@
 using System.ComponentModel;
+using System.Diagnostics;
+using System.IO;
+using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -18,24 +21,37 @@ namespace TweakHub.Views
             private bool? _isInstalled;
             private bool _isSelected;
 
-            public ToolItem(ExternalTool tool, Action<ToolItem> selectionChanged, bool? isInstalled, bool isSelected)
+            public ToolItem(ExternalTool tool, Action<ToolItem> selectionChanged, bool? isInstalled, bool isSelected, InstalledTool? local = null)
             {
                 Tool = tool;
                 _selectionChanged = selectionChanged;
                 _isInstalled = isInstalled;
+                LocalInstallation = local;
                 _isSelected = isSelected && CanSelect;
             }
 
             public event PropertyChangedEventHandler? PropertyChanged;
 
             public ExternalTool Tool { get; }
+            public ThirdPartyScript? Script => Tool.IsCustom ? null :
+                ThirdPartyScriptService.MariusHeier.FirstOrDefault(script => script.PageUrl == Tool.DownloadUrl);
+            public bool HasDriverLauncher => !Tool.IsCustom &&
+                Tool.WingetId is "lostindark.DriverStoreExplorer" or "GlennDelahoy.SnappyDriverInstallerOrigin";
+            public string? SecondaryAction => Script is not null ? L.Get("Devices:ScriptRun")
+                : HasDriverLauncher && CanUninstall ? L.Get("Devices:DriverOpenTool") : null;
+            public bool CanRunSecondaryAction => SecondaryAction is not null;
+            public string SecondaryAutomationName => $"{Tool.Name}. {SecondaryAction}";
             public bool IsWinget => !string.IsNullOrWhiteSpace(Tool.WingetId);
-            public bool CanSelect => IsWinget && _isInstalled.HasValue;
-            public bool CanRunAction => !IsWinget || _isInstalled.HasValue;
+            public InstalledTool? LocalInstallation { get; private set; }
+            public bool CanSelect => CanUninstall || IsWinget && _isInstalled == false && LocalInstallation is null;
+            public bool CanRunAction => !IsWinget || CanSelect || LocalInstallation?.Executable is not null;
             public bool CanUninstall => IsWinget && _isInstalled == true;
             public string ActionText => CanUninstall ? $"{L.Get("Tools:Installed")} · {L.Get("Tools:UpdatePackage")}"
+                : LocalInstallation is not null ? L.Get(LocalInstallation.Executable is null ? "Tools:Installed" : "Devices:DriverOpenTool")
                 : CanRunAction ? GetActionText(Tool) : L.Get("Maintenance:Unknown");
-            public string ActionIcon => CanRunAction ? GetDownloadIcon(Tool) : _isInstalled == true ? "\uE73E" : "\uE9CE";
+            public string ActionIcon => !CanUninstall && LocalInstallation is not null
+                ? LocalInstallation.Executable is null ? "\uE73E" : "\uE8A7"
+                : CanRunAction ? GetDownloadIcon(Tool) : "\uE9CE";
             public string ToolIcon => ShortcutService.CategoryIcon(Tool.Category);
             public string AutomationName => $"{Tool.Name}. {ActionText}";
             public string SelectAutomationName => L.Format("Tools:SelectToolNamed", Tool.Name);
@@ -43,16 +59,16 @@ namespace TweakHub.Views
             public string DeleteAutomationName => L.Format("Tools:DeleteToolNamed", Tool.Name);
             public string UninstallAutomationName => L.Format("Tools:UninstallNamed", Tool.Name);
 
-            public bool? IsInstalled
+            public bool? IsInstalled => _isInstalled;
+
+            internal void UpdateInventory(bool? wingetInstalled, InstalledTool? local)
             {
-                get => _isInstalled;
-                set
-                {
-                    if (_isInstalled == value) return;
-                    _isInstalled = value;
-                    if (!CanSelect) IsSelected = false;
-                    Raise(nameof(IsInstalled), nameof(CanSelect), nameof(CanRunAction), nameof(CanUninstall), nameof(ActionText), nameof(ActionIcon), nameof(AutomationName));
-                }
+                if (_isInstalled == wingetInstalled && LocalInstallation == local) return;
+                _isInstalled = wingetInstalled;
+                LocalInstallation = local;
+                if (!CanSelect) IsSelected = false;
+                Raise(nameof(IsInstalled), nameof(CanSelect), nameof(CanRunAction), nameof(CanUninstall), nameof(ActionText), nameof(ActionIcon), nameof(AutomationName),
+                    nameof(SecondaryAction), nameof(CanRunSecondaryAction), nameof(SecondaryAutomationName));
             }
 
             public bool IsSelected
@@ -102,6 +118,7 @@ namespace TweakHub.Views
         private readonly Dictionary<string, ToolItem> _items = new();
         private readonly HashSet<string> _selectedKeys = new();
         private HashSet<string>? _installedIds;
+        private InstalledToolInventory.Entry[] _localInventory = [];
 
         /// <param name="onlyCategory">Shows one catalog category, hosted inside a section page that already has its own heading.</param>
         public ExternalToolsPage(string? onlyCategory = null)
@@ -161,7 +178,8 @@ namespace TweakHub.Views
         {
             var groups = new List<ToolGroup>();
             var tools = FilterTools(_shortcutService.ExternalTools, _searchQuery, _favoritesOnly, _onlyCategory).ToList();
-            if (InstalledOnlyButton.IsChecked == true) tools.RemoveAll(tool => IsInstalled(tool) != true);
+            if (InstalledOnlyButton.IsChecked == true)
+                tools.RemoveAll(tool => IsInstalled(tool) != true && LocalInstallation(tool) is null);
             var favorites = tools
                 .Where(tool => tool.IsFavorite)
                 .OrderBy(tool => tool.Name)
@@ -196,22 +214,26 @@ namespace TweakHub.Views
         {
             var key = ShortcutService.FavoriteKey(tool);
             if (!_items.TryGetValue(key, out var item) || !ReferenceEquals(item.Tool, tool))
-                _items[key] = item = new ToolItem(tool, OnSelectionChanged, IsInstalled(tool), _selectedKeys.Contains(key));
+                _items[key] = item = new ToolItem(tool, OnSelectionChanged, IsInstalled(tool), _selectedKeys.Contains(key), LocalInstallation(tool));
             return item;
         }
 
         private bool? IsInstalled(ExternalTool tool) => _installedIds?.Contains(tool.WingetId);
+        private InstalledTool? LocalInstallation(ExternalTool tool) => InstalledToolInventory.Find(tool, _localInventory);
 
         private int _inventoryRequest;
 
         private async Task RefreshInstalledAsync()
         {
             var request = ++_inventoryRequest;
+            var localTask = InstalledToolInventory.ReadAsync();
             var ids = await _downloadService.GetInstalledWingetIdsAsync();
+            var local = await localTask;
             if (request != _inventoryRequest) return;
             _installedIds = ids;
+            _localInventory = local;
             foreach (var item in _items.Values)
-                item.IsInstalled = IsInstalled(item.Tool);
+                item.UpdateInventory(IsInstalled(item.Tool), LocalInstallation(item.Tool));
             if (InstalledOnlyButton.IsChecked == true) LoadExternalTools();
             UpdateSelectionUi();
         }
@@ -289,7 +311,7 @@ namespace TweakHub.Views
                         else failed.Add(i.Tool.WingetId);
                     }
                 }
-                finally { await RefreshInstalledAsync(); }
+                finally { if (!ToolDownloadService.IsWingetBusy) await RefreshInstalledAsync(); }
                 var summary = L.Format("Tools:PackageResult", items.Count - failed.Count, items.Count) +
                     (failed.Count == 0 ? "" : "\n" + string.Join("\n", failed)) +
                     (_installedIds is null ? "\n" + L.Get("Devices:DriverInventoryUnavailable") : "");
@@ -332,7 +354,7 @@ namespace TweakHub.Views
             MainWindow.RunPackageOperationAsync(Window.GetWindow(this), async () =>
             {
                 try { return await operation(); }
-                finally { await RefreshInstalledAsync(); }
+                finally { if (!ToolDownloadService.IsWingetBusy) await RefreshInstalledAsync(); }
             });
 
         internal static IEnumerable<ExternalTool> FilterTools(
@@ -360,10 +382,100 @@ namespace TweakHub.Views
             return tools;
         }
 
+        internal static string? UniqueLauncher(IEnumerable<string> appIds)
+        {
+            var ids = appIds.Where(id => !string.IsNullOrWhiteSpace(id) && !id.Any(char.IsControl) && !id.Contains('"'))
+                .Distinct(StringComparer.OrdinalIgnoreCase).Take(2).ToList();
+            return ids.Count == 1 ? ids[0] : null;
+        }
+
+        private async void SecondaryAction_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is not Button { DataContext: ToolItem item, Tag: Border card }) return;
+            e.Handled = true;
+            var owner = Window.GetWindow(this);
+            card.IsEnabled = false;
+            try
+            {
+                if (item.Script is { } thirdPartyScript)
+                    await RunScriptAsync(thirdPartyScript);
+                else if (item.HasDriverLauncher)
+                    await OpenDriverToolAsync(item, owner);
+            }
+            catch (Exception ex) { await AppDialog.ShowErrorAsync(owner, item.Tool.Name, ex.Message); }
+            finally { card.IsEnabled = true; }
+        }
+
+        private async Task OpenDriverToolAsync(ToolItem item, Window? owner)
+        {
+            var tool = item.Tool;
+            var target = item.LocalInstallation?.Executable;
+            if (!File.Exists(target))
+            {
+                if (item.IsInstalled != true)
+                {
+                    await AppDialog.ShowErrorAsync(owner, tool.Name, L.Format("Devices:DriverOpenManually", tool.Name));
+                    return;
+                }
+                var script = $"ConvertTo-Json -Compress -InputObject @(Get-StartApps | Where-Object Name -eq {PowerShellService.Literal(tool.Name)} | Select-Object -ExpandProperty AppID)";
+                var response = await PowerShellService.Instance.ExecuteScriptAsync(script, timeout: TimeSpan.FromSeconds(30));
+                var id = response.Success ? UniqueLauncher(JsonSerializer.Deserialize<string[]>(response.Output) ?? []) : null;
+                if (id is null) { await AppDialog.ShowErrorAsync(owner, tool.Name, L.Format("Devices:DriverOpenManually", tool.Name)); return; }
+                target = @"shell:AppsFolder\" + id;
+            }
+
+            var start = new ProcessStartInfo(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe"));
+            start.ArgumentList.Add(target!);
+            Process.Start(start);
+        }
+
+        private async Task InstallToolAsync(ToolItem item, Window? owner)
+        {
+            var tool = item.Tool;
+            var label = L.Get("Tools:Install");
+            var message = $"{tool.Name} · {tool.WingetId}";
+            bool? open = item.HasDriverLauncher
+                ? await AppDialog.ConfirmWithAlternativeAsync(owner, label, message, label, L.Get("Devices:DriverInstallAndOpen"))
+                : await AppDialog.ConfirmAsync(owner, label, message, label, L.Get("UI:Cancel")) ? false : null;
+            if (open is null || !await RunPackageOperationAsync(() => _downloadService.InstallWithWinget(tool, _progress))) return;
+
+            var location = item.LocalInstallation?.Location;
+            await AppDialog.ShowAsync(owner, tool.Name, location is null
+                ? L.Get("Tools:InstallFolderUnknown") : L.Format("Tools:InstallFolder", location));
+            if (open == true) await OpenDriverToolAsync(item, owner);
+        }
+
+        private async Task RunScriptAsync(ThirdPartyScript script)
+        {
+            string path, hash;
+            try
+            {
+                (path, hash) = await ThirdPartyScriptService.DownloadAsync(script);
+            }
+            catch (Exception ex)
+            {
+                await AppDialog.ShowErrorAsync(Window.GetWindow(this), L.Get("Devices:ScriptWarningTitle"), ex.Message);
+                return;
+            }
+            if (!ThirdPartyScriptService.HasConsent(script, hash))
+            {
+                // Topmost: the warning must not hide behind other windows, it is the last stop before remote code runs elevated.
+                if (!await AppDialog.ConfirmAsync(Window.GetWindow(this), L.Get("Devices:ScriptWarningTitle"),
+                        L.Format("Devices:ScriptWarningMessage", script.Name, script.Command), L.Get("Devices:ScriptRun"), L.Get("UI:Cancel"),
+                        DialogKind.Warning, topmost: true))
+                {
+                    File.Delete(path);
+                    return;
+                }
+                ThirdPartyScriptService.SaveConsent(script, hash);
+            }
+            ThirdPartyScriptService.Run(script, path, hash);
+        }
+
         private async void ToolAction_Click(object sender, RoutedEventArgs e)
         {
             e.Handled = true;
-            if (sender is Button { DataContext: ToolItem item, Tag: Border card })
+            if (sender is Button { DataContext: ToolItem { CanRunAction: true } item, Tag: Border card })
                 await RunToolAsync(card, item);
         }
 
@@ -374,11 +486,19 @@ namespace TweakHub.Views
             try
             {
                 var tool = item.Tool;
+                var owner = Window.GetWindow(this);
+                if (!tool.IsCustom && tool.Name == "Driver Booster Free" &&
+                    !await AppDialog.ConfirmAsync(owner, tool.Name, L.Get("Devices:BoosterExternal"))) return;
                 if (item.IsWinget && string.IsNullOrWhiteSpace(tool.PowerShellCommand))
-                    await RunPackageOperationAsync(() => InstallOrUpgradeAsync(item));
+                {
+                    if (item.CanUninstall) await RunPackageOperationAsync(() => InstallOrUpgradeAsync(item));
+                    else if (item.LocalInstallation?.Executable is not null) await OpenDriverToolAsync(item, owner);
+                    else await InstallToolAsync(item, owner);
+                }
                 else
                     await _downloadService.DownloadOrOpenTool(tool, _progress);
             }
+            catch (Exception ex) { await AppDialog.ShowErrorAsync(Window.GetWindow(this), item.Tool.Name, ex.Message); }
             finally
             {
                 card.IsEnabled = true;

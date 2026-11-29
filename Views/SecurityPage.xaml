@@ -82,8 +82,14 @@
                                                 <TextBlock Text="{Binding Title}" Style="{StaticResource SectionTitleStyle}"
                                                            AutomationProperties.HeadingLevel="Level3" FontSize="14" Margin="0,0,0,6"/>
                                                 <DockPanel Margin="0,0,0,4">
-                                                    <TextBlock DockPanel.Dock="Left" Style="{StaticResource CheckIconStyle}" FontSize="16" Margin="0,0,8,0"/>
-                                                    <TextBlock Text="{Binding StatusLabel}" Style="{StaticResource ValueTextStyle}" FontWeight="SemiBold"/>
+                                                    <Border DockPanel.Dock="Left" Width="24" Height="24" CornerRadius="12"
+                                                            Background="{Binding Background, ElementName=CheckBadge}"
+                                                            Margin="0,0,8,0" VerticalAlignment="Center">
+                                                        <TextBlock x:Name="CheckBadge" Style="{StaticResource CheckIconStyle}" FontSize="14"
+                                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                    </Border>
+                                                    <TextBlock Text="{Binding StatusLabel}" Style="{StaticResource ValueTextStyle}"
+                                                               VerticalAlignment="Center" FontWeight="SemiBold"/>
                                                 </DockPanel>
                                                 <TextBlock Text="{Binding Detail}" Style="{StaticResource DescriptionTextStyle}"/>
                                                 <WrapPanel Margin="0,6,0,0">

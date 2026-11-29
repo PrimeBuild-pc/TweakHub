@@ -12,8 +12,12 @@ internal sealed class UsbTopology
         public string Kind { get; } = kind;
         public int? Port { get; init; }
         public int? ConnectionStatus { get; init; }
+        public int ProblemCode { get; init; }
         public UsbCheck? Check { get; init; }
         public LinkAttach? ControllerAttachment { get; init; }
+        public bool IsOccupied => ConnectionStatus == 1 || Children.Count > 0;
+        // USB_CONNECTION_STATUS reserves 2–8 for failures, before enumeration and reset.
+        public bool HasError => ConnectionStatus is >= 2 and <= 8 || ProblemCode != 0 || Children.Any(child => child.ProblemCode != 0);
         public string? Finding => Check?.Advice is "UsbSharedHub" or "UsbSlowPort" ? Check.Advice : null;
         public List<Node> Children { get; } = [];
         public string Details => string.Join(Environment.NewLine, new[] {
@@ -74,6 +78,7 @@ internal sealed class UsbTopology
             nodes.Add(d.Id, new(d.Id, check?.Name ?? (d.Name.Length == 0 ? L.Get("Maintenance:Unknown") : d.Name), kind)
             {
                 Check = check,
+                ProblemCode = d.Problem,
                 ControllerAttachment = kind == "controller" ? LinkService.Classify(d, live).Attach : null
             });
         }
@@ -106,6 +111,28 @@ internal sealed class UsbTopology
         }
         if (partial.Children.Count > 0) result.Roots.Add(partial);
         return result;
+    }
+
+    public IEnumerable<Node> PhysicalPortCandidates()
+    {
+        static IEnumerable<Node> Ports(Node node)
+        {
+            if (node.Kind == "port") yield return node;
+            foreach (var child in node.Children)
+                foreach (var port in Ports(child)) yield return port;
+        }
+
+        return Roots.Where(root => root.Kind == "controller").SelectMany(Ports);
+    }
+
+    internal Node? DetectConnector(UsbTopology before)
+    {
+        var emptyPorts = before.PhysicalPortCandidates()
+            .Where(port => port.ConnectionStatus == 0)
+            .Select(port => port.Key).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var connected = PhysicalPortCandidates()
+            .Where(port => port.IsOccupied && emptyPorts.Contains(port.Key)).Take(2).ToArray();
+        return connected.Length == 1 ? connected[0] : null;
     }
 
     private static bool HasCycle(PnpDeviceInfo d, IReadOnlyDictionary<string, PnpDeviceInfo> devices)

@@ -222,13 +222,10 @@
                                                                 Tag="{Binding ElementName=ToolCard}" Margin="6,0,0,0">
                                                             <Button.Style>
                                                                 <Style TargetType="Button" BasedOn="{StaticResource ToolActionButtonStyle}">
-                                                                    <Setter Property="IsEnabled" Value="False"/>
+                                                                    <Setter Property="Visibility" Value="Hidden"/>
                                                                     <Style.Triggers>
                                                                         <DataTrigger Binding="{Binding CanUninstall}" Value="True">
-                                                                            <Setter Property="IsEnabled" Value="True"/>
-                                                                        </DataTrigger>
-                                                                        <DataTrigger Binding="{Binding IsWinget}" Value="False">
-                                                                            <Setter Property="Visibility" Value="Hidden"/>
+                                                                            <Setter Property="Visibility" Value="Visible"/>
                                                                         </DataTrigger>
                                                                     </Style.Triggers>
                                                                 </Style>
@@ -236,16 +233,32 @@
                                                             <TextBlock Text="&#xE74D;" FontFamily="{StaticResource FluentIconFont}" FontSize="12"/>
                                                         </Button>
                                                     </StackPanel>
-                                                    <Button Grid.Column="4" Click="ToolAction_Click" Style="{StaticResource ToolSubtleButtonStyle}"
-                                                            Tag="{Binding ElementName=ToolCard}" Margin="12,0,0,0" MinWidth="104" VerticalAlignment="Center"
-                                                            IsEnabled="{Binding CanRunAction}" ToolTip="{Binding ActionText}"
-                                                            AutomationProperties.Name="{Binding AutomationName}">
-                                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                                            <TextBlock Text="{Binding ActionIcon}" FontFamily="{StaticResource FluentIconFont}" FontSize="12"
-                                                                       Margin="0,0,8,0" VerticalAlignment="Center"/>
-                                                            <TextBlock Text="{Binding ActionText}" Style="{StaticResource ToolbarLabelStyle}"/>
-                                                        </StackPanel>
-                                                    </Button>
+                                                    <StackPanel Grid.Column="4" Margin="12,0,0,0" VerticalAlignment="Center">
+                                                        <Button Click="ToolAction_Click" Style="{StaticResource ToolSubtleButtonStyle}"
+                                                                Tag="{Binding ElementName=ToolCard}" Margin="0" MinWidth="104" VerticalAlignment="Center"
+                                                                IsEnabled="{Binding CanRunAction}" ToolTip="{Binding ActionText}"
+                                                                AutomationProperties.Name="{Binding AutomationName}">
+                                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                                <TextBlock Text="{Binding ActionIcon}" FontFamily="{StaticResource FluentIconFont}" FontSize="12"
+                                                                           Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                                                <TextBlock Text="{Binding ActionText}" Style="{StaticResource ToolbarLabelStyle}"/>
+                                                            </StackPanel>
+                                                        </Button>
+                                                        <Button Content="{Binding SecondaryAction}" Click="SecondaryAction_Click"
+                                                                Tag="{Binding ElementName=ToolCard}" Margin="0,4,0,0"
+                                                                IsEnabled="{Binding CanRunSecondaryAction}"
+                                                                AutomationProperties.Name="{Binding SecondaryAutomationName}">
+                                                            <Button.Style>
+                                                                <Style TargetType="Button" BasedOn="{StaticResource ToolSubtleButtonStyle}">
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding SecondaryAction}" Value="{x:Null}">
+                                                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </Button.Style>
+                                                        </Button>
+                                                    </StackPanel>
                                                 </Grid>
                                             </Border>
                                         </DataTemplate>

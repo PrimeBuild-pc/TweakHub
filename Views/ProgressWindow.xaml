@@ -24,5 +24,7 @@
                      Foreground="{DynamicResource FluentAccentBrush}" Value="0" Maximum="100"/>
         <TextBlock x:Name="StatusText" Text="{loc:Loc UI:ProgressWindowPleaseWait}"
                    Style="{StaticResource DescriptionTextStyle}"/>
+        <Button x:Name="StopWaitingButton" Content="{loc:Loc Tools:StopWaiting}"
+                Visibility="Collapsed" HorizontalAlignment="Left" Margin="0,14,0,0"/>
     </StackPanel>
 </Window>

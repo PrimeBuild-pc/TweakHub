@@ -108,9 +108,6 @@
   <data name="ctt_winutil_Execute" xml:space="preserve">
     <value>実行</value>
   </data>
-  <data name="ctt_winutil_Confirmation" xml:space="preserve">
-    <value>この操作は、今後内容が変わる可能性のあるリモート スクリプトをダウンロードして実行します。christitus.com を信頼できる場合のみ続行してください。</value>
-  </data>
   <data name="dism_sfc_chkdsk_Name" xml:space="preserve">
     <value>DISM + SFC + CHKDSK システム修復</value>
   </data>
@@ -755,4 +752,7 @@
   <data name="ScriptCode" xml:space="preserve">
     <value>スクリプトのコード</value>
   </data>
+  <data name="PlaybookAlreadyRunning" xml:space="preserve"><value>プレイブックはすでに実行中です。</value></data>
+  <data name="PlaybookStepsCompleted" xml:space="preserve"><value>完了した手順: {0}/{1}。</value></data>
+  <data name="PlaybookLogError" xml:space="preserve"><value>プレイブックのログを保存できませんでした: {0}</value></data>
 </root>

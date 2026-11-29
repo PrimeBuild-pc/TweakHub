@@ -37,13 +37,13 @@
         </TextBlock>
     </StackPanel>
 
-    <!-- Windows 11 breakpoints: expanded pane above 1008px, icons only down to 641px, hamburger below. -->
-    <ui:NavigationView x:Name="Navigation" Grid.Row="1" Margin="12,0,0,0"
+    <ui:NavigationView x:Name="Navigation" Grid.Row="1"
                        PaneDisplayMode="Auto"
-                       CompactModeThresholdWidth="641"
+                       CompactModeThresholdWidth="0"
+                       CompactPaneLength="56"
                        ExpandedModeThresholdWidth="1008"
                        IsBackButtonVisible="Collapsed"
-                       IsSettingsVisible="False"
+                       IsSettingsVisible="True"
                        AlwaysShowHeader="False"
                        OpenPaneLength="252"
                        Background="Transparent"
@@ -57,21 +57,10 @@
                 </Style.Triggers>
             </Style>
         </ui:NavigationView.Style>
-        <ui:NavigationView.Resources>
-            <Style x:Key="CategoryIconStyle" TargetType="ui:BitmapIcon">
-                <Setter Property="Width" Value="20"/>
-                <Setter Property="Height" Value="20"/>
-                <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
-                <Setter Property="RenderTransform">
-                    <Setter.Value><ScaleTransform ScaleX="1.2" ScaleY="1.2"/></Setter.Value>
-                </Setter>
-                <Setter Property="ShowAsMonochrome" Value="{DynamicResource {x:Static SystemParameters.HighContrastKey}}"/>
-            </Style>
-        </ui:NavigationView.Resources>
         <ui:NavigationView.MenuItemContainerStyle>
             <Style TargetType="ui:NavigationViewItem" BasedOn="{StaticResource {x:Type ui:NavigationViewItem}}">
                 <Setter Property="MinHeight" Value="36"/>
-                <Setter Property="Margin" Value="0,2,10,2"/>
+                <Setter Property="Margin" Value="0,2"/>
                 <Setter Property="FontSize" Value="14"/>
                 <Setter Property="CornerRadius" Value="4"/>
             </Style>
@@ -86,7 +75,7 @@
                                    ToolTip="{loc:Loc UI:MainWindowRegistryTweaks}"
                                    AutomationProperties.Name="{loc:Loc UI:MainWindowRegistryTweaks}">
                 <ui:NavigationViewItem.Icon>
-                    <ui:BitmapIcon Style="{StaticResource CategoryIconStyle}" UriSource="pack://application:,,,/Resources/Navigation/registry.png"/>
+                    <ui:FontIcon Glyph="&#xE8A5;" FontFamily="{StaticResource FluentIconFont}" FontSize="18"/>
                 </ui:NavigationViewItem.Icon>
                 <Grid Width="164">
                     <Grid.ColumnDefinitions>
@@ -105,80 +94,44 @@
             </ui:NavigationViewItem>
             <ui:NavigationViewItem x:Name="ExternalToolsItem" Content="{loc:Loc UI:MainWindowExternalTools}" Tag="tools">
                 <ui:NavigationViewItem.Icon>
-                    <ui:BitmapIcon Style="{StaticResource CategoryIconStyle}" UriSource="pack://application:,,,/Resources/Navigation/tools.png"/>
+                    <ui:FontIcon Glyph="&#xE821;" FontFamily="{StaticResource FluentIconFont}" FontSize="18"/>
                 </ui:NavigationViewItem.Icon>
             </ui:NavigationViewItem>
             <ui:NavigationViewItem x:Name="SecurityItem" Content="{loc:Loc Tools:SecurityTitle}" Tag="security"
                                    AutomationProperties.Name="{loc:Loc Tools:SecurityTitle}">
                 <ui:NavigationViewItem.Icon>
-                    <ui:BitmapIcon Style="{StaticResource CategoryIconStyle}" UriSource="pack://application:,,,/Resources/Navigation/security.png"/>
+                    <ui:FontIcon Glyph="&#xEA18;" FontFamily="{StaticResource FluentIconFont}" FontSize="18"/>
                 </ui:NavigationViewItem.Icon>
             </ui:NavigationViewItem>
             <ui:NavigationViewItem x:Name="StartupItem" Content="{loc:Loc Security:StartupPageTitle}" Tag="startup"
                                    AutomationProperties.Name="{loc:Loc Security:StartupPageTitle}">
                 <ui:NavigationViewItem.Icon>
-                    <ui:BitmapIcon Style="{StaticResource CategoryIconStyle}" UriSource="pack://application:,,,/Resources/Navigation/startup.png"/>
+                    <ui:FontIcon Glyph="&#xE8A7;" FontFamily="{StaticResource FluentIconFont}" FontSize="18"/>
                 </ui:NavigationViewItem.Icon>
             </ui:NavigationViewItem>
             <ui:NavigationViewItem x:Name="DevicesItem" Content="{loc:Loc Devices:Title}" Tag="devices"
                                    AutomationProperties.Name="{loc:Loc Devices:Title}">
                 <ui:NavigationViewItem.Icon>
-                    <ui:BitmapIcon Style="{StaticResource CategoryIconStyle}" UriSource="pack://application:,,,/Resources/Navigation/devices.png"/>
+                    <ui:FontIcon Glyph="&#xE7F4;" FontFamily="{StaticResource FluentIconFont}" FontSize="18"/>
                 </ui:NavigationViewItem.Icon>
             </ui:NavigationViewItem>
             <ui:NavigationViewItem x:Name="PowerItem" Content="{loc:Loc Tweaks:PowerSectionTitle}" Tag="power"
                                    AutomationProperties.Name="{loc:Loc Tweaks:PowerSectionTitle}">
                 <ui:NavigationViewItem.Icon>
-                    <ui:BitmapIcon Style="{StaticResource CategoryIconStyle}" UriSource="pack://application:,,,/Resources/Navigation/power.png"/>
+                    <ui:FontIcon Glyph="&#xE7E8;" FontFamily="{StaticResource FluentIconFont}" FontSize="18"/>
                 </ui:NavigationViewItem.Icon>
             </ui:NavigationViewItem>
             <ui:NavigationViewItem x:Name="AutomatedScriptsItem" Content="{loc:Loc UI:MainWindowAutomatedScripts}" Tag="scripts">
                 <ui:NavigationViewItem.Icon>
-                    <ui:BitmapIcon Style="{StaticResource CategoryIconStyle}" UriSource="pack://application:,,,/Resources/Navigation/scripts.png"/>
+                    <ui:FontIcon Glyph="&#xE756;" FontFamily="{StaticResource FluentIconFont}" FontSize="18"/>
                 </ui:NavigationViewItem.Icon>
             </ui:NavigationViewItem>
             <ui:NavigationViewItem x:Name="QuickAccessItem" Content="{loc:Loc UI:MainWindowQuickAccess}" Tag="quick">
                 <ui:NavigationViewItem.Icon>
-                    <ui:BitmapIcon Style="{StaticResource CategoryIconStyle}" UriSource="pack://application:,,,/Resources/Navigation/quick.png"/>
-                </ui:NavigationViewItem.Icon>
-            </ui:NavigationViewItem>
-            <ui:NavigationViewItem x:Name="SettingsItem" Content="{loc:Loc UI:MainWindowAbout}" Tag="settings">
-                <ui:NavigationViewItem.Icon>
-                    <ui:BitmapIcon Style="{StaticResource CategoryIconStyle}" UriSource="pack://application:,,,/Resources/Navigation/settings.png"/>
+                    <ui:FontIcon Glyph="&#xE734;" FontFamily="{StaticResource FluentIconFont}" FontSize="18"/>
                 </ui:NavigationViewItem.Icon>
             </ui:NavigationViewItem>
         </ui:NavigationView.MenuItems>
-
-        <ui:NavigationView.PaneFooter>
-            <Button Margin="0,8,10,16" Padding="12,8"
-                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
-                    ToolTip="{loc:Loc UI:MainWindowOpenAppearanceSettings}"
-                    AutomationProperties.Name="{loc:Loc UI:MainWindowAppearanceSettings}"
-                    Click="AppearanceSettings_Click">
-                <Button.Style>
-                    <Style TargetType="Button" BasedOn="{StaticResource SecondaryButtonStyle}">
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding IsPaneOpen, ElementName=Navigation}" Value="False">
-                                <Setter Property="Visibility" Value="Collapsed"/>
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </Button.Style>
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-                    <ui:BitmapIcon Style="{StaticResource CategoryIconStyle}" Margin="0,0,12,0" VerticalAlignment="Center"
-                                   UriSource="pack://application:,,,/Resources/Navigation/appearance.png"/>
-                    <StackPanel Grid.Column="1">
-                        <TextBlock Text="{loc:Loc UI:MainWindowAppearanceSettings2}" TextWrapping="Wrap"/>
-                        <TextBlock x:Name="AppearanceStatusText" FontSize="12" TextWrapping="Wrap"
-                                   Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
-                    </StackPanel>
-                </Grid>
-            </Button>
-        </ui:NavigationView.PaneFooter>
 
         <Border Margin="0,8,0,0" BorderThickness="1,1,0,0" CornerRadius="8,0,0,0"
                 BorderBrush="{DynamicResource SystemControlBorderBaseLowBrush}"

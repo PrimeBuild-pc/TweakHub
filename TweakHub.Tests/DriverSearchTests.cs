@@ -16,9 +16,9 @@ public class DriverSearchTests
     [Test]
     public void LauncherRequiresOneRegisteredApplication()
     {
-        Assert.That(TweakHub.Views.MissingDriversView.UniqueLauncher([]), Is.Null);
-        Assert.That(TweakHub.Views.MissingDriversView.UniqueLauncher(["first","second"]), Is.Null);
-        Assert.That(TweakHub.Views.MissingDriversView.UniqueLauncher(["Tools.App","tools.app"]), Is.EqualTo("Tools.App"));
+        Assert.That(TweakHub.Views.ExternalToolsPage.UniqueLauncher([]), Is.Null);
+        Assert.That(TweakHub.Views.ExternalToolsPage.UniqueLauncher(["first","second"]), Is.Null);
+        Assert.That(TweakHub.Views.ExternalToolsPage.UniqueLauncher(["Tools.App","tools.app"]), Is.EqualTo("Tools.App"));
     }
 
     [Test]

@@ -16,6 +16,22 @@ public class SecurityServiceTests
     private static SecurityCheck Check(SecuritySnapshot snapshot, string id) => snapshot.Checks.Single(check => check.Id == id);
 
     [Test]
+    public async Task StatusScriptParsesInWindowsPowerShell()
+    {
+        var script = $$"""
+            $source = @'
+            {{SecurityService.StatusScript}}
+            '@
+            $tokens = $null
+            $errors = $null
+            $null = [System.Management.Automation.Language.Parser]::ParseInput($source, [ref]$tokens, [ref]$errors)
+            if ($errors.Count) { $errors | Out-String | Write-Error; exit 1 }
+            """;
+        var result = await PowerShellService.Instance.ExecuteScriptAsync(script, timeout: TimeSpan.FromSeconds(30));
+        Assert.That(result.Success, Is.True, result.Error);
+    }
+
+    [Test]
     public void HealthySystemPassesEveryCheckAndScoresFull()
     {
         var snapshot = SecurityService.ParseSnapshot(HealthyDefender);

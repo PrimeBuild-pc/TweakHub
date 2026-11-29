@@ -24,8 +24,8 @@ namespace TweakHub.Services
             // Already elevated: the script is run by path, so keep it where unelevated processes cannot rewrite it.
             var scriptFolder = Elevation.IsAdministrator
                 ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "Temp")
-                : Path.GetTempPath();
-            var scriptPath = Path.Combine(scriptFolder, $"TweakHub-{id}.ps1");
+                : AppDataPath.TemporaryDirectory;
+            var scriptPath = Path.Combine(scriptFolder, $"{AppDataPath.TemporaryFilePrefix}{id}.ps1");
             var pipeName = $"TweakHub-{id}";
             var stopwatch = Stopwatch.StartNew();
 
@@ -36,6 +36,7 @@ namespace TweakHub.Services
 
             try
             {
+                Directory.CreateDirectory(scriptFolder);
                 // Windows PowerShell 5.1 reads BOM-less scripts as ANSI, which mangles non-ASCII paths and text.
                 var encoding = new UTF8Encoding(true);
                 var scriptBytes = encoding.GetPreamble().Concat(encoding.GetBytes(BuildScriptContext(script, userModules))).ToArray();
@@ -137,8 +138,9 @@ namespace TweakHub.Services
         /// </summary>
         internal static string BuildBatchRunner(string content) => $$"""
             $administrator = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
-            $folder = if ($administrator) { Join-Path $env:windir 'Temp' } else { [IO.Path]::GetTempPath() }
-            $batch = Join-Path $folder ('TweakHub-' + [guid]::NewGuid().ToString('N') + '.cmd')
+            $folder = if ($administrator) { Join-Path $env:windir 'Temp' } else { {{Literal(AppDataPath.TemporaryDirectory)}} }
+            [IO.Directory]::CreateDirectory($folder) | Out-Null
+            $batch = Join-Path $folder ({{Literal(AppDataPath.TemporaryFilePrefix)}} + [guid]::NewGuid().ToString('N') + '.cmd')
             [IO.File]::WriteAllText($batch, "@chcp 65001 >nul`r`n" + {{Literal(content)}}, [Text.UTF8Encoding]::new($false))
             try { & cmd.exe /d /c $batch; $code = $LASTEXITCODE } finally { Remove-Item -LiteralPath $batch -Force -ErrorAction SilentlyContinue }
             exit $code

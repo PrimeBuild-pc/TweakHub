@@ -108,9 +108,6 @@
   <data name="ctt_winutil_Execute" xml:space="preserve">
     <value>运行</value>
   </data>
-  <data name="ctt_winutil_Confirmation" xml:space="preserve">
-    <value>这会下载并执行一个可能随时间变化的远程脚本。只有在信任 christitus.com 时才继续。</value>
-  </data>
   <data name="dism_sfc_chkdsk_Name" xml:space="preserve">
     <value>DISM + SFC + CHKDSK 系统修复</value>
   </data>
@@ -755,4 +752,7 @@
   <data name="ScriptCode" xml:space="preserve">
     <value>脚本代码</value>
   </data>
+  <data name="PlaybookAlreadyRunning" xml:space="preserve"><value>已有一个操作手册正在运行。</value></data>
+  <data name="PlaybookStepsCompleted" xml:space="preserve"><value>已完成 {0}/{1} 个步骤。</value></data>
+  <data name="PlaybookLogError" xml:space="preserve"><value>无法保存操作手册日志：{0}</value></data>
 </root>

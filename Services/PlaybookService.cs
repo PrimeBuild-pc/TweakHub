@@ -441,11 +441,25 @@ public sealed class PlaybookService
             return success;
         });
 
-        var logDirectory = Path.Combine(UserDataService.Instance.DataDirectory, "Logs");
-        Directory.CreateDirectory(logDirectory);
-        var logPath = Path.Combine(logDirectory, $"playbook-{SafeFileName(playbook.Name)}-last.log");
-        await File.WriteAllLinesAsync(logPath, lines);
-        return new(completed == playbook.Steps.Count, completed, string.Join(Environment.NewLine, lines), logPath);
+        return await SaveRunResultAsync(UserDataService.Instance.DataDirectory, playbook.Name, completed, playbook.Steps.Count, lines);
+    }
+
+    internal static async Task<PlaybookRunResult> SaveRunResultAsync(string dataDirectory, string name, int completed,
+        int stepCount, IReadOnlyList<string> lines)
+    {
+        var logDirectory = Path.Combine(dataDirectory, "Logs");
+        var logPath = Path.Combine(logDirectory, $"playbook-{SafeFileName(name)}-last.log");
+        var result = new PlaybookRunResult(completed == stepCount, completed, string.Join(Environment.NewLine, lines), logPath);
+        try
+        {
+            Directory.CreateDirectory(logDirectory);
+            await File.WriteAllLinesAsync(logPath, lines);
+            return result;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return result with { LogPath = string.Empty, LogError = ex.Message };
+        }
     }
 
     internal static async Task<int> RunSequentiallyAsync(

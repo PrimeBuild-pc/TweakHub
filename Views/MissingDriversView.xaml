@@ -2,24 +2,38 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:loc="clr-namespace:TweakHub.Localization">
-    <DockPanel Margin="4">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries><ResourceDictionary Source="SectionStyles.xaml"/></ResourceDictionary.MergedDictionaries>
+            <Style x:Key="DetailsBoxStyle" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+                <Setter Property="IsReadOnly" Value="True"/>
+                <Setter Property="TextWrapping" Value="Wrap"/>
+                <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
+                <Style.Triggers><Trigger Property="Text" Value=""><Setter Property="Visibility" Value="Collapsed"/></Trigger></Style.Triggers>
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <DockPanel Margin="4,8,4,4">
         <StackPanel DockPanel.Dock="Top">
-            <TextBlock Text="{loc:Loc Devices:DriverOemHint}" TextWrapping="Wrap" Margin="0,4,0,8"/>
+            <TextBlock Text="{loc:Loc Devices:DriverOemHint}" Style="{StaticResource DescriptionTextStyle}" Margin="0,0,0,12"/>
             <WrapPanel>
-                <Button Content="{loc:Loc Devices:Scan}" Click="Scan_Click" Margin="0,0,6,4"/>
-                <Button Content="{loc:Loc Tools:ShortcutNameDeviceManager}" Click="Manager_Click" Margin="0,0,6,4"/>
-                <Button x:Name="SearchButton" Content="{loc:Loc Devices:SearchWindowsDrivers}" Click="Search_Click" IsEnabled="False" Margin="0,0,6,4"/>
-                <Button Content="{loc:Loc Devices:OpenSnappy}" Tag="GlennDelahoy.SnappyDriverInstallerOrigin" Click="OpenTool_Click" Margin="0,0,6,4"/>
-                <Button Content="{loc:Loc Devices:OpenDse}" Tag="lostindark.DriverStoreExplorer" Click="OpenTool_Click" Margin="0,0,6,4"/>
-                <Button Content="Driver Booster Free ↗" Click="Booster_Click" ToolTip="{loc:Loc Devices:BoosterExternal}" Margin="0,0,6,4"/>
+                <Button Content="{loc:Loc Devices:Scan}" Click="Scan_Click" Margin="0,0,6,6" Style="{StaticResource SecondaryButtonStyle}"/>
+                <Button Content="{loc:Loc Tools:ShortcutNameDeviceManager}" Click="Manager_Click" Margin="0,0,6,6" Style="{StaticResource SecondaryButtonStyle}"/>
+                <Button x:Name="SearchButton" Content="{loc:Loc Devices:SearchWindowsDrivers}" Click="Search_Click" IsEnabled="False" Margin="0,0,6,6" Style="{StaticResource ModernButtonStyle}"/>
+                <Button Content="{loc:Loc Tools:ExternalToolsPageExternalTools}" Click="ExternalTools_Click" Margin="0,0,6,6"
+                        Style="{StaticResource SecondaryButtonStyle}"/>
             </WrapPanel>
-            <TextBlock Text="{loc:Loc Devices:DriverStoreHint}" TextWrapping="Wrap" Margin="0,2,0,6"/>
         </StackPanel>
-        <StackPanel DockPanel.Dock="Bottom">
-            <TextBox x:Name="Hardware" IsReadOnly="True" TextWrapping="Wrap" MaxHeight="90" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Hardware IDs"/>
-            <TextBox x:Name="ResultText" IsReadOnly="True" TextWrapping="Wrap" MaxHeight="140" VerticalScrollBarVisibility="Auto" AutomationProperties.LiveSetting="Polite"/>
+        <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+            <TextBox x:Name="Hardware" Style="{StaticResource DetailsBoxStyle}" Margin="0,0,0,6" MaxHeight="90"
+                     AutomationProperties.Name="{loc:Loc Devices:DriverHardwareIds}"/>
+            <TextBox x:Name="ResultText" Style="{StaticResource DetailsBoxStyle}" MaxHeight="140" AutomationProperties.LiveSetting="Polite"/>
         </StackPanel>
-        <DataGrid x:Name="Devices" IsReadOnly="True" AutoGenerateColumns="False" SelectionMode="Single" SelectionChanged="Selected_Changed">
+        <DataGrid x:Name="Devices" Style="{StaticResource TriageGridStyle}" MaxHeight="Infinity"
+                  Background="{DynamicResource CardBrush}" RowBackground="{DynamicResource CardBrush}"
+                  AlternatingRowBackground="{DynamicResource SubtleFillBrush}"
+                  Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"
+                  AutomationProperties.Name="{loc:Loc Devices:DriverProblemsTab}" SelectionChanged="Selected_Changed">
             <DataGrid.RowStyle>
                 <Style TargetType="DataGridRow" BasedOn="{StaticResource {x:Type DataGridRow}}">
                     <Style.Triggers>
@@ -36,7 +50,7 @@
             <DataGrid.Columns>
                 <DataGridTextColumn Header="{loc:Loc Devices:TabDevices}" Binding="{Binding DisplayName}" Width="2*"/>
                 <DataGridTextColumn Header="{loc:Loc Devices:ColumnClass}" Binding="{Binding Class}" Width="*"/>
-                <DataGridTextColumn Header="{loc:Loc Devices:ColumnCategory}" Binding="{Binding CategoryText}" Width="*"/>
+                <DataGridTextColumn Header="{loc:Loc Devices:DriverStatusColumn}" Binding="{Binding CategoryText}" Width="*"/>
                 <DataGridTextColumn Header="{loc:Loc Devices:WindowsCode}" Binding="{Binding Problem}" Width="Auto"/>
             </DataGrid.Columns>
         </DataGrid>

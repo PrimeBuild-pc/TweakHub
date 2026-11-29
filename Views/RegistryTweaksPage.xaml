@@ -270,10 +270,11 @@
                             </Border>
                             <Border Style="{StaticResource SettingsCardStyle}" Margin="0,0,0,16">
                                 <StackPanel>
-                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
-                                        <TextBlock Text="&#xE895;" FontFamily="{StaticResource FluentIconFont}" FontSize="18" Margin="0,0,8,0"
-                                                   Foreground="{DynamicResource IconBrush}"/>
-                                        <TextBlock Text="{loc:Loc Tweaks:WindowsUpdatePresets}" FontSize="14" FontWeight="SemiBold"/>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                        <TextBlock Text="&#xE895;" FontFamily="{StaticResource FluentIconFont}" FontSize="26" Margin="0,0,12,0"
+                                                   Foreground="{DynamicResource SystemControlForegroundAccentBrush}" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{loc:Loc Tweaks:WindowsUpdatePresets}" Style="{StaticResource RegistryGroupHeadingStyle}"
+                                                   VerticalAlignment="Center"/>
                                     </StackPanel>
                                     <WrapPanel x:Name="WindowsUpdatePresetActions" Margin="26,0,0,4" IsEnabled="False">
                                         <ComboBox x:Name="WindowsUpdatePresetComboBox" Width="308" MinHeight="32" SelectedValuePath="Tag"
@@ -324,10 +325,15 @@
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
                                     <StackPanel Margin="0,0,0,32">
-                                        <StackPanel Margin="0,4,0,10">
-                                            <TextBlock Text="{Binding Name}" Style="{StaticResource RegistryGroupHeadingStyle}"/>
-                                            <TextBlock Text="{Binding Description}" Style="{StaticResource DescriptionTextStyle}"/>
-                                        </StackPanel>
+                                        <DockPanel Margin="0,4,0,10">
+                                            <TextBlock DockPanel.Dock="Left" Text="{Binding Icon}" FontFamily="{StaticResource FluentIconFont}"
+                                                       FontSize="26" Margin="0,0,12,0" VerticalAlignment="Center"
+                                                       Foreground="{DynamicResource SystemControlForegroundAccentBrush}"/>
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Name}" Style="{StaticResource RegistryGroupHeadingStyle}"/>
+                                                <TextBlock Text="{Binding Description}" Style="{StaticResource DescriptionTextStyle}"/>
+                                            </StackPanel>
+                                        </DockPanel>
                                         <ItemsControl ItemsSource="{Binding Tweaks}" ItemTemplate="{StaticResource BuiltInTweakTemplate}"/>
                                     </StackPanel>
                                 </DataTemplate>

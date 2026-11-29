@@ -56,6 +56,28 @@
             <Setter Property="MinHeight" Value="84"/>
             <Setter Property="Width" Value="200"/>
             <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsChecked, ElementName=EditMode}" Value="True">
+                    <Setter Property="Padding" Value="16,14,50,14"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="PinButtonStyle" TargetType="Button" BasedOn="{StaticResource SecondaryButtonStyle}">
+            <Setter Property="Width" Value="32"/>
+            <Setter Property="MinHeight" Value="32"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Margin" Value="0,0,0,8"/>
+            <Setter Property="AutomationProperties.HelpText" Value="{Binding Name}"/>
+            <Setter Property="Visibility" Value="Collapsed"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsChecked, ElementName=EditMode}" Value="True">
+                    <Setter Property="Visibility" Value="Visible"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="PinGlyphStyle" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource FluentIconFont}"/>
+            <Setter Property="FontSize" Value="14"/>
         </Style>
     </Page.Resources>
 
@@ -68,33 +90,66 @@
         <StackPanel Grid.Row="0" Margin="0,0,0,20">
             <TextBlock Text="{loc:Loc Tools:QuickAccessPageQuickAccess2}" Style="{StaticResource PageHeadingTextStyle}" Margin="0,0,0,6"/>
             <TextBlock Text="{loc:Loc Tools:QuickAccessPageQuickShortcutsToWindowsControl}" Style="{StaticResource PageSubtitleTextStyle}"/>
-            <TextBox x:Name="SearchBox" Width="320" HorizontalAlignment="Left" Margin="0,16,0,0"
-                     Style="{StaticResource FieldInputStyle}"
-                     ui:ControlHelper.PlaceholderText="{loc:Loc Tools:SearchShortcuts}"
-                     AutomationProperties.Name="{loc:Loc Tools:SearchShortcuts}"
-                     TextChanged="SearchBox_TextChanged"/>
+            <WrapPanel Margin="0,16,0,0">
+                <TextBox x:Name="SearchBox" Width="320" Margin="0,0,8,0"
+                         Style="{StaticResource FieldInputStyle}"
+                         ui:ControlHelper.PlaceholderText="{loc:Loc Tools:SearchShortcuts}"
+                         AutomationProperties.Name="{loc:Loc Tools:SearchShortcuts}"
+                         TextChanged="SearchBox_TextChanged"/>
+                <ToggleButton x:Name="EditMode" VerticalAlignment="Center">
+                    <ToggleButton.Style>
+                        <Style TargetType="ToggleButton" BasedOn="{StaticResource {x:Type ToggleButton}}">
+                            <Setter Property="Content" Value="{loc:Loc Tools:EditQuickAccess}"/>
+                            <Style.Triggers>
+                                <Trigger Property="IsChecked" Value="True">
+                                    <Setter Property="Content" Value="{loc:Loc Tools:FinishQuickAccessEdit}"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ToggleButton.Style>
+                </ToggleButton>
+            </WrapPanel>
         </StackPanel>
 
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,16,0">
             <StackPanel>
             <StackPanel x:Name="FrequentPanel">
                 <TextBlock Text="{loc:Loc Tools:FrequentlyUsedShortcuts}" Style="{StaticResource CategoryHeaderStyle}" Margin="0,12,0,8"/>
+                <TextBlock x:Name="FrequentEmptyText" TextWrapping="Wrap" Visibility="Collapsed">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock" BasedOn="{StaticResource DescriptionTextStyle}">
+                            <Setter Property="Text" Value="{loc:Loc Tools:QuickAccessEmpty}"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsChecked, ElementName=EditMode}" Value="True">
+                                    <Setter Property="Text" Value="{loc:Loc Tools:NoPinnedShortcuts}"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
                 <ItemsControl x:Name="FrequentControl" Margin="0,0,-8,0">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <Button Style="{StaticResource TileButtonStyle}" Click="Tile_Click"
-                                    AutomationProperties.Name="{Binding Shortcut.Name}">
-                                <StackPanel>
-                                    <TextBlock Text="{Binding Glyph}" FontFamily="{StaticResource FluentIconFont}" FontSize="20"
-                                               Margin="0,0,0,10" HorizontalAlignment="Left"
-                                               Foreground="{DynamicResource SystemControlForegroundAccentBrush}"/>
-                                    <TextBlock Text="{Binding Shortcut.Name}" FontSize="14" TextWrapping="Wrap"
-                                               Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
-                                </StackPanel>
-                            </Button>
+                            <Grid>
+                                <Button Style="{StaticResource TileButtonStyle}" Click="Shortcut_Click"
+                                        AutomationProperties.Name="{Binding Name}">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Glyph}" FontFamily="{StaticResource FluentIconFont}" FontSize="24"
+                                                   Margin="0,0,0,8" HorizontalAlignment="Left"
+                                                   Foreground="{DynamicResource SystemControlForegroundAccentBrush}"/>
+                                        <TextBlock Text="{Binding Name}" FontSize="14" TextWrapping="Wrap"
+                                                   Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                                    </StackPanel>
+                                </Button>
+                                <Button Style="{StaticResource PinButtonStyle}" Click="TogglePinned_Click"
+                                        HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,8,16,0"
+                                        ToolTip="{loc:Loc Tools:UnpinShortcut}" AutomationProperties.Name="{loc:Loc Tools:UnpinShortcut}">
+                                    <TextBlock Text="&#xE77A;" Style="{StaticResource PinGlyphStyle}"/>
+                                </Button>
+                            </Grid>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
@@ -107,27 +162,37 @@
                             <ItemsControl ItemsSource="{Binding Shortcuts}" Margin="0,0,0,6">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <Button Style="{StaticResource ShortcutButtonStyle}"
-                                                Click="Shortcut_Click"
-                                                AutomationProperties.Name="{Binding Name}">
-                                            <Grid>
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="*"/>
-                                                    <ColumnDefinition Width="Auto"/>
-                                                </Grid.ColumnDefinitions>
-                                                <StackPanel VerticalAlignment="Center">
-                                                    <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="Normal"
-                                                               Margin="0,0,0,3" TextWrapping="Wrap"
-                                                               Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
-                                                    <TextBlock Text="{Binding Description}" FontSize="12" LineHeight="16"
-                                                               TextWrapping="Wrap"
-                                                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
-                                                </StackPanel>
-                                                <TextBlock Grid.Column="1" Text="&#xE8A7;" FontFamily="{StaticResource FluentIconFont}" FontSize="12"
-                                                           VerticalAlignment="Center" Margin="16,0,0,0"
-                                                           Foreground="{DynamicResource IconSecondaryBrush}"/>
-                                            </Grid>
-                                        </Button>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Button Style="{StaticResource ShortcutButtonStyle}"
+                                                    Click="Shortcut_Click" AutomationProperties.Name="{Binding Name}">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <StackPanel VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="Normal"
+                                                                   Margin="0,0,0,3" TextWrapping="Wrap"
+                                                                   Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                                                        <TextBlock Text="{Binding Description}" FontSize="12" LineHeight="16"
+                                                                   TextWrapping="Wrap"
+                                                                   Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                                                    </StackPanel>
+                                                    <TextBlock Grid.Column="1" Text="&#xE8A7;" FontFamily="{StaticResource FluentIconFont}" FontSize="12"
+                                                               VerticalAlignment="Center" Margin="16,0,0,0"
+                                                               Foreground="{DynamicResource IconSecondaryBrush}"/>
+                                                </Grid>
+                                            </Button>
+                                            <Button Grid.Column="1" Style="{StaticResource PinButtonStyle}"
+                                                    Click="TogglePinned_Click" Margin="8,0,0,8" VerticalAlignment="Center"
+                                                    ToolTip="{loc:Loc Tools:PinShortcut}" AutomationProperties.Name="{loc:Loc Tools:PinShortcut}">
+                                                <TextBlock Text="&#xE718;" Style="{StaticResource PinGlyphStyle}"/>
+                                            </Button>
+                                        </Grid>
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>

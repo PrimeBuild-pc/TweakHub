@@ -54,6 +54,24 @@ public partial class AppDialogWindow : Window
 
     public string InputText => InputBox.Text.Trim();
 
+    internal bool AlternativeChosen { get; private set; }
+
+    internal void SetAlternative(string label)
+    {
+        AlternativeButton.Content = label;
+        AlternativeButton.Visibility = Visibility.Visible;
+        AlternativeGap.Width = new GridLength(8);
+        AlternativeColumn.Width = new GridLength(1, GridUnitType.Star);
+        Grid.SetColumn(SecondaryButton, 4);
+    }
+
+    private void Alternative_Click(object sender, RoutedEventArgs e)
+    {
+        if (!IsVisible) return;
+        AlternativeChosen = true;
+        DialogResult = true;
+    }
+
     /// <summary>Shows one check box per choice below the message.</summary>
     public void SetChoices(IEnumerable<(string Label, bool IsChecked)> choices)
     {
