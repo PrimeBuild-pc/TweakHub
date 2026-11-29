@@ -14,6 +14,7 @@ namespace TweakHub.Services
     {
         // Single values change backups on a worker thread while groups change them on the UI thread.
         private readonly Lock _lock = new();
+        private readonly SemaphoreSlim _mutation = new(1, 1);
         private readonly Dictionary<string, RegistryBackup> _backups = new(StringComparer.OrdinalIgnoreCase);
         private readonly string _dataPath;
         private readonly string _backupFile;
@@ -60,7 +61,7 @@ namespace TweakHub.Services
             if (tweak.Type != TweakType.Registry) return false;
             return enable
                 ? ApplyValueWithBackup(tweak.RegistryPath, tweak.RegistryKey, tweak.EnabledValue)
-                : RestoreRegistryValue(tweak.RegistryPath, tweak.RegistryKey);
+                : RestoreRegistryValue(tweak.RegistryPath, tweak.RegistryKey, tweak.EnabledValue);
         }
 
         public bool ApplyValueWithBackup(
@@ -69,79 +70,82 @@ namespace TweakHub.Services
             object? value,
             RegistryValueKind? explicitKind = null)
         {
-            var backupKey = BackupKey(keyPath, valueName);
-            var added = false;
-            var writeStarted = false;
-
-            try
-            {
-                ValidateLocation(keyPath, valueName);
-                lock (_lock)
-                {
-                    if (!_backups.ContainsKey(backupKey))
-                    {
-                        _backups[backupKey] = ReadBackup(keyPath, valueName);
-                        added = true;
-                        SaveBackups(); // Persist before changing Windows.
-                    }
-                }
-
-                writeStarted = true;
-                var success = SetRegistryValue(keyPath, valueName, value, explicitKind) &&
-                              Matches(new RegistryValueChange(keyPath, valueName, value,
-                                  explicitKind ?? (value is null ? RegistryValueKind.String : GetValueKind(value))));
-                Log("apply", keyPath, valueName, success, success ? null : "Registry write verification failed");
-                return success;
-            }
-            catch (Exception ex)
-            {
-                if (added && !writeStarted)
-                {
-                    lock (_lock)
-                    {
-                        _backups.Remove(backupKey);
-                        TrySaveBackups();
-                    }
-                }
-                Log("apply", keyPath, valueName, false, ex.Message);
-                return false;
-            }
+            var kind = explicitKind ?? (value is null ? RegistryValueKind.String : GetValueKind(value));
+            var change = new RegistryValueChange(keyPath, valueName, value, kind);
+            return Task.Run(() => ApplyChangesAsync([change], direct: true)).GetAwaiter().GetResult();
         }
 
         // A group write takes seconds; never wait forever on a stuck elevated script.
         private static readonly TimeSpan ScriptTimeout = TimeSpan.FromMinutes(2);
 
-        public async Task<bool> ApplyValuesWithBackupAsync(IReadOnlyCollection<RegistryValueChange> changes)
+        public Task<bool> ApplyValuesWithBackupAsync(IReadOnlyCollection<RegistryValueChange> changes) =>
+            ApplyChangesAsync(changes, direct: false);
+
+        internal Task<bool> ApplyValuesWithBackupAsync(IReadOnlyCollection<RegistryValueChange> changes,
+            RegistryValueChange expectedBefore) => ApplyChangesAsync(changes, direct: false, expectedBefore);
+
+        private async Task<bool> ApplyChangesAsync(IReadOnlyCollection<RegistryValueChange> changes, bool direct,
+            RegistryValueChange? expectedBefore = null)
         {
-            // What each value holds right now: a failed attempt goes back to this, not to the original of an earlier apply.
+            if (!_mutation.Wait(0)) return false;
             List<RegistryBackup> before = [];
             List<string> added = [];
             var writeStarted = false;
             try
             {
+                if (changes.Any(IsOwnedByActivePreset)) return false;
+                var locations = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                foreach (var change in changes)
+                {
+                    ValidateLocation(change.KeyPath, change.ValueName);
+                    if (!locations.Add(BackupKey(change.KeyPath, change.ValueName)))
+                        throw new ArgumentException("A registry operation must specify each value once.");
+                    var previous = ReadBackup(change.KeyPath, change.ValueName);
+                    if (previous.Existed && previous.Kind == RegistryValueKind.Unknown)
+                        throw new InvalidOperationException("The original registry type cannot be restored.");
+                    if (expectedBefore is not null && SameLocation(change, expectedBefore) &&
+                        !Matches(previous, expectedBefore)) return false;
+                    before.Add(previous);
+                }
+
                 lock (_lock)
                 {
-                    foreach (var change in changes)
+                    foreach (var backup in before)
                     {
-                        ValidateLocation(change.KeyPath, change.ValueName);
-                        var key = BackupKey(change.KeyPath, change.ValueName);
-                        before.Add(ReadBackup(change.KeyPath, change.ValueName));
-                        if (_backups.ContainsKey(key)) continue;
-                        _backups[key] = before[^1];
-                        added.Add(key);
+                        var key = BackupKey(backup.KeyPath, backup.ValueName);
+                        if (_backups.TryAdd(key, backup)) added.Add(key);
                     }
                     SaveBackups();
                 }
 
-                var script = BuildRegScript(changes);
                 writeStarted = true;
-                var result = await PowerShellService.Instance.ExecuteScriptAsync(
-                    script, requireAdministrator: changes.Any(change => RequiresElevation(change.KeyPath)), ScriptTimeout);
-                var success = result.Success && changes.All(Matches);
+                PowerShellResult result;
+                var requireAdmin = changes.Any(change => RequiresElevation(change.KeyPath));
+                if (direct && (!requireAdmin || Elevation.IsAdministrator))
+                {
+                    var change = changes.Single();
+                    result = new PowerShellResult
+                    {
+                        Success = IsOriginal(before[0]) &&
+                            SetRegistryValue(change.KeyPath, change.ValueName, change.Value, change.Kind)
+                    };
+                }
+                else
+                {
+                    var script = string.Concat(before.Zip(changes, (original, change) =>
+                        BuildRegScript([change], AsChange(original))));
+                    result = await PowerShellService.Instance.ExecuteScriptAsync(script, requireAdmin, ScriptTimeout);
+                }
+                if (result.Success && changes.All(Matches))
+                {
+                    RememberWrites(changes);
+                    foreach (var change in changes) Log("apply", change.KeyPath, change.ValueName, true, null);
+                    return true;
+                }
                 foreach (var change in changes)
-                    Log("apply", change.KeyPath, change.ValueName, success, success ? null : result.Error);
-                if (!success) await RollBackAttemptAsync(before, changes, added);
-                return success;
+                    Log("apply", change.KeyPath, change.ValueName, false, result.Error);
+                await RollBackAttemptAsync(before, changes, added);
+                return false;
             }
             catch (Exception ex)
             {
@@ -150,6 +154,7 @@ namespace TweakHub.Services
                 else DiscardNewBackups(added);
                 return false;
             }
+            finally { _mutation.Release(); }
         }
 
         private async Task RollBackAttemptAsync(
@@ -160,21 +165,82 @@ namespace TweakHub.Services
                 var pending = before.Zip(attempted)
                     .Where(pair => !IsOriginal(pair.First) && Matches(pair.Second)).ToList();
                 var script = string.Concat(pending.Select(pair => BuildRegScript([AsChange(pair.First)], pair.Second)));
-                var result = pending.Count == 0 ? new PowerShellResult { Success = true }
-                    : await PowerShellService.Instance.ExecuteScriptAsync(
-                        script, requireAdministrator: pending.Any(pair => RequiresElevation(pair.First.KeyPath)), ScriptTimeout);
-                foreach (var backup in before)
+                if (pending.Count > 0)
+                    await PowerShellService.Instance.ExecuteScriptAsync(
+                        script, pending.Any(pair => RequiresElevation(pair.First.KeyPath)), ScriptTimeout);
+
+                var stillApplied = new List<RegistryValueChange>();
+                var incomplete = new List<RegistryBackup>();
+                foreach (var (backup, change) in before.Zip(attempted))
                 {
                     var restored = IsOriginal(backup);
-                    Log("rollback", backup.KeyPath, backup.ValueName, restored,
-                        restored ? null : "Original state not verified; backup kept. " + result.Error);
-                    if (!restored) added.Remove(BackupKey(backup.KeyPath, backup.ValueName));
+                    Log(restored ? "rollback" : "rollback_incomplete", backup.KeyPath, backup.ValueName, restored,
+                        restored ? null : "Original state not verified; backup kept.");
+                    if (restored) continue;
+                    added.Remove(BackupKey(backup.KeyPath, backup.ValueName));
+                    incomplete.Add(backup);
+                    if (Matches(change)) stillApplied.Add(change);
                 }
                 DiscardNewBackups(added);
+                if (stillApplied.Count > 0) RememberWrites(stillApplied);
+                MarkRollbackIncomplete(incomplete);
             }
             catch (Exception ex)
             {
-                Debug.WriteLine(ex);
+                MarkRollbackIncomplete(before);
+                foreach (var backup in before)
+                    Log("rollback_incomplete", backup.KeyPath, backup.ValueName, false, ex.Message);
+            }
+        }
+
+        private void MarkRollbackIncomplete(IReadOnlyCollection<RegistryBackup> originals)
+        {
+            if (originals.Count == 0) return;
+            lock (_lock)
+            {
+                foreach (var original in originals)
+                    if (_backups.TryGetValue(BackupKey(original.KeyPath, original.ValueName), out var backup))
+                        backup.RollbackIncomplete = true;
+                TrySaveBackups();
+            }
+        }
+
+        internal bool HasIncompleteRollback(string keyPath, string valueName)
+        {
+            lock (_lock)
+                return _backups.GetValueOrDefault(BackupKey(keyPath, valueName))?.RollbackIncomplete == true;
+        }
+
+        internal void RememberWrites(IEnumerable<RegistryValueChange> changes)
+        {
+            lock (_lock)
+            {
+                var updated = changes.Select(change =>
+                {
+                    var backup = _backups[BackupKey(change.KeyPath, change.ValueName)];
+                    var current = new RegistryBackup
+                    {
+                        KeyPath = change.KeyPath, ValueName = change.ValueName,
+                        Existed = change.Value is not null, Kind = change.Kind,
+                        Data = change.Value is null ? null : Encode(Normalize(change.Value), change.Kind)
+                    };
+                    return (Backup: backup, Previous: backup.LastApplied, backup.RollbackIncomplete, Current: current);
+                }).ToList();
+                foreach (var item in updated)
+                {
+                    item.Backup.LastApplied = item.Current;
+                    item.Backup.RollbackIncomplete = false;
+                }
+                try { SaveBackups(); }
+                catch
+                {
+                    foreach (var item in updated)
+                    {
+                        item.Backup.LastApplied = item.Previous;
+                        item.Backup.RollbackIncomplete = item.RollbackIncomplete;
+                    }
+                    throw;
+                }
             }
         }
 
@@ -188,45 +254,96 @@ namespace TweakHub.Services
             }
         }
 
-        private bool Matches(RegistryValueChange change)
+        private bool IsOwnedByActivePreset(RegistryValueChange change) =>
+            ReferenceEquals(this, Instance) &&
+            WindowsUpdatePresetService.IncludesRegistryValue(change.KeyPath, change.ValueName) &&
+            WindowsUpdatePresetService.Instance.HasAnySnapshot;
+
+        internal RegistryValueChange? LastVerifiedWrite(string keyPath, string valueName)
         {
-            var current = ReadBackup(change.KeyPath, change.ValueName);
-            return change.Value is null ? !current.Existed : current.Existed &&
-                current.Kind == change.Kind && ValuesEqual(Decode(current), Normalize(change.Value));
+            lock (_lock)
+                return _backups.GetValueOrDefault(BackupKey(keyPath, valueName))?.LastApplied is { } last
+                    ? AsChange(last) : null;
         }
+
+        internal bool Matches(RegistryValueChange change) =>
+            Matches(ReadBackup(change.KeyPath, change.ValueName), change);
+
+        private static bool Matches(RegistryBackup current, RegistryValueChange change) =>
+            change.Value is null ? !current.Existed : current.Existed &&
+                current.Kind == change.Kind && ValuesEqual(Decode(current), Normalize(change.Value));
+
+        internal RegistryValueChange ReadValue(string keyPath, string valueName) =>
+            AsChange(ReadBackup(keyPath, valueName));
 
         private static RegistryValueChange AsChange(RegistryBackup backup) =>
             new(backup.KeyPath, backup.ValueName, backup.Existed ? Decode(backup) : null, backup.Kind);
 
-        private async Task<(bool Success, string Error)> WriteBackupsAsync(IReadOnlyList<RegistryBackup> targets)
-        {
-            // Values already in the wanted state (for example when UAC was declined on apply) need no elevated script.
-            var changes = targets.Where(backup => !IsOriginal(backup)).Select(AsChange).ToList();
-            var result = changes.Count == 0
-                ? new PowerShellResult { Success = true }
-                : await PowerShellService.Instance.ExecuteScriptAsync(
-                    BuildRegScript(changes), requireAdministrator: changes.Any(change => RequiresElevation(change.KeyPath)), ScriptTimeout);
-            return (result.Success && targets.All(IsOriginal), result.Error);
-        }
+        public Task<bool> RestoreValuesAsync(IReadOnlyCollection<RegistryValueChange> changes) =>
+            RestoreValuesAsync(changes, null);
 
-        public async Task<bool> RestoreValuesAsync(IReadOnlyCollection<RegistryValueChange> changes)
+        internal async Task<bool> RestoreValuesAsync(
+            IReadOnlyCollection<RegistryValueChange> changes, IReadOnlyList<RegistryValueChange>? legacyExpected,
+            bool presetRestore = false)
         {
-            List<RegistryBackup?> backups;
-            lock (_lock) backups = changes.Select(change => _backups.GetValueOrDefault(BackupKey(change.KeyPath, change.ValueName))).ToList();
-            if (backups.Any(backup => backup is null)) return false;
-            var (success, error) = await WriteBackupsAsync(backups!);
-            foreach (var backup in backups)
-                Log("restore", backup!.KeyPath, backup.ValueName, success, success ? null : error);
-            if (success)
+            if (!_mutation.Wait(0)) return false;
+            try
             {
+                if (!presetRestore && changes.Any(IsOwnedByActivePreset)) return false;
+                List<RegistryBackup?> backups;
+                lock (_lock)
+                    backups = changes.Select(change => _backups.GetValueOrDefault(
+                        BackupKey(change.KeyPath, change.ValueName))).ToList();
+                if (backups.Any(backup => backup is null)) return false;
+
+                var pending = new List<(RegistryBackup Original, RegistryValueChange Expected)>();
+                foreach (var backup in backups)
+                {
+                    if (IsOriginal(backup!)) continue;
+                    var expected = backup!.LastApplied is { } last ? AsChange(last) :
+                        legacyExpected?.FirstOrDefault(change => SameLocation(change, AsChange(backup)));
+                    if (expected is null || !Matches(expected))
+                    {
+                        Log("restore_conflict", backup.KeyPath, backup.ValueName, false,
+                            "Current type or data differs from the last verified write, or no write was recorded. Backup kept.");
+                        return false;
+                    }
+                    pending.Add((backup, expected));
+                }
+
+                var script = string.Concat(pending.Select(pair => BuildRegScript([AsChange(pair.Original)], pair.Expected)));
+                var result = pending.Count == 0 ? new PowerShellResult { Success = true } :
+                    await PowerShellService.Instance.ExecuteScriptAsync(script,
+                        pending.Any(pair => RequiresElevation(pair.Original.KeyPath)), ScriptTimeout);
+                var success = result.Success && backups.All(backup => IsOriginal(backup!));
+                foreach (var backup in backups)
+                    Log("restore", backup!.KeyPath, backup.ValueName, success, success ? null : result.Error);
+                if (!success) return false;
+
                 lock (_lock)
                 {
-                    foreach (var backup in backups) _backups.Remove(BackupKey(backup!.KeyPath, backup.ValueName));
-                    SaveBackups();
+                    var removed = backups.Select(backup => (Key: BackupKey(backup!.KeyPath, backup.ValueName), Backup: backup)).ToList();
+                    foreach (var item in removed) _backups.Remove(item.Key);
+                    try { SaveBackups(); }
+                    catch
+                    {
+                        foreach (var item in removed) _backups[item.Key] = item.Backup!;
+                        throw;
+                    }
                 }
+                return true;
             }
-            return success;
+            catch (Exception ex)
+            {
+                foreach (var change in changes) Log("restore", change.KeyPath, change.ValueName, false, ex.Message);
+                return false;
+            }
+            finally { _mutation.Release(); }
         }
+
+        private static bool SameLocation(RegistryValueChange left, RegistryValueChange right) =>
+            string.Equals(BackupKey(left.KeyPath, left.ValueName), BackupKey(right.KeyPath, right.ValueName),
+                StringComparison.OrdinalIgnoreCase);
 
         /// <summary>True when a backed-up value is back to its original state, false when it differs, null without a backup.</summary>
         internal bool? IsAtOriginal(string keyPath, string valueName)
@@ -236,9 +353,7 @@ namespace TweakHub.Services
             return backup is null ? null : IsOriginal(backup);
         }
 
-        private bool IsOriginal(RegistryBackup backup) => backup.Existed
-            ? ValuesEqual(GetRegistryValue(backup.KeyPath, backup.ValueName), Decode(backup))
-            : !RegistryValueExists(backup.KeyPath, backup.ValueName);
+        private bool IsOriginal(RegistryBackup backup) => Matches(AsChange(backup));
 
         /// <summary>
         /// Writes through the .NET registry API: Windows PowerShell 5.1 splits native arguments that hold quotes or end in a
@@ -252,21 +367,23 @@ namespace TweakHub.Services
             {
                 var (hive, subKey) = ScriptHive(ForScript(change.KeyPath));
                 var root = $"[Microsoft.Win32.RegistryKey]::OpenBaseKey({Quote(hive)}, 'Registry64')";
-                if (expected is not null)
+                var name = Quote(change.ValueName);
+                var open = $"{root}.OpenSubKey({Quote(subKey)}, $true)";
+                var create = $"{root}.CreateSubKey({Quote(subKey)})";
+                var write = change.Value is null
+                    ? $"if ($key) {{ $key.DeleteValue({name}, $false) }}"
+                    : $"if (!$key) {{ $key = {create} }}; $key.SetValue({name}, {ScriptValue(change.Value, change.Kind)}, {Quote(change.Kind.ToString())})";
+                script.AppendLine($"$key = {open}");
+                if (expected is null)
+                    script.AppendLine($"try {{ {write} }} finally {{ if ($key) {{ $key.Close() }} }}");
+                else
                 {
-                    var name = Quote(change.ValueName);
                     var exists = $"($key -and ($key.GetValueNames() -contains {name}))";
-                    script.AppendLine($"$key = {root}.OpenSubKey({Quote(subKey)}, $false)");
                     var matches = expected.Value is null ? $"!{exists}"
                         : $"{exists} -and $key.GetValueKind({name}) -eq {Quote(expected.Kind.ToString())} -and " +
                           $"[Collections.StructuralComparisons]::StructuralEqualityComparer.Equals($key.GetValue({name}, $null, 'DoNotExpandEnvironmentNames'), ({ScriptValue(expected.Value, expected.Kind)}))";
-                    script.AppendLine($"$match = {matches}; if ($key) {{ $key.Close() }}; if ($match) {{");
+                    script.AppendLine($"try {{ if ({matches}) {{ {write} }} }} finally {{ if ($key) {{ $key.Close() }} }}");
                 }
-                // A value that is already gone is the state we want.
-                script.AppendLine(change.Value is null
-                    ? $"$key = {root}.OpenSubKey({Quote(subKey)}, $true); if ($key) {{ $key.DeleteValue({Quote(change.ValueName)}, $false); $key.Close() }}"
-                    : $"$key = {root}.CreateSubKey({Quote(subKey)}); $key.SetValue({Quote(change.ValueName)}, {ScriptValue(change.Value, change.Kind)}, {Quote(ScriptKind(change.Kind).ToString())}); $key.Close()");
-                if (expected is not null) script.AppendLine("}");
             }
             return script.ToString();
         }
@@ -284,17 +401,13 @@ namespace TweakHub.Services
             }, parts.Length > 1 ? parts[1] : string.Empty);
         }
 
-        // shortcut: REG_NONE and other rare kinds are written as REG_BINARY with the same bytes; keep them if one ever matters.
-        private static RegistryValueKind ScriptKind(RegistryValueKind kind) => kind is RegistryValueKind.String or RegistryValueKind.ExpandString
-            or RegistryValueKind.DWord or RegistryValueKind.QWord or RegistryValueKind.MultiString ? kind : RegistryValueKind.Binary;
-
         /// <summary>A PowerShell literal of the exact .NET type SetValue needs for the kind; text only ever as a quoted literal.</summary>
-        private static string ScriptValue(object value, RegistryValueKind kind) => ScriptKind(kind) switch
+        private static string ScriptValue(object value, RegistryValueKind kind) => kind switch
         {
             RegistryValueKind.DWord => $"[int]{unchecked((int)Convert.ToInt64(value, CultureInfo.InvariantCulture)).ToString(CultureInfo.InvariantCulture)}",
             RegistryValueKind.QWord => $"[long]{Convert.ToInt64(value, CultureInfo.InvariantCulture).ToString(CultureInfo.InvariantCulture)}",
             RegistryValueKind.MultiString => $"[string[]]@({string.Join(", ", ((IEnumerable<string>)value).Select(PowerShellService.Literal))})",
-            RegistryValueKind.Binary => $"[byte[]][Convert]::FromBase64String('{Convert.ToBase64String((byte[])value)}')",
+            RegistryValueKind.Binary or RegistryValueKind.None => $"[byte[]][Convert]::FromBase64String('{Convert.ToBase64String((byte[])value)}')",
             _ => PowerShellService.Literal(Convert.ToString(value, CultureInfo.InvariantCulture) ?? string.Empty)
         };
 
@@ -360,6 +473,21 @@ namespace TweakHub.Services
             }
         }
 
+        internal bool TryReservePresetValues(IReadOnlyList<RegistryValueChange> changes, Func<bool> hasSnapshot)
+        {
+            if (!_mutation.Wait(0)) return false;
+            try
+            {
+                if (!hasSnapshot() && changes.Any(change => WindowsUpdatePresetService.IsSharedToggle(change.ValueName) &&
+                    (LastVerifiedWrite(change.KeyPath, change.ValueName) is not null ||
+                    IsAtOriginal(change.KeyPath, change.ValueName) == false)))
+                    return false;
+                CreateBackupValues(changes);
+                return true;
+            }
+            finally { _mutation.Release(); }
+        }
+
         /// <summary>Every value TweakHub has changed and can restore.</summary>
         public IReadOnlyList<(string KeyPath, string ValueName)> BackedUpValues
         {
@@ -371,38 +499,14 @@ namespace TweakHub.Services
             lock (_lock) return _backups.ContainsKey(BackupKey(keyPath, valueName));
         }
 
-        public bool RestoreRegistryValue(string keyPath, string valueName)
+        internal Task<bool> RestoreValueAsync(RegistryValueChange expected) => RestoreValuesAsync([expected], [expected]);
+
+        public bool RestoreRegistryValue(string keyPath, string valueName, object? legacyValue = null)
         {
-            var key = BackupKey(keyPath, valueName);
-            RegistryBackup? backup;
-            lock (_lock)
-                if (!_backups.TryGetValue(key, out backup)) return false;
-
-            try
-            {
-                var original = backup.Existed ? Decode(backup) : null;
-                var success = backup.Existed
-                    ? SetRegistryValue(keyPath, valueName, original, backup.Kind) &&
-                      ValuesEqual(GetRegistryValue(keyPath, valueName), original)
-                    : DeleteRegistryValue(keyPath, valueName) && !RegistryValueExists(keyPath, valueName);
-
-                if (success)
-                {
-                    lock (_lock)
-                    {
-                        _backups.Remove(key);
-                        SaveBackups();
-                    }
-                }
-
-                Log("restore", keyPath, valueName, success, success ? null : "Registry restore failed");
-                return success;
-            }
-            catch (Exception ex)
-            {
-                Log("restore", keyPath, valueName, false, ex.Message);
-                return false;
-            }
+            var change = new RegistryValueChange(keyPath, valueName, legacyValue,
+                legacyValue is null ? RegistryValueKind.String : GetValueKind(legacyValue));
+            return Task.Run(() => RestoreValuesAsync([change], legacyValue is null ? null : [change]))
+                .GetAwaiter().GetResult();
         }
 
         public object? GetRegistryValue(string keyPath, string valueName)
@@ -476,24 +580,6 @@ namespace TweakHub.Services
                 Kind = kind,
                 Data = Encode(value, kind)
             };
-        }
-
-        private static bool RegistryValueExists(string keyPath, string valueName)
-        {
-            var (root, subKeyPath) = ParsePath(keyPath);
-            using var key = root.OpenSubKey(subKeyPath);
-            return key?.GetValueNames().Contains(valueName, StringComparer.OrdinalIgnoreCase) == true;
-        }
-
-        private bool DeleteRegistryValue(string keyPath, string valueName)
-        {
-            if (RequiresElevation(keyPath) && !Elevation.IsAdministrator)
-                return RunElevatedReg("delete", keyPath, valueName, null, RegistryValueKind.String);
-
-            var (root, subKeyPath) = ParsePath(keyPath);
-            using var key = root.OpenSubKey(subKeyPath, writable: true);
-            key?.DeleteValue(valueName, false);
-            return true;
         }
 
         // HKCU\Software\Policies is read-only for the user, like the machine hives.
@@ -716,7 +802,7 @@ namespace TweakHub.Services
         private static string? Encode(object? value, RegistryValueKind kind) => kind switch
         {
             RegistryValueKind.MultiString => JsonSerializer.Serialize((string[])(value ?? Array.Empty<string>())),
-            _ when ScriptKind(kind) == RegistryValueKind.Binary => Convert.ToBase64String(value as byte[] ?? []),
+            _ when kind is RegistryValueKind.Binary or RegistryValueKind.None or RegistryValueKind.Unknown => Convert.ToBase64String(value as byte[] ?? []),
             _ => Convert.ToString(value, CultureInfo.InvariantCulture)
         };
 
@@ -725,7 +811,7 @@ namespace TweakHub.Services
             RegistryValueKind.DWord => int.Parse(backup.Data ?? "0", CultureInfo.InvariantCulture),
             RegistryValueKind.QWord => long.Parse(backup.Data ?? "0", CultureInfo.InvariantCulture),
             RegistryValueKind.MultiString => JsonSerializer.Deserialize<string[]>(backup.Data ?? "[]") ?? [],
-            _ when ScriptKind(backup.Kind) == RegistryValueKind.Binary => Convert.FromBase64String(backup.Data ?? string.Empty),
+            _ when backup.Kind is RegistryValueKind.Binary or RegistryValueKind.None or RegistryValueKind.Unknown => Convert.FromBase64String(backup.Data ?? string.Empty),
             _ => backup.Data ?? string.Empty
         };
 
@@ -757,5 +843,7 @@ namespace TweakHub.Services
         public bool Existed { get; set; }
         public RegistryValueKind Kind { get; set; }
         public string? Data { get; set; }
+        public RegistryBackup? LastApplied { get; set; }
+        public bool RollbackIncomplete { get; set; }
     }
 }

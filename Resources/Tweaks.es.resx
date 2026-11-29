@@ -793,7 +793,7 @@ En Home puedes pausar las actualizaciones hasta 5 semanas en Configuración &gt;
     <value>Optimizar la presentación para independent flip</value>
   </data>
   <data name="CategoryOrTweakDescriptionOptimizeFlipModel" xml:space="preserve">
-    <value>Aplica los ajustes de Windows 11 que permiten a los juegos llegar a independent flip con la menor latencia, también en ventana sin bordes: programación de GPU acelerada por hardware, optimizaciones para juegos en ventana (flip model), optimizaciones de pantalla completa activas y Modo de juego. Si multiplane overlay está desactivado, Comprobación de ajustes lo detecta y lo repara. Sustituye a "Desactivar optimizaciones de pantalla completa", que bloquea esta vía. Los demás ajustes de DirectX se conservan; HAGS requiere una GPU y un controlador compatibles.</value>
+    <value>El modo flip independiente configura la programación de GPU acelerada por hardware y las optimizaciones para juegos en ventana y pantalla completa. Conserva los demás ajustes de DirectX. La programación de GPU requiere hardware y controladores compatibles.</value>
   </data>
   <data name="CategoryOrTweakNameLimitBackgroundUpdates" xml:space="preserve">
     <value>Limitar las descargas en segundo plano de Windows Update</value>
@@ -867,4 +867,10 @@ En Home puedes pausar las actualizaciones hasta 5 semanas en Configuración &gt;
   <data name="WindowsBuildUnavailable" xml:space="preserve">
     <value>La compatibilidad con esta compilación de Windows está pendiente de verificación.</value>
   </data>
+  <data name="TogglePresetConflict" xml:space="preserve"><value>Restaura el ajuste predefinido de Windows Update activo antes de cambiar esta opción.</value></data>
+  <data name="PresetToggleConflict" xml:space="preserve"><value>Restaura los ajustes individuales de controladores o metadatos antes de aplicar un ajuste predefinido de Windows Update.</value></data>
+  <data name="FullscreenTweakConflict" xml:space="preserve"><value>Restaura la otra opción de optimización de pantalla completa antes de cambiar esta.</value></data>
+  <data name="RegistryBackupRetained" xml:space="preserve"><value>La copia de seguridad sigue disponible. No se pudo verificar la restauración. El valor del registro puede haber cambiado fuera de TweakHub.</value></data>
+  <data name="AiVisibilityConflict" xml:space="preserve"><value>La directiva de visibilidad de Configuración no se puede ajustar sin afectar a otras páginas.</value></data>
+  <data name="RegistryRollbackIncomplete" xml:space="preserve"><value>La reversión está incompleta. TweakHub ha conservado la copia de seguridad.</value></data>
 </root>

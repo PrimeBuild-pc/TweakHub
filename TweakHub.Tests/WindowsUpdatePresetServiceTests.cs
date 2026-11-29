@@ -32,6 +32,21 @@ public class WindowsUpdatePresetServiceTests
         });
     }
 
+    [TestCase("Default", 0)]
+    [TestCase("Disabled", 3)]
+    [TestCase("Security", 10)]
+    public void RestoreExpectsOnlyValuesWrittenByTheSelectedPreset(string presetName, int setCount)
+    {
+        var preset = Enum.Parse<WindowsUpdatePreset>(presetName);
+        var expected = WindowsUpdatePresetService.ExpectedRegistryValues(preset);
+        Assert.That(expected.Length, Is.EqualTo(WindowsUpdatePresetService.PresetRegistryValues.Length));
+        Assert.That(expected.Count(change => change.Value is not null), Is.EqualTo(setCount));
+        Assert.That(expected.Where(change => change.KeyPath.Contains(@"\UX\")).Select(change => change.Value),
+            Is.All.Null);
+        var shared = expected.Where(change => WindowsUpdatePresetService.IsSharedToggle(change.ValueName));
+        Assert.That(shared.Select(change => change.Value), Is.All.EqualTo(preset == WindowsUpdatePreset.Security ? (object)1 : null));
+    }
+
     [TestCase("Core", true)]
     [TestCase("CoreN", true)]
     [TestCase("CoreSingleLanguage", true)]

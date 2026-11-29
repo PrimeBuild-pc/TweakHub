@@ -21,6 +21,7 @@ public sealed record SecurityCheck(
     public string Title => L.Get($"Security:Check{Id}");
     public string Detail => L.Get($"Security:Check{Id}{Status}") +
         (AdditionalDetail is null ? string.Empty : "\n" + AdditionalDetail);
+    public string StatusLabel => L.Get($"Security:CheckStatus{Status}");
     public bool CanFix => Status == CheckStatus.Failed && FixScript != null;
 }
 

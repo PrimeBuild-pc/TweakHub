@@ -440,12 +440,22 @@ namespace TweakHub.Views
         private async void RestoreCustomTweak_Click(object sender, RoutedEventArgs e)
         {
             if (sender is not Button { DataContext: CustomRegistryTweak tweak }) return;
-            var success = await Task.Run(() => _registryService.RestoreRegistryValue(tweak.RegistryPath, tweak.RegistryKey));
-            RefreshCustomTweakState(tweak);
-            if (success)
-                await AppDialog.ShowAsync(Window.GetWindow(this), tweak.Name, L.Get("Tweaks:RegistryValueRestored"));
-            else
-                await AppDialog.ShowWarningAsync(Window.GetWindow(this), tweak.Name, L.Get("Tweaks:NoBackupAvailable"));
+            try
+            {
+                var value = RegistryService.ParseData(tweak.ValueType, tweak.Data, out var kind);
+                var success = await _registryService.RestoreValueAsync(new(tweak.RegistryPath, tweak.RegistryKey, value, kind));
+                RefreshCustomTweakState(tweak);
+                if (success)
+                    await AppDialog.ShowAsync(Window.GetWindow(this), tweak.Name, L.Get("Tweaks:RegistryValueRestored"));
+                else
+                    await AppDialog.ShowWarningAsync(Window.GetWindow(this), tweak.Name,
+                        L.Get(_registryService.HasBackup(tweak.RegistryPath, tweak.RegistryKey)
+                            ? "Tweaks:RegistryBackupRetained" : "Tweaks:NoBackupAvailable"));
+            }
+            catch (Exception ex) when (ex is ArgumentException or FormatException or OverflowException)
+            {
+                await AppDialog.ShowErrorAsync(Window.GetWindow(this), tweak.Name, ex.Message);
+            }
         }
 
         private void EditCustomTweak_Click(object sender, RoutedEventArgs e)
@@ -514,6 +524,13 @@ namespace TweakHub.Views
                 || !toggle.IsKeyboardFocusWithin) return;
 
             var targetState = toggle.IsOn;
+            var conflict = TweakService.ConflictReason(tweak, targetState);
+            if (conflict.Length > 0)
+            {
+                RevertToggle(toggle, tweak, !targetState);
+                await AppDialog.ShowWarningAsync(Window.GetWindow(this), tweak.Name, conflict);
+                return;
+            }
             // Turning a tweak off restores the captured original, so only applying it needs the risk warning.
             if (targetState && tweak.RiskLevel >= 3 && !await AppDialog.ConfirmAsync(
                     Window.GetWindow(this),
@@ -541,8 +558,13 @@ namespace TweakHub.Views
                     await AppDialog.ShowErrorAsync(
                         Window.GetWindow(this),
                         L.Get("Tweaks:TweakApplicationFailed"),
-                        L.Format("Tweaks:TweakApplicationFailedMessage", tweak.Name));
-                    RevertToggle(toggle, tweak, tweak.Id == "disable_hibernation" ? HibernationService.Instance.IsDisabled : !targetState);
+                        L.Format("Tweaks:TweakApplicationFailedMessage", tweak.Name) +
+                        (TweakService.HasIncompleteRollback(tweak)
+                            ? Environment.NewLine + L.Get("Tweaks:RegistryRollbackIncomplete")
+                            : !targetState && TweakService.HasBackup(tweak)
+                                ? Environment.NewLine + L.Get("Tweaks:RegistryBackupRetained") : string.Empty));
+                    RevertToggle(toggle, tweak, !targetState);
+                    await _tweakService.RefreshTweakStatesAsync();
                 }
                 else
                 {
@@ -626,7 +648,11 @@ namespace TweakHub.Views
             if (tweak.IsUnavailable) return string.Empty;
             var changes = tweak.Type == TweakType.NetworkAdapter
                 ? NetworkAdapterService.PresetChanges()
-                : TweakService.GetCompositeRegistryChanges(tweak.Id);
+                : tweak.Id == "disable_windows_ai_policies"
+                    ? TweakService.WindowsAiChanges()
+                    : TweakService.GetCompositeRegistryChanges(tweak.Id);
+            if (tweak.Id == "disable_windows_ai_policies" && changes[0].Value is null)
+                return L.Get("Tweaks:AiVisibilityConflict");
             if (changes.Count > 0) return string.Join("\n", changes.Select(RegistryService.PreviewCommand));
 
             return tweak.Id switch

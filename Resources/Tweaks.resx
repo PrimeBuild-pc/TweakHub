@@ -835,7 +835,7 @@ On Home you can still pause updates for up to 5 weeks in Settings &gt; Windows U
     <value>Optimize presentation for independent flip</value>
   </data>
   <data name="CategoryOrTweakDescriptionOptimizeFlipModel" xml:space="preserve">
-    <value>Applies the Windows 11 settings that let games reach independent flip with the lowest latency, also in borderless windows: hardware-accelerated GPU scheduling, optimizations for windowed games (flip model), fullscreen optimizations left on, and Game Mode. If multiplane overlay is turned off, Tweak check finds and repairs it. Replaces "Disable fullscreen optimizations", which blocks this path. Other DirectX settings are kept; HAGS needs a GPU and driver that support it.</value>
+    <value>Independent flip configures hardware-accelerated GPU scheduling, optimizations for windowed games and fullscreen optimizations. Other DirectX settings are preserved. GPU scheduling requires compatible hardware and a compatible driver.</value>
   </data>
   <data name="CategoryOrTweakNameLimitBackgroundUpdates" xml:space="preserve">
     <value>Limit background Windows Update downloads</value>
@@ -909,4 +909,10 @@ On Home you can still pause updates for up to 5 weeks in Settings &gt; Windows U
   <data name="WindowsBuildUnavailable" xml:space="preserve">
     <value>Applicability has not been verified on this Windows build.</value>
   </data>
+  <data name="TogglePresetConflict" xml:space="preserve"><value>Restore the active Windows Update preset before changing this setting.</value></data>
+  <data name="PresetToggleConflict" xml:space="preserve"><value>Restore the individual driver or device metadata settings before applying a Windows Update preset.</value></data>
+  <data name="FullscreenTweakConflict" xml:space="preserve"><value>Restore the other fullscreen optimization setting before changing this one.</value></data>
+  <data name="RegistryBackupRetained" xml:space="preserve"><value>The backup is still available. Restore was not verified. The current registry value may have changed outside TweakHub.</value></data>
+  <data name="AiVisibilityConflict" xml:space="preserve"><value>The current Settings page visibility policy can't be adjusted without affecting other pages.</value></data>
+  <data name="RegistryRollbackIncomplete" xml:space="preserve"><value>The rollback is incomplete. TweakHub kept the backup.</value></data>
 </root>

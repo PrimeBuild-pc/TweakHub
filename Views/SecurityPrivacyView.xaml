@@ -34,114 +34,102 @@
 
     <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,8,12,0">
         <StackPanel>
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
+            <!-- Breached password -->
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,6">
+                        <TextBlock DockPanel.Dock="Left" Text="&#xE8D7;" Style="{StaticResource CardIconStyle}"/>
+                        <TextBlock Text="{loc:Loc Security:PasswordTitle}" Style="{StaticResource SectionTitleStyle}" FontSize="16" Margin="0"/>
+                    </DockPanel>
+                    <TextBlock Text="{loc:Loc Security:PasswordDescription}" Style="{StaticResource DescriptionTextStyle}" Margin="0,0,0,12"/>
+                    <PasswordBox x:Name="PasswordInput" KeyDown="PasswordInput_KeyDown" MaxWidth="420"
+                                 HorizontalAlignment="Stretch" Margin="0,0,0,8"
+                                 ui:ControlHelper.PlaceholderText="{loc:Loc Security:PasswordPlaceholder}"
+                                 AutomationProperties.Name="{loc:Loc Security:PasswordPlaceholder}"/>
+                    <Button x:Name="PasswordCheckButton" Click="CheckPassword_Click" HorizontalAlignment="Left"
+                            Style="{StaticResource ModernButtonStyle}" Content="{loc:Loc Security:PasswordCheck}"/>
+                    <DockPanel x:Name="PasswordResult" Margin="0,12,0,0" Visibility="Collapsed">
+                        <TextBlock x:Name="PasswordResultIcon" DockPanel.Dock="Left" Style="{StaticResource IconTextStyle}" FontSize="20" Margin="0,0,10,0"/>
+                        <TextBlock x:Name="PasswordResultText" Style="{StaticResource ValueTextStyle}" AutomationProperties.LiveSetting="Polite"/>
+                    </DockPanel>
+                </StackPanel>
+            </Border>
 
-                <!-- Breached password -->
-                <Border Style="{StaticResource CardStyle}">
-                    <StackPanel>
-                        <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
-                            <TextBlock Text="&#xE8D7;" Style="{StaticResource CardIconStyle}"/>
-                            <TextBlock Text="{loc:Loc Security:PasswordTitle}" Style="{StaticResource SectionTitleStyle}" Margin="0"/>
-                        </StackPanel>
-                        <TextBlock Text="{loc:Loc Security:PasswordDescription}" Style="{StaticResource DescriptionTextStyle}" Margin="0,0,0,12"/>
-                        <DockPanel>
-                            <Button x:Name="PasswordCheckButton" DockPanel.Dock="Right" Click="CheckPassword_Click"
-                                    Style="{StaticResource ModernButtonStyle}" Margin="8,0,0,0" Content="{loc:Loc Security:PasswordCheck}"/>
-                            <PasswordBox x:Name="PasswordInput" KeyDown="PasswordInput_KeyDown"
-                                         ui:ControlHelper.PlaceholderText="{loc:Loc Security:PasswordPlaceholder}"
-                                         AutomationProperties.Name="{loc:Loc Security:PasswordPlaceholder}"/>
-                        </DockPanel>
-                        <StackPanel x:Name="PasswordResult" Orientation="Horizontal" Margin="0,12,0,0" Visibility="Collapsed">
-                            <TextBlock x:Name="PasswordResultIcon" Style="{StaticResource IconTextStyle}" FontSize="20" Margin="0,0,10,0"/>
-                            <TextBlock x:Name="PasswordResultText" Style="{StaticResource ValueTextStyle}" MaxWidth="440"/>
-                        </StackPanel>
-                    </StackPanel>
-                </Border>
-
-                <!-- DNS -->
-                <Border Grid.Column="1" Style="{StaticResource CardStyle}">
-                    <StackPanel>
-                        <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
-                            <TextBlock Text="&#xE774;" Style="{StaticResource CardIconStyle}"/>
-                            <TextBlock Text="{loc:Loc Security:DnsTitle}" Style="{StaticResource SectionTitleStyle}" Margin="0"/>
-                        </StackPanel>
-                        <TextBlock Text="{loc:Loc Security:DnsDescription}" Style="{StaticResource DescriptionTextStyle}" Margin="0,0,0,10"/>
-                        <ItemsControl x:Name="DnsAdaptersList" Margin="0,0,0,10">
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate>
-                                    <Grid Margin="0,2">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="140"/>
-                                            <ColumnDefinition Width="*"/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock Text="{Binding Alias}" Style="{StaticResource LabelTextStyle}" TextTrimming="CharacterEllipsis"/>
-                                        <TextBlock Grid.Column="1" Text="{Binding ServersText}" Style="{StaticResource ValueTextStyle}" FontSize="12"/>
-                                    </Grid>
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
-                        <WrapPanel>
-                            <ComboBox x:Name="DnsPresetBox" Style="{StaticResource FluentDropDownStyle}" Width="230" Margin="0,0,8,8" SelectionChanged="DnsPreset_SelectionChanged"
-                                      AutomationProperties.Name="{loc:Loc Security:DnsTitle}"/>
-                            <TextBox x:Name="CustomDnsInput" Style="{StaticResource FieldInputStyle}" Width="200" Margin="0,0,8,8" Visibility="Collapsed"
-                                     ui:ControlHelper.PlaceholderText="{loc:Loc Security:DnsCustomPlaceholder}"
-                                     AutomationProperties.Name="{loc:Loc Security:DnsCustomPlaceholder}"/>
-                        </WrapPanel>
-                        <WrapPanel>
-                            <Button x:Name="DnsTestButton" Click="TestDns_Click" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,8"
-                                    Content="{loc:Loc Security:DnsTest}"/>
-                            <Button x:Name="DnsApplyButton" Click="ApplyDns_Click" Style="{StaticResource ModernButtonStyle}" Margin="0,0,8,8"
-                                    ToolTip="{loc:Loc Security:RequiresAdministrator}">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xEA18;" Style="{StaticResource IconTextStyle}" Margin="0,0,6,0"/>
-                                    <TextBlock Text="{loc:Loc Security:DnsApply}"/>
-                                </StackPanel>
-                            </Button>
-                            <Button x:Name="DnsRestoreButton" Click="RestoreDns_Click" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,8"
-                                    ToolTip="{loc:Loc Security:RequiresAdministrator}">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE7A7;" Style="{StaticResource IconTextStyle}" Margin="0,0,6,0"/>
-                                    <TextBlock Text="{loc:Loc Security:DnsRestore}"/>
-                                </StackPanel>
-                            </Button>
-                        </WrapPanel>
-                        <TextBlock x:Name="DnsStatusText" Style="{StaticResource DescriptionTextStyle}"/>
-                    </StackPanel>
-                </Border>
-            </Grid>
+            <!-- DNS -->
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,6">
+                        <TextBlock DockPanel.Dock="Left" Text="&#xE774;" Style="{StaticResource CardIconStyle}"/>
+                        <TextBlock Text="{loc:Loc Security:DnsTitle}" Style="{StaticResource SectionTitleStyle}" FontSize="16" Margin="0"/>
+                    </DockPanel>
+                    <TextBlock Text="{loc:Loc Security:DnsDescription}" Style="{StaticResource DescriptionTextStyle}" Margin="0,0,0,10"/>
+                    <ItemsControl x:Name="DnsAdaptersList" Margin="0,0,0,10">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="140"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding Alias}" Style="{StaticResource LabelTextStyle}" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding ServersText}" Style="{StaticResource ValueTextStyle}" FontSize="12"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <WrapPanel>
+                        <ComboBox x:Name="DnsPresetBox" Style="{StaticResource FluentDropDownStyle}" Width="230" Margin="0,0,8,8" SelectionChanged="DnsPreset_SelectionChanged"
+                                  AutomationProperties.Name="{loc:Loc Security:DnsTitle}"/>
+                        <TextBox x:Name="CustomDnsInput" Style="{StaticResource FieldInputStyle}" Width="200" Margin="0,0,8,8" Visibility="Collapsed"
+                                 ui:ControlHelper.PlaceholderText="{loc:Loc Security:DnsCustomPlaceholder}"
+                                 AutomationProperties.Name="{loc:Loc Security:DnsCustomPlaceholder}"/>
+                    </WrapPanel>
+                    <WrapPanel>
+                        <Button x:Name="DnsTestButton" Click="TestDns_Click" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,8"
+                                Content="{loc:Loc Security:DnsTest}"/>
+                        <Button x:Name="DnsApplyButton" Click="ApplyDns_Click" Style="{StaticResource ModernButtonStyle}" Margin="0,0,8,8"
+                                ToolTip="{loc:Loc Security:RequiresAdministrator}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xEA18;" Style="{StaticResource IconTextStyle}" Margin="0,0,6,0"/>
+                                <TextBlock Text="{loc:Loc Security:DnsApply}"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="DnsRestoreButton" Click="RestoreDns_Click" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,8"
+                                ToolTip="{loc:Loc Security:RequiresAdministrator}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE7A7;" Style="{StaticResource IconTextStyle}" Margin="0,0,6,0"/>
+                                <TextBlock Text="{loc:Loc Security:DnsRestore}"/>
+                            </StackPanel>
+                        </Button>
+                    </WrapPanel>
+                    <TextBlock x:Name="DnsStatusText" AutomationProperties.LiveSetting="Polite" Style="{StaticResource DescriptionTextStyle}"/>
+                </StackPanel>
+            </Border>
 
             <!-- Account deletion -->
             <Border Style="{StaticResource CardStyle}">
                 <StackPanel>
-                    <Grid Margin="0,0,0,6">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="&#xE77B;" Style="{StaticResource CardIconStyle}"/>
-                            <TextBlock Text="{loc:Loc Security:AccountsTitle}" Style="{StaticResource SectionTitleStyle}" Margin="0"/>
-                        </StackPanel>
-                        <Button x:Name="AccountsLoadButton" HorizontalAlignment="Right" Click="LoadAccounts_Click" Style="{StaticResource SecondaryButtonStyle}">
+                    <StackPanel Margin="0,0,0,6">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Text="&#xE77B;" Style="{StaticResource CardIconStyle}"/>
+                            <TextBlock Text="{loc:Loc Security:AccountsTitle}" Style="{StaticResource SectionTitleStyle}" FontSize="16" Margin="0"/>
+                        </DockPanel>
+                        <Button x:Name="AccountsLoadButton" HorizontalAlignment="Left" Margin="0,6,0,0" Click="LoadAccounts_Click" Style="{StaticResource SecondaryButtonStyle}">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE896;" Style="{StaticResource IconTextStyle}" Margin="0,0,6,0"/>
                                 <TextBlock x:Name="AccountsLoadText" Text="{loc:Loc Security:AccountsLoad}"/>
                             </StackPanel>
                         </Button>
-                    </Grid>
+                    </StackPanel>
                     <TextBlock Text="{loc:Loc Security:AccountsDescription}" Style="{StaticResource DescriptionTextStyle}" Margin="0,0,0,12"/>
-                    <TextBlock x:Name="AccountsStatusText" Style="{StaticResource DescriptionTextStyle}" Margin="0,0,0,8"/>
-                    <Grid x:Name="AccountsPanel" Visibility="Collapsed">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="250"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-                        <StackPanel Margin="0,0,20,0">
+                    <TextBlock x:Name="AccountsStatusText" AutomationProperties.LiveSetting="Polite" Style="{StaticResource DescriptionTextStyle}" Margin="0,0,0,8"/>
+                    <StackPanel x:Name="AccountsPanel" Visibility="Collapsed">
+                        <StackPanel Margin="0,0,0,12">
                             <TextBlock Text="{loc:Loc Security:AccountsDifficulty}" Style="{StaticResource LabelTextStyle}" Margin="0,0,0,10"/>
                             <StackPanel x:Name="DifficultyChart"/>
                             <TextBlock Text="{loc:Loc Security:ChartFilterHint}" Style="{StaticResource DescriptionTextStyle}" FontSize="11" Margin="0,6,0,0"/>
                         </StackPanel>
-                        <StackPanel Grid.Column="1">
+                        <StackPanel>
                             <TextBox x:Name="AccountSearch" Style="{StaticResource FieldInputStyle}" Margin="0,0,0,10" TextChanged="AccountSearch_TextChanged"
                                      ui:ControlHelper.PlaceholderText="{loc:Loc Security:AccountsSearch}"
                                      AutomationProperties.Name="{loc:Loc Security:AccountsSearch}"/>
@@ -175,17 +163,17 @@
                             </ItemsControl>
                             <TextBlock x:Name="AccountsMoreText" Style="{StaticResource DescriptionTextStyle}" FontSize="11" Margin="0,8,0,0"/>
                         </StackPanel>
-                    </Grid>
+                    </StackPanel>
                 </StackPanel>
             </Border>
 
             <!-- Metadata -->
             <Border Style="{StaticResource CardStyle}">
                 <StackPanel>
-                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
-                        <TextBlock Text="&#xE8EC;" Style="{StaticResource CardIconStyle}"/>
-                        <TextBlock Text="{loc:Loc Security:MetadataTitle}" Style="{StaticResource SectionTitleStyle}" Margin="0"/>
-                    </StackPanel>
+                    <DockPanel Margin="0,0,0,6">
+                        <TextBlock DockPanel.Dock="Left" Text="&#xE8EC;" Style="{StaticResource CardIconStyle}"/>
+                        <TextBlock Text="{loc:Loc Security:MetadataTitle}" Style="{StaticResource SectionTitleStyle}" FontSize="16" Margin="0"/>
+                    </DockPanel>
                     <TextBlock Text="{loc:Loc Security:MetadataDescription}" Style="{StaticResource DescriptionTextStyle}" Margin="0,0,0,12"/>
                     <WrapPanel>
                         <Button x:Name="ExifInstallButton" Click="InstallExifTool_Click" Style="{StaticResource ModernButtonStyle}" Margin="0,0,8,8">
@@ -210,7 +198,7 @@
                         <ui:ProgressRing x:Name="MetadataBusy" Style="{StaticResource LoadingProgressRingStyle}" Visibility="Hidden"
                                          Width="20" Height="20" VerticalAlignment="Top" Margin="4,6,0,0"/>
                     </WrapPanel>
-                    <TextBlock x:Name="MetadataStatusText" Style="{StaticResource DescriptionTextStyle}" Margin="0,0,0,8"/>
+                    <TextBlock x:Name="MetadataStatusText" AutomationProperties.LiveSetting="Polite" Style="{StaticResource DescriptionTextStyle}" Margin="0,0,0,8"/>
                     <DataGrid x:Name="MetadataGrid" Style="{StaticResource TriageGridStyle}" MaxHeight="360" Visibility="Collapsed">
                         <DataGrid.Columns>
                             <DataGridTemplateColumn Width="Auto">

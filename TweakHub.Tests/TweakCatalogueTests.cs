@@ -142,6 +142,10 @@ public class TweakCatalogueTests
         Assert.Multiple(() =>
         {
             Assert.That(changes.Select(change => change.ValueName), Does.Not.Contain("OverlayTestMode"));
+            Assert.That(changes.Select(change => change.ValueName), Does.Not.Contain("AutoGameModeEnabled"));
+            Assert.That(changes.Single(change => change.ValueName == "GameDVR_FSEBehaviorMode").Value,
+                Is.EqualTo(TweakService.OtherFullscreenValue("disable_fullscreen_optimizations")));
+            Assert.That(TweakService.OtherFullscreenValue("optimize_flip_model"), Is.EqualTo(2));
             Assert.That(changes.Single(change => change.ValueName == "HwSchMode").Value, Is.EqualTo(2));
             Assert.That((string)changes.Single(change => change.ValueName == "DirectXUserGlobalSettings").Value!,
                 Does.Contain("SwapEffectUpgradeEnable=1;"));
@@ -209,4 +213,13 @@ public class TweakCatalogueTests
         Assert.That(TweakService.IsServiceStopped("TweakHub-Service-That-Does-Not-Exist"), Is.False);
         Assert.That(TweakService.IsServiceStopped("EventLog"), Is.False, "A running service is not stopped");
     }
+
+    [TestCase(null, "hide:aicomponents")]
+    [TestCase("hide:windowsupdate;about", "hide:windowsupdate;about;aicomponents")]
+    [TestCase("hide:AICOMPONENTS;about", "hide:AICOMPONENTS;about")]
+    [TestCase("showonly:about;aicomponents;bluetooth", "showonly:about;bluetooth")]
+    [TestCase("showonly:about", "showonly:about")]
+    [TestCase("showonly:aicomponents", null)]
+    public void AiVisibilityPreservesUnrelatedPages(string? current, string? expected) =>
+        Assert.That(TweakService.WithAiSettingsPageHidden(current), Is.EqualTo(expected));
 }

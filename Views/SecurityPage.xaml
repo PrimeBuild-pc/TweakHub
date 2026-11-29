@@ -18,24 +18,21 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <Grid Margin="0,0,0,12">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="Auto"/>
-            </Grid.ColumnDefinitions>
-            <StackPanel>
-                <controls:SectionHeading PageTitle="{loc:Loc Tools:SecurityTitle}" Tabs="{Binding ElementName=Tabs}" Margin="0,0,0,6"/>
-                <TextBlock Text="{loc:Loc Tools:SecurityDescription}" Style="{StaticResource PageSubtitleTextStyle}"/>
-            </StackPanel>
-            <Button x:Name="RefreshButton" Grid.Column="1" VerticalAlignment="Bottom" Margin="16,0,0,0"
+        <DockPanel Margin="0,0,0,16" LastChildFill="True">
+            <Button x:Name="RefreshButton" DockPanel.Dock="Right" VerticalAlignment="Top" Margin="12,0,0,0"
                     Style="{StaticResource SecondaryButtonStyle}" Click="Refresh_Click"
-                    AutomationProperties.Name="{loc:Loc Security:Refresh}">
+                    AutomationProperties.Name="{loc:Loc Security:Refresh}" KeyboardNavigation.TabIndex="1">
                 <StackPanel Orientation="Horizontal">
                     <Path Data="{StaticResource RefreshIconGeometry}" Style="{StaticResource ToolbarIconStyle}"/>
                     <TextBlock Text="{loc:Loc Security:Refresh}"/>
                 </StackPanel>
             </Button>
-        </Grid>
+            <StackPanel>
+                <controls:SectionHeading PageTitle="{loc:Loc Tools:SecurityTitle}" Tabs="{Binding ElementName=Tabs}" Margin="0,0,0,6"/>
+                <TextBlock Text="{loc:Loc Tools:SecurityDescription}" Style="{StaticResource PageSubtitleTextStyle}"
+                           TextWrapping="Wrap"/>
+            </StackPanel>
+        </DockPanel>
 
         <TabControl x:Name="Tabs" Grid.Row="1" Style="{StaticResource PaddedTabControl}"
                     ItemContainerStyle="{StaticResource FluentTabItemStyle}" SelectionChanged="Tabs_SelectionChanged">
@@ -44,77 +41,87 @@
             <TabItem Header="{loc:Loc Security:TabOverview}">
                 <Grid>
                     <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,8,12,0">
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="300"/>
-                                <ColumnDefinition Width="*"/>
-                            </Grid.ColumnDefinitions>
-
-                            <Border Style="{StaticResource CardStyle}" VerticalAlignment="Top" Padding="20">
-                                <StackPanel>
-                                    <TextBlock Text="{loc:Loc Security:ScoreTitle}" Style="{StaticResource SectionTitleStyle}"/>
+                        <StackPanel>
+                            <Border Style="{StaticResource CardStyle}" Padding="20" Margin="4,4,4,16">
+                                <UniformGrid Columns="1" SizeChanged="ResponsiveCards_SizeChanged">
+                                    <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
+                                        <TextBlock Text="{loc:Loc Security:ScoreTitle}" Style="{StaticResource SectionTitleStyle}" FontSize="20"/>
+                                        <TextBlock x:Name="ScoreSummary" Style="{StaticResource ValueTextStyle}" Margin="0,0,0,6"/>
+                                        <TextBlock Text="{loc:Loc Security:ScoreHint}" Style="{StaticResource DescriptionTextStyle}"/>
+                                    </StackPanel>
                                     <Grid Width="200" Height="200" HorizontalAlignment="Center">
                                         <Canvas x:Name="ScoreRing" Width="200" Height="200"/>
                                         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False">
-                                            <TextBlock x:Name="ScoreText" Text="–" FontSize="40" FontWeight="SemiBold" HorizontalAlignment="Center"
-                                                       Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                                            <TextBlock x:Name="ScoreText" Text="–" FontSize="40" FontWeight="SemiBold"
+                                                       HorizontalAlignment="Center" Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
                                             <TextBlock x:Name="ScoreLabel" FontSize="12" HorizontalAlignment="Center"
                                                        Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
                                         </StackPanel>
                                     </Grid>
-                                    <TextBlock x:Name="ScoreSummary" Style="{StaticResource DescriptionTextStyle}" HorizontalAlignment="Center"
-                                               TextAlignment="Center" Margin="0,16,0,4"/>
-                                    <TextBlock Text="{loc:Loc Security:ScoreHint}" Style="{StaticResource DescriptionTextStyle}"
-                                               HorizontalAlignment="Center" TextAlignment="Center" FontSize="11"/>
-                                </StackPanel>
+                                </UniformGrid>
                             </Border>
 
-                            <StackPanel Grid.Column="1" Margin="8,0,0,0">
-                                <TextBlock x:Name="LoadErrorText" Foreground="{DynamicResource DangerBrush}" TextWrapping="Wrap"
-                                           Margin="4,0,0,8" Visibility="Collapsed"/>
-                                <ItemsControl x:Name="ChecksList">
-                                    <ItemsControl.ItemTemplate>
-                                        <DataTemplate>
-                                            <Border x:Name="CheckCard" Style="{StaticResource CardStyle}" Padding="16,12" Focusable="True"
-                                                    AutomationProperties.Name="{Binding Title}">
-                                                <Grid>
-                                                    <Grid.ColumnDefinitions>
-                                                        <ColumnDefinition Width="Auto"/>
-                                                        <ColumnDefinition Width="*"/>
-                                                        <ColumnDefinition Width="Auto"/>
-                                                    </Grid.ColumnDefinitions>
-                                                    <TextBlock Style="{StaticResource CheckIconStyle}" Margin="0,0,14,0"/>
-                                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                                        <TextBlock Text="{Binding Title}" FontSize="14" FontWeight="SemiBold"
-                                                                   Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
-                                                        <TextBlock Text="{Binding Detail}" Style="{StaticResource DescriptionTextStyle}" Margin="0,2,0,0"/>
-                                                    </StackPanel>
-                                                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
-                                                        <Button Click="Fix_Click" Style="{StaticResource ModernButtonStyle}" Margin="0,0,8,0"
-                                                                ToolTip="{loc:Loc Security:RequiresAdministrator}">
-                                                            <Button.Visibility>
-                                                                <Binding Path="CanFix">
-                                                                    <Binding.Converter><BooleanToVisibilityConverter/></Binding.Converter>
-                                                                </Binding>
-                                                            </Button.Visibility>
-                                                            <StackPanel Orientation="Horizontal">
-                                                                <TextBlock Text="&#xEA18;" Style="{StaticResource IconTextStyle}" Margin="0,0,6,0"/>
-                                                                <TextBlock Text="{loc:Loc Security:Fix}"/>
-                                                            </StackPanel>
-                                                        </Button>
-                                                        <Button Click="OpenSettings_Click" Style="{StaticResource PreviewIconButtonStyle}"
-                                                                ToolTip="{loc:Loc Security:OpenSettings}"
-                                                                AutomationProperties.Name="{loc:Loc Security:OpenSettings}">
-                                                            <TextBlock Text="&#xE8A7;" Style="{StaticResource IconTextStyle}" FontSize="13"/>
-                                                        </Button>
-                                                    </StackPanel>
-                                                </Grid>
-                                            </Border>
-                                        </DataTemplate>
-                                    </ItemsControl.ItemTemplate>
-                                </ItemsControl>
-                            </StackPanel>
-                        </Grid>
+                            <TextBlock Text="{loc:Loc Security:ProtectionChecksTitle}" Style="{StaticResource SectionTitleStyle}"
+                                       FontSize="16" Margin="4,0,4,8"/>
+                            <TextBlock x:Name="LoadErrorText" Foreground="{DynamicResource DangerBrush}" TextWrapping="Wrap"
+                                       AutomationProperties.LiveSetting="Polite" Margin="4,0,4,8" Visibility="Collapsed"/>
+                            <ItemsControl x:Name="ChecksList">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Focusable="True" AutomationProperties.Name="{Binding Title}">
+                                            <Border.Style>
+                                                <Style TargetType="Border" BasedOn="{StaticResource CardStyle}">
+                                                    <Style.Triggers>
+                                                        <Trigger Property="IsKeyboardFocused" Value="True">
+                                                            <Setter Property="BorderBrush" Value="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                                                        </Trigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Border.Style>
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Title}" Style="{StaticResource SectionTitleStyle}"
+                                                           AutomationProperties.HeadingLevel="Level3" FontSize="14" Margin="0,0,0,6"/>
+                                                <DockPanel Margin="0,0,0,4">
+                                                    <TextBlock DockPanel.Dock="Left" Style="{StaticResource CheckIconStyle}" FontSize="16" Margin="0,0,8,0"/>
+                                                    <TextBlock Text="{Binding StatusLabel}" Style="{StaticResource ValueTextStyle}" FontWeight="SemiBold"/>
+                                                </DockPanel>
+                                                <TextBlock Text="{Binding Detail}" Style="{StaticResource DescriptionTextStyle}"/>
+                                                <WrapPanel Margin="0,6,0,0">
+                                                    <Button Click="Fix_Click" Style="{StaticResource ModernButtonStyle}" Margin="0,4,8,0"
+                                                            ToolTip="{loc:Loc Security:RequiresAdministrator}">
+                                                        <Button.Visibility>
+                                                            <Binding Path="CanFix">
+                                                                <Binding.Converter><BooleanToVisibilityConverter/></Binding.Converter>
+                                                            </Binding>
+                                                        </Button.Visibility>
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <TextBlock Text="&#xEA18;" Style="{StaticResource IconTextStyle}" Margin="0,0,6,0"/>
+                                                            <TextBlock Text="{loc:Loc Security:Fix}"/>
+                                                        </StackPanel>
+                                                    </Button>
+                                                    <Button Click="OpenSettings_Click" Margin="0,4,8,0"
+                                                            AutomationProperties.Name="{loc:Loc Security:OpenSettings}">
+                                                        <Button.Style>
+                                                            <Style TargetType="Button" BasedOn="{StaticResource SecondaryButtonStyle}">
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding SettingsUri}" Value="{x:Null}">
+                                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </Button.Style>
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <TextBlock Text="&#xE8A7;" Style="{StaticResource IconTextStyle}" Margin="0,0,6,0"/>
+                                                            <TextBlock Text="{loc:Loc Security:OpenSettings}"/>
+                                                        </StackPanel>
+                                                    </Button>
+                                                </WrapPanel>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
                     </ScrollViewer>
                     <controls:LoadingOverlay x:Name="OverviewLoading"/>
                 </Grid>
@@ -133,57 +140,53 @@
                             </StackPanel>
                         </Border>
 
-                        <UniformGrid Columns="4">
+                        <UniformGrid Columns="1" SizeChanged="ResponsiveCards_SizeChanged">
                             <Border Style="{StaticResource CardStyle}">
                                 <StackPanel>
                                     <TextBlock x:Name="RealTimeIcon" Text="&#xEA18;" Style="{StaticResource IconTextStyle}" FontSize="22"
                                                HorizontalAlignment="Left" Margin="0,0,0,10"/>
-                                    <TextBlock Text="{loc:Loc Security:RealTimeProtection}" Style="{StaticResource LabelTextStyle}"/>
+                                    <TextBlock Text="{loc:Loc Security:RealTimeProtection}" Style="{StaticResource LabelTextStyle}" TextWrapping="Wrap"/>
                                     <TextBlock x:Name="RealTimeValue" Text="–" FontSize="18" FontWeight="SemiBold"
-                                               Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                                               Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}" TextWrapping="Wrap"/>
                                 </StackPanel>
                             </Border>
                             <Border Style="{StaticResource CardStyle}">
                                 <StackPanel>
                                     <TextBlock x:Name="TamperIcon" Text="&#xE72E;" Style="{StaticResource IconTextStyle}" FontSize="22"
                                                HorizontalAlignment="Left" Margin="0,0,0,10"/>
-                                    <TextBlock Text="{loc:Loc Security:TamperProtection}" Style="{StaticResource LabelTextStyle}"/>
+                                    <TextBlock Text="{loc:Loc Security:TamperProtection}" Style="{StaticResource LabelTextStyle}" TextWrapping="Wrap"/>
                                     <TextBlock x:Name="TamperValue" Text="–" FontSize="18" FontWeight="SemiBold"
-                                               Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                                               Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}" TextWrapping="Wrap"/>
                                 </StackPanel>
                             </Border>
                             <Border Style="{StaticResource CardStyle}">
                                 <StackPanel>
                                     <TextBlock Text="&#xE8F1;" Style="{StaticResource IconTextStyle}" FontSize="22" HorizontalAlignment="Left"
                                                Margin="0,0,0,10" Foreground="{DynamicResource IconBrush}"/>
-                                    <TextBlock Text="{loc:Loc Security:SignatureVersion}" Style="{StaticResource LabelTextStyle}"/>
+                                    <TextBlock Text="{loc:Loc Security:SignatureVersion}" Style="{StaticResource LabelTextStyle}" TextWrapping="Wrap"/>
                                     <TextBlock x:Name="SignatureValue" Text="–" FontSize="18" FontWeight="SemiBold"
-                                               Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                                               Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}" TextWrapping="Wrap"/>
                                 </StackPanel>
                             </Border>
                             <Border Style="{StaticResource CardStyle}">
                                 <StackPanel>
                                     <TextBlock Text="&#xE950;" Style="{StaticResource IconTextStyle}" FontSize="22" HorizontalAlignment="Left"
                                                Margin="0,0,0,10" Foreground="{DynamicResource IconBrush}"/>
-                                    <TextBlock Text="{loc:Loc Security:EngineVersion}" Style="{StaticResource LabelTextStyle}"/>
+                                    <TextBlock Text="{loc:Loc Security:EngineVersion}" Style="{StaticResource LabelTextStyle}" TextWrapping="Wrap"/>
                                     <TextBlock x:Name="EngineValue" Text="–" FontSize="18" FontWeight="SemiBold"
-                                               Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                                               Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}" TextWrapping="Wrap"/>
                                 </StackPanel>
                             </Border>
                         </UniformGrid>
 
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="*"/>
-                            </Grid.ColumnDefinitions>
+                        <UniformGrid Columns="1" SizeChanged="ResponsiveCards_SizeChanged">
                             <Border Style="{StaticResource CardStyle}">
                                 <StackPanel>
                                     <TextBlock Text="{loc:Loc Security:ProtectionAge}" Style="{StaticResource SectionTitleStyle}"/>
                                     <StackPanel x:Name="AgeChart"/>
                                 </StackPanel>
                             </Border>
-                            <Border Grid.Column="1" Style="{StaticResource CardStyle}">
+                            <Border Style="{StaticResource CardStyle}">
                                 <StackPanel>
                                     <TextBlock Text="{loc:Loc Security:Actions}" Style="{StaticResource SectionTitleStyle}"/>
                                     <WrapPanel x:Name="ScanButtons">
@@ -259,7 +262,7 @@
                                     </Button>
                                 </StackPanel>
                             </Border>
-                        </Grid>
+                        </UniformGrid>
 
                         <Border Style="{StaticResource CardStyle}">
                             <StackPanel>
@@ -359,11 +362,7 @@
                         <TextBlock x:Name="FileErrorText" Foreground="{DynamicResource DangerBrush}" TextWrapping="Wrap" Margin="8"
                                    Visibility="Collapsed"/>
 
-                        <Grid x:Name="FileResultPanel" Visibility="Collapsed">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="*"/>
-                            </Grid.ColumnDefinitions>
+                        <UniformGrid x:Name="FileResultPanel" Visibility="Collapsed" Columns="1" SizeChanged="ResponsiveCards_SizeChanged">
                             <Border Style="{StaticResource CardStyle}">
                                 <StackPanel>
                                     <TextBlock x:Name="FileNameText" Style="{StaticResource SectionTitleStyle}" Margin="0" TextTrimming="CharacterEllipsis"/>
@@ -405,14 +404,14 @@
                                     </WrapPanel>
                                 </StackPanel>
                             </Border>
-                            <Border Grid.Column="1" Style="{StaticResource CardStyle}">
+                            <Border Style="{StaticResource CardStyle}">
                                 <StackPanel>
                                     <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
                                         <TextBlock x:Name="SignatureIcon" Style="{StaticResource IconTextStyle}" FontSize="22" Margin="0,0,10,0"/>
                                         <StackPanel>
                                             <TextBlock Text="{loc:Loc Security:Signature}" Style="{StaticResource LabelTextStyle}"/>
                                             <TextBlock x:Name="SignatureStatusText" FontSize="16" FontWeight="SemiBold"
-                                                       Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                                                       Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}" TextWrapping="Wrap"/>
                                         </StackPanel>
                                     </StackPanel>
                                     <Grid x:Name="DetailsGrid">
@@ -423,7 +422,7 @@
                                     </Grid>
                                 </StackPanel>
                             </Border>
-                        </Grid>
+                        </UniformGrid>
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>

@@ -488,9 +488,9 @@ public sealed class PlaybookService
             return await TweakService.Instance.ApplyTweakAsync(builtIn[step.ReferenceId[8..]], step.TargetEnabled);
 
         var tweak = custom[step.ReferenceId[7..]];
-        if (!step.TargetEnabled)
-            return await Task.Run(() => RegistryService.Instance.RestoreRegistryValue(tweak.RegistryPath, tweak.RegistryKey));
         var value = RegistryService.ParseData(tweak.ValueType, tweak.Data, out var kind);
+        if (!step.TargetEnabled)
+            return await RegistryService.Instance.RestoreValueAsync(new(tweak.RegistryPath, tweak.RegistryKey, value, kind));
         return await Task.Run(() => RegistryService.Instance.ApplyValueWithBackup(tweak.RegistryPath, tweak.RegistryKey, value, kind));
     }
 

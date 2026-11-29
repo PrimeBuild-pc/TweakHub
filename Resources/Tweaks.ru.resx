@@ -787,7 +787,7 @@ TweakHub восстанавливает захваченное исходное 
     <value>Оптимизировать вывод кадров для independent flip</value>
   </data>
   <data name="CategoryOrTweakDescriptionOptimizeFlipModel" xml:space="preserve">
-    <value>Применяет параметры Windows 11, которые позволяют играм выйти на independent flip с минимальной задержкой, в том числе в окне без рамки: аппаратное планирование GPU, оптимизации для игр в оконном режиме (flip model), включённая полноэкранная оптимизация, игровой режим. Если multiplane overlay отключён, Проверка твиков находит и исправляет это. Заменяет «Отключить полноэкранную оптимизацию», которая блокирует этот путь. Остальные параметры DirectX сохраняются; для HAGS нужны совместимые GPU и драйвер.</value>
+    <value>Независимый режим flip настраивает аппаратное планирование GPU и оптимизации для игр в оконном и полноэкранном режимах. Остальные настройки DirectX сохраняются. Для планирования GPU нужны совместимые оборудование и драйвер.</value>
   </data>
   <data name="CategoryOrTweakNameLimitBackgroundUpdates" xml:space="preserve">
     <value>Ограничить фоновые загрузки Центра обновления Windows</value>
@@ -861,4 +861,10 @@ TweakHub восстанавливает захваченное исходное 
   <data name="WindowsBuildUnavailable" xml:space="preserve">
     <value>Применимость к этой сборке Windows ещё не проверена.</value>
   </data>
+  <data name="TogglePresetConflict" xml:space="preserve"><value>Восстановите активный профиль Центра обновления Windows, прежде чем менять этот параметр.</value></data>
+  <data name="PresetToggleConflict" xml:space="preserve"><value>Восстановите отдельные настройки драйверов или метаданных устройств перед применением профиля Центра обновления Windows.</value></data>
+  <data name="FullscreenTweakConflict" xml:space="preserve"><value>Восстановите другой параметр полноэкранной оптимизации, прежде чем менять этот.</value></data>
+  <data name="RegistryBackupRetained" xml:space="preserve"><value>Резервная копия сохранена. Восстановление не подтверждено. Значение реестра могло измениться за пределами TweakHub.</value></data>
+  <data name="AiVisibilityConflict" xml:space="preserve"><value>Текущую политику видимости страниц «Параметров» нельзя изменить без влияния на другие страницы.</value></data>
+  <data name="RegistryRollbackIncomplete" xml:space="preserve"><value>Откат не завершён. TweakHub сохранил резервную копию.</value></data>
 </root>
