@@ -1,0 +1,758 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AutomatedScriptsPageAutomatedScripts" xml:space="preserve">
+    <value>Automatyczne skrypty</value>
+  </data>
+  <data name="AutomatedScriptsPageView" xml:space="preserve">
+    <value>Widok</value>
+  </data>
+  <data name="AutomatedScriptsPageDetails" xml:space="preserve">
+    <value>Szczegóły</value>
+  </data>
+  <data name="AutomatedScriptsPageCopy" xml:space="preserve">
+    <value>Kopiuj</value>
+  </data>
+  <data name="AutomatedScriptsPageStop" xml:space="preserve">
+    <value>Zatrzymaj</value>
+  </data>
+  <data name="AutomatedScriptsPageExport" xml:space="preserve">
+    <value>Eksport</value>
+  </data>
+  <data name="AutomatedScriptsPageEdit" xml:space="preserve">
+    <value>Edycja</value>
+  </data>
+  <data name="AutomatedScriptsPageDelete" xml:space="preserve">
+    <value>Usuń</value>
+  </data>
+  <data name="AutomatedScriptsPageAutomatedScripts2" xml:space="preserve">
+    <value>Automatyczne skrypty</value>
+  </data>
+  <data name="AutomatedScriptsPageRunMaintenanceCommandsAndManage" xml:space="preserve">
+    <value>Uruchom polecenia obsługi technicznej i zarządzaj własnymi skryptami PowerShell lub CMD.</value>
+  </data>
+  <data name="AutomatedScriptsPageImport" xml:space="preserve">
+    <value>Importuj pliki skryptu</value>
+  </data>
+  <data name="AutomatedScriptsPageNewScript" xml:space="preserve">
+    <value>Nowy skrypt</value>
+  </data>
+  <data name="winget_Name" xml:space="preserve">
+    <value>Instalacja lub naprawa WinGet</value>
+  </data>
+  <data name="winget_Description" xml:space="preserve">
+    <value>Instaluje lub naprawia Microsoft WinGet, zatwierdza swoje źródła i weryfikuje prawdziwe wyszukiwanie pakietów przed zgłoszeniem sukcesu.</value>
+  </data>
+  <data name="winget_Category" xml:space="preserve">
+    <value>Menedżer pakietów</value>
+  </data>
+  <data name="winget_Execute" xml:space="preserve">
+    <value>Wykonaj</value>
+  </data>
+  <data name="winget_Confirmation" xml:space="preserve">
+    <value>Zainstaluj lub napraw Microsoft WinGet i zresetuj jego źródła tylko w przypadku awarii bezpieczniejszych etapów naprawy?</value>
+  </data>
+  <data name="gaming_runtimes_Name" xml:space="preserve">
+    <value>Zainstaluj czas gry</value>
+  </data>
+  <data name="gaming_runtimes_Description" xml:space="preserve">
+    <value>Zainstaluj oficjalne pakiety Visual C + +, legacy DirectX, OpenAL, XNA i NVIDIA PhysX runtime poprzez WinGet.</value>
+  </data>
+  <data name="gaming_runtimes_Category" xml:space="preserve">
+    <value>Gry</value>
+  </data>
+  <data name="gaming_runtimes_Confirmation" xml:space="preserve">
+    <value>Wymaga to WinGet i instaluje lub aktualizuje x86 / x64 Visual C + + runtimes, odziedziczone komponenty DirectX, OpenAL, XNA i aktualne / dotychczasowe PhysX. Kontynuować?</value>
+  </data>
+  <data name="dotnet_developer_setup_Name" xml:space="preserve">
+    <value>Zainstaluj. NET Developer Environment</value>
+  </data>
+  <data name="dotnet_developer_setup_Description" xml:space="preserve">
+    <value>Zainstaluj Git, NET 10 SDK i Visual Studio Community 2022 z. NET pracy pulpitu.</value>
+  </data>
+  <data name="dotnet_developer_setup_Category" xml:space="preserve">
+    <value>Rozwój</value>
+  </data>
+  <data name="dotnet_developer_setup_Confirmation" xml:space="preserve">
+    <value>Jest to duży pobierz i może zająć dużo czasu. Wizualne Studio Wspólnoty ograniczenia licencyjne zastosowanie. Kontynuować?</value>
+  </data>
+  <data name="change_local_password_Name" xml:space="preserve">
+    <value>Zmień hasło lokalnego konta</value>
+  </data>
+  <data name="change_local_password_Description" xml:space="preserve">
+    <value>Otwórz widoczny terminal administratora i bezpiecznie wyślij nowe hasło do lokalnego konta bieżącego.</value>
+  </data>
+  <data name="change_local_password_Confirmation" xml:space="preserve">
+    <value>Widzialny terminal administratora poprosi o dwa razy nowe hasło. Wpisane hasła są ukryte. To obsługuje tylko lokalne konta Windows.</value>
+  </data>
+  <data name="ctt_winutil_Name" xml:space="preserve">
+    <value>Narzędzie CTT - Winutil</value>
+  </data>
+  <data name="ctt_winutil_Description" xml:space="preserve">
+    <value>Pobierz i uruchom bieżący skrypt narzędzi Chris Titus Tech Windows.</value>
+  </data>
+  <data name="ctt_winutil_Category" xml:space="preserve">
+    <value>Narzędzia</value>
+  </data>
+  <data name="ctt_winutil_Execute" xml:space="preserve">
+    <value>Biegnij!</value>
+  </data>
+  <data name="dism_sfc_chkdsk_Name" xml:space="preserve">
+    <value>DISM + SFC + CHKDSK Naprawa systemu</value>
+  </data>
+  <data name="dism_sfc_chkdsk_Description" xml:space="preserve">
+    <value>Napraw pliki obrazkowe i systemowe systemu Windows, a następnie skanuj napęd systemowy w poszukiwaniu błędów systemu plików.</value>
+  </data>
+  <data name="dism_sfc_chkdsk_Category" xml:space="preserve">
+    <value>Naprawa</value>
+  </data>
+  <data name="dism_sfc_chkdsk_Execute" xml:space="preserve">
+    <value>Uruchom naprawę</value>
+  </data>
+  <data name="dism_sfc_chkdsk_Confirmation" xml:space="preserve">
+    <value>Naprawa systemu może trwać 15 minut. Nie zamykaj TweakHub podczas jego pracy.</value>
+  </data>
+  <data name="dism_sfc_chkdsk_CompletionNote" xml:space="preserve">
+    <value>Po naprawie zaleca się ponowne uruchomienie.</value>
+  </data>
+  <data name="component_cleanup_Name" xml:space="preserve">
+    <value>Oczyszczanie składów</value>
+  </data>
+  <data name="component_cleanup_Description" xml:space="preserve">
+    <value>Usuń zastąpione wersje komponentu Windows, aby odzyskać przestrzeń dyskową.</value>
+  </data>
+  <data name="component_cleanup_Category" xml:space="preserve">
+    <value>Konserwacja</value>
+  </data>
+  <data name="component_cleanup_Execute" xml:space="preserve">
+    <value>Uruchom czyszczenie</value>
+  </data>
+  <data name="component_cleanup_Confirmation" xml:space="preserve">
+    <value>Usuwa zastąpione komponenty systemu Windows. Kontynuować?</value>
+  </data>
+  <data name="network_reset_Name" xml:space="preserve">
+    <value>Reset stosu sieciowego</value>
+  </data>
+  <data name="network_reset_Description" xml:space="preserve">
+    <value>Flush DNS i zresetować Winsock i TCP / IP do naprawy trwałych problemów sieciowych.</value>
+  </data>
+  <data name="network_reset_Category" xml:space="preserve">
+    <value>Sieć</value>
+  </data>
+  <data name="network_reset_Execute" xml:space="preserve">
+    <value>Uruchom Reset</value>
+  </data>
+  <data name="network_reset_Confirmation" xml:space="preserve">
+    <value>Może to wpływać na ustawienia statyczne sieci i wymaga ponownego uruchomienia. Kontynuować?</value>
+  </data>
+  <data name="network_reset_CompletionNote" xml:space="preserve">
+    <value>Przywróć Windows przed przetestowaniem połączenia.</value>
+  </data>
+  <data name="windows_update_reset_Name" xml:space="preserve">
+    <value>Windows Update Składniki Reset</value>
+  </data>
+  <data name="windows_update_reset_Description" xml:space="preserve">
+    <value>Odtworzyć Windows Update pobierania i katalogowania buforów, gdy aktualizacje są zablokowane.</value>
+  </data>
+  <data name="windows_update_reset_Category" xml:space="preserve">
+    <value>Naprawa</value>
+  </data>
+  <data name="windows_update_reset_Execute" xml:space="preserve">
+    <value>Uruchom Reset</value>
+  </data>
+  <data name="windows_update_reset_Confirmation" xml:space="preserve">
+    <value>To oczyszcza buforowane pobieranie aktualizacji i aktualizację historii pokazane w Ustawienia. Kontynuować?</value>
+  </data>
+  <data name="empty_standby_list_Name" xml:space="preserve">
+    <value>Pusta lista stanu gotowości</value>
+  </data>
+  <data name="empty_standby_list_Description" xml:space="preserve">
+    <value>Użyj Microsoft RAMMap do opróżnienia pamięci podręcznej tylko podczas diagnozowania mierzonego problemu z pamięcią.</value>
+  </data>
+  <data name="empty_standby_list_Category" xml:space="preserve">
+    <value>Pamięć</value>
+  </data>
+  <data name="empty_standby_list_Execute" xml:space="preserve">
+    <value>Uruchom raz</value>
+  </data>
+  <data name="empty_standby_list_Confirmation" xml:space="preserve">
+    <value>Cached RAM jest uwalniany automatycznie, gdy aplikacje go potrzebują. Usuwanie go rutynowo nie poprawia wydajności FPS lub PC i może sprawić, że gry ładują się wolniej. Kontynuuj tylko dla udokumentowanego problemu z listą standby- list.</value>
+  </data>
+  <data name="remove_windows_ai_Name" xml:space="preserve">
+    <value>Windows AI - Wyłącz i usuń</value>
+  </data>
+  <data name="remove_windows_ai_Description" xml:space="preserve">
+    <value>Wyłącz politykę Windows AI i usuń dostępne pakiety Copilot / CoreAI i Recall.</value>
+  </data>
+  <data name="remove_windows_ai_Category" xml:space="preserve">
+    <value>Prywatność</value>
+  </data>
+  <data name="remove_windows_ai_Execute" xml:space="preserve">
+    <value>Biegnij!</value>
+  </data>
+  <data name="remove_windows_ai_Confirmation" xml:space="preserve">
+    <value>Usuwa pakiety i wyłącza funkcje. Jest to częściowo nieodwracalne i TweakHub nie może zagwarantować automatycznej reinstalacji. Kontynuować?</value>
+  </data>
+  <data name="adobe_hosts_block_Name" xml:space="preserve">
+    <value>Adobe URL Block List - Włącz</value>
+  </data>
+  <data name="adobe_hosts_block_Description" xml:space="preserve">
+    <value>Dodaj zachowaną listę designów Ruddernation Adobe block do pliku hostów wewnątrz znaczników TweakHub.</value>
+  </data>
+  <data name="adobe_hosts_block_Category" xml:space="preserve">
+    <value>Prywatność</value>
+  </data>
+  <data name="adobe_hosts_block_Execute" xml:space="preserve">
+    <value>Włącz</value>
+  </data>
+  <data name="adobe_hosts_block_Confirmation" xml:space="preserve">
+    <value>Pobiera listę trzech stron i bloki pasujące do systemu Adobe hosts. Kontynuować?</value>
+  </data>
+  <data name="adobe_hosts_unblock_Name" xml:space="preserve">
+    <value>Adobe URL Block List - Usuń</value>
+  </data>
+  <data name="adobe_hosts_unblock_Description" xml:space="preserve">
+    <value>Usuwa tylko blok hosts- file poprzednio dodany pomiędzy znacznikami TweakHub.</value>
+  </data>
+  <data name="adobe_hosts_unblock_Category" xml:space="preserve">
+    <value>Prywatność</value>
+  </data>
+  <data name="adobe_hosts_unblock_Execute" xml:space="preserve">
+    <value>Usuń</value>
+  </data>
+  <data name="adobe_hosts_unblock_Confirmation" xml:space="preserve">
+    <value>Usuń blok Adobe TweakHub z pliku hostów?</value>
+  </data>
+  <data name="CompletedOnThisPc" xml:space="preserve">
+    <value>Zakończone na tym PC: {0}</value>
+  </data>
+  <data name="ImportFilter" xml:space="preserve">
+    <value>Skrypty (*.ps1;*.cmd;*.bat)|*.ps1;*.cmd;*.bat</value>
+  </data>
+  <data name="PowerShellFilter" xml:space="preserve">
+    <value>PowerShell (*.ps1)|*.ps1</value>
+  </data>
+  <data name="CmdFilter" xml:space="preserve">
+    <value>CMD (*.cmd)|*.cmd</value>
+  </data>
+  <data name="AdministratorScript" xml:space="preserve">
+    <value>Skrypt administratora</value>
+  </data>
+  <data name="AdministratorScriptMessage" xml:space="preserve">
+    <value>Uruchom '{0}' z uprawnieniami administratora?</value>
+  </data>
+  <data name="Run" xml:space="preserve">
+    <value>Biegnij!</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Anuluj</value>
+  </data>
+  <data name="CustomScriptCompleted" xml:space="preserve">
+    <value>Skrypt ukończony w {0:F1} s.</value>
+  </data>
+  <data name="CustomScriptFailed" xml:space="preserve">
+    <value>Skrypt nie powiódł się (wyjście {0}) po {1:F1} s.</value>
+  </data>
+  <data name="CreateCustomScript" xml:space="preserve">
+    <value>Utwórz własny skrypt</value>
+  </data>
+  <data name="EditCustomScript" xml:space="preserve">
+    <value>Edytuj własny skrypt</value>
+  </data>
+  <data name="EnterScriptName" xml:space="preserve">
+    <value>Wprowadź nazwę skryptu</value>
+  </data>
+  <data name="CmdBatch" xml:space="preserve">
+    <value>CMD Nr serii</value>
+  </data>
+  <data name="RequiresAdministrator" xml:space="preserve">
+    <value>Wymaga administratora</value>
+  </data>
+  <data name="Create" xml:space="preserve">
+    <value>Utwórz</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Zapisz</value>
+  </data>
+  <data name="InvalidScript" xml:space="preserve">
+    <value>Nieprawidłowy skrypt</value>
+  </data>
+  <data name="NameRequired" xml:space="preserve">
+    <value>Wymagane nazwisko.</value>
+  </data>
+  <data name="ScriptCreated" xml:space="preserve">
+    <value>Skrypt</value>
+  </data>
+  <data name="ScriptUpdated" xml:space="preserve">
+    <value>Zaktualizowany skrypt</value>
+  </data>
+  <data name="ScriptCreatedMessage" xml:space="preserve">
+    <value>Skrypt '{0}' został z powodzeniem utworzony.</value>
+  </data>
+  <data name="ScriptUpdatedMessage" xml:space="preserve">
+    <value>Skrypt '{0}' został pomyślnie zaktualizowany.</value>
+  </data>
+  <data name="ScriptRunning" xml:space="preserve">
+    <value>Uruchomienie skryptu</value>
+  </data>
+  <data name="StopBeforeDeleting" xml:space="preserve">
+    <value>Zatrzymaj skrypt zanim go usuniesz.</value>
+  </data>
+  <data name="ConfirmDelete" xml:space="preserve">
+    <value>Potwierdź usunięcie</value>
+  </data>
+  <data name="ConfirmDeleteMessage" xml:space="preserve">
+    <value>Czy na pewno chcesz usunąć skrypt '{0}'?
+
+Działania tego nie da się cofnąć.</value>
+  </data>
+  <data name="ScriptDeleted" xml:space="preserve">
+    <value>Skrypt usunięty</value>
+  </data>
+  <data name="ScriptDeletedMessage" xml:space="preserve">
+    <value>Skrypt '{0}' został usunięty.</value>
+  </data>
+  <data name="ScriptLoadError" xml:space="preserve">
+    <value># Błąd podczas wczytywania skryptu:
+{0}</value>
+  </data>
+  <data name="WingetScriptMissingPreview" xml:space="preserve">
+    <value># WinGetInstall.ps1 nie znaleziono w folderze Skrypt.</value>
+  </data>
+  <data name="Install" xml:space="preserve">
+    <value>Zainstaluj</value>
+  </data>
+  <data name="InstallationError" xml:space="preserve">
+    <value>Błąd instalacji</value>
+  </data>
+  <data name="WingetScriptNotFound" xml:space="preserve">
+    <value>Nie znaleziono WinGetInstall.ps1.</value>
+  </data>
+  <data name="InstallingWinget" xml:space="preserve">
+    <value>Instalacja lub naprawa WinGet</value>
+  </data>
+  <data name="RunningWingetScript" xml:space="preserve">
+    <value>Uruchomienie zweryfikowanego skryptu naprawczego WinGet...</value>
+  </data>
+  <data name="InstallationComplete" xml:space="preserve">
+    <value>WinGet zweryfikowany</value>
+  </data>
+  <data name="InstallationFailed" xml:space="preserve">
+    <value>Instalacja nie powiodła się</value>
+  </data>
+  <data name="WingetInstallationFailed" xml:space="preserve">
+    <value>Naprawa WinGet nie powiodła się.
+
+{0}
+{1}</value>
+  </data>
+  <data name="RunningCommands" xml:space="preserve">
+    <value>Uruchomienie poleceń. Nie zamykaj TweakHub...</value>
+  </data>
+  <data name="LogSaveFailed" xml:space="preserve">
+    <value>Nie można zapisać dziennika: {0}</value>
+  </data>
+  <data name="CompletedSuccessfully" xml:space="preserve">
+    <value>Ukończone pomyślnie.</value>
+  </data>
+  <data name="FailedExitCode" xml:space="preserve">
+    <value>Nie udało się z kodem wyjścia {0}.</value>
+  </data>
+  <data name="BuiltInResult" xml:space="preserve">
+    <value>{0}
+{1}
+
+{2}
+
+Log: {3}</value>
+  </data>
+  <data name="Complete" xml:space="preserve">
+    <value>Kompletny</value>
+  </data>
+  <data name="Failed" xml:space="preserve">
+    <value>Nieudane</value>
+  </data>
+  <data name="NamedScriptFailed" xml:space="preserve">
+    <value>{0} nie powiodło się</value>
+  </data>
+  <data name="CurrentUser" xml:space="preserve">
+    <value>Aktualny użytkownik</value>
+  </data>
+  <data name="Administrator" xml:space="preserve">
+    <value>Administrator</value>
+  </data>
+  <data name="Execute" xml:space="preserve">
+    <value>Wykonaj</value>
+  </data>
+  <data name="AppsFolder" xml:space="preserve">
+    <value>Katalog aplikacji</value>
+  </data>
+  <data name="NewPlaybook" xml:space="preserve">
+    <value>Nowy podręcznik</value>
+  </data>
+  <data name="Playbooks" xml:space="preserve">
+    <value>Podręczniki</value>
+  </data>
+  <data name="PlaybooksDescription" xml:space="preserve">
+    <value>Zapisz tę konfigurację PC za jednym kliknięciem i nałóż ją ponownie po ponownym zainstalowaniu lub na innym PC: plan zasilania, zmiany, przerwanie i ustawienia USB, urządzenia wyłączone, aplikacje i skrypty.</value>
+  </data>
+  <data name="BuiltInScripts" xml:space="preserve">
+    <value>Built- in skrypty</value>
+  </data>
+  <data name="CustomScripts" xml:space="preserve">
+    <value>Skrypty własne</value>
+  </data>
+  <data name="DeletePlaybook" xml:space="preserve">
+    <value>Usuń podręcznik</value>
+  </data>
+  <data name="DeletePlaybookMessage" xml:space="preserve">
+    <value>Usuń podręcznik odtwarzania {0}?</value>
+  </data>
+  <data name="PlaybookCannotRun" xml:space="preserve">
+    <value>Playbook nie może być uruchomiony</value>
+  </data>
+  <data name="PlaybookMissingReference" xml:space="preserve">
+    <value>Brak numeru referencyjnego: {0}</value>
+  </data>
+  <data name="PlaybookInvalidWinget" xml:space="preserve">
+    <value>Nieprawidłowy pakiet WinGet ID: {0}</value>
+  </data>
+  <data name="PlaybookEmpty" xml:space="preserve">
+    <value>Dodaj co najmniej jeden krok.</value>
+  </data>
+  <data name="PlaybookRunConfirmation" xml:space="preserve">
+    <value>Przegląd zamówionych kroków przed uruchomieniem. Egzekucja zatrzymuje się na pierwszej awarii.
+
+{0}</value>
+  </data>
+  <data name="PlaybookRunResult" xml:space="preserve">
+    <value>Ukończony {0} stopni {1}.
+Log: {2}</value>
+  </data>
+  <data name="CreatePlaybook" xml:space="preserve">
+    <value>Utwórz podręcznik</value>
+  </data>
+  <data name="EditPlaybook" xml:space="preserve">
+    <value>Edytuj podręcznik</value>
+  </data>
+  <data name="PlaybookName" xml:space="preserve">
+    <value>Nazwa podręcznika</value>
+  </data>
+  <data name="PlaybookDescription" xml:space="preserve">
+    <value>Opis</value>
+  </data>
+  <data name="PlaybookInvalid" xml:space="preserve">
+    <value>Nieprawidłowy podręcznik</value>
+  </data>
+  <data name="MoveUp" xml:space="preserve">
+    <value>Przesuń w górę</value>
+  </data>
+  <data name="MoveDown" xml:space="preserve">
+    <value>Przesuń w dół</value>
+  </data>
+  <data name="RemoveStep" xml:space="preserve">
+    <value>Usuń</value>
+  </data>
+  <data name="TweakTargetEnabled" xml:space="preserve">
+    <value>Włącz ten przycisk (czysty, aby go przywrócić)</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>Dodaj</value>
+  </data>
+  <data name="PlaybookStepCount" xml:space="preserve">
+    <value>Etapy {0}</value>
+  </data>
+  <data name="PlaybookTweakSummary" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="PlaybookEnable" xml:space="preserve">
+    <value>Włącz</value>
+  </data>
+  <data name="PlaybookRestore" xml:space="preserve">
+    <value>Przywróć</value>
+  </data>
+  <data name="FavoriteScript" xml:space="preserve">
+    <value>Przełączanie ulubionych skryptów</value>
+  </data>
+  <data name="ScriptFileImportDescription" xml:space="preserve">
+    <value>Importuj pliki skryptowe odczytuje.ps1,.cmd lub.bat do nowych skryptów niestandardowych. Nie uruchamia ich, nie kopiuje plików źródłowych lub importuje profil TweakHub.</value>
+  </data>
+  <data name="ScriptFilesImported" xml:space="preserve">
+    <value>Zaimportowane pliki skryptu</value>
+  </data>
+  <data name="ScriptFilesImportedMessage" xml:space="preserve">
+    <value>Importowane pliki skryptów niestandardowych {0}. Przeglądaj je przed uruchomieniem.</value>
+  </data>
+  <data name="ScriptImportFailed" xml:space="preserve">
+    <value>Import skryptu nie powiódł się</value>
+  </data>
+  <data name="ScriptFileTooLarge" xml:space="preserve">
+    <value>{0} przekracza 1 limit skryptu MB.</value>
+  </data>
+  <data name="ScriptFileTypeUnsupported" xml:space="preserve">
+    <value>{0} nie jest obsługiwanym plikiem.ps1,.cmd lub.bat.</value>
+  </data>
+  <data name="microsoft_store_repair_Name" xml:space="preserve">
+    <value>Napraw sklep Microsoft</value>
+  </data>
+  <data name="microsoft_store_repair_Description" xml:space="preserve">
+    <value>Naprawi rejestrację pamięci podręcznej i pakietu, a następnie weryfikuje, że Microsoft Store może uruchomić.</value>
+  </data>
+  <data name="microsoft_store_repair_Confirmation" xml:space="preserve">
+    <value>Może to zresetować rejestrację pamięci podręcznej i pakietu Microsoft Store. Instalowane aplikacje i zakupy są zachowane. Kontynuować?</value>
+  </data>
+  <data name="gaming_services_repair_Name" xml:space="preserve">
+    <value>Napraw usługi gry Xbox</value>
+  </data>
+  <data name="gaming_services_repair_Description" xml:space="preserve">
+    <value>Biega Microsoft podpisane narzędzie do naprawy usług gry, naprawy powiązanych pakietów, w razie potrzeby, i weryfikuje usługi.</value>
+  </data>
+  <data name="gaming_services_repair_Confirmation" xml:space="preserve">
+    <value>To pobiera i uruchamia podpisane przez firmę Microsoft narzędzie do naprawy usług gry i może zresetować pakiety aplikacji Gaming Services i Xbox. Kontynuować?</value>
+  </data>
+  <data name="print_spooler_repair_Name" xml:space="preserve">
+    <value>Naprawa Spooler drukowania</value>
+  </data>
+  <data name="print_spooler_repair_Description" xml:space="preserve">
+    <value>Przywraca spooler drukowania, oczyszcza utkwione zadania drukowania i weryfikuje obsługę i kolejkę.</value>
+  </data>
+  <data name="print_spooler_repair_Confirmation" xml:space="preserve">
+    <value>To zatrzymuje drukowanie na krótko i usuwa wszystkie zadania drukowania oczekujące na wydruk z lokalnej kolejki. Kontynuować?</value>
+  </data>
+  <data name="onedrive_repair_Name" xml:space="preserve">
+    <value>Napraw OneDrive</value>
+  </data>
+  <data name="onedrive_repair_Description" xml:space="preserve">
+    <value>Resetuje zainstalowany klient OneDrive, ponownie uruchamia go i sprawdza, czy jego proces jest uruchomiony.</value>
+  </data>
+  <data name="onedrive_repair_Confirmation" xml:space="preserve">
+    <value>To resetuje klienta OneDrive i restartuje synchronizację. Chmura i lokalne pliki są zachowane. Kontynuować?</value>
+  </data>
+  <data name="wsl_setup_Name" xml:space="preserve">
+    <value>Konfiguracja WSL 2 i Ubuntu</value>
+  </data>
+  <data name="wsl_setup_Description" xml:space="preserve">
+    <value>Włącza wymagane funkcje systemu Windows, uaktualnia WSL, wybiera WSL 2 i instaluje Ubuntu, gdy brakuje.</value>
+  </data>
+  <data name="wsl_setup_Confirmation" xml:space="preserve">
+    <value>Umożliwia to Windows Subsystem dla platformy Linux i Virtual Machine Platform, aktualizacje WSL i instaluje Ubuntu w razie potrzeby. Kontynuować?</value>
+  </data>
+  <data name="wsl_setup_CompletionNote" xml:space="preserve">
+    <value>Przywróć Windows, jeśli wynik zgłosi, że restart jest wymagany, a następnie otwórz Ubuntu raz, aby zakończyć jego pierwszy-run konfiguracji.</value>
+  </data>
+  <data name="PlaybookFromSystem" xml:space="preserve">
+    <value>Utwórz z tego PC</value>
+  </data>
+  <data name="PlaybookFromSystemHint" xml:space="preserve">
+    <value>Czyta, co TweakHub i zmienił na PC i proponuje jako kroki; wybrać, co zachować.</value>
+  </data>
+  <data name="ImportPlaybook" xml:space="preserve">
+    <value>Importuj podręcznik</value>
+  </data>
+  <data name="ExportPlaybook" xml:space="preserve">
+    <value>Eksport</value>
+  </data>
+  <data name="PlaybookFileFilter" xml:space="preserve">
+    <value>TweakHub (*.tweakhub -playbook.json)|*.tweakhub-playbook.json|JSON (*.json)|*.json</value>
+  </data>
+  <data name="PlaybookImported" xml:space="preserve">
+    <value>"{0}" został dodany z krokami {1}. Nowe niestandardowe poprawki: {2}. Nowe skrypty: {3}. Przejrzyj kroki przed uruchomieniem.</value>
+  </data>
+  <data name="PlaybookStepsTitle" xml:space="preserve">
+    <value>Kroki</value>
+  </data>
+  <data name="PlaybookStepsHint" xml:space="preserve">
+    <value>Zapisywane są tylko zaznaczone kroki. Przebiegają od góry do dołu i zatrzymują się przy pierwszej awarii; kroki dla brakujących urządzeń PC są pomijane.</value>
+  </data>
+  <data name="PlaybookDetect" xml:space="preserve">
+    <value>Wykryj z tego PC</value>
+  </data>
+  <data name="PlaybookDetectHint" xml:space="preserve">
+    <value>Dodaje ustawienia mocy czynnej, aktywnych poprawek, przerw i USB zmienione przez TweakHub, urządzenia wyłączone i ulubione aplikacje (niesprawdzone).</value>
+  </data>
+  <data name="PlaybookDetecting" xml:space="preserve">
+    <value>Czytanie tej konfiguracji PC...</value>
+  </data>
+  <data name="PlaybookNoSteps" xml:space="preserve">
+    <value>Brak kroków. Wykryj je z tego PC lub dodaj poprawki, aplikacje i skrypty poniżej.</value>
+  </data>
+  <data name="PlaybookAddStep" xml:space="preserve">
+    <value>Dodaj krok</value>
+  </data>
+  <data name="PlaybookCapturedName" xml:space="preserve">
+    <value>Konfiguracja {0} ({1})</value>
+  </data>
+  <data name="PlaybookTypeTweak" xml:space="preserve">
+    <value>Tweak Przewodniczący</value>
+  </data>
+  <data name="PlaybookTypeWinget" xml:space="preserve">
+    <value>Aplikacja (winget)</value>
+  </data>
+  <data name="PlaybookTypeScript" xml:space="preserve">
+    <value>Skrypt</value>
+  </data>
+  <data name="PlaybookTypeDevice" xml:space="preserve">
+    <value>Urządzenie</value>
+  </data>
+  <data name="PlaybookTypeRegistry" xml:space="preserve">
+    <value>Przerwy i moc USB</value>
+  </data>
+  <data name="PlaybookTypePowerPlan" xml:space="preserve">
+    <value>Plan zasilania</value>
+  </data>
+  <data name="PlaybookDisableDevice" xml:space="preserve">
+    <value>Wyłącz urządzenie: {0}</value>
+  </data>
+  <data name="PlaybookEnableDevice" xml:space="preserve">
+    <value>Włącz urządzenie: {0}</value>
+  </data>
+  <data name="PlaybookRegistrySummary" xml:space="preserve">
+    <value>Ustawienia zasilania przerywanego i USB: {0}</value>
+  </data>
+  <data name="PlaybookPowerSummary" xml:space="preserve">
+    <value>Plan zasilania: {0}</value>
+  </data>
+  <data name="PlaybookPowerApplied" xml:space="preserve">
+    <value>Ustawienia {0} napisane; {1} nie istnieje na tym PC.</value>
+  </data>
+  <data name="PlaybookSkipped" xml:space="preserve">
+    <value>Pominięty: nie znaleziono na tym PC.</value>
+  </data>
+  <data name="PlaybookInvalidData" xml:space="preserve">
+    <value>"{0}" zawiera dane, których TweakHub nie akceptuje.</value>
+  </data>
+  <data name="PlaybookElevateTitle" xml:space="preserve">
+    <value>Uruchomić za pomocą jednego sygnału UAC?</value>
+  </data>
+  <data name="PlaybookElevateMessage" xml:space="preserve">
+    <value>Kroki {0} wymagają praw administratora. TweakHub może ponownie uruchomić jako administrator i uruchomić podręcznik od razu za pomocą pojedynczego sygnału UAC, lub kontynuować i poprosić o każdy krok.</value>
+  </data>
+  <data name="PlaybookElevateRestart" xml:space="preserve">
+    <value>Wznawiaj jako administrator</value>
+  </data>
+  <data name="PlaybookElevateContinue" xml:space="preserve">
+    <value>Poproś o każdy krok</value>
+  </data>
+  <data name="temp_cleanup_Name" xml:space="preserve">
+    <value>Tymczasowe czyszczenie plików</value>
+  </data>
+  <data name="temp_cleanup_Description" xml:space="preserve">
+    <value>Usuwanie plików tymczasowych starszych niż jeden dzień od użytkownika i folderów Windows Temp i wyczyszczenie pamięci podręcznej Optymalizacja Dostawy. Pliki w użyciu są pomijane.</value>
+  </data>
+  <data name="temp_cleanup_Category" xml:space="preserve">
+    <value>Konserwacja</value>
+  </data>
+  <data name="temp_cleanup_Execute" xml:space="preserve">
+    <value>Uruchom czyszczenie</value>
+  </data>
+  <data name="temp_cleanup_Confirmation" xml:space="preserve">
+    <value>Usuwa pliki tymczasowe starsze niż jeden dzień i Delivery Optimization cache. Kontynuować?</value>
+  </data>
+  <data name="shader_cache_cleanup_Name" xml:space="preserve">
+    <value>GPU czyszczenie pamięci podręcznej cieniarki</value>
+  </data>
+  <data name="shader_cache_cleanup_Description" xml:space="preserve">
+    <value>Usuwa bufory DirectX, AMD, NVIDIA i Intel Shadera aktualnego użytkownika. Sterownik je odbudowuje, tak aby pierwsze uruchomienie każdej gry mogło się chwilowo jąkać. Przydatne po aktualizacji sterownika lub gdy gra pokazuje usterki graficzne.</value>
+  </data>
+  <data name="shader_cache_cleanup_Confirmation" xml:space="preserve">
+    <value>Zamknięcie gry: pliki w użyciu są przechowywane. Caches są automatycznie przebudowywane, więc kolejne uruchomienie każdej gry może trwać dłużej. Kontynuować?</value>
+  </data>
+  <data name="driver_backup_Name" xml:space="preserve">
+    <value>Backup sterownika</value>
+  </data>
+  <data name="driver_backup_Description" xml:space="preserve">
+    <value>Eksportuje każdy trzeci pakiet sterowników zainstalowany na tym PC z pnputilem, gotowy do czystej instalacji Windows. Przenośne buduje zapisać go w danych\ Sterowniki obok TweakHub; zainstalowane buduje w dokumentach\ TweakHub\ Sterowniki. Backup może wziąć kilka GB.</value>
+  </data>
+  <data name="driver_backup_Confirmation" xml:space="preserve">
+    <value>Eksportuje wszystkie zainstalowane sterowniki innych producentów do folderu sterowników TweakHub. Nic nie zmienia się w tym PC. Kontynuować?</value>
+  </data>
+  <data name="driver_backup_CompletionNote" xml:space="preserve">
+    <value>Aby ponownie zainstalować je po czystej instalacji, uruchom jako administrator: pnputil / add- driver "&lt; folder kopii zapasowej &gt;\ *.inf" / subdirs / install</value>
+  </data>
+  <data name="PlaybookTypeTweakCheck" xml:space="preserve">
+    <value>Tweak Sprawdź naprawy</value>
+  </data>
+  <data name="PlaybookTypeSecurityFix" xml:space="preserve">
+    <value>Naprawa zabezpieczeń</value>
+  </data>
+  <data name="PlaybookTypeWindowsUpdate" xml:space="preserve">
+    <value>Preset Windows Update</value>
+  </data>
+  <data name="PlaybookTypeService" xml:space="preserve">
+    <value>Usługi fakultatywne</value>
+  </data>
+  <data name="PlaybookTypeDns" xml:space="preserve">
+    <value>Serwery DNS</value>
+  </data>
+  <data name="PlaybookTweakCheckSummary" xml:space="preserve">
+    <value>Tweak Check, naprawa w przypadku zmiany: {0}</value>
+  </data>
+  <data name="PlaybookSecurityFixSummary" xml:space="preserve">
+    <value>Zabezpieczenie, w razie potrzeby naprawić: {0}</value>
+  </data>
+  <data name="PlaybookWindowsUpdateSummary" xml:space="preserve">
+    <value>Profil Windows Update: {0}</value>
+  </data>
+  <data name="PlaybookServiceSummary" xml:space="preserve">
+    <value>Usługa {0}: {1}</value>
+  </data>
+  <data name="PlaybookDnsSummary" xml:space="preserve">
+    <value>DNS {0}: {1}</value>
+  </data>
+  <data name="PlaybookAlreadyDone" xml:space="preserve">
+    <value>Pominięty: już poprawny na tym PC.</value>
+  </data>
+  <data name="PlaybookDnsInvalid" xml:space="preserve">
+    <value>Wybierz preset DNS lub wpisz do 8 adresów IP oddzielonych przecinkami.</value>
+  </data>
+  <data name="driver_restore_Name" xml:space="preserve">
+    <value>Przywróć sterowniki z kopii zapasowej</value>
+  </data>
+  <data name="driver_restore_Description" xml:space="preserve">
+    <value>Instaluje pakiety sterowników folderu kopii zapasowej (na przykład wykonane przez sterowniki kopii zapasowej) z pnputilem: przydatne zaraz po czystej instalacji Windows. Wybierz folder.</value>
+  </data>
+  <data name="driver_restore_Execute" xml:space="preserve">
+    <value>Wybierz folder</value>
+  </data>
+  <data name="driver_restore_Confirmation" xml:space="preserve">
+    <value>System Windows dodaje każdy pakiet do magazynu sterowników i instaluje go na zgodnych urządzeniach. Pakiety dla urządzeń, których nie ma w tym komputerze, są tylko zapisywane. Windows może odrzucić niepodpisane lub starsze sterowniki.</value>
+  </data>
+  <data name="driver_restore_CompletionNote" xml:space="preserve">
+    <value>Sprawdź Menedżer urządzeń; ponownie uruchom system Windows, jeśli sterownik o to poprosi.</value>
+  </data>
+  <data name="driver_restore_NoPackages" xml:space="preserve">
+    <value>W {0} nie znaleziono pakietu sterownika (plik.inf). Wybierz folder utworzony przez sterowniki kopii zapasowej.</value>
+  </data>
+  <data name="driver_restore_ConfirmFolder" xml:space="preserve">
+    <value>Pakiety sterowników {0} zostaną zainstalowane z:
+{1}</value>
+  </data>
+  <data name="PlaybookImportReview" xml:space="preserve">
+    <value>"{0}" dodaje ten kod do TweakHub. Działa po uruchomieniu podręcznika, z prawami administratora, jeśli jest zaznaczone. Importuj go tylko wtedy, gdy ufasz, skąd pochodzi plik.
+
+{1}</value>
+  </data>
+  <data name="ScriptRunLabelOptional" xml:space="preserve">
+    <value>Uruchom etykietę przycisku (opcjonalnie)</value>
+  </data>
+  <data name="ScriptDescriptionOptional" xml:space="preserve">
+    <value>Opis (nieobowiązkowo)</value>
+  </data>
+  <data name="ScriptCode" xml:space="preserve">
+    <value>Kod skryptu</value>
+  </data>
+  <data name="PlaybookAlreadyRunning" xml:space="preserve"><value>Książka już działa.</value></data>
+  <data name="PlaybookStepsCompleted" xml:space="preserve"><value>Zakończone kroki: {0} {1}.</value></data>
+  <data name="PlaybookLogError" xml:space="preserve"><value>Nie można zapisać dziennika Playbook: {0}</value></data>
+</root>
