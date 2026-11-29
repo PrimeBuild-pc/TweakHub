@@ -390,7 +390,7 @@ public sealed class UserDataService
 
         if (profile.Appearance.Theme is not ("System" or "Light" or "Dark")
             || profile.Appearance.AccentColor.Length > 0 && !Regex.IsMatch(profile.Appearance.AccentColor, "^#[0-9A-Fa-f]{6}$")
-            || profile.Appearance.Language is not ("System" or "en" or "ru" or "zh-CN" or "es" or "it" or "ja")
+            || profile.Appearance.Language is not ("System" or "en" or "ru" or "zh-CN" or "es" or "it" or "ja" or "pl")
             || profile.FavoriteTools.Concat(profile.FavoriteTweaks).Concat(profile.FavoriteScripts)
                 .Any(value => string.IsNullOrWhiteSpace(value) || value.Length > 200))
             throw new InvalidDataException(L.Get("UI:ProfileInvalid"));

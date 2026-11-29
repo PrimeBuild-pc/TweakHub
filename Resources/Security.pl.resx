@@ -1,0 +1,1029 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TabOverview" xml:space="preserve">
+    <value>Przegląd</value>
+  </data>
+  <data name="TabDefender" xml:space="preserve">
+    <value>Microsoft Defender</value>
+  </data>
+  <data name="TabFileAnalysis" xml:space="preserve">
+    <value>Analiza pliku</value>
+  </data>
+  <data name="TabTools" xml:space="preserve">
+    <value>Narzędzia i zasoby</value>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>Odśwież</value>
+  </data>
+  <data name="LoadFailed" xml:space="preserve">
+    <value>Nie można odczytać statusu bezpieczeństwa: {0}</value>
+  </data>
+  <data name="ScoreTitle" xml:space="preserve">
+    <value>Ocena bezpieczeństwa</value>
+  </data>
+  <data name="ScoreGood" xml:space="preserve">
+    <value>Dobrze zabezpieczony</value>
+  </data>
+  <data name="ScoreFair" xml:space="preserve">
+    <value>Wymaga uwagi.</value>
+  </data>
+  <data name="ScorePoor" xml:space="preserve">
+    <value>Zagrożone</value>
+  </data>
+  <data name="ScoreSummary" xml:space="preserve">
+    <value>{0} z kontroli {1} przeszedł</value>
+  </data>
+  <data name="ScoreHint" xml:space="preserve">
+    <value>Wybierz segment pierścienia, aby przejść do jego kontroli.</value>
+  </data>
+  <data name="Fix" xml:space="preserve">
+    <value>Napraw</value>
+  </data>
+  <data name="OpenSettings" xml:space="preserve">
+    <value>Otwórz ustawienia</value>
+  </data>
+  <data name="OpenFailedTitle" xml:space="preserve">
+    <value>Nie można otworzyć</value>
+  </data>
+  <data name="RequiresAdministrator" xml:space="preserve">
+    <value>Wymaga praw administratora</value>
+  </data>
+  <data name="FixConfirmTitle" xml:space="preserve">
+    <value>Zastosować poprawki?</value>
+  </data>
+  <data name="FixConfirmMessage" xml:space="preserve">
+    <value>{0}
+
+TweakHub uruchomi to polecenie jako administrator:
+
+{1}</value>
+  </data>
+  <data name="FixRestartNote" xml:space="preserve">
+    <value>Aby zakończyć zmianę, konieczne jest ponowne uruchomienie.</value>
+  </data>
+  <data name="FixFailedTitle" xml:space="preserve">
+    <value>Napraw nie stosuje się</value>
+  </data>
+  <data name="FixFailed" xml:space="preserve">
+    <value>Nie można zastosować poprawki. Windows może zablokować zmianę (na przykład Tamper Protection lub politykę grupową).
+
+{0}</value>
+  </data>
+  <data name="CheckAntivirus" xml:space="preserve">
+    <value>Antywirus</value>
+  </data>
+  <data name="CheckAntivirusPassed" xml:space="preserve">
+    <value>Real- time ochrony antywirusowej jest aktywny.</value>
+  </data>
+  <data name="CheckAntivirusFailed" xml:space="preserve">
+    <value>Real- time ochrona antywirusowa jest wyłączona. PC jest narażony na złośliwe oprogramowanie.</value>
+  </data>
+  <data name="CheckAntivirusUnknown" xml:space="preserve">
+    <value>Brak statusu antywirusowego zgłaszanego przez Windows Security Center.</value>
+  </data>
+  <data name="CheckSignatures" xml:space="preserve">
+    <value>Wywiad bezpieczeństwa</value>
+  </data>
+  <data name="CheckSignaturesPassed" xml:space="preserve">
+    <value>Nieznane definicje są aktualne.</value>
+  </data>
+  <data name="CheckSignaturesFailed" xml:space="preserve">
+    <value>Definicje antyantywirusowe mają więcej niż 3 dni.</value>
+  </data>
+  <data name="CheckSignaturesUnknown" xml:space="preserve">
+    <value>Wiek definicji antywirusowych nie jest dostępny.</value>
+  </data>
+  <data name="CheckFirewall" xml:space="preserve">
+    <value>Zapora</value>
+  </data>
+  <data name="CheckFirewallPassed" xml:space="preserve">
+    <value>System Windows Firewall jest włączony dla domen, prywatnych i publicznych sieci.</value>
+  </data>
+  <data name="CheckFirewallFailed" xml:space="preserve">
+    <value>System Windows Firewall jest wyłączony dla co najmniej jednego profilu sieciowego.</value>
+  </data>
+  <data name="CheckFirewallUnknown" xml:space="preserve">
+    <value>Nie można było odczytać stanu zapory.</value>
+  </data>
+  <data name="CheckUac" xml:space="preserve">
+    <value>Kontrola konta użytkownika</value>
+  </data>
+  <data name="CheckUacPassed" xml:space="preserve">
+    <value>Aplikacje muszą poprosić przed dokonaniem zmian jako administrator.</value>
+  </data>
+  <data name="CheckUacFailed" xml:space="preserve">
+    <value>UAC jest wyłączony lub podnosi bez pytania: każda aplikacja może po cichu uzyskać pełną kontrolę.</value>
+  </data>
+  <data name="CheckUacUnknown" xml:space="preserve">
+    <value>Nie można odczytać konfiguracji UAC.</value>
+  </data>
+  <data name="CheckUpdates" xml:space="preserve">
+    <value>Windows Update</value>
+  </data>
+  <data name="CheckUpdatesPassed" xml:space="preserve">
+    <value>Aktualizacja została zainstalowana w ciągu ostatnich 45 dni.</value>
+  </data>
+  <data name="CheckUpdatesFailed" xml:space="preserve">
+    <value>Brak aktualizacji zainstalowanej w ciągu ostatnich 45 dni: mogą brakować poprawek dotyczących bezpieczeństwa.</value>
+  </data>
+  <data name="CheckUpdatesUnknown" xml:space="preserve">
+    <value>Nie można odczytać historii aktualizacji.</value>
+  </data>
+  <data name="CheckSmb1" xml:space="preserve">
+    <value>Protokół SMBv1</value>
+  </data>
+  <data name="CheckSmb1Passed" xml:space="preserve">
+    <value>Nieaktualny protokół współdzielenia plików SMBv1 jest wyłączony.</value>
+  </data>
+  <data name="CheckSmb1Failed" xml:space="preserve">
+    <value>SMBv1 jest włączony. Został wykorzystany przez Ransomware, takich jak WannaCry.</value>
+  </data>
+  <data name="CheckSmb1Unknown" xml:space="preserve">
+    <value>Nie można było odczytać stanu SMBv1.</value>
+  </data>
+  <data name="CheckRemoteDesktop" xml:space="preserve">
+    <value>Zdalny pulpit</value>
+  </data>
+  <data name="CheckRemoteDesktopPassed" xml:space="preserve">
+    <value>Przychodzące zdalne połączenia pulpitu są wyłączone.</value>
+  </data>
+  <data name="CheckRemoteDesktopFailed" xml:space="preserve">
+    <value>Zdalny pulpit akceptuje połączenia. Wyłącz go, jeśli go nie użyjesz.</value>
+  </data>
+  <data name="CheckRemoteDesktopUnknown" xml:space="preserve">
+    <value>Nie można odczytać stanu zdalnego pulpitu.</value>
+  </data>
+  <data name="CheckBitLocker" xml:space="preserve">
+    <value>Szyfrowanie dysku</value>
+  </data>
+  <data name="CheckBitLockerPassed" xml:space="preserve">
+    <value>Napęd systemowy jest chroniony przez BitLocker.</value>
+  </data>
+  <data name="CheckBitLockerFailed" xml:space="preserve">
+    <value>Napęd systemowy nie jest zaszyfrowany: dane są czytelne, jeśli PC zostanie utracone lub skradzione.</value>
+  </data>
+  <data name="CheckBitLockerUnknown" xml:space="preserve">
+    <value>BitLocker nie jest dostępny na tej edycji lub dysku.</value>
+  </data>
+  <data name="CheckSecureBoot" xml:space="preserve">
+    <value>Bezpieczny Boot</value>
+  </data>
+  <data name="CheckSecureBootPassed" xml:space="preserve">
+    <value>Zabezpieczyć bloki Boot niezaufanych bootloaders i rootkits.</value>
+  </data>
+  <data name="CheckSecureBootFailed" xml:space="preserve">
+    <value>Secure Boot jest wyłączony. Włącz go w ustawieniach oprogramowania firmowego UEFI.</value>
+  </data>
+  <data name="CheckSecureBootUnknown" xml:space="preserve">
+    <value>Secure Boot nie jest obsługiwany (poprzedni boot BIOS).</value>
+  </data>
+  <data name="CheckMemoryIntegrity" xml:space="preserve">
+    <value>Integralność pamięci</value>
+  </data>
+  <data name="CheckMemoryIntegrityPassed" xml:space="preserve">
+    <value>Izolacja rdzenia chroni jądro przed złośliwymi sterownikami.</value>
+  </data>
+  <data name="CheckMemoryIntegrityFailed" xml:space="preserve">
+    <value>Integralność pamięci jest wyłączona. Włącz ją z systemu Windows Security po sprawdzeniu kompatybilności sterownika; może to nieznacznie zmniejszyć wydajność gry.</value>
+  </data>
+  <data name="CheckMemoryIntegrityUnknown" xml:space="preserve">
+    <value>Stan integralności pamięci nie mógł być odczytany.</value>
+  </data>
+  <data name="DefenderInactive" xml:space="preserve">
+    <value>Microsoft Defender nie jest aktywnym programem antywirusowym, więc jego status i skany są niedostępne.</value>
+  </data>
+  <data name="RealTimeProtection" xml:space="preserve">
+    <value>Ochrona w czasie rzeczywistym</value>
+  </data>
+  <data name="TamperProtection" xml:space="preserve">
+    <value>Ochrona przed zderzakami</value>
+  </data>
+  <data name="SignatureVersion" xml:space="preserve">
+    <value>Wersja definicji</value>
+  </data>
+  <data name="EngineVersion" xml:space="preserve">
+    <value>Wersja platformy</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="Off" xml:space="preserve">
+    <value>Wyłączony</value>
+  </data>
+  <data name="ProtectionAge" xml:space="preserve">
+    <value>Świeżość ochrony</value>
+  </data>
+  <data name="AgeSignatures" xml:space="preserve">
+    <value>Definicje</value>
+  </data>
+  <data name="AgeQuickScan" xml:space="preserve">
+    <value>Szybkie skanowanie</value>
+  </data>
+  <data name="AgeFullScan" xml:space="preserve">
+    <value>Pełny skan</value>
+  </data>
+  <data name="AgeDays" xml:space="preserve">
+    <value>{0} dni temu</value>
+  </data>
+  <data name="AgeToday" xml:space="preserve">
+    <value>Dzisiaj</value>
+  </data>
+  <data name="AgeNever" xml:space="preserve">
+    <value>Nigdy</value>
+  </data>
+  <data name="AgeRecommended" xml:space="preserve">
+    <value>Zalecane: co najmniej każdy dzień {0}. Marker pokazuje limit.</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>Skanowanie i aktualizacje</value>
+  </data>
+  <data name="QuickScan" xml:space="preserve">
+    <value>Szybkie skanowanie</value>
+  </data>
+  <data name="FullScan" xml:space="preserve">
+    <value>Pełny skan</value>
+  </data>
+  <data name="OfflineScan" xml:space="preserve">
+    <value>Skanowanie offline</value>
+  </data>
+  <data name="UpdateSignatures" xml:space="preserve">
+    <value>Aktualizuj definicje</value>
+  </data>
+  <data name="ActionRunning" xml:space="preserve">
+    <value>{0} w toku... Możesz używać TweakHub.</value>
+  </data>
+  <data name="ActionCompleted" xml:space="preserve">
+    <value>{0} zakończone.</value>
+  </data>
+  <data name="ActionFailed" xml:space="preserve">
+    <value>{0} nie powiodło się: {1}</value>
+  </data>
+  <data name="OfflineConfirmTitle" xml:space="preserve">
+    <value>Uruchomić skanowanie w trybie offline?</value>
+  </data>
+  <data name="OfflineConfirmMessage" xml:space="preserve">
+    <value>Microsoft Defender w trybie offline natychmiast uruchomi ponownie komputer. Skanowanie potrwa około 15 minut i odbędzie się przed uruchomieniem systemu Windows. Wykrywa programy typu rootkit, które ukrywają się podczas działania systemu. Najpierw zapisz swoją pracę.</value>
+  </data>
+  <data name="SafetyScannerTitle" xml:space="preserve">
+    <value>Microsoft Safety Scanner</value>
+  </data>
+  <data name="SafetyScannerDescription" xml:space="preserve">
+    <value>Druga opinia firmy Microsoft. TweakHub pobiera ją od firmy Microsoft, weryfikuje jej podpis cyfrowy i uruchamia ją w trybie detekcji, więc żaden plik nie jest usunięty.</value>
+  </data>
+  <data name="SafetyScannerRun" xml:space="preserve">
+    <value>Pobieranie i uruchamianie</value>
+  </data>
+  <data name="SafetyScannerDownloading" xml:space="preserve">
+    <value>Pobieranie skanera bezpieczeństwa Microsoft... {0}%</value>
+  </data>
+  <data name="SafetyScannerStarted" xml:space="preserve">
+    <value>Microsoft Safety Scanner uruchomiony w trybie detekcji. Postępuj zgodnie z jego oknem, aby wybrać typ skanowania.</value>
+  </data>
+  <data name="SafetyScannerFailed" xml:space="preserve">
+    <value>Nie można uruchomić programu Microsoft Safety Scanner: {0}</value>
+  </data>
+  <data name="SafetyScannerSignatureInvalid" xml:space="preserve">
+    <value>Ściągnięty plik nie posiada poprawnego podpisu Microsoft i został usunięty.</value>
+  </data>
+  <data name="Threats" xml:space="preserve">
+    <value>Historia wykrywania</value>
+  </data>
+  <data name="NoThreats" xml:space="preserve">
+    <value>Nie wykryto żadnych zagrożeń.</value>
+  </data>
+  <data name="OpenWindowsSecurity" xml:space="preserve">
+    <value>Otwórz w systemie Windows Security</value>
+  </data>
+  <data name="SeverityLow" xml:space="preserve">
+    <value>Niski</value>
+  </data>
+  <data name="SeverityModerate" xml:space="preserve">
+    <value>Średni</value>
+  </data>
+  <data name="SeverityHigh" xml:space="preserve">
+    <value>Wysoki</value>
+  </data>
+  <data name="SeveritySevere" xml:space="preserve">
+    <value>Ciężkie</value>
+  </data>
+  <data name="FileDrop" xml:space="preserve">
+    <value>Przeciągnij tutaj plik</value>
+  </data>
+  <data name="FileDropHint" xml:space="preserve">
+    <value>TweakHub oblicza swoje hashy i sprawdza podpis cyfrowy lokalnie. Nic nie jest wgrane.</value>
+  </data>
+  <data name="Browse" xml:space="preserve">
+    <value>Przeglądaj...</value>
+  </data>
+  <data name="FileAnalyzing" xml:space="preserve">
+    <value>Analizując plik...</value>
+  </data>
+  <data name="FileFailed" xml:space="preserve">
+    <value>Plik nie mógł być analizowany: {0}</value>
+  </data>
+  <data name="FileNotAFile" xml:space="preserve">
+    <value>Wybierz jeden plik, a nie folder.</value>
+  </data>
+  <data name="HashPrivacyNote" xml:space="preserve">
+    <value>Searches otwiera przeglądarkę tylko za pomocą haszu SHA-256; sam plik nigdy nie jest wysłany.</value>
+  </data>
+  <data name="CopyHash" xml:space="preserve">
+    <value>Kopiuj</value>
+  </data>
+  <data name="SearchVirusTotal" xml:space="preserve">
+    <value>Szukaj na VirusTotal</value>
+  </data>
+  <data name="SearchTriage" xml:space="preserve">
+    <value>Szukaj na pokładzie</value>
+  </data>
+  <data name="CopyReport" xml:space="preserve">
+    <value>Kopiuj raport</value>
+  </data>
+  <data name="Signature" xml:space="preserve">
+    <value>Podpis cyfrowy</value>
+  </data>
+  <data name="SignatureValid" xml:space="preserve">
+    <value>Ważny i zaufany</value>
+  </data>
+  <data name="SignatureNotSigned" xml:space="preserve">
+    <value>Niepodpisane</value>
+  </data>
+  <data name="SignatureNotApplicable" xml:space="preserve">
+    <value>Nie dotyczy tego typu pliku</value>
+  </data>
+  <data name="SignatureUnknown" xml:space="preserve">
+    <value>Nie można zweryfikować</value>
+  </data>
+  <data name="SignatureInvalid" xml:space="preserve">
+    <value>Nieprawidłowe ({0})</value>
+  </data>
+  <data name="Signer" xml:space="preserve">
+    <value>Podpisany przez</value>
+  </data>
+  <data name="Issuer" xml:space="preserve">
+    <value>Wydawane przez</value>
+  </data>
+  <data name="ValidUntil" xml:space="preserve">
+    <value>Certyfikat ważny do dnia</value>
+  </data>
+  <data name="Timestamp" xml:space="preserve">
+    <value>{C: $aaccff}.: Grupa Hatak</value>
+  </data>
+  <data name="SignatureType" xml:space="preserve">
+    <value>Rodzaj podpisu</value>
+  </data>
+  <data name="SignatureTypeEmbedded" xml:space="preserve">
+    <value>Włączone do pliku</value>
+  </data>
+  <data name="SignatureTypeCatalog" xml:space="preserve">
+    <value>Katalog Windows</value>
+  </data>
+  <data name="Company" xml:space="preserve">
+    <value>Przedsiębiorstwo</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>Produkt</value>
+  </data>
+  <data name="FileDescription" xml:space="preserve">
+    <value>Opis</value>
+  </data>
+  <data name="FileVersion" xml:space="preserve">
+    <value>Wersja</value>
+  </data>
+  <data name="OriginalName" xml:space="preserve">
+    <value>Oryginalna nazwa pliku</value>
+  </data>
+  <data name="Size" xml:space="preserve">
+    <value>Rozmiar</value>
+  </data>
+  <data name="TabSystem" xml:space="preserve">
+    <value>System Windows</value>
+  </data>
+  <data name="TabPrivacy" xml:space="preserve">
+    <value>Prywatność i rachunki</value>
+  </data>
+  <data name="SystemDescription" xml:space="preserve">
+    <value>Połączenia sieciowe na każdy proces, z cyfrowym podpisem każdego programu.</value>
+  </data>
+  <data name="SystemScan" xml:space="preserve">
+    <value>Przeskanuj</value>
+  </data>
+  <data name="SystemScanElevated" xml:space="preserve">
+    <value>Przeskanuj jako administrator</value>
+  </data>
+  <data name="SystemScanElevatedHint" xml:space="preserve">
+    <value>Pokazuje ścieżkę plików systemu i procesów podwyższonych.</value>
+  </data>
+  <data name="SystemScanning" xml:space="preserve">
+    <value>Zbieranie połączeń, wpisy startowe i podpisy...</value>
+  </data>
+  <data name="SystemScannedPartial" xml:space="preserve">
+    <value>Skanowane w {0}. Ścieżki procesów systemowych wymagają skanowania jako administratora.</value>
+  </data>
+  <data name="SystemScannedElevated" xml:space="preserve">
+    <value>Skanowany jako administrator w {0}.</value>
+  </data>
+  <data name="SystemScanFailed" xml:space="preserve">
+    <value>Skanowanie nie mogło być zakończone: {0}</value>
+  </data>
+  <data name="ExportReport" xml:space="preserve">
+    <value>Sprawozdanie z wywozu</value>
+  </data>
+  <data name="ExportFailedTitle" xml:space="preserve">
+    <value>Eksportuj nieudany</value>
+  </data>
+  <data name="TileEstablished" xml:space="preserve">
+    <value>Aktywne połączenia</value>
+  </data>
+  <data name="TileListening" xml:space="preserve">
+    <value>Porty wysłuchowe</value>
+  </data>
+  <data name="TileReview" xml:space="preserve">
+    <value>Przegląd</value>
+  </data>
+  <data name="ConnectionsTitle" xml:space="preserve">
+    <value>Połączenia sieciowe</value>
+  </data>
+  <data name="TopProcesses" xml:space="preserve">
+    <value>Procesy z większością połączeń</value>
+  </data>
+  <data name="ChartFilterHint" xml:space="preserve">
+    <value>Wybierz pasek filtrujący listę; wybierz ponownie, aby ją wyczyścić.</value>
+  </data>
+  <data name="ChartEstablished" xml:space="preserve">
+    <value>Aktywny {0}</value>
+  </data>
+  <data name="ChartListening" xml:space="preserve">
+    <value>{0} słuchanie</value>
+  </data>
+  <data name="FilterPlaceholder" xml:space="preserve">
+    <value>Filtr</value>
+  </data>
+  <data name="EstablishedOnly" xml:space="preserve">
+    <value>Tylko aktywne</value>
+  </data>
+  <data name="HideLoopback" xml:space="preserve">
+    <value>Ukryj lokalny (pętlę)</value>
+  </data>
+  <data name="ReviewOnly" xml:space="preserve">
+    <value>Tylko pozycje podlegające przeglądowi</value>
+  </data>
+  <data name="ColumnProcess" xml:space="preserve">
+    <value>Proces</value>
+  </data>
+  <data name="ColumnProtocol" xml:space="preserve">
+    <value>Protokół</value>
+  </data>
+  <data name="ColumnLocal" xml:space="preserve">
+    <value>Adres lokalny</value>
+  </data>
+  <data name="ColumnRemote" xml:space="preserve">
+    <value>Adres zdalny</value>
+  </data>
+  <data name="ColumnState" xml:space="preserve">
+    <value>Państwo</value>
+  </data>
+  <data name="ColumnSigner" xml:space="preserve">
+    <value>Wydawca</value>
+  </data>
+  <data name="ColumnName" xml:space="preserve">
+    <value>Nazwa</value>
+  </data>
+  <data name="ColumnType" xml:space="preserve">
+    <value>Typ</value>
+  </data>
+  <data name="ColumnCommand" xml:space="preserve">
+    <value>Polecenie</value>
+  </data>
+  <data name="StateListening" xml:space="preserve">
+    <value>Słuchanie</value>
+  </data>
+  <data name="StateEstablished" xml:space="preserve">
+    <value>Ustanowione</value>
+  </data>
+  <data name="TrustUnsigned" xml:space="preserve">
+    <value>Niepodpisane</value>
+  </data>
+  <data name="TrustScriptHost" xml:space="preserve">
+    <value>Skrypt lub program hosta</value>
+  </data>
+  <data name="TrustMissing" xml:space="preserve">
+    <value>Plik nie został znaleziony</value>
+  </data>
+  <data name="TrustUnknown" xml:space="preserve">
+    <value>Niezweryfikowane</value>
+  </data>
+  <data name="OpenLocation" xml:space="preserve">
+    <value>Otwórz lokalizację pliku</value>
+  </data>
+  <data name="AnalyzeFile" xml:space="preserve">
+    <value>Analizować plik</value>
+  </data>
+  <data name="PathUnavailable" xml:space="preserve">
+    <value>Ścieżka pliku nie jest dostępna. Spróbuj skanować jako administrator.</value>
+  </data>
+  <data name="StartupTitle" xml:space="preserve">
+    <value>Uruchomienie i wytrwałość</value>
+  </data>
+  <data name="StartupRun" xml:space="preserve">
+    <value>Uruchom rejestr</value>
+  </data>
+  <data name="StartupFolder" xml:space="preserve">
+    <value>Katalog startowy</value>
+  </data>
+  <data name="StartupTask" xml:space="preserve">
+    <value>Planowane zadanie</value>
+  </data>
+  <data name="StartupService" xml:space="preserve">
+    <value>Usługa</value>
+  </data>
+  <data name="StartupWinlogon" xml:space="preserve">
+    <value>Winlogon</value>
+  </data>
+  <data name="PasswordTitle" xml:space="preserve">
+    <value>Zakłócenie kontroli hasła</value>
+  </data>
+  <data name="PasswordDescription" xml:space="preserve">
+    <value>Sprawdza bazę danych Have I Been Pwned z anonimowością k-: tylko 5 pierwszych znaków hash hasła SHA-1 są wysyłane, nigdy hasła.</value>
+  </data>
+  <data name="PasswordPlaceholder" xml:space="preserve">
+    <value>Hasło do sprawdzenia</value>
+  </data>
+  <data name="PasswordCheck" xml:space="preserve">
+    <value>Sprawdź</value>
+  </data>
+  <data name="PasswordSafe" xml:space="preserve">
+    <value>Nie znaleziono go w znanych naruszeń. Użyj go tylko do jednego konta i zachować go długo.</value>
+  </data>
+  <data name="PasswordBreached" xml:space="preserve">
+    <value>Znaleziono {0} razy w naruszeniach danych. Zmień go wszędzie, gdzie go używasz.</value>
+  </data>
+  <data name="NetworkFailed" xml:space="preserve">
+    <value>Usługa nie mogła być osiągnięta: {0}</value>
+  </data>
+  <data name="DnsTitle" xml:space="preserve">
+    <value>Filtrowanie DNS i Pi- otwór</value>
+  </data>
+  <data name="DnsDescription" xml:space="preserve">
+    <value>Używaj usługi DNS, która blokuje złośliwe oprogramowanie lub nadajniki, lub Twój Pi- hole, na każdym podłączonym adapterze. Oryginalna konfiguracja jest zapisywana i może być przywrócona.</value>
+  </data>
+  <data name="DnsAutomatic" xml:space="preserve">
+    <value>Automatyczne (DHCP)</value>
+  </data>
+  <data name="DnsQuad9" xml:space="preserve">
+    <value>Quad9 blokuje złośliwe oprogramowanie</value>
+  </data>
+  <data name="DnsCloudflareMalware" xml:space="preserve">
+    <value>Cloudflare blokuje złośliwe oprogramowanie</value>
+  </data>
+  <data name="DnsAdGuard" xml:space="preserve">
+    <value>AdGuard blokuje reklamy i trackery</value>
+  </data>
+  <data name="DnsCustom" xml:space="preserve">
+    <value>Dołek lub niestandardowy serwer</value>
+  </data>
+  <data name="DnsCustomPlaceholder" xml:space="preserve">
+    <value>np. 192.168.1.2</value>
+  </data>
+  <data name="DnsTest" xml:space="preserve">
+    <value>Badanie</value>
+  </data>
+  <data name="DnsApply" xml:space="preserve">
+    <value>Zastosuj</value>
+  </data>
+  <data name="DnsRestore" xml:space="preserve">
+    <value>Przywróć oryginał</value>
+  </data>
+  <data name="DnsTesting" xml:space="preserve">
+    <value>Wysyłanie zapytania testowego...</value>
+  </data>
+  <data name="DnsTestOk" xml:space="preserve">
+    <value>{0} odpowiada poprawnie.</value>
+  </data>
+  <data name="DnsTestFailed" xml:space="preserve">
+    <value>{0} nie odpowiedział. Sprawdź adres i port 53 jest osiągalny.</value>
+  </data>
+  <data name="DnsTestAutomatic" xml:space="preserve">
+    <value>Automatyczne używa serwerów dostarczanych przez router.</value>
+  </data>
+  <data name="DnsInvalid" xml:space="preserve">
+    <value>Wprowadź jeden do czterech ważnych adresów IPv4 lub IPv6 oddzielonych przecinkami.</value>
+  </data>
+  <data name="DnsNoAdapters" xml:space="preserve">
+    <value>Nie znaleziono podłączonego adaptera sieciowego z bramą.</value>
+  </data>
+  <data name="DnsConfirmTitle" xml:space="preserve">
+    <value>Zmień serwery DNS?</value>
+  </data>
+  <data name="DnsConfirmMessage" xml:space="preserve">
+    <value>Adaptery: {0}
+Nowy DNS: {1}
+
+Bieżąca konfiguracja jest zapisywana za pierwszym razem, więc możesz ją przywrócić.</value>
+  </data>
+  <data name="DnsPiholeNote" xml:space="preserve">
+    <value>Twój router może nadal rozdawać serwery IPv6 DNS, które omijają Pi- hole. Sprawdź najpierw serwer: jeśli jest nieosiągalny, strony internetowe przestaną wczytywać aż do przywrócenia.</value>
+  </data>
+  <data name="DnsApplied" xml:space="preserve">
+    <value>Serwery DNS zaktualizowane i DNS cache oczyszczone.</value>
+  </data>
+  <data name="DnsRestored" xml:space="preserve">
+    <value>Oryginalna konfiguracja DNS przywrócona.</value>
+  </data>
+  <data name="DnsAdapterChanged" xml:space="preserve">
+    <value>Zmienił się adapter sieciowy. Odśwież listę i spróbuj ponownie.</value>
+  </data>
+  <data name="DnsBackupUnusable" xml:space="preserve">
+    <value>Nie można było dopasować żadnych zapisanych ustawień DNS do bieżącego adaptera. Backup został zachowany.</value>
+  </data>
+  <data name="DnsRestorePartial" xml:space="preserve">
+    <value>DNS został przywrócony do dostępnych adapterów. Pozostałe rekordy były przechowywane w kopii zapasowej.</value>
+  </data>
+  <data name="DnsFailed" xml:space="preserve">
+    <value>Zmiana DNS nie powiodła się: {0}</value>
+  </data>
+  <data name="AccountsTitle" xml:space="preserve">
+    <value>Usuń swoje konta</value>
+  </data>
+  <data name="AccountsDescription" xml:space="preserve">
+    <value>Bezpośrednie linki do stron usuwania konta setek usług, z katalogu JustDeleteMe (MIT). Lista jest pobierana z GitHub tylko wtedy, gdy zapytasz.</value>
+  </data>
+  <data name="AccountsLoad" xml:space="preserve">
+    <value>Lista pobierania</value>
+  </data>
+  <data name="AccountsUpdate" xml:space="preserve">
+    <value>Lista aktualizacji</value>
+  </data>
+  <data name="AccountsDownloading" xml:space="preserve">
+    <value>Pobieranie listy JustDeleteMe...</value>
+  </data>
+  <data name="AccountsLoaded" xml:space="preserve">
+    <value>Usługi {0} dostępne.</value>
+  </data>
+  <data name="AccountsInvalidData" xml:space="preserve">
+    <value>Ściągnięta lista nie jest poprawna.</value>
+  </data>
+  <data name="AccountsDifficulty" xml:space="preserve">
+    <value>Trudności z usuwaniem</value>
+  </data>
+  <data name="AccountsSearch" xml:space="preserve">
+    <value>Szukaj usługi lub domeny</value>
+  </data>
+  <data name="AccountsOpen" xml:space="preserve">
+    <value>Otwórz stronę usunięcia</value>
+  </data>
+  <data name="AccountsMore" xml:space="preserve">
+    <value>{0} więcej wyników: udoskonalić wyszukiwanie.</value>
+  </data>
+  <data name="AccountsNone" xml:space="preserve">
+    <value>Brak zasięgu.</value>
+  </data>
+  <data name="DifficultyEasy" xml:space="preserve">
+    <value>Spokojnie.</value>
+  </data>
+  <data name="DifficultyMedium" xml:space="preserve">
+    <value>Średni</value>
+  </data>
+  <data name="DifficultyHard" xml:space="preserve">
+    <value>Twarda</value>
+  </data>
+  <data name="DifficultyImpossible" xml:space="preserve">
+    <value>Niemożliwe.</value>
+  </data>
+  <data name="DifficultyUnknown" xml:space="preserve">
+    <value>Nieznany</value>
+  </data>
+  <data name="MetadataTitle" xml:space="preserve">
+    <value>Metadane plików</value>
+  </data>
+  <data name="MetadataDescription" xml:space="preserve">
+    <value>Zdjęcia i dokumenty mogą ujawnić pozycję GPS, urządzenie, autora i oprogramowanie. ExifTool odczytuje i usuwa te metadane lokalnie.</value>
+  </data>
+  <data name="MetadataInstall" xml:space="preserve">
+    <value>Zainstaluj narzędzie ExifTool</value>
+  </data>
+  <data name="MetadataInstallFailed" xml:space="preserve">
+    <value>ExifTool nie mógł być zainstalowany z wingetem.</value>
+  </data>
+  <data name="MetadataMissing" xml:space="preserve">
+    <value>ExifTool nie jest zainstalowany.</value>
+  </data>
+  <data name="MetadataPick" xml:space="preserve">
+    <value>Wybierz plik...</value>
+  </data>
+  <data name="MetadataRemove" xml:space="preserve">
+    <value>Usuń metadane</value>
+  </data>
+  <data name="MetadataRemoveTitle" xml:space="preserve">
+    <value>Usunąć wszystkie metadane?</value>
+  </data>
+  <data name="MetadataRemoveMessage" xml:space="preserve">
+    <value>Wszystkie metadane zostaną usunięte z pliku {0}. ExifTool pozostawi obok niego niezmienioną kopię z przyrostkiem _original.</value>
+  </data>
+  <data name="MetadataRemoved" xml:space="preserve">
+    <value>Oryginał zachowany jako {0}.</value>
+  </data>
+  <data name="MetadataSummary" xml:space="preserve">
+    <value>{0}: {1} tagi, {2} potencjalnie wrażliwe.</value>
+  </data>
+  <data name="MetadataFailed" xml:space="preserve">
+    <value>Metadane nie mogły być przetwarzane: {0}</value>
+  </data>
+  <data name="MetadataSensitive" xml:space="preserve">
+    <value>Może ujawnić lokalizację, tożsamość lub urządzenie</value>
+  </data>
+  <data name="MetadataGroup" xml:space="preserve">
+    <value>Grupa</value>
+  </data>
+  <data name="MetadataTag" xml:space="preserve">
+    <value>Znacznik</value>
+  </data>
+  <data name="MetadataValue" xml:space="preserve">
+    <value>Wartość</value>
+  </data>
+  <data name="DnsIntercepted" xml:space="preserve">
+    <value>Twoja sieć odpowiada na pytania DNS wysłane na dowolny adres: router, ISP lub VPN przechwytuje DNS. Test nie może zweryfikować serwera, a zmiany DNS mogą nie mieć wpływu do czasu wyłączenia przechwytywania.</value>
+  </data>
+  <data name="StartupEnabled" xml:space="preserve">
+    <value>Włączone</value>
+  </data>
+  <data name="StartupDisabled" xml:space="preserve">
+    <value>Wyłączone</value>
+  </data>
+  <data name="StartupDisable" xml:space="preserve">
+    <value>Wyłącz</value>
+  </data>
+  <data name="StartupEnable" xml:space="preserve">
+    <value>Włącz</value>
+  </data>
+  <data name="StartupToggleFailedTitle" xml:space="preserve">
+    <value>Wpis startowy nie uległ zmianie</value>
+  </data>
+  <data name="SearchMalwareBazaar" xml:space="preserve">
+    <value>Szukaj na MalwareBazaar</value>
+  </data>
+  <data name="CheckRemoteAddress" xml:space="preserve">
+    <value>Sprawdź zdalną reputację IP na AbuseIPDB (otwiera przeglądarkę tylko za pomocą IP)</value>
+  </data>
+  <data name="TabPolicies" xml:space="preserve">
+    <value>Polityka</value>
+  </data>
+  <data name="PoliciesTitle" xml:space="preserve">
+    <value>Polityka w zakresie grup przymusowych</value>
+  </data>
+  <data name="PoliciesDescription" xml:space="preserve">
+    <value>Wartości w ramach HKLM i HKCU\ SOFTWARE\ Policy nadrabiają ustawienia systemu Windows i często pozostają w tyle po innych narzędziach. Zresetuj obszar, aby przywrócić kontrolę nad systemem Windows: TweakHub usuwa wartości, przechowuje kopię zapasową i może ją cofnąć.</value>
+  </data>
+  <data name="PoliciesManagedWarning" xml:space="preserve">
+    <value>Ten komputer należy do domeny lub jest zarządzany przez organizację (MDM). Zasady organizacji powrócą przy kolejnej synchronizacji. Skonsultuj się z administratorem przed ich zresetowaniem.</value>
+  </data>
+  <data name="PoliciesCategorySummary" xml:space="preserve">
+    <value>Wartości {0} · {1} można zresetować · {2} można cofnąć</value>
+  </data>
+  <data name="PoliciesAllReset" xml:space="preserve">
+    <value>W tym obszarze nie ma już żadnych wartości.</value>
+  </data>
+  <data name="PoliciesNone" xml:space="preserve">
+    <value>Nie znaleziono polityki wymuszonej: Windows używa własnych ustawień.</value>
+  </data>
+  <data name="PoliciesSummary" xml:space="preserve">
+    <value>Wartości {0} w obszarach {1}; {2} nie zostały ustalone przez TweakHub.</value>
+  </data>
+  <data name="PoliciesReset" xml:space="preserve">
+    <value>Przywróć domyślne</value>
+  </data>
+  <data name="PoliciesResetTitle" xml:space="preserve">
+    <value>Reset polityki</value>
+  </data>
+  <data name="PoliciesResetConfirm" xml:space="preserve">
+    <value>{0}: podane wartości (liczba: {1}) zostaną usunięte, aby system Windows użył ustawień domyślnych. Ich kopia zapasowa zostanie zachowana. Możesz je przywrócić przyciskiem „Cofnij”.
+
+{2}</value>
+  </data>
+  <data name="PoliciesFailed" xml:space="preserve">
+    <value>Nie można było zmienić każdej wartości (czy został odmówiony sygnał administratora?). Nic nie pozostało w połowie zrobione: wartości, które uległy zmianie, zostały odłożone.</value>
+  </data>
+  <data name="PoliciesOwnedNote" xml:space="preserve">
+    <value>Wartości oznaczone [TweakHub] należą do TweakHub i nie są resetowane tutaj: cofnąć je w rejestrze Tweaks.</value>
+  </data>
+  <data name="PoliciesShowValues" xml:space="preserve">
+    <value>Pokaż wartości w tym obszarze</value>
+  </data>
+  <data name="StartupPageTitle" xml:space="preserve">
+    <value>Uruchomienie</value>
+  </data>
+  <data name="StartupPageDescription" xml:space="preserve">
+    <value>Wszystko, co zaczyna się od systemu Windows lub na sign- in: Uruchom klucze, foldery startowe, zadania zaplanowane, usługi, sterowniki, rozszerzenia Explorer, punkty porwania i subskrypcje WMI. Usunięte wpisy są najpierw kopii zapasowej i mogą być przywrócone.</value>
+  </data>
+  <data name="StartupMovedDescription" xml:space="preserve">
+    <value>Wpisy startowe, zaplanowane zadania i usługi mają własną stronę, z wyłączeniem, usunąć i przywrócić.</value>
+  </data>
+  <data name="StartupOpenPage" xml:space="preserve">
+    <value>Otwórz startup</value>
+  </data>
+  <data name="StartupScanElevatedHint" xml:space="preserve">
+    <value>Również wymienia zadania, konsumentów i klucze tylko administratorzy mogą przeczytać.</value>
+  </data>
+  <data name="StartupScannedPartial" xml:space="preserve">
+    <value>Skanowane na {0}. Niektóre zadania i subskrypcje WMI wymagają skanowania jako administratora.</value>
+  </data>
+  <data name="StartupPolicyRun" xml:space="preserve">
+    <value>Uruchom (polityka)</value>
+  </data>
+  <data name="StartupActiveSetup" xml:space="preserve">
+    <value>Aktywne ustawianie</value>
+  </data>
+  <data name="StartupDriver" xml:space="preserve">
+    <value>Sterownik</value>
+  </data>
+  <data name="StartupShellEx" xml:space="preserve">
+    <value>Rozszerzenie Explorer</value>
+  </data>
+  <data name="StartupIfeo" xml:space="preserve">
+    <value>Debuger (IFEO)</value>
+  </data>
+  <data name="StartupAppInit" xml:space="preserve">
+    <value>AppInit DLL</value>
+  </data>
+  <data name="StartupWmi" xml:space="preserve">
+    <value>Subskrypcja WMI</value>
+  </data>
+  <data name="StartupCategoryAll" xml:space="preserve">
+    <value>Wszystkie</value>
+  </data>
+  <data name="StartupCategoryLogon" xml:space="preserve">
+    <value>Logowanie</value>
+  </data>
+  <data name="StartupCategoryTasks" xml:space="preserve">
+    <value>Zadania zaplanowane</value>
+  </data>
+  <data name="StartupCategoryServices" xml:space="preserve">
+    <value>Usługi</value>
+  </data>
+  <data name="StartupCategoryDrivers" xml:space="preserve">
+    <value>Sterowniki</value>
+  </data>
+  <data name="StartupCategoryExplorer" xml:space="preserve">
+    <value>Eksplorator plików</value>
+  </data>
+  <data name="StartupCategoryHijacks" xml:space="preserve">
+    <value>HiJacks</value>
+  </data>
+  <data name="StartupCategoryWmi" xml:space="preserve">
+    <value>WMI</value>
+  </data>
+  <data name="TriggerEvent" xml:space="preserve">
+    <value>Zdarzenie</value>
+  </data>
+  <data name="TriggerTime" xml:space="preserve">
+    <value>Jeden raz</value>
+  </data>
+  <data name="TriggerDaily" xml:space="preserve">
+    <value>Codziennie</value>
+  </data>
+  <data name="TriggerWeekly" xml:space="preserve">
+    <value>Tygodniowo</value>
+  </data>
+  <data name="TriggerMonthly" xml:space="preserve">
+    <value>Miesięcznie</value>
+  </data>
+  <data name="TriggerIdle" xml:space="preserve">
+    <value>Bezczynny</value>
+  </data>
+  <data name="TriggerRegistration" xml:space="preserve">
+    <value>W sprawie tworzenia</value>
+  </data>
+  <data name="TriggerBoot" xml:space="preserve">
+    <value>Przy starcie</value>
+  </data>
+  <data name="TriggerLogon" xml:space="preserve">
+    <value>W logonie</value>
+  </data>
+  <data name="TriggerSessionState" xml:space="preserve">
+    <value>Zablokuj / odblokuj</value>
+  </data>
+  <data name="TriggerOther" xml:space="preserve">
+    <value>Inne</value>
+  </data>
+  <data name="ColumnCategory" xml:space="preserve">
+    <value>Kategoria</value>
+  </data>
+  <data name="ColumnImage" xml:space="preserve">
+    <value>Ścieżka obrazka</value>
+  </data>
+  <data name="ColumnLocation" xml:space="preserve">
+    <value>Lokalizacja</value>
+  </data>
+  <data name="ColumnTrigger" xml:space="preserve">
+    <value>Wyzwalacz</value>
+  </data>
+  <data name="ColumnUser" xml:space="preserve">
+    <value>Użytkownik</value>
+  </data>
+  <data name="ColumnLastRun" xml:space="preserve">
+    <value>Ostatnia runda</value>
+  </data>
+  <data name="ColumnNextRun" xml:space="preserve">
+    <value>Następny bieg</value>
+  </data>
+  <data name="ColumnFileDate" xml:space="preserve">
+    <value>Data pliku</value>
+  </data>
+  <data name="ColumnDeleted" xml:space="preserve">
+    <value>Usunięty</value>
+  </data>
+  <data name="StartupHideMicrosoft" xml:space="preserve">
+    <value>Ukryj wpisy Microsoft i Windows</value>
+  </data>
+  <data name="StartupUnsignedOnly" xml:space="preserve">
+    <value>Tylko bez podpisu</value>
+  </data>
+  <data name="StartupMissingOnly" xml:space="preserve">
+    <value>Tylko brakujące pliki</value>
+  </data>
+  <data name="StartupFileMissing" xml:space="preserve">
+    <value>Brak pliku</value>
+  </data>
+  <data name="StartupFileMissingHint" xml:space="preserve">
+    <value>Program już nie istnieje: wpis jest sierotą i bezpieczne do usunięcia.</value>
+  </data>
+  <data name="StartupDelete" xml:space="preserve">
+    <value>Usuń</value>
+  </data>
+  <data name="StartupDeleteTitle" xml:space="preserve">
+    <value>Usuń wpis startowy</value>
+  </data>
+  <data name="StartupDeleteConfirm" xml:space="preserve">
+    <value>Usuń "{0}"? Kopia zapasowa jest najpierw zapisywana i może być przywrócona z usuniętych wpisów.</value>
+  </data>
+  <data name="StartupDeleteServiceConfirm" xml:space="preserve">
+    <value>Usuń usługę "{0}"? Wyłączenie jej jest zwykle wystarczające. Jeśli jest uruchomiony, jest on zatrzymany najpierw, ale nigdy gdy inne usługi są od niego zależne. Kopia zapasowa jego klucza rejestru jest zapisywana najpierw; przywrócona usługa wraca po ponownym uruchomieniu.</value>
+  </data>
+  <data name="StartupDeleteFailedTitle" xml:space="preserve">
+    <value>Nie usunięto wpisu</value>
+  </data>
+  <data name="StartupDeleted" xml:space="preserve">
+    <value>Usunięty "{0}". Backup znajduje się pod usuniętymi wpisami.</value>
+  </data>
+  <data name="StartupBackupsTitle" xml:space="preserve">
+    <value>Usunięte wpisy ({0})</value>
+  </data>
+  <data name="StartupRestore" xml:space="preserve">
+    <value>Przywróć</value>
+  </data>
+  <data name="StartupRestoreFailedTitle" xml:space="preserve">
+    <value>Wpis nieprzywrócony</value>
+  </data>
+  <data name="StartupRestored" xml:space="preserve">
+    <value>Przywrócono "{0}". Przeskanuj ponownie, aby zobaczyć go na liście.</value>
+  </data>
+  <data name="StartupRestoredService" xml:space="preserve">
+    <value>Przywrócony "{0}". Usługa wraca po ponownym uruchomieniu; skanować ponownie, aby ją zobaczyć.</value>
+  </data>
+  <data name="StartupJumpToEntry" xml:space="preserve">
+    <value>Lokalizacja otwarta (rejestr, folder lub Scheduler zadań)</value>
+  </data>
+  <data name="StartupFileProperties" xml:space="preserve">
+    <value>Właściwości pliku</value>
+  </data>
+  <data name="StartupProtectedDriver" xml:space="preserve">
+    <value>Sterowniki są chronione. W tym miejscu można je tylko wyświetlić.</value>
+  </data>
+  <data name="StartupProtectedWinlogon" xml:space="preserve">
+    <value>Usunięcie powłoki logonowej może zostawić Windows bez pulpitu: ustaw wartość w edytorze rejestru.</value>
+  </data>
+  <data name="StartupProtectedWindows" xml:space="preserve">
+    <value>Część systemu Windows: nie można jej usunąć.</value>
+  </data>
+  <data name="StartupProtectedWindowsService" xml:space="preserve">
+    <value>Usługa Windows: zarządzać opcjonalne w Security → Usługi.</value>
+  </data>
+  <data name="DeviceGuardDetail" xml:space="preserve">
+    <value>VBS: {0} · Integralność pamięci skonfigurowana: {1} · Polityka: {2}</value>
+  </data>
+  <data name="DeviceGuardNotRunning" xml:space="preserve">
+    <value>Skonfigurowany, zatrzymany</value>
+  </data>
+  <data name="DeviceGuardLocked" xml:space="preserve">
+    <value>Włącz blokadę UEFI</value>
+  </data>
+  <data name="DeviceGuardUnlocked" xml:space="preserve">
+    <value>Włączony bez blokady UEFI</value>
+  </data>
+  <data name="CheckStatusPassed" xml:space="preserve"><value>Przeszedł</value></data>
+  <data name="CheckStatusFailed" xml:space="preserve"><value>Wymaga uwagi.</value></data>
+  <data name="CheckStatusUnknown" xml:space="preserve"><value>Stan niedostępny</value></data>
+  <data name="ProtectionChecksTitle" xml:space="preserve"><value>Kontrole ochrony</value></data>
+</root>

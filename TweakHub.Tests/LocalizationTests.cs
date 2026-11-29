@@ -10,8 +10,9 @@ namespace TweakHub.Tests;
 public class LocalizationTests
 {
     private static readonly string[] Domains = ["UI", "Tweaks", "Tools", "Scripts", "Security", "Devices", "Maintenance"];
-    private static readonly string[] Cultures = ["ru", "zh-CN", "es", "it", "ja"];
+    private static readonly string[] Cultures = ["ru", "zh-CN", "es", "it", "ja", "pl"];
 
+    [TestCase("pl-PL", "pl")]
     [TestCase("ja-JP", "ja")]
     [TestCase("it-IT", "it")]
     [TestCase("ru-RU", "ru")]
@@ -45,6 +46,7 @@ public class LocalizationTests
     // Names and technical terms that stay in English, for every language or (with "culture/") for one.
     private static readonly HashSet<string> SameAsEnglish =
     [
+        "pl/Devices:LinkKindNvme", "pl/Scripts:Administrator",
         "UI:MainWindowTweakHubWindows11TweakUtility", "Scripts:PowerShellFilter", "Scripts:ctt_winutil_Name", "Scripts:CmdBatch",
         "Security:SafetyScannerTitle", "Security:StartupActiveSetup", "Security:StartupAppInit", "Security:StartupWinlogon",
         "Security:TabDefender", "Security:CheckUpdates", "Security:CheckAntivirus", "Security:CheckFirewall", "Devices:LinkKindNvme",
