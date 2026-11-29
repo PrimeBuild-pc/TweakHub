@@ -326,7 +326,7 @@ public sealed class PrivacyService
     private static async Task<(int ExitCode, string Output, string Error)> RunExifToolAsync(string exifTool, IEnumerable<string> arguments, string file)
     {
         // An UTF-8 argument file is ExifTool's documented way to pass non-ASCII Windows paths.
-        var argFile = Path.Combine(Path.GetTempPath(), $"TweakHub-{Guid.NewGuid():N}.args");
+        var argFile = Path.Combine(AppDataPath.GetTemporaryDirectory(), $"TweakHub-{Guid.NewGuid():N}.args");
         try
         {
             await File.WriteAllLinesAsync(argFile, arguments.Append(file), new UTF8Encoding(false));

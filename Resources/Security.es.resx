@@ -1010,4 +1010,20 @@ La configuración actual se guarda la primera vez para poder restaurarla.</value
   <data name="StartupProtectedWindowsService" xml:space="preserve">
     <value>Servicio de Windows: los opcionales se gestionan en Seguridad → Servicios.</value>
   </data>
+  <data name="DeviceGuardDetail" xml:space="preserve">
+    <value>VBS: {0} · Integridad de memoria configurada: {1} · Directiva: {2}</value>
+  </data>
+  <data name="DeviceGuardNotRunning" xml:space="preserve">
+    <value>Configurado, detenido</value>
+  </data>
+  <data name="DeviceGuardLocked" xml:space="preserve">
+    <value>Activo con bloqueo UEFI</value>
+  </data>
+  <data name="DeviceGuardUnlocked" xml:space="preserve">
+    <value>Activo sin bloqueo UEFI</value>
+  </data>
+  <data name="CheckStatusPassed" xml:space="preserve"><value>Correcto</value></data>
+  <data name="CheckStatusFailed" xml:space="preserve"><value>Requiere atención</value></data>
+  <data name="CheckStatusUnknown" xml:space="preserve"><value>Estado no disponible</value></data>
+  <data name="ProtectionChecksTitle" xml:space="preserve"><value>Comprobaciones de protección</value></data>
 </root>

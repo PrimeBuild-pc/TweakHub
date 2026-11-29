@@ -1,0 +1,40 @@
+<UserControl x:Class="TweakHub.Views.UsbTopologyView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:loc="clr-namespace:TweakHub.Localization">
+    <DockPanel Margin="4">
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+            <WrapPanel>
+                <Button Content="{loc:Loc Devices:Scan}" Click="Refresh_Click" Margin="0,0,6,4"/>
+                <Button Content="{loc:Loc Devices:UsbExport}" Click="Export_Click" Margin="0,0,6,4"/>
+                <Button x:Name="Identify" Content="{loc:Loc Devices:UsbIdentify}" Click="Identify_Click" Margin="0,0,6,4" IsEnabled="False"/>
+                <TextBox x:Name="Filter" Width="210" TextChanged="Filter_Changed" AutomationProperties.Name="{loc:Loc Tools:SearchTools}" Margin="0,0,6,4"/>
+            </WrapPanel>
+            <StackPanel x:Name="ControllerSummary" Orientation="Horizontal" Margin="0,6,0,3" Visibility="Collapsed">
+                <TextBlock x:Name="ControllerCount" FontSize="24" FontWeight="SemiBold" VerticalAlignment="Center"
+                           Foreground="{DynamicResource SystemControlForegroundAccentBrush}" Margin="0,0,8,0"/>
+                <TextBlock Text="{loc:Loc Devices:UsbControllerCountLabel}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+            </StackPanel>
+            <TextBlock x:Name="Summary" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"
+                       Style="{StaticResource DescriptionTextStyle}"/>
+        </StackPanel>
+        <Border DockPanel.Dock="Bottom" Margin="0,10,0,0" Padding="12,10" CornerRadius="6"
+                Background="{DynamicResource CardBrush}" BorderBrush="{DynamicResource SystemControlBorderBaseLowBrush}" BorderThickness="1">
+            <StackPanel>
+                <TextBlock x:Name="Details" TextWrapping="Wrap"/>
+                <TextBlock x:Name="MappingStatus" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"
+                           Style="{StaticResource DescriptionTextStyle}" Margin="0,4,0,0"/>
+                <WrapPanel x:Name="MappingEditor" Visibility="Collapsed" Margin="0,6,0,0">
+                    <Label Content="{loc:Loc Devices:UsbConnectorName}" Target="{Binding ElementName=ConnectorName}"/>
+                    <TextBox x:Name="ConnectorName" Width="178" MaxLength="80" Margin="0,0,6,4"
+                             AutomationProperties.Name="{loc:Loc Devices:UsbConnectorName}"/>
+                    <Button Content="{loc:Loc Devices:UsbConfirmConnector}" Click="ConfirmConnector_Click" Margin="0,0,6,4"/>
+                    <Button x:Name="ForgetConnector" Content="{loc:Loc Devices:UsbForgetConnector}" Click="ForgetConnector_Click" Margin="0,0,0,4"/>
+                </WrapPanel>
+            </StackPanel>
+        </Border>
+        <Border Padding="6,4" CornerRadius="6" BorderBrush="{DynamicResource SystemControlBorderBaseLowBrush}" BorderThickness="1">
+            <TreeView x:Name="Tree" SelectedItemChanged="Selection_Changed" AutomationProperties.Name="{loc:Loc Devices:UsbTopologyTitle}"/>
+        </Border>
+    </DockPanel>
+</UserControl>

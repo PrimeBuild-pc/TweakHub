@@ -38,11 +38,12 @@
     <td align="center"><a href="assets/screenshots/security-privacy.png"><img src="assets/screenshots/security-privacy.png" alt="Security privacy and accounts" width="440"></a><br><sub><b>Security · Privacy and accounts</b></sub></td>
     <td align="center"><a href="assets/screenshots/security-tools.png"><img src="assets/screenshots/security-tools.png" alt="Security tools and resources" width="440"></a><br><sub><b>Security · Tools and resources</b></sub></td>
     <td align="center"><a href="assets/screenshots/startup.png"><img src="assets/screenshots/startup.png" alt="Startup manager with run keys, scheduled tasks and services" width="440"></a><br><sub><b>Startup</b></sub></td>
-    <td align="center"><a href="assets/screenshots/drivers.png"><img src="assets/screenshots/drivers.png" alt="Old driver versions in the driver store" width="440"></a><br><sub><b>Devices · Drivers</b></sub></td>
+    <td align="center"><a href="assets/screenshots/drivers.png"><img src="assets/screenshots/drivers.png" alt="Driver problems and the Driver Store tab" width="440"></a><br><sub><b>Devices · Drivers</b></sub></td>
     <td align="center"><a href="assets/screenshots/connections.png"><img src="assets/screenshots/connections.png" alt="Connections tab with PCIe link width and speed" width="440"></a><br><sub><b>Devices · Connections</b></sub></td>
     <td align="center"><a href="assets/screenshots/devices.png"><img src="assets/screenshots/devices.png" alt="Device inventory" width="440"></a><br><sub><b>Devices · Inventory</b></sub></td>
     <td align="center"><a href="assets/screenshots/interrupts-msi.png"><img src="assets/screenshots/interrupts-msi.png" alt="Interrupts and MSI" width="440"></a><br><sub><b>Devices · Interrupts &amp; MSI</b></sub></td>
     <td align="center"><a href="assets/screenshots/usb-input.png"><img src="assets/screenshots/usb-input.png" alt="USB and input" width="440"></a><br><sub><b>Devices · USB &amp; input</b></sub></td>
+    <td align="center"><a href="assets/screenshots/usb-topology.png"><img src="assets/screenshots/usb-topology.png" alt="USB controllers, hubs and logical ports" width="440"></a><br><sub><b>Devices · USB topology</b></sub></td>
     <td align="center"><a href="assets/screenshots/tweak-check.png"><img src="assets/screenshots/tweak-check.png" alt="Tweak check" width="440"></a><br><sub><b>Devices · Tweak check</b></sub></td>
     <td align="center"><a href="assets/screenshots/power-plan.png"><img src="assets/screenshots/power-plan.png" alt="Power plan editor" width="440"></a><br><sub><b>Power plan</b></sub></td>
     <td align="center"><a href="assets/screenshots/automated-scripts.png"><img src="assets/screenshots/automated-scripts.png" alt="Automated scripts and playbooks" width="440"></a><br><sub><b>Automated Scripts</b></sub></td>
@@ -120,7 +121,14 @@ Start with TweakHub when setting up, tuning or maintaining a Windows 11 PC. It b
   </tr>
 </table>
 
-New in 1.8.3 (not released yet):
+New in 1.9.0:
+- **USB topology:** browse USB controllers, hubs and ports, see negotiated link speeds, identify physical connectors by moving a device, and export a diagnostic report.
+- **Driver diagnostics:** see devices with driver problems, search Windows Update on demand under the current policy, and scan, back up or restore older driver packages from the Drivers page.
+- **External Tools:** install, update or uninstall selected packages through WinGet, update all detected packages in one operation, and find driver and latency utilities in the central catalog.
+- **Interface:** a compact icon-only sidebar at narrow widths, improved high-contrast support, and editable Quick Access shortcuts saved on this PC.
+- **EXE uninstall:** review which application data will be removed before confirming. Export settings and playbooks and restore any Windows changes you want to undo first.
+
+Also in 1.9.0:
 - **Before you uninstall:** the Microsoft Store build lists in Settings what stays on the PC after uninstalling and how to remove it; restore your changes first.
 - **Website and support** link in Settings, and the Store build says that its updates come from the Microsoft Store.
 

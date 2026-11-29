@@ -818,7 +818,7 @@ SHA-256：{3}
     <value>旧版本驱动程序</value>
   </data>
   <data name="DriversDescription" xml:space="preserve">
-    <value>与 Driver Store Explorer 的“Select old drivers”相同：查找已被新版本取代且没有设备使用的第三方驱动程序旧版本。Windows 删除前会先将每个包导出到备份，并可在下方还原。正在使用的驱动程序、VPN、虚拟机和筛选驱动程序永远不会被列出。扫描需要管理员权限。</value>
+    <value>查找已被新版本取代且没有设备使用的旧版第三方驱动程序包。Windows 删除前会先将每个包导出到备份，并可在下方还原。正在使用的驱动程序、VPN、虚拟机和筛选驱动程序永远不会被列出。扫描需要管理员权限。</value>
   </data>
   <data name="DriversScan" xml:space="preserve">
     <value>扫描驱动程序存储</value>
@@ -947,4 +947,44 @@ SHA-256：{3}
   <data name="GhostColumnInstalled" xml:space="preserve">
     <value>安装日期</value>
   </data>
+  <data name="MissingDrivers" xml:space="preserve"><value>缺少驱动程序</value></data>
+  <data name="DriverOemHint" xml:space="preserve"><value>代码 28 表示缺少驱动程序。对于固件、BIOS 和启动所需的驱动程序，请按电脑或主板的具体型号访问厂商支持网站。</value></data>
+  <data name="SearchWindowsDrivers" xml:space="preserve"><value>使用 Windows 更新搜索驱动程序</value></data>
+  <data name="WindowsCode" xml:space="preserve"><value>Windows 代码</value></data>
+  <data name="NoDeviceProblems" xml:space="preserve"><value>未发现设备问题。</value></data>
+  <data name="DriverSearchFound" xml:space="preserve"><value>与所选设备匹配的候选驱动程序</value></data>
+  <data name="DriverSearchNone" xml:space="preserve"><value>未返回匹配的候选驱动程序。</value></data>
+  <data name="DriverSearchUnavailable" xml:space="preserve"><value>驱动程序搜索不可用</value></data>
+  <data name="DriverSearchPolicy" xml:space="preserve"><value>Windows 更新策略阻止了访问</value></data>
+  <data name="BoosterExternal" xml:space="preserve"><value>打开官方网站？此第三方产品包含促销内容。</value></data>
+  <data name="DriverInventoryUnavailable" xml:space="preserve"><value>WinGet 清单不可用。</value></data>
+  <data name="DriverInstallUnverified" xml:space="preserve"><value>无法验证安装结果。</value></data>
+  <data name="DriverOpenManually" xml:space="preserve"><value>请从开始菜单或安装文件夹打开 {0}。无法确定唯一的启动项。</value></data>
+  <data name="UsbTopologyTitle" xml:space="preserve"><value>USB 拓扑</value></data>
+  <data name="UsbExport" xml:space="preserve"><value>导出 USB 诊断</value></data>
+  <data name="UsbControllerCountLabel" xml:space="preserve"><value>Windows USB 控制器</value></data>
+  <data name="UsbTopologySummary" xml:space="preserve"><value>编号表示集线器逻辑端口。物理接口需要在电脑上确认。</value></data>
+  <data name="UsbSelectionHint" xml:space="preserve"><value>选择设备以查看协商速度和连接状态。</value></data>
+  <data name="LogicalPort" xml:space="preserve"><value>逻辑端口 {0}</value></data>
+  <data name="EmptyPort" xml:space="preserve"><value>空闲</value></data>
+  <data name="UnknownUsbPath" xml:space="preserve"><value>父设备不可用</value></data>
+  <data name="UsbInferredAttachment" xml:space="preserve"><value>{0}（根据 PCI 设备层次结构推断）</value></data>
+  <data name="UsbIdentify" xml:space="preserve"><value>识别接口</value></data>
+  <data name="UsbCancelIdentify" xml:space="preserve"><value>取消识别</value></data>
+  <data name="UsbConnectorName" xml:space="preserve"><value>接口名称</value></data>
+  <data name="UsbConfirmConnector" xml:space="preserve"><value>确认接口</value></data>
+  <data name="UsbForgetConnector" xml:space="preserve"><value>移除名称</value></data>
+  <data name="UsbMappingHint" xml:space="preserve"><value>识别物理接口，或选择已核对的逻辑端口。USB 2 和 USB 3 可能对应不同的逻辑端口。</value></data>
+  <data name="UsbConnectOne" xml:space="preserve"><value>将一个设备插入接口，等待或手动开始扫描。如果多个端口发生变化，请拔下测试设备后重试。</value></data>
+  <data name="UsbConnectorDetected" xml:space="preserve"><value>检测到 {0} · {1}。为物理接口命名以确认。</value></data>
+  <data name="UsbConnectorNameRequired" xml:space="preserve"><value>请输入接口名称。</value></data>
+  <data name="UsbConnectorConfirmed" xml:space="preserve"><value>接口已保存在此电脑上。</value></data>
+  <data name="UsbConnectorForgotten" xml:space="preserve"><value>接口名称已移除。</value></data>
+  <data name="UsbPortError" xml:space="preserve"><value>连接错误</value></data>
+  <data name="DriverProblemsTab" xml:space="preserve"><value>设备问题</value></data>
+  <data name="DriverStoreTab" xml:space="preserve"><value>驱动程序存储</value></data>
+  <data name="DriverHardwareIds" xml:space="preserve"><value>硬件 ID</value></data>
+  <data name="DriverStatusColumn" xml:space="preserve"><value>状态</value></data>
+  <data name="DriverOpenTool" xml:space="preserve"><value>打开</value></data>
+  <data name="DriverInstallAndOpen" xml:space="preserve"><value>安装并打开</value></data>
 </root>

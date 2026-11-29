@@ -410,11 +410,12 @@ public sealed class PlaybookService
                 success = step.Type switch
                 {
                     PlaybookStepType.Tweak => await ExecuteTweak(step, builtIn, custom),
-                    PlaybookStepType.Winget => await ToolDownloadService.Instance.InstallWithWinget(new ExternalTool
+                    PlaybookStepType.Winget => await MainWindow.RunPackageOperationAsync(System.Windows.Application.Current?.MainWindow,
+                        () => ToolDownloadService.Instance.InstallWithWinget(new ExternalTool
                     {
                         Name = step.Name,
                         WingetId = step.WingetId
-                    }),
+                    })),
                     PlaybookStepType.Script when IsBuiltInScript(step) => await ExecuteBuiltInScript(step, value => details = value),
                     PlaybookStepType.Script => await ExecuteScript(step, scripts, value => details = value),
                     PlaybookStepType.Device => await ExecuteDevice(step, value => details = value),
@@ -440,11 +441,25 @@ public sealed class PlaybookService
             return success;
         });
 
-        var logDirectory = Path.Combine(UserDataService.Instance.DataDirectory, "Logs");
-        Directory.CreateDirectory(logDirectory);
-        var logPath = Path.Combine(logDirectory, $"playbook-{SafeFileName(playbook.Name)}-last.log");
-        await File.WriteAllLinesAsync(logPath, lines);
-        return new(completed == playbook.Steps.Count, completed, string.Join(Environment.NewLine, lines), logPath);
+        return await SaveRunResultAsync(UserDataService.Instance.DataDirectory, playbook.Name, completed, playbook.Steps.Count, lines);
+    }
+
+    internal static async Task<PlaybookRunResult> SaveRunResultAsync(string dataDirectory, string name, int completed,
+        int stepCount, IReadOnlyList<string> lines)
+    {
+        var logDirectory = Path.Combine(dataDirectory, "Logs");
+        var logPath = Path.Combine(logDirectory, $"playbook-{SafeFileName(name)}-last.log");
+        var result = new PlaybookRunResult(completed == stepCount, completed, string.Join(Environment.NewLine, lines), logPath);
+        try
+        {
+            Directory.CreateDirectory(logDirectory);
+            await File.WriteAllLinesAsync(logPath, lines);
+            return result;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return result with { LogPath = string.Empty, LogError = ex.Message };
+        }
     }
 
     internal static async Task<int> RunSequentiallyAsync(
@@ -487,9 +502,9 @@ public sealed class PlaybookService
             return await TweakService.Instance.ApplyTweakAsync(builtIn[step.ReferenceId[8..]], step.TargetEnabled);
 
         var tweak = custom[step.ReferenceId[7..]];
-        if (!step.TargetEnabled)
-            return await Task.Run(() => RegistryService.Instance.RestoreRegistryValue(tweak.RegistryPath, tweak.RegistryKey));
         var value = RegistryService.ParseData(tweak.ValueType, tweak.Data, out var kind);
+        if (!step.TargetEnabled)
+            return await RegistryService.Instance.RestoreValueAsync(new(tweak.RegistryPath, tweak.RegistryKey, value, kind));
         return await Task.Run(() => RegistryService.Instance.ApplyValueWithBackup(tweak.RegistryPath, tweak.RegistryKey, value, kind));
     }
 

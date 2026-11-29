@@ -10,6 +10,7 @@ using TweakHub.Views.Dialogs;
 namespace TweakHub.Services
 {
     public sealed record ToolProgress(string ToolName, int Percentage, string Message, bool IsCompleted = false, bool Success = false);
+    internal sealed class WingetWaitException(string message) : Exception(message) { }
 
     public class ToolDownloadService
     {
@@ -18,16 +19,40 @@ namespace TweakHub.Services
         private ToolDownloadService() { }
 
         public Task<bool> InstallWithWinget(ExternalTool tool, IProgress<ToolProgress>? progress = null) =>
-            string.IsNullOrWhiteSpace(tool.WingetId)
+            !SafeWingetId.IsMatch(tool.WingetId)
                 ? Task.FromResult(false)
                 : RunWinget(tool, $"install --id \"{tool.WingetId}\" --exact --accept-source-agreements --accept-package-agreements", "installation", progress);
 
         public Task<bool> UninstallWithWinget(ExternalTool tool, IProgress<ToolProgress>? progress = null) =>
-            RunWinget(
+            !SafeWingetId.IsMatch(tool.WingetId) ? Task.FromResult(false) : RunWinget(
                 tool,
                 $"uninstall --id \"{tool.WingetId}\" --exact --accept-source-agreements",
                 "uninstall",
                 progress);
+
+        public Task<bool> UpgradeWithWinget(ExternalTool tool, IProgress<ToolProgress> progress) =>
+            !SafeWingetId.IsMatch(tool.WingetId) ? Task.FromResult(false) :
+                RunWinget(tool, $"upgrade --id \"{tool.WingetId}\" --exact --accept-source-agreements --accept-package-agreements", "upgrade", progress);
+
+        public Task<bool> UpgradeAllAsync(IProgress<ToolProgress> progress) =>
+            RunWinget(new ExternalTool { Name = "WinGet" }, "upgrade --all --accept-source-agreements --accept-package-agreements", "upgrade", progress);
+
+        public static async Task<string> PreviewUpgradesAsync()
+        {
+            using var process = Process.Start(new ProcessStartInfo(SystemTools.Winget, "upgrade --accept-source-agreements --disable-interactivity")
+            {
+                UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true,
+                StandardOutputEncoding = System.Text.Encoding.UTF8
+            }) ?? throw new InvalidOperationException(L.Get("Devices:DriverInventoryUnavailable"));
+            var output = process.StandardOutput.ReadToEndAsync();
+            var error = process.StandardError.ReadToEndAsync();
+            using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(90));
+            try { await process.WaitForExitAsync(timeout.Token); }
+            catch (OperationCanceledException) { if (!process.HasExited) process.Kill(true); throw; }
+            var listing = (await output).Trim();
+            if (process.ExitCode != 0) throw new InvalidOperationException($"{listing}\n{await error}".Trim());
+            return listing;
+        }
 
         /// <summary>
         /// Winget package ids installed on this PC, or null when winget cannot answer. `winget export` maps what is
@@ -35,9 +60,10 @@ namespace TweakHub.Services
         /// </summary>
         public async Task<HashSet<string>?> GetInstalledWingetIdsAsync()
         {
-            var file = Path.Combine(Path.GetTempPath(), $"tweakhub-winget-{Guid.NewGuid():N}.json");
+            var file = Path.Combine(AppDataPath.TemporaryDirectory, $"tweakhub-winget-{Guid.NewGuid():N}.json");
             try
             {
+                Directory.CreateDirectory(AppDataPath.TemporaryDirectory);
                 using var process = Process.Start(new ProcessStartInfo
                 {
                     FileName = SystemTools.Winget,
@@ -53,9 +79,14 @@ namespace TweakHub.Services
                 process.BeginOutputReadLine();
                 process.BeginErrorReadLine();
                 using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(90));
-                await process.WaitForExitAsync(timeout.Token);
-                // winget exits non-zero when some packages have no catalog entry but still writes the rest.
-                return File.Exists(file) ? ParseExport(await File.ReadAllTextAsync(file)) : null;
+                try { await process.WaitForExitAsync(timeout.Token); }
+                catch (OperationCanceledException)
+                {
+                    if (!process.HasExited) process.Kill(entireProcessTree: true);
+                    await process.WaitForExitAsync();
+                    return null;
+                }
+                return process.ExitCode == 0 && File.Exists(file) ? ParseExport(await File.ReadAllTextAsync(file)) : null;
             }
             catch (Exception ex)
             {
@@ -72,7 +103,7 @@ namespace TweakHub.Services
         {
             var ids = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             using var document = JsonDocument.Parse(json);
-            if (!document.RootElement.TryGetProperty("Sources", out var sources)) return ids;
+            var sources = document.RootElement.GetProperty("Sources");
             foreach (var source in sources.EnumerateArray())
             {
                 if (!source.TryGetProperty("Packages", out var packages)) continue;
@@ -126,9 +157,56 @@ namespace TweakHub.Services
 
         private async Task<bool> RunWinget(ExternalTool tool, string arguments, string action, IProgress<ToolProgress>? progress)
         {
-            if (string.IsNullOrWhiteSpace(arguments)) return false;
+            var actionText = L.Get(action switch { "installation" => "Tools:ActionInstallation", "upgrade" => "Tools:UpdatePackage", _ => "Tools:ActionUninstall" });
+            using var stop = new CancellationTokenSource();
+            Views.ProgressWindow? window = null;
+            try
+            {
+                return await WaitForWingetAsync(token =>
+                {
+                    if (Application.Current?.MainWindow is { IsVisible: true } owner && owner.Dispatcher.CheckAccess())
+                    {
+                        window = new Views.ProgressWindow(tool.Name);
+                        window.EnableStopWaiting(stop.Cancel);
+                        window.Show();
+                    }
+                    return RunWingetProcessAsync(tool, arguments, action, actionText, progress, token);
+                }, TimeSpan.FromMinutes(15), stop.Token);
+            }
+            finally { if (window is { IsVisible: true }) window.Close(); }
+        }
 
-            var actionText = L.Get(action == "installation" ? "Tools:ActionInstallation" : "Tools:ActionUninstall");
+        private static readonly SemaphoreSlim WingetGate = new(1, 1);
+        internal static bool IsWingetBusy => WingetGate.CurrentCount == 0;
+
+        internal static async Task<bool> WaitForWingetAsync(Func<CancellationToken, Task<bool>> operation,
+            TimeSpan timeout, CancellationToken stop)
+        {
+            if (!WingetGate.Wait(0)) throw new WingetWaitException(L.Get("Tools:WingetStillRunning"));
+            using var wait = CancellationTokenSource.CreateLinkedTokenSource(stop);
+            wait.CancelAfter(timeout);
+            var worker = RunAndReleaseAsync(wait.Token);
+            try { return await worker.WaitAsync(wait.Token).ConfigureAwait(false); }
+            catch (OperationCanceledException) when (wait.IsCancellationRequested)
+            {
+                throw new WingetWaitException(L.Get(IsWingetBusy ? "Tools:WingetStillRunning" : "Tools:WingetWaitStopped"));
+            }
+
+            async Task<bool> RunAndReleaseAsync(CancellationToken token)
+            {
+                try { return await operation(token).ConfigureAwait(false); }
+                catch (Exception ex) when (token.IsCancellationRequested)
+                {
+                    Debug.WriteLine(ex);
+                    return false;
+                }
+                finally { WingetGate.Release(); }
+            }
+        }
+
+        private async Task<bool> RunWingetProcessAsync(ExternalTool tool, string arguments, string action, string actionText,
+            IProgress<ToolProgress>? progress, CancellationToken wait)
+        {
             Report(progress, tool.Name, 0, L.Format("Tools:StartingAction", actionText));
 
             try
@@ -146,17 +224,17 @@ namespace TweakHub.Services
                     }
                 };
 
-                process.OutputDataReceived += (_, e) => ReportWingetOutput(progress, tool.Name, e.Data);
-                process.ErrorDataReceived += (_, e) => ReportWingetOutput(progress, tool.Name, e.Data);
+                process.OutputDataReceived += (_, e) => { if (!wait.IsCancellationRequested) ReportWingetOutput(progress, tool.Name, e.Data); };
+                process.ErrorDataReceived += (_, e) => { if (!wait.IsCancellationRequested) ReportWingetOutput(progress, tool.Name, e.Data); };
                 process.Start();
                 process.BeginOutputReadLine();
                 process.BeginErrorReadLine();
-                await process.WaitForExitAsync();
+                await process.WaitForExitAsync().ConfigureAwait(false);
 
                 var success = process.ExitCode == 0;
                 if (!success && action == "uninstall" && process.ExitCode == WingetUserScopeWhileElevated)
-                    success = await UninstallWithoutElevationAsync(tool);
-                Complete(
+                    success = await UninstallWithoutElevationAsync(tool).ConfigureAwait(false);
+                if (!wait.IsCancellationRequested) Complete(
                     progress,
                     tool.Name,
                     success,
@@ -165,14 +243,14 @@ namespace TweakHub.Services
             }
             catch (Exception ex)
             {
-                Complete(progress, tool.Name, false, ex.Message);
+                if (!wait.IsCancellationRequested) Complete(progress, tool.Name, false, ex.Message);
                 return false;
             }
         }
 
         // winget refuses to remove a user-scope package (every portable one) from an elevated process, and TweakHub always is.
         private const int WingetUserScopeWhileElevated = -1978335107;
-        private static readonly Regex SafeWingetId = new(@"^[A-Za-z0-9][A-Za-z0-9._+-]*$");
+        private static readonly Regex SafeWingetId = new(@"\A[A-Za-z0-9][A-Za-z0-9._+-]*\z");
 
         /// <summary>Runs the same uninstall in a limited-rights scheduled task, then checks winget no longer lists the package.</summary>
         private async Task<bool> UninstallWithoutElevationAsync(ExternalTool tool)
@@ -186,13 +264,12 @@ namespace TweakHub.Services
                 try {
                     Register-ScheduledTask -TaskName $name -Action $action -Principal $principal -Force | Out-Null
                     Start-ScheduledTask -TaskName $name
-                    $end = (Get-Date).AddMinutes(5)
-                    do { Start-Sleep -Seconds 2 } while ((Get-ScheduledTask -TaskName $name).State -ne 'Ready' -and (Get-Date) -lt $end)
+                    do { Start-Sleep -Seconds 2 } while ((Get-ScheduledTask -TaskName $name).State -in @('Running', 'Queued'))
                 } finally {
                     Unregister-ScheduledTask -TaskName $name -Confirm:$false -ErrorAction SilentlyContinue
                 }
                 """;
-            var result = await PowerShellService.Instance.ExecuteScriptAsync(script, false, TimeSpan.FromMinutes(6));
+            var result = await PowerShellService.Instance.ExecuteScriptAsync(script, false);
             if (!result.Success) return false;
             var installed = await GetInstalledWingetIdsAsync();
             return installed is not null && !installed.Contains(tool.WingetId);

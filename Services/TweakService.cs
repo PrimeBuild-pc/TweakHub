@@ -203,6 +203,7 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "disable_game_bar",
+                Applicability = WindowsApplicability.Windows11Baseline,
                 Name = L.Get("Tweaks:CategoryOrTweakNameDisableXboxGameBar"),
                 Description = L.Get("Tweaks:CategoryOrTweakDescriptionDisablesXboxGameBarToReduce"),
                 Type = TweakType.Registry,
@@ -449,6 +450,8 @@ namespace TweakHub.Services
                 RequiresRestart = true
             });
 
+            foreach (var tweak in category.Tweaks)
+                tweak.Applicability = WindowsApplicability.Windows11Baseline;
             TweakCategories.Add(category);
         }
 
@@ -560,15 +563,56 @@ namespace TweakHub.Services
             new(@"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate", "DeferFeatureUpdatesPeriodInDays", 90)
         ];
 
+        private const string ExplorerPolicies = @"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer";
+        private const string AiSettingsPage = "aicomponents";
+
         private static readonly RegistryValueChange[] WindowsAiPolicies =
         [
-            new(@"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer", "SettingsPageVisibility", "hide:aicomponents", Microsoft.Win32.RegistryValueKind.String),
+            new(ExplorerPolicies, "SettingsPageVisibility", "hide:" + AiSettingsPage, Microsoft.Win32.RegistryValueKind.String),
             new(@"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\WindowsNotepad", "DisableAIFeatures", 1),
             new(@"HKEY_CURRENT_USER\Software\Policies\Microsoft\Windows\WindowsCopilot", "TurnOffWindowsCopilot", 1),
             new(@"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsAI", "DisableAIDataAnalysis", 1),
             new(@"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsAI", "AllowRecallEnablement", 0),
             new(@"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsAI", "DisableClickToDo", 1)
         ];
+
+        internal static string? WithAiSettingsPageHidden(object? current)
+        {
+            if (current is null || current is string { Length: 0 }) return "hide:" + AiSettingsPage;
+            if (current is not string value) return null;
+
+            var colon = value.IndexOf(':');
+            if (colon < 0) return null;
+            var prefix = value[..colon];
+            var entries = value[(colon + 1)..].Split(';', StringSplitOptions.RemoveEmptyEntries);
+            bool IsAi(string entry) => entry.Trim().Equals(AiSettingsPage, StringComparison.OrdinalIgnoreCase);
+            if (prefix.Equals("hide", StringComparison.OrdinalIgnoreCase))
+                return entries.Any(IsAi) ? value : value.TrimEnd(';') + (entries.Length == 0 ? "" : ";") + AiSettingsPage;
+            if (!prefix.Equals("showonly", StringComparison.OrdinalIgnoreCase) || entries.Length == 0) return null;
+            if (!entries.Any(IsAi)) return value;
+            var others = entries.Where(entry => !IsAi(entry)).ToList();
+            return others.Count > 0 ? value[..(colon + 1)] + string.Join(";", others) : null;
+        }
+
+        internal static RegistryValueChange[] WindowsAiChanges() =>
+            WindowsAiChanges(RegistryService.Instance.GetRegistryValue(ExplorerPolicies, "SettingsPageVisibility"));
+
+        private static RegistryValueChange[] WindowsAiChanges(object? current)
+        {
+            var changes = (RegistryValueChange[])WindowsAiPolicies.Clone();
+            changes[0] = changes[0] with { Value = WithAiSettingsPageHidden(current) };
+            return changes;
+        }
+
+        private static Task<bool> ApplyWindowsAiAsync()
+        {
+            var registry = RegistryService.Instance;
+            var original = registry.ReadValue(ExplorerPolicies, "SettingsPageVisibility");
+            var changes = WindowsAiChanges(original.Value);
+            return changes[0].Value is not null
+                ? registry.ApplyValuesWithBackupAsync(changes, original)
+                : Task.FromResult(false);
+        }
 
         private static readonly RegistryValueChange[] TelemetryPolicies =
         [
@@ -614,9 +658,8 @@ namespace TweakHub.Services
                 "SwapEffectUpgradeEnable", "1"), Microsoft.Win32.RegistryValueKind.String),
             new(GameConfigStore, "GameDVR_FSEBehaviorMode", 0),
             new(GameConfigStore, "GameDVR_HonorUserFSEBehaviorMode", 0),
-            new(GameConfigStore, "GameDVR_DXGIHonorFSEWindowsCompatible", 0),
-            // Multiplane overlay (OverlayTestMode) is left to Tweak check "Mpo": a shared backup let undoing one feature undo the other.
-            new(@"HKEY_CURRENT_USER\Software\Microsoft\GameBar", "AutoGameModeEnabled", 1)
+            // Multiplane overlay and Game Mode have their own controls.
+            new(GameConfigStore, "GameDVR_DXGIHonorFSEWindowsCompatible", 0)
         ];
 
         /// <summary>Sets one "Name=Value;" entry and keeps the other settings Windows stores in the same string, in place.</summary>
@@ -742,6 +785,7 @@ namespace TweakHub.Services
 
         public async Task<bool> ApplyTweakAsync(PerformanceTweak tweak, bool targetEnabled)
         {
+            if (!BuildAllows(tweak, targetEnabled)) return false;
             var result = await ApplyCoreAsync(tweak, targetEnabled);
             RefreshBackupState(); // Failed or cancelled mutations can still leave a recovery backup.
             if (result)
@@ -758,15 +802,57 @@ namespace TweakHub.Services
             return result;
         }
 
-        private static Task<bool> ApplyCoreAsync(PerformanceTweak tweak, bool enable)
+        private static bool BuildAllows(PerformanceTweak tweak, bool enable) =>
+            tweak.Applicability is not { } support || support.Supports(Environment.OSVersion.Version.Build) ||
+            !enable && HasBackup(tweak);
+
+        internal static string ConflictReason(PerformanceTweak tweak, bool enable = false)
         {
+            if (enable && tweak.Id == "disable_windows_ai_policies" && WindowsAiChanges()[0].Value is null)
+                return L.Get("Tweaks:AiVisibilityConflict");
+
+            var registry = RegistryService.Instance;
+            if (WindowsUpdatePresetService.IncludesRegistryValue(tweak.RegistryPath, tweak.RegistryKey) &&
+                WindowsUpdatePresetService.Instance.HasAnySnapshot)
+                return L.Get("Tweaks:TogglePresetConflict");
+
+            var other = OtherFullscreenValue(tweak.Id);
+            if (other is null) return string.Empty;
+            var last = registry.LastVerifiedWrite(GameConfigStore, "GameDVR_FSEBehaviorMode");
+            var ownerValue = last?.Value ?? registry.GetRegistryValue(GameConfigStore, "GameDVR_FSEBehaviorMode");
+            return Equals(ownerValue, other) &&
+                (last is not null || registry.IsAtOriginal(GameConfigStore, "GameDVR_FSEBehaviorMode") == false)
+                ? L.Get("Tweaks:FullscreenTweakConflict") : string.Empty;
+        }
+
+        internal static int? OtherFullscreenValue(string id) => id switch
+        {
+            "disable_fullscreen_optimizations" => 0,
+            "optimize_flip_model" => 2,
+            _ => null
+        };
+
+        private static readonly SemaphoreSlim FullscreenOperation = new(1, 1);
+
+        private static async Task<bool> ApplyCoreAsync(PerformanceTweak tweak, bool enable)
+        {
+            if (OtherFullscreenValue(tweak.Id) is null) return await ApplyCore(tweak, enable);
+            if (!FullscreenOperation.Wait(0)) return false;
+            try { return await ApplyCore(tweak, enable); }
+            finally { FullscreenOperation.Release(); }
+        }
+
+        private static Task<bool> ApplyCore(PerformanceTweak tweak, bool enable)
+        {
+            if (ConflictReason(tweak, enable).Length > 0) return Task.FromResult(false);
+            if (enable && tweak.Id == "disable_windows_ai_policies") return ApplyWindowsAiAsync();
             var changes = GetCompositeRegistryChanges(tweak.Id);
             if (changes.Count > 0)
                 return enable
                     ? RegistryService.Instance.ApplyValuesWithBackupAsync(changes)
                     // Values added to a tweak after it was applied, or adapters added later, were never changed: leave them.
                     : RegistryService.Instance.RestoreValuesAsync(changes
-                        .Where(change => RegistryService.Instance.HasBackup(change.KeyPath, change.ValueName)).ToList());
+                        .Where(change => RegistryService.Instance.HasBackup(change.KeyPath, change.ValueName)).ToList(), changes);
 
             return tweak.Id switch
             {
@@ -809,11 +895,11 @@ namespace TweakHub.Services
                 var success = result.Success
                     && Equals(registry.GetRegistryValue(tweak.RegistryPath, tweak.RegistryKey), 4)
                     && IsServiceStopped(serviceName);
-                if (!success) registry.RestoreRegistryValue(tweak.RegistryPath, tweak.RegistryKey);
+                if (!success) registry.RestoreRegistryValue(tweak.RegistryPath, tweak.RegistryKey, tweak.EnabledValue);
                 return success;
             }
 
-            if (!registry.RestoreRegistryValue(tweak.RegistryPath, tweak.RegistryKey)) return false;
+            if (!registry.RestoreRegistryValue(tweak.RegistryPath, tweak.RegistryKey, tweak.EnabledValue)) return false;
             var start = Convert.ToInt32(registry.GetRegistryValue(tweak.RegistryPath, tweak.RegistryKey) ?? 4);
             if (start != 4)
                 await PowerShellService.Instance.ExecuteScriptAsync(
@@ -871,7 +957,7 @@ namespace TweakHub.Services
                 else
                 {
                     failed++;
-                    windowsUpdateError = result.Error;
+                    windowsUpdateError = result.Error ?? string.Empty;
                 }
             }
             else
@@ -879,12 +965,18 @@ namespace TweakHub.Services
                 var legacyPreset = GetCompositeRegistryChanges("windows_update_security_preset");
                 if (legacyPreset.Any(change => RegistryService.Instance.HasBackup(change.KeyPath, change.ValueName)))
                 {
-                    if (await RegistryService.Instance.RestoreValuesAsync(legacyPreset)) restored++; else failed++;
+                    if (await RegistryService.Instance.RestoreValuesAsync(legacyPreset, legacyPreset)) restored++; else failed++;
                 }
             }
 
-            foreach (var tweak in TweakCategories.SelectMany(category => category.Tweaks).Where(HasBackup).ToList())
+            foreach (var tweak in TweakCategories.SelectMany(category => category.Tweaks)
+                .Where(tweak => HasBackup(tweak) && ConflictReason(tweak).Length == 0).ToList())
             {
+                if (!HasBackup(tweak)) continue;
+                if (windowsUpdateError is not null &&
+                    WindowsUpdatePresetService.IncludesRegistryValue(tweak.RegistryPath, tweak.RegistryKey))
+                    continue;
+
                 if (await ApplyCoreAsync(tweak, false))
                 {
                     MarkApplied(tweak.Id, false);
@@ -908,6 +1000,15 @@ namespace TweakHub.Services
             await RefreshTweakStatesAsync();
             RefreshBackupState();
             return (restored, failed, windowsUpdateError);
+        }
+
+        internal static bool HasIncompleteRollback(PerformanceTweak tweak)
+        {
+            var registry = RegistryService.Instance;
+            var changes = GetCompositeRegistryChanges(tweak.Id);
+            return changes.Count > 0
+                ? changes.Any(change => registry.HasIncompleteRollback(change.KeyPath, change.ValueName))
+                : registry.HasIncompleteRollback(tweak.RegistryPath, tweak.RegistryKey);
         }
 
         public static bool HasBackup(PerformanceTweak tweak)
@@ -971,6 +1072,9 @@ namespace TweakHub.Services
                     NetworkAdapterService.GetAdapters()));
             foreach (var tweak in TweakCategories.SelectMany(category => category.Tweaks))
             {
+                if (tweak.Applicability is not null)
+                    tweak.UnavailableReason = BuildAllows(tweak, enable: false)
+                        ? string.Empty : L.Get("Tweaks:WindowsBuildUnavailable");
                 if (tweak.Id == "disable_hibernation")
                 {
                     tweak.UnavailableReason = HibernationService.Instance.UnavailableReason;
@@ -984,11 +1088,11 @@ namespace TweakHub.Services
                     continue;
                 }
 
-                var changes = GetCompositeRegistryChanges(tweak.Id);
+                var changes = tweak.Id == "disable_windows_ai_policies"
+                    ? WindowsAiChanges() : GetCompositeRegistryChanges(tweak.Id);
                 if (changes.Count > 0)
                 {
-                    var matches = changes.Count(change =>
-                        Equals(RegistryService.Instance.GetRegistryValue(change.KeyPath, change.ValueName), change.Value));
+                    var matches = changes.Count(change => change.Value is not null && RegistryService.Instance.Matches(change));
                     tweak.IsEnabled = matches == changes.Count;
                     // Some targets are also Windows defaults (the GameDVR values of the flip tweak are 0 out of the box):
                     // only a group TweakHub changed and still has a backup for can be half applied.

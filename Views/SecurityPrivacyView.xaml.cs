@@ -289,7 +289,8 @@ public partial class SecurityPrivacyView : UserControl
         ExifInstallButton.IsEnabled = false;
         MetadataBusy.Visibility = Visibility.Visible;
         var progress = new Progress<ToolProgress>(update => MetadataStatusText.Text = update.Message);
-        var installed = await ToolDownloadService.Instance.InstallWithWinget(tool, progress);
+        var installed = await MainWindow.RunPackageOperationAsync(Window.GetWindow(this),
+            () => ToolDownloadService.Instance.InstallWithWinget(tool, progress));
         MetadataBusy.Visibility = Visibility.Hidden;
         ExifInstallButton.IsEnabled = true;
         UpdateExifToolState();

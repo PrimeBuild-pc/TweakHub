@@ -149,7 +149,7 @@ public sealed class PolicyService
         RegistryService.Instance.ApplyValuesWithBackupAsync(category.Resettable
             .Select(value => new RegistryValueChange(value.KeyPath, value.Name, null)).ToList());
 
-    public Task<bool> UndoAsync(PolicyCategory category) => RegistryService.Instance.RestoreValuesAsync(category.Undoable);
+    public Task<bool> UndoAsync(PolicyCategory category) => RegistryService.Instance.RestoreValuesAsync(category.Undoable, category.Undoable);
 
     /// <summary>Domain-joined or MDM-enrolled PCs get their policies back at the next sync: resetting them is pointless there.</summary>
     public static bool IsManagedPc()

@@ -53,7 +53,7 @@ public sealed record UsbCheck(PnpDeviceInfo Device, string Name, UsbKind Kind, P
         0 => "USB 1.0 · 1.5 Mb/s",
         1 => "USB 1.1 · 12 Mb/s",
         2 => "USB 2.0 · 480 Mb/s",
-        3 => Speed.SuperSpeedPlus ? "USB 3 · 10 Gb/s" : "USB 3 · 5 Gb/s",
+        3 => Speed.SuperSpeedPlus ? "USB 3 · SuperSpeedPlus" : "USB 3 · SuperSpeed",
         _ => "USB"
     };
     public string KindText => L.Get($"Devices:UsbKind{Kind}");
@@ -265,7 +265,7 @@ public static class LinkService
         return Has(node => node.Class is "MEDIA" or "AudioEndpoint") ? UsbKind.Audio : UsbKind.Other;
     }
 
-    private static List<UsbCheck> EvaluateUsb(IReadOnlyList<PnpDeviceInfo> devices, IReadOnlyDictionary<string, PnpDeviceInfo> byId,
+    internal static List<UsbCheck> EvaluateUsb(IReadOnlyList<PnpDeviceInfo> devices, IReadOnlyDictionary<string, PnpDeviceInfo> byId,
         IReadOnlyDictionary<(string Hub, int Port), UsbPortSpeed> usbSpeeds)
     {
         var children = devices.Where(device => device.Present).ToLookup(device => device.Parent, StringComparer.OrdinalIgnoreCase);

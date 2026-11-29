@@ -172,10 +172,10 @@
     <value>Sconsigliato su Windows 11: blocca l'independent flip e può aumentare la latenza nei giochi in finestra o senza bordi. Usa invece "Ottimizza la presentazione per l'independent flip"; resta disponibile per annullare modifiche precedenti.</value>
   </data>
   <data name="CategoryOrTweakNameDisableXboxGameBar" xml:space="preserve">
-    <value>Disabilita la Xbox Game Bar</value>
+    <value>Disattiva la cattura di Game Bar</value>
   </data>
   <data name="CategoryOrTweakDescriptionDisablesXboxGameBarToReduce" xml:space="preserve">
-    <value>Disabilita la Xbox Game Bar per ridurre l'overhead del gioco e migliorare le prestazioni</value>
+    <value>Disattiva l'impostazione di cattura di Game Bar per l'utente corrente. L'avvio dell'overlay e le scorciatoie usano impostazioni separate.</value>
   </data>
   <data name="CategoryOrTweakNameSystemResponsiveness" xml:space="preserve">
     <value>Reattività del sistema</value>
@@ -835,7 +835,7 @@ Su Home puoi comunque sospendere gli aggiornamenti fino a 5 settimane da Imposta
     <value>Ottimizza la presentazione per l'independent flip</value>
   </data>
   <data name="CategoryOrTweakDescriptionOptimizeFlipModel" xml:space="preserve">
-    <value>Applica le impostazioni di Windows 11 che permettono ai giochi di arrivare all'independent flip con la latenza più bassa, anche in finestra senza bordi: pianificazione GPU con accelerazione hardware, ottimizzazioni per i giochi in finestra (flip model), ottimizzazioni a schermo intero attive, Modalità gioco. Se il multiplane overlay è disattivato, Verifica tweak lo rileva e lo ripara. Sostituisce "Disabilita ottimizzazioni a schermo intero", che blocca questo percorso. Le altre impostazioni DirectX restano invariate; HAGS richiede GPU e driver compatibili.</value>
+    <value>Il flip indipendente configura la pianificazione GPU con accelerazione hardware e le ottimizzazioni per i giochi in finestra e a schermo intero. Conserva le altre impostazioni DirectX. La pianificazione GPU richiede hardware e driver compatibili.</value>
   </data>
   <data name="CategoryOrTweakNameLimitBackgroundUpdates" xml:space="preserve">
     <value>Limita i download in background di Windows Update</value>
@@ -906,4 +906,13 @@ Su Home puoi comunque sospendere gli aggiornamenti fino a 5 settimane da Imposta
   <data name="RiskFilterCount" xml:space="preserve">
     <value>{0} tweak</value>
   </data>
+  <data name="WindowsBuildUnavailable" xml:space="preserve">
+    <value>Applicabilità da verificare per questa build di Windows.</value>
+  </data>
+  <data name="TogglePresetConflict" xml:space="preserve"><value>Ripristina il preset Windows Update attivo prima di cambiare questa impostazione.</value></data>
+  <data name="PresetToggleConflict" xml:space="preserve"><value>Ripristina le singole impostazioni dei driver o dei metadati prima di applicare un preset Windows Update.</value></data>
+  <data name="FullscreenTweakConflict" xml:space="preserve"><value>Ripristina l’altra impostazione delle ottimizzazioni schermo intero prima di cambiare questa voce.</value></data>
+  <data name="RegistryBackupRetained" xml:space="preserve"><value>Il backup è ancora disponibile. Il ripristino non è stato verificato. Il valore di registro potrebbe essere cambiato al di fuori di TweakHub.</value></data>
+  <data name="AiVisibilityConflict" xml:space="preserve"><value>Il criterio di visibilità delle pagine di Impostazioni non può essere modificato senza influire sulle altre pagine.</value></data>
+  <data name="RegistryRollbackIncomplete" xml:space="preserve"><value>Il rollback è incompleto. TweakHub ha conservato il backup.</value></data>
 </root>

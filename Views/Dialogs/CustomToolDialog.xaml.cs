@@ -60,6 +60,7 @@ public partial class CustomToolDialog : Window
 
     private void Save_Click(object sender, RoutedEventArgs e)
     {
+        if (!IsVisible) return;
         var action = ActionComboBox.SelectedValue as string ?? "Website";
         var value = ActionValueTextBox.Text.Trim();
         var tool = new ExternalTool

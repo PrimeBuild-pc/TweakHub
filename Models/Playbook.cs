@@ -79,4 +79,4 @@ public sealed record PlaybookPreflight(IReadOnlyList<string> Lines, IReadOnlyLis
     public bool CanRun => Errors.Count == 0;
 }
 
-public sealed record PlaybookRunResult(bool Success, int Completed, string Details, string LogPath);
+public sealed record PlaybookRunResult(bool Success, int Completed, string Details, string LogPath, string? LogError = null);

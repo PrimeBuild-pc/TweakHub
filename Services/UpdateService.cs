@@ -66,7 +66,8 @@ public sealed class UpdateService
             progressWindow.Show();
             var progress = new Progress<double>(progressWindow.UpdateProgress);
             // Held open (read sharing only) until the installer runs: nobody can replace the verified file in between.
-            await using var verified = await DownloadAndVerifyAsync(HttpClient, package, checksum, progress, cancellationToken);
+            await using var verified = await DownloadAndVerifyAsync(HttpClient, package, checksum, progress,
+                cancellationToken, AppDataPath.GetTemporaryDirectory());
             var packagePath = verified.Name;
             progressWindow.Close();
             progressWindow = null;
@@ -158,7 +159,7 @@ public sealed class UpdateService
         var executable = Directory.GetFiles(payload, "TweakHub.exe", SearchOption.AllDirectories).SingleOrDefault()
             ?? throw new InvalidDataException(L.Get("UI:PortableExecutableMissing"));
         var source = Path.GetDirectoryName(executable)!;
-        var target = AppContext.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar);
+        var target = Path.TrimEndingDirectorySeparator(AppContext.BaseDirectory);
         var scriptPath = Path.Combine(root, "update.ps1");
         // BOM: Windows PowerShell reads BOM-less scripts as ANSI and would mangle non-ASCII install paths.
         File.WriteAllText(scriptPath, CreatePortableUpdateScript(source, target, root, zipPath, Environment.ProcessId), new System.Text.UTF8Encoding(true));
@@ -179,11 +180,76 @@ public sealed class UpdateService
         return $$"""
             $ErrorActionPreference = 'Stop'
             Wait-Process -Id {{processId}} -ErrorAction SilentlyContinue
-            Get-ChildItem -LiteralPath {{Quote(source)}} | Where-Object Name -ne 'Data' | Copy-Item -Destination {{Quote(target)}} -Recurse -Force
+            {{PortableApplyScript}}
+            try {
+                Update-PortableFiles {{Quote(source)}} {{Quote(target)}}
+            } catch {
+                Add-Type -AssemblyName PresentationFramework
+                [System.Windows.MessageBox]::Show($_.Exception.Message, {{Quote(L.Get("UI:UpdateFailed"))}}) | Out-Null
+                exit 1
+            }
             Start-Process -FilePath {{Quote(Path.Combine(target, "TweakHub.exe"))}}
             Start-Process powershell.exe -WindowStyle Hidden -ArgumentList '-NoProfile','-EncodedCommand','{{cleanup}}'
             """;
     }
+
+    internal const string PortableApplyScript = """
+        function Update-PortableFiles($source, $target) {
+            $work = Join-Path $target ('.tweakhub-update-' + [Guid]::NewGuid().ToString('N'))
+            $stage = Join-Path $work 'new'
+            $backup = Join-Path $work 'old'
+            $changes = [Collections.Generic.List[object]]::new()
+            $created = [Collections.Generic.List[string]]::new()
+            $keepBackup = $false
+            try {
+                [IO.Directory]::CreateDirectory($stage) | Out-Null
+                Get-ChildItem -LiteralPath $source -Force | Where-Object Name -ne 'Data' |
+                    Copy-Item -Destination $stage -Recurse -Force
+                foreach ($entry in (Get-ChildItem -LiteralPath $stage -Recurse -Force | Sort-Object FullName)) {
+                    $relative = $entry.FullName.Substring($stage.Length + 1)
+                    $live = Join-Path $target $relative
+                    if (Test-Path -LiteralPath $live) {
+                        if ((Get-Item -LiteralPath $live -Force).Attributes -band [IO.FileAttributes]::ReparsePoint) {
+                            throw "Cannot replace a reparse point: $live"
+                        }
+                    }
+                    if ($entry.PSIsContainer) {
+                        if (-not [IO.Directory]::Exists($live)) {
+                            [IO.Directory]::CreateDirectory($live) | Out-Null
+                            $created.Add($live)
+                        }
+                        continue
+                    }
+                    $saved = Join-Path $backup $relative
+                    $change = @{ Live = $live; Saved = $saved; BackedUp = $false; Replaced = $false }
+                    $changes.Add($change)
+                    if ([IO.File]::Exists($live)) {
+                        [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($saved)) | Out-Null
+                        [IO.File]::Move($live, $saved)
+                        $change.BackedUp = $true
+                    }
+                    [IO.File]::Move($entry.FullName, $live)
+                    $change.Replaced = $true
+                }
+            } catch {
+                $failure = $_
+                for ($i = $changes.Count - 1; $i -ge 0; $i--) {
+                    $change = $changes[$i]
+                    try {
+                        if ($change.Replaced) { [IO.File]::Delete($change.Live) }
+                        if ($change.BackedUp) { [IO.File]::Move($change.Saved, $change.Live) }
+                    } catch { $keepBackup = $true }
+                }
+                for ($i = $created.Count - 1; $i -ge 0; $i--) {
+                    try { [IO.Directory]::Delete($created[$i]) } catch { }
+                }
+                if ($keepBackup) { throw "$failure ($work)" }
+                throw $failure
+            } finally {
+                if (-not $keepBackup) { Remove-Item -LiteralPath $work -Recurse -Force -ErrorAction SilentlyContinue }
+            }
+        }
+        """;
 
     private static void ValidateGitHubAsset(GitHubAsset asset)
     {

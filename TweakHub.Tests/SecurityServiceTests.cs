@@ -10,10 +10,26 @@ public class SecurityServiceTests
         {"Antivirus":[{"Name":"Windows Defender","State":397568}],
          "Defender":{"Mode":"Normal","RealTime":true,"Tamper":true,"Signature":"1.459.666.0","Engine":"4.18.26080.4","SignatureAge":0,"QuickScanAge":4294967295,"FullScanAge":129},
          "Threats":[{"Name":"VulnerableDriver:WinNT/Winring0","Severity":5,"Detected":"2026-09-10T02:13:32.0490000+02:00","Resolved":true,"Resource":"C:\\Tools\\WinRing0.sys"}],
-         "Firewall":[1,1,1],"EnableLUA":1,"ConsentPrompt":5,"Smb1":2,"RdpDenied":1,"BitLocker":1,"SecureBoot":1,"MemoryIntegrity":1,"LastUpdateDays":18}
+         "Firewall":[1,1,1],"EnableLUA":1,"ConsentPrompt":5,"Smb1":2,"RdpDenied":1,"BitLocker":1,"SecureBoot":1,"MemoryIntegrityRunning":true,"LastUpdateDays":18}
         """;
 
     private static SecurityCheck Check(SecuritySnapshot snapshot, string id) => snapshot.Checks.Single(check => check.Id == id);
+
+    [Test]
+    public async Task StatusScriptParsesInWindowsPowerShell()
+    {
+        var script = $$"""
+            $source = @'
+            {{SecurityService.StatusScript}}
+            '@
+            $tokens = $null
+            $errors = $null
+            $null = [System.Management.Automation.Language.Parser]::ParseInput($source, [ref]$tokens, [ref]$errors)
+            if ($errors.Count) { $errors | Out-String | Write-Error; exit 1 }
+            """;
+        var result = await PowerShellService.Instance.ExecuteScriptAsync(script, timeout: TimeSpan.FromSeconds(30));
+        Assert.That(result.Success, Is.True, result.Error);
+    }
 
     [Test]
     public void HealthySystemPassesEveryCheckAndScoresFull()
@@ -93,8 +109,31 @@ public class SecurityServiceTests
             Assert.That(Check(snapshot, "BitLocker").Status, Is.EqualTo(CheckStatus.Unknown));
             Assert.That(Check(snapshot, "SecureBoot").Status, Is.EqualTo(CheckStatus.Failed));
             Assert.That(Check(snapshot, "RemoteDesktop").Status, Is.EqualTo(CheckStatus.Passed), "Missing key means RDP was never enabled");
-            // Known checks: Firewall 3 passed, SecureBoot 2 failed, RemoteDesktop 1 passed, MemoryIntegrity 1 failed.
-            Assert.That(snapshot.Score, Is.EqualTo(57));
+            Assert.That(Check(snapshot, "MemoryIntegrity").Status, Is.EqualTo(CheckStatus.Unknown));
+            Assert.That(snapshot.Score, Is.EqualTo(67));
+        });
+    }
+
+    [TestCase(26100, true)]
+    [TestCase(26200, true)]
+    [TestCase(26300, true)]
+    [TestCase(28000, true)]
+    [TestCase(22631, false)]
+    [TestCase(26500, false)]
+    [TestCase(29000, false)]
+    public void DeviceGuardSeparatesConfiguredFromRunningAndRespectsBuild(int build, bool supported)
+    {
+        var snapshot = SecurityService.ParseSnapshot("""
+            {"VbsStatus":1,"MemoryIntegrityConfigured":true,"MemoryIntegrityRunning":false,"MemoryIntegrityPolicy":1}
+            """, build);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(Check(snapshot, "MemoryIntegrity").Status, Is.EqualTo(supported ? CheckStatus.Failed : CheckStatus.Unknown));
+            Assert.That(snapshot.VirtualizationBasedSecurityStatus, Is.EqualTo(supported ? 1 : (int?)null));
+            Assert.That(snapshot.MemoryIntegrityConfigured, Is.EqualTo(supported ? true : (bool?)null));
+            Assert.That(snapshot.MemoryIntegrityPolicy, Is.EqualTo(supported ? 1 : (int?)null));
+            Assert.That(Check(snapshot, "MemoryIntegrity").CanFix, Is.False);
         });
     }
 

@@ -94,21 +94,39 @@ public sealed class UserDataService
     public AppearanceSettings LoadAppearance() => Load<AppearanceSettings>(_appearanceFile);
     public void SaveAppearance(AppearanceSettings appearance) => Save(_appearanceFile, appearance);
 
-    public void ExportProfile(string path)
+    public void ExportProfile(string path) => Save(path, CollectProfile(strict: false));
+
+    private UserProfile CollectProfile(bool strict, bool backup = false)
     {
-        var profile = new UserProfile
+        long sourceBytes = 0;
+        T Read<T>(string path) where T : new()
+        {
+            if (!strict) return Load<T>(path);
+            try
+            {
+                using var file = File.OpenRead(path);
+                sourceBytes += file.Length;
+                if (!backup && sourceBytes > 10 * 1024 * 1024) throw new InvalidDataException(L.Get("UI:ProfileTooLarge"));
+                using var reader = new StreamReader(file);
+                return JsonSerializer.Deserialize<T>(reader.ReadToEnd())
+                    ?? (backup ? new T() : throw new InvalidDataException(L.Get("UI:ProfileInvalid")));
+            }
+            catch (FileNotFoundException) { return new T(); }
+            catch (JsonException) when (backup) { return new T(); }
+        }
+
+        return new UserProfile
         {
             Version = ProfileVersion,
-            CustomScripts = Load<List<CustomScript>>(_customScriptsFile),
-            CustomTweaks = Load<List<CustomRegistryTweak>>(_customTweaksFile),
-            CustomTools = Load<List<ExternalTool>>(_customToolsFile),
-            Playbooks = Load<List<Playbook>>(_playbooksFile),
-            FavoriteTools = LoadFavoriteTools(),
-            FavoriteTweaks = LoadFavoriteTweaks(),
-            FavoriteScripts = LoadFavoriteScripts(),
-            Appearance = LoadAppearance()
+            CustomScripts = Read<List<CustomScript>>(_customScriptsFile),
+            CustomTweaks = Read<List<CustomRegistryTweak>>(_customTweaksFile),
+            CustomTools = Read<List<ExternalTool>>(_customToolsFile),
+            Playbooks = Read<List<Playbook>>(_playbooksFile),
+            FavoriteTools = Read<HashSet<string>>(_favoritesFile).ToHashSet(StringComparer.OrdinalIgnoreCase),
+            FavoriteTweaks = Read<HashSet<string>>(_favoriteTweaksFile).ToHashSet(StringComparer.OrdinalIgnoreCase),
+            FavoriteScripts = Read<HashSet<string>>(_favoriteScriptsFile).ToHashSet(StringComparer.OrdinalIgnoreCase),
+            Appearance = Read<AppearanceSettings>(_appearanceFile)
         };
-        Save(path, profile);
     }
 
     public ProfileSummary InspectProfile(string path)
@@ -117,26 +135,27 @@ public sealed class UserDataService
         return new(profile.CustomScripts.Count, profile.CustomTweaks.Count, profile.CustomTools.Count, profile.Playbooks.Count);
     }
 
-    public ProfileImportResult ImportProfile(string path)
-    {
-        var profile = ReadProfile(path);
-        var recoveryDirectory = Path.Combine(DataDirectory, "ProfileBackups");
-        Directory.CreateDirectory(recoveryDirectory);
-        var recoveryPath = Path.Combine(recoveryDirectory, $"pre-import-{DateTime.Now:yyyyMMdd-HHmmss-fff}.tweakhub.json");
-        ExportProfile(recoveryPath);
+    public ProfileImportResult ImportProfile(string path) => ImportProfile(ReadProfile(path), []);
 
-        var writes = new Dictionary<string, object>
-        {
-            [_customScriptsFile] = profile.CustomScripts,
-            [_customTweaksFile] = profile.CustomTweaks,
-            [_customToolsFile] = profile.CustomTools,
-            [_playbooksFile] = profile.Playbooks,
-            [_favoritesFile] = profile.FavoriteTools,
-            [_favoriteTweaksFile] = profile.FavoriteTweaks,
-            [_favoriteScriptsFile] = profile.FavoriteScripts,
-            [_appearanceFile] = profile.Appearance
-        };
-        ReplaceAll(writes);
+    private ProfileImportResult ImportProfile(UserProfile profile, Dictionary<string, ImportWrite> writes)
+    {
+        var recoveryDirectory = Path.Combine(DataDirectory, "ProfileBackups");
+        var recoveryPath = Path.Combine(recoveryDirectory, $"pre-import-{DateTime.Now:yyyyMMdd-HHmmss-fff}-{Guid.NewGuid():N}.tweakhub.json");
+        var profileWrites = new Dictionary<string, ImportWrite>(StringComparer.OrdinalIgnoreCase);
+
+        void AddProfileFile<T>(string path, T value, bool replace = true) =>
+            profileWrites.Add(path, new(staged => File.WriteAllText(staged, JsonSerializer.Serialize(value, JsonOptions)), replace));
+        AddProfileFile(recoveryPath, CollectProfile(strict: true, backup: true), replace: false);
+        AddProfileFile(_customScriptsFile, profile.CustomScripts);
+        AddProfileFile(_customTweaksFile, profile.CustomTweaks);
+        AddProfileFile(_customToolsFile, profile.CustomTools);
+        AddProfileFile(_playbooksFile, profile.Playbooks);
+        AddProfileFile(_favoritesFile, profile.FavoriteTools);
+        AddProfileFile(_favoriteTweaksFile, profile.FavoriteTweaks);
+        AddProfileFile(_favoriteScriptsFile, profile.FavoriteScripts);
+        AddProfileFile(_appearanceFile, profile.Appearance);
+        foreach (var (path, write) in writes) profileWrites.Add(path, write);
+        ReplaceAll(profileWrites);
 
         return new(profile.Appearance, profile.CustomScripts.Count, profile.CustomTweaks.Count,
             profile.CustomTools.Count, profile.Playbooks.Count, recoveryPath);
@@ -162,22 +181,16 @@ public sealed class UserDataService
     public PreviousDataImportResult ImportPreviousData(string sourceDirectory, string appsPath, bool adoptLegacy = false)
     {
         if (IsCurrentDataDirectory(sourceDirectory)) throw new InvalidOperationException(L.Get("UI:PreviousDataSameFolder"));
+        if (!Directory.Exists(sourceDirectory)) throw new DirectoryNotFoundException(sourceDirectory);
 
-        var temp = Path.Combine(Path.GetTempPath(), $"tweakhub-previous-{Guid.NewGuid():N}.tweakhub.json");
-        ProfileImportResult profile;
-        try
-        {
-            new UserDataService(sourceDirectory).ExportProfile(temp);
-            profile = ImportProfile(temp);
-        }
-        finally
-        {
-            File.Delete(temp);
-        }
+        var previous = new UserDataService(sourceDirectory).CollectProfile(strict: true);
+        Normalize(previous);
+        ValidateProfile(previous);
 
+        var writes = new Dictionary<string, ImportWrite>(StringComparer.OrdinalIgnoreCase);
         var kept = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        var undoFiles = CopyUndoData(AppDataPath.GetUndoPath(sourceDirectory), kept);
-        if (adoptLegacy) undoFiles += CopyLegacyUndoData(sourceDirectory, kept);
+        var undoFiles = PlanUndoData(AppDataPath.GetUndoPath(sourceDirectory), kept, writes);
+        if (adoptLegacy) undoFiles += PlanLegacyUndoData(sourceDirectory, kept, writes);
 
         // Portable programs live beside the old executable; never overwrite ones this copy already has.
         var root = Path.GetDirectoryName(Path.GetFullPath(sourceDirectory).TrimEnd(Path.DirectorySeparatorChar))!;
@@ -189,35 +202,37 @@ public sealed class UserDataService
             {
                 var target = Path.Combine(appsPath, Path.GetRelativePath(appsSource, file));
                 if (File.Exists(target)) continue;
-                Directory.CreateDirectory(Path.GetDirectoryName(target)!);
-                File.Copy(file, target);
+                writes.Add(target, CopyFrom(file));
                 appFiles++;
             }
         }
-        return new(profile, undoFiles, kept.ToList(), appFiles);
+        return new(ImportProfile(previous, writes), undoFiles, kept.ToList(), appFiles);
     }
 
     internal (int Copied, IReadOnlyList<string> Kept) AdoptLegacyUndoData()
     {
         var kept = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        return (CopyLegacyUndoData(DataDirectory, kept), kept.ToList());
+        var writes = new Dictionary<string, ImportWrite>(StringComparer.OrdinalIgnoreCase);
+        var copied = PlanLegacyUndoData(DataDirectory, kept, writes);
+        ReplaceAll(writes);
+        return (copied, kept.ToList());
     }
 
-    private int CopyLegacyUndoData(string source, HashSet<string> kept)
+    private int PlanLegacyUndoData(string source, HashSet<string> kept, Dictionary<string, ImportWrite> writes)
     {
-        var copied = CopyUndoData(source, kept);
+        var copied = PlanUndoData(source, kept, writes);
         // Keep the Windows Update handoff file unscoped so the app can flag it for review. It is never replayed.
         var legacyUpdate = Path.Combine(source, LegacyWindowsUpdateBackup);
         var target = Path.Combine(DataDirectory, LegacyWindowsUpdateBackup);
         if (File.Exists(legacyUpdate) && !SamePath(source, DataDirectory))
         {
             if (File.Exists(target)) kept.Add(LegacyWindowsUpdateBackup);
-            else File.Copy(legacyUpdate, target);
+            else writes.Add(target, CopyFrom(legacyUpdate));
         }
         return copied;
     }
 
-    private int CopyUndoData(string source, HashSet<string> kept)
+    private int PlanUndoData(string source, HashSet<string> kept, Dictionary<string, ImportWrite> writes)
     {
         var targetDirectory = UndoDirectory;
         var copied = 0;
@@ -226,22 +241,24 @@ public sealed class UserDataService
             var file = Path.Combine(source, name);
             if (!File.Exists(file)) continue;
             var target = Path.Combine(targetDirectory, name);
-            if (File.Exists(target) && File.ReadAllText(target).Trim() is not ("" or "[]" or "{}")) { kept.Add(name); continue; }
-            Directory.CreateDirectory(targetDirectory);
-            File.Copy(file, target, overwrite: true);
-            copied++;
+            writes.TryGetValue(target, out var planned);
+            var existing = File.Exists(target);
+            var current = planned?.CopySource ?? (existing ? target : null);
+            if (current is not null && File.ReadAllText(current).Trim() is not ("" or "[]" or "{}"))
+            { kept.Add(name); continue; }
+            writes[target] = CopyFrom(file, replace: existing);
+            if (planned is null) copied++;
         }
 
         var startupBackups = Path.Combine(source, StartupBackupFolder);
         if (!Directory.Exists(startupBackups)) return copied;
         var targetStartup = Path.Combine(targetDirectory, StartupBackupFolder);
-        Directory.CreateDirectory(targetStartup);
         foreach (var file in Directory.EnumerateFiles(startupBackups, "*.json"))
         {
             var name = Path.GetFileName(file);
             var target = Path.Combine(targetStartup, name);
-            if (File.Exists(target)) { kept.Add(name); continue; }
-            File.Copy(file, target);
+            if (File.Exists(target) || writes.ContainsKey(target)) { kept.Add(name); continue; }
+            writes.Add(target, CopyFrom(file));
             copied++;
         }
         return copied;
@@ -418,20 +435,42 @@ public sealed class UserDataService
 
     private static void Save<T>(string path, T data) => JsonStore.Save(path, data);
 
-    private static void ReplaceAll(IReadOnlyDictionary<string, object> writes)
+    private sealed record ImportWrite(Action<string> Stage, bool ReplaceExisting, string? CopySource = null);
+
+    private static ImportWrite CopyFrom(string source, bool replace = false) =>
+        new(staged => File.Copy(source, staged), replace, source);
+
+    private static void ReplaceAll(IReadOnlyDictionary<string, ImportWrite> writes)
     {
         var transaction = Guid.NewGuid().ToString("N");
         var staged = writes.ToDictionary(pair => pair.Key, pair => pair.Key + $".import-{transaction}.tmp");
         var backups = writes.Keys.ToDictionary(path => path, path => path + $".import-{transaction}.bak");
         var committed = new List<string>();
+        var backedUp = new List<string>();
+        var createdDirectories = new List<string>();
         var succeeded = false;
+        void PrepareDirectory(string directory)
+        {
+            if (Directory.Exists(directory)) return;
+            PrepareDirectory(Path.GetDirectoryName(directory) ?? throw new DirectoryNotFoundException(directory));
+            Directory.CreateDirectory(directory);
+            createdDirectories.Add(directory);
+        }
+
         try
         {
             foreach (var pair in writes)
-                File.WriteAllText(staged[pair.Key], JsonSerializer.Serialize(pair.Value, pair.Value.GetType(), JsonOptions));
+            {
+                PrepareDirectory(Path.GetDirectoryName(Path.GetFullPath(pair.Key))!);
+                pair.Value.Stage(staged[pair.Key]);
+            }
             foreach (var path in writes.Keys)
             {
-                if (File.Exists(path)) File.Move(path, backups[path], true);
+                if (writes[path].ReplaceExisting && File.Exists(path))
+                {
+                    File.Move(path, backups[path]);
+                    backedUp.Add(path);
+                }
                 File.Move(staged[path], path);
                 committed.Add(path);
             }
@@ -439,13 +478,14 @@ public sealed class UserDataService
         }
         catch (Exception importError)
         {
-            foreach (var path in committed)
-                try { File.Delete(path); } catch { }
             Exception? rollbackError = null;
-            foreach (var path in writes.Keys)
+            foreach (var path in Enumerable.Reverse(committed))
+                try { File.Delete(path); }
+                catch (Exception ex) { rollbackError ??= ex; }
+            foreach (var path in Enumerable.Reverse(backedUp))
                 try
                 {
-                    if (File.Exists(backups[path])) File.Move(backups[path], path, true);
+                    File.Move(backups[path], path);
                 }
                 catch (Exception ex) { rollbackError ??= ex; }
             if (rollbackError != null)
@@ -457,8 +497,11 @@ public sealed class UserDataService
             foreach (var path in staged.Values)
                 try { File.Delete(path); } catch { }
             if (succeeded)
-                foreach (var path in backups.Values)
-                    try { File.Delete(path); } catch { }
+                foreach (var path in backedUp)
+                    try { File.Delete(backups[path]); } catch { }
+            else
+                foreach (var directory in Enumerable.Reverse(createdDirectories))
+                    try { Directory.Delete(directory); } catch (IOException) { } catch (UnauthorizedAccessException) { }
         }
     }
 

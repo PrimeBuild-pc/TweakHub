@@ -1,10 +1,5 @@
-using System.Diagnostics;
-using System.IO;
 using System.Windows;
 using System.Windows.Controls;
-using TweakHub.Localization;
-using TweakHub.Services;
-using TweakHub.Views.Dialogs;
 
 namespace TweakHub.Views;
 
@@ -13,7 +8,6 @@ public partial class DevicesPage : Page
     public DevicesPage()
     {
         InitializeComponent();
-        ScriptsList.ItemsSource = ThirdPartyScriptService.MariusHeier;
         Loaded += async (_, _) =>
         {
             if (!DeviceList.HasScanned) await DeviceList.ScanAsync();
@@ -27,8 +21,7 @@ public partial class DevicesPage : Page
         switch (tab.Name)
         {
             case nameof(DriversTab):
-                var drivers = (DriverStoreView)(tab.Content ??= new DriverStoreView());
-                drivers.LoadBackups();
+                await LoadDriverTabAsync();
                 break;
             case nameof(InterruptsTab):
             case nameof(AffinityTab):
@@ -41,6 +34,9 @@ public partial class DevicesPage : Page
                 tab.Content = usb;
                 await usb.ScanAsync();
                 break;
+            case nameof(UsbTopologyTab) when tab.Content is null:
+                tab.Content = new UsbTopologyView();
+                break;
             case nameof(LinksTab) when tab.Content is null:
                 var links = new LinkCheckView();
                 tab.Content = links;
@@ -51,21 +47,27 @@ public partial class DevicesPage : Page
                 tab.Content = checks;
                 await checks.ScanAsync(elevated: false);
                 break;
-            case nameof(ToolsTab) when ToolsFrame.Content is null:
-                ToolsFrame.Navigate(new ExternalToolsPage("Latency & Input"));
-                break;
         }
     }
 
-    private async void RunScript_Click(object sender, RoutedEventArgs e)
+    private async void DriverTabs_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if ((sender as FrameworkElement)?.DataContext is ThirdPartyScript script)
-            await ThirdPartyScriptService.ConfirmAndRunAsync(Window.GetWindow(this), script);
+        if (ReferenceEquals(e.OriginalSource, DriverTabs) && Tabs?.SelectedItem == DriversTab)
+            await LoadDriverTabAsync();
     }
 
-    private void ScriptPage_Click(object sender, RoutedEventArgs e)
+    private async Task LoadDriverTabAsync()
     {
-        if ((sender as FrameworkElement)?.DataContext is ThirdPartyScript script)
-            Process.Start(new ProcessStartInfo(script.PageUrl) { UseShellExecute = true });
+        if (DriverTabs.SelectedItem == DriverStoreTab)
+        {
+            var store = (DriverStoreView)(DriverStoreTab.Content ??= new DriverStoreView());
+            store.LoadBackups();
+        }
+        else if (DriverTabs.SelectedItem == MissingDriversTab && MissingDriversTab.Content is null)
+        {
+            var missing = new MissingDriversView();
+            MissingDriversTab.Content = missing;
+            await missing.ScanAsync();
+        }
     }
 }

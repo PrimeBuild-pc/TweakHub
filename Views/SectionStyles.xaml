@@ -25,19 +25,23 @@
         <Style.Triggers>
             <DataTrigger Binding="{Binding Status}" Value="Passed">
                 <Setter Property="Text" Value="&#xE73E;"/>
-                <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}"/>
+                <Setter Property="Background" Value="{DynamicResource SuccessBrush}"/>
+                <Setter Property="Foreground" Value="{DynamicResource SuccessForegroundBrush}"/>
             </DataTrigger>
             <DataTrigger Binding="{Binding Status}" Value="Failed">
-                <Setter Property="Text" Value="&#xE7BA;"/>
-                <Setter Property="Foreground" Value="{DynamicResource WarningBrush}"/>
+                <Setter Property="Text" Value="!"/>
+                <Setter Property="FontFamily" Value="Segoe UI"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+                <Setter Property="Background" Value="{DynamicResource WarningBrush}"/>
+                <Setter Property="Foreground" Value="{DynamicResource WarningForegroundBrush}"/>
             </DataTrigger>
             <MultiDataTrigger>
                 <MultiDataTrigger.Conditions>
                     <Condition Binding="{Binding Status}" Value="Failed"/>
                     <Condition Binding="{Binding Weight}" Value="3"/>
                 </MultiDataTrigger.Conditions>
-                <Setter Property="Text" Value="&#xEA39;"/>
-                <Setter Property="Foreground" Value="{DynamicResource DangerBrush}"/>
+                <Setter Property="Background" Value="{DynamicResource DangerBrush}"/>
+                <Setter Property="Foreground" Value="{DynamicResource DangerForegroundBrush}"/>
             </MultiDataTrigger>
         </Style.Triggers>
     </Style>

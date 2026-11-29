@@ -43,7 +43,7 @@ public partial class DeviceListView : UserControl
             ScanButton.IsEnabled = true;
             ExportButton.IsEnabled = DisableUnusedButton.IsEnabled = _devices.Count > 0;
             RemoveGhostsButton.IsEnabled = !_removingGhosts && DeviceService.GhostDevices(_devices).Count > 0;
-            EnableAllButton.IsEnabled = DeviceService.HasDisabledDevices;
+            EnableAllButton.IsEnabled = DeviceService.HasDisabledDevices || _devices.Any(device => device.DisabledByTweakHub);
         }
     }
 

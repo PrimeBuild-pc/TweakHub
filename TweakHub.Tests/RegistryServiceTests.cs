@@ -140,6 +140,7 @@ public class RegistryServiceTests
             using var restored = Registry.CurrentUser.OpenSubKey(subKey);
             Assert.That(restored!.GetValue("Quoted"), Is.EqualTo(original));
             Assert.That(restored.GetValue("None"), Is.EqualTo(new byte[] { 7, 0, 9 }));
+            Assert.That(restored.GetValueKind("None"), Is.EqualTo(RegistryValueKind.None));
             Assert.That(restored.GetValueNames(), Is.EquivalentTo(new[] { "Quoted", "None" }));
         }
         finally
@@ -203,6 +204,26 @@ public class RegistryServiceTests
 
     // A failed group write must return to what the values held before the attempt, not to the original of an earlier apply.
     [Test]
+    public async Task ConditionalRollbackLeavesExternalEditsAlone()
+    {
+        var subKey = $@"Software\TweakHubTests\{Guid.NewGuid():N}";
+        var path = $@"HKCU\{subKey}";
+        try
+        {
+            using var key = Registry.CurrentUser.CreateSubKey(subKey);
+            key.SetValue("First", 7, RegistryValueKind.DWord);
+            key.SetValue("Changed", 9, RegistryValueKind.DWord);
+            string Restore(string name) => RegistryService.BuildRegScript([new(path, name, 1)], new(path, name, 7));
+            var result = await PowerShellService.Instance.ExecuteScriptAsync(Restore("First") + Restore("Changed"));
+
+            Assert.That(result.Success, Is.True, result.Error);
+            Assert.That(key.GetValue("First"), Is.EqualTo(1));
+            Assert.That(key.GetValue("Changed"), Is.EqualTo(9));
+        }
+        finally { Registry.CurrentUser.DeleteSubKeyTree(subKey, false); }
+    }
+
+    [Test]
     public async Task FailedGroupWriteKeepsAnEarlierSuccessfulApply()
     {
         var id = Guid.NewGuid().ToString("N");
@@ -231,6 +252,103 @@ public class RegistryServiceTests
             Assert.That(await service.RestoreValuesAsync([new RegistryValueChange(path, "First", 5)]), Is.True);
             using var restored = Registry.CurrentUser.OpenSubKey(subKey);
             Assert.That(restored!.GetValue("First"), Is.EqualTo(1));
+        }
+        finally
+        {
+            Registry.CurrentUser.DeleteSubKeyTree(subKey, false);
+            if (Directory.Exists(dataPath)) Directory.Delete(dataPath, true);
+        }
+    }
+
+    [Test]
+    public async Task RestoreRefusesExternalChangeOfRegistryKindAndKeepsPersistentBackup()
+    {
+        var id = Guid.NewGuid().ToString("N");
+        var subKey = $@"Software\TweakHubTests\{id}";
+        var path = $@"HKCU\{subKey}";
+        var dataPath = Path.Combine(Path.GetTempPath(), $"TweakHubTests-{id}");
+        try
+        {
+            using var key = Registry.CurrentUser.CreateSubKey(subKey);
+            key.SetValue("First", 1, RegistryValueKind.DWord);
+            key.SetValue("Second", 2, RegistryValueKind.DWord);
+            var service = new RegistryService(dataPath);
+            service.Initialize();
+            var changes = new RegistryValueChange[] { new(path, "First", 5), new(path, "Second", 6) };
+            Assert.That(await service.ApplyValuesWithBackupAsync(changes), Is.True);
+            key.SetValue("Second", 6L, RegistryValueKind.QWord);
+
+            var restarted = new RegistryService(dataPath);
+            restarted.Initialize();
+            Assert.That(await restarted.RestoreValuesAsync(changes), Is.False);
+            Assert.That(key.GetValue("First"), Is.EqualTo(5), "preflight protects the group");
+            Assert.That(key.GetValueKind("Second"), Is.EqualTo(RegistryValueKind.QWord));
+            Assert.That(restarted.BackupCount, Is.EqualTo(2));
+
+            key.SetValue("Second", 6, RegistryValueKind.DWord);
+            Assert.That(await restarted.RestoreValuesAsync(changes), Is.True);
+            Assert.That(key.GetValue("First"), Is.EqualTo(1));
+            Assert.That(key.GetValue("Second"), Is.EqualTo(2));
+        }
+        finally
+        {
+            Registry.CurrentUser.DeleteSubKeyTree(subKey, false);
+            if (Directory.Exists(dataPath)) Directory.Delete(dataPath, true);
+        }
+    }
+
+    [Test]
+    public async Task LegacyBackupRequiresMatchingExpectedTypeAndValue()
+    {
+        var id = Guid.NewGuid().ToString("N");
+        var subKey = $@"Software\TweakHubTests\{id}";
+        var path = $@"HKCU\{subKey}";
+        var dataPath = Path.Combine(Path.GetTempPath(), $"TweakHubTests-{id}");
+        try
+        {
+            using var key = Registry.CurrentUser.CreateSubKey(subKey);
+            key.SetValue("Setting", 5L, RegistryValueKind.QWord);
+            JsonStore.Save(Path.Combine(dataPath, "registry-backup.json"), new[]
+            {
+                new { KeyPath = path, ValueName = "Setting", Existed = true, Kind = RegistryValueKind.DWord, Data = "1" }
+            });
+            var service = new RegistryService(dataPath);
+            service.Initialize();
+            RegistryValueChange[] expected = [new(path, "Setting", 5)];
+
+            Assert.That(await service.RestoreValuesAsync(expected, expected), Is.False);
+            Assert.That(service.BackupCount, Is.EqualTo(1));
+            key.SetValue("Setting", 5, RegistryValueKind.DWord);
+            Assert.That(await service.RestoreValuesAsync(expected), Is.False);
+            Assert.That(service.BackupCount, Is.EqualTo(1));
+            Assert.That(await service.RestoreValuesAsync(expected, expected), Is.True);
+            Assert.That(key.GetValue("Setting"), Is.EqualTo(1));
+            Assert.That(service.BackupCount, Is.Zero);
+        }
+        finally
+        {
+            Registry.CurrentUser.DeleteSubKeyTree(subKey, false);
+            if (Directory.Exists(dataPath)) Directory.Delete(dataPath, true);
+        }
+    }
+
+    [Test]
+    public void PresetCannotTakeOverAnIndividualActiveToggleBackup()
+    {
+        var id = Guid.NewGuid().ToString("N");
+        var subKey = $@"Software\TweakHubTests\{id}";
+        var path = $@"HKCU\{subKey}";
+        var dataPath = Path.Combine(Path.GetTempPath(), $"TweakHubTests-{id}");
+        try
+        {
+            const string value = "ExcludeWUDriversInQualityUpdate";
+            var service = new RegistryService(dataPath);
+            service.Initialize();
+            Assert.That(service.ApplyValueWithBackup(path, value, 1), Is.True);
+            Assert.That(service.TryReservePresetValues([new(path, value, null)], () => false), Is.False);
+            Assert.That(service.RestoreRegistryValue(path, value), Is.True);
+            Assert.That(service.TryReservePresetValues([new(path, value, null)], () => false), Is.True);
+            Assert.That(service.IsAtOriginal(path, value), Is.True);
         }
         finally
         {

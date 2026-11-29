@@ -89,9 +89,13 @@ public sealed class UsbService
     public Task<bool> DisableDeviceSuspendAsync(string usbDeviceId) =>
         RegistryService.Instance.ApplyValuesWithBackupAsync(SuspendChanges(usbDeviceId));
 
-    public Task<bool> RestoreDeviceSuspendAsync(string usbDeviceId) =>
-        RegistryService.Instance.RestoreValuesAsync(SuspendChanges(usbDeviceId)
-            .Where(change => RegistryService.Instance.HasBackup(change.KeyPath, change.ValueName)).ToList());
+    public Task<bool> RestoreDeviceSuspendAsync(string usbDeviceId)
+    {
+        var registry = RegistryService.Instance;
+        var changes = SuspendChanges(usbDeviceId);
+        return registry.RestoreValuesAsync(changes
+            .Where(change => registry.HasBackup(change.KeyPath, change.ValueName)).ToList(), changes);
+    }
 
     private const string PlanSuspendId = "usb_selective_suspend";
 

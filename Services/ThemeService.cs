@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Media;
 using ModernWpf;
@@ -21,6 +22,7 @@ public sealed class ThemeService : INotifyPropertyChanged
     public bool UseSystemAccent => string.IsNullOrEmpty(_customAccent);
     public bool TransparencyEnabled => _transparencyEnabled;
     public bool IsDark => _isDark;
+    internal bool IsHighContrast { get; private set; }
     public string StatusText => L.Format("UI:AppearanceStatus", L.Get($"UI:Theme{_themeMode}"), UseSystemAccent ? L.Get("UI:SystemColor") : _customAccent);
 
     public event PropertyChangedEventHandler? PropertyChanged;
@@ -83,7 +85,8 @@ public sealed class ThemeService : INotifyPropertyChanged
         var app = Application.Current;
         if (app == null) return;
 
-        _isDark = SystemParameters.HighContrast
+        IsHighContrast = ReadSystemHighContrast();
+        _isDark = IsHighContrast
             ? SystemColors.WindowColor.R + SystemColors.WindowColor.G + SystemColors.WindowColor.B < 384
             : _themeMode switch
             {
@@ -91,14 +94,14 @@ public sealed class ThemeService : INotifyPropertyChanged
                 "Light" => false,
                 _ => IsSystemDarkTheme()
             };
-        ThemeManager.Current.ApplicationTheme = _themeMode switch
+        ThemeManager.Current.ApplicationTheme = IsHighContrast ? null : _themeMode switch
         {
             "Dark" => ApplicationTheme.Dark,
             "Light" => ApplicationTheme.Light,
             _ => null
         };
 
-        if (SystemParameters.HighContrast)
+        if (IsHighContrast)
         {
             var window = SystemColors.WindowColor;
             var windowText = SystemColors.WindowTextColor;
@@ -117,6 +120,7 @@ public sealed class ThemeService : INotifyPropertyChanged
             SetBrush(app, "SuccessBrush", highlight);
             SetBrush(app, "SuccessForegroundBrush", highlightText);
             SetBrush(app, "WarningBrush", windowText);
+            SetBrush(app, "WarningForegroundBrush", window);
             SetBrush(app, "DangerBrush", highlight);
             SetBrush(app, "DangerForegroundBrush", highlightText);
             SetBrush(app, "WindowBackgroundBrush", window);
@@ -178,6 +182,7 @@ public sealed class ThemeService : INotifyPropertyChanged
             SetBrush(app, "SuccessBrush", success);
             SetBrush(app, "SuccessForegroundBrush", GetContrastingForeground(success));
             SetBrush(app, "WarningBrush", warning);
+            SetBrush(app, "WarningForegroundBrush", GetContrastingForeground(warning));
             SetBrush(app, "DangerBrush", danger);
             SetBrush(app, "DangerForegroundBrush", GetContrastingForeground(danger));
             SetBrush(app, "WindowBackgroundBrush", WithAlpha(background, (byte)(_transparencyEnabled ? 235 : 255)));
@@ -267,7 +272,7 @@ public sealed class ThemeService : INotifyPropertyChanged
         app.Resources["TextControlBorderThemeThicknessFocused"] = new Thickness(1, 1, 1, 2);
     }
 
-    private static void ApplyFluentAccent(Application app, Color accent, Color foreground, Color text)
+    private void ApplyFluentAccent(Application app, Color accent, Color foreground, Color text)
     {
         // The ModernWpf templates reference the individual brushes so loaded controls update when the theme changes.
         var fill = new SolidColorBrush(accent);
@@ -291,8 +296,8 @@ public sealed class ThemeService : INotifyPropertyChanged
         foreach (var state in new[] { "Checked", "Indeterminate" })
         {
             app.Resources["CheckBoxCheckBackgroundFill" + state] = fill;
-            app.Resources["CheckBoxCheckBackgroundFill" + state + "PointerOver"] = SystemParameters.HighContrast ? fill : hover;
-            app.Resources["CheckBoxCheckBackgroundFill" + state + "Pressed"] = SystemParameters.HighContrast ? fill : pressed;
+            app.Resources["CheckBoxCheckBackgroundFill" + state + "PointerOver"] = IsHighContrast ? fill : hover;
+            app.Resources["CheckBoxCheckBackgroundFill" + state + "Pressed"] = IsHighContrast ? fill : pressed;
             app.Resources["CheckBoxCheckGlyphForeground" + state] = onAccent;
             app.Resources["CheckBoxCheckGlyphForeground" + state + "PointerOver"] = onAccent;
             app.Resources["CheckBoxCheckGlyphForeground" + state + "Pressed"] = onAccent;
@@ -335,6 +340,29 @@ public sealed class ThemeService : INotifyPropertyChanged
         (byte)(color.R + (target.R - color.R) * amount),
         (byte)(color.G + (target.G - color.G) * amount),
         (byte)(color.B + (target.B - color.B) * amount));
+
+    private static bool ReadSystemHighContrast()
+    {
+        // WPF can hold the old flag while Windows broadcasts the theme change.
+        const uint getHighContrast = 0x0042;
+        const uint highContrastOn = 1;
+        var state = new HighContrastSettings { Size = (uint)Marshal.SizeOf<HighContrastSettings>() };
+        return SystemParametersInfo(getHighContrast, state.Size, ref state, 0)
+            ? (state.Flags & highContrastOn) != 0
+            : SystemParameters.HighContrast;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct HighContrastSettings
+    {
+        public uint Size;
+        public uint Flags;
+        public IntPtr Scheme;
+    }
+
+    [DllImport("user32.dll", EntryPoint = "SystemParametersInfoW", ExactSpelling = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool SystemParametersInfo(uint action, uint size, ref HighContrastSettings state, uint flags);
 
     private static bool IsSystemDarkTheme()
     {

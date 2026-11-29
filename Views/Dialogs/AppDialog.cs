@@ -26,6 +26,13 @@ public static class AppDialog
 
     public static Task ShowRestartRequiredAsync(Window? owner, string message) => ShowAsync(owner, L.Get("UI:RestartRequired"), message);
 
+    internal static Task<bool?> ConfirmWithAlternativeAsync(Window? owner, string title, string message, string primary, string alternative)
+    {
+        var dialog = new AppDialogWindow(title, message, primary, L.Get("UI:Cancel"), DialogKind.Info);
+        dialog.SetAlternative(alternative);
+        return Task.FromResult<bool?>(Show(owner, dialog) ? dialog.AlternativeChosen : null);
+    }
+
     public static Task<bool> ShowDisclaimerAsync(Window? owner) => ConfirmAsync(
         owner,
         L.Get("UI:DisclaimerTitle"),

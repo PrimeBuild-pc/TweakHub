@@ -818,7 +818,7 @@ Se continui, verrà eseguito con privilegi di amministratore dopo la richiesta U
     <value>Versioni vecchie dei driver</value>
   </data>
   <data name="DriversDescription" xml:space="preserve">
-    <value>Come "Select old drivers" di Driver Store Explorer: trova le versioni vecchie dei driver di terze parti sostituite da una versione più nuova e non usate da nessun dispositivo. Ogni pacchetto viene esportato in un backup prima che Windows lo rimuova e si può ripristinare qui sotto. Non vengono mai proposti driver in uso, VPN, macchine virtuali o driver filtro. L'analisi richiede i diritti di amministratore.</value>
+    <value>Trova i pacchetti driver di terze parti sostituiti da una versione più recente e non usati da alcun dispositivo. Ogni pacchetto viene esportato in un backup prima che Windows lo rimuova e si può ripristinare qui sotto. Non vengono mai proposti driver in uso, VPN, macchine virtuali o driver filtro. L'analisi richiede i diritti di amministratore.</value>
   </data>
   <data name="DriversScan" xml:space="preserve">
     <value>Analizza archivio driver</value>
@@ -947,4 +947,44 @@ La rimozione non si può annullare da TweakHub. Un dispositivo rimosso torna sol
   <data name="GhostColumnInstalled" xml:space="preserve">
     <value>Installato</value>
   </data>
+  <data name="MissingDrivers" xml:space="preserve"><value>Driver mancanti</value></data>
+  <data name="DriverOemHint" xml:space="preserve"><value>Il codice 28 indica un driver mancante. Per firmware, BIOS e driver di avvio usa il supporto del produttore per il modello esatto del PC o della scheda madre.</value></data>
+  <data name="SearchWindowsDrivers" xml:space="preserve"><value>Cerca driver con Windows Update</value></data>
+  <data name="WindowsCode" xml:space="preserve"><value>Codice Windows</value></data>
+  <data name="NoDeviceProblems" xml:space="preserve"><value>Nessun problema rilevato nei dispositivi.</value></data>
+  <data name="DriverSearchFound" xml:space="preserve"><value>Candidati corrispondenti al dispositivo selezionato</value></data>
+  <data name="DriverSearchNone" xml:space="preserve"><value>La ricerca non ha restituito candidati corrispondenti.</value></data>
+  <data name="DriverSearchUnavailable" xml:space="preserve"><value>Ricerca driver non disponibile</value></data>
+  <data name="DriverSearchPolicy" xml:space="preserve"><value>Accesso bloccato da un criterio di Windows Update</value></data>
+  <data name="BoosterExternal" xml:space="preserve"><value>Aprire il sito ufficiale? Questo prodotto esterno include offerte promozionali.</value></data>
+  <data name="DriverInventoryUnavailable" xml:space="preserve"><value>Inventario WinGet non disponibile.</value></data>
+  <data name="DriverInstallUnverified" xml:space="preserve"><value>Impossibile verificare l’installazione.</value></data>
+  <data name="DriverOpenManually" xml:space="preserve"><value>Apri {0} da Start o dalla cartella di installazione. Impossibile identificare un collegamento univoco.</value></data>
+  <data name="UsbTopologyTitle" xml:space="preserve"><value>Topologia USB</value></data>
+  <data name="UsbExport" xml:space="preserve"><value>Esporta diagnostica USB</value></data>
+  <data name="UsbControllerCountLabel" xml:space="preserve"><value>Controller USB di Windows</value></data>
+  <data name="UsbTopologySummary" xml:space="preserve"><value>I numeri identificano porte logiche degli hub. Le prese fisiche richiedono una verifica sul PC.</value></data>
+  <data name="UsbSelectionHint" xml:space="preserve"><value>Seleziona un dispositivo per vedere velocità negoziata e stato del collegamento.</value></data>
+  <data name="LogicalPort" xml:space="preserve"><value>Porta logica {0}</value></data>
+  <data name="EmptyPort" xml:space="preserve"><value>Libera</value></data>
+  <data name="UnknownUsbPath" xml:space="preserve"><value>Parent non disponibile</value></data>
+  <data name="UsbInferredAttachment" xml:space="preserve"><value>{0} (dedotto dalla gerarchia dei dispositivi PCI)</value></data>
+  <data name="UsbIdentify" xml:space="preserve"><value>Identifica presa</value></data>
+  <data name="UsbCancelIdentify" xml:space="preserve"><value>Annulla identificazione</value></data>
+  <data name="UsbConnectorName" xml:space="preserve"><value>Nome della presa</value></data>
+  <data name="UsbConfirmConnector" xml:space="preserve"><value>Conferma presa</value></data>
+  <data name="UsbForgetConnector" xml:space="preserve"><value>Rimuovi nome</value></data>
+  <data name="UsbMappingHint" xml:space="preserve"><value>Identifica una presa fisica oppure seleziona una porta logica che hai già individuato. USB 2 e USB 3 possono esporre porte logiche distinte.</value></data>
+  <data name="UsbConnectOne" xml:space="preserve"><value>Collega un solo dispositivo alla presa e attendi la scansione oppure seleziona Scansione. Se sono cambiate più porte, scollega il dispositivo di prova e ricomincia.</value></data>
+  <data name="UsbConnectorDetected" xml:space="preserve"><value>Rilevata {0} · {1}. Dai un nome alla presa fisica per confermarla.</value></data>
+  <data name="UsbConnectorNameRequired" xml:space="preserve"><value>Inserisci un nome per la presa.</value></data>
+  <data name="UsbConnectorConfirmed" xml:space="preserve"><value>Presa salvata su questo PC.</value></data>
+  <data name="UsbConnectorForgotten" xml:space="preserve"><value>Nome della presa rimosso.</value></data>
+  <data name="UsbPortError" xml:space="preserve"><value>Errore di connessione</value></data>
+  <data name="DriverProblemsTab" xml:space="preserve"><value>Problemi dei dispositivi</value></data>
+  <data name="DriverStoreTab" xml:space="preserve"><value>Archivio driver</value></data>
+  <data name="DriverHardwareIds" xml:space="preserve"><value>ID hardware</value></data>
+  <data name="DriverStatusColumn" xml:space="preserve"><value>Stato</value></data>
+  <data name="DriverOpenTool" xml:space="preserve"><value>Apri</value></data>
+  <data name="DriverInstallAndOpen" xml:space="preserve"><value>Installa e apri</value></data>
 </root>

@@ -179,6 +179,7 @@ public partial class PlaybookDialog : Window
 
     private async void Save_Click(object sender, RoutedEventArgs e)
     {
+        if (!IsVisible) return;
         var playbook = new Playbook
         {
             Id = _id,

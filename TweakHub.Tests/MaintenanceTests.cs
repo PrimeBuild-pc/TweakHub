@@ -68,6 +68,16 @@ public class MaintenanceTests
         var primary = (Button)dialog.FindName("PrimaryButton");
         Assert.DoesNotThrow(() => primary.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent)));
         dialog.Close();
+
+        var tool = new TweakHub.Models.ExternalTool
+        {
+            Id = "test", Name = "Test", Category = "Custom", DownloadUrl = "https://example.com", IsCustom = true
+        };
+        var editor = new TweakHub.Views.Dialogs.CustomToolDialog(["Custom"], tool);
+        var save = (Button)editor.FindName("SaveToolButton");
+        editor.Close();
+        Assert.DoesNotThrow(() => save.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent)));
+        Assert.That(editor.Tool, Is.SameAs(tool));
     }
 
     [Test]

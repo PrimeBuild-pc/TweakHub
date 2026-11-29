@@ -24,6 +24,14 @@ public static class AppDataPath
         ? Path.Combine(RootPath, "Data")
         : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "TweakHub");
 
+    internal static string TemporaryFilePrefix => StoreDistribution.IsStoreBuild || IsPortable ? "TweakHub-" : "TweakHub-Installed-";
+
+    internal static string TemporaryDirectory => StoreDistribution.IsStoreBuild || IsPortable
+        ? Path.GetTempPath()
+        : Path.Combine(MachinePath, "Temp");
+
+    internal static string GetTemporaryDirectory() => Directory.CreateDirectory(TemporaryDirectory).FullName;
+
     internal static string UndoPath => GetUndoPath(BasePath);
 
     internal static string GetUndoPath(string dataPath) => Path.Combine(dataPath, UndoDirectoryName, UndoScope.Value);

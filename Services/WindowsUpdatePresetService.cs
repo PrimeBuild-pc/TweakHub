@@ -19,6 +19,7 @@ internal sealed class WindowsUpdatePresetService
     private readonly string _scriptPath;
     private readonly string _legacyBackupPath;
     private readonly Func<bool> _hasMachineBackup;
+    private readonly SemaphoreSlim _operation = new(1, 1);
 
     public static WindowsUpdatePresetService Instance { get; } = new(
         Path.Combine(AppContext.BaseDirectory, "Scripts", "WindowsUpdatePreset.ps1"),
@@ -74,26 +75,99 @@ internal sealed class WindowsUpdatePresetService
 
     internal bool HasAnySnapshot => _hasMachineBackup() || HasLegacyBackup || HasRegistryBackup;
 
+    internal static bool IncludesRegistryValue(string? path, string? name) =>
+        path is not null && name is not null && PresetRegistryValues.Any(change =>
+            string.Equals(RegistryService.BackupKey(change.KeyPath, change.ValueName),
+                RegistryService.BackupKey(path, name), StringComparison.OrdinalIgnoreCase));
+
+    internal static bool IsSharedToggle(string valueName) =>
+        valueName is "ExcludeWUDriversInQualityUpdate" or "PreventDeviceMetadataFromNetwork";
+
     public async Task<PowerShellResult> ApplyAsync(WindowsUpdatePreset preset)
     {
         if (preset == WindowsUpdatePreset.Custom) throw new ArgumentOutOfRangeException(nameof(preset));
-        if (HasLegacyBackup && !_hasMachineBackup()) return LegacyBackupNeedsReview();
-        RegistryService.Instance.CreateBackupValues(PresetRegistryValues);
-        return await RunAsync(preset.ToString(), requireAdministrator: true, TimeSpan.FromMinutes(10));
+        if (!_operation.Wait(0)) return RegistryRestoreFailed();
+        try
+        {
+            if (HasLegacyBackup && !_hasMachineBackup()) return LegacyBackupNeedsReview();
+            var registry = RegistryService.Instance;
+            if (!registry.TryReservePresetValues(PresetRegistryValues, () => HasAnySnapshot))
+                return new PowerShellResult { Error = L.Get("Tweaks:PresetToggleConflict"), ExitCode = -1 };
+
+            var result = await RunAsync(preset.ToString(), requireAdministrator: true, TimeSpan.FromMinutes(10));
+            var expected = ExpectedRegistryValues(preset);
+            if (result.Success && expected.All(registry.Matches))
+            {
+                registry.RememberWrites(expected);
+                return result;
+            }
+            return result.Success ? RegistryRestoreFailed() : result;
+        }
+        finally { _operation.Release(); }
     }
 
     public async Task<PowerShellResult> RestoreAsync()
     {
-        var hasMachineBackup = _hasMachineBackup();
-        if (!hasMachineBackup && HasLegacyBackup) return LegacyBackupNeedsReview();
-        if (!HasRegistryBackup) return RegistryRestoreFailed();
+        if (!_operation.Wait(0)) return RegistryRestoreFailed();
+        try
+        {
+            var hasMachineBackup = _hasMachineBackup();
+            if (!hasMachineBackup && HasLegacyBackup) return LegacyBackupNeedsReview();
+            if (!HasRegistryBackup) return RegistryRestoreFailed();
 
-        var result = hasMachineBackup
-            ? await RunAsync("Restore", requireAdministrator: true, TimeSpan.FromMinutes(10))
-            : new PowerShellResult { Success = true };
-        if (!result.Success) return result;
+            var registry = RegistryService.Instance;
+            var legacyExpected = Array.Empty<RegistryValueChange>();
+            if (hasMachineBackup && PresetRegistryValues.Any(change =>
+                registry.LastVerifiedWrite(change.KeyPath, change.ValueName) is null))
+            {
+                var previous = await DetectAsync();
+                if (previous != WindowsUpdatePreset.Custom) legacyExpected = ExpectedRegistryValues(previous);
+            }
+            for (var i = 0; i < PresetRegistryValues.Length; i++)
+            {
+                var change = PresetRegistryValues[i];
+                if (registry.IsAtOriginal(change.KeyPath, change.ValueName) == true) continue;
+                var expected = registry.LastVerifiedWrite(change.KeyPath, change.ValueName) ??
+                    legacyExpected.ElementAtOrDefault(i);
+                if (expected is null || !registry.Matches(expected)) return RegistryRestoreFailed();
+            }
 
-        return await RegistryService.Instance.RestoreValuesAsync(PresetRegistryValues) ? result : RegistryRestoreFailed();
+            var result = hasMachineBackup
+                ? await RunAsync("Restore", requireAdministrator: true, TimeSpan.FromMinutes(10))
+                : new PowerShellResult { Success = true };
+            if (!result.Success) return result;
+
+            return await registry.RestoreValuesAsync(PresetRegistryValues, legacyExpected, presetRestore: true)
+                ? result : RegistryRestoreFailed();
+        }
+        finally { _operation.Release(); }
+    }
+
+    internal static RegistryValueChange[] ExpectedRegistryValues(WindowsUpdatePreset preset)
+    {
+        Dictionary<string, int> values = preset switch
+        {
+            WindowsUpdatePreset.Default => new(),
+            WindowsUpdatePreset.Disabled => new()
+            {
+                ["NoAutoUpdate"] = 1, ["AUOptions"] = 1, ["DODownloadMode"] = 0
+            },
+            WindowsUpdatePreset.Security => new()
+            {
+                ["PreventDeviceMetadataFromNetwork"] = 1, ["DontPromptForWindowsUpdate"] = 1,
+                ["DontSearchWindowsUpdate"] = 1, ["DriverUpdateWizardWuSearchEnabled"] = 0,
+                ["ExcludeWUDriversInQualityUpdate"] = 1, ["DeferFeatureUpdates"] = 1,
+                ["DeferFeatureUpdatesPeriodInDays"] = 365, ["AUOptions"] = 2,
+                ["NoAutoRebootWithLoggedOnUsers"] = 1, ["AUPowerManagement"] = 0
+            },
+            _ => throw new ArgumentOutOfRangeException(nameof(preset))
+        };
+        return PresetRegistryValues.Select(change => change with
+        {
+            // The script only sets policy values, never the similarly named UX settings.
+            Value = !change.KeyPath.Contains(@"\UX\", StringComparison.OrdinalIgnoreCase) &&
+                values.TryGetValue(change.ValueName, out var value) ? value : null
+        }).ToArray();
     }
 
     private static bool HasMachineBackup()

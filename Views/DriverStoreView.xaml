@@ -8,7 +8,7 @@
             <Border Style="{StaticResource CardStyle}">
                 <StackPanel>
                     <TextBlock Text="{loc:Loc Devices:DriversTitle}" Style="{StaticResource SectionTitleStyle}"/>
-                    <TextBlock Text="{loc:Loc Devices:DriversDescription}" Style="{StaticResource DescriptionTextStyle}"/>
+                    <TextBlock Text="{loc:Loc Devices:DriversDescription}" Style="{StaticResource DescriptionTextStyle}" Margin="0,4,0,0"/>
                     <WrapPanel Margin="0,12,0,0">
                         <Button x:Name="ScanButton" Content="{loc:Loc Devices:DriversScan}" Click="Scan_Click" Style="{StaticResource ModernButtonStyle}" Margin="0,0,8,6"/>
                         <Button x:Name="RemoveButton" Content="{loc:Loc Devices:DriversRemove}" Click="Remove_Click" Style="{StaticResource SecondaryButtonStyle}"

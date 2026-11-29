@@ -21,6 +21,14 @@ namespace TweakHub.Views
             });
         }
 
+        internal void EnableStopWaiting(Action stop)
+        {
+            ProgressBar.IsIndeterminate = true;
+            StopWaitingButton.Visibility = Visibility.Visible;
+            StopWaitingButton.Click += (_, _) => stop();
+            Closed += (_, _) => stop();
+        }
+
         public void UpdateStatus(string status)
         {
             Dispatcher.Invoke(() =>

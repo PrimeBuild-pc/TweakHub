@@ -114,6 +114,46 @@ public class UpdateServiceTests
         });
     }
 
+    [TestCase(false)]
+    [TestCase(true)]
+    public async Task PortableUpdateRestoresReplacedFilesIfALaterTargetIsLocked(bool lockTarget)
+    {
+        var root = Directory.CreateTempSubdirectory("TweakHubPortableUpdate-");
+        try
+        {
+            var source = Directory.CreateDirectory(Path.Combine(root.FullName, "source")).FullName;
+            var target = Directory.CreateDirectory(Path.Combine(root.FullName, "target")).FullName;
+            var replaced = Path.Combine(target, "b-first.dll");
+            var blocked = Path.Combine(target, "c-later.dll");
+            var newFile = Path.Combine(target, "a-new.dll");
+            File.WriteAllText(replaced, "old first");
+            File.WriteAllText(blocked, "old later");
+            File.WriteAllText(Path.Combine(source, "a-new.dll"), "new file");
+            File.WriteAllText(Path.Combine(source, Path.GetFileName(replaced)), "new first");
+            File.WriteAllText(Path.Combine(source, Path.GetFileName(blocked)), "new later");
+            Directory.CreateDirectory(Path.Combine(source, "Data"));
+            File.WriteAllText(Path.Combine(source, "Data", "profile.json"), "do not copy");
+            Directory.CreateDirectory(Path.Combine(target, "Apps"));
+            File.WriteAllText(Path.Combine(target, "Apps", "tool.exe"), "keep");
+            var script = UpdateService.PortableApplyScript +
+                $"\nUpdate-PortableFiles {PowerShellService.Literal(source)} {PowerShellService.Literal(target)}";
+            PowerShellResult result;
+            using (var targetLock = lockTarget ? File.Open(blocked, FileMode.Open, FileAccess.Read, FileShare.Read) : null)
+                result = await PowerShellService.Instance.ExecuteScriptAsync(script, timeout: TimeSpan.FromSeconds(30));
+            Assert.Multiple(() =>
+            {
+                Assert.That(result.Success, Is.EqualTo(!lockTarget), result.Error);
+                Assert.That(File.ReadAllText(replaced), Is.EqualTo(lockTarget ? "old first" : "new first"));
+                Assert.That(File.ReadAllText(blocked), Is.EqualTo(lockTarget ? "old later" : "new later"));
+                Assert.That(File.Exists(newFile), Is.EqualTo(!lockTarget));
+                Assert.That(Directory.Exists(Path.Combine(target, "Data")), Is.False);
+                Assert.That(File.ReadAllText(Path.Combine(target, "Apps", "tool.exe")), Is.EqualTo("keep"));
+                Assert.That(Directory.EnumerateDirectories(target, ".tweakhub-update-*"), Is.Empty);
+            });
+        }
+        finally { root.Delete(true); }
+    }
+
     [Test]
     public async Task PortableUpdaterParsesWithTypographicQuotesAndNonAsciiPaths()
     {

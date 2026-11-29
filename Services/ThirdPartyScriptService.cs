@@ -41,7 +41,7 @@ public static class ThirdPartyScriptService
     public static async Task<(string Path, string Hash)> DownloadAsync(ThirdPartyScript script)
     {
         var bytes = await Http.GetByteArrayAsync(script.ScriptUrl);
-        var path = Path.Combine(Path.GetTempPath(), $"TweakHub-{script.Id}-{Guid.NewGuid():N}.ps1");
+        var path = Path.Combine(AppDataPath.GetTemporaryDirectory(), $"TweakHub-{script.Id}-{Guid.NewGuid():N}.ps1");
         await File.WriteAllBytesAsync(path, bytes);
         return (path, Convert.ToHexString(SHA256.HashData(bytes)));
     }

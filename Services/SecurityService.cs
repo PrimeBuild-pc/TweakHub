@@ -15,10 +15,13 @@ public sealed record SecurityCheck(
     CheckStatus Status,
     string? FixScript = null,
     bool FixNeedsRestart = false,
-    string? SettingsUri = null)
+    string? SettingsUri = null,
+    string? AdditionalDetail = null)
 {
     public string Title => L.Get($"Security:Check{Id}");
-    public string Detail => L.Get($"Security:Check{Id}{Status}");
+    public string Detail => L.Get($"Security:Check{Id}{Status}") +
+        (AdditionalDetail is null ? string.Empty : "\n" + AdditionalDetail);
+    public string StatusLabel => L.Get($"Security:CheckStatus{Status}");
     public bool CanFix => Status == CheckStatus.Failed && FixScript != null;
 }
 
@@ -38,6 +41,9 @@ public sealed record DefenderStatus(
 public sealed record SecuritySnapshot(IReadOnlyList<SecurityCheck> Checks, DefenderStatus? Defender)
 {
     public int Score => SecurityService.CalculateScore(Checks);
+    public int? VirtualizationBasedSecurityStatus { get; init; }
+    public bool? MemoryIntegrityConfigured { get; init; }
+    public int? MemoryIntegrityPolicy { get; init; }
 }
 
 public sealed record FileSignature(string Status, string Signer, string Issuer, DateTime? ValidUntil, string Timestamp, string Type);
@@ -60,7 +66,7 @@ public sealed class SecurityService
     internal static readonly string[] FixableIds = ["Antivirus", "Signatures", "Firewall", "Uac", "Smb1", "RemoteDesktop"];
 
     // Everything here is readable without elevation; fixes run elevated separately.
-    private const string StatusScript = """
+    internal const string StatusScript = """
         $ErrorActionPreference = 'SilentlyContinue'
         function Reg($path, $name) { (Get-ItemProperty -LiteralPath $path -Name $name -ErrorAction SilentlyContinue).$name }
         function Iso($date) { if ($date) { ([datetime]$date).ToString('o') } }
@@ -78,6 +84,7 @@ public sealed class SecurityService
             SignatureAge = $mp.AntivirusSignatureAge; QuickScanAge = $mp.QuickScanAge; FullScanAge = $mp.FullScanAge } }
         $fw = 'HKLM:\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy'
         $sys = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'
+        $guard = Get-CimInstance -Namespace root/Microsoft/Windows/DeviceGuard -ClassName Win32_DeviceGuard -ErrorAction SilentlyContinue
         [pscustomobject]@{
             Antivirus = @(Get-CimInstance -Namespace root/SecurityCenter2 -ClassName AntiVirusProduct | ForEach-Object {
                 [pscustomobject]@{ Name = $_.displayName; State = [int]$_.productState } })
@@ -92,7 +99,10 @@ public sealed class SecurityService
             RdpDenied = Reg 'HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server' 'fDenyTSConnections'
             BitLocker = (New-Object -ComObject Shell.Application).NameSpace($env:SystemDrive + '\').Self.ExtendedProperty('System.Volume.BitLockerProtection')
             SecureBoot = Reg 'HKLM:\SYSTEM\CurrentControlSet\Control\SecureBoot\State' 'UEFISecureBootEnabled'
-            MemoryIntegrity = Reg 'HKLM:\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity' 'Enabled'
+            VbsStatus = $guard.VirtualizationBasedSecurityStatus
+            MemoryIntegrityRunning = $(if ($null -ne $guard.SecurityServicesRunning) { $guard.SecurityServicesRunning -contains 2 })
+            MemoryIntegrityConfigured = $(if ($null -ne $guard.SecurityServicesConfigured) { $guard.SecurityServicesConfigured -contains 2 })
+            MemoryIntegrityPolicy = Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\DeviceGuard' 'HypervisorEnforcedCodeIntegrity'
             LastUpdateDays = (Get-HotFix | Where-Object InstalledOn | ForEach-Object { ((Get-Date) - $_.InstalledOn).Days } | Measure-Object -Minimum).Minimum
         } | ConvertTo-Json -Depth 4 -Compress
         """ + PowerShellService.AsciiJson;
@@ -101,10 +111,10 @@ public sealed class SecurityService
     {
         var result = await PowerShellService.Instance.ExecuteScriptAsync(StatusScript, timeout: TimeSpan.FromMinutes(1));
         if (!result.Success) throw new InvalidOperationException(result.Error);
-        return ParseSnapshot(result.Output);
+        return ParseSnapshot(result.Output, Environment.OSVersion.Version.Build);
     }
 
-    internal static SecuritySnapshot ParseSnapshot(string json)
+    internal static SecuritySnapshot ParseSnapshot(string json, int build = 26200)
     {
         using var document = JsonDocument.Parse(json);
         var root = document.RootElement;
@@ -143,6 +153,17 @@ public sealed class SecurityService
         var bitLocker = Int(root, "BitLocker");
         var secureBoot = Int(root, "SecureBoot");
         var lastUpdateDays = Int(root, "LastUpdateDays");
+        bool? GuardFlag(string name) => root.TryGetProperty(name, out var flag) ? flag.ValueKind switch
+        {
+            JsonValueKind.True => true,
+            JsonValueKind.False => false,
+            _ => null
+        } : null;
+        var guardSupported = WindowsApplicability.Windows11Baseline.Supports(build);
+        var vbs = guardSupported ? Int(root, "VbsStatus") : null;
+        var configured = guardSupported ? GuardFlag("MemoryIntegrityConfigured") : null;
+        var policy = guardSupported ? Int(root, "MemoryIntegrityPolicy") : null;
+        string Toggle(bool? enabled) => L.Get(enabled switch { true => "Security:On", false => "Security:Off", _ => "Maintenance:Unknown" });
 
         var checks = new List<SecurityCheck>
         {
@@ -178,9 +199,25 @@ public sealed class SecurityService
             new("BitLocker", 2, Is(bitLocker switch { 1 or 3 => true, 2 or 4 or 5 => false, _ => null }),
                 SettingsUri: "control.exe /name Microsoft.BitLockerDriveEncryption"),
             new("SecureBoot", 2, Is(secureBoot is null ? null : secureBoot == 1), SettingsUri: "windowsdefender://devicesecurity"),
-            new("MemoryIntegrity", 1, Is(Int(root, "MemoryIntegrity") == 1), SettingsUri: "windowsdefender://coreisolation")
+            new("MemoryIntegrity", 1, Is(guardSupported ? GuardFlag("MemoryIntegrityRunning") : null),
+                SettingsUri: "windowsdefender://coreisolation",
+                AdditionalDetail: L.Format("Security:DeviceGuardDetail",
+                    vbs == 1 ? L.Get("Security:DeviceGuardNotRunning") : Toggle(vbs switch { 0 => false, 2 => true, _ => null }),
+                    Toggle(configured),
+                    policy switch
+                    {
+                        0 => Toggle(false),
+                        1 => L.Get("Security:DeviceGuardLocked"),
+                        2 => L.Get("Security:DeviceGuardUnlocked"),
+                        _ => Toggle(null)
+                    }))
         };
-        return new SecuritySnapshot(checks, defender);
+        return new SecuritySnapshot(checks, defender)
+        {
+            VirtualizationBasedSecurityStatus = vbs,
+            MemoryIntegrityConfigured = configured,
+            MemoryIntegrityPolicy = policy
+        };
     }
 
     internal static int CalculateScore(IEnumerable<SecurityCheck> checks)

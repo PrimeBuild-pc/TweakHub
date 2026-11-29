@@ -172,10 +172,10 @@
     <value>Windows 11 では非推奨: Independent Flip を妨げ、ウィンドウやボーダーレスのゲームで遅延が増えることがあります。代わりに「Independent Flip 向けに表示を最適化」を使ってください。以前の変更を元に戻せるように残しています。</value>
   </data>
   <data name="CategoryOrTweakNameDisableXboxGameBar" xml:space="preserve">
-    <value>Xbox Game Bar を無効化</value>
+    <value>Game Bar のキャプチャを無効にする</value>
   </data>
   <data name="CategoryOrTweakDescriptionDisablesXboxGameBarToReduce" xml:space="preserve">
-    <value>ゲームのオーバーヘッドを減らしてパフォーマンスを向上するため、Xbox Game Bar を無効にします</value>
+    <value>現在のユーザーの Game Bar キャプチャ設定をオフにします。オーバーレイの起動とショートカットには別の設定があります。</value>
   </data>
   <data name="CategoryOrTweakNameSystemResponsiveness" xml:space="preserve">
     <value>システムの応答性</value>
@@ -847,7 +847,7 @@ Home でも、[設定] &gt; [Windows Update] で更新を最大 5 週間一時�
     <value>Independent Flip 向けに表示を最適化</value>
   </data>
   <data name="CategoryOrTweakDescriptionOptimizeFlipModel" xml:space="preserve">
-    <value>ボーダーレス ウィンドウでも、ゲームが最小の遅延で Independent Flip に到達できる Windows 11 の設定を適用します: ハードウェア アクセラレータによる GPU スケジューリング、ウィンドウ ゲームの最適化 (フリップ モデル)、全画面表示の最適化の有効化、ゲーム モード。マルチプレーン オーバーレイが無効な場合は、調整チェックが検出して修復します。この経路を妨げる「全画面表示の最適化を無効化」に代わるものです。ほかの DirectX 設定は保持されます。HAGS には対応する GPU とドライバーが必要です。</value>
+    <value>独立フリップ用に、ハードウェア アクセラレータによる GPU スケジューリング、ウィンドウ表示と全画面表示の最適化を構成します。他の DirectX 設定は保持されます。GPU スケジューリングには対応するハードウェアとドライバーが必要です。</value>
   </data>
   <data name="CategoryOrTweakNameLimitBackgroundUpdates" xml:space="preserve">
     <value>Windows Update のバックグラウンド ダウンロードを制限</value>
@@ -918,4 +918,13 @@ Home でも、[設定] &gt; [Windows Update] で更新を最大 5 週間一時�
   <data name="RiskFilterCount" xml:space="preserve">
     <value>{0} 件の調整</value>
   </data>
+  <data name="WindowsBuildUnavailable" xml:space="preserve">
+    <value>この Windows ビルドでの適用可否は未確認です。</value>
+  </data>
+  <data name="TogglePresetConflict" xml:space="preserve"><value>この設定を変更する前に、適用中の Windows Update プリセットを復元してください。</value></data>
+  <data name="PresetToggleConflict" xml:space="preserve"><value>Windows Update プリセットを適用する前に、ドライバーやデバイス メタデータの個別設定を復元してください。</value></data>
+  <data name="FullscreenTweakConflict" xml:space="preserve"><value>この設定を変更する前に、もう一方の全画面最適化設定を復元してください。</value></data>
+  <data name="RegistryBackupRetained" xml:space="preserve"><value>バックアップは保持されています。復元を確認できませんでした。レジストリ値が TweakHub の外部で変更された可能性があります。</value></data>
+  <data name="AiVisibilityConflict" xml:space="preserve"><value>現在の設定ページの表示ポリシーを変更すると、他のページにも影響します。</value></data>
+  <data name="RegistryRollbackIncomplete" xml:space="preserve"><value>ロールバックは未完了です。TweakHub はバックアップを保持しました。</value></data>
 </root>

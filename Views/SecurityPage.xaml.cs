@@ -103,6 +103,14 @@ public partial class SecurityPage : Page
         }
     }
 
+    private void ResponsiveCards_SizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        if (!e.WidthChanged || sender is not System.Windows.Controls.Primitives.UniformGrid cards) return;
+        var widthLimited = Math.Max(1, (int)(e.NewSize.Width / 260));
+        var columns = Math.Min(widthLimited, Math.Max(1, cards.Children.Count));
+        if (cards.Columns != columns) cards.Columns = columns;
+    }
+
     private static string StatusBrush(SecurityCheck check) => check.Status switch
     {
         CheckStatus.Passed => "SuccessBrush",

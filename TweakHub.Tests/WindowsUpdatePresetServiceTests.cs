@@ -7,6 +7,12 @@ namespace TweakHub.Tests;
 
 public class WindowsUpdatePresetServiceTests
 {
+    [TestCase(@"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate", "ExcludeWUDriversInQualityUpdate", true)]
+    [TestCase(@"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Device Metadata", "PreventDeviceMetadataFromNetwork", true)]
+    [TestCase(@"HKEY_CURRENT_USER\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate", "ExcludeWUDriversInQualityUpdate", false)]
+    public void ChecksWhetherAValueSharesThePresetBackup(string path, string name, bool expected) =>
+        Assert.That(WindowsUpdatePresetService.IncludesRegistryValue(path, name), Is.EqualTo(expected));
+
     [Test]
     public void SecurityDefersFeaturesButNotQualityOrSecurityUpdates()
     {
@@ -24,6 +30,21 @@ public class WindowsUpdatePresetServiceTests
             Assert.That(script, Does.Contain("Restore-Backup"));
             Assert.That(script, Does.Not.Contain("Invoke-WebRequest").And.Not.Contain("Invoke-RestMethod"));
         });
+    }
+
+    [TestCase("Default", 0)]
+    [TestCase("Disabled", 3)]
+    [TestCase("Security", 10)]
+    public void RestoreExpectsOnlyValuesWrittenByTheSelectedPreset(string presetName, int setCount)
+    {
+        var preset = Enum.Parse<WindowsUpdatePreset>(presetName);
+        var expected = WindowsUpdatePresetService.ExpectedRegistryValues(preset);
+        Assert.That(expected.Length, Is.EqualTo(WindowsUpdatePresetService.PresetRegistryValues.Length));
+        Assert.That(expected.Count(change => change.Value is not null), Is.EqualTo(setCount));
+        Assert.That(expected.Where(change => change.KeyPath.Contains(@"\UX\")).Select(change => change.Value),
+            Is.All.Null);
+        var shared = expected.Where(change => WindowsUpdatePresetService.IsSharedToggle(change.ValueName));
+        Assert.That(shared.Select(change => change.Value), Is.All.EqualTo(preset == WindowsUpdatePreset.Security ? (object)1 : null));
     }
 
     [TestCase("Core", true)]

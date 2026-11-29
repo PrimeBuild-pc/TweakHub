@@ -1010,4 +1010,20 @@ The current configuration is saved the first time so you can restore it.</value>
   <data name="StartupProtectedWindowsService" xml:space="preserve">
     <value>Windows service: manage the optional ones in Security → Services.</value>
   </data>
+  <data name="DeviceGuardDetail" xml:space="preserve">
+    <value>VBS: {0} · Memory integrity configured: {1} · Policy: {2}</value>
+  </data>
+  <data name="DeviceGuardNotRunning" xml:space="preserve">
+    <value>Configured, stopped</value>
+  </data>
+  <data name="DeviceGuardLocked" xml:space="preserve">
+    <value>On with UEFI lock</value>
+  </data>
+  <data name="DeviceGuardUnlocked" xml:space="preserve">
+    <value>On without UEFI lock</value>
+  </data>
+  <data name="CheckStatusPassed" xml:space="preserve"><value>Passed</value></data>
+  <data name="CheckStatusFailed" xml:space="preserve"><value>Needs attention</value></data>
+  <data name="CheckStatusUnknown" xml:space="preserve"><value>Status unavailable</value></data>
+  <data name="ProtectionChecksTitle" xml:space="preserve"><value>Protection checks</value></data>
 </root>

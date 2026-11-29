@@ -1,4 +1,6 @@
 using System.IO;
+using Microsoft.Win32;
+using System.Security.Principal;
 using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
@@ -103,7 +105,11 @@ public sealed class DeviceService
     }
 
     public Task<IReadOnlyList<PnpDeviceInfo>> GetDevicesAsync() =>
-        Task.Run<IReadOnlyList<PnpDeviceInfo>>(() => Classify(DeviceTree.ReadInventory(), LoadDisabled().Keys));
+        Task.Run<IReadOnlyList<PnpDeviceInfo>>(() =>
+        {
+            var inventory = DeviceTree.ReadInventory();
+            return Classify(inventory, TrackedIds(inventory));
+        });
 
     internal static List<PnpDeviceInfo> Classify(IReadOnlyList<PnpDeviceInfo> raw, IEnumerable<string> disabledByTweakHub)
     {
@@ -126,10 +132,35 @@ public sealed class DeviceService
     private static string DisabledPath => Path.Combine(AppDataPath.UndoPath, "disabled-devices.json");
     private static Dictionary<string, string> LoadDisabled() => JsonStore.Load<Dictionary<string, string>>(DisabledPath);
 
+    // The elevated worker can outlive the window. It journals each actual attempt itself, under the initiating user's SID.
+    private static string BatchKey => @"SOFTWARE\TweakHub\DisabledDevices\" + WindowsIdentity.GetCurrent().User!.Value;
+
+    internal static IEnumerable<string> RecoverBatch(IEnumerable<PnpDeviceInfo> inventory, IReadOnlyDictionary<string, bool> attempts) =>
+        inventory.Where(d => attempts.TryGetValue(d.Id, out var completed) && (d.IsDisabled || !d.Present && completed)).Select(d => d.Id);
+
+    private static HashSet<string> TrackedIds(IReadOnlyList<PnpDeviceInfo> inventory)
+    {
+        var ids = LoadDisabled().Keys.ToHashSet(StringComparer.OrdinalIgnoreCase);
+        using var machine = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry64);
+        using var journal = machine.OpenSubKey(BatchKey);
+        if (journal is not null)
+        {
+            var attempts = journal.GetValueNames().ToDictionary(id => id, id => journal.GetValue(id) is 1, StringComparer.OrdinalIgnoreCase);
+            ids.UnionWith(RecoverBatch(inventory, attempts));
+        }
+        return ids;
+    }
+
     public static bool HasDisabledDevices => LoadDisabled().Count > 0;
 
-    internal static string BuildToggleScript(IEnumerable<string> instanceIds, bool enable) => string.Join("\n", instanceIds.Select(id =>
-        $"{(enable ? "Enable" : "Disable")}-PnpDevice -InstanceId {PowerShellService.Literal(id)} -Confirm:$false -ErrorAction Stop"));
+    private static string OpenBatchKey(bool create) =>
+        "$machine = [Microsoft.Win32.RegistryKey]::OpenBaseKey('LocalMachine','Registry64')\n" +
+        (create ? $"$journal = $machine.CreateSubKey('{BatchKey}')\n" : $"$journal = $machine.OpenSubKey('{BatchKey}', $true)\n");
+
+    internal static string BuildToggleScript(IEnumerable<string> instanceIds, bool enable) =>
+        (enable ? OpenBatchKey(false) : "") + string.Join("\n", instanceIds.Select(id =>
+            $"{(enable ? "Enable" : "Disable")}-PnpDevice -InstanceId {PowerShellService.Literal(id)} -Confirm:$false -ErrorAction Stop" +
+            (enable ? $"\nif ($journal) {{ $journal.DeleteValue({PowerShellService.Literal(id)}, $false) }}" : "")));
 
     public async Task<PowerShellResult> SetEnabledAsync(PnpDeviceInfo device, bool enable)
     {
@@ -159,7 +190,8 @@ public sealed class DeviceService
     /// Playbook toggle: the saved instance id first, then the only device of the same class and name (instance ids change
     /// between PCs). Prints SKIPPED when the device is not on this PC, otherwise the instance id it changed.
     /// </summary>
-    internal static string BuildMatchingToggleScript(string id, string name, string deviceClass, bool enable) => $$"""
+    internal static string BuildMatchingToggleScript(string id, string name, string deviceClass, bool enable) =>
+        (enable ? "" : TrackedDisableFunction + "\n") + $$"""
         $device = Get-PnpDevice -InstanceId {{PowerShellService.Literal(id)}} -ErrorAction SilentlyContinue
         if (-not $device) {
             $device = @(Get-PnpDevice -Class {{PowerShellService.Literal(deviceClass.Length > 0 ? deviceClass : "-")}} -ErrorAction SilentlyContinue |
@@ -167,7 +199,9 @@ public sealed class DeviceService
             if ($device.Count -ne 1) { 'SKIPPED'; exit 0 }
             $device = $device[0]
         }
-        {{(enable ? "Enable" : "Disable")}}-PnpDevice -InstanceId $device.InstanceId -Confirm:$false -ErrorAction Stop
+        {{OpenBatchKey(!enable)}}{{(enable
+            ? "Enable-PnpDevice -InstanceId $device.InstanceId -Confirm:$false -ErrorAction Stop\nif ($journal) { $journal.DeleteValue($device.InstanceId, $false) }"
+            : "if (-not (Disable-TrackedDevice $device)) { 'SKIPPED'; exit 0 }")}}
         $device.InstanceId
         """;
 
@@ -178,16 +212,18 @@ public sealed class DeviceService
         if (!result.Success) return (false, false, result.Error);
         var changed = result.Output.Trim().Split('\n').LastOrDefault()?.Trim() ?? string.Empty;
         if (changed is "SKIPPED" or "") return (true, true, string.Empty);
-        var disabled = LoadDisabled();
-        if (enable) disabled.Remove(changed); else disabled[changed] = name;
-        JsonStore.Save(DisabledPath, disabled);
+        if (enable)
+        {
+            var disabled = LoadDisabled();
+            if (disabled.Remove(changed)) JsonStore.Save(DisabledPath, disabled);
+        }
         return (true, false, string.Empty);
     }
 
     public async Task<PowerShellResult> EnableAllTrackedAsync()
     {
-        var disabled = LoadDisabled();
-        var result = await PowerShellService.Instance.ExecuteScriptAsync(BuildToggleScript(disabled.Keys, enable: true), requireAdministrator: true, TimeSpan.FromMinutes(5));
+        var ids = await Task.Run(() => TrackedIds(DeviceTree.ReadInventory()));
+        var result = await PowerShellService.Instance.ExecuteScriptAsync(BuildToggleScript(ids, enable: true), requireAdministrator: true, TimeSpan.FromMinutes(5));
         if (result.Success) JsonStore.Save(DisabledPath, new Dictionary<string, string>());
         return result;
     }
@@ -326,10 +362,38 @@ public sealed class DeviceService
         reason is not ("Devices:UnusedNic" or "Devices:UnusedVpnOtherUser" or "Devices:UnusedVpnUnchecked"
             or "Devices:UnusedNicSlower" or "Devices:UnusedGpuAudio" or "Devices:UnusedOnboardAudio");
 
+    private const string TrackedDisableFunction = """
+        function Disable-TrackedDevice($device) {
+            $id = $device.InstanceId
+            $problem = (Get-PnpDeviceProperty -InstanceId $id -KeyName DEVPKEY_Device_ProblemCode -ErrorAction Stop).Data
+            if ($null -eq $problem) { throw 'Device state unavailable' }
+            if ($problem -eq 22) { return $false }
+            $journal.SetValue($id, 0)
+            $journal.Flush()
+            try {
+                Disable-PnpDevice -InstanceId $device.InstanceId -Confirm:$false -ErrorAction Stop | Out-Null
+                $journal.SetValue($id, 1)
+                return $true
+            } catch {
+                $now = (Get-PnpDeviceProperty -InstanceId $id -KeyName DEVPKEY_Device_ProblemCode -ErrorAction SilentlyContinue).Data
+                if ($null -ne $now -and $now -ne 22) { $journal.DeleteValue($id, $false) }
+                throw
+            }
+        }
+        """;
+
     /// <summary>One elevated script for the whole list; each line reports OK|id or FAIL|id|reason so partial runs stay tracked.</summary>
     internal static string BuildDisableManyScript(IEnumerable<string> instanceIds) =>
-        $"foreach ($id in @({string.Join(", ", instanceIds.Select(PowerShellService.Literal))})) {{\n" +
-        "    try { Disable-PnpDevice -InstanceId $id -Confirm:$false -ErrorAction Stop; \"OK|$id\" } catch { \"FAIL|$id|$($_.Exception.Message)\" }\n}";
+        OpenBatchKey(true) + TrackedDisableFunction + "\n" + $$"""
+        foreach ($id in @({{string.Join(", ", instanceIds.Distinct(StringComparer.OrdinalIgnoreCase).Select(PowerShellService.Literal))}})) {
+            try {
+                $device = Get-PnpDevice -InstanceId $id -PresentOnly -ErrorAction Stop
+                if (Disable-TrackedDevice $device) { "OK|$id" } else { "SKIP|$id" }
+            } catch {
+                "FAIL|$id|$($_.Exception.Message)"
+            }
+        }
+        """;
 
     /// <summary>Disables every device given; returns the names that failed. Disabled ones are tracked for "Enable all".</summary>
     public async Task<IReadOnlyList<string>> DisableManyAsync(IReadOnlyList<PnpDeviceInfo> devices)
@@ -339,10 +403,8 @@ public sealed class DeviceService
         // Declined UAC: no device line at all, and the reason is in the error.
         if (!result.Output.Contains('|')) throw new InvalidOperationException(string.IsNullOrWhiteSpace(result.Error) ? result.ExitCode.ToString() : result.Error.Trim());
         var lines = result.Output.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-        var done = lines.Where(line => line.StartsWith("OK|", StringComparison.Ordinal)).Select(line => line[3..]).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        var disabled = LoadDisabled();
-        foreach (var device in devices.Where(device => done.Contains(device.Id))) disabled[device.Id] = device.DisplayName;
-        JsonStore.Save(DisabledPath, disabled);
+        var done = lines.Where(line => line.StartsWith("OK|", StringComparison.Ordinal) || line.StartsWith("SKIP|", StringComparison.Ordinal))
+            .Select(line => line[(line.IndexOf('|') + 1)..]).ToHashSet(StringComparer.OrdinalIgnoreCase);
         return devices.Where(device => !done.Contains(device.Id)).Select(device => device.DisplayName).ToList();
     }
 

@@ -310,8 +310,26 @@ namespace TweakHub.Views
             if (sender is Button { DataContext: Playbook playbook }) await RunPlaybookAsync(playbook, confirmed: false);
         }
 
+        private static bool _playbookRunning;
+
         /// <param name="confirmed">Already confirmed before TweakHub restarted as administrator.</param>
-        private async Task RunPlaybookAsync(Playbook playbook, bool confirmed)
+        private Task RunPlaybookAsync(Playbook playbook, bool confirmed) => RunExclusivePlaybookAsync(
+            () => RunPlaybookCoreAsync(playbook, confirmed),
+            () => AppDialog.ShowWarningAsync(Window.GetWindow(this), playbook.Name, L.Get("Scripts:PlaybookAlreadyRunning")));
+
+        internal static async Task RunExclusivePlaybookAsync(Func<Task> run, Func<Task> busy)
+        {
+            if (_playbookRunning)
+            {
+                await busy();
+                return;
+            }
+            _playbookRunning = true;
+            try { await run(); }
+            finally { _playbookRunning = false; }
+        }
+
+        private async Task RunPlaybookCoreAsync(Playbook playbook, bool confirmed)
         {
             PlaybookPreflight preflight;
             try { preflight = PlaybookService.Instance.Preflight(playbook); }
@@ -347,14 +365,20 @@ namespace TweakHub.Views
             {
                 var result = await PlaybookService.Instance.ExecuteAsync(playbook, progress);
                 progressWindow.Close();
-                var message = L.Format("Scripts:PlaybookRunResult", result.Completed, playbook.Steps.Count, result.LogPath);
-                if (result.Success)
-                    await AppDialog.ShowAsync(Window.GetWindow(this), playbook.Name, message);
-                else
+                var message = result.LogPath.Length > 0
+                    ? L.Format("Scripts:PlaybookRunResult", result.Completed, playbook.Steps.Count, result.LogPath)
+                    : L.Format("Scripts:PlaybookStepsCompleted", result.Completed, playbook.Steps.Count);
+                if (result.LogError is not null)
+                    message += Environment.NewLine + L.Format("Scripts:PlaybookLogError", result.LogError);
+                if (!result.Success)
                 {
                     var details = result.Details.Length > 4000 ? result.Details[^4000..] : result.Details;
                     await AppDialog.ShowErrorAsync(Window.GetWindow(this), playbook.Name, message + Environment.NewLine + details);
                 }
+                else if (result.LogError is not null)
+                    await AppDialog.ShowWarningAsync(Window.GetWindow(this), playbook.Name, message);
+                else
+                    await AppDialog.ShowAsync(Window.GetWindow(this), playbook.Name, message);
             }
             catch (Exception ex)
             {

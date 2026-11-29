@@ -818,7 +818,7 @@ If you continue, it runs with administrator rights after a UAC prompt, and only 
     <value>Old driver versions</value>
   </data>
   <data name="DriversDescription" xml:space="preserve">
-    <value>Like Driver Store Explorer's "Select old drivers": finds older versions of third-party drivers that a newer version replaces and no device uses. Each package is exported to a backup before Windows removes it, and can be restored below. Drivers in use, VPN, virtual machine and filter drivers are never proposed. The scan needs administrator rights.</value>
+    <value>Finds older third-party driver packages superseded by a newer version and unused by any device. Each package is exported to a backup before Windows removes it, and can be restored below. Drivers in use, VPN, virtual machine and filter drivers are never proposed. The scan needs administrator rights.</value>
   </data>
   <data name="DriversScan" xml:space="preserve">
     <value>Scan driver store</value>
@@ -947,4 +947,44 @@ Removal cannot be undone from TweakHub. A removed device comes back only when Wi
   <data name="GhostColumnInstalled" xml:space="preserve">
     <value>Installed</value>
   </data>
+  <data name="MissingDrivers" xml:space="preserve"><value>Missing drivers</value></data>
+  <data name="DriverOemHint" xml:space="preserve"><value>Code 28 indicates a missing driver. For firmware, BIOS and boot-critical drivers, use support for your exact PC or motherboard model.</value></data>
+  <data name="SearchWindowsDrivers" xml:space="preserve"><value>Search Windows Update for drivers</value></data>
+  <data name="WindowsCode" xml:space="preserve"><value>Windows code</value></data>
+  <data name="NoDeviceProblems" xml:space="preserve"><value>No device problems found.</value></data>
+  <data name="DriverSearchFound" xml:space="preserve"><value>Candidates matching the selected device</value></data>
+  <data name="DriverSearchNone" xml:space="preserve"><value>No matching candidate returned.</value></data>
+  <data name="DriverSearchUnavailable" xml:space="preserve"><value>Driver search unavailable</value></data>
+  <data name="DriverSearchPolicy" xml:space="preserve"><value>Access blocked by Windows Update policy</value></data>
+  <data name="BoosterExternal" xml:space="preserve"><value>Open the official website? This external product includes promotional offers.</value></data>
+  <data name="DriverInventoryUnavailable" xml:space="preserve"><value>WinGet inventory unavailable.</value></data>
+  <data name="DriverInstallUnverified" xml:space="preserve"><value>Installation could not be verified.</value></data>
+  <data name="DriverOpenManually" xml:space="preserve"><value>Open {0} from Start or its installation folder. No unique registered launcher was found.</value></data>
+  <data name="UsbTopologyTitle" xml:space="preserve"><value>USB topology</value></data>
+  <data name="UsbExport" xml:space="preserve"><value>Export USB diagnostics</value></data>
+  <data name="UsbControllerCountLabel" xml:space="preserve"><value>Windows USB controllers</value></data>
+  <data name="UsbTopologySummary" xml:space="preserve"><value>Port numbers identify logical hub ports. Physical connectors require confirmation on the PC.</value></data>
+  <data name="UsbSelectionHint" xml:space="preserve"><value>Select a device to inspect its negotiated speed and link status.</value></data>
+  <data name="LogicalPort" xml:space="preserve"><value>Logical port {0}</value></data>
+  <data name="EmptyPort" xml:space="preserve"><value>Empty</value></data>
+  <data name="UnknownUsbPath" xml:space="preserve"><value>Parent unavailable</value></data>
+  <data name="UsbInferredAttachment" xml:space="preserve"><value>{0} (inferred from the PCI device hierarchy)</value></data>
+  <data name="UsbIdentify" xml:space="preserve"><value>Identify connector</value></data>
+  <data name="UsbCancelIdentify" xml:space="preserve"><value>Cancel identification</value></data>
+  <data name="UsbConnectorName" xml:space="preserve"><value>Connector name</value></data>
+  <data name="UsbConfirmConnector" xml:space="preserve"><value>Confirm connector</value></data>
+  <data name="UsbForgetConnector" xml:space="preserve"><value>Remove name</value></data>
+  <data name="UsbMappingHint" xml:space="preserve"><value>Identify a physical connector, or select a logical port you have already traced. USB 2 and USB 3 may expose separate logical ports.</value></data>
+  <data name="UsbConnectOne" xml:space="preserve"><value>Plug one device into the connector and wait for the scan, or select Scan. If several ports changed, unplug the test device and start again.</value></data>
+  <data name="UsbConnectorDetected" xml:space="preserve"><value>Detected {0} · {1}. Name the physical connector to confirm it.</value></data>
+  <data name="UsbConnectorNameRequired" xml:space="preserve"><value>Enter a connector name.</value></data>
+  <data name="UsbConnectorConfirmed" xml:space="preserve"><value>Connector saved on this PC.</value></data>
+  <data name="UsbConnectorForgotten" xml:space="preserve"><value>Connector name removed.</value></data>
+  <data name="UsbPortError" xml:space="preserve"><value>Connection error</value></data>
+  <data name="DriverProblemsTab" xml:space="preserve"><value>Device problems</value></data>
+  <data name="DriverStoreTab" xml:space="preserve"><value>Driver store</value></data>
+  <data name="DriverHardwareIds" xml:space="preserve"><value>Hardware IDs</value></data>
+  <data name="DriverStatusColumn" xml:space="preserve"><value>Status</value></data>
+  <data name="DriverOpenTool" xml:space="preserve"><value>Open</value></data>
+  <data name="DriverInstallAndOpen" xml:space="preserve"><value>Install and open</value></data>
 </root>

@@ -10,6 +10,44 @@ namespace TweakHub.Tests;
 public class AutomatedScriptsPageTests
 {
     [Test]
+    public async Task RejectsOverlappingPlaybooksAndReleasesAfterFailure()
+    {
+        var work = new TaskCompletionSource();
+        var active = AutomatedScriptsPage.RunExclusivePlaybookAsync(() => work.Task, () => throw new AssertionException("first run was blocked"));
+        var rejected = false;
+        await AutomatedScriptsPage.RunExclusivePlaybookAsync(() => throw new AssertionException("second run started"), () =>
+        {
+            rejected = true;
+            return Task.CompletedTask;
+        });
+        Assert.That(rejected, Is.True);
+        work.SetException(new IOException("step failed"));
+        try
+        {
+            await active;
+            Assert.Fail("Expected the first run to fail");
+        }
+        catch (IOException ex) { Assert.That(ex.Message, Is.EqualTo("step failed")); }
+        await AutomatedScriptsPage.RunExclusivePlaybookAsync(() => Task.CompletedTask, () => throw new AssertionException("guard was not released"));
+    }
+
+    [Test]
+    public async Task LogFailurePreservesCompletedSteps()
+    {
+        var data = Directory.CreateTempSubdirectory("TweakHubPlaybookLog-");
+        try
+        {
+            File.WriteAllText(Path.Combine(data.FullName, "Logs"), "blocks directory creation");
+            var result = await PlaybookService.SaveRunResultAsync(data.FullName, "Setup", 2, 2, ["[OK] first", "[OK] second"]);
+            Assert.That(result.Success, Is.True);
+            Assert.That(result.Completed, Is.EqualTo(2));
+            Assert.That(result.LogPath, Is.Empty);
+            Assert.That(result.LogError, Is.Not.Null.And.Not.Empty);
+        }
+        finally { data.Delete(true); }
+    }
+
+    [Test]
     public void BuiltInScriptPreviewRemovesExplanatoryCommentsWithoutChangingTheBody()
     {
         var body = BuiltInScripts.Body("temp-cleanup");
