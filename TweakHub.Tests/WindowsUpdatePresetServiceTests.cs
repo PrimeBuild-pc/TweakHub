@@ -7,6 +7,12 @@ namespace TweakHub.Tests;
 
 public class WindowsUpdatePresetServiceTests
 {
+    [TestCase(@"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate", "ExcludeWUDriversInQualityUpdate", true)]
+    [TestCase(@"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Device Metadata", "PreventDeviceMetadataFromNetwork", true)]
+    [TestCase(@"HKEY_CURRENT_USER\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate", "ExcludeWUDriversInQualityUpdate", false)]
+    public void ChecksWhetherAValueSharesThePresetBackup(string path, string name, bool expected) =>
+        Assert.That(WindowsUpdatePresetService.IncludesRegistryValue(path, name), Is.EqualTo(expected));
+
     [Test]
     public void SecurityDefersFeaturesButNotQualityOrSecurityUpdates()
     {

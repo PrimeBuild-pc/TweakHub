@@ -170,6 +170,20 @@ public class LinkServiceTests
     }
 
     [Test]
+    [TestCase(2, 3, "USB 3 · SuperSpeed")]
+    [TestCase(null, 12, "USB 3 · SuperSpeedPlus")]
+    public void OperatingFlagsDetermineUsbClass(int? basic, int flags, string badge)
+    {
+        const string root = @"USB\ROOT_HUB30\test";
+        var devices = new[] { Usb(root, @"PCI\X", 0), Usb(@"USB\VID_1234&PID_5678\test", root, 1) };
+        var speed = UsbSpeedService.NegotiatedSpeed(basic, flags)!;
+        var check = LinkService.Evaluate(devices, new Dictionary<string, (int, int)>(),
+            new Dictionary<(string, int), UsbPortSpeed> { [(root, 1)] = speed }, "", "").Usb.Single();
+        Assert.That(check.Advice, Is.Not.EqualTo("UsbSlowPort"));
+        Assert.That(check.LinkText, Is.EqualTo(badge));
+    }
+
+    [Test]
     public void Usb2CompanionHubIsNotReportedAsASlowPeripheral()
     {
         const string root = @"USB\ROOT_HUB30\test";
@@ -237,7 +251,7 @@ public class LinkServiceTests
             Assert.That(usb["USB2.0 Hub"].Status, Is.EqualTo(LinkStatus.Ok));
             Assert.That(usb["Expansion HDD"].Advice, Is.EqualTo("UsbOk"), "Same controller as the camera, but its own root port");
             Assert.That(usb["Expansion HDD"].Attach, Is.EqualTo(LinkAttach.Chipset));
-            Assert.That(usb["Expansion HDD"].LinkText, Is.EqualTo("USB 3 · 5 Gb/s"));
+            Assert.That(usb["Expansion HDD"].LinkText, Is.EqualTo("USB 3 · SuperSpeed"));
         });
     }
 }

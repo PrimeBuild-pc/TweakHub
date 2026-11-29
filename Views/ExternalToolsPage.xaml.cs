@@ -12,13 +12,13 @@ namespace TweakHub.Views
 {
     public partial class ExternalToolsPage : Page
     {
-        private sealed class ToolItem : INotifyPropertyChanged
+        internal sealed class ToolItem : INotifyPropertyChanged
         {
             private readonly Action<ToolItem> _selectionChanged;
-            private bool _isInstalled;
+            private bool? _isInstalled;
             private bool _isSelected;
 
-            public ToolItem(ExternalTool tool, Action<ToolItem> selectionChanged, bool isInstalled, bool isSelected)
+            public ToolItem(ExternalTool tool, Action<ToolItem> selectionChanged, bool? isInstalled, bool isSelected)
             {
                 Tool = tool;
                 _selectionChanged = selectionChanged;
@@ -30,11 +30,12 @@ namespace TweakHub.Views
 
             public ExternalTool Tool { get; }
             public bool IsWinget => !string.IsNullOrWhiteSpace(Tool.WingetId);
-            public bool CanSelect => IsWinget && !_isInstalled;
-            public bool CanRunAction => !(IsWinget && _isInstalled);
-            public bool CanUninstall => IsWinget && _isInstalled;
-            public string ActionText => CanRunAction ? GetActionText(Tool) : L.Get("Tools:Installed");
-            public string ActionIcon => CanRunAction ? GetDownloadIcon(Tool) : "\uE73E";
+            public bool CanSelect => IsWinget && _isInstalled.HasValue;
+            public bool CanRunAction => !IsWinget || _isInstalled.HasValue;
+            public bool CanUninstall => IsWinget && _isInstalled == true;
+            public string ActionText => CanUninstall ? $"{L.Get("Tools:Installed")} · {L.Get("Tools:UpdatePackage")}"
+                : CanRunAction ? GetActionText(Tool) : L.Get("Maintenance:Unknown");
+            public string ActionIcon => CanRunAction ? GetDownloadIcon(Tool) : _isInstalled == true ? "\uE73E" : "\uE9CE";
             public string ToolIcon => ShortcutService.CategoryIcon(Tool.Category);
             public string AutomationName => $"{Tool.Name}. {ActionText}";
             public string SelectAutomationName => L.Format("Tools:SelectToolNamed", Tool.Name);
@@ -42,14 +43,14 @@ namespace TweakHub.Views
             public string DeleteAutomationName => L.Format("Tools:DeleteToolNamed", Tool.Name);
             public string UninstallAutomationName => L.Format("Tools:UninstallNamed", Tool.Name);
 
-            public bool IsInstalled
+            public bool? IsInstalled
             {
                 get => _isInstalled;
                 set
                 {
                     if (_isInstalled == value) return;
                     _isInstalled = value;
-                    if (_isInstalled) IsSelected = false;
+                    if (!CanSelect) IsSelected = false;
                     Raise(nameof(IsInstalled), nameof(CanSelect), nameof(CanRunAction), nameof(CanUninstall), nameof(ActionText), nameof(ActionIcon), nameof(AutomationName));
                 }
             }
@@ -96,6 +97,7 @@ namespace TweakHub.Views
         private readonly IProgress<ToolProgress> _progress;
         private string _searchQuery = string.Empty;
         private bool _favoritesOnly;
+        private bool _expanded = true;
         private readonly string? _onlyCategory;
         private readonly Dictionary<string, ToolItem> _items = new();
         private readonly HashSet<string> _selectedKeys = new();
@@ -144,14 +146,22 @@ namespace TweakHub.Views
 
         private void LoadExternalTools()
         {
+            var catalogKeys = _shortcutService.ExternalTools.Select(ShortcutService.FavoriteKey).ToHashSet();
+            foreach (var key in _items.Keys.Where(key => !catalogKeys.Contains(key)).ToArray())
+            {
+                _items.Remove(key);
+                _selectedKeys.Remove(key);
+            }
             LoadErrorText.Visibility = Visibility.Collapsed;
             ToolsControl.ItemsSource = CreateToolGroups();
+            UpdateSelectionUi();
         }
 
         private IReadOnlyList<ToolGroup> CreateToolGroups()
         {
             var groups = new List<ToolGroup>();
             var tools = FilterTools(_shortcutService.ExternalTools, _searchQuery, _favoritesOnly, _onlyCategory).ToList();
+            if (InstalledOnlyButton.IsChecked == true) tools.RemoveAll(tool => IsInstalled(tool) != true);
             var favorites = tools
                 .Where(tool => tool.IsFavorite)
                 .OrderBy(tool => tool.Name)
@@ -177,6 +187,7 @@ namespace TweakHub.Views
                     L.Format("Tools:ToolCount", group.Count()),
                         group.Select(CreateToolItem).ToList())));
 
+            foreach (var group in groups) group.IsExpanded = _expanded;
             return groups;
         }
 
@@ -189,15 +200,20 @@ namespace TweakHub.Views
             return item;
         }
 
-        private bool IsInstalled(ExternalTool tool) =>
-            !string.IsNullOrWhiteSpace(tool.WingetId) && _installedIds?.Contains(tool.WingetId) == true;
+        private bool? IsInstalled(ExternalTool tool) => _installedIds?.Contains(tool.WingetId);
+
+        private int _inventoryRequest;
 
         private async Task RefreshInstalledAsync()
         {
-            _installedIds = await _downloadService.GetInstalledWingetIdsAsync();
-            if (!IsLoaded) return;
+            var request = ++_inventoryRequest;
+            var ids = await _downloadService.GetInstalledWingetIdsAsync();
+            if (request != _inventoryRequest) return;
+            _installedIds = ids;
             foreach (var item in _items.Values)
                 item.IsInstalled = IsInstalled(item.Tool);
+            if (InstalledOnlyButton.IsChecked == true) LoadExternalTools();
+            UpdateSelectionUi();
         }
 
         private void OnSelectionChanged(ToolItem item)
@@ -209,15 +225,16 @@ namespace TweakHub.Views
 
         private void UpdateSelectionUi()
         {
-            var count = _selectedKeys.Count;
+            var count = SelectedPackages(_items.Values, uninstall: false).Count();
             InstallSelectedButton.Visibility = ClearSelectionButton.Visibility = count > 0 ? Visibility.Visible : Visibility.Collapsed;
-            InstallSelectedText.Text = L.Format("Tools:InstallSelected", count);
+            InstallSelectedText.Text = L.Format("Tools:InstallOrUpdateCount", count);
+            UninstallSelectedButton.Visibility = _items.Values.Any(i => i.IsSelected && i.CanUninstall) ? Visibility.Visible : Visibility.Collapsed;
         }
 
         private void SelectAll_Click(object sender, RoutedEventArgs e)
         {
-            foreach (var tool in FilterTools(_shortcutService.ExternalTools, _searchQuery, _favoritesOnly, _onlyCategory))
-                CreateToolItem(tool).IsSelected = true;
+            foreach (var item in ((IEnumerable<ToolGroup>)ToolsControl.ItemsSource).SelectMany(group => group.Tools))
+                item.IsSelected = true;
         }
 
         private void ClearSelection_Click(object sender, RoutedEventArgs e)
@@ -243,45 +260,80 @@ namespace TweakHub.Views
             menu.IsOpen = true;
         }
 
-        private async void InstallSelected_Click(object sender, RoutedEventArgs e)
+        private async void InstallSelected_Click(object sender, RoutedEventArgs e) => await ModifySelectedAsync(false);
+        private async void UninstallSelected_Click(object sender, RoutedEventArgs e) => await ModifySelectedAsync(true);
+
+        private async Task ModifySelectedAsync(bool uninstall)
         {
-            var items = _items.Values.Where(item => item.IsSelected && item.CanSelect).OrderBy(item => item.Tool.Name).ToList();
-            if (items.Count == 0) return;
-
-            if (!await AppDialog.ConfirmAsync(
-                    Window.GetWindow(this),
-                    L.Get("Tools:ConfirmInstallSelected"),
-                    L.Format("Tools:ConfirmInstallSelectedMessage", items.Count, string.Join(", ", items.Select(item => item.Tool.Name))),
-                    L.Get("Tools:Install"),
-                    L.Get("Tools:Cancel")))
-                return;
-
-            // The installed inventory can finish while the prompt is open: skip what turned out to be installed.
-            items = items.Where(item => item.CanSelect).ToList();
-            if (items.Count == 0) return;
-
-            SetBusy(true);
-            var installed = 0;
-            try
+            var owner = Window.GetWindow(this);
+            await MainWindow.RunPackageOperationAsync(owner, async () =>
             {
-                foreach (var item in items)
+                await RefreshInstalledAsync();
+                var items = SelectedPackages(_items.Values, uninstall).OrderBy(i => i.Tool.Name).ToList();
+                if (items.Count == 0) return false;
+                string Action(ToolItem i) => L.Get(uninstall ? "Tools:Uninstall" : i.CanUninstall ? "Tools:UpdatePackage" : "Tools:Install");
+                var preview = string.Join("\n", items.Select(i => $"{Action(i)} · {i.Tool.Name} ({i.Tool.WingetId})"));
+                if (!await AppDialog.ConfirmAsync(owner, L.Get(uninstall ? "Tools:Uninstall" : "Tools:ApplySelection"), preview)) return false;
+                var failed = new List<string>();
+                try
                 {
-                    if (!await _downloadService.InstallWithWinget(item.Tool, _progress)) continue;
-                    item.IsInstalled = true;
-                    installed++;
+                    foreach (var i in items)
+                    {
+                        var ok = uninstall ? await _downloadService.UninstallWithWinget(i.Tool, _progress)
+                            : await InstallOrUpgradeAsync(i);
+                        if (ok)
+                        {
+                            foreach (var row in _items.Values.Where(row => row.Tool.WingetId.Equals(i.Tool.WingetId, StringComparison.OrdinalIgnoreCase)))
+                                row.IsSelected = false;
+                        }
+                        else failed.Add(i.Tool.WingetId);
+                    }
                 }
-            }
-            finally
-            {
-                SetBusy(false);
-            }
-
-            _progress.Report(new(string.Empty, installed * 100 / items.Count,
-                L.Format("Tools:InstallSelectedDone", installed, items.Count), true, installed == items.Count));
-            _ = RefreshInstalledAsync();
+                finally { await RefreshInstalledAsync(); }
+                var summary = L.Format("Tools:PackageResult", items.Count - failed.Count, items.Count) +
+                    (failed.Count == 0 ? "" : "\n" + string.Join("\n", failed)) +
+                    (_installedIds is null ? "\n" + L.Get("Devices:DriverInventoryUnavailable") : "");
+                _progress.Report(new("", 100, summary, true, failed.Count == 0));
+                return failed.Count == 0;
+            });
         }
 
-        private void SetBusy(bool busy) => ToolsControl.IsEnabled = ToolbarPanel.IsEnabled = !busy;
+        internal static IEnumerable<ToolItem> SelectedPackages(IEnumerable<ToolItem> rows, bool uninstall) =>
+            rows.Where(i => i.IsSelected && (uninstall ? i.CanUninstall : i.CanSelect))
+                .DistinctBy(i => i.Tool.WingetId, StringComparer.OrdinalIgnoreCase);
+
+        private Task<bool> InstallOrUpgradeAsync(ToolItem item) => item.CanUninstall
+            ? _downloadService.UpgradeWithWinget(item.Tool, _progress) : _downloadService.InstallWithWinget(item.Tool, _progress);
+
+        private async void UpgradeAll_Click(object sender, RoutedEventArgs e)
+        {
+            var owner = Window.GetWindow(this);
+            try
+            {
+                await RunPackageOperationAsync(async () =>
+                {
+                    var preview = await ToolDownloadService.PreviewUpgradesAsync();
+                    if (preview.Length == 0 || !await AppDialog.ConfirmAsync(owner, L.Get("Tools:UpgradeAll"), preview)) return false;
+                    return await _downloadService.UpgradeAllAsync(_progress);
+                });
+            }
+            catch (Exception ex) { await AppDialog.ShowErrorAsync(owner, L.Get("Tools:UpgradeAll"), ex.Message); }
+        }
+
+        private void InstalledFilter_Changed(object sender, RoutedEventArgs e) => LoadExternalTools();
+        private void Expand_Click(object sender, RoutedEventArgs e)
+        {
+            _expanded = !_expanded;
+            ExpandButton.Content = L.Get(_expanded ? "Tools:CollapseCategories" : "Tools:ExpandCategories");
+            LoadExternalTools();
+        }
+
+        private Task<bool> RunPackageOperationAsync(Func<Task<bool>> operation) =>
+            MainWindow.RunPackageOperationAsync(Window.GetWindow(this), async () =>
+            {
+                try { return await operation(); }
+                finally { await RefreshInstalledAsync(); }
+            });
 
         internal static IEnumerable<ExternalTool> FilterTools(
             IEnumerable<ExternalTool> tools,
@@ -322,8 +374,10 @@ namespace TweakHub.Views
             try
             {
                 var tool = item.Tool;
-                if (await _downloadService.DownloadOrOpenTool(tool, _progress) && item.IsWinget && string.IsNullOrWhiteSpace(tool.PowerShellCommand))
-                    item.IsInstalled = true;
+                if (item.IsWinget && string.IsNullOrWhiteSpace(tool.PowerShellCommand))
+                    await RunPackageOperationAsync(() => InstallOrUpgradeAsync(item));
+                else
+                    await _downloadService.DownloadOrOpenTool(tool, _progress);
             }
             finally
             {
@@ -386,8 +440,7 @@ namespace TweakHub.Views
             card.Opacity = 0.7;
             try
             {
-                if (await _downloadService.UninstallWithWinget(tool, _progress))
-                    item.IsInstalled = false;
+                await RunPackageOperationAsync(() => _downloadService.UninstallWithWinget(tool, _progress));
             }
             finally
             {

@@ -203,6 +203,26 @@ public class RegistryServiceTests
 
     // A failed group write must return to what the values held before the attempt, not to the original of an earlier apply.
     [Test]
+    public async Task ConditionalRollbackLeavesExternalEditsAlone()
+    {
+        var subKey = $@"Software\TweakHubTests\{Guid.NewGuid():N}";
+        var path = $@"HKCU\{subKey}";
+        try
+        {
+            using var key = Registry.CurrentUser.CreateSubKey(subKey);
+            key.SetValue("First", 7, RegistryValueKind.DWord);
+            key.SetValue("Changed", 9, RegistryValueKind.DWord);
+            string Restore(string name) => RegistryService.BuildRegScript([new(path, name, 1)], new(path, name, 7));
+            var result = await PowerShellService.Instance.ExecuteScriptAsync(Restore("First") + Restore("Changed"));
+
+            Assert.That(result.Success, Is.True, result.Error);
+            Assert.That(key.GetValue("First"), Is.EqualTo(1));
+            Assert.That(key.GetValue("Changed"), Is.EqualTo(9));
+        }
+        finally { Registry.CurrentUser.DeleteSubKeyTree(subKey, false); }
+    }
+
+    [Test]
     public async Task FailedGroupWriteKeepsAnEarlierSuccessfulApply()
     {
         var id = Guid.NewGuid().ToString("N");

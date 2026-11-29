@@ -1010,4 +1010,16 @@ TweakHub 将以管理员身份运行此命令：
   <data name="StartupProtectedWindowsService" xml:space="preserve">
     <value>Windows 服务：可选服务请在“安全”→“服务”中管理。</value>
   </data>
+  <data name="DeviceGuardDetail" xml:space="preserve">
+    <value>VBS：{0} · 内存完整性配置：{1} · 策略：{2}</value>
+  </data>
+  <data name="DeviceGuardNotRunning" xml:space="preserve">
+    <value>已配置，未运行</value>
+  </data>
+  <data name="DeviceGuardLocked" xml:space="preserve">
+    <value>开启并使用 UEFI 锁定</value>
+  </data>
+  <data name="DeviceGuardUnlocked" xml:space="preserve">
+    <value>开启，未使用 UEFI 锁定</value>
+  </data>
 </root>

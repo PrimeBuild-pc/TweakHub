@@ -203,6 +203,7 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "disable_game_bar",
+                Applicability = WindowsApplicability.Windows11Baseline,
                 Name = L.Get("Tweaks:CategoryOrTweakNameDisableXboxGameBar"),
                 Description = L.Get("Tweaks:CategoryOrTweakDescriptionDisablesXboxGameBarToReduce"),
                 Type = TweakType.Registry,
@@ -449,6 +450,8 @@ namespace TweakHub.Services
                 RequiresRestart = true
             });
 
+            foreach (var tweak in category.Tweaks)
+                tweak.Applicability = WindowsApplicability.Windows11Baseline;
             TweakCategories.Add(category);
         }
 
@@ -742,6 +745,7 @@ namespace TweakHub.Services
 
         public async Task<bool> ApplyTweakAsync(PerformanceTweak tweak, bool targetEnabled)
         {
+            if (!BuildAllows(tweak, targetEnabled)) return false;
             var result = await ApplyCoreAsync(tweak, targetEnabled);
             RefreshBackupState(); // Failed or cancelled mutations can still leave a recovery backup.
             if (result)
@@ -757,6 +761,10 @@ namespace TweakHub.Services
             }
             return result;
         }
+
+        private static bool BuildAllows(PerformanceTweak tweak, bool enable) =>
+            tweak.Applicability is not { } support || support.Supports(Environment.OSVersion.Version.Build) ||
+            !enable && HasBackup(tweak);
 
         private static Task<bool> ApplyCoreAsync(PerformanceTweak tweak, bool enable)
         {
@@ -871,7 +879,7 @@ namespace TweakHub.Services
                 else
                 {
                     failed++;
-                    windowsUpdateError = result.Error;
+                    windowsUpdateError = result.Error ?? string.Empty;
                 }
             }
             else
@@ -885,6 +893,10 @@ namespace TweakHub.Services
 
             foreach (var tweak in TweakCategories.SelectMany(category => category.Tweaks).Where(HasBackup).ToList())
             {
+                if (windowsUpdateError is not null &&
+                    WindowsUpdatePresetService.IncludesRegistryValue(tweak.RegistryPath, tweak.RegistryKey))
+                    continue;
+
                 if (await ApplyCoreAsync(tweak, false))
                 {
                     MarkApplied(tweak.Id, false);
@@ -971,6 +983,9 @@ namespace TweakHub.Services
                     NetworkAdapterService.GetAdapters()));
             foreach (var tweak in TweakCategories.SelectMany(category => category.Tweaks))
             {
+                if (tweak.Applicability is not null)
+                    tweak.UnavailableReason = BuildAllows(tweak, enable: false)
+                        ? string.Empty : L.Get("Tweaks:WindowsBuildUnavailable");
                 if (tweak.Id == "disable_hibernation")
                 {
                     tweak.UnavailableReason = HibernationService.Instance.UnavailableReason;

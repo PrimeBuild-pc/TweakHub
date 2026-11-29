@@ -74,6 +74,11 @@ internal sealed class WindowsUpdatePresetService
 
     internal bool HasAnySnapshot => _hasMachineBackup() || HasLegacyBackup || HasRegistryBackup;
 
+    internal static bool IncludesRegistryValue(string? path, string? name) =>
+        path is not null && name is not null && PresetRegistryValues.Any(change =>
+            string.Equals(RegistryService.BackupKey(change.KeyPath, change.ValueName),
+                RegistryService.BackupKey(path, name), StringComparison.OrdinalIgnoreCase));
+
     public async Task<PowerShellResult> ApplyAsync(WindowsUpdatePreset preset)
     {
         if (preset == WindowsUpdatePreset.Custom) throw new ArgumentOutOfRangeException(nameof(preset));

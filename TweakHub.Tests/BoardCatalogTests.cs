@@ -44,6 +44,7 @@ public class BoardCatalogTests
     }
 
     [TestCase("MPG X570 GAMING EDGE WIFI (MS-7C37)", "MSI MPG X570 Gaming Edge WiFi")]
+    [TestCase("TUF GAMING Z690-PLUS D4", "ASUS TUF Gaming Z690-Plus D4")]
     [TestCase("mpg x570 gaming edge wifi", "MSI MPG X570 Gaming Edge WiFi")]
     [TestCase("MPG X570 GAMING EDGE", null)]
     [TestCase("", null)]

@@ -172,10 +172,10 @@
     <value>Not recommended on Windows 11: it blocks independent flip and can add latency in windowed and borderless games. Use "Optimize presentation for independent flip" instead; kept so older changes can be undone.</value>
   </data>
   <data name="CategoryOrTweakNameDisableXboxGameBar" xml:space="preserve">
-    <value>Disable Xbox Game Bar</value>
+    <value>Disable Game Bar capture</value>
   </data>
   <data name="CategoryOrTweakDescriptionDisablesXboxGameBarToReduce" xml:space="preserve">
-    <value>Disables Xbox Game Bar to reduce gaming overhead and improve performance</value>
+    <value>Sets the current user's Game Bar capture setting to off. Overlay launch and shortcuts use separate controls.</value>
   </data>
   <data name="CategoryOrTweakNameSystemResponsiveness" xml:space="preserve">
     <value>System Responsiveness</value>
@@ -905,5 +905,8 @@ On Home you can still pause updates for up to 5 weeks in Settings &gt; Windows U
   </data>
   <data name="RiskFilterCount" xml:space="preserve">
     <value>{0} tweaks</value>
+  </data>
+  <data name="WindowsBuildUnavailable" xml:space="preserve">
+    <value>Applicability has not been verified on this Windows build.</value>
   </data>
 </root>

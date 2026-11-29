@@ -1,0 +1,17 @@
+<UserControl x:Class="TweakHub.Views.UsbTopologyView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:loc="clr-namespace:TweakHub.Localization">
+    <DockPanel Margin="4">
+        <StackPanel DockPanel.Dock="Top">
+            <WrapPanel>
+                <Button Content="{loc:Loc Devices:Scan}" Click="Refresh_Click" Margin="0,0,6,4"/>
+                <Button Content="{loc:Loc Devices:UsbExport}" Click="Export_Click" Margin="0,0,6,4"/>
+                <TextBox x:Name="Filter" Width="210" TextChanged="Filter_Changed" AutomationProperties.Name="{loc:Loc Tools:SearchTools}" Margin="0,0,6,4"/>
+            </WrapPanel>
+            <TextBlock x:Name="Summary" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+        </StackPanel>
+        <TextBlock DockPanel.Dock="Bottom" x:Name="Details" TextWrapping="Wrap" Margin="0,6"/>
+        <TreeView x:Name="Tree" SelectedItemChanged="Selection_Changed" AutomationProperties.Name="{loc:Loc Devices:UsbTopologyTitle}"/>
+    </DockPanel>
+</UserControl>

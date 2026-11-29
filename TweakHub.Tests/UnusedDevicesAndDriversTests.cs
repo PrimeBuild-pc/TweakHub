@@ -470,6 +470,17 @@ public class UnusedDevicesAndDriversTests
     }
 
     [Test]
+    public void ReopeningAfterInterruptedDisableRecoversOnlyAttemptedDevices()
+    {
+        var inventory = new[] { Device("A", "completed", problem: 22), Device("B", "worker stopped", problem: 22),
+            Device("C", "failed"), Device("D", "already disabled", problem: 22), Device("E", "not reached"),
+            Device("F", "unplugged", present: false), Device("G", "unknown", present: false) };
+        var journal = new Dictionary<string, bool> { ["A"] = true, ["B"] = false, ["C"] = false, ["F"] = true, ["G"] = false };
+        Assert.That(DeviceService.RecoverBatch(inventory, journal), Is.EquivalentTo(new[] { "A", "B", "F" }));
+        Assert.That(DeviceService.RecoverBatch(inventory, new Dictionary<string, bool>()), Is.Empty, "UAC refused before worker starts");
+    }
+
+    [Test]
     public async Task DeviceAndDriverScriptsParseWithoutRunningThem()
     {
         foreach (var script in new[]

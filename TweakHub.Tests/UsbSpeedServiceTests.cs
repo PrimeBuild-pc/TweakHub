@@ -37,8 +37,8 @@ public class UsbSpeedServiceTests
             Assert.That(UsbSpeedService.IsAwake(Power(1), 8), Is.True, "D0");
             Assert.That(UsbSpeedService.IsAwake(Power(3), 8), Is.False, "D2: selective suspend");
             Assert.That(UsbSpeedService.IsAwake(Power(4), 8), Is.False, "D3");
-            Assert.That(UsbSpeedService.IsAwake(Power(0), 8), Is.True, "unspecified keeps the old behaviour");
-            Assert.That(UsbSpeedService.IsAwake([], 0), Is.True, "no power data keeps the old behaviour");
+            Assert.That(UsbSpeedService.IsAwake(Power(0), 8), Is.False);
+            Assert.That(UsbSpeedService.IsAwake([], 0), Is.False);
         });
     }
 }

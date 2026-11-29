@@ -96,6 +96,10 @@
                         <TextBlock x:Name="InstallSelectedText" Style="{StaticResource ToolbarLabelStyle}"/>
                     </StackPanel>
                 </Button>
+                <Button x:Name="UninstallSelectedButton" Style="{StaticResource ToolSubtleButtonStyle}" Content="{loc:Loc Tools:UninstallSelection}" Click="UninstallSelected_Click" Visibility="Collapsed"/>
+                <Button x:Name="UpgradeAllButton" Style="{StaticResource ToolSubtleButtonStyle}" Content="{loc:Loc Tools:UpgradeAll}" Click="UpgradeAll_Click"/>
+                <ToggleButton x:Name="InstalledOnlyButton" Content="{loc:Loc Tools:ShowInstalled}" Checked="InstalledFilter_Changed" Unchecked="InstalledFilter_Changed" Margin="0,0,8,4"/>
+                <Button x:Name="ExpandButton" Style="{StaticResource ToolSubtleButtonStyle}" Content="{loc:Loc Tools:CollapseCategories}" Click="Expand_Click"/>
                 <Button x:Name="AddToolButton" Style="{StaticResource ToolSubtleButtonStyle}" Click="AddTool_Click"
                         AutomationProperties.Name="{loc:Loc Tools:ExternalToolsPageAddTool}">
                     <StackPanel Orientation="Horizontal">

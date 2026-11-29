@@ -945,4 +945,28 @@ TweakHub 无法检查脚本的行为，作者也可以随时修改它。如有�
   <data name="GhostColumnInstalled" xml:space="preserve">
     <value>安装日期</value>
   </data>
+  <data name="MissingDrivers" xml:space="preserve"><value>缺少驱动程序</value></data>
+  <data name="DriverOemHint" xml:space="preserve"><value>代码 28 表示缺少驱动程序。对于固件、BIOS 和启动所需的驱动程序，请按电脑或主板的具体型号访问厂商支持网站。</value></data>
+  <data name="SearchWindowsDrivers" xml:space="preserve"><value>使用 Windows 更新搜索驱动程序</value></data>
+  <data name="WindowsCode" xml:space="preserve"><value>Windows 代码</value></data>
+  <data name="NoDeviceProblems" xml:space="preserve"><value>未发现设备问题。</value></data>
+  <data name="DriverSearchFound" xml:space="preserve"><value>与所选设备匹配的候选驱动程序</value></data>
+  <data name="DriverSearchNone" xml:space="preserve"><value>未返回匹配的候选驱动程序。</value></data>
+  <data name="DriverSearchUnavailable" xml:space="preserve"><value>驱动程序搜索不可用</value></data>
+  <data name="DriverSearchPolicy" xml:space="preserve"><value>Windows 更新策略阻止了访问</value></data>
+  <data name="OpenSnappy" xml:space="preserve"><value>打开 Snappy Driver Installer Origin</value></data>
+  <data name="OpenDse" xml:space="preserve"><value>打开 Driver Store Explorer</value></data>
+  <data name="BoosterExternal" xml:space="preserve"><value>打开官方网站？此第三方产品包含促销内容。</value></data>
+  <data name="DriverStoreHint" xml:space="preserve"><value>可在驱动程序选项卡查看旧版本、备份与还原。未使用的软件包可能用于未连接的设备或回退。仅在有明确维护需求时删除。删除无法补充缺少的驱动程序。</value></data>
+  <data name="DriverInventoryUnavailable" xml:space="preserve"><value>WinGet 清单不可用。</value></data>
+  <data name="DriverInstallUnverified" xml:space="preserve"><value>无法验证安装结果。</value></data>
+  <data name="DriverOpenManually" xml:space="preserve"><value>请从开始菜单或安装文件夹打开 {0}。无法确定唯一的启动项。</value></data>
+  <data name="UsbTopologyTitle" xml:space="preserve"><value>USB 拓扑</value></data>
+  <data name="UsbExport" xml:space="preserve"><value>导出 USB 诊断</value></data>
+  <data name="UsbTopologySummary" xml:space="preserve"><value>Windows 控制器数量：{0}。编号表示集线器逻辑端口。物理接口需要在电脑上确认。</value></data>
+  <data name="UsbSelectionHint" xml:space="preserve"><value>选择设备以查看协商速度和连接状态。</value></data>
+  <data name="LogicalPort" xml:space="preserve"><value>逻辑端口 {0}</value></data>
+  <data name="EmptyPort" xml:space="preserve"><value>空闲</value></data>
+  <data name="UnknownUsbPath" xml:space="preserve"><value>父设备不可用</value></data>
+  <data name="UsbInferredAttachment" xml:space="preserve"><value>{0}（根据 PCI 设备层次结构推断）</value></data>
 </root>

@@ -1010,4 +1010,16 @@ TweakHub выполнит эту команду от имени админист
   <data name="StartupProtectedWindowsService" xml:space="preserve">
     <value>Служба Windows: необязательные службы настраиваются в разделе «Безопасность» → «Службы».</value>
   </data>
+  <data name="DeviceGuardDetail" xml:space="preserve">
+    <value>VBS: {0} · Целостность памяти настроена: {1} · Политика: {2}</value>
+  </data>
+  <data name="DeviceGuardNotRunning" xml:space="preserve">
+    <value>Настроено, остановлено</value>
+  </data>
+  <data name="DeviceGuardLocked" xml:space="preserve">
+    <value>Вкл. с блокировкой UEFI</value>
+  </data>
+  <data name="DeviceGuardUnlocked" xml:space="preserve">
+    <value>Вкл. без блокировки UEFI</value>
+  </data>
 </root>

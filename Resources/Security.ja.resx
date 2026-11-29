@@ -1010,4 +1010,16 @@ TweakHub は次のコマンドを管理者として実行します:
   <data name="StartupProtectedWindowsService" xml:space="preserve">
     <value>Windows のサービスです。オプションのサービスは [セキュリティ] → [サービス] で管理します。</value>
   </data>
+  <data name="DeviceGuardDetail" xml:space="preserve">
+    <value>VBS: {0} · メモリ整合性の構成: {1} · ポリシー: {2}</value>
+  </data>
+  <data name="DeviceGuardNotRunning" xml:space="preserve">
+    <value>構成済み、停止中</value>
+  </data>
+  <data name="DeviceGuardLocked" xml:space="preserve">
+    <value>有効、UEFI ロックあり</value>
+  </data>
+  <data name="DeviceGuardUnlocked" xml:space="preserve">
+    <value>有効、UEFI ロックなし</value>
+  </data>
 </root>

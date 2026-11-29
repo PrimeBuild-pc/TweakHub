@@ -71,6 +71,7 @@ namespace TweakHub.Services
         {
             var backupKey = BackupKey(keyPath, valueName);
             var added = false;
+            var writeStarted = false;
 
             try
             {
@@ -85,16 +86,16 @@ namespace TweakHub.Services
                     }
                 }
 
+                writeStarted = true;
                 var success = SetRegistryValue(keyPath, valueName, value, explicitKind) &&
-                              (value is null
-                                  ? !RegistryValueExists(keyPath, valueName)
-                                  : ValuesEqual(GetRegistryValue(keyPath, valueName), Normalize(value)));
+                              Matches(new RegistryValueChange(keyPath, valueName, value,
+                                  explicitKind ?? (value is null ? RegistryValueKind.String : GetValueKind(value))));
                 Log("apply", keyPath, valueName, success, success ? null : "Registry write verification failed");
                 return success;
             }
             catch (Exception ex)
             {
-                if (added)
+                if (added && !writeStarted)
                 {
                     lock (_lock)
                     {
@@ -115,6 +116,7 @@ namespace TweakHub.Services
             // What each value holds right now: a failed attempt goes back to this, not to the original of an earlier apply.
             List<RegistryBackup> before = [];
             List<string> added = [];
+            var writeStarted = false;
             try
             {
                 lock (_lock)
@@ -131,36 +133,44 @@ namespace TweakHub.Services
                     SaveBackups();
                 }
 
+                var script = BuildRegScript(changes);
+                writeStarted = true;
                 var result = await PowerShellService.Instance.ExecuteScriptAsync(
-                    BuildRegScript(changes), requireAdministrator: changes.Any(change => RequiresElevation(change.KeyPath)), ScriptTimeout);
-                var success = result.Success && changes.All(change => change.Value is null
-                    ? !RegistryValueExists(change.KeyPath, change.ValueName)
-                    : ValuesEqual(GetRegistryValue(change.KeyPath, change.ValueName), Normalize(change.Value)));
+                    script, requireAdministrator: changes.Any(change => RequiresElevation(change.KeyPath)), ScriptTimeout);
+                var success = result.Success && changes.All(Matches);
                 foreach (var change in changes)
                     Log("apply", change.KeyPath, change.ValueName, success, success ? null : result.Error);
-                if (!success) await RollBackAttemptAsync(before, added);
+                if (!success) await RollBackAttemptAsync(before, changes, added);
                 return success;
             }
             catch (Exception ex)
             {
                 foreach (var change in changes) Log("apply", change.KeyPath, change.ValueName, false, ex.Message);
-                await RollBackAttemptAsync(before, added);
+                if (writeStarted) await RollBackAttemptAsync(before, changes, added);
+                else DiscardNewBackups(added);
                 return false;
             }
         }
 
-        /// <summary>Puts every value back to its pre-attempt state; the backups this attempt created are dropped only if that worked.</summary>
-        private async Task RollBackAttemptAsync(List<RegistryBackup> before, List<string> added)
+        private async Task RollBackAttemptAsync(
+            List<RegistryBackup> before, IReadOnlyCollection<RegistryValueChange> attempted, List<string> added)
         {
             try
             {
-                var (success, _) = await WriteBackupsAsync(before);
-                if (!success || added.Count == 0) return;
-                lock (_lock)
+                var pending = before.Zip(attempted)
+                    .Where(pair => !IsOriginal(pair.First) && Matches(pair.Second)).ToList();
+                var script = string.Concat(pending.Select(pair => BuildRegScript([AsChange(pair.First)], pair.Second)));
+                var result = pending.Count == 0 ? new PowerShellResult { Success = true }
+                    : await PowerShellService.Instance.ExecuteScriptAsync(
+                        script, requireAdministrator: pending.Any(pair => RequiresElevation(pair.First.KeyPath)), ScriptTimeout);
+                foreach (var backup in before)
                 {
-                    foreach (var key in added) _backups.Remove(key);
-                    SaveBackups();
+                    var restored = IsOriginal(backup);
+                    Log("rollback", backup.KeyPath, backup.ValueName, restored,
+                        restored ? null : "Original state not verified; backup kept. " + result.Error);
+                    if (!restored) added.Remove(BackupKey(backup.KeyPath, backup.ValueName));
                 }
+                DiscardNewBackups(added);
             }
             catch (Exception ex)
             {
@@ -168,11 +178,30 @@ namespace TweakHub.Services
             }
         }
 
+        private void DiscardNewBackups(List<string> added)
+        {
+            if (added.Count == 0) return;
+            lock (_lock)
+            {
+                foreach (var key in added) _backups.Remove(key);
+                TrySaveBackups();
+            }
+        }
+
+        private bool Matches(RegistryValueChange change)
+        {
+            var current = ReadBackup(change.KeyPath, change.ValueName);
+            return change.Value is null ? !current.Existed : current.Existed &&
+                current.Kind == change.Kind && ValuesEqual(Decode(current), Normalize(change.Value));
+        }
+
+        private static RegistryValueChange AsChange(RegistryBackup backup) =>
+            new(backup.KeyPath, backup.ValueName, backup.Existed ? Decode(backup) : null, backup.Kind);
+
         private async Task<(bool Success, string Error)> WriteBackupsAsync(IReadOnlyList<RegistryBackup> targets)
         {
             // Values already in the wanted state (for example when UAC was declined on apply) need no elevated script.
-            var changes = targets.Where(backup => !IsOriginal(backup)).Select(backup => new RegistryValueChange(
-                backup.KeyPath, backup.ValueName, backup.Existed ? Decode(backup) : null, backup.Kind)).ToList();
+            var changes = targets.Where(backup => !IsOriginal(backup)).Select(AsChange).ToList();
             var result = changes.Count == 0
                 ? new PowerShellResult { Success = true }
                 : await PowerShellService.Instance.ExecuteScriptAsync(
@@ -215,7 +244,7 @@ namespace TweakHub.Services
         /// Writes through the .NET registry API: Windows PowerShell 5.1 splits native arguments that hold quotes or end in a
         /// backslash, so reg.exe rejected such data or lost /f and waited for an overwrite confirmation.
         /// </summary>
-        internal static string BuildRegScript(IEnumerable<RegistryValueChange> changes)
+        internal static string BuildRegScript(IEnumerable<RegistryValueChange> changes, RegistryValueChange? expected = null)
         {
             static string Quote(string value) => PowerShellService.Literal(value);
             var script = new System.Text.StringBuilder("$ErrorActionPreference = 'Stop'\n");
@@ -223,10 +252,21 @@ namespace TweakHub.Services
             {
                 var (hive, subKey) = ScriptHive(ForScript(change.KeyPath));
                 var root = $"[Microsoft.Win32.RegistryKey]::OpenBaseKey({Quote(hive)}, 'Registry64')";
+                if (expected is not null)
+                {
+                    var name = Quote(change.ValueName);
+                    var exists = $"($key -and ($key.GetValueNames() -contains {name}))";
+                    script.AppendLine($"$key = {root}.OpenSubKey({Quote(subKey)}, $false)");
+                    var matches = expected.Value is null ? $"!{exists}"
+                        : $"{exists} -and $key.GetValueKind({name}) -eq {Quote(expected.Kind.ToString())} -and " +
+                          $"[Collections.StructuralComparisons]::StructuralEqualityComparer.Equals($key.GetValue({name}, $null, 'DoNotExpandEnvironmentNames'), ({ScriptValue(expected.Value, expected.Kind)}))";
+                    script.AppendLine($"$match = {matches}; if ($key) {{ $key.Close() }}; if ($match) {{");
+                }
                 // A value that is already gone is the state we want.
                 script.AppendLine(change.Value is null
                     ? $"$key = {root}.OpenSubKey({Quote(subKey)}, $true); if ($key) {{ $key.DeleteValue({Quote(change.ValueName)}, $false); $key.Close() }}"
                     : $"$key = {root}.CreateSubKey({Quote(subKey)}); $key.SetValue({Quote(change.ValueName)}, {ScriptValue(change.Value, change.Kind)}, {Quote(ScriptKind(change.Kind).ToString())}); $key.Close()");
+                if (expected is not null) script.AppendLine("}");
             }
             return script.ToString();
         }

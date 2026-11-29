@@ -45,18 +45,46 @@ internal static class UsbSpeedService
 
     /// <summary>
     /// A string descriptor is a control transfer: the hub resumes a suspended device to answer it. Only an awake (D0)
-    /// device is asked; an unknown power state keeps the old behaviour and asks.
+    /// device is asked, including during automatic refresh.
     /// </summary>
     private static bool IsAwake(string deviceId)
     {
         var buffer = new byte[64];
         var size = buffer.Length;
-        return CM_Locate_DevNodeW(out var node, deviceId, 0) != 0
-            || CM_Get_DevNode_PropertyW(node, PowerData, out _, buffer, ref size, 0) != 0
-            || IsAwake(buffer, size);
+        return CM_Locate_DevNodeW(out var node, deviceId, 0) == 0
+            && CM_Get_DevNode_PropertyW(node, PowerData, out _, buffer, ref size, 0) == 0
+            && IsAwake(buffer, size);
     }
 
-    internal static bool IsAwake(byte[] powerData, int size) => size < 8 || BitConverter.ToInt32(powerData, 4) is 0 or 1; // 0 unspecified, 1 D0
+    internal static bool IsAwake(byte[] powerData, int size) => size >= 8 && size <= powerData.Length && BitConverter.ToInt32(powerData, 4) == 1;
+
+    internal static UsbPortSpeed? NegotiatedSpeed(int? basic, int flags)
+    {
+        if ((flags & 5) != 0) return new(3, true, (flags & 4) != 0);
+        return basic is >= 0 and <= 3 ? new(basic.Value, (flags & 10) != 0, false) : null;
+    }
+
+    // Packed USB_NODE_INFORMATION and USB_NODE_CONNECTION_INFORMATION_EX from usbioctl.h.
+    internal static List<(string Hub, int Port, int Status)> ReadPortStates(IEnumerable<string> hubs)
+    {
+        var ports = new List<(string, int, int)>();
+        foreach (var hub in hubs.Distinct(StringComparer.OrdinalIgnoreCase))
+        {
+            if (HubPath(hub) is not { } path) continue;
+            using var handle = CreateFileW(path, 0x40000000, 2, IntPtr.Zero, 3, 0, IntPtr.Zero);
+            var node = new byte[128];
+            if (handle.IsInvalid || !DeviceIoControl(handle, 0x220408, node, node.Length, node, node.Length, out var length, IntPtr.Zero) || length < 7) continue;
+            for (int port = 1; port <= node[6]; port++)
+            {
+                var info = new byte[512];
+                BitConverter.GetBytes(port).CopyTo(info, 0);
+                var status = DeviceIoControl(handle, IoctlConnectionInfoEx, info, info.Length, info, info.Length, out length, IntPtr.Zero) && length >= 35
+                    ? BitConverter.ToInt32(info, 31) : -1;
+                ports.Add((hub, port, status));
+            }
+        }
+        return ports;
+    }
 
     private static string? HubPath(string hubInstanceId)
     {
@@ -103,9 +131,10 @@ internal static class UsbSpeedService
             foreach (var (_, port, device) in hub)
             {
                 // USB_NODE_CONNECTION_INFORMATION_EX (packed): index at 0, Speed at 23 after the 18-byte device descriptor.
-                var info = new byte[64];
+                var info = new byte[512];
                 BitConverter.GetBytes(port).CopyTo(info, 0);
-                if (!DeviceIoControl(handle, IoctlConnectionInfoEx, info, info.Length, info, info.Length, out var infoLength, IntPtr.Zero) || infoLength < 24) continue;
+                var hasBasic = DeviceIoControl(handle, IoctlConnectionInfoEx, info, info.Length, info, info.Length, out var infoLength, IntPtr.Zero) && infoLength >= 24;
+                if (hasBasic && infoLength >= 35 && BitConverter.ToInt32(info, 31) != 1) continue;
                 // USB_NODE_CONNECTION_INFORMATION_EX_V2: index, length, protocols to ask about (USB 3), flags.
                 var v2 = new byte[16];
                 BitConverter.GetBytes(port).CopyTo(v2, 0);
@@ -115,11 +144,12 @@ internal static class UsbSpeedService
                     ? BitConverter.ToInt32(v2, 12) : 0;
                 // Flags: 1 operating at SuperSpeed, 2 SuperSpeed capable, 4 operating at SuperSpeedPlus.
                 // iManufacturer/iProduct belong to the device descriptor at offset 4, not the Windows driver provider.
-                var languages = (info[18] != 0 || info[19] != 0) && IsAwake(device) ? ReadDescriptor(handle, port, 0, 0) : [];
+                if (NegotiatedSpeed(hasBasic ? info[23] : null, flags) is not { } speed) continue;
+                var languages = hasBasic && (info[18] != 0 || info[19] != 0) && IsAwake(device) ? ReadDescriptor(handle, port, 0, 0) : [];
                 var language = languages.Length >= 2 ? BitConverter.ToUInt16(languages, 0) : (ushort)0;
                 string Text(byte index) => index == 0 || language == 0 ? string.Empty
                     : Encoding.Unicode.GetString(ReadDescriptor(handle, port, index, language)).Trim('\0', ' ');
-                speeds[(hub.Key, port)] = new UsbPortSpeed(info[23], (flags & 2) != 0, (flags & 4) != 0)
+                speeds[(hub.Key, port)] = speed with
                 {
                     Manufacturer = Text(info[18]), Product = Text(info[19])
                 };

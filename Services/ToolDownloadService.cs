@@ -18,16 +18,40 @@ namespace TweakHub.Services
         private ToolDownloadService() { }
 
         public Task<bool> InstallWithWinget(ExternalTool tool, IProgress<ToolProgress>? progress = null) =>
-            string.IsNullOrWhiteSpace(tool.WingetId)
+            !SafeWingetId.IsMatch(tool.WingetId)
                 ? Task.FromResult(false)
                 : RunWinget(tool, $"install --id \"{tool.WingetId}\" --exact --accept-source-agreements --accept-package-agreements", "installation", progress);
 
         public Task<bool> UninstallWithWinget(ExternalTool tool, IProgress<ToolProgress>? progress = null) =>
-            RunWinget(
+            !SafeWingetId.IsMatch(tool.WingetId) ? Task.FromResult(false) : RunWinget(
                 tool,
                 $"uninstall --id \"{tool.WingetId}\" --exact --accept-source-agreements",
                 "uninstall",
                 progress);
+
+        public Task<bool> UpgradeWithWinget(ExternalTool tool, IProgress<ToolProgress> progress) =>
+            !SafeWingetId.IsMatch(tool.WingetId) ? Task.FromResult(false) :
+                RunWinget(tool, $"upgrade --id \"{tool.WingetId}\" --exact --accept-source-agreements --accept-package-agreements", "upgrade", progress);
+
+        public Task<bool> UpgradeAllAsync(IProgress<ToolProgress> progress) =>
+            RunWinget(new ExternalTool { Name = "WinGet" }, "upgrade --all --accept-source-agreements --accept-package-agreements", "upgrade", progress);
+
+        public static async Task<string> PreviewUpgradesAsync()
+        {
+            using var process = Process.Start(new ProcessStartInfo(SystemTools.Winget, "upgrade --accept-source-agreements --disable-interactivity")
+            {
+                UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true,
+                StandardOutputEncoding = System.Text.Encoding.UTF8
+            }) ?? throw new InvalidOperationException(L.Get("Devices:DriverInventoryUnavailable"));
+            var output = process.StandardOutput.ReadToEndAsync();
+            var error = process.StandardError.ReadToEndAsync();
+            using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(90));
+            try { await process.WaitForExitAsync(timeout.Token); }
+            catch (OperationCanceledException) { if (!process.HasExited) process.Kill(true); throw; }
+            var listing = (await output).Trim();
+            if (process.ExitCode != 0) throw new InvalidOperationException($"{listing}\n{await error}".Trim());
+            return listing;
+        }
 
         /// <summary>
         /// Winget package ids installed on this PC, or null when winget cannot answer. `winget export` maps what is
@@ -53,9 +77,14 @@ namespace TweakHub.Services
                 process.BeginOutputReadLine();
                 process.BeginErrorReadLine();
                 using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(90));
-                await process.WaitForExitAsync(timeout.Token);
-                // winget exits non-zero when some packages have no catalog entry but still writes the rest.
-                return File.Exists(file) ? ParseExport(await File.ReadAllTextAsync(file)) : null;
+                try { await process.WaitForExitAsync(timeout.Token); }
+                catch (OperationCanceledException)
+                {
+                    if (!process.HasExited) process.Kill(entireProcessTree: true);
+                    await process.WaitForExitAsync();
+                    return null;
+                }
+                return process.ExitCode == 0 && File.Exists(file) ? ParseExport(await File.ReadAllTextAsync(file)) : null;
             }
             catch (Exception ex)
             {
@@ -72,7 +101,7 @@ namespace TweakHub.Services
         {
             var ids = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             using var document = JsonDocument.Parse(json);
-            if (!document.RootElement.TryGetProperty("Sources", out var sources)) return ids;
+            var sources = document.RootElement.GetProperty("Sources");
             foreach (var source in sources.EnumerateArray())
             {
                 if (!source.TryGetProperty("Packages", out var packages)) continue;
@@ -128,7 +157,7 @@ namespace TweakHub.Services
         {
             if (string.IsNullOrWhiteSpace(arguments)) return false;
 
-            var actionText = L.Get(action == "installation" ? "Tools:ActionInstallation" : "Tools:ActionUninstall");
+            var actionText = L.Get(action switch { "installation" => "Tools:ActionInstallation", "upgrade" => "Tools:UpdatePackage", _ => "Tools:ActionUninstall" });
             Report(progress, tool.Name, 0, L.Format("Tools:StartingAction", actionText));
 
             try
@@ -172,7 +201,7 @@ namespace TweakHub.Services
 
         // winget refuses to remove a user-scope package (every portable one) from an elevated process, and TweakHub always is.
         private const int WingetUserScopeWhileElevated = -1978335107;
-        private static readonly Regex SafeWingetId = new(@"^[A-Za-z0-9][A-Za-z0-9._+-]*$");
+        private static readonly Regex SafeWingetId = new(@"\A[A-Za-z0-9][A-Za-z0-9._+-]*\z");
 
         /// <summary>Runs the same uninstall in a limited-rights scheduled task, then checks winget no longer lists the package.</summary>
         private async Task<bool> UninstallWithoutElevationAsync(ExternalTool tool)

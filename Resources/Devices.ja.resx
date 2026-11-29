@@ -945,4 +945,28 @@ TweakHub はスクリプトの動作を確認できず、作者はいつでも�
   <data name="GhostColumnInstalled" xml:space="preserve">
     <value>インストール日</value>
   </data>
+  <data name="MissingDrivers" xml:space="preserve"><value>不足しているドライバー</value></data>
+  <data name="DriverOemHint" xml:space="preserve"><value>コード 28 はドライバーがないことを示します。ファームウェア、BIOS、起動用ドライバーは、PC またはマザーボードの型番に対応するメーカーのサポートから入手してください。</value></data>
+  <data name="SearchWindowsDrivers" xml:space="preserve"><value>Windows Update でドライバーを検索</value></data>
+  <data name="WindowsCode" xml:space="preserve"><value>Windows コード</value></data>
+  <data name="NoDeviceProblems" xml:space="preserve"><value>デバイスの問題はありません。</value></data>
+  <data name="DriverSearchFound" xml:space="preserve"><value>選択したデバイスに一致する候補</value></data>
+  <data name="DriverSearchNone" xml:space="preserve"><value>一致する候補は見つかりませんでした。</value></data>
+  <data name="DriverSearchUnavailable" xml:space="preserve"><value>ドライバーを検索できません</value></data>
+  <data name="DriverSearchPolicy" xml:space="preserve"><value>Windows Update ポリシーによりアクセスが制限されています</value></data>
+  <data name="OpenSnappy" xml:space="preserve"><value>Snappy Driver Installer Origin を開く</value></data>
+  <data name="OpenDse" xml:space="preserve"><value>Driver Store Explorer を開く</value></data>
+  <data name="BoosterExternal" xml:space="preserve"><value>公式サイトを開きますか？この外部製品にはプロモーションが含まれます。</value></data>
+  <data name="DriverStoreHint" xml:space="preserve"><value>以前のバージョン、バックアップ、復元はドライバータブで確認できます。未使用のパッケージは、未接続のデバイスや復元に必要な場合があります。削除は明確な保守目的がある場合に限ってください。削除してもドライバーの不足は解消されません。</value></data>
+  <data name="DriverInventoryUnavailable" xml:space="preserve"><value>WinGet の一覧を取得できません。</value></data>
+  <data name="DriverInstallUnverified" xml:space="preserve"><value>インストールを確認できませんでした。</value></data>
+  <data name="DriverOpenManually" xml:space="preserve"><value>スタートまたはインストール先から {0} を開いてください。起動項目を特定できませんでした。</value></data>
+  <data name="UsbTopologyTitle" xml:space="preserve"><value>USB トポロジ</value></data>
+  <data name="UsbExport" xml:space="preserve"><value>USB 診断をエクスポート</value></data>
+  <data name="UsbTopologySummary" xml:space="preserve"><value>Windows のコントローラー数: {0}。番号はハブの論理ポートを示します。物理コネクタは実機で確認してください。</value></data>
+  <data name="UsbSelectionHint" xml:space="preserve"><value>デバイスを選択するとネゴシエート速度とリンク状態を確認できます。</value></data>
+  <data name="LogicalPort" xml:space="preserve"><value>論理ポート {0}</value></data>
+  <data name="EmptyPort" xml:space="preserve"><value>空き</value></data>
+  <data name="UnknownUsbPath" xml:space="preserve"><value>親デバイス不明</value></data>
+  <data name="UsbInferredAttachment" xml:space="preserve"><value>{0}（PCI デバイス階層から推定）</value></data>
 </root>

@@ -35,6 +35,21 @@ public partial class MainWindow : Window
         SelectSection(App.StartupPlaybookId is null ? RegistryTweaksItem : AutomatedScriptsItem);
     }
 
+    internal static async Task<bool> RunPackageOperationAsync(Window? owner, Func<Task<bool>> operation)
+    {
+        if (owner?.Content is not UIElement content) return await operation();
+        if (!content.IsEnabled) return false;
+        void PreventClose(object? sender, System.ComponentModel.CancelEventArgs e) => e.Cancel = true;
+        owner.Closing += PreventClose;
+        content.SetCurrentValue(IsEnabledProperty, false);
+        try { return await operation(); }
+        finally
+        {
+            owner.Closing -= PreventClose;
+            content.SetCurrentValue(IsEnabledProperty, true);
+        }
+    }
+
     // The first page calls this when its startup dialogs or playbook have finished.
     internal async Task RunDeferredStartupChecksAsync()
     {

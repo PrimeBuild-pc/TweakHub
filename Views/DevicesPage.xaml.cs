@@ -30,6 +30,11 @@ public partial class DevicesPage : Page
                 var drivers = (DriverStoreView)(tab.Content ??= new DriverStoreView());
                 drivers.LoadBackups();
                 break;
+            case nameof(MissingDriversTab) when tab.Content is null:
+                var missing = new MissingDriversView();
+                tab.Content = missing;
+                await missing.ScanAsync();
+                break;
             case nameof(InterruptsTab):
             case nameof(AffinityTab):
                 // Refresh on selection to reflect changes made in either editor.
@@ -40,6 +45,9 @@ public partial class DevicesPage : Page
                 var usb = new UsbInputView();
                 tab.Content = usb;
                 await usb.ScanAsync();
+                break;
+            case nameof(UsbTopologyTab) when tab.Content is null:
+                tab.Content = new UsbTopologyView();
                 break;
             case nameof(LinksTab) when tab.Content is null:
                 var links = new LinkCheckView();

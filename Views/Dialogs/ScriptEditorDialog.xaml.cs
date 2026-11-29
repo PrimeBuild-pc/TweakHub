@@ -29,6 +29,7 @@ public partial class ScriptEditorDialog : Window
 
     private void Save_Click(object sender, RoutedEventArgs e)
     {
+        if (!IsVisible) return;
         var edited = new CustomScript
         {
             Id = _script.Id,

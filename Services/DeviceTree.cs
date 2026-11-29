@@ -186,6 +186,11 @@ internal static class DeviceTree
     }
 
     private static readonly DevPropKey CompatibleIdsKey = new(new("a45c254e-df1c-4efd-8020-67d146a850e0"), 4);
+    private static readonly DevPropKey HardwareIdsKey = new(new("a45c254e-df1c-4efd-8020-67d146a850e0"), 3);
+
+    public static string[] HardwareIds(string id) =>
+        CM_Locate_DevNodeW(out var node, id, 1) == 0 && Text(node, HardwareIdsKey) is { } list
+            ? list.Split('\0', StringSplitOptions.RemoveEmptyEntries) : [];
 
     /// <summary>The device's compatible ids (for PCI they carry the class code, e.g. CC_0403 for HD Audio); empty when unknown.</summary>
     public static string[] CompatibleIds(string id) =>

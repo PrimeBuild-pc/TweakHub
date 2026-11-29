@@ -410,11 +410,12 @@ public sealed class PlaybookService
                 success = step.Type switch
                 {
                     PlaybookStepType.Tweak => await ExecuteTweak(step, builtIn, custom),
-                    PlaybookStepType.Winget => await ToolDownloadService.Instance.InstallWithWinget(new ExternalTool
+                    PlaybookStepType.Winget => await MainWindow.RunPackageOperationAsync(System.Windows.Application.Current?.MainWindow,
+                        () => ToolDownloadService.Instance.InstallWithWinget(new ExternalTool
                     {
                         Name = step.Name,
                         WingetId = step.WingetId
-                    }),
+                    })),
                     PlaybookStepType.Script when IsBuiltInScript(step) => await ExecuteBuiltInScript(step, value => details = value),
                     PlaybookStepType.Script => await ExecuteScript(step, scripts, value => details = value),
                     PlaybookStepType.Device => await ExecuteDevice(step, value => details = value),
