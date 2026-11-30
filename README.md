@@ -385,6 +385,16 @@ Every push and pull request to `main` runs the Windows build and tests. A `vX.Y.
 
 Generated binaries belong in Releases, not in Git.
 
+## Star history
+
+<a href="https://www.star-history.com/#PrimeBuild-pc/TweakHub&type=date&legend=top-left">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=PrimeBuild-pc/TweakHub&type=date&legend=top-left&theme=dark" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=PrimeBuild-pc/TweakHub&type=date&legend=top-left" />
+   <img alt="TweakHub star history chart" src="https://api.star-history.com/chart?repos=PrimeBuild-pc/TweakHub&type=date&legend=top-left" />
+ </picture>
+</a>
+
 ## Support the project
 
 If TweakHub saves you time, you can support its development here:
