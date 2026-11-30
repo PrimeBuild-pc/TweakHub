@@ -385,6 +385,10 @@ Every push and pull request to `main` runs the Windows build and tests. A `vX.Y.
 
 Generated binaries belong in Releases, not in Git.
 
+## Contributors
+
+- **DariuszKu** — Polish (pl-PL) translation review.
+
 ## Support the project
 
 If TweakHub saves you time, you can support its development here:
