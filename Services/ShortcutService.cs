@@ -276,7 +276,10 @@ public sealed class ShortcutService
             new ExternalTool { Name = "Cover Your Tracks", Description = L.Get("Tools:DescriptionCoverYourTracks"), Category = "OSINT & Security", DownloadUrl = "https://coveryourtracks.eff.org/" },
             new ExternalTool { Name = "Privacy Guides", Description = L.Get("Tools:DescriptionPrivacyGuides"), Category = "OSINT & Security", DownloadUrl = "https://www.privacyguides.org/" },
             new ExternalTool { Name = "urlscan.io", Description = L.Get("Tools:DescriptionUrlscan"), Category = "OSINT & Security", DownloadUrl = "https://urlscan.io/" },
-            new ExternalTool { Name = "Nuclei", Description = L.Get("Tools:DescriptionNuclei"), Category = "OSINT & Security", DownloadUrl = "https://github.com/projectdiscovery/nuclei" }
+            new ExternalTool { Name = "Nuclei", Description = L.Get("Tools:DescriptionNuclei"), Category = "OSINT & Security", DownloadUrl = "https://github.com/projectdiscovery/nuclei" },
+            new ExternalTool { Name = "simplewall", Description = L.Get("Tools:DescriptionSimplewall"), Category = "OSINT & Security", WingetId = "Henry++.simplewall" },
+            new ExternalTool { Name = "TinyWall", Description = L.Get("Tools:DescriptionTinyWall"), Category = "OSINT & Security", DownloadUrl = "https://tinywall.pados.hu/" },
+            new ExternalTool { Name = "Windows Firewall Control", Description = L.Get("Tools:DescriptionWindowsFirewallControl"), Category = "OSINT & Security", WingetId = "BiniSoft.WindowsFirewallControl" }
         }) ExternalTools.Add(tool);
 
         foreach (var tool in UserDataService.Instance.LoadCustomTools())
