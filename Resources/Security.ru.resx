@@ -1026,4 +1026,116 @@ TweakHub выполнит эту команду от имени админист
   <data name="CheckStatusFailed" xml:space="preserve"><value>Требует внимания</value></data>
   <data name="CheckStatusUnknown" xml:space="preserve"><value>Состояние недоступно</value></data>
   <data name="ProtectionChecksTitle" xml:space="preserve"><value>Проверки защиты</value></data>
+  <data name="TabOutbound" xml:space="preserve">
+    <value>Исходящие</value>
+  </data>
+  <data name="OutboundTitle" xml:space="preserve">
+    <value>Блокировать исходящие подключения</value>
+  </data>
+  <data name="OutboundDescription" xml:space="preserve">
+    <value>Расширенная функция, включается вручную. Брандмауэр Windows блокирует все исходящие подключения, кроме основных служб Windows и разрешённых вами приложений. Это может помешать неизвестной программе, например инфостилеру, напрямую отправить данные. Windows не показывает уведомление при блокировке приложения: смотрите раздел «Недавно заблокированные».</value>
+  </data>
+  <data name="OutboundLimits" xml:space="preserve">
+    <value>Ограничения: защищает не от всех вредоносных программ. Вредоносный код с правами администратора может изменить брандмауэр; код, работающий через разрешённое приложение (браузер, хосты сценариев), пройдёт; DNS остаётся разрешённым; существующие разрешающие правила продолжают действовать; локальная кража или повреждение не предотвращаются. Средства удалённого доступа и VPN отключатся, если их не разрешить.</value>
+  </data>
+  <data name="OutboundStatusOn" xml:space="preserve">
+    <value>Состояние: исходящие подключения заблокированы.</value>
+  </data>
+  <data name="OutboundStatusPending" xml:space="preserve">
+    <value>Состояние: заблокированы, ожидается подтверждение. Без подтверждения изменение будет автоматически отменено.</value>
+  </data>
+  <data name="OutboundStatusOff" xml:space="preserve">
+    <value>Состояние: выключено (значение Windows по умолчанию).</value>
+  </data>
+  <data name="OutboundEnable" xml:space="preserve">
+    <value>Включить</value>
+  </data>
+  <data name="OutboundDisable" xml:space="preserve">
+    <value>Выключить и восстановить</value>
+  </data>
+  <data name="OutboundAllowedTitle" xml:space="preserve">
+    <value>Разрешённые приложения</value>
+  </data>
+  <data name="OutboundEssentials" xml:space="preserve">
+    <value>Всегда разрешены: службы Windows, работающие под системными учётными записями (SYSTEM, Локальная служба, Сетевая служба), например Центр обновления Windows, Оптимизация доставки, Служба времени Windows и Microsoft Defender. Программам, работающим от имени вашего пользователя, включая вредоносные программы без прав администратора, нужно разрешающее правило. DNS и DHCP используют встроенные правила Windows.</value>
+  </data>
+  <data name="OutboundAddApp" xml:space="preserve">
+    <value>Добавить приложение…</value>
+  </data>
+  <data name="OutboundRemove" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="OutboundBlockedTitle" xml:space="preserve">
+    <value>Недавно заблокированные</value>
+  </data>
+  <data name="OutboundBlockedDescription" xml:space="preserve">
+    <value>Исходящие подключения, заблокированные за последний час (событие безопасности 5157). Ничего не разрешается автоматически.</value>
+  </data>
+  <data name="OutboundBlockedLoad" xml:space="preserve">
+    <value>Загрузить (администратор)</value>
+  </data>
+  <data name="OutboundBlockedNone" xml:space="preserve">
+    <value>За последний час исходящие подключения не блокировались.</value>
+  </data>
+  <data name="OutboundBlockedDetails" xml:space="preserve">
+    <value>Заблокировано подключений: {0}, последнее к {1}</value>
+  </data>
+  <data name="OutboundAllow" xml:space="preserve">
+    <value>Разрешить</value>
+  </data>
+  <data name="OutboundEnableConfirm" xml:space="preserve">
+    <value>Брандмауэр Windows будет блокировать исходящие подключения во всех сетях, кроме основных служб Windows и разрешённых приложений. Браузеры и другие приложения потеряют доступ к интернету, пока вы их не разрешите.
+
+После включения подтвердите в течение 60 секунд, иначе изменение будет отменено автоматически. Включить?</value>
+  </data>
+  <data name="OutboundKeepTitle" xml:space="preserve">
+    <value>Сохранить этот параметр?</value>
+  </data>
+  <data name="OutboundKeepMessage" xml:space="preserve">
+    <value>Исходящие подключения теперь заблокированы. Если не выбрать «Сохранить», брандмауэр Windows вернётся к прежнему параметру в {0}, даже если TweakHub будет закрыт.</value>
+  </data>
+  <data name="OutboundKeep" xml:space="preserve">
+    <value>Сохранить</value>
+  </data>
+  <data name="OutboundRevert" xml:space="preserve">
+    <value>Отменить сейчас</value>
+  </data>
+  <data name="OutboundAlreadyReverted" xml:space="preserve">
+    <value>Автоматическая отмена уже выполнена: исходящие подключения снова разрешены.</value>
+  </data>
+  <data name="OutboundExeFilter" xml:space="preserve">
+    <value>Программы (*.exe)|*.exe</value>
+  </data>
+  <data name="OutboundAllowConfirm" xml:space="preserve">
+    <value>Разрешить этой программе подключаться к интернету?
+
+{0}</value>
+  </data>
+  <data name="OutboundWarnScriptHost" xml:space="preserve">
+    <value>Внимание: хосты сценариев и системные хосты запускают другой код. Если их разрешить, сценарии и вредоносные программы смогут подключаться через них.</value>
+  </data>
+  <data name="OutboundWarnUnsigned" xml:space="preserve">
+    <value>Внимание: программа находится в папке, доступной вашей учётной записи для записи, и не имеет действительной подписи. Вредоносная программа может её подменить.</value>
+  </data>
+  <data name="OutboundWarnVersioned" xml:space="preserve">
+    <value>Внимание: путь содержит номер версии. Правило перестанет срабатывать после обновления приложения.</value>
+  </data>
+  <data name="OutboundRefuseOff" xml:space="preserve">
+    <value>Невозможно включить: брандмауэр Windows выключен хотя бы для одного сетевого профиля.</value>
+  </data>
+  <data name="OutboundRefuseLocalRules" xml:space="preserve">
+    <value>Невозможно включить: политика заставляет брандмауэр Windows игнорировать локальные правила, поэтому разрешающие правила не будут применяться.</value>
+  </data>
+  <data name="OutboundRefusePolicy" xml:space="preserve">
+    <value>Невозможно включить: брандмауэр Windows на этом компьютере управляется групповой политикой.</value>
+  </data>
+  <data name="OutboundRefuseThirdParty" xml:space="preserve">
+    <value>Невозможно включить: зарегистрирован другой брандмауэр ({0}). Используйте только один менеджер брандмауэра.</value>
+  </data>
+  <data name="OutboundAlreadyBlocked" xml:space="preserve">
+    <value>Исходящие подключения уже заблокированы другим параметром. TweakHub не берёт под контроль блокировку, которую не устанавливал.</value>
+  </data>
+  <data name="OutboundOnlyLocalExe" xml:space="preserve">
+    <value>Выберите файл программы (.exe) на локальном диске.</value>
+  </data>
 </root>

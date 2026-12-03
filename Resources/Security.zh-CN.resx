@@ -1026,4 +1026,116 @@ TweakHub 将以管理员身份运行此命令：
   <data name="CheckStatusFailed" xml:space="preserve"><value>需要关注</value></data>
   <data name="CheckStatusUnknown" xml:space="preserve"><value>状态不可用</value></data>
   <data name="ProtectionChecksTitle" xml:space="preserve"><value>防护检查</value></data>
+  <data name="TabOutbound" xml:space="preserve">
+    <value>出站</value>
+  </data>
+  <data name="OutboundTitle" xml:space="preserve">
+    <value>阻止出站连接</value>
+  </data>
+  <data name="OutboundDescription" xml:space="preserve">
+    <value>高级可选功能。Windows 防火墙会阻止除 Windows 必要服务和你允许的应用之外的所有出站连接。它可以阻止未知程序 (例如信息窃取木马) 直接发送数据。Windows 阻止应用时不会提示，请查看“最近阻止”。</value>
+  </data>
+  <data name="OutboundLimits" xml:space="preserve">
+    <value>限制: 它不能阻止所有恶意软件。以管理员身份运行的恶意软件可以更改防火墙；通过已允许应用 (浏览器、脚本宿主) 运行的代码仍可通过；DNS 仍被允许；现有的允许规则仍然有效；无法防止本地窃取或破坏。远程访问工具和 VPN 会断开连接，除非你允许它们。</value>
+  </data>
+  <data name="OutboundStatusOn" xml:space="preserve">
+    <value>状态: 出站连接已被阻止。</value>
+  </data>
+  <data name="OutboundStatusPending" xml:space="preserve">
+    <value>状态: 已阻止，等待你确认。未确认时会自动还原。</value>
+  </data>
+  <data name="OutboundStatusOff" xml:space="preserve">
+    <value>状态: 关闭 (Windows 默认)。</value>
+  </data>
+  <data name="OutboundEnable" xml:space="preserve">
+    <value>开启</value>
+  </data>
+  <data name="OutboundDisable" xml:space="preserve">
+    <value>关闭并还原</value>
+  </data>
+  <data name="OutboundAllowedTitle" xml:space="preserve">
+    <value>已允许的应用</value>
+  </data>
+  <data name="OutboundEssentials" xml:space="preserve">
+    <value>始终允许: 以系统帐户 (SYSTEM、本地服务、网络服务) 运行的 Windows 服务，例如 Windows 更新、传递优化、Windows 时间和 Microsoft Defender。以你的用户身份运行的程序 (包括没有管理员权限的恶意软件) 需要在此添加允许规则。DNS 和 DHCP 使用 Windows 内置规则。</value>
+  </data>
+  <data name="OutboundAddApp" xml:space="preserve">
+    <value>添加应用…</value>
+  </data>
+  <data name="OutboundRemove" xml:space="preserve">
+    <value>移除</value>
+  </data>
+  <data name="OutboundBlockedTitle" xml:space="preserve">
+    <value>最近阻止</value>
+  </data>
+  <data name="OutboundBlockedDescription" xml:space="preserve">
+    <value>过去一小时内被阻止的出站连接 (安全事件 5157)。不会自动允许任何程序。</value>
+  </data>
+  <data name="OutboundBlockedLoad" xml:space="preserve">
+    <value>加载 (管理员)</value>
+  </data>
+  <data name="OutboundBlockedNone" xml:space="preserve">
+    <value>过去一小时内没有被阻止的出站连接。</value>
+  </data>
+  <data name="OutboundBlockedDetails" xml:space="preserve">
+    <value>已阻止 {0} 个连接，最近一次连接到 {1}</value>
+  </data>
+  <data name="OutboundAllow" xml:space="preserve">
+    <value>允许</value>
+  </data>
+  <data name="OutboundEnableConfirm" xml:space="preserve">
+    <value>Windows 防火墙将在所有网络上阻止出站连接，Windows 必要服务和已允许的应用除外。浏览器和其他应用在你允许之前将无法访问互联网。
+
+开启后请在 60 秒内确认，否则会自动还原。要开启吗?</value>
+  </data>
+  <data name="OutboundKeepTitle" xml:space="preserve">
+    <value>保留此设置?</value>
+  </data>
+  <data name="OutboundKeepMessage" xml:space="preserve">
+    <value>出站连接现已被阻止。如果不选择“保留”，即使 TweakHub 已关闭，Windows 防火墙也会在 {0} 恢复之前的设置。</value>
+  </data>
+  <data name="OutboundKeep" xml:space="preserve">
+    <value>保留</value>
+  </data>
+  <data name="OutboundRevert" xml:space="preserve">
+    <value>立即还原</value>
+  </data>
+  <data name="OutboundAlreadyReverted" xml:space="preserve">
+    <value>自动还原已经执行: 出站连接已重新允许。</value>
+  </data>
+  <data name="OutboundExeFilter" xml:space="preserve">
+    <value>程序 (*.exe)|*.exe</value>
+  </data>
+  <data name="OutboundAllowConfirm" xml:space="preserve">
+    <value>允许此程序连接到互联网?
+
+{0}</value>
+  </data>
+  <data name="OutboundWarnScriptHost" xml:space="preserve">
+    <value>警告: 脚本宿主和系统宿主会运行其他代码。允许它们会让脚本和恶意软件通过它们进行连接。</value>
+  </data>
+  <data name="OutboundWarnUnsigned" xml:space="preserve">
+    <value>警告: 此程序位于你的帐户可写入的文件夹中，且没有有效签名。恶意软件可能会替换它。</value>
+  </data>
+  <data name="OutboundWarnVersioned" xml:space="preserve">
+    <value>警告: 此路径包含版本号。应用更新后，规则将不再匹配。</value>
+  </data>
+  <data name="OutboundRefuseOff" xml:space="preserve">
+    <value>无法开启: 至少一个网络配置文件的 Windows 防火墙处于关闭状态。</value>
+  </data>
+  <data name="OutboundRefuseLocalRules" xml:space="preserve">
+    <value>无法开启: 策略使 Windows 防火墙忽略本地规则，因此允许规则不会生效。</value>
+  </data>
+  <data name="OutboundRefusePolicy" xml:space="preserve">
+    <value>无法开启: 此电脑上的 Windows 防火墙由组策略管理。</value>
+  </data>
+  <data name="OutboundRefuseThirdParty" xml:space="preserve">
+    <value>无法开启: 已注册其他防火墙 ({0})。请一次只使用一个防火墙管理工具。</value>
+  </data>
+  <data name="OutboundAlreadyBlocked" xml:space="preserve">
+    <value>出站连接已被其他设置阻止。TweakHub 不会接管不是由它设置的阻止。</value>
+  </data>
+  <data name="OutboundOnlyLocalExe" xml:space="preserve">
+    <value>请选择本地驱动器上的程序文件 (.exe)。</value>
+  </data>
 </root>

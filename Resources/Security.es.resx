@@ -1026,4 +1026,116 @@ La configuración actual se guarda la primera vez para poder restaurarla.</value
   <data name="CheckStatusFailed" xml:space="preserve"><value>Requiere atención</value></data>
   <data name="CheckStatusUnknown" xml:space="preserve"><value>Estado no disponible</value></data>
   <data name="ProtectionChecksTitle" xml:space="preserve"><value>Comprobaciones de protección</value></data>
+  <data name="TabOutbound" xml:space="preserve">
+    <value>Salida</value>
+  </data>
+  <data name="OutboundTitle" xml:space="preserve">
+    <value>Bloquear conexiones salientes</value>
+  </data>
+  <data name="OutboundDescription" xml:space="preserve">
+    <value>Avanzado y opcional. Firewall de Windows bloquea todas las conexiones salientes excepto los servicios esenciales de Windows y las aplicaciones que permitas. Puede impedir que un programa desconocido, como un infostealer, envíe datos directamente. Windows no avisa cuando bloquea una aplicación: revisa Bloqueados recientemente.</value>
+  </data>
+  <data name="OutboundLimits" xml:space="preserve">
+    <value>Límites: no detiene todo el malware. El malware que se ejecuta como administrador puede cambiar el firewall; el código que pasa por una aplicación permitida (navegador, hosts de scripts) sale igualmente; el DNS sigue permitido; las reglas de permiso existentes siguen vigentes; no evita robos ni daños locales. Las herramientas de acceso remoto y las VPN se desconectan si no las permites.</value>
+  </data>
+  <data name="OutboundStatusOn" xml:space="preserve">
+    <value>Estado: las conexiones salientes están bloqueadas.</value>
+  </data>
+  <data name="OutboundStatusPending" xml:space="preserve">
+    <value>Estado: bloqueadas, esperando tu confirmación. Se revierte automáticamente si no confirmas.</value>
+  </data>
+  <data name="OutboundStatusOff" xml:space="preserve">
+    <value>Estado: desactivado (valor predeterminado de Windows).</value>
+  </data>
+  <data name="OutboundEnable" xml:space="preserve">
+    <value>Activar</value>
+  </data>
+  <data name="OutboundDisable" xml:space="preserve">
+    <value>Desactivar y restaurar</value>
+  </data>
+  <data name="OutboundAllowedTitle" xml:space="preserve">
+    <value>Aplicaciones permitidas</value>
+  </data>
+  <data name="OutboundEssentials" xml:space="preserve">
+    <value>Siempre permitidos: los servicios de Windows que se ejecutan con cuentas del sistema (SYSTEM, Servicio local, Servicio de red), como Windows Update, Optimización de distribución, Hora de Windows y Microsoft Defender. Los programas que se ejecutan con tu usuario, incluido el malware sin permisos de administrador, necesitan una regla aquí. DNS y DHCP usan las reglas integradas de Windows.</value>
+  </data>
+  <data name="OutboundAddApp" xml:space="preserve">
+    <value>Agregar aplicación…</value>
+  </data>
+  <data name="OutboundRemove" xml:space="preserve">
+    <value>Quitar</value>
+  </data>
+  <data name="OutboundBlockedTitle" xml:space="preserve">
+    <value>Bloqueados recientemente</value>
+  </data>
+  <data name="OutboundBlockedDescription" xml:space="preserve">
+    <value>Conexiones salientes bloqueadas en la última hora (evento de seguridad 5157). No se permite nada automáticamente.</value>
+  </data>
+  <data name="OutboundBlockedLoad" xml:space="preserve">
+    <value>Cargar (administrador)</value>
+  </data>
+  <data name="OutboundBlockedNone" xml:space="preserve">
+    <value>No hay conexiones salientes bloqueadas en la última hora.</value>
+  </data>
+  <data name="OutboundBlockedDetails" xml:space="preserve">
+    <value>{0} conexiones bloqueadas, la última a {1}</value>
+  </data>
+  <data name="OutboundAllow" xml:space="preserve">
+    <value>Permitir</value>
+  </data>
+  <data name="OutboundEnableConfirm" xml:space="preserve">
+    <value>Firewall de Windows bloqueará las conexiones salientes en todas las redes, excepto los servicios esenciales de Windows y las aplicaciones permitidas. Los navegadores y otras aplicaciones pierden el acceso a Internet hasta que los permitas.
+
+Tras activarlo, confirma en 60 segundos o se revertirá automáticamente. ¿Activar?</value>
+  </data>
+  <data name="OutboundKeepTitle" xml:space="preserve">
+    <value>¿Mantener esta configuración?</value>
+  </data>
+  <data name="OutboundKeepMessage" xml:space="preserve">
+    <value>Las conexiones salientes están bloqueadas. Si no eliges Mantener, Firewall de Windows vuelve a la configuración anterior a las {0}, aunque TweakHub se cierre.</value>
+  </data>
+  <data name="OutboundKeep" xml:space="preserve">
+    <value>Mantener</value>
+  </data>
+  <data name="OutboundRevert" xml:space="preserve">
+    <value>Revertir ahora</value>
+  </data>
+  <data name="OutboundAlreadyReverted" xml:space="preserve">
+    <value>La reversión automática ya se ejecutó: las conexiones salientes vuelven a estar permitidas.</value>
+  </data>
+  <data name="OutboundExeFilter" xml:space="preserve">
+    <value>Programas (*.exe)|*.exe</value>
+  </data>
+  <data name="OutboundAllowConfirm" xml:space="preserve">
+    <value>¿Permitir que este programa se conecte a Internet?
+
+{0}</value>
+  </data>
+  <data name="OutboundWarnScriptHost" xml:space="preserve">
+    <value>Advertencia: los hosts de scripts y del sistema ejecutan otro código. Permitirlos deja que scripts y malware se conecten a través de ellos.</value>
+  </data>
+  <data name="OutboundWarnUnsigned" xml:space="preserve">
+    <value>Advertencia: este programa está en una carpeta en la que tu cuenta puede escribir y no tiene una firma válida. Un malware podría reemplazarlo.</value>
+  </data>
+  <data name="OutboundWarnVersioned" xml:space="preserve">
+    <value>Advertencia: esta ruta contiene un número de versión. La regla deja de coincidir cuando la aplicación se actualiza.</value>
+  </data>
+  <data name="OutboundRefuseOff" xml:space="preserve">
+    <value>No se puede activar: Firewall de Windows está desactivado en al menos un perfil de red.</value>
+  </data>
+  <data name="OutboundRefuseLocalRules" xml:space="preserve">
+    <value>No se puede activar: una directiva hace que Firewall de Windows ignore las reglas locales, así que las reglas de permiso no se aplicarían.</value>
+  </data>
+  <data name="OutboundRefusePolicy" xml:space="preserve">
+    <value>No se puede activar: Firewall de Windows está administrado por directiva de grupo en este equipo.</value>
+  </data>
+  <data name="OutboundRefuseThirdParty" xml:space="preserve">
+    <value>No se puede activar: hay otro firewall registrado ({0}). Usa un solo gestor de firewall a la vez.</value>
+  </data>
+  <data name="OutboundAlreadyBlocked" xml:space="preserve">
+    <value>Las conexiones salientes ya están bloqueadas por otra configuración. TweakHub no toma el control de un bloqueo que no estableció.</value>
+  </data>
+  <data name="OutboundOnlyLocalExe" xml:space="preserve">
+    <value>Elige un archivo de programa (.exe) en una unidad local.</value>
+  </data>
 </root>
