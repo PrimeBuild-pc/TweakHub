@@ -12,7 +12,8 @@ L ("integrity: " + ((whoami /groups | Select-String 'Mandatory Label') -replace 
 $sid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
 
 function W($key, $name) {
-    try { New-Item -Path $key -Force -ErrorAction Stop | Out-Null; New-ItemProperty -LiteralPath $key -Name $name -Value 1 -PropertyType DWord -Force -ErrorAction Stop | Out-Null; L "write OK: $key\$name" }
+    # New-Item -Force would recreate (empty) an existing key: create it only when missing.
+    try { if (!(Test-Path -LiteralPath $key)) { New-Item -Path $key -ErrorAction Stop | Out-Null }; New-ItemProperty -LiteralPath $key -Name $name -Value 1 -PropertyType DWord -Force -ErrorAction Stop | Out-Null; L "write OK: $key\$name" }
     catch { L "write FAILED: $key\$name : $($_.Exception.Message)" }
 }
 # Listed (ExcludedKeys) and unlisted HKCU keys, written by the packaged process like RegistryService does.

@@ -111,7 +111,7 @@ Store build only (`StoreRegistryPolicy`, `StoreDistribution.IsStoreBuild`):
 - **Allowlist.** A custom registry tweak (and any custom tweak a playbook references) must be under one of the 18 HKCU keys above or one of 8 HKLM performance keys: `SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile`, `SOFTWARE\Microsoft\Windows\CurrentVersion\DriverSearching`, `SYSTEM\CurrentControlSet\Control\CrashControl`, `\GraphicsDrivers`, `\Power\PowerThrottling`, `\PriorityControl`, `\Session Manager\Memory Management\PrefetchParameters`, `\Session Manager\Power`. Playbook "Registry" steps were already limited to per-device interrupt and USB power values TweakHub itself writes (`PlaybookService.IsAllowedRegistryValue`).
 - **Deny list, on top of the allowlist**, any hive: key paths containing `\Policies\`, `\Run\`, `\RunOnce\`, `\RunServices`, `\Winlogon\`, `\Image File Execution Options\`, `\Active Setup\`, `\ShellEx`, `\ShellIconOverlayIdentifiers\`, `\Shell Folders\`, `\Environment\`, `\Classes\`, `\Services\`, `\Lsa\`, `\SecurityProviders\`, `\Windows Defender`, `\Credentials\`, `\Cryptography\`, `\Protect\`, `\Internet Settings\`, `\AppCertDlls\`, `\KnownDLLs\`, `\Google\`, `\Mozilla\`, `\BraveSoftware\`, `\Edge\`, `\Opera Software\`; value names `SCRNSAVE.EXE`, `BootExecute`, `SetupExecute`, `Shell`, `Userinit`, `Load`, `Run`, `AppInit_DLLs`, `Debugger`. So custom content cannot touch security settings, credential or DPAPI stores, browser data or policies, other applications' keys, autorun persistence or policy keys.
 - **Where it is enforced**: when a custom tweak is saved (`UserDataService.ValidateCustomTweak`, also used by profile and playbook-package import), in the playbook preflight, and immediately before every apply (`RegistryTweaksPage.ApplyCustomTweak_Click`, `PlaybookService.ExecuteTweak`). A second guard in `RegistryService` refuses any HKCU write by the packaged process outside the excluded keys, so nothing can be written silently into the private hive.
-- **Scripts**: in the Store build a user-written script cannot be marked "run as administrator" (the option is hidden and refused at save, import and run); it runs inside the package at medium integrity. A playbook package that contains scripts is refused at import.
+- **Scripts**: in the Store build a user-written script cannot be marked "run as administrator" (the option is hidden and refused at save, import and run); it runs with the user's own medium-integrity rights, like a script the user starts in their own terminal. A playbook package that contains scripts is refused at import.
 - Tested by `StoreRegistryPolicyTests.CustomContentStaysInsideTheAllowlist` (13 cases) and `StorePackageTests.CustomContentIsLimitedToTheDocumentedLocationsAndCannotElevate` (run with `-p:StorePackage=true`).
 
 Built-in features that touch protected areas, disclosed individually: the **Startup** page lists autorun entries and lets the user *disable* one (its full content is saved first) and later restore exactly that entry; in the Store build both actions run in the elevated child against `HKEY_USERS\<user SID>` (tested, section 3), so no autorun key is excluded from virtualization. The **Policies** page resets machine policy keys the user picks, after a backup. **Security** shows Defender and firewall status and opens Windows Security; the optional outbound-firewall rules are added through `New-NetFirewallRule` in the elevated child.
@@ -183,7 +183,27 @@ Removed. The previous reports asked why it was needed; the answer is that it is 
 
 ## 3. Evidence on the test VM (Windows 11, NeuroTune-W11)
 
-__VM_RESULTS__
+**3 Dec 2026, package 1.9.0.0 as submitted** (test-signed copy of the same Store build), VM `NeuroTune-W11`, Windows 11 build 26300, administrator account with UAC. Scripts: `store-evidence/probe/flex-run.ps1`, `flex-probe.ps1`, `flex-plain.ps1`, `flex-child.ps1`, `flex-verify.ps1`; full log: `store-evidence/vm-flex-1.9.0-verify.txt`.
+
+Method: `flex-run.ps1` installs the package, then starts `flex-probe.ps1` **inside** it (`Invoke-CommandInDesktopPackage`) from a task in the signed-in user's session with the limited UAC token, so the probe runs like TweakHub's UI: package identity, **medium integrity**. The probe repeats TweakHub's writes and starts the three kinds of elevated child through `runas`. `flex-verify.ps1` then checks everything from an ordinary process outside the package. UAC was set to elevate administrators without a prompt for the run only (no one can click the prompt in an automated run; the request still goes through the UAC service) and restored afterwards.
+
+| Check, seen from outside the package | Result |
+|---|---|
+| Probe process | package identity `LorenzoMassafra.TweakHub_1.9.0.0_x64__2j208vxf88tt6`, Medium Mandatory Level |
+| HKCU value in an excluded key (`Control Panel\Mouse`, `Explorer\Advanced`, `Control Panel\Desktop` via `HKEY_USERS\<SID>`) | in Windows |
+| HKCU value outside the list (`Control Panel\Keyboard`, `Software\TweakHubProbeUnlisted`, also via `HKEY_USERS\<SID>`) | **not** in Windows (private package hive) |
+| Backup written by the UI in `%LOCALAPPDATA%\TweakHub\Store\Data` | real path; the elevated child reads it |
+| Undo record written by the elevated child | real path; the UI reads it |
+| New folder under `%LOCALAPPDATA%` (not excluded) | redirected to `Packages\<PFN>\LocalCache` |
+| Existing third-party folder (`%LOCALAPPDATA%\NVIDIA\DXCache`): delete a file, create a file | both in Windows (shader-cache cleanup works) |
+| `runas` reg.exe, powercfg.exe, powershell.exe **without allowElevation** | all started elevated (exit 0), High Mandatory Level, no package identity (`GetCurrentPackageFullName` = 15700) |
+| HKLM value written by elevated reg.exe | in Windows |
+| User `Run` value written and another deleted by the elevated child through `HKEY_USERS\<SID>` (Startup page path) | both in Windows |
+| Non-elevated powershell.exe started by the packaged process | no package identity, medium integrity; its HKCU write is in Windows |
+
+Conclusions: the exclusions do what the manifest says and nothing more; `allowElevation` is not needed for TweakHub's elevated children; the `desktop6` switches in the manifest are not applied on Windows 11 (an unlisted key stayed virtualized).
+
+Not reproduced: the earlier run of the same probe from a non-interactive task (S4U, full token, high integrity) is not counted. Its first version used `New-Item -Force`, which recreates an existing key; it emptied two keys of the VM test account (`Control Panel\Mouse`, `Control Panel\Desktop`), restored afterwards from `HKEY_USERS\.DEFAULT`. The probe now creates a key only when it is missing.
 
 Earlier evidence (27 Nov 2026, Windows 11 25H2 build 26200, scripts `probe/probe.ps1` etc., screenshots `vm-*.png`): with default virtualization, HKCU tweaks stay in the private package hive and the backup/undo records split between `LocalCache` and the real folder; with Flexible Virtualization only the listed keys reach Windows; HKLM keys cannot be listed (MakeAppx error `C00CE169`, `manifests/FlexHklm.makeappx-error.txt`).
 
@@ -196,5 +216,6 @@ Earlier evidence (27 Nov 2026, Windows 11 25H2 build 26200, scripts `probe/probe
 
 - Microsoft's current wording of 10.6.3.
 - The TweakHub UI was not driven on the VM; the probe scripts reproduce its mechanisms (package identity, the same HKCU writes, `runas` children) inside the real 1.9.0.0 Store package.
-- Windows 11 builds other than the VM's.
+- Windows 11 builds other than the VM's (26300); the November tests ran on 26200.
+- Package identity of non-elevated children was observed for a powershell.exe started by the probe inside the package, not for one started by TweakHub.exe itself.
 - The HKCU catalogue test covers the tweak catalogue (`TweakService`); other pages were checked by a source scan for HKCU literals.
