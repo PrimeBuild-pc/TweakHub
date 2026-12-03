@@ -169,7 +169,9 @@ public sealed class OutboundFirewallService
     internal static string EnableScript(OutboundBackup backup)
     {
         // The revert runs as SYSTEM from an encoded command: no script file that a user could rewrite.
-        var revert = RestoreCommand(backup) + AuditRestoreCommand(backup) + $"Unregister-ScheduledTask -TaskName '{RevertTask}' -Confirm:$false";
+        var revert = RestoreCommand(backup) + AuditRestoreCommand(backup)
+            + "Get-NetFirewallRule -Group '" + Group + "' -ErrorAction SilentlyContinue | Remove-NetFirewallRule; "
+            + $"Unregister-ScheduledTask -TaskName '{RevertTask}' -Confirm:$false";
         var encoded = Convert.ToBase64String(Encoding.Unicode.GetBytes(revert));
         var services = string.Join(",", EssentialServices.Select(name => $"'{name}'"));
         return $$"""

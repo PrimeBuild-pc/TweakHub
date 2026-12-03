@@ -36,7 +36,8 @@ public partial class OutboundFirewallView : UserControl
             RefusalText.Text = _state.Refusal ?? string.Empty;
             RefusalText.Visibility = _state.Refusal is null ? Visibility.Collapsed : Visibility.Visible;
             EnableButton.IsEnabled = _state.Refusal is null && !_state.Blocking;
-            DisableButton.IsEnabled = _state.Blocking || OutboundFirewallService.Instance.HasBackup;
+            // Only undo a block TweakHub set: without a backup the block belongs to someone else.
+            DisableButton.IsEnabled = OutboundFirewallService.Instance.HasBackup;
             AppsList.ItemsSource = _state.Apps;
         }
         catch (Exception ex) { StatusText.Text = ex.Message; }

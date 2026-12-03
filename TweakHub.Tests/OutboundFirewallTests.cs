@@ -42,6 +42,7 @@ public class OutboundFirewallTests
         Assert.That(revert, Does.Contain("-Name Public -DefaultOutboundAction NotConfigured"));
         Assert.That(revert, Does.Contain("/failure:disable"));
         Assert.That(revert, Does.Contain("Unregister-ScheduledTask"));
+        Assert.That(revert, Does.Contain("Get-NetFirewallRule -Group 'TweakHub Outbound' -ErrorAction SilentlyContinue | Remove-NetFirewallRule"));
         Assert.That(revert, Does.Not.Contain("Block"));
     }
 
