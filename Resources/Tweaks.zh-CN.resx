@@ -867,4 +867,22 @@ TweakHub 会恢复捕获的原始值。</value>
   <data name="RegistryBackupRetained" xml:space="preserve"><value>备份仍然可用。无法验证还原结果。注册表值可能已在 TweakHub 之外被更改。</value></data>
   <data name="AiVisibilityConflict" xml:space="preserve"><value>调整当前的设置页面可见性策略会影响其他页面。</value></data>
   <data name="RegistryRollbackIncomplete" xml:space="preserve"><value>回滚未完成。TweakHub 保留了备份。</value></data>
+  <data name="CategoryOrTweakNameBrowsers" xml:space="preserve">
+    <value>浏览器</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionBrowsers" xml:space="preserve">
+    <value>适用于整台电脑的 Chrome、Edge、Brave 和 Firefox 策略。浏览器将显示“由你的组织管理”。重启浏览器后生效。</value>
+  </data>
+  <data name="CategoryOrTweakNameBrowserPrivacy" xml:space="preserve">
+    <value>限制浏览器遥测和跟踪</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionBrowserPrivacy" xml:space="preserve">
+    <value>关闭 Chrome、Edge 和 Brave 的使用情况与崩溃报告、调查和 URL 数据收集，关闭 Edge 购物助手以及 Firefox 遥测和研究。在 Chrome、Edge 和 Brave 中阻止第三方 Cookie，这可能导致部分登录和嵌入内容无法使用。</value>
+  </data>
+  <data name="CategoryOrTweakNameBrowserNoBackground" xml:space="preserve">
+    <value>阻止浏览器在后台运行</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionBrowserNoBackground" xml:space="preserve">
+    <value>Chrome、Edge 和 Brave 在关闭最后一个窗口后停止运行，Edge 不在登录时预启动，并让非活动标签页休眠以节省内存。</value>
+  </data>
 </root>

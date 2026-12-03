@@ -43,6 +43,8 @@ public class TweakCatalogueTests
             "disable_telemetry",
             "disable_consumer_content",
             "disable_bing_search",
+            "browser_privacy_policies",
+            "browser_no_background",
             "disable_windows_search",
             "disable_fast_startup",
             "power_policy_no_auto_sleep",
@@ -75,6 +77,20 @@ public class TweakCatalogueTests
                 "disable_automatic_driver_updates"
             }.Contains(tweak.Id)),
             Has.All.Property("RiskLevel").GreaterThanOrEqualTo(3));
+    }
+
+    [Test]
+    public void BrowserTweaksWriteOnlyBrowserPolicyKeys()
+    {
+        foreach (var id in new[] { "browser_privacy_policies", "browser_no_background" })
+        {
+            var changes = TweakService.GetCompositeRegistryChanges(id);
+            Assert.That(changes, Is.Not.Empty, id);
+            Assert.That(changes.Select(change => change.KeyPath), Has.All.StartsWith(@"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\"), id);
+            Assert.That(changes.Select(change => (change.KeyPath, change.ValueName)), Is.Unique, id);
+        }
+        Assert.That(TweakService.GetCompositeRegistryChanges("browser_privacy_policies").Select(change => change.ValueName),
+            Does.Contain("MetricsReportingEnabled").And.Contain("DiagnosticData").And.Contain("BraveP3AEnabled").And.Contain("DisableTelemetry"));
     }
 
     [Test]
