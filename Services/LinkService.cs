@@ -116,7 +116,8 @@ public static class LinkService
     internal static (LinkAttach Attach, PnpDeviceInfo? RootPort) Classify(PnpDeviceInfo device, IReadOnlyDictionary<string, PnpDeviceInfo> byId)
     {
         PnpDeviceInfo? root = null;
-        var chipset = false;
+        // Windows can expose the AMD 500-series xHCI directly under a CPU root port.
+        var chipset = Ids(device.Id) == (Amd, 0x43EE);
         var current = device;
         for (var hops = 0; hops < 16 && byId.TryGetValue(current.Parent, out var parent) && IsPci(parent); hops++, current = parent)
         {
