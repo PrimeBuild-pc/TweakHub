@@ -38,6 +38,7 @@ namespace TweakHub.Services
             LoadSystemResponsivenessTweaks();
             LoadMemoryManagementTweaks();
             LoadPrivacyTweaks();
+            LoadBrowserTweaks();
             LoadAdvancedTweaks();
             LoadWindowsUpdateTweaks();
             LoadVisualEffectsPerformanceTweaks();
@@ -455,6 +456,42 @@ namespace TweakHub.Services
             TweakCategories.Add(category);
         }
 
+        private void LoadBrowserTweaks()
+        {
+            var category = new TweakCategory
+            {
+                Name = L.Get("Tweaks:CategoryOrTweakNameBrowsers"),
+                Description = L.Get("Tweaks:CategoryOrTweakDescriptionBrowsers"),
+                Icon = ""
+            };
+
+            category.Tweaks.Add(new PerformanceTweak
+            {
+                Id = "browser_privacy_policies",
+                Name = L.Get("Tweaks:CategoryOrTweakNameBrowserPrivacy"),
+                Description = L.Get("Tweaks:CategoryOrTweakDescriptionBrowserPrivacy"),
+                Type = TweakType.Registry,
+                RegistryPath = ChromePolicies,
+                RegistryKey = "MetricsReportingEnabled",
+                EnabledValue = 0,
+                RiskLevel = 3
+            });
+
+            category.Tweaks.Add(new PerformanceTweak
+            {
+                Id = "browser_no_background",
+                Name = L.Get("Tweaks:CategoryOrTweakNameBrowserNoBackground"),
+                Description = L.Get("Tweaks:CategoryOrTweakDescriptionBrowserNoBackground"),
+                Type = TweakType.Registry,
+                RegistryPath = ChromePolicies,
+                RegistryKey = "BackgroundModeEnabled",
+                EnabledValue = 0,
+                RiskLevel = 1
+            });
+
+            TweakCategories.Add(category);
+        }
+
         private void LoadAdvancedTweaks()
         {
             var category = new TweakCategory
@@ -718,6 +755,40 @@ namespace TweakHub.Services
             new(@"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\FlyoutMenuSettings", "ShowSleepOption", 0)
         ];
 
+        // Browser policies (machine-wide); each browser reads only its own key, so absent browsers are unaffected.
+        private const string ChromePolicies = @"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Google\Chrome";
+        private const string EdgePolicies = @"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge";
+        private const string BravePolicies = @"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave";
+        private const string FirefoxPolicies = @"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Mozilla\Firefox";
+
+        private static readonly RegistryValueChange[] BrowserPrivacyPolicies =
+        [
+            new(ChromePolicies, "MetricsReportingEnabled", 0),
+            new(ChromePolicies, "UrlKeyedAnonymizedDataCollectionEnabled", 0),
+            new(ChromePolicies, "FeedbackSurveysEnabled", 0),
+            new(ChromePolicies, "AlternateErrorPagesEnabled", 0),
+            new(ChromePolicies, "BlockThirdPartyCookies", 1),
+            new(EdgePolicies, "DiagnosticData", 0),
+            new(EdgePolicies, "PersonalizationReportingEnabled", 0),
+            new(EdgePolicies, "EdgeShoppingAssistantEnabled", 0),
+            new(EdgePolicies, "BlockThirdPartyCookies", 1),
+            new(BravePolicies, "MetricsReportingEnabled", 0),
+            new(BravePolicies, "BraveP3AEnabled", 0),
+            new(BravePolicies, "BraveStatsPingEnabled", 0),
+            new(BravePolicies, "BlockThirdPartyCookies", 1),
+            new(FirefoxPolicies, "DisableTelemetry", 1),
+            new(FirefoxPolicies, "DisableFirefoxStudies", 1)
+        ];
+
+        private static readonly RegistryValueChange[] BrowserBackgroundPolicies =
+        [
+            new(ChromePolicies, "BackgroundModeEnabled", 0),
+            new(EdgePolicies, "BackgroundModeEnabled", 0),
+            new(EdgePolicies, "StartupBoostEnabled", 0),
+            new(EdgePolicies, "SleepingTabsEnabled", 1),
+            new(BravePolicies, "BackgroundModeEnabled", 0)
+        ];
+
         internal static IReadOnlyList<RegistryValueChange> GetCompositeRegistryChanges(string id) => id switch
         {
             "power_policy_no_auto_sleep" => NoAutoSleepPolicies,
@@ -732,6 +803,8 @@ namespace TweakHub.Services
             "disable_consumer_content" => ConsumerContentPolicies,
             "disable_bing_search" => BingSearchPolicies,
             "optimize_flip_model" => FlipModelChanges(),
+            "browser_privacy_policies" => BrowserPrivacyPolicies,
+            "browser_no_background" => BrowserBackgroundPolicies,
             _ => []
         };
 

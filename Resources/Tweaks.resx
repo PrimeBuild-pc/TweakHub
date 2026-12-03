@@ -915,4 +915,22 @@ On Home you can still pause updates for up to 5 weeks in Settings &gt; Windows U
   <data name="RegistryBackupRetained" xml:space="preserve"><value>The backup is still available. Restore was not verified. The current registry value may have changed outside TweakHub.</value></data>
   <data name="AiVisibilityConflict" xml:space="preserve"><value>The current Settings page visibility policy can't be adjusted without affecting other pages.</value></data>
   <data name="RegistryRollbackIncomplete" xml:space="preserve"><value>The rollback is incomplete. TweakHub kept the backup.</value></data>
+  <data name="CategoryOrTweakNameBrowsers" xml:space="preserve">
+    <value>Browsers</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionBrowsers" xml:space="preserve">
+    <value>Machine-wide policies for Chrome, Edge, Brave and Firefox. Browsers then show "Managed by your organization". Restart the browser to apply.</value>
+  </data>
+  <data name="CategoryOrTweakNameBrowserPrivacy" xml:space="preserve">
+    <value>Limit browser telemetry and tracking</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionBrowserPrivacy" xml:space="preserve">
+    <value>Turns off usage and crash reporting, surveys and URL data collection in Chrome, Edge and Brave, Edge's shopping assistant, and Firefox telemetry and studies. Blocks third-party cookies in Chrome, Edge and Brave, which can break some sign-ins and embedded content.</value>
+  </data>
+  <data name="CategoryOrTweakNameBrowserNoBackground" xml:space="preserve">
+    <value>Stop browsers running in the background</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionBrowserNoBackground" xml:space="preserve">
+    <value>Chrome, Edge and Brave stop running after their last window closes, Edge stops preloading at sign-in, and Edge puts inactive tabs to sleep to save memory.</value>
+  </data>
 </root>
