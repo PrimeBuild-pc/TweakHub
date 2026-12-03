@@ -438,4 +438,10 @@ TweakHub will now restart.</value>
   <data name="PreviousDataKept" xml:space="preserve">
     <value>Not imported because this copy already has changes of its own to undo: {0}. Restore them here first, then import again to bring over the old ones.</value>
   </data>
+  <data name="StoreRegistryBlocked" xml:space="preserve">
+    <value>The Microsoft Store edition of TweakHub cannot change '{0}'. Custom tweaks and playbooks may only use the documented registry locations: https://primebuild.website/apps/tweakhub/store-justification/</value>
+  </data>
+  <data name="StoreCustomScriptsLimited" xml:space="preserve">
+    <value>In the Microsoft Store edition, your own scripts run without administrator rights and playbook packages cannot add scripts.</value>
+  </data>
 </root>

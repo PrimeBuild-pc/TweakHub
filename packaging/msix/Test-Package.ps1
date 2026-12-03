@@ -22,13 +22,19 @@ try {
     if ($manifest.Package.Properties.PublisherDisplayName -cne $config.PublisherDisplayName) { throw 'Publisher display name mismatch' }
     if ([version]$manifest.Package.Identity.Version -lt [version]'1.0.0.0' -or ([version]$manifest.Package.Identity.Version).Revision -ne 0) { throw 'Invalid Store version' }
     $caps = @($manifest.Package.Capabilities.Capability | ForEach-Object { $_.Name })
-    if (@(Compare-Object $caps @('runFullTrust','allowElevation','unvirtualizedResources')).Count) { throw 'Unexpected capabilities' }
+    if (@(Compare-Object $caps @('runFullTrust','unvirtualizedResources')).Count) { throw 'Unexpected capabilities' }
     $ns = [Xml.XmlNamespaceManager]::new($manifest.NameTable)
     $ns.AddNamespace('f','http://schemas.microsoft.com/appx/manifest/foundation/windows10')
     $ns.AddNamespace('d','http://schemas.microsoft.com/appx/manifest/desktop/windows10/6')
     foreach ($property in @('RegistryWriteVirtualization','FileSystemWriteVirtualization')) {
         if ($manifest.SelectSingleNode("/f:Package/f:Properties/d:$property", $ns).InnerText -ne 'disabled') { throw "$property must be disabled" }
     }
+    # Windows 11 applies the Flexible Virtualization lists: only TweakHub's folder and the listed HKCU keys reach Windows.
+    $ns.AddNamespace('v','http://schemas.microsoft.com/appx/manifest/virtualization/windows10')
+    $dirs = @($manifest.SelectNodes('/f:Package/f:Properties/v:FileSystemWriteVirtualization/v:ExcludedDirectories/v:ExcludedDirectory', $ns) | ForEach-Object InnerText)
+    if (($dirs -join '|') -ne '$(KnownFolder:LocalAppData)\TweakHub') { throw 'Unexpected excluded directories' }
+    $keys = @($manifest.SelectNodes('/f:Package/f:Properties/v:RegistryWriteVirtualization/v:ExcludedKeys/v:ExcludedKey', $ns) | ForEach-Object InnerText)
+    if ($keys.Count -eq 0 -or @($keys | Where-Object { $_ -notlike 'HKEY_CURRENT_USER\*' }).Count) { throw 'Excluded keys must be HKCU keys' }
     $application = $manifest.Package.Applications.Application
     $exeEntry = $zip.GetEntry($application.Executable.Replace('\','/'))
     if (!$exeEntry) { throw 'Start-menu executable missing' }

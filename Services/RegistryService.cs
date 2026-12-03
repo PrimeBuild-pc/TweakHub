@@ -98,6 +98,7 @@ namespace TweakHub.Services
                 foreach (var change in changes)
                 {
                     ValidateLocation(change.KeyPath, change.ValueName);
+                    StoreRegistryPolicy.EnsureReachesWindows(change.KeyPath);
                     if (!locations.Add(BackupKey(change.KeyPath, change.ValueName)))
                         throw new ArgumentException("A registry operation must specify each value once.");
                     var previous = ReadBackup(change.KeyPath, change.ValueName);
@@ -116,6 +117,8 @@ namespace TweakHub.Services
                         if (_backups.TryAdd(key, backup)) added.Add(key);
                     }
                     SaveBackups();
+                    // Nothing is written until every original value can be read back from disk.
+                    VerifySavedBackups(before);
                 }
 
                 writeStarted = true;
@@ -533,6 +536,7 @@ namespace TweakHub.Services
             try
             {
                 ValidateLocation(keyPath, valueName);
+                StoreRegistryPolicy.EnsureReachesWindows(keyPath);
                 var kind = explicitKind ?? (value is null ? RegistryValueKind.String : GetValueKind(value));
                 if (RequiresElevation(keyPath) && !Elevation.IsAdministrator)
                     return RunElevatedReg(value is null ? "delete" : "add", keyPath, valueName, value, kind);
@@ -666,6 +670,20 @@ namespace TweakHub.Services
         {
             JsonStore.Save(_backupFile, _backups.Values.ToList());
             LastBackupCreatedAt = DateTime.Now;
+        }
+
+        private void VerifySavedBackups(IEnumerable<RegistryBackup> originals)
+        {
+            var saved = (JsonSerializer.Deserialize<List<RegistryBackup>>(File.ReadAllText(_backupFile)) ?? [])
+                .Where(backup => backup is { KeyPath: not null, ValueName: not null })
+                .ToDictionary(backup => BackupKey(backup.KeyPath, backup.ValueName), StringComparer.OrdinalIgnoreCase);
+            foreach (var original in originals)
+            {
+                var key = BackupKey(original.KeyPath, original.ValueName);
+                if (!saved.TryGetValue(key, out var copy) || !_backups.TryGetValue(key, out var kept) || copy.Existed != kept.Existed
+                    || copy.Kind != kept.Kind || copy.Data != kept.Data)
+                    throw new IOException("The registry backup could not be verified on disk; nothing was changed.");
+            }
         }
 
         private void TrySaveBackups()

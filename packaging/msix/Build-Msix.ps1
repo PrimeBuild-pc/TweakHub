@@ -126,7 +126,7 @@ try {
     $receipt = [ordered]@{
         App = $config.App; Version = $version.ToString(); Architecture = 'x64'; Configuration = 'Release'
         Identity = $config.Name; Publisher = $config.Publisher; PublisherDisplayName = $config.PublisherDisplayName; PackageFamilyName = $config.PackageFamilyName
-        Capabilities = @('runFullTrust', 'allowElevation', 'unvirtualizedResources')
+        Capabilities = @(([xml]$manifest).Package.Capabilities.Capability | ForEach-Object Name)
         MinimumWindows = '10.0.22000.0'; MaxVersionTested = '10.0.26100.0'
         DotnetSdk = $actualSdk; WindowsSdk = $config.WindowsSdk; RuntimeFrameworkVersion = $config.RuntimeFrameworkVersion
         Commit = (& git rev-parse HEAD); WorkingTree = @(& git status --short)

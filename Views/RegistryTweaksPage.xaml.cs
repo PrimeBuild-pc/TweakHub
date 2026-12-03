@@ -424,6 +424,11 @@ namespace TweakHub.Views
             try
             {
                 var value = RegistryService.ParseData(tweak.ValueType, tweak.Data, out var kind);
+                StoreRegistryPolicy.EnsureCustomAllowed(tweak.RegistryPath, tweak.RegistryKey);
+                // Store build: the exact change is shown and confirmed before anything is written.
+                if (StoreDistribution.IsStoreBuild && !await AppDialog.ConfirmAsync(Window.GetWindow(this), tweak.Name,
+                        RegistryService.PreviewCommand(new(tweak.RegistryPath, tweak.RegistryKey, value, kind)),
+                        L.Get("Tweaks:Apply"), L.Get("Tweaks:Cancel"))) return;
                 var success = await Task.Run(() => _registryService.ApplyValueWithBackup(tweak.RegistryPath, tweak.RegistryKey, value, kind));
                 RefreshCustomTweakState(tweak);
                 if (success)
@@ -532,10 +537,12 @@ namespace TweakHub.Views
                 return;
             }
             // Turning a tweak off restores the captured original, so only applying it needs the risk warning.
-            if (targetState && tweak.RiskLevel >= 3 && !await AppDialog.ConfirmAsync(
+            // Store build: every apply is confirmed with the exact keys, values and commands it will run.
+            if (targetState && (tweak.RiskLevel >= 3 || StoreDistribution.IsStoreBuild) && !await AppDialog.ConfirmAsync(
                     Window.GetWindow(this),
-                    L.Get("Tweaks:HighRiskWarning"),
-                    L.Format("Tweaks:HighRiskMessage", tweak.RiskLevel, tweak.Description),
+                    L.Get(tweak.RiskLevel >= 3 ? "Tweaks:HighRiskWarning" : "Tweaks:Confirm"),
+                    (tweak.RiskLevel >= 3 ? L.Format("Tweaks:HighRiskMessage", tweak.RiskLevel, tweak.Description) : tweak.Description)
+                        + (StoreDistribution.IsStoreBuild ? Environment.NewLine + Environment.NewLine + BuildPreview(tweak) : string.Empty),
                     L.Get("Tweaks:Apply"),
                     L.Get("Tweaks:Cancel")))
             {
