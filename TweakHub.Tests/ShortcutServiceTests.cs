@@ -119,6 +119,9 @@ public class ShortcutServiceTests
     [TestCase("Privacy Guides", "https://www.privacyguides.org/", "OSINT & Security")]
     [TestCase("urlscan.io", "https://urlscan.io/", "OSINT & Security")]
     [TestCase("Nuclei", "https://github.com/projectdiscovery/nuclei", "OSINT & Security")]
+    [TestCase("simplewall", "", "OSINT & Security", "Henry++.simplewall")]
+    [TestCase("TinyWall", "https://tinywall.pados.hu/", "OSINT & Security")]
+    [TestCase("Windows Firewall Control", "", "OSINT & Security", "BiniSoft.WindowsFirewallControl")]
     public void NewReferencesAreUniqueAndNeverRunScripts(string name, string url, string category, string wingetId = "")
     {
         var service = ShortcutService.Instance;
