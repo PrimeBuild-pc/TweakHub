@@ -28,6 +28,13 @@ public partial class MainWindow : Window
 
     private void MainWindow_Loaded(object sender, RoutedEventArgs e)
     {
+        // ModernWpf captions its built-in settings item in its own language, not the one chosen in TweakHub.
+        if (Navigation.SettingsItem is NavigationViewItem settings)
+        {
+            settings.Content = settings.ToolTip = L.Get("MainWindowAbout");
+            System.Windows.Automation.AutomationProperties.SetName(settings, L.Get("MainWindowAbout"));
+        }
+
         SelectSection(App.StartupPlaybookId is null ? RegistryTweaksItem : AutomatedScriptsItem);
     }
 

@@ -43,7 +43,7 @@
     <value>Zagrożone</value>
   </data>
   <data name="ScoreSummary" xml:space="preserve">
-    <value>{0} z kontroli {1} przeszedł</value>
+    <value>{0} z {1} sprawdzeń zakończono powodzeniem</value>
   </data>
   <data name="ScoreHint" xml:space="preserve">
     <value>Wybierz segment pierścienia, aby przejść do jego kontroli.</value>
@@ -61,7 +61,7 @@
     <value>Wymaga praw administratora</value>
   </data>
   <data name="FixConfirmTitle" xml:space="preserve">
-    <value>Zastosować poprawki?</value>
+    <value>Zastosować poprawkę?</value>
   </data>
   <data name="FixConfirmMessage" xml:space="preserve">
     <value>{0}
@@ -74,10 +74,10 @@ TweakHub uruchomi to polecenie jako administrator:
     <value>Aby zakończyć zmianę, konieczne jest ponowne uruchomienie.</value>
   </data>
   <data name="FixFailedTitle" xml:space="preserve">
-    <value>Napraw nie stosuje się</value>
+    <value>Poprawka nie została zastosowana</value>
   </data>
   <data name="FixFailed" xml:space="preserve">
-    <value>Nie można zastosować poprawki. Windows może zablokować zmianę (na przykład Tamper Protection lub politykę grupową).
+    <value>Nie można zastosować poprawki. System Windows może zablokować zmianę (na przykład przez Zabezpieczenie przed manipulacją lub zasady grupy).
 
 {0}</value>
   </data>
@@ -85,22 +85,22 @@ TweakHub uruchomi to polecenie jako administrator:
     <value>Antywirus</value>
   </data>
   <data name="CheckAntivirusPassed" xml:space="preserve">
-    <value>Real- time ochrony antywirusowej jest aktywny.</value>
+    <value>Ochrona antywirusowa w czasie rzeczywistym jest aktywna.</value>
   </data>
   <data name="CheckAntivirusFailed" xml:space="preserve">
-    <value>Real- time ochrona antywirusowa jest wyłączona. PC jest narażony na złośliwe oprogramowanie.</value>
+    <value>Ochrona antywirusowa w czasie rzeczywistym jest wyłączona. Komputer jest narażony na złośliwe oprogramowanie.</value>
   </data>
   <data name="CheckAntivirusUnknown" xml:space="preserve">
     <value>Brak statusu antywirusowego zgłaszanego przez Windows Security Center.</value>
   </data>
   <data name="CheckSignatures" xml:space="preserve">
-    <value>Wywiad bezpieczeństwa</value>
+    <value>Informacje o zabezpieczeniach</value>
   </data>
   <data name="CheckSignaturesPassed" xml:space="preserve">
-    <value>Nieznane definicje są aktualne.</value>
+    <value>Definicje programu antywirusowego są aktualne.</value>
   </data>
   <data name="CheckSignaturesFailed" xml:space="preserve">
-    <value>Definicje antyantywirusowe mają więcej niż 3 dni.</value>
+    <value>Definicje programu antywirusowego są starsze niż 3 dni.</value>
   </data>
   <data name="CheckSignaturesUnknown" xml:space="preserve">
     <value>Wiek definicji antywirusowych nie jest dostępny.</value>
@@ -109,10 +109,10 @@ TweakHub uruchomi to polecenie jako administrator:
     <value>Zapora</value>
   </data>
   <data name="CheckFirewallPassed" xml:space="preserve">
-    <value>System Windows Firewall jest włączony dla domen, prywatnych i publicznych sieci.</value>
+    <value>Zapora systemu Windows jest włączona dla sieci domenowych, prywatnych i publicznych.</value>
   </data>
   <data name="CheckFirewallFailed" xml:space="preserve">
-    <value>System Windows Firewall jest wyłączony dla co najmniej jednego profilu sieciowego.</value>
+    <value>Zapora systemu Windows jest wyłączona dla co najmniej jednego profilu sieciowego.</value>
   </data>
   <data name="CheckFirewallUnknown" xml:space="preserve">
     <value>Nie można było odczytać stanu zapory.</value>
@@ -121,10 +121,10 @@ TweakHub uruchomi to polecenie jako administrator:
     <value>Kontrola konta użytkownika</value>
   </data>
   <data name="CheckUacPassed" xml:space="preserve">
-    <value>Aplikacje muszą poprosić przed dokonaniem zmian jako administrator.</value>
+    <value>Aplikacje muszą prosić o zgodę przed wprowadzaniem zmian z uprawnieniami administratora.</value>
   </data>
   <data name="CheckUacFailed" xml:space="preserve">
-    <value>UAC jest wyłączony lub podnosi bez pytania: każda aplikacja może po cichu uzyskać pełną kontrolę.</value>
+    <value>Kontrola konta użytkownika jest wyłączona albo pozwala na podniesienie uprawnień bez pytania: każda aplikacja może po cichu uzyskać pełną kontrolę.</value>
   </data>
   <data name="CheckUacUnknown" xml:space="preserve">
     <value>Nie można odczytać konfiguracji UAC.</value>
@@ -160,7 +160,7 @@ TweakHub uruchomi to polecenie jako administrator:
     <value>Przychodzące zdalne połączenia pulpitu są wyłączone.</value>
   </data>
   <data name="CheckRemoteDesktopFailed" xml:space="preserve">
-    <value>Zdalny pulpit akceptuje połączenia. Wyłącz go, jeśli go nie użyjesz.</value>
+    <value>Pulpit zdalny przyjmuje połączenia. Wyłącz tę funkcję, jeśli z niej nie korzystasz.</value>
   </data>
   <data name="CheckRemoteDesktopUnknown" xml:space="preserve">
     <value>Nie można odczytać stanu zdalnego pulpitu.</value>
@@ -172,22 +172,22 @@ TweakHub uruchomi to polecenie jako administrator:
     <value>Napęd systemowy jest chroniony przez BitLocker.</value>
   </data>
   <data name="CheckBitLockerFailed" xml:space="preserve">
-    <value>Napęd systemowy nie jest zaszyfrowany: dane są czytelne, jeśli PC zostanie utracone lub skradzione.</value>
+    <value>Dysk systemowy nie jest szyfrowany: w razie utraty lub kradzieży komputera można odczytać zapisane na nim dane. Przed włączeniem BitLocker utwórz kopię zapasową klucza odzyskiwania.</value>
   </data>
   <data name="CheckBitLockerUnknown" xml:space="preserve">
-    <value>BitLocker nie jest dostępny na tej edycji lub dysku.</value>
+    <value>BitLocker nie jest dostępny w tej wersji systemu Windows ani na tym dysku.</value>
   </data>
   <data name="CheckSecureBoot" xml:space="preserve">
-    <value>Bezpieczny Boot</value>
+    <value>Bezpieczny rozruch</value>
   </data>
   <data name="CheckSecureBootPassed" xml:space="preserve">
-    <value>Zabezpieczyć bloki Boot niezaufanych bootloaders i rootkits.</value>
+    <value>Bezpieczny rozruch blokuje niezaufane programy rozruchowe i rootkity.</value>
   </data>
   <data name="CheckSecureBootFailed" xml:space="preserve">
-    <value>Secure Boot jest wyłączony. Włącz go w ustawieniach oprogramowania firmowego UEFI.</value>
+    <value>Bezpieczny rozruch jest wyłączony. Włącz go w ustawieniach oprogramowania układowego UEFI.</value>
   </data>
   <data name="CheckSecureBootUnknown" xml:space="preserve">
-    <value>Secure Boot nie jest obsługiwany (poprzedni boot BIOS).</value>
+    <value>Bezpieczny rozruch nie jest obsługiwany (uruchamianie w trybie starszego BIOS-u).</value>
   </data>
   <data name="CheckMemoryIntegrity" xml:space="preserve">
     <value>Integralność pamięci</value>
@@ -196,7 +196,7 @@ TweakHub uruchomi to polecenie jako administrator:
     <value>Izolacja rdzenia chroni jądro przed złośliwymi sterownikami.</value>
   </data>
   <data name="CheckMemoryIntegrityFailed" xml:space="preserve">
-    <value>Integralność pamięci jest wyłączona. Włącz ją z systemu Windows Security po sprawdzeniu kompatybilności sterownika; może to nieznacznie zmniejszyć wydajność gry.</value>
+    <value>Integralność pamięci jest wyłączona. Włącz ją w Zabezpieczeniach systemu Windows po sprawdzeniu zgodności sterowników; może nieznacznie obniżyć wydajność gier.</value>
   </data>
   <data name="CheckMemoryIntegrityUnknown" xml:space="preserve">
     <value>Stan integralności pamięci nie mógł być odczytany.</value>
@@ -208,7 +208,7 @@ TweakHub uruchomi to polecenie jako administrator:
     <value>Ochrona w czasie rzeczywistym</value>
   </data>
   <data name="TamperProtection" xml:space="preserve">
-    <value>Ochrona przed zderzakami</value>
+    <value>Zabezpieczenie przed manipulacją</value>
   </data>
   <data name="SignatureVersion" xml:space="preserve">
     <value>Wersja definicji</value>
@@ -217,13 +217,13 @@ TweakHub uruchomi to polecenie jako administrator:
     <value>Wersja platformy</value>
   </data>
   <data name="On" xml:space="preserve">
-    <value>On</value>
+    <value>Włączona</value>
   </data>
   <data name="Off" xml:space="preserve">
-    <value>Wyłączony</value>
+    <value>Wyłączona</value>
   </data>
   <data name="ProtectionAge" xml:space="preserve">
-    <value>Świeżość ochrony</value>
+    <value>Aktualność ochrony</value>
   </data>
   <data name="AgeSignatures" xml:space="preserve">
     <value>Definicje</value>
@@ -244,7 +244,7 @@ TweakHub uruchomi to polecenie jako administrator:
     <value>Nigdy</value>
   </data>
   <data name="AgeRecommended" xml:space="preserve">
-    <value>Zalecane: co najmniej każdy dzień {0}. Marker pokazuje limit.</value>
+    <value>Zalecane: co najmniej raz na {0} dni. Znacznik wskazuje limit.</value>
   </data>
   <data name="Actions" xml:space="preserve">
     <value>Skanowanie i aktualizacje</value>
@@ -265,13 +265,13 @@ TweakHub uruchomi to polecenie jako administrator:
     <value>{0} w toku... Możesz używać TweakHub.</value>
   </data>
   <data name="ActionCompleted" xml:space="preserve">
-    <value>{0} zakończone.</value>
+    <value>Ukończono: {0}.</value>
   </data>
   <data name="ActionFailed" xml:space="preserve">
     <value>{0} nie powiodło się: {1}</value>
   </data>
   <data name="OfflineConfirmTitle" xml:space="preserve">
-    <value>Uruchomić skanowanie w trybie offline?</value>
+    <value>Uruchomić ponownie komputer, aby wykonać skanowanie offline?</value>
   </data>
   <data name="OfflineConfirmMessage" xml:space="preserve">
     <value>Microsoft Defender w trybie offline natychmiast uruchomi ponownie komputer. Skanowanie potrwa około 15 minut i odbędzie się przed uruchomieniem systemu Windows. Wykrywa programy typu rootkit, które ukrywają się podczas działania systemu. Najpierw zapisz swoją pracę.</value>
@@ -280,16 +280,16 @@ TweakHub uruchomi to polecenie jako administrator:
     <value>Microsoft Safety Scanner</value>
   </data>
   <data name="SafetyScannerDescription" xml:space="preserve">
-    <value>Druga opinia firmy Microsoft. TweakHub pobiera ją od firmy Microsoft, weryfikuje jej podpis cyfrowy i uruchamia ją w trybie detekcji, więc żaden plik nie jest usunięty.</value>
+    <value>Dodatkowa opinia firmy Microsoft. TweakHub pobiera skaner ze strony Microsoft, weryfikuje jego podpis cyfrowy i uruchamia go w trybie wykrywania bez usuwania plików.</value>
   </data>
   <data name="SafetyScannerRun" xml:space="preserve">
-    <value>Pobieranie i uruchamianie</value>
+    <value>Pobierz i uruchom</value>
   </data>
   <data name="SafetyScannerDownloading" xml:space="preserve">
     <value>Pobieranie skanera bezpieczeństwa Microsoft... {0}%</value>
   </data>
   <data name="SafetyScannerStarted" xml:space="preserve">
-    <value>Microsoft Safety Scanner uruchomiony w trybie detekcji. Postępuj zgodnie z jego oknem, aby wybrać typ skanowania.</value>
+    <value>Microsoft Safety Scanner został uruchomiony w trybie tylko do wykrywania. W jego oknie wybierz typ skanowania.</value>
   </data>
   <data name="SafetyScannerFailed" xml:space="preserve">
     <value>Nie można uruchomić programu Microsoft Safety Scanner: {0}</value>
@@ -322,13 +322,13 @@ TweakHub uruchomi to polecenie jako administrator:
     <value>Przeciągnij tutaj plik</value>
   </data>
   <data name="FileDropHint" xml:space="preserve">
-    <value>TweakHub oblicza swoje hashy i sprawdza podpis cyfrowy lokalnie. Nic nie jest wgrane.</value>
+    <value>TweakHub oblicza sumy kontrolne pliku i lokalnie sprawdza jego podpis cyfrowy. Żaden plik nie jest przesyłany.</value>
   </data>
   <data name="Browse" xml:space="preserve">
     <value>Przeglądaj...</value>
   </data>
   <data name="FileAnalyzing" xml:space="preserve">
-    <value>Analizując plik...</value>
+    <value>Analizuję plik…</value>
   </data>
   <data name="FileFailed" xml:space="preserve">
     <value>Plik nie mógł być analizowany: {0}</value>
@@ -337,7 +337,7 @@ TweakHub uruchomi to polecenie jako administrator:
     <value>Wybierz jeden plik, a nie folder.</value>
   </data>
   <data name="HashPrivacyNote" xml:space="preserve">
-    <value>Searches otwiera przeglądarkę tylko za pomocą haszu SHA-256; sam plik nigdy nie jest wysłany.</value>
+    <value>Wyszukiwanie otwiera przeglądarkę i przekazuje tylko skrót SHA-256; sam plik nigdy nie jest przesyłany.</value>
   </data>
   <data name="CopyHash" xml:space="preserve">
     <value>Kopiuj</value>
@@ -346,7 +346,7 @@ TweakHub uruchomi to polecenie jako administrator:
     <value>Szukaj na VirusTotal</value>
   </data>
   <data name="SearchTriage" xml:space="preserve">
-    <value>Szukaj na pokładzie</value>
+    <value>Szukaj w Triage</value>
   </data>
   <data name="CopyReport" xml:space="preserve">
     <value>Kopiuj raport</value>
@@ -379,13 +379,13 @@ TweakHub uruchomi to polecenie jako administrator:
     <value>Certyfikat ważny do dnia</value>
   </data>
   <data name="Timestamp" xml:space="preserve">
-    <value>{C: $aaccff}.: Grupa Hatak</value>
+    <value>Oznaczono znacznikiem czasu przez</value>
   </data>
   <data name="SignatureType" xml:space="preserve">
     <value>Rodzaj podpisu</value>
   </data>
   <data name="SignatureTypeEmbedded" xml:space="preserve">
-    <value>Włączone do pliku</value>
+    <value>Osadzone w pliku</value>
   </data>
   <data name="SignatureTypeCatalog" xml:space="preserve">
     <value>Katalog Windows</value>
@@ -412,7 +412,7 @@ TweakHub uruchomi to polecenie jako administrator:
     <value>System Windows</value>
   </data>
   <data name="TabPrivacy" xml:space="preserve">
-    <value>Prywatność i rachunki</value>
+    <value>Prywatność i konta</value>
   </data>
   <data name="SystemDescription" xml:space="preserve">
     <value>Połączenia sieciowe na każdy proces, z cyfrowym podpisem każdego programu.</value>
@@ -424,49 +424,49 @@ TweakHub uruchomi to polecenie jako administrator:
     <value>Przeskanuj jako administrator</value>
   </data>
   <data name="SystemScanElevatedHint" xml:space="preserve">
-    <value>Pokazuje ścieżkę plików systemu i procesów podwyższonych.</value>
+    <value>Pokazuje również ścieżki plików procesów systemowych i procesów uruchomionych z podwyższonymi uprawnieniami.</value>
   </data>
   <data name="SystemScanning" xml:space="preserve">
     <value>Zbieranie połączeń, wpisy startowe i podpisy...</value>
   </data>
   <data name="SystemScannedPartial" xml:space="preserve">
-    <value>Skanowane w {0}. Ścieżki procesów systemowych wymagają skanowania jako administratora.</value>
+    <value>Zeskanowano o {0}. Ścieżki procesów systemowych można odczytać po skanowaniu jako administrator.</value>
   </data>
   <data name="SystemScannedElevated" xml:space="preserve">
-    <value>Skanowany jako administrator w {0}.</value>
+    <value>Zeskanowano jako administrator o {0}.</value>
   </data>
   <data name="SystemScanFailed" xml:space="preserve">
     <value>Skanowanie nie mogło być zakończone: {0}</value>
   </data>
   <data name="ExportReport" xml:space="preserve">
-    <value>Sprawozdanie z wywozu</value>
+    <value>Eksportuj raport</value>
   </data>
   <data name="ExportFailedTitle" xml:space="preserve">
-    <value>Eksportuj nieudany</value>
+    <value>Eksport nie powiódł się</value>
   </data>
   <data name="TileEstablished" xml:space="preserve">
     <value>Aktywne połączenia</value>
   </data>
   <data name="TileListening" xml:space="preserve">
-    <value>Porty wysłuchowe</value>
+    <value>Porty nasłuchowe</value>
   </data>
   <data name="TileReview" xml:space="preserve">
-    <value>Przegląd</value>
+    <value>Do sprawdzenia</value>
   </data>
   <data name="ConnectionsTitle" xml:space="preserve">
     <value>Połączenia sieciowe</value>
   </data>
   <data name="TopProcesses" xml:space="preserve">
-    <value>Procesy z większością połączeń</value>
+    <value>Procesy o największej liczbie połączeń</value>
   </data>
   <data name="ChartFilterHint" xml:space="preserve">
-    <value>Wybierz pasek filtrujący listę; wybierz ponownie, aby ją wyczyścić.</value>
+    <value>Wybierz pasek, aby przefiltrować listę; wybierz go ponownie, aby usunąć filtr.</value>
   </data>
   <data name="ChartEstablished" xml:space="preserve">
-    <value>Aktywny {0}</value>
+    <value>{0} aktywnych</value>
   </data>
   <data name="ChartListening" xml:space="preserve">
-    <value>{0} słuchanie</value>
+    <value>{0} portów nasłuchujących</value>
   </data>
   <data name="FilterPlaceholder" xml:space="preserve">
     <value>Filtr</value>
@@ -475,7 +475,7 @@ TweakHub uruchomi to polecenie jako administrator:
     <value>Tylko aktywne</value>
   </data>
   <data name="HideLoopback" xml:space="preserve">
-    <value>Ukryj lokalny (pętlę)</value>
+    <value>Ukryj połączenia lokalne (loopback)</value>
   </data>
   <data name="ReviewOnly" xml:space="preserve">
     <value>Tylko pozycje podlegające przeglądowi</value>
@@ -493,7 +493,7 @@ TweakHub uruchomi to polecenie jako administrator:
     <value>Adres zdalny</value>
   </data>
   <data name="ColumnState" xml:space="preserve">
-    <value>Państwo</value>
+    <value>Stan</value>
   </data>
   <data name="ColumnSigner" xml:space="preserve">
     <value>Wydawca</value>
@@ -508,7 +508,7 @@ TweakHub uruchomi to polecenie jako administrator:
     <value>Polecenie</value>
   </data>
   <data name="StateListening" xml:space="preserve">
-    <value>Słuchanie</value>
+    <value>Nasłuchuje</value>
   </data>
   <data name="StateEstablished" xml:space="preserve">
     <value>Ustanowione</value>
@@ -535,16 +535,16 @@ TweakHub uruchomi to polecenie jako administrator:
     <value>Ścieżka pliku nie jest dostępna. Spróbuj skanować jako administrator.</value>
   </data>
   <data name="StartupTitle" xml:space="preserve">
-    <value>Uruchomienie i wytrwałość</value>
+    <value>Autostart i utrzymywanie się w systemie</value>
   </data>
   <data name="StartupRun" xml:space="preserve">
-    <value>Uruchom rejestr</value>
+    <value>Klucz Run w rejestrze</value>
   </data>
   <data name="StartupFolder" xml:space="preserve">
     <value>Katalog startowy</value>
   </data>
   <data name="StartupTask" xml:space="preserve">
-    <value>Planowane zadanie</value>
+    <value>Zaplanowane zadanie</value>
   </data>
   <data name="StartupService" xml:space="preserve">
     <value>Usługa</value>
@@ -553,10 +553,10 @@ TweakHub uruchomi to polecenie jako administrator:
     <value>Winlogon</value>
   </data>
   <data name="PasswordTitle" xml:space="preserve">
-    <value>Zakłócenie kontroli hasła</value>
+    <value>Sprawdzanie, czy hasło wyciekło</value>
   </data>
   <data name="PasswordDescription" xml:space="preserve">
-    <value>Sprawdza bazę danych Have I Been Pwned z anonimowością k-: tylko 5 pierwszych znaków hash hasła SHA-1 są wysyłane, nigdy hasła.</value>
+    <value>Sprawdza bazę Have I Been Pwned z użyciem k-anonimowości: wysyłanych jest tylko 5 pierwszych znaków skrótu SHA-1 hasła, nigdy samo hasło.</value>
   </data>
   <data name="PasswordPlaceholder" xml:space="preserve">
     <value>Hasło do sprawdzenia</value>
@@ -565,19 +565,19 @@ TweakHub uruchomi to polecenie jako administrator:
     <value>Sprawdź</value>
   </data>
   <data name="PasswordSafe" xml:space="preserve">
-    <value>Nie znaleziono go w znanych naruszeń. Użyj go tylko do jednego konta i zachować go długo.</value>
+    <value>Nie znaleziono tego hasła w znanych wyciekach. Używaj go tylko do jednego konta i zadbaj, aby było długie.</value>
   </data>
   <data name="PasswordBreached" xml:space="preserve">
-    <value>Znaleziono {0} razy w naruszeniach danych. Zmień go wszędzie, gdzie go używasz.</value>
+    <value>To hasło znaleziono w wyciekach {0} razy. Zmień je wszędzie, gdzie go używasz.</value>
   </data>
   <data name="NetworkFailed" xml:space="preserve">
     <value>Usługa nie mogła być osiągnięta: {0}</value>
   </data>
   <data name="DnsTitle" xml:space="preserve">
-    <value>Filtrowanie DNS i Pi- otwór</value>
+    <value>Filtrowanie DNS i Pi-hole</value>
   </data>
   <data name="DnsDescription" xml:space="preserve">
-    <value>Używaj usługi DNS, która blokuje złośliwe oprogramowanie lub nadajniki, lub Twój Pi- hole, na każdym podłączonym adapterze. Oryginalna konfiguracja jest zapisywana i może być przywrócona.</value>
+    <value>Użyj usługi DNS blokującej złośliwe oprogramowanie lub moduły śledzące albo własnego serwera Pi-hole na każdej podłączonej karcie sieciowej. Oryginalna konfiguracja jest zapisywana i można ją przywrócić.</value>
   </data>
   <data name="DnsAutomatic" xml:space="preserve">
     <value>Automatyczne (DHCP)</value>
@@ -592,13 +592,13 @@ TweakHub uruchomi to polecenie jako administrator:
     <value>AdGuard blokuje reklamy i trackery</value>
   </data>
   <data name="DnsCustom" xml:space="preserve">
-    <value>Dołek lub niestandardowy serwer</value>
+    <value>Pi-hole lub serwer niestandardowy</value>
   </data>
   <data name="DnsCustomPlaceholder" xml:space="preserve">
     <value>np. 192.168.1.2</value>
   </data>
   <data name="DnsTest" xml:space="preserve">
-    <value>Badanie</value>
+    <value>Testuj</value>
   </data>
   <data name="DnsApply" xml:space="preserve">
     <value>Zastosuj</value>
@@ -613,19 +613,19 @@ TweakHub uruchomi to polecenie jako administrator:
     <value>{0} odpowiada poprawnie.</value>
   </data>
   <data name="DnsTestFailed" xml:space="preserve">
-    <value>{0} nie odpowiedział. Sprawdź adres i port 53 jest osiągalny.</value>
+    <value>{0} nie odpowiedział. Sprawdź adres i upewnij się, że port 53 jest osiągalny.</value>
   </data>
   <data name="DnsTestAutomatic" xml:space="preserve">
-    <value>Automatyczne używa serwerów dostarczanych przez router.</value>
+    <value>Tryb automatyczny korzysta z serwerów udostępnionych przez router.</value>
   </data>
   <data name="DnsInvalid" xml:space="preserve">
-    <value>Wprowadź jeden do czterech ważnych adresów IPv4 lub IPv6 oddzielonych przecinkami.</value>
+    <value>Wprowadź od jednego do czterech prawidłowych adresów IPv4 lub IPv6 oddzielonych przecinkami.</value>
   </data>
   <data name="DnsNoAdapters" xml:space="preserve">
     <value>Nie znaleziono podłączonego adaptera sieciowego z bramą.</value>
   </data>
   <data name="DnsConfirmTitle" xml:space="preserve">
-    <value>Zmień serwery DNS?</value>
+    <value>Zmienić serwery DNS?</value>
   </data>
   <data name="DnsConfirmMessage" xml:space="preserve">
     <value>Adaptery: {0}
@@ -634,10 +634,10 @@ Nowy DNS: {1}
 Bieżąca konfiguracja jest zapisywana za pierwszym razem, więc możesz ją przywrócić.</value>
   </data>
   <data name="DnsPiholeNote" xml:space="preserve">
-    <value>Twój router może nadal rozdawać serwery IPv6 DNS, które omijają Pi- hole. Sprawdź najpierw serwer: jeśli jest nieosiągalny, strony internetowe przestaną wczytywać aż do przywrócenia.</value>
+    <value>Router może nadal przydzielać serwery DNS IPv6 omijające Pi-hole. Najpierw przetestuj serwer: jeśli będzie nieosiągalny, strony przestaną się ładować do czasu przywrócenia konfiguracji.</value>
   </data>
   <data name="DnsApplied" xml:space="preserve">
-    <value>Serwery DNS zaktualizowane i DNS cache oczyszczone.</value>
+    <value>Zaktualizowano serwery DNS i wyczyszczono pamięć podręczną DNS.</value>
   </data>
   <data name="DnsRestored" xml:space="preserve">
     <value>Oryginalna konfiguracja DNS przywrócona.</value>
@@ -646,10 +646,10 @@ Bieżąca konfiguracja jest zapisywana za pierwszym razem, więc możesz ją prz
     <value>Zmienił się adapter sieciowy. Odśwież listę i spróbuj ponownie.</value>
   </data>
   <data name="DnsBackupUnusable" xml:space="preserve">
-    <value>Nie można było dopasować żadnych zapisanych ustawień DNS do bieżącego adaptera. Backup został zachowany.</value>
+    <value>Nie można dopasować zapisanych ustawień DNS do żadnej bieżącej karty sieciowej. Kopia zapasowa została zachowana.</value>
   </data>
   <data name="DnsRestorePartial" xml:space="preserve">
-    <value>DNS został przywrócony do dostępnych adapterów. Pozostałe rekordy były przechowywane w kopii zapasowej.</value>
+    <value>DNS przywrócono dla dostępnych kart sieciowych. Pozostałe wpisy zachowano w kopii zapasowej.</value>
   </data>
   <data name="DnsFailed" xml:space="preserve">
     <value>Zmiana DNS nie powiodła się: {0}</value>
@@ -661,22 +661,22 @@ Bieżąca konfiguracja jest zapisywana za pierwszym razem, więc możesz ją prz
     <value>Bezpośrednie linki do stron usuwania konta setek usług, z katalogu JustDeleteMe (MIT). Lista jest pobierana z GitHub tylko wtedy, gdy zapytasz.</value>
   </data>
   <data name="AccountsLoad" xml:space="preserve">
-    <value>Lista pobierania</value>
+    <value>Pobierz listę</value>
   </data>
   <data name="AccountsUpdate" xml:space="preserve">
-    <value>Lista aktualizacji</value>
+    <value>Aktualizuj listę</value>
   </data>
   <data name="AccountsDownloading" xml:space="preserve">
     <value>Pobieranie listy JustDeleteMe...</value>
   </data>
   <data name="AccountsLoaded" xml:space="preserve">
-    <value>Usługi {0} dostępne.</value>
+    <value>Dostępne usługi: {0}</value>
   </data>
   <data name="AccountsInvalidData" xml:space="preserve">
     <value>Ściągnięta lista nie jest poprawna.</value>
   </data>
   <data name="AccountsDifficulty" xml:space="preserve">
-    <value>Trudności z usuwaniem</value>
+    <value>Trudność usunięcia</value>
   </data>
   <data name="AccountsSearch" xml:space="preserve">
     <value>Szukaj usługi lub domeny</value>
@@ -688,16 +688,16 @@ Bieżąca konfiguracja jest zapisywana za pierwszym razem, więc możesz ją prz
     <value>{0} więcej wyników: udoskonalić wyszukiwanie.</value>
   </data>
   <data name="AccountsNone" xml:space="preserve">
-    <value>Brak zasięgu.</value>
+    <value>Nie znaleziono usługi.</value>
   </data>
   <data name="DifficultyEasy" xml:space="preserve">
-    <value>Spokojnie.</value>
+    <value>Łatwy</value>
   </data>
   <data name="DifficultyMedium" xml:space="preserve">
     <value>Średni</value>
   </data>
   <data name="DifficultyHard" xml:space="preserve">
-    <value>Twarda</value>
+    <value>Trudny</value>
   </data>
   <data name="DifficultyImpossible" xml:space="preserve">
     <value>Niemożliwe.</value>
@@ -730,13 +730,13 @@ Bieżąca konfiguracja jest zapisywana za pierwszym razem, więc możesz ją prz
     <value>Usunąć wszystkie metadane?</value>
   </data>
   <data name="MetadataRemoveMessage" xml:space="preserve">
-    <value>Wszystkie metadane zostaną usunięte z pliku {0}. ExifTool pozostawi obok niego niezmienioną kopię z przyrostkiem _original.</value>
+    <value>Wszystkie możliwe do zapisania metadane zostaną usunięte z {0}. ExifTool zachowa obok pliku nienaruszoną kopię z przyrostkiem _original.</value>
   </data>
   <data name="MetadataRemoved" xml:space="preserve">
     <value>Oryginał zachowany jako {0}.</value>
   </data>
   <data name="MetadataSummary" xml:space="preserve">
-    <value>{0}: {1} tagi, {2} potencjalnie wrażliwe.</value>
+    <value>{0}: liczba tagów: {1}, w tym potencjalnie wrażliwych: {2}.</value>
   </data>
   <data name="MetadataFailed" xml:space="preserve">
     <value>Metadane nie mogły być przetwarzane: {0}</value>
@@ -775,16 +775,16 @@ Bieżąca konfiguracja jest zapisywana za pierwszym razem, więc możesz ją prz
     <value>Szukaj na MalwareBazaar</value>
   </data>
   <data name="CheckRemoteAddress" xml:space="preserve">
-    <value>Sprawdź zdalną reputację IP na AbuseIPDB (otwiera przeglądarkę tylko za pomocą IP)</value>
+    <value>Sprawdź reputację zdalnego adresu IP w AbuseIPDB (w przeglądarce otworzy się strona z samym adresem IP).</value>
   </data>
   <data name="TabPolicies" xml:space="preserve">
-    <value>Polityka</value>
+    <value>Zasady</value>
   </data>
   <data name="PoliciesTitle" xml:space="preserve">
-    <value>Polityka w zakresie grup przymusowych</value>
+    <value>Wymuszone zasady grupy</value>
   </data>
   <data name="PoliciesDescription" xml:space="preserve">
-    <value>Wartości w ramach HKLM i HKCU\ SOFTWARE\ Policy nadrabiają ustawienia systemu Windows i często pozostają w tyle po innych narzędziach. Zresetuj obszar, aby przywrócić kontrolę nad systemem Windows: TweakHub usuwa wartości, przechowuje kopię zapasową i może ją cofnąć.</value>
+    <value>Wartości w HKLM i HKCU\SOFTWARE\Policies zastępują ustawienia systemu Windows i często pozostają po użyciu innych narzędzi do modyfikowania systemu. Zresetuj dany obszar, aby przywrócić kontrolę systemowi Windows: TweakHub usuwa wartości, zachowuje kopię zapasową i może cofnąć tę operację.</value>
   </data>
   <data name="PoliciesManagedWarning" xml:space="preserve">
     <value>Ten komputer należy do domeny lub jest zarządzany przez organizację (MDM). Zasady organizacji powrócą przy kolejnej synchronizacji. Skonsultuj się z administratorem przed ich zresetowaniem.</value>
@@ -796,16 +796,16 @@ Bieżąca konfiguracja jest zapisywana za pierwszym razem, więc możesz ją prz
     <value>W tym obszarze nie ma już żadnych wartości.</value>
   </data>
   <data name="PoliciesNone" xml:space="preserve">
-    <value>Nie znaleziono polityki wymuszonej: Windows używa własnych ustawień.</value>
+    <value>Nie znaleziono wymuszonych zasad; system Windows używa własnych ustawień.</value>
   </data>
   <data name="PoliciesSummary" xml:space="preserve">
-    <value>Wartości {0} w obszarach {1}; {2} nie zostały ustalone przez TweakHub.</value>
+    <value>Wartości: {0} w {1} obszarach; {2} nie zostały ustawione przez TweakHub.</value>
   </data>
   <data name="PoliciesReset" xml:space="preserve">
     <value>Przywróć domyślne</value>
   </data>
   <data name="PoliciesResetTitle" xml:space="preserve">
-    <value>Reset polityki</value>
+    <value>Resetowanie zasad</value>
   </data>
   <data name="PoliciesResetConfirm" xml:space="preserve">
     <value>{0}: podane wartości (liczba: {1}) zostaną usunięte, aby system Windows użył ustawień domyślnych. Ich kopia zapasowa zostanie zachowana. Możesz je przywrócić przyciskiem „Cofnij”.
@@ -813,43 +813,43 @@ Bieżąca konfiguracja jest zapisywana za pierwszym razem, więc możesz ją prz
 {2}</value>
   </data>
   <data name="PoliciesFailed" xml:space="preserve">
-    <value>Nie można było zmienić każdej wartości (czy został odmówiony sygnał administratora?). Nic nie pozostało w połowie zrobione: wartości, które uległy zmianie, zostały odłożone.</value>
+    <value>Nie każdą wartość udało się zmienić (czy odmówiono zgody w monicie administratora?). Żadna operacja nie pozostała częściowo wykonana: zmienione wartości zostały przywrócone.</value>
   </data>
   <data name="PoliciesOwnedNote" xml:space="preserve">
-    <value>Wartości oznaczone [TweakHub] należą do TweakHub i nie są resetowane tutaj: cofnąć je w rejestrze Tweaks.</value>
+    <value>Wartości oznaczone [TweakHub] należą do poprawek TweakHub i nie są tutaj resetowane. Cofnij ich zmiany w sekcji Poprawki rejestru.</value>
   </data>
   <data name="PoliciesShowValues" xml:space="preserve">
     <value>Pokaż wartości w tym obszarze</value>
   </data>
   <data name="StartupPageTitle" xml:space="preserve">
-    <value>Uruchomienie</value>
+    <value>Autostart</value>
   </data>
   <data name="StartupPageDescription" xml:space="preserve">
-    <value>Wszystko, co zaczyna się od systemu Windows lub na sign- in: Uruchom klucze, foldery startowe, zadania zaplanowane, usługi, sterowniki, rozszerzenia Explorer, punkty porwania i subskrypcje WMI. Usunięte wpisy są najpierw kopii zapasowej i mogą być przywrócone.</value>
+    <value>Wszystkie elementy uruchamiane wraz z systemem Windows lub podczas logowania: klucze Run, foldery Autostart, zaplanowane zadania, usługi, sterowniki, rozszerzenia Eksploratora, punkty przejęcia i subskrypcje WMI. Przed usunięciem wpisy są archiwizowane i można je przywrócić.</value>
   </data>
   <data name="StartupMovedDescription" xml:space="preserve">
-    <value>Wpisy startowe, zaplanowane zadania i usługi mają własną stronę, z wyłączeniem, usunąć i przywrócić.</value>
+    <value>Wpisy autostartu, zaplanowane zadania i usługi mają własną stronę, na której można je wyłączać, usuwać i przywracać.</value>
   </data>
   <data name="StartupOpenPage" xml:space="preserve">
-    <value>Otwórz startup</value>
+    <value>Otwórz stronę Autostart</value>
   </data>
   <data name="StartupScanElevatedHint" xml:space="preserve">
     <value>Również wymienia zadania, konsumentów i klucze tylko administratorzy mogą przeczytać.</value>
   </data>
   <data name="StartupScannedPartial" xml:space="preserve">
-    <value>Skanowane na {0}. Niektóre zadania i subskrypcje WMI wymagają skanowania jako administratora.</value>
+    <value>Zeskanowano o {0}. Niektóre zadania i subskrypcje WMI wymagają skanowania jako administrator.</value>
   </data>
   <data name="StartupPolicyRun" xml:space="preserve">
-    <value>Uruchom (polityka)</value>
+    <value>Klucz Run (zasady)</value>
   </data>
   <data name="StartupActiveSetup" xml:space="preserve">
-    <value>Aktywne ustawianie</value>
+    <value>Active Setup</value>
   </data>
   <data name="StartupDriver" xml:space="preserve">
     <value>Sterownik</value>
   </data>
   <data name="StartupShellEx" xml:space="preserve">
-    <value>Rozszerzenie Explorer</value>
+    <value>Rozszerzenie Eksploratora</value>
   </data>
   <data name="StartupIfeo" xml:space="preserve">
     <value>Debuger (IFEO)</value>
@@ -879,7 +879,7 @@ Bieżąca konfiguracja jest zapisywana za pierwszym razem, więc możesz ją prz
     <value>Eksplorator plików</value>
   </data>
   <data name="StartupCategoryHijacks" xml:space="preserve">
-    <value>HiJacks</value>
+    <value>Przejęcia</value>
   </data>
   <data name="StartupCategoryWmi" xml:space="preserve">
     <value>WMI</value>
@@ -903,16 +903,16 @@ Bieżąca konfiguracja jest zapisywana za pierwszym razem, więc możesz ją prz
     <value>Bezczynny</value>
   </data>
   <data name="TriggerRegistration" xml:space="preserve">
-    <value>W sprawie tworzenia</value>
+    <value>Podczas tworzenia</value>
   </data>
   <data name="TriggerBoot" xml:space="preserve">
     <value>Przy starcie</value>
   </data>
   <data name="TriggerLogon" xml:space="preserve">
-    <value>W logonie</value>
+    <value>Podczas logowania</value>
   </data>
   <data name="TriggerSessionState" xml:space="preserve">
-    <value>Zablokuj / odblokuj</value>
+    <value>Zablokowanie/odblokowanie</value>
   </data>
   <data name="TriggerOther" xml:space="preserve">
     <value>Inne</value>
@@ -933,10 +933,10 @@ Bieżąca konfiguracja jest zapisywana za pierwszym razem, więc możesz ją prz
     <value>Użytkownik</value>
   </data>
   <data name="ColumnLastRun" xml:space="preserve">
-    <value>Ostatnia runda</value>
+    <value>Ostatnie uruchomienie</value>
   </data>
   <data name="ColumnNextRun" xml:space="preserve">
-    <value>Następny bieg</value>
+    <value>Następne uruchomienie</value>
   </data>
   <data name="ColumnFileDate" xml:space="preserve">
     <value>Data pliku</value>
@@ -957,7 +957,7 @@ Bieżąca konfiguracja jest zapisywana za pierwszym razem, więc możesz ją prz
     <value>Brak pliku</value>
   </data>
   <data name="StartupFileMissingHint" xml:space="preserve">
-    <value>Program już nie istnieje: wpis jest sierotą i bezpieczne do usunięcia.</value>
+    <value>Program już nie istnieje: wpis jest osierocony i można go bezpiecznie usunąć.</value>
   </data>
   <data name="StartupDelete" xml:space="preserve">
     <value>Usuń</value>
@@ -975,7 +975,7 @@ Bieżąca konfiguracja jest zapisywana za pierwszym razem, więc możesz ją prz
     <value>Nie usunięto wpisu</value>
   </data>
   <data name="StartupDeleted" xml:space="preserve">
-    <value>Usunięty "{0}". Backup znajduje się pod usuniętymi wpisami.</value>
+    <value>Usunięto „{0}”. Kopia zapasowa znajduje się w sekcji Usunięte wpisy.</value>
   </data>
   <data name="StartupBackupsTitle" xml:space="preserve">
     <value>Usunięte wpisy ({0})</value>
@@ -984,16 +984,16 @@ Bieżąca konfiguracja jest zapisywana za pierwszym razem, więc możesz ją prz
     <value>Przywróć</value>
   </data>
   <data name="StartupRestoreFailedTitle" xml:space="preserve">
-    <value>Wpis nieprzywrócony</value>
+    <value>Nie przywrócono wpisu</value>
   </data>
   <data name="StartupRestored" xml:space="preserve">
     <value>Przywrócono "{0}". Przeskanuj ponownie, aby zobaczyć go na liście.</value>
   </data>
   <data name="StartupRestoredService" xml:space="preserve">
-    <value>Przywrócony "{0}". Usługa wraca po ponownym uruchomieniu; skanować ponownie, aby ją zobaczyć.</value>
+    <value>Przywrócono „{0}”. Usługa zostanie uruchomiona po ponownym uruchomieniu systemu; zeskanuj ponownie, aby ją zobaczyć.</value>
   </data>
   <data name="StartupJumpToEntry" xml:space="preserve">
-    <value>Lokalizacja otwarta (rejestr, folder lub Scheduler zadań)</value>
+    <value>Otwórz lokalizację (rejestr, folder lub Harmonogram zadań)</value>
   </data>
   <data name="StartupFileProperties" xml:space="preserve">
     <value>Właściwości pliku</value>
@@ -1002,27 +1002,27 @@ Bieżąca konfiguracja jest zapisywana za pierwszym razem, więc możesz ją prz
     <value>Sterowniki są chronione. W tym miejscu można je tylko wyświetlić.</value>
   </data>
   <data name="StartupProtectedWinlogon" xml:space="preserve">
-    <value>Usunięcie powłoki logonowej może zostawić Windows bez pulpitu: ustaw wartość w edytorze rejestru.</value>
+    <value>Usunięcie powłoki logowania może pozbawić system Windows pulpitu; popraw tę wartość w Edytorze rejestru.</value>
   </data>
   <data name="StartupProtectedWindows" xml:space="preserve">
     <value>Część systemu Windows: nie można jej usunąć.</value>
   </data>
   <data name="StartupProtectedWindowsService" xml:space="preserve">
-    <value>Usługa Windows: zarządzać opcjonalne w Security → Usługi.</value>
+    <value>Usługa systemu Windows: opcjonalnymi usługami zarządzaj w sekcji Zabezpieczenia → Usługi.</value>
   </data>
   <data name="DeviceGuardDetail" xml:space="preserve">
-    <value>VBS: {0} · Integralność pamięci skonfigurowana: {1} · Polityka: {2}</value>
+    <value>VBS: {0} · Skonfigurowana integralność pamięci: {1} · Zasady: {2}</value>
   </data>
   <data name="DeviceGuardNotRunning" xml:space="preserve">
     <value>Skonfigurowany, zatrzymany</value>
   </data>
   <data name="DeviceGuardLocked" xml:space="preserve">
-    <value>Włącz blokadę UEFI</value>
+    <value>Włączone z blokadą UEFI</value>
   </data>
   <data name="DeviceGuardUnlocked" xml:space="preserve">
     <value>Włączony bez blokady UEFI</value>
   </data>
-  <data name="CheckStatusPassed" xml:space="preserve"><value>Przeszedł</value></data>
+  <data name="CheckStatusPassed" xml:space="preserve"><value>Zaliczono</value></data>
   <data name="CheckStatusFailed" xml:space="preserve"><value>Wymaga uwagi.</value></data>
   <data name="CheckStatusUnknown" xml:space="preserve"><value>Stan niedostępny</value></data>
   <data name="ProtectionChecksTitle" xml:space="preserve"><value>Kontrole ochrony</value></data>
