@@ -183,6 +183,7 @@ public sealed class ShortcutService
             new ExternalTool { Name = "Wireshark", Description = L.Get("Tools:DescriptionCaptureAndInspectNetworkTrafficAndProtocols"), Category = "Network", WingetId = "WiresharkFoundation.Wireshark" },
             new ExternalTool { Name = "Nmap", Description = L.Get("Tools:DescriptionNetworkDiscoveryAndSecurityAuditing"), Category = "Network", DownloadUrl = "https://nmap.org/download.html" },
             new ExternalTool { Name = "WinSCP", Description = L.Get("Tools:DescriptionSecureFileTransferAndRemoteFileManagement"), Category = "Network", WingetId = "WinSCP.WinSCP" },
+            new ExternalTool { Name = "net-merge", Description = L.Get("Tools:DescriptionNetMerge"), Category = "Network", DownloadUrl = "https://github.com/net-merge/net-merge" },
 
             // Audio
             new ExternalTool { Name = "FxSound", Description = L.Get("Tools:DescriptionAudioEqualizerAndEnhancement"), Category = "Audio", WingetId = "FxSound.FxSound" },
