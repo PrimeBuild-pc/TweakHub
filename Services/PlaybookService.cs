@@ -97,6 +97,9 @@ public sealed class PlaybookService
                         notes.Add(L.Get("Scripts:Administrator"));
                     if (builtInTweak?.RequiresRestart == true) notes.Add(L.Get("UI:RestartRequired"));
                     if (builtInTweak == null && customTweak == null) errors.Add(L.Format("Scripts:PlaybookMissingReference", step.Name));
+                    if (StoreDistribution.IsStoreBuild && customTweak is not null
+                        && StoreRegistryPolicy.CustomViolation(customTweak.RegistryPath, customTweak.RegistryKey) is { } blocked)
+                        errors.Add(prefix + blocked);
                     break;
                 case PlaybookStepType.Winget:
                     try { UserDataService.ValidateWingetId(step.WingetId); }
@@ -340,6 +343,9 @@ public sealed class PlaybookService
         if (package?.Playbook is null || package.Version != 1) throw new InvalidDataException(L.Get("Scripts:PlaybookInvalid"));
         package.CustomTweaks ??= [];
         package.CustomScripts ??= [];
+        // Store build: a package cannot bring code; the elevated child only runs TweakHub's own operations.
+        if (StoreDistribution.IsStoreBuild && package.CustomScripts.Count > 0)
+            throw new InvalidDataException(L.Get("UI:StoreCustomScriptsLimited"));
         UserDataService.ValidatePlaybook(package.Playbook);
         foreach (var tweak in package.CustomTweaks) UserDataService.ValidateCustomTweak(tweak);
         foreach (var script in package.CustomScripts) UserDataService.ValidateCustomScript(script);
@@ -502,6 +508,7 @@ public sealed class PlaybookService
             return await TweakService.Instance.ApplyTweakAsync(builtIn[step.ReferenceId[8..]], step.TargetEnabled);
 
         var tweak = custom[step.ReferenceId[7..]];
+        StoreRegistryPolicy.EnsureCustomAllowed(tweak.RegistryPath, tweak.RegistryKey);
         var value = RegistryService.ParseData(tweak.ValueType, tweak.Data, out var kind);
         if (!step.TargetEnabled)
             return await RegistryService.Instance.RestoreValueAsync(new(tweak.RegistryPath, tweak.RegistryKey, value, kind));

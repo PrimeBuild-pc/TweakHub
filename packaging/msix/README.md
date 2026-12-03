@@ -33,11 +33,11 @@ Two independent builds were compared: all uncompressed entries, including execut
 
 ## Capabilities and Microsoft approval
 
-`runFullTrust`, `allowElevation`, `unvirtualizedResources` are explicitly declared. The app runs as a packaged classic desktop app. `mediumIL` describes the full-trust app type; it does not cancel the executable's UAC manifest or runtime elevation requests.
+`runFullTrust` and `unvirtualizedResources` are declared; `allowElevation` is not (removed after the 3 Dec 2026 certification report). The app runs as a packaged classic desktop app at medium integrity.
 
 - `runFullTrust`: required for the existing desktop application and child-process operations.
-- `allowElevation`: preserves the app's current launch/runtime elevation. Microsoft requires advance justification and approval under strict criteria. Follow the contact route in the official capability documentation; no approval or contact has been made by this build.
-- `unvirtualizedResources`: both RegistryWriteVirtualization and FileSystemWriteVirtualization are disabled. HKCU tweaks must affect the actual operating system rather than a private package hive; state and undo files must be visible to the existing elevated/non-elevated child processes and survive uninstall. This is another restricted capability requiring review; Microsoft explicitly warns approval is uncommon. Do not remove it merely to hide real behavior.
+- No `allowElevation`: the Store build never restarts TweakHub elevated (`Elevation.CanRestartElevated` is false). Each administrator operation starts one System32 tool (`reg.exe`, `powercfg.exe`, `powershell.exe` with a hash-checked script) through `runas`; that child runs without package identity.
+- `unvirtualizedResources`: Flexible Virtualization only. `ExcludedDirectory` `$(KnownFolder:LocalAppData)\TweakHub` and the HKCU `ExcludedKeys` listed in `StoreRegistryPolicy.UserKeys` (a test keeps the manifest and the list equal, another test checks that every built-in HKCU write is in it). Windows 11 (MinVersion) applies these lists; the `desktop6` switches are a fallback for older systems the package does not install on. Custom tweaks and playbooks are limited to the allowlist in `StoreRegistryPolicy`. Full justification: `docs/store-capability-justification.md`.
 
 System changes and external data persist after package removal. Uninstalling MSIX does not revert tweaks, power plans, downloaded tools, scheduled tasks or global backups. Restore the changes through the app first, save evidence/backups, then uninstall and reset the test VM.
 

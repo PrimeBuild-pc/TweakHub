@@ -24,6 +24,8 @@ public partial class ScriptEditorDialog : Window
         PowerShellRadio.IsChecked = script.Language == ScriptLanguage.PowerShell;
         CmdRadio.IsChecked = script.Language == ScriptLanguage.Cmd;
         AdminCheckBox.IsChecked = script.RequiresAdministrator;
+        // Store build: the user's own scripts never get administrator rights.
+        if (StoreDistribution.IsStoreBuild) AdminCheckBox.Visibility = Visibility.Collapsed;
         ContentTextBox.Text = script.Content;
     }
 

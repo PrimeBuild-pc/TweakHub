@@ -1,0 +1,41 @@
+=== verify LorenzoMassafra.TweakHub_2j208vxf88tt6 at 2026-12-03T18:43:53, build 10.0.26300.0 ===
+listed    real hive HKCU:\Control Panel\Mouse\TweakHubProbe = 1
+listed    real hive HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\TweakHubProbe = 1
+unlisted  real hive HKCU:\Control Panel\Keyboard\TweakHubProbe = <missing>
+unlisted  real hive HKCU:\Software\TweakHubProbeUnlisted\TweakHubProbe = <missing>
+unl-HKU   real hive HKCU:\Software\TweakHubProbeHku\TweakHubProbe = <missing>
+list-HKU  real hive HKCU:\Control Panel\Desktop\TweakHubProbeHku = 1
+child     real hive HKCU:\Software\TweakHubProbeChild\v = 1
+elevated  real hive HKLM:\SOFTWARE\TweakHubProbe\reg = 1
+elevated  real hive HKCU:\Software\Microsoft\Windows\CurrentVersion\Run\TweakHubProbeRestored = C:\Windows\System32\notepad.exe
+elevated  real hive HKCU:\Software\Microsoft\Windows\CurrentVersion\Run\TweakHubProbeDeleted = <missing>
+file registry-backup.json real path: True
+file undo.json real path: True
+new third-party folder file real: False
+existing cache file still at real path (delete virtualized if True): False
+new file in existing cache folder real: True
+private package hive exists: True
+in package LocalCache: \Packages\LorenzoMassafra.TweakHub_2j208vxf88tt6\LocalCache\Local\TweakHubProbeOther\new.txt
+  [probe 18:43:46] package identity: rc=0 name=LorenzoMassafra.TweakHub_1.9.0.0_x64__2j208vxf88tt6
+  [probe 18:43:46] integrity: Mandatory Label\Medium Mandatory Level Label S-1-16-8192 
+  [probe 18:43:46] write OK: HKCU:\Control Panel\Mouse\TweakHubProbe
+  [probe 18:43:46] write OK: HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\TweakHubProbe
+  [probe 18:43:46] write OK: HKCU:\Control Panel\Keyboard\TweakHubProbe
+  [probe 18:43:46] write OK: HKCU:\Software\TweakHubProbeUnlisted\TweakHubProbe
+  [probe 18:43:46] write OK: Registry::HKEY_USERS\S-1-5-21-1648155745-2364997572-1383098642-1000\Software\TweakHubProbeHku\TweakHubProbe
+  [probe 18:43:46] write OK: Registry::HKEY_USERS\S-1-5-21-1648155745-2364997572-1383098642-1000\Control Panel\Desktop\TweakHubProbeHku
+  [probe 18:43:46] wrote backup: C:\Users\NeuroTuneTest\AppData\Local\TweakHub\Store\Data\registry-backup.json
+  [probe 18:43:46] cache file deleted as seen inside: True
+  [plain 18:43:47] package identity: rc=15700 name=
+  [plain 18:43:48] integrity: Mandatory Label\Medium Mandatory Level Label S-1-16-8192 
+  [plain 18:43:48] wrote HKCU\Software\TweakHubProbeChild\v
+  [probe 18:43:48] non-elevated child exit: 0
+  [probe 18:43:49] elevated reg.exe exit: 0
+  [probe 18:43:50] elevated powercfg.exe exit: 0
+  [child 18:43:51] package identity: rc=15700 name=
+  [child 18:43:51] integrity: Mandatory Label\High Mandatory Level Label S-1-16-12288 
+  [child 18:43:51] child sees UI backup: True
+  [child 18:43:51] child wrote and deleted user Run values through HKEY_USERS
+  [probe 18:43:52] elevated powershell.exe exit: 0
+  [probe 18:43:52] UI sees child's undo record: True
+  [probe 18:43:52] probe done

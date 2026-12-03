@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.IO;
 using System.IO.Pipes;
 using System.Text;
+using TweakHub.Localization;
 using TweakHub.Models;
 
 namespace TweakHub.Services
@@ -100,6 +101,8 @@ namespace TweakHub.Services
         // The user's own scripts may import modules installed in their profile.
         public async Task<PowerShellResult> ExecuteCustomScriptAsync(CustomScript script, CancellationToken cancellationToken = default)
         {
+            if (StoreDistribution.IsStoreBuild && script.RequiresAdministrator)
+                return new PowerShellResult { Success = false, Error = L.Get("UI:StoreCustomScriptsLimited") };
             if (script.Language == ScriptLanguage.PowerShell)
                 return await ExecuteScriptAsync(script.Content, script.RequiresAdministrator,
                     TimeSpan.FromMinutes(15), cancellationToken, userModules: true);
