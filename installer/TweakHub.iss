@@ -71,17 +71,9 @@ Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: de
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchApp}"; Flags: nowait postinstall skipifsilent
 
 [UninstallDelete]
-Type: filesandordirs; Name: "{userappdata}\TweakHub"
 Type: filesandordirs; Name: "{app}\Apps"
-Type: filesandordirs; Name: "{localappdata}\TweakHub\Temp"
-Type: files; Name: "{localappdata}\TweakHub\pending-restarts.json"
-Type: files; Name: "{localappdata}\TweakHub\pending-restarts.json.*"
-Type: files; Name: "{localappdata}\TweakHub\usb-connectors.json"
-Type: files; Name: "{localappdata}\TweakHub\usb-connectors.json.*"
-Type: files; Name: "{localappdata}\TweakHub\crash.log"
 Type: files; Name: "{win}\Temp\TweakHub-Installed-????????????????????????????????.ps1"
 Type: files; Name: "{win}\Temp\TweakHub-Installed-????????????????????????????????.cmd"
-Type: dirifempty; Name: "{localappdata}\TweakHub"
 
 [Code]
 function InitializeUninstall(): Boolean;
@@ -89,4 +81,20 @@ begin
   Result := True;
   if not UninstallSilent() then
     Result := MsgBox(CustomMessage('RemoveData'), mbConfirmation, MB_OKCANCEL or MB_DEFBUTTON2) = IDOK;
+end;
+
+// [UninstallDelete] expands {userappdata} and {localappdata} at install time, so it would clean the account
+// that installed TweakHub. Expanding them here cleans the account that runs the uninstaller instead.
+procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
+var
+  Local: String;
+begin
+  if CurUninstallStep <> usPostUninstall then Exit;
+  DelTree(ExpandConstant('{userappdata}\TweakHub'), True, True, True);
+  Local := ExpandConstant('{localappdata}\TweakHub');
+  DelTree(Local + '\Temp', True, True, True);
+  DelTree(Local + '\pending-restarts.json*', False, True, False);
+  DelTree(Local + '\usb-connectors.json*', False, True, False);
+  DeleteFile(Local + '\crash.log');
+  RemoveDir(Local);
 end;
