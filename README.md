@@ -395,6 +395,10 @@ Generated binaries belong in Releases, not in Git.
  </picture>
 </a>
 
+## Contributors
+
+- **DariuszKu** — Polish (pl-PL) translation review.
+
 ## Support the project
 
 If TweakHub saves you time, you can support its development here:
