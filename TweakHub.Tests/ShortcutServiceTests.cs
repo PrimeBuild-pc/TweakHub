@@ -122,6 +122,7 @@ public class ShortcutServiceTests
     [TestCase("simplewall", "", "OSINT & Security", "Henry++.simplewall")]
     [TestCase("TinyWall", "https://tinywall.pados.hu/", "OSINT & Security")]
     [TestCase("Windows Firewall Control", "", "OSINT & Security", "BiniSoft.WindowsFirewallControl")]
+    [TestCase("net-merge", "https://github.com/net-merge/net-merge", "Network")]
     public void NewReferencesAreUniqueAndNeverRunScripts(string name, string url, string category, string wingetId = "")
     {
         var service = ShortcutService.Instance;
