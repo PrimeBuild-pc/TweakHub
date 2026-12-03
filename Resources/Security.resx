@@ -1026,4 +1026,116 @@ The current configuration is saved the first time so you can restore it.</value>
   <data name="CheckStatusFailed" xml:space="preserve"><value>Needs attention</value></data>
   <data name="CheckStatusUnknown" xml:space="preserve"><value>Status unavailable</value></data>
   <data name="ProtectionChecksTitle" xml:space="preserve"><value>Protection checks</value></data>
+  <data name="TabOutbound" xml:space="preserve">
+    <value>Outbound</value>
+  </data>
+  <data name="OutboundTitle" xml:space="preserve">
+    <value>Block outbound connections</value>
+  </data>
+  <data name="OutboundDescription" xml:space="preserve">
+    <value>Advanced and opt-in. Windows Firewall blocks every outbound connection except Windows essentials and the apps you allow. It can stop an unknown program, such as an infostealer, from sending data directly. Windows gives no prompt when it blocks an app: check Recently blocked.</value>
+  </data>
+  <data name="OutboundLimits" xml:space="preserve">
+    <value>Limits: it does not stop all malware. Malware running as administrator can change the firewall; code running through an allowed app (browser, script hosts) gets through; DNS stays allowed; existing allow rules stay valid; local theft or damage is not prevented. Remote access and VPN tools disconnect unless you allow them.</value>
+  </data>
+  <data name="OutboundStatusOn" xml:space="preserve">
+    <value>Status: outbound connections are blocked.</value>
+  </data>
+  <data name="OutboundStatusPending" xml:space="preserve">
+    <value>Status: blocked, waiting for your confirmation. It reverts automatically if not confirmed.</value>
+  </data>
+  <data name="OutboundStatusOff" xml:space="preserve">
+    <value>Status: off (Windows default).</value>
+  </data>
+  <data name="OutboundEnable" xml:space="preserve">
+    <value>Turn on</value>
+  </data>
+  <data name="OutboundDisable" xml:space="preserve">
+    <value>Turn off and restore</value>
+  </data>
+  <data name="OutboundAllowedTitle" xml:space="preserve">
+    <value>Allowed apps</value>
+  </data>
+  <data name="OutboundEssentials" xml:space="preserve">
+    <value>Always allowed: Windows services that run as system accounts (SYSTEM, Local Service, Network Service), such as Windows Update, Delivery Optimization, Windows Time and Microsoft Defender. Programs that run as your user, including malware without administrator rights, need an allow rule here. DNS and DHCP use the built-in Windows rules.</value>
+  </data>
+  <data name="OutboundAddApp" xml:space="preserve">
+    <value>Add app…</value>
+  </data>
+  <data name="OutboundRemove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="OutboundBlockedTitle" xml:space="preserve">
+    <value>Recently blocked</value>
+  </data>
+  <data name="OutboundBlockedDescription" xml:space="preserve">
+    <value>Outbound connections blocked in the last hour (Security event 5157). Nothing is allowed automatically.</value>
+  </data>
+  <data name="OutboundBlockedLoad" xml:space="preserve">
+    <value>Load (administrator)</value>
+  </data>
+  <data name="OutboundBlockedNone" xml:space="preserve">
+    <value>No blocked outbound connections in the last hour.</value>
+  </data>
+  <data name="OutboundBlockedDetails" xml:space="preserve">
+    <value>{0} blocked connections, last to {1}</value>
+  </data>
+  <data name="OutboundAllow" xml:space="preserve">
+    <value>Allow</value>
+  </data>
+  <data name="OutboundEnableConfirm" xml:space="preserve">
+    <value>Windows Firewall will block outbound connections on all networks, except Windows essentials and the apps you allowed. Browsers and other apps lose internet access until you allow them.
+
+After you turn it on, confirm within 60 seconds or it reverts automatically. Turn on?</value>
+  </data>
+  <data name="OutboundKeepTitle" xml:space="preserve">
+    <value>Keep this setting?</value>
+  </data>
+  <data name="OutboundKeepMessage" xml:space="preserve">
+    <value>Outbound connections are now blocked. If you do not choose Keep, Windows Firewall goes back to the previous setting at {0}, even if TweakHub closes.</value>
+  </data>
+  <data name="OutboundKeep" xml:space="preserve">
+    <value>Keep</value>
+  </data>
+  <data name="OutboundRevert" xml:space="preserve">
+    <value>Revert now</value>
+  </data>
+  <data name="OutboundAlreadyReverted" xml:space="preserve">
+    <value>The timed revert already ran: outbound connections are allowed again.</value>
+  </data>
+  <data name="OutboundExeFilter" xml:space="preserve">
+    <value>Programs (*.exe)|*.exe</value>
+  </data>
+  <data name="OutboundAllowConfirm" xml:space="preserve">
+    <value>Allow this program to connect to the internet?
+
+{0}</value>
+  </data>
+  <data name="OutboundWarnScriptHost" xml:space="preserve">
+    <value>Warning: script hosts and system hosts run other code. Allowing them lets scripts and malware connect through them.</value>
+  </data>
+  <data name="OutboundWarnUnsigned" xml:space="preserve">
+    <value>Warning: this program is in a folder your user account can write to and is not validly signed. Malware could replace it.</value>
+  </data>
+  <data name="OutboundWarnVersioned" xml:space="preserve">
+    <value>Warning: this path contains a version number. The rule stops matching after the app updates.</value>
+  </data>
+  <data name="OutboundRefuseOff" xml:space="preserve">
+    <value>Cannot turn on: Windows Firewall is off for at least one network profile.</value>
+  </data>
+  <data name="OutboundRefuseLocalRules" xml:space="preserve">
+    <value>Cannot turn on: a policy makes Windows Firewall ignore local rules, so the allow rules would not apply.</value>
+  </data>
+  <data name="OutboundRefusePolicy" xml:space="preserve">
+    <value>Cannot turn on: Windows Firewall is managed by Group Policy on this PC.</value>
+  </data>
+  <data name="OutboundRefuseThirdParty" xml:space="preserve">
+    <value>Cannot turn on: another firewall is registered ({0}). Use one firewall manager at a time.</value>
+  </data>
+  <data name="OutboundAlreadyBlocked" xml:space="preserve">
+    <value>Outbound connections are already blocked by another setting. TweakHub does not take over a block it did not set.</value>
+  </data>
+  <data name="OutboundOnlyLocalExe" xml:space="preserve">
+    <value>Choose a program file (.exe) on a local drive.</value>
+  </data>
 </root>

@@ -1026,4 +1026,116 @@ TweakHub は次のコマンドを管理者として実行します:
   <data name="CheckStatusFailed" xml:space="preserve"><value>要確認</value></data>
   <data name="CheckStatusUnknown" xml:space="preserve"><value>状態を取得できません</value></data>
   <data name="ProtectionChecksTitle" xml:space="preserve"><value>保護のチェック</value></data>
+  <data name="TabOutbound" xml:space="preserve">
+    <value>送信</value>
+  </data>
+  <data name="OutboundTitle" xml:space="preserve">
+    <value>送信接続をブロック</value>
+  </data>
+  <data name="OutboundDescription" xml:space="preserve">
+    <value>上級者向けのオプション機能です。Windows ファイアウォールが、Windows の必須サービスと許可したアプリ以外のすべての送信接続をブロックします。インフォスティーラーなどの不明なプログラムが直接データを送信するのを防げます。Windows はアプリをブロックしても通知しないため、「最近ブロックされたもの」を確認してください。</value>
+  </data>
+  <data name="OutboundLimits" xml:space="preserve">
+    <value>制限: すべてのマルウェアを止めるわけではありません。管理者として実行されるマルウェアはファイアウォールを変更できます。許可されたアプリ (ブラウザー、スクリプト ホスト) を経由するコードは通過します。DNS は許可されたままです。既存の許可ルールは有効なままです。ローカルでの盗難や損害は防げません。リモート アクセス ツールや VPN は、許可しない限り切断されます。</value>
+  </data>
+  <data name="OutboundStatusOn" xml:space="preserve">
+    <value>状態: 送信接続はブロックされています。</value>
+  </data>
+  <data name="OutboundStatusPending" xml:space="preserve">
+    <value>状態: ブロック中、確認待ちです。確認しない場合は自動的に元に戻ります。</value>
+  </data>
+  <data name="OutboundStatusOff" xml:space="preserve">
+    <value>状態: オフ (Windows の既定)。</value>
+  </data>
+  <data name="OutboundEnable" xml:space="preserve">
+    <value>オンにする</value>
+  </data>
+  <data name="OutboundDisable" xml:space="preserve">
+    <value>オフにして元に戻す</value>
+  </data>
+  <data name="OutboundAllowedTitle" xml:space="preserve">
+    <value>許可されたアプリ</value>
+  </data>
+  <data name="OutboundEssentials" xml:space="preserve">
+    <value>常に許可: システム アカウント (SYSTEM、Local Service、Network Service) で実行される Windows サービス (Windows Update、配信の最適化、Windows Time、Microsoft Defender など)。お使いのユーザーとして実行されるプログラム (管理者権限のないマルウェアを含む) には、ここで許可ルールが必要です。DNS と DHCP は Windows の組み込みルールを使用します。</value>
+  </data>
+  <data name="OutboundAddApp" xml:space="preserve">
+    <value>アプリを追加…</value>
+  </data>
+  <data name="OutboundRemove" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="OutboundBlockedTitle" xml:space="preserve">
+    <value>最近ブロックされたもの</value>
+  </data>
+  <data name="OutboundBlockedDescription" xml:space="preserve">
+    <value>過去 1 時間にブロックされた送信接続 (セキュリティ イベント 5157)。自動的に許可されるものはありません。</value>
+  </data>
+  <data name="OutboundBlockedLoad" xml:space="preserve">
+    <value>読み込む (管理者)</value>
+  </data>
+  <data name="OutboundBlockedNone" xml:space="preserve">
+    <value>過去 1 時間にブロックされた送信接続はありません。</value>
+  </data>
+  <data name="OutboundBlockedDetails" xml:space="preserve">
+    <value>ブロックされた接続 {0} 件、最後の接続先 {1}</value>
+  </data>
+  <data name="OutboundAllow" xml:space="preserve">
+    <value>許可</value>
+  </data>
+  <data name="OutboundEnableConfirm" xml:space="preserve">
+    <value>Windows ファイアウォールは、Windows の必須サービスと許可したアプリを除き、すべてのネットワークで送信接続をブロックします。ブラウザーやその他のアプリは、許可するまでインターネットに接続できなくなります。
+
+オンにした後 60 秒以内に確認しないと、自動的に元に戻ります。オンにしますか?</value>
+  </data>
+  <data name="OutboundKeepTitle" xml:space="preserve">
+    <value>この設定を維持しますか?</value>
+  </data>
+  <data name="OutboundKeepMessage" xml:space="preserve">
+    <value>送信接続はブロックされています。[維持] を選ばない場合、TweakHub が閉じられても {0} に Windows ファイアウォールは以前の設定に戻ります。</value>
+  </data>
+  <data name="OutboundKeep" xml:space="preserve">
+    <value>維持</value>
+  </data>
+  <data name="OutboundRevert" xml:space="preserve">
+    <value>今すぐ元に戻す</value>
+  </data>
+  <data name="OutboundAlreadyReverted" xml:space="preserve">
+    <value>自動復元はすでに実行されました。送信接続は再び許可されています。</value>
+  </data>
+  <data name="OutboundExeFilter" xml:space="preserve">
+    <value>プログラム (*.exe)|*.exe</value>
+  </data>
+  <data name="OutboundAllowConfirm" xml:space="preserve">
+    <value>このプログラムのインターネット接続を許可しますか?
+
+{0}</value>
+  </data>
+  <data name="OutboundWarnScriptHost" xml:space="preserve">
+    <value>警告: スクリプト ホストやシステム ホストは他のコードを実行します。許可すると、スクリプトやマルウェアがそれらを経由して接続できるようになります。</value>
+  </data>
+  <data name="OutboundWarnUnsigned" xml:space="preserve">
+    <value>警告: このプログラムはお使いのアカウントが書き込めるフォルダーにあり、有効な署名がありません。マルウェアに置き換えられる可能性があります。</value>
+  </data>
+  <data name="OutboundWarnVersioned" xml:space="preserve">
+    <value>警告: このパスにはバージョン番号が含まれています。アプリの更新後はルールが一致しなくなります。</value>
+  </data>
+  <data name="OutboundRefuseOff" xml:space="preserve">
+    <value>オンにできません: 少なくとも 1 つのネットワーク プロファイルで Windows ファイアウォールがオフになっています。</value>
+  </data>
+  <data name="OutboundRefuseLocalRules" xml:space="preserve">
+    <value>オンにできません: ポリシーにより Windows ファイアウォールがローカル ルールを無視するため、許可ルールが適用されません。</value>
+  </data>
+  <data name="OutboundRefusePolicy" xml:space="preserve">
+    <value>オンにできません: この PC の Windows ファイアウォールはグループ ポリシーで管理されています。</value>
+  </data>
+  <data name="OutboundRefuseThirdParty" xml:space="preserve">
+    <value>オンにできません: 別のファイアウォールが登録されています ({0})。ファイアウォール管理ツールは 1 つだけ使用してください。</value>
+  </data>
+  <data name="OutboundAlreadyBlocked" xml:space="preserve">
+    <value>送信接続は別の設定によってすでにブロックされています。TweakHub は自分で設定していないブロックを引き継ぎません。</value>
+  </data>
+  <data name="OutboundOnlyLocalExe" xml:space="preserve">
+    <value>ローカル ドライブ上のプログラム ファイル (.exe) を選択してください。</value>
+  </data>
 </root>

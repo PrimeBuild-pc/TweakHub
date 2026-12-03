@@ -29,7 +29,7 @@ public sealed class UserDataService
     private static readonly string[] UndoDataFiles =
         ["registry-backup.json", "power-backup.json", "dns-backup.json",
          "disabled-devices.json", "disabled-services.json", "third-party-consent.json", "network-adapters.json",
-         "hibernation-backup.json", "optional-services.json", "applied-tweaks.json"];
+         "hibernation-backup.json", "optional-services.json", "applied-tweaks.json", "outbound-firewall.json"];
     private const string LegacyWindowsUpdateBackup = "windows-update-backup.json";
     private const string StartupBackupFolder = "startup-backups";
 

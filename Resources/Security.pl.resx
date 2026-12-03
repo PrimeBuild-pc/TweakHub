@@ -1026,4 +1026,116 @@ Bieżąca konfiguracja jest zapisywana za pierwszym razem, więc możesz ją prz
   <data name="CheckStatusFailed" xml:space="preserve"><value>Wymaga uwagi.</value></data>
   <data name="CheckStatusUnknown" xml:space="preserve"><value>Stan niedostępny</value></data>
   <data name="ProtectionChecksTitle" xml:space="preserve"><value>Kontrole ochrony</value></data>
+  <data name="TabOutbound" xml:space="preserve">
+    <value>Ruch wychodzący</value>
+  </data>
+  <data name="OutboundTitle" xml:space="preserve">
+    <value>Blokuj połączenia wychodzące</value>
+  </data>
+  <data name="OutboundDescription" xml:space="preserve">
+    <value>Opcja zaawansowana, włączana ręcznie. Zapora Windows blokuje wszystkie połączenia wychodzące oprócz niezbędnych usług Windows i aplikacji, na które zezwolisz. Może powstrzymać nieznany program, np. infostealer, przed bezpośrednim wysłaniem danych. Windows nie wyświetla monitu, gdy blokuje aplikację: sprawdzaj sekcję Ostatnio zablokowane.</value>
+  </data>
+  <data name="OutboundLimits" xml:space="preserve">
+    <value>Ograniczenia: nie zatrzymuje całego złośliwego oprogramowania. Złośliwy kod uruchomiony jako administrator może zmienić zaporę; kod działający przez dozwoloną aplikację (przeglądarkę, hosty skryptów) przejdzie; DNS pozostaje dozwolony; istniejące reguły zezwalające nadal działają; nie chroni przed lokalną kradzieżą ani uszkodzeniem. Narzędzia zdalnego dostępu i VPN rozłączą się, jeśli na nie nie zezwolisz.</value>
+  </data>
+  <data name="OutboundStatusOn" xml:space="preserve">
+    <value>Stan: połączenia wychodzące są blokowane.</value>
+  </data>
+  <data name="OutboundStatusPending" xml:space="preserve">
+    <value>Stan: zablokowane, czeka na potwierdzenie. Bez potwierdzenia zmiana zostanie automatycznie cofnięta.</value>
+  </data>
+  <data name="OutboundStatusOff" xml:space="preserve">
+    <value>Stan: wyłączone (ustawienie domyślne Windows).</value>
+  </data>
+  <data name="OutboundEnable" xml:space="preserve">
+    <value>Włącz</value>
+  </data>
+  <data name="OutboundDisable" xml:space="preserve">
+    <value>Wyłącz i przywróć</value>
+  </data>
+  <data name="OutboundAllowedTitle" xml:space="preserve">
+    <value>Dozwolone aplikacje</value>
+  </data>
+  <data name="OutboundEssentials" xml:space="preserve">
+    <value>Zawsze dozwolone: usługi Windows działające na kontach systemowych (SYSTEM, Usługa lokalna, Usługa sieciowa), np. Windows Update, Optymalizacja dostarczania, Czas systemu Windows i Microsoft Defender. Programy działające na Twoim koncie, w tym złośliwe oprogramowanie bez uprawnień administratora, potrzebują tutaj reguły zezwalającej. DNS i DHCP korzystają z wbudowanych reguł Windows.</value>
+  </data>
+  <data name="OutboundAddApp" xml:space="preserve">
+    <value>Dodaj aplikację…</value>
+  </data>
+  <data name="OutboundRemove" xml:space="preserve">
+    <value>Usuń</value>
+  </data>
+  <data name="OutboundBlockedTitle" xml:space="preserve">
+    <value>Ostatnio zablokowane</value>
+  </data>
+  <data name="OutboundBlockedDescription" xml:space="preserve">
+    <value>Połączenia wychodzące zablokowane w ostatniej godzinie (zdarzenie zabezpieczeń 5157). Nic nie jest dopuszczane automatycznie.</value>
+  </data>
+  <data name="OutboundBlockedLoad" xml:space="preserve">
+    <value>Wczytaj (administrator)</value>
+  </data>
+  <data name="OutboundBlockedNone" xml:space="preserve">
+    <value>Brak zablokowanych połączeń wychodzących w ostatniej godzinie.</value>
+  </data>
+  <data name="OutboundBlockedDetails" xml:space="preserve">
+    <value>Zablokowane połączenia: {0}, ostatnie do {1}</value>
+  </data>
+  <data name="OutboundAllow" xml:space="preserve">
+    <value>Zezwól</value>
+  </data>
+  <data name="OutboundEnableConfirm" xml:space="preserve">
+    <value>Zapora Windows zablokuje połączenia wychodzące we wszystkich sieciach, z wyjątkiem niezbędnych usług Windows i dozwolonych aplikacji. Przeglądarki i inne aplikacje stracą dostęp do internetu, dopóki na nie nie zezwolisz.
+
+Po włączeniu potwierdź w ciągu 60 sekund, w przeciwnym razie zmiana zostanie cofnięta. Włączyć?</value>
+  </data>
+  <data name="OutboundKeepTitle" xml:space="preserve">
+    <value>Zachować to ustawienie?</value>
+  </data>
+  <data name="OutboundKeepMessage" xml:space="preserve">
+    <value>Połączenia wychodzące są teraz blokowane. Jeśli nie wybierzesz Zachowaj, Zapora Windows wróci do poprzedniego ustawienia o {0}, nawet jeśli TweakHub zostanie zamknięty.</value>
+  </data>
+  <data name="OutboundKeep" xml:space="preserve">
+    <value>Zachowaj</value>
+  </data>
+  <data name="OutboundRevert" xml:space="preserve">
+    <value>Cofnij teraz</value>
+  </data>
+  <data name="OutboundAlreadyReverted" xml:space="preserve">
+    <value>Automatyczne cofnięcie już nastąpiło: połączenia wychodzące są znowu dozwolone.</value>
+  </data>
+  <data name="OutboundExeFilter" xml:space="preserve">
+    <value>Programy (*.exe)|*.exe</value>
+  </data>
+  <data name="OutboundAllowConfirm" xml:space="preserve">
+    <value>Zezwolić temu programowi na łączenie się z internetem?
+
+{0}</value>
+  </data>
+  <data name="OutboundWarnScriptHost" xml:space="preserve">
+    <value>Uwaga: hosty skryptów i hosty systemowe uruchamiają inny kod. Zezwolenie na nie pozwala skryptom i złośliwemu oprogramowaniu łączyć się przez nie.</value>
+  </data>
+  <data name="OutboundWarnUnsigned" xml:space="preserve">
+    <value>Uwaga: ten program znajduje się w folderze, do którego Twoje konto może zapisywać, i nie ma prawidłowego podpisu. Złośliwe oprogramowanie mogłoby go podmienić.</value>
+  </data>
+  <data name="OutboundWarnVersioned" xml:space="preserve">
+    <value>Uwaga: ta ścieżka zawiera numer wersji. Reguła przestanie pasować po aktualizacji aplikacji.</value>
+  </data>
+  <data name="OutboundRefuseOff" xml:space="preserve">
+    <value>Nie można włączyć: Zapora Windows jest wyłączona w co najmniej jednym profilu sieciowym.</value>
+  </data>
+  <data name="OutboundRefuseLocalRules" xml:space="preserve">
+    <value>Nie można włączyć: zasada powoduje, że Zapora Windows ignoruje reguły lokalne, więc reguły zezwalające nie zadziałają.</value>
+  </data>
+  <data name="OutboundRefusePolicy" xml:space="preserve">
+    <value>Nie można włączyć: Zapora Windows na tym komputerze jest zarządzana przez zasady grupy.</value>
+  </data>
+  <data name="OutboundRefuseThirdParty" xml:space="preserve">
+    <value>Nie można włączyć: zarejestrowana jest inna zapora ({0}). Używaj jednego menedżera zapory naraz.</value>
+  </data>
+  <data name="OutboundAlreadyBlocked" xml:space="preserve">
+    <value>Połączenia wychodzące są już blokowane przez inne ustawienie. TweakHub nie przejmuje blokady, której sam nie ustawił.</value>
+  </data>
+  <data name="OutboundOnlyLocalExe" xml:space="preserve">
+    <value>Wybierz plik programu (.exe) na dysku lokalnym.</value>
+  </data>
 </root>
