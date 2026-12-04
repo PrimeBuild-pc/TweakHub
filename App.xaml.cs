@@ -60,6 +60,12 @@ public partial class App : Application
                 restarting ? TimeSpan.FromSeconds(10) : TimeSpan.Zero);
             if (_dataLock is null)
             {
+                // Clicking the icon again while TweakHub opens (slow first start) or sits behind other windows.
+                if (!restarting && await ActivateRunningInstanceAsync())
+                {
+                    Shutdown();
+                    return;
+                }
                 ShowStartupFailure("UI:DataDirectoryInUse");
                 return;
             }
@@ -92,6 +98,31 @@ public partial class App : Application
         MainWindow = new MainWindow();
         MainWindow.Show();
     }
+
+    /// <summary>Brings the TweakHub that holds the data folder to the front; true when one is running.</summary>
+    // shortcut: matches by process name, not data folder; two TweakHub copies with different folders open at once may raise the other one.
+    private static async Task<bool> ActivateRunningInstanceAsync()
+    {
+        // A first start on a slow PC can take seconds before the other instance has a window to raise.
+        for (var attempt = 0; attempt < 50; attempt++)
+        {
+            foreach (var other in Process.GetProcessesByName(Process.GetCurrentProcess().ProcessName))
+                using (other)
+                {
+                    var window = other.Id == Environment.ProcessId ? IntPtr.Zero : other.MainWindowHandle;
+                    if (window == IntPtr.Zero) continue;
+                    if (IsIconic(window)) ShowWindow(window, 9 /* SW_RESTORE */);
+                    SetForegroundWindow(window);
+                    return true;
+                }
+            await Task.Delay(200);
+        }
+        return false;
+    }
+
+    [DllImport("user32.dll")] private static extern bool SetForegroundWindow(IntPtr window);
+    [DllImport("user32.dll")] private static extern bool ShowWindow(IntPtr window, int command);
+    [DllImport("user32.dll")] private static extern bool IsIconic(IntPtr window);
 
     private void ShowStartupFailure(string message)
     {

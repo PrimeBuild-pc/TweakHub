@@ -15,6 +15,10 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        // 1400x900 is taller than a 1366x768 laptop screen: centred, the title bar would open above the screen edge.
+        // shortcut: fits the primary monitor's work area, where CenterScreen usually opens it.
+        Width = Math.Min(Width, SystemParameters.WorkArea.Width);
+        Height = Math.Min(Height, SystemParameters.WorkArea.Height);
         Loaded += MainWindow_Loaded;
         // Cached pages need no journal: drop it so visited pages are not held twice.
         MainFrame.Navigated += (_, _) => { while (MainFrame.CanGoBack) MainFrame.RemoveBackEntry(); };
