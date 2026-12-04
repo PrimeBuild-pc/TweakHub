@@ -1138,4 +1138,75 @@ After you turn it on, confirm within 60 seconds or it reverts automatically. Tur
   <data name="OutboundOnlyLocalExe" xml:space="preserve">
     <value>Choose a program file (.exe) on a local drive.</value>
   </data>
+  <data name="TabBrowsers" xml:space="preserve">
+    <value>Browsers</value>
+  </data>
+  <data name="BrowsersTitle" xml:space="preserve">
+    <value>Browser hardening</value>
+  </data>
+  <data name="BrowsersDescription" xml:space="preserve">
+    <value>Installs privacy extensions and applies privacy, security and performance policies to the Chromium browsers on this PC. Every change is backed up and can be removed here. Restart the browser to apply.</value>
+  </data>
+  <data name="BrowsersNone" xml:space="preserve">
+    <value>No Chromium browser found (Chrome, Edge, Brave, Vivaldi, Chromium).</value>
+  </data>
+  <data name="BrowsersExtensionsNote" xml:space="preserve">
+    <value>Install adds the extension from the Chrome Web Store through the browser's ExtensionInstallForcelist policy: the browser shows "Managed by your organization" and the extension cannot be disabled until you remove it here. Store page installs it the normal way instead. uBlock Origin, ClearURLs and Decentraleyes are Manifest V2 extensions that Chromium browsers no longer run.</value>
+  </data>
+  <data name="BrowserExtInstall" xml:space="preserve">
+    <value>Install</value>
+  </data>
+  <data name="BrowserExtRemove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="BrowserExtStore" xml:space="preserve">
+    <value>Store page</value>
+  </data>
+  <data name="BrowserExtProject" xml:space="preserve">
+    <value>Project page</value>
+  </data>
+  <data name="BrowserExtNotInstalled" xml:space="preserve">
+    <value>Not installed</value>
+  </data>
+  <data name="BrowserExtByTweakHub" xml:space="preserve">
+    <value>Installed by TweakHub</value>
+  </data>
+  <data name="BrowserExtElsewhere" xml:space="preserve">
+    <value>Installed by another policy</value>
+  </data>
+  <data name="BrowserManualInstall" xml:space="preserve">
+    <value>This browser cannot use the Chrome Web Store updater: install extensions by hand from the project page.</value>
+  </data>
+  <data name="BrowserInstallConfirm" xml:space="preserve">
+    <value>Install {0} in {1}?
+
+TweakHub adds this policy value:
+{2}
+
+The browser shows "Managed by your organization" and installs the extension at its next start. Remove it here to undo.</value>
+  </data>
+  <data name="BrowserRemoveConfirm" xml:space="preserve">
+    <value>Remove {0} from {1}? TweakHub deletes the policy value it added, and the browser uninstalls the extension at its next start.</value>
+  </data>
+  <data name="BrowserActionFailed" xml:space="preserve">
+    <value>The change was not applied. The administrator prompt may have been cancelled, or the value was changed outside TweakHub.</value>
+  </data>
+  <data name="BrowserPoliciesTitle" xml:space="preserve">
+    <value>Browser policies</value>
+  </data>
+  <data name="BrowserPolicyApplied" xml:space="preserve">
+    <value>Applied</value>
+  </data>
+  <data name="BrowserPolicyNotApplied" xml:space="preserve">
+    <value>Not applied</value>
+  </data>
+  <data name="BrowserPolicyPartial" xml:space="preserve">
+    <value>Partially applied</value>
+  </data>
+  <data name="BrowserPolicyConfirm" xml:space="preserve">
+    <value>{0}
+
+These values will be written. Restart the browser to apply them.
+{1}</value>
+  </data>
 </root>

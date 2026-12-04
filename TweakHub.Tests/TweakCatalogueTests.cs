@@ -45,6 +45,7 @@ public class TweakCatalogueTests
             "disable_bing_search",
             "browser_privacy_policies",
             "browser_no_background",
+            "browser_security_policies",
             "disable_windows_search",
             "disable_fast_startup",
             "power_policy_no_auto_sleep",
@@ -82,7 +83,7 @@ public class TweakCatalogueTests
     [Test]
     public void BrowserTweaksWriteOnlyBrowserPolicyKeys()
     {
-        foreach (var id in new[] { "browser_privacy_policies", "browser_no_background" })
+        foreach (var id in new[] { "browser_privacy_policies", "browser_no_background", "browser_security_policies" })
         {
             var changes = TweakService.GetCompositeRegistryChanges(id);
             Assert.That(changes, Is.Not.Empty, id);

@@ -489,6 +489,18 @@ namespace TweakHub.Services
                 RiskLevel = 1
             });
 
+            category.Tweaks.Add(new PerformanceTweak
+            {
+                Id = "browser_security_policies",
+                Name = L.Get("Tweaks:CategoryOrTweakNameBrowserSecurity"),
+                Description = L.Get("Tweaks:CategoryOrTweakDescriptionBrowserSecurity"),
+                Type = TweakType.Registry,
+                RegistryPath = ChromePolicies,
+                RegistryKey = "BlockExternalExtensions",
+                EnabledValue = 1,
+                RiskLevel = 2
+            });
+
             TweakCategories.Add(category);
         }
 
@@ -760,33 +772,62 @@ namespace TweakHub.Services
         private const string EdgePolicies = @"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge";
         private const string BravePolicies = @"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave";
         private const string FirefoxPolicies = @"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Mozilla\Firefox";
+        private const string VivaldiPolicies = @"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Vivaldi";
+        private const string ChromiumPolicies = @"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Chromium";
+        // Google-built Chromium policies; Edge has its own names, so it is listed separately.
+        private static readonly string[] ChromiumFamily = [ChromePolicies, BravePolicies, VivaldiPolicies, ChromiumPolicies];
+
+        private static IEnumerable<RegistryValueChange> ForChromiumFamily(string valueName, object value,
+            Microsoft.Win32.RegistryValueKind kind = Microsoft.Win32.RegistryValueKind.DWord) =>
+            ChromiumFamily.Select(key => new RegistryValueChange(key, valueName, value, kind));
 
         private static readonly RegistryValueChange[] BrowserPrivacyPolicies =
         [
-            new(ChromePolicies, "MetricsReportingEnabled", 0),
-            new(ChromePolicies, "UrlKeyedAnonymizedDataCollectionEnabled", 0),
+            .. ForChromiumFamily("MetricsReportingEnabled", 0),
+            .. ForChromiumFamily("BlockThirdPartyCookies", 1),
+            .. ForChromiumFamily("UrlKeyedAnonymizedDataCollectionEnabled", 0),
+            .. ForChromiumFamily("SafeBrowsingExtendedReportingEnabled", 0),
+            .. ForChromiumFamily("DomainReliabilityAllowed", 0),
+            .. ForChromiumFamily("SpellCheckServiceEnabled", 0),
+            .. ForChromiumFamily("PrivacySandboxPromptEnabled", 0),
+            .. ForChromiumFamily("PrivacySandboxAdTopicsEnabled", 0),
+            .. ForChromiumFamily("PrivacySandboxSiteEnabledAdsEnabled", 0),
+            .. ForChromiumFamily("PrivacySandboxAdMeasurementEnabled", 0),
             new(ChromePolicies, "FeedbackSurveysEnabled", 0),
             new(ChromePolicies, "AlternateErrorPagesEnabled", 0),
-            new(ChromePolicies, "BlockThirdPartyCookies", 1),
             new(EdgePolicies, "DiagnosticData", 0),
             new(EdgePolicies, "PersonalizationReportingEnabled", 0),
             new(EdgePolicies, "EdgeShoppingAssistantEnabled", 0),
+            new(EdgePolicies, "ShowRecommendationsEnabled", 0),
             new(EdgePolicies, "BlockThirdPartyCookies", 1),
-            new(BravePolicies, "MetricsReportingEnabled", 0),
             new(BravePolicies, "BraveP3AEnabled", 0),
             new(BravePolicies, "BraveStatsPingEnabled", 0),
-            new(BravePolicies, "BlockThirdPartyCookies", 1),
             new(FirefoxPolicies, "DisableTelemetry", 1),
             new(FirefoxPolicies, "DisableFirefoxStudies", 1)
         ];
 
         private static readonly RegistryValueChange[] BrowserBackgroundPolicies =
         [
-            new(ChromePolicies, "BackgroundModeEnabled", 0),
+            .. ForChromiumFamily("BackgroundModeEnabled", 0),
+            new(ChromePolicies, "HighEfficiencyModeEnabled", 1),
+            new(BravePolicies, "HighEfficiencyModeEnabled", 1),
+            new(VivaldiPolicies, "HighEfficiencyModeEnabled", 1),
             new(EdgePolicies, "BackgroundModeEnabled", 0),
             new(EdgePolicies, "StartupBoostEnabled", 0),
-            new(EdgePolicies, "SleepingTabsEnabled", 1),
-            new(BravePolicies, "BackgroundModeEnabled", 0)
+            new(EdgePolicies, "SleepingTabsEnabled", 1)
+        ];
+
+        private static readonly RegistryValueChange[] BrowserSecurityPolicies =
+        [
+            .. ForChromiumFamily("DnsOverHttpsMode", "automatic", Microsoft.Win32.RegistryValueKind.String),
+            .. ForChromiumFamily("HttpsUpgradesEnabled", 1),
+            .. ForChromiumFamily("BlockExternalExtensions", 1),
+            new(ChromePolicies, "PasswordLeakDetectionEnabled", 1),
+            new(EdgePolicies, "DnsOverHttpsMode", "automatic", Microsoft.Win32.RegistryValueKind.String),
+            new(EdgePolicies, "BlockExternalExtensions", 1),
+            new(EdgePolicies, "SmartScreenEnabled", 1),
+            new(EdgePolicies, "SmartScreenPuaEnabled", 1),
+            new(EdgePolicies, "TyposquattingCheckerEnabled", 1)
         ];
 
         internal static IReadOnlyList<RegistryValueChange> GetCompositeRegistryChanges(string id) => id switch
@@ -805,6 +846,7 @@ namespace TweakHub.Services
             "optimize_flip_model" => FlipModelChanges(),
             "browser_privacy_policies" => BrowserPrivacyPolicies,
             "browser_no_background" => BrowserBackgroundPolicies,
+            "browser_security_policies" => BrowserSecurityPolicies,
             _ => []
         };
 

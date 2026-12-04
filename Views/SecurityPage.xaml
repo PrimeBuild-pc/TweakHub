@@ -341,6 +341,10 @@
                 <local:PolicyView/>
             </TabItem>
 
+            <TabItem Header="{loc:Loc Security:TabBrowsers}">
+                <local:BrowserHardeningView/>
+            </TabItem>
+
             <TabItem Header="{loc:Loc Security:TabOutbound}">
                 <local:OutboundFirewallView/>
             </TabItem>

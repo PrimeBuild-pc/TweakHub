@@ -871,18 +871,24 @@ TweakHub восстанавливает захваченное исходное 
     <value>Браузеры</value>
   </data>
   <data name="CategoryOrTweakDescriptionBrowsers" xml:space="preserve">
-    <value>Политики для всего компьютера в Chrome, Edge, Brave и Firefox. Браузеры будут показывать "Управляется вашей организацией". Перезапустите браузер, чтобы применить их.</value>
+    <value>Политики для всего компьютера в Chrome, Edge, Brave, Vivaldi, Chromium и Firefox. Браузеры затем показывают «Управляется вашей организацией». Перезапустите браузер, чтобы применить их.</value>
   </data>
   <data name="CategoryOrTweakNameBrowserPrivacy" xml:space="preserve">
     <value>Ограничить телеметрию и отслеживание в браузерах</value>
   </data>
   <data name="CategoryOrTweakDescriptionBrowserPrivacy" xml:space="preserve">
-    <value>Отключает отчёты об использовании и сбоях, опросы и сбор URL в Chrome, Edge и Brave, помощника по покупкам в Edge, а также телеметрию и исследования Firefox. Блокирует сторонние файлы cookie в Chrome, Edge и Brave, из-за чего может не работать вход на некоторых сайтах и встроенное содержимое.</value>
+    <value>Отключает отчёты об использовании и сбоях, опросы, сбор URL, расширенные отчёты Безопасного просмотра, облачную проверку орфографии и рекламные функции Privacy Sandbox в Chrome, Brave, Vivaldi и Chromium, диагностические данные, рекомендации и помощника по покупкам в Edge, а также телеметрию и исследования Firefox. Блокирует сторонние файлы cookie в браузерах Chromium, из-за чего может не работать вход на некоторых сайтах и встроенное содержимое.</value>
   </data>
   <data name="CategoryOrTweakNameBrowserNoBackground" xml:space="preserve">
     <value>Запретить браузерам работать в фоне</value>
   </data>
   <data name="CategoryOrTweakDescriptionBrowserNoBackground" xml:space="preserve">
-    <value>Chrome, Edge и Brave закрываются после последнего окна, Edge не запускается заранее при входе и переводит неактивные вкладки в спящий режим для экономии памяти.</value>
+    <value>Chrome, Edge, Brave, Vivaldi и Chromium перестают работать после закрытия последнего окна, Edge больше не загружается заранее при входе, а неактивные вкладки усыпляются для экономии памяти (спящие вкладки Edge, экономия памяти в Chrome, Brave и Vivaldi).</value>
+  </data>
+  <data name="CategoryOrTweakNameBrowserSecurity" xml:space="preserve">
+    <value>Усилить защиту браузеров</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionBrowserSecurity" xml:space="preserve">
+    <value>Chrome, Edge, Brave, Vivaldi и Chromium используют DNS через HTTPS, если DNS-провайдер его поддерживает, переводят страницы на HTTPS и блокируют расширения, которые другие программы устанавливают в обход магазина браузера. Chrome предупреждает об утёкших паролях; в Edge остаются включены SmartScreen, блокировка потенциально нежелательных приложений и проверка опечаток в адресах.</value>
   </data>
 </root>

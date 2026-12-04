@@ -919,18 +919,24 @@ On Home you can still pause updates for up to 5 weeks in Settings &gt; Windows U
     <value>Browsers</value>
   </data>
   <data name="CategoryOrTweakDescriptionBrowsers" xml:space="preserve">
-    <value>Machine-wide policies for Chrome, Edge, Brave and Firefox. Browsers then show "Managed by your organization". Restart the browser to apply.</value>
+    <value>Machine-wide policies for Chrome, Edge, Brave, Vivaldi, Chromium and Firefox. Browsers then show "Managed by your organization". Restart the browser to apply.</value>
   </data>
   <data name="CategoryOrTweakNameBrowserPrivacy" xml:space="preserve">
     <value>Limit browser telemetry and tracking</value>
   </data>
   <data name="CategoryOrTweakDescriptionBrowserPrivacy" xml:space="preserve">
-    <value>Turns off usage and crash reporting, surveys and URL data collection in Chrome, Edge and Brave, Edge's shopping assistant, and Firefox telemetry and studies. Blocks third-party cookies in Chrome, Edge and Brave, which can break some sign-ins and embedded content.</value>
+    <value>Turns off usage and crash reporting, surveys, URL data collection, Safe Browsing extended reporting, cloud spell check and Privacy Sandbox ad features in Chrome, Brave, Vivaldi and Chromium, Edge diagnostic data, recommendations and shopping assistant, and Firefox telemetry and studies. Blocks third-party cookies in the Chromium browsers, which can break some sign-ins and embedded content.</value>
   </data>
   <data name="CategoryOrTweakNameBrowserNoBackground" xml:space="preserve">
     <value>Stop browsers running in the background</value>
   </data>
   <data name="CategoryOrTweakDescriptionBrowserNoBackground" xml:space="preserve">
-    <value>Chrome, Edge and Brave stop running after their last window closes, Edge stops preloading at sign-in, and Edge puts inactive tabs to sleep to save memory.</value>
+    <value>Chrome, Edge, Brave, Vivaldi and Chromium stop running after their last window closes, Edge stops preloading at sign-in, and inactive tabs are put to sleep to save memory (Edge sleeping tabs, Memory Saver in Chrome, Brave and Vivaldi).</value>
+  </data>
+  <data name="CategoryOrTweakNameBrowserSecurity" xml:space="preserve">
+    <value>Harden browser security</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionBrowserSecurity" xml:space="preserve">
+    <value>Chrome, Edge, Brave, Vivaldi and Chromium use DNS over HTTPS when the DNS provider supports it, upgrade pages to HTTPS, and block extensions that other programs install outside the browser's store. Chrome warns about leaked passwords; Edge keeps SmartScreen, potentially unwanted app blocking and the typosquatting checker on.</value>
   </data>
 </root>
