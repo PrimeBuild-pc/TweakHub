@@ -151,6 +151,26 @@ public class LinkServiceTests
     private static PnpDeviceInfo Usb(string id, string parent, int port, string cls = "USB", string busName = "", string service = "") =>
         new(id, "", cls, "OK", true, 0, parent, service, "") { Address = port, BusName = busName };
 
+    [TestCase("43EE", LinkAttach.Chipset)]
+    [TestCase("149C", LinkAttach.Cpu)]
+    public void UsbUsesChipsetControllerIdWhenPnpBypassesTheChipsetSwitch(string deviceId, LinkAttach expected)
+    {
+        const string port = @"PCI\VEN_1022&DEV_1483\port";
+        const string root = @"USB\ROOT_HUB30\test";
+        var controller = $@"PCI\VEN_1022&DEV_{deviceId}\xhci";
+        List<PnpDeviceInfo> devices =
+        [
+            Pci(port, RootComplex),
+            Pci(controller, port, "USB"),
+            Usb(root, controller, 0),
+            Usb(@"USB\VID_1234&PID_5678\test", root, 1)
+        ];
+
+        var check = LinkService.Evaluate(devices, new Dictionary<string, (int, int)>(), NoUsb, "", "").Usb.Single();
+
+        Assert.That(check.Attach, Is.EqualTo(expected));
+    }
+
     [TestCase("ASMedia", "ASM107x", "ASMedia · ASM107x")]
     [TestCase("ASMedia", "ASMedia Hub", "ASMedia Hub")]
     [TestCase("", "", "ASM107x")]
