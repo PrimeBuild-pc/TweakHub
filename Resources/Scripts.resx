@@ -189,6 +189,21 @@
   <data name="empty_standby_list_Confirmation" xml:space="preserve">
     <value>Cached RAM is released automatically when applications need it. Emptying it routinely does not improve FPS or PC performance and can make games load more slowly. Continue only for a documented standby-list problem.</value>
   </data>
+  <data name="battery_health_Name" xml:space="preserve">
+    <value>Battery Health Test</value>
+  </data>
+  <data name="battery_health_Description" xml:space="preserve">
+    <value>Cross-checks the firmware capacity and charge cycles with a 60-second idle and full-load measurement on battery, then gives a health score. Useful to check a used laptop.</value>
+  </data>
+  <data name="battery_health_Category" xml:space="preserve">
+    <value>Diagnostics</value>
+  </data>
+  <data name="battery_health_Execute" xml:space="preserve">
+    <value>Run Test</value>
+  </data>
+  <data name="battery_health_Confirmation" xml:space="preserve">
+    <value>The charger must be unplugged for the load test: the CPU runs at full load for about 45 seconds and uses a little charge. With the charger connected only the capacity and cycle data are checked.</value>
+  </data>
   <data name="remove_windows_ai_Name" xml:space="preserve">
     <value>Windows AI - Disable and Remove</value>
   </data>

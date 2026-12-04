@@ -135,6 +135,10 @@ namespace TweakHub.Views
                 L.Get("Scripts:empty_standby_list_Description"),
                 L.Get("Scripts:empty_standby_list_Category"), L.Get("Scripts:empty_standby_list_Execute"),
                 L.Get("Scripts:empty_standby_list_Confirmation")),
+            new("battery-health", L.Get("Scripts:battery_health_Name"),
+                L.Get("Scripts:battery_health_Description"),
+                L.Get("Scripts:battery_health_Category"), L.Get("Scripts:battery_health_Execute"),
+                L.Get("Scripts:battery_health_Confirmation")),
             new("remove-windows-ai", L.Get("Scripts:remove_windows_ai_Name"),
                 L.Get("Scripts:remove_windows_ai_Description"),
                 L.Get("Scripts:remove_windows_ai_Category"), L.Get("Scripts:remove_windows_ai_Execute"),
@@ -154,7 +158,8 @@ namespace TweakHub.Views
             InitializeComponent();
             _powerShellService = PowerShellService.Instance;
             _userDataService = UserDataService.Instance;
-            BuiltInScriptsControl.ItemsSource = _builtInScripts;
+            // The battery test only makes sense where there is a battery: desktops never see the card.
+            BuiltInScriptsControl.ItemsSource = _builtInScripts.Where(script => script.Id != "battery-health" || PowerPlanService.HasBattery).ToArray();
             CustomScriptsControl.ItemsSource = _customScripts;
             PlaybooksControl.ItemsSource = _playbooks;
             try { AppDataPath.EnsureAppsDirectory(); } catch { }

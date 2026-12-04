@@ -275,7 +275,7 @@ public class AutomatedScriptsPageTests
             "dism-sfc-chkdsk", "component-cleanup", "network-reset", "windows-update-reset",
             "winget", "microsoft-store-repair", "gaming-services-repair", "print-spooler-repair",
             "onedrive-repair", "wsl-setup", "empty-standby-list", "remove-windows-ai",
-            "adobe-hosts-block", "adobe-hosts-unblock"
+            "adobe-hosts-block", "adobe-hosts-unblock", "battery-health"
         })
         {
             var path = Path.Combine(Path.GetTempPath(), $"TweakHub-{Guid.NewGuid():N}.ps1");
