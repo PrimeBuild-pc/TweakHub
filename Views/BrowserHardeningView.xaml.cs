@@ -75,7 +75,7 @@ public partial class BrowserHardeningView : UserControl
             {
                 // The store page opens in the browser being set up; the project page in the default browser.
                 Process.Start(row.Browser.UsesWebStore
-                    ? new ProcessStartInfo(row.Browser.ExePath, row.Extension.StoreUrl)
+                    ? new ProcessStartInfo(row.Browser.ExePath, BrowserHardeningService.StoreUrl(row.Browser, row.Extension))
                     : new ProcessStartInfo(row.Extension.HomeUrl) { UseShellExecute = true })?.Dispose();
             }
             catch (Exception ex) { await AppDialog.ShowErrorAsync(owner, row.Browser.Name, ex.Message); }
@@ -85,7 +85,7 @@ public partial class BrowserHardeningView : UserControl
         var install = action == "Install";
         var message = install
             ? L.Format("Security:BrowserInstallConfirm", row.Extension.Name, row.Browser.Name,
-                $"{BrowserHardeningService.ForcelistKey(row.Browser)}\n{BrowserHardeningService.Entry(row.Extension)}")
+                $"{BrowserHardeningService.ForcelistKey(row.Browser)}\n{BrowserHardeningService.Entry(row.Browser, row.Extension)}")
             : L.Format("Security:BrowserRemoveConfirm", row.Extension.Name, row.Browser.Name);
         if (!await AppDialog.ConfirmAsync(owner, L.Get("Security:BrowsersTitle"), message,
                 L.Get(install ? "Security:BrowserExtInstall" : "Security:BrowserExtRemove"), L.Get("UI:Cancel"))) return;

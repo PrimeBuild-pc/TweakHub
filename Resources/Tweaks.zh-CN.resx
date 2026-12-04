@@ -877,7 +877,7 @@ TweakHub 会恢复捕获的原始值。</value>
     <value>限制浏览器遥测和跟踪</value>
   </data>
   <data name="CategoryOrTweakDescriptionBrowserPrivacy" xml:space="preserve">
-    <value>关闭 Chrome、Brave、Vivaldi 和 Chromium 的使用情况与崩溃报告、调查、URL 数据收集、安全浏览扩展报告、云端拼写检查和 Privacy Sandbox 广告功能，关闭 Edge 诊断数据、推荐和购物助手，以及 Firefox 遥测和研究。在 Chromium 浏览器中阻止第三方 Cookie，这可能导致部分登录和嵌入内容无法使用。</value>
+    <value>关闭 Chrome、Brave、Vivaldi 和 Chromium 的 URL 数据收集、云端拼写检查和网络错误报告，关闭 Chrome 调查和错误页面建议、Brave 使用情况报告、Edge 诊断数据、推荐和购物助手，以及 Firefox 遥测和研究。在 Chromium 浏览器中阻止第三方 Cookie，这可能导致部分登录和嵌入内容无法使用。在未由组织管理的电脑上，Chrome 会忽略使用情况报告设置。</value>
   </data>
   <data name="CategoryOrTweakNameBrowserNoBackground" xml:space="preserve">
     <value>阻止浏览器在后台运行</value>
@@ -889,6 +889,6 @@ TweakHub 会恢复捕获的原始值。</value>
     <value>加强浏览器安全</value>
   </data>
   <data name="CategoryOrTweakDescriptionBrowserSecurity" xml:space="preserve">
-    <value>Chrome、Edge、Brave、Vivaldi 和 Chromium 在 DNS 提供商支持时使用 DNS over HTTPS，将页面升级到 HTTPS，并阻止其他程序在浏览器商店之外安装的扩展。Chrome 会提示密码泄露；Edge 保持 SmartScreen、潜在有害应用阻止和域名拼写错误检查开启。</value>
+    <value>Chrome、Edge、Brave、Vivaldi 和 Chromium 在 DNS 提供商支持时使用 DNS over HTTPS，并阻止其他程序在浏览器商店之外安装的扩展。Chrome、Brave、Vivaldi 和 Chromium 还会将页面升级到 HTTPS；Chrome 会提示密码泄露，Edge 保持域名拼写错误检查开启。</value>
   </data>
 </root>

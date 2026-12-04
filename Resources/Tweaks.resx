@@ -925,7 +925,7 @@ On Home you can still pause updates for up to 5 weeks in Settings &gt; Windows U
     <value>Limit browser telemetry and tracking</value>
   </data>
   <data name="CategoryOrTweakDescriptionBrowserPrivacy" xml:space="preserve">
-    <value>Turns off usage and crash reporting, surveys, URL data collection, Safe Browsing extended reporting, cloud spell check and Privacy Sandbox ad features in Chrome, Brave, Vivaldi and Chromium, Edge diagnostic data, recommendations and shopping assistant, and Firefox telemetry and studies. Blocks third-party cookies in the Chromium browsers, which can break some sign-ins and embedded content.</value>
+    <value>Turns off URL data collection, cloud spell check and network error reporting in Chrome, Brave, Vivaldi and Chromium, Chrome surveys and error-page suggestions, Brave usage reporting, Edge diagnostic data, recommendations and shopping assistant, and Firefox telemetry and studies. Blocks third-party cookies in the Chromium browsers, which can break some sign-ins and embedded content. Chrome ignores the usage-reporting setting on PCs not managed by an organization.</value>
   </data>
   <data name="CategoryOrTweakNameBrowserNoBackground" xml:space="preserve">
     <value>Stop browsers running in the background</value>
@@ -937,6 +937,6 @@ On Home you can still pause updates for up to 5 weeks in Settings &gt; Windows U
     <value>Harden browser security</value>
   </data>
   <data name="CategoryOrTweakDescriptionBrowserSecurity" xml:space="preserve">
-    <value>Chrome, Edge, Brave, Vivaldi and Chromium use DNS over HTTPS when the DNS provider supports it, upgrade pages to HTTPS, and block extensions that other programs install outside the browser's store. Chrome warns about leaked passwords; Edge keeps SmartScreen, potentially unwanted app blocking and the typosquatting checker on.</value>
+    <value>Chrome, Edge, Brave, Vivaldi and Chromium use DNS over HTTPS when the DNS provider supports it and block extensions that other programs install outside the browser's store. Chrome, Brave, Vivaldi and Chromium also upgrade pages to HTTPS; Chrome warns about leaked passwords and Edge keeps the typosquatting checker on.</value>
   </data>
 </root>

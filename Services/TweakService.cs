@@ -783,16 +783,14 @@ namespace TweakHub.Services
 
         private static readonly RegistryValueChange[] BrowserPrivacyPolicies =
         [
-            .. ForChromiumFamily("MetricsReportingEnabled", 0),
+            // Checked in edge://policy and chrome://policy on an unmanaged PC (2026-12-04): Chrome, Vivaldi and Chromium block
+            // MetricsReportingEnabled, Edge blocks SmartScreen, so those are left out (Chrome's value stays: 1.10.0 users restore it).
+            new(ChromePolicies, "MetricsReportingEnabled", 0),
+            new(BravePolicies, "MetricsReportingEnabled", 0),
             .. ForChromiumFamily("BlockThirdPartyCookies", 1),
             .. ForChromiumFamily("UrlKeyedAnonymizedDataCollectionEnabled", 0),
-            .. ForChromiumFamily("SafeBrowsingExtendedReportingEnabled", 0),
             .. ForChromiumFamily("DomainReliabilityAllowed", 0),
             .. ForChromiumFamily("SpellCheckServiceEnabled", 0),
-            .. ForChromiumFamily("PrivacySandboxPromptEnabled", 0),
-            .. ForChromiumFamily("PrivacySandboxAdTopicsEnabled", 0),
-            .. ForChromiumFamily("PrivacySandboxSiteEnabledAdsEnabled", 0),
-            .. ForChromiumFamily("PrivacySandboxAdMeasurementEnabled", 0),
             new(ChromePolicies, "FeedbackSurveysEnabled", 0),
             new(ChromePolicies, "AlternateErrorPagesEnabled", 0),
             new(EdgePolicies, "DiagnosticData", 0),
@@ -825,8 +823,6 @@ namespace TweakHub.Services
             new(ChromePolicies, "PasswordLeakDetectionEnabled", 1),
             new(EdgePolicies, "DnsOverHttpsMode", "automatic", Microsoft.Win32.RegistryValueKind.String),
             new(EdgePolicies, "BlockExternalExtensions", 1),
-            new(EdgePolicies, "SmartScreenEnabled", 1),
-            new(EdgePolicies, "SmartScreenPuaEnabled", 1),
             new(EdgePolicies, "TyposquattingCheckerEnabled", 1)
         ];
 

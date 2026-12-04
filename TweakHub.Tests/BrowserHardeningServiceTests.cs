@@ -25,15 +25,21 @@ public class BrowserHardeningServiceTests
     }
 
     [Test]
-    public void ForcelistEntryUsesTheWebStoreUpdater()
+    public void ForcelistEntryUsesEachBrowsersOwnStore()
     {
-        var browser = new ChromiumBrowser("Brave", @"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave", "brave.exe", true);
+        var brave = new ChromiumBrowser("Brave", @"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave", "brave.exe", ExtensionStore.ChromeWebStore);
+        var edge = new ChromiumBrowser("Microsoft Edge", @"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge", "msedge.exe", ExtensionStore.EdgeAddons);
         var extension = BrowserHardeningService.Extensions[0];
 
-        Assert.That(BrowserHardeningService.ForcelistKey(browser),
+        Assert.That(BrowserHardeningService.ForcelistKey(brave),
             Is.EqualTo(@"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave\ExtensionInstallForcelist"));
-        Assert.That(BrowserHardeningService.Entry(extension),
+        Assert.That(BrowserHardeningService.Entry(brave, extension),
             Is.EqualTo(extension.Id + ";https://clients2.google.com/service/update2/crx"));
+        // Edge on an unmanaged PC rejects Chrome Web Store ids ("Invalid extension ID"), so it gets its own store's id and updater.
+        Assert.That(BrowserHardeningService.Entry(edge, extension),
+            Is.EqualTo(extension.EdgeId + ";https://edge.microsoft.com/extensionwebstorebase/v1/crx"));
+        Assert.That(BrowserHardeningService.StoreUrl(edge, extension), Does.StartWith("https://microsoftedge.microsoft.com/addons/detail/" + extension.EdgeId));
+        Assert.That(BrowserHardeningService.StoreUrl(brave, extension), Is.EqualTo("https://chromewebstore.google.com/detail/" + extension.Id));
     }
 
     [Test]
@@ -55,8 +61,9 @@ public class BrowserHardeningServiceTests
     [Test]
     public void ExtensionsAreValidWebStoreIds()
     {
-        Assert.That(BrowserHardeningService.Extensions.Select(extension => extension.Id), Is.Unique);
-        Assert.That(BrowserHardeningService.Extensions.Select(extension => extension.Id), Has.All.Match("^[a-p]{32}$"));
+        var ids = BrowserHardeningService.Extensions.SelectMany(extension => new[] { extension.Id, extension.EdgeId }).ToList();
+        Assert.That(ids, Is.Unique);
+        Assert.That(ids, Has.All.Match("^[a-p]{32}$"));
         Assert.That(BrowserHardeningService.Extensions.Select(extension => extension.HomeUrl), Has.All.StartsWith("https://"));
     }
 
@@ -66,7 +73,14 @@ public class BrowserHardeningServiceTests
         var privacy = TweakService.GetCompositeRegistryChanges("browser_privacy_policies");
         foreach (var key in new[] { @"Google\Chrome", @"BraveSoftware\Brave", "Vivaldi", "Chromium" })
             Assert.That(privacy, Has.Some.Matches<RegistryValueChange>(change =>
-                change.KeyPath.EndsWith(key) && change.ValueName == "MetricsReportingEnabled" && Equals(change.Value, 0)), key);
+                change.KeyPath.EndsWith(key) && change.ValueName == "BlockThirdPartyCookies" && Equals(change.Value, 1)), key);
+        // Values browsers report as unknown, deprecated or blocked on an unmanaged PC do nothing and are left out.
+        var all = new[] { "browser_privacy_policies", "browser_no_background", "browser_security_policies" }
+            .SelectMany(TweakService.GetCompositeRegistryChanges).ToList();
+        Assert.That(all.Select(change => change.ValueName), Has.None.StartsWith("PrivacySandbox")
+            .And.None.EqualTo("SafeBrowsingExtendedReportingEnabled").And.None.StartsWith("SmartScreen"));
+        Assert.That(all.Where(change => change.ValueName == "MetricsReportingEnabled").Select(change => change.KeyPath),
+            Has.None.EndsWith("Vivaldi").And.None.EndsWith("Chromium"));
 
         var security = TweakService.GetCompositeRegistryChanges("browser_security_policies");
         Assert.That(security.Where(change => change.ValueName == "DnsOverHttpsMode"),

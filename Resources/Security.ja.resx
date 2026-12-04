@@ -1151,7 +1151,7 @@ TweakHub は次のコマンドを管理者として実行します:
     <value>Chromium 系ブラウザーが見つかりません (Chrome、Edge、Brave、Vivaldi、Chromium)。</value>
   </data>
   <data name="BrowsersExtensionsNote" xml:space="preserve">
-    <value>[インストール] はブラウザーの ExtensionInstallForcelist ポリシーで Chrome ウェブストアから拡張機能を追加します。ブラウザーには「組織によって管理されています」と表示され、ここで削除するまで拡張機能を無効にできません。[ストア ページ] では通常の方法でインストールします。uBlock Origin、ClearURLs、Decentraleyes は Chromium 系ブラウザーで動作しなくなった Manifest V2 の拡張機能です。</value>
+    <value>[インストール] はブラウザー自身のストア (Edge は Edge Add-ons、その他は Chrome ウェブストア) から ExtensionInstallForcelist ポリシーで拡張機能を追加します。ブラウザーには「組織によって管理されています」と表示され、ここで削除するまで拡張機能を無効にできません。[ストア ページ] では通常の方法でインストールします。uBlock Origin、ClearURLs、Decentraleyes は Chromium 系ブラウザーで動作しなくなった Manifest V2 の拡張機能です。</value>
   </data>
   <data name="BrowserExtInstall" xml:space="preserve">
     <value>インストール</value>
