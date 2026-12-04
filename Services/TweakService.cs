@@ -968,11 +968,12 @@ namespace TweakHub.Services
                 var success = result.Success
                     && Equals(registry.GetRegistryValue(tweak.RegistryPath, tweak.RegistryKey), 4)
                     && IsServiceStopped(serviceName);
-                if (!success) registry.RestoreRegistryValue(tweak.RegistryPath, tweak.RegistryKey, tweak.EnabledValue);
+                // Off the UI thread: the restore can wait on a UAC prompt for up to two minutes.
+                if (!success) await Task.Run(() => registry.RestoreRegistryValue(tweak.RegistryPath, tweak.RegistryKey, tweak.EnabledValue));
                 return success;
             }
 
-            if (!registry.RestoreRegistryValue(tweak.RegistryPath, tweak.RegistryKey, tweak.EnabledValue)) return false;
+            if (!await Task.Run(() => registry.RestoreRegistryValue(tweak.RegistryPath, tweak.RegistryKey, tweak.EnabledValue))) return false;
             var start = Convert.ToInt32(registry.GetRegistryValue(tweak.RegistryPath, tweak.RegistryKey) ?? 4);
             if (start != 4)
                 await PowerShellService.Instance.ExecuteScriptAsync(
