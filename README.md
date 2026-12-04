@@ -14,7 +14,7 @@
     <a href="https://github.com/PrimeBuild-pc/TweakHub/releases"><img alt="Total downloads" src="https://img.shields.io/github/downloads/PrimeBuild-pc/TweakHub/total?style=plastic&amp;logo=github&amp;label=downloads&amp;color=2ea44f"></a>
     <img alt="Windows 11" src="https://img.shields.io/badge/Windows-11-0078D4?style=plastic&amp;logo=windows&amp;logoColor=white">
     <img alt=".NET 10" src="https://img.shields.io/badge/.NET-10-512BD4?style=plastic&amp;logo=dotnet&amp;logoColor=white">
-    <a href="#languages"><img alt="Six interface languages" src="https://img.shields.io/badge/UI%20languages-6-5B5FC7?style=plastic&amp;logo=googletranslate&amp;logoColor=white"></a>
+    <a href="#languages"><img alt="Seven interface languages" src="https://img.shields.io/badge/UI%20languages-7-5B5FC7?style=plastic&amp;logo=googletranslate&amp;logoColor=white"></a>
     <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/PrimeBuild-pc/TweakHub?style=plastic"></a>
   </p>
   <p>
@@ -86,7 +86,7 @@ Start with TweakHub when setting up, tuning or maintaining a Windows 11 PC. It b
     </td>
     <td width="50%" valign="top">
       <h3>🛡️ Security</h3>
-      A security score with ten checks and one-click fixes, Microsoft Defender scans, network connections and startup entries with their digital signature, local file hashing, breached password check, filtering DNS and a curated OSINT catalog.
+      A security score with ten checks and one-click fixes, Microsoft Defender scans, network connections and startup entries with their digital signature, local file hashing, breached password check, filtering DNS, an opt-in outbound firewall with an app allow list, an Autoruns-style startup view and a curated OSINT catalog.
     </td>
   </tr>
   <tr>
@@ -95,7 +95,7 @@ Start with TweakHub when setting up, tuning or maintaining a Windows 11 PC. It b
       Device inventory with notes on what is safe to disable, MSI mode and interrupt priority per PCI device, the USB path of every mouse and keyboard, a mouse polling test and a check that undoes popular tweaks that hurt stability.
     </td>
     <td valign="top">
-      <h3>🔌 Connections <sup>new</sup></h3>
+      <h3>🔌 Connections</h3>
       Shows whether the GPU, NVMe drives and PCIe cards run at full width and speed, whether they hang off the CPU or the chipset, the negotiated USB speed of each device and the M.2 and slot wiring of 180+ motherboards.
     </td>
   </tr>
@@ -106,7 +106,7 @@ Start with TweakHub when setting up, tuning or maintaining a Windows 11 PC. It b
     </td>
     <td valign="top">
       <h3>🤖 Automation &amp; repair</h3>
-      Playbooks that capture this PC's configuration and apply it again elsewhere, built-in maintenance scripts, a DISM + SFC + CHKDSK repair workflow and portable PowerShell/CMD scripts with preview, elevation, timeout and cancellation.
+      Playbooks that capture this PC's configuration and apply it again elsewhere, built-in maintenance scripts, a DISM + SFC + CHKDSK repair workflow, a battery health test for laptops and portable PowerShell/CMD scripts with preview, elevation, timeout and cancellation.
     </td>
   </tr>
   <tr>
@@ -121,59 +121,11 @@ Start with TweakHub when setting up, tuning or maintaining a Windows 11 PC. It b
   </tr>
 </table>
 
-New in 1.10.0:
-- **Battery Health Test** (Automated Scripts, laptops only): crosses the firmware's design and full charge capacity and cycle count with a 60-second idle and full-load measurement on battery, then gives a health percentage. Useful when buying a used laptop.
-- **Launch:** clicking the icon while TweakHub is starting or hidden brings the open window to the front instead of an "already open" error, and the window fits 1366x768 and smaller screens.
-- **Outbound firewall** (Security > Outbound): opt-in default-deny for outbound traffic with an allow list of apps; it reverts after 60 seconds unless you confirm it.
-- **Browser privacy and background policies** in Registry Tweaks, a **Polish** translation, and firewall tools (simplewall, TinyWall, Windows Firewall Control) and net-merge in External Tools.
-- **Hardware reports:** a read-only collector script and a pinned issue to share an anonymous device report and improve detection.
-- **Fixes:** the uninstaller cleans the data of the account that runs it; the ASUS Prime B550M-K ARGB is in the board catalog and AMD B550 USB controllers are classified as chipset-connected; restoring SysMain or Windows Search no longer freezes the window during the UAC prompt.
-
-New in 1.9.0:
-- **USB topology:** browse USB controllers, hubs and ports, see negotiated link speeds, identify physical connectors by moving a device, and export a diagnostic report.
-- **Driver diagnostics:** see devices with driver problems, search Windows Update on demand under the current policy, and scan, back up or restore older driver packages from the Drivers page.
-- **External Tools:** install, update or uninstall selected packages through WinGet, update all detected packages in one operation, and find driver and latency utilities in the central catalog.
-- **Interface:** a compact icon-only sidebar at narrow widths, improved high-contrast support, and editable Quick Access shortcuts saved on this PC.
-- **EXE uninstall:** review which application data will be removed before confirming. Export settings and playbooks and restore any Windows changes you want to undo first.
-
-Also in 1.9.0:
-- **Before you uninstall:** the Microsoft Store build lists in Settings what stays on the PC after uninstalling and how to remove it; restore your changes first.
-- **Website and support** link in Settings, and the Store build says that its updates come from the Microsoft Store.
-
-New in 1.8.2:
-- **WinUtil:** TweakHub downloads the script once, shows its SHA-256 and asks again whenever it changes, then runs only that approved copy with UAC, like the Marius Heier scripts. The hash covers the main script only; WinUtil can still download other components while it runs. Launching WinUtil is no longer recorded as a completed run.
-- **Light theme:** the sidebar shares the window background, selected items use the accent pill, and card and button borders stay visible on white.
-
-New in 1.8.1:
-- **Ghost devices:** check whether a device is disconnected before removing it, show first-install and last-used dates when available, and confirm the exact number selected. A filter can hide recently used devices.
-- **Startup notice:** choose **I understand** to continue or **Decline and exit** to close TweakHub.
-
-New in 1.8.0:
-- **Faster startup:** the main window opens sooner, secondary scans run on demand, and device inventory and interrupt scans use native Windows APIs.
-- **Updated interface:** searchable Quick Access, a collapsible sidebar, and batch installation of supported WinGet packages from External Tools.
-
-New in 1.7.0:
-- **Suggested interrupt layout** (Devices → Affinity): one physical core each for graphics, USB, network and audio, outside core 0, chosen from the CPU topology (P-cores only on hybrid CPUs, the CCD without 3D V-Cache on dual-CCD Ryzen). Only devices in use count: disabled devices, network cards without a link, the graphics card's HDMI/DisplayPort audio and unused sound cards are left out. The USB controller of your DAC or audio interface gets the audio core when no mouse or keyboard shares it. The preview lists what is plugged into each USB controller, warns about headphones on a front-panel jack, shows the measured load of the chosen cores, offers MSI where the driver supports it, and tells whether Windows already uses the layout or needs a restart. One backup and one elevation; each device is undone with its restore button.
-- **Driver update check:** at startup TweakHub warns when a driver update has reset the layout on some devices.
-- **Disable unused** also suggests, unticked, the slower of two live network connections (wired before Wi-Fi, then the fastest link) and audio devices nobody listens to.
-- **External tools:** NVIDIA VBIOS Vix Editor, with its warnings in the description.
-
-New in 1.6.1:
-- **Windows Update "Security" mode:** security updates are no longer deferred, but nothing downloads, installs or restarts by itself: Windows notifies you, and you download, install and restart. Drivers stay excluded and feature updates are deferred for 365 days. A clean Windows install is now recognized as "Default". On Windows Home, TweakHub explains which parts the edition ignores.
-- **Hardening:** elevated script output goes through a private named pipe instead of temporary files, system folder variables are reset in every script, a running service is stopped before it is deleted, and elevated startup scans by another administrator read the right user.
-- **Fixes:** a crash when a dialog button was pressed as the dialog closed, 534 translation fixes across the five translated languages, and USB devices in sleep are no longer woken by the Connections scan.
-
-New in 1.6.0:
-- **Startup:** an Autoruns-style view of everything that starts with Windows (Run keys, startup folders, scheduled tasks, services, drivers, Explorer extensions, Winlogon, IFEO, WMI) with signatures and missing-file badges. Entries can be disabled or deleted with a backup and restored later; Windows-critical entries are protected.
-- **Registry tweaks:** Group Policy power settings that stop automatic sleep, hibernation, disk spin-down and Energy Saver when plugged in, plus an optional tweak that turns sleep off completely. Also optional global Power Throttling control and hibernation management through `powercfg`. Risk badges and a risk filter on every tweak.
-- **Devices:** "Disable unused" finds devices this PC does not use (for example the kernel debug adapter, or VPN miniports when no VPN is set up for any user) and disables the ones you tick in one step. A new **Drivers** tab removes old driver versions that a newer version replaces and no device uses, like Driver Store Explorer's "Select old drivers", with a backup of every package and one-click restore. **Affinity** places PCI interrupts on chosen logical CPUs, labelled by physical core and SMT thread.
-- **Security:** optional services with individual startup-mode changes and restoration, a Policies tab that lists policies forced by other tools and resets them with a backup, an opt-in **Outbound** tab that blocks outbound connections with Windows Firewall except Windows essentials and the apps you allow (it reverts after 60 seconds unless you confirm, and lists recently blocked apps), and **Tron** with separate confirmed download, extraction and launch. Tron runs from a folder only administrators can change, after its SHA-256 is checked against the publisher's list. It can make irreversible changes: back up your files first. Microsoft Defender may block the Tron package; TweakHub never adds antivirus exclusions.
-
 Portable does not mean system changes disappear when the app closes: keep the copy's `Data` directory to retain restoration data.
 
 TweakHub supports **Windows 11 build 22000 or newer**.
 
-<a id="languages"></a>The interface and installer support English, Russian, Simplified Chinese, Spanish, Italian and Japanese. TweakHub follows the Windows display language by default; an explicit language can be selected under **Settings**.
+<a id="languages"></a>The interface and installer support English, Russian, Simplified Chinese, Spanish, Italian, Japanese and Polish. TweakHub follows the Windows display language by default; an explicit language can be selected under **Settings**.
 
 ## Download & quick start
 
@@ -299,6 +251,9 @@ The sidebar **Security** section uses built-in Windows features instead of bundl
 - **System**: active connections and listening ports per process, plus startup and persistence entries (Run keys, Startup folders, non-Microsoft scheduled tasks, automatic services outside the Windows folder, Winlogon changes), each with the file's Authenticode signature. Interactive charts filter the lists; unsigned files and script hosts are listed first; entries can be disabled and re-enabled (Run and Startup folder items through the same StartupApproved switch as Task Manager, scheduled tasks, and services set to Manual with their original start mode restored); a CSV report can be exported. **Scan as administrator** also resolves system process paths.
 - **File analysis**: SHA-256/SHA-1/MD5, Authenticode signature and version information are computed locally. VirusTotal and Triage searches open the browser with the hash only; files are never uploaded.
 - **Privacy and accounts**: breached password check through Have I Been Pwned with k-anonymity (only the first five SHA-1 characters are sent); account deletion links from the JustDeleteMe directory (MIT), downloaded from GitHub only on request; filtering DNS presets (Quad9, Cloudflare, AdGuard) or a Pi-hole on every connected adapter, with the original configuration (including static IPv6 servers) saved for restore and detection of networks that intercept DNS; photo and document metadata viewing and removal with ExifTool (installed with winget, original kept as `_original`).
+- **Outbound, Policies and services**: an opt-in **Outbound** tab blocks outbound connections with Windows Firewall except Windows essentials and the apps you allow (it reverts after 60 seconds unless you confirm); **Policies** lists policies forced by other tools and resets them with a backup; optional services get individual startup-mode changes that can be restored.
+- **Startup** (sidebar): an Autoruns-style view of everything that starts with Windows (Run keys, startup folders, scheduled tasks, services, drivers, Explorer extensions, Winlogon, IFEO, WMI) with signatures and missing-file badges; entries can be disabled or deleted with a backup and restored, and Windows-critical entries are protected.
+- **Tron** is downloaded, checked against the publisher's SHA-256 list, extracted to an administrator-only folder and launched in separate confirmed steps. It can make irreversible changes, and TweakHub never adds antivirus exclusions.
 - **Tools and resources**: the **OSINT & Security** catalog with section-scoped search and favorites. Sigcheck, privacy.sexy and ungoogled-chromium install with winget; the other references (WPD, TapMap, SecurityToolkit, EmailOSINT, Microsoft Safety Scanner, Follow the White Rabbit, Triage, User Scanner, Awesome Privacy, Pi-hole, Big-Ass Data Broker Opt-Out List, JustDeleteMe, Personal Security Checklist, ffuf, Xalgorix and hackingtool) only open the official HTTPS page. No email address is collected or transmitted by TweakHub. mVolt and Sparkle are in the main **External Tools** catalog.
 
 Review each card's warnings and upstream documentation before using a tool. In particular, mVolt tuning can damage GPU hardware; optional Sigcheck VirusTotal queries/uploads may disclose hashes or files; Safety Scanner is not resident protection; Triage submissions may become public; ffuf, Xalgorix and hackingtool must only be used against systems you are authorized to test. No third-party code or binaries are bundled or reused: SecurityToolkit and mVolt have unverified reuse licensing, and Sparkle and SCSKiller are GPL-3.0 references only. Sergei Strelec WinPE bundles many third-party tools under their own licenses; verify boot ISO checksums before writing them to USB.
@@ -311,10 +266,11 @@ Review each card's warnings and upstream documentation before using a tool. In p
 
 The sidebar **Devices & latency** section brings the useful parts of popular latency tools into TweakHub, with backups instead of one-way scripts:
 
-- **Devices**: Plug and Play inventory (working, not present, disabled, problems, buses without children) with notes on devices latency guides often disable, what stops working if you do, and which ones to leave alone (for example HPET and SMBus). Devices can be disabled and re-enabled; everything TweakHub disabled can be re-enabled at once. Inspired by Device-Analyzer v1.
-- **Interrupts & MSI**: MSI mode, interrupt priority and CPU affinity per PCI device, as in GoInterruptPolicy, written through the registry backup used by Registry Tweaks and restorable per device. Changes apply after a restart.
+- **Devices**: Plug and Play inventory (working, not present, disabled, problems, buses without children) with notes on devices latency guides often disable, what stops working if you do, and which ones to leave alone (for example HPET and SMBus). Devices can be disabled and re-enabled; everything TweakHub disabled can be re-enabled at once. Inspired by Device-Analyzer v1. **Disable unused** suggests devices this PC does not use and disables the ones you tick; ghost devices show whether they are disconnected and when they were last used before removal.
+- **Interrupts & MSI**: MSI mode, interrupt priority and CPU affinity per PCI device, as in GoInterruptPolicy, written through the registry backup used by Registry Tweaks and restorable per device. The **suggested interrupt layout** gives graphics, USB, network and audio one physical core each outside core 0, chosen from the CPU topology. Changes apply after a restart.
 - **USB & input**: the path from each mouse, keyboard and controller through external hubs to its USB controller (with the controller's MSI state), USB selective suspend in the active plan and per device, and a local raw-input mouse polling test with a distribution chart. Inspired by Marius Heier's USB Latency Analyzer and DeepPoll.
 - **Connections**: read-only link diagnostics. The maximum and current PCIe link of the GPU, NVMe drives and PCIe cards (`PCIe x16 4.0 @ x16 4.0`, as in GPU-Z; Radeon cards are read through AMD ADLX from the installed driver), whether each device is wired to the CPU or the chipset, the CPU–chipset uplink with a warning when fast devices behind the chipset add up to more than it carries, and the negotiated speed of every USB port (USB 3 devices running at USB 2, input devices behind hubs, drives sharing one hub). A table of more than 180 AM4, AM5 and Intel 400–800 series motherboards, taken from the manufacturers' manuals and spec pages, explains M.2 and slot wiring and lane sharing. Move a device to another slot or port, then press **Scan** again.
+- **Drivers**: devices with driver problems, an on-demand Windows Update driver search under the current policy, and removal of old driver packages no device uses, with a backup of each package and one-click restore.
 - **Tweak check**: the RepairBadTweaks list (forced boot timers, disabled CPU mitigations, TCP auto-tuning, input queue sizes, csrss priority, MPO, memory manager values, raw mouse throttle, global timer requests, a locked minimum processor state) with explanations; registry repairs keep a backup and can be undone. Win32PrioritySeparation, Prefetch and SysMain stay managed by Registry Tweaks.
 - **Tools and resources**: the **Latency & Input** catalog (GoInterruptPolicy, Marius Heier's tools, hidusbf, Battle Beaver controller overclocking, PowerPlanSettingsEditor, the Advanced Power Options guide, RepairBadTweaks). TweakHub never runs their `irm | iex` scripts; cards only open the official pages.
 
@@ -374,7 +330,7 @@ Yes. Copy the complete portable folder (`TweakHub.exe`, `portable.flag` and `Dat
 
 ## Hardware reports
 
-To help improve device detection and motherboard support, run the standalone [`Collect-TweakHub-Hardware.cmd`](Scripts/Collect-TweakHub-Hardware.cmd). It creates a local JSON report on the Desktop after consent, without changing settings or uploading anything. TweakHub and ThreadPilot do not need to be installed or running. See [collection instructions, privacy, limitations and Discord message](docs/hardware-reports.md) before sharing a report.
+To help improve device detection and motherboard support, run the standalone [`Collect-TweakHub-Hardware.cmd`](Scripts/Collect-TweakHub-Hardware.cmd) and attach the JSON to the pinned [hardware report issue](https://github.com/PrimeBuild-pc/TweakHub/issues/73). It creates a local JSON report in a new folder on the Desktop after consent, without changing settings or uploading anything. TweakHub and ThreadPilot do not need to be installed or running. See [collection instructions, privacy, limitations and Discord message](docs/hardware-reports.md) before sharing a report.
 
 ## Build from source
 

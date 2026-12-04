@@ -24,13 +24,13 @@ The hardware collector has its own dependency-free checks:
 powershell.exe -NoProfile -File Tests/HardwareCollector.Tests.ps1
 ```
 
-## Translations (six languages)
+## Translations (seven languages)
 
-The interface and installer ship in English, Russian, Simplified Chinese, Spanish, Italian and Japanese (`Localization/Localization.cs` keeps the supported list).
+The interface and installer ship in English, Russian, Simplified Chinese, Spanish, Italian, Japanese and Polish (`Localization/Localization.cs` keeps the supported list).
 
-- Strings live in `Resources/<Domain>.resx` (English, the neutral resource) and `Resources/<Domain>.<culture>.resx` for `ru`, `zh-CN`, `es`, `it` and `ja`. The domains are `UI`, `Tweaks`, `Tools`, `Scripts`, `Security`, `Devices` and `Maintenance`.
+- Strings live in `Resources/<Domain>.resx` (English, the neutral resource) and `Resources/<Domain>.<culture>.resx` for `ru`, `zh-CN`, `es`, `it`, `ja` and `pl`. The domains are `UI`, `Tweaks`, `Tools`, `Scripts`, `Security`, `Devices` and `Maintenance`.
 - Code reads them with `L.Get("Domain:Key")` (or `L.Format` for placeholders); XAML uses `{loc:Loc Domain:Key}`.
-- A new string must be added to the English file **and to all five translations**. `TweakHub.Tests/LocalizationTests.cs` fails the build when a translation has missing or extra keys, blank values, mismatched `{0}` placeholders or `|` file-filter separators, invisible characters, or English text that is not a name or technical term on the `SameAsEnglish` allow list.
+- A new string must be added to the English file **and to all six translations**. `TweakHub.Tests/LocalizationTests.cs` fails the build when a translation has missing or extra keys, blank values, mismatched `{0}` placeholders or `|` file-filter separators, invisible characters, or English text that is not a name or technical term on the `SameAsEnglish` allow list.
 - Translated text should read like the rest of the app: sentence case, no trailing period on button labels, and product/technical names (for example `WinGet`, `NVMe`) stay in English.
 
 ## Adding an External Tools card
@@ -43,7 +43,7 @@ new ExternalTool { Name = "Example Tool", Description = L.Get("Tools:Description
 
 - `Name` must be unique, and `Category` must be one of the categories accepted by `TweakHub.Tests/ShortcutServiceTests.cs` (for example `System Utilities`, `CPU & Memory`, `Benchmarks & Stability`, `OSINT & Security`).
 - Each card carries **either** a curated `WingetId` **or** an HTTPS `DownloadUrl` — exactly one of the two. Pages must be the tool's official HTTPS site; no `.ps1` links, no `irm | iex` scripts.
-- `Description` goes through `L.Get("Tools:...")`, so add the key to `Resources/Tools.resx` and to the five translated `Tools.*.resx` files.
+- `Description` goes through `L.Get("Tools:...")`, so add the key to `Resources/Tools.resx` and to the six translated `Tools.*.resx` files.
 - `ShortcutServiceTests` also pins the catalog size (100–200 tools) and the exact URL or WinGet id of a few cards, so run the test suite after editing.
 
 ## Tweaks need preview, backup and rollback
@@ -58,15 +58,15 @@ A tweak that cannot be restored does not belong in the built-in catalogue; put i
 
 - Set `RiskLevel` (1–5) so the risk badge and the risk filter can describe it.
 - `TweakHub.Tests/TweakCatalogueTests.cs` pins the approved list of tweak ids — add the new `Id` there in the same change.
-- Follow the existing naming: `snake_case` ids, localized `Name`/`Description` keys in all six languages.
+- Follow the existing naming: `snake_case` ids, localized `Name`/`Description` keys in all seven languages.
 
 ## Reporting a hardware problem
 
 Device detection, motherboard wiring and driver reports are most useful with a hardware report:
 
-1. Run [`Scripts/Collect-TweakHub-Hardware.cmd`](Scripts/Collect-TweakHub-Hardware.cmd) — it changes nothing and uploads nothing, and creates a `TweakHub-Hardware-*.json` file on the Desktop.
+1. Run [`Scripts/Collect-TweakHub-Hardware.cmd`](Scripts/Collect-TweakHub-Hardware.cmd) — it changes nothing and uploads nothing, and creates a `TweakHub-Hardware-*.json` file in a new folder on the Desktop.
 2. Read [docs/hardware-reports.md](docs/hardware-reports.md) for what the report contains, its privacy limits and the copy-paste Discord message.
-3. Review the JSON yourself and share **only that file**, preferably privately.
+3. Review the JSON yourself and share **only that file**, preferably privately, or attach it to the pinned *Share your hardware report* issue (#73).
 
 For a regular bug, include the TweakHub version, the affected tab, what you expected, what happened, and a screenshot taken after pressing **Scan**.
 
@@ -76,7 +76,3 @@ For a regular bug, include the TweakHub version, the affected tab, what you expe
 - Build and test with the commands above before pushing; CI runs the same three commands on your pull request.
 - Match the style of the surrounding code and documentation: C# with `Nullable` enabled and implicit usings, four-space XAML indentation with aligned attributes, and Markdown that links to real files in the repository.
 - In the pull request body, list the commands you ran and their results, and reference the issue number.
-
-## Hardware reports
-
-The Devices & latency section improves with reports from real PCs. Run [tools/Collect-TweakHub-Hardware.cmd](tools/Collect-TweakHub-Hardware.cmd) (read-only, no administrator rights, device IDs anonymized) and attach the JSON it writes to the pinned *Share your hardware report* issue.

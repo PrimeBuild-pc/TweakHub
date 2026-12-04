@@ -30,6 +30,7 @@ Name: "chinesesimplified"; MessagesFile: "Languages\ChineseSimplified.isl"
 Name: "spanish"; MessagesFile: "compiler:Languages\Spanish.isl"
 Name: "italian"; MessagesFile: "compiler:Languages\Italian.isl"
 Name: "japanese"; MessagesFile: "compiler:Languages\Japanese.isl"
+Name: "polish"; MessagesFile: "compiler:Languages\Polish.isl"
 
 [CustomMessages]
 english.CreateDesktopIcon=Create a &desktop icon
@@ -56,6 +57,10 @@ japanese.CreateDesktopIcon=デスクトップ アイコンを作成(&D)
 japanese.AdditionalIcons=追加アイコン:
 japanese.LaunchApp={#MyAppName} を起動
 japanese.RemoveData=TweakHub をアンインストールすると、このアカウントの設定、プレイブック、復元用のローカルバックアップが削除されます。続行する前に、元に戻したい Windows の変更を復元し、残しておきたいデータをエクスポートしてください。
+polish.CreateDesktopIcon=Utwórz ikonę na &pulpicie
+polish.AdditionalIcons=Dodatkowe ikony:
+polish.LaunchApp=Uruchom {#MyAppName}
+polish.RemoveData=Odinstalowanie TweakHub usuwa ustawienia, playbooki i lokalne kopie zapasowe do przywracania zmian dla tego konta. Przed kontynuowaniem przywróć zmiany w systemie Windows, które chcesz cofnąć, i wyeksportuj dane, które chcesz zachować.
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
