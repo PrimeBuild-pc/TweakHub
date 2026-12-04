@@ -1138,4 +1138,75 @@ TweakHub は次のコマンドを管理者として実行します:
   <data name="OutboundOnlyLocalExe" xml:space="preserve">
     <value>ローカル ドライブ上のプログラム ファイル (.exe) を選択してください。</value>
   </data>
+  <data name="TabBrowsers" xml:space="preserve">
+    <value>ブラウザー</value>
+  </data>
+  <data name="BrowsersTitle" xml:space="preserve">
+    <value>ブラウザーの強化</value>
+  </data>
+  <data name="BrowsersDescription" xml:space="preserve">
+    <value>この PC の Chromium 系ブラウザーにプライバシー拡張機能をインストールし、プライバシー、セキュリティ、パフォーマンスのポリシーを適用します。すべての変更はバックアップされ、ここで削除できます。適用するにはブラウザーを再起動してください。</value>
+  </data>
+  <data name="BrowsersNone" xml:space="preserve">
+    <value>Chromium 系ブラウザーが見つかりません (Chrome、Edge、Brave、Vivaldi、Chromium)。</value>
+  </data>
+  <data name="BrowsersExtensionsNote" xml:space="preserve">
+    <value>[インストール] はブラウザー自身のストア (Edge は Edge Add-ons、その他は Chrome ウェブストア) から ExtensionInstallForcelist ポリシーで拡張機能を追加します。ブラウザーには「組織によって管理されています」と表示され、ここで削除するまで拡張機能を無効にできません。[ストア ページ] では通常の方法でインストールします。uBlock Origin、ClearURLs、Decentraleyes は Chromium 系ブラウザーで動作しなくなった Manifest V2 の拡張機能です。</value>
+  </data>
+  <data name="BrowserExtInstall" xml:space="preserve">
+    <value>インストール</value>
+  </data>
+  <data name="BrowserExtRemove" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="BrowserExtStore" xml:space="preserve">
+    <value>ストア ページ</value>
+  </data>
+  <data name="BrowserExtProject" xml:space="preserve">
+    <value>プロジェクト ページ</value>
+  </data>
+  <data name="BrowserExtNotInstalled" xml:space="preserve">
+    <value>未インストール</value>
+  </data>
+  <data name="BrowserExtByTweakHub" xml:space="preserve">
+    <value>TweakHub がインストール済み</value>
+  </data>
+  <data name="BrowserExtElsewhere" xml:space="preserve">
+    <value>別のポリシーでインストール済み</value>
+  </data>
+  <data name="BrowserManualInstall" xml:space="preserve">
+    <value>このブラウザーは Chrome ウェブストアの更新機能を使えません。拡張機能はプロジェクト ページから手動でインストールしてください。</value>
+  </data>
+  <data name="BrowserInstallConfirm" xml:space="preserve">
+    <value>{1} に {0} をインストールしますか?
+
+TweakHub は次のポリシー値を追加します:
+{2}
+
+ブラウザーには「組織によって管理されています」と表示され、次回の起動時に拡張機能がインストールされます。元に戻すにはここで削除してください。</value>
+  </data>
+  <data name="BrowserRemoveConfirm" xml:space="preserve">
+    <value>{1} から {0} を削除しますか? TweakHub は追加したポリシー値を削除し、ブラウザーは次回の起動時に拡張機能をアンインストールします。</value>
+  </data>
+  <data name="BrowserActionFailed" xml:space="preserve">
+    <value>変更は適用されませんでした。管理者の確認がキャンセルされたか、値が TweakHub 以外で変更された可能性があります。</value>
+  </data>
+  <data name="BrowserPoliciesTitle" xml:space="preserve">
+    <value>ブラウザーのポリシー</value>
+  </data>
+  <data name="BrowserPolicyApplied" xml:space="preserve">
+    <value>適用済み</value>
+  </data>
+  <data name="BrowserPolicyNotApplied" xml:space="preserve">
+    <value>未適用</value>
+  </data>
+  <data name="BrowserPolicyPartial" xml:space="preserve">
+    <value>一部適用済み</value>
+  </data>
+  <data name="BrowserPolicyConfirm" xml:space="preserve">
+    <value>{0}
+
+次の値が書き込まれます。適用するにはブラウザーを再起動してください。
+{1}</value>
+  </data>
 </root>

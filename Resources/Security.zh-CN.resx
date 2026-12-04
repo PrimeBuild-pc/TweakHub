@@ -1138,4 +1138,75 @@ TweakHub 将以管理员身份运行此命令：
   <data name="OutboundOnlyLocalExe" xml:space="preserve">
     <value>请选择本地驱动器上的程序文件 (.exe)。</value>
   </data>
+  <data name="TabBrowsers" xml:space="preserve">
+    <value>浏览器</value>
+  </data>
+  <data name="BrowsersTitle" xml:space="preserve">
+    <value>浏览器加固</value>
+  </data>
+  <data name="BrowsersDescription" xml:space="preserve">
+    <value>为此电脑上的 Chromium 浏览器安装隐私扩展，并应用隐私、安全和性能策略。每项更改都会备份，并可在此处移除。重启浏览器后生效。</value>
+  </data>
+  <data name="BrowsersNone" xml:space="preserve">
+    <value>未找到 Chromium 浏览器（Chrome、Edge、Brave、Vivaldi、Chromium）。</value>
+  </data>
+  <data name="BrowsersExtensionsNote" xml:space="preserve">
+    <value>“安装”通过浏览器的 ExtensionInstallForcelist 策略从浏览器自己的商店（Edge 使用 Edge Add-ons，其他浏览器使用 Chrome 应用商店）添加扩展：浏览器会显示“由你的组织管理”，在此处移除之前无法停用该扩展。“商店页面”则以常规方式安装。uBlock Origin、ClearURLs 和 Decentraleyes 是 Chromium 浏览器已不再运行的 Manifest V2 扩展。</value>
+  </data>
+  <data name="BrowserExtInstall" xml:space="preserve">
+    <value>安装</value>
+  </data>
+  <data name="BrowserExtRemove" xml:space="preserve">
+    <value>移除</value>
+  </data>
+  <data name="BrowserExtStore" xml:space="preserve">
+    <value>商店页面</value>
+  </data>
+  <data name="BrowserExtProject" xml:space="preserve">
+    <value>项目页面</value>
+  </data>
+  <data name="BrowserExtNotInstalled" xml:space="preserve">
+    <value>未安装</value>
+  </data>
+  <data name="BrowserExtByTweakHub" xml:space="preserve">
+    <value>已由 TweakHub 安装</value>
+  </data>
+  <data name="BrowserExtElsewhere" xml:space="preserve">
+    <value>已由其他策略安装</value>
+  </data>
+  <data name="BrowserManualInstall" xml:space="preserve">
+    <value>此浏览器无法使用 Chrome 应用商店更新程序：请从项目页面手动安装扩展。</value>
+  </data>
+  <data name="BrowserInstallConfirm" xml:space="preserve">
+    <value>要在 {1} 中安装 {0} 吗？
+
+TweakHub 将添加此策略值：
+{2}
+
+浏览器会显示“由你的组织管理”，并在下次启动时安装扩展。要撤销，请在此处移除。</value>
+  </data>
+  <data name="BrowserRemoveConfirm" xml:space="preserve">
+    <value>要从 {1} 中移除 {0} 吗？TweakHub 将删除它添加的策略值，浏览器会在下次启动时卸载该扩展。</value>
+  </data>
+  <data name="BrowserActionFailed" xml:space="preserve">
+    <value>未应用更改。可能取消了管理员提示，或该值已在 TweakHub 之外被更改。</value>
+  </data>
+  <data name="BrowserPoliciesTitle" xml:space="preserve">
+    <value>浏览器策略</value>
+  </data>
+  <data name="BrowserPolicyApplied" xml:space="preserve">
+    <value>已应用</value>
+  </data>
+  <data name="BrowserPolicyNotApplied" xml:space="preserve">
+    <value>未应用</value>
+  </data>
+  <data name="BrowserPolicyPartial" xml:space="preserve">
+    <value>部分应用</value>
+  </data>
+  <data name="BrowserPolicyConfirm" xml:space="preserve">
+    <value>{0}
+
+将写入以下值。重启浏览器后生效。
+{1}</value>
+  </data>
 </root>

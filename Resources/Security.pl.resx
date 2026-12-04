@@ -1138,4 +1138,75 @@ Po włączeniu potwierdź w ciągu 60 sekund, w przeciwnym razie zmiana zostanie
   <data name="OutboundOnlyLocalExe" xml:space="preserve">
     <value>Wybierz plik programu (.exe) na dysku lokalnym.</value>
   </data>
+  <data name="TabBrowsers" xml:space="preserve">
+    <value>Przeglądarki</value>
+  </data>
+  <data name="BrowsersTitle" xml:space="preserve">
+    <value>Zabezpieczenie przeglądarek</value>
+  </data>
+  <data name="BrowsersDescription" xml:space="preserve">
+    <value>Instaluje rozszerzenia chroniące prywatność i stosuje zasady prywatności, bezpieczeństwa i wydajności w przeglądarkach Chromium na tym komputerze. Każda zmiana ma kopię zapasową i można ją tu usunąć. Uruchom ponownie przeglądarkę, aby zastosować zmiany.</value>
+  </data>
+  <data name="BrowsersNone" xml:space="preserve">
+    <value>Nie znaleziono przeglądarki Chromium (Chrome, Edge, Brave, Vivaldi, Chromium).</value>
+  </data>
+  <data name="BrowsersExtensionsNote" xml:space="preserve">
+    <value>Zainstaluj dodaje rozszerzenie ze sklepu samej przeglądarki (Edge Add-ons dla Edge, Chrome Web Store dla pozostałych) przez zasadę ExtensionInstallForcelist: przeglądarka pokazuje „Zarządzane przez Twoją organizację”, a rozszerzenia nie można wyłączyć, dopóki go tu nie usuniesz. Strona sklepu instaluje je w zwykły sposób. uBlock Origin, ClearURLs i Decentraleyes to rozszerzenia Manifest V2, których przeglądarki Chromium już nie uruchamiają.</value>
+  </data>
+  <data name="BrowserExtInstall" xml:space="preserve">
+    <value>Zainstaluj</value>
+  </data>
+  <data name="BrowserExtRemove" xml:space="preserve">
+    <value>Usuń</value>
+  </data>
+  <data name="BrowserExtStore" xml:space="preserve">
+    <value>Strona sklepu</value>
+  </data>
+  <data name="BrowserExtProject" xml:space="preserve">
+    <value>Strona projektu</value>
+  </data>
+  <data name="BrowserExtNotInstalled" xml:space="preserve">
+    <value>Nie zainstalowano</value>
+  </data>
+  <data name="BrowserExtByTweakHub" xml:space="preserve">
+    <value>Zainstalowane przez TweakHub</value>
+  </data>
+  <data name="BrowserExtElsewhere" xml:space="preserve">
+    <value>Zainstalowane przez inną zasadę</value>
+  </data>
+  <data name="BrowserManualInstall" xml:space="preserve">
+    <value>Ta przeglądarka nie może korzystać z aktualizatora Chrome Web Store: zainstaluj rozszerzenia ręcznie ze strony projektu.</value>
+  </data>
+  <data name="BrowserInstallConfirm" xml:space="preserve">
+    <value>Zainstalować {0} w {1}?
+
+TweakHub doda tę wartość zasady:
+{2}
+
+Przeglądarka pokaże „Zarządzane przez Twoją organizację” i zainstaluje rozszerzenie przy następnym uruchomieniu. Aby cofnąć, usuń je tutaj.</value>
+  </data>
+  <data name="BrowserRemoveConfirm" xml:space="preserve">
+    <value>Usunąć {0} z {1}? TweakHub usunie dodaną przez siebie wartość zasady, a przeglądarka odinstaluje rozszerzenie przy następnym uruchomieniu.</value>
+  </data>
+  <data name="BrowserActionFailed" xml:space="preserve">
+    <value>Zmiana nie została zastosowana. Monit administratora mógł zostać anulowany albo wartość zmieniono poza TweakHub.</value>
+  </data>
+  <data name="BrowserPoliciesTitle" xml:space="preserve">
+    <value>Zasady przeglądarek</value>
+  </data>
+  <data name="BrowserPolicyApplied" xml:space="preserve">
+    <value>Zastosowano</value>
+  </data>
+  <data name="BrowserPolicyNotApplied" xml:space="preserve">
+    <value>Nie zastosowano</value>
+  </data>
+  <data name="BrowserPolicyPartial" xml:space="preserve">
+    <value>Zastosowano częściowo</value>
+  </data>
+  <data name="BrowserPolicyConfirm" xml:space="preserve">
+    <value>{0}
+
+Zostaną zapisane te wartości. Uruchom ponownie przeglądarkę, aby je zastosować.
+{1}</value>
+  </data>
 </root>

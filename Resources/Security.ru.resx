@@ -1138,4 +1138,75 @@ TweakHub выполнит эту команду от имени админист
   <data name="OutboundOnlyLocalExe" xml:space="preserve">
     <value>Выберите файл программы (.exe) на локальном диске.</value>
   </data>
+  <data name="TabBrowsers" xml:space="preserve">
+    <value>Браузеры</value>
+  </data>
+  <data name="BrowsersTitle" xml:space="preserve">
+    <value>Защита браузеров</value>
+  </data>
+  <data name="BrowsersDescription" xml:space="preserve">
+    <value>Устанавливает расширения для конфиденциальности и применяет политики конфиденциальности, безопасности и производительности к браузерам Chromium на этом ПК. Для каждого изменения сохраняется резервная копия, его можно отменить здесь. Перезапустите браузер, чтобы применить изменения.</value>
+  </data>
+  <data name="BrowsersNone" xml:space="preserve">
+    <value>Браузеры Chromium не найдены (Chrome, Edge, Brave, Vivaldi, Chromium).</value>
+  </data>
+  <data name="BrowsersExtensionsNote" xml:space="preserve">
+    <value>«Установить» добавляет расширение из магазина самого браузера (Edge Add-ons для Edge, Chrome Web Store для остальных) через политику ExtensionInstallForcelist: браузер показывает «Управляется вашей организацией», и расширение нельзя отключить, пока вы не удалите его здесь. «Страница магазина» устанавливает его обычным способом. uBlock Origin, ClearURLs и Decentraleyes — расширения Manifest V2, которые браузеры Chromium больше не запускают.</value>
+  </data>
+  <data name="BrowserExtInstall" xml:space="preserve">
+    <value>Установить</value>
+  </data>
+  <data name="BrowserExtRemove" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="BrowserExtStore" xml:space="preserve">
+    <value>Страница магазина</value>
+  </data>
+  <data name="BrowserExtProject" xml:space="preserve">
+    <value>Страница проекта</value>
+  </data>
+  <data name="BrowserExtNotInstalled" xml:space="preserve">
+    <value>Не установлено</value>
+  </data>
+  <data name="BrowserExtByTweakHub" xml:space="preserve">
+    <value>Установлено TweakHub</value>
+  </data>
+  <data name="BrowserExtElsewhere" xml:space="preserve">
+    <value>Установлено другой политикой</value>
+  </data>
+  <data name="BrowserManualInstall" xml:space="preserve">
+    <value>Этот браузер не может использовать обновление Chrome Web Store: установите расширения вручную со страницы проекта.</value>
+  </data>
+  <data name="BrowserInstallConfirm" xml:space="preserve">
+    <value>Установить {0} в {1}?
+
+TweakHub добавит это значение политики:
+{2}
+
+Браузер покажет «Управляется вашей организацией» и установит расширение при следующем запуске. Чтобы отменить, удалите его здесь.</value>
+  </data>
+  <data name="BrowserRemoveConfirm" xml:space="preserve">
+    <value>Удалить {0} из {1}? TweakHub удалит добавленное им значение политики, и браузер удалит расширение при следующем запуске.</value>
+  </data>
+  <data name="BrowserActionFailed" xml:space="preserve">
+    <value>Изменение не применено. Возможно, запрос администратора был отменён или значение изменили вне TweakHub.</value>
+  </data>
+  <data name="BrowserPoliciesTitle" xml:space="preserve">
+    <value>Политики браузеров</value>
+  </data>
+  <data name="BrowserPolicyApplied" xml:space="preserve">
+    <value>Применено</value>
+  </data>
+  <data name="BrowserPolicyNotApplied" xml:space="preserve">
+    <value>Не применено</value>
+  </data>
+  <data name="BrowserPolicyPartial" xml:space="preserve">
+    <value>Применено частично</value>
+  </data>
+  <data name="BrowserPolicyConfirm" xml:space="preserve">
+    <value>{0}
+
+Будут записаны эти значения. Перезапустите браузер, чтобы применить их.
+{1}</value>
+  </data>
 </root>
