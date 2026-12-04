@@ -33,6 +33,7 @@ namespace TweakHub.Services
                 ["onedrive-repair"] = (false, 15, false),
                 ["wsl-setup"] = (true, 45, true),
                 ["empty-standby-list"] = (true, 10, false),
+                ["battery-health"] = (true, 5, false),
                 ["remove-windows-ai"] = (true, 30, true),
                 ["adobe-hosts-block"] = (true, 10, true),
                 ["adobe-hosts-unblock"] = (true, 10, false),
@@ -346,6 +347,107 @@ if (-not $executable) { throw 'RAMMap was not found. Install Microsoft RAMMap fr
 $process = Start-Process -FilePath $executable -ArgumentList '-Et' -Wait -PassThru
 if ($process.ExitCode -ne 0) { throw ""RAMMap failed with exit code $($process.ExitCode)"" }
 Write-Output 'Standby list emptied once. Do not schedule this operation.'
+",
+            // Crosses the firmware's capacity data with a live measurement: drain and voltage sag under a short
+            // all-core load, which a worn pack shows even when its reported capacity still looks fine.
+            "battery-health" => @"
+$ErrorActionPreference = 'Stop'
+$report = Join-Path $env:TEMP ""tweakhub-battery-$PID.xml""
+# Hidden window: on a PC without a usable battery service powercfg prints its error there, not in the result.
+$powercfg = Start-Process powercfg.exe -ArgumentList ""/batteryreport /xml /output `""$report`"""" -Wait -PassThru -WindowStyle Hidden
+if ($powercfg.ExitCode -eq 0) {
+    try { [xml]$xml = Get-Content -LiteralPath $report -Raw } finally { Remove-Item -LiteralPath $report -ErrorAction SilentlyContinue }
+    $packs = @($xml.BatteryReport.Batteries.Battery)
+} else {
+    # powercfg can be unavailable (disabled services): the same firmware data, read from the battery driver.
+    $static = @(Get-CimInstance -Namespace root\wmi -ClassName BatteryStaticData -ErrorAction SilentlyContinue)
+    $charged = @(Get-CimInstance -Namespace root\wmi -ClassName BatteryFullChargedCapacity -ErrorAction SilentlyContinue)
+    $counts = @(Get-CimInstance -Namespace root\wmi -ClassName BatteryCycleCount -ErrorAction SilentlyContinue)
+    $packs = @(for ($i = 0; $i -lt $static.Count; $i++) {
+        [pscustomobject]@{ Manufacturer = $static[$i].ManufactureName; Id = $static[$i].DeviceName; Chemistry = '';
+            DesignCapacity = $static[$i].DesignedCapacity; FullChargeCapacity = $charged[$i].FullChargedCapacity; CycleCount = $counts[$i].CycleCount }
+    })
+}
+if ($packs.Count -eq 0) { throw 'No battery found.' }
+$design = ($packs | ForEach-Object { [double]$_.DesignCapacity } | Measure-Object -Sum).Sum
+$full = ($packs | ForEach-Object { [double]$_.FullChargeCapacity } | Measure-Object -Sum).Sum
+$cycles = ($packs | ForEach-Object { [int]$_.CycleCount } | Measure-Object -Maximum).Maximum
+if ($design -le 0 -or $full -le 0) { throw 'The battery firmware does not report its design or full charge capacity.' }
+foreach ($pack in $packs) { (""Battery: $($pack.Manufacturer) $($pack.Id) $($pack.Chemistry)"").Trim() }
+$wear = [Math]::Min(100, 100 * $full / $design)
+""Design capacity: $([Math]::Round($design / 1000, 1)) Wh. Full charge capacity: $([Math]::Round($full / 1000, 1)) Wh ($([Math]::Round($wear))% of design).""
+if ($full -gt $design * 1.05) { 'The firmware reports more than the design capacity: a new pack, or a gauge that needs a full charge and discharge to recalibrate.' }
+if ($cycles -gt 0) { ""Charge cycles: $cycles"" } else { 'Charge cycles: not reported by the firmware' }
+
+function Read-Battery {
+    $s = @(Get-CimInstance -Namespace root\wmi -ClassName BatteryStatus)
+    [pscustomobject]@{
+        Online = [bool]($s | Where-Object PowerOnline)
+        Rate = ($s | Measure-Object DischargeRate -Sum).Sum
+        Volts = ($s | Measure-Object Voltage -Average).Average / 1000
+        Remaining = ($s | Measure-Object RemainingCapacity -Sum).Sum
+    }
+}
+function Measure-Window([int]$seconds) {
+    $samples = @(1..$seconds | ForEach-Object { Start-Sleep -Seconds 1; Read-Battery })
+    [pscustomobject]@{
+        Watts = ($samples | Measure-Object Rate -Average).Average / 1000
+        Volts = ($samples | Measure-Object Volts -Average).Average
+        Online = [bool]($samples | Where-Object Online)
+    }
+}
+
+$score = $wear
+$notes = @()
+if ($cycles -gt 1000) { $score -= 10; $notes += 'over 1000 cycles (-10)' } elseif ($cycles -gt 500) { $score -= 5; $notes += 'over 500 cycles (-5)' }
+$start = Read-Battery
+if ($start.Online) {
+    'The charger is connected: the load test was skipped. Unplug it and run the test again for the drain and voltage measurement.'
+} else {
+    'Measuring at idle for 15 seconds, then under full CPU load for 45 seconds...'
+    $idle = Measure-Window 15
+    $until = [DateTime]::UtcNow.AddSeconds(45)
+    $workers = foreach ($i in 1..[Environment]::ProcessorCount) {
+        $shell = [powershell]::Create().AddScript({ param($until) while ([DateTime]::UtcNow -lt $until) { for ($n = 0; $n -lt 100000; $n++) { $x = [Math]::Sqrt($n) } } }).AddArgument($until)
+        [pscustomobject]@{ Shell = $shell; Handle = $shell.BeginInvoke() }
+    }
+    try {
+        Start-Sleep -Seconds 15
+        $load = Measure-Window 30
+    } finally {
+        foreach ($worker in $workers) { $worker.Shell.Stop(); $worker.Shell.Dispose() }
+    }
+    $end = Read-Battery
+    if ($idle.Online -or $load.Online) {
+        'The charger was connected during the test: the load measurement was discarded.'
+    } elseif ($idle.Watts -le 0 -or $load.Watts -le 0) {
+        'The firmware does not report the discharge rate: the load measurement is not available.'
+    } else {
+        ""Power draw: $([Math]::Round($idle.Watts, 1)) W at idle, $([Math]::Round($load.Watts, 1)) W under load.""
+        ""Estimated runtime from a full charge: $([Math]::Round($full / 1000 / $idle.Watts, 1)) h at idle, $([Math]::Round($full / 1000 / $load.Watts, 1)) h under load.""
+        # Pack resistance from the voltage sag between the two currents, per series cell (about 3.7 V each).
+        $current = $load.Watts / $load.Volts - $idle.Watts / $idle.Volts
+        if ($current -gt 0.3 -and $idle.Volts -gt 0) {
+            $cells = [Math]::Max(1, [Math]::Round($idle.Volts / 3.8))
+            $resistance = 1000 * ($idle.Volts - $load.Volts) / $current / $cells
+            if ($resistance -gt 0) {
+                ""Voltage sag: $([Math]::Round($idle.Volts, 2)) V to $([Math]::Round($load.Volts, 2)) V, about $([Math]::Round($resistance)) mOhm per cell.""
+                if ($resistance -gt 200) { $score -= 10; $notes += 'high internal resistance (-10)' } elseif ($resistance -gt 120) { $score -= 5; $notes += 'raised internal resistance (-5)' }
+            }
+        }
+        # Gauges move in coarse steps: flag only a drop far beyond the energy the test actually used.
+        $used = ($idle.Watts * 15 + $load.Watts * 45) * 1000 / 3600
+        $dropped = $start.Remaining - $end.Remaining
+        if ($dropped -gt 3 * $used + $full / 100) {
+            $score -= 10; $notes += 'charge level falls faster than the energy used (-10)'
+            ""The charge level fell $([Math]::Round($dropped)) mWh while the test used about $([Math]::Round($used)) mWh: a weak cell or a gauge that needs recalibration.""
+        }
+    }
+}
+$score = [Math]::Max(0, [Math]::Round($score))
+$grade = if ($score -ge 80) { 'good' } elseif ($score -ge 60) { 'fair, expect shorter runtime' } else { 'worn, replacement recommended' }
+if ($notes.Count) { ""Deductions: $($notes -join ', ')"" }
+""Battery health: $score% ($grade)""
 ",
             "remove-windows-ai" => @"
 $ErrorActionPreference = 'Stop'

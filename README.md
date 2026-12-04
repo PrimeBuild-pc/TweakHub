@@ -320,6 +320,8 @@ SysMain and Prefetch should normally remain enabled. Disable them only after mea
 
 **Empty Standby List** requires Microsoft Sysinternals RAMMap from External Tools. Windows uses otherwise free RAM as cache and releases it immediately when applications need it. Emptying cached RAM routinely does not improve FPS or general performance and should not be scheduled.
 
+**Battery Health Test** appears in Automated Scripts only on PCs with a battery. It crosses the design and full charge capacity and the cycle count reported by the firmware with a 60-second measurement on battery (idle, then all CPU cores loaded): power draw, estimated runtime, voltage sag per cell and how fast the charge level falls. The result is a health percentage, useful when checking a used laptop. With the charger connected only the capacity and cycle data are scored.
+
 The device-metadata and Windows Update driver policies affect different content: preventing device companion apps does not block every driver, while the driver exclusion policy omits packages Windows Update classifies as drivers. The Windows Update selector offers Default, Disabled and Security modes from a script bundled with TweakHub; Security keeps quality/security updates on their normal schedule while deferring feature updates for 365 days. High-risk AI removal and third-party hosts-list scripts always require explicit confirmation.
 
 </details>
