@@ -121,6 +121,12 @@ Start with TweakHub when setting up, tuning or maintaining a Windows 11 PC. It b
   </tr>
 </table>
 
+New in 1.10.0:
+- **Battery Health Test** (Automated Scripts, laptops only): crosses the firmware's design and full charge capacity and cycle count with a 60-second idle and full-load measurement on battery, then gives a health percentage. Useful when buying a used laptop.
+- **Launch:** clicking the icon while TweakHub is starting or hidden brings the open window to the front instead of an "already open" error, and the window fits 1366x768 and smaller screens.
+- **Hardware reports:** a read-only collector script and a pinned issue to share an anonymous device report and improve detection.
+- **Fixes:** the ASUS Prime B550M-K ARGB is in the board catalog and AMD B550 USB controllers are classified as chipset-connected; restoring SysMain or Windows Search no longer freezes the window during the UAC prompt.
+
 New in 1.9.0:
 - **USB topology:** browse USB controllers, hubs and ports, see negotiated link speeds, identify physical connectors by moving a device, and export a diagnostic report.
 - **Driver diagnostics:** see devices with driver problems, search Windows Update on demand under the current policy, and scan, back up or restore older driver packages from the Drivers page.
