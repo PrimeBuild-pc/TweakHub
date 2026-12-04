@@ -54,7 +54,7 @@ Write-Host 'Non serve aprire TweakHub o ThreadPilot. Non serve avviare come ammi
 Write-Host 'Raccoglie modelli hardware, BIOS, driver, topologia dispositivi e impostazioni MSI/affinita.'
 Write-Host 'Non raccoglie account, nome PC, IP, MAC, seriali, file personali o processi.'
 Write-Host 'Gli ID originali vengono sostituiti da riferimenti validi solo in questo report.'
-Write-Host 'Crea un JSON sul Desktop. Non scarica, non invia e non modifica impostazioni.'
+Write-Host 'Crea una cartella TweakHub-<data> sul Desktop con il JSON. Non scarica, non invia e non modifica impostazioni.'
 Write-Host 'Controlla il JSON prima di condividerlo: la configurazione hardware puo identificare un PC.'
 if ((Read-Host 'Vuoi procedere? Scrivi S e premi Invio') -notmatch '^(s|si|y|yes)$') {
     Write-Host 'Annullato. Nessun report creato.'
@@ -166,7 +166,8 @@ $json = $report | ConvertTo-Json -Depth 12
 $null = $json | ConvertFrom-Json -ErrorAction Stop
 $desktop = [Environment]::GetFolderPath('DesktopDirectory')
 if (-not $desktop -or -not [IO.Directory]::Exists($desktop)) { throw 'Desktop unavailable' }
-$output = Join-Path $desktop ('TweakHub-Hardware-{0}-{1}.json' -f (Get-Date -Format 'yyyyMMdd-HHmmss'), [guid]::NewGuid().ToString('N').Substring(0, 8))
+$folder = Join-Path $desktop ('TweakHub-{0}' -f (Get-Date -Format 'yyyyMMdd-HHmmss')); $null = [IO.Directory]::CreateDirectory($folder)
+$output = Join-Path $folder ('TweakHub-Hardware-{0}-{1}.json' -f (Get-Date -Format 'yyyyMMdd-HHmmss'), [guid]::NewGuid().ToString('N').Substring(0, 8))
 [IO.File]::WriteAllText($output, $json, [Text.UTF8Encoding]::new($false))
 Write-Host ''
 Write-Host "Report creato: $output" -ForegroundColor Green
