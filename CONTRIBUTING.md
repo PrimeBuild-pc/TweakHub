@@ -76,3 +76,7 @@ For a regular bug, include the TweakHub version, the affected tab, what you expe
 - Build and test with the commands above before pushing; CI runs the same three commands on your pull request.
 - Match the style of the surrounding code and documentation: C# with `Nullable` enabled and implicit usings, four-space XAML indentation with aligned attributes, and Markdown that links to real files in the repository.
 - In the pull request body, list the commands you ran and their results, and reference the issue number.
+
+## Hardware reports
+
+The Devices & latency section improves with reports from real PCs. Run [tools/Collect-TweakHub-Hardware.cmd](tools/Collect-TweakHub-Hardware.cmd) (read-only, no administrator rights, device IDs anonymized) and attach the JSON it writes to the pinned *Share your hardware report* issue.
