@@ -123,6 +123,9 @@ public class ShortcutServiceTests
     [TestCase("TinyWall", "https://tinywall.pados.hu/", "OSINT & Security")]
     [TestCase("Windows Firewall Control", "", "OSINT & Security", "BiniSoft.WindowsFirewallControl")]
     [TestCase("net-merge", "https://github.com/net-merge/net-merge", "Network")]
+    [TestCase("Sniffnet", "https://github.com/GyulyVGC/sniffnet", "Network")]
+    [TestCase("Canarytokens", "https://canarytokens.org/", "OSINT & Security")]
+    [TestCase("scrcpy", "", "System Utilities", "Genymobile.scrcpy")]
     public void NewReferencesAreUniqueAndNeverRunScripts(string name, string url, string category, string wingetId = "")
     {
         var service = ShortcutService.Instance;
