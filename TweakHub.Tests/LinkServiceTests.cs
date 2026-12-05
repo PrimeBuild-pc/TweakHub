@@ -144,6 +144,11 @@ public class LinkServiceTests
     [TestCase("ROG CROSSHAIR X670E HERO", "X670E")]
     [TestCase("PRO B850-P WIFI (MS-7E56)", "B850")]
     [TestCase("ROG CROSSHAIR X870E HERO", "X870E")]
+    [TestCase("SAPPHIRE NITRO+ B850M WIFI", "B850")]
+    [TestCase("B650M AORUS ELITE AX", "B650")]
+    [TestCase("PRIME B650M-A WIFI", "B650")]
+    [TestCase("B650I AORUS ULTRA", "B650")]
+    [TestCase("MAG X870EM", "X870E")]
     [TestCase("ProArt Something", "AMD 600 / 800")]
     public void PromontoryChipsetNameComesFromTheBoard(string board, string expected) =>
         Assert.That(LinkService.DetectChipset([Pci(@"PCI\VEN_1022&DEV_43F4\up", RootComplex)], board, "")?.Name, Is.EqualTo(expected));
