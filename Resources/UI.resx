@@ -447,8 +447,11 @@ TweakHub will now restart.</value>
   <data name="HardwareReportTitle" xml:space="preserve">
     <value>Help improve TweakHub</value>
   </data>
+  <data name="HardwareReportPrivacy" xml:space="preserve">
+    <value>Hardware report privacy</value>
+  </data>
   <data name="HardwareReportDescription" xml:space="preserve">
-    <value>Share a hardware report to improve device detection. The report includes hardware models, drivers and device topology. Device instance IDs are replaced with report-only tokens. Review the JSON before attaching it to a public GitHub comment. Export saves the file locally.</value>
+    <value>Reports include hardware models, driver details and how devices are connected. Maintainers use this information to improve device detection, status reporting and related features. Export saves the JSON locally. If you attach it to the GitHub issue, anyone can read or copy it. Device instance IDs are replaced with report-only tokens, but your hardware combination may still identify your PC. Review the file before posting.</value>
   </data>
   <data name="HardwareReportExport" xml:space="preserve">
     <value>Export hardware report</value>

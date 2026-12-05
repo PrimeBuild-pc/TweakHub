@@ -1,6 +1,6 @@
 # Privacy policy
 
-_Last updated: 2026-11-27_
+_Last updated: 2026-12-05_
 
 TweakHub is a free, open-source (MIT) Windows 11 tuning tool. This policy describes what the program does with your data. The source code is public, so every statement below can be checked.
 
@@ -46,7 +46,9 @@ GitHub, Have I Been Pwned, Microsoft and the sites you choose to open process re
 
 ## Hardware reports
 
-The hardware report export in **Settings** and the [standalone collector](../Scripts/Collect-TweakHub-Hardware.cmd) save a local JSON file. When you choose to share it, review the file and attach it yourself. See [hardware-reports.md](hardware-reports.md).
+The hardware report export in **Settings** and the [standalone collector](../Scripts/Collect-TweakHub-Hardware.cmd) save a local JSON file. Review it before sharing. TweakHub maintainers use hardware models, driver details and device relationships to improve device detection, status reporting and related features.
+
+Attaching the report to the public GitHub issue uploads it to GitHub immediately, even before you submit the comment. Anyone with the attachment link can read or copy it, and copies can persist after removal. Device instance IDs are replaced with report-only tokens, but the combination of components may still identify your PC. See [what the hardware report contains](hardware-reports.md) and [how GitHub handles attachments](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/attaching-files).
 
 ## Children
 
