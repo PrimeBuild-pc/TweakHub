@@ -2,7 +2,7 @@
 
 ## Export from TweakHub
 
-1. Connect the peripherals you want included. Open **About & Settings → Help improve TweakHub**.
+1. Connect the peripherals you want included. Open **Settings → Help improve TweakHub**.
 2. Select **Export hardware report**, choose where to save the JSON and wait for confirmation. Collection reads hardware data locally and changes no settings.
 3. Review the JSON. To share it publicly, select **Open GitHub issue** and attach the file to a comment. For a report you prefer to keep private, contact the developer directly.
 
