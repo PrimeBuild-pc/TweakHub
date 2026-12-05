@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using Microsoft.Win32;
 using System.Windows;
+using System.Windows.Automation.Peers;
 using System.Windows.Controls;
 using System.Windows.Navigation;
 using TweakHub.Localization;
@@ -167,6 +168,52 @@ public partial class AboutPage : Page
 
     private static string KeptUndoMessage(IReadOnlyList<string> files) => files.Count == 0 ? string.Empty :
         Environment.NewLine + Environment.NewLine + L.Format("UI:PreviousDataKept", string.Join(", ", files));
+
+    private async void ExportHardwareReport_Click(object sender, RoutedEventArgs e)
+    {
+        var dialog = new SaveFileDialog
+        {
+            Title = L.Get("UI:HardwareReportExport"),
+            Filter = "JSON (*.json)|*.json",
+            FileName = "TweakHub-Hardware.json"
+        };
+        if (dialog.ShowDialog(Window.GetWindow(this)) != true) return;
+
+        ExportHardwareReportButton.IsEnabled = false;
+        SetHardwareReportStatus(L.Get("UI:HardwareReportCollecting"));
+        try
+        {
+            await HardwareReportService.ExportAsync(dialog.FileName);
+            SetHardwareReportStatus(L.Format("UI:HardwareReportSaved", dialog.FileName));
+        }
+        catch (Exception ex)
+        {
+            Trace.TraceWarning("Hardware report export failed: {0}", ex.GetType().Name);
+            SetHardwareReportStatus(L.Get("UI:HardwareReportFailed"));
+        }
+        finally
+        {
+            ExportHardwareReportButton.IsEnabled = true;
+        }
+    }
+
+    private void OpenHardwareReportIssue_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            Process.Start(new ProcessStartInfo("https://github.com/PrimeBuild-pc/TweakHub/issues/73") { UseShellExecute = true });
+        }
+        catch (System.ComponentModel.Win32Exception)
+        {
+            SetHardwareReportStatus(L.Get("UI:HardwareReportOpenFailed"));
+        }
+    }
+
+    private void SetHardwareReportStatus(string message)
+    {
+        HardwareReportStatus.Text = message;
+        UIElementAutomationPeer.FromElement(HardwareReportStatus)?.RaiseAutomationEvent(AutomationEvents.LiveRegionChanged);
+    }
 
     private async void CheckForUpdates_Click(object sender, RoutedEventArgs e)
     {

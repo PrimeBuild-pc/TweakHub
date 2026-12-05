@@ -10,6 +10,8 @@ if not "%RESULT%"=="0" echo Impossibile completare la raccolta. Comunica questo 
 pause
 exit /b %RESULT%
 # POWERSHELL PAYLOAD
+param([switch]$JsonOnly)
+
 $ErrorActionPreference = 'Stop'
 $script:tokens = @{}
 $script:issues = [System.Collections.Generic.List[object]]::new()
@@ -49,23 +51,25 @@ function Read-OptionalRegistry([string]$Path, [string]$Section) {
     }
 }
 
-Write-Host 'TweakHub - Raccolta hardware (sola lettura)' -ForegroundColor Cyan
-Write-Host 'Non serve aprire TweakHub o ThreadPilot. Non serve avviare come amministratore.'
-Write-Host 'Raccoglie modelli hardware, BIOS, driver, topologia dispositivi e impostazioni MSI/affinita.'
-Write-Host 'Non raccoglie account, nome PC, IP, MAC, seriali, file personali o processi.'
-Write-Host 'Gli ID originali vengono sostituiti da riferimenti validi solo in questo report.'
-Write-Host 'Crea una cartella TweakHub-<data> sul Desktop con il JSON. Non scarica, non invia e non modifica impostazioni.'
-Write-Host 'Controlla il JSON prima di condividerlo: la configurazione hardware puo identificare un PC.'
-if ((Read-Host 'Vuoi procedere? Scrivi S e premi Invio') -notmatch '^(s|si|y|yes)$') {
-    Write-Host 'Annullato. Nessun report creato.'
-    return
+if (-not $JsonOnly) {
+    Write-Host 'TweakHub - Raccolta hardware (sola lettura)' -ForegroundColor Cyan
+    Write-Host 'Non serve aprire TweakHub o ThreadPilot. Non serve avviare come amministratore.'
+    Write-Host 'Raccoglie modelli hardware, BIOS, driver, topologia dispositivi e impostazioni MSI/affinita.'
+    Write-Host 'Non raccoglie account, nome PC, IP, MAC, seriali, file personali o processi.'
+    Write-Host 'Gli ID originali vengono sostituiti da riferimenti validi solo in questo report.'
+    Write-Host 'Crea una cartella TweakHub-<data> sul Desktop con il JSON. Non scarica, non invia e non modifica impostazioni.'
+    Write-Host 'Controlla il JSON prima di condividerlo: la configurazione hardware puo identificare un PC.'
+    if ((Read-Host 'Vuoi procedere? Scrivi S e premi Invio') -notmatch '^(s|si|y|yes)$') {
+        Write-Host 'Annullato. Nessun report creato.'
+        return
+    }
+
+    Write-Host 'Raccolta in corso. Attendi qualche minuto...'
 }
 
-Write-Host 'Raccolta in corso. Attendi qualche minuto...'
 $report = [ordered]@{
     SchemaVersion = 1
-    CollectorVersion = '1.0.0'
-    CollectedAtUtc = [DateTime]::UtcNow.ToString('o')
+    CollectorVersion = '1.1.0'
     Elevated = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole(
         [Security.Principal.WindowsBuiltInRole]::Administrator)
     Notes = @(
@@ -162,6 +166,11 @@ $report.Devices = @($devices | ForEach-Object {
 })
 $report.DeviceCount = $report.Devices.Count
 $report.Issues = @($script:issues.ToArray())
+if ($JsonOnly) {
+    $report
+    return
+}
+
 $json = $report | ConvertTo-Json -Depth 12
 $null = $json | ConvertFrom-Json -ErrorAction Stop
 $desktop = [Environment]::GetFolderPath('DesktopDirectory')
