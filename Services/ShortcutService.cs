@@ -83,6 +83,7 @@ public sealed class ShortcutService
             new ExternalTool { Name = "AME Wizard", Description = L.Get("Tools:DescriptionConfigureAndCustomizeWindowsFromATransparent"), Category = "System Utilities", DownloadUrl = "https://amelabs.net/" },
             new ExternalTool { Name = "Everything", Description = L.Get("Tools:DescriptionFastLocalFileAndFolderSearch"), Category = "System Utilities", WingetId = "voidtools.Everything" },
             new ExternalTool { Name = "WizTree", Description = L.Get("Tools:DescriptionFastVisualDiskSpaceAnalyzer"), Category = "System Utilities", WingetId = "AntibodySoftware.WizTree" },
+            new ExternalTool { Name = "scrcpy", Description = L.Get("Tools:DescriptionScrcpy"), Category = "System Utilities", WingetId = "Genymobile.scrcpy" },
 
             // CPU and memory
             new ExternalTool { Name = "CPU-Z", Description = L.Get("Tools:DescriptionCPUMemoryAndPlatformInformation"), Category = "CPU & Memory", WingetId = "CPUID.CPU-Z" },
@@ -100,6 +101,8 @@ public sealed class ShortcutService
             new ExternalTool { Name = "Intel Application Optimization", Description = L.Get("Tools:DescriptionOfficialIntelAPOInterfaceForSupportedProcessors"), Category = "CPU & Memory", DownloadUrl = "https://www.intel.com/content/www/us/en/download/870620/intel-application-optimization-user-interface.html" },
             new ExternalTool { Name = "KGuiX", Description = L.Get("Tools:DescriptionAdvancedGraphicalLauncherForKarhuRAMTest"), Category = "CPU & Memory", DownloadUrl = "https://github.com/jjgraphix/KGuiX" },
             new ExternalTool { Name = "TestMem5", Description = L.Get("Tools:DescriptionCommunityMemoryStabilityTestDownloadsTheUser"), Category = "CPU & Memory", DownloadUrl = "https://github.com/CoolCmd/TestMem5/releases/download/v0.13.1/TestMem5.7z" },
+            new ExternalTool { Name = "TMR (Test Memory R)", Description = L.Get("Tools:DescriptionTmr"), Category = "CPU & Memory", DownloadUrl = "https://github.com/jlpetz/Test-Memory-R/releases/latest" },
+            new ExternalTool { Name = "Zeyh DRAM Tweaker", Description = L.Get("Tools:DescriptionZeyhDramTweaker"), Category = "CPU & Memory", DownloadUrl = "https://github.com/zeyhcrazy/ZeyhDramTweaker" },
             new ExternalTool { Name = "MemTest86", Description = L.Get("Tools:DescriptionBootableMemoryDiagnostics"), Category = "CPU & Memory", DownloadUrl = "https://www.memtest86.com/" },
 
             // Monitoring and diagnostics
@@ -184,6 +187,7 @@ public sealed class ShortcutService
             new ExternalTool { Name = "Nmap", Description = L.Get("Tools:DescriptionNetworkDiscoveryAndSecurityAuditing"), Category = "Network", DownloadUrl = "https://nmap.org/download.html" },
             new ExternalTool { Name = "WinSCP", Description = L.Get("Tools:DescriptionSecureFileTransferAndRemoteFileManagement"), Category = "Network", WingetId = "WinSCP.WinSCP" },
             new ExternalTool { Name = "net-merge", Description = L.Get("Tools:DescriptionNetMerge"), Category = "Network", DownloadUrl = "https://github.com/net-merge/net-merge" },
+            new ExternalTool { Name = "Sniffnet", Description = L.Get("Tools:DescriptionSniffnet"), Category = "Network", DownloadUrl = "https://github.com/GyulyVGC/sniffnet" },
 
             // Audio
             new ExternalTool { Name = "FxSound", Description = L.Get("Tools:DescriptionAudioEqualizerAndEnhancement"), Category = "Audio", WingetId = "FxSound.FxSound" },
@@ -260,6 +264,7 @@ public sealed class ShortcutService
             new ExternalTool { Name = "Triage", Description = L.Get("Tools:DescriptionTriage"), Category = "OSINT & Security", DownloadUrl = "https://tria.ge/" },
             new ExternalTool { Name = "User Scanner", Description = L.Get("Tools:DescriptionUserScanner"), Category = "OSINT & Security", DownloadUrl = "https://github.com/kaifcodec/user-scanner" },
             new ExternalTool { Name = "Awesome Privacy", Description = L.Get("Tools:DescriptionAwesomePrivacy"), Category = "OSINT & Security", DownloadUrl = "https://github.com/pluja/awesome-privacy" },
+            new ExternalTool { Name = "Canarytokens", Description = L.Get("Tools:DescriptionCanarytokens"), Category = "OSINT & Security", DownloadUrl = "https://canarytokens.org/" },
             new ExternalTool { Name = "privacy.sexy", Description = L.Get("Tools:DescriptionPrivacySexy"), Category = "OSINT & Security", WingetId = "undergroundwires.privacy.sexy" },
             new ExternalTool { Name = "Pi-hole", Description = L.Get("Tools:DescriptionPiHole"), Category = "OSINT & Security", DownloadUrl = "https://github.com/pi-hole/pi-hole" },
             new ExternalTool { Name = "Big-Ass Data Broker Opt-Out List", Description = L.Get("Tools:DescriptionDataBrokerOptOut"), Category = "OSINT & Security", DownloadUrl = "https://github.com/yaelwrites/big-ass-data-broker-opt-out-list" },
