@@ -330,7 +330,7 @@ Yes. Copy the complete portable folder (`TweakHub.exe`, `portable.flag` and `Dat
 
 ## Hardware reports
 
-To help improve device detection and motherboard support, open **About & Settings → Help improve TweakHub** and select **Export hardware report**. Review the saved JSON, then select **Open GitHub issue** and attach it to a comment. A [standalone collector](Scripts/Collect-TweakHub-Hardware.cmd) is also available. See [collection instructions and privacy details](docs/hardware-reports.md) before sharing.
+To help improve device detection and motherboard support, open **Settings → Help improve TweakHub** and select **Export hardware report**. Review the saved JSON, then select **Open GitHub issue** and attach it to a comment. A [standalone collector](Scripts/Collect-TweakHub-Hardware.cmd) is also available. See [collection instructions and privacy details](docs/hardware-reports.md) before sharing.
 
 ## Build from source
 
