@@ -101,7 +101,8 @@ public static class LinkService
         [0x7421] = 4, [0x7422] = 4, [0x7423] = 4, [0x7424] = 4, [0x743F] = 4
     };
 
-    private static readonly Regex ChipsetName = new(@"(?i)\b([ABXHZ][3-9][0-9]0E?)\b");
+    // Micro-ATX and mini-ITX names glue M or I to the chipset: "NITRO+ B850M WIFI", "B650I AORUS ULTRA".
+    private static readonly Regex ChipsetName = new(@"(?i)\b([ABXHZ][3-9][0-9]0E?)[MI]?\b");
 
     public static string GenText(int gen) => gen switch { 1 => "1.1", > 1 => $"{gen}.0", _ => "?" };
 
