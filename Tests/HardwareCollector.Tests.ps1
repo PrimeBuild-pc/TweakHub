@@ -33,4 +33,22 @@ $result = @(Read-Cim 'FakeClass' @('Model'))
 Assert ($result.Count -eq 0) 'Failed CIM section must be empty'
 Assert ($script:issues.Count -eq 1) 'Failed CIM section must be reported'
 Assert (($script:issues | ConvertTo-Json) -notmatch 'PRIVATE') 'Issue leaks exception text'
-Write-Host 'Hardware collector tests passed (payload syntax, tokens, hardware IDs, safe section failures).'
+
+function Read-Host { throw 'JSON collection must not prompt' }
+function Get-PnpDevice {
+    [pscustomobject]@{ InstanceId = $raw; Class = 'HIDClass'; Status = 'OK'; Present = $true }
+}
+function Get-PnpDeviceProperty {
+    [CmdletBinding()]
+    param([Parameter(ValueFromPipeline)]$Device, [string[]]$KeyName)
+    process {
+        [pscustomobject]@{ InstanceId = $Device.InstanceId; KeyName = 'DEVPKEY_Device_HardwareIds'; Data = @($raw) }
+    }
+}
+$json = & ([scriptblock]::Create($parts[1])) -JsonOnly 6>&1 | ConvertTo-Json -Depth 12
+$report = $json | ConvertFrom-Json
+Assert ($report.DeviceCount -eq 1) 'Expected one report from non-interactive collection'
+Assert ($report.Devices[0].Id -eq 'Device00001') 'Report must substitute the raw device ID'
+Assert ($report.Devices[0].HardwareIds[0] -eq 'USB\VID_1234&PID_5678') 'Report must preserve the model ID'
+Assert ($json -notmatch 'PRIVATE|CollectedAtUtc') 'Report must exclude private identifiers and exact collection time'
+Write-Host 'Hardware collector tests passed (anonymous IDs, safe section failures and non-interactive export).'

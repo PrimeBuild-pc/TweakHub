@@ -46,7 +46,7 @@ GitHub, Have I Been Pwned, Microsoft and the sites you choose to open process re
 
 ## Hardware reports
 
-[`Collect-TweakHub-Hardware.cmd`](../Scripts/Collect-TweakHub-Hardware.cmd) writes a local JSON file after your consent and uploads nothing. If you choose to share it, you do it yourself. See [hardware-reports.md](hardware-reports.md).
+The hardware report export in **About & Settings** and the [standalone collector](../Scripts/Collect-TweakHub-Hardware.cmd) save a local JSON file. When you choose to share it, review the file and attach it yourself. See [hardware-reports.md](hardware-reports.md).
 
 ## Children
 
