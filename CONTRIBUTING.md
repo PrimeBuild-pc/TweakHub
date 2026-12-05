@@ -64,7 +64,7 @@ A tweak that cannot be restored does not belong in the built-in catalogue; put i
 
 Device detection, motherboard wiring and driver reports are most useful with a hardware report:
 
-1. Run [`Scripts/Collect-TweakHub-Hardware.cmd`](Scripts/Collect-TweakHub-Hardware.cmd) — it changes nothing and uploads nothing, and creates a `TweakHub-Hardware-*.json` file in a new folder on the Desktop.
+1. In TweakHub, open **Settings → Help improve TweakHub** and select **Export hardware report**, or use the [standalone collector](Scripts/Collect-TweakHub-Hardware.cmd).
 2. Read [docs/hardware-reports.md](docs/hardware-reports.md) for what the report contains, its privacy limits and the copy-paste Discord message.
 3. Review the JSON yourself and share **only that file**, preferably privately, or attach it to the pinned *Share your hardware report* issue (#73).
 
