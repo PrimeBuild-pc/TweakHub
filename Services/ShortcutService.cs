@@ -101,6 +101,8 @@ public sealed class ShortcutService
             new ExternalTool { Name = "Intel Application Optimization", Description = L.Get("Tools:DescriptionOfficialIntelAPOInterfaceForSupportedProcessors"), Category = "CPU & Memory", DownloadUrl = "https://www.intel.com/content/www/us/en/download/870620/intel-application-optimization-user-interface.html" },
             new ExternalTool { Name = "KGuiX", Description = L.Get("Tools:DescriptionAdvancedGraphicalLauncherForKarhuRAMTest"), Category = "CPU & Memory", DownloadUrl = "https://github.com/jjgraphix/KGuiX" },
             new ExternalTool { Name = "TestMem5", Description = L.Get("Tools:DescriptionCommunityMemoryStabilityTestDownloadsTheUser"), Category = "CPU & Memory", DownloadUrl = "https://github.com/CoolCmd/TestMem5/releases/download/v0.13.1/TestMem5.7z" },
+            new ExternalTool { Name = "TMR (Test Memory R)", Description = L.Get("Tools:DescriptionTmr"), Category = "CPU & Memory", DownloadUrl = "https://github.com/jlpetz/Test-Memory-R/releases/latest" },
+            new ExternalTool { Name = "Zeyh DRAM Tweaker", Description = L.Get("Tools:DescriptionZeyhDramTweaker"), Category = "CPU & Memory", DownloadUrl = "https://github.com/zeyhcrazy/ZeyhDramTweaker" },
             new ExternalTool { Name = "MemTest86", Description = L.Get("Tools:DescriptionBootableMemoryDiagnostics"), Category = "CPU & Memory", DownloadUrl = "https://www.memtest86.com/" },
 
             // Monitoring and diagnostics
