@@ -83,6 +83,7 @@ public sealed class ShortcutService
             new ExternalTool { Name = "AME Wizard", Description = L.Get("Tools:DescriptionConfigureAndCustomizeWindowsFromATransparent"), Category = "System Utilities", DownloadUrl = "https://amelabs.net/" },
             new ExternalTool { Name = "Everything", Description = L.Get("Tools:DescriptionFastLocalFileAndFolderSearch"), Category = "System Utilities", WingetId = "voidtools.Everything" },
             new ExternalTool { Name = "WizTree", Description = L.Get("Tools:DescriptionFastVisualDiskSpaceAnalyzer"), Category = "System Utilities", WingetId = "AntibodySoftware.WizTree" },
+            new ExternalTool { Name = "scrcpy", Description = L.Get("Tools:DescriptionScrcpy"), Category = "System Utilities", WingetId = "Genymobile.scrcpy" },
 
             // CPU and memory
             new ExternalTool { Name = "CPU-Z", Description = L.Get("Tools:DescriptionCPUMemoryAndPlatformInformation"), Category = "CPU & Memory", WingetId = "CPUID.CPU-Z" },
@@ -184,6 +185,7 @@ public sealed class ShortcutService
             new ExternalTool { Name = "Nmap", Description = L.Get("Tools:DescriptionNetworkDiscoveryAndSecurityAuditing"), Category = "Network", DownloadUrl = "https://nmap.org/download.html" },
             new ExternalTool { Name = "WinSCP", Description = L.Get("Tools:DescriptionSecureFileTransferAndRemoteFileManagement"), Category = "Network", WingetId = "WinSCP.WinSCP" },
             new ExternalTool { Name = "net-merge", Description = L.Get("Tools:DescriptionNetMerge"), Category = "Network", DownloadUrl = "https://github.com/net-merge/net-merge" },
+            new ExternalTool { Name = "Sniffnet", Description = L.Get("Tools:DescriptionSniffnet"), Category = "Network", DownloadUrl = "https://github.com/GyulyVGC/sniffnet" },
 
             // Audio
             new ExternalTool { Name = "FxSound", Description = L.Get("Tools:DescriptionAudioEqualizerAndEnhancement"), Category = "Audio", WingetId = "FxSound.FxSound" },
@@ -260,6 +262,7 @@ public sealed class ShortcutService
             new ExternalTool { Name = "Triage", Description = L.Get("Tools:DescriptionTriage"), Category = "OSINT & Security", DownloadUrl = "https://tria.ge/" },
             new ExternalTool { Name = "User Scanner", Description = L.Get("Tools:DescriptionUserScanner"), Category = "OSINT & Security", DownloadUrl = "https://github.com/kaifcodec/user-scanner" },
             new ExternalTool { Name = "Awesome Privacy", Description = L.Get("Tools:DescriptionAwesomePrivacy"), Category = "OSINT & Security", DownloadUrl = "https://github.com/pluja/awesome-privacy" },
+            new ExternalTool { Name = "Canarytokens", Description = L.Get("Tools:DescriptionCanarytokens"), Category = "OSINT & Security", DownloadUrl = "https://canarytokens.org/" },
             new ExternalTool { Name = "privacy.sexy", Description = L.Get("Tools:DescriptionPrivacySexy"), Category = "OSINT & Security", WingetId = "undergroundwires.privacy.sexy" },
             new ExternalTool { Name = "Pi-hole", Description = L.Get("Tools:DescriptionPiHole"), Category = "OSINT & Security", DownloadUrl = "https://github.com/pi-hole/pi-hole" },
             new ExternalTool { Name = "Big-Ass Data Broker Opt-Out List", Description = L.Get("Tools:DescriptionDataBrokerOptOut"), Category = "OSINT & Security", DownloadUrl = "https://github.com/yaelwrites/big-ass-data-broker-opt-out-list" },
