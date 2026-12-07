@@ -1,8 +1,16 @@
 # Hardware reports for TweakHub
 
-Distribute **only [`Collect-TweakHub-Hardware.cmd`](../Scripts/Collect-TweakHub-Hardware.cmd)**. It is a standalone file: its PowerShell payload is embedded, uses Windows PowerShell 5.1 and built-in Windows commands, and downloads nothing. Save the actual file, not an HTML preview or a `.cmd.txt` copy. Discord may require distributing batch files inside a ZIP; extract it before running.
+## Export from TweakHub
 
-## Instructions for participants
+1. Connect the peripherals you want included. Open **Settings → Help improve TweakHub**.
+2. Select **Export hardware report**, choose where to save the JSON and wait for confirmation. Collection reads hardware data locally and changes no settings.
+3. Review the JSON. To share it publicly, select **Open GitHub issue** and attach the file to a comment. For a report you prefer to keep private, contact the developer directly.
+
+## Standalone collector
+
+Use [`Collect-TweakHub-Hardware.cmd`](../Scripts/Collect-TweakHub-Hardware.cmd) if you're using an older release or don't have TweakHub. It uses Windows PowerShell 5.1 and built-in Windows commands, and downloads nothing. Save the actual file, not an HTML preview or a `.cmd.txt` copy. Discord may require distributing batch files inside a ZIP; extract it before running.
+
+### Instructions for participants
 
 1. Connect the peripherals you want included. TweakHub and ThreadPilot do **not** need to be installed or running.
 2. Double-click the CMD, read the notice, type `S`, and press Enter. Administrator privileges are not normally necessary; there is no automatic elevation or persistent execution-policy change.

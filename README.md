@@ -330,7 +330,7 @@ Yes. Copy the complete portable folder (`TweakHub.exe`, `portable.flag` and `Dat
 
 ## Hardware reports
 
-To help improve device detection and motherboard support, run the standalone [`Collect-TweakHub-Hardware.cmd`](Scripts/Collect-TweakHub-Hardware.cmd) and attach the JSON to the pinned [hardware report issue](https://github.com/PrimeBuild-pc/TweakHub/issues/73). It creates a local JSON report in a new folder on the Desktop after consent, without changing settings or uploading anything. TweakHub and ThreadPilot do not need to be installed or running. See [collection instructions, privacy, limitations and Discord message](docs/hardware-reports.md) before sharing a report.
+To help improve device detection and motherboard support, open **Settings → Help improve TweakHub** and select **Export hardware report**. Review the saved JSON, then select **Open GitHub issue** and attach it to a comment. A [standalone collector](Scripts/Collect-TweakHub-Hardware.cmd) is also available. See [collection instructions and privacy details](docs/hardware-reports.md) before sharing.
 
 ## Build from source
 

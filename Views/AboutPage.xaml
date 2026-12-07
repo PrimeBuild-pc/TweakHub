@@ -165,6 +165,29 @@
                     </StackPanel>
                 </Border>
 
+                <TextBlock Text="{loc:Loc UI:HardwareReportTitle}" Style="{StaticResource SettingsGroupHeaderStyle}"/>
+                <Border Style="{StaticResource SettingsRowStyle}">
+                    <StackPanel>
+                        <TextBlock Text="{loc:Loc UI:HardwareReportDescription}"
+                                   Style="{StaticResource DescriptionTextStyle}" Margin="0,0,0,6"/>
+                        <TextBlock Margin="0,0,0,10" TextWrapping="Wrap">
+                            <Hyperlink NavigateUri="https://github.com/PrimeBuild-pc/TweakHub/blob/main/docs/PRIVACY.md#hardware-reports"
+                                       RequestNavigate="Hyperlink_RequestNavigate"
+                                       Foreground="{DynamicResource FluentAccentTextBrush}" TextDecorations="Underline">
+                                <Run Text="{loc:Loc UI:HardwareReportPrivacy}"/>
+                            </Hyperlink>
+                        </TextBlock>
+                        <WrapPanel>
+                            <Button x:Name="ExportHardwareReportButton" Content="{loc:Loc UI:HardwareReportExport}"
+                                    Style="{StaticResource ModernButtonStyle}" Click="ExportHardwareReport_Click" Margin="0,0,8,4"/>
+                            <Button Content="{loc:Loc UI:HardwareReportOpenIssue}" Style="{StaticResource SecondaryButtonStyle}"
+                                    Click="OpenHardwareReportIssue_Click" Margin="0,0,8,4"/>
+                        </WrapPanel>
+                        <TextBlock x:Name="HardwareReportStatus" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"
+                                   Style="{StaticResource DescriptionTextStyle}"/>
+                    </StackPanel>
+                </Border>
+
                 <TextBlock Text="{loc:Loc UI:AboutPageUpdates}" Style="{StaticResource SettingsGroupHeaderStyle}"/>
                 <Border Style="{StaticResource SettingsRowStyle}">
                     <Grid>
