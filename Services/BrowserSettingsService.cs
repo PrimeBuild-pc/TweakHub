@@ -147,12 +147,13 @@ public static class BrowserSettingsService
     /// (one UAC prompt), then the flags. The first original of each value is backed up, so Restore puts back even a
     /// value set outside TweakHub that was turned off here. Flags need the browsers closed.
     /// </summary>
-    public static async Task<bool> SetAsync(IReadOnlyCollection<BrowserSetting> settings, bool on, IReadOnlyCollection<string> installed)
+    public static async Task<bool> SetAsync(IReadOnlyCollection<BrowserSetting> settings, bool on, IReadOnlyCollection<string> installed,
+        IReadOnlyCollection<RegistryValueChange>? extensions = null)
     {
         if (RunningBrowsers(settings, installed).Count > 0) return false;
         var changes = settings.Where(setting => !setting.IsFlag).SelectMany(setting => Changes(setting, installed))
             .Where(change => on || IsSet(change, Current(change)))
-            .Select(change => on ? change : change with { Value = null }).ToList();
+            .Select(change => on ? change : change with { Value = null }).Concat(extensions ?? []).ToList();
         if (changes.Count > 0 && !await RegistryService.Instance.ApplyValuesWithBackupAsync(changes)) return false;
         foreach (var setting in settings.Where(setting => setting.IsFlag))
             foreach (var (browser, path) in FlagTargetsByBrowser(setting, installed))
@@ -334,20 +335,15 @@ public static class BrowserSettingsService
         return true;
     }
 
-    // ---- Saved selection (exported with the profile) ----
+    // ---- My preset (starred settings and extensions, exported with the profile) ----
 
-    /// <summary>Ids of the settings the user turned on, in catalog order; unknown ids from newer versions are dropped.</summary>
+    internal static string ExtensionEntry(BrowserExtension extension) => "ext:" + extension.Id;
+
+    /// <summary>The preset's setting ids and "ext:" entries, in catalog order; unknown ones from newer versions are dropped.</summary>
     public static IReadOnlyList<string> Normalize(IEnumerable<string> ids)
     {
         var set = ids.ToHashSet(StringComparer.Ordinal);
-        return Catalog.Where(setting => set.Contains(setting.Id)).Select(setting => setting.Id).ToList();
-    }
-
-    public static void Remember(IEnumerable<BrowserSetting> settings, bool on)
-    {
-        var selection = UserDataService.Instance.LoadBrowserSettings().ToHashSet(StringComparer.Ordinal);
-        foreach (var setting in settings)
-            if (on) selection.Add(setting.Id); else selection.Remove(setting.Id);
-        UserDataService.Instance.SaveBrowserSettings(Normalize(selection));
+        return Catalog.Select(setting => setting.Id).Concat(BrowserHardeningService.Extensions.Select(ExtensionEntry))
+            .Where(set.Contains).ToList();
     }
 }

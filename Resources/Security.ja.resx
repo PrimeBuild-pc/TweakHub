@@ -1167,9 +1167,6 @@ TweakHub は次のコマンドを管理者として実行します:
   <data name="BrowserExtProject" xml:space="preserve">
     <value>プロジェクト ページ</value>
   </data>
-  <data name="BrowserExtNotInstalled" xml:space="preserve">
-    <value>未インストール</value>
-  </data>
   <data name="BrowserExtByTweakHub" xml:space="preserve">
     <value>TweakHub がインストール済み</value>
   </data>
@@ -1215,7 +1212,8 @@ TweakHub は次のポリシー値を追加します:
     <value>ブラウザーの設定</value>
   </data>
   <data name="BrowserSettingsDescription" xml:space="preserve">
-    <value>設定を 1 つずつオン・オフするか、プリセットから始めます。行の詳細を開くと内容を確認できます。</value>
+    <value>設定を個別にオン／オフするか、プリセットから始めます。行の詳細で内容を確認できます。
+自分のプリセットを作るには、設定と拡張機能にスターを付けるか、「選択を保存」で現在オンのものを追加します。「適用」でまとめてオンにでき、プロファイルをインポートした新しいPCでも使えます。「すべて元に戻す」は設定を戻します。拡張機能は各自の削除ボタンを使います。</value>
   </data>
   <data name="BrowserPresetLabel" xml:space="preserve">
     <value>現在のプリセット: {0}</value>
@@ -1234,9 +1232,6 @@ TweakHub は次のポリシー値を追加します:
   </data>
   <data name="BrowserPresetNone" xml:space="preserve">
     <value>なし</value>
-  </data>
-  <data name="BrowserApplySaved" xml:space="preserve">
-    <value>保存した選択を適用</value>
   </data>
   <data name="BrowserRestoreAll" xml:space="preserve">
     <value>すべて元に戻す</value>
@@ -1514,9 +1509,6 @@ TweakHub が変更した値を元に戻します。他で設定された値は�
   <data name="BrowserSetting_strict_origin_isolation_Desc" xml:space="preserve">
     <value>サイトのオリジンごとに専用のプロセスを使い、サイドチャネル攻撃への防御を強めます。メモリ使用量が増えます。変更前にブラウザーを閉じてください。</value>
   </data>
-  <data name="BrowserExtByUser" xml:space="preserve">
-    <value>インストール済み</value>
-  </data>
   <data name="BrowserExtInstalledList" xml:space="preserve">
     <value>インストール済みの拡張機能 ({0}): {1}</value>
   </data>
@@ -1544,14 +1536,6 @@ TweakHub が変更した値を元に戻します。他で設定された値は�
   <data name="BrowserSettingLocked" xml:space="preserve">
     <value>TweakHub 以外で設定されています。クリックするとここで管理できます。</value>
   </data>
-  <data name="BrowserSettingUnlock" xml:space="preserve">
-    <value>ロック解除</value>
-  </data>
-  <data name="BrowserSettingUnlockConfirm" xml:space="preserve">
-    <value>{0} は TweakHub 以外 (別のプログラム、組織のポリシー、または別の TweakHub) によって既にオンになっています。
-
-ロックを解除するとここで切り替えられます。オフにすると TweakHub が現在の値を保存し、[すべて元に戻す] で元に戻せます。</value>
-  </data>
   <data name="BrowserRestartButton" xml:space="preserve">
     <value>{0} を再起動</value>
   </data>
@@ -1572,5 +1556,32 @@ TweakHub が変更した値を元に戻します。他で設定された値は�
   </data>
   <data name="BrowserRestartFailed" xml:space="preserve">
     <value>{0} が閉じませんでした。手動で閉じてから再度開いてください。</value>
+  </data>
+  <data name="BrowserExtensionsTitle" xml:space="preserve">
+    <value>拡張機能</value>
+  </data>
+  <data name="BrowserExtInstalled" xml:space="preserve">
+    <value>インストール済み</value>
+  </data>
+  <data name="BrowserExtAvailable" xml:space="preserve">
+    <value>未インストール</value>
+  </data>
+  <data name="BrowserSaveSelection" xml:space="preserve">
+    <value>選択を保存</value>
+  </data>
+  <data name="BrowserMyPreset" xml:space="preserve">
+    <value>マイプリセット</value>
+  </data>
+  <data name="BrowserInPreset" xml:space="preserve">
+    <value>マイプリセットに追加／削除</value>
+  </data>
+  <data name="BrowserApplyHint" xml:space="preserve">
+    <value>マイプリセットを適用：スター付きの設定をオンにし、拡張機能をインストールします。</value>
+  </data>
+  <data name="BrowserSaveHint" xml:space="preserve">
+    <value>このPCでオンまたはインストール済みのものをすべてマイプリセットに追加します。</value>
+  </data>
+  <data name="BrowserSettingRelock" xml:space="preserve">
+    <value>ロック解除済み：TweakHub で変更できます。クリックすると再びロックします。</value>
   </data>
 </root>

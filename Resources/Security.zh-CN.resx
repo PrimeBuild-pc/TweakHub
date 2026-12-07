@@ -1167,9 +1167,6 @@ TweakHub 将以管理员身份运行此命令：
   <data name="BrowserExtProject" xml:space="preserve">
     <value>项目页面</value>
   </data>
-  <data name="BrowserExtNotInstalled" xml:space="preserve">
-    <value>未安装</value>
-  </data>
   <data name="BrowserExtByTweakHub" xml:space="preserve">
     <value>已由 TweakHub 安装</value>
   </data>
@@ -1215,7 +1212,8 @@ TweakHub 将添加此策略值：
     <value>浏览器设置</value>
   </data>
   <data name="BrowserSettingsDescription" xml:space="preserve">
-    <value>逐项开启或关闭设置，或从预设开始。展开某一行的详细信息可查看其作用。</value>
+    <value>逐项开启或关闭设置，或从预设开始；展开某一行可查看其作用。
+要创建自己的预设，请给设置和扩展加星标，或用“保存当前选择”添加已开启的项目。“应用”可一键全部开启，在新电脑上导入配置文件后同样可用。“全部还原”撤销设置；扩展请用各自的删除按钮。</value>
   </data>
   <data name="BrowserPresetLabel" xml:space="preserve">
     <value>当前预设：{0}</value>
@@ -1234,9 +1232,6 @@ TweakHub 将添加此策略值：
   </data>
   <data name="BrowserPresetNone" xml:space="preserve">
     <value>无</value>
-  </data>
-  <data name="BrowserApplySaved" xml:space="preserve">
-    <value>应用已保存的选择</value>
   </data>
   <data name="BrowserRestoreAll" xml:space="preserve">
     <value>全部还原</value>
@@ -1514,9 +1509,6 @@ TweakHub 更改过的值将恢复原样。他人设置的值保持不变。
   <data name="BrowserSetting_strict_origin_isolation_Desc" xml:space="preserve">
     <value>每个网站源都使用独立进程，更好地防御侧信道攻击。会占用更多内存。更改前请先关闭浏览器。</value>
   </data>
-  <data name="BrowserExtByUser" xml:space="preserve">
-    <value>已安装</value>
-  </data>
   <data name="BrowserExtInstalledList" xml:space="preserve">
     <value>已安装的扩展（{0}）：{1}</value>
   </data>
@@ -1544,14 +1536,6 @@ TweakHub 更改过的值将恢复原样。他人设置的值保持不变。
   <data name="BrowserSettingLocked" xml:space="preserve">
     <value>已在 TweakHub 之外设置。单击可在此管理。</value>
   </data>
-  <data name="BrowserSettingUnlock" xml:space="preserve">
-    <value>解锁</value>
-  </data>
-  <data name="BrowserSettingUnlockConfirm" xml:space="preserve">
-    <value>{0} 已开启，是在 TweakHub 之外设置的（其他程序、组织策略或另一份 TweakHub）。
-
-解锁后可在此切换。如果将其关闭，TweakHub 会保存当前值，“全部还原”会将其恢复。</value>
-  </data>
   <data name="BrowserRestartButton" xml:space="preserve">
     <value>重启 {0}</value>
   </data>
@@ -1572,5 +1556,32 @@ TweakHub 更改过的值将恢复原样。他人设置的值保持不变。
   </data>
   <data name="BrowserRestartFailed" xml:space="preserve">
     <value>{0} 未能关闭。请手动关闭后重新打开。</value>
+  </data>
+  <data name="BrowserExtensionsTitle" xml:space="preserve">
+    <value>扩展</value>
+  </data>
+  <data name="BrowserExtInstalled" xml:space="preserve">
+    <value>已安装</value>
+  </data>
+  <data name="BrowserExtAvailable" xml:space="preserve">
+    <value>可安装</value>
+  </data>
+  <data name="BrowserSaveSelection" xml:space="preserve">
+    <value>保存当前选择</value>
+  </data>
+  <data name="BrowserMyPreset" xml:space="preserve">
+    <value>我的预设</value>
+  </data>
+  <data name="BrowserInPreset" xml:space="preserve">
+    <value>加入或移出我的预设</value>
+  </data>
+  <data name="BrowserApplyHint" xml:space="preserve">
+    <value>应用我的预设：开启带星标的设置并安装带星标的扩展。</value>
+  </data>
+  <data name="BrowserSaveHint" xml:space="preserve">
+    <value>将本机已开启的设置和已安装的扩展加入我的预设。</value>
+  </data>
+  <data name="BrowserSettingRelock" xml:space="preserve">
+    <value>已解锁：TweakHub 可以更改它。点击可重新锁定。</value>
   </data>
 </root>

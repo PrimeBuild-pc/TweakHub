@@ -87,4 +87,17 @@ public class BrowserHardeningServiceTests
             Has.All.Matches<RegistryValueChange>(change => change.Kind == RegistryValueKind.String && Equals(change.Value, "automatic")));
         Assert.That(security.Select(change => change.KeyPath), Has.None.EndsWith("Firefox"));
     }
+
+    [Test]
+    public void InstallChangesFillsFreeSlotsAndSkipsListedExtensions()
+    {
+        var browser = new ChromiumBrowser("Chrome", @"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Google\Chrome", "chrome.exe", ExtensionStore.ChromeWebStore);
+        var wanted = BrowserHardeningService.Extensions.Take(3).ToList();
+        var listed = new Dictionary<string, string?> { ["1"] = wanted[0].Id };
+
+        var changes = BrowserHardeningService.InstallChanges(browser, listed, wanted);
+
+        Assert.That(changes.Select(change => change.ValueName), Is.EqualTo(new[] { "2", "3" }));
+        Assert.That(BrowserHardeningService.InstallChanges(browser with { Store = ExtensionStore.None }, listed, wanted), Is.Empty);
+    }
 }

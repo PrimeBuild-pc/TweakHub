@@ -31,31 +31,78 @@
             <Style x:Key="RowIconButtonStyle" TargetType="Button" BasedOn="{StaticResource FavoriteStarButtonStyle}">
                 <Setter Property="Width" Value="32"/>
                 <Setter Property="MinHeight" Value="32"/>
-                <Setter Property="FontFamily" Value="{StaticResource FluentIconFont}"/>
-                <Setter Property="FontSize" Value="16"/>
                 <Setter Property="VerticalAlignment" Value="Center"/>
             </Style>
+
+            <DataTemplate x:Key="ExtensionRowTemplate">
+                <Grid Margin="0,4,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Button Style="{StaticResource FavoriteStarButtonStyle}" Width="32" MinHeight="32" Margin="0,0,4,0" VerticalAlignment="Center"
+                                                            Content="{Binding}" ContentTemplate="{StaticResource FavoriteStarTemplate}" Click="Favorite_Click"
+                                                            ToolTip="{loc:Loc Security:BrowserInPreset}" AutomationProperties.Name="{loc:Loc Security:BrowserInPreset}"/>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,12,0">
+                        <TextBlock Text="{Binding Extension.Name}" FontSize="14" TextWrapping="Wrap"/>
+                        <StackPanel Orientation="Horizontal" Visibility="{Binding IsInstalled, Converter={StaticResource BoolToVis}}">
+                            <TextBlock Text="&#xE73E;" FontFamily="{StaticResource FluentIconFont}" FontSize="12" Margin="0,0,6,0"
+                                       VerticalAlignment="Center" Foreground="{DynamicResource FluentAccentTextBrush}"/>
+                            <TextBlock Text="{Binding StateText}" FontSize="12" Foreground="{DynamicResource FluentAccentTextBrush}"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <WrapPanel Grid.Column="2">
+                        <Button Content="{loc:Loc Security:BrowserExtInstall}" Tag="Install" Click="Extension_Click"
+                                Visibility="{Binding CanInstall, Converter={StaticResource BoolToVis}}"
+                                Style="{StaticResource SecondaryButtonStyle}" Margin="8,0,0,0"/>
+                        <Button Content="{loc:Loc Security:BrowserExtRemove}" Tag="Remove" Click="Extension_Click"
+                                Visibility="{Binding CanRemove, Converter={StaticResource BoolToVis}}"
+                                Style="{StaticResource SecondaryButtonStyle}" Margin="8,0,0,0"/>
+                        <Button Content="{Binding PageLabel}" Tag="Page" Click="Extension_Click"
+                                Style="{StaticResource SecondaryButtonStyle}" Margin="8,0,0,0"/>
+                    </WrapPanel>
+                </Grid>
+            </DataTemplate>
         </ResourceDictionary>
     </UserControl.Resources>
-    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,8,12,0">
-        <StackPanel x:Name="ContentPanel">
+    <Grid x:Name="ContentPanel">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <WrapPanel Margin="4,12,4,0">
+            <Button Content="{loc:Loc Security:BrowserPreset_privacy}" Tag="privacy" Click="Preset_Click"
+                    Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,6"/>
+            <Button Content="{loc:Loc Security:BrowserPreset_performance}" Tag="performance" Click="Preset_Click"
+                    Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,6"/>
+            <Button Content="{loc:Loc Security:BrowserPreset_security}" Tag="security" Click="Preset_Click"
+                    Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,24,6"/>
+            <Button Content="{loc:Loc Tweaks:Apply}" x:Name="ApplyButton" Click="Apply_Click" ToolTip="{loc:Loc Security:BrowserApplyHint}" ToolTipService.ShowOnDisabled="True"
+                    Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,6"/>
+            <Button Content="{loc:Loc Security:BrowserSaveSelection}" x:Name="SaveSelectionButton" Click="SaveSelection_Click" ToolTip="{loc:Loc Security:BrowserSaveHint}" ToolTipService.ShowOnDisabled="True"
+                    Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,6"/>
+            <Button Content="{loc:Loc Security:BrowserRestoreAll}" x:Name="RestoreAllButton" Click="RestoreAll_Click"
+                    Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,6"/>
+            <Button Content="{loc:Loc Security:Refresh}" Click="Refresh_Click"
+                    Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,0,6"/>
+        </WrapPanel>
+    <ScrollViewer x:Name="Scroller" Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="0,4,12,0">
+        <StackPanel>
             <Border Style="{StaticResource CardStyle}">
                 <StackPanel>
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-                        <TextBlock Text="{loc:Loc Security:BrowsersTitle}" Style="{StaticResource SectionTitleStyle}" VerticalAlignment="Center"/>
-                        <Button Grid.Column="1" Click="Refresh_Click" Style="{StaticResource SecondaryButtonStyle}" VerticalAlignment="Top"
-                                AutomationProperties.Name="{loc:Loc Security:Refresh}">
-                            <StackPanel Orientation="Horizontal">
-                                <Path Data="{StaticResource RefreshIconGeometry}" Style="{StaticResource ToolbarIconStyle}"/>
-                                <TextBlock Text="{loc:Loc Security:Refresh}" Style="{StaticResource ToolbarLabelStyle}"/>
-                            </StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{loc:Loc Security:BrowsersTitle}" Style="{StaticResource SectionTitleStyle}" Margin="0" VerticalAlignment="Center"/>
+                        <Button Style="{StaticResource RowIconButtonStyle}" Margin="6,0,0,0"
+                                ToolTip="{loc:Loc Security:BrowsersDescription}" AutomationProperties.Name="{loc:Loc Security:BrowsersDescription}">
+                            <TextBlock Text="&#xE946;" FontFamily="{StaticResource FluentIconFont}" FontSize="16"/>
+                            <ui:FlyoutService.Flyout>
+                                <ui:Flyout Placement="Bottom">
+                                    <TextBlock Text="{loc:Loc Security:BrowsersDescription}" TextWrapping="Wrap" MaxWidth="360"/>
+                                </ui:Flyout>
+                            </ui:FlyoutService.Flyout>
                         </Button>
-                    </Grid>
-                    <TextBlock Text="{loc:Loc Security:BrowsersDescription}" Style="{StaticResource DescriptionTextStyle}"/>
+                    </StackPanel>
                     <ItemsControl x:Name="RestartList" Margin="0,4,0,0">
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
@@ -73,83 +120,33 @@
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
-                    <TextBlock x:Name="StatusText" Style="{StaticResource DescriptionTextStyle}" Margin="0,8,0,0"/>
+                    <TextBlock x:Name="StatusText" Margin="0,8,0,0">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock" BasedOn="{StaticResource DescriptionTextStyle}">
+                                <Style.Triggers>
+                                    <Trigger Property="Text" Value=""><Setter Property="Visibility" Value="Collapsed"/></Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
                 </StackPanel>
             </Border>
 
-            <ItemsControl x:Name="BrowserList">
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <Border Style="{StaticResource CardStyle}">
-                            <StackPanel>
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-                                    <StackPanel>
-                                        <TextBlock Text="{Binding Browser.Name}" Style="{StaticResource SectionTitleStyle}" Margin="0,0,0,2"/>
-                                        <TextBlock Text="{Binding Browser.ExePath}" Style="{StaticResource DescriptionTextStyle}"/>
-                                    </StackPanel>
-                                    <WrapPanel Grid.Column="1" VerticalAlignment="Top">
-                                        <Button Content="{loc:Loc Security:BrowserOpenPolicies}" Tag="chrome://policy" Click="OpenPage_Click"
-                                                Style="{StaticResource SecondaryButtonStyle}" Margin="8,0,0,0"/>
-                                        <Button Content="{loc:Loc Security:BrowserOpenFlags}" Tag="chrome://flags" Click="OpenPage_Click"
-                                                Style="{StaticResource SecondaryButtonStyle}" Margin="8,0,0,0"/>
-                                    </WrapPanel>
-                                </Grid>
-                                <TextBlock Text="{Binding InstalledText}" Style="{StaticResource DescriptionTextStyle}" Margin="0,8,0,0"/>
-                                <TextBlock Text="{loc:Loc Security:BrowserManualInstall}" Style="{StaticResource DescriptionTextStyle}"
-                                           Visibility="{Binding ManualVisibility}" Margin="0,6,0,0"/>
-                                <ItemsControl ItemsSource="{Binding Extensions}" Margin="0,8,0,0">
-                                    <ItemsControl.ItemTemplate>
-                                        <DataTemplate>
-                                            <Grid Margin="0,4,0,0">
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="*"/>
-                                                    <ColumnDefinition Width="Auto"/>
-                                                </Grid.ColumnDefinitions>
-                                                <TextBlock VerticalAlignment="Center" FontSize="14" TextWrapping="Wrap" Margin="0,0,12,0">
-                                                    <Run Text="{Binding Extension.Name, Mode=OneWay}"/><Run Text="  ·&#x00A0;" FontSize="12"/><Run
-                                                        Text="{Binding StateText, Mode=OneWay}" FontSize="12" Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
-                                                </TextBlock>
-                                                <WrapPanel Grid.Column="1">
-                                                    <Button Content="{loc:Loc Security:BrowserExtInstall}" Tag="Install" Click="Extension_Click"
-                                                            IsEnabled="{Binding CanInstall}" Style="{StaticResource SecondaryButtonStyle}" Margin="8,0,0,0"
-                                                            ToolTip="{loc:Loc Security:BrowsersExtensionsNote}" ToolTipService.ShowOnDisabled="True"/>
-                                                    <Button Content="{loc:Loc Security:BrowserExtRemove}" Tag="Remove" Click="Extension_Click"
-                                                            Visibility="{Binding CanRemove, Converter={StaticResource BoolToVis}}"
-                                                            Style="{StaticResource SecondaryButtonStyle}" Margin="8,0,0,0"/>
-                                                    <Button Content="{Binding PageLabel}" Tag="Page" Click="Extension_Click"
-                                                            Style="{StaticResource SecondaryButtonStyle}" Margin="8,0,0,0"/>
-                                                </WrapPanel>
-                                            </Grid>
-                                        </DataTemplate>
-                                    </ItemsControl.ItemTemplate>
-                                </ItemsControl>
-                            </StackPanel>
-                        </Border>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
-
             <Border Style="{StaticResource CardStyle}">
                 <StackPanel>
-                    <TextBlock Text="{loc:Loc Security:BrowserSettingsTitle}" Style="{StaticResource SectionTitleStyle}"/>
-                    <TextBlock Text="{loc:Loc Security:BrowserSettingsDescription}" Style="{StaticResource DescriptionTextStyle}"/>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{loc:Loc Security:BrowserSettingsTitle}" Style="{StaticResource SectionTitleStyle}" Margin="0" VerticalAlignment="Center"/>
+                        <Button Style="{StaticResource RowIconButtonStyle}" Margin="6,0,0,0"
+                                ToolTip="{loc:Loc Security:BrowserSettingsDescription}" AutomationProperties.Name="{loc:Loc Security:BrowserSettingsDescription}">
+                            <TextBlock Text="&#xE946;" FontFamily="{StaticResource FluentIconFont}" FontSize="16"/>
+                            <ui:FlyoutService.Flyout>
+                                <ui:Flyout Placement="Bottom">
+                                    <TextBlock Text="{loc:Loc Security:BrowserSettingsDescription}" TextWrapping="Wrap" MaxWidth="360"/>
+                                </ui:Flyout>
+                            </ui:FlyoutService.Flyout>
+                        </Button>
+                    </StackPanel>
                     <TextBlock x:Name="PresetText" Style="{StaticResource DescriptionTextStyle}" FontWeight="SemiBold" Margin="0,10,0,0"/>
-                    <WrapPanel Margin="0,8,0,0">
-                        <Button Content="{loc:Loc Security:BrowserPreset_privacy}" Tag="privacy" Click="Preset_Click"
-                                Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,6"/>
-                        <Button Content="{loc:Loc Security:BrowserPreset_performance}" Tag="performance" Click="Preset_Click"
-                                Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,6"/>
-                        <Button Content="{loc:Loc Security:BrowserPreset_security}" Tag="security" Click="Preset_Click"
-                                Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,16,6"/>
-                        <Button x:Name="ApplySavedButton" Content="{loc:Loc Security:BrowserApplySaved}" Click="ApplySaved_Click"
-                                Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,6"/>
-                        <Button x:Name="RestoreAllButton" Content="{loc:Loc Security:BrowserRestoreAll}" Click="RestoreAll_Click"
-                                Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,0,6"/>
-                    </WrapPanel>
                 </StackPanel>
             </Border>
 
@@ -171,23 +168,30 @@
                                             <StackPanel>
                                                 <Grid>
                                                     <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto"/>
                                                         <ColumnDefinition Width="*"/>
                                                         <ColumnDefinition Width="Auto"/>
                                                     </Grid.ColumnDefinitions>
-                                                    <TextBlock VerticalAlignment="Center" Margin="0,0,16,0" FontSize="14" TextWrapping="Wrap">
+                                                    <Button Style="{StaticResource FavoriteStarButtonStyle}" Width="32" MinHeight="32" Margin="0,0,4,0" VerticalAlignment="Center"
+                                                            Content="{Binding}" ContentTemplate="{StaticResource FavoriteStarTemplate}" Click="Favorite_Click"
+                                                            ToolTip="{loc:Loc Security:BrowserInPreset}" AutomationProperties.Name="{loc:Loc Security:BrowserInPreset}"/>
+                                                    <TextBlock Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0" FontSize="14" TextWrapping="Wrap">
                                                         <Run Text="{Binding Name, Mode=OneWay}"/><Run Text="  ·&#x00A0;"/><Hyperlink
                                                             Style="{StaticResource RiskExplanationLinkStyle}" FontSize="12" ToolTip="{Binding RiskHint}"
                                                             Click="RiskExplanation_Click"><Run Text="{Binding RiskText, Mode=OneWay}"/></Hyperlink>
                                                     </TextBlock>
-                                                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                                                         <TextBlock Text="&#xE814;" FontFamily="{StaticResource FluentIconFont}" FontSize="14"
                                                                    Margin="0,0,10,0" VerticalAlignment="Center" Foreground="{DynamicResource WarningBrush}"
                                                                    Visibility="{Binding IsPartial, Converter={StaticResource BoolToVis}}"
                                                                    ToolTip="{loc:Loc Security:BrowserPolicyPartial}"/>
-                                                        <Button Content="&#xE72E;" Style="{StaticResource RowIconButtonStyle}" Margin="0,0,4,0"
-                                                                Click="Unlock_Click" ToolTip="{loc:Loc Security:BrowserSettingLocked}"
-                                                                AutomationProperties.Name="{loc:Loc Security:BrowserSettingUnlock}"
-                                                                Visibility="{Binding IsLocked, Converter={StaticResource BoolToVis}}"/>
+                                                        <!-- A TextBlock of its own: the app's TextBlock style replaces the button's icon font. -->
+                                                        <Button Style="{StaticResource RowIconButtonStyle}" Margin="0,0,4,0"
+                                                                Click="Lock_Click" ToolTip="{Binding LockHint}"
+                                                                AutomationProperties.Name="{Binding LockHint}"
+                                                                Visibility="{Binding IsExternal, Converter={StaticResource BoolToVis}}">
+                                                            <TextBlock Text="{Binding LockGlyph}" FontFamily="{StaticResource FluentIconFont}" FontSize="16"/>
+                                                        </Button>
                                                         <Button Style="{StaticResource CommandPreviewButtonStyle}" Margin="0,0,12,0" Content="{Binding}"
                                                                 Click="Details_Click" Tag="{Binding ElementName=Details}"
                                                                 ToolTip="{loc:Loc Security:BrowserSettingDetails}"
@@ -199,10 +203,12 @@
                                                                              VerticalAlignment="Center" AutomationProperties.Name="{Binding Name}"
                                                                              Toggled="Setting_Toggled"/>
                                                         </Border>
-                                                        <Button Content="&#xE823;" Style="{StaticResource RowIconButtonStyle}" Margin="8,0,0,0"
+                                                        <Button Style="{StaticResource RowIconButtonStyle}" Margin="8,0,0,0"
                                                                 Click="RestartRow_Click" ToolTip="{Binding RestartHint}"
                                                                 AutomationProperties.Name="{Binding RestartHint}"
-                                                                Visibility="{Binding RestartPending, Converter={StaticResource BoolToVis}}"/>
+                                                                Visibility="{Binding RestartPending, Converter={StaticResource BoolToVis}}">
+                                                            <TextBlock Text="&#xE823;" FontFamily="{StaticResource FluentIconFont}" FontSize="16"/>
+                                                        </Button>
                                                     </StackPanel>
                                                 </Grid>
                                                 <StackPanel x:Name="Details" Visibility="Collapsed" Margin="0,6,0,4">
@@ -243,6 +249,60 @@
                     </ItemsControl>
                 </StackPanel>
             </Border>
+
+            <Border Style="{StaticResource CardStyle}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{loc:Loc Security:BrowserExtensionsTitle}" Style="{StaticResource SectionTitleStyle}" Margin="0" VerticalAlignment="Center"/>
+                        <Button Style="{StaticResource RowIconButtonStyle}" Margin="6,0,0,0"
+                                ToolTip="{loc:Loc Security:BrowsersExtensionsNote}" AutomationProperties.Name="{loc:Loc Security:BrowsersExtensionsNote}">
+                            <TextBlock Text="&#xE946;" FontFamily="{StaticResource FluentIconFont}" FontSize="16"/>
+                            <ui:FlyoutService.Flyout>
+                                <ui:Flyout Placement="Bottom">
+                                    <TextBlock Text="{loc:Loc Security:BrowsersExtensionsNote}" TextWrapping="Wrap" MaxWidth="360"/>
+                                </ui:Flyout>
+                            </ui:FlyoutService.Flyout>
+                        </Button>
+                    </StackPanel>
+            </Border>
+
+            <ItemsControl x:Name="BrowserList">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Browser.Name}" Style="{StaticResource SectionTitleStyle}" Margin="0,0,0,2"/>
+                                        <TextBlock Text="{Binding Browser.ExePath}" Style="{StaticResource DescriptionTextStyle}"/>
+                                    </StackPanel>
+                                    <WrapPanel Grid.Column="1" VerticalAlignment="Top">
+                                        <Button Content="{loc:Loc Security:BrowserOpenPolicies}" Tag="chrome://policy" Click="OpenPage_Click"
+                                                Style="{StaticResource SecondaryButtonStyle}" Margin="8,0,0,0"/>
+                                        <Button Content="{loc:Loc Security:BrowserOpenFlags}" Tag="chrome://flags" Click="OpenPage_Click"
+                                                Style="{StaticResource SecondaryButtonStyle}" Margin="8,0,0,0"/>
+                                    </WrapPanel>
+                                </Grid>
+                                <TextBlock Text="{Binding InstalledText}" Style="{StaticResource DescriptionTextStyle}" Margin="0,8,0,0"/>
+                                <TextBlock Text="{loc:Loc Security:BrowserManualInstall}" Style="{StaticResource DescriptionTextStyle}"
+                                           Visibility="{Binding ManualVisibility}" Margin="0,6,0,0"/>
+                                <StackPanel Visibility="{Binding PresentVisibility}" Margin="0,10,0,0">
+                                    <TextBlock Text="{loc:Loc Security:BrowserExtInstalled}" Style="{StaticResource CategoryHeaderStyle}" Margin="0,0,0,2"/>
+                                    <ItemsControl ItemsSource="{Binding Present}" ItemTemplate="{StaticResource ExtensionRowTemplate}"/>
+                                </StackPanel>
+                                <StackPanel Visibility="{Binding MissingVisibility}" Margin="0,10,0,0">
+                                    <TextBlock Text="{loc:Loc Security:BrowserExtAvailable}" Style="{StaticResource CategoryHeaderStyle}" Margin="0,0,0,2"/>
+                                    <ItemsControl ItemsSource="{Binding Missing}" ItemTemplate="{StaticResource ExtensionRowTemplate}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
         </StackPanel>
     </ScrollViewer>
+    </Grid>
 </UserControl>

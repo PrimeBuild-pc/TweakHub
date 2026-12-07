@@ -510,6 +510,8 @@ public partial class SecurityPage : Page
     private async void Tabs_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         if (!ReferenceEquals(e.OriginalSource, Tabs)) return;
+        // Browsers has its own action bar, with its own Refresh.
+        RefreshButton.Visibility = Tabs.SelectedItem == BrowsersTab ? Visibility.Collapsed : Visibility.Visible;
         if (Tabs.SelectedItem == ToolsTab && ToolsFrame.Content is null)
             ToolsFrame.Navigate(new ExternalToolsPage("OSINT & Security"));
         else if (Tabs.SelectedItem == SystemTab && !SystemView.HasScanned)

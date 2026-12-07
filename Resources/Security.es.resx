@@ -1167,9 +1167,6 @@ Tras activarlo, confirma en 60 segundos o se revertirá automáticamente. ¿Acti
   <data name="BrowserExtProject" xml:space="preserve">
     <value>Página del proyecto</value>
   </data>
-  <data name="BrowserExtNotInstalled" xml:space="preserve">
-    <value>No instalada</value>
-  </data>
   <data name="BrowserExtByTweakHub" xml:space="preserve">
     <value>Instalada por TweakHub</value>
   </data>
@@ -1215,7 +1212,8 @@ Se escribirán estos valores. Reinicia el navegador para aplicarlos.
     <value>Ajustes de los navegadores</value>
   </data>
   <data name="BrowserSettingsDescription" xml:space="preserve">
-    <value>Activa o desactiva cada ajuste, o empieza con un perfil. Abre los detalles de una fila para ver qué hace.</value>
+    <value>Activa o desactiva cada ajuste, o parte de un perfil predefinido; abre los detalles de una fila para ver qué hace.
+Para crear el tuyo, marca con estrella ajustes y extensiones, o usa Guardar selección para añadir lo que ya está activado. Aplicar lo activa todo con un clic, también en un PC nuevo tras importar tu perfil. Restaurar todo deshace los ajustes; las extensiones tienen su propio botón de quitar.</value>
   </data>
   <data name="BrowserPresetLabel" xml:space="preserve">
     <value>Perfil actual: {0}</value>
@@ -1234,9 +1232,6 @@ Se escribirán estos valores. Reinicia el navegador para aplicarlos.
   </data>
   <data name="BrowserPresetNone" xml:space="preserve">
     <value>ninguno</value>
-  </data>
-  <data name="BrowserApplySaved" xml:space="preserve">
-    <value>Aplicar selección guardada</value>
   </data>
   <data name="BrowserRestoreAll" xml:space="preserve">
     <value>Restaurar todo</value>
@@ -1514,9 +1509,6 @@ Los valores que cambió TweakHub volverán a su estado anterior. Los valores pue
   <data name="BrowserSetting_strict_origin_isolation_Desc" xml:space="preserve">
     <value>Cada origen de los sitios tiene su propio proceso, una barrera más fuerte contra ataques de canal lateral. Usa más memoria. Cierra el navegador antes de cambiarlo.</value>
   </data>
-  <data name="BrowserExtByUser" xml:space="preserve">
-    <value>Ya instalada</value>
-  </data>
   <data name="BrowserExtInstalledList" xml:space="preserve">
     <value>Extensiones instaladas ({0}): {1}</value>
   </data>
@@ -1544,14 +1536,6 @@ Los valores que cambió TweakHub volverán a su estado anterior. Los valores pue
   <data name="BrowserSettingLocked" xml:space="preserve">
     <value>Configurado fuera de TweakHub. Haz clic para gestionarlo aquí.</value>
   </data>
-  <data name="BrowserSettingUnlock" xml:space="preserve">
-    <value>Desbloquear</value>
-  </data>
-  <data name="BrowserSettingUnlockConfirm" xml:space="preserve">
-    <value>{0} ya está activo, configurado fuera de TweakHub (por otro programa, una directiva de la organización u otra copia de TweakHub).
-
-Desbloquéalo para cambiarlo desde aquí. Si lo desactivas, TweakHub guarda los valores actuales y Restaurar todo los vuelve a poner.</value>
-  </data>
   <data name="BrowserRestartButton" xml:space="preserve">
     <value>Reiniciar {0}</value>
   </data>
@@ -1572,5 +1556,32 @@ Desbloquéalo para cambiarlo desde aquí. Si lo desactivas, TweakHub guarda los 
   </data>
   <data name="BrowserRestartFailed" xml:space="preserve">
     <value>{0} no se cerró. Ciérralo tú y vuelve a abrirlo.</value>
+  </data>
+  <data name="BrowserExtensionsTitle" xml:space="preserve">
+    <value>Extensiones</value>
+  </data>
+  <data name="BrowserExtInstalled" xml:space="preserve">
+    <value>Instalada</value>
+  </data>
+  <data name="BrowserExtAvailable" xml:space="preserve">
+    <value>Por instalar</value>
+  </data>
+  <data name="BrowserSaveSelection" xml:space="preserve">
+    <value>Guardar selección</value>
+  </data>
+  <data name="BrowserMyPreset" xml:space="preserve">
+    <value>Mi ajuste</value>
+  </data>
+  <data name="BrowserInPreset" xml:space="preserve">
+    <value>Añadir o quitar de mi ajuste</value>
+  </data>
+  <data name="BrowserApplyHint" xml:space="preserve">
+    <value>Aplica mi ajuste: activa los ajustes e instala las extensiones con estrella.</value>
+  </data>
+  <data name="BrowserSaveHint" xml:space="preserve">
+    <value>Añade a mi ajuste todo lo que está activado o instalado en este PC.</value>
+  </data>
+  <data name="BrowserSettingRelock" xml:space="preserve">
+    <value>Desbloqueado: TweakHub puede cambiarlo. Haz clic para bloquearlo de nuevo.</value>
   </data>
 </root>

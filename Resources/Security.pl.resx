@@ -1167,9 +1167,6 @@ Po włączeniu potwierdź w ciągu 60 sekund, w przeciwnym razie zmiana zostanie
   <data name="BrowserExtProject" xml:space="preserve">
     <value>Strona projektu</value>
   </data>
-  <data name="BrowserExtNotInstalled" xml:space="preserve">
-    <value>Nie zainstalowano</value>
-  </data>
   <data name="BrowserExtByTweakHub" xml:space="preserve">
     <value>Zainstalowane przez TweakHub</value>
   </data>
@@ -1215,7 +1212,8 @@ Zostaną zapisane te wartości. Uruchom ponownie przeglądarkę, aby je zastosow
     <value>Ustawienia przeglądarek</value>
   </data>
   <data name="BrowserSettingsDescription" xml:space="preserve">
-    <value>Włączaj i wyłączaj każde ustawienie albo zacznij od zestawu. Otwórz szczegóły wiersza, aby zobaczyć, co robi.</value>
+    <value>Włączaj i wyłączaj ustawienia pojedynczo albo zacznij od gotowego zestawu; szczegóły wiersza opisują działanie.
+Aby stworzyć własny zestaw, oznacz gwiazdką ustawienia i rozszerzenia lub użyj „Zapisz wybór”, aby dodać to, co już włączone. „Zastosuj” włącza wszystko jednym kliknięciem, także na nowym komputerze po imporcie profilu. „Przywróć wszystko” cofa ustawienia; rozszerzenia mają własny przycisk usuwania.</value>
   </data>
   <data name="BrowserPresetLabel" xml:space="preserve">
     <value>Bieżący zestaw: {0}</value>
@@ -1234,9 +1232,6 @@ Zostaną zapisane te wartości. Uruchom ponownie przeglądarkę, aby je zastosow
   </data>
   <data name="BrowserPresetNone" xml:space="preserve">
     <value>brak</value>
-  </data>
-  <data name="BrowserApplySaved" xml:space="preserve">
-    <value>Zastosuj zapisany wybór</value>
   </data>
   <data name="BrowserRestoreAll" xml:space="preserve">
     <value>Przywróć wszystko</value>
@@ -1514,9 +1509,6 @@ Wartości zmienione przez TweakHub wrócą do poprzednich. Wartości ustawione p
   <data name="BrowserSetting_strict_origin_isolation_Desc" xml:space="preserve">
     <value>Każde źródło witryny dostaje własny proces, co lepiej chroni przed atakami kanałem bocznym. Zużywa więcej pamięci. Zamknij przeglądarkę przed zmianą.</value>
   </data>
-  <data name="BrowserExtByUser" xml:space="preserve">
-    <value>Już zainstalowane</value>
-  </data>
   <data name="BrowserExtInstalledList" xml:space="preserve">
     <value>Zainstalowane rozszerzenia ({0}): {1}</value>
   </data>
@@ -1544,14 +1536,6 @@ Wartości zmienione przez TweakHub wrócą do poprzednich. Wartości ustawione p
   <data name="BrowserSettingLocked" xml:space="preserve">
     <value>Ustawione poza TweakHub. Kliknij, aby zarządzać tutaj.</value>
   </data>
-  <data name="BrowserSettingUnlock" xml:space="preserve">
-    <value>Odblokuj</value>
-  </data>
-  <data name="BrowserSettingUnlockConfirm" xml:space="preserve">
-    <value>{0} jest już włączone poza TweakHub (przez inny program, zasady organizacji lub inną kopię TweakHub).
-
-Odblokuj, aby przełączać tutaj. Jeśli je wyłączysz, TweakHub zapisze obecne wartości, a „Przywróć wszystko” je przywróci.</value>
-  </data>
   <data name="BrowserRestartButton" xml:space="preserve">
     <value>Uruchom ponownie {0}</value>
   </data>
@@ -1572,5 +1556,32 @@ Odblokuj, aby przełączać tutaj. Jeśli je wyłączysz, TweakHub zapisze obecn
   </data>
   <data name="BrowserRestartFailed" xml:space="preserve">
     <value>Nie udało się zamknąć przeglądarki {0}. Zamknij ją ręcznie i otwórz ponownie.</value>
+  </data>
+  <data name="BrowserExtensionsTitle" xml:space="preserve">
+    <value>Rozszerzenia</value>
+  </data>
+  <data name="BrowserExtInstalled" xml:space="preserve">
+    <value>Zainstalowane</value>
+  </data>
+  <data name="BrowserExtAvailable" xml:space="preserve">
+    <value>Do zainstalowania</value>
+  </data>
+  <data name="BrowserSaveSelection" xml:space="preserve">
+    <value>Zapisz wybór</value>
+  </data>
+  <data name="BrowserMyPreset" xml:space="preserve">
+    <value>Mój zestaw</value>
+  </data>
+  <data name="BrowserInPreset" xml:space="preserve">
+    <value>Dodaj do mojego zestawu lub usuń</value>
+  </data>
+  <data name="BrowserApplyHint" xml:space="preserve">
+    <value>Zastosuj mój zestaw: włącza ustawienia i instaluje rozszerzenia oznaczone gwiazdką.</value>
+  </data>
+  <data name="BrowserSaveHint" xml:space="preserve">
+    <value>Dodaje do mojego zestawu wszystko, co jest włączone lub zainstalowane na tym komputerze.</value>
+  </data>
+  <data name="BrowserSettingRelock" xml:space="preserve">
+    <value>Odblokowane: TweakHub może to zmienić. Kliknij, aby ponownie zablokować.</value>
   </data>
 </root>

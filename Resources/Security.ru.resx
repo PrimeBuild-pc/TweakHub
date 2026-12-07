@@ -1167,9 +1167,6 @@ TweakHub выполнит эту команду от имени админист
   <data name="BrowserExtProject" xml:space="preserve">
     <value>Страница проекта</value>
   </data>
-  <data name="BrowserExtNotInstalled" xml:space="preserve">
-    <value>Не установлено</value>
-  </data>
   <data name="BrowserExtByTweakHub" xml:space="preserve">
     <value>Установлено TweakHub</value>
   </data>
@@ -1215,7 +1212,8 @@ TweakHub добавит это значение политики:
     <value>Настройки браузеров</value>
   </data>
   <data name="BrowserSettingsDescription" xml:space="preserve">
-    <value>Включайте и выключайте каждую настройку или начните с набора. Откройте подробности строки, чтобы узнать, что она делает.</value>
+    <value>Включайте и отключайте настройки по одной или начните с готового набора; в подробностях строки описано, что делает настройка.
+Чтобы собрать свой набор, отметьте звездой настройки и расширения или нажмите «Сохранить выбор», чтобы добавить уже включённое. «Применить» включает всё одним щелчком, в том числе на новом ПК после импорта профиля. «Восстановить всё» отменяет настройки; расширения удаляются своей кнопкой.</value>
   </data>
   <data name="BrowserPresetLabel" xml:space="preserve">
     <value>Текущий набор: {0}</value>
@@ -1234,9 +1232,6 @@ TweakHub добавит это значение политики:
   </data>
   <data name="BrowserPresetNone" xml:space="preserve">
     <value>нет</value>
-  </data>
-  <data name="BrowserApplySaved" xml:space="preserve">
-    <value>Применить сохранённый выбор</value>
   </data>
   <data name="BrowserRestoreAll" xml:space="preserve">
     <value>Восстановить всё</value>
@@ -1514,9 +1509,6 @@ TweakHub добавит это значение политики:
   <data name="BrowserSetting_strict_origin_isolation_Desc" xml:space="preserve">
     <value>Каждый источник сайта получает свой процесс — более надёжный барьер против атак по сторонним каналам. Требует больше памяти. Закройте браузер перед изменением.</value>
   </data>
-  <data name="BrowserExtByUser" xml:space="preserve">
-    <value>Уже установлено</value>
-  </data>
   <data name="BrowserExtInstalledList" xml:space="preserve">
     <value>Установленные расширения ({0}): {1}</value>
   </data>
@@ -1544,14 +1536,6 @@ TweakHub добавит это значение политики:
   <data name="BrowserSettingLocked" xml:space="preserve">
     <value>Задано вне TweakHub. Нажмите, чтобы управлять здесь.</value>
   </data>
-  <data name="BrowserSettingUnlock" xml:space="preserve">
-    <value>Разблокировать</value>
-  </data>
-  <data name="BrowserSettingUnlockConfirm" xml:space="preserve">
-    <value>{0} уже включено вне TweakHub (другой программой, политикой организации или другой копией TweakHub).
-
-Разблокируйте, чтобы переключать здесь. Если выключить, TweakHub сохранит текущие значения, а «Восстановить всё» вернёт их.</value>
-  </data>
   <data name="BrowserRestartButton" xml:space="preserve">
     <value>Перезапустить {0}</value>
   </data>
@@ -1572,5 +1556,32 @@ TweakHub добавит это значение политики:
   </data>
   <data name="BrowserRestartFailed" xml:space="preserve">
     <value>{0} не закрылся. Закройте его сами и откройте снова.</value>
+  </data>
+  <data name="BrowserExtensionsTitle" xml:space="preserve">
+    <value>Расширения</value>
+  </data>
+  <data name="BrowserExtInstalled" xml:space="preserve">
+    <value>Установлено</value>
+  </data>
+  <data name="BrowserExtAvailable" xml:space="preserve">
+    <value>Можно установить</value>
+  </data>
+  <data name="BrowserSaveSelection" xml:space="preserve">
+    <value>Сохранить выбор</value>
+  </data>
+  <data name="BrowserMyPreset" xml:space="preserve">
+    <value>Мой набор</value>
+  </data>
+  <data name="BrowserInPreset" xml:space="preserve">
+    <value>Добавить в мой набор или убрать</value>
+  </data>
+  <data name="BrowserApplyHint" xml:space="preserve">
+    <value>Применить мой набор: включить настройки и установить расширения, отмеченные звездой.</value>
+  </data>
+  <data name="BrowserSaveHint" xml:space="preserve">
+    <value>Добавить в мой набор всё, что включено или установлено на этом ПК.</value>
+  </data>
+  <data name="BrowserSettingRelock" xml:space="preserve">
+    <value>Разблокировано: TweakHub может это изменить. Нажмите, чтобы снова заблокировать.</value>
   </data>
 </root>

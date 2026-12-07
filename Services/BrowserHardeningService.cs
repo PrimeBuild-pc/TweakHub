@@ -31,7 +31,11 @@ public static class BrowserHardeningService
     public static IReadOnlyList<BrowserExtension> Extensions { get; } =
     [
         new("ddkjiahejlhfcafbddmgiahcphecmpfh", "cimighlppcgcoapaliogpjjdehbnofhn", "uBlock Origin Lite", "https://github.com/uBlockOrigin/uBOL-home"),
-        new("pkehgijcmpdhfbdbbnkijodmdjhbjlgp", "mkejgcgkdlddbggjhhflekkondicpnop", "Privacy Badger", "https://privacybadger.org")
+        new("pkehgijcmpdhfbdbbnkijodmdjhbjlgp", "mkejgcgkdlddbggjhhflekkondicpnop", "Privacy Badger", "https://privacybadger.org"),
+        new("nngceckbapebfimnlniiiahkandclblb", "jbkfoedolllekgbhcbcoahefnbanhhlh", "Bitwarden", "https://bitwarden.com"),
+        new("oboonakemofpalcgghocfoadofidjkkk", "pdffhmdngciaglkoonimfcmckehcpafo", "KeePassXC-Browser", "https://keepassxc.org"),
+        new("eimadpbcbfnmbkopoojfekhnkhdbieeh", "ifoakfbpdcdoeenechcleahebpibofpc", "Dark Reader", "https://darkreader.org"),
+        new("mnjggcdmjocbbbhaepdhchncahnbgone", "mbmgnelfcpoecdepckhlhegpcehmpmji", "SponsorBlock", "https://sponsor.ajay.app")
     ];
 
     private static readonly (string Name, string PolicyKey, string[] RelativeExes, ExtensionStore Store)[] Known =
@@ -134,12 +138,26 @@ public static class BrowserHardeningService
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or InvalidOperationException) { return null; }
     }
 
+    /// <summary>Forcelist values that add the extensions the browser does not list yet, each in its own free slot.</summary>
+    internal static IReadOnlyList<RegistryValueChange> InstallChanges(ChromiumBrowser browser, IReadOnlyDictionary<string, string?> forcelist,
+        IEnumerable<BrowserExtension> extensions)
+    {
+        var values = new Dictionary<string, string?>(forcelist, StringComparer.OrdinalIgnoreCase);
+        var changes = new List<RegistryValueChange>();
+        if (!browser.UsesWebStore) return changes;
+        foreach (var extension in extensions.Where(extension => FindSlot(values, ExtensionId(browser, extension)) is null))
+        {
+            var slot = NextSlot(values);
+            values[slot] = Entry(browser, extension);
+            changes.Add(new RegistryValueChange(ForcelistKey(browser), slot, Entry(browser, extension), RegistryValueKind.String));
+        }
+        return changes;
+    }
+
     public static Task<bool> InstallAsync(ChromiumBrowser browser, BrowserExtension extension)
     {
-        var values = ReadForcelist(browser);
-        if (!browser.UsesWebStore || FindSlot(values, ExtensionId(browser, extension)) is not null) return Task.FromResult(false);
-        return RegistryService.Instance.ApplyValuesWithBackupAsync(
-            [new RegistryValueChange(ForcelistKey(browser), NextSlot(values), Entry(browser, extension), RegistryValueKind.String)]);
+        var changes = InstallChanges(browser, ReadForcelist(browser), [extension]);
+        return changes.Count == 0 ? Task.FromResult(false) : RegistryService.Instance.ApplyValuesWithBackupAsync(changes);
     }
 
     /// <summary>Deletes only a slot TweakHub wrote: the backup records that it did not exist before.</summary>
