@@ -54,9 +54,13 @@ public sealed record BrowserSettingRow(BrowserSetting Setting, BrowserSettingSta
     };
     public bool IsOn => State == BrowserSettingState.Applied;
     public bool CanToggle => State != BrowserSettingState.Unavailable && (!IsOn || Managed);
+    public override string ToString() => Name; // read by screen readers
 }
 
-public sealed record BrowserSettingGroup(string Title, IReadOnlyList<BrowserSettingRow> Settings);
+public sealed record BrowserSettingGroup(string Title, IReadOnlyList<BrowserSettingRow> Settings)
+{
+    public override string ToString() => Title;
+}
 
 public partial class BrowserHardeningView : UserControl
 {
@@ -65,7 +69,8 @@ public partial class BrowserHardeningView : UserControl
     public BrowserHardeningView()
     {
         InitializeComponent();
-        Loaded += async (_, _) => { if (BrowserList.ItemsSource is null) await RefreshAsync(); };
+        // Every visit rereads: other pages (Tweaks, a profile import) change the same values.
+        Loaded += async (_, _) => await RefreshAsync();
     }
 
     private async void Refresh_Click(object sender, RoutedEventArgs e) => await RefreshAsync();
@@ -167,7 +172,7 @@ public partial class BrowserHardeningView : UserControl
             }
             var preview = string.Join("\n", settings.SelectMany(setting => setting.IsFlag
                 ? [L.Format("Security:BrowserFlagPreview", setting.Flag, string.Join(", ", setting.FlagBrowsers.Select(browser => BrowserSettingsService.BrowserNames[browser])))]
-                : BrowserSettingsService.Changes(setting).Select(change => change.ToRegCommand())));
+                : BrowserSettingsService.Changes(setting).Select(change => apply ? change.ToRegCommand() : $"{change.KeyPath}\\{change.ValueName}")));
             var names = string.Join("\n", settings.Select(setting => "• " + L.Get($"Security:BrowserSetting_{setting.Id}")));
             if (!await AppDialog.ConfirmAsync(owner, title,
                     L.Format(apply ? "Security:BrowserSettingApplyConfirm" : "Security:BrowserSettingRestoreConfirm", names, preview),
