@@ -1145,13 +1145,15 @@ After you turn it on, confirm within 60 seconds or it reverts automatically. Tur
     <value>Browser hardening</value>
   </data>
   <data name="BrowsersDescription" xml:space="preserve">
-    <value>Installs privacy extensions and applies privacy, security and performance policies to the Chromium browsers on this PC. Every change is backed up and can be removed here. Restart the browser to apply.</value>
+    <value>Recommended extensions and settings for the browsers on this PC.
+• Every change is backed up and can be undone here.
+• When a change needs the browser restarted, the restart icon appears next to it.</value>
   </data>
   <data name="BrowsersNone" xml:space="preserve">
     <value>No Chromium browser found (Chrome, Edge, Brave, Vivaldi, Chromium).</value>
   </data>
   <data name="BrowsersExtensionsNote" xml:space="preserve">
-    <value>Install adds the extension from the browser's own store (Edge Add-ons for Edge, Chrome Web Store for the others) through its ExtensionInstallForcelist policy: the browser shows "Managed by your organization" and the extension cannot be disabled until you remove it here. Store page installs it the normal way instead. uBlock Origin, ClearURLs and Decentraleyes are Manifest V2 extensions that Chromium browsers no longer run.</value>
+    <value>Install adds the extension from the browser's store and keeps it on: the browser shows "Managed by your organization". Store page installs it the normal way.</value>
   </data>
   <data name="BrowserExtInstall" xml:space="preserve">
     <value>Install</value>
@@ -1213,7 +1215,7 @@ These values will be written. Restart the browser to apply them.
     <value>Browser settings</value>
   </data>
   <data name="BrowserSettingsDescription" xml:space="preserve">
-    <value>Turn each setting on or off, or apply a preset and adjust it. Settings are machine policies for every browser listed and take effect when the browser restarts; flags are written into the browser's own settings file and need the browser closed. Check the result on each browser's policy or flags page.</value>
+    <value>Turn each setting on or off, or start from a preset. Open a row's details to see what it does.</value>
   </data>
   <data name="BrowserPresetLabel" xml:space="preserve">
     <value>Current preset: {0}</value>
@@ -1250,21 +1252,6 @@ These values will be written. Restart the browser to apply them.
   </data>
   <data name="BrowserCategory_security" xml:space="preserve">
     <value>Security</value>
-  </data>
-  <data name="BrowserSettingRisk" xml:space="preserve">
-    <value>risk {0}</value>
-  </data>
-  <data name="BrowserSettingFlag" xml:space="preserve">
-    <value>experimental flag</value>
-  </data>
-  <data name="BrowserSettingRestart" xml:space="preserve">
-    <value>browser restart</value>
-  </data>
-  <data name="BrowserSettingUnavailable" xml:space="preserve">
-    <value>No supported browser found</value>
-  </data>
-  <data name="BrowserSettingByOthers" xml:space="preserve">
-    <value>Already set outside TweakHub</value>
   </data>
   <data name="BrowserSettingApplyConfirm" xml:space="preserve">
     <value>{0}
@@ -1526,5 +1513,64 @@ The values TweakHub changed will be put back as they were. Values set by someone
   </data>
   <data name="BrowserSetting_strict_origin_isolation_Desc" xml:space="preserve">
     <value>Each site origin gets its own process, a stronger barrier against side-channel attacks. Uses more memory. Close the browser before changing it.</value>
+  </data>
+  <data name="BrowserExtByUser" xml:space="preserve">
+    <value>Already installed</value>
+  </data>
+  <data name="BrowserExtInstalledList" xml:space="preserve">
+    <value>Installed extensions ({0}): {1}</value>
+  </data>
+  <data name="BrowserExtNoneInstalled" xml:space="preserve">
+    <value>No extensions installed.</value>
+  </data>
+  <data name="BrowserSettingBrowsers" xml:space="preserve">
+    <value>Browsers: {0}</value>
+  </data>
+  <data name="BrowserSettingNotInstalled" xml:space="preserve">
+    <value>{0} (not installed)</value>
+  </data>
+  <data name="BrowserSettingNoBrowser" xml:space="preserve">
+    <value>Not available: none of these browsers is installed ({0}).</value>
+  </data>
+  <data name="BrowserSettingFlagNote" xml:space="preserve">
+    <value>Experimental flag: written into the browser's own settings file, so the browser must be closed first.</value>
+  </data>
+  <data name="BrowserSettingRestartNote" xml:space="preserve">
+    <value>Takes effect after the browser restarts.</value>
+  </data>
+  <data name="BrowserSettingDetails" xml:space="preserve">
+    <value>Show details</value>
+  </data>
+  <data name="BrowserSettingLocked" xml:space="preserve">
+    <value>Set outside TweakHub. Click to manage it here.</value>
+  </data>
+  <data name="BrowserSettingUnlock" xml:space="preserve">
+    <value>Unlock</value>
+  </data>
+  <data name="BrowserSettingUnlockConfirm" xml:space="preserve">
+    <value>{0} is already on, set outside TweakHub (by another program, an organization policy or another copy of TweakHub).
+
+Unlock it to switch it from here. If you turn it off, TweakHub saves the current values and Restore all puts them back.</value>
+  </data>
+  <data name="BrowserRestartButton" xml:space="preserve">
+    <value>Restart {0}</value>
+  </data>
+  <data name="BrowserRestartHint" xml:space="preserve">
+    <value>Restart {0} to apply this change</value>
+  </data>
+  <data name="BrowserRestartConfirm" xml:space="preserve">
+    <value>{0} will close and open again to apply the changes. Reopen the tabs that are open now?</value>
+  </data>
+  <data name="BrowserRestartKeepTabs" xml:space="preserve">
+    <value>Restart and reopen tabs</value>
+  </data>
+  <data name="BrowserRestartNoTabs" xml:space="preserve">
+    <value>Restart without tabs</value>
+  </data>
+  <data name="BrowserRestartFirefox" xml:space="preserve">
+    <value>Firefox will close and open again to apply the changes. It reopens your tabs only if "Open previous windows and tabs" is on in its settings.</value>
+  </data>
+  <data name="BrowserRestartFailed" xml:space="preserve">
+    <value>{0} did not close. Close it yourself and open it again.</value>
   </data>
 </root>

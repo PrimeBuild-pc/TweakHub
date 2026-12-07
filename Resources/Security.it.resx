@@ -1145,13 +1145,15 @@ Dopo l'attivazione conferma entro 60 secondi, altrimenti si ripristina automatic
     <value>Protezione dei browser</value>
   </data>
   <data name="BrowsersDescription" xml:space="preserve">
-    <value>Installa estensioni per la privacy e applica criteri di privacy, sicurezza e prestazioni ai browser Chromium di questo PC. Ogni modifica ha un backup e si può rimuovere da qui. Riavvia il browser per applicarla.</value>
+    <value>Estensioni e impostazioni consigliate per i browser di questo PC.
+• Ogni modifica ha un backup e si può annullare da qui.
+• Quando una modifica richiede il riavvio del browser, accanto compare l'icona di riavvio.</value>
   </data>
   <data name="BrowsersNone" xml:space="preserve">
     <value>Nessun browser Chromium trovato (Chrome, Edge, Brave, Vivaldi, Chromium).</value>
   </data>
   <data name="BrowsersExtensionsNote" xml:space="preserve">
-    <value>Installa aggiunge l'estensione dallo store del browser (Edge Add-ons per Edge, Chrome Web Store per gli altri) tramite il criterio ExtensionInstallForcelist: il browser mostra "Gestito dalla tua organizzazione" e l'estensione non si può disattivare finché non la rimuovi da qui. Pagina dello store la installa invece nel modo normale. uBlock Origin, ClearURLs e Decentraleyes sono estensioni Manifest V2 che i browser Chromium non eseguono più.</value>
+    <value>Installa aggiunge l'estensione dallo store del browser e la tiene attiva: il browser mostra "Gestito dalla tua organizzazione". Pagina dello store la installa nel modo normale.</value>
   </data>
   <data name="BrowserExtInstall" xml:space="preserve">
     <value>Installa</value>
@@ -1213,7 +1215,7 @@ Verranno scritti questi valori. Riavvia il browser per applicarli.
     <value>Impostazioni dei browser</value>
   </data>
   <data name="BrowserSettingsDescription" xml:space="preserve">
-    <value>Attiva o disattiva ogni impostazione, oppure applica un preset e poi modificalo. Le impostazioni sono policy del computer per tutti i browser indicati e valgono dal riavvio del browser; le flag vengono scritte nel file di impostazioni del browser e richiedono il browser chiuso. Controlla il risultato nella pagina delle policy o delle flag di ogni browser.</value>
+    <value>Attiva o disattiva ogni impostazione, oppure parti da un preset. Apri i dettagli di una riga per vedere cosa fa.</value>
   </data>
   <data name="BrowserPresetLabel" xml:space="preserve">
     <value>Preset attuale: {0}</value>
@@ -1250,21 +1252,6 @@ Verranno scritti questi valori. Riavvia il browser per applicarli.
   </data>
   <data name="BrowserCategory_security" xml:space="preserve">
     <value>Sicurezza</value>
-  </data>
-  <data name="BrowserSettingRisk" xml:space="preserve">
-    <value>rischio {0}</value>
-  </data>
-  <data name="BrowserSettingFlag" xml:space="preserve">
-    <value>flag sperimentale</value>
-  </data>
-  <data name="BrowserSettingRestart" xml:space="preserve">
-    <value>riavvio del browser</value>
-  </data>
-  <data name="BrowserSettingUnavailable" xml:space="preserve">
-    <value>Nessun browser compatibile trovato</value>
-  </data>
-  <data name="BrowserSettingByOthers" xml:space="preserve">
-    <value>Già impostata fuori da TweakHub</value>
   </data>
   <data name="BrowserSettingApplyConfirm" xml:space="preserve">
     <value>{0}
@@ -1526,5 +1513,64 @@ I valori cambiati da TweakHub torneranno com'erano. I valori impostati da altri 
   </data>
   <data name="BrowserSetting_strict_origin_isolation_Desc" xml:space="preserve">
     <value>Ogni origine dei siti ha il suo processo, una barriera più forte contro gli attacchi side-channel. Usa più memoria. Chiudi il browser prima di cambiarla.</value>
+  </data>
+  <data name="BrowserExtByUser" xml:space="preserve">
+    <value>Già installata</value>
+  </data>
+  <data name="BrowserExtInstalledList" xml:space="preserve">
+    <value>Estensioni installate ({0}): {1}</value>
+  </data>
+  <data name="BrowserExtNoneInstalled" xml:space="preserve">
+    <value>Nessuna estensione installata.</value>
+  </data>
+  <data name="BrowserSettingBrowsers" xml:space="preserve">
+    <value>Browser: {0}</value>
+  </data>
+  <data name="BrowserSettingNotInstalled" xml:space="preserve">
+    <value>{0} (non installato)</value>
+  </data>
+  <data name="BrowserSettingNoBrowser" xml:space="preserve">
+    <value>Non disponibile: nessuno di questi browser è installato ({0}).</value>
+  </data>
+  <data name="BrowserSettingFlagNote" xml:space="preserve">
+    <value>Flag sperimentale: viene scritta nel file di impostazioni del browser, quindi il browser deve essere chiuso.</value>
+  </data>
+  <data name="BrowserSettingRestartNote" xml:space="preserve">
+    <value>Ha effetto dopo il riavvio del browser.</value>
+  </data>
+  <data name="BrowserSettingDetails" xml:space="preserve">
+    <value>Mostra dettagli</value>
+  </data>
+  <data name="BrowserSettingLocked" xml:space="preserve">
+    <value>Impostata fuori da TweakHub. Fai clic per gestirla da qui.</value>
+  </data>
+  <data name="BrowserSettingUnlock" xml:space="preserve">
+    <value>Sblocca</value>
+  </data>
+  <data name="BrowserSettingUnlockConfirm" xml:space="preserve">
+    <value>{0} è già attiva, impostata fuori da TweakHub (da un altro programma, da una policy dell'organizzazione o da un'altra copia di TweakHub).
+
+Sbloccala per gestirla da qui. Se la disattivi, TweakHub salva i valori attuali e Ripristina tutto li rimette.</value>
+  </data>
+  <data name="BrowserRestartButton" xml:space="preserve">
+    <value>Riavvia {0}</value>
+  </data>
+  <data name="BrowserRestartHint" xml:space="preserve">
+    <value>Riavvia {0} per applicare la modifica</value>
+  </data>
+  <data name="BrowserRestartConfirm" xml:space="preserve">
+    <value>{0} verrà chiuso e riaperto per applicare le modifiche. Vuoi riaprire le schede aperte adesso?</value>
+  </data>
+  <data name="BrowserRestartKeepTabs" xml:space="preserve">
+    <value>Riavvia e riapri le schede</value>
+  </data>
+  <data name="BrowserRestartNoTabs" xml:space="preserve">
+    <value>Riavvia senza schede</value>
+  </data>
+  <data name="BrowserRestartFirefox" xml:space="preserve">
+    <value>Firefox verrà chiuso e riaperto per applicare le modifiche. Riapre le schede solo se nelle sue impostazioni è attivo "Apri finestre e schede precedenti".</value>
+  </data>
+  <data name="BrowserRestartFailed" xml:space="preserve">
+    <value>{0} non si è chiuso. Chiudilo tu e riaprilo.</value>
   </data>
 </root>

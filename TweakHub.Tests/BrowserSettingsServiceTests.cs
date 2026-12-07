@@ -42,7 +42,7 @@ public class BrowserSettingsServiceTests
     [Test]
     public void NoTwoSettingsWriteTheSameValue()
     {
-        var locations = BrowserSettingsService.Catalog.SelectMany(BrowserSettingsService.Changes)
+        var locations = BrowserSettingsService.Catalog.SelectMany(setting => BrowserSettingsService.Changes(setting))
             .Select(change => (change.KeyPath + "\\" + change.ValueName).ToUpperInvariant());
         Assert.That(locations, Is.Unique);
     }
@@ -50,7 +50,7 @@ public class BrowserSettingsServiceTests
     [Test]
     public void PoliciesExcludedOnUnmanagedPcsAreNotOffered()
     {
-        var changes = BrowserSettingsService.Catalog.SelectMany(BrowserSettingsService.Changes).ToList();
+        var changes = BrowserSettingsService.Catalog.SelectMany(setting => BrowserSettingsService.Changes(setting)).ToList();
         // Blocked by Chrome, Vivaldi and Chromium on an unmanaged PC; Edge SmartScreen needs a domain (see docs/plans/browser-hardening.md).
         Assert.That(changes.Where(change => change.ValueName == "MetricsReportingEnabled").Select(change => change.KeyPath),
             Is.EqualTo(new[] { BrowserSettingsService.PolicyKeys["brave"] }));
@@ -102,7 +102,7 @@ public class BrowserSettingsServiceTests
             // A second apply keeps the first original.
             BrowserSettingsService.SetFlag(localState, "chrome", "enable-parallel-downloading", enable: true, backup);
 
-            BrowserSettingsService.SetFlag(localState, "chrome", "enable-parallel-downloading", enable: false, backup);
+            BrowserSettingsService.RestoreFlag(localState, "chrome", "enable-parallel-downloading", backup);
             Assert.That(BrowserSettingsService.ReadFlags(localState), Is.EquivalentTo(new[] { "smooth-scrolling@2", "enable-parallel-downloading@2" }));
             Assert.That(File.Exists(backup), Is.False);
             var root = JsonNode.Parse(File.ReadAllText(localState))!;
@@ -124,14 +124,68 @@ public class BrowserSettingsServiceTests
             File.WriteAllText(localState, """{"browser":{}}""");
             BrowserSettingsService.SetFlag(localState, "edge", "strict-origin-isolation", enable: true, backup);
             Assert.That(BrowserSettingsService.ReadFlags(localState), Is.EqualTo(new[] { "strict-origin-isolation@1" }));
-            BrowserSettingsService.SetFlag(localState, "edge", "strict-origin-isolation", enable: false, backup);
+            BrowserSettingsService.RestoreFlag(localState, "edge", "strict-origin-isolation", backup);
             Assert.That(BrowserSettingsService.ReadFlags(localState), Is.Empty);
 
             File.WriteAllText(localState, """{"browser":{"enabled_labs_experiments":["strict-origin-isolation@1"]}}""");
-            BrowserSettingsService.SetFlag(localState, "edge", "strict-origin-isolation", enable: false, backup);
+            BrowserSettingsService.RestoreFlag(localState, "edge", "strict-origin-isolation", backup);
             Assert.That(BrowserSettingsService.ReadFlags(localState), Is.EqualTo(new[] { "strict-origin-isolation@1" }));
         }
         finally { Directory.Delete(dir, true); }
+    }
+
+    [Test]
+    public void FlagSetOutsideTweakHubIsTurnedOffWithBackupAndRestored()
+    {
+        var dir = Path.Combine(Path.GetTempPath(), $"TweakHubFlags-{Guid.NewGuid():N}");
+        Directory.CreateDirectory(dir);
+        var localState = Path.Combine(dir, "Local State");
+        var backup = Path.Combine(dir, "browser-flags.json");
+        try
+        {
+            File.WriteAllText(localState, """{"browser":{"enabled_labs_experiments":["strict-origin-isolation@1"]}}""");
+            BrowserSettingsService.SetFlag(localState, "edge", "strict-origin-isolation", enable: false, backup);
+            Assert.That(BrowserSettingsService.ReadFlags(localState), Is.Empty);
+            BrowserSettingsService.SetFlag(localState, "edge", "strict-origin-isolation", enable: true, backup);
+            BrowserSettingsService.SetFlag(localState, "edge", "strict-origin-isolation", enable: false, backup);
+            BrowserSettingsService.RestoreFlag(localState, "edge", "strict-origin-isolation", backup);
+            Assert.That(BrowserSettingsService.ReadFlags(localState), Is.EqualTo(new[] { "strict-origin-isolation@1" }));
+            Assert.That(File.Exists(backup), Is.False);
+
+            // Off leaves an explicit "disabled" choice alone.
+            File.WriteAllText(localState, """{"browser":{"enabled_labs_experiments":["strict-origin-isolation@2"]}}""");
+            BrowserSettingsService.SetFlag(localState, "edge", "strict-origin-isolation", enable: false, backup);
+            Assert.That(BrowserSettingsService.ReadFlags(localState), Is.EqualTo(new[] { "strict-origin-isolation@2" }));
+        }
+        finally { Directory.Delete(dir, true); }
+    }
+
+    [Test]
+    public void InstalledExtensionsAreReadFromEveryProfileWithLocalizedNames()
+    {
+        var userData = Path.Combine(Path.GetTempPath(), $"TweakHubExt-{Guid.NewGuid():N}");
+        void Add(string profile, string id, string manifest, string? messages = null)
+        {
+            var version = Path.Combine(userData, profile, "Extensions", id, "1.0_0");
+            Directory.CreateDirectory(version);
+            File.WriteAllText(Path.Combine(version, "manifest.json"), manifest);
+            if (messages is null) return;
+            Directory.CreateDirectory(Path.Combine(version, "_locales", "en"));
+            File.WriteAllText(Path.Combine(version, "_locales", "en", "messages.json"), messages);
+        }
+        try
+        {
+            Add("Default", new string('a', 32), """{ "name": "Plain", /* comment */ "version": "1" }""");
+            Add("Profile 1", new string('b', 32), """{"name":"__MSG_appName__","default_locale":"en"}""", """{"APPNAME":{"message":"Localized"}}""");
+            Add("Profile 1", new string('a', 32), """{"name":"Plain"}""");
+            Add("Default", "Temp", """{"name":"skip"}""");
+            Add("Default", new string('c', 32), "not json");
+
+            var found = BrowserHardeningService.InstalledExtensions(userData);
+            Assert.That(found.Select(item => item.Name), Is.EqualTo(new[] { "Localized", "Plain" }));
+            Assert.That(BrowserHardeningService.InstalledExtensions(Path.Combine(userData, "missing")), Is.Empty);
+        }
+        finally { Directory.Delete(userData, true); }
     }
 
     [Test]

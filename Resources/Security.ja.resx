@@ -1145,13 +1145,15 @@ TweakHub は次のコマンドを管理者として実行します:
     <value>ブラウザーの強化</value>
   </data>
   <data name="BrowsersDescription" xml:space="preserve">
-    <value>この PC の Chromium 系ブラウザーにプライバシー拡張機能をインストールし、プライバシー、セキュリティ、パフォーマンスのポリシーを適用します。すべての変更はバックアップされ、ここで削除できます。適用するにはブラウザーを再起動してください。</value>
+    <value>この PC のブラウザー向けのおすすめ拡張機能と設定です。
+• すべての変更はバックアップされ、ここで元に戻せます。
+• ブラウザーの再起動が必要な変更には、再起動アイコンが表示されます。</value>
   </data>
   <data name="BrowsersNone" xml:space="preserve">
     <value>Chromium 系ブラウザーが見つかりません (Chrome、Edge、Brave、Vivaldi、Chromium)。</value>
   </data>
   <data name="BrowsersExtensionsNote" xml:space="preserve">
-    <value>[インストール] はブラウザー自身のストア (Edge は Edge Add-ons、その他は Chrome ウェブストア) から ExtensionInstallForcelist ポリシーで拡張機能を追加します。ブラウザーには「組織によって管理されています」と表示され、ここで削除するまで拡張機能を無効にできません。[ストア ページ] では通常の方法でインストールします。uBlock Origin、ClearURLs、Decentraleyes は Chromium 系ブラウザーで動作しなくなった Manifest V2 の拡張機能です。</value>
+    <value>[インストール] はブラウザーのストアから拡張機能を追加し、常に有効にします。ブラウザーには「組織によって管理されています」と表示されます。[ストアのページ] からは通常の方法でインストールできます。</value>
   </data>
   <data name="BrowserExtInstall" xml:space="preserve">
     <value>インストール</value>
@@ -1213,7 +1215,7 @@ TweakHub は次のポリシー値を追加します:
     <value>ブラウザーの設定</value>
   </data>
   <data name="BrowserSettingsDescription" xml:space="preserve">
-    <value>設定を 1 つずつオン・オフするか、プリセットを適用してから調整します。設定は一覧のすべてのブラウザーに適用されるコンピューターのポリシーで、ブラウザーの再起動後に有効になります。フラグはブラウザー自身の設定ファイルに書き込まれるため、ブラウザーを閉じておく必要があります。結果は各ブラウザーのポリシーまたはフラグのページで確認できます。</value>
+    <value>設定を 1 つずつオン・オフするか、プリセットから始めます。行の詳細を開くと内容を確認できます。</value>
   </data>
   <data name="BrowserPresetLabel" xml:space="preserve">
     <value>現在のプリセット: {0}</value>
@@ -1250,21 +1252,6 @@ TweakHub は次のポリシー値を追加します:
   </data>
   <data name="BrowserCategory_security" xml:space="preserve">
     <value>セキュリティ</value>
-  </data>
-  <data name="BrowserSettingRisk" xml:space="preserve">
-    <value>リスク {0}</value>
-  </data>
-  <data name="BrowserSettingFlag" xml:space="preserve">
-    <value>試験運用フラグ</value>
-  </data>
-  <data name="BrowserSettingRestart" xml:space="preserve">
-    <value>ブラウザーの再起動</value>
-  </data>
-  <data name="BrowserSettingUnavailable" xml:space="preserve">
-    <value>対応ブラウザーが見つかりません</value>
-  </data>
-  <data name="BrowserSettingByOthers" xml:space="preserve">
-    <value>TweakHub 以外で設定済み</value>
   </data>
   <data name="BrowserSettingApplyConfirm" xml:space="preserve">
     <value>{0}
@@ -1526,5 +1513,64 @@ TweakHub が変更した値を元に戻します。他で設定された値は�
   </data>
   <data name="BrowserSetting_strict_origin_isolation_Desc" xml:space="preserve">
     <value>サイトのオリジンごとに専用のプロセスを使い、サイドチャネル攻撃への防御を強めます。メモリ使用量が増えます。変更前にブラウザーを閉じてください。</value>
+  </data>
+  <data name="BrowserExtByUser" xml:space="preserve">
+    <value>インストール済み</value>
+  </data>
+  <data name="BrowserExtInstalledList" xml:space="preserve">
+    <value>インストール済みの拡張機能 ({0}): {1}</value>
+  </data>
+  <data name="BrowserExtNoneInstalled" xml:space="preserve">
+    <value>拡張機能はインストールされていません。</value>
+  </data>
+  <data name="BrowserSettingBrowsers" xml:space="preserve">
+    <value>ブラウザー: {0}</value>
+  </data>
+  <data name="BrowserSettingNotInstalled" xml:space="preserve">
+    <value>{0} (未インストール)</value>
+  </data>
+  <data name="BrowserSettingNoBrowser" xml:space="preserve">
+    <value>利用できません: 対象のブラウザーがインストールされていません ({0})。</value>
+  </data>
+  <data name="BrowserSettingFlagNote" xml:space="preserve">
+    <value>試験運用フラグ: ブラウザー自身の設定ファイルに書き込むため、先にブラウザーを閉じる必要があります。</value>
+  </data>
+  <data name="BrowserSettingRestartNote" xml:space="preserve">
+    <value>ブラウザーの再起動後に有効になります。</value>
+  </data>
+  <data name="BrowserSettingDetails" xml:space="preserve">
+    <value>詳細を表示</value>
+  </data>
+  <data name="BrowserSettingLocked" xml:space="preserve">
+    <value>TweakHub 以外で設定されています。クリックするとここで管理できます。</value>
+  </data>
+  <data name="BrowserSettingUnlock" xml:space="preserve">
+    <value>ロック解除</value>
+  </data>
+  <data name="BrowserSettingUnlockConfirm" xml:space="preserve">
+    <value>{0} は TweakHub 以外 (別のプログラム、組織のポリシー、または別の TweakHub) によって既にオンになっています。
+
+ロックを解除するとここで切り替えられます。オフにすると TweakHub が現在の値を保存し、[すべて元に戻す] で元に戻せます。</value>
+  </data>
+  <data name="BrowserRestartButton" xml:space="preserve">
+    <value>{0} を再起動</value>
+  </data>
+  <data name="BrowserRestartHint" xml:space="preserve">
+    <value>変更を適用するには {0} を再起動します</value>
+  </data>
+  <data name="BrowserRestartConfirm" xml:space="preserve">
+    <value>変更を適用するため {0} を閉じて再度開きます。今開いているタブを再度開きますか?</value>
+  </data>
+  <data name="BrowserRestartKeepTabs" xml:space="preserve">
+    <value>再起動してタブを復元</value>
+  </data>
+  <data name="BrowserRestartNoTabs" xml:space="preserve">
+    <value>タブなしで再起動</value>
+  </data>
+  <data name="BrowserRestartFirefox" xml:space="preserve">
+    <value>変更を適用するため Firefox を閉じて再度開きます。タブが復元されるのは、Firefox の設定で「以前のウィンドウとタブを開く」がオンの場合だけです。</value>
+  </data>
+  <data name="BrowserRestartFailed" xml:space="preserve">
+    <value>{0} が閉じませんでした。手動で閉じてから再度開いてください。</value>
   </data>
 </root>

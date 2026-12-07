@@ -1145,13 +1145,15 @@ Po włączeniu potwierdź w ciągu 60 sekund, w przeciwnym razie zmiana zostanie
     <value>Zabezpieczenie przeglądarek</value>
   </data>
   <data name="BrowsersDescription" xml:space="preserve">
-    <value>Instaluje rozszerzenia chroniące prywatność i stosuje zasady prywatności, bezpieczeństwa i wydajności w przeglądarkach Chromium na tym komputerze. Każda zmiana ma kopię zapasową i można ją tu usunąć. Uruchom ponownie przeglądarkę, aby zastosować zmiany.</value>
+    <value>Zalecane rozszerzenia i ustawienia dla przeglądarek na tym komputerze.
+• Każda zmiana ma kopię zapasową i można ją tu cofnąć.
+• Gdy zmiana wymaga ponownego uruchomienia przeglądarki, obok pojawia się ikona ponownego uruchomienia.</value>
   </data>
   <data name="BrowsersNone" xml:space="preserve">
     <value>Nie znaleziono przeglądarki Chromium (Chrome, Edge, Brave, Vivaldi, Chromium).</value>
   </data>
   <data name="BrowsersExtensionsNote" xml:space="preserve">
-    <value>Zainstaluj dodaje rozszerzenie ze sklepu samej przeglądarki (Edge Add-ons dla Edge, Chrome Web Store dla pozostałych) przez zasadę ExtensionInstallForcelist: przeglądarka pokazuje „Zarządzane przez Twoją organizację”, a rozszerzenia nie można wyłączyć, dopóki go tu nie usuniesz. Strona sklepu instaluje je w zwykły sposób. uBlock Origin, ClearURLs i Decentraleyes to rozszerzenia Manifest V2, których przeglądarki Chromium już nie uruchamiają.</value>
+    <value>„Zainstaluj” dodaje rozszerzenie ze sklepu przeglądarki i utrzymuje je włączone: przeglądarka pokazuje „Zarządzane przez Twoją organizację”. „Strona w sklepie” instaluje je w zwykły sposób.</value>
   </data>
   <data name="BrowserExtInstall" xml:space="preserve">
     <value>Zainstaluj</value>
@@ -1213,7 +1215,7 @@ Zostaną zapisane te wartości. Uruchom ponownie przeglądarkę, aby je zastosow
     <value>Ustawienia przeglądarek</value>
   </data>
   <data name="BrowserSettingsDescription" xml:space="preserve">
-    <value>Włączaj i wyłączaj każde ustawienie albo zastosuj zestaw i go dostosuj. Ustawienia to zasady komputera dla wszystkich wymienionych przeglądarek i działają po ponownym uruchomieniu przeglądarki; flagi są zapisywane w pliku ustawień przeglądarki i wymagają jej zamknięcia. Wynik sprawdzisz na stronie zasad lub flag każdej przeglądarki.</value>
+    <value>Włączaj i wyłączaj każde ustawienie albo zacznij od zestawu. Otwórz szczegóły wiersza, aby zobaczyć, co robi.</value>
   </data>
   <data name="BrowserPresetLabel" xml:space="preserve">
     <value>Bieżący zestaw: {0}</value>
@@ -1250,21 +1252,6 @@ Zostaną zapisane te wartości. Uruchom ponownie przeglądarkę, aby je zastosow
   </data>
   <data name="BrowserCategory_security" xml:space="preserve">
     <value>Bezpieczeństwo</value>
-  </data>
-  <data name="BrowserSettingRisk" xml:space="preserve">
-    <value>ryzyko {0}</value>
-  </data>
-  <data name="BrowserSettingFlag" xml:space="preserve">
-    <value>flaga eksperymentalna</value>
-  </data>
-  <data name="BrowserSettingRestart" xml:space="preserve">
-    <value>ponowne uruchomienie przeglądarki</value>
-  </data>
-  <data name="BrowserSettingUnavailable" xml:space="preserve">
-    <value>Nie znaleziono obsługiwanej przeglądarki</value>
-  </data>
-  <data name="BrowserSettingByOthers" xml:space="preserve">
-    <value>Ustawione już poza TweakHub</value>
   </data>
   <data name="BrowserSettingApplyConfirm" xml:space="preserve">
     <value>{0}
@@ -1526,5 +1513,64 @@ Wartości zmienione przez TweakHub wrócą do poprzednich. Wartości ustawione p
   </data>
   <data name="BrowserSetting_strict_origin_isolation_Desc" xml:space="preserve">
     <value>Każde źródło witryny dostaje własny proces, co lepiej chroni przed atakami kanałem bocznym. Zużywa więcej pamięci. Zamknij przeglądarkę przed zmianą.</value>
+  </data>
+  <data name="BrowserExtByUser" xml:space="preserve">
+    <value>Już zainstalowane</value>
+  </data>
+  <data name="BrowserExtInstalledList" xml:space="preserve">
+    <value>Zainstalowane rozszerzenia ({0}): {1}</value>
+  </data>
+  <data name="BrowserExtNoneInstalled" xml:space="preserve">
+    <value>Brak zainstalowanych rozszerzeń.</value>
+  </data>
+  <data name="BrowserSettingBrowsers" xml:space="preserve">
+    <value>Przeglądarki: {0}</value>
+  </data>
+  <data name="BrowserSettingNotInstalled" xml:space="preserve">
+    <value>{0} (nie zainstalowano)</value>
+  </data>
+  <data name="BrowserSettingNoBrowser" xml:space="preserve">
+    <value>Niedostępne: żadna z tych przeglądarek nie jest zainstalowana ({0}).</value>
+  </data>
+  <data name="BrowserSettingFlagNote" xml:space="preserve">
+    <value>Flaga eksperymentalna: zapisywana w pliku ustawień przeglądarki, więc przeglądarka musi być zamknięta.</value>
+  </data>
+  <data name="BrowserSettingRestartNote" xml:space="preserve">
+    <value>Działa po ponownym uruchomieniu przeglądarki.</value>
+  </data>
+  <data name="BrowserSettingDetails" xml:space="preserve">
+    <value>Pokaż szczegóły</value>
+  </data>
+  <data name="BrowserSettingLocked" xml:space="preserve">
+    <value>Ustawione poza TweakHub. Kliknij, aby zarządzać tutaj.</value>
+  </data>
+  <data name="BrowserSettingUnlock" xml:space="preserve">
+    <value>Odblokuj</value>
+  </data>
+  <data name="BrowserSettingUnlockConfirm" xml:space="preserve">
+    <value>{0} jest już włączone poza TweakHub (przez inny program, zasady organizacji lub inną kopię TweakHub).
+
+Odblokuj, aby przełączać tutaj. Jeśli je wyłączysz, TweakHub zapisze obecne wartości, a „Przywróć wszystko” je przywróci.</value>
+  </data>
+  <data name="BrowserRestartButton" xml:space="preserve">
+    <value>Uruchom ponownie {0}</value>
+  </data>
+  <data name="BrowserRestartHint" xml:space="preserve">
+    <value>Uruchom ponownie {0}, aby zastosować zmianę</value>
+  </data>
+  <data name="BrowserRestartConfirm" xml:space="preserve">
+    <value>Przeglądarka {0} zostanie zamknięta i otwarta ponownie, aby zastosować zmiany. Otworzyć ponownie obecne karty?</value>
+  </data>
+  <data name="BrowserRestartKeepTabs" xml:space="preserve">
+    <value>Uruchom ponownie z kartami</value>
+  </data>
+  <data name="BrowserRestartNoTabs" xml:space="preserve">
+    <value>Uruchom ponownie bez kart</value>
+  </data>
+  <data name="BrowserRestartFirefox" xml:space="preserve">
+    <value>Firefox zostanie zamknięty i otwarty ponownie, aby zastosować zmiany. Karty wrócą tylko, jeśli w jego ustawieniach jest włączone „Otwieraj poprzednie okna i karty”.</value>
+  </data>
+  <data name="BrowserRestartFailed" xml:space="preserve">
+    <value>Nie udało się zamknąć przeglądarki {0}. Zamknij ją ręcznie i otwórz ponownie.</value>
   </data>
 </root>

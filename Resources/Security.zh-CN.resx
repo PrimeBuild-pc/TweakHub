@@ -1145,13 +1145,15 @@ TweakHub 将以管理员身份运行此命令：
     <value>浏览器加固</value>
   </data>
   <data name="BrowsersDescription" xml:space="preserve">
-    <value>为此电脑上的 Chromium 浏览器安装隐私扩展，并应用隐私、安全和性能策略。每项更改都会备份，并可在此处移除。重启浏览器后生效。</value>
+    <value>为此电脑上的浏览器推荐的扩展和设置。
+• 每项更改都有备份，可在此撤销。
+• 需要重启浏览器的更改旁会显示重启图标。</value>
   </data>
   <data name="BrowsersNone" xml:space="preserve">
     <value>未找到 Chromium 浏览器（Chrome、Edge、Brave、Vivaldi、Chromium）。</value>
   </data>
   <data name="BrowsersExtensionsNote" xml:space="preserve">
-    <value>“安装”通过浏览器的 ExtensionInstallForcelist 策略从浏览器自己的商店（Edge 使用 Edge Add-ons，其他浏览器使用 Chrome 应用商店）添加扩展：浏览器会显示“由你的组织管理”，在此处移除之前无法停用该扩展。“商店页面”则以常规方式安装。uBlock Origin、ClearURLs 和 Decentraleyes 是 Chromium 浏览器已不再运行的 Manifest V2 扩展。</value>
+    <value>“安装”会从浏览器的商店添加扩展并保持启用：浏览器会显示“由你的组织管理”。“商店页面”则以普通方式安装。</value>
   </data>
   <data name="BrowserExtInstall" xml:space="preserve">
     <value>安装</value>
@@ -1213,7 +1215,7 @@ TweakHub 将添加此策略值：
     <value>浏览器设置</value>
   </data>
   <data name="BrowserSettingsDescription" xml:space="preserve">
-    <value>逐项开启或关闭设置，或应用一个预设后再调整。设置是对所列所有浏览器生效的计算机策略，在浏览器重启后生效；标志写入浏览器自己的设置文件，需要先关闭浏览器。可在各浏览器的策略或标志页面中检查结果。</value>
+    <value>逐项开启或关闭设置，或从预设开始。展开某一行的详细信息可查看其作用。</value>
   </data>
   <data name="BrowserPresetLabel" xml:space="preserve">
     <value>当前预设：{0}</value>
@@ -1250,21 +1252,6 @@ TweakHub 将添加此策略值：
   </data>
   <data name="BrowserCategory_security" xml:space="preserve">
     <value>安全</value>
-  </data>
-  <data name="BrowserSettingRisk" xml:space="preserve">
-    <value>风险 {0}</value>
-  </data>
-  <data name="BrowserSettingFlag" xml:space="preserve">
-    <value>实验性标志</value>
-  </data>
-  <data name="BrowserSettingRestart" xml:space="preserve">
-    <value>需重启浏览器</value>
-  </data>
-  <data name="BrowserSettingUnavailable" xml:space="preserve">
-    <value>未找到支持的浏览器</value>
-  </data>
-  <data name="BrowserSettingByOthers" xml:space="preserve">
-    <value>已在 TweakHub 之外设置</value>
   </data>
   <data name="BrowserSettingApplyConfirm" xml:space="preserve">
     <value>{0}
@@ -1526,5 +1513,64 @@ TweakHub 更改过的值将恢复原样。他人设置的值保持不变。
   </data>
   <data name="BrowserSetting_strict_origin_isolation_Desc" xml:space="preserve">
     <value>每个网站源都使用独立进程，更好地防御侧信道攻击。会占用更多内存。更改前请先关闭浏览器。</value>
+  </data>
+  <data name="BrowserExtByUser" xml:space="preserve">
+    <value>已安装</value>
+  </data>
+  <data name="BrowserExtInstalledList" xml:space="preserve">
+    <value>已安装的扩展（{0}）：{1}</value>
+  </data>
+  <data name="BrowserExtNoneInstalled" xml:space="preserve">
+    <value>未安装扩展。</value>
+  </data>
+  <data name="BrowserSettingBrowsers" xml:space="preserve">
+    <value>浏览器：{0}</value>
+  </data>
+  <data name="BrowserSettingNotInstalled" xml:space="preserve">
+    <value>{0}（未安装）</value>
+  </data>
+  <data name="BrowserSettingNoBrowser" xml:space="preserve">
+    <value>不可用：未安装这些浏览器中的任何一个（{0}）。</value>
+  </data>
+  <data name="BrowserSettingFlagNote" xml:space="preserve">
+    <value>实验性标志：写入浏览器自己的设置文件，因此需要先关闭浏览器。</value>
+  </data>
+  <data name="BrowserSettingRestartNote" xml:space="preserve">
+    <value>重启浏览器后生效。</value>
+  </data>
+  <data name="BrowserSettingDetails" xml:space="preserve">
+    <value>显示详细信息</value>
+  </data>
+  <data name="BrowserSettingLocked" xml:space="preserve">
+    <value>已在 TweakHub 之外设置。单击可在此管理。</value>
+  </data>
+  <data name="BrowserSettingUnlock" xml:space="preserve">
+    <value>解锁</value>
+  </data>
+  <data name="BrowserSettingUnlockConfirm" xml:space="preserve">
+    <value>{0} 已开启，是在 TweakHub 之外设置的（其他程序、组织策略或另一份 TweakHub）。
+
+解锁后可在此切换。如果将其关闭，TweakHub 会保存当前值，“全部还原”会将其恢复。</value>
+  </data>
+  <data name="BrowserRestartButton" xml:space="preserve">
+    <value>重启 {0}</value>
+  </data>
+  <data name="BrowserRestartHint" xml:space="preserve">
+    <value>重启 {0} 以应用此更改</value>
+  </data>
+  <data name="BrowserRestartConfirm" xml:space="preserve">
+    <value>{0} 将关闭并重新打开以应用更改。是否重新打开当前已打开的标签页？</value>
+  </data>
+  <data name="BrowserRestartKeepTabs" xml:space="preserve">
+    <value>重启并恢复标签页</value>
+  </data>
+  <data name="BrowserRestartNoTabs" xml:space="preserve">
+    <value>重启但不恢复标签页</value>
+  </data>
+  <data name="BrowserRestartFirefox" xml:space="preserve">
+    <value>Firefox 将关闭并重新打开以应用更改。只有在其设置中开启了“打开先前的窗口和标签页”时，才会恢复标签页。</value>
+  </data>
+  <data name="BrowserRestartFailed" xml:space="preserve">
+    <value>{0} 未能关闭。请手动关闭后重新打开。</value>
   </data>
 </root>

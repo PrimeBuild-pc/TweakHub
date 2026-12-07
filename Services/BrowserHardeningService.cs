@@ -1,4 +1,6 @@
 using System.IO;
+using System.Text.Json;
+using System.Text.Json.Nodes;
 using Microsoft.Win32;
 
 namespace TweakHub.Services;
@@ -14,7 +16,9 @@ public sealed record ChromiumBrowser(string Name, string PolicyKey, string ExePa
 /// <param name="EdgeId">The Edge Add-ons id: Edge on an unmanaged PC only force-installs from its own store.</param>
 public sealed record BrowserExtension(string Id, string EdgeId, string Name, string HomeUrl);
 
-public enum ExtensionState { NotInstalled, InstalledByTweakHub, ManagedElsewhere }
+public enum ExtensionState { NotInstalled, InstalledByTweakHub, ManagedElsewhere, InstalledByUser }
+
+public sealed record InstalledExtension(string Id, string Name);
 
 /// <summary>Installs recommended extensions through each browser's ExtensionInstallForcelist policy, with backup and removal.</summary>
 public static class BrowserHardeningService
@@ -82,12 +86,52 @@ public static class BrowserHardeningService
             ?? new Dictionary<string, string?>();
     }
 
-    public static ExtensionState GetState(ChromiumBrowser browser, BrowserExtension extension)
+    public static ExtensionState GetState(ChromiumBrowser browser, BrowserExtension extension, IReadOnlyCollection<InstalledExtension> installed)
     {
-        var slot = FindSlot(ReadForcelist(browser), ExtensionId(browser, extension));
-        return slot is null ? ExtensionState.NotInstalled
-            : RegistryService.Instance.HasBackup(ForcelistKey(browser), slot) ? ExtensionState.InstalledByTweakHub
-            : ExtensionState.ManagedElsewhere;
+        var id = ExtensionId(browser, extension);
+        var slot = FindSlot(ReadForcelist(browser), id);
+        return slot is not null
+            ? RegistryService.Instance.HasBackup(ForcelistKey(browser), slot) ? ExtensionState.InstalledByTweakHub : ExtensionState.ManagedElsewhere
+            : installed.Any(item => item.Id.Equals(id, StringComparison.OrdinalIgnoreCase)) ? ExtensionState.InstalledByUser
+            : ExtensionState.NotInstalled;
+    }
+
+    public static IReadOnlyList<InstalledExtension> InstalledExtensions(ChromiumBrowser browser) =>
+        InstalledExtensions(BrowserSettingsService.UserDataPath(BrowserSettingsService.IdOf(browser)));
+
+    /// <summary>Extensions in every profile (Default, Profile 1, ...): User Data\&lt;profile&gt;\Extensions\&lt;id&gt;\&lt;version&gt;\manifest.json.</summary>
+    internal static IReadOnlyList<InstalledExtension> InstalledExtensions(string userData)
+    {
+        if (!Directory.Exists(userData)) return [];
+        try
+        {
+            return Directory.EnumerateDirectories(userData).Select(profile => Path.Combine(profile, "Extensions")).Where(Directory.Exists)
+                .SelectMany(Directory.EnumerateDirectories)
+                .Select(folder => new InstalledExtension(Path.GetFileName(folder), ManifestName(folder) ?? string.Empty))
+                .Where(item => item.Id.Length == 32 && item.Name.Length > 0)
+                .DistinctBy(item => item.Id).OrderBy(item => item.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return []; }
+    }
+
+    private static readonly JsonDocumentOptions ManifestOptions = new() { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true };
+
+    /// <summary>The newest version's name; "__MSG_key__" names come from _locales/&lt;default_locale&gt;/messages.json.</summary>
+    private static string? ManifestName(string extensionFolder)
+    {
+        try
+        {
+            var version = Directory.EnumerateDirectories(extensionFolder).OrderByDescending(Directory.GetLastWriteTimeUtc).FirstOrDefault();
+            if (version is null) return null;
+            var manifest = JsonNode.Parse(File.ReadAllText(Path.Combine(version, "manifest.json")), documentOptions: ManifestOptions);
+            var name = manifest?["name"]?.GetValue<string>();
+            if (name is null || !name.StartsWith("__MSG_", StringComparison.Ordinal) || !name.EndsWith("__", StringComparison.Ordinal)) return name;
+            var key = name[6..^2];
+            var locale = manifest?["default_locale"]?.GetValue<string>() ?? "en";
+            var messages = JsonNode.Parse(File.ReadAllText(Path.Combine(version, "_locales", locale, "messages.json")), documentOptions: ManifestOptions)?.AsObject();
+            return messages?.FirstOrDefault(pair => pair.Key.Equals(key, StringComparison.OrdinalIgnoreCase)).Value?["message"]?.GetValue<string>();
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or InvalidOperationException) { return null; }
     }
 
     public static Task<bool> InstallAsync(ChromiumBrowser browser, BrowserExtension extension)

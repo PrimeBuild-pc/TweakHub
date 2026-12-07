@@ -1,7 +1,7 @@
 {
   "_sources": "Chromium components/policy/resources/templates/policy_definitions and chrome/browser/flag-metadata.json (main, 2026-12-07); Microsoft Learn Edge policy pages; brave-core policy_definitions/BraveSoftware; firefox-admin-docs.mozilla.org. Flags are only those with expiry_milestone -1.",
   "settings": [
-    { "id": "third_party_cookies", "category": "privacy", "risk": 2, "presets": ["privacy"],
+    { "id": "third_party_cookies", "category": "privacy", "risk": 3, "presets": ["privacy"],
       "policies": [ { "browsers": ["chrome", "brave", "vivaldi", "chromium", "edge"], "name": "BlockThirdPartyCookies", "value": 1 } ] },
     { "id": "url_data_collection", "category": "privacy", "risk": 1, "presets": ["privacy"],
       "policies": [ { "browsers": ["chrome", "brave", "vivaldi", "chromium"], "name": "UrlKeyedAnonymizedDataCollectionEnabled", "value": 0 } ] },
@@ -31,7 +31,7 @@
         { "browsers": ["edge"], "name": "WebRtcLocalhostIpHandling", "value": "default_public_interface_only" } ] },
     { "id": "search_suggestions", "category": "privacy", "risk": 1, "presets": ["privacy"],
       "policies": [ { "browsers": ["chrome", "brave", "vivaldi", "chromium", "edge"], "name": "SearchSuggestEnabled", "value": 0 } ] },
-    { "id": "chrome_variations", "category": "privacy", "risk": 2, "presets": [],
+    { "id": "chrome_variations", "category": "privacy", "risk": 3, "presets": [],
       "policies": [ { "browsers": ["chrome"], "name": "ChromeVariations", "value": 1 } ] },
     { "id": "edge_personalization", "category": "privacy", "risk": 1, "presets": ["privacy"],
       "policies": [ { "browsers": ["edge"], "name": "PersonalizationReportingEnabled", "value": 0 } ] },
@@ -42,7 +42,7 @@
         { "browsers": ["edge"], "name": "ShowRecommendationsEnabled", "value": 0 },
         { "browsers": ["edge"], "name": "SpotlightExperiencesAndRecommendationsEnabled", "value": 0 },
         { "browsers": ["edge"], "name": "ShowMicrosoftRewards", "value": 0 } ] },
-    { "id": "edge_tracking_strict", "category": "privacy", "risk": 2, "presets": ["privacy"],
+    { "id": "edge_tracking_strict", "category": "privacy", "risk": 3, "presets": ["privacy"],
       "policies": [ { "browsers": ["edge"], "name": "TrackingPrevention", "value": 3 } ] },
     { "id": "firefox_tracking_protection", "category": "privacy", "risk": 1, "presets": ["privacy"],
       "policies": [
@@ -97,7 +97,7 @@
       "policies": [ { "browsers": ["chrome", "brave", "vivaldi", "chromium", "edge"], "name": "DnsOverHttpsMode", "value": "automatic" } ] },
     { "id": "https_upgrades", "category": "security", "risk": 1, "presets": ["security"],
       "policies": [ { "browsers": ["chrome", "brave", "vivaldi", "chromium", "edge"], "name": "HttpsUpgradesEnabled", "value": 1 } ] },
-    { "id": "https_only_balanced", "category": "security", "risk": 2, "presets": ["security"],
+    { "id": "https_only_balanced", "category": "security", "risk": 3, "presets": ["security"],
       "policies": [ { "browsers": ["chrome", "brave", "vivaldi", "chromium"], "name": "HttpsOnlyMode", "value": "force_balanced_enabled" } ] },
     { "id": "block_external_extensions", "category": "security", "risk": 1, "presets": ["security"], "restart": true,
       "policies": [ { "browsers": ["chrome", "brave", "vivaldi", "chromium", "edge"], "name": "BlockExternalExtensions", "value": 1 } ] },
@@ -109,15 +109,15 @@
       "policies": [ { "browsers": ["edge"], "name": "TyposquattingCheckerEnabled", "value": 1 } ] },
     { "id": "download_restrictions", "category": "security", "risk": 1, "presets": ["security"],
       "policies": [ { "browsers": ["chrome", "brave", "vivaldi", "chromium", "edge"], "name": "DownloadRestrictions", "value": 4 } ] },
-    { "id": "enhanced_safe_browsing", "category": "security", "risk": 2, "presets": ["security"],
+    { "id": "enhanced_safe_browsing", "category": "security", "risk": 3, "presets": ["security"],
       "policies": [ { "browsers": ["chrome", "brave", "vivaldi", "chromium"], "name": "SafeBrowsingProtectionLevel", "value": 2 } ] },
-    { "id": "block_device_apis", "category": "security", "risk": 2, "presets": [],
+    { "id": "block_device_apis", "category": "security", "risk": 3, "presets": [],
       "policies": [
         { "browsers": ["chrome", "brave", "vivaldi", "chromium", "edge"], "name": "DefaultWebUsbGuardSetting", "value": 2 },
         { "browsers": ["chrome", "brave", "vivaldi", "chromium", "edge"], "name": "DefaultSerialGuardSetting", "value": 2 },
         { "browsers": ["chrome", "brave", "vivaldi", "chromium", "edge"], "name": "DefaultWebHidGuardSetting", "value": 2 },
         { "browsers": ["chrome", "brave", "vivaldi", "chromium", "edge"], "name": "DefaultWebBluetoothGuardSetting", "value": 2 } ] },
-    { "id": "strict_origin_isolation", "category": "security", "risk": 2, "presets": [],
+    { "id": "strict_origin_isolation", "category": "security", "risk": 3, "presets": [],
       "flag": "strict-origin-isolation", "flagBrowsers": ["chrome", "edge", "brave", "vivaldi", "chromium"] }
   ]
 }

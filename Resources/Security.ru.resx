@@ -1145,13 +1145,15 @@ TweakHub выполнит эту команду от имени админист
     <value>Защита браузеров</value>
   </data>
   <data name="BrowsersDescription" xml:space="preserve">
-    <value>Устанавливает расширения для конфиденциальности и применяет политики конфиденциальности, безопасности и производительности к браузерам Chromium на этом ПК. Для каждого изменения сохраняется резервная копия, его можно отменить здесь. Перезапустите браузер, чтобы применить изменения.</value>
+    <value>Рекомендуемые расширения и настройки для браузеров на этом ПК.
+• Для каждого изменения сохраняется резервная копия, его можно отменить здесь.
+• Если изменению нужен перезапуск браузера, рядом появляется значок перезапуска.</value>
   </data>
   <data name="BrowsersNone" xml:space="preserve">
     <value>Браузеры Chromium не найдены (Chrome, Edge, Brave, Vivaldi, Chromium).</value>
   </data>
   <data name="BrowsersExtensionsNote" xml:space="preserve">
-    <value>«Установить» добавляет расширение из магазина самого браузера (Edge Add-ons для Edge, Chrome Web Store для остальных) через политику ExtensionInstallForcelist: браузер показывает «Управляется вашей организацией», и расширение нельзя отключить, пока вы не удалите его здесь. «Страница магазина» устанавливает его обычным способом. uBlock Origin, ClearURLs и Decentraleyes — расширения Manifest V2, которые браузеры Chromium больше не запускают.</value>
+    <value>«Установить» добавляет расширение из магазина браузера и не даёт его отключить: браузер показывает «Управляется вашей организацией». «Страница в магазине» устанавливает его обычным способом.</value>
   </data>
   <data name="BrowserExtInstall" xml:space="preserve">
     <value>Установить</value>
@@ -1213,7 +1215,7 @@ TweakHub добавит это значение политики:
     <value>Настройки браузеров</value>
   </data>
   <data name="BrowserSettingsDescription" xml:space="preserve">
-    <value>Включайте и выключайте каждую настройку или примените набор и измените его. Настройки — это политики компьютера для всех указанных браузеров, они действуют после перезапуска браузера; флаги записываются в файл настроек браузера, и браузер должен быть закрыт. Проверьте результат на странице политик или флагов каждого браузера.</value>
+    <value>Включайте и выключайте каждую настройку или начните с набора. Откройте подробности строки, чтобы узнать, что она делает.</value>
   </data>
   <data name="BrowserPresetLabel" xml:space="preserve">
     <value>Текущий набор: {0}</value>
@@ -1250,21 +1252,6 @@ TweakHub добавит это значение политики:
   </data>
   <data name="BrowserCategory_security" xml:space="preserve">
     <value>Безопасность</value>
-  </data>
-  <data name="BrowserSettingRisk" xml:space="preserve">
-    <value>риск {0}</value>
-  </data>
-  <data name="BrowserSettingFlag" xml:space="preserve">
-    <value>экспериментальный флаг</value>
-  </data>
-  <data name="BrowserSettingRestart" xml:space="preserve">
-    <value>перезапуск браузера</value>
-  </data>
-  <data name="BrowserSettingUnavailable" xml:space="preserve">
-    <value>Подходящий браузер не найден</value>
-  </data>
-  <data name="BrowserSettingByOthers" xml:space="preserve">
-    <value>Уже задано вне TweakHub</value>
   </data>
   <data name="BrowserSettingApplyConfirm" xml:space="preserve">
     <value>{0}
@@ -1526,5 +1513,64 @@ TweakHub добавит это значение политики:
   </data>
   <data name="BrowserSetting_strict_origin_isolation_Desc" xml:space="preserve">
     <value>Каждый источник сайта получает свой процесс — более надёжный барьер против атак по сторонним каналам. Требует больше памяти. Закройте браузер перед изменением.</value>
+  </data>
+  <data name="BrowserExtByUser" xml:space="preserve">
+    <value>Уже установлено</value>
+  </data>
+  <data name="BrowserExtInstalledList" xml:space="preserve">
+    <value>Установленные расширения ({0}): {1}</value>
+  </data>
+  <data name="BrowserExtNoneInstalled" xml:space="preserve">
+    <value>Расширения не установлены.</value>
+  </data>
+  <data name="BrowserSettingBrowsers" xml:space="preserve">
+    <value>Браузеры: {0}</value>
+  </data>
+  <data name="BrowserSettingNotInstalled" xml:space="preserve">
+    <value>{0} (не установлен)</value>
+  </data>
+  <data name="BrowserSettingNoBrowser" xml:space="preserve">
+    <value>Недоступно: ни один из этих браузеров не установлен ({0}).</value>
+  </data>
+  <data name="BrowserSettingFlagNote" xml:space="preserve">
+    <value>Экспериментальный флаг: записывается в файл настроек браузера, поэтому браузер должен быть закрыт.</value>
+  </data>
+  <data name="BrowserSettingRestartNote" xml:space="preserve">
+    <value>Действует после перезапуска браузера.</value>
+  </data>
+  <data name="BrowserSettingDetails" xml:space="preserve">
+    <value>Показать подробности</value>
+  </data>
+  <data name="BrowserSettingLocked" xml:space="preserve">
+    <value>Задано вне TweakHub. Нажмите, чтобы управлять здесь.</value>
+  </data>
+  <data name="BrowserSettingUnlock" xml:space="preserve">
+    <value>Разблокировать</value>
+  </data>
+  <data name="BrowserSettingUnlockConfirm" xml:space="preserve">
+    <value>{0} уже включено вне TweakHub (другой программой, политикой организации или другой копией TweakHub).
+
+Разблокируйте, чтобы переключать здесь. Если выключить, TweakHub сохранит текущие значения, а «Восстановить всё» вернёт их.</value>
+  </data>
+  <data name="BrowserRestartButton" xml:space="preserve">
+    <value>Перезапустить {0}</value>
+  </data>
+  <data name="BrowserRestartHint" xml:space="preserve">
+    <value>Перезапустите {0}, чтобы применить изменение</value>
+  </data>
+  <data name="BrowserRestartConfirm" xml:space="preserve">
+    <value>{0} закроется и откроется снова, чтобы применить изменения. Открыть заново текущие вкладки?</value>
+  </data>
+  <data name="BrowserRestartKeepTabs" xml:space="preserve">
+    <value>Перезапустить с вкладками</value>
+  </data>
+  <data name="BrowserRestartNoTabs" xml:space="preserve">
+    <value>Перезапустить без вкладок</value>
+  </data>
+  <data name="BrowserRestartFirefox" xml:space="preserve">
+    <value>Firefox закроется и откроется снова, чтобы применить изменения. Вкладки откроются заново, только если в его настройках включено «Открывать предыдущие окна и вкладки».</value>
+  </data>
+  <data name="BrowserRestartFailed" xml:space="preserve">
+    <value>{0} не закрылся. Закройте его сами и откройте снова.</value>
   </data>
 </root>
