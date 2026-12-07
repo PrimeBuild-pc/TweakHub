@@ -282,9 +282,9 @@ public partial class BrowserHardeningView : UserControl
         var owner = Window.GetWindow(this);
         try
         {
-            if (!await AppDialog.ConfirmAsync(owner, browser.Name, L.Format("Security:BrowserPasteAddress", browser.Name, url),
-                    L.Format("Security:BrowserOpenBrowser", browser.Name), L.Get("UI:Cancel"))) return;
-            Clipboard.SetText(url);
+            Clipboard.SetText(url); // before the dialog, which says it is already copied
+            if (!await AppDialog.ConfirmCopiedAsync(owner, browser.Name, L.Format("Security:BrowserPasteAddress", browser.Name),
+                    url, L.Format("Security:BrowserOpenBrowser", browser.Name))) return;
             Process.Start(new ProcessStartInfo(browser.ExePath))?.Dispose();
         }
         catch (Exception ex) { await AppDialog.ShowErrorAsync(owner, browser.Name, ex.Message); }

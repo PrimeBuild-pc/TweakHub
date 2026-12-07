@@ -56,6 +56,14 @@ public partial class AppDialogWindow : Window
 
     internal bool AlternativeChosen { get; private set; }
 
+    internal void SetCopied(string value, string label)
+    {
+        CopiedBox.Text = value;
+        CopiedLabel.Text = label;
+        AutomationProperties.SetName(CopiedBox, label);
+        CopiedPanel.Visibility = Visibility.Visible;
+    }
+
     internal void SetAlternative(string label)
     {
         AlternativeButton.Content = label;

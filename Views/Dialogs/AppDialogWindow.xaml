@@ -33,6 +33,19 @@
             <StackPanel>
                 <TextBlock x:Name="MessageText" FontSize="14" FontWeight="Normal" LineHeight="20" TextWrapping="Wrap"/>
                 <TextBox x:Name="InputBox" Style="{StaticResource FieldInputStyle}" Visibility="Collapsed" Margin="0,14,0,0"/>
+                <!-- A value already on the clipboard: selectable, with a check that says there is nothing left to copy. -->
+                <Grid x:Name="CopiedPanel" Visibility="Collapsed" Margin="0,14,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="CopiedBox" Style="{StaticResource FieldInputStyle}" IsReadOnly="True"/>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
+                        <TextBlock Text="&#xE73E;" FontFamily="{StaticResource FluentIconFont}" FontSize="16" Margin="0,0,6,0"
+                                   VerticalAlignment="Center" Foreground="{DynamicResource SuccessBrush}"/>
+                        <TextBlock x:Name="CopiedLabel" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{DynamicResource SuccessBrush}"/>
+                    </StackPanel>
+                </Grid>
                 <StackPanel x:Name="ChoicePanel" Visibility="Collapsed" Margin="0,14,0,0"/>
             </StackPanel>
         </ScrollViewer>

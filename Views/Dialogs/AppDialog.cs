@@ -33,6 +33,14 @@ public static class AppDialog
         return Task.FromResult<bool?>(Show(owner, dialog) ? dialog.AlternativeChosen : null);
     }
 
+    /// <summary>A confirmation that shows a value the caller has just put on the clipboard.</summary>
+    internal static Task<bool> ConfirmCopiedAsync(Window? owner, string title, string message, string copied, string primary)
+    {
+        var dialog = new AppDialogWindow(title, message, primary, L.Get("UI:Cancel"), DialogKind.Info);
+        dialog.SetCopied(copied, L.Get("UI:Copied"));
+        return Task.FromResult(Show(owner, dialog));
+    }
+
     public static Task<bool> ShowDisclaimerAsync(Window? owner) => ConfirmAsync(
         owner,
         L.Get("UI:DisclaimerTitle"),
