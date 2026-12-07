@@ -1153,13 +1153,10 @@ TweakHub выполнит эту команду от имени админист
     <value>Браузеры Chromium не найдены (Chrome, Edge, Brave, Vivaldi, Chromium).</value>
   </data>
   <data name="BrowsersExtensionsNote" xml:space="preserve">
-    <value>«Установить» добавляет расширение из магазина браузера и не даёт его отключить: браузер показывает «Управляется вашей организацией». «Страница в магазине» устанавливает его обычным способом.</value>
+    <value>«Установить» добавляет расширение из магазина браузера и держит его включённым: браузер покажет «Управляется вашей организацией». «Отключить» выключает расширение политикой браузера. «Удалить» убирает установленные TweakHub; для остальных откроет браузер.</value>
   </data>
   <data name="BrowserExtInstall" xml:space="preserve">
     <value>Установить</value>
-  </data>
-  <data name="BrowserExtRemove" xml:space="preserve">
-    <value>Удалить</value>
   </data>
   <data name="BrowserExtStore" xml:space="preserve">
     <value>Страница магазина</value>
@@ -1209,14 +1206,14 @@ TweakHub добавит это значение политики:
 {1}</value>
   </data>
   <data name="BrowserSettingsTitle" xml:space="preserve">
-    <value>Настройки браузеров</value>
+    <value>Настройки</value>
   </data>
   <data name="BrowserSettingsDescription" xml:space="preserve">
     <value>Включайте и отключайте настройки по одной или начните с готового набора; в подробностях строки описано, что делает настройка.
 Чтобы собрать свой набор, отметьте звездой настройки и расширения или нажмите «Сохранить выбор», чтобы добавить уже включённое. «Применить» включает всё одним щелчком, в том числе на новом ПК после импорта профиля. «Восстановить всё» отменяет настройки; расширения удаляются своей кнопкой.</value>
   </data>
   <data name="BrowserPresetLabel" xml:space="preserve">
-    <value>Текущий набор: {0}</value>
+    <value>Наборы действуют на настройки и расширения ниже. Сейчас: {0}</value>
   </data>
   <data name="BrowserPreset_privacy" xml:space="preserve">
     <value>Конфиденциальность</value>
@@ -1509,12 +1506,6 @@ TweakHub добавит это значение политики:
   <data name="BrowserSetting_strict_origin_isolation_Desc" xml:space="preserve">
     <value>Каждый источник сайта получает свой процесс — более надёжный барьер против атак по сторонним каналам. Требует больше памяти. Закройте браузер перед изменением.</value>
   </data>
-  <data name="BrowserExtInstalledList" xml:space="preserve">
-    <value>Установленные расширения ({0}): {1}</value>
-  </data>
-  <data name="BrowserExtNoneInstalled" xml:space="preserve">
-    <value>Расширения не установлены.</value>
-  </data>
   <data name="BrowserSettingBrowsers" xml:space="preserve">
     <value>Браузеры: {0}</value>
   </data>
@@ -1564,7 +1555,7 @@ TweakHub добавит это значение политики:
     <value>Установлено</value>
   </data>
   <data name="BrowserExtAvailable" xml:space="preserve">
-    <value>Можно установить</value>
+    <value>Рекомендуемые, не установлены</value>
   </data>
   <data name="BrowserSaveSelection" xml:space="preserve">
     <value>Сохранить выбор</value>
@@ -1583,5 +1574,45 @@ TweakHub добавит это значение политики:
   </data>
   <data name="BrowserSettingRelock" xml:space="preserve">
     <value>Разблокировано: TweakHub может это изменить. Нажмите, чтобы снова заблокировать.</value>
+  </data>
+  <data name="BrowserPresetsLabel" xml:space="preserve">
+    <value>Наборы</value>
+  </data>
+  <data name="BrowserPresetHint" xml:space="preserve">
+    <value>Включает настроек: {0}. Устанавливает: {1}</value>
+  </data>
+  <data name="BrowserExtDisable" xml:space="preserve">
+    <value>Отключить</value>
+  </data>
+  <data name="BrowserExtEnable" xml:space="preserve">
+    <value>Включить</value>
+  </data>
+  <data name="BrowserExtUninstall" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="BrowserExtDisabled" xml:space="preserve">
+    <value>Отключено TweakHub</value>
+  </data>
+  <data name="BrowserExtBlockedElsewhere" xml:space="preserve">
+    <value>Заблокировано другой политикой</value>
+  </data>
+  <data name="BrowserExtensionsPage" xml:space="preserve">
+    <value>Страница расширений</value>
+  </data>
+  <data name="BrowserOpenBrowser" xml:space="preserve">
+    <value>Открыть {0}</value>
+  </data>
+  <data name="BrowserPasteAddress" xml:space="preserve">
+    <value>{0} не позволяет другим программам открывать эту страницу. TweakHub скопирует адрес: вставьте его в адресную строку и нажмите Enter.
+
+{1}</value>
+  </data>
+  <data name="BrowserDisableConfirm" xml:space="preserve">
+    <value>Отключить {0} в {1}? Расширение выключит политика браузера; кнопка «Включить» здесь вернёт его.
+
+{2}</value>
+  </data>
+  <data name="BrowserUninstallConfirm" xml:space="preserve">
+    <value>{0} установлено не через TweakHub, поэтому удалить его должен {1}: кнопкой на странице в магазине или на странице расширений.</value>
   </data>
 </root>

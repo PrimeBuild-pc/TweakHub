@@ -1153,13 +1153,10 @@ TweakHub は次のコマンドを管理者として実行します:
     <value>Chromium 系ブラウザーが見つかりません (Chrome、Edge、Brave、Vivaldi、Chromium)。</value>
   </data>
   <data name="BrowsersExtensionsNote" xml:space="preserve">
-    <value>[インストール] はブラウザーのストアから拡張機能を追加し、常に有効にします。ブラウザーには「組織によって管理されています」と表示されます。[ストアのページ] からは通常の方法でインストールできます。</value>
+    <value>「インストール」はブラウザーのストアから拡張機能を追加して有効に保ちます。ブラウザーには「組織によって管理されています」と表示されます。「無効にする」はポリシーでオフにします。「アンインストール」は TweakHub が追加したものを削除し、他のものはブラウザーに案内します。</value>
   </data>
   <data name="BrowserExtInstall" xml:space="preserve">
     <value>インストール</value>
-  </data>
-  <data name="BrowserExtRemove" xml:space="preserve">
-    <value>削除</value>
   </data>
   <data name="BrowserExtStore" xml:space="preserve">
     <value>ストア ページ</value>
@@ -1209,14 +1206,14 @@ TweakHub は次のポリシー値を追加します:
 {1}</value>
   </data>
   <data name="BrowserSettingsTitle" xml:space="preserve">
-    <value>ブラウザーの設定</value>
+    <value>設定</value>
   </data>
   <data name="BrowserSettingsDescription" xml:space="preserve">
     <value>設定を個別にオン／オフするか、プリセットから始めます。行の詳細で内容を確認できます。
 自分のプリセットを作るには、設定と拡張機能にスターを付けるか、「選択を保存」で現在オンのものを追加します。「適用」でまとめてオンにでき、プロファイルをインポートした新しいPCでも使えます。「すべて元に戻す」は設定を戻します。拡張機能は各自の削除ボタンを使います。</value>
   </data>
   <data name="BrowserPresetLabel" xml:space="preserve">
-    <value>現在のプリセット: {0}</value>
+    <value>プリセットは下の設定と拡張機能に適用されます。現在：{0}</value>
   </data>
   <data name="BrowserPreset_privacy" xml:space="preserve">
     <value>プライバシー</value>
@@ -1509,12 +1506,6 @@ TweakHub が変更した値を元に戻します。他で設定された値は�
   <data name="BrowserSetting_strict_origin_isolation_Desc" xml:space="preserve">
     <value>サイトのオリジンごとに専用のプロセスを使い、サイドチャネル攻撃への防御を強めます。メモリ使用量が増えます。変更前にブラウザーを閉じてください。</value>
   </data>
-  <data name="BrowserExtInstalledList" xml:space="preserve">
-    <value>インストール済みの拡張機能 ({0}): {1}</value>
-  </data>
-  <data name="BrowserExtNoneInstalled" xml:space="preserve">
-    <value>拡張機能はインストールされていません。</value>
-  </data>
   <data name="BrowserSettingBrowsers" xml:space="preserve">
     <value>ブラウザー: {0}</value>
   </data>
@@ -1564,7 +1555,7 @@ TweakHub が変更した値を元に戻します。他で設定された値は�
     <value>インストール済み</value>
   </data>
   <data name="BrowserExtAvailable" xml:space="preserve">
-    <value>未インストール</value>
+    <value>おすすめ（未インストール）</value>
   </data>
   <data name="BrowserSaveSelection" xml:space="preserve">
     <value>選択を保存</value>
@@ -1583,5 +1574,45 @@ TweakHub が変更した値を元に戻します。他で設定された値は�
   </data>
   <data name="BrowserSettingRelock" xml:space="preserve">
     <value>ロック解除済み：TweakHub で変更できます。クリックすると再びロックします。</value>
+  </data>
+  <data name="BrowserPresetsLabel" xml:space="preserve">
+    <value>プリセット</value>
+  </data>
+  <data name="BrowserPresetHint" xml:space="preserve">
+    <value>{0} 件の設定をオンにします。インストール：{1}</value>
+  </data>
+  <data name="BrowserExtDisable" xml:space="preserve">
+    <value>無効にする</value>
+  </data>
+  <data name="BrowserExtEnable" xml:space="preserve">
+    <value>有効にする</value>
+  </data>
+  <data name="BrowserExtUninstall" xml:space="preserve">
+    <value>アンインストール</value>
+  </data>
+  <data name="BrowserExtDisabled" xml:space="preserve">
+    <value>TweakHub で無効化</value>
+  </data>
+  <data name="BrowserExtBlockedElsewhere" xml:space="preserve">
+    <value>別のポリシーでブロック</value>
+  </data>
+  <data name="BrowserExtensionsPage" xml:space="preserve">
+    <value>拡張機能ページ</value>
+  </data>
+  <data name="BrowserOpenBrowser" xml:space="preserve">
+    <value>{0} を開く</value>
+  </data>
+  <data name="BrowserPasteAddress" xml:space="preserve">
+    <value>{0} は他のプログラムからこのページを開けません。TweakHub がアドレスをコピーします。アドレスバーに貼り付けて Enter を押してください。
+
+{1}</value>
+  </data>
+  <data name="BrowserDisableConfirm" xml:space="preserve">
+    <value>{1} で {0} を無効にしますか？ブラウザーのポリシーでオフになります。ここの「有効にする」で元に戻せます。
+
+{2}</value>
+  </data>
+  <data name="BrowserUninstallConfirm" xml:space="preserve">
+    <value>{0} は TweakHub がインストールしたものではないため、{1} で削除します。ストアページのボタンか拡張機能ページを使ってください。</value>
   </data>
 </root>

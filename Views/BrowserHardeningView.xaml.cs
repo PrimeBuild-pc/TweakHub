@@ -9,31 +9,43 @@ using TweakHub.Views.Dialogs;
 
 namespace TweakHub.Views;
 
-public sealed record BrowserExtensionRow(ChromiumBrowser Browser, BrowserExtension Extension, ExtensionState State, bool IsFavorite)
+/// <summary>One extension tile: installed (any) or recommended and missing.</summary>
+/// <param name="Recommended">Null for an extension TweakHub does not recommend; only recommended ones go in the preset.</param>
+public sealed record BrowserExtensionRow(ChromiumBrowser Browser, string Id, string Name, ExtensionState State, ExtensionBlock Block,
+    BrowserExtension? Recommended, string? UpdateUrl, bool IsFavorite)
 {
     public bool IsInstalled => State != ExtensionState.NotInstalled;
-    public string StateText => State switch
+    public string StateText => Block switch
     {
-        ExtensionState.InstalledByTweakHub => L.Get("Security:BrowserExtByTweakHub"),
-        ExtensionState.ManagedElsewhere => L.Get("Security:BrowserExtElsewhere"),
-        ExtensionState.InstalledByUser => L.Get("Security:BrowserExtInstalled"),
-        _ => string.Empty
+        ExtensionBlock.ByTweakHub => L.Get("Security:BrowserExtDisabled"),
+        ExtensionBlock.Elsewhere => L.Get("Security:BrowserExtBlockedElsewhere"),
+        _ => State switch
+        {
+            ExtensionState.InstalledByTweakHub => L.Get("Security:BrowserExtByTweakHub"),
+            ExtensionState.ManagedElsewhere => L.Get("Security:BrowserExtElsewhere"),
+            ExtensionState.InstalledByUser => L.Get("Security:BrowserExtInstalled"),
+            _ => string.Empty
+        }
     };
-    public bool CanInstall => Browser.UsesWebStore && State == ExtensionState.NotInstalled;
-    public bool CanRemove => State == ExtensionState.InstalledByTweakHub;
+    public bool CanFavorite => Recommended is not null;
+    public bool CanInstall => Recommended is not null && Browser.UsesWebStore && State == ExtensionState.NotInstalled;
+    public bool CanDisable => State == ExtensionState.InstalledByUser && Block == ExtensionBlock.None;
+    public bool CanEnable => State == ExtensionState.InstalledByUser && Block == ExtensionBlock.ByTweakHub;
+    public bool CanUninstall => State is ExtensionState.InstalledByUser or ExtensionState.InstalledByTweakHub;
+    public bool HasStorePage => State == ExtensionState.NotInstalled;
     public string PageLabel => L.Get(Browser.UsesWebStore ? "Security:BrowserExtStore" : "Security:BrowserExtProject");
-    public override string ToString() => Extension.Name;
+    public override string ToString() => Name;
 }
 
-public sealed record BrowserRow(ChromiumBrowser Browser, IReadOnlyList<BrowserExtensionRow> Extensions, IReadOnlyList<InstalledExtension> Installed)
+public sealed record BrowserRow(ChromiumBrowser Browser, IReadOnlyList<BrowserExtensionRow> Extensions)
 {
     public IEnumerable<BrowserExtensionRow> Present => Extensions.Where(row => row.IsInstalled);
     public IEnumerable<BrowserExtensionRow> Missing => Extensions.Where(row => !row.IsInstalled);
+    public string PresentTitle => $"{L.Get("Security:BrowserExtInstalled")} ({Present.Count()})";
     public Visibility PresentVisibility => Present.Any() ? Visibility.Visible : Visibility.Collapsed;
     public Visibility MissingVisibility => Missing.Any() ? Visibility.Visible : Visibility.Collapsed;
     public Visibility ManualVisibility => Browser.UsesWebStore ? Visibility.Collapsed : Visibility.Visible;
-    public string InstalledText => Installed.Count == 0 ? L.Get("Security:BrowserExtNoneInstalled")
-        : L.Format("Security:BrowserExtInstalledList", Installed.Count, string.Join(", ", Installed.Select(extension => extension.Name)));
+    public override string ToString() => Browser.Name;
 }
 
 public sealed record BrowserPolicyRow(PerformanceTweak Tweak)
@@ -60,6 +72,17 @@ public sealed record BrowserSettingRow(BrowserSetting Setting, BrowserSettingSta
         Setting.IsFlag ? L.Get("Security:BrowserSettingFlagNote") : null,
         BrowserSettingsService.RestartBrowsers(Setting).Any() ? L.Get("Security:BrowserSettingRestartNote") : null
     }.Where(line => line is not null));
+    /// <summary>What the switch writes, for the installed browsers (every browser when none is installed).</summary>
+    public string Preview
+    {
+        get
+        {
+            var browsers = BrowserIds.Any(Installed.Contains) ? BrowserIds.Where(Installed.Contains).ToList() : BrowserIds.ToList();
+            return Setting.IsFlag
+                ? L.Format("Security:BrowserFlagPreview", Setting.Flag, string.Join(", ", browsers.Select(browser => BrowserSettingsService.BrowserNames[browser])))
+                : string.Join("\n", BrowserSettingsService.Changes(Setting, browsers).Select(change => change.ToRegCommand()));
+        }
+    }
     public bool IsAvailable => State != BrowserSettingState.Unavailable;
     public bool IsOn => State == BrowserSettingState.Applied;
     public bool IsPartial => State == BrowserSettingState.Partial;
@@ -131,14 +154,7 @@ public partial class BrowserHardeningView : UserControl
         try
         {
             var preset = UserDataService.Instance.LoadBrowserSettings().ToHashSet();
-            var browsers = await Task.Run(() => BrowserHardeningService.Detect().Select(browser =>
-            {
-                var installed = BrowserHardeningService.InstalledExtensions(browser);
-                return new BrowserRow(browser, BrowserHardeningService.Extensions
-                    .Select(extension => new BrowserExtensionRow(browser, extension, BrowserHardeningService.GetState(browser, extension, installed),
-                        preset.Contains(BrowserSettingsService.ExtensionEntry(extension))))
-                    .ToList(), installed);
-            }).ToList());
+            var browsers = await Task.Run(() => BrowserHardeningService.Detect().Select(browser => ReadBrowser(browser, preset)).ToList());
             BrowserList.ItemsSource = _browsers = browsers;
             var unlocked = _unlocked.ToHashSet();
             (_installed, _pending, _settings) = await Task.Run(() =>
@@ -159,6 +175,14 @@ public partial class BrowserHardeningView : UserControl
             RestartList.ItemsSource = _pending.Select(browser => new BrowserRestartRow(browser,
                 L.Format("Security:BrowserRestartButton", BrowserSettingsService.BrowserNames[browser]))).ToList();
             PresetText.Text = L.Format("Security:BrowserPresetLabel", CurrentPreset());
+            foreach (var button in PresetButtons.Children.OfType<Button>())
+            {
+                var name = (string)button.Tag;
+                var extensions = BrowserHardeningService.Extensions.Where(extension => extension.Presets.Contains(name))
+                    .Select(extension => extension.Name).ToList();
+                button.ToolTip = L.Format("Security:BrowserPresetHint", BrowserSettingsService.Preset(name).Count(),
+                    extensions.Count == 0 ? "—" : string.Join(", ", extensions));
+            }
             ApplyButton.IsEnabled = PresetSettings().Count > 0 || PresetExtensions().Count > 0;
             SaveSelectionButton.IsEnabled = Unsaved().Any();
             RestoreAllButton.IsEnabled = _settings.Any(row => row.Managed);
@@ -174,6 +198,23 @@ public partial class BrowserHardeningView : UserControl
         }
         catch (Exception ex) { StatusText.Text = ex.Message; }
         finally { ContentPanel.IsEnabled = true; _refreshing = false; }
+    }
+
+    private static BrowserRow ReadBrowser(ChromiumBrowser browser, IReadOnlySet<string> preset)
+    {
+        var installed = BrowserHardeningService.InstalledExtensions(browser);
+        var recommended = BrowserHardeningService.Extensions.Select(extension =>
+        {
+            var id = BrowserHardeningService.ExtensionId(browser, extension);
+            return new BrowserExtensionRow(browser, id, extension.Name, BrowserHardeningService.GetState(browser, extension, installed),
+                BrowserHardeningService.GetBlock(browser, id), extension,
+                installed.FirstOrDefault(item => item.Id.Equals(id, StringComparison.OrdinalIgnoreCase))?.UpdateUrl,
+                preset.Contains(BrowserSettingsService.ExtensionEntry(extension)));
+        }).ToList();
+        var others = installed.Where(item => recommended.All(row => !row.Id.Equals(item.Id, StringComparison.OrdinalIgnoreCase)))
+            .Select(item => new BrowserExtensionRow(browser, item.Id, item.Name, ExtensionState.InstalledByUser,
+                BrowserHardeningService.GetBlock(browser, item.Id), null, item.UpdateUrl, false));
+        return new(browser, recommended.Concat(others).OrderBy(row => row.Name, StringComparer.CurrentCultureIgnoreCase).ToList());
     }
 
     private string CurrentPreset()
@@ -196,8 +237,8 @@ public partial class BrowserHardeningView : UserControl
 
     /// <summary>What is on or installed on this PC and not in the preset yet.</summary>
     private IEnumerable<string> Unsaved() => _settings.Where(row => row.IsOn && !row.IsFavorite).Select(row => row.Setting.Id)
-        .Concat(_browsers.SelectMany(browser => browser.Extensions).Where(row => row.IsInstalled && !row.IsFavorite)
-            .Select(row => BrowserSettingsService.ExtensionEntry(row.Extension)));
+        .Concat(_browsers.SelectMany(browser => browser.Extensions).Where(row => row.IsInstalled && row.CanFavorite && !row.IsFavorite)
+            .Select(row => BrowserSettingsService.ExtensionEntry(row.Recommended!)));
 
     private async void SaveSelection_Click(object sender, RoutedEventArgs e) =>
         await SavePresetAsync(UserDataService.Instance.LoadBrowserSettings().Concat(Unsaved()).ToList());
@@ -207,7 +248,7 @@ public partial class BrowserHardeningView : UserControl
         var id = (sender as Button)?.DataContext switch
         {
             BrowserSettingRow row => row.Setting.Id,
-            BrowserExtensionRow row => BrowserSettingsService.ExtensionEntry(row.Extension),
+            BrowserExtensionRow { Recommended: { } extension } => BrowserSettingsService.ExtensionEntry(extension),
             _ => null
         };
         if (id is null) return;
@@ -230,11 +271,23 @@ public partial class BrowserHardeningView : UserControl
         Scroller.ScrollToVerticalOffset(offset);
     }
 
-    private void OpenPage_Click(object sender, RoutedEventArgs e)
+    private async void OpenPage_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is not Button { DataContext: BrowserRow row, Tag: string url }) return;
-        try { Process.Start(new ProcessStartInfo(row.Browser.ExePath, url))?.Dispose(); }
-        catch (Exception ex) { _ = AppDialog.ShowErrorAsync(Window.GetWindow(this), row.Browser.Name, ex.Message); }
+        if (sender is Button { DataContext: BrowserRow row, Tag: string url }) await OpenInternalPageAsync(row.Browser, url);
+    }
+
+    // Browsers ignore chrome:// addresses passed by another program, so the address goes through the clipboard.
+    private async Task OpenInternalPageAsync(ChromiumBrowser browser, string url)
+    {
+        var owner = Window.GetWindow(this);
+        try
+        {
+            if (!await AppDialog.ConfirmAsync(owner, browser.Name, L.Format("Security:BrowserPasteAddress", browser.Name, url),
+                    L.Format("Security:BrowserOpenBrowser", browser.Name), L.Get("UI:Cancel"))) return;
+            Clipboard.SetText(url);
+            Process.Start(new ProcessStartInfo(browser.ExePath))?.Dispose();
+        }
+        catch (Exception ex) { await AppDialog.ShowErrorAsync(owner, browser.Name, ex.Message); }
     }
 
     private void Details_Click(object sender, RoutedEventArgs e)
@@ -270,7 +323,8 @@ public partial class BrowserHardeningView : UserControl
         if (sender is not Button { Tag: string preset }) return;
         await ChangeAsync(L.Get($"Security:BrowserPreset_{preset}"), BrowserSettingsService.Preset(preset)
             .Where(setting => _settings.Any(row => row.Setting == setting && !row.IsOn && row.IsAvailable))
-            .ToList(), on: true);
+            .ToList(), on: true, _browsers.SelectMany(browser => browser.Extensions)
+            .Where(row => row.CanInstall && row.Recommended!.Presets.Contains(preset)).ToList());
     }
 
     private async void Apply_Click(object sender, RoutedEventArgs e) =>
@@ -289,7 +343,7 @@ public partial class BrowserHardeningView : UserControl
             extensions ??= [];
             if (settings.Count == 0 && extensions.Count == 0) return;
             var installs = extensions.GroupBy(row => row.Browser).SelectMany(group => BrowserHardeningService.InstallChanges(
-                group.Key, BrowserHardeningService.ReadForcelist(group.Key), group.Select(row => row.Extension))).ToList();
+                group.Key, BrowserHardeningService.ReadForcelist(group.Key), group.Select(row => row.Recommended!))).ToList();
             IReadOnlyCollection<string> browsers = on is null ? BrowserSettingsService.PolicyKeys.Keys.ToList() : _installed.Keys.ToList();
             var running = BrowserSettingsService.RunningBrowsers(settings, browsers);
             if (running.Count > 0)
@@ -307,7 +361,7 @@ public partial class BrowserHardeningView : UserControl
                     null => $"{change.KeyPath}\\{change.ValueName}"
                 })).Concat(installs.Select(change => change.ToRegCommand())));
             var names = string.Join("\n", settings.Select(setting => "• " + L.Get($"Security:BrowserSetting_{setting.Id}"))
-                .Concat(extensions.Select(row => $"• {row.Extension.Name} ({row.Browser.Name})")));
+                .Concat(extensions.Select(row => $"• {row.Name} ({row.Browser.Name})")));
             if (!await AppDialog.ConfirmAsync(owner, title,
                     L.Format(on is null ? "Security:BrowserSettingRestoreConfirm" : "Security:BrowserSettingApplyConfirm", names, preview),
                     L.Get(on is null ? "Devices:RestoreOriginal" : "Tweaks:Apply"), L.Get("UI:Cancel"))) return;
@@ -368,36 +422,55 @@ public partial class BrowserHardeningView : UserControl
     {
         if (sender is not Button { DataContext: BrowserExtensionRow row, Tag: string action }) return;
         var owner = Window.GetWindow(this);
-        if (action == "Page")
+        try
         {
-            try
+            if (action == "Page")
             {
                 // The store page opens in the browser being set up; the project page in the default browser.
                 Process.Start(row.Browser.UsesWebStore
-                    ? new ProcessStartInfo(row.Browser.ExePath, BrowserHardeningService.StoreUrl(row.Browser, row.Extension))
-                    : new ProcessStartInfo(row.Extension.HomeUrl) { UseShellExecute = true })?.Dispose();
+                    ? new ProcessStartInfo(row.Browser.ExePath, BrowserHardeningService.StoreUrl(row.Browser, row.Recommended!))
+                    : new ProcessStartInfo(row.Recommended!.HomeUrl) { UseShellExecute = true })?.Dispose();
+                return;
             }
-            catch (Exception ex) { await AppDialog.ShowErrorAsync(owner, row.Browser.Name, ex.Message); }
-            return;
-        }
+            // Only what TweakHub force-installed can be removed from here; for the rest the browser has to do it.
+            if (action == "Uninstall" && row.State != ExtensionState.InstalledByTweakHub)
+            {
+                var store = await AppDialog.ConfirmWithAlternativeAsync(owner, row.Name,
+                    L.Format("Security:BrowserUninstallConfirm", row.Name, row.Browser.Name),
+                    L.Get("Security:BrowserExtStore"), L.Get("Security:BrowserExtensionsPage"));
+                if (store == true)
+                    Process.Start(new ProcessStartInfo(row.Browser.ExePath, BrowserHardeningService.StorePage(row.Id, row.UpdateUrl)))?.Dispose();
+                else if (store == false)
+                    await OpenInternalPageAsync(row.Browser, "chrome://extensions/?id=" + row.Id);
+                return;
+            }
 
-        var install = action == "Install";
-        var message = install
-            ? L.Format("Security:BrowserInstallConfirm", row.Extension.Name, row.Browser.Name,
-                $"{BrowserHardeningService.ForcelistKey(row.Browser)}\n{BrowserHardeningService.Entry(row.Browser, row.Extension)}")
-            : L.Format("Security:BrowserRemoveConfirm", row.Extension.Name, row.Browser.Name);
-        if (!await AppDialog.ConfirmAsync(owner, L.Get("Security:BrowsersTitle"), message,
-                L.Get(install ? "Security:BrowserExtInstall" : "Security:BrowserExtRemove"), L.Get("UI:Cancel"))) return;
-        ContentPanel.IsEnabled = false;
-        try
-        {
-            var done = install
-                ? await BrowserHardeningService.InstallAsync(row.Browser, row.Extension)
-                : await BrowserHardeningService.RemoveAsync(row.Browser, row.Extension);
+            var message = action switch
+            {
+                "Install" => L.Format("Security:BrowserInstallConfirm", row.Name, row.Browser.Name,
+                    $"{BrowserHardeningService.ForcelistKey(row.Browser)}\n{BrowserHardeningService.Entry(row.Browser, row.Recommended!)}"),
+                "Disable" => L.Format("Security:BrowserDisableConfirm", row.Name, row.Browser.Name,
+                    $"{BrowserHardeningService.BlocklistKey(row.Browser)}\n{row.Id}"),
+                "Uninstall" => L.Format("Security:BrowserRemoveConfirm", row.Name, row.Browser.Name),
+                _ => null // enabling again needs no warning
+            };
+            if (message is not null && !await AppDialog.ConfirmAsync(owner, row.Name, message,
+                    L.Get($"Security:BrowserExt{action}"), L.Get("UI:Cancel"))) return;
+            ContentPanel.IsEnabled = false;
+            var done = action switch
+            {
+                "Install" => await BrowserHardeningService.InstallAsync(row.Browser, row.Recommended!),
+                "Uninstall" => await BrowserHardeningService.RemoveAsync(row.Browser, row.Recommended!),
+                _ => await BrowserHardeningService.SetBlockedAsync(row.Browser, row.Id, action == "Disable")
+            };
             if (!done) await AppDialog.ShowErrorAsync(owner, L.Get("Devices:ApplyFailedTitle"), L.Get("Security:BrowserActionFailed"));
+            await RefreshInPlaceAsync();
         }
-        catch (Exception ex) { await AppDialog.ShowErrorAsync(owner, L.Get("Devices:ApplyFailedTitle"), ex.Message); }
-        finally { await RefreshAsync(); }
+        catch (Exception ex)
+        {
+            await AppDialog.ShowErrorAsync(owner, L.Get("Devices:ApplyFailedTitle"), ex.Message);
+            await RefreshInPlaceAsync();
+        }
     }
 
     private async void Policy_Click(object sender, RoutedEventArgs e)

@@ -1153,13 +1153,10 @@ TweakHub 将以管理员身份运行此命令：
     <value>未找到 Chromium 浏览器（Chrome、Edge、Brave、Vivaldi、Chromium）。</value>
   </data>
   <data name="BrowsersExtensionsNote" xml:space="preserve">
-    <value>“安装”会从浏览器的商店添加扩展并保持启用：浏览器会显示“由你的组织管理”。“商店页面”则以普通方式安装。</value>
+    <value>“安装”从浏览器商店添加扩展并保持启用：浏览器会显示“由贵组织管理”。“停用”通过浏览器策略关闭扩展。“卸载”会删除由 TweakHub 安装的扩展；其他扩展会引导你到浏览器中删除。</value>
   </data>
   <data name="BrowserExtInstall" xml:space="preserve">
     <value>安装</value>
-  </data>
-  <data name="BrowserExtRemove" xml:space="preserve">
-    <value>移除</value>
   </data>
   <data name="BrowserExtStore" xml:space="preserve">
     <value>商店页面</value>
@@ -1209,14 +1206,14 @@ TweakHub 将添加此策略值：
 {1}</value>
   </data>
   <data name="BrowserSettingsTitle" xml:space="preserve">
-    <value>浏览器设置</value>
+    <value>设置</value>
   </data>
   <data name="BrowserSettingsDescription" xml:space="preserve">
     <value>逐项开启或关闭设置，或从预设开始；展开某一行可查看其作用。
 要创建自己的预设，请给设置和扩展加星标，或用“保存当前选择”添加已开启的项目。“应用”可一键全部开启，在新电脑上导入配置文件后同样可用。“全部还原”撤销设置；扩展请用各自的删除按钮。</value>
   </data>
   <data name="BrowserPresetLabel" xml:space="preserve">
-    <value>当前预设：{0}</value>
+    <value>预设作用于下面的设置和扩展。当前：{0}</value>
   </data>
   <data name="BrowserPreset_privacy" xml:space="preserve">
     <value>隐私</value>
@@ -1509,12 +1506,6 @@ TweakHub 更改过的值将恢复原样。他人设置的值保持不变。
   <data name="BrowserSetting_strict_origin_isolation_Desc" xml:space="preserve">
     <value>每个网站源都使用独立进程，更好地防御侧信道攻击。会占用更多内存。更改前请先关闭浏览器。</value>
   </data>
-  <data name="BrowserExtInstalledList" xml:space="preserve">
-    <value>已安装的扩展（{0}）：{1}</value>
-  </data>
-  <data name="BrowserExtNoneInstalled" xml:space="preserve">
-    <value>未安装扩展。</value>
-  </data>
   <data name="BrowserSettingBrowsers" xml:space="preserve">
     <value>浏览器：{0}</value>
   </data>
@@ -1564,7 +1555,7 @@ TweakHub 更改过的值将恢复原样。他人设置的值保持不变。
     <value>已安装</value>
   </data>
   <data name="BrowserExtAvailable" xml:space="preserve">
-    <value>可安装</value>
+    <value>推荐，尚未安装</value>
   </data>
   <data name="BrowserSaveSelection" xml:space="preserve">
     <value>保存当前选择</value>
@@ -1583,5 +1574,45 @@ TweakHub 更改过的值将恢复原样。他人设置的值保持不变。
   </data>
   <data name="BrowserSettingRelock" xml:space="preserve">
     <value>已解锁：TweakHub 可以更改它。点击可重新锁定。</value>
+  </data>
+  <data name="BrowserPresetsLabel" xml:space="preserve">
+    <value>预设</value>
+  </data>
+  <data name="BrowserPresetHint" xml:space="preserve">
+    <value>开启 {0} 项设置。安装：{1}</value>
+  </data>
+  <data name="BrowserExtDisable" xml:space="preserve">
+    <value>停用</value>
+  </data>
+  <data name="BrowserExtEnable" xml:space="preserve">
+    <value>启用</value>
+  </data>
+  <data name="BrowserExtUninstall" xml:space="preserve">
+    <value>卸载</value>
+  </data>
+  <data name="BrowserExtDisabled" xml:space="preserve">
+    <value>已由 TweakHub 停用</value>
+  </data>
+  <data name="BrowserExtBlockedElsewhere" xml:space="preserve">
+    <value>被其他策略阻止</value>
+  </data>
+  <data name="BrowserExtensionsPage" xml:space="preserve">
+    <value>扩展页面</value>
+  </data>
+  <data name="BrowserOpenBrowser" xml:space="preserve">
+    <value>打开 {0}</value>
+  </data>
+  <data name="BrowserPasteAddress" xml:space="preserve">
+    <value>{0} 不允许其他程序打开此页面。TweakHub 会复制地址：请粘贴到地址栏并按 Enter。
+
+{1}</value>
+  </data>
+  <data name="BrowserDisableConfirm" xml:space="preserve">
+    <value>要在 {1} 中停用 {0} 吗？浏览器策略会将其关闭；在此点“启用”可重新开启。
+
+{2}</value>
+  </data>
+  <data name="BrowserUninstallConfirm" xml:space="preserve">
+    <value>{0} 并非由 TweakHub 安装，需由 {1} 删除：请使用其商店页面上的按钮，或扩展页面。</value>
   </data>
 </root>

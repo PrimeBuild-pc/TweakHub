@@ -14,11 +14,14 @@ public sealed record ChromiumBrowser(string Name, string PolicyKey, string ExePa
 }
 
 /// <param name="EdgeId">The Edge Add-ons id: Edge on an unmanaged PC only force-installs from its own store.</param>
-public sealed record BrowserExtension(string Id, string EdgeId, string Name, string HomeUrl);
+/// <param name="Presets">The built-in presets that install it.</param>
+public sealed record BrowserExtension(string Id, string EdgeId, string Name, string HomeUrl, params string[] Presets);
 
 public enum ExtensionState { NotInstalled, InstalledByTweakHub, ManagedElsewhere, InstalledByUser }
 
-public sealed record InstalledExtension(string Id, string Name);
+public sealed record InstalledExtension(string Id, string Name, string? UpdateUrl = null);
+
+public enum ExtensionBlock { None, ByTweakHub, Elsewhere }
 
 /// <summary>Installs recommended extensions through each browser's ExtensionInstallForcelist policy, with backup and removal.</summary>
 public static class BrowserHardeningService
@@ -30,8 +33,8 @@ public static class BrowserHardeningService
     // Manifest V3 only: Chromium no longer runs MV2 (uBlock Origin, ClearURLs, Decentraleyes).
     public static IReadOnlyList<BrowserExtension> Extensions { get; } =
     [
-        new("ddkjiahejlhfcafbddmgiahcphecmpfh", "cimighlppcgcoapaliogpjjdehbnofhn", "uBlock Origin Lite", "https://github.com/uBlockOrigin/uBOL-home"),
-        new("pkehgijcmpdhfbdbbnkijodmdjhbjlgp", "mkejgcgkdlddbggjhhflekkondicpnop", "Privacy Badger", "https://privacybadger.org"),
+        new("ddkjiahejlhfcafbddmgiahcphecmpfh", "cimighlppcgcoapaliogpjjdehbnofhn", "uBlock Origin Lite", "https://github.com/uBlockOrigin/uBOL-home", "privacy", "security"),
+        new("pkehgijcmpdhfbdbbnkijodmdjhbjlgp", "mkejgcgkdlddbggjhhflekkondicpnop", "Privacy Badger", "https://privacybadger.org", "privacy"),
         new("nngceckbapebfimnlniiiahkandclblb", "jbkfoedolllekgbhcbcoahefnbanhhlh", "Bitwarden", "https://bitwarden.com"),
         new("oboonakemofpalcgghocfoadofidjkkk", "pdffhmdngciaglkoonimfcmckehcpafo", "KeePassXC-Browser", "https://keepassxc.org"),
         new("eimadpbcbfnmbkopoojfekhnkhdbieeh", "ifoakfbpdcdoeenechcleahebpibofpc", "Dark Reader", "https://darkreader.org"),
@@ -62,6 +65,8 @@ public static class BrowserHardeningService
 
     internal static string ForcelistKey(ChromiumBrowser browser) => browser.PolicyKey + @"\ExtensionInstallForcelist";
 
+    internal static string BlocklistKey(ChromiumBrowser browser) => browser.PolicyKey + @"\ExtensionInstallBlocklist";
+
     internal static string ExtensionId(ChromiumBrowser browser, BrowserExtension extension) =>
         browser.Store == ExtensionStore.EdgeAddons ? extension.EdgeId : extension.Id;
 
@@ -83,9 +88,11 @@ public static class BrowserHardeningService
         return slot.ToString(System.Globalization.CultureInfo.InvariantCulture);
     }
 
-    internal static IReadOnlyDictionary<string, string?> ReadForcelist(ChromiumBrowser browser)
+    internal static IReadOnlyDictionary<string, string?> ReadForcelist(ChromiumBrowser browser) => ReadList(ForcelistKey(browser));
+
+    private static IReadOnlyDictionary<string, string?> ReadList(string path)
     {
-        using var key = Registry.LocalMachine.OpenSubKey(ForcelistKey(browser)[@"HKEY_LOCAL_MACHINE\".Length..]);
+        using var key = Registry.LocalMachine.OpenSubKey(path[@"HKEY_LOCAL_MACHINE\".Length..]);
         return key?.GetValueNames().ToDictionary(name => name, name => key.GetValue(name) as string, StringComparer.OrdinalIgnoreCase)
             ?? new Dictionary<string, string?>();
     }
@@ -100,6 +107,37 @@ public static class BrowserHardeningService
             : ExtensionState.NotInstalled;
     }
 
+    public static ExtensionBlock GetBlock(ChromiumBrowser browser, string id)
+    {
+        var slot = FindSlot(ReadList(BlocklistKey(browser)), id);
+        return slot is null ? ExtensionBlock.None
+            : RegistryService.Instance.HasBackup(BlocklistKey(browser), slot) ? ExtensionBlock.ByTweakHub : ExtensionBlock.Elsewhere;
+    }
+
+    internal static RegistryValueChange BlockChange(ChromiumBrowser browser, string slot, string id) =>
+        new(BlocklistKey(browser), slot, id, RegistryValueKind.String);
+
+    /// <summary>
+    /// Disables an installed extension through ExtensionInstallBlocklist (the browser's own files are protected, so
+    /// this is the supported way), or enables it again by removing only the entry TweakHub wrote.
+    /// </summary>
+    public static Task<bool> SetBlockedAsync(ChromiumBrowser browser, string id, bool block)
+    {
+        var values = ReadList(BlocklistKey(browser));
+        var slot = FindSlot(values, id);
+        if (block)
+            return slot is not null ? Task.FromResult(false)
+                : RegistryService.Instance.ApplyValuesWithBackupAsync([BlockChange(browser, NextSlot(values), id)]);
+        return slot is null || !RegistryService.Instance.HasBackup(BlocklistKey(browser), slot)
+            ? Task.FromResult(false) : RegistryService.Instance.RestoreValuesAsync([BlockChange(browser, slot, id)]);
+    }
+
+    /// <summary>The store page of an installed extension, which has the browser's own remove button.</summary>
+    public static string StorePage(string id, string? updateUrl) =>
+        updateUrl?.Contains("edge.microsoft.com", StringComparison.OrdinalIgnoreCase) == true
+            ? $"https://microsoftedge.microsoft.com/addons/detail/{id}"
+            : $"https://chromewebstore.google.com/detail/{id}";
+
     public static IReadOnlyList<InstalledExtension> InstalledExtensions(ChromiumBrowser browser) =>
         InstalledExtensions(BrowserSettingsService.UserDataPath(BrowserSettingsService.IdOf(browser)));
 
@@ -111,8 +149,9 @@ public static class BrowserHardeningService
         {
             return Directory.EnumerateDirectories(userData).Select(profile => Path.Combine(profile, "Extensions")).Where(Directory.Exists)
                 .SelectMany(Directory.EnumerateDirectories)
-                .Select(folder => new InstalledExtension(Path.GetFileName(folder), ManifestName(folder) ?? string.Empty))
-                .Where(item => item.Id.Length == 32 && item.Name.Length > 0)
+                .Select(folder => ReadManifest(folder))
+                // Chrome Web Store Payments is part of the browser: it has no row on the extensions page either.
+                .Where(item => item.Id.Length == 32 && item.Name.Length > 0 && item.Id != "nmmhkkegccagdldgiimedpiccmgmieda")
                 .DistinctBy(item => item.Id).OrderBy(item => item.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return []; }
@@ -121,21 +160,26 @@ public static class BrowserHardeningService
     private static readonly JsonDocumentOptions ManifestOptions = new() { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true };
 
     /// <summary>The newest version's name; "__MSG_key__" names come from _locales/&lt;default_locale&gt;/messages.json.</summary>
-    private static string? ManifestName(string extensionFolder)
+    private static InstalledExtension ReadManifest(string extensionFolder)
     {
+        var id = Path.GetFileName(extensionFolder);
         try
         {
             var version = Directory.EnumerateDirectories(extensionFolder).OrderByDescending(Directory.GetLastWriteTimeUtc).FirstOrDefault();
-            if (version is null) return null;
+            if (version is null) return new(id, string.Empty);
             var manifest = JsonNode.Parse(File.ReadAllText(Path.Combine(version, "manifest.json")), documentOptions: ManifestOptions);
             var name = manifest?["name"]?.GetValue<string>();
-            if (name is null || !name.StartsWith("__MSG_", StringComparison.Ordinal) || !name.EndsWith("__", StringComparison.Ordinal)) return name;
-            var key = name[6..^2];
-            var locale = manifest?["default_locale"]?.GetValue<string>() ?? "en";
-            var messages = JsonNode.Parse(File.ReadAllText(Path.Combine(version, "_locales", locale, "messages.json")), documentOptions: ManifestOptions)?.AsObject();
-            return messages?.FirstOrDefault(pair => pair.Key.Equals(key, StringComparison.OrdinalIgnoreCase)).Value?["message"]?.GetValue<string>();
+            var updateUrl = manifest?["update_url"]?.GetValue<string>();
+            if (name is not null && name.StartsWith("__MSG_", StringComparison.Ordinal) && name.EndsWith("__", StringComparison.Ordinal))
+            {
+                var key = name[6..^2];
+                var locale = manifest?["default_locale"]?.GetValue<string>() ?? "en";
+                var messages = JsonNode.Parse(File.ReadAllText(Path.Combine(version, "_locales", locale, "messages.json")), documentOptions: ManifestOptions)?.AsObject();
+                name = messages?.FirstOrDefault(pair => pair.Key.Equals(key, StringComparison.OrdinalIgnoreCase)).Value?["message"]?.GetValue<string>();
+            }
+            return new(id, name ?? string.Empty, updateUrl);
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or InvalidOperationException) { return null; }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or InvalidOperationException) { return new(id, string.Empty); }
     }
 
     /// <summary>Forcelist values that add the extensions the browser does not list yet, each in its own free slot.</summary>

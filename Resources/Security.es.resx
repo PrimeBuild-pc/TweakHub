@@ -1153,13 +1153,10 @@ Tras activarlo, confirma en 60 segundos o se revertirá automáticamente. ¿Acti
     <value>No se encontró ningún navegador Chromium (Chrome, Edge, Brave, Vivaldi, Chromium).</value>
   </data>
   <data name="BrowsersExtensionsNote" xml:space="preserve">
-    <value>Instalar añade la extensión desde la tienda del navegador y la mantiene activa: el navegador muestra "Administrado por tu organización". Página de la tienda la instala de la forma normal.</value>
+    <value>Instalar añade la extensión desde la tienda del navegador y la mantiene activa: el navegador muestra "Administrado por tu organización". Desactivar la apaga con una directiva. Desinstalar quita las que instaló TweakHub; para las demás te lleva al navegador.</value>
   </data>
   <data name="BrowserExtInstall" xml:space="preserve">
     <value>Instalar</value>
-  </data>
-  <data name="BrowserExtRemove" xml:space="preserve">
-    <value>Quitar</value>
   </data>
   <data name="BrowserExtStore" xml:space="preserve">
     <value>Página de la tienda</value>
@@ -1209,14 +1206,14 @@ Se escribirán estos valores. Reinicia el navegador para aplicarlos.
 {1}</value>
   </data>
   <data name="BrowserSettingsTitle" xml:space="preserve">
-    <value>Ajustes de los navegadores</value>
+    <value>Ajustes</value>
   </data>
   <data name="BrowserSettingsDescription" xml:space="preserve">
     <value>Activa o desactiva cada ajuste, o parte de un perfil predefinido; abre los detalles de una fila para ver qué hace.
 Para crear el tuyo, marca con estrella ajustes y extensiones, o usa Guardar selección para añadir lo que ya está activado. Aplicar lo activa todo con un clic, también en un PC nuevo tras importar tu perfil. Restaurar todo deshace los ajustes; las extensiones tienen su propio botón de quitar.</value>
   </data>
   <data name="BrowserPresetLabel" xml:space="preserve">
-    <value>Perfil actual: {0}</value>
+    <value>Los perfiles se aplican a los ajustes y extensiones de abajo. Actual: {0}</value>
   </data>
   <data name="BrowserPreset_privacy" xml:space="preserve">
     <value>Privacidad</value>
@@ -1509,12 +1506,6 @@ Los valores que cambió TweakHub volverán a su estado anterior. Los valores pue
   <data name="BrowserSetting_strict_origin_isolation_Desc" xml:space="preserve">
     <value>Cada origen de los sitios tiene su propio proceso, una barrera más fuerte contra ataques de canal lateral. Usa más memoria. Cierra el navegador antes de cambiarlo.</value>
   </data>
-  <data name="BrowserExtInstalledList" xml:space="preserve">
-    <value>Extensiones instaladas ({0}): {1}</value>
-  </data>
-  <data name="BrowserExtNoneInstalled" xml:space="preserve">
-    <value>No hay extensiones instaladas.</value>
-  </data>
   <data name="BrowserSettingBrowsers" xml:space="preserve">
     <value>Navegadores: {0}</value>
   </data>
@@ -1564,7 +1555,7 @@ Los valores que cambió TweakHub volverán a su estado anterior. Los valores pue
     <value>Instalada</value>
   </data>
   <data name="BrowserExtAvailable" xml:space="preserve">
-    <value>Por instalar</value>
+    <value>Recomendadas, sin instalar</value>
   </data>
   <data name="BrowserSaveSelection" xml:space="preserve">
     <value>Guardar selección</value>
@@ -1583,5 +1574,45 @@ Los valores que cambió TweakHub volverán a su estado anterior. Los valores pue
   </data>
   <data name="BrowserSettingRelock" xml:space="preserve">
     <value>Desbloqueado: TweakHub puede cambiarlo. Haz clic para bloquearlo de nuevo.</value>
+  </data>
+  <data name="BrowserPresetsLabel" xml:space="preserve">
+    <value>Perfiles</value>
+  </data>
+  <data name="BrowserPresetHint" xml:space="preserve">
+    <value>Activa {0} ajustes. Instala: {1}</value>
+  </data>
+  <data name="BrowserExtDisable" xml:space="preserve">
+    <value>Desactivar</value>
+  </data>
+  <data name="BrowserExtEnable" xml:space="preserve">
+    <value>Activar</value>
+  </data>
+  <data name="BrowserExtUninstall" xml:space="preserve">
+    <value>Desinstalar</value>
+  </data>
+  <data name="BrowserExtDisabled" xml:space="preserve">
+    <value>Desactivada por TweakHub</value>
+  </data>
+  <data name="BrowserExtBlockedElsewhere" xml:space="preserve">
+    <value>Bloqueada por otra directiva</value>
+  </data>
+  <data name="BrowserExtensionsPage" xml:space="preserve">
+    <value>Página de extensiones</value>
+  </data>
+  <data name="BrowserOpenBrowser" xml:space="preserve">
+    <value>Abrir {0}</value>
+  </data>
+  <data name="BrowserPasteAddress" xml:space="preserve">
+    <value>{0} no permite que otros programas abran esta página. TweakHub copia la dirección: pégala en la barra de direcciones y pulsa Intro.
+
+{1}</value>
+  </data>
+  <data name="BrowserDisableConfirm" xml:space="preserve">
+    <value>¿Desactivar {0} en {1}? Una directiva del navegador la apaga; Activar aquí la vuelve a encender.
+
+{2}</value>
+  </data>
+  <data name="BrowserUninstallConfirm" xml:space="preserve">
+    <value>TweakHub no instaló {0}, así que debe quitarla {1}: usa el botón de su página en la tienda o la página de extensiones.</value>
   </data>
 </root>

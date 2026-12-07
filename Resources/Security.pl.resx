@@ -1153,13 +1153,10 @@ Po włączeniu potwierdź w ciągu 60 sekund, w przeciwnym razie zmiana zostanie
     <value>Nie znaleziono przeglądarki Chromium (Chrome, Edge, Brave, Vivaldi, Chromium).</value>
   </data>
   <data name="BrowsersExtensionsNote" xml:space="preserve">
-    <value>„Zainstaluj” dodaje rozszerzenie ze sklepu przeglądarki i utrzymuje je włączone: przeglądarka pokazuje „Zarządzane przez Twoją organizację”. „Strona w sklepie” instaluje je w zwykły sposób.</value>
+    <value>Instaluj dodaje rozszerzenie ze sklepu przeglądarki i utrzymuje je włączone: przeglądarka pokazuje „Zarządzana przez organizację”. Wyłącz dezaktywuje je zasadami przeglądarki. Odinstaluj usuwa te dodane przez TweakHub; przy pozostałych kieruje do przeglądarki.</value>
   </data>
   <data name="BrowserExtInstall" xml:space="preserve">
     <value>Zainstaluj</value>
-  </data>
-  <data name="BrowserExtRemove" xml:space="preserve">
-    <value>Usuń</value>
   </data>
   <data name="BrowserExtStore" xml:space="preserve">
     <value>Strona sklepu</value>
@@ -1209,14 +1206,14 @@ Zostaną zapisane te wartości. Uruchom ponownie przeglądarkę, aby je zastosow
 {1}</value>
   </data>
   <data name="BrowserSettingsTitle" xml:space="preserve">
-    <value>Ustawienia przeglądarek</value>
+    <value>Ustawienia</value>
   </data>
   <data name="BrowserSettingsDescription" xml:space="preserve">
     <value>Włączaj i wyłączaj ustawienia pojedynczo albo zacznij od gotowego zestawu; szczegóły wiersza opisują działanie.
 Aby stworzyć własny zestaw, oznacz gwiazdką ustawienia i rozszerzenia lub użyj „Zapisz wybór”, aby dodać to, co już włączone. „Zastosuj” włącza wszystko jednym kliknięciem, także na nowym komputerze po imporcie profilu. „Przywróć wszystko” cofa ustawienia; rozszerzenia mają własny przycisk usuwania.</value>
   </data>
   <data name="BrowserPresetLabel" xml:space="preserve">
-    <value>Bieżący zestaw: {0}</value>
+    <value>Zestawy dotyczą ustawień i rozszerzeń poniżej. Obecnie: {0}</value>
   </data>
   <data name="BrowserPreset_privacy" xml:space="preserve">
     <value>Prywatność</value>
@@ -1509,12 +1506,6 @@ Wartości zmienione przez TweakHub wrócą do poprzednich. Wartości ustawione p
   <data name="BrowserSetting_strict_origin_isolation_Desc" xml:space="preserve">
     <value>Każde źródło witryny dostaje własny proces, co lepiej chroni przed atakami kanałem bocznym. Zużywa więcej pamięci. Zamknij przeglądarkę przed zmianą.</value>
   </data>
-  <data name="BrowserExtInstalledList" xml:space="preserve">
-    <value>Zainstalowane rozszerzenia ({0}): {1}</value>
-  </data>
-  <data name="BrowserExtNoneInstalled" xml:space="preserve">
-    <value>Brak zainstalowanych rozszerzeń.</value>
-  </data>
   <data name="BrowserSettingBrowsers" xml:space="preserve">
     <value>Przeglądarki: {0}</value>
   </data>
@@ -1564,7 +1555,7 @@ Wartości zmienione przez TweakHub wrócą do poprzednich. Wartości ustawione p
     <value>Zainstalowane</value>
   </data>
   <data name="BrowserExtAvailable" xml:space="preserve">
-    <value>Do zainstalowania</value>
+    <value>Polecane, niezainstalowane</value>
   </data>
   <data name="BrowserSaveSelection" xml:space="preserve">
     <value>Zapisz wybór</value>
@@ -1583,5 +1574,45 @@ Wartości zmienione przez TweakHub wrócą do poprzednich. Wartości ustawione p
   </data>
   <data name="BrowserSettingRelock" xml:space="preserve">
     <value>Odblokowane: TweakHub może to zmienić. Kliknij, aby ponownie zablokować.</value>
+  </data>
+  <data name="BrowserPresetsLabel" xml:space="preserve">
+    <value>Zestawy</value>
+  </data>
+  <data name="BrowserPresetHint" xml:space="preserve">
+    <value>Włącza ustawień: {0}. Instaluje: {1}</value>
+  </data>
+  <data name="BrowserExtDisable" xml:space="preserve">
+    <value>Wyłącz</value>
+  </data>
+  <data name="BrowserExtEnable" xml:space="preserve">
+    <value>Włącz</value>
+  </data>
+  <data name="BrowserExtUninstall" xml:space="preserve">
+    <value>Odinstaluj</value>
+  </data>
+  <data name="BrowserExtDisabled" xml:space="preserve">
+    <value>Wyłączone przez TweakHub</value>
+  </data>
+  <data name="BrowserExtBlockedElsewhere" xml:space="preserve">
+    <value>Zablokowane przez inne zasady</value>
+  </data>
+  <data name="BrowserExtensionsPage" xml:space="preserve">
+    <value>Strona rozszerzeń</value>
+  </data>
+  <data name="BrowserOpenBrowser" xml:space="preserve">
+    <value>Otwórz {0}</value>
+  </data>
+  <data name="BrowserPasteAddress" xml:space="preserve">
+    <value>{0} nie pozwala innym programom otwierać tej strony. TweakHub skopiuje adres: wklej go w pasku adresu i naciśnij Enter.
+
+{1}</value>
+  </data>
+  <data name="BrowserDisableConfirm" xml:space="preserve">
+    <value>Wyłączyć {0} w {1}? Zasady przeglądarki je wyłączą; „Włącz” w tym miejscu przywróci je.
+
+{2}</value>
+  </data>
+  <data name="BrowserUninstallConfirm" xml:space="preserve">
+    <value>{0} nie zostało zainstalowane przez TweakHub, więc musi je usunąć {1}: przyciskiem na stronie w sklepie lub na stronie rozszerzeń.</value>
   </data>
 </root>
