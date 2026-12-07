@@ -1209,4 +1209,322 @@ TweakHub добавит это значение политики:
 Будут записаны эти значения. Перезапустите браузер, чтобы применить их.
 {1}</value>
   </data>
+  <data name="BrowserSettingsTitle" xml:space="preserve">
+    <value>Настройки браузеров</value>
+  </data>
+  <data name="BrowserSettingsDescription" xml:space="preserve">
+    <value>Включайте и выключайте каждую настройку или примените набор и измените его. Настройки — это политики компьютера для всех указанных браузеров, они действуют после перезапуска браузера; флаги записываются в файл настроек браузера, и браузер должен быть закрыт. Проверьте результат на странице политик или флагов каждого браузера.</value>
+  </data>
+  <data name="BrowserPresetLabel" xml:space="preserve">
+    <value>Текущий набор: {0}</value>
+  </data>
+  <data name="BrowserPreset_privacy" xml:space="preserve">
+    <value>Конфиденциальность</value>
+  </data>
+  <data name="BrowserPreset_performance" xml:space="preserve">
+    <value>Производительность</value>
+  </data>
+  <data name="BrowserPreset_security" xml:space="preserve">
+    <value>Безопасность</value>
+  </data>
+  <data name="BrowserPresetCustom" xml:space="preserve">
+    <value>Свой</value>
+  </data>
+  <data name="BrowserPresetNone" xml:space="preserve">
+    <value>нет</value>
+  </data>
+  <data name="BrowserApplySaved" xml:space="preserve">
+    <value>Применить сохранённый выбор</value>
+  </data>
+  <data name="BrowserRestoreAll" xml:space="preserve">
+    <value>Восстановить всё</value>
+  </data>
+  <data name="BrowserCategory_privacy" xml:space="preserve">
+    <value>Конфиденциальность</value>
+  </data>
+  <data name="BrowserCategory_ai" xml:space="preserve">
+    <value>Искусственный интеллект</value>
+  </data>
+  <data name="BrowserCategory_performance" xml:space="preserve">
+    <value>Производительность</value>
+  </data>
+  <data name="BrowserCategory_security" xml:space="preserve">
+    <value>Безопасность</value>
+  </data>
+  <data name="BrowserSettingRisk" xml:space="preserve">
+    <value>риск {0}</value>
+  </data>
+  <data name="BrowserSettingFlag" xml:space="preserve">
+    <value>экспериментальный флаг</value>
+  </data>
+  <data name="BrowserSettingRestart" xml:space="preserve">
+    <value>перезапуск браузера</value>
+  </data>
+  <data name="BrowserSettingUnavailable" xml:space="preserve">
+    <value>Подходящий браузер не найден</value>
+  </data>
+  <data name="BrowserSettingByOthers" xml:space="preserve">
+    <value>Уже задано вне TweakHub</value>
+  </data>
+  <data name="BrowserSettingApplyConfirm" xml:space="preserve">
+    <value>{0}
+
+Будут внесены эти изменения, исходные значения сохранятся для восстановления:
+{1}</value>
+  </data>
+  <data name="BrowserSettingRestoreConfirm" xml:space="preserve">
+    <value>{0}
+
+Значения, изменённые TweakHub, вернутся к прежним. Значения, заданные другими, не затрагиваются.
+{1}</value>
+  </data>
+  <data name="BrowserFlagPreview" xml:space="preserve">
+    <value>Флаг {0} = Enabled ({1})</value>
+  </data>
+  <data name="BrowserCloseFirst" xml:space="preserve">
+    <value>Закройте {0} и повторите: при выходе браузер перезаписывает файл настроек.</value>
+  </data>
+  <data name="BrowserLegacyDescription" xml:space="preserve">
+    <value>Группы, применённые в TweakHub 1.10 или 1.11. Восстановите их здесь или выключите отдельные настройки выше, которые затрагивают те же значения.</value>
+  </data>
+  <data name="BrowserOpenPolicies" xml:space="preserve">
+    <value>Страница политик</value>
+  </data>
+  <data name="BrowserOpenFlags" xml:space="preserve">
+    <value>Страница флагов</value>
+  </data>
+  <data name="BrowserSetting_third_party_cookies" xml:space="preserve">
+    <value>Блокировать сторонние файлы cookie</value>
+  </data>
+  <data name="BrowserSetting_third_party_cookies_Desc" xml:space="preserve">
+    <value>Сайты не смогут отслеживать вас через cookie других доменов. Некоторые встроенные входы с других сайтов могут перестать работать.</value>
+  </data>
+  <data name="BrowserSetting_url_data_collection" xml:space="preserve">
+    <value>Без анонимного сбора посещённых URL</value>
+  </data>
+  <data name="BrowserSetting_url_data_collection_Desc" xml:space="preserve">
+    <value>Браузеры на основе Chrome перестают отправлять адреса посещённых страниц для улучшения поиска.</value>
+  </data>
+  <data name="BrowserSetting_domain_reliability" xml:space="preserve">
+    <value>Без отчётов Domain Reliability</value>
+  </data>
+  <data name="BrowserSetting_domain_reliability_Desc" xml:space="preserve">
+    <value>Скрытая служба, отправляющая Google отчёты о сетевых ошибках на посещённых сайтах. В браузере нет настройки, чтобы её выключить.</value>
+  </data>
+  <data name="BrowserSetting_cloud_spellcheck" xml:space="preserve">
+    <value>Проверка орфографии только на ПК</value>
+  </data>
+  <data name="BrowserSetting_cloud_spellcheck_Desc" xml:space="preserve">
+    <value>Вводимый текст больше не отправляется в службу орфографии Google; встроенный словарь продолжает работать.</value>
+  </data>
+  <data name="BrowserSetting_feedback_surveys" xml:space="preserve">
+    <value>Без опросов</value>
+  </data>
+  <data name="BrowserSetting_feedback_surveys_Desc" xml:space="preserve">
+    <value>Chrome перестаёт показывать опросы в браузере, включая опросы Безопасного просмотра.</value>
+  </data>
+  <data name="BrowserSetting_error_page_service" xml:space="preserve">
+    <value>Страницы ошибок без веб-службы</value>
+  </data>
+  <data name="BrowserSetting_error_page_service_Desc" xml:space="preserve">
+    <value>Когда страница не загружается, адрес не отправляется в Google или Microsoft для подсказки похожих страниц.</value>
+  </data>
+  <data name="BrowserSetting_browser_telemetry" xml:space="preserve">
+    <value>Телеметрия браузеров выключена</value>
+  </data>
+  <data name="BrowserSetting_browser_telemetry_Desc" xml:space="preserve">
+    <value>Выключает статистику использования Brave (P3A, stats ping), диагностические данные Edge и телеметрию и исследования Firefox. Chrome отклоняет эту политику на неуправляемом ПК.</value>
+  </data>
+  <data name="BrowserSetting_network_prediction" xml:space="preserve">
+    <value>Без предзагрузки страниц</value>
+  </data>
+  <data name="BrowserSetting_network_prediction_Desc" xml:space="preserve">
+    <value>Браузер перестаёт загружать страницы и разрешать адреса до щелчка. Меньше данных уходит на сайты, которые вы не открываете; переход может быть чуть медленнее.</value>
+  </data>
+  <data name="BrowserSetting_webrtc_local_ip" xml:space="preserve">
+    <value>Не раскрывать локальный IP через WebRTC</value>
+  </data>
+  <data name="BrowserSetting_webrtc_local_ip_Desc" xml:space="preserve">
+    <value>Сайты с WebRTC (видеозвонки) видят только ваш публичный адрес, а не адрес в домашней сети.</value>
+  </data>
+  <data name="BrowserSetting_search_suggestions" xml:space="preserve">
+    <value>Без поисковых подсказок при вводе</value>
+  </data>
+  <data name="BrowserSetting_search_suggestions_Desc" xml:space="preserve">
+    <value>Текст в адресной строке больше не отправляется поисковой системе до нажатия Enter.</value>
+  </data>
+  <data name="BrowserSetting_chrome_variations" xml:space="preserve">
+    <value>Эксперименты Google: только критические исправления</value>
+  </data>
+  <data name="BrowserSetting_chrome_variations_Desc" xml:space="preserve">
+    <value>Chrome перестаёт участвовать в испытаниях Google на пользователях, но по-прежнему получает критические исправления тем же путём.</value>
+  </data>
+  <data name="BrowserSetting_edge_personalization" xml:space="preserve">
+    <value>Edge: без отчётов для персонализации</value>
+  </data>
+  <data name="BrowserSetting_edge_personalization_Desc" xml:space="preserve">
+    <value>Edge перестаёт отправлять Microsoft данные о просмотре для персонализации рекламы, новостей и других служб.</value>
+  </data>
+  <data name="BrowserSetting_edge_shopping" xml:space="preserve">
+    <value>Edge: без помощника покупок</value>
+  </data>
+  <data name="BrowserSetting_edge_shopping_Desc" xml:space="preserve">
+    <value>Без сравнения цен, купонов и кешбэка во время покупок.</value>
+  </data>
+  <data name="BrowserSetting_edge_recommendations" xml:space="preserve">
+    <value>Edge: без рекомендаций, Spotlight и Rewards</value>
+  </data>
+  <data name="BrowserSetting_edge_recommendations_Desc" xml:space="preserve">
+    <value>Скрывает рекламу Microsoft в браузере, подсказки Spotlight и кнопку Microsoft Rewards.</value>
+  </data>
+  <data name="BrowserSetting_edge_tracking_strict" xml:space="preserve">
+    <value>Edge: строгая защита от отслеживания</value>
+  </data>
+  <data name="BrowserSetting_edge_tracking_strict_Desc" xml:space="preserve">
+    <value>Блокирует большинство трекеров между сайтами. Некоторые страницы, видео или входы могут не работать, пока вы не разрешите сайт.</value>
+  </data>
+  <data name="BrowserSetting_firefox_tracking_protection" xml:space="preserve">
+    <value>Firefox: защита от отслеживания, майнеров и отпечатков</value>
+  </data>
+  <data name="BrowserSetting_firefox_tracking_protection_Desc" xml:space="preserve">
+    <value>Включает защиту от отслеживания Firefox и блокирует скрипты криптомайнинга и снятия отпечатков.</value>
+  </data>
+  <data name="BrowserSetting_firefox_messaging" xml:space="preserve">
+    <value>Firefox: без рекомендаций и знакомства</value>
+  </data>
+  <data name="BrowserSetting_firefox_messaging_Desc" xml:space="preserve">
+    <value>Без рекомендаций расширений и функций, раздела «Больше от Mozilla» и экрана первого запуска.</value>
+  </data>
+  <data name="BrowserSetting_local_ai_model" xml:space="preserve">
+    <value>Не загружать локальную модель ИИ</value>
+  </data>
+  <data name="BrowserSetting_local_ai_model_Desc" xml:space="preserve">
+    <value>Chrome и Edge перестают загружать локальную модель ИИ (Gemini Nano, около 4 ГБ) и удаляют уже загруженную. Функции, которым она нужна, перестанут работать.</value>
+  </data>
+  <data name="BrowserSetting_chrome_ai_features" xml:space="preserve">
+    <value>Chrome: без Gemini и функций ИИ</value>
+  </data>
+  <data name="BrowserSetting_chrome_ai_features_Desc" xml:space="preserve">
+    <value>Выключает Gemini в Chrome, AI Mode, «Помочь написать», сравнение вкладок и помощь ИИ в DevTools.</value>
+  </data>
+  <data name="BrowserSetting_edge_copilot" xml:space="preserve">
+    <value>Edge: без значка Copilot и боковой панели</value>
+  </data>
+  <data name="BrowserSetting_edge_copilot_Desc" xml:space="preserve">
+    <value>Скрывает кнопку Copilot и боковую панель, которая перестаёт загружать свои приложения в фоне.</value>
+  </data>
+  <data name="BrowserSetting_brave_leo" xml:space="preserve">
+    <value>Brave: без Leo</value>
+  </data>
+  <data name="BrowserSetting_brave_leo_Desc" xml:space="preserve">
+    <value>Выключает Leo, ИИ-помощника Brave.</value>
+  </data>
+  <data name="BrowserSetting_firefox_ai" xml:space="preserve">
+    <value>Firefox: без функций ИИ</value>
+  </data>
+  <data name="BrowserSetting_firefox_ai_Desc" xml:space="preserve">
+    <value>Выключает функции генеративного ИИ Firefox, например боковую панель чат-бота и предпросмотр ссылок.</value>
+  </data>
+  <data name="BrowserSetting_background_mode" xml:space="preserve">
+    <value>Без фоновых процессов после закрытия</value>
+  </data>
+  <data name="BrowserSetting_background_mode_Desc" xml:space="preserve">
+    <value>Браузер действительно закрывается вместе с последним окном, а не остаётся в области уведомлений.</value>
+  </data>
+  <data name="BrowserSetting_memory_saver" xml:space="preserve">
+    <value>Экономия памяти включена</value>
+  </data>
+  <data name="BrowserSetting_memory_saver_Desc" xml:space="preserve">
+    <value>Давно неиспользуемые вкладки выгружаются для освобождения памяти и перезагружаются при открытии.</value>
+  </data>
+  <data name="BrowserSetting_edge_startup_boost" xml:space="preserve">
+    <value>Edge: без ускорения запуска</value>
+  </data>
+  <data name="BrowserSetting_edge_startup_boost_Desc" xml:space="preserve">
+    <value>Edge перестаёт запускаться вместе с Windows и держать процессы для быстрого открытия.</value>
+  </data>
+  <data name="BrowserSetting_edge_sleeping_tabs" xml:space="preserve">
+    <value>Edge: спящие вкладки</value>
+  </data>
+  <data name="BrowserSetting_edge_sleeping_tabs_Desc" xml:space="preserve">
+    <value>Неактивные вкладки засыпают, экономя память и процессор.</value>
+  </data>
+  <data name="BrowserSetting_edge_news_feed" xml:space="preserve">
+    <value>Edge: новая вкладка без ленты новостей</value>
+  </data>
+  <data name="BrowserSetting_edge_news_feed_Desc" xml:space="preserve">
+    <value>Страница новой вкладки больше не загружает новости, рекламу и виджеты Microsoft Start.</value>
+  </data>
+  <data name="BrowserSetting_brave_extras" xml:space="preserve">
+    <value>Brave: без Rewards, Wallet, VPN и News</value>
+  </data>
+  <data name="BrowserSetting_brave_extras_Desc" xml:space="preserve">
+    <value>Выключает встроенные службы Brave для криптовалют, VPN и новостей вместе с их фоновой работой.</value>
+  </data>
+  <data name="BrowserSetting_parallel_downloads" xml:space="preserve">
+    <value>Параллельная загрузка</value>
+  </data>
+  <data name="BrowserSetting_parallel_downloads_Desc" xml:space="preserve">
+    <value>Большие файлы загружаются сразу по нескольким соединениям, часто быстрее. Закройте браузер перед изменением.</value>
+  </data>
+  <data name="BrowserSetting_dns_over_https" xml:space="preserve">
+    <value>DNS через HTTPS (автоматически)</value>
+  </data>
+  <data name="BrowserSetting_dns_over_https_Desc" xml:space="preserve">
+    <value>DNS-запросы шифруются, если ваш DNS-провайдер это поддерживает, с обычным запросом как запасным вариантом.</value>
+  </data>
+  <data name="BrowserSetting_https_upgrades" xml:space="preserve">
+    <value>Переходить на HTTPS, когда возможно</value>
+  </data>
+  <data name="BrowserSetting_https_upgrades_Desc" xml:space="preserve">
+    <value>Ссылки на страницы http:// открываются по HTTPS, если сайт это поддерживает.</value>
+  </data>
+  <data name="BrowserSetting_https_only_balanced" xml:space="preserve">
+    <value>Предупреждать о сайтах только с HTTP</value>
+  </data>
+  <data name="BrowserSetting_https_only_balanced_Desc" xml:space="preserve">
+    <value>Режим «Только HTTPS», сбалансированный: браузер предупреждает перед открытием сайта совсем без HTTPS.</value>
+  </data>
+  <data name="BrowserSetting_block_external_extensions" xml:space="preserve">
+    <value>Блокировать расширения от других программ</value>
+  </data>
+  <data name="BrowserSetting_block_external_extensions_Desc" xml:space="preserve">
+    <value>Другие программы больше не могут незаметно добавлять расширения в браузер.</value>
+  </data>
+  <data name="BrowserSetting_password_leak" xml:space="preserve">
+    <value>Проверять утёкшие пароли</value>
+  </data>
+  <data name="BrowserSetting_password_leak_Desc" xml:space="preserve">
+    <value>Сохранённые пароли сверяются с известными утечками (проверка паролей Chrome, монитор паролей Edge).</value>
+  </data>
+  <data name="BrowserSetting_edge_typosquatting" xml:space="preserve">
+    <value>Edge: защита от опечаток в адресах</value>
+  </data>
+  <data name="BrowserSetting_edge_typosquatting_Desc" xml:space="preserve">
+    <value>Edge предупреждает, если вы ошиблись в адресе известного сайта и попали на похожий.</value>
+  </data>
+  <data name="BrowserSetting_download_restrictions" xml:space="preserve">
+    <value>Блокировать вредоносные загрузки</value>
+  </data>
+  <data name="BrowserSetting_download_restrictions_Desc" xml:space="preserve">
+    <value>Загрузки, которые Безопасный просмотр или SmartScreen считают вредоносными, блокируются, а не только помечаются.</value>
+  </data>
+  <data name="BrowserSetting_enhanced_safe_browsing" xml:space="preserve">
+    <value>Улучшенный Безопасный просмотр</value>
+  </data>
+  <data name="BrowserSetting_enhanced_safe_browsing_Desc" xml:space="preserve">
+    <value>Более сильная защита от фишинга и вредоносных программ в реальном времени. Отправляет Google больше данных о просмотре.</value>
+  </data>
+  <data name="BrowserSetting_block_device_apis" xml:space="preserve">
+    <value>Сайты без доступа к USB, COM, HID и Bluetooth</value>
+  </data>
+  <data name="BrowserSetting_block_device_apis_Desc" xml:space="preserve">
+    <value>Сайты больше не могут запрашивать доступ к подключённым устройствам. Веб-конфигураторы мышей, клавиатур и контроллеров перестанут работать.</value>
+  </data>
+  <data name="BrowserSetting_strict_origin_isolation" xml:space="preserve">
+    <value>Строгая изоляция по источнику</value>
+  </data>
+  <data name="BrowserSetting_strict_origin_isolation_Desc" xml:space="preserve">
+    <value>Каждый источник сайта получает свой процесс — более надёжный барьер против атак по сторонним каналам. Требует больше памяти. Закройте браузер перед изменением.</value>
+  </data>
 </root>

@@ -1,7 +1,8 @@
 <UserControl x:Class="TweakHub.Views.BrowserHardeningView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:loc="clr-namespace:TweakHub.Localization">
+             xmlns:loc="clr-namespace:TweakHub.Localization"
+             xmlns:ui="http://schemas.modernwpf.com/2019">
     <UserControl.Resources><ResourceDictionary Source="SectionStyles.xaml"/></UserControl.Resources>
     <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,8,12,0">
         <StackPanel x:Name="ContentPanel">
@@ -25,6 +26,12 @@
                                 <TextBlock Text="{Binding Browser.ExePath}" Style="{StaticResource DescriptionTextStyle}"/>
                                 <TextBlock Text="{loc:Loc Security:BrowserManualInstall}" Style="{StaticResource DescriptionTextStyle}"
                                            Visibility="{Binding ManualVisibility}" Margin="0,6,0,0"/>
+                                <WrapPanel Margin="0,8,0,0">
+                                    <Button Content="{loc:Loc Security:BrowserOpenPolicies}" Tag="chrome://policy" Click="OpenPage_Click"
+                                            Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,0"/>
+                                    <Button Content="{loc:Loc Security:BrowserOpenFlags}" Tag="chrome://flags" Click="OpenPage_Click"
+                                            Style="{StaticResource SecondaryButtonStyle}"/>
+                                </WrapPanel>
                                 <ItemsControl ItemsSource="{Binding Extensions}" Margin="0,8,0,0">
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
@@ -52,7 +59,59 @@
 
             <Border Style="{StaticResource CardStyle}">
                 <StackPanel>
+                    <TextBlock Text="{loc:Loc Security:BrowserSettingsTitle}" Style="{StaticResource SectionTitleStyle}"/>
+                    <TextBlock Text="{loc:Loc Security:BrowserSettingsDescription}" Style="{StaticResource DescriptionTextStyle}"/>
+                    <TextBlock x:Name="PresetText" Style="{StaticResource DescriptionTextStyle}" FontWeight="SemiBold" Margin="0,10,0,0"/>
+                    <WrapPanel Margin="0,8,0,0">
+                        <Button Content="{loc:Loc Security:BrowserPreset_privacy}" Tag="privacy" Click="Preset_Click"
+                                Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,6"/>
+                        <Button Content="{loc:Loc Security:BrowserPreset_performance}" Tag="performance" Click="Preset_Click"
+                                Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,6"/>
+                        <Button Content="{loc:Loc Security:BrowserPreset_security}" Tag="security" Click="Preset_Click"
+                                Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,16,6"/>
+                        <Button x:Name="ApplySavedButton" Content="{loc:Loc Security:BrowserApplySaved}" Click="ApplySaved_Click"
+                                Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,6"/>
+                        <Button x:Name="RestoreAllButton" Content="{loc:Loc Security:BrowserRestoreAll}" Click="RestoreAll_Click"
+                                Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,0,6"/>
+                    </WrapPanel>
+                    <ItemsControl x:Name="SettingList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="0,14,0,0">
+                                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="15"/>
+                                    <ItemsControl ItemsSource="{Binding Settings}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid Margin="0,10,0,0">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <StackPanel>
+                                                        <TextBlock Style="{StaticResource DescriptionTextStyle}">
+                                                            <Run Text="{Binding Name, Mode=OneWay}" FontWeight="SemiBold"/><Run Text=" · "/><Run Text="{Binding StateText, Mode=OneWay}"/>
+                                                        </TextBlock>
+                                                        <TextBlock Text="{Binding Description}" Style="{StaticResource DescriptionTextStyle}"/>
+                                                        <TextBlock Text="{Binding Meta}" Style="{StaticResource DescriptionTextStyle}" Opacity="0.75"/>
+                                                    </StackPanel>
+                                                    <ui:ToggleSwitch Grid.Column="1" IsOn="{Binding IsOn, Mode=OneWay}" IsEnabled="{Binding CanToggle}"
+                                                                     Style="{StaticResource SettingSwitchStyle}" VerticalAlignment="Center"
+                                                                     AutomationProperties.Name="{Binding Name}" Toggled="Setting_Toggled"/>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <Border x:Name="LegacyCard" Style="{StaticResource CardStyle}">
+                <StackPanel>
                     <TextBlock Text="{loc:Loc Security:BrowserPoliciesTitle}" Style="{StaticResource SectionTitleStyle}"/>
+                    <TextBlock Text="{loc:Loc Security:BrowserLegacyDescription}" Style="{StaticResource DescriptionTextStyle}"/>
                     <ItemsControl x:Name="PolicyList">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>

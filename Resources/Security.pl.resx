@@ -1209,4 +1209,322 @@ Przeglądarka pokaże „Zarządzane przez Twoją organizację” i zainstaluje 
 Zostaną zapisane te wartości. Uruchom ponownie przeglądarkę, aby je zastosować.
 {1}</value>
   </data>
+  <data name="BrowserSettingsTitle" xml:space="preserve">
+    <value>Ustawienia przeglądarek</value>
+  </data>
+  <data name="BrowserSettingsDescription" xml:space="preserve">
+    <value>Włączaj i wyłączaj każde ustawienie albo zastosuj zestaw i go dostosuj. Ustawienia to zasady komputera dla wszystkich wymienionych przeglądarek i działają po ponownym uruchomieniu przeglądarki; flagi są zapisywane w pliku ustawień przeglądarki i wymagają jej zamknięcia. Wynik sprawdzisz na stronie zasad lub flag każdej przeglądarki.</value>
+  </data>
+  <data name="BrowserPresetLabel" xml:space="preserve">
+    <value>Bieżący zestaw: {0}</value>
+  </data>
+  <data name="BrowserPreset_privacy" xml:space="preserve">
+    <value>Prywatność</value>
+  </data>
+  <data name="BrowserPreset_performance" xml:space="preserve">
+    <value>Wydajność</value>
+  </data>
+  <data name="BrowserPreset_security" xml:space="preserve">
+    <value>Bezpieczeństwo</value>
+  </data>
+  <data name="BrowserPresetCustom" xml:space="preserve">
+    <value>Własny</value>
+  </data>
+  <data name="BrowserPresetNone" xml:space="preserve">
+    <value>brak</value>
+  </data>
+  <data name="BrowserApplySaved" xml:space="preserve">
+    <value>Zastosuj zapisany wybór</value>
+  </data>
+  <data name="BrowserRestoreAll" xml:space="preserve">
+    <value>Przywróć wszystko</value>
+  </data>
+  <data name="BrowserCategory_privacy" xml:space="preserve">
+    <value>Prywatność</value>
+  </data>
+  <data name="BrowserCategory_ai" xml:space="preserve">
+    <value>Sztuczna inteligencja</value>
+  </data>
+  <data name="BrowserCategory_performance" xml:space="preserve">
+    <value>Wydajność</value>
+  </data>
+  <data name="BrowserCategory_security" xml:space="preserve">
+    <value>Bezpieczeństwo</value>
+  </data>
+  <data name="BrowserSettingRisk" xml:space="preserve">
+    <value>ryzyko {0}</value>
+  </data>
+  <data name="BrowserSettingFlag" xml:space="preserve">
+    <value>flaga eksperymentalna</value>
+  </data>
+  <data name="BrowserSettingRestart" xml:space="preserve">
+    <value>ponowne uruchomienie przeglądarki</value>
+  </data>
+  <data name="BrowserSettingUnavailable" xml:space="preserve">
+    <value>Nie znaleziono obsługiwanej przeglądarki</value>
+  </data>
+  <data name="BrowserSettingByOthers" xml:space="preserve">
+    <value>Ustawione już poza TweakHub</value>
+  </data>
+  <data name="BrowserSettingApplyConfirm" xml:space="preserve">
+    <value>{0}
+
+Zostaną wprowadzone te zmiany, a oryginalne wartości zostaną zapisane do przywrócenia:
+{1}</value>
+  </data>
+  <data name="BrowserSettingRestoreConfirm" xml:space="preserve">
+    <value>{0}
+
+Wartości zmienione przez TweakHub wrócą do poprzednich. Wartości ustawione przez innych pozostaną bez zmian.
+{1}</value>
+  </data>
+  <data name="BrowserFlagPreview" xml:space="preserve">
+    <value>Flaga {0} = Enabled ({1})</value>
+  </data>
+  <data name="BrowserCloseFirst" xml:space="preserve">
+    <value>Zamknij {0} i spróbuj ponownie: przeglądarka przy zamykaniu zapisuje plik ustawień od nowa.</value>
+  </data>
+  <data name="BrowserLegacyDescription" xml:space="preserve">
+    <value>Grupy zastosowane w TweakHub 1.10 lub 1.11. Przywróć je tutaj albo wyłącz pojedyncze ustawienia powyżej, które obejmują te same wartości.</value>
+  </data>
+  <data name="BrowserOpenPolicies" xml:space="preserve">
+    <value>Strona zasad</value>
+  </data>
+  <data name="BrowserOpenFlags" xml:space="preserve">
+    <value>Strona flag</value>
+  </data>
+  <data name="BrowserSetting_third_party_cookies" xml:space="preserve">
+    <value>Blokuj pliki cookie innych firm</value>
+  </data>
+  <data name="BrowserSetting_third_party_cookies_Desc" xml:space="preserve">
+    <value>Witryny nie mogą śledzić cię plikami cookie z innych domen. Niektóre logowania osadzone z innej witryny mogą przestać działać.</value>
+  </data>
+  <data name="BrowserSetting_url_data_collection" xml:space="preserve">
+    <value>Bez anonimowego zbierania odwiedzanych adresów</value>
+  </data>
+  <data name="BrowserSetting_url_data_collection_Desc" xml:space="preserve">
+    <value>Przeglądarki oparte na Chrome przestają wysyłać adresy odwiedzanych stron w celu ulepszania wyszukiwania.</value>
+  </data>
+  <data name="BrowserSetting_domain_reliability" xml:space="preserve">
+    <value>Bez raportów Domain Reliability</value>
+  </data>
+  <data name="BrowserSetting_domain_reliability_Desc" xml:space="preserve">
+    <value>Ukryta usługa wysyłająca do Google raporty o błędach sieci z odwiedzanymi witrynami. W przeglądarce nie ma opcji, by ją wyłączyć.</value>
+  </data>
+  <data name="BrowserSetting_cloud_spellcheck" xml:space="preserve">
+    <value>Sprawdzanie pisowni tylko na komputerze</value>
+  </data>
+  <data name="BrowserSetting_cloud_spellcheck_Desc" xml:space="preserve">
+    <value>Wpisywany tekst nie jest już wysyłany do usługi pisowni Google; wbudowany słownik nadal działa.</value>
+  </data>
+  <data name="BrowserSetting_feedback_surveys" xml:space="preserve">
+    <value>Bez ankiet</value>
+  </data>
+  <data name="BrowserSetting_feedback_surveys_Desc" xml:space="preserve">
+    <value>Chrome przestaje wyświetlać ankiety w przeglądarce, także ankiety Bezpiecznego przeglądania.</value>
+  </data>
+  <data name="BrowserSetting_error_page_service" xml:space="preserve">
+    <value>Strony błędów bez usługi sieciowej</value>
+  </data>
+  <data name="BrowserSetting_error_page_service_Desc" xml:space="preserve">
+    <value>Gdy strona się nie wczyta, adres nie jest wysyłany do Google ani Microsoft w celu podpowiedzi podobnych stron.</value>
+  </data>
+  <data name="BrowserSetting_browser_telemetry" xml:space="preserve">
+    <value>Telemetria przeglądarek wyłączona</value>
+  </data>
+  <data name="BrowserSetting_browser_telemetry_Desc" xml:space="preserve">
+    <value>Wyłącza statystyki użycia Brave (P3A, stats ping), dane diagnostyczne Edge oraz telemetrię i badania Firefox. Chrome odrzuca tę zasadę na komputerze niezarządzanym.</value>
+  </data>
+  <data name="BrowserSetting_network_prediction" xml:space="preserve">
+    <value>Bez wstępnego ładowania stron</value>
+  </data>
+  <data name="BrowserSetting_network_prediction_Desc" xml:space="preserve">
+    <value>Przeglądarka przestaje ładować strony i rozwiązywać adresy przed kliknięciem. Mniej danych trafia do niewidzianych witryn; kliknięcie może być nieco wolniejsze.</value>
+  </data>
+  <data name="BrowserSetting_webrtc_local_ip" xml:space="preserve">
+    <value>Nie ujawniaj lokalnego IP przez WebRTC</value>
+  </data>
+  <data name="BrowserSetting_webrtc_local_ip_Desc" xml:space="preserve">
+    <value>Witryny używające WebRTC (rozmowy wideo) widzą tylko twój adres publiczny, a nie adres w sieci domowej.</value>
+  </data>
+  <data name="BrowserSetting_search_suggestions" xml:space="preserve">
+    <value>Bez podpowiedzi wyszukiwania podczas pisania</value>
+  </data>
+  <data name="BrowserSetting_search_suggestions_Desc" xml:space="preserve">
+    <value>Tekst wpisywany w pasku adresu nie jest już wysyłany do wyszukiwarki przed naciśnięciem Enter.</value>
+  </data>
+  <data name="BrowserSetting_chrome_variations" xml:space="preserve">
+    <value>Eksperymenty Google: tylko krytyczne poprawki</value>
+  </data>
+  <data name="BrowserSetting_chrome_variations_Desc" xml:space="preserve">
+    <value>Chrome przestaje brać udział w testach Google na użytkownikach, ale nadal otrzymuje krytyczne poprawki dostarczane tą samą drogą.</value>
+  </data>
+  <data name="BrowserSetting_edge_personalization" xml:space="preserve">
+    <value>Edge: bez raportów personalizacji</value>
+  </data>
+  <data name="BrowserSetting_edge_personalization_Desc" xml:space="preserve">
+    <value>Edge przestaje wysyłać do Microsoft dane przeglądania do personalizacji reklam, wiadomości i innych usług.</value>
+  </data>
+  <data name="BrowserSetting_edge_shopping" xml:space="preserve">
+    <value>Edge: bez asystenta zakupów</value>
+  </data>
+  <data name="BrowserSetting_edge_shopping_Desc" xml:space="preserve">
+    <value>Bez porównywania cen, kuponów i ofert zwrotu gotówki podczas zakupów.</value>
+  </data>
+  <data name="BrowserSetting_edge_recommendations" xml:space="preserve">
+    <value>Edge: bez rekomendacji, Spotlight i Rewards</value>
+  </data>
+  <data name="BrowserSetting_edge_recommendations_Desc" xml:space="preserve">
+    <value>Ukrywa promocje Microsoft w przeglądarce, sugestie Spotlight i przycisk Microsoft Rewards.</value>
+  </data>
+  <data name="BrowserSetting_edge_tracking_strict" xml:space="preserve">
+    <value>Edge: ścisłe zapobieganie śledzeniu</value>
+  </data>
+  <data name="BrowserSetting_edge_tracking_strict_Desc" xml:space="preserve">
+    <value>Blokuje większość elementów śledzących między witrynami. Niektóre strony, filmy lub logowania mogą nie działać, dopóki nie zezwolisz na witrynę.</value>
+  </data>
+  <data name="BrowserSetting_firefox_tracking_protection" xml:space="preserve">
+    <value>Firefox: ochrona przed śledzeniem, koparkami i odciskami</value>
+  </data>
+  <data name="BrowserSetting_firefox_tracking_protection_Desc" xml:space="preserve">
+    <value>Włącza ochronę przed śledzeniem w Firefox i blokuje skrypty kopiące kryptowaluty i zbierające odciski przeglądarki.</value>
+  </data>
+  <data name="BrowserSetting_firefox_messaging" xml:space="preserve">
+    <value>Firefox: bez rekomendacji i wprowadzenia</value>
+  </data>
+  <data name="BrowserSetting_firefox_messaging_Desc" xml:space="preserve">
+    <value>Bez rekomendacji rozszerzeń i funkcji, sekcji Więcej od Mozilli i ekranów pierwszego uruchomienia.</value>
+  </data>
+  <data name="BrowserSetting_local_ai_model" xml:space="preserve">
+    <value>Nie pobieraj lokalnego modelu AI</value>
+  </data>
+  <data name="BrowserSetting_local_ai_model_Desc" xml:space="preserve">
+    <value>Chrome i Edge przestają pobierać lokalny model AI (Gemini Nano, około 4 GB) i usuwają już pobrany. Funkcje, które go używają, przestaną działać.</value>
+  </data>
+  <data name="BrowserSetting_chrome_ai_features" xml:space="preserve">
+    <value>Chrome: bez Gemini i funkcji AI</value>
+  </data>
+  <data name="BrowserSetting_chrome_ai_features_Desc" xml:space="preserve">
+    <value>Wyłącza Gemini w Chrome, AI Mode, Pomoc w pisaniu, porównywanie kart i pomoc AI w DevTools.</value>
+  </data>
+  <data name="BrowserSetting_edge_copilot" xml:space="preserve">
+    <value>Edge: bez ikony Copilot i paska bocznego</value>
+  </data>
+  <data name="BrowserSetting_edge_copilot_Desc" xml:space="preserve">
+    <value>Ukrywa przycisk Copilot i pasek boczny, który przestaje ładować swoje aplikacje w tle.</value>
+  </data>
+  <data name="BrowserSetting_brave_leo" xml:space="preserve">
+    <value>Brave: bez Leo</value>
+  </data>
+  <data name="BrowserSetting_brave_leo_Desc" xml:space="preserve">
+    <value>Wyłącza Leo, asystenta AI w Brave.</value>
+  </data>
+  <data name="BrowserSetting_firefox_ai" xml:space="preserve">
+    <value>Firefox: bez funkcji AI</value>
+  </data>
+  <data name="BrowserSetting_firefox_ai_Desc" xml:space="preserve">
+    <value>Wyłącza funkcje generatywnej AI w Firefox, takie jak pasek boczny czatbota i podgląd linków.</value>
+  </data>
+  <data name="BrowserSetting_background_mode" xml:space="preserve">
+    <value>Bez procesów w tle po zamknięciu</value>
+  </data>
+  <data name="BrowserSetting_background_mode_Desc" xml:space="preserve">
+    <value>Przeglądarka naprawdę się zamyka po zamknięciu ostatniego okna, zamiast zostawać w zasobniku.</value>
+  </data>
+  <data name="BrowserSetting_memory_saver" xml:space="preserve">
+    <value>Oszczędzanie pamięci włączone</value>
+  </data>
+  <data name="BrowserSetting_memory_saver_Desc" xml:space="preserve">
+    <value>Karty nieużywane od dłuższego czasu są zwalniane z pamięci i ładują się ponownie po otwarciu.</value>
+  </data>
+  <data name="BrowserSetting_edge_startup_boost" xml:space="preserve">
+    <value>Edge: bez przyspieszenia uruchamiania</value>
+  </data>
+  <data name="BrowserSetting_edge_startup_boost_Desc" xml:space="preserve">
+    <value>Edge przestaje uruchamiać się z systemem Windows i utrzymywać procesy, aby otwierać się szybciej.</value>
+  </data>
+  <data name="BrowserSetting_edge_sleeping_tabs" xml:space="preserve">
+    <value>Edge: usypianie kart</value>
+  </data>
+  <data name="BrowserSetting_edge_sleeping_tabs_Desc" xml:space="preserve">
+    <value>Nieaktywne karty są usypiane, by oszczędzać pamięć i procesor.</value>
+  </data>
+  <data name="BrowserSetting_edge_news_feed" xml:space="preserve">
+    <value>Edge: nowa karta bez wiadomości</value>
+  </data>
+  <data name="BrowserSetting_edge_news_feed_Desc" xml:space="preserve">
+    <value>Strona nowej karty nie ładuje już wiadomości, reklam i widżetów Microsoft Start.</value>
+  </data>
+  <data name="BrowserSetting_brave_extras" xml:space="preserve">
+    <value>Brave: bez Rewards, Wallet, VPN i News</value>
+  </data>
+  <data name="BrowserSetting_brave_extras_Desc" xml:space="preserve">
+    <value>Wyłącza wbudowane usługi Brave do kryptowalut, VPN i wiadomości oraz ich pracę w tle.</value>
+  </data>
+  <data name="BrowserSetting_parallel_downloads" xml:space="preserve">
+    <value>Pobieranie równoległe</value>
+  </data>
+  <data name="BrowserSetting_parallel_downloads_Desc" xml:space="preserve">
+    <value>Duże pliki są pobierane kilkoma połączeniami naraz, często szybciej. Zamknij przeglądarkę przed zmianą.</value>
+  </data>
+  <data name="BrowserSetting_dns_over_https" xml:space="preserve">
+    <value>DNS przez HTTPS (automatycznie)</value>
+  </data>
+  <data name="BrowserSetting_dns_over_https_Desc" xml:space="preserve">
+    <value>Zapytania DNS są szyfrowane, gdy dostawca DNS to obsługuje, a w przeciwnym razie używane jest zwykłe zapytanie.</value>
+  </data>
+  <data name="BrowserSetting_https_upgrades" xml:space="preserve">
+    <value>Przełączaj na HTTPS, gdy to możliwe</value>
+  </data>
+  <data name="BrowserSetting_https_upgrades_Desc" xml:space="preserve">
+    <value>Linki do stron http:// są otwierane przez HTTPS, jeśli witryna to obsługuje.</value>
+  </data>
+  <data name="BrowserSetting_https_only_balanced" xml:space="preserve">
+    <value>Ostrzegaj przed witrynami tylko HTTP</value>
+  </data>
+  <data name="BrowserSetting_https_only_balanced_Desc" xml:space="preserve">
+    <value>Tryb tylko HTTPS, zrównoważony: przeglądarka ostrzega przed otwarciem witryny w ogóle bez HTTPS.</value>
+  </data>
+  <data name="BrowserSetting_block_external_extensions" xml:space="preserve">
+    <value>Blokuj rozszerzenia instalowane przez inne programy</value>
+  </data>
+  <data name="BrowserSetting_block_external_extensions_Desc" xml:space="preserve">
+    <value>Inne programy nie mogą już dodawać rozszerzeń do przeglądarki bez twojej wiedzy.</value>
+  </data>
+  <data name="BrowserSetting_password_leak" xml:space="preserve">
+    <value>Sprawdzaj wycieki haseł</value>
+  </data>
+  <data name="BrowserSetting_password_leak_Desc" xml:space="preserve">
+    <value>Zapisane hasła są porównywane ze znanymi wyciekami danych (sprawdzanie haseł w Chrome, monitor haseł w Edge).</value>
+  </data>
+  <data name="BrowserSetting_edge_typosquatting" xml:space="preserve">
+    <value>Edge: ochrona przed literówkami w adresach</value>
+  </data>
+  <data name="BrowserSetting_edge_typosquatting_Desc" xml:space="preserve">
+    <value>Edge ostrzega, gdy pomylisz adres popularnej witryny i trafisz na podróbkę.</value>
+  </data>
+  <data name="BrowserSetting_download_restrictions" xml:space="preserve">
+    <value>Blokuj złośliwe pobrania</value>
+  </data>
+  <data name="BrowserSetting_download_restrictions_Desc" xml:space="preserve">
+    <value>Pobrania rozpoznane przez Bezpieczne przeglądanie lub SmartScreen jako złośliwe są blokowane, a nie tylko oznaczane.</value>
+  </data>
+  <data name="BrowserSetting_enhanced_safe_browsing" xml:space="preserve">
+    <value>Rozszerzone Bezpieczne przeglądanie</value>
+  </data>
+  <data name="BrowserSetting_enhanced_safe_browsing_Desc" xml:space="preserve">
+    <value>Silniejsza ochrona przed phishingiem i złośliwym oprogramowaniem w czasie rzeczywistym. Wysyła więcej danych do Google.</value>
+  </data>
+  <data name="BrowserSetting_block_device_apis" xml:space="preserve">
+    <value>Witryny bez dostępu do USB, portu szeregowego, HID i Bluetooth</value>
+  </data>
+  <data name="BrowserSetting_block_device_apis_Desc" xml:space="preserve">
+    <value>Witryny nie mogą już prosić o dostęp do podłączonych urządzeń. Konfiguratory myszy, klawiatur i kontrolerów w przeglądarce przestaną działać.</value>
+  </data>
+  <data name="BrowserSetting_strict_origin_isolation" xml:space="preserve">
+    <value>Ścisła izolacja według źródła</value>
+  </data>
+  <data name="BrowserSetting_strict_origin_isolation_Desc" xml:space="preserve">
+    <value>Każde źródło witryny dostaje własny proces, co lepiej chroni przed atakami kanałem bocznym. Zużywa więcej pamięci. Zamknij przeglądarkę przed zmianą.</value>
+  </data>
 </root>

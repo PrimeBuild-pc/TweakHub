@@ -1209,4 +1209,322 @@ TweakHub 将添加此策略值：
 将写入以下值。重启浏览器后生效。
 {1}</value>
   </data>
+  <data name="BrowserSettingsTitle" xml:space="preserve">
+    <value>浏览器设置</value>
+  </data>
+  <data name="BrowserSettingsDescription" xml:space="preserve">
+    <value>逐项开启或关闭设置，或应用一个预设后再调整。设置是对所列所有浏览器生效的计算机策略，在浏览器重启后生效；标志写入浏览器自己的设置文件，需要先关闭浏览器。可在各浏览器的策略或标志页面中检查结果。</value>
+  </data>
+  <data name="BrowserPresetLabel" xml:space="preserve">
+    <value>当前预设：{0}</value>
+  </data>
+  <data name="BrowserPreset_privacy" xml:space="preserve">
+    <value>隐私</value>
+  </data>
+  <data name="BrowserPreset_performance" xml:space="preserve">
+    <value>性能</value>
+  </data>
+  <data name="BrowserPreset_security" xml:space="preserve">
+    <value>安全</value>
+  </data>
+  <data name="BrowserPresetCustom" xml:space="preserve">
+    <value>自定义</value>
+  </data>
+  <data name="BrowserPresetNone" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="BrowserApplySaved" xml:space="preserve">
+    <value>应用已保存的选择</value>
+  </data>
+  <data name="BrowserRestoreAll" xml:space="preserve">
+    <value>全部还原</value>
+  </data>
+  <data name="BrowserCategory_privacy" xml:space="preserve">
+    <value>隐私</value>
+  </data>
+  <data name="BrowserCategory_ai" xml:space="preserve">
+    <value>人工智能</value>
+  </data>
+  <data name="BrowserCategory_performance" xml:space="preserve">
+    <value>性能</value>
+  </data>
+  <data name="BrowserCategory_security" xml:space="preserve">
+    <value>安全</value>
+  </data>
+  <data name="BrowserSettingRisk" xml:space="preserve">
+    <value>风险 {0}</value>
+  </data>
+  <data name="BrowserSettingFlag" xml:space="preserve">
+    <value>实验性标志</value>
+  </data>
+  <data name="BrowserSettingRestart" xml:space="preserve">
+    <value>需重启浏览器</value>
+  </data>
+  <data name="BrowserSettingUnavailable" xml:space="preserve">
+    <value>未找到支持的浏览器</value>
+  </data>
+  <data name="BrowserSettingByOthers" xml:space="preserve">
+    <value>已在 TweakHub 之外设置</value>
+  </data>
+  <data name="BrowserSettingApplyConfirm" xml:space="preserve">
+    <value>{0}
+
+将进行以下更改，并保存原始值以便还原：
+{1}</value>
+  </data>
+  <data name="BrowserSettingRestoreConfirm" xml:space="preserve">
+    <value>{0}
+
+TweakHub 更改过的值将恢复原样。他人设置的值保持不变。
+{1}</value>
+  </data>
+  <data name="BrowserFlagPreview" xml:space="preserve">
+    <value>标志 {0} = Enabled（{1}）</value>
+  </data>
+  <data name="BrowserCloseFirst" xml:space="preserve">
+    <value>请关闭 {0} 后重试：浏览器退出时会重写其设置文件。</value>
+  </data>
+  <data name="BrowserLegacyDescription" xml:space="preserve">
+    <value>使用 TweakHub 1.10 或 1.11 应用的设置组。可在此还原，或关闭上方涉及相同值的单项设置。</value>
+  </data>
+  <data name="BrowserOpenPolicies" xml:space="preserve">
+    <value>策略页面</value>
+  </data>
+  <data name="BrowserOpenFlags" xml:space="preserve">
+    <value>标志页面</value>
+  </data>
+  <data name="BrowserSetting_third_party_cookies" xml:space="preserve">
+    <value>阻止第三方 Cookie</value>
+  </data>
+  <data name="BrowserSetting_third_party_cookies_Desc" xml:space="preserve">
+    <value>网站无法通过其他域的 Cookie 跟踪你。少数嵌入自其他网站的登录可能无法使用。</value>
+  </data>
+  <data name="BrowserSetting_url_data_collection" xml:space="preserve">
+    <value>不匿名收集访问过的网址</value>
+  </data>
+  <data name="BrowserSetting_url_data_collection_Desc" xml:space="preserve">
+    <value>基于 Chrome 的浏览器不再发送你访问的页面地址用于改进搜索和浏览。</value>
+  </data>
+  <data name="BrowserSetting_domain_reliability" xml:space="preserve">
+    <value>不发送 Domain Reliability 报告</value>
+  </data>
+  <data name="BrowserSetting_domain_reliability_Desc" xml:space="preserve">
+    <value>一项隐藏服务，会向 Google 发送你访问网站时的网络错误报告。浏览器中没有关闭它的选项。</value>
+  </data>
+  <data name="BrowserSetting_cloud_spellcheck" xml:space="preserve">
+    <value>仅在本机检查拼写</value>
+  </data>
+  <data name="BrowserSetting_cloud_spellcheck_Desc" xml:space="preserve">
+    <value>输入的文字不再发送到 Google 的拼写服务；内置词典仍可使用。</value>
+  </data>
+  <data name="BrowserSetting_feedback_surveys" xml:space="preserve">
+    <value>不显示反馈调查</value>
+  </data>
+  <data name="BrowserSetting_feedback_surveys_Desc" xml:space="preserve">
+    <value>Chrome 不再在浏览器中显示调查，包括安全浏览调查。</value>
+  </data>
+  <data name="BrowserSetting_error_page_service" xml:space="preserve">
+    <value>错误页面不使用网络服务</value>
+  </data>
+  <data name="BrowserSetting_error_page_service_Desc" xml:space="preserve">
+    <value>页面无法加载时，不会把地址发送给 Google 或 Microsoft 来推荐相似页面。</value>
+  </data>
+  <data name="BrowserSetting_browser_telemetry" xml:space="preserve">
+    <value>关闭浏览器遥测</value>
+  </data>
+  <data name="BrowserSetting_browser_telemetry_Desc" xml:space="preserve">
+    <value>关闭 Brave 的使用统计（P3A、stats ping）、Edge 的诊断数据以及 Firefox 的遥测和研究。在未受管理的电脑上 Chrome 不接受此策略。</value>
+  </data>
+  <data name="BrowserSetting_network_prediction" xml:space="preserve">
+    <value>不预加载页面</value>
+  </data>
+  <data name="BrowserSetting_network_prediction_Desc" xml:space="preserve">
+    <value>浏览器不再在你点击前加载页面和解析地址。向未打开的网站发送的数据更少；点击后可能稍慢。</value>
+  </data>
+  <data name="BrowserSetting_webrtc_local_ip" xml:space="preserve">
+    <value>不通过 WebRTC 暴露本地 IP</value>
+  </data>
+  <data name="BrowserSetting_webrtc_local_ip_Desc" xml:space="preserve">
+    <value>使用 WebRTC（视频通话）的网站只能看到你的公网地址，看不到家庭网络中的地址。</value>
+  </data>
+  <data name="BrowserSetting_search_suggestions" xml:space="preserve">
+    <value>输入时不显示搜索建议</value>
+  </data>
+  <data name="BrowserSetting_search_suggestions_Desc" xml:space="preserve">
+    <value>在你按 Enter 之前，地址栏中输入的内容不再发送给搜索引擎。</value>
+  </data>
+  <data name="BrowserSetting_chrome_variations" xml:space="preserve">
+    <value>Google 实验：仅关键修复</value>
+  </data>
+  <data name="BrowserSetting_chrome_variations_Desc" xml:space="preserve">
+    <value>Chrome 不再参与 Google 对用户进行的现场试验，但仍会接收以同样方式下发的关键修复。</value>
+  </data>
+  <data name="BrowserSetting_edge_personalization" xml:space="preserve">
+    <value>Edge：不发送个性化报告</value>
+  </data>
+  <data name="BrowserSetting_edge_personalization_Desc" xml:space="preserve">
+    <value>Edge 不再向 Microsoft 发送浏览数据用于个性化广告、新闻和其他服务。</value>
+  </data>
+  <data name="BrowserSetting_edge_shopping" xml:space="preserve">
+    <value>Edge：关闭购物助手</value>
+  </data>
+  <data name="BrowserSetting_edge_shopping_Desc" xml:space="preserve">
+    <value>购物时不再显示比价、优惠券或返现优惠。</value>
+  </data>
+  <data name="BrowserSetting_edge_recommendations" xml:space="preserve">
+    <value>Edge：关闭推荐、Spotlight 和 Rewards</value>
+  </data>
+  <data name="BrowserSetting_edge_recommendations_Desc" xml:space="preserve">
+    <value>隐藏浏览器中的 Microsoft 推广、Spotlight 建议和 Microsoft Rewards 按钮。</value>
+  </data>
+  <data name="BrowserSetting_edge_tracking_strict" xml:space="preserve">
+    <value>Edge：严格防跟踪</value>
+  </data>
+  <data name="BrowserSetting_edge_tracking_strict_Desc" xml:space="preserve">
+    <value>阻止大多数跨网站跟踪器。部分页面、视频或登录在你允许该网站前可能无法使用。</value>
+  </data>
+  <data name="BrowserSetting_firefox_tracking_protection" xml:space="preserve">
+    <value>Firefox：跟踪保护并阻止挖矿和指纹</value>
+  </data>
+  <data name="BrowserSetting_firefox_tracking_protection_Desc" xml:space="preserve">
+    <value>开启 Firefox 跟踪保护，同时阻止加密挖矿和指纹识别脚本。</value>
+  </data>
+  <data name="BrowserSetting_firefox_messaging" xml:space="preserve">
+    <value>Firefox：不显示推荐和新手引导</value>
+  </data>
+  <data name="BrowserSetting_firefox_messaging_Desc" xml:space="preserve">
+    <value>不推荐扩展和功能，不显示“更多 Mozilla 产品”，也不显示首次运行引导。</value>
+  </data>
+  <data name="BrowserSetting_local_ai_model" xml:space="preserve">
+    <value>不下载本地 AI 模型</value>
+  </data>
+  <data name="BrowserSetting_local_ai_model_Desc" xml:space="preserve">
+    <value>Chrome 和 Edge 不再下载设备端 AI 模型（Gemini Nano，约 4 GB），并删除已下载的模型。依赖它的功能将无法使用。</value>
+  </data>
+  <data name="BrowserSetting_chrome_ai_features" xml:space="preserve">
+    <value>Chrome：关闭 Gemini 和 AI 功能</value>
+  </data>
+  <data name="BrowserSetting_chrome_ai_features_Desc" xml:space="preserve">
+    <value>关闭 Chrome 中的 Gemini、AI Mode、帮我写、标签页比较以及 DevTools 中的 AI 辅助。</value>
+  </data>
+  <data name="BrowserSetting_edge_copilot" xml:space="preserve">
+    <value>Edge：隐藏 Copilot 图标和边栏</value>
+  </data>
+  <data name="BrowserSetting_edge_copilot_Desc" xml:space="preserve">
+    <value>隐藏 Copilot 按钮和边栏，边栏也不再在后台加载其应用。</value>
+  </data>
+  <data name="BrowserSetting_brave_leo" xml:space="preserve">
+    <value>Brave：关闭 Leo</value>
+  </data>
+  <data name="BrowserSetting_brave_leo_Desc" xml:space="preserve">
+    <value>关闭 Brave 的 AI 助手 Leo。</value>
+  </data>
+  <data name="BrowserSetting_firefox_ai" xml:space="preserve">
+    <value>Firefox：关闭 AI 功能</value>
+  </data>
+  <data name="BrowserSetting_firefox_ai_Desc" xml:space="preserve">
+    <value>关闭 Firefox 的生成式 AI 功能，例如聊天机器人边栏和链接预览。</value>
+  </data>
+  <data name="BrowserSetting_background_mode" xml:space="preserve">
+    <value>关闭后不在后台运行</value>
+  </data>
+  <data name="BrowserSetting_background_mode_Desc" xml:space="preserve">
+    <value>关闭最后一个窗口时浏览器会真正退出，而不是留在系统托盘中。</value>
+  </data>
+  <data name="BrowserSetting_memory_saver" xml:space="preserve">
+    <value>开启节省内存</value>
+  </data>
+  <data name="BrowserSetting_memory_saver_Desc" xml:space="preserve">
+    <value>一段时间未使用的标签页会被卸载以释放内存，打开时重新加载。</value>
+  </data>
+  <data name="BrowserSetting_edge_startup_boost" xml:space="preserve">
+    <value>Edge：关闭启动增强</value>
+  </data>
+  <data name="BrowserSetting_edge_startup_boost_Desc" xml:space="preserve">
+    <value>Edge 不再随 Windows 启动并保持进程运行以加快打开速度。</value>
+  </data>
+  <data name="BrowserSetting_edge_sleeping_tabs" xml:space="preserve">
+    <value>Edge：开启睡眠标签页</value>
+  </data>
+  <data name="BrowserSetting_edge_sleeping_tabs_Desc" xml:space="preserve">
+    <value>不活动的标签页会进入睡眠以节省内存和 CPU。</value>
+  </data>
+  <data name="BrowserSetting_edge_news_feed" xml:space="preserve">
+    <value>Edge：新标签页不显示资讯</value>
+  </data>
+  <data name="BrowserSetting_edge_news_feed_Desc" xml:space="preserve">
+    <value>新标签页不再加载 Microsoft Start 的新闻、广告和小组件。</value>
+  </data>
+  <data name="BrowserSetting_brave_extras" xml:space="preserve">
+    <value>Brave：关闭 Rewards、Wallet、VPN 和 News</value>
+  </data>
+  <data name="BrowserSetting_brave_extras_Desc" xml:space="preserve">
+    <value>关闭 Brave 内置的加密货币、VPN 和新闻服务，以及它们的后台活动。</value>
+  </data>
+  <data name="BrowserSetting_parallel_downloads" xml:space="preserve">
+    <value>并行下载</value>
+  </data>
+  <data name="BrowserSetting_parallel_downloads_Desc" xml:space="preserve">
+    <value>大文件会同时通过多个连接下载，通常更快。更改前请先关闭浏览器。</value>
+  </data>
+  <data name="BrowserSetting_dns_over_https" xml:space="preserve">
+    <value>DNS over HTTPS（自动）</value>
+  </data>
+  <data name="BrowserSetting_dns_over_https_Desc" xml:space="preserve">
+    <value>当你的 DNS 提供商支持时加密域名查询，不支持时使用普通查询。</value>
+  </data>
+  <data name="BrowserSetting_https_upgrades" xml:space="preserve">
+    <value>尽可能切换到 HTTPS</value>
+  </data>
+  <data name="BrowserSetting_https_upgrades_Desc" xml:space="preserve">
+    <value>当网站支持时，指向 http:// 页面的链接会通过 HTTPS 打开。</value>
+  </data>
+  <data name="BrowserSetting_https_only_balanced" xml:space="preserve">
+    <value>访问仅 HTTP 的网站前警告</value>
+  </data>
+  <data name="BrowserSetting_https_only_balanced_Desc" xml:space="preserve">
+    <value>HTTPS-Only 模式（平衡）：打开完全不支持 HTTPS 的网站前，浏览器会提醒你。</value>
+  </data>
+  <data name="BrowserSetting_block_external_extensions" xml:space="preserve">
+    <value>阻止其他程序安装的扩展</value>
+  </data>
+  <data name="BrowserSetting_block_external_extensions_Desc" xml:space="preserve">
+    <value>其他软件无法再在你不知情的情况下向浏览器添加扩展。</value>
+  </data>
+  <data name="BrowserSetting_password_leak" xml:space="preserve">
+    <value>检查泄露的密码</value>
+  </data>
+  <data name="BrowserSetting_password_leak_Desc" xml:space="preserve">
+    <value>将已保存的密码与已知的数据泄露进行比对（Chrome 密码检查、Edge 密码监视器）。</value>
+  </data>
+  <data name="BrowserSetting_edge_typosquatting" xml:space="preserve">
+    <value>Edge：网址拼写错误保护</value>
+  </data>
+  <data name="BrowserSetting_edge_typosquatting_Desc" xml:space="preserve">
+    <value>当你输错知名网站的地址并进入仿冒网站时，Edge 会发出警告。</value>
+  </data>
+  <data name="BrowserSetting_download_restrictions" xml:space="preserve">
+    <value>阻止恶意下载</value>
+  </data>
+  <data name="BrowserSetting_download_restrictions_Desc" xml:space="preserve">
+    <value>被安全浏览或 SmartScreen 识别为恶意软件的下载会被直接阻止，而不只是警告。</value>
+  </data>
+  <data name="BrowserSetting_enhanced_safe_browsing" xml:space="preserve">
+    <value>增强型安全浏览</value>
+  </data>
+  <data name="BrowserSetting_enhanced_safe_browsing_Desc" xml:space="preserve">
+    <value>更强的实时防护，抵御网络钓鱼和恶意软件。会向 Google 发送更多浏览数据。</value>
+  </data>
+  <data name="BrowserSetting_block_device_apis" xml:space="preserve">
+    <value>网站不能请求 USB、串口、HID 或蓝牙设备</value>
+  </data>
+  <data name="BrowserSetting_block_device_apis_Desc" xml:space="preserve">
+    <value>网站无法再请求访问已连接的设备。鼠标、键盘和手柄的网页配置工具将无法使用。</value>
+  </data>
+  <data name="BrowserSetting_strict_origin_isolation" xml:space="preserve">
+    <value>严格按源隔离</value>
+  </data>
+  <data name="BrowserSetting_strict_origin_isolation_Desc" xml:space="preserve">
+    <value>每个网站源都使用独立进程，更好地防御侧信道攻击。会占用更多内存。更改前请先关闭浏览器。</value>
+  </data>
 </root>

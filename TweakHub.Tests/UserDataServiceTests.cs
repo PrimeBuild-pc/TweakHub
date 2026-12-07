@@ -56,6 +56,7 @@ public class UserDataServiceTests
             source.SaveFavoriteTweaks(["builtin:disable_game_bar", "custom:registry-tool", "check:Mpo"]);
             source.SaveFavoriteScripts(["builtin:dism-sfc-chkdsk", "custom:script-1"]);
             source.SaveAppearance(new AppearanceSettings { Theme = "Dark", AccentColor = "#336699", Transparency = false, Language = "it" });
+            source.SaveBrowserSettings(["dns_over_https", "removed_in_a_later_version", "third_party_cookies"]);
             source.ExportProfile(profilePath);
 
             var destination = new UserDataService(importedRoot);
@@ -78,6 +79,8 @@ public class UserDataServiceTests
                 Assert.That(result.Appearance.Transparency, Is.False);
                 Assert.That(result.Appearance.Language, Is.EqualTo("it"));
                 Assert.That(File.Exists(result.RecoveryPath), Is.True);
+                // Saved in catalog order; ids this version does not know are dropped on import.
+                Assert.That(destination.LoadBrowserSettings(), Is.EqualTo(new[] { "third_party_cookies", "dns_over_https" }));
             });
         }
         finally
