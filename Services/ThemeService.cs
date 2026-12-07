@@ -58,7 +58,8 @@ public sealed class ThemeService : INotifyPropertyChanged
                 Theme = _themeMode,
                 AccentColor = _customAccent,
                 Transparency = _transparencyEnabled,
-                Language = language
+                Language = language,
+                NavigationPaneCollapsed = UserDataService.Instance.LoadAppearance().NavigationPaneCollapsed
             });
             error = string.Empty;
             return true;
