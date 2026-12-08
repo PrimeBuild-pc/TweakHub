@@ -436,12 +436,13 @@ public partial class BrowserHardeningView : UserControl
             // Only what TweakHub force-installed can be removed from here; for the rest the browser has to do it.
             if (action == "Uninstall" && row.State != ExtensionState.InstalledByTweakHub)
             {
-                var store = await AppDialog.ConfirmWithAlternativeAsync(owner, row.Name,
+                // Primary (false): the store page; the alternative (true): the extensions page.
+                var extensionsPage = await AppDialog.ConfirmWithAlternativeAsync(owner, row.Name,
                     L.Format("Security:BrowserUninstallConfirm", row.Name, row.Browser.Name),
                     L.Get("Security:BrowserExtStore"), L.Get("Security:BrowserExtensionsPage"));
-                if (store == true)
+                if (extensionsPage == false)
                     Process.Start(new ProcessStartInfo(row.Browser.ExePath, BrowserHardeningService.StorePage(row.Id, row.UpdateUrl)))?.Dispose();
-                else if (store == false)
+                else if (extensionsPage == true)
                     await OpenInternalPageAsync(row.Browser, "chrome://extensions/?id=" + row.Id);
                 return;
             }
