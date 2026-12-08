@@ -46,16 +46,15 @@ public static class BrowserSettingsService
         ["firefox"] = @"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Mozilla\Firefox"
     };
 
-    // User Data folder under %LOCALAPPDATA% and the process that must be closed before Local State is edited.
-    internal static readonly IReadOnlyDictionary<string, (string UserData, string Process)> FlagHosts =
-        new Dictionary<string, (string, string)>
-        {
-            ["chrome"] = (@"Google\Chrome\User Data", "chrome"),
-            ["edge"] = (@"Microsoft\Edge\User Data", "msedge"),
-            ["brave"] = (@"BraveSoftware\Brave-Browser\User Data", "brave"),
-            ["vivaldi"] = (@"Vivaldi\User Data", "vivaldi"),
-            ["chromium"] = (@"Chromium\User Data", "chrome")
-        };
+    // User Data folder under %LOCALAPPDATA%, which holds Local State.
+    internal static readonly IReadOnlyDictionary<string, string> FlagHosts = new Dictionary<string, string>
+    {
+        ["chrome"] = @"Google\Chrome\User Data",
+        ["edge"] = @"Microsoft\Edge\User Data",
+        ["brave"] = @"BraveSoftware\Brave-Browser\User Data",
+        ["vivaldi"] = @"Vivaldi\User Data",
+        ["chromium"] = @"Chromium\User Data"
+    };
 
     public static readonly IReadOnlyDictionary<string, string> BrowserNames = new Dictionary<string, string>
     {
@@ -183,22 +182,22 @@ public static class BrowserSettingsService
     private static string LocalAppData => Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
     private static string FlagBackupFile => Path.Combine(AppDataPath.UndoPath, "browser-flags.json");
 
-    internal static string UserDataPath(string browser) => Path.Combine(LocalAppData, FlagHosts[browser].UserData);
+    internal static string UserDataPath(string browser) => Path.Combine(LocalAppData, FlagHosts[browser]);
 
     private static IEnumerable<(string Browser, string Path)> FlagTargetsByBrowser(BrowserSetting setting, IReadOnlyCollection<string> browsers) =>
         setting.FlagBrowsers.Where(browsers.Contains).Select(browser => (browser, Path.Combine(UserDataPath(browser), "Local State")))
             .Where(target => File.Exists(target.Item2));
 
     /// <summary>Browsers that must be closed first: Local State is rewritten by the browser on exit.</summary>
-    public static IReadOnlyList<string> RunningBrowsers(IEnumerable<BrowserSetting> settings, IReadOnlyCollection<string> browsers) =>
-        settings.Where(setting => setting.IsFlag).SelectMany(setting => FlagTargetsByBrowser(setting, browsers)).Select(target => target.Browser).Distinct()
-            .Where(browser => IsRunning(FlagHosts[browser].Process)).Select(browser => BrowserNames[browser]).ToList();
-
-    private static bool IsRunning(string process)
+    /// <remarks>Matched by exe path: Chrome and Chromium both run as chrome.exe.</remarks>
+    public static IReadOnlyList<string> RunningBrowsers(IEnumerable<BrowserSetting> settings, IReadOnlyCollection<string> browsers)
     {
-        var found = Process.GetProcessesByName(process);
-        foreach (var item in found) item.Dispose();
-        return found.Length > 0;
+        var targets = settings.Where(setting => setting.IsFlag).SelectMany(setting => FlagTargetsByBrowser(setting, browsers))
+            .Select(target => target.Browser).Distinct().ToList();
+        if (targets.Count == 0) return [];
+        var installed = Installed();
+        return targets.Where(browser => installed.TryGetValue(browser, out var exe) && BrowserProcesses(exe).Count > 0)
+            .Select(browser => BrowserNames[browser]).ToList();
     }
 
     internal static IReadOnlyList<string> ReadFlags(string localState)
@@ -340,7 +339,9 @@ public static class BrowserSettingsService
                 await Task.Delay(500);
             }
         }
-        Process.Start(new ProcessStartInfo(exe, keepTabs && browser != "firefox" ? "--restore-last-session" : string.Empty))?.Dispose();
+        // Chromium browsers drop administrator rights on their own; Firefox does not, so explorer starts it as the user.
+        Process.Start(browser == "firefox" ? new ProcessStartInfo(SystemTools.Explorer, $"\"{exe}\"")
+            : new ProcessStartInfo(exe, keepTabs ? "--restore-last-session" : string.Empty))?.Dispose();
         return true;
     }
 
