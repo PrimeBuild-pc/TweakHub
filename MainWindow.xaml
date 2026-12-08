@@ -63,7 +63,8 @@
                 <ui:NavigationViewItem.Icon>
                     <ui:FontIcon Glyph="&#xE8A5;" FontFamily="{StaticResource FluentIconFont}" FontSize="18"/>
                 </ui:NavigationViewItem.Icon>
-                <Grid Width="164">
+                <!-- Left: a fixed width in the wider content area would centre it, 6 px right of the other labels. -->
+                <Grid Width="164" HorizontalAlignment="Left">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
