@@ -128,6 +128,7 @@ public class ShortcutServiceTests
     [TestCase("scrcpy", "", "System Utilities", "Genymobile.scrcpy")]
     [TestCase("TMR (Test Memory R)", "https://github.com/jlpetz/Test-Memory-R/releases/latest", "CPU & Memory")]
     [TestCase("Zeyh DRAM Tweaker", "https://github.com/zeyhcrazy/ZeyhDramTweaker", "CPU & Memory")]
+    [TestCase("Ryzen LoopFmax", "https://skatterbencher.com/ryzen-loopfmax/", "CPU & Memory")]
     public void NewReferencesAreUniqueAndNeverRunScripts(string name, string url, string category, string wingetId = "")
     {
         var service = ShortcutService.Instance;
