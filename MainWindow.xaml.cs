@@ -39,7 +39,82 @@ public partial class MainWindow : Window
             System.Windows.Automation.AutomationProperties.SetName(settings, L.Get("MainWindowAbout"));
         }
 
+        // Only collapse: opening the pane while the window is narrow would pop the overlay pane open.
+        if (UserDataService.Instance.LoadAppearance().NavigationPaneCollapsed) Navigation.IsPaneOpen = false;
+        _registryBadgeAdorner = new IconBadgeAdorner(RegistryTweaksItem);
+        System.Windows.Documents.AdornerLayer.GetAdornerLayer(RegistryTweaksItem)?.Add(_registryBadgeAdorner);
+        System.ComponentModel.DependencyPropertyDescriptor.FromProperty(NavigationView.IsPaneOpenProperty, typeof(NavigationView))
+            .AddValueChanged(Navigation, (_, _) => OnPaneToggled());
+        OnPaneToggled();
         SelectSection(App.StartupPlaybookId is null ? RegistryTweaksItem : AutomatedScriptsItem);
+    }
+
+    private IconBadgeAdorner? _registryBadgeAdorner;
+
+    private void OnPaneToggled()
+    {
+        var open = Navigation.IsPaneOpen;
+        // The collapsed pane clips item content, so the badge moves onto the icon's corner.
+        var grid = (System.Windows.Controls.Grid)RegistryTweaksItem.Content;
+        if (open && _registryBadgeAdorner?.Badge is not null)
+        {
+            _registryBadgeAdorner.Badge = null;
+            RegistryTweaksBadge.Margin = new Thickness(10, 0, 0, 0);
+            grid.Children.Add(RegistryTweaksBadge);
+        }
+        else if (!open && _registryBadgeAdorner is { Badge: null })
+        {
+            grid.Children.Remove(RegistryTweaksBadge);
+            RegistryTweaksBadge.Margin = new Thickness(0);
+            _registryBadgeAdorner.Badge = RegistryTweaksBadge;
+        }
+
+        // ModernWpf relabels its toggle in the system language after the change, so label it once that is done.
+        Dispatcher.BeginInvoke(() =>
+        {
+            if (Navigation.Template?.FindName("TogglePaneButton", Navigation) is not FrameworkElement toggle) return;
+            var label = L.Get(Navigation.IsPaneOpen ? "MainWindowCollapseMenu" : "MainWindowExpandMenu");
+            toggle.ToolTip = label;
+            System.Windows.Automation.AutomationProperties.SetName(toggle, label);
+        }, System.Windows.Threading.DispatcherPriority.Background);
+
+        // Only the docked (Expanded) pane is a user choice; Compact and Minimal close it on their own.
+        if (Navigation.DisplayMode != NavigationViewDisplayMode.Expanded) return;
+        var appearance = UserDataService.Instance.LoadAppearance();
+        if (appearance.NavigationPaneCollapsed == !open) return;
+        appearance.NavigationPaneCollapsed = !open;
+        try { UserDataService.Instance.SaveAppearance(appearance); }
+        catch { } // a preference that fails to save only reverts on the next start
+    }
+
+    // shortcut: the adorner is not clipped by the pane's scroll viewer; clip it if the menu ever scrolls at the minimum height.
+    private sealed class IconBadgeAdorner(UIElement item) : System.Windows.Documents.Adorner(item)
+    {
+        private FrameworkElement? _badge;
+        public FrameworkElement? Badge
+        {
+            get => _badge;
+            set
+            {
+                if (_badge is not null) RemoveVisualChild(_badge);
+                _badge = value;
+                if (_badge is not null) AddVisualChild(_badge);
+                InvalidateMeasure();
+            }
+        }
+
+        protected override int VisualChildrenCount => _badge is null ? 0 : 1;
+        protected override System.Windows.Media.Visual GetVisualChild(int index) => _badge!;
+        protected override Size MeasureOverride(Size constraint)
+        {
+            _badge?.Measure(constraint);
+            return base.MeasureOverride(constraint);
+        }
+        protected override Size ArrangeOverride(Size finalSize)
+        {
+            _badge?.Arrange(new Rect(new Point(26, 2), _badge.DesiredSize));
+            return finalSize;
+        }
     }
 
     internal static async Task<bool> RunPackageOperationAsync(Window? owner, Func<Task<bool>> operation)

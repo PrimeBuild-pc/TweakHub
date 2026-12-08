@@ -48,15 +48,6 @@
                        OpenPaneLength="252"
                        Background="Transparent"
                        SelectionChanged="Navigation_SelectionChanged">
-        <ui:NavigationView.Style>
-            <Style TargetType="ui:NavigationView" BasedOn="{StaticResource {x:Type ui:NavigationView}}">
-                <Style.Triggers>
-                    <Trigger Property="DisplayMode" Value="Expanded">
-                        <Setter Property="IsPaneToggleButtonVisible" Value="False"/>
-                    </Trigger>
-                </Style.Triggers>
-            </Style>
-        </ui:NavigationView.Style>
         <ui:NavigationView.MenuItemContainerStyle>
             <Style TargetType="ui:NavigationViewItem" BasedOn="{StaticResource {x:Type ui:NavigationViewItem}}">
                 <Setter Property="MinHeight" Value="36"/>
@@ -65,11 +56,6 @@
                 <Setter Property="CornerRadius" Value="4"/>
             </Style>
         </ui:NavigationView.MenuItemContainerStyle>
-        <ui:NavigationView.PaneHeader>
-            <TextBlock Text="TweakHub" FontSize="20" FontWeight="SemiBold" Margin="12,22,12,18"
-                       Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
-        </ui:NavigationView.PaneHeader>
-
         <ui:NavigationView.MenuItems>
             <ui:NavigationViewItem x:Name="RegistryTweaksItem" Tag="registry"
                                    ToolTip="{loc:Loc UI:MainWindowRegistryTweaks}"
@@ -77,7 +63,8 @@
                 <ui:NavigationViewItem.Icon>
                     <ui:FontIcon Glyph="&#xE8A5;" FontFamily="{StaticResource FluentIconFont}" FontSize="18"/>
                 </ui:NavigationViewItem.Icon>
-                <Grid Width="164">
+                <!-- Left: a fixed width in the wider content area would centre it, 6 px right of the other labels. -->
+                <Grid Width="164" HorizontalAlignment="Left">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>

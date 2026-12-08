@@ -117,6 +117,7 @@ namespace TweakHub.Models
         public string AccentColor { get; set; } = string.Empty;
         public bool Transparency { get; set; } = true;
         public string Language { get; set; } = "System";
+        public bool NavigationPaneCollapsed { get; set; }
     }
 
     public class SystemShortcut
