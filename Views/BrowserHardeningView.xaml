@@ -180,6 +180,13 @@
                                                             Click="RiskExplanation_Click"><Run Text="{Binding RiskText, Mode=OneWay}"/></Hyperlink>
                                                     </TextBlock>
                                                     <StackPanel x:Name="RowActions" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                                        <!-- First, like the lock, so the star, (i) and switch stay in one column across rows. -->
+                                                        <Button Style="{StaticResource RowIconButtonStyle}" Margin="0,0,4,0"
+                                                                Click="RestartRow_Click" ToolTip="{Binding RestartHint}"
+                                                                AutomationProperties.Name="{Binding RestartHint}"
+                                                                Visibility="{Binding RestartPending, Converter={StaticResource BoolToVis}}">
+                                                            <TextBlock Text="&#xE823;" FontFamily="{StaticResource FluentIconFont}" FontSize="16"/>
+                                                        </Button>
                                                         <TextBlock Text="&#xE814;" FontFamily="{StaticResource FluentIconFont}" FontSize="14"
                                                                    Margin="0,0,10,0" VerticalAlignment="Center" Foreground="{DynamicResource WarningBrush}"
                                                                    Visibility="{Binding IsPartial, Converter={StaticResource BoolToVis}}"
@@ -217,12 +224,6 @@
                                                                              VerticalAlignment="Center" AutomationProperties.Name="{Binding Name}"
                                                                              Toggled="Setting_Toggled"/>
                                                         </Border>
-                                                        <Button Style="{StaticResource RowIconButtonStyle}" Margin="8,0,0,0"
-                                                                Click="RestartRow_Click" ToolTip="{Binding RestartHint}"
-                                                                AutomationProperties.Name="{Binding RestartHint}"
-                                                                Visibility="{Binding RestartPending, Converter={StaticResource BoolToVis}}">
-                                                            <TextBlock Text="&#xE823;" FontFamily="{StaticResource FluentIconFont}" FontSize="16"/>
-                                                        </Button>
                                                     </StackPanel>
                                                 </Grid>
                                                 <Border x:Name="Preview" Style="{StaticResource CommandPreviewSurfaceStyle}" Visibility="Collapsed" Margin="0,6,0,4">

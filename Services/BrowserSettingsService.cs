@@ -315,7 +315,7 @@ public static class BrowserSettingsService
 
     /// <summary>
     /// Closes the browser the way its window close button does (no forced kill, so it saves the session) and opens it
-    /// again; with keepTabs a Chromium browser reopens the last session. False when it did not close within 20 seconds.
+    /// again; with keepTabs a Chromium browser reopens the last session. False when it did not close within 60 seconds.
     /// </summary>
     public static async Task<bool> RestartAsync(string browser, string exe, bool keepTabs)
     {
@@ -327,13 +327,24 @@ public static class BrowserSettingsService
                 if (close is not null) await close.WaitForExitAsync();
             for (var waited = 0; BrowserProcesses(exe).Count > 0; waited++)
             {
-                if (waited == 40) return false;
+                // Brave, Vivaldi and Edge ask "Close all tabs?" first: bring that window up so the user can answer it.
+                if (waited == 3) ShowWindows(exe);
+                if (waited == 120) return false;
                 await Task.Delay(500);
             }
         }
         Process.Start(new ProcessStartInfo(exe, keepTabs && browser != "firefox" ? "--restore-last-session" : string.Empty))?.Dispose();
         return true;
     }
+
+    private static void ShowWindows(string exe)
+    {
+        foreach (var process in Process.GetProcessesByName(Path.GetFileNameWithoutExtension(exe)))
+            using (process)
+                if (process.MainWindowHandle != IntPtr.Zero) SetForegroundWindow(process.MainWindowHandle);
+    }
+
+    [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern bool SetForegroundWindow(IntPtr window);
 
     // ---- My preset (starred settings and extensions, exported with the profile) ----
 
