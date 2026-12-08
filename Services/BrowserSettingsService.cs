@@ -21,7 +21,6 @@ public sealed class BrowserSetting
     public string Category { get; set; } = string.Empty;
     public int Risk { get; set; }
     public string[] Presets { get; set; } = [];
-    public bool Restart { get; set; }
     public BrowserPolicyValue[] Policies { get; set; } = [];
     /// <summary>A chrome://flags entry, kept in each browser's Local State; only flags that never expire.</summary>
     public string? Flag { get; set; }
@@ -277,9 +276,17 @@ public static class BrowserSettingsService
     // shortcut: kept in memory only, so the restart icon is gone after TweakHub restarts; persist it if users ask.
     private static readonly Dictionary<string, DateTime> ChangedAt = [];
 
-    /// <summary>Browsers that read the changed values only at startup: Firefox always, Chromium for "restart" settings.</summary>
-    internal static IEnumerable<string> RestartBrowsers(BrowserSetting setting) =>
-        Browsers(setting).Where(browser => browser == "firefox" || setting.Restart);
+    /// <summary>
+    /// Every browser reads registry policies at startup; Chromium otherwise reloads them only every 15 minutes (a value
+    /// written outside Group Policy sends no notification), so every change offers a restart.
+    /// </summary>
+    internal static IEnumerable<string> RestartBrowsers(BrowserSetting setting) => Browsers(setting);
+
+    /// <summary>An extension forcelist or blocklist change, which the browser also reads at startup.</summary>
+    public static void MarkChanged(string browser)
+    {
+        lock (ChangedAt) ChangedAt[browser] = DateTime.Now;
+    }
 
     private static void MarkChanged(IEnumerable<BrowserSetting> settings, IReadOnlyCollection<string> browsers)
     {

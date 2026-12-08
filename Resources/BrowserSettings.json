@@ -5,7 +5,7 @@
       "policies": [ { "browsers": ["chrome", "brave", "vivaldi", "chromium", "edge"], "name": "BlockThirdPartyCookies", "value": 1 } ] },
     { "id": "url_data_collection", "category": "privacy", "risk": 1, "presets": ["privacy"],
       "policies": [ { "browsers": ["chrome", "brave", "vivaldi", "chromium"], "name": "UrlKeyedAnonymizedDataCollectionEnabled", "value": 0 } ] },
-    { "id": "domain_reliability", "category": "privacy", "risk": 1, "presets": ["privacy"], "restart": true,
+    { "id": "domain_reliability", "category": "privacy", "risk": 1, "presets": ["privacy"],
       "policies": [ { "browsers": ["chrome", "brave", "vivaldi", "chromium"], "name": "DomainReliabilityAllowed", "value": 0 } ] },
     { "id": "cloud_spellcheck", "category": "privacy", "risk": 1, "presets": ["privacy"],
       "policies": [ { "browsers": ["chrome", "brave", "vivaldi", "chromium"], "name": "SpellCheckServiceEnabled", "value": 0 } ] },
@@ -15,7 +15,7 @@
         { "browsers": ["chrome"], "name": "SafeBrowsingSurveysEnabled", "value": 0 } ] },
     { "id": "error_page_service", "category": "privacy", "risk": 1, "presets": ["privacy"],
       "policies": [ { "browsers": ["chrome", "edge"], "name": "AlternateErrorPagesEnabled", "value": 0 } ] },
-    { "id": "browser_telemetry", "category": "privacy", "risk": 1, "presets": ["privacy"], "restart": true,
+    { "id": "browser_telemetry", "category": "privacy", "risk": 1, "presets": ["privacy"],
       "policies": [
         { "browsers": ["brave"], "name": "MetricsReportingEnabled", "value": 0 },
         { "browsers": ["brave"], "name": "BraveP3AEnabled", "value": 0 },
@@ -99,7 +99,7 @@
       "policies": [ { "browsers": ["chrome", "brave", "vivaldi", "chromium", "edge"], "name": "HttpsUpgradesEnabled", "value": 1 } ] },
     { "id": "https_only_balanced", "category": "security", "risk": 3, "presets": ["security"],
       "policies": [ { "browsers": ["chrome", "brave", "vivaldi", "chromium"], "name": "HttpsOnlyMode", "value": "force_balanced_enabled" } ] },
-    { "id": "block_external_extensions", "category": "security", "risk": 1, "presets": ["security"], "restart": true,
+    { "id": "block_external_extensions", "category": "security", "risk": 1, "presets": ["security"],
       "policies": [ { "browsers": ["chrome", "brave", "vivaldi", "chromium", "edge"], "name": "BlockExternalExtensions", "value": 1 } ] },
     { "id": "password_leak", "category": "security", "risk": 1, "presets": ["security"],
       "policies": [

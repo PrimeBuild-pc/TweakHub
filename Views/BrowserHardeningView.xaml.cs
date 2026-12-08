@@ -370,6 +370,7 @@ public partial class BrowserHardeningView : UserControl
                 ? await BrowserSettingsService.RestoreAsync(settings)
                 : await BrowserSettingsService.SetAsync(settings, on.Value, _installed.Keys.ToList(), installs);
             if (!done) await AppDialog.ShowErrorAsync(owner, L.Get("Devices:ApplyFailedTitle"), L.Get("Security:BrowserActionFailed"));
+            else foreach (var row in extensions) BrowserSettingsService.MarkChanged(BrowserSettingsService.IdOf(row.Browser));
         }
         catch (Exception ex) { await AppDialog.ShowErrorAsync(owner, L.Get("Devices:ApplyFailedTitle"), ex.Message); }
         finally { await RefreshAsync(); }
@@ -464,6 +465,7 @@ public partial class BrowserHardeningView : UserControl
                 _ => await BrowserHardeningService.SetBlockedAsync(row.Browser, row.Id, action == "Disable")
             };
             if (!done) await AppDialog.ShowErrorAsync(owner, L.Get("Devices:ApplyFailedTitle"), L.Get("Security:BrowserActionFailed"));
+            else BrowserSettingsService.MarkChanged(BrowserSettingsService.IdOf(row.Browser));
             await RefreshInPlaceAsync();
         }
         catch (Exception ex)
