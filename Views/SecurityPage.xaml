@@ -341,7 +341,7 @@
                 <local:PolicyView/>
             </TabItem>
 
-            <TabItem Header="{loc:Loc Security:TabBrowsers}">
+            <TabItem x:Name="BrowsersTab" Header="{loc:Loc Security:TabBrowsers}">
                 <local:BrowserHardeningView/>
             </TabItem>
 

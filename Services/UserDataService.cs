@@ -24,16 +24,16 @@ public sealed class UserDataService
 {
     private static readonly string[] ProfileFiles =
         ["favorites.json", "favorite-tweaks.json", "favorite-scripts.json", "custom-scripts.json",
-         "custom-tweaks.json", "custom-tools.json", "appearance.json", "playbooks.json"];
+         "custom-tweaks.json", "custom-tools.json", "appearance.json", "playbooks.json", "browser-settings.json"];
     // A matching PC and account are required for these files.
     private static readonly string[] UndoDataFiles =
         ["registry-backup.json", "power-backup.json", "dns-backup.json",
          "disabled-devices.json", "disabled-services.json", "third-party-consent.json", "network-adapters.json",
-         "hibernation-backup.json", "optional-services.json", "applied-tweaks.json", "outbound-firewall.json"];
+         "hibernation-backup.json", "optional-services.json", "applied-tweaks.json", "outbound-firewall.json", "browser-flags.json"];
     private const string LegacyWindowsUpdateBackup = "windows-update-backup.json";
     private const string StartupBackupFolder = "startup-backups";
 
-    private const int ProfileVersion = 2;
+    private const int ProfileVersion = 3; // 3: browser settings selection
     private static readonly JsonSerializerOptions JsonOptions = new() { WriteIndented = true };
     private readonly string _favoritesFile;
     private readonly string _favoriteTweaksFile;
@@ -43,6 +43,7 @@ public sealed class UserDataService
     private readonly string _customToolsFile;
     private readonly string _appearanceFile;
     private readonly string _playbooksFile;
+    private readonly string _browserSettingsFile;
     private readonly string _pendingRestartsFile;
 
     public static UserDataService Instance { get; } = new();
@@ -64,6 +65,7 @@ public sealed class UserDataService
         _customToolsFile = Path.Combine(dataDirectory, "custom-tools.json");
         _appearanceFile = Path.Combine(dataDirectory, "appearance.json");
         _playbooksFile = Path.Combine(dataDirectory, "playbooks.json");
+        _browserSettingsFile = Path.Combine(dataDirectory, "browser-settings.json");
         _pendingRestartsFile = Path.Combine(dataDirectory, "pending-restarts.json");
     }
 
@@ -90,6 +92,9 @@ public sealed class UserDataService
 
     public List<Playbook> LoadPlaybooks() => Load<List<Playbook>>(_playbooksFile);
     public void SavePlaybooks(IEnumerable<Playbook> playbooks) => Save(_playbooksFile, playbooks.ToList());
+
+    public List<string> LoadBrowserSettings() => Load<List<string>>(_browserSettingsFile);
+    public void SaveBrowserSettings(IEnumerable<string> ids) => Save(_browserSettingsFile, ids.ToList());
 
     public AppearanceSettings LoadAppearance() => Load<AppearanceSettings>(_appearanceFile);
     public void SaveAppearance(AppearanceSettings appearance) => Save(_appearanceFile, appearance);
@@ -125,7 +130,8 @@ public sealed class UserDataService
             FavoriteTools = Read<HashSet<string>>(_favoritesFile).ToHashSet(StringComparer.OrdinalIgnoreCase),
             FavoriteTweaks = Read<HashSet<string>>(_favoriteTweaksFile).ToHashSet(StringComparer.OrdinalIgnoreCase),
             FavoriteScripts = Read<HashSet<string>>(_favoriteScriptsFile).ToHashSet(StringComparer.OrdinalIgnoreCase),
-            Appearance = Read<AppearanceSettings>(_appearanceFile)
+            Appearance = Read<AppearanceSettings>(_appearanceFile),
+            BrowserSettings = Read<List<string>>(_browserSettingsFile)
         };
     }
 
@@ -154,6 +160,7 @@ public sealed class UserDataService
         AddProfileFile(_favoriteTweaksFile, profile.FavoriteTweaks);
         AddProfileFile(_favoriteScriptsFile, profile.FavoriteScripts);
         AddProfileFile(_appearanceFile, profile.Appearance);
+        AddProfileFile(_browserSettingsFile, BrowserSettingsService.Normalize(profile.BrowserSettings));
         foreach (var (path, write) in writes) profileWrites.Add(path, write);
         ReplaceAll(profileWrites);
 
@@ -364,6 +371,7 @@ public sealed class UserDataService
         profile.FavoriteTweaks ??= [];
         profile.FavoriteScripts ??= [];
         profile.Appearance ??= new();
+        profile.BrowserSettings ??= [];
         profile.Appearance.AccentColor ??= string.Empty;
         profile.FavoriteTools = profile.FavoriteTools.ToHashSet(StringComparer.OrdinalIgnoreCase);
         profile.FavoriteTweaks = profile.FavoriteTweaks.ToHashSet(StringComparer.OrdinalIgnoreCase);
@@ -372,11 +380,11 @@ public sealed class UserDataService
 
     private static void ValidateProfile(UserProfile profile)
     {
-        if (profile.Version is not (1 or ProfileVersion))
+        if (profile.Version is not (1 or 2 or ProfileVersion))
             throw new InvalidDataException(L.Format("UI:ProfileVersionUnsupported", profile.Version));
         if (profile.CustomScripts.Count > 500 || profile.CustomTweaks.Count > 500 || profile.CustomTools.Count > 500
             || profile.Playbooks.Count > 100 || profile.FavoriteTools.Count > 1000 || profile.FavoriteTweaks.Count > 1000
-            || profile.FavoriteScripts.Count > 1000)
+            || profile.FavoriteScripts.Count > 1000 || profile.BrowserSettings.Count > 200)
             throw new InvalidDataException(L.Get("UI:ProfileTooManyEntries"));
 
         foreach (var script in profile.CustomScripts) ValidateCustomScript(script);
@@ -395,7 +403,7 @@ public sealed class UserDataService
             || profile.Appearance.AccentColor.Length > 0 && !Regex.IsMatch(profile.Appearance.AccentColor, "^#[0-9A-Fa-f]{6}$")
             || profile.Appearance.Language is not ("System" or "en" or "ru" or "zh-CN" or "es" or "it" or "ja" or "pl")
             || profile.FavoriteTools.Concat(profile.FavoriteTweaks).Concat(profile.FavoriteScripts)
-                .Any(value => string.IsNullOrWhiteSpace(value) || value.Length > 200))
+                .Concat(profile.BrowserSettings).Any(value => string.IsNullOrWhiteSpace(value) || value.Length > 200))
             throw new InvalidDataException(L.Get("UI:ProfileInvalid"));
     }
 
@@ -519,5 +527,6 @@ public sealed class UserDataService
         public HashSet<string> FavoriteTweaks { get; set; } = [];
         public HashSet<string> FavoriteScripts { get; set; } = [];
         public AppearanceSettings Appearance { get; set; } = new();
+        public List<string> BrowserSettings { get; set; } = [];
     }
 }

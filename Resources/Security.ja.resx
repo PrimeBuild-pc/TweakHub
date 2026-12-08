@@ -1145,28 +1145,24 @@ TweakHub は次のコマンドを管理者として実行します:
     <value>ブラウザーの強化</value>
   </data>
   <data name="BrowsersDescription" xml:space="preserve">
-    <value>この PC の Chromium 系ブラウザーにプライバシー拡張機能をインストールし、プライバシー、セキュリティ、パフォーマンスのポリシーを適用します。すべての変更はバックアップされ、ここで削除できます。適用するにはブラウザーを再起動してください。</value>
+    <value>この PC のブラウザー向けのおすすめ拡張機能と設定です。
+• すべての変更はバックアップされ、ここで元に戻せます。
+• ブラウザーの再起動が必要な変更には、再起動アイコンが表示されます。</value>
   </data>
   <data name="BrowsersNone" xml:space="preserve">
     <value>Chromium 系ブラウザーが見つかりません (Chrome、Edge、Brave、Vivaldi、Chromium)。</value>
   </data>
   <data name="BrowsersExtensionsNote" xml:space="preserve">
-    <value>[インストール] はブラウザー自身のストア (Edge は Edge Add-ons、その他は Chrome ウェブストア) から ExtensionInstallForcelist ポリシーで拡張機能を追加します。ブラウザーには「組織によって管理されています」と表示され、ここで削除するまで拡張機能を無効にできません。[ストア ページ] では通常の方法でインストールします。uBlock Origin、ClearURLs、Decentraleyes は Chromium 系ブラウザーで動作しなくなった Manifest V2 の拡張機能です。</value>
+    <value>「インストール」はブラウザーのストアから拡張機能を追加して有効に保ちます。ブラウザーには「組織によって管理されています」と表示されます。「無効にする」はポリシーでオフにします。「アンインストール」は TweakHub が追加したものを削除し、他のものはブラウザーに案内します。</value>
   </data>
   <data name="BrowserExtInstall" xml:space="preserve">
     <value>インストール</value>
-  </data>
-  <data name="BrowserExtRemove" xml:space="preserve">
-    <value>削除</value>
   </data>
   <data name="BrowserExtStore" xml:space="preserve">
     <value>ストア ページ</value>
   </data>
   <data name="BrowserExtProject" xml:space="preserve">
     <value>プロジェクト ページ</value>
-  </data>
-  <data name="BrowserExtNotInstalled" xml:space="preserve">
-    <value>未インストール</value>
   </data>
   <data name="BrowserExtByTweakHub" xml:space="preserve">
     <value>TweakHub がインストール済み</value>
@@ -1208,5 +1204,415 @@ TweakHub は次のポリシー値を追加します:
 
 次の値が書き込まれます。適用するにはブラウザーを再起動してください。
 {1}</value>
+  </data>
+  <data name="BrowserSettingsTitle" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="BrowserSettingsDescription" xml:space="preserve">
+    <value>設定を個別にオン／オフするか、プリセットから始めます。行の詳細で内容を確認できます。
+自分のプリセットを作るには、設定と拡張機能にスターを付けるか、「選択を保存」で現在オンのものを追加します。「適用」でまとめてオンにでき、プロファイルをインポートした新しいPCでも使えます。「すべて元に戻す」は設定を戻します。拡張機能は各自の削除ボタンを使います。</value>
+  </data>
+  <data name="BrowserPresetLabel" xml:space="preserve">
+    <value>プリセットは下の設定と拡張機能に適用されます。現在：{0}</value>
+  </data>
+  <data name="BrowserPreset_privacy" xml:space="preserve">
+    <value>プライバシー</value>
+  </data>
+  <data name="BrowserPreset_performance" xml:space="preserve">
+    <value>パフォーマンス</value>
+  </data>
+  <data name="BrowserPreset_security" xml:space="preserve">
+    <value>セキュリティ</value>
+  </data>
+  <data name="BrowserPresetCustom" xml:space="preserve">
+    <value>カスタム</value>
+  </data>
+  <data name="BrowserPresetNone" xml:space="preserve">
+    <value>なし</value>
+  </data>
+  <data name="BrowserRestoreAll" xml:space="preserve">
+    <value>すべて元に戻す</value>
+  </data>
+  <data name="BrowserCategory_privacy" xml:space="preserve">
+    <value>プライバシー</value>
+  </data>
+  <data name="BrowserCategory_ai" xml:space="preserve">
+    <value>AI 機能</value>
+  </data>
+  <data name="BrowserCategory_performance" xml:space="preserve">
+    <value>パフォーマンス</value>
+  </data>
+  <data name="BrowserCategory_security" xml:space="preserve">
+    <value>セキュリティ</value>
+  </data>
+  <data name="BrowserSettingApplyConfirm" xml:space="preserve">
+    <value>{0}
+
+次の変更を行います。元の値は復元用に保存されます:
+{1}</value>
+  </data>
+  <data name="BrowserSettingRestoreConfirm" xml:space="preserve">
+    <value>{0}
+
+TweakHub が変更した値を元に戻します。他で設定された値はそのままです。
+{1}</value>
+  </data>
+  <data name="BrowserFlagPreview" xml:space="preserve">
+    <value>フラグ {0} = Enabled ({1})</value>
+  </data>
+  <data name="BrowserCloseFirst" xml:space="preserve">
+    <value>{0} を閉じてからもう一度実行してください。ブラウザーは終了時に設定ファイルを書き直します。</value>
+  </data>
+  <data name="BrowserLegacyDescription" xml:space="preserve">
+    <value>TweakHub 1.10 または 1.11 で適用したグループです。ここで元に戻すか、同じ値を扱う上の個別設定をオフにします。</value>
+  </data>
+  <data name="BrowserOpenPolicies" xml:space="preserve">
+    <value>ポリシーのページ</value>
+  </data>
+  <data name="BrowserOpenFlags" xml:space="preserve">
+    <value>フラグのページ</value>
+  </data>
+  <data name="BrowserSetting_third_party_cookies" xml:space="preserve">
+    <value>サードパーティ Cookie をブロック</value>
+  </data>
+  <data name="BrowserSetting_third_party_cookies_Desc" xml:space="preserve">
+    <value>他のドメインの Cookie による追跡を防ぎます。他サイトから埋め込まれた一部のログインが動かなくなる場合があります。</value>
+  </data>
+  <data name="BrowserSetting_url_data_collection" xml:space="preserve">
+    <value>閲覧した URL の匿名収集をオフ</value>
+  </data>
+  <data name="BrowserSetting_url_data_collection_Desc" xml:space="preserve">
+    <value>Chrome 系ブラウザーが、検索と閲覧の改善のために閲覧ページのアドレスを送信しなくなります。</value>
+  </data>
+  <data name="BrowserSetting_domain_reliability" xml:space="preserve">
+    <value>Domain Reliability レポートをオフ</value>
+  </data>
+  <data name="BrowserSetting_domain_reliability_Desc" xml:space="preserve">
+    <value>閲覧サイトとのネットワークエラーを Google に報告する隠れたサービスです。ブラウザーにはオフにする設定がありません。</value>
+  </data>
+  <data name="BrowserSetting_cloud_spellcheck" xml:space="preserve">
+    <value>スペルチェックをこの PC のみで実行</value>
+  </data>
+  <data name="BrowserSetting_cloud_spellcheck_Desc" xml:space="preserve">
+    <value>入力した文字を Google のスペル サービスに送信しなくなります。内蔵の辞書は引き続き使えます。</value>
+  </data>
+  <data name="BrowserSetting_feedback_surveys" xml:space="preserve">
+    <value>フィードバック アンケートをオフ</value>
+  </data>
+  <data name="BrowserSetting_feedback_surveys_Desc" xml:space="preserve">
+    <value>Chrome がブラウザー内のアンケート (セーフ ブラウジングのものを含む) を表示しなくなります。</value>
+  </data>
+  <data name="BrowserSetting_error_page_service" xml:space="preserve">
+    <value>エラー ページで Web サービスを使わない</value>
+  </data>
+  <data name="BrowserSetting_error_page_service_Desc" xml:space="preserve">
+    <value>ページを読み込めないとき、類似ページを提案するためにアドレスを Google や Microsoft に送信しません。</value>
+  </data>
+  <data name="BrowserSetting_browser_telemetry" xml:space="preserve">
+    <value>ブラウザーのテレメトリをオフ</value>
+  </data>
+  <data name="BrowserSetting_browser_telemetry_Desc" xml:space="preserve">
+    <value>Brave の使用統計 (P3A、stats ping)、Edge の診断データ、Firefox のテレメトリと調査をオフにします。管理されていない PC では Chrome はこのポリシーを拒否します。</value>
+  </data>
+  <data name="BrowserSetting_network_prediction" xml:space="preserve">
+    <value>ページのプリロードをオフ</value>
+  </data>
+  <data name="BrowserSetting_network_prediction_Desc" xml:space="preserve">
+    <value>クリック前のページ読み込みとアドレス解決をやめます。開かないサイトへの送信が減りますが、クリック後が少し遅く感じる場合があります。</value>
+  </data>
+  <data name="BrowserSetting_webrtc_local_ip" xml:space="preserve">
+    <value>WebRTC でローカル IP を公開しない</value>
+  </data>
+  <data name="BrowserSetting_webrtc_local_ip_Desc" xml:space="preserve">
+    <value>WebRTC (ビデオ通話) を使うサイトには、ホーム ネットワークのアドレスではなくパブリック アドレスだけが見えます。</value>
+  </data>
+  <data name="BrowserSetting_search_suggestions" xml:space="preserve">
+    <value>入力中の検索候補をオフ</value>
+  </data>
+  <data name="BrowserSetting_search_suggestions_Desc" xml:space="preserve">
+    <value>Enter を押す前にアドレス バーの入力内容を検索エンジンに送信しなくなります。</value>
+  </data>
+  <data name="BrowserSetting_chrome_variations" xml:space="preserve">
+    <value>Google の試験: 重要な修正のみ</value>
+  </data>
+  <data name="BrowserSetting_chrome_variations_Desc" xml:space="preserve">
+    <value>Google がユーザーに対して行うフィールド試験に Chrome が参加しなくなりますが、同じ方法で配信される重要な修正は受け取ります。</value>
+  </data>
+  <data name="BrowserSetting_edge_personalization" xml:space="preserve">
+    <value>Edge: パーソナル化のレポートをオフ</value>
+  </data>
+  <data name="BrowserSetting_edge_personalization_Desc" xml:space="preserve">
+    <value>広告やニュースなどのパーソナル化のために閲覧データを Microsoft に送信しなくなります。</value>
+  </data>
+  <data name="BrowserSetting_edge_shopping" xml:space="preserve">
+    <value>Edge: ショッピング アシスタントをオフ</value>
+  </data>
+  <data name="BrowserSetting_edge_shopping_Desc" xml:space="preserve">
+    <value>買い物中に価格比較、クーポン、キャッシュバックを表示しません。</value>
+  </data>
+  <data name="BrowserSetting_edge_recommendations" xml:space="preserve">
+    <value>Edge: おすすめ、Spotlight、Rewards をオフ</value>
+  </data>
+  <data name="BrowserSetting_edge_recommendations_Desc" xml:space="preserve">
+    <value>ブラウザー内の Microsoft のプロモーション、Spotlight の提案、Microsoft Rewards ボタンを非表示にします。</value>
+  </data>
+  <data name="BrowserSetting_edge_tracking_strict" xml:space="preserve">
+    <value>Edge: 追跡防止を厳重に</value>
+  </data>
+  <data name="BrowserSetting_edge_tracking_strict_Desc" xml:space="preserve">
+    <value>サイト間のほとんどのトラッカーをブロックします。サイトを許可するまで一部のページ、動画、ログインが動かない場合があります。</value>
+  </data>
+  <data name="BrowserSetting_firefox_tracking_protection" xml:space="preserve">
+    <value>Firefox: 追跡防止と暗号通貨マイニング・フィンガープリント対策</value>
+  </data>
+  <data name="BrowserSetting_firefox_tracking_protection_Desc" xml:space="preserve">
+    <value>Firefox の追跡防止をオンにし、暗号通貨マイニングとフィンガープリントのスクリプトもブロックします。</value>
+  </data>
+  <data name="BrowserSetting_firefox_messaging" xml:space="preserve">
+    <value>Firefox: おすすめとオンボーディングをオフ</value>
+  </data>
+  <data name="BrowserSetting_firefox_messaging_Desc" xml:space="preserve">
+    <value>拡張機能や機能のおすすめ、Mozilla のその他の製品セクション、初回起動時の案内を表示しません。</value>
+  </data>
+  <data name="BrowserSetting_local_ai_model" xml:space="preserve">
+    <value>ローカル AI モデルをダウンロードしない</value>
+  </data>
+  <data name="BrowserSetting_local_ai_model_Desc" xml:space="preserve">
+    <value>Chrome と Edge がデバイス上の AI モデル (Gemini Nano、約 4 GB) をダウンロードしなくなり、ダウンロード済みのものを削除します。これを使う機能は動かなくなります。</value>
+  </data>
+  <data name="BrowserSetting_chrome_ai_features" xml:space="preserve">
+    <value>Chrome: Gemini と AI 機能をオフ</value>
+  </data>
+  <data name="BrowserSetting_chrome_ai_features_Desc" xml:space="preserve">
+    <value>Chrome の Gemini、AI Mode、文章作成サポート、タブの比較、DevTools の AI アシスタンスをオフにします。</value>
+  </data>
+  <data name="BrowserSetting_edge_copilot" xml:space="preserve">
+    <value>Edge: Copilot アイコンとサイドバーをオフ</value>
+  </data>
+  <data name="BrowserSetting_edge_copilot_Desc" xml:space="preserve">
+    <value>Copilot ボタンとサイドバーを非表示にし、サイドバーのアプリをバックグラウンドで読み込まなくなります。</value>
+  </data>
+  <data name="BrowserSetting_brave_leo" xml:space="preserve">
+    <value>Brave: Leo をオフ</value>
+  </data>
+  <data name="BrowserSetting_brave_leo_Desc" xml:space="preserve">
+    <value>Brave の AI アシスタント Leo をオフにします。</value>
+  </data>
+  <data name="BrowserSetting_firefox_ai" xml:space="preserve">
+    <value>Firefox: AI 機能をオフ</value>
+  </data>
+  <data name="BrowserSetting_firefox_ai_Desc" xml:space="preserve">
+    <value>チャットボットのサイドバーやリンクのプレビューなど、Firefox の生成 AI 機能をオフにします。</value>
+  </data>
+  <data name="BrowserSetting_background_mode" xml:space="preserve">
+    <value>閉じた後のバックグラウンド処理をオフ</value>
+  </data>
+  <data name="BrowserSetting_background_mode_Desc" xml:space="preserve">
+    <value>最後のウィンドウを閉じるとブラウザーが通知領域に残らず、完全に終了します。</value>
+  </data>
+  <data name="BrowserSetting_memory_saver" xml:space="preserve">
+    <value>メモリ セーバーをオン</value>
+  </data>
+  <data name="BrowserSetting_memory_saver_Desc" xml:space="preserve">
+    <value>しばらく使っていないタブを解放してメモリを空け、開いたときに再読み込みします。</value>
+  </data>
+  <data name="BrowserSetting_edge_startup_boost" xml:space="preserve">
+    <value>Edge: スタートアップ ブーストをオフ</value>
+  </data>
+  <data name="BrowserSetting_edge_startup_boost_Desc" xml:space="preserve">
+    <value>Edge が Windows と一緒に起動し、高速に開くためにプロセスを常駐させることをやめます。</value>
+  </data>
+  <data name="BrowserSetting_edge_sleeping_tabs" xml:space="preserve">
+    <value>Edge: スリープ タブをオン</value>
+  </data>
+  <data name="BrowserSetting_edge_sleeping_tabs_Desc" xml:space="preserve">
+    <value>非アクティブなタブをスリープさせてメモリと CPU を節約します。</value>
+  </data>
+  <data name="BrowserSetting_edge_news_feed" xml:space="preserve">
+    <value>Edge: 新しいタブにニュース フィードを表示しない</value>
+  </data>
+  <data name="BrowserSetting_edge_news_feed_Desc" xml:space="preserve">
+    <value>新しいタブ ページで Microsoft Start のニュース、広告、ウィジェットを読み込まなくなります。</value>
+  </data>
+  <data name="BrowserSetting_brave_extras" xml:space="preserve">
+    <value>Brave: Rewards、Wallet、VPN、News をオフ</value>
+  </data>
+  <data name="BrowserSetting_brave_extras_Desc" xml:space="preserve">
+    <value>Brave に組み込まれた暗号資産、VPN、ニュースのサービスとそのバックグラウンド処理をオフにします。</value>
+  </data>
+  <data name="BrowserSetting_parallel_downloads" xml:space="preserve">
+    <value>並列ダウンロード</value>
+  </data>
+  <data name="BrowserSetting_parallel_downloads_Desc" xml:space="preserve">
+    <value>大きなファイルを複数の接続で同時にダウンロードし、多くの場合速くなります。変更前にブラウザーを閉じてください。</value>
+  </data>
+  <data name="BrowserSetting_dns_over_https" xml:space="preserve">
+    <value>DNS over HTTPS (自動)</value>
+  </data>
+  <data name="BrowserSetting_dns_over_https_Desc" xml:space="preserve">
+    <value>DNS プロバイダーが対応していれば名前解決を暗号化し、対応していなければ通常の問い合わせを使います。</value>
+  </data>
+  <data name="BrowserSetting_https_upgrades" xml:space="preserve">
+    <value>可能なら HTTPS に切り替え</value>
+  </data>
+  <data name="BrowserSetting_https_upgrades_Desc" xml:space="preserve">
+    <value>サイトが対応していれば http:// のページへのリンクを HTTPS で開きます。</value>
+  </data>
+  <data name="BrowserSetting_https_only_balanced" xml:space="preserve">
+    <value>HTTP のみのサイトの前に警告</value>
+  </data>
+  <data name="BrowserSetting_https_only_balanced_Desc" xml:space="preserve">
+    <value>HTTPS-Only モード (バランス): HTTPS がまったくないサイトを開く前にブラウザーが警告します。</value>
+  </data>
+  <data name="BrowserSetting_block_external_extensions" xml:space="preserve">
+    <value>他のプログラムによる拡張機能のインストールをブロック</value>
+  </data>
+  <data name="BrowserSetting_block_external_extensions_Desc" xml:space="preserve">
+    <value>他のソフトウェアが気付かないうちにブラウザーへ拡張機能を追加できなくなります。</value>
+  </data>
+  <data name="BrowserSetting_password_leak" xml:space="preserve">
+    <value>漏えいしたパスワードを確認</value>
+  </data>
+  <data name="BrowserSetting_password_leak_Desc" xml:space="preserve">
+    <value>保存したパスワードを既知のデータ侵害と照合します (Chrome のパスワード チェック、Edge のパスワード モニター)。</value>
+  </data>
+  <data name="BrowserSetting_edge_typosquatting" xml:space="preserve">
+    <value>Edge: Web サイトの入力ミス保護</value>
+  </data>
+  <data name="BrowserSetting_edge_typosquatting_Desc" xml:space="preserve">
+    <value>有名サイトのアドレスを打ち間違えて類似サイトに着いたとき、Edge が警告します。</value>
+  </data>
+  <data name="BrowserSetting_download_restrictions" xml:space="preserve">
+    <value>悪意のあるダウンロードをブロック</value>
+  </data>
+  <data name="BrowserSetting_download_restrictions_Desc" xml:space="preserve">
+    <value>セーフ ブラウジングや SmartScreen がマルウェアと判定したダウンロードを、警告だけでなくブロックします。</value>
+  </data>
+  <data name="BrowserSetting_enhanced_safe_browsing" xml:space="preserve">
+    <value>保護強化機能 (セーフ ブラウジング)</value>
+  </data>
+  <data name="BrowserSetting_enhanced_safe_browsing_Desc" xml:space="preserve">
+    <value>フィッシングやマルウェアに対するより強力なリアルタイム保護です。より多くの閲覧データを Google に送信します。</value>
+  </data>
+  <data name="BrowserSetting_block_device_apis" xml:space="preserve">
+    <value>サイトから USB、シリアル、HID、Bluetooth への要求を禁止</value>
+  </data>
+  <data name="BrowserSetting_block_device_apis_Desc" xml:space="preserve">
+    <value>サイトが接続デバイスへのアクセスを要求できなくなります。マウス、キーボード、コントローラーの Web 設定ツールは動かなくなります。</value>
+  </data>
+  <data name="BrowserSetting_strict_origin_isolation" xml:space="preserve">
+    <value>オリジン単位の厳格な分離</value>
+  </data>
+  <data name="BrowserSetting_strict_origin_isolation_Desc" xml:space="preserve">
+    <value>サイトのオリジンごとに専用のプロセスを使い、サイドチャネル攻撃への防御を強めます。メモリ使用量が増えます。変更前にブラウザーを閉じてください。</value>
+  </data>
+  <data name="BrowserSettingBrowsers" xml:space="preserve">
+    <value>ブラウザー: {0}</value>
+  </data>
+  <data name="BrowserSettingNotInstalled" xml:space="preserve">
+    <value>{0} (未インストール)</value>
+  </data>
+  <data name="BrowserSettingNoBrowser" xml:space="preserve">
+    <value>利用できません: 対象のブラウザーがインストールされていません ({0})。</value>
+  </data>
+  <data name="BrowserSettingFlagNote" xml:space="preserve">
+    <value>試験運用フラグ: ブラウザー自身の設定ファイルに書き込むため、先にブラウザーを閉じる必要があります。</value>
+  </data>
+  <data name="BrowserSettingRestartNote" xml:space="preserve">
+    <value>ブラウザーの再起動後に有効になります。</value>
+  </data>
+  <data name="BrowserSettingDetails" xml:space="preserve">
+    <value>詳細を表示</value>
+  </data>
+  <data name="BrowserSettingLocked" xml:space="preserve">
+    <value>TweakHub 以外で設定されています。クリックするとここで管理できます。</value>
+  </data>
+  <data name="BrowserRestartButton" xml:space="preserve">
+    <value>{0} を再起動</value>
+  </data>
+  <data name="BrowserRestartHint" xml:space="preserve">
+    <value>変更を適用するには {0} を再起動します</value>
+  </data>
+  <data name="BrowserRestartConfirm" xml:space="preserve">
+    <value>変更を適用するため {0} を閉じて再度開きます。今開いているタブを再度開きますか?</value>
+  </data>
+  <data name="BrowserRestartKeepTabs" xml:space="preserve">
+    <value>再起動してタブを復元</value>
+  </data>
+  <data name="BrowserRestartNoTabs" xml:space="preserve">
+    <value>タブなしで再起動</value>
+  </data>
+  <data name="BrowserRestartFirefox" xml:space="preserve">
+    <value>変更を適用するため Firefox を閉じて再度開きます。タブが復元されるのは、Firefox の設定で「以前のウィンドウとタブを開く」がオンの場合だけです。</value>
+  </data>
+  <data name="BrowserRestartFailed" xml:space="preserve">
+    <value>{0} が閉じませんでした。手動で閉じてから再度開いてください。</value>
+  </data>
+  <data name="BrowserExtensionsTitle" xml:space="preserve">
+    <value>拡張機能</value>
+  </data>
+  <data name="BrowserExtInstalled" xml:space="preserve">
+    <value>インストール済み</value>
+  </data>
+  <data name="BrowserExtAvailable" xml:space="preserve">
+    <value>おすすめ（未インストール）</value>
+  </data>
+  <data name="BrowserSaveSelection" xml:space="preserve">
+    <value>選択を保存</value>
+  </data>
+  <data name="BrowserMyPreset" xml:space="preserve">
+    <value>マイプリセット</value>
+  </data>
+  <data name="BrowserInPreset" xml:space="preserve">
+    <value>マイプリセットに追加／削除</value>
+  </data>
+  <data name="BrowserApplyHint" xml:space="preserve">
+    <value>マイプリセットを適用：スター付きの設定をオンにし、拡張機能をインストールします。</value>
+  </data>
+  <data name="BrowserSaveHint" xml:space="preserve">
+    <value>このPCでオンまたはインストール済みのものをすべてマイプリセットに追加します。</value>
+  </data>
+  <data name="BrowserSettingRelock" xml:space="preserve">
+    <value>ロック解除済み：TweakHub で変更できます。クリックすると再びロックします。</value>
+  </data>
+  <data name="BrowserPresetsLabel" xml:space="preserve">
+    <value>プリセット</value>
+  </data>
+  <data name="BrowserPresetHint" xml:space="preserve">
+    <value>{0} 件の設定をオンにします。インストール：{1}</value>
+  </data>
+  <data name="BrowserExtDisable" xml:space="preserve">
+    <value>無効にする</value>
+  </data>
+  <data name="BrowserExtEnable" xml:space="preserve">
+    <value>有効にする</value>
+  </data>
+  <data name="BrowserExtUninstall" xml:space="preserve">
+    <value>アンインストール</value>
+  </data>
+  <data name="BrowserExtDisabled" xml:space="preserve">
+    <value>TweakHub で無効化</value>
+  </data>
+  <data name="BrowserExtBlockedElsewhere" xml:space="preserve">
+    <value>別のポリシーでブロック</value>
+  </data>
+  <data name="BrowserExtensionsPage" xml:space="preserve">
+    <value>拡張機能ページ</value>
+  </data>
+  <data name="BrowserOpenBrowser" xml:space="preserve">
+    <value>{0} を開く</value>
+  </data>
+  <data name="BrowserPasteAddress" xml:space="preserve">
+    <value>{0} は他のプログラムからこのページを開けません。
+
+アドレスはコピー済みです。{0} を開き、アドレスバーをクリックして Ctrl+V、続けて Enter を押してください。</value>
+  </data>
+  <data name="BrowserDisableConfirm" xml:space="preserve">
+    <value>{1} で {0} を無効にしますか？ブラウザーのポリシーでオフになります。ここの「有効にする」で元に戻せます。
+
+{2}</value>
+  </data>
+  <data name="BrowserUninstallConfirm" xml:space="preserve">
+    <value>{0} は TweakHub がインストールしたものではないため、{1} で削除します。ストアページのボタンか拡張機能ページを使ってください。</value>
   </data>
 </root>
