@@ -46,6 +46,7 @@ public class BoardCatalogTests
     [TestCase("MPG X570 GAMING EDGE WIFI (MS-7C37)", "MSI MPG X570 Gaming Edge WiFi")]
     [TestCase("PRIME B550M-K ARGB", "ASUS Prime B550M-K ARGB")]
     [TestCase("PRIME B850-PLUS WIFI", "ASUS Prime B850-Plus WiFi")]
+    [TestCase("PRIME B660M-A WIFI D4", "ASUS Prime B660M-A WiFi D4")]
     [TestCase("PRIME B550M-K", null)]
     [TestCase("TUF GAMING Z690-PLUS D4", "ASUS TUF Gaming Z690-Plus D4")]
     [TestCase("mpg x570 gaming edge wifi", "MSI MPG X570 Gaming Edge WiFi")]
