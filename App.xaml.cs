@@ -70,7 +70,9 @@ public partial class App : Application
                 return;
             }
             L.Initialize(UserDataService.Instance.LoadAppearance().Language);
+            var backups = Stopwatch.StartNew();
             RegistryService.Instance.Initialize();
+            Views.SplashWindow.BackupsRead = backups.Elapsed;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException or TypeInitializationException)
         {
