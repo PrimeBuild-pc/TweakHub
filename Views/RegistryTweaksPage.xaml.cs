@@ -104,7 +104,10 @@ namespace TweakHub.Views
                 }
 
                 InitialLoading.Show(L.Get("UI:LoadingRegistryTweaks"));
-                await _tweakService.LoadWithStatesAsync();
+                // The splash screen has usually read them already; a failed read is tried again.
+                var preload = SplashWindow.TweakLoad;
+                SplashWindow.TweakLoad = null;
+                await (preload is { IsFaulted: false } ? preload : _tweakService.LoadWithStatesAsync());
                 ApplyRiskFilter();
                 NotifyMainWindowBadgeUpdate();
                 LoadCustomTweaks();
