@@ -363,15 +363,6 @@
   <data name="AboutPageWebsiteSupport" xml:space="preserve">
     <value>网站和支持</value>
   </data>
-  <data name="AboutPageBeforeUninstall" xml:space="preserve">
-    <value>卸载之前</value>
-  </data>
-  <data name="AboutPageBeforeUninstallText" xml:space="preserve">
-    <value>卸载 TweakHub 只会删除应用，不会撤销它对 Windows 所做的更改。请先在 TweakHub 中还原调整、策略、服务和驱动程序。备份、日志和下载的工具保留在 %LOCALAPPDATA%\TweakHub；驱动程序备份保留在 %PROGRAMDATA%\TweakHub-DriverBackups（Tron 副本位于 %PROGRAMDATA%\TweakHub-Tron-*）。不再需要还原时，请自行删除这些文件夹。</value>
-  </data>
-  <data name="AboutPageStoreUpdates" xml:space="preserve">
-    <value>更新通过 Microsoft Store 提供。“检查更新”会打开 TweakHub 在应用商店中的页面。</value>
-  </data>
   <data name="ProfileImportedSummary" xml:space="preserve">
     <value>配置文件已导入：{0} 个脚本、{1} 个调整项、{2} 个工具和 {3} 个操作手册。恢复副本：{4}</value>
   </data>
@@ -444,12 +435,6 @@ TweakHub 现在将重新启动。</value>
   <data name="PreviousDataKept" xml:space="preserve">
     <value>未导入，因为此副本已有自己需要撤销的更改：{0}。请先在这里还原它们，然后再次导入以迁移旧数据。</value>
   </data>
-  <data name="StoreRegistryBlocked" xml:space="preserve">
-    <value>Microsoft Store 版 TweakHub 无法更改“{0}”。自定义调整和剧本只能使用文档中列出的注册表位置：https://primebuild.website/apps/tweakhub/store-justification/</value>
-  </data>
-  <data name="StoreCustomScriptsLimited" xml:space="preserve">
-    <value>在 Microsoft Store 版中，你自己的脚本在没有管理员权限的情况下运行，剧本包不能添加脚本。</value>
-  </data>
   <data name="HardwareReportTitle" xml:space="preserve">
     <value>帮助改进 TweakHub</value>
   </data>
@@ -479,5 +464,50 @@ TweakHub 现在将重新启动。</value>
   </data>
   <data name="Copied" xml:space="preserve">
     <value>已复制</value>
+  </data>
+  <data name="SplashSubtitle" xml:space="preserve">
+    <value>打开前正在读取系统</value>
+  </data>
+  <data name="SplashTweaks" xml:space="preserve">
+    <value>注册表中的调整状态</value>
+  </data>
+  <data name="SplashInterface" xml:space="preserve">
+    <value>界面</value>
+  </data>
+  <data name="SplashReading" xml:space="preserve">
+    <value>正在读取：{0}</value>
+  </data>
+  <data name="SplashSeconds" xml:space="preserve">
+    <value>{0} 秒</value>
+  </data>
+  <data name="SplashStepFailed" xml:space="preserve">
+    <value>将在该部分重试</value>
+  </data>
+  <data name="SplashStartup" xml:space="preserve">
+    <value>启动、数据文件夹和语言</value>
+  </data>
+  <data name="SplashBackups" xml:space="preserve">
+    <value>注册表备份</value>
+  </data>
+  <data name="SplashBackupsDetail" xml:space="preserve">
+    <value>· 已保存 {0} 个</value>
+  </data>
+  <data name="SplashCatalog" xml:space="preserve">
+    <value>调整目录</value>
+  </data>
+  <data name="SplashCatalogDetail" xml:space="preserve">
+    <value>· {1} 个类别中的 {0} 项调整</value>
+  </data>
+  <data name="SplashPower" xml:space="preserve">
+    <value>电源计划和处理器设置</value>
+  </data>
+  <data name="SplashServices" xml:space="preserve">
+    <value>SysMain 和 Windows Search 服务</value>
+  </data>
+  <data name="SplashNetwork" xml:space="preserve">
+    <value>网络适配器</value>
+  </data>
+  <data name="SplashNetworkDetail" xml:space="preserve">
+    <value>· 找到 {0} 个</value>
   </data>
 </root>

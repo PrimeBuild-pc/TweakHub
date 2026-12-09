@@ -1178,12 +1178,27 @@ namespace TweakHub.Services
 
         public async Task RefreshTweakStatesAsync()
         {
-            var (power, stopped, adapters) = await Task.Run(() =>
-                (PowerService.Instance.GetTweakStates(),
-                    new[] { "SysMain", "WSearch" }.Where(IsServiceStopped).ToHashSet(),
-                    NetworkAdapterService.GetAdapters()));
-            foreach (var tweak in TweakCategories.SelectMany(category => category.Tweaks))
+            var power = await ReadPowerStatesAsync();
+            var stopped = await ReadStoppedServicesAsync();
+            var adapters = await ReadAdaptersAsync();
+            ApplyStates(power, stopped, adapters);
+        }
+
+        // The reads behind the tweak states, one at a time so the splash screen can show each.
+        internal static Task<PowerTweakStates> ReadPowerStatesAsync() => Task.Run(PowerService.Instance.GetTweakStates);
+        internal static Task<HashSet<string>> ReadStoppedServicesAsync() =>
+            Task.Run(() => new[] { "SysMain", "WSearch" }.Where(IsServiceStopped).ToHashSet());
+        internal static Task<IReadOnlyList<NetworkAdapter>> ReadAdaptersAsync() => Task.Run(NetworkAdapterService.GetAdapters);
+
+        /// <summary>Sets every tweak's state from the reads above and the registry; reports how many tweaks are done.</summary>
+        internal void ApplyStates(PowerTweakStates power, HashSet<string> stopped, IReadOnlyList<NetworkAdapter> adapters,
+            IProgress<(int Done, int Total)>? progress = null)
+        {
+            var tweaks = TweakCategories.SelectMany(category => category.Tweaks).ToList();
+            var done = 0;
+            foreach (var tweak in tweaks)
             {
+                progress?.Report((done++, tweaks.Count));
                 if (tweak.Applicability is not null)
                     tweak.UnavailableReason = BuildAllows(tweak, enable: false)
                         ? string.Empty : L.Get("Tweaks:WindowsBuildUnavailable");
@@ -1223,6 +1238,7 @@ namespace TweakHub.Services
                     _ => RegistryService.Instance.CheckTweakStatus(tweak)
                 };
             }
+            progress?.Report((tweaks.Count, tweaks.Count));
         }
 
         private static void RefreshNetworkPreset(PerformanceTweak tweak, IReadOnlyList<NetworkAdapter> adapters)

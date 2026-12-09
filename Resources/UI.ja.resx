@@ -363,15 +363,6 @@
   <data name="AboutPageWebsiteSupport" xml:space="preserve">
     <value>Web サイトとサポート</value>
   </data>
-  <data name="AboutPageBeforeUninstall" xml:space="preserve">
-    <value>アンインストールの前に</value>
-  </data>
-  <data name="AboutPageBeforeUninstallText" xml:space="preserve">
-    <value>TweakHub をアンインストールしても削除されるのはアプリだけで、Windows に加えた変更は元に戻りません。先に TweakHub で調整、ポリシー、サービス、ドライバーを復元してください。バックアップ、ログ、ダウンロードしたツールは %LOCALAPPDATA%\TweakHub に、ドライバーのバックアップは %PROGRAMDATA%\TweakHub-DriverBackups に残ります（Tron のコピーは %PROGRAMDATA%\TweakHub-Tron-*）。復元の必要がなくなったら、これらのフォルダーを自分で削除してください。</value>
-  </data>
-  <data name="AboutPageStoreUpdates" xml:space="preserve">
-    <value>更新は Microsoft Store から配信されます。［更新の確認］で Store の TweakHub のページが開きます。</value>
-  </data>
   <data name="ProfileImportedSummary" xml:space="preserve">
     <value>プロファイルをインポートしました: スクリプト {0}、調整 {1}、ツール {2}、プレイブック {3}。復元コピー: {4}</value>
   </data>
@@ -444,12 +435,6 @@ TweakHub を再起動します。</value>
   <data name="PreviousDataKept" xml:space="preserve">
     <value>このコピーにはすでに元に戻す変更があるため、インポートしませんでした: {0}。先にここで復元してから、もう一度インポートすると古いデータを取り込めます。</value>
   </data>
-  <data name="StoreRegistryBlocked" xml:space="preserve">
-    <value>Microsoft Store 版の TweakHub は '{0}' を変更できません。カスタム調整とプレイブックは、文書化されたレジストリの場所のみ使用できます: https://primebuild.website/apps/tweakhub/store-justification/</value>
-  </data>
-  <data name="StoreCustomScriptsLimited" xml:space="preserve">
-    <value>Microsoft Store 版では、独自のスクリプトは管理者権限なしで実行され、プレイブック パッケージにスクリプトを追加することはできません。</value>
-  </data>
   <data name="HardwareReportTitle" xml:space="preserve">
     <value>TweakHub の改善に協力する</value>
   </data>
@@ -479,5 +464,50 @@ TweakHub を再起動します。</value>
   </data>
   <data name="Copied" xml:space="preserve">
     <value>コピー済み</value>
+  </data>
+  <data name="SplashSubtitle" xml:space="preserve">
+    <value>起動前にシステムを読み取っています</value>
+  </data>
+  <data name="SplashTweaks" xml:space="preserve">
+    <value>レジストリ内の調整の状態</value>
+  </data>
+  <data name="SplashInterface" xml:space="preserve">
+    <value>インターフェイス</value>
+  </data>
+  <data name="SplashReading" xml:space="preserve">
+    <value>読み取り中: {0}</value>
+  </data>
+  <data name="SplashSeconds" xml:space="preserve">
+    <value>{0} 秒</value>
+  </data>
+  <data name="SplashStepFailed" xml:space="preserve">
+    <value>セクションで再試行します</value>
+  </data>
+  <data name="SplashStartup" xml:space="preserve">
+    <value>起動、データフォルダー、言語</value>
+  </data>
+  <data name="SplashBackups" xml:space="preserve">
+    <value>レジストリのバックアップ</value>
+  </data>
+  <data name="SplashBackupsDetail" xml:space="preserve">
+    <value>· {0} 件保存済み</value>
+  </data>
+  <data name="SplashCatalog" xml:space="preserve">
+    <value>調整のカタログ</value>
+  </data>
+  <data name="SplashCatalogDetail" xml:space="preserve">
+    <value>· {1} カテゴリに {0} 件の調整</value>
+  </data>
+  <data name="SplashPower" xml:space="preserve">
+    <value>電源プランとプロセッサの設定</value>
+  </data>
+  <data name="SplashServices" xml:space="preserve">
+    <value>SysMain と Windows Search サービス</value>
+  </data>
+  <data name="SplashNetwork" xml:space="preserve">
+    <value>ネットワーク アダプター</value>
+  </data>
+  <data name="SplashNetworkDetail" xml:space="preserve">
+    <value>· {0} 個検出</value>
   </data>
 </root>

@@ -98,7 +98,6 @@ namespace TweakHub.Services
                 foreach (var change in changes)
                 {
                     ValidateLocation(change.KeyPath, change.ValueName);
-                    StoreRegistryPolicy.EnsureReachesWindows(change.KeyPath);
                     if (!locations.Add(BackupKey(change.KeyPath, change.ValueName)))
                         throw new ArgumentException("A registry operation must specify each value once.");
                     var previous = ReadBackup(change.KeyPath, change.ValueName);
@@ -536,7 +535,6 @@ namespace TweakHub.Services
             try
             {
                 ValidateLocation(keyPath, valueName);
-                StoreRegistryPolicy.EnsureReachesWindows(keyPath);
                 var kind = explicitKind ?? (value is null ? RegistryValueKind.String : GetValueKind(value));
                 if (RequiresElevation(keyPath) && !Elevation.IsAdministrator)
                     return RunElevatedReg(value is null ? "delete" : "add", keyPath, valueName, value, kind);

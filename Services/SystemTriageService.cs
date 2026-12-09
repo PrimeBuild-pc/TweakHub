@@ -552,8 +552,7 @@ public sealed class SystemTriageService
         };
         var subKey = key[(key.IndexOf('\\') + 1)..];
         if (key.StartsWith("HKLM", StringComparison.OrdinalIgnoreCase)) return ("LocalMachine", subKey, value);
-        // Store build: user entries change through the elevated child (outside the package), so name this user's hive.
-        return StoreDistribution.IsStoreBuild ? ("Users", PowerShellService.CurrentUserSid + "\\" + subKey, value) : ("CurrentUser", subKey, value);
+        return ("CurrentUser", subKey, value);
     }
 
     private static string StartupFile(StartupEntry entry)
@@ -819,13 +818,13 @@ public sealed class SystemTriageService
     /// <summary>Deletes the entry; the same script saves its backup first.</summary>
     public async Task DeleteAsync(StartupEntry entry)
     {
-        var result = await PowerShellService.Instance.ExecuteScriptAsync(BuildDeleteScript(entry, NewBackup(entry)), entry.DeleteNeedsAdministrator || StoreDistribution.IsStoreBuild, TimeSpan.FromMinutes(2));
+        var result = await PowerShellService.Instance.ExecuteScriptAsync(BuildDeleteScript(entry, NewBackup(entry)), entry.DeleteNeedsAdministrator, TimeSpan.FromMinutes(2));
         if (!result.Success) throw new InvalidOperationException(ErrorText(result));
     }
 
     public async Task RestoreAsync(StartupBackup backup)
     {
-        var result = await PowerShellService.Instance.ExecuteScriptAsync(BuildRestoreScript(backup), backup.Entry.DeleteNeedsAdministrator || StoreDistribution.IsStoreBuild, TimeSpan.FromMinutes(2));
+        var result = await PowerShellService.Instance.ExecuteScriptAsync(BuildRestoreScript(backup), backup.Entry.DeleteNeedsAdministrator, TimeSpan.FromMinutes(2));
         if (!result.Success) throw new InvalidOperationException(ErrorText(result));
         if (!backup.Machine) File.Delete(System.IO.Path.Combine(BackupFolder, ValidId(backup.Id) + ".json"));
     }

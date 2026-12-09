@@ -363,15 +363,6 @@ Instalado: {1}
   <data name="AboutPageWebsiteSupport" xml:space="preserve">
     <value>Sitio web y soporte</value>
   </data>
-  <data name="AboutPageBeforeUninstall" xml:space="preserve">
-    <value>Antes de desinstalar</value>
-  </data>
-  <data name="AboutPageBeforeUninstallText" xml:space="preserve">
-    <value>Desinstalar TweakHub elimina la aplicación, no los cambios que hizo en Windows. Restaura primero desde TweakHub los ajustes, directivas, servicios y controladores. Las copias de seguridad, registros y herramientas descargadas quedan en %LOCALAPPDATA%\TweakHub; las copias de controladores quedan en %PROGRAMDATA%\TweakHub-DriverBackups (y las copias de Tron en %PROGRAMDATA%\TweakHub-Tron-*). Elimina estas carpetas tú mismo cuando ya no necesites restaurar nada.</value>
-  </data>
-  <data name="AboutPageStoreUpdates" xml:space="preserve">
-    <value>Las actualizaciones llegan desde Microsoft Store. Buscar actualizaciones abre la página de TweakHub en la Store.</value>
-  </data>
   <data name="ProfileImportedSummary" xml:space="preserve">
     <value>Perfil importado: {0} scripts, {1} ajustes, {2} herramientas y {3} playbooks. Copia de recuperación: {4}</value>
   </data>
@@ -444,12 +435,6 @@ Ahora TweakHub se reiniciará.</value>
   <data name="PreviousDataKept" xml:space="preserve">
     <value>No se importaron porque esta copia ya tiene cambios propios que deshacer: {0}. Restáuralos primero aquí y vuelve a importar para traer los antiguos.</value>
   </data>
-  <data name="StoreRegistryBlocked" xml:space="preserve">
-    <value>La edición de Microsoft Store de TweakHub no puede cambiar '{0}'. Los ajustes personalizados y los playbooks solo pueden usar las ubicaciones del registro documentadas: https://primebuild.website/apps/tweakhub/store-justification/</value>
-  </data>
-  <data name="StoreCustomScriptsLimited" xml:space="preserve">
-    <value>En la edición de Microsoft Store, tus propios scripts se ejecutan sin derechos de administrador y los paquetes de playbook no pueden añadir scripts.</value>
-  </data>
   <data name="HardwareReportTitle" xml:space="preserve">
     <value>Ayuda a mejorar TweakHub</value>
   </data>
@@ -479,5 +464,50 @@ Ahora TweakHub se reiniciará.</value>
   </data>
   <data name="Copied" xml:space="preserve">
     <value>Copiado</value>
+  </data>
+  <data name="SplashSubtitle" xml:space="preserve">
+    <value>Leyendo el sistema antes de abrir</value>
+  </data>
+  <data name="SplashTweaks" xml:space="preserve">
+    <value>Estado de los ajustes en el registro</value>
+  </data>
+  <data name="SplashInterface" xml:space="preserve">
+    <value>Interfaz</value>
+  </data>
+  <data name="SplashReading" xml:space="preserve">
+    <value>Leyendo: {0}</value>
+  </data>
+  <data name="SplashSeconds" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="SplashStepFailed" xml:space="preserve">
+    <value>Se reintentará en la sección</value>
+  </data>
+  <data name="SplashStartup" xml:space="preserve">
+    <value>Inicio, carpeta de datos e idioma</value>
+  </data>
+  <data name="SplashBackups" xml:space="preserve">
+    <value>Copias de seguridad del registro</value>
+  </data>
+  <data name="SplashBackupsDetail" xml:space="preserve">
+    <value>· {0} guardadas</value>
+  </data>
+  <data name="SplashCatalog" xml:space="preserve">
+    <value>Catálogo de ajustes</value>
+  </data>
+  <data name="SplashCatalogDetail" xml:space="preserve">
+    <value>· {0} ajustes en {1} categorías</value>
+  </data>
+  <data name="SplashPower" xml:space="preserve">
+    <value>Plan de energía y ajustes del procesador</value>
+  </data>
+  <data name="SplashServices" xml:space="preserve">
+    <value>Servicios SysMain y Windows Search</value>
+  </data>
+  <data name="SplashNetwork" xml:space="preserve">
+    <value>Adaptadores de red</value>
+  </data>
+  <data name="SplashNetworkDetail" xml:space="preserve">
+    <value>· {0} encontrados</value>
   </data>
 </root>

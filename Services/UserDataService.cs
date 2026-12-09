@@ -321,8 +321,6 @@ public sealed class UserDataService
             || script.RunLabel.Length > CustomScript.MaxRunLabelLength || script.RunLabel.Any(char.IsControl)
             || script.Description.Length > CustomScript.MaxDescriptionLength
             || !Enum.IsDefined(script.Language)) throw new InvalidDataException(L.Get("UI:ProfileInvalid"));
-        if (StoreDistribution.IsStoreBuild && script.RequiresAdministrator)
-            throw new InvalidDataException(L.Get("UI:StoreCustomScriptsLimited"));
     }
 
     public static void ValidateWingetId(string id)
@@ -351,7 +349,6 @@ public sealed class UserDataService
         try
         {
             RegistryService.ValidateLocation(tweak.RegistryPath, tweak.RegistryKey);
-            StoreRegistryPolicy.EnsureCustomAllowed(tweak.RegistryPath, tweak.RegistryKey);
             _ = RegistryService.ParseData(tweak.ValueType, tweak.Data, out _);
         }
         // Imports only expect InvalidDataException; anything else would reach the crash handler.

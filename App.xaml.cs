@@ -70,7 +70,9 @@ public partial class App : Application
                 return;
             }
             L.Initialize(UserDataService.Instance.LoadAppearance().Language);
+            var backups = Stopwatch.StartNew();
             RegistryService.Instance.Initialize();
+            Views.SplashWindow.BackupsRead = backups.Elapsed;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException or TypeInitializationException)
         {
@@ -95,8 +97,8 @@ public partial class App : Application
         ThemeManager.Current.ActualAccentColorChanged += SystemAccentColorChanged;
         DispatcherUnhandledException += App_DispatcherUnhandledException;
         base.OnStartup(e);
-        MainWindow = new MainWindow();
-        MainWindow.Show();
+        // Feedback from the first moment: the main window takes a few seconds to read the tweaks and build.
+        new Views.SplashWindow().Show();
     }
 
     /// <summary>Brings the TweakHub that holds the data folder to the front; true when one is running.</summary>
