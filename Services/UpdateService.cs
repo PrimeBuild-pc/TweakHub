@@ -28,13 +28,6 @@ public sealed class UpdateService
 
     public async Task CheckAndPromptAsync(Window owner, bool showNoUpdate, CancellationToken cancellationToken = default)
     {
-        if (StoreDistribution.IsStoreBuild)
-        {
-            if (showNoUpdate)
-                Process.Start(new ProcessStartInfo("ms-windows-store://pdp/?productid=9P5R2R5TRKL3") { UseShellExecute = true });
-            return;
-        }
-
         var accepted = false;
         ProgressWindow? progressWindow = null;
         try

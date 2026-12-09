@@ -11,22 +11,17 @@ public static class AppDataPath
     private static readonly Lazy<string> UndoScope = new(ReadUndoScope);
     internal const string UndoDirectoryName = "Undo";
 
-    // Store payloads are immutable. Keep writable data and downloaded tools outside WindowsApps.
-    public static string RootPath { get; } = StoreDistribution.IsStoreBuild
-        ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TweakHub", "Store")
-        : AppContext.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar);
+    public static string RootPath { get; } = AppContext.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar);
     public static string AppsPath { get; } = Path.Combine(RootPath, "Apps");
-    public static string MachinePath { get; } = StoreDistribution.IsStoreBuild
-        ? Path.Combine(RootPath, "Machine")
-        : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TweakHub");
-    public static bool IsPortable { get; } = !StoreDistribution.IsStoreBuild && File.Exists(Path.Combine(RootPath, "portable.flag"));
-    public static string BasePath { get; } = StoreDistribution.IsStoreBuild || IsPortable
+    public static string MachinePath { get; } = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TweakHub");
+    public static bool IsPortable { get; } = File.Exists(Path.Combine(RootPath, "portable.flag"));
+    public static string BasePath { get; } = IsPortable
         ? Path.Combine(RootPath, "Data")
         : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "TweakHub");
 
-    internal static string TemporaryFilePrefix => StoreDistribution.IsStoreBuild || IsPortable ? "TweakHub-" : "TweakHub-Installed-";
+    internal static string TemporaryFilePrefix => IsPortable ? "TweakHub-" : "TweakHub-Installed-";
 
-    internal static string TemporaryDirectory => StoreDistribution.IsStoreBuild || IsPortable
+    internal static string TemporaryDirectory => IsPortable
         ? Path.GetTempPath()
         : Path.Combine(MachinePath, "Temp");
 

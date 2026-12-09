@@ -196,7 +196,7 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
-                            <TextBlock x:Name="UpdatesDescriptionText" Text="{loc:Loc UI:AboutPageTweakHubChecksGitHubReleasesWhen}" Style="{StaticResource DescriptionTextStyle}"/>
+                            <TextBlock Text="{loc:Loc UI:AboutPageTweakHubChecksGitHubReleasesWhen}" Style="{StaticResource DescriptionTextStyle}"/>
                             <TextBlock x:Name="UpdateStatusText" Style="{StaticResource DescriptionTextStyle}" Margin="0,4,0,0"/>
                         </StackPanel>
                         <Button x:Name="CheckForUpdatesButton" Grid.Column="1" VerticalAlignment="Center"
@@ -204,13 +204,6 @@
                                 Style="{StaticResource ModernButtonStyle}" Click="CheckForUpdates_Click"/>
                     </Grid>
                 </Border>
-
-                <StackPanel x:Name="BeforeUninstallSection" Visibility="Collapsed">
-                    <TextBlock Text="{loc:Loc UI:AboutPageBeforeUninstall}" Style="{StaticResource SettingsGroupHeaderStyle}"/>
-                    <Border Style="{StaticResource SettingsRowStyle}">
-                        <TextBlock Text="{loc:Loc UI:AboutPageBeforeUninstallText}" Style="{StaticResource DescriptionTextStyle}"/>
-                    </Border>
-                </StackPanel>
 
                 <TextBlock x:Name="VersionText" Style="{StaticResource SettingsGroupHeaderStyle}"/>
                 <Border Style="{StaticResource SettingsRowStyle}">
