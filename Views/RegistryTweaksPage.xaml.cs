@@ -302,11 +302,6 @@ namespace TweakHub.Views
                 var message = L.Format("Tweaks:AppliedCount", reverted.Count - failed.Count);
                 if (failed.Count > 0) message += "\n" + L.Format("Tweaks:FailedCount", failed.Count) + ": " + string.Join(", ", failed);
                 await AppDialog.ShowAsync(Window.GetWindow(this), L.Get("Tweaks:RevertedTweaksTitle"), message);
-                if (reverted.Any(tweak => tweak.RequiresRestart) && !_tweakService.RestartNoticeShownThisSession)
-                {
-                    _tweakService.RestartNoticeShownThisSession = true;
-                    await AppDialog.ShowRestartRequiredAsync(Window.GetWindow(this), L.Get("Tweaks:SomeChangesRequireRestart"));
-                }
             }
             catch (Exception ex)
             {
@@ -534,18 +529,7 @@ namespace TweakHub.Views
                 await AppDialog.ShowWarningAsync(Window.GetWindow(this), tweak.Name, conflict);
                 return;
             }
-            // Turning a tweak off restores the captured original, so only applying it needs the risk warning.
-            if (targetState && tweak.RiskLevel >= 3 && !await AppDialog.ConfirmAsync(
-                    Window.GetWindow(this),
-                    L.Get("Tweaks:HighRiskWarning"),
-                    L.Format("Tweaks:HighRiskMessage", tweak.RiskLevel, tweak.Description),
-                    L.Get("Tweaks:Apply"),
-                    L.Get("Tweaks:Cancel")))
-            {
-                RevertToggle(toggle, tweak, !targetState);
-                return;
-            }
-
+            // No per-toggle dialogs: the risk level and the restart icon are shown on every tweak, and it can be turned off again.
             if (targetState && tweak.Type == TweakType.NetworkAdapter && !await ChooseNetworkAdaptersAsync())
             {
                 RevertToggle(toggle, tweak, !targetState);
@@ -572,12 +556,6 @@ namespace TweakHub.Views
                 else
                 {
                     NotifyMainWindowBadgeUpdate();
-                    if (tweak.RequiresRestart && !_tweakService.RestartNoticeShownThisSession)
-                    {
-                        _tweakService.RestartNoticeShownThisSession = true;
-                        await AppDialog.ShowRestartRequiredAsync(
-                            Window.GetWindow(this), L.Get("Tweaks:RestartForChanges"));
-                    }
                 }
             }
             catch (Exception ex)
@@ -728,7 +706,6 @@ namespace TweakHub.Views
 
             var applied = 0;
             var failed = 0;
-            var requiresRestart = false;
 
             if (updateNeedsChange)
             {
@@ -749,11 +726,7 @@ namespace TweakHub.Views
                 try
                 {
                     var success = await _tweakService.ApplyTweakAsync(tweak, true);
-                    if (success)
-                    {
-                        applied++;
-                        if (tweak.RequiresRestart) requiresRestart = true;
-                    }
+                    if (success) applied++;
                     else failed++;
                 }
                 catch
@@ -771,13 +744,6 @@ namespace TweakHub.Views
             var message = L.Format("Tweaks:AppliedCount", applied);
             if (failed > 0)
                 message += "\n" + L.Format("Tweaks:FailedCount", failed);
-
-            if (requiresRestart && !_tweakService.RestartNoticeShownThisSession)
-            {
-                _tweakService.RestartNoticeShownThisSession = true;
-                await AppDialog.ShowRestartRequiredAsync(
-                    Window.GetWindow(this), L.Get("Tweaks:SomeChangesRequireRestart"));
-            }
 
             await AppDialog.ShowAsync(Window.GetWindow(this), L.Get("Tweaks:TweaksApplied"), message);
             NotifyMainWindowBadgeUpdate();
