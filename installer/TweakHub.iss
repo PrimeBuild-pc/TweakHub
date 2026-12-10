@@ -63,7 +63,7 @@ polish.LaunchApp=Uruchom {#MyAppName}
 polish.RemoveData=Odinstalowanie TweakHub usuwa ustawienia, playbooki i lokalne kopie zapasowe do przywracania zmian dla tego konta. Przed kontynuowaniem przywróć zmiany w systemie Windows, które chcesz cofnąć, i wyeksportuj dane, które chcesz zachować.
 
 [Tasks]
-Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
+Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
 
 [Files]
 Source: "..\publish-standalone\*"; DestDir: "{app}"; Excludes: "portable.flag,Data\*"; Flags: ignoreversion recursesubdirs createallsubdirs
