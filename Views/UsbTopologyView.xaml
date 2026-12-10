@@ -9,9 +9,9 @@
                 <Button Content="{loc:Loc Devices:UsbExport}" Click="Export_Click" Margin="0,0,6,4"/>
                 <Button x:Name="Identify" Content="{loc:Loc Devices:UsbIdentify}" Click="Identify_Click" Margin="0,0,6,4" IsEnabled="False"/>
                 <TextBox x:Name="Filter" Width="210" TextChanged="Filter_Changed" AutomationProperties.Name="{loc:Loc Tools:SearchTools}" Margin="0,0,6,4"/>
-                <CheckBox x:Name="TreeMode" Content="{loc:Loc Devices:UsbTreeView}" Click="View_Changed" Margin="6,0,12,4" VerticalAlignment="Center"/>
-                <CheckBox x:Name="AllPorts" Content="{loc:Loc Devices:UsbAllPorts}" Click="View_Changed" Margin="0,0,12,4" VerticalAlignment="Center"/>
-                <CheckBox x:Name="HighlightRecommendedPort" Content="{loc:Loc Devices:UsbHighlightRecommended}" Click="View_Changed" Margin="0,0,6,4" VerticalAlignment="Center"/>
+                <CheckBox x:Name="TreeMode" Content="{loc:Loc Devices:UsbTreeView}" Checked="View_Changed" Unchecked="View_Changed" Margin="6,0,12,4" VerticalAlignment="Center"/>
+                <CheckBox x:Name="AllPorts" Content="{loc:Loc Devices:UsbAllPorts}" Checked="View_Changed" Unchecked="View_Changed" Margin="0,0,12,4" VerticalAlignment="Center"/>
+                <CheckBox x:Name="HighlightRecommendedPort" Content="{loc:Loc Devices:UsbHighlightRecommended}" Checked="View_Changed" Unchecked="View_Changed" Margin="0,0,6,4" VerticalAlignment="Center"/>
             </WrapPanel>
             <StackPanel x:Name="ControllerSummary" Orientation="Horizontal" Margin="0,6,0,3" Visibility="Collapsed">
                 <TextBlock x:Name="ControllerCount" FontSize="24" FontWeight="SemiBold" VerticalAlignment="Center"
