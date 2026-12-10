@@ -963,7 +963,7 @@ La rimozione non si può annullare da TweakHub. Un dispositivo rimosso torna sol
   <data name="UsbTopologyTitle" xml:space="preserve"><value>Topologia USB</value></data>
   <data name="UsbExport" xml:space="preserve"><value>Esporta diagnostica USB</value></data>
   <data name="UsbControllerCountLabel" xml:space="preserve"><value>Controller USB di Windows</value></data>
-  <data name="UsbTopologySummary" xml:space="preserve"><value>I numeri identificano porte logiche degli hub. Le prese fisiche richiedono una verifica sul PC.</value></data>
+  <data name="UsbTopologySummary" xml:space="preserve"><value>Ogni riquadro è una presa: le metà USB 2 e USB 3 sono unite quando il driver dell'hub le indica. Il collegamento a CPU o chipset è dedotto dalla gerarchia PCI; le posizioni sono quelle dichiarate dalla scheda madre.</value></data>
   <data name="UsbSelectionHint" xml:space="preserve"><value>Seleziona un dispositivo per vedere velocità negoziata e stato del collegamento.</value></data>
   <data name="CompanionPorts" xml:space="preserve"><value>Porte {0} + {1}</value></data>
   <data name="UsbDeclaredLocation" xml:space="preserve"><value>Posizione dichiarata dalla scheda madre: {0}</value></data>
@@ -980,6 +980,15 @@ La rimozione non si può annullare da TweakHub. Un dispositivo rimosso torna sol
   <data name="UsbMaxPower" xml:space="preserve"><value>Corrente massima richiesta: {0} mA (dichiarata dal dispositivo, non il consumo)</value></data>
   <data name="UsbRecommended" xml:space="preserve"><value>Consigliata</value></data>
   <data name="UsbRecommendedReason" xml:space="preserve"><value>Porta libera consigliata. {0}; {1} dispositivi audio/video sullo stesso controller. Il collegamento è dedotto: nessun guadagno di latenza è garantito.</value></data>
+  <data name="UsbTreeView" xml:space="preserve"><value>Vista ad albero</value></data>
+  <data name="UsbAllPorts" xml:space="preserve"><value>Mostra tutte le porte</value></data>
+  <data name="UsbBehindHub" xml:space="preserve"><value>Dietro un hub</value></data>
+  <data name="UsbInferredShort" xml:space="preserve"><value>{0} (dedotto)</value></data>
+  <data name="UsbInternalShort" xml:space="preserve"><value>Interna</value></data>
+  <data name="UsbLocationShort" xml:space="preserve"><value>{0} (dichiarata)</value></data>
+  <data name="UsbPollingShort" xml:space="preserve"><value>{0} Hz dichiarati</value></data>
+  <data name="UsbAudioVideoShort" xml:space="preserve"><value>Audio/video</value></data>
+  <data name="UsbMaxPowerShort" xml:space="preserve"><value>max {0} mA</value></data>
   <data name="LogicalPort" xml:space="preserve"><value>Porta logica {0}</value></data>
   <data name="EmptyPort" xml:space="preserve"><value>Libera</value></data>
   <data name="UnknownUsbPath" xml:space="preserve"><value>Parent non disponibile</value></data>

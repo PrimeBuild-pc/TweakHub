@@ -9,6 +9,8 @@
                 <Button Content="{loc:Loc Devices:UsbExport}" Click="Export_Click" Margin="0,0,6,4"/>
                 <Button x:Name="Identify" Content="{loc:Loc Devices:UsbIdentify}" Click="Identify_Click" Margin="0,0,6,4" IsEnabled="False"/>
                 <TextBox x:Name="Filter" Width="210" TextChanged="Filter_Changed" AutomationProperties.Name="{loc:Loc Tools:SearchTools}" Margin="0,0,6,4"/>
+                <CheckBox x:Name="TreeMode" Content="{loc:Loc Devices:UsbTreeView}" Click="View_Changed" Margin="6,0,12,4" VerticalAlignment="Center"/>
+                <CheckBox x:Name="AllPorts" Content="{loc:Loc Devices:UsbAllPorts}" Click="View_Changed" Margin="0,0,6,4" VerticalAlignment="Center"/>
             </WrapPanel>
             <StackPanel x:Name="ControllerSummary" Orientation="Horizontal" Margin="0,6,0,3" Visibility="Collapsed">
                 <TextBlock x:Name="ControllerCount" FontSize="24" FontWeight="SemiBold" VerticalAlignment="Center"
@@ -17,6 +19,7 @@
             </StackPanel>
             <TextBlock x:Name="Summary" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"
                        Style="{StaticResource DescriptionTextStyle}"/>
+            <WrapPanel x:Name="Legend" Margin="0,6,0,0"/>
         </StackPanel>
         <Border DockPanel.Dock="Bottom" Margin="0,10,0,0" Padding="12,10" CornerRadius="6"
                 Background="{DynamicResource CardBrush}" BorderBrush="{DynamicResource SystemControlBorderBaseLowBrush}" BorderThickness="1">
@@ -33,8 +36,27 @@
                 </WrapPanel>
             </StackPanel>
         </Border>
-        <Border Padding="6,4" CornerRadius="6" BorderBrush="{DynamicResource SystemControlBorderBaseLowBrush}" BorderThickness="1">
-            <TreeView x:Name="Tree" SelectedItemChanged="Selection_Changed" AutomationProperties.Name="{loc:Loc Devices:UsbTopologyTitle}"/>
-        </Border>
+        <Grid>
+            <Border x:Name="TreeBorder" Padding="6,4" CornerRadius="6" BorderBrush="{DynamicResource SystemControlBorderBaseLowBrush}" BorderThickness="1"
+                    Visibility="Collapsed">
+                <TreeView x:Name="Tree" SelectedItemChanged="Selection_Changed" AutomationProperties.Name="{loc:Loc Devices:UsbTopologyTitle}"/>
+            </Border>
+            <Border CornerRadius="6" BorderBrush="{DynamicResource SystemControlBorderBaseLowBrush}" BorderThickness="1" x:Name="MapBorder">
+                <ScrollViewer x:Name="MapScroll" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Focusable="False">
+                    <Grid Margin="12">
+                        <Canvas x:Name="MapLines" IsHitTestVisible="False"/>
+                        <Grid x:Name="MapContent" SizeChanged="MapContent_SizeChanged" AutomationProperties.Name="{loc:Loc Devices:UsbTopologyTitle}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="56"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel x:Name="MapSources" VerticalAlignment="Center"/>
+                            <StackPanel x:Name="MapControllers" Grid.Column="2" Grid.IsSharedSizeScope="True"/>
+                        </Grid>
+                    </Grid>
+                </ScrollViewer>
+            </Border>
+        </Grid>
     </DockPanel>
 </UserControl>

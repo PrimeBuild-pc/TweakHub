@@ -46,7 +46,7 @@ public class LocalizationTests
     // Names and technical terms that stay in English, for every language or (with "culture/") for one.
     private static readonly HashSet<string> SameAsEnglish =
     [
-        "pl/Devices:LinkKindNvme", "pl/Scripts:Administrator",
+        "pl/Devices:LinkKindNvme", "it/Devices:UsbAudioVideoShort", "pl/Scripts:Administrator",
         "UI:MainWindowTweakHubWindows11TweakUtility", "Scripts:PowerShellFilter", "Scripts:ctt_winutil_Name", "Scripts:CmdBatch",
         "Security:SafetyScannerTitle", "Security:StartupActiveSetup", "Security:StartupAppInit", "Security:StartupWinlogon",
         "Security:TabDefender", "Security:CheckUpdates", "Security:CheckAntivirus", "Security:CheckFirewall", "Devices:LinkKindNvme",

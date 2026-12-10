@@ -121,6 +121,7 @@ public sealed class ThemeService : INotifyPropertyChanged
             SetBrush(app, "SuccessBrush", highlight);
             SetBrush(app, "SuccessForegroundBrush", highlightText);
             SetBrush(app, "WarningBrush", windowText);
+            SetBrush(app, "InfoBrush", SystemColors.HotTrackColor);
             SetBrush(app, "WarningForegroundBrush", window);
             SetBrush(app, "DangerBrush", highlight);
             SetBrush(app, "DangerForegroundBrush", highlightText);
@@ -183,6 +184,7 @@ public sealed class ThemeService : INotifyPropertyChanged
             SetBrush(app, "SuccessBrush", success);
             SetBrush(app, "SuccessForegroundBrush", GetContrastingForeground(success));
             SetBrush(app, "WarningBrush", warning);
+            SetBrush(app, "InfoBrush", _isDark ? Color.FromRgb(96, 205, 255) : Color.FromRgb(0, 95, 184));
             SetBrush(app, "WarningForegroundBrush", GetContrastingForeground(warning));
             SetBrush(app, "DangerBrush", danger);
             SetBrush(app, "DangerForegroundBrush", GetContrastingForeground(danger));
