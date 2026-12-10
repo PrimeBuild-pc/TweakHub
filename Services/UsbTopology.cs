@@ -16,6 +16,8 @@ internal sealed class UsbTopology
         public bool TypeC { get; set; }
         /// <summary>"Internal" for ports that are not user-connectable, else the panel the motherboard declares (Back, Front…).</summary>
         public string? Location { get; set; }
+        /// <summary>Polling interval the device declares in its endpoints (not measured); kept for input devices only.</summary>
+        public int? DeclaredPollingMicroseconds { get; set; }
         /// <summary>Key and number of the other half (USB 2 or USB 3) of the same connector, merged into this node.</summary>
         public string? CompanionKey { get; set; }
         public int? CompanionPort { get; set; }
@@ -37,6 +39,7 @@ internal sealed class UsbTopology
             Location == "Internal" ? L.Get("Devices:UsbPortInternal")
                 : Location is { } panel ? L.Format("Devices:UsbDeclaredLocation", L.Get($"Devices:UsbPanel{panel}")) : null,
             TypeC ? L.Get("Devices:UsbTypeC") : null,
+            DeclaredPollingMicroseconds is { } polling ? L.Format("Devices:UsbDeclaredPolling", 1_000_000 / polling, polling) : null,
             ConnectionStatus is > 1 ? $"USB_CONNECTION_STATUS = {ConnectionStatus}" : null
         }.Where(s => !string.IsNullOrEmpty(s)));
     }
@@ -123,7 +126,12 @@ internal sealed class UsbTopology
             var d = live[id];
             if (controllers.Contains(id)) { result.Roots.Add(node); continue; }
             if (!nodes.TryGetValue(d.Parent, out var parent) || HasCycle(d, live)) { partial.Children.Add(node); continue; }
-            if (Hub(live[d.Parent]) && d.Address > 0) parent = Port(parent, d.Address, null);
+            if (Hub(live[d.Parent]) && d.Address > 0)
+            {
+                parent = Port(parent, d.Address, null);
+                if (node.Check?.Kind == UsbKind.Input)
+                    node.DeclaredPollingMicroseconds = states.FirstOrDefault(s => s.Port == d.Address && s.Hub.Equals(d.Parent, StringComparison.OrdinalIgnoreCase))?.PollingMicroseconds;
+            }
             parent.Children.Add(node);
         }
         if (partial.Children.Count > 0) result.Roots.Add(partial);
@@ -207,7 +215,7 @@ internal sealed class UsbTopology
 
     public string Export()
     {
-        object Anonymous(Node n) => new { n.Kind, n.Port, companionPort = n.CompanionPort, userConnectable = n.UserConnectable, location = n.Location,
+        object Anonymous(Node n) => new { n.Kind, n.Port, companionPort = n.CompanionPort, userConnectable = n.UserConnectable, location = n.Location, declaredPollingMicroseconds = n.DeclaredPollingMicroseconds,
             typeC = n.Kind == "port" ? n.TypeC : (bool?)null, connectionStatus = n.ConnectionStatus is >= 0 ? n.ConnectionStatus : null, speedClass = n.Check?.Speed?.Speed,
             superSpeedPlus = n.Check?.Speed?.SuperSpeedPlus, finding = n.Finding,
             evidence = n.Finding == "UsbSharedHub" ? "PnP parent and device roles"

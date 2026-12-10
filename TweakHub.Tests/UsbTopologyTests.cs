@@ -249,4 +249,51 @@ public class UsbTopologyTests
             Assert.That(topology.Export(), Does.Contain("\"location\": \"Back\""));
         });
     }
+
+    private static byte[] ConnectionInfo(int speed, params (int Address, int Attributes, int Interval)[] pipes)
+    {
+        var info = new byte[512];
+        info[23] = (byte)speed;
+        BitConverter.GetBytes(pipes.Length).CopyTo(info, 27);
+        for (var i = 0; i < pipes.Length; i++)
+        {
+            var at = 35 + i * 11;
+            (info[at], info[at + 1], info[at + 2], info[at + 3], info[at + 6]) = (7, 5, (byte)pipes[i].Address, (byte)pipes[i].Attributes, (byte)pipes[i].Interval);
+        }
+        return info;
+    }
+
+    [Test]
+    public void ReadsTheShortestDeclaredInterruptInInterval()
+    {
+        var highSpeedMouse = ConnectionInfo(2, (0x01, 3, 1), (0x82, 2, 0), (0x83, 3, 4), (0x81, 3, 1));
+        Assert.Multiple(() =>
+        {
+            Assert.That(UsbSpeedService.PollingMicroseconds(highSpeedMouse, 512), Is.EqualTo(125));
+            Assert.That(UsbSpeedService.PollingMicroseconds(ConnectionInfo(1, (0x81, 3, 1)), 512), Is.EqualTo(1000));
+            Assert.That(UsbSpeedService.PollingMicroseconds(ConnectionInfo(3, (0x81, 3, 4)), 512), Is.EqualTo(1000));
+            // OUT, bulk, bInterval 0 and an out-of-range high-speed bInterval declare nothing.
+            Assert.That(UsbSpeedService.PollingMicroseconds(ConnectionInfo(2, (0x01, 3, 1), (0x81, 2, 1), (0x82, 3, 0), (0x83, 3, 17)), 512), Is.Null);
+            Assert.That(UsbSpeedService.PollingMicroseconds(highSpeedMouse, 34), Is.Null);
+            // Truncated: only the first pipe (an OUT endpoint) fits in what came back.
+            Assert.That(UsbSpeedService.PollingMicroseconds(highSpeedMouse, 35 + 11 + 5), Is.Null);
+            Assert.That(UsbSpeedService.PollingMicroseconds(highSpeedMouse, 513), Is.Null);
+        });
+    }
+
+    [Test]
+    public void ShowsDeclaredPollingOnlyForInputDevices()
+    {
+        const string mouse = @"USB\VID_0006&PID_0001\mouse";
+        var nodes = new[] { Device(Controller, "", "USBXHCI", -1), Device(Root, Controller, "USBHUB3", 0),
+            Device(mouse, Root, "HidUsb", 1), Device(Storage, Root, "USBSTOR", 2) };
+        UsbCheck Check(int index, UsbKind kind) => new(nodes[index], "Test", kind, nodes[0], LinkAttach.Cpu, null, 0, LinkStatus.Ok, "", []);
+        var topology = UsbTopology.Build(nodes, [new(Root, 1, 1) { PollingMicroseconds = 125 }, new(Root, 2, 1) { PollingMicroseconds = 125 }],
+            [Check(2, UsbKind.Input), Check(3, UsbKind.Storage)]);
+        var ports = topology.PhysicalPortCandidates().ToDictionary(p => p.Port!.Value);
+
+        Assert.That(ports[1].Children.Single().DeclaredPollingMicroseconds, Is.EqualTo(125));
+        Assert.That(ports[1].Children.Single().Details, Does.Contain("8000"));
+        Assert.That(ports[2].Children.Single().DeclaredPollingMicroseconds, Is.Null);
+    }
 }

@@ -263,7 +263,7 @@ public static class LinkService
         bool Has(Func<PnpDeviceInfo, bool> test) => nodes.Any(test);
         if (Has(node => node.Class == "DiskDrive" || node.Service is "USBSTOR" or "UASPStor")) return UsbKind.Storage;
         if (Has(node => node.Class is "Camera" or "Image" || node.Service.Equals("usbvideo", StringComparison.OrdinalIgnoreCase))) return UsbKind.Video;
-        if (Has(node => node.Class is "Mouse" or "Keyboard")) return UsbKind.Input;
+        if (Has(node => node.Class is "Mouse" or "Keyboard" or "XnaComposite")) return UsbKind.Input;
         return Has(node => node.Class is "MEDIA" or "AudioEndpoint") ? UsbKind.Audio : UsbKind.Other;
     }
 

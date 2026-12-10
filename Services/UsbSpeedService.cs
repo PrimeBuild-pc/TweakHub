@@ -23,6 +23,8 @@ internal sealed record UsbPortState(string Hub, int Port, int Status)
     public int CompanionPort { get; init; }
     /// <summary>The port supports USB 3, from USB_NODE_CONNECTION_INFORMATION_EX_V2; null when unknown.</summary>
     public bool? SuperSpeed { get; init; }
+    /// <summary>Shortest interrupt IN interval the connected device declares, in microseconds.</summary>
+    public int? PollingMicroseconds { get; init; }
 
     public static implicit operator UsbPortState((string Hub, int Port, int Status) port) => new(port.Hub, port.Port, port.Status);
 }
@@ -130,11 +132,33 @@ internal static class UsbSpeedService
                     UserConnectable = properties?.UserConnectable, TypeC = properties?.TypeC == true,
                     CompanionPort = properties?.CompanionPort ?? 0,
                     CompanionHub = properties is { CompanionPort: > 0 } p ? p.CompanionHub ?? hub : null,
-                    SuperSpeed = superSpeed
+                    SuperSpeed = superSpeed,
+                    PollingMicroseconds = status == 1 ? PollingMicroseconds(info, info.Length) : null
                 });
             }
         }
         return ports;
+    }
+
+    /// <summary>
+    /// USB_NODE_CONNECTION_INFORMATION_EX (packed): Speed @23, NumberOfOpenPipes @27, PipeList @35, 11 bytes per pipe
+    /// (7-byte endpoint descriptor, then ScheduleOffset). Interrupt IN only: high speed and faster count 125 µs × 2^(bInterval−1),
+    /// low and full speed count bInterval milliseconds.
+    /// </summary>
+    internal static int? PollingMicroseconds(byte[] info, int returned)
+    {
+        if (returned < 35 || returned > info.Length) return null;
+        var pipes = Math.Min(BitConverter.ToInt32(info, 27), (returned - 35) / 11);
+        int? shortest = null;
+        for (var i = 0; i < pipes; i++)
+        {
+            var at = 35 + i * 11;
+            if (info[at] < 7 || info[at + 1] != 5 || (info[at + 2] & 0x80) == 0 || (info[at + 3] & 3) != 3) continue;
+            var interval = info[at + 6];
+            int? us = info[23] >= 2 ? interval is >= 1 and <= 16 ? 125 << (interval - 1) : null : interval >= 1 ? interval * 1000 : null;
+            if (us < (shortest ?? int.MaxValue)) shortest = us;
+        }
+        return shortest;
     }
 
     /// <summary>
