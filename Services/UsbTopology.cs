@@ -18,6 +18,8 @@ internal sealed class UsbTopology
         public string? Location { get; set; }
         /// <summary>Polling interval the device declares in its endpoints (not measured); kept for input devices only.</summary>
         public int? DeclaredPollingMicroseconds { get; set; }
+        /// <summary>Set on the one free port the map recommends, with the reason in one sentence.</summary>
+        public string? Recommendation { get; set; }
         /// <summary>Key and number of the other half (USB 2 or USB 3) of the same connector, merged into this node.</summary>
         public string? CompanionKey { get; set; }
         public int? CompanionPort { get; set; }
@@ -37,6 +39,7 @@ internal sealed class UsbTopology
                 ? attach == LinkAttach.Unknown ? L.Get("Devices:AttachUnknown")
                     : L.Format("Devices:UsbInferredAttachment", L.Get($"Devices:Attach{attach}"))
                 : null,
+            Recommendation,
             Location == "Internal" ? L.Get("Devices:UsbPortInternal")
                 : Location is { } panel ? L.Format("Devices:UsbDeclaredLocation", L.Get($"Devices:UsbPanel{panel}")) : null,
             TypeC ? L.Get("Devices:UsbTypeC") : null,
@@ -146,7 +149,31 @@ internal sealed class UsbTopology
         foreach (var port in portNodes.Values)
             port.Label = (port.CompanionPort is { } other ? L.Format("Devices:CompanionPorts", port.Port, other) : L.Format("Devices:LogicalPort", port.Port))
                 + (port.ConnectionStatus == 0 ? " · " + L.Get("Devices:EmptyPort") : "");
+        result.Recommend();
         return result;
+    }
+
+    public UsbTopology.Node? Recommended { get; private set; }
+
+    /// <summary>
+    /// One free, user-connectable root-hub port: CPU-attached controllers first, then chipset, then the controller with the
+    /// fewest audio/video devices. Attachment is inferred, so the reason says so and promises no latency.
+    /// </summary>
+    private void Recommend()
+    {
+        static IEnumerable<Node> All(Node node) => node.Children.SelectMany(All).Prepend(node);
+        var best = Roots.Where(root => root.Kind == "controller")
+            .Select(controller => (controller, audioVideo: All(controller).Count(n => n.Kind == "device" && n.IsAudioVideo)))
+            .SelectMany(c => c.controller.Children.Where(hub => hub.Kind == "rootHub").SelectMany(hub => hub.Children)
+                .Where(port => port.Kind == "port" && port.ConnectionStatus == 0 && port.UserConnectable == true && port.Children.Count == 0)
+                .Select(port => (port, c.controller, c.audioVideo)))
+            .OrderBy(c => c.controller.ControllerAttachment switch { LinkAttach.Cpu => 0, LinkAttach.Chipset => 1, _ => 2 })
+            .ThenBy(c => c.audioVideo).ThenBy(c => c.port.Port)
+            .FirstOrDefault();
+        if (best.port is null) return;
+        Recommended = best.port;
+        best.port.Recommendation = L.Format("Devices:UsbRecommendedReason",
+            L.Format("Devices:UsbInferredAttachment", L.Get($"Devices:Attach{best.controller.ControllerAttachment ?? LinkAttach.Unknown}")), best.audioVideo);
     }
 
     /// <summary>
@@ -220,6 +247,7 @@ internal sealed class UsbTopology
     {
         object Anonymous(Node n) => new { n.Kind, n.Port, companionPort = n.CompanionPort, userConnectable = n.UserConnectable, location = n.Location, declaredPollingMicroseconds = n.DeclaredPollingMicroseconds,
             audioVideo = n.Kind == "device" ? n.IsAudioVideo : (bool?)null, maxPowerMilliamps = n.Check?.Speed?.MaxPowerMilliamps,
+            recommended = n.Recommendation is null ? (bool?)null : true,
             typeC = n.Kind == "port" ? n.TypeC : (bool?)null, connectionStatus = n.ConnectionStatus is >= 0 ? n.ConnectionStatus : null, speedClass = n.Check?.Speed?.Speed,
             superSpeedPlus = n.Check?.Speed?.SuperSpeedPlus, finding = n.Finding,
             evidence = n.Finding == "UsbSharedHub" ? "PnP parent and device roles"

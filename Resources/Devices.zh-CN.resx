@@ -978,6 +978,8 @@ SHA-256：{3}
   <data name="UsbDeclaredPolling" xml:space="preserve"><value>声明的回报率：{0} Hz（间隔 {1} µs，来自设备描述符，非实测）</value></data>
   <data name="UsbAudioVideo" xml:space="preserve"><value>音频/视频设备（依据 Windows 设备类别）</value></data>
   <data name="UsbMaxPower" xml:space="preserve"><value>请求的最大电流：{0} mA（设备声明值，不是实际耗电）</value></data>
+  <data name="UsbRecommended" xml:space="preserve"><value>推荐</value></data>
+  <data name="UsbRecommendedReason" xml:space="preserve"><value>推荐的空闲端口。{0}；同一控制器上的音频/视频设备：{1} 个。连接关系为推断结果，不保证降低延迟。</value></data>
   <data name="LogicalPort" xml:space="preserve"><value>逻辑端口 {0}</value></data>
   <data name="EmptyPort" xml:space="preserve"><value>空闲</value></data>
   <data name="UnknownUsbPath" xml:space="preserve"><value>父设备不可用</value></data>

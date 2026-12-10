@@ -312,4 +312,44 @@ public class UsbTopologyTests
             Assert.That(UsbSpeedService.MaxPowerMilliamps([], 0, false), Is.Null);
         });
     }
+
+    [Test]
+    public void RecommendsOneFreeCpuPortAwayFromAudioVideo()
+    {
+        const string cpuController = @"PCI\VEN_1022&DEV_15B6\cpu";
+        const string cpuRoot = @"USB\ROOT_HUB30\cpu";
+        const string bridge = @"PCI\VEN_8086&DEV_7AB4\bridge";
+        var nodes = new List<PnpDeviceInfo> { Device(bridge, "", "pci", -1, cls: "System"), Device(Controller, bridge, "USBXHCI", -1),
+            Device(Root, Controller, "USBHUB3", 0), Device(@"PCI\VEN_1022&DEV_14DB\cpu-port", "", "pci", -1, cls: "System"),
+            Device(cpuController, @"PCI\VEN_1022&DEV_14DB\cpu-port", "USBXHCI", -1), Device(cpuRoot, cpuController, "USBHUB3", 0) };
+        UsbPortState Free(string hub, int port, bool connectable = true) => new(hub, port, 0) { UserConnectable = connectable };
+        UsbTopology Scan(params UsbPortState[] states) => UsbTopology.Build(nodes, states, []);
+
+        var chipsetOnly = Scan(Free(Root, 1), Free(Root, 2, false));
+        var withCpu = Scan(Free(Root, 1), Free(cpuRoot, 3, false), Free(cpuRoot, 2));
+        var none = Scan(Free(Root, 1, false), new(cpuRoot, 1, -1) { UserConnectable = true });
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(chipsetOnly.Recommended?.Key, Is.EqualTo(Root + ":1"));
+            Assert.That(withCpu.Recommended?.Key, Is.EqualTo(cpuRoot + ":2"));
+            Assert.That(withCpu.PhysicalPortCandidates().Count(p => p.Recommendation is not null), Is.EqualTo(1));
+            Assert.That(withCpu.Recommended!.Details, Does.Contain("inferred"));
+            Assert.That(none.Recommended, Is.Null);
+        });
+    }
+
+    [Test]
+    public void PrefersTheControllerWithFewerAudioVideoDevices()
+    {
+        const string second = @"PCI\VEN_8086&DEV_7AE0\second";
+        const string secondRoot = @"USB\ROOT_HUB30\second";
+        var nodes = new[] { Device(Controller, "", "USBXHCI", -1), Device(Root, Controller, "USBHUB3", 0), Device(Camera, Root, "usbvideo", 1, cls: "Camera"),
+            Device(second, "", "USBXHCI", -1), Device(secondRoot, second, "USBHUB3", 0) };
+        var camera = new UsbCheck(nodes[2], "Camera", UsbKind.Video, nodes[0], LinkAttach.Unknown, null, 0, LinkStatus.Ok, "", []);
+        var topology = UsbTopology.Build(nodes, [new(Root, 1, 1), new(Root, 2, 0) { UserConnectable = true }, new(secondRoot, 4, 0) { UserConnectable = true }], [camera]);
+
+        Assert.That(topology.Recommended?.Key, Is.EqualTo(secondRoot + ":4"));
+        Assert.That(topology.Recommended!.Details, Does.Contain("0 audio/video"));
+    }
 }

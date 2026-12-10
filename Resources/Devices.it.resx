@@ -978,6 +978,8 @@ La rimozione non si può annullare da TweakHub. Un dispositivo rimosso torna sol
   <data name="UsbDeclaredPolling" xml:space="preserve"><value>Polling rate dichiarato: {0} Hz (intervallo {1} µs, dai descrittori del dispositivo, non misurato)</value></data>
   <data name="UsbAudioVideo" xml:space="preserve"><value>Dispositivo audio/video (dalle classi di dispositivo di Windows)</value></data>
   <data name="UsbMaxPower" xml:space="preserve"><value>Corrente massima richiesta: {0} mA (dichiarata dal dispositivo, non il consumo)</value></data>
+  <data name="UsbRecommended" xml:space="preserve"><value>Consigliata</value></data>
+  <data name="UsbRecommendedReason" xml:space="preserve"><value>Porta libera consigliata. {0}; {1} dispositivi audio/video sullo stesso controller. Il collegamento è dedotto: nessun guadagno di latenza è garantito.</value></data>
   <data name="LogicalPort" xml:space="preserve"><value>Porta logica {0}</value></data>
   <data name="EmptyPort" xml:space="preserve"><value>Libera</value></data>
   <data name="UnknownUsbPath" xml:space="preserve"><value>Parent non disponibile</value></data>

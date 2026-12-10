@@ -134,6 +134,7 @@ public partial class UsbTopologyView : UserControl
                         LinkAttach.Chipset => (L.Format("Devices:UsbInferredAttachment", L.Get("Devices:ChipsetLabel")), "WarningBrush"),
                         _ => (L.Get("Devices:AttachUnknown"), "IconSecondaryBrush")
                     };
+                if (node.Recommendation is not null) (suffix, brush) = (L.Get("Devices:UsbRecommended"), "SuccessBrush");
                 var header = suffix.Length == 0 ? label : $"{label} · {suffix}";
                 var text = new TextBlock { Text = header, TextWrapping = TextWrapping.Wrap };
                 text.SetResourceReference(TextBlock.ForegroundProperty, brush);
