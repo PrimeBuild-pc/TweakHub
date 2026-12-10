@@ -71,6 +71,25 @@ internal static class UsbSpeedService
             && IsAwake(buffer, size);
     }
 
+    // DEVPKEY_Device_PhysicalDeviceLocation: the ACPI _PLD buffer the firmware declares for the port the device uses.
+    private static readonly DevPropKey PhysicalLocation = new() { Category = new("540b947e-8b40-45bc-a8a2-6a0b894cbda2"), Id = 9 };
+
+    /// <summary>Panel declared by the motherboard for the port this device is plugged into; null when it declares none.</summary>
+    internal static string? DeclaredPanel(string deviceId)
+    {
+        var buffer = new byte[256];
+        var size = buffer.Length;
+        return CM_Locate_DevNodeW(out var node, deviceId, 0) == 0
+            && CM_Get_DevNode_PropertyW(node, PhysicalLocation, out _, buffer, ref size, 0) == 0 ? Panel(buffer, size) : null;
+    }
+
+    /// <summary>_PLD (ACPI): bit 64 user visible, bits 67–69 panel (0 top, 1 bottom, 2 left, 3 right, 4 front, 5 back, 6 unknown).</summary>
+    internal static string? Panel(byte[] pld, int size)
+    {
+        if (size < 16 || size > pld.Length || (pld[8] & 1) == 0) return null;
+        return ((pld[8] >> 3) & 7) switch { 0 => "Top", 1 => "Bottom", 2 => "Left", 3 => "Right", 4 => "Front", 5 => "Back", _ => null };
+    }
+
     internal static bool IsAwake(byte[] powerData, int size) => size >= 8 && size <= powerData.Length && BitConverter.ToInt32(powerData, 4) == 1;
 
     internal static UsbPortSpeed? NegotiatedSpeed(int? basic, int flags)

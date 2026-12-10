@@ -14,6 +14,8 @@ internal sealed class UsbTopology
         public int? ConnectionStatus { get; set; }
         public bool? UserConnectable { get; set; }
         public bool TypeC { get; set; }
+        /// <summary>"Internal" for ports that are not user-connectable, else the panel the motherboard declares (Back, Front…).</summary>
+        public string? Location { get; set; }
         /// <summary>Key and number of the other half (USB 2 or USB 3) of the same connector, merged into this node.</summary>
         public string? CompanionKey { get; set; }
         public int? CompanionPort { get; set; }
@@ -32,6 +34,9 @@ internal sealed class UsbTopology
                 ? attach == LinkAttach.Unknown ? L.Get("Devices:AttachUnknown")
                     : L.Format("Devices:UsbInferredAttachment", L.Get($"Devices:Attach{attach}"))
                 : null,
+            Location == "Internal" ? L.Get("Devices:UsbPortInternal")
+                : Location is { } panel ? L.Format("Devices:UsbDeclaredLocation", L.Get($"Devices:UsbPanel{panel}")) : null,
+            TypeC ? L.Get("Devices:UsbTypeC") : null,
             ConnectionStatus is > 1 ? $"USB_CONNECTION_STATUS = {ConnectionStatus}" : null
         }.Where(s => !string.IsNullOrEmpty(s)));
     }
@@ -49,11 +54,14 @@ internal sealed class UsbTopology
         var byId = DeviceService.ById(devices);
         var speeds = UsbSpeedService.Read(LinkService.UsbPortDevices(devices, byId).Select(d => (d.Parent, d.Address, d.Id)));
         var ports = UsbSpeedService.ReadPortStates(devices.Where(d => d.Present && Hub(d)).Select(d => d.Id));
-        return Build(devices, ports, LinkService.EvaluateUsb(devices, byId, speeds));
+        var panels = devices.Where(d => d.Present && d.Address > 0 && d.Id.StartsWith(@"USB\", StringComparison.OrdinalIgnoreCase))
+            .Select(d => (d.Id, Panel: UsbSpeedService.DeclaredPanel(d.Id))).Where(p => p.Panel is not null)
+            .ToDictionary(p => p.Id, p => p.Panel!, StringComparer.OrdinalIgnoreCase);
+        return Build(devices, ports, LinkService.EvaluateUsb(devices, byId, speeds), panels);
     }
 
     internal static UsbTopology Build(IReadOnlyList<PnpDeviceInfo> devices, IEnumerable<UsbPortState> ports,
-        IEnumerable<UsbCheck> checks)
+        IEnumerable<UsbCheck> checks, IReadOnlyDictionary<string, string>? panels = null)
     {
         var result = new UsbTopology();
         var live = DeviceService.ById(devices.Where(d => d.Present).ToList());
@@ -120,6 +128,10 @@ internal sealed class UsbTopology
         }
         if (partial.Children.Count > 0) result.Roots.Add(partial);
         MergeCompanions(states, portNodes, nodes);
+        // The firmware's panel is often wrong (an internal Bluetooth card declared "front"): not user-connectable wins.
+        foreach (var port in portNodes.Values)
+            port.Location = port.UserConnectable == false ? "Internal"
+                : port.Children.Select(c => panels?.GetValueOrDefault(c.Key)).FirstOrDefault(p => p is not null);
         foreach (var port in portNodes.Values)
             port.Label = (port.CompanionPort is { } other ? L.Format("Devices:CompanionPorts", port.Port, other) : L.Format("Devices:LogicalPort", port.Port))
                 + (port.ConnectionStatus == 0 ? " · " + L.Get("Devices:EmptyPort") : "");
@@ -195,7 +207,7 @@ internal sealed class UsbTopology
 
     public string Export()
     {
-        object Anonymous(Node n) => new { n.Kind, n.Port, companionPort = n.CompanionPort, userConnectable = n.UserConnectable,
+        object Anonymous(Node n) => new { n.Kind, n.Port, companionPort = n.CompanionPort, userConnectable = n.UserConnectable, location = n.Location,
             typeC = n.Kind == "port" ? n.TypeC : (bool?)null, connectionStatus = n.ConnectionStatus is >= 0 ? n.ConnectionStatus : null, speedClass = n.Check?.Speed?.Speed,
             superSpeedPlus = n.Check?.Speed?.SuperSpeedPlus, finding = n.Finding,
             evidence = n.Finding == "UsbSharedHub" ? "PnP parent and device roles"

@@ -224,4 +224,29 @@ public class UsbTopologyTests
             Assert.That(hubPort.ConnectionStatus, Is.EqualTo(1));
         });
     }
+
+    [Test]
+    public void ReadsDeclaredPanelAndLetsInternalPortsWin()
+    {
+        static byte[] Pld(int panel, bool visible) { var pld = new byte[20]; pld[8] = (byte)((visible ? 1 : 0) | panel << 3); return pld; }
+        const string bluetooth = @"USB\VID_0005&PID_0001\bluetooth";
+        var nodes = new[] { Device(Controller, "", "USBXHCI", -1), Device(Root, Controller, "USBHUB3", 0),
+            Device(Storage, Root, "USBSTOR", 1), Device(bluetooth, Root, "BTHUSB", 4, cls: "Bluetooth") };
+        var topology = UsbTopology.Build(nodes, [new(Root, 1, 1) { UserConnectable = true }, new(Root, 4, 1) { UserConnectable = false }], [],
+            new Dictionary<string, string> { [Storage] = "Back", [bluetooth] = "Front" });
+        var ports = topology.PhysicalPortCandidates().ToDictionary(p => p.Port!.Value);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(UsbSpeedService.Panel(Pld(5, true), 20), Is.EqualTo("Back"));
+            Assert.That(UsbSpeedService.Panel(Pld(4, true), 16), Is.EqualTo("Front"));
+            Assert.That(UsbSpeedService.Panel(Pld(6, true), 20), Is.Null);
+            Assert.That(UsbSpeedService.Panel(Pld(5, false), 20), Is.Null);
+            Assert.That(UsbSpeedService.Panel(Pld(5, true), 15), Is.Null);
+            Assert.That(UsbSpeedService.Panel(Pld(5, true), 21), Is.Null);
+            Assert.That(ports[1].Location, Is.EqualTo("Back"));
+            Assert.That(ports[4].Location, Is.EqualTo("Internal"));
+            Assert.That(topology.Export(), Does.Contain("\"location\": \"Back\""));
+        });
+    }
 }
