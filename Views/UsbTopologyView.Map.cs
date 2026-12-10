@@ -37,7 +37,7 @@ public partial class UsbTopologyView
         Legend.Children.Clear();
         foreach (var (text, brush) in new[] { (L.Get("Devices:CpuLabel"), "SuccessBrush"), (L.Get("Devices:ChipsetLabel"), "InfoBrush"),
             (L.Get("Devices:UsbBehindHub"), "DangerBrush"), (L.Get("Devices:AttachUnknown"), "IconSecondaryBrush"),
-            ("★ " + L.Get("Devices:UsbRecommended"), "WarningBrush") })
+            (L.Get("Devices:UsbRecommended"), "WarningBrush") })
             Legend.Children.Add(SecurityCharts.LegendItem(text, brush));
     }
 
@@ -109,7 +109,7 @@ public partial class UsbTopologyView
             if (child.Kind != "port" && child.Kind != "device" && child.Kind != "hub") continue;
             var devices = child.Kind == "port" ? child.Children : [child];
             var name = child.Kind == "port" ? NameOf(child) : null;
-            var title = (child.Recommendation is null ? "" : "★ ") + string.Join(" · ", new[] { name, child.Kind == "port" ? child.Label : null }
+            var title = string.Join(" · ", new[] { name, child.Kind == "port" ? child.Label : null }
                 .Concat(devices.Select(d => d.Label)).Where(s => !string.IsNullOrEmpty(s)));
             var empty = child.Kind == "port" && !child.IsOccupied && !child.HasError;
             var (tags, brush) = Describe(child, devices, name, attach, behindHub, empty);
@@ -144,7 +144,7 @@ public partial class UsbTopologyView
         var tags = new List<string?>
         {
             row.HasError ? L.Get("Devices:UsbPortError") : null,
-            row.Recommendation is not null ? "★ " + L.Get("Devices:UsbRecommended") : null,
+            row.Recommendation is not null ? L.Get("Devices:UsbRecommended") : null,
             empty && row.Recommendation is null ? null : behindHub ? L.Get("Devices:UsbBehindHub") : AttachText(attach),
             // A name the user gave the connector beats what the firmware declares.
             name is not null ? null : row.Location == "Internal" ? L.Get("Devices:UsbInternalShort")
