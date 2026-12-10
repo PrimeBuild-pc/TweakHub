@@ -134,4 +134,222 @@ public class UsbTopologyTests
         Assert.That(shared, Does.Contain("UsbSharedHub").And.Contain("PnP parent and device roles").And.Contain("inferred"));
         Assert.That(separated, Does.Not.Contain("UsbSharedHub"));
     }
+
+    private static byte[] ConnectorBuffer(int flags, int companion, string link)
+    {
+        var name = System.Text.Encoding.Unicode.GetBytes(link + "\0");
+        var data = new byte[16 + name.Length];
+        BitConverter.GetBytes(3).CopyTo(data, 0);
+        BitConverter.GetBytes(data.Length).CopyTo(data, 4);
+        BitConverter.GetBytes(flags).CopyTo(data, 8);
+        BitConverter.GetBytes((ushort)companion).CopyTo(data, 14);
+        name.CopyTo(data, 16);
+        return data;
+    }
+
+    [Test]
+    public void ParsesConnectorPropertiesAndRejectsTruncatedBuffers()
+    {
+        var data = ConnectorBuffer(9, 17, @"USB#ROOT_HUB30#4&1a2b&0&0#{f18a0e88-c30c-11d0-8815-00a0c906bed8}");
+        var parsed = UsbSpeedService.ConnectorProperties(data, data.Length);
+        var internalPort = UsbSpeedService.ConnectorProperties(ConnectorBuffer(0, 0, ""), 18);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(parsed, Is.EqualTo((true, true, 17, @"USB\ROOT_HUB30\4&1a2b&0&0")));
+            Assert.That(internalPort, Is.EqualTo((false, false, 0, (string?)null)));
+            Assert.That(UsbSpeedService.ConnectorProperties(data, 15), Is.Null);
+            Assert.That(UsbSpeedService.ConnectorProperties(data, data.Length + 1), Is.Null);
+            // A name cut in the middle of a character, or an ActualLength larger than what came back, still parses safely.
+            Assert.That(UsbSpeedService.ConnectorProperties(data, 33)?.CompanionPort, Is.EqualTo(17));
+            Assert.That(UsbSpeedService.ConnectorProperties(ConnectorBuffer(1, 2, "garbage"), 32)?.CompanionHub, Is.Null);
+            Assert.That(UsbSpeedService.HubInstanceId(@"\\?\USB#VID_0001&PID_0002#5&1#{f18a0e88-c30c-11d0-8815-00a0c906bed8}"),
+                Is.EqualTo(@"USB\VID_0001&PID_0002\5&1"));
+        });
+    }
+
+    [Test]
+    public void MergesUsb2AndUsb3HalvesIntoOneConnector()
+    {
+        const string mouse = @"USB\VID_0006&PID_0001\mouse";
+        var nodes = new[] { Device(Controller, "", "USBXHCI", -1), Device(Root, Controller, "USBHUB3", 0), Device(mouse, Root, "HidUsb", 1) };
+        UsbPortState[] states =
+        [
+            new(Root, 1, 1) { CompanionHub = Root, CompanionPort = 17, SuperSpeed = false, UserConnectable = true },
+            new(Root, 17, 0) { CompanionHub = Root, CompanionPort = 1, SuperSpeed = true, UserConnectable = true },
+            new(Root, 2, 0) { CompanionHub = Root, CompanionPort = 18, SuperSpeed = false, UserConnectable = true },
+            new(Root, 18, 0) { CompanionHub = Root, CompanionPort = 2, SuperSpeed = true, UserConnectable = true },
+            new(Root, 3, 0) { UserConnectable = false },
+        ];
+        var empty = UsbTopology.Build(nodes[..2], states.Select(s => s with { Status = 0 }), []);
+        var topology = UsbTopology.Build(nodes, states, []);
+        var ports = topology.PhysicalPortCandidates().ToList();
+        var used = ports.Single(p => p.Port == 17);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(ports.Select(p => p.Port), Is.EquivalentTo(new[] { 17, 18, 3 }));
+            Assert.That(used.CompanionPort, Is.EqualTo(1));
+            Assert.That(used.CompanionKey, Is.EqualTo(Root + ":1"));
+            Assert.That(used.Children.Single().Key, Is.EqualTo(mouse));
+            Assert.That(used.ConnectionStatus, Is.EqualTo(1));
+            Assert.That(ports.Single(p => p.Port == 3).UserConnectable, Is.False);
+            Assert.That(topology.DetectConnector(empty), Is.SameAs(used));
+            Assert.That(topology.Export(), Does.Contain("\"companionPort\": 1").And.Contain("\"schema\": 2"));
+        });
+    }
+
+    [Test]
+    public void MergesExternalHubHalvesThatSitOnTwoHubDevices()
+    {
+        const string hub3 = @"USB\VID_0001&PID_0003\superspeed";
+        const string keyboard = @"USB\VID_0007&PID_0001\keyboard";
+        var nodes = new[] { Device(Controller, "", "USBXHCI", -1), Device(Root, Controller, "USBHUB3", 0),
+            Device(Hub, Root, "USBHUB3", 1), Device(hub3, Root, "USBHUB3", 17), Device(keyboard, Hub, "HidUsb", 2) };
+        UsbPortState[] states =
+        [
+            new(Root, 1, 1) { CompanionHub = Root, CompanionPort = 17 }, new(Root, 17, 1) { CompanionHub = Root, CompanionPort = 1, SuperSpeed = true },
+            new(Hub, 1, 0) { CompanionHub = hub3, CompanionPort = 1 }, new(Hub, 2, 1) { CompanionHub = hub3, CompanionPort = 2 },
+            new(hub3, 1, 0) { CompanionHub = Hub, CompanionPort = 1, SuperSpeed = true }, new(hub3, 2, 0) { CompanionHub = Hub, CompanionPort = 2, SuperSpeed = true },
+        ];
+        var root = UsbTopology.Build(nodes, states, []).Roots.Single().Children.Single();
+        var connector = root.Children.Single();
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(connector.Port, Is.EqualTo(17));
+            Assert.That(connector.Children.Select(c => c.Key), Is.EqualTo(new[] { hub3 }));
+            var hubPort = connector.Children.Single().Children.Single(p => p.Port == 2);
+            Assert.That(hubPort.Children.Single().Key, Is.EqualTo(keyboard));
+            Assert.That(hubPort.ConnectionStatus, Is.EqualTo(1));
+        });
+    }
+
+    [Test]
+    public void ReadsDeclaredPanelAndLetsInternalPortsWin()
+    {
+        static byte[] Pld(int panel, bool visible) { var pld = new byte[20]; pld[8] = (byte)((visible ? 1 : 0) | panel << 3); return pld; }
+        const string bluetooth = @"USB\VID_0005&PID_0001\bluetooth";
+        var nodes = new[] { Device(Controller, "", "USBXHCI", -1), Device(Root, Controller, "USBHUB3", 0),
+            Device(Storage, Root, "USBSTOR", 1), Device(bluetooth, Root, "BTHUSB", 4, cls: "Bluetooth") };
+        var topology = UsbTopology.Build(nodes, [new(Root, 1, 1) { UserConnectable = true }, new(Root, 4, 1) { UserConnectable = false }], [],
+            new Dictionary<string, string> { [Storage] = "Back", [bluetooth] = "Front" });
+        var ports = topology.PhysicalPortCandidates().ToDictionary(p => p.Port!.Value);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(UsbSpeedService.Panel(Pld(5, true), 20), Is.EqualTo("Back"));
+            Assert.That(UsbSpeedService.Panel(Pld(4, true), 16), Is.EqualTo("Front"));
+            Assert.That(UsbSpeedService.Panel(Pld(6, true), 20), Is.Null);
+            Assert.That(UsbSpeedService.Panel(Pld(5, false), 20), Is.Null);
+            Assert.That(UsbSpeedService.Panel(Pld(5, true), 15), Is.Null);
+            Assert.That(UsbSpeedService.Panel(Pld(5, true), 21), Is.Null);
+            Assert.That(ports[1].Location, Is.EqualTo("Back"));
+            Assert.That(ports[4].Location, Is.EqualTo("Internal"));
+            Assert.That(topology.Export(), Does.Contain("\"location\": \"Back\""));
+        });
+    }
+
+    private static byte[] ConnectionInfo(int speed, params (int Address, int Attributes, int Interval)[] pipes)
+    {
+        var info = new byte[512];
+        info[23] = (byte)speed;
+        BitConverter.GetBytes(pipes.Length).CopyTo(info, 27);
+        for (var i = 0; i < pipes.Length; i++)
+        {
+            var at = 35 + i * 11;
+            (info[at], info[at + 1], info[at + 2], info[at + 3], info[at + 6]) = (7, 5, (byte)pipes[i].Address, (byte)pipes[i].Attributes, (byte)pipes[i].Interval);
+        }
+        return info;
+    }
+
+    [Test]
+    public void ReadsTheShortestDeclaredInterruptInInterval()
+    {
+        var highSpeedMouse = ConnectionInfo(2, (0x01, 3, 1), (0x82, 2, 0), (0x83, 3, 4), (0x81, 3, 1));
+        Assert.Multiple(() =>
+        {
+            Assert.That(UsbSpeedService.PollingMicroseconds(highSpeedMouse, 512), Is.EqualTo(125));
+            Assert.That(UsbSpeedService.PollingMicroseconds(ConnectionInfo(1, (0x81, 3, 1)), 512), Is.EqualTo(1000));
+            Assert.That(UsbSpeedService.PollingMicroseconds(ConnectionInfo(3, (0x81, 3, 4)), 512), Is.EqualTo(1000));
+            // OUT, bulk, bInterval 0 and an out-of-range high-speed bInterval declare nothing.
+            Assert.That(UsbSpeedService.PollingMicroseconds(ConnectionInfo(2, (0x01, 3, 1), (0x81, 2, 1), (0x82, 3, 0), (0x83, 3, 17)), 512), Is.Null);
+            Assert.That(UsbSpeedService.PollingMicroseconds(highSpeedMouse, 34), Is.Null);
+            // Truncated: only the first pipe (an OUT endpoint) fits in what came back.
+            Assert.That(UsbSpeedService.PollingMicroseconds(highSpeedMouse, 35 + 11 + 5), Is.Null);
+            Assert.That(UsbSpeedService.PollingMicroseconds(highSpeedMouse, 513), Is.Null);
+        });
+    }
+
+    [Test]
+    public void ShowsDeclaredPollingOnlyForInputDevices()
+    {
+        const string mouse = @"USB\VID_0006&PID_0001\mouse";
+        var nodes = new[] { Device(Controller, "", "USBXHCI", -1), Device(Root, Controller, "USBHUB3", 0),
+            Device(mouse, Root, "HidUsb", 1), Device(Storage, Root, "USBSTOR", 2) };
+        UsbCheck Check(int index, UsbKind kind) => new(nodes[index], "Test", kind, nodes[0], LinkAttach.Cpu, null, 0, LinkStatus.Ok, "", []);
+        var topology = UsbTopology.Build(nodes, [new(Root, 1, 1) { PollingMicroseconds = 125 }, new(Root, 2, 1) { PollingMicroseconds = 125 }],
+            [Check(2, UsbKind.Input), Check(3, UsbKind.Storage)]);
+        var ports = topology.PhysicalPortCandidates().ToDictionary(p => p.Port!.Value);
+
+        Assert.That(ports[1].Children.Single().DeclaredPollingMicroseconds, Is.EqualTo(125));
+        Assert.That(ports[1].Children.Single().Details, Does.Contain("8000"));
+        Assert.That(ports[2].Children.Single().DeclaredPollingMicroseconds, Is.Null);
+    }
+
+    [Test]
+    public void ReadsMaxPowerFromTheConfigurationDescriptor()
+    {
+        static byte[] Response(byte length, byte type, byte maxPower) { var r = new byte[21]; (r[12], r[13], r[20]) = (length, type, maxPower); return r; }
+        Assert.Multiple(() =>
+        {
+            Assert.That(UsbSpeedService.MaxPowerMilliamps(Response(9, 2, 150), 21, false), Is.EqualTo(300));
+            Assert.That(UsbSpeedService.MaxPowerMilliamps(Response(9, 2, 112), 21, true), Is.EqualTo(896));
+            Assert.That(UsbSpeedService.MaxPowerMilliamps(Response(9, 3, 150), 21, false), Is.Null);
+            Assert.That(UsbSpeedService.MaxPowerMilliamps(Response(8, 2, 150), 21, false), Is.Null);
+            Assert.That(UsbSpeedService.MaxPowerMilliamps(Response(9, 2, 150), 20, false), Is.Null);
+            Assert.That(UsbSpeedService.MaxPowerMilliamps(Response(9, 2, 150), 22, false), Is.Null);
+            Assert.That(UsbSpeedService.MaxPowerMilliamps([], 0, false), Is.Null);
+        });
+    }
+
+    [Test]
+    public void RecommendsOneFreeCpuPortAwayFromAudioVideo()
+    {
+        const string cpuController = @"PCI\VEN_1022&DEV_15B6\cpu";
+        const string cpuRoot = @"USB\ROOT_HUB30\cpu";
+        const string bridge = @"PCI\VEN_8086&DEV_7AB4\bridge";
+        var nodes = new List<PnpDeviceInfo> { Device(bridge, "", "pci", -1, cls: "System"), Device(Controller, bridge, "USBXHCI", -1),
+            Device(Root, Controller, "USBHUB3", 0), Device(@"PCI\VEN_1022&DEV_14DB\cpu-port", "", "pci", -1, cls: "System"),
+            Device(cpuController, @"PCI\VEN_1022&DEV_14DB\cpu-port", "USBXHCI", -1), Device(cpuRoot, cpuController, "USBHUB3", 0) };
+        UsbPortState Free(string hub, int port, bool connectable = true) => new(hub, port, 0) { UserConnectable = connectable };
+        UsbTopology Scan(params UsbPortState[] states) => UsbTopology.Build(nodes, states, []);
+
+        var chipsetOnly = Scan(Free(Root, 1), Free(Root, 2, false));
+        var withCpu = Scan(Free(Root, 1), Free(cpuRoot, 3, false), Free(cpuRoot, 2));
+        var none = Scan(Free(Root, 1, false), new(cpuRoot, 1, -1) { UserConnectable = true });
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(chipsetOnly.Recommended?.Key, Is.EqualTo(Root + ":1"));
+            Assert.That(withCpu.Recommended?.Key, Is.EqualTo(cpuRoot + ":2"));
+            Assert.That(withCpu.PhysicalPortCandidates().Count(p => p.Recommendation is not null), Is.EqualTo(1));
+            Assert.That(withCpu.Recommended!.Details, Does.Contain("inferred"));
+            Assert.That(none.Recommended, Is.Null);
+        });
+    }
+
+    [Test]
+    public void PrefersTheControllerWithFewerAudioVideoDevices()
+    {
+        const string second = @"PCI\VEN_8086&DEV_7AE0\second";
+        const string secondRoot = @"USB\ROOT_HUB30\second";
+        var nodes = new[] { Device(Controller, "", "USBXHCI", -1), Device(Root, Controller, "USBHUB3", 0), Device(Camera, Root, "usbvideo", 1, cls: "Camera"),
+            Device(second, "", "USBXHCI", -1), Device(secondRoot, second, "USBHUB3", 0) };
+        var camera = new UsbCheck(nodes[2], "Camera", UsbKind.Video, nodes[0], LinkAttach.Unknown, null, 0, LinkStatus.Ok, "", []);
+        var topology = UsbTopology.Build(nodes, [new(Root, 1, 1), new(Root, 2, 0) { UserConnectable = true }, new(secondRoot, 4, 0) { UserConnectable = true }], [camera]);
+
+        Assert.That(topology.Recommended?.Key, Is.EqualTo(secondRoot + ":4"));
+        Assert.That(topology.Recommended!.Details, Does.Contain("0 audio/video"));
+    }
 }

@@ -963,8 +963,33 @@ SHA-256：{3}
   <data name="UsbTopologyTitle" xml:space="preserve"><value>USB 拓扑</value></data>
   <data name="UsbExport" xml:space="preserve"><value>导出 USB 诊断</value></data>
   <data name="UsbControllerCountLabel" xml:space="preserve"><value>Windows USB 控制器</value></data>
-  <data name="UsbTopologySummary" xml:space="preserve"><value>编号表示集线器逻辑端口。物理接口需要在电脑上确认。</value></data>
+  <data name="UsbTopologySummary" xml:space="preserve"><value>每个方框代表一个接口：当集线器驱动报告时，其 USB 2 和 USB 3 两部分会合并显示。与 CPU 或芯片组的连接是根据 PCI 层级推断的；位置为主板声明的值。</value></data>
   <data name="UsbSelectionHint" xml:space="preserve"><value>选择设备以查看协商速度和连接状态。</value></data>
+  <data name="CompanionPorts" xml:space="preserve"><value>端口 {0} + {1}</value></data>
+  <data name="UsbDeclaredLocation" xml:space="preserve"><value>主板声明的位置：{0}</value></data>
+  <data name="UsbPortInternal" xml:space="preserve"><value>内部端口（用户无法连接）</value></data>
+  <data name="UsbTypeC" xml:space="preserve"><value>USB-C 接口</value></data>
+  <data name="UsbPanelBack" xml:space="preserve"><value>背面</value></data>
+  <data name="UsbPanelFront" xml:space="preserve"><value>前面</value></data>
+  <data name="UsbPanelTop" xml:space="preserve"><value>顶部</value></data>
+  <data name="UsbPanelBottom" xml:space="preserve"><value>底部</value></data>
+  <data name="UsbPanelLeft" xml:space="preserve"><value>左侧</value></data>
+  <data name="UsbPanelRight" xml:space="preserve"><value>右侧</value></data>
+  <data name="UsbDeclaredPolling" xml:space="preserve"><value>声明的回报率：{0} Hz（间隔 {1} µs，来自设备描述符，非实测）</value></data>
+  <data name="UsbAudioVideo" xml:space="preserve"><value>音频/视频设备（依据 Windows 设备类别）</value></data>
+  <data name="UsbMaxPower" xml:space="preserve"><value>请求的最大电流：{0} mA（设备声明值，不是实际耗电）</value></data>
+  <data name="UsbRecommended" xml:space="preserve"><value>推荐</value></data>
+  <data name="UsbRecommendedReason" xml:space="preserve"><value>推荐的空闲端口。{0}；同一控制器上的音频/视频设备：{1} 个。连接关系为推断结果，不保证降低延迟。</value></data>
+  <data name="UsbTreeView" xml:space="preserve"><value>树状视图</value></data>
+  <data name="UsbAllPorts" xml:space="preserve"><value>显示所有端口</value></data>
+  <data name="UsbBehindHub" xml:space="preserve"><value>经过集线器</value></data>
+  <data name="UsbInferredShort" xml:space="preserve"><value>{0}（推断）</value></data>
+  <data name="UsbInternalShort" xml:space="preserve"><value>内部</value></data>
+  <data name="UsbLocationShort" xml:space="preserve"><value>{0}（声明）</value></data>
+  <data name="UsbPollingShort" xml:space="preserve"><value>声明 {0} Hz</value></data>
+  <data name="UsbAudioVideoShort" xml:space="preserve"><value>音频/视频</value></data>
+  <data name="UsbMaxPowerShort" xml:space="preserve"><value>最大 {0} mA</value></data>
+  <data name="UsbHighlightRecommended" xml:space="preserve"><value>突出显示推荐端口</value></data>
   <data name="LogicalPort" xml:space="preserve"><value>逻辑端口 {0}</value></data>
   <data name="EmptyPort" xml:space="preserve"><value>空闲</value></data>
   <data name="UnknownUsbPath" xml:space="preserve"><value>父设备不可用</value></data>

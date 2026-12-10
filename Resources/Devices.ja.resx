@@ -963,8 +963,33 @@ SHA-256: {3}
   <data name="UsbTopologyTitle" xml:space="preserve"><value>USB トポロジ</value></data>
   <data name="UsbExport" xml:space="preserve"><value>USB 診断をエクスポート</value></data>
   <data name="UsbControllerCountLabel" xml:space="preserve"><value>Windows の USB コントローラー</value></data>
-  <data name="UsbTopologySummary" xml:space="preserve"><value>番号はハブの論理ポートを示します。物理コネクタは実機で確認してください。</value></data>
+  <data name="UsbTopologySummary" xml:space="preserve"><value>各ボックスは 1 つのコネクタです。ハブ ドライバーが報告した場合、USB 2 と USB 3 の 2 つのポートをまとめて表示します。CPU またはチップセットへの接続は PCI 階層からの推定で、位置はマザーボードの申告値です。</value></data>
   <data name="UsbSelectionHint" xml:space="preserve"><value>デバイスを選択するとネゴシエート速度とリンク状態を確認できます。</value></data>
+  <data name="CompanionPorts" xml:space="preserve"><value>ポート {0} + {1}</value></data>
+  <data name="UsbDeclaredLocation" xml:space="preserve"><value>マザーボードが申告した位置: {0}</value></data>
+  <data name="UsbPortInternal" xml:space="preserve"><value>内部ポート (ユーザーは接続不可)</value></data>
+  <data name="UsbTypeC" xml:space="preserve"><value>USB-C コネクタ</value></data>
+  <data name="UsbPanelBack" xml:space="preserve"><value>背面</value></data>
+  <data name="UsbPanelFront" xml:space="preserve"><value>前面</value></data>
+  <data name="UsbPanelTop" xml:space="preserve"><value>上面</value></data>
+  <data name="UsbPanelBottom" xml:space="preserve"><value>底面</value></data>
+  <data name="UsbPanelLeft" xml:space="preserve"><value>左側</value></data>
+  <data name="UsbPanelRight" xml:space="preserve"><value>右側</value></data>
+  <data name="UsbDeclaredPolling" xml:space="preserve"><value>申告されたポーリング レート: {0} Hz (間隔 {1} µs、デバイスの記述子による値で実測ではありません)</value></data>
+  <data name="UsbAudioVideo" xml:space="preserve"><value>オーディオ/ビデオ デバイス (Windows のデバイス クラスによる判定)</value></data>
+  <data name="UsbMaxPower" xml:space="preserve"><value>要求する最大電流: {0} mA (デバイスの申告値で、実際の消費電流ではありません)</value></data>
+  <data name="UsbRecommended" xml:space="preserve"><value>推奨</value></data>
+  <data name="UsbRecommendedReason" xml:space="preserve"><value>推奨する空きポートです。{0}。同じコントローラー上のオーディオ/ビデオ デバイス: {1} 台。接続は推定によるもので、遅延の改善は保証されません。</value></data>
+  <data name="UsbTreeView" xml:space="preserve"><value>ツリー表示</value></data>
+  <data name="UsbAllPorts" xml:space="preserve"><value>すべてのポートを表示</value></data>
+  <data name="UsbBehindHub" xml:space="preserve"><value>ハブ経由</value></data>
+  <data name="UsbInferredShort" xml:space="preserve"><value>{0} (推定)</value></data>
+  <data name="UsbInternalShort" xml:space="preserve"><value>内部</value></data>
+  <data name="UsbLocationShort" xml:space="preserve"><value>{0} (申告値)</value></data>
+  <data name="UsbPollingShort" xml:space="preserve"><value>申告値 {0} Hz</value></data>
+  <data name="UsbAudioVideoShort" xml:space="preserve"><value>オーディオ/ビデオ</value></data>
+  <data name="UsbMaxPowerShort" xml:space="preserve"><value>最大 {0} mA</value></data>
+  <data name="UsbHighlightRecommended" xml:space="preserve"><value>推奨ポートを強調</value></data>
   <data name="LogicalPort" xml:space="preserve"><value>論理ポート {0}</value></data>
   <data name="EmptyPort" xml:space="preserve"><value>空き</value></data>
   <data name="UnknownUsbPath" xml:space="preserve"><value>親デバイス不明</value></data>

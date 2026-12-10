@@ -34,6 +34,7 @@ public partial class UsbTopologyView : UserControl
         InitializeComponent();
         _connectorNames = JsonStore.Load<Dictionary<string, string>>(_mappingPath);
         _debounce.Tick += async (_, _) => { _debounce.Stop(); await RefreshAsync(); };
+        BuildLegend();
         Loaded += async (_, _) =>
         {
             _window = PresentationSource.FromVisual(this) as HwndSource;
@@ -112,6 +113,26 @@ public partial class UsbTopologyView : UserControl
     private void Render()
     {
         if (_snapshot is null) return;
+        var tree = TreeMode.IsChecked == true;
+        TreeBorder.Visibility = tree ? Visibility.Visible : Visibility.Collapsed;
+        MapBorder.Visibility = tree ? Visibility.Collapsed : Visibility.Visible;
+        AllPorts.IsEnabled = !tree;
+        Legend.Visibility = tree ? Visibility.Collapsed : Visibility.Visible;
+        HighlightRecommendedPort.IsEnabled = !tree;
+        RecommendedText.Text = _snapshot.Recommended is { } port ? $"{NameOf(port) ?? port.Label} — {port.Recommendation}" : "";
+        RecommendedLine.Visibility = tree || _snapshot.Recommended is null ? Visibility.Collapsed : Visibility.Visible;
+        if (tree) RenderTree();
+        else
+        {
+            RenderMap(Filter.Text.Trim());
+            UpdateDetails(Find(_selected));
+        }
+    }
+
+    private void View_Changed(object sender, RoutedEventArgs e) => Render();
+
+    private void RenderTree()
+    {
         var query = Filter.Text.Trim();
         var scroll = ScrollOf(Tree);
         var offset = scroll?.VerticalOffset ?? 0;
@@ -131,9 +152,10 @@ public partial class UsbTopologyView : UserControl
                     : attach switch
                     {
                         LinkAttach.Cpu => (L.Format("Devices:UsbInferredAttachment", L.Get("Devices:CpuLabel")), "SuccessBrush"),
-                        LinkAttach.Chipset => (L.Format("Devices:UsbInferredAttachment", L.Get("Devices:ChipsetLabel")), "WarningBrush"),
+                        LinkAttach.Chipset => (L.Format("Devices:UsbInferredAttachment", L.Get("Devices:ChipsetLabel")), "InfoBrush"),
                         _ => (L.Get("Devices:AttachUnknown"), "IconSecondaryBrush")
                     };
+                if (node.Recommendation is not null) (suffix, brush) = (L.Get("Devices:UsbRecommended"), "WarningBrush");
                 var header = suffix.Length == 0 ? label : $"{label} · {suffix}";
                 var text = new TextBlock { Text = header, TextWrapping = TextWrapping.Wrap };
                 text.SetResourceReference(TextBlock.ForegroundProperty, brush);
@@ -157,7 +179,7 @@ public partial class UsbTopologyView : UserControl
         try
         {
             Tree.Items.Clear();
-            foreach (var root in _snapshot.Roots)
+            foreach (var root in _snapshot!.Roots)
                 if (Item(root, false, null) is { } row) Tree.Items.Add(row);
             if (selected is not null) selected.IsSelected = true;
             UpdateDetails(selected?.Tag as UsbTopology.Node);
@@ -174,14 +196,23 @@ public partial class UsbTopologyView : UserControl
         UpdateDetails(node);
     }
 
-    private static string ConnectorKey(UsbTopology.Node port) =>
-        Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(port.Key.ToUpperInvariant())));
+    private static string ConnectorKey(string portKey) =>
+        Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(portKey.ToUpperInvariant())));
 
-    private string? NameOf(UsbTopology.Node port) => _connectorNames.GetValueOrDefault(ConnectorKey(port));
+    // A name saved before the USB 2 and USB 3 halves were merged may sit on either half.
+    private static IEnumerable<string> ConnectorKeys(UsbTopology.Node port) =>
+        port.CompanionKey is null ? [ConnectorKey(port.Key)] : [ConnectorKey(port.Key), ConnectorKey(port.CompanionKey)];
+
+    private string? NameOf(UsbTopology.Node port) =>
+        ConnectorKeys(port).Select(key => _connectorNames.GetValueOrDefault(key)).FirstOrDefault(name => name is not null);
 
     private void UpdateDetails(UsbTopology.Node? selected)
     {
-        Details.Text = selected?.Details ?? L.Get("Devices:UsbSelectionHint");
+        // A connector row stands for the port and what is plugged into it.
+        Details.Text = selected is null ? L.Get("Devices:UsbSelectionHint")
+            : string.Join(Environment.NewLine, new[] { selected.Details }.Concat(selected.Kind == "port"
+                ? selected.Children.Select(child => $"{child.Label}: {child.Details.Replace(Environment.NewLine, " · ")}") : [])
+                .Where(text => text.Length > 0));
         var port = _beforeConnection is not null ? _detectedPort
             : selected is { Kind: "port" } && (selected.IsOccupied || NameOf(selected) is not null) ? selected : null;
         if (_editingPort?.Key != port?.Key) ConnectorName.Text = port is null ? "" : NameOf(port) ?? "";
@@ -199,7 +230,7 @@ public partial class UsbTopologyView : UserControl
     {
         _beforeConnection = _beforeConnection is null ? _snapshot : null;
         _detectedPort = null;
-        UpdateDetails((Tree.SelectedItem as TreeViewItem)?.Tag as UsbTopology.Node);
+        UpdateDetails(Find(_selected));
     }
 
     private async void ConfirmConnector_Click(object sender, RoutedEventArgs e)
@@ -220,9 +251,8 @@ public partial class UsbTopologyView : UserControl
     {
         if (_scanning || _editingPort is not { } port) return;
         var updated = new Dictionary<string, string>(_connectorNames);
-        var key = ConnectorKey(port);
-        if (name is null) updated.Remove(key);
-        else updated[key] = name;
+        foreach (var key in ConnectorKeys(port)) updated.Remove(key);
+        if (name is not null) updated[ConnectorKey(port.Key)] = name;
         try
         {
             JsonStore.Save(_mappingPath, updated);

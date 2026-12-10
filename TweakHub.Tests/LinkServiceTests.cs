@@ -251,7 +251,9 @@ public class LinkServiceTests
             Usb(@"USB\VID_0BC2&PID_2344\disk", root, 2, busName: "Expansion HDD", service: "UASPStor"),
             // Two drives behind the same external hub share its uplink; the HDD on its own root port does not.
             Usb(@"USB\VID_0781&PID_5583\stick1", @"USB\VID_05E3&PID_0610\hub", 2, busName: "Ultra Fit", service: "USBSTOR"),
-            Usb(@"USB\VID_0781&PID_5583\stick2", @"USB\VID_05E3&PID_0610\hub", 3, busName: "Cruzer", service: "USBSTOR")
+            Usb(@"USB\VID_0781&PID_5583\stick2", @"USB\VID_05E3&PID_0610\hub", 3, busName: "Cruzer", service: "USBSTOR"),
+            // An Xbox-style gamepad (XnaComposite) behind the same hub is an input device too.
+            Usb(@"USB\VID_045E&PID_02EA\pad", @"USB\VID_05E3&PID_0610\hub", 4, "XnaComposite", busName: "Gamepad", service: "xusb22")
         ]);
         Dictionary<(string Hub, int Port), UsbPortSpeed> speeds = new()
         {
@@ -264,7 +266,8 @@ public class LinkServiceTests
 
         Assert.Multiple(() =>
         {
-            Assert.That(usb.Keys, Is.EquivalentTo(new[] { "Logitech StreamCam", "USB2.0 Hub", "USB Receiver", "Expansion HDD", "Ultra Fit", "Cruzer" }));
+            Assert.That(usb.Keys, Is.EquivalentTo(new[] { "Logitech StreamCam", "USB2.0 Hub", "USB Receiver", "Expansion HDD", "Ultra Fit", "Cruzer", "Gamepad" }));
+            Assert.That(usb["Gamepad"].Advice, Is.EqualTo("UsbInputHub"));
             Assert.That(usb["Ultra Fit"].Advice, Is.EqualTo("UsbSharedHub"));
             Assert.That(usb["Ultra Fit"].Args, Is.EqualTo(new object[] { "Cruzer" }));
             Assert.That(usb["Logitech StreamCam"].Kind, Is.EqualTo(UsbKind.Video));
