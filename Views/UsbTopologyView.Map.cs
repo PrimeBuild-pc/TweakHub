@@ -95,13 +95,17 @@ public partial class UsbTopologyView
         return box;
     }
 
-    /// <summary>Adds one row per connector (or per device, when the parent is unknown) and recurses into hubs.</summary>
-    private void AddRows(StackPanel rows, UsbTopology.Node parent, int depth, FrameworkElement? from, LinkAttach? attach,
+    /// <summary>
+    /// Adds one row per connector (or per device, when the parent is unknown) and recurses into hubs.
+    /// Returns the rows of this level only, so the caller links its hub row to them.
+    /// </summary>
+    private List<FrameworkElement> AddRows(StackPanel rows, UsbTopology.Node parent, int depth, FrameworkElement? from, LinkAttach? attach,
         bool behindHub, bool showAll, string query)
     {
+        var added = new List<FrameworkElement>();
         foreach (var child in parent.Children)
         {
-            if (child.Kind == "rootHub") { AddRows(rows, child, depth, from, attach, behindHub, showAll, query); continue; }
+            if (child.Kind == "rootHub") { added.AddRange(AddRows(rows, child, depth, from, attach, behindHub, showAll, query)); continue; }
             if (child.Kind != "port" && child.Kind != "device" && child.Kind != "hub") continue;
             var devices = child.Kind == "port" ? child.Children : [child];
             var name = child.Kind == "port" ? NameOf(child) : null;
@@ -111,8 +115,8 @@ public partial class UsbTopologyView
             var (tags, brush) = Describe(child, devices, name, attach, behindHub, empty);
 
             var nested = new StackPanel();
-            foreach (var hub in devices.Where(d => d.Children.Count > 0))
-                AddRows(nested, hub, depth + 1, null, attach, true, showAll || Matches(title, query), query);
+            var below = devices.Where(d => d.Children.Count > 0)
+                .SelectMany(hub => AddRows(nested, hub, depth + 1, null, attach, true, showAll || Matches(title, query), query)).ToList();
             var visible = (showAll || Matches(title, query)) && (!empty || AllPorts.IsChecked == true || child.Recommendation is not null);
             if (!visible && nested.Children.Count == 0) continue;
 
@@ -120,15 +124,16 @@ public partial class UsbTopologyView
             row.Margin = new Thickness(depth * 28, 0, 0, 6);
             row.HorizontalAlignment = HorizontalAlignment.Left;
             rows.Children.Add(row);
+            added.Add(row);
             if (from is not null) _links.Add((from, row, child.Recommendation is not null ? "WarningBrush" : empty ? "IconSecondaryBrush" : behindHub ? "DangerBrush" : AttachBrush(attach), depth > 0));
             foreach (UIElement item in nested.Children.Cast<UIElement>().ToList())
             {
                 nested.Children.Remove(item);
                 rows.Children.Add(item);
-                // Rows one level deeper hang off this row; deeper ones were linked by their own hub row.
-                if (item is FrameworkElement element && element.Margin.Left == (depth + 1) * 28) _links.Add((row, element, "DangerBrush", true));
             }
+            foreach (var element in below) _links.Add((row, element, "DangerBrush", true));
         }
+        return added;
     }
 
     private static bool Matches(string text, string query) => query.Length == 0 || text.Contains(query, StringComparison.CurrentCultureIgnoreCase);
@@ -207,8 +212,13 @@ public partial class UsbTopologyView
         _highlighted.Clear();
         if (HighlightRecommendedPort.IsChecked != true || _snapshot?.Recommended is not { } port || !_mapButtons.TryGetValue(port.Key, out var target)) return;
         _highlighted.Add(target);
-        for (var added = true; added;)
-            added = _links.Where(link => _highlighted.Contains(link.To)).Select(link => _highlighted.Add(link.From)).ToList().Contains(true);
+        bool grew;
+        do
+        {
+            grew = false;
+            foreach (var (from, to, _, _) in _links)
+                if (_highlighted.Contains(to) && _highlighted.Add(from)) grew = true;
+        } while (grew);
         foreach (var element in _mapButtons.Values.Concat(MapSources.Children.OfType<FrameworkElement>()))
             element.Opacity = _highlighted.Contains(element) ? 1 : 0.35;
         target.BringIntoView();
