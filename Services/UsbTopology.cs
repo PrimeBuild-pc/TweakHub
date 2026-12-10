@@ -24,6 +24,7 @@ internal sealed class UsbTopology
         public int ProblemCode { get; init; }
         public UsbCheck? Check { get; init; }
         public LinkAttach? ControllerAttachment { get; init; }
+        public bool IsAudioVideo => Check?.Kind is UsbKind.Audio or UsbKind.Video;
         public bool IsOccupied => ConnectionStatus == 1 || Children.Count > 0;
         // USB_CONNECTION_STATUS reserves 2–8 for failures, before enumeration and reset.
         public bool HasError => ConnectionStatus is >= 2 and <= 8 || ProblemCode != 0 || Children.Any(child => child.ProblemCode != 0);
@@ -39,6 +40,8 @@ internal sealed class UsbTopology
             Location == "Internal" ? L.Get("Devices:UsbPortInternal")
                 : Location is { } panel ? L.Format("Devices:UsbDeclaredLocation", L.Get($"Devices:UsbPanel{panel}")) : null,
             TypeC ? L.Get("Devices:UsbTypeC") : null,
+            IsAudioVideo ? L.Get("Devices:UsbAudioVideo") : null,
+            Check?.Speed?.MaxPowerMilliamps is { } milliamps ? L.Format("Devices:UsbMaxPower", milliamps) : null,
             DeclaredPollingMicroseconds is { } polling ? L.Format("Devices:UsbDeclaredPolling", 1_000_000 / polling, polling) : null,
             ConnectionStatus is > 1 ? $"USB_CONNECTION_STATUS = {ConnectionStatus}" : null
         }.Where(s => !string.IsNullOrEmpty(s)));
@@ -216,6 +219,7 @@ internal sealed class UsbTopology
     public string Export()
     {
         object Anonymous(Node n) => new { n.Kind, n.Port, companionPort = n.CompanionPort, userConnectable = n.UserConnectable, location = n.Location, declaredPollingMicroseconds = n.DeclaredPollingMicroseconds,
+            audioVideo = n.Kind == "device" ? n.IsAudioVideo : (bool?)null, maxPowerMilliamps = n.Check?.Speed?.MaxPowerMilliamps,
             typeC = n.Kind == "port" ? n.TypeC : (bool?)null, connectionStatus = n.ConnectionStatus is >= 0 ? n.ConnectionStatus : null, speedClass = n.Check?.Speed?.Speed,
             superSpeedPlus = n.Check?.Speed?.SuperSpeedPlus, finding = n.Finding,
             evidence = n.Finding == "UsbSharedHub" ? "PnP parent and device roles"

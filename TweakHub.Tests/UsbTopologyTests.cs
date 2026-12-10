@@ -296,4 +296,20 @@ public class UsbTopologyTests
         Assert.That(ports[1].Children.Single().Details, Does.Contain("8000"));
         Assert.That(ports[2].Children.Single().DeclaredPollingMicroseconds, Is.Null);
     }
+
+    [Test]
+    public void ReadsMaxPowerFromTheConfigurationDescriptor()
+    {
+        static byte[] Response(byte length, byte type, byte maxPower) { var r = new byte[21]; (r[12], r[13], r[20]) = (length, type, maxPower); return r; }
+        Assert.Multiple(() =>
+        {
+            Assert.That(UsbSpeedService.MaxPowerMilliamps(Response(9, 2, 150), 21, false), Is.EqualTo(300));
+            Assert.That(UsbSpeedService.MaxPowerMilliamps(Response(9, 2, 112), 21, true), Is.EqualTo(896));
+            Assert.That(UsbSpeedService.MaxPowerMilliamps(Response(9, 3, 150), 21, false), Is.Null);
+            Assert.That(UsbSpeedService.MaxPowerMilliamps(Response(8, 2, 150), 21, false), Is.Null);
+            Assert.That(UsbSpeedService.MaxPowerMilliamps(Response(9, 2, 150), 20, false), Is.Null);
+            Assert.That(UsbSpeedService.MaxPowerMilliamps(Response(9, 2, 150), 22, false), Is.Null);
+            Assert.That(UsbSpeedService.MaxPowerMilliamps([], 0, false), Is.Null);
+        });
+    }
 }

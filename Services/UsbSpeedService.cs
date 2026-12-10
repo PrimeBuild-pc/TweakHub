@@ -10,6 +10,8 @@ public sealed record UsbPortSpeed(int Speed, bool SuperSpeedCapable, bool SuperS
 {
     public string Manufacturer { get; init; } = string.Empty;
     public string Product { get; init; } = string.Empty;
+    /// <summary>bMaxPower of the active configuration: the most the device may draw, not what it draws.</summary>
+    public int? MaxPowerMilliamps { get; init; }
 }
 
 /// <summary>One logical hub port. Status is USB_CONNECTION_STATUS, or -1 when the hub cannot be asked.</summary>
@@ -194,20 +196,31 @@ internal static class UsbSpeedService
         return path.Length > 0 ? path : null;
     }
 
-    // USB_DESCRIPTOR_REQUEST: 4-byte port index, 8-byte setup packet, then the USB string descriptor.
-    private static byte[] ReadDescriptor(SafeFileHandle handle, int port, byte index, ushort language)
+    // USB_DESCRIPTOR_REQUEST: 4-byte port index, 8-byte setup packet, then the USB descriptor.
+    private static (byte[] Response, int Returned) Request(SafeFileHandle handle, int port, byte type, byte index, ushort language, ushort length)
     {
-        var request = new byte[12 + 255];
+        var request = new byte[12 + length];
         BitConverter.GetBytes(port).CopyTo(request, 0);
         request[4] = 0x80;
         request[5] = 6; // GET_DESCRIPTOR
         request[6] = index;
-        request[7] = 3; // STRING
+        request[7] = type;
         BitConverter.GetBytes(language).CopyTo(request, 8);
-        BitConverter.GetBytes((ushort)255).CopyTo(request, 10);
+        BitConverter.GetBytes(length).CopyTo(request, 10);
         return DeviceIoControl(handle, IoctlDescriptor, request, request.Length, request, request.Length, out var returned, IntPtr.Zero)
-            ? DescriptorData(request, returned) : [];
+            ? (request, returned) : ([], 0);
     }
+
+    private static byte[] ReadDescriptor(SafeFileHandle handle, int port, byte index, ushort language)
+    {
+        var (response, returned) = Request(handle, port, 3, index, language, 255); // STRING
+        return DescriptorData(response, returned);
+    }
+
+    /// <summary>Configuration descriptor after the 12-byte request header: bMaxPower @8, in 2 mA units, or 8 mA at SuperSpeed.</summary>
+    internal static int? MaxPowerMilliamps(byte[] response, int returned, bool superSpeed) =>
+        returned >= 21 && returned <= response.Length && response[12] >= 9 && response[13] == 2
+            ? response[20] * (superSpeed ? 8 : 2) : null;
 
     internal static byte[] DescriptorData(byte[] response, int returned)
     {
@@ -244,13 +257,16 @@ internal static class UsbSpeedService
                 // Flags: 1 operating at SuperSpeed, 2 SuperSpeed capable, 4 operating at SuperSpeedPlus.
                 // iManufacturer/iProduct belong to the device descriptor at offset 4, not the Windows driver provider.
                 if (NegotiatedSpeed(hasBasic ? info[23] : null, flags) is not { } speed) continue;
-                var languages = hasBasic && (info[18] != 0 || info[19] != 0) && IsAwake(device) ? ReadDescriptor(handle, port, 0, 0) : [];
+                var awake = IsAwake(device);
+                var languages = hasBasic && (info[18] != 0 || info[19] != 0) && awake ? ReadDescriptor(handle, port, 0, 0) : [];
                 var language = languages.Length >= 2 ? BitConverter.ToUInt16(languages, 0) : (ushort)0;
                 string Text(byte index) => index == 0 || language == 0 ? string.Empty
                     : Encoding.Unicode.GetString(ReadDescriptor(handle, port, index, language)).Trim('\0', ' ');
                 speeds[(hub.Key, port)] = speed with
                 {
-                    Manufacturer = Text(info[18]), Product = Text(info[19])
+                    Manufacturer = Text(info[18]), Product = Text(info[19]),
+                    MaxPowerMilliamps = awake && Request(handle, port, 2, 0, 0, 9) is var (configuration, returned)
+                        ? MaxPowerMilliamps(configuration, returned, speed.Speed == 3) : null
                 };
             }
         }
