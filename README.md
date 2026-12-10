@@ -375,6 +375,8 @@ If TweakHub saves you time, you can support its development here:
 
 Copyright (C) 2025-2026 PrimeBuild. Licensed under the [GNU General Public License v3.0](LICENSE) (GPL-3.0-only), provided without warranty. Versions released under the MIT License remain available under those terms.
 
+Names and logos are not covered by the license: see the [trademark policy](docs/legal/TRADEMARK.md).
+
 ## Privacy, security and code signing
 
 - [Privacy policy](docs/PRIVACY.md): no telemetry; the few network requests are listed.
