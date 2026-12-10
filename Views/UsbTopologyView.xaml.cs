@@ -118,6 +118,9 @@ public partial class UsbTopologyView : UserControl
         MapBorder.Visibility = tree ? Visibility.Collapsed : Visibility.Visible;
         AllPorts.IsEnabled = !tree;
         Legend.Visibility = tree ? Visibility.Collapsed : Visibility.Visible;
+        HighlightRecommendedPort.IsEnabled = !tree;
+        RecommendedText.Text = _snapshot.Recommended is { } port ? $"★ {NameOf(port) ?? port.Label} — {port.Recommendation}" : "";
+        RecommendedLine.Visibility = tree || _snapshot.Recommended is null ? Visibility.Collapsed : Visibility.Visible;
         if (tree) RenderTree();
         else
         {
@@ -152,7 +155,7 @@ public partial class UsbTopologyView : UserControl
                         LinkAttach.Chipset => (L.Format("Devices:UsbInferredAttachment", L.Get("Devices:ChipsetLabel")), "InfoBrush"),
                         _ => (L.Get("Devices:AttachUnknown"), "IconSecondaryBrush")
                     };
-                if (node.Recommendation is not null) (suffix, brush) = (L.Get("Devices:UsbRecommended"), "SuccessBrush");
+                if (node.Recommendation is not null) (suffix, brush) = ("★ " + L.Get("Devices:UsbRecommended"), "WarningBrush");
                 var header = suffix.Length == 0 ? label : $"{label} · {suffix}";
                 var text = new TextBlock { Text = header, TextWrapping = TextWrapping.Wrap };
                 text.SetResourceReference(TextBlock.ForegroundProperty, brush);

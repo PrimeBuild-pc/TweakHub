@@ -36,7 +36,8 @@ public partial class UsbTopologyView
     {
         Legend.Children.Clear();
         foreach (var (text, brush) in new[] { (L.Get("Devices:CpuLabel"), "SuccessBrush"), (L.Get("Devices:ChipsetLabel"), "InfoBrush"),
-            (L.Get("Devices:UsbBehindHub"), "DangerBrush"), (L.Get("Devices:AttachUnknown"), "IconSecondaryBrush") })
+            (L.Get("Devices:UsbBehindHub"), "DangerBrush"), (L.Get("Devices:AttachUnknown"), "IconSecondaryBrush"),
+            ("★ " + L.Get("Devices:UsbRecommended"), "WarningBrush") })
             Legend.Children.Add(SecurityCharts.LegendItem(text, brush));
     }
 
@@ -80,6 +81,7 @@ public partial class UsbTopologyView
             _links.Add((source, controller, AttachBrush(attach), false));
         }
         if (focused is not null && _mapButtons.TryGetValue(focused, out var again)) again.Focus();
+        HighlightRecommended();
         Dispatcher.BeginInvoke(DrawLinks, DispatcherPriority.Loaded);
     }
 
@@ -103,7 +105,7 @@ public partial class UsbTopologyView
             if (child.Kind != "port" && child.Kind != "device" && child.Kind != "hub") continue;
             var devices = child.Kind == "port" ? child.Children : [child];
             var name = child.Kind == "port" ? NameOf(child) : null;
-            var title = string.Join(" · ", new[] { name, child.Kind == "port" ? child.Label : null }
+            var title = (child.Recommendation is null ? "" : "★ ") + string.Join(" · ", new[] { name, child.Kind == "port" ? child.Label : null }
                 .Concat(devices.Select(d => d.Label)).Where(s => !string.IsNullOrEmpty(s)));
             var empty = child.Kind == "port" && !child.IsOccupied && !child.HasError;
             var (tags, brush) = Describe(child, devices, name, attach, behindHub, empty);
@@ -118,7 +120,7 @@ public partial class UsbTopologyView
             row.Margin = new Thickness(depth * 28, 0, 0, 6);
             row.HorizontalAlignment = HorizontalAlignment.Left;
             rows.Children.Add(row);
-            if (from is not null) _links.Add((from, row, empty ? "IconSecondaryBrush" : behindHub ? "DangerBrush" : AttachBrush(attach), depth > 0));
+            if (from is not null) _links.Add((from, row, child.Recommendation is not null ? "WarningBrush" : empty ? "IconSecondaryBrush" : behindHub ? "DangerBrush" : AttachBrush(attach), depth > 0));
             foreach (UIElement item in nested.Children.Cast<UIElement>().ToList())
             {
                 nested.Children.Remove(item);
@@ -137,8 +139,8 @@ public partial class UsbTopologyView
         var tags = new List<string?>
         {
             row.HasError ? L.Get("Devices:UsbPortError") : null,
-            row.Recommendation is not null ? L.Get("Devices:UsbRecommended") : null,
-            empty ? null : behindHub ? L.Get("Devices:UsbBehindHub") : AttachText(attach),
+            row.Recommendation is not null ? "★ " + L.Get("Devices:UsbRecommended") : null,
+            empty && row.Recommendation is null ? null : behindHub ? L.Get("Devices:UsbBehindHub") : AttachText(attach),
             // A name the user gave the connector beats what the firmware declares.
             name is not null ? null : row.Location == "Internal" ? L.Get("Devices:UsbInternalShort")
                 : row.Location is { } panel ? L.Format("Devices:UsbLocationShort", L.Get($"Devices:UsbPanel{panel}")) : null,
@@ -151,7 +153,7 @@ public partial class UsbTopologyView
             tags.Add(device.IsAudioVideo ? L.Get("Devices:UsbAudioVideoShort") : null);
             tags.Add(device.Check?.Speed?.MaxPowerMilliamps is { } milliamps ? L.Format("Devices:UsbMaxPowerShort", milliamps) : null);
         }
-        var brush = row.HasError ? "DangerBrush" : row.Recommendation is not null ? "SuccessBrush" : empty ? "IconSecondaryBrush"
+        var brush = row.HasError ? "DangerBrush" : row.Recommendation is not null ? "WarningBrush" : empty ? "IconSecondaryBrush"
             : behindHub ? "DangerBrush" : AttachBrush(attach);
         return (string.Join(" · ", tags.Where(t => !string.IsNullOrEmpty(t))), brush);
     }
@@ -197,6 +199,28 @@ public partial class UsbTopologyView
         UpdateDetails(node);
     }
 
+    private readonly HashSet<FrameworkElement> _highlighted = [];
+
+    /// <summary>With the option on, everything but the recommended port and its path back to the CPU or chipset fades.</summary>
+    private void HighlightRecommended()
+    {
+        _highlighted.Clear();
+        if (HighlightRecommendedPort.IsChecked != true || _snapshot?.Recommended is not { } port || !_mapButtons.TryGetValue(port.Key, out var target)) return;
+        _highlighted.Add(target);
+        for (var added = true; added;)
+            added = _links.Where(link => _highlighted.Contains(link.To)).Select(link => _highlighted.Add(link.From)).ToList().Contains(true);
+        foreach (var element in _mapButtons.Values.Concat(MapSources.Children.OfType<FrameworkElement>()))
+            element.Opacity = _highlighted.Contains(element) ? 1 : 0.35;
+        target.BringIntoView();
+    }
+
+    private void Recommended_Click(object sender, RoutedEventArgs e)
+    {
+        if (_snapshot?.Recommended is not { } port) return;
+        SelectOnMap(port);
+        if (_mapButtons.TryGetValue(port.Key, out var button)) { button.BringIntoView(); button.Focus(); }
+    }
+
     private void MapContent_SizeChanged(object sender, SizeChangedEventArgs e) => DrawLinks();
 
     private void DrawLinks()
@@ -221,7 +245,8 @@ public partial class UsbTopologyView
                 figure = new PathFigure { StartPoint = start,
                     Segments = { new BezierSegment(new Point(start.X + bend, start.Y), new Point(end.X - bend, end.Y), end, true) } };
             }
-            var path = new Path { Data = new PathGeometry { Figures = { figure } }, StrokeThickness = 1.5, Opacity = 0.8 };
+            var dimmed = _highlighted.Count > 0 && !(_highlighted.Contains(from) && _highlighted.Contains(to));
+            var path = new Path { Data = new PathGeometry { Figures = { figure } }, StrokeThickness = 1.5, Opacity = dimmed ? 0.15 : 0.8 };
             path.SetResourceReference(Shape.StrokeProperty, brush);
             MapLines.Children.Add(path);
         }
