@@ -134,4 +134,94 @@ public class UsbTopologyTests
         Assert.That(shared, Does.Contain("UsbSharedHub").And.Contain("PnP parent and device roles").And.Contain("inferred"));
         Assert.That(separated, Does.Not.Contain("UsbSharedHub"));
     }
+
+    private static byte[] ConnectorBuffer(int flags, int companion, string link)
+    {
+        var name = System.Text.Encoding.Unicode.GetBytes(link + "\0");
+        var data = new byte[16 + name.Length];
+        BitConverter.GetBytes(3).CopyTo(data, 0);
+        BitConverter.GetBytes(data.Length).CopyTo(data, 4);
+        BitConverter.GetBytes(flags).CopyTo(data, 8);
+        BitConverter.GetBytes((ushort)companion).CopyTo(data, 14);
+        name.CopyTo(data, 16);
+        return data;
+    }
+
+    [Test]
+    public void ParsesConnectorPropertiesAndRejectsTruncatedBuffers()
+    {
+        var data = ConnectorBuffer(9, 17, @"USB#ROOT_HUB30#4&1a2b&0&0#{f18a0e88-c30c-11d0-8815-00a0c906bed8}");
+        var parsed = UsbSpeedService.ConnectorProperties(data, data.Length);
+        var internalPort = UsbSpeedService.ConnectorProperties(ConnectorBuffer(0, 0, ""), 18);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(parsed, Is.EqualTo((true, true, 17, @"USB\ROOT_HUB30\4&1a2b&0&0")));
+            Assert.That(internalPort, Is.EqualTo((false, false, 0, (string?)null)));
+            Assert.That(UsbSpeedService.ConnectorProperties(data, 15), Is.Null);
+            Assert.That(UsbSpeedService.ConnectorProperties(data, data.Length + 1), Is.Null);
+            // A name cut in the middle of a character, or an ActualLength larger than what came back, still parses safely.
+            Assert.That(UsbSpeedService.ConnectorProperties(data, 33)?.CompanionPort, Is.EqualTo(17));
+            Assert.That(UsbSpeedService.ConnectorProperties(ConnectorBuffer(1, 2, "garbage"), 32)?.CompanionHub, Is.Null);
+            Assert.That(UsbSpeedService.HubInstanceId(@"\\?\USB#VID_0001&PID_0002#5&1#{f18a0e88-c30c-11d0-8815-00a0c906bed8}"),
+                Is.EqualTo(@"USB\VID_0001&PID_0002\5&1"));
+        });
+    }
+
+    [Test]
+    public void MergesUsb2AndUsb3HalvesIntoOneConnector()
+    {
+        const string mouse = @"USB\VID_0006&PID_0001\mouse";
+        var nodes = new[] { Device(Controller, "", "USBXHCI", -1), Device(Root, Controller, "USBHUB3", 0), Device(mouse, Root, "HidUsb", 1) };
+        UsbPortState[] states =
+        [
+            new(Root, 1, 1) { CompanionHub = Root, CompanionPort = 17, SuperSpeed = false, UserConnectable = true },
+            new(Root, 17, 0) { CompanionHub = Root, CompanionPort = 1, SuperSpeed = true, UserConnectable = true },
+            new(Root, 2, 0) { CompanionHub = Root, CompanionPort = 18, SuperSpeed = false, UserConnectable = true },
+            new(Root, 18, 0) { CompanionHub = Root, CompanionPort = 2, SuperSpeed = true, UserConnectable = true },
+            new(Root, 3, 0) { UserConnectable = false },
+        ];
+        var empty = UsbTopology.Build(nodes[..2], states.Select(s => s with { Status = 0 }), []);
+        var topology = UsbTopology.Build(nodes, states, []);
+        var ports = topology.PhysicalPortCandidates().ToList();
+        var used = ports.Single(p => p.Port == 17);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(ports.Select(p => p.Port), Is.EquivalentTo(new[] { 17, 18, 3 }));
+            Assert.That(used.CompanionPort, Is.EqualTo(1));
+            Assert.That(used.CompanionKey, Is.EqualTo(Root + ":1"));
+            Assert.That(used.Children.Single().Key, Is.EqualTo(mouse));
+            Assert.That(used.ConnectionStatus, Is.EqualTo(1));
+            Assert.That(ports.Single(p => p.Port == 3).UserConnectable, Is.False);
+            Assert.That(topology.DetectConnector(empty), Is.SameAs(used));
+            Assert.That(topology.Export(), Does.Contain("\"companionPort\": 1").And.Contain("\"schema\": 2"));
+        });
+    }
+
+    [Test]
+    public void MergesExternalHubHalvesThatSitOnTwoHubDevices()
+    {
+        const string hub3 = @"USB\VID_0001&PID_0003\superspeed";
+        const string keyboard = @"USB\VID_0007&PID_0001\keyboard";
+        var nodes = new[] { Device(Controller, "", "USBXHCI", -1), Device(Root, Controller, "USBHUB3", 0),
+            Device(Hub, Root, "USBHUB3", 1), Device(hub3, Root, "USBHUB3", 17), Device(keyboard, Hub, "HidUsb", 2) };
+        UsbPortState[] states =
+        [
+            new(Root, 1, 1) { CompanionHub = Root, CompanionPort = 17 }, new(Root, 17, 1) { CompanionHub = Root, CompanionPort = 1, SuperSpeed = true },
+            new(Hub, 1, 0) { CompanionHub = hub3, CompanionPort = 1 }, new(Hub, 2, 1) { CompanionHub = hub3, CompanionPort = 2 },
+            new(hub3, 1, 0) { CompanionHub = Hub, CompanionPort = 1, SuperSpeed = true }, new(hub3, 2, 0) { CompanionHub = Hub, CompanionPort = 2, SuperSpeed = true },
+        ];
+        var root = UsbTopology.Build(nodes, states, []).Roots.Single().Children.Single();
+        var connector = root.Children.Single();
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(connector.Port, Is.EqualTo(17));
+            Assert.That(connector.Children.Select(c => c.Key), Is.EqualTo(new[] { hub3 }));
+            var hubPort = connector.Children.Single().Children.Single(p => p.Port == 2);
+            Assert.That(hubPort.Children.Single().Key, Is.EqualTo(keyboard));
+            Assert.That(hubPort.ConnectionStatus, Is.EqualTo(1));
+        });
+    }
 }

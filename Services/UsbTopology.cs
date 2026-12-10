@@ -8,10 +8,15 @@ internal sealed class UsbTopology
     internal sealed class Node(string key, string label, string kind)
     {
         public string Key { get; } = key;
-        public string Label { get; } = label;
+        public string Label { get; set; } = label;
         public string Kind { get; } = kind;
         public int? Port { get; init; }
-        public int? ConnectionStatus { get; init; }
+        public int? ConnectionStatus { get; set; }
+        public bool? UserConnectable { get; set; }
+        public bool TypeC { get; set; }
+        /// <summary>Key and number of the other half (USB 2 or USB 3) of the same connector, merged into this node.</summary>
+        public string? CompanionKey { get; set; }
+        public int? CompanionPort { get; set; }
         public int ProblemCode { get; init; }
         public UsbCheck? Check { get; init; }
         public LinkAttach? ControllerAttachment { get; init; }
@@ -47,7 +52,7 @@ internal sealed class UsbTopology
         return Build(devices, ports, LinkService.EvaluateUsb(devices, byId, speeds));
     }
 
-    internal static UsbTopology Build(IReadOnlyList<PnpDeviceInfo> devices, IEnumerable<(string Hub, int Port, int Status)> ports,
+    internal static UsbTopology Build(IReadOnlyList<PnpDeviceInfo> devices, IEnumerable<UsbPortState> ports,
         IEnumerable<UsbCheck> checks)
     {
         var result = new UsbTopology();
@@ -89,17 +94,21 @@ internal sealed class UsbTopology
             var key = (hub.Key.ToUpperInvariant(), index);
             if (!portNodes.TryGetValue(key, out var row))
             {
-                var label = L.Format("Devices:LogicalPort", index) + (status == 0 ? " · " + L.Get("Devices:EmptyPort") : "");
-                portNodes.Add(key, row = new(hub.Key + ":" + index, label, "port") { Port = index, ConnectionStatus = status });
+                portNodes.Add(key, row = new(hub.Key + ":" + index, "", "port") { Port = index, ConnectionStatus = status });
                 hub.Children.Add(row);
             }
             return row;
         }
         var occupied = live.Values.Where(d => nodes.ContainsKey(d.Id) && d.Address > 0)
             .Select(d => (d.Parent.ToUpperInvariant(), d.Address)).ToHashSet();
-        foreach (var (hub, index, status) in ports)
-            if (live.TryGetValue(hub, out var device) && Hub(device) && nodes.TryGetValue(hub, out var node))
-                Port(node, index, status == 0 && occupied.Contains((hub.ToUpperInvariant(), index)) ? -1 : status);
+        var states = ports.ToList();
+        foreach (var state in states)
+            if (live.TryGetValue(state.Hub, out var device) && Hub(device) && nodes.TryGetValue(state.Hub, out var node))
+            {
+                var row = Port(node, state.Port, state.Status == 0 && occupied.Contains((state.Hub.ToUpperInvariant(), state.Port)) ? -1 : state.Status);
+                row.UserConnectable = state.UserConnectable;
+                row.TypeC = state.TypeC;
+            }
         var partial = new Node("?", L.Get("Devices:UnknownUsbPath"), "unknownParent");
         foreach (var (id, node) in nodes)
         {
@@ -110,7 +119,45 @@ internal sealed class UsbTopology
             parent.Children.Add(node);
         }
         if (partial.Children.Count > 0) result.Roots.Add(partial);
+        MergeCompanions(states, portNodes, nodes);
+        foreach (var port in portNodes.Values)
+            port.Label = (port.CompanionPort is { } other ? L.Format("Devices:CompanionPorts", port.Port, other) : L.Format("Devices:LogicalPort", port.Port))
+                + (port.ConnectionStatus == 0 ? " · " + L.Get("Devices:EmptyPort") : "");
         return result;
+    }
+
+    /// <summary>
+    /// A connector is one USB 2 and one USB 3 logical port. The USB 3 half keeps the node; the other half's devices move
+    /// into it. Companions of external USB 3 hubs sit on a second hub device, which disappears once it has nothing left.
+    /// </summary>
+    private static void MergeCompanions(List<UsbPortState> states, Dictionary<(string, int), Node> portNodes, Dictionary<string, Node> nodes)
+    {
+        var parents = new Dictionary<Node, Node>();
+        void Index(Node node) { foreach (var child in node.Children) { parents[child] = node; Index(child); } }
+        foreach (var node in nodes.Values) Index(node);
+        var byPort = states.GroupBy(s => (s.Hub.ToUpperInvariant(), s.Port)).ToDictionary(g => g.Key, g => g.First());
+        foreach (var state in states.Where(s => s.CompanionPort > 0 && s.CompanionHub is not null))
+        {
+            var own = (state.Hub.ToUpperInvariant(), state.Port);
+            var other = (state.CompanionHub!.ToUpperInvariant(), state.CompanionPort);
+            if (own == other || !portNodes.TryGetValue(own, out var a) || !portNodes.TryGetValue(other, out var b)) continue;
+            if (!parents.ContainsKey(a) || !parents.ContainsKey(b) || a.CompanionKey is not null || b.CompanionKey is not null) continue;
+            var otherSuper = byPort.GetValueOrDefault(other)?.SuperSpeed;
+            var keepOwn = state.SuperSpeed == true ? true : otherSuper == true ? false
+                : string.CompareOrdinal(a.Key.ToUpperInvariant(), b.Key.ToUpperInvariant()) < 0;
+            var (keep, drop) = keepOwn ? (a, b) : (b, a);
+            foreach (var child in drop.Children) { keep.Children.Add(child); parents[child] = keep; }
+            drop.Children.Clear();
+            parents[drop].Children.Remove(drop);
+            keep.CompanionKey = drop.Key;
+            keep.CompanionPort = drop.Port;
+            keep.UserConnectable ??= drop.UserConnectable;
+            keep.TypeC |= drop.TypeC;
+            keep.ConnectionStatus = keep.ConnectionStatus is 0 or null ? drop.ConnectionStatus ?? keep.ConnectionStatus : keep.ConnectionStatus;
+            var hub = parents[drop];
+            if (hub.Kind == "hub" && hub.Children.Count == 0 && hub.ProblemCode == 0 && parents.TryGetValue(hub, out var holder))
+                holder.Children.Remove(hub);
+        }
     }
 
     public IEnumerable<Node> PhysicalPortCandidates()
@@ -148,7 +195,8 @@ internal sealed class UsbTopology
 
     public string Export()
     {
-        object Anonymous(Node n) => new { n.Kind, n.Port, connectionStatus = n.ConnectionStatus is >= 0 ? n.ConnectionStatus : null, speedClass = n.Check?.Speed?.Speed,
+        object Anonymous(Node n) => new { n.Kind, n.Port, companionPort = n.CompanionPort, userConnectable = n.UserConnectable,
+            typeC = n.Kind == "port" ? n.TypeC : (bool?)null, connectionStatus = n.ConnectionStatus is >= 0 ? n.ConnectionStatus : null, speedClass = n.Check?.Speed?.Speed,
             superSpeedPlus = n.Check?.Speed?.SuperSpeedPlus, finding = n.Finding,
             evidence = n.Finding == "UsbSharedHub" ? "PnP parent and device roles"
                 : n.Check?.Speed is not null || n.ConnectionStatus is >= 0 ? "USB hub IOCTL"
@@ -164,7 +212,7 @@ internal sealed class UsbTopology
                 : n.Kind == "unknownParent" || n.Kind == "port" && n.ConnectionStatus is not >= 0
                     || n.Kind == "device" && n.Check?.Speed is null ? "unknown" : "observed",
             children = n.Children.Select(Anonymous).ToArray() };
-        return JsonSerializer.Serialize(new { schema = 1, capturedUtc = Captured, controllers = Controllers, roots = Roots.Select(Anonymous) },
+        return JsonSerializer.Serialize(new { schema = 2, capturedUtc = Captured, controllers = Controllers, roots = Roots.Select(Anonymous) },
             new JsonSerializerOptions { WriteIndented = true });
     }
 }

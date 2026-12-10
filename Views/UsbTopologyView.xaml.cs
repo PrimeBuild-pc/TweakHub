@@ -174,10 +174,15 @@ public partial class UsbTopologyView : UserControl
         UpdateDetails(node);
     }
 
-    private static string ConnectorKey(UsbTopology.Node port) =>
-        Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(port.Key.ToUpperInvariant())));
+    private static string ConnectorKey(string portKey) =>
+        Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(portKey.ToUpperInvariant())));
 
-    private string? NameOf(UsbTopology.Node port) => _connectorNames.GetValueOrDefault(ConnectorKey(port));
+    // A name saved before the USB 2 and USB 3 halves were merged may sit on either half.
+    private static IEnumerable<string> ConnectorKeys(UsbTopology.Node port) =>
+        port.CompanionKey is null ? [ConnectorKey(port.Key)] : [ConnectorKey(port.Key), ConnectorKey(port.CompanionKey)];
+
+    private string? NameOf(UsbTopology.Node port) =>
+        ConnectorKeys(port).Select(key => _connectorNames.GetValueOrDefault(key)).FirstOrDefault(name => name is not null);
 
     private void UpdateDetails(UsbTopology.Node? selected)
     {
@@ -220,9 +225,8 @@ public partial class UsbTopologyView : UserControl
     {
         if (_scanning || _editingPort is not { } port) return;
         var updated = new Dictionary<string, string>(_connectorNames);
-        var key = ConnectorKey(port);
-        if (name is null) updated.Remove(key);
-        else updated[key] = name;
+        foreach (var key in ConnectorKeys(port)) updated.Remove(key);
+        if (name is not null) updated[ConnectorKey(port.Key)] = name;
         try
         {
             JsonStore.Save(_mappingPath, updated);
