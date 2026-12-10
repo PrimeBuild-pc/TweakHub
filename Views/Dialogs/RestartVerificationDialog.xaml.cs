@@ -43,4 +43,12 @@ public partial class RestartVerificationDialog : Window
         RestartVerificationService.Instance.AcknowledgeResults();
         Close();
     }
+
+    /// <summary>Closing with X clears good news too; a failed or partial result stays until acknowledged, so it can still be retried.</summary>
+    protected override void OnClosed(EventArgs e)
+    {
+        base.OnClosed(e);
+        if (((IEnumerable<Item>)ResultsList.ItemsSource).All(item => !item.CanRetry))
+            RestartVerificationService.Instance.AcknowledgeResults();
+    }
 }

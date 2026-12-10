@@ -18,6 +18,7 @@ public partial class App : Application
 {
     private const string RestartArgument = "--restart";
     private FileStream? _dataLock;
+    private bool _exiting;
 
     /// <summary>Playbook to run once the elevated restart has opened the main window.</summary>
     public static string? StartupPlaybookId { get; set; }
@@ -135,6 +136,7 @@ public partial class App : Application
 
     protected override void OnExit(ExitEventArgs e)
     {
+        _exiting = true;
         try
         {
             SystemEvents.UserPreferenceChanged -= SystemEvents_UserPreferenceChanged;
@@ -214,9 +216,11 @@ public partial class App : Application
         }
         catch { }
 
+        e.Handled = true;
+        // Closing while a dialog is open can leave work that fails after Exit; the user is already leaving, so only log it.
+        if (_exiting) return;
         MessageBox.Show(L.Format("UI:UnexpectedErrorMessage", e.Exception.Message, logPath), L.Get("UI:UnexpectedErrorTitle"),
             MessageBoxButton.OK, MessageBoxImage.Error);
-        e.Handled = true;
         Shutdown(-1);
     }
 

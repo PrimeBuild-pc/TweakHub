@@ -127,7 +127,8 @@ namespace TweakHub.Views
             }
 
             await Task.WhenAll(RefreshWindowsUpdatePresetAsync(), ShowRestartVerificationAsync());
-            if (Application.Current.MainWindow is MainWindow main) await main.RunDeferredStartupChecksAsync();
+            // Application.Current is null when the app was closed while a startup dialog was open.
+            if (Application.Current?.MainWindow is MainWindow main) await main.RunDeferredStartupChecksAsync();
         }
 
         private async Task ShowRestartVerificationAsync()
