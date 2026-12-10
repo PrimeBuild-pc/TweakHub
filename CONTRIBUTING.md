@@ -1,6 +1,6 @@
 # Contributing to TweakHub
 
-Thanks for helping improve TweakHub. This page is the short version of what maintainers expect: how to build and test, how the translations and catalogs are wired, the rules for tweaks, and how to report hardware problems. By contributing you agree that your work is released under the [MIT license](LICENSE).
+Thanks for helping improve TweakHub. This page is the short version of what maintainers expect: how to build and test, how the translations and catalogs are wired, the rules for tweaks, and how to report hardware problems. By contributing you agree that your work is released under the [GPL-3.0-only license](LICENSE).
 
 ## Before you start
 
