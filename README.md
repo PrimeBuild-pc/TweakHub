@@ -6,6 +6,7 @@
     <a href="https://github.com/PrimeBuild-pc/TweakHub/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/PrimeBuild-pc/TweakHub?style=plastic&amp;logo=git&amp;logoColor=white"></a>
     <a href="https://github.com/PrimeBuild-pc/TweakHub/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/PrimeBuild-pc/TweakHub?style=plastic&amp;logo=github"></a>
     <a href="https://github.com/PrimeBuild-pc/TweakHub/issues"><img alt="Open issues" src="https://img.shields.io/github/issues/PrimeBuild-pc/TweakHub?style=plastic&amp;logo=github"></a>
+    <a href="https://discord.gg/FCKQz3yXA4"><img alt="Join the Prime Build Discord" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdiscord.com%2Fapi%2Fv10%2Finvites%2FFCKQz3yXA4%3Fwith_counts%3Dtrue&amp;query=%24.approximate_presence_count&amp;suffix=%20online&amp;label=Discord&amp;style=plastic&amp;logo=discord&amp;logoColor=white&amp;color=5865F2"></a>
   </p>
   <p>
     <a href="https://github.com/PrimeBuild-pc/TweakHub/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/PrimeBuild-pc/TweakHub/ci.yml?branch=main&amp;style=plastic&amp;logo=githubactions&amp;label=CI"></a>
