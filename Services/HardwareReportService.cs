@@ -21,7 +21,7 @@ internal static class HardwareReportService
         var requestedUtc = DateTimeOffset.UtcNow;
         JsonElement? hardware = null;
         try { hardware = await CollectAsync().ConfigureAwait(false); }
-        catch (Exception ex) when (reading is not null && ex is (InvalidOperationException or JsonException or IOException))
+        catch (Exception ex) when (reading is not null && ex is (InvalidOperationException or InvalidDataException or JsonException or IOException))
         {
             System.Diagnostics.Trace.TraceWarning("Hardware collection for reading report failed: {0}", ex.GetType().Name);
         }
