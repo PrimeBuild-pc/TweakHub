@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f3efe6">
+  <meta name="theme-color" content="#0d1318">
   <title>TweakHub — The portable Windows 11 workbench</title>
   <meta name="description" content="Inspect PC hardware, review Windows tweaks, install specialist tools and carry your own scripts in TweakHub, a portable open-source Windows 11 toolkit.">
   <link rel="canonical" href="https://primebuild-pc.github.io/TweakHub/">
@@ -28,7 +28,9 @@
     </div>
   </header>
   <main id="main">
-    <section class="wrap hero" aria-labelledby="headline">
+    <section class="hero-shell" aria-labelledby="headline">
+      <div class="pcb-field" aria-hidden="true"></div>
+      <div class="wrap hero">
       <div class="hero-copy">
         <p class="eyebrow">PORTABLE TOOLKIT FOR WINDOWS 11</p>
         <h1 id="headline">The Windows<br><em>workbench.</em></h1>
@@ -41,10 +43,12 @@
       <figure class="bench">
         <div class="bench-prop" data-tilt>
           <div class="tool-tray" aria-hidden="true"></div>
+          <div class="pcb-pads" aria-hidden="true"><i></i><i></i><i></i></div>
           <a class="bench-shot" href="assets/connections.webp"><img src="assets/connections.webp" alt="TweakHub Connections shows link speed, width and device topology" width="1120" height="720" fetchpriority="high" decoding="async"></a>
         </div>
         <figcaption>Connections <span>PCIe · NVMe · USB</span></figcaption>
       </figure>
+      </div>
     </section>
     <section id="workbench" class="workbench" aria-labelledby="workbench-title">
       <div class="wrap work-grid">
