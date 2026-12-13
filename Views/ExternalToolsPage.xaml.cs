@@ -178,7 +178,7 @@ namespace TweakHub.Views
         {
             var groups = new List<ToolGroup>();
             var tools = FilterTools(_shortcutService.ExternalTools, _searchQuery, _favoritesOnly, _onlyCategory).ToList();
-            if (InstalledOnlyButton.IsChecked == true)
+            if (InstalledOnlyCheckBox.IsChecked == true)
                 tools.RemoveAll(tool => IsInstalled(tool) != true && LocalInstallation(tool) is null);
             var favorites = tools
                 .Where(tool => tool.IsFavorite)
@@ -234,7 +234,7 @@ namespace TweakHub.Views
             _localInventory = local;
             foreach (var item in _items.Values)
                 item.UpdateInventory(IsInstalled(item.Tool), LocalInstallation(item.Tool));
-            if (InstalledOnlyButton.IsChecked == true) LoadExternalTools();
+            if (InstalledOnlyCheckBox.IsChecked == true) LoadExternalTools();
             UpdateSelectionUi();
         }
 
