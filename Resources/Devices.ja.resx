@@ -963,7 +963,7 @@ SHA-256: {3}
   <data name="UsbTopologyTitle" xml:space="preserve"><value>USB トポロジ</value></data>
   <data name="UsbExport" xml:space="preserve"><value>USB 診断をエクスポート</value></data>
   <data name="UsbControllerCountLabel" xml:space="preserve"><value>Windows の USB コントローラー</value></data>
-  <data name="UsbTopologySummary" xml:space="preserve"><value>各ボックスは 1 つのコネクタです。ハブ ドライバーが報告した場合、USB 2 と USB 3 の 2 つのポートをまとめて表示します。CPU またはチップセットへの接続は PCI 階層からの推定で、位置はマザーボードの申告値です。</value></data>
+  <data name="UsbTopologySummary" xml:space="preserve"><value>各ボックスは 1 つのコネクタです。ハブ ドライバーが報告した場合、USB 2 と USB 3 の 2 つのポートをまとめて表示します。CPU またはチップセットへの接続は PCI デバイス情報からの推定で、位置はマザーボードの申告値です。</value></data>
   <data name="UsbSelectionHint" xml:space="preserve"><value>デバイスを選択するとネゴシエート速度とリンク状態を確認できます。</value></data>
   <data name="CompanionPorts" xml:space="preserve"><value>ポート {0} + {1}</value></data>
   <data name="UsbDeclaredLocation" xml:space="preserve"><value>マザーボードが申告した位置: {0}</value></data>
@@ -993,7 +993,7 @@ SHA-256: {3}
   <data name="LogicalPort" xml:space="preserve"><value>論理ポート {0}</value></data>
   <data name="EmptyPort" xml:space="preserve"><value>空き</value></data>
   <data name="UnknownUsbPath" xml:space="preserve"><value>親デバイス不明</value></data>
-  <data name="UsbInferredAttachment" xml:space="preserve"><value>{0}（PCI デバイス階層から推定）</value></data>
+  <data name="UsbInferredAttachment" xml:space="preserve"><value>{0}（PCI デバイス情報から推定）</value></data>
   <data name="UsbIdentify" xml:space="preserve"><value>コネクタを特定</value></data>
   <data name="UsbCancelIdentify" xml:space="preserve"><value>特定を取り消す</value></data>
   <data name="UsbConnectorName" xml:space="preserve"><value>コネクタ名</value></data>

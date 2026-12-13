@@ -55,15 +55,50 @@ public class UsbTopologyTests
     }
 
     [Test]
+    public void IdentifiesTheZ690ChipsetControllerWithoutAPciParentAndKeepsBothHubLevels()
+    {
+        const string direct = @"USB\VID_0004&PID_0001\mouse";
+        const string nestedHub = @"USB\VID_0005&PID_0001\hub";
+        var devices = new[]
+        {
+            Device(Controller, @"ACPI\PNP0A08\0", "USBXHCI", -1),
+            Device(@"ACPI\PNP0A08\0", "", "pci", -1, cls: "System"),
+            Device(Root, Controller, "USBHUB3", 0),
+            Device(direct, Root, "HidUsb", 19, cls: "Mouse"),
+            Device(Hub, Root, "USBHUB3", 25),
+            Device(nestedHub, Hub, "USBHUB3", 4),
+            Device(Storage, nestedHub, "HidUsb", 1),
+        };
+        var checks = LinkService.EvaluateUsb(devices, DeviceService.ById(devices),
+            new Dictionary<(string, int), UsbPortSpeed>());
+        var topology = UsbTopology.Build(devices, [new UsbPortState(Root, 10, 0) { UserConnectable = true }], checks);
+        var rootHub = topology.Roots.Single().Children.Single();
+        var downstream = rootHub.Children.Single(p => p.Port == 25).Children.Single().Children.Single().Children.Single();
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(topology.Roots.Single().ControllerAttachment, Is.EqualTo(LinkAttach.Chipset));
+            Assert.That(checks.Select(c => c.Attach), Is.All.EqualTo(LinkAttach.Chipset));
+            Assert.That(rootHub.Children.Single(p => p.Port == 19).Children.Single().Check?.Hubs, Is.Zero);
+            Assert.That(downstream.Key, Is.EqualTo(nestedHub));
+            Assert.That(downstream.Children.Single().Children.Single().Check?.Hubs, Is.EqualTo(2));
+            Assert.That(topology.Recommended?.Port, Is.EqualTo(10));
+            Assert.That(topology.Export(), Does.Contain("PCI controller ID").And.Not.Contain("VEN_"));
+        });
+    }
+
+    [Test]
     public void KeepsControllerWithoutARootHubAndMarksItsAttachmentAsInferred()
     {
         const string bridge = @"PCI\VEN_8086&DEV_7AB4\bridge";
-        var nodes = new[] { Device(Controller, bridge, "USBXHCI", -1), Device(bridge, "", "pci", -1, cls: "System") };
+        const string controller = @"PCI\VEN_1B21&DEV_2142\test";
+        var nodes = new[] { Device(controller, bridge, "USBXHCI", -1), Device(bridge, "", "pci", -1, cls: "System") };
         var topology = UsbTopology.Build(nodes, [], []);
 
         Assert.That(topology.Roots.Single().ControllerAttachment, Is.EqualTo(LinkAttach.Chipset));
         Assert.That(topology.Roots.Single().Children, Is.Empty);
         Assert.That(topology.Export(), Does.Contain("PnP PCI ancestor inference").And.Not.Contain("VEN_"));
+        Assert.That(UsbTopology.Build([nodes[0]], [], []).Roots.Single().ControllerAttachment, Is.EqualTo(LinkAttach.Unknown));
         Assert.That(UsbTopology.Build([], [], []).Roots, Is.Empty);
     }
 

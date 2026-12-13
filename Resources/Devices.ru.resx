@@ -963,7 +963,7 @@ SHA-256: {3}
   <data name="UsbTopologyTitle" xml:space="preserve"><value>Топология USB</value></data>
   <data name="UsbExport" xml:space="preserve"><value>Экспорт диагностики USB</value></data>
   <data name="UsbControllerCountLabel" xml:space="preserve"><value>Контроллеры USB Windows</value></data>
-  <data name="UsbTopologySummary" xml:space="preserve"><value>Каждый блок — это разъём: половины USB 2 и USB 3 объединяются, когда драйвер хаба сообщает о них. Подключение к ЦП или чипсету определено по иерархии PCI; расположение указано по данным материнской платы.</value></data>
+  <data name="UsbTopologySummary" xml:space="preserve"><value>Каждый блок — это разъём: половины USB 2 и USB 3 объединяются, когда драйвер хаба сообщает о них. Подключение к ЦП или чипсету определено по данным устройств PCI; расположение указано по данным материнской платы.</value></data>
   <data name="UsbSelectionHint" xml:space="preserve"><value>Выберите устройство для просмотра согласованной скорости и состояния соединения.</value></data>
   <data name="CompanionPorts" xml:space="preserve"><value>Порты {0} + {1}</value></data>
   <data name="UsbDeclaredLocation" xml:space="preserve"><value>Расположение по данным материнской платы: {0}</value></data>
@@ -993,7 +993,7 @@ SHA-256: {3}
   <data name="LogicalPort" xml:space="preserve"><value>Логический порт {0}</value></data>
   <data name="EmptyPort" xml:space="preserve"><value>Свободен</value></data>
   <data name="UnknownUsbPath" xml:space="preserve"><value>Родительское устройство неизвестно</value></data>
-  <data name="UsbInferredAttachment" xml:space="preserve"><value>{0} (вывод по иерархии устройств PCI)</value></data>
+  <data name="UsbInferredAttachment" xml:space="preserve"><value>{0} (вывод по данным устройств PCI)</value></data>
   <data name="UsbIdentify" xml:space="preserve"><value>Определить разъём</value></data>
   <data name="UsbCancelIdentify" xml:space="preserve"><value>Отменить определение</value></data>
   <data name="UsbConnectorName" xml:space="preserve"><value>Имя разъёма</value></data>

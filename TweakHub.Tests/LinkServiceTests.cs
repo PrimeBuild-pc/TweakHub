@@ -179,6 +179,8 @@ public class LinkServiceTests
     [TestCase("ASMedia", "ASM107x", "ASMedia · ASM107x")]
     [TestCase("ASMedia", "ASMedia Hub", "ASMedia Hub")]
     [TestCase("", "", "ASM107x")]
+    [TestCase("Unknown", "Aeron Sim Handbrake", "Aeron Sim Handbrake")]
+    [TestCase(" unknown ", "Control Unit Aeron Sim", "Control Unit Aeron Sim")]
     public void UsbNamesUseManufacturerAndProductDescriptorsWithPnpFallback(string manufacturer, string product, string expected)
     {
         const string root = @"USB\ROOT_HUB30\test";
