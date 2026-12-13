@@ -1,3 +1,4 @@
+using System.Text.Json;
 using NUnit.Framework;
 using TweakHub.Services;
 
@@ -62,6 +63,35 @@ public class LinkServiceTests
             Assert.That(report.Chipset.Chipset, Is.EqualTo(new ChipsetInfo("X570", 4, 4, false)));
             Assert.That(report.Chipset.Advice, Is.EqualTo("ChipsetOk"));
             Assert.That(Find(report, "gpu").LinkText, Is.EqualTo("PCIe x16 4.0 @ x16 4.0"));
+        });
+    }
+
+    [Test]
+    public void ReadingReportKeepsObservedFindingsWithoutDeviceNamesOrInstanceIds()
+    {
+        const string controller = @"PCI\VEN_8086&DEV_7AE0\private-controller";
+        const string root = @"USB\ROOT_HUB30\private-root";
+        var devices = X570Pc();
+        devices.AddRange([
+            Pci(controller, RootComplex, "USB", "Private controller name"),
+            Usb(root, controller, 0),
+            Usb(@"USB\VID_0001&PID_0002\private-usb", root, 3, busName: "Private USB name")
+        ]);
+        var report = LinkService.Evaluate(devices, Adlx(4, 16),
+            new Dictionary<(string Hub, int Port), UsbPortSpeed> { [(root, 3)] = new(1, false, false) }, "", "");
+        var json = JsonSerializer.SerializeToElement(report.ExportData());
+        var gpu = json.GetProperty("pcie").EnumerateArray().Single(row => row.GetProperty("kind").GetString() == "Gpu");
+        var usb = json.GetProperty("usb")[0];
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(gpu.GetProperty("device").GetProperty("model").GetString(), Is.EqualTo("73A5"));
+            Assert.That(gpu.GetProperty("attachment").GetString(), Is.EqualTo("Cpu"));
+            Assert.That(gpu.GetProperty("Width").GetInt32(), Is.EqualTo(16));
+            Assert.That(usb.GetProperty("controller").GetProperty("model").GetString(), Is.EqualTo("7AE0"));
+            Assert.That(usb.GetProperty("port").GetInt32(), Is.EqualTo(3));
+            Assert.That(usb.GetProperty("finding").GetString(), Is.EqualTo("UsbOk"));
+            Assert.That(json.GetRawText(), Does.Not.Contain("private").IgnoreCase.And.Not.Contain("VEN_").And.Not.Contain("Radeon"));
         });
     }
 

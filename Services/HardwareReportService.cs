@@ -8,7 +8,29 @@ internal static class HardwareReportService
     private const string ResourceName = "TweakHub.Scripts.Collect-TweakHub-Hardware.cmd";
     private const string PayloadMarker = "\n# POWERSHELL PAYLOAD\n";
 
-    public static async Task ExportAsync(string path)
+    public static async Task ExportAsync(string path) =>
+        JsonStore.Save(path, await CollectAsync().ConfigureAwait(false));
+
+    public static async Task<(string Path, bool HasHardware)> ExportReadingAsync(string source, object? reading)
+    {
+        var desktop = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
+        if (desktop.Length == 0 || !Directory.Exists(desktop)) throw new DirectoryNotFoundException();
+
+        var suffix = Guid.NewGuid().ToString("N")[..8];
+        var path = Path.Combine(desktop, $"TweakHub-{source}-{DateTime.Now:yyyyMMdd-HHmmss}-{suffix}.json");
+        var requestedUtc = DateTimeOffset.UtcNow;
+        JsonElement? hardware = null;
+        try { hardware = await CollectAsync().ConfigureAwait(false); }
+        catch (Exception ex) when (reading is not null && ex is (InvalidOperationException or JsonException or IOException))
+        {
+            System.Diagnostics.Trace.TraceWarning("Hardware collection for reading report failed: {0}", ex.GetType().Name);
+        }
+
+        JsonStore.Save(path, new { schema = 1, appVersion = UpdateService.CurrentVersion, requestedUtc, source, reading, hardware });
+        return (path, hardware.HasValue);
+    }
+
+    private static async Task<JsonElement> CollectAsync()
     {
         using var resource = typeof(HardwareReportService).Assembly.GetManifestResourceStream(ResourceName)
             ?? throw new InvalidOperationException("Hardware collector resource was not found.");
@@ -27,6 +49,6 @@ internal static class HardwareReportService
         if (!report.RootElement.TryGetProperty("Devices", out var devices) || devices.GetArrayLength() == 0)
             throw new InvalidDataException("Hardware report has no devices.");
 
-        JsonStore.Save(path, report.RootElement);
+        return report.RootElement.Clone();
     }
 }
