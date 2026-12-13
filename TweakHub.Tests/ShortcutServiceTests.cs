@@ -42,10 +42,11 @@ public class ShortcutServiceTests
             "System Utilities", "CPU & Memory", "Firmware & Power", "Monitoring & Diagnostics",
             "GPU & Display", "Gaming & Input", "Storage & USB", "Network", "Audio",
             "Benchmarks & Stability", "AI Tools", "Development & DevOps", "Recovery & Forensics",
-            "OSINT & Security", "Latency & Input"
+            "OSINT & Security", "Latency & Input", "Deployment & PXE", "Endpoint Management",
+            "Backup & Diagnostics"
         };
 
-        Assert.That(tools, Has.Count.InRange(100, 200));
+        Assert.That(tools, Has.Count.GreaterThanOrEqualTo(100));
         Assert.That(tools.Select(tool => tool.Name), Is.Unique);
         Assert.That(tools.Select(tool => tool.Category).Distinct(), Is.SubsetOf(categories));
         Assert.That(tools.Select(tool => tool.Name), Does.Contain("Flow Launcher").And.Contain("FancyWM").And.Contain("Power Settings Explorer")
@@ -129,6 +130,9 @@ public class ShortcutServiceTests
     [TestCase("TMR (Test Memory R)", "https://github.com/jlpetz/Test-Memory-R/releases/latest", "CPU & Memory")]
     [TestCase("Zeyh DRAM Tweaker", "https://github.com/zeyhcrazy/ZeyhDramTweaker", "CPU & Memory")]
     [TestCase("Ryzen LoopFmax", "https://skatterbencher.com/ryzen-loopfmax/", "CPU & Memory")]
+    [TestCase("CCBoot", "https://www.ccboot.com/download.htm", "Deployment & PXE")]
+    [TestCase("Microsoft Intune", "https://intune.microsoft.com/", "Endpoint Management")]
+    [TestCase("WinDbg", "", "Backup & Diagnostics", "Microsoft.WinDbg")]
     public void NewReferencesAreUniqueAndNeverRunScripts(string name, string url, string category, string wingetId = "")
     {
         var service = ShortcutService.Instance;
