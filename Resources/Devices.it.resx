@@ -963,7 +963,7 @@ La rimozione non si può annullare da TweakHub. Un dispositivo rimosso torna sol
   <data name="UsbTopologyTitle" xml:space="preserve"><value>Topologia USB</value></data>
   <data name="UsbExport" xml:space="preserve"><value>Esporta diagnostica USB</value></data>
   <data name="UsbControllerCountLabel" xml:space="preserve"><value>Controller USB di Windows</value></data>
-  <data name="UsbTopologySummary" xml:space="preserve"><value>Ogni riquadro è una presa: le metà USB 2 e USB 3 sono unite quando il driver dell'hub le indica. Il collegamento a CPU o chipset è dedotto dalla gerarchia PCI; le posizioni sono quelle dichiarate dalla scheda madre.</value></data>
+  <data name="UsbTopologySummary" xml:space="preserve"><value>Ogni riquadro è una presa: le metà USB 2 e USB 3 sono unite quando il driver dell'hub le indica. Il collegamento a CPU o chipset è dedotto dai dati dei dispositivi PCI; le posizioni sono quelle dichiarate dalla scheda madre.</value></data>
   <data name="UsbSelectionHint" xml:space="preserve"><value>Seleziona un dispositivo per vedere velocità negoziata e stato del collegamento.</value></data>
   <data name="CompanionPorts" xml:space="preserve"><value>Porte {0} + {1}</value></data>
   <data name="UsbDeclaredLocation" xml:space="preserve"><value>Posizione dichiarata dalla scheda madre: {0}</value></data>
@@ -993,7 +993,7 @@ La rimozione non si può annullare da TweakHub. Un dispositivo rimosso torna sol
   <data name="LogicalPort" xml:space="preserve"><value>Porta logica {0}</value></data>
   <data name="EmptyPort" xml:space="preserve"><value>Libera</value></data>
   <data name="UnknownUsbPath" xml:space="preserve"><value>Parent non disponibile</value></data>
-  <data name="UsbInferredAttachment" xml:space="preserve"><value>{0} (dedotto dalla gerarchia dei dispositivi PCI)</value></data>
+  <data name="UsbInferredAttachment" xml:space="preserve"><value>{0} (dedotto dai dati dei dispositivi PCI)</value></data>
   <data name="UsbIdentify" xml:space="preserve"><value>Identifica presa</value></data>
   <data name="UsbCancelIdentify" xml:space="preserve"><value>Annulla identificazione</value></data>
   <data name="UsbConnectorName" xml:space="preserve"><value>Nome della presa</value></data>

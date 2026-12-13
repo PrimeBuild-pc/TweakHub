@@ -963,7 +963,7 @@ La eliminación no se puede deshacer desde TweakHub. Un dispositivo quitado solo
   <data name="UsbTopologyTitle" xml:space="preserve"><value>Topología USB</value></data>
   <data name="UsbExport" xml:space="preserve"><value>Exportar diagnóstico USB</value></data>
   <data name="UsbControllerCountLabel" xml:space="preserve"><value>Controladores USB de Windows</value></data>
-  <data name="UsbTopologySummary" xml:space="preserve"><value>Cada recuadro es un conector: sus mitades USB 2 y USB 3 se unen cuando el controlador del hub las indica. La conexión a la CPU o al chipset se deduce de la jerarquía PCI; las posiciones son las que declara la placa base.</value></data>
+  <data name="UsbTopologySummary" xml:space="preserve"><value>Cada recuadro es un conector: sus mitades USB 2 y USB 3 se unen cuando el controlador del hub las indica. La conexión a la CPU o al chipset se deduce de los datos de los dispositivos PCI; las posiciones son las que declara la placa base.</value></data>
   <data name="UsbSelectionHint" xml:space="preserve"><value>Selecciona un dispositivo para ver su velocidad negociada y el estado del enlace.</value></data>
   <data name="CompanionPorts" xml:space="preserve"><value>Puertos {0} + {1}</value></data>
   <data name="UsbDeclaredLocation" xml:space="preserve"><value>Posición declarada por la placa base: {0}</value></data>
@@ -993,7 +993,7 @@ La eliminación no se puede deshacer desde TweakHub. Un dispositivo quitado solo
   <data name="LogicalPort" xml:space="preserve"><value>Puerto lógico {0}</value></data>
   <data name="EmptyPort" xml:space="preserve"><value>Libre</value></data>
   <data name="UnknownUsbPath" xml:space="preserve"><value>Dispositivo superior no disponible</value></data>
-  <data name="UsbInferredAttachment" xml:space="preserve"><value>{0} (inferido de la jerarquía de dispositivos PCI)</value></data>
+  <data name="UsbInferredAttachment" xml:space="preserve"><value>{0} (inferido de los datos de los dispositivos PCI)</value></data>
   <data name="UsbIdentify" xml:space="preserve"><value>Identificar conector</value></data>
   <data name="UsbCancelIdentify" xml:space="preserve"><value>Cancelar identificación</value></data>
   <data name="UsbConnectorName" xml:space="preserve"><value>Nombre del conector</value></data>

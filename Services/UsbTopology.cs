@@ -255,7 +255,9 @@ internal sealed class UsbTopology
                 : n.Kind is "controller" or "rootHub" or "hub" ? "PnP inventory" : null,
             role = n.Check?.Kind.ToString(),
             controllerAttachment = n.ControllerAttachment?.ToString(),
-            attachmentEvidence = n.ControllerAttachment is LinkAttach.Cpu or LinkAttach.Chipset ? "PnP PCI ancestor inference" : null,
+            attachmentEvidence = n.ControllerAttachment is LinkAttach.Cpu or LinkAttach.Chipset
+                ? LinkService.IsChipsetUsbController(n.Key) ? "PCI controller ID" : "PnP PCI ancestor inference"
+                : null,
             attachmentConfidence = n.ControllerAttachment switch
             {
                 null => null, LinkAttach.Unknown => "unknown", _ => "inferred"

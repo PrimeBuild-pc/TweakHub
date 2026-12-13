@@ -963,7 +963,7 @@ SHA-256：{3}
   <data name="UsbTopologyTitle" xml:space="preserve"><value>USB 拓扑</value></data>
   <data name="UsbExport" xml:space="preserve"><value>导出 USB 诊断</value></data>
   <data name="UsbControllerCountLabel" xml:space="preserve"><value>Windows USB 控制器</value></data>
-  <data name="UsbTopologySummary" xml:space="preserve"><value>每个方框代表一个接口：当集线器驱动报告时，其 USB 2 和 USB 3 两部分会合并显示。与 CPU 或芯片组的连接是根据 PCI 层级推断的；位置为主板声明的值。</value></data>
+  <data name="UsbTopologySummary" xml:space="preserve"><value>每个方框代表一个接口：当集线器驱动报告时，其 USB 2 和 USB 3 两部分会合并显示。与 CPU 或芯片组的连接是根据 PCI 设备数据推断的；位置为主板声明的值。</value></data>
   <data name="UsbSelectionHint" xml:space="preserve"><value>选择设备以查看协商速度和连接状态。</value></data>
   <data name="CompanionPorts" xml:space="preserve"><value>端口 {0} + {1}</value></data>
   <data name="UsbDeclaredLocation" xml:space="preserve"><value>主板声明的位置：{0}</value></data>
@@ -993,7 +993,7 @@ SHA-256：{3}
   <data name="LogicalPort" xml:space="preserve"><value>逻辑端口 {0}</value></data>
   <data name="EmptyPort" xml:space="preserve"><value>空闲</value></data>
   <data name="UnknownUsbPath" xml:space="preserve"><value>父设备不可用</value></data>
-  <data name="UsbInferredAttachment" xml:space="preserve"><value>{0}（根据 PCI 设备层次结构推断）</value></data>
+  <data name="UsbInferredAttachment" xml:space="preserve"><value>{0}（根据 PCI 设备数据推断）</value></data>
   <data name="UsbIdentify" xml:space="preserve"><value>识别接口</value></data>
   <data name="UsbCancelIdentify" xml:space="preserve"><value>取消识别</value></data>
   <data name="UsbConnectorName" xml:space="preserve"><value>接口名称</value></data>

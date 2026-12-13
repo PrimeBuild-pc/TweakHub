@@ -113,12 +113,17 @@ public static class LinkService
 
     private static bool IsPci(PnpDeviceInfo device) => device.Id.StartsWith(@"PCI\", StringComparison.OrdinalIgnoreCase);
 
-    /// <summary>Walks up to the root port: CPU unless a chipset switch or a PCH root port is on the way.</summary>
+    // Integrated xHCI controllers can be exposed without a chipset bridge in the PnP tree.
+    // Intel's 600-series PCH datasheet identifies 7AE0 as the xHCI host controller at D20:F0.
+    internal static bool IsChipsetUsbController(string instanceId) =>
+        instanceId.StartsWith(@"PCI\", StringComparison.OrdinalIgnoreCase) &&
+        Ids(instanceId) is (Amd, 0x43EE) or (Intel, 0x7AE0);
+
+    /// <summary>Classifies integrated USB controllers by PCI ID and other devices by their PCI ancestors.</summary>
     internal static (LinkAttach Attach, PnpDeviceInfo? RootPort) Classify(PnpDeviceInfo device, IReadOnlyDictionary<string, PnpDeviceInfo> byId)
     {
         PnpDeviceInfo? root = null;
-        // Windows can expose the AMD 500-series xHCI directly under a CPU root port.
-        var chipset = Ids(device.Id) == (Amd, 0x43EE);
+        var chipset = IsChipsetUsbController(device.Id);
         var current = device;
         for (var hops = 0; hops < 16 && byId.TryGetValue(current.Parent, out var parent) && IsPci(parent); hops++, current = parent)
         {
@@ -126,7 +131,7 @@ public static class LinkService
             var (vendor, id) = Ids(parent.Id);
             chipset |= vendor == Amd && AmdChipsetBridges.Contains(id);
         }
-        if (root is null) return (LinkAttach.Unknown, null);
+        if (root is null) return (chipset ? LinkAttach.Chipset : LinkAttach.Unknown, null);
         var (rootVendor, rootId) = Ids(root.Id);
         chipset |= rootVendor == Intel && IntelPchRootPorts.Any(range => rootId >= range.First && rootId <= range.Last);
         return (chipset ? LinkAttach.Chipset : LinkAttach.Cpu, root);
@@ -280,7 +285,8 @@ public static class LinkService
             var controller = byId.GetValueOrDefault(current.Parent) is { } pci && IsPci(pci) ? pci : null;
             var speed = usbSpeeds.GetValueOrDefault((device.Parent, device.Address));
             var name = speed?.Product is { Length: > 0 } product ? product : device.BusName.Length > 0 ? device.BusName : device.DisplayName;
-            if (speed?.Manufacturer is { Length: > 0 } manufacturer && !name.Contains(manufacturer, StringComparison.OrdinalIgnoreCase))
+            if (speed?.Manufacturer.Trim() is { Length: > 0 } manufacturer &&
+                !manufacturer.Equals("Unknown", StringComparison.OrdinalIgnoreCase) && !name.Contains(manufacturer, StringComparison.OrdinalIgnoreCase))
                 name = $"{manufacturer} · {name}";
             return (Device: device, Name: name, Kind: UsbKindOf(device, children), Controller: controller, Hubs: hubs, Speed: speed);
         }).ToList();
