@@ -45,7 +45,7 @@ public class ShortcutServiceTests
             "OSINT & Security", "Latency & Input"
         };
 
-        Assert.That(tools, Has.Count.InRange(100, 200));
+        Assert.That(tools, Has.Count.InRange(100, 250));
         Assert.That(tools.Select(tool => tool.Name), Is.Unique);
         Assert.That(tools.Select(tool => tool.Category).Distinct(), Is.SubsetOf(categories));
         Assert.That(tools.Select(tool => tool.Name), Does.Contain("Flow Launcher").And.Contain("FancyWM").And.Contain("Power Settings Explorer")
@@ -83,6 +83,8 @@ public class ShortcutServiceTests
     [TestCase("Microsoft Safety Scanner", "https://learn.microsoft.com/defender-endpoint/safety-scanner-download", "OSINT & Security")]
     [TestCase("mVolt", "https://github.com/b00nz/mVolt", "GPU & Display")]
     [TestCase("Sparkle", "https://github.com/thedogecraft/sparkle", "System Utilities")]
+    [TestCase("BatteryHub", "https://github.com/krisgfx9/Wireless-Device-Battery-Monitor/releases/latest", "Gaming & Input")]
+    [TestCase("rustyfiles", "https://github.com/gelenmedya/rustyfiles/releases", "System Utilities")]
     [TestCase("Sergei Strelec WinPE", "https://sergeistrelec.name/winpe-10-8-sergei-strelec-english/", "Recovery & Forensics")]
     [TestCase("Hiren's BootCD PE", "https://www.hirensbootcd.org/", "Recovery & Forensics")]
     [TestCase("SCSKiller", "https://github.com/BlueHeisenberg/SCSKiller/releases/latest", "Gaming & Input")]
