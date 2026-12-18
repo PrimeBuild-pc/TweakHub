@@ -76,7 +76,7 @@ public class ShortcutServiceTests
     }
 
     [TestCase("WPD", "https://wpd.app/", "OSINT & Security")]
-    [TestCase("TapMap", "https://github.com/olalie/tapmap", "OSINT & Security")]
+    [TestCase("TapMap", "", "OSINT & Security", "TipTeknologiiPraksisAS.TapMap")]
     [TestCase("SecurityToolkit", "https://github.com/kobasky17/SecurityToolkit", "OSINT & Security")]
     [TestCase("EmailOSINT", "https://emailosint.org/", "OSINT & Security")]
     [TestCase("Sigcheck", "", "OSINT & Security", "Microsoft.Sysinternals.Sigcheck")]
@@ -85,7 +85,7 @@ public class ShortcutServiceTests
     [TestCase("Sparkle", "https://github.com/thedogecraft/sparkle", "System Utilities")]
     [TestCase("Sergei Strelec WinPE", "https://sergeistrelec.name/winpe-10-8-sergei-strelec-english/", "Recovery & Forensics")]
     [TestCase("Hiren's BootCD PE", "https://www.hirensbootcd.org/", "Recovery & Forensics")]
-    [TestCase("SCSKiller", "https://github.com/BlueHeisenberg/SCSKiller/releases/latest", "Gaming & Input")]
+    [TestCase("SCSKiller", "", "Gaming & Input", "BlueHeisenberg.SCSKiller")]
     [TestCase("OpenBoardView", "https://github.com/OpenBoardView/OpenBoardView/releases/latest", "Monitoring & Diagnostics")]
     [TestCase("GoInterruptPolicy", "https://github.com/spddl/GoInterruptPolicy", "Latency & Input")]
     [TestCase("USB Latency Analyzer (CPU Direct)", "https://tools.mariusheier.com/cpudirect.html", "Latency & Input")]
@@ -111,7 +111,7 @@ public class ShortcutServiceTests
     [TestCase("JustDeleteMe", "https://backgroundchecks.org/justdeleteme/", "OSINT & Security")]
     [TestCase("ungoogled-chromium", "", "OSINT & Security", "eloston.ungoogled-chromium")]
     [TestCase("Personal Security Checklist", "https://github.com/lissy93/personal-security-checklist", "OSINT & Security")]
-    [TestCase("ffuf", "https://github.com/ffuf/ffuf", "OSINT & Security")]
+    [TestCase("ffuf", "", "OSINT & Security", "ffuf.ffuf")]
     [TestCase("Xalgorix", "https://github.com/xalgorix/xalgorix", "OSINT & Security")]
     [TestCase("hackingtool", "https://github.com/Z4nzu/hackingtool", "OSINT & Security")]
     [TestCase("Have I Been Pwned", "https://haveibeenpwned.com/", "OSINT & Security")]
