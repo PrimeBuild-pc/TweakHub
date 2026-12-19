@@ -2,14 +2,19 @@ using System.Windows;
 using System.Windows.Controls;
 using TweakHub.Localization;
 using TweakHub.Services;
+using TweakHub.Views.Dialogs;
 
 namespace TweakHub.Views;
 
 public partial class LinkCheckView : UserControl
 {
+    private LinkReport? _report;
+
     public LinkCheckView() => InitializeComponent();
 
     private async void Scan_Click(object sender, RoutedEventArgs e) => await ScanAsync();
+    private async void ReportReading_Click(object sender, RoutedEventArgs e) =>
+        await ReadingReportDialog.ExportAsync((Button)sender, "Connections", _report?.ExportData());
 
     public async Task ScanAsync()
     {
@@ -36,6 +41,7 @@ public partial class LinkCheckView : UserControl
             LinkList.ItemsSource = report.Devices;
             UsbList.ItemsSource = report.Usb;
             NoDevicesText.Visibility = report.Devices.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+            _report = report;
         }
         catch (Exception ex) when (ex is InvalidOperationException or System.Text.Json.JsonException)
         {

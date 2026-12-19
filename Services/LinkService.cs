@@ -67,6 +67,36 @@ public sealed record UsbCheck(PnpDeviceInfo Device, string Name, UsbKind Kind, P
 public sealed record LinkReport(string Board, string Cpu, ChipsetCheck Chipset, IReadOnlyList<LinkCheck> Devices, IReadOnlyList<UsbCheck> Usb)
 {
     public BoardInfo? BoardInfo { get; init; }
+    internal DateTimeOffset Captured { get; } = DateTimeOffset.UtcNow;
+
+    internal object ExportData() => new
+    {
+        capturedUtc = Captured,
+        chipset = Chipset.Chipset?.Name,
+        boardKnown = BoardInfo is not null,
+        chipsetFinding = Chipset.Advice,
+        pcie = Devices.Select(check => new
+        {
+            device = PciModel(check.Device), rootPort = PciModel(check.RootPort),
+            kind = check.Kind.ToString(), attachment = check.Attach.ToString(),
+            check.Gen, check.Width, check.MaxGen, check.MaxWidth,
+            status = check.Status.ToString(), finding = check.Advice
+        }).ToArray(),
+        usb = Usb.Select(check => new
+        {
+            controller = PciModel(check.Controller), port = check.Device.Address,
+            kind = check.Kind.ToString(), attachment = check.Attach.ToString(),
+            check.Hubs, speedClass = check.Speed?.Speed, superSpeedPlus = check.Speed?.SuperSpeedPlus,
+            status = check.Status.ToString(), finding = check.Advice
+        }).ToArray()
+    };
+
+    private static object? PciModel(PnpDeviceInfo? device)
+    {
+        if (device is null) return null;
+        var (vendor, model) = LinkService.Ids(device.Id);
+        return new { vendor = vendor.ToString("X4"), model = model.ToString("X4"), address = LinkService.PciAddress(device) };
+    }
 }
 
 public static class LinkService

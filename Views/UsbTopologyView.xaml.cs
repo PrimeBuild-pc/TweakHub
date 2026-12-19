@@ -271,6 +271,9 @@ public partial class UsbTopologyView : UserControl
 
     private void Filter_Changed(object sender, TextChangedEventArgs e) => Render();
     private async void Refresh_Click(object sender, RoutedEventArgs e) => await RefreshAsync();
+    private async void ReportReading_Click(object sender, RoutedEventArgs e) =>
+        await ReadingReportDialog.ExportAsync((Button)sender, "USB-Topology", _snapshot?.ExportData());
+
     private async void Export_Click(object sender, RoutedEventArgs e)
     {
         if (_snapshot is not { } snapshot) return;

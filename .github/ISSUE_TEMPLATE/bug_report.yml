@@ -60,3 +60,10 @@ body:
     attributes:
       label: Logs or screenshots
       description: Only the lines that matter, and only after removing personal data.
+  - type: upload
+    id: reading-report
+    attributes:
+      label: Hardware reading report
+      description: Optional JSON from the “Incorrect reading?” button. Review it before attaching it to this public issue.
+    validations:
+      accept: ".json"
