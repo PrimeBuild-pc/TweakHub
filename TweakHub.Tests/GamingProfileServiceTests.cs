@@ -1,6 +1,7 @@
 using System.IO;
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using Microsoft.Win32;
 using NUnit.Framework;
 using TweakHub.Services;
 
@@ -54,10 +55,10 @@ public class GamingProfileServiceTests
     }
 
     private static StartupEntry Login(string name, string image, string signer, bool enabled = true) =>
-        new("Run", name, "", RunKey, @"C:\Games\" + image) { Trust = TrustState.Signed, Signer = signer, Enabled = enabled, ApprovedKey = ApprovedKey };
+        new("Run", name, $"\"C:\\Games\\{image}\" --silent", RunKey, @"C:\Games\" + image) { Trust = TrustState.Signed, Signer = signer, Enabled = enabled, ApprovedKey = ApprovedKey };
 
     private static StartupEntry Task_(string location, string name, string image, string signer, string user = @"PC\Lorenzo") =>
-        new("Task", name, "", location, @"C:\Windows\System32\" + image) { Trust = TrustState.Signed, Signer = signer, User = user };
+        new("Task", name, $"\"C:\\Windows\\System32\\{image}\"", location, @"C:\Windows\System32\" + image) { Trust = TrustState.Signed, Signer = signer, User = user };
 
     private IReadOnlyList<GamingPlanItem> Plan(IReadOnlyList<StartupEntry>? startup = null, bool legacy = false) =>
         GamingProfileService.BuildPlan(startup ?? [], _services, _ => legacy, _optional.Backup, JsonStore.Load<Dictionary<string, GamingChange>>(SnapshotPath), "Lorenzo");
@@ -218,9 +219,45 @@ public class GamingProfileServiceTests
         Assert.Multiple(() =>
         {
             Assert.That(report.Results.Select(result => result.Outcome), Is.All.EqualTo(GamingOutcome.Conflict));
-            Assert.That(_scripts.Select(script => script.Script), Has.Some.Contains("'Update.exe'").And.Some.Contains(@"'\platform_experience_helper.exe'"));
+            Assert.That(_scripts.Select(script => script.Script), Has.Some.Contains(startup[0].Command).And.Some.Contains(startup[1].Command));
             Assert.That(_gaming.HasChanges, Is.False);
         });
+    }
+
+    [TestCase(false, GamingOutcome.Restored)]
+    [TestCase(true, GamingOutcome.Conflict)]
+    public async Task LoginRestoreChecksTheCommandIncludingArguments(bool changed, GamingOutcome expected)
+    {
+        var root = @"Software\TweakHubGamingTest-" + Guid.NewGuid().ToString("N");
+        var entry = Login("Discord", "Update.exe", "Discord Inc.");
+        using var run = Registry.CurrentUser.CreateSubKey(root + @"\Run");
+        using var approved = Registry.CurrentUser.CreateSubKey(root + @"\Approved");
+        try
+        {
+            run.SetValue(entry.Name, entry.Command);
+            var gaming = new GamingProfileService(_directory, _optional, (script, elevated) =>
+            {
+                Assert.That(elevated, Is.False);
+                var isolated = script.Replace(RunKey, "HKCU:\\" + root + @"\Run", StringComparison.Ordinal)
+                    .Replace(ApprovedKey, "HKCU:\\" + root + @"\Approved", StringComparison.Ordinal);
+                return PowerShellService.Instance.ExecuteScriptAsync(isolated);
+            }, () => 100, _ => false, "Lorenzo");
+            var plan = Plan([entry]).Where(item => item.Entry is not null).ToList();
+            var applied = await gaming.ApplyAsync(plan);
+            Assert.That(applied.Results.Single().Outcome, Is.EqualTo(GamingOutcome.StartupChanged));
+            if (changed) run.SetValue(entry.Name, entry.Command + " --show-settings");
+
+            var restored = await gaming.RestoreAsync();
+
+            Assert.That(restored.Results.Single().Outcome, Is.EqualTo(expected));
+            Assert.That(((byte[])approved.GetValue(entry.Name)!)[0] & 1, Is.EqualTo(changed ? 1 : 0));
+        }
+        finally
+        {
+            approved.Dispose();
+            run.Dispose();
+            Registry.CurrentUser.DeleteSubKeyTree(root);
+        }
     }
 
     [Test]

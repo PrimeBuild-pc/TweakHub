@@ -21,7 +21,7 @@ public sealed record GamingPlanItem(GamingCatalogItem Catalog, string Key, strin
 }
 
 public sealed record GamingChange(string Key, string Id, GamingItemKind Kind, string Name, string Location, string ApprovedKey,
-    bool WasRunning, bool Stopped, DateTime ChangedAt);
+    bool WasRunning, bool Stopped, DateTime ChangedAt, string? Command = null);
 
 public sealed record GamingResult(string Key, string DisplayName, GamingOutcome Outcome, string Detail);
 
@@ -123,7 +123,8 @@ public sealed class GamingProfileService
     {
         GamingPlanItem Plan(GamingOutcome? preset, string reason = "") =>
             new(item, item.Prefix ? $"{item.Id}:{entry.Name}" : item.Id, name, preset, reason, entry, null);
-        var verified = string.Equals(Path.GetFileName(entry.Path), item.Image, StringComparison.OrdinalIgnoreCase)
+        var verified = !string.IsNullOrWhiteSpace(entry.Command)
+            && string.Equals(Path.GetFileName(entry.Path), item.Image, StringComparison.OrdinalIgnoreCase)
             && entry.Trust == TrustState.Signed && entry.Signer.Contains(item.Signer, StringComparison.OrdinalIgnoreCase);
         if (!verified) return Plan(GamingOutcome.Skipped, "Unverified");
         if (item.Kind == GamingItemKind.Task && item.UserScope
@@ -170,13 +171,12 @@ public sealed class GamingProfileService
 
     private static string ApplyBody(GamingPlanItem item, GamingChange change)
     {
-        var image = item.Catalog.Image;
         switch (item.Catalog.Kind)
         {
             case GamingItemKind.Login:
                 return $$"""
                     $value = [string](Get-Item -LiteralPath {{Q(change.Location)}}).GetValue({{Q(change.Name)}})
-                    if ($value.IndexOf({{Q(image)}}, [StringComparison]::OrdinalIgnoreCase) -lt 0) { throw 'The startup command changed.' }
+                    if ($value -cne {{Q(change.Command!)}}) { throw 'The startup command changed.' }
                     {{SystemTriageService.BuildToggleScript(LoginEntry(change), false)}}
                     {{StateOf(change)}}
                     if (-not $state -or -not ($state[0] -band 1)) { throw 'The change was not applied.' }
@@ -184,8 +184,7 @@ public sealed class GamingProfileService
             case GamingItemKind.Task:
                 return $$"""
                     {{SystemTriageService.TaskScheduler(TaskEntry(change))}}$task = $folder.GetTask({{Q(change.Name)}})
-                    $match = $false
-                    foreach ($action in $task.Definition.Actions) { if ($action.Type -eq 0 -and ([string]$action.Path).Trim('"').EndsWith({{Q("\\" + image)}}, [StringComparison]::OrdinalIgnoreCase)) { $match = $true } }
+                    {{MatchTaskCommand(change)}}
                     if (-not $match) { throw 'The task action changed.' }
                     $task.Enabled = $false
                     if ($task.Enabled) { throw 'The change was not applied.' }
@@ -206,20 +205,31 @@ public sealed class GamingProfileService
         }
     }
 
-    // An entry whose command or action was replaced since is left disabled: enabling it would start a different program.
-    private static string RestoreBody(GamingChange change, OptionalService? backup, string image)
+    private static string MatchTaskCommand(GamingChange change) => $$"""
+        $match = $false
+        $actions = $task.Definition.Actions
+        if ($actions.Count -eq 1) {
+            $action = $actions.Item(1)
+            $match = $action.Type -eq 0 -and ('"{0}" {1}' -f $action.Path, $action.Arguments).Trim() -ceq {{Q(change.Command ?? "")}}
+        }
+        """;
+
+    // Leave changed or unrecorded commands disabled.
+    private static string RestoreBody(GamingChange change, OptionalService? backup)
     {
         switch (change.Kind)
         {
             case GamingItemKind.Login:
                 return $$"""
                     {{StateOf(change)}}
-                    $value = [string](Get-Item -LiteralPath {{Q(change.Location)}} -ErrorAction SilentlyContinue).GetValue({{Q(change.Name)}})
-                    if ($state -and ($state[0] -band 1) -and $value.IndexOf({{Q(image)}}, [StringComparison]::OrdinalIgnoreCase) -lt 0) { $note = 'Replaced' }
-                    elseif ($state -and ($state[0] -band 1)) {
-                        {{SystemTriageService.BuildToggleScript(LoginEntry(change), true)}}
-                        if ((Get-Item -LiteralPath {{Q(change.ApprovedKey)}}).GetValue({{Q(change.Name)}})[0] -band 1) { throw 'The change was not applied.' }
-                        $done = $true
+                    if ($state -and ($state[0] -band 1)) {
+                        $key = Get-Item -LiteralPath {{Q(change.Location)}} -ErrorAction SilentlyContinue
+                        if (-not $key -or -not {{Q(change.Command ?? "")}} -or [string]$key.GetValue({{Q(change.Name)}}) -cne {{Q(change.Command ?? "")}}) { $note = 'Replaced' }
+                        else {
+                            {{SystemTriageService.BuildToggleScript(LoginEntry(change), true)}}
+                            if ((Get-Item -LiteralPath {{Q(change.ApprovedKey)}}).GetValue({{Q(change.Name)}})[0] -band 1) { throw 'The change was not applied.' }
+                            $done = $true
+                        }
                     }
                     """;
             case GamingItemKind.Task:
@@ -227,11 +237,14 @@ public sealed class GamingProfileService
                     $task = $null
                     try { {{SystemTriageService.TaskScheduler(TaskEntry(change))}}$task = $folder.GetTask({{Q(change.Name)}}) } catch { }
                     if (-not $task) { $note = 'NotFound' }
-                    elseif (-not $task.Enabled -and -not @($task.Definition.Actions | Where-Object { $_.Type -eq 0 -and ([string]$_.Path).Trim('"').EndsWith({{Q("\\" + image)}}, [StringComparison]::OrdinalIgnoreCase) }).Count) { $note = 'Replaced' }
                     elseif (-not $task.Enabled) {
-                        $task.Enabled = $true
-                        if (-not $task.Enabled) { throw 'The change was not applied.' }
-                        $done = $true
+                        {{MatchTaskCommand(change)}}
+                        if (-not $match) { $note = 'Replaced' }
+                        else {
+                            $task.Enabled = $true
+                            if (-not $task.Enabled) { throw 'The change was not applied.' }
+                            $done = $true
+                        }
                     }
                     """;
             default:
@@ -293,7 +306,7 @@ public sealed class GamingProfileService
             GamingItemKind.Service => new GamingChange(item.Key, item.Catalog.Id, item.Catalog.Kind, item.Catalog.Identity, "", "",
                 item.Service!.Status == "Running", false, DateTime.Now),
             _ => new GamingChange(item.Key, item.Catalog.Id, item.Catalog.Kind, item.Entry!.Name, item.Entry.Location,
-                item.Catalog.Kind == GamingItemKind.Login ? item.Entry.ApprovedKey : "", false, false, DateTime.Now)
+                item.Catalog.Kind == GamingItemKind.Login ? item.Entry.ApprovedKey : "", false, false, DateTime.Now, item.Entry.Command)
         });
         foreach (var item in work)
         {
@@ -355,10 +368,10 @@ public sealed class GamingProfileService
         var before = _processCount();
         var snapshot = LoadSnapshot();
         var results = new List<GamingResult>();
-        var items = new List<(GamingChange Change, string Name, string Image)>();
+        var items = new List<(GamingChange Change, string Name)>();
         foreach (var change in snapshot.Values)
         {
-            if (Validate(change) is { } item) items.Add((change, L.Get($"Security:GamingItem{item.Id}"), item.Image));
+            if (Validate(change) is { } item) items.Add((change, L.Get($"Security:GamingItem{item.Id}")));
             else results.Add(Res(change.Key, change.Key, GamingOutcome.Skipped, Reason("Unverified")));
         }
 
@@ -366,7 +379,7 @@ public sealed class GamingProfileService
         var backups = new Dictionary<string, OptionalService>();
         var services = items.Where(item => item.Change.Kind == GamingItemKind.Service).ToList();
         var scan = services.Count > 0 ? await _optional.ScanAsync() : [];
-        foreach (var (change, name, _) in services)
+        foreach (var (change, name) in services)
         {
             var backup = _optional.Backup(change.Name);
             var now = scan.FirstOrDefault(service => service.Name == change.Name);
@@ -375,18 +388,18 @@ public sealed class GamingProfileService
             {
                 if (backup is not null) _optional.Forget(change.Name);
                 // The mode came back some other way, but the service this profile stopped must run again.
-                if (change.Stopped && now.Status != "Running") blocks[change.Key] = (Block(change.Key, "Changed", RestoreBody(change, null, "")), true);
+                if (change.Stopped && now.Status != "Running") blocks[change.Key] = (Block(change.Key, "Changed", RestoreBody(change, null)), true);
                 else results.Add(Res(change.Key, name, GamingOutcome.AlreadyRestored));
             }
             else if (now.Start != 3) results.Add(Res(change.Key, name, GamingOutcome.Conflict)); // the user or a policy chose something else since
             else
             {
-                try { blocks[change.Key] = (Block(change.Key, "Changed", RestoreBody(change, backup, "")), true); backups[change.Key] = backup; }
+                try { blocks[change.Key] = (Block(change.Key, "Changed", RestoreBody(change, backup)), true); backups[change.Key] = backup; }
                 catch (ArgumentException) { results.Add(Res(change.Key, name, GamingOutcome.Failed, Reason("Unknown"))); }
             }
         }
-        foreach (var (change, _, image) in items.Where(item => item.Change.Kind != GamingItemKind.Service))
-            blocks[change.Key] = (Block(change.Key, "Changed", RestoreBody(change, null, image)), change.Kind == GamingItemKind.Task);
+        foreach (var (change, _) in items.Where(item => item.Change.Kind != GamingItemKind.Service))
+            blocks[change.Key] = (Block(change.Key, "Changed", RestoreBody(change, null)), change.Kind == GamingItemKind.Task);
 
         var rows = new Dictionary<string, Row>();
         foreach (var elevated in new[] { false, true })
@@ -398,7 +411,7 @@ public sealed class GamingProfileService
         }
 
         var confirmed = rows.Any(row => backups.ContainsKey(row.Key) && row.Value.Ok) ? await _optional.ScanAsync() : scan;
-        foreach (var (change, name, _) in items.Where(item => rows.ContainsKey(item.Change.Key)))
+        foreach (var (change, name) in items.Where(item => rows.ContainsKey(item.Change.Key)))
         {
             var row = rows[change.Key];
             if (backups.TryGetValue(change.Key, out var backup) && row.Ok)
