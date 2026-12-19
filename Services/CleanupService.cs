@@ -1,0 +1,311 @@
+using System.Globalization;
+using System.IO;
+using System.Security.Principal;
+using System.Text.Json;
+using System.Text.RegularExpressions;
+
+namespace TweakHub.Services;
+
+internal enum CleanupCategory { UserTemp, WindowsTemp, DeliveryOptimization, ShaderCache }
+internal enum CleanupActionStatus { Completed, Skipped, Failed, RestartRequired }
+
+internal sealed record CleanupProgress(CleanupCategory Category, CleanupPreview Preview);
+internal sealed record CleanupPreview(IReadOnlyList<CleanupRoot> Roots, CleanupCounts Counts,
+    long? EstimatedBytes = null, IReadOnlyList<DeliveryCacheEntry>? Cache = null)
+{
+    internal int CandidateCount => Cache?.Count ?? Roots.Sum(root => root.Files.Count);
+}
+
+internal sealed record CleanupRoot(string Path, IReadOnlyList<CleanupFile> Files);
+internal sealed record DeliveryCacheEntry(string Id, long Bytes, string Signature);
+internal sealed record CleanupResult(CleanupActionStatus Status, CleanupCounts Counts, string? Detail = null);
+internal sealed record ComponentReport(CleanupActionStatus Status, string Output, bool? Recommended, int? Packages);
+
+internal sealed partial class CleanupService
+{
+    internal static readonly CleanupCategory[] Categories = Enum.GetValues<CleanupCategory>();
+    internal static readonly CleanupCategory[] Defaults = [CleanupCategory.UserTemp, CleanupCategory.WindowsTemp];
+    internal const string DeliveryDeleteCommand = "Delete-DeliveryOptimizationCache";
+    internal const string ComponentCleanupArguments = "/Online /Cleanup-Image /StartComponentCleanup";
+    private const string ComponentAnalysisArguments = "/Online /Cleanup-Image /AnalyzeComponentStore";
+
+    private readonly Func<string, bool, CancellationToken, Task<PowerShellResult>> _run;
+
+    internal CleanupService(Func<string, bool, CancellationToken, Task<PowerShellResult>>? run = null)
+    {
+        _run = run ?? ((script, administrator, token) => PowerShellService.Instance.ExecuteScriptAsync(
+            script, requireAdministrator: administrator, timeout: administrator ? null : TimeSpan.FromSeconds(15),
+            cancellationToken: token));
+    }
+
+    private const string DeliverySnapshot = """
+        function Get-CleanupCache {
+            foreach ($job in Get-DeliveryOptimizationStatus -ErrorAction Stop) {
+                if ($job.IsPinned -eq $false -and $job.Status.ToString() -in @('Complete', 'Caching') -and $job.FileSizeInCache -gt 0) {
+                    [pscustomobject]@{
+                        Id = [string]$job.FileId
+                        Bytes = [long]$job.FileSizeInCache
+                        Signature = "$($job.Status):$($job.FileSize):$($job.TotalBytesDownloaded):$($job.ExpireOn)"
+                    }
+                }
+            }
+        }
+        """;
+
+    private const string PendingServicing = """
+        $pending = (Test-Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\RebootPending') -or
+                   (Test-Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\PackagesPending') -or
+                   (Test-Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update\RebootRequired')
+        if ($pending) { exit 3010 }
+        if (Get-Process -Name dism,dismhost -ErrorAction SilentlyContinue) { exit 1618 }
+        """;
+
+    internal async Task<Dictionary<CleanupCategory, CleanupPreview>> ScanAsync(CleanupScope original,
+        IProgress<CleanupProgress> progress, CancellationToken token)
+    {
+        var previews = new Dictionary<CleanupCategory, CleanupPreview>();
+        var cutoff = DateTime.UtcNow.AddDays(-1);
+        foreach (var category in Categories)
+        {
+            token.ThrowIfCancellationRequested();
+            CleanupPreview preview = category == CleanupCategory.DeliveryOptimization
+                ? await ScanDeliveryAsync(token).ConfigureAwait(false)
+                : await Task.Run(() => ScanFiles(original, category, cutoff, token), token).ConfigureAwait(false);
+            token.ThrowIfCancellationRequested();
+            previews.Add(category, preview);
+            progress.Report(new(category, preview));
+        }
+        return previews;
+    }
+
+    internal async Task<CleanupResult> CleanAsync(CleanupScope original, CleanupCategory category, CleanupPreview preview)
+    {
+        // File cleanup always runs under the process identity and never crosses the UAC boundary.
+        var current = CleanupScope.Current();
+        if (current != original)
+            return new(CleanupActionStatus.Skipped, new(), "IdentityChanged");
+        if (category == CleanupCategory.DeliveryOptimization) return await CleanDeliveryAsync(preview).ConfigureAwait(false);
+
+        return await Task.Run(() =>
+        {
+            var allowedRoots = current.Roots(category).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var total = new CleanupCounts();
+            foreach (var root in preview.Roots)
+            {
+                if (!allowedRoots.Contains(root.Path))
+                    return new CleanupResult(CleanupActionStatus.Skipped, total, "IdentityChanged");
+
+                var counts = CleanupFiles.Clean(root.Path, root.Files, DateTime.UtcNow.AddDays(-1));
+                total.Completed += counts.Completed;
+                total.Failed += counts.Failed;
+                foreach (var (reason, count) in counts.Skipped)
+                    total.Skipped[reason] = total.Skipped.GetValueOrDefault(reason) + count;
+            }
+            return ToResult(total);
+        }).ConfigureAwait(false);
+    }
+
+    private static CleanupPreview ScanFiles(CleanupScope scope, CleanupCategory category, DateTime cutoff,
+        CancellationToken token)
+    {
+        var counts = new CleanupCounts();
+        var roots = scope.Roots(category);
+        if (roots.Length == 0) counts.Skip(CleanupReason.Unsafe);
+        var scanned = roots.Select(root => new CleanupRoot(root, CleanupFiles.Scan(root, cutoff, counts, token))).ToArray();
+        long? total = scanned.SelectMany(root => root.Files).Sum(file => file.Stamp.Length);
+        if (total == 0 && (counts.Failed > 0 || counts.Skipped.Keys.Any(reason =>
+                reason is CleanupReason.Unsafe or CleanupReason.Inaccessible or CleanupReason.Locked)))
+            total = null;
+        return new(scanned, counts, total);
+    }
+
+    private async Task<CleanupPreview> ScanDeliveryAsync(CancellationToken token)
+    {
+        var result = await _run(DeliverySnapshot + "\n" +
+            "ConvertTo-Json -InputObject @(Get-CleanupCache) -Compress" + PowerShellService.AsciiJson, false, token)
+            .ConfigureAwait(false);
+        var counts = new CleanupCounts();
+        if (result.Success)
+        {
+            try
+            {
+                var entries = JsonSerializer.Deserialize<DeliveryCacheEntry[]>(result.Output);
+                if (entries is not null && entries.All(IsValidEntry))
+                    return new([], counts, null, entries.DistinctBy(entry => entry.Id, StringComparer.OrdinalIgnoreCase).ToArray());
+            }
+            catch (JsonException) { }
+        }
+        counts.Skip(CleanupReason.Inaccessible);
+        return new([], counts);
+    }
+
+    private static bool IsValidEntry(DeliveryCacheEntry entry) =>
+        entry is { Bytes: > 0, Signature.Length: > 0, Id.Length: > 0 and <= 256 } && CacheId().IsMatch(entry.Id);
+
+    private async Task<CleanupResult> CleanDeliveryAsync(CleanupPreview preview)
+    {
+        if (preview.Cache is not { Count: > 0 } entries || !entries.All(IsValidEntry))
+            return new(CleanupActionStatus.Skipped, new(), "NoPreview");
+
+        var json = PowerShellService.Literal(JsonSerializer.Serialize(entries));
+        var result = await _run($$"""
+            {{DeliverySnapshot}}
+            $expected = @(ConvertFrom-Json -InputObject {{json}})
+            $actual = @{}
+            foreach ($entry in @(Get-CleanupCache)) { $actual[$entry.Id] = $entry }
+            $attempted = [System.Collections.Generic.List[string]]::new()
+            $counts = @{ Completed = 0; Changed = 0; Failed = 0 }
+            foreach ($entry in $expected) {
+                $now = $actual[$entry.Id]
+                if ($null -eq $now -or $entry.Bytes -ne $now.Bytes -or $entry.Signature -cne $now.Signature) {
+                    $counts.Changed++
+                    continue
+                }
+                try {
+                    {{DeliveryDeleteCommand}} -FileId $entry.Id -Force -ErrorAction Stop | Out-Null
+                    $attempted.Add($entry.Id)
+                } catch { $counts.Failed++ }
+            }
+            $remaining = @{}
+            foreach ($entry in Get-DeliveryOptimizationStatus -ErrorAction Stop) {
+                if ($entry.FileSizeInCache -gt 0) { $remaining[[string]$entry.FileId] = $true }
+            }
+            foreach ($id in $attempted) {
+                if ($remaining.ContainsKey($id)) { $counts.Failed++ } else { $counts.Completed++ }
+            }
+            $counts | ConvertTo-Json -Compress
+            """, true, CancellationToken.None).ConfigureAwait(false);
+        if (result.ExitCode == 1223) return new(CleanupActionStatus.Skipped, new(), "ElevationDeclined");
+        if (result.Success)
+        {
+            try
+            {
+                var summary = JsonSerializer.Deserialize<DeliveryResult>(result.Output);
+                if (summary is { Completed: >= 0, Failed: >= 0, Changed: >= 0 } &&
+                    (long)summary.Completed + summary.Failed + summary.Changed == entries.Count)
+                {
+                    var counts = new CleanupCounts { Completed = summary.Completed, Failed = summary.Failed };
+                    if (summary.Changed > 0) counts.Skipped[CleanupReason.Changed] = summary.Changed;
+                    return ToResult(counts);
+                }
+            }
+            catch (JsonException) { }
+        }
+        return new(CleanupActionStatus.Failed, new() { Failed = 1 }, "CacheFailed");
+    }
+
+    private static CleanupResult ToResult(CleanupCounts counts) => new(
+        counts.Failed > 0 ? CleanupActionStatus.Failed :
+        counts.Completed > 0 ? CleanupActionStatus.Completed : CleanupActionStatus.Skipped, counts);
+
+    internal async Task<ComponentReport> RunComponentsAsync(bool clean)
+    {
+        var args = clean ? ComponentCleanupArguments : ComponentAnalysisArguments;
+        var verify = clean ? $"if ($LASTEXITCODE -eq 0) {{ & $dism {ComponentAnalysisArguments} /English /NoRestart }}" : string.Empty;
+        var script = $$"""
+            {{PendingServicing}}
+            $dism = Join-Path $env:windir 'System32\dism.exe'
+            & $dism {{args}} /English /NoRestart
+            {{verify}}
+            exit $LASTEXITCODE
+            """;
+        // Once started, allow DISM to finish. A PowerShell timeout or cancellation would terminate its process tree.
+        var result = await _run(script, true, CancellationToken.None).ConfigureAwait(false);
+        var status = result.ExitCode switch
+        {
+            3010 or 1641 => CleanupActionStatus.RestartRequired,
+            1618 or 1223 => CleanupActionStatus.Skipped,
+            _ when result.Success && !string.IsNullOrWhiteSpace(result.Output) => CleanupActionStatus.Completed,
+            _ => CleanupActionStatus.Failed
+        };
+        bool? recommended = null;
+        int? packages = null;
+        var output = string.Join(Environment.NewLine, new[] { result.Output, result.Error }.Where(value => value.Length > 0)).Trim();
+        if (status == CleanupActionStatus.Completed && !clean)
+        {
+            var flag = DismRecommendation().Match(output);
+            if (flag.Success) recommended = string.Equals(flag.Groups[1].Value, "yes", StringComparison.OrdinalIgnoreCase);
+            var count = DismPackages().Match(output);
+            if (count.Success && int.TryParse(count.Groups[1].Value, NumberStyles.None, CultureInfo.InvariantCulture, out var value)) packages = value;
+        }
+        if (result.ExitCode == 1618) output = TweakHub.Localization.L.Get("Cleanup:ServicingBusy");
+        return new(status, output, recommended, packages);
+    }
+
+    [GeneratedRegex(@"\A[A-Za-z0-9._{}-]+\z", RegexOptions.CultureInvariant)]
+    private static partial Regex CacheId();
+
+    [GeneratedRegex(@"^[ \t]*Component Store Cleanup Recommended[ \t]*:[ \t]*(yes|no)[ \t]*\r?$",
+        RegexOptions.Multiline | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    private static partial Regex DismRecommendation();
+
+    [GeneratedRegex(@"^[ \t]*Number of Reclaimable Packages[ \t]*:[ \t]*([0-9]+)[ \t]*\r?$",
+        RegexOptions.Multiline | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    private static partial Regex DismPackages();
+
+    private sealed record DeliveryResult(int Completed, int Failed, int Changed);
+}
+
+internal sealed record CleanupScope(string Identity, string? UserLocal, string Windows)
+{
+    internal static CleanupScope Current()
+    {
+        using var identity = WindowsIdentity.GetCurrent();
+        var profile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+        var local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+        var windows = Environment.GetFolderPath(Environment.SpecialFolder.Windows);
+        return FromPaths(identity.User?.Value ?? string.Empty, profile, local, windows);
+    }
+
+    internal static CleanupScope FromPaths(string sid, string profile, string local, string windows)
+    {
+        var expected = Path.Combine(profile, "AppData", "Local");
+        var verified = sid.Length > 0 && Path.IsPathFullyQualified(profile) &&
+            string.Equals(Path.TrimEndingDirectorySeparator(local), expected, StringComparison.OrdinalIgnoreCase);
+        return new(sid, verified ? expected : null, windows);
+    }
+
+    internal string[] Roots(CleanupCategory category) => category switch
+    {
+        CleanupCategory.UserTemp when UserLocal is not null => [Path.Combine(UserLocal, "Temp")],
+        CleanupCategory.WindowsTemp when Path.IsPathFullyQualified(Windows) => [Path.Combine(Windows, "Temp")],
+        CleanupCategory.ShaderCache when UserLocal is not null =>
+        [
+            Path.Combine(UserLocal, "D3DSCache"),
+            Path.Combine(UserLocal, @"AMD\DxCache"),
+            Path.Combine(UserLocal, @"AMD\DxcCache"),
+            Path.Combine(UserLocal, @"AMD\DX9Cache"),
+            Path.Combine(UserLocal, @"AMD\VkCache"),
+            Path.Combine(UserLocal, @"AMD\GLCache"),
+            Path.Combine(UserLocal, @"AMD\OglCache"),
+            Path.Combine(UserLocal, @"NVIDIA\DXCache"),
+            Path.Combine(UserLocal, @"NVIDIA\GLCache"),
+            Path.Combine(UserLocal, @"Intel\ShaderCache")
+        ],
+        _ => []
+    };
+
+    internal Dictionary<string, long> FreeSpace(bool includeAllFixedVolumes = false)
+    {
+        var affected = CleanupService.Categories.SelectMany(Roots).Select(Path.GetPathRoot).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var result = new Dictionary<string, long>(StringComparer.OrdinalIgnoreCase);
+        foreach (var directory in DriveInfo.GetDrives())
+        {
+            try
+            {
+                if (directory.DriveType == DriveType.Fixed && (includeAllFixedVolumes || affected.Contains(directory.Name)))
+                    result[directory.Name] = directory.TotalFreeSpace;
+            }
+            catch (IOException) { }
+            catch (UnauthorizedAccessException) { }
+        }
+        return result;
+    }
+
+    internal Dictionary<string, long> FreeSpaceForComponents()
+    {
+        var root = Path.GetPathRoot(Windows);
+        return FreeSpace().Where(item => string.Equals(item.Key, root, StringComparison.OrdinalIgnoreCase))
+            .ToDictionary(StringComparer.OrdinalIgnoreCase);
+    }
+}

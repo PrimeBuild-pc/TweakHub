@@ -181,6 +181,7 @@ public partial class MainWindow : Window
                 "startup" => new StartupPage(),
                 "devices" => new DevicesPage(),
                 "power" => new PowerPlanPage(),
+                "cleanup" => new CleanupPage(),
                 "scripts" => new AutomatedScriptsPage(),
                 "quick" => new QuickAccessPage(),
                 "settings" => new AboutPage(),
