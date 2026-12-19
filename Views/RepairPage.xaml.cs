@@ -16,6 +16,8 @@ public partial class RepairPage : Page
     private readonly Stopwatch _clock = new();
     private readonly List<PoolSample> _samples = [];
     private readonly ObservableCollection<TimelineRow> _rows = [];
+    private readonly List<DateTimeOffset> _deviceMarkers = [];
+    private CancellationTokenSource? _deviceCapture;
     private PoolPhase _phase;
     private PoolAssessment? _previousAssessment;
     private DateTimeOffset _previousEnd;
@@ -26,7 +28,11 @@ public partial class RepairPage : Page
         Timeline.ItemsSource = _rows;
         _timer.Tick += (_, _) => TakeSample();
         Loaded += (_, _) => RefreshOverview();
-        Unloaded += (_, _) => Finish();
+        Unloaded += (_, _) =>
+        {
+            Finish();
+            _deviceCapture?.Cancel();
+        };
     }
 
     private void Refresh_Click(object sender, RoutedEventArgs e) => RefreshOverview();
@@ -42,11 +48,12 @@ public partial class RepairPage : Page
 
     private void Start_Click(object sender, RoutedEventArgs e)
     {
+        if (_deviceCapture is not null || _timer.IsEnabled) return;
         _phase = PoolPhase.Baseline;
         _samples.Clear();
         _rows.Clear();
         Finding.Text = Evidence.Text = Previous.Text = "";
-        StartButton.IsEnabled = false;
+        StartButton.IsEnabled = DeviceStartButton.IsEnabled = false;
         NextButton.Visibility = MarkButton.Visibility = StopButton.Visibility = Timeline.Visibility = Visibility.Visible;
         _clock.Restart();
         _timer.Start();
@@ -119,7 +126,7 @@ public partial class RepairPage : Page
             _previousEnd = DateTimeOffset.Now;
         }
 
-        StartButton.IsEnabled = true;
+        StartButton.IsEnabled = DeviceStartButton.IsEnabled = true;
         NextButton.Visibility = MarkButton.Visibility = StopButton.Visibility = Visibility.Collapsed;
     }
 
@@ -136,6 +143,67 @@ public partial class RepairPage : Page
     private static string PhaseLabel(PoolPhase phase) => L.Get($"Repair:{phase}");
 
     private static string FindingText(PoolFinding finding) => L.Get($"Repair:{finding}");
+
+    private async void DeviceStart_Click(object sender, RoutedEventArgs e)
+    {
+        if (_timer.IsEnabled || _deviceCapture is not null) return;
+        using var cancellation = new CancellationTokenSource();
+        _deviceCapture = cancellation;
+        _deviceMarkers.Clear();
+        StartButton.IsEnabled = DeviceStartButton.IsEnabled = false;
+        DeviceMarkButton.IsEnabled = DeviceCancelButton.IsEnabled = true;
+        DeviceTimeline.ItemsSource = null;
+        DeviceTimeline.Visibility = Visibility.Collapsed;
+        DeviceStatus.Text = L.Get("Repair:DeviceCapturing");
+
+        try
+        {
+            var capture = await DeviceDiagnostics.CaptureAsync(cancellation.Token);
+            if (cancellation.IsCancellationRequested)
+                DeviceStatus.Text = L.Get("Repair:DeviceCancelled");
+            else if (capture is null)
+                DeviceStatus.Text = L.Get("Repair:DeviceFailed");
+            else
+                ShowDeviceCapture(capture);
+        }
+        catch (System.Text.Json.JsonException)
+        {
+            DeviceStatus.Text = L.Get("Repair:DeviceFailed");
+        }
+        finally
+        {
+            _deviceCapture = null;
+            StartButton.IsEnabled = DeviceStartButton.IsEnabled = true;
+            DeviceMarkButton.IsEnabled = DeviceCancelButton.IsEnabled = false;
+        }
+    }
+
+    private void DeviceMark_Click(object sender, RoutedEventArgs e)
+    {
+        if (_deviceCapture is not { IsCancellationRequested: false } || _deviceMarkers.Count >= 30) return;
+        _deviceMarkers.Add(DateTimeOffset.Now);
+        DeviceStatus.Text = L.Format("Repair:DeviceMarked", _deviceMarkers.Count);
+    }
+
+    private void DeviceCancel_Click(object sender, RoutedEventArgs e) => _deviceCapture?.Cancel();
+
+    private void ShowDeviceCapture(DeviceDiagnosticCapture capture)
+    {
+        var eventCoverage = capture.EventsReadable
+            ? L.Format(capture.EventsTruncated ? "Repair:DeviceEventLimit" : "Repair:DeviceEventCount", capture.Events.Length)
+            : L.Get("Repair:DeviceEventUnavailable");
+        DeviceStatus.Text = L.Format("Repair:DeviceCoverage", capture.Samples.Length, DeviceDiagnostics.SampleCount, eventCoverage);
+        DeviceTimeline.ItemsSource = DeviceDiagnostics.Timeline(capture, _deviceMarkers).Select(row => new
+        {
+            Time = row.Time.LocalDateTime.ToString("HH:mm:ss.fff", L.Culture),
+            Text = row.Interrupts is { } sample
+                ? L.Format("Repair:DeviceCounters", sample.Cpu, sample.Dpc, sample.Isr, sample.Interrupts, sample.Queued)
+                : row.Event is { } entry
+                    ? L.Format("Repair:DeviceEvent", entry.Provider, entry.Id)
+                    : L.Get("Repair:Symptom")
+        }).ToList();
+        DeviceTimeline.Visibility = Visibility.Visible;
+    }
 
     private void Documentation_RequestNavigate(object sender, RequestNavigateEventArgs e)
     {

@@ -41,4 +41,18 @@
   <data name="RamMapGuide" xml:space="preserve"><value> — 比较相同负载及空闲阶段的物理内存快照。</value></data>
   <data name="WprGuide" xml:space="preserve"><value> — 若标记来源不明，请短暂记录池使用情况，然后在 WPA 中检查分配堆栈。请在本地保留跟踪文件。</value></data>
   <data name="LinkError" xml:space="preserve"><value>无法打开 Microsoft 文档。{0}</value></data>
+  <data name="DeviceTitle" xml:space="preserve"><value>设备和中断</value></data>
+  <data name="DeviceInstructions" xml:space="preserve"><value>在复现断连或卡顿时进行短时采集。标记故障出现的时刻，以便与 CPU 样本和系统日志事件对照。每个样本会显示 DPC 和 ISR 合计耗时最高的 CPU。单凭此次采集无法确定哪个驱动程序导致峰值。</value></data>
+  <data name="DeviceStart" xml:space="preserve"><value>开始设备采集</value></data>
+  <data name="DeviceCapturing" xml:space="preserve"><value>正在采集。请复现问题并标记出现的时刻。</value></data>
+  <data name="DeviceCancelled" xml:space="preserve"><value>采集已取消。</value></data>
+  <data name="DeviceFailed" xml:space="preserve"><value>无法采集。确认 Windows 性能计数器和系统日志可用后重试。</value></data>
+  <data name="DeviceMarked" xml:space="preserve"><value>正在采集 · {0} 个标记</value></data>
+  <data name="DeviceObservation" xml:space="preserve"><value>观测结果</value></data>
+  <data name="DeviceCoverage" xml:space="preserve"><value>CPU 样本：{0}/{1} · {2}</value></data>
+  <data name="DeviceEventCount" xml:space="preserve"><value>设备事件：{0} 条</value></data>
+  <data name="DeviceEventLimit" xml:space="preserve"><value>设备事件：显示最近 {0} 条</value></data>
+  <data name="DeviceEventUnavailable" xml:space="preserve"><value>未检查系统日志</value></data>
+  <data name="DeviceCounters" xml:space="preserve"><value>CPU {0} · DPC 时间 {1}% · 中断时间 {2}% · 中断/秒 {3:N0} · 进入队列的 DPC/秒 {4:N0}</value></data>
+  <data name="DeviceEvent" xml:space="preserve"><value>系统日志 · {0} · 事件 {1}</value></data>
 </root>

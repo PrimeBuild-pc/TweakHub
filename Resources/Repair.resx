@@ -41,4 +41,18 @@
   <data name="RamMapGuide" xml:space="preserve"><value> — Compare physical memory snapshots from the same workload and idle periods.</value></data>
   <data name="WprGuide" xml:space="preserve"><value> — If a tag is ambiguous, record a short Pool usage trace and inspect allocation stacks in WPA. Keep the trace local.</value></data>
   <data name="LinkError" xml:space="preserve"><value>Could not open the Microsoft documentation. {0}</value></data>
+  <data name="DeviceTitle" xml:space="preserve"><value>Devices and interrupts</value></data>
+  <data name="DeviceInstructions" xml:space="preserve"><value>Record a short capture while reproducing a dropout or stutter. Mark when it happens to compare it with CPU samples and device events in the System log. Each sample shows the CPU with the highest combined DPC and ISR time. The capture cannot identify which driver caused a spike.</value></data>
+  <data name="DeviceStart" xml:space="preserve"><value>Start device capture</value></data>
+  <data name="DeviceCapturing" xml:space="preserve"><value>Recording. Reproduce the symptom and mark when it occurs.</value></data>
+  <data name="DeviceCancelled" xml:space="preserve"><value>Capture cancelled.</value></data>
+  <data name="DeviceFailed" xml:space="preserve"><value>Capture unavailable. Try again if Windows performance counters and the System log are available.</value></data>
+  <data name="DeviceMarked" xml:space="preserve"><value>Recording · {0} symptom markers</value></data>
+  <data name="DeviceObservation" xml:space="preserve"><value>Observation</value></data>
+  <data name="DeviceCoverage" xml:space="preserve"><value>CPU samples: {0}/{1} · {2}</value></data>
+  <data name="DeviceEventCount" xml:space="preserve"><value>Device events: {0}</value></data>
+  <data name="DeviceEventLimit" xml:space="preserve"><value>Device events: showing the latest {0}</value></data>
+  <data name="DeviceEventUnavailable" xml:space="preserve"><value>System log not checked</value></data>
+  <data name="DeviceCounters" xml:space="preserve"><value>CPU {0} · DPC time {1}% · Interrupt time {2}% · Interrupts/s {3:N0} · DPCs queued/s {4:N0}</value></data>
+  <data name="DeviceEvent" xml:space="preserve"><value>System log · {0} · Event {1}</value></data>
 </root>
