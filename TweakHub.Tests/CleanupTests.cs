@@ -244,15 +244,16 @@ public class CleanupTests
             Is.EqualTo(restart ? CleanupActionStatus.RestartRequired : CleanupActionStatus.Skipped));
     }
 
-    [Test]
-    public async Task FailedPostCleanupAnalysisPreservesTheSuccessfulCleanupResult()
+    [TestCase(0, null)]
+    [TestCase(5, "ComponentVerificationFailed")]
+    public async Task PostCleanupAnalysisReportsVerificationSeparately(int verificationExitCode, string? detail)
     {
         var stub = Path.Combine(_sandbox.FullName, "dism.cmd");
-        File.WriteAllText(stub, """
+        File.WriteAllText(stub, $$"""
             @echo off
             if "%3"=="/AnalyzeComponentStore" (
-                echo Analysis failed
-                exit /b 5
+                echo Number of Reclaimable Packages : 2
+                exit /b {{verificationExitCode}}
             )
             echo Cleanup completed
             exit /b 0
@@ -270,7 +271,10 @@ public class CleanupTests
         Assert.Multiple(() =>
         {
             Assert.That(result.Status, Is.EqualTo(CleanupActionStatus.Completed));
-            Assert.That(result.Output, Does.Contain("Cleanup completed").And.Contain("Analysis failed"));
+            Assert.That(result.Detail, Is.EqualTo(detail));
+            Assert.That(result.Packages, Is.EqualTo(verificationExitCode == 0 ? (int?)2 : null));
+            Assert.That(result.Output, Does.Contain("Cleanup completed").And.Contain("Number of Reclaimable Packages : 2"));
+            Assert.That(result.Output, Does.Not.Contain("TWEAKHUB_VERIFY_EXIT"));
         });
     }
 

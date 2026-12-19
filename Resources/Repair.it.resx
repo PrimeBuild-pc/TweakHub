@@ -41,4 +41,18 @@
   <data name="RamMapGuide" xml:space="preserve"><value> — Confronta le istantanee della memoria fisica con lo stesso carico e negli stessi periodi di riposo.</value></data>
   <data name="WprGuide" xml:space="preserve"><value> — Se un tag è ambiguo, registra una breve traccia Pool usage ed esamina gli stack di allocazione in WPA. Conserva la traccia in locale.</value></data>
   <data name="LinkError" xml:space="preserve"><value>Impossibile aprire la documentazione Microsoft. {0}</value></data>
+  <data name="DeviceTitle" xml:space="preserve"><value>Dispositivi e interrupt</value></data>
+  <data name="DeviceInstructions" xml:space="preserve"><value>Avvia una breve acquisizione mentre riproduci una disconnessione o un rallentamento. Segna il momento per confrontarlo con i campioni CPU e gli eventi del registro Sistema. Ogni campione evidenzia la CPU con il maggior tempo complessivo in DPC e ISR. La cattura da sola non attribuisce il picco a un driver.</value></data>
+  <data name="DeviceStart" xml:space="preserve"><value>Avvia acquisizione dispositivi</value></data>
+  <data name="DeviceCapturing" xml:space="preserve"><value>Acquisizione in corso. Riproduci il problema e segna il momento in cui si verifica.</value></data>
+  <data name="DeviceCancelled" xml:space="preserve"><value>Acquisizione annullata.</value></data>
+  <data name="DeviceFailed" xml:space="preserve"><value>Acquisizione non disponibile. Riprova se i contatori di Windows e il registro Sistema sono disponibili.</value></data>
+  <data name="DeviceMarked" xml:space="preserve"><value>Acquisizione in corso · {0} marcatori</value></data>
+  <data name="DeviceObservation" xml:space="preserve"><value>Osservazione</value></data>
+  <data name="DeviceCoverage" xml:space="preserve"><value>Campioni CPU: {0}/{1} · {2}</value></data>
+  <data name="DeviceEventCount" xml:space="preserve"><value>Eventi dispositivo: {0}</value></data>
+  <data name="DeviceEventLimit" xml:space="preserve"><value>Eventi dispositivo: ultimi {0}</value></data>
+  <data name="DeviceEventUnavailable" xml:space="preserve"><value>Registro Sistema non verificato</value></data>
+  <data name="DeviceCounters" xml:space="preserve"><value>CPU {0} · Tempo DPC {1}% · Tempo interrupt {2}% · Interrupt/s {3:N0} · DPC accodati/s {4:N0}</value></data>
+  <data name="DeviceEvent" xml:space="preserve"><value>Registro Sistema · {0} · Evento {1}</value></data>
 </root>

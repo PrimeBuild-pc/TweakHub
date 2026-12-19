@@ -32,6 +32,12 @@
                        Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
             <Button x:Name="ChangeAudioButton" Content="{loc:Loc Devices:UnusedChangeAudio}" Style="{StaticResource SecondaryButtonStyle}"
                     HorizontalAlignment="Left" Padding="10,4" Margin="0,10,0,12" Click="ChangeAudio_Click"/>
+            <StackPanel x:Name="SoundSettingsPanel" Visibility="Collapsed" Margin="0,0,0,12">
+                <TextBlock x:Name="SoundSettingsHint" TextWrapping="Wrap" FontSize="13"
+                           Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                <Button Content="{loc:Loc Devices:OpenSoundSettings}" Style="{StaticResource SecondaryButtonStyle}"
+                        HorizontalAlignment="Left" Padding="10,4" Margin="0,6,0,0" Click="OpenSoundSettings_Click"/>
+            </StackPanel>
         </StackPanel>
 
         <Border Grid.Row="1" Margin="24,0,24,18" CornerRadius="8" BorderThickness="1" Background="{DynamicResource CardBrush}"

@@ -19,7 +19,8 @@ internal sealed record CleanupPreview(IReadOnlyList<CleanupRoot> Roots, CleanupC
 internal sealed record CleanupRoot(string Path, IReadOnlyList<CleanupFile> Files);
 internal sealed record DeliveryCacheEntry(string Id, long Bytes, string Signature);
 internal sealed record CleanupResult(CleanupActionStatus Status, CleanupCounts Counts, string? Detail = null);
-internal sealed record ComponentReport(CleanupActionStatus Status, string Output, bool? Recommended, int? Packages);
+internal sealed record ComponentReport(CleanupActionStatus Status, string Output, bool? Recommended, int? Packages,
+    string? Detail = null);
 
 internal sealed partial class CleanupService
 {
@@ -205,6 +206,7 @@ internal sealed partial class CleanupService
             if ($operationExitCode -eq 0) {
                 Write-Output 'Post-cleanup component store analysis:'
                 & $dism {{ComponentAnalysisArguments}} /English /NoRestart
+                Write-Output "TWEAKHUB_VERIFY_EXIT=$LASTEXITCODE"
             }
             """ : string.Empty;
         var script = $$"""
@@ -226,16 +228,25 @@ internal sealed partial class CleanupService
         };
         bool? recommended = null;
         int? packages = null;
-        var output = string.Join(Environment.NewLine, new[] { result.Output, result.Error }.Where(value => value.Length > 0)).Trim();
-        if (status == CleanupActionStatus.Completed && !clean)
+        var verification = ComponentVerification().Match(result.Output);
+        var verified = verification.Success && verification.Groups[1].Value == "0";
+        var detail = result.ExitCode switch
+        {
+            1618 => "ServicingBusy",
+            1223 => "ElevationDeclined",
+            _ when clean && status == CleanupActionStatus.Completed && !verified => "ComponentVerificationFailed",
+            _ => null
+        };
+        var originalOutput = ComponentVerification().Replace(result.Output, string.Empty);
+        var output = string.Join(Environment.NewLine, new[] { originalOutput, result.Error }.Where(value => value.Length > 0)).Trim();
+        if (status == CleanupActionStatus.Completed && (!clean || verified))
         {
             var flag = DismRecommendation().Match(output);
             if (flag.Success) recommended = string.Equals(flag.Groups[1].Value, "yes", StringComparison.OrdinalIgnoreCase);
             var count = DismPackages().Match(output);
             if (count.Success && int.TryParse(count.Groups[1].Value, NumberStyles.None, CultureInfo.InvariantCulture, out var value)) packages = value;
         }
-        if (result.ExitCode == 1618) output = TweakHub.Localization.L.Get("Cleanup:ServicingBusy");
-        return new(status, output, recommended, packages);
+        return new(status, output, recommended, packages, detail);
     }
 
     [GeneratedRegex(@"\A[A-Za-z0-9._{}-]+\z", RegexOptions.CultureInvariant)]
@@ -248,6 +259,9 @@ internal sealed partial class CleanupService
     [GeneratedRegex(@"^[ \t]*Number of Reclaimable Packages[ \t]*:[ \t]*([0-9]+)[ \t]*\r?$",
         RegexOptions.Multiline | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex DismPackages();
+
+    [GeneratedRegex(@"^TWEAKHUB_VERIFY_EXIT=(-?[0-9]+)\r?$", RegexOptions.Multiline | RegexOptions.CultureInvariant)]
+    private static partial Regex ComponentVerification();
 
     private sealed record DeliveryResult(int Completed, int Failed, int Changed);
 }

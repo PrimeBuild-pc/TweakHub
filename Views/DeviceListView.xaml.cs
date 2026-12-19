@@ -12,6 +12,7 @@ public partial class DeviceListView : UserControl
     private DeviceCategory? _categoryFilter;
     // True for the whole ghost-removal flow, so a scan that ends meanwhile does not re-enable its button.
     private bool _removingGhosts;
+    private bool _disablingUnused;
 
     public DeviceListView() => InitializeComponent();
 
@@ -46,7 +47,8 @@ public partial class DeviceListView : UserControl
         {
             Loading.Hide();
             ScanButton.IsEnabled = true;
-            ExportButton.IsEnabled = DisableUnusedButton.IsEnabled = _devices.Count > 0;
+            ExportButton.IsEnabled = _devices.Count > 0;
+            DisableUnusedButton.IsEnabled = !_disablingUnused && _devices.Count > 0;
             RemoveGhostsButton.IsEnabled = !_removingGhosts && DeviceService.GhostDevices(_devices).Count > 0;
             EnableAllButton.IsEnabled = DeviceService.HasDisabledDevices || _devices.Any(device => device.DisabledByTweakHub);
             UndoLastButton.Visibility = DeviceService.HasUndoableOperation ? Visibility.Visible : Visibility.Collapsed;
@@ -148,26 +150,28 @@ public partial class DeviceListView : UserControl
 
     private async void DisableUnused_Click(object sender, RoutedEventArgs e)
     {
+        if (_disablingUnused) return;
+        _disablingUnused = true;
         DisableUnusedButton.IsEnabled = false;
         var owner = Window.GetWindow(this);
+        var preset = PresetBox.SelectedIndex == 1 ? DevicePreset.Gaming : DevicePreset.Standard;
         try
         {
-            var audio = await Task.Run(AudioEndpoints.ReadAll);
-            var context = await DeviceService.Instance.GetUsageContextAsync();
-            var pair = new AudioPairDialog(audio, _devices, audio is null ? null : UnusedDevicePlanner.Suggest(audio, _devices));
+            var service = DeviceService.Instance;
+            var inventory = service.GetDevicesAsync();
+            var usage = service.GetUsageContextAsync();
+            var endpoints = Task.Run(AudioEndpoints.ReadAll);
+            await Task.WhenAll(inventory, usage, endpoints);
+            var devices = await inventory;
+            var audio = await endpoints;
+            var pair = new AudioPairDialog(audio, devices, audio is null ? null : UnusedDevicePlanner.Suggest(audio, devices));
             if (owner is { IsVisible: true }) pair.Owner = owner;
             if (pair.ShowDialog() != true || pair.Choice is not { } choice) return;
-            var preset = PresetBox.SelectedIndex == 1 ? DevicePreset.Gaming : DevicePreset.Standard;
-            if (!UnusedDevicesDialog.HasRows(UnusedDevicePlanner.Plan(_devices, context, preset, audio, choice)))
-            {
-                await AppDialog.ShowAsync(owner, L.Get("Devices:DisableUnused"), L.Get("Devices:UnusedNone"));
-                return;
-            }
-            var dialog = new UnusedDevicesDialog(_devices, context, preset, audio, choice);
+            var dialog = new UnusedDevicesDialog(devices, await usage, preset, audio, choice);
             if (owner is { IsVisible: true }) dialog.Owner = owner;
             if (dialog.ShowDialog() != true || dialog.Selected.Count == 0) return;
             IReadOnlyList<DeviceOutcome> outcomes;
-            try { outcomes = await DeviceService.Instance.DisableManyAsync(dialog.Selected); }
+            try { outcomes = await service.DisableManyAsync(dialog.Selected, preset, dialog.Choice); }
             catch (InvalidOperationException ex)
             {
                 // The worker never ran (administrator prompt declined): nothing was changed.
@@ -183,6 +187,7 @@ public partial class DeviceListView : UserControl
         }
         finally
         {
+            _disablingUnused = false;
             DisableUnusedButton.IsEnabled = _devices.Count > 0;
         }
     }

@@ -41,4 +41,18 @@
   <data name="RamMapGuide" xml:space="preserve"><value> — 同じ負荷とアイドル時の物理メモリのスナップショットを比較します。</value></data>
   <data name="WprGuide" xml:space="preserve"><value> — タグの割り当て元が不明な場合はプール使用量を短く記録し、WPA で割り当てスタックを確認します。トレースはローカルに保存してください。</value></data>
   <data name="LinkError" xml:space="preserve"><value>Microsoft のドキュメントを開けませんでした。{0}</value></data>
+  <data name="DeviceTitle" xml:space="preserve"><value>デバイスと割り込み</value></data>
+  <data name="DeviceInstructions" xml:space="preserve"><value>切断やカクつきを再現しながら短時間記録します。発生時にマークを付け、CPU サンプルやシステムログのイベントと比較してください。各サンプルは、DPC と ISR の合計時間が最も長い CPU を表示します。この記録だけでは急増の原因となったドライバーを特定できません。</value></data>
+  <data name="DeviceStart" xml:space="preserve"><value>デバイスの記録を開始</value></data>
+  <data name="DeviceCapturing" xml:space="preserve"><value>記録中です。問題を再現し、発生した時点にマークを付けてください。</value></data>
+  <data name="DeviceCancelled" xml:space="preserve"><value>記録をキャンセルしました。</value></data>
+  <data name="DeviceFailed" xml:space="preserve"><value>記録できませんでした。Windows のパフォーマンスカウンターとシステムログが利用できることを確認し、やり直してください。</value></data>
+  <data name="DeviceMarked" xml:space="preserve"><value>記録中 · マーク {0} 件</value></data>
+  <data name="DeviceObservation" xml:space="preserve"><value>観測内容</value></data>
+  <data name="DeviceCoverage" xml:space="preserve"><value>CPU サンプル: {0}/{1} · {2}</value></data>
+  <data name="DeviceEventCount" xml:space="preserve"><value>デバイスイベント: {0} 件</value></data>
+  <data name="DeviceEventLimit" xml:space="preserve"><value>デバイスイベント: 直近 {0} 件</value></data>
+  <data name="DeviceEventUnavailable" xml:space="preserve"><value>システムログ未確認</value></data>
+  <data name="DeviceCounters" xml:space="preserve"><value>CPU {0} · DPC 時間 {1}% · 割り込み時間 {2}% · 割り込み/秒 {3:N0} · キュー投入 DPC/秒 {4:N0}</value></data>
+  <data name="DeviceEvent" xml:space="preserve"><value>システムログ · {0} · イベント {1}</value></data>
 </root>

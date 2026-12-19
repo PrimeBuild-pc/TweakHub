@@ -41,4 +41,18 @@
   <data name="RamMapGuide" xml:space="preserve"><value> — Сравните снимки физической памяти при одинаковой нагрузке и во время простоя.</value></data>
   <data name="WprGuide" xml:space="preserve"><value> — Если у тега несколько возможных источников, запишите короткую трассу Pool usage и изучите стеки выделения в WPA. Храните трассу локально.</value></data>
   <data name="LinkError" xml:space="preserve"><value>Не удалось открыть документацию Microsoft. {0}</value></data>
+  <data name="DeviceTitle" xml:space="preserve"><value>Устройства и прерывания</value></data>
+  <data name="DeviceInstructions" xml:space="preserve"><value>Запустите короткую запись и воспроизведите отключение или рывок. Отметьте момент сбоя для сравнения с замерами ЦП и событиями журнала «Система». Каждый замер показывает ЦП с наибольшим суммарным временем DPC и ISR. Запись сама по себе не определяет драйвер, вызвавший пик.</value></data>
+  <data name="DeviceStart" xml:space="preserve"><value>Записать работу устройств</value></data>
+  <data name="DeviceCapturing" xml:space="preserve"><value>Идёт запись. Воспроизведите проблему и отметьте момент её появления.</value></data>
+  <data name="DeviceCancelled" xml:space="preserve"><value>Запись отменена.</value></data>
+  <data name="DeviceFailed" xml:space="preserve"><value>Запись недоступна. Повторите попытку, если доступны счётчики Windows и журнал «Система».</value></data>
+  <data name="DeviceMarked" xml:space="preserve"><value>Идёт запись · Метки: {0}</value></data>
+  <data name="DeviceObservation" xml:space="preserve"><value>Наблюдение</value></data>
+  <data name="DeviceCoverage" xml:space="preserve"><value>Замеры ЦП: {0}/{1} · {2}</value></data>
+  <data name="DeviceEventCount" xml:space="preserve"><value>События устройств: {0}</value></data>
+  <data name="DeviceEventLimit" xml:space="preserve"><value>События устройств: последние {0}</value></data>
+  <data name="DeviceEventUnavailable" xml:space="preserve"><value>Журнал «Система» не проверен</value></data>
+  <data name="DeviceCounters" xml:space="preserve"><value>ЦП {0} · Время DPC {1}% · Время прерываний {2}% · Прерывания/с {3:N0} · DPC в очереди/с {4:N0}</value></data>
+  <data name="DeviceEvent" xml:space="preserve"><value>Журнал «Система» · {0} · Событие {1}</value></data>
 </root>

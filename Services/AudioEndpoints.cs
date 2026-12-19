@@ -37,6 +37,7 @@ internal static class AudioEndpoints
     /// <summary>Every active endpoint with its default roles; null when Core Audio cannot be read (unknown, not "none").</summary>
     public static AudioState? ReadAll()
     {
+        const int endpointNotFound = unchecked((int)0x80070490); // The flow/role has no default.
         try
         {
             var enumerator = (IMMDeviceEnumerator)new MMDeviceEnumerator();
@@ -46,8 +47,12 @@ internal static class AudioEndpoints
                 // eRender = 0, eCapture = 1; roles eConsole 0, eMultimedia 1, eCommunications 2.
                 var defaults = new Dictionary<string, AudioRoles>(StringComparer.OrdinalIgnoreCase);
                 foreach (var role in new[] { 0, 1, 2 })
-                    if (enumerator.GetDefaultAudioEndpoint(flow, role, out var current) == 0 && current is not null && current.GetId(out var currentId) == 0)
-                        defaults[currentId] = defaults.GetValueOrDefault(currentId) | (AudioRoles)(1 << role);
+                {
+                    var status = enumerator.GetDefaultAudioEndpoint(flow, role, out var current);
+                    if (status == endpointNotFound) continue;
+                    if (status != 0 || current is null || current.GetId(out var currentId) != 0 || string.IsNullOrEmpty(currentId)) return null;
+                    defaults[currentId] = defaults.GetValueOrDefault(currentId) | (AudioRoles)(1 << role);
+                }
                 // DEVICE_STATE_ACTIVE = 1.
                 Marshal.ThrowExceptionForHR(enumerator.EnumAudioEndpoints(flow, 1, out var devices));
                 Marshal.ThrowExceptionForHR(devices.GetCount(out var count));
@@ -55,8 +60,10 @@ internal static class AudioEndpoints
                 {
                     if (devices.Item(index, out var device) != 0 || device.GetId(out var id) != 0 || string.IsNullOrEmpty(id)) continue;
                     var (name, formFactor) = ReadProperties(device);
-                    result.Add(new AudioDevice(id, name, flow == 1, formFactor, defaults.GetValueOrDefault(id)));
+                    defaults.Remove(id, out var roles);
+                    result.Add(new AudioDevice(id, name, flow == 1, formFactor, roles));
                 }
+                if (defaults.Count > 0) return null; // A default disappeared while reading, so the snapshot is incomplete.
             }
             return new AudioState(result);
         }

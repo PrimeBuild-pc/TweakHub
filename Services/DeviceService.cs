@@ -407,13 +407,22 @@ public sealed class DeviceService
         """;
 
     private const string OperationDisableFunction = """
-        function Disable-OperationDevice($id, $class) {
+        function Disable-OperationDevice($id, $expected) {
+            $device = Get-PnpDevice -InstanceId $id -PresentOnly -ErrorAction SilentlyContinue
+            if (-not $device -or $device.Class -ne $expected.Class) { return "SKIP|changed|$id" }
             $problem = (Get-PnpDeviceProperty -InstanceId $id -KeyName DEVPKEY_Device_ProblemCode -ErrorAction Stop).Data
             if ($null -eq $problem) { throw 'Device state unavailable' }
             if ($problem -eq 22) { return "SKIP|already|$id" }
-            # Any other problem, unplugged meanwhile, or another class: not the device the preview showed.
-            $device = Get-PnpDevice -InstanceId $id -PresentOnly -ErrorAction SilentlyContinue
-            if ($problem -ne 0 -or -not $device -or $device.Class -ne $class) { return "SKIP|changed|$id" }
+            $parent = (Get-PnpDeviceProperty -InstanceId $id -KeyName DEVPKEY_Device_Parent -ErrorAction SilentlyContinue).Data
+            $service = (Get-PnpDeviceProperty -InstanceId $id -KeyName DEVPKEY_Device_Service -ErrorAction SilentlyContinue).Data
+            if ($problem -ne 0 -or [string]$parent -ne $expected.Parent -or [string]$service -ne $expected.Service) { return "SKIP|changed|$id" }
+            if (-not $script:last) {
+                $journal.DeleteSubKeyTree('LastOperation', $false)
+                $script:last = $journal.CreateSubKey('LastOperation')
+                $script:last.SetValue('@Operation', $operationId)
+                $script:last.SetValue('@Started', [DateTime]::UtcNow.ToString('o'))
+                $script:last.Flush()
+            }
             foreach ($key in $journal, $last) { $key.SetValue($id, 0); $key.Flush() }
             try {
                 Disable-PnpDevice -InstanceId $id -Confirm:$false -ErrorAction Stop | Out-Null
@@ -432,17 +441,14 @@ public sealed class DeviceService
     /// One elevated script for the whole list. Each device prints STATUS|detail|id (the id last, it may contain '|'); the journal
     /// and the LastOperation subkey record every real attempt, so a partial run can be undone and recovered.
     /// </summary>
-    internal static string BuildDisableManyScript(IEnumerable<(string Id, string Class)> items, string operationId) =>
+    internal static string BuildDisableManyScript(IEnumerable<(string Id, string Class, string Parent, string Service)> items, string operationId) =>
         OpenBatchKey(true) + $$"""
-        $journal.DeleteSubKeyTree('LastOperation', $false)
-        $last = $journal.CreateSubKey('LastOperation')
-        $last.SetValue('@Operation', {{PowerShellService.Literal(operationId)}})
-        $last.SetValue('@Started', {{PowerShellService.Literal(DateTime.UtcNow.ToString("o"))}})
-        $last.Flush()
+        $operationId = {{PowerShellService.Literal(operationId)}}
+        $script:last = $null
 
         """ + OperationDisableFunction + "\n" + $$"""
         $items = [ordered]@{ {{string.Join("; ", items.DistinctBy(item => item.Id, StringComparer.OrdinalIgnoreCase)
-            .Select(item => $"{PowerShellService.Literal(item.Id)} = {PowerShellService.Literal(item.Class)}"))}} }
+            .Select(item => $"{PowerShellService.Literal(item.Id)} = @{{ Class = {PowerShellService.Literal(item.Class)}; Parent = {PowerShellService.Literal(item.Parent)}; Service = {PowerShellService.Literal(item.Service)} }}"))}} }
         foreach ($id in @($items.Keys)) {
             try { Disable-OperationDevice $id $items[$id] }
             catch { "FAIL|" + ($_.Exception.Message -replace '\|', '/' -replace '[\r\n]+', ' ') + "|$id" }
@@ -530,7 +536,7 @@ public sealed class DeviceService
         foreach (var outcome in outcomes.Where(outcome => outcome.Status is OutcomeStatus.Changed or OutcomeStatus.RestartPending))
             if (kind == "disable") disabled[outcome.Id] = outcome.Name; else disabled.Remove(outcome.Id);
         JsonStore.Save(DisabledPath, disabled);
-        if (outcomes.Count > 0)
+        if (outcomes.Any(outcome => outcome.Status != OutcomeStatus.Skipped))
             JsonStore.Save(RecordPath, new OperationRecord
             {
                 OperationId = operationId, Kind = kind, TimeUtc = DateTimeOffset.UtcNow, BootTimeUtc = BootTime(),
@@ -540,12 +546,26 @@ public sealed class DeviceService
     }
 
     /// <summary>Disables the devices given in one elevated run; the outcome of each says what happened. Disabled ones are tracked for "Enable all".</summary>
-    public Task<IReadOnlyList<DeviceOutcome>> DisableManyAsync(IReadOnlyList<PnpDeviceInfo> devices) => Serialized(() =>
+    internal Task<IReadOnlyList<DeviceOutcome>> DisableManyAsync(IReadOnlyList<PlanItem> selected, DevicePreset preset, AudioChoice choice) =>
+        Serialized<IReadOnlyList<DeviceOutcome>>(async () =>
     {
-        var items = devices.DistinctBy(device => device.Id, StringComparer.OrdinalIgnoreCase).ToList();
+        var inventory = GetDevicesAsync();
+        var context = GetUsageContextAsync();
+        var audio = Task.Run(AudioEndpoints.ReadAll);
+        await Task.WhenAll(inventory, context, audio);
+        var current = UnusedDevicePlanner.Plan(await inventory, await context, preset, await audio, choice)
+            .DistinctBy(item => item.Device.Id, StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(item => item.Device.Id, StringComparer.OrdinalIgnoreCase);
+        var requested = selected.DistinctBy(item => item.Device.Id, StringComparer.OrdinalIgnoreCase).ToList();
+        var items = requested.Where(item => UnusedDevicePlanner.StillMatches(item, current.GetValueOrDefault(item.Device.Id)))
+            .Select(item => item.Device).ToList();
         var operation = Guid.NewGuid().ToString("N");
-        return RunOperationAsync(BuildDisableManyScript(items.Select(device => (device.Id, device.Class)), operation), "disable", operation,
+        var outcomes = items.Count == 0 ? [] : await RunOperationAsync(
+            BuildDisableManyScript(items.Select(device => (device.Id, device.Class, device.Parent, device.Service)), operation), "disable", operation,
             items.Select(device => (device.Id, device.DisplayName)).ToList());
+        var byId = outcomes.ToDictionary(outcome => outcome.Id, StringComparer.OrdinalIgnoreCase);
+        return requested.Select(item => byId.GetValueOrDefault(item.Device.Id)
+            ?? new DeviceOutcome(item.Device.Id, item.Device.DisplayName, OutcomeStatus.Skipped, "changed")).ToList();
     });
 
     /// <summary>Enables what the last disable left disabled, including after a partial run or before a restart.</summary>

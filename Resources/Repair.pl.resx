@@ -41,4 +41,18 @@
   <data name="RamMapGuide" xml:space="preserve"><value> — Porównaj migawki pamięci fizycznej przy tym samym obciążeniu i w okresach bezczynności.</value></data>
   <data name="WprGuide" xml:space="preserve"><value> — Jeśli znacznik jest niejednoznaczny, zarejestruj krótki ślad użycia puli i sprawdź stosy przydziałów w WPA. Zachowaj ślad lokalnie.</value></data>
   <data name="LinkError" xml:space="preserve"><value>Nie udało się otworzyć dokumentacji Microsoft. {0}</value></data>
+  <data name="DeviceTitle" xml:space="preserve"><value>Urządzenia i przerwania</value></data>
+  <data name="DeviceInstructions" xml:space="preserve"><value>Zarejestruj krótki pomiar podczas odtwarzania rozłączenia lub zacięcia. Zaznacz moment wystąpienia objawu i porównaj go z próbkami CPU oraz zdarzeniami w dzienniku System. Każda próbka pokazuje procesor z największym łącznym czasem DPC i ISR. Sam pomiar nie wskazuje sterownika odpowiedzialnego za skok.</value></data>
+  <data name="DeviceStart" xml:space="preserve"><value>Rozpocznij pomiar urządzeń</value></data>
+  <data name="DeviceCapturing" xml:space="preserve"><value>Trwa rejestrowanie. Odtwórz problem i zaznacz moment jego wystąpienia.</value></data>
+  <data name="DeviceCancelled" xml:space="preserve"><value>Pomiar anulowano.</value></data>
+  <data name="DeviceFailed" xml:space="preserve"><value>Pomiar niedostępny. Spróbuj ponownie, jeśli dostępne są liczniki Windows i dziennik System.</value></data>
+  <data name="DeviceMarked" xml:space="preserve"><value>Rejestrowanie · Znaczniki: {0}</value></data>
+  <data name="DeviceObservation" xml:space="preserve"><value>Obserwacja</value></data>
+  <data name="DeviceCoverage" xml:space="preserve"><value>Próbki CPU: {0}/{1} · {2}</value></data>
+  <data name="DeviceEventCount" xml:space="preserve"><value>Zdarzenia urządzeń: {0}</value></data>
+  <data name="DeviceEventLimit" xml:space="preserve"><value>Zdarzenia urządzeń: ostatnie {0}</value></data>
+  <data name="DeviceEventUnavailable" xml:space="preserve"><value>Nie sprawdzono dziennika System</value></data>
+  <data name="DeviceCounters" xml:space="preserve"><value>CPU {0} · Czas DPC {1}% · Czas przerwań {2}% · Przerwania/s {3:N0} · DPC w kolejce/s {4:N0}</value></data>
+  <data name="DeviceEvent" xml:space="preserve"><value>Dziennik System · {0} · Zdarzenie {1}</value></data>
 </root>

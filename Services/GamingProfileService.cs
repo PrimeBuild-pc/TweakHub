@@ -21,7 +21,7 @@ public sealed record GamingPlanItem(GamingCatalogItem Catalog, string Key, strin
 }
 
 public sealed record GamingChange(string Key, string Id, GamingItemKind Kind, string Name, string Location, string ApprovedKey,
-    bool WasRunning, bool Stopped, DateTime ChangedAt, string? Command = null);
+    bool WasRunning, bool Stopped, DateTime ChangedAt, string? Command = null, string? TaskDefinition = null);
 
 public sealed record GamingResult(string Key, string DisplayName, GamingOutcome Outcome, string Detail);
 
@@ -61,17 +61,17 @@ public sealed class GamingProfileService
     private readonly Func<string, bool, Task<PowerShellResult>> _run;
     private readonly Func<int> _processCount;
     private readonly Func<string, bool> _legacyManaged;
-    private readonly string _userName;
+    private readonly string _userSid;
 
     internal GamingProfileService(string dataPath, OptionalServicesService optional, Func<string, bool, Task<PowerShellResult>>? run = null,
-        Func<int>? processCount = null, Func<string, bool>? legacyManaged = null, string? userName = null)
+        Func<int>? processCount = null, Func<string, bool>? legacyManaged = null, string? userSid = null)
     {
         _path = Path.Combine(dataPath, "gaming-profile.json");
         _optional = optional;
         _run = run ?? ((script, elevated) => PowerShellService.Instance.ExecuteScriptAsync(script, elevated, TimeSpan.FromMinutes(3)));
         _processCount = processCount ?? CountProcesses;
         _legacyManaged = legacyManaged ?? OptionalServicesService.LegacyManaged;
-        _userName = userName ?? Environment.UserName;
+        _userSid = userSid ?? PowerShellService.CurrentUserSid;
     }
 
     private Dictionary<string, GamingChange> LoadSnapshot() => JsonStore.Load<Dictionary<string, GamingChange>>(_path);
@@ -79,7 +79,7 @@ public sealed class GamingProfileService
     public bool HasChanges => LoadSnapshot().Count > 0;
 
     public IReadOnlyList<GamingPlanItem> Plan(IReadOnlyList<StartupEntry> startup, IReadOnlyList<OptionalService> services) =>
-        BuildPlan(startup, services, _legacyManaged, _optional.Backup, LoadSnapshot(), _userName);
+        BuildPlan(startup, services, _legacyManaged, _optional.Backup, LoadSnapshot(), _userSid);
 
     private static int CountProcesses()
     {
@@ -91,7 +91,7 @@ public sealed class GamingProfileService
     // ---- Plan: pure matching against the catalog -------------------------------------------------------------
 
     internal static IReadOnlyList<GamingPlanItem> BuildPlan(IReadOnlyList<StartupEntry> startup, IReadOnlyList<OptionalService> services,
-        Func<string, bool> legacyManaged, Func<string, OptionalService?> optionalBackup, IReadOnlyDictionary<string, GamingChange> snapshot, string userName)
+        Func<string, bool> legacyManaged, Func<string, OptionalService?> optionalBackup, IReadOnlyDictionary<string, GamingChange> snapshot, string userSid)
     {
         var plan = new List<GamingPlanItem>();
         foreach (var item in Catalog)
@@ -103,7 +103,7 @@ public sealed class GamingProfileService
                     plan.Add(PlanService(item, name, service, legacyManaged, optionalBackup, snapshot));
                 continue;
             }
-            plan.AddRange(startup.Where(entry => Matches(item, entry)).Select(entry => PlanEntry(item, name, entry, userName)));
+            plan.AddRange(startup.Where(entry => Matches(item, entry)).Select(entry => PlanEntry(item, name, entry, userSid)));
         }
         return plan;
     }
@@ -119,7 +119,7 @@ public sealed class GamingProfileService
         return optionalBackup(item.Identity) is not null && !snapshot.ContainsKey(item.Id) ? Plan(GamingOutcome.Skipped, "ManagedElsewhere") : Plan(null);
     }
 
-    private static GamingPlanItem PlanEntry(GamingCatalogItem item, string name, StartupEntry entry, string userName)
+    private static GamingPlanItem PlanEntry(GamingCatalogItem item, string name, StartupEntry entry, string userSid)
     {
         GamingPlanItem Plan(GamingOutcome? preset, string reason = "") =>
             new(item, item.Prefix ? $"{item.Id}:{entry.Name}" : item.Id, name, preset, reason, entry, null);
@@ -127,12 +127,19 @@ public sealed class GamingProfileService
             && string.Equals(Path.GetFileName(entry.Path), item.Image, StringComparison.OrdinalIgnoreCase)
             && entry.Trust == TrustState.Signed && entry.Signer.Contains(item.Signer, StringComparison.OrdinalIgnoreCase);
         if (!verified) return Plan(GamingOutcome.Skipped, "Unverified");
-        if (item.Kind == GamingItemKind.Task && item.UserScope
-            && !string.Equals(entry.User[(entry.User.LastIndexOf('\\') + 1)..], userName, StringComparison.OrdinalIgnoreCase))
-            return Plan(GamingOutcome.Skipped, "OtherAccount");
+        if (item.Kind == GamingItemKind.Task)
+        {
+            if (!string.Equals(entry.TaskUserSid, TaskSid(item, userSid), StringComparison.OrdinalIgnoreCase))
+                return Plan(GamingOutcome.Skipped, "OtherAccount");
+            if (entry.TaskDefinition.Length == 0 || !entry.Trigger.Split(", ").All(trigger =>
+                trigger is "Time" or "Daily" or "Weekly" or "Monthly" or "Logon"))
+                return Plan(GamingOutcome.Skipped, "Unverified");
+        }
         if (!entry.Enabled) return Plan(GamingOutcome.AlreadyConfigured);
         return entry.CanToggle ? Plan(null) : Plan(GamingOutcome.Skipped, "Unknown");
     }
+
+    private static string TaskSid(GamingCatalogItem item, string userSid) => item.UserScope ? userSid : "S-1-5-18";
 
     private static bool Matches(GamingCatalogItem item, StartupEntry entry) => item.Kind == GamingItemKind.Login
         ? entry.Kind == "Run" && entry.Location == RunKey && entry.ApprovedKey.Length > 0 && NameMatches(item, entry.Name)
@@ -169,7 +176,7 @@ public sealed class GamingProfileService
     private static string StateOf(GamingChange change) =>
         $"$key = Get-Item -LiteralPath {Q(change.ApprovedKey)} -ErrorAction SilentlyContinue; $state = if ($key) {{ $key.GetValue({Q(change.Name)}) }}";
 
-    private static string ApplyBody(GamingPlanItem item, GamingChange change)
+    private string ApplyBody(GamingPlanItem item, GamingChange change)
     {
         switch (item.Catalog.Kind)
         {
@@ -184,8 +191,8 @@ public sealed class GamingProfileService
             case GamingItemKind.Task:
                 return $$"""
                     {{SystemTriageService.TaskScheduler(TaskEntry(change))}}$task = $folder.GetTask({{Q(change.Name)}})
-                    {{MatchTaskCommand(change)}}
-                    if (-not $match) { throw 'The task action changed.' }
+                    {{MatchTaskIdentity(change, item.Catalog)}}
+                    if (-not $match) { throw 'The task definition changed.' }
                     $task.Enabled = $false
                     if ($task.Enabled) { throw 'The change was not applied.' }
                     """;
@@ -205,17 +212,21 @@ public sealed class GamingProfileService
         }
     }
 
-    private static string MatchTaskCommand(GamingChange change) => $$"""
+    private string MatchTaskIdentity(GamingChange change, GamingCatalogItem catalog) => $$"""
+        {{SystemTriageService.TaskIdentityFunction}}
+        $identity = ReadTaskIdentity $task
         $match = $false
         $actions = $task.Definition.Actions
         if ($actions.Count -eq 1) {
             $action = $actions.Item(1)
-            $match = $action.Type -eq 0 -and ('"{0}" {1}' -f $action.Path, $action.Arguments).Trim() -ceq {{Q(change.Command ?? "")}}
+            $match = $action.Type -eq 0 -and ('"{0}" {1}' -f $action.Path, $action.Arguments).Trim() -ceq {{Q(change.Command ?? "")}} -and
+                $identity.Sid -eq {{Q(TaskSid(catalog, _userSid))}}
+            {{(string.IsNullOrEmpty(change.TaskDefinition) ? "" : $"$match = $match -and ($identity.Definition -ceq {Q(change.TaskDefinition)})")}}
         }
         """;
 
-    // Leave changed or unrecorded commands disabled.
-    private static string RestoreBody(GamingChange change, OptionalService? backup)
+    // Leave tasks with changed identities disabled.
+    private string RestoreBody(GamingChange change, OptionalService? backup)
     {
         switch (change.Kind)
         {
@@ -238,7 +249,7 @@ public sealed class GamingProfileService
                     try { {{SystemTriageService.TaskScheduler(TaskEntry(change))}}$task = $folder.GetTask({{Q(change.Name)}}) } catch { }
                     if (-not $task) { $note = 'NotFound' }
                     elseif (-not $task.Enabled) {
-                        {{MatchTaskCommand(change)}}
+                        {{MatchTaskIdentity(change, Catalog.Single(item => item.Id == change.Id))}}
                         if (-not $match) { $note = 'Replaced' }
                         else {
                             $task.Enabled = $true
@@ -249,7 +260,7 @@ public sealed class GamingProfileService
                     """;
             default:
                 return (backup is null ? "" : OptionalServicesService.BuildScript(change.Name, backup.Start, backup.Delayed) + "\n")
-                    + (change.Stopped ? $"try {{ Start-Service -Name {Q(change.Name)} -ErrorAction Stop }} catch {{ $note = 'StartFailed' }}\n" : "") + "$done = $true";
+                    + (change.Stopped ? $"Start-Service -Name {Q(change.Name)} -ErrorAction Stop\n" : "") + "$done = $true";
         }
     }
 
@@ -306,7 +317,7 @@ public sealed class GamingProfileService
             GamingItemKind.Service => new GamingChange(item.Key, item.Catalog.Id, item.Catalog.Kind, item.Catalog.Identity, "", "",
                 item.Service!.Status == "Running", false, DateTime.Now),
             _ => new GamingChange(item.Key, item.Catalog.Id, item.Catalog.Kind, item.Entry!.Name, item.Entry.Location,
-                item.Catalog.Kind == GamingItemKind.Login ? item.Entry.ApprovedKey : "", false, false, DateTime.Now, item.Entry.Command)
+                item.Catalog.Kind == GamingItemKind.Login ? item.Entry.ApprovedKey : "", false, false, DateTime.Now, item.Entry.Command, item.Entry.TaskDefinition)
         });
         foreach (var item in work)
         {
@@ -386,10 +397,17 @@ public sealed class GamingProfileService
             if (now is not { Exists: true }) results.Add(Res(change.Key, name, GamingOutcome.AlreadyRestored, Reason("NotFound")));
             else if (backup is null || now.Start == backup.Start)
             {
-                if (backup is not null) _optional.Forget(change.Name);
-                // The mode came back some other way, but the service this profile stopped must run again.
-                if (change.Stopped && now.Status != "Running") blocks[change.Key] = (Block(change.Key, "Changed", RestoreBody(change, null)), true);
-                else results.Add(Res(change.Key, name, GamingOutcome.AlreadyRestored));
+                // A failed restart must leave enough information to retry.
+                if (change.Stopped && now.Status != "Running")
+                {
+                    blocks[change.Key] = (Block(change.Key, "Changed", RestoreBody(change, null)), true);
+                    if (backup is not null) backups[change.Key] = backup;
+                }
+                else
+                {
+                    if (backup is not null) _optional.Forget(change.Name);
+                    results.Add(Res(change.Key, name, GamingOutcome.AlreadyRestored));
+                }
             }
             else if (now.Start != 3) results.Add(Res(change.Key, name, GamingOutcome.Conflict)); // the user or a policy chose something else since
             else

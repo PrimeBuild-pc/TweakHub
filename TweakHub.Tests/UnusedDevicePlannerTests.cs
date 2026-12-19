@@ -95,11 +95,37 @@ public class UnusedDevicePlannerTests
     }
 
     [Test]
-    public void AFunctionHostingAnotherDefaultNeedsReviewWithAWarning()
+    public void AFunctionHostingAnotherDefaultCannotBeSelected()
     {
         // The monitor is still the default communications device: Windows would move that role.
         var item = Find(UnusedDevicePlanner.Plan(Pc(), Context(), DevicePreset.Gaming, Audio(AudioRoles.Communications, AudioRoles.Console), Realtek), GpuFunction);
-        Assert.That(item, Has.Property("Decision").EqualTo(PlanDecision.Review).And.Property("CautionKey").EqualTo("Devices:CautionDefaultMoves"));
+        Assert.That(item, Has.Property("Decision").EqualTo(PlanDecision.Excluded).And.Property("ReasonKey").EqualTo("Devices:PlanExcludedAudioDefault"));
+    }
+
+    [Test]
+    public void AudioIsSkippedIfAChosenOrDefaultEndpointCannotBeMapped()
+    {
+        var pc = Pc();
+        pc.RemoveAll(device => device.Id == Endpoint(RealtekMic, RealtekFunction).Id);
+        var audio = Audio(AudioRoles.None, AudioRoles.Console);
+        foreach (var choice in new[] { Realtek, Realtek with { MicId = null } })
+            Assert.That(Find(UnusedDevicePlanner.Plan(pc, Context(), DevicePreset.Gaming, audio, choice), GpuFunction), Is.Null);
+    }
+
+    [Test]
+    public void RevalidationSkipsChangedDependenciesAndDefaultAudioRoles()
+    {
+        var pc = Pc();
+        var audio = Audio(AudioRoles.None, AudioRoles.Console);
+        var original = UnusedDevicePlanner.Plan(pc, Context(Nic), DevicePreset.Gaming, audio, Realtek);
+        var refreshed = UnusedDevicePlanner.Plan(pc, Context(Nic) with { BoundNics = new HashSet<string> { Nic } },
+            DevicePreset.Gaming, Audio(AudioRoles.Communications, AudioRoles.Console), Realtek);
+        Assert.Multiple(() =>
+        {
+            Assert.That(UnusedDevicePlanner.StillMatches(Find(original, Nic)!, Find(original, Nic)), Is.True);
+            Assert.That(UnusedDevicePlanner.StillMatches(Find(original, Nic)!, Find(refreshed, Nic)), Is.False);
+            Assert.That(UnusedDevicePlanner.StillMatches(Find(original, GpuFunction)!, Find(refreshed, GpuFunction)), Is.False);
+        });
     }
 
     [Test]
@@ -235,8 +261,11 @@ public class UnusedDevicePlannerTests
         var enable = DeviceService.BuildToggleScript(["A"], enable: true);
         Assert.That(enable, Does.Contain("$last.DeleteValue('A', $false)").And.Contain("$journal.DeleteValue('A', $false)"));
         Assert.That(DeviceService.BuildToggleScript(["A"], enable: false), Does.Not.Contain("$last"));
-        var disable = DeviceService.BuildDisableManyScript([(@"USB\it's", "Net"), (@"USB\IT's", "Net")], "op");
-        Assert.That(disable, Does.Contain(@"'USB\it''s' = 'Net'").And.Contain("DEVPKEY_Device_ProblemCode"));
+        var disable = DeviceService.BuildDisableManyScript([(@"USB\it's", "Net", "parent", "service"), (@"USB\IT's", "Net", "", "")], "op");
+        Assert.That(disable, Does.Contain(@"'USB\it''s' = @{ Class = 'Net'; Parent = 'parent'; Service = 'service' }")
+            .And.Contain("DEVPKEY_Device_ProblemCode").And.Contain("DEVPKEY_Device_Parent").And.Contain("DEVPKEY_Device_Service"));
+        Assert.That(disable.IndexOf("return \"SKIP|changed|$id\"", StringComparison.Ordinal),
+            Is.LessThan(disable.IndexOf("DeleteSubKeyTree('LastOperation'", StringComparison.Ordinal)), "skipped candidates must leave the previous undo intact");
         Assert.That(disable.Split("'USB").Length, Is.EqualTo(2), "one entry per instance id");
     }
 }
