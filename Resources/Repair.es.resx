@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Reparación</value></data>
+  <data name="Description" xml:space="preserve"><value>Diagnóstico de solo lectura de la memoria del kernel de Windows.</value></data>
+  <data name="Overview" xml:space="preserve"><value>Resumen de memoria</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Actualizar captura</value></data>
+  <data name="Snapshot" xml:space="preserve"><value>Bloque no paginado {0:N1} MiB · Bloque paginado {1:N1} MiB · Disponible {2:N1} MiB · Memoria confirmada {3:N1} / {4:N1} MiB ({5:N1}%)</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>No disponible (error de Windows {0})</value></data>
+  <data name="Session" xml:space="preserve"><value>Registro del bloque de memoria del kernel</value></data>
+  <data name="Instructions" xml:space="preserve"><value>Empieza con el equipo inactivo. Pulsa Iniciar carga justo antes de reproducir el síntoma y Volver al reposo al acabar la carga. Deja el equipo inactivo al menos un minuto antes de detener el registro. Finaliza al cabo de 30 minutos o al salir de esta página. Repite con la misma carga para comparar.</value></data>
+  <data name="Start" xml:space="preserve"><value>Empezar registro</value></data>
+  <data name="Mark" xml:space="preserve"><value>Marcar síntoma</value></data>
+  <data name="Stop" xml:space="preserve"><value>Finalizar y evaluar</value></data>
+  <data name="BeginLoad" xml:space="preserve"><value>Iniciar carga</value></data>
+  <data name="BeginIdle" xml:space="preserve"><value>Volver al reposo</value></data>
+  <data name="Minimum" xml:space="preserve"><value>{0} · quedan al menos {1:N0} s</value></data>
+  <data name="Baseline" xml:space="preserve"><value>Reposo inicial</value></data>
+  <data name="Workload" xml:space="preserve"><value>Carga</value></data>
+  <data name="Recovery" xml:space="preserve"><value>Reposo tras la carga</value></data>
+  <data name="Symptom" xml:space="preserve"><value>Síntoma marcado</value></data>
+  <data name="Coverage" xml:space="preserve"><value>Muestras de memoria recogidas {0} / {1}</value></data>
+  <data name="Timeline" xml:space="preserve"><value>Cronología de memoria</value></data>
+  <data name="Time" xml:space="preserve"><value>Tiempo</value></data>
+  <data name="Phase" xml:space="preserve"><value>Etapa</value></data>
+  <data name="Nonpaged" xml:space="preserve"><value>No paginada (MiB)</value></data>
+  <data name="Paged" xml:space="preserve"><value>Paginada (MiB)</value></data>
+  <data name="Available" xml:space="preserve"><value>Disponible (MiB)</value></data>
+  <data name="Commit" xml:space="preserve"><value>Mem. confirmada (%)</value></data>
+  <data name="NoGrowth" xml:space="preserve"><value>No se observó un crecimiento sostenido del bloque no paginado durante esta sesión.</value></data>
+  <data name="SuspectedGrowth" xml:space="preserve"><value>Posible crecimiento del bloque no paginado. Aumentó repetidamente bajo carga y siguió elevado en reposo. La causa sigue sin conocerse. Compara los identificadores con PoolMon.</value></data>
+  <data name="Inconclusive" xml:space="preserve"><value>Tendencia no concluyente. Repite con la misma carga y periodos de reposo inicial estable y final más largo.</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>Tendencia sin evaluar. Una etapa fue demasiado breve, falló una muestra o hubo una interrupción del muestreo.</value></data>
+  <data name="Evidence" xml:space="preserve"><value>Reposo inicial {0:N1} MiB · Cambio tras la carga {1:+0.0;-0.0;0.0} MiB</value></data>
+  <data name="Previous" xml:space="preserve"><value>Registro anterior en esta sesión de la aplicación ({0:g}) · Cambio del bloque {2:+0.0;-0.0;0.0} MiB. {1}</value></data>
+  <data name="Tools" xml:space="preserve"><value>Herramientas de diagnóstico de Microsoft</value></data>
+  <data name="PoolMonGuide" xml:space="preserve"><value> — Compara bytes, asignaciones y liberaciones por identificador con carga y en reposo. El identificador por sí solo no identifica un controlador.</value></data>
+  <data name="RamMapGuide" xml:space="preserve"><value> — Compara capturas de memoria física obtenidas con la misma carga y en los mismos periodos de reposo.</value></data>
+  <data name="WprGuide" xml:space="preserve"><value> — Si un identificador es ambiguo, registra una traza breve de uso del bloque y consulta las pilas de asignación en WPA. Conserva la traza en el equipo.</value></data>
+  <data name="LinkError" xml:space="preserve"><value>No se pudo abrir la documentación de Microsoft. {0}</value></data>
+</root>

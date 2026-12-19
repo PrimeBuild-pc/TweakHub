@@ -225,6 +225,12 @@
   <data name="DescriptionChrisTitusTechWindowsUtilityOpensThe" xml:space="preserve">
     <value>Narzędzie Chris Titus Tech dla systemu Windows; otwiera oficjalną stronę projektu i nie uruchamia zdalnego skryptu</value>
   </data>
+  <data name="DescriptionBatteryHub" xml:space="preserve">
+    <value>Wyświetla poziom baterii obsługiwanych bezprzewodowych myszy, klawiatur, zestawów słuchawkowych i kontrolerów na pasku zadań.</value>
+  </data>
+  <data name="DescriptionRustyfiles" xml:space="preserve">
+    <value>Menedżer plików dla Windows 11 z kartami, podwójnymi panelami i szybkim podglądem.</value>
+  </data>
   <data name="DescriptionFastLocalFileAndFolderSearch" xml:space="preserve">
     <value>Szybkie wyszukiwanie lokalnych plików i folderów</value>
   </data>
@@ -1101,7 +1107,7 @@ Może to być spowodowane niewystarczającymi uprawnieniami lub niedostępności
     <value>Darmowa usługa firmy Thinkst, która tworzy tokeny-pułapki (fałszywe dokumenty, linki, klucze API, nazwy DNS) i wysyła e-mail, gdy ktoś je otworzy lub użyje, jako wczesne ostrzeżenie o włamaniu. Otwiera usługę online; kod źródłowy z GitHub można hostować samodzielnie.</value>
   </data>
   <data name="DescriptionTmr" xml:space="preserve">
-    <value>Darmowy tester stabilności pamięci RAM o otwartym kodzie, napisany w Rust, wzorowany na TestMem5 i obsługujący jego pliki .cfg. Wymaga procesora z AVX2 (x86-64-v3); okno wymaga Windows 11. Wczesne wydanie: niestabilne podkręcenie może zawiesić lub zrestartować komputer podczas testu. Otwiera tylko oficjalną stronę wydań na GitHubie.</value>
+    <value>Darmowy tester stabilności pamięci RAM o otwartym kodzie, napisany w Rust, wzorowany na TestMem5 i obsługujący jego pliki .cfg. Wymaga procesora z AVX2 (x86-64-v3); okno wymaga Windows 11. Wczesne wydanie: niestabilne podkręcenie może zawiesić lub zrestartować komputer podczas testu.</value>
   </data>
   <data name="DescriptionZeyhDramTweaker" xml:space="preserve">
     <value>Darmowy kalkulator timingów i napięć RAM o otwartym kodzie dla AMD Ryzen (DDR4 i DDR5, DDR5 wciąż w wersji beta) z pomiarem opóźnień i dołączonym TestMem5. Odczyt pamięci komputera wymaga sterownika PawnIO i uprawnień administratora; interfejs po portugalsku i angielsku. Sugerowane wartości to punkt wyjścia i trzeba je przetestować. Otwiera tylko oficjalną stronę na GitHubie.</value>
@@ -1110,6 +1116,123 @@ Może to być spowodowane niewystarczającymi uprawnieniami lub niedostępności
     <value>Zmienia limit częstotliwości boost procesorów Ryzen, aby ułatwić pomiar krzywej napięcia i częstotliwości. Narzędzie dla zaawansowanych użytkowników, sprawdzone na ograniczonej liczbie konfiguracji.</value>
   </data>
   <data name="DescriptionOpenMouseDesktop" xml:space="preserve">
-    <value>Otwartoźródłowy konfigurator ponad 100 myszy i klawiatur do gier (DPI, częstotliwość odpytywania, lift-off, makra, profile, podświetlenie) z mapą topologii USB. AGPL-3.0; otwiera oficjalne wydania na GitHubie.</value>
+    <value>Otwartoźródłowy konfigurator ponad 100 myszy i klawiatur do gier (DPI, częstotliwość odpytywania, lift-off, makra, profile, podświetlenie) z mapą topologii USB. AGPL-3.0.</value>
+  </data>
+  <data name="DownloadInstaller" xml:space="preserve">
+    <value>Pobierz instalator</value>
+  </data>
+  <data name="InstallerDownloadFailed" xml:space="preserve">
+    <value>Nie udało się pobrać i zweryfikować instalatora.</value>
+  </data>
+  <data name="OpenGitHubReleaseInstead" xml:space="preserve">
+    <value>Otworzyć oficjalną stronę wydań w serwisie GitHub?</value>
+  </data>
+  <data name="InstallerSaved" xml:space="preserve">
+    <value>Zapisano plik {0} w folderze Pobrane.</value>
+  </data>
+  <data name="CategoryDeploymentPXE" xml:space="preserve">
+    <value>Wdrażanie i PXE</value>
+  </data>
+  <data name="CategoryEndpointManagement" xml:space="preserve">
+    <value>Zarządzanie urządzeniami</value>
+  </data>
+  <data name="CategoryBackupDiagnostics" xml:space="preserve">
+    <value>Kopie zapasowe i diagnostyka</value>
+  </data>
+  <data name="DescriptionCCBoot" xml:space="preserve">
+    <value>Uruchamia bezdyskowe komputery z Windows 11 z centralnego obrazu w pracowniach i centrach gier.</value>
+  </data>
+  <data name="DescriptioniVentoy" xml:space="preserve">
+    <value>Uruchamia instalatory i obrazy ISO odzyskiwania przez sieć za pomocą PXE.</value>
+  </data>
+  <data name="DescriptionFOGProject" xml:space="preserve">
+    <value>Przechwytuje i wdraża obrazy dysków komputerów przez sieć z serwera Linux.</value>
+  </data>
+  <data name="DescriptionSmartDeploy" xml:space="preserve">
+    <value>Wdraża obrazy Windows na różnych modelach komputerów przy użyciu pakietów sterowników dla danego sprzętu.</value>
+  </data>
+  <data name="DescriptionWindowsAdkWinPE" xml:space="preserve">
+    <value>Przygotowuje obrazy Windows i tworzy własne nośniki instalacyjne lub ratunkowe z WinPE.</value>
+  </data>
+  <data name="DescriptionWindowsConfigurationDesigner" xml:space="preserve">
+    <value>Tworzy pakiety aprowizacji .ppkg do zbiorczego konfigurowania komputerów z Windows.</value>
+  </data>
+  <data name="DescriptioniCafeCloud" xml:space="preserve">
+    <value>Zarządza stanowiskami, sesjami i rozliczeniami w centrach gier.</value>
+  </data>
+  <data name="DescriptionPDQDeployInventory" xml:space="preserve">
+    <value>Wdraża oprogramowanie i inwentaryzuje komputery z Windows z konsoli w sieci lokalnej.</value>
+  </data>
+  <data name="DescriptionAction1" xml:space="preserve">
+    <value>Zarządza aktualizacjami Windows i aplikacji innych firm z poziomu chmury.</value>
+  </data>
+  <data name="DescriptionGLPIAgent" xml:space="preserve">
+    <value>Zbiera dane o sprzęcie i oprogramowaniu urządzeń i przekazuje je do GLPI.</value>
+  </data>
+  <data name="DescriptionMicrosoftIntune" xml:space="preserve">
+    <value>Otwiera chmurową konsolę do zarządzania zasadami urządzeń, aplikacjami i aktualizacjami.</value>
+  </data>
+  <data name="DescriptionRSAT" xml:space="preserve">
+    <value>Dodaje konsole Windows do zdalnego zarządzania usługami Active Directory, zasadami grupy, DNS i DHCP.</value>
+  </data>
+  <data name="DescriptionWindowsAdminCenter" xml:space="preserve">
+    <value>Zarządza serwerami Windows, klastrami i Hyper-V z przeglądarki.</value>
+  </data>
+  <data name="DescriptionRustDesk" xml:space="preserve">
+    <value>Umożliwia zdalne sterowanie komputerami z opcją użycia własnego serwera.</value>
+  </data>
+  <data name="DescriptionRemoteDesktopManager" xml:space="preserve">
+    <value>Zarządza połączeniami RDP, SSH i VNC z jednego klienta.</value>
+  </data>
+  <data name="DescriptionVeeamAgentWindows" xml:space="preserve">
+    <value>Planuje kopie zapasowe komputerów z Windows i przywraca pojedyncze pliki lub cały system.</value>
+  </data>
+  <data name="DescriptionRescuezilla" xml:space="preserve">
+    <value>Klonuje dyski i przywraca obrazy z rozruchowego środowiska graficznego.</value>
+  </data>
+  <data name="DescriptionClonezillaLiteServer" xml:space="preserve">
+    <value>Przywraca ten sam obraz dysku na wielu komputerach przez sieć.</value>
+  </data>
+  <data name="DescriptionWinDbg" xml:space="preserve">
+    <value>Analizuje zrzuty awarii Windows, aby diagnozować niebieskie ekrany i awarie aplikacji.</value>
+  </data>
+  <data name="DescriptionSecurityComplianceToolkit" xml:space="preserve">
+    <value>Porównuje zasady Windows z konfiguracjami bazowymi zabezpieczeń Microsoft i zarządza zasadami lokalnymi.</value>
+  </data>
+  <data name="DescriptionSysmon" xml:space="preserve">
+    <value>Zapisuje szczegółowe zdarzenia procesów i sieci w dzienniku zdarzeń Windows.</value>
+  </data>
+  <data name="DescriptionDellCommandUpdate" xml:space="preserve">
+    <value>Aktualizuje BIOS, oprogramowanie układowe i sterowniki zgodnych komputerów biznesowych Dell.</value>
+  </data>
+  <data name="DescriptionHPImageAssistant" xml:space="preserve">
+    <value>Analizuje zgodne komputery biznesowe HP i wskazuje zalecane aktualizacje BIOS-u, sterowników i oprogramowania.</value>
+  </data>
+  <data name="DescriptionLenovoCommercialVantage" xml:space="preserve">
+    <value>Zarządza sterownikami, aktualizacjami BIOS-u i ustawieniami zgodnych komputerów biznesowych Lenovo.</value>
+  </data>
+  <data name="DescriptionKeyTweak" xml:space="preserve">
+    <value>Zmienia przypisanie lub wyłącza poszczególne klawisze w Windows. Otwiera zarchiwizowany instalator autora (wersja 2.3.0).</value>
+  </data>
+  <data name="DescriptionSynthIdDetector" xml:space="preserve">
+    <value>Sprawdza obecność znaku wodnego SynthID w obsługiwanych materiałach. Wybierz plik na stronie.</value>
+  </data>
+  <data name="DescriptionTorlink" xml:space="preserve">
+    <value>Wyszukiwanie i pobieranie torrentów w terminalu. Projekt opisuje pakiet npm torlnk i wymaganie Node.js.</value>
+  </data>
+  <data name="DescriptionWiretap" xml:space="preserve">
+    <value>Lokalne monitorowanie ruchu sieciowego. Przechwytywanie w Windows wymaga Npcap.</value>
+  </data>
+  <data name="OpenWebsite" xml:space="preserve">
+    <value>Otwórz witrynę</value>
+  </data>
+  <data name="OpenProject" xml:space="preserve">
+    <value>Otwórz projekt</value>
+  </data>
+  <data name="OpenReleases" xml:space="preserve">
+    <value>Wydania</value>
+  </data>
+  <data name="DownloadFromPublisher" xml:space="preserve">
+    <value>Pobierz</value>
   </data>
 </root>

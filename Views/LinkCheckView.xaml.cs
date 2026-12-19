@@ -2,14 +2,19 @@ using System.Windows;
 using System.Windows.Controls;
 using TweakHub.Localization;
 using TweakHub.Services;
+using TweakHub.Views.Dialogs;
 
 namespace TweakHub.Views;
 
 public partial class LinkCheckView : UserControl
 {
+    private LinkReport? _report;
+
     public LinkCheckView() => InitializeComponent();
 
     private async void Scan_Click(object sender, RoutedEventArgs e) => await ScanAsync();
+    private async void ReportReading_Click(object sender, RoutedEventArgs e) =>
+        await ReadingReportDialog.ExportAsync((Button)sender, "Connections", _report?.ExportData());
 
     public async Task ScanAsync()
     {
@@ -28,7 +33,8 @@ public partial class LinkCheckView : UserControl
             M2Text.Text = board is null ? "" : string.Join(Environment.NewLine, board.M2.Select(slot => slot.Text));
             SlotsText.Text = board is null ? "" : string.Join(Environment.NewLine, board.Slots.Select(slot => slot.Text));
             SharingText.Text = board is null ? "" : board.Sharing.Length == 0 ? L.Get("Devices:SharingNone") : string.Join(Environment.NewLine, board.Sharing.Select(rule => rule.Text));
-            foreach (var element in new FrameworkElement[] { M2Label, M2Text, SlotsLabel, SlotsText, SharingLabel, SharingText })
+            M2Label.Visibility = M2Text.Visibility = board is { M2.Length: > 0 } ? Visibility.Visible : Visibility.Collapsed;
+            foreach (var element in new FrameworkElement[] { SlotsLabel, SlotsText, SharingLabel, SharingText })
                 element.Visibility = board is null ? Visibility.Collapsed : Visibility.Visible;
             BoardNotListedText.Visibility = board is null ? Visibility.Visible : Visibility.Collapsed;
             PlatformCard.DataContext = report.Chipset;
@@ -36,6 +42,7 @@ public partial class LinkCheckView : UserControl
             LinkList.ItemsSource = report.Devices;
             UsbList.ItemsSource = report.Usb;
             NoDevicesText.Visibility = report.Devices.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+            _report = report;
         }
         catch (Exception ex) when (ex is InvalidOperationException or System.Text.Json.JsonException)
         {

@@ -225,6 +225,12 @@
   <data name="DescriptionChrisTitusTechWindowsUtilityOpensThe" xml:space="preserve">
     <value>Chris Titus Tech Windows 实用程序；打开官方项目，绝不运行远程脚本</value>
   </data>
+  <data name="DescriptionBatteryHub" xml:space="preserve">
+    <value>在任务栏上显示受支持的无线鼠标、键盘、耳机和手柄的电量。</value>
+  </data>
+  <data name="DescriptionRustyfiles" xml:space="preserve">
+    <value>适用于 Windows 11 的文件管理器，支持选项卡、双面板和快速预览。</value>
+  </data>
   <data name="DescriptionFastLocalFileAndFolderSearch" xml:space="preserve">
     <value>快速本地文件和文件夹搜索</value>
   </data>
@@ -1101,7 +1107,7 @@
     <value>Thinkst 提供的免费服务，可创建陷阱令牌（伪造的文档、链接、API 密钥、DNS 名称），有人打开或使用时通过电子邮件通知你，作为入侵的早期预警。打开在线服务；GitHub 上的源代码也可自行托管。</value>
   </data>
   <data name="DescriptionTmr" xml:space="preserve">
-    <value>使用 Rust 编写的免费开源内存稳定性测试工具，借鉴 TestMem5 并可运行其 .cfg 配置。需要支持 AVX2（x86-64-v3）的 CPU；图形窗口需要 Windows 11。目前为早期版本：不稳定的超频可能在测试时导致电脑死机或重启。仅打开官方 GitHub 发布页面。</value>
+    <value>使用 Rust 编写的免费开源内存稳定性测试工具，借鉴 TestMem5 并可运行其 .cfg 配置。需要支持 AVX2（x86-64-v3）的 CPU；图形窗口需要 Windows 11。目前为早期版本：不稳定的超频可能在测试时导致电脑死机或重启。</value>
   </data>
   <data name="DescriptionZeyhDramTweaker" xml:space="preserve">
     <value>面向 AMD Ryzen 的免费开源内存时序与电压计算器（支持 DDR4 和 DDR5，DDR5 仍为测试版），带延迟测量并内置 TestMem5。读取本机内存需要 PawnIO 驱动和管理员权限；界面为葡萄牙语和英语。建议值仅为起点，务必自行测试。仅打开官方 GitHub 页面。</value>
@@ -1110,6 +1116,123 @@
     <value>分步调整 Ryzen 加速频率上限，帮助测量电压与频率曲线。此工具面向高级用户，仅在有限的硬件上验证过。</value>
   </data>
   <data name="DescriptionOpenMouseDesktop" xml:space="preserve">
-    <value>开源配置工具，支持 100 多款游戏鼠标和键盘（DPI、回报率、抬升距离、宏、配置文件、灯光），并提供 USB 拓扑图。AGPL-3.0；打开 GitHub 官方发布页。</value>
+    <value>开源配置工具，支持 100 多款游戏鼠标和键盘（DPI、回报率、抬升距离、宏、配置文件、灯光），并提供 USB 拓扑图。AGPL-3.0。</value>
+  </data>
+  <data name="DownloadInstaller" xml:space="preserve">
+    <value>下载安装程序</value>
+  </data>
+  <data name="InstallerDownloadFailed" xml:space="preserve">
+    <value>无法下载并验证安装程序。</value>
+  </data>
+  <data name="OpenGitHubReleaseInstead" xml:space="preserve">
+    <value>是否打开 GitHub 官方发布页？</value>
+  </data>
+  <data name="InstallerSaved" xml:space="preserve">
+    <value>已将 {0} 保存到“下载”文件夹。</value>
+  </data>
+  <data name="CategoryDeploymentPXE" xml:space="preserve">
+    <value>部署与 PXE</value>
+  </data>
+  <data name="CategoryEndpointManagement" xml:space="preserve">
+    <value>终端管理</value>
+  </data>
+  <data name="CategoryBackupDiagnostics" xml:space="preserve">
+    <value>备份与诊断</value>
+  </data>
+  <data name="DescriptionCCBoot" xml:space="preserve">
+    <value>在实验室或电竞场馆中，通过集中式镜像启动无本地磁盘的 Windows 11 电脑。</value>
+  </data>
+  <data name="DescriptioniVentoy" xml:space="preserve">
+    <value>通过 PXE 从网络启动安装程序和恢复 ISO 镜像。</value>
+  </data>
+  <data name="DescriptionFOGProject" xml:space="preserve">
+    <value>通过 Linux 服务器在网络中捕获和部署电脑磁盘镜像。</value>
+  </data>
+  <data name="DescriptionSmartDeploy" xml:space="preserve">
+    <value>借助适配不同硬件的驱动包，将 Windows 镜像部署到多种机型。</value>
+  </data>
+  <data name="DescriptionWindowsAdkWinPE" xml:space="preserve">
+    <value>准备 Windows 镜像，并使用 WinPE 创建自定义安装或恢复介质。</value>
+  </data>
+  <data name="DescriptionWindowsConfigurationDesigner" xml:space="preserve">
+    <value>创建 .ppkg 预配包，批量配置 Windows 电脑。</value>
+  </data>
+  <data name="DescriptioniCafeCloud" xml:space="preserve">
+    <value>管理电竞场馆的电脑、使用会话和计费。</value>
+  </data>
+  <data name="DescriptionPDQDeployInventory" xml:space="preserve">
+    <value>在本地网络控制台中部署软件并盘点 Windows 电脑。</value>
+  </data>
+  <data name="DescriptionAction1" xml:space="preserve">
+    <value>在云端管理 Windows 和第三方应用更新。</value>
+  </data>
+  <data name="DescriptionGLPIAgent" xml:space="preserve">
+    <value>收集终端硬件与软件清单并上报至 GLPI。</value>
+  </data>
+  <data name="DescriptionMicrosoftIntune" xml:space="preserve">
+    <value>打开云管理中心，管理设备策略、应用和更新。</value>
+  </data>
+  <data name="DescriptionRSAT" xml:space="preserve">
+    <value>添加远程管理 Active Directory、组策略、DNS 和 DHCP 的 Windows 控制台。</value>
+  </data>
+  <data name="DescriptionWindowsAdminCenter" xml:space="preserve">
+    <value>通过浏览器管理 Windows 服务器、群集和 Hyper-V。</value>
+  </data>
+  <data name="DescriptionRustDesk" xml:space="preserve">
+    <value>远程控制电脑，并可自行部署服务器。</value>
+  </data>
+  <data name="DescriptionRemoteDesktopManager" xml:space="preserve">
+    <value>通过一个客户端管理 RDP、SSH 和 VNC 连接。</value>
+  </data>
+  <data name="DescriptionVeeamAgentWindows" xml:space="preserve">
+    <value>定期备份 Windows 电脑，并恢复单个文件或整个系统。</value>
+  </data>
+  <data name="DescriptionRescuezilla" xml:space="preserve">
+    <value>在可启动的图形环境中克隆磁盘、还原镜像。</value>
+  </data>
+  <data name="DescriptionClonezillaLiteServer" xml:space="preserve">
+    <value>通过网络将同一磁盘镜像还原到多台电脑。</value>
+  </data>
+  <data name="DescriptionWinDbg" xml:space="preserve">
+    <value>分析 Windows 崩溃转储，排查蓝屏和应用崩溃。</value>
+  </data>
+  <data name="DescriptionSecurityComplianceToolkit" xml:space="preserve">
+    <value>将 Windows 策略与 Microsoft 安全基线对比，并管理本地策略。</value>
+  </data>
+  <data name="DescriptionSysmon" xml:space="preserve">
+    <value>在 Windows 事件日志中详细记录进程和网络事件。</value>
+  </data>
+  <data name="DescriptionDellCommandUpdate" xml:space="preserve">
+    <value>更新兼容的戴尔商用电脑的 BIOS、固件和驱动程序。</value>
+  </data>
+  <data name="DescriptionHPImageAssistant" xml:space="preserve">
+    <value>分析兼容的惠普商用电脑，并推荐 BIOS、驱动程序和软件更新。</value>
+  </data>
+  <data name="DescriptionLenovoCommercialVantage" xml:space="preserve">
+    <value>管理兼容的联想商用电脑的驱动程序、BIOS 更新和设备设置。</value>
+  </data>
+  <data name="DescriptionKeyTweak" xml:space="preserve">
+    <value>在 Windows 中重新映射或禁用单个按键。打开作者的归档安装程序（版本 2.3.0）。</value>
+  </data>
+  <data name="DescriptionSynthIdDetector" xml:space="preserve">
+    <value>检查受支持的媒体是否包含 SynthID 水印。请在网站上选择文件。</value>
+  </data>
+  <data name="DescriptionTorlink" xml:space="preserve">
+    <value>在终端中搜索和下载种子。项目文档说明了 npm 软件包 torlnk 和 Node.js 要求。</value>
+  </data>
+  <data name="DescriptionWiretap" xml:space="preserve">
+    <value>在本地监控网络流量。在 Windows 上捕获流量需要 Npcap。</value>
+  </data>
+  <data name="OpenWebsite" xml:space="preserve">
+    <value>打开网站</value>
+  </data>
+  <data name="OpenProject" xml:space="preserve">
+    <value>打开项目</value>
+  </data>
+  <data name="OpenReleases" xml:space="preserve">
+    <value>发行版</value>
+  </data>
+  <data name="DownloadFromPublisher" xml:space="preserve">
+    <value>下载</value>
   </data>
 </root>

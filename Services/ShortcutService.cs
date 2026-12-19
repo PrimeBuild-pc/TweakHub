@@ -62,7 +62,7 @@ public sealed class ShortcutService
             // System utilities
             new ExternalTool { Name = "Sparkle", Description = L.Get("Tools:DescriptionSparkle"), Category = "System Utilities", DownloadUrl = "https://github.com/thedogecraft/sparkle" },
             new ExternalTool { Name = "PowerToys", Description = L.Get("Tools:DescriptionOfficialMicrosoftUtilitiesForWindowsPowerUsers"), Category = "System Utilities", WingetId = "Microsoft.PowerToys" },
-            new ExternalTool { Name = "Flow Launcher", Description = L.Get("Tools:DescriptionOpenSourceQuickLauncherForAppsFiles"), Category = "System Utilities", DownloadUrl = "https://github.com/Flow-Launcher/Flow.Launcher" },
+            new ExternalTool { Name = "Flow Launcher", Description = L.Get("Tools:DescriptionOpenSourceQuickLauncherForAppsFiles"), Category = "System Utilities", WingetId = "Flow-Launcher.Flow-Launcher" },
             new ExternalTool { Name = "FancyWM", Description = L.Get("Tools:DescriptionDynamicTilingWindowManagerForWindows"), Category = "System Utilities", DownloadUrl = "https://github.com/FancyWM/fancywm" },
             new ExternalTool { Name = "Autoruns", Description = L.Get("Tools:DescriptionInspectAndManageEveryWindowsStartupLocation"), Category = "System Utilities", WingetId = "Microsoft.Sysinternals.Autoruns" },
             new ExternalTool { Name = "Bulk Crap Uninstaller", Description = L.Get("Tools:DescriptionOpenSourceBulkApplicationUninstaller"), Category = "System Utilities", WingetId = "Klocman.BulkCrapUninstaller" },
@@ -72,7 +72,7 @@ public sealed class ShortcutService
             new ExternalTool { Name = "Driver Store Explorer", Description = L.Get("Tools:DescriptionInspectAndRemovePackagesFromTheWindows"), Category = "System Utilities", WingetId = "lostindark.DriverStoreExplorer" },
             new ExternalTool { Name = "Driver Booster Free", Description = L.Get("Tools:DescriptionDriverBoosterFree"), Category = "System Utilities", DownloadUrl = "https://www.iobit.com/en/driver-booster.php" },
             new ExternalTool { Name = "Snappy Driver Installer Origin", Description = L.Get("Tools:DescriptionOpenSourceOfflineDriverInstallerAndIndex"), Category = "System Utilities", WingetId = "GlennDelahoy.SnappyDriverInstallerOrigin" },
-            new ExternalTool { Name = "UniGetUI", Description = L.Get("Tools:DescriptionGraphicalInterfaceForWinGetAndOtherPackage"), Category = "System Utilities", DownloadUrl = "https://github.com/marticliment/UniGetUI" },
+            new ExternalTool { Name = "UniGetUI", Description = L.Get("Tools:DescriptionGraphicalInterfaceForWinGetAndOtherPackage"), Category = "System Utilities", WingetId = "Devolutions.UniGetUI" },
             new ExternalTool { Name = "ViVeTool GUI", Description = L.Get("Tools:DescriptionGraphicalInterfaceForWindowsFeatureConfigurationIDs"), Category = "System Utilities", WingetId = "PeterStrick.ViVeTool-GUI" },
             new ExternalTool { Name = "Winaero Tweaker", Description = L.Get("Tools:DescriptionWinaeroTweaker"), Category = "System Utilities", DownloadUrl = "https://winaero.com/winaero-tweaker/" },
             new ExternalTool { Name = "Winhance", Description = L.Get("Tools:DescriptionConfigureAndCustomizeWindowsFromATransparent"), Category = "System Utilities", WingetId = "memstechtips.Winhance" },
@@ -82,6 +82,7 @@ public sealed class ShortcutService
             new ExternalTool { Name = "ShareX", Description = L.Get("Tools:DescriptionCaptureAnnotateAndShareScreenshots"), Category = "System Utilities", WingetId = "ShareX.ShareX" },
             new ExternalTool { Name = "AME Wizard", Description = L.Get("Tools:DescriptionConfigureAndCustomizeWindowsFromATransparent"), Category = "System Utilities", DownloadUrl = "https://amelabs.net/" },
             new ExternalTool { Name = "Everything", Description = L.Get("Tools:DescriptionFastLocalFileAndFolderSearch"), Category = "System Utilities", WingetId = "voidtools.Everything" },
+            new ExternalTool { Name = "rustyfiles", Description = L.Get("Tools:DescriptionRustyfiles"), Category = "System Utilities", DownloadUrl = "https://github.com/gelenmedya/rustyfiles/releases" },
             new ExternalTool { Name = "WizTree", Description = L.Get("Tools:DescriptionFastVisualDiskSpaceAnalyzer"), Category = "System Utilities", WingetId = "AntibodySoftware.WizTree" },
             new ExternalTool { Name = "scrcpy", Description = L.Get("Tools:DescriptionScrcpy"), Category = "System Utilities", WingetId = "Genymobile.scrcpy" },
 
@@ -93,7 +94,7 @@ public sealed class ShortcutService
             new ExternalTool { Name = "DRAM Calculator for Ryzen", Description = L.Get("Tools:DescriptionInspectAMDRyzenMemoryTimingsAndInfinity"), Category = "CPU & Memory", DownloadUrl = "https://www.techpowerup.com/download/ryzen-dram-calculator/" },
             new ExternalTool { Name = "AMD Chipset Drivers", Description = L.Get("Tools:DescriptionOpenOfficialHardwareDriverDownloadPage"), Category = "CPU & Memory", DownloadUrl = "https://www.amd.com/en/support/download/drivers.html" },
             new ExternalTool { Name = "CPU Set Setter", Description = L.Get("Tools:DescriptionManageWindowsCPUSets"), Category = "CPU & Memory", DownloadUrl = "https://github.com/SimonvBez/CPUSetSetter" },
-            new ExternalTool { Name = "ThreadPilot", Description = L.Get("Tools:DescriptionInspectAndManageCPUThreadAffinity"), Category = "CPU & Memory", DownloadUrl = "https://github.com/PrimeBuild-pc/ThreadPilot" },
+            new ExternalTool { Name = "ThreadPilot", Description = L.Get("Tools:DescriptionInspectAndManageCPUThreadAffinity"), Category = "CPU & Memory", WingetId = "PrimeBuild.ThreadPilot" },
             new ExternalTool { Name = "Process Lasso", Description = L.Get("Tools:DescriptionProcessPriorityAffinityAndResponsivenessControls"), Category = "CPU & Memory", WingetId = "BitSum.ProcessLasso" },
             new ExternalTool { Name = "ParkControl", Description = L.Get("Tools:DescriptionInspectAndConfigureCPUCoreParkingAnd"), Category = "CPU & Memory", WingetId = "BitSum.ParkControl" },
             new ExternalTool { Name = "CoreCycler", Description = L.Get("Tools:DescriptionCycleStressTestsAcrossIndividualCPUCores"), Category = "CPU & Memory", DownloadUrl = "https://github.com/sp00n/corecycler" },
@@ -138,7 +139,7 @@ public sealed class ShortcutService
             new ExternalTool { Name = "NVIDIA App", Description = L.Get("Tools:DescriptionOfficialNVIDIAAppForDriversOptimizationAndOverlay"), Category = "GPU & Display", DownloadUrl = "https://www.nvidia.com/en-us/software/nvidia-app/" },
             new ExternalTool { Name = "AMD Graphics Drivers", Description = L.Get("Tools:DescriptionOpenOfficialHardwareDriverDownloadPage"), Category = "GPU & Display", DownloadUrl = "https://www.amd.com/en/support/download/drivers.html" },
             new ExternalTool { Name = "AMD Cleanup Utility", Description = L.Get("Tools:DescriptionCompletelyRemoveGraphicsDriversBeforeReinstalling"), Category = "GPU & Display", DownloadUrl = "https://drivers.amd.com/drivers/amdcleanuputility.exe" },
-            new ExternalTool { Name = "NVIDIA Profile Inspector", Description = L.Get("Tools:DescriptionInspectAdvancedNVIDIADriverProfiles"), Category = "GPU & Display", DownloadUrl = "https://github.com/Orbmu2k/nvidiaProfileInspector" },
+            new ExternalTool { Name = "NVIDIA Profile Inspector", Description = L.Get("Tools:DescriptionInspectAdvancedNVIDIADriverProfiles"), Category = "GPU & Display", WingetId = "Orbmu2k.nvidiaProfileInspector" },
             new ExternalTool { Name = "NVCleanstall", Description = L.Get("Tools:DescriptionCustomizeNVIDIADriverInstallations"), Category = "GPU & Display", WingetId = "TechPowerUp.NVCleanstall" },
             new ExternalTool { Name = "Display Driver Uninstaller", Description = L.Get("Tools:DescriptionCompletelyRemoveGraphicsDriversBeforeReinstalling"), Category = "GPU & Display", WingetId = "Wagnardsoft.DisplayDriverUninstaller" },
             new ExternalTool { Name = "NVFlash", Description = L.Get("Tools:DescriptionAdvancedNVIDIAGraphicsCardFirmwareUtility"), Category = "GPU & Display", DownloadUrl = "https://www.techpowerup.com/download/nvidia-nvflash/" },
@@ -153,14 +154,14 @@ public sealed class ShortcutService
             new ExternalTool { Name = "SCEWIN GUI Better", Description = L.Get("Tools:DescriptionUnofficialGUIForAdvancedAMIFirmwareVariable"), Category = "Firmware & Power", DownloadUrl = "https://github.com/loko8002/SCEWIN-GUI-BETTER1" },
             new ExternalTool { Name = "SCEHUB", Description = L.Get("Tools:DescriptionCommunitySCEWINBinariesAndTroubleshootingFirmwareChanges"), Category = "Firmware & Power", DownloadUrl = "https://github.com/ab3lkaizen/SCEHUB" },
             new ExternalTool { Name = "Power Settings Explorer", Description = L.Get("Tools:DescriptionInspectHiddenWindowsPowerPlanSettingsOpens"), Category = "Firmware & Power", DownloadUrl = "https://www.mediafire.com/file/wt37sbsejk7iepm/PowerSettingsExplorer.zip/file" },
-            new ExternalTool { Name = "UEFITool", Description = L.Get("Tools:DescriptionUEFIFirmwareImageViewerAndEditor"), Category = "Firmware & Power", DownloadUrl = "https://github.com/LongSoft/UEFITool" },
+            new ExternalTool { Name = "UEFITool", Description = L.Get("Tools:DescriptionUEFIFirmwareImageViewerAndEditor"), Category = "Firmware & Power", WingetId = "LongSoft.UEFITool" },
 
             // Gaming and input
-            new ExternalTool { Name = "DLSS Swapper", Description = L.Get("Tools:DescriptionManageDLSSVersionsInSupportedGames"), Category = "Gaming & Input", DownloadUrl = "https://github.com/beeradmoore/dlss-swapper" },
+            new ExternalTool { Name = "DLSS Swapper", Description = L.Get("Tools:DescriptionManageDLSSVersionsInSupportedGames"), Category = "Gaming & Input", WingetId = "beeradmoore.dlss-swapper" },
             new ExternalTool { Name = "OptiScaler", Description = L.Get("Tools:DescriptionUpscalerInjectionAndCompatibilityLayerForSupported"), Category = "Gaming & Input", DownloadUrl = "https://github.com/optiscaler/OptiScaler" },
             new ExternalTool { Name = "OptiScaler Client", Description = L.Get("Tools:DescriptionUpscalerInjectionAndCompatibilityLayerForSupported"), Category = "Gaming & Input", DownloadUrl = "https://github.com/Agustinm28/Optiscaler-Client" },
             new ExternalTool { Name = "DLSS Enabler", Description = L.Get("Tools:DescriptionCommunityDirectX12UpscalerAndFrameGeneration"), Category = "Gaming & Input", DownloadUrl = "https://github.com/artur-graniszewski/DLSS-Enabler" },
-            new ExternalTool { Name = "SCSKiller", Description = L.Get("Tools:DescriptionSCSKiller"), Category = "Gaming & Input", DownloadUrl = "https://github.com/BlueHeisenberg/SCSKiller/releases/latest" },
+            new ExternalTool { Name = "SCSKiller", Description = L.Get("Tools:DescriptionSCSKiller"), Category = "Gaming & Input", WingetId = "BlueHeisenberg.SCSKiller", ReleasesUrl = "https://github.com/BlueHeisenberg/SCSKiller/releases" },
             new ExternalTool { Name = "Special K", Description = L.Get("Tools:DescriptionFrameRateLimitingAndInGamePerformance"), Category = "Gaming & Input", WingetId = "SpecialK.SpecialK" },
             new ExternalTool { Name = "Upscale It", Description = L.Get("Tools:DescriptionUpscalerInjectionAndCompatibilityLayerForSupported"), Category = "Gaming & Input", DownloadUrl = "https://github.com/NODIX-TECH/UPSCALE-IT" },
             new ExternalTool { Name = "Visual C++ Redistributable Runtimes All-in-One", Description = L.Get("Tools:DescriptionInstallLegacyAndCurrentVisualCRuntimes"), Category = "Gaming & Input", DownloadUrl = "https://www.techpowerup.com/download/visual-c-redistributable-runtime-package-all-in-one/" },
@@ -168,6 +169,7 @@ public sealed class ShortcutService
             new ExternalTool { Name = "Raw Accel", Description = L.Get("Tools:DescriptionOpenSourceMouseAccelerationDriver"), Category = "Gaming & Input", DownloadUrl = "https://github.com/RawAccelOfficial/rawaccel" },
             new ExternalTool { Name = "Razer Polling Rate Tester", Description = L.Get("Tools:DescriptionOfficialBrowserBasedMousePollingRateTester"), Category = "Gaming & Input", DownloadUrl = "https://rzr.to/pollingrate" },
             new ExternalTool { Name = "OpenMouse Desktop", Description = L.Get("Tools:DescriptionOpenMouseDesktop"), Category = "Gaming & Input", DownloadUrl = "https://github.com/OpenMouse-Project/Desktop/releases/latest" },
+            new ExternalTool { Name = "BatteryHub", Description = L.Get("Tools:DescriptionBatteryHub"), Category = "Gaming & Input", DownloadUrl = "https://github.com/krisgfx9/Wireless-Device-Battery-Monitor/releases/latest" },
 
             // Storage and USB
             new ExternalTool { Name = "CrystalDiskMark", Description = L.Get("Tools:DescriptionStoragePerformanceBenchmark"), Category = "Storage & USB", WingetId = "CrystalDewWorld.CrystalDiskMark" },
@@ -233,6 +235,36 @@ public sealed class ShortcutService
             new ExternalTool { Name = "Docker Desktop", Description = L.Get("Tools:DescriptionContainerDevelopmentWithDockerAndWSL2"), Category = "Development & DevOps", WingetId = "Docker.DockerDesktop" },
             new ExternalTool { Name = "Podman Desktop", Description = L.Get("Tools:DescriptionOpenSourceContainerAndKubernetesDesktop"), Category = "Development & DevOps", WingetId = "RedHat.Podman-Desktop" },
 
+            // Deployment & PXE
+            new ExternalTool { Name = "CCBoot", Description = L.Get("Tools:DescriptionCCBoot"), Category = "Deployment & PXE", DownloadUrl = "https://www.ccboot.com/download.htm" },
+            new ExternalTool { Name = "iVentoy", Description = L.Get("Tools:DescriptioniVentoy"), Category = "Deployment & PXE", DownloadUrl = "https://www.iventoy.com/en/download.html" },
+            new ExternalTool { Name = "FOG Project", Description = L.Get("Tools:DescriptionFOGProject"), Category = "Deployment & PXE", DownloadUrl = "https://docs.fogproject.org/en/latest/" },
+            new ExternalTool { Name = "SmartDeploy", Description = L.Get("Tools:DescriptionSmartDeploy"), Category = "Deployment & PXE", DownloadUrl = "https://www.pdq.com/products/smartdeploy/" },
+            new ExternalTool { Name = "Windows ADK + WinPE", Description = L.Get("Tools:DescriptionWindowsAdkWinPE"), Category = "Deployment & PXE", DownloadUrl = "https://learn.microsoft.com/windows-hardware/get-started/adk-install/" },
+            new ExternalTool { Name = "Windows Configuration Designer", Description = L.Get("Tools:DescriptionWindowsConfigurationDesigner"), Category = "Deployment & PXE", DownloadUrl = "https://learn.microsoft.com/windows/configuration/provisioning-packages/provisioning-install-icd" },
+            new ExternalTool { Name = "iCafeCloud", Description = L.Get("Tools:DescriptioniCafeCloud"), Category = "Deployment & PXE", DownloadUrl = "https://www.icafecloud.com/" },
+
+            // Endpoint Management
+            new ExternalTool { Name = "PDQ Deploy & Inventory", Description = L.Get("Tools:DescriptionPDQDeployInventory"), Category = "Endpoint Management", DownloadUrl = "https://www.pdq.com/pdq-deploy-and-inventory/" },
+            new ExternalTool { Name = "Action1", Description = L.Get("Tools:DescriptionAction1"), Category = "Endpoint Management", DownloadUrl = "https://www.action1.com/patch-management/" },
+            new ExternalTool { Name = "GLPI Agent", Description = L.Get("Tools:DescriptionGLPIAgent"), Category = "Endpoint Management", DownloadUrl = "https://github.com/glpi-project/glpi-agent/releases" },
+            new ExternalTool { Name = "Microsoft Intune", Description = L.Get("Tools:DescriptionMicrosoftIntune"), Category = "Endpoint Management", DownloadUrl = "https://intune.microsoft.com/" },
+            new ExternalTool { Name = "RSAT", Description = L.Get("Tools:DescriptionRSAT"), Category = "Endpoint Management", DownloadUrl = "https://learn.microsoft.com/windows-server/administration/install-remote-server-administration-tools" },
+            new ExternalTool { Name = "Windows Admin Center", Description = L.Get("Tools:DescriptionWindowsAdminCenter"), Category = "Endpoint Management", DownloadUrl = "https://learn.microsoft.com/windows-server/manage/windows-admin-center/deploy/install" },
+            new ExternalTool { Name = "RustDesk", Description = L.Get("Tools:DescriptionRustDesk"), Category = "Endpoint Management", DownloadUrl = "https://github.com/rustdesk/rustdesk/releases" },
+            new ExternalTool { Name = "Devolutions Remote Desktop Manager", Description = L.Get("Tools:DescriptionRemoteDesktopManager"), Category = "Endpoint Management", WingetId = "Devolutions.RemoteDesktopManager" },
+            new ExternalTool { Name = "Dell Command | Update", Description = L.Get("Tools:DescriptionDellCommandUpdate"), Category = "Endpoint Management", DownloadUrl = "https://www.dell.com/support/kbdoc/en-us/000177325/dell-command-update" },
+            new ExternalTool { Name = "HP Image Assistant", Description = L.Get("Tools:DescriptionHPImageAssistant"), Category = "Endpoint Management", DownloadUrl = "https://ftp.hp.com/pub/caps-softpaq/cmit/HPIA.html" },
+            new ExternalTool { Name = "Lenovo Commercial Vantage", Description = L.Get("Tools:DescriptionLenovoCommercialVantage"), Category = "Endpoint Management", DownloadUrl = "https://docs.lenovocdrt.com/guides/lcv/" },
+
+            // Backup & Diagnostics
+            new ExternalTool { Name = "Veeam Agent for Microsoft Windows", Description = L.Get("Tools:DescriptionVeeamAgentWindows"), Category = "Backup & Diagnostics", DownloadUrl = "https://www.veeam.com/products/free/microsoft-windows" },
+            new ExternalTool { Name = "Rescuezilla", Description = L.Get("Tools:DescriptionRescuezilla"), Category = "Backup & Diagnostics", DownloadUrl = "https://rescuezilla.com/download" },
+            new ExternalTool { Name = "Clonezilla Lite Server", Description = L.Get("Tools:DescriptionClonezillaLiteServer"), Category = "Backup & Diagnostics", DownloadUrl = "https://clonezilla.org/show-live-doc-content.php?topic=clonezilla-live%2Fdoc%2F11_lite_server" },
+            new ExternalTool { Name = "WinDbg", Description = L.Get("Tools:DescriptionWinDbg"), Category = "Backup & Diagnostics", WingetId = "Microsoft.WinDbg" },
+            new ExternalTool { Name = "Microsoft Security Compliance Toolkit", Description = L.Get("Tools:DescriptionSecurityComplianceToolkit"), Category = "Backup & Diagnostics", DownloadUrl = "https://learn.microsoft.com/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10" },
+            new ExternalTool { Name = "Sysmon", Description = L.Get("Tools:DescriptionSysmon"), Category = "Backup & Diagnostics", DownloadUrl = "https://learn.microsoft.com/windows/security/operating-system-security/sysmon/overview" },
+
             // Recovery and forensics
             new ExternalTool { Name = "Windows File Recovery", Description = L.Get("Tools:DescriptionOfficialMicrosoftCommandLineFileRecovery"), Category = "Recovery & Forensics", WingetId = "9N26S50LN705" },
             new ExternalTool { Name = "TestDisk & PhotoRec", Description = L.Get("Tools:DescriptionRecoverPartitionsAndFilesFromDamagedMedia"), Category = "Recovery & Forensics", WingetId = "CGSecurity.TestDisk" },
@@ -241,6 +273,7 @@ public sealed class ShortcutService
             new ExternalTool { Name = "Autopsy", Description = L.Get("Tools:DescriptionOpenSourceDigitalForensicsPlatform"), Category = "Recovery & Forensics", DownloadUrl = "https://www.autopsy.com/download/" },
 
             // Latency and input
+            new ExternalTool { Name = "KeyTweak", Description = L.Get("Tools:DescriptionKeyTweak"), Category = "Latency & Input", DownloadUrl = "https://web.archive.org/web/20130921174202id_/http://webpages.charter.net/krumsick/KeyTweak_install.exe", LinkActionKey = "Tools:DownloadFromPublisher" },
             new ExternalTool { Name = "GoInterruptPolicy", Description = L.Get("Tools:DescriptionGoInterruptPolicy"), Category = "Latency & Input", DownloadUrl = "https://github.com/spddl/GoInterruptPolicy" },
             new ExternalTool { Name = "USB Latency Analyzer (CPU Direct)", Description = L.Get("Tools:DescriptionCpuDirect"), Category = "Latency & Input", DownloadUrl = "https://tools.mariusheier.com/cpudirect.html" },
             new ExternalTool { Name = "USBView", Description = L.Get("Tools:DescriptionMicrosoftUsbView"), Category = "Latency & Input", DownloadUrl = "https://learn.microsoft.com/windows-hardware/drivers/debugger/usbview" },
@@ -256,8 +289,11 @@ public sealed class ShortcutService
             new ExternalTool { Name = "RepairBadTweaks", Description = L.Get("Tools:DescriptionRepairBadTweaks"), Category = "Latency & Input", DownloadUrl = "https://github.com/zoicware/RepairBadTweaks" },
 
             // OSINT and security
+            new ExternalTool { Name = "SynthID Detector", Description = L.Get("Tools:DescriptionSynthIdDetector"), Category = "OSINT & Security", DownloadUrl = "https://synthid.com/", LinkActionKey = "Tools:OpenWebsite" },
+            new ExternalTool { Name = "torlink", Description = L.Get("Tools:DescriptionTorlink"), Category = "OSINT & Security", DownloadUrl = "https://github.com/baairon/torlink", LinkActionKey = "Tools:OpenProject" },
+            new ExternalTool { Name = "Wiretap", Description = L.Get("Tools:DescriptionWiretap"), Category = "OSINT & Security", DownloadUrl = "https://github.com/aixisstudio/Wiretap", LinkActionKey = "Tools:OpenProject", ReleasesUrl = "https://github.com/aixisstudio/Wiretap/releases" },
             new ExternalTool { Name = "WPD", Description = L.Get("Tools:DescriptionWPD"), Category = "OSINT & Security", DownloadUrl = "https://wpd.app/" },
-            new ExternalTool { Name = "TapMap", Description = L.Get("Tools:DescriptionTapMap"), Category = "OSINT & Security", DownloadUrl = "https://github.com/olalie/tapmap" },
+            new ExternalTool { Name = "TapMap", Description = L.Get("Tools:DescriptionTapMap"), Category = "OSINT & Security", WingetId = "TipTeknologiiPraksisAS.TapMap", ReleasesUrl = "https://github.com/olalie/tapmap/releases" },
             new ExternalTool { Name = "SecurityToolkit", Description = L.Get("Tools:DescriptionSecurityToolkit"), Category = "OSINT & Security", DownloadUrl = "https://github.com/kobasky17/SecurityToolkit" },
             new ExternalTool { Name = "EmailOSINT", Description = L.Get("Tools:DescriptionEmailOSINT"), Category = "OSINT & Security", DownloadUrl = "https://emailosint.org/" },
             new ExternalTool { Name = "Sigcheck", Description = L.Get("Tools:DescriptionSigcheck"), Category = "OSINT & Security", WingetId = "Microsoft.Sysinternals.Sigcheck" },
@@ -273,13 +309,13 @@ public sealed class ShortcutService
             new ExternalTool { Name = "JustDeleteMe", Description = L.Get("Tools:DescriptionJustDeleteMe"), Category = "OSINT & Security", DownloadUrl = "https://backgroundchecks.org/justdeleteme/" },
             new ExternalTool { Name = "ungoogled-chromium", Description = L.Get("Tools:DescriptionUngoogledChromium"), Category = "OSINT & Security", WingetId = "eloston.ungoogled-chromium" },
             new ExternalTool { Name = "Personal Security Checklist", Description = L.Get("Tools:DescriptionPersonalSecurityChecklist"), Category = "OSINT & Security", DownloadUrl = "https://github.com/lissy93/personal-security-checklist" },
-            new ExternalTool { Name = "ffuf", Description = L.Get("Tools:DescriptionFfuf"), Category = "OSINT & Security", DownloadUrl = "https://github.com/ffuf/ffuf" },
+            new ExternalTool { Name = "ffuf", Description = L.Get("Tools:DescriptionFfuf"), Category = "OSINT & Security", WingetId = "ffuf.ffuf" },
             new ExternalTool { Name = "Xalgorix", Description = L.Get("Tools:DescriptionXalgorix"), Category = "OSINT & Security", DownloadUrl = "https://github.com/xalgorix/xalgorix" },
             new ExternalTool { Name = "hackingtool", Description = L.Get("Tools:DescriptionHackingTool"), Category = "OSINT & Security", DownloadUrl = "https://github.com/Z4nzu/hackingtool" },
             new ExternalTool { Name = "ExifTool", Description = L.Get("Tools:DescriptionInspectAndEditFileMetadata"), Category = "OSINT & Security", WingetId = "OliverBetz.ExifTool" },
             new ExternalTool { Name = "SpiderFoot", Description = L.Get("Tools:DescriptionAutomatedOSINTAndAttackSurfaceMapping"), Category = "OSINT & Security", DownloadUrl = "https://github.com/smicallef/spiderfoot" },
             new ExternalTool { Name = "Sherlock", Description = L.Get("Tools:DescriptionFindUsernamesAcrossSocialNetworks"), Category = "OSINT & Security", DownloadUrl = "https://github.com/sherlock-project/sherlock" },
-            new ExternalTool { Name = "OWASP Amass", Description = L.Get("Tools:DescriptionAttackSurfaceMappingAndAssetDiscovery"), Category = "OSINT & Security", DownloadUrl = "https://github.com/owasp-amass/amass" },
+            new ExternalTool { Name = "OWASP Amass", Description = L.Get("Tools:DescriptionAttackSurfaceMappingAndAssetDiscovery"), Category = "OSINT & Security", WingetId = "OWASP.Amass" },
             new ExternalTool { Name = "Have I Been Pwned", Description = L.Get("Tools:DescriptionHaveIBeenPwned"), Category = "OSINT & Security", DownloadUrl = "https://haveibeenpwned.com/" },
             new ExternalTool { Name = "Cover Your Tracks", Description = L.Get("Tools:DescriptionCoverYourTracks"), Category = "OSINT & Security", DownloadUrl = "https://coveryourtracks.eff.org/" },
             new ExternalTool { Name = "Privacy Guides", Description = L.Get("Tools:DescriptionPrivacyGuides"), Category = "OSINT & Security", DownloadUrl = "https://www.privacyguides.org/" },
@@ -334,7 +370,10 @@ public sealed class ShortcutService
             ["Recovery & Forensics"] = ("Tools:CategoryRecoveryForensics", "\uE8C8", 20),
             ["OSINT & Security"] = ("Tools:CategoryOSINTSecurity", "\uE72E", 21),
             ["Latency & Input"] = ("Tools:CategoryLatencyInput", "\uE772", 22),
-            ["Custom"] = ("Tools:CategoryCustom", "\uE90F", 23)
+            ["Deployment & PXE"] = ("Tools:CategoryDeploymentPXE", "\uE968", 23),
+            ["Endpoint Management"] = ("Tools:CategoryEndpointManagement", "\uE713", 24),
+            ["Backup & Diagnostics"] = ("Tools:CategoryBackupDiagnostics", "\uE8C8", 25),
+            ["Custom"] = ("Tools:CategoryCustom", "\uE90F", 26)
         };
 
     public static string LocalizeCategory(string category) =>

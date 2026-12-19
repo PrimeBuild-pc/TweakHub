@@ -243,7 +243,9 @@ internal sealed class UsbTopology
         return false;
     }
 
-    public string Export()
+    public string Export() => JsonSerializer.Serialize(ExportData(), new JsonSerializerOptions { WriteIndented = true });
+
+    internal object ExportData()
     {
         object Anonymous(Node n) => new { n.Kind, n.Port, companionPort = n.CompanionPort, userConnectable = n.UserConnectable, location = n.Location, declaredPollingMicroseconds = n.DeclaredPollingMicroseconds,
             audioVideo = n.Kind == "device" ? n.IsAudioVideo : (bool?)null, maxPowerMilliamps = n.Check?.Speed?.MaxPowerMilliamps,
@@ -266,7 +268,6 @@ internal sealed class UsbTopology
                 : n.Kind == "unknownParent" || n.Kind == "port" && n.ConnectionStatus is not >= 0
                     || n.Kind == "device" && n.Check?.Speed is null ? "unknown" : "observed",
             children = n.Children.Select(Anonymous).ToArray() };
-        return JsonSerializer.Serialize(new { schema = 2, capturedUtc = Captured, controllers = Controllers, roots = Roots.Select(Anonymous) },
-            new JsonSerializerOptions { WriteIndented = true });
+        return new { schema = 2, capturedUtc = Captured, controllers = Controllers, roots = Roots.Select(Anonymous).ToArray() };
     }
 }

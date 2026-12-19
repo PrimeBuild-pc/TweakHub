@@ -225,6 +225,12 @@
   <data name="DescriptionChrisTitusTechWindowsUtilityOpensThe" xml:space="preserve">
     <value>Утилита Chris Titus Tech для Windows; открывает официальный проект, а не удалённый скрипт</value>
   </data>
+  <data name="DescriptionBatteryHub" xml:space="preserve">
+    <value>Показывает уровень заряда поддерживаемых беспроводных мышей, клавиатур, гарнитур и контроллеров на панели задач.</value>
+  </data>
+  <data name="DescriptionRustyfiles" xml:space="preserve">
+    <value>Файловый менеджер для Windows 11 с вкладками, двойными панелями и быстрым просмотром.</value>
+  </data>
   <data name="DescriptionFastLocalFileAndFolderSearch" xml:space="preserve">
     <value>Быстрый локальный поиск файлов и папок</value>
   </data>
@@ -1101,7 +1107,7 @@
     <value>Бесплатный сервис Thinkst, который создаёт токены-ловушки (поддельные документы, ссылки, API-ключи, DNS-имена) и присылает письмо, когда кто-то их открывает или использует, — раннее предупреждение о взломе. Открывает онлайн-сервис; исходный код на GitHub можно развернуть у себя.</value>
   </data>
   <data name="DescriptionTmr" xml:space="preserve">
-    <value>Бесплатный тест стабильности ОЗУ с открытым исходным кодом, написанный на Rust по мотивам TestMem5 и запускающий его файлы .cfg. Нужен процессор с AVX2 (x86-64-v3); окно требует Windows 11. Ранняя версия: нестабильный разгон может подвесить или перезагрузить ПК во время теста. Открывает только официальную страницу релизов на GitHub.</value>
+    <value>Бесплатный тест стабильности ОЗУ с открытым исходным кодом, написанный на Rust по мотивам TestMem5 и запускающий его файлы .cfg. Нужен процессор с AVX2 (x86-64-v3); окно требует Windows 11. Ранняя версия: нестабильный разгон может подвесить или перезагрузить ПК во время теста.</value>
   </data>
   <data name="DescriptionZeyhDramTweaker" xml:space="preserve">
     <value>Бесплатный калькулятор таймингов и напряжений ОЗУ с открытым исходным кодом для AMD Ryzen (DDR4 и DDR5, DDR5 пока в бете) с измерением задержки и встроенным TestMem5. Для чтения памяти ПК нужны драйвер PawnIO и права администратора; интерфейс на португальском и английском. Предложенные значения — отправная точка, их нужно проверять тестами. Открывает только официальную страницу на GitHub.</value>
@@ -1110,6 +1116,123 @@
     <value>Изменяет предел частоты ускорения Ryzen, чтобы помочь измерить зависимость частоты от напряжения. Инструмент для опытных пользователей, проверенный на ограниченном наборе оборудования.</value>
   </data>
   <data name="DescriptionOpenMouseDesktop" xml:space="preserve">
-    <value>Конфигуратор с открытым кодом для более чем 100 игровых мышей и клавиатур (DPI, частота опроса, высота отрыва, макросы, профили, подсветка) с картой топологии USB. AGPL-3.0; открывает официальные выпуски на GitHub.</value>
+    <value>Конфигуратор с открытым кодом для более чем 100 игровых мышей и клавиатур (DPI, частота опроса, высота отрыва, макросы, профили, подсветка) с картой топологии USB. AGPL-3.0.</value>
+  </data>
+  <data name="DownloadInstaller" xml:space="preserve">
+    <value>Скачать установщик</value>
+  </data>
+  <data name="InstallerDownloadFailed" xml:space="preserve">
+    <value>Не удалось скачать и проверить установщик.</value>
+  </data>
+  <data name="OpenGitHubReleaseInstead" xml:space="preserve">
+    <value>Открыть официальную страницу релизов на GitHub?</value>
+  </data>
+  <data name="InstallerSaved" xml:space="preserve">
+    <value>Файл {0} сохранён в папке «Загрузки».</value>
+  </data>
+  <data name="CategoryDeploymentPXE" xml:space="preserve">
+    <value>Развёртывание и PXE</value>
+  </data>
+  <data name="CategoryEndpointManagement" xml:space="preserve">
+    <value>Управление устройствами</value>
+  </data>
+  <data name="CategoryBackupDiagnostics" xml:space="preserve">
+    <value>Резервное копирование и диагностика</value>
+  </data>
+  <data name="DescriptionCCBoot" xml:space="preserve">
+    <value>Загружает бездисковые ПК с Windows 11 из централизованного образа в лабораториях и игровых клубах.</value>
+  </data>
+  <data name="DescriptioniVentoy" xml:space="preserve">
+    <value>Запускает установщики и ISO-образы восстановления по сети через PXE.</value>
+  </data>
+  <data name="DescriptionFOGProject" xml:space="preserve">
+    <value>Создаёт и развёртывает образы дисков ПК по сети с сервера Linux.</value>
+  </data>
+  <data name="DescriptionSmartDeploy" xml:space="preserve">
+    <value>Развёртывает образы Windows на разных моделях ПК с пакетами драйверов для конкретного оборудования.</value>
+  </data>
+  <data name="DescriptionWindowsAdkWinPE" xml:space="preserve">
+    <value>Подготавливает образы Windows и создаёт установочные или восстановительные носители с WinPE.</value>
+  </data>
+  <data name="DescriptionWindowsConfigurationDesigner" xml:space="preserve">
+    <value>Создаёт пакеты подготовки .ppkg для массовой настройки ПК с Windows.</value>
+  </data>
+  <data name="DescriptioniCafeCloud" xml:space="preserve">
+    <value>Управляет рабочими местами, сеансами и оплатой в игровых клубах.</value>
+  </data>
+  <data name="DescriptionPDQDeployInventory" xml:space="preserve">
+    <value>Устанавливает программы и инвентаризирует ПК с Windows из консоли в локальной сети.</value>
+  </data>
+  <data name="DescriptionAction1" xml:space="preserve">
+    <value>Управляет обновлениями Windows и сторонних приложений из облака.</value>
+  </data>
+  <data name="DescriptionGLPIAgent" xml:space="preserve">
+    <value>Собирает сведения об оборудовании и программах устройств и передаёт их в GLPI.</value>
+  </data>
+  <data name="DescriptionMicrosoftIntune" xml:space="preserve">
+    <value>Открывает облачную консоль управления политиками устройств, приложениями и обновлениями.</value>
+  </data>
+  <data name="DescriptionRSAT" xml:space="preserve">
+    <value>Добавляет консоли Windows для удалённого управления Active Directory, групповыми политиками, DNS и DHCP.</value>
+  </data>
+  <data name="DescriptionWindowsAdminCenter" xml:space="preserve">
+    <value>Управляет серверами Windows, кластерами и Hyper-V через браузер.</value>
+  </data>
+  <data name="DescriptionRustDesk" xml:space="preserve">
+    <value>Позволяет управлять удалёнными ПК и использовать собственный сервер.</value>
+  </data>
+  <data name="DescriptionRemoteDesktopManager" xml:space="preserve">
+    <value>Управляет подключениями RDP, SSH и VNC из одного клиента.</value>
+  </data>
+  <data name="DescriptionVeeamAgentWindows" xml:space="preserve">
+    <value>Создаёт резервные копии ПК с Windows по расписанию и восстанавливает отдельные файлы или всю систему.</value>
+  </data>
+  <data name="DescriptionRescuezilla" xml:space="preserve">
+    <value>Клонирует диски и восстанавливает образы из загрузочной графической среды.</value>
+  </data>
+  <data name="DescriptionClonezillaLiteServer" xml:space="preserve">
+    <value>Восстанавливает один и тот же образ диска на нескольких ПК по сети.</value>
+  </data>
+  <data name="DescriptionWinDbg" xml:space="preserve">
+    <value>Анализирует дампы Windows для диагностики синих экранов и сбоев приложений.</value>
+  </data>
+  <data name="DescriptionSecurityComplianceToolkit" xml:space="preserve">
+    <value>Сравнивает политики Windows с базовыми параметрами безопасности Microsoft и управляет локальными политиками.</value>
+  </data>
+  <data name="DescriptionSysmon" xml:space="preserve">
+    <value>Записывает подробные сведения о процессах и сетевой активности в журнал событий Windows.</value>
+  </data>
+  <data name="DescriptionDellCommandUpdate" xml:space="preserve">
+    <value>Обновляет BIOS, прошивки и драйверы на совместимых корпоративных ПК Dell.</value>
+  </data>
+  <data name="DescriptionHPImageAssistant" xml:space="preserve">
+    <value>Анализирует совместимые корпоративные ПК HP и рекомендует обновления BIOS, драйверов и программ.</value>
+  </data>
+  <data name="DescriptionLenovoCommercialVantage" xml:space="preserve">
+    <value>Управляет драйверами, обновлениями BIOS и настройками совместимых корпоративных ПК Lenovo.</value>
+  </data>
+  <data name="DescriptionKeyTweak" xml:space="preserve">
+    <value>Переназначает или отключает отдельные клавиши в Windows. Открывает архивный установщик автора (версия 2.3.0).</value>
+  </data>
+  <data name="DescriptionSynthIdDetector" xml:space="preserve">
+    <value>Ищет водяной знак SynthID в поддерживаемых материалах. Выберите файл на сайте.</value>
+  </data>
+  <data name="DescriptionTorlink" xml:space="preserve">
+    <value>Поиск и загрузка торрентов в терминале. В проекте описаны пакет npm torlnk и требование Node.js.</value>
+  </data>
+  <data name="DescriptionWiretap" xml:space="preserve">
+    <value>Локальный мониторинг сетевого трафика. Для захвата в Windows нужен Npcap.</value>
+  </data>
+  <data name="OpenWebsite" xml:space="preserve">
+    <value>Открыть сайт</value>
+  </data>
+  <data name="OpenProject" xml:space="preserve">
+    <value>Открыть проект</value>
+  </data>
+  <data name="OpenReleases" xml:space="preserve">
+    <value>Выпуски</value>
+  </data>
+  <data name="DownloadFromPublisher" xml:space="preserve">
+    <value>Скачать</value>
   </data>
 </root>

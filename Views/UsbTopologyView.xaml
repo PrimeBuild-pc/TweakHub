@@ -7,6 +7,7 @@
             <WrapPanel>
                 <Button Content="{loc:Loc Devices:Scan}" Click="Refresh_Click" Margin="0,0,6,4"/>
                 <Button Content="{loc:Loc Devices:UsbExport}" Click="Export_Click" Margin="0,0,6,4"/>
+                <Button Content="{loc:Loc UI:ReportReading}" ToolTip="{loc:Loc UI:ReportReadingHint}" Click="ReportReading_Click" Margin="0,0,6,4"/>
                 <Button x:Name="Identify" Content="{loc:Loc Devices:UsbIdentify}" Click="Identify_Click" Margin="0,0,6,4" IsEnabled="False"/>
                 <TextBox x:Name="Filter" Width="210" TextChanged="Filter_Changed" AutomationProperties.Name="{loc:Loc Tools:SearchTools}" Margin="0,0,6,4"/>
                 <CheckBox x:Name="TreeMode" Content="{loc:Loc Devices:UsbTreeView}" Checked="View_Changed" Unchecked="View_Changed" Margin="6,0,12,4" VerticalAlignment="Center"/>

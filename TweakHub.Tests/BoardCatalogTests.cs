@@ -7,7 +7,7 @@ public class BoardCatalogTests
 {
     private static readonly string[] Chipsets =
         ["B450", "B550", "X570", "B650", "B650E", "X670", "X670E", "B850", "X870", "X870E",
-         "Z490", "B460", "Z590", "B560", "Z690", "B660", "Z790", "B760", "Z890", "B860"];
+         "B150", "Z490", "B460", "Z590", "B560", "Z690", "B660", "Z790", "B760", "Z890", "B860"];
 
     [Test]
     public void EveryBoardIsPlausible()
@@ -23,7 +23,6 @@ public class BoardCatalogTests
                 Assert.That(board.Source, Does.StartWith("https://"), board.Name);
                 Assert.That(board.Match, Is.Not.Empty, board.Name);
                 foreach (var match in board.Match) Assert.That(keys.Add(BoardCatalog.Normalize(match)), Is.True, $"{board.Name}: '{match}' is listed twice");
-                Assert.That(board.M2, Is.Not.Empty, board.Name);
                 Assert.That(board.MainSlot, Is.Not.Null, $"{board.Name}: no CPU x16 slot");
                 Assert.That(labels, Is.Unique, board.Name);
                 foreach (var slot in board.M2.Concat(board.Slots))
@@ -54,6 +53,21 @@ public class BoardCatalogTests
     [TestCase("", null)]
     public void BoardsMatchExactlyIgnoringCaseAndModelNumber(string product, string? expected) =>
         Assert.That(BoardCatalog.Find(product)?.Name, Is.EqualTo(expected));
+
+    [Test]
+    public void AcerPredatorG3710ListsOnlyThePcieExpansionSlot()
+    {
+        var board = BoardCatalog.Find("Predator G3-710");
+
+        Assert.That(board, Is.Not.Null);
+        Assert.Multiple(() =>
+        {
+            Assert.That(board!.Name, Is.EqualTo("Acer Predator G3-710"));
+            Assert.That(board.Chipset, Is.EqualTo("B150"));
+            Assert.That(board.M2, Is.Empty);
+            Assert.That(board.MainSlot, Is.EqualTo(new BoardSlot("PCIe x16", "cpu", 3, 16)));
+        });
+    }
 
     private static readonly BoardInfo Board = new(["TEST"], "Test board", "B650", "https://example.com",
         [new("M2_1", "cpu", 5, 4), new("M2_2", "cpu", 4, 4), new("M2_3", "chipset", 4, 4)],
