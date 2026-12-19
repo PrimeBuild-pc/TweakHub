@@ -40,6 +40,7 @@ namespace TweakHub.Views
             public bool HasDriverLauncher => !Tool.IsCustom &&
                 Tool.WingetId is "lostindark.DriverStoreExplorer" or "GlennDelahoy.SnappyDriverInstallerOrigin";
             public string? SecondaryAction => Script is not null ? L.Get("Devices:ScriptRun")
+                : Tool.ReleasesUrl is not null ? L.Get("Tools:OpenReleases")
                 : HasDriverLauncher && CanUninstall ? L.Get("Devices:DriverOpenTool") : null;
             public bool CanRunSecondaryAction => SecondaryAction is not null;
             public string SecondaryAutomationName => $"{Tool.Name}. {SecondaryAction}";
@@ -416,6 +417,8 @@ namespace TweakHub.Views
             {
                 if (item.Script is { } thirdPartyScript)
                     await RunScriptAsync(thirdPartyScript);
+                else if (item.Tool.ReleasesUrl is { } releasesUrl)
+                    Process.Start(new ProcessStartInfo(releasesUrl) { UseShellExecute = true });
                 else if (item.HasDriverLauncher)
                     await OpenDriverToolAsync(item, owner);
             }
@@ -691,6 +694,8 @@ namespace TweakHub.Views
                 return L.Get("Tools:Install");
             if (GitHubToolDownloadService.SourceFor(tool) is not null)
                 return L.Get("Tools:DownloadInstaller");
+            if (tool.LinkActionKey is { } key)
+                return L.Get(key);
             if (!string.IsNullOrEmpty(tool.DownloadUrl) && tool.DownloadUrl.Contains("github.com"))
                 return "GitHub";
             if (!string.IsNullOrEmpty(tool.DownloadUrl))
