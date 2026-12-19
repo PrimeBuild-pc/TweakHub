@@ -1012,4 +1012,46 @@ La rimozione non si può annullare da TweakHub. Un dispositivo rimosso torna sol
   <data name="DriverStatusColumn" xml:space="preserve"><value>Stato</value></data>
   <data name="DriverOpenTool" xml:space="preserve"><value>Apri</value></data>
   <data name="DriverInstallAndOpen" xml:space="preserve"><value>Installa e apri</value></data>
+  <data name="PresetStandard" xml:space="preserve"><value>Standard</value></data>
+  <data name="PresetGaming" xml:space="preserve"><value>Gaming</value></data>
+  <data name="PresetLabel" xml:space="preserve"><value>Profilo di disabilitazione</value></data>
+  <data name="PresetHint" xml:space="preserve"><value>Standard consiglia solo i dispositivi chiaramente inutilizzati. Gaming consiglia anche le schede di rete senza cavo e le funzioni audio che non usi.</value></data>
+  <data name="UndoLast" xml:space="preserve"><value>Annulla ultima disabilitazione</value></data>
+  <data name="UndoLastHint" xml:space="preserve"><value>Riattiva ciò che l&apos;ultima esecuzione di &quot;Disabilita inutilizzati&quot; ha spento, anche se si è fermata a metà o prima di un riavvio.</value></data>
+  <data name="UndoLastConfirm" xml:space="preserve"><value>Riabilitare i dispositivi disattivati dall&apos;ultima esecuzione?</value></data>
+  <data name="PlanExcludedState" xml:space="preserve"><value>Non è in uno stato funzionante.</value></data>
+  <data name="PlanExcludedAvoid" xml:space="preserve"><value>Disabilitarlo è sconsigliato.</value></data>
+  <data name="PlanExcludedClass" xml:space="preserve"><value>Classe di dispositivi essenziale: mai proposta.</value></data>
+  <data name="PlanExcludedProtected" xml:space="preserve"><value>Archiviazione, input, connessione di rete o l&apos;audio scelto dipendono da lui.</value></data>
+  <data name="CautionRemoteSession" xml:space="preserve"><value>Sei in una sessione Desktop remoto: disabilitarlo può interromperla.</value></data>
+  <data name="CautionNicBound" xml:space="preserve"><value>Uno switch virtuale o un bridge usa questa scheda (Hyper-V, macchine virtuali).</value></data>
+  <data name="CautionCable" xml:space="preserve"><value>Un cavo collegato in seguito non funzionerà finché non riabiliti la scheda.</value></data>
+  <data name="CautionDefaultMoves" xml:space="preserve"><value>Windows sposterebbe un dispositivo audio predefinito su un altro.</value></data>
+  <data name="AudioPairTitle" xml:space="preserve"><value>Audio da mantenere</value></data>
+  <data name="AudioPairMessage" xml:space="preserve"><value>Scegli il dispositivo di riproduzione e il microfono che usi. Le funzioni audio che non servono a nessuno dei due potranno essere disabilitate.</value></data>
+  <data name="AudioPairOutput" xml:space="preserve"><value>Riproduzione</value></data>
+  <data name="AudioPairMic" xml:space="preserve"><value>Registrazione</value></data>
+  <data name="AudioPairNone" xml:space="preserve"><value>Nessuno</value></data>
+  <data name="AudioPairUnknown" xml:space="preserve"><value>Windows non ha fornito i dispositivi audio: nessuna funzione audio verrà toccata.</value></data>
+  <data name="AudioPairConfirm" xml:space="preserve"><value>Conferma</value></data>
+  <data name="AudioPairSkip" xml:space="preserve"><value>Salta audio</value></data>
+  <data name="BusIntegrated" xml:space="preserve"><value>Integrato</value></data>
+  <data name="UnusedHeader" xml:space="preserve"><value>Profilo {0} · Riproduzione: {1} · Registrazione: {2}</value></data>
+  <data name="UnusedAudioSkipped" xml:space="preserve"><value>Audio saltato: nessuna funzione audio viene toccata.</value></data>
+  <data name="UnusedRecommended" xml:space="preserve"><value>Consigliati ({0})</value></data>
+  <data name="UnusedReview" xml:space="preserve"><value>Da valutare ({0})</value></data>
+  <data name="UnusedChangeAudio" xml:space="preserve"><value>Cambia audio</value></data>
+  <data name="UnusedDisableSelected" xml:space="preserve"><value>Disabilita selezionati ({0})</value></data>
+  <data name="OutcomeChanged" xml:space="preserve"><value>Fatto ({0}):</value></data>
+  <data name="OutcomeRestart" xml:space="preserve"><value>Fatto, serve un riavvio ({0}):</value></data>
+  <data name="OutcomeSkipped" xml:space="preserve"><value>Saltati ({0}):</value></data>
+  <data name="OutcomeFailed" xml:space="preserve"><value>Non riusciti ({0}):</value></data>
+  <data name="OutcomeInterrupted" xml:space="preserve"><value>Non raggiunti, stato sconosciuto ({0}):</value></data>
+  <data name="OutcomePending" xml:space="preserve"><value>Verranno ritentati quando il dispositivo tornerà ({0}):</value></data>
+  <data name="OutcomeAlready" xml:space="preserve"><value>già disabilitato</value></data>
+  <data name="OutcomeStateChanged" xml:space="preserve"><value>il suo stato è cambiato dopo l&apos;anteprima</value></data>
+  <data name="OperationNotRun" xml:space="preserve"><value>Nessuna modifica effettuata: {0}</value></data>
+  <data name="RestartNotice" xml:space="preserve"><value>Riavvia Windows per completare la modifica di: {0}</value></data>
+  <data name="VerifyOk" xml:space="preserve"><value>Dopo il riavvio, l&apos;ultima modifica ai dispositivi è attiva.</value></data>
+  <data name="VerifyBad" xml:space="preserve"><value>Dopo il riavvio, questi dispositivi non sono come previsto: {0}</value></data>
 </root>

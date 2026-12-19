@@ -1012,4 +1012,46 @@ SHA-256: {3}
   <data name="DriverStatusColumn" xml:space="preserve"><value>Состояние</value></data>
   <data name="DriverOpenTool" xml:space="preserve"><value>Открыть</value></data>
   <data name="DriverInstallAndOpen" xml:space="preserve"><value>Установить и открыть</value></data>
+  <data name="PresetStandard" xml:space="preserve"><value>Стандартный</value></data>
+  <data name="PresetGaming" xml:space="preserve"><value>Игровой</value></data>
+  <data name="PresetLabel" xml:space="preserve"><value>Набор для отключения</value></data>
+  <data name="PresetHint" xml:space="preserve"><value>«Стандартный» рекомендует только явно неиспользуемые устройства. «Игровой» дополнительно рекомендует сетевые карты без кабеля и неиспользуемые аудиофункции.</value></data>
+  <data name="UndoLast" xml:space="preserve"><value>Отменить последнее отключение</value></data>
+  <data name="UndoLastHint" xml:space="preserve"><value>Снова включает то, что отключил последний запуск «Отключить неиспользуемые», даже если он прервался на середине или до перезагрузки.</value></data>
+  <data name="UndoLastConfirm" xml:space="preserve"><value>Включить снова устройства, отключённые последним запуском?</value></data>
+  <data name="PlanExcludedState" xml:space="preserve"><value>Не находится в рабочем состоянии.</value></data>
+  <data name="PlanExcludedAvoid" xml:space="preserve"><value>Отключать не рекомендуется.</value></data>
+  <data name="PlanExcludedClass" xml:space="preserve"><value>Основной класс устройств: никогда не предлагается.</value></data>
+  <data name="PlanExcludedProtected" xml:space="preserve"><value>От него зависят хранилище, ввод, сетевое подключение или выбранный звук.</value></data>
+  <data name="CautionRemoteSession" xml:space="preserve"><value>Вы в сеансе удалённого рабочего стола: отключение может его оборвать.</value></data>
+  <data name="CautionNicBound" xml:space="preserve"><value>Эту карту использует виртуальный коммутатор или мост (Hyper-V, виртуальные машины).</value></data>
+  <data name="CautionCable" xml:space="preserve"><value>Кабель, подключённый позже, не заработает, пока вы снова не включите карту.</value></data>
+  <data name="CautionDefaultMoves" xml:space="preserve"><value>Windows переключит звуковое устройство по умолчанию на другое.</value></data>
+  <data name="AudioPairTitle" xml:space="preserve"><value>Звук, который остаётся</value></data>
+  <data name="AudioPairMessage" xml:space="preserve"><value>Выберите устройство воспроизведения и микрофон, которыми вы пользуетесь. Аудиофункции, не нужные ни одному из них, можно будет отключить.</value></data>
+  <data name="AudioPairOutput" xml:space="preserve"><value>Воспроизведение</value></data>
+  <data name="AudioPairMic" xml:space="preserve"><value>Запись</value></data>
+  <data name="AudioPairNone" xml:space="preserve"><value>Нет</value></data>
+  <data name="AudioPairUnknown" xml:space="preserve"><value>Windows не удалось получить список аудиоустройств, поэтому ни одна аудиофункция не будет затронута.</value></data>
+  <data name="AudioPairConfirm" xml:space="preserve"><value>Подтвердить</value></data>
+  <data name="AudioPairSkip" xml:space="preserve"><value>Пропустить звук</value></data>
+  <data name="BusIntegrated" xml:space="preserve"><value>Встроенное</value></data>
+  <data name="UnusedHeader" xml:space="preserve"><value>Набор {0} · Воспроизведение: {1} · Запись: {2}</value></data>
+  <data name="UnusedAudioSkipped" xml:space="preserve"><value>Звук пропущен: ни одна аудиофункция не затрагивается.</value></data>
+  <data name="UnusedRecommended" xml:space="preserve"><value>Рекомендуется ({0})</value></data>
+  <data name="UnusedReview" xml:space="preserve"><value>Для проверки ({0})</value></data>
+  <data name="UnusedChangeAudio" xml:space="preserve"><value>Изменить звук</value></data>
+  <data name="UnusedDisableSelected" xml:space="preserve"><value>Отключить выбранные ({0})</value></data>
+  <data name="OutcomeChanged" xml:space="preserve"><value>Готово ({0}):</value></data>
+  <data name="OutcomeRestart" xml:space="preserve"><value>Готово, нужна перезагрузка ({0}):</value></data>
+  <data name="OutcomeSkipped" xml:space="preserve"><value>Пропущено ({0}):</value></data>
+  <data name="OutcomeFailed" xml:space="preserve"><value>Ошибка ({0}):</value></data>
+  <data name="OutcomeInterrupted" xml:space="preserve"><value>Не обработано, состояние неизвестно ({0}):</value></data>
+  <data name="OutcomePending" xml:space="preserve"><value>Будет повторено, когда устройство вернётся ({0}):</value></data>
+  <data name="OutcomeAlready" xml:space="preserve"><value>уже отключено</value></data>
+  <data name="OutcomeStateChanged" xml:space="preserve"><value>его состояние изменилось после предпросмотра</value></data>
+  <data name="OperationNotRun" xml:space="preserve"><value>Ничего не изменено: {0}</value></data>
+  <data name="RestartNotice" xml:space="preserve"><value>Перезагрузите Windows, чтобы завершить изменение для: {0}</value></data>
+  <data name="VerifyOk" xml:space="preserve"><value>После перезагрузки последнее изменение устройств действует.</value></data>
+  <data name="VerifyBad" xml:space="preserve"><value>После перезагрузки эти устройства не в ожидаемом состоянии: {0}</value></data>
 </root>

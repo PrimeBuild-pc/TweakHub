@@ -1012,4 +1012,46 @@ SHA-256: {3}
   <data name="DriverStatusColumn" xml:space="preserve"><value>状態</value></data>
   <data name="DriverOpenTool" xml:space="preserve"><value>開く</value></data>
   <data name="DriverInstallAndOpen" xml:space="preserve"><value>インストールして開く</value></data>
+  <data name="PresetStandard" xml:space="preserve"><value>スタンダード</value></data>
+  <data name="PresetGaming" xml:space="preserve"><value>ゲーミング</value></data>
+  <data name="PresetLabel" xml:space="preserve"><value>無効化プリセット</value></data>
+  <data name="PresetHint" xml:space="preserve"><value>スタンダードは、明らかに使われていないデバイスのみを推奨します。ゲーミングは、ケーブル未接続のネットワーク カードや使っていないオーディオ機能も推奨します。</value></data>
+  <data name="UndoLast" xml:space="preserve"><value>前回の無効化を元に戻す</value></data>
+  <data name="UndoLastHint" xml:space="preserve"><value>前回の「未使用を無効化」で無効にしたものを、途中で止まった場合や再起動前でも再び有効にします。</value></data>
+  <data name="UndoLastConfirm" xml:space="preserve"><value>前回の無効化で無効にしたデバイスを再有効化しますか?</value></data>
+  <data name="PlanExcludedState" xml:space="preserve"><value>正常な状態ではありません。</value></data>
+  <data name="PlanExcludedAvoid" xml:space="preserve"><value>無効にすることは推奨されません。</value></data>
+  <data name="PlanExcludedClass" xml:space="preserve"><value>主要なデバイス クラス: 表示されません。</value></data>
+  <data name="PlanExcludedProtected" xml:space="preserve"><value>ストレージ、入力、ネットワーク接続、または選択したオーディオが依存しています。</value></data>
+  <data name="CautionRemoteSession" xml:space="preserve"><value>リモート デスクトップ セッション中です。これを無効にすると接続が切れる可能性があります。</value></data>
+  <data name="CautionNicBound" xml:space="preserve"><value>仮想スイッチまたはブリッジがこのカードを使用しています (Hyper-V、仮想マシン)。</value></data>
+  <data name="CautionCable" xml:space="preserve"><value>後から接続したケーブルは、カードを再有効化するまで動作しません。</value></data>
+  <data name="CautionDefaultMoves" xml:space="preserve"><value>Windows が既定のオーディオ デバイスを別のデバイスに切り替えます。</value></data>
+  <data name="AudioPairTitle" xml:space="preserve"><value>使い続けるオーディオ</value></data>
+  <data name="AudioPairMessage" xml:space="preserve"><value>使用する再生デバイスとマイクを選んでください。どちらにも使われないオーディオ機能は無効にできます。</value></data>
+  <data name="AudioPairOutput" xml:space="preserve"><value>再生</value></data>
+  <data name="AudioPairMic" xml:space="preserve"><value>録音</value></data>
+  <data name="AudioPairNone" xml:space="preserve"><value>なし</value></data>
+  <data name="AudioPairUnknown" xml:space="preserve"><value>Windows がオーディオ デバイスを取得できなかったため、オーディオ機能には変更を加えません。</value></data>
+  <data name="AudioPairConfirm" xml:space="preserve"><value>確認</value></data>
+  <data name="AudioPairSkip" xml:space="preserve"><value>オーディオをスキップ</value></data>
+  <data name="BusIntegrated" xml:space="preserve"><value>内蔵</value></data>
+  <data name="UnusedHeader" xml:space="preserve"><value>プリセット {0} · 再生: {1} · 録音: {2}</value></data>
+  <data name="UnusedAudioSkipped" xml:space="preserve"><value>オーディオをスキップしました: オーディオ機能には変更を加えません。</value></data>
+  <data name="UnusedRecommended" xml:space="preserve"><value>推奨 ({0})</value></data>
+  <data name="UnusedReview" xml:space="preserve"><value>要確認 ({0})</value></data>
+  <data name="UnusedChangeAudio" xml:space="preserve"><value>オーディオを変更</value></data>
+  <data name="UnusedDisableSelected" xml:space="preserve"><value>選択したものを無効化 ({0})</value></data>
+  <data name="OutcomeChanged" xml:space="preserve"><value>完了 ({0}):</value></data>
+  <data name="OutcomeRestart" xml:space="preserve"><value>完了、再起動が必要 ({0}):</value></data>
+  <data name="OutcomeSkipped" xml:space="preserve"><value>スキップ ({0}):</value></data>
+  <data name="OutcomeFailed" xml:space="preserve"><value>失敗 ({0}):</value></data>
+  <data name="OutcomeInterrupted" xml:space="preserve"><value>未処理、状態不明 ({0}):</value></data>
+  <data name="OutcomePending" xml:space="preserve"><value>デバイスが戻ったときに再試行します ({0}):</value></data>
+  <data name="OutcomeAlready" xml:space="preserve"><value>すでに無効です</value></data>
+  <data name="OutcomeStateChanged" xml:space="preserve"><value>プレビュー後に状態が変わりました</value></data>
+  <data name="OperationNotRun" xml:space="preserve"><value>何も変更されませんでした: {0}</value></data>
+  <data name="RestartNotice" xml:space="preserve"><value>変更を完了するには Windows を再起動してください: {0}</value></data>
+  <data name="VerifyOk" xml:space="preserve"><value>再起動後、前回のデバイスの変更が反映されています。</value></data>
+  <data name="VerifyBad" xml:space="preserve"><value>再起動後、次のデバイスが想定どおりの状態ではありません: {0}</value></data>
 </root>

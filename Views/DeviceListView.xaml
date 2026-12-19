@@ -69,6 +69,11 @@
                             <TextBlock Text="{loc:Loc Devices:DisableUnused}"/>
                         </StackPanel>
                     </Button>
+                    <ComboBox x:Name="PresetBox" SelectedIndex="0" MinWidth="110" Margin="0,0,8,4" VerticalAlignment="Center"
+                              AutomationProperties.Name="{loc:Loc Devices:PresetLabel}" ToolTip="{loc:Loc Devices:PresetHint}">
+                        <ComboBoxItem Content="{loc:Loc Devices:PresetStandard}"/>
+                        <ComboBoxItem Content="{loc:Loc Devices:PresetGaming}"/>
+                    </ComboBox>
                     <Button x:Name="RemoveGhostsButton" Click="RemoveGhosts_Click" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,4"
                             AutomationProperties.Name="{loc:Loc Devices:RemoveGhosts}"
                             ToolTip="{loc:Loc Devices:RemoveGhostsHint}" IsEnabled="False">
@@ -83,6 +88,14 @@
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="&#xE7A7;" Style="{StaticResource IconTextStyle}" Margin="0,0,6,0"/>
                             <TextBlock Text="{loc:Loc Devices:EnableAll}"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="UndoLastButton" Click="UndoLast_Click" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,4" Visibility="Collapsed"
+                            AutomationProperties.Name="{loc:Loc Devices:UndoLast}"
+                            ToolTip="{loc:Loc Devices:UndoLastHint}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE7A7;" Style="{StaticResource IconTextStyle}" Margin="0,0,6,0"/>
+                            <TextBlock Text="{loc:Loc Devices:UndoLast}"/>
                         </StackPanel>
                     </Button>
                     <Button x:Name="ExportButton" Click="Export_Click" Style="{StaticResource SecondaryButtonStyle}" IsEnabled="False" Margin="0,0,0,4"

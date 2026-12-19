@@ -1012,4 +1012,46 @@ Tej czynności nie można cofnąć w TweakHub. Usunięte urządzenie pojawi się
   <data name="DriverStatusColumn" xml:space="preserve"><value>Stan</value></data>
   <data name="DriverOpenTool" xml:space="preserve"><value>Otwórz</value></data>
   <data name="DriverInstallAndOpen" xml:space="preserve"><value>Zainstaluj i otwórz</value></data>
+  <data name="PresetStandard" xml:space="preserve"><value>Standardowy</value></data>
+  <data name="PresetGaming" xml:space="preserve"><value>Gaming</value></data>
+  <data name="PresetLabel" xml:space="preserve"><value>Zestaw wyłączania</value></data>
+  <data name="PresetHint" xml:space="preserve"><value>Zestaw Standardowy poleca tylko urządzenia wyraźnie nieużywane. Gaming poleca też karty sieciowe bez kabla i funkcje audio, których nie używasz.</value></data>
+  <data name="UndoLast" xml:space="preserve"><value>Cofnij ostatnie wyłączenie</value></data>
+  <data name="UndoLastHint" xml:space="preserve"><value>Włącza ponownie to, co wyłączyło ostatnie „Wyłącz nieużywane”, nawet jeśli przerwano je w połowie lub przed ponownym uruchomieniem.</value></data>
+  <data name="UndoLastConfirm" xml:space="preserve"><value>Włączyć ponownie urządzenia wyłączone przy ostatnim wyłączaniu?</value></data>
+  <data name="PlanExcludedState" xml:space="preserve"><value>Nie działa prawidłowo.</value></data>
+  <data name="PlanExcludedAvoid" xml:space="preserve"><value>Wyłączanie nie jest zalecane.</value></data>
+  <data name="PlanExcludedClass" xml:space="preserve"><value>Podstawowa klasa urządzeń: nigdy nie jest proponowana.</value></data>
+  <data name="PlanExcludedProtected" xml:space="preserve"><value>Zależą od niego pamięć masowa, urządzenia wejściowe, połączenie sieciowe lub wybrane audio.</value></data>
+  <data name="CautionRemoteSession" xml:space="preserve"><value>Jesteś w sesji Pulpitu zdalnego: wyłączenie tego może ją przerwać.</value></data>
+  <data name="CautionNicBound" xml:space="preserve"><value>Ta karta jest używana przez przełącznik lub most wirtualny (Hyper-V, maszyny wirtualne).</value></data>
+  <data name="CautionCable" xml:space="preserve"><value>Kabel podłączony później nie będzie działać, dopóki nie włączysz karty ponownie.</value></data>
+  <data name="CautionDefaultMoves" xml:space="preserve"><value>Windows przeniósłby domyślne urządzenie audio na inne.</value></data>
+  <data name="AudioPairTitle" xml:space="preserve"><value>Audio, które zostaje</value></data>
+  <data name="AudioPairMessage" xml:space="preserve"><value>Wybierz urządzenie odtwarzania i mikrofon, których używasz. Funkcje audio, które nie służą żadnemu z nich, będzie można wyłączyć.</value></data>
+  <data name="AudioPairOutput" xml:space="preserve"><value>Odtwarzanie</value></data>
+  <data name="AudioPairMic" xml:space="preserve"><value>Nagrywanie</value></data>
+  <data name="AudioPairNone" xml:space="preserve"><value>Brak</value></data>
+  <data name="AudioPairUnknown" xml:space="preserve"><value>Windows nie mógł podać urządzeń audio, więc żadna funkcja audio nie zostanie zmieniona.</value></data>
+  <data name="AudioPairConfirm" xml:space="preserve"><value>Potwierdź</value></data>
+  <data name="AudioPairSkip" xml:space="preserve"><value>Pomiń audio</value></data>
+  <data name="BusIntegrated" xml:space="preserve"><value>Zintegrowane</value></data>
+  <data name="UnusedHeader" xml:space="preserve"><value>Zestaw {0} · Odtwarzanie: {1} · Nagrywanie: {2}</value></data>
+  <data name="UnusedAudioSkipped" xml:space="preserve"><value>Pominięto audio: żadna funkcja audio nie zostanie zmieniona.</value></data>
+  <data name="UnusedRecommended" xml:space="preserve"><value>Zalecane ({0})</value></data>
+  <data name="UnusedReview" xml:space="preserve"><value>Do przejrzenia ({0})</value></data>
+  <data name="UnusedChangeAudio" xml:space="preserve"><value>Zmień audio</value></data>
+  <data name="UnusedDisableSelected" xml:space="preserve"><value>Wyłącz zaznaczone ({0})</value></data>
+  <data name="OutcomeChanged" xml:space="preserve"><value>Gotowe ({0}):</value></data>
+  <data name="OutcomeRestart" xml:space="preserve"><value>Gotowe, wymagane ponowne uruchomienie ({0}):</value></data>
+  <data name="OutcomeSkipped" xml:space="preserve"><value>Pominięto ({0}):</value></data>
+  <data name="OutcomeFailed" xml:space="preserve"><value>Niepowodzenie ({0}):</value></data>
+  <data name="OutcomeInterrupted" xml:space="preserve"><value>Nie dotarto, stan nieznany ({0}):</value></data>
+  <data name="OutcomePending" xml:space="preserve"><value>Zostanie ponowiona po powrocie urządzenia ({0}):</value></data>
+  <data name="OutcomeAlready" xml:space="preserve"><value>już wyłączone</value></data>
+  <data name="OutcomeStateChanged" xml:space="preserve"><value>jego stan zmienił się od podglądu</value></data>
+  <data name="OperationNotRun" xml:space="preserve"><value>Nic nie zmieniono: {0}</value></data>
+  <data name="RestartNotice" xml:space="preserve"><value>Uruchom Windows ponownie, aby dokończyć zmianę dla: {0}</value></data>
+  <data name="VerifyOk" xml:space="preserve"><value>Po ponownym uruchomieniu ostatnia zmiana urządzeń obowiązuje.</value></data>
+  <data name="VerifyBad" xml:space="preserve"><value>Po ponownym uruchomieniu te urządzenia nie są w oczekiwanym stanie: {0}</value></data>
 </root>

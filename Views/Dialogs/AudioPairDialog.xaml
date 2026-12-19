@@ -1,0 +1,52 @@
+<Window x:Class="TweakHub.Views.Dialogs.AudioPairDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:TweakHub.Localization"
+        Title="{loc:Loc Devices:AudioPairTitle}" Width="560" SizeToContent="Height" ResizeMode="NoResize" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner" FontFamily="Segoe UI Variable Text"
+        Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}"
+        Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}">
+    <!-- Same chrome as AppDialogWindow: caption-less, native shadow and rounded corners. -->
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="0" ResizeBorderThickness="0" GlassFrameThickness="0" UseAeroCaptionButtons="False"/>
+    </WindowChrome.WindowChrome>
+
+    <StackPanel>
+        <StackPanel Margin="24,24,24,20" Background="Transparent" MouseLeftButtonDown="Body_MouseLeftButtonDown">
+            <StackPanel Orientation="Horizontal">
+                <Border Width="36" Height="36" CornerRadius="18" Margin="0,0,14,0" Background="{DynamicResource SubtleFillBrush}">
+                    <TextBlock Text="&#xE767;" FontFamily="{StaticResource FluentIconFont}" FontSize="17" Foreground="{DynamicResource AccentBrush}"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <TextBlock Text="{loc:Loc Devices:AudioPairTitle}" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center"/>
+            </StackPanel>
+            <TextBlock x:Name="MessageText" Margin="0,12,0,12" FontSize="13" LineHeight="19" TextWrapping="Wrap"
+                       Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+            <StackPanel x:Name="Choices">
+                <TextBlock Text="{loc:Loc Devices:AudioPairOutput}" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                <ComboBox x:Name="OutputBox" DisplayMemberPath="Text" AutomationProperties.Name="{loc:Loc Devices:AudioPairOutput}"/>
+                <TextBlock Text="{loc:Loc Devices:AudioPairMic}" FontWeight="SemiBold" Margin="0,12,0,4"/>
+                <ComboBox x:Name="MicBox" DisplayMemberPath="Text" AutomationProperties.Name="{loc:Loc Devices:AudioPairMic}"/>
+            </StackPanel>
+        </StackPanel>
+
+        <Border Padding="24" BorderThickness="0,1,0,0" Background="{DynamicResource SystemControlBackgroundBaseLowBrush}"
+                BorderBrush="{DynamicResource SystemControlBorderBaseLowBrush}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="8"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="8"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Button x:Name="ConfirmButton" Content="{loc:Loc Devices:AudioPairConfirm}" Style="{StaticResource ModernButtonStyle}"
+                        HorizontalAlignment="Stretch" IsDefault="True" Click="Confirm_Click"/>
+                <Button Grid.Column="2" Content="{loc:Loc Devices:AudioPairSkip}" Style="{StaticResource SecondaryButtonStyle}"
+                        HorizontalAlignment="Stretch" Click="Skip_Click"/>
+                <Button Grid.Column="4" Content="{loc:Loc UI:Cancel}" Style="{StaticResource SecondaryButtonStyle}"
+                        HorizontalAlignment="Stretch" IsCancel="True"/>
+            </Grid>
+        </Border>
+    </StackPanel>
+</Window>

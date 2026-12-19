@@ -1,0 +1,235 @@
+using NUnit.Framework;
+using TweakHub.Localization;
+using TweakHub.Services;
+
+namespace TweakHub.Tests;
+
+public class UnusedDevicePlannerTests
+{
+    private const string Nic = @"PCI\VEN_8086&DEV_125C\2";
+    private const string GpuFunction = @"HDAUDIO\FUNC_01&VEN_10DE\1";
+    private const string RealtekFunction = @"HDAUDIO\FUNC_01&VEN_10EC\1";
+    private const string GpuOut = "{0.0.0.00000000}.{gpu}";
+    private const string RealtekOut = "{0.0.0.00000000}.{rt-out}";
+    private const string RealtekMic = "{1.0.0.00000000}.{rt-mic}";
+
+    private static PnpDeviceInfo D(string id, string name, string cls = "System", string parent = "", int problem = 0, bool present = true, int bus = -1, int address = -1, string service = "") =>
+        new(id, name, cls, problem == 0 ? "OK" : "Error", present, problem, parent, service, "") { Rule = DeviceService.MatchRule(id, name, service), BusNumber = bus, Address = address };
+
+    private static PnpDeviceInfo Endpoint(string id, string parent) => D(@"SWD\MMDEVAPI\" + id, "Endpoint", "AudioEndpoint", parent);
+
+    // A graphics card with HDMI audio, a motherboard codec with speakers and a microphone, a network card, a disk and a keyboard.
+    private static List<PnpDeviceInfo> Pc() =>
+    [
+        D(@"PCI\ROOT", "Root"),
+        D(@"PCI\VEN_10DE&DEV_1\1", "GPU", "Display", @"PCI\ROOT", bus: 1, address: 0),
+        D(@"PCI\VEN_10DE&DEV_2\1", "GPU audio controller", "MEDIA", @"PCI\ROOT", bus: 1, address: 1),
+        D(GpuFunction, "NVIDIA High Definition Audio", "MEDIA", @"PCI\VEN_10DE&DEV_2\1"),
+        Endpoint(GpuOut, GpuFunction),
+        D(@"PCI\VEN_8086&DEV_3\1", "Audio controller", "MEDIA", @"PCI\ROOT", bus: 0, address: 0x1F0003),
+        D(RealtekFunction, "Realtek High Definition Audio", "MEDIA", @"PCI\VEN_8086&DEV_3\1"),
+        Endpoint(RealtekOut, RealtekFunction),
+        Endpoint(RealtekMic, RealtekFunction),
+        D(Nic, "Intel Ethernet #2", "Net", @"PCI\ROOT"),
+        D(@"SCSI\DISK\1", "Disk", "DiskDrive", @"PCI\ROOT"),
+        D(@"HID\KBD\1", "Keyboard", "Keyboard", @"USB\HUB\1")
+    ];
+
+    private static DeviceService.UsageContext Context(params string[] disconnected) =>
+        new(true, true, new HashSet<string>(disconnected, StringComparer.OrdinalIgnoreCase), AnyNicConnected: true);
+
+    private static AudioState Audio(AudioRoles gpu, AudioRoles realtek) => new(
+    [
+        new AudioDevice(GpuOut, "Monitor", false, 9, gpu),
+        new AudioDevice(RealtekOut, "Speakers", false, 1, realtek),
+        new AudioDevice(RealtekMic, "Mic", true, 4, realtek)
+    ]);
+
+    private static readonly AudioChoice Realtek = new(RealtekOut, RealtekMic, false);
+
+    private static PlanItem? Find(IEnumerable<PlanItem> plan, string id) => plan.FirstOrDefault(item => item.Device.Id == id);
+
+    [Test]
+    public void ThePresetChangesDisconnectedCardsAndSpareAudio()
+    {
+        var audio = Audio(AudioRoles.None, AudioRoles.Console);
+        var standard = UnusedDevicePlanner.Plan(Pc(), Context(Nic), DevicePreset.Standard, audio, Realtek);
+        var gaming = UnusedDevicePlanner.Plan(Pc(), Context(Nic), DevicePreset.Gaming, audio, Realtek);
+        Assert.Multiple(() =>
+        {
+            Assert.That(Find(standard, Nic)?.Decision, Is.EqualTo(PlanDecision.Review));
+            Assert.That(Find(gaming, Nic), Has.Property("Decision").EqualTo(PlanDecision.Recommended).And.Property("CautionKey").EqualTo("Devices:CautionCable"));
+            Assert.That(Find(standard, GpuFunction)?.Decision, Is.EqualTo(PlanDecision.Review));
+            Assert.That(Find(gaming, GpuFunction)?.Decision, Is.EqualTo(PlanDecision.Recommended));
+        });
+    }
+
+    [Test]
+    public void ChangingThePairRecalculatesWhichAudioIsSpare()
+    {
+        var audio = Audio(AudioRoles.None, AudioRoles.None);
+        var hdmi = UnusedDevicePlanner.Plan(Pc(), Context(), DevicePreset.Gaming, audio, new AudioChoice(GpuOut, null, false));
+        var realtek = UnusedDevicePlanner.Plan(Pc(), Context(), DevicePreset.Gaming, audio, Realtek);
+        Assert.Multiple(() =>
+        {
+            Assert.That(Find(hdmi, GpuFunction), Is.Null, "the chosen output keeps its function");
+            Assert.That(Find(hdmi, RealtekFunction)?.Decision, Is.EqualTo(PlanDecision.Recommended));
+            Assert.That(Find(realtek, RealtekFunction), Is.Null);
+            Assert.That(Find(realtek, GpuFunction)?.Decision, Is.EqualTo(PlanDecision.Recommended));
+        });
+    }
+
+    [Test]
+    public void SkippedOrUnknownAudioOffersNoAudioFunction()
+    {
+        foreach (var plan in new[]
+        {
+            UnusedDevicePlanner.Plan(Pc(), Context(), DevicePreset.Gaming, Audio(AudioRoles.None, AudioRoles.Console), new AudioChoice(null, null, true)),
+            UnusedDevicePlanner.Plan(Pc(), Context(), DevicePreset.Gaming, null, Realtek)
+        })
+            Assert.That(plan.Where(item => item.Device.Class == "MEDIA"), Is.Empty);
+    }
+
+    [Test]
+    public void AFunctionHostingAnotherDefaultNeedsReviewWithAWarning()
+    {
+        // The monitor is still the default communications device: Windows would move that role.
+        var item = Find(UnusedDevicePlanner.Plan(Pc(), Context(), DevicePreset.Gaming, Audio(AudioRoles.Communications, AudioRoles.Console), Realtek), GpuFunction);
+        Assert.That(item, Has.Property("Decision").EqualTo(PlanDecision.Review).And.Property("CautionKey").EqualTo("Devices:CautionDefaultMoves"));
+    }
+
+    [Test]
+    public void WhatStorageInputNetworkAndTheChosenAudioDependOnIsNeverOffered()
+    {
+        // KDNIC has a Common rule, so it would be recommended if nothing depended on it.
+        var kd = D(@"ROOT\KDNIC\0000", "Microsoft Kernel Debug Network Adapter", "Net");
+        Assert.That(Find(UnusedDevicePlanner.Plan([kd], Context(), DevicePreset.Gaming, null, Realtek), kd.Id)?.Decision, Is.EqualTo(PlanDecision.Recommended));
+        var scenarios = new (string Case, List<PnpDeviceInfo> Devices, DeviceService.UsageContext Context, AudioState? Audio)[]
+        {
+            ("disk", [kd, D(@"SCSI\DISK\1", "Disk", "DiskDrive", kd.Id)], Context(), null),
+            ("keyboard", [kd, D(@"HID\KBD\1", "Keyboard", "Keyboard", kd.Id)], Context(), null),
+            ("network", [kd], Context() with { Nics = [new DeviceService.NicLink(kd.Id, "NIC", true, false, 1)] }, null),
+            ("endpoint", [kd, Endpoint(RealtekOut, kd.Id)], Context(), Audio(AudioRoles.None, AudioRoles.Console))
+        };
+        foreach (var scenario in scenarios)
+            Assert.That(Find(UnusedDevicePlanner.Plan(scenario.Devices, scenario.Context, DevicePreset.Gaming, scenario.Audio, Realtek), kd.Id),
+                Has.Property("Decision").EqualTo(PlanDecision.Excluded).And.Property("ReasonKey").EqualTo("Devices:PlanExcludedProtected"), scenario.Case);
+    }
+
+    [Test]
+    public void DevicesNotInAWorkingStateAreExcluded()
+    {
+        foreach (var kd in new[]
+        {
+            D(@"ROOT\KDNIC\0000", "Microsoft Kernel Debug Network Adapter", "Net", problem: 22),
+            D(@"ROOT\KDNIC\0000", "Microsoft Kernel Debug Network Adapter", "Net", problem: 10),
+            D(@"ROOT\KDNIC\0000", "Microsoft Kernel Debug Network Adapter", "Net", present: false)
+        })
+            Assert.That(UnusedDevicePlanner.Plan([kd], Context(), DevicePreset.Gaming, null, Realtek).Single(),
+                Has.Property("Decision").EqualTo(PlanDecision.Excluded).And.Property("ReasonKey").EqualTo("Devices:PlanExcludedState"));
+    }
+
+    [Test]
+    public void ABoundCardAndARemoteSessionNeedReview()
+    {
+        var bound = Context(Nic) with { BoundNics = new HashSet<string> { Nic } };
+        Assert.That(Find(UnusedDevicePlanner.Plan(Pc(), bound, DevicePreset.Gaming, null, Realtek), Nic),
+            Has.Property("Decision").EqualTo(PlanDecision.Review).And.Property("CautionKey").EqualTo("Devices:CautionNicBound"));
+        var rdp = D(@"ROOT\RDPBUS\0000", "Remote Desktop Device Redirector Bus");
+        Assert.That(Find(UnusedDevicePlanner.Plan([rdp], Context(), DevicePreset.Standard, null, Realtek), rdp.Id)?.Decision, Is.EqualTo(PlanDecision.Recommended));
+        Assert.That(Find(UnusedDevicePlanner.Plan([rdp], Context() with { LocalSession = false }, DevicePreset.Standard, null, Realtek), rdp.Id),
+            Has.Property("Decision").EqualTo(PlanDecision.Review).And.Property("CautionKey").EqualTo("Devices:CautionRemoteSession"));
+    }
+
+    private static List<PnpDeviceInfo> Headset() =>
+    [
+        D(@"USB\VID_046D&PID_0A87\5&1", "USB Composite Device", "USB"),
+        D(@"USB\VID_046D&PID_0A87&MI_00\6&1", "Headset", "MEDIA", @"USB\VID_046D&PID_0A87\5&1"),
+        Endpoint("{h-out}", @"USB\VID_046D&PID_0A87&MI_00\6&1"),
+        Endpoint("{h-mic}", @"USB\VID_046D&PID_0A87&MI_00\6&1"),
+        D(@"USB\VID_1&PID_2\7&1", "Second headset", "USB"),
+        Endpoint("{h2-out}", @"USB\VID_1&PID_2\7&1"),
+        ..Pc()
+    ];
+
+    [Test]
+    public void TheSuggestionIsTheHeadsetAndItsMicrophone()
+    {
+        var devices = Headset();
+        var one = new AudioState([new("{h-out}", "Headset", false, 5, AudioRoles.None), new(RealtekOut, "Speakers", false, 1, AudioRoles.Console),
+            new("{h-mic}", "Headset mic", true, 5, AudioRoles.None), new(RealtekMic, "Mic", true, 4, AudioRoles.Console)]);
+        Assert.That(UnusedDevicePlanner.Suggest(one, devices), Is.EqualTo(new AudioChoice("{h-out}", "{h-mic}", false)));
+        var two = new AudioState([new("{h-out}", "Headset", false, 5, AudioRoles.None), new("{h2-out}", "Headset 2", false, 3, AudioRoles.None),
+            new(RealtekOut, "Speakers", false, 1, AudioRoles.Console), new(RealtekMic, "Mic", true, 4, AudioRoles.Console)]);
+        Assert.That(UnusedDevicePlanner.Suggest(two, devices).OutputId, Is.Null, "two headsets and neither is the default: the user chooses");
+        var none = Audio(AudioRoles.None, AudioRoles.Console);
+        Assert.That(UnusedDevicePlanner.Suggest(none, devices), Is.EqualTo(new AudioChoice(RealtekOut, RealtekMic, false)));
+    }
+
+    [Test]
+    public void TheBusLabelNamesWhereTheEndpointSits()
+    {
+        var devices = Headset();
+        Assert.Multiple(() =>
+        {
+            Assert.That(UnusedDevicePlanner.BusLabel("{h-out}", devices), Is.EqualTo("USB"));
+            Assert.That(UnusedDevicePlanner.BusLabel(GpuOut, devices), Is.EqualTo("HDMI/DP"));
+            Assert.That(UnusedDevicePlanner.BusLabel(RealtekOut, devices), Is.EqualTo(L.Get("Devices:BusIntegrated")));
+        });
+    }
+
+    private static readonly (string Id, string Name)[] Requested = [("A", "Alpha"), ("B", "Beta"), ("C", "Gamma"), ("D", "Delta"), ("E", "Epsilon")];
+
+    [Test]
+    public void OperationOutputBecomesOneOutcomePerRequestedDevice()
+    {
+        var outcomes = DeviceService.ParseOperation("OK||A\nOK|restart|B\nSKIP|changed|C\nFAIL|bad - thing|D\n", Requested);
+        Assert.That(outcomes.Select(outcome => outcome.Status), Is.EqualTo(new[]
+        {
+            OutcomeStatus.Changed, OutcomeStatus.RestartPending, OutcomeStatus.Skipped, OutcomeStatus.Failed, OutcomeStatus.Interrupted
+        }));
+        Assert.That(outcomes[2].Detail, Is.EqualTo("changed"));
+        Assert.That(outcomes[3].Detail, Is.EqualTo("bad - thing"));
+        Assert.That(DeviceService.ParseOperation("PENDING|absent|A\n", Requested.Take(1).ToArray()).Single(), Has.Property("Status").EqualTo(OutcomeStatus.Pending).And.Property("Detail").EqualTo("absent"));
+    }
+
+    [Test]
+    public void NoWorkerOutputThrowsAndNothingToUndoIsEmpty()
+    {
+        Assert.That(DeviceService.ParseOperation("NONE", Requested), Is.Empty);
+        Assert.Throws<InvalidOperationException>(() => DeviceService.ParseOperation("", Requested));
+        Assert.Throws<InvalidOperationException>(() => DeviceService.ParseOperation("The operation was canceled by the user.", Requested));
+    }
+
+    [Test]
+    public void TheRestartCheckRunsOnlyAfterANewBoot()
+    {
+        var boot = new DateTimeOffset(2026, 12, 19, 8, 0, 0, TimeSpan.Zero);
+        DeviceService.OperationRecord Record(string kind) => new()
+        {
+            Kind = kind, BootTimeUtc = boot,
+            Items = [new("A", "Alpha", nameof(OutcomeStatus.RestartPending), ""), new("B", "Beta", nameof(OutcomeStatus.Changed), "")]
+        };
+        // Beta was disabled at once but came back at boot (a root device Windows recreates, as KDNIC in the VM): reported too.
+        var inventory = new[] { D("A", "Alpha", "Net", problem: 22), D("B", "Beta", "Net") };
+        Assert.That(DeviceService.VerifyAfterRestart(Record("disable"), inventory, boot.AddSeconds(90)), Is.Empty, "same boot");
+        Assert.That(DeviceService.VerifyAfterRestart(Record("disable"), inventory, boot.AddHours(5)), Is.EqualTo(new[] { ("Alpha", true), ("Beta", false) }));
+        Assert.That(DeviceService.VerifyAfterRestart(Record("disable"), [D("A", "Alpha", "Net")], boot.AddHours(5)), Is.EqualTo(new[] { ("Alpha", false), ("Beta", true) }));
+        Assert.That(DeviceService.VerifyAfterRestart(Record("undo"), [D("A", "Alpha", "Net"), D("B", "Beta", "Net")], boot.AddHours(5)), Is.EqualTo(new[] { ("Alpha", true), ("Beta", true) }));
+        Assert.That(DeviceService.VerifyAfterRestart(Record("undo"), inventory, boot.AddHours(5)), Is.EqualTo(new[] { ("Alpha", false), ("Beta", true) }));
+        var done = Record("disable");
+        done.Verified = true;
+        Assert.That(DeviceService.VerifyAfterRestart(done, inventory, boot.AddHours(5)), Is.Empty);
+    }
+
+    [Test]
+    public void TheUndoAndEnableScriptsTouchBothJournals()
+    {
+        var enable = DeviceService.BuildToggleScript(["A"], enable: true);
+        Assert.That(enable, Does.Contain("$last.DeleteValue('A', $false)").And.Contain("$journal.DeleteValue('A', $false)"));
+        Assert.That(DeviceService.BuildToggleScript(["A"], enable: false), Does.Not.Contain("$last"));
+        var disable = DeviceService.BuildDisableManyScript([(@"USB\it's", "Net"), (@"USB\IT's", "Net")], "op");
+        Assert.That(disable, Does.Contain(@"'USB\it''s' = 'Net'").And.Contain("DEVPKEY_Device_ProblemCode"));
+        Assert.That(disable.Split("'USB").Length, Is.EqualTo(2), "one entry per instance id");
+    }
+}
