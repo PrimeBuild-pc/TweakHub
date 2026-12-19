@@ -1,6 +1,8 @@
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
+using System.Net.Http;
+using System.Runtime.InteropServices;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
@@ -38,6 +40,7 @@ namespace TweakHub.Views
             public bool HasDriverLauncher => !Tool.IsCustom &&
                 Tool.WingetId is "lostindark.DriverStoreExplorer" or "GlennDelahoy.SnappyDriverInstallerOrigin";
             public string? SecondaryAction => Script is not null ? L.Get("Devices:ScriptRun")
+                : Tool.ReleasesUrl is not null ? L.Get("Tools:OpenReleases")
                 : HasDriverLauncher && CanUninstall ? L.Get("Devices:DriverOpenTool") : null;
             public bool CanRunSecondaryAction => SecondaryAction is not null;
             public string SecondaryAutomationName => $"{Tool.Name}. {SecondaryAction}";
@@ -178,7 +181,7 @@ namespace TweakHub.Views
         {
             var groups = new List<ToolGroup>();
             var tools = FilterTools(_shortcutService.ExternalTools, _searchQuery, _favoritesOnly, _onlyCategory).ToList();
-            if (InstalledOnlyButton.IsChecked == true)
+            if (InstalledOnlyCheckBox.IsChecked == true)
                 tools.RemoveAll(tool => IsInstalled(tool) != true && LocalInstallation(tool) is null);
             var favorites = tools
                 .Where(tool => tool.IsFavorite)
@@ -234,7 +237,7 @@ namespace TweakHub.Views
             _localInventory = local;
             foreach (var item in _items.Values)
                 item.UpdateInventory(IsInstalled(item.Tool), LocalInstallation(item.Tool));
-            if (InstalledOnlyButton.IsChecked == true) LoadExternalTools();
+            if (InstalledOnlyCheckBox.IsChecked == true) LoadExternalTools();
             UpdateSelectionUi();
         }
 
@@ -296,28 +299,43 @@ namespace TweakHub.Views
                 string Action(ToolItem i) => L.Get(uninstall ? "Tools:Uninstall" : i.CanUninstall ? "Tools:UpdatePackage" : "Tools:Install");
                 var preview = string.Join("\n", items.Select(i => $"{Action(i)} · {i.Tool.Name} ({i.Tool.WingetId})"));
                 if (!await AppDialog.ConfirmAsync(owner, L.Get(uninstall ? "Tools:Uninstall" : "Tools:ApplySelection"), preview)) return false;
-                var failed = new List<string>();
-                try
-                {
-                    foreach (var i in items)
+                var (failed, summary) = await RunPackageBatchAsync(items, _items.Values,
+                    i => uninstall ? _downloadService.UninstallWithWinget(i.Tool, _progress) : InstallOrUpgradeAsync(i),
+                    async () =>
                     {
-                        var ok = uninstall ? await _downloadService.UninstallWithWinget(i.Tool, _progress)
-                            : await InstallOrUpgradeAsync(i);
-                        if (ok)
-                        {
-                            foreach (var row in _items.Values.Where(row => row.Tool.WingetId.Equals(i.Tool.WingetId, StringComparison.OrdinalIgnoreCase)))
-                                row.IsSelected = false;
-                        }
-                        else failed.Add(i.Tool.WingetId);
-                    }
-                }
-                finally { if (!ToolDownloadService.IsWingetBusy) await RefreshInstalledAsync(); }
-                var summary = L.Format("Tools:PackageResult", items.Count - failed.Count, items.Count) +
-                    (failed.Count == 0 ? "" : "\n" + string.Join("\n", failed)) +
-                    (_installedIds is null ? "\n" + L.Get("Devices:DriverInventoryUnavailable") : "");
+                        if (ToolDownloadService.IsWingetBusy) return false;
+                        await RefreshInstalledAsync();
+                        return _installedIds is not null;
+                    });
                 _progress.Report(new("", 100, summary, true, failed.Count == 0));
                 return failed.Count == 0;
             });
+        }
+
+        internal static async Task<(List<string> Failed, string Summary)> RunPackageBatchAsync(
+            IReadOnlyList<ToolItem> items, IEnumerable<ToolItem> rows,
+            Func<ToolItem, Task<bool>> run, Func<Task<bool>> refresh)
+        {
+            var failed = new List<string>();
+            var inventoryOk = true;
+            try
+            {
+                foreach (var i in items)
+                {
+                    var ok = await run(i);
+                    if (ok)
+                    {
+                        foreach (var row in rows.Where(row => row.Tool.WingetId.Equals(i.Tool.WingetId, StringComparison.OrdinalIgnoreCase)))
+                            row.IsSelected = false;
+                    }
+                    else failed.Add(i.Tool.WingetId);
+                }
+            }
+            finally { inventoryOk = await refresh(); }
+            var summary = L.Format("Tools:PackageResult", items.Count - failed.Count, items.Count) +
+                (failed.Count == 0 ? "" : "\n" + string.Join("\n", failed)) +
+                (inventoryOk ? "" : "\n" + L.Get("Devices:DriverInventoryUnavailable"));
+            return (failed, summary);
         }
 
         internal static IEnumerable<ToolItem> SelectedPackages(IEnumerable<ToolItem> rows, bool uninstall) =>
@@ -399,6 +417,8 @@ namespace TweakHub.Views
             {
                 if (item.Script is { } thirdPartyScript)
                     await RunScriptAsync(thirdPartyScript);
+                else if (item.Tool.ReleasesUrl is { } releasesUrl)
+                    Process.Start(new ProcessStartInfo(releasesUrl) { UseShellExecute = true });
                 else if (item.HasDriverLauncher)
                     await OpenDriverToolAsync(item, owner);
             }
@@ -495,6 +515,8 @@ namespace TweakHub.Views
                     else if (item.LocalInstallation?.Executable is not null) await OpenDriverToolAsync(item, owner);
                     else await InstallToolAsync(item, owner);
                 }
+                else if (GitHubToolDownloadService.SourceFor(tool) is { } source)
+                    await DownloadGitHubInstallerAsync(tool, source, owner);
                 else
                     await _downloadService.DownloadOrOpenTool(tool, _progress);
             }
@@ -503,6 +525,36 @@ namespace TweakHub.Views
             {
                 card.IsEnabled = true;
                 card.Opacity = 1;
+            }
+        }
+
+        private async Task DownloadGitHubInstallerAsync(ExternalTool tool, GitHubToolDownloadService.ReleaseSource source, Window? owner)
+        {
+            _progress.Report(new ToolProgress(tool.Name, 0, L.Get("Tools:ExternalToolsPageDownloading")));
+            string path;
+            try
+            {
+                path = await GitHubToolDownloadService.Instance.DownloadAsync(source);
+            }
+            catch (Exception ex) when (ex is HttpRequestException or IOException or InvalidDataException or
+                JsonException or OperationCanceledException or UnauthorizedAccessException or COMException)
+            {
+                var failure = L.Get("Tools:InstallerDownloadFailed");
+                _progress.Report(new ToolProgress(tool.Name, 0, failure, IsCompleted: true));
+                if (await AppDialog.ConfirmAsync(owner, tool.Name, $"{failure}\n\n{L.Get("Tools:OpenGitHubReleaseInstead")}",
+                        "GitHub", L.Get("Tools:Cancel")))
+                    await _downloadService.DownloadOrOpenTool(tool, _progress);
+                return;
+            }
+
+            var message = L.Format("Tools:InstallerSaved", Path.GetFileName(path));
+            _progress.Report(new ToolProgress(tool.Name, 100, message, IsCompleted: true, Success: true));
+            var explorer = new ProcessStartInfo(SystemTools.Explorer) { UseShellExecute = false };
+            explorer.ArgumentList.Add(Path.GetDirectoryName(path)!);
+            try { Process.Start(explorer)?.Dispose(); }
+            catch (Win32Exception)
+            {
+                await AppDialog.ShowAsync(owner, tool.Name, $"{message}\n{path}");
             }
         }
 
@@ -634,12 +686,16 @@ namespace TweakHub.Views
         }
 
         private static string GetDownloadIcon(ExternalTool tool) =>
-            !string.IsNullOrWhiteSpace(tool.WingetId) ? "\uE896" : "\uE774";
+            !string.IsNullOrWhiteSpace(tool.WingetId) || GitHubToolDownloadService.SourceFor(tool) is not null ? "\uE896" : "\uE774";
 
         private static string GetActionText(ExternalTool tool)
         {
             if (!string.IsNullOrWhiteSpace(tool.WingetId))
                 return L.Get("Tools:Install");
+            if (GitHubToolDownloadService.SourceFor(tool) is not null)
+                return L.Get("Tools:DownloadInstaller");
+            if (tool.LinkActionKey is { } key)
+                return L.Get(key);
             if (!string.IsNullOrEmpty(tool.DownloadUrl) && tool.DownloadUrl.Contains("github.com"))
                 return "GitHub";
             if (!string.IsNullOrEmpty(tool.DownloadUrl))

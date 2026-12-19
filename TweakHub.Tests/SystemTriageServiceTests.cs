@@ -8,6 +8,26 @@ public class SystemTriageServiceTests
 {
     private static readonly string System32 = Environment.SystemDirectory;
 
+    [Test]
+    public async Task ToggleCreatesAMissingApprovedKeyAndKeepsAnExistingOnesValues()
+    {
+        // Found in the VM: a new account has no StartupApproved key and New-Item could not create its parents.
+        var root = @"Software\TweakHubTest-" + Guid.NewGuid().ToString("N");
+        var entry = new StartupEntry("Run", "App", "", "", "") { ApprovedKey = $@"HKCU:\{root}\Explorer\StartupApproved\Run" };
+        try
+        {
+            Assert.That((await PowerShellService.Instance.ExecuteScriptAsync(SystemTriageService.BuildToggleScript(entry, false))).Success, Is.True);
+            Assert.That((await PowerShellService.Instance.ExecuteScriptAsync(SystemTriageService.BuildToggleScript(entry with { Name = "Other" }, true))).Success, Is.True);
+            using var key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(root + @"\Explorer\StartupApproved\Run");
+            Assert.Multiple(() =>
+            {
+                Assert.That(((byte[])key!.GetValue("App")!)[0], Is.EqualTo(3));
+                Assert.That(((byte[])key.GetValue("Other")!)[0], Is.EqualTo(2));
+            });
+        }
+        finally { Microsoft.Win32.Registry.CurrentUser.DeleteSubKeyTree(root, false); }
+    }
+
     [TestCase("8.8.8.8", true)]
     [TestCase("2606:4700:4700::1111", true)]
     [TestCase("::ffff:1.1.1.1", true)]

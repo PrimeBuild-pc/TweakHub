@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Title" xml:space="preserve"><value>修復</value></data>
+  <data name="Description" xml:space="preserve"><value>Windows カーネルメモリを読み取り専用で診断します。</value></data>
+  <data name="Overview" xml:space="preserve"><value>メモリの概要</value></data>
+  <data name="Refresh" xml:space="preserve"><value>スナップショットを更新</value></data>
+  <data name="Snapshot" xml:space="preserve"><value>非ページプール {0:N1} MiB · ページプール {1:N1} MiB · 利用可能 {2:N1} MiB · コミット {3:N1} / {4:N1} MiB（{5:N1}%）</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>取得できません（Windows エラー {0}）</value></data>
+  <data name="Session" xml:space="preserve"><value>カーネルプールの記録</value></data>
+  <data name="Instructions" xml:space="preserve"><value>PC がアイドル状態のときに開始します。症状を再現する直前に「負荷を開始」、負荷終了後に「アイドルに戻る」を選択します。停止する前に少なくとも 1 分間アイドル状態を維持してください。記録は 30 分後か、このページを離れると終了します。同じ負荷で繰り返して結果を比較してください。</value></data>
+  <data name="Start" xml:space="preserve"><value>記録を開始</value></data>
+  <data name="Mark" xml:space="preserve"><value>症状をマーク</value></data>
+  <data name="Stop" xml:space="preserve"><value>終了して評価</value></data>
+  <data name="BeginLoad" xml:space="preserve"><value>負荷を開始</value></data>
+  <data name="BeginIdle" xml:space="preserve"><value>アイドルに戻る</value></data>
+  <data name="Minimum" xml:space="preserve"><value>{0} · 残り {1:N0} 秒以上</value></data>
+  <data name="Baseline" xml:space="preserve"><value>アイドル基準</value></data>
+  <data name="Workload" xml:space="preserve"><value>負荷</value></data>
+  <data name="Recovery" xml:space="preserve"><value>負荷後のアイドル</value></data>
+  <data name="Symptom" xml:space="preserve"><value>症状を記録済み</value></data>
+  <data name="Coverage" xml:space="preserve"><value>取得したメモリサンプル {0} / {1}</value></data>
+  <data name="Timeline" xml:space="preserve"><value>メモリのタイムライン</value></data>
+  <data name="Time" xml:space="preserve"><value>経過時間</value></data>
+  <data name="Phase" xml:space="preserve"><value>段階</value></data>
+  <data name="Nonpaged" xml:space="preserve"><value>非ページ (MiB)</value></data>
+  <data name="Paged" xml:space="preserve"><value>ページ (MiB)</value></data>
+  <data name="Available" xml:space="preserve"><value>利用可能 (MiB)</value></data>
+  <data name="Commit" xml:space="preserve"><value>コミット (%)</value></data>
+  <data name="NoGrowth" xml:space="preserve"><value>今回の記録では非ページプールの持続的な増加は検出されませんでした。</value></data>
+  <data name="SuspectedGrowth" xml:space="preserve"><value>非ページプールの増加が疑われます。負荷中に繰り返し増加し、アイドル時も高止まりしました。原因は不明です。PoolMon でタグを比較してください。</value></data>
+  <data name="Inconclusive" xml:space="preserve"><value>傾向は判定できません。同じ負荷、安定したアイドル基準、より長い負荷後のアイドル時間で再測定してください。</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>傾向は未評価です。短すぎる段階、取得できなかったサンプル、または記録の途切れがあります。</value></data>
+  <data name="Evidence" xml:space="preserve"><value>アイドル基準 {0:N1} MiB · 負荷後の変化 {1:+0.0;-0.0;0.0} MiB</value></data>
+  <data name="Previous" xml:space="preserve"><value>このアプリセッションの前回の記録（{0:g}）· プールの変化 {2:+0.0;-0.0;0.0} MiB。{1}</value></data>
+  <data name="Tools" xml:space="preserve"><value>Microsoft の診断ツール</value></data>
+  <data name="PoolMonGuide" xml:space="preserve"><value> — 負荷時とアイドル時のタグごとのバイト数、割り当て、解放を比較します。タグだけではドライバーを特定できません。</value></data>
+  <data name="RamMapGuide" xml:space="preserve"><value> — 同じ負荷とアイドル時の物理メモリのスナップショットを比較します。</value></data>
+  <data name="WprGuide" xml:space="preserve"><value> — タグの割り当て元が不明な場合はプール使用量を短く記録し、WPA で割り当てスタックを確認します。トレースはローカルに保存してください。</value></data>
+  <data name="LinkError" xml:space="preserve"><value>Microsoft のドキュメントを開けませんでした。{0}</value></data>
+</root>

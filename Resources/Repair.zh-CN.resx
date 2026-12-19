@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Title" xml:space="preserve"><value>修复</value></data>
+  <data name="Description" xml:space="preserve"><value>以只读方式诊断 Windows 内核内存。</value></data>
+  <data name="Overview" xml:space="preserve"><value>内存概览</value></data>
+  <data name="Refresh" xml:space="preserve"><value>刷新快照</value></data>
+  <data name="Snapshot" xml:space="preserve"><value>非分页池 {0:N1} MiB · 分页池 {1:N1} MiB · 可用 {2:N1} MiB · 已提交 {3:N1} / {4:N1} MiB（{5:N1}%）</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>不可用（Windows 错误 {0}）</value></data>
+  <data name="Session" xml:space="preserve"><value>内核池记录</value></data>
+  <data name="Instructions" xml:space="preserve"><value>让电脑保持空闲后开始。在重现症状前选择“开始负载”，结束负载后选择“恢复空闲”。停止记录前请至少保持空闲一分钟。记录将在 30 分钟后或离开此页面时结束。使用相同负载重复操作以比较结果。</value></data>
+  <data name="Start" xml:space="preserve"><value>开始记录</value></data>
+  <data name="Mark" xml:space="preserve"><value>标记症状</value></data>
+  <data name="Stop" xml:space="preserve"><value>结束并评估</value></data>
+  <data name="BeginLoad" xml:space="preserve"><value>开始负载</value></data>
+  <data name="BeginIdle" xml:space="preserve"><value>恢复空闲</value></data>
+  <data name="Minimum" xml:space="preserve"><value>{0} · 至少还需 {1:N0} 秒</value></data>
+  <data name="Baseline" xml:space="preserve"><value>空闲基线</value></data>
+  <data name="Workload" xml:space="preserve"><value>负载</value></data>
+  <data name="Recovery" xml:space="preserve"><value>负载后空闲</value></data>
+  <data name="Symptom" xml:space="preserve"><value>已标记症状</value></data>
+  <data name="Coverage" xml:space="preserve"><value>已采集内存样本 {0} / {1}</value></data>
+  <data name="Timeline" xml:space="preserve"><value>内存时间线</value></data>
+  <data name="Time" xml:space="preserve"><value>经过时间</value></data>
+  <data name="Phase" xml:space="preserve"><value>阶段</value></data>
+  <data name="Nonpaged" xml:space="preserve"><value>非分页 (MiB)</value></data>
+  <data name="Paged" xml:space="preserve"><value>分页 (MiB)</value></data>
+  <data name="Available" xml:space="preserve"><value>可用 (MiB)</value></data>
+  <data name="Commit" xml:space="preserve"><value>已提交 (%)</value></data>
+  <data name="NoGrowth" xml:space="preserve"><value>本次记录未观察到非分页池持续增长。</value></data>
+  <data name="SuspectedGrowth" xml:space="preserve"><value>疑似非分页池增长。池在负载期间多次增加，空闲后仍处于较高水平。原因未知。请使用 PoolMon 比较池标记。</value></data>
+  <data name="Inconclusive" xml:space="preserve"><value>趋势不明确。请以稳定的空闲基线、相同负载和更长的负载后空闲时间重新测量。</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>未评估趋势。某个阶段时间过短、采样失败或采样中断。</value></data>
+  <data name="Evidence" xml:space="preserve"><value>空闲基线 {0:N1} MiB · 负载后变化 {1:+0.0;-0.0;0.0} MiB</value></data>
+  <data name="Previous" xml:space="preserve"><value>本次应用会话的上一次记录（{0:g}）· 池变化 {2:+0.0;-0.0;0.0} MiB。{1}</value></data>
+  <data name="Tools" xml:space="preserve"><value>Microsoft 诊断工具</value></data>
+  <data name="PoolMonGuide" xml:space="preserve"><value> — 比较负载和空闲期间每个标记的字节数、分配及释放。仅凭标记无法识别驱动程序。</value></data>
+  <data name="RamMapGuide" xml:space="preserve"><value> — 比较相同负载及空闲阶段的物理内存快照。</value></data>
+  <data name="WprGuide" xml:space="preserve"><value> — 若标记来源不明，请短暂记录池使用情况，然后在 WPA 中检查分配堆栈。请在本地保留跟踪文件。</value></data>
+  <data name="LinkError" xml:space="preserve"><value>无法打开 Microsoft 文档。{0}</value></data>
+</root>

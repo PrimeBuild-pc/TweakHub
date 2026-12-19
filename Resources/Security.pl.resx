@@ -1615,4 +1615,163 @@ Adres jest już skopiowany. Otwórz {0}, kliknij pasek adresu, naciśnij Ctrl+V,
   <data name="BrowserUninstallConfirm" xml:space="preserve">
     <value>{0} nie zostało zainstalowane przez TweakHub, więc musi je usunąć {1}: przyciskiem na stronie w sklepie lub na stronie rozszerzeń.</value>
   </data>
+  <data name="GamingSetup" xml:space="preserve">
+    <value>Konfiguracja pod gry</value>
+  </data>
+  <data name="GamingSetupHint" xml:space="preserve">
+    <value>Wyłącza krótką, stałą listę usług, aplikacji startowych i zadań w tle. Nic nie jest usuwane, a Przywróć cofa zmiany.</value>
+  </data>
+  <data name="GamingRestore" xml:space="preserve">
+    <value>Przywróć konfigurację pod gry</value>
+  </data>
+  <data name="GamingPreviewTitle" xml:space="preserve">
+    <value>Konfiguracja pod gry</value>
+  </data>
+  <data name="GamingPreviewMessage" xml:space="preserve">
+    <value>Zaznacz, co wyłączyć. Nic nie jest odinstalowywane, a Przywróć cofa wszystko. Liczby procesów pokazane potem to tylko obserwacje, a nie obietnica wyższej wydajności.</value>
+  </data>
+  <data name="GamingPreviewElevation" xml:space="preserve">
+    <value>Windows poprosi o zgodę administratora tylko raz.</value>
+  </data>
+  <data name="GamingResultTitle" xml:space="preserve">
+    <value>Wynik konfiguracji pod gry</value>
+  </data>
+  <data name="GamingRestoreTitle" xml:space="preserve">
+    <value>Przywróć konfigurację pod gry</value>
+  </data>
+  <data name="GamingRestoreConfirm" xml:space="preserve">
+    <value>Przywrócić ustawienia startowe zmienione przez konfigurację pod gry? Zmiany, które wprowadzisz sam od tego czasu, zostaną nietknięte.</value>
+  </data>
+  <data name="GamingNothingToDo" xml:space="preserve">
+    <value>Teraz nie ma nic do zmiany:</value>
+  </data>
+  <data name="GamingProcesses" xml:space="preserve">
+    <value>Uruchomione procesy: {0} przed, {1} po (tylko obserwacja).</value>
+  </data>
+  <data name="GamingDeferred" xml:space="preserve">
+    <value>Liczba zmian wchodzących w życie po wylogowaniu lub ponownym uruchomieniu: {0}.</value>
+  </data>
+  <data name="GamingOutcomeStoppedNow" xml:space="preserve">
+    <value>{0}: wyłączono i zatrzymano teraz</value>
+  </data>
+  <data name="GamingOutcomeStartupChanged" xml:space="preserve">
+    <value>{0}: wyłączono od następnego logowania lub restartu</value>
+  </data>
+  <data name="GamingOutcomeAlreadyConfigured" xml:space="preserve">
+    <value>{0}: już wyłączone</value>
+  </data>
+  <data name="GamingOutcomeSkipped" xml:space="preserve">
+    <value>{0}: pominięto</value>
+  </data>
+  <data name="GamingOutcomeFailed" xml:space="preserve">
+    <value>{0}: nie powiodło się</value>
+  </data>
+  <data name="GamingOutcomeRestored" xml:space="preserve">
+    <value>{0}: przywrócono</value>
+  </data>
+  <data name="GamingOutcomeAlreadyRestored" xml:space="preserve">
+    <value>{0}: już w stanie sprzed zmian</value>
+  </data>
+  <data name="GamingOutcomeConflict" xml:space="preserve">
+    <value>{0}: pozostawiono bez zmian, bo zmieniło się po konfiguracji pod gry</value>
+  </data>
+  <data name="GamingReasonNotFound" xml:space="preserve">
+    <value>nie znaleziono</value>
+  </data>
+  <data name="GamingReasonUnverified" xml:space="preserve">
+    <value>nie udało się potwierdzić, że to oczekiwany program</value>
+  </data>
+  <data name="GamingReasonManagedElsewhere" xml:space="preserve">
+    <value>zarządzane w Konserwacji lub Autostarcie</value>
+  </data>
+  <data name="GamingReasonChanged" xml:space="preserve">
+    <value>zmieniono po podglądzie</value>
+  </data>
+  <data name="GamingReasonOtherAccount" xml:space="preserve">
+    <value>należy do innego konta</value>
+  </data>
+  <data name="GamingReasonDependentsRunning" xml:space="preserve">
+    <value>zależą od niego inne działające usługi</value>
+  </data>
+  <data name="GamingReasonFeatureInUse" xml:space="preserve">
+    <value>funkcja jest używana</value>
+  </data>
+  <data name="GamingReasonUnknown" xml:space="preserve">
+    <value>nieoczekiwany stan</value>
+  </data>
+  <data name="GamingReasonStartFailed" xml:space="preserve">
+    <value>nie udało się uruchomić ponownie</value>
+  </data>
+  <data name="GamingItemMapsBroker" xml:space="preserve">
+    <value>Usługa map offline</value>
+  </data>
+  <data name="GamingItemPcaSvc" xml:space="preserve">
+    <value>Asystent zgodności programów</value>
+  </data>
+  <data name="GamingItemRetailDemo" xml:space="preserve">
+    <value>Usługa trybu demo sklepu</value>
+  </data>
+  <data name="GamingItemDiscord" xml:space="preserve">
+    <value>Discord przy logowaniu</value>
+  </data>
+  <data name="GamingItemSteam" xml:space="preserve">
+    <value>Steam przy logowaniu</value>
+  </data>
+  <data name="GamingItemEpicGamesLauncher" xml:space="preserve">
+    <value>Epic Games Launcher przy logowaniu</value>
+  </data>
+  <data name="GamingItemEdgeAutoLaunch" xml:space="preserve">
+    <value>Uruchamianie Edge w tle przy logowaniu</value>
+  </data>
+  <data name="GamingItemCeipConsolidator" xml:space="preserve">
+    <value>Zadanie programu poprawy jakości obsługi klienta</value>
+  </data>
+  <data name="GamingItemFeedbackDmClient" xml:space="preserve">
+    <value>Zadanie ankiet opinii</value>
+  </data>
+  <data name="GamingItemFeedbackDmClientScenario" xml:space="preserve">
+    <value>Zadanie pobierania ankiet opinii</value>
+  </data>
+  <data name="GamingItemChromePehDaily" xml:space="preserve">
+    <value>Zadanie pomocnicze Chrome (codzienne)</value>
+  </data>
+  <data name="GamingItemChromePehMetrics" xml:space="preserve">
+    <value>Zadanie pomocnicze Chrome (metryki)</value>
+  </data>
+  <data name="GamingImpactMapsBroker" xml:space="preserve">
+    <value>Pobrane mapy offline przestają się aktualizować w tle.</value>
+  </data>
+  <data name="GamingImpactPcaSvc" xml:space="preserve">
+    <value>Windows nie podpowiada już poprawek zgodności dla starych programów.</value>
+  </data>
+  <data name="GamingImpactRetailDemo" xml:space="preserve">
+    <value>Nic na zwykłym komputerze: usługa służy tylko do trybu demo w sklepach.</value>
+  </data>
+  <data name="GamingImpactDiscord" xml:space="preserve">
+    <value>Discord nie uruchamia się już przy logowaniu; uruchom go sam, gdy trzeba.</value>
+  </data>
+  <data name="GamingImpactSteam" xml:space="preserve">
+    <value>Steam nie uruchamia się już przy logowaniu; pobieranie czeka, aż go uruchomisz.</value>
+  </data>
+  <data name="GamingImpactEpicGamesLauncher" xml:space="preserve">
+    <value>Epic Games Launcher nie uruchamia się już przy logowaniu; aktualizacje czekają, aż go uruchomisz.</value>
+  </data>
+  <data name="GamingImpactEdgeAutoLaunch" xml:space="preserve">
+    <value>Edge nie jest już wczytywany w tle; może otwierać się trochę wolniej.</value>
+  </data>
+  <data name="GamingImpactCeipConsolidator" xml:space="preserve">
+    <value>Windows przestaje wysyłać statystyki użycia z tego zadania.</value>
+  </data>
+  <data name="GamingImpactFeedbackDmClient" xml:space="preserve">
+    <value>Windows nie przygotowuje już ankiet opinii.</value>
+  </data>
+  <data name="GamingImpactFeedbackDmClientScenario" xml:space="preserve">
+    <value>Windows nie pobiera już treści ankiet opinii.</value>
+  </data>
+  <data name="GamingImpactChromePehDaily" xml:space="preserve">
+    <value>Pomocnik Chrome nie wykonuje już codziennego sprawdzenia.</value>
+  </data>
+  <data name="GamingImpactChromePehMetrics" xml:space="preserve">
+    <value>Pomocnik Chrome nie wysyła już metryk użycia.</value>
+  </data>
 </root>

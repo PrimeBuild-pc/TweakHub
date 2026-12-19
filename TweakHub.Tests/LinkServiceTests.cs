@@ -165,6 +165,37 @@ public class LinkServiceTests
         });
     }
 
+    [Test]
+    public void AcerPredatorG3710ReadsB150NetworkGpuAndUsbPaths()
+    {
+        const string pch = @"PCI\VEN_8086&DEV_A114\pch";
+        const string peg = @"PCI\VEN_8086&DEV_1901\peg";
+        const string controller = @"PCI\VEN_8086&DEV_A12F\xhci";
+        const string hub = @"USB\ROOT_HUB30\root";
+        List<PnpDeviceInfo> devices =
+        [
+            Pci(RootComplex, @"HTREE\ROOT\0"),
+            Pci(@"PCI\VEN_8086&DEV_A148\lpc", RootComplex),
+            Pci(pch, RootComplex, address: 28 << 16 | 4),
+            Pci(@"PCI\VEN_10EC&DEV_8168\network", pch, "Net", gen: 1, width: 1, maxGen: 1, maxWidth: 1),
+            Pci(peg, RootComplex, address: 1 << 16),
+            Pci(@"PCI\VEN_10DE&DEV_1401\gpu", peg, "Display", gen: 1, width: 16, maxGen: 3, maxWidth: 16),
+            Pci(controller, RootComplex, "USB"),
+            Usb(hub, controller, 0),
+            Usb(@"USB\VID_1234&PID_5678\device", hub, 1)
+        ];
+
+        var report = LinkService.Evaluate(devices, new Dictionary<string, (int, int)>(), NoUsb, "Predator G3-710", "Intel Core i7-6700");
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(report.Chipset.Chipset, Is.EqualTo(new ChipsetInfo("B150", 3, 4, true)));
+            Assert.That(Find(report, "network").Attach, Is.EqualTo(LinkAttach.Chipset));
+            Assert.That(Find(report, "gpu").Attach, Is.EqualTo(LinkAttach.Cpu));
+            Assert.That(report.Usb.Single().Attach, Is.EqualTo(LinkAttach.Chipset));
+        });
+    }
+
     [TestCase("11th Gen Intel(R) Core(TM) i7-11700K", 8)]
     [TestCase("Intel(R) Core(TM) i9-10900K CPU", 4)]
     public void Z590UplinkDependsOnTheCpu(string cpu, int lanes) =>

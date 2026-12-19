@@ -102,10 +102,21 @@
                     <ui:FontIcon Glyph="&#xE7F4;" FontFamily="{StaticResource FluentIconFont}" FontSize="18"/>
                 </ui:NavigationViewItem.Icon>
             </ui:NavigationViewItem>
+            <ui:NavigationViewItem Content="{loc:Loc Repair:Title}" Tag="repair"
+                                   AutomationProperties.Name="{loc:Loc Repair:Title}">
+                <ui:NavigationViewItem.Icon>
+                    <ui:FontIcon Glyph="&#xE90F;" FontFamily="{StaticResource FluentIconFont}" FontSize="18"/>
+                </ui:NavigationViewItem.Icon>
+            </ui:NavigationViewItem>
             <ui:NavigationViewItem x:Name="PowerItem" Content="{loc:Loc Tweaks:PowerSectionTitle}" Tag="power"
                                    AutomationProperties.Name="{loc:Loc Tweaks:PowerSectionTitle}">
                 <ui:NavigationViewItem.Icon>
                     <ui:FontIcon Glyph="&#xE7E8;" FontFamily="{StaticResource FluentIconFont}" FontSize="18"/>
+                </ui:NavigationViewItem.Icon>
+            </ui:NavigationViewItem>
+            <ui:NavigationViewItem Content="{loc:Loc Cleanup:Title}" Tag="cleanup">
+                <ui:NavigationViewItem.Icon>
+                    <ui:FontIcon Glyph="&#xE74D;" FontFamily="{StaticResource FluentIconFont}" FontSize="18"/>
                 </ui:NavigationViewItem.Icon>
             </ui:NavigationViewItem>
             <ui:NavigationViewItem x:Name="AutomatedScriptsItem" Content="{loc:Loc UI:MainWindowAutomatedScripts}" Tag="scripts">

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Диагностика</value></data>
+  <data name="Description" xml:space="preserve"><value>Диагностика памяти ядра Windows в режиме чтения.</value></data>
+  <data name="Overview" xml:space="preserve"><value>Обзор памяти</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Обновить снимок</value></data>
+  <data name="Snapshot" xml:space="preserve"><value>Невыгружаемый пул {0:N1} МиБ · Выгружаемый пул {1:N1} МиБ · Доступно {2:N1} МиБ · Выделено {3:N1} / {4:N1} МиБ ({5:N1}%)</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>Недоступно (ошибка Windows {0})</value></data>
+  <data name="Session" xml:space="preserve"><value>Запись данных о пуле ядра</value></data>
+  <data name="Instructions" xml:space="preserve"><value>Начните, когда ПК простаивает. Нажмите «Начать нагрузку» перед воспроизведением симптома, а после завершения нагрузки нажмите «Вернуться к простою». Подождите не менее минуты перед остановкой записи. Она прекратится через 30 минут или при выходе со страницы. Для сравнения повторите с той же нагрузкой.</value></data>
+  <data name="Start" xml:space="preserve"><value>Начать запись</value></data>
+  <data name="Mark" xml:space="preserve"><value>Отметить симптом</value></data>
+  <data name="Stop" xml:space="preserve"><value>Завершить и оценить</value></data>
+  <data name="BeginLoad" xml:space="preserve"><value>Начать нагрузку</value></data>
+  <data name="BeginIdle" xml:space="preserve"><value>Вернуться к простою</value></data>
+  <data name="Minimum" xml:space="preserve"><value>{0} · осталось не менее {1:N0} с</value></data>
+  <data name="Baseline" xml:space="preserve"><value>Исходный простой</value></data>
+  <data name="Workload" xml:space="preserve"><value>Нагрузка</value></data>
+  <data name="Recovery" xml:space="preserve"><value>Простой после нагрузки</value></data>
+  <data name="Symptom" xml:space="preserve"><value>Симптом отмечен</value></data>
+  <data name="Coverage" xml:space="preserve"><value>Собрано замеров памяти {0} / {1}</value></data>
+  <data name="Timeline" xml:space="preserve"><value>Хронология памяти</value></data>
+  <data name="Time" xml:space="preserve"><value>Время</value></data>
+  <data name="Phase" xml:space="preserve"><value>Фаза</value></data>
+  <data name="Nonpaged" xml:space="preserve"><value>Невыгруж. (МиБ)</value></data>
+  <data name="Paged" xml:space="preserve"><value>Выгруж. (МиБ)</value></data>
+  <data name="Available" xml:space="preserve"><value>Доступно (МиБ)</value></data>
+  <data name="Commit" xml:space="preserve"><value>Выделено (%)</value></data>
+  <data name="NoGrowth" xml:space="preserve"><value>В этой записи не обнаружен устойчивый рост невыгружаемого пула.</value></data>
+  <data name="SuspectedGrowth" xml:space="preserve"><value>Возможен рост невыгружаемого пула. Он неоднократно увеличивался под нагрузкой и остался повышенным при простое. Причина неизвестна. Сравните теги в PoolMon.</value></data>
+  <data name="Inconclusive" xml:space="preserve"><value>Тенденция неоднозначна. Повторите с той же нагрузкой, стабильным исходным простоем и более длительным простоем после нагрузки.</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>Тенденция не проверена. Одна из фаз была слишком короткой, замер не удался или возник пропуск замеров.</value></data>
+  <data name="Evidence" xml:space="preserve"><value>Исходный простой {0:N1} МиБ · Изменение после нагрузки {1:+0.0;-0.0;0.0} МиБ</value></data>
+  <data name="Previous" xml:space="preserve"><value>Предыдущая запись за сеанс приложения ({0:g}) · Изменение пула {2:+0.0;-0.0;0.0} МиБ. {1}</value></data>
+  <data name="Tools" xml:space="preserve"><value>Средства диагностики Microsoft</value></data>
+  <data name="PoolMonGuide" xml:space="preserve"><value> — Сравните по тегам объём памяти, выделения и освобождения под нагрузкой и при простое. Одного тега недостаточно для определения драйвера.</value></data>
+  <data name="RamMapGuide" xml:space="preserve"><value> — Сравните снимки физической памяти при одинаковой нагрузке и во время простоя.</value></data>
+  <data name="WprGuide" xml:space="preserve"><value> — Если у тега несколько возможных источников, запишите короткую трассу Pool usage и изучите стеки выделения в WPA. Храните трассу локально.</value></data>
+  <data name="LinkError" xml:space="preserve"><value>Не удалось открыть документацию Microsoft. {0}</value></data>
+</root>

@@ -88,6 +88,10 @@ namespace TweakHub.Services
                     Duration = stopwatch.Elapsed
                 };
             }
+            catch (System.ComponentModel.Win32Exception ex) when (ex.NativeErrorCode == 1223)
+            {
+                return Failure(ex.Message, stopwatch.Elapsed, ex.NativeErrorCode);
+            }
             catch (Exception ex)
             {
                 return Failure(ex.Message, stopwatch.Elapsed);
@@ -283,11 +287,11 @@ namespace TweakHub.Services
             }
         }
 
-        private static PowerShellResult Failure(string error, TimeSpan duration) => new()
+        private static PowerShellResult Failure(string error, TimeSpan duration, int exitCode = -1) => new()
         {
             Success = false,
             Error = error,
-            ExitCode = -1,
+            ExitCode = exitCode,
             Duration = duration
         };
     }

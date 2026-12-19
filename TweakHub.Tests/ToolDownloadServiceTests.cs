@@ -156,4 +156,39 @@ public class ToolDownloadServiceTests
         Assert.That(TweakHub.Views.ExternalToolsPage.SelectedPackages(rows, false), Is.EqualTo(new[] { installed, absent }));
         Assert.That(TweakHub.Views.ExternalToolsPage.SelectedPackages(rows, true), Is.EqualTo(new[] { installed }));
     }
+
+    [TestCase(true)]
+    [TestCase(false)]
+    public async Task MixedBatchRunsInOrderDeselectsSuccessesAndRefreshesAfterBatch(bool inventoryAvailable)
+    {
+        TweakHub.Views.ExternalToolsPage.ToolItem Row(string id, bool? installed) =>
+            new(new TweakHub.Models.ExternalTool { WingetId = id }, _ => { }, installed, true);
+        var a = Row("A.Ok", true);
+        var b = Row("B.Fail", true);
+        var duplicate = Row("a.ok", true);
+        var items = new[] { a, b };
+        var rows = new[] { a, b, duplicate };
+        var calls = new List<string>();
+        var (failed, summary) = await TweakHub.Views.ExternalToolsPage.RunPackageBatchAsync(
+            items, rows,
+            i =>
+            {
+                calls.Add(i.Tool.WingetId);
+                return Task.FromResult(i == a);
+            },
+            () =>
+            {
+                calls.Add("refresh");
+                return Task.FromResult(inventoryAvailable);
+            });
+        Assert.That(failed, Is.EqualTo(new[] { "B.Fail" }));
+        Assert.That(summary, Does.Contain(TweakHub.Localization.L.Format("Tools:PackageResult", 1, 2)));
+        Assert.That(summary, Does.Contain("B.Fail"));
+        Assert.That(a.IsSelected, Is.False);
+        Assert.That(duplicate.IsSelected, Is.False);
+        Assert.That(b.IsSelected, Is.True);
+        Assert.That(summary.Contains(TweakHub.Localization.L.Get("Devices:DriverInventoryUnavailable")),
+            Is.EqualTo(!inventoryAvailable));
+        Assert.That(calls, Is.EqualTo(new[] { "A.Ok", "B.Fail", "refresh" }));
+    }
 }

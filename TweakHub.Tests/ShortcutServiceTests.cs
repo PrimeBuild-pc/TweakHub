@@ -42,10 +42,11 @@ public class ShortcutServiceTests
             "System Utilities", "CPU & Memory", "Firmware & Power", "Monitoring & Diagnostics",
             "GPU & Display", "Gaming & Input", "Storage & USB", "Network", "Audio",
             "Benchmarks & Stability", "AI Tools", "Development & DevOps", "Recovery & Forensics",
-            "OSINT & Security", "Latency & Input"
+            "OSINT & Security", "Latency & Input", "Deployment & PXE", "Endpoint Management",
+            "Backup & Diagnostics"
         };
 
-        Assert.That(tools, Has.Count.InRange(100, 200));
+        Assert.That(tools, Has.Count.GreaterThanOrEqualTo(100));
         Assert.That(tools.Select(tool => tool.Name), Is.Unique);
         Assert.That(tools.Select(tool => tool.Category).Distinct(), Is.SubsetOf(categories));
         Assert.That(tools.Select(tool => tool.Name), Does.Contain("Flow Launcher").And.Contain("FancyWM").And.Contain("Power Settings Explorer")
@@ -75,17 +76,23 @@ public class ShortcutServiceTests
         }));
     }
 
+    [TestCase("SynthID Detector", "https://synthid.com/", "OSINT & Security")]
+    [TestCase("torlink", "https://github.com/baairon/torlink", "OSINT & Security")]
+    [TestCase("Wiretap", "https://github.com/aixisstudio/Wiretap", "OSINT & Security")]
+    [TestCase("KeyTweak", "https://web.archive.org/web/20130921174202id_/http://webpages.charter.net/krumsick/KeyTweak_install.exe", "Latency & Input")]
     [TestCase("WPD", "https://wpd.app/", "OSINT & Security")]
-    [TestCase("TapMap", "https://github.com/olalie/tapmap", "OSINT & Security")]
+    [TestCase("TapMap", "", "OSINT & Security", "TipTeknologiiPraksisAS.TapMap", "https://github.com/olalie/tapmap/releases")]
     [TestCase("SecurityToolkit", "https://github.com/kobasky17/SecurityToolkit", "OSINT & Security")]
     [TestCase("EmailOSINT", "https://emailosint.org/", "OSINT & Security")]
     [TestCase("Sigcheck", "", "OSINT & Security", "Microsoft.Sysinternals.Sigcheck")]
     [TestCase("Microsoft Safety Scanner", "https://learn.microsoft.com/defender-endpoint/safety-scanner-download", "OSINT & Security")]
     [TestCase("mVolt", "https://github.com/b00nz/mVolt", "GPU & Display")]
     [TestCase("Sparkle", "https://github.com/thedogecraft/sparkle", "System Utilities")]
+    [TestCase("BatteryHub", "https://github.com/krisgfx9/Wireless-Device-Battery-Monitor/releases/latest", "Gaming & Input")]
+    [TestCase("rustyfiles", "https://github.com/gelenmedya/rustyfiles/releases", "System Utilities")]
     [TestCase("Sergei Strelec WinPE", "https://sergeistrelec.name/winpe-10-8-sergei-strelec-english/", "Recovery & Forensics")]
     [TestCase("Hiren's BootCD PE", "https://www.hirensbootcd.org/", "Recovery & Forensics")]
-    [TestCase("SCSKiller", "https://github.com/BlueHeisenberg/SCSKiller/releases/latest", "Gaming & Input")]
+    [TestCase("SCSKiller", "", "Gaming & Input", "BlueHeisenberg.SCSKiller", "https://github.com/BlueHeisenberg/SCSKiller/releases")]
     [TestCase("OpenBoardView", "https://github.com/OpenBoardView/OpenBoardView/releases/latest", "Monitoring & Diagnostics")]
     [TestCase("GoInterruptPolicy", "https://github.com/spddl/GoInterruptPolicy", "Latency & Input")]
     [TestCase("USB Latency Analyzer (CPU Direct)", "https://tools.mariusheier.com/cpudirect.html", "Latency & Input")]
@@ -111,7 +118,7 @@ public class ShortcutServiceTests
     [TestCase("JustDeleteMe", "https://backgroundchecks.org/justdeleteme/", "OSINT & Security")]
     [TestCase("ungoogled-chromium", "", "OSINT & Security", "eloston.ungoogled-chromium")]
     [TestCase("Personal Security Checklist", "https://github.com/lissy93/personal-security-checklist", "OSINT & Security")]
-    [TestCase("ffuf", "https://github.com/ffuf/ffuf", "OSINT & Security")]
+    [TestCase("ffuf", "", "OSINT & Security", "ffuf.ffuf")]
     [TestCase("Xalgorix", "https://github.com/xalgorix/xalgorix", "OSINT & Security")]
     [TestCase("hackingtool", "https://github.com/Z4nzu/hackingtool", "OSINT & Security")]
     [TestCase("Have I Been Pwned", "https://haveibeenpwned.com/", "OSINT & Security")]
@@ -129,7 +136,10 @@ public class ShortcutServiceTests
     [TestCase("TMR (Test Memory R)", "https://github.com/jlpetz/Test-Memory-R/releases/latest", "CPU & Memory")]
     [TestCase("Zeyh DRAM Tweaker", "https://github.com/zeyhcrazy/ZeyhDramTweaker", "CPU & Memory")]
     [TestCase("Ryzen LoopFmax", "https://skatterbencher.com/ryzen-loopfmax/", "CPU & Memory")]
-    public void NewReferencesAreUniqueAndNeverRunScripts(string name, string url, string category, string wingetId = "")
+    [TestCase("CCBoot", "https://www.ccboot.com/download.htm", "Deployment & PXE")]
+    [TestCase("Microsoft Intune", "https://intune.microsoft.com/", "Endpoint Management")]
+    [TestCase("WinDbg", "", "Backup & Diagnostics", "Microsoft.WinDbg")]
+    public void NewReferencesAreUniqueAndNeverRunScripts(string name, string url, string category, string wingetId = "", string? releasesUrl = null)
     {
         var service = ShortcutService.Instance;
         service.Initialize();
@@ -141,10 +151,26 @@ public class ShortcutServiceTests
             Assert.That(service.ExternalTools.Count(tool => url.Length > 0 ? tool.DownloadUrl == url : tool.WingetId == wingetId), Is.EqualTo(1));
             Assert.That(tool.Category, Is.EqualTo(category));
             Assert.That(tool.WingetId, Is.EqualTo(wingetId));
+            if (releasesUrl is not null) Assert.That(tool.ReleasesUrl, Is.EqualTo(releasesUrl));
             Assert.That(tool.PowerShellCommand, Is.Empty);
             Assert.That(tool.RequiresAdministrator, Is.False);
             Assert.That(tool.IsCustom, Is.False);
             Assert.That(tool.Description, Is.Not.Empty.And.Not.StartWith("Description"));
+        });
+    }
+
+    [Test]
+    public void WiretapProvidesProjectAndReleaseLinks()
+    {
+        ShortcutService.Instance.Initialize();
+        var tool = ShortcutService.Instance.ExternalTools.Single(entry => entry.Name == "Wiretap");
+        var item = new ExternalToolsPage.ToolItem(tool, _ => { }, null, false);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(tool.ReleasesUrl, Is.EqualTo("https://github.com/aixisstudio/Wiretap/releases"));
+            Assert.That(item.ActionText, Is.EqualTo(TweakHub.Localization.L.Get("Tools:OpenProject")));
+            Assert.That(item.SecondaryAction, Is.EqualTo(TweakHub.Localization.L.Get("Tools:OpenReleases")));
         });
     }
 
