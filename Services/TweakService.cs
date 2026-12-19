@@ -1238,7 +1238,18 @@ namespace TweakHub.Services
                 var changes = tweak.Id == "disable_windows_ai_policies"
                     ? WindowsAiChanges() : GetCompositeRegistryChanges(tweak.Id);
                 if (tweak.Id == NvidiaMemoryTweak.Id)
-                    tweak.UnavailableReason = changes.Count == 0 ? L.Get("Tweaks:NvidiaContiguousMemoryUnavailable") : string.Empty;
+                {
+                    tweak.UnavailableReason = string.Empty;
+                    if (changes.Count == 0)
+                    {
+                        // Keep the switch on so the user can restore a backup after removing the last NVIDIA GPU.
+                        tweak.IsEnabled = HasBackup(tweak);
+                        tweak.IsPartiallyApplied = false;
+                        if (!tweak.IsEnabled)
+                            tweak.UnavailableReason = L.Get("Tweaks:NvidiaContiguousMemoryUnavailable");
+                        continue;
+                    }
+                }
                 if (changes.Count > 0)
                 {
                     var matches = changes.Count(change => change.Value is not null && RegistryService.Instance.Matches(change));
