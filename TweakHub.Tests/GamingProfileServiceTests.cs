@@ -15,6 +15,7 @@ public class GamingProfileServiceTests
     private List<OptionalService> _services = null!;
     private bool _failElevated;
     private bool _changed;
+    private string _note = "";
     private OptionalServicesService _optional = null!;
     private GamingProfileService _gaming = null!;
 
@@ -26,6 +27,7 @@ public class GamingProfileServiceTests
         _services = [new("MapsBroker", 2, 1, "Running", true), new("RetailDemo", 2, 0, "Stopped", true)];
         _failElevated = false;
         _changed = true;
+        _note = "";
         _optional = new OptionalServicesService(_directory, () => Task.FromResult<IReadOnlyList<OptionalService>>(_services.ToList()),
             _ => throw new AssertionException("Gaming setup must not use Maintenance's runner"), _ => false);
         _gaming = new GamingProfileService(_directory, _optional, Run, () => 100, _ => false, "Lorenzo");
@@ -41,7 +43,7 @@ public class GamingProfileServiceTests
         _scripts.Add((script, elevated));
         if (elevated && _failElevated) return Task.FromResult(new PowerShellResult { Success = false, Error = "denied" });
         var keys = Regex.Matches(script, @"Key = '([^']+)'").Select(match => match.Groups[1].Value).Distinct();
-        var rows = keys.Select(key => new { Key = key, Ok = true, Stopped = false, Changed = _changed, Note = "", Error = "" });
+        var rows = keys.Select(key => new { Key = key, Ok = true, Stopped = false, Changed = _changed, Note = _note, Error = "" });
         for (var i = 0; i < _services.Count; i++)
         {
             var name = _services[i].Name;
@@ -189,6 +191,39 @@ public class GamingProfileServiceTests
     }
 
     [Test]
+    public async Task RestoreRestartsAStoppedServiceWhoseModeCameBackElsewhere()
+    {
+        _services[0] = _services[0] with { Start = 2, Status = "Stopped" };
+        JsonStore.Save(SnapshotPath, new Dictionary<string, GamingChange>
+        {
+            ["MapsBroker"] = new("MapsBroker", "MapsBroker", GamingItemKind.Service, "MapsBroker", "", "", true, true, DateTime.Now)
+        });
+        var report = await _gaming.RestoreAsync();
+        Assert.Multiple(() =>
+        {
+            Assert.That(report.Results.Single().Outcome, Is.EqualTo(GamingOutcome.Restored));
+            Assert.That(_scripts.Single().Script, Does.Contain("Start-Service -Name 'MapsBroker'").And.Not.Contain("sc.exe"));
+            Assert.That(_gaming.HasChanges, Is.False);
+        });
+    }
+
+    [Test]
+    public async Task RestoreLeavesAReplacedEntryDisabled()
+    {
+        var startup = new[] { Login("Discord", "Update.exe", "Discord Inc."), Task_(@"\GoogleUserPEH\", "RunPlatformExperienceHelper_Daily", "platform_experience_helper.exe", "Google LLC") };
+        await _gaming.ApplyAsync(Plan(startup).Where(item => item.Preset is null && item.Service is null).ToList());
+        _scripts.Clear();
+        _note = "Replaced";
+        var report = await _gaming.RestoreAsync();
+        Assert.Multiple(() =>
+        {
+            Assert.That(report.Results.Select(result => result.Outcome), Is.All.EqualTo(GamingOutcome.Conflict));
+            Assert.That(_scripts.Select(script => script.Script), Has.Some.Contains("'Update.exe'").And.Some.Contains(@"'\platform_experience_helper.exe'"));
+            Assert.That(_gaming.HasChanges, Is.False);
+        });
+    }
+
+    [Test]
     public async Task TamperedSnapshotEntriesAreDiscardedAndNeverReachAScript()
     {
         var when = DateTime.Now;
@@ -206,6 +241,25 @@ public class GamingProfileServiceTests
             Assert.That(report.Results, Has.Count.EqualTo(4));
             Assert.That(_scripts, Is.Empty);
             Assert.That(_gaming.HasChanges, Is.False);
+        });
+    }
+
+    [Test]
+    public async Task ToolOutputInsideAnItemDoesNotBreakTheResultJson()
+    {
+        // Found in the VM: sc.exe printed "[SC] ChangeServiceConfig SUCCESS" and every elevated item showed as failed.
+        var script = GamingProfileService.Script([
+            GamingProfileService.Block("a", "Stopped", "'[SC] ChangeServiceConfig SUCCESS'; $note = 'FeatureInUse'; $done = $true"),
+            GamingProfileService.Block("b", "Stopped", "throw 'boom'")]);
+        var result = await PowerShellService.Instance.ExecuteScriptAsync(script);
+        using var json = System.Text.Json.JsonDocument.Parse(result.Output);
+        var rows = JsonRead.Items(json.RootElement).ToList();
+        Assert.Multiple(() =>
+        {
+            Assert.That(JsonRead.Bool(rows[0], "Ok") && JsonRead.Bool(rows[0], "Stopped"), Is.True);
+            Assert.That(JsonRead.Text(rows[0], "Note"), Is.EqualTo("FeatureInUse"));
+            Assert.That(JsonRead.Bool(rows[1], "Ok"), Is.False);
+            Assert.That(JsonRead.Text(rows[1], "Error"), Is.EqualTo("boom"));
         });
     }
 

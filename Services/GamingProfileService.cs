@@ -146,15 +146,18 @@ public sealed class GamingProfileService
     private static string Q(string value) => PowerShellService.Literal(value);
 
     // One try/catch per item: a failure is reported for that item and the batch goes on. The flag is Stopped (apply) or Changed (restore).
-    private static string Block(string key, string flag, string body) => $$"""
+    // Dot-sourced so $done/$note stay visible; Out-Null drops tool output such as sc.exe's "[SC] ... SUCCESS", which broke the JSON.
+    internal static string Block(string key, string flag, string body) => $$"""
         $done = $false; $note = ''
         try {
+        . {
         {{body}}
+        } | Out-Null
             $out += [pscustomobject]@{ Key = {{Q(key)}}; Ok = $true; {{flag}} = $done; Note = $note; Error = '' }
         } catch { $out += [pscustomobject]@{ Key = {{Q(key)}}; Ok = $false; {{flag}} = $false; Note = ''; Error = $_.Exception.Message } }
         """;
 
-    private static string Script(IEnumerable<string> blocks) =>
+    internal static string Script(IEnumerable<string> blocks) =>
         "$ErrorActionPreference = 'Stop'\n$out = @()\n" + string.Join("\n", blocks) + "\n@($out) | ConvertTo-Json -Compress" + PowerShellService.AsciiJson;
 
     private static StartupEntry LoginEntry(GamingChange change) =>
@@ -203,14 +206,17 @@ public sealed class GamingProfileService
         }
     }
 
-    private static string RestoreBody(GamingChange change, OptionalService? backup)
+    // An entry whose command or action was replaced since is left disabled: enabling it would start a different program.
+    private static string RestoreBody(GamingChange change, OptionalService? backup, string image)
     {
         switch (change.Kind)
         {
             case GamingItemKind.Login:
                 return $$"""
                     {{StateOf(change)}}
-                    if ($state -and ($state[0] -band 1)) {
+                    $value = [string](Get-Item -LiteralPath {{Q(change.Location)}} -ErrorAction SilentlyContinue).GetValue({{Q(change.Name)}})
+                    if ($state -and ($state[0] -band 1) -and $value.IndexOf({{Q(image)}}, [StringComparison]::OrdinalIgnoreCase) -lt 0) { $note = 'Replaced' }
+                    elseif ($state -and ($state[0] -band 1)) {
                         {{SystemTriageService.BuildToggleScript(LoginEntry(change), true)}}
                         if ((Get-Item -LiteralPath {{Q(change.ApprovedKey)}}).GetValue({{Q(change.Name)}})[0] -band 1) { throw 'The change was not applied.' }
                         $done = $true
@@ -221,6 +227,7 @@ public sealed class GamingProfileService
                     $task = $null
                     try { {{SystemTriageService.TaskScheduler(TaskEntry(change))}}$task = $folder.GetTask({{Q(change.Name)}}) } catch { }
                     if (-not $task) { $note = 'NotFound' }
+                    elseif (-not $task.Enabled -and -not @($task.Definition.Actions | Where-Object { $_.Type -eq 0 -and ([string]$_.Path).Trim('"').EndsWith({{Q("\\" + image)}}, [StringComparison]::OrdinalIgnoreCase) }).Count) { $note = 'Replaced' }
                     elseif (-not $task.Enabled) {
                         $task.Enabled = $true
                         if (-not $task.Enabled) { throw 'The change was not applied.' }
@@ -228,8 +235,8 @@ public sealed class GamingProfileService
                     }
                     """;
             default:
-                return OptionalServicesService.BuildScript(change.Name, backup!.Start, backup.Delayed)
-                    + (change.Stopped ? $"\ntry {{ Start-Service -Name {Q(change.Name)} -ErrorAction Stop }} catch {{ $note = 'StartFailed' }}" : "") + "\n$done = $true";
+                return (backup is null ? "" : OptionalServicesService.BuildScript(change.Name, backup.Start, backup.Delayed) + "\n")
+                    + (change.Stopped ? $"try {{ Start-Service -Name {Q(change.Name)} -ErrorAction Stop }} catch {{ $note = 'StartFailed' }}\n" : "") + "$done = $true";
         }
     }
 
@@ -348,10 +355,10 @@ public sealed class GamingProfileService
         var before = _processCount();
         var snapshot = LoadSnapshot();
         var results = new List<GamingResult>();
-        var items = new List<(GamingChange Change, string Name)>();
+        var items = new List<(GamingChange Change, string Name, string Image)>();
         foreach (var change in snapshot.Values)
         {
-            if (Validate(change) is { } item) items.Add((change, L.Get($"Security:GamingItem{item.Id}")));
+            if (Validate(change) is { } item) items.Add((change, L.Get($"Security:GamingItem{item.Id}"), item.Image));
             else results.Add(Res(change.Key, change.Key, GamingOutcome.Skipped, Reason("Unverified")));
         }
 
@@ -359,7 +366,7 @@ public sealed class GamingProfileService
         var backups = new Dictionary<string, OptionalService>();
         var services = items.Where(item => item.Change.Kind == GamingItemKind.Service).ToList();
         var scan = services.Count > 0 ? await _optional.ScanAsync() : [];
-        foreach (var (change, name) in services)
+        foreach (var (change, name, _) in services)
         {
             var backup = _optional.Backup(change.Name);
             var now = scan.FirstOrDefault(service => service.Name == change.Name);
@@ -367,17 +374,19 @@ public sealed class GamingProfileService
             else if (backup is null || now.Start == backup.Start)
             {
                 if (backup is not null) _optional.Forget(change.Name);
-                results.Add(Res(change.Key, name, GamingOutcome.AlreadyRestored));
+                // The mode came back some other way, but the service this profile stopped must run again.
+                if (change.Stopped && now.Status != "Running") blocks[change.Key] = (Block(change.Key, "Changed", RestoreBody(change, null, "")), true);
+                else results.Add(Res(change.Key, name, GamingOutcome.AlreadyRestored));
             }
             else if (now.Start != 3) results.Add(Res(change.Key, name, GamingOutcome.Conflict)); // the user or a policy chose something else since
             else
             {
-                try { blocks[change.Key] = (Block(change.Key, "Changed", RestoreBody(change, backup)), true); backups[change.Key] = backup; }
+                try { blocks[change.Key] = (Block(change.Key, "Changed", RestoreBody(change, backup, "")), true); backups[change.Key] = backup; }
                 catch (ArgumentException) { results.Add(Res(change.Key, name, GamingOutcome.Failed, Reason("Unknown"))); }
             }
         }
-        foreach (var (change, _) in items.Where(item => item.Change.Kind != GamingItemKind.Service))
-            blocks[change.Key] = (Block(change.Key, "Changed", RestoreBody(change, null)), change.Kind == GamingItemKind.Task);
+        foreach (var (change, _, image) in items.Where(item => item.Change.Kind != GamingItemKind.Service))
+            blocks[change.Key] = (Block(change.Key, "Changed", RestoreBody(change, null, image)), change.Kind == GamingItemKind.Task);
 
         var rows = new Dictionary<string, Row>();
         foreach (var elevated in new[] { false, true })
@@ -389,7 +398,7 @@ public sealed class GamingProfileService
         }
 
         var confirmed = rows.Any(row => backups.ContainsKey(row.Key) && row.Value.Ok) ? await _optional.ScanAsync() : scan;
-        foreach (var (change, name) in items.Where(item => rows.ContainsKey(item.Change.Key)))
+        foreach (var (change, name, _) in items.Where(item => rows.ContainsKey(item.Change.Key)))
         {
             var row = rows[change.Key];
             if (backups.TryGetValue(change.Key, out var backup) && row.Ok)
@@ -403,6 +412,7 @@ public sealed class GamingProfileService
                 else results.Add(Res(change.Key, name, GamingOutcome.Failed, Reason("Unknown")));
             }
             else results.Add(!row.Ok ? Res(change.Key, name, GamingOutcome.Failed, row.Error)
+                : row.Note == "Replaced" ? Res(change.Key, name, GamingOutcome.Conflict)
                 : Res(change.Key, name, row.Flag ? GamingOutcome.Restored : GamingOutcome.AlreadyRestored, Reason(row.Note)));
         }
 
