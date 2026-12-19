@@ -1,4 +1,6 @@
 using System.IO;
+using System.Globalization;
+using System.Security;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using Microsoft.Win32;
@@ -71,12 +73,14 @@ public sealed class PlaybookService
 
     internal static string DeviceIdOf(string key) => AllowedRegistryKey.Match(key).Groups["id"].Value;
 
-    public PlaybookPreflight Preflight(Playbook playbook)
+    public PlaybookPreflight Preflight(Playbook playbook) => Preflight(playbook, LoadReferences());
+
+    private static PlaybookPreflight Preflight(Playbook playbook, PlaybookReferences references)
     {
         var lines = new List<string>();
         var errors = new List<string>();
         var administratorSteps = 0;
-        var (builtIn, custom, scripts) = LoadReferences();
+        var (builtIn, custom, scripts) = references;
 
         for (var index = 0; index < playbook.Steps.Count; index++)
         {
@@ -103,7 +107,9 @@ public sealed class PlaybookService
                     catch { errors.Add(L.Format("Scripts:PlaybookInvalidWinget", step.WingetId)); }
                     break;
                 case PlaybookStepType.Script when IsBuiltInScript(step):
-                    if (BuiltInScripts.All.GetValueOrDefault(step.ReferenceId[8..]).Administrator) notes.Add(L.Get("Scripts:Administrator"));
+                    if (!BuiltInScripts.All.TryGetValue(step.ReferenceId[8..], out var builtInScript))
+                        errors.Add(L.Format("Scripts:PlaybookMissingReference", step.Name));
+                    else if (builtInScript.Administrator) notes.Add(L.Get("Scripts:Administrator"));
                     break;
                 case PlaybookStepType.Script:
                     var script = scripts.GetValueOrDefault(step.ReferenceId);
@@ -124,81 +130,198 @@ public sealed class PlaybookService
         return new(lines, errors, administratorSteps);
     }
 
-    public async Task<PlaybookPreflight> PreviewAsync(Playbook playbook)
+    public Task<PlaybookPreflight> PreviewAsync(Playbook playbook) => PreviewAsync(playbook, null);
+
+    internal Task<PlaybookPreflight> PreviewPackageAsync(PlaybookPackage package) => PreviewAsync(package.Playbook, package);
+
+    private async Task<PlaybookPreflight> PreviewAsync(Playbook playbook, PlaybookPackage? package)
     {
-        var preflight = Preflight(playbook);
+        var references = LoadReferences(package);
+        var preflight = Preflight(playbook, references);
         if (!preflight.CanRun) return preflight;
 
-        var (builtIn, custom, _) = LoadReferences();
-        var devices = playbook.Steps.Any(step => step.Type == PlaybookStepType.Device)
-            ? await DeviceService.Instance.GetDevicesAsync() : [];
-        var services = playbook.Steps.Any(step => step.Type == PlaybookStepType.Service)
-            ? await OptionalServicesService.Instance.ScanAsync() : [];
-        var adapters = playbook.Steps.Any(step => step.Type == PlaybookStepType.Dns)
-            ? await PrivacyService.Instance.GetDnsAdaptersAsync() : [];
+        var (builtIn, custom, _) = references;
+        bool Includes(PlaybookStepType type) => playbook.Steps.Any(step => step.Type == type);
+        var winget = Includes(PlaybookStepType.Winget)
+            ? ToolDownloadService.Instance.GetInstalledWingetInventoryAsync(acceptSourceAgreements: false)
+            : Task.FromResult<WingetInventory?>(null);
+        var devices = Includes(PlaybookStepType.Device) ? await ReadPreviewInventoryAsync(DeviceService.Instance.GetDevicesAsync) : null;
+        var services = Includes(PlaybookStepType.Service) ? await ReadPreviewInventoryAsync(OptionalServicesService.Instance.ScanAsync) : null;
+        var adapters = Includes(PlaybookStepType.Dns) ? await ReadPreviewInventoryAsync(PrivacyService.Instance.GetDnsAdaptersAsync) : null;
+        var installed = await winget;
         var registry = RegistryService.Instance;
-        var lines = preflight.Lines.ToArray();
+        var rows = new List<PlaybookStepPreview>(playbook.Steps.Count);
+        var unknown = L.Get("Scripts:PlaybookPreviewUnknown");
+        var missing = L.Get("Scripts:PlaybookPreviewMissing");
         for (var index = 0; index < playbook.Steps.Count; index++)
         {
             var step = playbook.Steps[index];
-            var target = step.ReferenceId;
-            var status = "Scripts:PlaybookWillRun";
-            switch (step.Type)
+            var state = PlaybookPreviewState.Unknown;
+            var detail = string.Empty;
+            var values = new List<PlaybookValuePreview>();
+            try
             {
-                case PlaybookStepType.Device:
-                    var device = MatchDevice(devices, step.ReferenceId, step.Name, step.Data);
-                    target = device?.Id ?? step.ReferenceId;
-                    if (device is null) status = "Scripts:PlaybookSkipped";
-                    else if (device.Problem == (step.TargetEnabled ? 0 : 22)) status = "Scripts:PlaybookAtTarget";
-                    break;
-                case PlaybookStepType.Registry:
-                    var changes = ParseRegistryData(step.Data).Select(value => ToChange(value)!).ToList();
-                    target = $"{step.ReferenceId} · {string.Join(", ", changes.Select(change => change.ValueName))}";
-                    using (var key = Registry.LocalMachine.OpenSubKey($@"SYSTEM\CurrentControlSet\Enum\{step.ReferenceId}"))
-                    {
-                        if (key is null) status = "Scripts:PlaybookSkipped";
-                        else if (changes.All(IsAtTarget)) status = "Scripts:PlaybookAtTarget";
-                    }
-                    break;
-                case PlaybookStepType.Service:
-                    var service = services.FirstOrDefault(item => item.Name == step.ReferenceId);
-                    if (service is not { Exists: true }) status = "Scripts:PlaybookSkipped";
-                    else if (service.Start.ToString(System.Globalization.CultureInfo.InvariantCulture) == step.Data)
-                        status = "Scripts:PlaybookAtTarget";
-                    break;
-                case PlaybookStepType.Tweak when step.ReferenceId.StartsWith("builtin:", StringComparison.OrdinalIgnoreCase):
-                    var tweak = builtIn[step.ReferenceId[8..]];
-                    var composite = TweakService.GetCompositeRegistryChanges(tweak.Id);
-                    target = composite.Count > 0
-                        ? string.Join(", ", composite.Select(change => $"{change.KeyPath} · {change.ValueName}"))
-                        : tweak.Type == TweakType.Registry ? $"{tweak.RegistryPath} · {tweak.RegistryKey}" : tweak.Name;
-                    if (step.TargetEnabled && tweak.Type == TweakType.Registry &&
-                        (composite.Count > 0 ? composite.All(IsAtTarget) : registry.CheckTweakStatus(tweak)))
-                        status = "Scripts:PlaybookAtTarget";
-                    break;
-                case PlaybookStepType.Tweak:
-                    var customTweak = custom[step.ReferenceId[7..]];
-                    target = $"{customTweak.RegistryPath} · {customTweak.RegistryKey}";
-                    if (step.TargetEnabled && registry.IsValueSet(customTweak.RegistryPath, customTweak.RegistryKey,
-                            RegistryService.ParseData(customTweak.ValueType, customTweak.Data, out _)))
-                        status = "Scripts:PlaybookAtTarget";
-                    break;
-                case PlaybookStepType.Winget:
-                    target = step.WingetId;
-                    break;
-                case PlaybookStepType.Dns:
-                    target = adapters.Count == 0 ? L.Get("Scripts:PlaybookDnsTarget")
-                        : $"{string.Join(", ", adapters.Select(adapter => adapter.Alias))} ← {step.Data}";
-                    if (adapters.Count == 0) status = "Scripts:PlaybookSkipped";
-                    break;
+                switch (step.Type)
+                {
+                    case PlaybookStepType.Device:
+                        if (devices is null) break;
+                        var device = MatchDevice(devices, step.ReferenceId, step.Name, step.Data);
+                        state = device is null ? PlaybookPreviewState.Unavailable
+                            : device.Problem == (step.TargetEnabled ? 0 : 22) ? PlaybookPreviewState.AtTarget : PlaybookPreviewState.Change;
+                        values.Add(new(device?.Id ?? step.ReferenceId,
+                            device is null ? missing : device.IsDisabled ? L.Get("Maintenance:Disabled")
+                                : device.Problem == 0 ? L.Get("Scripts:PlaybookEnable") : unknown,
+                            L.Get(step.TargetEnabled ? "Scripts:PlaybookEnable" : "Maintenance:Disabled")));
+                        break;
+                    case PlaybookStepType.Registry:
+                        using (var key = Registry.LocalMachine.OpenSubKey($@"SYSTEM\CurrentControlSet\Enum\{step.ReferenceId}"))
+                        {
+                            if (key is null)
+                            {
+                                state = PlaybookPreviewState.Unavailable;
+                                detail = step.ReferenceId;
+                            }
+                            else
+                                state = CompareRegistry(ParseRegistryData(step.Data).Select(value => ToChange(value)!), restore: false);
+                        }
+                        break;
+                    case PlaybookStepType.Service:
+                        if (services is null) break;
+                        var service = services.FirstOrDefault(item => item.Name == step.ReferenceId);
+                        state = service is not { CanChange: true } ? PlaybookPreviewState.Unavailable
+                            : service.Start.ToString(CultureInfo.InvariantCulture) == step.Data ? PlaybookPreviewState.AtTarget
+                            : PlaybookPreviewState.Change;
+                        if (service is { Exists: true, CanChange: false }) detail = service.Explanation;
+                        values.Add(new(step.ReferenceId, service is { Exists: true }
+                            ? ServiceStartLabel(service.Start.ToString(CultureInfo.InvariantCulture)) : missing, ServiceStartLabel(step.Data)));
+                        break;
+                    case PlaybookStepType.Tweak when step.ReferenceId.StartsWith("builtin:", StringComparison.OrdinalIgnoreCase):
+                        var tweak = builtIn[step.ReferenceId[8..]];
+                        if (!TweakService.BuildAllows(tweak, step.TargetEnabled))
+                        {
+                            state = PlaybookPreviewState.Unavailable;
+                            break;
+                        }
+                        detail = TweakService.ConflictReason(tweak, step.TargetEnabled);
+                        if (detail.Length > 0)
+                        {
+                            state = PlaybookPreviewState.Unavailable;
+                            break;
+                        }
+                        var composite = tweak.Id == "disable_windows_ai_policies" && step.TargetEnabled
+                            ? TweakService.WindowsAiChanges() : TweakService.GetCompositeRegistryChanges(tweak.Id);
+                        if (composite.Count > 0)
+                        {
+                            var changes = step.TargetEnabled ? composite
+                                : composite.Where(change => registry.HasBackup(change.KeyPath, change.ValueName)).ToArray();
+                            state = changes.Count == 0 ? PlaybookPreviewState.AtTarget : CompareRegistry(changes, !step.TargetEnabled);
+                        }
+                        else if (tweak.Type == TweakType.Registry && tweak.Id is not ("disable_hibernation" or "disable_sysmain" or "disable_windows_search"))
+                            state = CompareRegistry([new(tweak.RegistryPath, tweak.RegistryKey, tweak.EnabledValue,
+                                tweak.EnabledValue is null ? RegistryValueKind.String : RegistryService.GetValueKind(tweak.EnabledValue))],
+                                !step.TargetEnabled);
+                        break;
+                    case PlaybookStepType.Tweak:
+                        var customTweak = custom[step.ReferenceId[7..]];
+                        var value = RegistryService.ParseData(customTweak.ValueType, customTweak.Data, out var kind);
+                        state = CompareRegistry([new(customTweak.RegistryPath, customTweak.RegistryKey, value, kind)], !step.TargetEnabled);
+                        break;
+                    case PlaybookStepType.Winget:
+                        state = installed is null ? PlaybookPreviewState.Unknown
+                            : installed.Contains(step.WingetId, step.WingetSource) ? PlaybookPreviewState.AtTarget : PlaybookPreviewState.Change;
+                        var packageLabel = step.WingetSource is null ? step.WingetId : $"{step.WingetId} ({step.WingetSource})";
+                        values.Add(new(packageLabel, state switch
+                        {
+                            PlaybookPreviewState.AtTarget => L.Get("Scripts:PlaybookPreviewInstalled"),
+                            PlaybookPreviewState.Change => L.Get("Scripts:PlaybookPreviewPackageNotDetected"),
+                            _ => unknown
+                        }, L.Get("Scripts:PlaybookPreviewInstalled")));
+                        break;
+                    case PlaybookStepType.Dns:
+                        if (adapters is null) break;
+                        detail = adapters.Count == 0 ? L.Get("Scripts:PlaybookDnsTarget")
+                            : $"{string.Join(", ", adapters.Select(adapter => adapter.Alias))} → {step.Data}";
+                        if (adapters.Count == 0) state = PlaybookPreviewState.Unavailable;
+                        break;
+                }
             }
-            lines[index] += $" — {L.Get(status)}{(target.Length == 0 ? string.Empty : $" ({target})")}";
-        }
-        return preflight with { Lines = lines };
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or SecurityException
+                or ArgumentException or FormatException or OverflowException or JsonException)
+            {
+                System.Diagnostics.Debug.WriteLine(ex);
+                state = PlaybookPreviewState.Unknown;
+            }
+            rows.Add(new(index, preflight.Lines[index], state, values, detail));
 
-        bool IsAtTarget(RegistryValueChange change) => change.Value is null
-            ? registry.GetRegistryValue(change.KeyPath, change.ValueName) is null
-            : registry.IsValueSet(change.KeyPath, change.ValueName, change.Value);
+            PlaybookPreviewState CompareRegistry(IEnumerable<RegistryValueChange> changes, bool restore)
+            {
+                var result = PlaybookPreviewState.AtTarget;
+                foreach (var change in changes)
+                {
+                    var current = registry.ReadValue(change.KeyPath, change.ValueName);
+                    var desired = restore ? registry.ReadOriginalValue(change.KeyPath, change.ValueName) : change;
+                    values.Add(new($"{change.KeyPath} · {change.ValueName}", FormatValue(current), desired is null
+                        ? L.Get("Scripts:PlaybookPreviewNoBackup") : FormatValue(desired)));
+                    if (desired is null) result = PlaybookPreviewState.Unavailable;
+                    else if (result != PlaybookPreviewState.Unavailable && !RegistryService.MatchesValue(current, desired))
+                    {
+                        var expected = restore ? registry.LastVerifiedWrite(change.KeyPath, change.ValueName) ?? change : null;
+                        result = expected is not null && !RegistryService.MatchesValue(current, expected)
+                            ? PlaybookPreviewState.Unavailable : PlaybookPreviewState.Change;
+                        if (result == PlaybookPreviewState.Unavailable)
+                            detail = L.Get("Scripts:PlaybookPreviewRestoreConflict");
+                    }
+                }
+                return result;
+            }
+        }
+        return preflight with { Steps = rows };
+
+        string FormatValue(RegistryValueChange change)
+        {
+            if (change.Value is null) return missing;
+            var value = change.Value switch
+            {
+                byte[] bytes => Convert.ToHexString(bytes.AsSpan(0, Math.Min(bytes.Length, 64))) + (bytes.Length > 64 ? "…" : ""),
+                string[] strings => string.Join(" · ", strings),
+                _ => Convert.ToString(change.Value, CultureInfo.InvariantCulture) ?? string.Empty
+            };
+            if (value.Length > 512) value = value[..512] + "…";
+            return $"{value} ({change.Kind})";
+        }
+
+        static string ServiceStartLabel(string mode) => mode switch
+        {
+            "2" => L.Get("Maintenance:Automatic"),
+            "3" => L.Get("Maintenance:Manual"),
+            "4" => L.Get("Maintenance:Disabled"),
+            _ => mode
+        };
+    }
+
+    private static async Task<IReadOnlyList<T>?> ReadPreviewInventoryAsync<T>(Func<Task<IReadOnlyList<T>>> read)
+    {
+        try { return await read(); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException
+            or System.ComponentModel.Win32Exception or JsonException)
+        {
+            System.Diagnostics.Debug.WriteLine(ex);
+            return null;
+        }
+    }
+
+    internal static Playbook? SelectSteps(Playbook playbook, string selection)
+    {
+        if (selection.Length != playbook.Steps.Count || !selection.Contains('1')
+            || selection.Any(bit => bit is not ('0' or '1'))) return null;
+
+        return new Playbook
+        {
+            Id = playbook.Id,
+            Name = playbook.Name,
+            Description = playbook.Description,
+            Steps = playbook.Steps.Where((_, index) => selection[index] == '1').ToList()
+        };
     }
 
     internal static PnpDeviceInfo? MatchDevice(IReadOnlyList<PnpDeviceInfo> devices, string id, string name, string deviceClass)
@@ -419,7 +542,7 @@ public sealed class PlaybookService
     public PlaybookPackage Inspect(string path)
     {
         var file = new FileInfo(path);
-        if (!file.Exists || file.Length > 10 * 1024 * 1024) throw new InvalidDataException(L.Get("Scripts:PlaybookInvalid"));
+        if (file.Length > 10 * 1024 * 1024) throw new InvalidDataException(L.Get("Scripts:PlaybookInvalid"));
         PlaybookPackage? package;
         try { package = JsonSerializer.Deserialize<PlaybookPackage>(File.ReadAllText(path)); }
         catch (JsonException) { throw new InvalidDataException(L.Get("Scripts:PlaybookInvalid")); }
@@ -501,7 +624,7 @@ public sealed class PlaybookService
                     {
                         Name = step.Name,
                         WingetId = step.WingetId
-                    })),
+                    }, source: step.WingetSource)),
                     PlaybookStepType.Script when IsBuiltInScript(step) => await ExecuteBuiltInScript(step, value => details = value),
                     PlaybookStepType.Script => await ExecuteScript(step, scripts, value => details = value),
                     PlaybookStepType.Device => await ExecuteDevice(step, value => details = value),
@@ -561,15 +684,20 @@ public sealed class PlaybookService
         return completed;
     }
 
-    private static (Dictionary<string, PerformanceTweak> BuiltIn, Dictionary<string, CustomRegistryTweak> Custom, Dictionary<string, CustomScript> Scripts) LoadReferences()
+    private sealed record PlaybookReferences(
+        Dictionary<string, PerformanceTweak> BuiltIn,
+        Dictionary<string, CustomRegistryTweak> Custom,
+        Dictionary<string, CustomScript> Scripts);
+
+    private static PlaybookReferences LoadReferences(PlaybookPackage? package = null)
     {
         static Dictionary<string, T> ById<T>(IEnumerable<T> items, Func<T, string> id) => items
             .Where(item => !string.IsNullOrWhiteSpace(id(item)))
             .GroupBy(id, StringComparer.OrdinalIgnoreCase)
             .ToDictionary(group => group.Key, group => group.First(), StringComparer.OrdinalIgnoreCase);
-        return (BuiltInTweaks(),
-            ById(UserDataService.Instance.LoadCustomTweaks(), tweak => tweak.Id),
-            ById(UserDataService.Instance.LoadCustomScripts(), script => script.Id));
+        return new(BuiltInTweaks(),
+            ById(UserDataService.Instance.LoadCustomTweaks().Concat(package?.CustomTweaks ?? []), tweak => tweak.Id),
+            ById(UserDataService.Instance.LoadCustomScripts().Concat(package?.CustomScripts ?? []), script => script.Id));
     }
 
     private static Dictionary<string, PerformanceTweak> BuiltInTweaks()

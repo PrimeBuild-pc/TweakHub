@@ -1072,7 +1072,7 @@ Removal cannot be undone from TweakHub. A removed device comes back only when Wi
   <data name="InventoryReport" xml:space="preserve"><value>Scan results</value></data>
   <data name="InventoryStorageDescription" xml:space="preserve"><value>Check CompactOS, free space, TRIM notifications and reserved storage on the Windows drive. The full scan needs administrator access.</value></data>
   <data name="InventoryGraphicsDescription" xml:space="preserve"><value>See the graphics adapters detected by Windows. In Graphics settings, select an app to choose its GPU or adjust windowed optimizations.</value></data>
-  <data name="InventoryAppsDescription" xml:space="preserve"><value>Inspect packaged Windows apps by scope. Use Windows settings to manage an app for the current account.</value></data>
+  <data name="InventoryAppsDescription" xml:space="preserve"><value>Manage packaged apps for your account. Hold Ctrl or Shift to select multiple supported apps. Provisioned apps are shown separately.</value></data>
   <data name="InventoryGraphicsSettings" xml:space="preserve"><value>Open Windows graphics settings</value></data>
   <data name="InventoryAppsSettings" xml:space="preserve"><value>Open installed apps</value></data>
   <data name="InventoryProvisionedHint" xml:space="preserve"><value>Select the button above to scan the packages staged for new accounts. This scan needs administrator access.</value></data>
@@ -1082,7 +1082,18 @@ Removal cannot be undone from TweakHub. A removed device comes back only when Wi
   <data name="InventoryReserved" xml:space="preserve"><value>Reserved storage</value></data>
   <data name="InventoryCompressConfirm" xml:space="preserve"><value>Turn on CompactOS to save space by compressing Windows system files. This operation may take time.</value></data>
   <data name="InventoryDecompressConfirm" xml:space="preserve"><value>Turn off CompactOS to decompress Windows system files. Make sure the system drive has enough free space.</value></data>
-  <data name="InventoryAppProtected" xml:space="preserve"><value>Windows marks this package as non-removable.</value></data>
+  <data name="InventoryAppProtected" xml:space="preserve"><value>Protected</value></data>
   <data name="InventoryAppScope" xml:space="preserve"><value>Uninstalling in Windows settings affects this account. Reinstallation depends on the package source, such as Microsoft Store or your organization.</value></data>
   <data name="InventoryLoading" xml:space="preserve"><value>Reading Windows configuration…</value></data>
+  <data name="InventoryAppReady" xml:space="preserve"><value>Supports removal</value></data>
+  <data name="InventoryAppUseSettings" xml:space="preserve"><value>Manage in Windows Settings</value></data>
+  <data name="InventoryAppLocalAvailable" xml:space="preserve"><value>Not installed · Local restore available</value></data>
+  <data name="InventoryAppStoreAvailable" xml:space="preserve"><value>Not installed · See Microsoft Store</value></data>
+  <data name="InventoryAppRemove" xml:space="preserve"><value>Remove selected apps</value></data>
+  <data name="InventoryAppRemoveConfirm" xml:space="preserve"><value>Remove these apps from {0}? Local app data may be lost.&#10;&#10;{1}</value></data>
+  <data name="InventoryAppRestore" xml:space="preserve"><value>Restore local app</value></data>
+  <data name="InventoryAppStore" xml:space="preserve"><value>Open in Microsoft Store</value></data>
+  <data name="InventoryAppRemoved" xml:space="preserve"><value>Removed</value></data>
+  <data name="InventoryAppRestored" xml:space="preserve"><value>Restored</value></data>
+  <data name="InventoryAppNotCompleted" xml:space="preserve"><value>Could not complete the change</value></data>
 </root>

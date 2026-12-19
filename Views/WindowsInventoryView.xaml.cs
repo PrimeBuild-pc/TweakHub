@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.IO;
+using System.Security.Principal;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
@@ -14,10 +15,17 @@ internal enum WindowsInventoryKind { Storage, Graphics, Apps }
 public partial class WindowsInventoryView : UserControl
 {
     private readonly WindowsInventoryKind _kind;
+    private readonly Dictionary<string, WindowsAppPackage> _removedApps = new(StringComparer.OrdinalIgnoreCase);
+    private bool _busy;
 
-    public sealed record InstalledPackage(string Name, string Version, string PackageFamilyName, bool NonRemovable)
+    private sealed record AppRow(WindowsAppPackage? Installed, WindowsAppCatalogEntry? Catalog, WindowsAppPackage? Recovery)
     {
-        public string Display => $"{Name} · {Version}";
+        public string Name => Catalog?.Name ?? Installed!.Name;
+
+        public string Display => Installed is { } package
+            ? $"{Name} · {package.Version} · {L.Get(package.Protected ? "Devices:InventoryAppProtected"
+                : package.CanRemove ? "Devices:InventoryAppReady" : "Devices:InventoryAppUseSettings")}"
+            : $"{Name} · {L.Get(Recovery is null ? "Devices:InventoryAppStoreAvailable" : "Devices:InventoryAppLocalAvailable")}";
     }
 
     internal WindowsInventoryView(WindowsInventoryKind kind)
@@ -38,6 +46,7 @@ public partial class WindowsInventoryView : UserControl
                 PackageLists.Visibility = Visibility.Visible;
                 ReportText.Visibility = Visibility.Collapsed;
                 ProvisionedButton.Visibility = SelectedAppButton.Visibility = SettingsButton.Visibility = Visibility.Visible;
+                RemoveAppsButton.Visibility = RestoreAppButton.Visibility = StoreAppButton.Visibility = Visibility.Visible;
                 SettingsButton.Content = L.Get("Devices:InventoryAppsSettings");
                 ProvisionedApps.Text = L.Get("Devices:InventoryProvisionedHint");
                 break;
@@ -60,20 +69,27 @@ public partial class WindowsInventoryView : UserControl
                 ReportText.Text = string.Join(Environment.NewLine, gpus.DefaultIfEmpty(L.Get("Devices:InventoryEmpty")));
                 break;
             case WindowsInventoryKind.Apps:
-                const string script = """
-                    $apps = @(Get-AppxPackage -ErrorAction Stop | Where-Object { -not $_.IsFramework -and -not $_.IsResourcePackage } |
-                        Sort-Object Name | ForEach-Object {
-                            [pscustomobject]@{ Name = $_.Name; Version = [string]$_.Version
-                                PackageFamilyName = $_.PackageFamilyName; NonRemovable = [bool]$_.NonRemovable }
-                        })
-                    ConvertTo-Json -InputObject $apps -Compress
-                    """;
-                var output = await RunAsync(script + PowerShellService.AsciiJson);
-                CurrentApps.ItemsSource = JsonSerializer.Deserialize<InstalledPackage[]>(output) ?? [];
-                if (CurrentApps.Items.Count == 0) StatusText.Text = L.Get("Devices:InventoryEmpty");
+                await LoadAppsAsync();
                 break;
         }
     });
+
+    private async Task LoadAppsAsync()
+    {
+        var installed = await WindowsAppsService.ListAsync();
+        var rows = installed.Select(package => new AppRow(package, package.Catalog, null)).ToList();
+        foreach (var entry in WindowsAppsService.Catalog)
+        {
+            if (installed.Any(package => package.Family.Equals(entry.Family, StringComparison.OrdinalIgnoreCase)))
+            {
+                _removedApps.Remove(entry.Family);
+                continue;
+            }
+            var recovery = _removedApps.GetValueOrDefault(entry.Family);
+            rows.Add(new(null, entry, File.Exists(recovery?.ManifestPath) ? recovery : null));
+        }
+        CurrentApps.ItemsSource = rows.OrderBy(row => row.Catalog is null).ThenBy(row => row.Name, StringComparer.CurrentCultureIgnoreCase);
+    }
 
     private async Task LoadStorageAsync()
     {
@@ -127,19 +143,66 @@ public partial class WindowsInventoryView : UserControl
 
     private void CurrentApps_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        var package = CurrentApps.SelectedItem as InstalledPackage;
-        SelectedAppButton.IsEnabled = package is { NonRemovable: false } && package.PackageFamilyName.Length > 0;
-        StatusText.Text = package is null ? string.Empty : L.Get(package.NonRemovable
-            ? "Devices:InventoryAppProtected" : "Devices:InventoryAppScope");
+        var selected = CurrentApps.SelectedItems.Cast<AppRow>().ToArray();
+        var single = selected.Length == 1 ? selected[0] : null;
+        SelectedAppButton.IsEnabled = single?.Installed is { Protected: false, Family.Length: > 0 };
+        RemoveAppsButton.IsEnabled = selected.Length > 0 && selected.All(row => row.Installed?.CanRemove == true);
+        RestoreAppButton.IsEnabled = single?.Recovery is not null;
+        StoreAppButton.IsEnabled = single is { Installed: null, Catalog: not null };
     }
+
+    private async void RemoveApps_Click(object sender, RoutedEventArgs e)
+    {
+        var selected = CurrentApps.SelectedItems.Cast<AppRow>().ToArray();
+        if (selected.Length == 0 || selected.Any(row => row.Installed?.CanRemove != true)) return;
+        var packages = selected.Select(row => row.Installed!).DistinctBy(package => package.Family).ToArray();
+        var title = L.Get("Devices:InventoryAppRemove");
+        using var identity = WindowsIdentity.GetCurrent();
+        var names = string.Join(Environment.NewLine, packages.Select(package => $"• {package.Catalog!.Name} · {package.Version}"));
+        if (!await AppDialog.ConfirmAsync(Window.GetWindow(this), title, L.Format("Devices:InventoryAppRemoveConfirm", identity.Name, names),
+                title, L.Get("UI:Cancel"), DialogKind.Warning)) return;
+        await ShowProgressAsync(async () =>
+        {
+            // Keep the verified identities in memory before starting, even if a timeout interrupts the batch.
+            foreach (var package in packages) _removedApps[package.Family] = package;
+            WindowsAppChange[] results;
+            try { results = await WindowsAppsService.RemoveAsync(packages); }
+            finally { await LoadAppsAsync(); }
+            var lines = packages.Select(package =>
+                FormatAppChange(package.Catalog!.Name, results.FirstOrDefault(result => result.Family == package.Family), "Devices:InventoryAppRemoved"));
+            await AppDialog.ShowAsync(Window.GetWindow(this), title, string.Join(Environment.NewLine, lines));
+        });
+    }
+
+    private async void RestoreApp_Click(object sender, RoutedEventArgs e)
+    {
+        if (CurrentApps.SelectedItems.Count != 1 || CurrentApps.SelectedItem is not AppRow { Recovery: { } recovery } row) return;
+        await ShowProgressAsync(async () =>
+        {
+            WindowsAppChange result;
+            try { result = await WindowsAppsService.RestoreAsync(recovery); }
+            finally { await LoadAppsAsync(); }
+            StatusText.Text = FormatAppChange(row.Name, result, "Devices:InventoryAppRestored");
+        });
+    }
+
+    private async void StoreApp_Click(object sender, RoutedEventArgs e)
+    {
+        if (CurrentApps.SelectedItems.Count == 1 && CurrentApps.SelectedItem is AppRow { Installed: null, Catalog: { } entry })
+            await OpenSettingsAsync($"ms-windows-store://pdp/?ProductId={entry.ProductId}");
+    }
+
+    private static string FormatAppChange(string name, WindowsAppChange? result, string successKey) =>
+        $"{name} · {L.Get(result?.Success == true ? successKey : "Devices:InventoryAppNotCompleted")}"
+        + (string.IsNullOrEmpty(result?.Detail) ? "" : $" · {result.Detail}");
 
     private async void Settings_Click(object sender, RoutedEventArgs e) => await OpenSettingsAsync(
         _kind == WindowsInventoryKind.Graphics ? "ms-settings:display-advancedgraphics" : "ms-settings:appsfeatures");
 
     private async void SelectedApp_Click(object sender, RoutedEventArgs e)
     {
-        if (CurrentApps.SelectedItem is InstalledPackage { NonRemovable: false } package && package.PackageFamilyName.Length > 0)
-            await OpenSettingsAsync("ms-settings:appsfeatures-app?" + Uri.EscapeDataString(package.PackageFamilyName));
+        if (CurrentApps.SelectedItems.Count == 1 && CurrentApps.SelectedItem is AppRow { Installed: { Protected: false, Family.Length: > 0 } package })
+            await OpenSettingsAsync("ms-settings:appsfeatures-app?" + Uri.EscapeDataString(package.Family));
     }
 
     private async Task OpenSettingsAsync(string uri)
@@ -150,6 +213,8 @@ public partial class WindowsInventoryView : UserControl
 
     private async Task ShowProgressAsync(Func<Task> action)
     {
+        if (_busy) return;
+        _busy = true;
         Actions.IsEnabled = false;
         StatusText.Text = string.Empty;
         Loading.Show(L.Get("Devices:InventoryLoading"));
@@ -162,6 +227,7 @@ public partial class WindowsInventoryView : UserControl
         {
             Loading.Hide();
             Actions.IsEnabled = true;
+            _busy = false;
         }
     }
 

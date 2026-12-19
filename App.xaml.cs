@@ -25,6 +25,7 @@ public partial class App : Application
 
     /// <summary>Fingerprint of the playbook the user confirmed before the restart; a different one is confirmed again.</summary>
     public static string? StartupPlaybookFingerprint { get; set; }
+    internal static string? StartupPlaybookSelection { get; set; }
 
     /// <summary>Starts TweakHub again as administrator and closes this instance; false when UAC is declined.</summary>
     public static bool RestartElevated(params string[] arguments)
@@ -84,6 +85,8 @@ public partial class App : Application
 
         if (arguments is ["--run-playbook", var playbookId, var fingerprint])
             (StartupPlaybookId, StartupPlaybookFingerprint) = (playbookId, fingerprint);
+        else if (restarting && arguments is ["--run-playbook", var selectedId, var selectedFingerprint, var selection])
+            (StartupPlaybookId, StartupPlaybookFingerprint, StartupPlaybookSelection) = (selectedId, selectedFingerprint, selection);
         if (Environment.OSVersion.Version.Build < 22000)
         {
             MessageBox.Show(L.Get("UI:WindowsVersionMessage"), L.Get("UI:WindowsVersionTitle"), MessageBoxButton.OK, MessageBoxImage.Error);

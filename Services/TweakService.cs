@@ -942,7 +942,7 @@ namespace TweakHub.Services
             return result;
         }
 
-        private static bool BuildAllows(PerformanceTweak tweak, bool enable) =>
+        internal static bool BuildAllows(PerformanceTweak tweak, bool enable) =>
             tweak.Applicability is not { } support || support.Supports(Environment.OSVersion.Version.Build) ||
             !enable && HasBackup(tweak);
 

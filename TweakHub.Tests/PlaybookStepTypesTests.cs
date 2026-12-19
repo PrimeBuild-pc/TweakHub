@@ -45,6 +45,35 @@ public class PlaybookStepTypesTests
         }
     }
 
+    [Test]
+    public void ReviewSelectionPreservesOrderAndDoesNotChangeTheSavedPlaybook()
+    {
+        var saved = EverySection();
+        var selected = PlaybookService.SelectSteps(saved, "010011")!;
+
+        Assert.That(selected.Id, Is.EqualTo(saved.Id));
+        Assert.That(selected.Steps, Is.EqualTo(new[] { saved.Steps[1], saved.Steps[4], saved.Steps[5] }));
+        Assert.That(saved.Steps, Has.Count.EqualTo(6));
+    }
+
+    [TestCase("000000")]
+    [TestCase("10101")]
+    [TestCase("10000x")]
+    public void ReviewSelectionRejectsEmptyOrInvalidSelections(string selection)
+    {
+        Assert.That(PlaybookService.SelectSteps(EverySection(), selection), Is.Null);
+    }
+
+    [Test]
+    public void ReviewComparesRegistryDataAndKindIncludingAbsence()
+    {
+        var current = new RegistryValueChange(@"HKCU\Software\Test", "Value", 1);
+        Assert.That(RegistryService.MatchesValue(current, current with { Value = 1u }), Is.True);
+        Assert.That(RegistryService.MatchesValue(current, current with { Kind = Microsoft.Win32.RegistryValueKind.QWord }), Is.False);
+        Assert.That(RegistryService.MatchesValue(current, current with { Value = null }), Is.False);
+        Assert.That(RegistryService.MatchesValue(current with { Value = null }, current with { Value = null }), Is.True);
+    }
+
     [TestCase(PlaybookStepType.TweakCheck, "NotACheck", "")]
     [TestCase(PlaybookStepType.SecurityFix, "BitLocker", "")]
     [TestCase(PlaybookStepType.WindowsUpdate, "Custom", "")]

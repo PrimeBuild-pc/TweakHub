@@ -1072,7 +1072,7 @@ SHA-256: {3}
   <data name="InventoryReport" xml:space="preserve"><value>Результаты сканирования</value></data>
   <data name="InventoryStorageDescription" xml:space="preserve"><value>Проверьте CompactOS, свободное место, уведомления TRIM и резерв хранилища. Для полной проверки нужны права администратора.</value></data>
   <data name="InventoryGraphicsDescription" xml:space="preserve"><value>Посмотрите, какие видеоадаптеры обнаружила Windows. В параметрах графики можно выбрать GPU и оптимизацию оконного режима для приложения.</value></data>
-  <data name="InventoryAppsDescription" xml:space="preserve"><value>Просмотрите пакетные приложения Windows по области установки. Приложениями текущей учётной записи можно управлять в параметрах Windows.</value></data>
+  <data name="InventoryAppsDescription" xml:space="preserve"><value>Управляйте пакетными приложениями своей учётной записи. Чтобы выбрать несколько поддерживаемых приложений, удерживайте Ctrl или Shift. Подготовленные приложения показаны отдельно.</value></data>
   <data name="InventoryGraphicsSettings" xml:space="preserve"><value>Открыть параметры графики Windows</value></data>
   <data name="InventoryAppsSettings" xml:space="preserve"><value>Открыть установленные приложения</value></data>
   <data name="InventoryProvisionedHint" xml:space="preserve"><value>Нажмите кнопку выше, чтобы проверить пакеты для новых учётных записей. Нужны права администратора.</value></data>
@@ -1082,7 +1082,18 @@ SHA-256: {3}
   <data name="InventoryReserved" xml:space="preserve"><value>Зарезервированное хранилище</value></data>
   <data name="InventoryCompressConfirm" xml:space="preserve"><value>Включите CompactOS, чтобы освободить место за счёт сжатия системных файлов. Это может занять время.</value></data>
   <data name="InventoryDecompressConfirm" xml:space="preserve"><value>Отключите CompactOS, чтобы распаковать системные файлы. Убедитесь, что на системном диске достаточно места.</value></data>
-  <data name="InventoryAppProtected" xml:space="preserve"><value>Windows помечает этот пакет как неудаляемый.</value></data>
+  <data name="InventoryAppProtected" xml:space="preserve"><value>Защищено</value></data>
   <data name="InventoryAppScope" xml:space="preserve"><value>Удаление в параметрах Windows затрагивает эту учётную запись. Возможность переустановки зависит от источника пакета, например Microsoft Store или вашей организации.</value></data>
   <data name="InventoryLoading" xml:space="preserve"><value>Чтение конфигурации Windows…</value></data>
+  <data name="InventoryAppReady" xml:space="preserve"><value>Можно удалить</value></data>
+  <data name="InventoryAppUseSettings" xml:space="preserve"><value>Открыть параметры Windows</value></data>
+  <data name="InventoryAppLocalAvailable" xml:space="preserve"><value>Не установлено · Доступно локальное восстановление</value></data>
+  <data name="InventoryAppStoreAvailable" xml:space="preserve"><value>Не установлено · См. Microsoft Store</value></data>
+  <data name="InventoryAppRemove" xml:space="preserve"><value>Удалить выбранные приложения</value></data>
+  <data name="InventoryAppRemoveConfirm" xml:space="preserve"><value>Удалить эти приложения из учётной записи {0}? Локальные данные приложений могут быть потеряны.&#10;&#10;{1}</value></data>
+  <data name="InventoryAppRestore" xml:space="preserve"><value>Восстановить локальное приложение</value></data>
+  <data name="InventoryAppStore" xml:space="preserve"><value>Открыть в Microsoft Store</value></data>
+  <data name="InventoryAppRemoved" xml:space="preserve"><value>Удалено</value></data>
+  <data name="InventoryAppRestored" xml:space="preserve"><value>Восстановлено</value></data>
+  <data name="InventoryAppNotCompleted" xml:space="preserve"><value>Не удалось завершить изменение</value></data>
 </root>

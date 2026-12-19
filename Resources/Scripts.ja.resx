@@ -772,7 +772,30 @@
   <data name="PlaybookLogError" xml:space="preserve"><value>プレイブックのログを保存できませんでした: {0}</value></data>
   <data name="PlaybookRestorePointPrompt" xml:space="preserve"><value>プレイブックの最初の手順の前に Windows の復元ポイントを作成しますか？</value></data>
   <data name="PlaybookSkipRestorePoint" xml:space="preserve"><value>復元ポイントなしで続行</value></data>
-  <data name="PlaybookWillRun" xml:space="preserve"><value>実行予定</value></data>
+  <data name="PlaybookPreviewChange" xml:space="preserve"><value>変更あり</value></data>
   <data name="PlaybookDnsTarget" xml:space="preserve"><value>使用可能なネットワークアダプター</value></data>
   <data name="PlaybookAtTarget" xml:space="preserve"><value>設定済み</value></data>
+  <data name="PlaybookReviewTitle" xml:space="preserve"><value>{0} を確認</value></data>
+  <data name="PlaybookReviewHint" xml:space="preserve"><value>現在値 → 目標値。今回の実行でスキップする手順はチェックを外してください。</value></data>
+  <data name="PlaybookReviewDifferences" xml:space="preserve"><value>差分のみ</value></data>
+  <data name="PlaybookReviewNoDifferences" xml:space="preserve"><value>確認した状態はすべて目標と一致しています。</value></data>
+  <data name="PlaybookReviewSelection" xml:space="preserve"><value>{1} 件中 {0} 件を選択</value></data>
+  <data name="PlaybookPreviewUnknown" xml:space="preserve"><value>不明</value></data>
+  <data name="PlaybookPreviewMissing" xml:space="preserve"><value>なし</value></data>
+  <data name="PlaybookPreviewNoBackup" xml:space="preserve"><value>この PC にバックアップがありません</value></data>
+  <data name="PlaybookPreviewRestoreConflict" xml:space="preserve"><value>現在の値が最後に記録された書き込み値と異なります。</value></data>
+  <data name="PlaybookPreviewInstalled" xml:space="preserve"><value>インストール済み</value></data>
+  <data name="PlaybookPreviewPackageNotDetected" xml:space="preserve"><value>検出されませんでした</value></data>
+  <data name="PlaybookPreviewUnavailable" xml:space="preserve"><value>この PC では利用できません</value></data>
+  <data name="PlaybookPreviewUnknownEffect" xml:space="preserve"><value>影響を事前に判定できません</value></data>
+  <data name="PlaybookWingetSearch" xml:space="preserve"><value>WinGet で検索</value></data>
+  <data name="PlaybookWingetSearchQuery" xml:space="preserve"><value>パッケージ名または ID</value></data>
+  <data name="PlaybookWingetSearchButton" xml:space="preserve"><value>検索</value></data>
+  <data name="PlaybookWingetSearchResults" xml:space="preserve"><value>検索結果</value></data>
+  <data name="PlaybookWingetSearchBusy" xml:space="preserve"><value>WinGet を検索中…</value></data>
+  <data name="PlaybookWingetSearchEmpty" xml:space="preserve"><value>一致するパッケージがありません。</value></data>
+  <data name="PlaybookWingetSearchFailed" xml:space="preserve"><value>WinGet を検索できませんでした。WinGet が利用可能か確認して再試行してください。</value></data>
+  <data name="PlaybookWingetSearchAdd" xml:space="preserve"><value>プレイブックに追加</value></data>
+  <data name="PlaybookWingetSearchPublisher" xml:space="preserve"><value>発行元: {0}</value></data>
+  <data name="PlaybookWingetSearchSource" xml:space="preserve"><value>ソース: {0}</value></data>
 </root>

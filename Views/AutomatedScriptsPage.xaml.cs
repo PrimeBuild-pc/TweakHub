@@ -176,9 +176,16 @@ namespace TweakHub.Views
                 {
                     // playbooks.json can change while UAC is open: run unasked only what the user confirmed.
                     if (_playbooks.FirstOrDefault(playbook => playbook.Id == id) is { } playbook)
-                        await RunPlaybookAsync(playbook, confirmed: PlaybookService.Fingerprint(playbook) == App.StartupPlaybookFingerprint);
+                    {
+                        var selected = App.StartupPlaybookSelection is { } selection
+                            ? PlaybookService.SelectSteps(playbook, selection) : playbook;
+                        if (selected is not null && PlaybookService.Fingerprint(selected) == App.StartupPlaybookFingerprint)
+                            await RunPlaybookAsync(selected, confirmed: true);
+                        else
+                            await RunPlaybookAsync(playbook, confirmed: false);
+                    }
                 }
-                finally { App.StartupPlaybookFingerprint = null; }
+                finally { (App.StartupPlaybookFingerprint, App.StartupPlaybookSelection) = (null, null); }
                 if (Application.Current.MainWindow is MainWindow main) await main.RunDeferredStartupChecksAsync();
             };
         }
@@ -336,8 +343,17 @@ namespace TweakHub.Views
 
         private async Task RunPlaybookCoreAsync(Playbook playbook, bool confirmed)
         {
+            var selection = string.Empty;
+            if (!confirmed)
+            {
+                var review = new PlaybookReviewDialog(playbook) { Owner = Window.GetWindow(this) };
+                if (review.ShowDialog() != true) return;
+                selection = review.Selection;
+                playbook = PlaybookService.SelectSteps(playbook, selection)!;
+            }
+
             PlaybookPreflight preflight;
-            try { preflight = confirmed ? PlaybookService.Instance.Preflight(playbook) : await PlaybookService.Instance.PreviewAsync(playbook); }
+            try { preflight = PlaybookService.Instance.Preflight(playbook); }
             catch (Exception ex)
             {
                 await AppDialog.ShowErrorAsync(Window.GetWindow(this), L.Get("Scripts:PlaybookCannotRun"), ex.Message);
@@ -351,15 +367,12 @@ namespace TweakHub.Views
             }
             if (!confirmed)
             {
-                var preview = string.Join(Environment.NewLine, preflight.Lines);
-                if (!await AppDialog.ConfirmAsync(Window.GetWindow(this), playbook.Name,
-                        L.Format("Scripts:PlaybookRunConfirmation", preview), L.Get("Scripts:Run"), L.Get("Scripts:Cancel"))) return;
                 // Several administrator steps would each ask for UAC: one elevated restart asks once.
                 if (preflight.AdministratorSteps > 1 && Elevation.CanRestartElevated
                     && await AppDialog.ConfirmAsync(Window.GetWindow(this), L.Get("Scripts:PlaybookElevateTitle"),
                         L.Format("Scripts:PlaybookElevateMessage", preflight.AdministratorSteps),
                         L.Get("Scripts:PlaybookElevateRestart"), L.Get("Scripts:PlaybookElevateContinue"), DialogKind.Shield)
-                    && App.RestartElevated("--run-playbook", playbook.Id, PlaybookService.Fingerprint(playbook)))
+                    && App.RestartElevated("--run-playbook", playbook.Id, PlaybookService.Fingerprint(playbook), selection))
                     return;
             }
 

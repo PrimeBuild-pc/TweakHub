@@ -772,7 +772,30 @@ Log: {2}</value>
   <data name="PlaybookLogError" xml:space="preserve"><value>Impossibile salvare il registro del playbook: {0}</value></data>
   <data name="PlaybookRestorePointPrompt" xml:space="preserve"><value>Vuoi creare un punto di ripristino di Windows prima del primo passaggio del playbook?</value></data>
   <data name="PlaybookSkipRestorePoint" xml:space="preserve"><value>Continua senza punto di ripristino</value></data>
-  <data name="PlaybookWillRun" xml:space="preserve"><value>Verrà eseguito</value></data>
+  <data name="PlaybookPreviewChange" xml:space="preserve"><value>Modifica rilevata</value></data>
   <data name="PlaybookDnsTarget" xml:space="preserve"><value>Schede di rete disponibili</value></data>
   <data name="PlaybookAtTarget" xml:space="preserve"><value>Già configurato</value></data>
+  <data name="PlaybookReviewTitle" xml:space="preserve"><value>Rivedi {0}</value></data>
+  <data name="PlaybookReviewHint" xml:space="preserve"><value>Attuale → Desiderato. Deseleziona i passaggi da saltare in questa esecuzione.</value></data>
+  <data name="PlaybookReviewDifferences" xml:space="preserve"><value>Solo differenze</value></data>
+  <data name="PlaybookReviewNoDifferences" xml:space="preserve"><value>Tutti gli stati verificati corrispondono già.</value></data>
+  <data name="PlaybookReviewSelection" xml:space="preserve"><value>{0} passaggi selezionati su {1}</value></data>
+  <data name="PlaybookPreviewUnknown" xml:space="preserve"><value>Sconosciuto</value></data>
+  <data name="PlaybookPreviewMissing" xml:space="preserve"><value>Assente</value></data>
+  <data name="PlaybookPreviewNoBackup" xml:space="preserve"><value>Nessun backup su questo PC</value></data>
+  <data name="PlaybookPreviewRestoreConflict" xml:space="preserve"><value>Il valore attuale differisce dall’ultima scrittura registrata.</value></data>
+  <data name="PlaybookPreviewInstalled" xml:space="preserve"><value>Installato</value></data>
+  <data name="PlaybookPreviewPackageNotDetected" xml:space="preserve"><value>Non rilevato</value></data>
+  <data name="PlaybookPreviewUnavailable" xml:space="preserve"><value>Non disponibile su questo PC</value></data>
+  <data name="PlaybookPreviewUnknownEffect" xml:space="preserve"><value>Effetti non determinabili in anticipo</value></data>
+  <data name="PlaybookWingetSearch" xml:space="preserve"><value>Cerca in WinGet</value></data>
+  <data name="PlaybookWingetSearchQuery" xml:space="preserve"><value>Nome o ID del pacchetto</value></data>
+  <data name="PlaybookWingetSearchButton" xml:space="preserve"><value>Cerca</value></data>
+  <data name="PlaybookWingetSearchResults" xml:space="preserve"><value>Risultati di ricerca</value></data>
+  <data name="PlaybookWingetSearchBusy" xml:space="preserve"><value>Ricerca in WinGet in corso…</value></data>
+  <data name="PlaybookWingetSearchEmpty" xml:space="preserve"><value>Nessun pacchetto corrispondente trovato.</value></data>
+  <data name="PlaybookWingetSearchFailed" xml:space="preserve"><value>Impossibile cercare in WinGet. Verifica che WinGet sia disponibile e riprova.</value></data>
+  <data name="PlaybookWingetSearchAdd" xml:space="preserve"><value>Aggiungi al playbook</value></data>
+  <data name="PlaybookWingetSearchPublisher" xml:space="preserve"><value>Editore: {0}</value></data>
+  <data name="PlaybookWingetSearchSource" xml:space="preserve"><value>Fonte: {0}</value></data>
 </root>

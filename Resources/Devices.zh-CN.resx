@@ -1072,7 +1072,7 @@ SHA-256：{3}
   <data name="InventoryReport" xml:space="preserve"><value>扫描结果</value></data>
   <data name="InventoryStorageDescription" xml:space="preserve"><value>检查 Windows 系统盘的 CompactOS、可用空间、TRIM 通知和保留存储。完整扫描需要管理员权限。</value></data>
   <data name="InventoryGraphicsDescription" xml:space="preserve"><value>查看 Windows 检测到的显示适配器。在“图形”设置中，可选择应用使用的 GPU 或调整窗口化优化。</value></data>
-  <data name="InventoryAppsDescription" xml:space="preserve"><value>按范围查看 Windows 打包应用。在 Windows 设置中管理当前账户的应用。</value></data>
+  <data name="InventoryAppsDescription" xml:space="preserve"><value>管理当前账户的打包应用。按住 Ctrl 或 Shift 可选择多个受支持的应用。预配应用将单独显示。</value></data>
   <data name="InventoryGraphicsSettings" xml:space="preserve"><value>打开 Windows 图形设置</value></data>
   <data name="InventoryAppsSettings" xml:space="preserve"><value>打开已安装的应用</value></data>
   <data name="InventoryProvisionedHint" xml:space="preserve"><value>选择上方按钮扫描为新账户预配的应用包。此扫描需要管理员权限。</value></data>
@@ -1082,7 +1082,18 @@ SHA-256：{3}
   <data name="InventoryReserved" xml:space="preserve"><value>保留存储</value></data>
   <data name="InventoryCompressConfirm" xml:space="preserve"><value>启用 CompactOS，通过压缩 Windows 系统文件节省空间。此操作可能需要一些时间。</value></data>
   <data name="InventoryDecompressConfirm" xml:space="preserve"><value>关闭 CompactOS 以解压缩 Windows 系统文件。请确保系统盘有足够的可用空间。</value></data>
-  <data name="InventoryAppProtected" xml:space="preserve"><value>Windows 将此包标记为不可删除。</value></data>
+  <data name="InventoryAppProtected" xml:space="preserve"><value>受保护</value></data>
   <data name="InventoryAppScope" xml:space="preserve"><value>在 Windows 设置中卸载只影响此账户。能否重新安装取决于应用包来源，例如 Microsoft Store 或你的组织。</value></data>
   <data name="InventoryLoading" xml:space="preserve"><value>正在读取 Windows 配置…</value></data>
+  <data name="InventoryAppReady" xml:space="preserve"><value>支持移除</value></data>
+  <data name="InventoryAppUseSettings" xml:space="preserve"><value>在 Windows 设置中管理</value></data>
+  <data name="InventoryAppLocalAvailable" xml:space="preserve"><value>未安装 · 可在本地恢复</value></data>
+  <data name="InventoryAppStoreAvailable" xml:space="preserve"><value>未安装 · 查看 Microsoft Store</value></data>
+  <data name="InventoryAppRemove" xml:space="preserve"><value>移除所选应用</value></data>
+  <data name="InventoryAppRemoveConfirm" xml:space="preserve"><value>要从 {0} 移除这些应用吗？应用的本地数据可能会丢失。&#10;&#10;{1}</value></data>
+  <data name="InventoryAppRestore" xml:space="preserve"><value>恢复本地应用</value></data>
+  <data name="InventoryAppStore" xml:space="preserve"><value>在 Microsoft Store 中打开</value></data>
+  <data name="InventoryAppRemoved" xml:space="preserve"><value>已移除</value></data>
+  <data name="InventoryAppRestored" xml:space="preserve"><value>已恢复</value></data>
+  <data name="InventoryAppNotCompleted" xml:space="preserve"><value>无法完成更改</value></data>
 </root>

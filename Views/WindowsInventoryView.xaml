@@ -22,6 +22,12 @@
                 <Button x:Name="SettingsButton" Click="Settings_Click" Margin="0,0,8,6" Visibility="Collapsed"/>
                 <Button x:Name="SelectedAppButton" Content="{loc:Loc Devices:InventorySelectedApp}" Click="SelectedApp_Click"
                         Margin="0,0,8,6" IsEnabled="False" Visibility="Collapsed"/>
+                <Button x:Name="RemoveAppsButton" Content="{loc:Loc Devices:InventoryAppRemove}" Click="RemoveApps_Click"
+                        Margin="0,0,8,6" IsEnabled="False" Visibility="Collapsed"/>
+                <Button x:Name="RestoreAppButton" Content="{loc:Loc Devices:InventoryAppRestore}" Click="RestoreApp_Click"
+                        Margin="0,0,8,6" IsEnabled="False" Visibility="Collapsed"/>
+                <Button x:Name="StoreAppButton" Content="{loc:Loc Devices:InventoryAppStore}" Click="StoreApp_Click"
+                        Margin="0,0,8,6" IsEnabled="False" Visibility="Collapsed"/>
             </WrapPanel>
             <TextBlock x:Name="StatusText" TextWrapping="Wrap" Margin="0,4,0,0" AutomationProperties.LiveSetting="Polite"/>
         </StackPanel>
@@ -39,7 +45,14 @@
             <TextBlock x:Name="CurrentHeading" Text="{loc:Loc Devices:InventoryCurrentUser}" TextWrapping="Wrap" Margin="0,0,8,8"/>
             <TextBlock x:Name="ProvisionedHeading" Grid.Column="1" Text="{loc:Loc Devices:InventoryProvisioned}" TextWrapping="Wrap" Margin="8,0,0,8"/>
             <ListBox x:Name="CurrentApps" Grid.Row="1" SelectionChanged="CurrentApps_SelectionChanged" Margin="0,0,8,0"
-                     DisplayMemberPath="Display" AutomationProperties.LabeledBy="{Binding ElementName=CurrentHeading}"/>
+                     SelectionMode="Extended" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     AutomationProperties.LabeledBy="{Binding ElementName=CurrentHeading}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Display}" TextWrapping="Wrap"/>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
             <TextBox x:Name="ProvisionedApps" Grid.Row="1" Grid.Column="1" IsReadOnly="True" TextWrapping="Wrap" Margin="8,0,0,0"
                      VerticalScrollBarVisibility="Auto" AutomationProperties.LabeledBy="{Binding ElementName=ProvisionedHeading}"/>
         </Grid>

@@ -1072,7 +1072,7 @@ Tej czynności nie można cofnąć w TweakHub. Usunięte urządzenie pojawi się
   <data name="InventoryReport" xml:space="preserve"><value>Wyniki skanowania</value></data>
   <data name="InventoryStorageDescription" xml:space="preserve"><value>Sprawdź CompactOS, wolne miejsce, powiadomienia TRIM i zarezerwowaną pamięć. Pełne skanowanie wymaga uprawnień administratora.</value></data>
   <data name="InventoryGraphicsDescription" xml:space="preserve"><value>Zobacz karty graficzne wykryte przez Windows. W ustawieniach grafiki wybierz GPU aplikacji lub zmień optymalizację gier w oknie.</value></data>
-  <data name="InventoryAppsDescription" xml:space="preserve"><value>Sprawdź zakres instalacji aplikacji pakietowych Windows. Zarządzaj aplikacjami bieżącego konta w ustawieniach systemu.</value></data>
+  <data name="InventoryAppsDescription" xml:space="preserve"><value>Zarządzaj aplikacjami pakietowymi na swoim koncie. Przytrzymaj Ctrl lub Shift, aby wybrać kilka obsługiwanych aplikacji. Aplikacje aprowizowane są wyświetlane osobno.</value></data>
   <data name="InventoryGraphicsSettings" xml:space="preserve"><value>Otwórz ustawienia grafiki Windows</value></data>
   <data name="InventoryAppsSettings" xml:space="preserve"><value>Otwórz listę zainstalowanych aplikacji</value></data>
   <data name="InventoryProvisionedHint" xml:space="preserve"><value>Użyj przycisku powyżej, aby sprawdzić pakiety dla nowych kont. Skanowanie wymaga uprawnień administratora.</value></data>
@@ -1082,7 +1082,18 @@ Tej czynności nie można cofnąć w TweakHub. Usunięte urządzenie pojawi się
   <data name="InventoryReserved" xml:space="preserve"><value>Zarezerwowana pamięć</value></data>
   <data name="InventoryCompressConfirm" xml:space="preserve"><value>Włącz CompactOS, aby oszczędzić miejsce przez kompresję plików systemowych. Operacja może potrwać.</value></data>
   <data name="InventoryDecompressConfirm" xml:space="preserve"><value>Wyłącz CompactOS, aby rozpakować pliki systemowe. Upewnij się, że na dysku jest wystarczająco dużo miejsca.</value></data>
-  <data name="InventoryAppProtected" xml:space="preserve"><value>Windows oznacza ten pakiet jako niemożliwy do usunięcia.</value></data>
+  <data name="InventoryAppProtected" xml:space="preserve"><value>Chroniona</value></data>
   <data name="InventoryAppScope" xml:space="preserve"><value>Odinstalowanie w ustawieniach Windows dotyczy tego konta. Ponowna instalacja zależy od źródła pakietu, np. Microsoft Store lub organizacji.</value></data>
   <data name="InventoryLoading" xml:space="preserve"><value>Odczytywanie konfiguracji Windows…</value></data>
+  <data name="InventoryAppReady" xml:space="preserve"><value>Można usunąć</value></data>
+  <data name="InventoryAppUseSettings" xml:space="preserve"><value>Zarządzaj w ustawieniach Windows</value></data>
+  <data name="InventoryAppLocalAvailable" xml:space="preserve"><value>Niezainstalowana · Można przywrócić lokalnie</value></data>
+  <data name="InventoryAppStoreAvailable" xml:space="preserve"><value>Niezainstalowana · Zobacz w Microsoft Store</value></data>
+  <data name="InventoryAppRemove" xml:space="preserve"><value>Usuń wybrane aplikacje</value></data>
+  <data name="InventoryAppRemoveConfirm" xml:space="preserve"><value>Usunąć te aplikacje z konta {0}? Lokalne dane aplikacji mogą zostać utracone.&#10;&#10;{1}</value></data>
+  <data name="InventoryAppRestore" xml:space="preserve"><value>Przywróć lokalną aplikację</value></data>
+  <data name="InventoryAppStore" xml:space="preserve"><value>Otwórz w Microsoft Store</value></data>
+  <data name="InventoryAppRemoved" xml:space="preserve"><value>Usunięto</value></data>
+  <data name="InventoryAppRestored" xml:space="preserve"><value>Przywrócono</value></data>
+  <data name="InventoryAppNotCompleted" xml:space="preserve"><value>Nie udało się dokończyć zmiany</value></data>
 </root>
