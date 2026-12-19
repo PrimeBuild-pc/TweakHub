@@ -1026,7 +1026,9 @@ Removal cannot be undone from TweakHub. A removed device comes back only when Wi
   <data name="CautionRemoteSession" xml:space="preserve"><value>You are in a Remote Desktop session: disabling this can cut it off.</value></data>
   <data name="CautionNicBound" xml:space="preserve"><value>A virtual switch or bridge uses this card (Hyper-V, virtual machines).</value></data>
   <data name="CautionCable" xml:space="preserve"><value>A cable plugged in later will not work until you re-enable the card.</value></data>
-  <data name="CautionDefaultMoves" xml:space="preserve"><value>Windows would move a default audio device to another one.</value></data>
+  <data name="PlanExcludedAudioDefault" xml:space="preserve"><value>An active Windows default uses this audio device. Change the default in Windows Sound settings to make the device eligible.</value></data>
+  <data name="OpenSoundSettings" xml:space="preserve"><value>Open Windows Sound settings</value></data>
+  <data name="SoundEnhancementsHint" xml:space="preserve"><value>To turn off audio enhancements where available, select your output or microphone in Windows Sound settings. This can affect echo cancellation and noise suppression.</value></data>
   <data name="AudioPairTitle" xml:space="preserve"><value>Audio you keep</value></data>
   <data name="AudioPairMessage" xml:space="preserve"><value>Choose the playback device and the microphone you use. Audio functions that serve neither can then be disabled.</value></data>
   <data name="AudioPairOutput" xml:space="preserve"><value>Playback</value></data>

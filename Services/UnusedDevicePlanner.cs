@@ -35,18 +35,24 @@ public static class UnusedDevicePlanner
         DevicePreset preset, AudioState? audio, AudioChoice choice)
     {
         var byId = DeviceService.ById(devices);
-        // Unknown or skipped audio, or no playback kept: an empty pair, so no audio function becomes a candidate.
-        List<string> chosen = audio is null || choice.Skipped || string.IsNullOrEmpty(choice.OutputId) ? [] : new[] { choice.OutputId, choice.MicId }.OfType<string>().Where(id => id.Length > 0).ToList();
-        var spared = DeviceService.WithAudio(context with { SpareGpuAudio = new HashSet<string>(), SpareOnboardAudio = new HashSet<string>() }, devices, chosen);
+        var defaults = (audio?.Endpoints ?? []).Where(endpoint => endpoint.Defaults != AudioRoles.None).ToList();
+        bool IsMapped(string id) => byId.TryGetValue(EndpointNode(id), out var node) && node.Present
+            && byId.TryGetValue(node.Parent, out var host) && host.Present;
+        var chosen = new[] { choice.OutputId, choice.MicId }.OfType<string>().ToList();
+        var usableAudio = audio is not null && !choice.Skipped && !string.IsNullOrEmpty(choice.OutputId)
+            && audio.Endpoints.Any(endpoint => !endpoint.Capture && endpoint.Id.Equals(choice.OutputId, StringComparison.OrdinalIgnoreCase))
+            && (choice.MicId is null || audio.Endpoints.Any(endpoint => endpoint.Capture && endpoint.Id.Equals(choice.MicId, StringComparison.OrdinalIgnoreCase)))
+            && chosen.All(IsMapped) && defaults.All(endpoint => IsMapped(endpoint.Id));
+        var spared = DeviceService.WithAudio(context with { SpareGpuAudio = new HashSet<string>(), SpareOnboardAudio = new HashSet<string>() },
+            devices, usableAudio ? chosen : []);
 
         var roots = devices.Where(device => device.Present && (device.Class is "DiskDrive" or "Volume" or "Storage" or "Keyboard" or "Mouse" or "HIDClass")).Select(device => device.Id).ToList();
         if (context.BestNic is { } nic) roots.Add(nic.Id);
         roots.AddRange(chosen.Select(EndpointNode));
         var protectedIds = roots.SelectMany(root => Chain(root, byId)).ToHashSet(StringComparer.OrdinalIgnoreCase);
 
-        // Hosts of a default endpoint outside the chosen pair: disabling one makes Windows move that role.
-        var movingHosts = (audio?.Endpoints ?? []).Where(endpoint => endpoint.Defaults != AudioRoles.None
-                && !chosen.Contains(endpoint.Id, StringComparer.OrdinalIgnoreCase))
+        // A PnP batch must preserve the defaults for all Windows roles, even when the user chose different endpoints.
+        var defaultHosts = defaults
             .SelectMany(endpoint => Chain(EndpointNode(endpoint.Id), byId)).ToHashSet(StringComparer.OrdinalIgnoreCase);
 
         var plan = new List<PlanItem>();
@@ -57,17 +63,18 @@ public static class UnusedDevicePlanner
             var excluded = !device.Present || device.Problem != 0 || device.Status != "OK" ? "PlanExcludedState"
                 : device.Rule?.Advice == DeviceAdvice.Avoid || device.Service.StartsWith("USBHUB", StringComparison.OrdinalIgnoreCase) ? "PlanExcludedAvoid"
                 : ExcludedClasses.Contains(device.Class) ? "PlanExcludedClass"
-                : protectedIds.Contains(device.Id) ? "PlanExcludedProtected" : null;
+                : protectedIds.Contains(device.Id) ? "PlanExcludedProtected"
+                : defaultHosts.Contains(device.Id) ? "PlanExcludedAudioDefault" : null;
             if (excluded is not null) { plan.Add(new(device, PlanDecision.Excluded, "Devices:" + excluded)); continue; }
 
-            var (decision, caution) = Decide(device, reason, context, preset, movingHosts);
+            var (decision, caution) = Decide(device, reason, context, preset);
             plan.Add(new(device, decision, reason, caution));
         }
         return plan;
     }
 
     private static (PlanDecision Decision, string? Caution) Decide(PnpDeviceInfo device, string reason, DeviceService.UsageContext context,
-        DevicePreset preset, IReadOnlySet<string> movingHosts)
+        DevicePreset preset)
     {
         var gaming = preset == DevicePreset.Gaming;
         switch (reason)
@@ -78,14 +85,20 @@ public static class UnusedDevicePlanner
                 return context.BoundNics.Contains(device.Id) ? (PlanDecision.Review, "Devices:CautionNicBound")
                     : gaming ? (PlanDecision.Recommended, "Devices:CautionCable") : (PlanDecision.Review, null);
             case "Devices:UnusedGpuAudio" or "Devices:UnusedOnboardAudio":
-                return movingHosts.Contains(device.Id) ? (PlanDecision.Review, "Devices:CautionDefaultMoves")
-                    : (gaming ? PlanDecision.Recommended : PlanDecision.Review, null);
-            case "Devices:UnusedAlways" or "Devices:UnusedTunnel" or "Devices:UnusedVpn":
+                return (gaming ? PlanDecision.Recommended : PlanDecision.Review, null);
+            case "Devices:UnusedAlways" or "Devices:UnusedVpn":
                 return (PlanDecision.Recommended, null);
             default: // another account's VPN, an unreadable profile, a slower second connection
                 return (PlanDecision.Review, null);
         }
     }
+
+    internal static bool StillMatches(PlanItem approved, PlanItem? current) =>
+        current is { Decision: not PlanDecision.Excluded }
+        && approved.Decision == current.Decision && approved.ReasonKey == current.ReasonKey && approved.CautionKey == current.CautionKey
+        && approved.Device.Class.Equals(current.Device.Class, StringComparison.OrdinalIgnoreCase)
+        && approved.Device.Parent.Equals(current.Device.Parent, StringComparison.OrdinalIgnoreCase)
+        && approved.Device.Service.Equals(current.Device.Service, StringComparison.OrdinalIgnoreCase);
 
     /// <summary>The headset (or the default playback device) and the microphone that belongs to it, ready to confirm or change.</summary>
     internal static AudioChoice Suggest(AudioState audio, IReadOnlyList<PnpDeviceInfo> devices)

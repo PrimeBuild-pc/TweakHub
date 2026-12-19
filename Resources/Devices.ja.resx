@@ -1026,7 +1026,9 @@ SHA-256: {3}
   <data name="CautionRemoteSession" xml:space="preserve"><value>リモート デスクトップ セッション中です。これを無効にすると接続が切れる可能性があります。</value></data>
   <data name="CautionNicBound" xml:space="preserve"><value>仮想スイッチまたはブリッジがこのカードを使用しています (Hyper-V、仮想マシン)。</value></data>
   <data name="CautionCable" xml:space="preserve"><value>後から接続したケーブルは、カードを再有効化するまで動作しません。</value></data>
-  <data name="CautionDefaultMoves" xml:space="preserve"><value>Windows が既定のオーディオ デバイスを別のデバイスに切り替えます。</value></data>
+  <data name="PlanExcludedAudioDefault" xml:space="preserve"><value>Windows の既定のオーディオに使用されているデバイスです。選択できるようにするには、Windows のサウンド設定で既定のデバイスを変更してください。</value></data>
+  <data name="OpenSoundSettings" xml:space="preserve"><value>Windows のサウンド設定を開く</value></data>
+  <data name="SoundEnhancementsHint" xml:space="preserve"><value>オーディオ拡張機能を利用できる場合は、Windows のサウンド設定で出力またはマイクを選んで無効にできます。エコー キャンセルやノイズ抑制に影響することがあります。</value></data>
   <data name="AudioPairTitle" xml:space="preserve"><value>使い続けるオーディオ</value></data>
   <data name="AudioPairMessage" xml:space="preserve"><value>使用する再生デバイスとマイクを選んでください。どちらにも使われないオーディオ機能は無効にできます。</value></data>
   <data name="AudioPairOutput" xml:space="preserve"><value>再生</value></data>

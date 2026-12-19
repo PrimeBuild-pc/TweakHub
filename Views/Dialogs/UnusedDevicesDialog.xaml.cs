@@ -1,3 +1,5 @@
+using System.ComponentModel;
+using System.Diagnostics;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
@@ -24,15 +26,16 @@ public partial class UnusedDevicesDialog : Window
     {
         InitializeComponent();
         AutomationProperties.SetName(this, Title);
+        var area = SystemParameters.WorkArea;
+        Width = Math.Min(Width, area.Width - 24);
+        MaxHeight = area.Height - 24;
         (_devices, _context, _preset, _audio, _choice) = (devices, context, preset, audio, choice);
         Build();
     }
 
     /// <summary>The devices ticked when the dialog returned true.</summary>
-    public IReadOnlyList<PnpDeviceInfo> Selected => [.. _rows.Where(row => row.Box.IsChecked == true).Select(row => row.Item.Device)];
-
-    /// <summary>True when the plan has something to show for this pair.</summary>
-    internal static bool HasRows(IReadOnlyList<PlanItem> plan) => plan.Any(item => item.Decision != PlanDecision.Excluded);
+    internal IReadOnlyList<PlanItem> Selected => [.. _rows.Where(row => row.Box.IsChecked == true).Select(row => row.Item)];
+    internal AudioChoice Choice => _choice;
 
     private void Build()
     {
@@ -44,6 +47,7 @@ public partial class UnusedDevicesDialog : Window
         foreach (var decision in new[] { PlanDecision.Recommended, PlanDecision.Review })
         {
             var items = plan.Where(item => item.Decision == decision).OrderBy(item => item.Device.DisplayName, StringComparer.CurrentCultureIgnoreCase).ToList();
+            if (items.Count == 0) continue;
             RowsPanel.Children.Add(new TextBlock
             {
                 Text = L.Format(decision == PlanDecision.Recommended ? "Devices:UnusedRecommended" : "Devices:UnusedReview", items.Count),
@@ -56,6 +60,14 @@ public partial class UnusedDevicesDialog : Window
                 _rows.Add((box, item));
             }
         }
+        if (_rows.Count == 0)
+            RowsPanel.Children.Add(new TextBlock { Text = L.Get("Devices:UnusedNone"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(4, 8, 4, 0) });
+        var defaultsProtected = plan.Any(item => item.ReasonKey == "Devices:PlanExcludedAudioDefault");
+        SoundSettingsPanel.Visibility = _preset == DevicePreset.Gaming || defaultsProtected ? Visibility.Visible : Visibility.Collapsed;
+        var settingsHints = new List<string>();
+        if (defaultsProtected) settingsHints.Add(L.Get("Devices:PlanExcludedAudioDefault"));
+        if (_preset == DevicePreset.Gaming) settingsHints.Add(L.Get("Devices:SoundEnhancementsHint"));
+        SoundSettingsHint.Text = string.Join("\n", settingsHints);
         var preset = L.Get($"Devices:Preset{_preset}");
         HeaderText.Text = _audio is null || _choice.Skipped ? $"{preset} · {L.Get("Devices:UnusedAudioSkipped")}"
             : L.Format("Devices:UnusedHeader", preset, UnusedDevicePlanner.EndpointText(_audio, _choice.OutputId, _devices),
@@ -98,6 +110,15 @@ public partial class UnusedDevicesDialog : Window
         if (dialog.ShowDialog() != true || dialog.Choice is not { } choice) return;
         _choice = choice;
         Build();
+    }
+
+    private async void OpenSoundSettings_Click(object sender, RoutedEventArgs e)
+    {
+        try { Process.Start(new ProcessStartInfo("ms-settings:sound") { UseShellExecute = true })?.Dispose(); }
+        catch (Exception ex) when (ex is Win32Exception or InvalidOperationException)
+        {
+            await AppDialog.ShowErrorAsync(this, L.Get("Devices:OpenSoundSettings"), ex.Message);
+        }
     }
 
     // A click that lands after the dialog closed (queued double click, Enter, UI Automation) would throw.
