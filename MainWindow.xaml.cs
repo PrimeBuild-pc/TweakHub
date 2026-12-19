@@ -180,6 +180,7 @@ public partial class MainWindow : Window
                 "security" => new SecurityPage(),
                 "startup" => new StartupPage(),
                 "devices" => new DevicesPage(),
+                "repair" => new RepairPage(),
                 "power" => new PowerPlanPage(),
                 "scripts" => new AutomatedScriptsPage(),
                 "quick" => new QuickAccessPage(),

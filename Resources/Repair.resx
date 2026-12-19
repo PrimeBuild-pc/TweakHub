@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Repair</value></data>
+  <data name="Description" xml:space="preserve"><value>Read-only Windows diagnostics for kernel memory.</value></data>
+  <data name="Overview" xml:space="preserve"><value>Memory overview</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Refresh snapshot</value></data>
+  <data name="Snapshot" xml:space="preserve"><value>Nonpaged pool {0:N1} MiB · Paged pool {1:N1} MiB · Available {2:N1} MiB · Commit {3:N1} / {4:N1} MiB ({5:N1}%)</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>Unavailable (Windows error {0})</value></data>
+  <data name="Session" xml:space="preserve"><value>Kernel pool recording</value></data>
+  <data name="Instructions" xml:space="preserve"><value>Start while the PC is idle. Select Start workload just before reproducing the symptom, then select Return to idle at the end of the workload. Keep the PC idle for at least one minute before stopping. The recording ends automatically after 30 minutes or when you leave this page. Repeat with the same workload to compare results.</value></data>
+  <data name="Start" xml:space="preserve"><value>Start recording</value></data>
+  <data name="Mark" xml:space="preserve"><value>Mark symptom</value></data>
+  <data name="Stop" xml:space="preserve"><value>Finish and assess</value></data>
+  <data name="BeginLoad" xml:space="preserve"><value>Start workload</value></data>
+  <data name="BeginIdle" xml:space="preserve"><value>Return to idle</value></data>
+  <data name="Minimum" xml:space="preserve"><value>{0} · at least {1:N0} s remaining</value></data>
+  <data name="Baseline" xml:space="preserve"><value>Idle baseline</value></data>
+  <data name="Workload" xml:space="preserve"><value>Workload</value></data>
+  <data name="Recovery" xml:space="preserve"><value>Idle after workload</value></data>
+  <data name="Symptom" xml:space="preserve"><value>Symptom marked</value></data>
+  <data name="Coverage" xml:space="preserve"><value>Memory samples collected {0} / {1}</value></data>
+  <data name="Timeline" xml:space="preserve"><value>Memory timeline</value></data>
+  <data name="Time" xml:space="preserve"><value>Elapsed</value></data>
+  <data name="Phase" xml:space="preserve"><value>Phase</value></data>
+  <data name="Nonpaged" xml:space="preserve"><value>Nonpaged (MiB)</value></data>
+  <data name="Paged" xml:space="preserve"><value>Paged (MiB)</value></data>
+  <data name="Available" xml:space="preserve"><value>Available (MiB)</value></data>
+  <data name="Commit" xml:space="preserve"><value>Commit (%)</value></data>
+  <data name="NoGrowth" xml:space="preserve"><value>No sustained nonpaged pool growth observed in this session.</value></data>
+  <data name="SuspectedGrowth" xml:space="preserve"><value>Suspected nonpaged pool growth. It rose repeatedly under load and stayed elevated at idle. The cause remains unknown. Compare tags with PoolMon.</value></data>
+  <data name="Inconclusive" xml:space="preserve"><value>Inconclusive trend. Repeat under the same workload with a stable baseline and a longer idle period.</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>Trend not checked. A phase was too short, a sample failed, or there was a sampling gap.</value></data>
+  <data name="Evidence" xml:space="preserve"><value>Idle baseline {0:N1} MiB · Change after workload {1:+0.0;-0.0;0.0} MiB</value></data>
+  <data name="Previous" xml:space="preserve"><value>Previous recording in this app session ({0:g}) · Pool change {2:+0.0;-0.0;0.0} MiB. {1}</value></data>
+  <data name="Tools" xml:space="preserve"><value>Microsoft troubleshooting tools</value></data>
+  <data name="PoolMonGuide" xml:space="preserve"><value> — Compare tag bytes, allocations and frees under load and at idle. A tag alone does not identify a driver.</value></data>
+  <data name="RamMapGuide" xml:space="preserve"><value> — Compare physical memory snapshots from the same workload and idle periods.</value></data>
+  <data name="WprGuide" xml:space="preserve"><value> — If a tag is ambiguous, record a short Pool usage trace and inspect allocation stacks in WPA. Keep the trace local.</value></data>
+  <data name="LinkError" xml:space="preserve"><value>Could not open the Microsoft documentation. {0}</value></data>
+</root>
