@@ -875,4 +875,13 @@ TweakHub 会恢复捕获的原始值。</value>
   <data name="CategoryOrTweakDescriptionBrowserSecurity" xml:space="preserve">
     <value>Chrome、Edge、Brave、Vivaldi 和 Chromium 在 DNS 提供商支持时使用 DNS over HTTPS，并阻止其他程序在浏览器商店之外安装的扩展。Chrome、Brave、Vivaldi 和 Chromium 还会将页面升级到 HTTPS；Chrome 会提示密码泄露，Edge 保持域名拼写错误检查开启。</value>
   </data>
+  <data name="CategoryOrTweakNameNvidiaContiguousMemory" xml:space="preserve">
+    <value>NVIDIA - 连续系统内存</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionNvidiaContiguousMemory" xml:space="preserve">
+    <value>请求 NVIDIA 驱动程序优先使用连续的系统内存块。实际效果取决于驱动程序版本。</value>
+  </data>
+  <data name="NvidiaContiguousMemoryUnavailable" xml:space="preserve">
+    <value>未检测到使用 NVIDIA 显示驱动程序的 NVIDIA GPU。</value>
+  </data>
 </root>

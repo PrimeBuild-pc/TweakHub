@@ -923,4 +923,13 @@ On Home you can still pause updates for up to 5 weeks in Settings &gt; Windows U
   <data name="CategoryOrTweakDescriptionBrowserSecurity" xml:space="preserve">
     <value>Chrome, Edge, Brave, Vivaldi and Chromium use DNS over HTTPS when the DNS provider supports it and block extensions that other programs install outside the browser's store. Chrome, Brave, Vivaldi and Chromium also upgrade pages to HTTPS; Chrome warns about leaked passwords and Edge keeps the typosquatting checker on.</value>
   </data>
+  <data name="CategoryOrTweakNameNvidiaContiguousMemory" xml:space="preserve">
+    <value>NVIDIA contiguous system memory</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionNvidiaContiguousMemory" xml:space="preserve">
+    <value>Asks the NVIDIA driver to prefer contiguous blocks of system RAM. The effect depends on the driver version.</value>
+  </data>
+  <data name="NvidiaContiguousMemoryUnavailable" xml:space="preserve">
+    <value>No NVIDIA GPU with the NVIDIA display driver was detected.</value>
+  </data>
 </root>
