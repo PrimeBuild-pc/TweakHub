@@ -82,6 +82,7 @@ public sealed class ShortcutService
             new ExternalTool { Name = "ShareX", Description = L.Get("Tools:DescriptionCaptureAnnotateAndShareScreenshots"), Category = "System Utilities", WingetId = "ShareX.ShareX" },
             new ExternalTool { Name = "AME Wizard", Description = L.Get("Tools:DescriptionConfigureAndCustomizeWindowsFromATransparent"), Category = "System Utilities", DownloadUrl = "https://amelabs.net/" },
             new ExternalTool { Name = "Everything", Description = L.Get("Tools:DescriptionFastLocalFileAndFolderSearch"), Category = "System Utilities", WingetId = "voidtools.Everything" },
+            new ExternalTool { Name = "rustyfiles", Description = L.Get("Tools:DescriptionRustyfiles"), Category = "System Utilities", DownloadUrl = "https://github.com/gelenmedya/rustyfiles/releases" },
             new ExternalTool { Name = "WizTree", Description = L.Get("Tools:DescriptionFastVisualDiskSpaceAnalyzer"), Category = "System Utilities", WingetId = "AntibodySoftware.WizTree" },
             new ExternalTool { Name = "scrcpy", Description = L.Get("Tools:DescriptionScrcpy"), Category = "System Utilities", WingetId = "Genymobile.scrcpy" },
 
@@ -168,6 +169,7 @@ public sealed class ShortcutService
             new ExternalTool { Name = "Raw Accel", Description = L.Get("Tools:DescriptionOpenSourceMouseAccelerationDriver"), Category = "Gaming & Input", DownloadUrl = "https://github.com/RawAccelOfficial/rawaccel" },
             new ExternalTool { Name = "Razer Polling Rate Tester", Description = L.Get("Tools:DescriptionOfficialBrowserBasedMousePollingRateTester"), Category = "Gaming & Input", DownloadUrl = "https://rzr.to/pollingrate" },
             new ExternalTool { Name = "OpenMouse Desktop", Description = L.Get("Tools:DescriptionOpenMouseDesktop"), Category = "Gaming & Input", DownloadUrl = "https://github.com/OpenMouse-Project/Desktop/releases/latest" },
+            new ExternalTool { Name = "BatteryHub", Description = L.Get("Tools:DescriptionBatteryHub"), Category = "Gaming & Input", DownloadUrl = "https://github.com/krisgfx9/Wireless-Device-Battery-Monitor/releases/latest" },
 
             // Storage and USB
             new ExternalTool { Name = "CrystalDiskMark", Description = L.Get("Tools:DescriptionStoragePerformanceBenchmark"), Category = "Storage & USB", WingetId = "CrystalDewWorld.CrystalDiskMark" },
