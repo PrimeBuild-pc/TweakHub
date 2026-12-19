@@ -561,13 +561,17 @@ public sealed class DeviceService
     });
 
     /// <summary>After a restart: did the devices that needed one end up as the operation intended? Empty on the same boot.</summary>
-    internal static IReadOnlyList<(string Name, bool Ok)> VerifyAfterRestart(OperationRecord record, IReadOnlyList<PnpDeviceInfo> inventory, DateTimeOffset currentBoot)
+    /// <param name="stillHeld">The ids LastOperation still holds: a device re-enabled since ("Re-enable all", a single enable) is not checked.</param>
+    internal static IReadOnlyList<(string Name, bool Ok)> VerifyAfterRestart(OperationRecord record, IReadOnlyList<PnpDeviceInfo> inventory, DateTimeOffset currentBoot,
+        IReadOnlyCollection<string> stillHeld)
     {
         // Two minutes, as RestartVerificationService: the boot time comes from the tick count and drifts by seconds.
         if (record.Verified || Math.Abs((record.BootTimeUtc - currentBoot).TotalMinutes) <= 2) return [];
         var byId = ById(inventory);
+        var held = stillHeld.ToHashSet(StringComparer.OrdinalIgnoreCase);
         // Changed ones too: some root devices are recreated at boot and come back enabled (seen with KDNIC in Hyper-V).
         return record.Items.Where(item => item.Status is nameof(OutcomeStatus.RestartPending) or nameof(OutcomeStatus.Changed))
+            .Where(item => record.Kind == "undo" || held.Contains(item.Id))
             .Select(item => byId.GetValueOrDefault(item.Id) is var device
                 ? (item.Name, record.Kind == "undo" ? device is { Present: true } && device.Problem != 22 : device is null || device.IsDisabled || !device.Present)
                 : default).ToList();
@@ -577,7 +581,7 @@ public sealed class DeviceService
     public static IReadOnlyList<(string Name, bool Ok)> VerifyLastOperation(IReadOnlyList<PnpDeviceInfo> inventory)
     {
         var record = JsonStore.Load<OperationRecord>(RecordPath);
-        var checks = VerifyAfterRestart(record, inventory, BootTime());
+        var checks = VerifyAfterRestart(record, inventory, BootTime(), LastOperationIds().Keys.ToList());
         if (checks.Count == 0) return checks;
         record.Verified = true;
         JsonStore.Save(RecordPath, record);

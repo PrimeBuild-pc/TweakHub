@@ -35,8 +35,8 @@ public static class UnusedDevicePlanner
         DevicePreset preset, AudioState? audio, AudioChoice choice)
     {
         var byId = DeviceService.ById(devices);
-        // Unknown or skipped audio: an empty pair, so no audio function becomes a candidate.
-        List<string> chosen = audio is null || choice.Skipped ? [] : new[] { choice.OutputId, choice.MicId }.OfType<string>().Where(id => id.Length > 0).ToList();
+        // Unknown or skipped audio, or no playback kept: an empty pair, so no audio function becomes a candidate.
+        List<string> chosen = audio is null || choice.Skipped || string.IsNullOrEmpty(choice.OutputId) ? [] : new[] { choice.OutputId, choice.MicId }.OfType<string>().Where(id => id.Length > 0).ToList();
         var spared = DeviceService.WithAudio(context with { SpareGpuAudio = new HashSet<string>(), SpareOnboardAudio = new HashSet<string>() }, devices, chosen);
 
         var roots = devices.Where(device => device.Present && (device.Class is "DiskDrive" or "Volume" or "Storage" or "Keyboard" or "Mouse" or "HIDClass")).Select(device => device.Id).ToList();

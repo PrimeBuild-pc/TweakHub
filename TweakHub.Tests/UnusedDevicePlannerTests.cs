@@ -76,6 +76,10 @@ public class UnusedDevicePlannerTests
             Assert.That(Find(hdmi, RealtekFunction)?.Decision, Is.EqualTo(PlanDecision.Recommended));
             Assert.That(Find(realtek, RealtekFunction), Is.Null);
             Assert.That(Find(realtek, GpuFunction)?.Decision, Is.EqualTo(PlanDecision.Recommended));
+            // A pair without playback (nothing picked among several headsets) counts as skipped: no output is offered.
+            var noOutput = UnusedDevicePlanner.Plan(Pc(), Context(), DevicePreset.Gaming, audio, new AudioChoice(null, RealtekMic, false));
+            Assert.That(Find(noOutput, GpuFunction), Is.Null);
+            Assert.That(Find(noOutput, RealtekFunction), Is.Null);
         });
     }
 
@@ -211,15 +215,18 @@ public class UnusedDevicePlannerTests
             Items = [new("A", "Alpha", nameof(OutcomeStatus.RestartPending), ""), new("B", "Beta", nameof(OutcomeStatus.Changed), "")]
         };
         // Beta was disabled at once but came back at boot (a root device Windows recreates, as KDNIC in the VM): reported too.
+        string[] Held = ["A", "B"];
         var inventory = new[] { D("A", "Alpha", "Net", problem: 22), D("B", "Beta", "Net") };
-        Assert.That(DeviceService.VerifyAfterRestart(Record("disable"), inventory, boot.AddSeconds(90)), Is.Empty, "same boot");
-        Assert.That(DeviceService.VerifyAfterRestart(Record("disable"), inventory, boot.AddHours(5)), Is.EqualTo(new[] { ("Alpha", true), ("Beta", false) }));
-        Assert.That(DeviceService.VerifyAfterRestart(Record("disable"), [D("A", "Alpha", "Net")], boot.AddHours(5)), Is.EqualTo(new[] { ("Alpha", false), ("Beta", true) }));
-        Assert.That(DeviceService.VerifyAfterRestart(Record("undo"), [D("A", "Alpha", "Net"), D("B", "Beta", "Net")], boot.AddHours(5)), Is.EqualTo(new[] { ("Alpha", true), ("Beta", true) }));
-        Assert.That(DeviceService.VerifyAfterRestart(Record("undo"), inventory, boot.AddHours(5)), Is.EqualTo(new[] { ("Alpha", false), ("Beta", true) }));
+        Assert.That(DeviceService.VerifyAfterRestart(Record("disable"), inventory, boot.AddSeconds(90), Held), Is.Empty, "same boot");
+        Assert.That(DeviceService.VerifyAfterRestart(Record("disable"), inventory, boot.AddHours(5), Held), Is.EqualTo(new[] { ("Alpha", true), ("Beta", false) }));
+        Assert.That(DeviceService.VerifyAfterRestart(Record("disable"), [D("A", "Alpha", "Net")], boot.AddHours(5), Held), Is.EqualTo(new[] { ("Alpha", false), ("Beta", true) }));
+        Assert.That(DeviceService.VerifyAfterRestart(Record("undo"), [D("A", "Alpha", "Net"), D("B", "Beta", "Net")], boot.AddHours(5), Held), Is.EqualTo(new[] { ("Alpha", true), ("Beta", true) }));
+        Assert.That(DeviceService.VerifyAfterRestart(Record("undo"), inventory, boot.AddHours(5), Held), Is.EqualTo(new[] { ("Alpha", false), ("Beta", true) }));
         var done = Record("disable");
         done.Verified = true;
-        Assert.That(DeviceService.VerifyAfterRestart(done, inventory, boot.AddHours(5)), Is.Empty);
+        Assert.That(DeviceService.VerifyAfterRestart(done, inventory, boot.AddHours(5), Held), Is.Empty);
+        // "Re-enable all" before the restart took Beta out of LastOperation: it is not reported.
+        Assert.That(DeviceService.VerifyAfterRestart(Record("disable"), inventory, boot.AddHours(5), ["A"]), Is.EqualTo(new[] { ("Alpha", true) }));
     }
 
     [Test]

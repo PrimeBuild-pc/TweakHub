@@ -41,13 +41,16 @@ public partial class AudioPairDialog : Window
         MicBox.ItemsSource = mics;
         OutputBox.SelectedItem = outputs.FirstOrDefault(item => item.Id is not null && string.Equals(item.Id, initial?.OutputId, StringComparison.OrdinalIgnoreCase));
         MicBox.SelectedItem = mics.FirstOrDefault(item => string.Equals(item.Id, initial?.MicId, StringComparison.OrdinalIgnoreCase));
+        // No playback kept would make every output function a candidate: confirming needs one.
+        ConfirmButton.IsEnabled = OutputBox.SelectedItem is not null;
+        OutputBox.SelectionChanged += (_, _) => ConfirmButton.IsEnabled = OutputBox.SelectedItem is not null;
     }
 
     // A click that lands after the dialog closed (queued double click, Enter, UI Automation) would throw.
     private void Confirm_Click(object sender, RoutedEventArgs e)
     {
-        if (!IsVisible) return;
-        Choice = new((OutputBox.SelectedItem as Item)?.Id, (MicBox.SelectedItem as Item)?.Id, false);
+        if (!IsVisible || OutputBox.SelectedItem is not Item { Id: not null }) return;
+        Choice = new((OutputBox.SelectedItem as Item)?.Id,(MicBox.SelectedItem as Item)?.Id, false);
         DialogResult = true;
     }
 
