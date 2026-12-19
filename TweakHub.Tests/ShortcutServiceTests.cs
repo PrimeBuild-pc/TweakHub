@@ -32,6 +32,22 @@ public class ShortcutServiceTests
     }
 
     [Test]
+    public void WiretapInventoryRecognizesTheOfficialPerUserRegistration()
+    {
+        var folder = System.IO.Directory.CreateTempSubdirectory();
+        try
+        {
+            var executable = System.IO.Path.Combine(folder.FullName, "Wiretap.exe");
+            System.IO.File.WriteAllText(executable, "");
+            var installed = new InstalledToolInventory.Entry("2381ebaf-6a15-566f-9673-f44119ead6af",
+                "Wiretap 1.10.1", "", null, executable + ",0");
+            Assert.That(SecurityToolInstaller.FindWiretap([installed]), Is.EqualTo(executable));
+            Assert.That(SecurityToolInstaller.FindWiretap([installed with { Id = "unrelated" }]), Is.Null);
+        }
+        finally { folder.Delete(recursive: true); }
+    }
+
+    [Test]
     public void QuickAccessKeepsAnEmptyPinListAndEveryShortcutHasItsOwnKeyAndGlyph()
     {
         var service = ShortcutService.Instance;

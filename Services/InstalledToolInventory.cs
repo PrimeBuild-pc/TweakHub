@@ -9,7 +9,7 @@ internal sealed record InstalledTool(string? Location, string? Executable);
 
 internal sealed class InstalledToolInventory
 {
-    internal sealed record Entry(string? Id, string? Name, string? Location, string? Executable);
+    internal sealed record Entry(string? Id, string? Name, string? Location, string? Executable, string? DisplayIcon = null);
 
     internal static async Task<Entry[]> ReadAsync()
     {
@@ -27,7 +27,7 @@ internal sealed class InstalledToolInventory
                                         $key = $root.OpenSubKey($id)
                                         if ($null -eq $key) { continue }
                                         try {
-                                            [pscustomobject]@{ Id = $id; Name = [string]$key.GetValue('DisplayName'); Location = [string]$key.GetValue('InstallLocation') }
+                                            [pscustomobject]@{ Id = $id; Name = [string]$key.GetValue('DisplayName'); Location = [string]$key.GetValue('InstallLocation'); DisplayIcon = [string]$key.GetValue('DisplayIcon') }
                                         } finally { $key.Dispose() }
                                     } catch { }
                                 }
@@ -92,7 +92,7 @@ internal sealed class InstalledToolInventory
         return new(distinctLocations.Length == 1 ? distinctLocations[0] : null, paths.Length == 1 ? paths[0] : null);
     }
 
-    private static bool IsLocalPath(string path) => path.Length > 3 && char.IsAsciiLetter(path[0])
+    internal static bool IsLocalPath(string path) => path.Length > 3 && char.IsAsciiLetter(path[0])
         && path[1] == ':' && path[2] == '\\' && !path.Contains('"') && !path.Any(char.IsControl);
 
     private static bool IsDriverExecutable(ExternalTool tool, string fileName) => !tool.IsCustom && tool.WingetId switch

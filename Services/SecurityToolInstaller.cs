@@ -11,6 +11,7 @@ internal static class SecurityToolInstaller
 {
     internal const string TorlinkUrl = "https://github.com/baairon/torlink";
     internal const string WiretapUrl = "https://github.com/aixisstudio/Wiretap";
+    private static readonly Guid WiretapUninstallId = new("2381ebaf-6a15-566f-9673-f44119ead6af");
     internal const string TorlinkPackage = "torlnk@1.12.1";
     internal const string NodePackage = "OpenJS.NodeJS.LTS";
     internal static readonly GitHubToolDownloadService.ReleaseSource WiretapRelease = new(
@@ -79,10 +80,17 @@ internal static class SecurityToolInstaller
 
     internal static string? FindWiretap(IEnumerable<InstalledToolInventory.Entry> entries)
     {
-        var matches = entries.Where(entry => entry.Name == "Wiretap")
-            .Select(entry => entry.Location).OfType<string>()
-            .Where(location => Path.IsPathFullyQualified(location) && !location.StartsWith(@"\\", StringComparison.Ordinal))
-            .Select(location => Path.Combine(location, "Wiretap.exe")).Where(File.Exists)
+        var matches = entries.Where(entry => Guid.TryParse(entry.Id, out var id) && id == WiretapUninstallId)
+            .SelectMany(entry => new[]
+            {
+                entry.Location is { } location && InstalledToolInventory.IsLocalPath(location)
+                    ? Path.Combine(location, "Wiretap.exe") : null,
+                // The official per-user installer provides DisplayIcon and leaves InstallLocation empty.
+                entry.DisplayIcon is { } icon && icon.EndsWith(",0", StringComparison.Ordinal)
+                    ? icon[..^2].Trim().Trim('"') : null
+            })
+            .OfType<string>().Where(InstalledToolInventory.IsLocalPath)
+            .Where(path => Path.GetFileName(path).Equals("Wiretap.exe", StringComparison.OrdinalIgnoreCase) && File.Exists(path))
             .Distinct(StringComparer.OrdinalIgnoreCase).Take(2).ToArray();
         return matches.Length == 1 ? matches[0] : null;
     }
