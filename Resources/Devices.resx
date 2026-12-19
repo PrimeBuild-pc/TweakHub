@@ -1056,4 +1056,33 @@ Removal cannot be undone from TweakHub. A removed device comes back only when Wi
   <data name="RestartNotice" xml:space="preserve"><value>Restart Windows to finish the change for: {0}</value></data>
   <data name="VerifyOk" xml:space="preserve"><value>After the restart, the last device change is in effect.</value></data>
   <data name="VerifyBad" xml:space="preserve"><value>After the restart, these devices are not as expected: {0}</value></data>
+  <data name="CheckDiagnosticServices" xml:space="preserve"><value>Diagnostic services</value></data>
+  <data name="CheckDiagnosticServicesExplain" xml:space="preserve"><value>Disabled diagnostic services can prevent Windows from troubleshooting device or network problems.</value></data>
+  <data name="CheckSystemEventLogging" xml:space="preserve"><value>System event logging</value></data>
+  <data name="CheckSystemEventLoggingExplain" xml:space="preserve"><value>Disabled event log sessions can leave gaps in the records used to diagnose failures or investigate incidents.</value></data>
+  <data name="InventoryStorage" xml:space="preserve"><value>System drive</value></data>
+  <data name="InventoryGraphics" xml:space="preserve"><value>Graphics</value></data>
+  <data name="InventoryApps" xml:space="preserve"><value>Windows apps</value></data>
+  <data name="InventoryRefresh" xml:space="preserve"><value>Scan</value></data>
+  <data name="InventoryCompress" xml:space="preserve"><value>Compress Windows</value></data>
+  <data name="InventoryDecompress" xml:space="preserve"><value>Decompress Windows</value></data>
+  <data name="InventoryProvisioned" xml:space="preserve"><value>Apps staged for new users</value></data>
+  <data name="InventorySelectedApp" xml:space="preserve"><value>Open selected app settings</value></data>
+  <data name="InventoryCurrentUser" xml:space="preserve"><value>Apps for the current user</value></data>
+  <data name="InventoryReport" xml:space="preserve"><value>Scan results</value></data>
+  <data name="InventoryStorageDescription" xml:space="preserve"><value>Check CompactOS, free space, TRIM notifications and reserved storage on the Windows drive. The full scan needs administrator access.</value></data>
+  <data name="InventoryGraphicsDescription" xml:space="preserve"><value>See the graphics adapters detected by Windows. In Graphics settings, select an app to choose its GPU or adjust windowed optimizations.</value></data>
+  <data name="InventoryAppsDescription" xml:space="preserve"><value>Inspect packaged Windows apps by scope. Use Windows settings to manage an app for the current account.</value></data>
+  <data name="InventoryGraphicsSettings" xml:space="preserve"><value>Open Windows graphics settings</value></data>
+  <data name="InventoryAppsSettings" xml:space="preserve"><value>Open installed apps</value></data>
+  <data name="InventoryProvisionedHint" xml:space="preserve"><value>Select the button above to scan the packages staged for new accounts. This scan needs administrator access.</value></data>
+  <data name="InventoryEmpty" xml:space="preserve"><value>No items found.</value></data>
+  <data name="InventoryDiskSpace" xml:space="preserve"><value>{0}  ·  {1:N1} GiB free of {2:N1} GiB</value></data>
+  <data name="InventoryTrim" xml:space="preserve"><value>TRIM notification policy</value></data>
+  <data name="InventoryReserved" xml:space="preserve"><value>Reserved storage</value></data>
+  <data name="InventoryCompressConfirm" xml:space="preserve"><value>Turn on CompactOS to save space by compressing Windows system files. This operation may take time.</value></data>
+  <data name="InventoryDecompressConfirm" xml:space="preserve"><value>Turn off CompactOS to decompress Windows system files. Make sure the system drive has enough free space.</value></data>
+  <data name="InventoryAppProtected" xml:space="preserve"><value>Windows marks this package as non-removable.</value></data>
+  <data name="InventoryAppScope" xml:space="preserve"><value>Uninstalling in Windows settings affects this account. Reinstallation depends on the package source, such as Microsoft Store or your organization.</value></data>
+  <data name="InventoryLoading" xml:space="preserve"><value>Reading Windows configuration…</value></data>
 </root>

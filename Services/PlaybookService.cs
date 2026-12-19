@@ -124,6 +124,92 @@ public sealed class PlaybookService
         return new(lines, errors, administratorSteps);
     }
 
+    public async Task<PlaybookPreflight> PreviewAsync(Playbook playbook)
+    {
+        var preflight = Preflight(playbook);
+        if (!preflight.CanRun) return preflight;
+
+        var (builtIn, custom, _) = LoadReferences();
+        var devices = playbook.Steps.Any(step => step.Type == PlaybookStepType.Device)
+            ? await DeviceService.Instance.GetDevicesAsync() : [];
+        var services = playbook.Steps.Any(step => step.Type == PlaybookStepType.Service)
+            ? await OptionalServicesService.Instance.ScanAsync() : [];
+        var adapters = playbook.Steps.Any(step => step.Type == PlaybookStepType.Dns)
+            ? await PrivacyService.Instance.GetDnsAdaptersAsync() : [];
+        var registry = RegistryService.Instance;
+        var lines = preflight.Lines.ToArray();
+        for (var index = 0; index < playbook.Steps.Count; index++)
+        {
+            var step = playbook.Steps[index];
+            var target = step.ReferenceId;
+            var status = "Scripts:PlaybookWillRun";
+            switch (step.Type)
+            {
+                case PlaybookStepType.Device:
+                    var device = MatchDevice(devices, step.ReferenceId, step.Name, step.Data);
+                    target = device?.Id ?? step.ReferenceId;
+                    if (device is null) status = "Scripts:PlaybookSkipped";
+                    else if (device.Problem == (step.TargetEnabled ? 0 : 22)) status = "Scripts:PlaybookAtTarget";
+                    break;
+                case PlaybookStepType.Registry:
+                    var changes = ParseRegistryData(step.Data).Select(value => ToChange(value)!).ToList();
+                    target = $"{step.ReferenceId} · {string.Join(", ", changes.Select(change => change.ValueName))}";
+                    using (var key = Registry.LocalMachine.OpenSubKey($@"SYSTEM\CurrentControlSet\Enum\{step.ReferenceId}"))
+                    {
+                        if (key is null) status = "Scripts:PlaybookSkipped";
+                        else if (changes.All(IsAtTarget)) status = "Scripts:PlaybookAtTarget";
+                    }
+                    break;
+                case PlaybookStepType.Service:
+                    var service = services.FirstOrDefault(item => item.Name == step.ReferenceId);
+                    if (service is not { Exists: true }) status = "Scripts:PlaybookSkipped";
+                    else if (service.Start.ToString(System.Globalization.CultureInfo.InvariantCulture) == step.Data)
+                        status = "Scripts:PlaybookAtTarget";
+                    break;
+                case PlaybookStepType.Tweak when step.ReferenceId.StartsWith("builtin:", StringComparison.OrdinalIgnoreCase):
+                    var tweak = builtIn[step.ReferenceId[8..]];
+                    var composite = TweakService.GetCompositeRegistryChanges(tweak.Id);
+                    target = composite.Count > 0
+                        ? string.Join(", ", composite.Select(change => $"{change.KeyPath} · {change.ValueName}"))
+                        : tweak.Type == TweakType.Registry ? $"{tweak.RegistryPath} · {tweak.RegistryKey}" : tweak.Name;
+                    if (step.TargetEnabled && tweak.Type == TweakType.Registry &&
+                        (composite.Count > 0 ? composite.All(IsAtTarget) : registry.CheckTweakStatus(tweak)))
+                        status = "Scripts:PlaybookAtTarget";
+                    break;
+                case PlaybookStepType.Tweak:
+                    var customTweak = custom[step.ReferenceId[7..]];
+                    target = $"{customTweak.RegistryPath} · {customTweak.RegistryKey}";
+                    if (step.TargetEnabled && registry.IsValueSet(customTweak.RegistryPath, customTweak.RegistryKey,
+                            RegistryService.ParseData(customTweak.ValueType, customTweak.Data, out _)))
+                        status = "Scripts:PlaybookAtTarget";
+                    break;
+                case PlaybookStepType.Winget:
+                    target = step.WingetId;
+                    break;
+                case PlaybookStepType.Dns:
+                    target = adapters.Count == 0 ? L.Get("Scripts:PlaybookDnsTarget")
+                        : $"{string.Join(", ", adapters.Select(adapter => adapter.Alias))} ← {step.Data}";
+                    if (adapters.Count == 0) status = "Scripts:PlaybookSkipped";
+                    break;
+            }
+            lines[index] += $" — {L.Get(status)}{(target.Length == 0 ? string.Empty : $" ({target})")}";
+        }
+        return preflight with { Lines = lines };
+
+        bool IsAtTarget(RegistryValueChange change) => change.Value is null
+            ? registry.GetRegistryValue(change.KeyPath, change.ValueName) is null
+            : registry.IsValueSet(change.KeyPath, change.ValueName, change.Value);
+    }
+
+    internal static PnpDeviceInfo? MatchDevice(IReadOnlyList<PnpDeviceInfo> devices, string id, string name, string deviceClass)
+    {
+        var exact = devices.FirstOrDefault(device => device.Id.Equals(id, StringComparison.OrdinalIgnoreCase));
+        if (exact is not null || deviceClass.Length == 0) return exact;
+        var candidates = devices.Where(device => device.Class.Equals(deviceClass, StringComparison.OrdinalIgnoreCase)
+            && device.Name.Equals(name, StringComparison.OrdinalIgnoreCase)).Take(2).ToArray();
+        return candidates.Length == 1 ? candidates[0] : null;
+    }
+
     /// <summary>Checks the payload of the step types that carry one; imported playbooks pass through here too.</summary>
     public static void ValidateStepData(PlaybookStep step)
     {

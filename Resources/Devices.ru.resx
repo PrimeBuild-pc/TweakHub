@@ -1056,4 +1056,33 @@ SHA-256: {3}
   <data name="RestartNotice" xml:space="preserve"><value>Перезагрузите Windows, чтобы завершить изменение для: {0}</value></data>
   <data name="VerifyOk" xml:space="preserve"><value>После перезагрузки последнее изменение устройств действует.</value></data>
   <data name="VerifyBad" xml:space="preserve"><value>После перезагрузки эти устройства не в ожидаемом состоянии: {0}</value></data>
+  <data name="CheckDiagnosticServices" xml:space="preserve"><value>Службы диагностики</value></data>
+  <data name="CheckDiagnosticServicesExplain" xml:space="preserve"><value>Отключение этих служб может помешать диагностике сети и устройств в Windows.</value></data>
+  <data name="CheckSystemEventLogging" xml:space="preserve"><value>Журнал событий системы</value></data>
+  <data name="CheckSystemEventLoggingExplain" xml:space="preserve"><value>Отключённые сеансы записи могут оставить пробелы в журналах диагностики сбоев и расследования инцидентов.</value></data>
+  <data name="InventoryStorage" xml:space="preserve"><value>Системный диск</value></data>
+  <data name="InventoryGraphics" xml:space="preserve"><value>Графика</value></data>
+  <data name="InventoryApps" xml:space="preserve"><value>Приложения Windows</value></data>
+  <data name="InventoryRefresh" xml:space="preserve"><value>Сканировать</value></data>
+  <data name="InventoryCompress" xml:space="preserve"><value>Сжать Windows</value></data>
+  <data name="InventoryDecompress" xml:space="preserve"><value>Распаковать Windows</value></data>
+  <data name="InventoryProvisioned" xml:space="preserve"><value>Приложения для новых пользователей</value></data>
+  <data name="InventorySelectedApp" xml:space="preserve"><value>Открыть настройки выбранного приложения</value></data>
+  <data name="InventoryCurrentUser" xml:space="preserve"><value>Приложения текущего пользователя</value></data>
+  <data name="InventoryReport" xml:space="preserve"><value>Результаты сканирования</value></data>
+  <data name="InventoryStorageDescription" xml:space="preserve"><value>Проверьте CompactOS, свободное место, уведомления TRIM и резерв хранилища. Для полной проверки нужны права администратора.</value></data>
+  <data name="InventoryGraphicsDescription" xml:space="preserve"><value>Посмотрите, какие видеоадаптеры обнаружила Windows. В параметрах графики можно выбрать GPU и оптимизацию оконного режима для приложения.</value></data>
+  <data name="InventoryAppsDescription" xml:space="preserve"><value>Просмотрите пакетные приложения Windows по области установки. Приложениями текущей учётной записи можно управлять в параметрах Windows.</value></data>
+  <data name="InventoryGraphicsSettings" xml:space="preserve"><value>Открыть параметры графики Windows</value></data>
+  <data name="InventoryAppsSettings" xml:space="preserve"><value>Открыть установленные приложения</value></data>
+  <data name="InventoryProvisionedHint" xml:space="preserve"><value>Нажмите кнопку выше, чтобы проверить пакеты для новых учётных записей. Нужны права администратора.</value></data>
+  <data name="InventoryEmpty" xml:space="preserve"><value>Ничего не найдено.</value></data>
+  <data name="InventoryDiskSpace" xml:space="preserve"><value>{0}  ·  Свободно {1:N1} ГиБ из {2:N1} ГиБ</value></data>
+  <data name="InventoryTrim" xml:space="preserve"><value>Настройка уведомлений TRIM</value></data>
+  <data name="InventoryReserved" xml:space="preserve"><value>Зарезервированное хранилище</value></data>
+  <data name="InventoryCompressConfirm" xml:space="preserve"><value>Включите CompactOS, чтобы освободить место за счёт сжатия системных файлов. Это может занять время.</value></data>
+  <data name="InventoryDecompressConfirm" xml:space="preserve"><value>Отключите CompactOS, чтобы распаковать системные файлы. Убедитесь, что на системном диске достаточно места.</value></data>
+  <data name="InventoryAppProtected" xml:space="preserve"><value>Windows помечает этот пакет как неудаляемый.</value></data>
+  <data name="InventoryAppScope" xml:space="preserve"><value>Удаление в параметрах Windows затрагивает эту учётную запись. Возможность переустановки зависит от источника пакета, например Microsoft Store или вашей организации.</value></data>
+  <data name="InventoryLoading" xml:space="preserve"><value>Чтение конфигурации Windows…</value></data>
 </root>

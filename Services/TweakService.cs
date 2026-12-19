@@ -262,6 +262,30 @@ namespace TweakHub.Services
                 RiskLevel = 1
             });
 
+            category.Tweaks.Add(new PerformanceTweak
+            {
+                Id = "show_explorer_extensions",
+                Name = L.Get("Tweaks:ShowExplorerExtensions"),
+                Description = L.Get("Tweaks:ShowExplorerExtensionsDescription"),
+                Type = TweakType.Registry,
+                RegistryPath = @"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced",
+                RegistryKey = "HideFileExt",
+                EnabledValue = 0,
+                RiskLevel = 1
+            });
+
+            category.Tweaks.Add(new PerformanceTweak
+            {
+                Id = "hide_explorer_history",
+                Name = L.Get("Tweaks:HideExplorerHistory"),
+                Description = L.Get("Tweaks:HideExplorerHistoryDescription"),
+                Type = TweakType.Registry,
+                RegistryPath = @"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer",
+                RegistryKey = "ShowRecent",
+                EnabledValue = 0,
+                RiskLevel = 1
+            });
+
             TweakCategories.Add(category);
         }
 
@@ -840,6 +864,11 @@ namespace TweakHub.Services
             "disable_consumer_content" => ConsumerContentPolicies,
             "disable_bing_search" => BingSearchPolicies,
             "optimize_flip_model" => FlipModelChanges(),
+            "hide_explorer_history" =>
+            [
+                new(@"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer", "ShowRecent", 0),
+                new(@"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer", "ShowFrequent", 0)
+            ],
             "browser_privacy_policies" => BrowserPrivacyPolicies,
             "browser_no_background" => BrowserBackgroundPolicies,
             "browser_security_policies" => BrowserSecurityPolicies,
@@ -1262,7 +1291,8 @@ namespace TweakHub.Services
         // Disabling fullscreen optimizations blocks independent flip on Windows 11; the network preset trades CPU and power for latency.
         public static bool IsRecommended(PerformanceTweak tweak) =>
             tweak.Id is not ("disable_sysmain" or "disable_prefetch" or "disable_fullscreen_optimizations" or "optimize_network_for_gaming"
-                or "disable_hibernation" or "disable_power_throttling" or "power_policy_disable_sleep");
+                or "disable_hibernation" or "disable_power_throttling" or "power_policy_disable_sleep"
+                or "show_explorer_extensions" or "hide_explorer_history");
 
         public void RefreshBackupState() => HasAppliedTweaksThisSession =
             RegistryService.Instance.BackupCount > 0 || PowerService.Instance.HasAnyBackup || HibernationService.Instance.HasBackup || WindowsUpdatePresetService.Instance.HasBackup;

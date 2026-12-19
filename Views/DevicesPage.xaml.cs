@@ -47,6 +47,14 @@ public partial class DevicesPage : Page
                 tab.Content = checks;
                 await checks.ScanAsync(elevated: false);
                 break;
+            case nameof(StorageTab) when tab.Content is null:
+                tab.Content = new WindowsInventoryView(WindowsInventoryKind.Storage);
+                break;
+            case nameof(GraphicsTab) or nameof(AppsTab) when tab.Content is null:
+                var inventory = new WindowsInventoryView(tab == GraphicsTab ? WindowsInventoryKind.Graphics : WindowsInventoryKind.Apps);
+                tab.Content = inventory;
+                await inventory.RefreshAsync();
+                break;
         }
     }
 

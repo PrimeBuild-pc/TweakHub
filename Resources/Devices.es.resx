@@ -1056,4 +1056,33 @@ La eliminación no se puede deshacer desde TweakHub. Un dispositivo quitado solo
   <data name="RestartNotice" xml:space="preserve"><value>Reinicia Windows para terminar el cambio en: {0}</value></data>
   <data name="VerifyOk" xml:space="preserve"><value>Tras el reinicio, el último cambio de dispositivos está en vigor.</value></data>
   <data name="VerifyBad" xml:space="preserve"><value>Tras el reinicio, estos dispositivos no están como se esperaba: {0}</value></data>
+  <data name="CheckDiagnosticServices" xml:space="preserve"><value>Servicios de diagnóstico</value></data>
+  <data name="CheckDiagnosticServicesExplain" xml:space="preserve"><value>Deshabilitar estos servicios puede impedir que Windows diagnostique problemas de red o de dispositivos.</value></data>
+  <data name="CheckSystemEventLogging" xml:space="preserve"><value>Registro de eventos del sistema</value></data>
+  <data name="CheckSystemEventLoggingExplain" xml:space="preserve"><value>Las sesiones de registro deshabilitadas pueden dejar lagunas en los datos para diagnosticar fallos o investigar incidentes.</value></data>
+  <data name="InventoryStorage" xml:space="preserve"><value>Unidad del sistema</value></data>
+  <data name="InventoryGraphics" xml:space="preserve"><value>Gráficos</value></data>
+  <data name="InventoryApps" xml:space="preserve"><value>Aplicaciones de Windows</value></data>
+  <data name="InventoryRefresh" xml:space="preserve"><value>Examinar</value></data>
+  <data name="InventoryCompress" xml:space="preserve"><value>Comprimir Windows</value></data>
+  <data name="InventoryDecompress" xml:space="preserve"><value>Descomprimir Windows</value></data>
+  <data name="InventoryProvisioned" xml:space="preserve"><value>Apps preparadas para nuevos usuarios</value></data>
+  <data name="InventorySelectedApp" xml:space="preserve"><value>Abrir ajustes de la app seleccionada</value></data>
+  <data name="InventoryCurrentUser" xml:space="preserve"><value>Apps del usuario actual</value></data>
+  <data name="InventoryReport" xml:space="preserve"><value>Resultados del análisis</value></data>
+  <data name="InventoryStorageDescription" xml:space="preserve"><value>Comprueba CompactOS, espacio libre, avisos TRIM y almacenamiento reservado. El análisis completo requiere permisos de administrador.</value></data>
+  <data name="InventoryGraphicsDescription" xml:space="preserve"><value>Consulta las tarjetas detectadas por Windows. En la configuración de gráficos puedes elegir la GPU de una app o ajustar las optimizaciones en ventana.</value></data>
+  <data name="InventoryAppsDescription" xml:space="preserve"><value>Consulta las apps empaquetadas por ámbito. Usa Configuración de Windows para administrar una app de la cuenta actual.</value></data>
+  <data name="InventoryGraphicsSettings" xml:space="preserve"><value>Abrir configuración de gráficos</value></data>
+  <data name="InventoryAppsSettings" xml:space="preserve"><value>Abrir aplicaciones instaladas</value></data>
+  <data name="InventoryProvisionedHint" xml:space="preserve"><value>Pulsa el botón de arriba para buscar los paquetes preparados para nuevas cuentas. Se necesitan permisos de administrador.</value></data>
+  <data name="InventoryEmpty" xml:space="preserve"><value>No se encontraron elementos.</value></data>
+  <data name="InventoryDiskSpace" xml:space="preserve"><value>{0}  ·  {1:N1} GiB libres de {2:N1} GiB</value></data>
+  <data name="InventoryTrim" xml:space="preserve"><value>Política de notificaciones TRIM</value></data>
+  <data name="InventoryReserved" xml:space="preserve"><value>Almacenamiento reservado</value></data>
+  <data name="InventoryCompressConfirm" xml:space="preserve"><value>Activa CompactOS para ahorrar espacio comprimiendo archivos del sistema. La operación puede tardar.</value></data>
+  <data name="InventoryDecompressConfirm" xml:space="preserve"><value>Desactiva CompactOS para descomprimir archivos del sistema. Comprueba que haya espacio libre suficiente en la unidad.</value></data>
+  <data name="InventoryAppProtected" xml:space="preserve"><value>Windows considera este paquete no desinstalable.</value></data>
+  <data name="InventoryAppScope" xml:space="preserve"><value>La desinstalación en Configuración de Windows afecta a esta cuenta. La reinstalación depende del origen, como Microsoft Store o tu organización.</value></data>
+  <data name="InventoryLoading" xml:space="preserve"><value>Leyendo configuración de Windows…</value></data>
 </root>

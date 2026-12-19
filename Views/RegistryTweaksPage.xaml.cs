@@ -60,7 +60,6 @@ namespace TweakHub.Views
             _filterQueued = true;
             Dispatcher.InvokeAsync(() => { _filterQueued = false; if (IsLoaded) ApplyRiskFilter(); });
         }
-        private readonly PowerShellService _powerShellService = PowerShellService.Instance;
 
 
         private void TweakService_PropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
@@ -763,21 +762,12 @@ namespace TweakHub.Views
                 progress.UpdateStatus(L.Get("Tweaks:RequestingRestorePoint"));
                 progress.UpdateProgress(30);
 
-                var script = @"
-                    try {
-                        Checkpoint-Computer -Description 'TweakHub - Pre Tweaks' -RestorePointType 'MODIFY_SETTINGS'
-                        Write-Output 'OK'
-                    } catch {
-                        Write-Error $_.Exception.Message
-                    }
-                ";
-
-                var result = await _powerShellService.ExecuteScriptAsync(script, requireAdministrator: true, timeout: TimeSpan.FromMinutes(5));
+                var result = await RestorePointService.CreateAsync();
 
                 progress.UpdateProgress(100);
                 progress.Close();
 
-                if (result.Success && result.Output.Contains("OK"))
+                if (result.Success)
                 {
                     await AppDialog.ShowAsync(Window.GetWindow(this), L.Get("Tweaks:RestorePointCreated"), L.Get("Tweaks:RestorePointCreatedMessage"));
                 }

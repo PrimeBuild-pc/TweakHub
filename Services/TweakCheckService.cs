@@ -23,13 +23,16 @@ public sealed record TweakCheck(string Id, TweakCheckStatus Status, string Curre
         {
             "BcdTimers" => ["bcdedit /enum {current}"],
             "AutoTuning" => ["Get-NetTCPSetting -SettingName Internet"],
-            _ => Managed.Select(change => $"reg query \"{change.KeyPath}\" /v \"{change.ValueName}\"")
+            _ => (ReadOnlyValues.Count > 0 ? ReadOnlyValues : Managed)
+                .Select(change => $"reg query \"{change.KeyPath}\" /v \"{change.ValueName}\"")
         })
         .Append(string.Empty)
         .Concat(CanRepair
             ? Repair.Select(change => change.ToRegCommand()).Prepend("# " + L.Get("Devices:CheckPreviewRepair"))
                 .Concat(RepairScript?.Split('\n') ?? [])
             : ["# " + StatusText]));
+
+    internal IReadOnlyList<RegistryValueChange> ReadOnlyValues { get; init; } = [];
 
     private bool _isFavorite;
     private bool _isPreviewVisible;
@@ -52,7 +55,7 @@ public sealed class TweakCheckService
     public static TweakCheckService Instance { get; } = new();
     private TweakCheckService() { }
 
-    /// <summary>Every check Evaluate returns, in order; playbook steps may only name these.</summary>
+    /// <summary>Checks that support repair through playbooks, in evaluation order.</summary>
     internal static readonly string[] Ids =
     [
         "BcdTimers", "Mitigations", "AutoTuning", "SvcHostSplit", "ThreadDpc", "ErrorReporting", "InputQueues",
@@ -68,6 +71,8 @@ public sealed class TweakCheckService
     private const string Csrss = @"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\csrss.exe\PerfOptions";
     private const string Dwm = @"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\Dwm";
     private const string Mouse = @"HKEY_CURRENT_USER\Control Panel\Mouse";
+    private const string Services = @"HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\";
+    private const string Autologger = Control + @"\WMI\Autologger\";
     // Definition of "Minimum processor state": ValueMax is the highest value any plan may use (Windows default 100).
     private const string MinProcessorState = Control + @"\Power\PowerSettings\54533251-82be-4824-96c1-47b60b740d00\893dee8e-2bef-41e0-89c6-b55d0929964c";
     internal const int DefaultProcessorStateMax = 100;
@@ -106,6 +111,16 @@ public sealed class TweakCheckService
             new(id, repair.Count > 0 ? TweakCheckStatus.Flagged : TweakCheckStatus.Ok, current, repair, RequiresRestart: restart);
         string Show(string key, params string[] names) => string.Join(", ",
             names.Where(name => Exists(key, name)).Select(name => $"{name}={Value(key, name)}"));
+        TweakCheck ReadOnlyCheck(string id, string prefix, string valueName, int disabled, params string[] names)
+        {
+            var values = names.Select(name => (Name: name, Value: Value(prefix + name, valueName))).ToArray();
+            var flagged = values.Any(item => item.Value is int value && value == disabled);
+            return new(id, flagged ? TweakCheckStatus.Flagged : TweakCheckStatus.Ok,
+                string.Join(", ", values.Where(item => item.Value is not null).Select(item => $"{item.Name}: {valueName}={item.Value}")), [])
+            {
+                ReadOnlyValues = names.Select(name => new RegistryValueChange(prefix + name, valueName, null)).ToArray()
+            };
+        }
 
         var checks = new List<TweakCheck>
         {
@@ -144,7 +159,10 @@ public sealed class TweakCheckService
                     ? [new(MinProcessorState, "ValueMax", DefaultProcessorStateMax)] : [],
                 Show(MinProcessorState, "ValueMax"), restart: true)
         };
-        return checks.Select(check => check with { Managed = ManagedValues(check.Id) }).ToList();
+        return checks.Select(check => check with { Managed = ManagedValues(check.Id) }).Concat([
+            ReadOnlyCheck("DiagnosticServices", Services, "Start", 4, "DPS", "WdiServiceHost", "WdiSystemHost"),
+            ReadOnlyCheck("SystemEventLogging", Autologger, "Start", 0, "EventLog-System", "EventLog-Application", "EventLog-Security")
+        ]).ToList();
     }
 
     private static RegistryValueChange[] ManagedValues(string id)

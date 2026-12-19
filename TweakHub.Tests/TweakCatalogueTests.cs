@@ -30,6 +30,8 @@ public class TweakCatalogueTests
             "reduce_menu_delay",
             "disable_startup_delay",
             "enable_taskbar_end_task",
+            "show_explorer_extensions",
+            "hide_explorer_history",
             "disable_sysmain",
             "disable_prefetch",
             "disable_windows_ai_policies",
@@ -124,7 +126,8 @@ public class TweakCatalogueTests
         var tweaks = service.TweakCategories.SelectMany(category => category.Tweaks).ToList();
 
         Assert.That(TweakService.RecommendedWindowsUpdatePreset, Is.EqualTo(WindowsUpdatePreset.Security));
-        var exceptions = new[] { "disable_sysmain", "disable_prefetch", "disable_fullscreen_optimizations", "optimize_network_for_gaming", "disable_hibernation", "disable_power_throttling", "power_policy_disable_sleep" };
+        var exceptions = new[] { "disable_sysmain", "disable_prefetch", "disable_fullscreen_optimizations", "optimize_network_for_gaming",
+            "disable_hibernation", "disable_power_throttling", "power_policy_disable_sleep", "show_explorer_extensions", "hide_explorer_history" };
         Assert.That(tweaks.Where(tweak => !exceptions.Contains(tweak.Id)),
             Has.All.Matches<TweakHub.Models.PerformanceTweak>(TweakService.IsRecommended));
         Assert.That(tweaks.Where(tweak => exceptions.Contains(tweak.Id)),

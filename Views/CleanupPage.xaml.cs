@@ -27,7 +27,25 @@ public partial class CleanupPage : Page
         CategoryList.ItemsSource = _rows.Values;
     }
 
-    private async void Scan_Click(object sender, RoutedEventArgs e)
+    internal async Task PreviewScriptAsync(string scriptId)
+    {
+        if (_busy) return;
+        if (scriptId == "component-cleanup")
+        {
+            await RunComponentsAsync(clean: false);
+            return;
+        }
+
+        foreach (var (category, row) in _rows)
+            row.Selected = scriptId == "shader-cache-cleanup"
+                ? category == CleanupCategory.ShaderCache
+                : category is CleanupCategory.UserTemp or CleanupCategory.WindowsTemp or CleanupCategory.DeliveryOptimization;
+        await ScanAsync();
+    }
+
+    private async void Scan_Click(object sender, RoutedEventArgs e) => await ScanAsync();
+
+    private async Task ScanAsync()
     {
         using var source = new CancellationTokenSource();
         _scan = source;
@@ -254,11 +272,21 @@ public partial class CleanupPage : Page
 
     private sealed class CategoryRow(CleanupCategory category) : INotifyPropertyChanged
     {
+        private bool _selected;
         public string Title { get; } = L.Get("Cleanup:" + category);
         public string Description { get; } = L.Get("Cleanup:" + category + "Hint");
         public string Preview { get; private set; } = string.Empty;
         public string Result { get; private set; } = string.Empty;
-        public bool Selected { get; set; }
+        public bool Selected
+        {
+            get => _selected;
+            set
+            {
+                if (_selected == value) return;
+                _selected = value;
+                PropertyChanged?.Invoke(this, new(nameof(Selected)));
+            }
+        }
         public event PropertyChangedEventHandler? PropertyChanged;
 
         internal void SetPreview(string message)
