@@ -168,7 +168,10 @@ public class LinkServiceTests
     [Test]
     public void AcerPredatorG3710ReadsB150NetworkGpuAndUsbPaths()
     {
-        const string pch = @"PCI\VEN_8086&DEV_A114\pch";
+        // Model IDs and link topology from the report, with synthetic instance suffixes and USB IDs.
+        const string ethernetPort = @"PCI\VEN_8086&DEV_A114\ethernet-port";
+        const string wifiPort = @"PCI\VEN_8086&DEV_A115\wifi-port";
+        const string wifi6Port = @"PCI\VEN_8086&DEV_A116\wifi6-port";
         const string peg = @"PCI\VEN_8086&DEV_1901\peg";
         const string controller = @"PCI\VEN_8086&DEV_A12F\xhci";
         const string hub = @"USB\ROOT_HUB30\root";
@@ -176,8 +179,12 @@ public class LinkServiceTests
         [
             Pci(RootComplex, @"HTREE\ROOT\0"),
             Pci(@"PCI\VEN_8086&DEV_A148\lpc", RootComplex),
-            Pci(pch, RootComplex, address: 28 << 16 | 4),
-            Pci(@"PCI\VEN_10EC&DEV_8168\network", pch, "Net", gen: 1, width: 1, maxGen: 1, maxWidth: 1),
+            Pci(ethernetPort, RootComplex, address: 28 << 16 | 4),
+            Pci(wifiPort, RootComplex, address: 28 << 16 | 5),
+            Pci(wifi6Port, RootComplex, address: 28 << 16 | 6),
+            Pci(@"PCI\VEN_10EC&DEV_8168\ethernet", ethernetPort, "Net", gen: 1, width: 1, maxGen: 1, maxWidth: 1),
+            Pci(@"PCI\VEN_8086&DEV_095A\wifi", wifiPort, "Net", gen: 1, width: 1, maxGen: 1, maxWidth: 1),
+            Pci(@"PCI\VEN_8086&DEV_2725\wifi6", wifi6Port, "Net", gen: 2, width: 1, maxGen: 2, maxWidth: 1),
             Pci(peg, RootComplex, address: 1 << 16),
             Pci(@"PCI\VEN_10DE&DEV_1401\gpu", peg, "Display", gen: 1, width: 16, maxGen: 3, maxWidth: 16),
             Pci(controller, RootComplex, "USB"),
@@ -190,9 +197,15 @@ public class LinkServiceTests
         Assert.Multiple(() =>
         {
             Assert.That(report.Chipset.Chipset, Is.EqualTo(new ChipsetInfo("B150", 3, 4, true)));
-            Assert.That(Find(report, "network").Attach, Is.EqualTo(LinkAttach.Chipset));
+            Assert.That(report.Chipset.Status, Is.EqualTo(LinkStatus.Ok));
+            var network = report.Devices.Where(check => check.Kind == LinkKind.Network).ToArray();
+            Assert.That(network.Select(check => check.RootPort?.Id), Is.EquivalentTo(new[] { ethernetPort, wifiPort, wifi6Port }));
+            Assert.That(network.Select(check => check.Attach), Is.All.EqualTo(LinkAttach.Chipset));
+            Assert.That(network.Select(check => check.Status), Is.All.EqualTo(LinkStatus.Ok));
             Assert.That(Find(report, "gpu").Attach, Is.EqualTo(LinkAttach.Cpu));
+            Assert.That(Find(report, "gpu").Status, Is.EqualTo(LinkStatus.Check));
             Assert.That(report.Usb.Single().Attach, Is.EqualTo(LinkAttach.Chipset));
+            Assert.That(report.Usb.Single().Status, Is.EqualTo(LinkStatus.Unknown));
         });
     }
 
