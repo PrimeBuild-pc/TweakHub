@@ -1235,4 +1235,45 @@
   <data name="DownloadFromPublisher" xml:space="preserve">
     <value>下载</value>
   </data>
+  <data name="InstallAndOpen" xml:space="preserve">
+    <value>安装并打开</value>
+  </data>
+  <data name="ManagedContinue" xml:space="preserve">
+    <value>继续</value>
+  </data>
+  <data name="ManagedConfirmInstall" xml:space="preserve">
+    <value>确认安装</value>
+  </data>
+  <data name="ManagedConfirmDetails" xml:space="preserve">
+    <value>{0}
+
+确认后开始下载和安装。</value>
+  </data>
+  <data name="ManagedTorlinkDetails" xml:space="preserve">
+    <value>从 npm 将 {0} 安装到 TweakHub 工具目录，然后在终端中打开。{1}</value>
+  </data>
+  <data name="ManagedNodeInstall" xml:space="preserve">
+    <value>WinGet 将安装 Node.js LTS，并可能请求管理员权限。</value>
+  </data>
+  <data name="ManagedNodePresent" xml:space="preserve">
+    <value>已有兼容版本的 Node.js 和 npm。</value>
+  </data>
+  <data name="ManagedWiretapDetails" xml:space="preserve">
+    <value>从 GitHub 下载经过验证的 Wiretap {0} 安装程序，并在安装完成后打开桌面应用。Windows 可能会请求管理员权限。数据包捕获需要另行安装 Npcap。</value>
+  </data>
+  <data name="ManagedNodeMissing" xml:space="preserve">
+    <value>需要 Node.js 22 或更高版本以及 npm。WinGet 无法安装或找到它们。</value>
+  </data>
+  <data name="ManagedInstallFailed" xml:space="preserve">
+    <value>安装失败或已取消。请重试，或打开官方项目寻求帮助。</value>
+  </data>
+  <data name="ManagedOpenFailed" xml:space="preserve">
+    <value>安装成功，但无法打开工具。可以再次尝试“打开”。</value>
+  </data>
+  <data name="ManagedUacCancelled" xml:space="preserve">
+    <value>Windows 权限请求已被拒绝，安装已取消。</value>
+  </data>
+  <data name="ManagedOpened" xml:space="preserve">
+    <value>已打开 {0}。</value>
+  </data>
 </root>

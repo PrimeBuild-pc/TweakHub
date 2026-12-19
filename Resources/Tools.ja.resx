@@ -1235,4 +1235,45 @@
   <data name="DownloadFromPublisher" xml:space="preserve">
     <value>ダウンロード</value>
   </data>
+  <data name="InstallAndOpen" xml:space="preserve">
+    <value>インストールして開く</value>
+  </data>
+  <data name="ManagedContinue" xml:space="preserve">
+    <value>続行</value>
+  </data>
+  <data name="ManagedConfirmInstall" xml:space="preserve">
+    <value>インストールを確定</value>
+  </data>
+  <data name="ManagedConfirmDetails" xml:space="preserve">
+    <value>{0}
+
+確定するとダウンロードとインストールが始まります。</value>
+  </data>
+  <data name="ManagedTorlinkDetails" xml:space="preserve">
+    <value>npm から {0} を TweakHub のツールフォルダーにインストールし、ターミナルで開きます。{1}</value>
+  </data>
+  <data name="ManagedNodeInstall" xml:space="preserve">
+    <value>WinGet が Node.js LTS をインストールします。管理者権限を求められることがあります。</value>
+  </data>
+  <data name="ManagedNodePresent" xml:space="preserve">
+    <value>互換性のある Node.js と npm が利用できます。</value>
+  </data>
+  <data name="ManagedWiretapDetails" xml:space="preserve">
+    <value>GitHub から検証済みの Wiretap {0} インストーラーをダウンロードし、セットアップ後にアプリを開きます。管理者権限を求められることがあります。パケットのキャプチャには別途 Npcap が必要です。</value>
+  </data>
+  <data name="ManagedNodeMissing" xml:space="preserve">
+    <value>Node.js 22 以降と npm が必要です。WinGet でインストールまたは検出できませんでした。</value>
+  </data>
+  <data name="ManagedInstallFailed" xml:space="preserve">
+    <value>インストールに失敗したか、取り消されました。再試行するか、公式プロジェクトで確認してください。</value>
+  </data>
+  <data name="ManagedOpenFailed" xml:space="preserve">
+    <value>インストールは完了しましたが、ツールを開けませんでした。もう一度「開く」を選べます。</value>
+  </data>
+  <data name="ManagedUacCancelled" xml:space="preserve">
+    <value>Windows の許可が拒否されたため、インストールを取り消しました。</value>
+  </data>
+  <data name="ManagedOpened" xml:space="preserve">
+    <value>{0} を開きました。</value>
+  </data>
 </root>

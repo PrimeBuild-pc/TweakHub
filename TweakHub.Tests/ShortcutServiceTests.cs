@@ -9,6 +9,28 @@ namespace TweakHub.Tests;
 
 public class ShortcutServiceTests
 {
+    [TestCase(false, false, 1, false)]
+    [TestCase(true, false, 2, false)]
+    [TestCase(true, true, 2, true)]
+    public async Task SecurityToolInstallationRequiresBothConfirmations(bool first, bool second, int count, bool expected)
+    {
+        var asked = new List<bool>();
+        var accepted = await SecurityToolInstaller.ConfirmInstallationAsync(final =>
+        {
+            asked.Add(final);
+            return Task.FromResult(final ? second : first);
+        });
+        Assert.That(asked, Is.EqualTo(new[] { false, true }.Take(count)));
+        Assert.That(accepted, Is.EqualTo(expected));
+    }
+
+    [Test]
+    public void CustomCatalogLinksDoNotOptInToManagedInstallation()
+    {
+        Assert.That(SecurityToolInstaller.IsTorlink(new ExternalTool { IsCustom = true, DownloadUrl = SecurityToolInstaller.TorlinkUrl }), Is.False);
+        Assert.That(SecurityToolInstaller.IsWiretap(new ExternalTool { IsCustom = true, DownloadUrl = SecurityToolInstaller.WiretapUrl }), Is.False);
+    }
+
     [Test]
     public void QuickAccessKeepsAnEmptyPinListAndEveryShortcutHasItsOwnKeyAndGlyph()
     {
@@ -169,8 +191,10 @@ public class ShortcutServiceTests
         Assert.Multiple(() =>
         {
             Assert.That(tool.ReleasesUrl, Is.EqualTo("https://github.com/aixisstudio/Wiretap/releases"));
-            Assert.That(item.ActionText, Is.EqualTo(TweakHub.Localization.L.Get("Tools:OpenProject")));
-            Assert.That(item.SecondaryAction, Is.EqualTo(TweakHub.Localization.L.Get("Tools:OpenReleases")));
+            var managed = SecurityToolInstaller.IsWiretap(tool) && SecurityToolInstaller.CanRunInstallers;
+            Assert.That(item.ActionText, Is.EqualTo(TweakHub.Localization.L.Get(managed ? "Tools:InstallAndOpen" : "Tools:OpenProject")));
+            Assert.That(item.SecondaryAction, Is.EqualTo(TweakHub.Localization.L.Get(managed ? "Tools:OpenProject" : "Tools:OpenReleases")));
+            Assert.That(item.HasManagedReleaseLink, Is.EqualTo(managed));
         });
     }
 

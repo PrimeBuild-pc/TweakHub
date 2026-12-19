@@ -1235,4 +1235,45 @@
   <data name="DownloadFromPublisher" xml:space="preserve">
     <value>Скачать</value>
   </data>
+  <data name="InstallAndOpen" xml:space="preserve">
+    <value>Установить и открыть</value>
+  </data>
+  <data name="ManagedContinue" xml:space="preserve">
+    <value>Продолжить</value>
+  </data>
+  <data name="ManagedConfirmInstall" xml:space="preserve">
+    <value>Подтвердить установку</value>
+  </data>
+  <data name="ManagedConfirmDetails" xml:space="preserve">
+    <value>{0}
+
+Подтвердите загрузку и установку.</value>
+  </data>
+  <data name="ManagedTorlinkDetails" xml:space="preserve">
+    <value>Установите {0} из npm в папку инструментов TweakHub и откройте его в терминале. {1}</value>
+  </data>
+  <data name="ManagedNodeInstall" xml:space="preserve">
+    <value>WinGet установит Node.js LTS и может запросить права администратора.</value>
+  </data>
+  <data name="ManagedNodePresent" xml:space="preserve">
+    <value>Доступна совместимая версия Node.js с npm.</value>
+  </data>
+  <data name="ManagedWiretapDetails" xml:space="preserve">
+    <value>Загрузите проверенный установщик Wiretap {0} с GitHub и откройте приложение после установки. Windows может запросить права администратора. Для захвата пакетов нужен Npcap, который устанавливается отдельно.</value>
+  </data>
+  <data name="ManagedNodeMissing" xml:space="preserve">
+    <value>Требуется Node.js 22 или новее с npm. WinGet не смог установить или найти его.</value>
+  </data>
+  <data name="ManagedInstallFailed" xml:space="preserve">
+    <value>Установка не удалась или была отменена. Повторите попытку или откройте официальный проект для получения помощи.</value>
+  </data>
+  <data name="ManagedOpenFailed" xml:space="preserve">
+    <value>Установка завершена, но инструмент не запустился. Можно снова нажать «Открыть».</value>
+  </data>
+  <data name="ManagedUacCancelled" xml:space="preserve">
+    <value>В разрешении Windows отказано. Установка отменена.</value>
+  </data>
+  <data name="ManagedOpened" xml:space="preserve">
+    <value>Открыто: {0}.</value>
+  </data>
 </root>
