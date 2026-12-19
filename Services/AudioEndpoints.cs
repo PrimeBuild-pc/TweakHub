@@ -5,6 +5,14 @@ namespace TweakHub.Services;
 /// <summary>A default audio endpoint (playback or recording) and whether a front-panel jack of it is in use.</summary>
 internal sealed record AudioEndpoint(string Id, bool Capture, bool FrontJack);
 
+/// <summary>An active playback or recording endpoint; FormFactor is EndpointFormFactor (3 headphones, 5 headset) and Defaults the roles it is default for.</summary>
+public sealed record AudioDevice(string Id, string Name, bool Capture, int FormFactor, AudioRoles Defaults);
+
+[Flags]
+public enum AudioRoles { None = 0, Console = 1, Multimedia = 2, Communications = 4 }
+
+public sealed record AudioState(IReadOnlyList<AudioDevice> Endpoints);
+
 /// <summary>Default playback and recording devices from Core Audio; jack positions come from the driver (KSJACK_DESCRIPTION).</summary>
 internal static class AudioEndpoints
 {
@@ -24,6 +32,96 @@ internal static class AudioEndpoints
         }
         catch (COMException) { /* No audio service or no devices: nothing to suggest. */ }
         return result;
+    }
+
+    /// <summary>Every active endpoint with its default roles; null when Core Audio cannot be read (unknown, not "none").</summary>
+    public static AudioState? ReadAll()
+    {
+        try
+        {
+            var enumerator = (IMMDeviceEnumerator)new MMDeviceEnumerator();
+            var result = new List<AudioDevice>();
+            foreach (var flow in new[] { 0, 1 })
+            {
+                // eRender = 0, eCapture = 1; roles eConsole 0, eMultimedia 1, eCommunications 2.
+                var defaults = new Dictionary<string, AudioRoles>(StringComparer.OrdinalIgnoreCase);
+                foreach (var role in new[] { 0, 1, 2 })
+                    if (enumerator.GetDefaultAudioEndpoint(flow, role, out var current) == 0 && current is not null && current.GetId(out var currentId) == 0)
+                        defaults[currentId] = defaults.GetValueOrDefault(currentId) | (AudioRoles)(1 << role);
+                // DEVICE_STATE_ACTIVE = 1.
+                Marshal.ThrowExceptionForHR(enumerator.EnumAudioEndpoints(flow, 1, out var devices));
+                Marshal.ThrowExceptionForHR(devices.GetCount(out var count));
+                for (uint index = 0; index < count; index++)
+                {
+                    if (devices.Item(index, out var device) != 0 || device.GetId(out var id) != 0 || string.IsNullOrEmpty(id)) continue;
+                    var (name, formFactor) = ReadProperties(device);
+                    result.Add(new AudioDevice(id, name, flow == 1, formFactor, defaults.GetValueOrDefault(id)));
+                }
+            }
+            return new AudioState(result);
+        }
+        catch (COMException) { return null; }
+    }
+
+    // PKEY_Device_FriendlyName is a VT_LPWSTR (31); PKEY_AudioEndpoint_FormFactor a VT_UI4 (19). 10 = unknown form factor.
+    private static (string Name, int FormFactor) ReadProperties(IMMDevice device)
+    {
+        if (device.OpenPropertyStore(0, out var store) != 0) return (string.Empty, 10);
+        try
+        {
+            var (name, formFactor) = (string.Empty, 10);
+            var key = new PropertyKey(new Guid("a45c254e-df1c-4efd-8020-67d146a850e0"), 14);
+            if (store.GetValue(ref key, out var value) == 0)
+            {
+                if (value.Type == 31) name = Marshal.PtrToStringUni(value.Data) ?? string.Empty;
+                PropVariantClear(ref value);
+            }
+            key = new PropertyKey(new Guid("1da5d803-d492-4edd-8c23-e0c0ffee7f0e"), 0);
+            if (store.GetValue(ref key, out value) == 0)
+            {
+                if (value.Type == 19) formFactor = unchecked((int)(long)value.Data);
+                PropVariantClear(ref value);
+            }
+            return (name, formFactor);
+        }
+        finally { Marshal.ReleaseComObject(store); }
+    }
+
+    [DllImport("ole32.dll")]
+    private static extern int PropVariantClear(ref PropVariant value);
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct PropertyKey(Guid formatId, uint propertyId)
+    {
+        public Guid FormatId = formatId;
+        public uint PropertyId = propertyId;
+    }
+
+    // The union starts at offset 8: Data holds the pointer of a string or the low bytes of a number.
+    [StructLayout(LayoutKind.Sequential)]
+    private struct PropVariant
+    {
+        public ushort Type;
+        public ushort Reserved1, Reserved2, Reserved3;
+        public IntPtr Data;
+        public IntPtr Data2;
+    }
+
+    [ComImport, Guid("0BD7A1BE-7A1A-44DB-8397-CC5392387B5E"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+    private interface IMMDeviceCollection
+    {
+        [PreserveSig] int GetCount(out uint count);
+        [PreserveSig] int Item(uint index, out IMMDevice device);
+    }
+
+    [ComImport, Guid("886D8EEB-8CF2-4446-8D02-CDBA1DBDCF99"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+    private interface IPropertyStore
+    {
+        [PreserveSig] int GetCount(out uint count);
+        [PreserveSig] int GetAt(uint index, out PropertyKey key);
+        [PreserveSig] int GetValue(ref PropertyKey key, out PropVariant value);
+        [PreserveSig] int SetValue(ref PropertyKey key, ref PropVariant value);
+        [PreserveSig] int Commit();
     }
 
     // eGeoLocFront = 2 and eGenLocPrimaryBox = 0: the jacks on the front of the case.
@@ -66,7 +164,7 @@ internal static class AudioEndpoints
     [ComImport, Guid("A95664D2-9614-4F35-A746-DE8DB63617E6"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
     private interface IMMDeviceEnumerator
     {
-        [PreserveSig] int EnumAudioEndpoints(int dataFlow, int stateMask, out IntPtr devices);
+        [PreserveSig] int EnumAudioEndpoints(int dataFlow, int stateMask, out IMMDeviceCollection devices);
         [PreserveSig] int GetDefaultAudioEndpoint(int dataFlow, int role, out IMMDevice? device);
     }
 
@@ -74,7 +172,7 @@ internal static class AudioEndpoints
     private interface IMMDevice
     {
         [PreserveSig] int Activate(ref Guid iid, int clsCtx, IntPtr activationParams, [MarshalAs(UnmanagedType.IUnknown)] out object instance);
-        [PreserveSig] int OpenPropertyStore(int access, out IntPtr store);
+        [PreserveSig] int OpenPropertyStore(int access, out IPropertyStore store);
         [PreserveSig] int GetId([MarshalAs(UnmanagedType.LPWStr)] out string id);
     }
 

@@ -1,0 +1,60 @@
+<Window x:Class="TweakHub.Views.Dialogs.UnusedDevicesDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:TweakHub.Localization"
+        Title="{loc:Loc Devices:DisableUnused}" Width="760" SizeToContent="Height" ResizeMode="NoResize" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner" FontFamily="Segoe UI Variable Text"
+        Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}"
+        Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}">
+    <!-- Same chrome as AppDialogWindow: caption-less, native shadow and rounded corners. -->
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="0" ResizeBorderThickness="0" GlassFrameThickness="0" UseAeroCaptionButtons="False"/>
+    </WindowChrome.WindowChrome>
+
+    <!-- The list takes the star row: on a small screen (MaxHeight set from the work area) it shrinks and scrolls,
+         so the header and the buttons stay on screen. -->
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Margin="24,24,24,0" Background="Transparent" MouseLeftButtonDown="Body_MouseLeftButtonDown">
+            <StackPanel Orientation="Horizontal">
+                <Border Width="36" Height="36" CornerRadius="18" Margin="0,0,14,0" Background="{DynamicResource SubtleFillBrush}">
+                    <TextBlock Text="&#xE7E8;" FontFamily="{StaticResource FluentIconFont}" FontSize="17" Foreground="{DynamicResource WarningBrush}"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <TextBlock Text="{loc:Loc Devices:DisableUnused}" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center"/>
+            </StackPanel>
+            <TextBlock x:Name="HeaderText" Margin="0,12,0,0" FontSize="13" LineHeight="19" TextWrapping="Wrap"
+                       Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+            <Button x:Name="ChangeAudioButton" Content="{loc:Loc Devices:UnusedChangeAudio}" Style="{StaticResource SecondaryButtonStyle}"
+                    HorizontalAlignment="Left" Padding="10,4" Margin="0,10,0,12" Click="ChangeAudio_Click"/>
+        </StackPanel>
+
+        <Border Grid.Row="1" Margin="24,0,24,18" CornerRadius="8" BorderThickness="1" Background="{DynamicResource CardBrush}"
+                BorderBrush="{DynamicResource SystemControlBorderBaseLowBrush}">
+            <ScrollViewer MaxHeight="420" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel x:Name="RowsPanel" Margin="12,4,12,8"/>
+            </ScrollViewer>
+        </Border>
+
+        <Border Grid.Row="2" Padding="24" BorderThickness="0,1,0,0"
+                Background="{DynamicResource SystemControlBackgroundBaseLowBrush}"
+                BorderBrush="{DynamicResource SystemControlBorderBaseLowBrush}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="8"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Button x:Name="DisableButton" Style="{StaticResource ModernButtonStyle}" HorizontalAlignment="Stretch"
+                        IsDefault="True" Click="Disable_Click"/>
+                <Button Grid.Column="2" Content="{loc:Loc UI:Cancel}" Style="{StaticResource SecondaryButtonStyle}"
+                        HorizontalAlignment="Stretch" IsCancel="True"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

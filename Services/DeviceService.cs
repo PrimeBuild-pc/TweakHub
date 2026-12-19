@@ -15,6 +15,11 @@ public enum DeviceAdvice { Common, Situational, Avoid }
 
 public sealed record DeviceRule(string Id, DeviceAdvice Advice, Regex Match);
 
+public enum OutcomeStatus { Changed, RestartPending, Skipped, Failed, Pending, Interrupted }
+
+/// <summary>What happened to one device in a disable or undo run; Detail is the worker's short reason ("already", "changed", an error).</summary>
+public sealed record DeviceOutcome(string Id, string Name, OutcomeStatus Status, string Detail);
+
 public sealed record PnpDeviceInfo(string Id, string Name, string Class, string Status, bool Present, int Problem, string Parent, string Service, string Inf)
 {
     public int Children { get; init; }
@@ -158,11 +163,21 @@ public sealed class DeviceService
         (create ? $"$journal = $machine.CreateSubKey('{BatchKey}')\n" : $"$journal = $machine.OpenSubKey('{BatchKey}', $true)\n");
 
     internal static string BuildToggleScript(IEnumerable<string> instanceIds, bool enable) =>
-        (enable ? OpenBatchKey(false) : "") + string.Join("\n", instanceIds.Select(id =>
+        (enable ? OpenBatchKey(false) + "$last = if ($journal) { $journal.OpenSubKey('LastOperation', $true) }\n" : "") + string.Join("\n", instanceIds.Select(id =>
             $"{(enable ? "Enable" : "Disable")}-PnpDevice -InstanceId {PowerShellService.Literal(id)} -Confirm:$false -ErrorAction Stop" +
-            (enable ? $"\nif ($journal) {{ $journal.DeleteValue({PowerShellService.Literal(id)}, $false) }}" : "")));
+            (enable ? $"\nif ($journal) {{ $journal.DeleteValue({PowerShellService.Literal(id)}, $false) }}\nif ($last) {{ $last.DeleteValue({PowerShellService.Literal(id)}, $false) }}" : "")));
 
-    public async Task<PowerShellResult> SetEnabledAsync(PnpDeviceInfo device, bool enable)
+    // shortcut: in-process only; a second TweakHub process is not serialized, upgrade to a named mutex if multi-instance is allowed.
+    private static readonly SemaphoreSlim Gate = new(1, 1);
+
+    private static async Task<T> Serialized<T>(Func<Task<T>> work)
+    {
+        await Gate.WaitAsync();
+        try { return await work(); }
+        finally { Gate.Release(); }
+    }
+
+    public Task<PowerShellResult> SetEnabledAsync(PnpDeviceInfo device, bool enable) => Serialized(async () =>
     {
         // Record the intended disable first: if TweakHub or the script is interrupted, the device is still listed for "enable all".
         if (!enable) Track(device.Id, device.DisplayName, true);
@@ -170,7 +185,7 @@ public sealed class DeviceService
         if (enable && result.Success) Track(device.Id, device.DisplayName, false);
         else if (!enable && !result.Success && !await IsStillDisabledAsync(device.Id)) Track(device.Id, device.DisplayName, false);
         return result;
-    }
+    });
 
     private static void Track(string id, string name, bool disabledNow)
     {
@@ -205,7 +220,7 @@ public sealed class DeviceService
         $device.InstanceId
         """;
 
-    public async Task<(bool Success, bool Skipped, string Error)> SetEnabledMatchingAsync(string id, string name, string deviceClass, bool enable)
+    public Task<(bool Success, bool Skipped, string Error)> SetEnabledMatchingAsync(string id, string name, string deviceClass, bool enable) => Serialized(async () =>
     {
         var result = await PowerShellService.Instance.ExecuteScriptAsync(BuildMatchingToggleScript(id, name, deviceClass, enable),
             requireAdministrator: true, TimeSpan.FromMinutes(2));
@@ -218,15 +233,15 @@ public sealed class DeviceService
             if (disabled.Remove(changed)) JsonStore.Save(DisabledPath, disabled);
         }
         return (true, false, string.Empty);
-    }
+    });
 
-    public async Task<PowerShellResult> EnableAllTrackedAsync()
+    public Task<PowerShellResult> EnableAllTrackedAsync() => Serialized(async () =>
     {
         var ids = await Task.Run(() => TrackedIds(DeviceTree.ReadInventory()));
         var result = await PowerShellService.Instance.ExecuteScriptAsync(BuildToggleScript(ids, enable: true), requireAdministrator: true, TimeSpan.FromMinutes(5));
         if (result.Success) JsonStore.Save(DisabledPath, new Dictionary<string, string>());
         return result;
-    }
+    });
 
     /// <summary>
     /// What this PC shows it does not use: Remote Desktop off, no VPN/PPPoE entries for this user or all users, physical
@@ -238,6 +253,10 @@ public sealed class DeviceService
         public IReadOnlyList<string> OtherVpnUsers { get; init; } = [];
         public IReadOnlyList<string> UncheckedUsers { get; init; } = [];
         public IReadOnlyList<NicLink> Nics { get; init; } = [];
+        /// <summary>False inside a Remote Desktop session: disabling the Remote Desktop bus would cut it off.</summary>
+        public bool LocalSession { get; init; } = true;
+        /// <summary>Physical cards a Hyper-V switch or network bridge is bound to.</summary>
+        public IReadOnlySet<string> BoundNics { get; init; } = new HashSet<string>();
         /// <summary>HD Audio functions of a graphics card (HDMI/DP) that no default audio device uses.</summary>
         public IReadOnlySet<string> SpareGpuAudio { get; init; } = new HashSet<string>();
         /// <summary>Other HD Audio functions (the built-in sound card) that no default audio device uses.</summary>
@@ -261,18 +280,20 @@ public sealed class DeviceService
         foreach (var id in defaultEndpointIds)
             for (var current = byId.GetValueOrDefault(@"SWD\MMDEVAPI\" + id); current is not null && used.Add(current.Id);
                  current = byId.GetValueOrDefault(current.Parent)) { }
-        var displays = devices.Where(device => device.Class == "Display" && device.BusNumber >= 0 && device.Address >= 0).ToList();
-        bool OnGpu(PnpDeviceInfo controller) => displays.Any(display => display.BusNumber == controller.BusNumber
-            && display.Address >> 16 == controller.Address >> 16 && InterruptLayoutPlanner.PciVendor(display.Id) == InterruptLayoutPlanner.PciVendor(controller.Id));
         var spare = devices.Where(device => device.Id.StartsWith(@"HDAUDIO\", StringComparison.OrdinalIgnoreCase) && device.Present
                 && !device.IsDisabled && !used.Contains(device.Id))
-            .Select(device => (device.Id, Gpu: byId.GetValueOrDefault(device.Parent) is { } controller && OnGpu(controller))).ToList();
+            .Select(device => (device.Id, Gpu: byId.GetValueOrDefault(device.Parent) is { } controller && OnGpu(devices, controller))).ToList();
         return context with
         {
             SpareGpuAudio = spare.Where(item => item.Gpu).Select(item => item.Id).ToHashSet(StringComparer.OrdinalIgnoreCase),
             SpareOnboardAudio = spare.Where(item => !item.Gpu).Select(item => item.Id).ToHashSet(StringComparer.OrdinalIgnoreCase)
         };
     }
+
+    /// <summary>True when the PCI function sits in the slot of a display device from the same vendor (the graphics card's HD Audio).</summary>
+    internal static bool OnGpu(IEnumerable<PnpDeviceInfo> devices, PnpDeviceInfo controller) =>
+        devices.Any(display => display.Class == "Display" && display.BusNumber >= 0 && display.Address >= 0 && display.BusNumber == controller.BusNumber
+            && display.Address >> 16 == controller.Address >> 16 && InterruptLayoutPlanner.PciVendor(display.Id) == InterruptLayoutPlanner.PciVendor(controller.Id));
 
     internal const string UsageScript = """
         $ErrorActionPreference = 'SilentlyContinue'
@@ -293,7 +314,8 @@ public sealed class DeviceService
             [pscustomobject]@{ User = [string]$name; Entries = [int]$count } })
         # NdisPhysicalMedium 9 is native 802.11 (Wi-Fi); Speed is the link in bits per second.
         $nics = @(Get-NetAdapter -Physical | ForEach-Object { [pscustomobject]@{ Id = [string]$_.PnPDeviceID; Name = [string]$_.InterfaceDescription
-            Connected = [int]$_.MediaConnectionState -eq 1; Wireless = [int]$_.NdisPhysicalMedium -eq 9; Speed = [long]$_.Speed } })
+            Connected = [int]$_.MediaConnectionState -eq 1; Wireless = [int]$_.NdisPhysicalMedium -eq 9; Speed = [long]$_.Speed
+            Bound = [bool](Get-NetAdapterBinding -Name $_.Name -ComponentID vms_pp,ms_bridge -ErrorAction SilentlyContinue | Where-Object Enabled) } })
         [pscustomobject]@{ RemoteDesktopOff = $rdp -eq 1; DialUpEntries = $entries; Others = $others; Nics = $nics } | ConvertTo-Json -Compress -Depth 3
         """ + PowerShellService.AsciiJson;
 
@@ -301,7 +323,7 @@ public sealed class DeviceService
     {
         var result = await PowerShellService.Instance.ExecuteScriptAsync(UsageScript, timeout: TimeSpan.FromMinutes(1));
         if (!result.Success) throw new InvalidOperationException(string.IsNullOrWhiteSpace(result.Error) ? result.ExitCode.ToString() : result.Error);
-        return ParseUsageContext(result.Output);
+        return ParseUsageContext(result.Output) with { LocalSession = !System.Windows.SystemParameters.IsRemoteSession };
     }
 
     internal static UsageContext ParseUsageContext(string json)
@@ -317,6 +339,8 @@ public sealed class DeviceService
                 .ToHashSet(StringComparer.OrdinalIgnoreCase),
             nics.Any(nic => JsonRead.Bool(nic, "Connected")))
         {
+            BoundNics = nics.Where(nic => JsonRead.Bool(nic, "Bound")).Select(nic => JsonRead.Text(nic, "Id")).Where(id => id.Length > 0)
+                .ToHashSet(StringComparer.OrdinalIgnoreCase),
             OtherVpnUsers = Users(entries => entries > 0),
             UncheckedUsers = Users(entries => entries < 0),
             Nics = nics.Select(nic => new NicLink(JsonRead.Text(nic, "Id"), JsonRead.Text(nic, "Name"), JsonRead.Bool(nic, "Connected"),
@@ -382,30 +406,186 @@ public sealed class DeviceService
         }
         """;
 
-    /// <summary>One elevated script for the whole list; each line reports OK|id or FAIL|id|reason so partial runs stay tracked.</summary>
-    internal static string BuildDisableManyScript(IEnumerable<string> instanceIds) =>
-        OpenBatchKey(true) + TrackedDisableFunction + "\n" + $$"""
-        foreach ($id in @({{string.Join(", ", instanceIds.Distinct(StringComparer.OrdinalIgnoreCase).Select(PowerShellService.Literal))}})) {
+    private const string OperationDisableFunction = """
+        function Disable-OperationDevice($id, $class) {
+            $problem = (Get-PnpDeviceProperty -InstanceId $id -KeyName DEVPKEY_Device_ProblemCode -ErrorAction Stop).Data
+            if ($null -eq $problem) { throw 'Device state unavailable' }
+            if ($problem -eq 22) { return "SKIP|already|$id" }
+            # Any other problem, unplugged meanwhile, or another class: not the device the preview showed.
+            $device = Get-PnpDevice -InstanceId $id -PresentOnly -ErrorAction SilentlyContinue
+            if ($problem -ne 0 -or -not $device -or $device.Class -ne $class) { return "SKIP|changed|$id" }
+            foreach ($key in $journal, $last) { $key.SetValue($id, 0); $key.Flush() }
             try {
-                $device = Get-PnpDevice -InstanceId $id -PresentOnly -ErrorAction Stop
-                if (Disable-TrackedDevice $device) { "OK|$id" } else { "SKIP|$id" }
+                Disable-PnpDevice -InstanceId $id -Confirm:$false -ErrorAction Stop | Out-Null
             } catch {
-                "FAIL|$id|$($_.Exception.Message)"
+                $now = (Get-PnpDeviceProperty -InstanceId $id -KeyName DEVPKEY_Device_ProblemCode -ErrorAction SilentlyContinue).Data
+                if ($null -ne $now -and $now -ne 22) { foreach ($key in $journal, $last) { $key.DeleteValue($id, $false) } }
+                throw
             }
+            foreach ($key in $journal, $last) { $key.SetValue($id, 1) }
+            $after = (Get-PnpDeviceProperty -InstanceId $id -KeyName DEVPKEY_Device_ProblemCode -ErrorAction SilentlyContinue).Data
+            if ($after -eq 22) { "OK||$id" } else { "OK|restart|$id" }
         }
         """;
 
-    /// <summary>Disables every device given; returns the names that failed. Disabled ones are tracked for "Enable all".</summary>
-    public async Task<IReadOnlyList<string>> DisableManyAsync(IReadOnlyList<PnpDeviceInfo> devices)
+    /// <summary>
+    /// One elevated script for the whole list. Each device prints STATUS|detail|id (the id last, it may contain '|'); the journal
+    /// and the LastOperation subkey record every real attempt, so a partial run can be undone and recovered.
+    /// </summary>
+    internal static string BuildDisableManyScript(IEnumerable<(string Id, string Class)> items, string operationId) =>
+        OpenBatchKey(true) + $$"""
+        $journal.DeleteSubKeyTree('LastOperation', $false)
+        $last = $journal.CreateSubKey('LastOperation')
+        $last.SetValue('@Operation', {{PowerShellService.Literal(operationId)}})
+        $last.SetValue('@Started', {{PowerShellService.Literal(DateTime.UtcNow.ToString("o"))}})
+        $last.Flush()
+
+        """ + OperationDisableFunction + "\n" + $$"""
+        $items = [ordered]@{ {{string.Join("; ", items.DistinctBy(item => item.Id, StringComparer.OrdinalIgnoreCase)
+            .Select(item => $"{PowerShellService.Literal(item.Id)} = {PowerShellService.Literal(item.Class)}"))}} }
+        foreach ($id in @($items.Keys)) {
+            try { Disable-OperationDevice $id $items[$id] }
+            catch { "FAIL|" + ($_.Exception.Message -replace '\|', '/' -replace '[\r\n]+', ' ') + "|$id" }
+        }
+        """;
+
+    /// <summary>Re-enables what the last operation disabled. A device that is unplugged stays journaled for a later try.</summary>
+    internal static string BuildUndoLastScript() => OpenBatchKey(false) + """
+        $last = if ($journal) { $journal.OpenSubKey('LastOperation', $true) }
+        if (-not $last) { 'NONE'; exit 0 }
+        foreach ($id in @($last.GetValueNames() | Where-Object { -not $_.StartsWith('@') })) {
+            try {
+                $device = Get-PnpDevice -InstanceId $id -ErrorAction SilentlyContinue
+                if (-not $device) { "PENDING|missing|$id"; continue }
+                if (-not $device.Present) { "PENDING|absent|$id"; continue }
+                # Always enable: a disable still waiting for a restart shows no problem 22 yet but would apply at boot.
+                Enable-PnpDevice -InstanceId $id -Confirm:$false -ErrorAction Stop
+                $after = (Get-PnpDeviceProperty -InstanceId $id -KeyName DEVPKEY_Device_ProblemCode -ErrorAction SilentlyContinue).Data
+                if ($null -eq $after) { throw 'Device state unavailable' }
+                $(if ($after -eq 0) { 'OK||' } else { 'OK|restart|' }) + $id
+                $last.DeleteValue($id, $false)
+                $journal.DeleteValue($id, $false)
+            } catch {
+                "FAIL|" + ($_.Exception.Message -replace '\|', '/' -replace '[\r\n]+', ' ') + "|$id"
+            }
+        }
+        if (@($last.GetValueNames() | Where-Object { -not $_.StartsWith('@') }).Count -eq 0) { $last.Close(); $journal.DeleteSubKeyTree('LastOperation', $false) }
+        """;
+
+    /// <summary>One line per requested device from STATUS|detail|id output; a device without a line was never reached.</summary>
+    internal static IReadOnlyList<DeviceOutcome> ParseOperation(string output, IReadOnlyList<(string Id, string Name)> requested)
     {
-        var result = await PowerShellService.Instance.ExecuteScriptAsync(BuildDisableManyScript(devices.Select(device => device.Id)),
-            requireAdministrator: true, TimeSpan.FromMinutes(5));
-        // Declined UAC: no device line at all, and the reason is in the error.
-        if (!result.Output.Contains('|')) throw new InvalidOperationException(string.IsNullOrWhiteSpace(result.Error) ? result.ExitCode.ToString() : result.Error.Trim());
-        var lines = result.Output.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-        var done = lines.Where(line => line.StartsWith("OK|", StringComparison.Ordinal) || line.StartsWith("SKIP|", StringComparison.Ordinal))
-            .Select(line => line[(line.IndexOf('|') + 1)..]).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        return devices.Where(device => !done.Contains(device.Id)).Select(device => device.DisplayName).ToList();
+        if (output.Trim() == "NONE") return [];
+        // Declined UAC or a worker that never ran: no device line at all.
+        if (!output.Contains('|')) throw new InvalidOperationException("The elevated worker returned no result.");
+        var lines = output.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .Select(line => line.Split('|', 3)).Where(parts => parts.Length == 3)
+            .GroupBy(parts => parts[2], StringComparer.OrdinalIgnoreCase).ToDictionary(group => group.Key, group => group.Last(), StringComparer.OrdinalIgnoreCase);
+        return requested.Select(item => lines.TryGetValue(item.Id, out var parts)
+            ? new DeviceOutcome(item.Id, item.Name, parts[0] switch
+            {
+                "OK" => parts[1] == "restart" ? OutcomeStatus.RestartPending : OutcomeStatus.Changed,
+                "SKIP" => OutcomeStatus.Skipped,
+                "FAIL" => OutcomeStatus.Failed,
+                "PENDING" => OutcomeStatus.Pending,
+                _ => OutcomeStatus.Interrupted
+            }, parts[1])
+            : new DeviceOutcome(item.Id, item.Name, OutcomeStatus.Interrupted, string.Empty)).ToList();
+    }
+
+    /// <summary>What the last disable or undo did, kept to check after the next restart.</summary>
+    internal sealed class OperationRecord
+    {
+        public string OperationId { get; set; } = string.Empty;
+        public string Kind { get; set; } = string.Empty;
+        public DateTimeOffset TimeUtc { get; set; }
+        public DateTimeOffset BootTimeUtc { get; set; }
+        public List<OperationItem> Items { get; set; } = [];
+        public bool Verified { get; set; }
+    }
+
+    internal sealed record OperationItem(string Id, string Name, string Status, string Detail);
+
+    private static string RecordPath => Path.Combine(AppDataPath.UndoPath, "last-device-operation.json");
+    private static DateTimeOffset BootTime() => DateTimeOffset.UtcNow - TimeSpan.FromMilliseconds(Environment.TickCount64);
+
+    /// <summary>The devices the last disable still holds (value: the disable completed). Readable without administrator rights.</summary>
+    public static IReadOnlyDictionary<string, bool> LastOperationIds()
+    {
+        using var machine = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry64);
+        using var last = machine.OpenSubKey(BatchKey + @"\LastOperation");
+        return last is null ? new Dictionary<string, bool>()
+            : last.GetValueNames().Where(name => !name.StartsWith('@')).ToDictionary(name => name, name => last.GetValue(name) is 1, StringComparer.OrdinalIgnoreCase);
+    }
+
+    public static bool HasUndoableOperation => LastOperationIds().Count > 0;
+
+    private static async Task<IReadOnlyList<DeviceOutcome>> RunOperationAsync(string script, string kind, string operationId, IReadOnlyList<(string Id, string Name)> requested)
+    {
+        var result = await PowerShellService.Instance.ExecuteScriptAsync(script, requireAdministrator: true, TimeSpan.FromMinutes(5));
+        if (!result.Output.Contains('|') && result.Output.Trim() != "NONE")
+            throw new InvalidOperationException(string.IsNullOrWhiteSpace(result.Error) ? result.ExitCode.ToString() : result.Error.Trim());
+        var outcomes = ParseOperation(result.Output, requested);
+        var disabled = LoadDisabled();
+        foreach (var outcome in outcomes.Where(outcome => outcome.Status is OutcomeStatus.Changed or OutcomeStatus.RestartPending))
+            if (kind == "disable") disabled[outcome.Id] = outcome.Name; else disabled.Remove(outcome.Id);
+        JsonStore.Save(DisabledPath, disabled);
+        if (outcomes.Count > 0)
+            JsonStore.Save(RecordPath, new OperationRecord
+            {
+                OperationId = operationId, Kind = kind, TimeUtc = DateTimeOffset.UtcNow, BootTimeUtc = BootTime(),
+                Items = outcomes.Select(outcome => new OperationItem(outcome.Id, outcome.Name, outcome.Status.ToString(), outcome.Detail)).ToList()
+            });
+        return outcomes;
+    }
+
+    /// <summary>Disables the devices given in one elevated run; the outcome of each says what happened. Disabled ones are tracked for "Enable all".</summary>
+    public Task<IReadOnlyList<DeviceOutcome>> DisableManyAsync(IReadOnlyList<PnpDeviceInfo> devices) => Serialized(() =>
+    {
+        var items = devices.DistinctBy(device => device.Id, StringComparer.OrdinalIgnoreCase).ToList();
+        var operation = Guid.NewGuid().ToString("N");
+        return RunOperationAsync(BuildDisableManyScript(items.Select(device => (device.Id, device.Class)), operation), "disable", operation,
+            items.Select(device => (device.Id, device.DisplayName)).ToList());
+    });
+
+    /// <summary>Enables what the last disable left disabled, including after a partial run or before a restart.</summary>
+    public Task<IReadOnlyList<DeviceOutcome>> UndoLastAsync() => Serialized<IReadOnlyList<DeviceOutcome>>(async () =>
+    {
+        var ids = LastOperationIds().Keys.ToList();
+        if (ids.Count == 0) return [];
+        var names = JsonStore.Load<OperationRecord>(RecordPath).Items.DistinctBy(item => item.Id, StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(item => item.Id, item => item.Name, StringComparer.OrdinalIgnoreCase);
+        var tracked = LoadDisabled();
+        return await RunOperationAsync(BuildUndoLastScript(), "undo", Guid.NewGuid().ToString("N"),
+            ids.Select(id => (id, names.GetValueOrDefault(id) ?? tracked.GetValueOrDefault(id) ?? id)).ToList());
+    });
+
+    /// <summary>After a restart: did the devices that needed one end up as the operation intended? Empty on the same boot.</summary>
+    /// <param name="stillHeld">The ids LastOperation still holds: a device re-enabled since ("Re-enable all", a single enable) is not checked.</param>
+    internal static IReadOnlyList<(string Name, bool Ok)> VerifyAfterRestart(OperationRecord record, IReadOnlyList<PnpDeviceInfo> inventory, DateTimeOffset currentBoot,
+        IReadOnlyCollection<string> stillHeld)
+    {
+        // Two minutes, as RestartVerificationService: the boot time comes from the tick count and drifts by seconds.
+        if (record.Verified || Math.Abs((record.BootTimeUtc - currentBoot).TotalMinutes) <= 2) return [];
+        var byId = ById(inventory);
+        var held = stillHeld.ToHashSet(StringComparer.OrdinalIgnoreCase);
+        // Changed ones too: some root devices are recreated at boot and come back enabled (seen with KDNIC in Hyper-V).
+        return record.Items.Where(item => item.Status is nameof(OutcomeStatus.RestartPending) or nameof(OutcomeStatus.Changed))
+            .Where(item => record.Kind == "undo" || held.Contains(item.Id))
+            .Select(item => byId.GetValueOrDefault(item.Id) is var device
+                ? (item.Name, record.Kind == "undo" ? device is { Present: true } && device.Problem != 22 : device is null || device.IsDisabled || !device.Present)
+                : default).ToList();
+    }
+
+    /// <summary>Checks the last operation once after a restart and marks it verified; empty when there is nothing to report.</summary>
+    public static IReadOnlyList<(string Name, bool Ok)> VerifyLastOperation(IReadOnlyList<PnpDeviceInfo> inventory)
+    {
+        var record = JsonStore.Load<OperationRecord>(RecordPath);
+        var checks = VerifyAfterRestart(record, inventory, BootTime(), LastOperationIds().Keys.ToList());
+        if (checks.Count == 0) return checks;
+        record.Verified = true;
+        JsonStore.Save(RecordPath, record);
+        return checks;
     }
 
     // Devices created by software rather than found on a bus: some are hidden on purpose and still needed (virtual adapters,

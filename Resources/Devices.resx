@@ -1012,4 +1012,46 @@ Removal cannot be undone from TweakHub. A removed device comes back only when Wi
   <data name="DriverStatusColumn" xml:space="preserve"><value>Status</value></data>
   <data name="DriverOpenTool" xml:space="preserve"><value>Open</value></data>
   <data name="DriverInstallAndOpen" xml:space="preserve"><value>Install and open</value></data>
+  <data name="PresetStandard" xml:space="preserve"><value>Standard</value></data>
+  <data name="PresetGaming" xml:space="preserve"><value>Gaming</value></data>
+  <data name="PresetLabel" xml:space="preserve"><value>Disable preset</value></data>
+  <data name="PresetHint" xml:space="preserve"><value>Standard recommends only devices that are clearly unused. Gaming also recommends network cards without a cable and audio functions you do not use.</value></data>
+  <data name="UndoLast" xml:space="preserve"><value>Undo last disable</value></data>
+  <data name="UndoLastHint" xml:space="preserve"><value>Turns back on what the last &quot;Disable unused&quot; run turned off, even if it stopped halfway or before a restart.</value></data>
+  <data name="UndoLastConfirm" xml:space="preserve"><value>Re-enable the devices the last disable run turned off?</value></data>
+  <data name="PlanExcludedState" xml:space="preserve"><value>Not in a working state.</value></data>
+  <data name="PlanExcludedAvoid" xml:space="preserve"><value>Disabling it is not recommended.</value></data>
+  <data name="PlanExcludedClass" xml:space="preserve"><value>Core device class: never offered.</value></data>
+  <data name="PlanExcludedProtected" xml:space="preserve"><value>Storage, input, the network connection or the chosen audio depends on it.</value></data>
+  <data name="CautionRemoteSession" xml:space="preserve"><value>You are in a Remote Desktop session: disabling this can cut it off.</value></data>
+  <data name="CautionNicBound" xml:space="preserve"><value>A virtual switch or bridge uses this card (Hyper-V, virtual machines).</value></data>
+  <data name="CautionCable" xml:space="preserve"><value>A cable plugged in later will not work until you re-enable the card.</value></data>
+  <data name="CautionDefaultMoves" xml:space="preserve"><value>Windows would move a default audio device to another one.</value></data>
+  <data name="AudioPairTitle" xml:space="preserve"><value>Audio you keep</value></data>
+  <data name="AudioPairMessage" xml:space="preserve"><value>Choose the playback device and the microphone you use. Audio functions that serve neither can then be disabled.</value></data>
+  <data name="AudioPairOutput" xml:space="preserve"><value>Playback</value></data>
+  <data name="AudioPairMic" xml:space="preserve"><value>Recording</value></data>
+  <data name="AudioPairNone" xml:space="preserve"><value>None</value></data>
+  <data name="AudioPairUnknown" xml:space="preserve"><value>Windows could not report the audio devices, so no audio function will be touched.</value></data>
+  <data name="AudioPairConfirm" xml:space="preserve"><value>Confirm</value></data>
+  <data name="AudioPairSkip" xml:space="preserve"><value>Skip audio</value></data>
+  <data name="BusIntegrated" xml:space="preserve"><value>Integrated</value></data>
+  <data name="UnusedHeader" xml:space="preserve"><value>Preset {0} · Playback: {1} · Recording: {2}</value></data>
+  <data name="UnusedAudioSkipped" xml:space="preserve"><value>Audio skipped: no audio function is touched.</value></data>
+  <data name="UnusedRecommended" xml:space="preserve"><value>Recommended ({0})</value></data>
+  <data name="UnusedReview" xml:space="preserve"><value>To review ({0})</value></data>
+  <data name="UnusedChangeAudio" xml:space="preserve"><value>Change audio</value></data>
+  <data name="UnusedDisableSelected" xml:space="preserve"><value>Disable selected ({0})</value></data>
+  <data name="OutcomeChanged" xml:space="preserve"><value>Done ({0}):</value></data>
+  <data name="OutcomeRestart" xml:space="preserve"><value>Done, restart needed ({0}):</value></data>
+  <data name="OutcomeSkipped" xml:space="preserve"><value>Skipped ({0}):</value></data>
+  <data name="OutcomeFailed" xml:space="preserve"><value>Failed ({0}):</value></data>
+  <data name="OutcomeInterrupted" xml:space="preserve"><value>Not reached, state unknown ({0}):</value></data>
+  <data name="OutcomePending" xml:space="preserve"><value>Will be retried when the device is back ({0}):</value></data>
+  <data name="OutcomeAlready" xml:space="preserve"><value>already disabled</value></data>
+  <data name="OutcomeStateChanged" xml:space="preserve"><value>its state changed since the preview</value></data>
+  <data name="OperationNotRun" xml:space="preserve"><value>Nothing was changed: {0}</value></data>
+  <data name="RestartNotice" xml:space="preserve"><value>Restart Windows to finish the change for: {0}</value></data>
+  <data name="VerifyOk" xml:space="preserve"><value>After the restart, the last device change is in effect.</value></data>
+  <data name="VerifyBad" xml:space="preserve"><value>After the restart, these devices are not as expected: {0}</value></data>
 </root>

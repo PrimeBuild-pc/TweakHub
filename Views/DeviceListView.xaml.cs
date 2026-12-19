@@ -30,6 +30,11 @@ public partial class DeviceListView : UserControl
             _devices = await DeviceService.Instance.GetDevicesAsync();
             Render();
             StatusText.Text = L.Format("Devices:Scanned", DateTime.Now.ToString("t", L.Culture));
+            // After a restart, say once whether the devices that needed it ended up as the last operation intended.
+            var checks = DeviceService.VerifyLastOperation(_devices);
+            if (checks.Count > 0)
+                StatusText.Text += " " + (checks.All(check => check.Ok) ? L.Get("Devices:VerifyOk")
+                    : L.Format("Devices:VerifyBad", string.Join(", ", checks.Where(check => !check.Ok).Select(check => check.Name))));
         }
         catch (Exception ex) when (ex is InvalidOperationException or System.Text.Json.JsonException)
         {
@@ -44,6 +49,7 @@ public partial class DeviceListView : UserControl
             ExportButton.IsEnabled = DisableUnusedButton.IsEnabled = _devices.Count > 0;
             RemoveGhostsButton.IsEnabled = !_removingGhosts && DeviceService.GhostDevices(_devices).Count > 0;
             EnableAllButton.IsEnabled = DeviceService.HasDisabledDevices || _devices.Any(device => device.DisabledByTweakHub);
+            UndoLastButton.Visibility = DeviceService.HasUndoableOperation ? Visibility.Visible : Visibility.Collapsed;
         }
     }
 
@@ -143,36 +149,89 @@ public partial class DeviceListView : UserControl
     private async void DisableUnused_Click(object sender, RoutedEventArgs e)
     {
         DisableUnusedButton.IsEnabled = false;
+        var owner = Window.GetWindow(this);
         try
         {
-            var endpoints = await Task.Run(AudioEndpoints.ReadDefaults);
-            var context = DeviceService.WithAudio(await DeviceService.Instance.GetUsageContextAsync(), _devices,
-                endpoints.Select(endpoint => endpoint.Id).ToList());
-            var unused = _devices.Select(device => (Device: device, Reason: DeviceService.UnusedReason(device, context)))
-                .Where(item => item.Reason is not null).ToList();
-            if (unused.Count == 0)
+            var audio = await Task.Run(AudioEndpoints.ReadAll);
+            var context = await DeviceService.Instance.GetUsageContextAsync();
+            var pair = new AudioPairDialog(audio, _devices, audio is null ? null : UnusedDevicePlanner.Suggest(audio, _devices));
+            if (owner is { IsVisible: true }) pair.Owner = owner;
+            if (pair.ShowDialog() != true || pair.Choice is not { } choice) return;
+            var preset = PresetBox.SelectedIndex == 1 ? DevicePreset.Gaming : DevicePreset.Standard;
+            if (!UnusedDevicesDialog.HasRows(UnusedDevicePlanner.Plan(_devices, context, preset, audio, choice)))
             {
-                await AppDialog.ShowAsync(Window.GetWindow(this), L.Get("Devices:DisableUnused"), L.Get("Devices:UnusedNone"));
+                await AppDialog.ShowAsync(owner, L.Get("Devices:DisableUnused"), L.Get("Devices:UnusedNone"));
                 return;
             }
-            var chosen = await AppDialog.ChooseAsync(Window.GetWindow(this), L.Get("Devices:DisableUnused"), L.Get("Devices:UnusedMessage"),
-                unused.Select(item => ($"{item.Device.DisplayName} — {DeviceService.UnusedText(item.Reason!, context)}", DeviceService.TickedByDefault(item.Reason!))));
-            if (chosen is null) return;
-            var failed = await DeviceService.Instance.DisableManyAsync(chosen.Select(index => unused[index].Device).ToList());
-            if (failed.Count > 0)
-                await AppDialog.ShowErrorAsync(Window.GetWindow(this), L.Get("Devices:ToggleFailedTitle"),
-                    L.Format("Devices:UnusedFailed", string.Join("\n", failed)));
+            var dialog = new UnusedDevicesDialog(_devices, context, preset, audio, choice);
+            if (owner is { IsVisible: true }) dialog.Owner = owner;
+            if (dialog.ShowDialog() != true || dialog.Selected.Count == 0) return;
+            IReadOnlyList<DeviceOutcome> outcomes;
+            try { outcomes = await DeviceService.Instance.DisableManyAsync(dialog.Selected); }
+            catch (InvalidOperationException ex)
+            {
+                // The worker never ran (administrator prompt declined): nothing was changed.
+                await AppDialog.ShowErrorAsync(owner, L.Get("Devices:ToggleFailedTitle"), L.Format("Devices:OperationNotRun", ex.Message));
+                return;
+            }
+            await ReportAsync(L.Get("Devices:DisableUnused"), outcomes);
             await ScanAsync();
         }
         catch (Exception ex) when (ex is InvalidOperationException or System.Text.Json.JsonException or System.IO.IOException or UnauthorizedAccessException)
         {
-            await AppDialog.ShowErrorAsync(Window.GetWindow(this), L.Get("Devices:ToggleFailedTitle"), ex.Message);
+            await AppDialog.ShowErrorAsync(owner, L.Get("Devices:ToggleFailedTitle"), ex.Message);
         }
         finally
         {
             DisableUnusedButton.IsEnabled = _devices.Count > 0;
         }
     }
+
+    private async void UndoLast_Click(object sender, RoutedEventArgs e)
+    {
+        var owner = Window.GetWindow(this);
+        if (!await AppDialog.ConfirmAsync(owner, L.Get("Devices:UndoLast"), L.Get("Devices:UndoLastConfirm"), L.Get("Devices:Enable"), L.Get("Tools:Cancel"))) return;
+        UndoLastButton.IsEnabled = false;
+        try
+        {
+            await ReportAsync(L.Get("Devices:UndoLast"), await DeviceService.Instance.UndoLastAsync());
+            await ScanAsync();
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or System.Text.Json.JsonException or System.IO.IOException or UnauthorizedAccessException)
+        {
+            await AppDialog.ShowErrorAsync(owner, L.Get("Devices:ToggleFailedTitle"), L.Format("Devices:OperationNotRun", ex.Message));
+        }
+        finally
+        {
+            UndoLastButton.IsEnabled = true;
+        }
+    }
+
+    /// <summary>What each device did, then the restart notice when one needs it.</summary>
+    private async Task ReportAsync(string title, IReadOnlyList<DeviceOutcome> outcomes)
+    {
+        if (outcomes.Count == 0) return;
+        var owner = Window.GetWindow(this);
+        var summary = Summarize(outcomes);
+        if (outcomes.Any(outcome => outcome.Status is OutcomeStatus.Failed or OutcomeStatus.Interrupted)) await AppDialog.ShowWarningAsync(owner, title, summary);
+        else await AppDialog.ShowAsync(owner, title, summary);
+        var restart = outcomes.Where(outcome => outcome.Status == OutcomeStatus.RestartPending).Select(outcome => outcome.Name).ToList();
+        if (restart.Count > 0) await AppDialog.ShowRestartRequiredAsync(owner, L.Format("Devices:RestartNotice", string.Join(", ", restart)));
+    }
+
+    internal static string Summarize(IReadOnlyList<DeviceOutcome> outcomes) => string.Join("\n\n",
+        new[] { (OutcomeStatus.Changed, "OutcomeChanged"), (OutcomeStatus.RestartPending, "OutcomeRestart"), (OutcomeStatus.Skipped, "OutcomeSkipped"),
+                (OutcomeStatus.Failed, "OutcomeFailed"), (OutcomeStatus.Interrupted, "OutcomeInterrupted"), (OutcomeStatus.Pending, "OutcomePending") }
+            .Select(section => (section.Item2, Items: outcomes.Where(outcome => outcome.Status == section.Item1).ToList())).Where(section => section.Items.Count > 0)
+            .Select(section => L.Format($"Devices:{section.Item2}", section.Items.Count) + "\n" + string.Join("\n", section.Items.Select(OutcomeLine))));
+
+    private static string OutcomeLine(DeviceOutcome outcome) => (outcome.Status, outcome.Detail) switch
+    {
+        (OutcomeStatus.Skipped, "already") => $"{outcome.Name} ({L.Get("Devices:OutcomeAlready")})",
+        (OutcomeStatus.Skipped, "changed") => $"{outcome.Name} ({L.Get("Devices:OutcomeStateChanged")})",
+        (OutcomeStatus.Failed or OutcomeStatus.Pending, { Length: > 0 }) => $"{outcome.Name} ({outcome.Detail})",
+        _ => outcome.Name
+    };
 
     private async void RemoveGhosts_Click(object sender, RoutedEventArgs e)
     {

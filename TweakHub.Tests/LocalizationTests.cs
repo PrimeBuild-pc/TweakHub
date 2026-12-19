@@ -52,7 +52,7 @@ public class LocalizationTests
         "Security:TabDefender", "Security:CheckUpdates", "Security:CheckAntivirus", "Security:CheckFirewall", "Devices:LinkKindNvme",
         "Devices:ChipsetLabel", "Devices:SourceChipset", "Devices:UsbKindAudio", "Tools:CategoryAudio", "Maintenance:LayoutRoleAudio", "Maintenance:LayoutUsbAudio", "Maintenance:LayoutUsbMouse", "Tools:HttpsUrl",
         "es/Scripts:ImportFilter", "es/Scripts:PlaybookTypeScript", "es/Scripts:Playbooks", "es/Devices:PriorityNormal", "es/Maintenance:Manual",
-        "it/Devices:ControllerMode", "it/Devices:InputController", "it/Devices:InputMouse", "it/Devices:UsbKindInput", "it/Maintenance:CpuLabel",
+        "es/Devices:PresetGaming", "pl/Devices:PresetGaming", "it/Devices:PresetStandard", "it/Devices:PresetGaming", "it/Devices:ControllerMode", "it/Devices:InputController", "it/Devices:InputMouse", "it/Devices:UsbKindInput", "it/Maintenance:CpuLabel",
         "it/Scripts:PlaybookTypeScript", "it/Scripts:PlaybookTypeTweak", "it/Scripts:PlaybookTypeWinget", "it/Scripts:adobe_hosts_block_Category",
         "it/Scripts:adobe_hosts_unblock_Category", "it/Scripts:gaming_runtimes_Category", "it/Scripts:remove_windows_ai_Category",
         "it/Security:ColumnTrigger", "it/Security:BrowserPreset_privacy", "it/Security:BrowserCategory_privacy",

@@ -1012,4 +1012,46 @@ La eliminación no se puede deshacer desde TweakHub. Un dispositivo quitado solo
   <data name="DriverStatusColumn" xml:space="preserve"><value>Estado</value></data>
   <data name="DriverOpenTool" xml:space="preserve"><value>Abrir</value></data>
   <data name="DriverInstallAndOpen" xml:space="preserve"><value>Instalar y abrir</value></data>
+  <data name="PresetStandard" xml:space="preserve"><value>Estándar</value></data>
+  <data name="PresetGaming" xml:space="preserve"><value>Gaming</value></data>
+  <data name="PresetLabel" xml:space="preserve"><value>Preajuste de desactivación</value></data>
+  <data name="PresetHint" xml:space="preserve"><value>Estándar recomienda solo los dispositivos claramente sin uso. Gaming recomienda además las tarjetas de red sin cable y las funciones de audio que no usas.</value></data>
+  <data name="UndoLast" xml:space="preserve"><value>Deshacer la última desactivación</value></data>
+  <data name="UndoLastHint" xml:space="preserve"><value>Reactiva lo que la última ejecución de «Desactivar los no usados» desactivó, incluso si se interrumpió a medias o antes de un reinicio.</value></data>
+  <data name="UndoLastConfirm" xml:space="preserve"><value>¿Reactivar los dispositivos que desactivó la última ejecución?</value></data>
+  <data name="PlanExcludedState" xml:space="preserve"><value>No está en un estado de funcionamiento.</value></data>
+  <data name="PlanExcludedAvoid" xml:space="preserve"><value>No se recomienda desactivarlo.</value></data>
+  <data name="PlanExcludedClass" xml:space="preserve"><value>Clase de dispositivo esencial: nunca se ofrece.</value></data>
+  <data name="PlanExcludedProtected" xml:space="preserve"><value>Dependen de él el almacenamiento, la entrada, la conexión de red o el audio elegido.</value></data>
+  <data name="CautionRemoteSession" xml:space="preserve"><value>Estás en una sesión de Escritorio remoto: desactivarlo puede cortarla.</value></data>
+  <data name="CautionNicBound" xml:space="preserve"><value>Un conmutador o puente virtual usa esta tarjeta (Hyper-V, máquinas virtuales).</value></data>
+  <data name="CautionCable" xml:space="preserve"><value>Un cable conectado más tarde no funcionará hasta que reactives la tarjeta.</value></data>
+  <data name="CautionDefaultMoves" xml:space="preserve"><value>Windows cambiaría un dispositivo de audio predeterminado por otro.</value></data>
+  <data name="AudioPairTitle" xml:space="preserve"><value>Audio que conservas</value></data>
+  <data name="AudioPairMessage" xml:space="preserve"><value>Elige el dispositivo de reproducción y el micrófono que usas. Así se podrán desactivar las funciones de audio que no sirven a ninguno de los dos.</value></data>
+  <data name="AudioPairOutput" xml:space="preserve"><value>Reproducción</value></data>
+  <data name="AudioPairMic" xml:space="preserve"><value>Grabación</value></data>
+  <data name="AudioPairNone" xml:space="preserve"><value>Ninguno</value></data>
+  <data name="AudioPairUnknown" xml:space="preserve"><value>Windows no pudo informar de los dispositivos de audio, así que no se tocará ninguna función de audio.</value></data>
+  <data name="AudioPairConfirm" xml:space="preserve"><value>Confirmar</value></data>
+  <data name="AudioPairSkip" xml:space="preserve"><value>Omitir audio</value></data>
+  <data name="BusIntegrated" xml:space="preserve"><value>Integrado</value></data>
+  <data name="UnusedHeader" xml:space="preserve"><value>Preajuste {0} · Reproducción: {1} · Grabación: {2}</value></data>
+  <data name="UnusedAudioSkipped" xml:space="preserve"><value>Audio omitido: no se toca ninguna función de audio.</value></data>
+  <data name="UnusedRecommended" xml:space="preserve"><value>Recomendados ({0})</value></data>
+  <data name="UnusedReview" xml:space="preserve"><value>Por revisar ({0})</value></data>
+  <data name="UnusedChangeAudio" xml:space="preserve"><value>Cambiar audio</value></data>
+  <data name="UnusedDisableSelected" xml:space="preserve"><value>Desactivar seleccionados ({0})</value></data>
+  <data name="OutcomeChanged" xml:space="preserve"><value>Hecho ({0}):</value></data>
+  <data name="OutcomeRestart" xml:space="preserve"><value>Hecho, requiere reinicio ({0}):</value></data>
+  <data name="OutcomeSkipped" xml:space="preserve"><value>Omitidos ({0}):</value></data>
+  <data name="OutcomeFailed" xml:space="preserve"><value>Error ({0}):</value></data>
+  <data name="OutcomeInterrupted" xml:space="preserve"><value>No alcanzados, estado desconocido ({0}):</value></data>
+  <data name="OutcomePending" xml:space="preserve"><value>Se reintentará cuando el dispositivo vuelva ({0}):</value></data>
+  <data name="OutcomeAlready" xml:space="preserve"><value>ya desactivado</value></data>
+  <data name="OutcomeStateChanged" xml:space="preserve"><value>su estado cambió desde la vista previa</value></data>
+  <data name="OperationNotRun" xml:space="preserve"><value>No se cambió nada: {0}</value></data>
+  <data name="RestartNotice" xml:space="preserve"><value>Reinicia Windows para terminar el cambio en: {0}</value></data>
+  <data name="VerifyOk" xml:space="preserve"><value>Tras el reinicio, el último cambio de dispositivos está en vigor.</value></data>
+  <data name="VerifyBad" xml:space="preserve"><value>Tras el reinicio, estos dispositivos no están como se esperaba: {0}</value></data>
 </root>

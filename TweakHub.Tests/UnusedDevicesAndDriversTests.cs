@@ -485,7 +485,7 @@ public class UnusedDevicesAndDriversTests
     {
         foreach (var script in new[]
         {
-            DeviceService.UsageScript, DeviceService.BuildDisableManyScript([@"ROOT\KDNIC\0000", "it's"]), DriverStoreService.InventoryScript,
+            DeviceService.UsageScript, DeviceService.BuildDisableManyScript([(@"ROOT\KDNIC\0000", "Net"), ("it's", "Net")], "op"), DeviceService.BuildUndoLastScript(), DeviceService.BuildToggleScript(["it's"], enable: true), DriverStoreService.InventoryScript,
             DeviceService.BuildRemoveGhostsScript([@"USB\VID_046D&PID_C52B\5&1", "it's"], 30),
             DriverStoreService.BuildRemoveScript([Package("oem19.inf", "amdgpio2.inf", "2.2", "2023-01-01")]),
             DriverStoreService.BuildRestoreScript(@"C:\ProgramData\TweakHub-DriverBackups\20261027-120000\oem19.inf")
