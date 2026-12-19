@@ -82,13 +82,14 @@ public static class LinkService
     // AMD chipset switch ports (pci.ids): 300, 400 (B450/X470), 500 (B550/A520), X570, Promontory 21 (600 and 800 series).
     private static readonly HashSet<int> AmdChipsetBridges = [0x43B0, 0x43B4, 0x43C6, 0x43C7, 0x43E9, 0x43EA, 0x57AD, 0x57A3, 0x57A4, 0x43F4, 0x43F5];
 
-    // Intel PCH root ports (pci.ids) for the 400, 500, 600, 700 and 800 series chipsets; every other root port is the CPU's.
-    private static readonly (int First, int Last)[] IntelPchRootPorts = [(0x06AC, 0x06C3), (0x43B0, 0x43C7), (0x7AB0, 0x7ACB), (0x7A30, 0x7A4B), (0x7F30, 0x7F47)];
+    // Intel PCH root ports (100-series PCH datasheet and pci.ids).
+    private static readonly (int First, int Last)[] IntelPchRootPorts =
+        [(0xA110, 0xA11F), (0xA167, 0xA16A), (0x06AC, 0x06C3), (0x43B0, 0x43C7), (0x7AB0, 0x7ACB), (0x7A30, 0x7A4B), (0x7F30, 0x7F47)];
 
     // Intel eSPI/LPC controller → chipset (pci.ids).
     private static readonly Dictionary<int, string> IntelChipsets = new()
     {
-        [0x0685] = "Z490", [0x0684] = "H470", [0xA3C8] = "B460", [0x4385] = "Z590", [0x4386] = "H570", [0x4387] = "B560",
+        [0xA148] = "B150", [0x0685] = "Z490", [0x0684] = "H470", [0xA3C8] = "B460", [0x4385] = "Z590", [0x4386] = "H570", [0x4387] = "B560",
         [0x7A84] = "Z690", [0x7A85] = "H670", [0x7A86] = "B660", [0x7A04] = "Z790", [0x7A05] = "H770", [0x7A06] = "B760",
         [0x7F04] = "Z890", [0x7F06] = "B860"
     };
@@ -114,10 +115,10 @@ public static class LinkService
     private static bool IsPci(PnpDeviceInfo device) => device.Id.StartsWith(@"PCI\", StringComparison.OrdinalIgnoreCase);
 
     // Integrated xHCI controllers can be exposed without a chipset bridge in the PnP tree.
-    // Intel's 600-series PCH datasheet identifies 7AE0 as the xHCI host controller at D20:F0.
+    // Intel's 100- and 600-series PCH datasheets identify A12F and 7AE0 as xHCI controllers at D20:F0.
     internal static bool IsChipsetUsbController(string instanceId) =>
         instanceId.StartsWith(@"PCI\", StringComparison.OrdinalIgnoreCase) &&
-        Ids(instanceId) is (Amd, 0x43EE) or (Intel, 0x7AE0);
+        Ids(instanceId) is (Amd, 0x43EE) or (Intel, 0xA12F or 0x7AE0);
 
     /// <summary>Classifies integrated USB controllers by PCI ID and other devices by their PCI ancestors.</summary>
     internal static (LinkAttach Attach, PnpDeviceInfo? RootPort) Classify(PnpDeviceInfo device, IReadOnlyDictionary<string, PnpDeviceInfo> byId)
@@ -160,7 +161,7 @@ public static class LinkService
             if (vendor == Intel && IntelChipsets.TryGetValue(id, out var intel))
                 return intel switch
                 {
-                    "Z490" or "H470" or "B460" or "B560" => new(intel, 3, 4, true),
+                    "B150" or "Z490" or "H470" or "B460" or "B560" => new(intel, 3, 4, true),
                     // DMI x8 needs an 11th gen Core; a 10th gen on the same board runs x4.
                     "Z590" or "H570" => new(intel, 3, cpu.Contains("11th Gen", StringComparison.OrdinalIgnoreCase) ? 8 : 4, true),
                     "Z690" or "H670" or "Z790" or "H770" or "Z890" => new(intel, 4, 8, true),
