@@ -1107,7 +1107,7 @@ This may be due to insufficient permissions or the target application not being 
     <value>Free service by Thinkst that creates tripwire tokens (fake documents, links, API keys, DNS names) and emails you when someone opens or uses them, an early warning of a break-in. Opens the hosted service; the source on GitHub can be self-hosted.</value>
   </data>
   <data name="DescriptionTmr" xml:space="preserve">
-    <value>Free open-source RAM stability tester written in Rust, inspired by TestMem5 and able to run its .cfg files. Needs a CPU with AVX2 (x86-64-v3); the window needs Windows 11. Early release: an unstable overclock can freeze or restart the PC during a run. Opens the official GitHub releases page only.</value>
+    <value>Free open-source RAM stability tester written in Rust, inspired by TestMem5 and able to run its .cfg files. Needs a CPU with AVX2 (x86-64-v3); the window needs Windows 11. Early release: an unstable overclock can freeze or restart the PC during a run.</value>
   </data>
   <data name="DescriptionZeyhDramTweaker" xml:space="preserve">
     <value>Free open-source RAM timing and voltage calculator for AMD Ryzen (DDR4 and DDR5, DDR5 still beta) with latency measurement and a bundled TestMem5. Reading the PC's memory needs the PawnIO driver and administrator rights; interface in Portuguese and English. Treat suggested values as a starting point and test them. Opens the official GitHub page only.</value>
@@ -1116,7 +1116,19 @@ This may be due to insufficient permissions or the target application not being 
     <value>Cycles the Ryzen boost frequency limit to help measure the voltage-frequency curve. Advanced tuning tool with limited hardware validation.</value>
   </data>
   <data name="DescriptionOpenMouseDesktop" xml:space="preserve">
-    <value>Open-source configurator for 100+ gaming mice and keyboards (DPI, polling rate, lift-off, macros, profiles, lighting), with a USB topology map. AGPL-3.0; opens the official GitHub releases.</value>
+    <value>Open-source configurator for 100+ gaming mice and keyboards (DPI, polling rate, lift-off, macros, profiles, lighting), with a USB topology map. AGPL-3.0.</value>
+  </data>
+  <data name="DownloadInstaller" xml:space="preserve">
+    <value>Download installer</value>
+  </data>
+  <data name="InstallerDownloadFailed" xml:space="preserve">
+    <value>The installer could not be downloaded and verified.</value>
+  </data>
+  <data name="OpenGitHubReleaseInstead" xml:space="preserve">
+    <value>Open the official GitHub releases page?</value>
+  </data>
+  <data name="InstallerSaved" xml:space="preserve">
+    <value>Saved {0} to Downloads.</value>
   </data>
   <data name="CategoryDeploymentPXE" xml:space="preserve">
     <value>Deployment &amp; PXE</value>

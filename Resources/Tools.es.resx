@@ -1107,7 +1107,7 @@ Esto puede deberse a permisos insuficientes o a que la aplicación de destino no
     <value>Servicio gratuito de Thinkst que crea tokens trampa (documentos, enlaces, claves API, nombres DNS falsos) y te avisa por correo cuando alguien los abre o los usa, una alerta temprana de intrusión. Abre el servicio en línea; el código fuente en GitHub se puede alojar por cuenta propia.</value>
   </data>
   <data name="DescriptionTmr" xml:space="preserve">
-    <value>Probador de estabilidad de RAM gratuito y de código abierto escrito en Rust, inspirado en TestMem5 y capaz de ejecutar sus archivos .cfg. Necesita una CPU con AVX2 (x86-64-v3); la ventana requiere Windows 11. Versión temprana: un overclock inestable puede congelar o reiniciar el PC durante la prueba. Solo abre la página oficial de versiones en GitHub.</value>
+    <value>Probador de estabilidad de RAM gratuito y de código abierto escrito en Rust, inspirado en TestMem5 y capaz de ejecutar sus archivos .cfg. Necesita una CPU con AVX2 (x86-64-v3); la ventana requiere Windows 11. Versión temprana: un overclock inestable puede congelar o reiniciar el PC durante la prueba.</value>
   </data>
   <data name="DescriptionZeyhDramTweaker" xml:space="preserve">
     <value>Calculadora gratuita y de código abierto de timings y voltajes de RAM para AMD Ryzen (DDR4 y DDR5, DDR5 aún en beta) con medición de latencia y TestMem5 incluido. Para leer la memoria del PC necesita el controlador PawnIO y permisos de administrador; interfaz en portugués e inglés. Los valores sugeridos son un punto de partida y hay que probarlos. Solo abre la página oficial en GitHub.</value>
@@ -1116,7 +1116,19 @@ Esto puede deberse a permisos insuficientes o a que la aplicación de destino no
     <value>Varía el límite de frecuencia de boost de Ryzen para ayudar a medir la curva de voltaje y frecuencia. Herramienta avanzada con validación de hardware limitada.</value>
   </data>
   <data name="DescriptionOpenMouseDesktop" xml:space="preserve">
-    <value>Configurador de código abierto para más de 100 ratones y teclados gaming (DPI, tasa de sondeo, lift-off, macros, perfiles, iluminación), con un mapa de la topología USB. AGPL-3.0; abre las versiones oficiales de GitHub.</value>
+    <value>Configurador de código abierto para más de 100 ratones y teclados gaming (DPI, tasa de sondeo, lift-off, macros, perfiles, iluminación), con un mapa de la topología USB. AGPL-3.0.</value>
+  </data>
+  <data name="DownloadInstaller" xml:space="preserve">
+    <value>Descargar el instalador</value>
+  </data>
+  <data name="InstallerDownloadFailed" xml:space="preserve">
+    <value>No se pudo descargar y verificar el instalador.</value>
+  </data>
+  <data name="OpenGitHubReleaseInstead" xml:space="preserve">
+    <value>¿Abrir la página oficial de versiones en GitHub?</value>
+  </data>
+  <data name="InstallerSaved" xml:space="preserve">
+    <value>Se guardó {0} en Descargas.</value>
   </data>
   <data name="CategoryDeploymentPXE" xml:space="preserve">
     <value>Implementación y PXE</value>
