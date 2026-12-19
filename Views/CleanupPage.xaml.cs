@@ -47,11 +47,17 @@ public partial class CleanupPage : Page
                 if (ReferenceEquals(_scan, source) && !source.IsCancellationRequested)
                     ShowPreview(update.Category, update.Preview);
             });
-            _previews = await _service.ScanAsync(scope, progress, source.Token);
+            var previews = await _service.ScanAsync(scope, progress, source.Token);
+            source.Token.ThrowIfCancellationRequested();
+            _previews = previews;
             foreach (var (category, preview) in _previews) ShowPreview(category, preview);
             StatusText.Text = L.Get("Cleanup:Review");
         }
-        catch (OperationCanceledException) { StatusText.Text = L.Get("Cleanup:ScanCanceled"); }
+        catch (OperationCanceledException)
+        {
+            foreach (var row in _rows.Values) row.Clear();
+            StatusText.Text = L.Get("Cleanup:ScanCanceled");
+        }
         catch (Exception ex) { ShowError(ex); }
         finally
         {
@@ -104,24 +110,20 @@ public partial class CleanupPage : Page
             SetBusy(false);
             return;
         }
-        SetBusy(true);
-        if (!await AppDialog.ConfirmAsync(Window.GetWindow(this), L.Get("Cleanup:CleanComponents"),
-                L.Get("Cleanup:ConfirmComponents"), L.Get("Cleanup:CleanComponents"), L.Get("UI:Cancel"), DialogKind.Warning))
-        {
-            SetBusy(false);
-            return;
-        }
         await RunComponentsAsync(clean: true);
     }
 
     private async Task RunComponentsAsync(bool clean)
     {
         SetBusy(true);
-        _analyzedAt = null;
-        ComponentStatus.Text = L.Get("Cleanup:Servicing");
-        ComponentOutput.Visibility = Visibility.Collapsed;
         try
         {
+            if (clean && !await AppDialog.ConfirmAsync(Window.GetWindow(this), L.Get("Cleanup:CleanComponents"),
+                    L.Get("Cleanup:ConfirmComponents"), L.Get("Cleanup:CleanComponents"), L.Get("UI:Cancel"), DialogKind.Warning))
+                return;
+            _analyzedAt = null;
+            ComponentStatus.Text = L.Get("Cleanup:Servicing");
+            ComponentOutput.Visibility = Visibility.Collapsed;
             var scope = CleanupScope.Current();
             var before = clean ? await Task.Run(scope.FreeSpaceForComponents) : null;
             var report = await _service.RunComponentsAsync(clean);
@@ -130,16 +132,23 @@ public partial class CleanupPage : Page
             ComponentStatus.Text = L.Get("Cleanup:" + report.Status);
             if (report.Status == CleanupActionStatus.Completed && clean)
                 ComponentStatus.Text += ". " + L.Get("Cleanup:NoRestart");
-            if (report.Status == CleanupActionStatus.Completed && !clean)
+            if (report.Detail is not null)
+                ComponentStatus.Text += ". " + L.Get("Cleanup:" + report.Detail);
+            if (report.Status == CleanupActionStatus.Completed && (!clean || report.Detail is null))
             {
-                _analyzedAt = DateTime.UtcNow;
-                ComponentStatus.Text = L.Format("Cleanup:AnalysisResult",
+                if (!clean) _analyzedAt = DateTime.UtcNow;
+                var summary = L.Format("Cleanup:AnalysisResult",
                     report.Recommended is bool recommended ? L.Get(recommended ? "UI:Yes" : "UI:No") : L.Get("Cleanup:Unknown"),
                     report.Packages?.ToString(L.Culture) ?? L.Get("Cleanup:Unknown"));
+                ComponentStatus.Text = clean ? ComponentStatus.Text + " " + summary : summary;
             }
             if (before is not null) ShowVolume(await Task.Run(scope.FreeSpaceForComponents), before);
         }
-        catch (Exception ex) { ShowError(ex); }
+        catch (Exception ex)
+        {
+            Debug.WriteLine(ex);
+            ComponentStatus.Text = L.Get("Cleanup:Unexpected");
+        }
         finally { SetBusy(false); }
     }
 
@@ -164,7 +173,11 @@ public partial class CleanupPage : Page
     }
 
     private void Page_Unloaded(object sender, RoutedEventArgs e) => _scan?.Cancel();
-    private void CancelScan_Click(object sender, RoutedEventArgs e) => _scan?.Cancel();
+    private void CancelScan_Click(object sender, RoutedEventArgs e)
+    {
+        CancelScanButton.IsEnabled = false;
+        _scan?.Cancel();
+    }
 
     private void Category_Changed(object sender, RoutedEventArgs e)
     {
@@ -180,6 +193,7 @@ public partial class CleanupPage : Page
         _busy = busy;
         ScanButton.IsEnabled = AnalyzeButton.IsEnabled = SavePreferencesButton.IsEnabled = CategoryList.IsEnabled = !busy;
         CancelScanButton.Visibility = _scan is not null ? Visibility.Visible : Visibility.Collapsed;
+        CancelScanButton.IsEnabled = _scan is { IsCancellationRequested: false };
         ComponentsButton.IsEnabled = !busy && HasFreshAnalysis();
         UpdateCleanButton();
     }
