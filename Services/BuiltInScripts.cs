@@ -139,7 +139,7 @@ foreach ($command in $commands) {
 }
 ",
             "component-cleanup" => @"
-& DISM.exe /Online /Cleanup-Image /StartComponentCleanup
+& DISM.exe " + CleanupService.ComponentCleanupArguments + @"
 if ($LASTEXITCODE -ne 0) { throw ""DISM failed with exit code $LASTEXITCODE"" }
 ",
             // The caller's temp folder: a standard user elevates as another account, whose GetTempPath is not theirs.
@@ -163,7 +163,7 @@ function Clear-Folder([string]$path) {
 foreach ($folder in @($userTemp, (Join-Path $env:SystemRoot 'Temp')) | Select-Object -Unique) {
     if (Test-Path -LiteralPath $folder) { Clear-Folder $folder }
 }
-Delete-DeliveryOptimizationCache -Force -ErrorAction SilentlyContinue
+" + CleanupService.DeliveryDeleteCommand + @" -Force -ErrorAction SilentlyContinue
 'Freed {0:N1} MB of temporary files. Files in use or newer than one day were kept.' -f ($script:freed / 1MB)
 ",
             // Caches the GPU driver rebuilds on its own; files a running game holds open are skipped.

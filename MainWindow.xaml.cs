@@ -182,6 +182,7 @@ public partial class MainWindow : Window
                 "devices" => new DevicesPage(),
                 "repair" => new RepairPage(),
                 "power" => new PowerPlanPage(),
+                "cleanup" => new CleanupPage(),
                 "scripts" => new AutomatedScriptsPage(),
                 "quick" => new QuickAccessPage(),
                 "settings" => new AboutPage(),
