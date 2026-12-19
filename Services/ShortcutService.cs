@@ -235,6 +235,36 @@ public sealed class ShortcutService
             new ExternalTool { Name = "Docker Desktop", Description = L.Get("Tools:DescriptionContainerDevelopmentWithDockerAndWSL2"), Category = "Development & DevOps", WingetId = "Docker.DockerDesktop" },
             new ExternalTool { Name = "Podman Desktop", Description = L.Get("Tools:DescriptionOpenSourceContainerAndKubernetesDesktop"), Category = "Development & DevOps", WingetId = "RedHat.Podman-Desktop" },
 
+            // Deployment & PXE
+            new ExternalTool { Name = "CCBoot", Description = L.Get("Tools:DescriptionCCBoot"), Category = "Deployment & PXE", DownloadUrl = "https://www.ccboot.com/download.htm" },
+            new ExternalTool { Name = "iVentoy", Description = L.Get("Tools:DescriptioniVentoy"), Category = "Deployment & PXE", DownloadUrl = "https://www.iventoy.com/en/download.html" },
+            new ExternalTool { Name = "FOG Project", Description = L.Get("Tools:DescriptionFOGProject"), Category = "Deployment & PXE", DownloadUrl = "https://docs.fogproject.org/en/latest/" },
+            new ExternalTool { Name = "SmartDeploy", Description = L.Get("Tools:DescriptionSmartDeploy"), Category = "Deployment & PXE", DownloadUrl = "https://www.pdq.com/products/smartdeploy/" },
+            new ExternalTool { Name = "Windows ADK + WinPE", Description = L.Get("Tools:DescriptionWindowsAdkWinPE"), Category = "Deployment & PXE", DownloadUrl = "https://learn.microsoft.com/windows-hardware/get-started/adk-install/" },
+            new ExternalTool { Name = "Windows Configuration Designer", Description = L.Get("Tools:DescriptionWindowsConfigurationDesigner"), Category = "Deployment & PXE", DownloadUrl = "https://learn.microsoft.com/windows/configuration/provisioning-packages/provisioning-install-icd" },
+            new ExternalTool { Name = "iCafeCloud", Description = L.Get("Tools:DescriptioniCafeCloud"), Category = "Deployment & PXE", DownloadUrl = "https://www.icafecloud.com/" },
+
+            // Endpoint Management
+            new ExternalTool { Name = "PDQ Deploy & Inventory", Description = L.Get("Tools:DescriptionPDQDeployInventory"), Category = "Endpoint Management", DownloadUrl = "https://www.pdq.com/pdq-deploy-and-inventory/" },
+            new ExternalTool { Name = "Action1", Description = L.Get("Tools:DescriptionAction1"), Category = "Endpoint Management", DownloadUrl = "https://www.action1.com/patch-management/" },
+            new ExternalTool { Name = "GLPI Agent", Description = L.Get("Tools:DescriptionGLPIAgent"), Category = "Endpoint Management", DownloadUrl = "https://github.com/glpi-project/glpi-agent/releases" },
+            new ExternalTool { Name = "Microsoft Intune", Description = L.Get("Tools:DescriptionMicrosoftIntune"), Category = "Endpoint Management", DownloadUrl = "https://intune.microsoft.com/" },
+            new ExternalTool { Name = "RSAT", Description = L.Get("Tools:DescriptionRSAT"), Category = "Endpoint Management", DownloadUrl = "https://learn.microsoft.com/windows-server/administration/install-remote-server-administration-tools" },
+            new ExternalTool { Name = "Windows Admin Center", Description = L.Get("Tools:DescriptionWindowsAdminCenter"), Category = "Endpoint Management", DownloadUrl = "https://learn.microsoft.com/windows-server/manage/windows-admin-center/deploy/install" },
+            new ExternalTool { Name = "RustDesk", Description = L.Get("Tools:DescriptionRustDesk"), Category = "Endpoint Management", DownloadUrl = "https://github.com/rustdesk/rustdesk/releases" },
+            new ExternalTool { Name = "Devolutions Remote Desktop Manager", Description = L.Get("Tools:DescriptionRemoteDesktopManager"), Category = "Endpoint Management", WingetId = "Devolutions.RemoteDesktopManager" },
+            new ExternalTool { Name = "Dell Command | Update", Description = L.Get("Tools:DescriptionDellCommandUpdate"), Category = "Endpoint Management", DownloadUrl = "https://www.dell.com/support/kbdoc/en-us/000177325/dell-command-update" },
+            new ExternalTool { Name = "HP Image Assistant", Description = L.Get("Tools:DescriptionHPImageAssistant"), Category = "Endpoint Management", DownloadUrl = "https://ftp.hp.com/pub/caps-softpaq/cmit/HPIA.html" },
+            new ExternalTool { Name = "Lenovo Commercial Vantage", Description = L.Get("Tools:DescriptionLenovoCommercialVantage"), Category = "Endpoint Management", DownloadUrl = "https://docs.lenovocdrt.com/guides/lcv/" },
+
+            // Backup & Diagnostics
+            new ExternalTool { Name = "Veeam Agent for Microsoft Windows", Description = L.Get("Tools:DescriptionVeeamAgentWindows"), Category = "Backup & Diagnostics", DownloadUrl = "https://www.veeam.com/products/free/microsoft-windows" },
+            new ExternalTool { Name = "Rescuezilla", Description = L.Get("Tools:DescriptionRescuezilla"), Category = "Backup & Diagnostics", DownloadUrl = "https://rescuezilla.com/download" },
+            new ExternalTool { Name = "Clonezilla Lite Server", Description = L.Get("Tools:DescriptionClonezillaLiteServer"), Category = "Backup & Diagnostics", DownloadUrl = "https://clonezilla.org/show-live-doc-content.php?topic=clonezilla-live%2Fdoc%2F11_lite_server" },
+            new ExternalTool { Name = "WinDbg", Description = L.Get("Tools:DescriptionWinDbg"), Category = "Backup & Diagnostics", WingetId = "Microsoft.WinDbg" },
+            new ExternalTool { Name = "Microsoft Security Compliance Toolkit", Description = L.Get("Tools:DescriptionSecurityComplianceToolkit"), Category = "Backup & Diagnostics", DownloadUrl = "https://learn.microsoft.com/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10" },
+            new ExternalTool { Name = "Sysmon", Description = L.Get("Tools:DescriptionSysmon"), Category = "Backup & Diagnostics", DownloadUrl = "https://learn.microsoft.com/windows/security/operating-system-security/sysmon/overview" },
+
             // Recovery and forensics
             new ExternalTool { Name = "Windows File Recovery", Description = L.Get("Tools:DescriptionOfficialMicrosoftCommandLineFileRecovery"), Category = "Recovery & Forensics", WingetId = "9N26S50LN705" },
             new ExternalTool { Name = "TestDisk & PhotoRec", Description = L.Get("Tools:DescriptionRecoverPartitionsAndFilesFromDamagedMedia"), Category = "Recovery & Forensics", WingetId = "CGSecurity.TestDisk" },
@@ -336,7 +366,10 @@ public sealed class ShortcutService
             ["Recovery & Forensics"] = ("Tools:CategoryRecoveryForensics", "\uE8C8", 20),
             ["OSINT & Security"] = ("Tools:CategoryOSINTSecurity", "\uE72E", 21),
             ["Latency & Input"] = ("Tools:CategoryLatencyInput", "\uE772", 22),
-            ["Custom"] = ("Tools:CategoryCustom", "\uE90F", 23)
+            ["Deployment & PXE"] = ("Tools:CategoryDeploymentPXE", "\uE968", 23),
+            ["Endpoint Management"] = ("Tools:CategoryEndpointManagement", "\uE713", 24),
+            ["Backup & Diagnostics"] = ("Tools:CategoryBackupDiagnostics", "\uE8C8", 25),
+            ["Custom"] = ("Tools:CategoryCustom", "\uE90F", 26)
         };
 
     public static string LocalizeCategory(string category) =>

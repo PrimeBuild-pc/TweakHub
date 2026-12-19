@@ -102,12 +102,16 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <TextBlock Text="{loc:Loc Devices:LinksDescription}" Style="{StaticResource DescriptionTextStyle}" VerticalAlignment="Center"/>
-                <Button x:Name="ScanButton" Grid.Column="1" Margin="16,0,0,0" Click="Scan_Click" Style="{StaticResource ModernButtonStyle}">
-                    <StackPanel Orientation="Horizontal">
-                        <Path Data="{StaticResource RefreshIconGeometry}" Style="{StaticResource ToolbarIconStyle}"/>
-                        <TextBlock Text="{loc:Loc Devices:Scan}"/>
-                    </StackPanel>
-                </Button>
+                <WrapPanel Grid.Column="1" Margin="16,0,0,0">
+                    <Button x:Name="ScanButton" Click="Scan_Click" Style="{StaticResource ModernButtonStyle}">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="{StaticResource RefreshIconGeometry}" Style="{StaticResource ToolbarIconStyle}"/>
+                            <TextBlock Text="{loc:Loc Devices:Scan}"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Content="{loc:Loc UI:ReportReading}" ToolTip="{loc:Loc UI:ReportReadingHint}"
+                            Click="ReportReading_Click" Margin="6,0,0,0" Style="{StaticResource ModernButtonStyle}"/>
+                </WrapPanel>
             </Grid>
 
             <TextBlock x:Name="ErrorText" Foreground="{DynamicResource DangerBrush}" TextWrapping="Wrap" Margin="4,0,4,8" Visibility="Collapsed"/>
