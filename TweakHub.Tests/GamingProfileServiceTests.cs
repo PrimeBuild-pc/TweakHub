@@ -1,0 +1,227 @@
+using System.IO;
+using System.Text.Json;
+using System.Text.RegularExpressions;
+using NUnit.Framework;
+using TweakHub.Services;
+
+namespace TweakHub.Tests;
+
+public class GamingProfileServiceTests
+{
+    private const string RunKey = @"HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Run";
+    private const string ApprovedKey = @"HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run";
+    private string _directory = null!;
+    private List<(string Script, bool Elevated)> _scripts = null!;
+    private List<OptionalService> _services = null!;
+    private bool _failElevated;
+    private bool _changed;
+    private OptionalServicesService _optional = null!;
+    private GamingProfileService _gaming = null!;
+
+    [SetUp]
+    public void SetUp()
+    {
+        _directory = Path.Combine(Path.GetTempPath(), "TweakHubGaming-" + Guid.NewGuid().ToString("N"));
+        _scripts = [];
+        _services = [new("MapsBroker", 2, 1, "Running", true), new("RetailDemo", 2, 0, "Stopped", true)];
+        _failElevated = false;
+        _changed = true;
+        _optional = new OptionalServicesService(_directory, () => Task.FromResult<IReadOnlyList<OptionalService>>(_services.ToList()),
+            _ => throw new AssertionException("Gaming setup must not use Maintenance's runner"), _ => false);
+        _gaming = new GamingProfileService(_directory, _optional, Run, () => 100, _ => false, "Lorenzo");
+    }
+
+    [TearDown] public void TearDown() { if (Directory.Exists(_directory)) Directory.Delete(_directory, true); }
+
+    private string SnapshotPath => Path.Combine(_directory, "gaming-profile.json");
+
+    // A fake PowerShell: answers every item of a script as done, and applies the service mode the script asks for.
+    private Task<PowerShellResult> Run(string script, bool elevated)
+    {
+        _scripts.Add((script, elevated));
+        if (elevated && _failElevated) return Task.FromResult(new PowerShellResult { Success = false, Error = "denied" });
+        var keys = Regex.Matches(script, @"Key = '([^']+)'").Select(match => match.Groups[1].Value).Distinct();
+        var rows = keys.Select(key => new { Key = key, Ok = true, Stopped = false, Changed = _changed, Note = "", Error = "" });
+        for (var i = 0; i < _services.Count; i++)
+        {
+            var name = _services[i].Name;
+            if (script.Contains($"config '{name}' start= demand")) _services[i] = _services[i] with { Start = 3 };
+            else if (script.Contains($"config '{name}' start= delayed-auto") || script.Contains($"config '{name}' start= auto")) _services[i] = _services[i] with { Start = 2 };
+        }
+        return Task.FromResult(new PowerShellResult { Success = true, Output = JsonSerializer.Serialize(rows) });
+    }
+
+    private static StartupEntry Login(string name, string image, string signer, bool enabled = true) =>
+        new("Run", name, "", RunKey, @"C:\Games\" + image) { Trust = TrustState.Signed, Signer = signer, Enabled = enabled, ApprovedKey = ApprovedKey };
+
+    private static StartupEntry Task_(string location, string name, string image, string signer, string user = @"PC\Lorenzo") =>
+        new("Task", name, "", location, @"C:\Windows\System32\" + image) { Trust = TrustState.Signed, Signer = signer, User = user };
+
+    private IReadOnlyList<GamingPlanItem> Plan(IReadOnlyList<StartupEntry>? startup = null, bool legacy = false) =>
+        GamingProfileService.BuildPlan(startup ?? [], _services, _ => legacy, _optional.Backup, JsonStore.Load<Dictionary<string, GamingChange>>(SnapshotPath), "Lorenzo");
+
+    [Test]
+    public void PlanMatchesOnlyVerifiedExactIdentities()
+    {
+        var plan = Plan([
+            Login("Discord", "Update.exe", "Discord Inc."),
+            Login("Steam", "steam.exe", "Someone Else"),
+            Login("EpicGamesLauncher", "Other.exe", "Epic Games, Inc."),
+            Login("MicrosoftEdgeAutoLaunch_ABC123", "msedge.exe", "Microsoft Corporation"),
+            Login("Unrelated", "unrelated.exe", "Acme"),
+            Task_(@"\GoogleUserPEH\", "RunPlatformExperienceHelper_Daily", "platform_experience_helper.exe", "Google LLC", @"PC\Other"),
+            Task_(@"\GoogleUserPEH\", "RunPlatformExperienceHelper_Metrics", "platform_experience_helper.exe", "Google LLC"),
+        ]);
+        GamingPlanItem Item(string key) => plan.Single(item => item.Key == key);
+        Assert.Multiple(() =>
+        {
+            Assert.That(Item("Discord").Preset, Is.Null);
+            Assert.That(Item("Steam").Reason, Is.EqualTo("Unverified"), "other signer");
+            Assert.That(Item("EpicGamesLauncher").Reason, Is.EqualTo("Unverified"), "other image");
+            Assert.That(Item("EdgeAutoLaunch:MicrosoftEdgeAutoLaunch_ABC123").Preset, Is.Null);
+            Assert.That(Item("ChromePehDaily").Reason, Is.EqualTo("OtherAccount"));
+            Assert.That(Item("ChromePehMetrics").Preset, Is.Null);
+            Assert.That(plan.Any(item => item.Key == "Unrelated"), Is.False);
+        });
+    }
+
+    [Test]
+    public void PlanSkipsDisabledMissingAndManagedServices()
+    {
+        _services = [new("MapsBroker", 3, null, "Stopped", true), new("RetailDemo", 2, 0, "Stopped", true), new("PcaSvc", 2, 1, "Running", true)];
+        Assert.That(Plan([Login("Discord", "Update.exe", "Discord Inc.", enabled: false)])
+            .ToDictionary(item => item.Key, item => item.Preset), Is.EquivalentTo(new Dictionary<string, GamingOutcome?>
+        {
+            ["MapsBroker"] = GamingOutcome.AlreadyConfigured, ["RetailDemo"] = null, ["PcaSvc"] = null, ["Discord"] = GamingOutcome.AlreadyConfigured
+        }));
+        Assert.That(Plan(legacy: true).Where(item => item.Catalog.Kind == GamingItemKind.Service).Select(item => item.Reason), Is.All.EqualTo("ManagedElsewhere"));
+        _optional.Record(_services[1]);
+        Assert.That(Plan().Single(item => item.Key == "RetailDemo").Reason, Is.EqualTo("ManagedElsewhere"));
+        Assert.That(Plan().Any(item => item.Key == "PcaSvc" && item.Preset is null), Is.True);
+    }
+
+    [Test]
+    public async Task ApplyWritesTheSnapshotBeforeTheFirstScriptAndRunsOneElevatedScript()
+    {
+        var startup = new[] { Login("Discord", "Update.exe", "Discord Inc."), Task_(@"\GoogleUserPEH\", "RunPlatformExperienceHelper_Daily", "platform_experience_helper.exe", "Google LLC") };
+        var snapshotAtFirstScript = "";
+        var gaming = new GamingProfileService(_directory, _optional, (script, elevated) =>
+        {
+            if (_scripts.Count == 0) snapshotAtFirstScript = File.Exists(SnapshotPath) ? File.ReadAllText(SnapshotPath) : "";
+            return Run(script, elevated);
+        }, () => 100, _ => false, "Lorenzo");
+        var report = await gaming.ApplyAsync(Plan(startup).Where(item => item.Preset is null).ToList());
+        Assert.Multiple(() =>
+        {
+            Assert.That(snapshotAtFirstScript, Does.Contain("Discord").And.Contain("MapsBroker").And.Contain("ChromePehDaily"));
+            Assert.That(_scripts.Count(script => script.Elevated), Is.EqualTo(1), "services and tasks share one administrator prompt");
+            Assert.That(_scripts.Count(script => !script.Elevated), Is.EqualTo(1));
+            Assert.That(report.Results.Count(result => result.Outcome == GamingOutcome.StartupChanged), Is.EqualTo(4));
+            Assert.That(report.Deferred, Is.EqualTo(4));
+            Assert.That(_gaming.HasChanges, Is.True);
+        });
+    }
+
+    [Test]
+    public async Task FailedElevatedScriptRemovesTheServiceBackupButKeepsTheLogonChange()
+    {
+        _failElevated = true;
+        var report = await _gaming.ApplyAsync(Plan([Login("Discord", "Update.exe", "Discord Inc.")]).Where(item => item.Preset is null).ToList());
+        var snapshot = JsonStore.Load<Dictionary<string, GamingChange>>(SnapshotPath);
+        Assert.Multiple(() =>
+        {
+            Assert.That(report.Results.Single(result => result.Key == "Discord").Outcome, Is.EqualTo(GamingOutcome.StartupChanged));
+            Assert.That(report.Results.Single(result => result.Key == "MapsBroker").Outcome, Is.EqualTo(GamingOutcome.Failed));
+            Assert.That(_optional.HasBackup("MapsBroker"), Is.False);
+            Assert.That(_optional.HasBackup("RetailDemo"), Is.False);
+            Assert.That(snapshot.Keys, Is.EquivalentTo(new[] { "Discord" }));
+        });
+    }
+
+    [Test]
+    public async Task ApplyingTwiceChangesNothingAndKeepsTheOriginalServiceBackup()
+    {
+        var startup = new[] { Login("Discord", "Update.exe", "Discord Inc.") };
+        await _gaming.ApplyAsync(Plan(startup).Where(item => item.Preset is null).ToList());
+        Assert.That(_services.Select(service => service.Start), Is.All.EqualTo(3));
+        startup = [Login("Discord", "Update.exe", "Discord Inc.", enabled: false)];
+        var again = Plan(startup);
+        Assert.Multiple(() =>
+        {
+            Assert.That(again.Select(item => item.Preset), Is.All.EqualTo(GamingOutcome.AlreadyConfigured));
+            Assert.That(_optional.Backup("MapsBroker"), Is.EqualTo(new OptionalService("MapsBroker", 2, 1, "Running", true)));
+        });
+    }
+
+    [Test]
+    public async Task RestoreTwiceIsSafe()
+    {
+        var startup = new[] { Login("Discord", "Update.exe", "Discord Inc."), Task_(@"\GoogleUserPEH\", "RunPlatformExperienceHelper_Daily", "platform_experience_helper.exe", "Google LLC") };
+        await _gaming.ApplyAsync(Plan(startup).Where(item => item.Preset is null).ToList());
+        var copy = File.ReadAllText(SnapshotPath);
+        var first = await _gaming.RestoreAsync();
+        Assert.Multiple(() =>
+        {
+            Assert.That(first.Results.Select(result => result.Outcome), Is.All.EqualTo(GamingOutcome.Restored));
+            Assert.That(_services.Select(service => service.Start), Is.All.EqualTo(2));
+            Assert.That(_optional.HasBackup("MapsBroker"), Is.False);
+            Assert.That(_gaming.HasChanges, Is.False);
+        });
+        File.WriteAllText(SnapshotPath, copy); // a crash before the snapshot was cleaned up
+        _changed = false;
+        var second = await _gaming.RestoreAsync();
+        Assert.That(second.Results.Select(result => result.Outcome), Is.All.EqualTo(GamingOutcome.AlreadyRestored));
+    }
+
+    [Test]
+    public async Task RestoreLeavesAServiceTheUserChangedAfterwards()
+    {
+        await _gaming.ApplyAsync(Plan().Where(item => item.Preset is null).ToList());
+        _services[0] = _services[0] with { Start = 4 };
+        _scripts.Clear();
+        var report = await _gaming.RestoreAsync();
+        Assert.Multiple(() =>
+        {
+            Assert.That(report.Results.Single(result => result.Key == "MapsBroker").Outcome, Is.EqualTo(GamingOutcome.Conflict));
+            Assert.That(_scripts.Any(script => script.Script.Contains("MapsBroker")), Is.False);
+            Assert.That(_services[0].Start, Is.EqualTo(4));
+        });
+    }
+
+    [Test]
+    public async Task TamperedSnapshotEntriesAreDiscardedAndNeverReachAScript()
+    {
+        var when = DateTime.Now;
+        JsonStore.Save(SnapshotPath, new Dictionary<string, GamingChange>
+        {
+            ["ChromePehDaily"] = new("ChromePehDaily", "ChromePehDaily", GamingItemKind.Task, "Evil", @"\Evil\", "", false, false, when),
+            ["Nope"] = new("Nope", "Nope", GamingItemKind.Service, "WinDefend", "", "", false, false, when),
+            ["Discord"] = new("Discord", "Discord", GamingItemKind.Login, "Discord", @"HKLM:\SOFTWARE\Evil", ApprovedKey, false, false, when),
+            ["Steam"] = new("Steam", "Steam", GamingItemKind.Login, "Steam'; calc; '", RunKey, ApprovedKey, false, false, when)
+        });
+        var report = await _gaming.RestoreAsync();
+        Assert.Multiple(() =>
+        {
+            Assert.That(report.Results.Select(result => result.Outcome), Is.All.EqualTo(GamingOutcome.Skipped));
+            Assert.That(report.Results, Has.Count.EqualTo(4));
+            Assert.That(_scripts, Is.Empty);
+            Assert.That(_gaming.HasChanges, Is.False);
+        });
+    }
+
+    [Test]
+    public async Task GeneratedScriptsParseWithoutExecutingThem()
+    {
+        var startup = new[] { Login("Discord", "Update.exe", "Discord Inc."), Task_(@"\GoogleUserPEH\", "RunPlatformExperienceHelper_Daily", "platform_experience_helper.exe", "Google LLC") };
+        await _gaming.ApplyAsync(Plan(startup).Where(item => item.Preset is null).ToList());
+        await _gaming.RestoreAsync();
+        Assert.That(_scripts, Has.Count.EqualTo(4));
+        foreach (var (script, _) in _scripts)
+        {
+            var parseOnly = "$tokens = $null; $errors = $null; [System.Management.Automation.Language.Parser]::ParseInput("
+                + PowerShellService.Literal(script) + ", [ref]$tokens, [ref]$errors) | Out-Null; if ($errors.Count) { $errors | Out-String | Write-Error; exit 1 }";
+            var result = await PowerShellService.Instance.ExecuteScriptAsync(parseOnly);
+            Assert.That(result.Success, Is.True, result.Error + "\n" + script);
+        }
+    }
+}

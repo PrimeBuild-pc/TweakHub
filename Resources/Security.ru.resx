@@ -1615,4 +1615,163 @@ TweakHub добавит это значение политики:
   <data name="BrowserUninstallConfirm" xml:space="preserve">
     <value>{0} установлено не через TweakHub, поэтому удалить его должен {1}: кнопкой на странице в магазине или на странице расширений.</value>
   </data>
+  <data name="GamingSetup" xml:space="preserve">
+    <value>Настройка для игр</value>
+  </data>
+  <data name="GamingSetupHint" xml:space="preserve">
+    <value>Отключает короткий фиксированный список фоновых служб, программ автозагрузки и задач. Ничего не удаляется, а «Восстановить» отменяет изменения.</value>
+  </data>
+  <data name="GamingRestore" xml:space="preserve">
+    <value>Восстановить настройку для игр</value>
+  </data>
+  <data name="GamingPreviewTitle" xml:space="preserve">
+    <value>Настройка для игр</value>
+  </data>
+  <data name="GamingPreviewMessage" xml:space="preserve">
+    <value>Отметьте, что отключить. Ничего не удаляется, а «Восстановить» возвращает всё назад. Числа процессов, показанные потом, — лишь наблюдения, а не обещание большей производительности.</value>
+  </data>
+  <data name="GamingPreviewElevation" xml:space="preserve">
+    <value>Windows запросит разрешение администратора один раз.</value>
+  </data>
+  <data name="GamingResultTitle" xml:space="preserve">
+    <value>Результат настройки для игр</value>
+  </data>
+  <data name="GamingRestoreTitle" xml:space="preserve">
+    <value>Восстановить настройку для игр</value>
+  </data>
+  <data name="GamingRestoreConfirm" xml:space="preserve">
+    <value>Вернуть параметры автозагрузки, изменённые настройкой для игр? То, что вы изменили сами после этого, не затрагивается.</value>
+  </data>
+  <data name="GamingNothingToDo" xml:space="preserve">
+    <value>Сейчас менять нечего:</value>
+  </data>
+  <data name="GamingProcesses" xml:space="preserve">
+    <value>Запущено процессов: {0} до, {1} после (только наблюдение).</value>
+  </data>
+  <data name="GamingDeferred" xml:space="preserve">
+    <value>Изменений, вступающих в силу после выхода или перезагрузки: {0}.</value>
+  </data>
+  <data name="GamingOutcomeStoppedNow" xml:space="preserve">
+    <value>{0}: отключено и остановлено сейчас</value>
+  </data>
+  <data name="GamingOutcomeStartupChanged" xml:space="preserve">
+    <value>{0}: отключено со следующего входа или перезагрузки</value>
+  </data>
+  <data name="GamingOutcomeAlreadyConfigured" xml:space="preserve">
+    <value>{0}: уже отключено</value>
+  </data>
+  <data name="GamingOutcomeSkipped" xml:space="preserve">
+    <value>{0}: пропущено</value>
+  </data>
+  <data name="GamingOutcomeFailed" xml:space="preserve">
+    <value>{0}: не удалось</value>
+  </data>
+  <data name="GamingOutcomeRestored" xml:space="preserve">
+    <value>{0}: восстановлено</value>
+  </data>
+  <data name="GamingOutcomeAlreadyRestored" xml:space="preserve">
+    <value>{0}: уже в прежнем состоянии</value>
+  </data>
+  <data name="GamingOutcomeConflict" xml:space="preserve">
+    <value>{0}: не тронуто, изменилось после настройки для игр</value>
+  </data>
+  <data name="GamingReasonNotFound" xml:space="preserve">
+    <value>не найдено</value>
+  </data>
+  <data name="GamingReasonUnverified" xml:space="preserve">
+    <value>не удалось подтвердить, что это нужная программа</value>
+  </data>
+  <data name="GamingReasonManagedElsewhere" xml:space="preserve">
+    <value>управляется в разделе обслуживания или автозагрузки</value>
+  </data>
+  <data name="GamingReasonChanged" xml:space="preserve">
+    <value>изменилось после предпросмотра</value>
+  </data>
+  <data name="GamingReasonOtherAccount" xml:space="preserve">
+    <value>принадлежит другой учётной записи</value>
+  </data>
+  <data name="GamingReasonDependentsRunning" xml:space="preserve">
+    <value>от неё зависят другие работающие службы</value>
+  </data>
+  <data name="GamingReasonFeatureInUse" xml:space="preserve">
+    <value>функция используется</value>
+  </data>
+  <data name="GamingReasonUnknown" xml:space="preserve">
+    <value>неожиданное состояние</value>
+  </data>
+  <data name="GamingReasonStartFailed" xml:space="preserve">
+    <value>не удалось запустить снова</value>
+  </data>
+  <data name="GamingItemMapsBroker" xml:space="preserve">
+    <value>Служба офлайн-карт</value>
+  </data>
+  <data name="GamingItemPcaSvc" xml:space="preserve">
+    <value>Помощник по совместимости программ</value>
+  </data>
+  <data name="GamingItemRetailDemo" xml:space="preserve">
+    <value>Служба демонстрационного режима магазина</value>
+  </data>
+  <data name="GamingItemDiscord" xml:space="preserve">
+    <value>Discord при входе</value>
+  </data>
+  <data name="GamingItemSteam" xml:space="preserve">
+    <value>Steam при входе</value>
+  </data>
+  <data name="GamingItemEpicGamesLauncher" xml:space="preserve">
+    <value>Epic Games Launcher при входе</value>
+  </data>
+  <data name="GamingItemEdgeAutoLaunch" xml:space="preserve">
+    <value>Фоновый запуск Edge при входе</value>
+  </data>
+  <data name="GamingItemCeipConsolidator" xml:space="preserve">
+    <value>Задача программы улучшения качества ПО</value>
+  </data>
+  <data name="GamingItemFeedbackDmClient" xml:space="preserve">
+    <value>Задача опросов обратной связи</value>
+  </data>
+  <data name="GamingItemFeedbackDmClientScenario" xml:space="preserve">
+    <value>Задача загрузки опросов обратной связи</value>
+  </data>
+  <data name="GamingItemChromePehDaily" xml:space="preserve">
+    <value>Вспомогательная задача Chrome (ежедневная)</value>
+  </data>
+  <data name="GamingItemChromePehMetrics" xml:space="preserve">
+    <value>Вспомогательная задача Chrome (метрики)</value>
+  </data>
+  <data name="GamingImpactMapsBroker" xml:space="preserve">
+    <value>Скачанные офлайн-карты перестают обновляться в фоне.</value>
+  </data>
+  <data name="GamingImpactPcaSvc" xml:space="preserve">
+    <value>Windows больше не предлагает исправления совместимости для старых программ.</value>
+  </data>
+  <data name="GamingImpactRetailDemo" xml:space="preserve">
+    <value>На обычном ПК ничего: служба нужна только для демонстрационного режима в магазинах.</value>
+  </data>
+  <data name="GamingImpactDiscord" xml:space="preserve">
+    <value>Discord больше не запускается при входе; запускайте его сами, когда нужно.</value>
+  </data>
+  <data name="GamingImpactSteam" xml:space="preserve">
+    <value>Steam больше не запускается при входе; загрузки ждут, пока вы его не запустите.</value>
+  </data>
+  <data name="GamingImpactEpicGamesLauncher" xml:space="preserve">
+    <value>Epic Games Launcher больше не запускается при входе; обновления ждут, пока вы его не запустите.</value>
+  </data>
+  <data name="GamingImpactEdgeAutoLaunch" xml:space="preserve">
+    <value>Edge больше не подгружается в фоне; может открываться чуть медленнее.</value>
+  </data>
+  <data name="GamingImpactCeipConsolidator" xml:space="preserve">
+    <value>Windows перестаёт отправлять статистику использования из этой задачи.</value>
+  </data>
+  <data name="GamingImpactFeedbackDmClient" xml:space="preserve">
+    <value>Windows больше не готовит опросы обратной связи.</value>
+  </data>
+  <data name="GamingImpactFeedbackDmClientScenario" xml:space="preserve">
+    <value>Windows больше не скачивает содержимое опросов обратной связи.</value>
+  </data>
+  <data name="GamingImpactChromePehDaily" xml:space="preserve">
+    <value>Помощник Chrome больше не выполняет ежедневную проверку.</value>
+  </data>
+  <data name="GamingImpactChromePehMetrics" xml:space="preserve">
+    <value>Помощник Chrome больше не отправляет метрики использования.</value>
+  </data>
 </root>

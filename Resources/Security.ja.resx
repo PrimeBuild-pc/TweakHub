@@ -1615,4 +1615,163 @@ TweakHub が変更した値を元に戻します。他で設定された値は�
   <data name="BrowserUninstallConfirm" xml:space="preserve">
     <value>{0} は TweakHub がインストールしたものではないため、{1} で削除します。ストアページのボタンか拡張機能ページを使ってください。</value>
   </data>
+  <data name="GamingSetup" xml:space="preserve">
+    <value>ゲーミング セットアップ</value>
+  </data>
+  <data name="GamingSetupHint" xml:space="preserve">
+    <value>バックグラウンドのサービス、スタートアップ アプリ、タスクの短い固定リストをオフにします。何も削除されず、「復元」で元に戻せます。</value>
+  </data>
+  <data name="GamingRestore" xml:space="preserve">
+    <value>ゲーミング セットアップを復元</value>
+  </data>
+  <data name="GamingPreviewTitle" xml:space="preserve">
+    <value>ゲーミング セットアップ</value>
+  </data>
+  <data name="GamingPreviewMessage" xml:space="preserve">
+    <value>オフにする項目をチェックしてください。アンインストールは行わず、「復元」ですべて元に戻せます。後で表示されるプロセス数は観測値であり、性能向上を保証するものではありません。</value>
+  </data>
+  <data name="GamingPreviewElevation" xml:space="preserve">
+    <value>Windows が管理者の許可を一度だけ求めます。</value>
+  </data>
+  <data name="GamingResultTitle" xml:space="preserve">
+    <value>ゲーミング セットアップの結果</value>
+  </data>
+  <data name="GamingRestoreTitle" xml:space="preserve">
+    <value>ゲーミング セットアップを復元</value>
+  </data>
+  <data name="GamingRestoreConfirm" xml:space="preserve">
+    <value>ゲーミング セットアップが変更したスタートアップ設定を元に戻しますか? その後にご自身で変更した項目はそのままです。</value>
+  </data>
+  <data name="GamingNothingToDo" xml:space="preserve">
+    <value>現在変更する項目はありません:</value>
+  </data>
+  <data name="GamingProcesses" xml:space="preserve">
+    <value>実行中のプロセス: 前 {0}、後 {1} (観測のみ)。</value>
+  </data>
+  <data name="GamingDeferred" xml:space="preserve">
+    <value>{0} 件の変更はサインアウトまたは再起動後に有効になります。</value>
+  </data>
+  <data name="GamingOutcomeStoppedNow" xml:space="preserve">
+    <value>{0}: オフにして今すぐ停止しました</value>
+  </data>
+  <data name="GamingOutcomeStartupChanged" xml:space="preserve">
+    <value>{0}: 次回のサインインまたは再起動からオフになります</value>
+  </data>
+  <data name="GamingOutcomeAlreadyConfigured" xml:space="preserve">
+    <value>{0}: すでにオフです</value>
+  </data>
+  <data name="GamingOutcomeSkipped" xml:space="preserve">
+    <value>{0}: スキップしました</value>
+  </data>
+  <data name="GamingOutcomeFailed" xml:space="preserve">
+    <value>{0}: 失敗しました</value>
+  </data>
+  <data name="GamingOutcomeRestored" xml:space="preserve">
+    <value>{0}: 復元しました</value>
+  </data>
+  <data name="GamingOutcomeAlreadyRestored" xml:space="preserve">
+    <value>{0}: すでに元の状態です</value>
+  </data>
+  <data name="GamingOutcomeConflict" xml:space="preserve">
+    <value>{0}: ゲーミング セットアップの後に変更されたため、そのままにしました</value>
+  </data>
+  <data name="GamingReasonNotFound" xml:space="preserve">
+    <value>見つかりません</value>
+  </data>
+  <data name="GamingReasonUnverified" xml:space="preserve">
+    <value>想定されたプログラムであることを確認できません</value>
+  </data>
+  <data name="GamingReasonManagedElsewhere" xml:space="preserve">
+    <value>メンテナンスまたはスタートアップで管理されています</value>
+  </data>
+  <data name="GamingReasonChanged" xml:space="preserve">
+    <value>プレビュー後に変更されました</value>
+  </data>
+  <data name="GamingReasonOtherAccount" xml:space="preserve">
+    <value>別のアカウントのものです</value>
+  </data>
+  <data name="GamingReasonDependentsRunning" xml:space="preserve">
+    <value>実行中の他のサービスが依存しています</value>
+  </data>
+  <data name="GamingReasonFeatureInUse" xml:space="preserve">
+    <value>機能が使用中です</value>
+  </data>
+  <data name="GamingReasonUnknown" xml:space="preserve">
+    <value>想定外の状態です</value>
+  </data>
+  <data name="GamingReasonStartFailed" xml:space="preserve">
+    <value>再び開始できませんでした</value>
+  </data>
+  <data name="GamingItemMapsBroker" xml:space="preserve">
+    <value>オフラインマップ サービス</value>
+  </data>
+  <data name="GamingItemPcaSvc" xml:space="preserve">
+    <value>プログラム互換性アシスタント</value>
+  </data>
+  <data name="GamingItemRetailDemo" xml:space="preserve">
+    <value>小売店デモ サービス</value>
+  </data>
+  <data name="GamingItemDiscord" xml:space="preserve">
+    <value>サインイン時の Discord</value>
+  </data>
+  <data name="GamingItemSteam" xml:space="preserve">
+    <value>サインイン時の Steam</value>
+  </data>
+  <data name="GamingItemEpicGamesLauncher" xml:space="preserve">
+    <value>サインイン時の Epic Games Launcher</value>
+  </data>
+  <data name="GamingItemEdgeAutoLaunch" xml:space="preserve">
+    <value>サインイン時の Edge バックグラウンド起動</value>
+  </data>
+  <data name="GamingItemCeipConsolidator" xml:space="preserve">
+    <value>カスタマー エクスペリエンス向上プログラムのタスク</value>
+  </data>
+  <data name="GamingItemFeedbackDmClient" xml:space="preserve">
+    <value>フィードバック アンケートのタスク</value>
+  </data>
+  <data name="GamingItemFeedbackDmClientScenario" xml:space="preserve">
+    <value>フィードバック アンケート ダウンロードのタスク</value>
+  </data>
+  <data name="GamingItemChromePehDaily" xml:space="preserve">
+    <value>Chrome ヘルパー タスク (毎日)</value>
+  </data>
+  <data name="GamingItemChromePehMetrics" xml:space="preserve">
+    <value>Chrome ヘルパー タスク (メトリクス)</value>
+  </data>
+  <data name="GamingImpactMapsBroker" xml:space="preserve">
+    <value>ダウンロード済みのオフライン マップがバックグラウンドで更新されなくなります。</value>
+  </data>
+  <data name="GamingImpactPcaSvc" xml:space="preserve">
+    <value>古いプログラムに対する互換性修正の提案が表示されなくなります。</value>
+  </data>
+  <data name="GamingImpactRetailDemo" xml:space="preserve">
+    <value>通常の PC では影響ありません。店頭デモ モード専用です。</value>
+  </data>
+  <data name="GamingImpactDiscord" xml:space="preserve">
+    <value>サインイン時に Discord が起動しなくなります。必要なときに自分で起動してください。</value>
+  </data>
+  <data name="GamingImpactSteam" xml:space="preserve">
+    <value>サインイン時に Steam が起動しなくなります。起動するまでダウンロードは待機します。</value>
+  </data>
+  <data name="GamingImpactEpicGamesLauncher" xml:space="preserve">
+    <value>サインイン時に Epic Games Launcher が起動しなくなります。起動するまで更新は待機します。</value>
+  </data>
+  <data name="GamingImpactEdgeAutoLaunch" xml:space="preserve">
+    <value>Edge がバックグラウンドで事前読み込みされなくなり、起動が少し遅くなることがあります。</value>
+  </data>
+  <data name="GamingImpactCeipConsolidator" xml:space="preserve">
+    <value>このタスクからの使用状況統計の送信が止まります。</value>
+  </data>
+  <data name="GamingImpactFeedbackDmClient" xml:space="preserve">
+    <value>フィードバック アンケートが準備されなくなります。</value>
+  </data>
+  <data name="GamingImpactFeedbackDmClientScenario" xml:space="preserve">
+    <value>フィードバック アンケートの内容がダウンロードされなくなります。</value>
+  </data>
+  <data name="GamingImpactChromePehDaily" xml:space="preserve">
+    <value>Chrome のヘルパーが毎日のチェックを実行しなくなります。</value>
+  </data>
+  <data name="GamingImpactChromePehMetrics" xml:space="preserve">
+    <value>Chrome のヘルパーが使用状況メトリクスを送信しなくなります。</value>
+  </data>
 </root>

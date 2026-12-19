@@ -1615,4 +1615,163 @@ TweakHub 更改过的值将恢复原样。他人设置的值保持不变。
   <data name="BrowserUninstallConfirm" xml:space="preserve">
     <value>{0} 并非由 TweakHub 安装，需由 {1} 删除：请使用其商店页面上的按钮，或扩展页面。</value>
   </data>
+  <data name="GamingSetup" xml:space="preserve">
+    <value>游戏优化设置</value>
+  </data>
+  <data name="GamingSetupHint" xml:space="preserve">
+    <value>关闭一份简短、固定的后台服务、启动应用和任务清单。不会删除任何内容，“还原”可撤销。</value>
+  </data>
+  <data name="GamingRestore" xml:space="preserve">
+    <value>还原游戏优化设置</value>
+  </data>
+  <data name="GamingPreviewTitle" xml:space="preserve">
+    <value>游戏优化设置</value>
+  </data>
+  <data name="GamingPreviewMessage" xml:space="preserve">
+    <value>勾选要关闭的项目。不会卸载任何内容，“还原”可恢复所有改动。之后显示的进程数量只是观测值，并不保证性能提升。</value>
+  </data>
+  <data name="GamingPreviewElevation" xml:space="preserve">
+    <value>Windows 将只请求一次管理员权限。</value>
+  </data>
+  <data name="GamingResultTitle" xml:space="preserve">
+    <value>游戏优化设置结果</value>
+  </data>
+  <data name="GamingRestoreTitle" xml:space="preserve">
+    <value>还原游戏优化设置</value>
+  </data>
+  <data name="GamingRestoreConfirm" xml:space="preserve">
+    <value>要恢复游戏优化设置更改过的启动设置吗？此后你自己改动的项目不会被触及。</value>
+  </data>
+  <data name="GamingNothingToDo" xml:space="preserve">
+    <value>目前没有需要更改的内容：</value>
+  </data>
+  <data name="GamingProcesses" xml:space="preserve">
+    <value>运行中的进程：之前 {0} 个，之后 {1} 个（仅为观测）。</value>
+  </data>
+  <data name="GamingDeferred" xml:space="preserve">
+    <value>有 {0} 项更改将在注销或重启后生效。</value>
+  </data>
+  <data name="GamingOutcomeStoppedNow" xml:space="preserve">
+    <value>{0}：已关闭并立即停止</value>
+  </data>
+  <data name="GamingOutcomeStartupChanged" xml:space="preserve">
+    <value>{0}：将从下次登录或重启起关闭</value>
+  </data>
+  <data name="GamingOutcomeAlreadyConfigured" xml:space="preserve">
+    <value>{0}：已处于关闭状态</value>
+  </data>
+  <data name="GamingOutcomeSkipped" xml:space="preserve">
+    <value>{0}：已跳过</value>
+  </data>
+  <data name="GamingOutcomeFailed" xml:space="preserve">
+    <value>{0}：失败</value>
+  </data>
+  <data name="GamingOutcomeRestored" xml:space="preserve">
+    <value>{0}：已还原</value>
+  </data>
+  <data name="GamingOutcomeAlreadyRestored" xml:space="preserve">
+    <value>{0}：已是原来的状态</value>
+  </data>
+  <data name="GamingOutcomeConflict" xml:space="preserve">
+    <value>{0}：未改动，因为它在游戏优化设置之后被更改过</value>
+  </data>
+  <data name="GamingReasonNotFound" xml:space="preserve">
+    <value>未找到</value>
+  </data>
+  <data name="GamingReasonUnverified" xml:space="preserve">
+    <value>无法确认是预期的程序</value>
+  </data>
+  <data name="GamingReasonManagedElsewhere" xml:space="preserve">
+    <value>已在维护或启动页面中管理</value>
+  </data>
+  <data name="GamingReasonChanged" xml:space="preserve">
+    <value>预览之后已更改</value>
+  </data>
+  <data name="GamingReasonOtherAccount" xml:space="preserve">
+    <value>属于其他账户</value>
+  </data>
+  <data name="GamingReasonDependentsRunning" xml:space="preserve">
+    <value>其他正在运行的服务依赖它</value>
+  </data>
+  <data name="GamingReasonFeatureInUse" xml:space="preserve">
+    <value>该功能正在使用</value>
+  </data>
+  <data name="GamingReasonUnknown" xml:space="preserve">
+    <value>意外状态</value>
+  </data>
+  <data name="GamingReasonStartFailed" xml:space="preserve">
+    <value>无法重新启动</value>
+  </data>
+  <data name="GamingItemMapsBroker" xml:space="preserve">
+    <value>离线地图服务</value>
+  </data>
+  <data name="GamingItemPcaSvc" xml:space="preserve">
+    <value>程序兼容性助手</value>
+  </data>
+  <data name="GamingItemRetailDemo" xml:space="preserve">
+    <value>零售演示服务</value>
+  </data>
+  <data name="GamingItemDiscord" xml:space="preserve">
+    <value>登录时启动 Discord</value>
+  </data>
+  <data name="GamingItemSteam" xml:space="preserve">
+    <value>登录时启动 Steam</value>
+  </data>
+  <data name="GamingItemEpicGamesLauncher" xml:space="preserve">
+    <value>登录时启动 Epic Games Launcher</value>
+  </data>
+  <data name="GamingItemEdgeAutoLaunch" xml:space="preserve">
+    <value>登录时 Edge 后台启动</value>
+  </data>
+  <data name="GamingItemCeipConsolidator" xml:space="preserve">
+    <value>客户体验改善计划任务</value>
+  </data>
+  <data name="GamingItemFeedbackDmClient" xml:space="preserve">
+    <value>反馈调查任务</value>
+  </data>
+  <data name="GamingItemFeedbackDmClientScenario" xml:space="preserve">
+    <value>反馈调查下载任务</value>
+  </data>
+  <data name="GamingItemChromePehDaily" xml:space="preserve">
+    <value>Chrome 辅助任务（每日）</value>
+  </data>
+  <data name="GamingItemChromePehMetrics" xml:space="preserve">
+    <value>Chrome 辅助任务（指标）</value>
+  </data>
+  <data name="GamingImpactMapsBroker" xml:space="preserve">
+    <value>已下载的离线地图将不再在后台更新。</value>
+  </data>
+  <data name="GamingImpactPcaSvc" xml:space="preserve">
+    <value>Windows 不再为旧程序推荐兼容性修复。</value>
+  </data>
+  <data name="GamingImpactRetailDemo" xml:space="preserve">
+    <value>普通电脑上没有影响：它只用于商店演示模式。</value>
+  </data>
+  <data name="GamingImpactDiscord" xml:space="preserve">
+    <value>登录时不再自动打开 Discord；需要时请自行启动。</value>
+  </data>
+  <data name="GamingImpactSteam" xml:space="preserve">
+    <value>登录时不再自动打开 Steam；下载将等到你启动它。</value>
+  </data>
+  <data name="GamingImpactEpicGamesLauncher" xml:space="preserve">
+    <value>登录时不再自动打开 Epic Games Launcher；更新将等到你启动它。</value>
+  </data>
+  <data name="GamingImpactEdgeAutoLaunch" xml:space="preserve">
+    <value>Edge 不再在后台预加载，打开时可能稍慢。</value>
+  </data>
+  <data name="GamingImpactCeipConsolidator" xml:space="preserve">
+    <value>Windows 不再通过此任务发送使用统计。</value>
+  </data>
+  <data name="GamingImpactFeedbackDmClient" xml:space="preserve">
+    <value>Windows 不再准备反馈调查。</value>
+  </data>
+  <data name="GamingImpactFeedbackDmClientScenario" xml:space="preserve">
+    <value>Windows 不再下载反馈调查内容。</value>
+  </data>
+  <data name="GamingImpactChromePehDaily" xml:space="preserve">
+    <value>Chrome 辅助程序不再执行每日检查。</value>
+  </data>
+  <data name="GamingImpactChromePehMetrics" xml:space="preserve">
+    <value>Chrome 辅助程序不再发送使用指标。</value>
+  </data>
 </root>

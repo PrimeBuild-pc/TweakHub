@@ -600,7 +600,7 @@ public sealed class SystemTriageService
     private static string TaskFolder(StartupEntry entry) => entry.Location.Length > 1 ? entry.Location.TrimEnd('\\') : entry.Location;
 
     // Names go through COM, which matches them exactly; the ScheduledTasks cmdlets treat [ ] in a name as a wildcard.
-    private static string TaskScheduler(StartupEntry entry) =>
+    internal static string TaskScheduler(StartupEntry entry) =>
         $"$scheduler = New-Object -ComObject Schedule.Service; $scheduler.Connect(); $folder = $scheduler.GetFolder({PowerShellService.Literal(TaskFolder(entry))})\n";
 
     /// <summary>

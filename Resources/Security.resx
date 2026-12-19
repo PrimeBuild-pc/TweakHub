@@ -1615,4 +1615,163 @@ The address is already copied. Open {0}, click the address bar, press Ctrl+V and
   <data name="BrowserUninstallConfirm" xml:space="preserve">
     <value>{0} was not installed by TweakHub, so {1} has to remove it: use the button on its store page, or the extensions page.</value>
   </data>
+  <data name="GamingSetup" xml:space="preserve">
+    <value>Gaming setup</value>
+  </data>
+  <data name="GamingSetupHint" xml:space="preserve">
+    <value>Turn off a short, fixed list of background services, startup apps and tasks. Nothing is removed and Restore undoes it.</value>
+  </data>
+  <data name="GamingRestore" xml:space="preserve">
+    <value>Restore gaming setup</value>
+  </data>
+  <data name="GamingPreviewTitle" xml:space="preserve">
+    <value>Gaming setup</value>
+  </data>
+  <data name="GamingPreviewMessage" xml:space="preserve">
+    <value>Tick what to turn off. Nothing is uninstalled, and Restore puts everything back. The process counts shown afterwards are only observations, not a promise of more performance.</value>
+  </data>
+  <data name="GamingPreviewElevation" xml:space="preserve">
+    <value>Windows will ask for administrator permission once.</value>
+  </data>
+  <data name="GamingResultTitle" xml:space="preserve">
+    <value>Gaming setup result</value>
+  </data>
+  <data name="GamingRestoreTitle" xml:space="preserve">
+    <value>Restore gaming setup</value>
+  </data>
+  <data name="GamingRestoreConfirm" xml:space="preserve">
+    <value>Put back the startup settings that Gaming setup changed? Anything you changed yourself since then is left alone.</value>
+  </data>
+  <data name="GamingNothingToDo" xml:space="preserve">
+    <value>Nothing to change right now:</value>
+  </data>
+  <data name="GamingProcesses" xml:space="preserve">
+    <value>Running processes: {0} before, {1} after (observation only).</value>
+  </data>
+  <data name="GamingDeferred" xml:space="preserve">
+    <value>{0} change(s) take effect after you sign out or restart.</value>
+  </data>
+  <data name="GamingOutcomeStoppedNow" xml:space="preserve">
+    <value>{0}: switched off and stopped now</value>
+  </data>
+  <data name="GamingOutcomeStartupChanged" xml:space="preserve">
+    <value>{0}: switched off from the next sign-in or restart</value>
+  </data>
+  <data name="GamingOutcomeAlreadyConfigured" xml:space="preserve">
+    <value>{0}: already off</value>
+  </data>
+  <data name="GamingOutcomeSkipped" xml:space="preserve">
+    <value>{0}: skipped</value>
+  </data>
+  <data name="GamingOutcomeFailed" xml:space="preserve">
+    <value>{0}: failed</value>
+  </data>
+  <data name="GamingOutcomeRestored" xml:space="preserve">
+    <value>{0}: restored</value>
+  </data>
+  <data name="GamingOutcomeAlreadyRestored" xml:space="preserve">
+    <value>{0}: already as before</value>
+  </data>
+  <data name="GamingOutcomeConflict" xml:space="preserve">
+    <value>{0}: left alone, it changed after Gaming setup</value>
+  </data>
+  <data name="GamingReasonNotFound" xml:space="preserve">
+    <value>not found</value>
+  </data>
+  <data name="GamingReasonUnverified" xml:space="preserve">
+    <value>could not be verified as the expected program</value>
+  </data>
+  <data name="GamingReasonManagedElsewhere" xml:space="preserve">
+    <value>managed in Maintenance or Startup</value>
+  </data>
+  <data name="GamingReasonChanged" xml:space="preserve">
+    <value>changed since the preview</value>
+  </data>
+  <data name="GamingReasonOtherAccount" xml:space="preserve">
+    <value>belongs to another account</value>
+  </data>
+  <data name="GamingReasonDependentsRunning" xml:space="preserve">
+    <value>other running services depend on it</value>
+  </data>
+  <data name="GamingReasonFeatureInUse" xml:space="preserve">
+    <value>the feature is in use</value>
+  </data>
+  <data name="GamingReasonUnknown" xml:space="preserve">
+    <value>unexpected state</value>
+  </data>
+  <data name="GamingReasonStartFailed" xml:space="preserve">
+    <value>could not be started again</value>
+  </data>
+  <data name="GamingItemMapsBroker" xml:space="preserve">
+    <value>Offline maps service</value>
+  </data>
+  <data name="GamingItemPcaSvc" xml:space="preserve">
+    <value>Program Compatibility Assistant</value>
+  </data>
+  <data name="GamingItemRetailDemo" xml:space="preserve">
+    <value>Retail demo service</value>
+  </data>
+  <data name="GamingItemDiscord" xml:space="preserve">
+    <value>Discord at sign-in</value>
+  </data>
+  <data name="GamingItemSteam" xml:space="preserve">
+    <value>Steam at sign-in</value>
+  </data>
+  <data name="GamingItemEpicGamesLauncher" xml:space="preserve">
+    <value>Epic Games Launcher at sign-in</value>
+  </data>
+  <data name="GamingItemEdgeAutoLaunch" xml:space="preserve">
+    <value>Edge background start at sign-in</value>
+  </data>
+  <data name="GamingItemCeipConsolidator" xml:space="preserve">
+    <value>Customer Experience Improvement task</value>
+  </data>
+  <data name="GamingItemFeedbackDmClient" xml:space="preserve">
+    <value>Feedback survey task</value>
+  </data>
+  <data name="GamingItemFeedbackDmClientScenario" xml:space="preserve">
+    <value>Feedback survey download task</value>
+  </data>
+  <data name="GamingItemChromePehDaily" xml:space="preserve">
+    <value>Chrome helper task (daily)</value>
+  </data>
+  <data name="GamingItemChromePehMetrics" xml:space="preserve">
+    <value>Chrome helper task (metrics)</value>
+  </data>
+  <data name="GamingImpactMapsBroker" xml:space="preserve">
+    <value>Downloaded offline maps stop updating in the background.</value>
+  </data>
+  <data name="GamingImpactPcaSvc" xml:space="preserve">
+    <value>Windows no longer suggests compatibility fixes for old programs.</value>
+  </data>
+  <data name="GamingImpactRetailDemo" xml:space="preserve">
+    <value>Nothing on a normal PC: it only serves store demo mode.</value>
+  </data>
+  <data name="GamingImpactDiscord" xml:space="preserve">
+    <value>Discord no longer opens when you sign in; start it yourself when needed.</value>
+  </data>
+  <data name="GamingImpactSteam" xml:space="preserve">
+    <value>Steam no longer opens when you sign in; downloads wait until you start it.</value>
+  </data>
+  <data name="GamingImpactEpicGamesLauncher" xml:space="preserve">
+    <value>Epic Games Launcher no longer opens when you sign in; updates wait until you start it.</value>
+  </data>
+  <data name="GamingImpactEdgeAutoLaunch" xml:space="preserve">
+    <value>Edge is no longer preloaded in the background; it may open a little slower.</value>
+  </data>
+  <data name="GamingImpactCeipConsolidator" xml:space="preserve">
+    <value>Windows stops sending usage statistics from this task.</value>
+  </data>
+  <data name="GamingImpactFeedbackDmClient" xml:space="preserve">
+    <value>Windows no longer prepares feedback surveys.</value>
+  </data>
+  <data name="GamingImpactFeedbackDmClientScenario" xml:space="preserve">
+    <value>Windows no longer downloads feedback survey content.</value>
+  </data>
+  <data name="GamingImpactChromePehDaily" xml:space="preserve">
+    <value>Chrome's helper no longer runs its daily check.</value>
+  </data>
+  <data name="GamingImpactChromePehMetrics" xml:space="preserve">
+    <value>Chrome's helper no longer sends its usage metrics.</value>
+  </data>
 </root>
