@@ -178,7 +178,7 @@ namespace TweakHub.Views
         {
             var groups = new List<ToolGroup>();
             var tools = FilterTools(_shortcutService.ExternalTools, _searchQuery, _favoritesOnly, _onlyCategory).ToList();
-            if (InstalledOnlyButton.IsChecked == true)
+            if (InstalledOnlyCheckBox.IsChecked == true)
                 tools.RemoveAll(tool => IsInstalled(tool) != true && LocalInstallation(tool) is null);
             var favorites = tools
                 .Where(tool => tool.IsFavorite)
@@ -234,7 +234,7 @@ namespace TweakHub.Views
             _localInventory = local;
             foreach (var item in _items.Values)
                 item.UpdateInventory(IsInstalled(item.Tool), LocalInstallation(item.Tool));
-            if (InstalledOnlyButton.IsChecked == true) LoadExternalTools();
+            if (InstalledOnlyCheckBox.IsChecked == true) LoadExternalTools();
             UpdateSelectionUi();
         }
 
@@ -296,28 +296,43 @@ namespace TweakHub.Views
                 string Action(ToolItem i) => L.Get(uninstall ? "Tools:Uninstall" : i.CanUninstall ? "Tools:UpdatePackage" : "Tools:Install");
                 var preview = string.Join("\n", items.Select(i => $"{Action(i)} · {i.Tool.Name} ({i.Tool.WingetId})"));
                 if (!await AppDialog.ConfirmAsync(owner, L.Get(uninstall ? "Tools:Uninstall" : "Tools:ApplySelection"), preview)) return false;
-                var failed = new List<string>();
-                try
-                {
-                    foreach (var i in items)
+                var (failed, summary) = await RunPackageBatchAsync(items, _items.Values,
+                    i => uninstall ? _downloadService.UninstallWithWinget(i.Tool, _progress) : InstallOrUpgradeAsync(i),
+                    async () =>
                     {
-                        var ok = uninstall ? await _downloadService.UninstallWithWinget(i.Tool, _progress)
-                            : await InstallOrUpgradeAsync(i);
-                        if (ok)
-                        {
-                            foreach (var row in _items.Values.Where(row => row.Tool.WingetId.Equals(i.Tool.WingetId, StringComparison.OrdinalIgnoreCase)))
-                                row.IsSelected = false;
-                        }
-                        else failed.Add(i.Tool.WingetId);
-                    }
-                }
-                finally { if (!ToolDownloadService.IsWingetBusy) await RefreshInstalledAsync(); }
-                var summary = L.Format("Tools:PackageResult", items.Count - failed.Count, items.Count) +
-                    (failed.Count == 0 ? "" : "\n" + string.Join("\n", failed)) +
-                    (_installedIds is null ? "\n" + L.Get("Devices:DriverInventoryUnavailable") : "");
+                        if (ToolDownloadService.IsWingetBusy) return false;
+                        await RefreshInstalledAsync();
+                        return _installedIds is not null;
+                    });
                 _progress.Report(new("", 100, summary, true, failed.Count == 0));
                 return failed.Count == 0;
             });
+        }
+
+        internal static async Task<(List<string> Failed, string Summary)> RunPackageBatchAsync(
+            IReadOnlyList<ToolItem> items, IEnumerable<ToolItem> rows,
+            Func<ToolItem, Task<bool>> run, Func<Task<bool>> refresh)
+        {
+            var failed = new List<string>();
+            var inventoryOk = true;
+            try
+            {
+                foreach (var i in items)
+                {
+                    var ok = await run(i);
+                    if (ok)
+                    {
+                        foreach (var row in rows.Where(row => row.Tool.WingetId.Equals(i.Tool.WingetId, StringComparison.OrdinalIgnoreCase)))
+                            row.IsSelected = false;
+                    }
+                    else failed.Add(i.Tool.WingetId);
+                }
+            }
+            finally { inventoryOk = await refresh(); }
+            var summary = L.Format("Tools:PackageResult", items.Count - failed.Count, items.Count) +
+                (failed.Count == 0 ? "" : "\n" + string.Join("\n", failed)) +
+                (inventoryOk ? "" : "\n" + L.Get("Devices:DriverInventoryUnavailable"));
+            return (failed, summary);
         }
 
         internal static IEnumerable<ToolItem> SelectedPackages(IEnumerable<ToolItem> rows, bool uninstall) =>
