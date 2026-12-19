@@ -201,13 +201,19 @@ internal sealed partial class CleanupService
     internal async Task<ComponentReport> RunComponentsAsync(bool clean)
     {
         var args = clean ? ComponentCleanupArguments : ComponentAnalysisArguments;
-        var verify = clean ? $"if ($LASTEXITCODE -eq 0) {{ & $dism {ComponentAnalysisArguments} /English /NoRestart }}" : string.Empty;
+        var verify = clean ? $$"""
+            if ($operationExitCode -eq 0) {
+                Write-Output 'Post-cleanup component store analysis:'
+                & $dism {{ComponentAnalysisArguments}} /English /NoRestart
+            }
+            """ : string.Empty;
         var script = $$"""
             {{PendingServicing}}
             $dism = Join-Path $env:windir 'System32\dism.exe'
             & $dism {{args}} /English /NoRestart
+            $operationExitCode = $LASTEXITCODE
             {{verify}}
-            exit $LASTEXITCODE
+            exit $operationExitCode
             """;
         // Once started, allow DISM to finish. A PowerShell timeout or cancellation would terminate its process tree.
         var result = await _run(script, true, CancellationToken.None).ConfigureAwait(false);

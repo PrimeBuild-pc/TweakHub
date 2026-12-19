@@ -244,6 +244,36 @@ public class CleanupTests
             Is.EqualTo(restart ? CleanupActionStatus.RestartRequired : CleanupActionStatus.Skipped));
     }
 
+    [Test]
+    public async Task FailedPostCleanupAnalysisPreservesTheSuccessfulCleanupResult()
+    {
+        var stub = Path.Combine(_sandbox.FullName, "dism.cmd");
+        File.WriteAllText(stub, """
+            @echo off
+            if "%3"=="/AnalyzeComponentStore" (
+                echo Analysis failed
+                exit /b 5
+            )
+            echo Cleanup completed
+            exit /b 0
+            """);
+        var service = new CleanupService((script, _, _) =>
+        {
+            var operation = script[script.IndexOf("$dism = ", StringComparison.Ordinal)..];
+            var commands = operation[(operation.IndexOf('\n') + 1)..];
+            return PowerShellService.Instance.ExecuteScriptAsync(
+                "$dism = " + PowerShellService.Literal(stub) + "\n" + commands);
+        });
+
+        var result = await service.RunComponentsAsync(clean: true);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(result.Status, Is.EqualTo(CleanupActionStatus.Completed));
+            Assert.That(result.Output, Does.Contain("Cleanup completed").And.Contain("Analysis failed"));
+        });
+    }
+
     private static string CreateAged(string folder, string name)
     {
         var file = Path.Combine(folder, name);
