@@ -20,6 +20,8 @@ public class GamingProfileServiceTests
     private OptionalServicesService _optional = null!;
     private GamingProfileService _gaming = null!;
 
+    private const string CallerSid = "S-1-5-21-1-2-3-1001";
+
     [SetUp]
     public void SetUp()
     {
@@ -31,7 +33,7 @@ public class GamingProfileServiceTests
         _note = "";
         _optional = new OptionalServicesService(_directory, () => Task.FromResult<IReadOnlyList<OptionalService>>(_services.ToList()),
             _ => throw new AssertionException("Gaming setup must not use Maintenance's runner"), _ => false);
-        _gaming = new GamingProfileService(_directory, _optional, Run, () => 100, _ => false, "Lorenzo");
+        _gaming = new GamingProfileService(_directory, _optional, Run, () => 100, _ => false, CallerSid);
     }
 
     [TearDown] public void TearDown() { if (Directory.Exists(_directory)) Directory.Delete(_directory, true); }
@@ -57,11 +59,14 @@ public class GamingProfileServiceTests
     private static StartupEntry Login(string name, string image, string signer, bool enabled = true) =>
         new("Run", name, $"\"C:\\Games\\{image}\" --silent", RunKey, @"C:\Games\" + image) { Trust = TrustState.Signed, Signer = signer, Enabled = enabled, ApprovedKey = ApprovedKey };
 
-    private static StartupEntry Task_(string location, string name, string image, string signer, string user = @"PC\Lorenzo") =>
-        new("Task", name, $"\"C:\\Windows\\System32\\{image}\"", location, @"C:\Windows\System32\" + image) { Trust = TrustState.Signed, Signer = signer, User = user };
+    private static StartupEntry Task_(string location, string name, string image, string signer, string sid = CallerSid) =>
+        new("Task", name, $"\"C:\\Windows\\System32\\{image}\"", location, @"C:\Windows\System32\" + image) {
+            Trust = TrustState.Signed, Signer = signer, User = @"PC\Lorenzo", TaskUserSid = sid, Trigger = "Daily",
+            TaskDefinition = "<Triggers><CalendarTrigger /></Triggers>"
+        };
 
     private IReadOnlyList<GamingPlanItem> Plan(IReadOnlyList<StartupEntry>? startup = null, bool legacy = false) =>
-        GamingProfileService.BuildPlan(startup ?? [], _services, _ => legacy, _optional.Backup, JsonStore.Load<Dictionary<string, GamingChange>>(SnapshotPath), "Lorenzo");
+        GamingProfileService.BuildPlan(startup ?? [], _services, _ => legacy, _optional.Backup, JsonStore.Load<Dictionary<string, GamingChange>>(SnapshotPath), CallerSid);
 
     [Test]
     public void PlanMatchesOnlyVerifiedExactIdentities()
@@ -72,7 +77,7 @@ public class GamingProfileServiceTests
             Login("EpicGamesLauncher", "Other.exe", "Epic Games, Inc."),
             Login("MicrosoftEdgeAutoLaunch_ABC123", "msedge.exe", "Microsoft Corporation"),
             Login("Unrelated", "unrelated.exe", "Acme"),
-            Task_(@"\GoogleUserPEH\", "RunPlatformExperienceHelper_Daily", "platform_experience_helper.exe", "Google LLC", @"PC\Other"),
+            Task_(@"\GoogleUserPEH\", "RunPlatformExperienceHelper_Daily", "platform_experience_helper.exe", "Google LLC", "S-1-5-21-9-8-7-1001"),
             Task_(@"\GoogleUserPEH\", "RunPlatformExperienceHelper_Metrics", "platform_experience_helper.exe", "Google LLC"),
         ]);
         GamingPlanItem Item(string key) => plan.Single(item => item.Key == key);
@@ -86,6 +91,17 @@ public class GamingProfileServiceTests
             Assert.That(Item("ChromePehMetrics").Preset, Is.Null);
             Assert.That(plan.Any(item => item.Key == "Unrelated"), Is.False);
         });
+    }
+
+    [TestCase("")]
+    [TestCase("Daily, Boot")]
+    [TestCase("Event")]
+    public void PlanSkipsTasksWithMissingOrUnexpectedTriggers(string trigger)
+    {
+        var task = Task_(@"\GoogleUserPEH\", "RunPlatformExperienceHelper_Daily", "platform_experience_helper.exe", "Google LLC")
+            with { Trigger = trigger };
+
+        Assert.That(Plan([task]).Single(item => item.Key == "ChromePehDaily").Reason, Is.EqualTo("Unverified"));
     }
 
     [Test]
@@ -112,7 +128,7 @@ public class GamingProfileServiceTests
         {
             if (_scripts.Count == 0) snapshotAtFirstScript = File.Exists(SnapshotPath) ? File.ReadAllText(SnapshotPath) : "";
             return Run(script, elevated);
-        }, () => 100, _ => false, "Lorenzo");
+        }, () => 100, _ => false, CallerSid);
         var report = await gaming.ApplyAsync(Plan(startup).Where(item => item.Preset is null).ToList());
         Assert.Multiple(() =>
         {
@@ -209,6 +225,43 @@ public class GamingProfileServiceTests
     }
 
     [Test]
+    public async Task RestoreKeepsTheServiceBackupAndRetriesWhenRestartFails()
+    {
+        _optional.Record(_services[0]);
+        _services[0] = _services[0] with { Start = 3, Status = "Stopped" };
+        JsonStore.Save(SnapshotPath, new Dictionary<string, GamingChange>
+        {
+            ["MapsBroker"] = new("MapsBroker", "MapsBroker", GamingItemKind.Service, "MapsBroker", "", "", true, true, DateTime.Now)
+        });
+        var failRestart = true;
+        var gaming = new GamingProfileService(_directory, _optional, async (script, elevated) =>
+        {
+            var result = await Run(script, elevated);
+            if (!failRestart) return result;
+            return new PowerShellResult { Success = true, Output = """{"Key":"MapsBroker","Ok":false,"Changed":false,"Error":"Service start failed"}""" };
+        }, () => 100, _ => false, CallerSid);
+
+        var first = await gaming.RestoreAsync();
+        Assert.Multiple(() =>
+        {
+            Assert.That(first.Results.Single().Outcome, Is.EqualTo(GamingOutcome.Failed));
+            Assert.That(_services[0].Start, Is.EqualTo(2));
+            Assert.That(_optional.Backup("MapsBroker"), Is.Not.Null);
+            Assert.That(gaming.HasChanges, Is.True);
+        });
+
+        failRestart = false;
+        var second = await gaming.RestoreAsync();
+        Assert.Multiple(() =>
+        {
+            Assert.That(second.Results.Single().Outcome, Is.EqualTo(GamingOutcome.Restored));
+            Assert.That(_scripts.Last().Script, Does.Contain("Start-Service -Name 'MapsBroker'").And.Not.Contain("sc.exe"));
+            Assert.That(_optional.Backup("MapsBroker"), Is.Null);
+            Assert.That(gaming.HasChanges, Is.False);
+        });
+    }
+
+    [Test]
     public async Task RestoreLeavesAReplacedEntryDisabled()
     {
         var startup = new[] { Login("Discord", "Update.exe", "Discord Inc."), Task_(@"\GoogleUserPEH\", "RunPlatformExperienceHelper_Daily", "platform_experience_helper.exe", "Google LLC") };
@@ -241,7 +294,7 @@ public class GamingProfileServiceTests
                 var isolated = script.Replace(RunKey, "HKCU:\\" + root + @"\Run", StringComparison.Ordinal)
                     .Replace(ApprovedKey, "HKCU:\\" + root + @"\Approved", StringComparison.Ordinal);
                 return PowerShellService.Instance.ExecuteScriptAsync(isolated);
-            }, () => 100, _ => false, "Lorenzo");
+            }, () => 100, _ => false, CallerSid);
             var plan = Plan([entry]).Where(item => item.Entry is not null).ToList();
             var applied = await gaming.ApplyAsync(plan);
             Assert.That(applied.Results.Single().Outcome, Is.EqualTo(GamingOutcome.StartupChanged));
@@ -307,6 +360,9 @@ public class GamingProfileServiceTests
         await _gaming.ApplyAsync(Plan(startup).Where(item => item.Preset is null).ToList());
         await _gaming.RestoreAsync();
         Assert.That(_scripts, Has.Count.EqualTo(4));
+        foreach (var taskScript in _scripts.Where(row => row.Script.Contains("ChromePehDaily")))
+            Assert.That(taskScript.Script, Does.Contain($"$identity.Sid -eq '{CallerSid}'")
+                .And.Contain("$identity.Definition -ceq '<Triggers><CalendarTrigger /></Triggers>'"));
         foreach (var (script, _) in _scripts)
         {
             var parseOnly = "$tokens = $null; $errors = $null; [System.Management.Automation.Language.Parser]::ParseInput("

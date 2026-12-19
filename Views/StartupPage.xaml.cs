@@ -284,7 +284,8 @@ public partial class StartupPage : Page
             if (chosen is null) return;
             Loading.Show(L.Get("Security:GamingSetup"));
             GamingReport report;
-            try { report = await GamingProfileService.Instance.ApplyAsync(chosen.Select(index => eligible[index]).ToList()); }
+            var selected = chosen.Select(index => eligible[index]).Concat(plan.Where(item => item.Preset is not null)).ToList();
+            try { report = await GamingProfileService.Instance.ApplyAsync(selected); }
             finally { Loading.Hide(); }
             await ShowGamingReportAsync(owner, "Security:GamingResultTitle", report);
         }

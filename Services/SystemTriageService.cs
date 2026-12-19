@@ -35,6 +35,8 @@ public sealed record StartupEntry(string Kind, string Name, string Command, stri
     /// <summary>Task trigger kinds ("Logon, Boot") or the event query of a WMI subscription.</summary>
     public string Trigger { get; init; } = string.Empty;
     public string User { get; init; } = string.Empty;
+    internal string TaskUserSid { get; init; } = string.Empty;
+    internal string TaskDefinition { get; init; } = string.Empty;
     public DateTimeOffset? LastRun { get; init; }
     public DateTimeOffset? NextRun { get; init; }
     /// <summary>The program the entry starts no longer exists: an orphan, safe to delete.</summary>
@@ -163,7 +165,22 @@ public sealed class SystemTriageService
 
         """;
 
-    internal const string StartupScript = WmiFunction + """
+    internal const string TaskIdentityFunction = """
+        function ReadTaskIdentity($task) {
+            $principal = [string]$task.Definition.Principal.UserId
+            $sid = if ($principal -match '^S-1-[0-9-]+$') { $principal }
+                elseif ($principal) { try {
+                    [Security.Principal.NTAccount]::new($principal).Translate([Security.Principal.SecurityIdentifier]).Value
+                } catch { } }
+            $xml = [xml]$task.Xml
+            $definition = ($xml.SelectNodes("/*/*[local-name()='Actions' or local-name()='Principals' or local-name()='Triggers']") |
+                ForEach-Object { $_.OuterXml }) -join ''
+            [pscustomobject]@{ Sid = [string]$sid; Definition = $definition }
+        }
+
+        """;
+
+    internal const string StartupScript = WmiFunction + TaskIdentityFunction + """
         $ErrorActionPreference = 'SilentlyContinue'
         $approvedBase = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved'
         $caller = '__CALLER_SID__'
@@ -205,8 +222,10 @@ public sealed class SystemTriageService
                 if ($action.Type -eq 0) { $command = ('"{0}" {1}' -f $action.Path, $action.Arguments).Trim(); $image = $null }
                 elseif ($action.Type -eq 5) { $command = [string]$action.ClassId; $image = Clsid $action.ClassId }
                 $user = if ($definition.Principal.UserId) { [string]$definition.Principal.UserId } else { [string]$definition.Principal.GroupId }
+                $identity = try { if ($actions.Count -eq 1 -and $action.Type -eq 0) { ReadTaskIdentity $task } } catch { }
                 [pscustomobject]@{ Kind = 'Task'; Name = [string]$task.Name; Command = $command; Image = $image; Location = $location
                     Enabled = [bool]$task.Enabled; Triggers = @(foreach ($trigger in $definition.Triggers) { [int]$trigger.Type }); User = $user
+                    TaskUserSid = [string]$identity.Sid; TaskDefinition = [string]$identity.Definition
                     LastRun = RunTime $task.LastRunTime; NextRun = RunTime $task.NextRunTime }
             } catch { } }
             foreach ($sub in @(try { $folder.GetFolders(0) } catch { })) { Tasks $sub }
@@ -350,6 +369,8 @@ public sealed class SystemTriageService
                     ? string.Join(", ", JsonRead.Items(item, "Triggers").Select(type => TriggerName(type.TryGetInt32(out var number) ? number : -1)).Distinct())
                     : Text(item, "Trigger"),
                 User = Text(item, "User"),
+                TaskUserSid = Text(item, "TaskUserSid"),
+                TaskDefinition = Text(item, "TaskDefinition"),
                 LastRun = DateTimeOffset.TryParse(Text(item, "LastRun"), CultureInfo.InvariantCulture, DateTimeStyles.None, out var last) ? last : null,
                 NextRun = DateTimeOffset.TryParse(Text(item, "NextRun"), CultureInfo.InvariantCulture, DateTimeStyles.None, out var next) ? next : null,
                 // Only full paths: "/UserInstall" or a bare "powershell.exe" are not files that went missing.
