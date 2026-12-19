@@ -2,6 +2,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Threading;
 using TweakHub.Localization;
 using TweakHub.Services;
 using TweakHub.Views.Dialogs;
@@ -12,11 +13,14 @@ public partial class CleanupPage : Page
 {
     private readonly CleanupService _service = new();
     private readonly Dictionary<CleanupCategory, CategoryRow> _rows;
+    private readonly DispatcherTimer _volumeTimer = new() { Interval = TimeSpan.FromSeconds(10) };
+    private Dictionary<string, long> _spaceChanges = [];
     private Dictionary<CleanupCategory, CleanupPreview> _previews = [];
     private CleanupScope? _scope;
     private CancellationTokenSource? _scan;
     private DateTime? _analyzedAt;
     private bool _busy;
+    private bool _refreshingVolumes;
 
     public CleanupPage()
     {
@@ -25,6 +29,10 @@ public partial class CleanupPage : Page
         _rows = CleanupService.Categories.ToDictionary(category => category,
             category => new CategoryRow(category) { Selected = preferred.Contains(category) });
         CategoryList.ItemsSource = _rows.Values;
+        VolumeStatus.Text = L.Get("Cleanup:ReadingDisks");
+        StatusText.Text = L.Get("Cleanup:Ready");
+        _volumeTimer.Tick += async (_, _) => await RefreshVolumesAsync();
+        UpdateSelection();
     }
 
     internal async Task PreviewScriptAsync(string scriptId)
@@ -32,51 +40,79 @@ public partial class CleanupPage : Page
         if (_busy) return;
         if (scriptId == "component-cleanup")
         {
+            ComponentsExpander.IsExpanded = true;
+            ComponentsExpander.BringIntoView();
             await RunComponentsAsync(clean: false);
             return;
         }
 
-        foreach (var (category, row) in _rows)
-            row.Selected = scriptId == "shader-cache-cleanup"
-                ? category == CleanupCategory.ShaderCache
-                : category is CleanupCategory.UserTemp or CleanupCategory.WindowsTemp or CleanupCategory.DeliveryOptimization;
+        SelectCategories(scriptId == "shader-cache-cleanup"
+            ? [CleanupCategory.ShaderCache]
+            : [CleanupCategory.UserTemp, CleanupCategory.WindowsTemp, CleanupCategory.DeliveryOptimization]);
         await ScanAsync();
+    }
+
+    private async void Preset_Click(object sender, RoutedEventArgs e)
+    {
+        CleanupCategory[] categories = (((Button)sender).Tag as string) switch
+        {
+            "Temp" => CleanupService.Defaults,
+            "Shaders" => [CleanupCategory.ShaderCache],
+            "All" => CleanupService.Categories,
+            _ => UserDataService.Instance.LoadCleanupPreferences().ToArray()
+        };
+        SelectCategories(categories);
+        if (_previews.Count == 0) await ScanAsync();
+    }
+
+    private void SelectCategories(CleanupCategory[] categories)
+    {
+        foreach (var (category, row) in _rows)
+            row.Selected = categories.Contains(category);
+        UpdateSelection();
     }
 
     private async void Scan_Click(object sender, RoutedEventArgs e) => await ScanAsync();
 
     private async Task ScanAsync()
     {
+        if (_busy) return;
         using var source = new CancellationTokenSource();
         _scan = source;
-        SetBusy(true);
-        var scope = CleanupScope.Current();
-        _scope = scope;
         _previews = [];
+        _spaceChanges.Clear();
         foreach (var row in _rows.Values) row.Clear();
-        VolumeText.Text = string.Empty;
-        StatusText.Text = L.Get("Cleanup:Scanning");
+        SetBusy(true);
+        StatusText.Text = L.Format("Cleanup:ScanProgress", 0, _rows.Count);
         try
         {
-            var volume = await Task.Run(() => scope.FreeSpace(includeAllFixedVolumes: true), source.Token);
-            ShowVolume(volume);
+            var scope = CleanupScope.Current();
+            _scope = scope;
             var progress = new Progress<CleanupProgress>(update =>
             {
                 if (ReferenceEquals(_scan, source) && !source.IsCancellationRequested)
-                    ShowPreview(update.Category, update.Preview);
+                {
+                    _previews[update.Category] = update.Preview;
+                    ShowPreviews();
+                    StatusText.Text = L.Format("Cleanup:ScanProgress", _previews.Count, _rows.Count);
+                }
             });
             var previews = await _service.ScanAsync(scope, progress, source.Token);
             source.Token.ThrowIfCancellationRequested();
             _previews = previews;
-            foreach (var (category, preview) in _previews) ShowPreview(category, preview);
+            ShowPreviews();
             StatusText.Text = L.Get("Cleanup:Review");
         }
         catch (OperationCanceledException)
         {
-            foreach (var row in _rows.Values) row.Clear();
+            ClearPreviews();
             StatusText.Text = L.Get("Cleanup:ScanCanceled");
         }
-        catch (Exception ex) { ShowError(ex); }
+        catch (Exception ex)
+        {
+            ClearPreviews();
+            ShowError(ex);
+        }
         finally
         {
             _scan = null;
@@ -99,20 +135,20 @@ public partial class CleanupPage : Page
                     DialogKind.Warning)) return;
 
             StatusText.Text = L.Get("Cleanup:Cleaning");
+            var previews = _previews;
+            ClearPreviews();
             var monitorAll = selected.Contains(CleanupCategory.DeliveryOptimization);
             var before = await Task.Run(() => scope.FreeSpace(monitorAll));
             foreach (var category in selected)
             {
-                var result = await _service.CleanAsync(scope, category, _previews[category]);
+                var result = await _service.CleanAsync(scope, category, previews[category]);
                 _rows[category].SetResult(Describe(result));
             }
-            ShowVolume(await Task.Run(() => scope.FreeSpace(monitorAll)), before);
+            ShowVolumes(await Task.Run(CleanupService.ReadVolumes), before);
             StatusText.Text = L.Get("Cleanup:CleanFinished") + " " + L.Get("Cleanup:NoRestart");
-            _previews = [];
         }
         catch (Exception ex)
         {
-            _previews = [];
             ShowError(ex);
         }
         finally { SetBusy(false); }
@@ -139,6 +175,7 @@ public partial class CleanupPage : Page
             if (clean && !await AppDialog.ConfirmAsync(Window.GetWindow(this), L.Get("Cleanup:CleanComponents"),
                     L.Get("Cleanup:ConfirmComponents"), L.Get("Cleanup:CleanComponents"), L.Get("UI:Cancel"), DialogKind.Warning))
                 return;
+            if (clean) ClearPreviews();
             _analyzedAt = null;
             ComponentStatus.Text = L.Get("Cleanup:Servicing");
             ComponentOutput.Visibility = Visibility.Collapsed;
@@ -160,7 +197,7 @@ public partial class CleanupPage : Page
                     report.Packages?.ToString(L.Culture) ?? L.Get("Cleanup:Unknown"));
                 ComponentStatus.Text = clean ? ComponentStatus.Text + " " + summary : summary;
             }
-            if (before is not null) ShowVolume(await Task.Run(scope.FreeSpaceForComponents), before);
+            if (before is not null) ShowVolumes(await Task.Run(CleanupService.ReadVolumes), before);
         }
         catch (Exception ex)
         {
@@ -190,7 +227,17 @@ public partial class CleanupPage : Page
         catch (Exception ex) { ShowError(ex); }
     }
 
-    private void Page_Unloaded(object sender, RoutedEventArgs e) => _scan?.Cancel();
+    private async void Page_Loaded(object sender, RoutedEventArgs e)
+    {
+        _volumeTimer.Start();
+        await RefreshVolumesAsync();
+    }
+
+    private void Page_Unloaded(object sender, RoutedEventArgs e)
+    {
+        _volumeTimer.Stop();
+        _scan?.Cancel();
+    }
     private void CancelScan_Click(object sender, RoutedEventArgs e)
     {
         CancelScanButton.IsEnabled = false;
@@ -200,7 +247,7 @@ public partial class CleanupPage : Page
     private void Category_Changed(object sender, RoutedEventArgs e)
     {
         // Checked/Unchecked may be raised before the two-way binding has updated its source.
-        _ = Dispatcher.InvokeAsync(UpdateCleanButton);
+        _ = Dispatcher.InvokeAsync(UpdateSelection);
     }
 
     private IEnumerable<CleanupCategory> SelectedCandidates() => _previews.Where(pair =>
@@ -209,23 +256,46 @@ public partial class CleanupPage : Page
     private void SetBusy(bool busy)
     {
         _busy = busy;
-        ScanButton.IsEnabled = AnalyzeButton.IsEnabled = SavePreferencesButton.IsEnabled = CategoryList.IsEnabled = !busy;
+        ScanButton.IsEnabled = AnalyzeButton.IsEnabled = SavePreferencesButton.IsEnabled =
+            PresetPanel.IsEnabled = CategoryList.IsEnabled = !busy;
         CancelScanButton.Visibility = _scan is not null ? Visibility.Visible : Visibility.Collapsed;
         CancelScanButton.IsEnabled = _scan is { IsCancellationRequested: false };
         ComponentsButton.IsEnabled = !busy && HasFreshAnalysis();
-        UpdateCleanButton();
+        UpdateSelection();
     }
 
     private bool HasFreshAnalysis() => _analyzedAt > DateTime.UtcNow.AddMinutes(-15);
-    private void UpdateCleanButton() => CleanButton.IsEnabled = !_busy && SelectedCandidates().Any();
-
-    private void ShowPreview(CleanupCategory category, CleanupPreview preview)
+    private void UpdateSelection()
     {
-        var estimate = preview.EstimatedBytes is long bytes ? Bytes(bytes) : L.Get("Cleanup:Unknown");
-        var summary = L.Format("Cleanup:Preview", preview.CandidateCount, estimate);
-        if (category == CleanupCategory.DeliveryOptimization && preview.Cache is not null)
-            summary += " " + L.Get("Cleanup:CacheEstimate");
-        _rows[category].SetPreview(string.Join(" ", new[] { summary, ExplainCounts(preview.Counts) }.Where(s => s.Length > 0)));
+        var selected = _previews.Where(pair => _rows[pair.Key].Selected).Select(pair => pair.Value).ToArray();
+        var known = selected.Select(preview => preview.EstimatedBytes).OfType<long>().ToArray();
+        var candidates = selected.Sum(preview => preview.CandidateCount);
+        var size = known.Length == 0 ? "—" : Bytes(known.Sum());
+        var partial = known.Length != selected.Length || (_scan is not null && _previews.Count < _rows.Count);
+        EstimateText.Text = known.Length == 0 && candidates == 0
+            ? L.Format("Cleanup:SelectionSize", size)
+            : L.Format(partial ? "Cleanup:SelectionPartial" : "Cleanup:SelectionSummary", size, candidates);
+        CleanButton.IsEnabled = !_busy && candidates > 0;
+    }
+
+    private void ClearPreviews()
+    {
+        _previews = [];
+        foreach (var row in _rows.Values) row.Clear();
+        UpdateSelection();
+    }
+
+    private void ShowPreviews()
+    {
+        var maximum = _previews.Values.Max(preview => preview.EstimatedBytes) ?? 0;
+        foreach (var (category, preview) in _previews)
+        {
+            var detail = ExplainCounts(preview.Counts);
+            if (preview.Cache is not null)
+                detail = (L.Get("Cleanup:CacheEstimate") + " " + detail).TrimEnd();
+            _rows[category].SetPreview(preview, maximum, detail);
+        }
+        UpdateSelection();
     }
 
     private static string Describe(CleanupResult result)
@@ -244,16 +314,40 @@ public partial class CleanupPage : Page
         return string.Join(" · ", reasons);
     }
 
-    private void ShowVolume(Dictionary<string, long> free, Dictionary<string, long>? before = null)
+    private async Task RefreshVolumesAsync()
     {
-        var rows = free.OrderBy(item => item.Key).Select(item =>
+        if (_refreshingVolumes || (_busy && _scan is null)) return;
+        _refreshingVolumes = true;
+        try
         {
-            var available = L.Format("Cleanup:FreeSpace", item.Key, Bytes(item.Value));
-            if (before is null || !before.TryGetValue(item.Key, out var previous)) return available;
-            var delta = item.Value - previous;
-            return available + " " + L.Format("Cleanup:SpaceChange", delta < 0 ? "−" + Bytes(-delta) : "+" + Bytes(delta));
-        });
-        VolumeText.Text = free.Count == 0 ? L.Get("Cleanup:NoFreeSpace") : string.Join(Environment.NewLine, rows);
+            var volumes = await Task.Run(CleanupService.ReadVolumes);
+            if (IsLoaded && (!_busy || _scan is not null)) ShowVolumes(volumes);
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine(ex);
+            VolumeList.ItemsSource = null;
+            VolumeStatus.Text = L.Get("Cleanup:NoFreeSpace");
+        }
+        finally { _refreshingVolumes = false; }
+    }
+
+    private void ShowVolumes(IReadOnlyList<CleanupVolume> volumes, Dictionary<string, long>? before = null)
+    {
+        if (before is not null)
+            _spaceChanges = volumes.Where(volume => before.ContainsKey(volume.Name))
+                .ToDictionary(volume => volume.Name, volume => volume.Free - before[volume.Name]);
+
+        VolumeList.ItemsSource = volumes.OrderBy(volume => volume.Name).Select(volume =>
+        {
+            var used = volume.Capacity - volume.Free;
+            var summary = L.Format("Cleanup:DiskUsage", Bytes(used), Bytes(volume.Free), Bytes(volume.Capacity));
+            var change = _spaceChanges.TryGetValue(volume.Name, out var delta)
+                ? L.Format("Cleanup:SpaceChange", (delta < 0 ? "−" : "+") + Bytes(Math.Abs(delta)))
+                : string.Empty;
+            return new VolumeRow(volume.Name, summary, change, 100.0 * used / volume.Capacity);
+        }).ToArray();
+        VolumeStatus.Text = volumes.Count == 0 ? L.Get("Cleanup:NoFreeSpace") : string.Empty;
     }
 
     private static string Bytes(long bytes) => bytes switch
@@ -270,11 +364,17 @@ public partial class CleanupPage : Page
         StatusText.Text = L.Get("Cleanup:Unexpected");
     }
 
+    private sealed record VolumeRow(string Name, string Summary, string Change, double UsedPercent);
+
     private sealed class CategoryRow(CleanupCategory category) : INotifyPropertyChanged
     {
         private bool _selected;
         public string Title { get; } = L.Get("Cleanup:" + category);
         public string Description { get; } = L.Get("Cleanup:" + category + "Hint");
+        public string Size { get; private set; } = string.Empty;
+        public string Count { get; private set; } = string.Empty;
+        public bool HasEstimate { get; private set; }
+        public double BarValue { get; private set; }
         public string Preview { get; private set; } = string.Empty;
         public string Result { get; private set; } = string.Empty;
         public bool Selected
@@ -289,10 +389,15 @@ public partial class CleanupPage : Page
         }
         public event PropertyChangedEventHandler? PropertyChanged;
 
-        internal void SetPreview(string message)
+        internal void SetPreview(CleanupPreview? preview, long maximum, string details)
         {
-            Preview = message;
-            PropertyChanged?.Invoke(this, new(nameof(Preview)));
+            var estimate = preview?.EstimatedBytes;
+            Size = preview is null ? string.Empty : estimate is long bytes ? Bytes(bytes) : "—";
+            Count = preview is null ? string.Empty : L.Format("Cleanup:Candidates", preview.CandidateCount);
+            HasEstimate = estimate.HasValue;
+            BarValue = maximum > 0 ? 100.0 * estimate.GetValueOrDefault() / maximum : 0;
+            Preview = details;
+            PropertyChanged?.Invoke(this, new(null));
         }
 
         internal void SetResult(string message)
@@ -303,7 +408,7 @@ public partial class CleanupPage : Page
 
         internal void Clear()
         {
-            SetPreview(string.Empty);
+            SetPreview(null, 0, string.Empty);
             SetResult(string.Empty);
         }
     }

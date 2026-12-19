@@ -21,6 +21,7 @@ internal sealed record DeliveryCacheEntry(string Id, long Bytes, string Signatur
 internal sealed record CleanupResult(CleanupActionStatus Status, CleanupCounts Counts, string? Detail = null);
 internal sealed record ComponentReport(CleanupActionStatus Status, string Output, bool? Recommended, int? Packages,
     string? Detail = null);
+internal sealed record CleanupVolume(string Name, long Capacity, long Free);
 
 internal sealed partial class CleanupService
 {
@@ -77,6 +78,23 @@ internal sealed partial class CleanupService
             progress.Report(new(category, preview));
         }
         return previews;
+    }
+
+    internal static IReadOnlyList<CleanupVolume> ReadVolumes()
+    {
+        var volumes = new List<CleanupVolume>();
+        foreach (var drive in DriveInfo.GetDrives())
+        {
+            try
+            {
+                if (drive.DriveType != DriveType.Fixed) continue;
+                var capacity = drive.TotalSize;
+                if (capacity > 0) volumes.Add(new(drive.Name, capacity, Math.Clamp(drive.TotalFreeSpace, 0, capacity)));
+            }
+            catch (IOException) { }
+            catch (UnauthorizedAccessException) { }
+        }
+        return volumes;
     }
 
     internal async Task<CleanupResult> CleanAsync(CleanupScope original, CleanupCategory category, CleanupPreview preview)
@@ -308,18 +326,8 @@ internal sealed record CleanupScope(string Identity, string? UserLocal, string W
     internal Dictionary<string, long> FreeSpace(bool includeAllFixedVolumes = false)
     {
         var affected = CleanupService.Categories.SelectMany(Roots).Select(Path.GetPathRoot).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        var result = new Dictionary<string, long>(StringComparer.OrdinalIgnoreCase);
-        foreach (var directory in DriveInfo.GetDrives())
-        {
-            try
-            {
-                if (directory.DriveType == DriveType.Fixed && (includeAllFixedVolumes || affected.Contains(directory.Name)))
-                    result[directory.Name] = directory.TotalFreeSpace;
-            }
-            catch (IOException) { }
-            catch (UnauthorizedAccessException) { }
-        }
-        return result;
+        return CleanupService.ReadVolumes().Where(volume => includeAllFixedVolumes || affected.Contains(volume.Name))
+            .ToDictionary(volume => volume.Name, volume => volume.Free, StringComparer.OrdinalIgnoreCase);
     }
 
     internal Dictionary<string, long> FreeSpaceForComponents()
