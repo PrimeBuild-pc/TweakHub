@@ -37,6 +37,20 @@ public sealed class OptionalServicesService
     }
     private Dictionary<string, OptionalService> Load() => JsonStore.Load<Dictionary<string, OptionalService>>(_path);
     public bool HasBackup(string name) => Load().ContainsKey(name);
+    internal OptionalService? Backup(string name) => Load().GetValueOrDefault(name);
+    /// <summary>Keeps the first backup of a service: false when one already exists.</summary>
+    internal bool Record(OptionalService current)
+    {
+        var backups = Load();
+        if (!backups.TryAdd(current.Name, current)) return false;
+        JsonStore.Save(_path, backups);
+        return true;
+    }
+    internal void Forget(string name)
+    {
+        var backups = Load();
+        if (backups.Remove(name)) JsonStore.Save(_path, backups);
+    }
     internal static bool CanManage(string name) => Names.Contains(name, StringComparer.Ordinal)
         && name is not ("SysMain" or "DiagTrack" or "WerSvc");
     internal static bool LegacyManaged(string name) => JsonStore.Load<Dictionary<string, string>>(

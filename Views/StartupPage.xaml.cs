@@ -25,6 +25,7 @@ public partial class StartupPage : Page
         InitializeComponent();
         RenderCategories();
         RenderBackups();
+        GamingRestoreButton.IsEnabled = GamingProfileService.Instance.HasChanges;
         Loaded += async (_, _) => { if (_triage is null && ScanButton.IsEnabled) await ScanAsync(elevated: false); };
     }
 
@@ -258,6 +259,85 @@ public partial class StartupPage : Page
             await security.AnalyzeFileAsync(entry.Path);
         else
             await AppDialog.ShowAsync(Window.GetWindow(this), L.Get("Security:OpenFailedTitle"), L.Get("Security:PathUnavailable"));
+    }
+
+    private async void GamingSetup_Click(object sender, RoutedEventArgs e)
+    {
+        var owner = Window.GetWindow(this);
+        SetGamingBusy(true);
+        try
+        {
+            if (_triage is null) await ScanAsync(elevated: false);
+            if (_triage is null) return;
+            var services = await OptionalServicesService.Instance.ScanAsync();
+            var plan = GamingProfileService.Instance.Plan(_triage.Startup, services);
+            var eligible = plan.Where(item => item.Preset is null).ToList();
+            if (eligible.Count == 0)
+            {
+                await AppDialog.ShowAsync(owner, L.Get("Security:GamingResultTitle"),
+                    string.Join("\n", new[] { L.Get("Security:GamingNothingToDo") }.Concat(plan.Select(item => GamingLine(item.DisplayName, item.Preset!.Value, item.Reason.Length > 0 ? L.Get($"Security:GamingReason{item.Reason}") : "")))));
+                return;
+            }
+            var message = L.Get("Security:GamingPreviewMessage") + (eligible.Any(item => item.NeedsAdministrator) ? "\n\n" + L.Get("Security:GamingPreviewElevation") : "");
+            var chosen = await AppDialog.ChooseAsync(owner, L.Get("Security:GamingPreviewTitle"), message,
+                eligible.Select(item => ($"{item.DisplayName}: {item.Impact}", true)));
+            if (chosen is null) return;
+            Loading.Show(L.Get("Security:GamingSetup"));
+            GamingReport report;
+            try { report = await GamingProfileService.Instance.ApplyAsync(chosen.Select(index => eligible[index]).ToList()); }
+            finally { Loading.Hide(); }
+            await ShowGamingReportAsync(owner, "Security:GamingResultTitle", report);
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or IOException or UnauthorizedAccessException or System.Text.Json.JsonException)
+        {
+            await AppDialog.ShowErrorAsync(owner, L.Get("Security:GamingSetup"), ex.Message);
+        }
+        finally { SetGamingBusy(false); }
+        await RescanAfterGamingAsync();
+    }
+
+    private async void GamingRestore_Click(object sender, RoutedEventArgs e)
+    {
+        var owner = Window.GetWindow(this);
+        if (!await AppDialog.ConfirmAsync(owner, L.Get("Security:GamingRestoreTitle"), L.Get("Security:GamingRestoreConfirm"))) return;
+        SetGamingBusy(true);
+        try
+        {
+            Loading.Show(L.Get("Security:GamingRestore"));
+            GamingReport report;
+            try { report = await GamingProfileService.Instance.RestoreAsync(); }
+            finally { Loading.Hide(); }
+            await ShowGamingReportAsync(owner, "Security:GamingRestoreTitle", report);
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or IOException or UnauthorizedAccessException or System.Text.Json.JsonException)
+        {
+            await AppDialog.ShowErrorAsync(owner, L.Get("Security:GamingRestoreTitle"), ex.Message);
+        }
+        finally { SetGamingBusy(false); }
+        await RescanAfterGamingAsync();
+    }
+
+    private void SetGamingBusy(bool busy)
+    {
+        GamingSetupButton.IsEnabled = !busy;
+        GamingRestoreButton.IsEnabled = !busy && GamingProfileService.Instance.HasChanges;
+    }
+
+    private async Task RescanAfterGamingAsync()
+    {
+        await ScanAsync(elevated: false); // a second administrator prompt for a refresh would be noise
+        SetGamingBusy(false);
+    }
+
+    private static string GamingLine(string name, GamingOutcome outcome, string detail) =>
+        L.Format($"Security:GamingOutcome{outcome}", name) + (detail.Length > 0 ? $" ({detail})" : "");
+
+    private static Task ShowGamingReportAsync(Window? owner, string titleKey, GamingReport report)
+    {
+        var lines = report.Results.Select(result => GamingLine(result.DisplayName, result.Outcome, result.Detail)).ToList();
+        lines.Add(L.Format("Security:GamingProcesses", report.ProcessesBefore, report.ProcessesAfter));
+        if (report.Deferred > 0) lines.Add(L.Format("Security:GamingDeferred", report.Deferred));
+        return AppDialog.ShowAsync(owner, L.Get(titleKey), string.Join("\n", lines));
     }
 
     private async void Export_Click(object sender, RoutedEventArgs e)

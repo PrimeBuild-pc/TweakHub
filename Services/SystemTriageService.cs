@@ -498,8 +498,9 @@ public sealed class SystemTriageService
             // Manual instead of Disabled: the service can still start when an app needs it.
             "Service" when !enable => $"Set-Service -Name {Q(entry.Location)} -StartupType Manual",
             "Service" => $"& sc.exe config {Q(entry.Location)} start= {(serviceStartMode == "delayed-auto" ? "delayed-auto" : "auto")} | Out-Null; if ($LASTEXITCODE) {{ exit $LASTEXITCODE }}",
-            // Same 12-byte value Task Manager writes; never recreate the key, New-Item -Force would wipe its values.
-            _ => $"if (-not (Test-Path -LiteralPath {Q(entry.ApprovedKey)})) {{ New-Item -Path {Q(entry.ApprovedKey)} | Out-Null }}\n"
+            // Same 12-byte value Task Manager writes. CreateSubKey adds missing parents (a new account has no StartupApproved yet)
+            // and opens an existing key as it is; New-Item -Force would wipe its values.
+            _ => $"[Microsoft.Win32.RegistryKey]::OpenBaseKey({Q(entry.ApprovedKey.StartsWith("HKLM", StringComparison.OrdinalIgnoreCase) ? "LocalMachine" : "CurrentUser")}, 'Registry64').CreateSubKey({Q(entry.ApprovedKey[(entry.ApprovedKey.IndexOf('\\') + 1)..])}).Close()\n"
                  + $"Set-ItemProperty -LiteralPath {Q(entry.ApprovedKey)} -Name {Q(entry.Name)} -Type Binary -Value ([byte[]]@({(enable ? 2 : 3)},0,0,0,0,0,0,0,0,0,0,0))"
         };
     }
@@ -600,7 +601,7 @@ public sealed class SystemTriageService
     private static string TaskFolder(StartupEntry entry) => entry.Location.Length > 1 ? entry.Location.TrimEnd('\\') : entry.Location;
 
     // Names go through COM, which matches them exactly; the ScheduledTasks cmdlets treat [ ] in a name as a wildcard.
-    private static string TaskScheduler(StartupEntry entry) =>
+    internal static string TaskScheduler(StartupEntry entry) =>
         $"$scheduler = New-Object -ComObject Schedule.Service; $scheduler.Connect(); $folder = $scheduler.GetFolder({PowerShellService.Literal(TaskFolder(entry))})\n";
 
     /// <summary>

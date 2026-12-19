@@ -57,6 +57,20 @@
                         <TextBlock Text="{loc:Loc Security:SystemScanElevated}"/>
                     </StackPanel>
                 </Button>
+                <Button x:Name="GamingSetupButton" Click="GamingSetup_Click" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,4"
+                        ToolTip="{loc:Loc Security:GamingSetupHint}" AutomationProperties.Name="{loc:Loc Security:GamingSetup}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE7FC;" Style="{StaticResource IconTextStyle}" Margin="0,0,6,0"/>
+                        <TextBlock Text="{loc:Loc Security:GamingSetup}"/>
+                    </StackPanel>
+                </Button>
+                <Button x:Name="GamingRestoreButton" Click="GamingRestore_Click" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,4"
+                        IsEnabled="False" AutomationProperties.Name="{loc:Loc Security:GamingRestore}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE777;" Style="{StaticResource IconTextStyle}" Margin="0,0,6,0"/>
+                        <TextBlock Text="{loc:Loc Security:GamingRestore}"/>
+                    </StackPanel>
+                </Button>
                 <Button x:Name="ExportButton" Click="Export_Click" Style="{StaticResource SecondaryButtonStyle}" IsEnabled="False"
                         AutomationProperties.Name="{loc:Loc Security:ExportReport}">
                     <StackPanel Orientation="Horizontal">
