@@ -1,0 +1,172 @@
+using System.IO;
+using System.Net;
+using System.Net.Http;
+using System.Runtime.InteropServices;
+using System.Security.Cryptography;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using System.Text.RegularExpressions;
+using TweakHub.Models;
+
+namespace TweakHub.Services;
+
+internal sealed class GitHubToolDownloadService(HttpClient client, Func<string> getDownloadsDirectory)
+{
+    private const int MaxInstallerSize = 512 * 1024 * 1024;
+    private const int MaxMetadataSize = 1024 * 1024;
+    private static readonly Guid DownloadsFolderId = new("374DE290-123F-4565-9164-39C4925E467B");
+    private static readonly ReleaseSource OpenMouse = new("OpenMouse-Project/Desktop", "OpenMouseDesktopSetup.exe");
+    private static readonly ReleaseSource TestMemory = new("jlpetz/Test-Memory-R", null);
+
+    internal static GitHubToolDownloadService Instance { get; } =
+        new(new HttpClient(new HttpClientHandler { AllowAutoRedirect = false })
+        {
+            MaxResponseContentBufferSize = MaxMetadataSize,
+            Timeout = TimeSpan.FromMinutes(2)
+        }, GetWindowsDownloadsDirectory);
+
+    internal sealed record ReleaseSource(string Repository, string? InstallerName)
+    {
+        internal Uri LatestRelease => new($"https://github.com/{Repository}/releases/latest");
+    }
+
+    private sealed record Release(
+        [property: JsonPropertyName("tag_name")] string? Tag,
+        [property: JsonPropertyName("assets")] Asset[]? Assets);
+
+    private sealed record Asset(
+        [property: JsonPropertyName("name")] string? Name,
+        [property: JsonPropertyName("state")] string? State,
+        [property: JsonPropertyName("browser_download_url")] string? DownloadUrl,
+        [property: JsonPropertyName("size")] long Size,
+        [property: JsonPropertyName("digest")] string? Digest);
+
+    internal static ReleaseSource? SourceFor(ExternalTool tool, Architecture? architecture = null)
+    {
+        if (tool.IsCustom || !string.IsNullOrWhiteSpace(tool.WingetId) ||
+            !string.IsNullOrWhiteSpace(tool.PowerShellCommand) ||
+            (architecture ?? RuntimeInformation.OSArchitecture) != Architecture.X64)
+            return null;
+
+        if (tool.DownloadUrl == OpenMouse.LatestRelease.AbsoluteUri) return OpenMouse;
+        if (tool.DownloadUrl == TestMemory.LatestRelease.AbsoluteUri) return TestMemory;
+        return null;
+    }
+
+    internal async Task<string> DownloadAsync(ReleaseSource source, CancellationToken cancellationToken = default)
+    {
+        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        timeout.CancelAfter(TimeSpan.FromMinutes(10));
+        var token = timeout.Token;
+
+        using var request = new HttpRequestMessage(HttpMethod.Get, $"https://api.github.com/repos/{source.Repository}/releases/latest");
+        request.Headers.UserAgent.ParseAdd("TweakHub");
+        request.Headers.Accept.ParseAdd("application/vnd.github+json");
+        using var metadata = await client.SendAsync(request, token).ConfigureAwait(false);
+        metadata.EnsureSuccessStatusCode();
+        await using var metadataStream = await metadata.Content.ReadAsStreamAsync(token).ConfigureAwait(false);
+        var release = await JsonSerializer.DeserializeAsync<Release>(metadataStream, cancellationToken: token).ConfigureAwait(false);
+
+        if (release?.Assets is null || release.Tag is not { Length: > 0 and <= 80 } tag ||
+            !Regex.IsMatch(tag, @"\Av[0-9]+\.[0-9]+\.[0-9]+(?:[.-][a-zA-Z0-9_-]+)*\z"))
+            throw new InvalidDataException("Invalid GitHub release.");
+
+        var name = source.InstallerName ?? $"tmr-{tag[1..]}-setup.exe";
+        var url = $"https://github.com/{source.Repository}/releases/download/{tag}/{name}";
+        var matches = release.Assets.Where(asset => asset?.Name == name).ToArray();
+        if (matches.Length != 1 || matches[0] is not { State: "uploaded", Size: > 0 and <= MaxInstallerSize } asset ||
+            asset.DownloadUrl != url || asset.Digest is not { Length: 71 } digest ||
+            !Regex.IsMatch(digest, @"\Asha256:[0-9a-fA-F]{64}\z"))
+            throw new InvalidDataException("Invalid GitHub installer metadata.");
+
+        using var download = await GetAssetAsync(new Uri(url), token).ConfigureAwait(false);
+        var directory = getDownloadsDirectory();
+        Directory.CreateDirectory(directory);
+        var temporary = Path.Combine(directory, $".tweakhub-{Guid.NewGuid():N}.part");
+        try
+        {
+            using var hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
+            await using (var input = await download.Content.ReadAsStreamAsync(token).ConfigureAwait(false))
+            await using (var output = new FileStream(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None, 81920, useAsync: true))
+            {
+                var buffer = new byte[81920];
+                long total = 0;
+                int count;
+                while ((count = await input.ReadAsync(buffer, token).ConfigureAwait(false)) != 0)
+                {
+                    total += count;
+                    if (total > asset.Size) throw new InvalidDataException("Unexpected installer size.");
+                    hash.AppendData(buffer, 0, count);
+                    await output.WriteAsync(buffer.AsMemory(0, count), token).ConfigureAwait(false);
+                }
+
+                if (total != asset.Size || !Convert.ToHexString(hash.GetHashAndReset()).Equals(digest[7..], StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidDataException("Installer checksum or size did not match.");
+            }
+
+            // Preserve Windows zone checks when revealing the verified installer in Explorer.
+            await File.WriteAllTextAsync(temporary + ":Zone.Identifier", $"[ZoneTransfer]\r\nZoneId=3\r\nHostUrl={url}\r\n", token)
+                .ConfigureAwait(false);
+            token.ThrowIfCancellationRequested();
+            return MoveIntoPlace(temporary, directory, name);
+        }
+        finally
+        {
+            File.Delete(temporary);
+        }
+    }
+
+    private async Task<HttpResponseMessage> GetAssetAsync(Uri url, CancellationToken token)
+    {
+        for (var hop = 0; hop <= 3; hop++)
+        {
+            using var request = new HttpRequestMessage(HttpMethod.Get, url);
+            request.Headers.UserAgent.ParseAdd("TweakHub");
+            var response = await client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, token).ConfigureAwait(false);
+            if (response.StatusCode == HttpStatusCode.OK) return response;
+            using (response)
+            {
+                var redirect = response.Headers.Location;
+                if ((int)response.StatusCode is not (301 or 302 or 303 or 307 or 308) ||
+                    redirect is not { IsAbsoluteUri: true, Scheme: "https", IsDefaultPort: true, UserInfo: "", Fragment: "" } ||
+                    redirect.Host is not ("release-assets.githubusercontent.com" or "objects.githubusercontent.com"))
+                    throw new HttpRequestException("GitHub installer download failed.");
+                url = redirect;
+            }
+        }
+        throw new HttpRequestException("Too many redirects for the GitHub installer.");
+    }
+
+    private static string MoveIntoPlace(string temporary, string directory, string name)
+    {
+        var path = Path.Combine(directory, name);
+        try
+        {
+            File.Move(temporary, path);
+            return path;
+        }
+        catch (IOException) when (File.Exists(path))
+        {
+            var newPath = Path.Combine(directory, $"{Path.GetFileNameWithoutExtension(name)}-{Guid.NewGuid():N}.exe");
+            File.Move(temporary, newPath);
+            return newPath;
+        }
+    }
+
+    private static string GetWindowsDownloadsDirectory()
+    {
+        const uint dontVerify = 0x4000;
+        Marshal.ThrowExceptionForHR(SHGetKnownFolderPath(DownloadsFolderId, dontVerify, IntPtr.Zero, out var path));
+        try
+        {
+            return Marshal.PtrToStringUni(path) ?? throw new IOException("Windows Downloads folder unavailable.");
+        }
+        finally
+        {
+            Marshal.FreeCoTaskMem(path);
+        }
+    }
+
+    [DllImport("shell32.dll", ExactSpelling = true)]
+    private static extern int SHGetKnownFolderPath(in Guid folderId, uint flags, IntPtr token, out IntPtr path);
+}

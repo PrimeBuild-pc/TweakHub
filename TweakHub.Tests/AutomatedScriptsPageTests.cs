@@ -267,6 +267,39 @@ public class AutomatedScriptsPageTests
     }
 
     [Test]
+    public async Task RemovingWindowsAiPreservesOtherSettingsPagePolicies()
+    {
+        var body = PowerShellService.Literal(BuiltInScripts.Body("remove-windows-ai"));
+        var command = $$"""
+            $ast = [System.Management.Automation.Language.Parser]::ParseInput({{body}}, [ref]$null, [ref]$null)
+            Invoke-Expression $ast.Find({ param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq 'Get-AiSettingsVisibility' }, $true).Extent.Text
+            $inputs = @($null, 'hide:windowsupdate;about', 'HIDE:about;AiComponents', 'showonly:aicomponents;about', 'showonly:aicomponents', 'showonly:about', 'unrecognized:about', 1)
+            $results = @(foreach ($current in $inputs) { Get-AiSettingsVisibility $current })
+            ConvertTo-Json -InputObject $results -Compress
+            """;
+        using var process = Process.Start(new ProcessStartInfo
+        {
+            FileName = SystemTools.PowerShell,
+            Arguments = "-NoProfile -NonInteractive -EncodedCommand " + Convert.ToBase64String(System.Text.Encoding.Unicode.GetBytes(command)),
+            UseShellExecute = false,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true,
+            CreateNoWindow = true
+        })!;
+        var output = process.StandardOutput.ReadToEndAsync();
+        var error = process.StandardError.ReadToEndAsync();
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+        await process.WaitForExitAsync(timeout.Token);
+        Assert.That(process.ExitCode, Is.Zero, await error);
+        var actual = System.Text.Json.JsonSerializer.Deserialize<string?[]>(await output);
+        Assert.That(actual, Is.EqualTo(new[]
+        {
+            "hide:aicomponents", "hide:windowsupdate;about;aicomponents", "HIDE:about;AiComponents",
+            "showonly:about", null, "showonly:about", null, null
+        }));
+    }
+
+    [Test]
     public void BuiltInPowerShellParses()
     {
         foreach (var id in new[]

@@ -275,6 +275,8 @@ The sidebar **Devices & latency** section brings the useful parts of popular lat
 - **Tweak check**: the RepairBadTweaks list (forced boot timers, disabled CPU mitigations, TCP auto-tuning, input queue sizes, csrss priority, MPO, memory manager values, raw mouse throttle, global timer requests, a locked minimum processor state) with explanations; registry repairs keep a backup and can be undone. Win32PrioritySeparation, Prefetch and SysMain stay managed by Registry Tweaks.
 - **Tools and resources**: the **Latency & Input** catalog (GoInterruptPolicy, Marius Heier's tools, hidusbf, Battle Beaver controller overclocking, PowerPlanSettingsEditor, the Advanced Power Options guide, RepairBadTweaks). TweakHub never runs their `irm | iex` scripts; cards only open the official pages.
 
+A driver package with no current device association may still be needed when you reconnect hardware or roll back a driver. Review each package and remove it only for a specific reason. If Device Manager reports Code 28, look for a compatible driver from the device manufacturer. [Microsoft Learn: Code 28](https://learn.microsoft.com/windows-hardware/drivers/install/cm-prob-failed-install)
+
 </details>
 
 <details>

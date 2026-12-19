@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Cleanup</value></data>
+  <data name="Intro" xml:space="preserve"><value>Preview aged temporary files and caches before choosing what to remove. Estimates use file lengths. Changes in free space also reflect work done by Windows and other apps.</value></data>
+  <data name="Scan" xml:space="preserve"><value>Quick scan</value></data>
+  <data name="CleanSelected" xml:space="preserve"><value>Clean selected</value></data>
+  <data name="StorageRecommendations" xml:space="preserve"><value>Windows cleanup recommendations</value></data>
+  <data name="SavePreferences" xml:space="preserve"><value>Save category preferences</value></data>
+  <data name="Components" xml:space="preserve"><value>Windows component store</value></data>
+  <data name="ComponentHint" xml:space="preserve"><value>Analyze the component store separately. Cleanup can take longer and immediately removes superseded component versions, without the scheduled task’s grace period. Administrator approval is required.</value></data>
+  <data name="Analyze" xml:space="preserve"><value>Analyze as administrator</value></data>
+  <data name="CleanComponents" xml:space="preserve"><value>Clean components</value></data>
+  <data name="OriginalOutput" xml:space="preserve"><value>Original DISM output</value></data>
+  <data name="Scanning" xml:space="preserve"><value>Scanning known cleanup locations…</value></data>
+  <data name="Review" xml:space="preserve"><value>Review the preview and select the categories to clean.</value></data>
+  <data name="ScanCanceled" xml:space="preserve"><value>Scan canceled. Run a new scan to clean.</value></data>
+  <data name="ConfirmClean" xml:space="preserve"><value>Permanently remove eligible items from these categories?{0}{1}</value></data>
+  <data name="Cleaning" xml:space="preserve"><value>Cleaning selected categories…</value></data>
+  <data name="CleanFinished" xml:space="preserve"><value>Cleanup finished. Run a new scan before cleaning again.</value></data>
+  <data name="AnalyzeAgain" xml:space="preserve"><value>Run a new component analysis before cleaning.</value></data>
+  <data name="ConfirmComponents" xml:space="preserve"><value>Run DISM component cleanup now? Superseded component versions will be removed immediately.</value></data>
+  <data name="Servicing" xml:space="preserve"><value>Waiting for DISM to finish…</value></data>
+  <data name="AnalysisResult" xml:space="preserve"><value>Windows recommends cleanup: {0}. Reclaimable package count: {1}.</value></data>
+  <data name="SettingsUnavailable" xml:space="preserve"><value>Windows could not open cleanup recommendations on this device.</value></data>
+  <data name="PreferencesSaved" xml:space="preserve"><value>Category preferences saved.</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Unavailable</value></data>
+  <data name="Preview" xml:space="preserve"><value>Preview: {0:N0} candidates. Estimated size: {1}.</value></data>
+  <data name="CacheEstimate" xml:space="preserve"><value>Windows manages this cache and its reported payload sizes do not establish recoverable space.</value></data>
+  <data name="ExecutionResult" xml:space="preserve"><value>{0}. Completed: {1:N0}. Skipped: {2:N0}. Failed: {3:N0}.</value></data>
+  <data name="Reason" xml:space="preserve"><value>{0:N0} {1}</value></data>
+  <data name="FreeSpace" xml:space="preserve"><value>{0} Free space: {1}.</value></data>
+  <data name="SpaceChange" xml:space="preserve"><value>Observed change: {0}.</value></data>
+  <data name="Unexpected" xml:space="preserve"><value>Unexpected or unreadable results.</value></data>
+  <data name="UserTemp" xml:space="preserve"><value>Your temporary files</value></data>
+  <data name="UserTempHint" xml:space="preserve"><value>Known local Temp directory for the signed-in user. Preserves recent files and recognized diagnostic logs.</value></data>
+  <data name="WindowsTemp" xml:space="preserve"><value>Windows temporary files</value></data>
+  <data name="WindowsTempHint" xml:space="preserve"><value>Windows Temp files last modified at least one day ago. Only items accessible to this session are considered.</value></data>
+  <data name="DeliveryOptimization" xml:space="preserve"><value>Delivery Optimization cache</value></data>
+  <data name="DeliveryOptimizationHint" xml:space="preserve"><value>Completed, unpinned cache entries identified by Windows. Administrator approval is required for removal.</value></data>
+  <data name="ShaderCache" xml:space="preserve"><value>DirectX and GPU shader caches</value></data>
+  <data name="ShaderCacheHint" xml:space="preserve"><value>Optional cache cleanup. Games or graphics apps may briefly stutter while rebuilding shaders.</value></data>
+  <data name="Completed" xml:space="preserve"><value>Completed</value></data>
+  <data name="Skipped" xml:space="preserve"><value>Skipped</value></data>
+  <data name="Failed" xml:space="preserve"><value>Failed</value></data>
+  <data name="RestartRequired" xml:space="preserve"><value>Restart required</value></data>
+  <data name="NoRestart" xml:space="preserve"><value>No restart is required.</value></data>
+  <data name="NoFreeSpace" xml:space="preserve"><value>Windows did not report free space.</value></data>
+  <data name="Missing" xml:space="preserve"><value>missing locations or entries</value></data>
+  <data name="Inaccessible" xml:space="preserve"><value>inaccessible locations or entries</value></data>
+  <data name="Unsafe" xml:space="preserve"><value>linked, redirected or unsupported locations or entries</value></data>
+  <data name="RecentOrProtected" xml:space="preserve"><value>recent or protected entries</value></data>
+  <data name="Locked" xml:space="preserve"><value>in-use locations or entries</value></data>
+  <data name="Changed" xml:space="preserve"><value>entries changed since the preview</value></data>
+  <data name="IdentityChanged" xml:space="preserve"><value>The original user or allowed paths could not be verified. Run a new scan.</value></data>
+  <data name="NoPreview" xml:space="preserve"><value>No verified cache entries are available to clean.</value></data>
+  <data name="ElevationDeclined" xml:space="preserve"><value>Administrator approval was declined.</value></data>
+  <data name="CacheFailed" xml:space="preserve"><value>Windows did not confirm the cache cleanup.</value></data>
+  <data name="ServicingBusy" xml:space="preserve"><value>Windows component servicing is already in progress.</value></data>
+</root>

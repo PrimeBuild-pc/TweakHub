@@ -1107,7 +1107,7 @@
     <value>Thinkst 提供的免费服务，可创建陷阱令牌（伪造的文档、链接、API 密钥、DNS 名称），有人打开或使用时通过电子邮件通知你，作为入侵的早期预警。打开在线服务；GitHub 上的源代码也可自行托管。</value>
   </data>
   <data name="DescriptionTmr" xml:space="preserve">
-    <value>使用 Rust 编写的免费开源内存稳定性测试工具，借鉴 TestMem5 并可运行其 .cfg 配置。需要支持 AVX2（x86-64-v3）的 CPU；图形窗口需要 Windows 11。目前为早期版本：不稳定的超频可能在测试时导致电脑死机或重启。仅打开官方 GitHub 发布页面。</value>
+    <value>使用 Rust 编写的免费开源内存稳定性测试工具，借鉴 TestMem5 并可运行其 .cfg 配置。需要支持 AVX2（x86-64-v3）的 CPU；图形窗口需要 Windows 11。目前为早期版本：不稳定的超频可能在测试时导致电脑死机或重启。</value>
   </data>
   <data name="DescriptionZeyhDramTweaker" xml:space="preserve">
     <value>面向 AMD Ryzen 的免费开源内存时序与电压计算器（支持 DDR4 和 DDR5，DDR5 仍为测试版），带延迟测量并内置 TestMem5。读取本机内存需要 PawnIO 驱动和管理员权限；界面为葡萄牙语和英语。建议值仅为起点，务必自行测试。仅打开官方 GitHub 页面。</value>
@@ -1116,7 +1116,19 @@
     <value>分步调整 Ryzen 加速频率上限，帮助测量电压与频率曲线。此工具面向高级用户，仅在有限的硬件上验证过。</value>
   </data>
   <data name="DescriptionOpenMouseDesktop" xml:space="preserve">
-    <value>开源配置工具，支持 100 多款游戏鼠标和键盘（DPI、回报率、抬升距离、宏、配置文件、灯光），并提供 USB 拓扑图。AGPL-3.0；打开 GitHub 官方发布页。</value>
+    <value>开源配置工具，支持 100 多款游戏鼠标和键盘（DPI、回报率、抬升距离、宏、配置文件、灯光），并提供 USB 拓扑图。AGPL-3.0。</value>
+  </data>
+  <data name="DownloadInstaller" xml:space="preserve">
+    <value>下载安装程序</value>
+  </data>
+  <data name="InstallerDownloadFailed" xml:space="preserve">
+    <value>无法下载并验证安装程序。</value>
+  </data>
+  <data name="OpenGitHubReleaseInstead" xml:space="preserve">
+    <value>是否打开 GitHub 官方发布页？</value>
+  </data>
+  <data name="InstallerSaved" xml:space="preserve">
+    <value>已将 {0} 保存到“下载”文件夹。</value>
   </data>
   <data name="CategoryDeploymentPXE" xml:space="preserve">
     <value>部署与 PXE</value>
@@ -1198,5 +1210,29 @@
   </data>
   <data name="DescriptionLenovoCommercialVantage" xml:space="preserve">
     <value>管理兼容的联想商用电脑的驱动程序、BIOS 更新和设备设置。</value>
+  </data>
+  <data name="DescriptionKeyTweak" xml:space="preserve">
+    <value>在 Windows 中重新映射或禁用单个按键。打开作者的归档安装程序（版本 2.3.0）。</value>
+  </data>
+  <data name="DescriptionSynthIdDetector" xml:space="preserve">
+    <value>检查受支持的媒体是否包含 SynthID 水印。请在网站上选择文件。</value>
+  </data>
+  <data name="DescriptionTorlink" xml:space="preserve">
+    <value>在终端中搜索和下载种子。项目文档说明了 npm 软件包 torlnk 和 Node.js 要求。</value>
+  </data>
+  <data name="DescriptionWiretap" xml:space="preserve">
+    <value>在本地监控网络流量。在 Windows 上捕获流量需要 Npcap。</value>
+  </data>
+  <data name="OpenWebsite" xml:space="preserve">
+    <value>打开网站</value>
+  </data>
+  <data name="OpenProject" xml:space="preserve">
+    <value>打开项目</value>
+  </data>
+  <data name="OpenReleases" xml:space="preserve">
+    <value>发行版</value>
+  </data>
+  <data name="DownloadFromPublisher" xml:space="preserve">
+    <value>下载</value>
   </data>
 </root>

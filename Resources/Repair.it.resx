@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Riparazione</value></data>
+  <data name="Description" xml:space="preserve"><value>Diagnostica della memoria del kernel di Windows in sola lettura.</value></data>
+  <data name="Overview" xml:space="preserve"><value>Panoramica memoria</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Aggiorna istantanea</value></data>
+  <data name="Snapshot" xml:space="preserve"><value>Pool non paginato {0:N1} MiB · Pool paginato {1:N1} MiB · Disponibili {2:N1} MiB · Commit {3:N1} / {4:N1} MiB ({5:N1}%)</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>Non disponibile (errore Windows {0})</value></data>
+  <data name="Session" xml:space="preserve"><value>Registrazione del pool del kernel</value></data>
+  <data name="Instructions" xml:space="preserve"><value>Avvia con il PC inattivo. Seleziona Inizia il carico subito prima di riprodurre il sintomo, poi seleziona Torna a riposo alla fine del carico. Lascia il PC inattivo per almeno un minuto prima di terminare. La registrazione termina dopo 30 minuti o quando esci dalla pagina. Ripeti con lo stesso carico per confrontare i risultati.</value></data>
+  <data name="Start" xml:space="preserve"><value>Avvia registrazione</value></data>
+  <data name="Mark" xml:space="preserve"><value>Segna il sintomo</value></data>
+  <data name="Stop" xml:space="preserve"><value>Termina e valuta</value></data>
+  <data name="BeginLoad" xml:space="preserve"><value>Inizia il carico</value></data>
+  <data name="BeginIdle" xml:space="preserve"><value>Torna a riposo</value></data>
+  <data name="Minimum" xml:space="preserve"><value>{0} · almeno {1:N0} s rimanenti</value></data>
+  <data name="Baseline" xml:space="preserve"><value>Riposo iniziale</value></data>
+  <data name="Workload" xml:space="preserve"><value>Carico</value></data>
+  <data name="Recovery" xml:space="preserve"><value>Riposo dopo il carico</value></data>
+  <data name="Symptom" xml:space="preserve"><value>Sintomo registrato</value></data>
+  <data name="Coverage" xml:space="preserve"><value>Campioni di memoria raccolti {0} / {1}</value></data>
+  <data name="Timeline" xml:space="preserve"><value>Cronologia della memoria</value></data>
+  <data name="Time" xml:space="preserve"><value>Tempo</value></data>
+  <data name="Phase" xml:space="preserve"><value>Fase</value></data>
+  <data name="Nonpaged" xml:space="preserve"><value>Non paginato (MiB)</value></data>
+  <data name="Paged" xml:space="preserve"><value>Paginato (MiB)</value></data>
+  <data name="Available" xml:space="preserve"><value>Disponibili (MiB)</value></data>
+  <data name="Commit" xml:space="preserve"><value>Mem. impegnata (%)</value></data>
+  <data name="NoGrowth" xml:space="preserve"><value>In questa sessione il pool non paginato non ha mostrato una crescita persistente.</value></data>
+  <data name="SuspectedGrowth" xml:space="preserve"><value>Sospetta crescita del pool non paginato. È aumentato più volte sotto carico ed è rimasto elevato a riposo. La causa resta da identificare. Confronta i tag con PoolMon.</value></data>
+  <data name="Inconclusive" xml:space="preserve"><value>Andamento inconcludente. Ripeti con lo stesso carico, un riposo iniziale stabile e un periodo di riposo finale più lungo.</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>Andamento non valutato. Una fase è stata troppo breve, un campione non è riuscito o c'è stata un'interruzione nel campionamento.</value></data>
+  <data name="Evidence" xml:space="preserve"><value>Riposo iniziale {0:N1} MiB · Variazione dopo il carico {1:+0.0;-0.0;0.0} MiB</value></data>
+  <data name="Previous" xml:space="preserve"><value>Registrazione precedente in questa sessione dell'app ({0:g}) · Variazione del pool {2:+0.0;-0.0;0.0} MiB. {1}</value></data>
+  <data name="Tools" xml:space="preserve"><value>Strumenti di diagnostica Microsoft</value></data>
+  <data name="PoolMonGuide" xml:space="preserve"><value> — Confronta byte, allocazioni e rilasci per tag sotto carico e a riposo. Un tag da solo non identifica un driver.</value></data>
+  <data name="RamMapGuide" xml:space="preserve"><value> — Confronta le istantanee della memoria fisica con lo stesso carico e negli stessi periodi di riposo.</value></data>
+  <data name="WprGuide" xml:space="preserve"><value> — Se un tag è ambiguo, registra una breve traccia Pool usage ed esamina gli stack di allocazione in WPA. Conserva la traccia in locale.</value></data>
+  <data name="LinkError" xml:space="preserve"><value>Impossibile aprire la documentazione Microsoft. {0}</value></data>
+</root>

@@ -273,6 +273,7 @@ public sealed class ShortcutService
             new ExternalTool { Name = "Autopsy", Description = L.Get("Tools:DescriptionOpenSourceDigitalForensicsPlatform"), Category = "Recovery & Forensics", DownloadUrl = "https://www.autopsy.com/download/" },
 
             // Latency and input
+            new ExternalTool { Name = "KeyTweak", Description = L.Get("Tools:DescriptionKeyTweak"), Category = "Latency & Input", DownloadUrl = "https://web.archive.org/web/20130921174202id_/http://webpages.charter.net/krumsick/KeyTweak_install.exe", LinkActionKey = "Tools:DownloadFromPublisher" },
             new ExternalTool { Name = "GoInterruptPolicy", Description = L.Get("Tools:DescriptionGoInterruptPolicy"), Category = "Latency & Input", DownloadUrl = "https://github.com/spddl/GoInterruptPolicy" },
             new ExternalTool { Name = "USB Latency Analyzer (CPU Direct)", Description = L.Get("Tools:DescriptionCpuDirect"), Category = "Latency & Input", DownloadUrl = "https://tools.mariusheier.com/cpudirect.html" },
             new ExternalTool { Name = "USBView", Description = L.Get("Tools:DescriptionMicrosoftUsbView"), Category = "Latency & Input", DownloadUrl = "https://learn.microsoft.com/windows-hardware/drivers/debugger/usbview" },
@@ -288,6 +289,9 @@ public sealed class ShortcutService
             new ExternalTool { Name = "RepairBadTweaks", Description = L.Get("Tools:DescriptionRepairBadTweaks"), Category = "Latency & Input", DownloadUrl = "https://github.com/zoicware/RepairBadTweaks" },
 
             // OSINT and security
+            new ExternalTool { Name = "SynthID Detector", Description = L.Get("Tools:DescriptionSynthIdDetector"), Category = "OSINT & Security", DownloadUrl = "https://synthid.com/", LinkActionKey = "Tools:OpenWebsite" },
+            new ExternalTool { Name = "torlink", Description = L.Get("Tools:DescriptionTorlink"), Category = "OSINT & Security", DownloadUrl = "https://github.com/baairon/torlink", LinkActionKey = "Tools:OpenProject" },
+            new ExternalTool { Name = "Wiretap", Description = L.Get("Tools:DescriptionWiretap"), Category = "OSINT & Security", DownloadUrl = "https://github.com/aixisstudio/Wiretap", LinkActionKey = "Tools:OpenProject", ReleasesUrl = "https://github.com/aixisstudio/Wiretap/releases" },
             new ExternalTool { Name = "WPD", Description = L.Get("Tools:DescriptionWPD"), Category = "OSINT & Security", DownloadUrl = "https://wpd.app/" },
             new ExternalTool { Name = "TapMap", Description = L.Get("Tools:DescriptionTapMap"), Category = "OSINT & Security", WingetId = "TipTeknologiiPraksisAS.TapMap" },
             new ExternalTool { Name = "SecurityToolkit", Description = L.Get("Tools:DescriptionSecurityToolkit"), Category = "OSINT & Security", DownloadUrl = "https://github.com/kobasky17/SecurityToolkit" },

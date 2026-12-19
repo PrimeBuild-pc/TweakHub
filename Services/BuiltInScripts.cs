@@ -139,7 +139,7 @@ foreach ($command in $commands) {
 }
 ",
             "component-cleanup" => @"
-& DISM.exe /Online /Cleanup-Image /StartComponentCleanup
+& DISM.exe " + CleanupService.ComponentCleanupArguments + @"
 if ($LASTEXITCODE -ne 0) { throw ""DISM failed with exit code $LASTEXITCODE"" }
 ",
             // The caller's temp folder: a standard user elevates as another account, whose GetTempPath is not theirs.
@@ -163,7 +163,7 @@ function Clear-Folder([string]$path) {
 foreach ($folder in @($userTemp, (Join-Path $env:SystemRoot 'Temp')) | Select-Object -Unique) {
     if (Test-Path -LiteralPath $folder) { Clear-Folder $folder }
 }
-Delete-DeliveryOptimizationCache -Force -ErrorAction SilentlyContinue
+" + CleanupService.DeliveryDeleteCommand + @" -Force -ErrorAction SilentlyContinue
 'Freed {0:N1} MB of temporary files. Files in use or newer than one day were kept.' -f ($script:freed / 1MB)
 ",
             // Caches the GPU driver rebuilds on its own; files a running game holds open are skipped.
@@ -451,10 +451,36 @@ if ($notes.Count) { ""Deductions: $($notes -join ', ')"" }
 ",
             "remove-windows-ai" => @"
 $ErrorActionPreference = 'Stop'
+function Get-AiSettingsVisibility($Current) {
+    if ($null -eq $Current -or ($Current -is [string] -and $Current.Length -eq 0)) { return 'hide:aicomponents' }
+    if ($Current -isnot [string] -or $Current -notmatch '^(hide|showonly):') { return $null }
+
+    $prefix = $Matches[1]
+    $entries = @($Current.Substring($prefix.Length + 1).Split(';') | Where-Object { $_ -ne '' })
+    $hasAi = @($entries | Where-Object { $_.Trim() -eq 'aicomponents' }).Count -gt 0
+    if ($prefix -eq 'hide') {
+        if ($hasAi) { return $Current }
+        if ($entries.Count -eq 0) { return $prefix + ':aicomponents' }
+        return $Current.TrimEnd(';') + ';aicomponents'
+    }
+    if ($entries.Count -eq 0) { return $null }
+    if (-not $hasAi) { return $Current }
+    $others = @($entries | Where-Object { $_.Trim() -ne 'aicomponents' })
+    if ($others.Count -eq 0) { return $null }
+    return $prefix + ':' + ($others -join ';')
+}
+
 $policyPath = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer'
-# New-Item -Force on an existing key deletes its values and subkeys: create the key only when it is missing.
-if (-not (Test-Path $policyPath)) { New-Item $policyPath -Force | Out-Null }
-New-ItemProperty $policyPath -Name SettingsPageVisibility -PropertyType String -Value 'hide:aicomponents' -Force | Out-Null
+$policyKey = Get-Item -LiteralPath $policyPath -ErrorAction SilentlyContinue
+$currentVisibility = if ($policyKey) { $policyKey.GetValue('SettingsPageVisibility') }
+$visibility = Get-AiSettingsVisibility $currentVisibility
+if ($null -eq $visibility) {
+    Write-Warning 'Settings page visibility was left unchanged because the current policy could not be merged.'
+} elseif ($visibility -cne $currentVisibility) {
+    # New-Item -Force on an existing key deletes its values and subkeys: create the key only when it is missing.
+    if (-not (Test-Path -LiteralPath $policyPath)) { New-Item -Path $policyPath -Force | Out-Null }
+    New-ItemProperty -LiteralPath $policyPath -Name SettingsPageVisibility -PropertyType String -Value $visibility -Force | Out-Null
+}
 $notepadPath = 'HKLM:\SOFTWARE\Policies\WindowsNotepad'
 if (-not (Test-Path $notepadPath)) { New-Item $notepadPath -Force | Out-Null }
 New-ItemProperty $notepadPath -Name DisableAIFeatures -PropertyType DWord -Value 1 -Force | Out-Null

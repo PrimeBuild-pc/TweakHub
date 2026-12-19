@@ -76,6 +76,10 @@ public class ShortcutServiceTests
         }));
     }
 
+    [TestCase("SynthID Detector", "https://synthid.com/", "OSINT & Security")]
+    [TestCase("torlink", "https://github.com/baairon/torlink", "OSINT & Security")]
+    [TestCase("Wiretap", "https://github.com/aixisstudio/Wiretap", "OSINT & Security")]
+    [TestCase("KeyTweak", "https://web.archive.org/web/20130921174202id_/http://webpages.charter.net/krumsick/KeyTweak_install.exe", "Latency & Input")]
     [TestCase("WPD", "https://wpd.app/", "OSINT & Security")]
     [TestCase("TapMap", "", "OSINT & Security", "TipTeknologiiPraksisAS.TapMap")]
     [TestCase("SecurityToolkit", "https://github.com/kobasky17/SecurityToolkit", "OSINT & Security")]
@@ -151,6 +155,21 @@ public class ShortcutServiceTests
             Assert.That(tool.RequiresAdministrator, Is.False);
             Assert.That(tool.IsCustom, Is.False);
             Assert.That(tool.Description, Is.Not.Empty.And.Not.StartWith("Description"));
+        });
+    }
+
+    [Test]
+    public void WiretapProvidesProjectAndReleaseLinks()
+    {
+        ShortcutService.Instance.Initialize();
+        var tool = ShortcutService.Instance.ExternalTools.Single(entry => entry.Name == "Wiretap");
+        var item = new ExternalToolsPage.ToolItem(tool, _ => { }, null, false);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(tool.ReleasesUrl, Is.EqualTo("https://github.com/aixisstudio/Wiretap/releases"));
+            Assert.That(item.ActionText, Is.EqualTo(TweakHub.Localization.L.Get("Tools:OpenProject")));
+            Assert.That(item.SecondaryAction, Is.EqualTo(TweakHub.Localization.L.Get("Tools:OpenReleases")));
         });
     }
 
