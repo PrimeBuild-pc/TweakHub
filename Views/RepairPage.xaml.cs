@@ -12,6 +12,9 @@ namespace TweakHub.Views;
 
 public partial class RepairPage : Page
 {
+    private void Diagnostics_Click(object sender, RoutedEventArgs e) =>
+        new Dialogs.DiagnosticsWorkshopWindow(Window.GetWindow(this), initial: "Diagnostics").ShowDialog();
+
     private readonly DispatcherTimer _timer = new() { Interval = PoolDiagnostics.Interval };
     private readonly Stopwatch _clock = new();
     private readonly List<PoolSample> _samples = [];

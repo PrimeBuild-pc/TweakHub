@@ -12,6 +12,12 @@ public partial class LinkCheckView : UserControl
 
     public LinkCheckView() => InitializeComponent();
 
+    private void GpuSession_Click(object sender, RoutedEventArgs e) =>
+        new GpuWorkshopWindow(Window.GetWindow(this)).ShowDialog();
+
+    private void Firmware_Click(object sender, RoutedEventArgs e) =>
+        new DiagnosticsWorkshopWindow(Window.GetWindow(this), initial: "Firmware").ShowDialog();
+
     private async void Scan_Click(object sender, RoutedEventArgs e) => await ScanAsync();
     private async void ReportReading_Click(object sender, RoutedEventArgs e) =>
         await ReadingReportDialog.ExportAsync((Button)sender, "Connections", _report?.ExportData());

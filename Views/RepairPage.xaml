@@ -13,7 +13,10 @@
 
             <TextBlock Text="{loc:Loc Repair:Overview}" Style="{StaticResource SectionTitleStyle}"/>
             <TextBlock x:Name="Overview" Style="{StaticResource ValueTextStyle}" Margin="0,0,0,8"/>
-            <Button Content="{loc:Loc Repair:Refresh}" Click="Refresh_Click" HorizontalAlignment="Left"/>
+            <WrapPanel>
+                <Button Content="{loc:Loc Repair:Refresh}" Click="Refresh_Click" Margin="0,0,8,6"/>
+                <Button Content="{loc:Loc Workshop:Diagnostics}" Click="Diagnostics_Click" Margin="0,0,8,6"/>
+            </WrapPanel>
 
             <TextBlock Text="{loc:Loc Repair:Session}" Style="{StaticResource SectionTitleStyle}" Margin="0,24,0,8"/>
             <TextBlock Text="{loc:Loc Repair:Instructions}" Style="{StaticResource ValueTextStyle}"/>
