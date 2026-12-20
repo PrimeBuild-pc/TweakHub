@@ -19,6 +19,7 @@ internal class WorkshopWindow : Window
         ShowInTaskbar = Owner is null;
         WindowStartupLocation = owner?.IsLoaded == true ? WindowStartupLocation.CenterOwner : WindowStartupLocation.CenterScreen;
         Title = T(title);
+        System.Windows.Automation.AutomationProperties.SetName(Report, Title);
         Width = 780;
         Height = 560;
         MinWidth = 480;

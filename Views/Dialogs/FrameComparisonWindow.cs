@@ -66,6 +66,7 @@ internal sealed class FrameComparisonWindow : WorkshopWindow
         var row = new DockPanel { Margin = new Thickness(0, 0, 0, 6) };
         Actions.Children.Add(row);
         var box = new TextBox { MaxLength = 200 };
+        System.Windows.Automation.AutomationProperties.SetName(box, T(key));
         var label = new Label { Content = T(key), Width = 140, Target = box };
         DockPanel.SetDock(label, Dock.Left);
         row.Children.Add(label);
