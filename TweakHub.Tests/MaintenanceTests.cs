@@ -81,6 +81,31 @@ public class MaintenanceTests
     }
 
     [Test]
+    public void ReviewDetailsRequireAnExplicitConfirmation()
+    {
+        if (Application.Current is null)
+        {
+            var app = new App();
+            app.InitializeComponent();
+            app.ShutdownMode = ShutdownMode.OnExplicitShutdown;
+        }
+        var dialog = new TweakHub.Views.Dialogs.AppDialogWindow("Preview", "Review the items", "Clean", "Cancel",
+            TweakHub.Views.Dialogs.DialogKind.Warning);
+        var details = new ListBox { ItemsSource = new[] { "example.tmp" } };
+        try
+        {
+            dialog.SetReviewDetails(details);
+            Assert.Multiple(() =>
+            {
+                Assert.That(((ContentPresenter)dialog.FindName("ReviewDetails")).Content, Is.SameAs(details));
+                Assert.That(((Button)dialog.FindName("PrimaryButton")).IsDefault, Is.False);
+                Assert.That(((Button)dialog.FindName("SecondaryButton")).IsCancel, Is.True);
+            });
+        }
+        finally { dialog.Close(); }
+    }
+
+    [Test]
     public async Task GeneratedMaintenanceScriptsParseWithoutExecutingThem()
     {
         foreach (var script in new[] { HibernationService.BuildScript(new(1, 2, 75)),

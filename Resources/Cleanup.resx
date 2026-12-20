@@ -7,6 +7,8 @@
   <data name="Title" xml:space="preserve"><value>Cleanup</value></data>
   <data name="Scan" xml:space="preserve"><value>Quick scan</value></data>
   <data name="CleanSelected" xml:space="preserve"><value>Clean selected</value></data>
+  <data name="PreviewCleanup" xml:space="preserve"><value>Preview cleanup</value></data>
+  <data name="PreviewItems" xml:space="preserve"><value>Items selected for removal</value></data>
   <data name="StorageRecommendations" xml:space="preserve"><value>Cleanup recommendations</value></data>
   <data name="SavePreferences" xml:space="preserve"><value>Save selection</value></data>
   <data name="Components" xml:space="preserve"><value>Windows component store</value></data>
@@ -16,7 +18,7 @@
   <data name="OriginalOutput" xml:space="preserve"><value>Original DISM output</value></data>
   <data name="Review" xml:space="preserve"><value>Scan complete. Check your selection.</value></data>
   <data name="ScanCanceled" xml:space="preserve"><value>Scan canceled. Run a new scan to clean.</value></data>
-  <data name="ConfirmClean" xml:space="preserve"><value>Permanently remove eligible items from these categories?{0}{1}</value></data>
+  <data name="ConfirmClean" xml:space="preserve"><value>Confirm to permanently remove these items. Files that change after the scan will be skipped.</value></data>
   <data name="Cleaning" xml:space="preserve"><value>Cleaning selected categories…</value></data>
   <data name="CleanFinished" xml:space="preserve"><value>Cleanup finished. Run a new scan before cleaning again.</value></data>
   <data name="AnalyzeAgain" xml:space="preserve"><value>Run a new component analysis before cleaning.</value></data>
@@ -26,7 +28,7 @@
   <data name="SettingsUnavailable" xml:space="preserve"><value>Windows could not open cleanup recommendations on this device.</value></data>
   <data name="PreferencesSaved" xml:space="preserve"><value>Category preferences saved.</value></data>
   <data name="Unknown" xml:space="preserve"><value>Unavailable</value></data>
-  <data name="CacheEstimate" xml:space="preserve"><value>Windows manages this cache and its reported payload sizes do not establish recoverable space.</value></data>
+  <data name="CacheEstimate" xml:space="preserve"><value>Windows manages the Delivery Optimization cache. The amount of disk space it can free is unknown.</value></data>
   <data name="ExecutionResult" xml:space="preserve"><value>{0}. Completed: {1:N0}. Skipped: {2:N0}. Failed: {3:N0}.</value></data>
   <data name="Reason" xml:space="preserve"><value>{0:N0} {1}</value></data>
   <data name="SpaceChange" xml:space="preserve"><value>Free space change: {0}</value></data>
@@ -74,6 +76,7 @@
   <data name="Candidates" xml:space="preserve"><value>{0:N0} candidates</value></data>
   <data name="SelectionSize" xml:space="preserve"><value>Selected · {0}</value></data>
   <data name="SelectionSummary" xml:space="preserve"><value>Selected · {0} estimated · {1:N0} items</value></data>
+  <data name="SelectionSummaryUnknown" xml:space="preserve"><value>Selected · space estimate unavailable · {0:N0} items</value></data>
   <data name="SelectionPartial" xml:space="preserve"><value>Selected · {0} · partial estimate · {1:N0} items</value></data>
   <data name="EstimateHint" xml:space="preserve"><value>Estimates add up file sizes. The space Windows frees may differ.</value></data>
 </root>
