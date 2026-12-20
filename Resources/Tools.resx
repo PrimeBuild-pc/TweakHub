@@ -1241,4 +1241,45 @@ This may be due to insufficient permissions or the target application not being 
   <data name="DownloadFromPublisher" xml:space="preserve">
     <value>Download</value>
   </data>
+  <data name="InstallAndOpen" xml:space="preserve">
+    <value>Install and open</value>
+  </data>
+  <data name="ManagedContinue" xml:space="preserve">
+    <value>Continue</value>
+  </data>
+  <data name="ManagedConfirmInstall" xml:space="preserve">
+    <value>Confirm installation</value>
+  </data>
+  <data name="ManagedConfirmDetails" xml:space="preserve">
+    <value>{0}
+
+Confirm to start the download and installation.</value>
+  </data>
+  <data name="ManagedTorlinkDetails" xml:space="preserve">
+    <value>Install {0} from npm in your TweakHub tools folder and open it in a terminal. {1}</value>
+  </data>
+  <data name="ManagedNodeInstall" xml:space="preserve">
+    <value>WinGet will install Node.js LTS and may request administrator permission.</value>
+  </data>
+  <data name="ManagedNodePresent" xml:space="preserve">
+    <value>A compatible version of Node.js and npm is available.</value>
+  </data>
+  <data name="ManagedWiretapDetails" xml:space="preserve">
+    <value>Download the verified Wiretap {0} installer from GitHub and open the desktop app after setup. Windows may request administrator permission. Packet capture requires Npcap, which is installed separately.</value>
+  </data>
+  <data name="ManagedNodeMissing" xml:space="preserve">
+    <value>Node.js 22 or later with npm is required. WinGet could not install or locate it.</value>
+  </data>
+  <data name="ManagedInstallFailed" xml:space="preserve">
+    <value>The installation failed or was cancelled. Open the official project for help or retry.</value>
+  </data>
+  <data name="ManagedOpenFailed" xml:space="preserve">
+    <value>Installation succeeded, but the tool could not be opened. You can try Open again.</value>
+  </data>
+  <data name="ManagedUacCancelled" xml:space="preserve">
+    <value>Windows permission was declined. Setup was cancelled.</value>
+  </data>
+  <data name="ManagedOpened" xml:space="preserve">
+    <value>Opened {0}.</value>
+  </data>
 </root>

@@ -259,6 +259,19 @@
                                                                 </Style>
                                                             </Button.Style>
                                                         </Button>
+                                                        <Button Click="ManagedReleases_Click" Margin="0,4,0,0"
+                                                                Content="{loc:Loc Tools:OpenReleases}">
+                                                            <Button.Style>
+                                                                <Style TargetType="Button" BasedOn="{StaticResource ToolSubtleButtonStyle}">
+                                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding HasManagedReleaseLink}" Value="True">
+                                                                            <Setter Property="Visibility" Value="Visible"/>
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </Button.Style>
+                                                        </Button>
                                                     </StackPanel>
                                                 </Grid>
                                             </Border>
