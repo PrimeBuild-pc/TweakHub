@@ -252,6 +252,15 @@ namespace TweakHub.Views
             }
         }
 
+        private void FrameComparison_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is Button { DataContext: Playbook playbook })
+                new FrameComparisonWindow(Window.GetWindow(this), playbook).ShowDialog();
+        }
+
+        private void WorkshopHistory_Click(object sender, RoutedEventArgs e) =>
+            new WorkshopHistoryWindow(Window.GetWindow(this)).ShowDialog();
+
         private void NewPlaybook_Click(object sender, RoutedEventArgs e) => EditPlaybook(null, detect: false);
 
         private void CapturePlaybook_Click(object sender, RoutedEventArgs e) => EditPlaybook(null, detect: true);

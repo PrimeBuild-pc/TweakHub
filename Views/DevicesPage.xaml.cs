@@ -14,6 +14,12 @@ public partial class DevicesPage : Page
         };
     }
 
+    internal void OpenStorage() => Tabs.SelectedItem = StorageTab;
+    internal void OpenLinks() => Tabs.SelectedItem = LinksTab;
+
+    private void InputTests_Click(object sender, RoutedEventArgs e) =>
+        new Dialogs.InputWorkshopWindow(Window.GetWindow(this)).ShowDialog();
+
     private async void Tabs_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         if (!ReferenceEquals(e.OriginalSource, Tabs) || Tabs.SelectedItem is not TabItem tab) return;

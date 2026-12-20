@@ -36,7 +36,7 @@ public partial class WindowsInventoryView : UserControl
         switch (kind)
         {
             case WindowsInventoryKind.Storage:
-                CompressButton.Visibility = DecompressButton.Visibility = Visibility.Visible;
+                CompressButton.Visibility = DecompressButton.Visibility = DiskHealthButton.Visibility = Visibility.Visible;
                 break;
             case WindowsInventoryKind.Graphics:
                 SettingsButton.Content = L.Get("Devices:InventoryGraphicsSettings");
@@ -52,6 +52,9 @@ public partial class WindowsInventoryView : UserControl
                 break;
         }
     }
+
+    private void DiskHealth_Click(object sender, RoutedEventArgs e) =>
+        new DiagnosticsWorkshopWindow(Window.GetWindow(this), initial: "DiskHealth").ShowDialog();
 
     private async void Refresh_Click(object sender, RoutedEventArgs e) => await RefreshAsync();
 
