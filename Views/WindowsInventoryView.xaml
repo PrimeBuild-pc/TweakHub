@@ -15,6 +15,8 @@
             <TextBlock x:Name="DescriptionText" TextWrapping="Wrap" Margin="0,0,0,8"
                        Style="{StaticResource PageSubtitleTextStyle}"/>
             <WrapPanel x:Name="Actions">
+                <Button x:Name="DiskHealthButton" Content="{loc:Loc Workshop:DiskHealth}" Click="DiskHealth_Click"
+                        Margin="0,0,8,6" Visibility="Collapsed"/>
                 <Button x:Name="RefreshButton" Content="{loc:Loc Devices:InventoryRefresh}" Click="Refresh_Click" Margin="0,0,8,6"/>
                 <Button x:Name="CompressButton" Content="{loc:Loc Devices:InventoryCompress}" Click="Compress_Click" Margin="0,0,8,6" Visibility="Collapsed"/>
                 <Button x:Name="DecompressButton" Content="{loc:Loc Devices:InventoryDecompress}" Click="Decompress_Click" Margin="0,0,8,6" Visibility="Collapsed"/>

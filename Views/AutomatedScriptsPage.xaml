@@ -125,6 +125,8 @@
                     <StackPanel x:Name="RowActions" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                         <Button Content="{loc:Loc Scripts:Run}" Style="{StaticResource ScriptRunButtonStyle}" Margin="0,0,8,0"
                                 AutomationProperties.Name="{loc:Loc Scripts:Run}" Click="RunPlaybook_Click"/>
+                        <Button Content="{loc:Loc Workshop:Frames}" Style="{StaticResource SecondaryButtonStyle}"
+                                Margin="0,0,8,0" Click="FrameComparison_Click"/>
                         <Button Content="{loc:Loc Scripts:AutomatedScriptsPageEdit}" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,0"
                                 AutomationProperties.Name="{loc:Loc Scripts:AutomatedScriptsPageEdit}" Click="EditPlaybook_Click"/>
                         <Button Content="{loc:Loc Scripts:ExportPlaybook}" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,0"
@@ -240,6 +242,8 @@
                         <TextBlock Text="{loc:Loc Scripts:PlaybooksDescription}" Style="{StaticResource DescriptionTextStyle}"/>
                     </StackPanel>
                     <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Bottom" Margin="16,0,0,0">
+                        <Button Content="{loc:Loc Workshop:History}" Style="{StaticResource ScriptActionStyle}"
+                                Click="WorkshopHistory_Click" Margin="0,0,8,0"/>
                         <Button Style="{StaticResource ScriptActionStyle}" Click="CapturePlaybook_Click" Margin="0,0,8,0"
                                 AutomationProperties.Name="{loc:Loc Scripts:PlaybookFromSystem}"
                                 ToolTip="{loc:Loc Scripts:PlaybookFromSystemHint}">
