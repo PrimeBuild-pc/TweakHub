@@ -117,6 +117,7 @@
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <ComboBox x:Name="AddKindBox" Style="{StaticResource FluentDropDownStyle}" Width="170" SelectionChanged="AddKind_SelectionChanged" Margin="0,0,8,0"
                           AutomationProperties.Name="{loc:Loc Scripts:PlaybookAddStep}"/>
@@ -129,6 +130,9 @@
                         <TextBlock Text="{loc:Loc Scripts:Add}"/>
                     </StackPanel>
                 </Button>
+                <Button x:Name="WingetSearchButton" Grid.Column="4" Click="WingetSearch_Click"
+                        Content="{loc:Loc Scripts:PlaybookWingetSearch}" Style="{StaticResource SecondaryButtonStyle}"
+                        Margin="8,0,0,0" Visibility="Collapsed"/>
             </Grid>
 
         </Grid>

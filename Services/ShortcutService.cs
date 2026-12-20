@@ -271,6 +271,7 @@ public sealed class ShortcutService
             new ExternalTool { Name = "TestDisk & PhotoRec", Description = L.Get("Tools:DescriptionRecoverPartitionsAndFilesFromDamagedMedia"), Category = "Recovery & Forensics", WingetId = "CGSecurity.TestDisk" },
             new ExternalTool { Name = "Sergei Strelec WinPE", Description = L.Get("Tools:DescriptionSergeiStrelec"), Category = "Recovery & Forensics", DownloadUrl = "https://sergeistrelec.name/winpe-10-8-sergei-strelec-english/" },
             new ExternalTool { Name = "Hiren's BootCD PE", Description = L.Get("Tools:DescriptionHirensBootCD"), Category = "Recovery & Forensics", DownloadUrl = "https://www.hirensbootcd.org/" },
+            new ExternalTool { Name = "FTK Imager", Description = L.Get("Tools:DescriptionFtkImager"), Category = "Recovery & Forensics", DownloadUrl = "https://www.exterro.com/digital-forensics-software/ftk-imager" },
             new ExternalTool { Name = "Autopsy", Description = L.Get("Tools:DescriptionOpenSourceDigitalForensicsPlatform"), Category = "Recovery & Forensics", DownloadUrl = "https://www.autopsy.com/download/" },
 
             // Latency and input

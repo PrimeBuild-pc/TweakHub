@@ -11,6 +11,23 @@ namespace TweakHub.Services
 {
     public sealed record ToolProgress(string ToolName, int Percentage, string Message, bool IsCompleted = false, bool Success = false);
     internal sealed class WingetWaitException(string message) : Exception(message) { }
+    internal sealed class WingetInventory
+    {
+        private readonly Dictionary<string, HashSet<string>> _bySource = new(StringComparer.OrdinalIgnoreCase);
+        internal HashSet<string> Ids { get; } = new(StringComparer.OrdinalIgnoreCase);
+
+        internal void Add(string id, string? source)
+        {
+            Ids.Add(id);
+            if (string.IsNullOrEmpty(source)) return;
+            if (!_bySource.TryGetValue(source, out var ids))
+                _bySource.Add(source, ids = new HashSet<string>(StringComparer.OrdinalIgnoreCase));
+            ids.Add(id);
+        }
+
+        public bool Contains(string id, string? source = null) =>
+            source is null ? Ids.Contains(id) : _bySource.TryGetValue(source, out var ids) && ids.Contains(id);
+    }
 
     public class ToolDownloadService
     {
@@ -18,10 +35,11 @@ namespace TweakHub.Services
 
         private ToolDownloadService() { }
 
-        public Task<bool> InstallWithWinget(ExternalTool tool, IProgress<ToolProgress>? progress = null) =>
-            !SafeWingetId.IsMatch(tool.WingetId)
+        public Task<bool> InstallWithWinget(ExternalTool tool, IProgress<ToolProgress>? progress = null, string? source = null) =>
+            !SafeWingetId.IsMatch(tool.WingetId) || source is not (null or WingetCatalog.Source)
                 ? Task.FromResult(false)
-                : RunWinget(tool, $"install --id \"{tool.WingetId}\" --exact --accept-source-agreements --accept-package-agreements", "installation", progress);
+                : RunWinget(tool, $"install --id \"{tool.WingetId}\" --exact --accept-source-agreements --accept-package-agreements"
+                    + (source is null ? string.Empty : $" --source {WingetCatalog.Source}"), "installation", progress);
 
         public Task<bool> UninstallWithWinget(ExternalTool tool, IProgress<ToolProgress>? progress = null) =>
             !SafeWingetId.IsMatch(tool.WingetId) ? Task.FromResult(false) : RunWinget(
@@ -58,7 +76,10 @@ namespace TweakHub.Services
         /// Winget package ids installed on this PC, or null when winget cannot answer. `winget export` maps what is
         /// installed (including apps installed by hand) to catalog ids in one call, instead of one `winget list` per tool.
         /// </summary>
-        public async Task<HashSet<string>?> GetInstalledWingetIdsAsync()
+        public async Task<HashSet<string>?> GetInstalledWingetIdsAsync() =>
+            (await GetInstalledWingetInventoryAsync())?.Ids;
+
+        internal async Task<WingetInventory?> GetInstalledWingetInventoryAsync(bool acceptSourceAgreements = true)
         {
             var file = Path.Combine(AppDataPath.TemporaryDirectory, $"tweakhub-winget-{Guid.NewGuid():N}.json");
             try
@@ -67,7 +88,8 @@ namespace TweakHub.Services
                 using var process = Process.Start(new ProcessStartInfo
                 {
                     FileName = SystemTools.Winget,
-                    Arguments = $"export -o \"{file}\" --accept-source-agreements --disable-interactivity",
+                    Arguments = $"export -o \"{file}\" --disable-interactivity"
+                        + (acceptSourceAgreements ? " --accept-source-agreements" : string.Empty),
                     UseShellExecute = false,
                     RedirectStandardOutput = true,
                     RedirectStandardError = true,
@@ -86,7 +108,7 @@ namespace TweakHub.Services
                     await process.WaitForExitAsync();
                     return null;
                 }
-                return process.ExitCode == 0 && File.Exists(file) ? ParseExport(await File.ReadAllTextAsync(file)) : null;
+                return process.ExitCode == 0 && File.Exists(file) ? ParseInventory(await File.ReadAllTextAsync(file)) : null;
             }
             catch (Exception ex)
             {
@@ -99,19 +121,25 @@ namespace TweakHub.Services
             }
         }
 
-        internal static HashSet<string> ParseExport(string json)
+        internal static HashSet<string> ParseExport(string json) => ParseInventory(json).Ids;
+
+        internal static WingetInventory ParseInventory(string json)
         {
-            var ids = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            var inventory = new WingetInventory();
             using var document = JsonDocument.Parse(json);
             var sources = document.RootElement.GetProperty("Sources");
             foreach (var source in sources.EnumerateArray())
             {
                 if (!source.TryGetProperty("Packages", out var packages)) continue;
+                var name = source.TryGetProperty("SourceDetails", out var details) &&
+                           details.ValueKind == JsonValueKind.Object &&
+                           details.TryGetProperty("Name", out var nameElement) &&
+                           nameElement.ValueKind == JsonValueKind.String ? nameElement.GetString() : null;
                 foreach (var package in packages.EnumerateArray())
                     if (package.TryGetProperty("PackageIdentifier", out var id) && id.GetString() is { Length: > 0 } value)
-                        ids.Add(value);
+                        inventory.Add(value, name);
             }
-            return ids;
+            return inventory;
         }
 
         public async Task<bool> DownloadOrOpenTool(ExternalTool tool, IProgress<ToolProgress>? progress = null)

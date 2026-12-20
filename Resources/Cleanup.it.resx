@@ -5,18 +5,16 @@
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
   <data name="Title" xml:space="preserve"><value>Pulizia</value></data>
-  <data name="Intro" xml:space="preserve"><value>Esamina file temporanei e cache prima di scegliere cosa rimuovere. Le stime usano la dimensione dei file. Le variazioni dello spazio libero riflettono anche le attività di Windows e delle altre app.</value></data>
   <data name="Scan" xml:space="preserve"><value>Scansione rapida</value></data>
   <data name="CleanSelected" xml:space="preserve"><value>Pulisci selezione</value></data>
-  <data name="StorageRecommendations" xml:space="preserve"><value>Consigli di pulizia di Windows</value></data>
-  <data name="SavePreferences" xml:space="preserve"><value>Salva preferenze categorie</value></data>
+  <data name="StorageRecommendations" xml:space="preserve"><value>Consigli di pulizia</value></data>
+  <data name="SavePreferences" xml:space="preserve"><value>Salva selezione</value></data>
   <data name="Components" xml:space="preserve"><value>Archivio componenti di Windows</value></data>
   <data name="ComponentHint" xml:space="preserve"><value>Analizza l’archivio componenti separatamente. La pulizia può richiedere più tempo e rimuove subito le versioni sostituite dei componenti, senza il periodo di attesa dell’attività pianificata. È richiesta l’autorizzazione di un amministratore.</value></data>
   <data name="Analyze" xml:space="preserve"><value>Analizza come amministratore</value></data>
   <data name="CleanComponents" xml:space="preserve"><value>Pulisci componenti</value></data>
   <data name="OriginalOutput" xml:space="preserve"><value>Output originale di DISM</value></data>
-  <data name="Scanning" xml:space="preserve"><value>Scansione dei percorsi previsti in corso…</value></data>
-  <data name="Review" xml:space="preserve"><value>Esamina l’anteprima e seleziona le categorie da pulire.</value></data>
+  <data name="Review" xml:space="preserve"><value>Scansione completata. Verifica la selezione.</value></data>
   <data name="ScanCanceled" xml:space="preserve"><value>Scansione annullata. Avvia una nuova scansione per procedere con la pulizia.</value></data>
   <data name="ConfirmClean" xml:space="preserve"><value>Rimuovere definitivamente gli elementi idonei di queste categorie?{0}{1}</value></data>
   <data name="Cleaning" xml:space="preserve"><value>Pulizia delle categorie selezionate in corso…</value></data>
@@ -28,12 +26,10 @@
   <data name="SettingsUnavailable" xml:space="preserve"><value>Windows non è riuscito ad aprire i consigli di pulizia su questo dispositivo.</value></data>
   <data name="PreferencesSaved" xml:space="preserve"><value>Preferenze delle categorie salvate.</value></data>
   <data name="Unknown" xml:space="preserve"><value>Non disponibile</value></data>
-  <data name="Preview" xml:space="preserve"><value>Anteprima: {0:N0} elementi idonei. Dimensione stimata: {1}.</value></data>
   <data name="CacheEstimate" xml:space="preserve"><value>La cache è gestita da Windows. La dimensione dei contenuti riportata non indica lo spazio recuperabile.</value></data>
   <data name="ExecutionResult" xml:space="preserve"><value>{0}. Completati: {1:N0}. Saltati: {2:N0}. Non riusciti: {3:N0}.</value></data>
   <data name="Reason" xml:space="preserve"><value>{0:N0} {1}</value></data>
-  <data name="FreeSpace" xml:space="preserve"><value>{0} Spazio libero: {1}.</value></data>
-  <data name="SpaceChange" xml:space="preserve"><value>Variazione osservata: {0}.</value></data>
+  <data name="SpaceChange" xml:space="preserve"><value>Variazione spazio libero: {0}</value></data>
   <data name="Unexpected" xml:space="preserve"><value>Risultati inattesi o illeggibili.</value></data>
   <data name="UserTemp" xml:space="preserve"><value>File temporanei del tuo account</value></data>
   <data name="UserTempHint" xml:space="preserve"><value>Cartella Temp locale dell’utente connesso. Conserva i file recenti e i log diagnostici riconoscibili.</value></data>
@@ -61,4 +57,23 @@
   <data name="CacheFailed" xml:space="preserve"><value>Windows non ha confermato la pulizia della cache.</value></data>
   <data name="ServicingBusy" xml:space="preserve"><value>È già in corso la manutenzione dei componenti di Windows.</value></data>
   <data name="ComponentVerificationFailed" xml:space="preserve"><value>La pulizia è stata eseguita, ma DISM non ha potuto verificare l’archivio componenti al termine. Avvia un’altra analisi per controllare il risultato.</value></data>
+  <data name="Disks" xml:space="preserve"><value>Dischi locali</value></data>
+  <data name="ReadingDisks" xml:space="preserve"><value>Lettura dello spazio disco…</value></data>
+  <data name="DiskUsage" xml:space="preserve"><value>{0} usati · {1} liberi · {2} totali</value></data>
+  <data name="SpaceChangeHint" xml:space="preserve"><value>Variazione dello spazio libero durante la pulizia, incluse le attività di altre app.</value></data>
+  <data name="Presets" xml:space="preserve"><value>Preset</value></data>
+  <data name="PresetTemp" xml:space="preserve"><value>Temporanei</value></data>
+  <data name="PresetShaders" xml:space="preserve"><value>Cache shader</value></data>
+  <data name="PresetAll" xml:space="preserve"><value>Tutte le categorie</value></data>
+  <data name="PresetSaved" xml:space="preserve"><value>Selezione salvata</value></data>
+  <data name="Categories" xml:space="preserve"><value>Categorie</value></data>
+  <data name="Details" xml:space="preserve"><value>Dettagli</value></data>
+  <data name="Tools" xml:space="preserve"><value>Strumenti di Windows</value></data>
+  <data name="Ready" xml:space="preserve"><value>Avvia la scansione per trovare file e cache rimovibili.</value></data>
+  <data name="ScanProgress" xml:space="preserve"><value>Scansione · {0}/{1} categorie</value></data>
+  <data name="Candidates" xml:space="preserve"><value>{0:N0} elementi idonei</value></data>
+  <data name="SelectionSize" xml:space="preserve"><value>Selezione · {0}</value></data>
+  <data name="SelectionSummary" xml:space="preserve"><value>Selezione · {0} stimati · {1:N0} elementi</value></data>
+  <data name="SelectionPartial" xml:space="preserve"><value>Selezione · {0} · stima parziale · {1:N0} elementi</value></data>
+  <data name="EstimateHint" xml:space="preserve"><value>La stima somma le dimensioni dei file. Lo spazio liberato su disco può variare.</value></data>
 </root>

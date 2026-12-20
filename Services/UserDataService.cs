@@ -52,12 +52,12 @@ public sealed class UserDataService
     internal string LegacyPendingRestartsFile => _pendingRestartsFile;
     internal string UndoDirectory => AppDataPath.GetUndoPath(DataDirectory);
 
-    private UserDataService() : this(AppDataPath.BasePath) { }
+    private UserDataService() : this(AppDataPath.BasePath, createDirectory: false) { }
 
-    internal UserDataService(string dataDirectory)
+    internal UserDataService(string dataDirectory, bool createDirectory = true)
     {
         DataDirectory = dataDirectory;
-        Directory.CreateDirectory(dataDirectory);
+        if (createDirectory) Directory.CreateDirectory(dataDirectory);
         _favoritesFile = Path.Combine(dataDirectory, "favorites.json");
         _favoriteTweaksFile = Path.Combine(dataDirectory, "favorite-tweaks.json");
         _favoriteScriptsFile = Path.Combine(dataDirectory, "favorite-scripts.json");
@@ -436,8 +436,14 @@ public sealed class UserDataService
             step.Data ??= string.Empty;
             if (!IsStableId(step.Id) || step.Name.Length is < 1 or > 100 || !Enum.IsDefined(step.Type))
                 throw new InvalidDataException(L.Get("Scripts:PlaybookInvalid"));
-            if (step.Type == PlaybookStepType.Winget) ValidateWingetId(step.WingetId);
-            else if (step.ReferenceId.Length == 0) throw new InvalidDataException(L.Get("Scripts:PlaybookInvalid"));
+            if (step.Type == PlaybookStepType.Winget)
+            {
+                ValidateWingetId(step.WingetId);
+                if (step.WingetSource is not (null or WingetCatalog.Source))
+                    throw new InvalidDataException(L.Get("Scripts:PlaybookInvalid"));
+            }
+            else if (step.ReferenceId.Length == 0 || step.WingetSource is not null)
+                throw new InvalidDataException(L.Get("Scripts:PlaybookInvalid"));
             PlaybookService.ValidateStepData(step);
         }
         EnsureUnique(playbook.Steps.Select(step => step.Id));

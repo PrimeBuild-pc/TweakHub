@@ -7,6 +7,15 @@ namespace TweakHub.Services;
 internal static class JsonStore
 {
     private static readonly JsonSerializerOptions Indented = new() { WriteIndented = true };
+    private static readonly AsyncLocal<bool> PreserveUnreadableFiles = new();
+
+    internal static async Task<T> ReadWithoutQuarantineAsync<T>(Func<Task<T>> read)
+    {
+        var previous = PreserveUnreadableFiles.Value;
+        PreserveUnreadableFiles.Value = true;
+        try { return await read(); }
+        finally { PreserveUnreadableFiles.Value = previous; }
+    }
 
     public static T Load<T>(string path, Action<string>? onCorrupt = null) where T : new()
     {
@@ -17,6 +26,11 @@ internal static class JsonStore
         }
         catch (Exception ex) when (ex is JsonException or IOException or NotSupportedException)
         {
+            if (PreserveUnreadableFiles.Value)
+            {
+                onCorrupt?.Invoke(ex.Message);
+                return new T();
+            }
             var corrupt = path + $".corrupt-{DateTime.Now:yyyyMMddHHmmss}";
             try { File.Move(path, corrupt, true); } catch (IOException) { }
             onCorrupt?.Invoke($"Unreadable data moved to {corrupt}: {ex.Message}");

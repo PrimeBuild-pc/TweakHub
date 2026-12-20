@@ -1,7 +1,10 @@
 using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
+using System.Windows.Navigation;
 using Microsoft.Win32;
 using ToggleSwitch = ModernWpf.Controls.ToggleSwitch;
 using TweakHub.Localization;
@@ -60,7 +63,6 @@ namespace TweakHub.Views
             _filterQueued = true;
             Dispatcher.InvokeAsync(() => { _filterQueued = false; if (IsLoaded) ApplyRiskFilter(); });
         }
-        private readonly PowerShellService _powerShellService = PowerShellService.Instance;
 
 
         private void TweakService_PropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
@@ -625,6 +627,20 @@ namespace TweakHub.Views
             }
         }
 
+        private async void Documentation_RequestNavigate(object sender, RequestNavigateEventArgs e)
+        {
+            e.Handled = true;
+            try
+            {
+                Process.Start(new ProcessStartInfo(e.Uri.AbsoluteUri) { UseShellExecute = true });
+            }
+            catch (Win32Exception)
+            {
+                await AppDialog.ShowErrorAsync(Window.GetWindow(this), L.Get("Tweaks:DetailMicrosoftDocumentation"),
+                    L.Format("Repair:LinkError", e.Uri.AbsoluteUri));
+            }
+        }
+
         private static string BuildPreview(PerformanceTweak tweak)
         {
             if (tweak.IsUnavailable) return string.Empty;
@@ -764,21 +780,12 @@ namespace TweakHub.Views
                 progress.UpdateStatus(L.Get("Tweaks:RequestingRestorePoint"));
                 progress.UpdateProgress(30);
 
-                var script = @"
-                    try {
-                        Checkpoint-Computer -Description 'TweakHub - Pre Tweaks' -RestorePointType 'MODIFY_SETTINGS'
-                        Write-Output 'OK'
-                    } catch {
-                        Write-Error $_.Exception.Message
-                    }
-                ";
-
-                var result = await _powerShellService.ExecuteScriptAsync(script, requireAdministrator: true, timeout: TimeSpan.FromMinutes(5));
+                var result = await RestorePointService.CreateAsync();
 
                 progress.UpdateProgress(100);
                 progress.Close();
 
-                if (result.Success && result.Output.Contains("OK"))
+                if (result.Success)
                 {
                     await AppDialog.ShowAsync(Window.GetWindow(this), L.Get("Tweaks:RestorePointCreated"), L.Get("Tweaks:RestorePointCreatedMessage"));
                 }

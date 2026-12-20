@@ -84,15 +84,15 @@ namespace TweakHub.Views
                 L.Get("Scripts:dism_sfc_chkdsk_CompletionNote")),
             new("component-cleanup", L.Get("Scripts:component_cleanup_Name"),
                 L.Get("Scripts:component_cleanup_Description"),
-                L.Get("Scripts:component_cleanup_Category"), L.Get("Scripts:component_cleanup_Execute"),
+                L.Get("Scripts:component_cleanup_Category"), L.Get("Cleanup:Analyze"),
                 L.Get("Scripts:component_cleanup_Confirmation")),
             new("temp-cleanup", L.Get("Scripts:temp_cleanup_Name"),
                 L.Get("Scripts:temp_cleanup_Description"),
-                L.Get("Scripts:temp_cleanup_Category"), L.Get("Scripts:temp_cleanup_Execute"),
+                L.Get("Scripts:temp_cleanup_Category"), L.Get("Cleanup:Scan"),
                 L.Get("Scripts:temp_cleanup_Confirmation")),
             new("shader-cache-cleanup", L.Get("Scripts:shader_cache_cleanup_Name"),
                 L.Get("Scripts:shader_cache_cleanup_Description"),
-                L.Get("Scripts:temp_cleanup_Category"), L.Get("Scripts:temp_cleanup_Execute"),
+                L.Get("Scripts:temp_cleanup_Category"), L.Get("Cleanup:Scan"),
                 L.Get("Scripts:shader_cache_cleanup_Confirmation")),
             new("driver-backup", L.Get("Scripts:driver_backup_Name"),
                 L.Get("Scripts:driver_backup_Description"),
@@ -176,9 +176,16 @@ namespace TweakHub.Views
                 {
                     // playbooks.json can change while UAC is open: run unasked only what the user confirmed.
                     if (_playbooks.FirstOrDefault(playbook => playbook.Id == id) is { } playbook)
-                        await RunPlaybookAsync(playbook, confirmed: PlaybookService.Fingerprint(playbook) == App.StartupPlaybookFingerprint);
+                    {
+                        var selected = App.StartupPlaybookSelection is { } selection
+                            ? PlaybookService.SelectSteps(playbook, selection) : playbook;
+                        if (selected is not null && PlaybookService.Fingerprint(selected) == App.StartupPlaybookFingerprint)
+                            await RunPlaybookAsync(selected, confirmed: true);
+                        else
+                            await RunPlaybookAsync(playbook, confirmed: false);
+                    }
                 }
-                finally { App.StartupPlaybookFingerprint = null; }
+                finally { (App.StartupPlaybookFingerprint, App.StartupPlaybookSelection) = (null, null); }
                 if (Application.Current.MainWindow is MainWindow main) await main.RunDeferredStartupChecksAsync();
             };
         }
@@ -336,6 +343,15 @@ namespace TweakHub.Views
 
         private async Task RunPlaybookCoreAsync(Playbook playbook, bool confirmed)
         {
+            var selection = string.Empty;
+            if (!confirmed)
+            {
+                var review = new PlaybookReviewDialog(playbook) { Owner = Window.GetWindow(this) };
+                if (review.ShowDialog() != true) return;
+                selection = review.Selection;
+                playbook = PlaybookService.SelectSteps(playbook, selection)!;
+            }
+
             PlaybookPreflight preflight;
             try { preflight = PlaybookService.Instance.Preflight(playbook); }
             catch (Exception ex)
@@ -351,23 +367,37 @@ namespace TweakHub.Views
             }
             if (!confirmed)
             {
-                var preview = string.Join(Environment.NewLine, preflight.Lines);
-                if (!await AppDialog.ConfirmAsync(Window.GetWindow(this), playbook.Name,
-                        L.Format("Scripts:PlaybookRunConfirmation", preview), L.Get("Scripts:Run"), L.Get("Scripts:Cancel"))) return;
                 // Several administrator steps would each ask for UAC: one elevated restart asks once.
                 if (preflight.AdministratorSteps > 1 && Elevation.CanRestartElevated
                     && await AppDialog.ConfirmAsync(Window.GetWindow(this), L.Get("Scripts:PlaybookElevateTitle"),
                         L.Format("Scripts:PlaybookElevateMessage", preflight.AdministratorSteps),
                         L.Get("Scripts:PlaybookElevateRestart"), L.Get("Scripts:PlaybookElevateContinue"), DialogKind.Shield)
-                    && App.RestartElevated("--run-playbook", playbook.Id, PlaybookService.Fingerprint(playbook)))
+                    && App.RestartElevated("--run-playbook", playbook.Id, PlaybookService.Fingerprint(playbook), selection))
                     return;
             }
 
+            var checkpoint = playbook.Steps.Count > 1 && await AppDialog.ConfirmAsync(Window.GetWindow(this),
+                L.Get("Tweaks:CreateRestorePoint"), L.Get("Scripts:PlaybookRestorePointPrompt"),
+                L.Get("Tweaks:Create"), L.Get("Scripts:PlaybookSkipRestorePoint"));
             var progressWindow = new ProgressWindow(playbook.Name);
             progressWindow.Show();
             var progress = new Progress<string>(message => progressWindow.UpdateStatus(message));
             try
             {
+                if (checkpoint)
+                {
+                    progressWindow.UpdateStatus(L.Get("Tweaks:CreatingRestorePoint"));
+                    var restorePoint = await RestorePointService.CreateAsync();
+                    if (!restorePoint.Success && !await AppDialog.ConfirmAsync(progressWindow,
+                            L.Get("Tweaks:RestorePointFailed"), restorePoint.Error.Trim(),
+                            L.Get("Scripts:PlaybookSkipRestorePoint"), L.Get("Scripts:Cancel"), DialogKind.Warning))
+                    {
+                        progressWindow.Close();
+                        return;
+                    }
+                    if (restorePoint.Success)
+                        await AppDialog.ShowAsync(progressWindow, L.Get("Tweaks:RestorePointCreated"), L.Get("Tweaks:RestorePointCreatedMessage"));
+                }
                 var result = await PlaybookService.Instance.ExecuteAsync(playbook, progress);
                 progressWindow.Close();
                 var message = result.LogPath.Length > 0
@@ -629,13 +659,18 @@ namespace TweakHub.Views
             }
         }
 
-        private void BuiltInScript_Execute_Click(object sender, RoutedEventArgs e)
+        private async void BuiltInScript_Execute_Click(object sender, RoutedEventArgs e)
         {
             if (sender is not Button { DataContext: BuiltInScriptCard script }) return;
             if (script.Id == "winget") WinGetInstallation_Click(sender, e);
             else if (script.Id == "change-local-password") ExecuteInteractiveBuiltInScript(script);
             else if (script.Id == "driver-restore") RestoreDrivers(script);
             else if (script.Id == "ctt-winutil") RunWinUtil();
+            else if (script.Id is "temp-cleanup" or "shader-cache-cleanup" or "component-cleanup")
+            {
+                if (Window.GetWindow(this) is MainWindow main && main.ShowSection("cleanup") is CleanupPage cleanup)
+                    await cleanup.PreviewScriptAsync(script.Id);
+            }
             else ExecuteBuiltInScript(script);
         }
 

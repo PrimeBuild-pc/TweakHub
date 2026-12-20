@@ -1,0 +1,61 @@
+<UserControl x:Class="TweakHub.Views.WindowsInventoryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="clr-namespace:TweakHub.Localization"
+             xmlns:controls="clr-namespace:TweakHub.Views.Controls">
+    <UserControl.Resources>
+        <ResourceDictionary Source="SectionStyles.xaml"/>
+    </UserControl.Resources>
+    <Grid Margin="0,8,0,0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <StackPanel Margin="0,0,0,12">
+            <TextBlock x:Name="DescriptionText" TextWrapping="Wrap" Margin="0,0,0,8"
+                       Style="{StaticResource PageSubtitleTextStyle}"/>
+            <WrapPanel x:Name="Actions">
+                <Button x:Name="RefreshButton" Content="{loc:Loc Devices:InventoryRefresh}" Click="Refresh_Click" Margin="0,0,8,6"/>
+                <Button x:Name="CompressButton" Content="{loc:Loc Devices:InventoryCompress}" Click="Compress_Click" Margin="0,0,8,6" Visibility="Collapsed"/>
+                <Button x:Name="DecompressButton" Content="{loc:Loc Devices:InventoryDecompress}" Click="Decompress_Click" Margin="0,0,8,6" Visibility="Collapsed"/>
+                <Button x:Name="ProvisionedButton" Content="{loc:Loc Devices:InventoryProvisioned}" Click="Provisioned_Click" Margin="0,0,8,6" Visibility="Collapsed"/>
+                <Button x:Name="SettingsButton" Click="Settings_Click" Margin="0,0,8,6" Visibility="Collapsed"/>
+                <Button x:Name="SelectedAppButton" Content="{loc:Loc Devices:InventorySelectedApp}" Click="SelectedApp_Click"
+                        Margin="0,0,8,6" IsEnabled="False" Visibility="Collapsed"/>
+                <Button x:Name="RemoveAppsButton" Content="{loc:Loc Devices:InventoryAppRemove}" Click="RemoveApps_Click"
+                        Margin="0,0,8,6" IsEnabled="False" Visibility="Collapsed"/>
+                <Button x:Name="RestoreAppButton" Content="{loc:Loc Devices:InventoryAppRestore}" Click="RestoreApp_Click"
+                        Margin="0,0,8,6" IsEnabled="False" Visibility="Collapsed"/>
+                <Button x:Name="StoreAppButton" Content="{loc:Loc Devices:InventoryAppStore}" Click="StoreApp_Click"
+                        Margin="0,0,8,6" IsEnabled="False" Visibility="Collapsed"/>
+            </WrapPanel>
+            <TextBlock x:Name="StatusText" TextWrapping="Wrap" Margin="0,4,0,0" AutomationProperties.LiveSetting="Polite"/>
+        </StackPanel>
+        <TextBox x:Name="ReportText" Grid.Row="1" IsReadOnly="True" TextWrapping="Wrap"
+                 VerticalScrollBarVisibility="Auto" AutomationProperties.Name="{loc:Loc Devices:InventoryReport}"/>
+        <Grid x:Name="PackageLists" Grid.Row="1" Visibility="Collapsed">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <TextBlock x:Name="CurrentHeading" Text="{loc:Loc Devices:InventoryCurrentUser}" TextWrapping="Wrap" Margin="0,0,8,8"/>
+            <TextBlock x:Name="ProvisionedHeading" Grid.Column="1" Text="{loc:Loc Devices:InventoryProvisioned}" TextWrapping="Wrap" Margin="8,0,0,8"/>
+            <ListBox x:Name="CurrentApps" Grid.Row="1" SelectionChanged="CurrentApps_SelectionChanged" Margin="0,0,8,0"
+                     SelectionMode="Extended" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     AutomationProperties.LabeledBy="{Binding ElementName=CurrentHeading}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Display}" TextWrapping="Wrap"/>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            <TextBox x:Name="ProvisionedApps" Grid.Row="1" Grid.Column="1" IsReadOnly="True" TextWrapping="Wrap" Margin="8,0,0,0"
+                     VerticalScrollBarVisibility="Auto" AutomationProperties.LabeledBy="{Binding ElementName=ProvisionedHeading}"/>
+        </Grid>
+        <controls:LoadingOverlay x:Name="Loading" Grid.Row="1"/>
+    </Grid>
+</UserControl>
