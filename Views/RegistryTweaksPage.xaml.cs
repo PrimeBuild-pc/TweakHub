@@ -1,7 +1,10 @@
 using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
+using System.Windows.Navigation;
 using Microsoft.Win32;
 using ToggleSwitch = ModernWpf.Controls.ToggleSwitch;
 using TweakHub.Localization;
@@ -621,6 +624,20 @@ namespace TweakHub.Views
             {
                 if (!tweak.IsPreviewVisible) tweak.PreviewContent = BuildPreview(tweak);
                 tweak.IsPreviewVisible = !tweak.IsPreviewVisible;
+            }
+        }
+
+        private async void Documentation_RequestNavigate(object sender, RequestNavigateEventArgs e)
+        {
+            e.Handled = true;
+            try
+            {
+                Process.Start(new ProcessStartInfo(e.Uri.AbsoluteUri) { UseShellExecute = true });
+            }
+            catch (Win32Exception)
+            {
+                await AppDialog.ShowErrorAsync(Window.GetWindow(this), L.Get("Tweaks:DetailMicrosoftDocumentation"),
+                    L.Format("Repair:LinkError", e.Uri.AbsoluteUri));
             }
         }
 

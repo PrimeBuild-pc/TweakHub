@@ -38,6 +38,8 @@ namespace TweakHub.Models
         public string Name { get; set; } = string.Empty;
         public string Description { get; set; } = string.Empty;
         public TweakType Type { get; set; }
+        public string TradeOff { get; init; } = string.Empty;
+        public Uri? DocumentationUri { get; init; }
         public override string ToString() => Name;
         public bool IsEnabled
         {
@@ -55,6 +57,9 @@ namespace TweakHub.Models
             set { _isPartiallyApplied = value; OnPropertyChanged(nameof(IsPartiallyApplied)); }
         }
         public bool RequiresRestart { get; set; }
+        public string RestartRequirement => RequiresRestart
+            ? TweakHub.Localization.L.Get("Tweaks:DetailRestartWindows")
+            : DocumentationUri is not null ? TweakHub.Localization.L.Get("Tweaks:DetailNoRestart") : string.Empty;
         public bool IsRestartPending
         {
             get => _isRestartPending;

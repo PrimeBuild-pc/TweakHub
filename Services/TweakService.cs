@@ -74,6 +74,8 @@ namespace TweakHub.Services
                 Id = "disable_cpu_throttling",
                 Name = L.Get("Tweaks:CategoryOrTweakNameMaximumCPUPerformanceOnAC"),
                 Description = L.Get("Tweaks:CategoryOrTweakDescriptionSetsTheActivePowerPlanMinimum"),
+                TradeOff = L.Get("Tweaks:DetailMinimumProcessorState"),
+                DocumentationUri = new("https://learn.microsoft.com/en-us/windows-hardware/customize/power-settings/options-for-perf-state-engine-minperformance"),
                 Type = TweakType.Power,
                 RiskLevel = 3
             });
@@ -552,6 +554,8 @@ namespace TweakHub.Services
                 Id = "disable_windows_search",
                 Name = L.Get("Tweaks:CategoryOrTweakNameDisableWindowsSearchIndexing"),
                 Description = L.Get("Tweaks:CategoryOrTweakDescriptionDisablesWindowsSearchIndexingAndRestores"),
+                TradeOff = L.Get("Tweaks:DetailWindowsSearch"),
+                DocumentationUri = new("https://support.microsoft.com/en-us/windows/experience/performance-optimization/search-indexing-in-windows"),
                 Type = TweakType.Registry,
                 RegistryPath = @"HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\WSearch",
                 RegistryKey = "Start",
@@ -577,6 +581,8 @@ namespace TweakHub.Services
                 Id = "disable_hibernation",
                 Name = L.Get("Maintenance:DisableHibernationName"),
                 Description = L.Get("Maintenance:DisableHibernationDescription"),
+                TradeOff = L.Get("Tweaks:DetailHibernation"),
+                DocumentationUri = new("https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/disable-and-re-enable-hibernation"),
                 Type = TweakType.Power, RiskLevel = 3
             });
 

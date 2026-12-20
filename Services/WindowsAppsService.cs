@@ -3,7 +3,7 @@ using System.Text.Json;
 
 namespace TweakHub.Services;
 
-internal sealed record WindowsAppCatalogEntry(string Name, string Family, string ProductId);
+internal sealed record WindowsAppCatalogEntry(string Name, string Family, string ProductId, string RemovalImpactKey);
 
 internal sealed record WindowsAppPackage(string Name, string Version, string Family, string FullName, string Location, bool Protected)
 {
@@ -30,10 +30,10 @@ internal static class WindowsAppsService
 {
     internal static IReadOnlyList<WindowsAppCatalogEntry> Catalog { get; } =
     [
-        new("MSN News", "Microsoft.BingNews_8wekyb3d8bbwe", "9WZDNCRFHVFW"),
-        new("MSN Weather", "Microsoft.BingWeather_8wekyb3d8bbwe", "9WZDNCRFJ3Q2"),
-        new("Microsoft Solitaire Collection", "Microsoft.MicrosoftSolitaireCollection_8wekyb3d8bbwe", "9WZDNCRFHWD2"),
-        new("Feedback Hub", "Microsoft.WindowsFeedbackHub_8wekyb3d8bbwe", "9NBLGGH4R32N")
+        new("MSN News", "Microsoft.BingNews_8wekyb3d8bbwe", "9WZDNCRFHVFW", "Devices:InventoryAppImpactNews"),
+        new("MSN Weather", "Microsoft.BingWeather_8wekyb3d8bbwe", "9WZDNCRFJ3Q2", "Devices:InventoryAppImpactWeather"),
+        new("Microsoft Solitaire Collection", "Microsoft.MicrosoftSolitaireCollection_8wekyb3d8bbwe", "9WZDNCRFHWD2", "Devices:InventoryAppImpactSolitaire"),
+        new("Feedback Hub", "Microsoft.WindowsFeedbackHub_8wekyb3d8bbwe", "9NBLGGH4R32N", "Devices:InventoryAppImpactFeedback")
     ];
 
     private const string Protection = """

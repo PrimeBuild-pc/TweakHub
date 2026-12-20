@@ -158,8 +158,14 @@ public partial class WindowsInventoryView : UserControl
         var packages = selected.Select(row => row.Installed!).DistinctBy(package => package.Family).ToArray();
         var title = L.Get("Devices:InventoryAppRemove");
         using var identity = WindowsIdentity.GetCurrent();
-        var names = string.Join(Environment.NewLine, packages.Select(package => $"• {package.Catalog!.Name} · {package.Version}"));
-        if (!await AppDialog.ConfirmAsync(Window.GetWindow(this), title, L.Format("Devices:InventoryAppRemoveConfirm", identity.Name, names),
+        var impacts = string.Join(Environment.NewLine + Environment.NewLine, packages.Select(package =>
+        {
+            var entry = package.Catalog!;
+            return $"• {entry.Name} · {package.Version}{Environment.NewLine}{L.Get(entry.RemovalImpactKey)}";
+        }));
+        var message = L.Format("Devices:InventoryAppRemoveConfirm", identity.Name, impacts)
+            + Environment.NewLine + Environment.NewLine + L.Get("Devices:InventoryAppReinstallHint");
+        if (!await AppDialog.ConfirmAsync(Window.GetWindow(this), title, message,
                 title, L.Get("UI:Cancel"), DialogKind.Warning)) return;
         await ShowProgressAsync(async () =>
         {
