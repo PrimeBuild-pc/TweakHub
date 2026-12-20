@@ -56,7 +56,7 @@ public class ShortcutServiceTests
             .And.Contain("NVIDIA App").And.Contain("AMD Graphics Drivers").And.Contain("AMD Cleanup Utility")
             .And.Contain("ThrottleStop").And.Contain("Visual C++ Redistributable Runtimes All-in-One")
             .And.Contain("Arduino IDE").And.Contain("Docker Desktop").And.Contain("Podman Desktop")
-            .And.Contain("Windows File Recovery").And.Contain("TestDisk & PhotoRec").And.Contain("Autopsy")
+            .And.Contain("Windows File Recovery").And.Contain("TestDisk & PhotoRec").And.Contain("FTK Imager").And.Contain("Autopsy")
             .And.Contain("ExifTool").And.Contain("SpiderFoot").And.Contain("Sherlock").And.Contain("OWASP Amass")
             .And.Contain("UEFITool").And.Contain("Nmap").And.Contain("WinSCP").And.Contain("Rufus").And.Contain("Ventoy"));
         Assert.That(tools.Single(tool => tool.Name == "ThrottleStop").DownloadUrl,
