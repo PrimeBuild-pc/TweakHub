@@ -128,6 +128,8 @@ internal static class DeviceTree
         return masks;
     }
 
+    internal static IReadOnlyList<string> PresentIds() => List(FilterPresent) ?? [];
+
     public static IReadOnlyList<DeviceNode> Read()
     {
         var ids = List(FilterPresent) ?? List(0) ?? [];

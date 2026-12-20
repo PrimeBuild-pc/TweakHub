@@ -26,6 +26,7 @@ public class TweakCatalogueTests
             "disable_mouse_acceleration",
             "disable_fullscreen_optimizations",
             "optimize_flip_model",
+            NvidiaMemoryTweak.Id,
             "disable_game_bar",
             "reduce_menu_delay",
             "disable_startup_delay",
@@ -82,6 +83,24 @@ public class TweakCatalogueTests
             Has.All.Property("RiskLevel").GreaterThanOrEqualTo(3));
     }
 
+    [TestCase(@"PCI\VEN_10DE&DEV_1234", @"{4d36e968-e325-11ce-bfc1-08002be10318}\0002", "nvlddmkm", true)]
+    [TestCase(@"PCI\VEN_1002&DEV_1234", @"{4d36e968-e325-11ce-bfc1-08002be10318}\0002", "amdkmdag", false)]
+    [TestCase(@"PCI\VEN_10DE&DEV_1234", @"{4d36e968-e325-11ce-bfc1-08002be10318}\0002", "BasicDisplay", false)]
+    [TestCase(@"PCI\VEN_10DE&DEV_1234", @"{4d36e96c-e325-11ce-bfc1-08002be10318}\0002", "nvlddmkm", false)]
+    public void ContiguousMemoryTargetsOnlyNvidiaDisplayDriverKeys(string deviceId, string driverKey, string service, bool expected)
+    {
+        var change = NvidiaMemoryTweak.ChangeFor(deviceId, driverKey, service);
+        if (!expected)
+        {
+            Assert.That(change, Is.Null);
+            return;
+        }
+
+        Assert.That(change, Is.EqualTo(new RegistryValueChange(
+            @"HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Class\" + driverKey,
+            "PreferSystemMemoryContiguous", 1, Microsoft.Win32.RegistryValueKind.DWord)));
+    }
+
     [Test]
     public void BrowserTweaksWriteOnlyBrowserPolicyKeys()
     {
@@ -127,7 +146,7 @@ public class TweakCatalogueTests
 
         Assert.That(TweakService.RecommendedWindowsUpdatePreset, Is.EqualTo(WindowsUpdatePreset.Security));
         var exceptions = new[] { "disable_sysmain", "disable_prefetch", "disable_fullscreen_optimizations", "optimize_network_for_gaming",
-            "disable_hibernation", "disable_power_throttling", "power_policy_disable_sleep", "show_explorer_extensions", "hide_explorer_history" };
+            "disable_hibernation", "disable_power_throttling", "power_policy_disable_sleep", "show_explorer_extensions", "hide_explorer_history", NvidiaMemoryTweak.Id };
         Assert.That(tweaks.Where(tweak => !exceptions.Contains(tweak.Id)),
             Has.All.Matches<TweakHub.Models.PerformanceTweak>(TweakService.IsRecommended));
         Assert.That(tweaks.Where(tweak => exceptions.Contains(tweak.Id)),

@@ -208,6 +208,14 @@ public sealed class PlaybookService
                             state = PlaybookPreviewState.Unavailable;
                             break;
                         }
+                        if (tweak.Id == NvidiaMemoryTweak.Id)
+                        {
+                            var targets = step.TargetEnabled ? NvidiaMemoryTweak.Changes() : NvidiaMemoryTweak.BackedUpChanges();
+                            state = targets.Count == 0 ? PlaybookPreviewState.Unavailable : CompareRegistry(targets, !step.TargetEnabled);
+                            if (targets.Count == 0) detail = L.Get(step.TargetEnabled
+                                ? "Tweaks:NvidiaContiguousMemoryUnavailable" : "Scripts:PlaybookPreviewNoBackup");
+                            break;
+                        }
                         var composite = tweak.Id == "disable_windows_ai_policies" && step.TargetEnabled
                             ? TweakService.WindowsAiChanges() : TweakService.GetCompositeRegistryChanges(tweak.Id);
                         if (composite.Count > 0)

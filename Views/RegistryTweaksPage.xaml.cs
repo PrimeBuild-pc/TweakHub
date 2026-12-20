@@ -644,6 +644,7 @@ namespace TweakHub.Views
                 "disable_hibernation" => "powercfg.exe /hibernate off",
                 "disable_sysmain" => ServicePreview("SysMain"),
                 "disable_windows_search" => ServicePreview("WSearch"),
+                NvidiaMemoryTweak.Id => L.Get("Tweaks:NvidiaContiguousMemoryUnavailable"),
                 _ when tweak.Type == TweakType.Registry => RegistryService.PreviewCommand(new(tweak.RegistryPath, tweak.RegistryKey,
                     tweak.EnabledValue, tweak.EnabledValue switch
                     {
