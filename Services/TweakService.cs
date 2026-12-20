@@ -203,6 +203,16 @@ namespace TweakHub.Services
 
             category.Tweaks.Add(new PerformanceTweak
             {
+                Id = NvidiaMemoryTweak.Id,
+                Name = L.Get("Tweaks:CategoryOrTweakNameNvidiaContiguousMemory"),
+                Description = L.Get("Tweaks:CategoryOrTweakDescriptionNvidiaContiguousMemory"),
+                Type = TweakType.Registry,
+                RiskLevel = 3,
+                RequiresRestart = true
+            });
+
+            category.Tweaks.Add(new PerformanceTweak
+            {
                 Id = "disable_game_bar",
                 Applicability = WindowsApplicability.Windows11Baseline,
                 Name = L.Get("Tweaks:CategoryOrTweakNameDisableXboxGameBar"),
@@ -840,6 +850,7 @@ namespace TweakHub.Services
             "disable_consumer_content" => ConsumerContentPolicies,
             "disable_bing_search" => BingSearchPolicies,
             "optimize_flip_model" => FlipModelChanges(),
+            NvidiaMemoryTweak.Id => NvidiaMemoryTweak.Changes(),
             "browser_privacy_policies" => BrowserPrivacyPolicies,
             "browser_no_background" => BrowserBackgroundPolicies,
             "browser_security_policies" => BrowserSecurityPolicies,
@@ -957,6 +968,13 @@ namespace TweakHub.Services
         {
             if (ConflictReason(tweak, enable).Length > 0) return Task.FromResult(false);
             if (enable && tweak.Id == "disable_windows_ai_policies") return ApplyWindowsAiAsync();
+            if (tweak.Id == NvidiaMemoryTweak.Id)
+            {
+                var targets = enable ? NvidiaMemoryTweak.Changes() : NvidiaMemoryTweak.BackedUpChanges();
+                return targets.Count == 0 ? Task.FromResult(false) : enable
+                    ? RegistryService.Instance.ApplyValuesWithBackupAsync(targets)
+                    : RegistryService.Instance.RestoreValuesAsync(targets);
+            }
             var changes = GetCompositeRegistryChanges(tweak.Id);
             if (changes.Count > 0)
                 return enable
@@ -1117,7 +1135,8 @@ namespace TweakHub.Services
         internal static bool HasIncompleteRollback(PerformanceTweak tweak)
         {
             var registry = RegistryService.Instance;
-            var changes = GetCompositeRegistryChanges(tweak.Id);
+            var changes = tweak.Id == NvidiaMemoryTweak.Id
+                ? NvidiaMemoryTweak.BackedUpChanges() : GetCompositeRegistryChanges(tweak.Id);
             return changes.Count > 0
                 ? changes.Any(change => registry.HasIncompleteRollback(change.KeyPath, change.ValueName))
                 : registry.HasIncompleteRollback(tweak.RegistryPath, tweak.RegistryKey);
@@ -1125,6 +1144,7 @@ namespace TweakHub.Services
 
         public static bool HasBackup(PerformanceTweak tweak)
         {
+            if (tweak.Id == NvidiaMemoryTweak.Id) return NvidiaMemoryTweak.BackedUpChanges().Count > 0;
             var changes = GetCompositeRegistryChanges(tweak.Id);
             if (changes.Count > 0)
                 return changes.Any(change => RegistryService.Instance.HasBackup(change.KeyPath, change.ValueName));
@@ -1217,6 +1237,19 @@ namespace TweakHub.Services
 
                 var changes = tweak.Id == "disable_windows_ai_policies"
                     ? WindowsAiChanges() : GetCompositeRegistryChanges(tweak.Id);
+                if (tweak.Id == NvidiaMemoryTweak.Id)
+                {
+                    tweak.UnavailableReason = string.Empty;
+                    if (changes.Count == 0)
+                    {
+                        // Keep the switch on so the user can restore a backup after removing the last NVIDIA GPU.
+                        tweak.IsEnabled = HasBackup(tweak);
+                        tweak.IsPartiallyApplied = false;
+                        if (!tweak.IsEnabled)
+                            tweak.UnavailableReason = L.Get("Tweaks:NvidiaContiguousMemoryUnavailable");
+                        continue;
+                    }
+                }
                 if (changes.Count > 0)
                 {
                     var matches = changes.Count(change => change.Value is not null && RegistryService.Instance.Matches(change));
@@ -1262,7 +1295,7 @@ namespace TweakHub.Services
         // Disabling fullscreen optimizations blocks independent flip on Windows 11; the network preset trades CPU and power for latency.
         public static bool IsRecommended(PerformanceTweak tweak) =>
             tweak.Id is not ("disable_sysmain" or "disable_prefetch" or "disable_fullscreen_optimizations" or "optimize_network_for_gaming"
-                or "disable_hibernation" or "disable_power_throttling" or "power_policy_disable_sleep");
+                or "disable_hibernation" or "disable_power_throttling" or "power_policy_disable_sleep" or NvidiaMemoryTweak.Id);
 
         public void RefreshBackupState() => HasAppliedTweaksThisSession =
             RegistryService.Instance.BackupCount > 0 || PowerService.Instance.HasAnyBackup || HibernationService.Instance.HasBackup || WindowsUpdatePresetService.Instance.HasBackup;
