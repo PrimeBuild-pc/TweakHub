@@ -355,6 +355,28 @@ Yes. Copy the complete portable folder (`TweakHub.exe`, `portable.flag` and `Dat
 
 To help improve device detection and motherboard support, open **Settings → Help improve TweakHub** and select **Export hardware report**. Review the saved JSON, then select **Open GitHub issue** and attach it to a comment. A [standalone collector](Scripts/Collect-TweakHub-Hardware.cmd) is also available. See [collection instructions and privacy details](docs/hardware-reports.md) before sharing.
 
+## How a playbook runs
+
+A playbook is an ordered list of tweaks, WinGet packages, scripts and other steps. TweakHub validates it, shows what each step will do, and runs only the steps you select. It stops at the first failure and writes a log. Registry tweak steps keep a backup so they can be undone; power-plan steps do not.
+
+```mermaid
+flowchart TD
+    A["Build a playbook"] --> B["Export or import a .tweakhub-playbook.json"]
+    B --> C{"Preflight validation"}
+    C -- "errors" --> X["Blocked: nothing runs"]
+    C -- "ok" --> D["Preview: what each step does, admin and restart notes"]
+    D --> E["You select the steps to run"]
+    E --> F["Run the next step"]
+    F --> G{"Step succeeded?"}
+    G -- "yes, more steps" --> F
+    G -- "yes, last step" --> I["Playbook completed"]
+    G -- "no" --> H["Stop at the first failure"]
+    H --> J["Log saved under Data/Logs"]
+    I --> J
+    F -. "registry tweak steps" .-> K[("Backup in Data/Undo and audit log")]
+    K -. "restore" .-> L["Undo the registry change"]
+```
+
 ## Build from source
 
 Requirements: Windows 11 and the .NET 10 SDK.

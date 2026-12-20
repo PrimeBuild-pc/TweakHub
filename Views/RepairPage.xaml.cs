@@ -147,6 +147,7 @@ public partial class RepairPage : Page
     private async void DeviceStart_Click(object sender, RoutedEventArgs e)
     {
         if (_timer.IsEnabled || _deviceCapture is not null) return;
+        var started = DateTimeOffset.UtcNow;
         using var cancellation = new CancellationTokenSource();
         _deviceCapture = cancellation;
         _deviceMarkers.Clear();
@@ -164,7 +165,7 @@ public partial class RepairPage : Page
             else if (capture is null)
                 DeviceStatus.Text = L.Get("Repair:DeviceFailed");
             else
-                ShowDeviceCapture(capture);
+                ShowDeviceCapture(capture, started);
         }
         catch (System.Text.Json.JsonException)
         {
@@ -187,7 +188,7 @@ public partial class RepairPage : Page
 
     private void DeviceCancel_Click(object sender, RoutedEventArgs e) => _deviceCapture?.Cancel();
 
-    private void ShowDeviceCapture(DeviceDiagnosticCapture capture)
+    private void ShowDeviceCapture(DeviceDiagnosticCapture capture, DateTimeOffset started)
     {
         var eventCoverage = capture.EventsReadable
             ? L.Format(capture.EventsTruncated ? "Repair:DeviceEventLimit" : "Repair:DeviceEventCount", capture.Events.Length)
@@ -195,7 +196,7 @@ public partial class RepairPage : Page
         DeviceStatus.Text = L.Format("Repair:DeviceCoverage", capture.Samples.Length, DeviceDiagnostics.SampleCount, eventCoverage);
         DeviceTimeline.ItemsSource = DeviceDiagnostics.Timeline(capture, _deviceMarkers).Select(row => new
         {
-            Time = row.Time.LocalDateTime.ToString("HH:mm:ss.fff", L.Culture),
+            Time = (row.Time < started ? TimeSpan.Zero : row.Time - started).ToString(@"mm\:ss\.fff", L.Culture),
             Text = row.Interrupts is { } sample
                 ? L.Format("Repair:DeviceCounters", sample.Cpu, sample.Dpc, sample.Isr, sample.Interrupts, sample.Queued)
                 : row.Event is { } entry
