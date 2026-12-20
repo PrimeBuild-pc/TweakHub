@@ -61,12 +61,17 @@ namespace TweakHub.Services
             lock (_lock) LoadBackups(logErrors: false);
         }
 
-        public bool ApplyTweak(PerformanceTweak tweak, bool enable)
+        public bool ApplyTweak(PerformanceTweak tweak, bool enable) =>
+            ApplyTweakWithDetailsAsync(tweak, enable).GetAwaiter().GetResult() is null;
+
+        internal Task<string?> ApplyTweakWithDetailsAsync(PerformanceTweak tweak, bool enable)
         {
-            if (tweak.Type != TweakType.Registry) return false;
-            return enable
-                ? ApplyValueWithBackup(tweak.RegistryPath, tweak.RegistryKey, tweak.EnabledValue)
-                : RestoreRegistryValue(tweak.RegistryPath, tweak.RegistryKey, tweak.EnabledValue);
+            if (tweak.Type != TweakType.Registry) return Task.FromResult<string?>(L.Get("Tweaks:TweakVerificationFailed"));
+            var value = tweak.EnabledValue;
+            var change = new RegistryValueChange(tweak.RegistryPath, tweak.RegistryKey, value,
+                value is null ? RegistryValueKind.String : GetValueKind(value));
+            return enable ? ApplyValueWithDetailsAsync(change)
+                : Task.Run(() => RestoreValuesWithDetailsAsync([change], value is null ? null : [change]));
         }
 
         public bool ApplyValueWithBackup(
@@ -76,29 +81,28 @@ namespace TweakHub.Services
             RegistryValueKind? explicitKind = null)
         {
             var kind = explicitKind ?? (value is null ? RegistryValueKind.String : GetValueKind(value));
-            var change = new RegistryValueChange(keyPath, valueName, value, kind);
-            return Task.Run(() => ApplyChangesAsync([change], direct: true)).GetAwaiter().GetResult();
+            return ApplyValueWithDetailsAsync(new(keyPath, valueName, value, kind)).GetAwaiter().GetResult() is null;
         }
+
+        internal Task<string?> ApplyValueWithDetailsAsync(RegistryValueChange change) =>
+            Task.Run(() => ApplyValuesWithDetailsAsync([change], direct: true));
 
         // A group write takes seconds; never wait forever on a stuck elevated script.
         private static readonly TimeSpan ScriptTimeout = TimeSpan.FromMinutes(2);
 
-        public Task<bool> ApplyValuesWithBackupAsync(IReadOnlyCollection<RegistryValueChange> changes) =>
-            ApplyChangesAsync(changes, direct: false);
+        public async Task<bool> ApplyValuesWithBackupAsync(IReadOnlyCollection<RegistryValueChange> changes) =>
+            await ApplyValuesWithDetailsAsync(changes) is null;
 
-        internal Task<bool> ApplyValuesWithBackupAsync(IReadOnlyCollection<RegistryValueChange> changes,
-            RegistryValueChange expectedBefore) => ApplyChangesAsync(changes, direct: false, expectedBefore);
-
-        private async Task<bool> ApplyChangesAsync(IReadOnlyCollection<RegistryValueChange> changes, bool direct,
-            RegistryValueChange? expectedBefore = null)
+        internal async Task<string?> ApplyValuesWithDetailsAsync(IReadOnlyCollection<RegistryValueChange> changes,
+            RegistryValueChange? expectedBefore = null, bool direct = false)
         {
-            if (!_mutation.Wait(0)) return false;
+            if (!_mutation.Wait(0)) return L.Get("Tweaks:TweakOperationBusy");
             List<RegistryBackup> before = [];
             List<string> added = [];
             var writeStarted = false;
             try
             {
-                if (changes.Any(IsOwnedByActivePreset)) return false;
+                if (changes.Any(IsOwnedByActivePreset)) return L.Get("Tweaks:TogglePresetConflict");
                 var locations = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
                 foreach (var change in changes)
                 {
@@ -109,7 +113,7 @@ namespace TweakHub.Services
                     if (previous.Existed && previous.Kind == RegistryValueKind.Unknown)
                         throw new InvalidOperationException("The original registry type cannot be restored.");
                     if (expectedBefore is not null && SameLocation(change, expectedBefore) &&
-                        !Matches(previous, expectedBefore)) return false;
+                        !Matches(previous, expectedBefore)) return L.Get("Tweaks:RegistryChangedBeforeApply");
                     before.Add(previous);
                 }
 
@@ -134,7 +138,7 @@ namespace TweakHub.Services
                     result = new PowerShellResult
                     {
                         Success = IsOriginal(before[0]) &&
-                            SetRegistryValue(change.KeyPath, change.ValueName, change.Value, change.Kind)
+                            WriteRegistryValue(change.KeyPath, change.ValueName, change.Value, change.Kind)
                     };
                 }
                 else
@@ -147,19 +151,20 @@ namespace TweakHub.Services
                 {
                     RememberWrites(changes);
                     foreach (var change in changes) Log("apply", change.KeyPath, change.ValueName, true, null);
-                    return true;
+                    return null;
                 }
+                var error = VerificationError(result);
                 foreach (var change in changes)
-                    Log("apply", change.KeyPath, change.ValueName, false, result.Error);
+                    Log("apply", change.KeyPath, change.ValueName, false, error);
                 await RollBackAttemptAsync(before, changes, added);
-                return false;
+                return error;
             }
             catch (Exception ex)
             {
                 foreach (var change in changes) Log("apply", change.KeyPath, change.ValueName, false, ex.Message);
                 if (writeStarted) await RollBackAttemptAsync(before, changes, added);
                 else DiscardNewBackups(added);
-                return false;
+                return ex.Message;
             }
             finally { _mutation.Release(); }
         }
@@ -302,17 +307,21 @@ namespace TweakHub.Services
 
         internal async Task<bool> RestoreValuesAsync(
             IReadOnlyCollection<RegistryValueChange> changes, IReadOnlyList<RegistryValueChange>? legacyExpected,
+            bool presetRestore = false) => await RestoreValuesWithDetailsAsync(changes, legacyExpected, presetRestore) is null;
+
+        internal async Task<string?> RestoreValuesWithDetailsAsync(
+            IReadOnlyCollection<RegistryValueChange> changes, IReadOnlyList<RegistryValueChange>? legacyExpected = null,
             bool presetRestore = false)
         {
-            if (!_mutation.Wait(0)) return false;
+            if (!_mutation.Wait(0)) return L.Get("Tweaks:TweakOperationBusy");
             try
             {
-                if (!presetRestore && changes.Any(IsOwnedByActivePreset)) return false;
+                if (!presetRestore && changes.Any(IsOwnedByActivePreset)) return L.Get("Tweaks:TogglePresetConflict");
                 List<RegistryBackup?> backups;
                 lock (_lock)
                     backups = changes.Select(change => _backups.GetValueOrDefault(
                         BackupKey(change.KeyPath, change.ValueName))).ToList();
-                if (backups.Any(backup => backup is null)) return false;
+                if (backups.Any(backup => backup is null)) return L.Get("Tweaks:NoBackupAvailable");
 
                 var pending = new List<(RegistryBackup Original, RegistryValueChange Expected)>();
                 foreach (var backup in backups)
@@ -322,9 +331,9 @@ namespace TweakHub.Services
                         legacyExpected?.FirstOrDefault(change => SameLocation(change, AsChange(backup)));
                     if (expected is null || !Matches(expected))
                     {
-                        Log("restore_conflict", backup.KeyPath, backup.ValueName, false,
-                            "Current type or data differs from the last verified write, or no write was recorded. Backup kept.");
-                        return false;
+                        var conflict = L.Get("Tweaks:RegistryBackupRetained");
+                        Log("restore_conflict", backup.KeyPath, backup.ValueName, false, conflict);
+                        return conflict;
                     }
                     pending.Add((backup, expected));
                 }
@@ -334,9 +343,10 @@ namespace TweakHub.Services
                     await PowerShellService.Instance.ExecuteScriptAsync(script,
                         pending.Any(pair => RequiresElevation(pair.Original.KeyPath)), ScriptTimeout);
                 var success = result.Success && backups.All(backup => IsOriginal(backup!));
+                var error = success ? null : VerificationError(result);
                 foreach (var backup in backups)
-                    Log("restore", backup!.KeyPath, backup.ValueName, success, success ? null : result.Error);
-                if (!success) return false;
+                    Log("restore", backup!.KeyPath, backup.ValueName, success, error);
+                if (!success) return error;
 
                 lock (_lock)
                 {
@@ -349,15 +359,18 @@ namespace TweakHub.Services
                         throw;
                     }
                 }
-                return true;
+                return null;
             }
             catch (Exception ex)
             {
                 foreach (var change in changes) Log("restore", change.KeyPath, change.ValueName, false, ex.Message);
-                return false;
+                return ex.Message;
             }
             finally { _mutation.Release(); }
         }
+
+        internal static string VerificationError(PowerShellResult result) =>
+            string.IsNullOrWhiteSpace(result.Error) ? L.Get("Tweaks:TweakVerificationFailed") : result.Error.Trim();
 
         private static bool SameLocation(RegistryValueChange left, RegistryValueChange right) =>
             string.Equals(BackupKey(left.KeyPath, left.ValueName), BackupKey(right.KeyPath, right.ValueName),
@@ -555,22 +568,27 @@ namespace TweakHub.Services
                 if (RequiresElevation(keyPath) && !Elevation.IsAdministrator)
                     return RunElevatedReg(value is null ? "delete" : "add", keyPath, valueName, value, kind);
 
-                var (root, subKeyPath) = ParsePath(keyPath);
-                using var key = root.CreateSubKey(subKeyPath, true);
-                if (key is null) return false;
-
-                if (value is null)
-                    key.DeleteValue(valueName, false);
-                else
-                    key.SetValue(valueName, Normalize(value), kind);
-
-                return true;
+                return WriteRegistryValue(keyPath, valueName, value, kind);
             }
             catch (Exception ex)
             {
                 Debug.WriteLine($"Error setting registry value {keyPath}\\{valueName}: {ex.Message}");
                 return false;
             }
+        }
+
+        private static bool WriteRegistryValue(string keyPath, string valueName, object? value, RegistryValueKind kind)
+        {
+            var (root, subKeyPath) = ParsePath(keyPath);
+            using var key = root.CreateSubKey(subKeyPath, true);
+            if (key is null) return false;
+
+            if (value is null)
+                key.DeleteValue(valueName, false);
+            else
+                key.SetValue(valueName, Normalize(value), kind);
+
+            return true;
         }
 
         public bool CheckTweakStatus(PerformanceTweak tweak) =>

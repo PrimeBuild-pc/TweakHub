@@ -75,7 +75,7 @@ public sealed class PlaybookService
 
     public PlaybookPreflight Preflight(Playbook playbook) => Preflight(playbook, LoadReferences());
 
-    private static PlaybookPreflight Preflight(Playbook playbook, PlaybookReferences references)
+    private static PlaybookPreflight Preflight(Playbook playbook, PlaybookReferences references, bool forPreview = false)
     {
         var lines = new List<string>();
         var errors = new List<string>();
@@ -101,6 +101,20 @@ public sealed class PlaybookService
                         notes.Add(L.Get("Scripts:Administrator"));
                     if (builtInTweak?.RequiresRestart == true) notes.Add(L.Get("UI:RestartRequired"));
                     if (builtInTweak == null && customTweak == null) errors.Add(L.Format("Scripts:PlaybookMissingReference", step.Name));
+                    if (!forPreview && builtInTweak is not null && !TweakService.BuildAllows(builtInTweak, step.TargetEnabled))
+                        errors.Add($"{prefix}{step.Name} — {L.Get("Tweaks:WindowsBuildUnavailable")}");
+                    if (customTweak is not null)
+                    {
+                        try
+                        {
+                            RegistryService.ValidateLocation(customTweak.RegistryPath, customTweak.RegistryKey);
+                            _ = RegistryService.ParseData(customTweak.ValueType, customTweak.Data, out _);
+                        }
+                        catch (Exception ex) when (ex is ArgumentException or FormatException or OverflowException)
+                        {
+                            errors.Add($"{prefix}{step.Name} — {ex.Message}");
+                        }
+                    }
                     break;
                 case PlaybookStepType.Winget:
                     try { UserDataService.ValidateWingetId(step.WingetId); }
@@ -137,7 +151,7 @@ public sealed class PlaybookService
     private async Task<PlaybookPreflight> PreviewAsync(Playbook playbook, PlaybookPackage? package)
     {
         var references = LoadReferences(package);
-        var preflight = Preflight(playbook, references);
+        var preflight = Preflight(playbook, references, forPreview: true);
         if (!preflight.CanRun) return preflight;
 
         var (builtIn, custom, _) = references;
@@ -200,6 +214,7 @@ public sealed class PlaybookService
                         if (!TweakService.BuildAllows(tweak, step.TargetEnabled))
                         {
                             state = PlaybookPreviewState.Unavailable;
+                            detail = L.Get("Tweaks:WindowsBuildUnavailable");
                             break;
                         }
                         detail = TweakService.ConflictReason(tweak, step.TargetEnabled);
@@ -610,10 +625,11 @@ public sealed class PlaybookService
         Playbook playbook,
         IProgress<string>? progress = null)
     {
-        var preflight = Preflight(playbook);
+        var references = LoadReferences();
+        var preflight = Preflight(playbook, references);
         if (!preflight.CanRun) return new(false, 0, string.Join(Environment.NewLine, preflight.Errors), string.Empty);
 
-        var (builtIn, custom, scripts) = LoadReferences();
+        var (builtIn, custom, scripts) = references;
         Task<IReadOnlyList<TweakCheck>>? tweakChecks = null;
         Task<SecuritySnapshot>? security = null;
         var lines = new List<string> { $"{DateTimeOffset.Now:O} — {playbook.Name}" };
@@ -626,7 +642,7 @@ public sealed class PlaybookService
             {
                 success = step.Type switch
                 {
-                    PlaybookStepType.Tweak => await ExecuteTweak(step, builtIn, custom),
+                    PlaybookStepType.Tweak => await ExecuteTweak(step, builtIn, custom, value => details = value),
                     PlaybookStepType.Winget => await MainWindow.RunPackageOperationAsync(System.Windows.Application.Current?.MainWindow,
                         () => ToolDownloadService.Instance.InstallWithWinget(new ExternalTool
                     {
@@ -718,16 +734,26 @@ public sealed class PlaybookService
     private static async Task<bool> ExecuteTweak(
         PlaybookStep step,
         IReadOnlyDictionary<string, PerformanceTweak> builtIn,
-        IReadOnlyDictionary<string, CustomRegistryTweak> custom)
+        IReadOnlyDictionary<string, CustomRegistryTweak> custom,
+        Action<string> setDetails)
     {
+        string? error;
         if (step.ReferenceId.StartsWith("builtin:", StringComparison.OrdinalIgnoreCase))
-            return await TweakService.Instance.ApplyTweakAsync(builtIn[step.ReferenceId[8..]], step.TargetEnabled);
+        {
+            error = await TweakService.Instance.ApplyTweakWithDetailsAsync(builtIn[step.ReferenceId[8..]], step.TargetEnabled);
+        }
+        else
+        {
+            var tweak = custom[step.ReferenceId[7..]];
+            var value = RegistryService.ParseData(tweak.ValueType, tweak.Data, out var kind);
+            var change = new RegistryValueChange(tweak.RegistryPath, tweak.RegistryKey, value, kind);
+            var registry = RegistryService.Instance;
+            error = step.TargetEnabled ? await registry.ApplyValueWithDetailsAsync(change)
+                : await registry.RestoreValuesWithDetailsAsync([change], [change]);
+        }
 
-        var tweak = custom[step.ReferenceId[7..]];
-        var value = RegistryService.ParseData(tweak.ValueType, tweak.Data, out var kind);
-        if (!step.TargetEnabled)
-            return await RegistryService.Instance.RestoreValueAsync(new(tweak.RegistryPath, tweak.RegistryKey, value, kind));
-        return await Task.Run(() => RegistryService.Instance.ApplyValueWithBackup(tweak.RegistryPath, tweak.RegistryKey, value, kind));
+        if (error is not null) setDetails(error);
+        return error is null;
     }
 
     private static async Task<bool> ExecuteScript(
@@ -842,7 +868,9 @@ public sealed class PlaybookService
                 return false;
             }
         }
-        return await RegistryService.Instance.ApplyValuesWithBackupAsync(changes);
+        var error = await RegistryService.Instance.ApplyValuesWithDetailsAsync(changes);
+        if (error is not null) setDetails(error);
+        return error is null;
     }
 
     /// <summary>

@@ -693,14 +693,14 @@ namespace TweakHub.Services
             return changes;
         }
 
-        private static Task<bool> ApplyWindowsAiAsync()
+        private static Task<string?> ApplyWindowsAiAsync()
         {
             var registry = RegistryService.Instance;
             var original = registry.ReadValue(ExplorerPolicies, "SettingsPageVisibility");
             var changes = WindowsAiChanges(original.Value);
             return changes[0].Value is not null
-                ? registry.ApplyValuesWithBackupAsync(changes, original)
-                : Task.FromResult(false);
+                ? registry.ApplyValuesWithDetailsAsync(changes, original)
+                : Task.FromResult<string?>(L.Get("Tweaks:AiVisibilityConflict"));
         }
 
         private static readonly RegistryValueChange[] TelemetryPolicies =
@@ -940,12 +940,15 @@ namespace TweakHub.Services
             TweakCategories.Add(category);
         }
 
-        public async Task<bool> ApplyTweakAsync(PerformanceTweak tweak, bool targetEnabled)
+        public async Task<bool> ApplyTweakAsync(PerformanceTweak tweak, bool targetEnabled) =>
+            await ApplyTweakWithDetailsAsync(tweak, targetEnabled) is null;
+
+        internal async Task<string?> ApplyTweakWithDetailsAsync(PerformanceTweak tweak, bool targetEnabled)
         {
-            if (!BuildAllows(tweak, targetEnabled)) return false;
-            var result = await ApplyCoreAsync(tweak, targetEnabled);
+            if (!BuildAllows(tweak, targetEnabled)) return L.Get("Tweaks:WindowsBuildUnavailable");
+            var error = await ApplyCoreAsync(tweak, targetEnabled);
             RefreshBackupState(); // Failed or cancelled mutations can still leave a recovery backup.
-            if (result)
+            if (error is null)
             {
                 MarkApplied(tweak.Id, targetEnabled);
                 tweak.IsEnabled = targetEnabled;
@@ -955,8 +958,12 @@ namespace TweakHub.Services
                     tweak.IsRestartPending = true;
                     RestartVerificationService.Instance.TrackTweak(tweak.Id, targetEnabled);
                 }
+                return null;
             }
-            return result;
+
+            var recovery = HasIncompleteRollback(tweak) ? L.Get("Tweaks:RegistryRollbackIncomplete")
+                : !targetEnabled && HasBackup(tweak) ? L.Get("Tweaks:RegistryBackupRetained") : string.Empty;
+            return recovery.Length == 0 || recovery == error ? error : error + Environment.NewLine + recovery;
         }
 
         internal static bool BuildAllows(PerformanceTweak tweak, bool enable) =>
@@ -991,34 +998,47 @@ namespace TweakHub.Services
 
         private static readonly SemaphoreSlim FullscreenOperation = new(1, 1);
 
-        private static async Task<bool> ApplyCoreAsync(PerformanceTweak tweak, bool enable)
+        private static async Task<string?> ApplyCoreAsync(PerformanceTweak tweak, bool enable)
         {
             if (OtherFullscreenValue(tweak.Id) is null) return await ApplyCore(tweak, enable);
-            if (!FullscreenOperation.Wait(0)) return false;
+            if (!FullscreenOperation.Wait(0)) return L.Get("Tweaks:TweakOperationBusy");
             try { return await ApplyCore(tweak, enable); }
             finally { FullscreenOperation.Release(); }
         }
 
-        private static Task<bool> ApplyCore(PerformanceTweak tweak, bool enable)
+        private static async Task<string?> ApplyCore(PerformanceTweak tweak, bool enable)
         {
-            if (ConflictReason(tweak, enable).Length > 0) return Task.FromResult(false);
-            if (enable && tweak.Id == "disable_windows_ai_policies") return ApplyWindowsAiAsync();
-            if (tweak.Id == NvidiaMemoryTweak.Id)
+            var conflict = ConflictReason(tweak, enable);
+            if (conflict.Length > 0) return conflict;
+
+            var registry = RegistryService.Instance;
+            if (enable && tweak.Id == "disable_windows_ai_policies") return await ApplyWindowsAiAsync();
+            if (tweak.Id == NvidiaMemoryTweak.Id || tweak.Id == "optimize_network_for_gaming")
             {
-                var targets = enable ? NvidiaMemoryTweak.Changes() : NvidiaMemoryTweak.BackedUpChanges();
-                return targets.Count == 0 ? Task.FromResult(false) : enable
-                    ? RegistryService.Instance.ApplyValuesWithBackupAsync(targets)
-                    : RegistryService.Instance.RestoreValuesAsync(targets);
+                var nvidia = tweak.Id == NvidiaMemoryTweak.Id;
+                var targets = nvidia
+                    ? enable ? NvidiaMemoryTweak.Changes() : NvidiaMemoryTweak.BackedUpChanges()
+                    : enable ? NetworkAdapterService.PresetChanges() : NetworkAdapterService.BackedUpChanges();
+                if (targets.Count == 0 && (enable || nvidia))
+                {
+                    if (!enable) return L.Get("Tweaks:NoBackupAvailable");
+                    return L.Get(nvidia ? "Tweaks:NvidiaContiguousMemoryUnavailable" : "Tweaks:NetworkPresetNoSupportedAdapters");
+                }
+                return enable ? await registry.ApplyValuesWithDetailsAsync(targets) : await registry.RestoreValuesWithDetailsAsync(targets);
             }
+
             var changes = GetCompositeRegistryChanges(tweak.Id);
             if (changes.Count > 0)
                 return enable
-                    ? RegistryService.Instance.ApplyValuesWithBackupAsync(changes)
-                    // Values added to a tweak after it was applied, or adapters added later, were never changed: leave them.
-                    : RegistryService.Instance.RestoreValuesAsync(changes
-                        .Where(change => RegistryService.Instance.HasBackup(change.KeyPath, change.ValueName)).ToList(), changes);
+                    ? await registry.ApplyValuesWithDetailsAsync(changes)
+                    // Values added to a tweak after it was applied were never changed.
+                    : await registry.RestoreValuesWithDetailsAsync(changes
+                        .Where(change => registry.HasBackup(change.KeyPath, change.ValueName)).ToList(), changes);
 
-            return tweak.Id switch
+            if (tweak.Id == "disable_hibernation")
+                return await HibernationService.Instance.SetDisabledWithDetailsAsync(enable);
+
+            var operation = tweak.Id switch
             {
                 "disable_cpu_throttling" => enable
                     ? PowerService.Instance.ApplyProcessorSettingAsync(tweak.Id, "PROCTHROTTLEMIN", 100)
@@ -1029,23 +1049,15 @@ namespace TweakHub.Services
                 "high_performance_power_plan" => enable
                     ? PowerService.Instance.ApplyPerformancePlanAsync(null)
                     : PowerService.Instance.RestorePowerPlanAsync(),
-                "disable_hibernation" => HibernationService.Instance.SetDisabledAsync(enable),
-                "disable_sysmain" => ApplyServiceTweakAsync(tweak, "SysMain", enable),
-                "disable_windows_search" => ApplyServiceTweakAsync(tweak, "WSearch", enable),
-                "optimize_network_for_gaming" => enable
-                    ? ApplyNetworkPresetAsync()
-                    : RegistryService.Instance.RestoreValuesAsync(NetworkAdapterService.BackedUpChanges()),
-                _ => Task.Run(() => RegistryService.Instance.ApplyTweak(tweak, enable))
+                _ => null
             };
+            if (operation is not null) return await operation ? null : L.Get("Tweaks:TweakVerificationFailed");
+            if (tweak.Id == "disable_sysmain") return await ApplyServiceTweakAsync(tweak, "SysMain", enable);
+            if (tweak.Id == "disable_windows_search") return await ApplyServiceTweakAsync(tweak, "WSearch", enable);
+            return await registry.ApplyTweakWithDetailsAsync(tweak, enable);
         }
 
-        private static Task<bool> ApplyNetworkPresetAsync()
-        {
-            var changes = NetworkAdapterService.PresetChanges();
-            return changes.Count == 0 ? Task.FromResult(false) : RegistryService.Instance.ApplyValuesWithBackupAsync(changes);
-        }
-
-        private static async Task<bool> ApplyServiceTweakAsync(PerformanceTweak tweak, string serviceName, bool disable)
+        private static async Task<string?> ApplyServiceTweakAsync(PerformanceTweak tweak, string serviceName, bool disable)
         {
             var registry = RegistryService.Instance;
             if (disable)
@@ -1061,17 +1073,18 @@ namespace TweakHub.Services
                     && IsServiceStopped(serviceName);
                 // Off the UI thread: the restore can wait on a UAC prompt for up to two minutes.
                 if (!success) await Task.Run(() => registry.RestoreRegistryValue(tweak.RegistryPath, tweak.RegistryKey, tweak.EnabledValue));
-                return success;
+                return success ? null : RegistryService.VerificationError(result);
             }
 
-            if (!await Task.Run(() => registry.RestoreRegistryValue(tweak.RegistryPath, tweak.RegistryKey, tweak.EnabledValue))) return false;
+            var restoreError = await registry.ApplyTweakWithDetailsAsync(tweak, enable: false);
+            if (restoreError is not null) return restoreError;
             var start = Convert.ToInt32(registry.GetRegistryValue(tweak.RegistryPath, tweak.RegistryKey) ?? 4);
             if (start != 4)
                 await PowerShellService.Instance.ExecuteScriptAsync(
                     $"Start-Service -Name '{serviceName}' -ErrorAction SilentlyContinue",
                     requireAdministrator: true,
                     timeout: TimeSpan.FromMinutes(2));
-            return true;
+            return null;
         }
 
         /// <summary>Asks the service manager directly: a PowerShell Get-Service cost about half a second on every tweak refresh.</summary>
@@ -1142,7 +1155,7 @@ namespace TweakHub.Services
                     WindowsUpdatePresetService.IncludesRegistryValue(tweak.RegistryPath, tweak.RegistryKey))
                     continue;
 
-                if (await ApplyCoreAsync(tweak, false))
+                if (await ApplyCoreAsync(tweak, false) is null)
                 {
                     MarkApplied(tweak.Id, false);
                     restored++;

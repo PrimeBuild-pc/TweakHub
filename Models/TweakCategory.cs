@@ -20,6 +20,8 @@ namespace TweakHub.Models
         public override string ToString() => Name;
     }
 
+    public enum TweakOperationState { Idle, Applying, Failed }
+
     public class PerformanceTweak : System.ComponentModel.INotifyPropertyChanged
     {
         public event System.ComponentModel.PropertyChangedEventHandler? PropertyChanged;
@@ -27,6 +29,7 @@ namespace TweakHub.Models
         protected void OnPropertyChanged(string name) => PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(name));
 
         private bool _isEnabled;
+        private TweakOperationState _operationState;
         private bool _isFavorite;
         private bool _isPreviewVisible;
         private bool _isRestartPending;
@@ -45,6 +48,11 @@ namespace TweakHub.Models
         {
             get => _isEnabled;
             set { _isEnabled = value; OnPropertyChanged(nameof(IsEnabled)); }
+        }
+        public TweakOperationState OperationState
+        {
+            get => _operationState;
+            set { _operationState = value; OnPropertyChanged(nameof(OperationState)); }
         }
         public bool IsFavorite
         {

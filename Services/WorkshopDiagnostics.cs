@@ -4,7 +4,7 @@ using System.Text.Json;
 
 namespace TweakHub.Services;
 
-internal sealed record OperationEvent(DateTimeOffset Time, string Action, string Target, string ValueName, bool Success, bool Registry);
+internal sealed record OperationEvent(DateTimeOffset Time, string Action, string Target, string ValueName, bool Success, bool Registry, string Error);
 internal sealed record Incident(DateTimeOffset Time, string Channel, string Provider, int Id, string Category, string Component);
 internal sealed record IncidentChannel(string Name, Incident[] Events, bool Truncated, bool Failed);
 internal sealed record DiskHealth(string Name, string Bus, string Health, bool Counters, double? Temperature,
@@ -95,7 +95,7 @@ internal static class WorkshopDiagnostics
                         continue;
                     bool registry = root.TryGetProperty("keyPath", out _);
                     output.Enqueue(new(time, String("action"), String(registry ? "keyPath" : "target"),
-                        String("valueName"), result.GetBoolean(), registry));
+                        String("valueName"), result.GetBoolean(), registry, String("error")));
                     if (output.Count > 500) output.Dequeue();
                     string String(string name) => root.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String
                         ? value.GetString() ?? string.Empty : string.Empty;

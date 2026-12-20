@@ -58,22 +58,24 @@ public sealed class HibernationService
             $"& {command}\nif ($LASTEXITCODE -ne 0) {{ throw 'powercfg failed; the original configuration remains backed up.' }}"));
     }
 
-    public async Task<bool> SetDisabledAsync(bool disable)
+    public async Task<bool> SetDisabledAsync(bool disable) => await SetDisabledWithDetailsAsync(disable) is null;
+
+    internal async Task<string?> SetDisabledWithDetailsAsync(bool disable)
     {
         var backup = Load();
         if (disable && backup.Original is null)
         {
             var original = _read();
-            if (original is null || !CanRestore(original)) return false;
-            if (original.Enabled == 0) return true;
+            if (original is null || !CanRestore(original)) return L.Get("Maintenance:HibernationUnavailable");
+            if (original.Enabled == 0) return null;
             backup.Original = original;
             JsonStore.Save(_path, backup); // Save before powercfg, including a failed or cancelled elevation.
         }
-        if (!disable && backup.Original is null) return false;
+        if (!disable && backup.Original is null) return L.Get("Tweaks:NoBackupAvailable");
         var result = await _run(BuildScript(disable ? null : backup.Original));
         var current = _read();
         var verified = result.Success && (disable ? current?.Enabled == 0 : current == backup.Original);
         if (verified && !disable) JsonStore.Save(_path, new Backup());
-        return verified;
+        return verified ? null : RegistryService.VerificationError(result);
     }
 }
