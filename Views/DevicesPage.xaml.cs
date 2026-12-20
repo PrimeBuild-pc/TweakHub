@@ -14,6 +14,12 @@ public partial class DevicesPage : Page
         };
     }
 
+    internal void OpenStorage() => Tabs.SelectedItem = StorageTab;
+    internal void OpenLinks() => Tabs.SelectedItem = LinksTab;
+
+    private void InputTests_Click(object sender, RoutedEventArgs e) =>
+        new Dialogs.InputWorkshopWindow(Window.GetWindow(this)).ShowDialog();
+
     private async void Tabs_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         if (!ReferenceEquals(e.OriginalSource, Tabs) || Tabs.SelectedItem is not TabItem tab) return;
@@ -46,6 +52,14 @@ public partial class DevicesPage : Page
                 var checks = new TweakCheckView();
                 tab.Content = checks;
                 await checks.ScanAsync(elevated: false);
+                break;
+            case nameof(StorageTab) when tab.Content is null:
+                tab.Content = new WindowsInventoryView(WindowsInventoryKind.Storage);
+                break;
+            case nameof(GraphicsTab) or nameof(AppsTab) when tab.Content is null:
+                var inventory = new WindowsInventoryView(tab == GraphicsTab ? WindowsInventoryKind.Graphics : WindowsInventoryKind.Apps);
+                tab.Content = inventory;
+                await inventory.RefreshAsync();
                 break;
         }
     }

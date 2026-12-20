@@ -923,4 +923,29 @@ On Home you can still pause updates for up to 5 weeks in Settings &gt; Windows U
   <data name="CategoryOrTweakDescriptionBrowserSecurity" xml:space="preserve">
     <value>Chrome, Edge, Brave, Vivaldi and Chromium use DNS over HTTPS when the DNS provider supports it and block extensions that other programs install outside the browser's store. Chrome, Brave, Vivaldi and Chromium also upgrade pages to HTTPS; Chrome warns about leaked passwords and Edge keeps the typosquatting checker on.</value>
   </data>
+  <data name="ShowExplorerExtensions" xml:space="preserve"><value>Show file name extensions</value></data>
+  <data name="ShowExplorerExtensionsDescription" xml:space="preserve"><value>Show extensions for known file types in File Explorer.</value></data>
+  <data name="HideExplorerHistory" xml:space="preserve"><value>Hide recent and frequent items</value></data>
+  <data name="HideExplorerHistoryDescription" xml:space="preserve"><value>Hide recent files and frequently used folders on the File Explorer Home page.</value></data>
+  <data name="CategoryOrTweakNameNvidiaContiguousMemory" xml:space="preserve">
+    <value>NVIDIA contiguous system memory</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionNvidiaContiguousMemory" xml:space="preserve">
+    <value>Asks the NVIDIA driver to prefer contiguous blocks of system RAM. The effect depends on the driver version.</value>
+  </data>
+  <data name="NvidiaContiguousMemoryUnavailable" xml:space="preserve">
+    <value>No NVIDIA GPU with the NVIDIA display driver was detected.</value>
+  </data>
+  <data name="DetailMinimumProcessorState" xml:space="preserve"><value>Keeping the processor at a high minimum performance state can make fans louder even during light workloads. Compare temperatures and performance in your own workload before keeping this setting.</value></data>
+  <data name="DetailWindowsSearch" xml:space="preserve"><value>File and content searches can take longer. Apps that use the Windows index, such as classic Outlook, may also return results more slowly. If indexing is too busy, try narrowing its scope in Windows Settings.</value></data>
+  <data name="DetailHibernation" xml:space="preserve"><value>A laptop can no longer save the session to disk before running out of battery. Keep hibernation available if you rely on it to resume your work.</value></data>
+  <data name="DetailRestartWindows" xml:space="preserve"><value>Restart Windows to complete verification.</value></data>
+  <data name="DetailNoRestart" xml:space="preserve"><value>No restart required.</value></data>
+  <data name="DetailMicrosoftDocumentation" xml:space="preserve"><value>Microsoft documentation</value></data>
+  <data name="AdvertisingPrivacyPreset" xml:space="preserve"><value>Advertising and suggestions</value></data>
+  <data name="AdvertisingPrivacyMachineScope" xml:space="preserve"><value>Entire PC (the policy takes effect on Windows Enterprise and Education)</value></data>
+  <data name="AdvertisingPrivacyAlreadyActive" xml:space="preserve"><value>Already active</value></data>
+  <data name="AdvertisingPrivacyWillApply" xml:space="preserve"><value>Will be applied</value></data>
+  <data name="AdvertisingPrivacyPartiallyActive" xml:space="preserve"><value>{0} active, {1} will be applied</value></data>
+  <data name="AdvertisingPrivacyApplyFailed" xml:space="preserve"><value>TweakHub couldn’t complete the preset. Open the preview again to check the current settings.</value></data>
 </root>

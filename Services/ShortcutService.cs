@@ -117,6 +117,7 @@ public sealed class ShortcutService
             new ExternalTool { Name = "PresentMon", Description = L.Get("Tools:DescriptionIntelFramePresentationAndPerformanceMonitoring"), Category = "Monitoring & Diagnostics", WingetId = "Intel.PresentMon" },
             new ExternalTool { Name = "GPUView", Description = L.Get("Tools:DescriptionMicrosoftGPUAndCPUPerformanceTraceVisualization"), Category = "Monitoring & Diagnostics", DownloadUrl = "https://learn.microsoft.com/windows-hardware/drivers/display/using-gpuview" },
             new ExternalTool { Name = "PeStudio", Description = L.Get("Tools:DescriptionStaticInspectionOfWindowsExecutablesWithoutRunning"), Category = "Monitoring & Diagnostics", DownloadUrl = "https://www.winitor.com/download" },
+            new ExternalTool { Name = "Argus", Description = L.Get("Tools:DescriptionArgus"), Category = "Monitoring & Diagnostics", WingetId = "Ray-lea.Argus" },
             new ExternalTool { Name = "Process Explorer", Description = L.Get("Tools:DescriptionSysinternalsProcessHandleAndDLLDiagnostics"), Category = "Monitoring & Diagnostics", WingetId = "Microsoft.Sysinternals.ProcessExplorer" },
             new ExternalTool { Name = "Process Monitor", Description = L.Get("Tools:DescriptionRealTimeFilesystemRegistryAndProcessTracing"), Category = "Monitoring & Diagnostics", WingetId = "Microsoft.Sysinternals.ProcessMonitor" },
             new ExternalTool { Name = "Windows Performance Toolkit (WPR, WPA & Xperf)", Description = L.Get("Tools:DescriptionAdvancedETWRecordingAndAnalysisWithWPR"), Category = "Monitoring & Diagnostics", DownloadUrl = "https://learn.microsoft.com/windows-hardware/get-started/adk-install" },
@@ -270,6 +271,7 @@ public sealed class ShortcutService
             new ExternalTool { Name = "TestDisk & PhotoRec", Description = L.Get("Tools:DescriptionRecoverPartitionsAndFilesFromDamagedMedia"), Category = "Recovery & Forensics", WingetId = "CGSecurity.TestDisk" },
             new ExternalTool { Name = "Sergei Strelec WinPE", Description = L.Get("Tools:DescriptionSergeiStrelec"), Category = "Recovery & Forensics", DownloadUrl = "https://sergeistrelec.name/winpe-10-8-sergei-strelec-english/" },
             new ExternalTool { Name = "Hiren's BootCD PE", Description = L.Get("Tools:DescriptionHirensBootCD"), Category = "Recovery & Forensics", DownloadUrl = "https://www.hirensbootcd.org/" },
+            new ExternalTool { Name = "FTK Imager", Description = L.Get("Tools:DescriptionFtkImager"), Category = "Recovery & Forensics", DownloadUrl = "https://www.exterro.com/digital-forensics-software/ftk-imager" },
             new ExternalTool { Name = "Autopsy", Description = L.Get("Tools:DescriptionOpenSourceDigitalForensicsPlatform"), Category = "Recovery & Forensics", DownloadUrl = "https://www.autopsy.com/download/" },
 
             // Latency and input

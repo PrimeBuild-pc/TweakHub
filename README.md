@@ -213,13 +213,33 @@ New Windows Update service and scheduled-task backups stay in the originating PC
    ```
 
    `TWEAKHUB_ROOT` also points to the folder containing `TweakHub.exe`. Scripts start in that directory in normal and administrator mode.
-3. Create a playbook in **Automated Scripts** and order any built-in/custom tweaks, exact WinGet packages and saved custom scripts you want it to run.
+3. Create a playbook in **Automated Scripts** and order the tweaks, WinGet packages and scripts you want to run. Use the WinGet search in the editor to add a package by its exact ID and source.
 4. Export the complete profile from **Settings**. Copy `Apps` separately if another PC needs the same portable binaries.
-5. On the destination PC, import the profile, review unavailable references, populate `Apps` as needed, then preview and run the playbook. Execution stops at the first failed step and saves a log.
+5. On the destination PC, import the profile and populate `Apps` as needed. Review current and target values where TweakHub can determine them, then select which steps to run. The selection applies to this run. Execution stops at the first failed step and saves a log.
 
 An imported script is retained even if its referenced executable is absent. Running it then fails with the missing path; TweakHub never silently removes the script or reports false success.
 
 </details>
+
+### Preview a playbook from PowerShell
+
+Export the playbook from **Automated Scripts**, then run this from the TweakHub folder. The command produces a JSON report to standard output without running the playbook or opening a window. Scripts appear with an `unknown` effect.
+
+```powershell
+dotnet .\TweakHub.dll --preview-playbook 'C:\Lab\Setup.tweakhub-playbook.json' > preview.json
+$LASTEXITCODE
+```
+
+You can also use the packaged executable with redirected streams. Start it from an elevated shell if Windows requires elevation for the desktop launcher.
+
+```powershell
+$process = Start-Process -FilePath '.\TweakHub.exe' -Wait -PassThru `
+    -ArgumentList '--preview-playbook "C:\Lab\Setup.tweakhub-playbook.json"' `
+    -RedirectStandardOutput 'preview.json' -RedirectStandardError 'preview.err'
+$process.ExitCode
+```
+
+The report includes `schemaVersion`, `canRun`, `administratorSteps`, `steps` in execution order with zero-based indexes, and `errors`. Step states are `change`, `atTarget`, `unavailable` and `unknown`. Exit codes are `0` for a generated preview, `1` for a file or runtime error, `2` for invalid command usage and `3` for invalid playbook data or unresolved references.
 
 <details>
 <summary><b>What a profile includes and excludes</b></summary>
@@ -334,6 +354,28 @@ Yes. Copy the complete portable folder (`TweakHub.exe`, `portable.flag` and `Dat
 ## Hardware reports
 
 To help improve device detection and motherboard support, open **Settings → Help improve TweakHub** and select **Export hardware report**. Review the saved JSON, then select **Open GitHub issue** and attach it to a comment. A [standalone collector](Scripts/Collect-TweakHub-Hardware.cmd) is also available. See [collection instructions and privacy details](docs/hardware-reports.md) before sharing.
+
+## How a playbook runs
+
+A playbook is an ordered list of tweaks, WinGet packages, scripts and other steps. TweakHub validates it, shows what each step will do, and runs only the steps you select. It stops at the first failure and writes a log. Registry tweak steps keep a backup so they can be undone; power-plan steps do not.
+
+```mermaid
+flowchart TD
+    A["Build a playbook"] --> B["Export or import a .tweakhub-playbook.json"]
+    B --> C{"Preflight validation"}
+    C -- "errors" --> X["Blocked: nothing runs"]
+    C -- "ok" --> D["Preview: what each step does, admin and restart notes"]
+    D --> E["You select the steps to run"]
+    E --> F["Run the next step"]
+    F --> G{"Step succeeded?"}
+    G -- "yes, more steps" --> F
+    G -- "yes, last step" --> I["Playbook completed"]
+    G -- "no" --> H["Stop at the first failure"]
+    H --> J["Log saved under Data/Logs"]
+    I --> J
+    F -. "registry tweak steps" .-> K[("Backup in Data/Undo and audit log")]
+    K -. "restore" .-> L["Undo the registry change"]
+```
 
 ## Build from source
 

@@ -45,6 +45,35 @@ public class PlaybookStepTypesTests
         }
     }
 
+    [Test]
+    public void ReviewSelectionPreservesOrderAndDoesNotChangeTheSavedPlaybook()
+    {
+        var saved = EverySection();
+        var selected = PlaybookService.SelectSteps(saved, "010011")!;
+
+        Assert.That(selected.Id, Is.EqualTo(saved.Id));
+        Assert.That(selected.Steps, Is.EqualTo(new[] { saved.Steps[1], saved.Steps[4], saved.Steps[5] }));
+        Assert.That(saved.Steps, Has.Count.EqualTo(6));
+    }
+
+    [TestCase("000000")]
+    [TestCase("10101")]
+    [TestCase("10000x")]
+    public void ReviewSelectionRejectsEmptyOrInvalidSelections(string selection)
+    {
+        Assert.That(PlaybookService.SelectSteps(EverySection(), selection), Is.Null);
+    }
+
+    [Test]
+    public void ReviewComparesRegistryDataAndKindIncludingAbsence()
+    {
+        var current = new RegistryValueChange(@"HKCU\Software\Test", "Value", 1);
+        Assert.That(RegistryService.MatchesValue(current, current with { Value = 1u }), Is.True);
+        Assert.That(RegistryService.MatchesValue(current, current with { Kind = Microsoft.Win32.RegistryValueKind.QWord }), Is.False);
+        Assert.That(RegistryService.MatchesValue(current, current with { Value = null }), Is.False);
+        Assert.That(RegistryService.MatchesValue(current with { Value = null }, current with { Value = null }), Is.True);
+    }
+
     [TestCase(PlaybookStepType.TweakCheck, "NotACheck", "")]
     [TestCase(PlaybookStepType.SecurityFix, "BitLocker", "")]
     [TestCase(PlaybookStepType.WindowsUpdate, "Custom", "")]
@@ -116,12 +145,42 @@ public class PlaybookStepTypesTests
     [Test]
     public void AllowListsMatchWhatTheServicesProduce()
     {
-        Assert.That(TweakCheckService.Evaluate(_ => null, [], "Normal").Select(check => check.Id), Is.EqualTo(TweakCheckService.Ids));
+        Assert.That(TweakCheckService.Evaluate(_ => null, [], "Normal").Where(check => check.ReadOnlyValues.Count == 0)
+            .Select(check => check.Id), Is.EqualTo(TweakCheckService.Ids));
         var failing = SecurityService.ParseSnapshot("""
             {"Defender":{"Mode":"Normal","RealTime":false,"SignatureAge":30},"Firewall":[0,1,1],"EnableLUA":0,"ConsentPrompt":0,
              "Smb1":1,"RdpDenied":0,"BitLocker":2,"SecureBoot":0,"LastUpdateDays":90,"MemoryIntegrity":0}
             """);
         Assert.That(failing.Checks.Where(check => check.CanFix).Select(check => check.Id), Is.EquivalentTo(SecurityService.FixableIds));
+    }
+
+    [Test]
+    public void DisabledDiagnosticsAndEventLoggingAreDetectedWithoutOfferingRepair()
+    {
+        var checks = TweakCheckService.Evaluate(name => name.Key.EndsWith(@"\DPS") && name.Value == "Start" ? 4
+            : name.Key.EndsWith(@"\EventLog-System") && name.Value == "Start" ? 0 : null, [], "Normal");
+
+        foreach (var id in new[] { "DiagnosticServices", "SystemEventLogging" })
+        {
+            var check = checks.Single(item => item.Id == id);
+            Assert.That(check.Status, Is.EqualTo(TweakCheckStatus.Flagged), id);
+            Assert.That(check.CanRepair, Is.False, id);
+            Assert.That(check.Repair, Is.Empty, id);
+            Assert.That(check.Preview, Does.Contain("reg query").And.Not.Contain("reg add").And.Not.Contain("reg delete"), id);
+        }
+    }
+
+    [Test]
+    public void DevicePreviewUsesTheSavedIdOrAUniqueMatchByClassAndName()
+    {
+        var first = new PnpDeviceInfo("PCI\\FIRST", "GPU", "Display", "OK", true, 0, "", "", "");
+        var second = first with { Id = "PCI\\SECOND" };
+        var otherClass = second with { Class = "Media" };
+
+        Assert.That(PlaybookService.MatchDevice([first, second], "pci\\second", "old name", "Display"), Is.EqualTo(second));
+        Assert.That(PlaybookService.MatchDevice([first, otherClass], "PCI\\UNKNOWN", "gpu", "display"), Is.EqualTo(first));
+        Assert.That(PlaybookService.MatchDevice([first, second], "PCI\\UNKNOWN", "GPU", "Display"), Is.Null);
+        Assert.That(PlaybookService.MatchDevice([first], "PCI\\UNKNOWN", "GPU", ""), Is.Null);
     }
 
     [Test]

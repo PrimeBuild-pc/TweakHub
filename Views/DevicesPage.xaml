@@ -38,8 +38,16 @@
             <TabItem x:Name="InterruptsTab" Header="{loc:Loc Devices:TabInterrupts}"/>
             <TabItem x:Name="AffinityTab" Header="{loc:Loc Maintenance:AffinityTitle}"/>
             <TabItem x:Name="UsbTab" Header="{loc:Loc Devices:TabUsb}"/>
+            <TabItem x:Name="InputTestsTab" Header="{loc:Loc Workshop:InputTitle}">
+                <StackPanel Margin="16" HorizontalAlignment="Left">
+                    <Button Content="{loc:Loc Workshop:InputTitle}" Click="InputTests_Click"/>
+                </StackPanel>
+            </TabItem>
             <TabItem x:Name="UsbTopologyTab" Header="{loc:Loc Devices:UsbTopologyTitle}"/>
             <TabItem x:Name="LinksTab" Header="{loc:Loc Devices:TabLinks}"/>
+            <TabItem x:Name="StorageTab" Header="{loc:Loc Devices:InventoryStorage}"/>
+            <TabItem x:Name="GraphicsTab" Header="{loc:Loc Devices:InventoryGraphics}"/>
+            <TabItem x:Name="AppsTab" Header="{loc:Loc Devices:InventoryApps}"/>
             <TabItem x:Name="ChecksTab" Header="{loc:Loc Devices:TabChecks}"/>
         </TabControl>
     </Grid>

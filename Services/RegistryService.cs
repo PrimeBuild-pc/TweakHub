@@ -56,6 +56,11 @@ namespace TweakHub.Services
             lock (_lock) LoadBackups();
         }
 
+        internal void InitializeForPreview()
+        {
+            lock (_lock) LoadBackups(logErrors: false);
+        }
+
         public bool ApplyTweak(PerformanceTweak tweak, bool enable)
         {
             if (tweak.Type != TweakType.Registry) return false;
@@ -277,6 +282,17 @@ namespace TweakHub.Services
 
         internal RegistryValueChange ReadValue(string keyPath, string valueName) =>
             AsChange(ReadBackup(keyPath, valueName));
+
+        internal static bool MatchesValue(RegistryValueChange current, RegistryValueChange desired) =>
+            desired.Value is null ? current.Value is null
+                : current.Kind == desired.Kind && ValuesEqual(current.Value, Normalize(desired.Value));
+
+        internal RegistryValueChange? ReadOriginalValue(string keyPath, string valueName)
+        {
+            lock (_lock)
+                return _backups.GetValueOrDefault(BackupKey(keyPath, valueName)) is { } backup
+                    ? AsChange(backup) : null;
+        }
 
         private static RegistryValueChange AsChange(RegistryBackup backup) =>
             new(backup.KeyPath, backup.ValueName, backup.Existed ? Decode(backup) : null, backup.Kind);
@@ -648,7 +664,7 @@ namespace TweakHub.Services
             _ => Convert.ToString(value, CultureInfo.InvariantCulture) ?? string.Empty
         };
 
-        private void LoadBackups()
+        private void LoadBackups(bool logErrors = true)
         {
             _backups.Clear();
             if (!File.Exists(_backupFile)) return;
@@ -656,7 +672,7 @@ namespace TweakHub.Services
             var backups = JsonStore.Load<List<RegistryBackup>>(_backupFile, message =>
             {
                 corrupt = true;
-                Log("load-backup", string.Empty, string.Empty, false, message);
+                if (logErrors) Log("load-backup", string.Empty, string.Empty, false, message);
             });
             // A hand-edited or truncated file can hold nulls: skip those entries instead of failing at startup.
             foreach (var backup in backups.Where(backup => backup is { KeyPath: not null, ValueName: not null }))
@@ -793,7 +809,7 @@ namespace TweakHub.Services
             _ => value
         };
 
-        private static RegistryValueKind GetValueKind(object value) => value switch
+        internal static RegistryValueKind GetValueKind(object value) => value switch
         {
             int or uint => RegistryValueKind.DWord,
             long => RegistryValueKind.QWord,

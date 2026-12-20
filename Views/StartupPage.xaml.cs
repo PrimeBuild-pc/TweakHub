@@ -29,6 +29,9 @@ public partial class StartupPage : Page
         Loaded += async (_, _) => { if (_triage is null && ScanButton.IsEnabled) await ScanAsync(elevated: false); };
     }
 
+    private void StartupComparison_Click(object sender, RoutedEventArgs e) =>
+        new StartupComparisonWindow(Window.GetWindow(this), _triage?.Elevated ?? false).ShowDialog();
+
     private async void Scan_Click(object sender, RoutedEventArgs e) => await ScanAsync(elevated: false);
 
     private async void ElevatedScan_Click(object sender, RoutedEventArgs e) => await ScanAsync(elevated: true);

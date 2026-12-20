@@ -1,7 +1,10 @@
 using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
+using System.Windows.Navigation;
 using Microsoft.Win32;
 using ToggleSwitch = ModernWpf.Controls.ToggleSwitch;
 using TweakHub.Localization;
@@ -60,7 +63,6 @@ namespace TweakHub.Views
             _filterQueued = true;
             Dispatcher.InvokeAsync(() => { _filterQueued = false; if (IsLoaded) ApplyRiskFilter(); });
         }
-        private readonly PowerShellService _powerShellService = PowerShellService.Instance;
 
 
         private void TweakService_PropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
@@ -625,6 +627,20 @@ namespace TweakHub.Views
             }
         }
 
+        private async void Documentation_RequestNavigate(object sender, RequestNavigateEventArgs e)
+        {
+            e.Handled = true;
+            try
+            {
+                Process.Start(new ProcessStartInfo(e.Uri.AbsoluteUri) { UseShellExecute = true });
+            }
+            catch (Win32Exception)
+            {
+                await AppDialog.ShowErrorAsync(Window.GetWindow(this), L.Get("Tweaks:DetailMicrosoftDocumentation"),
+                    L.Format("Repair:LinkError", e.Uri.AbsoluteUri));
+            }
+        }
+
         private static string BuildPreview(PerformanceTweak tweak)
         {
             if (tweak.IsUnavailable) return string.Empty;
@@ -645,6 +661,7 @@ namespace TweakHub.Views
                 "disable_hibernation" => "powercfg.exe /hibernate off",
                 "disable_sysmain" => ServicePreview("SysMain"),
                 "disable_windows_search" => ServicePreview("WSearch"),
+                NvidiaMemoryTweak.Id => L.Get("Tweaks:NvidiaContiguousMemoryUnavailable"),
                 _ when tweak.Type == TweakType.Registry => RegistryService.PreviewCommand(new(tweak.RegistryPath, tweak.RegistryKey,
                     tweak.EnabledValue, tweak.EnabledValue switch
                     {
@@ -675,6 +692,59 @@ namespace TweakHub.Views
             {
                 await AppDialog.ShowErrorAsync(Window.GetWindow(this), L.Get("Tweaks:BackupFailed"), ex.Message);
             }
+        }
+
+        private async void PreviewAdvertisingPrivacy_Click(object sender, RoutedEventArgs e)
+        {
+            var owner = Window.GetWindow(this);
+            var title = L.Get("Tweaks:AdvertisingPrivacyPreset");
+            AdvertisingPrivacyPreviewButton.IsEnabled = false;
+            try
+            {
+                var tweaks = _tweakService.TweakCategories.SelectMany(category => category.Tweaks).ToArray();
+                var preview = await Task.Run(() => AdvertisingPrivacyPreset.Preview(tweaks,
+                    tweak => TweakService.BuildAllows(tweak, enable: true), _registryService.Matches));
+                var message = string.Join("\n\n", preview.GroupBy(row => row.Tweak).Select(group =>
+                    string.Join("\n", new[] { group.Key.Name, group.Key.Description }
+                        .Concat(group.Select(DescribeAdvertisingPrivacyRow)))));
+
+                if (!preview.Any(row => row.Pending.Count > 0))
+                {
+                    await AppDialog.ShowAsync(owner, title, message);
+                    return;
+                }
+
+                if (!await AppDialog.ConfirmAsync(owner, title, message,
+                        L.Get("Tweaks:Apply"), L.Get("Tweaks:Cancel"))) return;
+
+                var applied = await AdvertisingPrivacyPreset.ApplyAsync(preview, _registryService);
+                _tweakService.RefreshBackupState();
+                await _tweakService.RefreshTweakStatesAsync();
+                NotifyMainWindowBadgeUpdate();
+                if (applied)
+                    await AppDialog.ShowAsync(owner, title, L.Get("Tweaks:TweaksApplied"));
+                else
+                    await AppDialog.ShowErrorAsync(owner, title, L.Get("Tweaks:AdvertisingPrivacyApplyFailed"));
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex);
+                await AppDialog.ShowErrorAsync(owner, title, L.Get("Tweaks:AdvertisingPrivacyApplyFailed"));
+            }
+            finally
+            {
+                AdvertisingPrivacyPreviewButton.IsEnabled = true;
+            }
+        }
+
+        private static string DescribeAdvertisingPrivacyRow(AdvertisingPrivacyPreset.Row row)
+        {
+            var scope = L.Get(row.MachineWide ? "Tweaks:AdvertisingPrivacyMachineScope" : "Scripts:CurrentUser");
+            var state = !row.Available ? L.Get("Tweaks:WindowsBuildUnavailable")
+                : row.Pending.Count == 0 ? L.Get("Tweaks:AdvertisingPrivacyAlreadyActive")
+                : row.Pending.Count == row.Total ? L.Get("Tweaks:AdvertisingPrivacyWillApply")
+                : L.Format("Tweaks:AdvertisingPrivacyPartiallyActive", row.Total - row.Pending.Count, row.Pending.Count);
+            return $"{scope} · {state}";
         }
 
         private async void ApplyAllButton_Click(object sender, RoutedEventArgs e)
@@ -763,21 +833,12 @@ namespace TweakHub.Views
                 progress.UpdateStatus(L.Get("Tweaks:RequestingRestorePoint"));
                 progress.UpdateProgress(30);
 
-                var script = @"
-                    try {
-                        Checkpoint-Computer -Description 'TweakHub - Pre Tweaks' -RestorePointType 'MODIFY_SETTINGS'
-                        Write-Output 'OK'
-                    } catch {
-                        Write-Error $_.Exception.Message
-                    }
-                ";
-
-                var result = await _powerShellService.ExecuteScriptAsync(script, requireAdministrator: true, timeout: TimeSpan.FromMinutes(5));
+                var result = await RestorePointService.CreateAsync();
 
                 progress.UpdateProgress(100);
                 progress.Close();
 
-                if (result.Success && result.Output.Contains("OK"))
+                if (result.Success)
                 {
                     await AppDialog.ShowAsync(Window.GetWindow(this), L.Get("Tweaks:RestorePointCreated"), L.Get("Tweaks:RestorePointCreatedMessage"));
                 }

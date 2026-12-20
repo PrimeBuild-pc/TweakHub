@@ -106,6 +106,23 @@
                         <TextBlock Text="{Binding UnavailableReason}" Style="{StaticResource DescriptionTextStyle}"
                                    Foreground="{DynamicResource WarningBrush}"
                                    Visibility="{Binding IsUnavailable, Converter={StaticResource BoolToVis}}"/>
+                        <TextBlock Text="{Binding TradeOff}" Style="{StaticResource TweakDescriptionStyle}"/>
+                        <TextBlock Text="{Binding RestartRequirement}" Style="{StaticResource TweakDescriptionStyle}"/>
+                        <TextBlock Margin="0,0,0,8" TextWrapping="Wrap">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding DocumentationUri}" Value="{x:Null}">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                            <Hyperlink NavigateUri="{Binding DocumentationUri}" RequestNavigate="Documentation_RequestNavigate"
+                                       Style="{StaticResource RiskExplanationLinkStyle}">
+                                <Run Text="{loc:Loc Tweaks:DetailMicrosoftDocumentation}"/>
+                            </Hyperlink>
+                        </TextBlock>
                         <Border Style="{StaticResource TweakCommandSurfaceStyle}">
                             <TextBox Text="{Binding PreviewContent, Mode=OneWay}" Style="{StaticResource CommandPreviewTextStyle}"
                                      AutomationProperties.Name="{loc:Loc Tweaks:RegistryTweaksPagePreviewRegistryChanges}"/>
@@ -303,6 +320,16 @@
                                                      AutomationProperties.Name="{loc:Loc Tweaks:RegistryTweaksPagePreviewRegistryChanges}"/>
                                         </Border>
                                     </StackPanel>
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource SettingsCardStyle}" Margin="0,0,0,16">
+                                <StackPanel>
+                                    <TextBlock Text="{loc:Loc Tweaks:AdvertisingPrivacyPreset}"
+                                               Style="{StaticResource RegistryGroupHeadingStyle}" TextWrapping="Wrap"/>
+                                    <Button x:Name="AdvertisingPrivacyPreviewButton" Style="{StaticResource SecondaryButtonStyle}"
+                                            HorizontalAlignment="Left" Margin="0,8,0,0"
+                                            Content="{loc:Loc Tweaks:RegistryTweaksPagePreviewRegistryChanges}"
+                                            Click="PreviewAdvertisingPrivacy_Click"/>
                                 </StackPanel>
                             </Border>
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,16">

@@ -5,18 +5,16 @@
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
   <data name="Title" xml:space="preserve"><value>Cleanup</value></data>
-  <data name="Intro" xml:space="preserve"><value>Preview aged temporary files and caches before choosing what to remove. Estimates use file lengths. Changes in free space also reflect work done by Windows and other apps.</value></data>
   <data name="Scan" xml:space="preserve"><value>Quick scan</value></data>
   <data name="CleanSelected" xml:space="preserve"><value>Clean selected</value></data>
-  <data name="StorageRecommendations" xml:space="preserve"><value>Windows cleanup recommendations</value></data>
-  <data name="SavePreferences" xml:space="preserve"><value>Save category preferences</value></data>
+  <data name="StorageRecommendations" xml:space="preserve"><value>Cleanup recommendations</value></data>
+  <data name="SavePreferences" xml:space="preserve"><value>Save selection</value></data>
   <data name="Components" xml:space="preserve"><value>Windows component store</value></data>
   <data name="ComponentHint" xml:space="preserve"><value>Analyze the component store separately. Cleanup can take longer and immediately removes superseded component versions, without the scheduled task’s grace period. Administrator approval is required.</value></data>
   <data name="Analyze" xml:space="preserve"><value>Analyze as administrator</value></data>
   <data name="CleanComponents" xml:space="preserve"><value>Clean components</value></data>
   <data name="OriginalOutput" xml:space="preserve"><value>Original DISM output</value></data>
-  <data name="Scanning" xml:space="preserve"><value>Scanning known cleanup locations…</value></data>
-  <data name="Review" xml:space="preserve"><value>Review the preview and select the categories to clean.</value></data>
+  <data name="Review" xml:space="preserve"><value>Scan complete. Check your selection.</value></data>
   <data name="ScanCanceled" xml:space="preserve"><value>Scan canceled. Run a new scan to clean.</value></data>
   <data name="ConfirmClean" xml:space="preserve"><value>Permanently remove eligible items from these categories?{0}{1}</value></data>
   <data name="Cleaning" xml:space="preserve"><value>Cleaning selected categories…</value></data>
@@ -28,12 +26,10 @@
   <data name="SettingsUnavailable" xml:space="preserve"><value>Windows could not open cleanup recommendations on this device.</value></data>
   <data name="PreferencesSaved" xml:space="preserve"><value>Category preferences saved.</value></data>
   <data name="Unknown" xml:space="preserve"><value>Unavailable</value></data>
-  <data name="Preview" xml:space="preserve"><value>Preview: {0:N0} candidates. Estimated size: {1}.</value></data>
   <data name="CacheEstimate" xml:space="preserve"><value>Windows manages this cache and its reported payload sizes do not establish recoverable space.</value></data>
   <data name="ExecutionResult" xml:space="preserve"><value>{0}. Completed: {1:N0}. Skipped: {2:N0}. Failed: {3:N0}.</value></data>
   <data name="Reason" xml:space="preserve"><value>{0:N0} {1}</value></data>
-  <data name="FreeSpace" xml:space="preserve"><value>{0} Free space: {1}.</value></data>
-  <data name="SpaceChange" xml:space="preserve"><value>Observed change: {0}.</value></data>
+  <data name="SpaceChange" xml:space="preserve"><value>Free space change: {0}</value></data>
   <data name="Unexpected" xml:space="preserve"><value>Unexpected or unreadable results.</value></data>
   <data name="UserTemp" xml:space="preserve"><value>Your temporary files</value></data>
   <data name="UserTempHint" xml:space="preserve"><value>Known local Temp directory for the signed-in user. Preserves recent files and recognized diagnostic logs.</value></data>
@@ -61,4 +57,23 @@
   <data name="CacheFailed" xml:space="preserve"><value>Windows did not confirm the cache cleanup.</value></data>
   <data name="ServicingBusy" xml:space="preserve"><value>Windows component servicing is already in progress.</value></data>
   <data name="ComponentVerificationFailed" xml:space="preserve"><value>The cleanup ran, but DISM could not verify the component store afterward. Run Analyze again to check the result.</value></data>
+  <data name="Disks" xml:space="preserve"><value>Local disks</value></data>
+  <data name="ReadingDisks" xml:space="preserve"><value>Reading disk space…</value></data>
+  <data name="DiskUsage" xml:space="preserve"><value>{0} used · {1} free · {2} total</value></data>
+  <data name="SpaceChangeHint" xml:space="preserve"><value>Change in free space during cleanup, including activity from other apps.</value></data>
+  <data name="Presets" xml:space="preserve"><value>Presets</value></data>
+  <data name="PresetTemp" xml:space="preserve"><value>Temporary files</value></data>
+  <data name="PresetShaders" xml:space="preserve"><value>Shader caches</value></data>
+  <data name="PresetAll" xml:space="preserve"><value>All categories</value></data>
+  <data name="PresetSaved" xml:space="preserve"><value>Saved selection</value></data>
+  <data name="Categories" xml:space="preserve"><value>Categories</value></data>
+  <data name="Details" xml:space="preserve"><value>Details</value></data>
+  <data name="Tools" xml:space="preserve"><value>Windows tools</value></data>
+  <data name="Ready" xml:space="preserve"><value>Scan to find files and caches you can remove.</value></data>
+  <data name="ScanProgress" xml:space="preserve"><value>Scanning · {0}/{1} categories</value></data>
+  <data name="Candidates" xml:space="preserve"><value>{0:N0} candidates</value></data>
+  <data name="SelectionSize" xml:space="preserve"><value>Selected · {0}</value></data>
+  <data name="SelectionSummary" xml:space="preserve"><value>Selected · {0} estimated · {1:N0} items</value></data>
+  <data name="SelectionPartial" xml:space="preserve"><value>Selected · {0} · partial estimate · {1:N0} items</value></data>
+  <data name="EstimateHint" xml:space="preserve"><value>Estimates add up file sizes. The space Windows frees may differ.</value></data>
 </root>

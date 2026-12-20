@@ -1056,4 +1056,49 @@ Tej czynności nie można cofnąć w TweakHub. Usunięte urządzenie pojawi się
   <data name="RestartNotice" xml:space="preserve"><value>Uruchom Windows ponownie, aby dokończyć zmianę dla: {0}</value></data>
   <data name="VerifyOk" xml:space="preserve"><value>Po ponownym uruchomieniu ostatnia zmiana urządzeń obowiązuje.</value></data>
   <data name="VerifyBad" xml:space="preserve"><value>Po ponownym uruchomieniu te urządzenia nie są w oczekiwanym stanie: {0}</value></data>
+  <data name="CheckDiagnosticServices" xml:space="preserve"><value>Usługi diagnostyczne</value></data>
+  <data name="CheckDiagnosticServicesExplain" xml:space="preserve"><value>Wyłączenie usług diagnostycznych może uniemożliwić systemowi Windows rozpoznawanie problemów z siecią lub urządzeniami.</value></data>
+  <data name="CheckSystemEventLogging" xml:space="preserve"><value>Rejestrowanie zdarzeń systemowych</value></data>
+  <data name="CheckSystemEventLoggingExplain" xml:space="preserve"><value>Wyłączone sesje rejestrowania mogą powodować braki w dziennikach potrzebnych do diagnozy awarii lub analizy incydentów.</value></data>
+  <data name="InventoryStorage" xml:space="preserve"><value>Dysk systemowy</value></data>
+  <data name="InventoryGraphics" xml:space="preserve"><value>Grafika</value></data>
+  <data name="InventoryApps" xml:space="preserve"><value>Aplikacje systemu Windows</value></data>
+  <data name="InventoryRefresh" xml:space="preserve"><value>Skanuj</value></data>
+  <data name="InventoryCompress" xml:space="preserve"><value>Kompresuj Windows</value></data>
+  <data name="InventoryDecompress" xml:space="preserve"><value>Rozpakuj Windows</value></data>
+  <data name="InventoryProvisioned" xml:space="preserve"><value>Aplikacje przygotowane dla nowych użytkowników</value></data>
+  <data name="InventorySelectedApp" xml:space="preserve"><value>Otwórz ustawienia wybranej aplikacji</value></data>
+  <data name="InventoryCurrentUser" xml:space="preserve"><value>Aplikacje bieżącego użytkownika</value></data>
+  <data name="InventoryReport" xml:space="preserve"><value>Wyniki skanowania</value></data>
+  <data name="InventoryStorageDescription" xml:space="preserve"><value>Sprawdź CompactOS, wolne miejsce, powiadomienia TRIM i zarezerwowaną pamięć. Pełne skanowanie wymaga uprawnień administratora.</value></data>
+  <data name="InventoryGraphicsDescription" xml:space="preserve"><value>Zobacz karty graficzne wykryte przez Windows. W ustawieniach grafiki wybierz GPU aplikacji lub zmień optymalizację gier w oknie.</value></data>
+  <data name="InventoryAppsDescription" xml:space="preserve"><value>Zarządzaj aplikacjami pakietowymi na swoim koncie. Przytrzymaj Ctrl lub Shift, aby wybrać kilka obsługiwanych aplikacji. Aplikacje aprowizowane są wyświetlane osobno.</value></data>
+  <data name="InventoryGraphicsSettings" xml:space="preserve"><value>Otwórz ustawienia grafiki Windows</value></data>
+  <data name="InventoryAppsSettings" xml:space="preserve"><value>Otwórz listę zainstalowanych aplikacji</value></data>
+  <data name="InventoryProvisionedHint" xml:space="preserve"><value>Użyj przycisku powyżej, aby sprawdzić pakiety dla nowych kont. Skanowanie wymaga uprawnień administratora.</value></data>
+  <data name="InventoryEmpty" xml:space="preserve"><value>Nie znaleziono elementów.</value></data>
+  <data name="InventoryDiskSpace" xml:space="preserve"><value>{0}  ·  Wolne {1:N1} GiB z {2:N1} GiB</value></data>
+  <data name="InventoryTrim" xml:space="preserve"><value>Zasady powiadomień TRIM</value></data>
+  <data name="InventoryReserved" xml:space="preserve"><value>Zarezerwowana pamięć</value></data>
+  <data name="InventoryCompressConfirm" xml:space="preserve"><value>Włącz CompactOS, aby oszczędzić miejsce przez kompresję plików systemowych. Operacja może potrwać.</value></data>
+  <data name="InventoryDecompressConfirm" xml:space="preserve"><value>Wyłącz CompactOS, aby rozpakować pliki systemowe. Upewnij się, że na dysku jest wystarczająco dużo miejsca.</value></data>
+  <data name="InventoryAppProtected" xml:space="preserve"><value>Chroniona</value></data>
+  <data name="InventoryAppScope" xml:space="preserve"><value>Odinstalowanie w ustawieniach Windows dotyczy tego konta. Ponowna instalacja zależy od źródła pakietu, np. Microsoft Store lub organizacji.</value></data>
+  <data name="InventoryLoading" xml:space="preserve"><value>Odczytywanie konfiguracji Windows…</value></data>
+  <data name="InventoryAppReady" xml:space="preserve"><value>Można usunąć</value></data>
+  <data name="InventoryAppUseSettings" xml:space="preserve"><value>Zarządzaj w ustawieniach Windows</value></data>
+  <data name="InventoryAppLocalAvailable" xml:space="preserve"><value>Niezainstalowana · Można przywrócić lokalnie</value></data>
+  <data name="InventoryAppStoreAvailable" xml:space="preserve"><value>Niezainstalowana · Zobacz w Microsoft Store</value></data>
+  <data name="InventoryAppRemove" xml:space="preserve"><value>Usuń wybrane aplikacje</value></data>
+  <data name="InventoryAppRemoveConfirm" xml:space="preserve"><value>Usunąć te aplikacje z konta {0}? Lokalne dane aplikacji mogą zostać utracone.&#10;&#10;{1}</value></data>
+  <data name="InventoryAppRestore" xml:space="preserve"><value>Przywróć lokalną aplikację</value></data>
+  <data name="InventoryAppStore" xml:space="preserve"><value>Otwórz w Microsoft Store</value></data>
+  <data name="InventoryAppRemoved" xml:space="preserve"><value>Usunięto</value></data>
+  <data name="InventoryAppRestored" xml:space="preserve"><value>Przywrócono</value></data>
+  <data name="InventoryAppNotCompleted" xml:space="preserve"><value>Nie udało się dokończyć zmiany</value></data>
+  <data name="InventoryAppImpactNews" xml:space="preserve"><value>Utracisz dostęp do aplikacji MSN Wiadomości i jej kanałów.</value></data>
+  <data name="InventoryAppImpactWeather" xml:space="preserve"><value>Utracisz dostęp do prognoz i zapisanych lokalizacji w aplikacji MSN Pogoda.</value></data>
+  <data name="InventoryAppImpactSolitaire" xml:space="preserve"><value>Utracisz dostęp do gier i wyzwań z tej kolekcji.</value></data>
+  <data name="InventoryAppImpactFeedback" xml:space="preserve"><value>Utracisz aplikację do zgłaszania i śledzenia opinii o Windows.</value></data>
+  <data name="InventoryAppReinstallHint" xml:space="preserve"><value>Możesz ponownie zainstalować te aplikacje z Microsoft Store, korzystając z listy aplikacji w TweakHub.</value></data>
 </root>

@@ -12,7 +12,7 @@ namespace TweakHub.Views.Dialogs;
 public partial class PlaybookDialog : Window
 {
     /// <param name="StepName">Name saved in the step when it differs from the list entry (services: the entry also shows the mode).</param>
-    private sealed record AddChoice(string Name, string ReferenceId, string WingetId, string Data = "", string? StepName = null)
+    private sealed record AddChoice(string Name, string ReferenceId, string WingetId, string Data = "", string? StepName = null, string? WingetSource = null)
     {
         public override string ToString() => Name;
     }
@@ -83,6 +83,7 @@ public partial class PlaybookDialog : Window
     {
         var kind = SelectedKind;
         AddEnabledBox.Visibility = kind == PlaybookStepType.Tweak ? Visibility.Visible : Visibility.Collapsed;
+        WingetSearchButton.Visibility = kind == PlaybookStepType.Winget ? Visibility.Visible : Visibility.Collapsed;
         AddItemBox.Text = string.Empty;
         AddItemBox.ItemsSource = kind switch
         {
@@ -146,7 +147,21 @@ public partial class PlaybookDialog : Window
             var step = PlaybookService.DnsStep(servers);
             choice = new AddChoice(step.Name, step.ReferenceId, string.Empty, step.Data);
         }
-        if (choice is null) return;
+        if (choice is not null) AddStep(kind, choice);
+    }
+
+    private void WingetSearch_Click(object sender, RoutedEventArgs e)
+    {
+        var dialog = new WingetSearchDialog(AddItemBox.Text.Trim()) { Owner = this };
+        if (dialog.ShowDialog() == true && dialog.Result is { } package)
+        {
+            AddStep(PlaybookStepType.Winget,
+                new AddChoice(package.Name, string.Empty, package.Id, WingetSource: package.Source));
+        }
+    }
+
+    private void AddStep(PlaybookStepType kind, AddChoice choice)
+    {
         var name = choice.StepName ?? choice.Name;
         _steps.Add(new PlaybookStep
         {
@@ -154,6 +169,7 @@ public partial class PlaybookDialog : Window
             Name = name.Length > 100 ? name[..100] : name,
             ReferenceId = choice.ReferenceId,
             WingetId = choice.WingetId,
+            WingetSource = choice.WingetSource,
             Data = choice.Data,
             TargetEnabled = kind != PlaybookStepType.Tweak || AddEnabledBox.IsChecked == true
         });
@@ -207,6 +223,7 @@ public partial class PlaybookDialog : Window
         ReferenceId = step.ReferenceId,
         Name = step.Name,
         WingetId = step.WingetId,
+        WingetSource = step.WingetSource,
         TargetEnabled = step.TargetEnabled,
         Data = step.Data
     };

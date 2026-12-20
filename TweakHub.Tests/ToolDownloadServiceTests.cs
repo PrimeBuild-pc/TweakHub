@@ -92,6 +92,26 @@ public class ToolDownloadServiceTests
     }
 
     [Test]
+    public void ParseInventoryChecksInstalledIdsAgainstTheirSource()
+    {
+        const string json = """
+            {"Sources":[
+              {"SourceDetails":{"Name":"winget"},"Packages":[{"PackageIdentifier":"Company.App"}]},
+              {"SourceDetails":{"Name":"Other"},"Packages":[{"PackageIdentifier":"Company.Other"}]},
+              {"Packages":[{"PackageIdentifier":"Company.Unknown"}]}]}
+            """;
+        var inventory = ToolDownloadService.ParseInventory(json);
+        Assert.Multiple(() =>
+        {
+            Assert.That(inventory.Contains("company.app", "WINGET"), Is.True);
+            Assert.That(inventory.Contains("Company.Other", "winget"), Is.False);
+            Assert.That(inventory.Contains("Company.Other"), Is.True);
+            Assert.That(inventory.Contains("Company.Unknown", "winget"), Is.False);
+            Assert.That(inventory.Contains("Company.Unknown"), Is.True);
+        });
+    }
+
+    [Test]
     public void ToolPresetsOnlyNameCataloguedWingetTools()
     {
         ShortcutService.Instance.LoadExternalTools();
