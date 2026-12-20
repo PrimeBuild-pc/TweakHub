@@ -6,6 +6,31 @@ namespace TweakHub.Tests;
 public class TweakCatalogueTests
 {
     [Test]
+    public void AdvertisingPrivacyPreviewSplitsScopesAndLeavesMatchingValuesOutOfTheApplyPlan()
+    {
+        var service = TweakService.Instance;
+        service.LoadTweaks();
+        var catalogue = service.TweakCategories.SelectMany(category => category.Tweaks);
+        var preview = AdvertisingPrivacyPreset.Preview(catalogue, _ => true,
+            change => change.ValueName is "Enabled" or "SystemPaneSuggestionsEnabled");
+
+        Assert.That(preview.Select(row => (row.Tweak.Id, row.MachineWide, row.Total, row.Pending.Count)),
+            Is.EqualTo(new[]
+            {
+                ("disable_advertising_id", false, 1, 0),
+                ("disable_tailored_experiences", false, 1, 1),
+                ("disable_consumer_content", false, 9, 8),
+                ("disable_consumer_content", true, 1, 1)
+            }));
+        Assert.That(preview.SelectMany(row => row.Pending).Select(change => change.ValueName),
+            Does.Not.Contain("SystemPaneSuggestionsEnabled"));
+        Assert.That(AdvertisingPrivacyPreset.Preview(catalogue, _ => true, _ => true).All(row => row.Pending.Count == 0),
+            Is.True);
+        Assert.That(AdvertisingPrivacyPreset.Preview(catalogue, _ => false, _ => false)
+            .All(row => !row.Available && row.Pending.Count == 0), Is.True);
+    }
+
+    [Test]
     public void CatalogueContainsOnlyApprovedTweaks()
     {
         var service = TweakService.Instance;
