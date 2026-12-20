@@ -227,8 +227,8 @@ public partial class DeviceListView : UserControl
     internal static string Summarize(IReadOnlyList<DeviceOutcome> outcomes) => string.Join("\n\n",
         new[] { (OutcomeStatus.Changed, "OutcomeChanged"), (OutcomeStatus.RestartPending, "OutcomeRestart"), (OutcomeStatus.Skipped, "OutcomeSkipped"),
                 (OutcomeStatus.Failed, "OutcomeFailed"), (OutcomeStatus.Interrupted, "OutcomeInterrupted"), (OutcomeStatus.Pending, "OutcomePending") }
-            .Select(section => (section.Item2, Items: outcomes.Where(outcome => outcome.Status == section.Item1).ToList())).Where(section => section.Items.Count > 0)
-            .Select(section => L.Format($"Devices:{section.Item2}", section.Items.Count) + "\n" + string.Join("\n", section.Items.Select(OutcomeLine))));
+            .Select(section => (Key: section.Item2, Items: outcomes.Where(outcome => outcome.Status == section.Item1).ToList())).Where(section => section.Items.Count > 0)
+            .Select(section => L.Format($"Devices:{section.Key}", section.Items.Count) + "\n" + string.Join("\n", section.Items.Select(OutcomeLine))));
 
     private static string OutcomeLine(DeviceOutcome outcome) => (outcome.Status, outcome.Detail) switch
     {

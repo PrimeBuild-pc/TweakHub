@@ -7,6 +7,18 @@ namespace TweakHub.Tests;
 
 public class UnusedDevicesAndDriversTests
 {
+    [Test]
+    public void DeviceOutcomeSummaryUsesLocalizedHeadingsAndCounts()
+    {
+        var summary = TweakHub.Views.DeviceListView.Summarize([
+            new("device1", "Changed device", OutcomeStatus.Changed, ""),
+            new("device2", "Skipped device", OutcomeStatus.Skipped, "changed")
+        ]);
+        Assert.That(summary, Is.EqualTo(
+            $"{L.Format("Devices:OutcomeChanged", 1)}\nChanged device\n\n" +
+            $"{L.Format("Devices:OutcomeSkipped", 1)}\nSkipped device ({L.Get("Devices:OutcomeStateChanged")})"));
+    }
+
     private static PnpDeviceInfo Device(string id, string name, string cls = "Net", int problem = 0, bool present = true) =>
         new(id, name, cls, problem == 0 ? "OK" : "Error", present, problem, "", "", "") { Rule = DeviceService.MatchRule(id, name) };
 
