@@ -124,18 +124,25 @@ public partial class CleanupPage : Page
     private async void Clean_Click(object sender, RoutedEventArgs e)
     {
         if (_busy || _scope is not { } scope) return;
-        var selected = SelectedCandidates().ToArray();
-        if (selected.Length == 0) return;
-        var previews = _previews;
+        var selected = _previews.Where(pair => _rows[pair.Key].Selected).ToArray();
+        var candidates = selected.Where(pair => pair.Value.CandidateCount > 0).ToArray();
+        if (candidates.Length == 0) return;
         SetBusy(true);
         try
         {
-            var snapshots = selected.Select(category => previews[category]).ToArray();
-            var summaries = selected.Select(category =>
+            var snapshots = selected.Select(pair => pair.Value).ToArray();
+            var summaries = selected.Where(pair => pair.Value.CandidateCount > 0 ||
+                pair.Value.Counts.Skipped.ContainsKey(CleanupReason.Inaccessible)).Select(pair =>
             {
-                var preview = previews[category];
+                var (category, preview) = pair;
                 var size = preview.EstimatedBytes is long bytes ? Bytes(bytes) : L.Get("Cleanup:Unknown");
-                return $"{_rows[category].Title} · {L.Format("Cleanup:Candidates", preview.CandidateCount)} · {size}";
+                var summary = $"{_rows[category].Title} · {L.Format("Cleanup:Candidates", preview.CandidateCount)} · {size}";
+                if (preview.Counts.Skipped.TryGetValue(CleanupReason.Inaccessible, out var inaccessible))
+                {
+                    var reason = L.Format("Cleanup:Reason", inaccessible, L.Get("Cleanup:Inaccessible"));
+                    summary += "\n" + L.Format("Cleanup:PreviewExcluded", reason);
+                }
+                return summary;
             });
             var message = string.Join("\n\n", L.Get("Cleanup:ConfirmClean"), SelectionSummary(snapshots),
                 string.Join("\n", summaries), L.Get("Cleanup:EstimateHint"));
@@ -157,11 +164,11 @@ public partial class CleanupPage : Page
 
             StatusText.Text = L.Get("Cleanup:Cleaning");
             ClearPreviews();
-            var monitorAll = selected.Contains(CleanupCategory.DeliveryOptimization);
+            var monitorAll = candidates.Any(pair => pair.Key == CleanupCategory.DeliveryOptimization);
             var before = await Task.Run(() => scope.FreeSpace(monitorAll));
-            foreach (var category in selected)
+            foreach (var (category, preview) in candidates)
             {
-                var result = await _service.CleanAsync(scope, category, previews[category]);
+                var result = await _service.CleanAsync(scope, category, preview);
                 _rows[category].SetResult(Describe(result));
             }
             ShowVolumes(await Task.Run(CleanupService.ReadVolumes), before);
@@ -270,9 +277,6 @@ public partial class CleanupPage : Page
         _ = Dispatcher.InvokeAsync(UpdateSelection);
     }
 
-    private IEnumerable<CleanupCategory> SelectedCandidates() => _previews.Where(pair =>
-        pair.Value.CandidateCount > 0 && _rows[pair.Key].Selected).Select(pair => pair.Key);
-
     private void SetBusy(bool busy)
     {
         _busy = busy;
@@ -301,7 +305,8 @@ public partial class CleanupPage : Page
                 ? L.Format("Cleanup:SelectionSize", "—")
                 : L.Format("Cleanup:SelectionSummaryUnknown", candidates);
 
-        var partial = known.Length != selected.Length || scanInProgress;
+        var partial = scanInProgress || selected.Any(preview => preview.EstimatedBytes is null ||
+            preview.Counts.Skipped.ContainsKey(CleanupReason.Inaccessible));
         return L.Format(partial ? "Cleanup:SelectionPartial" : "Cleanup:SelectionSummary", Bytes(known.Sum()), candidates);
     }
 
