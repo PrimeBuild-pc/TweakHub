@@ -1,251 +1,904 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-motion="off">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0d1318">
-  <title>TweakHub — The portable Windows 11 workbench</title>
-  <meta name="description" content="Explore advanced power plans, security checks, startup entries and device latency with TweakHub, a portable open-source toolkit for Windows 11.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#05080d">
+  <title>TweakHub | Portable Windows 11 control center</title>
+  <meta name="description" content="Inspect hardware, apply reversible Windows 11 tweaks, audit security and carry your whole toolkit from PC to PC on a USB stick. Free and open source.">
   <link rel="canonical" href="https://primebuild-pc.github.io/TweakHub/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="TweakHub — The portable Windows 11 workbench">
-  <meta property="og:description" content="Build Windows power plans, inspect security and startup, and trace device latency from a portable workbench.">
+  <meta property="og:site_name" content="TweakHub">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="TweakHub: Every layer of Windows. One workbench.">
+  <meta property="og:description" content="A portable Windows 11 control center for power users and technicians. Reversible tweaks, hardware diagnostics, security checks, power plans and playbooks.">
   <meta property="og:url" content="https://primebuild-pc.github.io/TweakHub/">
   <meta property="og:image" content="https://primebuild-pc.github.io/TweakHub/assets/social.jpg">
-  <meta property="og:image:alt" content="Connection diagnostics in the TweakHub app">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="TweakHub: Every layer of Windows. One workbench.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="assets/icon.png">
-  <link rel="stylesheet" href="style.css?v=4">
-  <script src="motion.js?v=3" defer></script>
-  <script src="workbench.js?v=4" defer></script>
+  <meta name="twitter:title" content="TweakHub: Every layer of Windows. One workbench.">
+  <meta name="twitter:description" content="A portable Windows 11 control center: reversible tweaks, hardware diagnostics, security checks, power plans and playbooks.">
+  <meta name="twitter:image" content="https://primebuild-pc.github.io/TweakHub/assets/social.jpg">
+  <link rel="icon" type="image/png" sizes="96x96" href="assets/icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "TweakHub",
+      "operatingSystem": "Windows 11",
+      "applicationCategory": "UtilitiesApplication",
+      "softwareVersion": "1.14.1",
+      "datePublished": "2026-12-10",
+      "license": "https://github.com/PrimeBuild-pc/TweakHub/blob/main/LICENSE",
+      "url": "https://primebuild-pc.github.io/TweakHub/",
+      "downloadUrl": "https://github.com/PrimeBuild-pc/TweakHub/releases/latest",
+      "screenshot": "https://primebuild-pc.github.io/TweakHub/assets/shots/registry-tweaks.png",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  </script>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('primebuild-pages-motion');
+        var motion = (saved === 'on' || saved === 'off')
+          ? saved
+          : (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on');
+        root.dataset.motion = motion;
+      } catch (error) { root.dataset.motion = 'off'; }
+    })();
+  </script>
+  <script src="site.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="masthead">
-    <div class="wrap bar">
-      <a class="brand" href="./"><img src="assets/icon.png" alt="" width="34" height="34">TweakHub</a>
-      <nav aria-label="Main"><a href="#workbench">Workbench</a><a href="#workflow">Workflow</a></nav>
-      <a class="nav-cta" href="#download">Get TweakHub <span aria-hidden="true">↗</span></a>
-    </div>
-  </header>
-  <main id="main">
-    <section class="hero-shell" aria-labelledby="headline">
-      <div class="pcb-field" aria-hidden="true"></div>
-      <div class="wrap hero">
-      <div class="hero-copy">
-        <p class="eyebrow">PORTABLE TOOLKIT FOR WINDOWS 11</p>
-        <h1 id="headline">The Windows<br><em>workbench.</em></h1>
-        <p class="lead">Build a power plan setting by setting. Inspect security and startup, follow USB and PCIe connections, and carry your own scripts from PC to PC.</p>
-        <div class="actions">
-          <a class="button primary" href="https://github.com/PrimeBuild-pc/TweakHub/releases/latest">Get TweakHub <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="#workbench">Tour the workbench <span aria-hidden="true">↓</span></a>
-        </div>
-        <label class="motion-control" data-motion-control hidden>
-          <span>Animations</span>
-          <select><option value="system">System preference</option><option value="on">On</option><option value="off">Off</option></select>
-        </label>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <svg class="sprite" aria-hidden="true" focusable="false"><symbol id="i-adjustments-horizontal" viewBox="0 0 24 24"><path d="M14 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M4 6l8 0" /> <path d="M16 6l4 0" /> <path d="M8 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M4 12l2 0" /> <path d="M10 12l10 0" /> <path d="M17 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M4 18l11 0" /> <path d="M19 18l1 0" /></symbol>
+<symbol id="i-alert-triangle" viewBox="0 0 24 24"><path d="M12 9v4" /> <path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z" /> <path d="M12 16h.01" /></symbol>
+<symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5l0 14" /> <path d="M18 13l-6 6" /> <path d="M6 13l6 6" /></symbol>
+<symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M17 7l-10 10" /> <path d="M8 7l9 0l0 9" /></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11" /></symbol>
+<symbol id="i-brand-discord" viewBox="0 0 24 24"><path d="M8 12a1 1 0 1 0 2 0a1 1 0 0 0 -2 0" /> <path d="M14 12a1 1 0 1 0 2 0a1 1 0 0 0 -2 0" /> <path d="M15.5 17c0 1 1.5 3 2 3c1.5 0 2.833 -1.667 3.5 -3c.667 -1.667 .5 -5.833 -1.5 -11.5c-1.457 -1.015 -3 -1.34 -4.5 -1.5l-.972 1.923a11.913 11.913 0 0 0 -4.053 0l-.975 -1.923c-1.5 .16 -3.043 .485 -4.5 1.5c-2 5.667 -2.167 9.833 -1.5 11.5c.667 1.333 2 3 3.5 3c.5 0 2 -2 2 -3" /> <path d="M7 16.5c3.5 1 6.5 1 10 0" /></symbol>
+<symbol id="i-brand-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" /></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5l10 -10" /></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 6l6 6l-6 6" /></symbol>
+<symbol id="i-circle-check" viewBox="0 0 24 24"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /> <path d="M9 12l2 2l4 -4" /></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><path d="M7 7m0 2.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z" /> <path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1" /></symbol>
+<symbol id="i-cpu" viewBox="0 0 24 24"><path d="M5 5m0 1a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1z" /> <path d="M9 9h6v6h-6z" /> <path d="M3 10h2" /> <path d="M3 14h2" /> <path d="M10 3v2" /> <path d="M14 3v2" /> <path d="M21 10h-2" /> <path d="M21 14h-2" /> <path d="M14 21v-2" /> <path d="M10 21v-2" /></symbol>
+<symbol id="i-database" viewBox="0 0 24 24"><path d="M12 6m-8 0a8 3 0 1 0 16 0a8 3 0 1 0 -16 0" /> <path d="M4 6v6a8 3 0 0 0 16 0v-6" /> <path d="M4 12v6a8 3 0 0 0 16 0v-6" /></symbol>
+<symbol id="i-device-desktop" viewBox="0 0 24 24"><path d="M3 5a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-10z" /> <path d="M7 20h10" /> <path d="M9 16v4" /> <path d="M15 16v4" /></symbol>
+<symbol id="i-devices" viewBox="0 0 24 24"><path d="M13 9a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-6a1 1 0 0 1 -1 -1v-10z" /> <path d="M18 8v-3a1 1 0 0 0 -1 -1h-13a1 1 0 0 0 -1 1v12a1 1 0 0 0 1 1h9" /> <path d="M16 9h2" /></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" /> <path d="M7 11l5 5l5 -5" /> <path d="M12 4l0 12" /></symbol>
+<symbol id="i-external-link" viewBox="0 0 24 24"><path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6" /> <path d="M11 13l9 -9" /> <path d="M15 4h5v5" /></symbol>
+<symbol id="i-file-code" viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4" /> <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" /> <path d="M10 13l-1 2l1 2" /> <path d="M14 13l1 2l-1 2" /></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2" /></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572" /></symbol>
+<symbol id="i-history" viewBox="0 0 24 24"><path d="M12 8l0 4l2 2" /> <path d="M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5" /></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6z" /> <path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0" /> <path d="M8 11v-4a4 4 0 1 1 8 0v4" /></symbol>
+<symbol id="i-menu-2" viewBox="0 0 24 24"><path d="M4 6l16 0" /> <path d="M4 12l16 0" /> <path d="M4 18l16 0" /></symbol>
+<symbol id="i-mouse" viewBox="0 0 24 24"><path d="M6 3m0 4a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-4a4 4 0 0 1 -4 -4z" /> <path d="M12 7l0 4" /></symbol>
+<symbol id="i-package" viewBox="0 0 24 24"><path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5" /> <path d="M12 12l8 -4.5" /> <path d="M12 12l0 9" /> <path d="M12 12l-8 -4.5" /> <path d="M16 5.25l-8 4.5" /></symbol>
+<symbol id="i-player-pause" viewBox="0 0 24 24"><path d="M6 5m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z" /> <path d="M14 5m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z" /></symbol>
+<symbol id="i-player-play" viewBox="0 0 24 24"><path d="M7 4v16l13 -8z" /></symbol>
+<symbol id="i-plug-connected" viewBox="0 0 24 24"><path d="M7 12l5 5l-1.5 1.5a3.536 3.536 0 1 1 -5 -5l1.5 -1.5z" /> <path d="M17 12l-5 -5l1.5 -1.5a3.536 3.536 0 1 1 5 5l-1.5 1.5z" /> <path d="M3 21l2.5 -2.5" /> <path d="M18.5 5.5l2.5 -2.5" /> <path d="M10 11l-2 2" /> <path d="M13 14l-2 2" /></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4" /> <path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4" /></symbol>
+<symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4 13a8 8 0 0 1 7 7a6 6 0 0 0 3 -5a9 9 0 0 0 6 -8a3 3 0 0 0 -3 -3a9 9 0 0 0 -8 6a6 6 0 0 0 -5 3" /> <path d="M7 14a6 6 0 0 0 -3 6a6 6 0 0 0 6 -3" /> <path d="M15 9m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z" /> <path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /></symbol>
+<symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06" /> <path d="M15 19l2 2l4 -4" /></symbol>
+<symbol id="i-shield-lock" viewBox="0 0 24 24"><path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3" /> <path d="M12 11m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M12 12l0 2.5" /></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z" /></symbol>
+<symbol id="i-terminal-2" viewBox="0 0 24 24"><path d="M8 9l3 3l-3 3" /> <path d="M13 15l3 0" /> <path d="M3 4m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z" /></symbol>
+<symbol id="i-usb" viewBox="0 0 24 24"><path d="M12 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M12 17v-11.5" /> <path d="M7 10v3l5 3" /> <path d="M12 14.5l5 -2v-2.5" /> <path d="M16 10h2v-2h-2z" /> <path d="M7 9m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M10 5.5h4l-2 -2.5z" /></symbol>
+<symbol id="i-world" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /> <path d="M3.6 9h16.8" /> <path d="M3.6 15h16.8" /> <path d="M11.5 3a17 17 0 0 0 0 18" /> <path d="M12.5 3a17 17 0 0 1 0 18" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6l-12 12" /> <path d="M6 6l12 12" /></symbol></svg>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="TweakHub, back to top">
+        <img src="assets/logo.png" width="34" height="34" alt="">
+        <span class="brand-name">TweakHub</span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <a href="#workbench">Workbench</a>
+        <a href="#safety">Safety</a>
+        <a href="#under-the-hood">Under the hood</a>
+        <a href="#automation">Playbooks</a>
+        <a href="#download">Download</a>
+      </nav>
+      <div class="header-actions">
+        <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="false" title="Toggle animations" aria-label="Motion off, toggle animations">
+          <span class="motion-dot" aria-hidden="true"></span>
+          <span class="motion-word">Motion</span>
+          <span class="motion-state" id="motionState">Off</span>
+        </button>
+        <a class="icon-btn" href="https://github.com/PrimeBuild-pc/TweakHub" target="_blank" rel="noopener" aria-label="TweakHub on GitHub">
+          <svg class="ic" aria-hidden="true"><use href="#i-brand-github"></use></svg>
+        </a>
+        <a class="btn btn-primary btn-sm header-cta" href="#download">
+          <svg class="ic" aria-hidden="true"><use href="#i-download"></use></svg>Download
+        </a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+          <svg class="ic ic-open" aria-hidden="true"><use href="#i-menu-2"></use></svg>
+          <svg class="ic ic-close" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
       </div>
-      <figure class="bench">
-        <div class="bench-prop" data-tilt>
-          <div class="tool-tray" aria-hidden="true"></div>
-          <div class="pcb-pads" aria-hidden="true"><i></i><i></i><i></i></div>
-          <a class="bench-shot" href="assets/connections.png"><img src="assets/connections.png" alt="TweakHub Connections shows link speed, width and device topology" width="1400" height="900" fetchpriority="high" decoding="async"></a>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile" hidden>
+      <a href="#workbench">Workbench</a>
+      <a href="#safety">Safety</a>
+      <a href="#under-the-hood">Under the hood</a>
+      <a href="#automation">Playbooks</a>
+      <a href="#download">Download</a>
+      <a href="https://github.com/PrimeBuild-pc/TweakHub" target="_blank" rel="noopener">GitHub <svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-grid-lines"></div>
+        <div class="hero-glow glow-a"></div>
+        <div class="hero-glow glow-b"></div>
+        <div class="hero-rings"><span></span><span></span><span></span></div>
+      </div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow" data-reveal><span class="pulse-dot" aria-hidden="true"></span>Portable Windows 11 control center</p>
+          <h1 id="hero-title" data-reveal style="--d:1">Every layer of Windows.<br> <span class="grad">One workbench.</span></h1>
+          <div class="hero-cta">
+            <p class="lead" data-reveal style="--d:2">Inspect hardware, tune Windows, audit security and carry it all on a USB stick.</p>
+            <div class="hero-actions" data-reveal style="--d:3">
+              <a class="btn btn-primary btn-lg" href="#download">
+                <svg class="ic" aria-hidden="true"><use href="#i-download"></use></svg>
+                Download TweakHub <span class="btn-meta" data-live-version>v1.14.1</span>
+              </a>
+              <a class="btn btn-ghost btn-lg" href="#workbench">
+                Explore the workbench <svg class="ic" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
+              </a>
+            </div>
+          </div>
         </div>
-        <figcaption>Connections <a href="assets/connections.png" aria-label="View Connections screenshot at full size">View full size ↗</a></figcaption>
-      </figure>
+
+        <div class="hero-stage" data-reveal style="--d:2">
+          <div class="stage-halo" aria-hidden="true"></div>
+          <div class="stage-deck" id="heroStage">
+            <div class="stage-layer layer-a" aria-hidden="true"></div>
+            <div class="stage-layer layer-b" aria-hidden="true"></div>
+            <figure class="app-window hero-window" id="heroWindow">
+              <div class="window-bar">
+                <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="win-title">TweakHub by Prime Build</span>
+                <span class="win-tag" id="heroTag">01 / Registry Tweaks</span>
+              </div>
+              <div class="window-shot">
+                <img class="hero-shot is-active" data-hero-shot="0" src="assets/shots/registry-tweaks.png" alt="TweakHub Registry Tweaks screen with grouped tweaks, a recommended preset and backup controls" width="1400" height="900" fetchpriority="high">
+                <img class="hero-shot" data-hero-shot="1" src="assets/shots/security-overview.png" alt="TweakHub Security overview with a score ring and ten checks" width="1400" height="900">
+                <img class="hero-shot" data-hero-shot="2" src="assets/shots/devices.png" alt="TweakHub Devices inventory listing 206 devices with notes" width="1400" height="900">
+                <span class="scanline" aria-hidden="true"></span>
+              </div>
+            </figure>
+
+            <div class="float-card fc-score" aria-hidden="true">
+              <span class="score-ring"><span>86</span></span>
+              <span class="float-text"><strong>Security score</strong><small>8 of 10 checks pass</small></span>
+            </div>
+            <div class="float-card fc-undo" aria-hidden="true">
+              <span class="float-ic"><svg class="ic"><use href="#i-history"></use></svg></span>
+              <span class="float-text"><strong>Rollback ready</strong><small>Data/Undo, per PC</small></span>
+            </div>
+            <div class="float-card fc-devices" aria-hidden="true">
+              <span class="float-ic"><svg class="ic"><use href="#i-cpu"></use></svg></span>
+              <span class="float-text"><strong>206 devices</strong><small>mapped and explained</small></span>
+            </div>
+          </div>
+
+          <div class="stage-switch" role="group" aria-label="Choose hero screen">
+            <button class="stage-btn is-active" type="button" data-hero="0" aria-pressed="true"><span>01</span>Tune</button>
+            <button class="stage-btn" type="button" data-hero="1" aria-pressed="false"><span>02</span>Audit</button>
+            <button class="stage-btn" type="button" data-hero="2" aria-pressed="false"><span>03</span>Diagnose</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap stats-wrap">
+        <dl class="stats" aria-label="TweakHub in numbers" data-reveal>
+          <div class="stat">
+            <dt>Release downloads</dt>
+            <dd><span data-count="36743" data-stat="downloads">36,743</span></dd>
+          </div>
+          <div class="stat">
+            <dt>Releases shipped</dt>
+            <dd><span data-count="25" data-stat="releases">25</span></dd>
+          </div>
+          <div class="stat">
+            <dt>Motherboards in the slot database</dt>
+            <dd><span data-count="180" data-suffix="+">180+</span></dd>
+          </div>
+          <div class="stat">
+            <dt>Interface languages</dt>
+            <dd><span data-count="7">7</span></dd>
+          </div>
+        </dl>
       </div>
     </section>
-    <section id="workbench" class="workbench" aria-labelledby="workbench-title">
-      <div class="wrap work-grid">
-        <div class="work-copy">
-          <p class="eyebrow">INSIDE TWEAKHUB</p>
-          <h2 id="workbench-title">Go deeper into Windows.</h2>
-          <p>Pick a section from the workbench to see the actual tools and what you can do with them.</p>
-        </div>
-        <div class="work-console">
-          <nav class="work-nav" aria-label="Workbench sections" data-work-nav>
-            <a href="#power-plans"><span>Power plans</span><small>Edit every subgroup</small></a>
-            <a href="#security"><span>Security</span><small>Inspect your defenses</small></a>
-            <a href="#startup"><span>Startup</span><small>Find what launches</small></a>
-            <a href="#device-latency"><span>Devices &amp; latency</span><small>Follow the input path</small></a>
-            <a href="#connections"><span>Connections</span><small>Check link speeds</small></a>
-            <a href="#registry"><span>Registry tweaks</span><small>Preview edits and undo</small></a>
-            <a href="#automation"><span>Scripts &amp; playbooks</span><small>Repeat a setup</small></a>
-          </nav>
-          <div class="work-panels">
-            <article id="power-plans" class="work-panel" data-work-panel aria-labelledby="power-plans-title">
-              <div class="panel-intro">
-                <h3 id="power-plans-title" tabindex="-1">Build your own power plan.</h3>
-                <p>Start from an existing plan or create one for the way this PC is used. TweakHub exposes the Windows power settings tree, including values hidden from the standard control panel.</p>
-              </div>
-              <div class="work-screens" data-work-screens>
-                <figure data-work-shot data-label="Power plan editor">
-                  <a href="assets/power.png" aria-label="View Power plan editor screenshot at full size"><img src="assets/power.png" alt="TweakHub editor showing the Windows power settings tree and plan controls" width="1400" height="900" loading="lazy" decoding="async"></a>
-                  <figcaption><span>Power plan editor</span><a href="assets/power.png">View full size ↗</a></figcaption>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span class="ticker-group">
+          <span><svg class="ic"><use href="#i-adjustments-horizontal"></use></svg>Reversible registry tweaks</span>
+          <span><svg class="ic"><use href="#i-package"></use></svg>WinGet installs</span>
+          <span><svg class="ic"><use href="#i-shield-check"></use></svg>Ten-point security audit</span>
+          <span><svg class="ic"><use href="#i-rocket"></use></svg>Autoruns-style startup</span>
+          <span><svg class="ic"><use href="#i-cpu"></use></svg>MSI mode and interrupt affinity</span>
+          <span><svg class="ic"><use href="#i-usb"></use></svg>USB topology</span>
+          <span><svg class="ic"><use href="#i-bolt"></use></svg>Hidden power settings</span>
+          <span><svg class="ic"><use href="#i-terminal-2"></use></svg>Playbooks with previews</span>
+          <span><svg class="ic"><use href="#i-folder"></use></svg>Portable by design</span>
+          <span><svg class="ic"><use href="#i-world"></use></svg>Seven languages</span>
+        </span>
+        <span class="ticker-group">
+          <span><svg class="ic"><use href="#i-adjustments-horizontal"></use></svg>Reversible registry tweaks</span>
+          <span><svg class="ic"><use href="#i-package"></use></svg>WinGet installs</span>
+          <span><svg class="ic"><use href="#i-shield-check"></use></svg>Ten-point security audit</span>
+          <span><svg class="ic"><use href="#i-rocket"></use></svg>Autoruns-style startup</span>
+          <span><svg class="ic"><use href="#i-cpu"></use></svg>MSI mode and interrupt affinity</span>
+          <span><svg class="ic"><use href="#i-usb"></use></svg>USB topology</span>
+          <span><svg class="ic"><use href="#i-bolt"></use></svg>Hidden power settings</span>
+          <span><svg class="ic"><use href="#i-terminal-2"></use></svg>Playbooks with previews</span>
+          <span><svg class="ic"><use href="#i-folder"></use></svg>Portable by design</span>
+          <span><svg class="ic"><use href="#i-world"></use></svg>Seven languages</span>
+        </span>
+      </div>
+    </div>
+
+    <section class="section workbench" id="workbench" aria-labelledby="workbench-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <p class="kicker"><span>01</span>The workbench</p>
+          <div class="section-head-row">
+            <h2 id="workbench-title">Nine rooms.<br> One window.</h2>
+            <p class="section-lead">Every part of TweakHub lives behind one fixed sidebar. Pick a room and the window changes in place, with no nested menus to hunt through.</p>
+          </div>
+        </header>
+
+        <div class="tour" data-reveal data-tour>
+          <div class="tour-rail">
+            <div class="tour-tabs" role="tablist" aria-label="TweakHub sections" aria-orientation="vertical">
+              <button class="tour-tab is-active" id="tab-registry" type="button" role="tab" aria-selected="true" aria-controls="panel-registry" tabindex="0" data-tour-tab>
+                <svg class="ic" aria-hidden="true"><use href="#i-adjustments-horizontal"></use></svg><span class="tab-label">Registry Tweaks</span><svg class="ic tab-arrow" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+              </button>
+              <button class="tour-tab" id="tab-tools" type="button" role="tab" aria-selected="false" aria-controls="panel-tools" tabindex="-1" data-tour-tab>
+                <svg class="ic" aria-hidden="true"><use href="#i-package"></use></svg><span class="tab-label">External Tools</span><svg class="ic tab-arrow" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+              </button>
+              <button class="tour-tab" id="tab-security" type="button" role="tab" aria-selected="false" aria-controls="panel-security" tabindex="-1" data-tour-tab>
+                <svg class="ic" aria-hidden="true"><use href="#i-shield-check"></use></svg><span class="tab-label">Security</span><svg class="ic tab-arrow" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+              </button>
+              <button class="tour-tab" id="tab-startup" type="button" role="tab" aria-selected="false" aria-controls="panel-startup" tabindex="-1" data-tour-tab>
+                <svg class="ic" aria-hidden="true"><use href="#i-rocket"></use></svg><span class="tab-label">Startup</span><svg class="ic tab-arrow" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+              </button>
+              <button class="tour-tab" id="tab-devices" type="button" role="tab" aria-selected="false" aria-controls="panel-devices" tabindex="-1" data-tour-tab>
+                <svg class="ic" aria-hidden="true"><use href="#i-cpu"></use></svg><span class="tab-label">Devices &amp; latency</span><svg class="ic tab-arrow" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+              </button>
+              <button class="tour-tab" id="tab-power" type="button" role="tab" aria-selected="false" aria-controls="panel-power" tabindex="-1" data-tour-tab>
+                <svg class="ic" aria-hidden="true"><use href="#i-bolt"></use></svg><span class="tab-label">Power plan</span><svg class="ic tab-arrow" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+              </button>
+              <button class="tour-tab" id="tab-scripts" type="button" role="tab" aria-selected="false" aria-controls="panel-scripts" tabindex="-1" data-tour-tab>
+                <svg class="ic" aria-hidden="true"><use href="#i-terminal-2"></use></svg><span class="tab-label">Automated Scripts</span><svg class="ic tab-arrow" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+              </button>
+              <button class="tour-tab" id="tab-quick" type="button" role="tab" aria-selected="false" aria-controls="panel-quick" tabindex="-1" data-tour-tab>
+                <svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg><span class="tab-label">Quick Access</span><svg class="ic tab-arrow" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+              </button>
+              <button class="tour-tab" id="tab-settings" type="button" role="tab" aria-selected="false" aria-controls="panel-settings" tabindex="-1" data-tour-tab>
+                <svg class="ic" aria-hidden="true"><use href="#i-settings"></use></svg><span class="tab-label">Settings</span><svg class="ic tab-arrow" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+              </button>
+            </div>
+            <div class="tour-controls">
+              <button class="tour-toggle" id="tourToggle" type="button" data-playing="true">
+                <svg class="ic ic-pause" aria-hidden="true"><use href="#i-player-pause"></use></svg>
+                <svg class="ic ic-play" aria-hidden="true"><use href="#i-player-play"></use></svg>
+                <span id="tourToggleLabel">Pause tour</span>
+              </button>
+              <div class="tour-progress" aria-hidden="true"><span></span></div>
+              <p class="tour-note">The tour moves on while the window is on screen. Pick any room to take over.</p>
+            </div>
+          </div>
+
+          <div class="tour-stage">
+            <div class="tour-panels">
+
+              <div class="tour-panel" id="panel-registry" role="tabpanel" aria-labelledby="tab-registry" tabindex="0">
+                <figure class="tour-shot">
+                  <div class="app-window slim">
+                    <div class="window-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">TweakHub / Registry Tweaks</span></div>
+                    <div class="window-shot"><img src="assets/shots/registry-tweaks.png" alt="Registry Tweaks window with grouped tweaks, the Recommended preset, Create Restore Point and backup controls" width="1400" height="900"></div>
+                  </div>
                 </figure>
+                <div class="tour-info">
+                  <span class="tour-chip"><svg class="ic" aria-hidden="true"><use href="#i-adjustments-horizontal"></use></svg>Registry Tweaks</span>
+                  <h3>Change the setting. Keep the way back.</h3>
+                  <p>Curated Windows 11 tweaks for CPU scheduling, network latency, privacy, telemetry, Windows AI and browser policies. Each one shows a preview, a plain-language explanation and a verified rollback.</p>
+                  <ul class="ticks">
+                    <li><svg class="ic" aria-hidden="true"><use href="#i-circle-check"></use></svg><span>Backup and verification on every supported tweak</span></li>
+                    <li><svg class="ic" aria-hidden="true"><use href="#i-circle-check"></use></svg><span>Windows Update mode and low-latency network presets</span></li>
+                    <li><svg class="ic" aria-hidden="true"><use href="#i-circle-check"></use></svg><span>Recommended preset, or pick tweaks one by one</span></li>
+                  </ul>
+                </div>
               </div>
-              <dl class="panel-facts">
-                <div><dt>Edit the whole tree</dt><dd>Open each subgroup and set separate values for plugged-in and battery operation where Windows exposes them.</dd></div>
-                <div><dt>Compare before applying</dt><dd>Read two plans side by side to see exactly which settings differ.</dd></div>
-                <div><dt>Keep the plan</dt><dd>Create, duplicate, rename, import and export plans through the same Windows API used by powercfg.</dd></div>
-              </dl>
-            <form class="plan-preview" aria-label="Power plan sandbox" data-plan hidden>
-              <div><h4>Try a processor setting</h4><p>Change an example plan in your browser. The app exposes the full Windows settings tree.</p></div>
-              <fieldset><legend>Power source</legend><div class="plan-source">
-                <label><input type="radio" name="source" value="ac" checked><span>Plugged in</span></label>
-                <label><input type="radio" name="source" value="dc"><span>On battery</span></label>
-              </div></fieldset>
-              <div class="plan-setting">
-                <label for="processor-limit">Maximum processor state</label><output for="processor-limit" data-plan-value>100%</output>
-                <input id="processor-limit" type="range" min="0" max="100" value="100">
-              </div>
-            </form>
-            </article>
-            <article id="security" class="work-panel" data-work-panel aria-labelledby="security-title">
-              <div class="panel-intro">
-                <h3 id="security-title" tabindex="-1">See how Windows is protected.</h3>
-                <p>Open the security dashboard for ten checks covering defenses such as antivirus, firewall, UAC, BitLocker and Secure Boot. Then drill down to the process or setting you want to understand.</p>
-              </div>
-              <div class="work-screens" data-work-screens>
-                <div class="screen-options" data-screen-options role="group" aria-label="Choose a screenshot" hidden></div>
-                <figure data-work-shot data-label="Overview">
-                  <a href="assets/security-overview.png" aria-label="View Overview screenshot at full size"><img src="assets/security-overview.png" alt="Security overview with Windows protection checks" width="1400" height="900" loading="lazy" decoding="async"></a>
-                  <figcaption><span>Overview</span><a href="assets/security-overview.png">View full size ↗</a></figcaption>
+
+              <div class="tour-panel" id="panel-tools" role="tabpanel" aria-labelledby="tab-tools" tabindex="0" hidden>
+                <figure class="tour-shot">
+                  <div class="app-window slim">
+                    <div class="window-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">TweakHub / External Tools</span></div>
+                    <div class="window-shot"><img src="assets/shots/external-tools.png" alt="External Tools catalog with categories, WinGet install buttons, favorites and Add tool" width="1400" height="900"></div>
+                  </div>
                 </figure>
-                <figure data-work-shot data-label="Privacy and accounts">
-                  <a href="assets/security-privacy.png" aria-label="View Privacy and accounts screenshot at full size"><img src="assets/security-privacy.png" alt="Privacy and accounts tools in TweakHub" width="1400" height="900" loading="lazy" decoding="async"></a>
-                  <figcaption><span>Privacy and accounts</span><a href="assets/security-privacy.png">View full size ↗</a></figcaption>
+                <div class="tour-info">
+                  <span class="tour-chip"><svg class="ic" aria-hidden="true"><use href="#i-package"></use></svg>External Tools</span>
+                  <h3>Build a toolkit worth carrying.</h3>
+                  <p>A categorized catalog of stability, overclocking, firmware and repair tools. Install supported packages through WinGet, pin favorites and add your own tool cards with trusted HTTPS links.</p>
+                  <ul class="ticks">
+                    <li><svg class="ic" aria-hidden="true"><use href="#i-circle-check"></use></svg><span>One-click and batch WinGet installs</span></li>
+                    <li><svg class="ic" aria-hidden="true"><use href="#i-circle-check"></use></svg><span>Favorites, filters and custom tool cards</span></li>
+                    <li><svg class="ic" aria-hidden="true"><use href="#i-circle-check"></use></svg><span>Official pages open in your browser</span></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="tour-panel" id="panel-security" role="tabpanel" aria-labelledby="tab-security" tabindex="0" hidden>
+                <figure class="tour-shot">
+                  <div class="app-window slim">
+                    <div class="window-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">TweakHub / Security</span></div>
+                    <div class="window-shot"><img src="assets/shots/security-overview.png" alt="Security overview with an 86 out of 100 score ring and rows for firewall, Defender, UAC and other checks" width="1400" height="900"></div>
+                  </div>
                 </figure>
+                <div class="tour-info">
+                  <span class="tour-chip"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"></use></svg>Security</span>
+                  <h3>A security audit you can read in seconds.</h3>
+                  <p>A score built from ten checks across antivirus, firewall, UAC, Windows Update, BitLocker, Secure Boot and more. When something is off, the fix is one confirmed click away.</p>
+                  <ul class="ticks">
+                    <li><svg class="ic" aria-hidden="true"><use href="#i-circle-check"></use></svg><span>Ten checks with one-click fixes</span></li>
+                    <li><svg class="ic" aria-hidden="true"><use href="#i-circle-check"></use></svg><span>Defender scans, connections and file signatures</span></li>
+                    <li><svg class="ic" aria-hidden="true"><use href="#i-circle-check"></use></svg><span>Opt-in outbound firewall with an app allow list</span></li>
+                  </ul>
+                </div>
               </div>
-              <dl class="panel-facts">
-                <div><dt>Microsoft Defender</dt><dd>Check protection status and definitions, then review detections or start a scan.</dd></div>
-                <div><dt>Processes and files</dt><dd>Inspect listening ports and active connections by process. Compute a local file hash and review its digital signature.</dd></div>
-                <div><dt>Privacy and policy</dt><dd>Inspect policies, review optional services, and manage filtering DNS with a saved configuration for restoration.</dd></div>
-              </dl>
-            </article>
-            <article id="startup" class="work-panel" data-work-panel aria-labelledby="startup-title">
-              <div class="panel-intro">
-                <h3 id="startup-title" tabindex="-1">Trace what starts with Windows.</h3>
-                <p>See what is set to launch, where each entry comes from, and whether its file is signed or missing. The Autoruns-style view brings together entries that are scattered across Windows.</p>
-              </div>
-              <div class="work-screens" data-work-screens>
-                <figure data-work-shot data-label="Startup inventory">
-                  <a href="assets/startup.png" aria-label="View Startup inventory screenshot at full size"><img src="assets/startup.png" alt="TweakHub Startup list with entry publisher, signature and path information" width="1400" height="900" loading="lazy" decoding="async"></a>
-                  <figcaption><span>Startup inventory</span><a href="assets/startup.png">View full size ↗</a></figcaption>
+
+              <div class="tour-panel" id="panel-startup" role="tabpanel" aria-labelledby="tab-startup" tabindex="0" hidden>
+                <figure class="tour-shot">
+                  <div class="app-window slim">
+                    <div class="window-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">TweakHub / Startup</span></div>
+                    <div class="window-shot"><img src="assets/shots/startup.png" alt="Startup manager listing 395 entries with source filters, search and enable or disable actions" width="1400" height="900"></div>
+                  </div>
                 </figure>
+                <div class="tour-info">
+                  <span class="tour-chip"><svg class="ic" aria-hidden="true"><use href="#i-rocket"></use></svg>Startup</span>
+                  <h3>See everything that starts before you do.</h3>
+                  <p>An Autoruns-style view of Run keys, startup folders, scheduled tasks, services, drivers, Explorer extensions, Winlogon, IFEO and WMI objects, with signatures and missing-file badges.</p>
+                  <ul class="ticks">
+                    <li><svg class="ic" aria-hidden="true"><use href="#i-circle-check"></use></svg><span>Search and filter every startup source</span></li>
+                    <li><svg class="ic" aria-hidden="true"><use href="#i-circle-check"></use></svg><span>Disable or delete entries with a backup</span></li>
+                    <li><svg class="ic" aria-hidden="true"><use href="#i-circle-check"></use></svg><span>Windows-critical entries stay protected</span></li>
+                  </ul>
+                </div>
               </div>
-              <dl class="panel-facts">
-                <div><dt>Cover more locations</dt><dd>Review startup folders, Run keys, scheduled tasks, services, drivers, Explorer extensions, Winlogon, IFEO and WMI.</dd></div>
-                <div><dt>Review each entry</dt><dd>Use signature and missing-file indicators to decide what needs a closer look.</dd></div>
-                <div><dt>Keep a way back</dt><dd>Restore supported changes from backups. TweakHub protects Windows-critical entries.</dd></div>
-              </dl>
-            </article>
-            <article id="device-latency" class="work-panel" data-work-panel aria-labelledby="device-latency-title">
-              <div class="panel-intro">
-                <h3 id="device-latency-title" tabindex="-1">Trace input to the controller.</h3>
-                <p>Start with the hardware Windows actually sees. Trace the mouse or keyboard back to its USB controller, then inspect the interrupt settings of individual PCI devices.</p>
-              </div>
-              <div class="work-screens" data-work-screens>
-                <div class="screen-options" data-screen-options role="group" aria-label="Choose a screenshot" hidden></div>
-                <figure data-work-shot data-label="Interrupts &amp; MSI">
-                  <a href="assets/interrupts-msi.png" aria-label="View Interrupts &amp; MSI screenshot at full size"><img src="assets/interrupts-msi.png" alt="Interrupt settings and MSI mode for PCI devices" width="1400" height="900" loading="lazy" decoding="async"></a>
-                  <figcaption><span>Interrupts &amp; MSI</span><a href="assets/interrupts-msi.png">View full size ↗</a></figcaption>
+
+              <div class="tour-panel" id="panel-devices" role="tabpanel" aria-labelledby="tab-devices" tabindex="0" hidden>
+                <figure class="tour-shot">
+                  <div class="app-window slim">
+                    <div class="window-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">TweakHub / Devices &amp; latency</span></div>
+                    <div class="window-shot"><img src="assets/shots/devices.png" alt="Devices inventory showing 206 devices, status filters, safety notes and Disable unused" width="1400" height="900"></div>
+                  </div>
                 </figure>
-                <figure data-work-shot data-label="USB &amp; input">
-                  <a href="assets/usb-input.png" aria-label="View USB &amp; input screenshot at full size"><img src="assets/usb-input.png" alt="USB path and input polling tools" width="1400" height="900" loading="lazy" decoding="async"></a>
-                  <figcaption><span>USB &amp; input</span><a href="assets/usb-input.png">View full size ↗</a></figcaption>
-                </figure>
-                <figure data-work-shot data-label="Tweak Check">
-                  <a href="assets/tweak-check.png" aria-label="View Tweak Check screenshot at full size"><img src="assets/tweak-check.png" alt="Tweak Check with explanations of flagged Windows settings" width="1400" height="900" loading="lazy" decoding="async"></a>
-                  <figcaption><span>Tweak Check</span><a href="assets/tweak-check.png">View full size ↗</a></figcaption>
-                </figure>
+                <div class="tour-info">
+                  <span class="tour-chip"><svg class="ic" aria-hidden="true"><use href="#i-cpu"></use></svg>Devices &amp; latency</span>
+                  <h3>Every device has a name and a reason.</h3>
+                  <p>A Plug and Play inventory with notes on what is safe to disable and what breaks if you do. Go deeper into interrupts, MSI mode, CPU affinity, USB paths and mouse polling.</p>
+                  <ul class="ticks">
+                    <li><svg class="ic" aria-hidden="true"><use href="#i-circle-check"></use></svg><span>Device notes and one-click disable or re-enable</span></li>
+                    <li><svg class="ic" aria-hidden="true"><use href="#i-circle-check"></use></svg><span>Interrupts, MSI mode and a suggested layout</span></li>
+                    <li><svg class="ic" aria-hidden="true"><use href="#i-circle-check"></use></svg><span>USB topology and a raw-input polling test</span></li>
+                  </ul>
+                </div>
               </div>
-              <dl class="panel-facts">
-                <div><dt>Interrupts &amp; MSI</dt><dd>Review MSI mode, interrupt priority and CPU affinity per PCI device. Supported changes can be restored per device.</dd></div>
-                <div><dt>USB &amp; input</dt><dd>Follow hubs and controllers, review selective suspend, and test mouse polling with a local raw-input chart.</dd></div>
-                <div><dt>Device health</dt><dd>Inspect Plug and Play inventory and driver issues. Tweak Check flags settings that can cause instability.</dd></div>
-              </dl>
-            </article>
-            <article id="connections" class="work-panel" data-work-panel aria-labelledby="connections-title">
-              <div class="panel-intro">
-                <h3 id="connections-title" tabindex="-1">See how the hardware is wired.</h3>
-                <p>Check whether your GPU and SSD negotiate the PCIe speed and lane width you expect. Follow the connection to the CPU or chipset and see the speed negotiated by USB devices.</p>
-              </div>
-              <div class="work-screens" data-work-screens>
-                <div class="screen-options" data-screen-options role="group" aria-label="Choose a screenshot" hidden></div>
-                <figure data-work-shot data-label="PCIe connections">
-                  <a href="assets/connections.png" aria-label="View PCIe connections screenshot at full size"><img src="assets/connections.png" alt="Connection diagnostics with speed and width for PCIe devices" width="1400" height="900" loading="lazy" decoding="async"></a>
-                  <figcaption><span>PCIe connections</span><a href="assets/connections.png">View full size ↗</a></figcaption>
+
+              <div class="tour-panel" id="panel-power" role="tabpanel" aria-labelledby="tab-power" tabindex="0" hidden>
+                <figure class="tour-shot">
+                  <div class="app-window slim">
+                    <div class="window-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">TweakHub / Power plan</span></div>
+                    <div class="window-shot"><img src="assets/shots/power-plan.png" alt="Power plan editor with plan selector, hidden settings, AC and DC value controls and Apply changes" width="1400" height="900"></div>
+                  </div>
                 </figure>
-                <figure data-work-shot data-label="USB topology">
-                  <a href="assets/usb-topology.png" aria-label="View USB topology screenshot at full size"><img src="assets/usb-topology.png" alt="USB topology with controllers, hubs and ports" width="1400" height="900" loading="lazy" decoding="async"></a>
-                  <figcaption><span>USB topology</span><a href="assets/usb-topology.png">View full size ↗</a></figcaption>
+                <div class="tour-info">
+                  <span class="tour-chip"><svg class="ic" aria-hidden="true"><use href="#i-bolt"></use></svg>Power plan</span>
+                  <h3>Even the settings Windows hides.</h3>
+                  <p>Open any power plan and edit every setting, hidden ones included, through the same Windows API as powercfg. Compare two plans side by side, or duplicate, import and export them.</p>
+                  <ul class="ticks">
+                    <li><svg class="ic" aria-hidden="true"><use href="#i-circle-check"></use></svg><span>Hidden power settings unlocked</span></li>
+                    <li><svg class="ic" aria-hidden="true"><use href="#i-circle-check"></use></svg><span>Compare two plans side by side</span></li>
+                    <li><svg class="ic" aria-hidden="true"><use href="#i-circle-check"></use></svg><span>Create, duplicate, rename, import and export plans</span></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="tour-panel" id="panel-scripts" role="tabpanel" aria-labelledby="tab-scripts" tabindex="0" hidden>
+                <figure class="tour-shot">
+                  <div class="app-window slim">
+                    <div class="window-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">TweakHub / Automated Scripts</span></div>
+                    <div class="window-shot"><img src="assets/shots/automated-scripts.png" alt="Automated Scripts screen with built-in repair scripts, custom scripts and playbook tools" width="1400" height="900"></div>
+                  </div>
                 </figure>
+                <div class="tour-info">
+                  <span class="tour-chip"><svg class="ic" aria-hidden="true"><use href="#i-terminal-2"></use></svg>Automated Scripts</span>
+                  <h3>Playbooks that show their work.</h3>
+                  <p>Bring your own PowerShell and CMD scripts, run built-in repair workflows and chain tweaks, exact WinGet packages and scripts into ordered playbooks with previews and logs.</p>
+                  <ul class="ticks">
+                    <li><svg class="ic" aria-hidden="true"><use href="#i-circle-check"></use></svg><span>Preview, elevation, timeout and cancellation</span></li>
+                    <li><svg class="ic" aria-hidden="true"><use href="#i-circle-check"></use></svg><span>Preflight validation blocks broken playbooks</span></li>
+                    <li><svg class="ic" aria-hidden="true"><use href="#i-circle-check"></use></svg><span>Stops at the first failure and writes a log</span></li>
+                  </ul>
+                </div>
               </div>
-              <dl class="panel-facts">
-                <div><dt>PCIe link details</dt><dd>Read the negotiated speed and width alongside the link capability.</dd></div>
-                <div><dt>USB topology</dt><dd>Trace ports through hubs and host controllers to find where a device is connected.</dd></div>
-              </dl>
-            </article>
-            <article id="registry" class="work-panel" data-work-panel aria-labelledby="registry-title">
-              <div class="panel-intro">
-                <h3 id="registry-title" tabindex="-1">Review the change before applying it.</h3>
-                <p>Browse Windows settings with a preview of the Registry entries involved. Supported tweaks save the original values and verify the result after applying it.</p>
-              </div>
-              <div class="work-screens" data-work-screens>
-                <figure data-work-shot data-label="Registry Tweaks">
-                  <a href="assets/registry.png" aria-label="View Registry Tweaks screenshot at full size"><img src="assets/registry.png" alt="Registry Tweaks with categories and Windows settings" width="1400" height="900" loading="lazy" decoding="async"></a>
-                  <figcaption><span>Registry Tweaks</span><a href="assets/registry.png">View full size ↗</a></figcaption>
+
+              <div class="tour-panel" id="panel-quick" role="tabpanel" aria-labelledby="tab-quick" tabindex="0" hidden>
+                <figure class="tour-shot">
+                  <div class="app-window slim">
+                    <div class="window-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">TweakHub / Quick Access</span></div>
+                    <div class="window-shot"><img src="assets/shots/quick-access.png" alt="Quick Access searchable list of Windows admin consoles, Control Panel applets and system utilities" width="1400" height="900"></div>
+                  </div>
                 </figure>
+                <div class="tour-info">
+                  <span class="tour-chip"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg>Quick Access</span>
+                  <h3>The consoles you reach for every time.</h3>
+                  <p>Windows administration consoles, Control Panel applets, system utilities and classic tools, gathered onto one searchable shelf instead of buried across menus.</p>
+                  <ul class="ticks">
+                    <li><svg class="ic" aria-hidden="true"><use href="#i-circle-check"></use></svg><span>Admin consoles and Control Panel applets</span></li>
+                    <li><svg class="ic" aria-hidden="true"><use href="#i-circle-check"></use></svg><span>Disk, device, service and event tools in one list</span></li>
+                    <li><svg class="ic" aria-hidden="true"><use href="#i-circle-check"></use></svg><span>Type to jump straight to a tool</span></li>
+                  </ul>
+                </div>
               </div>
-              <dl class="panel-facts">
-                <div><dt>Inspect the values</dt><dd>Read the proposed Registry changes and understand which keys are affected.</dd></div>
-                <div><dt>Restore supported edits</dt><dd>Restore original values from the backup associated with this PC and Windows account.</dd></div>
-              </dl>
-            </article>
-            <article id="automation" class="work-panel" data-work-panel aria-labelledby="automation-title">
-              <div class="panel-intro">
-                <h3 id="automation-title" tabindex="-1">Turn a working setup into a playbook.</h3>
-                <p>Create an ordered workflow from supported tweaks, exact WinGet package IDs and saved PowerShell or CMD scripts. Take your tools and configuration with you in the portable folder.</p>
-              </div>
-              <div class="work-screens" data-work-screens>
-                <div class="screen-options" data-screen-options role="group" aria-label="Choose a screenshot" hidden></div>
-                <figure data-work-shot data-label="Automated Scripts">
-                  <a href="assets/scripts.png" aria-label="View Automated Scripts screenshot at full size"><img src="assets/scripts.png" alt="Automated Scripts screen with built-in maintenance and playbook tools" width="1400" height="900" loading="lazy" decoding="async"></a>
-                  <figcaption><span>Automated Scripts</span><a href="assets/scripts.png">View full size ↗</a></figcaption>
+
+              <div class="tour-panel" id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" tabindex="0" hidden>
+                <figure class="tour-shot">
+                  <div class="app-window slim">
+                    <div class="window-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">TweakHub / Settings</span></div>
+                    <div class="window-shot"><img src="assets/shots/settings.png" alt="Settings screen with theme, accent color, language, portable profile export and update controls" width="1400" height="900"></div>
+                  </div>
                 </figure>
-                <figure data-work-shot data-label="External Tools">
-                  <a href="assets/external-tools.png" aria-label="View External Tools screenshot at full size"><img src="assets/external-tools.png" alt="External Tools cards with specialist tools and WinGet packages" width="1400" height="900" loading="lazy" decoding="async"></a>
-                  <figcaption><span>External Tools</span><a href="assets/external-tools.png">View full size ↗</a></figcaption>
-                </figure>
+                <div class="tour-info">
+                  <span class="tour-chip"><svg class="ic" aria-hidden="true"><use href="#i-settings"></use></svg>Settings</span>
+                  <h3>Your setup moves when you do.</h3>
+                  <p>Themes, accent colour, seven interface languages, JSON profile export and import, and updates that you confirm and TweakHub verifies with SHA-256 before installing.</p>
+                  <ul class="ticks">
+                    <li><svg class="ic" aria-hidden="true"><use href="#i-circle-check"></use></svg><span>Export and import a .tweakhub.json profile</span></li>
+                    <li><svg class="ic" aria-hidden="true"><use href="#i-circle-check"></use></svg><span>English, Russian, Chinese, Spanish, Italian, Japanese, Polish</span></li>
+                    <li><svg class="ic" aria-hidden="true"><use href="#i-circle-check"></use></svg><span>Import everything from an older TweakHub copy</span></li>
+                  </ul>
+                </div>
               </div>
-              <dl class="panel-facts">
-                <div><dt>Review before running</dt><dd>Open script contents and check each step before running it.</dd></div>
-                <div><dt>Carry your toolkit</dt><dd>Bring scripts, favorite tweaks and custom tool cards to the next PC.</dd></div>
-              </dl>
-            </article>
+            </div>
           </div>
         </div>
       </div>
     </section>
-    <section id="workflow" class="wrap workflow" aria-labelledby="workflow-title">
-      <div class="flow-intro"><h2 id="workflow-title">From one PC<br>to the next.</h2><p>Keep your favorites, tools and scripts together in the portable folder. Restoration records stay scoped to the PC and Windows account where the changes were made.</p></div>
-      <div class="flow-grid">
-        <article><h3>Inspect the hardware</h3><p>Check negotiated PCIe and USB speeds, trace devices through the system, and review startup entries.</p></article>
-        <article><h3>Assemble your toolkit</h3><p>Find specialist tools, open upstream documentation, or install supported packages using WinGet.</p></article>
-        <article><h3>Review before applying</h3><p>Read each preview and keep a verified backup and restore point. External tools and maintenance scripts can make changes TweakHub cannot undo.</p></article>
+
+    <section class="section safety" id="safety" aria-labelledby="safety-title">
+      <div class="wrap safety-grid">
+        <div class="safety-copy">
+          <header class="section-head compact" data-reveal>
+            <p class="kicker"><span>02</span>Reversibility</p>
+            <h2 id="safety-title">Nothing here is a one-way door.</h2>
+            <p class="section-lead">TweakHub is built for machines that have to keep working. Supported changes keep a backup, remember which PC and Windows account they belong to, and can be restored from inside the app.</p>
+          </header>
+          <ul class="proof-list">
+            <li data-reveal>
+              <span class="proof-ic" aria-hidden="true"><svg class="ic"><use href="#i-history"></use></svg></span>
+              <div>
+                <h3>Backup before write</h3>
+                <p>Registry tweaks record the original values before they touch anything, and Create Restore Point takes a Windows restore point from the same screen.</p>
+              </div>
+            </li>
+            <li data-reveal style="--d:1">
+              <span class="proof-ic" aria-hidden="true"><svg class="ic"><use href="#i-shield-check"></use></svg></span>
+              <div>
+                <h3>Tweak check and repair</h3>
+                <p>RepairBadTweaks flags popular tweaks that hurt stability, from forced boot timers to disabled CPU mitigations, and repairs them with its own backup.</p>
+              </div>
+            </li>
+            <li data-reveal style="--d:2">
+              <span class="proof-ic" aria-hidden="true"><svg class="ic"><use href="#i-devices"></use></svg></span>
+              <div>
+                <h3>Rollback scoped to each PC</h3>
+                <p>Undo records live in Data/Undo, separated by PC and Windows account. One USB stick can serve many machines without mixing their histories.</p>
+              </div>
+            </li>
+            <li data-reveal style="--d:3">
+              <span class="proof-ic" aria-hidden="true"><svg class="ic"><use href="#i-file-code"></use></svg></span>
+              <div>
+                <h3>One portable profile</h3>
+                <p>Custom tweaks, tools, scripts, playbooks, favorites and looks export as a single .tweakhub.json file. Machine state and app binaries stay out.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="safety-visual" data-reveal style="--d:1">
+          <div class="safety-frame">
+            <div class="app-window tilt-frame">
+              <div class="window-bar">
+                <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="win-title">TweakHub / Devices &amp; latency / Tweak check</span>
+              </div>
+              <div class="window-shot">
+                <img src="assets/shots/tweak-check.png" alt="Tweak check tab listing stability issues such as forced boot timers, CPU mitigations and TCP auto-tuning with a Fix all button" width="1400" height="900" loading="lazy">
+              </div>
+            </div>
+            <div class="ledger" aria-hidden="true">
+              <div class="ledger-head">
+                <span class="ledger-title"><span class="ledger-dot"></span>Rollback ledger</span>
+                <span class="ledger-file">Data/Undo</span>
+              </div>
+              <ul>
+                <li>
+                  <span class="ledger-kind">Registry</span>
+                  <span class="ledger-body"><strong>Game DVR policy</strong><small>Original value saved</small></span>
+                  <span class="tag-ok">Undo ready</span>
+                </li>
+                <li>
+                  <span class="ledger-kind">Power</span>
+                  <span class="ledger-body"><strong>Processor state</strong><small>Previous plan kept</small></span>
+                  <span class="tag-ok">Undo ready</span>
+                </li>
+                <li>
+                  <span class="ledger-kind">Repair</span>
+                  <span class="ledger-body"><strong>Forced boot timer</strong><small>Fixed and backed up</small></span>
+                  <span class="tag-ok">Repaired</span>
+                </li>
+              </ul>
+            </div>
+            <div class="float-card fc-verify" aria-hidden="true">
+              <span class="float-ic"><svg class="ic"><use href="#i-shield-check"></use></svg></span>
+              <span class="float-text"><strong>Backup verified</strong><small>before the first write</small></span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
-    <section id="download" class="download">
-      <div class="wrap download-grid">
-        <div><h2>Pack your workbench.</h2><p>Built for technicians and power users on Windows 11 build 22000 or newer. Choose the portable archive or installer on GitHub.</p></div>
-        <div class="install-links"><a class="button primary" href="https://github.com/PrimeBuild-pc/TweakHub/releases/latest">GitHub Releases <span aria-hidden="true">↗</span></a><p class="command"><code>winget install --id PrimeBuild.TweakHub --exact</code></p></div>
+
+    <section class="section hood" id="under-the-hood" aria-labelledby="hood-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <p class="kicker"><span>03</span>Under the hood</p>
+          <div class="section-head-row">
+            <h2 id="hood-title">The details other tools skip.</h2>
+            <p class="section-lead">Beneath the tweaks sits a proper diagnostic bench: PCIe links, interrupt routing, USB trees, driver stores and privacy utilities, each with a way back.</p>
+          </div>
+        </header>
+
+        <div class="bento">
+          <article class="bento-card span-7" data-reveal data-spot>
+            <div class="bento-copy">
+              <p class="bento-tag"><svg class="ic" aria-hidden="true"><use href="#i-bolt"></use></svg>Interrupts &amp; MSI</p>
+              <h3>Cut the queue between device and CPU.</h3>
+              <p>Set MSI mode, interrupt priority and CPU affinity per PCI device, then apply a suggested layout that gives graphics, USB, network and audio a physical core each outside core 0.</p>
+            </div>
+            <figure class="bento-media">
+              <div class="app-window slim">
+                <div class="window-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">Devices &amp; latency / Interrupts &amp; MSI</span></div>
+                <div class="window-shot"><img src="assets/shots/interrupts-msi.png" alt="Interrupts and MSI table with MSI mode, priority and CPU affinity per PCI device" width="1400" height="900" loading="lazy"></div>
+              </div>
+            </figure>
+          </article>
+
+          <article class="bento-card span-5" data-reveal style="--d:1" data-spot>
+            <div class="bento-copy">
+              <p class="bento-tag"><svg class="ic" aria-hidden="true"><use href="#i-plug-connected"></use></svg>Connections</p>
+              <h3>Know what runs at full speed.</h3>
+              <p>Read the current and maximum PCIe link of your GPU, NVMe drives and cards, see whether each hangs off the CPU or chipset, and catch a USB 3 device stuck at USB 2.</p>
+            </div>
+            <figure class="bento-media">
+              <div class="app-window slim">
+                <div class="window-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">Devices &amp; latency / Connections</span></div>
+                <div class="window-shot"><img src="assets/shots/connections.png" alt="Connections tab showing GPU, NVMe and PCIe link widths, speeds and CPU or chipset wiring" width="1400" height="900" loading="lazy"></div>
+              </div>
+            </figure>
+          </article>
+
+          <article class="bento-card span-5" data-reveal data-spot>
+            <div class="bento-copy">
+              <p class="bento-tag"><svg class="ic" aria-hidden="true"><use href="#i-mouse"></use></svg>USB &amp; input</p>
+              <h3>Trace every click to its controller.</h3>
+              <p>Follow each mouse, keyboard and controller through external hubs to its USB controller, check selective suspend, and run a local mouse polling test with a distribution chart.</p>
+            </div>
+            <figure class="bento-media">
+              <div class="app-window slim">
+                <div class="window-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">Devices &amp; latency / USB &amp; input</span></div>
+                <div class="window-shot"><img src="assets/shots/usb-input.png" alt="USB and input tab with USB selective suspend, controller paths and a mouse polling test" width="1400" height="900" loading="lazy"></div>
+              </div>
+            </figure>
+          </article>
+
+          <article class="bento-card span-7" data-reveal style="--d:1" data-spot>
+            <div class="bento-copy">
+              <p class="bento-tag"><svg class="ic" aria-hidden="true"><use href="#i-shield-lock"></use></svg>Privacy &amp; accounts</p>
+              <h3>Checks that do not hand over your data.</h3>
+              <p>Breached-password checks use Have I Been Pwned k-anonymity, so only the first five SHA-1 characters leave your PC. Switch DNS filtering across adapters, strip photo metadata with ExifTool and audit accounts and deletions.</p>
+            </div>
+            <figure class="bento-media">
+              <div class="app-window slim">
+                <div class="window-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">Security / Privacy &amp; accounts</span></div>
+                <div class="window-shot"><img src="assets/shots/security-privacy.png" alt="Privacy and accounts tab with breached password check, filtering DNS and metadata removal" width="1400" height="900" loading="lazy"></div>
+              </div>
+            </figure>
+          </article>
+
+          <article class="bento-card span-12 wide" data-reveal data-spot>
+            <div class="bento-copy">
+              <p class="bento-tag"><svg class="ic" aria-hidden="true"><use href="#i-database"></use></svg>Drivers</p>
+              <h3>Clean up drivers without losing the way back.</h3>
+              <p>Find devices with driver problems, search Windows Update under the current policy, and remove old driver packages no device uses. Every removed package gets a backup and a one-click restore, so freeing space never means gambling with a reconnection later.</p>
+              <ul class="ticks ticks-compact">
+                <li><svg class="ic" aria-hidden="true"><use href="#i-circle-check"></use></svg><span>Per-package backup before removal</span></li>
+                <li><svg class="ic" aria-hidden="true"><use href="#i-circle-check"></use></svg><span>On-demand Windows Update driver search</span></li>
+              </ul>
+            </div>
+            <figure class="bento-media">
+              <div class="app-window slim">
+                <div class="window-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">Devices &amp; latency / Drivers</span></div>
+                <div class="window-shot"><img src="assets/shots/drivers.png" alt="Drivers tab with problem devices, Windows Update driver search and Driver Store package cleanup" width="1400" height="900" loading="lazy"></div>
+              </div>
+            </figure>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section automate" id="automation" aria-labelledby="automation-title">
+      <div class="wrap automate-grid">
+        <div class="automate-copy">
+          <header class="section-head compact" data-reveal>
+            <p class="kicker"><span>04</span>Automation</p>
+            <h2 id="automation-title">Set it once. Run it on every machine.</h2>
+            <p class="section-lead">Playbooks chain registry tweaks, exact WinGet packages and your own PowerShell or CMD scripts into one ordered file. TweakHub validates it, previews each step and runs only what you select.</p>
+          </header>
+          <ul class="ticks ticks-lg" data-reveal>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-circle-check"></use></svg><span>Stops at the first failure and writes a log to Data/Logs</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-circle-check"></use></svg><span>Registry steps keep a backup so they can be undone</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-circle-check"></use></svg><span>Preview inside the app or headless from PowerShell with --preview-playbook</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-circle-check"></use></svg><span>Built-in workflows for DISM + SFC + CHKDSK repairs, WinGet upgrades and laptop battery health</span></li>
+          </ul>
+          <div class="inline-actions" data-reveal>
+            <a class="btn btn-ghost" href="https://github.com/PrimeBuild-pc/TweakHub#how-a-playbook-runs" target="_blank" rel="noopener">
+              How a playbook runs <svg class="ic" aria-hidden="true"><use href="#i-external-link"></use></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="runner" data-runner data-reveal style="--d:1">
+          <div class="runner-window">
+            <div class="window-bar">
+              <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="win-title">Setup.tweakhub-playbook.json</span>
+              <span class="win-badge">Sample playbook</span>
+            </div>
+            <div class="runner-body">
+              <div class="runner-top">
+                <div class="runner-state">
+                  <span class="runner-kicker">Preflight</span>
+                  <strong id="runnerStatus">Sample run complete</strong>
+                </div>
+                <div class="runner-flags">
+                  <span class="mini-chip"><svg class="ic" aria-hidden="true"><use href="#i-lock"></use></svg>Admin steps marked</span>
+                  <span class="mini-chip"><svg class="ic" aria-hidden="true"><use href="#i-alert-triangle"></use></svg>Stops on first failure</span>
+                </div>
+              </div>
+
+              <ol class="runner-steps">
+                <li class="runner-step" data-step data-state="done">
+                  <span class="step-ic" aria-hidden="true"><svg class="ic"><use href="#i-adjustments-horizontal"></use></svg></span>
+                  <span class="step-text"><strong>Disable Xbox Game Bar</strong><small>Registry tweak &middot; backup kept</small></span>
+                  <span class="step-type">Tweak</span>
+                  <span class="step-status" data-status>Done</span>
+                </li>
+                <li class="runner-step" data-step data-state="done">
+                  <span class="step-ic" aria-hidden="true"><svg class="ic"><use href="#i-package"></use></svg></span>
+                  <span class="step-text"><strong>Install Mozilla Firefox</strong><small>WinGet &middot; Mozilla.Firefox</small></span>
+                  <span class="step-type">WinGet</span>
+                  <span class="step-status" data-status>Done</span>
+                </li>
+                <li class="runner-step" data-step data-state="done">
+                  <span class="step-ic" aria-hidden="true"><svg class="ic"><use href="#i-package"></use></svg></span>
+                  <span class="step-text"><strong>Install 7-Zip</strong><small>WinGet &middot; 7zip.7zip</small></span>
+                  <span class="step-type">WinGet</span>
+                  <span class="step-status" data-status>Done</span>
+                </li>
+                <li class="runner-step" data-step data-state="done">
+                  <span class="step-ic" aria-hidden="true"><svg class="ic"><use href="#i-terminal-2"></use></svg></span>
+                  <span class="step-text"><strong>Repair system files</strong><small>PowerShell &middot; DISM + SFC + CHKDSK</small></span>
+                  <span class="step-type">Script</span>
+                  <span class="step-status" data-status>Done</span>
+                </li>
+              </ol>
+
+              <div class="runner-foot">
+                <div class="runner-log"><span class="log-dot" aria-hidden="true"></span><span>Log &rarr; Data/Logs</span></div>
+                <div class="runner-meta">
+                  <span id="runnerCount">4 / 4 steps</span>
+                  <button class="btn btn-sm btn-ghost" id="runnerReplay" type="button">
+                    <svg class="ic" aria-hidden="true"><use href="#i-refresh"></use></svg>Replay
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="runner-note">Sample playbook for illustration. Every step type exists in TweakHub today.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section download" id="download" aria-labelledby="download-title">
+      <div class="wrap">
+        <header class="section-head center" data-reveal>
+          <p class="kicker"><span>05</span>Download</p>
+          <h2 id="download-title">Carry your workbench.</h2>
+          <p class="section-lead">Free, open source and ready to run. Latest stable release: <strong data-live-version>v1.14.1</strong>, published <time data-live-date datetime="2026-12-10">10 December 2026</time>.</p>
+        </header>
+
+        <div class="install-grid">
+          <article class="install-card is-featured" data-reveal>
+            <div class="install-top">
+              <span class="chip chip-accent"><svg class="ic" aria-hidden="true"><use href="#i-folder"></use></svg>Portable<em>Recommended</em></span>
+              <span class="install-size">ZIP &middot; win-x64</span>
+            </div>
+            <h3>Extract. Run. Carry on.</h3>
+            <p>Unzip the complete archive to a USB drive or local folder and launch TweakHub.exe. Your tools, scripts, favorites and undo records stay beside it.</p>
+            <ol class="install-steps">
+              <li><span>1</span>Download the portable ZIP</li>
+              <li><span>2</span>Extract the complete archive</li>
+              <li><span>3</span>Run <code>TweakHub.exe</code></li>
+            </ol>
+            <a class="btn btn-primary btn-block" href="https://github.com/PrimeBuild-pc/TweakHub/releases/latest" target="_blank" rel="noopener" data-download="portable">
+              <svg class="ic" aria-hidden="true"><use href="#i-download"></use></svg>Download portable ZIP
+            </a>
+            <p class="install-note">Keep <code>TweakHub.exe</code>, <code>portable.flag</code> and the <code>Data</code> folder together when you move it.</p>
+          </article>
+
+          <article class="install-card" data-reveal style="--d:1">
+            <div class="install-top">
+              <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-device-desktop"></use></svg>Installer</span>
+              <span class="install-size">EXE &middot; per-PC setup</span>
+            </div>
+            <h3>A permanent seat on your main PC.</h3>
+            <p>A conventional per-PC setup for the machine you use every day. Installed builds store user data under <code>%AppData%\TweakHub</code> instead of beside the executable.</p>
+            <ul class="mini-list">
+              <li><svg class="ic" aria-hidden="true"><use href="#i-check"></use></svg>Standard Windows installer</li>
+              <li><svg class="ic" aria-hidden="true"><use href="#i-check"></use></svg>Starts from the Start menu and apps list</li>
+              <li><svg class="ic" aria-hidden="true"><use href="#i-check"></use></svg>Same tweaks, tools and playbooks</li>
+            </ul>
+            <a class="btn btn-ghost btn-block" href="https://github.com/PrimeBuild-pc/TweakHub/releases/latest" target="_blank" rel="noopener" data-download="installer">
+              <svg class="ic" aria-hidden="true"><use href="#i-download"></use></svg>Download installer
+            </a>
+            <p class="install-note">Current file: <code data-live-installer>TweakHub-Setup-1.14.1.exe</code>, with a matching .sha256 checksum.</p>
+          </article>
+
+          <article class="install-card" data-reveal style="--d:2">
+            <div class="install-top">
+              <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-terminal-2"></use></svg>WinGet</span>
+              <span class="install-size">Terminal</span>
+            </div>
+            <h3>Install and upgrade from the command line.</h3>
+            <p>Published on WinGet as <code>PrimeBuild.TweakHub</code>. Stable releases update there automatically; pre-releases stay on GitHub only.</p>
+            <div class="cmd">
+              <code id="wingetCmd">winget install --id PrimeBuild.TweakHub --exact</code>
+              <button class="copy-btn" type="button" data-copy="#wingetCmd" aria-label="Copy WinGet command">
+                <svg class="ic ic-copy" aria-hidden="true"><use href="#i-copy"></use></svg>
+                <svg class="ic ic-done" aria-hidden="true"><use href="#i-check"></use></svg>
+                <span>Copy</span>
+              </button>
+            </div>
+            <ul class="mini-list">
+              <li><svg class="ic" aria-hidden="true"><use href="#i-check"></use></svg>Install or upgrade in one command</li>
+              <li><svg class="ic" aria-hidden="true"><use href="#i-check"></use></svg>Pre-release builds never reach WinGet</li>
+            </ul>
+            <p class="install-note">Every release also ships <code>.sha256</code> files. Verify before you run.</p>
+          </article>
+        </div>
+
+        <div class="requirements" data-reveal>
+          <div class="requirement">
+            <svg class="ic" aria-hidden="true"><use href="#i-device-desktop"></use></svg>
+            <span><strong>Windows 11</strong> build 22000 or newer, x64</span>
+          </div>
+          <div class="requirement">
+            <svg class="ic" aria-hidden="true"><use href="#i-lock"></use></svg>
+            <span><strong>Runs as you</strong> and elevates only when an operation needs it</span>
+          </div>
+          <div class="requirement">
+            <svg class="ic" aria-hidden="true"><use href="#i-shield-check"></use></svg>
+            <span><strong>0 telemetry</strong> no analytics, no tracking code</span>
+          </div>
+          <div class="requirement">
+            <svg class="ic" aria-hidden="true"><use href="#i-world"></use></svg>
+            <span><strong>7 languages</strong> English, Russian, Chinese, Spanish, Italian, Japanese, Polish</span>
+          </div>
+        </div>
+
+        <div class="advisories">
+          <div class="advisory advisory-warn" data-reveal>
+            <div class="advisory-ic" aria-hidden="true"><svg class="ic"><use href="#i-alert-triangle"></use></svg></div>
+            <div>
+              <h3>Read before you tweak</h3>
+              <p>TweakHub is a power tool for advanced users, not a one-click optimizer. Some settings and scripts can reduce stability, performance or security, or cause data loss. Review every preview, research what you do not understand, and create a restore point and a verified backup first. External tools and maintenance scripts can make changes TweakHub cannot undo. You use it at your own risk.</p>
+            </div>
+          </div>
+          <div class="advisory" data-reveal style="--d:1">
+            <div class="advisory-ic" aria-hidden="true"><svg class="ic"><use href="#i-shield-check"></use></svg></div>
+            <div>
+              <h3>About SmartScreen warnings</h3>
+              <p>Releases may be unsigned, so Microsoft Defender SmartScreen can warn on first launch. Each asset has a matching .sha256 file: check it with <code>Get-FileHash</code> before running. In-app updates are confirmed by you and verified with SHA-256, and releases are built by CI from tagged commits. Free code signing is provided by SignPath.io with a certificate from the SignPath Foundation.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="community" data-reveal>
+          <p><strong>Open source under GPL-3.0.</strong> If TweakHub saves you time, support its development or come say hello.</p>
+          <div class="community-links">
+            <a class="btn btn-ghost btn-sm" href="https://discord.gg/FCKQz3yXA4" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-brand-discord"></use></svg>Join Discord</a>
+            <a class="btn btn-ghost btn-sm" href="https://ko-fi.com/primebuild" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-heart"></use></svg>Ko-fi</a>
+            <a class="btn btn-ghost btn-sm" href="https://paypal.me/PrimeBuildOfficial?country.x=IT&amp;locale.x=it_IT" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-heart"></use></svg>PayPal</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
-  <footer class="wrap footer">
-    <a class="brand" href="https://github.com/PrimeBuild-pc">PrimeBuild</a>
-    <nav aria-label="Project links"><a href="https://github.com/PrimeBuild-pc/TweakHub">Source code</a><a href="https://github.com/PrimeBuild-pc/TweakHub/blob/main/LICENSE">GPL-3.0</a><a href="https://discord.gg/FCKQz3yXA4">Discord</a></nav>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="TweakHub, back to top">
+          <img src="assets/logo.png" width="34" height="34" alt=""><span class="brand-name">TweakHub</span>
+        </a>
+        <p>A portable Windows 11 control center for power users and technicians. Free and open source under GPL-3.0-only.</p>
+      </div>
+      <nav class="footer-col" aria-label="Product">
+        <h4>Product</h4>
+        <a href="#workbench">Workbench</a>
+        <a href="#safety">Reversibility</a>
+        <a href="#under-the-hood">Under the hood</a>
+        <a href="#automation">Playbooks</a>
+        <a href="#download">Download</a>
+      </nav>
+      <nav class="footer-col" aria-label="Project">
+        <h4>Project</h4>
+        <a href="https://github.com/PrimeBuild-pc/TweakHub" target="_blank" rel="noopener">Source on GitHub</a>
+        <a href="https://github.com/PrimeBuild-pc/TweakHub/releases" target="_blank" rel="noopener">All releases</a>
+        <a href="https://github.com/PrimeBuild-pc/TweakHub/issues" target="_blank" rel="noopener">Issues and hardware reports</a>
+        <a href="https://github.com/PrimeBuild-pc/TweakHub/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0 license</a>
+        <a href="https://github.com/PrimeBuild-pc/TweakHub/blob/main/docs/PRIVACY.md" target="_blank" rel="noopener">Privacy policy</a>
+      </nav>
+      <nav class="footer-col" aria-label="Community">
+        <h4>Community</h4>
+        <a href="https://discord.gg/FCKQz3yXA4" target="_blank" rel="noopener">Discord</a>
+        <a href="https://ko-fi.com/primebuild" target="_blank" rel="noopener">Ko-fi</a>
+        <a href="https://paypal.me/PrimeBuildOfficial?country.x=IT&amp;locale.x=it_IT" target="_blank" rel="noopener">PayPal</a>
+        <a href="https://github.com/PrimeBuild-pc/TweakHub#support-the-project" target="_blank" rel="noopener">Support the project</a>
+      </nav>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>&copy; 2026 Prime Build. TweakHub is released under GPL-3.0-only, provided without warranty.</p>
+      <p>Built for Windows 11 &middot; 7 languages &middot; 0 telemetry</p>
+    </div>
   </footer>
 </body>
 </html>
