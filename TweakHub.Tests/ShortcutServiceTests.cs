@@ -1,3 +1,6 @@
+using System.ComponentModel;
+using System.IO;
+using System.Net.Http;
 using System.Windows.Controls;
 using System.Windows.Input;
 using NUnit.Framework;
@@ -23,6 +26,130 @@ public class ShortcutServiceTests
         Assert.That(asked, Is.EqualTo(new[] { false, true }.Take(count)));
         Assert.That(accepted, Is.EqualTo(expected));
     }
+
+    [TestCase(false)]
+    [TestCase(true)]
+    public async Task CancellingEitherSecurityToolDialogSkipsAcquisitionAndLaunch(bool second)
+    {
+        var calls = new List<string>();
+        var steps = ManagedSteps(calls) with { Confirm = final => Task.FromResult(second && !final) };
+        await new SecurityToolInstaller.InstallFlow().RunAsync(steps);
+        Assert.That(calls, Is.EqualTo(new[] { "detect" }));
+    }
+
+    [TestCase("node unavailable", "ManagedNodeMissing", false)]
+    [TestCase("network unavailable", "InstallerDownloadFailed", false)]
+    [TestCase("package verification failed", "InstallerDownloadFailed", false)]
+    [TestCase("permission declined", "ManagedUacCancelled", true)]
+    [TestCase("setup failed", "ManagedInstallFailed", true)]
+    public async Task SecurityToolFailuresReportTheStageWithoutOpeningTheTool(string failure, string key, bool reachesInstall)
+    {
+        var calls = new List<string>();
+        var steps = ManagedSteps(calls);
+        switch (failure)
+        {
+            case "node unavailable":
+                steps = steps with { Acquire = () => Task.FromResult<string?>(null), AcquisitionError = "ManagedNodeMissing" };
+                break;
+            case "network unavailable":
+                steps = steps with { Acquire = () => throw new HttpRequestException() };
+                break;
+            case "package verification failed":
+                steps = steps with { Acquire = () => throw new InvalidDataException() };
+                break;
+            case "permission declined":
+                steps = steps with { Install = _ => throw new Win32Exception(1223) };
+                break;
+            case "setup failed":
+                steps = steps with { Install = _ => Task.FromResult<string?>(null) };
+                break;
+        }
+
+        await new SecurityToolInstaller.InstallFlow().RunAsync(steps);
+        var expected = new List<string> { "detect", "confirm", "confirm final" };
+        if (reachesInstall) expected.Add("acquire");
+        expected.Add(key);
+        Assert.That(calls, Is.EqualTo(expected));
+    }
+
+    [Test]
+    public async Task SecurityToolShowsWingetWaitMessageAndStopsBeforeInstallation()
+    {
+        var calls = new List<string>();
+        var steps = ManagedSteps(calls) with { Acquire = () => throw new WingetWaitException("WingetWaitStopped") };
+        await new SecurityToolInstaller.InstallFlow().RunAsync(steps);
+        Assert.That(calls, Is.EqualTo(new[] { "detect", "confirm", "confirm final", "WingetWaitStopped" }));
+    }
+
+    [Test]
+    public async Task SecurityToolRemainsAvailableToOpenAfterAnInitialLaunchFailure()
+    {
+        var calls = new List<string>();
+        string? installed = null;
+        var flow = new SecurityToolInstaller.InstallFlow();
+        var steps = ManagedSteps(calls);
+        await flow.RunAsync(steps with
+        {
+            UpdateInventory = path => installed = path,
+            Open = _ => throw new Win32Exception(1223)
+        });
+        Assert.That(installed, Is.EqualTo("tool.exe"));
+        Assert.That(calls, Is.EqualTo(new[] { "detect", "confirm", "confirm final", "acquire", "install", "ManagedOpenFailed" }));
+
+        calls.Clear();
+        await flow.RunAsync(steps with { FindInstalled = () => Task.FromResult(installed) });
+        Assert.That(calls, Is.EqualTo(new[] { "ready", "open", "complete" }));
+    }
+
+    [Test]
+    public async Task RepeatedClickDuringSecurityToolInstallationStartsOnlyOneOperation()
+    {
+        var calls = new List<string>();
+        var finalConfirmation = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var steps = ManagedSteps(calls) with { Confirm = final => final ? finalConfirmation.Task : Task.FromResult(true) };
+        var flow = new SecurityToolInstaller.InstallFlow();
+        var firstClick = flow.RunAsync(steps);
+        var duplicate = flow.RunAsync(steps);
+        var ignored = duplicate.IsCompletedSuccessfully;
+        finalConfirmation.SetResult(true);
+        await Task.WhenAll(firstClick, duplicate);
+        Assert.That(ignored, Is.True);
+        Assert.That(calls, Is.EqualTo(new[] { "detect", "acquire", "install", "ready", "open", "complete" }));
+    }
+
+    private static SecurityToolInstaller.InstallSteps ManagedSteps(List<string> calls) => new(
+        () =>
+        {
+            calls.Add("detect");
+            return Task.FromResult<string?>(null);
+        },
+        final =>
+        {
+            calls.Add(final ? "confirm final" : "confirm");
+            return Task.FromResult(true);
+        },
+        () =>
+        {
+            calls.Add("acquire");
+            return Task.FromResult<string?>("package");
+        },
+        _ =>
+        {
+            calls.Add("install");
+            return Task.FromResult<string?>("tool.exe");
+        },
+        _ => calls.Add("ready"),
+        _ =>
+        {
+            calls.Add("open");
+            return true;
+        },
+        "InstallerDownloadFailed",
+        key =>
+        {
+            calls.Add(key ?? "complete");
+            return Task.CompletedTask;
+        });
 
     [Test]
     public void CustomCatalogLinksDoNotOptInToManagedInstallation()

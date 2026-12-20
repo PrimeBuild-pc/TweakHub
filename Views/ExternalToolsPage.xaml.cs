@@ -554,68 +554,79 @@ namespace TweakHub.Views
             }
         }
 
-        private static int _managedToolInProgress;
+        private static readonly SecurityToolInstaller.InstallFlow ManagedToolFlow = new();
 
-        private async Task RunManagedSecurityToolAsync(ToolItem item, Window? owner)
+        private Task RunManagedSecurityToolAsync(ToolItem item, Window? owner)
         {
-            if (Interlocked.CompareExchange(ref _managedToolInProgress, 1, 0) != 0) return;
             var name = item.Tool.Name;
             var torlink = SecurityToolInstaller.IsTorlink(item.Tool);
-            var phase = "ManagedInstallFailed";
-            try
-            {
-                var node = torlink ? SecurityToolInstaller.FindNode() : null;
-                var wiretap = torlink ? null : SecurityToolInstaller.FindWiretap(await InstalledToolInventory.ReadAsync());
-                if (torlink ? node is null || !SecurityToolInstaller.TorlinkInstalled : wiretap is null)
-                {
-                    var details = torlink
-                        ? L.Format("Tools:ManagedTorlinkDetails", SecurityToolInstaller.TorlinkPackage,
-                            node is null ? L.Get("Tools:ManagedNodeInstall") : L.Get("Tools:ManagedNodePresent"))
-                        : L.Format("Tools:ManagedWiretapDetails", SecurityToolInstaller.WiretapRelease.Tag);
-                    if (!await SecurityToolInstaller.ConfirmInstallationAsync(second => AppDialog.ConfirmAsync(owner, name,
-                            second ? L.Format("Tools:ManagedConfirmDetails", details) : details,
-                            L.Get(second ? "Tools:ManagedConfirmInstall" : "Tools:ManagedContinue"), L.Get("UI:Cancel")))) return;
+            string? node = null;
+            return ManagedToolFlow.RunAsync(new(
+                FindInstalled,
+                Confirm,
+                Acquire,
+                Install,
+                target => item.UpdateInventory(null, new(null, target)),
+                torlink ? SecurityToolInstaller.OpenTorlink : SecurityToolInstaller.OpenWiretap,
+                torlink ? "ManagedNodeMissing" : "InstallerDownloadFailed",
+                ReportCompletion));
 
+            async Task<string?> FindInstalled()
+            {
+                if (!torlink) return SecurityToolInstaller.FindWiretap(await InstalledToolInventory.ReadAsync());
+                node = SecurityToolInstaller.FindNode();
+                return node is not null && SecurityToolInstaller.TorlinkInstalled ? node : null;
+            }
+
+            Task<bool> Confirm(bool second)
+            {
+                var details = torlink
+                    ? L.Format("Tools:ManagedTorlinkDetails", SecurityToolInstaller.TorlinkPackage,
+                        node is null ? L.Get("Tools:ManagedNodeInstall") : L.Get("Tools:ManagedNodePresent"))
+                    : L.Format("Tools:ManagedWiretapDetails", SecurityToolInstaller.WiretapRelease.Tag);
+                return AppDialog.ConfirmAsync(owner, name, second ? L.Format("Tools:ManagedConfirmDetails", details) : details,
+                    L.Get(second ? "Tools:ManagedConfirmInstall" : "Tools:ManagedContinue"), L.Get("UI:Cancel"));
+            }
+
+            async Task<string?> Acquire()
+            {
+                if (!torlink)
+                {
                     _progress.Report(new ToolProgress(name, 0, L.Get("Tools:ExternalToolsPageDownloading")));
-                    if (torlink)
-                    {
-                        if (node is null)
-                        {
-                            phase = "ManagedNodeMissing";
-                            var dependency = new ExternalTool { Name = "Node.js LTS", WingetId = SecurityToolInstaller.NodePackage };
-                            if (!await _downloadService.InstallWithWinget(dependency) || (node = SecurityToolInstaller.FindNode()) is null)
-                                throw new InvalidOperationException();
-                        }
-                        phase = "ManagedInstallFailed";
-                        if (!await SecurityToolInstaller.InstallTorlinkAsync(node)) throw new InvalidOperationException();
-                    }
-                    else
-                    {
-                        phase = "InstallerDownloadFailed";
-                        var installer = await GitHubToolDownloadService.Instance.DownloadAsync(SecurityToolInstaller.WiretapRelease);
-                        phase = "ManagedInstallFailed";
-                        if (await SecurityToolInstaller.InstallWiretapAsync(installer) != 0 ||
-                            (wiretap = SecurityToolInstaller.FindWiretap(await InstalledToolInventory.ReadAsync())) is null)
-                            throw new InvalidOperationException();
-                    }
+                    return await GitHubToolDownloadService.Instance.DownloadAsync(SecurityToolInstaller.WiretapRelease);
                 }
 
-                item.UpdateInventory(null, new(null, torlink ? node : wiretap));
-                phase = "ManagedOpenFailed";
-                if (!(torlink ? SecurityToolInstaller.OpenTorlink(node!) : SecurityToolInstaller.OpenWiretap(wiretap!)))
-                    throw new InvalidOperationException();
-                _progress.Report(new ToolProgress(name, 100, L.Format("Tools:ManagedOpened", name), IsCompleted: true, Success: true));
+                if (node is not null) return node;
+                ReportInstalling("Node.js LTS");
+                var dependency = new ExternalTool { Name = "Node.js LTS", WingetId = SecurityToolInstaller.NodePackage };
+                return await _downloadService.InstallWithWinget(dependency) ? SecurityToolInstaller.FindNode() : null;
             }
-            catch (Exception ex) when (ex is IOException or InvalidDataException or InvalidOperationException or
-                UnauthorizedAccessException or Win32Exception or HttpRequestException or JsonException or
-                OperationCanceledException or COMException)
+
+            async Task<string?> Install(string package)
             {
-                var key = ex is Win32Exception error && SecurityToolInstaller.IsUserCancellation(error) ? "ManagedUacCancelled" : phase;
+                ReportInstalling(name);
+                if (torlink) return await SecurityToolInstaller.InstallTorlinkAsync(package) ? package : null;
+                return await SecurityToolInstaller.InstallWiretapAsync(package) == 0
+                    ? SecurityToolInstaller.FindWiretap(await InstalledToolInventory.ReadAsync())
+                    : null;
+            }
+
+            void ReportInstalling(string component) =>
+                _progress.Report(new ToolProgress(component, 0,
+                    L.Format("Tools:StartingAction", L.Get("Tools:ActionInstallation"))));
+
+            async Task ReportCompletion(string? key)
+            {
+                if (key is null)
+                {
+                    _progress.Report(new ToolProgress(name, 100, L.Format("Tools:ManagedOpened", name), IsCompleted: true, Success: true));
+                    return;
+                }
+
                 var message = L.Get("Tools:" + key);
                 _progress.Report(new ToolProgress(name, 0, message, IsCompleted: true));
                 await AppDialog.ShowErrorAsync(owner, name, message);
             }
-            finally { Interlocked.Exchange(ref _managedToolInProgress, 0); }
         }
 
         private async Task DownloadGitHubInstallerAsync(ExternalTool tool, GitHubToolDownloadService.ReleaseSource source, Window? owner)

@@ -1,8 +1,10 @@
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
+using System.Net.Http;
 using System.Runtime.InteropServices;
 using System.Security.Principal;
+using System.Text.Json;
 using TweakHub.Models;
 
 namespace TweakHub.Services;
@@ -129,4 +131,55 @@ internal static class SecurityToolInstaller
 
     internal static async Task<bool> ConfirmInstallationAsync(Func<bool, Task<bool>> confirm) =>
         await confirm(false) && await confirm(true);
+
+    internal sealed record InstallSteps(
+        Func<Task<string?>> FindInstalled,
+        Func<bool, Task<bool>> Confirm,
+        Func<Task<string?>> Acquire,
+        Func<string, Task<string?>> Install,
+        Action<string> UpdateInventory,
+        Func<string, bool> Open,
+        string AcquisitionError,
+        Func<string?, Task> ReportCompletion);
+
+    internal sealed class InstallFlow
+    {
+        private int _inProgress;
+
+        internal async Task RunAsync(InstallSteps steps)
+        {
+            if (Interlocked.CompareExchange(ref _inProgress, 1, 0) != 0) return;
+            var phase = "ManagedInstallFailed";
+            try
+            {
+                var target = await steps.FindInstalled();
+                if (target is null)
+                {
+                    if (!await ConfirmInstallationAsync(steps.Confirm)) return;
+                    phase = steps.AcquisitionError;
+                    var package = await steps.Acquire() ?? throw new InvalidOperationException();
+                    phase = "ManagedInstallFailed";
+                    target = await steps.Install(package) ?? throw new InvalidOperationException();
+                }
+
+                steps.UpdateInventory(target);
+                phase = "ManagedOpenFailed";
+                if (!steps.Open(target)) throw new InvalidOperationException();
+                await steps.ReportCompletion(null);
+            }
+            catch (WingetWaitException ex)
+            {
+                await steps.ReportCompletion(ex.ResourceKey);
+            }
+            catch (Exception ex) when (ex is IOException or InvalidDataException or InvalidOperationException or
+                UnauthorizedAccessException or Win32Exception or HttpRequestException or JsonException or
+                OperationCanceledException or COMException)
+            {
+                var key = phase != "ManagedOpenFailed" && ex is Win32Exception error && IsUserCancellation(error)
+                    ? "ManagedUacCancelled" : phase;
+                await steps.ReportCompletion(key);
+            }
+            finally { Interlocked.Exchange(ref _inProgress, 0); }
+        }
+    }
 }
