@@ -322,6 +322,16 @@
                                     </StackPanel>
                                 </StackPanel>
                             </Border>
+                            <Border Style="{StaticResource SettingsCardStyle}" Margin="0,0,0,16">
+                                <StackPanel>
+                                    <TextBlock Text="{loc:Loc Tweaks:AdvertisingPrivacyPreset}"
+                                               Style="{StaticResource RegistryGroupHeadingStyle}" TextWrapping="Wrap"/>
+                                    <Button x:Name="AdvertisingPrivacyPreviewButton" Style="{StaticResource SecondaryButtonStyle}"
+                                            HorizontalAlignment="Left" Margin="0,8,0,0"
+                                            Content="{loc:Loc Tweaks:RegistryTweaksPagePreviewRegistryChanges}"
+                                            Click="PreviewAdvertisingPrivacy_Click"/>
+                                </StackPanel>
+                            </Border>
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
                                 <TextBlock Text="{loc:Loc Tweaks:RiskFilterLabel}" VerticalAlignment="Center" Margin="0,0,10,0"
                                            Style="{StaticResource DescriptionTextStyle}"/>
