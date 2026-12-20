@@ -606,8 +606,9 @@ namespace TweakHub.Views
                     throw new InvalidOperationException();
                 _progress.Report(new ToolProgress(name, 100, L.Format("Tools:ManagedOpened", name), IsCompleted: true, Success: true));
             }
-            catch (Exception ex) when (ex is IOException or InvalidOperationException or UnauthorizedAccessException or
-                Win32Exception or HttpRequestException or JsonException or OperationCanceledException or COMException)
+            catch (Exception ex) when (ex is IOException or InvalidDataException or InvalidOperationException or
+                UnauthorizedAccessException or Win32Exception or HttpRequestException or JsonException or
+                OperationCanceledException or COMException)
             {
                 var key = ex is Win32Exception error && SecurityToolInstaller.IsUserCancellation(error) ? "ManagedUacCancelled" : phase;
                 var message = L.Get("Tools:" + key);
