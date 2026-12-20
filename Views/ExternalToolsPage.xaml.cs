@@ -40,10 +40,14 @@ namespace TweakHub.Views
             public bool HasDriverLauncher => !Tool.IsCustom &&
                 Tool.WingetId is "lostindark.DriverStoreExplorer" or "GlennDelahoy.SnappyDriverInstallerOrigin";
             public string? SecondaryAction => Script is not null ? L.Get("Devices:ScriptRun")
+                : IsManagedSecurityTool ? L.Get("Tools:OpenProject")
                 : Tool.ReleasesUrl is not null ? L.Get("Tools:OpenReleases")
                 : HasDriverLauncher && CanUninstall ? L.Get("Devices:DriverOpenTool") : null;
             public bool CanRunSecondaryAction => SecondaryAction is not null;
             public string SecondaryAutomationName => $"{Tool.Name}. {SecondaryAction}";
+            public bool IsManagedSecurityTool => SecurityToolInstaller.CanRunInstallers &&
+                (SecurityToolInstaller.IsTorlink(Tool) || SecurityToolInstaller.IsWiretap(Tool));
+            public bool HasManagedReleaseLink => IsManagedSecurityTool && Tool.ReleasesUrl is not null;
             public bool IsWinget => !string.IsNullOrWhiteSpace(Tool.WingetId);
             public InstalledTool? LocalInstallation { get; private set; }
             public bool CanSelect => CanUninstall || IsWinget && _isInstalled == false && LocalInstallation is null;
@@ -51,10 +55,11 @@ namespace TweakHub.Views
             public bool CanUninstall => IsWinget && _isInstalled == true;
             public string ActionText => CanUninstall ? $"{L.Get("Tools:Installed")} · {L.Get("Tools:UpdatePackage")}"
                 : LocalInstallation is not null ? L.Get(LocalInstallation.Executable is null ? "Tools:Installed" : "Devices:DriverOpenTool")
+                : IsManagedSecurityTool ? L.Get("Tools:InstallAndOpen")
                 : CanRunAction ? GetActionText(Tool) : L.Get("Maintenance:Unknown");
             public string ActionIcon => !CanUninstall && LocalInstallation is not null
                 ? LocalInstallation.Executable is null ? "\uE73E" : "\uE8A7"
-                : CanRunAction ? GetDownloadIcon(Tool) : "\uE9CE";
+                : IsManagedSecurityTool ? "\uE896" : CanRunAction ? GetDownloadIcon(Tool) : "\uE9CE";
             public string ToolIcon => ShortcutService.CategoryIcon(Tool.Category);
             public string AutomationName => $"{Tool.Name}. {ActionText}";
             public string SelectAutomationName => L.Format("Tools:SelectToolNamed", Tool.Name);
@@ -222,7 +227,15 @@ namespace TweakHub.Views
         }
 
         private bool? IsInstalled(ExternalTool tool) => _installedIds?.Contains(tool.WingetId);
-        private InstalledTool? LocalInstallation(ExternalTool tool) => InstalledToolInventory.Find(tool, _localInventory);
+        private InstalledTool? LocalInstallation(ExternalTool tool)
+        {
+            if (SecurityToolInstaller.IsTorlink(tool) && SecurityToolInstaller.CanRunInstallers && SecurityToolInstaller.TorlinkInstalled)
+                return new(null, SecurityToolInstaller.FindNode());
+            if (SecurityToolInstaller.IsWiretap(tool) && SecurityToolInstaller.CanRunInstallers &&
+                SecurityToolInstaller.FindWiretap(_localInventory) is { } path)
+                return new(Path.GetDirectoryName(path), path);
+            return InstalledToolInventory.Find(tool, _localInventory);
+        }
 
         private int _inventoryRequest;
 
@@ -417,6 +430,8 @@ namespace TweakHub.Views
             {
                 if (item.Script is { } thirdPartyScript)
                     await RunScriptAsync(thirdPartyScript);
+                else if (item.IsManagedSecurityTool)
+                    Process.Start(new ProcessStartInfo(item.Tool.DownloadUrl) { UseShellExecute = true })?.Dispose();
                 else if (item.Tool.ReleasesUrl is { } releasesUrl)
                     Process.Start(new ProcessStartInfo(releasesUrl) { UseShellExecute = true });
                 else if (item.HasDriverLauncher)
@@ -424,6 +439,14 @@ namespace TweakHub.Views
             }
             catch (Exception ex) { await AppDialog.ShowErrorAsync(owner, item.Tool.Name, ex.Message); }
             finally { card.IsEnabled = true; }
+        }
+
+        private async void ManagedReleases_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is not Button { DataContext: ToolItem { Tool.ReleasesUrl: { } url } item }) return;
+            e.Handled = true;
+            try { Process.Start(new ProcessStartInfo(url) { UseShellExecute = true })?.Dispose(); }
+            catch (Win32Exception ex) { await AppDialog.ShowErrorAsync(Window.GetWindow(this), item.Tool.Name, ex.Message); }
         }
 
         private async Task OpenDriverToolAsync(ToolItem item, Window? owner)
@@ -501,6 +524,7 @@ namespace TweakHub.Views
 
         private async Task RunToolAsync(Border card, ToolItem item)
         {
+            if (!card.IsEnabled) return;
             card.IsEnabled = false;
             card.Opacity = 0.7;
             try
@@ -509,7 +533,9 @@ namespace TweakHub.Views
                 var owner = Window.GetWindow(this);
                 if (!tool.IsCustom && tool.Name == "Driver Booster Free" &&
                     !await AppDialog.ConfirmAsync(owner, tool.Name, L.Get("Devices:BoosterExternal"))) return;
-                if (item.IsWinget && string.IsNullOrWhiteSpace(tool.PowerShellCommand))
+                if (item.IsManagedSecurityTool)
+                    await RunManagedSecurityToolAsync(item, owner);
+                else if (item.IsWinget && string.IsNullOrWhiteSpace(tool.PowerShellCommand))
                 {
                     if (item.CanUninstall) await RunPackageOperationAsync(() => InstallOrUpgradeAsync(item));
                     else if (item.LocalInstallation?.Executable is not null) await OpenDriverToolAsync(item, owner);
@@ -525,6 +551,81 @@ namespace TweakHub.Views
             {
                 card.IsEnabled = true;
                 card.Opacity = 1;
+            }
+        }
+
+        private static readonly SecurityToolInstaller.InstallFlow ManagedToolFlow = new();
+
+        private Task RunManagedSecurityToolAsync(ToolItem item, Window? owner)
+        {
+            var name = item.Tool.Name;
+            var torlink = SecurityToolInstaller.IsTorlink(item.Tool);
+            string? node = null;
+            return ManagedToolFlow.RunAsync(new(
+                FindInstalled,
+                Confirm,
+                Acquire,
+                Install,
+                target => item.UpdateInventory(null, new(null, target)),
+                torlink ? SecurityToolInstaller.OpenTorlink : SecurityToolInstaller.OpenWiretap,
+                torlink ? "ManagedNodeMissing" : "InstallerDownloadFailed",
+                ReportCompletion));
+
+            async Task<string?> FindInstalled()
+            {
+                if (!torlink) return SecurityToolInstaller.FindWiretap(await InstalledToolInventory.ReadAsync());
+                node = SecurityToolInstaller.FindNode();
+                return node is not null && SecurityToolInstaller.TorlinkInstalled ? node : null;
+            }
+
+            Task<bool> Confirm(bool second)
+            {
+                var details = torlink
+                    ? L.Format("Tools:ManagedTorlinkDetails", SecurityToolInstaller.TorlinkPackage,
+                        node is null ? L.Get("Tools:ManagedNodeInstall") : L.Get("Tools:ManagedNodePresent"))
+                    : L.Format("Tools:ManagedWiretapDetails", SecurityToolInstaller.WiretapRelease.Tag);
+                return AppDialog.ConfirmAsync(owner, name, second ? L.Format("Tools:ManagedConfirmDetails", details) : details,
+                    L.Get(second ? "Tools:ManagedConfirmInstall" : "Tools:ManagedContinue"), L.Get("UI:Cancel"));
+            }
+
+            async Task<string?> Acquire()
+            {
+                if (!torlink)
+                {
+                    _progress.Report(new ToolProgress(name, 0, L.Get("Tools:ExternalToolsPageDownloading")));
+                    return await GitHubToolDownloadService.Instance.DownloadAsync(SecurityToolInstaller.WiretapRelease);
+                }
+
+                if (node is not null) return node;
+                ReportInstalling("Node.js LTS");
+                var dependency = new ExternalTool { Name = "Node.js LTS", WingetId = SecurityToolInstaller.NodePackage };
+                return await _downloadService.InstallWithWinget(dependency) ? SecurityToolInstaller.FindNode() : null;
+            }
+
+            async Task<string?> Install(string package)
+            {
+                ReportInstalling(name);
+                if (torlink) return await SecurityToolInstaller.InstallTorlinkAsync(package) ? package : null;
+                return await SecurityToolInstaller.InstallWiretapAsync(package) == 0
+                    ? SecurityToolInstaller.FindWiretap(await InstalledToolInventory.ReadAsync())
+                    : null;
+            }
+
+            void ReportInstalling(string component) =>
+                _progress.Report(new ToolProgress(component, 0,
+                    L.Format("Tools:StartingAction", L.Get("Tools:ActionInstallation"))));
+
+            async Task ReportCompletion(string? key)
+            {
+                if (key is null)
+                {
+                    _progress.Report(new ToolProgress(name, 100, L.Format("Tools:ManagedOpened", name), IsCompleted: true, Success: true));
+                    return;
+                }
+
+                var message = L.Get("Tools:" + key);
+                _progress.Report(new ToolProgress(name, 0, message, IsCompleted: true));
+                await AppDialog.ShowErrorAsync(owner, name, message);
             }
         }
 

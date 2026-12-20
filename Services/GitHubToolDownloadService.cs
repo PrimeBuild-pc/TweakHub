@@ -25,7 +25,7 @@ internal sealed class GitHubToolDownloadService(HttpClient client, Func<string> 
             Timeout = TimeSpan.FromMinutes(2)
         }, GetWindowsDownloadsDirectory);
 
-    internal sealed record ReleaseSource(string Repository, string? InstallerName)
+    internal sealed record ReleaseSource(string Repository, string? InstallerName, string? Tag = null, string? Digest = null)
     {
         internal Uri LatestRelease => new($"https://github.com/{Repository}/releases/latest");
     }
@@ -59,7 +59,8 @@ internal sealed class GitHubToolDownloadService(HttpClient client, Func<string> 
         timeout.CancelAfter(TimeSpan.FromMinutes(10));
         var token = timeout.Token;
 
-        using var request = new HttpRequestMessage(HttpMethod.Get, $"https://api.github.com/repos/{source.Repository}/releases/latest");
+        var releaseEndpoint = source.Tag is null ? "latest" : $"tags/{source.Tag}";
+        using var request = new HttpRequestMessage(HttpMethod.Get, $"https://api.github.com/repos/{source.Repository}/releases/{releaseEndpoint}");
         request.Headers.UserAgent.ParseAdd("TweakHub");
         request.Headers.Accept.ParseAdd("application/vnd.github+json");
         using var metadata = await client.SendAsync(request, token).ConfigureAwait(false);
@@ -68,6 +69,7 @@ internal sealed class GitHubToolDownloadService(HttpClient client, Func<string> 
         var release = await JsonSerializer.DeserializeAsync<Release>(metadataStream, cancellationToken: token).ConfigureAwait(false);
 
         if (release?.Assets is null || release.Tag is not { Length: > 0 and <= 80 } tag ||
+            source.Tag is not null && tag != source.Tag ||
             !Regex.IsMatch(tag, @"\Av[0-9]+\.[0-9]+\.[0-9]+(?:[.-][a-zA-Z0-9_-]+)*\z"))
             throw new InvalidDataException("Invalid GitHub release.");
 
@@ -76,7 +78,8 @@ internal sealed class GitHubToolDownloadService(HttpClient client, Func<string> 
         var matches = release.Assets.Where(asset => asset?.Name == name).ToArray();
         if (matches.Length != 1 || matches[0] is not { State: "uploaded", Size: > 0 and <= MaxInstallerSize } asset ||
             asset.DownloadUrl != url || asset.Digest is not { Length: 71 } digest ||
-            !Regex.IsMatch(digest, @"\Asha256:[0-9a-fA-F]{64}\z"))
+            !Regex.IsMatch(digest, @"\Asha256:[0-9a-fA-F]{64}\z") ||
+            source.Digest is not null && !digest.Equals(source.Digest, StringComparison.OrdinalIgnoreCase))
             throw new InvalidDataException("Invalid GitHub installer metadata.");
 
         using var download = await GetAssetAsync(new Uri(url), token).ConfigureAwait(false);

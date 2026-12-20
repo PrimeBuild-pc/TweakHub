@@ -1241,4 +1241,45 @@ Esto puede deberse a permisos insuficientes o a que la aplicación de destino no
   <data name="DownloadFromPublisher" xml:space="preserve">
     <value>Descargar</value>
   </data>
+  <data name="InstallAndOpen" xml:space="preserve">
+    <value>Instalar y abrir</value>
+  </data>
+  <data name="ManagedContinue" xml:space="preserve">
+    <value>Continuar</value>
+  </data>
+  <data name="ManagedConfirmInstall" xml:space="preserve">
+    <value>Confirmar instalación</value>
+  </data>
+  <data name="ManagedConfirmDetails" xml:space="preserve">
+    <value>{0}
+
+Confirma para iniciar la descarga y la instalación.</value>
+  </data>
+  <data name="ManagedTorlinkDetails" xml:space="preserve">
+    <value>Instala {0} desde npm en la carpeta de herramientas de TweakHub y ábrelo en una terminal. {1}</value>
+  </data>
+  <data name="ManagedNodeInstall" xml:space="preserve">
+    <value>WinGet instalará Node.js LTS y puede solicitar permisos de administrador.</value>
+  </data>
+  <data name="ManagedNodePresent" xml:space="preserve">
+    <value>Hay una versión compatible de Node.js con npm.</value>
+  </data>
+  <data name="ManagedWiretapDetails" xml:space="preserve">
+    <value>Descarga de GitHub el instalador verificado de Wiretap {0} y abre la aplicación al terminar. Windows puede solicitar permisos de administrador. La captura de paquetes requiere Npcap, que se instala por separado.</value>
+  </data>
+  <data name="ManagedNodeMissing" xml:space="preserve">
+    <value>Se requiere Node.js 22 o posterior con npm. WinGet no pudo instalarlo o encontrarlo.</value>
+  </data>
+  <data name="ManagedInstallFailed" xml:space="preserve">
+    <value>La instalación falló o se canceló. Vuelve a intentarlo o abre el proyecto oficial para obtener ayuda.</value>
+  </data>
+  <data name="ManagedOpenFailed" xml:space="preserve">
+    <value>La instalación terminó, pero no se pudo abrir la herramienta. Puedes volver a pulsar Abrir.</value>
+  </data>
+  <data name="ManagedUacCancelled" xml:space="preserve">
+    <value>Se rechazó el permiso de Windows. Se ha cancelado la instalación.</value>
+  </data>
+  <data name="ManagedOpened" xml:space="preserve">
+    <value>Se abrió {0}.</value>
+  </data>
 </root>

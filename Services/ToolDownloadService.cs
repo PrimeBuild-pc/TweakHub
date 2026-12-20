@@ -10,7 +10,10 @@ using TweakHub.Views.Dialogs;
 namespace TweakHub.Services
 {
     public sealed record ToolProgress(string ToolName, int Percentage, string Message, bool IsCompleted = false, bool Success = false);
-    internal sealed class WingetWaitException(string message) : Exception(message) { }
+    internal sealed class WingetWaitException(string resourceKey) : Exception(L.Get("Tools:" + resourceKey))
+    {
+        internal string ResourceKey { get; } = resourceKey;
+    }
     internal sealed class WingetInventory
     {
         private readonly Dictionary<string, HashSet<string>> _bySource = new(StringComparer.OrdinalIgnoreCase);
@@ -210,14 +213,14 @@ namespace TweakHub.Services
         internal static async Task<bool> WaitForWingetAsync(Func<CancellationToken, Task<bool>> operation,
             TimeSpan timeout, CancellationToken stop)
         {
-            if (!WingetGate.Wait(0)) throw new WingetWaitException(L.Get("Tools:WingetStillRunning"));
+            if (!WingetGate.Wait(0)) throw new WingetWaitException("WingetStillRunning");
             using var wait = CancellationTokenSource.CreateLinkedTokenSource(stop);
             wait.CancelAfter(timeout);
             var worker = RunAndReleaseAsync(wait.Token);
             try { return await worker.WaitAsync(wait.Token).ConfigureAwait(false); }
             catch (OperationCanceledException) when (wait.IsCancellationRequested)
             {
-                throw new WingetWaitException(L.Get(IsWingetBusy ? "Tools:WingetStillRunning" : "Tools:WingetWaitStopped"));
+                throw new WingetWaitException(IsWingetBusy ? "WingetStillRunning" : "WingetWaitStopped");
             }
 
             async Task<bool> RunAndReleaseAsync(CancellationToken token)

@@ -92,6 +92,19 @@ public class GitHubToolDownloadServiceTests
         Assert.That(Directory.EnumerateFiles(directory.Path), Is.Empty);
     }
 
+    [Test]
+    public void RejectsAValidButUnexpectedDigestForThePinnedRelease()
+    {
+        var source = Source() with { Tag = "v1.2.3", Digest = "sha256:" + new string('0', 64) };
+        var tagged = Api.Replace("/latest", "/tags/v1.2.3", StringComparison.Ordinal);
+        using var directory = new TestDirectory();
+        using var client = Client((tagged, Metadata()));
+        var service = new GitHubToolDownloadService(client, () => directory.Path);
+
+        Assert.ThrowsAsync<InvalidDataException>(() => service.DownloadAsync(source));
+        Assert.That(Directory.EnumerateFiles(directory.Path), Is.Empty);
+    }
+
     [TestCase("https://release-assets.githubusercontent.com.evil.example/download")]
     [TestCase("http://release-assets.githubusercontent.com/download")]
     [TestCase("https://release-assets.githubusercontent.com:8443/download")]
