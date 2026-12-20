@@ -52,11 +52,8 @@
       var root = document.documentElement;
       try {
         var saved = localStorage.getItem('primebuild-pages-motion');
-        var motion = (saved === 'on' || saved === 'off')
-          ? saved
-          : (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on');
-        root.dataset.motion = motion;
-      } catch (error) { root.dataset.motion = 'off'; }
+        root.dataset.motion = saved === 'off' ? 'off' : 'on';
+      } catch (error) { root.dataset.motion = 'on'; }
     })();
   </script>
   <script src="site.js" defer></script>
@@ -215,7 +212,7 @@
         <dl class="stats" aria-label="TweakHub in numbers" data-reveal>
           <div class="stat">
             <dt>Release downloads</dt>
-            <dd><span data-count="36743" data-stat="downloads">36,743</span></dd>
+            <dd><span data-count="36752" data-stat="downloads">36,752</span></dd>
           </div>
           <div class="stat">
             <dt>Releases shipped</dt>

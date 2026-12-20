@@ -2,7 +2,6 @@
   'use strict';
 
   const root = document.documentElement;
-  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   const hoverQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
   const motionOn = () => root.dataset.motion === 'on';
   const $ = (selector, scope = document) => scope.querySelector(selector);
@@ -878,16 +877,4 @@
   }
 
   syncMotionUI();
-
-  motionQuery.addEventListener('change', () => {
-    // The saved choice wins; without a saved choice, follow the system again.
-    try {
-      if (!localStorage.getItem('primebuild-pages-motion')) {
-        root.dataset.motion = motionQuery.matches ? 'off' : 'on';
-        syncMotionUI();
-      }
-    } catch (error) {
-      /* ignore */
-    }
-  });
 })();
