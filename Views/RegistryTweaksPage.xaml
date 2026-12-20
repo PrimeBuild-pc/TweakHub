@@ -328,8 +328,8 @@
                                                Style="{StaticResource RegistryGroupHeadingStyle}" TextWrapping="Wrap"/>
                                     <Button x:Name="AdvertisingPrivacyPreviewButton" Style="{StaticResource SecondaryButtonStyle}"
                                             HorizontalAlignment="Left" Margin="0,8,0,0"
-                                            AutomationProperties.Name="{loc:Loc Tweaks:AdvertisingPrivacyPreset}"
-                                            Content="{loc:Loc Tweaks:Preview}" Click="PreviewAdvertisingPrivacy_Click"/>
+                                            Content="{loc:Loc Tweaks:RegistryTweaksPagePreviewRegistryChanges}"
+                                            Click="PreviewAdvertisingPrivacy_Click"/>
                                 </StackPanel>
                             </Border>
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
