@@ -298,12 +298,16 @@ namespace TweakHub.Views
                 var failed = new List<string>();
                 foreach (var tweak in reverted)
                 {
-                    try { if (!await _tweakService.ApplyTweakAsync(tweak, true)) failed.Add(tweak.Name); }
-                    catch { failed.Add(tweak.Name); }
+                    try
+                    {
+                        if (await _tweakService.ApplyTweakWithDetailsAsync(tweak, true) is { } error)
+                            failed.Add($"{tweak.Name} — {error}");
+                    }
+                    catch (Exception ex) { failed.Add($"{tweak.Name} — {ex.Message}"); }
                 }
                 await _tweakService.RefreshTweakStatesAsync();
                 var message = L.Format("Tweaks:AppliedCount", reverted.Count - failed.Count);
-                if (failed.Count > 0) message += "\n" + L.Format("Tweaks:FailedCount", failed.Count) + ": " + string.Join(", ", failed);
+                if (failed.Count > 0) message += "\n" + L.Format("Tweaks:FailedCount", failed.Count) + "\n\n" + string.Join("\n\n", failed);
                 await AppDialog.ShowAsync(Window.GetWindow(this), L.Get("Tweaks:RevertedTweaksTitle"), message);
             }
             catch (Exception ex)
@@ -425,12 +429,12 @@ namespace TweakHub.Views
             try
             {
                 var value = RegistryService.ParseData(tweak.ValueType, tweak.Data, out var kind);
-                var success = await Task.Run(() => _registryService.ApplyValueWithBackup(tweak.RegistryPath, tweak.RegistryKey, value, kind));
+                var error = await _registryService.ApplyValueWithDetailsAsync(new(tweak.RegistryPath, tweak.RegistryKey, value, kind));
                 RefreshCustomTweakState(tweak);
-                if (success)
+                if (error is null)
                     await AppDialog.ShowAsync(Window.GetWindow(this), tweak.Name, L.Get("Tweaks:RegistryTweakApplied"));
                 else
-                    await AppDialog.ShowErrorAsync(Window.GetWindow(this), tweak.Name, L.Get("Tweaks:RegistryTweakApplyFailed"));
+                    await AppDialog.ShowErrorAsync(Window.GetWindow(this), tweak.Name, error);
             }
             catch (Exception ex)
             {
@@ -444,14 +448,13 @@ namespace TweakHub.Views
             try
             {
                 var value = RegistryService.ParseData(tweak.ValueType, tweak.Data, out var kind);
-                var success = await _registryService.RestoreValueAsync(new(tweak.RegistryPath, tweak.RegistryKey, value, kind));
+                var change = new RegistryValueChange(tweak.RegistryPath, tweak.RegistryKey, value, kind);
+                var error = await _registryService.RestoreValuesWithDetailsAsync([change], [change]);
                 RefreshCustomTweakState(tweak);
-                if (success)
+                if (error is null)
                     await AppDialog.ShowAsync(Window.GetWindow(this), tweak.Name, L.Get("Tweaks:RegistryValueRestored"));
                 else
-                    await AppDialog.ShowWarningAsync(Window.GetWindow(this), tweak.Name,
-                        L.Get(_registryService.HasBackup(tweak.RegistryPath, tweak.RegistryKey)
-                            ? "Tweaks:RegistryBackupRetained" : "Tweaks:NoBackupAvailable"));
+                    await AppDialog.ShowWarningAsync(Window.GetWindow(this), tweak.Name, error);
             }
             catch (Exception ex) when (ex is ArgumentException or FormatException or OverflowException)
             {
@@ -540,34 +543,27 @@ namespace TweakHub.Views
             }
 
             toggle.IsEnabled = false;
+            tweak.OperationState = TweakOperationState.Applying;
             try
             {
-                var success = await _tweakService.ApplyTweakAsync(tweak, targetState);
-                if (!success)
+                var error = await _tweakService.ApplyTweakWithDetailsAsync(tweak, targetState);
+                if (error is null)
                 {
-                    await AppDialog.ShowErrorAsync(
-                        Window.GetWindow(this),
-                        L.Get("Tweaks:TweakApplicationFailed"),
-                        L.Format("Tweaks:TweakApplicationFailedMessage", tweak.Name) +
-                        (TweakService.HasIncompleteRollback(tweak)
-                            ? Environment.NewLine + L.Get("Tweaks:RegistryRollbackIncomplete")
-                            : !targetState && TweakService.HasBackup(tweak)
-                                ? Environment.NewLine + L.Get("Tweaks:RegistryBackupRetained") : string.Empty));
-                    RevertToggle(toggle, tweak, !targetState);
-                    await _tweakService.RefreshTweakStatesAsync();
-                }
-                else
-                {
+                    tweak.OperationState = TweakOperationState.Idle;
                     NotifyMainWindowBadgeUpdate();
+                    return;
                 }
+
+                RevertToggle(toggle, tweak, !targetState);
+                tweak.OperationState = TweakOperationState.Failed;
+                await _tweakService.RefreshTweakStatesAsync();
+                await AppDialog.ShowErrorAsync(Window.GetWindow(this), tweak.Name, error);
             }
             catch (Exception ex)
             {
-                await AppDialog.ShowErrorAsync(
-                    Window.GetWindow(this),
-                    L.Get("Tweaks:TweakError"),
-                    L.Format("Tweaks:TweakErrorMessage", ex.Message));
                 RevertToggle(toggle, tweak, tweak.Id == "disable_hibernation" ? HibernationService.Instance.IsDisabled : !targetState);
+                tweak.OperationState = TweakOperationState.Failed;
+                await AppDialog.ShowErrorAsync(Window.GetWindow(this), tweak.Name, ex.Message);
             }
             finally
             {
@@ -776,36 +772,37 @@ namespace TweakHub.Views
             progressWindow.Show();
 
             var applied = 0;
-            var failed = 0;
+            var failed = new List<string>();
 
             if (updateNeedsChange)
             {
                 try
                 {
                     var result = await _windowsUpdatePresets.ApplyAsync(TweakService.RecommendedWindowsUpdatePreset);
-                    if (result.Success) applied++; else failed++;
+                    if (result.Success) applied++;
+                    else failed.Add($"{L.Get("Tweaks:WindowsUpdatePresets")} — {result.Error ?? L.Get("Tweaks:TweakVerificationFailed")}");
                 }
-                catch
+                catch (Exception ex)
                 {
-                    failed++;
+                    failed.Add($"{L.Get("Tweaks:WindowsUpdatePresets")} — {ex.Message}");
                 }
-                progressWindow.UpdateProgress((applied + failed) * 100 / total);
+                progressWindow.UpdateProgress((applied + failed.Count) * 100 / total);
             }
 
             foreach (var tweak in recommendedTweaks)
             {
                 try
                 {
-                    var success = await _tweakService.ApplyTweakAsync(tweak, true);
-                    if (success) applied++;
-                    else failed++;
+                    var error = await _tweakService.ApplyTweakWithDetailsAsync(tweak, true);
+                    if (error is null) applied++;
+                    else failed.Add($"{tweak.Name} — {error}");
                 }
-                catch
+                catch (Exception ex)
                 {
-                    failed++;
+                    failed.Add($"{tweak.Name} — {ex.Message}");
                 }
 
-                progressWindow.UpdateProgress((applied + failed) * 100 / total);
+                progressWindow.UpdateProgress((applied + failed.Count) * 100 / total);
             }
 
             _tweakService.RefreshBackupState();
@@ -813,8 +810,8 @@ namespace TweakHub.Views
             progressWindow.Close();
 
             var message = L.Format("Tweaks:AppliedCount", applied);
-            if (failed > 0)
-                message += "\n" + L.Format("Tweaks:FailedCount", failed);
+            if (failed.Count > 0)
+                message += "\n" + L.Format("Tweaks:FailedCount", failed.Count) + "\n\n" + string.Join("\n\n", failed);
 
             await AppDialog.ShowAsync(Window.GetWindow(this), L.Get("Tweaks:TweaksApplied"), message);
             NotifyMainWindowBadgeUpdate();

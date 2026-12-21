@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Microsoft.Win32;
 using NUnit.Framework;
 using System.IO;
@@ -316,7 +317,9 @@ public class RegistryServiceTests
             service.Initialize();
             RegistryValueChange[] expected = [new(path, "Setting", 5)];
 
-            Assert.That(await service.RestoreValuesAsync(expected, expected), Is.False);
+            var error = await service.RestoreValuesWithDetailsAsync(expected, expected);
+            Assert.That(error, Is.EqualTo(TweakHub.Localization.L.Get("Tweaks:RegistryBackupRetained")));
+            Assert.That(File.ReadAllText(Path.Combine(dataPath, "operations.jsonl")), Does.Contain(JsonSerializer.Serialize(error)));
             Assert.That(service.BackupCount, Is.EqualTo(1));
             key.SetValue("Setting", 5, RegistryValueKind.DWord);
             Assert.That(await service.RestoreValuesAsync(expected), Is.False);

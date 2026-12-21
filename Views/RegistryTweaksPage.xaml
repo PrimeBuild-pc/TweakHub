@@ -76,7 +76,7 @@
                                 Click="RiskExplanation_Click"><Run Text="{Binding RiskText, Mode=OneWay}"/></Hyperlink>
                         </TextBlock>
                         <StackPanel x:Name="RowActions" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                            <TextBlock Text="&#xE814;" FontFamily="{StaticResource FluentIconFont}" FontSize="14"
+                            <TextBlock Text="&#xE814;" FontFamily="{StaticResource FluentIconFont}" FontSize="14" VerticalAlignment="Center"
                                        Margin="0,0,10,0" Foreground="{DynamicResource WarningBrush}"
                                        Visibility="{Binding IsPartiallyApplied, Converter={StaticResource BoolToVis}}"
                                        ToolTip="{loc:Loc Tweaks:RegistryTweaksPageOnlyPartOfThisGrouped}"/>
@@ -97,10 +97,52 @@
                             </Border>
                             <TextBlock Text="&#xE823;" FontFamily="{StaticResource FluentIconFont}" FontSize="16" VerticalAlignment="Center"
                                        Margin="8,0,0,0" Foreground="{DynamicResource IconSecondaryBrush}"
-                                       Visibility="{Binding IsRestartPending, Converter={StaticResource BoolToVis}}"
-                                       ToolTip="{loc:Loc Tweaks:RegistryTweaksPageRestartWindowsToMakeThis}"/>
+                                       ToolTip="{loc:Loc Tweaks:RegistryTweaksPageRestartWindowsToMakeThis}">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Hidden"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsRestartPending}" Value="True">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
                         </StackPanel>
                     </Grid>
+                    <TextBlock Margin="0,4,0,0" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="FontSize" Value="12"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsEnabled}" Value="True">
+                                        <Setter Property="Text" Value="{loc:Loc Tweaks:TweakStateActive}"/>
+                                        <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding IsPartiallyApplied}" Value="True">
+                                        <Setter Property="Text" Value="{loc:Loc Tweaks:RegistryTweaksPageOnlyPartOfThisGrouped}"/>
+                                        <Setter Property="Foreground" Value="{DynamicResource WarningBrush}"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding IsRestartPending}" Value="True">
+                                        <Setter Property="Text" Value="{loc:Loc Tweaks:TweakStateRestartPending}"/>
+                                        <Setter Property="Foreground" Value="{DynamicResource WarningBrush}"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding OperationState}" Value="Failed">
+                                        <Setter Property="Text" Value="{loc:Loc Tweaks:TweakStateFailed}"/>
+                                        <Setter Property="Foreground" Value="{DynamicResource DangerBrush}"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding OperationState}" Value="Applying">
+                                        <Setter Property="Text" Value="{loc:Loc Tweaks:TweakStateApplying}"/>
+                                        <Setter Property="Foreground" Value="{DynamicResource WarningBrush}"/>
+                                    </DataTrigger>
+                                    <Trigger Property="Text" Value="">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
                     <StackPanel Visibility="{Binding IsPreviewVisible, Converter={StaticResource BoolToVis}}" Margin="0,6,0,4">
                         <TextBlock Text="{Binding Description}" Style="{StaticResource TweakDescriptionStyle}"/>
                         <TextBlock Text="{Binding UnavailableReason}" Style="{StaticResource DescriptionTextStyle}"

@@ -255,6 +255,48 @@ public class AutomatedScriptsPageTests
     }
 
     [Test]
+    public async Task IncompatibleBuildIsExplainedInPreviewAndBlocksTheSelectedRunBeforeAnyStep()
+    {
+        var tweaks = TweakService.Instance;
+        if (tweaks.TweakCategories.Count == 0) tweaks.LoadTweaks();
+        var tweak = tweaks.TweakCategories.SelectMany(category => category.Tweaks)
+            .Single(item => item.Id == "cpu_priority_separation");
+        var original = tweak.Applicability;
+        tweak.Applicability = new(int.MaxValue, int.MaxValue);
+        try
+        {
+            var playbook = new Playbook
+            {
+                Id = "unsupported-build",
+                Name = "Unsupported build",
+                Steps =
+                [
+                    new() { Id = "first", Type = PlaybookStepType.Device, ReferenceId = "missing-test-device",
+                        Name = "Earlier step", Data = "missing-test-class", TargetEnabled = true },
+                    new() { Id = "second", Type = PlaybookStepType.Tweak, ReferenceId = "builtin:cpu_priority_separation",
+                        Name = "Blocked step", TargetEnabled = true }
+                ]
+            };
+
+            var preview = await PlaybookService.Instance.PreviewAsync(playbook);
+            Assert.That(preview.Steps[1].State, Is.EqualTo(PlaybookPreviewState.Unavailable));
+            Assert.That(preview.Steps[1].Detail, Is.EqualTo(TweakHub.Localization.L.Get("Tweaks:WindowsBuildUnavailable")));
+            Assert.That(PlaybookService.Instance.Preflight(PlaybookService.SelectSteps(playbook, "10")!).CanRun, Is.True);
+
+            var result = await PlaybookService.Instance.ExecuteAsync(playbook, new UnexpectedStep());
+            Assert.That(result.Success, Is.False);
+            Assert.That(result.Completed, Is.Zero);
+            Assert.That(result.Details, Does.Contain("Blocked step").And.Contain(preview.Steps[1].Detail));
+        }
+        finally { tweak.Applicability = original; }
+    }
+
+    private sealed class UnexpectedStep : IProgress<string>
+    {
+        public void Report(string value) => Assert.Fail($"Preflight allowed execution of {value}.");
+    }
+
+    [Test]
     public void StructurallyValidPlaybookPreservesUnavailableReferences()
     {
         var playbook = new Playbook

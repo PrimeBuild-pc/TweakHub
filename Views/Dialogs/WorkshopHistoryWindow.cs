@@ -44,7 +44,8 @@ internal sealed class WorkshopHistoryWindow : WorkshopWindow
             {
                 var operations = await Task.Run(() => WorkshopDiagnostics.ReadOperations(DateTimeOffset.MinValue));
                 _audit = string.Join("\n", operations.Select(o =>
-                    $"{o.Time.LocalDateTime:g} · {o.Action} · {o.Target} {o.ValueName} · {T(o.Success ? "Succeeded" : "Failed")}"));
+                    $"{o.Time.LocalDateTime:g} · {o.Action} · {o.Target} {o.ValueName} · {T(o.Success ? "Succeeded" : "Failed")}" +
+                    (string.IsNullOrWhiteSpace(o.Error) ? string.Empty : $"\n  {o.Error.Trim()}")));
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { _audit = T("OperationUnavailable"); }
 
@@ -110,9 +111,10 @@ internal sealed class WorkshopHistoryWindow : WorkshopWindow
         {
             if (!await AppDialog.ConfirmAsync(this, T("Undo"), F("ConfirmUndo", item.Tweak.Name))) return;
             var latest = await Task.Run(() => ReadTweak(item.Tweak));
-            bool success = latest?.IsRestorable == true && await TweakService.Instance.ApplyTweakAsync(item.Tweak, false);
+            var error = latest?.IsRestorable == true
+                ? await TweakService.Instance.ApplyTweakWithDetailsAsync(item.Tweak, false) : T("HistoryConflict");
             await RefreshAsync();
-            Report.Text = T(success ? "Restored" : "RestoreFailed") + "\n\n" + Report.Text;
+            Report.Text = (error is null ? T("Restored") : T("RestoreFailed") + "\n" + error) + "\n\n" + Report.Text;
         }
         finally { Actions.IsEnabled = true; }
     }

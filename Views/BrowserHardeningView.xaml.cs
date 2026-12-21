@@ -488,8 +488,8 @@ public partial class BrowserHardeningView : UserControl
         ContentPanel.IsEnabled = false;
         try
         {
-            if (!await TweakService.Instance.ApplyTweakAsync(row.Tweak, apply))
-                await AppDialog.ShowErrorAsync(owner, L.Get("Devices:ApplyFailedTitle"), L.Get("Security:BrowserActionFailed"));
+            if (await TweakService.Instance.ApplyTweakWithDetailsAsync(row.Tweak, apply) is { } error)
+                await AppDialog.ShowErrorAsync(owner, row.Tweak.Name, error);
         }
         catch (Exception ex) { await AppDialog.ShowErrorAsync(owner, L.Get("Devices:ApplyFailedTitle"), ex.Message); }
         finally { await RefreshAsync(); }
