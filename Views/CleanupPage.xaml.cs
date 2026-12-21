@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Threading;
 using TweakHub.Localization;
@@ -122,26 +123,52 @@ public partial class CleanupPage : Page
 
     private async void Clean_Click(object sender, RoutedEventArgs e)
     {
-        if (_scope is not { } scope) return;
-        var selected = SelectedCandidates().ToArray();
-        if (selected.Length == 0) return;
+        if (_busy || _scope is not { } scope) return;
+        var selected = _previews.Where(pair => _rows[pair.Key].Selected).ToArray();
+        var candidates = selected.Where(pair => pair.Value.CandidateCount > 0).ToArray();
+        if (candidates.Length == 0) return;
         SetBusy(true);
         try
         {
-            var names = string.Join(Environment.NewLine, selected.Select(category => _rows[category].Title));
-            if (!await AppDialog.ConfirmAsync(Window.GetWindow(this), L.Get("Cleanup:CleanSelected"),
-                    L.Format("Cleanup:ConfirmClean", Environment.NewLine + Environment.NewLine, names),
-                    L.Get("Cleanup:CleanSelected"), L.Get("UI:Cancel"),
-                    DialogKind.Warning)) return;
+            var snapshots = selected.Select(pair => pair.Value).ToArray();
+            var summaries = selected.Where(pair => pair.Value.CandidateCount > 0 ||
+                pair.Value.Counts.Skipped.ContainsKey(CleanupReason.Inaccessible)).Select(pair =>
+            {
+                var (category, preview) = pair;
+                var size = preview.EstimatedBytes is long bytes ? Bytes(bytes) : L.Get("Cleanup:Unknown");
+                var summary = $"{_rows[category].Title} · {L.Format("Cleanup:Candidates", preview.CandidateCount)} · {size}";
+                if (preview.Counts.Skipped.TryGetValue(CleanupReason.Inaccessible, out var inaccessible))
+                {
+                    var reason = L.Format("Cleanup:Reason", inaccessible, L.Get("Cleanup:Inaccessible"));
+                    summary += "\n" + L.Format("Cleanup:PreviewExcluded", reason);
+                }
+                return summary;
+            });
+            var message = string.Join("\n\n", L.Get("Cleanup:ConfirmClean"), SelectionSummary(snapshots),
+                string.Join("\n", summaries), L.Get("Cleanup:EstimateHint"));
+            if (snapshots.Any(preview => preview.Cache is not null))
+                message += "\n" + L.Get("Cleanup:CacheEstimate");
+
+            var items = new ListBox
+            {
+                ItemsSource = snapshots.SelectMany(preview => preview.Cache is { } cache
+                    ? cache.Select(entry => entry.Id)
+                    : preview.Roots.SelectMany(root => root.Files).Select(file => file.Path)).ToArray()
+            };
+            VirtualizingPanel.SetVirtualizationMode(items, VirtualizationMode.Recycling);
+            ScrollViewer.SetCanContentScroll(items, true);
+            ScrollViewer.SetHorizontalScrollBarVisibility(items, ScrollBarVisibility.Auto);
+            AutomationProperties.SetName(items, L.Get("Cleanup:PreviewItems"));
+            if (!await AppDialog.ConfirmWithDetailsAsync(Window.GetWindow(this), L.Get("Cleanup:PreviewCleanup"),
+                    message, items, L.Get("Cleanup:CleanSelected"))) return;
 
             StatusText.Text = L.Get("Cleanup:Cleaning");
-            var previews = _previews;
             ClearPreviews();
-            var monitorAll = selected.Contains(CleanupCategory.DeliveryOptimization);
+            var monitorAll = candidates.Any(pair => pair.Key == CleanupCategory.DeliveryOptimization);
             var before = await Task.Run(() => scope.FreeSpace(monitorAll));
-            foreach (var category in selected)
+            foreach (var (category, preview) in candidates)
             {
-                var result = await _service.CleanAsync(scope, category, previews[category]);
+                var result = await _service.CleanAsync(scope, category, preview);
                 _rows[category].SetResult(Describe(result));
             }
             ShowVolumes(await Task.Run(CleanupService.ReadVolumes), before);
@@ -250,9 +277,6 @@ public partial class CleanupPage : Page
         _ = Dispatcher.InvokeAsync(UpdateSelection);
     }
 
-    private IEnumerable<CleanupCategory> SelectedCandidates() => _previews.Where(pair =>
-        pair.Value.CandidateCount > 0 && _rows[pair.Key].Selected).Select(pair => pair.Key);
-
     private void SetBusy(bool busy)
     {
         _busy = busy;
@@ -268,14 +292,22 @@ public partial class CleanupPage : Page
     private void UpdateSelection()
     {
         var selected = _previews.Where(pair => _rows[pair.Key].Selected).Select(pair => pair.Value).ToArray();
+        EstimateText.Text = SelectionSummary(selected, _scan is not null && _previews.Count < _rows.Count);
+        CleanButton.IsEnabled = !_busy && selected.Any(preview => preview.CandidateCount > 0);
+    }
+
+    private static string SelectionSummary(CleanupPreview[] selected, bool scanInProgress = false)
+    {
         var known = selected.Select(preview => preview.EstimatedBytes).OfType<long>().ToArray();
         var candidates = selected.Sum(preview => preview.CandidateCount);
-        var size = known.Length == 0 ? "—" : Bytes(known.Sum());
-        var partial = known.Length != selected.Length || (_scan is not null && _previews.Count < _rows.Count);
-        EstimateText.Text = known.Length == 0 && candidates == 0
-            ? L.Format("Cleanup:SelectionSize", size)
-            : L.Format(partial ? "Cleanup:SelectionPartial" : "Cleanup:SelectionSummary", size, candidates);
-        CleanButton.IsEnabled = !_busy && candidates > 0;
+        if (known.Length == 0)
+            return candidates == 0
+                ? L.Format("Cleanup:SelectionSize", "—")
+                : L.Format("Cleanup:SelectionSummaryUnknown", candidates);
+
+        var partial = scanInProgress || selected.Any(preview => preview.EstimatedBytes is null ||
+            preview.Counts.Skipped.ContainsKey(CleanupReason.Inaccessible));
+        return L.Format(partial ? "Cleanup:SelectionPartial" : "Cleanup:SelectionSummary", Bytes(known.Sum()), candidates);
     }
 
     private void ClearPreviews()

@@ -43,7 +43,8 @@ public partial class AppDialogWindow : Window
         }
         Loaded += (_, _) =>
         {
-            if (input is null) PrimaryButton.Focus();
+            if (ReviewDetails.Content is not null) SecondaryButton.Focus();
+            else if (input is null) PrimaryButton.Focus();
             else
             {
                 InputBox.Focus();
@@ -55,6 +56,14 @@ public partial class AppDialogWindow : Window
     public string InputText => InputBox.Text.Trim();
 
     internal bool AlternativeChosen { get; private set; }
+
+    internal void SetReviewDetails(FrameworkElement details)
+    {
+        MessageScroll.MaxHeight = 215;
+        ReviewDetails.Content = details;
+        ReviewDetails.Visibility = Visibility.Visible;
+        PrimaryButton.IsDefault = false;
+    }
 
     internal void SetCopied(string value, string label)
     {

@@ -15,6 +15,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
         <Grid Margin="24,24,24,12" Background="Transparent" MouseLeftButtonDown="Header_MouseLeftButtonDown">
@@ -28,7 +29,7 @@
                        VerticalAlignment="Center" AutomationProperties.HeadingLevel="Level1"/>
         </Grid>
 
-        <ScrollViewer Grid.Row="1" MaxHeight="420" VerticalScrollBarVisibility="Auto" Margin="24,0,16,22"
+        <ScrollViewer x:Name="MessageScroll" Grid.Row="1" MaxHeight="420" VerticalScrollBarVisibility="Auto" Margin="24,0,16,22"
                       Padding="0,0,8,0">
             <StackPanel>
                 <TextBlock x:Name="MessageText" FontSize="14" FontWeight="Normal" LineHeight="20" TextWrapping="Wrap"/>
@@ -50,7 +51,9 @@
             </StackPanel>
         </ScrollViewer>
 
-        <Border Grid.Row="2" Style="{StaticResource DialogFooterStyle}">
+        <ContentPresenter x:Name="ReviewDetails" Grid.Row="2" MaxHeight="190" Margin="24,0,24,16" Visibility="Collapsed"/>
+
+        <Border Grid.Row="3" Style="{StaticResource DialogFooterStyle}">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
