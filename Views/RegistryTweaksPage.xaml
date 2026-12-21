@@ -76,7 +76,7 @@
                                 Click="RiskExplanation_Click"><Run Text="{Binding RiskText, Mode=OneWay}"/></Hyperlink>
                         </TextBlock>
                         <StackPanel x:Name="RowActions" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                            <TextBlock Text="&#xE814;" FontFamily="{StaticResource FluentIconFont}" FontSize="14"
+                            <TextBlock Text="&#xE814;" FontFamily="{StaticResource FluentIconFont}" FontSize="14" VerticalAlignment="Center"
                                        Margin="0,0,10,0" Foreground="{DynamicResource WarningBrush}"
                                        Visibility="{Binding IsPartiallyApplied, Converter={StaticResource BoolToVis}}"
                                        ToolTip="{loc:Loc Tweaks:RegistryTweaksPageOnlyPartOfThisGrouped}"/>
@@ -97,8 +97,18 @@
                             </Border>
                             <TextBlock Text="&#xE823;" FontFamily="{StaticResource FluentIconFont}" FontSize="16" VerticalAlignment="Center"
                                        Margin="8,0,0,0" Foreground="{DynamicResource IconSecondaryBrush}"
-                                       Visibility="{Binding IsRestartPending, Converter={StaticResource BoolToVis}}"
-                                       ToolTip="{loc:Loc Tweaks:RegistryTweaksPageRestartWindowsToMakeThis}"/>
+                                       ToolTip="{loc:Loc Tweaks:RegistryTweaksPageRestartWindowsToMakeThis}">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Hidden"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsRestartPending}" Value="True">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
                         </StackPanel>
                     </Grid>
                     <TextBlock Margin="0,4,0,0" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite">
