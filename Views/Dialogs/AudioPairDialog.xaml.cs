@@ -50,7 +50,7 @@ public partial class AudioPairDialog : Window
     private void Confirm_Click(object sender, RoutedEventArgs e)
     {
         if (!IsVisible || OutputBox.SelectedItem is not Item { Id: not null }) return;
-        Choice = new((OutputBox.SelectedItem as Item)?.Id,(MicBox.SelectedItem as Item)?.Id, false);
+        Choice = new((OutputBox.SelectedItem as Item)?.Id, (MicBox.SelectedItem as Item)?.Id, false);
         DialogResult = true;
     }
 

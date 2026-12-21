@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>クリーンアップ</value></data>
+  <data name="Scan" xml:space="preserve"><value>クイックスキャン</value></data>
+  <data name="CleanSelected" xml:space="preserve"><value>選択項目を削除</value></data>
+  <data name="PreviewCleanup" xml:space="preserve"><value>クリーンアップのプレビュー</value></data>
+  <data name="PreviewItems" xml:space="preserve"><value>削除対象として選択された項目</value></data>
+  <data name="PreviewExcluded" xml:space="preserve"><value>見積もりとクリーンアップの対象外 ({0})。</value></data>
+  <data name="StorageRecommendations" xml:space="preserve"><value>クリーンアップの推奨事項</value></data>
+  <data name="SavePreferences" xml:space="preserve"><value>選択を保存</value></data>
+  <data name="Components" xml:space="preserve"><value>Windows コンポーネントストア</value></data>
+  <data name="ComponentHint" xml:space="preserve"><value>コンポーネントストアは個別に分析します。クリーンアップには時間がかかることがあり、スケジュールされたタスクの猶予期間なしで、置き換え済みのコンポーネントをすぐに削除します。管理者の承認が必要です。</value></data>
+  <data name="Analyze" xml:space="preserve"><value>管理者として分析</value></data>
+  <data name="CleanComponents" xml:space="preserve"><value>コンポーネントを削除</value></data>
+  <data name="OriginalOutput" xml:space="preserve"><value>DISM の元の出力</value></data>
+  <data name="Review" xml:space="preserve"><value>スキャンが完了しました。選択内容を確認してください。</value></data>
+  <data name="ScanCanceled" xml:space="preserve"><value>スキャンをキャンセルしました。クリーンアップするには再度スキャンしてください。</value></data>
+  <data name="ConfirmClean" xml:space="preserve"><value>確認すると、これらの項目は完全に削除されます。スキャン後に変更されたファイルはスキップされます。</value></data>
+  <data name="Cleaning" xml:space="preserve"><value>選択したカテゴリをクリーンアップ中…</value></data>
+  <data name="CleanFinished" xml:space="preserve"><value>クリーンアップが終了しました。もう一度行う前に再度スキャンしてください。</value></data>
+  <data name="AnalyzeAgain" xml:space="preserve"><value>クリーンアップの前に、コンポーネントを再度分析してください。</value></data>
+  <data name="ConfirmComponents" xml:space="preserve"><value>DISM のコンポーネントクリーンアップを今すぐ実行しますか？置き換え済みのバージョンはすぐに削除されます。</value></data>
+  <data name="Servicing" xml:space="preserve"><value>DISM の完了を待っています…</value></data>
+  <data name="AnalysisResult" xml:space="preserve"><value>Windows によるクリーンアップの推奨: {0}。回収可能なパッケージ数: {1}。</value></data>
+  <data name="SettingsUnavailable" xml:space="preserve"><value>このデバイスでは、Windows のクリーンアップの推奨事項を開けませんでした。</value></data>
+  <data name="PreferencesSaved" xml:space="preserve"><value>カテゴリの設定を保存しました。</value></data>
+  <data name="Unknown" xml:space="preserve"><value>利用不可</value></data>
+  <data name="CacheEstimate" xml:space="preserve"><value>配信の最適化のキャッシュは Windows が管理しています。解放できる容量は不明です。</value></data>
+  <data name="ExecutionResult" xml:space="preserve"><value>{0}。完了: {1:N0}。スキップ: {2:N0}。失敗: {3:N0}。</value></data>
+  <data name="Reason" xml:space="preserve"><value>{0:N0} {1}</value></data>
+  <data name="SpaceChange" xml:space="preserve"><value>空き容量の変化: {0}</value></data>
+  <data name="Unexpected" xml:space="preserve"><value>予期しない、または読み取れない結果です。</value></data>
+  <data name="UserTemp" xml:space="preserve"><value>ユーザーの一時ファイル</value></data>
+  <data name="UserTempHint" xml:space="preserve"><value>サインイン中のユーザーの既知のローカル Temp フォルダー。最近のファイルと、認識された診断ログは残します。</value></data>
+  <data name="WindowsTemp" xml:space="preserve"><value>Windows の一時ファイル</value></data>
+  <data name="WindowsTempHint" xml:space="preserve"><value>最終更新から 1 日以上経過した Windows Temp のファイル。このセッションからアクセスできる項目だけが対象です。</value></data>
+  <data name="DeliveryOptimization" xml:space="preserve"><value>配信の最適化のキャッシュ</value></data>
+  <data name="DeliveryOptimizationHint" xml:space="preserve"><value>Windows が特定した、完了済みで固定されていないキャッシュ項目。削除には管理者の承認が必要です。</value></data>
+  <data name="ShaderCache" xml:space="preserve"><value>DirectX と GPU のシェーダーキャッシュ</value></data>
+  <data name="ShaderCacheHint" xml:space="preserve"><value>任意のキャッシュ削除です。シェーダーの再構築中、ゲームやグラフィックスアプリが一時的にカクつくことがあります。</value></data>
+  <data name="Completed" xml:space="preserve"><value>完了</value></data>
+  <data name="Skipped" xml:space="preserve"><value>スキップ</value></data>
+  <data name="Failed" xml:space="preserve"><value>失敗</value></data>
+  <data name="RestartRequired" xml:space="preserve"><value>再起動が必要</value></data>
+  <data name="NoRestart" xml:space="preserve"><value>再起動は不要です。</value></data>
+  <data name="NoFreeSpace" xml:space="preserve"><value>Windows から空き容量を取得できませんでした。</value></data>
+  <data name="Missing" xml:space="preserve"><value>存在しない場所または項目</value></data>
+  <data name="Inaccessible" xml:space="preserve"><value>アクセスできない場所または項目</value></data>
+  <data name="Unsafe" xml:space="preserve"><value>リンク、リダイレクト、または非対応の場所や項目</value></data>
+  <data name="RecentOrProtected" xml:space="preserve"><value>最近の項目または保護された項目</value></data>
+  <data name="Locked" xml:space="preserve"><value>使用中の場所または項目</value></data>
+  <data name="Changed" xml:space="preserve"><value>プレビュー後に変更された項目</value></data>
+  <data name="IdentityChanged" xml:space="preserve"><value>元のユーザーまたは許可されたパスを確認できませんでした。再度スキャンしてください。</value></data>
+  <data name="NoPreview" xml:space="preserve"><value>クリーンアップできる確認済みのキャッシュ項目はありません。</value></data>
+  <data name="ElevationDeclined" xml:space="preserve"><value>管理者の承認が拒否されました。</value></data>
+  <data name="CacheFailed" xml:space="preserve"><value>Windows でキャッシュの削除を確認できませんでした。</value></data>
+  <data name="ServicingBusy" xml:space="preserve"><value>Windows コンポーネントのメンテナンスはすでに進行中です。</value></data>
+  <data name="ComponentVerificationFailed" xml:space="preserve"><value>クリーンアップは実行されましたが、その後 DISM でコンポーネントストアを確認できませんでした。もう一度分析して結果を確認してください。</value></data>
+  <data name="Disks" xml:space="preserve"><value>ローカルディスク</value></data>
+  <data name="ReadingDisks" xml:space="preserve"><value>ディスク容量を読み取り中…</value></data>
+  <data name="DiskUsage" xml:space="preserve"><value>使用 {0} · 空き {1} · 合計 {2}</value></data>
+  <data name="SpaceChangeHint" xml:space="preserve"><value>クリーンアップ中の空き容量の変化です。他のアプリの動作による変化も含みます。</value></data>
+  <data name="Presets" xml:space="preserve"><value>プリセット</value></data>
+  <data name="PresetTemp" xml:space="preserve"><value>一時ファイル</value></data>
+  <data name="PresetShaders" xml:space="preserve"><value>シェーダーキャッシュ</value></data>
+  <data name="PresetAll" xml:space="preserve"><value>すべてのカテゴリ</value></data>
+  <data name="PresetSaved" xml:space="preserve"><value>保存した選択</value></data>
+  <data name="Categories" xml:space="preserve"><value>カテゴリ</value></data>
+  <data name="Details" xml:space="preserve"><value>詳細</value></data>
+  <data name="Tools" xml:space="preserve"><value>Windows ツール</value></data>
+  <data name="Ready" xml:space="preserve"><value>スキャンすると、削除できるファイルとキャッシュが見つかります。</value></data>
+  <data name="ScanProgress" xml:space="preserve"><value>スキャン中 · {0}/{1} カテゴリ</value></data>
+  <data name="Candidates" xml:space="preserve"><value>候補 {0:N0} 件</value></data>
+  <data name="SelectionSize" xml:space="preserve"><value>選択中 · {0}</value></data>
+  <data name="SelectionSummary" xml:space="preserve"><value>選択中 · 推定 {0} · {1:N0} 項目</value></data>
+  <data name="SelectionSummaryUnknown" xml:space="preserve"><value>選択中 · 容量の見積もり不可 · {0:N0} 項目</value></data>
+  <data name="SelectionPartial" xml:space="preserve"><value>選択中 · {0} · 一部のみの見積もり · {1:N0} 項目</value></data>
+  <data name="EstimateHint" xml:space="preserve"><value>見積もりはファイルサイズの合計です。実際に解放される容量とは異なる場合があります。</value></data>
+</root>

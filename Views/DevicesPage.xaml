@@ -37,17 +37,29 @@
             </TabItem>
             <TabItem x:Name="InterruptsTab" Header="{loc:Loc Devices:TabInterrupts}"/>
             <TabItem x:Name="AffinityTab" Header="{loc:Loc Maintenance:AffinityTitle}"/>
-            <TabItem x:Name="UsbTab" Header="{loc:Loc Devices:TabUsb}"/>
-            <TabItem x:Name="InputTestsTab" Header="{loc:Loc Workshop:InputTitle}">
-                <StackPanel Margin="16" HorizontalAlignment="Left">
-                    <Button Content="{loc:Loc Workshop:InputTitle}" Click="InputTests_Click"/>
-                </StackPanel>
+            <TabItem Header="USB">
+                <TabControl x:Name="UsbTabs" Style="{StaticResource PaddedTabControl}"
+                            ItemContainerStyle="{StaticResource FluentTabItemStyle}" SelectionChanged="Tabs_SelectionChanged">
+                    <TabItem x:Name="UsbTab" Header="{loc:Loc Devices:TabUsb}"/>
+                    <TabItem x:Name="UsbTopologyTab" Header="{loc:Loc Devices:UsbTopologyTitle}"/>
+                    <TabItem Header="{loc:Loc Workshop:InputTitle}">
+                        <StackPanel Margin="4,12" HorizontalAlignment="Left">
+                            <TextBlock Text="{loc:Loc Workshop:InputHelp}" Style="{StaticResource DescriptionTextStyle}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                            <Button Content="{loc:Loc Workshop:InputTitle}" Click="InputTests_Click"
+                                    Style="{StaticResource ModernButtonStyle}" HorizontalAlignment="Left"/>
+                        </StackPanel>
+                    </TabItem>
+                </TabControl>
             </TabItem>
-            <TabItem x:Name="UsbTopologyTab" Header="{loc:Loc Devices:UsbTopologyTitle}"/>
             <TabItem x:Name="LinksTab" Header="{loc:Loc Devices:TabLinks}"/>
-            <TabItem x:Name="StorageTab" Header="{loc:Loc Devices:InventoryStorage}"/>
-            <TabItem x:Name="GraphicsTab" Header="{loc:Loc Devices:InventoryGraphics}"/>
-            <TabItem x:Name="AppsTab" Header="{loc:Loc Devices:InventoryApps}"/>
+            <TabItem x:Name="WindowsTab" Header="Windows">
+                <TabControl x:Name="WindowsTabs" Style="{StaticResource PaddedTabControl}"
+                            ItemContainerStyle="{StaticResource FluentTabItemStyle}" SelectionChanged="Tabs_SelectionChanged">
+                    <TabItem x:Name="StorageTab" Header="{loc:Loc Devices:InventoryStorage}"/>
+                    <TabItem x:Name="GraphicsTab" Header="{loc:Loc Devices:InventoryGraphics}"/>
+                    <TabItem x:Name="AppsTab" Header="{loc:Loc Devices:InventoryApps}"/>
+                </TabControl>
+            </TabItem>
             <TabItem x:Name="ChecksTab" Header="{loc:Loc Devices:TabChecks}"/>
         </TabControl>
     </Grid>

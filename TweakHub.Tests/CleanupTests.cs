@@ -93,6 +93,14 @@ public class CleanupTests
     }
 
     [Test]
+    public void ApprovedDirectoryCannotBeReplacedWhileItIsLocked()
+    {
+        using (CleanupFiles.LockPath(Root))
+            Assert.That(() => Directory.Move(Root, Root + "-moved"), Throws.InstanceOf<IOException>());
+        Assert.That(() => Directory.Move(Root, Root + "-moved"), Throws.Nothing);
+    }
+
+    [Test]
     public void LinkedRootCannotBeScanned()
     {
         var external = CreateAged(Root, "foreign.tmp");

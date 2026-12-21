@@ -58,6 +58,13 @@ internal sealed partial class InputWorkshopWindow : WorkshopWindow
             _displays.SelectedIndex = 0;
         });
         _timer.Tick += (_, _) => PollController();
+        // The focused button would otherwise react to Space or Enter and restart the test. System keys such as Alt+F4 still work.
+        PreviewKeyDown += (_, e) =>
+        {
+            if (!_keyboardRegistered || e.Key == Key.System) return;
+            if (e.Key == Key.Escape) Stop();
+            e.Handled = true;
+        };
         Deactivated += (_, _) => Stop();
         Closed += (_, _) => Stop();
     }
