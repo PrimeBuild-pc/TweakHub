@@ -228,6 +228,21 @@
   <data name="PollingResult" xml:space="preserve">
     <value>Измерено отчётов: {0}. Полосы показывают стабильность частоты.</value>
   </data>
+  <data name="ControllerTestTitle" xml:space="preserve"><value>Регулярность отчётов геймпада</value></data>
+  <data name="ControllerTestDescription" xml:space="preserve"><value>Измеряет, как часто и насколько равномерно каждый подключённый геймпад отправляет отчёты в Windows: XInput для геймпадов Xbox, Raw Input для DualShock 4, DualSense и других HID-геймпадов.</value></data>
+  <data name="ControllerTestLimits" xml:space="preserve"><value>Это не полная задержка от кнопки до экрана: для её измерения нужно внешнее оборудование. Геймпады Xbox учитывают отчёт только при изменении состояния, поэтому неподвижный или прижатый к краю стик занижает результат.</value></data>
+  <data name="ControllerTestMove" xml:space="preserve"><value>Медленно вращайте оба стика по кругу {0} с, не останавливаясь…</value></data>
+  <data name="ControllerTestNone" xml:space="preserve"><value>Геймпад не найден. Подключите его, нажмите кнопку, чтобы разбудить, и запустите тест снова.</value></data>
+  <data name="ControllerTestFailed" xml:space="preserve"><value>Не удалось выполнить тест: {0}</value></data>
+  <data name="ControllerTestTooFew" xml:space="preserve"><value>Недостаточно отчётов от этого геймпада ({0}). Повторите тест и всё время двигайте обоими стиками.</value></data>
+  <data name="ControllerTestDisconnected" xml:space="preserve"><value>Геймпад отключился во время теста: данные охватывают только время до отключения.</value></data>
+  <data name="ControllerXInput" xml:space="preserve"><value>Геймпад XInput {0}</value></data>
+  <data name="ControllerTimingIntervals" xml:space="preserve"><value>Медианный интервал {0} мс · джиттер {1} мс (среднее отклонение от медианы) · 99% интервалов не дольше {2} мс</value></data>
+  <data name="ControllerTimingSamples" xml:space="preserve"><value>Измерено интервалов: {0} · исключено отчётов, пришедших вместе с другими: {1}</value></data>
+  <data name="ControllerReadStep" xml:space="preserve"><value>Состояние геймпада считывалось в среднем каждые {0} мс: меньшие различия не видны.</value></data>
+  <data name="ControllerAverageWait" xml:space="preserve"><value>Оценка: новый ввод ждёт следующего отчёта в среднем около {0} мс (половина медианного интервала). Это расчёт, а не измерение.</value></data>
+  <data name="DualShockToolsNote" xml:space="preserve"><value>У вас DualShock 4, DualSense или DualSense Edge? DualShock Tools проверяет и калибрует их. Это внешний сайт, которому нужен Chrome или Edge (WebHID). Калибровка может изменить сам геймпад: сначала прочитайте инструкции на сайте.</value></data>
+  <data name="DualShockToolsOpen" xml:space="preserve"><value>Открыть DualShock Tools</value></data>
   <data name="InputDevicesTitle" xml:space="preserve">
     <value>Устройства ввода</value>
   </data>

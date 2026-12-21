@@ -96,6 +96,50 @@
                 </Border>
             </Grid>
 
+            <!-- Controller report timing -->
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                        <TextBlock Text="&#xE7FC;" Style="{StaticResource IconTextStyle}" FontSize="18" Margin="0,0,10,0"
+                                   Foreground="{DynamicResource IconBrush}"/>
+                        <TextBlock Text="{loc:Loc Devices:ControllerTestTitle}" Style="{StaticResource SectionTitleStyle}" Margin="0"/>
+                    </StackPanel>
+                    <TextBlock Text="{loc:Loc Devices:ControllerTestDescription}" Style="{StaticResource DescriptionTextStyle}" Margin="0,0,0,6"/>
+                    <TextBlock Text="{loc:Loc Devices:ControllerTestLimits}" Style="{StaticResource DescriptionTextStyle}" Margin="0,0,0,10"/>
+                    <DockPanel>
+                        <Button x:Name="ControllerTestButton" Click="ControllerTest_Click" Style="{StaticResource ModernButtonStyle}" Margin="0,0,16,0"
+                                Content="{loc:Loc Devices:PollingStart}" AutomationProperties.HelpText="{loc:Loc Devices:ControllerTestTitle}"/>
+                        <TextBlock x:Name="ControllerTestStatus" Style="{StaticResource DescriptionTextStyle}" VerticalAlignment="Center"
+                                   AutomationProperties.LiveSetting="Polite"/>
+                    </DockPanel>
+                    <ItemsControl x:Name="ControllerResults" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,16,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" MinWidth="110"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Margin="0,0,20,0">
+                                        <TextBlock Text="{Binding Rate}" FontSize="36" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                                        <TextBlock Text="Hz" Style="{StaticResource LabelTextStyle}"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="{Binding Name}" Style="{StaticResource ValueTextStyle}" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                                        <TextBlock Text="{Binding Detail}" Style="{StaticResource DescriptionTextStyle}" Margin="0,0,0,8"/>
+                                        <ContentPresenter Content="{Binding Chart}"/>
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="{loc:Loc Devices:DualShockToolsNote}" Style="{StaticResource DescriptionTextStyle}" Margin="0,16,0,8"/>
+                    <Button Click="DualShockTools_Click" Style="{StaticResource SecondaryButtonStyle}" HorizontalAlignment="Left"
+                            Content="{loc:Loc Devices:DualShockToolsOpen}"/>
+                </StackPanel>
+            </Border>
+
             <TextBlock Text="{loc:Loc Devices:InputDevicesTitle}" Style="{StaticResource CategoryHeaderStyle}" Margin="4,12,4,8"/>
             <TextBlock x:Name="NoInputText" Text="{loc:Loc Devices:NoInputDevices}" Style="{StaticResource DescriptionTextStyle}" Margin="4,0,4,8"
                        Visibility="Collapsed"/>

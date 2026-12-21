@@ -228,6 +228,21 @@
   <data name="PollingResult" xml:space="preserve">
     <value>{0} report misurati. Le barre mostrano quanto è stabile la frequenza.</value>
   </data>
+  <data name="ControllerTestTitle" xml:space="preserve"><value>Regolarità dei report del controller</value></data>
+  <data name="ControllerTestDescription" xml:space="preserve"><value>Misura ogni quanto e con quanta regolarità ciascun controller collegato invia report a Windows: XInput per i pad Xbox, Raw Input per DualShock 4, DualSense e altri pad HID.</value></data>
+  <data name="ControllerTestLimits" xml:space="preserve"><value>Non è la latenza totale dal tasto allo schermo: per misurarla serve hardware esterno. I pad Xbox contano un report solo quando qualcosa cambia, quindi una levetta ferma, o tenuta a fondo corsa, abbassa il risultato.</value></data>
+  <data name="ControllerTestMove" xml:space="preserve"><value>Ruota lentamente entrambe le levette in cerchio per {0} secondi, senza fermarti…</value></data>
+  <data name="ControllerTestNone" xml:space="preserve"><value>Nessun controller trovato. Collegane uno, premi un tasto per attivarlo e riavvia il test.</value></data>
+  <data name="ControllerTestFailed" xml:space="preserve"><value>Impossibile eseguire il test: {0}</value></data>
+  <data name="ControllerTestTooFew" xml:space="preserve"><value>Report insufficienti da questo controller ({0}). Riavvia il test e tieni entrambe le levette in movimento per tutta la durata.</value></data>
+  <data name="ControllerTestDisconnected" xml:space="preserve"><value>Il controller si è scollegato durante il test: i dati coprono solo il tempo precedente.</value></data>
+  <data name="ControllerXInput" xml:space="preserve"><value>Controller XInput {0}</value></data>
+  <data name="ControllerTimingIntervals" xml:space="preserve"><value>Intervallo mediano {0} ms · jitter {1} ms (scostamento medio dalla mediana) · 99% degli intervalli entro {2} ms</value></data>
+  <data name="ControllerTimingSamples" xml:space="preserve"><value>{0} intervalli misurati · {1} report arrivati insieme ad altri esclusi</value></data>
+  <data name="ControllerReadStep" xml:space="preserve"><value>Stato del controller letto in media ogni {0} ms: differenze più piccole non sono visibili.</value></data>
+  <data name="ControllerAverageWait" xml:space="preserve"><value>Stima: un nuovo input attende in media circa {0} ms il report successivo (metà dell'intervallo mediano). È un valore calcolato, non misurato.</value></data>
+  <data name="DualShockToolsNote" xml:space="preserve"><value>Usi un DualShock 4, un DualSense o un DualSense Edge? DualShock Tools li prova e li calibra. È un sito esterno che richiede Chrome o Edge (WebHID). La calibrazione può modificare il controller: leggi prima le istruzioni del sito.</value></data>
+  <data name="DualShockToolsOpen" xml:space="preserve"><value>Apri DualShock Tools</value></data>
   <data name="InputDevicesTitle" xml:space="preserve">
     <value>Dispositivi di input</value>
   </data>
