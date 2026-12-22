@@ -1,0 +1,101 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="DisablePowerThrottlingName" xml:space="preserve"><value>Globales Power Throttling deaktivieren</value></data>
+  <data name="DisablePowerThrottlingDescription" xml:space="preserve"><value>Schaltet das Windows Power Throttling für Hintergrundanwendungen ab. Unabhängig vom minimalen CPU-Zustand des Energieplans; deaktiviert den Überhitzungsschutz nicht. Optional, nicht automatisch empfohlen: kann Stromverbrauch und Temperaturen erhöhen, ohne garantierten Vorteil beim Spielen. Neustart erforderlich. „Wiederherstellen“ setzt den ursprünglichen Registrierungswert zurück.</value></data>
+  <data name="DisableHibernationName" xml:space="preserve"><value>Ruhezustand deaktivieren</value></data>
+  <data name="DisableHibernationDescription" xml:space="preserve"><value>Entfernt mit powercfg die Ruhezustandsdatei und gibt Speicherplatz frei, erhöht nicht die FPS. Macht auch Schnellstart und hybriden Standbymodus unverfügbar. Speichert ursprünglichen Typ und Größe des Ruhezustands zur Wiederherstellung. Administratorrechte erforderlich. Änderungen bleiben nach dem Schließen der portablen App bestehen: Bewahren Sie ihren Ordner Data auf, um rückgängig machen zu können.</value></data>
+  <data name="HibernationUnavailable" xml:space="preserve"><value>Der Ruhezustand ist bereits ohne TweakHub-Sicherung deaktiviert, oder sein ursprünglicher Typ/Größe kann nicht sicher gelesen werden. Verwenden Sie die Windows-Energieeinstellungen; es wird keine geratene Konfiguration geschrieben.</value></data>
+  <data name="ServicesTitle" xml:space="preserve"><value>Optionale Dienste</value></data>
+  <data name="ServicesDescription" xml:space="preserve"><value>Ändern Sie nur Dienste, deren Funktionen Sie nicht nutzen. „Manuell“ erlaubt Starts bei Bedarf oder durch Auslöser; „Deaktiviert“ verhindert sie. Nichts wird automatisch ausgewählt oder geändert. SysMain und Telemetrie verwenden ihre vorhandenen Tweaks; die Fehlerberichterstattung bleibt für die Diagnose erhalten. Keine pauschalen FPS-Versprechen.</value></data>
+  <data name="ServicesNoStop" xml:space="preserve"><value>Nur die Startkonfiguration: Laufende Dienste werden nicht angehalten, Abhängigkeiten und Auslöser bleiben erhalten. Die Wirkung kann einen Windows-Neustart erfordern. Bewahren Sie den Ordner Data dieser Kopie auf, um die ursprüngliche Konfiguration wiederherzustellen.</value></data>
+  <data name="ServiceConfirm" xml:space="preserve"><value>Startkonfiguration für {0} ändern: {2}?
+
+{1}
+
+Administratorrechte erforderlich. Dies hält den Dienst jetzt nicht an. Vor den Änderungen wird eine Sicherung gespeichert; bewahren Sie sie zur Wiederherstellung auf.</value></data>
+  <data name="ServiceFailed" xml:space="preserve"><value>Die Dienstkonfiguration konnte nicht bestätigt werden. Keine Sicherung wurde verworfen. Aktualisieren Sie und stellen Sie bei Bedarf die ursprüngliche Konfiguration wieder her.</value></data>
+  <data name="ServiceManagedElsewhere" xml:space="preserve"><value>Dieser Dienst hat eine Sicherung in einem anderen Bereich von TweakHub. Stellen Sie ihn zuerst dort wieder her, um widersprüchliche Sicherungen zu vermeiden.</value></data>
+  <data name="ServiceSysMain" xml:space="preserve"><value>Vorabladen und Zwischenspeichern von Apps. Eine SSD macht diesen Dienst nicht nutzlos. Aktiviert lassen, außer Sie untersuchen ein bestimmtes Problem; der optionale Tweak dafür existiert bereits unter „Registry-Tweaks“.</value></data>
+  <data name="ServiceMapsBroker" xml:space="preserve"><value>Heruntergeladene Offlinekarten. Ändern nur erwägen, wenn Sie sie nicht nutzen. Ein angehaltener Dienst verbraucht ohnehin keine CPU.</value></data>
+  <data name="ServiceRetailDemo" xml:space="preserve"><value>Einzelhandelsdemomodus für Vorführ-PCs. Auf einem privaten PC meist unnötig; auf einem Vorführgerät nicht ändern.</value></data>
+  <data name="ServiceDiagTrack" xml:space="preserve"><value>Benutzererfahrung im verbundenen Modus und Telemetrie. Bereits durch den Telemetrie-Tweak abgedeckt; eine Änderung kann Diagnosedaten verringern. Hier kein doppelter Schalter.</value></data>
+  <data name="Servicedmwappushservice" xml:space="preserve"><value>Weiterleitung von WAP-Push-Nachrichten zur Geräteverwaltung, nicht einfach Telemetrie. Auf von einer Organisation oder per MDM verwalteten Geräten aktiviert lassen. Das Deaktivieren kann Verwaltungsnachrichten unterbrechen.</value></data>
+  <data name="ServiceWbioSrvc" xml:space="preserve"><value>Windows-Biometrie. Nicht deaktivieren, wenn Sie Fingerabdruck oder Gesichtserkennung verwenden; diese Anmeldefunktionen können dann ausfallen.</value></data>
+  <data name="ServiceWerSvc" xml:space="preserve"><value>Die Windows-Fehlerberichterstattung unterstützt die Absturzdiagnose. Bleibt erhalten, wird nicht als Leistungstweak angeboten.</value></data>
+  <data name="ServicePcaSvc" xml:space="preserve"><value>Programmkompatibilitäts-Assistent. Kann älteren Anwendungen und Installationsprogrammen helfen; das Deaktivieren kann die Kompatibilitätshilfe entfernen.</value></data>
+  <data name="Missing" xml:space="preserve"><value>Nicht installiert</value></data>
+  <data name="DelayedAuto" xml:space="preserve"><value>Automatisch (verzögert)</value></data>
+  <data name="Automatic" xml:space="preserve"><value>Automatisch</value></data>
+  <data name="Manual" xml:space="preserve"><value>Manuell</value></data>
+  <data name="Disabled" xml:space="preserve"><value>Deaktiviert</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Unbekannt</value></data>
+  <data name="TronDescription" xml:space="preserve"><value>Fortgeschrittene Bereinigung und Desinfektion eines Drittanbieters, kein reiner Lesescan. Laden Sie das vollständige Paket des Herausgebers herunter, prüfen Sie SHA-256 und entpacken und starten Sie es erst nach ausdrücklicher Bestätigung. Kann Dateien/Apps löschen und Windows ändern; TweakHub kann nicht alle Aktionen rückgängig machen. Planen Sie Stunden ein und legen Sie zuerst eine eigene Sicherung an.</value></data>
+  <data name="TronDownload" xml:space="preserve"><value>1. Paket herunterladen</value></data>
+  <data name="TronExtract" xml:space="preserve"><value>2. Geprüftes Paket entpacken</value></data>
+  <data name="TronRun" xml:space="preserve"><value>3. Tron ausführen</value></data>
+  <data name="TronSource" xml:space="preserve"><value>Offizielle Dokumentation</value></data>
+  <data name="TronDownloadConfirm" xml:space="preserve"><value>Das vollständige selbstentpackende Tron-Paket von bmrf.org (Hunderte MB) in den Ordner Data/Tools/Tron dieser Kopie herunterladen? Größe und SHA-256 werden mit dem HTTPS-Manifest des Herausgebers verglichen. Dies ist eine Integritätsprüfung, keine unabhängige Zertifizierung. In diesem Schritt läuft kein heruntergeladener Code.</value></data>
+  <data name="TronExtractConfirm" xml:space="preserve"><value>Führt den geprüften Selbstentpacker des Herausgebers ohne zusätzliche Rechteerhöhung aus (er erbt die aktuellen Rechte von TweakHub). Eine ältere entpackte Kopie wird ersetzt; ihre lokalen Änderungen gehen verloren. Paket und entpackte Dateien werden vor dem Start geprüft. Die Tron-Bereinigung selbst wird in diesem Schritt nicht gestartet.</value></data>
+  <data name="TronRunConfirm" xml:space="preserve"><value>Haben Sie Ihre Dateien gesichert und neu gestartet, um ausstehende Windows-Updates abzuschließen? Tron kann Software und Dateien entfernen, Einstellungen ändern und stundenlang laufen; eine Unterbrechung kann Windows teilweise verändert zurücklassen. Die Kompatibilität mit Ihrem Build ist nicht garantiert: Umgehen Sie die Betriebssystemprüfungen von Tron nicht.
+
+Start mit erhöhten Rechten in einer sichtbaren Konsole mit eigenem Haftungsausschluss. Die Argumente -p -spr -m -sor -se -scs bewahren Energieeinstellungen, Auslagerungsdatei, Standard-Apps, OneDrive und Ereignisprotokolle und überspringen eigene Skripte. Andere Bereinigungs- und Reparaturvorgänge laufen trotzdem. Keine automatische Annahme der EULA, kein Neustart, keine E-Mail und kein Hochladen von Protokollen ist aktiviert. Die Sicherungen von TweakHub können Tron nicht rückgängig machen. Fortfahren?</value></data>
+  <data name="TronReady" xml:space="preserve"><value>Entpackte Dateien geprüft. Lesen Sie die Dokumentation, bevor Sie Tron ausführen.</value></data>
+  <data name="TronStarted" xml:space="preserve"><value>Tron wurde in einer separaten Konsole mit erhöhten Rechten gestartet. Folgen Sie den Anweisungen. Das Schließen von TweakHub beendet es nicht; dies ist keine Meldung einer erfolgreichen Bereinigung.</value></data>
+  <data name="Working" xml:space="preserve"><value>Vorgang läuft… bitte warten.</value></data>
+  <data name="AffinityTitle" xml:space="preserve"><value>Affinität</value></data>
+  <data name="AffinityDescription" xml:space="preserve"><value>Weist Interrupts von PCI-Geräten logischen CPUs zu, nicht Anwendungsprozessen. USB-/HID-Geräte teilen sich normalerweise die Interrupts ihres Hostcontrollers. CPU-Beschriftungen mit gleichem Kern kennzeichnen SMT-Geschwister. Treiber können die Richtlinie ignorieren; falsche Einstellungen können Latenz oder Stabilität verschlechtern. Neustart erforderlich, keine automatische Optimierung.</value></data>
+  <data name="AutomaticAffinity" xml:space="preserve"><value>Automatische Platzierung durch Windows</value></data>
+  <data name="AffinityHint" xml:space="preserve"><value>Wählen Sie eine oder mehrere logische CPUs oder die automatische Platzierung durch Windows. Die Beschriftungen nach physischem Kern gruppieren SMT-Geschwister. „Original wiederherstellen“ betrifft nur die Affinität, nicht MSI oder Priorität.</value></data>
+  <data name="AffinityUnsupported" xml:space="preserve"><value>Manuelle Affinität nicht verfügbar: Die Topologie konnte nicht gelesen werden, oder dieser PC nutzt mehrere Prozessorgruppen. Keine 64-Bit-Maske wird geraten oder abgeschnitten. Automatische Platzierung und das Wiederherstellen einer vorhandenen Sicherung bleiben verfügbar.</value></data>
+  <data name="AffinitySelectionRequired" xml:space="preserve"><value>Wählen Sie mindestens eine unterstützte CPU oder verwenden Sie die automatische Platzierung durch Windows.</value></data>
+  <data name="CpuLabel" xml:space="preserve"><value>CPU {0} · Kern {1}</value></data>
+  <data name="NoAutoSleepName" xml:space="preserve"><value>Im Netzbetrieb nie automatisch in den Energiesparmodus</value></data>
+  <data name="NoAutoSleepDescription" xml:space="preserve"><value>Setzt die Windows-Energierichtlinien (Gruppenrichtlinie → Energieverwaltung) so, dass der PC im Netzbetrieb nie von selbst in den Standby oder Ruhezustand geht, der hybride Standbymodus aus ist, Festplatten nie abschalten und der Stromsparmodus nie automatisch angeht oder erzwungen bleibt. Gilt für jeden Energiesparplan; im Akkubetrieb ändert sich nichts. Sie können den PC weiterhin manuell in den Standby versetzen. Der Gruppenrichtlinien-Editor zeigt weiter „Nicht konfiguriert“, weil die Werte direkt in die Registrierung geschrieben werden. „Wiederherstellen“ setzt die ursprünglichen Werte zurück. Neustart erforderlich.</value></data>
+  <data name="DisableSleepName" xml:space="preserve"><value>Standby im Netzbetrieb ganz abschalten</value></data>
+  <data name="DisableSleepDescription" xml:space="preserve"><value>Im Netzbetrieb lässt Windows keinen Standby (S1–S3) mehr zu, die Standbytaste bewirkt nichts und „Energie sparen“ wird im Ein/Aus-Menü von Start ausgeblendet. Nur verwenden, wenn Sie diesen PC nie in den Standby versetzen. Optional, nicht automatisch empfohlen. PCs mit Modern Standby nutzen S1–S3 nicht und behalten ihren eigenen Standby. „Wiederherstellen“ setzt die ursprünglichen Werte zurück. Neustart erforderlich.</value></data>
+  <data name="TronBlockedByAntivirus" xml:space="preserve"><value>Microsoft Defender (oder Ihr Virenschutz) hat das Tron-Paket als potenziell unerwünschte Software blockiert und entfernt. TweakHub fügt nie Ausnahmen im Virenschutz hinzu. Wenn Sie Tron vertrauen, fügen Sie selbst Ausnahmen für den Ordner Data\Tools\Tron dieser Kopie und für C:\ProgramData\TweakHub-Tron-* hinzu und versuchen Sie es erneut.</value></data>
+  <data name="LayoutButton" xml:space="preserve"><value>Vorgeschlagene Verteilung nach Rolle</value></data>
+  <data name="LayoutTitle" xml:space="preserve"><value>Vorgeschlagene Interrupt-Verteilung</value></data>
+  <data name="LayoutIntro" xml:space="preserve"><value>Je ein physischer Kern für Grafik, USB, Netzwerk und Audio, außerhalb von Kern 0, gewählt anhand der Topologie dieser CPU. Es ist eine vorgeschlagene Verteilung zum Nachmessen: Der Nutzen ist nicht belegt. Nur die Affinität ändert sich; MSI und Priorität bleiben unverändert. Heben Sie die Markierung bei Geräten auf, die unberührt bleiben sollen.</value></data>
+  <data name="LayoutRoleGpu" xml:space="preserve"><value>Grafik</value></data>
+  <data name="LayoutRoleUsb" xml:space="preserve"><value>USB</value></data>
+  <data name="LayoutRoleNetwork" xml:space="preserve"><value>Netzwerk</value></data>
+  <data name="LayoutRoleAudio" xml:space="preserve"><value>Audio</value></data>
+  <data name="LayoutNoteHybrid" xml:space="preserve"><value>Hybride CPU: Es werden nur P-Kerne verwendet.</value></data>
+  <data name="LayoutNoteCache" xml:space="preserve"><value>CPU mit mehreren L3-Caches (CCDs): Die Geräte kommen auf das CCD ohne 3D V-Cache oder bei gleichen Caches auf das ohne CPU 0.</value></data>
+  <data name="LayoutNoteShared" xml:space="preserve"><value>Diese CPU hat höchstens 6 Kerne: Netzwerk und Audio teilen sich einen Kern.</value></data>
+  <data name="LayoutRss" xml:space="preserve"><value>Netzwerk-RSS wird nicht geändert: Verschiebt man seinen Start, ändert Windows auch Warteschlangen und Prozessoren, was sich nicht exakt wiederherstellen lässt.</value></data>
+  <data name="LayoutUnavailable" xml:space="preserve"><value>Auf diesem PC kann keine Verteilung vorgeschlagen werden: mehrere Prozessorgruppen, zu wenige Kerne oder nicht lesbare Topologie.</value></data>
+  <data name="LayoutNothingToDo" xml:space="preserve"><value>Jedes Gerät hat bereits die vorgeschlagene Affinität.</value></data>
+  <data name="LayoutReminder" xml:space="preserve"><value>Starten Sie mit „Neu starten“ neu, nicht mit „Herunterfahren“ (der Schnellstart behält den alten Zustand). Prüfen Sie nach jedem GPU-Treiberupdate erneut, da es diese Werte zurücksetzen kann. Vergleichen Sie die 1-%- und 0,1-%-Low-Frametimes, nicht nur die durchschnittlichen FPS. Die Wiederherstellungsschaltfläche jedes Geräts macht es rückgängig.</value></data>
+  <data name="LayoutChoice" xml:space="preserve"><value>{0}: CPU {1} – {2}</value></data>
+  <data name="LayoutGpuAudio" xml:space="preserve"><value>{0}: HDMI-/DisplayPort-Audio der Grafikkarte, nicht verschoben (es ist nicht das Gaming-Audio).</value></data>
+  <data name="LayoutAudioUnused" xml:space="preserve"><value>{0}: kein funktionierendes Audiogerät dahinter (deaktiviert oder fehlt), nicht verschoben.</value></data>
+  <data name="LayoutAudioUsb" xml:space="preserve"><value>Keine integrierte Soundkarte in Verwendung: USB-Audio (Headsets, DACs, Audiointerfaces) folgt dem Kern des USB-Controllers, an dem es steckt.</value></data>
+  <data name="LayoutUsbController" xml:space="preserve"><value>USB {0}: {1}</value></data>
+  <data name="LayoutUsbMouse" xml:space="preserve"><value>Maus</value></data>
+  <data name="LayoutUsbKeyboard" xml:space="preserve"><value>Tastatur</value></data>
+  <data name="LayoutUsbCamera" xml:space="preserve"><value>Kamera</value></data>
+  <data name="LayoutUsbAudio" xml:space="preserve"><value>Audio: {0}</value></data>
+  <data name="LayoutUsbNothing" xml:space="preserve"><value>keine Maus, Tastatur, Kamera oder kein Standardaudiogerät</value></data>
+  <data name="LayoutUsbAudioShared" xml:space="preserve"><value>{0} teilt sich den USB-Controller mit Maus oder Tastatur und bleibt daher auf dem USB-Kern. Für einen eigenen Kern schließen Sie das Gerät an einen Anschluss eines Controllers ohne Maus und Tastatur an (siehe Liste oben) und öffnen Sie diese Verteilung erneut.</value></data>
+  <data name="LayoutFrontJack" xml:space="preserve"><value>{0} steckt in einer Frontblenden-Buchse des Gehäuses: Dieses Kabel verläuft im Gehäuse und fängt oft Störgeräusche ein. Nutzen Sie zum Spielen die Buchse an der Rückseite des Mainboards.</value></data>
+  <data name="LayoutLoadTitle" xml:space="preserve"><value>Jetzt über 2 Sekunden gemessene Last (während eines Spiels ist sie anders):</value></data>
+  <data name="LayoutLoadCpu" xml:space="preserve"><value>CPU {0}: {1:0} % ausgelastet, {2:0.0} % Interrupts und DPC, {3:0} Interrupts/s</value></data>
+  <data name="LayoutLoadBusy" xml:space="preserve"><value>CPU {0} ist schon jetzt zu {1:0} % ausgelastet: Ein Programm nutzt sie. Prüfen Sie vor dem Anwenden den Task-Manager.</value></data>
+  <data name="LayoutDisabled" xml:space="preserve"><value>{0}: deaktiviert oder funktioniert nicht, aus der Verteilung ausgelassen.</value></data>
+  <data name="LayoutNetDisconnected" xml:space="preserve"><value>{0}: keine Netzwerkverbindung, aus der Verteilung ausgelassen.</value></data>
+  <data name="LayoutMsiChoice" xml:space="preserve"><value>MSI für {0} einschalten (vom Treiber unterstützt, derzeit aus)</value></data>
+  <data name="LayoutStoragePinned" xml:space="preserve"><value>{0} ist nur an {1} gebunden: Speichercontroller mit mehreren Warteschlangen sind mit der Standardverteilung von Windows schneller. Setzen Sie die Affinität mit der Wiederherstellungsschaltfläche oder im Editor zurück.</value></data>
+  <data name="LayoutActive" xml:space="preserve"><value>Jetzt aktiv: {0}</value></data>
+  <data name="LayoutPendingRestart" xml:space="preserve"><value>Gesetzt, aber Windows nutzt bis zu einem Neustart noch die alten Kerne: {0}</value></data>
+  <data name="LayoutResetTitle" xml:space="preserve"><value>Interrupt-Verteilung zurückgesetzt</value></data>
+  <data name="LayoutResetMessage" xml:space="preserve"><value>Die vorgeschlagene Interrupt-Affinität ist bei diesen Geräten verschwunden, meist nach einem Treiberupdate:
+{0}
+
+Öffnen Sie Geräte → Affinität und wenden Sie die vorgeschlagene Verteilung erneut an.</value></data>
+</root>

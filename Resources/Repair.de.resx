@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Reparatur</value></data>
+  <data name="Description" xml:space="preserve"><value>Schreibgeschützte Windows-Diagnose für den Kernelspeicher.</value></data>
+  <data name="Overview" xml:space="preserve"><value>Speicherübersicht</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Momentaufnahme aktualisieren</value></data>
+  <data name="Snapshot" xml:space="preserve"><value>Nicht ausgelagerter Pool {0:N1} MiB · Ausgelagerter Pool {1:N1} MiB · Verfügbar {2:N1} MiB · Zugesichert {3:N1} / {4:N1} MiB ({5:N1} %)</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>Nicht verfügbar (Windows-Fehler {0})</value></data>
+  <data name="Session" xml:space="preserve"><value>Aufzeichnung der Kernelpools</value></data>
+  <data name="Instructions" xml:space="preserve"><value>Starten Sie, während der PC im Leerlauf ist. Wählen Sie „Last starten“ kurz bevor Sie das Symptom nachstellen und am Ende der Last „Zurück in den Leerlauf“. Lassen Sie den PC vor dem Beenden mindestens eine Minute im Leerlauf. Die Aufzeichnung endet automatisch nach 30 Minuten oder wenn Sie diese Seite verlassen. Wiederholen Sie sie mit derselben Last, um Ergebnisse zu vergleichen.</value></data>
+  <data name="Start" xml:space="preserve"><value>Aufzeichnung starten</value></data>
+  <data name="Mark" xml:space="preserve"><value>Symptom markieren</value></data>
+  <data name="Stop" xml:space="preserve"><value>Beenden und bewerten</value></data>
+  <data name="BeginLoad" xml:space="preserve"><value>Last starten</value></data>
+  <data name="BeginIdle" xml:space="preserve"><value>Zurück in den Leerlauf</value></data>
+  <data name="Minimum" xml:space="preserve"><value>{0} · noch mindestens {1:N0} s</value></data>
+  <data name="Baseline" xml:space="preserve"><value>Leerlauf-Ausgangswert</value></data>
+  <data name="Workload" xml:space="preserve"><value>Last</value></data>
+  <data name="Recovery" xml:space="preserve"><value>Leerlauf nach der Last</value></data>
+  <data name="Symptom" xml:space="preserve"><value>Symptom markiert</value></data>
+  <data name="Coverage" xml:space="preserve"><value>Erfasste Speicherproben {0} / {1}</value></data>
+  <data name="Timeline" xml:space="preserve"><value>Speicherverlauf</value></data>
+  <data name="Time" xml:space="preserve"><value>Verstrichen</value></data>
+  <data name="Phase" xml:space="preserve"><value>Phase</value></data>
+  <data name="Nonpaged" xml:space="preserve"><value>Nicht ausgelagert (MiB)</value></data>
+  <data name="Paged" xml:space="preserve"><value>Ausgelagert (MiB)</value></data>
+  <data name="Available" xml:space="preserve"><value>Verfügbar (MiB)</value></data>
+  <data name="Commit" xml:space="preserve"><value>Zugesichert (%)</value></data>
+  <data name="NoGrowth" xml:space="preserve"><value>In dieser Sitzung wurde kein anhaltendes Wachstum des nicht ausgelagerten Pools beobachtet.</value></data>
+  <data name="SuspectedGrowth" xml:space="preserve"><value>Verdacht auf Wachstum des nicht ausgelagerten Pools. Er stieg unter Last wiederholt an und blieb im Leerlauf erhöht. Die Ursache ist weiterhin unbekannt. Vergleichen Sie die Tags mit PoolMon.</value></data>
+  <data name="Inconclusive" xml:space="preserve"><value>Kein eindeutiger Trend. Wiederholen Sie mit derselben Last, stabilem Ausgangswert und längerer Leerlaufphase.</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>Trend nicht geprüft. Eine Phase war zu kurz, eine Probe schlug fehl oder es gab eine Lücke bei der Erfassung.</value></data>
+  <data name="Evidence" xml:space="preserve"><value>Leerlauf-Ausgangswert {0:N1} MiB · Änderung nach der Last {1:+0.0;-0.0;0.0} MiB</value></data>
+  <data name="Previous" xml:space="preserve"><value>Vorherige Aufzeichnung in dieser App-Sitzung ({0:g}) · Pool-Änderung {2:+0.0;-0.0;0.0} MiB. {1}</value></data>
+  <data name="Tools" xml:space="preserve"><value>Microsoft-Tools zur Problembehandlung</value></data>
+  <data name="PoolMonGuide" xml:space="preserve"><value> — Vergleichen Sie Tag-Bytes, Zuweisungen und Freigaben unter Last und im Leerlauf. Ein Tag allein identifiziert keinen Treiber.</value></data>
+  <data name="RamMapGuide" xml:space="preserve"><value> — Vergleichen Sie Momentaufnahmen des physischen Speichers aus denselben Last- und Leerlaufphasen.</value></data>
+  <data name="WprGuide" xml:space="preserve"><value> — Ist ein Tag nicht eindeutig, zeichnen Sie eine kurze Pool-usage-Ablaufverfolgung auf und untersuchen Sie die Zuweisungsstapel in WPA. Behalten Sie die Ablaufverfolgung lokal.</value></data>
+  <data name="LinkError" xml:space="preserve"><value>Die Microsoft-Dokumentation konnte nicht geöffnet werden. {0}</value></data>
+  <data name="DeviceTitle" xml:space="preserve"><value>Geräte und Interrupts</value></data>
+  <data name="DeviceInstructions" xml:space="preserve"><value>Zeichnen Sie kurz auf, während Sie einen Aussetzer oder ein Ruckeln nachstellen. Markieren Sie den Zeitpunkt, um ihn mit CPU-Proben und Geräteereignissen im Systemprotokoll zu vergleichen. Jede Probe zeigt die CPU mit der höchsten kombinierten DPC- und ISR-Zeit. Die Aufzeichnung kann nicht feststellen, welcher Treiber eine Spitze verursacht hat.</value></data>
+  <data name="DeviceStart" xml:space="preserve"><value>Geräteaufzeichnung starten</value></data>
+  <data name="DeviceCapturing" xml:space="preserve"><value>Aufzeichnung läuft. Stellen Sie das Symptom nach und markieren Sie, wann es auftritt.</value></data>
+  <data name="DeviceCancelled" xml:space="preserve"><value>Aufzeichnung abgebrochen.</value></data>
+  <data name="DeviceFailed" xml:space="preserve"><value>Aufzeichnung nicht verfügbar. Versuchen Sie es erneut, wenn die Windows-Leistungsindikatoren und das Systemprotokoll verfügbar sind.</value></data>
+  <data name="DeviceMarked" xml:space="preserve"><value>Aufzeichnung läuft · {0} Symptommarkierungen</value></data>
+  <data name="DeviceObservation" xml:space="preserve"><value>Beobachtung</value></data>
+  <data name="DeviceCoverage" xml:space="preserve"><value>CPU-Proben: {0}/{1} · {2}</value></data>
+  <data name="DeviceEventCount" xml:space="preserve"><value>Geräteereignisse: {0}</value></data>
+  <data name="DeviceEventLimit" xml:space="preserve"><value>Geräteereignisse: die neuesten {0} werden angezeigt</value></data>
+  <data name="DeviceEventUnavailable" xml:space="preserve"><value>Systemprotokoll nicht geprüft</value></data>
+  <data name="DeviceCounters" xml:space="preserve"><value>CPU {0} · DPC-Zeit {1} % · Interrupt-Zeit {2} % · Interrupts/s {3:N0} · DPCs eingereiht/s {4:N0}</value></data>
+  <data name="DeviceEvent" xml:space="preserve"><value>Systemprotokoll · {0} · Ereignis {1}</value></data>
+</root>

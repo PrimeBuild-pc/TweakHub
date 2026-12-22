@@ -1,0 +1,83 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Bereinigung</value></data>
+  <data name="Scan" xml:space="preserve"><value>Schnellüberprüfung</value></data>
+  <data name="CleanSelected" xml:space="preserve"><value>Ausgewählte bereinigen</value></data>
+  <data name="PreviewCleanup" xml:space="preserve"><value>Bereinigungsvorschau</value></data>
+  <data name="PreviewItems" xml:space="preserve"><value>Zum Entfernen ausgewählte Elemente</value></data>
+  <data name="PreviewExcluded" xml:space="preserve"><value>Von Schätzung und Bereinigung ausgeschlossen ({0}).</value></data>
+  <data name="StorageRecommendations" xml:space="preserve"><value>Empfehlungen zur Bereinigung</value></data>
+  <data name="SavePreferences" xml:space="preserve"><value>Auswahl speichern</value></data>
+  <data name="Components" xml:space="preserve"><value>Windows-Komponentenspeicher</value></data>
+  <data name="ComponentHint" xml:space="preserve"><value>Der Komponentenspeicher wird separat analysiert. Die Bereinigung kann länger dauern und entfernt abgelöste Komponentenversionen sofort, ohne die Schonfrist der geplanten Aufgabe. Administratorgenehmigung erforderlich.</value></data>
+  <data name="Analyze" xml:space="preserve"><value>Als Administrator analysieren</value></data>
+  <data name="CleanComponents" xml:space="preserve"><value>Komponenten bereinigen</value></data>
+  <data name="OriginalOutput" xml:space="preserve"><value>Originalausgabe von DISM</value></data>
+  <data name="Review" xml:space="preserve"><value>Scan abgeschlossen. Prüfen Sie Ihre Auswahl.</value></data>
+  <data name="ScanCanceled" xml:space="preserve"><value>Scan abgebrochen. Starten Sie vor dem Bereinigen einen neuen Scan.</value></data>
+  <data name="ConfirmClean" xml:space="preserve"><value>Bestätigen Sie das dauerhafte Entfernen dieser Elemente. Nach dem Scan geänderte Dateien werden übersprungen.</value></data>
+  <data name="Cleaning" xml:space="preserve"><value>Ausgewählte Kategorien werden bereinigt…</value></data>
+  <data name="CleanFinished" xml:space="preserve"><value>Bereinigung abgeschlossen. Starten Sie vor der nächsten Bereinigung einen neuen Scan.</value></data>
+  <data name="AnalyzeAgain" xml:space="preserve"><value>Führen Sie vor dem Bereinigen eine neue Komponentenanalyse aus.</value></data>
+  <data name="ConfirmComponents" xml:space="preserve"><value>DISM-Komponentenbereinigung jetzt ausführen? Abgelöste Komponentenversionen werden sofort entfernt.</value></data>
+  <data name="Servicing" xml:space="preserve"><value>Warten auf den Abschluss von DISM…</value></data>
+  <data name="AnalysisResult" xml:space="preserve"><value>Windows empfiehlt eine Bereinigung: {0}. Anzahl rückgewinnbarer Pakete: {1}.</value></data>
+  <data name="SettingsUnavailable" xml:space="preserve"><value>Windows konnte die Bereinigungsempfehlungen auf diesem Gerät nicht öffnen.</value></data>
+  <data name="PreferencesSaved" xml:space="preserve"><value>Kategorieeinstellungen gespeichert.</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Nicht verfügbar</value></data>
+  <data name="CacheEstimate" xml:space="preserve"><value>Windows verwaltet den Cache der Übermittlungsoptimierung. Wie viel Speicherplatz er freigeben kann, ist unbekannt.</value></data>
+  <data name="ExecutionResult" xml:space="preserve"><value>{0}. Abgeschlossen: {1:N0}. Übersprungen: {2:N0}. Fehlgeschlagen: {3:N0}.</value></data>
+  <data name="Reason" xml:space="preserve"><value>{0:N0} {1}</value></data>
+  <data name="SpaceChange" xml:space="preserve"><value>Änderung des freien Speicherplatzes: {0}</value></data>
+  <data name="Unexpected" xml:space="preserve"><value>Unerwartete oder nicht lesbare Ergebnisse.</value></data>
+  <data name="UserTemp" xml:space="preserve"><value>Ihre temporären Dateien</value></data>
+  <data name="UserTempHint" xml:space="preserve"><value>Bekanntes lokales Temp-Verzeichnis des angemeldeten Benutzers. Neuere Dateien und erkannte Diagnoseprotokolle bleiben erhalten.</value></data>
+  <data name="WindowsTemp" xml:space="preserve"><value>Temporäre Windows-Dateien</value></data>
+  <data name="WindowsTempHint" xml:space="preserve"><value>Dateien in Windows Temp, die vor mindestens einem Tag zuletzt geändert wurden. Nur für diese Sitzung zugängliche Elemente werden berücksichtigt.</value></data>
+  <data name="DeliveryOptimization" xml:space="preserve"><value>Cache der Übermittlungsoptimierung</value></data>
+  <data name="DeliveryOptimizationHint" xml:space="preserve"><value>Abgeschlossene, nicht angeheftete Cacheeinträge, die Windows ermittelt. Zum Entfernen ist eine Administratorgenehmigung erforderlich.</value></data>
+  <data name="ShaderCache" xml:space="preserve"><value>DirectX- und GPU-Shadercaches</value></data>
+  <data name="ShaderCacheHint" xml:space="preserve"><value>Optionale Cachebereinigung. Spiele und Grafik-Apps können kurz ruckeln, während sie Shader neu erstellen.</value></data>
+  <data name="Completed" xml:space="preserve"><value>Abgeschlossen</value></data>
+  <data name="Skipped" xml:space="preserve"><value>Übersprungen</value></data>
+  <data name="Failed" xml:space="preserve"><value>Fehlgeschlagen</value></data>
+  <data name="RestartRequired" xml:space="preserve"><value>Neustart erforderlich</value></data>
+  <data name="NoRestart" xml:space="preserve"><value>Kein Neustart erforderlich.</value></data>
+  <data name="NoFreeSpace" xml:space="preserve"><value>Windows hat den freien Speicherplatz nicht gemeldet.</value></data>
+  <data name="Missing" xml:space="preserve"><value>fehlende Speicherorte oder Einträge</value></data>
+  <data name="Inaccessible" xml:space="preserve"><value>nicht zugängliche Speicherorte oder Einträge</value></data>
+  <data name="Unsafe" xml:space="preserve"><value>verknüpfte, umgeleitete oder nicht unterstützte Speicherorte oder Einträge</value></data>
+  <data name="RecentOrProtected" xml:space="preserve"><value>neuere oder geschützte Einträge</value></data>
+  <data name="Locked" xml:space="preserve"><value>verwendete Speicherorte oder Einträge</value></data>
+  <data name="Changed" xml:space="preserve"><value>seit der Vorschau geänderte Einträge</value></data>
+  <data name="IdentityChanged" xml:space="preserve"><value>Der ursprüngliche Benutzer oder die zulässigen Pfade konnten nicht bestätigt werden. Starten Sie einen neuen Scan.</value></data>
+  <data name="NoPreview" xml:space="preserve"><value>Keine geprüften Cacheeinträge zum Bereinigen verfügbar.</value></data>
+  <data name="ElevationDeclined" xml:space="preserve"><value>Die Administratorgenehmigung wurde abgelehnt.</value></data>
+  <data name="CacheFailed" xml:space="preserve"><value>Windows hat die Cachebereinigung nicht bestätigt.</value></data>
+  <data name="ServicingBusy" xml:space="preserve"><value>Die Windows-Komponentenwartung läuft bereits.</value></data>
+  <data name="ComponentVerificationFailed" xml:space="preserve"><value>Die Bereinigung wurde ausgeführt, DISM konnte den Komponentenspeicher danach aber nicht prüfen. Führen Sie die Analyse erneut aus, um das Ergebnis zu prüfen.</value></data>
+  <data name="Disks" xml:space="preserve"><value>Lokale Datenträger</value></data>
+  <data name="ReadingDisks" xml:space="preserve"><value>Speicherplatz wird gelesen…</value></data>
+  <data name="DiskUsage" xml:space="preserve"><value>{0} belegt · {1} frei · {2} gesamt</value></data>
+  <data name="SpaceChangeHint" xml:space="preserve"><value>Änderung des freien Speichers während der Bereinigung, einschließlich der Aktivität anderer Apps.</value></data>
+  <data name="Presets" xml:space="preserve"><value>Vorgaben</value></data>
+  <data name="PresetTemp" xml:space="preserve"><value>Temporäre Dateien</value></data>
+  <data name="PresetShaders" xml:space="preserve"><value>Shadercaches</value></data>
+  <data name="PresetAll" xml:space="preserve"><value>Alle Kategorien</value></data>
+  <data name="PresetSaved" xml:space="preserve"><value>Gespeicherte Auswahl</value></data>
+  <data name="Categories" xml:space="preserve"><value>Kategorien</value></data>
+  <data name="Details" xml:space="preserve"><value>Details</value></data>
+  <data name="Tools" xml:space="preserve"><value>Windows-Tools</value></data>
+  <data name="Ready" xml:space="preserve"><value>Scannen Sie, um entfernbare Dateien und Caches zu finden.</value></data>
+  <data name="ScanProgress" xml:space="preserve"><value>Scan läuft · {0}/{1} Kategorien</value></data>
+  <data name="Candidates" xml:space="preserve"><value>{0:N0} Kandidaten</value></data>
+  <data name="SelectionSize" xml:space="preserve"><value>Ausgewählt · {0}</value></data>
+  <data name="SelectionSummary" xml:space="preserve"><value>Ausgewählt · {0} geschätzt · {1:N0} Elemente</value></data>
+  <data name="SelectionSummaryUnknown" xml:space="preserve"><value>Ausgewählt · Speicherschätzung nicht verfügbar · {0:N0} Elemente</value></data>
+  <data name="SelectionPartial" xml:space="preserve"><value>Ausgewählt · {0} · Teilschätzung · {1:N0} Elemente</value></data>
+  <data name="EstimateHint" xml:space="preserve"><value>Schätzungen addieren Dateigrößen. Der von Windows freigegebene Speicher kann abweichen.</value></data>
+</root>
