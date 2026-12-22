@@ -308,6 +308,7 @@ public sealed class ShortcutService
             new ExternalTool { Name = "privacy.sexy", Description = L.Get("Tools:DescriptionPrivacySexy"), Category = "OSINT & Security", WingetId = "undergroundwires.privacy.sexy" },
             new ExternalTool { Name = "Pi-hole", Description = L.Get("Tools:DescriptionPiHole"), Category = "OSINT & Security", DownloadUrl = "https://github.com/pi-hole/pi-hole" },
             new ExternalTool { Name = "Big-Ass Data Broker Opt-Out List", Description = L.Get("Tools:DescriptionDataBrokerOptOut"), Category = "OSINT & Security", DownloadUrl = "https://github.com/yaelwrites/big-ass-data-broker-opt-out-list" },
+            new ExternalTool { Name = "F*ck Data Brokers", Description = L.Get("Tools:DescriptionFckDataBrokers"), Category = "OSINT & Security", DownloadUrl = "https://databrokers.dev/" },
             new ExternalTool { Name = "JustDeleteMe", Description = L.Get("Tools:DescriptionJustDeleteMe"), Category = "OSINT & Security", DownloadUrl = "https://backgroundchecks.org/justdeleteme/" },
             new ExternalTool { Name = "ungoogled-chromium", Description = L.Get("Tools:DescriptionUngoogledChromium"), Category = "OSINT & Security", WingetId = "eloston.ungoogled-chromium" },
             new ExternalTool { Name = "Personal Security Checklist", Description = L.Get("Tools:DescriptionPersonalSecurityChecklist"), Category = "OSINT & Security", DownloadUrl = "https://github.com/lissy93/personal-security-checklist" },

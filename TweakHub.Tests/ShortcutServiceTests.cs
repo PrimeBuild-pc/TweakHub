@@ -280,6 +280,7 @@ public class ShortcutServiceTests
     [TestCase("privacy.sexy", "", "OSINT & Security", "undergroundwires.privacy.sexy")]
     [TestCase("Pi-hole", "https://github.com/pi-hole/pi-hole", "OSINT & Security")]
     [TestCase("Big-Ass Data Broker Opt-Out List", "https://github.com/yaelwrites/big-ass-data-broker-opt-out-list", "OSINT & Security")]
+    [TestCase("F*ck Data Brokers", "https://databrokers.dev/", "OSINT & Security")]
     [TestCase("JustDeleteMe", "https://backgroundchecks.org/justdeleteme/", "OSINT & Security")]
     [TestCase("ungoogled-chromium", "", "OSINT & Security", "eloston.ungoogled-chromium")]
     [TestCase("Personal Security Checklist", "https://github.com/lissy93/personal-security-checklist", "OSINT & Security")]
