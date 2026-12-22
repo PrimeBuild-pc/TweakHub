@@ -68,8 +68,15 @@ internal static class HidusbfService
 
         using var service = Registry.LocalMachine.OpenSubKey(ServiceKey[(ServiceKey.IndexOf('\\') + 1)..]);
         var hash = File.Exists(DriverPath) ? Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(DriverPath))) : null;
-        return new HidusbfStatus(StateOf(service is not null, service?.GetValue("DeleteFlag") is 1, hash, filtered.Count), devices);
+        using var session = Registry.LocalMachine.OpenSubKey(@"SYSTEM\CurrentControlSet\Control\Session Manager");
+        var deletePending = service?.GetValue("DeleteFlag") is 1
+            || IsFileDeletePending(session?.GetValue("PendingFileRenameOperations") as string[]);
+        return new HidusbfStatus(StateOf(service is not null, deletePending, hash, filtered.Count), devices);
     });
+
+    // The service can go at once while the file waits for the restart: a reinstall in between would lose its driver.
+    internal static bool IsFileDeletePending(string[]? operations) =>
+        operations?.Any(path => path.EndsWith(@"\drivers\hidusbf.sys", StringComparison.OrdinalIgnoreCase)) == true;
 
     internal static HidusbfState StateOf(bool service, bool deletePending, string? driverHash, int filteredDevices) =>
         service && !deletePending ? driverHash == DriverHash ? HidusbfState.Installed : HidusbfState.Other

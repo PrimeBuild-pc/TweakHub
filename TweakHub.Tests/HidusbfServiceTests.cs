@@ -56,6 +56,10 @@ public class HidusbfServiceTests
             Assert.That(HidusbfService.StateOf(true, false, null, 0), Is.EqualTo(HidusbfState.Other));
             Assert.That(HidusbfService.StateOf(false, false, HidusbfService.DriverHash, 1), Is.EqualTo(HidusbfState.Broken));
             Assert.That(HidusbfService.StateOf(true, true, HidusbfService.DriverHash, 0), Is.EqualTo(HidusbfState.RestartPending));
+            Assert.That(HidusbfService.StateOf(false, true, HidusbfService.DriverHash, 0), Is.EqualTo(HidusbfState.RestartPending));
+            Assert.That(HidusbfService.IsFileDeletePending([@"*1\??\C:\Windows\System32\drivers\hidusbf.sys", ""]), Is.True);
+            Assert.That(HidusbfService.IsFileDeletePending([@"\??\C:\Windows\Temp\other.sys", ""]), Is.False);
+            Assert.That(HidusbfService.IsFileDeletePending(null), Is.False);
         });
     }
 
