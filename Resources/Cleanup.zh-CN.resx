@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>清理</value></data>
+  <data name="Scan" xml:space="preserve"><value>快速扫描</value></data>
+  <data name="CleanSelected" xml:space="preserve"><value>清理所选项</value></data>
+  <data name="PreviewCleanup" xml:space="preserve"><value>预览清理</value></data>
+  <data name="PreviewItems" xml:space="preserve"><value>选定要删除的项目</value></data>
+  <data name="PreviewExcluded" xml:space="preserve"><value>不计入估算和清理的项目（{0}）。</value></data>
+  <data name="StorageRecommendations" xml:space="preserve"><value>清理建议</value></data>
+  <data name="SavePreferences" xml:space="preserve"><value>保存选择</value></data>
+  <data name="Components" xml:space="preserve"><value>Windows 组件存储</value></data>
+  <data name="ComponentHint" xml:space="preserve"><value>组件存储需单独分析。清理可能耗时较长，并会立即删除已被取代的组件版本，没有计划任务的宽限期。需要管理员批准。</value></data>
+  <data name="Analyze" xml:space="preserve"><value>以管理员身份分析</value></data>
+  <data name="CleanComponents" xml:space="preserve"><value>清理组件</value></data>
+  <data name="OriginalOutput" xml:space="preserve"><value>DISM 原始输出</value></data>
+  <data name="Review" xml:space="preserve"><value>扫描完成。请检查所选项目。</value></data>
+  <data name="ScanCanceled" xml:space="preserve"><value>扫描已取消。请重新扫描后再清理。</value></data>
+  <data name="ConfirmClean" xml:space="preserve"><value>确认后将永久删除这些项目。扫描后发生更改的文件会被跳过。</value></data>
+  <data name="Cleaning" xml:space="preserve"><value>正在清理所选类别…</value></data>
+  <data name="CleanFinished" xml:space="preserve"><value>清理已结束。再次清理前请重新扫描。</value></data>
+  <data name="AnalyzeAgain" xml:space="preserve"><value>清理前请重新分析组件。</value></data>
+  <data name="ConfirmComponents" xml:space="preserve"><value>现在运行 DISM 组件清理吗？已被取代的组件版本将立即删除。</value></data>
+  <data name="Servicing" xml:space="preserve"><value>正在等待 DISM 完成…</value></data>
+  <data name="AnalysisResult" xml:space="preserve"><value>Windows 建议清理：{0}。可回收的包数量：{1}。</value></data>
+  <data name="SettingsUnavailable" xml:space="preserve"><value>Windows 无法在此设备上打开清理建议。</value></data>
+  <data name="PreferencesSaved" xml:space="preserve"><value>类别偏好已保存。</value></data>
+  <data name="Unknown" xml:space="preserve"><value>不可用</value></data>
+  <data name="CacheEstimate" xml:space="preserve"><value>传递优化缓存由 Windows 管理，可释放的磁盘空间未知。</value></data>
+  <data name="ExecutionResult" xml:space="preserve"><value>{0}。已完成：{1:N0}。已跳过：{2:N0}。失败：{3:N0}。</value></data>
+  <data name="Reason" xml:space="preserve"><value>{0:N0} {1}</value></data>
+  <data name="SpaceChange" xml:space="preserve"><value>可用空间变化：{0}</value></data>
+  <data name="Unexpected" xml:space="preserve"><value>结果异常或无法读取。</value></data>
+  <data name="UserTemp" xml:space="preserve"><value>你的临时文件</value></data>
+  <data name="UserTempHint" xml:space="preserve"><value>当前登录用户的已知本地 Temp 目录。保留近期文件和已识别的诊断日志。</value></data>
+  <data name="WindowsTemp" xml:space="preserve"><value>Windows 临时文件</value></data>
+  <data name="WindowsTempHint" xml:space="preserve"><value>最后修改时间至少在一天前的 Windows Temp 文件。仅包含此会话可访问的项目。</value></data>
+  <data name="DeliveryOptimization" xml:space="preserve"><value>传递优化缓存</value></data>
+  <data name="DeliveryOptimizationHint" xml:space="preserve"><value>由 Windows 识别的已完成且未固定的缓存条目。删除需要管理员批准。</value></data>
+  <data name="ShaderCache" xml:space="preserve"><value>DirectX 和 GPU 着色器缓存</value></data>
+  <data name="ShaderCacheHint" xml:space="preserve"><value>可选的缓存清理。重建着色器时，游戏或图形应用可能会短暂卡顿。</value></data>
+  <data name="Completed" xml:space="preserve"><value>已完成</value></data>
+  <data name="Skipped" xml:space="preserve"><value>已跳过</value></data>
+  <data name="Failed" xml:space="preserve"><value>失败</value></data>
+  <data name="RestartRequired" xml:space="preserve"><value>需要重启</value></data>
+  <data name="NoRestart" xml:space="preserve"><value>无需重启。</value></data>
+  <data name="NoFreeSpace" xml:space="preserve"><value>Windows 未报告可用空间。</value></data>
+  <data name="Missing" xml:space="preserve"><value>不存在的位置或条目</value></data>
+  <data name="Inaccessible" xml:space="preserve"><value>无法访问的位置或条目</value></data>
+  <data name="Unsafe" xml:space="preserve"><value>链接、重定向或不受支持的位置或条目</value></data>
+  <data name="RecentOrProtected" xml:space="preserve"><value>近期或受保护的条目</value></data>
+  <data name="Locked" xml:space="preserve"><value>正在使用的位置或条目</value></data>
+  <data name="Changed" xml:space="preserve"><value>预览后已更改的条目</value></data>
+  <data name="IdentityChanged" xml:space="preserve"><value>无法验证原始用户或允许的路径。请重新扫描。</value></data>
+  <data name="NoPreview" xml:space="preserve"><value>没有可清理的已验证缓存条目。</value></data>
+  <data name="ElevationDeclined" xml:space="preserve"><value>管理员批准被拒绝。</value></data>
+  <data name="CacheFailed" xml:space="preserve"><value>Windows 未确认缓存清理。</value></data>
+  <data name="ServicingBusy" xml:space="preserve"><value>Windows 组件维护已在进行中。</value></data>
+  <data name="ComponentVerificationFailed" xml:space="preserve"><value>清理已执行，但 DISM 随后无法验证组件存储。请再次分析以查看结果。</value></data>
+  <data name="Disks" xml:space="preserve"><value>本地磁盘</value></data>
+  <data name="ReadingDisks" xml:space="preserve"><value>正在读取磁盘空间…</value></data>
+  <data name="DiskUsage" xml:space="preserve"><value>已用 {0} · 可用 {1} · 共 {2}</value></data>
+  <data name="SpaceChangeHint" xml:space="preserve"><value>清理期间可用空间的变化，包含其他应用的活动。</value></data>
+  <data name="Presets" xml:space="preserve"><value>预设</value></data>
+  <data name="PresetTemp" xml:space="preserve"><value>临时文件</value></data>
+  <data name="PresetShaders" xml:space="preserve"><value>着色器缓存</value></data>
+  <data name="PresetAll" xml:space="preserve"><value>所有类别</value></data>
+  <data name="PresetSaved" xml:space="preserve"><value>已保存的选择</value></data>
+  <data name="Categories" xml:space="preserve"><value>类别</value></data>
+  <data name="Details" xml:space="preserve"><value>详细信息</value></data>
+  <data name="Tools" xml:space="preserve"><value>Windows 工具</value></data>
+  <data name="Ready" xml:space="preserve"><value>扫描以查找可删除的文件和缓存。</value></data>
+  <data name="ScanProgress" xml:space="preserve"><value>正在扫描 · {0}/{1} 个类别</value></data>
+  <data name="Candidates" xml:space="preserve"><value>{0:N0} 个候选项</value></data>
+  <data name="SelectionSize" xml:space="preserve"><value>已选择 · {0}</value></data>
+  <data name="SelectionSummary" xml:space="preserve"><value>已选择 · 估计 {0} · {1:N0} 个项目</value></data>
+  <data name="SelectionSummaryUnknown" xml:space="preserve"><value>已选择 · 无法估算空间 · {0:N0} 个项目</value></data>
+  <data name="SelectionPartial" xml:space="preserve"><value>已选择 · {0} · 部分估算 · {1:N0} 个项目</value></data>
+  <data name="EstimateHint" xml:space="preserve"><value>估算值为文件大小之和，Windows 实际释放的空间可能不同。</value></data>
+</root>

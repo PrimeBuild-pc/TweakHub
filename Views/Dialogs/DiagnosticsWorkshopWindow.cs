@@ -13,7 +13,7 @@ internal sealed class DiagnosticsWorkshopWindow : WorkshopWindow
     private static string MarkersPath => Path.Combine(AppDataPath.UndoPath, "incident-markers.json");
 
     public DiagnosticsWorkshopWindow(Window? owner, string initial)
-        : base(owner, initial == "Diagnostics" ? "Diagnostics" : initial)
+        : base(owner, initial)
     {
         Closed += (_, _) => _stop.Cancel();
         if (initial == "Firmware")

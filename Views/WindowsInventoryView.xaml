@@ -6,7 +6,7 @@
     <UserControl.Resources>
         <ResourceDictionary Source="SectionStyles.xaml"/>
     </UserControl.Resources>
-    <Grid Margin="0,8,0,0">
+    <Grid Margin="4,12,4,4">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
@@ -15,21 +15,21 @@
             <TextBlock x:Name="DescriptionText" TextWrapping="Wrap" Margin="0,0,0,8"
                        Style="{StaticResource PageSubtitleTextStyle}"/>
             <WrapPanel x:Name="Actions">
+                <Button x:Name="RefreshButton" Content="{loc:Loc Devices:InventoryRefresh}" Click="Refresh_Click" Margin="0,0,8,6" Style="{StaticResource ModernButtonStyle}"/>
                 <Button x:Name="DiskHealthButton" Content="{loc:Loc Workshop:DiskHealth}" Click="DiskHealth_Click"
-                        Margin="0,0,8,6" Visibility="Collapsed"/>
-                <Button x:Name="RefreshButton" Content="{loc:Loc Devices:InventoryRefresh}" Click="Refresh_Click" Margin="0,0,8,6"/>
-                <Button x:Name="CompressButton" Content="{loc:Loc Devices:InventoryCompress}" Click="Compress_Click" Margin="0,0,8,6" Visibility="Collapsed"/>
-                <Button x:Name="DecompressButton" Content="{loc:Loc Devices:InventoryDecompress}" Click="Decompress_Click" Margin="0,0,8,6" Visibility="Collapsed"/>
-                <Button x:Name="ProvisionedButton" Content="{loc:Loc Devices:InventoryProvisioned}" Click="Provisioned_Click" Margin="0,0,8,6" Visibility="Collapsed"/>
-                <Button x:Name="SettingsButton" Click="Settings_Click" Margin="0,0,8,6" Visibility="Collapsed"/>
+                        Margin="0,0,8,6" Visibility="Collapsed" Style="{StaticResource SecondaryButtonStyle}"/>
+                <Button x:Name="CompressButton" Content="{loc:Loc Devices:InventoryCompress}" Click="Compress_Click" Margin="0,0,8,6" Visibility="Collapsed" Style="{StaticResource SecondaryButtonStyle}"/>
+                <Button x:Name="DecompressButton" Content="{loc:Loc Devices:InventoryDecompress}" Click="Decompress_Click" Margin="0,0,8,6" Visibility="Collapsed" Style="{StaticResource SecondaryButtonStyle}"/>
+                <Button x:Name="ProvisionedButton" Content="{loc:Loc Devices:InventoryProvisioned}" Click="Provisioned_Click" Margin="0,0,8,6" Visibility="Collapsed" Style="{StaticResource SecondaryButtonStyle}"/>
+                <Button x:Name="SettingsButton" Click="Settings_Click" Margin="0,0,8,6" Visibility="Collapsed" Style="{StaticResource SecondaryButtonStyle}"/>
                 <Button x:Name="SelectedAppButton" Content="{loc:Loc Devices:InventorySelectedApp}" Click="SelectedApp_Click"
-                        Margin="0,0,8,6" IsEnabled="False" Visibility="Collapsed"/>
+                        Margin="0,0,8,6" IsEnabled="False" Visibility="Collapsed" Style="{StaticResource SecondaryButtonStyle}"/>
                 <Button x:Name="RemoveAppsButton" Content="{loc:Loc Devices:InventoryAppRemove}" Click="RemoveApps_Click"
-                        Margin="0,0,8,6" IsEnabled="False" Visibility="Collapsed"/>
+                        Margin="0,0,8,6" IsEnabled="False" Visibility="Collapsed" Style="{StaticResource SecondaryButtonStyle}"/>
                 <Button x:Name="RestoreAppButton" Content="{loc:Loc Devices:InventoryAppRestore}" Click="RestoreApp_Click"
-                        Margin="0,0,8,6" IsEnabled="False" Visibility="Collapsed"/>
+                        Margin="0,0,8,6" IsEnabled="False" Visibility="Collapsed" Style="{StaticResource SecondaryButtonStyle}"/>
                 <Button x:Name="StoreAppButton" Content="{loc:Loc Devices:InventoryAppStore}" Click="StoreApp_Click"
-                        Margin="0,0,8,6" IsEnabled="False" Visibility="Collapsed"/>
+                        Margin="0,0,8,6" IsEnabled="False" Visibility="Collapsed" Style="{StaticResource SecondaryButtonStyle}"/>
             </WrapPanel>
             <TextBlock x:Name="StatusText" TextWrapping="Wrap" Margin="0,4,0,0" AutomationProperties.LiveSetting="Polite"/>
         </StackPanel>
