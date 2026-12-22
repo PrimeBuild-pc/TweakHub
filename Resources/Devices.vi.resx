@@ -193,7 +193,7 @@
     <value>Đường đi từ mỗi chuột, bàn phím và tay cầm đến CPU: mỗi hub ngoài thêm một chặng, và tiết kiệm điện USB có thể thêm trễ khi đánh thức.</value>
   </data>
   <data name="PlanSuspendTitle" xml:space="preserve">
-    <value>USB selective suspend</value>
+    <value>Tạm ngưng chọn lọc USB</value>
   </data>
   <data name="PlanSuspendDescription" xml:space="preserve">
     <value>Cho phép Windows ngắt điện thiết bị USB rảnh trong gói nguồn hiện hành. Tắt đi để tránh trễ đột biến khi đánh thức trên máy bàn; laptop có thể giảm thời lượng pin.</value>
@@ -472,7 +472,7 @@
     <value>FeatureSettingsOverride tắt bảo vệ Spectre và Meltdown. Mức tăng tốc trên CPU hiện nay rất nhỏ và PC trở nên khai thác được.</value>
   </data>
   <data name="CheckAutoTuning" xml:space="preserve">
-    <value>TCP receive window auto-tuning</value>
+    <value>Tự động điều chỉnh cửa sổ nhận TCP</value>
   </data>
   <data name="CheckAutoTuningExplain" xml:space="preserve">
     <value>Hạn chế auto-tuning làm giảm tốc độ tải trên kết nối nhanh và không làm giảm ping.</value>
@@ -484,13 +484,13 @@
     <value>Tăng SvcHostSplitThresholdInKB chỉ giấu tiến trình trong Task Manager; tiến trình chủ tách riêng ổn định hơn.</value>
   </data>
   <data name="CheckThreadDpc" xml:space="preserve">
-    <value>Threaded DPCs</value>
+    <value>DPC theo luồng</value>
   </data>
   <data name="CheckThreadDpcExplain" xml:space="preserve">
     <value>ThreadDpcEnable=0 buộc mọi lệnh gọi thủ tục trì hoãn chạy ở mức ưu tiên cao, có thể làm độ trễ tệ hơn.</value>
   </data>
   <data name="CheckErrorReporting" xml:space="preserve">
-    <value>Windows Error Reporting</value>
+    <value>Báo cáo lỗi Windows</value>
   </data>
   <data name="CheckErrorReportingExplain" xml:space="preserve">
     <value>Tắt nó làm mất báo cáo sự cố giúp chẩn đoán vấn đề và không cải thiện hiệu năng.</value>
@@ -646,7 +646,7 @@ Nếu tiếp tục, nó chạy với quyền quản trị viên sau lời nhắc
     <value>Không xác định được kết nối</value>
   </data>
   <data name="RootPort" xml:space="preserve">
-    <value>root port {0}</value>
+    <value>cổng gốc {0}</value>
   </data>
   <data name="LinkOk" xml:space="preserve">
     <value>Chạy đủ làn và đủ tốc độ hỗ trợ.</value>
@@ -691,7 +691,7 @@ Nếu tiếp tục, nó chạy với quyền quản trị viên sau lời nhắc
     <value>Lưu trữ</value>
   </data>
   <data name="UsbKindVideo" xml:space="preserve">
-    <value>Camera</value>
+    <value>Máy ảnh</value>
   </data>
   <data name="UsbKindInput" xml:space="preserve">
     <value>Nhập liệu</value>
