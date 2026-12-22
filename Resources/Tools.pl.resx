@@ -975,7 +975,7 @@ Może to być spowodowane niewystarczającymi uprawnieniami lub niedostępności
     <value>Przeglądarkowy analizator gamepadów i częstotliwości odpytywania HID wykorzystujący WebHID; ograniczenia pomiaru czasu w przeglądarce zmniejszają precyzję do około 250 Hz. Nie wymaga instalacji. Otwiera wyłącznie oficjalną stronę.</value>
   </data>
   <data name="DescriptionHidusbf" xml:space="preserve">
-    <value>Zwiększa częstotliwość odpytywania myszy i kontrolerów USB za pomocą sterownika filtra. Niepodpisane lub podpisane testowo sterowniki mogą zostać zablokowane przez Secure Boot, integralność pamięci albo oprogramowanie anti-cheat. Nieprawidłowe ustawienie może uniemożliwić działanie urządzenia. Brak pliku licencji. Otwiera wyłącznie oficjalne repozytorium.</value>
+    <value>Zmienia częstotliwość odpytywania myszy, klawiatur i kontrolerów USB za pomocą sterownika jądra innej firmy autorstwa SweetLow. TweakHub może pobrać, zweryfikować, zainstalować i usunąć wersję, która nie modyfikuje systemu Windows; oprogramowanie anti-cheat nadal może ją zablokować. Pliki nie zawierają licencji, więc TweakHub ich nie rozpowszechnia.</value>
   </data>
   <data name="DescriptionBattleBeaver" xml:space="preserve">
     <value>Przewodnik po podkręcaniu kontrolerów PlayStation i Xbox na PC w celu uzyskania wyższej częstotliwości odpytywania. Postępuj zgodnie z nim tylko na własnym sprzęcie i sprawdź zasady przeciwdziałania oszustwom. Otwiera tylko oficjalną stronę.</value>
@@ -1284,5 +1284,122 @@ Potwierdź, aby rozpocząć pobieranie i instalację.</value>
   </data>
   <data name="ManagedOpened" xml:space="preserve">
     <value>Otwarto {0}.</value>
+  </data>
+  <data name="HidusbfManage" xml:space="preserve">
+    <value>Skonfiguruj</value>
+  </data>
+  <data name="HidusbfTitle" xml:space="preserve">
+    <value>Częstotliwość odpytywania USB (hidusbf)</value>
+  </data>
+  <data name="HidusbfHelp" xml:space="preserve">
+    <value>1. Zainstaluj sterownik. 2. Wybierz urządzenie i częstotliwość, a następnie zastosuj. 3. Potwierdź, że urządzenie nadal działa. Każdy krok można cofnąć. Miej pod ręką drugą mysz lub klawiaturę.</value>
+  </data>
+  <data name="HidusbfRefresh" xml:space="preserve">
+    <value>Odśwież</value>
+  </data>
+  <data name="HidusbfInstall" xml:space="preserve">
+    <value>Zainstaluj sterownik</value>
+  </data>
+  <data name="HidusbfUninstall" xml:space="preserve">
+    <value>Odinstaluj sterownik</value>
+  </data>
+  <data name="HidusbfDevice" xml:space="preserve">
+    <value>Urządzenie USB</value>
+  </data>
+  <data name="HidusbfRate" xml:space="preserve">
+    <value>Częstotliwość odpytywania</value>
+  </data>
+  <data name="HidusbfApply" xml:space="preserve">
+    <value>Zastosuj częstotliwość</value>
+  </data>
+  <data name="HidusbfRestore" xml:space="preserve">
+    <value>Przywróć urządzenie</value>
+  </data>
+  <data name="HidusbfKeep" xml:space="preserve">
+    <value>Urządzenie działa: zachowaj częstotliwość ({0} s)</value>
+  </data>
+  <data name="HidusbfRateDefault" xml:space="preserve">
+    <value>domyślna urządzenia</value>
+  </data>
+  <data name="HidusbfHashMismatch" xml:space="preserve">
+    <value>Plik hidusbf nie odpowiada wersji zweryfikowanej przez TweakHub. Niczego nie zainstalowano.</value>
+  </data>
+  <data name="HidusbfUnsupported" xml:space="preserve">
+    <value>TweakHub obsługuje hidusbf tylko w 64-bitowym systemie Windows x86 (x64).</value>
+  </data>
+  <data name="HidusbfNotActive" xml:space="preserve">
+    <value>Urządzenie nie uruchomiło się ponownie ze sterownikiem hidusbf.</value>
+  </data>
+  <data name="HidusbfFilterRemains" xml:space="preserve">
+    <value>Niektóre urządzenia nadal używają filtra hidusbf, więc sterownik nie został usunięty:</value>
+  </data>
+  <data name="HidusbfInstallWarning" xml:space="preserve">
+    <value>hidusbf to sterownik jądra innej firmy, którego TweakHub nie rozwija. Działa z pełnym dostępem do systemu Windows.
+
+• Oprogramowanie anti-cheat może zablokować grę lub podjąć działania wobec konta.
+• Urządzenie może przestać odpowiadać.
+• Nowa częstotliwość odpytywania nie jest gwarantowana.
+
+TweakHub pobiera wersję, która nie modyfikuje systemu Windows, sprawdza jej SHA-256 i raz ją ładuje. Jeśli system Windows ją odrzuci, TweakHub ją usunie. Na tym etapie żadne urządzenie się nie zmienia, a Secure Boot i integralność pamięci pozostają bez zmian.
+
+Źródło: {0}</value>
+  </data>
+  <data name="HidusbfApplyWarning" xml:space="preserve">
+    <value>{0} zostanie ustawione na {1} Hz i uruchomione ponownie, więc na chwilę się rozłączy.
+
+Następnie masz {2} s na potwierdzenie, że nadal działa. Bez potwierdzenia TweakHub przywróci je automatycznie. W tym czasie nie wyłączaj komputera.</value>
+  </data>
+  <data name="HidusbfRestoreWarning" xml:space="preserve">
+    <value>TweakHub usunie filtr hidusbf z urządzenia {0}, zachowa pozostałe filtry i uruchomi je ponownie. Urządzenie wróci do własnej częstotliwości.</value>
+  </data>
+  <data name="HidusbfUninstallWarning" xml:space="preserve">
+    <value>TweakHub najpierw usunie filtr hidusbf ze wszystkich urządzeń, także niepodłączonych, i uruchomi ponownie podłączone. Dopiero potem usunie sterownik.
+
+{0}</value>
+  </data>
+  <data name="HidusbfReverted" xml:space="preserve">
+    <value>Częstotliwość nie została potwierdzona, więc TweakHub przywrócił urządzenie.</value>
+  </data>
+  <data name="HidusbfRestart" xml:space="preserve">
+    <value>Uruchom ponownie system Windows, aby dokończyć usuwanie hidusbf.</value>
+  </data>
+  <data name="HidusbfWorking" xml:space="preserve">
+    <value>Trwa operacja…</value>
+  </data>
+  <data name="HidusbfStateNotInstalled" xml:space="preserve">
+    <value>Sterownik: niezainstalowany</value>
+  </data>
+  <data name="HidusbfStateInstalled" xml:space="preserve">
+    <value>Sterownik: zainstalowany, zweryfikowana wersja, która nie modyfikuje systemu Windows</value>
+  </data>
+  <data name="HidusbfStateOther" xml:space="preserve">
+    <value>Sterownik: zainstalowana jest inna wersja hidusbf. TweakHub może ją tylko usunąć.</value>
+  </data>
+  <data name="HidusbfStateBroken" xml:space="preserve">
+    <value>Sterownik: brak, ale niektóre urządzenia nadal go wymagają i mogą nie działać. Wybierz „Odinstaluj sterownik”, aby je naprawić.</value>
+  </data>
+  <data name="HidusbfStateRestartPending" xml:space="preserve">
+    <value>Sterownik: w trakcie usuwania, uruchom ponownie system Windows, aby zakończyć</value>
+  </data>
+  <data name="HidusbfDevices" xml:space="preserve">
+    <value>Urządzenia wejściowe USB:</value>
+  </data>
+  <data name="HidusbfNoDevices" xml:space="preserve">
+    <value>Nie znaleziono urządzeń USB.</value>
+  </data>
+  <data name="HidusbfFilterOn" xml:space="preserve">
+    <value>filtr hidusbf włączony, ustawiona częstotliwość: {0}</value>
+  </data>
+  <data name="HidusbfFilterOff" xml:space="preserve">
+    <value>bez filtra hidusbf</value>
+  </data>
+  <data name="HidusbfNotConnected" xml:space="preserve">
+    <value>niepodłączone</value>
+  </data>
+  <data name="HidusbfNoRates" xml:space="preserve">
+    <value>nieznana lub nieobsługiwana szybkość USB</value>
+  </data>
+  <data name="HidusbfSecurityNote" xml:space="preserve">
+    <value>Ustawiona częstotliwość to żądanie: rzeczywistą zmierz testem odpytywania. Wersja używana przez TweakHub działa z włączonym Secure Boot i integralnością pamięci. Wersje hidusbf wymagające wyłączenia integralności pamięci nie są obsługiwane.</value>
   </data>
 </root>

@@ -975,7 +975,7 @@
     <value>Анализатор опроса геймпадов и HID в браузере через WebHID; точность ограничена таймингом браузера примерно 250 Гц. Установка не нужна. Открывает только официальную страницу.</value>
   </data>
   <data name="DescriptionHidusbf" xml:space="preserve">
-    <value>Разгоняет частоту опроса USB-мышей и контроллеров с помощью драйвера-фильтра. Неподписанные или тестово подписанные драйверы могут блокироваться безопасной загрузкой, целостностью памяти или античитом, а неверная настройка может вывести устройство из строя. Нет файла лицензии. Открывает только официальный репозиторий.</value>
+    <value>Меняет частоту опроса USB-мышей, клавиатур и контроллеров с помощью стороннего драйвера ядра от SweetLow. TweakHub может скачать, проверить, установить и удалить версию, которая не изменяет Windows; античит всё равно может её заблокировать. В файлах нет лицензии, поэтому TweakHub их не распространяет.</value>
   </data>
   <data name="DescriptionBattleBeaver" xml:space="preserve">
     <value>Руководство по разгону контроллеров PlayStation и Xbox на ПК для повышения частоты опроса. Выполняйте только со своим оборудованием и проверьте правила античитов. Открывает только официальную страницу.</value>
@@ -1284,5 +1284,122 @@
   </data>
   <data name="ManagedOpened" xml:space="preserve">
     <value>Открыто: {0}.</value>
+  </data>
+  <data name="HidusbfManage" xml:space="preserve">
+    <value>Настроить</value>
+  </data>
+  <data name="HidusbfTitle" xml:space="preserve">
+    <value>Частота опроса USB (hidusbf)</value>
+  </data>
+  <data name="HidusbfHelp" xml:space="preserve">
+    <value>1. Установите драйвер. 2. Выберите устройство и частоту и примените. 3. Подтвердите, что устройство работает. Каждый шаг можно отменить. Держите под рукой вторую мышь или клавиатуру.</value>
+  </data>
+  <data name="HidusbfRefresh" xml:space="preserve">
+    <value>Обновить</value>
+  </data>
+  <data name="HidusbfInstall" xml:space="preserve">
+    <value>Установить драйвер</value>
+  </data>
+  <data name="HidusbfUninstall" xml:space="preserve">
+    <value>Удалить драйвер</value>
+  </data>
+  <data name="HidusbfDevice" xml:space="preserve">
+    <value>USB-устройство</value>
+  </data>
+  <data name="HidusbfRate" xml:space="preserve">
+    <value>Частота опроса</value>
+  </data>
+  <data name="HidusbfApply" xml:space="preserve">
+    <value>Применить частоту</value>
+  </data>
+  <data name="HidusbfRestore" xml:space="preserve">
+    <value>Восстановить устройство</value>
+  </data>
+  <data name="HidusbfKeep" xml:space="preserve">
+    <value>Устройство работает: оставить частоту ({0} с)</value>
+  </data>
+  <data name="HidusbfRateDefault" xml:space="preserve">
+    <value>по умолчанию для устройства</value>
+  </data>
+  <data name="HidusbfHashMismatch" xml:space="preserve">
+    <value>Файл hidusbf не совпадает с версией, проверенной TweakHub. Ничего не установлено.</value>
+  </data>
+  <data name="HidusbfUnsupported" xml:space="preserve">
+    <value>TweakHub поддерживает hidusbf только в 64-разрядной Windows x86 (x64).</value>
+  </data>
+  <data name="HidusbfNotActive" xml:space="preserve">
+    <value>Устройство не запустилось снова с драйвером hidusbf.</value>
+  </data>
+  <data name="HidusbfFilterRemains" xml:space="preserve">
+    <value>Некоторые устройства ещё используют фильтр hidusbf, поэтому драйвер не удалён:</value>
+  </data>
+  <data name="HidusbfInstallWarning" xml:space="preserve">
+    <value>hidusbf — сторонний драйвер ядра, который TweakHub не сопровождает. Он работает с полным доступом к Windows.
+
+• Античит может заблокировать игру или принять меры к вашей учётной записи.
+• Устройство может перестать отвечать.
+• Новая частота опроса не гарантируется.
+
+TweakHub скачивает версию, которая не изменяет Windows, проверяет её SHA-256 и один раз загружает. Если Windows её отклонит, TweakHub её удалит. На этом шаге устройства не меняются, а безопасная загрузка и целостность памяти остаются как есть.
+
+Источник: {0}</value>
+  </data>
+  <data name="HidusbfApplyWarning" xml:space="preserve">
+    <value>Для {0} будет задано {1} Гц, и устройство перезапустится, поэтому ненадолго отключится.
+
+Затем у вас будет {2} с, чтобы подтвердить, что оно работает. Без подтверждения TweakHub восстановит его автоматически. Не выключайте ПК в это время.</value>
+  </data>
+  <data name="HidusbfRestoreWarning" xml:space="preserve">
+    <value>TweakHub удалит фильтр hidusbf с устройства {0}, сохранит остальные фильтры и перезапустит его. Устройство вернётся к своей частоте.</value>
+  </data>
+  <data name="HidusbfUninstallWarning" xml:space="preserve">
+    <value>Сначала TweakHub удалит фильтр hidusbf со всех устройств, включая неподключённые, и перезапустит подключённые. Только затем он удалит драйвер.
+
+{0}</value>
+  </data>
+  <data name="HidusbfReverted" xml:space="preserve">
+    <value>Частота не подтверждена, поэтому TweakHub восстановил устройство.</value>
+  </data>
+  <data name="HidusbfRestart" xml:space="preserve">
+    <value>Перезагрузите Windows, чтобы завершить удаление hidusbf.</value>
+  </data>
+  <data name="HidusbfWorking" xml:space="preserve">
+    <value>Выполняется…</value>
+  </data>
+  <data name="HidusbfStateNotInstalled" xml:space="preserve">
+    <value>Драйвер: не установлен</value>
+  </data>
+  <data name="HidusbfStateInstalled" xml:space="preserve">
+    <value>Драйвер: установлен, проверенная версия, которая не изменяет Windows</value>
+  </data>
+  <data name="HidusbfStateOther" xml:space="preserve">
+    <value>Драйвер: установлена другая версия hidusbf. TweakHub может только удалить её.</value>
+  </data>
+  <data name="HidusbfStateBroken" xml:space="preserve">
+    <value>Драйвер: отсутствует, но некоторые устройства всё ещё его требуют и могут не работать. Выберите «Удалить драйвер», чтобы исправить их.</value>
+  </data>
+  <data name="HidusbfStateRestartPending" xml:space="preserve">
+    <value>Драйвер: удаляется, перезагрузите Windows для завершения</value>
+  </data>
+  <data name="HidusbfDevices" xml:space="preserve">
+    <value>USB-устройства ввода:</value>
+  </data>
+  <data name="HidusbfNoDevices" xml:space="preserve">
+    <value>USB-устройства не найдены.</value>
+  </data>
+  <data name="HidusbfFilterOn" xml:space="preserve">
+    <value>фильтр hidusbf включён, заданная частота: {0}</value>
+  </data>
+  <data name="HidusbfFilterOff" xml:space="preserve">
+    <value>без фильтра hidusbf</value>
+  </data>
+  <data name="HidusbfNotConnected" xml:space="preserve">
+    <value>не подключено</value>
+  </data>
+  <data name="HidusbfNoRates" xml:space="preserve">
+    <value>скорость USB неизвестна или не поддерживается</value>
+  </data>
+  <data name="HidusbfSecurityNote" xml:space="preserve">
+    <value>Заданная частота — это запрос: реальную измерьте тестом опроса. Версия, которую использует TweakHub, работает с включёнными безопасной загрузкой и целостностью памяти. Версии hidusbf, требующие отключить целостность памяти, не поддерживаются.</value>
   </data>
 </root>

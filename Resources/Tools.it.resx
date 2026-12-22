@@ -975,7 +975,7 @@ Questo potrebbe essere dovuto a permessi insufficienti o al fatto che l'applicaz
     <value>Analizzatore del polling di gamepad e HID nel browser tramite WebHID; la temporizzazione del browser limita la precisione a circa 250 Hz. Non richiede installazioni. Apre solo la pagina ufficiale.</value>
   </data>
   <data name="DescriptionHidusbf" xml:space="preserve">
-    <value>Aumenta il polling rate di mouse e controller USB con un driver filtro. Driver non firmati o con firma di test possono essere bloccati da Avvio protetto, integrità della memoria o anti-cheat, e un'impostazione errata può far smettere di funzionare il dispositivo. Nessun file di licenza. Apre solo il repository ufficiale.</value>
+    <value>Cambia il polling rate di mouse, tastiere e controller USB con un driver kernel di terze parti di SweetLow. TweakHub può scaricare, verificare, installare e rimuovere la sua versione che non modifica Windows; un anti-cheat può comunque bloccarla. I file non contengono una licenza, quindi TweakHub non li ridistribuisce.</value>
   </data>
   <data name="DescriptionBattleBeaver" xml:space="preserve">
     <value>Guida all'overclock dei controller PlayStation e Xbox su PC per un polling rate più alto. Seguila solo con il tuo hardware e verifica le regole degli anti-cheat. Apre solo la pagina ufficiale.</value>
@@ -1284,5 +1284,122 @@ Conferma per avviare il download e l’installazione.</value>
   </data>
   <data name="ManagedOpened" xml:space="preserve">
     <value>{0} aperto.</value>
+  </data>
+  <data name="HidusbfManage" xml:space="preserve">
+    <value>Configura</value>
+  </data>
+  <data name="HidusbfTitle" xml:space="preserve">
+    <value>Polling rate USB (hidusbf)</value>
+  </data>
+  <data name="HidusbfHelp" xml:space="preserve">
+    <value>1. Installa il driver. 2. Scegli un dispositivo e una frequenza, poi applica. 3. Conferma che il dispositivo funziona ancora. Puoi annullare ogni passo. Tieni a portata un secondo mouse o una seconda tastiera.</value>
+  </data>
+  <data name="HidusbfRefresh" xml:space="preserve">
+    <value>Aggiorna</value>
+  </data>
+  <data name="HidusbfInstall" xml:space="preserve">
+    <value>Installa driver</value>
+  </data>
+  <data name="HidusbfUninstall" xml:space="preserve">
+    <value>Disinstalla driver</value>
+  </data>
+  <data name="HidusbfDevice" xml:space="preserve">
+    <value>Dispositivo USB</value>
+  </data>
+  <data name="HidusbfRate" xml:space="preserve">
+    <value>Frequenza di polling</value>
+  </data>
+  <data name="HidusbfApply" xml:space="preserve">
+    <value>Applica frequenza</value>
+  </data>
+  <data name="HidusbfRestore" xml:space="preserve">
+    <value>Ripristina dispositivo</value>
+  </data>
+  <data name="HidusbfKeep" xml:space="preserve">
+    <value>Il dispositivo funziona: mantieni la frequenza ({0} s)</value>
+  </data>
+  <data name="HidusbfRateDefault" xml:space="preserve">
+    <value>predefinita del dispositivo</value>
+  </data>
+  <data name="HidusbfHashMismatch" xml:space="preserve">
+    <value>Il file di hidusbf non corrisponde alla versione verificata da TweakHub. Non è stato installato nulla.</value>
+  </data>
+  <data name="HidusbfUnsupported" xml:space="preserve">
+    <value>TweakHub supporta hidusbf solo su Windows a 64 bit x86 (x64).</value>
+  </data>
+  <data name="HidusbfNotActive" xml:space="preserve">
+    <value>Il dispositivo non si è riavviato con il driver hidusbf.</value>
+  </data>
+  <data name="HidusbfFilterRemains" xml:space="preserve">
+    <value>Alcuni dispositivi usano ancora il filtro hidusbf, quindi il driver non è stato rimosso:</value>
+  </data>
+  <data name="HidusbfInstallWarning" xml:space="preserve">
+    <value>hidusbf è un driver kernel di terze parti che TweakHub non mantiene. Funziona con accesso completo a Windows.
+
+• Un anti-cheat può bloccare un gioco o agire sul tuo account.
+• Un dispositivo può smettere di rispondere.
+• La nuova frequenza di polling non è garantita.
+
+TweakHub scarica la versione che non modifica Windows, ne controlla lo SHA-256 e la carica una volta. Se Windows la rifiuta, TweakHub la rimuove. In questo passo nessun dispositivo cambia, e Avvio protetto e integrità della memoria restano come sono.
+
+Origine: {0}</value>
+  </data>
+  <data name="HidusbfApplyWarning" xml:space="preserve">
+    <value>{0} verrà impostato a {1} Hz e riavviato, quindi si scollegherà per un momento.
+
+Avrai poi {2} secondi per confermare che funziona ancora. Senza conferma TweakHub lo ripristina da solo. Nel frattempo non spegnere il PC.</value>
+  </data>
+  <data name="HidusbfRestoreWarning" xml:space="preserve">
+    <value>TweakHub rimuove il filtro hidusbf da {0}, mantiene gli altri filtri e lo riavvia. Il dispositivo torna alla sua frequenza.</value>
+  </data>
+  <data name="HidusbfUninstallWarning" xml:space="preserve">
+    <value>TweakHub rimuove prima il filtro hidusbf da tutti i dispositivi, anche quelli non collegati, e riavvia quelli collegati. Solo dopo rimuove il driver.
+
+{0}</value>
+  </data>
+  <data name="HidusbfReverted" xml:space="preserve">
+    <value>La frequenza non è stata confermata, quindi TweakHub ha ripristinato il dispositivo.</value>
+  </data>
+  <data name="HidusbfRestart" xml:space="preserve">
+    <value>Riavvia Windows per completare la rimozione di hidusbf.</value>
+  </data>
+  <data name="HidusbfWorking" xml:space="preserve">
+    <value>Operazione in corso…</value>
+  </data>
+  <data name="HidusbfStateNotInstalled" xml:space="preserve">
+    <value>Driver: non installato</value>
+  </data>
+  <data name="HidusbfStateInstalled" xml:space="preserve">
+    <value>Driver: installato, versione verificata che non modifica Windows</value>
+  </data>
+  <data name="HidusbfStateOther" xml:space="preserve">
+    <value>Driver: è installata un'altra versione di hidusbf. TweakHub può solo rimuoverla.</value>
+  </data>
+  <data name="HidusbfStateBroken" xml:space="preserve">
+    <value>Driver: assente, ma alcuni dispositivi lo richiedono ancora e potrebbero non funzionare. Scegli “Disinstalla driver” per ripararli.</value>
+  </data>
+  <data name="HidusbfStateRestartPending" xml:space="preserve">
+    <value>Driver: in rimozione, riavvia Windows per completare</value>
+  </data>
+  <data name="HidusbfDevices" xml:space="preserve">
+    <value>Dispositivi di input USB:</value>
+  </data>
+  <data name="HidusbfNoDevices" xml:space="preserve">
+    <value>Nessun dispositivo USB trovato.</value>
+  </data>
+  <data name="HidusbfFilterOn" xml:space="preserve">
+    <value>filtro hidusbf attivo, frequenza impostata: {0}</value>
+  </data>
+  <data name="HidusbfFilterOff" xml:space="preserve">
+    <value>nessun filtro hidusbf</value>
+  </data>
+  <data name="HidusbfNotConnected" xml:space="preserve">
+    <value>non collegato</value>
+  </data>
+  <data name="HidusbfNoRates" xml:space="preserve">
+    <value>velocità USB sconosciuta o non supportata</value>
+  </data>
+  <data name="HidusbfSecurityNote" xml:space="preserve">
+    <value>La frequenza impostata è una richiesta: misura quella reale con un test di polling. La versione usata da TweakHub funziona con Avvio protetto e integrità della memoria attivi. Le versioni di hidusbf che richiedono di disattivare l'integrità della memoria non sono supportate.</value>
   </data>
 </root>
