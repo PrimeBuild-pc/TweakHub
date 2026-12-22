@@ -9,7 +9,7 @@ namespace TweakHub.Tests;
 
 public class LocalizationTests
 {
-    private static readonly string[] Domains = ["UI", "Tweaks", "Tools", "Scripts", "Security", "Devices", "Maintenance", "Repair"];
+    private static readonly string[] Domains = ["UI", "Tweaks", "Tools", "Scripts", "Security", "Devices", "Maintenance", "Repair", "Cleanup", "Workshop"];
     private static readonly string[] Cultures = ["ru", "zh-CN", "es", "it", "ja", "pl"];
 
     [TestCase("pl-PL", "pl")]
@@ -56,7 +56,7 @@ public class LocalizationTests
         "it/Scripts:PlaybookTypeScript", "it/Scripts:PlaybookTypeTweak", "it/Scripts:PlaybookTypeWinget", "it/Scripts:adobe_hosts_block_Category",
         "it/Scripts:adobe_hosts_unblock_Category", "it/Scripts:gaming_runtimes_Category", "it/Scripts:remove_windows_ai_Category",
         "it/Security:ColumnTrigger", "it/Security:BrowserPreset_privacy", "it/Security:BrowserCategory_privacy",
-        "es/Security:BrowserFlagPreview", "it/Security:BrowserFlagPreview", "it/Security:StartupDriver", "it/Security:StartupIfeo", "it/Tools:CategoryDisplay"
+        "es/Security:BrowserFlagPreview", "it/Security:BrowserFlagPreview", "it/Security:StartupDriver", "it/Security:StartupIfeo", "it/Tools:CategoryDisplay", "Workshop:OperationShort"
     ];
 
     [TestCaseSource(nameof(ResourceCases))]

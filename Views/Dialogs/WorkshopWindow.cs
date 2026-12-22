@@ -31,6 +31,9 @@ internal class WorkshopWindow : Window
         layout.Children.Add(Actions);
         layout.Children.Add(Report);
         Content = layout;
+        // An empty report box looks like a field to fill in.
+        Report.Visibility = Visibility.Collapsed;
+        Report.TextChanged += (_, _) => Report.Visibility = Report.Text.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
     }
 
     protected static string T(string key) => L.Get($"Workshop:{key}");

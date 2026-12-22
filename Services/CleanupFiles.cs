@@ -32,6 +32,7 @@ internal sealed class CleanupPathException(CleanupReason reason) : IOException
 internal static class CleanupFiles
 {
     private const uint ReadAttributes = 0x80;
+    private const uint ListDirectory = 0x1;
     private const uint DeleteAccess = 0x10000;
     private const uint OpenExisting = 3;
     private const uint NoFollow = 0x00200000;
@@ -155,7 +156,7 @@ internal static class CleanupFiles
         return new(id.Volume, id.Low, id.High, basic.Created, basic.Modified, basic.Changed, standard.Length);
     }
 
-    private static LockedDirectories LockPath(string path)
+    internal static LockedDirectories LockPath(string path)
     {
         path = Path.TrimEndingDirectorySeparator(Path.GetFullPath(path));
         var volume = Path.GetPathRoot(path);
@@ -184,7 +185,8 @@ internal static class CleanupFiles
 
     private static SafeFileHandle GuardDirectory(string path)
     {
-        var handle = Open(path, ReadAttributes, FileShare.Read);
+        // Windows ignores the share mode of handles opened only for attributes, so also ask to list the directory.
+        var handle = Open(path, ReadAttributes | ListDirectory, FileShare.Read);
         try
         {
             var attributes = Read<BasicInformation>(handle, FileBasicInfo).Attributes;
@@ -233,7 +235,7 @@ internal static class CleanupFiles
         _ => CleanupReason.Unexpected
     });
 
-    private sealed class LockedDirectories : List<SafeFileHandle>, IDisposable
+    internal sealed class LockedDirectories : List<SafeFileHandle>, IDisposable
     {
         public void Dispose()
         {

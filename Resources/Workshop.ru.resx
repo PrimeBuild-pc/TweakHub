@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="InputTitle" xml:space="preserve"><value>Тесты периферии</value></data>
+  <data name="InputHelp" xml:space="preserve"><value>Клавиатура считывается, только пока это окно активно. Для контроллера выберите его слот XInput. В шаблонах экрана Пробел или щелчок меняет цвет, Esc или правая кнопка мыши — выход.</value></data>
+  <data name="Keyboard" xml:space="preserve"><value>Проверить одновременные нажатия</value></data>
+  <data name="Stop" xml:space="preserve"><value>Остановить</value></data>
+  <data name="Controller" xml:space="preserve"><value>Проверить контроллер XInput</value></data>
+  <data name="Neutral" xml:space="preserve"><value>Измерить центр стиков за 3 с</value></data>
+  <data name="Monitor" xml:space="preserve"><value>Показать шаблоны экрана</value></data>
+  <data name="ShowMotion" xml:space="preserve"><value>Показать тест движения</value></data>
+  <data name="MotionHelp" xml:space="preserve"><value>Следите, оставляет ли движущаяся граница шлейф. Esc или правая кнопка мыши — выход.</value></data>
+  <data name="RenderRate" xml:space="preserve"><value>Оценка отрисовки WPF · {0:N1} обновлений/с</value></data>
+  <data name="DisplayMax" xml:space="preserve"><value>Максимальный режим Windows при этом разрешении · {0}</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Обновить</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>Недоступно</value></data>
+  <data name="KeyboardHelp" xml:space="preserve"><value>Удерживайте несколько клавиш одновременно. Текущее и максимальное число считаются отдельно для каждой клавиатуры. Скан-коды обозначают физические клавиши. Esc останавливает тест.</value></data>
+  <data name="KeyboardResult" xml:space="preserve"><value>{0} · Нажато {1}, максимум {2}&#10;Скан-коды {3}</value></data>
+  <data name="NoController" xml:space="preserve"><value>В этом слоте нет контроллера XInput. Замечено отключений: {0}.</value></data>
+  <data name="ControllerState" xml:space="preserve"><value>Левый X {0:P1}, Y {1:P1} · Правый X {2:P1}, Y {3:P1}&#10;Триггеры {4}/255 и {5}/255 · Кнопки 0x{6:X4}&#10;Замечено отключений: {7}</value></data>
+  <data name="NeutralMeasuring" xml:space="preserve"><value>Идёт измерение. Не трогайте стики. Замеров: {0}. Максимальные отклонения LX {1:P1}, LY {2:P1}, RX {3:P1}, RY {4:P1}.</value></data>
+  <data name="NeutralResult" xml:space="preserve"><value>Тест центра завершён. Замеров: {0}. Максимальные отклонения LX {1:P1}, LY {2:P1}, RX {3:P1}, RY {4:P1}.</value></data>
+  <data name="NeutralRange" xml:space="preserve"><value>Наблюдаемый разброс LX {0:P1}, LY {1:P1}, RX {2:P1}, RY {3:P1}.</value></data>
+  <data name="Stopped" xml:space="preserve"><value>Остановлено. Если сеанс не был завершён, результаты неполные.</value></data>
+  <data name="DisplayMode" xml:space="preserve"><value>Активный режим экрана Windows · {0}</value></data>
+  <data name="MonitorHelp" xml:space="preserve"><value>По сплошным цветам ищите неравномерные участки и застрявшие пиксели. Пробел или щелчок меняет цвет. Esc или правая кнопка мыши — выход.</value></data>
+  <data name="Frames" xml:space="preserve"><value>Сравнить замеры</value></data>
+  <data name="FrameHelp" xml:space="preserve"><value>Импортируйте JSON-замеры CapFrameX до и после одного и того же плейбука. Убедитесь, что сцена и настройки совпадают. Прерванные замеры исключите до импорта.</value></data>
+  <data name="Scene" xml:space="preserve"><value>Игра и сцена</value></data>
+  <data name="FrameSettings" xml:space="preserve"><value>Настройки игры</value></data>
+  <data name="Resolution" xml:space="preserve"><value>Разрешение</value></data>
+  <data name="ImportBefore" xml:space="preserve"><value>Импорт «до»</value></data>
+  <data name="ImportAfter" xml:space="preserve"><value>Импорт «после»</value></data>
+  <data name="Save" xml:space="preserve"><value>Сохранить сравнение</value></data>
+  <data name="ReadFailed" xml:space="preserve"><value>Не удалось прочитать данные. Проверьте доступность источника и повторите попытку.</value></data>
+  <data name="CaptureInvalid" xml:space="preserve"><value>Ошибка импорта. Выберите до 20 файлов JSON CapFrameX с пригодными данными о времени кадра. Предыдущий импорт сохранён.</value></data>
+  <data name="FrameRequired" xml:space="preserve"><value>Укажите сцену, настройки и разрешение и импортируйте хотя бы один набор замеров.</value></data>
+  <data name="Saved" xml:space="preserve"><value>Сравнение для этой версии плейбука сохранено.</value></data>
+  <data name="SaveFailed" xml:space="preserve"><value>Не удалось сохранить данные.</value></data>
+  <data name="Before" xml:space="preserve"><value>До</value></data>
+  <data name="After" xml:space="preserve"><value>После</value></data>
+  <data name="NoData" xml:space="preserve"><value>Нет доступных данных.</value></data>
+  <data name="DifferentProcess" xml:space="preserve"><value>Исполняемый файл в замерах различается или не указан. Сравнивайте значения каждого замера отдельно.</value></data>
+  <data name="DifferentDriver" xml:space="preserve"><value>Версия драйвера GPU в замерах различается или не указана.</value></data>
+  <data name="MoreRuns" xml:space="preserve"><value>Для проверки повторяемости сделайте не менее трёх замеров на каждое условие.</value></data>
+  <data name="DifferentDuration" xml:space="preserve"><value>Длительность замеров отличается более чем на 15 %. Проверьте, нет ли прерванных или несовпадающих замеров.</value></data>
+  <data name="FrameDelta" xml:space="preserve"><value>После минус до, среднее по замерам · {0:+0.00;-0.00;0.00} FPS · p95 {1:+0.00;-0.00;0.00} мс · p99 {2:+0.00;-0.00;0.00} мс</value></data>
+  <data name="FrameRun" xml:space="preserve"><value>Замер {0} · {1:N1} с · кадров: {2:N0} · {3:N2} FPS · p50 {4:N2} мс · p95 {5:N2} мс · p99 {6:N2} мс</value></data>
+  <data name="Diagnostics" xml:space="preserve"><value>Диагностика и история сбоев</value></data>
+  <data name="Incidents" xml:space="preserve"><value>Прочитать историю сбоев</value></data>
+  <data name="Firmware" xml:space="preserve"><value>Прошивка и материнская плата</value></data>
+  <data name="FirmwareSource" xml:space="preserve"><value>Источник · Windows CIM и каталог материнских плат TweakHub.</value></data>
+  <data name="Manual" xml:space="preserve"><value>Открыть руководство производителя</value></data>
+  <data name="IncidentHelp" xml:space="preserve"><value>События Windows и операции TweakHub показаны на общей шкале времени. Соседние записи помогают искать причину. Исходный текст событий и пути не показываются.</value></data>
+  <data name="Range" xml:space="preserve"><value>Период</value></data>
+  <data name="Day" xml:space="preserve"><value>24 часа</value></data>
+  <data name="Week" xml:space="preserve"><value>7 дней</value></data>
+  <data name="Fortnight" xml:space="preserve"><value>14 дней</value></data>
+  <data name="IncidentFilter" xml:space="preserve"><value>Фильтр сбоев</value></data>
+  <data name="AllIncidents" xml:space="preserve"><value>Все типы</value></data>
+  <data name="DiskEvents" xml:space="preserve"><value>Только события дисков</value></data>
+  <data name="DiskHealth" xml:space="preserve"><value>Состояние дисков</value></data>
+  <data name="Marker" xml:space="preserve"><value>Отметить текущее время</value></data>
+  <data name="OpenRepair" xml:space="preserve"><value>Открыть «Диагностику»</value></data>
+  <data name="OpenStorage" xml:space="preserve"><value>Открыть «Системный диск»</value></data>
+  <data name="OpenLinks" xml:space="preserve"><value>Открыть топологию PCIe</value></data>
+  <data name="Reading" xml:space="preserve"><value>Чтение данных…</value></data>
+  <data name="ChannelFailed" xml:space="preserve"><value>{0} · ошибка чтения или доступ запрещён. Доступно событий: {1}.</value></data>
+  <data name="ChannelTruncated" xml:space="preserve"><value>{0} · показаны последние подходящие события: {1}.</value></data>
+  <data name="ChannelCount" xml:space="preserve"><value>{0} · подходящих событий: {1}.</value></data>
+  <data name="EventHang" xml:space="preserve"><value>Зависание приложения</value></data>
+  <data name="EventCrash" xml:space="preserve"><value>Сбой приложения</value></data>
+  <data name="EventHardware" xml:space="preserve"><value>Аппаратное событие</value></data>
+  <data name="EventShutdown" xml:space="preserve"><value>Неожиданное завершение работы</value></data>
+  <data name="EventBugcheck" xml:space="preserve"><value>Критическая ошибка системы</value></data>
+  <data name="EventDisplay" xml:space="preserve"><value>Событие графики</value></data>
+  <data name="EventDisk" xml:space="preserve"><value>Событие накопителя</value></data>
+  <data name="OperationShort" xml:space="preserve"><value>TweakHub · {0} · {1}</value></data>
+  <data name="Succeeded" xml:space="preserve"><value>Успешно</value></data>
+  <data name="Failed" xml:space="preserve"><value>Ошибка</value></data>
+  <data name="OperationLimit" xml:space="preserve"><value>Показаны не более 500 последних операций TweakHub из последних 2 МиБ журнала.</value></data>
+  <data name="OperationUnavailable" xml:space="preserve"><value>Не удалось прочитать журнал операций TweakHub.</value></data>
+  <data name="MarkerUnavailable" xml:space="preserve"><value>Не удалось прочитать локальные отметки на шкале времени.</value></data>
+  <data name="ManualMarker" xml:space="preserve"><value>Отметка пользователя</value></data>
+  <data name="DiskSource" xml:space="preserve"><value>Источник · счётчики надёжности накопителей Windows. Набор полей зависит от поставщика и типа подключения. В истории показаны события накопителей Windows.</value></data>
+  <data name="DiskUnknown" xml:space="preserve"><value>Поставщик хранилища не вернул счётчики надёжности.</value></data>
+  <data name="DiskCounters" xml:space="preserve"><value>Температура {0} · износ {1} · часы работы {2}&#10;Ошибки чтения {3}, неисправленные {5} · ошибки записи {4}, неисправленные {6}</value></data>
+  <data name="Board" xml:space="preserve"><value>Материнская плата · {0} {1} · ревизия {2}</value></data>
+  <data name="Bios" xml:space="preserve"><value>BIOS · {0} · дата {1}</value></data>
+  <data name="FirmwareUnknown" xml:space="preserve"><value>CIM сообщает настроенную частоту памяти. Для состояния XMP, EXPO, режима каналов и ReBAR нужны другие источники.</value></data>
+  <data name="ManualMatch" xml:space="preserve"><value>Совпадение в каталоге · {0}. Сверьте ревизии, указанные в руководстве, с ревизией выше.</value></data>
+  <data name="NoManual" xml:space="preserve"><value>В каталоге нет проверенного руководства производителя для этой модели.</value></data>
+  <data name="Memory" xml:space="preserve"><value>ОЗУ · слот {0} · модуль {1} · настроено {2}</value></data>
+  <data name="History" xml:space="preserve"><value>История изменений</value></data>
+  <data name="HistoryHelp" xml:space="preserve"><value>Журнал аудита показывает недавние операции. Выберите твик реестра с резервной копией, чтобы увидеть исходное, последнее проверенное и текущее значения.</value></data>
+  <data name="HistoryTweak" xml:space="preserve"><value>Твик с резервной копией</value></data>
+  <data name="Undo" xml:space="preserve"><value>Восстановить выбранный твик</value></data>
+  <data name="HistoryState" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="HistoryOwned" xml:space="preserve"><value>Резервная копия и текущее состояние проверены</value></data>
+  <data name="HistoryConflict" xml:space="preserve"><value>Конфликт состояния или владельца. Восстановление здесь недоступно.</value></data>
+  <data name="NoManagedHistory" xml:space="preserve"><value>В этом окне нет твиков реестра с резервной копией.</value></data>
+  <data name="RestartPending" xml:space="preserve"><value>Ожидается перезагрузка</value></data>
+  <data name="RestartRequired" xml:space="preserve"><value>Для изменений этого твика нужна перезагрузка</value></data>
+  <data name="NoRestart" xml:space="preserve"><value>Для этого твика перезагрузка не зафиксирована</value></data>
+  <data name="HistorySetting" xml:space="preserve"><value>{0} · {1}&#10;Исходное {2}&#10;Последнее проверенное {3}&#10;Текущее {4}&#10;</value></data>
+  <data name="ConfirmUndo" xml:space="preserve"><value>Восстановить исходные значения для {0}?</value></data>
+  <data name="Restored" xml:space="preserve"><value>Исходные значения восстановлены и проверены.</value></data>
+  <data name="RestoreFailed" xml:space="preserve"><value>Не удалось проверить восстановление. При ошибке или конфликте резервная копия сохранена.</value></data>
+  <data name="Absent" xml:space="preserve"><value>Значение отсутствует</value></data>
+  <data name="StartupComparison" xml:space="preserve"><value>Сравнение автозагрузки</value></data>
+  <data name="StartupHelp" xml:space="preserve"><value>Сохраните локальный эталон и просканируйте снова, чтобы увидеть изменения. Сравнение выполняется для одного уровня прав. Неполное сканирование может пропустить защищённые записи.</value></data>
+  <data name="StartupScanCompare" xml:space="preserve"><value>Сканировать и сравнить</value></data>
+  <data name="StartupBaseline" xml:space="preserve"><value>Сканировать и сохранить эталон</value></data>
+  <data name="StartupStart" xml:space="preserve"><value>Сохраните эталон или сравните с уже сохранённым.</value></data>
+  <data name="StartupConfirm" xml:space="preserve"><value>Просканировать сейчас и заменить сохранённый эталон для этого уровня прав?</value></data>
+  <data name="StartupSaved" xml:space="preserve"><value>Эталон сохранён · {0:g} · записей: {1}.</value></data>
+  <data name="NoBaseline" xml:space="preserve"><value>Для этого уровня прав нет эталона. Сначала сохраните его.</value></data>
+  <data name="StartupSummary" xml:space="preserve"><value>Эталон {0:g} · текущее {1:g} · изменений: {2}</value></data>
+  <data name="StartupChanged" xml:space="preserve"><value>Изменено</value></data>
+  <data name="StartupRemoved" xml:space="preserve"><value>Нет в текущем сканировании</value></data>
+  <data name="StartupAdded" xml:space="preserve"><value>Добавлено</value></data>
+  <data name="Enabled" xml:space="preserve"><value>Включено</value></data>
+  <data name="Disabled" xml:space="preserve"><value>Отключено</value></data>
+  <data name="GpuSession" xml:space="preserve"><value>Измерение GPU</value></data>
+  <data name="GpuHelp" xml:space="preserve"><value>Во время измерения запустите свою нагрузку. Текущие поколение и ширина PCIe могут меняться под нагрузкой. Доступные показания зависят от драйвера.</value></data>
+  <data name="Start" xml:space="preserve"><value>Начать измерение</value></data>
+  <data name="NoGpuSensors" xml:space="preserve"><value>Нет поддерживаемого источника телеметрии NVIDIA или AMD. Данные Windows об устройстве можно посмотреть в топологии PCIe.</value></data>
+  <data name="GpuReady" xml:space="preserve"><value>Выберите GPU и запустите нагрузку во время измерения.</value></data>
+  <data name="Sampling" xml:space="preserve"><value>Идёт измерение, до 15 замеров. Можно переключиться на свою игру или приложение.</value></data>
+  <data name="GpuDone" xml:space="preserve"><value>Измерение завершено.</value></data>
+  <data name="GpuSamples" xml:space="preserve"><value>Успешных чтений {0}/{1}</value></data>
+  <data name="GpuNvidia" xml:space="preserve"><value>Источник · драйвер NVIDIA через nvidia-smi. Максимальные значения соединения сообщает драйвер.</value></data>
+  <data name="GpuAmd" xml:space="preserve"><value>Источник · AMD ADLX. Эта интеграция сообщает только о соединении PCIe.</value></data>
+  <data name="GpuPeak" xml:space="preserve"><value>Максимальная замеченная температура · {0}</value></data>
+  <data name="GpuSample" xml:space="preserve"><value>{0:T} · нагрузка {1} · {2} · {3} · PCIe Gen {4} ×{5}, макс. Gen {6} ×{7} · {8}</value></data>
+  <data name="GpuNoLimit" xml:space="preserve"><value>О событиях частоты не сообщалось</value></data>
+  <data name="GpuIdle" xml:space="preserve"><value>Простой</value></data>
+  <data name="GpuAppClock" xml:space="preserve"><value>Настройка частоты приложения</value></data>
+  <data name="GpuPower" xml:space="preserve"><value>Программный лимит мощности</value></data>
+  <data name="GpuSlowdown" xml:space="preserve"><value>Аппаратное замедление</value></data>
+  <data name="GpuSync" xml:space="preserve"><value>Синхронный буст</value></data>
+  <data name="GpuThermal" xml:space="preserve"><value>Температурный лимит</value></data>
+  <data name="GpuPowerBrake" xml:space="preserve"><value>Внешнее ограничение мощности</value></data>
+  <data name="GpuDisplayClock" xml:space="preserve"><value>Настройка частоты дисплея</value></data>
+</root>

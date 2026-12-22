@@ -110,7 +110,7 @@
                         </StackPanel>
                     </Button>
                     <Button Content="{loc:Loc UI:ReportReading}" ToolTip="{loc:Loc UI:ReportReadingHint}"
-                            Click="ReportReading_Click" Margin="6,0,0,0" Style="{StaticResource ModernButtonStyle}"/>
+                            Click="ReportReading_Click" Margin="6,0,0,0" Style="{StaticResource SecondaryButtonStyle}"/>
                     <Button Content="{loc:Loc Workshop:GpuSession}" Click="GpuSession_Click"
                             Margin="6,0,0,0" Style="{StaticResource SecondaryButtonStyle}"/>
                     <Button Content="{loc:Loc Workshop:Firmware}" Click="Firmware_Click"
