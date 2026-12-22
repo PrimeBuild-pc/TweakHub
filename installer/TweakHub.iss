@@ -31,6 +31,15 @@ Name: "spanish"; MessagesFile: "compiler:Languages\Spanish.isl"
 Name: "italian"; MessagesFile: "compiler:Languages\Italian.isl"
 Name: "japanese"; MessagesFile: "compiler:Languages\Japanese.isl"
 Name: "polish"; MessagesFile: "compiler:Languages\Polish.isl"
+Name: "french"; MessagesFile: "compiler:Languages\French.isl"
+Name: "german"; MessagesFile: "compiler:Languages\German.isl"
+Name: "hebrew"; MessagesFile: "compiler:Languages\Hebrew.isl"
+Name: "korean"; MessagesFile: "compiler:Languages\Korean.isl"
+Name: "brazilianportuguese"; MessagesFile: "compiler:Languages\BrazilianPortuguese.isl"
+Name: "turkish"; MessagesFile: "compiler:Languages\Turkish.isl"
+Name: "arabic"; MessagesFile: "compiler:Languages\Arabic.isl"
+Name: "hungarian"; MessagesFile: "compiler:Languages\Hungarian.isl"
+Name: "ukrainian"; MessagesFile: "compiler:Languages\Ukrainian.isl"
 
 [CustomMessages]
 english.CreateDesktopIcon=Create a &desktop icon
@@ -61,6 +70,42 @@ polish.CreateDesktopIcon=Utwórz ikonę na &pulpicie
 polish.AdditionalIcons=Dodatkowe ikony:
 polish.LaunchApp=Uruchom {#MyAppName}
 polish.RemoveData=Odinstalowanie TweakHub usuwa ustawienia, playbooki i lokalne kopie zapasowe do przywracania zmian dla tego konta. Przed kontynuowaniem przywróć zmiany w systemie Windows, które chcesz cofnąć, i wyeksportuj dane, które chcesz zachować.
+french.CreateDesktopIcon=Créer une icône sur le &Bureau
+french.AdditionalIcons=Icônes supplémentaires :
+french.LaunchApp=Lancer {#MyAppName}
+french.RemoveData=La désinstallation de TweakHub supprime les paramètres, les playbooks et les sauvegardes d’annulation locales de ce compte. Avant de continuer, restaurez les modifications de Windows que vous voulez annuler et exportez les données à conserver.
+german.CreateDesktopIcon=&Desktopsymbol erstellen
+german.AdditionalIcons=Zusätzliche Symbole:
+german.LaunchApp={#MyAppName} starten
+german.RemoveData=Beim Deinstallieren von TweakHub werden die Einstellungen, Playbooks und lokalen Rückgängig-Sicherungen dieses Kontos gelöscht. Machen Sie vorher die Windows-Änderungen rückgängig, die Sie zurücknehmen möchten, und exportieren Sie alles, was Sie behalten wollen.
+hebrew.CreateDesktopIcon=צור סמל ב&שולחן העבודה
+hebrew.AdditionalIcons=סמלים נוספים:
+hebrew.LaunchApp=הפעל את {#MyAppName}
+hebrew.RemoveData=הסרת TweakHub מוחקת את ההגדרות, ספרי הפעולות וגיבויי הביטול המקומיים של חשבון זה. לפני שתמשיך, שחזר את השינויים ב-Windows שברצונך לבטל וייצא את הנתונים שברצונך לשמור.
+korean.CreateDesktopIcon=바탕 화면 아이콘 만들기(&D)
+korean.AdditionalIcons=추가 아이콘:
+korean.LaunchApp={#MyAppName} 실행
+korean.RemoveData=TweakHub를 제거하면 이 계정의 설정, 플레이북, 로컬 실행 취소 백업이 삭제됩니다. 계속하기 전에 되돌리려는 Windows 변경 사항을 복원하고 보관할 데이터를 내보내세요.
+brazilianportuguese.CreateDesktopIcon=Criar um ícone na &área de trabalho
+brazilianportuguese.AdditionalIcons=Ícones adicionais:
+brazilianportuguese.LaunchApp=Iniciar {#MyAppName}
+brazilianportuguese.RemoveData=Desinstalar o TweakHub exclui as configurações, os playbooks e os backups locais de reversão desta conta. Antes de continuar, reverta as alterações do Windows que quiser desfazer e exporte os dados que quiser manter.
+turkish.CreateDesktopIcon=&Masaüstü simgesi oluştur
+turkish.AdditionalIcons=Ek simgeler:
+turkish.LaunchApp={#MyAppName} uygulamasını başlat
+turkish.RemoveData=TweakHub kaldırıldığında bu hesabın ayarları, playbook’ları ve yerel geri alma yedekleri silinir. Devam etmeden önce geri almak istediğiniz Windows değişikliklerini geri yükleyin ve saklamak istediğiniz verileri dışa aktarın.
+arabic.CreateDesktopIcon=إنشاء أيقونة على &سطح المكتب
+arabic.AdditionalIcons=أيقونات إضافية:
+arabic.LaunchApp=تشغيل {#MyAppName}
+arabic.RemoveData=يؤدي إلغاء تثبيت TweakHub إلى حذف إعدادات هذا الحساب وأدلة الإجراءات ونسخ التراجع الاحتياطية المحلية. قبل المتابعة، استعد تغييرات Windows التي تريد التراجع عنها وصدّر البيانات التي تريد الاحتفاظ بها.
+hungarian.CreateDesktopIcon=Parancsikon létrehozása az &Asztalon
+hungarian.AdditionalIcons=További ikonok:
+hungarian.LaunchApp={#MyAppName} indítása
+hungarian.RemoveData=A TweakHub eltávolítása törli a fiók beállításait, forgatókönyveit és helyi visszavonási mentéseit. A folytatás előtt állítsa vissza a visszavonni kívánt Windows-módosításokat, és exportálja a megtartandó adatokat.
+ukrainian.CreateDesktopIcon=Створити значок на &робочому столі
+ukrainian.AdditionalIcons=Додаткові значки:
+ukrainian.LaunchApp=Запустити {#MyAppName}
+ukrainian.RemoveData=Видалення TweakHub стирає налаштування, плейбуки та локальні резервні копії для скасування змін цього облікового запису. Перш ніж продовжити, відновіть зміни Windows, які хочете скасувати, і експортуйте дані, які хочете зберегти.
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"

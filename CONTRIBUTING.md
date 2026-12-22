@@ -24,13 +24,13 @@ The hardware collector has its own dependency-free checks:
 powershell.exe -NoProfile -File Tests/HardwareCollector.Tests.ps1
 ```
 
-## Translations (seven languages)
+## Translations (twenty languages)
 
-The interface and installer ship in English, Russian, Simplified Chinese, Spanish, Italian, Japanese and Polish (`Localization/Localization.cs` keeps the supported list).
+The interface ships in English, Vietnamese, Traditional Chinese, Simplified Chinese, Russian, French, German, Hebrew, Korean, Spanish, Japanese, Polish, Brazilian Portuguese, Turkish, Arabic, Indonesian, Italian, Persian, Hungarian and Ukrainian (`Localization/Localization.cs` keeps the supported list). Hebrew, Arabic and Persian are right-to-left.
 
-- Strings live in `Resources/<Domain>.resx` (English, the neutral resource) and `Resources/<Domain>.<culture>.resx` for `ru`, `zh-CN`, `es`, `it`, `ja` and `pl`. The domains are `UI`, `Tweaks`, `Tools`, `Scripts`, `Security`, `Devices` and `Maintenance`.
+- Strings live in `Resources/<Domain>.resx` (English, the neutral resource) and `Resources/<Domain>.<culture>.resx` for every other language. The domains are `UI`, `Tweaks`, `Tools`, `Scripts`, `Security`, `Devices`, `Maintenance`, `Repair`, `Cleanup` and `Workshop`.
 - Code reads them with `L.Get("Domain:Key")` (or `L.Format` for placeholders); XAML uses `{loc:Loc Domain:Key}`.
-- A new string must be added to the English file **and to all six translations**. `TweakHub.Tests/LocalizationTests.cs` fails the build when a translation has missing or extra keys, blank values, mismatched `{0}` placeholders or `|` file-filter separators, invisible characters, or English text that is not a name or technical term on the `SameAsEnglish` allow list.
+- A new string must be added to the English file **and to all nineteen translations**. `TweakHub.Tests/LocalizationTests.cs` fails the build when a translation has missing or extra keys, blank values, mismatched `{0}` placeholders or `|` file-filter separators, invisible characters, or English text that is not a name or technical term on the `SameAsEnglish` allow list.
 - Translated text should read like the rest of the app: sentence case, no trailing period on button labels, and product/technical names (for example `WinGet`, `NVMe`) stay in English.
 
 ## Adding an External Tools card
@@ -58,7 +58,7 @@ A tweak that cannot be restored does not belong in the built-in catalogue; put i
 
 - Set `RiskLevel` (1–5) so the risk badge and the risk filter can describe it.
 - `TweakHub.Tests/TweakCatalogueTests.cs` pins the approved list of tweak ids — add the new `Id` there in the same change.
-- Follow the existing naming: `snake_case` ids, localized `Name`/`Description` keys in all seven languages.
+- Follow the existing naming: `snake_case` ids, localized `Name`/`Description` keys in all twenty languages.
 
 ## Reporting a hardware problem
 
