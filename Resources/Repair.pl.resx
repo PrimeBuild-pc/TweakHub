@@ -5,19 +5,13 @@
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="Title" xml:space="preserve"><value>Naprawa</value></data>
-  <data name="Description" xml:space="preserve"><value>Diagnostyka pamięci jądra Windows w trybie tylko do odczytu.</value></data>
-  <data name="Overview" xml:space="preserve"><value>Przegląd pamięci</value></data>
-  <data name="Refresh" xml:space="preserve"><value>Odśwież migawkę</value></data>
-  <data name="Snapshot" xml:space="preserve"><value>Pula niestronicowana {0:N1} MiB · Pula stronicowana {1:N1} MiB · Dostępne {2:N1} MiB · Pamięć zadeklarowana {3:N1} / {4:N1} MiB ({5:N1}%)</value></data>
   <data name="Unavailable" xml:space="preserve"><value>Niedostępne (błąd Windows {0})</value></data>
   <data name="Session" xml:space="preserve"><value>Rejestrowanie puli jądra</value></data>
-  <data name="Instructions" xml:space="preserve"><value>Zacznij, gdy komputer jest bezczynny. Wybierz Rozpocznij obciążenie tuż przed odtworzeniem objawu, a po zakończeniu zadania wybierz Przywróć bezczynność. Przed zatrzymaniem pozostaw komputer bezczynny przez co najmniej minutę. Rejestracja zakończy się po 30 minutach lub po opuszczeniu tej strony. Powtórz z tym samym obciążeniem, aby porównać wyniki.</value></data>
   <data name="Start" xml:space="preserve"><value>Rozpocznij rejestrację</value></data>
   <data name="Mark" xml:space="preserve"><value>Oznacz objaw</value></data>
   <data name="Stop" xml:space="preserve"><value>Zakończ i oceń</value></data>
   <data name="BeginLoad" xml:space="preserve"><value>Rozpocznij obciążenie</value></data>
   <data name="BeginIdle" xml:space="preserve"><value>Przywróć bezczynność</value></data>
-  <data name="Minimum" xml:space="preserve"><value>{0} · pozostało co najmniej {1:N0} s</value></data>
   <data name="Baseline" xml:space="preserve"><value>Bezczynność początkowa</value></data>
   <data name="Workload" xml:space="preserve"><value>Obciążenie</value></data>
   <data name="Recovery" xml:space="preserve"><value>Bezczynność po obciążeniu</value></data>
@@ -42,7 +36,6 @@
   <data name="WprGuide" xml:space="preserve"><value> — Jeśli znacznik jest niejednoznaczny, zarejestruj krótki ślad użycia puli i sprawdź stosy przydziałów w WPA. Zachowaj ślad lokalnie.</value></data>
   <data name="LinkError" xml:space="preserve"><value>Nie udało się otworzyć dokumentacji Microsoft. {0}</value></data>
   <data name="DeviceTitle" xml:space="preserve"><value>Urządzenia i przerwania</value></data>
-  <data name="DeviceInstructions" xml:space="preserve"><value>Zarejestruj krótki pomiar podczas odtwarzania rozłączenia lub zacięcia. Zaznacz moment wystąpienia objawu i porównaj go z próbkami CPU oraz zdarzeniami w dzienniku System. Każda próbka pokazuje procesor z największym łącznym czasem DPC i ISR. Sam pomiar nie wskazuje sterownika odpowiedzialnego za skok.</value></data>
   <data name="DeviceStart" xml:space="preserve"><value>Rozpocznij pomiar urządzeń</value></data>
   <data name="DeviceCapturing" xml:space="preserve"><value>Trwa rejestrowanie. Odtwórz problem i zaznacz moment jego wystąpienia.</value></data>
   <data name="DeviceCancelled" xml:space="preserve"><value>Pomiar anulowano.</value></data>
@@ -55,4 +48,134 @@
   <data name="DeviceEventUnavailable" xml:space="preserve"><value>Nie sprawdzono dziennika System</value></data>
   <data name="DeviceCounters" xml:space="preserve"><value>CPU {0} · Czas DPC {1}% · Czas przerwań {2}% · Przerwania/s {3:N0} · DPC w kolejce/s {4:N0}</value></data>
   <data name="DeviceEvent" xml:space="preserve"><value>Dziennik System · {0} · Zdarzenie {1}</value></data>
+  <data name="Description" xml:space="preserve"><value>Powiedz, co nie działa. TweakHub sprawdzi komputer bez wprowadzania zmian, wyjaśni, co znalazł, i zaproponuje rozwiązanie.</value></data>
+  <data name="Question" xml:space="preserve"><value>Co się dzieje?</value></data>
+  <data name="Symptom_Games" xml:space="preserve"><value>Gry się zacinają lub mają opóźnienia</value></data>
+  <data name="Symptom_Games_Hint" xml:space="preserve"><value>Nagłe spadki, przycięcia lub opóźnione sterowanie</value></data>
+  <data name="Symptom_Crashes" xml:space="preserve"><value>Zawieszenia, awarie lub niebieskie ekrany</value></data>
+  <data name="Symptom_Crashes_Hint" xml:space="preserve"><value>Komputer staje, uruchamia się ponownie lub zamyka programy</value></data>
+  <data name="Symptom_Dropouts" xml:space="preserve"><value>Urządzenie się rozłącza</value></data>
+  <data name="Symptom_Dropouts_Hint" xml:space="preserve"><value>USB, mysz, kontroler lub dźwięk</value></data>
+  <data name="Symptom_Slow" xml:space="preserve"><value>Komputer działa wolno lub brakuje mu pamięci</value></data>
+  <data name="Symptom_Slow_Hint" xml:space="preserve"><value>Wszystko trwa dłużej lub z czasem jest gorzej</value></data>
+  <data name="Symptom_Broken" xml:space="preserve"><value>Windows lub aplikacje zachowują się dziwnie</value></data>
+  <data name="Symptom_Broken_Hint" xml:space="preserve"><value>Uszkodzone pliki, Microsoft Store, menu Start</value></data>
+  <data name="Symptom_Network" xml:space="preserve"><value>Problemy z internetem lub siecią</value></data>
+  <data name="Symptom_Network_Hint" xml:space="preserve"><value>Brak połączenia lub strony się nie otwierają</value></data>
+  <data name="Symptom_Update" xml:space="preserve"><value>Windows Update kończy się błędem</value></data>
+  <data name="Symptom_Update_Hint" xml:space="preserve"><value>Aktualizacje nie pobierają się lub nie instalują</value></data>
+  <data name="Symptom_Features" xml:space="preserve"><value>Drukowanie, OneDrive lub Gaming Services</value></data>
+  <data name="Symptom_Features_Hint" xml:space="preserve"><value>Jedna z tych funkcji przestała działać</value></data>
+  <data name="Symptom_General" xml:space="preserve"><value>Nie wiem: sprawdź wszystko</value></data>
+  <data name="Symptom_General_Hint" xml:space="preserve"><value>Sprawdza wszystko powyżej</value></data>
+  <data name="Back" xml:space="preserve"><value>Wróć do listy problemów</value></data>
+  <data name="Step1" xml:space="preserve"><value>1. Sprawdzenie</value></data>
+  <data name="Step2" xml:space="preserve"><value>2. Co znaleźliśmy</value></data>
+  <data name="Step3" xml:space="preserve"><value>3. Co możesz zrobić</value></data>
+  <data name="Step4" xml:space="preserve"><value>4. Sprawdź ponownie</value></data>
+  <data name="Checking" xml:space="preserve"><value>Trwa sprawdzanie. Nic nie jest zmieniane.</value></data>
+  <data name="CheckCancelled" xml:space="preserve"><value>Sprawdzanie anulowane.</value></data>
+  <data name="CheckAgain" xml:space="preserve"><value>Sprawdź ponownie</value></data>
+  <data name="Found" xml:space="preserve"><value>Co znaleźliśmy</value></data>
+  <data name="SummaryIssues" xml:space="preserve"><value>Punkty do sprawdzenia: {0}.</value></data>
+  <data name="SummaryNone" xml:space="preserve"><value>Te testy nie wykryły problemu. Nie wyklucza to, że istnieje.</value></data>
+  <data name="SummaryNotChecked" xml:space="preserve"><value>Niesprawdzone: {0}.</value></data>
+  <data name="Details" xml:space="preserve"><value>Zebrane dane</value></data>
+  <data name="LastSeen" xml:space="preserve"><value>Liczba wystąpień: {0} · ostatnio {1:g}</value></data>
+  <data name="State_NoIssue" xml:space="preserve"><value>Nie zaobserwowano problemu</value></data>
+  <data name="State_Suspected" xml:space="preserve"><value>Podejrzenie</value></data>
+  <data name="State_Confirmed" xml:space="preserve"><value>Potwierdzone</value></data>
+  <data name="State_NotChecked" xml:space="preserve"><value>Niesprawdzone</value></data>
+  <data name="Check_BlueScreens" xml:space="preserve"><value>Niebieskie ekrany</value></data>
+  <data name="Check_Shutdowns" xml:space="preserve"><value>Nieoczekiwane wyłączenia</value></data>
+  <data name="Check_Hardware" xml:space="preserve"><value>Błędy sprzętowe (WHEA)</value></data>
+  <data name="Check_Display" xml:space="preserve"><value>Resetowania sterownika ekranu</value></data>
+  <data name="Check_AppCrashes" xml:space="preserve"><value>Awarie aplikacji</value></data>
+  <data name="Check_Disks" xml:space="preserve"><value>Stan dysków</value></data>
+  <data name="Check_Devices" xml:space="preserve"><value>Urządzenia z problemami</value></data>
+  <data name="Check_Memory" xml:space="preserve"><value>Pamięć w tej chwili</value></data>
+  <data name="Check_PendingRestart" xml:space="preserve"><value>Oczekujące ponowne uruchomienie</value></data>
+  <data name="Check_FreeSpace" xml:space="preserve"><value>Wolne miejsce na dysku systemowym</value></data>
+  <data name="Check_NetworkLink" xml:space="preserve"><value>Połączenie sieciowe</value></data>
+  <data name="Check_NetworkDns" xml:space="preserve"><value>Rozpoznawanie nazw (DNS)</value></data>
+  <data name="Check_UpdateHistory" xml:space="preserve"><value>Nieudane aktualizacje</value></data>
+  <data name="Check_Services" xml:space="preserve"><value>Wyłączone usługi Windows</value></data>
+  <data name="Find_BlueScreens" xml:space="preserve"><value>System Windows zarejestrował {0} niebieskich ekranów w ciągu ostatnich {1} dni. Zapis nie wskazuje przyczyny.</value></data>
+  <data name="Find_NoBlueScreens" xml:space="preserve"><value>Brak zarejestrowanych niebieskich ekranów w ciągu ostatnich {0} dni.</value></data>
+  <data name="Find_Shutdowns" xml:space="preserve"><value>Nieoczekiwane wyłączenia w ciągu ostatnich {1} dni: {0}. Brak prądu, wymuszone wyłączenie i zawieszenie wyglądają tu tak samo.</value></data>
+  <data name="Find_NoShutdowns" xml:space="preserve"><value>Brak nieoczekiwanych wyłączeń w ciągu ostatnich {0} dni.</value></data>
+  <data name="Find_Hardware" xml:space="preserve"><value>Zdarzenia błędów sprzętowych w ciągu ostatnich {1} dni: {0}. Mogą pochodzić od procesora, pamięci, urządzeń PCIe lub podkręcania.</value></data>
+  <data name="Find_NoHardware" xml:space="preserve"><value>Brak błędów sprzętowych w ciągu ostatnich {0} dni.</value></data>
+  <data name="Find_Display" xml:space="preserve"><value>Sterownik ekranu przestał odpowiadać i został zresetowany {0} razy w ciągu ostatnich {1} dni.</value></data>
+  <data name="Find_NoDisplay" xml:space="preserve"><value>Brak resetowań sterownika ekranu w ciągu ostatnich {0} dni.</value></data>
+  <data name="Find_UpdateHistory" xml:space="preserve"><value>Nieudane instalacje aktualizacji w ciągu ostatnich {1} dni: {0}. Późniejsza próba mogła się udać; kody błędów są w zebranych danych.</value></data>
+  <data name="Find_NoUpdateHistory" xml:space="preserve"><value>Brak nieudanych instalacji aktualizacji w ciągu ostatnich {0} dni.</value></data>
+  <data name="Find_LogTruncated" xml:space="preserve"><value>Dziennik zdarzeń jest zbyt długi, aby przeczytać go w całości, więc nie można tego wykluczyć.</value></data>
+  <data name="Find_NotChecked" xml:space="preserve"><value>Windows nie zwrócił tej informacji (brak uprawnień, niedostępne dane lub przekroczony czas).</value></data>
+  <data name="Find_AppCrashes" xml:space="preserve"><value>Awarie aplikacji w ciągu ostatnich {1} dni: {0}. Zebrane dane wskazują programy.</value></data>
+  <data name="Find_NoAppCrashes" xml:space="preserve"><value>Awarie aplikacji w ciągu ostatnich {1} dni: {0}, w granicach normy.</value></data>
+  <data name="Find_DiskUnhealthy" xml:space="preserve"><value>Dyski zgłaszane przez Windows jako niesprawne: {0}. Najpierw zrób kopię zapasową plików.</value></data>
+  <data name="Find_DiskErrors" xml:space="preserve"><value>Zarejestrowano błędy dysku (zdarzenia w ciągu ostatnich {1} dni: {0} lub nieskorygowane błędy na dysku). Sprawdź kable i zrób kopię zapasową.</value></data>
+  <data name="Find_NoDisks" xml:space="preserve"><value>Windows zgłasza wszystkie dyski jako sprawne, bez błędów dysku w ciągu ostatnich {0} dni.</value></data>
+  <data name="Find_NoDisksNoCounters" xml:space="preserve"><value>Windows zgłasza wszystkie dyski jako sprawne, bez błędów w ciągu ostatnich {0} dni. Nie udało się odczytać szczegółowych liczników.</value></data>
+  <data name="Find_Devices" xml:space="preserve"><value>Urządzenia oznaczone przez Windows kodem problemu: {0}.</value></data>
+  <data name="Find_NoDevices" xml:space="preserve"><value>Żadne podłączone urządzenie nie zgłasza problemu.</value></data>
+  <data name="Find_MemoryFull" xml:space="preserve"><value>Pamięć jest teraz prawie pełna: zatwierdzona {0}%, dostępne {1} MiB. Zamknij programy lub nagraj jej przyrost.</value></data>
+  <data name="Find_PoolLarge" xml:space="preserve"><value>Pamięć jądra jest niezwykle duża (pula niestronicowana: {0} MiB). Jeden odczyt nie dowodzi wycieku: nagraj jej przebieg.</value></data>
+  <data name="Find_NoMemory" xml:space="preserve"><value>Pamięci jest teraz wystarczająco. Powolny przyrost widać dopiero w nagraniu.</value></data>
+  <data name="Find_PendingRestart" xml:space="preserve"><value>Windows czeka na ponowne uruchomienie, aby dokończyć instalację lub zmianę.</value></data>
+  <data name="Find_NoPendingRestart" xml:space="preserve"><value>Nie ma oczekującego ponownego uruchomienia.</value></data>
+  <data name="Find_FreeSpace" xml:space="preserve"><value>Mało miejsca na dysku systemowym: {0} GB wolne ({1}%). Aktualizacje i gry potrzebują miejsca.</value></data>
+  <data name="Find_NoFreeSpace" xml:space="preserve"><value>{0} GB wolnego miejsca na dysku systemowym ({1}%).</value></data>
+  <data name="Find_NetworkLink" xml:space="preserve"><value>Żadna karta sieciowa nie jest połączona. Sprawdź kabel lub Wi-Fi.</value></data>
+  <data name="Find_NoNetworkLink" xml:space="preserve"><value>Karta sieciowa jest połączona.</value></data>
+  <data name="Find_NetworkDns" xml:space="preserve"><value>Jest połączenie, ale nie udało się rozpoznać nazwy testowej. Przyczyną może być serwer DNS, router lub filtr.</value></data>
+  <data name="Find_NoNetworkDns" xml:space="preserve"><value>Nazwa testowa została poprawnie rozpoznana.</value></data>
+  <data name="Find_Services" xml:space="preserve"><value>Potrzebne usługi są wyłączone: {0}. Mogła je wyłączyć optymalizacja lub inne narzędzie.</value></data>
+  <data name="Find_NoServices" xml:space="preserve"><value>Powiązane usługi Windows nie są wyłączone.</value></data>
+  <data name="WhatToDo" xml:space="preserve"><value>Co możesz zrobić</value></data>
+  <data name="SafestFirst" xml:space="preserve"><value>Od najbezpieczniejszych. Nic się nie uruchomi, dopóki nie wybierzesz i nie potwierdzisz.</value></data>
+  <data name="Supported" xml:space="preserve"><value>Sugerowane na podstawie wyników</value></data>
+  <data name="Attempt" xml:space="preserve"><value>Próba: nic ze znalezionych rzeczy na to nie wskazuje</value></data>
+  <data name="Admin" xml:space="preserve"><value>Wymaga administratora</value></data>
+  <data name="NoAdmin" xml:space="preserve"><value>Nie wymaga administratora</value></data>
+  <data name="NeedsRestart" xml:space="preserve"><value>Wymaga ponownego uruchomienia</value></data>
+  <data name="Duration" xml:space="preserve"><value>Do {0} min</value></data>
+  <data name="Undo_NothingChanges" xml:space="preserve"><value>Samo w sobie nic nie zmienia</value></data>
+  <data name="Undo_Partly" xml:space="preserve"><value>Można cofnąć tylko częściowo</value></data>
+  <data name="Undo_No" xml:space="preserve"><value>Nie można cofnąć</value></data>
+  <data name="Open" xml:space="preserve"><value>Otwórz</value></data>
+  <data name="ShowRecording" xml:space="preserve"><value>Pokaż nagrywanie</value></data>
+  <data name="Run" xml:space="preserve"><value>Uruchom…</value></data>
+  <data name="Act_cleanup" xml:space="preserve"><value>Zwolnij miejsce i wyczyść pamięć podręczną shaderów</value></data>
+  <data name="Act_cleanup_What" xml:space="preserve"><value>Otwiera Czyszczenie, gdzie wybierasz, co usunąć. Odbudowa pamięci shaderów może pomóc przy przycięciach.</value></data>
+  <data name="Act_devices" xml:space="preserve"><value>Sprawdź urządzenia i sterowniki</value></data>
+  <data name="Act_devices_What" xml:space="preserve"><value>Otwiera Urządzenia, aby sprawdzić kody problemów, sterowniki i połączenia.</value></data>
+  <data name="Act_power" xml:space="preserve"><value>Sprawdź ustawienia zasilania</value></data>
+  <data name="Act_power_What" xml:space="preserve"><value>Oszczędzanie energii może usypiać porty USB lub obniżać taktowanie.</value></data>
+  <data name="Act_startup" xml:space="preserve"><value>Sprawdź programy startowe</value></data>
+  <data name="Act_startup_What" xml:space="preserve"><value>Programy uruchamiane z Windows zużywają pamięć i procesor.</value></data>
+  <data name="Act_diagnostics" xml:space="preserve"><value>Przejrzyj historię zdarzeń</value></data>
+  <data name="Act_diagnostics_What" xml:space="preserve"><value>Otwiera diagnostykę Workshop z osią czasu błędów i szczegółami dysków.</value></data>
+  <data name="Act_memory" xml:space="preserve"><value>Nagraj pamięć, gdy problem występuje</value></data>
+  <data name="Act_memory_What" xml:space="preserve"><value>Nagrywanie krok po kroku pokazuje, czy pamięć jądra rośnie i pozostaje wysoka.</value></data>
+  <data name="Act_device" xml:space="preserve"><value>Nagraj urządzenia i przerwania, gdy problem występuje</value></data>
+  <data name="Act_device_What" xml:space="preserve"><value>Krótkie przechwytywanie zestawia Twój znacznik z przerwaniami procesora i zdarzeniami urządzeń.</value></data>
+  <data name="Act_restart" xml:space="preserve"><value>Uruchom komputer ponownie</value></data>
+  <data name="Act_restart_What" xml:space="preserve"><value>Zapisz pracę, uruchom ponownie z menu Start i sprawdź jeszcze raz.</value></data>
+  <data name="AfterSuccess" xml:space="preserve"><value>{0}: zakończono bez błędów. To nie dowodzi, że problem zniknął: w razie potrzeby uruchom ponownie i sprawdź jeszcze raz.</value></data>
+  <data name="AfterFailure" xml:space="preserve"><value>{0}: nie zakończono pomyślnie. Zobacz dziennik w Skryptach automatycznych.</value></data>
+  <data name="Change" xml:space="preserve"><value>{0}: {1} → {2}</value></data>
+  <data name="NoChanges" xml:space="preserve"><value>Od poprzedniego sprawdzenia nic się nie zmieniło.</value></data>
+  <data name="Recordings" xml:space="preserve"><value>Zaawansowane nagrywanie</value></data>
+  <data name="RecordingsHere" xml:space="preserve"><value>Nagraj problem, gdy występuje</value></data>
+  <data name="MemoryStep1" xml:space="preserve"><value>Krok 1. Przy bezczynnym komputerze rozpocznij nagrywanie i poczekaj.</value></data>
+  <data name="MemoryStep2" xml:space="preserve"><value>Krok 2. Rozpocznij obciążenie, a potem zrób to, co wywołuje problem.</value></data>
+  <data name="MemoryStep3" xml:space="preserve"><value>Krok 3. Zamknij program, wróć do bezczynności, odczekaj co najmniej minutę i zakończ. Nagrywanie zatrzyma się samo po 30 minutach lub po opuszczeniu strony.</value></data>
+  <data name="Elapsed" xml:space="preserve"><value>{0} · minęło {1} · następny krok za {2:N0} s</value></data>
+  <data name="ElapsedReady" xml:space="preserve"><value>{0} · minęło {1} · możesz przejść dalej</value></data>
+  <data name="DeviceStep1" xml:space="preserve"><value>Krok 1. Rozpocznij przechwytywanie urządzeń. Trwa około 20 sekund.</value></data>
+  <data name="DeviceStep2" xml:space="preserve"><value>Krok 2. Odtwórz rozłączenie lub przycięcie i zaznacz objaw w chwili, gdy wystąpi.</value></data>
+  <data name="DeviceStep3" xml:space="preserve"><value>Krok 3. Porównaj znacznik z wierszami poniżej. Każda próbka pokazuje procesor o najdłuższym czasie DPC i przerwań; nie da się wskazać sterownika odpowiedzialnego za skok.</value></data>
+  <data name="DeviceElapsed" xml:space="preserve"><value>Minęło {0} · zatrzyma się samo, najpóźniej po {1}</value></data>
 </root>

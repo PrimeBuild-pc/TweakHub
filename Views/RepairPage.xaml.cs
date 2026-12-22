@@ -12,11 +12,26 @@ namespace TweakHub.Views;
 
 public partial class RepairPage : Page
 {
+    private static readonly (RepairSymptom Symptom, string Glyph)[] Symptoms =
+    [
+        (RepairSymptom.Games, "\uE7FC"), (RepairSymptom.Crashes, "\uE7BA"), (RepairSymptom.Dropouts, "\uE88E"),
+        (RepairSymptom.Slow, "\uE823"), (RepairSymptom.Broken, "\uE90F"), (RepairSymptom.Network, "\uE774"),
+        (RepairSymptom.Update, "\uE895"), (RepairSymptom.Features, "\uE749"), (RepairSymptom.General, "\uE9D9")
+    ];
+
+    private readonly ObservableCollection<CheckRow> _checks = [];
+    private RepairSymptom? _symptom;
+    private CancellationTokenSource? _check;
+    private RepairFinding[]? _findings;
+    private bool _checkAfterAction;
+
     private void Diagnostics_Click(object sender, RoutedEventArgs e) =>
         new Dialogs.DiagnosticsWorkshopWindow(Window.GetWindow(this), initial: "Diagnostics").ShowDialog();
 
     private readonly DispatcherTimer _timer = new() { Interval = PoolDiagnostics.Interval };
+    private readonly DispatcherTimer _clockTimer = new() { Interval = TimeSpan.FromSeconds(1) };
     private readonly Stopwatch _clock = new();
+    private readonly Stopwatch _deviceClock = new();
     private readonly List<PoolSample> _samples = [];
     private readonly ObservableCollection<TimelineRow> _rows = [];
     private readonly List<DateTimeOffset> _deviceMarkers = [];
@@ -28,25 +43,251 @@ public partial class RepairPage : Page
     public RepairPage()
     {
         InitializeComponent();
+        SymptomCards.ItemsSource = Symptoms.Select(entry => new
+        {
+            entry.Symptom,
+            entry.Glyph,
+            Name = L.Get($"Repair:Symptom_{entry.Symptom}"),
+            Hint = L.Get($"Repair:Symptom_{entry.Symptom}_Hint")
+        }).ToArray();
+        CheckList.ItemsSource = _checks;
         Timeline.ItemsSource = _rows;
         _timer.Tick += (_, _) => TakeSample();
-        Loaded += (_, _) => RefreshOverview();
+        _clockTimer.Tick += (_, _) => ShowElapsed();
+        ShowRecordings();
         Unloaded += (_, _) =>
         {
+            _check?.Cancel();
             Finish();
             _deviceCapture?.Cancel();
         };
     }
 
-    private void Refresh_Click(object sender, RoutedEventArgs e) => RefreshOverview();
-
-    private void RefreshOverview()
+    private async void Symptom_Click(object sender, RoutedEventArgs e)
     {
-        var (counters, error) = PoolDiagnostics.Read();
-        Overview.Text = counters is { } reading
-            ? L.Format("Repair:Snapshot", reading.NonpagedMiB, reading.PagedMiB, reading.AvailableMiB,
-                reading.CommitMiB, reading.CommitLimitMiB, reading.CommitPercent)
-            : L.Format("Repair:Unavailable", error);
+        if ((sender as FrameworkElement)?.Tag is not RepairSymptom symptom) return;
+        _symptom = symptom;
+        _findings = null;
+        _checkAfterAction = false;
+        SymptomTitle.Text = L.Get($"Repair:Symptom_{symptom}");
+        Landing.Visibility = ResultCard.Visibility = FindingsCard.Visibility = ActionsCard.Visibility = Visibility.Collapsed;
+        Flow.Visibility = Visibility.Visible;
+        ShowRecordings();
+        Scroller.ScrollToTop();
+        BackButton.Focus();
+        await RunCheckAsync();
+    }
+
+    private void Back_Click(object sender, RoutedEventArgs e)
+    {
+        _check?.Cancel();
+        _symptom = null;
+        Flow.Visibility = Visibility.Collapsed;
+        Landing.Visibility = Visibility.Visible;
+        ShowRecordings();
+        Scroller.ScrollToTop();
+    }
+
+    private void CancelCheck_Click(object sender, RoutedEventArgs e) => _check?.Cancel();
+
+    private async void CheckAgain_Click(object sender, RoutedEventArgs e) => await RunCheckAsync();
+
+    private async Task RunCheckAsync()
+    {
+        if (_symptom is not { } symptom) return;
+        _check?.Cancel();
+        using var cancellation = new CancellationTokenSource();
+        _check = cancellation;
+        var checks = RepairRules.Checks(symptom);
+        _checks.Clear();
+        foreach (var check in checks) _checks.Add(new(check, L.Get($"Repair:Check_{check}"), "\uE823"));
+        CheckProgress.Maximum = checks.Length;
+        CheckProgress.Value = 0;
+        CheckCard.Visibility = CheckProgress.Visibility = CheckList.Visibility = CancelCheckButton.Visibility = Visibility.Visible;
+        RetryButton.Visibility = FindingsCard.Visibility = ActionsCard.Visibility = Visibility.Collapsed;
+        CheckAgainButton.IsEnabled = false;
+        ShowStep(_checkAfterAction ? Step4 : Step1);
+        Announce(CheckStatus, L.Get("Repair:Checking"));
+
+        try
+        {
+            var progress = new Progress<RepairCheck>(done =>
+            {
+                if (_check != cancellation) return;
+                for (var i = 0; i < _checks.Count; i++)
+                    if (_checks[i].Check == done) _checks[i] = _checks[i] with { Glyph = "\uE73E" };
+                CheckProgress.Value++;
+            });
+            var facts = await RepairCollector.CollectAsync(checks, ((IProgress<RepairCheck>)progress).Report, cancellation.Token);
+            if (_check == cancellation) ShowFindings(symptom, RepairRules.Evaluate(symptom, facts));
+        }
+        catch (OperationCanceledException)
+        {
+            if (_check != cancellation) return;
+            CheckProgress.Visibility = CheckList.Visibility = CancelCheckButton.Visibility = Visibility.Collapsed;
+            RetryButton.Visibility = Visibility.Visible;
+            Announce(CheckStatus, L.Get("Repair:CheckCancelled"));
+        }
+        finally
+        {
+            if (_check == cancellation)
+            {
+                _check = null;
+                CheckAgainButton.IsEnabled = true;
+            }
+        }
+    }
+
+    internal void ShowFindings(RepairSymptom symptom, RepairFinding[] findings)
+    {
+        CheckCard.Visibility = Visibility.Collapsed;
+        if (_checkAfterAction && _findings is { } before)
+        {
+            var changes = RepairRules.Changes(before, findings).Select(change => L.Format("Repair:Change",
+                L.Get($"Repair:Check_{change.Check}"), L.Get($"Repair:State_{change.Before}"), L.Get($"Repair:State_{change.After}"))).ToArray();
+            Changes.Text = changes.Length == 0 ? L.Get("Repair:NoChanges") : string.Join(Environment.NewLine, changes);
+        }
+        _findings = findings;
+
+        FindingList.ItemsSource = findings.OrderBy(finding => finding.State switch
+        {
+            FindingState.Confirmed => 0, FindingState.Suspected => 1, FindingState.NotChecked => 2, _ => 3
+        }).Select(Row).ToArray();
+        var issues = findings.Count(finding => finding.State is FindingState.Confirmed or FindingState.Suspected);
+        var missed = findings.Count(finding => finding.State == FindingState.NotChecked);
+        var summary = issues > 0 ? L.Format("Repair:SummaryIssues", issues) : L.Get("Repair:SummaryNone");
+        if (missed > 0) summary += " " + L.Format("Repair:SummaryNotChecked", missed);
+        FindingsCard.Visibility = Visibility.Visible;
+        Announce(Summary, summary);
+
+        ActionList.ItemsSource = RepairRules.Actions(symptom, findings).Select((action, index) => Row(action, index + 1)).ToArray();
+        ActionsCard.Visibility = Visibility.Visible;
+        ShowStep(_checkAfterAction ? Step4 : Step2);
+    }
+
+    private static object Row(RepairFinding finding)
+    {
+        var title = L.Get($"Repair:Check_{finding.Check}");
+        return new
+        {
+            // CheckIconStyle: "Passed" is a tick, "Failed" a warning badge, weight 3 a red one.
+            Status = finding.State switch { FindingState.NoIssue => "Passed", FindingState.NotChecked => "", _ => "Failed" },
+            Weight = finding.State == FindingState.Confirmed ? 3 : 1,
+            Title = title,
+            State = L.Get($"Repair:State_{finding.State}"),
+            Explanation = L.Format($"Repair:Find_{finding.Key}", finding.Args),
+            When = finding.Last is { } last ? L.Format("Repair:LastSeen", finding.Count, last.LocalDateTime) : "",
+            Evidence = string.Join(Environment.NewLine, finding.Evidence),
+            EvidenceName = $"{L.Get("Repair:Details")}: {title}",
+            EvidenceVisibility = finding.Evidence.Length > 0 ? Visibility.Visible : Visibility.Collapsed
+        };
+    }
+
+    private static object Row(RepairAction action, int number)
+    {
+        var script = action.Kind == RepairActionKind.Script;
+        var key = action.Id.Replace('-', '_');
+        var name = script ? L.Get($"Scripts:{key}_Name") : L.Get($"Repair:Act_{key}");
+        var meta = new List<string>();
+        if (script)
+        {
+            var (administrator, minutes, _) = BuiltInScripts.All[action.Id];
+            meta.Add(L.Get(action.Supported ? "Repair:Supported" : "Repair:Attempt"));
+            meta.Add(L.Get(administrator ? "Repair:Admin" : "Repair:NoAdmin"));
+            if (action.Restart) meta.Add(L.Get("Repair:NeedsRestart"));
+            meta.Add(L.Format("Repair:Duration", minutes));
+            meta.Add(L.Get($"Repair:Undo_{action.Undo}"));
+        }
+        else
+        {
+            if (action.Supported) meta.Add(L.Get("Repair:Supported"));
+            meta.Add(L.Get("Repair:Undo_NothingChanges"));
+        }
+        if (action.Kind == RepairActionKind.Restart) meta.RemoveAt(meta.Count - 1);
+        var button = action.Kind switch
+        {
+            RepairActionKind.Section => L.Get("Repair:Open"),
+            RepairActionKind.Recording => L.Get("Repair:ShowRecording"),
+            RepairActionKind.Script => L.Get("Repair:Run"),
+            _ => ""
+        };
+        return new
+        {
+            Action = action,
+            Number = $"{number}.",
+            Name = name,
+            What = script ? L.Get($"Scripts:{key}_Description") : L.Get($"Repair:Act_{key}_What"),
+            Meta = string.Join(" · ", meta),
+            ButtonText = button,
+            ButtonName = $"{button} {name}",
+            ButtonVisibility = button.Length > 0 ? Visibility.Visible : Visibility.Collapsed
+        };
+    }
+
+    private async void Action_Click(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.Tag is not RepairAction action) return;
+        switch (action.Kind)
+        {
+            case RepairActionKind.Section when action.Id == "diagnostics":
+                Diagnostics_Click(sender, e);
+                break;
+            case RepairActionKind.Section:
+                (Window.GetWindow(this) as MainWindow)?.ShowSection(action.Id);
+                break;
+            case RepairActionKind.Recording:
+                Recordings.IsExpanded = true;
+                Recordings.UpdateLayout();
+                (action.Id == "memory" ? MemoryRecorder : DeviceRecorder).BringIntoView();
+                (action.Id == "memory" ? StartButton : DeviceStartButton).Focus();
+                break;
+            case RepairActionKind.Script:
+                ActionsCard.IsEnabled = false;
+                try
+                {
+                    if (await AutomatedScriptsPage.RunBuiltInAsync(Window.GetWindow(this), action.Id) is not { } succeeded) return;
+                    ShowActionResult(L.Get($"Scripts:{action.Id.Replace('-', '_')}_Name"), succeeded);
+                }
+                finally
+                {
+                    ActionsCard.IsEnabled = true;
+                }
+                break;
+        }
+    }
+
+    internal void ShowActionResult(string name, bool succeeded)
+    {
+        _checkAfterAction = true;
+        Changes.Text = "";
+        ResultCard.Visibility = Visibility.Visible;
+        ShowStep(Step4);
+        Announce(ActionResult, L.Format(succeeded ? "Repair:AfterSuccess" : "Repair:AfterFailure", name));
+        ResultCard.BringIntoView();
+    }
+
+    private void ShowStep(TextBlock current)
+    {
+        foreach (var step in new[] { Step1, Step2, Step3, Step4 })
+            step.FontWeight = step == current ? FontWeights.Bold : FontWeights.Normal;
+    }
+
+    private static void Announce(TextBlock target, string text)
+    {
+        target.Text = text;
+        System.Windows.Automation.Peers.UIElementAutomationPeer.CreatePeerForElement(target)
+            .RaiseAutomationEvent(System.Windows.Automation.Peers.AutomationEvents.LiveRegionChanged);
+    }
+
+    /// <summary>One expander for both recorders: everything on the landing page, only what helps inside a symptom.</summary>
+    private void ShowRecordings()
+    {
+        var memory = _symptom is null or RepairSymptom.Games or RepairSymptom.Slow or RepairSymptom.General || _timer.IsEnabled;
+        var device = _symptom is null or RepairSymptom.Games or RepairSymptom.Dropouts or RepairSymptom.General || _deviceCapture is not null;
+        MemoryRecorder.Visibility = memory ? Visibility.Visible : Visibility.Collapsed;
+        DeviceRecorder.Visibility = device ? Visibility.Visible : Visibility.Collapsed;
+        Recordings.Visibility = memory || device ? Visibility.Visible : Visibility.Collapsed;
+        Recordings.Header = L.Get(_symptom is null ? "Repair:Recordings" : "Repair:RecordingsHere");
     }
 
     private void Start_Click(object sender, RoutedEventArgs e)
@@ -60,6 +301,7 @@ public partial class RepairPage : Page
         NextButton.Visibility = MarkButton.Visibility = StopButton.Visibility = Timeline.Visibility = Visibility.Visible;
         _clock.Restart();
         _timer.Start();
+        _clockTimer.Start();
         TakeSample();
     }
 
@@ -96,14 +338,32 @@ public partial class RepairPage : Page
             ? new(ClockText(elapsed), phase, Number(reading.NonpagedMiB), Number(reading.PagedMiB), Number(reading.AvailableMiB), Number(reading.CommitPercent))
             : new(ClockText(elapsed), phase, L.Format("Repair:Unavailable", error), "–", "–", "–"));
 
-        var elapsedInPhase = elapsed - _samples.First(sample => sample.Phase == _phase).Elapsed;
-        var remaining = PoolDiagnostics.MinimumDuration(_phase) - elapsedInPhase;
         NextButton.Visibility = _phase == PoolPhase.Recovery ? Visibility.Collapsed : Visibility.Visible;
         NextButton.Content = L.Get(_phase == PoolPhase.Baseline ? "Repair:BeginLoad" : "Repair:BeginIdle");
-        NextButton.IsEnabled = remaining <= TimeSpan.Zero;
-        SessionStatus.Text = remaining > TimeSpan.Zero
-            ? L.Format("Repair:Minimum", phase, Math.Ceiling(remaining.TotalSeconds))
-            : phase;
+        ShowElapsed();
+    }
+
+    private TimeSpan PhaseRemaining() => PoolDiagnostics.MinimumDuration(_phase)
+        - (_clock.Elapsed - _samples.First(sample => sample.Phase == _phase).Elapsed);
+
+    private void ShowElapsed()
+    {
+        if (_timer.IsEnabled)
+        {
+            var remaining = PhaseRemaining();
+            var waiting = remaining > TimeSpan.Zero;
+            NextButton.IsEnabled = !waiting;
+            SessionStatus.Text = waiting
+                ? L.Format("Repair:Elapsed", PhaseLabel(_phase), ClockText(_clock.Elapsed), Math.Ceiling(remaining.TotalSeconds))
+                : L.Format("Repair:ElapsedReady", PhaseLabel(_phase), ClockText(_clock.Elapsed));
+            // The last phase has no "next": finishing becomes the main button once it is long enough.
+            StopButton.Style = (Style)FindResource(_phase == PoolPhase.Recovery && !waiting ? "ModernButtonStyle" : "SecondaryButtonStyle");
+            var current = _phase switch { PoolPhase.Baseline => MemoryStep1, PoolPhase.Workload => MemoryStep2, _ => MemoryStep3 };
+            foreach (var step in new[] { MemoryStep1, MemoryStep2, MemoryStep3 })
+                step.FontWeight = step == current ? FontWeights.Bold : FontWeights.Normal;
+        }
+        if (_deviceCapture is not null)
+            DeviceElapsed.Text = L.Format("Repair:DeviceElapsed", ClockText(_deviceClock.Elapsed), ClockText(DeviceDiagnostics.Timeout));
     }
 
     private void Finish()
@@ -111,6 +371,8 @@ public partial class RepairPage : Page
         if (!_timer.IsEnabled) return;
         _timer.Stop();
         _clock.Stop();
+        if (_deviceCapture is null) _clockTimer.Stop();
+        foreach (var step in new[] { MemoryStep1, MemoryStep2, MemoryStep3 }) step.FontWeight = FontWeights.Normal;
 
         var assessment = PoolDiagnostics.Assess(_samples);
         Finding.Text = FindingText(assessment.Finding);
@@ -131,6 +393,7 @@ public partial class RepairPage : Page
 
         StartButton.IsEnabled = DeviceStartButton.IsEnabled = true;
         NextButton.Visibility = MarkButton.Visibility = StopButton.Visibility = Visibility.Collapsed;
+        ShowRecordings();
     }
 
     private void AddRow(TimelineRow row)
@@ -155,7 +418,12 @@ public partial class RepairPage : Page
         _deviceCapture = cancellation;
         _deviceMarkers.Clear();
         StartButton.IsEnabled = DeviceStartButton.IsEnabled = false;
-        DeviceMarkButton.IsEnabled = DeviceCancelButton.IsEnabled = true;
+        DeviceMarkButton.Visibility = DeviceCancelButton.Visibility = Visibility.Visible;
+        DeviceStartButton.Visibility = Visibility.Collapsed;
+        DeviceStep2.FontWeight = FontWeights.Bold;
+        _deviceClock.Restart();
+        _clockTimer.Start();
+        ShowElapsed();
         DeviceTimeline.ItemsSource = null;
         DeviceTimeline.Visibility = Visibility.Collapsed;
         DeviceStatus.Text = L.Get("Repair:DeviceCapturing");
@@ -178,7 +446,12 @@ public partial class RepairPage : Page
         {
             _deviceCapture = null;
             StartButton.IsEnabled = DeviceStartButton.IsEnabled = true;
-            DeviceMarkButton.IsEnabled = DeviceCancelButton.IsEnabled = false;
+            DeviceMarkButton.Visibility = DeviceCancelButton.Visibility = Visibility.Collapsed;
+            DeviceStartButton.Visibility = Visibility.Visible;
+            DeviceStep2.FontWeight = FontWeights.Normal;
+            DeviceElapsed.Text = "";
+            if (!_timer.IsEnabled) _clockTimer.Stop();
+            ShowRecordings();
         }
     }
 
@@ -223,5 +496,6 @@ public partial class RepairPage : Page
         }
     }
 
+    private sealed record CheckRow(RepairCheck Check, string Name, string Glyph);
     private sealed record TimelineRow(string Time, string Phase, string Nonpaged, string Paged, string Available, string Commit);
 }
