@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -58,7 +58,7 @@
     <value>無法開啟</value>
   </data>
   <data name="RequiresAdministrator" xml:space="preserve">
-    <value>需要管理員權限</value>
+    <value>需要系統管理員權限</value>
   </data>
   <data name="FixConfirmTitle" xml:space="preserve">
     <value>套用修復？</value>
@@ -66,7 +66,7 @@
   <data name="FixConfirmMessage" xml:space="preserve">
     <value>{0}
 
-TweakHub 將以管理員身份執行此命令：
+TweakHub 將以系統管理員身份執行此命令：
 
 {1}</value>
   </data>
@@ -121,7 +121,7 @@ TweakHub 將以管理員身份執行此命令：
     <value>使用者帳戶控制</value>
   </data>
   <data name="CheckUacPassed" xml:space="preserve">
-    <value>套用以管理員身份進行更改前必須先征求同意。</value>
+    <value>套用以系統管理員身份進行更改前必須先征求同意。</value>
   </data>
   <data name="CheckUacFailed" xml:space="preserve">
     <value>UAC 已關閉或無需詢問即可提升權限：任何套用都能悄悄獲得完全控制。</value>
@@ -142,10 +142,10 @@ TweakHub 將以管理員身份執行此命令：
     <value>無法讀取更新歷史記錄。</value>
   </data>
   <data name="CheckSmb1" xml:space="preserve">
-    <value>SMBv1 協議</value>
+    <value>SMBv1 通訊協定</value>
   </data>
   <data name="CheckSmb1Passed" xml:space="preserve">
-    <value>過時的 SMBv1 檔案共享協議已停用。</value>
+    <value>過時的 SMBv1 檔案共享通訊協定已停用。</value>
   </data>
   <data name="CheckSmb1Failed" xml:space="preserve">
     <value>SMBv1 已啟用。它曾被 WannaCry 等勒索軟體利用。</value>
@@ -196,7 +196,7 @@ TweakHub 將以管理員身份執行此命令：
     <value>核心隔離可保護核心免受惡意驅動程式侵害。</value>
   </data>
   <data name="CheckMemoryIntegrityFailed" xml:space="preserve">
-    <value>記憶體完整性已關閉。請在檢查驅動程式相容性后從 Windows 安全中心啟用；可能會略微降低遊戲性能。</value>
+    <value>記憶體完整性已關閉。請在檢查驅動程式相容性後從 Windows 安全中心啟用；可能會略微降低遊戲效能。</value>
   </data>
   <data name="CheckMemoryIntegrityUnknown" xml:space="preserve">
     <value>無法讀取記憶體完整性狀態。</value>
@@ -274,16 +274,16 @@ TweakHub 將以管理員身份執行此命令：
     <value>要重新啟動以進行脫機掃描嗎？</value>
   </data>
   <data name="OfflineConfirmMessage" xml:space="preserve">
-    <value>Microsoft Defender 脫機版會立即重新啟動電腦，并在 Windows 啟動前掃描約 15 分鐘。它能發現在 Windows 執行時隱藏的 rootkit。請先儲存工作。</value>
+    <value>Microsoft Defender 脫機版會立即重新啟動電腦，並在 Windows 啟動前掃描約 15 分鐘。它能發現在 Windows 執行時隱藏的 rootkit。請先儲存工作。</value>
   </data>
   <data name="SafetyScannerTitle" xml:space="preserve">
     <value>Microsoft Safety Scanner</value>
   </data>
   <data name="SafetyScannerDescription" xml:space="preserve">
-    <value>來自 Microsoft 的第二意見。TweakHub 從 Microsoft 下載它，驗證數字簽名后以僅檢測模式啟動，因此不會刪除任何檔案。</value>
+    <value>來自 Microsoft 的第二意見。TweakHub 從 Microsoft 下載它，驗證數字簽名後以僅檢測模式啟動，因此不會刪除任何檔案。</value>
   </data>
   <data name="SafetyScannerRun" xml:space="preserve">
-    <value>下載并執行</value>
+    <value>下載並執行</value>
   </data>
   <data name="SafetyScannerDownloading" xml:space="preserve">
     <value>正在下載 Microsoft Safety Scanner… {0}%</value>
@@ -322,7 +322,7 @@ TweakHub 將以管理員身份執行此命令：
     <value>將檔案拖到此處</value>
   </data>
   <data name="FileDropHint" xml:space="preserve">
-    <value>TweakHub 會在本機計算哈希并檢查數字簽名，不會上傳任何內容。</value>
+    <value>TweakHub 會在本機計算哈希並檢查數字簽名，不會上傳任何內容。</value>
   </data>
   <data name="Browse" xml:space="preserve">
     <value>瀏覽…</value>
@@ -361,7 +361,7 @@ TweakHub 將以管理員身份執行此命令：
     <value>未簽名</value>
   </data>
   <data name="SignatureNotApplicable" xml:space="preserve">
-    <value>不適用于此檔案類型</value>
+    <value>不適用於此檔案類型</value>
   </data>
   <data name="SignatureUnknown" xml:space="preserve">
     <value>無法驗證</value>
@@ -421,7 +421,7 @@ TweakHub 將以管理員身份執行此命令：
     <value>掃描</value>
   </data>
   <data name="SystemScanElevated" xml:space="preserve">
-    <value>以管理員身份掃描</value>
+    <value>以系統管理員身份掃描</value>
   </data>
   <data name="SystemScanElevatedHint" xml:space="preserve">
     <value>同時顯示系統處理程序和提升權限處理程序的檔案路徑。</value>
@@ -430,10 +430,10 @@ TweakHub 將以管理員身份執行此命令：
     <value>正在收集連接、啟動項和簽名…</value>
   </data>
   <data name="SystemScannedPartial" xml:space="preserve">
-    <value>掃描于 {0}。系統處理程序的路徑需要以管理員身份掃描。</value>
+    <value>掃描於 {0}。系統處理程序的路徑需要以系統管理員身份掃描。</value>
   </data>
   <data name="SystemScannedElevated" xml:space="preserve">
-    <value>已于 {0} 以管理員身份掃描。</value>
+    <value>已於 {0} 以系統管理員身份掃描。</value>
   </data>
   <data name="SystemScanFailed" xml:space="preserve">
     <value>無法完成掃描：{0}</value>
@@ -460,7 +460,7 @@ TweakHub 將以管理員身份執行此命令：
     <value>連接最多的處理程序</value>
   </data>
   <data name="ChartFilterHint" xml:space="preserve">
-    <value>選擇條形可篩選列表；再次選擇可清除篩選。</value>
+    <value>選擇條形可篩選清單；再次選擇可清除篩選。</value>
   </data>
   <data name="ChartEstablished" xml:space="preserve">
     <value>{0} 個活動</value>
@@ -484,7 +484,7 @@ TweakHub 將以管理員身份執行此命令：
     <value>處理程序</value>
   </data>
   <data name="ColumnProtocol" xml:space="preserve">
-    <value>協議</value>
+    <value>通訊協定</value>
   </data>
   <data name="ColumnLocal" xml:space="preserve">
     <value>本機地址</value>
@@ -496,7 +496,7 @@ TweakHub 將以管理員身份執行此命令：
     <value>狀態</value>
   </data>
   <data name="ColumnSigner" xml:space="preserve">
-    <value>發布者</value>
+    <value>發佈者</value>
   </data>
   <data name="ColumnName" xml:space="preserve">
     <value>名稱</value>
@@ -532,7 +532,7 @@ TweakHub 將以管理員身份執行此命令：
     <value>分析檔案</value>
   </data>
   <data name="PathUnavailable" xml:space="preserve">
-    <value>無法獲取檔案路徑。請嘗試以管理員身份掃描。</value>
+    <value>無法獲取檔案路徑。請嘗試以系統管理員身份掃描。</value>
   </data>
   <data name="StartupTitle" xml:space="preserve">
     <value>自動啟動與持久化</value>
@@ -565,7 +565,7 @@ TweakHub 將以管理員身份執行此命令：
     <value>檢查</value>
   </data>
   <data name="PasswordSafe" xml:space="preserve">
-    <value>未在已知泄露中找到。請僅用于一個帳戶并保持足夠長度。</value>
+    <value>未在已知泄露中找到。請僅用於一個帳戶並保持足夠長度。</value>
   </data>
   <data name="PasswordBreached" xml:space="preserve">
     <value>在資料泄露中出現 {0} 次。請在所有使用它的地方更改。</value>
@@ -577,7 +577,7 @@ TweakHub 將以管理員身份執行此命令：
     <value>過濾 DNS 與 Pi-hole</value>
   </data>
   <data name="DnsDescription" xml:space="preserve">
-    <value>在所有已連接的適配器上使用可攔截惡意軟體或跟蹤器的 DNS 服務，或你的 Pi-hole。原始設定會被儲存并可恢復。</value>
+    <value>在所有已連接的介面卡上使用可攔截惡意軟體或跟蹤器的 DNS 服務，或你的 Pi-hole。原始設定會被儲存並可恢復。</value>
   </data>
   <data name="DnsAutomatic" xml:space="preserve">
     <value>自動 (DHCP)</value>
@@ -622,13 +622,13 @@ TweakHub 將以管理員身份執行此命令：
     <value>請輸入 1 到 4 個有效的 IPv4 或 IPv6 地址，用逗號分隔。</value>
   </data>
   <data name="DnsNoAdapters" xml:space="preserve">
-    <value>未找到帶網關的已連接網路適配器。</value>
+    <value>未找到帶網關的已連接網路介面卡。</value>
   </data>
   <data name="DnsConfirmTitle" xml:space="preserve">
     <value>更改 DNS 伺服器？</value>
   </data>
   <data name="DnsConfirmMessage" xml:space="preserve">
-    <value>適配器：{0}
+    <value>介面卡：{0}
 新 DNS：{1}
 
 首次更改時會儲存目前設定，以便恢復。</value>
@@ -637,19 +637,19 @@ TweakHub 將以管理員身份執行此命令：
     <value>路由器可能仍會分發繞過 Pi-hole 的 IPv6 DNS 伺服器。請先測試伺服器：如果無法訪問，在恢復之前網站將無法載入。</value>
   </data>
   <data name="DnsApplied" xml:space="preserve">
-    <value>已更新 DNS 伺服器并清除 DNS 快取。</value>
+    <value>已更新 DNS 伺服器並清除 DNS 快取。</value>
   </data>
   <data name="DnsRestored" xml:space="preserve">
     <value>已恢復原始 DNS 設定。</value>
   </data>
   <data name="DnsAdapterChanged" xml:space="preserve">
-    <value>網路適配器已更改。請重新整理列表后重試。</value>
+    <value>網路介面卡已更改。請重新整理清單後重試。</value>
   </data>
   <data name="DnsBackupUnusable" xml:space="preserve">
-    <value>無法將已儲存的 DNS 設定與目前適配器匹配。備份已保留。</value>
+    <value>無法將已儲存的 DNS 設定與目前介面卡匹配。備份已保留。</value>
   </data>
   <data name="DnsRestorePartial" xml:space="preserve">
-    <value>已恢復可用適配器的 DNS 設定。其余記錄已保留在備份中。</value>
+    <value>已恢復可用介面卡的 DNS 設定。其余記錄已保留在備份中。</value>
   </data>
   <data name="DnsFailed" xml:space="preserve">
     <value>DNS 更改失敗：{0}</value>
@@ -658,22 +658,22 @@ TweakHub 將以管理員身份執行此命令：
     <value>刪除你的帳戶</value>
   </data>
   <data name="AccountsDescription" xml:space="preserve">
-    <value>來自 JustDeleteMe 目錄（MIT）的數百個服務帳戶刪除頁面直達連結。僅在你請求時才從 GitHub 下載列表。</value>
+    <value>來自 JustDeleteMe 目錄（MIT）的數百個服務帳戶刪除頁面直達連結。僅在你請求時才從 GitHub 下載清單。</value>
   </data>
   <data name="AccountsLoad" xml:space="preserve">
-    <value>下載列表</value>
+    <value>下載清單</value>
   </data>
   <data name="AccountsUpdate" xml:space="preserve">
-    <value>更新列表</value>
+    <value>更新清單</value>
   </data>
   <data name="AccountsDownloading" xml:space="preserve">
-    <value>正在下載 JustDeleteMe 列表…</value>
+    <value>正在下載 JustDeleteMe 清單…</value>
   </data>
   <data name="AccountsLoaded" xml:space="preserve">
     <value>共 {0} 個服務。</value>
   </data>
   <data name="AccountsInvalidData" xml:space="preserve">
-    <value>下載的列表無效。</value>
+    <value>下載的清單無效。</value>
   </data>
   <data name="AccountsDifficulty" xml:space="preserve">
     <value>刪除難度</value>
@@ -709,7 +709,7 @@ TweakHub 將以管理員身份執行此命令：
     <value>檔案元資料</value>
   </data>
   <data name="MetadataDescription" xml:space="preserve">
-    <value>照片和文檔可能泄露 GPS 位置、設備、作者和軟體資訊。ExifTool 會在本機讀取并刪除這些元資料。</value>
+    <value>照片和文檔可能泄露 GPS 位置、裝置、作者和軟體資訊。ExifTool 會在本機讀取並刪除這些元資料。</value>
   </data>
   <data name="MetadataInstall" xml:space="preserve">
     <value>安裝 ExifTool</value>
@@ -730,25 +730,25 @@ TweakHub 將以管理員身份執行此命令：
     <value>刪除所有元資料？</value>
   </data>
   <data name="MetadataRemoveMessage" xml:space="preserve">
-    <value>將從 {0} 中刪除所有可寫元資料。ExifTool 會在檔案旁保留一個帶 _original 后綴的原始副本。</value>
+    <value>將從 {0} 中刪除所有可寫元資料。ExifTool 會在檔案旁保留一個帶 _original 後綴的原始副本。</value>
   </data>
   <data name="MetadataRemoved" xml:space="preserve">
     <value>原始檔案已儲存為 {0}。</value>
   </data>
   <data name="MetadataSummary" xml:space="preserve">
-    <value>{0}：{1} 個標簽，其中 {2} 個可能敏感。</value>
+    <value>{0}：{1} 個分頁，其中 {2} 個可能敏感。</value>
   </data>
   <data name="MetadataFailed" xml:space="preserve">
     <value>無法處理元資料：{0}</value>
   </data>
   <data name="MetadataSensitive" xml:space="preserve">
-    <value>可能泄露位置、身份或設備</value>
+    <value>可能泄露位置、身份或裝置</value>
   </data>
   <data name="MetadataGroup" xml:space="preserve">
     <value>組</value>
   </data>
   <data name="MetadataTag" xml:space="preserve">
-    <value>標簽</value>
+    <value>分頁</value>
   </data>
   <data name="MetadataValue" xml:space="preserve">
     <value>值</value>
@@ -784,10 +784,10 @@ TweakHub 將以管理員身份執行此命令：
     <value>強制組策略</value>
   </data>
   <data name="PoliciesDescription" xml:space="preserve">
-    <value>HKLM 和 HKCU\SOFTWARE\Policies 下的值會覆蓋 Windows 設定，常在使用其他最佳化工具后殘留。重設某個區域即可把控制權還給 Windows：TweakHub 刪除這些值、保留備份并可復原。</value>
+    <value>HKLM 和 HKCU\SOFTWARE\Policies 下的值會覆蓋 Windows 設定，常在使用其他最佳化工具後殘留。重設某個區域即可把控制權還給 Windows：TweakHub 刪除這些值、保留備份並可復原。</value>
   </data>
   <data name="PoliciesManagedWarning" xml:space="preserve">
-    <value>此電腦已加入域或由組織管理 (MDM)：其策略會在下次同步時恢復。未經管理員同意請勿重設。</value>
+    <value>此電腦已加入域或由組織管理 (MDM)：其策略會在下次同步時恢復。未經系統管理員同意請勿重設。</value>
   </data>
   <data name="PoliciesCategorySummary" xml:space="preserve">
     <value>{0} 個值 · {1} 個可重設 · {2} 個可復原</value>
@@ -813,10 +813,10 @@ TweakHub 將以管理員身份執行此命令：
 {2}</value>
   </data>
   <data name="PoliciesFailed" xml:space="preserve">
-    <value>并非所有值都已更改（是否拒絕了管理員提示？）。沒有留下半途的修改：已更改的值已恢復。</value>
+    <value>並非所有值都已更改（是否拒絕了系統管理員提示？）。沒有留下半途的修改：已更改的值已恢復。</value>
   </data>
   <data name="PoliciesOwnedNote" xml:space="preserve">
-    <value>標記為 [TweakHub] 的值屬于 TweakHub 調整，不在此處重設：請在 Registry Tweaks 中復原。</value>
+    <value>標記為 [TweakHub] 的值屬於 TweakHub 調整，不在此處重設：請在 Registry Tweaks 中復原。</value>
   </data>
   <data name="PoliciesShowValues" xml:space="preserve">
     <value>顯示此區域的值</value>
@@ -825,7 +825,7 @@ TweakHub 將以管理員身份執行此命令：
     <value>啟動項</value>
   </data>
   <data name="StartupPageDescription" xml:space="preserve">
-    <value>隨 Windows 或登入時啟動的所有內容：Run 鍵、啟動資料夾、計劃任務、服務、驅動程式、資源管理器擴展、劫持點和 WMI 訂閱。刪除條目前會先備份，之后可以還原。</value>
+    <value>隨 Windows 或登入時啟動的所有內容：Run 鍵、啟動資料夾、計劃任務、服務、驅動程式、資源管理器擴充、劫持點和 WMI 訂閱。刪除條目前會先備份，之後可以還原。</value>
   </data>
   <data name="StartupMovedDescription" xml:space="preserve">
     <value>啟動項、計劃任務和服務有單獨的頁面，可停用、刪除和還原。</value>
@@ -834,10 +834,10 @@ TweakHub 將以管理員身份執行此命令：
     <value>開啟啟動項</value>
   </data>
   <data name="StartupScanElevatedHint" xml:space="preserve">
-    <value>同時列出僅管理員可讀取的任務、訂閱和登錄檔項。</value>
+    <value>同時列出僅系統管理員可讀取的任務、訂閱和登錄檔項。</value>
   </data>
   <data name="StartupScannedPartial" xml:space="preserve">
-    <value>掃描于 {0}。部分任務和 WMI 訂閱需要以管理員身份掃描。</value>
+    <value>掃描於 {0}。部分任務和 WMI 訂閱需要以系統管理員身份掃描。</value>
   </data>
   <data name="StartupPolicyRun" xml:space="preserve">
     <value>Run（策略）</value>
@@ -849,10 +849,10 @@ TweakHub 將以管理員身份執行此命令：
     <value>驅動程式</value>
   </data>
   <data name="StartupShellEx" xml:space="preserve">
-    <value>資源管理器擴展</value>
+    <value>資源管理器擴充</value>
   </data>
   <data name="StartupIfeo" xml:space="preserve">
-    <value>調試器 (IFEO)</value>
+    <value>偵錯工具 (IFEO)</value>
   </data>
   <data name="StartupAppInit" xml:space="preserve">
     <value>AppInit DLL</value>
@@ -969,13 +969,13 @@ TweakHub 將以管理員身份執行此命令：
     <value>刪除「{0}」？會先儲存備份，可在「已刪除的條目」中還原。</value>
   </data>
   <data name="StartupDeleteServiceConfirm" xml:space="preserve">
-    <value>刪除服務「{0}」？通常停用即可。如果服務正在執行，會先將其停止；但如果有其他正在執行的服務依賴它，則不會停止也不會刪除。會先備份其登錄檔項；還原的服務需重新啟動后才會恢復。</value>
+    <value>刪除服務「{0}」？通常停用即可。如果服務正在執行，會先將其停止；但如果有其他正在執行的服務依賴它，則不會停止也不會刪除。會先備份其登錄檔項；還原的服務需重新啟動後才會恢復。</value>
   </data>
   <data name="StartupDeleteFailedTitle" xml:space="preserve">
     <value>未刪除條目</value>
   </data>
   <data name="StartupDeleted" xml:space="preserve">
-    <value>已刪除「{0}」。備份位于「已刪除的條目」。</value>
+    <value>已刪除「{0}」。備份位於「已刪除的條目」。</value>
   </data>
   <data name="StartupBackupsTitle" xml:space="preserve">
     <value>已刪除的條目 ({0})</value>
@@ -987,10 +987,10 @@ TweakHub 將以管理員身份執行此命令：
     <value>未還原條目</value>
   </data>
   <data name="StartupRestored" xml:space="preserve">
-    <value>已還原「{0}」。請重新掃描以在列表中檢視。</value>
+    <value>已還原「{0}」。請重新掃描以在清單中檢視。</value>
   </data>
   <data name="StartupRestoredService" xml:space="preserve">
-    <value>已還原「{0}」。服務將在重新啟動后恢復；請重新掃描檢視。</value>
+    <value>已還原「{0}」。服務將在重新啟動後恢復；請重新掃描檢視。</value>
   </data>
   <data name="StartupJumpToEntry" xml:space="preserve">
     <value>開啟位置（登錄檔、資料夾或任務計劃程式）</value>
@@ -999,7 +999,7 @@ TweakHub 將以管理員身份執行此命令：
     <value>檔案屬性</value>
   </data>
   <data name="StartupProtectedDriver" xml:space="preserve">
-    <value>此處驅動程式為只讀。</value>
+    <value>此處驅動程式為唯讀。</value>
   </data>
   <data name="StartupProtectedWinlogon" xml:space="preserve">
     <value>刪除登入 shell 可能導致 Windows 沒有桌面：請在登錄檔編輯器中修正該值。</value>
@@ -1017,7 +1017,7 @@ TweakHub 將以管理員身份執行此命令：
     <value>已設定，未執行</value>
   </data>
   <data name="DeviceGuardLocked" xml:space="preserve">
-    <value>開啟并使用 UEFI 鎖定</value>
+    <value>開啟並使用 UEFI 鎖定</value>
   </data>
   <data name="DeviceGuardUnlocked" xml:space="preserve">
     <value>開啟，未使用 UEFI 鎖定</value>
@@ -1036,7 +1036,7 @@ TweakHub 將以管理員身份執行此命令：
     <value>進階可選功能。Windows 防火牆會阻止除 Windows 必要服務和你允許的套用之外的所有出站連接。它可以阻止未知程式 (例如資訊竊取木馬) 直接發送資料。Windows 阻止套用時不會提示，請檢視「最近阻止」。</value>
   </data>
   <data name="OutboundLimits" xml:space="preserve">
-    <value>限制: 它不能阻止所有惡意軟體。以管理員身份執行的惡意軟體可以更改防火牆；透過已允許套用 (瀏覽器、腳本宿主) 執行的程式碼仍可透過；DNS 仍被允許；現有的允許規則仍然有效；無法防止本機竊取或破壞。遠端訪問工具和 VPN 會斷開連接，除非你允許它們。</value>
+    <value>限制: 它不能阻止所有惡意軟體。以系統管理員身份執行的惡意軟體可以更改防火牆；透過已允許套用 (瀏覽器、腳本宿主) 執行的程式碼仍可透過；DNS 仍被允許；現有的允許規則仍然有效；無法防止本機竊取或破壞。遠端訪問工具和 VPN 會斷開連接，除非你允許它們。</value>
   </data>
   <data name="OutboundStatusOn" xml:space="preserve">
     <value>狀態: 出站連接已被阻止。</value>
@@ -1051,13 +1051,13 @@ TweakHub 將以管理員身份執行此命令：
     <value>開啟</value>
   </data>
   <data name="OutboundDisable" xml:space="preserve">
-    <value>關閉并還原</value>
+    <value>關閉並還原</value>
   </data>
   <data name="OutboundAllowedTitle" xml:space="preserve">
     <value>已允許的套用</value>
   </data>
   <data name="OutboundEssentials" xml:space="preserve">
-    <value>始終允許: 以系統帳戶 (SYSTEM、本機服務、網路服務) 執行的 Windows 服務，例如 Windows 更新、傳遞最佳化、Windows 時間和 Microsoft Defender。以你的使用者身份執行的程式 (包括沒有管理員權限的惡意軟體) 需要在此新增允許規則。DNS 和 DHCP 使用 Windows 內置規則。</value>
+    <value>始終允許: 以系統帳戶 (SYSTEM、本機服務、網路服務) 執行的 Windows 服務，例如 Windows 更新、傳遞最佳化、Windows 時間和 Microsoft Defender。以你的使用者身份執行的程式 (包括沒有系統管理員權限的惡意軟體) 需要在此新增允許規則。DNS 和 DHCP 使用 Windows 內置規則。</value>
   </data>
   <data name="OutboundAddApp" xml:space="preserve">
     <value>新增套用…</value>
@@ -1072,7 +1072,7 @@ TweakHub 將以管理員身份執行此命令：
     <value>過去一小時內被阻止的出站連接 (安全事件 5157)。不會自動允許任何程式。</value>
   </data>
   <data name="OutboundBlockedLoad" xml:space="preserve">
-    <value>載入 (管理員)</value>
+    <value>載入 (系統管理員)</value>
   </data>
   <data name="OutboundBlockedNone" xml:space="preserve">
     <value>過去一小時內沒有被阻止的出站連接。</value>
@@ -1086,7 +1086,7 @@ TweakHub 將以管理員身份執行此命令：
   <data name="OutboundEnableConfirm" xml:space="preserve">
     <value>Windows 防火牆將在所有網路上阻止出站連接，Windows 必要服務和已允許的套用除外。瀏覽器和其他套用在你允許之前將無法訪問網際網路。
 
-開啟后請在 60 秒內確認，否則會自動還原。要開啟嗎?</value>
+開啟後請在 60 秒內確認，否則會自動還原。要開啟嗎?</value>
   </data>
   <data name="OutboundKeepTitle" xml:space="preserve">
     <value>保留此設定?</value>
@@ -1115,13 +1115,13 @@ TweakHub 將以管理員身份執行此命令：
     <value>警告: 腳本宿主和系統宿主會執行其他程式碼。允許它們會讓腳本和惡意軟體透過它們進行連接。</value>
   </data>
   <data name="OutboundWarnUnsigned" xml:space="preserve">
-    <value>警告: 此程式位于你的帳戶可寫入的資料夾中，且沒有有效簽名。惡意軟體可能會替換它。</value>
+    <value>警告: 此程式位於你的帳戶可寫入的資料夾中，且沒有有效簽名。惡意軟體可能會替換它。</value>
   </data>
   <data name="OutboundWarnVersioned" xml:space="preserve">
-    <value>警告: 此路徑包含版本號。套用更新后，規則將不再匹配。</value>
+    <value>警告: 此路徑包含版本號。套用更新後，規則將不再匹配。</value>
   </data>
   <data name="OutboundRefuseOff" xml:space="preserve">
-    <value>無法開啟: 至少一個網路設定檔案的 Windows 防火牆處于關閉狀態。</value>
+    <value>無法開啟: 至少一個網路設定檔案的 Windows 防火牆處於關閉狀態。</value>
   </data>
   <data name="OutboundRefuseLocalRules" xml:space="preserve">
     <value>無法開啟: 策略使 Windows 防火牆忽略本機規則，因此允許規則不會生效。</value>
@@ -1145,7 +1145,7 @@ TweakHub 將以管理員身份執行此命令：
     <value>瀏覽器加固</value>
   </data>
   <data name="BrowsersDescription" xml:space="preserve">
-    <value>為此電腦上的瀏覽器推薦的擴展和設定。
+    <value>為此電腦上的瀏覽器推薦的擴充和設定。
 • 每項更改都有備份，可在此復原。
 • 需要重新啟動瀏覽器的更改旁會顯示重新啟動圖標。</value>
   </data>
@@ -1153,7 +1153,7 @@ TweakHub 將以管理員身份執行此命令：
     <value>未找到 Chromium 瀏覽器（Chrome、Edge、Brave、Vivaldi、Chromium）。</value>
   </data>
   <data name="BrowsersExtensionsNote" xml:space="preserve">
-    <value>「安裝」從瀏覽器商店新增擴展并保持啟用：瀏覽器會顯示「由貴組織管理」。「停用」透過瀏覽器策略關閉擴展。「解除安裝」會刪除由 TweakHub 安裝的擴展；其他擴展會引導你到瀏覽器中刪除。</value>
+    <value>「安裝」從瀏覽器商店新增擴充並保持啟用：瀏覽器會顯示「由貴組織管理」。「停用」透過瀏覽器策略關閉擴充。「解除安裝」會刪除由 TweakHub 安裝的擴充；其他擴充會引導你到瀏覽器中刪除。</value>
   </data>
   <data name="BrowserExtInstall" xml:space="preserve">
     <value>安裝</value>
@@ -1171,7 +1171,7 @@ TweakHub 將以管理員身份執行此命令：
     <value>已由其他策略安裝</value>
   </data>
   <data name="BrowserManualInstall" xml:space="preserve">
-    <value>此瀏覽器無法使用 Chrome 套用商店更新程式：請從項目頁面手動安裝擴展。</value>
+    <value>此瀏覽器無法使用 Chrome 套用商店更新程式：請從項目頁面手動安裝擴充。</value>
   </data>
   <data name="BrowserInstallConfirm" xml:space="preserve">
     <value>要在 {1} 中安裝 {0} 嗎？
@@ -1179,13 +1179,13 @@ TweakHub 將以管理員身份執行此命令：
 TweakHub 將新增此策略值：
 {2}
 
-瀏覽器會顯示「由你的組織管理」，并在下次啟動時安裝擴展。要復原，請在此處移除。</value>
+瀏覽器會顯示「由你的組織管理」，並在下次啟動時安裝擴充。要復原，請在此處移除。</value>
   </data>
   <data name="BrowserRemoveConfirm" xml:space="preserve">
-    <value>要從 {1} 中移除 {0} 嗎？TweakHub 將刪除它新增的策略值，瀏覽器會在下次啟動時解除安裝該擴展。</value>
+    <value>要從 {1} 中移除 {0} 嗎？TweakHub 將刪除它新增的策略值，瀏覽器會在下次啟動時解除安裝該擴充。</value>
   </data>
   <data name="BrowserActionFailed" xml:space="preserve">
-    <value>未套用更改。可能取消了管理員提示，或該值已在 TweakHub 之外被更改。</value>
+    <value>未套用更改。可能取消了系統管理員提示，或該值已在 TweakHub 之外被更改。</value>
   </data>
   <data name="BrowserPoliciesTitle" xml:space="preserve">
     <value>瀏覽器策略</value>
@@ -1202,7 +1202,7 @@ TweakHub 將新增此策略值：
   <data name="BrowserPolicyConfirm" xml:space="preserve">
     <value>{0}
 
-將寫入以下值。重新啟動瀏覽器后生效。
+將寫入以下值。重新啟動瀏覽器後生效。
 {1}</value>
   </data>
   <data name="BrowserSettingsTitle" xml:space="preserve">
@@ -1210,16 +1210,16 @@ TweakHub 將新增此策略值：
   </data>
   <data name="BrowserSettingsDescription" xml:space="preserve">
     <value>逐項開啟或關閉設定，或從預設開始；展開某一行可檢視其作用。
-要建立自己的預設，請給設定和擴展加星標，或用「儲存目前選擇」新增已開啟的項目。「套用」可一鍵全部開啟，在新電腦上匯入設定檔案后同樣可用。「全部還原」復原設定；擴展請用各自的刪除按鈕。</value>
+要建立自己的預設，請給設定和擴充加星標，或用「儲存目前選擇」新增已開啟的項目。「套用」可一鍵全部開啟，在新電腦上匯入設定檔案後同樣可用。「全部還原」復原設定；擴充請用各自的刪除按鈕。</value>
   </data>
   <data name="BrowserPresetLabel" xml:space="preserve">
-    <value>預設作用于下面的設定和擴展。目前：{0}</value>
+    <value>預設作用於下面的設定和擴充。目前：{0}</value>
   </data>
   <data name="BrowserPreset_privacy" xml:space="preserve">
     <value>隱私</value>
   </data>
   <data name="BrowserPreset_performance" xml:space="preserve">
-    <value>性能</value>
+    <value>效能</value>
   </data>
   <data name="BrowserPreset_security" xml:space="preserve">
     <value>安全</value>
@@ -1240,7 +1240,7 @@ TweakHub 將新增此策略值：
     <value>人工智能</value>
   </data>
   <data name="BrowserCategory_performance" xml:space="preserve">
-    <value>性能</value>
+    <value>效能</value>
   </data>
   <data name="BrowserCategory_security" xml:space="preserve">
     <value>安全</value>
@@ -1248,7 +1248,7 @@ TweakHub 將新增此策略值：
   <data name="BrowserSettingApplyConfirm" xml:space="preserve">
     <value>{0}
 
-將進行以下更改，并儲存原始值以便還原：
+將進行以下更改，並儲存原始值以便還原：
 {1}</value>
   </data>
   <data name="BrowserSettingRestoreConfirm" xml:space="preserve">
@@ -1261,7 +1261,7 @@ TweakHub 更改過的值將恢復原樣。他人設定的值保持不變。
     <value>標志 {0} = Enabled（{1}）</value>
   </data>
   <data name="BrowserCloseFirst" xml:space="preserve">
-    <value>請關閉 {0} 后重試：瀏覽器退出時會重寫其設定檔案。</value>
+    <value>請關閉 {0} 後重試：瀏覽器退出時會重寫其設定檔案。</value>
   </data>
   <data name="BrowserLegacyDescription" xml:space="preserve">
     <value>使用 TweakHub 1.10 或 1.11 套用的設定組。可在此還原，或關閉上方涉及相同值的單項設定。</value>
@@ -1282,7 +1282,7 @@ TweakHub 更改過的值將恢復原樣。他人設定的值保持不變。
     <value>不匿名收集訪問過的網址</value>
   </data>
   <data name="BrowserSetting_url_data_collection_Desc" xml:space="preserve">
-    <value>基于 Chrome 的瀏覽器不再發送你訪問的頁面地址用于改進搜尋和瀏覽。</value>
+    <value>基於 Chrome 的瀏覽器不再發送你訪問的頁面地址用於改進搜尋和瀏覽。</value>
   </data>
   <data name="BrowserSetting_domain_reliability" xml:space="preserve">
     <value>不發送 Domain Reliability 報告</value>
@@ -1318,7 +1318,7 @@ TweakHub 更改過的值將恢復原樣。他人設定的值保持不變。
     <value>不預載入頁面</value>
   </data>
   <data name="BrowserSetting_network_prediction_Desc" xml:space="preserve">
-    <value>瀏覽器不再在你點擊前載入頁面和解析地址。向未開啟的網站發送的資料更少；點擊后可能稍慢。</value>
+    <value>瀏覽器不再在你點擊前載入頁面和解析地址。向未開啟的網站發送的資料更少；點擊後可能稍慢。</value>
   </data>
   <data name="BrowserSetting_webrtc_local_ip" xml:space="preserve">
     <value>不透過 WebRTC 暴露本機 IP</value>
@@ -1342,7 +1342,7 @@ TweakHub 更改過的值將恢復原樣。他人設定的值保持不變。
     <value>Edge：不發送個性化報告</value>
   </data>
   <data name="BrowserSetting_edge_personalization_Desc" xml:space="preserve">
-    <value>Edge 不再向 Microsoft 發送瀏覽資料用于個性化廣告、新聞和其他服務。</value>
+    <value>Edge 不再向 Microsoft 發送瀏覽資料用於個性化廣告、新聞和其他服務。</value>
   </data>
   <data name="BrowserSetting_edge_shopping" xml:space="preserve">
     <value>Edge：關閉購物助手</value>
@@ -1363,7 +1363,7 @@ TweakHub 更改過的值將恢復原樣。他人設定的值保持不變。
     <value>阻止大多數跨網站跟蹤器。部分頁面、視訊或登入在你允許該網站前可能無法使用。</value>
   </data>
   <data name="BrowserSetting_firefox_tracking_protection" xml:space="preserve">
-    <value>Firefox：跟蹤保護并阻止挖礦和指紋</value>
+    <value>Firefox：跟蹤保護並阻止挖礦和指紋</value>
   </data>
   <data name="BrowserSetting_firefox_tracking_protection_Desc" xml:space="preserve">
     <value>開啟 Firefox 跟蹤保護，同時阻止加密挖礦和指紋識別腳本。</value>
@@ -1372,25 +1372,25 @@ TweakHub 更改過的值將恢復原樣。他人設定的值保持不變。
     <value>Firefox：不顯示推薦和新手引導</value>
   </data>
   <data name="BrowserSetting_firefox_messaging_Desc" xml:space="preserve">
-    <value>不推薦擴展和功能，不顯示「更多 Mozilla 產品」，也不顯示首次執行引導。</value>
+    <value>不推薦擴充和功能，不顯示「更多 Mozilla 產品」，也不顯示首次執行引導。</value>
   </data>
   <data name="BrowserSetting_local_ai_model" xml:space="preserve">
     <value>不下載本機 AI 模型</value>
   </data>
   <data name="BrowserSetting_local_ai_model_Desc" xml:space="preserve">
-    <value>Chrome 和 Edge 不再下載設備端 AI 模型（Gemini Nano，約 4 GB），并刪除已下載的模型。依賴它的功能將無法使用。</value>
+    <value>Chrome 和 Edge 不再下載裝置端 AI 模型（Gemini Nano，約 4 GB），並刪除已下載的模型。依賴它的功能將無法使用。</value>
   </data>
   <data name="BrowserSetting_chrome_ai_features" xml:space="preserve">
     <value>Chrome：關閉 Gemini 和 AI 功能</value>
   </data>
   <data name="BrowserSetting_chrome_ai_features_Desc" xml:space="preserve">
-    <value>關閉 Chrome 中的 Gemini、AI Mode、幫我寫、標簽頁比較以及 DevTools 中的 AI 輔助。</value>
+    <value>關閉 Chrome 中的 Gemini、AI Mode、幫我寫、分頁頁比較以及 DevTools 中的 AI 輔助。</value>
   </data>
   <data name="BrowserSetting_edge_copilot" xml:space="preserve">
     <value>Edge：隱藏 Copilot 圖標和邊欄</value>
   </data>
   <data name="BrowserSetting_edge_copilot_Desc" xml:space="preserve">
-    <value>隱藏 Copilot 按鈕和邊欄，邊欄也不再在后臺載入其套用。</value>
+    <value>隱藏 Copilot 按鈕和邊欄，邊欄也不再在後臺載入其套用。</value>
   </data>
   <data name="BrowserSetting_brave_leo" xml:space="preserve">
     <value>Brave：關閉 Leo</value>
@@ -1405,43 +1405,43 @@ TweakHub 更改過的值將恢復原樣。他人設定的值保持不變。
     <value>關閉 Firefox 的生成式 AI 功能，例如聊天機器人邊欄和連結預覽。</value>
   </data>
   <data name="BrowserSetting_background_mode" xml:space="preserve">
-    <value>關閉后不在后臺執行</value>
+    <value>關閉後不在後臺執行</value>
   </data>
   <data name="BrowserSetting_background_mode_Desc" xml:space="preserve">
-    <value>關閉最后一個視窗時瀏覽器會真正退出，而不是留在系統系統匣中。</value>
+    <value>關閉最後一個視窗時瀏覽器會真正退出，而不是留在系統系統匣中。</value>
   </data>
   <data name="BrowserSetting_memory_saver" xml:space="preserve">
     <value>開啟節省記憶體</value>
   </data>
   <data name="BrowserSetting_memory_saver_Desc" xml:space="preserve">
-    <value>一段時間未使用的標簽頁會被解除安裝以釋放記憶體，開啟時重新載入。</value>
+    <value>一段時間未使用的分頁頁會被解除安裝以釋放記憶體，開啟時重新載入。</value>
   </data>
   <data name="BrowserSetting_edge_startup_boost" xml:space="preserve">
     <value>Edge：關閉啟動增強</value>
   </data>
   <data name="BrowserSetting_edge_startup_boost_Desc" xml:space="preserve">
-    <value>Edge 不再隨 Windows 啟動并保持處理程序執行以加快開啟速度。</value>
+    <value>Edge 不再隨 Windows 啟動並保持處理程序執行以加快開啟速度。</value>
   </data>
   <data name="BrowserSetting_edge_sleeping_tabs" xml:space="preserve">
-    <value>Edge：開啟睡眠標簽頁</value>
+    <value>Edge：開啟睡眠分頁頁</value>
   </data>
   <data name="BrowserSetting_edge_sleeping_tabs_Desc" xml:space="preserve">
-    <value>不活動的標簽頁會進入睡眠以節省記憶體和 CPU。</value>
+    <value>不活動的分頁頁會進入睡眠以節省記憶體和 CPU。</value>
   </data>
   <data name="BrowserSetting_edge_news_feed" xml:space="preserve">
-    <value>Edge：新標簽頁不顯示資訊</value>
+    <value>Edge：新分頁頁不顯示資訊</value>
   </data>
   <data name="BrowserSetting_edge_news_feed_Desc" xml:space="preserve">
-    <value>新標簽頁不再載入 Microsoft Start 的新聞、廣告和小元件。</value>
+    <value>新分頁頁不再載入 Microsoft Start 的新聞、廣告和小元件。</value>
   </data>
   <data name="BrowserSetting_brave_extras" xml:space="preserve">
     <value>Brave：關閉 Rewards、Wallet、VPN 和 News</value>
   </data>
   <data name="BrowserSetting_brave_extras_Desc" xml:space="preserve">
-    <value>關閉 Brave 內置的加密貨幣、VPN 和新聞服務，以及它們的后臺活動。</value>
+    <value>關閉 Brave 內置的加密貨幣、VPN 和新聞服務，以及它們的後臺活動。</value>
   </data>
   <data name="BrowserSetting_parallel_downloads" xml:space="preserve">
-    <value>并行下載</value>
+    <value>並行下載</value>
   </data>
   <data name="BrowserSetting_parallel_downloads_Desc" xml:space="preserve">
     <value>大檔案會同時透過多個連接下載，通常更快。更改前請先關閉瀏覽器。</value>
@@ -1465,10 +1465,10 @@ TweakHub 更改過的值將恢復原樣。他人設定的值保持不變。
     <value>HTTPS-Only 模式（平衡）：開啟完全不支援 HTTPS 的網站前，瀏覽器會提醒你。</value>
   </data>
   <data name="BrowserSetting_block_external_extensions" xml:space="preserve">
-    <value>阻止其他程式安裝的擴展</value>
+    <value>阻止其他程式安裝的擴充</value>
   </data>
   <data name="BrowserSetting_block_external_extensions_Desc" xml:space="preserve">
-    <value>其他軟體無法再在你不知情的情況下向瀏覽器新增擴展。</value>
+    <value>其他軟體無法再在你不知情的情況下向瀏覽器新增擴充。</value>
   </data>
   <data name="BrowserSetting_password_leak" xml:space="preserve">
     <value>檢查泄露的密碼</value>
@@ -1480,7 +1480,7 @@ TweakHub 更改過的值將恢復原樣。他人設定的值保持不變。
     <value>Edge：網址拼寫錯誤保護</value>
   </data>
   <data name="BrowserSetting_edge_typosquatting_Desc" xml:space="preserve">
-    <value>當你輸錯知名網站的地址并進入仿冒網站時，Edge 會發出警告。</value>
+    <value>當你輸錯知名網站的地址並進入仿冒網站時，Edge 會發出警告。</value>
   </data>
   <data name="BrowserSetting_download_restrictions" xml:space="preserve">
     <value>阻止惡意下載</value>
@@ -1495,10 +1495,10 @@ TweakHub 更改過的值將恢復原樣。他人設定的值保持不變。
     <value>更強的實時防護，抵御網路釣魚和惡意軟體。會向 Google 發送更多瀏覽資料。</value>
   </data>
   <data name="BrowserSetting_block_device_apis" xml:space="preserve">
-    <value>網站不能請求 USB、串口、HID 或藍牙設備</value>
+    <value>網站不能請求 USB、串口、HID 或藍牙裝置</value>
   </data>
   <data name="BrowserSetting_block_device_apis_Desc" xml:space="preserve">
-    <value>網站無法再請求訪問已連接的設備。滑鼠、鍵盤和手柄的網頁設定工具將無法使用。</value>
+    <value>網站無法再請求訪問已連接的裝置。滑鼠、鍵盤和手柄的網頁設定工具將無法使用。</value>
   </data>
   <data name="BrowserSetting_strict_origin_isolation" xml:space="preserve">
     <value>嚴格按源隔離</value>
@@ -1519,7 +1519,7 @@ TweakHub 更改過的值將恢復原樣。他人設定的值保持不變。
     <value>實驗性標志：寫入瀏覽器自己的設定檔案，因此需要先關閉瀏覽器。</value>
   </data>
   <data name="BrowserSettingRestartNote" xml:space="preserve">
-    <value>重新啟動瀏覽器后生效。</value>
+    <value>重新啟動瀏覽器後生效。</value>
   </data>
   <data name="BrowserSettingDetails" xml:space="preserve">
     <value>顯示詳細資訊</value>
@@ -1534,22 +1534,22 @@ TweakHub 更改過的值將恢復原樣。他人設定的值保持不變。
     <value>重新啟動 {0} 以套用此更改</value>
   </data>
   <data name="BrowserRestartConfirm" xml:space="preserve">
-    <value>{0} 將關閉并重新開啟以套用更改。是否重新開啟目前已開啟的標簽頁？</value>
+    <value>{0} 將關閉並重新開啟以套用更改。是否重新開啟目前已開啟的分頁頁？</value>
   </data>
   <data name="BrowserRestartKeepTabs" xml:space="preserve">
-    <value>重新啟動并恢復標簽頁</value>
+    <value>重新啟動並恢復分頁頁</value>
   </data>
   <data name="BrowserRestartNoTabs" xml:space="preserve">
-    <value>重新啟動但不恢復標簽頁</value>
+    <value>重新啟動但不恢復分頁頁</value>
   </data>
   <data name="BrowserRestartFirefox" xml:space="preserve">
-    <value>Firefox 將關閉并重新開啟以套用更改。只有在其設定中開啟了「開啟先前的視窗和標簽頁」時，才會恢復標簽頁。</value>
+    <value>Firefox 將關閉並重新開啟以套用更改。只有在其設定中開啟了「開啟先前的視窗和分頁頁」時，才會恢復分頁頁。</value>
   </data>
   <data name="BrowserRestartFailed" xml:space="preserve">
-    <value>{0} 未能關閉。請手動關閉后重新開啟。</value>
+    <value>{0} 未能關閉。請手動關閉後重新開啟。</value>
   </data>
   <data name="BrowserExtensionsTitle" xml:space="preserve">
-    <value>擴展</value>
+    <value>擴充</value>
   </data>
   <data name="BrowserExtInstalled" xml:space="preserve">
     <value>已安裝</value>
@@ -1567,10 +1567,10 @@ TweakHub 更改過的值將恢復原樣。他人設定的值保持不變。
     <value>加入或移出我的預設</value>
   </data>
   <data name="BrowserApplyHint" xml:space="preserve">
-    <value>套用我的預設：開啟帶星標的設定并安裝帶星標的擴展。</value>
+    <value>套用我的預設：開啟帶星標的設定並安裝帶星標的擴充。</value>
   </data>
   <data name="BrowserSaveHint" xml:space="preserve">
-    <value>將本機已開啟的設定和已安裝的擴展加入我的預設。</value>
+    <value>將本機已開啟的設定和已安裝的擴充加入我的預設。</value>
   </data>
   <data name="BrowserSettingRelock" xml:space="preserve">
     <value>已解鎖：TweakHub 可以更改它。點擊可重新鎖定。</value>
@@ -1597,7 +1597,7 @@ TweakHub 更改過的值將恢復原樣。他人設定的值保持不變。
     <value>被其他策略阻止</value>
   </data>
   <data name="BrowserExtensionsPage" xml:space="preserve">
-    <value>擴展頁面</value>
+    <value>擴充頁面</value>
   </data>
   <data name="BrowserOpenBrowser" xml:space="preserve">
     <value>開啟 {0}</value>
@@ -1605,7 +1605,7 @@ TweakHub 更改過的值將恢復原樣。他人設定的值保持不變。
   <data name="BrowserPasteAddress" xml:space="preserve">
     <value>{0} 不允許其他程式開啟此頁面。
 
-地址已複製。開啟 {0}，點擊地址欄，按 Ctrl+V，然后按 Enter。</value>
+地址已複製。開啟 {0}，點擊地址欄，按 Ctrl+V，然後按 Enter。</value>
   </data>
   <data name="BrowserDisableConfirm" xml:space="preserve">
     <value>要在 {1} 中停用 {0} 嗎？瀏覽器策略會將其關閉；在此點「啟用」可重新開啟。
@@ -1613,13 +1613,13 @@ TweakHub 更改過的值將恢復原樣。他人設定的值保持不變。
 {2}</value>
   </data>
   <data name="BrowserUninstallConfirm" xml:space="preserve">
-    <value>{0} 并非由 TweakHub 安裝，需由 {1} 刪除：請使用其商店頁面上的按鈕，或擴展頁面。</value>
+    <value>{0} 並非由 TweakHub 安裝，需由 {1} 刪除：請使用其商店頁面上的按鈕，或擴充頁面。</value>
   </data>
   <data name="GamingSetup" xml:space="preserve">
     <value>遊戲最佳化設定</value>
   </data>
   <data name="GamingSetupHint" xml:space="preserve">
-    <value>關閉一份簡短、固定的后臺服務、啟動套用和任務清單。不會刪除任何內容，「還原」可復原。</value>
+    <value>關閉一份簡短、固定的後臺服務、啟動套用和任務清單。不會刪除任何內容，「還原」可復原。</value>
   </data>
   <data name="GamingRestore" xml:space="preserve">
     <value>還原遊戲最佳化設定</value>
@@ -1628,10 +1628,10 @@ TweakHub 更改過的值將恢復原樣。他人設定的值保持不變。
     <value>遊戲最佳化設定</value>
   </data>
   <data name="GamingPreviewMessage" xml:space="preserve">
-    <value>勾選要關閉的項目。不會解除安裝任何內容，「還原」可恢復所有改動。之后顯示的處理程序數量只是觀測值，并不保證性能提升。</value>
+    <value>勾選要關閉的項目。不會解除安裝任何內容，「還原」可恢復所有改動。之後顯示的處理程序數量只是觀測值，並不保證效能提升。</value>
   </data>
   <data name="GamingPreviewElevation" xml:space="preserve">
-    <value>Windows 將只請求一次管理員權限。</value>
+    <value>Windows 將只請求一次系統管理員權限。</value>
   </data>
   <data name="GamingResultTitle" xml:space="preserve">
     <value>遊戲最佳化設定結果</value>
@@ -1640,25 +1640,25 @@ TweakHub 更改過的值將恢復原樣。他人設定的值保持不變。
     <value>還原遊戲最佳化設定</value>
   </data>
   <data name="GamingRestoreConfirm" xml:space="preserve">
-    <value>要恢復遊戲最佳化設定更改過的啟動設定嗎？此后你自己改動的項目不會被觸及。</value>
+    <value>要恢復遊戲最佳化設定更改過的啟動設定嗎？此後你自己改動的項目不會被觸及。</value>
   </data>
   <data name="GamingNothingToDo" xml:space="preserve">
     <value>目前沒有需要更改的內容：</value>
   </data>
   <data name="GamingProcesses" xml:space="preserve">
-    <value>執行中的處理程序：之前 {0} 個，之后 {1} 個（僅為觀測）。</value>
+    <value>執行中的處理程序：之前 {0} 個，之後 {1} 個（僅為觀測）。</value>
   </data>
   <data name="GamingDeferred" xml:space="preserve">
-    <value>有 {0} 項更改將在登出或重新啟動后生效。</value>
+    <value>有 {0} 項更改將在登出或重新啟動後生效。</value>
   </data>
   <data name="GamingOutcomeStoppedNow" xml:space="preserve">
-    <value>{0}：已關閉并立即停止</value>
+    <value>{0}：已關閉並立即停止</value>
   </data>
   <data name="GamingOutcomeStartupChanged" xml:space="preserve">
     <value>{0}：將從下次登入或重新啟動起關閉</value>
   </data>
   <data name="GamingOutcomeAlreadyConfigured" xml:space="preserve">
-    <value>{0}：已處于關閉狀態</value>
+    <value>{0}：已處於關閉狀態</value>
   </data>
   <data name="GamingOutcomeSkipped" xml:space="preserve">
     <value>{0}：已跳過</value>
@@ -1673,7 +1673,7 @@ TweakHub 更改過的值將恢復原樣。他人設定的值保持不變。
     <value>{0}：已是原來的狀態</value>
   </data>
   <data name="GamingOutcomeConflict" xml:space="preserve">
-    <value>{0}：未改動，因為它在遊戲最佳化設定之后被更改過</value>
+    <value>{0}：未改動，因為它在遊戲最佳化設定之後被更改過</value>
   </data>
   <data name="GamingReasonNotFound" xml:space="preserve">
     <value>未找到</value>
@@ -1685,10 +1685,10 @@ TweakHub 更改過的值將恢復原樣。他人設定的值保持不變。
     <value>已在維護或啟動頁面中管理</value>
   </data>
   <data name="GamingReasonChanged" xml:space="preserve">
-    <value>預覽之后已更改</value>
+    <value>預覽之後已更改</value>
   </data>
   <data name="GamingReasonOtherAccount" xml:space="preserve">
-    <value>屬于其他帳戶</value>
+    <value>屬於其他帳戶</value>
   </data>
   <data name="GamingReasonDependentsRunning" xml:space="preserve">
     <value>其他正在執行的服務依賴它</value>
@@ -1721,7 +1721,7 @@ TweakHub 更改過的值將恢復原樣。他人設定的值保持不變。
     <value>登入時啟動 Epic Games Launcher</value>
   </data>
   <data name="GamingItemEdgeAutoLaunch" xml:space="preserve">
-    <value>登入時 Edge 后臺啟動</value>
+    <value>登入時 Edge 後臺啟動</value>
   </data>
   <data name="GamingItemCeipConsolidator" xml:space="preserve">
     <value>客戶體驗改善計劃任務</value>
@@ -1739,13 +1739,13 @@ TweakHub 更改過的值將恢復原樣。他人設定的值保持不變。
     <value>Chrome 輔助任務（指標）</value>
   </data>
   <data name="GamingImpactMapsBroker" xml:space="preserve">
-    <value>已下載的離線地圖將不再在后臺更新。</value>
+    <value>已下載的離線地圖將不再在後臺更新。</value>
   </data>
   <data name="GamingImpactPcaSvc" xml:space="preserve">
     <value>Windows 不再為舊程式推薦相容性修復。</value>
   </data>
   <data name="GamingImpactRetailDemo" xml:space="preserve">
-    <value>普通電腦上沒有影響：它只用于商店演示模式。</value>
+    <value>普通電腦上沒有影響：它只用於商店演示模式。</value>
   </data>
   <data name="GamingImpactDiscord" xml:space="preserve">
     <value>登入時不再自動開啟 Discord；需要時請自行啟動。</value>
@@ -1757,7 +1757,7 @@ TweakHub 更改過的值將恢復原樣。他人設定的值保持不變。
     <value>登入時不再自動開啟 Epic Games Launcher；更新將等到你啟動它。</value>
   </data>
   <data name="GamingImpactEdgeAutoLaunch" xml:space="preserve">
-    <value>Edge 不再在后臺預載入，開啟時可能稍慢。</value>
+    <value>Edge 不再在後臺預載入，開啟時可能稍慢。</value>
   </data>
   <data name="GamingImpactCeipConsolidator" xml:space="preserve">
     <value>Windows 不再透過此任務發送使用統計。</value>
