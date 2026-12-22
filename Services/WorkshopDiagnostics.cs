@@ -18,7 +18,7 @@ internal static class WorkshopDiagnostics
     private static readonly JsonSerializerOptions Fields = new() { PropertyNameCaseInsensitive = true };
     private const int EventLimit = 200;
 
-    internal static IncidentChannel WindowsEvents(int days, bool diskOnly, bool application)
+    internal static IncidentChannel WindowsEvents(int days, bool diskOnly, bool application, bool updates = false, int limit = EventLimit)
     {
         if (days is not (1 or 7 or 14)) throw new ArgumentOutOfRangeException(nameof(days));
         var channel = application ? "Application" : "System";
@@ -28,6 +28,7 @@ internal static class WorkshopDiagnostics
         var shutdown = "(Provider[@Name='Microsoft-Windows-Kernel-Power'] and EventID=41) or (Provider[@Name='EventLog'] and EventID=6008) or (Provider[@Name='Microsoft-Windows-WER-SystemErrorReporting'] and EventID=1001)";
         var condition = application
             ? "((Provider[@Name='Application Error'] and EventID=1000) or (Provider[@Name='Application Hang'] and EventID=1002))"
+            : updates ? "(Provider[@Name='Microsoft-Windows-WindowsUpdateClient'] and EventID=20)"
             : diskOnly ? disk : $"{disk} or {display} or {hardware} or {shutdown}";
         var query = new EventLogQuery(channel, PathType.LogName,
             $"*[System[({condition}) and TimeCreated[timediff(@SystemTime) <= {days * 86400000L}]]]")
@@ -36,14 +37,14 @@ internal static class WorkshopDiagnostics
         try
         {
             using var reader = new EventLogReader(query);
-            for (int i = 0; i <= EventLimit; i++)
+            for (int i = 0; i <= limit; i++)
             {
                 using var record = reader.ReadEvent(TimeSpan.FromSeconds(4));
                 if (record is null) return new(channel, events.ToArray(), false, false);
-                if (i == EventLimit) return new(channel, events.ToArray(), true, false);
+                if (i == limit) return new(channel, events.ToArray(), true, false);
                 if (record.TimeCreated is not { } time) continue;
                 string provider = record.ProviderName ?? string.Empty;
-                string category = application ? record.Id == 1002 ? "EventHang" : "EventCrash" :
+                string category = updates ? "EventUpdate" : application ? record.Id == 1002 ? "EventHang" : "EventCrash" :
                     provider.Contains("WHEA", StringComparison.OrdinalIgnoreCase) ? "EventHardware" :
                     provider is "Microsoft-Windows-Kernel-Power" or "EventLog" ? "EventShutdown" :
                     provider == "Microsoft-Windows-WER-SystemErrorReporting" ? "EventBugcheck" :
@@ -57,6 +58,9 @@ internal static class WorkshopDiagnostics
                         && !name.Any(char.IsControl))
                         component = name;
                 }
+                // Event 20 starts with the HRESULT of the failed installation.
+                if (updates && record.Properties.FirstOrDefault()?.Value is { } code and (int or uint))
+                    component = $"0x{code:X8}";
                 events.Add(new(time, channel, provider, record.Id, category, component));
             }
         }
