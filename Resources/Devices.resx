@@ -228,6 +228,21 @@
   <data name="PollingResult" xml:space="preserve">
     <value>{0} reports measured. The bars show how stable the rate was.</value>
   </data>
+  <data name="ControllerTestTitle" xml:space="preserve"><value>Controller report timing</value></data>
+  <data name="ControllerTestDescription" xml:space="preserve"><value>Measures how often and how regularly each connected controller sends reports to Windows: XInput for Xbox pads, Raw Input for DualShock 4, DualSense and other HID pads.</value></data>
+  <data name="ControllerTestLimits" xml:space="preserve"><value>This is not the total latency from button to screen: measuring that takes external hardware. Xbox pads count a report only when something changes, so a stick held still, or against its edge, lowers the result.</value></data>
+  <data name="ControllerTestMove" xml:space="preserve"><value>Turn both sticks slowly in circles for {0} seconds, without stopping…</value></data>
+  <data name="ControllerTestNone" xml:space="preserve"><value>No controller found. Connect one, press a button to wake it and start the test again.</value></data>
+  <data name="ControllerTestFailed" xml:space="preserve"><value>The test could not run: {0}</value></data>
+  <data name="ControllerTestTooFew" xml:space="preserve"><value>Not enough reports from this controller ({0}). Start again and keep both sticks moving for the whole test.</value></data>
+  <data name="ControllerTestDisconnected" xml:space="preserve"><value>The controller disconnected during the test: the data covers only the time before that.</value></data>
+  <data name="ControllerXInput" xml:space="preserve"><value>XInput controller {0}</value></data>
+  <data name="ControllerTimingIntervals" xml:space="preserve"><value>Median interval {0} ms · jitter {1} ms (average deviation from the median) · 99% of intervals within {2} ms</value></data>
+  <data name="ControllerTimingSamples" xml:space="preserve"><value>{0} intervals measured · {1} reports that arrived together with others left out</value></data>
+  <data name="ControllerReadStep" xml:space="preserve"><value>Controller state read every {0} ms on average: smaller differences are not visible.</value></data>
+  <data name="ControllerAverageWait" xml:space="preserve"><value>Estimate: a new input waits about {0} ms on average for the next report (half the median interval). This is calculated, not measured.</value></data>
+  <data name="DualShockToolsNote" xml:space="preserve"><value>Using a DualShock 4, DualSense or DualSense Edge? DualShock Tools tests and calibrates them. It is an external website that needs Chrome or Edge (WebHID). Calibration can change the controller itself: read the site's instructions first.</value></data>
+  <data name="DualShockToolsOpen" xml:space="preserve"><value>Open DualShock Tools</value></data>
   <data name="InputDevicesTitle" xml:space="preserve">
     <value>Input devices</value>
   </data>

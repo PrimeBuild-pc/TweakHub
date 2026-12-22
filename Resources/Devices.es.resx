@@ -228,6 +228,21 @@
   <data name="PollingResult" xml:space="preserve">
     <value>{0} informes medidos. Las barras muestran la estabilidad de la frecuencia.</value>
   </data>
+  <data name="ControllerTestTitle" xml:space="preserve"><value>Regularidad de los informes del mando</value></data>
+  <data name="ControllerTestDescription" xml:space="preserve"><value>Mide con qué frecuencia y regularidad cada mando conectado envía informes a Windows: XInput para los mandos Xbox y Raw Input para DualShock 4, DualSense y otros mandos HID.</value></data>
+  <data name="ControllerTestLimits" xml:space="preserve"><value>No es la latencia total del botón a la pantalla: para medirla hace falta hardware externo. Los mandos Xbox solo cuentan un informe cuando algo cambia, así que un stick quieto, o mantenido en el borde, reduce el resultado.</value></data>
+  <data name="ControllerTestMove" xml:space="preserve"><value>Gira despacio ambos sticks en círculos durante {0} segundos, sin parar…</value></data>
+  <data name="ControllerTestNone" xml:space="preserve"><value>No se encontró ningún mando. Conecta uno, pulsa un botón para activarlo y vuelve a iniciar la prueba.</value></data>
+  <data name="ControllerTestFailed" xml:space="preserve"><value>No se pudo realizar la prueba: {0}</value></data>
+  <data name="ControllerTestTooFew" xml:space="preserve"><value>Este mando envió pocos informes ({0}). Repite la prueba y mantén ambos sticks en movimiento todo el tiempo.</value></data>
+  <data name="ControllerTestDisconnected" xml:space="preserve"><value>El mando se desconectó durante la prueba: los datos solo cubren el tiempo anterior.</value></data>
+  <data name="ControllerXInput" xml:space="preserve"><value>Mando XInput {0}</value></data>
+  <data name="ControllerTimingIntervals" xml:space="preserve"><value>Intervalo mediano {0} ms · jitter {1} ms (desviación media respecto a la mediana) · 99 % de los intervalos en {2} ms o menos</value></data>
+  <data name="ControllerTimingSamples" xml:space="preserve"><value>{0} intervalos medidos · {1} informes llegados junto a otros excluidos</value></data>
+  <data name="ControllerReadStep" xml:space="preserve"><value>Estado del mando leído cada {0} ms de media: las diferencias menores no son visibles.</value></data>
+  <data name="ControllerAverageWait" xml:space="preserve"><value>Estimación: una nueva entrada espera de media unos {0} ms hasta el siguiente informe (la mitad del intervalo mediano). Es un valor calculado, no medido.</value></data>
+  <data name="DualShockToolsNote" xml:space="preserve"><value>¿Usas un DualShock 4, DualSense o DualSense Edge? DualShock Tools los prueba y calibra. Es un sitio web externo que requiere Chrome o Edge (WebHID). La calibración puede modificar el propio mando: lee antes las instrucciones del sitio.</value></data>
+  <data name="DualShockToolsOpen" xml:space="preserve"><value>Abrir DualShock Tools</value></data>
   <data name="InputDevicesTitle" xml:space="preserve">
     <value>Dispositivos de entrada</value>
   </data>

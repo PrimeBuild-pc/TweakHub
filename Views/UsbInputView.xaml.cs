@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Windows;
@@ -43,7 +44,13 @@ public partial class UsbInputView : UserControl
         }
     }
 
-    public UsbInputView() => InitializeComponent();
+    private sealed record ControllerResult(string Name, string Rate, string Detail, UIElement? Chart);
+
+    public UsbInputView()
+    {
+        InitializeComponent();
+        Unloaded += (_, _) => _controllerTest?.Cancel();
+    }
 
     private async void Scan_Click(object sender, RoutedEventArgs e) => await ScanAsync();
 
@@ -203,6 +210,11 @@ public partial class UsbInputView : UserControl
         }
         PollingValue.Text = Math.Round(hz).ToString("N0", L.Culture);
         PollingStatus.Text = L.Format("Devices:PollingResult", intervals.Count);
+        foreach (var row in ChartRows(histogram)) PollingChart.Children.Add(row);
+    }
+
+    private static IEnumerable<UIElement> ChartRows(IReadOnlyList<int> histogram)
+    {
         var max = Math.Max(1, histogram.Max());
         for (var index = 0; index < histogram.Count; index++)
         {
@@ -211,8 +223,67 @@ public partial class UsbInputView : UserControl
                 ? $"{UsbService.PollingBuckets[index]}–{UsbService.PollingBuckets[index + 1]} Hz"
                 : $"{UsbService.PollingBuckets[index]}+ Hz";
             var share = histogram[index] * 100.0 / histogram.Sum();
-            PollingChart.Children.Add(SecurityCharts.Row(label, [new(histogram[index], "AccentBrush", $"{share:0.#}%")], max,
-                $"{share:0}%", selected: false, onClick: null, labelWidth: 110, valueWidth: 44));
+            yield return SecurityCharts.Row(label, [new(histogram[index], "AccentBrush", $"{share:0.#}%")], max,
+                $"{share:0}%", selected: false, onClick: null, labelWidth: 110, valueWidth: 44);
         }
+    }
+
+    // Controller report timing
+
+    private static readonly TimeSpan ControllerTestLength = TimeSpan.FromSeconds(8);
+    private CancellationTokenSource? _controllerTest;
+
+    private async void ControllerTest_Click(object sender, RoutedEventArgs e)
+    {
+        if (_controllerTest != null) return;
+        using var test = _controllerTest = new CancellationTokenSource();
+        ControllerTestButton.IsEnabled = false;
+        ControllerResults.ItemsSource = null;
+        ControllerTestStatus.Text = L.Format("Devices:ControllerTestMove", ControllerTestLength.TotalSeconds);
+        try
+        {
+            var controllers = await ControllerTimingService.MeasureAsync(ControllerTestLength, test.Token);
+            ControllerResults.ItemsSource = controllers.Select(BuildResult).ToList();
+            ControllerTestStatus.Text = controllers.Count == 0 ? L.Get("Devices:ControllerTestNone") : string.Empty;
+        }
+        catch (OperationCanceledException) { ControllerTestStatus.Text = string.Empty; }
+        catch (Win32Exception ex) { ControllerTestStatus.Text = L.Format("Devices:ControllerTestFailed", ex.Message); }
+        finally
+        {
+            _controllerTest = null;
+            ControllerTestButton.IsEnabled = true;
+        }
+    }
+
+    private ControllerResult BuildResult(ControllerReports controller)
+    {
+        var name = controller.XInputSlot is { } slot ? L.Format("Devices:ControllerXInput", slot + 1)
+            : (InputList.ItemsSource as IEnumerable<InputItem>)?.FirstOrDefault(item => item.Chain.Path.Any(device =>
+                device.Id.Equals(controller.HidId, StringComparison.OrdinalIgnoreCase)))?.Chain.Name ?? controller.HidId;
+        var lines = new List<string>();
+        if (controller.Disconnected) lines.Add(L.Get("Devices:ControllerTestDisconnected"));
+        if (UsbService.AnalyzeReports(controller.Reports, Stopwatch.Frequency) is not { } timing)
+        {
+            lines.Add(L.Format("Devices:ControllerTestTooFew", controller.Reports.Count));
+            return new(name, "–", string.Join("\n", lines), null);
+        }
+        lines.Add(L.Format("Devices:ControllerTimingIntervals", Ms(timing.MedianMs), Ms(timing.JitterMs), Ms(timing.P99Ms)));
+        lines.Add(L.Format("Devices:ControllerTimingSamples", timing.Count, timing.Merged));
+        if (controller.ReadStepMs is { } step) lines.Add(L.Format("Devices:ControllerReadStep", step.ToString("0.000", L.Culture)));
+        lines.Add(L.Format("Devices:ControllerAverageWait", Ms(timing.MedianMs / 2)));
+        var chart = new StackPanel();
+        foreach (var row in ChartRows(timing.Histogram)) chart.Children.Add(row);
+        return new(name, Math.Round(timing.Hz).ToString("N0", L.Culture), string.Join("\n", lines), chart);
+
+        static string Ms(double value) => value.ToString("0.00", L.Culture);
+    }
+
+    private async void DualShockTools_Click(object sender, RoutedEventArgs e)
+    {
+        // The catalog is loaded by its own page, which may not have been opened yet.
+        if (ShortcutService.Instance.ExternalTools.Count == 0) ShortcutService.Instance.LoadExternalTools();
+        var tool = ShortcutService.Instance.ExternalTools.First(tool => tool is { Name: "DualShock Tools", IsCustom: false });
+        if (!await ToolDownloadService.Instance.DownloadOrOpenTool(tool))
+            await AppDialog.ShowErrorAsync(Window.GetWindow(this), tool.Name, tool.DownloadUrl);
     }
 }
