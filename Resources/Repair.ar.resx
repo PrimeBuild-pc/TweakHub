@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Title" xml:space="preserve"><value>الإصلاح</value></data>
+  <data name="Description" xml:space="preserve"><value>تشخيصات Windows للقراءة فقط لذاكرة النواة.</value></data>
+  <data name="Overview" xml:space="preserve"><value>نظرة عامة على الذاكرة</value></data>
+  <data name="Refresh" xml:space="preserve"><value>تحديث اللقطة</value></data>
+  <data name="Snapshot" xml:space="preserve"><value>المجمع غير المرحَّل {0:N1} MiB · المجمع المرحَّل {1:N1} MiB · المتاح {2:N1} MiB · الالتزام {3:N1} / {4:N1} MiB ‏({5:N1}%)</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>غير متاح (خطأ Windows ‏{0})</value></data>
+  <data name="Session" xml:space="preserve"><value>تسجيل مجمع النواة</value></data>
+  <data name="Instructions" xml:space="preserve"><value>ابدأ والحاسوب في الخمول. اختر "بدء حمل العمل" قبل إعادة إنتاج العَرَض مباشرة، ثم اختر "العودة إلى الخمول" عند انتهاء حمل العمل. أبقِ الحاسوب خاملًا دقيقة واحدة على الأقل قبل الإيقاف. ينتهي التسجيل تلقائيًا بعد 30 دقيقة أو عند مغادرة هذه الصفحة. كرر بحمل العمل نفسه لمقارنة النتائج.</value></data>
+  <data name="Start" xml:space="preserve"><value>بدء التسجيل</value></data>
+  <data name="Mark" xml:space="preserve"><value>تعليم العَرَض</value></data>
+  <data name="Stop" xml:space="preserve"><value>إنهاء وتقييم</value></data>
+  <data name="BeginLoad" xml:space="preserve"><value>بدء حمل العمل</value></data>
+  <data name="BeginIdle" xml:space="preserve"><value>العودة إلى الخمول</value></data>
+  <data name="Minimum" xml:space="preserve"><value>‏{0} · يتبقى {1:N0} ث على الأقل</value></data>
+  <data name="Baseline" xml:space="preserve"><value>خط الأساس في الخمول</value></data>
+  <data name="Workload" xml:space="preserve"><value>حمل العمل</value></data>
+  <data name="Recovery" xml:space="preserve"><value>الخمول بعد حمل العمل</value></data>
+  <data name="Symptom" xml:space="preserve"><value>عُلِّم العَرَض</value></data>
+  <data name="Coverage" xml:space="preserve"><value>عينات الذاكرة المجموعة {0} / {1}</value></data>
+  <data name="Timeline" xml:space="preserve"><value>الخط الزمني للذاكرة</value></data>
+  <data name="Time" xml:space="preserve"><value>المنقضي</value></data>
+  <data name="Phase" xml:space="preserve"><value>المرحلة</value></data>
+  <data name="Nonpaged" xml:space="preserve"><value>غير مرحَّل (MiB)</value></data>
+  <data name="Paged" xml:space="preserve"><value>مرحَّل (MiB)</value></data>
+  <data name="Available" xml:space="preserve"><value>المتاح (MiB)</value></data>
+  <data name="Commit" xml:space="preserve"><value>الالتزام (%)</value></data>
+  <data name="NoGrowth" xml:space="preserve"><value>لم يُلاحظ نمو مستمر للمجمع غير المرحَّل في هذه الجلسة.</value></data>
+  <data name="SuspectedGrowth" xml:space="preserve"><value>يُشتبه في نمو المجمع غير المرحَّل. ارتفع مرارًا تحت الحمل وظل مرتفعًا في الخمول. يبقى السبب مجهولًا. قارن الوسوم باستخدام PoolMon.</value></data>
+  <data name="Inconclusive" xml:space="preserve"><value>اتجاه غير حاسم. كرر بحمل العمل نفسه بخط أساس مستقر وفترة خمول أطول.</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>لم يُفحص الاتجاه. كانت إحدى المراحل قصيرة جدًا، أو فشلت عينة، أو وُجدت ثغرة في أخذ العينات.</value></data>
+  <data name="Evidence" xml:space="preserve"><value>خط الأساس في الخمول {0:N1} MiB · التغير بعد حمل العمل {1:+0.0;-0.0;0.0} MiB</value></data>
+  <data name="Previous" xml:space="preserve"><value>التسجيل السابق في جلسة التطبيق هذه ({0:g}) · تغير المجمع {2:+0.0;-0.0;0.0} MiB. {1}</value></data>
+  <data name="Tools" xml:space="preserve"><value>أدوات Microsoft لاستكشاف الأخطاء</value></data>
+  <data name="PoolMonGuide" xml:space="preserve"><value> — قارن بايتات الوسوم وعمليات التخصيص والتحرير تحت الحمل وفي الخمول. الوسم وحده لا يحدد برنامج تشغيل.</value></data>
+  <data name="RamMapGuide" xml:space="preserve"><value> — قارن لقطات الذاكرة الفعلية من حمل العمل نفسه وفترات الخمول.</value></data>
+  <data name="WprGuide" xml:space="preserve"><value> — إذا كان الوسم ملتبسًا، فسجل تتبعًا قصيرًا لاستخدام المجمع وافحص مكدسات التخصيص في WPA. أبقِ التتبع محليًا.</value></data>
+  <data name="LinkError" xml:space="preserve"><value>تعذّر فتح وثائق Microsoft. {0}</value></data>
+  <data name="DeviceTitle" xml:space="preserve"><value>الأجهزة والمقاطعات</value></data>
+  <data name="DeviceInstructions" xml:space="preserve"><value>سجّل التقاطًا قصيرًا أثناء إعادة إنتاج انقطاع أو تقطيع. علّم وقت حدوثه لمقارنته بعينات المعالج وأحداث الأجهزة في سجل النظام. تعرض كل عينة المعالج ذا أعلى وقت مجمع لـ DPC وISR. لا يستطيع الالتقاط تحديد برنامج التشغيل الذي سبب الارتفاع المفاجئ.</value></data>
+  <data name="DeviceStart" xml:space="preserve"><value>بدء التقاط الأجهزة</value></data>
+  <data name="DeviceCapturing" xml:space="preserve"><value>جارٍ التسجيل. أعد إنتاج العَرَض وعلّم وقت حدوثه.</value></data>
+  <data name="DeviceCancelled" xml:space="preserve"><value>أُلغي الالتقاط.</value></data>
+  <data name="DeviceFailed" xml:space="preserve"><value>الالتقاط غير متاح. أعد المحاولة إذا كانت عدادات أداء Windows وسجل النظام متاحة.</value></data>
+  <data name="DeviceMarked" xml:space="preserve"><value>جارٍ التسجيل · {0} من علامات الأعراض</value></data>
+  <data name="DeviceObservation" xml:space="preserve"><value>ملاحظة</value></data>
+  <data name="DeviceCoverage" xml:space="preserve"><value>عينات المعالج: {0}/{1} · {2}</value></data>
+  <data name="DeviceEventCount" xml:space="preserve"><value>أحداث الأجهزة: {0}</value></data>
+  <data name="DeviceEventLimit" xml:space="preserve"><value>أحداث الأجهزة: عرض أحدث {0}</value></data>
+  <data name="DeviceEventUnavailable" xml:space="preserve"><value>لم يُفحص سجل النظام</value></data>
+  <data name="DeviceCounters" xml:space="preserve"><value>المعالج {0} · وقت DPC ‏{1}% · وقت المقاطعات {2}% · المقاطعات/ث {3:N0} · DPCs المدرجة/ث {4:N0}</value></data>
+  <data name="DeviceEvent" xml:space="preserve"><value>سجل النظام · {0} · الحدث {1}</value></data>
+</root>
