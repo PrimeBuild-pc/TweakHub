@@ -56,7 +56,9 @@ namespace TweakHub.Views
         private readonly ObservableCollection<Playbook> _playbooks = new();
         private readonly Dictionary<string, CancellationTokenSource> _runningScripts = new();
         private HashSet<string> _favoriteScriptKeys = [];
-        private readonly BuiltInScriptCard[] _builtInScripts =
+        private readonly BuiltInScriptCard[] _builtInScripts = CreateBuiltInCards();
+
+        private static BuiltInScriptCard[] CreateBuiltInCards() =>
         [
             new("winget", L.Get("Scripts:winget_Name"),
                 L.Get("Scripts:winget_Description"),
@@ -458,15 +460,20 @@ namespace TweakHub.Views
 
         private void MarkScriptCompleted(BuiltInScriptCard card)
         {
+            if (SaveCompletion(card.Id)) card.SetCompletion(DateTimeOffset.UtcNow);
+        }
+
+        private static bool SaveCompletion(string id)
+        {
             try
             {
-                var script = BuiltInScripts.Body(card.Id);
-                ScriptHistoryService.Instance.MarkCompleted(card.Id, script);
-                card.SetCompletion(DateTimeOffset.UtcNow);
+                ScriptHistoryService.Instance.MarkCompleted(id, BuiltInScripts.Body(id));
+                return true;
             }
             catch (Exception ex)
             {
                 System.Diagnostics.Debug.WriteLine($"Unable to save script history: {ex.Message}");
+                return false;
             }
         }
 
@@ -794,12 +801,23 @@ namespace TweakHub.Views
         /// <param name="content">Script to run instead of the card's own (driver restore passes the chosen folder).</param>
         private async void ExecuteBuiltInScript(BuiltInScriptCard script, string? content = null, string? confirmation = null)
         {
+            if (await RunCardAsync(Window.GetWindow(this), script, content, confirmation) == true)
+                LoadScriptHistory();
+        }
+
+        /// <summary>The Repair page runs its actions here: same confirmation, limits, history and log as this page.</summary>
+        internal static Task<bool?> RunBuiltInAsync(Window? owner, string id) =>
+            RunCardAsync(owner, CreateBuiltInCards().Single(card => card.Id == id));
+
+        /// <returns>Null when the user did not confirm, otherwise whether the script succeeded.</returns>
+        private static async Task<bool?> RunCardAsync(Window? owner, BuiltInScriptCard script, string? content = null, string? confirmation = null)
+        {
             if (!await AppDialog.ConfirmAsync(
-                    Window.GetWindow(this),
+                    owner,
                     script.Name,
                     confirmation ?? script.Confirmation,
                     script.ExecuteText,
-                    L.Get("Scripts:Cancel"))) return;
+                    L.Get("Scripts:Cancel"))) return null;
 
             var progress = new ProgressWindow(script.Name);
             progress.Show();
@@ -808,12 +826,12 @@ namespace TweakHub.Views
 
             try
             {
-                var result = await _powerShellService.ExecuteScriptAsync(
+                var result = await PowerShellService.Instance.ExecuteScriptAsync(
                     content ?? BuiltInScripts.Body(script.Id),
                     script.RequiresAdministrator,
                     TimeSpan.FromMinutes(script.TimeoutMinutes));
-                if (result.Success) MarkScriptCompleted(script);
-                var logDirectory = System.IO.Path.Combine(_userDataService.DataDirectory, "Logs");
+                if (result.Success) SaveCompletion(script.Id);
+                var logDirectory = System.IO.Path.Combine(UserDataService.Instance.DataDirectory, "Logs");
                 var logPath = System.IO.Path.Combine(logDirectory, $"{script.Id}-last.log");
                 try
                 {
@@ -831,13 +849,15 @@ namespace TweakHub.Views
                 var outcome = result.Success ? L.Get("Scripts:CompletedSuccessfully") : L.Format("Scripts:FailedExitCode", result.ExitCode);
                 var message = L.Format("Scripts:BuiltInResult", outcome, script.CompletionNote, details, logPath).Trim();
                 if (result.Success)
-                    await AppDialog.ShowAsync(Window.GetWindow(this), L.Get("Scripts:Complete"), message);
+                    await AppDialog.ShowAsync(owner, L.Get("Scripts:Complete"), message);
                 else
-                    await AppDialog.ShowErrorAsync(Window.GetWindow(this), L.Get("Scripts:Failed"), message);
+                    await AppDialog.ShowErrorAsync(owner, L.Get("Scripts:Failed"), message);
+                return result.Success;
             }
             catch (Exception ex)
             {
-                await AppDialog.ShowErrorAsync(Window.GetWindow(this), L.Format("Scripts:NamedScriptFailed", script.Name), ex.Message);
+                await AppDialog.ShowErrorAsync(owner, L.Format("Scripts:NamedScriptFailed", script.Name), ex.Message);
+                return false;
             }
             finally
             {

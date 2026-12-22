@@ -5,19 +5,13 @@
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="Title" xml:space="preserve"><value>修复</value></data>
-  <data name="Description" xml:space="preserve"><value>以只读方式诊断 Windows 内核内存。</value></data>
-  <data name="Overview" xml:space="preserve"><value>内存概览</value></data>
-  <data name="Refresh" xml:space="preserve"><value>刷新快照</value></data>
-  <data name="Snapshot" xml:space="preserve"><value>非分页池 {0:N1} MiB · 分页池 {1:N1} MiB · 可用 {2:N1} MiB · 已提交 {3:N1} / {4:N1} MiB（{5:N1}%）</value></data>
   <data name="Unavailable" xml:space="preserve"><value>不可用（Windows 错误 {0}）</value></data>
   <data name="Session" xml:space="preserve"><value>内核池记录</value></data>
-  <data name="Instructions" xml:space="preserve"><value>让电脑保持空闲后开始。在重现症状前选择“开始负载”，结束负载后选择“恢复空闲”。停止记录前请至少保持空闲一分钟。记录将在 30 分钟后或离开此页面时结束。使用相同负载重复操作以比较结果。</value></data>
   <data name="Start" xml:space="preserve"><value>开始记录</value></data>
   <data name="Mark" xml:space="preserve"><value>标记症状</value></data>
   <data name="Stop" xml:space="preserve"><value>结束并评估</value></data>
   <data name="BeginLoad" xml:space="preserve"><value>开始负载</value></data>
   <data name="BeginIdle" xml:space="preserve"><value>恢复空闲</value></data>
-  <data name="Minimum" xml:space="preserve"><value>{0} · 至少还需 {1:N0} 秒</value></data>
   <data name="Baseline" xml:space="preserve"><value>空闲基线</value></data>
   <data name="Workload" xml:space="preserve"><value>负载</value></data>
   <data name="Recovery" xml:space="preserve"><value>负载后空闲</value></data>
@@ -42,7 +36,6 @@
   <data name="WprGuide" xml:space="preserve"><value> — 若标记来源不明，请短暂记录池使用情况，然后在 WPA 中检查分配堆栈。请在本地保留跟踪文件。</value></data>
   <data name="LinkError" xml:space="preserve"><value>无法打开 Microsoft 文档。{0}</value></data>
   <data name="DeviceTitle" xml:space="preserve"><value>设备和中断</value></data>
-  <data name="DeviceInstructions" xml:space="preserve"><value>在复现断连或卡顿时进行短时采集。标记故障出现的时刻，以便与 CPU 样本和系统日志事件对照。每个样本会显示 DPC 和 ISR 合计耗时最高的 CPU。单凭此次采集无法确定哪个驱动程序导致峰值。</value></data>
   <data name="DeviceStart" xml:space="preserve"><value>开始设备采集</value></data>
   <data name="DeviceCapturing" xml:space="preserve"><value>正在采集。请复现问题并标记出现的时刻。</value></data>
   <data name="DeviceCancelled" xml:space="preserve"><value>采集已取消。</value></data>
@@ -55,4 +48,136 @@
   <data name="DeviceEventUnavailable" xml:space="preserve"><value>未检查系统日志</value></data>
   <data name="DeviceCounters" xml:space="preserve"><value>CPU {0} · DPC 时间 {1}% · 中断时间 {2}% · 中断/秒 {3:N0} · 进入队列的 DPC/秒 {4:N0}</value></data>
   <data name="DeviceEvent" xml:space="preserve"><value>系统日志 · {0} · 事件 {1}</value></data>
+  <data name="Description" xml:space="preserve"><value>告诉我们哪里出了问题。TweakHub 会在不做任何更改的情况下检查电脑，说明发现的情况并给出解决办法。</value></data>
+  <data name="Question" xml:space="preserve"><value>遇到了什么问题？</value></data>
+  <data name="Symptom_Games" xml:space="preserve"><value>游戏卡顿或延迟</value></data>
+  <data name="Symptom_Games_Hint" xml:space="preserve"><value>突然掉帧、顿挫或操作延迟</value></data>
+  <data name="Symptom_Crashes" xml:space="preserve"><value>死机、崩溃或蓝屏</value></data>
+  <data name="Symptom_Crashes_Hint" xml:space="preserve"><value>电脑停住、重启或程序闪退</value></data>
+  <data name="Symptom_Dropouts" xml:space="preserve"><value>设备断开连接</value></data>
+  <data name="Symptom_Dropouts_Hint" xml:space="preserve"><value>USB、鼠标、手柄或音频</value></data>
+  <data name="Symptom_Slow" xml:space="preserve"><value>电脑很慢或内存不足</value></data>
+  <data name="Symptom_Slow_Hint" xml:space="preserve"><value>操作变慢，或用得越久越糟</value></data>
+  <data name="Symptom_Broken" xml:space="preserve"><value>Windows 或应用行为异常</value></data>
+  <data name="Symptom_Broken_Hint" xml:space="preserve"><value>文件损坏、Microsoft Store、“开始”菜单</value></data>
+  <data name="Symptom_Network" xml:space="preserve"><value>网络或上网问题</value></data>
+  <data name="Symptom_Network_Hint" xml:space="preserve"><value>无法连接或网页打不开</value></data>
+  <data name="Symptom_Update" xml:space="preserve"><value>Windows 更新失败</value></data>
+  <data name="Symptom_Update_Hint" xml:space="preserve"><value>更新无法下载或安装</value></data>
+  <data name="Symptom_Features" xml:space="preserve"><value>打印、OneDrive 或 Gaming Services</value></data>
+  <data name="Symptom_Features_Hint" xml:space="preserve"><value>其中某项功能无法使用</value></data>
+  <data name="Symptom_General" xml:space="preserve"><value>不确定：做一次全面检查</value></data>
+  <data name="Symptom_General_Hint" xml:space="preserve"><value>检查上述所有项目</value></data>
+  <data name="Back" xml:space="preserve"><value>返回问题列表</value></data>
+  <data name="Step1" xml:space="preserve"><value>1. 检查</value></data>
+  <data name="Step2" xml:space="preserve"><value>2. 发现的情况</value></data>
+  <data name="Step3" xml:space="preserve"><value>3. 可以做什么</value></data>
+  <data name="Step4" xml:space="preserve"><value>4. 重新检查</value></data>
+  <data name="Checking" xml:space="preserve"><value>正在检查，不会做任何更改。</value></data>
+  <data name="CheckCancelled" xml:space="preserve"><value>检查已取消。</value></data>
+  <data name="CheckAgain" xml:space="preserve"><value>重新检查</value></data>
+  <data name="Found" xml:space="preserve"><value>发现的情况</value></data>
+  <data name="SummaryIssues" xml:space="preserve"><value>需要关注的项目：{0}。</value></data>
+  <data name="SummaryNone" xml:space="preserve"><value>这些检查未发现问题，但不代表一定没有问题。</value></data>
+  <data name="SummaryNotChecked" xml:space="preserve"><value>未检查：{0}。</value></data>
+  <data name="Details" xml:space="preserve"><value>依据数据</value></data>
+  <data name="LastSeen" xml:space="preserve"><value>记录次数：{0} · 最近一次 {1:g}</value></data>
+  <data name="State_NoIssue" xml:space="preserve"><value>未发现问题</value></data>
+  <data name="State_Suspected" xml:space="preserve"><value>疑似</value></data>
+  <data name="State_Confirmed" xml:space="preserve"><value>已确认</value></data>
+  <data name="State_NotChecked" xml:space="preserve"><value>未检查</value></data>
+  <data name="Check_BlueScreens" xml:space="preserve"><value>蓝屏</value></data>
+  <data name="Check_Shutdowns" xml:space="preserve"><value>意外关机</value></data>
+  <data name="Check_Hardware" xml:space="preserve"><value>硬件错误 (WHEA)</value></data>
+  <data name="Check_Display" xml:space="preserve"><value>显示驱动重置</value></data>
+  <data name="Check_AppCrashes" xml:space="preserve"><value>应用崩溃</value></data>
+  <data name="Check_Disks" xml:space="preserve"><value>磁盘健康状况</value></data>
+  <data name="Check_Devices" xml:space="preserve"><value>有问题的设备</value></data>
+  <data name="Check_Memory" xml:space="preserve"><value>当前内存</value></data>
+  <data name="Check_PendingRestart" xml:space="preserve"><value>待重启</value></data>
+  <data name="Check_FreeSpace" xml:space="preserve"><value>系统盘可用空间</value></data>
+  <data name="Check_NetworkLink" xml:space="preserve"><value>网络连接</value></data>
+  <data name="Check_NetworkDns" xml:space="preserve"><value>域名解析 (DNS)</value></data>
+  <data name="Check_UpdateHistory" xml:space="preserve"><value>失败的更新</value></data>
+  <data name="Check_Services" xml:space="preserve"><value>已禁用的 Windows 服务</value></data>
+  <data name="Find_BlueScreens" xml:space="preserve"><value>Windows 在最近 {1} 天内记录了 {0} 次蓝屏。记录中没有说明原因。</value></data>
+  <data name="Find_NoBlueScreens" xml:space="preserve"><value>最近 {0} 天内没有蓝屏记录。</value></data>
+  <data name="Find_Shutdowns" xml:space="preserve"><value>最近 {1} 天内意外关机 {0} 次。断电、强制关机和死机在记录中看起来一样。</value></data>
+  <data name="Find_NoShutdowns" xml:space="preserve"><value>最近 {0} 天内没有意外关机记录。</value></data>
+  <data name="Find_Hardware" xml:space="preserve"><value>最近 {1} 天内硬件错误事件 {0} 个。可能来自处理器、内存、PCIe 设备或超频。</value></data>
+  <data name="Find_NoHardware" xml:space="preserve"><value>最近 {0} 天内没有硬件错误记录。</value></data>
+  <data name="Find_Display" xml:space="preserve"><value>最近 {1} 天内，显示驱动停止响应并重置了 {0} 次。</value></data>
+  <data name="Find_NoDisplay" xml:space="preserve"><value>最近 {0} 天内没有显示驱动重置记录。</value></data>
+  <data name="Find_UpdateHistory" xml:space="preserve"><value>最近 {1} 天内更新安装失败 {0} 次。之后的尝试可能已成功；错误代码见依据数据。</value></data>
+  <data name="Find_NoUpdateHistory" xml:space="preserve"><value>最近 {0} 天内没有更新安装失败记录。</value></data>
+  <data name="Find_LogTruncated" xml:space="preserve"><value>事件日志过长，无法完整读取，因此不能排除。</value></data>
+  <data name="Find_NotChecked" xml:space="preserve"><value>Windows 未返回此信息（缺少权限、数据不可用或超时）。</value></data>
+  <data name="Find_AppCrashes" xml:space="preserve"><value>最近 {1} 天内应用崩溃 {0} 次。依据数据列出了具体程序。</value></data>
+  <data name="Find_NoAppCrashes" xml:space="preserve"><value>最近 {1} 天内应用崩溃 {0} 次，属于正常范围。</value></data>
+  <data name="Find_DiskUnhealthy" xml:space="preserve"><value>Windows 报告状态异常的驱动器：{0} 个。请先备份文件。</value></data>
+  <data name="Find_DiskErrors" xml:space="preserve"><value>记录到磁盘错误（最近 {1} 天内事件 {0} 个，或驱动器存在无法纠正的错误）。请检查线缆并备份。</value></data>
+  <data name="Find_NoDisks" xml:space="preserve"><value>Windows 报告所有驱动器正常，最近 {0} 天内没有磁盘错误。</value></data>
+  <data name="Find_NoDisksNoCounters" xml:space="preserve"><value>Windows 报告所有驱动器正常，最近 {0} 天内没有磁盘错误。无法读取详细的错误计数器。</value></data>
+  <data name="Find_Devices" xml:space="preserve"><value>带有问题代码的设备：{0} 个。</value></data>
+  <data name="Find_NoDevices" xml:space="preserve"><value>已连接的设备均未报告问题。</value></data>
+  <data name="Find_MemoryFull" xml:space="preserve"><value>当前内存几乎已满：提交 {0}%，可用 {1} MiB。请关闭程序或记录增长情况。</value></data>
+  <data name="Find_PoolLarge" xml:space="preserve"><value>内核内存异常偏大（非分页池 {0} MiB）。单次读数无法证明泄漏，请持续记录。</value></data>
+  <data name="Find_NoMemory" xml:space="preserve"><value>当前内存充足。缓慢增长只有通过记录才能发现。</value></data>
+  <data name="Find_PendingRestart" xml:space="preserve"><value>Windows 正在等待重启以完成安装或更改。</value></data>
+  <data name="Find_NoPendingRestart" xml:space="preserve"><value>没有待处理的重启。</value></data>
+  <data name="Find_FreeSpace" xml:space="preserve"><value>系统盘空间不足：剩余 {0} GB（{1}%）。更新和游戏需要可用空间。</value></data>
+  <data name="Find_NoFreeSpace" xml:space="preserve"><value>系统盘剩余 {0} GB（{1}%）。</value></data>
+  <data name="Find_NetworkLink" xml:space="preserve"><value>没有已连接的网络适配器。请检查网线或 Wi-Fi。</value></data>
+  <data name="Find_NoNetworkLink" xml:space="preserve"><value>网络适配器已连接。</value></data>
+  <data name="Find_NetworkDns" xml:space="preserve"><value>已连接，但无法解析测试域名。原因可能是 DNS 服务器、路由器或过滤软件。</value></data>
+  <data name="Find_NoNetworkDns" xml:space="preserve"><value>测试域名解析正常。</value></data>
+  <data name="Find_Services" xml:space="preserve"><value>所需服务已被禁用：{0}。可能是某项优化或其他工具关闭了它们。</value></data>
+  <data name="Find_NoServices" xml:space="preserve"><value>相关的 Windows 服务未被禁用。</value></data>
+  <data name="WhatToDo" xml:space="preserve"><value>可以做什么</value></data>
+  <data name="SafestFirst" xml:space="preserve"><value>按安全程度排序。在你选择并确认之前不会执行任何操作。</value></data>
+  <data name="Supported" xml:space="preserve"><value>根据检查结果建议</value></data>
+  <data name="Attempt" xml:space="preserve"><value>仅作尝试：检查结果并未指向它</value></data>
+  <data name="Admin" xml:space="preserve"><value>需要管理员权限</value></data>
+  <data name="NoAdmin" xml:space="preserve"><value>无需管理员权限</value></data>
+  <data name="NeedsRestart" xml:space="preserve"><value>需要重启</value></data>
+  <data name="Duration" xml:space="preserve"><value>最长 {0} 分钟</value></data>
+  <data name="Undo_NothingChanges" xml:space="preserve"><value>本身不做任何更改</value></data>
+  <data name="Undo_Partly" xml:space="preserve"><value>仅部分可撤销</value></data>
+  <data name="Undo_No" xml:space="preserve"><value>无法撤销</value></data>
+  <data name="Open" xml:space="preserve"><value>打开</value></data>
+  <data name="ShowRecording" xml:space="preserve"><value>显示记录功能</value></data>
+  <data name="Run" xml:space="preserve"><value>运行…</value></data>
+  <data name="Act_cleanup" xml:space="preserve"><value>释放空间并清除着色器缓存</value></data>
+  <data name="Act_cleanup_What" xml:space="preserve"><value>打开清理页面，由你选择要删除的内容。重建着色器缓存可能缓解卡顿。</value></data>
+  <data name="Act_devices" xml:space="preserve"><value>检查设备和驱动</value></data>
+  <data name="Act_devices_What" xml:space="preserve"><value>打开设备页面，查看问题代码、驱动和连接。</value></data>
+  <data name="Act_power" xml:space="preserve"><value>检查电源设置</value></data>
+  <data name="Act_power_What" xml:space="preserve"><value>节能功能可能挂起 USB 端口或降低频率。</value></data>
+  <data name="Act_startup" xml:space="preserve"><value>检查启动项</value></data>
+  <data name="Act_startup_What" xml:space="preserve"><value>随 Windows 启动的程序会占用内存和处理器。</value></data>
+  <data name="Act_diagnostics" xml:space="preserve"><value>查看故障历史</value></data>
+  <data name="Act_diagnostics_What" xml:space="preserve"><value>打开 Workshop 诊断，查看错误时间线和磁盘详情。</value></data>
+  <data name="Act_memory" xml:space="preserve"><value>在问题发生时记录内存</value></data>
+  <data name="Act_memory_What" xml:space="preserve"><value>引导式记录，查看内核内存是否增长且居高不下。</value></data>
+  <data name="Act_device" xml:space="preserve"><value>在问题发生时记录设备和中断</value></data>
+  <data name="Act_device_What" xml:space="preserve"><value>简短采集，将你的标记与处理器中断和设备事件对齐。</value></data>
+  <data name="Act_backup" xml:space="preserve"><value>备份文件并检查磁盘</value></data>
+  <data name="Act_backup_What" xml:space="preserve"><value>先将重要内容复制到另一块磁盘，再检测这块磁盘及其线缆。修复和长时间扫描会给即将损坏的磁盘增加负担。</value></data>
+  <data name="Act_restart" xml:space="preserve"><value>重启电脑</value></data>
+  <data name="Act_restart_What" xml:space="preserve"><value>保存工作后从“开始”菜单重启，然后重新检查。</value></data>
+  <data name="AfterSuccess" xml:space="preserve"><value>{0} 已无错误完成。这并不代表问题已解决：如有提示请重启，然后重新检查。</value></data>
+  <data name="AfterFailure" xml:space="preserve"><value>{0} 未成功完成。请在“自动脚本”中查看日志。</value></data>
+  <data name="Change" xml:space="preserve"><value>{0}：{1} → {2}</value></data>
+  <data name="NoChanges" xml:space="preserve"><value>与上次检查相比没有变化。</value></data>
+  <data name="Recordings" xml:space="preserve"><value>高级记录</value></data>
+  <data name="RecordingsHere" xml:space="preserve"><value>在问题发生时进行记录</value></data>
+  <data name="MemoryStep1" xml:space="preserve"><value>步骤 1：在电脑空闲时开始记录并等待。</value></data>
+  <data name="MemoryStep2" xml:space="preserve"><value>步骤 2：开始负载，然后执行会引发问题的操作。</value></data>
+  <data name="MemoryStep3" xml:space="preserve"><value>步骤 3：关闭该程序，返回空闲，至少等待一分钟后结束。记录会在 30 分钟后或离开页面时自动停止。</value></data>
+  <data name="Elapsed" xml:space="preserve"><value>{0} · 已用 {1} · {2:N0} 秒后进入下一步</value></data>
+  <data name="ElapsedReady" xml:space="preserve"><value>{0} · 已用 {1} · 可以继续</value></data>
+  <data name="DeviceStep1" xml:space="preserve"><value>步骤 1：开始设备采集，大约需要 20 秒。</value></data>
+  <data name="DeviceStep2" xml:space="preserve"><value>步骤 2：重现断连或卡顿，并在发生的瞬间标记症状。</value></data>
+  <data name="DeviceStep3" xml:space="preserve"><value>步骤 3：将标记与下方各行对照。每个样本显示 DPC 和中断时间最高的处理器；采集无法指出导致峰值的驱动。</value></data>
+  <data name="DeviceElapsed" xml:space="preserve"><value>已用 {0} · 会自动停止，最长 {1}</value></data>
 </root>

@@ -5,19 +5,13 @@
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="Title" xml:space="preserve"><value>修復</value></data>
-  <data name="Description" xml:space="preserve"><value>Windows カーネルメモリを読み取り専用で診断します。</value></data>
-  <data name="Overview" xml:space="preserve"><value>メモリの概要</value></data>
-  <data name="Refresh" xml:space="preserve"><value>スナップショットを更新</value></data>
-  <data name="Snapshot" xml:space="preserve"><value>非ページプール {0:N1} MiB · ページプール {1:N1} MiB · 利用可能 {2:N1} MiB · コミット {3:N1} / {4:N1} MiB（{5:N1}%）</value></data>
   <data name="Unavailable" xml:space="preserve"><value>取得できません（Windows エラー {0}）</value></data>
   <data name="Session" xml:space="preserve"><value>カーネルプールの記録</value></data>
-  <data name="Instructions" xml:space="preserve"><value>PC がアイドル状態のときに開始します。症状を再現する直前に「負荷を開始」、負荷終了後に「アイドルに戻る」を選択します。停止する前に少なくとも 1 分間アイドル状態を維持してください。記録は 30 分後か、このページを離れると終了します。同じ負荷で繰り返して結果を比較してください。</value></data>
   <data name="Start" xml:space="preserve"><value>記録を開始</value></data>
   <data name="Mark" xml:space="preserve"><value>症状をマーク</value></data>
   <data name="Stop" xml:space="preserve"><value>終了して評価</value></data>
   <data name="BeginLoad" xml:space="preserve"><value>負荷を開始</value></data>
   <data name="BeginIdle" xml:space="preserve"><value>アイドルに戻る</value></data>
-  <data name="Minimum" xml:space="preserve"><value>{0} · 残り {1:N0} 秒以上</value></data>
   <data name="Baseline" xml:space="preserve"><value>アイドル基準</value></data>
   <data name="Workload" xml:space="preserve"><value>負荷</value></data>
   <data name="Recovery" xml:space="preserve"><value>負荷後のアイドル</value></data>
@@ -42,7 +36,6 @@
   <data name="WprGuide" xml:space="preserve"><value> — タグの割り当て元が不明な場合はプール使用量を短く記録し、WPA で割り当てスタックを確認します。トレースはローカルに保存してください。</value></data>
   <data name="LinkError" xml:space="preserve"><value>Microsoft のドキュメントを開けませんでした。{0}</value></data>
   <data name="DeviceTitle" xml:space="preserve"><value>デバイスと割り込み</value></data>
-  <data name="DeviceInstructions" xml:space="preserve"><value>切断やカクつきを再現しながら短時間記録します。発生時にマークを付け、CPU サンプルやシステムログのイベントと比較してください。各サンプルは、DPC と ISR の合計時間が最も長い CPU を表示します。この記録だけでは急増の原因となったドライバーを特定できません。</value></data>
   <data name="DeviceStart" xml:space="preserve"><value>デバイスの記録を開始</value></data>
   <data name="DeviceCapturing" xml:space="preserve"><value>記録中です。問題を再現し、発生した時点にマークを付けてください。</value></data>
   <data name="DeviceCancelled" xml:space="preserve"><value>記録をキャンセルしました。</value></data>
@@ -55,4 +48,136 @@
   <data name="DeviceEventUnavailable" xml:space="preserve"><value>システムログ未確認</value></data>
   <data name="DeviceCounters" xml:space="preserve"><value>CPU {0} · DPC 時間 {1}% · 割り込み時間 {2}% · 割り込み/秒 {3:N0} · キュー投入 DPC/秒 {4:N0}</value></data>
   <data name="DeviceEvent" xml:space="preserve"><value>システムログ · {0} · イベント {1}</value></data>
+  <data name="Description" xml:space="preserve"><value>困っていることを選んでください。TweakHub は何も変更せずに PC を確認し、結果を説明して対処法を提案します。</value></data>
+  <data name="Question" xml:space="preserve"><value>どんな症状がありますか？</value></data>
+  <data name="Symptom_Games" xml:space="preserve"><value>ゲームがカクつく、遅延する</value></data>
+  <data name="Symptom_Games_Hint" xml:space="preserve"><value>急なコマ落ち、引っかかり、入力の遅れ</value></data>
+  <data name="Symptom_Crashes" xml:space="preserve"><value>フリーズ、クラッシュ、ブルースクリーン</value></data>
+  <data name="Symptom_Crashes_Hint" xml:space="preserve"><value>PC が止まる、再起動する、アプリが落ちる</value></data>
+  <data name="Symptom_Dropouts" xml:space="preserve"><value>デバイスの接続が切れる</value></data>
+  <data name="Symptom_Dropouts_Hint" xml:space="preserve"><value>USB、マウス、コントローラー、オーディオ</value></data>
+  <data name="Symptom_Slow" xml:space="preserve"><value>PC が遅い、メモリが足りなくなる</value></data>
+  <data name="Symptom_Slow_Hint" xml:space="preserve"><value>動作が重い、使い続けると悪化する</value></data>
+  <data name="Symptom_Broken" xml:space="preserve"><value>Windows やアプリの動作がおかしい</value></data>
+  <data name="Symptom_Broken_Hint" xml:space="preserve"><value>ファイル破損、Microsoft Store、スタートメニュー</value></data>
+  <data name="Symptom_Network" xml:space="preserve"><value>インターネットやネットワークの不調</value></data>
+  <data name="Symptom_Network_Hint" xml:space="preserve"><value>接続できない、サイトが開かない</value></data>
+  <data name="Symptom_Update" xml:space="preserve"><value>Windows Update が失敗する</value></data>
+  <data name="Symptom_Update_Hint" xml:space="preserve"><value>更新プログラムをダウンロードまたはインストールできない</value></data>
+  <data name="Symptom_Features" xml:space="preserve"><value>印刷、OneDrive、Gaming Services</value></data>
+  <data name="Symptom_Features_Hint" xml:space="preserve"><value>これらの機能のいずれかが動かない</value></data>
+  <data name="Symptom_General" xml:space="preserve"><value>わからない：全体を確認する</value></data>
+  <data name="Symptom_General_Hint" xml:space="preserve"><value>上記のすべてを確認します</value></data>
+  <data name="Back" xml:space="preserve"><value>症状の一覧に戻る</value></data>
+  <data name="Step1" xml:space="preserve"><value>1. 確認</value></data>
+  <data name="Step2" xml:space="preserve"><value>2. 確認結果</value></data>
+  <data name="Step3" xml:space="preserve"><value>3. できること</value></data>
+  <data name="Step4" xml:space="preserve"><value>4. 再確認</value></data>
+  <data name="Checking" xml:space="preserve"><value>確認中です。何も変更していません。</value></data>
+  <data name="CheckCancelled" xml:space="preserve"><value>確認をキャンセルしました。</value></data>
+  <data name="CheckAgain" xml:space="preserve"><value>もう一度確認</value></data>
+  <data name="Found" xml:space="preserve"><value>確認結果</value></data>
+  <data name="SummaryIssues" xml:space="preserve"><value>確認が必要な項目: {0}。</value></data>
+  <data name="SummaryNone" xml:space="preserve"><value>今回の確認では問題は見つかりませんでした。問題がないとは限りません。</value></data>
+  <data name="SummaryNotChecked" xml:space="preserve"><value>未確認: {0}。</value></data>
+  <data name="Details" xml:space="preserve"><value>根拠データ</value></data>
+  <data name="LastSeen" xml:space="preserve"><value>記録回数: {0} · 最終 {1:g}</value></data>
+  <data name="State_NoIssue" xml:space="preserve"><value>問題は見つかりません</value></data>
+  <data name="State_Suspected" xml:space="preserve"><value>疑いあり</value></data>
+  <data name="State_Confirmed" xml:space="preserve"><value>確認済み</value></data>
+  <data name="State_NotChecked" xml:space="preserve"><value>未確認</value></data>
+  <data name="Check_BlueScreens" xml:space="preserve"><value>ブルースクリーン</value></data>
+  <data name="Check_Shutdowns" xml:space="preserve"><value>予期しないシャットダウン</value></data>
+  <data name="Check_Hardware" xml:space="preserve"><value>ハードウェアエラー (WHEA)</value></data>
+  <data name="Check_Display" xml:space="preserve"><value>ディスプレイ ドライバーのリセット</value></data>
+  <data name="Check_AppCrashes" xml:space="preserve"><value>アプリのクラッシュ</value></data>
+  <data name="Check_Disks" xml:space="preserve"><value>ディスクの状態</value></data>
+  <data name="Check_Devices" xml:space="preserve"><value>問題のあるデバイス</value></data>
+  <data name="Check_Memory" xml:space="preserve"><value>現在のメモリ</value></data>
+  <data name="Check_PendingRestart" xml:space="preserve"><value>再起動の保留</value></data>
+  <data name="Check_FreeSpace" xml:space="preserve"><value>Windows ドライブの空き容量</value></data>
+  <data name="Check_NetworkLink" xml:space="preserve"><value>ネットワーク接続</value></data>
+  <data name="Check_NetworkDns" xml:space="preserve"><value>名前解決 (DNS)</value></data>
+  <data name="Check_UpdateHistory" xml:space="preserve"><value>失敗した更新</value></data>
+  <data name="Check_Services" xml:space="preserve"><value>無効な Windows サービス</value></data>
+  <data name="Find_BlueScreens" xml:space="preserve"><value>過去 {1} 日間にブルースクリーンが {0} 回記録されています。原因は記録からは分かりません。</value></data>
+  <data name="Find_NoBlueScreens" xml:space="preserve"><value>過去 {0} 日間にブルースクリーンの記録はありません。</value></data>
+  <data name="Find_Shutdowns" xml:space="preserve"><value>過去 {1} 日間の予期しないシャットダウン: {0} 回。停電、強制終了、フリーズは記録上区別できません。</value></data>
+  <data name="Find_NoShutdowns" xml:space="preserve"><value>過去 {0} 日間に予期しないシャットダウンはありません。</value></data>
+  <data name="Find_Hardware" xml:space="preserve"><value>過去 {1} 日間のハードウェアエラー: {0} 件。プロセッサ、メモリ、PCIe デバイス、オーバークロックなどが考えられます。</value></data>
+  <data name="Find_NoHardware" xml:space="preserve"><value>過去 {0} 日間にハードウェアエラーの記録はありません。</value></data>
+  <data name="Find_Display" xml:space="preserve"><value>過去 {1} 日間に、ディスプレイ ドライバーが応答を停止してリセットされた回数: {0}。</value></data>
+  <data name="Find_NoDisplay" xml:space="preserve"><value>過去 {0} 日間にディスプレイ ドライバーのリセットはありません。</value></data>
+  <data name="Find_UpdateHistory" xml:space="preserve"><value>過去 {1} 日間に失敗した更新のインストール: {0} 件。後で成功した可能性もあります。エラーコードは根拠データにあります。</value></data>
+  <data name="Find_NoUpdateHistory" xml:space="preserve"><value>過去 {0} 日間に失敗した更新の記録はありません。</value></data>
+  <data name="Find_LogTruncated" xml:space="preserve"><value>イベント ログが長く全部は読めないため、否定できません。</value></data>
+  <data name="Find_NotChecked" xml:space="preserve"><value>Windows からこの情報を取得できませんでした（権限不足、データなし、タイムアウト）。</value></data>
+  <data name="Find_AppCrashes" xml:space="preserve"><value>過去 {1} 日間のアプリのクラッシュ: {0} 件。対象のアプリは根拠データにあります。</value></data>
+  <data name="Find_NoAppCrashes" xml:space="preserve"><value>過去 {1} 日間のアプリのクラッシュ: {0} 件（通常の範囲）。</value></data>
+  <data name="Find_DiskUnhealthy" xml:space="preserve"><value>Windows が正常でないと報告したドライブ: {0}。何よりも先にファイルをバックアップしてください。</value></data>
+  <data name="Find_DiskErrors" xml:space="preserve"><value>ディスクエラーが記録されています（過去 {1} 日間のイベント: {0} 件、または訂正不能エラー）。ケーブルを確認し、バックアップを取ってください。</value></data>
+  <data name="Find_NoDisks" xml:space="preserve"><value>すべてのドライブは正常と報告され、過去 {0} 日間にディスクエラーはありません。</value></data>
+  <data name="Find_NoDisksNoCounters" xml:space="preserve"><value>すべてのドライブは正常と報告され、過去 {0} 日間にエラーはありません。詳細なエラーカウンターは読み取れませんでした。</value></data>
+  <data name="Find_Devices" xml:space="preserve"><value>問題コードが付いているデバイス: {0}。</value></data>
+  <data name="Find_NoDevices" xml:space="preserve"><value>接続中のデバイスに問題はありません。</value></data>
+  <data name="Find_MemoryFull" xml:space="preserve"><value>現在メモリがほぼ一杯です: コミット {0}%、空き {1} MiB。アプリを閉じるか、増加を記録してください。</value></data>
+  <data name="Find_PoolLarge" xml:space="preserve"><value>カーネル メモリが異常に大きい状態です（非ページ プール {0} MiB）。1 回の値ではリークと言えないため、時間をかけて記録してください。</value></data>
+  <data name="Find_NoMemory" xml:space="preserve"><value>現在メモリには余裕があります。緩やかな増加は記録しないと分かりません。</value></data>
+  <data name="Find_PendingRestart" xml:space="preserve"><value>インストールや変更を完了するため、再起動が必要です。</value></data>
+  <data name="Find_NoPendingRestart" xml:space="preserve"><value>保留中の再起動はありません。</value></data>
+  <data name="Find_FreeSpace" xml:space="preserve"><value>Windows ドライブの空きが少なくなっています: {0} GB（{1}%）。更新やゲームには空き容量が必要です。</value></data>
+  <data name="Find_NoFreeSpace" xml:space="preserve"><value>Windows ドライブの空き: {0} GB（{1}%）。</value></data>
+  <data name="Find_NetworkLink" xml:space="preserve"><value>接続されているネットワーク アダプターがありません。ケーブルや Wi-Fi を確認してください。</value></data>
+  <data name="Find_NoNetworkLink" xml:space="preserve"><value>ネットワーク アダプターは接続されています。</value></data>
+  <data name="Find_NetworkDns" xml:space="preserve"><value>接続されていますが、テスト用の名前を解決できませんでした。DNS サーバー、ルーター、フィルターなどが考えられます。</value></data>
+  <data name="Find_NoNetworkDns" xml:space="preserve"><value>テスト用の名前は正しく解決されました。</value></data>
+  <data name="Find_Services" xml:space="preserve"><value>必要なサービスが無効です: {0}。設定変更や他のツールで無効にされた可能性があります。</value></data>
+  <data name="Find_NoServices" xml:space="preserve"><value>関係する Windows サービスは無効になっていません。</value></data>
+  <data name="WhatToDo" xml:space="preserve"><value>できること</value></data>
+  <data name="SafestFirst" xml:space="preserve"><value>安全なものから順に並んでいます。選んで確認するまで何も実行されません。</value></data>
+  <data name="Supported" xml:space="preserve"><value>確認結果に基づく提案</value></data>
+  <data name="Attempt" xml:space="preserve"><value>試す価値のある対処（結果からの根拠はありません）</value></data>
+  <data name="Admin" xml:space="preserve"><value>管理者権限が必要</value></data>
+  <data name="NoAdmin" xml:space="preserve"><value>管理者権限は不要</value></data>
+  <data name="NeedsRestart" xml:space="preserve"><value>再起動が必要</value></data>
+  <data name="Duration" xml:space="preserve"><value>最大 {0} 分</value></data>
+  <data name="Undo_NothingChanges" xml:space="preserve"><value>それ自体は何も変更しません</value></data>
+  <data name="Undo_Partly" xml:space="preserve"><value>一部のみ元に戻せます</value></data>
+  <data name="Undo_No" xml:space="preserve"><value>元に戻せません</value></data>
+  <data name="Open" xml:space="preserve"><value>開く</value></data>
+  <data name="ShowRecording" xml:space="preserve"><value>記録機能を表示</value></data>
+  <data name="Run" xml:space="preserve"><value>実行…</value></data>
+  <data name="Act_cleanup" xml:space="preserve"><value>空き容量の確保とシェーダー キャッシュの削除</value></data>
+  <data name="Act_cleanup_What" xml:space="preserve"><value>クリーンアップを開き、削除する項目を選びます。シェーダー キャッシュの再作成はカクつきに効くことがあります。</value></data>
+  <data name="Act_devices" xml:space="preserve"><value>デバイスとドライバーを確認</value></data>
+  <data name="Act_devices_What" xml:space="preserve"><value>デバイス画面で問題コード、ドライバー、接続を確認します。</value></data>
+  <data name="Act_power" xml:space="preserve"><value>電源設定を確認</value></data>
+  <data name="Act_power_What" xml:space="preserve"><value>省電力機能は USB ポートを停止したり、クロックを下げたりします。</value></data>
+  <data name="Act_startup" xml:space="preserve"><value>スタートアップ アプリを確認</value></data>
+  <data name="Act_startup_What" xml:space="preserve"><value>Windows と同時に起動するアプリはメモリと CPU を使います。</value></data>
+  <data name="Act_diagnostics" xml:space="preserve"><value>インシデント履歴を確認</value></data>
+  <data name="Act_diagnostics_What" xml:space="preserve"><value>Workshop の診断を開き、エラーの時系列とディスクの詳細を表示します。</value></data>
+  <data name="Act_memory" xml:space="preserve"><value>発生中のメモリを記録</value></data>
+  <data name="Act_memory_What" xml:space="preserve"><value>カーネル メモリが増えて戻らないかを調べる、手順付きの記録です。</value></data>
+  <data name="Act_device" xml:space="preserve"><value>発生中のデバイスと割り込みを記録</value></data>
+  <data name="Act_device_What" xml:space="preserve"><value>マークした瞬間を、CPU の割り込みやデバイス イベントと並べて確認する短い記録です。</value></data>
+  <data name="Act_backup" xml:space="preserve"><value>ファイルをバックアップしてドライブを確認する</value></data>
+  <data name="Act_backup_What" xml:space="preserve"><value>大切なものを先に別のドライブへコピーしてから、このドライブとケーブルを調べてください。修復や長時間のスキャンは、故障しかけたドライブに負担をかけます。</value></data>
+  <data name="Act_restart" xml:space="preserve"><value>PC を再起動</value></data>
+  <data name="Act_restart_What" xml:space="preserve"><value>作業を保存し、スタート メニューから再起動してから、もう一度確認してください。</value></data>
+  <data name="AfterSuccess" xml:space="preserve"><value>{0} はエラーなく終了しました。解決したとは限りません。必要なら再起動し、もう一度確認してください。</value></data>
+  <data name="AfterFailure" xml:space="preserve"><value>{0} は正常に終了しませんでした。自動スクリプトのログを確認してください。</value></data>
+  <data name="Change" xml:space="preserve"><value>{0}: {1} → {2}</value></data>
+  <data name="NoChanges" xml:space="preserve"><value>前回の確認から変化はありません。</value></data>
+  <data name="Recordings" xml:space="preserve"><value>詳細な記録</value></data>
+  <data name="RecordingsHere" xml:space="preserve"><value>問題の発生中に記録する</value></data>
+  <data name="MemoryStep1" xml:space="preserve"><value>手順 1. PC を操作していない状態で記録を開始し、待ちます。</value></data>
+  <data name="MemoryStep2" xml:space="preserve"><value>手順 2. 負荷の開始を押し、問題が起きる操作をします。</value></data>
+  <data name="MemoryStep3" xml:space="preserve"><value>手順 3. そのアプリを閉じ、アイドルに戻すを押して 1 分以上待ってから終了します。30 分後やページを離れると自動で停止します。</value></data>
+  <data name="Elapsed" xml:space="preserve"><value>{0} · 経過 {1} · 次の手順まで {2:N0} 秒</value></data>
+  <data name="ElapsedReady" xml:space="preserve"><value>{0} · 経過 {1} · 次に進めます</value></data>
+  <data name="DeviceStep1" xml:space="preserve"><value>手順 1. デバイスの記録を開始します。所要時間は約 20 秒です。</value></data>
+  <data name="DeviceStep2" xml:space="preserve"><value>手順 2. 切断やカクつきを再現し、起きた瞬間に症状をマークします。</value></data>
+  <data name="DeviceStep3" xml:space="preserve"><value>手順 3. マークと下の行を比較します。各サンプルは DPC と割り込み時間が最も高い CPU を示します。原因のドライバーは特定できません。</value></data>
+  <data name="DeviceElapsed" xml:space="preserve"><value>経過 {0} · 自動で停止（最長 {1}）</value></data>
 </root>

@@ -4,99 +4,265 @@
       xmlns:loc="clr-namespace:TweakHub.Localization"
       Title="{loc:Loc Repair:Title}" Background="Transparent">
     <Page.Resources>
-        <ResourceDictionary Source="SectionStyles.xaml"/>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="SectionStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <Style x:Key="CardBorderStyle" TargetType="Border" BasedOn="{StaticResource SettingsCardStyle}">
+                <Setter Property="Margin" Value="0,0,0,12"/>
+            </Style>
+            <!-- Optional lines take no room until they have something to say. -->
+            <Style x:Key="OptionalTextStyle" TargetType="TextBlock" BasedOn="{StaticResource ValueTextStyle}">
+                <Setter Property="Margin" Value="0,4,0,0"/>
+                <Style.Triggers>
+                    <Trigger Property="Text" Value="">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="HintTextStyle" TargetType="TextBlock" BasedOn="{StaticResource OptionalTextStyle}">
+                <Setter Property="FontSize" Value="12"/>
+                <Setter Property="Foreground" Value="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+            </Style>
+        </ResourceDictionary>
     </Page.Resources>
-    <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <ScrollViewer x:Name="Scroller" VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="32,24,24,16">
             <TextBlock Text="{loc:Loc Repair:Title}" Style="{StaticResource PageHeadingTextStyle}"/>
             <TextBlock Text="{loc:Loc Repair:Description}" Style="{StaticResource PageSubtitleTextStyle}" Margin="0,6,0,20"/>
 
-            <Border Style="{StaticResource SettingsCardStyle}" Margin="0,0,0,12">
-                <StackPanel>
-                    <TextBlock Text="{loc:Loc Repair:Overview}" Style="{StaticResource SectionTitleStyle}"/>
-                    <TextBlock x:Name="Overview" Style="{StaticResource ValueTextStyle}" Margin="0,0,0,8"/>
-                    <WrapPanel>
-                        <Button Content="{loc:Loc Repair:Refresh}" Click="Refresh_Click" Margin="0,0,8,6" Style="{StaticResource SecondaryButtonStyle}"/>
-                        <Button Content="{loc:Loc Workshop:Diagnostics}" Click="Diagnostics_Click" Margin="0,0,8,6" Style="{StaticResource SecondaryButtonStyle}"/>
-                    </WrapPanel>
-                </StackPanel>
-            </Border>
-            <Border Style="{StaticResource SettingsCardStyle}" Margin="0,0,0,12">
-                <StackPanel>
-                    <TextBlock Text="{loc:Loc Repair:Session}" Style="{StaticResource SectionTitleStyle}" Margin="0,0,0,8"/>
-                    <TextBlock Text="{loc:Loc Repair:Instructions}" Style="{StaticResource ValueTextStyle}"/>
-                    <WrapPanel Margin="0,10,0,8">
-                        <Button x:Name="StartButton" Content="{loc:Loc Repair:Start}" Click="Start_Click" Margin="0,0,8,6" Style="{StaticResource ModernButtonStyle}"/>
-                        <Button x:Name="NextButton" Click="Next_Click" Visibility="Collapsed" Margin="0,0,8,6" Style="{StaticResource ModernButtonStyle}"/>
-                        <Button x:Name="MarkButton" Content="{loc:Loc Repair:Mark}" Click="Mark_Click" Visibility="Collapsed" Margin="0,0,8,6" Style="{StaticResource SecondaryButtonStyle}"/>
-                        <Button x:Name="StopButton" Content="{loc:Loc Repair:Stop}" Click="Stop_Click" Visibility="Collapsed" Margin="0,0,8,6" Style="{StaticResource SecondaryButtonStyle}"/>
-                    </WrapPanel>
-                    <TextBlock x:Name="SessionStatus" Style="{StaticResource ValueTextStyle}" Margin="0,0,0,8"/>
-                    <TextBlock x:Name="Finding" Style="{StaticResource ValueTextStyle}" FontWeight="SemiBold"/>
-                    <TextBlock x:Name="Evidence" Style="{StaticResource ValueTextStyle}" Margin="0,4,0,0"/>
-                    <TextBlock x:Name="Previous" Style="{StaticResource ValueTextStyle}" Margin="0,4,0,0"/>
+            <StackPanel x:Name="Landing">
+                <TextBlock Text="{loc:Loc Repair:Question}" Style="{StaticResource SectionTitleStyle}" FontSize="16"/>
+                <ItemsControl x:Name="SymptomCards" Focusable="False">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Tag="{Binding Symptom}" Click="Symptom_Click" Style="{StaticResource SecondaryButtonStyle}"
+                                    Width="280" MinHeight="92" Margin="0,0,10,10" Padding="14,12"
+                                    HorizontalContentAlignment="Stretch" VerticalContentAlignment="Top"
+                                    AutomationProperties.Name="{Binding Name}" AutomationProperties.HelpText="{Binding Hint}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="36"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding Glyph}" Style="{StaticResource IconTextStyle}" FontSize="22" VerticalAlignment="Top"
+                                               Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="{Binding Name}" Style="{StaticResource ValueTextStyle}" FontWeight="SemiBold"/>
+                                        <TextBlock Text="{Binding Hint}" Style="{StaticResource HintTextStyle}"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
 
-                    <DataGrid x:Name="Timeline" Visibility="Collapsed" Style="{StaticResource TriageGridStyle}" MinHeight="130" MaxHeight="290"
-                              CanUserAddRows="False" CanUserSortColumns="False" Margin="0,12,0,0"
-                              AutomationProperties.Name="{loc:Loc Repair:Timeline}">
-                        <DataGrid.Columns>
-                            <DataGridTextColumn Header="{loc:Loc Repair:Time}" Binding="{Binding Time}" Width="Auto"/>
-                            <DataGridTextColumn Header="{loc:Loc Repair:Phase}" Binding="{Binding Phase}" Width="*"/>
-                            <DataGridTextColumn Header="{loc:Loc Repair:Nonpaged}" Binding="{Binding Nonpaged}" Width="*"/>
-                            <DataGridTextColumn Header="{loc:Loc Repair:Paged}" Binding="{Binding Paged}" Width="*"/>
-                            <DataGridTextColumn Header="{loc:Loc Repair:Available}" Binding="{Binding Available}" Width="*"/>
-                            <DataGridTextColumn Header="{loc:Loc Repair:Commit}" Binding="{Binding Commit}" Width="*"/>
-                        </DataGrid.Columns>
-                    </DataGrid>
+            <StackPanel x:Name="Flow" Visibility="Collapsed">
+                <Button x:Name="BackButton" Content="{loc:Loc Repair:Back}" Click="Back_Click" HorizontalAlignment="Left"
+                        Margin="0,0,0,10" Style="{StaticResource SecondaryButtonStyle}"/>
+                <TextBlock x:Name="SymptomTitle" Style="{StaticResource SectionTitleStyle}" FontSize="16"/>
+                <WrapPanel Margin="0,0,0,10">
+                    <TextBlock x:Name="Step1" Text="{loc:Loc Repair:Step1}" Style="{StaticResource ValueTextStyle}" Margin="0,0,18,4"/>
+                    <TextBlock x:Name="Step2" Text="{loc:Loc Repair:Step2}" Style="{StaticResource ValueTextStyle}" Margin="0,0,18,4"/>
+                    <TextBlock x:Name="Step3" Text="{loc:Loc Repair:Step3}" Style="{StaticResource ValueTextStyle}" Margin="0,0,18,4"/>
+                    <TextBlock x:Name="Step4" Text="{loc:Loc Repair:Step4}" Style="{StaticResource ValueTextStyle}" Margin="0,0,0,4"/>
+                </WrapPanel>
+
+                <Border x:Name="CheckCard" Style="{StaticResource CardBorderStyle}">
+                    <StackPanel>
+                        <TextBlock x:Name="CheckStatus" Style="{StaticResource ValueTextStyle}" FontWeight="SemiBold"
+                                   AutomationProperties.LiveSetting="Polite"/>
+                        <ProgressBar x:Name="CheckProgress" Height="4" Margin="0,8,0,10" Minimum="0"
+                                     AutomationProperties.Name="{loc:Loc Repair:Step1}"/>
+                        <ItemsControl x:Name="CheckList" Focusable="False">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,2">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="28"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{Binding Glyph}" Style="{StaticResource IconTextStyle}"
+                                                   Foreground="{DynamicResource IconSecondaryBrush}"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding Name}" Style="{StaticResource ValueTextStyle}"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <Button x:Name="CancelCheckButton" Content="{loc:Loc Tools:Cancel}" Click="CancelCheck_Click" HorizontalAlignment="Left"
+                                Margin="0,10,0,0" Style="{StaticResource SecondaryButtonStyle}"/>
+                        <Button x:Name="RetryButton" Content="{loc:Loc Repair:CheckAgain}" Click="CheckAgain_Click" HorizontalAlignment="Left"
+                                Margin="0,10,0,0" Style="{StaticResource ModernButtonStyle}" Visibility="Collapsed"/>
+                    </StackPanel>
+                </Border>
+
+                <Border x:Name="ResultCard" Style="{StaticResource CardBorderStyle}" Visibility="Collapsed">
+                    <StackPanel>
+                        <TextBlock x:Name="ActionResult" Style="{StaticResource ValueTextStyle}" AutomationProperties.LiveSetting="Polite"/>
+                        <TextBlock x:Name="Changes" Style="{StaticResource OptionalTextStyle}"/>
+                        <Button x:Name="CheckAgainButton" Content="{loc:Loc Repair:CheckAgain}" Click="CheckAgain_Click" HorizontalAlignment="Left"
+                                Margin="0,10,0,0" Style="{StaticResource ModernButtonStyle}"/>
+                    </StackPanel>
+                </Border>
+
+                <Border x:Name="FindingsCard" Style="{StaticResource CardBorderStyle}" Visibility="Collapsed">
+                    <StackPanel>
+                        <TextBlock Text="{loc:Loc Repair:Found}" Style="{StaticResource SectionTitleStyle}"/>
+                        <TextBlock x:Name="Summary" Style="{StaticResource ValueTextStyle}" Margin="0,0,0,6"
+                                   AutomationProperties.LiveSetting="Polite"/>
+                        <ItemsControl x:Name="FindingList" Focusable="False">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,8,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="36"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Style="{StaticResource CheckIconStyle}" FontSize="14" Width="22" Height="22" Padding="0,3,0,0"
+                                                   TextAlignment="Center" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                        <StackPanel Grid.Column="1">
+                                            <TextBlock Style="{StaticResource ValueTextStyle}">
+                                                <Run Text="{Binding Title, Mode=OneWay}" FontWeight="SemiBold"/>
+                                                <Run Text="·"/>
+                                                <Run Text="{Binding State, Mode=OneWay}"/>
+                                            </TextBlock>
+                                            <TextBlock Text="{Binding Explanation}" Style="{StaticResource OptionalTextStyle}"/>
+                                            <TextBlock Text="{Binding When}" Style="{StaticResource HintTextStyle}"/>
+                                            <Expander Header="{loc:Loc Repair:Details}" Margin="0,4,0,0" Visibility="{Binding EvidenceVisibility}"
+                                                      AutomationProperties.Name="{Binding EvidenceName}">
+                                                <TextBox Text="{Binding Evidence, Mode=OneWay}" IsReadOnly="True" BorderThickness="0" Background="Transparent"
+                                                         TextWrapping="Wrap" FontSize="12" FlowDirection="LeftToRight"/>
+                                            </Expander>
+                                        </StackPanel>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <Border x:Name="ActionsCard" Style="{StaticResource CardBorderStyle}" Visibility="Collapsed">
+                    <StackPanel>
+                        <TextBlock Text="{loc:Loc Repair:WhatToDo}" Style="{StaticResource SectionTitleStyle}"/>
+                        <TextBlock Text="{loc:Loc Repair:SafestFirst}" Style="{StaticResource HintTextStyle}" Margin="0,0,0,4"/>
+                        <ItemsControl x:Name="ActionList" Focusable="False">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,10,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="36"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{Binding Number}" Style="{StaticResource ValueTextStyle}" FontWeight="SemiBold" VerticalAlignment="Top"/>
+                                        <StackPanel Grid.Column="1">
+                                            <TextBlock Text="{Binding Name}" Style="{StaticResource ValueTextStyle}" FontWeight="SemiBold"/>
+                                            <TextBlock Text="{Binding What}" Style="{StaticResource OptionalTextStyle}"/>
+                                            <TextBlock Text="{Binding Meta}" Style="{StaticResource HintTextStyle}"/>
+                                            <Button Content="{Binding ButtonText}" Tag="{Binding Action}" Click="Action_Click" HorizontalAlignment="Left"
+                                                    Margin="0,6,0,0" Visibility="{Binding ButtonVisibility}" Style="{StaticResource SecondaryButtonStyle}"
+                                                    AutomationProperties.Name="{Binding ButtonName}"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <Expander x:Name="Recordings" HorizontalAlignment="Stretch" Margin="0,6,0,12">
+                <StackPanel Margin="0,10,0,0">
+                    <Border x:Name="MemoryRecorder" Style="{StaticResource CardBorderStyle}">
+                        <StackPanel>
+                            <TextBlock Text="{loc:Loc Repair:Session}" Style="{StaticResource SectionTitleStyle}"/>
+                            <TextBlock x:Name="MemoryStep1" Text="{loc:Loc Repair:MemoryStep1}" Style="{StaticResource ValueTextStyle}"/>
+                            <TextBlock x:Name="MemoryStep2" Text="{loc:Loc Repair:MemoryStep2}" Style="{StaticResource ValueTextStyle}" Margin="0,4,0,0"/>
+                            <TextBlock x:Name="MemoryStep3" Text="{loc:Loc Repair:MemoryStep3}" Style="{StaticResource ValueTextStyle}" Margin="0,4,0,0"/>
+                            <WrapPanel Margin="0,10,0,0">
+                                <Button x:Name="StartButton" Content="{loc:Loc Repair:Start}" Click="Start_Click" Margin="0,0,8,6" Style="{StaticResource ModernButtonStyle}"/>
+                                <Button x:Name="NextButton" Click="Next_Click" Visibility="Collapsed" Margin="0,0,8,6" Style="{StaticResource ModernButtonStyle}"/>
+                                <Button x:Name="MarkButton" Content="{loc:Loc Repair:Mark}" Click="Mark_Click" Visibility="Collapsed" Margin="0,0,8,6" Style="{StaticResource SecondaryButtonStyle}"/>
+                                <Button x:Name="StopButton" Content="{loc:Loc Repair:Stop}" Click="Stop_Click" Visibility="Collapsed" Margin="0,0,8,6" Style="{StaticResource SecondaryButtonStyle}"/>
+                            </WrapPanel>
+                            <TextBlock x:Name="SessionStatus" Style="{StaticResource OptionalTextStyle}" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="Finding" Style="{StaticResource OptionalTextStyle}" FontWeight="SemiBold" AutomationProperties.LiveSetting="Polite"/>
+                            <TextBlock x:Name="Evidence" Style="{StaticResource OptionalTextStyle}"/>
+                            <TextBlock x:Name="Previous" Style="{StaticResource OptionalTextStyle}"/>
+
+                            <DataGrid x:Name="Timeline" Visibility="Collapsed" Style="{StaticResource TriageGridStyle}" MinHeight="130" MaxHeight="290"
+                                      CanUserAddRows="False" CanUserSortColumns="False" Margin="0,12,0,0" MinColumnWidth="120"
+                                      AutomationProperties.Name="{loc:Loc Repair:Timeline}">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="{loc:Loc Repair:Time}" Binding="{Binding Time}" Width="Auto"/>
+                                    <DataGridTextColumn Header="{loc:Loc Repair:Phase}" Binding="{Binding Phase}" Width="*"/>
+                                    <DataGridTextColumn Header="{loc:Loc Repair:Nonpaged}" Binding="{Binding Nonpaged}" Width="*"/>
+                                    <DataGridTextColumn Header="{loc:Loc Repair:Paged}" Binding="{Binding Paged}" Width="*"/>
+                                    <DataGridTextColumn Header="{loc:Loc Repair:Available}" Binding="{Binding Available}" Width="*"/>
+                                    <DataGridTextColumn Header="{loc:Loc Repair:Commit}" Binding="{Binding Commit}" Width="*"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </StackPanel>
+                    </Border>
+
+                    <Border x:Name="DeviceRecorder" Style="{StaticResource CardBorderStyle}">
+                        <StackPanel>
+                            <TextBlock Text="{loc:Loc Repair:DeviceTitle}" Style="{StaticResource SectionTitleStyle}"/>
+                            <TextBlock x:Name="DeviceStep1" Text="{loc:Loc Repair:DeviceStep1}" Style="{StaticResource ValueTextStyle}"/>
+                            <TextBlock x:Name="DeviceStep2" Text="{loc:Loc Repair:DeviceStep2}" Style="{StaticResource ValueTextStyle}" Margin="0,4,0,0"/>
+                            <TextBlock x:Name="DeviceStep3" Text="{loc:Loc Repair:DeviceStep3}" Style="{StaticResource ValueTextStyle}" Margin="0,4,0,0"/>
+                            <WrapPanel Margin="0,10,0,0">
+                                <Button x:Name="DeviceStartButton" Content="{loc:Loc Repair:DeviceStart}" Click="DeviceStart_Click" Margin="0,0,8,6" Style="{StaticResource ModernButtonStyle}"/>
+                                <Button x:Name="DeviceMarkButton" Content="{loc:Loc Repair:Mark}" Click="DeviceMark_Click" Visibility="Collapsed" Margin="0,0,8,6" Style="{StaticResource ModernButtonStyle}"/>
+                                <Button x:Name="DeviceCancelButton" Content="{loc:Loc Tools:Cancel}" Click="DeviceCancel_Click" Visibility="Collapsed" Margin="0,0,8,6" Style="{StaticResource SecondaryButtonStyle}"/>
+                            </WrapPanel>
+                            <TextBlock x:Name="DeviceElapsed" Style="{StaticResource OptionalTextStyle}"/>
+                            <TextBlock x:Name="DeviceStatus" Style="{StaticResource OptionalTextStyle}" FontWeight="SemiBold" AutomationProperties.LiveSetting="Polite"/>
+                            <DataGrid x:Name="DeviceTimeline" Visibility="Collapsed" Style="{StaticResource TriageGridStyle}" MinHeight="130" MaxHeight="290"
+                                      CanUserAddRows="False" CanUserSortColumns="False" Margin="0,12,0,0"
+                                      AutomationProperties.Name="{loc:Loc Repair:DeviceTitle}">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="{loc:Loc Repair:Time}" Binding="{Binding Time}" Width="Auto"/>
+                                    <DataGridTemplateColumn Header="{loc:Loc Repair:DeviceObservation}" Width="*">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding Text}" TextWrapping="Wrap" Margin="4,2" VerticalAlignment="Center"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource CardBorderStyle}">
+                        <StackPanel>
+                            <TextBlock Text="{loc:Loc Repair:Tools}" Style="{StaticResource SectionTitleStyle}"/>
+                            <TextBlock Style="{StaticResource ValueTextStyle}" Margin="0,0,0,6">
+                                <Hyperlink NavigateUri="https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/using-poolmon-to-find-a-kernel-mode-memory-leak"
+                                           RequestNavigate="Documentation_RequestNavigate">PoolMon</Hyperlink>
+                                <Run Text="{loc:Loc Repair:PoolMonGuide}"/>
+                            </TextBlock>
+                            <TextBlock Style="{StaticResource ValueTextStyle}" Margin="0,0,0,6">
+                                <Hyperlink NavigateUri="https://learn.microsoft.com/en-us/sysinternals/downloads/rammap"
+                                           RequestNavigate="Documentation_RequestNavigate">RAMMap</Hyperlink>
+                                <Run Text="{loc:Loc Repair:RamMapGuide}"/>
+                            </TextBlock>
+                            <TextBlock Style="{StaticResource ValueTextStyle}">
+                                <Hyperlink NavigateUri="https://learn.microsoft.com/en-us/troubleshoot/windows-server/support-tools/support-tools-xperf-wpa-wpr#examples"
+                                           RequestNavigate="Documentation_RequestNavigate">WPR / WPA</Hyperlink>
+                                <Run Text="{loc:Loc Repair:WprGuide}"/>
+                            </TextBlock>
+                            <TextBlock x:Name="LinkError" Style="{StaticResource OptionalTextStyle}"/>
+                            <Button Content="{loc:Loc Workshop:Diagnostics}" Click="Diagnostics_Click" HorizontalAlignment="Left"
+                                    Margin="0,10,0,0" Style="{StaticResource SecondaryButtonStyle}"/>
+                        </StackPanel>
+                    </Border>
                 </StackPanel>
-            </Border>
-            <Border Style="{StaticResource SettingsCardStyle}" Margin="0,0,0,12">
-                <StackPanel>
-                    <TextBlock Text="{loc:Loc Repair:DeviceTitle}" Style="{StaticResource SectionTitleStyle}" Margin="0,0,0,8"/>
-                    <TextBlock Text="{loc:Loc Repair:DeviceInstructions}" Style="{StaticResource ValueTextStyle}"/>
-                    <WrapPanel Margin="0,10,0,8">
-                        <Button x:Name="DeviceStartButton" Content="{loc:Loc Repair:DeviceStart}" Click="DeviceStart_Click" Margin="0,0,8,6" Style="{StaticResource ModernButtonStyle}"/>
-                        <Button x:Name="DeviceMarkButton" Content="{loc:Loc Repair:Mark}" Click="DeviceMark_Click" IsEnabled="False" Margin="0,0,8,6" Style="{StaticResource SecondaryButtonStyle}"/>
-                        <Button x:Name="DeviceCancelButton" Content="{loc:Loc Tools:Cancel}" Click="DeviceCancel_Click" IsEnabled="False" Margin="0,0,8,6" Style="{StaticResource SecondaryButtonStyle}"/>
-                    </WrapPanel>
-                    <TextBlock x:Name="DeviceStatus" Style="{StaticResource ValueTextStyle}" AutomationProperties.LiveSetting="Polite"/>
-                    <DataGrid x:Name="DeviceTimeline" Visibility="Collapsed" Style="{StaticResource TriageGridStyle}" MinHeight="130" MaxHeight="290"
-                              CanUserAddRows="False" CanUserSortColumns="False" Margin="0,12,0,0"
-                              AutomationProperties.Name="{loc:Loc Repair:DeviceTitle}">
-                        <DataGrid.Columns>
-                            <DataGridTextColumn Header="{loc:Loc Repair:Time}" Binding="{Binding Time}" Width="Auto"/>
-                            <DataGridTemplateColumn Header="{loc:Loc Repair:DeviceObservation}" Width="*">
-                                <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding Text}" TextWrapping="Wrap" Margin="4,2"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                            </DataGridTemplateColumn>
-                        </DataGrid.Columns>
-                    </DataGrid>
-                </StackPanel>
-            </Border>
-            <Border Style="{StaticResource SettingsCardStyle}" Margin="0,0,0,12">
-                <StackPanel>
-                    <TextBlock Text="{loc:Loc Repair:Tools}" Style="{StaticResource SectionTitleStyle}" Margin="0,0,0,8"/>
-                    <TextBlock Style="{StaticResource ValueTextStyle}" Margin="0,0,0,6">
-                        <Hyperlink NavigateUri="https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/using-poolmon-to-find-a-kernel-mode-memory-leak"
-                                   RequestNavigate="Documentation_RequestNavigate">PoolMon</Hyperlink>
-                        <Run Text="{loc:Loc Repair:PoolMonGuide}"/>
-                    </TextBlock>
-                    <TextBlock Style="{StaticResource ValueTextStyle}" Margin="0,0,0,6">
-                        <Hyperlink NavigateUri="https://learn.microsoft.com/en-us/sysinternals/downloads/rammap"
-                                   RequestNavigate="Documentation_RequestNavigate">RAMMap</Hyperlink>
-                        <Run Text="{loc:Loc Repair:RamMapGuide}"/>
-                    </TextBlock>
-                    <TextBlock Style="{StaticResource ValueTextStyle}">
-                        <Hyperlink NavigateUri="https://learn.microsoft.com/en-us/troubleshoot/windows-server/support-tools/support-tools-xperf-wpa-wpr#examples"
-                                   RequestNavigate="Documentation_RequestNavigate">WPR / WPA</Hyperlink>
-                        <Run Text="{loc:Loc Repair:WprGuide}"/>
-                    </TextBlock>
-                    <TextBlock x:Name="LinkError" Style="{StaticResource ValueTextStyle}" Margin="0,4,0,0"/>
-                </StackPanel>
-            </Border>
+            </Expander>
         </StackPanel>
     </ScrollViewer>
 </Page>
