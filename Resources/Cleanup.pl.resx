@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Czyszczenie</value></data>
+  <data name="Scan" xml:space="preserve"><value>Szybkie skanowanie</value></data>
+  <data name="CleanSelected" xml:space="preserve"><value>Wyczyść zaznaczone</value></data>
+  <data name="PreviewCleanup" xml:space="preserve"><value>Podgląd czyszczenia</value></data>
+  <data name="PreviewItems" xml:space="preserve"><value>Elementy wybrane do usunięcia</value></data>
+  <data name="PreviewExcluded" xml:space="preserve"><value>Wykluczone z szacunku i czyszczenia ({0}).</value></data>
+  <data name="StorageRecommendations" xml:space="preserve"><value>Zalecenia dotyczące czyszczenia</value></data>
+  <data name="SavePreferences" xml:space="preserve"><value>Zapisz wybór</value></data>
+  <data name="Components" xml:space="preserve"><value>Magazyn składników systemu Windows</value></data>
+  <data name="ComponentHint" xml:space="preserve"><value>Przeanalizuj magazyn składników osobno. Czyszczenie może potrwać dłużej i od razu usuwa zastąpione wersje składników, bez okresu karencji zaplanowanego zadania. Wymagana jest zgoda administratora.</value></data>
+  <data name="Analyze" xml:space="preserve"><value>Analizuj jako administrator</value></data>
+  <data name="CleanComponents" xml:space="preserve"><value>Wyczyść składniki</value></data>
+  <data name="OriginalOutput" xml:space="preserve"><value>Oryginalne dane wyjściowe DISM</value></data>
+  <data name="Review" xml:space="preserve"><value>Skanowanie zakończone. Sprawdź wybór.</value></data>
+  <data name="ScanCanceled" xml:space="preserve"><value>Skanowanie anulowane. Przeskanuj ponownie, aby wyczyścić.</value></data>
+  <data name="ConfirmClean" xml:space="preserve"><value>Potwierdź, aby trwale usunąć te elementy. Pliki zmienione po skanowaniu zostaną pominięte.</value></data>
+  <data name="Cleaning" xml:space="preserve"><value>Czyszczenie wybranych kategorii…</value></data>
+  <data name="CleanFinished" xml:space="preserve"><value>Czyszczenie zakończone. Przeskanuj ponownie przed kolejnym czyszczeniem.</value></data>
+  <data name="AnalyzeAgain" xml:space="preserve"><value>Przed czyszczeniem ponownie przeanalizuj składniki.</value></data>
+  <data name="ConfirmComponents" xml:space="preserve"><value>Uruchomić teraz czyszczenie składników DISM? Zastąpione wersje składników zostaną od razu usunięte.</value></data>
+  <data name="Servicing" xml:space="preserve"><value>Oczekiwanie na zakończenie DISM…</value></data>
+  <data name="AnalysisResult" xml:space="preserve"><value>Windows zaleca czyszczenie: {0}. Liczba pakietów do odzyskania: {1}.</value></data>
+  <data name="SettingsUnavailable" xml:space="preserve"><value>System Windows nie mógł otworzyć zaleceń dotyczących czyszczenia na tym urządzeniu.</value></data>
+  <data name="PreferencesSaved" xml:space="preserve"><value>Zapisano preferencje kategorii.</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Niedostępne</value></data>
+  <data name="CacheEstimate" xml:space="preserve"><value>Pamięcią podręczną optymalizacji dostarczania zarządza Windows. Nie wiadomo, ile miejsca można zwolnić.</value></data>
+  <data name="ExecutionResult" xml:space="preserve"><value>{0}. Ukończono: {1:N0}. Pominięto: {2:N0}. Niepowodzenia: {3:N0}.</value></data>
+  <data name="Reason" xml:space="preserve"><value>{0:N0} {1}</value></data>
+  <data name="SpaceChange" xml:space="preserve"><value>Zmiana wolnego miejsca: {0}</value></data>
+  <data name="Unexpected" xml:space="preserve"><value>Nieoczekiwane lub nieczytelne wyniki.</value></data>
+  <data name="UserTemp" xml:space="preserve"><value>Twoje pliki tymczasowe</value></data>
+  <data name="UserTempHint" xml:space="preserve"><value>Znany lokalny folder Temp zalogowanego użytkownika. Zachowuje ostatnie pliki i rozpoznane dzienniki diagnostyczne.</value></data>
+  <data name="WindowsTemp" xml:space="preserve"><value>Pliki tymczasowe systemu Windows</value></data>
+  <data name="WindowsTempHint" xml:space="preserve"><value>Pliki z folderu Windows Temp zmodyfikowane co najmniej dzień temu. Uwzględniane są tylko elementy dostępne dla tej sesji.</value></data>
+  <data name="DeliveryOptimization" xml:space="preserve"><value>Pamięć podręczna optymalizacji dostarczania</value></data>
+  <data name="DeliveryOptimizationHint" xml:space="preserve"><value>Ukończone, nieprzypięte wpisy pamięci podręcznej wskazane przez Windows. Usunięcie wymaga zgody administratora.</value></data>
+  <data name="ShaderCache" xml:space="preserve"><value>Pamięć podręczna shaderów DirectX i GPU</value></data>
+  <data name="ShaderCacheHint" xml:space="preserve"><value>Opcjonalne czyszczenie. Gry i aplikacje graficzne mogą się chwilowo przycinać podczas odbudowy shaderów.</value></data>
+  <data name="Completed" xml:space="preserve"><value>Ukończono</value></data>
+  <data name="Skipped" xml:space="preserve"><value>Pominięto</value></data>
+  <data name="Failed" xml:space="preserve"><value>Niepowodzenie</value></data>
+  <data name="RestartRequired" xml:space="preserve"><value>Wymagane ponowne uruchomienie</value></data>
+  <data name="NoRestart" xml:space="preserve"><value>Ponowne uruchomienie nie jest wymagane.</value></data>
+  <data name="NoFreeSpace" xml:space="preserve"><value>Windows nie podał ilości wolnego miejsca.</value></data>
+  <data name="Missing" xml:space="preserve"><value>brakujące lokalizacje lub wpisy</value></data>
+  <data name="Inaccessible" xml:space="preserve"><value>niedostępne lokalizacje lub wpisy</value></data>
+  <data name="Unsafe" xml:space="preserve"><value>połączone, przekierowane lub nieobsługiwane lokalizacje lub wpisy</value></data>
+  <data name="RecentOrProtected" xml:space="preserve"><value>ostatnie lub chronione wpisy</value></data>
+  <data name="Locked" xml:space="preserve"><value>używane lokalizacje lub wpisy</value></data>
+  <data name="Changed" xml:space="preserve"><value>wpisy zmienione od czasu podglądu</value></data>
+  <data name="IdentityChanged" xml:space="preserve"><value>Nie udało się zweryfikować pierwotnego użytkownika lub dozwolonych ścieżek. Przeskanuj ponownie.</value></data>
+  <data name="NoPreview" xml:space="preserve"><value>Brak zweryfikowanych wpisów pamięci podręcznej do wyczyszczenia.</value></data>
+  <data name="ElevationDeclined" xml:space="preserve"><value>Odmówiono zgody administratora.</value></data>
+  <data name="CacheFailed" xml:space="preserve"><value>Windows nie potwierdził wyczyszczenia pamięci podręcznej.</value></data>
+  <data name="ServicingBusy" xml:space="preserve"><value>Obsługa składników systemu Windows jest już w toku.</value></data>
+  <data name="ComponentVerificationFailed" xml:space="preserve"><value>Czyszczenie zostało wykonane, ale DISM nie mógł potem zweryfikować magazynu składników. Uruchom analizę ponownie, aby sprawdzić wynik.</value></data>
+  <data name="Disks" xml:space="preserve"><value>Dyski lokalne</value></data>
+  <data name="ReadingDisks" xml:space="preserve"><value>Odczytywanie miejsca na dyskach…</value></data>
+  <data name="DiskUsage" xml:space="preserve"><value>Zajęte {0} · wolne {1} · łącznie {2}</value></data>
+  <data name="SpaceChangeHint" xml:space="preserve"><value>Zmiana wolnego miejsca podczas czyszczenia, z uwzględnieniem działania innych aplikacji.</value></data>
+  <data name="Presets" xml:space="preserve"><value>Zestawy ustawień</value></data>
+  <data name="PresetTemp" xml:space="preserve"><value>Pliki tymczasowe</value></data>
+  <data name="PresetShaders" xml:space="preserve"><value>Pamięć podręczna shaderów</value></data>
+  <data name="PresetAll" xml:space="preserve"><value>Wszystkie kategorie</value></data>
+  <data name="PresetSaved" xml:space="preserve"><value>Zapisany wybór</value></data>
+  <data name="Categories" xml:space="preserve"><value>Kategorie</value></data>
+  <data name="Details" xml:space="preserve"><value>Szczegóły</value></data>
+  <data name="Tools" xml:space="preserve"><value>Narzędzia systemu Windows</value></data>
+  <data name="Ready" xml:space="preserve"><value>Przeskanuj, aby znaleźć pliki i pamięci podręczne, które możesz usunąć.</value></data>
+  <data name="ScanProgress" xml:space="preserve"><value>Skanowanie · kategorie {0}/{1}</value></data>
+  <data name="Candidates" xml:space="preserve"><value>Do usunięcia: {0:N0}</value></data>
+  <data name="SelectionSize" xml:space="preserve"><value>Wybrano · {0}</value></data>
+  <data name="SelectionSummary" xml:space="preserve"><value>Wybrano · szacunkowo {0} · elementy: {1:N0}</value></data>
+  <data name="SelectionSummaryUnknown" xml:space="preserve"><value>Wybrano · szacunek miejsca niedostępny · elementy: {0:N0}</value></data>
+  <data name="SelectionPartial" xml:space="preserve"><value>Wybrano · {0} · szacunek częściowy · elementy: {1:N0}</value></data>
+  <data name="EstimateHint" xml:space="preserve"><value>Szacunek to suma rozmiarów plików. Miejsce faktycznie zwolnione przez Windows może się różnić.</value></data>
+</root>

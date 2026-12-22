@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="InputTitle" xml:space="preserve"><value>周辺機器のテスト</value></data>
+  <data name="InputHelp" xml:space="preserve"><value>キーボード入力は、このウィンドウがアクティブな間だけ読み取ります。コントローラーは XInput スロットを選んでください。画面パターンでは、Space キーまたはクリックで色を変更し、Esc キーまたは右クリックで終了します。</value></data>
+  <data name="Keyboard" xml:space="preserve"><value>キーボードの同時押しをテスト</value></data>
+  <data name="Stop" xml:space="preserve"><value>停止</value></data>
+  <data name="Controller" xml:space="preserve"><value>XInput コントローラーをテスト</value></data>
+  <data name="Neutral" xml:space="preserve"><value>スティックの中心を 3 秒間測定</value></data>
+  <data name="Monitor" xml:space="preserve"><value>画面パターンを表示</value></data>
+  <data name="ShowMotion" xml:space="preserve"><value>動きのテストを表示</value></data>
+  <data name="MotionHelp" xml:space="preserve"><value>動く境界線の残像を確認します。Esc キーまたは右クリックで終了します。</value></data>
+  <data name="RenderRate" xml:space="preserve"><value>WPF 描画の推定値 · {0:N1} 回/秒</value></data>
+  <data name="DisplayMax" xml:space="preserve"><value>この解像度での Windows の最高モード · {0}</value></data>
+  <data name="Refresh" xml:space="preserve"><value>更新</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>利用不可</value></data>
+  <data name="KeyboardHelp" xml:space="preserve"><value>複数のキーを同時に押し続けてください。現在の数と最大数はキーボードごとに数えます。スキャンコードは物理キーを示します。Esc キーでテストを停止します。</value></data>
+  <data name="KeyboardResult" xml:space="preserve"><value>{0} · 押下中 {1}、最大 {2}&#10;スキャンコード {3}</value></data>
+  <data name="NoController" xml:space="preserve"><value>このスロットに XInput コントローラーはありません。検出した切断回数 {0}。</value></data>
+  <data name="ControllerState" xml:space="preserve"><value>左 X {0:P1}、Y {1:P1} · 右 X {2:P1}、Y {3:P1}&#10;トリガー {4}/255、{5}/255 · ボタン 0x{6:X4}&#10;検出した切断回数 {7}</value></data>
+  <data name="NeutralMeasuring" xml:space="preserve"><value>測定中です。両方のスティックに触れないでください。{0} サンプル。最大のずれ LX {1:P1}、LY {2:P1}、RX {3:P1}、RY {4:P1}。</value></data>
+  <data name="NeutralResult" xml:space="preserve"><value>中心のテストが終了しました。{0} サンプル。最大のずれ LX {1:P1}、LY {2:P1}、RX {3:P1}、RY {4:P1}。</value></data>
+  <data name="NeutralRange" xml:space="preserve"><value>観測された変動 LX {0:P1}、LY {1:P1}、RX {2:P1}、RY {3:P1}。</value></data>
+  <data name="Stopped" xml:space="preserve"><value>停止しました。セッションの途中だった場合、結果は一部のみです。</value></data>
+  <data name="DisplayMode" xml:space="preserve"><value>Windows の現在の表示モード · {0}</value></data>
+  <data name="MonitorHelp" xml:space="preserve"><value>単色を表示して、ムラや固着したピクセルを探します。Space キーまたはクリックで色を変更し、Esc キーまたは右クリックで終了します。</value></data>
+  <data name="Frames" xml:space="preserve"><value>キャプチャを比較</value></data>
+  <data name="FrameHelp" xml:space="preserve"><value>同じプレイブックの実行前後に記録した CapFrameX の JSON をインポートします。シーンと設定が一致していることを確認し、中断された記録は事前に除いてください。</value></data>
+  <data name="Scene" xml:space="preserve"><value>ゲームとシーン</value></data>
+  <data name="FrameSettings" xml:space="preserve"><value>ゲームの設定</value></data>
+  <data name="Resolution" xml:space="preserve"><value>解像度</value></data>
+  <data name="ImportBefore" xml:space="preserve"><value>実行前をインポート</value></data>
+  <data name="ImportAfter" xml:space="preserve"><value>実行後をインポート</value></data>
+  <data name="Save" xml:space="preserve"><value>比較を保存</value></data>
+  <data name="ReadFailed" xml:space="preserve"><value>データを読み取れませんでした。ソースが利用可能か確認して、もう一度お試しください。</value></data>
+  <data name="CaptureInvalid" xml:space="preserve"><value>インポートに失敗しました。有効なフレームタイムを含む CapFrameX の JSON ファイルを 20 個まで選択してください。以前のインポートは保持されます。</value></data>
+  <data name="FrameRequired" xml:space="preserve"><value>シーン、設定、解像度を入力し、少なくとも 1 組の記録をインポートしてください。</value></data>
+  <data name="Saved" xml:space="preserve"><value>このバージョンのプレイブックの比較を保存しました。</value></data>
+  <data name="SaveFailed" xml:space="preserve"><value>データを保存できませんでした。</value></data>
+  <data name="Before" xml:space="preserve"><value>実行前</value></data>
+  <data name="After" xml:space="preserve"><value>実行後</value></data>
+  <data name="NoData" xml:space="preserve"><value>利用できるデータがありません。</value></data>
+  <data name="DifferentProcess" xml:space="preserve"><value>実行ファイルがキャプチャ間で異なるか、記録されていません。記録ごとの値を個別に比較してください。</value></data>
+  <data name="DifferentDriver" xml:space="preserve"><value>GPU ドライバーのバージョンがキャプチャ間で異なるか、記録されていません。</value></data>
+  <data name="MoreRuns" xml:space="preserve"><value>再現性を確認するため、条件ごとに 3 回以上の記録をおすすめします。</value></data>
+  <data name="DifferentDuration" xml:space="preserve"><value>記録時間の差が 15% を超えています。中断された記録や条件の異なる記録がないか確認してください。</value></data>
+  <data name="FrameDelta" xml:space="preserve"><value>実行後 − 実行前、記録の平均 · {0:+0.00;-0.00;0.00} FPS · p95 {1:+0.00;-0.00;0.00} ms · p99 {2:+0.00;-0.00;0.00} ms</value></data>
+  <data name="FrameRun" xml:space="preserve"><value>記録 {0} · {1:N1} 秒 · {2:N0} フレーム · {3:N2} FPS · p50 {4:N2} ms · p95 {5:N2} ms · p99 {6:N2} ms</value></data>
+  <data name="Diagnostics" xml:space="preserve"><value>診断と問題の履歴</value></data>
+  <data name="Incidents" xml:space="preserve"><value>問題の履歴を読み取る</value></data>
+  <data name="Firmware" xml:space="preserve"><value>ファームウェアとマザーボード</value></data>
+  <data name="FirmwareSource" xml:space="preserve"><value>ソース · Windows CIM と TweakHub のマザーボードカタログ。</value></data>
+  <data name="Manual" xml:space="preserve"><value>メーカーのマニュアルを開く</value></data>
+  <data name="IncidentHelp" xml:space="preserve"><value>Windows のイベントと TweakHub の操作を同じタイムラインに表示します。時刻の近い項目は原因を探す手がかりになります。イベントの原文とパスは表示しません。</value></data>
+  <data name="Range" xml:space="preserve"><value>対象期間</value></data>
+  <data name="Day" xml:space="preserve"><value>24 時間</value></data>
+  <data name="Week" xml:space="preserve"><value>7 日間</value></data>
+  <data name="Fortnight" xml:space="preserve"><value>14 日間</value></data>
+  <data name="IncidentFilter" xml:space="preserve"><value>問題のフィルター</value></data>
+  <data name="AllIncidents" xml:space="preserve"><value>すべての種類</value></data>
+  <data name="DiskEvents" xml:space="preserve"><value>ディスクのイベントのみ</value></data>
+  <data name="DiskHealth" xml:space="preserve"><value>ディスクの状態</value></data>
+  <data name="Marker" xml:space="preserve"><value>現在時刻をマーク</value></data>
+  <data name="OpenRepair" xml:space="preserve"><value>修復を開く</value></data>
+  <data name="OpenStorage" xml:space="preserve"><value>ストレージを開く</value></data>
+  <data name="OpenLinks" xml:space="preserve"><value>PCIe トポロジを開く</value></data>
+  <data name="Reading" xml:space="preserve"><value>データを読み取り中…</value></data>
+  <data name="ChannelFailed" xml:space="preserve"><value>{0} · 読み取りに失敗したか、アクセスが拒否されました。取得できたイベント {1} 件。</value></data>
+  <data name="ChannelTruncated" xml:space="preserve"><value>{0} · 該当するイベントのうち最新の {1} 件を表示しています。</value></data>
+  <data name="ChannelCount" xml:space="preserve"><value>{0} · 該当するイベント {1} 件。</value></data>
+  <data name="EventHang" xml:space="preserve"><value>アプリの応答停止</value></data>
+  <data name="EventCrash" xml:space="preserve"><value>アプリのクラッシュ</value></data>
+  <data name="EventHardware" xml:space="preserve"><value>ハードウェアイベント</value></data>
+  <data name="EventShutdown" xml:space="preserve"><value>予期しないシャットダウン</value></data>
+  <data name="EventBugcheck" xml:space="preserve"><value>システムのバグチェック</value></data>
+  <data name="EventDisplay" xml:space="preserve"><value>グラフィックスイベント</value></data>
+  <data name="EventDisk" xml:space="preserve"><value>ストレージイベント</value></data>
+  <data name="OperationShort" xml:space="preserve"><value>TweakHub · {0} · {1}</value></data>
+  <data name="Succeeded" xml:space="preserve"><value>成功</value></data>
+  <data name="Failed" xml:space="preserve"><value>失敗</value></data>
+  <data name="OperationLimit" xml:space="preserve"><value>TweakHub の操作は、ログの末尾 2 MiB にある最新 500 件までに限られます。</value></data>
+  <data name="OperationUnavailable" xml:space="preserve"><value>TweakHub の操作ログを読み取れませんでした。</value></data>
+  <data name="MarkerUnavailable" xml:space="preserve"><value>ローカルのタイムラインマーカーを読み取れませんでした。</value></data>
+  <data name="ManualMarker" xml:space="preserve"><value>ユーザーのマーカー</value></data>
+  <data name="DiskSource" xml:space="preserve"><value>ソース · Windows ストレージの信頼性カウンター。プロバイダーや接続方法により、取得できる項目が限られることがあります。履歴には Windows のストレージイベントを表示します。</value></data>
+  <data name="DiskUnknown" xml:space="preserve"><value>ストレージプロバイダーから信頼性カウンターを取得できませんでした。</value></data>
+  <data name="DiskCounters" xml:space="preserve"><value>温度 {0} · 消耗 {1} · 通電時間 {2}&#10;読み取りエラー {3}、未訂正 {5} · 書き込みエラー {4}、未訂正 {6}</value></data>
+  <data name="Board" xml:space="preserve"><value>マザーボード · {0} {1} · リビジョン {2}</value></data>
+  <data name="Bios" xml:space="preserve"><value>BIOS · {0} · 日付 {1}</value></data>
+  <data name="FirmwareUnknown" xml:space="preserve"><value>CIM が報告するのは設定済みのメモリ速度です。XMP、EXPO、チャネルモード、ReBAR の状態には別の情報源が必要です。</value></data>
+  <data name="ManualMatch" xml:space="preserve"><value>カタログとの一致 · {0}。マニュアルの対応リビジョンを上記のリビジョンと照合してください。</value></data>
+  <data name="NoManual" xml:space="preserve"><value>このモデル専用の確認済みメーカーマニュアルはカタログにありません。</value></data>
+  <data name="Memory" xml:space="preserve"><value>RAM · スロット {0} · モジュール {1} · 設定値 {2}</value></data>
+  <data name="History" xml:space="preserve"><value>変更履歴</value></data>
+  <data name="HistoryHelp" xml:space="preserve"><value>監査ログに最近の操作を表示します。バックアップ済みのレジストリ調整を選ぶと、元の値、最後に確認した値、現在の値を確認できます。</value></data>
+  <data name="HistoryTweak" xml:space="preserve"><value>バックアップ済みの調整</value></data>
+  <data name="Undo" xml:space="preserve"><value>選択した調整を復元</value></data>
+  <data name="HistoryState" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="HistoryOwned" xml:space="preserve"><value>バックアップと現在の状態を確認済み</value></data>
+  <data name="HistoryConflict" xml:space="preserve"><value>状態または所有権が競合しています。ここでは復元できません。</value></data>
+  <data name="NoManagedHistory" xml:space="preserve"><value>この画面で利用できるバックアップ済みのレジストリ調整はありません。</value></data>
+  <data name="RestartPending" xml:space="preserve"><value>再起動待ち</value></data>
+  <data name="RestartRequired" xml:space="preserve"><value>この調整の変更には再起動が必要です</value></data>
+  <data name="NoRestart" xml:space="preserve"><value>この調整の再起動は記録されていません</value></data>
+  <data name="HistorySetting" xml:space="preserve"><value>{0} · {1}&#10;元の値 {2}&#10;最後に確認した値 {3}&#10;現在の値 {4}&#10;</value></data>
+  <data name="ConfirmUndo" xml:space="preserve"><value>{0} の元の値を復元しますか？</value></data>
+  <data name="Restored" xml:space="preserve"><value>元の値を復元し、確認しました。</value></data>
+  <data name="RestoreFailed" xml:space="preserve"><value>復元を確認できませんでした。操作が失敗または競合した場合、バックアップは保持されています。</value></data>
+  <data name="Absent" xml:space="preserve"><value>値なし</value></data>
+  <data name="StartupComparison" xml:space="preserve"><value>スタートアップの比較</value></data>
+  <data name="StartupHelp" xml:space="preserve"><value>ローカルに基準を保存し、再度スキャンすると変更を確認できます。比較には同じ権限レベルを使います。部分的なスキャンでは、保護された項目が含まれないことがあります。</value></data>
+  <data name="StartupScanCompare" xml:space="preserve"><value>スキャンして比較</value></data>
+  <data name="StartupBaseline" xml:space="preserve"><value>スキャンして基準を保存</value></data>
+  <data name="StartupStart" xml:space="preserve"><value>基準を保存するか、保存済みの基準と今すぐ比較してください。</value></data>
+  <data name="StartupConfirm" xml:space="preserve"><value>今すぐスキャンして、この権限レベルの保存済みの基準を置き換えますか？</value></data>
+  <data name="StartupSaved" xml:space="preserve"><value>基準を保存しました · {0:g} · {1} 項目。</value></data>
+  <data name="NoBaseline" xml:space="preserve"><value>この権限レベルの基準はありません。先に保存してください。</value></data>
+  <data name="StartupSummary" xml:space="preserve"><value>基準 {0:g} · 現在 {1:g} · 変更 {2} 件</value></data>
+  <data name="StartupChanged" xml:space="preserve"><value>変更</value></data>
+  <data name="StartupRemoved" xml:space="preserve"><value>現在のスキャンになし</value></data>
+  <data name="StartupAdded" xml:space="preserve"><value>追加</value></data>
+  <data name="Enabled" xml:space="preserve"><value>有効</value></data>
+  <data name="Disabled" xml:space="preserve"><value>無効</value></data>
+  <data name="GpuSession" xml:space="preserve"><value>GPU の測定</value></data>
+  <data name="GpuHelp" xml:space="preserve"><value>測定中に、調べたいゲームやアプリを実行してください。現在の PCIe の世代とレーン幅は負荷によって変わることがあります。取得できる値はドライバーによって異なります。</value></data>
+  <data name="Start" xml:space="preserve"><value>測定を開始</value></data>
+  <data name="NoGpuSensors" xml:space="preserve"><value>対応する NVIDIA または AMD のテレメトリがありません。PCIe トポロジで Windows のデバイス情報は確認できます。</value></data>
+  <data name="GpuReady" xml:space="preserve"><value>GPU を選び、測定中に負荷をかけてください。</value></data>
+  <data name="Sampling" xml:space="preserve"><value>最大 15 サンプルを測定中です。ゲームやアプリに切り替えられます。</value></data>
+  <data name="GpuDone" xml:space="preserve"><value>測定が終了しました。</value></data>
+  <data name="GpuSamples" xml:space="preserve"><value>成功した読み取り {0}/{1}</value></data>
+  <data name="GpuNvidia" xml:space="preserve"><value>ソース · nvidia-smi 経由の NVIDIA ドライバー。リンクの最大値はドライバーが報告した値です。</value></data>
+  <data name="GpuAmd" xml:space="preserve"><value>ソース · AMD ADLX。この連携で取得できるのは PCIe リンクのみです。</value></data>
+  <data name="GpuPeak" xml:space="preserve"><value>観測された最高温度 · {0}</value></data>
+  <data name="GpuSample" xml:space="preserve"><value>{0:T} · 負荷 {1} · {2} · {3} · PCIe Gen {4} ×{5}、最大 Gen {6} ×{7} · {8}</value></data>
+  <data name="GpuNoLimit" xml:space="preserve"><value>クロックイベントの報告なし</value></data>
+  <data name="GpuIdle" xml:space="preserve"><value>アイドル</value></data>
+  <data name="GpuAppClock" xml:space="preserve"><value>アプリケーションクロックの設定</value></data>
+  <data name="GpuPower" xml:space="preserve"><value>ソフトウェア電力制限</value></data>
+  <data name="GpuSlowdown" xml:space="preserve"><value>ハードウェアによる減速</value></data>
+  <data name="GpuSync" xml:space="preserve"><value>同期ブースト</value></data>
+  <data name="GpuThermal" xml:space="preserve"><value>温度制限</value></data>
+  <data name="GpuPowerBrake" xml:space="preserve"><value>外部電力ブレーキ</value></data>
+  <data name="GpuDisplayClock" xml:space="preserve"><value>ディスプレイクロックの設定</value></data>
+</root>

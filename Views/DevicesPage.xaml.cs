@@ -14,7 +14,7 @@ public partial class DevicesPage : Page
         };
     }
 
-    internal void OpenStorage() => Tabs.SelectedItem = StorageTab;
+    internal void OpenStorage() => (Tabs.SelectedItem, WindowsTabs.SelectedItem) = (WindowsTab, StorageTab);
     internal void OpenLinks() => Tabs.SelectedItem = LinksTab;
 
     private void InputTests_Click(object sender, RoutedEventArgs e) =>
@@ -22,7 +22,8 @@ public partial class DevicesPage : Page
 
     private async void Tabs_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (!ReferenceEquals(e.OriginalSource, Tabs) || Tabs.SelectedItem is not TabItem tab) return;
+        // Also handles the nested groups. Each control reacts only to its own selection, not to one bubbling up.
+        if (!ReferenceEquals(e.OriginalSource, sender) || ((TabControl)sender).SelectedItem is not TabItem tab) return;
         // Create each editor on first use, then keep its selection and controls between visits.
         switch (tab.Name)
         {
