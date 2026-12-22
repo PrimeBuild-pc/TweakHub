@@ -51,6 +51,8 @@ public class CleanupTests
         var path = CreateAged(Root, "changed.tmp");
         var before = File.GetLastWriteTimeUtc(path);
         var candidates = CleanupFiles.Scan(Root, Cutoff, new(), CancellationToken.None);
+        // Two writes in the same system clock tick (about 16 ms) get the same change time.
+        Thread.Sleep(50);
         File.WriteAllText(path, "new");
         File.SetLastWriteTimeUtc(path, before);
 
