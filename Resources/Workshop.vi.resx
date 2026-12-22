@@ -1,0 +1,156 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="InputTitle" xml:space="preserve"><value>Kiểm tra ngoại vi</value></data>
+  <data name="InputHelp" xml:space="preserve"><value>Chỉ đọc bàn phím khi cửa sổ này đang hoạt động. Với tay cầm, chọn khe XInput. Với mẫu màn hình, dùng Space hoặc nhấp để đổi màu và Esc hoặc nhấp chuột phải để thoát.</value></data>
+  <data name="Keyboard" xml:space="preserve"><value>Kiểm tra rollover bàn phím</value></data>
+  <data name="Stop" xml:space="preserve"><value>Dừng</value></data>
+  <data name="Controller" xml:space="preserve"><value>Kiểm tra tay cầm XInput</value></data>
+  <data name="Neutral" xml:space="preserve"><value>Đo tâm cần analog trong 3 giây</value></data>
+  <data name="Monitor" xml:space="preserve"><value>Hiện mẫu màn hình</value></data>
+  <data name="ShowMotion" xml:space="preserve"><value>Hiện kiểm tra chuyển động</value></data>
+  <data name="MotionHelp" xml:space="preserve"><value>Quan sát vệt sau cạnh đang di chuyển. Esc hoặc nhấp chuột phải để thoát.</value></data>
+  <data name="RenderRate" xml:space="preserve"><value>Ước tính dựng hình WPF · {0:N1} lần cập nhật/s</value></data>
+  <data name="DisplayMax" xml:space="preserve"><value>Chế độ Windows cao nhất ở độ phân giải này · {0}</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Làm mới</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>Không khả dụng</value></data>
+  <data name="KeyboardHelp" xml:space="preserve"><value>Giữ nhiều phím cùng lúc. Số hiện tại và đỉnh được đếm riêng cho từng bàn phím. Mã quét xác định phím vật lý. Esc dừng kiểm tra.</value></data>
+  <data name="KeyboardResult" xml:space="preserve"><value>{0} · Đang giữ {1}, đỉnh {2}
+Mã quét {3}</value></data>
+  <data name="NoController" xml:space="preserve"><value>Không có tay cầm XInput ở khe này. Số lần ngắt kết nối quan sát được {0}.</value></data>
+  <data name="ControllerState" xml:space="preserve"><value>Trái X {0:P1}, Y {1:P1} · Phải X {2:P1}, Y {3:P1}
+Cò {4}/255 và {5}/255 · Nút 0x{6:X4}
+Số lần ngắt kết nối quan sát được {7}</value></data>
+  <data name="NeutralMeasuring" xml:space="preserve"><value>Đang đo. Đừng chạm cả hai cần. {0} mẫu. Độ lệch đỉnh LX {1:P1}, LY {2:P1}, RX {3:P1}, RY {4:P1}.</value></data>
+  <data name="NeutralResult" xml:space="preserve"><value>Đã xong kiểm tra tâm. {0} mẫu. Độ lệch đỉnh LX {1:P1}, LY {2:P1}, RX {3:P1}, RY {4:P1}.</value></data>
+  <data name="NeutralRange" xml:space="preserve"><value>Biến thiên quan sát được LX {0:P1}, LY {1:P1}, RX {2:P1}, RY {3:P1}.</value></data>
+  <data name="Stopped" xml:space="preserve"><value>Đã dừng. Kết quả chỉ một phần nếu phiên đang chạy.</value></data>
+  <data name="DisplayMode" xml:space="preserve"><value>Chế độ hiển thị Windows đang dùng · {0}</value></data>
+  <data name="MonitorHelp" xml:space="preserve"><value>Dùng màu đặc để tìm vùng không đều hoặc điểm ảnh kẹt. Space hoặc nhấp đổi màu. Esc hoặc nhấp chuột phải để thoát.</value></data>
+  <data name="Frames" xml:space="preserve"><value>So sánh bản ghi</value></data>
+  <data name="FrameHelp" xml:space="preserve"><value>Nhập các lượt CapFrameX JSON trước và sau cùng một playbook. Kiểm tra cảnh và cài đặt giống nhau. Bỏ lượt bị gián đoạn trước khi nhập.</value></data>
+  <data name="Scene" xml:space="preserve"><value>Game và cảnh</value></data>
+  <data name="FrameSettings" xml:space="preserve"><value>Cài đặt game</value></data>
+  <data name="Resolution" xml:space="preserve"><value>Độ phân giải</value></data>
+  <data name="ImportBefore" xml:space="preserve"><value>Nhập bản trước</value></data>
+  <data name="ImportAfter" xml:space="preserve"><value>Nhập bản sau</value></data>
+  <data name="Save" xml:space="preserve"><value>Lưu so sánh</value></data>
+  <data name="ReadFailed" xml:space="preserve"><value>Không đọc được dữ liệu. Kiểm tra nguồn khả dụng và thử lại.</value></data>
+  <data name="CaptureInvalid" xml:space="preserve"><value>Nhập thất bại. Chọn tối đa 20 tệp CapFrameX JSON có dữ liệu thời gian khung hình dùng được. Dữ liệu đã nhập trước được giữ.</value></data>
+  <data name="FrameRequired" xml:space="preserve"><value>Nhập cảnh, cài đặt, độ phân giải và nhập ít nhất một bộ lượt chạy.</value></data>
+  <data name="Saved" xml:space="preserve"><value>Đã lưu so sánh cho phiên bản playbook này.</value></data>
+  <data name="SaveFailed" xml:space="preserve"><value>Không lưu được dữ liệu.</value></data>
+  <data name="Before" xml:space="preserve"><value>Trước</value></data>
+  <data name="After" xml:space="preserve"><value>Sau</value></data>
+  <data name="NoData" xml:space="preserve"><value>Không có dữ liệu.</value></data>
+  <data name="DifferentProcess" xml:space="preserve"><value>Tệp thực thi khác nhau giữa các bản ghi hoặc bị thiếu. So từng giá trị theo lượt.</value></data>
+  <data name="DifferentDriver" xml:space="preserve"><value>Phiên bản trình điều khiển GPU khác nhau giữa các bản ghi hoặc bị thiếu.</value></data>
+  <data name="MoreRuns" xml:space="preserve"><value>Nên có ít nhất ba lượt mỗi điều kiện để kiểm tra độ lặp lại.</value></data>
+  <data name="DifferentDuration" xml:space="preserve"><value>Thời lượng các lượt chênh hơn 15%. Kiểm tra lượt bị gián đoạn hoặc không khớp.</value></data>
+  <data name="FrameDelta" xml:space="preserve"><value>Sau trừ trước, trung bình các lượt · {0:+0.00;-0.00;0.00} FPS · p95 {1:+0.00;-0.00;0.00} ms · p99 {2:+0.00;-0.00;0.00} ms</value></data>
+  <data name="FrameRun" xml:space="preserve"><value>Lượt {0} · {1:N1} s · {2:N0} khung hình · {3:N2} FPS · p50 {4:N2} ms · p95 {5:N2} ms · p99 {6:N2} ms</value></data>
+  <data name="Diagnostics" xml:space="preserve"><value>Chẩn đoán và lịch sử sự cố</value></data>
+  <data name="Incidents" xml:space="preserve"><value>Đọc lịch sử sự cố</value></data>
+  <data name="Firmware" xml:space="preserve"><value>Firmware và bo mạch chủ</value></data>
+  <data name="FirmwareSource" xml:space="preserve"><value>Nguồn · Windows CIM và danh mục bo mạch chủ của TweakHub.</value></data>
+  <data name="Manual" xml:space="preserve"><value>Mở sách hướng dẫn của hãng</value></data>
+  <data name="IncidentHelp" xml:space="preserve"><value>Sự kiện Windows và thao tác TweakHub dùng chung dòng thời gian. Mục gần nhau có thể gợi hướng khắc phục. Các trường hiển thị bỏ nội dung sự kiện thô và đường dẫn.</value></data>
+  <data name="Range" xml:space="preserve"><value>Khoảng thời gian sự cố</value></data>
+  <data name="Day" xml:space="preserve"><value>24 giờ</value></data>
+  <data name="Week" xml:space="preserve"><value>7 ngày</value></data>
+  <data name="Fortnight" xml:space="preserve"><value>14 ngày</value></data>
+  <data name="IncidentFilter" xml:space="preserve"><value>Lọc sự cố</value></data>
+  <data name="AllIncidents" xml:space="preserve"><value>Mọi loại sự cố</value></data>
+  <data name="DiskEvents" xml:space="preserve"><value>Chỉ sự kiện đĩa</value></data>
+  <data name="DiskHealth" xml:space="preserve"><value>Sức khỏe đĩa</value></data>
+  <data name="Marker" xml:space="preserve"><value>Đánh dấu thời điểm hiện tại</value></data>
+  <data name="OpenRepair" xml:space="preserve"><value>Mở Sửa chữa</value></data>
+  <data name="OpenStorage" xml:space="preserve"><value>Mở Lưu trữ</value></data>
+  <data name="OpenLinks" xml:space="preserve"><value>Mở sơ đồ PCIe</value></data>
+  <data name="Reading" xml:space="preserve"><value>Đang đọc dữ liệu…</value></data>
+  <data name="ChannelFailed" xml:space="preserve"><value>{0} · đọc thất bại hoặc bị từ chối. Sự kiện khả dụng {1}.</value></data>
+  <data name="ChannelTruncated" xml:space="preserve"><value>{0} · hiện {1} sự kiện khớp mới nhất.</value></data>
+  <data name="ChannelCount" xml:space="preserve"><value>{0} · {1} sự kiện khớp.</value></data>
+  <data name="EventHang" xml:space="preserve"><value>Ứng dụng treo</value></data>
+  <data name="EventCrash" xml:space="preserve"><value>Ứng dụng sập</value></data>
+  <data name="EventHardware" xml:space="preserve"><value>Sự kiện phần cứng</value></data>
+  <data name="EventShutdown" xml:space="preserve"><value>Tắt máy đột ngột</value></data>
+  <data name="EventBugcheck" xml:space="preserve"><value>System bugcheck</value></data>
+  <data name="EventDisplay" xml:space="preserve"><value>Sự kiện đồ họa</value></data>
+  <data name="EventDisk" xml:space="preserve"><value>Sự kiện lưu trữ</value></data>
+  <data name="OperationShort" xml:space="preserve"><value>TweakHub · {0} · {1}</value></data>
+  <data name="Succeeded" xml:space="preserve"><value>Thành công</value></data>
+  <data name="Failed" xml:space="preserve"><value>Thất bại</value></data>
+  <data name="OperationLimit" xml:space="preserve"><value>Thao tác TweakHub giới hạn ở 500 bản ghi mới nhất trong 2 MiB cuối của nhật ký.</value></data>
+  <data name="OperationUnavailable" xml:space="preserve"><value>Không đọc được nhật ký thao tác TweakHub.</value></data>
+  <data name="MarkerUnavailable" xml:space="preserve"><value>Không đọc được dấu thời gian cục bộ.</value></data>
+  <data name="ManualMarker" xml:space="preserve"><value>Dấu của người dùng</value></data>
+  <data name="DiskSource" xml:space="preserve"><value>Nguồn · Bộ đếm độ tin cậy Windows Storage. Nhà cung cấp và kiểu kết nối có thể giới hạn trường khả dụng. Lịch sử sự kiện đĩa hiện các sự kiện lưu trữ Windows.</value></data>
+  <data name="DiskUnknown" xml:space="preserve"><value>Nhà cung cấp lưu trữ không trả về bộ đếm độ tin cậy.</value></data>
+  <data name="DiskCounters" xml:space="preserve"><value>Nhiệt độ {0} · hao mòn {1} · giờ hoạt động {2}
+Lỗi đọc {3}, không sửa được {5} · lỗi ghi {4}, không sửa được {6}</value></data>
+  <data name="Board" xml:space="preserve"><value>Bo mạch chủ · {0} {1} · bản {2}</value></data>
+  <data name="Bios" xml:space="preserve"><value>BIOS · {0} · ngày {1}</value></data>
+  <data name="FirmwareUnknown" xml:space="preserve"><value>CIM báo tốc độ bộ nhớ đã cấu hình. Trạng thái XMP, EXPO, kênh và ReBAR cần nguồn khác.</value></data>
+  <data name="ManualMatch" xml:space="preserve"><value>Khớp danh mục · {0}. Đối chiếu các bản được hỗ trợ trong sách hướng dẫn với bản ở trên.</value></data>
+  <data name="NoManual" xml:space="preserve"><value>Danh mục không có sách hướng dẫn đã kiểm chứng cho model này.</value></data>
+  <data name="Memory" xml:space="preserve"><value>RAM · khe {0} · mô-đun {1} · đã cấu hình {2}</value></data>
+  <data name="History" xml:space="preserve"><value>Lịch sử thay đổi</value></data>
+  <data name="HistoryHelp" xml:space="preserve"><value>Nhật ký kiểm tra hiện các thao tác gần đây. Chọn một tinh chỉnh registry đã sao lưu để xem giá trị gốc, giá trị xác minh gần nhất và giá trị hiện tại.</value></data>
+  <data name="HistoryTweak" xml:space="preserve"><value>Tinh chỉnh đã sao lưu</value></data>
+  <data name="Undo" xml:space="preserve"><value>Khôi phục tinh chỉnh đã chọn</value></data>
+  <data name="HistoryState" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="HistoryOwned" xml:space="preserve"><value>Đã xác minh bản sao lưu và trạng thái hiện tại</value></data>
+  <data name="HistoryConflict" xml:space="preserve"><value>Xung đột trạng thái hoặc quyền sở hữu. Không khôi phục được ở đây.</value></data>
+  <data name="NoManagedHistory" xml:space="preserve"><value>Không có tinh chỉnh registry đã sao lưu trong khung nhìn này.</value></data>
+  <data name="RestartPending" xml:space="preserve"><value>Đang chờ khởi động lại</value></data>
+  <data name="RestartRequired" xml:space="preserve"><value>Thay đổi của tinh chỉnh này cần khởi động lại</value></data>
+  <data name="NoRestart" xml:space="preserve"><value>Không ghi nhận cần khởi động lại cho tinh chỉnh này</value></data>
+  <data name="HistorySetting" xml:space="preserve"><value>{0} · {1}
+Gốc {2}
+Xác minh gần nhất {3}
+Hiện tại {4}
+</value></data>
+  <data name="ConfirmUndo" xml:space="preserve"><value>Khôi phục giá trị gốc cho {0}?</value></data>
+  <data name="Restored" xml:space="preserve"><value>Đã khôi phục và xác minh giá trị gốc.</value></data>
+  <data name="RestoreFailed" xml:space="preserve"><value>Không xác minh được việc khôi phục. Bản sao lưu được giữ nếu thao tác thất bại hoặc xung đột.</value></data>
+  <data name="Absent" xml:space="preserve"><value>Không có giá trị</value></data>
+  <data name="StartupComparison" xml:space="preserve"><value>So sánh khởi động</value></data>
+  <data name="StartupHelp" xml:space="preserve"><value>Lưu mốc tại máy rồi quét lại để xem thay đổi. So sánh dùng cùng mức quyền. Quét một phần có thể bỏ sót mục được bảo vệ.</value></data>
+  <data name="StartupScanCompare" xml:space="preserve"><value>Quét và so sánh</value></data>
+  <data name="StartupBaseline" xml:space="preserve"><value>Quét và lưu mốc</value></data>
+  <data name="StartupStart" xml:space="preserve"><value>Lưu mốc, hoặc so ngay với mốc đã lưu.</value></data>
+  <data name="StartupConfirm" xml:space="preserve"><value>Quét ngay và thay mốc đã lưu cho mức quyền này?</value></data>
+  <data name="StartupSaved" xml:space="preserve"><value>Đã lưu mốc · {0:g} · {1} mục.</value></data>
+  <data name="NoBaseline" xml:space="preserve"><value>Chưa có mốc cho mức quyền này. Hãy lưu trước.</value></data>
+  <data name="StartupSummary" xml:space="preserve"><value>Mốc {0:g} · hiện tại {1:g} · {2} thay đổi</value></data>
+  <data name="StartupChanged" xml:space="preserve"><value>Đã đổi</value></data>
+  <data name="StartupRemoved" xml:space="preserve"><value>Thiếu trong lượt quét hiện tại</value></data>
+  <data name="StartupAdded" xml:space="preserve"><value>Được thêm</value></data>
+  <data name="Enabled" xml:space="preserve"><value>Đã bật</value></data>
+  <data name="Disabled" xml:space="preserve"><value>Đã tắt</value></data>
+  <data name="GpuSession" xml:space="preserve"><value>Đo GPU</value></data>
+  <data name="GpuHelp" xml:space="preserve"><value>Chạy tải của bạn trong khi đo. Thế hệ và độ rộng PCIe hiện tại có thể đổi theo tải. Số đọc được tùy trình điều khiển.</value></data>
+  <data name="Start" xml:space="preserve"><value>Bắt đầu đo</value></data>
+  <data name="NoGpuSensors" xml:space="preserve"><value>Không có nhà cung cấp dữ liệu NVIDIA hay AMD được hỗ trợ. Bạn vẫn xem được dữ liệu thiết bị Windows trong sơ đồ PCIe.</value></data>
+  <data name="GpuReady" xml:space="preserve"><value>Chọn GPU và chạy tải của bạn trong khi đo.</value></data>
+  <data name="Sampling" xml:space="preserve"><value>Đang đo tối đa 15 mẫu. Bạn có thể chuyển sang tải của mình ngay.</value></data>
+  <data name="GpuDone" xml:space="preserve"><value>Đã đo xong.</value></data>
+  <data name="GpuSamples" xml:space="preserve"><value>Lần đọc thành công {0}/{1}</value></data>
+  <data name="GpuNvidia" xml:space="preserve"><value>Nguồn · Trình điều khiển NVIDIA qua nvidia-smi. Giá trị liên kết tối đa là mức trình điều khiển báo.</value></data>
+  <data name="GpuAmd" xml:space="preserve"><value>Nguồn · AMD ADLX. Phần tích hợp này chỉ báo liên kết PCIe.</value></data>
+  <data name="GpuPeak" xml:space="preserve"><value>Nhiệt độ cao nhất quan sát được · {0}</value></data>
+  <data name="GpuSample" xml:space="preserve"><value>{0:T} · tải {1} · {2} · {3} · PCIe Gen {4} ×{5}, tối đa Gen {6} ×{7} · {8}</value></data>
+  <data name="GpuNoLimit" xml:space="preserve"><value>Không có sự kiện xung nhịp nào</value></data>
+  <data name="GpuIdle" xml:space="preserve"><value>Khi máy rảnh</value></data>
+  <data name="GpuAppClock" xml:space="preserve"><value>Thiết lập xung ứng dụng</value></data>
+  <data name="GpuPower" xml:space="preserve"><value>Giới hạn công suất phần mềm</value></data>
+  <data name="GpuSlowdown" xml:space="preserve"><value>Phần cứng giảm tốc</value></data>
+  <data name="GpuSync" xml:space="preserve"><value>Sync boost</value></data>
+  <data name="GpuThermal" xml:space="preserve"><value>Giới hạn nhiệt</value></data>
+  <data name="GpuPowerBrake" xml:space="preserve"><value>Hãm công suất ngoài</value></data>
+  <data name="GpuDisplayClock" xml:space="preserve"><value>Thiết lập xung hiển thị</value></data>
+</root>

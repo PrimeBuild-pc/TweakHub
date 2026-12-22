@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Sửa chữa</value></data>
+  <data name="Description" xml:space="preserve"><value>Chẩn đoán chỉ đọc của Windows cho bộ nhớ nhân.</value></data>
+  <data name="Overview" xml:space="preserve"><value>Tổng quan bộ nhớ</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Làm mới ảnh chụp</value></data>
+  <data name="Snapshot" xml:space="preserve"><value>Nonpaged pool {0:N1} MiB · Paged pool {1:N1} MiB · Khả dụng {2:N1} MiB · Commit {3:N1} / {4:N1} MiB ({5:N1}%)</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>Không khả dụng (lỗi Windows {0})</value></data>
+  <data name="Session" xml:space="preserve"><value>Ghi pool nhân</value></data>
+  <data name="Instructions" xml:space="preserve"><value>Bắt đầu khi PC đang rảnh. Chọn Bắt đầu tải ngay trước khi tái hiện triệu chứng, rồi chọn Trở về rảnh khi hết tải. Giữ PC rảnh ít nhất một phút trước khi dừng. Việc ghi tự kết thúc sau 30 phút hoặc khi bạn rời trang này. Lặp lại với cùng tải để so sánh.</value></data>
+  <data name="Start" xml:space="preserve"><value>Bắt đầu ghi</value></data>
+  <data name="Mark" xml:space="preserve"><value>Đánh dấu triệu chứng</value></data>
+  <data name="Stop" xml:space="preserve"><value>Kết thúc và đánh giá</value></data>
+  <data name="BeginLoad" xml:space="preserve"><value>Bắt đầu tải</value></data>
+  <data name="BeginIdle" xml:space="preserve"><value>Trở về rảnh</value></data>
+  <data name="Minimum" xml:space="preserve"><value>{0} · còn ít nhất {1:N0} s</value></data>
+  <data name="Baseline" xml:space="preserve"><value>Mốc lúc rảnh</value></data>
+  <data name="Workload" xml:space="preserve"><value>Tải</value></data>
+  <data name="Recovery" xml:space="preserve"><value>Rảnh sau tải</value></data>
+  <data name="Symptom" xml:space="preserve"><value>Đã đánh dấu triệu chứng</value></data>
+  <data name="Coverage" xml:space="preserve"><value>Mẫu bộ nhớ đã thu {0} / {1}</value></data>
+  <data name="Timeline" xml:space="preserve"><value>Dòng thời gian bộ nhớ</value></data>
+  <data name="Time" xml:space="preserve"><value>Đã trôi qua</value></data>
+  <data name="Phase" xml:space="preserve"><value>Giai đoạn</value></data>
+  <data name="Nonpaged" xml:space="preserve"><value>Nonpaged (MiB)</value></data>
+  <data name="Paged" xml:space="preserve"><value>Paged (MiB)</value></data>
+  <data name="Available" xml:space="preserve"><value>Khả dụng (MiB)</value></data>
+  <data name="Commit" xml:space="preserve"><value>Commit (%)</value></data>
+  <data name="NoGrowth" xml:space="preserve"><value>Không thấy nonpaged pool tăng kéo dài trong phiên này.</value></data>
+  <data name="SuspectedGrowth" xml:space="preserve"><value>Nghi nonpaged pool tăng. Nó tăng liên tục khi có tải và vẫn cao lúc rảnh. Chưa rõ nguyên nhân. So các tag bằng PoolMon.</value></data>
+  <data name="Inconclusive" xml:space="preserve"><value>Xu hướng chưa kết luận được. Lặp lại với cùng tải, mốc ổn định và thời gian rảnh dài hơn.</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>Chưa kiểm tra xu hướng. Một giai đoạn quá ngắn, một lần lấy mẫu lỗi, hoặc có khoảng trống lấy mẫu.</value></data>
+  <data name="Evidence" xml:space="preserve"><value>Mốc lúc rảnh {0:N1} MiB · Thay đổi sau tải {1:+0.0;-0.0;0.0} MiB</value></data>
+  <data name="Previous" xml:space="preserve"><value>Lần ghi trước trong phiên ứng dụng này ({0:g}) · Thay đổi pool {2:+0.0;-0.0;0.0} MiB. {1}</value></data>
+  <data name="Tools" xml:space="preserve"><value>Công cụ khắc phục sự cố của Microsoft</value></data>
+  <data name="PoolMonGuide" xml:space="preserve"><value> — So số byte, lần cấp phát và giải phóng theo tag khi có tải và lúc rảnh. Chỉ một tag không xác định được trình điều khiển.</value></data>
+  <data name="RamMapGuide" xml:space="preserve"><value> — So ảnh chụp bộ nhớ vật lý ở cùng giai đoạn tải và rảnh.</value></data>
+  <data name="WprGuide" xml:space="preserve"><value> — Nếu tag không rõ ràng, ghi một trace Pool usage ngắn và xem stack cấp phát trong WPA. Giữ trace trên máy.</value></data>
+  <data name="LinkError" xml:space="preserve"><value>Không mở được tài liệu Microsoft. {0}</value></data>
+  <data name="DeviceTitle" xml:space="preserve"><value>Thiết bị và ngắt</value></data>
+  <data name="DeviceInstructions" xml:space="preserve"><value>Ghi một đoạn ngắn trong khi tái hiện mất kết nối hoặc giật. Đánh dấu khi nó xảy ra để so với mẫu CPU và sự kiện thiết bị trong nhật ký System. Mỗi mẫu cho biết CPU có tổng thời gian DPC và ISR cao nhất. Bản ghi không xác định được trình điều khiển nào gây đột biến.</value></data>
+  <data name="DeviceStart" xml:space="preserve"><value>Bắt đầu ghi thiết bị</value></data>
+  <data name="DeviceCapturing" xml:space="preserve"><value>Đang ghi. Hãy tái hiện triệu chứng và đánh dấu khi nó xảy ra.</value></data>
+  <data name="DeviceCancelled" xml:space="preserve"><value>Đã hủy bản ghi.</value></data>
+  <data name="DeviceFailed" xml:space="preserve"><value>Không ghi được. Thử lại nếu bộ đếm hiệu năng Windows và nhật ký System khả dụng.</value></data>
+  <data name="DeviceMarked" xml:space="preserve"><value>Đang ghi · {0} dấu triệu chứng</value></data>
+  <data name="DeviceObservation" xml:space="preserve"><value>Quan sát</value></data>
+  <data name="DeviceCoverage" xml:space="preserve"><value>Mẫu CPU: {0}/{1} · {2}</value></data>
+  <data name="DeviceEventCount" xml:space="preserve"><value>Sự kiện thiết bị: {0}</value></data>
+  <data name="DeviceEventLimit" xml:space="preserve"><value>Sự kiện thiết bị: hiện {0} sự kiện mới nhất</value></data>
+  <data name="DeviceEventUnavailable" xml:space="preserve"><value>Chưa kiểm tra nhật ký System</value></data>
+  <data name="DeviceCounters" xml:space="preserve"><value>CPU {0} · Thời gian DPC {1}% · Thời gian ngắt {2}% · Ngắt/s {3:N0} · DPC xếp hàng/s {4:N0}</value></data>
+  <data name="DeviceEvent" xml:space="preserve"><value>Nhật ký System · {0} · Sự kiện {1}</value></data>
+</root>

@@ -1,0 +1,101 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="DisablePowerThrottlingName" xml:space="preserve"><value>Tắt Power Throttling toàn cục</value></data>
+  <data name="DisablePowerThrottlingDescription" xml:space="preserve"><value>Tắt Windows Power Throttling cho ứng dụng nền. Tách biệt với trạng thái CPU tối thiểu của gói nguồn; không tắt bảo vệ nhiệt. Tùy chọn, không tự động khuyến nghị: có thể tăng tiêu thụ điện và nhiệt độ, không đảm bảo lợi cho game. Cần khởi động lại. Khôi phục đưa lại giá trị registry gốc.</value></data>
+  <data name="DisableHibernationName" xml:space="preserve"><value>Tắt hibernation</value></data>
+  <data name="DisableHibernationDescription" xml:space="preserve"><value>Dùng powercfg để xóa tệp hibernation và lấy lại dung lượng đĩa, không tăng FPS. Cũng khiến Fast Startup và hybrid sleep không dùng được. Lưu loại và kích thước hibernation gốc để khôi phục. Cần quyền quản trị viên. Thay đổi vẫn còn sau khi đóng ứng dụng portable: giữ thư mục Data để còn thông tin hoàn tác.</value></data>
+  <data name="HibernationUnavailable" xml:space="preserve"><value>Hibernation đã tắt mà không có bản sao lưu TweakHub, hoặc không đọc an toàn được loại/kích thước gốc. Dùng cài đặt nguồn của Windows; sẽ không ghi cấu hình phỏng đoán.</value></data>
+  <data name="ServicesTitle" xml:space="preserve"><value>Dịch vụ tùy chọn</value></data>
+  <data name="ServicesDescription" xml:space="preserve"><value>Chỉ đổi dịch vụ có tính năng bạn không dùng. Manual cho phép khởi động theo yêu cầu/trigger; Disabled ngăn lại. Không có gì được chọn hay đổi tự động. SysMain và dữ liệu từ xa dùng tinh chỉnh sẵn có; báo cáo lỗi được giữ để chẩn đoán. Không hứa FPS chung chung.</value></data>
+  <data name="ServicesNoStop" xml:space="preserve"><value>Chỉ cấu hình khởi động: dịch vụ đang chạy không bị dừng, phụ thuộc và trigger được giữ. Hiệu quả có thể cần khởi động lại Windows. Giữ thư mục Data của bản này để khôi phục cấu hình gốc.</value></data>
+  <data name="ServiceConfirm" xml:space="preserve"><value>Đổi cấu hình khởi động cho {0}: {2}?
+
+{1}
+
+Cần quyền quản trị viên. Thao tác này không dừng dịch vụ ngay. Bản sao lưu được lưu trước khi áp dụng; hãy giữ để khôi phục.</value></data>
+  <data name="ServiceFailed" xml:space="preserve"><value>Không xác minh được cấu hình dịch vụ. Không bản sao lưu nào bị bỏ. Làm mới, rồi khôi phục cấu hình gốc nếu cần.</value></data>
+  <data name="ServiceManagedElsewhere" xml:space="preserve"><value>Dịch vụ này có bản sao lưu ở mục khác của TweakHub. Khôi phục từ mục đó trước để tránh sao lưu xung đột.</value></data>
+  <data name="ServiceSysMain" xml:space="preserve"><value>Tải trước và lưu đệm ứng dụng. SSD không làm dịch vụ này vô dụng. Giữ bật trừ khi đang chẩn đoán lỗi cụ thể; tinh chỉnh tùy chọn của nó đã có trong Tinh chỉnh Registry.</value></data>
+  <data name="ServiceMapsBroker" xml:space="preserve"><value>Bản đồ tải về/ngoại tuyến. Chỉ cân nhắc đổi nếu bạn không dùng. Dịch vụ đã dừng vốn không tốn CPU.</value></data>
+  <data name="ServiceRetailDemo" xml:space="preserve"><value>Chế độ trình diễn bán lẻ cho máy trưng bày. Thường không cần trên PC cá nhân; đừng đổi trên máy demo ở cửa hàng.</value></data>
+  <data name="ServiceDiagTrack" xml:space="preserve"><value>Connected User Experiences and Telemetry. Đã có trong tinh chỉnh dữ liệu từ xa; đổi nó có thể giảm dữ liệu chẩn đoán. Không lặp điều khiển tại đây.</value></data>
+  <data name="Servicedmwappushservice" xml:space="preserve"><value>Định tuyến WAP push quản lý thiết bị, không chỉ là dữ liệu từ xa. Giữ bật trên thiết bị do tổ chức/MDM quản lý. Tắt có thể làm gián đoạn thông điệp quản lý.</value></data>
+  <data name="ServiceWbioSrvc" xml:space="preserve"><value>Sinh trắc học Windows. Đừng tắt nếu bạn dùng vân tay hay nhận diện khuôn mặt; các kiểu đăng nhập đó có thể ngừng hoạt động.</value></data>
+  <data name="ServiceWerSvc" xml:space="preserve"><value>Windows Error Reporting hỗ trợ chẩn đoán sự cố. Được giữ, không đề xuất như tinh chỉnh hiệu năng.</value></data>
+  <data name="ServicePcaSvc" xml:space="preserve"><value>Program Compatibility Assistant. Có thể giúp ứng dụng và trình cài đặt cũ; tắt có thể mất hỗ trợ tương thích.</value></data>
+  <data name="Missing" xml:space="preserve"><value>Chưa cài</value></data>
+  <data name="DelayedAuto" xml:space="preserve"><value>Tự động (trì hoãn)</value></data>
+  <data name="Automatic" xml:space="preserve"><value>Tự động</value></data>
+  <data name="Manual" xml:space="preserve"><value>Thủ công</value></data>
+  <data name="Disabled" xml:space="preserve"><value>Đã tắt</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Không rõ</value></data>
+  <data name="TronDescription" xml:space="preserve"><value>Dọn dẹp và diệt mã độc nâng cao của bên thứ ba, không phải quét chỉ đọc. Tải gói đầy đủ của nhà phát hành, xác minh SHA-256, rồi giải nén và chỉ chạy khi bạn xác nhận rõ. Có thể xóa tệp/ứng dụng và thay đổi Windows; TweakHub không hoàn tác được mọi thao tác. Dành nhiều giờ và tự sao lưu trước.</value></data>
+  <data name="TronDownload" xml:space="preserve"><value>1. Tải gói</value></data>
+  <data name="TronExtract" xml:space="preserve"><value>2. Giải nén gói đã xác minh</value></data>
+  <data name="TronRun" xml:space="preserve"><value>3. Chạy Tron</value></data>
+  <data name="TronSource" xml:space="preserve"><value>Tài liệu chính thức</value></data>
+  <data name="TronDownloadConfirm" xml:space="preserve"><value>Tải gói Tron tự giải nén đầy đủ từ bmrf.org (hàng trăm MB) vào thư mục Data/Tools/Tron của bản này? Kích thước và SHA-256 được đối chiếu với bản kê HTTPS của nhà phát hành. Đây là kiểm tra toàn vẹn, không phải chứng nhận độc lập. Bước này không chạy mã tải về nào.</value></data>
+  <data name="TronExtractConfirm" xml:space="preserve"><value>Bước này chạy trình tự giải nén đã xác minh của nhà phát hành mà không xin thêm quyền (kế thừa đặc quyền hiện tại của TweakHub). Bản giải nén cũ sẽ bị thay thế; thay đổi trong đó sẽ mất. Gói và tệp giải nén được kiểm tra trước khi khởi chạy. Bước này chưa bắt đầu dọn dẹp Tron.</value></data>
+  <data name="TronRunConfirm" xml:space="preserve"><value>Bạn đã sao lưu tệp và khởi động lại để hoàn tất bản cập nhật Windows đang chờ chưa? Tron có thể xóa phần mềm/tệp, đổi cài đặt và chạy nhiều giờ; gián đoạn có thể khiến Windows bị sửa dở. Không đảm bảo tương thích với bản dựng của bạn: đừng ghi đè kiểm tra hệ điều hành của Tron.
+
+Khởi chạy nâng quyền trong cửa sổ console hiển thị, có tuyên bố miễn trừ riêng. Tham số: -p -spr -m -sor -se -scs giữ cài đặt nguồn, cấu hình pagefile, ứng dụng mặc định, OneDrive và nhật ký sự kiện, và bỏ qua tập lệnh tùy chỉnh. Thao tác dọn/sửa khác vẫn chạy. Không tự chấp nhận EULA, khởi động lại, gửi email hay tải nhật ký lên. Bản sao lưu của TweakHub không hoàn tác được Tron. Tiếp tục?</value></data>
+  <data name="TronReady" xml:space="preserve"><value>Đã xác minh tệp giải nén. Xem tài liệu trước khi chạy Tron.</value></data>
+  <data name="TronStarted" xml:space="preserve"><value>Tron đã khởi chạy trong console nâng quyền riêng. Làm theo lời nhắc của nó. Đóng TweakHub không dừng nó; đây không phải báo cáo dọn dẹp thành công.</value></data>
+  <data name="Working" xml:space="preserve"><value>Đang xử lý… vui lòng chờ.</value></data>
+  <data name="AffinityTitle" xml:space="preserve"><value>Gán CPU</value></data>
+  <data name="AffinityDescription" xml:space="preserve"><value>Gán ngắt của thiết bị PCI cho CPU logic, không phải tiến trình ứng dụng. Thiết bị USB/HID thường dùng chung ngắt của bộ điều khiển chủ. Nhãn CPU cùng nhân cho biết cặp SMT. Trình điều khiển có thể bỏ qua chính sách; đặt sai có thể hại độ trễ hoặc độ ổn định. Cần khởi động lại, không tự tối ưu.</value></data>
+  <data name="AutomaticAffinity" xml:space="preserve"><value>Windows tự phân bổ</value></data>
+  <data name="AffinityHint" xml:space="preserve"><value>Chọn một hay nhiều CPU logic, hoặc chọn Windows tự phân bổ. Nhãn nhân vật lý nhóm các cặp SMT. Khôi phục gốc chỉ ảnh hưởng gán CPU, không ảnh hưởng MSI hay mức ưu tiên.</value></data>
+  <data name="AffinityUnsupported" xml:space="preserve"><value>Không gán thủ công được: không đọc được cấu trúc CPU hoặc PC này dùng nhiều nhóm bộ xử lý. Không đoán hay cắt mặt nạ 64 bit. Vẫn dùng được phân bổ tự động và khôi phục bản sao lưu sẵn có.</value></data>
+  <data name="AffinitySelectionRequired" xml:space="preserve"><value>Chọn ít nhất một CPU được hỗ trợ hoặc dùng Windows tự phân bổ.</value></data>
+  <data name="CpuLabel" xml:space="preserve"><value>CPU {0} · Nhân {1}</value></data>
+  <data name="NoAutoSleepName" xml:space="preserve"><value>Không tự ngủ khi cắm điện</value></data>
+  <data name="NoAutoSleepDescription" xml:space="preserve"><value>Đặt chính sách nguồn Windows (Group Policy → Power Management) để khi cắm điện, PC không bao giờ tự ngủ hay hibernate, hybrid sleep tắt, đĩa không ngừng quay và Energy Saver không tự bật hay bị giữ bật. Áp dụng cho mọi gói nguồn; khi dùng pin không đổi gì. Bạn vẫn tự cho PC ngủ được. Trình sửa Group Policy vẫn hiện "Not configured" vì giá trị được ghi thẳng vào registry. Khôi phục đưa lại giá trị gốc. Cần khởi động lại.</value></data>
+  <data name="DisableSleepName" xml:space="preserve"><value>Tắt hẳn chế độ ngủ khi cắm điện</value></data>
+  <data name="DisableSleepDescription" xml:space="preserve"><value>Khi cắm điện, Windows không còn cho chờ (S1–S3), phím ngủ không làm gì và Sleep bị ẩn khỏi menu nguồn Start. Chỉ dùng nếu bạn không bao giờ cho PC này ngủ. Tùy chọn, không tự động khuyến nghị. PC có Modern Standby không dùng S1–S3 và vẫn giữ kiểu ngủ riêng. Khôi phục đưa lại giá trị gốc. Cần khởi động lại.</value></data>
+  <data name="TronBlockedByAntivirus" xml:space="preserve"><value>Microsoft Defender (hoặc phần mềm diệt virus của bạn) đã chặn gói Tron vì coi là phần mềm có thể không mong muốn và đã xóa nó. TweakHub không bao giờ thêm ngoại lệ diệt virus. Nếu bạn tin Tron, hãy tự thêm ngoại lệ cho thư mục Data\Tools\Tron của bản này và cho C:\ProgramData\TweakHub-Tron-*, rồi thử lại.</value></data>
+  <data name="LayoutButton" xml:space="preserve"><value>Bố cục đề xuất theo vai trò</value></data>
+  <data name="LayoutTitle" xml:space="preserve"><value>Bố cục ngắt đề xuất</value></data>
+  <data name="LayoutIntro" xml:space="preserve"><value>Mỗi nhóm đồ họa, USB, mạng và âm thanh một nhân vật lý, ngoài nhân 0, chọn theo cấu trúc CPU này. Đây là bố cục đề xuất để đo thử: lợi ích chưa được chứng minh. Chỉ gán CPU thay đổi; MSI và mức ưu tiên giữ nguyên. Bỏ đánh dấu thiết bị muốn để yên.</value></data>
+  <data name="LayoutRoleGpu" xml:space="preserve"><value>Đồ họa</value></data>
+  <data name="LayoutRoleUsb" xml:space="preserve"><value>USB</value></data>
+  <data name="LayoutRoleNetwork" xml:space="preserve"><value>Mạng</value></data>
+  <data name="LayoutRoleAudio" xml:space="preserve"><value>Âm thanh</value></data>
+  <data name="LayoutNoteHybrid" xml:space="preserve"><value>CPU lai: chỉ dùng P-core.</value></data>
+  <data name="LayoutNoteCache" xml:space="preserve"><value>CPU có nhiều bộ đệm L3 (CCD): thiết bị vào CCD không có 3D V-Cache, hoặc CCD không chứa CPU 0 khi các bộ đệm bằng nhau.</value></data>
+  <data name="LayoutNoteShared" xml:space="preserve"><value>CPU này có 6 nhân trở xuống: mạng và âm thanh dùng chung một nhân.</value></data>
+  <data name="LayoutRss" xml:space="preserve"><value>Không đổi RSS mạng: dời điểm bắt đầu khiến Windows đổi cả hàng đợi và bộ xử lý, không khôi phục chính xác được.</value></data>
+  <data name="LayoutUnavailable" xml:space="preserve"><value>Không đề xuất được bố cục trên PC này: nhiều nhóm bộ xử lý, quá ít nhân hoặc không đọc được cấu trúc.</value></data>
+  <data name="LayoutNothingToDo" xml:space="preserve"><value>Mọi thiết bị đã có gán CPU như đề xuất.</value></data>
+  <data name="LayoutReminder" xml:space="preserve"><value>Khởi động lại bằng Restart, không phải Shut down (Fast Startup giữ trạng thái cũ). Kiểm tra lại sau mỗi lần cập nhật trình điều khiển GPU, vì có thể đặt lại các giá trị này. So sánh khung hình 1% và 0.1% low, không chỉ FPS trung bình. Nút khôi phục của từng thiết bị sẽ hoàn tác.</value></data>
+  <data name="LayoutChoice" xml:space="preserve"><value>{0}: CPU {1} – {2}</value></data>
+  <data name="LayoutGpuAudio" xml:space="preserve"><value>{0}: âm thanh HDMI/DisplayPort của card đồ họa, không chuyển (không phải âm thanh chơi game).</value></data>
+  <data name="LayoutAudioUnused" xml:space="preserve"><value>{0}: phía sau không có thiết bị âm thanh hoạt động (bị tắt hoặc thiếu), không chuyển.</value></data>
+  <data name="LayoutAudioUsb" xml:space="preserve"><value>Không dùng card âm thanh tích hợp: âm thanh USB (tai nghe, DAC, giao diện âm thanh) đi theo nhân của bộ điều khiển USB nó cắm vào.</value></data>
+  <data name="LayoutUsbController" xml:space="preserve"><value>USB {0}: {1}</value></data>
+  <data name="LayoutUsbMouse" xml:space="preserve"><value>Chuột</value></data>
+  <data name="LayoutUsbKeyboard" xml:space="preserve"><value>Bàn phím</value></data>
+  <data name="LayoutUsbCamera" xml:space="preserve"><value>Camera</value></data>
+  <data name="LayoutUsbAudio" xml:space="preserve"><value>âm thanh: {0}</value></data>
+  <data name="LayoutUsbNothing" xml:space="preserve"><value>không có chuột, bàn phím, camera hay thiết bị âm thanh mặc định</value></data>
+  <data name="LayoutUsbAudioShared" xml:space="preserve"><value>{0} dùng chung bộ điều khiển USB với chuột hoặc bàn phím nên ở lại nhân USB. Để cho nó nhân riêng, cắm vào cổng của bộ điều khiển không có chuột và bàn phím (xem danh sách trên), rồi mở lại bố cục này.</value></data>
+  <data name="LayoutFrontJack" xml:space="preserve"><value>{0} cắm vào giắc mặt trước thùng máy: dây đó chạy bên trong thùng và thường nhiễu. Khi chơi game, dùng giắc ở mặt sau bo mạch chủ.</value></data>
+  <data name="LayoutLoadTitle" xml:space="preserve"><value>Tải vừa đo trong 2 giây (khi chơi game sẽ khác):</value></data>
+  <data name="LayoutLoadCpu" xml:space="preserve"><value>CPU {0}: bận {1:0}%, {2:0.0}% ngắt và DPC, {3:0} ngắt/s</value></data>
+  <data name="LayoutLoadBusy" xml:space="preserve"><value>CPU {0} hiện đã bận {1:0}%: một chương trình đang dùng nó. Kiểm tra Task Manager trước khi áp dụng.</value></data>
+  <data name="LayoutDisabled" xml:space="preserve"><value>{0}: bị tắt hoặc không hoạt động, không đưa vào bố cục.</value></data>
+  <data name="LayoutNetDisconnected" xml:space="preserve"><value>{0}: không có liên kết mạng, không đưa vào bố cục.</value></data>
+  <data name="LayoutMsiChoice" xml:space="preserve"><value>Bật MSI cho {0} (trình điều khiển hỗ trợ, đang tắt)</value></data>
+  <data name="LayoutStoragePinned" xml:space="preserve"><value>{0} chỉ gán vào {1}: bộ điều khiển lưu trữ nhiều hàng đợi nhanh hơn với phân bổ mặc định của Windows. Dùng nút khôi phục hoặc trình sửa để đặt lại gán CPU.</value></data>
+  <data name="LayoutActive" xml:space="preserve"><value>Đang hiệu lực: {0}</value></data>
+  <data name="LayoutPendingRestart" xml:space="preserve"><value>Đã đặt, nhưng Windows vẫn dùng nhân cũ đến khi khởi động lại: {0}</value></data>
+  <data name="LayoutResetTitle" xml:space="preserve"><value>Bố cục ngắt đã bị đặt lại</value></data>
+  <data name="LayoutResetMessage" xml:space="preserve"><value>Gán CPU ngắt đề xuất không còn trên các thiết bị này, thường sau khi cập nhật trình điều khiển:
+{0}
+
+Mở Thiết bị → Gán CPU và áp dụng lại bố cục đề xuất.</value></data>
+</root>

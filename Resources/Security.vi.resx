@@ -1,0 +1,1777 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TabOverview" xml:space="preserve">
+    <value>Tổng quan</value>
+  </data>
+  <data name="TabDefender" xml:space="preserve">
+    <value>Microsoft Defender</value>
+  </data>
+  <data name="TabFileAnalysis" xml:space="preserve">
+    <value>Phân tích tệp</value>
+  </data>
+  <data name="TabTools" xml:space="preserve">
+    <value>Công cụ và tài nguyên</value>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>Làm mới</value>
+  </data>
+  <data name="LoadFailed" xml:space="preserve">
+    <value>Không đọc được trạng thái bảo mật: {0}</value>
+  </data>
+  <data name="ScoreTitle" xml:space="preserve">
+    <value>Điểm bảo mật</value>
+  </data>
+  <data name="ScoreGood" xml:space="preserve">
+    <value>Được bảo vệ tốt</value>
+  </data>
+  <data name="ScoreFair" xml:space="preserve">
+    <value>Cần chú ý</value>
+  </data>
+  <data name="ScorePoor" xml:space="preserve">
+    <value>Có rủi ro</value>
+  </data>
+  <data name="ScoreSummary" xml:space="preserve">
+    <value>Đạt {0} trong {1} mục kiểm tra</value>
+  </data>
+  <data name="ScoreHint" xml:space="preserve">
+    <value>Chọn một đoạn của vòng để nhảy tới mục kiểm tra.</value>
+  </data>
+  <data name="Fix" xml:space="preserve">
+    <value>Sửa</value>
+  </data>
+  <data name="OpenSettings" xml:space="preserve">
+    <value>Mở cài đặt</value>
+  </data>
+  <data name="OpenFailedTitle" xml:space="preserve">
+    <value>Không mở được</value>
+  </data>
+  <data name="RequiresAdministrator" xml:space="preserve">
+    <value>Cần quyền quản trị viên</value>
+  </data>
+  <data name="FixConfirmTitle" xml:space="preserve">
+    <value>Áp dụng bản sửa?</value>
+  </data>
+  <data name="FixConfirmMessage" xml:space="preserve">
+    <value>{0}
+
+TweakHub sẽ chạy lệnh này với quyền quản trị viên:
+
+{1}</value>
+  </data>
+  <data name="FixRestartNote" xml:space="preserve">
+    <value>Cần khởi động lại để hoàn tất thay đổi.</value>
+  </data>
+  <data name="FixFailedTitle" xml:space="preserve">
+    <value>Chưa áp dụng được bản sửa</value>
+  </data>
+  <data name="FixFailed" xml:space="preserve">
+    <value>Không áp dụng được bản sửa. Windows có thể chặn thay đổi (ví dụ Tamper Protection hoặc chính sách nhóm).
+
+{0}</value>
+  </data>
+  <data name="CheckAntivirus" xml:space="preserve">
+    <value>Diệt virus</value>
+  </data>
+  <data name="CheckAntivirusPassed" xml:space="preserve">
+    <value>Bảo vệ diệt virus thời gian thực đang bật.</value>
+  </data>
+  <data name="CheckAntivirusFailed" xml:space="preserve">
+    <value>Bảo vệ diệt virus thời gian thực đang tắt. PC dễ bị phần mềm độc hại tấn công.</value>
+  </data>
+  <data name="CheckAntivirusUnknown" xml:space="preserve">
+    <value>Windows Security Center không báo trạng thái diệt virus.</value>
+  </data>
+  <data name="CheckSignatures" xml:space="preserve">
+    <value>Thông tin bảo mật</value>
+  </data>
+  <data name="CheckSignaturesPassed" xml:space="preserve">
+    <value>Định nghĩa virus đã cập nhật.</value>
+  </data>
+  <data name="CheckSignaturesFailed" xml:space="preserve">
+    <value>Định nghĩa virus cũ hơn 3 ngày.</value>
+  </data>
+  <data name="CheckSignaturesUnknown" xml:space="preserve">
+    <value>Không có thông tin tuổi của định nghĩa virus.</value>
+  </data>
+  <data name="CheckFirewall" xml:space="preserve">
+    <value>Tường lửa</value>
+  </data>
+  <data name="CheckFirewallPassed" xml:space="preserve">
+    <value>Windows Firewall đang bật cho mạng miền, riêng tư và công cộng.</value>
+  </data>
+  <data name="CheckFirewallFailed" xml:space="preserve">
+    <value>Windows Firewall đang tắt cho ít nhất một hồ sơ mạng.</value>
+  </data>
+  <data name="CheckFirewallUnknown" xml:space="preserve">
+    <value>Không đọc được trạng thái tường lửa.</value>
+  </data>
+  <data name="CheckUac" xml:space="preserve">
+    <value>User Account Control</value>
+  </data>
+  <data name="CheckUacPassed" xml:space="preserve">
+    <value>Ứng dụng phải hỏi trước khi thay đổi với quyền quản trị viên.</value>
+  </data>
+  <data name="CheckUacFailed" xml:space="preserve">
+    <value>UAC đang tắt hoặc nâng quyền mà không hỏi: mọi ứng dụng có thể âm thầm giành toàn quyền.</value>
+  </data>
+  <data name="CheckUacUnknown" xml:space="preserve">
+    <value>Không đọc được cấu hình UAC.</value>
+  </data>
+  <data name="CheckUpdates" xml:space="preserve">
+    <value>Windows Update</value>
+  </data>
+  <data name="CheckUpdatesPassed" xml:space="preserve">
+    <value>Có bản cập nhật được cài trong 45 ngày gần đây.</value>
+  </data>
+  <data name="CheckUpdatesFailed" xml:space="preserve">
+    <value>Không cài bản cập nhật nào trong 45 ngày gần đây: có thể thiếu bản vá bảo mật.</value>
+  </data>
+  <data name="CheckUpdatesUnknown" xml:space="preserve">
+    <value>Không đọc được lịch sử cập nhật.</value>
+  </data>
+  <data name="CheckSmb1" xml:space="preserve">
+    <value>Giao thức SMBv1</value>
+  </data>
+  <data name="CheckSmb1Passed" xml:space="preserve">
+    <value>Giao thức chia sẻ tệp SMBv1 lỗi thời đã tắt.</value>
+  </data>
+  <data name="CheckSmb1Failed" xml:space="preserve">
+    <value>SMBv1 đang bật. Nó từng bị mã độc tống tiền như WannaCry khai thác.</value>
+  </data>
+  <data name="CheckSmb1Unknown" xml:space="preserve">
+    <value>Không đọc được trạng thái SMBv1.</value>
+  </data>
+  <data name="CheckRemoteDesktop" xml:space="preserve">
+    <value>Remote Desktop</value>
+  </data>
+  <data name="CheckRemoteDesktopPassed" xml:space="preserve">
+    <value>Kết nối Remote Desktop đến đã tắt.</value>
+  </data>
+  <data name="CheckRemoteDesktopFailed" xml:space="preserve">
+    <value>Remote Desktop đang nhận kết nối. Tắt nếu bạn không dùng.</value>
+  </data>
+  <data name="CheckRemoteDesktopUnknown" xml:space="preserve">
+    <value>Không đọc được trạng thái Remote Desktop.</value>
+  </data>
+  <data name="CheckBitLocker" xml:space="preserve">
+    <value>Mã hóa ổ đĩa</value>
+  </data>
+  <data name="CheckBitLockerPassed" xml:space="preserve">
+    <value>Ổ hệ thống được BitLocker bảo vệ.</value>
+  </data>
+  <data name="CheckBitLockerFailed" xml:space="preserve">
+    <value>Ổ hệ thống không được mã hóa: dữ liệu có thể bị đọc nếu PC bị mất hoặc đánh cắp. Sao lưu khóa khôi phục trước khi bật.</value>
+  </data>
+  <data name="CheckBitLockerUnknown" xml:space="preserve">
+    <value>BitLocker không có trên ấn bản hoặc ổ đĩa này.</value>
+  </data>
+  <data name="CheckSecureBoot" xml:space="preserve">
+    <value>Secure Boot</value>
+  </data>
+  <data name="CheckSecureBootPassed" xml:space="preserve">
+    <value>Secure Boot chặn trình nạp khởi động không tin cậy và rootkit.</value>
+  </data>
+  <data name="CheckSecureBootFailed" xml:space="preserve">
+    <value>Secure Boot đang tắt. Bật trong cài đặt firmware UEFI.</value>
+  </data>
+  <data name="CheckSecureBootUnknown" xml:space="preserve">
+    <value>Không hỗ trợ Secure Boot (khởi động BIOS kiểu cũ).</value>
+  </data>
+  <data name="CheckMemoryIntegrity" xml:space="preserve">
+    <value>Memory integrity</value>
+  </data>
+  <data name="CheckMemoryIntegrityPassed" xml:space="preserve">
+    <value>Core isolation bảo vệ nhân khỏi trình điều khiển độc hại.</value>
+  </data>
+  <data name="CheckMemoryIntegrityFailed" xml:space="preserve">
+    <value>Memory integrity đang tắt. Bật trong Windows Security sau khi kiểm tra tương thích trình điều khiển; có thể giảm nhẹ hiệu năng chơi game.</value>
+  </data>
+  <data name="CheckMemoryIntegrityUnknown" xml:space="preserve">
+    <value>Không đọc được trạng thái memory integrity.</value>
+  </data>
+  <data name="DefenderInactive" xml:space="preserve">
+    <value>Microsoft Defender không phải phần mềm diệt virus đang hoạt động, nên không có trạng thái và quét của nó.</value>
+  </data>
+  <data name="RealTimeProtection" xml:space="preserve">
+    <value>Bảo vệ thời gian thực</value>
+  </data>
+  <data name="TamperProtection" xml:space="preserve">
+    <value>Chống giả mạo</value>
+  </data>
+  <data name="SignatureVersion" xml:space="preserve">
+    <value>Phiên bản định nghĩa</value>
+  </data>
+  <data name="EngineVersion" xml:space="preserve">
+    <value>Phiên bản nền tảng</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>Bật</value>
+  </data>
+  <data name="Off" xml:space="preserve">
+    <value>Tắt</value>
+  </data>
+  <data name="ProtectionAge" xml:space="preserve">
+    <value>Độ mới của bảo vệ</value>
+  </data>
+  <data name="AgeSignatures" xml:space="preserve">
+    <value>Định nghĩa</value>
+  </data>
+  <data name="AgeQuickScan" xml:space="preserve">
+    <value>Quét nhanh</value>
+  </data>
+  <data name="AgeFullScan" xml:space="preserve">
+    <value>Quét toàn bộ</value>
+  </data>
+  <data name="AgeDays" xml:space="preserve">
+    <value>{0} ngày trước</value>
+  </data>
+  <data name="AgeToday" xml:space="preserve">
+    <value>Hôm nay</value>
+  </data>
+  <data name="AgeNever" xml:space="preserve">
+    <value>Chưa bao giờ</value>
+  </data>
+  <data name="AgeRecommended" xml:space="preserve">
+    <value>Khuyến nghị: ít nhất mỗi {0} ngày. Vạch đánh dấu cho biết giới hạn.</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>Quét và cập nhật</value>
+  </data>
+  <data name="QuickScan" xml:space="preserve">
+    <value>Quét nhanh</value>
+  </data>
+  <data name="FullScan" xml:space="preserve">
+    <value>Quét toàn bộ</value>
+  </data>
+  <data name="OfflineScan" xml:space="preserve">
+    <value>Quét ngoại tuyến</value>
+  </data>
+  <data name="UpdateSignatures" xml:space="preserve">
+    <value>Cập nhật định nghĩa</value>
+  </data>
+  <data name="ActionRunning" xml:space="preserve">
+    <value>Đang thực hiện {0}… Bạn vẫn dùng được TweakHub.</value>
+  </data>
+  <data name="ActionCompleted" xml:space="preserve">
+    <value>{0} đã hoàn tất.</value>
+  </data>
+  <data name="ActionFailed" xml:space="preserve">
+    <value>{0} thất bại: {1}</value>
+  </data>
+  <data name="OfflineConfirmTitle" xml:space="preserve">
+    <value>Khởi động lại để quét ngoại tuyến?</value>
+  </data>
+  <data name="OfflineConfirmMessage" xml:space="preserve">
+    <value>Microsoft Defender Offline khởi động lại PC ngay và quét khoảng 15 phút trước khi Windows khởi động. Nó tìm được rootkit ẩn khi Windows đang chạy. Hãy lưu công việc trước.</value>
+  </data>
+  <data name="SafetyScannerTitle" xml:space="preserve">
+    <value>Microsoft Safety Scanner</value>
+  </data>
+  <data name="SafetyScannerDescription" xml:space="preserve">
+    <value>Ý kiến thứ hai từ Microsoft. TweakHub tải từ Microsoft, xác minh chữ ký số và chạy ở chế độ chỉ phát hiện, nên không tệp nào bị xóa.</value>
+  </data>
+  <data name="SafetyScannerRun" xml:space="preserve">
+    <value>Tải và chạy</value>
+  </data>
+  <data name="SafetyScannerDownloading" xml:space="preserve">
+    <value>Đang tải Microsoft Safety Scanner… {0}%</value>
+  </data>
+  <data name="SafetyScannerStarted" xml:space="preserve">
+    <value>Microsoft Safety Scanner đã chạy ở chế độ chỉ phát hiện. Làm theo cửa sổ của nó để chọn loại quét.</value>
+  </data>
+  <data name="SafetyScannerFailed" xml:space="preserve">
+    <value>Không khởi động được Microsoft Safety Scanner: {0}</value>
+  </data>
+  <data name="SafetyScannerSignatureInvalid" xml:space="preserve">
+    <value>Tệp tải xuống không có chữ ký Microsoft hợp lệ và đã bị xóa.</value>
+  </data>
+  <data name="Threats" xml:space="preserve">
+    <value>Lịch sử phát hiện</value>
+  </data>
+  <data name="NoThreats" xml:space="preserve">
+    <value>Không phát hiện mối đe dọa.</value>
+  </data>
+  <data name="OpenWindowsSecurity" xml:space="preserve">
+    <value>Mở trong Windows Security</value>
+  </data>
+  <data name="SeverityLow" xml:space="preserve">
+    <value>Thấp</value>
+  </data>
+  <data name="SeverityModerate" xml:space="preserve">
+    <value>Vừa phải</value>
+  </data>
+  <data name="SeverityHigh" xml:space="preserve">
+    <value>Cao</value>
+  </data>
+  <data name="SeveritySevere" xml:space="preserve">
+    <value>Nghiêm trọng</value>
+  </data>
+  <data name="FileDrop" xml:space="preserve">
+    <value>Kéo tệp vào đây</value>
+  </data>
+  <data name="FileDropHint" xml:space="preserve">
+    <value>TweakHub tính mã băm và kiểm tra chữ ký số ngay trên máy. Không tải gì lên.</value>
+  </data>
+  <data name="Browse" xml:space="preserve">
+    <value>Duyệt…</value>
+  </data>
+  <data name="FileAnalyzing" xml:space="preserve">
+    <value>Đang phân tích tệp…</value>
+  </data>
+  <data name="FileFailed" xml:space="preserve">
+    <value>Không phân tích được tệp: {0}</value>
+  </data>
+  <data name="FileNotAFile" xml:space="preserve">
+    <value>Chọn một tệp, không phải thư mục.</value>
+  </data>
+  <data name="HashPrivacyNote" xml:space="preserve">
+    <value>Tìm kiếm mở trình duyệt chỉ với mã băm SHA-256; bản thân tệp không bao giờ được tải lên.</value>
+  </data>
+  <data name="CopyHash" xml:space="preserve">
+    <value>Sao chép</value>
+  </data>
+  <data name="SearchVirusTotal" xml:space="preserve">
+    <value>Tìm trên VirusTotal</value>
+  </data>
+  <data name="SearchTriage" xml:space="preserve">
+    <value>Tìm trên Triage</value>
+  </data>
+  <data name="CopyReport" xml:space="preserve">
+    <value>Sao chép báo cáo</value>
+  </data>
+  <data name="Signature" xml:space="preserve">
+    <value>Chữ ký số</value>
+  </data>
+  <data name="SignatureValid" xml:space="preserve">
+    <value>Hợp lệ và được tin cậy</value>
+  </data>
+  <data name="SignatureNotSigned" xml:space="preserve">
+    <value>Chưa ký</value>
+  </data>
+  <data name="SignatureNotApplicable" xml:space="preserve">
+    <value>Không áp dụng cho loại tệp này</value>
+  </data>
+  <data name="SignatureUnknown" xml:space="preserve">
+    <value>Không xác minh được</value>
+  </data>
+  <data name="SignatureInvalid" xml:space="preserve">
+    <value>Không hợp lệ ({0})</value>
+  </data>
+  <data name="Signer" xml:space="preserve">
+    <value>Người ký</value>
+  </data>
+  <data name="Issuer" xml:space="preserve">
+    <value>Cấp bởi</value>
+  </data>
+  <data name="ValidUntil" xml:space="preserve">
+    <value>Chứng chỉ hiệu lực đến</value>
+  </data>
+  <data name="Timestamp" xml:space="preserve">
+    <value>Đóng dấu thời gian bởi</value>
+  </data>
+  <data name="SignatureType" xml:space="preserve">
+    <value>Loại chữ ký</value>
+  </data>
+  <data name="SignatureTypeEmbedded" xml:space="preserve">
+    <value>Nhúng trong tệp</value>
+  </data>
+  <data name="SignatureTypeCatalog" xml:space="preserve">
+    <value>Danh mục Windows</value>
+  </data>
+  <data name="Company" xml:space="preserve">
+    <value>Công ty</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>Sản phẩm</value>
+  </data>
+  <data name="FileDescription" xml:space="preserve">
+    <value>Mô tả</value>
+  </data>
+  <data name="FileVersion" xml:space="preserve">
+    <value>Phiên bản</value>
+  </data>
+  <data name="OriginalName" xml:space="preserve">
+    <value>Tên tệp gốc</value>
+  </data>
+  <data name="Size" xml:space="preserve">
+    <value>Kích thước</value>
+  </data>
+  <data name="TabSystem" xml:space="preserve">
+    <value>Hệ thống</value>
+  </data>
+  <data name="TabPrivacy" xml:space="preserve">
+    <value>Quyền riêng tư và tài khoản</value>
+  </data>
+  <data name="SystemDescription" xml:space="preserve">
+    <value>Kết nối mạng theo tiến trình, kèm chữ ký số của từng chương trình.</value>
+  </data>
+  <data name="SystemScan" xml:space="preserve">
+    <value>Quét</value>
+  </data>
+  <data name="SystemScanElevated" xml:space="preserve">
+    <value>Quét với quyền quản trị viên</value>
+  </data>
+  <data name="SystemScanElevatedHint" xml:space="preserve">
+    <value>Hiện cả đường dẫn tệp của tiến trình hệ thống và tiến trình quyền cao.</value>
+  </data>
+  <data name="SystemScanning" xml:space="preserve">
+    <value>Đang thu thập kết nối, mục khởi động và chữ ký…</value>
+  </data>
+  <data name="SystemScannedPartial" xml:space="preserve">
+    <value>Đã quét lúc {0}. Đường dẫn của tiến trình hệ thống cần quét với quyền quản trị viên.</value>
+  </data>
+  <data name="SystemScannedElevated" xml:space="preserve">
+    <value>Đã quét với quyền quản trị viên lúc {0}.</value>
+  </data>
+  <data name="SystemScanFailed" xml:space="preserve">
+    <value>Không hoàn tất được lượt quét: {0}</value>
+  </data>
+  <data name="ExportReport" xml:space="preserve">
+    <value>Xuất báo cáo</value>
+  </data>
+  <data name="ExportFailedTitle" xml:space="preserve">
+    <value>Xuất thất bại</value>
+  </data>
+  <data name="TileEstablished" xml:space="preserve">
+    <value>Kết nối đang hoạt động</value>
+  </data>
+  <data name="TileListening" xml:space="preserve">
+    <value>Cổng đang lắng nghe</value>
+  </data>
+  <data name="TileReview" xml:space="preserve">
+    <value>Cần xem lại</value>
+  </data>
+  <data name="ConnectionsTitle" xml:space="preserve">
+    <value>Network Connections</value>
+  </data>
+  <data name="TopProcesses" xml:space="preserve">
+    <value>Tiến trình nhiều kết nối nhất</value>
+  </data>
+  <data name="ChartFilterHint" xml:space="preserve">
+    <value>Chọn một cột để lọc danh sách; chọn lại để bỏ lọc.</value>
+  </data>
+  <data name="ChartEstablished" xml:space="preserve">
+    <value>{0} đang hoạt động</value>
+  </data>
+  <data name="ChartListening" xml:space="preserve">
+    <value>{0} đang lắng nghe</value>
+  </data>
+  <data name="FilterPlaceholder" xml:space="preserve">
+    <value>Lọc</value>
+  </data>
+  <data name="EstablishedOnly" xml:space="preserve">
+    <value>Chỉ đang hoạt động</value>
+  </data>
+  <data name="HideLoopback" xml:space="preserve">
+    <value>Ẩn cục bộ (loopback)</value>
+  </data>
+  <data name="ReviewOnly" xml:space="preserve">
+    <value>Chỉ mục cần xem lại</value>
+  </data>
+  <data name="ColumnProcess" xml:space="preserve">
+    <value>Tiến trình</value>
+  </data>
+  <data name="ColumnProtocol" xml:space="preserve">
+    <value>Giao thức</value>
+  </data>
+  <data name="ColumnLocal" xml:space="preserve">
+    <value>Địa chỉ cục bộ</value>
+  </data>
+  <data name="ColumnRemote" xml:space="preserve">
+    <value>Địa chỉ từ xa</value>
+  </data>
+  <data name="ColumnState" xml:space="preserve">
+    <value>Trạng thái</value>
+  </data>
+  <data name="ColumnSigner" xml:space="preserve">
+    <value>Nhà phát hành</value>
+  </data>
+  <data name="ColumnName" xml:space="preserve">
+    <value>Tên</value>
+  </data>
+  <data name="ColumnType" xml:space="preserve">
+    <value>Kiểu</value>
+  </data>
+  <data name="ColumnCommand" xml:space="preserve">
+    <value>Lệnh</value>
+  </data>
+  <data name="StateListening" xml:space="preserve">
+    <value>Đang lắng nghe</value>
+  </data>
+  <data name="StateEstablished" xml:space="preserve">
+    <value>Đã thiết lập</value>
+  </data>
+  <data name="TrustUnsigned" xml:space="preserve">
+    <value>Chưa ký</value>
+  </data>
+  <data name="TrustScriptHost" xml:space="preserve">
+    <value>Tập lệnh hoặc chương trình chủ</value>
+  </data>
+  <data name="TrustMissing" xml:space="preserve">
+    <value>Không tìm thấy tệp</value>
+  </data>
+  <data name="TrustUnknown" xml:space="preserve">
+    <value>Chưa xác minh</value>
+  </data>
+  <data name="OpenLocation" xml:space="preserve">
+    <value>Mở vị trí tệp</value>
+  </data>
+  <data name="AnalyzeFile" xml:space="preserve">
+    <value>Phân tích tệp</value>
+  </data>
+  <data name="PathUnavailable" xml:space="preserve">
+    <value>Không có đường dẫn tệp. Thử quét với quyền quản trị viên.</value>
+  </data>
+  <data name="StartupTitle" xml:space="preserve">
+    <value>Khởi động và bám trụ</value>
+  </data>
+  <data name="StartupRun" xml:space="preserve">
+    <value>Registry Run</value>
+  </data>
+  <data name="StartupFolder" xml:space="preserve">
+    <value>Thư mục Startup</value>
+  </data>
+  <data name="StartupTask" xml:space="preserve">
+    <value>Tác vụ theo lịch</value>
+  </data>
+  <data name="StartupService" xml:space="preserve">
+    <value>Dịch vụ</value>
+  </data>
+  <data name="StartupWinlogon" xml:space="preserve">
+    <value>Winlogon</value>
+  </data>
+  <data name="PasswordTitle" xml:space="preserve">
+    <value>Kiểm tra mật khẩu bị rò rỉ</value>
+  </data>
+  <data name="PasswordDescription" xml:space="preserve">
+    <value>Kiểm tra cơ sở dữ liệu Have I Been Pwned bằng k-anonymity: chỉ gửi 5 ký tự đầu của mã băm SHA-1 của mật khẩu, không bao giờ gửi mật khẩu.</value>
+  </data>
+  <data name="PasswordPlaceholder" xml:space="preserve">
+    <value>Mật khẩu cần kiểm tra</value>
+  </data>
+  <data name="PasswordCheck" xml:space="preserve">
+    <value>Kiểm tra</value>
+  </data>
+  <data name="PasswordSafe" xml:space="preserve">
+    <value>Không có trong các vụ rò rỉ đã biết. Chỉ dùng cho một tài khoản và giữ mật khẩu dài.</value>
+  </data>
+  <data name="PasswordBreached" xml:space="preserve">
+    <value>Xuất hiện {0} lần trong các vụ rò rỉ dữ liệu. Hãy đổi ở mọi nơi bạn dùng nó.</value>
+  </data>
+  <data name="NetworkFailed" xml:space="preserve">
+    <value>Không kết nối được dịch vụ: {0}</value>
+  </data>
+  <data name="DnsTitle" xml:space="preserve">
+    <value>DNS lọc và Pi-hole</value>
+  </data>
+  <data name="DnsDescription" xml:space="preserve">
+    <value>Dùng dịch vụ DNS chặn mã độc hoặc trình theo dõi, hoặc Pi-hole của bạn, trên mọi bộ điều hợp đang kết nối. Cấu hình gốc được lưu và có thể khôi phục.</value>
+  </data>
+  <data name="DnsAutomatic" xml:space="preserve">
+    <value>Tự động (DHCP)</value>
+  </data>
+  <data name="DnsQuad9" xml:space="preserve">
+    <value>Quad9 – chặn mã độc</value>
+  </data>
+  <data name="DnsCloudflareMalware" xml:space="preserve">
+    <value>Cloudflare – chặn mã độc</value>
+  </data>
+  <data name="DnsAdGuard" xml:space="preserve">
+    <value>AdGuard – chặn quảng cáo và trình theo dõi</value>
+  </data>
+  <data name="DnsCustom" xml:space="preserve">
+    <value>Pi-hole hoặc máy chủ tùy chỉnh</value>
+  </data>
+  <data name="DnsCustomPlaceholder" xml:space="preserve">
+    <value>ví dụ 192.168.1.2</value>
+  </data>
+  <data name="DnsTest" xml:space="preserve">
+    <value>Thử</value>
+  </data>
+  <data name="DnsApply" xml:space="preserve">
+    <value>Áp dụng</value>
+  </data>
+  <data name="DnsRestore" xml:space="preserve">
+    <value>Khôi phục gốc</value>
+  </data>
+  <data name="DnsTesting" xml:space="preserve">
+    <value>Đang gửi truy vấn thử…</value>
+  </data>
+  <data name="DnsTestOk" xml:space="preserve">
+    <value>{0} trả lời đúng.</value>
+  </data>
+  <data name="DnsTestFailed" xml:space="preserve">
+    <value>{0} không trả lời. Kiểm tra địa chỉ và cổng 53 có truy cập được không.</value>
+  </data>
+  <data name="DnsTestAutomatic" xml:space="preserve">
+    <value>Tự động dùng máy chủ do router của bạn cung cấp.</value>
+  </data>
+  <data name="DnsInvalid" xml:space="preserve">
+    <value>Nhập từ một đến bốn địa chỉ IPv4 hoặc IPv6 hợp lệ, cách nhau bằng dấu phẩy.</value>
+  </data>
+  <data name="DnsNoAdapters" xml:space="preserve">
+    <value>Không tìm thấy bộ điều hợp mạng đang kết nối có gateway.</value>
+  </data>
+  <data name="DnsConfirmTitle" xml:space="preserve">
+    <value>Đổi máy chủ DNS?</value>
+  </data>
+  <data name="DnsConfirmMessage" xml:space="preserve">
+    <value>Bộ điều hợp: {0}
+DNS mới: {1}
+
+Cấu hình hiện tại được lưu ở lần đầu để bạn khôi phục được.</value>
+  </data>
+  <data name="DnsPiholeNote" xml:space="preserve">
+    <value>Router của bạn vẫn có thể cấp máy chủ DNS IPv6 bỏ qua Pi-hole. Thử máy chủ trước: nếu không truy cập được, website sẽ không tải cho đến khi bạn khôi phục.</value>
+  </data>
+  <data name="DnsApplied" xml:space="preserve">
+    <value>Đã cập nhật máy chủ DNS và xóa bộ đệm DNS.</value>
+  </data>
+  <data name="DnsRestored" xml:space="preserve">
+    <value>Đã khôi phục cấu hình DNS gốc.</value>
+  </data>
+  <data name="DnsAdapterChanged" xml:space="preserve">
+    <value>Bộ điều hợp mạng đã đổi. Làm mới danh sách và thử lại.</value>
+  </data>
+  <data name="DnsBackupUnusable" xml:space="preserve">
+    <value>Không khớp được cài đặt DNS đã lưu nào với bộ điều hợp hiện tại. Bản sao lưu được giữ lại.</value>
+  </data>
+  <data name="DnsRestorePartial" xml:space="preserve">
+    <value>Đã khôi phục DNS cho các bộ điều hợp hiện có. Bản ghi còn lại được giữ trong bản sao lưu.</value>
+  </data>
+  <data name="DnsFailed" xml:space="preserve">
+    <value>Đổi DNS thất bại: {0}</value>
+  </data>
+  <data name="AccountsTitle" xml:space="preserve">
+    <value>Xóa tài khoản của bạn</value>
+  </data>
+  <data name="AccountsDescription" xml:space="preserve">
+    <value>Liên kết trực tiếp đến trang xóa tài khoản của hàng trăm dịch vụ, từ danh mục JustDeleteMe (MIT). Danh sách chỉ được tải từ GitHub khi bạn yêu cầu.</value>
+  </data>
+  <data name="AccountsLoad" xml:space="preserve">
+    <value>Tải danh sách</value>
+  </data>
+  <data name="AccountsUpdate" xml:space="preserve">
+    <value>Cập nhật danh sách</value>
+  </data>
+  <data name="AccountsDownloading" xml:space="preserve">
+    <value>Đang tải danh sách JustDeleteMe…</value>
+  </data>
+  <data name="AccountsLoaded" xml:space="preserve">
+    <value>Có {0} dịch vụ.</value>
+  </data>
+  <data name="AccountsInvalidData" xml:space="preserve">
+    <value>Danh sách tải xuống không hợp lệ.</value>
+  </data>
+  <data name="AccountsDifficulty" xml:space="preserve">
+    <value>Độ khó xóa</value>
+  </data>
+  <data name="AccountsSearch" xml:space="preserve">
+    <value>Tìm dịch vụ hoặc tên miền</value>
+  </data>
+  <data name="AccountsOpen" xml:space="preserve">
+    <value>Mở trang xóa</value>
+  </data>
+  <data name="AccountsMore" xml:space="preserve">
+    <value>Còn {0} kết quả: hãy thu hẹp tìm kiếm.</value>
+  </data>
+  <data name="AccountsNone" xml:space="preserve">
+    <value>Không tìm thấy dịch vụ.</value>
+  </data>
+  <data name="DifficultyEasy" xml:space="preserve">
+    <value>Dễ</value>
+  </data>
+  <data name="DifficultyMedium" xml:space="preserve">
+    <value>Trung bình</value>
+  </data>
+  <data name="DifficultyHard" xml:space="preserve">
+    <value>Khó</value>
+  </data>
+  <data name="DifficultyImpossible" xml:space="preserve">
+    <value>Không thể</value>
+  </data>
+  <data name="DifficultyUnknown" xml:space="preserve">
+    <value>Không rõ</value>
+  </data>
+  <data name="MetadataTitle" xml:space="preserve">
+    <value>Siêu dữ liệu tệp</value>
+  </data>
+  <data name="MetadataDescription" xml:space="preserve">
+    <value>Ảnh và tài liệu có thể lộ vị trí GPS, thiết bị, tác giả và phần mềm. ExifTool đọc và xóa siêu dữ liệu này ngay trên máy.</value>
+  </data>
+  <data name="MetadataInstall" xml:space="preserve">
+    <value>Cài ExifTool</value>
+  </data>
+  <data name="MetadataInstallFailed" xml:space="preserve">
+    <value>Không cài được ExifTool bằng winget.</value>
+  </data>
+  <data name="MetadataMissing" xml:space="preserve">
+    <value>Chưa cài ExifTool.</value>
+  </data>
+  <data name="MetadataPick" xml:space="preserve">
+    <value>Chọn tệp…</value>
+  </data>
+  <data name="MetadataRemove" xml:space="preserve">
+    <value>Xóa siêu dữ liệu</value>
+  </data>
+  <data name="MetadataRemoveTitle" xml:space="preserve">
+    <value>Xóa mọi siêu dữ liệu?</value>
+  </data>
+  <data name="MetadataRemoveMessage" xml:space="preserve">
+    <value>Mọi siêu dữ liệu ghi được sẽ bị xóa khỏi {0}. ExifTool giữ một bản nguyên vẹn có hậu tố _original cạnh tệp.</value>
+  </data>
+  <data name="MetadataRemoved" xml:space="preserve">
+    <value>Bản gốc được giữ là {0}.</value>
+  </data>
+  <data name="MetadataSummary" xml:space="preserve">
+    <value>{0}: {1} thẻ, {2} có thể nhạy cảm.</value>
+  </data>
+  <data name="MetadataFailed" xml:space="preserve">
+    <value>Không xử lý được siêu dữ liệu: {0}</value>
+  </data>
+  <data name="MetadataSensitive" xml:space="preserve">
+    <value>Có thể lộ vị trí, danh tính hoặc thiết bị</value>
+  </data>
+  <data name="MetadataGroup" xml:space="preserve">
+    <value>Nhóm</value>
+  </data>
+  <data name="MetadataTag" xml:space="preserve">
+    <value>Thẻ</value>
+  </data>
+  <data name="MetadataValue" xml:space="preserve">
+    <value>Giá trị</value>
+  </data>
+  <data name="DnsIntercepted" xml:space="preserve">
+    <value>Mạng của bạn trả lời truy vấn DNS gửi đến bất kỳ địa chỉ nào: router, nhà mạng hoặc VPN đang chặn bắt DNS. Phép thử không xác minh được máy chủ, và thay đổi DNS có thể không có tác dụng cho đến khi tắt việc chặn bắt.</value>
+  </data>
+  <data name="StartupEnabled" xml:space="preserve">
+    <value>Đã bật</value>
+  </data>
+  <data name="StartupDisabled" xml:space="preserve">
+    <value>Đã tắt</value>
+  </data>
+  <data name="StartupDisable" xml:space="preserve">
+    <value>Tắt</value>
+  </data>
+  <data name="StartupEnable" xml:space="preserve">
+    <value>Bật</value>
+  </data>
+  <data name="StartupToggleFailedTitle" xml:space="preserve">
+    <value>Mục khởi động chưa được thay đổi</value>
+  </data>
+  <data name="SearchMalwareBazaar" xml:space="preserve">
+    <value>Tìm trên MalwareBazaar</value>
+  </data>
+  <data name="CheckRemoteAddress" xml:space="preserve">
+    <value>Kiểm tra uy tín IP từ xa trên AbuseIPDB (mở trình duyệt, chỉ gửi IP)</value>
+  </data>
+  <data name="TabPolicies" xml:space="preserve">
+    <value>Chính sách</value>
+  </data>
+  <data name="PoliciesTitle" xml:space="preserve">
+    <value>Chính sách nhóm bị áp đặt</value>
+  </data>
+  <data name="PoliciesDescription" xml:space="preserve">
+    <value>Giá trị trong HKLM và HKCU\SOFTWARE\Policies ghi đè cài đặt Windows và thường còn sót lại sau các công cụ tinh chỉnh khác. Đặt lại một khu vực để trả quyền cho Windows: TweakHub xóa giá trị, giữ bản sao lưu và có thể hoàn tác.</value>
+  </data>
+  <data name="PoliciesManagedWarning" xml:space="preserve">
+    <value>PC này đã tham gia miền hoặc do tổ chức quản lý (MDM): chính sách của họ sẽ quay lại ở lần đồng bộ tiếp theo. Đừng đặt lại nếu chưa hỏi quản trị viên.</value>
+  </data>
+  <data name="PoliciesCategorySummary" xml:space="preserve">
+    <value>{0} giá trị · {1} đặt lại được · {2} hoàn tác được</value>
+  </data>
+  <data name="PoliciesAllReset" xml:space="preserve">
+    <value>Khu vực này không còn giá trị nào.</value>
+  </data>
+  <data name="PoliciesNone" xml:space="preserve">
+    <value>Không có chính sách áp đặt nào: Windows dùng cài đặt riêng của nó.</value>
+  </data>
+  <data name="PoliciesSummary" xml:space="preserve">
+    <value>{0} giá trị trong {1} khu vực; {2} không do TweakHub đặt.</value>
+  </data>
+  <data name="PoliciesReset" xml:space="preserve">
+    <value>Đặt lại</value>
+  </data>
+  <data name="PoliciesResetTitle" xml:space="preserve">
+    <value>Đặt lại chính sách</value>
+  </data>
+  <data name="PoliciesResetConfirm" xml:space="preserve">
+    <value>{0}: {1} giá trị này sẽ bị xóa để Windows dùng mặc định. Bản sao lưu được giữ và Hoàn tác sẽ đưa chúng trở lại.
+
+{2}</value>
+  </data>
+  <data name="PoliciesFailed" xml:space="preserve">
+    <value>Không thay đổi được mọi giá trị (bạn đã từ chối lời nhắc quản trị viên?). Không có gì bị làm dở: các giá trị đã đổi được đưa trở lại.</value>
+  </data>
+  <data name="PoliciesOwnedNote" xml:space="preserve">
+    <value>Giá trị đánh dấu [TweakHub] thuộc tinh chỉnh của TweakHub và không được đặt lại ở đây: hoàn tác chúng trong Tinh chỉnh Registry.</value>
+  </data>
+  <data name="PoliciesShowValues" xml:space="preserve">
+    <value>Hiện giá trị trong khu vực này</value>
+  </data>
+  <data name="StartupPageTitle" xml:space="preserve">
+    <value>Khởi động</value>
+  </data>
+  <data name="StartupPageDescription" xml:space="preserve">
+    <value>Mọi thứ khởi động cùng Windows hoặc lúc đăng nhập: khóa Run, thư mục khởi động, tác vụ theo lịch, dịch vụ, trình điều khiển, phần mở rộng Explorer, điểm chiếm quyền và đăng ký WMI. Mục bị xóa được sao lưu trước và có thể khôi phục.</value>
+  </data>
+  <data name="StartupMovedDescription" xml:space="preserve">
+    <value>Mục khởi động, tác vụ theo lịch và dịch vụ có trang riêng, với tắt, xóa và khôi phục.</value>
+  </data>
+  <data name="StartupOpenPage" xml:space="preserve">
+    <value>Mở Khởi động</value>
+  </data>
+  <data name="StartupScanElevatedHint" xml:space="preserve">
+    <value>Liệt kê cả tác vụ, consumer và khóa chỉ quản trị viên đọc được.</value>
+  </data>
+  <data name="StartupScannedPartial" xml:space="preserve">
+    <value>Đã quét lúc {0}. Một số tác vụ và đăng ký WMI cần quét với quyền quản trị viên.</value>
+  </data>
+  <data name="StartupPolicyRun" xml:space="preserve">
+    <value>Run (chính sách)</value>
+  </data>
+  <data name="StartupActiveSetup" xml:space="preserve">
+    <value>Active Setup</value>
+  </data>
+  <data name="StartupDriver" xml:space="preserve">
+    <value>Trình điều khiển</value>
+  </data>
+  <data name="StartupShellEx" xml:space="preserve">
+    <value>Phần mở rộng Explorer</value>
+  </data>
+  <data name="StartupIfeo" xml:space="preserve">
+    <value>Debugger (IFEO)</value>
+  </data>
+  <data name="StartupAppInit" xml:space="preserve">
+    <value>AppInit DLL</value>
+  </data>
+  <data name="StartupWmi" xml:space="preserve">
+    <value>Đăng ký WMI</value>
+  </data>
+  <data name="StartupCategoryAll" xml:space="preserve">
+    <value>Tất cả</value>
+  </data>
+  <data name="StartupCategoryLogon" xml:space="preserve">
+    <value>Đăng nhập</value>
+  </data>
+  <data name="StartupCategoryTasks" xml:space="preserve">
+    <value>Tác vụ theo lịch</value>
+  </data>
+  <data name="StartupCategoryServices" xml:space="preserve">
+    <value>Services</value>
+  </data>
+  <data name="StartupCategoryDrivers" xml:space="preserve">
+    <value>Trình điều khiển</value>
+  </data>
+  <data name="StartupCategoryExplorer" xml:space="preserve">
+    <value>Explorer</value>
+  </data>
+  <data name="StartupCategoryHijacks" xml:space="preserve">
+    <value>Chiếm quyền</value>
+  </data>
+  <data name="StartupCategoryWmi" xml:space="preserve">
+    <value>WMI</value>
+  </data>
+  <data name="TriggerEvent" xml:space="preserve">
+    <value>Sự kiện</value>
+  </data>
+  <data name="TriggerTime" xml:space="preserve">
+    <value>Một lần</value>
+  </data>
+  <data name="TriggerDaily" xml:space="preserve">
+    <value>Hằng ngày</value>
+  </data>
+  <data name="TriggerWeekly" xml:space="preserve">
+    <value>Hằng tuần</value>
+  </data>
+  <data name="TriggerMonthly" xml:space="preserve">
+    <value>Hằng tháng</value>
+  </data>
+  <data name="TriggerIdle" xml:space="preserve">
+    <value>Khi máy rảnh</value>
+  </data>
+  <data name="TriggerRegistration" xml:space="preserve">
+    <value>Khi tạo</value>
+  </data>
+  <data name="TriggerBoot" xml:space="preserve">
+    <value>Khi khởi động</value>
+  </data>
+  <data name="TriggerLogon" xml:space="preserve">
+    <value>Khi đăng nhập</value>
+  </data>
+  <data name="TriggerSessionState" xml:space="preserve">
+    <value>Khóa/mở khóa</value>
+  </data>
+  <data name="TriggerOther" xml:space="preserve">
+    <value>Khác</value>
+  </data>
+  <data name="ColumnCategory" xml:space="preserve">
+    <value>Danh mục</value>
+  </data>
+  <data name="ColumnImage" xml:space="preserve">
+    <value>Đường dẫn tệp thực thi</value>
+  </data>
+  <data name="ColumnLocation" xml:space="preserve">
+    <value>Vị trí</value>
+  </data>
+  <data name="ColumnTrigger" xml:space="preserve">
+    <value>Trình kích hoạt</value>
+  </data>
+  <data name="ColumnUser" xml:space="preserve">
+    <value>Người dùng</value>
+  </data>
+  <data name="ColumnLastRun" xml:space="preserve">
+    <value>Lần chạy gần nhất</value>
+  </data>
+  <data name="ColumnNextRun" xml:space="preserve">
+    <value>Lần chạy tiếp theo</value>
+  </data>
+  <data name="ColumnFileDate" xml:space="preserve">
+    <value>Ngày của tệp</value>
+  </data>
+  <data name="ColumnDeleted" xml:space="preserve">
+    <value>Đã xóa</value>
+  </data>
+  <data name="StartupHideMicrosoft" xml:space="preserve">
+    <value>Ẩn mục của Microsoft và Windows</value>
+  </data>
+  <data name="StartupUnsignedOnly" xml:space="preserve">
+    <value>Chỉ mục chưa ký</value>
+  </data>
+  <data name="StartupMissingOnly" xml:space="preserve">
+    <value>Chỉ mục thiếu tệp</value>
+  </data>
+  <data name="StartupFileMissing" xml:space="preserve">
+    <value>Thiếu tệp</value>
+  </data>
+  <data name="StartupFileMissingHint" xml:space="preserve">
+    <value>Chương trình không còn tồn tại: mục này mồ côi và xóa an toàn.</value>
+  </data>
+  <data name="StartupDelete" xml:space="preserve">
+    <value>Xóa</value>
+  </data>
+  <data name="StartupDeleteTitle" xml:space="preserve">
+    <value>Xóa mục khởi động</value>
+  </data>
+  <data name="StartupDeleteConfirm" xml:space="preserve">
+    <value>Xóa "{0}"? Bản sao lưu được lưu trước và có thể khôi phục từ Mục đã xóa.</value>
+  </data>
+  <data name="StartupDeleteServiceConfirm" xml:space="preserve">
+    <value>Xóa dịch vụ "{0}"? Thường chỉ cần tắt là đủ. Nếu đang chạy, dịch vụ được dừng trước, nhưng không bao giờ khi dịch vụ khác đang chạy phụ thuộc vào nó. Khóa registry của nó được sao lưu trước; dịch vụ khôi phục sẽ trở lại sau khi khởi động lại.</value>
+  </data>
+  <data name="StartupDeleteFailedTitle" xml:space="preserve">
+    <value>Chưa xóa được mục</value>
+  </data>
+  <data name="StartupDeleted" xml:space="preserve">
+    <value>Đã xóa "{0}". Bản sao lưu nằm trong Mục đã xóa.</value>
+  </data>
+  <data name="StartupBackupsTitle" xml:space="preserve">
+    <value>Mục đã xóa ({0})</value>
+  </data>
+  <data name="StartupRestore" xml:space="preserve">
+    <value>Khôi phục</value>
+  </data>
+  <data name="StartupRestoreFailedTitle" xml:space="preserve">
+    <value>Chưa khôi phục được mục</value>
+  </data>
+  <data name="StartupRestored" xml:space="preserve">
+    <value>Đã khôi phục "{0}". Quét lại để thấy trong danh sách.</value>
+  </data>
+  <data name="StartupRestoredService" xml:space="preserve">
+    <value>Đã khôi phục "{0}". Dịch vụ sẽ trở lại sau khi khởi động lại; quét lại để thấy.</value>
+  </data>
+  <data name="StartupJumpToEntry" xml:space="preserve">
+    <value>Mở vị trí (registry, thư mục hoặc Task Scheduler)</value>
+  </data>
+  <data name="StartupFileProperties" xml:space="preserve">
+    <value>Thuộc tính tệp</value>
+  </data>
+  <data name="StartupProtectedDriver" xml:space="preserve">
+    <value>Trình điều khiển ở đây chỉ đọc.</value>
+  </data>
+  <data name="StartupProtectedWinlogon" xml:space="preserve">
+    <value>Xóa shell đăng nhập có thể khiến Windows không còn màn hình nền: hãy sửa giá trị trong trình sửa registry.</value>
+  </data>
+  <data name="StartupProtectedWindows" xml:space="preserve">
+    <value>Thuộc Windows: không thể xóa.</value>
+  </data>
+  <data name="StartupProtectedWindowsService" xml:space="preserve">
+    <value>Dịch vụ Windows: quản lý dịch vụ tùy chọn trong Bảo mật → Dịch vụ.</value>
+  </data>
+  <data name="DeviceGuardDetail" xml:space="preserve">
+    <value>VBS: {0} · Memory integrity đã cấu hình: {1} · Chính sách: {2}</value>
+  </data>
+  <data name="DeviceGuardNotRunning" xml:space="preserve">
+    <value>Đã cấu hình, đang dừng</value>
+  </data>
+  <data name="DeviceGuardLocked" xml:space="preserve">
+    <value>Bật có khóa UEFI</value>
+  </data>
+  <data name="DeviceGuardUnlocked" xml:space="preserve">
+    <value>Bật không khóa UEFI</value>
+  </data>
+  <data name="CheckStatusPassed" xml:space="preserve"><value>Đạt</value></data>
+  <data name="CheckStatusFailed" xml:space="preserve"><value>Cần chú ý</value></data>
+  <data name="CheckStatusUnknown" xml:space="preserve"><value>Không có trạng thái</value></data>
+  <data name="ProtectionChecksTitle" xml:space="preserve"><value>Kiểm tra bảo vệ</value></data>
+  <data name="TabOutbound" xml:space="preserve">
+    <value>Chiều đi</value>
+  </data>
+  <data name="OutboundTitle" xml:space="preserve">
+    <value>Chặn kết nối đi</value>
+  </data>
+  <data name="OutboundDescription" xml:space="preserve">
+    <value>Nâng cao và tự chọn. Windows Firewall chặn mọi kết nối đi, trừ phần thiết yếu của Windows và ứng dụng bạn cho phép. Có thể ngăn chương trình lạ, như phần mềm đánh cắp thông tin, gửi dữ liệu trực tiếp. Windows không hỏi khi chặn ứng dụng: xem Bị chặn gần đây.</value>
+  </data>
+  <data name="OutboundLimits" xml:space="preserve">
+    <value>Giới hạn: không ngăn được mọi mã độc. Mã độc chạy với quyền quản trị viên có thể đổi tường lửa; mã chạy qua ứng dụng được phép (trình duyệt, trình chạy tập lệnh) vẫn lọt; DNS vẫn được phép; quy tắc cho phép hiện có vẫn hiệu lực; không ngăn đánh cắp hay phá hoại tại chỗ. Công cụ truy cập từ xa và VPN bị ngắt trừ khi bạn cho phép.</value>
+  </data>
+  <data name="OutboundStatusOn" xml:space="preserve">
+    <value>Trạng thái: kết nối đi đang bị chặn.</value>
+  </data>
+  <data name="OutboundStatusPending" xml:space="preserve">
+    <value>Trạng thái: đang chặn, chờ bạn xác nhận. Sẽ tự hoàn lại nếu không xác nhận.</value>
+  </data>
+  <data name="OutboundStatusOff" xml:space="preserve">
+    <value>Trạng thái: tắt (mặc định Windows).</value>
+  </data>
+  <data name="OutboundEnable" xml:space="preserve">
+    <value>Bật</value>
+  </data>
+  <data name="OutboundDisable" xml:space="preserve">
+    <value>Tắt và khôi phục</value>
+  </data>
+  <data name="OutboundAllowedTitle" xml:space="preserve">
+    <value>Ứng dụng được phép</value>
+  </data>
+  <data name="OutboundEssentials" xml:space="preserve">
+    <value>Luôn được phép: dịch vụ Windows chạy bằng tài khoản hệ thống (SYSTEM, Local Service, Network Service), như Windows Update, Delivery Optimization, Windows Time và Microsoft Defender. Chương trình chạy bằng người dùng của bạn, kể cả mã độc không có quyền quản trị, cần quy tắc cho phép ở đây. DNS và DHCP dùng quy tắc sẵn của Windows.</value>
+  </data>
+  <data name="OutboundAddApp" xml:space="preserve">
+    <value>Thêm ứng dụng…</value>
+  </data>
+  <data name="OutboundRemove" xml:space="preserve">
+    <value>Gỡ</value>
+  </data>
+  <data name="OutboundBlockedTitle" xml:space="preserve">
+    <value>Bị chặn gần đây</value>
+  </data>
+  <data name="OutboundBlockedDescription" xml:space="preserve">
+    <value>Kết nối đi bị chặn trong giờ qua (sự kiện Security 5157). Không có gì được tự động cho phép.</value>
+  </data>
+  <data name="OutboundBlockedLoad" xml:space="preserve">
+    <value>Tải (quản trị viên)</value>
+  </data>
+  <data name="OutboundBlockedNone" xml:space="preserve">
+    <value>Không có kết nối đi nào bị chặn trong giờ qua.</value>
+  </data>
+  <data name="OutboundBlockedDetails" xml:space="preserve">
+    <value>{0} kết nối bị chặn, gần nhất đến {1}</value>
+  </data>
+  <data name="OutboundAllow" xml:space="preserve">
+    <value>Cho phép</value>
+  </data>
+  <data name="OutboundEnableConfirm" xml:space="preserve">
+    <value>Windows Firewall sẽ chặn kết nối đi trên mọi mạng, trừ phần thiết yếu của Windows và ứng dụng bạn đã cho phép. Trình duyệt và ứng dụng khác mất internet cho đến khi bạn cho phép.
+
+Sau khi bật, hãy xác nhận trong 60 giây, nếu không sẽ tự hoàn lại. Bật chứ?</value>
+  </data>
+  <data name="OutboundKeepTitle" xml:space="preserve">
+    <value>Giữ cài đặt này?</value>
+  </data>
+  <data name="OutboundKeepMessage" xml:space="preserve">
+    <value>Kết nối đi đang bị chặn. Nếu bạn không chọn Giữ, Windows Firewall sẽ trở lại cài đặt trước lúc {0}, kể cả khi TweakHub đóng.</value>
+  </data>
+  <data name="OutboundKeep" xml:space="preserve">
+    <value>Giữ</value>
+  </data>
+  <data name="OutboundRevert" xml:space="preserve">
+    <value>Hoàn lại ngay</value>
+  </data>
+  <data name="OutboundAlreadyReverted" xml:space="preserve">
+    <value>Đã hoàn lại theo hẹn giờ: kết nối đi lại được phép.</value>
+  </data>
+  <data name="OutboundExeFilter" xml:space="preserve">
+    <value>Chương trình (*.exe)|*.exe</value>
+  </data>
+  <data name="OutboundAllowConfirm" xml:space="preserve">
+    <value>Cho phép chương trình này kết nối internet?
+
+{0}</value>
+  </data>
+  <data name="OutboundWarnScriptHost" xml:space="preserve">
+    <value>Cảnh báo: trình chạy tập lệnh và tiến trình chủ hệ thống chạy mã khác. Cho phép chúng nghĩa là tập lệnh và mã độc có thể kết nối qua chúng.</value>
+  </data>
+  <data name="OutboundWarnUnsigned" xml:space="preserve">
+    <value>Cảnh báo: chương trình này nằm trong thư mục mà tài khoản của bạn ghi được và không có chữ ký hợp lệ. Mã độc có thể thay thế nó.</value>
+  </data>
+  <data name="OutboundWarnVersioned" xml:space="preserve">
+    <value>Cảnh báo: đường dẫn này chứa số phiên bản. Quy tắc sẽ không còn khớp sau khi ứng dụng cập nhật.</value>
+  </data>
+  <data name="OutboundRefuseOff" xml:space="preserve">
+    <value>Không bật được: Windows Firewall đang tắt cho ít nhất một hồ sơ mạng.</value>
+  </data>
+  <data name="OutboundRefuseLocalRules" xml:space="preserve">
+    <value>Không bật được: một chính sách khiến Windows Firewall bỏ qua quy tắc cục bộ, nên quy tắc cho phép sẽ không áp dụng.</value>
+  </data>
+  <data name="OutboundRefusePolicy" xml:space="preserve">
+    <value>Không bật được: Windows Firewall trên PC này do Group Policy quản lý.</value>
+  </data>
+  <data name="OutboundRefuseThirdParty" xml:space="preserve">
+    <value>Không bật được: đã đăng ký tường lửa khác ({0}). Mỗi lúc chỉ dùng một trình quản lý tường lửa.</value>
+  </data>
+  <data name="OutboundAlreadyBlocked" xml:space="preserve">
+    <value>Kết nối đi đã bị chặn bởi cài đặt khác. TweakHub không tiếp quản lệnh chặn do nơi khác đặt.</value>
+  </data>
+  <data name="OutboundOnlyLocalExe" xml:space="preserve">
+    <value>Chọn tệp chương trình (.exe) trên ổ đĩa cục bộ.</value>
+  </data>
+  <data name="TabBrowsers" xml:space="preserve">
+    <value>Trình duyệt</value>
+  </data>
+  <data name="BrowsersTitle" xml:space="preserve">
+    <value>Tăng cường bảo mật trình duyệt</value>
+  </data>
+  <data name="BrowsersDescription" xml:space="preserve">
+    <value>Tiện ích và cài đặt được đề xuất cho trình duyệt trên PC này.
+• Mọi thay đổi được sao lưu và hoàn tác được tại đây.
+• Khi thay đổi cần khởi động lại trình duyệt, biểu tượng khởi động lại hiện bên cạnh.</value>
+  </data>
+  <data name="BrowsersNone" xml:space="preserve">
+    <value>Không tìm thấy trình duyệt Chromium (Chrome, Edge, Brave, Vivaldi, Chromium).</value>
+  </data>
+  <data name="BrowsersExtensionsNote" xml:space="preserve">
+    <value>Cài đặt sẽ thêm tiện ích từ cửa hàng của trình duyệt và giữ nó bật: trình duyệt hiện "Được quản lý bởi tổ chức của bạn". Tắt sẽ tắt tiện ích bằng chính sách trình duyệt. Gỡ cài đặt xóa tiện ích TweakHub đã cài; với tiện ích khác thì đưa bạn đến trình duyệt.</value>
+  </data>
+  <data name="BrowserExtInstall" xml:space="preserve">
+    <value>Cài đặt</value>
+  </data>
+  <data name="BrowserExtStore" xml:space="preserve">
+    <value>Trang cửa hàng</value>
+  </data>
+  <data name="BrowserExtProject" xml:space="preserve">
+    <value>Trang dự án</value>
+  </data>
+  <data name="BrowserExtByTweakHub" xml:space="preserve">
+    <value>Do TweakHub cài</value>
+  </data>
+  <data name="BrowserExtElsewhere" xml:space="preserve">
+    <value>Do chính sách khác cài</value>
+  </data>
+  <data name="BrowserManualInstall" xml:space="preserve">
+    <value>Trình duyệt này không dùng được bộ cập nhật Chrome Web Store: hãy cài tiện ích thủ công từ trang dự án.</value>
+  </data>
+  <data name="BrowserInstallConfirm" xml:space="preserve">
+    <value>Cài {0} vào {1}?
+
+TweakHub thêm giá trị chính sách này:
+{2}
+
+Trình duyệt hiện "Được quản lý bởi tổ chức của bạn" và cài tiện ích ở lần khởi động tiếp theo. Gỡ tại đây để hoàn tác.</value>
+  </data>
+  <data name="BrowserRemoveConfirm" xml:space="preserve">
+    <value>Gỡ {0} khỏi {1}? TweakHub xóa giá trị chính sách đã thêm và trình duyệt gỡ tiện ích ở lần khởi động tiếp theo.</value>
+  </data>
+  <data name="BrowserActionFailed" xml:space="preserve">
+    <value>Thay đổi chưa được áp dụng. Lời nhắc quản trị viên có thể đã bị hủy, hoặc giá trị đã bị đổi ngoài TweakHub.</value>
+  </data>
+  <data name="BrowserPoliciesTitle" xml:space="preserve">
+    <value>Chính sách trình duyệt</value>
+  </data>
+  <data name="BrowserPolicyApplied" xml:space="preserve">
+    <value>Đã áp dụng</value>
+  </data>
+  <data name="BrowserPolicyNotApplied" xml:space="preserve">
+    <value>Chưa áp dụng</value>
+  </data>
+  <data name="BrowserPolicyPartial" xml:space="preserve">
+    <value>Áp dụng một phần</value>
+  </data>
+  <data name="BrowserPolicyConfirm" xml:space="preserve">
+    <value>{0}
+
+Các giá trị này sẽ được ghi. Khởi động lại trình duyệt để áp dụng.
+{1}</value>
+  </data>
+  <data name="BrowserSettingsTitle" xml:space="preserve">
+    <value>Cài đặt</value>
+  </data>
+  <data name="BrowserSettingsDescription" xml:space="preserve">
+    <value>Bật hoặc tắt từng cài đặt, hoặc bắt đầu từ thiết lập sẵn; mở chi tiết một dòng để xem tác dụng.
+Để tạo thiết lập riêng, đánh dấu sao cài đặt và tiện ích, hoặc dùng Lưu lựa chọn để thêm những gì đã bật. Áp dụng sẽ bật tất cả bằng một cú nhấp, kể cả trên PC mới sau khi nhập hồ sơ. Khôi phục tất cả hoàn tác cài đặt; tiện ích có nút Gỡ riêng.</value>
+  </data>
+  <data name="BrowserPresetLabel" xml:space="preserve">
+    <value>Thiết lập sẵn áp dụng cho cài đặt và tiện ích bên dưới. Hiện tại: {0}</value>
+  </data>
+  <data name="BrowserPreset_privacy" xml:space="preserve">
+    <value>Quyền riêng tư</value>
+  </data>
+  <data name="BrowserPreset_performance" xml:space="preserve">
+    <value>Hiệu năng</value>
+  </data>
+  <data name="BrowserPreset_security" xml:space="preserve">
+    <value>Bảo mật</value>
+  </data>
+  <data name="BrowserPresetCustom" xml:space="preserve">
+    <value>Tùy chỉnh</value>
+  </data>
+  <data name="BrowserPresetNone" xml:space="preserve">
+    <value>không có</value>
+  </data>
+  <data name="BrowserRestoreAll" xml:space="preserve">
+    <value>Khôi phục tất cả</value>
+  </data>
+  <data name="BrowserCategory_privacy" xml:space="preserve">
+    <value>Quyền riêng tư</value>
+  </data>
+  <data name="BrowserCategory_ai" xml:space="preserve">
+    <value>Trí tuệ nhân tạo</value>
+  </data>
+  <data name="BrowserCategory_performance" xml:space="preserve">
+    <value>Hiệu năng</value>
+  </data>
+  <data name="BrowserCategory_security" xml:space="preserve">
+    <value>Bảo mật</value>
+  </data>
+  <data name="BrowserSettingApplyConfirm" xml:space="preserve">
+    <value>{0}
+
+Sẽ thực hiện các thay đổi này, lưu giá trị gốc để khôi phục được:
+{1}</value>
+  </data>
+  <data name="BrowserSettingRestoreConfirm" xml:space="preserve">
+    <value>{0}
+
+Các giá trị TweakHub đã đổi sẽ được đưa về như cũ. Giá trị do người khác đặt được giữ nguyên.
+{1}</value>
+  </data>
+  <data name="BrowserFlagPreview" xml:space="preserve">
+    <value>Flag {0} = Enabled ({1})</value>
+  </data>
+  <data name="BrowserCloseFirst" xml:space="preserve">
+    <value>Đóng {0} và thử lại: trình duyệt ghi lại tệp cài đặt khi thoát.</value>
+  </data>
+  <data name="BrowserLegacyDescription" xml:space="preserve">
+    <value>Nhóm đã áp dụng bằng TweakHub 1.10 hoặc 1.11. Khôi phục tại đây, hoặc tắt từng cài đặt phía trên bao trùm cùng giá trị.</value>
+  </data>
+  <data name="BrowserOpenPolicies" xml:space="preserve">
+    <value>Trang chính sách</value>
+  </data>
+  <data name="BrowserOpenFlags" xml:space="preserve">
+    <value>Trang flags</value>
+  </data>
+  <data name="BrowserSetting_third_party_cookies" xml:space="preserve">
+    <value>Chặn cookie bên thứ ba</value>
+  </data>
+  <data name="BrowserSetting_third_party_cookies_Desc" xml:space="preserve">
+    <value>Trang web không thể theo dõi bạn qua cookie do tên miền khác đặt. Một số lần đăng nhập nhúng từ trang khác có thể không hoạt động.</value>
+  </data>
+  <data name="BrowserSetting_url_data_collection" xml:space="preserve">
+    <value>Không thu thập ẩn danh URL đã truy cập</value>
+  </data>
+  <data name="BrowserSetting_url_data_collection_Desc" xml:space="preserve">
+    <value>Trình duyệt nền Chrome ngừng gửi địa chỉ trang bạn xem để cải thiện tìm kiếm và duyệt web.</value>
+  </data>
+  <data name="BrowserSetting_domain_reliability" xml:space="preserve">
+    <value>Không gửi báo cáo Domain Reliability</value>
+  </data>
+  <data name="BrowserSetting_domain_reliability_Desc" xml:space="preserve">
+    <value>Dịch vụ ẩn gửi cho Google báo cáo lỗi mạng với các trang bạn truy cập. Trình duyệt không có cài đặt nào để tắt.</value>
+  </data>
+  <data name="BrowserSetting_cloud_spellcheck" xml:space="preserve">
+    <value>Kiểm tra chính tả chỉ trên PC này</value>
+  </data>
+  <data name="BrowserSetting_cloud_spellcheck_Desc" xml:space="preserve">
+    <value>Văn bản bạn gõ không còn gửi đến dịch vụ chính tả của Google; từ điển tích hợp vẫn hoạt động.</value>
+  </data>
+  <data name="BrowserSetting_feedback_surveys" xml:space="preserve">
+    <value>Không khảo sát phản hồi</value>
+  </data>
+  <data name="BrowserSetting_feedback_surveys_Desc" xml:space="preserve">
+    <value>Chrome ngừng hiện khảo sát trong trình duyệt, kể cả khảo sát Safe Browsing.</value>
+  </data>
+  <data name="BrowserSetting_error_page_service" xml:space="preserve">
+    <value>Trang lỗi không dùng dịch vụ web</value>
+  </data>
+  <data name="BrowserSetting_error_page_service_Desc" xml:space="preserve">
+    <value>Khi trang không tải, địa chỉ không được gửi cho Google hay Microsoft để gợi ý trang tương tự.</value>
+  </data>
+  <data name="BrowserSetting_browser_telemetry" xml:space="preserve">
+    <value>Tắt dữ liệu từ xa của trình duyệt</value>
+  </data>
+  <data name="BrowserSetting_browser_telemetry_Desc" xml:space="preserve">
+    <value>Tắt thống kê sử dụng trong Brave (P3A, stats ping), dữ liệu chẩn đoán trong Edge và dữ liệu từ xa, nghiên cứu trong Firefox. Chrome từ chối chính sách này trên PC không được quản lý.</value>
+  </data>
+  <data name="BrowserSetting_network_prediction" xml:space="preserve">
+    <value>Không tải trước trang</value>
+  </data>
+  <data name="BrowserSetting_network_prediction_Desc" xml:space="preserve">
+    <value>Trình duyệt ngừng tải trang và tra địa chỉ trước khi bạn nhấp. Ít dữ liệu gửi đến trang bạn không mở; nhấp có thể hơi chậm hơn.</value>
+  </data>
+  <data name="BrowserSetting_webrtc_local_ip" xml:space="preserve">
+    <value>Không để lộ IP cục bộ qua WebRTC</value>
+  </data>
+  <data name="BrowserSetting_webrtc_local_ip_Desc" xml:space="preserve">
+    <value>Website dùng WebRTC (gọi video) chỉ thấy địa chỉ công khai, không thấy địa chỉ trong mạng nhà bạn.</value>
+  </data>
+  <data name="BrowserSetting_search_suggestions" xml:space="preserve">
+    <value>Không gợi ý tìm kiếm khi đang gõ</value>
+  </data>
+  <data name="BrowserSetting_search_suggestions_Desc" xml:space="preserve">
+    <value>Những gì bạn gõ trên thanh địa chỉ không còn gửi đến công cụ tìm kiếm trước khi nhấn Enter.</value>
+  </data>
+  <data name="BrowserSetting_chrome_variations" xml:space="preserve">
+    <value>Thử nghiệm Google: chỉ bản sửa quan trọng</value>
+  </data>
+  <data name="BrowserSetting_chrome_variations_Desc" xml:space="preserve">
+    <value>Chrome ngừng tham gia thử nghiệm thực địa Google chạy trên người dùng, nhưng vẫn nhận bản sửa quan trọng được gửi cùng cách đó.</value>
+  </data>
+  <data name="BrowserSetting_edge_personalization" xml:space="preserve">
+    <value>Edge: không báo cáo cá nhân hóa</value>
+  </data>
+  <data name="BrowserSetting_edge_personalization_Desc" xml:space="preserve">
+    <value>Edge ngừng gửi dữ liệu duyệt web cho Microsoft để cá nhân hóa quảng cáo, tin tức và dịch vụ khác.</value>
+  </data>
+  <data name="BrowserSetting_edge_shopping" xml:space="preserve">
+    <value>Edge: không trợ lý mua sắm</value>
+  </data>
+  <data name="BrowserSetting_edge_shopping_Desc" xml:space="preserve">
+    <value>Không so giá, mã giảm giá hay hoàn tiền khi bạn mua sắm.</value>
+  </data>
+  <data name="BrowserSetting_edge_recommendations" xml:space="preserve">
+    <value>Edge: không đề xuất, Spotlight hay Rewards</value>
+  </data>
+  <data name="BrowserSetting_edge_recommendations_Desc" xml:space="preserve">
+    <value>Ẩn quảng bá trong trình duyệt của Microsoft, gợi ý Spotlight và nút Microsoft Rewards.</value>
+  </data>
+  <data name="BrowserSetting_edge_tracking_strict" xml:space="preserve">
+    <value>Edge: chống theo dõi nghiêm ngặt</value>
+  </data>
+  <data name="BrowserSetting_edge_tracking_strict_Desc" xml:space="preserve">
+    <value>Chặn hầu hết trình theo dõi giữa các trang. Một số trang, video hoặc đăng nhập có thể không chạy cho đến khi bạn cho phép trang.</value>
+  </data>
+  <data name="BrowserSetting_firefox_tracking_protection" xml:space="preserve">
+    <value>Firefox: chống theo dõi, đào tiền ảo và lấy dấu vân tay</value>
+  </data>
+  <data name="BrowserSetting_firefox_tracking_protection_Desc" xml:space="preserve">
+    <value>Bật chống theo dõi của Firefox, đồng thời chặn tập lệnh đào tiền ảo và lấy dấu vân tay.</value>
+  </data>
+  <data name="BrowserSetting_firefox_messaging" xml:space="preserve">
+    <value>Firefox: không đề xuất hay giới thiệu ban đầu</value>
+  </data>
+  <data name="BrowserSetting_firefox_messaging_Desc" xml:space="preserve">
+    <value>Không đề xuất tiện ích và tính năng, không mục More from Mozilla và không màn giới thiệu lần đầu.</value>
+  </data>
+  <data name="BrowserSetting_local_ai_model" xml:space="preserve">
+    <value>Không tải mô hình AI cục bộ</value>
+  </data>
+  <data name="BrowserSetting_local_ai_model_Desc" xml:space="preserve">
+    <value>Chrome và Edge ngừng tải mô hình AI trên thiết bị (Gemini Nano, khoảng 4 GB) và xóa bản đã tải. Tính năng cần nó ngừng hoạt động.</value>
+  </data>
+  <data name="BrowserSetting_chrome_ai_features" xml:space="preserve">
+    <value>Chrome: không Gemini và tính năng AI</value>
+  </data>
+  <data name="BrowserSetting_chrome_ai_features_Desc" xml:space="preserve">
+    <value>Tắt Gemini trong Chrome, AI Mode, Help me write, Tab compare và trợ giúp AI trong DevTools.</value>
+  </data>
+  <data name="BrowserSetting_edge_copilot" xml:space="preserve">
+    <value>Edge: không biểu tượng và thanh bên Copilot</value>
+  </data>
+  <data name="BrowserSetting_edge_copilot_Desc" xml:space="preserve">
+    <value>Ẩn nút Copilot và thanh bên, thanh bên cũng ngừng tải ứng dụng của nó ở nền.</value>
+  </data>
+  <data name="BrowserSetting_brave_leo" xml:space="preserve">
+    <value>Brave: không Leo</value>
+  </data>
+  <data name="BrowserSetting_brave_leo_Desc" xml:space="preserve">
+    <value>Tắt Leo, trợ lý AI của Brave.</value>
+  </data>
+  <data name="BrowserSetting_firefox_ai" xml:space="preserve">
+    <value>Firefox: không tính năng AI</value>
+  </data>
+  <data name="BrowserSetting_firefox_ai_Desc" xml:space="preserve">
+    <value>Tắt tính năng AI tạo sinh của Firefox, như thanh bên chatbot và xem trước liên kết.</value>
+  </data>
+  <data name="BrowserSetting_background_mode" xml:space="preserve">
+    <value>Không chạy nền sau khi đóng</value>
+  </data>
+  <data name="BrowserSetting_background_mode_Desc" xml:space="preserve">
+    <value>Trình duyệt đóng thật khi bạn đóng cửa sổ cuối thay vì ở lại khay hệ thống.</value>
+  </data>
+  <data name="BrowserSetting_memory_saver" xml:space="preserve">
+    <value>Bật Memory Saver</value>
+  </data>
+  <data name="BrowserSetting_memory_saver_Desc" xml:space="preserve">
+    <value>Tab lâu không dùng được giải phóng khỏi bộ nhớ và tải lại khi bạn mở.</value>
+  </data>
+  <data name="BrowserSetting_edge_startup_boost" xml:space="preserve">
+    <value>Edge: không Startup boost</value>
+  </data>
+  <data name="BrowserSetting_edge_startup_boost_Desc" xml:space="preserve">
+    <value>Edge ngừng khởi động cùng Windows và giữ tiến trình chạy để mở nhanh hơn.</value>
+  </data>
+  <data name="BrowserSetting_edge_sleeping_tabs" xml:space="preserve">
+    <value>Edge: bật sleeping tabs</value>
+  </data>
+  <data name="BrowserSetting_edge_sleeping_tabs_Desc" xml:space="preserve">
+    <value>Tab không hoạt động được cho ngủ để tiết kiệm bộ nhớ và CPU.</value>
+  </data>
+  <data name="BrowserSetting_edge_news_feed" xml:space="preserve">
+    <value>Edge: tab mới không có bảng tin</value>
+  </data>
+  <data name="BrowserSetting_edge_news_feed_Desc" xml:space="preserve">
+    <value>Trang tab mới không còn tải tin tức, quảng cáo và widget của Microsoft Start.</value>
+  </data>
+  <data name="BrowserSetting_brave_extras" xml:space="preserve">
+    <value>Brave: không Rewards, Wallet, VPN và News</value>
+  </data>
+  <data name="BrowserSetting_brave_extras_Desc" xml:space="preserve">
+    <value>Tắt dịch vụ tiền mã hóa, VPN và tin tức tích hợp của Brave, đồng thời dừng hoạt động nền của chúng.</value>
+  </data>
+  <data name="BrowserSetting_parallel_downloads" xml:space="preserve">
+    <value>Tải xuống song song</value>
+  </data>
+  <data name="BrowserSetting_parallel_downloads_Desc" xml:space="preserve">
+    <value>Tệp lớn được tải qua nhiều kết nối cùng lúc, thường nhanh hơn. Đóng trình duyệt trước khi đổi.</value>
+  </data>
+  <data name="BrowserSetting_dns_over_https" xml:space="preserve">
+    <value>DNS over HTTPS (tự động)</value>
+  </data>
+  <data name="BrowserSetting_dns_over_https_Desc" xml:space="preserve">
+    <value>Tra cứu trang được mã hóa khi nhà cung cấp DNS hỗ trợ, có dự phòng tra cứu thường.</value>
+  </data>
+  <data name="BrowserSetting_https_upgrades" xml:space="preserve">
+    <value>Chuyển sang HTTPS khi có thể</value>
+  </data>
+  <data name="BrowserSetting_https_upgrades_Desc" xml:space="preserve">
+    <value>Liên kết đến trang http:// được mở qua HTTPS khi trang hỗ trợ.</value>
+  </data>
+  <data name="BrowserSetting_https_only_balanced" xml:space="preserve">
+    <value>Cảnh báo trước trang chỉ có HTTP</value>
+  </data>
+  <data name="BrowserSetting_https_only_balanced_Desc" xml:space="preserve">
+    <value>Chế độ HTTPS-Only, mức cân bằng: trình duyệt cảnh báo trước khi mở trang hoàn toàn không có HTTPS.</value>
+  </data>
+  <data name="BrowserSetting_block_external_extensions" xml:space="preserve">
+    <value>Chặn tiện ích do chương trình khác cài</value>
+  </data>
+  <data name="BrowserSetting_block_external_extensions_Desc" xml:space="preserve">
+    <value>Phần mềm khác không còn lén thêm tiện ích vào trình duyệt.</value>
+  </data>
+  <data name="BrowserSetting_password_leak" xml:space="preserve">
+    <value>Kiểm tra mật khẩu bị rò rỉ</value>
+  </data>
+  <data name="BrowserSetting_password_leak_Desc" xml:space="preserve">
+    <value>Mật khẩu đã lưu được đối chiếu với các vụ rò rỉ đã biết (kiểm tra mật khẩu Chrome, Edge Password Monitor).</value>
+  </data>
+  <data name="BrowserSetting_edge_typosquatting" xml:space="preserve">
+    <value>Edge: bảo vệ gõ nhầm địa chỉ</value>
+  </data>
+  <data name="BrowserSetting_edge_typosquatting_Desc" xml:space="preserve">
+    <value>Edge cảnh báo khi bạn gõ nhầm địa chỉ trang phổ biến và vào trang giả giống hệt.</value>
+  </data>
+  <data name="BrowserSetting_download_restrictions" xml:space="preserve">
+    <value>Chặn tải xuống độc hại</value>
+  </data>
+  <data name="BrowserSetting_download_restrictions_Desc" xml:space="preserve">
+    <value>Tệp tải xuống bị Safe Browsing hoặc SmartScreen xác định là mã độc sẽ bị chặn thay vì chỉ cảnh báo.</value>
+  </data>
+  <data name="BrowserSetting_enhanced_safe_browsing" xml:space="preserve">
+    <value>Enhanced Safe Browsing</value>
+  </data>
+  <data name="BrowserSetting_enhanced_safe_browsing_Desc" xml:space="preserve">
+    <value>Bảo vệ mạnh hơn, theo thời gian thực chống lừa đảo và mã độc. Gửi thêm dữ liệu duyệt web cho Google.</value>
+  </data>
+  <data name="BrowserSetting_block_device_apis" xml:space="preserve">
+    <value>Trang web không được xin thiết bị USB, serial, HID hay Bluetooth</value>
+  </data>
+  <data name="BrowserSetting_block_device_apis_Desc" xml:space="preserve">
+    <value>Website không còn xin quyền truy cập thiết bị đang kết nối. Trình cấu hình chuột, bàn phím, tay cầm trên web ngừng hoạt động.</value>
+  </data>
+  <data name="BrowserSetting_strict_origin_isolation" xml:space="preserve">
+    <value>Cô lập origin nghiêm ngặt</value>
+  </data>
+  <data name="BrowserSetting_strict_origin_isolation_Desc" xml:space="preserve">
+    <value>Mỗi origin có tiến trình riêng, rào chắn mạnh hơn chống tấn công kênh kề. Tốn bộ nhớ hơn. Đóng trình duyệt trước khi đổi.</value>
+  </data>
+  <data name="BrowserSettingBrowsers" xml:space="preserve">
+    <value>Trình duyệt: {0}</value>
+  </data>
+  <data name="BrowserSettingNotInstalled" xml:space="preserve">
+    <value>{0} (chưa cài)</value>
+  </data>
+  <data name="BrowserSettingNoBrowser" xml:space="preserve">
+    <value>Không khả dụng: chưa cài trình duyệt nào trong số này ({0}).</value>
+  </data>
+  <data name="BrowserSettingFlagNote" xml:space="preserve">
+    <value>Flag thử nghiệm: ghi vào tệp cài đặt riêng của trình duyệt, nên phải đóng trình duyệt trước.</value>
+  </data>
+  <data name="BrowserSettingRestartNote" xml:space="preserve">
+    <value>Có hiệu lực sau khi trình duyệt khởi động lại.</value>
+  </data>
+  <data name="BrowserSettingDetails" xml:space="preserve">
+    <value>Hiện chi tiết</value>
+  </data>
+  <data name="BrowserSettingLocked" xml:space="preserve">
+    <value>Được đặt ngoài TweakHub. Nhấp để quản lý tại đây.</value>
+  </data>
+  <data name="BrowserRestartButton" xml:space="preserve">
+    <value>Khởi động lại {0}</value>
+  </data>
+  <data name="BrowserRestartHint" xml:space="preserve">
+    <value>Khởi động lại {0} để áp dụng thay đổi</value>
+  </data>
+  <data name="BrowserRestartConfirm" xml:space="preserve">
+    <value>{0} sẽ đóng và mở lại để áp dụng thay đổi. Mở lại các tab đang mở?</value>
+  </data>
+  <data name="BrowserRestartKeepTabs" xml:space="preserve">
+    <value>Khởi động lại và mở lại tab</value>
+  </data>
+  <data name="BrowserRestartNoTabs" xml:space="preserve">
+    <value>Khởi động lại không tab</value>
+  </data>
+  <data name="BrowserRestartFirefox" xml:space="preserve">
+    <value>Firefox sẽ đóng và mở lại để áp dụng thay đổi. Nó chỉ mở lại tab nếu "Open previous windows and tabs" được bật trong cài đặt.</value>
+  </data>
+  <data name="BrowserRestartFailed" xml:space="preserve">
+    <value>{0} không đóng. Hãy tự đóng rồi mở lại.</value>
+  </data>
+  <data name="BrowserExtensionsTitle" xml:space="preserve">
+    <value>Tiện ích</value>
+  </data>
+  <data name="BrowserExtInstalled" xml:space="preserve">
+    <value>Đã cài</value>
+  </data>
+  <data name="BrowserExtAvailable" xml:space="preserve">
+    <value>Được đề xuất, chưa cài</value>
+  </data>
+  <data name="BrowserSaveSelection" xml:space="preserve">
+    <value>Lưu lựa chọn</value>
+  </data>
+  <data name="BrowserMyPreset" xml:space="preserve">
+    <value>Thiết lập của tôi</value>
+  </data>
+  <data name="BrowserInPreset" xml:space="preserve">
+    <value>Thêm hoặc bỏ khỏi thiết lập của tôi</value>
+  </data>
+  <data name="BrowserApplyHint" xml:space="preserve">
+    <value>Áp dụng thiết lập của tôi: bật cài đặt đã đánh dấu sao và cài tiện ích đã đánh dấu sao.</value>
+  </data>
+  <data name="BrowserSaveHint" xml:space="preserve">
+    <value>Thêm vào thiết lập của tôi mọi thứ đang bật hoặc đã cài trên PC này.</value>
+  </data>
+  <data name="BrowserSettingRelock" xml:space="preserve">
+    <value>Đã mở khóa: TweakHub có thể thay đổi. Nhấp để khóa lại.</value>
+  </data>
+  <data name="BrowserPresetsLabel" xml:space="preserve">
+    <value>Thiết lập sẵn</value>
+  </data>
+  <data name="BrowserPresetHint" xml:space="preserve">
+    <value>Bật {0} cài đặt. Cài: {1}</value>
+  </data>
+  <data name="BrowserExtDisable" xml:space="preserve">
+    <value>Tắt</value>
+  </data>
+  <data name="BrowserExtEnable" xml:space="preserve">
+    <value>Bật</value>
+  </data>
+  <data name="BrowserExtUninstall" xml:space="preserve">
+    <value>Gỡ cài đặt</value>
+  </data>
+  <data name="BrowserExtDisabled" xml:space="preserve">
+    <value>Do TweakHub tắt</value>
+  </data>
+  <data name="BrowserExtBlockedElsewhere" xml:space="preserve">
+    <value>Bị chính sách khác chặn</value>
+  </data>
+  <data name="BrowserExtensionsPage" xml:space="preserve">
+    <value>Trang tiện ích</value>
+  </data>
+  <data name="BrowserOpenBrowser" xml:space="preserve">
+    <value>Mở {0}</value>
+  </data>
+  <data name="BrowserPasteAddress" xml:space="preserve">
+    <value>{0} không cho chương trình khác mở trang này.
+
+Địa chỉ đã được sao chép. Mở {0}, nhấp thanh địa chỉ, nhấn Ctrl+V rồi Enter.</value>
+  </data>
+  <data name="BrowserDisableConfirm" xml:space="preserve">
+    <value>Tắt {0} trong {1}? Chính sách trình duyệt sẽ tắt nó; Bật tại đây để bật lại.
+
+{2}</value>
+  </data>
+  <data name="BrowserUninstallConfirm" xml:space="preserve">
+    <value>{0} không do TweakHub cài, nên {1} phải tự gỡ: dùng nút trên trang cửa hàng, hoặc trang tiện ích.</value>
+  </data>
+  <data name="GamingSetup" xml:space="preserve">
+    <value>Thiết lập chơi game</value>
+  </data>
+  <data name="GamingSetupHint" xml:space="preserve">
+    <value>Tắt một danh sách ngắn, cố định gồm dịch vụ nền, ứng dụng khởi động và tác vụ. Không gỡ gì và Khôi phục sẽ hoàn tác.</value>
+  </data>
+  <data name="GamingRestore" xml:space="preserve">
+    <value>Khôi phục thiết lập chơi game</value>
+  </data>
+  <data name="GamingPreviewTitle" xml:space="preserve">
+    <value>Thiết lập chơi game</value>
+  </data>
+  <data name="GamingPreviewMessage" xml:space="preserve">
+    <value>Đánh dấu mục cần tắt. Không gỡ cài đặt gì, và Khôi phục đưa mọi thứ trở lại. Số tiến trình hiển thị sau đó chỉ là quan sát, không hứa tăng hiệu năng.</value>
+  </data>
+  <data name="GamingPreviewElevation" xml:space="preserve">
+    <value>Windows sẽ hỏi quyền quản trị viên một lần.</value>
+  </data>
+  <data name="GamingResultTitle" xml:space="preserve">
+    <value>Kết quả thiết lập chơi game</value>
+  </data>
+  <data name="GamingRestoreTitle" xml:space="preserve">
+    <value>Khôi phục thiết lập chơi game</value>
+  </data>
+  <data name="GamingRestoreConfirm" xml:space="preserve">
+    <value>Đưa lại cài đặt khởi động mà Thiết lập chơi game đã đổi? Những gì bạn tự đổi từ đó được giữ nguyên.</value>
+  </data>
+  <data name="GamingNothingToDo" xml:space="preserve">
+    <value>Hiện không có gì cần đổi:</value>
+  </data>
+  <data name="GamingProcesses" xml:space="preserve">
+    <value>Tiến trình đang chạy: {0} trước, {1} sau (chỉ quan sát).</value>
+  </data>
+  <data name="GamingDeferred" xml:space="preserve">
+    <value>{0} thay đổi có hiệu lực sau khi đăng xuất hoặc khởi động lại.</value>
+  </data>
+  <data name="GamingOutcomeStoppedNow" xml:space="preserve">
+    <value>{0}: đã tắt và dừng ngay</value>
+  </data>
+  <data name="GamingOutcomeStartupChanged" xml:space="preserve">
+    <value>{0}: tắt từ lần đăng nhập hoặc khởi động lại tiếp theo</value>
+  </data>
+  <data name="GamingOutcomeAlreadyConfigured" xml:space="preserve">
+    <value>{0}: đã tắt sẵn</value>
+  </data>
+  <data name="GamingOutcomeSkipped" xml:space="preserve">
+    <value>{0}: đã bỏ qua</value>
+  </data>
+  <data name="GamingOutcomeFailed" xml:space="preserve">
+    <value>{0}: thất bại</value>
+  </data>
+  <data name="GamingOutcomeRestored" xml:space="preserve">
+    <value>{0}: đã khôi phục</value>
+  </data>
+  <data name="GamingOutcomeAlreadyRestored" xml:space="preserve">
+    <value>{0}: đã như trước</value>
+  </data>
+  <data name="GamingOutcomeConflict" xml:space="preserve">
+    <value>{0}: giữ nguyên, đã đổi sau Thiết lập chơi game</value>
+  </data>
+  <data name="GamingReasonNotFound" xml:space="preserve">
+    <value>không tìm thấy</value>
+  </data>
+  <data name="GamingReasonUnverified" xml:space="preserve">
+    <value>không xác minh được là chương trình dự kiến</value>
+  </data>
+  <data name="GamingReasonManagedElsewhere" xml:space="preserve">
+    <value>được quản lý trong Bảo trì hoặc Khởi động</value>
+  </data>
+  <data name="GamingReasonChanged" xml:space="preserve">
+    <value>đã đổi kể từ lần xem trước</value>
+  </data>
+  <data name="GamingReasonOtherAccount" xml:space="preserve">
+    <value>thuộc tài khoản khác</value>
+  </data>
+  <data name="GamingReasonDependentsRunning" xml:space="preserve">
+    <value>dịch vụ khác đang chạy phụ thuộc vào nó</value>
+  </data>
+  <data name="GamingReasonFeatureInUse" xml:space="preserve">
+    <value>tính năng đang được dùng</value>
+  </data>
+  <data name="GamingReasonUnknown" xml:space="preserve">
+    <value>trạng thái bất thường</value>
+  </data>
+  <data name="GamingReasonStartFailed" xml:space="preserve">
+    <value>không khởi động lại được</value>
+  </data>
+  <data name="GamingItemMapsBroker" xml:space="preserve">
+    <value>Dịch vụ bản đồ ngoại tuyến</value>
+  </data>
+  <data name="GamingItemPcaSvc" xml:space="preserve">
+    <value>Program Compatibility Assistant</value>
+  </data>
+  <data name="GamingItemRetailDemo" xml:space="preserve">
+    <value>Dịch vụ demo bán lẻ</value>
+  </data>
+  <data name="GamingItemDiscord" xml:space="preserve">
+    <value>Discord khi đăng nhập</value>
+  </data>
+  <data name="GamingItemSteam" xml:space="preserve">
+    <value>Steam khi đăng nhập</value>
+  </data>
+  <data name="GamingItemEpicGamesLauncher" xml:space="preserve">
+    <value>Epic Games Launcher khi đăng nhập</value>
+  </data>
+  <data name="GamingItemEdgeAutoLaunch" xml:space="preserve">
+    <value>Edge khởi động nền khi đăng nhập</value>
+  </data>
+  <data name="GamingItemCeipConsolidator" xml:space="preserve">
+    <value>Tác vụ Customer Experience Improvement</value>
+  </data>
+  <data name="GamingItemFeedbackDmClient" xml:space="preserve">
+    <value>Tác vụ khảo sát phản hồi</value>
+  </data>
+  <data name="GamingItemFeedbackDmClientScenario" xml:space="preserve">
+    <value>Tác vụ tải khảo sát phản hồi</value>
+  </data>
+  <data name="GamingItemChromePehDaily" xml:space="preserve">
+    <value>Tác vụ phụ của Chrome (hằng ngày)</value>
+  </data>
+  <data name="GamingItemChromePehMetrics" xml:space="preserve">
+    <value>Tác vụ phụ của Chrome (số liệu)</value>
+  </data>
+  <data name="GamingImpactMapsBroker" xml:space="preserve">
+    <value>Bản đồ ngoại tuyến đã tải ngừng cập nhật ở nền.</value>
+  </data>
+  <data name="GamingImpactPcaSvc" xml:space="preserve">
+    <value>Windows không còn gợi ý bản sửa tương thích cho chương trình cũ.</value>
+  </data>
+  <data name="GamingImpactRetailDemo" xml:space="preserve">
+    <value>Không ảnh hưởng trên PC thường: chỉ phục vụ chế độ demo ở cửa hàng.</value>
+  </data>
+  <data name="GamingImpactDiscord" xml:space="preserve">
+    <value>Discord không còn mở khi đăng nhập; tự mở khi cần.</value>
+  </data>
+  <data name="GamingImpactSteam" xml:space="preserve">
+    <value>Steam không còn mở khi đăng nhập; tải xuống chờ đến khi bạn mở.</value>
+  </data>
+  <data name="GamingImpactEpicGamesLauncher" xml:space="preserve">
+    <value>Epic Games Launcher không còn mở khi đăng nhập; cập nhật chờ đến khi bạn mở.</value>
+  </data>
+  <data name="GamingImpactEdgeAutoLaunch" xml:space="preserve">
+    <value>Edge không còn được tải trước ở nền; có thể mở hơi chậm hơn.</value>
+  </data>
+  <data name="GamingImpactCeipConsolidator" xml:space="preserve">
+    <value>Windows ngừng gửi thống kê sử dụng từ tác vụ này.</value>
+  </data>
+  <data name="GamingImpactFeedbackDmClient" xml:space="preserve">
+    <value>Windows không còn chuẩn bị khảo sát phản hồi.</value>
+  </data>
+  <data name="GamingImpactFeedbackDmClientScenario" xml:space="preserve">
+    <value>Windows không còn tải nội dung khảo sát phản hồi.</value>
+  </data>
+  <data name="GamingImpactChromePehDaily" xml:space="preserve">
+    <value>Trình phụ của Chrome không còn chạy kiểm tra hằng ngày.</value>
+  </data>
+  <data name="GamingImpactChromePehMetrics" xml:space="preserve">
+    <value>Trình phụ của Chrome không còn gửi số liệu sử dụng.</value>
+  </data>
+</root>
