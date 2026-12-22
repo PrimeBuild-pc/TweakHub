@@ -1,0 +1,959 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="RegistryTweaksPageRegistryTweaks" xml:space="preserve">
+    <value>Tweak Registry</value>
+  </data>
+  <data name="RegistryTweaksPageOnlyPartOfThisGrouped" xml:space="preserve">
+    <value>Hanya sebagian dari tweak berkelompok ini yang saat ini diterapkan</value>
+  </data>
+  <data name="RegistryTweaksPageRestartWindowsToMakeThis" xml:space="preserve">
+    <value>Mulai ulang Windows agar perubahan ini berlaku sepenuhnya</value>
+  </data>
+  <data name="RegistryTweaksPageAddOrRemoveFromFavorites" xml:space="preserve">
+    <value>Tambah atau hapus dari favorit</value>
+  </data>
+  <data name="RegistryTweaksPageToggleFavorite" xml:space="preserve">
+    <value>Alihkan favorit</value>
+  </data>
+  <data name="RegistryTweaksPageEnableTweak" xml:space="preserve">
+    <value>Aktifkan tweak</value>
+  </data>
+  <data name="RegistryTweaksPagePreviewRegistryChanges" xml:space="preserve">
+    <value>Pratinjau perubahan registry</value>
+  </data>
+  <data name="RegistryTweaksPagePreviewRegistryChanges2" xml:space="preserve">
+    <value>Pratinjau perubahan registry</value>
+  </data>
+  <data name="RegistryTweaksPageThisRegistryValueCurrentlyMatches" xml:space="preserve">
+    <value>Nilai Registry ini saat ini cocok dengan tweak kustom</value>
+  </data>
+  <data name="RegistryTweaksPageAddOrRemoveFromFavorites2" xml:space="preserve">
+    <value>Tambah atau hapus dari favorit</value>
+  </data>
+  <data name="RegistryTweaksPageToggleFavorite2" xml:space="preserve">
+    <value>Alihkan favorit</value>
+  </data>
+  <data name="RegistryTweaksPageView" xml:space="preserve">
+    <value>Lihat</value>
+  </data>
+  <data name="RegistryTweaksPageApply" xml:space="preserve">
+    <value>Terapkan</value>
+  </data>
+  <data name="RegistryTweaksPageRestore" xml:space="preserve">
+    <value>Pulihkan</value>
+  </data>
+  <data name="RegistryTweaksPageEdit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="RegistryTweaksPageDelete" xml:space="preserve">
+    <value>Hapus</value>
+  </data>
+  <data name="RegistryTweaksPageDetails" xml:space="preserve">
+    <value>Detail</value>
+  </data>
+  <data name="RegistryTweaksPageRegistryTweaks2" xml:space="preserve">
+    <value>Tweak Registry</value>
+  </data>
+  <data name="RegistryTweaksPageOptimizeWindowsPerformanceThroughRegistry" xml:space="preserve">
+    <value>Optimalkan performa Windows melalui modifikasi registry. Perubahan dicadangkan secara otomatis.</value>
+  </data>
+  <data name="RegistryTweaksPageRefreshStatus" xml:space="preserve">
+    <value>Segarkan Status</value>
+  </data>
+  <data name="RegistryTweaksPageCreateBackup" xml:space="preserve">
+    <value>Buat Cadangan</value>
+  </data>
+  <data name="RegistryTweaksPageCreateRestorePoint" xml:space="preserve">
+    <value>Buat Titik Pemulihan</value>
+  </data>
+  <data name="RegistryTweaksPageApplyRecommended" xml:space="preserve">
+    <value>Terapkan yang Disarankan</value>
+  </data>
+  <data name="RegistryTweaksPageRestoreAllChanges" xml:space="preserve">
+    <value>Pulihkan Semua Perubahan</value>
+  </data>
+  <data name="RegistryTweaksPageRecommended" xml:space="preserve">
+    <value>Disarankan</value>
+  </data>
+  <data name="RegistryTweaksPageCustomTweaks" xml:space="preserve">
+    <value>Tweak Kustom</value>
+  </data>
+  <data name="RegistryTweaksPageCustomRegistryTweaks" xml:space="preserve">
+    <value>Tweak Registry Kustom</value>
+  </data>
+  <data name="RegistryTweaksPageCreateAndManageYourOwn" xml:space="preserve">
+    <value>Buat dan kelola entri registry Anda sendiri.</value>
+  </data>
+  <data name="RegistryTweaksPageNewTweak" xml:space="preserve">
+    <value>Tweak Baru</value>
+  </data>
+  <data name="RegistryTweaksPageFavorites" xml:space="preserve">
+    <value>Favorit</value>
+  </data>
+  <data name="RegistryTweaksPageNoFavoriteRegistryTweaksYet" xml:space="preserve">
+    <value>Belum ada tweak Registry favorit. Pilih bintang untuk menambahkannya.</value>
+  </data>
+  <data name="RegistryTweaksPageRecommended2" xml:space="preserve">
+    <value>Disarankan</value>
+  </data>
+  <data name="RegistryTweaksPageCustomTweaks2" xml:space="preserve">
+    <value>Tweak Kustom</value>
+  </data>
+  <data name="CategoryOrTweakNameCPUProcessorOptimization" xml:space="preserve">
+    <value>Optimasi CPU &amp; Prosesor</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionOptimizeCPUSchedulingPriorityAndProcessor" xml:space="preserve">
+    <value>Optimalkan penjadwalan CPU, prioritas, dan performa prosesor</value>
+  </data>
+  <data name="CategoryOrTweakNamePrioritizeForegroundPrograms" xml:space="preserve">
+    <value>Prioritaskan Program Latar Depan</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionUsesTheWindowsForegroundProgramScheduling" xml:space="preserve">
+    <value>Menggunakan profil penjadwalan program latar depan Windows dan memulihkan nilai asli yang direkam.</value>
+  </data>
+  <data name="CategoryOrTweakNameMaximumCPUPerformanceOnAC" xml:space="preserve">
+    <value>Performa CPU Maksimum saat AC</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionSetsTheActivePowerPlanMinimum" xml:space="preserve">
+    <value>Menetapkan status prosesor minimum rencana daya aktif ke 100% saat dicolokkan. Meningkatkan konsumsi daya dan panas.</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableCPUCoreParking" xml:space="preserve">
+    <value>Nonaktifkan CPU Core Parking</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionSetsTheActivePowerPlanMinimum2" xml:space="preserve">
+    <value>Menetapkan minimum prosesor logis yang tidak diparkir pada rencana daya aktif ke 100% saat dicolokkan, sehingga core parking dinonaktifkan. Meningkatkan konsumsi daya dan panas.</value>
+  </data>
+  <data name="CategoryOrTweakNameForceHighPerformancePowerPlan" xml:space="preserve">
+    <value>Paksa Rencana Daya Performa Tinggi</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionActivatesTheWindowsHighPerformancePlan" xml:space="preserve">
+    <value>Mengaktifkan rencana performa yang dipilih di kartu Rencana daya Performa (secara default Performa tinggi Windows, dibuat ulang jika tidak ada) dan memulihkan rencana aktif sebelumnya saat dinonaktifkan.</value>
+  </data>
+  <data name="CategoryOrTweakNameNetworkLatencyReduction" xml:space="preserve">
+    <value>Pengurangan Latensi Jaringan</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionOptimizeNetworkStackForMinimalLatency" xml:space="preserve">
+    <value>Optimalkan tumpukan jaringan untuk latensi minimal dan respons maksimal</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableNetworkThrottlingIndex" xml:space="preserve">
+    <value>Nonaktifkan Network Throttling Index</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionUsesTheDisabledDWORDValueAnd" xml:space="preserve">
+    <value>Menggunakan nilai DWORD nonaktif dan memulihkan pengaturan asli yang direkam.</value>
+  </data>
+  <data name="CategoryOrTweakNameGamingPerformance" xml:space="preserve">
+    <value>Performa Gaming</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionOptimizeSystemForGamingPerformanceAnd" xml:space="preserve">
+    <value>Optimalkan sistem untuk performa gaming dan respons input</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableMouseAcceleration" xml:space="preserve">
+    <value>Nonaktifkan Akselerasi Mouse</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionChangesMouseSpeedAndBothThresholdValues" xml:space="preserve">
+    <value>Mengubah MouseSpeed dan kedua nilai ambang sebagai satu operasi yang dapat dipulihkan.</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableFullscreenOptimizations" xml:space="preserve">
+    <value>Nonaktifkan Pengoptimalan Layar Penuh</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionDisablesWindowsFullscreenOptimizationsForBetter" xml:space="preserve">
+    <value>Tidak disarankan pada Windows 11: memblokir independent flip dan dapat menambah latensi pada game berjendela dan tanpa bingkai. Gunakan "Optimalkan presentasi untuk independent flip" sebagai gantinya; dipertahankan agar perubahan lama dapat diurungkan.</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableXboxGameBar" xml:space="preserve">
+    <value>Nonaktifkan perekaman Game Bar</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionDisablesXboxGameBarToReduce" xml:space="preserve">
+    <value>Menonaktifkan pengaturan perekaman Game Bar pengguna saat ini. Peluncuran overlay dan pintasan memakai kontrol terpisah.</value>
+  </data>
+  <data name="CategoryOrTweakNameSystemResponsiveness" xml:space="preserve">
+    <value>Respons Sistem</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionImproveOverallSystemResponsivenessAndUI" xml:space="preserve">
+    <value>Tingkatkan respons sistem secara keseluruhan dan performa antarmuka</value>
+  </data>
+  <data name="CategoryOrTweakNameReduceMenuShowDelay" xml:space="preserve">
+    <value>Kurangi Jeda Tampil Menu</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionMakesMenusAppearInstantlyForBetter" xml:space="preserve">
+    <value>Membuat menu muncul seketika agar lebih responsif</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableStartupApplicationDelay" xml:space="preserve">
+    <value>Nonaktifkan Jeda Aplikasi Startup</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionRemovesArtificialDelayForStartupApplications" xml:space="preserve">
+    <value>Menghapus jeda buatan untuk aplikasi startup</value>
+  </data>
+  <data name="CategoryOrTweakNameMemoryManagement" xml:space="preserve">
+    <value>Manajemen Memori</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionWindowsNormallyUsesSpareRAMAs" xml:space="preserve">
+    <value>Windows biasanya memakai RAM yang menganggur sebagai cache dan segera melepaskannya saat aplikasi membutuhkannya. Biarkan SysMain dan Prefetch aktif kecuali pengukuran menunjukkan keduanya penyebab masalah.</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableSysMainSuperfetch" xml:space="preserve">
+    <value>Nonaktifkan SysMain (Superfetch)</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionStopsAndDisablesSysMainUsuallyLeave" xml:space="preserve">
+    <value>Menghentikan dan menonaktifkan SysMain. Biasanya biarkan aktif; pertimbangkan menonaktifkannya hanya untuk perlambatan yang terdokumentasi, terutama saat mendiagnosis sistem dengan memori rendah atau drive sistem mekanis.</value>
+  </data>
+  <data name="CategoryOrTweakNameDisablePrefetch" xml:space="preserve">
+    <value>Nonaktifkan Prefetch</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionDisablesApplicationAndBootPrefetchingUsually" xml:space="preserve">
+    <value>Menonaktifkan prefetching aplikasi dan boot. Biasanya biarkan aktif; nonaktifkan hanya setelah mendokumentasikan masalah terkait Prefetch. Aplikasi dan game bisa terbuka lebih lambat.</value>
+  </data>
+  <data name="CategoryOrTweakNamePrivacyDeviceControl" xml:space="preserve">
+    <value>Privasi &amp; Kontrol Perangkat</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionReversiblePrivacyAndDeviceInstallationPolicies" xml:space="preserve">
+    <value>Kebijakan privasi dan pemasangan perangkat yang dapat dibalik. Tinjau item berisiko tinggi sebelum menerapkannya.</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableWindowsAIPolicies" xml:space="preserve">
+    <value>Nonaktifkan Kebijakan AI Windows</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionHidesTheWindowsAIComponentsSettings" xml:space="preserve">
+    <value>Melalui kebijakan, menyembunyikan halaman pengaturan komponen AI Windows serta mematikan Copilot, snapshot Recall, Click to Do, dan fitur AI Notepad. Penghapusan paket tersedia terpisah di Skrip Otomatis.</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableWindowsPlatformBinaryTableWPBT" xml:space="preserve">
+    <value>Nonaktifkan Windows Platform Binary Table (WPBT)</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionPreventsFirmwareProvidedWPBTSoftwareFrom" xml:space="preserve">
+    <value>Mencegah perangkat lunak WPBT dari firmware berjalan saat boot. Ini dapat menonaktifkan perangkat lunak keamanan, pemulihan, atau manajemen dari vendor.</value>
+  </data>
+  <data name="CategoryOrTweakNamePreventDeviceCompanionApps" xml:space="preserve">
+    <value>Cegah Aplikasi Pendamping Perangkat</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionPreventsAutomaticDownloadOfApplicationsAnd" xml:space="preserve">
+    <value>Mencegah pengunduhan otomatis aplikasi dan metadata terkait perangkat yang terhubung. Ini tidak memblokir semua driver dari Windows Update.</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableAutomaticDriverSearchAndCo" xml:space="preserve">
+    <value>Nonaktifkan Pencarian Driver Otomatis dan Co-installer</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionDisablesAutomaticDriverSearchingAndAll" xml:space="preserve">
+    <value>Menonaktifkan pencarian driver otomatis dan semua co-installer perangkat. Efeknya berlaku di seluruh sistem dan tidak terbatas pada perangkat Razer.</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableNotificationsAndCalendar" xml:space="preserve">
+    <value>Nonaktifkan Notifikasi dan Kalender</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionDisablesNotificationCenterToastNotificationsAnd" xml:space="preserve">
+    <value>Menonaktifkan Pusat Notifikasi, notifikasi toast, dan panel kalender terkait untuk pengguna saat ini.</value>
+  </data>
+  <data name="CategoryOrTweakNameAdvanced" xml:space="preserve">
+    <value>Lanjutan</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionHigherImpactChangesThatTradeWindows" xml:space="preserve">
+    <value>Perubahan berdampak lebih besar yang menukar fungsi Windows dengan aktivitas latar belakang yang lebih sedikit</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableWindowsSearchIndexing" xml:space="preserve">
+    <value>Nonaktifkan Pengindeksan Windows Search</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionDisablesWindowsSearchIndexingAndRestores" xml:space="preserve">
+    <value>Menonaktifkan pengindeksan Windows Search dan memulihkan konfigurasi layanan yang direkam saat diaktifkan kembali.</value>
+  </data>
+  <data name="CategoryOrTweakNameWindowsUpdateControl" xml:space="preserve">
+    <value>Kontrol Windows Update</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionControlDriverDeliveryAndUseA" xml:space="preserve">
+    <value>Kendalikan pengiriman driver dan gunakan kebijakan pembaruan manual yang konservatif</value>
+  </data>
+  <data name="CategoryOrTweakNameExcludeDriversFromWindowsUpdate" xml:space="preserve">
+    <value>Kecualikan Driver dari Windows Update</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionPreventsWindowsUpdateQualityUpdatesFrom" xml:space="preserve">
+    <value>Mencegah pembaruan kualitas Windows Update mengirim driver perangkat secara otomatis.</value>
+  </data>
+  <data name="CategoryOrTweakNameVisualEffectsPerformance" xml:space="preserve">
+    <value>Efek Visual &amp; Performa</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionOptimizeVisualEffectsForBetterPerformance" xml:space="preserve">
+    <value>Optimalkan efek visual untuk performa dan respons yang lebih baik</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableWindowAnimations" xml:space="preserve">
+    <value>Nonaktifkan Animasi Jendela</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionDisablesWindowAnimationsForFasterUI" xml:space="preserve">
+    <value>Menonaktifkan animasi jendela untuk respons antarmuka lebih cepat dan penggunaan sumber daya lebih rendah</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableWindowTransparency" xml:space="preserve">
+    <value>Nonaktifkan Transparansi Jendela</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionDisablesWindowTransparencyEffectsToImprove" xml:space="preserve">
+    <value>Menonaktifkan efek transparansi jendela untuk meningkatkan performa</value>
+  </data>
+  <data name="CategoryOrTweakNameOptimizeForPerformance" xml:space="preserve">
+    <value>Optimalkan untuk Performa</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionSetsVisualEffectsToAdjustFor" xml:space="preserve">
+    <value>Menetapkan efek visual ke mode 'Sesuaikan untuk performa terbaik'</value>
+  </data>
+  <data name="RegistryTweakApplied" xml:space="preserve">
+    <value>Tweak registry diterapkan.</value>
+  </data>
+  <data name="RegistryTweakApplyFailed" xml:space="preserve">
+    <value>Gagal menerapkan tweak Registry.</value>
+  </data>
+  <data name="RegistryValueRestored" xml:space="preserve">
+    <value>Nilai Registry asli dipulihkan.</value>
+  </data>
+  <data name="NoBackupAvailable" xml:space="preserve">
+    <value>Tidak ada cadangan untuk nilai ini.</value>
+  </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>Konfirmasi</value>
+  </data>
+  <data name="DeleteTweakMessage" xml:space="preserve">
+    <value>Hapus '{0}'?</value>
+  </data>
+  <data name="BinaryInvalid" xml:space="preserve">
+    <value>Data biner harus berisi pasangan byte heksadesimal yang lengkap.</value>
+  </data>
+  <data name="AddCustomRegistryTweak" xml:space="preserve">
+    <value>Tambah Tweak Registry Kustom</value>
+  </data>
+  <data name="EditCustomRegistryTweak" xml:space="preserve">
+    <value>Edit Tweak Registry Kustom</value>
+  </data>
+  <data name="CreateCustomTweak" xml:space="preserve">
+    <value>Buat Tweak Kustom</value>
+  </data>
+  <data name="EditCustomTweak" xml:space="preserve">
+    <value>Edit Tweak Kustom</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Nama</value>
+  </data>
+  <data name="RegistryPathLabel" xml:space="preserve">
+    <value>Jalur Registry (mis., HKCU\Software\...)</value>
+  </data>
+  <data name="ValueName" xml:space="preserve">
+    <value>Nama Nilai</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>Tipe</value>
+  </data>
+  <data name="Value" xml:space="preserve">
+    <value>Nilai</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Batal</value>
+  </data>
+  <data name="Create" xml:space="preserve">
+    <value>Buat</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Simpan</value>
+  </data>
+  <data name="InvalidRegistryTweak" xml:space="preserve">
+    <value>Tweak Registry Tidak Valid</value>
+  </data>
+  <data name="RequiredCustomFields" xml:space="preserve">
+    <value>Harap isi nama, jalur, dan nama nilai.</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Terapkan</value>
+  </data>
+  <data name="TweakApplicationFailed" xml:space="preserve">
+    <value>Penerapan Tweak Gagal</value>
+  </data>
+  <data name="TweakApplicationFailedMessage" xml:space="preserve">
+    <value>Gagal menerapkan tweak: {0}
+
+Ini mungkin disebabkan izin yang tidak cukup atau pembatasan sistem.</value>
+  </data>
+  <data name="TweakError" xml:space="preserve">
+    <value>Kesalahan Tweak</value>
+  </data>
+  <data name="TweakErrorMessage" xml:space="preserve">
+    <value>Terjadi kesalahan saat menerapkan tweak:
+
+{0}</value>
+  </data>
+  <data name="CompositePreview" xml:space="preserve">
+    <value># {0}
+# Risiko: {1}/5
+
+# Terapkan
+{2}
+
+# Pulihkan
+TweakHub memulihkan setiap nilai asli yang direkam.</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value># {0}
+# Risiko: {1}/5
+
+# Terapkan
+{2}
+
+# Pulihkan
+TweakHub memulihkan nilai asli yang direkam.</value>
+  </data>
+  <data name="BackupCreated" xml:space="preserve">
+    <value>Cadangan Dibuat</value>
+  </data>
+  <data name="BackupCreatedMessage" xml:space="preserve">
+    <value>Cadangan registry dibuat ({0} nilai baru direkam).
+
+Lokasi cadangan: {1}</value>
+  </data>
+  <data name="BackupFailed" xml:space="preserve">
+    <value>Pencadangan Gagal</value>
+  </data>
+  <data name="ApplyAllRecommended" xml:space="preserve">
+    <value>Terapkan Semua Tweak yang Disarankan</value>
+  </data>
+  <data name="ApplyAllRecommendedMessage" xml:space="preserve">
+    <value>Ini menerapkan set performa dan privasi maksimum ditambah mode Windows Update Keamanan. Termasuk kebijakan privasi berdampak besar yang dapat menonaktifkan fitur Windows atau integrasi perangkat. SysMain, Prefetch, dan pengoptimalan layar penuh tidak diubah karena menonaktifkannya dapat menurunkan performa; preset jaringan latensi rendah diserahkan kepada Anda.
+
+Cadangan akan dibuat otomatis sebelum perubahan diterapkan.</value>
+  </data>
+  <data name="NoChangesNeeded" xml:space="preserve">
+    <value>Tidak Perlu Perubahan</value>
+  </data>
+  <data name="RecommendedAlreadyApplied" xml:space="preserve">
+    <value>Semua tweak yang disarankan sudah diterapkan.</value>
+  </data>
+  <data name="ApplyingRecommended" xml:space="preserve">
+    <value>Menerapkan {0} tweak yang disarankan...</value>
+  </data>
+  <data name="AppliedCount" xml:space="preserve">
+    <value>Diterapkan: {0}</value>
+  </data>
+  <data name="FailedCount" xml:space="preserve">
+    <value>Gagal diterapkan: {0}</value>
+  </data>
+  <data name="TweaksApplied" xml:space="preserve">
+    <value>Tweak Diterapkan</value>
+  </data>
+  <data name="CreateRestorePointMessage" xml:space="preserve">
+    <value>Ini akan membuat Titik Pemulihan Sistem bernama 'TweakHub - Pre Tweaks' secara diam-diam.
+
+Pembuatannya dapat memakan waktu satu menit dan memerlukan hak administrator.</value>
+  </data>
+  <data name="CreateRestorePoint" xml:space="preserve">
+    <value>Buat Titik Pemulihan</value>
+  </data>
+  <data name="CreatingRestorePoint" xml:space="preserve">
+    <value>Membuat titik pemulihan sistem...</value>
+  </data>
+  <data name="RequestingRestorePoint" xml:space="preserve">
+    <value>Meminta titik pemulihan...</value>
+  </data>
+  <data name="RestorePointCreated" xml:space="preserve">
+    <value>Titik Pemulihan Dibuat</value>
+  </data>
+  <data name="RestorePointCreatedMessage" xml:space="preserve">
+    <value>Titik pemulihan berhasil dibuat.</value>
+  </data>
+  <data name="RestorePointFailed" xml:space="preserve">
+    <value>Titik Pemulihan Gagal</value>
+  </data>
+  <data name="RestoreAllChanges" xml:space="preserve">
+    <value>Pulihkan Semua Perubahan</value>
+  </data>
+  <data name="BulkElevateMessage" xml:space="preserve">
+    <value>{0} perubahan mungkin memerlukan hak administrator, dan masing-masing meminta UAC. TweakHub dapat dimulai ulang sebagai administrator dengan satu permintaan UAC: lalu klik tombol itu lagi. Atau lanjutkan dan konfirmasi setiap permintaan.</value>
+  </data>
+  <data name="RestoreAllMessage" xml:space="preserve">
+    <value>Ini akan mencoba memulihkan semua tweak Registry ke nilai aslinya.</value>
+  </data>
+  <data name="Restore" xml:space="preserve">
+    <value>Pulihkan</value>
+  </data>
+  <data name="RestoringAll" xml:space="preserve">
+    <value>Memulihkan semua tweak registry...</value>
+  </data>
+  <data name="Restoring" xml:space="preserve">
+    <value>Memulihkan...</value>
+  </data>
+  <data name="RestoredCount" xml:space="preserve">
+    <value>Dipulihkan: {0}</value>
+  </data>
+  <data name="RestoreFailedCount" xml:space="preserve">
+    <value>Gagal dipulihkan: {0}</value>
+  </data>
+  <data name="RestoreComplete" xml:space="preserve">
+    <value>Pemulihan Selesai</value>
+  </data>
+  <data name="WindowsUpdateLegacyBackup" xml:space="preserve">
+    <value>Cadangan Windows Update lama perlu ditinjau manual. Simpan windows-update-backup.json dan tinjau terhadap PC ini. Pindahkan keluar dari folder Data saat Anda siap menggunakan preset lagi.</value>
+  </data>
+  <data name="RestoreFailed" xml:space="preserve">
+    <value>Pemulihan Gagal</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableAdvertisingId" xml:space="preserve"><value>Nonaktifkan ID Iklan</value></data>
+  <data name="CategoryOrTweakDescriptionDisableAdvertisingId" xml:space="preserve"><value>Mencegah aplikasi memakai pengidentifikasi iklan per pengguna untuk personalisasi lintas aplikasi.</value></data>
+  <data name="CategoryOrTweakNameDisableTailoredExperiences" xml:space="preserve"><value>Nonaktifkan Pengalaman yang Disesuaikan</value></data>
+  <data name="CategoryOrTweakDescriptionDisableTailoredExperiences" xml:space="preserve"><value>Menghentikan Windows mempersonalisasi saran dan penawaran dengan data diagnostik.</value></data>
+  <data name="CategoryOrTweakNameDisableActivityHistory" xml:space="preserve"><value>Nonaktifkan Riwayat Aktivitas dan Sinkronisasi</value></data>
+  <data name="CategoryOrTweakDescriptionDisableActivityHistory" xml:space="preserve"><value>Menonaktifkan umpan aktivitas Windows dan mencegah aktivitas pengguna dipublikasikan atau diunggah antarperangkat.</value></data>
+  <data name="Description" xml:space="preserve">
+    <value>Deskripsi</value>
+  </data>
+  <data name="WindowsUpdatePresets" xml:space="preserve">
+    <value>Mode Windows Update</value>
+  </data>
+  <data name="WindowsUpdatePresetsDescription" xml:space="preserve">
+    <value>Pilih konfigurasi Windows Update lengkap yang dibundel secara lokal. TweakHub merekam pengaturan asli sebelum mengubahnya.</value>
+  </data>
+  <data name="WindowsUpdatePresetDefault" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="WindowsUpdatePresetDisabled" xml:space="preserve">
+    <value>Dinonaktifkan / dihentikan</value>
+  </data>
+  <data name="WindowsUpdatePresetSecurity" xml:space="preserve">
+    <value>Keamanan</value>
+  </data>
+  <data name="WindowsUpdatePresetCustom" xml:space="preserve">
+    <value>Kustom atau diterapkan sebagian</value>
+  </data>
+  <data name="WindowsUpdatePresetDefaultDescription" xml:space="preserve">
+    <value>Menghapus kebijakan yang dikelola preset ini, memulihkan mode startup standar layanan pembaruan, dan mengaktifkan tugas pembaruan.</value>
+  </data>
+  <data name="WindowsUpdatePresetDisabledDescription" xml:space="preserve">
+    <value>Menghentikan dan menonaktifkan layanan serta tugas Windows Update, memblokir pembaruan otomatis, dan menghapus file pembaruan yang diunduh.</value>
+  </data>
+  <data name="WindowsUpdatePresetSecurityDescription" xml:space="preserve">
+    <value>Pembaruan keamanan tidak ditunda, tetapi tidak ada yang diunduh, dipasang, atau dimulai ulang secara otomatis: Windows memberi tahu Anda, lalu Anda mengunduh, memasang, dan memulai ulang. Driver dikecualikan dan pembaruan fitur ditunda 365 hari.</value>
+  </data>
+  <data name="WindowsUpdateSecurityHomeTitle" xml:space="preserve">
+    <value>Mode Keamanan di Windows Home</value>
+  </data>
+  <data name="WindowsUpdateSecurityHomeMessage" xml:space="preserve">
+    <value>Windows Home hanya mengikuti mode ini sebagian.
+
+Tidak tersedia: menunda pembaruan fitur selama 365 hari. Itu kebijakan Windows Update for Business yang hanya dipatuhi Pro, Enterprise, dan Education, sehingga Home memasang versi Windows baru saat Microsoft menawarkannya.
+
+Ditetapkan tetapi tidak dijamin: beri tahu sebelum mengunduh, tanpa mulai ulang otomatis, dan tanpa driver dari Windows Update. Microsoft mendokumentasikan kebijakan ini untuk Pro ke atas, dan beberapa build Home mengabaikannya. Jika pembaruan mulai diunduh sendiri, build Anda mengabaikannya.
+
+Di Home Anda tetap dapat menjeda pembaruan hingga 5 minggu di Pengaturan &gt; Windows Update.</value>
+  </data>
+  <data name="WindowsUpdatePresetCustomDescription" xml:space="preserve">
+    <value>Pengaturan Windows saat ini tidak persis cocok dengan preset TweakHub mana pun. Pilih mode untuk menggantinya.</value>
+  </data>
+  <data name="WindowsUpdateCurrentMode" xml:space="preserve">
+    <value>Mode saat ini: {0}</value>
+  </data>
+  <data name="WindowsUpdateBundledScript" xml:space="preserve">
+    <value>Skrip lokal bawaan; tidak ada kode jarak jauh yang diunduh</value>
+  </data>
+  <data name="WindowsUpdateSelectedMode" xml:space="preserve">
+    <value>Mode dipilih: {0}</value>
+  </data>
+  <data name="WindowsUpdateScriptMissing" xml:space="preserve">
+    <value>Skrip preset Windows Update bawaan tidak ada.</value>
+  </data>
+  <data name="WindowsUpdateDisableTitle" xml:space="preserve">
+    <value>Nonaktifkan Windows Update?</value>
+  </data>
+  <data name="WindowsUpdateDisableWarning" xml:space="preserve">
+    <value>Ini menghentikan layanan pembaruan, menonaktifkan tugas terkait, dan menghapus file pembaruan yang diunduh. Pembaruan keamanan tidak akan dipasang sampai mode lain dipilih. Lanjutkan?</value>
+  </data>
+  <data name="WindowsUpdateApplying" xml:space="preserve">
+    <value>Menerapkan mode Windows Update...</value>
+  </data>
+  <data name="WindowsUpdateApplyFailed" xml:space="preserve">
+    <value>Mode Windows Update gagal</value>
+  </data>
+  <data name="WindowsUpdateApplied" xml:space="preserve">
+    <value>Mode Windows Update diterapkan</value>
+  </data>
+  <data name="WindowsUpdateAppliedMessage" xml:space="preserve">
+    <value>Mode {0} berhasil diterapkan.</value>
+  </data>
+  <data name="WindowsUpdateRestartMessage" xml:space="preserve">
+    <value>Mulai ulang Windows untuk menyelesaikan penerapan mode Windows Update.</value>
+  </data>
+  <data name="RestartVerificationTitle" xml:space="preserve">
+    <value>Verifikasi setelah mulai ulang</value>
+  </data>
+  <data name="RestartVerificationDescription" xml:space="preserve">
+    <value>TweakHub memeriksa perubahan yang menunggu mulai ulang Windows.</value>
+  </data>
+  <data name="RestartVerificationVerified" xml:space="preserve">
+    <value>Terverifikasi: status yang diharapkan aktif.</value>
+  </data>
+  <data name="RestartVerificationFailed" xml:space="preserve">
+    <value>Gagal: status yang diharapkan tidak aktif.</value>
+  </data>
+  <data name="RestartVerificationPartial" xml:space="preserve">
+    <value>Sebagian: hanya sebagian perubahan berkelompok yang aktif.</value>
+  </data>
+  <data name="RestartVerificationUnavailable" xml:space="preserve">
+    <value>Tidak tersedia: item ini tidak lagi ada di katalog saat ini.</value>
+  </data>
+  <data name="RestartVerificationRetry" xml:space="preserve">
+    <value>Coba lagi</value>
+  </data>
+  <data name="RestartVerificationRestore" xml:space="preserve">
+    <value>Pulihkan asli</value>
+  </data>
+  <data name="RestartVerificationAcknowledge" xml:space="preserve">
+    <value>Konfirmasi dibaca</value>
+  </data>
+  <data name="RestartVerificationRetryStarted" xml:space="preserve">
+    <value>Perubahan diterapkan lagi. Mulai ulang Windows untuk memverifikasinya.</value>
+  </data>
+  <data name="RestartVerificationRestored" xml:space="preserve">
+    <value>Status asli dipulihkan.</value>
+  </data>
+  <data name="RestartVerificationActionFailed" xml:space="preserve">
+    <value>Operasi gagal.</value>
+  </data>
+  <data name="PowerPlanTitle" xml:space="preserve">
+    <value>Rencana daya Performa</value>
+  </data>
+  <data name="PowerPlanDescription" xml:space="preserve">
+    <value>Pilih rencana yang diaktifkan tweak "Paksa Rencana Daya Performa Tinggi". Rencana kustom (misalnya rencana tuning yang diimpor) dikenali setelah dipilih; jika Performa tinggi Windows dihapus, TweakHub membuatnya ulang dari templat Windows.</value>
+  </data>
+  <data name="PowerPlanUse" xml:space="preserve">
+    <value>Gunakan rencana ini</value>
+  </data>
+  <data name="PowerPlanOpenOptions" xml:space="preserve">
+    <value>Opsi Daya</value>
+  </data>
+  <data name="PowerPlanActive" xml:space="preserve">
+    <value>{0} (aktif)</value>
+  </data>
+  <data name="PowerPlanRecreateHighPerformance" xml:space="preserve">
+    <value>Performa tinggi (Windows, akan dibuat ulang)</value>
+  </data>
+  <data name="PowerPlanCurrent" xml:space="preserve">
+    <value>Rencana aktif: {0}</value>
+  </data>
+  <data name="PowerPlanApplyFailed" xml:space="preserve">
+    <value>Rencana daya tidak diubah</value>
+  </data>
+  <data name="PowerPlanApplyFailedMessage" xml:space="preserve">
+    <value>Rencana tidak dapat diaktifkan atau dibuat ulang. Periksa bahwa rencana masih ada di Opsi Daya dan bahwa Anda menyetujui permintaan administrator.</value>
+  </data>
+  <data name="PowerSectionTitle" xml:space="preserve">
+    <value>Rencana daya</value>
+  </data>
+  <data name="PowerSectionDescription" xml:space="preserve">
+    <value>Edit setiap pengaturan rencana daya, termasuk yang tersembunyi, bandingkan dengan rencana lain, dan kelola rencana Anda. Nilai ditulis melalui API Windows yang sama dengan powercfg.</value>
+  </data>
+  <data name="PowerTabEditor" xml:space="preserve">
+    <value>Editor pengaturan</value>
+  </data>
+  <data name="PowerTabPlans" xml:space="preserve">
+    <value>Rencana</value>
+  </data>
+  <data name="PowerEditPlan" xml:space="preserve">
+    <value>Rencana yang diedit</value>
+  </data>
+  <data name="PowerComparePlan" xml:space="preserve">
+    <value>Bandingkan dengan</value>
+  </data>
+  <data name="PowerNoComparison" xml:space="preserve">
+    <value>Tanpa perbandingan</value>
+  </data>
+  <data name="PowerSearch" xml:space="preserve">
+    <value>Cari</value>
+  </data>
+  <data name="PowerSearchPlaceholder" xml:space="preserve">
+    <value>Nama, deskripsi, atau GUID</value>
+  </data>
+  <data name="PowerDifferentOnly" xml:space="preserve">
+    <value>Hanya nilai yang berbeda</value>
+  </data>
+  <data name="PowerShowHidden" xml:space="preserve">
+    <value>Tampilkan pengaturan tersembunyi</value>
+  </data>
+  <data name="PowerSubgroups" xml:space="preserve">
+    <value>Grup pengaturan</value>
+  </data>
+  <data name="PowerAllSettings" xml:space="preserve">
+    <value>Semua pengaturan</value>
+  </data>
+  <data name="PowerOtherSettings" xml:space="preserve">
+    <value>Pengaturan lain</value>
+  </data>
+  <data name="PowerHidden" xml:space="preserve">
+    <value>Tersembunyi</value>
+  </data>
+  <data name="PowerModified" xml:space="preserve">
+    <value>Belum diterapkan</value>
+  </data>
+  <data name="PowerUseCompare" xml:space="preserve">
+    <value>Gunakan nilai ini</value>
+  </data>
+  <data name="PowerCompareValue" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="PowerPluggedIn" xml:space="preserve">
+    <value>Dicolokkan</value>
+  </data>
+  <data name="PowerOnBattery" xml:space="preserve">
+    <value>Pakai baterai</value>
+  </data>
+  <data name="PowerNoSettings" xml:space="preserve">
+    <value>Tidak ada pengaturan yang cocok dengan filter.</value>
+  </data>
+  <data name="PowerNoPending" xml:space="preserve">
+    <value>Mengedit {0}. Perubahan diterapkan hanya saat Anda menekan Terapkan.</value>
+  </data>
+  <data name="PowerPending" xml:space="preserve">
+    <value>{0} perubahan belum diterapkan</value>
+  </data>
+  <data name="PowerApplied" xml:space="preserve">
+    <value>{0} pengaturan diterapkan ke {1}.</value>
+  </data>
+  <data name="PowerDiscard" xml:space="preserve">
+    <value>Buang perubahan</value>
+  </data>
+  <data name="PowerDiscardTitle" xml:space="preserve">
+    <value>Buang perubahan?</value>
+  </data>
+  <data name="PowerDiscardMessage" xml:space="preserve">
+    <value>{0} perubahan belum diterapkan dan akan hilang jika Anda membuka rencana lain.</value>
+  </data>
+  <data name="PowerApplyFailed" xml:space="preserve">
+    <value>Beberapa pengaturan tidak diterapkan</value>
+  </data>
+  <data name="PowerApplyFailedMessage" xml:space="preserve">
+    <value>Windows menolak {0} nilai bahkan sebagai administrator.
+
+{1}</value>
+  </data>
+  <data name="PowerPlansTitle" xml:space="preserve">
+    <value>Rencana terpasang</value>
+  </data>
+  <data name="PowerPlansDescription" xml:space="preserve">
+    <value>Aktifkan, gandakan, ganti nama, ekspor, atau hapus rencana. Gandakan rencana sebelum bereksperimen agar Anda bisa kembali ke sana.</value>
+  </data>
+  <data name="PowerActive" xml:space="preserve">
+    <value>Rencana aktif</value>
+  </data>
+  <data name="PowerActivate" xml:space="preserve">
+    <value>Aktifkan</value>
+  </data>
+  <data name="PowerEditSettings" xml:space="preserve">
+    <value>Edit pengaturan</value>
+  </data>
+  <data name="PowerDuplicate" xml:space="preserve">
+    <value>Gandakan</value>
+  </data>
+  <data name="PowerRename" xml:space="preserve">
+    <value>Ganti nama</value>
+  </data>
+  <data name="PowerExport" xml:space="preserve">
+    <value>Ekspor (.pow)</value>
+  </data>
+  <data name="PowerImport" xml:space="preserve">
+    <value>Impor .pow</value>
+  </data>
+  <data name="PowerDelete" xml:space="preserve">
+    <value>Hapus</value>
+  </data>
+  <data name="PowerDeleteMessage" xml:space="preserve">
+    <value>Hapus rencana "{0}"? Windows tidak dapat memulihkan rencana kustom yang dihapus; ekspor dulu jika mungkin Anda memerlukannya lagi.</value>
+  </data>
+  <data name="PowerNewName" xml:space="preserve">
+    <value>Nama rencana</value>
+  </data>
+  <data name="PowerCopyName" xml:space="preserve">
+    <value>{0} (salinan)</value>
+  </data>
+  <data name="PowerActionFailed" xml:space="preserve">
+    <value>Windows tidak menyelesaikan tindakan</value>
+  </data>
+  <data name="PowerFileFilter" xml:space="preserve">
+    <value>Rencana daya (*.pow)|*.pow</value>
+  </data>
+  <data name="CategoryOrTweakNameEnableTaskbarEndTask" xml:space="preserve">
+    <value>Tambahkan "Akhiri tugas" ke menu taskbar</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionEnableTaskbarEndTask" xml:space="preserve">
+    <value>Klik kanan aplikasi di taskbar menampilkan Akhiri tugas, yang menutup aplikasi yang macet tanpa membuka Task Manager. Memerlukan Windows 11 23H2 atau lebih baru.</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableTelemetry" xml:space="preserve">
+    <value>Kurangi telemetri Windows</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionDisableTelemetry" xml:space="preserve">
+    <value>Menetapkan data diagnostik ke tingkat terendah yang diizinkan edisi (Wajib pada Home dan Pro), menonaktifkan layanan Connected User Experiences and Telemetry (DiagTrack), dan menghentikan permintaan umpan balik. Build Windows Insider memerlukannya diaktifkan kembali.</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableConsumerContent" xml:space="preserve">
+    <value>Nonaktifkan konten saran dan pemasangan aplikasi otomatis</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionDisableConsumerContent" xml:space="preserve">
+    <value>Menghentikan Windows memasang aplikasi promosi secara diam-diam serta mematikan kiat, saran di Start dan Pengaturan, rekomendasi Start, dan layar "selesaikan penyiapan perangkat Anda".</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableBingSearch" xml:space="preserve">
+    <value>Hapus hasil web Bing dari pencarian Windows</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionDisableBingSearch" xml:space="preserve">
+    <value>Pencarian Start dan taskbar hanya menampilkan hasil lokal: tanpa saran web Bing dan tanpa sorotan pencarian. Berlaku setelah keluar atau memulai ulang.</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableFastStartup" xml:space="preserve">
+    <value>Nonaktifkan Mulai Cepat</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionDisableFastStartup" xml:space="preserve">
+    <value>Mematikan sepenuhnya, bukan menghibernasi kernel. Driver dan pembaruan dimuat bersih setiap kali dinyalakan, dan dual boot atau perubahan BIOS lebih aman; startup sedikit lebih lama beberapa detik.</value>
+  </data>
+  <data name="CategoryOrTweakNameDetailedBsod" xml:space="preserve">
+    <value>Tampilkan detail pada layar biru</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionDetailedBsod" xml:space="preserve">
+    <value>Setelah crash, layar berhenti juga menampilkan parameter kesalahan, yang membantu mengenali driver penyebabnya. Tidak mengubah hal lain.</value>
+  </data>
+  <data name="CategoryOrTweakNameOptimizeNetworkForGaming" xml:space="preserve">
+    <value>Preset jaringan latensi rendah untuk gaming</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionOptimizeNetworkForGaming" xml:space="preserve">
+    <value>Pada adapter yang dipilih, mematikan moderasi interupsi dan penghematan daya Ethernet (EEE, Green Ethernet, daya ultra rendah) untuk Ethernet Intel dan Realtek, serta penghematan daya dan pengelompokan paket untuk Wi-Fi Intel. Hanya pengaturan yang dideklarasikan driver itu sendiri yang diubah; adapter lain tidak didukung. Ping lebih rendah dan lonjakan lebih sedikit, penggunaan CPU sedikit lebih tinggi. Bufferbloat unduhan diatasi di router (SQM: fq_codel atau CAKE). Berlaku setelah mulai ulang; pemulihan mengembalikan setiap nilai.</value>
+  </data>
+  <data name="CategoryOrTweakNameOptimizeFlipModel" xml:space="preserve">
+    <value>Optimalkan presentasi untuk independent flip</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionOptimizeFlipModel" xml:space="preserve">
+    <value>Independent flip mengonfigurasi penjadwalan GPU yang dipercepat perangkat keras, pengoptimalan untuk game berjendela, dan pengoptimalan layar penuh. Pengaturan DirectX lain dipertahankan. Penjadwalan GPU memerlukan perangkat keras dan driver yang kompatibel.</value>
+  </data>
+  <data name="CategoryOrTweakNameLimitBackgroundUpdates" xml:space="preserve">
+    <value>Batasi unduhan Windows Update di latar belakang</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionLimitBackgroundUpdates" xml:space="preserve">
+    <value>Membatasi unduhan latar belakang pembaruan dan aplikasi Store pada 30% bandwidth yang tersedia, sehingga tidak lagi memenuhi jalur dan menaikkan ping saat Anda bermain atau menelepon. Unduhan yang Anda mulai sendiri tidak dibatasi.</value>
+  </data>
+  <data name="NetworkPresetUnavailable" xml:space="preserve">
+    <value>Tidak tersedia di PC ini: hanya berfungsi dengan adapter Ethernet Intel atau Realtek dan Wi-Fi Intel yang drivernya mendeklarasikan pengaturan ini. Terdeteksi: {0}.</value>
+  </data>
+  <data name="NetworkPresetNoAdapters" xml:space="preserve">
+    <value>tanpa adapter Ethernet atau Wi-Fi</value>
+  </data>
+  <data name="NetworkPresetChooseTitle" xml:space="preserve">
+    <value>Pilih adapter jaringan</value>
+  </data>
+  <data name="NetworkPresetChooseMessage" xml:space="preserve">
+    <value>Terapkan preset latensi rendah ke adapter ini. Hanya adapter yang didukung yang dicantumkan; yang Anda pakai bermain biasanya adapter kabel yang tersambung.</value>
+  </data>
+  <data name="NetworkAdapterConnected" xml:space="preserve">
+    <value>tersambung</value>
+  </data>
+  <data name="RevertedTweaksTitle" xml:space="preserve">
+    <value>Tweak dikembalikan oleh Windows</value>
+  </data>
+  <data name="RevertedTweaksMessage" xml:space="preserve">
+    <value>TweakHub menerapkan tweak ini, tetapi pengaturannya kembali ke nilai sebelumnya, biasanya setelah pembaruan Windows: {0}. Menerapkan ulang mempertahankan cadangan asli Anda, sehingga Pulihkan tetap mengembalikan nilai asli.</value>
+  </data>
+  <data name="RevertedTweaksReapply" xml:space="preserve">
+    <value>Terapkan ulang</value>
+  </data>
+  <data name="RiskSafe" xml:space="preserve">
+    <value>Aman</value>
+  </data>
+  <data name="RiskCosmetic" xml:space="preserve">
+    <value>Kosmetik</value>
+  </data>
+  <data name="RiskModerate" xml:space="preserve">
+    <value>Sedang</value>
+  </data>
+  <data name="RiskCaution" xml:space="preserve">
+    <value>Hati-hati</value>
+  </data>
+  <data name="RiskSafeHint" xml:space="preserve">
+    <value>Risiko rendah: mudah diurungkan dan tanpa efek samping pada stabilitas.</value>
+  </data>
+  <data name="RiskCosmeticHint" xml:space="preserve">
+    <value>Hanya mengubah cara Windows terlihat atau bereaksi secara visual.</value>
+  </data>
+  <data name="RiskModerateHint" xml:space="preserve">
+    <value>Mengubah perilaku sistem: baca deskripsi dan simpan cadangannya.</value>
+  </data>
+  <data name="RiskCautionHint" xml:space="preserve">
+    <value>Dapat menonaktifkan fitur atau perlindungan Windows: terapkan hanya jika Anda tahu memerlukannya.</value>
+  </data>
+  <data name="RiskLabel" xml:space="preserve">
+    <value>Tingkat risiko</value>
+  </data>
+  <data name="RiskFilterLabel" xml:space="preserve">
+    <value>Tampilkan</value>
+  </data>
+  <data name="RiskFilterAll" xml:space="preserve">
+    <value>Semua tweak</value>
+  </data>
+  <data name="RiskFilterRecommended" xml:space="preserve">
+    <value>Disarankan</value>
+  </data>
+  <data name="RiskFilterCount" xml:space="preserve">
+    <value>{0} tweak</value>
+  </data>
+  <data name="WindowsBuildUnavailable" xml:space="preserve">
+    <value>Penerapan belum diverifikasi pada build Windows ini.</value>
+  </data>
+  <data name="TogglePresetConflict" xml:space="preserve"><value>Pulihkan preset Windows Update yang aktif sebelum mengubah pengaturan ini.</value></data>
+  <data name="PresetToggleConflict" xml:space="preserve"><value>Pulihkan pengaturan driver atau metadata perangkat individual sebelum menerapkan preset Windows Update.</value></data>
+  <data name="FullscreenTweakConflict" xml:space="preserve"><value>Pulihkan pengaturan pengoptimalan layar penuh yang lain sebelum mengubah yang ini.</value></data>
+  <data name="RegistryBackupRetained" xml:space="preserve"><value>Cadangan masih tersedia. Pemulihan tidak diverifikasi. Nilai registry saat ini mungkin telah berubah di luar TweakHub.</value></data>
+  <data name="AiVisibilityConflict" xml:space="preserve"><value>Kebijakan visibilitas halaman Pengaturan saat ini tidak dapat disesuaikan tanpa memengaruhi halaman lain.</value></data>
+  <data name="RegistryRollbackIncomplete" xml:space="preserve"><value>Pengembalian tidak lengkap. TweakHub menyimpan cadangan.</value></data>
+  <data name="CategoryOrTweakNameBrowsers" xml:space="preserve">
+    <value>Browser</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionBrowsers" xml:space="preserve">
+    <value>Kebijakan seluruh mesin untuk Chrome, Edge, Brave, Vivaldi, Chromium, dan Firefox. Browser lalu menampilkan "Dikelola oleh organisasi Anda". Mulai ulang browser untuk menerapkan.</value>
+  </data>
+  <data name="CategoryOrTweakNameBrowserPrivacy" xml:space="preserve">
+    <value>Batasi telemetri dan pelacakan browser</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionBrowserPrivacy" xml:space="preserve">
+    <value>Mematikan pengumpulan data URL, pemeriksaan ejaan cloud, dan pelaporan kesalahan jaringan di Chrome, Brave, Vivaldi, dan Chromium, survei Chrome dan saran halaman kesalahan, pelaporan penggunaan Brave, data diagnostik, rekomendasi, dan asisten belanja Edge, serta telemetri dan studi Firefox. Memblokir cookie pihak ketiga di browser Chromium, yang dapat merusak beberapa proses masuk dan konten tersemat. Chrome mengabaikan pengaturan pelaporan penggunaan pada PC yang tidak dikelola organisasi.</value>
+  </data>
+  <data name="CategoryOrTweakNameBrowserNoBackground" xml:space="preserve">
+    <value>Hentikan browser berjalan di latar belakang</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionBrowserNoBackground" xml:space="preserve">
+    <value>Chrome, Edge, Brave, Vivaldi, dan Chromium berhenti setelah jendela terakhirnya ditutup, Edge berhenti melakukan pramuat saat masuk, dan tab tidak aktif ditidurkan untuk menghemat memori (tab tidur Edge, Penghemat Memori di Chrome, Brave, dan Vivaldi).</value>
+  </data>
+  <data name="CategoryOrTweakNameBrowserSecurity" xml:space="preserve">
+    <value>Perkuat keamanan browser</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionBrowserSecurity" xml:space="preserve">
+    <value>Chrome, Edge, Brave, Vivaldi, dan Chromium menggunakan DNS over HTTPS jika penyedia DNS mendukungnya dan memblokir ekstensi yang dipasang program lain di luar toko browser. Chrome, Brave, Vivaldi, dan Chromium juga meningkatkan halaman ke HTTPS; Chrome memperingatkan kata sandi yang bocor dan Edge mempertahankan pemeriksa typosquatting.</value>
+  </data>
+  <data name="ShowExplorerExtensions" xml:space="preserve"><value>Tampilkan ekstensi nama file</value></data>
+  <data name="ShowExplorerExtensionsDescription" xml:space="preserve"><value>Tampilkan ekstensi untuk jenis file yang dikenal di File Explorer.</value></data>
+  <data name="HideExplorerHistory" xml:space="preserve"><value>Sembunyikan item terbaru dan sering dipakai</value></data>
+  <data name="HideExplorerHistoryDescription" xml:space="preserve"><value>Sembunyikan file terbaru dan folder yang sering dipakai di halaman Beranda File Explorer.</value></data>
+  <data name="CategoryOrTweakNameNvidiaContiguousMemory" xml:space="preserve">
+    <value>Memori sistem berdampingan NVIDIA</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionNvidiaContiguousMemory" xml:space="preserve">
+    <value>Meminta driver NVIDIA mengutamakan blok RAM sistem yang berdampingan. Efeknya bergantung pada versi driver.</value>
+  </data>
+  <data name="NvidiaContiguousMemoryUnavailable" xml:space="preserve">
+    <value>Tidak ada GPU NVIDIA dengan driver layar NVIDIA yang terdeteksi.</value>
+  </data>
+  <data name="DetailMinimumProcessorState" xml:space="preserve"><value>Mempertahankan prosesor pada status performa minimum yang tinggi dapat membuat kipas lebih bising bahkan saat beban ringan. Bandingkan suhu dan performa pada beban kerja Anda sendiri sebelum mempertahankan pengaturan ini.</value></data>
+  <data name="DetailWindowsSearch" xml:space="preserve"><value>Pencarian file dan konten bisa lebih lama. Aplikasi yang memakai indeks Windows, seperti Outlook klasik, juga mungkin lebih lambat memberi hasil. Jika pengindeksan terlalu sibuk, coba persempit cakupannya di Pengaturan Windows.</value></data>
+  <data name="DetailHibernation" xml:space="preserve"><value>Laptop tidak lagi dapat menyimpan sesi ke disk sebelum baterai habis. Biarkan hibernasi tersedia jika Anda mengandalkannya untuk melanjutkan pekerjaan.</value></data>
+  <data name="DetailRestartWindows" xml:space="preserve"><value>Mulai ulang Windows untuk menyelesaikan verifikasi.</value></data>
+  <data name="DetailNoRestart" xml:space="preserve"><value>Tidak perlu mulai ulang.</value></data>
+  <data name="DetailMicrosoftDocumentation" xml:space="preserve"><value>Dokumentasi Microsoft</value></data>
+  <data name="AdvertisingPrivacyPreset" xml:space="preserve"><value>Iklan dan saran</value></data>
+  <data name="AdvertisingPrivacyMachineScope" xml:space="preserve"><value>Seluruh PC (kebijakan berlaku pada Windows Enterprise dan Education)</value></data>
+  <data name="AdvertisingPrivacyAlreadyActive" xml:space="preserve"><value>Sudah aktif</value></data>
+  <data name="AdvertisingPrivacyWillApply" xml:space="preserve"><value>Akan diterapkan</value></data>
+  <data name="AdvertisingPrivacyPartiallyActive" xml:space="preserve"><value>{0} aktif, {1} akan diterapkan</value></data>
+  <data name="AdvertisingPrivacyApplyFailed" xml:space="preserve"><value>TweakHub tidak dapat menyelesaikan preset. Buka pratinjau lagi untuk memeriksa pengaturan saat ini.</value></data>
+  <data name="TweakOperationBusy" xml:space="preserve"><value>Operasi lain sedang berlangsung. Tunggu hingga selesai, lalu coba lagi.</value></data>
+  <data name="TweakVerificationFailed" xml:space="preserve"><value>TweakHub tidak dapat memverifikasi status yang diminta. Segarkan dan periksa status saat ini sebelum mencoba lagi.</value></data>
+  <data name="RegistryChangedBeforeApply" xml:space="preserve"><value>Nilai Registry berubah selama persiapan. Segarkan pratinjau sebelum mencoba lagi.</value></data>
+  <data name="TweakStateActive" xml:space="preserve"><value>Aktif</value></data>
+  <data name="TweakStateApplying" xml:space="preserve"><value>Menerapkan perubahan…</value></data>
+  <data name="TweakStateFailed" xml:space="preserve"><value>Perubahan terakhir gagal</value></data>
+  <data name="TweakStateRestartPending" xml:space="preserve"><value>Menunggu mulai ulang Windows</value></data>
+  <data name="NetworkPresetNoSupportedAdapters" xml:space="preserve"><value>Tidak ada adapter jaringan terpilih yang mendukung preset ini. Tinjau pilihan adapter sebelum mencoba lagi.</value></data>
+</root>

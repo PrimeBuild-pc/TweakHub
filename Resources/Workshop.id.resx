@@ -1,0 +1,156 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="InputTitle" xml:space="preserve"><value>Uji periferal</value></data>
+  <data name="InputHelp" xml:space="preserve"><value>Input keyboard hanya dibaca saat jendela ini aktif. Untuk kontroler, pilih slot XInput-nya. Untuk pola layar, pakai Spasi atau klik untuk mengganti warna dan Esc atau klik kanan untuk keluar.</value></data>
+  <data name="Keyboard" xml:space="preserve"><value>Uji rollover keyboard</value></data>
+  <data name="Stop" xml:space="preserve"><value>Hentikan</value></data>
+  <data name="Controller" xml:space="preserve"><value>Uji kontroler XInput</value></data>
+  <data name="Neutral" xml:space="preserve"><value>Ukur pusat stik selama 3 dtk</value></data>
+  <data name="Monitor" xml:space="preserve"><value>Tampilkan pola monitor</value></data>
+  <data name="ShowMotion" xml:space="preserve"><value>Tampilkan uji gerak</value></data>
+  <data name="MotionHelp" xml:space="preserve"><value>Perhatikan jejak pada tepi yang bergerak. Esc atau klik kanan untuk keluar.</value></data>
+  <data name="RenderRate" xml:space="preserve"><value>Perkiraan render WPF · {0:N1} pembaruan/dtk</value></data>
+  <data name="DisplayMax" xml:space="preserve"><value>Mode Windows tertinggi pada resolusi ini · {0}</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Segarkan</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>Tidak tersedia</value></data>
+  <data name="KeyboardHelp" xml:space="preserve"><value>Tahan beberapa tombol sekaligus. Saat ini dan puncak dihitung terpisah untuk tiap keyboard. Scan code mengenali tombol fisik. Esc menghentikan uji.</value></data>
+  <data name="KeyboardResult" xml:space="preserve"><value>{0} · Ditahan {1}, puncak {2}
+Scan code {3}</value></data>
+  <data name="NoController" xml:space="preserve"><value>Tidak ada kontroler XInput di slot ini. Pemutusan teramati {0}.</value></data>
+  <data name="ControllerState" xml:space="preserve"><value>Kiri X {0:P1}, Y {1:P1} · Kanan X {2:P1}, Y {3:P1}
+Pemicu {4}/255 dan {5}/255 · Tombol 0x{6:X4}
+Pemutusan teramati {7}</value></data>
+  <data name="NeutralMeasuring" xml:space="preserve"><value>Mengukur. Jangan sentuh kedua stik. {0} sampel. Offset puncak LX {1:P1}, LY {2:P1}, RX {3:P1}, RY {4:P1}.</value></data>
+  <data name="NeutralResult" xml:space="preserve"><value>Uji pusat selesai. {0} sampel. Offset puncak LX {1:P1}, LY {2:P1}, RX {3:P1}, RY {4:P1}.</value></data>
+  <data name="NeutralRange" xml:space="preserve"><value>Variasi teramati LX {0:P1}, LY {1:P1}, RX {2:P1}, RY {3:P1}.</value></data>
+  <data name="Stopped" xml:space="preserve"><value>Dihentikan. Hasil bersifat sebagian jika sesi sedang berlangsung.</value></data>
+  <data name="DisplayMode" xml:space="preserve"><value>Mode tampilan Windows aktif · {0}</value></data>
+  <data name="MonitorHelp" xml:space="preserve"><value>Gunakan warna polos untuk mencari area tidak rata atau piksel macet. Spasi atau klik mengganti warna. Esc atau klik kanan untuk keluar.</value></data>
+  <data name="Frames" xml:space="preserve"><value>Bandingkan tangkapan</value></data>
+  <data name="FrameHelp" xml:space="preserve"><value>Impor hasil JSON CapFrameX sebelum dan sesudah playbook yang sama. Pastikan adegan dan pengaturan cocok. Buang hasil yang terputus sebelum mengimpor.</value></data>
+  <data name="Scene" xml:space="preserve"><value>Game dan adegan</value></data>
+  <data name="FrameSettings" xml:space="preserve"><value>Pengaturan game</value></data>
+  <data name="Resolution" xml:space="preserve"><value>Resolusi</value></data>
+  <data name="ImportBefore" xml:space="preserve"><value>Impor sebelum</value></data>
+  <data name="ImportAfter" xml:space="preserve"><value>Impor sesudah</value></data>
+  <data name="Save" xml:space="preserve"><value>Simpan perbandingan</value></data>
+  <data name="ReadFailed" xml:space="preserve"><value>Tidak dapat membaca data. Periksa bahwa sumbernya tersedia lalu coba lagi.</value></data>
+  <data name="CaptureInvalid" xml:space="preserve"><value>Impor gagal. Pilih hingga 20 file JSON CapFrameX dengan data frame time yang dapat dipakai. Impor sebelumnya dipertahankan.</value></data>
+  <data name="FrameRequired" xml:space="preserve"><value>Masukkan adegan, pengaturan, dan resolusi, lalu impor setidaknya satu set hasil.</value></data>
+  <data name="Saved" xml:space="preserve"><value>Perbandingan disimpan untuk versi playbook ini.</value></data>
+  <data name="SaveFailed" xml:space="preserve"><value>Tidak dapat menyimpan data.</value></data>
+  <data name="Before" xml:space="preserve"><value>Sebelum</value></data>
+  <data name="After" xml:space="preserve"><value>Sesudah</value></data>
+  <data name="NoData" xml:space="preserve"><value>Tidak ada data.</value></data>
+  <data name="DifferentProcess" xml:space="preserve"><value>File executable berbeda antar tangkapan atau tidak ada. Bandingkan nilai tiap run satu per satu.</value></data>
+  <data name="DifferentDriver" xml:space="preserve"><value>Versi driver GPU berbeda antar tangkapan atau tidak ada.</value></data>
+  <data name="MoreRuns" xml:space="preserve"><value>Usahakan setidaknya tiga run per kondisi untuk memeriksa keterulangan.</value></data>
+  <data name="DifferentDuration" xml:space="preserve"><value>Durasi run berbeda lebih dari 15%. Periksa apakah ada run yang terputus atau tidak cocok.</value></data>
+  <data name="FrameDelta" xml:space="preserve"><value>Sesudah dikurangi sebelum, rata-rata run · {0:+0.00;-0.00;0.00} FPS · p95 {1:+0.00;-0.00;0.00} ms · p99 {2:+0.00;-0.00;0.00} ms</value></data>
+  <data name="FrameRun" xml:space="preserve"><value>Run {0} · {1:N1} dtk · {2:N0} frame · {3:N2} FPS · p50 {4:N2} ms · p95 {5:N2} ms · p99 {6:N2} ms</value></data>
+  <data name="Diagnostics" xml:space="preserve"><value>Diagnostik dan riwayat insiden</value></data>
+  <data name="Incidents" xml:space="preserve"><value>Baca riwayat insiden</value></data>
+  <data name="Firmware" xml:space="preserve"><value>Firmware dan motherboard</value></data>
+  <data name="FirmwareSource" xml:space="preserve"><value>Sumber · Windows CIM dan katalog motherboard TweakHub.</value></data>
+  <data name="Manual" xml:space="preserve"><value>Buka manual produsen</value></data>
+  <data name="IncidentHelp" xml:space="preserve"><value>Peristiwa Windows dan operasi TweakHub berbagi satu linimasa. Entri yang berdekatan dapat memandu pemecahan masalah. Kolom yang ditampilkan tidak menyertakan teks peristiwa mentah dan jalur.</value></data>
+  <data name="Range" xml:space="preserve"><value>Rentang waktu insiden</value></data>
+  <data name="Day" xml:space="preserve"><value>24 jam</value></data>
+  <data name="Week" xml:space="preserve"><value>7 hari</value></data>
+  <data name="Fortnight" xml:space="preserve"><value>14 hari</value></data>
+  <data name="IncidentFilter" xml:space="preserve"><value>Filter insiden</value></data>
+  <data name="AllIncidents" xml:space="preserve"><value>Semua jenis insiden</value></data>
+  <data name="DiskEvents" xml:space="preserve"><value>Hanya peristiwa disk</value></data>
+  <data name="DiskHealth" xml:space="preserve"><value>Kesehatan disk</value></data>
+  <data name="Marker" xml:space="preserve"><value>Tandai waktu sekarang</value></data>
+  <data name="OpenRepair" xml:space="preserve"><value>Buka Perbaikan</value></data>
+  <data name="OpenStorage" xml:space="preserve"><value>Buka Penyimpanan</value></data>
+  <data name="OpenLinks" xml:space="preserve"><value>Buka topologi PCIe</value></data>
+  <data name="Reading" xml:space="preserve"><value>Membaca data…</value></data>
+  <data name="ChannelFailed" xml:space="preserve"><value>{0} · gagal dibaca atau akses ditolak. Peristiwa tersedia {1}.</value></data>
+  <data name="ChannelTruncated" xml:space="preserve"><value>{0} · menampilkan {1} peristiwa cocok terbaru.</value></data>
+  <data name="ChannelCount" xml:space="preserve"><value>{0} · {1} peristiwa cocok.</value></data>
+  <data name="EventHang" xml:space="preserve"><value>Aplikasi macet</value></data>
+  <data name="EventCrash" xml:space="preserve"><value>Aplikasi crash</value></data>
+  <data name="EventHardware" xml:space="preserve"><value>Peristiwa perangkat keras</value></data>
+  <data name="EventShutdown" xml:space="preserve"><value>Mati tak terduga</value></data>
+  <data name="EventBugcheck" xml:space="preserve"><value>Bugcheck sistem</value></data>
+  <data name="EventDisplay" xml:space="preserve"><value>Peristiwa grafis</value></data>
+  <data name="EventDisk" xml:space="preserve"><value>Peristiwa penyimpanan</value></data>
+  <data name="OperationShort" xml:space="preserve"><value>TweakHub · {0} · {1}</value></data>
+  <data name="Succeeded" xml:space="preserve"><value>Berhasil</value></data>
+  <data name="Failed" xml:space="preserve"><value>Gagal</value></data>
+  <data name="OperationLimit" xml:space="preserve"><value>Operasi TweakHub dibatasi pada 500 catatan terbaru dalam 2 MiB terakhir log.</value></data>
+  <data name="OperationUnavailable" xml:space="preserve"><value>Log operasi TweakHub tidak dapat dibaca.</value></data>
+  <data name="MarkerUnavailable" xml:space="preserve"><value>Penanda linimasa lokal tidak dapat dibaca.</value></data>
+  <data name="ManualMarker" xml:space="preserve"><value>Penanda pengguna</value></data>
+  <data name="DiskSource" xml:space="preserve"><value>Sumber · penghitung keandalan Windows Storage. Penyedia dan koneksi dapat membatasi kolom yang tersedia. Riwayat peristiwa disk menampilkan peristiwa penyimpanan Windows.</value></data>
+  <data name="DiskUnknown" xml:space="preserve"><value>Penyedia penyimpanan tidak mengembalikan penghitung keandalan.</value></data>
+  <data name="DiskCounters" xml:space="preserve"><value>Suhu {0} · keausan {1} · jam menyala {2}
+Kesalahan baca {3}, tidak terkoreksi {5} · kesalahan tulis {4}, tidak terkoreksi {6}</value></data>
+  <data name="Board" xml:space="preserve"><value>Motherboard · {0} {1} · revisi {2}</value></data>
+  <data name="Bios" xml:space="preserve"><value>BIOS · {0} · tanggal {1}</value></data>
+  <data name="FirmwareUnknown" xml:space="preserve"><value>CIM melaporkan kecepatan memori yang dikonfigurasi. Status XMP, EXPO, mode kanal, dan ReBAR memerlukan sumber lain.</value></data>
+  <data name="ManualMatch" xml:space="preserve"><value>Cocok di katalog · {0}. Periksa revisi yang didukung manual terhadap revisi di atas.</value></data>
+  <data name="NoManual" xml:space="preserve"><value>Tidak ada manual produsen khusus model yang terverifikasi di katalog.</value></data>
+  <data name="Memory" xml:space="preserve"><value>RAM · slot {0} · modul {1} · dikonfigurasi {2}</value></data>
+  <data name="History" xml:space="preserve"><value>Riwayat perubahan</value></data>
+  <data name="HistoryHelp" xml:space="preserve"><value>Log audit menampilkan operasi terbaru. Pilih tweak registry yang dicadangkan untuk memeriksa nilai asli, terakhir terverifikasi, dan saat ini.</value></data>
+  <data name="HistoryTweak" xml:space="preserve"><value>Tweak yang dicadangkan</value></data>
+  <data name="Undo" xml:space="preserve"><value>Pulihkan tweak terpilih</value></data>
+  <data name="HistoryState" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="HistoryOwned" xml:space="preserve"><value>Cadangan dan keadaan saat ini terverifikasi</value></data>
+  <data name="HistoryConflict" xml:space="preserve"><value>Konflik keadaan atau kepemilikan. Pemulihan tidak tersedia di sini.</value></data>
+  <data name="NoManagedHistory" xml:space="preserve"><value>Tidak ada tweak registry yang dicadangkan di tampilan ini.</value></data>
+  <data name="RestartPending" xml:space="preserve"><value>Menunggu mulai ulang</value></data>
+  <data name="RestartRequired" xml:space="preserve"><value>Perubahan pada tweak ini memerlukan mulai ulang</value></data>
+  <data name="NoRestart" xml:space="preserve"><value>Tidak ada mulai ulang tercatat untuk tweak ini</value></data>
+  <data name="HistorySetting" xml:space="preserve"><value>{0} · {1}
+Asli {2}
+Terakhir diverifikasi {3}
+Saat ini {4}
+</value></data>
+  <data name="ConfirmUndo" xml:space="preserve"><value>Pulihkan nilai asli untuk {0}?</value></data>
+  <data name="Restored" xml:space="preserve"><value>Nilai asli dipulihkan dan diverifikasi.</value></data>
+  <data name="RestoreFailed" xml:space="preserve"><value>Pemulihan tidak dapat diverifikasi. Cadangan dipertahankan jika operasi gagal atau berkonflik.</value></data>
+  <data name="Absent" xml:space="preserve"><value>Nilai tidak ada</value></data>
+  <data name="StartupComparison" xml:space="preserve"><value>Perbandingan startup</value></data>
+  <data name="StartupHelp" xml:space="preserve"><value>Simpan garis dasar lokal dan pindai ulang untuk melihat perubahan. Perbandingan memakai tingkat izin yang sama. Pemindaian sebagian mungkin tidak menyertakan entri yang dilindungi.</value></data>
+  <data name="StartupScanCompare" xml:space="preserve"><value>Pindai dan bandingkan</value></data>
+  <data name="StartupBaseline" xml:space="preserve"><value>Pindai dan simpan garis dasar</value></data>
+  <data name="StartupStart" xml:space="preserve"><value>Simpan garis dasar, atau bandingkan dengan garis dasar tersimpan sekarang.</value></data>
+  <data name="StartupConfirm" xml:space="preserve"><value>Pindai sekarang dan ganti garis dasar tersimpan untuk tingkat izin ini?</value></data>
+  <data name="StartupSaved" xml:space="preserve"><value>Garis dasar disimpan · {0:g} · {1} entri.</value></data>
+  <data name="NoBaseline" xml:space="preserve"><value>Belum ada garis dasar untuk tingkat izin ini. Simpan satu dulu.</value></data>
+  <data name="StartupSummary" xml:space="preserve"><value>Garis dasar {0:g} · saat ini {1:g} · {2} perubahan</value></data>
+  <data name="StartupChanged" xml:space="preserve"><value>Berubah</value></data>
+  <data name="StartupRemoved" xml:space="preserve"><value>Hilang dari pemindaian saat ini</value></data>
+  <data name="StartupAdded" xml:space="preserve"><value>Ditambahkan</value></data>
+  <data name="Enabled" xml:space="preserve"><value>Diaktifkan</value></data>
+  <data name="Disabled" xml:space="preserve"><value>Dinonaktifkan</value></data>
+  <data name="GpuSession" xml:space="preserve"><value>Pengukuran GPU</value></data>
+  <data name="GpuHelp" xml:space="preserve"><value>Jalankan beban kerja Anda sendiri selama pengukuran. Generasi dan lebar PCIe saat ini dapat berubah sesuai beban. Pembacaan yang tersedia bergantung pada driver.</value></data>
+  <data name="Start" xml:space="preserve"><value>Mulai pengukuran</value></data>
+  <data name="NoGpuSensors" xml:space="preserve"><value>Tidak tersedia penyedia telemetri NVIDIA atau AMD yang didukung. Anda tetap dapat memeriksa data perangkat Windows di topologi PCIe.</value></data>
+  <data name="GpuReady" xml:space="preserve"><value>Pilih GPU dan jalankan beban kerja Anda selama pengukuran.</value></data>
+  <data name="Sampling" xml:space="preserve"><value>Mengukur hingga 15 sampel. Anda dapat beralih ke beban kerja sekarang.</value></data>
+  <data name="GpuDone" xml:space="preserve"><value>Pengukuran selesai.</value></data>
+  <data name="GpuSamples" xml:space="preserve"><value>Pembacaan berhasil {0}/{1}</value></data>
+  <data name="GpuNvidia" xml:space="preserve"><value>Sumber · driver NVIDIA lewat nvidia-smi. Nilai tautan maks adalah maksimum yang dilaporkan driver.</value></data>
+  <data name="GpuAmd" xml:space="preserve"><value>Sumber · AMD ADLX. Integrasi penyedia ini hanya melaporkan tautan PCIe.</value></data>
+  <data name="GpuPeak" xml:space="preserve"><value>Suhu maksimum teramati · {0}</value></data>
+  <data name="GpuSample" xml:space="preserve"><value>{0:T} · beban {1} · {2} · {3} · PCIe Gen {4} ×{5}, maks Gen {6} ×{7} · {8}</value></data>
+  <data name="GpuNoLimit" xml:space="preserve"><value>Tidak ada peristiwa clock dilaporkan</value></data>
+  <data name="GpuIdle" xml:space="preserve"><value>Saat idle</value></data>
+  <data name="GpuAppClock" xml:space="preserve"><value>Pengaturan clock aplikasi</value></data>
+  <data name="GpuPower" xml:space="preserve"><value>Batas daya perangkat lunak</value></data>
+  <data name="GpuSlowdown" xml:space="preserve"><value>Pelambatan perangkat keras</value></data>
+  <data name="GpuSync" xml:space="preserve"><value>Sync boost</value></data>
+  <data name="GpuThermal" xml:space="preserve"><value>Batas termal</value></data>
+  <data name="GpuPowerBrake" xml:space="preserve"><value>Rem daya eksternal</value></data>
+  <data name="GpuDisplayClock" xml:space="preserve"><value>Pengaturan clock layar</value></data>
+</root>

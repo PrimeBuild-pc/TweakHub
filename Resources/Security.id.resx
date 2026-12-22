@@ -1,0 +1,1777 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TabOverview" xml:space="preserve">
+    <value>Ringkasan</value>
+  </data>
+  <data name="TabDefender" xml:space="preserve">
+    <value>Microsoft Defender</value>
+  </data>
+  <data name="TabFileAnalysis" xml:space="preserve">
+    <value>Analisis file</value>
+  </data>
+  <data name="TabTools" xml:space="preserve">
+    <value>Alat dan sumber daya</value>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>Segarkan</value>
+  </data>
+  <data name="LoadFailed" xml:space="preserve">
+    <value>Tidak dapat membaca status keamanan: {0}</value>
+  </data>
+  <data name="ScoreTitle" xml:space="preserve">
+    <value>Skor keamanan</value>
+  </data>
+  <data name="ScoreGood" xml:space="preserve">
+    <value>Terlindungi dengan baik</value>
+  </data>
+  <data name="ScoreFair" xml:space="preserve">
+    <value>Perlu perhatian</value>
+  </data>
+  <data name="ScorePoor" xml:space="preserve">
+    <value>Berisiko</value>
+  </data>
+  <data name="ScoreSummary" xml:space="preserve">
+    <value>{0} dari {1} pemeriksaan lolos</value>
+  </data>
+  <data name="ScoreHint" xml:space="preserve">
+    <value>Pilih segmen cincin untuk melompat ke pemeriksaannya.</value>
+  </data>
+  <data name="Fix" xml:space="preserve">
+    <value>Perbaiki</value>
+  </data>
+  <data name="OpenSettings" xml:space="preserve">
+    <value>Buka pengaturan</value>
+  </data>
+  <data name="OpenFailedTitle" xml:space="preserve">
+    <value>Tidak dapat membuka</value>
+  </data>
+  <data name="RequiresAdministrator" xml:space="preserve">
+    <value>Memerlukan hak administrator</value>
+  </data>
+  <data name="FixConfirmTitle" xml:space="preserve">
+    <value>Terapkan perbaikan?</value>
+  </data>
+  <data name="FixConfirmMessage" xml:space="preserve">
+    <value>{0}
+
+TweakHub akan menjalankan perintah ini sebagai administrator:
+
+{1}</value>
+  </data>
+  <data name="FixRestartNote" xml:space="preserve">
+    <value>Mulai ulang diperlukan untuk menyelesaikan perubahan.</value>
+  </data>
+  <data name="FixFailedTitle" xml:space="preserve">
+    <value>Perbaikan tidak diterapkan</value>
+  </data>
+  <data name="FixFailed" xml:space="preserve">
+    <value>Perbaikan tidak dapat diterapkan. Windows mungkin memblokir perubahan (misalnya Tamper Protection atau kebijakan grup).
+
+{0}</value>
+  </data>
+  <data name="CheckAntivirus" xml:space="preserve">
+    <value>Antivirus</value>
+  </data>
+  <data name="CheckAntivirusPassed" xml:space="preserve">
+    <value>Perlindungan antivirus real-time aktif.</value>
+  </data>
+  <data name="CheckAntivirusFailed" xml:space="preserve">
+    <value>Perlindungan antivirus real-time mati. PC terpapar malware.</value>
+  </data>
+  <data name="CheckAntivirusUnknown" xml:space="preserve">
+    <value>Windows Security Center tidak melaporkan status antivirus.</value>
+  </data>
+  <data name="CheckSignatures" xml:space="preserve">
+    <value>Security intelligence</value>
+  </data>
+  <data name="CheckSignaturesPassed" xml:space="preserve">
+    <value>Definisi antivirus sudah terbaru.</value>
+  </data>
+  <data name="CheckSignaturesFailed" xml:space="preserve">
+    <value>Definisi antivirus berumur lebih dari 3 hari.</value>
+  </data>
+  <data name="CheckSignaturesUnknown" xml:space="preserve">
+    <value>Umur definisi antivirus tidak tersedia.</value>
+  </data>
+  <data name="CheckFirewall" xml:space="preserve">
+    <value>Firewall</value>
+  </data>
+  <data name="CheckFirewallPassed" xml:space="preserve">
+    <value>Windows Firewall aktif untuk jaringan domain, privat, dan publik.</value>
+  </data>
+  <data name="CheckFirewallFailed" xml:space="preserve">
+    <value>Windows Firewall mati untuk setidaknya satu profil jaringan.</value>
+  </data>
+  <data name="CheckFirewallUnknown" xml:space="preserve">
+    <value>Status firewall tidak dapat dibaca.</value>
+  </data>
+  <data name="CheckUac" xml:space="preserve">
+    <value>Kontrol Akun Pengguna</value>
+  </data>
+  <data name="CheckUacPassed" xml:space="preserve">
+    <value>Aplikasi harus meminta izin sebelum membuat perubahan sebagai administrator.</value>
+  </data>
+  <data name="CheckUacFailed" xml:space="preserve">
+    <value>UAC mati atau menaikkan hak tanpa bertanya: aplikasi apa pun dapat diam-diam memperoleh kendali penuh.</value>
+  </data>
+  <data name="CheckUacUnknown" xml:space="preserve">
+    <value>Konfigurasi UAC tidak dapat dibaca.</value>
+  </data>
+  <data name="CheckUpdates" xml:space="preserve">
+    <value>Windows Update</value>
+  </data>
+  <data name="CheckUpdatesPassed" xml:space="preserve">
+    <value>Ada pembaruan yang dipasang dalam 45 hari terakhir.</value>
+  </data>
+  <data name="CheckUpdatesFailed" xml:space="preserve">
+    <value>Tidak ada pembaruan dipasang dalam 45 hari terakhir: perbaikan keamanan mungkin belum ada.</value>
+  </data>
+  <data name="CheckUpdatesUnknown" xml:space="preserve">
+    <value>Riwayat pembaruan tidak dapat dibaca.</value>
+  </data>
+  <data name="CheckSmb1" xml:space="preserve">
+    <value>Protokol SMBv1</value>
+  </data>
+  <data name="CheckSmb1Passed" xml:space="preserve">
+    <value>Protokol berbagi file SMBv1 yang usang dinonaktifkan.</value>
+  </data>
+  <data name="CheckSmb1Failed" xml:space="preserve">
+    <value>SMBv1 diaktifkan. Protokol ini dieksploitasi ransomware seperti WannaCry.</value>
+  </data>
+  <data name="CheckSmb1Unknown" xml:space="preserve">
+    <value>Status SMBv1 tidak dapat dibaca.</value>
+  </data>
+  <data name="CheckRemoteDesktop" xml:space="preserve">
+    <value>Remote Desktop</value>
+  </data>
+  <data name="CheckRemoteDesktopPassed" xml:space="preserve">
+    <value>Koneksi Remote Desktop masuk dinonaktifkan.</value>
+  </data>
+  <data name="CheckRemoteDesktopFailed" xml:space="preserve">
+    <value>Remote Desktop menerima koneksi. Nonaktifkan jika Anda tidak memakainya.</value>
+  </data>
+  <data name="CheckRemoteDesktopUnknown" xml:space="preserve">
+    <value>Status Remote Desktop tidak dapat dibaca.</value>
+  </data>
+  <data name="CheckBitLocker" xml:space="preserve">
+    <value>Enkripsi drive</value>
+  </data>
+  <data name="CheckBitLockerPassed" xml:space="preserve">
+    <value>Drive sistem dilindungi BitLocker.</value>
+  </data>
+  <data name="CheckBitLockerFailed" xml:space="preserve">
+    <value>Drive sistem tidak dienkripsi: data dapat dibaca jika PC hilang atau dicuri. Cadangkan kunci pemulihan sebelum mengaktifkannya.</value>
+  </data>
+  <data name="CheckBitLockerUnknown" xml:space="preserve">
+    <value>BitLocker tidak tersedia pada edisi atau drive ini.</value>
+  </data>
+  <data name="CheckSecureBoot" xml:space="preserve">
+    <value>Secure Boot</value>
+  </data>
+  <data name="CheckSecureBootPassed" xml:space="preserve">
+    <value>Secure Boot memblokir bootloader tidak tepercaya dan rootkit.</value>
+  </data>
+  <data name="CheckSecureBootFailed" xml:space="preserve">
+    <value>Secure Boot mati. Aktifkan di pengaturan firmware UEFI.</value>
+  </data>
+  <data name="CheckSecureBootUnknown" xml:space="preserve">
+    <value>Secure Boot tidak didukung (boot BIOS lawas).</value>
+  </data>
+  <data name="CheckMemoryIntegrity" xml:space="preserve">
+    <value>Integritas memori</value>
+  </data>
+  <data name="CheckMemoryIntegrityPassed" xml:space="preserve">
+    <value>Isolasi inti melindungi kernel dari driver berbahaya.</value>
+  </data>
+  <data name="CheckMemoryIntegrityFailed" xml:space="preserve">
+    <value>Integritas memori mati. Aktifkan dari Keamanan Windows setelah memeriksa kompatibilitas driver; performa gaming bisa sedikit turun.</value>
+  </data>
+  <data name="CheckMemoryIntegrityUnknown" xml:space="preserve">
+    <value>Status integritas memori tidak dapat dibaca.</value>
+  </data>
+  <data name="DefenderInactive" xml:space="preserve">
+    <value>Microsoft Defender bukan antivirus aktif, sehingga status dan pemindaiannya tidak tersedia.</value>
+  </data>
+  <data name="RealTimeProtection" xml:space="preserve">
+    <value>Perlindungan real-time</value>
+  </data>
+  <data name="TamperProtection" xml:space="preserve">
+    <value>Perlindungan perusakan</value>
+  </data>
+  <data name="SignatureVersion" xml:space="preserve">
+    <value>Versi definisi</value>
+  </data>
+  <data name="EngineVersion" xml:space="preserve">
+    <value>Versi platform</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>Aktif</value>
+  </data>
+  <data name="Off" xml:space="preserve">
+    <value>Mati</value>
+  </data>
+  <data name="ProtectionAge" xml:space="preserve">
+    <value>Kebaruan perlindungan</value>
+  </data>
+  <data name="AgeSignatures" xml:space="preserve">
+    <value>Definisi</value>
+  </data>
+  <data name="AgeQuickScan" xml:space="preserve">
+    <value>Pemindaian cepat</value>
+  </data>
+  <data name="AgeFullScan" xml:space="preserve">
+    <value>Pemindaian penuh</value>
+  </data>
+  <data name="AgeDays" xml:space="preserve">
+    <value>{0} hari lalu</value>
+  </data>
+  <data name="AgeToday" xml:space="preserve">
+    <value>Hari ini</value>
+  </data>
+  <data name="AgeNever" xml:space="preserve">
+    <value>Belum pernah</value>
+  </data>
+  <data name="AgeRecommended" xml:space="preserve">
+    <value>Disarankan: setidaknya setiap {0} hari. Penanda menunjukkan batasnya.</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>Pemindaian dan pembaruan</value>
+  </data>
+  <data name="QuickScan" xml:space="preserve">
+    <value>Pemindaian cepat</value>
+  </data>
+  <data name="FullScan" xml:space="preserve">
+    <value>Pemindaian penuh</value>
+  </data>
+  <data name="OfflineScan" xml:space="preserve">
+    <value>Pemindaian offline</value>
+  </data>
+  <data name="UpdateSignatures" xml:space="preserve">
+    <value>Perbarui definisi</value>
+  </data>
+  <data name="ActionRunning" xml:space="preserve">
+    <value>{0} sedang berlangsung… Anda dapat terus memakai TweakHub.</value>
+  </data>
+  <data name="ActionCompleted" xml:space="preserve">
+    <value>{0} selesai.</value>
+  </data>
+  <data name="ActionFailed" xml:space="preserve">
+    <value>{0} gagal: {1}</value>
+  </data>
+  <data name="OfflineConfirmTitle" xml:space="preserve">
+    <value>Mulai ulang untuk pemindaian offline?</value>
+  </data>
+  <data name="OfflineConfirmMessage" xml:space="preserve">
+    <value>Microsoft Defender Offline langsung memulai ulang PC dan memindai sekitar 15 menit sebelum Windows menyala. Ia menemukan rootkit yang bersembunyi saat Windows berjalan. Simpan pekerjaan Anda dulu.</value>
+  </data>
+  <data name="SafetyScannerTitle" xml:space="preserve">
+    <value>Microsoft Safety Scanner</value>
+  </data>
+  <data name="SafetyScannerDescription" xml:space="preserve">
+    <value>Pendapat kedua dari Microsoft. TweakHub mengunduhnya dari Microsoft, memverifikasi tanda tangan digitalnya, dan memulainya dalam mode deteksi saja, sehingga tidak ada file yang dihapus.</value>
+  </data>
+  <data name="SafetyScannerRun" xml:space="preserve">
+    <value>Unduh dan jalankan</value>
+  </data>
+  <data name="SafetyScannerDownloading" xml:space="preserve">
+    <value>Mengunduh Microsoft Safety Scanner… {0}%</value>
+  </data>
+  <data name="SafetyScannerStarted" xml:space="preserve">
+    <value>Microsoft Safety Scanner dimulai dalam mode deteksi saja. Ikuti jendelanya untuk memilih jenis pemindaian.</value>
+  </data>
+  <data name="SafetyScannerFailed" xml:space="preserve">
+    <value>Microsoft Safety Scanner tidak dapat dimulai: {0}</value>
+  </data>
+  <data name="SafetyScannerSignatureInvalid" xml:space="preserve">
+    <value>File yang diunduh tidak memiliki tanda tangan Microsoft yang valid dan telah dihapus.</value>
+  </data>
+  <data name="Threats" xml:space="preserve">
+    <value>Riwayat deteksi</value>
+  </data>
+  <data name="NoThreats" xml:space="preserve">
+    <value>Tidak ada ancaman terdeteksi.</value>
+  </data>
+  <data name="OpenWindowsSecurity" xml:space="preserve">
+    <value>Buka di Keamanan Windows</value>
+  </data>
+  <data name="SeverityLow" xml:space="preserve">
+    <value>Rendah</value>
+  </data>
+  <data name="SeverityModerate" xml:space="preserve">
+    <value>Sedang</value>
+  </data>
+  <data name="SeverityHigh" xml:space="preserve">
+    <value>Tinggi</value>
+  </data>
+  <data name="SeveritySevere" xml:space="preserve">
+    <value>Parah</value>
+  </data>
+  <data name="FileDrop" xml:space="preserve">
+    <value>Seret file ke sini</value>
+  </data>
+  <data name="FileDropHint" xml:space="preserve">
+    <value>TweakHub menghitung hash-nya dan memeriksa tanda tangan digital secara lokal. Tidak ada yang diunggah.</value>
+  </data>
+  <data name="Browse" xml:space="preserve">
+    <value>Telusuri…</value>
+  </data>
+  <data name="FileAnalyzing" xml:space="preserve">
+    <value>Menganalisis file…</value>
+  </data>
+  <data name="FileFailed" xml:space="preserve">
+    <value>File tidak dapat dianalisis: {0}</value>
+  </data>
+  <data name="FileNotAFile" xml:space="preserve">
+    <value>Pilih satu file, bukan folder.</value>
+  </data>
+  <data name="HashPrivacyNote" xml:space="preserve">
+    <value>Pencarian membuka browser Anda hanya dengan hash SHA-256; file-nya sendiri tidak pernah diunggah.</value>
+  </data>
+  <data name="CopyHash" xml:space="preserve">
+    <value>Salin</value>
+  </data>
+  <data name="SearchVirusTotal" xml:space="preserve">
+    <value>Cari di VirusTotal</value>
+  </data>
+  <data name="SearchTriage" xml:space="preserve">
+    <value>Cari di Triage</value>
+  </data>
+  <data name="CopyReport" xml:space="preserve">
+    <value>Salin laporan</value>
+  </data>
+  <data name="Signature" xml:space="preserve">
+    <value>Tanda tangan digital</value>
+  </data>
+  <data name="SignatureValid" xml:space="preserve">
+    <value>Valid dan tepercaya</value>
+  </data>
+  <data name="SignatureNotSigned" xml:space="preserve">
+    <value>Tidak ditandatangani</value>
+  </data>
+  <data name="SignatureNotApplicable" xml:space="preserve">
+    <value>Tidak berlaku untuk jenis file ini</value>
+  </data>
+  <data name="SignatureUnknown" xml:space="preserve">
+    <value>Tidak dapat diverifikasi</value>
+  </data>
+  <data name="SignatureInvalid" xml:space="preserve">
+    <value>Tidak valid ({0})</value>
+  </data>
+  <data name="Signer" xml:space="preserve">
+    <value>Ditandatangani oleh</value>
+  </data>
+  <data name="Issuer" xml:space="preserve">
+    <value>Diterbitkan oleh</value>
+  </data>
+  <data name="ValidUntil" xml:space="preserve">
+    <value>Sertifikat berlaku sampai</value>
+  </data>
+  <data name="Timestamp" xml:space="preserve">
+    <value>Stempel waktu oleh</value>
+  </data>
+  <data name="SignatureType" xml:space="preserve">
+    <value>Jenis tanda tangan</value>
+  </data>
+  <data name="SignatureTypeEmbedded" xml:space="preserve">
+    <value>Tertanam dalam file</value>
+  </data>
+  <data name="SignatureTypeCatalog" xml:space="preserve">
+    <value>Katalog Windows</value>
+  </data>
+  <data name="Company" xml:space="preserve">
+    <value>Perusahaan</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>Produk</value>
+  </data>
+  <data name="FileDescription" xml:space="preserve">
+    <value>Deskripsi</value>
+  </data>
+  <data name="FileVersion" xml:space="preserve">
+    <value>Versi</value>
+  </data>
+  <data name="OriginalName" xml:space="preserve">
+    <value>Nama file asli</value>
+  </data>
+  <data name="Size" xml:space="preserve">
+    <value>Ukuran</value>
+  </data>
+  <data name="TabSystem" xml:space="preserve">
+    <value>Sistem</value>
+  </data>
+  <data name="TabPrivacy" xml:space="preserve">
+    <value>Privasi dan akun</value>
+  </data>
+  <data name="SystemDescription" xml:space="preserve">
+    <value>Koneksi jaringan per proses, dengan tanda tangan digital tiap program.</value>
+  </data>
+  <data name="SystemScan" xml:space="preserve">
+    <value>Pindai</value>
+  </data>
+  <data name="SystemScanElevated" xml:space="preserve">
+    <value>Pindai sebagai administrator</value>
+  </data>
+  <data name="SystemScanElevatedHint" xml:space="preserve">
+    <value>Juga menampilkan jalur file proses sistem dan yang berhak tinggi.</value>
+  </data>
+  <data name="SystemScanning" xml:space="preserve">
+    <value>Mengumpulkan koneksi, entri startup, dan tanda tangan…</value>
+  </data>
+  <data name="SystemScannedPartial" xml:space="preserve">
+    <value>Dipindai pada {0}. Jalur proses sistem memerlukan pemindaian sebagai administrator.</value>
+  </data>
+  <data name="SystemScannedElevated" xml:space="preserve">
+    <value>Dipindai sebagai administrator pada {0}.</value>
+  </data>
+  <data name="SystemScanFailed" xml:space="preserve">
+    <value>Pemindaian tidak dapat diselesaikan: {0}</value>
+  </data>
+  <data name="ExportReport" xml:space="preserve">
+    <value>Ekspor laporan</value>
+  </data>
+  <data name="ExportFailedTitle" xml:space="preserve">
+    <value>Ekspor gagal</value>
+  </data>
+  <data name="TileEstablished" xml:space="preserve">
+    <value>Koneksi aktif</value>
+  </data>
+  <data name="TileListening" xml:space="preserve">
+    <value>Port yang mendengarkan</value>
+  </data>
+  <data name="TileReview" xml:space="preserve">
+    <value>Perlu ditinjau</value>
+  </data>
+  <data name="ConnectionsTitle" xml:space="preserve">
+    <value>Koneksi Jaringan</value>
+  </data>
+  <data name="TopProcesses" xml:space="preserve">
+    <value>Proses dengan koneksi terbanyak</value>
+  </data>
+  <data name="ChartFilterHint" xml:space="preserve">
+    <value>Pilih batang untuk memfilter daftar; pilih lagi untuk menghapus filter.</value>
+  </data>
+  <data name="ChartEstablished" xml:space="preserve">
+    <value>{0} aktif</value>
+  </data>
+  <data name="ChartListening" xml:space="preserve">
+    <value>{0} mendengarkan</value>
+  </data>
+  <data name="FilterPlaceholder" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="EstablishedOnly" xml:space="preserve">
+    <value>Hanya yang aktif</value>
+  </data>
+  <data name="HideLoopback" xml:space="preserve">
+    <value>Sembunyikan lokal (loopback)</value>
+  </data>
+  <data name="ReviewOnly" xml:space="preserve">
+    <value>Hanya item yang perlu ditinjau</value>
+  </data>
+  <data name="ColumnProcess" xml:space="preserve">
+    <value>Proses</value>
+  </data>
+  <data name="ColumnProtocol" xml:space="preserve">
+    <value>Protokol</value>
+  </data>
+  <data name="ColumnLocal" xml:space="preserve">
+    <value>Alamat lokal</value>
+  </data>
+  <data name="ColumnRemote" xml:space="preserve">
+    <value>Alamat jarak jauh</value>
+  </data>
+  <data name="ColumnState" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="ColumnSigner" xml:space="preserve">
+    <value>Penerbit</value>
+  </data>
+  <data name="ColumnName" xml:space="preserve">
+    <value>Nama</value>
+  </data>
+  <data name="ColumnType" xml:space="preserve">
+    <value>Tipe</value>
+  </data>
+  <data name="ColumnCommand" xml:space="preserve">
+    <value>Perintah</value>
+  </data>
+  <data name="StateListening" xml:space="preserve">
+    <value>Mendengarkan</value>
+  </data>
+  <data name="StateEstablished" xml:space="preserve">
+    <value>Tersambung</value>
+  </data>
+  <data name="TrustUnsigned" xml:space="preserve">
+    <value>Tidak ditandatangani</value>
+  </data>
+  <data name="TrustScriptHost" xml:space="preserve">
+    <value>Skrip atau program host</value>
+  </data>
+  <data name="TrustMissing" xml:space="preserve">
+    <value>File tidak ditemukan</value>
+  </data>
+  <data name="TrustUnknown" xml:space="preserve">
+    <value>Tidak terverifikasi</value>
+  </data>
+  <data name="OpenLocation" xml:space="preserve">
+    <value>Buka lokasi file</value>
+  </data>
+  <data name="AnalyzeFile" xml:space="preserve">
+    <value>Analisis file</value>
+  </data>
+  <data name="PathUnavailable" xml:space="preserve">
+    <value>Jalur file tidak tersedia. Coba pindai sebagai administrator.</value>
+  </data>
+  <data name="StartupTitle" xml:space="preserve">
+    <value>Startup dan persistensi</value>
+  </data>
+  <data name="StartupRun" xml:space="preserve">
+    <value>Registry Run</value>
+  </data>
+  <data name="StartupFolder" xml:space="preserve">
+    <value>Folder Startup</value>
+  </data>
+  <data name="StartupTask" xml:space="preserve">
+    <value>Tugas terjadwal</value>
+  </data>
+  <data name="StartupService" xml:space="preserve">
+    <value>Layanan</value>
+  </data>
+  <data name="StartupWinlogon" xml:space="preserve">
+    <value>Winlogon</value>
+  </data>
+  <data name="PasswordTitle" xml:space="preserve">
+    <value>Pemeriksaan kata sandi bocor</value>
+  </data>
+  <data name="PasswordDescription" xml:space="preserve">
+    <value>Memeriksa database Have I Been Pwned dengan k-anonymity: hanya 5 karakter pertama hash SHA-1 kata sandi yang dikirim, tidak pernah kata sandinya.</value>
+  </data>
+  <data name="PasswordPlaceholder" xml:space="preserve">
+    <value>Kata sandi yang diperiksa</value>
+  </data>
+  <data name="PasswordCheck" xml:space="preserve">
+    <value>Periksa</value>
+  </data>
+  <data name="PasswordSafe" xml:space="preserve">
+    <value>Tidak ditemukan dalam kebocoran yang diketahui. Pakai hanya untuk satu akun dan buat panjang.</value>
+  </data>
+  <data name="PasswordBreached" xml:space="preserve">
+    <value>Ditemukan {0} kali dalam kebocoran data. Ganti di semua tempat Anda memakainya.</value>
+  </data>
+  <data name="NetworkFailed" xml:space="preserve">
+    <value>Layanan tidak dapat dijangkau: {0}</value>
+  </data>
+  <data name="DnsTitle" xml:space="preserve">
+    <value>DNS pemfilter dan Pi-hole</value>
+  </data>
+  <data name="DnsDescription" xml:space="preserve">
+    <value>Gunakan layanan DNS yang memblokir malware atau pelacak, atau Pi-hole Anda, di setiap adapter yang tersambung. Konfigurasi asli disimpan dan dapat dipulihkan.</value>
+  </data>
+  <data name="DnsAutomatic" xml:space="preserve">
+    <value>Otomatis (DHCP)</value>
+  </data>
+  <data name="DnsQuad9" xml:space="preserve">
+    <value>Quad9 – memblokir malware</value>
+  </data>
+  <data name="DnsCloudflareMalware" xml:space="preserve">
+    <value>Cloudflare – memblokir malware</value>
+  </data>
+  <data name="DnsAdGuard" xml:space="preserve">
+    <value>AdGuard – memblokir iklan dan pelacak</value>
+  </data>
+  <data name="DnsCustom" xml:space="preserve">
+    <value>Pi-hole atau server kustom</value>
+  </data>
+  <data name="DnsCustomPlaceholder" xml:space="preserve">
+    <value>mis. 192.168.1.2</value>
+  </data>
+  <data name="DnsTest" xml:space="preserve">
+    <value>Uji</value>
+  </data>
+  <data name="DnsApply" xml:space="preserve">
+    <value>Terapkan</value>
+  </data>
+  <data name="DnsRestore" xml:space="preserve">
+    <value>Pulihkan asli</value>
+  </data>
+  <data name="DnsTesting" xml:space="preserve">
+    <value>Mengirim kueri uji…</value>
+  </data>
+  <data name="DnsTestOk" xml:space="preserve">
+    <value>{0} menjawab dengan benar.</value>
+  </data>
+  <data name="DnsTestFailed" xml:space="preserve">
+    <value>{0} tidak menjawab. Periksa alamat dan bahwa port 53 dapat dijangkau.</value>
+  </data>
+  <data name="DnsTestAutomatic" xml:space="preserve">
+    <value>Otomatis memakai server yang disediakan router Anda.</value>
+  </data>
+  <data name="DnsInvalid" xml:space="preserve">
+    <value>Masukkan satu hingga empat alamat IPv4 atau IPv6 yang valid dipisahkan koma.</value>
+  </data>
+  <data name="DnsNoAdapters" xml:space="preserve">
+    <value>Tidak ada adapter jaringan tersambung yang memiliki gateway.</value>
+  </data>
+  <data name="DnsConfirmTitle" xml:space="preserve">
+    <value>Ubah server DNS?</value>
+  </data>
+  <data name="DnsConfirmMessage" xml:space="preserve">
+    <value>Adapter: {0}
+DNS baru: {1}
+
+Konfigurasi saat ini disimpan pada kali pertama agar Anda dapat memulihkannya.</value>
+  </data>
+  <data name="DnsPiholeNote" xml:space="preserve">
+    <value>Router Anda mungkin masih membagikan server DNS IPv6 yang melewati Pi-hole. Uji server dulu: jika tidak dapat dijangkau, situs web berhenti dimuat sampai Anda memulihkan.</value>
+  </data>
+  <data name="DnsApplied" xml:space="preserve">
+    <value>Server DNS diperbarui dan cache DNS dibersihkan.</value>
+  </data>
+  <data name="DnsRestored" xml:space="preserve">
+    <value>Konfigurasi DNS asli dipulihkan.</value>
+  </data>
+  <data name="DnsAdapterChanged" xml:space="preserve">
+    <value>Adapter jaringan berubah. Segarkan daftar dan coba lagi.</value>
+  </data>
+  <data name="DnsBackupUnusable" xml:space="preserve">
+    <value>Tidak ada pengaturan DNS tersimpan yang cocok dengan adapter saat ini. Cadangan dipertahankan.</value>
+  </data>
+  <data name="DnsRestorePartial" xml:space="preserve">
+    <value>DNS dipulihkan untuk adapter yang tersedia. Catatan sisanya dipertahankan di cadangan.</value>
+  </data>
+  <data name="DnsFailed" xml:space="preserve">
+    <value>Perubahan DNS gagal: {0}</value>
+  </data>
+  <data name="AccountsTitle" xml:space="preserve">
+    <value>Hapus akun Anda</value>
+  </data>
+  <data name="AccountsDescription" xml:space="preserve">
+    <value>Tautan langsung ke halaman penghapusan akun ratusan layanan, dari direktori JustDeleteMe (MIT). Daftar diunduh dari GitHub hanya saat Anda meminta.</value>
+  </data>
+  <data name="AccountsLoad" xml:space="preserve">
+    <value>Unduh daftar</value>
+  </data>
+  <data name="AccountsUpdate" xml:space="preserve">
+    <value>Perbarui daftar</value>
+  </data>
+  <data name="AccountsDownloading" xml:space="preserve">
+    <value>Mengunduh daftar JustDeleteMe…</value>
+  </data>
+  <data name="AccountsLoaded" xml:space="preserve">
+    <value>{0} layanan tersedia.</value>
+  </data>
+  <data name="AccountsInvalidData" xml:space="preserve">
+    <value>Daftar yang diunduh tidak valid.</value>
+  </data>
+  <data name="AccountsDifficulty" xml:space="preserve">
+    <value>Kesulitan penghapusan</value>
+  </data>
+  <data name="AccountsSearch" xml:space="preserve">
+    <value>Cari layanan atau domain</value>
+  </data>
+  <data name="AccountsOpen" xml:space="preserve">
+    <value>Buka halaman penghapusan</value>
+  </data>
+  <data name="AccountsMore" xml:space="preserve">
+    <value>{0} hasil lagi: persempit pencarian.</value>
+  </data>
+  <data name="AccountsNone" xml:space="preserve">
+    <value>Layanan tidak ditemukan.</value>
+  </data>
+  <data name="DifficultyEasy" xml:space="preserve">
+    <value>Mudah</value>
+  </data>
+  <data name="DifficultyMedium" xml:space="preserve">
+    <value>Sedang</value>
+  </data>
+  <data name="DifficultyHard" xml:space="preserve">
+    <value>Sulit</value>
+  </data>
+  <data name="DifficultyImpossible" xml:space="preserve">
+    <value>Mustahil</value>
+  </data>
+  <data name="DifficultyUnknown" xml:space="preserve">
+    <value>Tidak diketahui</value>
+  </data>
+  <data name="MetadataTitle" xml:space="preserve">
+    <value>Metadata file</value>
+  </data>
+  <data name="MetadataDescription" xml:space="preserve">
+    <value>Foto dan dokumen dapat mengungkap posisi GPS, perangkat, penulis, dan perangkat lunak. ExifTool membaca dan menghapus metadata ini secara lokal.</value>
+  </data>
+  <data name="MetadataInstall" xml:space="preserve">
+    <value>Pasang ExifTool</value>
+  </data>
+  <data name="MetadataInstallFailed" xml:space="preserve">
+    <value>ExifTool tidak dapat dipasang dengan winget.</value>
+  </data>
+  <data name="MetadataMissing" xml:space="preserve">
+    <value>ExifTool tidak terpasang.</value>
+  </data>
+  <data name="MetadataPick" xml:space="preserve">
+    <value>Pilih file…</value>
+  </data>
+  <data name="MetadataRemove" xml:space="preserve">
+    <value>Hapus metadata</value>
+  </data>
+  <data name="MetadataRemoveTitle" xml:space="preserve">
+    <value>Hapus semua metadata?</value>
+  </data>
+  <data name="MetadataRemoveMessage" xml:space="preserve">
+    <value>Semua metadata yang dapat ditulis akan dihapus dari {0}. ExifTool menyimpan salinan utuh dengan akhiran _original di samping file.</value>
+  </data>
+  <data name="MetadataRemoved" xml:space="preserve">
+    <value>Asli disimpan sebagai {0}.</value>
+  </data>
+  <data name="MetadataSummary" xml:space="preserve">
+    <value>{0}: {1} tag, {2} berpotensi sensitif.</value>
+  </data>
+  <data name="MetadataFailed" xml:space="preserve">
+    <value>Metadata tidak dapat diproses: {0}</value>
+  </data>
+  <data name="MetadataSensitive" xml:space="preserve">
+    <value>Dapat mengungkap lokasi, identitas, atau perangkat</value>
+  </data>
+  <data name="MetadataGroup" xml:space="preserve">
+    <value>Grup</value>
+  </data>
+  <data name="MetadataTag" xml:space="preserve">
+    <value>Tag</value>
+  </data>
+  <data name="MetadataValue" xml:space="preserve">
+    <value>Nilai</value>
+  </data>
+  <data name="DnsIntercepted" xml:space="preserve">
+    <value>Jaringan Anda menjawab kueri DNS yang dikirim ke alamat mana pun: router, ISP, atau VPN mencegat DNS. Uji tidak dapat memverifikasi server, dan perubahan DNS mungkin tidak berpengaruh sampai pencegatan dinonaktifkan.</value>
+  </data>
+  <data name="StartupEnabled" xml:space="preserve">
+    <value>Diaktifkan</value>
+  </data>
+  <data name="StartupDisabled" xml:space="preserve">
+    <value>Dinonaktifkan</value>
+  </data>
+  <data name="StartupDisable" xml:space="preserve">
+    <value>Nonaktifkan</value>
+  </data>
+  <data name="StartupEnable" xml:space="preserve">
+    <value>Aktifkan</value>
+  </data>
+  <data name="StartupToggleFailedTitle" xml:space="preserve">
+    <value>Entri startup tidak diubah</value>
+  </data>
+  <data name="SearchMalwareBazaar" xml:space="preserve">
+    <value>Cari di MalwareBazaar</value>
+  </data>
+  <data name="CheckRemoteAddress" xml:space="preserve">
+    <value>Periksa reputasi IP jarak jauh di AbuseIPDB (membuka browser hanya dengan IP)</value>
+  </data>
+  <data name="TabPolicies" xml:space="preserve">
+    <value>Kebijakan</value>
+  </data>
+  <data name="PoliciesTitle" xml:space="preserve">
+    <value>Kebijakan Grup yang dipaksakan</value>
+  </data>
+  <data name="PoliciesDescription" xml:space="preserve">
+    <value>Nilai di bawah HKLM dan HKCU\SOFTWARE\Policies menimpa pengaturan Windows dan sering tertinggal setelah alat tweak lain. Atur ulang suatu area untuk mengembalikan kendali ke Windows: TweakHub menghapus nilainya, menyimpan cadangan, dan dapat mengurungkannya.</value>
+  </data>
+  <data name="PoliciesManagedWarning" xml:space="preserve">
+    <value>PC ini tergabung dalam domain atau dikelola organisasi (MDM): kebijakannya kembali pada sinkronisasi berikutnya. Jangan diatur ulang tanpa administrator Anda.</value>
+  </data>
+  <data name="PoliciesCategorySummary" xml:space="preserve">
+    <value>{0} nilai · {1} dapat diatur ulang · {2} dapat diurungkan</value>
+  </data>
+  <data name="PoliciesAllReset" xml:space="preserve">
+    <value>Tidak ada nilai tersisa di area ini.</value>
+  </data>
+  <data name="PoliciesNone" xml:space="preserve">
+    <value>Tidak ada kebijakan paksa: Windows memakai pengaturannya sendiri.</value>
+  </data>
+  <data name="PoliciesSummary" xml:space="preserve">
+    <value>{0} nilai di {1} area; {2} tidak ditetapkan oleh TweakHub.</value>
+  </data>
+  <data name="PoliciesReset" xml:space="preserve">
+    <value>Atur ulang</value>
+  </data>
+  <data name="PoliciesResetTitle" xml:space="preserve">
+    <value>Atur ulang kebijakan</value>
+  </data>
+  <data name="PoliciesResetConfirm" xml:space="preserve">
+    <value>{0}: {1} nilai ini akan dihapus agar Windows memakai default-nya. Cadangan disimpan dan Urungkan mengembalikannya.
+
+{2}</value>
+  </data>
+  <data name="PoliciesFailed" xml:space="preserve">
+    <value>Tidak semua nilai dapat diubah (apakah permintaan administrator ditolak?). Tidak ada yang tertinggal setengah jadi: nilai yang sudah berubah dikembalikan.</value>
+  </data>
+  <data name="PoliciesOwnedNote" xml:space="preserve">
+    <value>Nilai bertanda [TweakHub] milik tweak TweakHub dan tidak diatur ulang di sini: urungkan di Tweak Registry.</value>
+  </data>
+  <data name="PoliciesShowValues" xml:space="preserve">
+    <value>Tampilkan nilai di area ini</value>
+  </data>
+  <data name="StartupPageTitle" xml:space="preserve">
+    <value>Startup</value>
+  </data>
+  <data name="StartupPageDescription" xml:space="preserve">
+    <value>Semua yang berjalan bersama Windows atau saat masuk: kunci Run, folder startup, tugas terjadwal, layanan, driver, ekstensi Explorer, titik pembajakan, dan langganan WMI. Entri yang dihapus dicadangkan dulu dan dapat dipulihkan.</value>
+  </data>
+  <data name="StartupMovedDescription" xml:space="preserve">
+    <value>Entri startup, tugas terjadwal, dan layanan punya halaman sendiri, dengan nonaktifkan, hapus, dan pulihkan.</value>
+  </data>
+  <data name="StartupOpenPage" xml:space="preserve">
+    <value>Buka Startup</value>
+  </data>
+  <data name="StartupScanElevatedHint" xml:space="preserve">
+    <value>Juga mencantumkan tugas, consumer, dan kunci yang hanya dapat dibaca administrator.</value>
+  </data>
+  <data name="StartupScannedPartial" xml:space="preserve">
+    <value>Dipindai pada {0}. Beberapa tugas dan langganan WMI memerlukan pemindaian sebagai administrator.</value>
+  </data>
+  <data name="StartupPolicyRun" xml:space="preserve">
+    <value>Run (kebijakan)</value>
+  </data>
+  <data name="StartupActiveSetup" xml:space="preserve">
+    <value>Active Setup</value>
+  </data>
+  <data name="StartupDriver" xml:space="preserve">
+    <value>Driver</value>
+  </data>
+  <data name="StartupShellEx" xml:space="preserve">
+    <value>Ekstensi Explorer</value>
+  </data>
+  <data name="StartupIfeo" xml:space="preserve">
+    <value>Debugger (IFEO)</value>
+  </data>
+  <data name="StartupAppInit" xml:space="preserve">
+    <value>AppInit DLL</value>
+  </data>
+  <data name="StartupWmi" xml:space="preserve">
+    <value>Langganan WMI</value>
+  </data>
+  <data name="StartupCategoryAll" xml:space="preserve">
+    <value>Semua</value>
+  </data>
+  <data name="StartupCategoryLogon" xml:space="preserve">
+    <value>Masuk</value>
+  </data>
+  <data name="StartupCategoryTasks" xml:space="preserve">
+    <value>Tugas terjadwal</value>
+  </data>
+  <data name="StartupCategoryServices" xml:space="preserve">
+    <value>Layanan</value>
+  </data>
+  <data name="StartupCategoryDrivers" xml:space="preserve">
+    <value>Driver</value>
+  </data>
+  <data name="StartupCategoryExplorer" xml:space="preserve">
+    <value>Explorer</value>
+  </data>
+  <data name="StartupCategoryHijacks" xml:space="preserve">
+    <value>Pembajakan</value>
+  </data>
+  <data name="StartupCategoryWmi" xml:space="preserve">
+    <value>WMI</value>
+  </data>
+  <data name="TriggerEvent" xml:space="preserve">
+    <value>Peristiwa</value>
+  </data>
+  <data name="TriggerTime" xml:space="preserve">
+    <value>Satu kali</value>
+  </data>
+  <data name="TriggerDaily" xml:space="preserve">
+    <value>Harian</value>
+  </data>
+  <data name="TriggerWeekly" xml:space="preserve">
+    <value>Mingguan</value>
+  </data>
+  <data name="TriggerMonthly" xml:space="preserve">
+    <value>Bulanan</value>
+  </data>
+  <data name="TriggerIdle" xml:space="preserve">
+    <value>Saat idle</value>
+  </data>
+  <data name="TriggerRegistration" xml:space="preserve">
+    <value>Saat dibuat</value>
+  </data>
+  <data name="TriggerBoot" xml:space="preserve">
+    <value>Saat startup</value>
+  </data>
+  <data name="TriggerLogon" xml:space="preserve">
+    <value>Saat masuk</value>
+  </data>
+  <data name="TriggerSessionState" xml:space="preserve">
+    <value>Kunci/buka kunci</value>
+  </data>
+  <data name="TriggerOther" xml:space="preserve">
+    <value>Lainnya</value>
+  </data>
+  <data name="ColumnCategory" xml:space="preserve">
+    <value>Kategori</value>
+  </data>
+  <data name="ColumnImage" xml:space="preserve">
+    <value>Jalur image</value>
+  </data>
+  <data name="ColumnLocation" xml:space="preserve">
+    <value>Lokasi</value>
+  </data>
+  <data name="ColumnTrigger" xml:space="preserve">
+    <value>Pemicu</value>
+  </data>
+  <data name="ColumnUser" xml:space="preserve">
+    <value>Pengguna</value>
+  </data>
+  <data name="ColumnLastRun" xml:space="preserve">
+    <value>Terakhir dijalankan</value>
+  </data>
+  <data name="ColumnNextRun" xml:space="preserve">
+    <value>Berikutnya</value>
+  </data>
+  <data name="ColumnFileDate" xml:space="preserve">
+    <value>Tanggal file</value>
+  </data>
+  <data name="ColumnDeleted" xml:space="preserve">
+    <value>Dihapus</value>
+  </data>
+  <data name="StartupHideMicrosoft" xml:space="preserve">
+    <value>Sembunyikan entri Microsoft dan Windows</value>
+  </data>
+  <data name="StartupUnsignedOnly" xml:space="preserve">
+    <value>Hanya yang tidak bertanda tangan</value>
+  </data>
+  <data name="StartupMissingOnly" xml:space="preserve">
+    <value>Hanya file yang hilang</value>
+  </data>
+  <data name="StartupFileMissing" xml:space="preserve">
+    <value>File hilang</value>
+  </data>
+  <data name="StartupFileMissingHint" xml:space="preserve">
+    <value>Program tidak ada lagi: entri ini yatim dan aman dihapus.</value>
+  </data>
+  <data name="StartupDelete" xml:space="preserve">
+    <value>Hapus</value>
+  </data>
+  <data name="StartupDeleteTitle" xml:space="preserve">
+    <value>Hapus entri startup</value>
+  </data>
+  <data name="StartupDeleteConfirm" xml:space="preserve">
+    <value>Hapus "{0}"? Cadangan disimpan dulu dan dapat dipulihkan dari Entri yang dihapus.</value>
+  </data>
+  <data name="StartupDeleteServiceConfirm" xml:space="preserve">
+    <value>Hapus layanan "{0}"? Menonaktifkannya biasanya sudah cukup. Jika sedang berjalan, layanan dihentikan dulu, tetapi tidak pernah jika layanan lain yang berjalan bergantung padanya. Cadangan kunci registry-nya disimpan dulu; layanan yang dipulihkan kembali setelah mulai ulang.</value>
+  </data>
+  <data name="StartupDeleteFailedTitle" xml:space="preserve">
+    <value>Entri tidak dihapus</value>
+  </data>
+  <data name="StartupDeleted" xml:space="preserve">
+    <value>"{0}" dihapus. Cadangan ada di Entri yang dihapus.</value>
+  </data>
+  <data name="StartupBackupsTitle" xml:space="preserve">
+    <value>Entri yang dihapus ({0})</value>
+  </data>
+  <data name="StartupRestore" xml:space="preserve">
+    <value>Pulihkan</value>
+  </data>
+  <data name="StartupRestoreFailedTitle" xml:space="preserve">
+    <value>Entri tidak dipulihkan</value>
+  </data>
+  <data name="StartupRestored" xml:space="preserve">
+    <value>"{0}" dipulihkan. Pindai lagi untuk melihatnya di daftar.</value>
+  </data>
+  <data name="StartupRestoredService" xml:space="preserve">
+    <value>"{0}" dipulihkan. Layanan kembali setelah mulai ulang; pindai lagi untuk melihatnya.</value>
+  </data>
+  <data name="StartupJumpToEntry" xml:space="preserve">
+    <value>Buka lokasi (registry, folder, atau Task Scheduler)</value>
+  </data>
+  <data name="StartupFileProperties" xml:space="preserve">
+    <value>Properti file</value>
+  </data>
+  <data name="StartupProtectedDriver" xml:space="preserve">
+    <value>Driver hanya bisa dibaca di sini.</value>
+  </data>
+  <data name="StartupProtectedWinlogon" xml:space="preserve">
+    <value>Menghapus shell masuk dapat membuat Windows tanpa desktop: perbaiki nilainya di editor registry.</value>
+  </data>
+  <data name="StartupProtectedWindows" xml:space="preserve">
+    <value>Bagian dari Windows: tidak dapat dihapus.</value>
+  </data>
+  <data name="StartupProtectedWindowsService" xml:space="preserve">
+    <value>Layanan Windows: kelola yang opsional di Keamanan → Layanan.</value>
+  </data>
+  <data name="DeviceGuardDetail" xml:space="preserve">
+    <value>VBS: {0} · Integritas memori dikonfigurasi: {1} · Kebijakan: {2}</value>
+  </data>
+  <data name="DeviceGuardNotRunning" xml:space="preserve">
+    <value>Dikonfigurasi, berhenti</value>
+  </data>
+  <data name="DeviceGuardLocked" xml:space="preserve">
+    <value>Aktif dengan kunci UEFI</value>
+  </data>
+  <data name="DeviceGuardUnlocked" xml:space="preserve">
+    <value>Aktif tanpa kunci UEFI</value>
+  </data>
+  <data name="CheckStatusPassed" xml:space="preserve"><value>Lolos</value></data>
+  <data name="CheckStatusFailed" xml:space="preserve"><value>Perlu perhatian</value></data>
+  <data name="CheckStatusUnknown" xml:space="preserve"><value>Status tidak tersedia</value></data>
+  <data name="ProtectionChecksTitle" xml:space="preserve"><value>Pemeriksaan perlindungan</value></data>
+  <data name="TabOutbound" xml:space="preserve">
+    <value>Keluar</value>
+  </data>
+  <data name="OutboundTitle" xml:space="preserve">
+    <value>Blokir koneksi keluar</value>
+  </data>
+  <data name="OutboundDescription" xml:space="preserve">
+    <value>Lanjutan dan opsional. Windows Firewall memblokir setiap koneksi keluar kecuali kebutuhan pokok Windows dan aplikasi yang Anda izinkan. Ini dapat menghentikan program tak dikenal, seperti infostealer, mengirim data secara langsung. Windows tidak bertanya saat memblokir aplikasi: periksa Baru saja diblokir.</value>
+  </data>
+  <data name="OutboundLimits" xml:space="preserve">
+    <value>Batasan: tidak menghentikan semua malware. Malware yang berjalan sebagai administrator dapat mengubah firewall; kode yang berjalan lewat aplikasi yang diizinkan (browser, host skrip) lolos; DNS tetap diizinkan; aturan izin yang ada tetap berlaku; pencurian atau kerusakan lokal tidak dicegah. Alat akses jarak jauh dan VPN terputus kecuali Anda mengizinkannya.</value>
+  </data>
+  <data name="OutboundStatusOn" xml:space="preserve">
+    <value>Status: koneksi keluar diblokir.</value>
+  </data>
+  <data name="OutboundStatusPending" xml:space="preserve">
+    <value>Status: diblokir, menunggu konfirmasi Anda. Kembali otomatis jika tidak dikonfirmasi.</value>
+  </data>
+  <data name="OutboundStatusOff" xml:space="preserve">
+    <value>Status: mati (default Windows).</value>
+  </data>
+  <data name="OutboundEnable" xml:space="preserve">
+    <value>Aktifkan</value>
+  </data>
+  <data name="OutboundDisable" xml:space="preserve">
+    <value>Matikan dan pulihkan</value>
+  </data>
+  <data name="OutboundAllowedTitle" xml:space="preserve">
+    <value>Aplikasi yang diizinkan</value>
+  </data>
+  <data name="OutboundEssentials" xml:space="preserve">
+    <value>Selalu diizinkan: layanan Windows yang berjalan sebagai akun sistem (SYSTEM, Local Service, Network Service), seperti Windows Update, Delivery Optimization, Windows Time, dan Microsoft Defender. Program yang berjalan sebagai pengguna Anda, termasuk malware tanpa hak administrator, memerlukan aturan izin di sini. DNS dan DHCP memakai aturan bawaan Windows.</value>
+  </data>
+  <data name="OutboundAddApp" xml:space="preserve">
+    <value>Tambah aplikasi…</value>
+  </data>
+  <data name="OutboundRemove" xml:space="preserve">
+    <value>Hapus</value>
+  </data>
+  <data name="OutboundBlockedTitle" xml:space="preserve">
+    <value>Baru saja diblokir</value>
+  </data>
+  <data name="OutboundBlockedDescription" xml:space="preserve">
+    <value>Koneksi keluar yang diblokir dalam satu jam terakhir (peristiwa Security 5157). Tidak ada yang diizinkan otomatis.</value>
+  </data>
+  <data name="OutboundBlockedLoad" xml:space="preserve">
+    <value>Muat (administrator)</value>
+  </data>
+  <data name="OutboundBlockedNone" xml:space="preserve">
+    <value>Tidak ada koneksi keluar yang diblokir dalam satu jam terakhir.</value>
+  </data>
+  <data name="OutboundBlockedDetails" xml:space="preserve">
+    <value>{0} koneksi diblokir, terakhir ke {1}</value>
+  </data>
+  <data name="OutboundAllow" xml:space="preserve">
+    <value>Izinkan</value>
+  </data>
+  <data name="OutboundEnableConfirm" xml:space="preserve">
+    <value>Windows Firewall akan memblokir koneksi keluar di semua jaringan, kecuali kebutuhan pokok Windows dan aplikasi yang Anda izinkan. Browser dan aplikasi lain kehilangan akses internet sampai Anda mengizinkannya.
+
+Setelah diaktifkan, konfirmasi dalam 60 detik atau akan kembali otomatis. Aktifkan?</value>
+  </data>
+  <data name="OutboundKeepTitle" xml:space="preserve">
+    <value>Pertahankan pengaturan ini?</value>
+  </data>
+  <data name="OutboundKeepMessage" xml:space="preserve">
+    <value>Koneksi keluar sekarang diblokir. Jika Anda tidak memilih Pertahankan, Windows Firewall kembali ke pengaturan sebelumnya pada {0}, meskipun TweakHub ditutup.</value>
+  </data>
+  <data name="OutboundKeep" xml:space="preserve">
+    <value>Pertahankan</value>
+  </data>
+  <data name="OutboundRevert" xml:space="preserve">
+    <value>Kembalikan sekarang</value>
+  </data>
+  <data name="OutboundAlreadyReverted" xml:space="preserve">
+    <value>Pengembalian berwaktu sudah berjalan: koneksi keluar diizinkan lagi.</value>
+  </data>
+  <data name="OutboundExeFilter" xml:space="preserve">
+    <value>Program (*.exe)|*.exe</value>
+  </data>
+  <data name="OutboundAllowConfirm" xml:space="preserve">
+    <value>Izinkan program ini tersambung ke internet?
+
+{0}</value>
+  </data>
+  <data name="OutboundWarnScriptHost" xml:space="preserve">
+    <value>Peringatan: host skrip dan host sistem menjalankan kode lain. Mengizinkannya membuat skrip dan malware dapat tersambung lewatnya.</value>
+  </data>
+  <data name="OutboundWarnUnsigned" xml:space="preserve">
+    <value>Peringatan: program ini ada di folder yang dapat ditulisi akun pengguna Anda dan tidak bertanda tangan valid. Malware dapat menggantinya.</value>
+  </data>
+  <data name="OutboundWarnVersioned" xml:space="preserve">
+    <value>Peringatan: jalur ini mengandung nomor versi. Aturan tidak lagi cocok setelah aplikasi diperbarui.</value>
+  </data>
+  <data name="OutboundRefuseOff" xml:space="preserve">
+    <value>Tidak dapat diaktifkan: Windows Firewall mati untuk setidaknya satu profil jaringan.</value>
+  </data>
+  <data name="OutboundRefuseLocalRules" xml:space="preserve">
+    <value>Tidak dapat diaktifkan: sebuah kebijakan membuat Windows Firewall mengabaikan aturan lokal, sehingga aturan izin tidak akan berlaku.</value>
+  </data>
+  <data name="OutboundRefusePolicy" xml:space="preserve">
+    <value>Tidak dapat diaktifkan: Windows Firewall dikelola Kebijakan Grup di PC ini.</value>
+  </data>
+  <data name="OutboundRefuseThirdParty" xml:space="preserve">
+    <value>Tidak dapat diaktifkan: firewall lain terdaftar ({0}). Gunakan satu manajer firewall saja.</value>
+  </data>
+  <data name="OutboundAlreadyBlocked" xml:space="preserve">
+    <value>Koneksi keluar sudah diblokir pengaturan lain. TweakHub tidak mengambil alih blokir yang tidak ditetapkannya.</value>
+  </data>
+  <data name="OutboundOnlyLocalExe" xml:space="preserve">
+    <value>Pilih file program (.exe) di drive lokal.</value>
+  </data>
+  <data name="TabBrowsers" xml:space="preserve">
+    <value>Browser</value>
+  </data>
+  <data name="BrowsersTitle" xml:space="preserve">
+    <value>Penguatan browser</value>
+  </data>
+  <data name="BrowsersDescription" xml:space="preserve">
+    <value>Ekstensi dan pengaturan yang disarankan untuk browser di PC ini.
+• Setiap perubahan dicadangkan dan dapat diurungkan di sini.
+• Saat perubahan memerlukan browser dimulai ulang, ikon mulai ulang muncul di sebelahnya.</value>
+  </data>
+  <data name="BrowsersNone" xml:space="preserve">
+    <value>Tidak ditemukan browser Chromium (Chrome, Edge, Brave, Vivaldi, Chromium).</value>
+  </data>
+  <data name="BrowsersExtensionsNote" xml:space="preserve">
+    <value>Pasang menambahkan ekstensi dari toko browser dan menjaganya tetap aktif: browser menampilkan "Dikelola oleh organisasi Anda". Nonaktifkan mematikan ekstensi dengan kebijakan browser. Copot menghapus yang dipasang TweakHub; untuk lainnya Anda dibawa ke browser.</value>
+  </data>
+  <data name="BrowserExtInstall" xml:space="preserve">
+    <value>Pasang</value>
+  </data>
+  <data name="BrowserExtStore" xml:space="preserve">
+    <value>Halaman toko</value>
+  </data>
+  <data name="BrowserExtProject" xml:space="preserve">
+    <value>Halaman proyek</value>
+  </data>
+  <data name="BrowserExtByTweakHub" xml:space="preserve">
+    <value>Dipasang oleh TweakHub</value>
+  </data>
+  <data name="BrowserExtElsewhere" xml:space="preserve">
+    <value>Dipasang oleh kebijakan lain</value>
+  </data>
+  <data name="BrowserManualInstall" xml:space="preserve">
+    <value>Browser ini tidak dapat memakai pembaru Chrome Web Store: pasang ekstensi secara manual dari halaman proyek.</value>
+  </data>
+  <data name="BrowserInstallConfirm" xml:space="preserve">
+    <value>Pasang {0} di {1}?
+
+TweakHub menambahkan nilai kebijakan ini:
+{2}
+
+Browser menampilkan "Dikelola oleh organisasi Anda" dan memasang ekstensi saat dimulai berikutnya. Hapus di sini untuk mengurungkan.</value>
+  </data>
+  <data name="BrowserRemoveConfirm" xml:space="preserve">
+    <value>Hapus {0} dari {1}? TweakHub menghapus nilai kebijakan yang ditambahkannya, dan browser mencopot ekstensi saat dimulai berikutnya.</value>
+  </data>
+  <data name="BrowserActionFailed" xml:space="preserve">
+    <value>Perubahan tidak diterapkan. Permintaan administrator mungkin dibatalkan, atau nilainya diubah di luar TweakHub.</value>
+  </data>
+  <data name="BrowserPoliciesTitle" xml:space="preserve">
+    <value>Kebijakan browser</value>
+  </data>
+  <data name="BrowserPolicyApplied" xml:space="preserve">
+    <value>Diterapkan</value>
+  </data>
+  <data name="BrowserPolicyNotApplied" xml:space="preserve">
+    <value>Belum diterapkan</value>
+  </data>
+  <data name="BrowserPolicyPartial" xml:space="preserve">
+    <value>Diterapkan sebagian</value>
+  </data>
+  <data name="BrowserPolicyConfirm" xml:space="preserve">
+    <value>{0}
+
+Nilai berikut akan ditulis. Mulai ulang browser untuk menerapkannya.
+{1}</value>
+  </data>
+  <data name="BrowserSettingsTitle" xml:space="preserve">
+    <value>Pengaturan</value>
+  </data>
+  <data name="BrowserSettingsDescription" xml:space="preserve">
+    <value>Aktifkan atau matikan tiap pengaturan, atau mulai dari preset; buka detail baris untuk melihat fungsinya.
+Untuk membuat preset sendiri, beri bintang pada pengaturan dan ekstensi, atau gunakan Simpan pilihan untuk menambahkan yang sudah aktif. Terapkan mengaktifkan semuanya dengan satu klik, juga di PC baru setelah mengimpor profil Anda. Pulihkan semua mengurungkan pengaturan; ekstensi punya tombol Hapus sendiri.</value>
+  </data>
+  <data name="BrowserPresetLabel" xml:space="preserve">
+    <value>Preset berlaku untuk pengaturan dan ekstensi di bawah. Saat ini: {0}</value>
+  </data>
+  <data name="BrowserPreset_privacy" xml:space="preserve">
+    <value>Privasi</value>
+  </data>
+  <data name="BrowserPreset_performance" xml:space="preserve">
+    <value>Performa</value>
+  </data>
+  <data name="BrowserPreset_security" xml:space="preserve">
+    <value>Keamanan</value>
+  </data>
+  <data name="BrowserPresetCustom" xml:space="preserve">
+    <value>Kustom</value>
+  </data>
+  <data name="BrowserPresetNone" xml:space="preserve">
+    <value>tidak ada</value>
+  </data>
+  <data name="BrowserRestoreAll" xml:space="preserve">
+    <value>Pulihkan semua</value>
+  </data>
+  <data name="BrowserCategory_privacy" xml:space="preserve">
+    <value>Privasi</value>
+  </data>
+  <data name="BrowserCategory_ai" xml:space="preserve">
+    <value>Kecerdasan buatan</value>
+  </data>
+  <data name="BrowserCategory_performance" xml:space="preserve">
+    <value>Performa</value>
+  </data>
+  <data name="BrowserCategory_security" xml:space="preserve">
+    <value>Keamanan</value>
+  </data>
+  <data name="BrowserSettingApplyConfirm" xml:space="preserve">
+    <value>{0}
+
+Perubahan berikut akan dibuat, dengan nilai asli disimpan agar dapat dipulihkan:
+{1}</value>
+  </data>
+  <data name="BrowserSettingRestoreConfirm" xml:space="preserve">
+    <value>{0}
+
+Nilai yang diubah TweakHub akan dikembalikan seperti semula. Nilai yang ditetapkan pihak lain dibiarkan.
+{1}</value>
+  </data>
+  <data name="BrowserFlagPreview" xml:space="preserve">
+    <value>Flag {0} = Enabled ({1})</value>
+  </data>
+  <data name="BrowserCloseFirst" xml:space="preserve">
+    <value>Tutup {0} dan coba lagi: browser menulis ulang file pengaturannya saat keluar.</value>
+  </data>
+  <data name="BrowserLegacyDescription" xml:space="preserve">
+    <value>Grup yang diterapkan dengan TweakHub 1.10 atau 1.11. Pulihkan di sini, atau matikan pengaturan tunggal di atas yang mencakup nilai yang sama.</value>
+  </data>
+  <data name="BrowserOpenPolicies" xml:space="preserve">
+    <value>Halaman kebijakan</value>
+  </data>
+  <data name="BrowserOpenFlags" xml:space="preserve">
+    <value>Halaman flags</value>
+  </data>
+  <data name="BrowserSetting_third_party_cookies" xml:space="preserve">
+    <value>Blokir cookie pihak ketiga</value>
+  </data>
+  <data name="BrowserSetting_third_party_cookies_Desc" xml:space="preserve">
+    <value>Situs tidak dapat mengikuti Anda lewat cookie yang ditetapkan domain lain. Beberapa proses masuk tersemat dari situs lain mungkin berhenti berfungsi.</value>
+  </data>
+  <data name="BrowserSetting_url_data_collection" xml:space="preserve">
+    <value>Tanpa pengumpulan anonim URL yang dikunjungi</value>
+  </data>
+  <data name="BrowserSetting_url_data_collection_Desc" xml:space="preserve">
+    <value>Browser berbasis Chrome berhenti mengirim alamat halaman yang Anda kunjungi untuk meningkatkan pencarian dan penjelajahan.</value>
+  </data>
+  <data name="BrowserSetting_domain_reliability" xml:space="preserve">
+    <value>Tanpa laporan Domain Reliability</value>
+  </data>
+  <data name="BrowserSetting_domain_reliability_Desc" xml:space="preserve">
+    <value>Layanan tersembunyi yang mengirim Google laporan kesalahan jaringan beserta situs yang Anda kunjungi. Tidak ada pengaturan di browser untuk mematikannya.</value>
+  </data>
+  <data name="BrowserSetting_cloud_spellcheck" xml:space="preserve">
+    <value>Pemeriksaan ejaan hanya di PC ini</value>
+  </data>
+  <data name="BrowserSetting_cloud_spellcheck_Desc" xml:space="preserve">
+    <value>Teks yang Anda ketik tidak lagi dikirim ke layanan ejaan Google; kamus bawaan tetap berfungsi.</value>
+  </data>
+  <data name="BrowserSetting_feedback_surveys" xml:space="preserve">
+    <value>Tanpa survei umpan balik</value>
+  </data>
+  <data name="BrowserSetting_feedback_surveys_Desc" xml:space="preserve">
+    <value>Chrome berhenti menampilkan survei dalam browser, termasuk survei Safe Browsing.</value>
+  </data>
+  <data name="BrowserSetting_error_page_service" xml:space="preserve">
+    <value>Halaman kesalahan tanpa layanan web</value>
+  </data>
+  <data name="BrowserSetting_error_page_service_Desc" xml:space="preserve">
+    <value>Saat halaman tidak dimuat, alamatnya tidak dikirim ke Google atau Microsoft untuk menyarankan halaman serupa.</value>
+  </data>
+  <data name="BrowserSetting_browser_telemetry" xml:space="preserve">
+    <value>Telemetri browser mati</value>
+  </data>
+  <data name="BrowserSetting_browser_telemetry_Desc" xml:space="preserve">
+    <value>Mematikan statistik penggunaan di Brave (P3A, ping statistik), data diagnostik di Edge, serta telemetri dan studi di Firefox. Chrome menolak kebijakan ini pada PC yang tidak dikelola.</value>
+  </data>
+  <data name="BrowserSetting_network_prediction" xml:space="preserve">
+    <value>Tanpa pramuat halaman</value>
+  </data>
+  <data name="BrowserSetting_network_prediction_Desc" xml:space="preserve">
+    <value>Browser berhenti memuat halaman dan mencari alamat sebelum Anda mengekliknya. Lebih sedikit data dikirim ke situs yang tidak pernah Anda buka; klik bisa terasa sedikit lebih lambat.</value>
+  </data>
+  <data name="BrowserSetting_webrtc_local_ip" xml:space="preserve">
+    <value>Jangan ungkap IP lokal lewat WebRTC</value>
+  </data>
+  <data name="BrowserSetting_webrtc_local_ip_Desc" xml:space="preserve">
+    <value>Situs web yang memakai WebRTC (panggilan video) hanya melihat alamat publik Anda, bukan alamat di jaringan rumah.</value>
+  </data>
+  <data name="BrowserSetting_search_suggestions" xml:space="preserve">
+    <value>Tanpa saran pencarian saat mengetik</value>
+  </data>
+  <data name="BrowserSetting_search_suggestions_Desc" xml:space="preserve">
+    <value>Yang Anda ketik di bilah alamat tidak lagi dikirim ke mesin pencari sebelum Anda menekan Enter.</value>
+  </data>
+  <data name="BrowserSetting_chrome_variations" xml:space="preserve">
+    <value>Eksperimen Google: hanya perbaikan penting</value>
+  </data>
+  <data name="BrowserSetting_chrome_variations_Desc" xml:space="preserve">
+    <value>Chrome berhenti mengikuti uji lapangan yang dijalankan Google pada pengguna, tetapi tetap menerima perbaikan penting yang dikirim dengan cara yang sama.</value>
+  </data>
+  <data name="BrowserSetting_edge_personalization" xml:space="preserve">
+    <value>Edge: tanpa pelaporan personalisasi</value>
+  </data>
+  <data name="BrowserSetting_edge_personalization_Desc" xml:space="preserve">
+    <value>Edge berhenti mengirim data penjelajahan ke Microsoft untuk mempersonalisasi iklan, berita, dan layanan lain.</value>
+  </data>
+  <data name="BrowserSetting_edge_shopping" xml:space="preserve">
+    <value>Edge: tanpa asisten belanja</value>
+  </data>
+  <data name="BrowserSetting_edge_shopping_Desc" xml:space="preserve">
+    <value>Tanpa perbandingan harga, kupon, atau tawaran cashback saat Anda berbelanja.</value>
+  </data>
+  <data name="BrowserSetting_edge_recommendations" xml:space="preserve">
+    <value>Edge: tanpa rekomendasi, Spotlight, atau Rewards</value>
+  </data>
+  <data name="BrowserSetting_edge_recommendations_Desc" xml:space="preserve">
+    <value>Menyembunyikan promosi Microsoft dalam browser, saran Spotlight, dan tombol Microsoft Rewards.</value>
+  </data>
+  <data name="BrowserSetting_edge_tracking_strict" xml:space="preserve">
+    <value>Edge: pencegahan pelacakan ketat</value>
+  </data>
+  <data name="BrowserSetting_edge_tracking_strict_Desc" xml:space="preserve">
+    <value>Memblokir sebagian besar pelacak lintas situs. Beberapa halaman, video, atau proses masuk mungkin tidak berfungsi sampai Anda mengizinkan situsnya.</value>
+  </data>
+  <data name="BrowserSetting_firefox_tracking_protection" xml:space="preserve">
+    <value>Firefox: perlindungan pelacakan dengan penambang kripto dan sidik jari</value>
+  </data>
+  <data name="BrowserSetting_firefox_tracking_protection_Desc" xml:space="preserve">
+    <value>Mengaktifkan perlindungan pelacakan Firefox dan juga memblokir skrip penambangan kripto serta sidik jari.</value>
+  </data>
+  <data name="BrowserSetting_firefox_messaging" xml:space="preserve">
+    <value>Firefox: tanpa rekomendasi atau orientasi awal</value>
+  </data>
+  <data name="BrowserSetting_firefox_messaging_Desc" xml:space="preserve">
+    <value>Tanpa rekomendasi ekstensi dan fitur, tanpa bagian More from Mozilla, dan tanpa layar perkenalan pertama.</value>
+  </data>
+  <data name="BrowserSetting_local_ai_model" xml:space="preserve">
+    <value>Jangan unduh model AI lokal</value>
+  </data>
+  <data name="BrowserSetting_local_ai_model_Desc" xml:space="preserve">
+    <value>Chrome dan Edge berhenti mengunduh model AI di perangkat (Gemini Nano, sekitar 4 GB) dan menghapus yang sudah diunduh. Fitur yang memerlukannya berhenti berfungsi.</value>
+  </data>
+  <data name="BrowserSetting_chrome_ai_features" xml:space="preserve">
+    <value>Chrome: tanpa Gemini dan fitur AI</value>
+  </data>
+  <data name="BrowserSetting_chrome_ai_features_Desc" xml:space="preserve">
+    <value>Mematikan Gemini di Chrome, AI Mode, Help me write, Tab compare, dan bantuan AI di DevTools.</value>
+  </data>
+  <data name="BrowserSetting_edge_copilot" xml:space="preserve">
+    <value>Edge: tanpa ikon Copilot dan bilah samping</value>
+  </data>
+  <data name="BrowserSetting_edge_copilot_Desc" xml:space="preserve">
+    <value>Menyembunyikan tombol Copilot dan bilah samping, yang juga berhenti memuat aplikasinya di latar belakang.</value>
+  </data>
+  <data name="BrowserSetting_brave_leo" xml:space="preserve">
+    <value>Brave: tanpa Leo</value>
+  </data>
+  <data name="BrowserSetting_brave_leo_Desc" xml:space="preserve">
+    <value>Mematikan Leo, asisten AI Brave.</value>
+  </data>
+  <data name="BrowserSetting_firefox_ai" xml:space="preserve">
+    <value>Firefox: tanpa fitur AI</value>
+  </data>
+  <data name="BrowserSetting_firefox_ai_Desc" xml:space="preserve">
+    <value>Mematikan fitur AI generatif Firefox, seperti bilah samping chatbot dan pratinjau tautan.</value>
+  </data>
+  <data name="BrowserSetting_background_mode" xml:space="preserve">
+    <value>Tanpa proses latar belakang setelah ditutup</value>
+  </data>
+  <data name="BrowserSetting_background_mode_Desc" xml:space="preserve">
+    <value>Browser benar-benar tertutup saat Anda menutup jendela terakhirnya, bukan tetap di tray.</value>
+  </data>
+  <data name="BrowserSetting_memory_saver" xml:space="preserve">
+    <value>Penghemat Memori aktif</value>
+  </data>
+  <data name="BrowserSetting_memory_saver_Desc" xml:space="preserve">
+    <value>Tab yang lama tidak dipakai dibongkar untuk membebaskan memori dan dimuat ulang saat dibuka.</value>
+  </data>
+  <data name="BrowserSetting_edge_startup_boost" xml:space="preserve">
+    <value>Edge: tanpa Startup boost</value>
+  </data>
+  <data name="BrowserSetting_edge_startup_boost_Desc" xml:space="preserve">
+    <value>Edge berhenti menyala bersama Windows dan menjaga proses tetap berjalan agar terbuka lebih cepat.</value>
+  </data>
+  <data name="BrowserSetting_edge_sleeping_tabs" xml:space="preserve">
+    <value>Edge: tab tidur aktif</value>
+  </data>
+  <data name="BrowserSetting_edge_sleeping_tabs_Desc" xml:space="preserve">
+    <value>Tab tidak aktif ditidurkan untuk menghemat memori dan CPU.</value>
+  </data>
+  <data name="BrowserSetting_edge_news_feed" xml:space="preserve">
+    <value>Edge: tab baru tanpa umpan berita</value>
+  </data>
+  <data name="BrowserSetting_edge_news_feed_Desc" xml:space="preserve">
+    <value>Halaman tab baru tidak lagi memuat berita, iklan, dan widget Microsoft Start.</value>
+  </data>
+  <data name="BrowserSetting_brave_extras" xml:space="preserve">
+    <value>Brave: tanpa Rewards, Wallet, VPN, dan News</value>
+  </data>
+  <data name="BrowserSetting_brave_extras_Desc" xml:space="preserve">
+    <value>Mematikan layanan kripto, VPN, dan berita bawaan Brave, yang juga menghentikan kerja latar belakangnya.</value>
+  </data>
+  <data name="BrowserSetting_parallel_downloads" xml:space="preserve">
+    <value>Pengunduhan paralel</value>
+  </data>
+  <data name="BrowserSetting_parallel_downloads_Desc" xml:space="preserve">
+    <value>File besar diunduh lewat beberapa koneksi sekaligus, yang sering lebih cepat. Tutup browser sebelum mengubahnya.</value>
+  </data>
+  <data name="BrowserSetting_dns_over_https" xml:space="preserve">
+    <value>DNS over HTTPS (otomatis)</value>
+  </data>
+  <data name="BrowserSetting_dns_over_https_Desc" xml:space="preserve">
+    <value>Pencarian alamat situs dienkripsi jika penyedia DNS Anda mendukungnya, dengan pencarian biasa sebagai cadangan.</value>
+  </data>
+  <data name="BrowserSetting_https_upgrades" xml:space="preserve">
+    <value>Beralih ke HTTPS bila memungkinkan</value>
+  </data>
+  <data name="BrowserSetting_https_upgrades_Desc" xml:space="preserve">
+    <value>Tautan ke halaman http:// dibuka lewat HTTPS jika situs mendukungnya.</value>
+  </data>
+  <data name="BrowserSetting_https_only_balanced" xml:space="preserve">
+    <value>Peringatkan sebelum situs hanya-HTTP</value>
+  </data>
+  <data name="BrowserSetting_https_only_balanced_Desc" xml:space="preserve">
+    <value>Mode HTTPS-Only seimbang: browser memperingatkan Anda sebelum membuka situs yang sama sekali tidak punya HTTPS.</value>
+  </data>
+  <data name="BrowserSetting_block_external_extensions" xml:space="preserve">
+    <value>Blokir ekstensi yang dipasang program lain</value>
+  </data>
+  <data name="BrowserSetting_block_external_extensions_Desc" xml:space="preserve">
+    <value>Perangkat lunak lain tidak lagi dapat menambahkan ekstensi ke browser tanpa sepengetahuan Anda.</value>
+  </data>
+  <data name="BrowserSetting_password_leak" xml:space="preserve">
+    <value>Periksa kata sandi yang bocor</value>
+  </data>
+  <data name="BrowserSetting_password_leak_Desc" xml:space="preserve">
+    <value>Kata sandi tersimpan diperiksa terhadap kebocoran data yang diketahui (pemeriksaan kata sandi Chrome, Password Monitor Edge).</value>
+  </data>
+  <data name="BrowserSetting_edge_typosquatting" xml:space="preserve">
+    <value>Edge: perlindungan salah ketik situs web</value>
+  </data>
+  <data name="BrowserSetting_edge_typosquatting_Desc" xml:space="preserve">
+    <value>Edge memperingatkan saat Anda salah mengetik alamat situs populer dan tiba di situs tiruan.</value>
+  </data>
+  <data name="BrowserSetting_download_restrictions" xml:space="preserve">
+    <value>Blokir unduhan berbahaya</value>
+  </data>
+  <data name="BrowserSetting_download_restrictions_Desc" xml:space="preserve">
+    <value>Unduhan yang dikenali Safe Browsing atau SmartScreen sebagai malware diblokir, bukan hanya diperingatkan.</value>
+  </data>
+  <data name="BrowserSetting_enhanced_safe_browsing" xml:space="preserve">
+    <value>Safe Browsing yang Disempurnakan</value>
+  </data>
+  <data name="BrowserSetting_enhanced_safe_browsing_Desc" xml:space="preserve">
+    <value>Perlindungan real-time yang lebih kuat terhadap phishing dan malware. Lebih banyak data penjelajahan dikirim ke Google.</value>
+  </data>
+  <data name="BrowserSetting_block_device_apis" xml:space="preserve">
+    <value>Situs tidak dapat meminta perangkat USB, serial, HID, atau Bluetooth</value>
+  </data>
+  <data name="BrowserSetting_block_device_apis_Desc" xml:space="preserve">
+    <value>Situs web tidak lagi dapat meminta akses ke perangkat yang terhubung. Konfigurator berbasis web untuk mouse, keyboard, dan kontroler berhenti berfungsi.</value>
+  </data>
+  <data name="BrowserSetting_strict_origin_isolation" xml:space="preserve">
+    <value>Isolasi origin ketat</value>
+  </data>
+  <data name="BrowserSetting_strict_origin_isolation_Desc" xml:space="preserve">
+    <value>Setiap origin situs mendapat prosesnya sendiri, penghalang lebih kuat terhadap serangan side-channel. Memakai lebih banyak memori. Tutup browser sebelum mengubahnya.</value>
+  </data>
+  <data name="BrowserSettingBrowsers" xml:space="preserve">
+    <value>Browser: {0}</value>
+  </data>
+  <data name="BrowserSettingNotInstalled" xml:space="preserve">
+    <value>{0} (tidak terpasang)</value>
+  </data>
+  <data name="BrowserSettingNoBrowser" xml:space="preserve">
+    <value>Tidak tersedia: tidak satu pun browser ini terpasang ({0}).</value>
+  </data>
+  <data name="BrowserSettingFlagNote" xml:space="preserve">
+    <value>Flag eksperimental: ditulis ke file pengaturan browser itu sendiri, jadi browser harus ditutup dulu.</value>
+  </data>
+  <data name="BrowserSettingRestartNote" xml:space="preserve">
+    <value>Berlaku setelah browser dimulai ulang.</value>
+  </data>
+  <data name="BrowserSettingDetails" xml:space="preserve">
+    <value>Tampilkan detail</value>
+  </data>
+  <data name="BrowserSettingLocked" xml:space="preserve">
+    <value>Ditetapkan di luar TweakHub. Klik untuk mengelolanya di sini.</value>
+  </data>
+  <data name="BrowserRestartButton" xml:space="preserve">
+    <value>Mulai ulang {0}</value>
+  </data>
+  <data name="BrowserRestartHint" xml:space="preserve">
+    <value>Mulai ulang {0} untuk menerapkan perubahan ini</value>
+  </data>
+  <data name="BrowserRestartConfirm" xml:space="preserve">
+    <value>{0} akan ditutup dan dibuka lagi untuk menerapkan perubahan. Buka kembali tab yang sekarang terbuka?</value>
+  </data>
+  <data name="BrowserRestartKeepTabs" xml:space="preserve">
+    <value>Mulai ulang dan buka tab lagi</value>
+  </data>
+  <data name="BrowserRestartNoTabs" xml:space="preserve">
+    <value>Mulai ulang tanpa tab</value>
+  </data>
+  <data name="BrowserRestartFirefox" xml:space="preserve">
+    <value>Firefox akan ditutup dan dibuka lagi untuk menerapkan perubahan. Tab dibuka kembali hanya jika "Open previous windows and tabs" aktif di pengaturannya.</value>
+  </data>
+  <data name="BrowserRestartFailed" xml:space="preserve">
+    <value>{0} tidak tertutup. Tutup sendiri lalu buka lagi.</value>
+  </data>
+  <data name="BrowserExtensionsTitle" xml:space="preserve">
+    <value>Ekstensi</value>
+  </data>
+  <data name="BrowserExtInstalled" xml:space="preserve">
+    <value>Terpasang</value>
+  </data>
+  <data name="BrowserExtAvailable" xml:space="preserve">
+    <value>Disarankan, belum terpasang</value>
+  </data>
+  <data name="BrowserSaveSelection" xml:space="preserve">
+    <value>Simpan pilihan</value>
+  </data>
+  <data name="BrowserMyPreset" xml:space="preserve">
+    <value>Preset saya</value>
+  </data>
+  <data name="BrowserInPreset" xml:space="preserve">
+    <value>Tambah ke atau hapus dari preset saya</value>
+  </data>
+  <data name="BrowserApplyHint" xml:space="preserve">
+    <value>Terapkan preset saya: mengaktifkan pengaturan berbintang dan memasang ekstensi berbintang.</value>
+  </data>
+  <data name="BrowserSaveHint" xml:space="preserve">
+    <value>Tambahkan ke preset saya semua yang aktif atau terpasang di PC ini.</value>
+  </data>
+  <data name="BrowserSettingRelock" xml:space="preserve">
+    <value>Terbuka: TweakHub dapat mengubahnya. Klik untuk menguncinya lagi.</value>
+  </data>
+  <data name="BrowserPresetsLabel" xml:space="preserve">
+    <value>Preset</value>
+  </data>
+  <data name="BrowserPresetHint" xml:space="preserve">
+    <value>Mengaktifkan {0} pengaturan. Memasang: {1}</value>
+  </data>
+  <data name="BrowserExtDisable" xml:space="preserve">
+    <value>Nonaktifkan</value>
+  </data>
+  <data name="BrowserExtEnable" xml:space="preserve">
+    <value>Aktifkan</value>
+  </data>
+  <data name="BrowserExtUninstall" xml:space="preserve">
+    <value>Copot</value>
+  </data>
+  <data name="BrowserExtDisabled" xml:space="preserve">
+    <value>Dinonaktifkan oleh TweakHub</value>
+  </data>
+  <data name="BrowserExtBlockedElsewhere" xml:space="preserve">
+    <value>Diblokir oleh kebijakan lain</value>
+  </data>
+  <data name="BrowserExtensionsPage" xml:space="preserve">
+    <value>Halaman ekstensi</value>
+  </data>
+  <data name="BrowserOpenBrowser" xml:space="preserve">
+    <value>Buka {0}</value>
+  </data>
+  <data name="BrowserPasteAddress" xml:space="preserve">
+    <value>{0} tidak mengizinkan program lain membuka halaman ini.
+
+Alamatnya sudah disalin. Buka {0}, klik bilah alamat, tekan Ctrl+V lalu Enter.</value>
+  </data>
+  <data name="BrowserDisableConfirm" xml:space="preserve">
+    <value>Nonaktifkan {0} di {1}? Kebijakan browser mematikannya; Aktifkan di sini menyalakannya lagi.
+
+{2}</value>
+  </data>
+  <data name="BrowserUninstallConfirm" xml:space="preserve">
+    <value>{0} tidak dipasang oleh TweakHub, jadi {1} yang harus menghapusnya: gunakan tombol di halaman tokonya, atau halaman ekstensi.</value>
+  </data>
+  <data name="GamingSetup" xml:space="preserve">
+    <value>Penyiapan gaming</value>
+  </data>
+  <data name="GamingSetupHint" xml:space="preserve">
+    <value>Matikan daftar singkat dan tetap layanan latar belakang, aplikasi startup, dan tugas. Tidak ada yang dihapus dan Pulihkan mengurungkannya.</value>
+  </data>
+  <data name="GamingRestore" xml:space="preserve">
+    <value>Pulihkan penyiapan gaming</value>
+  </data>
+  <data name="GamingPreviewTitle" xml:space="preserve">
+    <value>Penyiapan gaming</value>
+  </data>
+  <data name="GamingPreviewMessage" xml:space="preserve">
+    <value>Centang yang akan dimatikan. Tidak ada yang dicopot, dan Pulihkan mengembalikan semuanya. Jumlah proses yang ditampilkan sesudahnya hanya pengamatan, bukan janji performa lebih tinggi.</value>
+  </data>
+  <data name="GamingPreviewElevation" xml:space="preserve">
+    <value>Windows akan meminta izin administrator satu kali.</value>
+  </data>
+  <data name="GamingResultTitle" xml:space="preserve">
+    <value>Hasil penyiapan gaming</value>
+  </data>
+  <data name="GamingRestoreTitle" xml:space="preserve">
+    <value>Pulihkan penyiapan gaming</value>
+  </data>
+  <data name="GamingRestoreConfirm" xml:space="preserve">
+    <value>Kembalikan pengaturan startup yang diubah Penyiapan gaming? Yang Anda ubah sendiri sejak itu dibiarkan.</value>
+  </data>
+  <data name="GamingNothingToDo" xml:space="preserve">
+    <value>Tidak ada yang perlu diubah saat ini:</value>
+  </data>
+  <data name="GamingProcesses" xml:space="preserve">
+    <value>Proses berjalan: {0} sebelum, {1} sesudah (hanya pengamatan).</value>
+  </data>
+  <data name="GamingDeferred" xml:space="preserve">
+    <value>{0} perubahan berlaku setelah Anda keluar atau memulai ulang.</value>
+  </data>
+  <data name="GamingOutcomeStoppedNow" xml:space="preserve">
+    <value>{0}: dimatikan dan dihentikan sekarang</value>
+  </data>
+  <data name="GamingOutcomeStartupChanged" xml:space="preserve">
+    <value>{0}: dimatikan mulai masuk atau mulai ulang berikutnya</value>
+  </data>
+  <data name="GamingOutcomeAlreadyConfigured" xml:space="preserve">
+    <value>{0}: sudah mati</value>
+  </data>
+  <data name="GamingOutcomeSkipped" xml:space="preserve">
+    <value>{0}: dilewati</value>
+  </data>
+  <data name="GamingOutcomeFailed" xml:space="preserve">
+    <value>{0}: gagal</value>
+  </data>
+  <data name="GamingOutcomeRestored" xml:space="preserve">
+    <value>{0}: dipulihkan</value>
+  </data>
+  <data name="GamingOutcomeAlreadyRestored" xml:space="preserve">
+    <value>{0}: sudah seperti sebelumnya</value>
+  </data>
+  <data name="GamingOutcomeConflict" xml:space="preserve">
+    <value>{0}: dibiarkan, berubah setelah Penyiapan gaming</value>
+  </data>
+  <data name="GamingReasonNotFound" xml:space="preserve">
+    <value>tidak ditemukan</value>
+  </data>
+  <data name="GamingReasonUnverified" xml:space="preserve">
+    <value>tidak dapat diverifikasi sebagai program yang diharapkan</value>
+  </data>
+  <data name="GamingReasonManagedElsewhere" xml:space="preserve">
+    <value>dikelola di Pemeliharaan atau Startup</value>
+  </data>
+  <data name="GamingReasonChanged" xml:space="preserve">
+    <value>berubah sejak pratinjau</value>
+  </data>
+  <data name="GamingReasonOtherAccount" xml:space="preserve">
+    <value>milik akun lain</value>
+  </data>
+  <data name="GamingReasonDependentsRunning" xml:space="preserve">
+    <value>layanan lain yang berjalan bergantung padanya</value>
+  </data>
+  <data name="GamingReasonFeatureInUse" xml:space="preserve">
+    <value>fitur sedang dipakai</value>
+  </data>
+  <data name="GamingReasonUnknown" xml:space="preserve">
+    <value>keadaan tak terduga</value>
+  </data>
+  <data name="GamingReasonStartFailed" xml:space="preserve">
+    <value>tidak dapat dijalankan lagi</value>
+  </data>
+  <data name="GamingItemMapsBroker" xml:space="preserve">
+    <value>Layanan peta offline</value>
+  </data>
+  <data name="GamingItemPcaSvc" xml:space="preserve">
+    <value>Program Compatibility Assistant</value>
+  </data>
+  <data name="GamingItemRetailDemo" xml:space="preserve">
+    <value>Layanan demo toko</value>
+  </data>
+  <data name="GamingItemDiscord" xml:space="preserve">
+    <value>Discord saat masuk</value>
+  </data>
+  <data name="GamingItemSteam" xml:space="preserve">
+    <value>Steam saat masuk</value>
+  </data>
+  <data name="GamingItemEpicGamesLauncher" xml:space="preserve">
+    <value>Epic Games Launcher saat masuk</value>
+  </data>
+  <data name="GamingItemEdgeAutoLaunch" xml:space="preserve">
+    <value>Start latar belakang Edge saat masuk</value>
+  </data>
+  <data name="GamingItemCeipConsolidator" xml:space="preserve">
+    <value>Tugas Customer Experience Improvement</value>
+  </data>
+  <data name="GamingItemFeedbackDmClient" xml:space="preserve">
+    <value>Tugas survei umpan balik</value>
+  </data>
+  <data name="GamingItemFeedbackDmClientScenario" xml:space="preserve">
+    <value>Tugas unduhan survei umpan balik</value>
+  </data>
+  <data name="GamingItemChromePehDaily" xml:space="preserve">
+    <value>Tugas pembantu Chrome (harian)</value>
+  </data>
+  <data name="GamingItemChromePehMetrics" xml:space="preserve">
+    <value>Tugas pembantu Chrome (metrik)</value>
+  </data>
+  <data name="GamingImpactMapsBroker" xml:space="preserve">
+    <value>Peta offline yang diunduh berhenti diperbarui di latar belakang.</value>
+  </data>
+  <data name="GamingImpactPcaSvc" xml:space="preserve">
+    <value>Windows tidak lagi menyarankan perbaikan kompatibilitas untuk program lama.</value>
+  </data>
+  <data name="GamingImpactRetailDemo" xml:space="preserve">
+    <value>Tidak ada pengaruh pada PC biasa: hanya melayani mode demo toko.</value>
+  </data>
+  <data name="GamingImpactDiscord" xml:space="preserve">
+    <value>Discord tidak lagi terbuka saat Anda masuk; jalankan sendiri bila perlu.</value>
+  </data>
+  <data name="GamingImpactSteam" xml:space="preserve">
+    <value>Steam tidak lagi terbuka saat Anda masuk; unduhan menunggu sampai Anda menjalankannya.</value>
+  </data>
+  <data name="GamingImpactEpicGamesLauncher" xml:space="preserve">
+    <value>Epic Games Launcher tidak lagi terbuka saat Anda masuk; pembaruan menunggu sampai Anda menjalankannya.</value>
+  </data>
+  <data name="GamingImpactEdgeAutoLaunch" xml:space="preserve">
+    <value>Edge tidak lagi dipramuat di latar belakang; mungkin terbuka sedikit lebih lambat.</value>
+  </data>
+  <data name="GamingImpactCeipConsolidator" xml:space="preserve">
+    <value>Windows berhenti mengirim statistik penggunaan dari tugas ini.</value>
+  </data>
+  <data name="GamingImpactFeedbackDmClient" xml:space="preserve">
+    <value>Windows tidak lagi menyiapkan survei umpan balik.</value>
+  </data>
+  <data name="GamingImpactFeedbackDmClientScenario" xml:space="preserve">
+    <value>Windows tidak lagi mengunduh konten survei umpan balik.</value>
+  </data>
+  <data name="GamingImpactChromePehDaily" xml:space="preserve">
+    <value>Pembantu Chrome tidak lagi menjalankan pemeriksaan hariannya.</value>
+  </data>
+  <data name="GamingImpactChromePehMetrics" xml:space="preserve">
+    <value>Pembantu Chrome tidak lagi mengirim metrik penggunaannya.</value>
+  </data>
+</root>

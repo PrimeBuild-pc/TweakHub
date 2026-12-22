@@ -1,0 +1,1121 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Title" xml:space="preserve">
+    <value>Perangkat dan latensi</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Tinjau perangkat yang aman dinonaktifkan, pengaturan interrupt, jalur USB perangkat input Anda, dan tweak yang merusak stabilitas. Setiap perubahan meminta konfirmasi dan dapat diurungkan.</value>
+  </data>
+  <data name="TabDevices" xml:space="preserve">
+    <value>Perangkat</value>
+  </data>
+  <data name="TabInterrupts" xml:space="preserve">
+    <value>Interrupt dan MSI</value>
+  </data>
+  <data name="TabUsb" xml:space="preserve">
+    <value>USB dan input</value>
+  </data>
+  <data name="TabChecks" xml:space="preserve">
+    <value>Periksa tweak</value>
+  </data>
+  <data name="TabTools" xml:space="preserve">
+    <value>Alat dan sumber daya</value>
+  </data>
+  <data name="Scan" xml:space="preserve">
+    <value>Pindai</value>
+  </data>
+  <data name="Scanning" xml:space="preserve">
+    <value>Membaca perangkat Plug and Play…</value>
+  </data>
+  <data name="Scanned" xml:space="preserve">
+    <value>Dipindai pada {0}. Tidak ada yang diubah sampai Anda memilih tindakan.</value>
+  </data>
+  <data name="ScanFailed" xml:space="preserve">
+    <value>Pemindaian tidak dapat diselesaikan: {0}</value>
+  </data>
+  <data name="DevicesDescription" xml:space="preserve">
+    <value>Inventaris Plug and Play dengan catatan tentang perangkat yang sering dinonaktifkan panduan latensi, dan apa yang berhenti berfungsi jika Anda melakukannya. "Tidak ada" atau "tanpa anak" tidak pernah membuktikan perangkat tidak dipakai.</value>
+  </data>
+  <data name="EnableAll" xml:space="preserve">
+    <value>Aktifkan semua lagi</value>
+  </data>
+  <data name="EnableAllHint" xml:space="preserve">
+    <value>Mengaktifkan lagi setiap perangkat yang dinonaktifkan TweakHub. Perangkat yang dinonaktifkan di tempat lain dibiarkan.</value>
+  </data>
+  <data name="Export" xml:space="preserve">
+    <value>Ekspor laporan</value>
+  </data>
+  <data name="TileTotal" xml:space="preserve">
+    <value>Perangkat</value>
+  </data>
+  <data name="TileSuggested" xml:space="preserve">
+    <value>Dengan catatan</value>
+  </data>
+  <data name="TileDisabled" xml:space="preserve">
+    <value>Dinonaktifkan</value>
+  </data>
+  <data name="TileProblems" xml:space="preserve">
+    <value>Dengan masalah</value>
+  </data>
+  <data name="CategoriesTitle" xml:space="preserve">
+    <value>Status perangkat</value>
+  </data>
+  <data name="SuggestedOnly" xml:space="preserve">
+    <value>Hanya perangkat dengan catatan</value>
+  </data>
+  <data name="ColumnClass" xml:space="preserve">
+    <value>Kelas</value>
+  </data>
+  <data name="ColumnCategory" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="ColumnAdvice" xml:space="preserve">
+    <value>Catatan</value>
+  </data>
+  <data name="Breaks" xml:space="preserve">
+    <value>Yang berhenti berfungsi:</value>
+  </data>
+  <data name="Disable" xml:space="preserve">
+    <value>Nonaktifkan</value>
+  </data>
+  <data name="Enable" xml:space="preserve">
+    <value>Aktifkan</value>
+  </data>
+  <data name="DisableConfirmTitle" xml:space="preserve">
+    <value>Nonaktifkan perangkat?</value>
+  </data>
+  <data name="DisableConfirmMessage" xml:space="preserve">
+    <value>{0} akan dinonaktifkan di Device Manager. Anda dapat mengaktifkannya lagi dari daftar ini atau dengan Aktifkan semua lagi.</value>
+  </data>
+  <data name="HighRiskWarning" xml:space="preserve">
+    <value>Peringatan: ini perangkat inti sistem, penyimpanan, jaringan, atau input. Menonaktifkannya dapat membuat Windows gagal boot atau Anda tanpa keyboard, mouse, atau jaringan.</value>
+  </data>
+  <data name="AvoidWarning" xml:space="preserve">
+    <value>Perangkat ini sering tercantum di panduan latensi, tetapi menonaktifkannya tidak memberi manfaat yang andal dan dapat menimbulkan masalah. TweakHub menyarankan membiarkannya aktif.</value>
+  </data>
+  <data name="ToggleFailedTitle" xml:space="preserve">
+    <value>Perangkat tidak diubah</value>
+  </data>
+  <data name="InterruptsDescription" xml:space="preserve">
+    <value>Perangkat PCI dan cara mereka memberi sinyal ke CPU. MSI (message signaled interrupts) menghindari jalur interrupt bersama; prioritas dan afinitas CPU adalah pengaturan lanjutan yang hanya membantu pada kasus tertentu.</value>
+  </data>
+  <data name="RestartNote" xml:space="preserve">
+    <value>Perubahan berlaku setelah mulai ulang.</value>
+  </data>
+  <data name="TilePciDevices" xml:space="preserve">
+    <value>Perangkat PCI</value>
+  </data>
+  <data name="TileMsi" xml:space="preserve">
+    <value>Memakai MSI</value>
+  </data>
+  <data name="TileAffinity" xml:space="preserve">
+    <value>Afinitas kustom</value>
+  </data>
+  <data name="InterruptModeByClass" xml:space="preserve">
+    <value>Mode interrupt menurut kelas</value>
+  </data>
+  <data name="InterruptMsi" xml:space="preserve">
+    <value>MSI</value>
+  </data>
+  <data name="InterruptLineBased" xml:space="preserve">
+    <value>Berbasis jalur</value>
+  </data>
+  <data name="ColumnMode" xml:space="preserve">
+    <value>Mode</value>
+  </data>
+  <data name="ColumnLimit" xml:space="preserve">
+    <value>Pesan</value>
+  </data>
+  <data name="ColumnPriority" xml:space="preserve">
+    <value>Prioritas</value>
+  </data>
+  <data name="ColumnAffinity" xml:space="preserve">
+    <value>Afinitas CPU</value>
+  </data>
+  <data name="AffinityAuto" xml:space="preserve">
+    <value>Otomatis (Windows)</value>
+  </data>
+  <data name="PriorityUndefined" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="PriorityLow" xml:space="preserve">
+    <value>Rendah</value>
+  </data>
+  <data name="PriorityNormal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="PriorityHigh" xml:space="preserve">
+    <value>Tinggi</value>
+  </data>
+  <data name="EditorHint" xml:space="preserve">
+    <value>Ubah hanya yang perlu, satu perangkat setiap kali, dan uji setelah mulai ulang. Pulihkan asli mengembalikan nilai yang ditemukan TweakHub.</value>
+  </data>
+  <data name="UseMsi" xml:space="preserve">
+    <value>Gunakan message signaled interrupts (MSI)</value>
+  </data>
+  <data name="MsiNotSupported" xml:space="preserve">
+    <value>Driver perangkat ini tidak menyatakan dukungan MSI.</value>
+  </data>
+  <data name="AffinityHint" xml:space="preserve">
+    <value>Pilih CPU yang boleh menangani interrupt perangkat ini. Biarkan semua mati untuk mempertahankan pengaturan saat ini; gunakan Pulihkan asli untuk kembali ke otomatis.</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Terapkan</value>
+  </data>
+  <data name="RestoreOriginal" xml:space="preserve">
+    <value>Pulihkan asli</value>
+  </data>
+  <data name="ApplyConfirmTitle" xml:space="preserve">
+    <value>Ubah pengaturan interrupt?</value>
+  </data>
+  <data name="ApplyConfirmMessage" xml:space="preserve">
+    <value>TweakHub akan mencadangkan dan mengubah pengaturan interrupt {0}. Jika perangkat berhenti berfungsi setelah mulai ulang, gunakan Pulihkan asli atau Safe Mode.</value>
+  </data>
+  <data name="ApplyFailedTitle" xml:space="preserve">
+    <value>Perubahan tidak diterapkan</value>
+  </data>
+  <data name="ApplyFailedMessage" xml:space="preserve">
+    <value>Perubahan tidak dapat ditulis atau diverifikasi. Periksa bahwa Anda menerima permintaan administrator.</value>
+  </data>
+  <data name="UsbDescription" xml:space="preserve">
+    <value>Jalur dari tiap mouse, keyboard, dan kontroler ke CPU: setiap hub eksternal menambah satu lompatan, dan penghematan daya USB dapat menambah jeda bangun.</value>
+  </data>
+  <data name="PlanSuspendTitle" xml:space="preserve">
+    <value>Penangguhan selektif USB</value>
+  </data>
+  <data name="PlanSuspendDescription" xml:space="preserve">
+    <value>Membiarkan Windows mematikan daya perangkat USB yang idle pada rencana aktif. Mematikannya menghindari lonjakan saat bangun di desktop; laptop mungkin kehilangan sedikit daya tahan baterai.</value>
+  </data>
+  <data name="PlanSuspendOn" xml:space="preserve">
+    <value>Aktif di rencana aktif (dengan daya AC)</value>
+  </data>
+  <data name="PlanSuspendOff" xml:space="preserve">
+    <value>Nonaktif di rencana aktif (dengan daya AC)</value>
+  </data>
+  <data name="PlanSuspendUnknown" xml:space="preserve">
+    <value>Tidak tersedia di rencana aktif</value>
+  </data>
+  <data name="PlanSuspendDisable" xml:space="preserve">
+    <value>Matikan</value>
+  </data>
+  <data name="PollingTitle" xml:space="preserve">
+    <value>Uji polling mouse</value>
+  </data>
+  <data name="PollingDescription" xml:space="preserve">
+    <value>Memperkirakan seberapa sering mouse Anda melapor ke Windows dari pesan raw input. Tanpa browser dan lokal; untuk presisi mikrodetik gunakan DeepPoll.</value>
+  </data>
+  <data name="PollingStart" xml:space="preserve">
+    <value>Mulai uji</value>
+  </data>
+  <data name="PollingMove" xml:space="preserve">
+    <value>Gerakkan mouse cepat melingkar selama 4 detik…</value>
+  </data>
+  <data name="PollingTooFew" xml:space="preserve">
+    <value>Gerakan yang tertangkap tidak cukup. Jaga TweakHub tetap fokus dan gerakkan mouse terus-menerus.</value>
+  </data>
+  <data name="PollingResult" xml:space="preserve">
+    <value>{0} laporan diukur. Batang menunjukkan seberapa stabil lajunya.</value>
+  </data>
+  <data name="ControllerTestTitle" xml:space="preserve"><value>Waktu laporan kontroler</value></data>
+  <data name="ControllerTestDescription" xml:space="preserve"><value>Mengukur seberapa sering dan seberapa teratur tiap kontroler terhubung mengirim laporan ke Windows: XInput untuk pad Xbox, Raw Input untuk DualShock 4, DualSense, dan pad HID lain.</value></data>
+  <data name="ControllerTestLimits" xml:space="preserve"><value>Ini bukan latensi total dari tombol ke layar: mengukurnya memerlukan perangkat keras eksternal. Pad Xbox menghitung laporan hanya saat ada yang berubah, jadi stik yang diam, atau menempel di tepi, menurunkan hasil.</value></data>
+  <data name="ControllerTestMove" xml:space="preserve"><value>Putar kedua stik perlahan melingkar selama {0} detik, tanpa berhenti…</value></data>
+  <data name="ControllerTestNone" xml:space="preserve"><value>Kontroler tidak ditemukan. Hubungkan satu, tekan tombol untuk membangunkannya, lalu mulai uji lagi.</value></data>
+  <data name="ControllerTestFailed" xml:space="preserve"><value>Uji tidak dapat dijalankan: {0}</value></data>
+  <data name="ControllerTestTooFew" xml:space="preserve"><value>Laporan dari kontroler ini tidak cukup ({0}). Mulai lagi dan terus gerakkan kedua stik selama uji.</value></data>
+  <data name="ControllerTestDisconnected" xml:space="preserve"><value>Kontroler terputus selama uji: data hanya mencakup waktu sebelum itu.</value></data>
+  <data name="ControllerXInput" xml:space="preserve"><value>Kontroler XInput {0}</value></data>
+  <data name="ControllerTimingIntervals" xml:space="preserve"><value>Interval median {0} ms · jitter {1} ms (deviasi rata-rata dari median) · 99% interval dalam {2} ms</value></data>
+  <data name="ControllerTimingSamples" xml:space="preserve"><value>{0} interval diukur · {1} laporan yang tiba bersamaan dengan lainnya diabaikan</value></data>
+  <data name="ControllerReadStep" xml:space="preserve"><value>Status kontroler dibaca rata-rata setiap {0} ms: perbedaan yang lebih kecil tidak terlihat.</value></data>
+  <data name="ControllerAverageWait" xml:space="preserve"><value>Perkiraan: input baru menunggu rata-rata sekitar {0} ms untuk laporan berikutnya (setengah interval median). Ini dihitung, bukan diukur.</value></data>
+  <data name="DualShockToolsNote" xml:space="preserve"><value>Memakai DualShock 4, DualSense, atau DualSense Edge? DualShock Tools menguji dan mengalibrasinya. Ini situs web eksternal yang memerlukan Chrome atau Edge (WebHID). Kalibrasi dapat mengubah kontroler itu sendiri: baca petunjuk situs dulu.</value></data>
+  <data name="DualShockToolsOpen" xml:space="preserve"><value>Buka DualShock Tools</value></data>
+  <data name="InputDevicesTitle" xml:space="preserve">
+    <value>Perangkat input</value>
+  </data>
+  <data name="NoInputDevices" xml:space="preserve">
+    <value>Tidak ditemukan mouse, keyboard, atau kontroler.</value>
+  </data>
+  <data name="InputMouse" xml:space="preserve">
+    <value>Mouse</value>
+  </data>
+  <data name="InputKeyboard" xml:space="preserve">
+    <value>Keyboard</value>
+  </data>
+  <data name="InputController" xml:space="preserve">
+    <value>Kontroler</value>
+  </data>
+  <data name="NotUsb" xml:space="preserve">
+    <value>Tidak terhubung lewat USB</value>
+  </data>
+  <data name="HubsNone" xml:space="preserve">
+    <value>Langsung ke kontroler (tanpa hub eksternal)</value>
+  </data>
+  <data name="Hubs" xml:space="preserve">
+    <value>{0} hub eksternal di jalur</value>
+  </data>
+  <data name="HopController" xml:space="preserve">
+    <value>Kontroler USB</value>
+  </data>
+  <data name="HopHub" xml:space="preserve">
+    <value>Hub</value>
+  </data>
+  <data name="HopCpu" xml:space="preserve">
+    <value>Prosesor dan chipset</value>
+  </data>
+  <data name="ControllerMode" xml:space="preserve">
+    <value>Kontroler: {0}</value>
+  </data>
+  <data name="ControllerUnknown" xml:space="preserve">
+    <value>Mode kontroler tidak diketahui</value>
+  </data>
+  <data name="DeviceSuspendOn" xml:space="preserve">
+    <value>penghematan daya diizinkan</value>
+  </data>
+  <data name="DeviceSuspendOff" xml:space="preserve">
+    <value>penghematan daya mati</value>
+  </data>
+  <data name="DeviceSuspendDisable" xml:space="preserve">
+    <value>Matikan penghematan daya</value>
+  </data>
+  <data name="ReconnectNote" xml:space="preserve">
+    <value>Selesai. Cabut dan sambungkan lagi perangkat, atau mulai ulang, untuk menerapkan perubahan.</value>
+  </data>
+  <data name="ChecksDescription" xml:space="preserve">
+    <value>Mencari tweak populer yang merusak stabilitas, keamanan, atau input (daftar RepairBadTweaks) dan mengembalikan default Windows. Perbaikan registry menyimpan cadangan dan dapat diurungkan.</value>
+  </data>
+  <data name="ChecksScan" xml:space="preserve">
+    <value>Periksa</value>
+  </data>
+  <data name="ChecksScanElevatedHint" xml:space="preserve">
+    <value>Juga membaca pengaturan timer boot, yang memerlukan hak administrator.</value>
+  </data>
+  <data name="ChecksSummary" xml:space="preserve">
+    <value>{0} pemeriksaan, {1} perlu diperbaiki.</value>
+  </data>
+  <data name="ChecksManagedNote" xml:space="preserve">
+    <value>Win32PrioritySeparation, Prefetch, dan SysMain dikelola oleh Tweak Registry, tempat TweakHub menyimpan cadangannya.</value>
+  </data>
+  <data name="Repair" xml:space="preserve">
+    <value>Pulihkan default</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Urungkan</value>
+  </data>
+  <data name="RepairConfirmTitle" xml:space="preserve">
+    <value>Pulihkan default Windows?</value>
+  </data>
+  <data name="RepairConfirmMessage" xml:space="preserve">
+    <value>{0} akan dikembalikan ke default Windows.</value>
+  </data>
+  <data name="RepairNoUndo" xml:space="preserve">
+    <value>Perbaikan ini menjalankan perintah Windows dan tidak dapat diurungkan dari TweakHub.</value>
+  </data>
+  <data name="RepairVerifyFailed" xml:space="preserve">
+    <value>Perubahan registry tidak dapat diverifikasi.</value>
+  </data>
+  <data name="CheckStatusOk" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="CheckStatusFlagged" xml:space="preserve">
+    <value>Diubah oleh tweak</value>
+  </data>
+  <data name="CheckStatusNeedsAdministrator" xml:space="preserve">
+    <value>Periksa sebagai administrator untuk membaca ini</value>
+  </data>
+  <data name="CategoryHealthy" xml:space="preserve">
+    <value>Berfungsi</value>
+  </data>
+  <data name="CategoryHealthyHint" xml:space="preserve">
+    <value>Ada dan tanpa masalah Plug and Play. Ini tidak mengukur seberapa sering dipakai.</value>
+  </data>
+  <data name="CategoryNotPresent" xml:space="preserve">
+    <value>Tidak ada</value>
+  </data>
+  <data name="CategoryNotPresentHint" xml:space="preserve">
+    <value>Diingat Windows tetapi sekarang tidak terhubung (biasanya kode 45): misalnya port USB lama, monitor, atau perangkat virtual. Bukan kerusakan atau masalah latensi; menonaktifkannya tidak bermanfaat.</value>
+  </data>
+  <data name="CategoryDisabled" xml:space="preserve">
+    <value>Dinonaktifkan</value>
+  </data>
+  <data name="CategoryDisabledHint" xml:space="preserve">
+    <value>Dinonaktifkan di Device Manager (kode masalah 22).</value>
+  </data>
+  <data name="CategoryProblem" xml:space="preserve">
+    <value>Dengan masalah</value>
+  </data>
+  <data name="CategoryProblemHint" xml:space="preserve">
+    <value>Windows melaporkan kesalahan untuk perangkat ini: diagnosis drivernya, jangan menonaktifkannya.</value>
+  </data>
+  <data name="CategoryIdleBus" xml:space="preserve">
+    <value>Bus tanpa anak</value>
+  </data>
+  <data name="CategoryIdleBusHint" xml:space="preserve">
+    <value>Bus atau enumerator tanpa perangkat terpasang saat ini; mungkin diperlukan saat perangkat muncul nanti.</value>
+  </data>
+  <data name="AdviceCommon" xml:space="preserve">
+    <value>Biasanya aman dinonaktifkan</value>
+  </data>
+  <data name="AdviceSituational" xml:space="preserve">
+    <value>Tergantung yang Anda pakai</value>
+  </data>
+  <data name="AdviceAvoid" xml:space="preserve">
+    <value>Biarkan aktif</value>
+  </data>
+  <data name="RuleHpet" xml:space="preserve">
+    <value>High precision event timer: sering dinonaktifkan di panduan latensi, tetapi Windows modern memilih timernya sendiri dan mematikannya tidak memberi peningkatan yang andal.</value>
+  </data>
+  <data name="RuleHpetBreaks" xml:space="preserve">
+    <value>Beberapa game, alat, dan driver lama yang mengharapkannya; waktu bisa menjadi kurang stabil.</value>
+  </data>
+  <data name="RuleSmBus" xml:space="preserve">
+    <value>Kontroler SMBus: membaca chip memori dan sensor di motherboard.</value>
+  </data>
+  <data name="RuleSmBusBreaks" xml:space="preserve">
+    <value>Alat pemantauan perangkat keras, informasi RAM, lampu RGB, dan kontrol kipas.</value>
+  </data>
+  <data name="RuleKernelDebug" xml:space="preserve">
+    <value>Adapter jaringan yang hanya dipakai untuk debugging kernel lewat jaringan.</value>
+  </data>
+  <data name="RuleKernelDebugBreaks" xml:space="preserve">
+    <value>Debugging kernel lewat jaringan (hanya pengembang).</value>
+  </data>
+  <data name="RuleSystemSpeaker" xml:space="preserve">
+    <value>Speaker bip motherboard untuk bip sistem gaya lama.</value>
+  </data>
+  <data name="RuleSystemSpeakerBreaks" xml:space="preserve">
+    <value>Hanya bip motherboard.</value>
+  </data>
+  <data name="RuleWanMiniport" xml:space="preserve">
+    <value>Protokol VPN dan dial-up bawaan (IKEv2, L2TP, PPTP, SSTP, PPPoE).</value>
+  </data>
+  <data name="RuleWanMiniportBreaks" xml:space="preserve">
+    <value>Koneksi VPN Windows, internet PPPoE, dan sebagian klien VPN pihak ketiga.</value>
+  </data>
+  <data name="RuleRdpBus" xml:space="preserve">
+    <value>Mengalihkan perangkat lokal ke sesi Remote Desktop.</value>
+  </data>
+  <data name="RuleRdpBusBreaks" xml:space="preserve">
+    <value>Printer, drive, dan perangkat USB di dalam sesi Remote Desktop.</value>
+  </data>
+  <data name="RuleVirtualDrive" xml:space="preserve">
+    <value>Membuat disk virtual yang dipasang Windows dari file VHD dan VHDX.</value>
+  </data>
+  <data name="RuleVirtualDriveBreaks" xml:space="preserve">
+    <value>Pemasangan disk virtual (VHD/VHDX) dan alat yang bergantung padanya.</value>
+  </data>
+  <data name="RuleNdisVirtual" xml:space="preserve">
+    <value>Membuat adapter jaringan virtual untuk VPN dan alat virtualisasi.</value>
+  </data>
+  <data name="RuleNdisVirtualBreaks" xml:space="preserve">
+    <value>Sebagian klien VPN dan jaringan mesin virtual.</value>
+  </data>
+  <data name="RuleUmBus" xml:space="preserve">
+    <value>Bus untuk driver mode pengguna.</value>
+  </data>
+  <data name="RuleUmBusBreaks" xml:space="preserve">
+    <value>Sebagian sensor, perangkat portabel, printer, dan headset mixed reality.</value>
+  </data>
+  <data name="RuleCompositeBus" xml:space="preserve">
+    <value>Bus yang dipakai Windows untuk menyusun perangkat komposit.</value>
+  </data>
+  <data name="RuleCompositeBusBreaks" xml:space="preserve">
+    <value>Sebagian adapter nirkabel, perangkat Bluetooth LE, dan docking station.</value>
+  </data>
+  <data name="RuleHyperV" xml:space="preserve">
+    <value>Infrastruktur virtualisasi Hyper-V.</value>
+  </data>
+  <data name="RuleHyperVBreaks" xml:space="preserve">
+    <value>Hyper-V, WSL 2, Windows Sandbox, Docker Desktop, dan keamanan berbasis virtualisasi.</value>
+  </data>
+  <data name="RuleWifiDirect" xml:space="preserve">
+    <value>Adapter virtual untuk koneksi Wi-Fi Direct.</value>
+  </data>
+  <data name="RuleWifiDirectBreaks" xml:space="preserve">
+    <value>Hotspot seluler, tampilan nirkabel (Miracast), dan berbagi sekitar lewat Wi-Fi.</value>
+  </data>
+  <data name="RuleTeredo" xml:space="preserve">
+    <value>Adapter tunneling IPv6 (Teredo, ISATAP).</value>
+  </data>
+  <data name="RuleTeredoBreaks" xml:space="preserve">
+    <value>Obrolan party jaringan Xbox dan multiplayer di sebagian jaringan, serta penyiapan IPv6 lama.</value>
+  </data>
+  <data name="RuleVirtualPrinter" xml:space="preserve">
+    <value>Antrean printer virtual (PDF, XPS, Fax, atau OneNote).</value>
+  </data>
+  <data name="RuleVirtualPrinterBreaks" xml:space="preserve">
+    <value>Mencetak ke printer virtual tersebut.</value>
+  </data>
+  <data name="CheckBcdTimers" xml:space="preserve">
+    <value>Timer boot paksa (bcdedit)</value>
+  </data>
+  <data name="CheckBcdTimersExplain" xml:space="preserve">
+    <value>useplatformclock, disabledynamictick, useplatformtick, dan tscsyncpolicy dimaksudkan untuk debugging; memaksanya biasanya menambah beban timer.</value>
+  </data>
+  <data name="CheckMitigations" xml:space="preserve">
+    <value>Mitigasi kerentanan CPU</value>
+  </data>
+  <data name="CheckMitigationsExplain" xml:space="preserve">
+    <value>FeatureSettingsOverride mematikan perlindungan Spectre dan Meltdown. Peningkatan kecepatan pada CPU saat ini kecil dan PC jadi dapat dieksploitasi.</value>
+  </data>
+  <data name="CheckAutoTuning" xml:space="preserve">
+    <value>Auto-tuning jendela terima TCP</value>
+  </data>
+  <data name="CheckAutoTuningExplain" xml:space="preserve">
+    <value>Membatasi auto-tuning mengurangi kecepatan unduh pada koneksi cepat dan tidak menurunkan ping.</value>
+  </data>
+  <data name="CheckSvcHostSplit" xml:space="preserve">
+    <value>Pengelompokan service host</value>
+  </data>
+  <data name="CheckSvcHostSplitExplain" xml:space="preserve">
+    <value>Menaikkan SvcHostSplitThresholdInKB hanya menyembunyikan proses di Task Manager; service host terpisah lebih stabil.</value>
+  </data>
+  <data name="CheckThreadDpc" xml:space="preserve">
+    <value>DPC berulir</value>
+  </data>
+  <data name="CheckThreadDpcExplain" xml:space="preserve">
+    <value>ThreadDpcEnable=0 memaksa semua deferred procedure call berjalan pada prioritas tinggi, yang dapat memperburuk latensi.</value>
+  </data>
+  <data name="CheckErrorReporting" xml:space="preserve">
+    <value>Windows Error Reporting</value>
+  </data>
+  <data name="CheckErrorReportingExplain" xml:space="preserve">
+    <value>Menonaktifkannya menghilangkan laporan crash yang membantu mendiagnosis masalah dan tidak meningkatkan performa.</value>
+  </data>
+  <data name="CheckInputQueues" xml:space="preserve">
+    <value>Ukuran antrean mouse dan keyboard</value>
+  </data>
+  <data name="CheckInputQueuesExplain" xml:space="preserve">
+    <value>Memperkecil MouseDataQueueSize atau KeyboardDataQueueSize dapat menghilangkan input saat lonjakan; tidak mengurangi input lag.</value>
+  </data>
+  <data name="CheckCsrssPriority" xml:space="preserve">
+    <value>Prioritas csrss.exe</value>
+  </data>
+  <data name="CheckCsrssPriorityExplain" xml:space="preserve">
+    <value>csrss.exe adalah proses Windows yang kritis; memaksa prioritas CPU atau I/O-nya tidak memberi manfaat terukur dan dapat menyebabkan ketidakstabilan.</value>
+  </data>
+  <data name="CheckMpo" xml:space="preserve">
+    <value>Multi-plane overlay dinonaktifkan</value>
+  </data>
+  <data name="CheckMpoExplain" xml:space="preserve">
+    <value>OverlayTestMode mematikan MPO. Pertahankan hanya jika itu memperbaiki kedipan pada GPU Anda; jika tidak, MPO menurunkan latensi di game berjendela.</value>
+  </data>
+  <data name="CheckMemoryManagement" xml:space="preserve">
+    <value>Pengaturan pengelola memori</value>
+  </data>
+  <data name="CheckMemoryManagementExplain" xml:space="preserve">
+    <value>DisablePagingExecutive, LargeSystemCache, IoPageLockLimit, dan CacheUnmapBehindLengthInMB adalah nilai era server yang membuang memori di desktop.</value>
+  </data>
+  <data name="CheckRawMouseThrottle" xml:space="preserve">
+    <value>Throttle raw mouse</value>
+  </data>
+  <data name="CheckRawMouseThrottleExplain" xml:space="preserve">
+    <value>Nilai RawMouseThrottle hanya berpengaruh pada jendela latar belakang; memaksanya mengubah perilaku mouse dengan polling rate tinggi dan tidak memberi peningkatan di game.</value>
+  </data>
+  <data name="CheckGlobalTimer" xml:space="preserve">
+    <value>Permintaan resolusi timer global</value>
+  </data>
+  <data name="CheckGlobalTimerExplain" xml:space="preserve">
+    <value>Membuat setiap proses memakai timer paling halus yang diminta aplikasi mana pun, seperti di Windows 10. Ini menaikkan konsumsi daya; pertahankan hanya jika game lama tertentu memerlukannya.</value>
+  </data>
+  <data name="CheckProcessorStateRange" xml:space="preserve">
+    <value>Status prosesor minimum terkunci</value>
+  </data>
+  <data name="CheckProcessorStateRangeExplain" xml:space="preserve">
+    <value>Sebuah alat tweak menurunkan nilai tertinggi yang diizinkan Windows untuk status prosesor minimum (normalnya 100%). Pengaturan tetap macet di nilai itu, editor rencana daya tidak dapat menaikkannya, dan tweak throttling CPU bisa gagal. Perbaikan mengembalikan batas Windows 100%.</value>
+  </data>
+  <data name="ScriptsTitle" xml:space="preserve">
+    <value>Skrip Marius Heier</value>
+  </data>
+  <data name="ScriptsDescription" xml:space="preserve">
+    <value>Alat interaktif milik penulisnya, dijalankan persis seperti yang ia dokumentasikan: TweakHub membuka jendela PowerShell administrator yang mengunduh skrip dari tools.mariusheier.com dan menjalankannya. TweakHub tidak memeriksa atau mengubah apa yang dilakukan skrip.</value>
+  </data>
+  <data name="ScriptCpuDirect" xml:space="preserve">
+    <value>Memetakan setiap perangkat USB ke kontroler dan CPU-nya, lalu menawarkan untuk mengaktifkan MSI dan mematikan penghematan daya USB.</value>
+  </data>
+  <data name="ScriptDeepPoll" xml:space="preserve">
+    <value>Mengukur polling rate nyata dan jitter mouse serta kontroler dengan kernel tracing.</value>
+  </data>
+  <data name="ScriptDeepLog" xml:space="preserve">
+    <value>Merekam 30 detik input kontroler; alat ini mencantumkan yang akan dikirim sebelum mengunggah apa pun.</value>
+  </data>
+  <data name="ScriptRig" xml:space="preserve">
+    <value>Membandingkan penyiapan USB Anda dengan profil yang dibagikan pengguna lain dan dapat mengirim milik Anda.</value>
+  </data>
+  <data name="ScriptRun" xml:space="preserve">
+    <value>Jalankan sebagai admin</value>
+  </data>
+  <data name="ScriptPage" xml:space="preserve">
+    <value>Buka halaman resmi</value>
+  </data>
+  <data name="ScriptWarningTitle" xml:space="preserve">
+    <value>Skrip pihak ketiga</value>
+  </data>
+  <data name="ScriptWarningMessage" xml:space="preserve">
+    <value>{0} dibuat oleh {2}, bukan oleh TweakHub. TweakHub mengunduh versi ini satu kali dari situs penulisnya, file yang sama dengan yang dijalankan perintah satu baris penulisnya:
+
+{1}
+
+SHA-256: {3}
+
+Jika Anda melanjutkan, skrip berjalan dengan hak administrator setelah permintaan UAC, dan hanya selama file masih cocok dengan hash ini. TweakHub tidak dapat memeriksa apa yang dilakukan skrip, dan hash hanya mencakup skrip utama ini: apa pun yang diunduhnya saat berjalan tidak diperiksa. Jika ragu, baca dulu di halaman resmi. Peringatan ini muncul lagi setiap kali penulis mengubah {0}.</value>
+  </data>
+  <data name="LoadingInterrupts" xml:space="preserve">
+    <value>Membaca pengaturan interrupt…</value>
+  </data>
+  <data name="LoadingUsb" xml:space="preserve">
+    <value>Melacak perangkat USB ke CPU…</value>
+  </data>
+  <data name="LoadingChecks" xml:space="preserve">
+    <value>Memeriksa tweak berbahaya…</value>
+  </data>
+  <data name="TabLinks" xml:space="preserve">
+    <value>Koneksi</value>
+  </data>
+  <data name="LinksDescription" xml:space="preserve">
+    <value>Memeriksa apakah GPU, drive NVMe, kartu PCIe, dan perangkat USB berjalan pada lebar dan kecepatan penuh, serta apa yang lewat chipset. Hanya baca: pindahkan perangkat ke slot atau port lain, lalu tekan Pindai lagi.</value>
+  </data>
+  <data name="LoadingLinks" xml:space="preserve">
+    <value>Membaca tautan PCIe…</value>
+  </data>
+  <data name="PlatformTitle" xml:space="preserve">
+    <value>Platform</value>
+  </data>
+  <data name="BoardLabel" xml:space="preserve">
+    <value>Motherboard</value>
+  </data>
+  <data name="CpuLabel" xml:space="preserve">
+    <value>Prosesor</value>
+  </data>
+  <data name="ChipsetLabel" xml:space="preserve">
+    <value>Chipset</value>
+  </data>
+  <data name="UplinkLabel" xml:space="preserve">
+    <value>Tautan CPU–chipset</value>
+  </data>
+  <data name="LinksTitle" xml:space="preserve">
+    <value>Perangkat PCIe</value>
+  </data>
+  <data name="NoLinkDevices" xml:space="preserve">
+    <value>Tidak ditemukan perangkat PCIe dengan informasi tautan.</value>
+  </data>
+  <data name="LinkKindGpu" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="LinkKindNvme" xml:space="preserve">
+    <value>SSD NVMe</value>
+  </data>
+  <data name="LinkKindNetwork" xml:space="preserve">
+    <value>Jaringan</value>
+  </data>
+  <data name="LinkKindOther" xml:space="preserve">
+    <value>Perangkat PCIe</value>
+  </data>
+  <data name="LinkStatusOk" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="LinkStatusCheck" xml:space="preserve">
+    <value>Periksa</value>
+  </data>
+  <data name="LinkStatusBad" xml:space="preserve">
+    <value>Kehilangan performa</value>
+  </data>
+  <data name="LinkStatusUnknown" xml:space="preserve">
+    <value>Tidak dapat dibaca</value>
+  </data>
+  <data name="AttachCpu" xml:space="preserve">
+    <value>Terhubung ke CPU</value>
+  </data>
+  <data name="AttachChipset" xml:space="preserve">
+    <value>Terhubung ke chipset</value>
+  </data>
+  <data name="AttachUnknown" xml:space="preserve">
+    <value>Koneksi tidak ditentukan</value>
+  </data>
+  <data name="RootPort" xml:space="preserve">
+    <value>root port {0}</value>
+  </data>
+  <data name="LinkOk" xml:space="preserve">
+    <value>Berjalan dengan semua lane dan pada kecepatan penuh yang didukungnya.</value>
+  </data>
+  <data name="LinkOkChipset" xml:space="preserve">
+    <value>Berjalan dengan semua lane dan pada kecepatan penuh. Lewat chipset, yang berbagi satu tautan ke CPU dengan USB, SATA, dan perangkat lain di sana.</value>
+  </data>
+  <data name="LinkLanesMissing" xml:space="preserve">
+    <value>Berjalan pada x{0}, bukan x{1}. Biasanya slotnya lebih sempit atau M.2 atau slot di dekatnya berbagi lane: periksa tabel pembagian lane di manual motherboard, atau pindahkan perangkat ke slot lebar penuh.</value>
+  </data>
+  <data name="LinkGpuOnChipset" xml:space="preserve">
+    <value>GPU lewat chipset dan berbagi tautan ke CPU dengan USB, SATA, dan drive lain. Pindahkan ke slot x16 utama, yang paling dekat dengan CPU.</value>
+  </data>
+  <data name="LinkGpuGenLower" xml:space="preserve">
+    <value>Tautan pada PCIe {0}, bukan {1}. GPU menurunkannya saat idle: buka game atau aplikasi 3D lalu tekan Pindai. Jika tetap sama, slot atau CPU terbatas pada PCIe {0}.</value>
+  </data>
+  <data name="LinkGenLower" xml:space="preserve">
+    <value>Tautan pada PCIe {0}, bukan {1}: slot lebih lambat daripada perangkat. Jika motherboard punya slot PCIe {1} kosong, pindahkan ke sana.</value>
+  </data>
+  <data name="LinkHidden" xml:space="preserve">
+    <value>Kartu ini punya sakelar PCIe di dalamnya: Windows hanya melihat tautan internal, dan yang sebenarnya tidak dapat dibaca tanpa data dari driver GPU.</value>
+  </data>
+  <data name="LinkChipsetUnknown" xml:space="preserve">
+    <value>Chipset tidak dikenali: bandwidth bersama tidak dapat dihitung.</value>
+  </data>
+  <data name="LinkChipsetIdle" xml:space="preserve">
+    <value>Tidak ada perangkat cepat yang lewat chipset.</value>
+  </data>
+  <data name="LinkChipsetOk" xml:space="preserve">
+    <value>Perangkat cepat di chipset: {0}, hingga {1:0.#} GB/s. Tautan {3} ({2:0.#} GB/s) sudah cukup.</value>
+  </data>
+  <data name="LinkChipsetShared" xml:space="preserve">
+    <value>Perangkat cepat di chipset: {0}, bersama hingga {1:0.#} GB/s, lebih dari tautan {3} ke CPU ({2:0.#} GB/s). Jika dipakai bersamaan, misalnya menyalin antara dua SSD, bandwidth terbagi. Ini bandwidth teoretis, bukan lalu lintas terukur.</value>
+  </data>
+  <data name="UsbTitle" xml:space="preserve">
+    <value>Perangkat USB</value>
+  </data>
+  <data name="UsbKindHub" xml:space="preserve">
+    <value>Hub</value>
+  </data>
+  <data name="UsbKindStorage" xml:space="preserve">
+    <value>Penyimpanan</value>
+  </data>
+  <data name="UsbKindVideo" xml:space="preserve">
+    <value>Kamera</value>
+  </data>
+  <data name="UsbKindInput" xml:space="preserve">
+    <value>Input</value>
+  </data>
+  <data name="UsbKindAudio" xml:space="preserve">
+    <value>Audio</value>
+  </data>
+  <data name="UsbKindOther" xml:space="preserve">
+    <value>Perangkat USB</value>
+  </data>
+  <data name="LinkUsbSlowPort" xml:space="preserve">
+    <value>Mendukung USB 3 tetapi berjalan pada USB 2 (480 Mb/s). Colokkan ke port USB 3 (biasanya biru atau bertanda SS) dengan kabel USB 3 tanpa hub USB 2 di antaranya, lalu tekan Pindai.</value>
+  </data>
+  <data name="LinkUsbInputHub" xml:space="preserve">
+    <value>Melewati {0} hub. Untuk mouse atau keyboard lebih baik port di PC: tidak berbagi hub dengan perangkat lain.</value>
+  </data>
+  <data name="LinkUsbSharedHub" xml:space="preserve">
+    <value>Berbagi hub dengan {0}: semua di balik hub lewat satu tautan ke PC, jadi jika dipakai bersama bandwidth terbagi. Colokkan salah satunya langsung ke PC.</value>
+  </data>
+  <data name="LinkUsbOk" xml:space="preserve">
+    <value>Berjalan pada kecepatan yang didukungnya.</value>
+  </data>
+  <data name="LinkUsbUnknown" xml:space="preserve">
+    <value>Hub tidak melaporkan kecepatan port ini.</value>
+  </data>
+  <data name="SourceCpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="SourceChipset" xml:space="preserve">
+    <value>Chipset</value>
+  </data>
+  <data name="M2Label" xml:space="preserve">
+    <value>Slot M.2</value>
+  </data>
+  <data name="SlotsLabel" xml:space="preserve">
+    <value>Slot PCIe</value>
+  </data>
+  <data name="SharingLabel" xml:space="preserve">
+    <value>Pembagian lane</value>
+  </data>
+  <data name="SharingNone" xml:space="preserve">
+    <value>Tidak ada untuk slot ini</value>
+  </data>
+  <data name="SharingDisables" xml:space="preserve">
+    <value>{0} dipakai: {1} dinonaktifkan</value>
+  </data>
+  <data name="SharingLanes" xml:space="preserve">
+    <value>{0} dipakai: {1} berjalan pada x{2}</value>
+  </data>
+  <data name="BoardNotListed" xml:space="preserve">
+    <value>Motherboard ini belum ada di daftar TweakHub: saran tetap umum.</value>
+  </data>
+  <data name="HintSharing" xml:space="preserve">
+    <value>Di motherboard ini: {0}.</value>
+  </data>
+  <data name="HintFasterM2" xml:space="preserve">
+    <value>Slot M.2 hingga PCIe {0} di motherboard ini: {1}.</value>
+  </data>
+  <data name="HintCpuM2" xml:space="preserve">
+    <value>Slot M.2 yang terhubung ke CPU di motherboard ini: {0}. Setidaknya satu tampak kosong: itu tempat terbaik untuk drive sistem atau game.</value>
+  </data>
+  <data name="HintSlotGen" xml:space="preserve">
+    <value>Slot utama di motherboard ini ({0}) berjalan hingga PCIe {1}.</value>
+  </data>
+  <data name="LinkSlotLimit" xml:space="preserve">
+    <value>Slot berjalan hingga PCIe {0}: perangkat sudah pada maksimum yang diizinkan motherboard ini.</value>
+  </data>
+  <data name="LinkSlotLanes" xml:space="preserve">
+    <value>Motherboard ini memberi slot M.2 sebanyak x{0} lane: drive berjalan sesuai kemampuan slot, bukan kecepatan penuhnya.</value>
+  </data>
+  <data name="HintWiderM2" xml:space="preserve">
+    <value>Slot M.2 dengan x{0} lane di motherboard ini: {1}.</value>
+  </data>
+  <data name="AdviceUnknown" xml:space="preserve">
+    <value>Belum dinilai — biarkan aktif</value>
+  </data>
+  <data name="RuleUnknown" xml:space="preserve">
+    <value>Tidak ada saran nonaktif yang terverifikasi untuk perangkat ini. Perangkat yang berfungsi atau bus tanpa anak bukan bukti waktu CPU terbuang; biarkan aktif kecuali Anda tahu fungsinya.</value>
+  </data>
+  <data name="RuleUnknownBreaks" xml:space="preserve">
+    <value>Perangkat ini dan fungsi yang bergantung padanya. Dampak persisnya tidak diketahui; periksa driver dan perangkat yang terhubung dulu.</value>
+  </data>
+  <data name="RuleUsbHub" xml:space="preserve">
+    <value>Hub USB, termasuk hub internal motherboard. Biarkan aktif: koneksi USB internal dapat melayani RGB, kontroler kipas, Bluetooth, atau port casing.</value>
+  </data>
+  <data name="RuleUsbHubBreaks" xml:space="preserve">
+    <value>Semua perangkat di bawah hub ini, mungkin termasuk mouse/keyboard, kontrol lampu, kontrol pendinginan, atau periferal internal. Jangan nonaktifkan untuk mengurangi latensi.</value>
+  </data>
+  <data name="LinkUsbHub" xml:space="preserve">
+    <value>Hub USB (mungkin internal). Hub USB 3 juga menampilkan pendamping USB 2: 480 Mb/s saja tidak membuktikan koneksi lambat. Nama hub tidak menunjukkan perangkat RGB/kipas di hilirnya.</value>
+  </data>
+  <data name="CheckPreviewReads" xml:space="preserve">
+    <value>Membaca</value>
+  </data>
+  <data name="CheckPreviewRepair" xml:space="preserve">
+    <value>Perbaikan menjalankan</value>
+  </data>
+  <data name="CheckPreviewTooltip" xml:space="preserve">
+    <value>Tampilkan yang dibaca pemeriksaan ini dan yang diubah Perbaikan</value>
+  </data>
+  <data name="DisableUnused" xml:space="preserve">
+    <value>Nonaktifkan yang tak dipakai</value>
+  </data>
+  <data name="DisableUnusedHint" xml:space="preserve">
+    <value>Mencari perangkat yang tidak dipakai PC ini dan menonaktifkan yang Anda centang, dengan satu permintaan administrator. "Aktifkan semua lagi" menyalakannya kembali.</value>
+  </data>
+  <data name="UnusedNone" xml:space="preserve">
+    <value>Tidak ditemukan perangkat tak terpakai: tidak ada yang dinonaktifkan.</value>
+  </data>
+  <data name="UnusedMessage" xml:space="preserve">
+    <value>Perangkat ini tidak dipakai di PC ini. Hapus centang pada yang ingin dipertahankan. Dapat diaktifkan lagi kapan saja dengan "Aktifkan semua lagi". Kartu jaringan tidak dicentang: centang hanya jika Anda tidak pernah memakainya (misalnya Wi-Fi pada desktop yang selalu pakai kabel).</value>
+  </data>
+  <data name="UnusedFailed" xml:space="preserve">
+    <value>Perangkat ini tidak dapat dinonaktifkan:
+{0}</value>
+  </data>
+  <data name="UnusedAlways" xml:space="preserve">
+    <value>tidak pernah diperlukan di PC biasa</value>
+  </data>
+  <data name="UnusedTunnel" xml:space="preserve">
+    <value>tunnel IPv6 lama, jarang dipakai</value>
+  </data>
+  <data name="UnusedRemoteDesktop" xml:space="preserve">
+    <value>Remote Desktop dimatikan</value>
+  </data>
+  <data name="UnusedVpn" xml:space="preserve">
+    <value>tidak ada koneksi VPN Windows atau PPPoE yang disiapkan</value>
+  </data>
+  <data name="UnusedNic" xml:space="preserve">
+    <value>kartu jaringan tanpa tautan; kartu lain terhubung</value>
+  </data>
+  <data name="UnusedNicSlower" xml:space="preserve"><value>Terhubung, tetapi {0} lebih cepat: dengan dua koneksi aktif Windows mungkin mengirim game lewat yang lebih lambat.</value></data>
+  <data name="UnusedGpuAudio" xml:space="preserve"><value>Audio HDMI/DisplayPort kartu grafis, bukan perangkat pemutaran atau perekaman default Anda. Pertahankan jika memakai speaker monitor.</value></data>
+  <data name="UnusedOnboardAudio" xml:space="preserve"><value>Kartu suara bawaan yang bukan perangkat pemutaran atau perekaman default Anda. Pertahankan jika Anda mencolokkan sesuatu ke jack audio PC.</value></data>
+  <data name="TabDrivers" xml:space="preserve">
+    <value>Driver</value>
+  </data>
+  <data name="DriversTitle" xml:space="preserve">
+    <value>Versi driver lama</value>
+  </data>
+  <data name="DriversDescription" xml:space="preserve">
+    <value>Mencari paket driver pihak ketiga lama yang digantikan versi lebih baru dan tidak dipakai perangkat mana pun. Tiap paket diekspor ke cadangan sebelum Windows menghapusnya, dan dapat dipulihkan di bawah. Driver yang sedang dipakai, VPN, mesin virtual, dan driver filter tidak pernah diusulkan. Pemindaian memerlukan hak administrator.</value>
+  </data>
+  <data name="DriversScan" xml:space="preserve">
+    <value>Pindai penyimpanan driver</value>
+  </data>
+  <data name="DriversScanning" xml:space="preserve">
+    <value>Membaca penyimpanan driver…</value>
+  </data>
+  <data name="DriversScanned" xml:space="preserve">
+    <value>{0} paket pihak ketiga, {1} versi lama yang dapat dihapus.</value>
+  </data>
+  <data name="DriversNone" xml:space="preserve">
+    <value>{0} paket pihak ketiga: tidak ada versi lama untuk dihapus.</value>
+  </data>
+  <data name="DriversRemove" xml:space="preserve">
+    <value>Hapus versi lama</value>
+  </data>
+  <data name="DriversRemoveMessage" xml:space="preserve">
+    <value>Hapus centang pada paket yang ingin dipertahankan. Masing-masing dicadangkan dulu; Windows menolak menghapus paket yang masih dipakai perangkat.</value>
+  </data>
+  <data name="DriversRemoving" xml:space="preserve">
+    <value>Mencadangkan dan menghapus…</value>
+  </data>
+  <data name="DriversRemoved" xml:space="preserve">
+    <value>{0} paket dihapus. Cadangannya tercantum di bawah.</value>
+  </data>
+  <data name="DriversFailed" xml:space="preserve">
+    <value>Paket ini dipertahankan:
+{0}</value>
+  </data>
+  <data name="DriversBackups" xml:space="preserve">
+    <value>Cadangan driver yang dihapus</value>
+  </data>
+  <data name="DriversNoBackups" xml:space="preserve">
+    <value>Tidak ada driver yang dihapus.</value>
+  </data>
+  <data name="DriversRestore" xml:space="preserve">
+    <value>Pulihkan</value>
+  </data>
+  <data name="DriversRestoreConfirm" xml:space="preserve">
+    <value>Tambahkan {0} kembali ke penyimpanan driver Windows? Cadangan dihapus setelah dipulihkan.</value>
+  </data>
+  <data name="DriversColumnProvider" xml:space="preserve">
+    <value>Penyedia</value>
+  </data>
+  <data name="DriversColumnVersion" xml:space="preserve">
+    <value>Versi</value>
+  </data>
+  <data name="DriversColumnNewer" xml:space="preserve">
+    <value>Versi lebih baru</value>
+  </data>
+  <data name="DriversColumnDate" xml:space="preserve">
+    <value>Tanggal</value>
+  </data>
+  <data name="UnusedVpnOtherUser" xml:space="preserve">
+    <value>tidak ada koneksi VPN atau PPPoE untuk Anda, tetapi pengguna lain punya ({0}): biarkan aktif jika mereka memakainya</value>
+  </data>
+  <data name="UnusedVpnUnchecked" xml:space="preserve">
+    <value>tidak ada koneksi VPN atau PPPoE untuk Anda; koneksi {0} tidak dapat diperiksa (jalankan TweakHub sebagai administrator untuk membacanya)</value>
+  </data>
+  <data name="RemoveGhosts" xml:space="preserve">
+    <value>Hapus perangkat hantu</value>
+  </data>
+  <data name="RemoveGhostsHint" xml:space="preserve">
+    <value>Menghapus perangkat yang terpasang tetapi tidak lagi terhubung (ditampilkan sebagai tidak ada). Perangkat yang ada tidak pernah disentuh.</value>
+  </data>
+  <data name="RemoveGhostsMessage" xml:space="preserve">
+    <value>{0} perangkat terpasang tetapi tidak terhubung. Yang dicentang akan dihapus dari Windows. Perangkat yang baru dipakai disembunyikan secara default dan tidak pernah dihapus selama tersembunyi. Perangkat perangkat lunak (ROOT, SWD, SW, UMB, HTREE) dicantumkan tetapi tidak dicentang: sebagian sengaja tersembunyi dan masih diperlukan.
+
+Penghapusan tidak dapat diurungkan dari TweakHub. Perangkat yang dihapus hanya kembali saat Windows mendeteksinya lagi, misalnya saat Anda menyambungkannya kembali; pengaturannya (seperti port COM tetap atau pengaturan jaringan) mungkin hilang.</value>
+  </data>
+  <data name="RemoveGhostsDone" xml:space="preserve">
+    <value>{0} dari {1} perangkat dihapus.</value>
+  </data>
+  <data name="RemoveGhostsNotRemoved" xml:space="preserve">
+    <value>Tidak dihapus (terhubung lagi, atau Windows menolak):
+{0}</value>
+  </data>
+  <data name="RemoveGhostsNone" xml:space="preserve">
+    <value>Tidak ada perangkat yang terpasang tetapi terputus.</value>
+  </data>
+  <data name="RemoveGhostsConfirm" xml:space="preserve">
+    <value>Hapus {0} perangkat dari Windows? Ini tidak dapat diurungkan dari TweakHub.</value>
+  </data>
+  <data name="GhostHideRecent" xml:space="preserve">
+    <value>Sembunyikan perangkat yang dipakai dalam</value>
+  </data>
+  <data name="GhostHideRecentDays" xml:space="preserve">
+    <value>hari terakhir</value>
+  </data>
+  <data name="GhostLastUsedUnknown" xml:space="preserve">
+    <value>Tidak diketahui</value>
+  </data>
+  <data name="GhostLastUsedUnknownHint" xml:space="preserve">
+    <value>Windows tidak mencatat tanggal untuk perangkat ini</value>
+  </data>
+  <data name="GhostColumnDevice" xml:space="preserve">
+    <value>Perangkat</value>
+  </data>
+  <data name="GhostColumnLastUsed" xml:space="preserve">
+    <value>Terakhir dipakai</value>
+  </data>
+  <data name="GhostToday" xml:space="preserve">
+    <value>Hari ini</value>
+  </data>
+  <data name="GhostYesterday" xml:space="preserve">
+    <value>Kemarin</value>
+  </data>
+  <data name="GhostDaysAgo" xml:space="preserve">
+    <value>{0} hari lalu</value>
+  </data>
+  <data name="GhostSelected" xml:space="preserve">
+    <value>{0} dari {1} dipilih</value>
+  </data>
+  <data name="GhostRemoveButton" xml:space="preserve">
+    <value>Hapus {0}</value>
+  </data>
+  <data name="GhostUnnamed" xml:space="preserve">
+    <value>Perangkat tanpa nama</value>
+  </data>
+  <data name="GhostSelectAll" xml:space="preserve">
+    <value>Pilih semua</value>
+  </data>
+  <data name="GhostSelectNone" xml:space="preserve">
+    <value>Batalkan semua pilihan</value>
+  </data>
+  <data name="GhostColumnInstalled" xml:space="preserve">
+    <value>Terpasang</value>
+  </data>
+  <data name="MissingDrivers" xml:space="preserve"><value>Driver yang hilang</value></data>
+  <data name="DriverOemHint" xml:space="preserve"><value>Kode 28 menandakan driver hilang. Untuk firmware, BIOS, dan driver penting untuk boot, gunakan dukungan untuk model PC atau motherboard Anda yang persis.</value></data>
+  <data name="SearchWindowsDrivers" xml:space="preserve"><value>Cari driver di Windows Update</value></data>
+  <data name="WindowsCode" xml:space="preserve"><value>Kode Windows</value></data>
+  <data name="NoDeviceProblems" xml:space="preserve"><value>Tidak ditemukan masalah perangkat.</value></data>
+  <data name="DriverSearchFound" xml:space="preserve"><value>Kandidat yang cocok dengan perangkat terpilih</value></data>
+  <data name="DriverSearchNone" xml:space="preserve"><value>Tidak ada kandidat yang cocok.</value></data>
+  <data name="DriverSearchUnavailable" xml:space="preserve"><value>Pencarian driver tidak tersedia</value></data>
+  <data name="DriverSearchPolicy" xml:space="preserve"><value>Akses diblokir oleh kebijakan Windows Update</value></data>
+  <data name="BoosterExternal" xml:space="preserve"><value>Buka situs web resmi? Produk eksternal ini menyertakan penawaran promosi.</value></data>
+  <data name="DriverInventoryUnavailable" xml:space="preserve"><value>Inventaris WinGet tidak tersedia.</value></data>
+  <data name="DriverInstallUnverified" xml:space="preserve"><value>Pemasangan tidak dapat diverifikasi.</value></data>
+  <data name="DriverOpenManually" xml:space="preserve"><value>Buka {0} dari Start atau folder pemasangannya. Tidak ditemukan peluncur terdaftar yang unik.</value></data>
+  <data name="UsbTopologyTitle" xml:space="preserve"><value>Topologi USB</value></data>
+  <data name="UsbExport" xml:space="preserve"><value>Ekspor diagnostik USB</value></data>
+  <data name="UsbControllerCountLabel" xml:space="preserve"><value>Kontroler USB Windows</value></data>
+  <data name="UsbTopologySummary" xml:space="preserve"><value>Tiap kotak adalah satu konektor: bagian USB 2 dan USB 3-nya digabung jika driver hub melaporkannya. Sambungan ke CPU atau chipset disimpulkan dari data perangkat PCI; posisinya seperti yang dinyatakan motherboard.</value></data>
+  <data name="UsbSelectionHint" xml:space="preserve"><value>Pilih perangkat untuk melihat kecepatan yang dinegosiasikan dan status tautannya.</value></data>
+  <data name="CompanionPorts" xml:space="preserve"><value>Port {0} + {1}</value></data>
+  <data name="UsbDeclaredLocation" xml:space="preserve"><value>Posisi yang dinyatakan motherboard: {0}</value></data>
+  <data name="UsbPortInternal" xml:space="preserve"><value>Port internal (tidak dapat disambung pengguna)</value></data>
+  <data name="UsbTypeC" xml:space="preserve"><value>Konektor USB-C</value></data>
+  <data name="UsbPanelBack" xml:space="preserve"><value>belakang</value></data>
+  <data name="UsbPanelFront" xml:space="preserve"><value>depan</value></data>
+  <data name="UsbPanelTop" xml:space="preserve"><value>atas</value></data>
+  <data name="UsbPanelBottom" xml:space="preserve"><value>bawah</value></data>
+  <data name="UsbPanelLeft" xml:space="preserve"><value>kiri</value></data>
+  <data name="UsbPanelRight" xml:space="preserve"><value>kanan</value></data>
+  <data name="UsbDeclaredPolling" xml:space="preserve"><value>Polling rate yang dinyatakan: {0} Hz (interval {1} µs, dari deskriptor perangkat, tidak diukur)</value></data>
+  <data name="UsbAudioVideo" xml:space="preserve"><value>Perangkat audio/video (dari kelas perangkat Windows-nya)</value></data>
+  <data name="UsbMaxPower" xml:space="preserve"><value>Arus maksimum yang diminta: {0} mA (dinyatakan perangkat, bukan konsumsinya)</value></data>
+  <data name="UsbRecommended" xml:space="preserve"><value>Disarankan</value></data>
+  <data name="UsbRecommendedReason" xml:space="preserve"><value>Port kosong yang disarankan. {0}; {1} perangkat audio/video pada kontroler yang sama. Sambungan disimpulkan: tidak ada janji penurunan latensi.</value></data>
+  <data name="UsbTreeView" xml:space="preserve"><value>Tampilan pohon</value></data>
+  <data name="UsbAllPorts" xml:space="preserve"><value>Tampilkan semua port</value></data>
+  <data name="UsbBehindHub" xml:space="preserve"><value>Di balik hub</value></data>
+  <data name="UsbInferredShort" xml:space="preserve"><value>{0} (disimpulkan)</value></data>
+  <data name="UsbInternalShort" xml:space="preserve"><value>Internal</value></data>
+  <data name="UsbLocationShort" xml:space="preserve"><value>{0} (dinyatakan)</value></data>
+  <data name="UsbPollingShort" xml:space="preserve"><value>{0} Hz dinyatakan</value></data>
+  <data name="UsbAudioVideoShort" xml:space="preserve"><value>Audio/video</value></data>
+  <data name="UsbMaxPowerShort" xml:space="preserve"><value>maks {0} mA</value></data>
+  <data name="UsbHighlightRecommended" xml:space="preserve"><value>Sorot port yang disarankan</value></data>
+  <data name="LogicalPort" xml:space="preserve"><value>Port logis {0}</value></data>
+  <data name="EmptyPort" xml:space="preserve"><value>Kosong</value></data>
+  <data name="UnknownUsbPath" xml:space="preserve"><value>Induk tidak tersedia</value></data>
+  <data name="UsbInferredAttachment" xml:space="preserve"><value>{0} (disimpulkan dari data perangkat PCI)</value></data>
+  <data name="UsbIdentify" xml:space="preserve"><value>Kenali konektor</value></data>
+  <data name="UsbCancelIdentify" xml:space="preserve"><value>Batalkan pengenalan</value></data>
+  <data name="UsbConnectorName" xml:space="preserve"><value>Nama konektor</value></data>
+  <data name="UsbConfirmConnector" xml:space="preserve"><value>Konfirmasi konektor</value></data>
+  <data name="UsbForgetConnector" xml:space="preserve"><value>Hapus nama</value></data>
+  <data name="UsbMappingHint" xml:space="preserve"><value>Kenali konektor fisik, atau pilih port logis yang sudah Anda lacak. USB 2 dan USB 3 mungkin menampilkan port logis terpisah.</value></data>
+  <data name="UsbConnectOne" xml:space="preserve"><value>Colokkan satu perangkat ke konektor lalu tunggu pemindaian, atau pilih Pindai. Jika beberapa port berubah, cabut perangkat uji dan mulai lagi.</value></data>
+  <data name="UsbConnectorDetected" xml:space="preserve"><value>Terdeteksi {0} · {1}. Beri nama konektor fisik untuk mengonfirmasinya.</value></data>
+  <data name="UsbConnectorNameRequired" xml:space="preserve"><value>Masukkan nama konektor.</value></data>
+  <data name="UsbConnectorConfirmed" xml:space="preserve"><value>Konektor disimpan di PC ini.</value></data>
+  <data name="UsbConnectorForgotten" xml:space="preserve"><value>Nama konektor dihapus.</value></data>
+  <data name="UsbPortError" xml:space="preserve"><value>Kesalahan koneksi</value></data>
+  <data name="DriverProblemsTab" xml:space="preserve"><value>Masalah perangkat</value></data>
+  <data name="DriverStoreTab" xml:space="preserve"><value>Penyimpanan driver</value></data>
+  <data name="DriverHardwareIds" xml:space="preserve"><value>ID perangkat keras</value></data>
+  <data name="DriverStatusColumn" xml:space="preserve"><value>Status</value></data>
+  <data name="DriverOpenTool" xml:space="preserve"><value>Buka</value></data>
+  <data name="DriverInstallAndOpen" xml:space="preserve"><value>Pasang dan buka</value></data>
+  <data name="PresetStandard" xml:space="preserve"><value>Standard</value></data>
+  <data name="PresetGaming" xml:space="preserve"><value>Gaming</value></data>
+  <data name="PresetLabel" xml:space="preserve"><value>Preset nonaktifkan</value></data>
+  <data name="PresetHint" xml:space="preserve"><value>Standard hanya menyarankan perangkat yang jelas tidak dipakai. Gaming juga menyarankan kartu jaringan tanpa kabel dan fungsi audio yang tidak Anda pakai.</value></data>
+  <data name="UndoLast" xml:space="preserve"><value>Urungkan penonaktifan terakhir</value></data>
+  <data name="UndoLastHint" xml:space="preserve"><value>Menyalakan lagi yang dimatikan oleh eksekusi "Nonaktifkan yang tak dipakai" terakhir, meskipun berhenti di tengah atau sebelum mulai ulang.</value></data>
+  <data name="UndoLastConfirm" xml:space="preserve"><value>Aktifkan lagi perangkat yang dimatikan pada penonaktifan terakhir?</value></data>
+  <data name="PlanExcludedState" xml:space="preserve"><value>Tidak dalam keadaan berfungsi.</value></data>
+  <data name="PlanExcludedAvoid" xml:space="preserve"><value>Menonaktifkannya tidak disarankan.</value></data>
+  <data name="PlanExcludedClass" xml:space="preserve"><value>Kelas perangkat inti: tidak pernah ditawarkan.</value></data>
+  <data name="PlanExcludedProtected" xml:space="preserve"><value>Penyimpanan, input, koneksi jaringan, atau audio yang dipilih bergantung padanya.</value></data>
+  <data name="CautionRemoteSession" xml:space="preserve"><value>Anda berada dalam sesi Remote Desktop: menonaktifkannya dapat memutus sesi.</value></data>
+  <data name="CautionNicBound" xml:space="preserve"><value>Sakelar atau bridge virtual memakai kartu ini (Hyper-V, mesin virtual).</value></data>
+  <data name="CautionCable" xml:space="preserve"><value>Kabel yang dicolokkan nanti tidak akan berfungsi sampai Anda mengaktifkan lagi kartunya.</value></data>
+  <data name="PlanExcludedAudioDefault" xml:space="preserve"><value>Default Windows yang aktif memakai perangkat audio ini. Ubah default di pengaturan Suara Windows agar perangkat memenuhi syarat.</value></data>
+  <data name="OpenSoundSettings" xml:space="preserve"><value>Buka pengaturan Suara Windows</value></data>
+  <data name="SoundEnhancementsHint" xml:space="preserve"><value>Untuk mematikan peningkatan audio jika tersedia, pilih output atau mikrofon di pengaturan Suara Windows. Ini dapat memengaruhi peredam gema dan peredam bising.</value></data>
+  <data name="AudioPairTitle" xml:space="preserve"><value>Audio yang dipertahankan</value></data>
+  <data name="AudioPairMessage" xml:space="preserve"><value>Pilih perangkat pemutaran dan mikrofon yang Anda pakai. Fungsi audio yang tidak melayani keduanya dapat dinonaktifkan.</value></data>
+  <data name="AudioPairOutput" xml:space="preserve"><value>Pemutaran</value></data>
+  <data name="AudioPairMic" xml:space="preserve"><value>Perekaman</value></data>
+  <data name="AudioPairNone" xml:space="preserve"><value>tidak ada</value></data>
+  <data name="AudioPairUnknown" xml:space="preserve"><value>Windows tidak dapat melaporkan perangkat audio, jadi tidak ada fungsi audio yang disentuh.</value></data>
+  <data name="AudioPairConfirm" xml:space="preserve"><value>Konfirmasi</value></data>
+  <data name="AudioPairSkip" xml:space="preserve"><value>Lewati audio</value></data>
+  <data name="BusIntegrated" xml:space="preserve"><value>Terintegrasi</value></data>
+  <data name="UnusedHeader" xml:space="preserve"><value>Preset {0} · Pemutaran: {1} · Perekaman: {2}</value></data>
+  <data name="UnusedAudioSkipped" xml:space="preserve"><value>Audio dilewati: tidak ada fungsi audio yang disentuh.</value></data>
+  <data name="UnusedRecommended" xml:space="preserve"><value>Disarankan ({0})</value></data>
+  <data name="UnusedReview" xml:space="preserve"><value>Perlu ditinjau ({0})</value></data>
+  <data name="UnusedChangeAudio" xml:space="preserve"><value>Ubah audio</value></data>
+  <data name="UnusedDisableSelected" xml:space="preserve"><value>Nonaktifkan yang dipilih ({0})</value></data>
+  <data name="OutcomeChanged" xml:space="preserve"><value>Selesai ({0}):</value></data>
+  <data name="OutcomeRestart" xml:space="preserve"><value>Selesai, perlu mulai ulang ({0}):</value></data>
+  <data name="OutcomeSkipped" xml:space="preserve"><value>Dilewati ({0}):</value></data>
+  <data name="OutcomeFailed" xml:space="preserve"><value>Gagal ({0}):</value></data>
+  <data name="OutcomeInterrupted" xml:space="preserve"><value>Belum dijangkau, keadaan tidak diketahui ({0}):</value></data>
+  <data name="OutcomePending" xml:space="preserve"><value>Akan dicoba lagi saat perangkat kembali ({0}):</value></data>
+  <data name="OutcomeAlready" xml:space="preserve"><value>sudah nonaktif</value></data>
+  <data name="OutcomeStateChanged" xml:space="preserve"><value>keadaannya berubah sejak pratinjau</value></data>
+  <data name="OperationNotRun" xml:space="preserve"><value>Tidak ada yang diubah: {0}</value></data>
+  <data name="RestartNotice" xml:space="preserve"><value>Mulai ulang Windows untuk menyelesaikan perubahan pada: {0}</value></data>
+  <data name="VerifyOk" xml:space="preserve"><value>Setelah mulai ulang, perubahan perangkat terakhir sudah berlaku.</value></data>
+  <data name="VerifyBad" xml:space="preserve"><value>Setelah mulai ulang, perangkat ini tidak sesuai harapan: {0}</value></data>
+  <data name="CheckDiagnosticServices" xml:space="preserve"><value>Layanan diagnostik</value></data>
+  <data name="CheckDiagnosticServicesExplain" xml:space="preserve"><value>Layanan diagnostik yang dinonaktifkan dapat mencegah Windows memecahkan masalah perangkat atau jaringan.</value></data>
+  <data name="CheckSystemEventLogging" xml:space="preserve"><value>Pencatatan peristiwa sistem</value></data>
+  <data name="CheckSystemEventLoggingExplain" xml:space="preserve"><value>Sesi log peristiwa yang dinonaktifkan dapat menyisakan celah dalam catatan untuk mendiagnosis kegagalan atau menyelidiki insiden.</value></data>
+  <data name="InventoryStorage" xml:space="preserve"><value>Drive sistem</value></data>
+  <data name="InventoryGraphics" xml:space="preserve"><value>Grafis</value></data>
+  <data name="InventoryApps" xml:space="preserve"><value>Aplikasi Windows</value></data>
+  <data name="InventoryRefresh" xml:space="preserve"><value>Pindai</value></data>
+  <data name="InventoryCompress" xml:space="preserve"><value>Kompres Windows</value></data>
+  <data name="InventoryDecompress" xml:space="preserve"><value>Dekompres Windows</value></data>
+  <data name="InventoryProvisioned" xml:space="preserve"><value>Aplikasi yang disiapkan untuk pengguna baru</value></data>
+  <data name="InventorySelectedApp" xml:space="preserve"><value>Buka pengaturan aplikasi terpilih</value></data>
+  <data name="InventoryCurrentUser" xml:space="preserve"><value>Aplikasi untuk pengguna saat ini</value></data>
+  <data name="InventoryReport" xml:space="preserve"><value>Hasil pemindaian</value></data>
+  <data name="InventoryStorageDescription" xml:space="preserve"><value>Periksa CompactOS, ruang kosong, notifikasi TRIM, dan penyimpanan cadangan pada drive Windows. Pemindaian penuh memerlukan akses administrator.</value></data>
+  <data name="InventoryGraphicsDescription" xml:space="preserve"><value>Lihat adapter grafis yang terdeteksi Windows. Di pengaturan Grafis, pilih aplikasi untuk memilih GPU-nya atau menyesuaikan optimasi berjendela.</value></data>
+  <data name="InventoryAppsDescription" xml:space="preserve"><value>Kelola aplikasi paket untuk akun Anda. Tahan Ctrl atau Shift untuk memilih beberapa aplikasi yang didukung. Aplikasi yang disediakan ditampilkan terpisah.</value></data>
+  <data name="InventoryGraphicsSettings" xml:space="preserve"><value>Buka pengaturan grafis Windows</value></data>
+  <data name="InventoryAppsSettings" xml:space="preserve"><value>Buka aplikasi terpasang</value></data>
+  <data name="InventoryProvisionedHint" xml:space="preserve"><value>Pilih tombol di atas untuk memindai paket yang disiapkan bagi akun baru. Pemindaian ini memerlukan akses administrator.</value></data>
+  <data name="InventoryEmpty" xml:space="preserve"><value>Tidak ada item ditemukan.</value></data>
+  <data name="InventoryDiskSpace" xml:space="preserve"><value>{0}  ·  {1:N1} GiB kosong dari {2:N1} GiB</value></data>
+  <data name="InventoryTrim" xml:space="preserve"><value>Kebijakan notifikasi TRIM</value></data>
+  <data name="InventoryReserved" xml:space="preserve"><value>Penyimpanan cadangan</value></data>
+  <data name="InventoryCompressConfirm" xml:space="preserve"><value>Aktifkan CompactOS untuk menghemat ruang dengan mengompres file sistem Windows. Operasi ini mungkin memakan waktu.</value></data>
+  <data name="InventoryDecompressConfirm" xml:space="preserve"><value>Matikan CompactOS untuk mendekompres file sistem Windows. Pastikan drive sistem punya cukup ruang kosong.</value></data>
+  <data name="InventoryAppProtected" xml:space="preserve"><value>Dilindungi</value></data>
+  <data name="InventoryAppScope" xml:space="preserve"><value>Mencopot di pengaturan Windows memengaruhi akun ini. Pemasangan ulang bergantung pada sumber paket, seperti Microsoft Store atau organisasi Anda.</value></data>
+  <data name="InventoryLoading" xml:space="preserve"><value>Membaca konfigurasi Windows…</value></data>
+  <data name="InventoryAppReady" xml:space="preserve"><value>Mendukung penghapusan</value></data>
+  <data name="InventoryAppUseSettings" xml:space="preserve"><value>Kelola di Pengaturan Windows</value></data>
+  <data name="InventoryAppLocalAvailable" xml:space="preserve"><value>Tidak terpasang · Pemulihan lokal tersedia</value></data>
+  <data name="InventoryAppStoreAvailable" xml:space="preserve"><value>Tidak terpasang · Lihat Microsoft Store</value></data>
+  <data name="InventoryAppRemove" xml:space="preserve"><value>Hapus aplikasi terpilih</value></data>
+  <data name="InventoryAppRemoveConfirm" xml:space="preserve"><value>Hapus aplikasi ini dari {0}? Data lokal aplikasi mungkin hilang.
+
+{1}</value></data>
+  <data name="InventoryAppRestore" xml:space="preserve"><value>Pulihkan aplikasi lokal</value></data>
+  <data name="InventoryAppStore" xml:space="preserve"><value>Buka di Microsoft Store</value></data>
+  <data name="InventoryAppRemoved" xml:space="preserve"><value>Dihapus</value></data>
+  <data name="InventoryAppRestored" xml:space="preserve"><value>Dipulihkan</value></data>
+  <data name="InventoryAppNotCompleted" xml:space="preserve"><value>Perubahan tidak dapat diselesaikan</value></data>
+  <data name="InventoryAppImpactNews" xml:space="preserve"><value>Anda kehilangan akses ke aplikasi MSN News dan feed-nya.</value></data>
+  <data name="InventoryAppImpactWeather" xml:space="preserve"><value>Anda kehilangan prakiraan cuaca dan lokasi tersimpan di aplikasi MSN Weather.</value></data>
+  <data name="InventoryAppImpactSolitaire" xml:space="preserve"><value>Anda kehilangan akses ke game dan tantangan dalam koleksi ini.</value></data>
+  <data name="InventoryAppImpactFeedback" xml:space="preserve"><value>Anda kehilangan aplikasi untuk mengirim dan mengikuti umpan balik Windows.</value></data>
+  <data name="InventoryAppReinstallHint" xml:space="preserve"><value>Anda dapat memasang lagi aplikasi ini dari Microsoft Store lewat daftar aplikasi di TweakHub.</value></data>
+</root>

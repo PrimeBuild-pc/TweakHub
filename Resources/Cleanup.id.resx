@@ -1,0 +1,83 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Pembersihan</value></data>
+  <data name="Scan" xml:space="preserve"><value>Pemindaian cepat</value></data>
+  <data name="CleanSelected" xml:space="preserve"><value>Bersihkan yang dipilih</value></data>
+  <data name="PreviewCleanup" xml:space="preserve"><value>Pratinjau pembersihan</value></data>
+  <data name="PreviewItems" xml:space="preserve"><value>Item yang dipilih untuk dihapus</value></data>
+  <data name="PreviewExcluded" xml:space="preserve"><value>Dikecualikan dari perkiraan dan pembersihan ({0}).</value></data>
+  <data name="StorageRecommendations" xml:space="preserve"><value>Saran pembersihan</value></data>
+  <data name="SavePreferences" xml:space="preserve"><value>Simpan pilihan</value></data>
+  <data name="Components" xml:space="preserve"><value>Penyimpanan komponen Windows</value></data>
+  <data name="ComponentHint" xml:space="preserve"><value>Analisis penyimpanan komponen secara terpisah. Pembersihan bisa lebih lama dan langsung menghapus versi komponen yang sudah digantikan, tanpa masa tenggang tugas terjadwal. Memerlukan persetujuan administrator.</value></data>
+  <data name="Analyze" xml:space="preserve"><value>Analisis sebagai administrator</value></data>
+  <data name="CleanComponents" xml:space="preserve"><value>Bersihkan komponen</value></data>
+  <data name="OriginalOutput" xml:space="preserve"><value>Output DISM asli</value></data>
+  <data name="Review" xml:space="preserve"><value>Pemindaian selesai. Periksa pilihan Anda.</value></data>
+  <data name="ScanCanceled" xml:space="preserve"><value>Pemindaian dibatalkan. Jalankan pemindaian baru untuk membersihkan.</value></data>
+  <data name="ConfirmClean" xml:space="preserve"><value>Konfirmasi untuk menghapus item ini secara permanen. File yang berubah setelah pemindaian akan dilewati.</value></data>
+  <data name="Cleaning" xml:space="preserve"><value>Membersihkan kategori terpilih…</value></data>
+  <data name="CleanFinished" xml:space="preserve"><value>Pembersihan selesai. Jalankan pemindaian baru sebelum membersihkan lagi.</value></data>
+  <data name="AnalyzeAgain" xml:space="preserve"><value>Jalankan analisis komponen baru sebelum membersihkan.</value></data>
+  <data name="ConfirmComponents" xml:space="preserve"><value>Jalankan pembersihan komponen DISM sekarang? Versi komponen yang digantikan akan langsung dihapus.</value></data>
+  <data name="Servicing" xml:space="preserve"><value>Menunggu DISM selesai…</value></data>
+  <data name="AnalysisResult" xml:space="preserve"><value>Windows menyarankan pembersihan: {0}. Jumlah paket yang dapat dibebaskan: {1}.</value></data>
+  <data name="SettingsUnavailable" xml:space="preserve"><value>Windows tidak dapat membuka saran pembersihan di perangkat ini.</value></data>
+  <data name="PreferencesSaved" xml:space="preserve"><value>Preferensi kategori disimpan.</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Tidak tersedia</value></data>
+  <data name="CacheEstimate" xml:space="preserve"><value>Windows mengelola cache Delivery Optimization. Jumlah ruang disk yang bisa dibebaskan tidak diketahui.</value></data>
+  <data name="ExecutionResult" xml:space="preserve"><value>{0}. Selesai: {1:N0}. Dilewati: {2:N0}. Gagal: {3:N0}.</value></data>
+  <data name="Reason" xml:space="preserve"><value>{0:N0} {1}</value></data>
+  <data name="SpaceChange" xml:space="preserve"><value>Perubahan ruang kosong: {0}</value></data>
+  <data name="Unexpected" xml:space="preserve"><value>Hasil tak terduga atau tidak terbaca.</value></data>
+  <data name="UserTemp" xml:space="preserve"><value>File sementara Anda</value></data>
+  <data name="UserTempHint" xml:space="preserve"><value>Direktori Temp lokal yang dikenal untuk pengguna yang masuk. Mempertahankan file terbaru dan log diagnostik yang dikenali.</value></data>
+  <data name="WindowsTemp" xml:space="preserve"><value>File sementara Windows</value></data>
+  <data name="WindowsTempHint" xml:space="preserve"><value>File Temp Windows yang terakhir diubah setidaknya satu hari lalu. Hanya item yang dapat diakses sesi ini yang dipertimbangkan.</value></data>
+  <data name="DeliveryOptimization" xml:space="preserve"><value>Cache Delivery Optimization</value></data>
+  <data name="DeliveryOptimizationHint" xml:space="preserve"><value>Entri cache yang selesai dan tidak disematkan, yang dikenali Windows. Penghapusan memerlukan persetujuan administrator.</value></data>
+  <data name="ShaderCache" xml:space="preserve"><value>Cache shader DirectX dan GPU</value></data>
+  <data name="ShaderCacheHint" xml:space="preserve"><value>Pembersihan cache opsional. Game atau aplikasi grafis mungkin tersendat sebentar saat membangun ulang shader.</value></data>
+  <data name="Completed" xml:space="preserve"><value>Selesai</value></data>
+  <data name="Skipped" xml:space="preserve"><value>Dilewati</value></data>
+  <data name="Failed" xml:space="preserve"><value>Gagal</value></data>
+  <data name="RestartRequired" xml:space="preserve"><value>Perlu Mulai Ulang</value></data>
+  <data name="NoRestart" xml:space="preserve"><value>Tidak perlu mulai ulang.</value></data>
+  <data name="NoFreeSpace" xml:space="preserve"><value>Windows tidak melaporkan ruang kosong.</value></data>
+  <data name="Missing" xml:space="preserve"><value>lokasi atau entri yang hilang</value></data>
+  <data name="Inaccessible" xml:space="preserve"><value>lokasi atau entri yang tidak dapat diakses</value></data>
+  <data name="Unsafe" xml:space="preserve"><value>lokasi atau entri yang tertaut, dialihkan, atau tidak didukung</value></data>
+  <data name="RecentOrProtected" xml:space="preserve"><value>entri terbaru atau dilindungi</value></data>
+  <data name="Locked" xml:space="preserve"><value>lokasi atau entri yang sedang dipakai</value></data>
+  <data name="Changed" xml:space="preserve"><value>entri yang berubah sejak pratinjau</value></data>
+  <data name="IdentityChanged" xml:space="preserve"><value>Pengguna asli atau jalur yang diizinkan tidak dapat diverifikasi. Jalankan pemindaian baru.</value></data>
+  <data name="NoPreview" xml:space="preserve"><value>Tidak ada entri cache terverifikasi untuk dibersihkan.</value></data>
+  <data name="ElevationDeclined" xml:space="preserve"><value>Persetujuan administrator ditolak.</value></data>
+  <data name="CacheFailed" xml:space="preserve"><value>Windows tidak mengonfirmasi pembersihan cache.</value></data>
+  <data name="ServicingBusy" xml:space="preserve"><value>Servis komponen Windows sedang berlangsung.</value></data>
+  <data name="ComponentVerificationFailed" xml:space="preserve"><value>Pembersihan sudah berjalan, tetapi DISM tidak dapat memverifikasi penyimpanan komponen sesudahnya. Jalankan Analisis lagi untuk memeriksa hasilnya.</value></data>
+  <data name="Disks" xml:space="preserve"><value>Disk lokal</value></data>
+  <data name="ReadingDisks" xml:space="preserve"><value>Membaca ruang disk…</value></data>
+  <data name="DiskUsage" xml:space="preserve"><value>{0} terpakai · {1} kosong · {2} total</value></data>
+  <data name="SpaceChangeHint" xml:space="preserve"><value>Perubahan ruang kosong selama pembersihan, termasuk aktivitas aplikasi lain.</value></data>
+  <data name="Presets" xml:space="preserve"><value>Preset</value></data>
+  <data name="PresetTemp" xml:space="preserve"><value>File sementara</value></data>
+  <data name="PresetShaders" xml:space="preserve"><value>Cache shader</value></data>
+  <data name="PresetAll" xml:space="preserve"><value>Semua kategori</value></data>
+  <data name="PresetSaved" xml:space="preserve"><value>Pilihan tersimpan</value></data>
+  <data name="Categories" xml:space="preserve"><value>Kategori</value></data>
+  <data name="Details" xml:space="preserve"><value>Detail</value></data>
+  <data name="Tools" xml:space="preserve"><value>Alat Windows</value></data>
+  <data name="Ready" xml:space="preserve"><value>Pindai untuk menemukan file dan cache yang dapat dihapus.</value></data>
+  <data name="ScanProgress" xml:space="preserve"><value>Memindai · {0}/{1} kategori</value></data>
+  <data name="Candidates" xml:space="preserve"><value>{0:N0} kandidat</value></data>
+  <data name="SelectionSize" xml:space="preserve"><value>Dipilih · {0}</value></data>
+  <data name="SelectionSummary" xml:space="preserve"><value>Dipilih · perkiraan {0} · {1:N0} item</value></data>
+  <data name="SelectionSummaryUnknown" xml:space="preserve"><value>Dipilih · perkiraan ruang tidak tersedia · {0:N0} item</value></data>
+  <data name="SelectionPartial" xml:space="preserve"><value>Dipilih · {0} · perkiraan sebagian · {1:N0} item</value></data>
+  <data name="EstimateHint" xml:space="preserve"><value>Perkiraan menjumlahkan ukuran file. Ruang yang dibebaskan Windows bisa berbeda.</value></data>
+</root>

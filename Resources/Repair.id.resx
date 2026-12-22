@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Perbaikan</value></data>
+  <data name="Description" xml:space="preserve"><value>Diagnostik Windows hanya-baca untuk memori kernel.</value></data>
+  <data name="Overview" xml:space="preserve"><value>Ikhtisar memori</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Segarkan cuplikan</value></data>
+  <data name="Snapshot" xml:space="preserve"><value>Nonpaged pool {0:N1} MiB · Paged pool {1:N1} MiB · Tersedia {2:N1} MiB · Commit {3:N1} / {4:N1} MiB ({5:N1}%)</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>Tidak tersedia (kesalahan Windows {0})</value></data>
+  <data name="Session" xml:space="preserve"><value>Perekaman kernel pool</value></data>
+  <data name="Instructions" xml:space="preserve"><value>Mulai saat PC idle. Pilih Mulai beban kerja tepat sebelum mereproduksi gejala, lalu pilih Kembali ke idle di akhir beban kerja. Biarkan PC idle setidaknya satu menit sebelum berhenti. Perekaman berakhir otomatis setelah 30 menit atau saat Anda meninggalkan halaman ini. Ulangi dengan beban kerja yang sama untuk membandingkan hasil.</value></data>
+  <data name="Start" xml:space="preserve"><value>Mulai merekam</value></data>
+  <data name="Mark" xml:space="preserve"><value>Tandai gejala</value></data>
+  <data name="Stop" xml:space="preserve"><value>Selesai dan nilai</value></data>
+  <data name="BeginLoad" xml:space="preserve"><value>Mulai beban kerja</value></data>
+  <data name="BeginIdle" xml:space="preserve"><value>Kembali ke idle</value></data>
+  <data name="Minimum" xml:space="preserve"><value>{0} · setidaknya {1:N0} dtk tersisa</value></data>
+  <data name="Baseline" xml:space="preserve"><value>Garis dasar idle</value></data>
+  <data name="Workload" xml:space="preserve"><value>Beban kerja</value></data>
+  <data name="Recovery" xml:space="preserve"><value>Idle setelah beban kerja</value></data>
+  <data name="Symptom" xml:space="preserve"><value>Gejala ditandai</value></data>
+  <data name="Coverage" xml:space="preserve"><value>Sampel memori terkumpul {0} / {1}</value></data>
+  <data name="Timeline" xml:space="preserve"><value>Linimasa memori</value></data>
+  <data name="Time" xml:space="preserve"><value>Berlalu</value></data>
+  <data name="Phase" xml:space="preserve"><value>Fase</value></data>
+  <data name="Nonpaged" xml:space="preserve"><value>Nonpaged (MiB)</value></data>
+  <data name="Paged" xml:space="preserve"><value>Paged (MiB)</value></data>
+  <data name="Available" xml:space="preserve"><value>Tersedia (MiB)</value></data>
+  <data name="Commit" xml:space="preserve"><value>Commit (%)</value></data>
+  <data name="NoGrowth" xml:space="preserve"><value>Tidak teramati pertumbuhan nonpaged pool yang berkelanjutan dalam sesi ini.</value></data>
+  <data name="SuspectedGrowth" xml:space="preserve"><value>Diduga ada pertumbuhan nonpaged pool. Naik berulang kali saat dibebani dan tetap tinggi saat idle. Penyebabnya belum diketahui. Bandingkan tag dengan PoolMon.</value></data>
+  <data name="Inconclusive" xml:space="preserve"><value>Tren tidak meyakinkan. Ulangi dengan beban kerja yang sama, garis dasar stabil, dan periode idle lebih lama.</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>Tren tidak diperiksa. Sebuah fase terlalu pendek, sampel gagal, atau ada celah pengambilan sampel.</value></data>
+  <data name="Evidence" xml:space="preserve"><value>Garis dasar idle {0:N1} MiB · Perubahan setelah beban kerja {1:+0.0;-0.0;0.0} MiB</value></data>
+  <data name="Previous" xml:space="preserve"><value>Rekaman sebelumnya dalam sesi aplikasi ini ({0:g}) · Perubahan pool {2:+0.0;-0.0;0.0} MiB. {1}</value></data>
+  <data name="Tools" xml:space="preserve"><value>Alat pemecahan masalah Microsoft</value></data>
+  <data name="PoolMonGuide" xml:space="preserve"><value> — Bandingkan byte tag, alokasi, dan pembebasan saat dibebani dan saat idle. Tag saja tidak mengidentifikasi driver.</value></data>
+  <data name="RamMapGuide" xml:space="preserve"><value> — Bandingkan cuplikan memori fisik dari beban kerja dan periode idle yang sama.</value></data>
+  <data name="WprGuide" xml:space="preserve"><value> — Jika tag ambigu, rekam trace Pool usage singkat dan periksa tumpukan alokasi di WPA. Simpan trace secara lokal.</value></data>
+  <data name="LinkError" xml:space="preserve"><value>Tidak dapat membuka dokumentasi Microsoft. {0}</value></data>
+  <data name="DeviceTitle" xml:space="preserve"><value>Perangkat dan interrupt</value></data>
+  <data name="DeviceInstructions" xml:space="preserve"><value>Rekam tangkapan singkat sambil mereproduksi putus suara atau stutter. Tandai saat terjadi untuk membandingkannya dengan sampel CPU dan peristiwa perangkat di log System. Tiap sampel menampilkan CPU dengan gabungan waktu DPC dan ISR tertinggi. Tangkapan tidak dapat mengenali driver mana yang menyebabkan lonjakan.</value></data>
+  <data name="DeviceStart" xml:space="preserve"><value>Mulai tangkapan perangkat</value></data>
+  <data name="DeviceCapturing" xml:space="preserve"><value>Merekam. Reproduksi gejala dan tandai saat terjadi.</value></data>
+  <data name="DeviceCancelled" xml:space="preserve"><value>Tangkapan dibatalkan.</value></data>
+  <data name="DeviceFailed" xml:space="preserve"><value>Tangkapan tidak tersedia. Coba lagi jika penghitung performa Windows dan log System tersedia.</value></data>
+  <data name="DeviceMarked" xml:space="preserve"><value>Merekam · {0} penanda gejala</value></data>
+  <data name="DeviceObservation" xml:space="preserve"><value>Pengamatan</value></data>
+  <data name="DeviceCoverage" xml:space="preserve"><value>Sampel CPU: {0}/{1} · {2}</value></data>
+  <data name="DeviceEventCount" xml:space="preserve"><value>Peristiwa perangkat: {0}</value></data>
+  <data name="DeviceEventLimit" xml:space="preserve"><value>Peristiwa perangkat: menampilkan {0} terbaru</value></data>
+  <data name="DeviceEventUnavailable" xml:space="preserve"><value>Log System tidak diperiksa</value></data>
+  <data name="DeviceCounters" xml:space="preserve"><value>CPU {0} · Waktu DPC {1}% · Waktu interrupt {2}% · Interrupt/dtk {3:N0} · DPC diantrekan/dtk {4:N0}</value></data>
+  <data name="DeviceEvent" xml:space="preserve"><value>Log System · {0} · Peristiwa {1}</value></data>
+</root>
