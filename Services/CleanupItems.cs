@@ -19,6 +19,8 @@ internal sealed record CleanupItem(string Id, CleanupGroup Group, string Name, s
     /// <summary>Bytes per drive root; empty when everything is on the system drive.</summary>
     public IReadOnlyDictionary<string, long> Drives { get; init; } = new Dictionary<string, long>();
     public IReadOnlyList<CleanupEntry> Entries { get; init; } = [];
+    /// <summary>Files removed with the row beyond the ones in <see cref="Entries"/>.</summary>
+    public int Unlisted { get; init; }
     /// <summary>The user picks single entries; otherwise the item is all or nothing.</summary>
     public bool PickEntries { get; init; }
     public bool Preselected { get; init; }
@@ -32,7 +34,7 @@ internal sealed record CleanupItem(string Id, CleanupGroup Group, string Name, s
 /// <summary>Builds the items of the quick scan. Every scan is independent, so results appear as they arrive.</summary>
 internal sealed partial class CleanupScanner(CleanupService service, CleanupScope scope)
 {
-    internal const int ListedPaths = 200;
+    private const int ListedPaths = 200;
 
     internal IEnumerable<Func<CancellationToken, Task<IReadOnlyList<CleanupItem>>>> Scans()
     {
@@ -66,6 +68,7 @@ internal sealed partial class CleanupScanner(CleanupService service, CleanupScop
             Bytes = preview.Cache?.Sum(entry => entry.Bytes) ?? preview.EstimatedBytes,
             Drives = ByDrive(preview.Roots),
             Entries = entries,
+            Unlisted = preview.Cache is null ? Unlisted(preview.Roots) : 0,
             Preselected = !games && !pendingRestart,
             Note = pendingRestart ? L.Get("Cleanup:UpdatePending") : Explain(preview.Counts),
             Clean = pendingRestart || preview.CandidateCount == 0 ? null
@@ -83,6 +86,7 @@ internal sealed partial class CleanupScanner(CleanupService service, CleanupScop
             Bytes = preview.EstimatedBytes,
             Drives = ByDrive(preview.Roots),
             Entries = Listed(preview.Roots),
+            Unlisted = Unlisted(preview.Roots),
             Note = blocked ?? Explain(preview.Counts),
             Clean = blocked is not null || preview.CandidateCount == 0 ? null : Guarded(_ =>
                 stillBlocked?.Invoke() is null
@@ -99,6 +103,9 @@ internal sealed partial class CleanupScanner(CleanupService service, CleanupScop
     private static CleanupEntry[] Listed(IReadOnlyList<CleanupRoot> roots) => roots.SelectMany(root => root.Files)
         .OrderByDescending(file => file.Stamp.Length).Take(ListedPaths)
         .Select(file => new CleanupEntry(file.Path, file.Stamp.Length)).ToArray();
+
+    private static int Unlisted(IReadOnlyList<CleanupRoot> roots) =>
+        Math.Max(0, roots.Sum(root => root.Files.Count) - ListedPaths);
 
     /// <summary>Only what the user can act on: files too recent to touch are normal and not listed.</summary>
     private static string? Explain(CleanupCounts counts)

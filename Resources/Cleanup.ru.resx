@@ -30,7 +30,7 @@
   <data name="DeliveryOptimization" xml:space="preserve"><value>Кэш оптимизации доставки</value></data>
   <data name="DeliveryOptimizationHint" xml:space="preserve"><value>Завершённые и незакреплённые записи кэша, определённые Windows. Для удаления требуется разрешение администратора.</value></data>
   <data name="ShaderCache" xml:space="preserve"><value>Кэш шейдеров DirectX и GPU</value></data>
-  <data name="ShaderCacheHint" xml:space="preserve"><value>Необязательная очистка кэша. Игры и графические приложения могут кратковременно подтормаживать, пока шейдеры пересобираются.</value></data>
+  <data name="ShaderCacheHint" xml:space="preserve"><value>Файлы шейдеров DirectX, AMD, NVIDIA, Intel и Steam.</value></data>
   <data name="Completed" xml:space="preserve"><value>Выполнено</value></data>
   <data name="Skipped" xml:space="preserve"><value>Пропущено</value></data>
   <data name="Failed" xml:space="preserve"><value>Ошибка</value></data>
@@ -70,7 +70,7 @@
     <value>Только восстанавливаемый кэш. Файлы cookie, история, пароли и расширения не затрагиваются. В первый раз страницы загружаются чуть медленнее.</value>
   </data>
   <data name="BrowserRunning" xml:space="preserve">
-    <value>{0} запущен. Закройте его и повторите сканирование, чтобы очистить кэш.</value>
+    <value>{0} запущен, возможно в фоне без окон. Отключите в его настройках работу в фоновом режиме и ускоренный запуск или завершите его в диспетчере задач, затем повторите сканирование, чтобы очистить кэш.</value>
   </data>
   <data name="StillRunning" xml:space="preserve">
     <value>Приложение всё ещё запущено</value>
@@ -85,7 +85,7 @@
     <value>Папки сборки в ваших проектах</value>
   </data>
   <data name="ProjectFoldersHint" xml:space="preserve">
-    <value>Папки bin, obj, node_modules и target рядом с файлом проекта, без файлов под контролем git. Восстанавливаются повторной сборкой или установкой.</value>
+    <value>Папки bin, obj, node_modules и target рядом с файлом проекта, без файлов под контролем git. Восстанавливаются повторной сборкой или установкой. Также удаляются данные, сохранённые там вашей программой.</value>
   </data>
   <data name="AgeDays" xml:space="preserve">
     <value>{0} дн. назад</value>
@@ -139,7 +139,7 @@
     <value>Игры тормозят, мерцают или вылетают после обновления драйвера или игры?</value>
   </data>
   <data name="ShaderCardText" xml:space="preserve">
-    <value>Пересоздайте кэш шейдеров. Первый запуск после этого будет медленнее.</value>
+    <value>Первый запуск после этого будет медленнее, пока кэш создаётся заново.</value>
   </data>
   <data name="ShaderRebuild" xml:space="preserve">
     <value>Пересоздать кэш шейдеров</value>
@@ -218,5 +218,8 @@
   </data>
   <data name="ShowFiles" xml:space="preserve">
     <value>Показать файлы ({0})</value>
+  </data>
+  <data name="MoreFiles" xml:space="preserve">
+    <value>и ещё файлов: {0}</value>
   </data>
 </root>

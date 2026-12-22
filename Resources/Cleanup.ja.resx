@@ -30,7 +30,7 @@
   <data name="DeliveryOptimization" xml:space="preserve"><value>配信の最適化のキャッシュ</value></data>
   <data name="DeliveryOptimizationHint" xml:space="preserve"><value>Windows が特定した、完了済みで固定されていないキャッシュ項目。削除には管理者の承認が必要です。</value></data>
   <data name="ShaderCache" xml:space="preserve"><value>DirectX と GPU のシェーダーキャッシュ</value></data>
-  <data name="ShaderCacheHint" xml:space="preserve"><value>任意のキャッシュ削除です。シェーダーの再構築中、ゲームやグラフィックスアプリが一時的にカクつくことがあります。</value></data>
+  <data name="ShaderCacheHint" xml:space="preserve"><value>DirectX、AMD、NVIDIA、Intel、Steam のシェーダー ファイルです。</value></data>
   <data name="Completed" xml:space="preserve"><value>完了</value></data>
   <data name="Skipped" xml:space="preserve"><value>スキップ</value></data>
   <data name="Failed" xml:space="preserve"><value>失敗</value></data>
@@ -70,7 +70,7 @@
     <value>再作成できるキャッシュのみです。Cookie、履歴、パスワード、拡張機能には触れません。初回の読み込みは少し遅くなります。</value>
   </data>
   <data name="BrowserRunning" xml:space="preserve">
-    <value>{0} が実行中です。キャッシュを削除するには、終了してからもう一度スキャンしてください。</value>
+    <value>{0} が実行中です（ウィンドウなしでバックグラウンド実行されている場合があります）。ブラウザーの設定でバックグラウンド実行とスタートアップ ブーストをオフにするか、タスク マネージャーで終了してから、もう一度スキャンしてキャッシュを削除してください。</value>
   </data>
   <data name="StillRunning" xml:space="preserve">
     <value>アプリがまだ実行中です</value>
@@ -85,7 +85,7 @@
     <value>プロジェクトのビルド フォルダー</value>
   </data>
   <data name="ProjectFoldersHint" xml:space="preserve">
-    <value>プロジェクト ファイルの隣にある bin、obj、node_modules、target で、git で追跡されたものがないフォルダーです。再ビルドか再インストールで戻ります。</value>
+    <value>プロジェクト ファイルの隣にある bin、obj、node_modules、target で、git で追跡されたものがないフォルダーです。再ビルドか再インストールで戻ります。プログラムがそこに保存したデータも削除されます。</value>
   </data>
   <data name="AgeDays" xml:space="preserve">
     <value>{0} 日前</value>
@@ -139,7 +139,7 @@
     <value>ドライバーやゲームの更新後に、カクつき、ちらつき、クラッシュが起きますか?</value>
   </data>
   <data name="ShaderCardText" xml:space="preserve">
-    <value>シェーダー キャッシュを再作成します。その後の初回起動は、再作成のため遅くなります。</value>
+    <value>次回の初回起動は、キャッシュの再構築のため遅くなります。</value>
   </data>
   <data name="ShaderRebuild" xml:space="preserve">
     <value>シェーダー キャッシュを再作成</value>
@@ -218,5 +218,8 @@
   </data>
   <data name="ShowFiles" xml:space="preserve">
     <value>ファイルを表示 ({0})</value>
+  </data>
+  <data name="MoreFiles" xml:space="preserve">
+    <value>ほか {0} 個のファイル</value>
   </data>
 </root>

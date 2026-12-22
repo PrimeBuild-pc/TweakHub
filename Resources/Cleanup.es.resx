@@ -30,7 +30,7 @@
   <data name="DeliveryOptimization" xml:space="preserve"><value>Caché de Optimización de distribución</value></data>
   <data name="DeliveryOptimizationHint" xml:space="preserve"><value>Entradas de caché completadas y no fijadas, identificadas por Windows. Eliminarlas requiere aprobación de administrador.</value></data>
   <data name="ShaderCache" xml:space="preserve"><value>Cachés de sombreadores de DirectX y GPU</value></data>
-  <data name="ShaderCacheHint" xml:space="preserve"><value>Limpieza de caché opcional. Los juegos o las apps gráficas pueden dar tirones breves mientras recompilan los sombreadores.</value></data>
+  <data name="ShaderCacheHint" xml:space="preserve"><value>Archivos de sombreadores de DirectX, AMD, NVIDIA, Intel y Steam.</value></data>
   <data name="Completed" xml:space="preserve"><value>Completado</value></data>
   <data name="Skipped" xml:space="preserve"><value>Omitido</value></data>
   <data name="Failed" xml:space="preserve"><value>Con error</value></data>
@@ -70,7 +70,7 @@
     <value>Solo cachés que se regeneran. No se tocan cookies, historial, contraseñas ni extensiones. Las páginas cargan algo más lentas la primera vez.</value>
   </data>
   <data name="BrowserRunning" xml:space="preserve">
-    <value>{0} está abierto. Ciérrelo y vuelva a analizar para limpiar su caché.</value>
+    <value>{0} se está ejecutando, quizá en segundo plano sin ventanas. Desactiva la ejecución en segundo plano y el inicio acelerado en su configuración, o ciérralo desde el Administrador de tareas, y vuelve a analizar para limpiar su caché.</value>
   </data>
   <data name="StillRunning" xml:space="preserve">
     <value>La aplicación sigue abierta</value>
@@ -85,7 +85,7 @@
     <value>Carpetas de compilación de sus proyectos</value>
   </data>
   <data name="ProjectFoldersHint" xml:space="preserve">
-    <value>Carpetas bin, obj, node_modules y target junto a un archivo de proyecto, sin nada controlado por git. Vuelva a compilar o instalar para recuperarlas.</value>
+    <value>Carpetas bin, obj, node_modules y target junto a un archivo de proyecto, sin nada controlado por git. Vuelva a compilar o instalar para recuperarlas. También se eliminan los datos que tu programa haya guardado ahí.</value>
   </data>
   <data name="AgeDays" xml:space="preserve">
     <value>{0} días de antigüedad</value>
@@ -139,7 +139,7 @@
     <value>¿Los juegos se traban, parpadean o se cierran tras actualizar el controlador o el juego?</value>
   </data>
   <data name="ShaderCardText" xml:space="preserve">
-    <value>Reconstruya la caché de sombreadores. El primer inicio después será más lento mientras se genera.</value>
+    <value>El primer inicio posterior será más lento mientras se reconstruye la caché.</value>
   </data>
   <data name="ShaderRebuild" xml:space="preserve">
     <value>Reconstruir caché de sombreadores</value>
@@ -218,5 +218,8 @@
   </data>
   <data name="ShowFiles" xml:space="preserve">
     <value>Ver archivos ({0})</value>
+  </data>
+  <data name="MoreFiles" xml:space="preserve">
+    <value>y {0} archivos más</value>
   </data>
 </root>

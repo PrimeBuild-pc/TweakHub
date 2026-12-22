@@ -30,7 +30,7 @@
   <data name="DeliveryOptimization" xml:space="preserve"><value>Cache di Ottimizzazione recapito</value></data>
   <data name="DeliveryOptimizationHint" xml:space="preserve"><value>Voci di cache completate e non aggiunte alla cache permanente, identificate da Windows. La rimozione richiede l’autorizzazione di un amministratore.</value></data>
   <data name="ShaderCache" xml:space="preserve"><value>Cache shader di DirectX e GPU</value></data>
-  <data name="ShaderCacheHint" xml:space="preserve"><value>Pulizia facoltativa. Giochi e applicazioni grafiche possono avere brevi rallentamenti durante la ricompilazione degli shader.</value></data>
+  <data name="ShaderCacheHint" xml:space="preserve"><value>File shader di DirectX, AMD, NVIDIA, Intel e Steam.</value></data>
   <data name="Completed" xml:space="preserve"><value>Completato</value></data>
   <data name="Skipped" xml:space="preserve"><value>Saltato</value></data>
   <data name="Failed" xml:space="preserve"><value>Non riuscito</value></data>
@@ -70,7 +70,7 @@
     <value>Solo cache che si ricreano. Cookie, cronologia, password ed estensioni non vengono toccati. La prima volta le pagine si caricano un po' più lentamente.</value>
   </data>
   <data name="BrowserRunning" xml:space="preserve">
-    <value>{0} è aperto. Chiudilo e ripeti la scansione per pulire la cache.</value>
+    <value>{0} è in esecuzione, forse in background senza finestre. Disattiva l’esecuzione in background e l’avvio rapido nelle sue impostazioni, oppure chiudilo da Gestione attività, poi ripeti la scansione per pulire la cache.</value>
   </data>
   <data name="StillRunning" xml:space="preserve">
     <value>L'app è ancora aperta</value>
@@ -85,7 +85,7 @@
     <value>Cartelle di build nei tuoi progetti</value>
   </data>
   <data name="ProjectFoldersHint" xml:space="preserve">
-    <value>Cartelle bin, obj, node_modules e target accanto a un file di progetto, senza file tracciati da git. Ricompila o reinstalla per riaverle.</value>
+    <value>Cartelle bin, obj, node_modules e target accanto a un file di progetto, senza file tracciati da git. Ricompila o reinstalla per riaverle. Vengono eliminati anche i dati che il tuo programma vi ha salvato.</value>
   </data>
   <data name="AgeDays" xml:space="preserve">
     <value>{0} giorni fa</value>
@@ -139,7 +139,7 @@
     <value>I giochi scattano, sfarfallano o si chiudono dopo un aggiornamento del driver o del gioco?</value>
   </data>
   <data name="ShaderCardText" xml:space="preserve">
-    <value>Ricrea la cache degli shader. Il primo avvio successivo sarà più lento mentre viene ricostruita.</value>
+    <value>Il primo avvio successivo sarà più lento mentre la cache viene ricostruita.</value>
   </data>
   <data name="ShaderRebuild" xml:space="preserve">
     <value>Ricrea la cache degli shader</value>
@@ -218,5 +218,8 @@
   </data>
   <data name="ShowFiles" xml:space="preserve">
     <value>Mostra file ({0})</value>
+  </data>
+  <data name="MoreFiles" xml:space="preserve">
+    <value>e altri {0} file</value>
   </data>
 </root>

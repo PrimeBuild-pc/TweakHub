@@ -30,7 +30,7 @@
   <data name="DeliveryOptimization" xml:space="preserve"><value>传递优化缓存</value></data>
   <data name="DeliveryOptimizationHint" xml:space="preserve"><value>由 Windows 识别的已完成且未固定的缓存条目。删除需要管理员批准。</value></data>
   <data name="ShaderCache" xml:space="preserve"><value>DirectX 和 GPU 着色器缓存</value></data>
-  <data name="ShaderCacheHint" xml:space="preserve"><value>可选的缓存清理。重建着色器时，游戏或图形应用可能会短暂卡顿。</value></data>
+  <data name="ShaderCacheHint" xml:space="preserve"><value>DirectX、AMD、NVIDIA、Intel 和 Steam 的着色器文件。</value></data>
   <data name="Completed" xml:space="preserve"><value>已完成</value></data>
   <data name="Skipped" xml:space="preserve"><value>已跳过</value></data>
   <data name="Failed" xml:space="preserve"><value>失败</value></data>
@@ -70,7 +70,7 @@
     <value>仅清理可重建的缓存。不会改动 Cookie、历史记录、密码和扩展。首次打开网页会稍慢一些。</value>
   </data>
   <data name="BrowserRunning" xml:space="preserve">
-    <value>{0} 正在运行。请关闭后重新扫描，以清理其缓存。</value>
+    <value>{0} 正在运行，可能在没有窗口的后台运行。请在其设置中关闭后台运行和启动增强，或在任务管理器中结束它，然后重新扫描以清理缓存。</value>
   </data>
   <data name="StillRunning" xml:space="preserve">
     <value>应用仍在运行</value>
@@ -85,7 +85,7 @@
     <value>项目中的构建文件夹</value>
   </data>
   <data name="ProjectFoldersHint" xml:space="preserve">
-    <value>项目文件旁的 bin、obj、node_modules 和 target 文件夹，且不含 git 跟踪的内容。重新构建或安装即可恢复。</value>
+    <value>项目文件旁的 bin、obj、node_modules 和 target 文件夹，且不含 git 跟踪的内容。重新构建或安装即可恢复。程序保存在其中的数据也会被删除。</value>
   </data>
   <data name="AgeDays" xml:space="preserve">
     <value>{0} 天前</value>
@@ -139,7 +139,7 @@
     <value>更新驱动或游戏后出现卡顿、闪烁或崩溃？</value>
   </data>
   <data name="ShaderCardText" xml:space="preserve">
-    <value>重建着色器缓存。之后首次启动时需要重建，会较慢。</value>
+    <value>之后首次启动会较慢，因为需要重建缓存。</value>
   </data>
   <data name="ShaderRebuild" xml:space="preserve">
     <value>重建着色器缓存</value>
@@ -218,5 +218,8 @@
   </data>
   <data name="ShowFiles" xml:space="preserve">
     <value>查看文件（{0}）</value>
+  </data>
+  <data name="MoreFiles" xml:space="preserve">
+    <value>以及另外 {0} 个文件</value>
   </data>
 </root>

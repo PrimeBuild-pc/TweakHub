@@ -427,6 +427,32 @@ public class CleanupTests
             Is.EquivalentTo(new[] { @"web\node_modules", @"app\bin", @"app\obj", @"rust\target" }));
     }
 
+    [TestCase(@"bin\Debug\app.db")]
+    [TestCase(@"bin\data.SQLITE")]
+    [TestCase(@"bin\data.sqlite3")]
+    [TestCase(@"bin\data.mdf")]
+    public void BuildFoldersHoldingADatabaseAreKept(string database)
+    {
+        var bin = Directory.CreateDirectory(Path.Combine(Root, "bin")).FullName;
+        File.WriteAllText(Path.Combine(Root, "app.csproj"), "<Project />");
+        Assert.That(CleanupScanner.IsDisposable(bin, CancellationToken.None), Is.True);
+
+        Directory.CreateDirectory(Path.GetDirectoryName(Path.Combine(Root, database))!);
+        File.WriteAllText(Path.Combine(Root, database), "data");
+
+        Assert.That(CleanupScanner.IsDisposable(bin, CancellationToken.None), Is.False);
+    }
+
+    [Test]
+    public void DatabasesInsideNodeModulesDoNotKeepIt()
+    {
+        var modules = Directory.CreateDirectory(Path.Combine(Root, "node_modules")).FullName;
+        File.WriteAllText(Path.Combine(Root, "package.json"), "{}");
+        File.WriteAllText(Path.Combine(modules, "sample.db"), "data");
+
+        Assert.That(CleanupScanner.IsDisposable(modules, CancellationToken.None), Is.True);
+    }
+
     [Test]
     public void BuildFoldersWithFilesTrackedByGitAreKept()
     {

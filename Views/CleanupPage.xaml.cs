@@ -266,7 +266,8 @@ public partial class CleanupPage : Page
         {
             $"{job.Row.Title} · {Bytes(job.Row.SelectedBytes)} · " +
             L.Get(job.Row.Item.Recycles ? "Cleanup:ToRecycleBin" : "Cleanup:Permanent")
-        }.Concat(job.Entries.Select(entry => "    " + entry.Label.Replace("\n", " · "))));
+        }.Concat(job.Entries.Select(entry => "    " + entry.Label.Replace("\n", " · ")))
+            .Concat(job.Row.Item.Unlisted > 0 ? ["    " + L.Format("Cleanup:MoreFiles", job.Row.Item.Unlisted)] : []));
 
         var list = new ListBox { ItemsSource = lines.ToArray() };
         VirtualizingPanel.SetVirtualizationMode(list, VirtualizationMode.Recycling);
@@ -411,7 +412,7 @@ public partial class CleanupPage : Page
         public bool HasSettings => Item.SettingsUri is not null;
         public bool HasEntries => Entries.Count > 0;
         public string ListHeader => L.Format("Cleanup:ShowFiles",
-            Entries.Count < CleanupScanner.ListedPaths ? Entries.Count.ToString() : $"{CleanupScanner.ListedPaths}+");
+            Item.Unlisted > 0 ? $"{Entries.Count}+" : Entries.Count.ToString());
         public bool IsExpanded { get; set; }
         public IReadOnlyList<EntryRow> Entries { get; }
 

@@ -30,7 +30,7 @@
   <data name="DeliveryOptimization" xml:space="preserve"><value>Pamięć podręczna optymalizacji dostarczania</value></data>
   <data name="DeliveryOptimizationHint" xml:space="preserve"><value>Ukończone, nieprzypięte wpisy pamięci podręcznej wskazane przez Windows. Usunięcie wymaga zgody administratora.</value></data>
   <data name="ShaderCache" xml:space="preserve"><value>Pamięć podręczna shaderów DirectX i GPU</value></data>
-  <data name="ShaderCacheHint" xml:space="preserve"><value>Opcjonalne czyszczenie. Gry i aplikacje graficzne mogą się chwilowo przycinać podczas odbudowy shaderów.</value></data>
+  <data name="ShaderCacheHint" xml:space="preserve"><value>Pliki shaderów DirectX, AMD, NVIDIA, Intel i Steam.</value></data>
   <data name="Completed" xml:space="preserve"><value>Ukończono</value></data>
   <data name="Skipped" xml:space="preserve"><value>Pominięto</value></data>
   <data name="Failed" xml:space="preserve"><value>Niepowodzenie</value></data>
@@ -70,7 +70,7 @@
     <value>Tylko pamięć podręczna, którą można odtworzyć. Pliki cookie, historia, hasła i rozszerzenia pozostają nietknięte. Za pierwszym razem strony ładują się nieco wolniej.</value>
   </data>
   <data name="BrowserRunning" xml:space="preserve">
-    <value>Program {0} jest uruchomiony. Zamknij go i przeskanuj ponownie, aby wyczyścić pamięć podręczną.</value>
+    <value>{0} działa, być może w tle bez okna. Wyłącz w jego ustawieniach działanie w tle i przyspieszenie uruchamiania albo zakończ go w Menedżerze zadań, a potem przeskanuj ponownie, aby wyczyścić pamięć podręczną.</value>
   </data>
   <data name="StillRunning" xml:space="preserve">
     <value>Aplikacja nadal działa</value>
@@ -85,7 +85,7 @@
     <value>Foldery kompilacji w projektach</value>
   </data>
   <data name="ProjectFoldersHint" xml:space="preserve">
-    <value>Foldery bin, obj, node_modules i target obok pliku projektu, bez plików śledzonych przez git. Wrócą po ponownej kompilacji lub instalacji.</value>
+    <value>Foldery bin, obj, node_modules i target obok pliku projektu, bez plików śledzonych przez git. Wrócą po ponownej kompilacji lub instalacji. Usuwane są też dane zapisane tam przez Twój program.</value>
   </data>
   <data name="AgeDays" xml:space="preserve">
     <value>sprzed {0} dni</value>
@@ -139,7 +139,7 @@
     <value>Gry przycinają się, migoczą lub zamykają po aktualizacji sterownika lub gry?</value>
   </data>
   <data name="ShaderCardText" xml:space="preserve">
-    <value>Odbuduj pamięć podręczną shaderów. Pierwsze uruchomienie potem będzie wolniejsze.</value>
+    <value>Pierwsze uruchomienie potem będzie wolniejsze, bo pamięć podręczna zostanie zbudowana od nowa.</value>
   </data>
   <data name="ShaderRebuild" xml:space="preserve">
     <value>Odbuduj pamięć podręczną shaderów</value>
@@ -218,5 +218,8 @@
   </data>
   <data name="ShowFiles" xml:space="preserve">
     <value>Pokaż pliki ({0})</value>
+  </data>
+  <data name="MoreFiles" xml:space="preserve">
+    <value>oraz {0} innych plików</value>
   </data>
 </root>

@@ -23,7 +23,6 @@ internal sealed partial class CleanupScanner
             ("Yarn", [Path.Combine(local, @"Yarn\Cache")], "yarn cache clean"),
             ("pip", [Path.Combine(local, @"pip\cache")], "python -m pip cache purge"),
             ("Gradle", [Path.Combine(profile, @".gradle\caches")], null),
-            ("Maven", [Path.Combine(profile, @".m2\repository")], null),
             ("Cargo", [Path.Combine(profile, @".cargo\registry\cache"), Path.Combine(profile, @".cargo\registry\src")], null)
         ];
 
@@ -153,7 +152,7 @@ internal sealed partial class CleanupScanner
         var found = new List<(CleanupEntry Entry, CleanupRoot Root)>();
         foreach (var folder in BuildFolders(roots, token))
         {
-            if (HasTrackedFiles(folder, token)) continue;
+            if (!IsDisposable(folder, token)) continue;
             var preview = CleanupService.ScanFiles([folder], DateTime.MaxValue, token);
             if (preview.EstimatedBytes is > 0 and var bytes)
                 found.Add((new(folder, bytes, folder), preview.Roots[0]));
@@ -170,9 +169,9 @@ internal sealed partial class CleanupScanner
                 Clean = Guarded(entries =>
                 {
                     var selected = entries.Select(entry => byFolder[entry.Label]).ToArray();
-                    // The project file and git are asked again: either may have changed since the scan.
-                    var allowed = selected.Select(root => root.Path).Where(path =>
-                        IsBuildFolder(path) && !HasTrackedFiles(path, CancellationToken.None)).ToArray();
+                    // Asked again: the project file, git or the folder's content may have changed since the scan.
+                    var allowed = selected.Select(root => root.Path)
+                        .Where(path => IsDisposable(path, CancellationToken.None)).ToArray();
                     return CleanupService.CleanFiles(allowed, selected.Where(root => allowed.Contains(root.Path)).ToArray(),
                         DateTime.MaxValue);
                 })
@@ -193,6 +192,22 @@ internal sealed partial class CleanupScanner
             "target" => File.Exists(Path.Combine(parent, "Cargo.toml")) || File.Exists(Path.Combine(parent, "pom.xml")),
             _ => false
         };
+    }
+
+    /// <summary>A build folder holding neither tracked files nor data the program may have written there.</summary>
+    internal static bool IsDisposable(string folder, CancellationToken token) =>
+        IsBuildFolder(folder) && !HasDatabase(folder, token) && !HasTrackedFiles(folder, token);
+
+    private static bool HasDatabase(string folder, CancellationToken token)
+    {
+        // Packages ship their own sample databases; node_modules is always reinstalled whole.
+        if (Path.GetFileName(folder).Equals("node_modules", StringComparison.OrdinalIgnoreCase)) return false;
+        var options = new EnumerationOptions { RecurseSubdirectories = true, AttributesToSkip = FileAttributes.ReparsePoint };
+        return Directory.EnumerateFiles(folder, "*", options).Any(file =>
+        {
+            token.ThrowIfCancellationRequested();
+            return Path.GetExtension(file).ToLowerInvariant() is ".db" or ".sqlite" or ".sqlite3" or ".mdf";
+        });
     }
 
     internal static IEnumerable<string> BuildFolders(IEnumerable<string> roots, CancellationToken token)

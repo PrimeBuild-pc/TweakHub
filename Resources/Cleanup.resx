@@ -30,7 +30,7 @@
   <data name="DeliveryOptimization" xml:space="preserve"><value>Delivery Optimization cache</value></data>
   <data name="DeliveryOptimizationHint" xml:space="preserve"><value>Completed, unpinned cache entries identified by Windows. Administrator approval is required for removal.</value></data>
   <data name="ShaderCache" xml:space="preserve"><value>DirectX and GPU shader caches</value></data>
-  <data name="ShaderCacheHint" xml:space="preserve"><value>Optional cache cleanup. Games or graphics apps may briefly stutter while rebuilding shaders.</value></data>
+  <data name="ShaderCacheHint" xml:space="preserve"><value>DirectX, AMD, NVIDIA, Intel and Steam shader files.</value></data>
   <data name="Completed" xml:space="preserve"><value>Completed</value></data>
   <data name="Skipped" xml:space="preserve"><value>Skipped</value></data>
   <data name="Failed" xml:space="preserve"><value>Failed</value></data>
@@ -70,7 +70,7 @@
     <value>Only rebuildable caches. Cookies, history, passwords and extensions are not touched. Pages load a bit slower the first time.</value>
   </data>
   <data name="BrowserRunning" xml:space="preserve">
-    <value>{0} is running. Close it and scan again to clean its cache.</value>
+    <value>{0} is running, maybe in the background with no window. Turn off background running and startup boost in its settings, or end it in Task Manager, then scan again to clean its cache.</value>
   </data>
   <data name="StillRunning" xml:space="preserve">
     <value>The app is still running</value>
@@ -85,7 +85,7 @@
     <value>Build folders in your projects</value>
   </data>
   <data name="ProjectFoldersHint" xml:space="preserve">
-    <value>bin, obj, node_modules and target folders next to a project file, with nothing tracked by git. Rebuild or reinstall to get them back.</value>
+    <value>bin, obj, node_modules and target folders next to a project file, with nothing tracked by git. Rebuild or reinstall to get them back. It also deletes data your program saved there.</value>
   </data>
   <data name="AgeDays" xml:space="preserve">
     <value>{0} days old</value>
@@ -139,7 +139,7 @@
     <value>Games stutter, flicker or crash after a driver or game update?</value>
   </data>
   <data name="ShaderCardText" xml:space="preserve">
-    <value>Rebuild the shader cache. The first launch afterwards is slower while it is rebuilt.</value>
+    <value>The first launch afterwards is slower while the cache is rebuilt.</value>
   </data>
   <data name="ShaderRebuild" xml:space="preserve">
     <value>Rebuild the shader cache</value>
@@ -218,5 +218,8 @@
   </data>
   <data name="ShowFiles" xml:space="preserve">
     <value>Show files ({0})</value>
+  </data>
+  <data name="MoreFiles" xml:space="preserve">
+    <value>and {0} more files</value>
   </data>
 </root>
