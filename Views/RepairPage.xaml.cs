@@ -43,10 +43,10 @@ public partial class RepairPage : Page
     public RepairPage()
     {
         InitializeComponent();
-        SymptomCards.ItemsSource = Symptoms.Select(entry => new
+        SymptomCards.ItemsSource = Symptoms.Select(entry => new SymptomRow
         {
-            entry.Symptom,
-            entry.Glyph,
+            Symptom = entry.Symptom,
+            Glyph = entry.Glyph,
             Name = L.Get($"Repair:Symptom_{entry.Symptom}"),
             Hint = L.Get($"Repair:Symptom_{entry.Symptom}_Hint")
         }).ToArray();
@@ -100,7 +100,7 @@ public partial class RepairPage : Page
         _check = cancellation;
         var checks = RepairRules.Checks(symptom);
         _checks.Clear();
-        foreach (var check in checks) _checks.Add(new(check, L.Get($"Repair:Check_{check}"), "\uE823"));
+        foreach (var check in checks) _checks.Add(new() { Check = check, Name = L.Get($"Repair:Check_{check}"), Glyph = "\uE823" });
         CheckProgress.Maximum = checks.Length;
         CheckProgress.Value = 0;
         CheckCard.Visibility = CheckProgress.Visibility = CheckList.Visibility = CancelCheckButton.Visibility = Visibility.Visible;
@@ -115,7 +115,7 @@ public partial class RepairPage : Page
             {
                 if (_check != cancellation) return;
                 for (var i = 0; i < _checks.Count; i++)
-                    if (_checks[i].Check == done) _checks[i] = _checks[i] with { Glyph = "\uE915" }; // neutral: read or not, the findings say which
+                    if (_checks[i].Check == done) _checks[i] = new() { Check = done, Name = _checks[i].Name, Glyph = "\uE915" }; // neutral: read or not, the findings say which
                 CheckProgress.Value++;
             });
             var facts = await RepairCollector.CollectAsync(checks, ((IProgress<RepairCheck>)progress).Report, cancellation.Token);
@@ -165,10 +165,10 @@ public partial class RepairPage : Page
         ShowStep(_checkAfterAction ? Step4 : Step2);
     }
 
-    private static object Row(RepairFinding finding)
+    private static FindingRow Row(RepairFinding finding)
     {
         var title = L.Get($"Repair:Check_{finding.Check}");
-        return new
+        return new()
         {
             // CheckIconStyle: "Passed" is a tick, "Failed" a warning badge, weight 3 a red one.
             Status = finding.State switch { FindingState.NoIssue => "Passed", FindingState.NotChecked => "", _ => "Failed" },
@@ -183,7 +183,7 @@ public partial class RepairPage : Page
         };
     }
 
-    private static object Row(RepairAction action, int number)
+    private static ActionRow Row(RepairAction action, int number)
     {
         var script = action.Kind == RepairActionKind.Script;
         var key = action.Id.Replace('-', '_');
@@ -212,7 +212,7 @@ public partial class RepairPage : Page
             RepairActionKind.Script => L.Get("Repair:Run"),
             _ => ""
         };
-        return new
+        return new()
         {
             Action = action,
             Number = $"{number}.",
@@ -245,14 +245,18 @@ public partial class RepairPage : Page
             case RepairActionKind.Script:
                 // Nothing may leave or restart this flow meanwhile: the result belongs to the symptom that started it.
                 ActionsCard.IsEnabled = BackButton.IsEnabled = ResultCard.IsEnabled = false;
+                // Disabling drops keyboard focus: give it back to this button, or to "Check again" after a run.
+                var next = (UIElement)sender;
                 try
                 {
                     if (await AutomatedScriptsPage.RunBuiltInAsync(Window.GetWindow(this), action.Id) is not { } succeeded) return;
                     ShowActionResult(L.Get($"Scripts:{action.Id.Replace('-', '_')}_Name"), succeeded);
+                    next = CheckAgainButton;
                 }
                 finally
                 {
                     ActionsCard.IsEnabled = BackButton.IsEnabled = ResultCard.IsEnabled = true;
+                    next.Focus();
                 }
                 break;
         }
@@ -472,7 +476,7 @@ public partial class RepairPage : Page
             ? L.Format(capture.EventsTruncated ? "Repair:DeviceEventLimit" : "Repair:DeviceEventCount", capture.Events.Length)
             : L.Get("Repair:DeviceEventUnavailable");
         DeviceStatus.Text = L.Format("Repair:DeviceCoverage", capture.Samples.Length, DeviceDiagnostics.SampleCount, eventCoverage);
-        DeviceTimeline.ItemsSource = DeviceDiagnostics.Timeline(capture, _deviceMarkers).Select(row => new
+        DeviceTimeline.ItemsSource = DeviceDiagnostics.Timeline(capture, _deviceMarkers).Select(row => new CaptureRow
         {
             Time = (row.Time < started ? TimeSpan.Zero : row.Time - started).ToString(@"mm\:ss\.fff", L.Culture),
             Text = row.Interrupts is { } sample
@@ -498,6 +502,61 @@ public partial class RepairPage : Page
         }
     }
 
-    private sealed record CheckRow(RepairCheck Check, string Name, string Glyph);
-    private sealed record TimelineRow(string Time, string Phase, string Nonpaged, string Paged, string Available, string Commit);
+    // List rows are classes, not records or anonymous types: WPF reuses the automation peer of an equal item,
+    // so a repeated result vanishes from screen readers. ToString is what they announce.
+    private sealed class SymptomRow
+    {
+        public required RepairSymptom Symptom { get; init; }
+        public required string Glyph { get; init; }
+        public required string Name { get; init; }
+        public required string Hint { get; init; }
+        public override string ToString() => Name;
+    }
+
+    private sealed class CheckRow
+    {
+        public required RepairCheck Check { get; init; }
+        public required string Name { get; init; }
+        public required string Glyph { get; init; }
+        public override string ToString() => Name;
+    }
+
+    private sealed class FindingRow
+    {
+        public required string Status { get; init; }
+        public required int Weight { get; init; }
+        public required string Title { get; init; }
+        public required string State { get; init; }
+        public required string Explanation { get; init; }
+        public required string When { get; init; }
+        public required string Evidence { get; init; }
+        public required string EvidenceName { get; init; }
+        public required Visibility EvidenceVisibility { get; init; }
+        public override string ToString() => $"{Title}: {State}";
+    }
+
+    private sealed class ActionRow
+    {
+        public required RepairAction Action { get; init; }
+        public required string Number { get; init; }
+        public required string Name { get; init; }
+        public required string What { get; init; }
+        public required string Meta { get; init; }
+        public required string ButtonText { get; init; }
+        public required string ButtonName { get; init; }
+        public required Visibility ButtonVisibility { get; init; }
+        public override string ToString() => Name;
+    }
+
+    private sealed class CaptureRow
+    {
+        public required string Time { get; init; }
+        public required string Text { get; init; }
+        public override string ToString() => $"{Time} {Text}";
+    }
+
+    private sealed record TimelineRow(string Time, string Phase, string Nonpaged, string Paged, string Available, string Commit)
+    {
+        public override string ToString() => $"{Time} {Phase}: {Nonpaged}, {Paged}, {Available}, {Commit}";
+    }
 }
