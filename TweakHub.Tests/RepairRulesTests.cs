@@ -52,6 +52,18 @@ public class RepairRulesTests
             .Select(action => action.Kind), Is.All.EqualTo(RepairActionKind.Recording));
 
     [Test]
+    public void AFailingDriveIsBackedUpFirstAndNeverScannedAsTheFix()
+    {
+        var findings = RepairRules.Evaluate(RepairSymptom.Broken, Healthy with { Disks = [Disk("Unhealthy")] });
+        var actions = RepairRules.Actions(RepairSymptom.Broken, findings);
+        Assert.Multiple(() =>
+        {
+            Assert.That(actions[0].Id, Is.EqualTo("backup"));
+            Assert.That(actions.Single(action => action.Id == "dism-sfc-chkdsk").Supported, Is.False);
+        });
+    }
+
+    [Test]
     public void APartialLogCannotProveThereIsNothing()
     {
         var failed = Healthy with { System = new("System", [], false, true) };

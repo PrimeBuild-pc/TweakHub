@@ -115,7 +115,7 @@ public partial class RepairPage : Page
             {
                 if (_check != cancellation) return;
                 for (var i = 0; i < _checks.Count; i++)
-                    if (_checks[i].Check == done) _checks[i] = _checks[i] with { Glyph = "\uE73E" };
+                    if (_checks[i].Check == done) _checks[i] = _checks[i] with { Glyph = "\uE915" }; // neutral: read or not, the findings say which
                 CheckProgress.Value++;
             });
             var facts = await RepairCollector.CollectAsync(checks, ((IProgress<RepairCheck>)progress).Report, cancellation.Token);
@@ -203,7 +203,8 @@ public partial class RepairPage : Page
             if (action.Supported) meta.Add(L.Get("Repair:Supported"));
             meta.Add(L.Get("Repair:Undo_NothingChanges"));
         }
-        if (action.Kind == RepairActionKind.Restart) meta.RemoveAt(meta.Count - 1);
+        // Advice and restart have nothing to undo.
+        if (action.Kind is RepairActionKind.Restart or RepairActionKind.Advice) meta.RemoveAt(meta.Count - 1);
         var button = action.Kind switch
         {
             RepairActionKind.Section => L.Get("Repair:Open"),
@@ -242,7 +243,8 @@ public partial class RepairPage : Page
                 (action.Id == "memory" ? StartButton : DeviceStartButton).Focus();
                 break;
             case RepairActionKind.Script:
-                ActionsCard.IsEnabled = false;
+                // Nothing may leave or restart this flow meanwhile: the result belongs to the symptom that started it.
+                ActionsCard.IsEnabled = BackButton.IsEnabled = ResultCard.IsEnabled = false;
                 try
                 {
                     if (await AutomatedScriptsPage.RunBuiltInAsync(Window.GetWindow(this), action.Id) is not { } succeeded) return;
@@ -250,7 +252,7 @@ public partial class RepairPage : Page
                 }
                 finally
                 {
-                    ActionsCard.IsEnabled = true;
+                    ActionsCard.IsEnabled = BackButton.IsEnabled = ResultCard.IsEnabled = true;
                 }
                 break;
         }

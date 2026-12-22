@@ -30,7 +30,7 @@ internal sealed record NetworkState(bool Connected, bool? GatewayReplies, bool? 
 internal sealed record RepairFinding(RepairCheck Check, FindingState State, string Key, object[] Args,
     string[] Evidence, int Count = 0, DateTimeOffset? Last = null);
 
-internal enum RepairActionKind { Section, Recording, Restart, Script }
+internal enum RepairActionKind { Advice, Section, Recording, Restart, Script }
 internal enum RepairUndo { NothingChanges, Partly, No }
 
 /// <summary>Supported: a finding points to it. Otherwise it is offered as an attempt, never as the fix.</summary>
@@ -219,6 +219,10 @@ internal static class RepairRules
             actions.Add(new(id, RepairActionKind.Script, supported, restart, undo));
         bool Is(params RepairSymptom[] symptoms) => symptom == RepairSymptom.General || symptoms.Contains(symptom);
 
+        // A failing drive comes first: everything below, a long scan above all, can stress it.
+        if (Found(RepairCheck.Disks)) actions.Add(new("backup", RepairActionKind.Advice, true));
+        var unhealthy = findings.Any(finding => finding.Key == "DiskUnhealthy");
+
         if (Found(RepairCheck.FreeSpace) || Is(RepairSymptom.Games)) Open("cleanup", Found(RepairCheck.FreeSpace));
         if (Found(RepairCheck.Devices, RepairCheck.Display) || Is(RepairSymptom.Games, RepairSymptom.Dropouts))
             Open("devices", Found(RepairCheck.Devices, RepairCheck.Display));
@@ -239,7 +243,7 @@ internal static class RepairRules
         if (Is(RepairSymptom.Broken)) Script("microsoft-store-repair", false);
         if (Is(RepairSymptom.Update))
             Script("windows-update-reset", Found(RepairCheck.UpdateHistory), restart: true, RepairUndo.Partly);
-        if (Is(RepairSymptom.Broken, RepairSymptom.Crashes, RepairSymptom.Update)) Script("dism-sfc-chkdsk", Found(RepairCheck.Disks));
+        if (Is(RepairSymptom.Broken, RepairSymptom.Crashes, RepairSymptom.Update)) Script("dism-sfc-chkdsk", Found(RepairCheck.Disks) && !unhealthy);
         if (Is(RepairSymptom.Network)) Script("network-reset", Found(RepairCheck.NetworkDns), restart: true);
         // A general check has no symptom to justify an attempt: keep what the findings point to, plus the recordings.
         if (symptom == RepairSymptom.General)
