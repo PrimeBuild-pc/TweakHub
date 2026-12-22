@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Відновлення</value></data>
+  <data name="Description" xml:space="preserve"><value>Діагностика пам’яті ядра Windows лише для читання.</value></data>
+  <data name="Overview" xml:space="preserve"><value>Огляд пам’яті</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Оновити знімок</value></data>
+  <data name="Snapshot" xml:space="preserve"><value>Невивантажуваний пул {0:N1} МіБ · Вивантажуваний пул {1:N1} МіБ · Доступно {2:N1} МіБ · Виділено {3:N1} / {4:N1} МіБ ({5:N1}%)</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>Недоступно (помилка Windows {0})</value></data>
+  <data name="Session" xml:space="preserve"><value>Запис пулу ядра</value></data>
+  <data name="Instructions" xml:space="preserve"><value>Починайте, коли ПК у простої. Натисніть «Почати навантаження» безпосередньо перед відтворенням симптому, а наприкінці навантаження — «Повернутися до простою». Залиште ПК у простої щонайменше на хвилину перед зупинкою. Запис автоматично завершується через 30 хвилин або коли ви залишаєте цю сторінку. Повторіть із тим самим навантаженням, щоб порівняти результати.</value></data>
+  <data name="Start" xml:space="preserve"><value>Почати запис</value></data>
+  <data name="Mark" xml:space="preserve"><value>Позначити симптом</value></data>
+  <data name="Stop" xml:space="preserve"><value>Завершити й оцінити</value></data>
+  <data name="BeginLoad" xml:space="preserve"><value>Почати навантаження</value></data>
+  <data name="BeginIdle" xml:space="preserve"><value>Повернутися до простою</value></data>
+  <data name="Minimum" xml:space="preserve"><value>{0} · залишилося щонайменше {1:N0} с</value></data>
+  <data name="Baseline" xml:space="preserve"><value>Базовий простій</value></data>
+  <data name="Workload" xml:space="preserve"><value>Навантаження</value></data>
+  <data name="Recovery" xml:space="preserve"><value>Простій після навантаження</value></data>
+  <data name="Symptom" xml:space="preserve"><value>Симптом позначено</value></data>
+  <data name="Coverage" xml:space="preserve"><value>Зібрано зразків пам’яті: {0} / {1}</value></data>
+  <data name="Timeline" xml:space="preserve"><value>Хронологія пам’яті</value></data>
+  <data name="Time" xml:space="preserve"><value>Минуло</value></data>
+  <data name="Phase" xml:space="preserve"><value>Фаза</value></data>
+  <data name="Nonpaged" xml:space="preserve"><value>Невивантажуваний (МіБ)</value></data>
+  <data name="Paged" xml:space="preserve"><value>Вивантажуваний (МіБ)</value></data>
+  <data name="Available" xml:space="preserve"><value>Доступно (МіБ)</value></data>
+  <data name="Commit" xml:space="preserve"><value>Виділено (%)</value></data>
+  <data name="NoGrowth" xml:space="preserve"><value>У цьому сеансі стійкого зростання невивантажуваного пулу не спостерігалося.</value></data>
+  <data name="SuspectedGrowth" xml:space="preserve"><value>Підозра на зростання невивантажуваного пулу. Він неодноразово зростав під навантаженням і лишався підвищеним у простої. Причина невідома. Порівняйте теги за допомогою PoolMon.</value></data>
+  <data name="Inconclusive" xml:space="preserve"><value>Тенденція непереконлива. Повторіть із тим самим навантаженням, стабільним базовим станом і довшим простоєм.</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>Тенденцію не перевірено. Фаза була закороткою, зразок не вдався або був розрив у вибірці.</value></data>
+  <data name="Evidence" xml:space="preserve"><value>Базовий простій {0:N1} МіБ · Зміна після навантаження {1:+0.0;-0.0;0.0} МіБ</value></data>
+  <data name="Previous" xml:space="preserve"><value>Попередній запис у цьому сеансі застосунку ({0:g}) · Зміна пулу {2:+0.0;-0.0;0.0} МіБ. {1}</value></data>
+  <data name="Tools" xml:space="preserve"><value>Інструменти усунення несправностей Microsoft</value></data>
+  <data name="PoolMonGuide" xml:space="preserve"><value> — Порівнюйте байти, виділення та звільнення за тегами під навантаженням і в простої. Сам тег не визначає драйвер.</value></data>
+  <data name="RamMapGuide" xml:space="preserve"><value> — Порівнюйте знімки фізичної пам’яті за однакових періодів навантаження та простою.</value></data>
+  <data name="WprGuide" xml:space="preserve"><value> — Якщо тег неоднозначний, запишіть коротке трасування Pool usage і перегляньте стеки виділень у WPA. Трасування зберігайте локально.</value></data>
+  <data name="LinkError" xml:space="preserve"><value>Не вдалося відкрити документацію Microsoft. {0}</value></data>
+  <data name="DeviceTitle" xml:space="preserve"><value>Пристрої та переривання</value></data>
+  <data name="DeviceInstructions" xml:space="preserve"><value>Запишіть коротке захоплення, відтворюючи пропадання чи мікрозависання. Позначайте моменти, щоб зіставити їх зі зразками ЦП і подіями пристроїв у журналі «Система». Кожен зразок показує ЦП із найбільшим сумарним часом DPC та ISR. Захоплення не може визначити, який драйвер спричинив сплеск.</value></data>
+  <data name="DeviceStart" xml:space="preserve"><value>Почати захоплення пристроїв</value></data>
+  <data name="DeviceCapturing" xml:space="preserve"><value>Триває запис. Відтворіть симптом і позначте, коли він виникає.</value></data>
+  <data name="DeviceCancelled" xml:space="preserve"><value>Захоплення скасовано.</value></data>
+  <data name="DeviceFailed" xml:space="preserve"><value>Захоплення недоступне. Повторіть, якщо лічильники продуктивності Windows і журнал «Система» доступні.</value></data>
+  <data name="DeviceMarked" xml:space="preserve"><value>Триває запис · позначок симптомів: {0}</value></data>
+  <data name="DeviceObservation" xml:space="preserve"><value>Спостереження</value></data>
+  <data name="DeviceCoverage" xml:space="preserve"><value>Зразки ЦП: {0}/{1} · {2}</value></data>
+  <data name="DeviceEventCount" xml:space="preserve"><value>Події пристроїв: {0}</value></data>
+  <data name="DeviceEventLimit" xml:space="preserve"><value>Події пристроїв: показано останні {0}</value></data>
+  <data name="DeviceEventUnavailable" xml:space="preserve"><value>Журнал «Система» не перевірено</value></data>
+  <data name="DeviceCounters" xml:space="preserve"><value>ЦП {0} · час DPC {1}% · час переривань {2}% · переривань/с {3:N0} · DPC у черзі/с {4:N0}</value></data>
+  <data name="DeviceEvent" xml:space="preserve"><value>Журнал «Система» · {0} · Подія {1}</value></data>
+</root>

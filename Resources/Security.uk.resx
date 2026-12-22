@@ -1,0 +1,1777 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TabOverview" xml:space="preserve">
+    <value>Огляд</value>
+  </data>
+  <data name="TabDefender" xml:space="preserve">
+    <value>Microsoft Defender</value>
+  </data>
+  <data name="TabFileAnalysis" xml:space="preserve">
+    <value>Аналіз файлів</value>
+  </data>
+  <data name="TabTools" xml:space="preserve">
+    <value>Інструменти та ресурси</value>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>Оновити</value>
+  </data>
+  <data name="LoadFailed" xml:space="preserve">
+    <value>Не вдалося зчитати стан безпеки: {0}</value>
+  </data>
+  <data name="ScoreTitle" xml:space="preserve">
+    <value>Оцінка безпеки</value>
+  </data>
+  <data name="ScoreGood" xml:space="preserve">
+    <value>Добре захищено</value>
+  </data>
+  <data name="ScoreFair" xml:space="preserve">
+    <value>Потребує уваги</value>
+  </data>
+  <data name="ScorePoor" xml:space="preserve">
+    <value>Під загрозою</value>
+  </data>
+  <data name="ScoreSummary" xml:space="preserve">
+    <value>Пройдено перевірок: {0} з {1}</value>
+  </data>
+  <data name="ScoreHint" xml:space="preserve">
+    <value>Виберіть сегмент кільця, щоб перейти до його перевірки.</value>
+  </data>
+  <data name="Fix" xml:space="preserve">
+    <value>Виправити</value>
+  </data>
+  <data name="OpenSettings" xml:space="preserve">
+    <value>Відкрити параметри</value>
+  </data>
+  <data name="OpenFailedTitle" xml:space="preserve">
+    <value>Не вдалося відкрити</value>
+  </data>
+  <data name="RequiresAdministrator" xml:space="preserve">
+    <value>Потрібні права адміністратора</value>
+  </data>
+  <data name="FixConfirmTitle" xml:space="preserve">
+    <value>Застосувати виправлення?</value>
+  </data>
+  <data name="FixConfirmMessage" xml:space="preserve">
+    <value>{0}
+
+TweakHub виконає цю команду від імені адміністратора:
+
+{1}</value>
+  </data>
+  <data name="FixRestartNote" xml:space="preserve">
+    <value>Щоб завершити зміну, потрібне перезавантаження.</value>
+  </data>
+  <data name="FixFailedTitle" xml:space="preserve">
+    <value>Виправлення не застосовано</value>
+  </data>
+  <data name="FixFailed" xml:space="preserve">
+    <value>Не вдалося застосувати виправлення. Windows може блокувати зміну (наприклад, захист від несанкціонованих змін або групова політика).
+
+{0}</value>
+  </data>
+  <data name="CheckAntivirus" xml:space="preserve">
+    <value>Антивірус</value>
+  </data>
+  <data name="CheckAntivirusPassed" xml:space="preserve">
+    <value>Антивірусний захист у реальному часі активний.</value>
+  </data>
+  <data name="CheckAntivirusFailed" xml:space="preserve">
+    <value>Антивірусний захист у реальному часі вимкнено. ПК вразливий до шкідливого ПЗ.</value>
+  </data>
+  <data name="CheckAntivirusUnknown" xml:space="preserve">
+    <value>Центр безпеки Windows не повідомляє стан антивіруса.</value>
+  </data>
+  <data name="CheckSignatures" xml:space="preserve">
+    <value>Дані безпеки</value>
+  </data>
+  <data name="CheckSignaturesPassed" xml:space="preserve">
+    <value>Антивірусні бази актуальні.</value>
+  </data>
+  <data name="CheckSignaturesFailed" xml:space="preserve">
+    <value>Антивірусним базам понад 3 дні.</value>
+  </data>
+  <data name="CheckSignaturesUnknown" xml:space="preserve">
+    <value>Вік антивірусних баз невідомий.</value>
+  </data>
+  <data name="CheckFirewall" xml:space="preserve">
+    <value>Брандмауер</value>
+  </data>
+  <data name="CheckFirewallPassed" xml:space="preserve">
+    <value>Брандмауер Windows увімкнено для доменної, приватної та загальнодоступної мереж.</value>
+  </data>
+  <data name="CheckFirewallFailed" xml:space="preserve">
+    <value>Брандмауер Windows вимкнено принаймні для одного профілю мережі.</value>
+  </data>
+  <data name="CheckFirewallUnknown" xml:space="preserve">
+    <value>Не вдалося зчитати стан брандмауера.</value>
+  </data>
+  <data name="CheckUac" xml:space="preserve">
+    <value>Контроль облікових записів</value>
+  </data>
+  <data name="CheckUacPassed" xml:space="preserve">
+    <value>Застосунки мають запитувати перед внесенням змін від імені адміністратора.</value>
+  </data>
+  <data name="CheckUacFailed" xml:space="preserve">
+    <value>UAC вимкнено або він підвищує права без запиту: будь-який застосунок може непомітно отримати повний контроль.</value>
+  </data>
+  <data name="CheckUacUnknown" xml:space="preserve">
+    <value>Не вдалося зчитати конфігурацію UAC.</value>
+  </data>
+  <data name="CheckUpdates" xml:space="preserve">
+    <value>Windows Update</value>
+  </data>
+  <data name="CheckUpdatesPassed" xml:space="preserve">
+    <value>Оновлення було встановлено за останні 45 днів.</value>
+  </data>
+  <data name="CheckUpdatesFailed" xml:space="preserve">
+    <value>За останні 45 днів оновлень не встановлено: можуть бракувати виправлення безпеки.</value>
+  </data>
+  <data name="CheckUpdatesUnknown" xml:space="preserve">
+    <value>Не вдалося зчитати історію оновлень.</value>
+  </data>
+  <data name="CheckSmb1" xml:space="preserve">
+    <value>Протокол SMBv1</value>
+  </data>
+  <data name="CheckSmb1Passed" xml:space="preserve">
+    <value>Застарілий протокол спільного доступу до файлів SMBv1 вимкнено.</value>
+  </data>
+  <data name="CheckSmb1Failed" xml:space="preserve">
+    <value>SMBv1 увімкнено. Ним користувалися програми-вимагачі, як-от WannaCry.</value>
+  </data>
+  <data name="CheckSmb1Unknown" xml:space="preserve">
+    <value>Не вдалося зчитати стан SMBv1.</value>
+  </data>
+  <data name="CheckRemoteDesktop" xml:space="preserve">
+    <value>Віддалений робочий стіл</value>
+  </data>
+  <data name="CheckRemoteDesktopPassed" xml:space="preserve">
+    <value>Вхідні підключення віддаленого робочого стола вимкнено.</value>
+  </data>
+  <data name="CheckRemoteDesktopFailed" xml:space="preserve">
+    <value>Віддалений робочий стіл приймає підключення. Вимкніть його, якщо не користуєтеся.</value>
+  </data>
+  <data name="CheckRemoteDesktopUnknown" xml:space="preserve">
+    <value>Не вдалося зчитати стан віддаленого робочого стола.</value>
+  </data>
+  <data name="CheckBitLocker" xml:space="preserve">
+    <value>Шифрування диска</value>
+  </data>
+  <data name="CheckBitLockerPassed" xml:space="preserve">
+    <value>Системний диск захищено BitLocker.</value>
+  </data>
+  <data name="CheckBitLockerFailed" xml:space="preserve">
+    <value>Системний диск не зашифровано: у разі втрати чи крадіжки ПК дані можна прочитати. Перед увімкненням збережіть ключ відновлення.</value>
+  </data>
+  <data name="CheckBitLockerUnknown" xml:space="preserve">
+    <value>BitLocker недоступний у цій редакції або на цьому диску.</value>
+  </data>
+  <data name="CheckSecureBoot" xml:space="preserve">
+    <value>Secure Boot</value>
+  </data>
+  <data name="CheckSecureBootPassed" xml:space="preserve">
+    <value>Secure Boot блокує ненадійні завантажувачі та руткіти.</value>
+  </data>
+  <data name="CheckSecureBootFailed" xml:space="preserve">
+    <value>Secure Boot вимкнено. Увімкніть його в налаштуваннях прошивки UEFI.</value>
+  </data>
+  <data name="CheckSecureBootUnknown" xml:space="preserve">
+    <value>Secure Boot не підтримується (завантаження legacy BIOS).</value>
+  </data>
+  <data name="CheckMemoryIntegrity" xml:space="preserve">
+    <value>Цілісність пам’яті</value>
+  </data>
+  <data name="CheckMemoryIntegrityPassed" xml:space="preserve">
+    <value>Ізоляція ядра захищає ядро від шкідливих драйверів.</value>
+  </data>
+  <data name="CheckMemoryIntegrityFailed" xml:space="preserve">
+    <value>Цілісність пам’яті вимкнено. Увімкніть її в «Безпеці Windows» після перевірки сумісності драйверів; це може трохи знизити продуктивність в іграх.</value>
+  </data>
+  <data name="CheckMemoryIntegrityUnknown" xml:space="preserve">
+    <value>Не вдалося зчитати стан цілісності пам’яті.</value>
+  </data>
+  <data name="DefenderInactive" xml:space="preserve">
+    <value>Microsoft Defender не є активним антивірусом, тому його стан і сканування недоступні.</value>
+  </data>
+  <data name="RealTimeProtection" xml:space="preserve">
+    <value>Захист у реальному часі</value>
+  </data>
+  <data name="TamperProtection" xml:space="preserve">
+    <value>Захист від змін</value>
+  </data>
+  <data name="SignatureVersion" xml:space="preserve">
+    <value>Версія баз</value>
+  </data>
+  <data name="EngineVersion" xml:space="preserve">
+    <value>Версія платформи</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>Увімк.</value>
+  </data>
+  <data name="Off" xml:space="preserve">
+    <value>Вимк.</value>
+  </data>
+  <data name="ProtectionAge" xml:space="preserve">
+    <value>Актуальність захисту</value>
+  </data>
+  <data name="AgeSignatures" xml:space="preserve">
+    <value>Бази</value>
+  </data>
+  <data name="AgeQuickScan" xml:space="preserve">
+    <value>Швидке сканування</value>
+  </data>
+  <data name="AgeFullScan" xml:space="preserve">
+    <value>Повне сканування</value>
+  </data>
+  <data name="AgeDays" xml:space="preserve">
+    <value>{0} дн. тому</value>
+  </data>
+  <data name="AgeToday" xml:space="preserve">
+    <value>Сьогодні</value>
+  </data>
+  <data name="AgeNever" xml:space="preserve">
+    <value>Ніколи</value>
+  </data>
+  <data name="AgeRecommended" xml:space="preserve">
+    <value>Рекомендовано: щонайменше кожні {0} дн. Позначка показує межу.</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>Сканування та оновлення</value>
+  </data>
+  <data name="QuickScan" xml:space="preserve">
+    <value>Швидке сканування</value>
+  </data>
+  <data name="FullScan" xml:space="preserve">
+    <value>Повне сканування</value>
+  </data>
+  <data name="OfflineScan" xml:space="preserve">
+    <value>Автономне сканування</value>
+  </data>
+  <data name="UpdateSignatures" xml:space="preserve">
+    <value>Оновити бази</value>
+  </data>
+  <data name="ActionRunning" xml:space="preserve">
+    <value>{0}: триває… Ви можете й далі користуватися TweakHub.</value>
+  </data>
+  <data name="ActionCompleted" xml:space="preserve">
+    <value>{0}: завершено.</value>
+  </data>
+  <data name="ActionFailed" xml:space="preserve">
+    <value>{0} не вдалося: {1}</value>
+  </data>
+  <data name="OfflineConfirmTitle" xml:space="preserve">
+    <value>Перезавантажити для автономного сканування?</value>
+  </data>
+  <data name="OfflineConfirmMessage" xml:space="preserve">
+    <value>Microsoft Defender Offline одразу перезавантажує ПК і приблизно 15 хвилин сканує до запуску Windows. Він знаходить руткіти, що ховаються під час роботи Windows. Спершу збережіть свою роботу.</value>
+  </data>
+  <data name="SafetyScannerTitle" xml:space="preserve">
+    <value>Microsoft Safety Scanner</value>
+  </data>
+  <data name="SafetyScannerDescription" xml:space="preserve">
+    <value>Друга думка від Microsoft. TweakHub завантажує його з Microsoft, перевіряє цифровий підпис і запускає в режимі лише виявлення, тож жоден файл не видаляється.</value>
+  </data>
+  <data name="SafetyScannerRun" xml:space="preserve">
+    <value>Завантажити й запустити</value>
+  </data>
+  <data name="SafetyScannerDownloading" xml:space="preserve">
+    <value>Завантаження Microsoft Safety Scanner… {0}%</value>
+  </data>
+  <data name="SafetyScannerStarted" xml:space="preserve">
+    <value>Microsoft Safety Scanner запущено в режимі лише виявлення. Виберіть тип сканування в його вікні.</value>
+  </data>
+  <data name="SafetyScannerFailed" xml:space="preserve">
+    <value>Не вдалося запустити Microsoft Safety Scanner: {0}</value>
+  </data>
+  <data name="SafetyScannerSignatureInvalid" xml:space="preserve">
+    <value>Завантажений файл не має дійсного підпису Microsoft і був видалений.</value>
+  </data>
+  <data name="Threats" xml:space="preserve">
+    <value>Історія виявлень</value>
+  </data>
+  <data name="NoThreats" xml:space="preserve">
+    <value>Загроз не виявлено.</value>
+  </data>
+  <data name="OpenWindowsSecurity" xml:space="preserve">
+    <value>Відкрити в «Безпеці Windows»</value>
+  </data>
+  <data name="SeverityLow" xml:space="preserve">
+    <value>Низький</value>
+  </data>
+  <data name="SeverityModerate" xml:space="preserve">
+    <value>Помірний</value>
+  </data>
+  <data name="SeverityHigh" xml:space="preserve">
+    <value>Високий</value>
+  </data>
+  <data name="SeveritySevere" xml:space="preserve">
+    <value>Критичний</value>
+  </data>
+  <data name="FileDrop" xml:space="preserve">
+    <value>Перетягніть файл сюди</value>
+  </data>
+  <data name="FileDropHint" xml:space="preserve">
+    <value>TweakHub локально обчислює його хеші та перевіряє цифровий підпис. Нічого не вивантажується.</value>
+  </data>
+  <data name="Browse" xml:space="preserve">
+    <value>Огляд…</value>
+  </data>
+  <data name="FileAnalyzing" xml:space="preserve">
+    <value>Аналіз файла…</value>
+  </data>
+  <data name="FileFailed" xml:space="preserve">
+    <value>Не вдалося проаналізувати файл: {0}</value>
+  </data>
+  <data name="FileNotAFile" xml:space="preserve">
+    <value>Виберіть один файл, а не папку.</value>
+  </data>
+  <data name="HashPrivacyNote" xml:space="preserve">
+    <value>Пошук відкриває браузер лише з хешем SHA-256; сам файл ніколи не вивантажується.</value>
+  </data>
+  <data name="CopyHash" xml:space="preserve">
+    <value>Копіювати</value>
+  </data>
+  <data name="SearchVirusTotal" xml:space="preserve">
+    <value>Шукати на VirusTotal</value>
+  </data>
+  <data name="SearchTriage" xml:space="preserve">
+    <value>Шукати в Triage</value>
+  </data>
+  <data name="CopyReport" xml:space="preserve">
+    <value>Копіювати звіт</value>
+  </data>
+  <data name="Signature" xml:space="preserve">
+    <value>Цифровий підпис</value>
+  </data>
+  <data name="SignatureValid" xml:space="preserve">
+    <value>Дійсний і довірений</value>
+  </data>
+  <data name="SignatureNotSigned" xml:space="preserve">
+    <value>Не підписано</value>
+  </data>
+  <data name="SignatureNotApplicable" xml:space="preserve">
+    <value>Не застосовується до цього типу файлів</value>
+  </data>
+  <data name="SignatureUnknown" xml:space="preserve">
+    <value>Не вдалося перевірити</value>
+  </data>
+  <data name="SignatureInvalid" xml:space="preserve">
+    <value>Недійсний ({0})</value>
+  </data>
+  <data name="Signer" xml:space="preserve">
+    <value>Підписано</value>
+  </data>
+  <data name="Issuer" xml:space="preserve">
+    <value>Видано</value>
+  </data>
+  <data name="ValidUntil" xml:space="preserve">
+    <value>Сертифікат дійсний до</value>
+  </data>
+  <data name="Timestamp" xml:space="preserve">
+    <value>Позначка часу від</value>
+  </data>
+  <data name="SignatureType" xml:space="preserve">
+    <value>Тип підпису</value>
+  </data>
+  <data name="SignatureTypeEmbedded" xml:space="preserve">
+    <value>Вбудований у файл</value>
+  </data>
+  <data name="SignatureTypeCatalog" xml:space="preserve">
+    <value>Каталог Windows</value>
+  </data>
+  <data name="Company" xml:space="preserve">
+    <value>Компанія</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>Продукт</value>
+  </data>
+  <data name="FileDescription" xml:space="preserve">
+    <value>Опис</value>
+  </data>
+  <data name="FileVersion" xml:space="preserve">
+    <value>Версія</value>
+  </data>
+  <data name="OriginalName" xml:space="preserve">
+    <value>Оригінальна назва файла</value>
+  </data>
+  <data name="Size" xml:space="preserve">
+    <value>Розмір</value>
+  </data>
+  <data name="TabSystem" xml:space="preserve">
+    <value>Система</value>
+  </data>
+  <data name="TabPrivacy" xml:space="preserve">
+    <value>Конфіденційність і облікові записи</value>
+  </data>
+  <data name="SystemDescription" xml:space="preserve">
+    <value>Мережеві підключення за процесами з цифровим підписом кожної програми.</value>
+  </data>
+  <data name="SystemScan" xml:space="preserve">
+    <value>Сканувати</value>
+  </data>
+  <data name="SystemScanElevated" xml:space="preserve">
+    <value>Сканувати як адміністратор</value>
+  </data>
+  <data name="SystemScanElevatedHint" xml:space="preserve">
+    <value>Показує також шляхи файлів системних і привілейованих процесів.</value>
+  </data>
+  <data name="SystemScanning" xml:space="preserve">
+    <value>Збирання підключень, елементів автозапуску та підписів…</value>
+  </data>
+  <data name="SystemScannedPartial" xml:space="preserve">
+    <value>Проскановано о {0}. Шляхи системних процесів потребують сканування від імені адміністратора.</value>
+  </data>
+  <data name="SystemScannedElevated" xml:space="preserve">
+    <value>Проскановано від імені адміністратора о {0}.</value>
+  </data>
+  <data name="SystemScanFailed" xml:space="preserve">
+    <value>Не вдалося завершити сканування: {0}</value>
+  </data>
+  <data name="ExportReport" xml:space="preserve">
+    <value>Експортувати звіт</value>
+  </data>
+  <data name="ExportFailedTitle" xml:space="preserve">
+    <value>Не вдалося експортувати</value>
+  </data>
+  <data name="TileEstablished" xml:space="preserve">
+    <value>Активні підключення</value>
+  </data>
+  <data name="TileListening" xml:space="preserve">
+    <value>Порти прослуховування</value>
+  </data>
+  <data name="TileReview" xml:space="preserve">
+    <value>До перевірки</value>
+  </data>
+  <data name="ConnectionsTitle" xml:space="preserve">
+    <value>Мережеві підключення</value>
+  </data>
+  <data name="TopProcesses" xml:space="preserve">
+    <value>Процеси з найбільшою кількістю підключень</value>
+  </data>
+  <data name="ChartFilterHint" xml:space="preserve">
+    <value>Виберіть стовпчик, щоб відфільтрувати список; виберіть ще раз, щоб скинути.</value>
+  </data>
+  <data name="ChartEstablished" xml:space="preserve">
+    <value>Активних: {0}</value>
+  </data>
+  <data name="ChartListening" xml:space="preserve">
+    <value>Прослуховують: {0}</value>
+  </data>
+  <data name="FilterPlaceholder" xml:space="preserve">
+    <value>Фільтр</value>
+  </data>
+  <data name="EstablishedOnly" xml:space="preserve">
+    <value>Лише активні</value>
+  </data>
+  <data name="HideLoopback" xml:space="preserve">
+    <value>Приховати локальні (loopback)</value>
+  </data>
+  <data name="ReviewOnly" xml:space="preserve">
+    <value>Лише елементи для перевірки</value>
+  </data>
+  <data name="ColumnProcess" xml:space="preserve">
+    <value>Процес</value>
+  </data>
+  <data name="ColumnProtocol" xml:space="preserve">
+    <value>Протокол</value>
+  </data>
+  <data name="ColumnLocal" xml:space="preserve">
+    <value>Локальна адреса</value>
+  </data>
+  <data name="ColumnRemote" xml:space="preserve">
+    <value>Віддалена адреса</value>
+  </data>
+  <data name="ColumnState" xml:space="preserve">
+    <value>Стан</value>
+  </data>
+  <data name="ColumnSigner" xml:space="preserve">
+    <value>Видавець</value>
+  </data>
+  <data name="ColumnName" xml:space="preserve">
+    <value>Назва</value>
+  </data>
+  <data name="ColumnType" xml:space="preserve">
+    <value>Тип</value>
+  </data>
+  <data name="ColumnCommand" xml:space="preserve">
+    <value>Команда</value>
+  </data>
+  <data name="StateListening" xml:space="preserve">
+    <value>Прослуховування</value>
+  </data>
+  <data name="StateEstablished" xml:space="preserve">
+    <value>Встановлено</value>
+  </data>
+  <data name="TrustUnsigned" xml:space="preserve">
+    <value>Не підписано</value>
+  </data>
+  <data name="TrustScriptHost" xml:space="preserve">
+    <value>Скрипт або хост-програма</value>
+  </data>
+  <data name="TrustMissing" xml:space="preserve">
+    <value>Файл не знайдено</value>
+  </data>
+  <data name="TrustUnknown" xml:space="preserve">
+    <value>Не перевірено</value>
+  </data>
+  <data name="OpenLocation" xml:space="preserve">
+    <value>Відкрити розташування файла</value>
+  </data>
+  <data name="AnalyzeFile" xml:space="preserve">
+    <value>Проаналізувати файл</value>
+  </data>
+  <data name="PathUnavailable" xml:space="preserve">
+    <value>Шлях файла недоступний. Спробуйте сканування від імені адміністратора.</value>
+  </data>
+  <data name="StartupTitle" xml:space="preserve">
+    <value>Автозапуск і закріплення</value>
+  </data>
+  <data name="StartupRun" xml:space="preserve">
+    <value>Run у реєстрі</value>
+  </data>
+  <data name="StartupFolder" xml:space="preserve">
+    <value>Папка автозавантаження</value>
+  </data>
+  <data name="StartupTask" xml:space="preserve">
+    <value>Заплановане завдання</value>
+  </data>
+  <data name="StartupService" xml:space="preserve">
+    <value>Служба</value>
+  </data>
+  <data name="StartupWinlogon" xml:space="preserve">
+    <value>Winlogon</value>
+  </data>
+  <data name="PasswordTitle" xml:space="preserve">
+    <value>Перевірка витоку пароля</value>
+  </data>
+  <data name="PasswordDescription" xml:space="preserve">
+    <value>Перевіряє базу Have I Been Pwned методом k-анонімності: надсилаються лише перші 5 символів хешу SHA-1 пароля, але ніколи не сам пароль.</value>
+  </data>
+  <data name="PasswordPlaceholder" xml:space="preserve">
+    <value>Пароль для перевірки</value>
+  </data>
+  <data name="PasswordCheck" xml:space="preserve">
+    <value>Перевірити</value>
+  </data>
+  <data name="PasswordSafe" xml:space="preserve">
+    <value>Не знайдено у відомих витоках. Використовуйте його лише для одного облікового запису й робіть довгим.</value>
+  </data>
+  <data name="PasswordBreached" xml:space="preserve">
+    <value>Знайдено у витоках даних разів: {0}. Змініть його всюди, де використовуєте.</value>
+  </data>
+  <data name="NetworkFailed" xml:space="preserve">
+    <value>Не вдалося звернутися до сервісу: {0}</value>
+  </data>
+  <data name="DnsTitle" xml:space="preserve">
+    <value>Фільтрувальний DNS і Pi-hole</value>
+  </data>
+  <data name="DnsDescription" xml:space="preserve">
+    <value>Використовуйте DNS-сервіс, що блокує шкідливе ПЗ чи трекери, або свій Pi-hole на кожному підключеному адаптері. Початкова конфігурація зберігається, і її можна відновити.</value>
+  </data>
+  <data name="DnsAutomatic" xml:space="preserve">
+    <value>Автоматично (DHCP)</value>
+  </data>
+  <data name="DnsQuad9" xml:space="preserve">
+    <value>Quad9 – блокує шкідливе ПЗ</value>
+  </data>
+  <data name="DnsCloudflareMalware" xml:space="preserve">
+    <value>Cloudflare – блокує шкідливе ПЗ</value>
+  </data>
+  <data name="DnsAdGuard" xml:space="preserve">
+    <value>AdGuard – блокує рекламу та трекери</value>
+  </data>
+  <data name="DnsCustom" xml:space="preserve">
+    <value>Pi-hole або власний сервер</value>
+  </data>
+  <data name="DnsCustomPlaceholder" xml:space="preserve">
+    <value>напр. 192.168.1.2</value>
+  </data>
+  <data name="DnsTest" xml:space="preserve">
+    <value>Тест</value>
+  </data>
+  <data name="DnsApply" xml:space="preserve">
+    <value>Застосувати</value>
+  </data>
+  <data name="DnsRestore" xml:space="preserve">
+    <value>Відновити оригінал</value>
+  </data>
+  <data name="DnsTesting" xml:space="preserve">
+    <value>Надсилання тестового запиту…</value>
+  </data>
+  <data name="DnsTestOk" xml:space="preserve">
+    <value>{0} відповідає правильно.</value>
+  </data>
+  <data name="DnsTestFailed" xml:space="preserve">
+    <value>{0} не відповів. Перевірте адресу та доступність порту 53.</value>
+  </data>
+  <data name="DnsTestAutomatic" xml:space="preserve">
+    <value>«Автоматично» використовує сервери, які надає ваш маршрутизатор.</value>
+  </data>
+  <data name="DnsInvalid" xml:space="preserve">
+    <value>Введіть від однієї до чотирьох дійсних адрес IPv4 або IPv6 через кому.</value>
+  </data>
+  <data name="DnsNoAdapters" xml:space="preserve">
+    <value>Не знайдено підключеного мережевого адаптера зі шлюзом.</value>
+  </data>
+  <data name="DnsConfirmTitle" xml:space="preserve">
+    <value>Змінити DNS-сервери?</value>
+  </data>
+  <data name="DnsConfirmMessage" xml:space="preserve">
+    <value>Адаптери: {0}
+Новий DNS: {1}
+
+Поточна конфігурація зберігається першого разу, щоб її можна було відновити.</value>
+  </data>
+  <data name="DnsPiholeNote" xml:space="preserve">
+    <value>Ваш маршрутизатор може й далі роздавати IPv6 DNS-сервери в обхід Pi-hole. Спершу перевірте сервер: якщо він недоступний, сайти перестануть завантажуватися, доки ви не відновите налаштування.</value>
+  </data>
+  <data name="DnsApplied" xml:space="preserve">
+    <value>DNS-сервери оновлено, кеш DNS очищено.</value>
+  </data>
+  <data name="DnsRestored" xml:space="preserve">
+    <value>Початкову конфігурацію DNS відновлено.</value>
+  </data>
+  <data name="DnsAdapterChanged" xml:space="preserve">
+    <value>Мережевий адаптер змінився. Оновіть список і повторіть спробу.</value>
+  </data>
+  <data name="DnsBackupUnusable" xml:space="preserve">
+    <value>Жоден збережений параметр DNS не вдалося зіставити з поточним адаптером. Копію збережено.</value>
+  </data>
+  <data name="DnsRestorePartial" xml:space="preserve">
+    <value>DNS відновлено для доступних адаптерів. Решту записів залишено в копії.</value>
+  </data>
+  <data name="DnsFailed" xml:space="preserve">
+    <value>Не вдалося змінити DNS: {0}</value>
+  </data>
+  <data name="AccountsTitle" xml:space="preserve">
+    <value>Видалення облікових записів</value>
+  </data>
+  <data name="AccountsDescription" xml:space="preserve">
+    <value>Прямі посилання на сторінки видалення облікових записів сотень сервісів із каталогу JustDeleteMe (MIT). Список завантажується з GitHub лише на ваш запит.</value>
+  </data>
+  <data name="AccountsLoad" xml:space="preserve">
+    <value>Завантажити список</value>
+  </data>
+  <data name="AccountsUpdate" xml:space="preserve">
+    <value>Оновити список</value>
+  </data>
+  <data name="AccountsDownloading" xml:space="preserve">
+    <value>Завантаження списку JustDeleteMe…</value>
+  </data>
+  <data name="AccountsLoaded" xml:space="preserve">
+    <value>Доступно сервісів: {0}.</value>
+  </data>
+  <data name="AccountsInvalidData" xml:space="preserve">
+    <value>Завантажений список недійсний.</value>
+  </data>
+  <data name="AccountsDifficulty" xml:space="preserve">
+    <value>Складність видалення</value>
+  </data>
+  <data name="AccountsSearch" xml:space="preserve">
+    <value>Пошук сервісу або домену</value>
+  </data>
+  <data name="AccountsOpen" xml:space="preserve">
+    <value>Відкрити сторінку видалення</value>
+  </data>
+  <data name="AccountsMore" xml:space="preserve">
+    <value>Ще результатів: {0}. Уточніть пошук.</value>
+  </data>
+  <data name="AccountsNone" xml:space="preserve">
+    <value>Сервісів не знайдено.</value>
+  </data>
+  <data name="DifficultyEasy" xml:space="preserve">
+    <value>Легко</value>
+  </data>
+  <data name="DifficultyMedium" xml:space="preserve">
+    <value>Середньо</value>
+  </data>
+  <data name="DifficultyHard" xml:space="preserve">
+    <value>Складно</value>
+  </data>
+  <data name="DifficultyImpossible" xml:space="preserve">
+    <value>Неможливо</value>
+  </data>
+  <data name="DifficultyUnknown" xml:space="preserve">
+    <value>Невідомо</value>
+  </data>
+  <data name="MetadataTitle" xml:space="preserve">
+    <value>Метадані файлів</value>
+  </data>
+  <data name="MetadataDescription" xml:space="preserve">
+    <value>Фото й документи можуть розкривати GPS-координати, пристрій, автора та програми. ExifTool читає й видаляє ці метадані локально.</value>
+  </data>
+  <data name="MetadataInstall" xml:space="preserve">
+    <value>Встановити ExifTool</value>
+  </data>
+  <data name="MetadataInstallFailed" xml:space="preserve">
+    <value>Не вдалося встановити ExifTool через winget.</value>
+  </data>
+  <data name="MetadataMissing" xml:space="preserve">
+    <value>ExifTool не встановлено.</value>
+  </data>
+  <data name="MetadataPick" xml:space="preserve">
+    <value>Вибрати файл…</value>
+  </data>
+  <data name="MetadataRemove" xml:space="preserve">
+    <value>Видалити метадані</value>
+  </data>
+  <data name="MetadataRemoveTitle" xml:space="preserve">
+    <value>Видалити всі метадані?</value>
+  </data>
+  <data name="MetadataRemoveMessage" xml:space="preserve">
+    <value>З {0} буде видалено всі метадані, які можна записувати. ExifTool залишає поруч із файлом незмінену копію з суфіксом _original.</value>
+  </data>
+  <data name="MetadataRemoved" xml:space="preserve">
+    <value>Оригінал збережено як {0}.</value>
+  </data>
+  <data name="MetadataSummary" xml:space="preserve">
+    <value>{0}: тегів — {1}, потенційно чутливих — {2}.</value>
+  </data>
+  <data name="MetadataFailed" xml:space="preserve">
+    <value>Не вдалося обробити метадані: {0}</value>
+  </data>
+  <data name="MetadataSensitive" xml:space="preserve">
+    <value>Може розкрити місцезнаходження, особу чи пристрій</value>
+  </data>
+  <data name="MetadataGroup" xml:space="preserve">
+    <value>Група</value>
+  </data>
+  <data name="MetadataTag" xml:space="preserve">
+    <value>Тег</value>
+  </data>
+  <data name="MetadataValue" xml:space="preserve">
+    <value>Значення</value>
+  </data>
+  <data name="DnsIntercepted" xml:space="preserve">
+    <value>Ваша мережа відповідає на DNS-запити, надіслані на будь-яку адресу: маршрутизатор, провайдер чи VPN перехоплює DNS. Тест не може перевірити сервер, а зміни DNS можуть не діяти, доки перехоплення не вимкнено.</value>
+  </data>
+  <data name="StartupEnabled" xml:space="preserve">
+    <value>Увімкнено</value>
+  </data>
+  <data name="StartupDisabled" xml:space="preserve">
+    <value>Вимкнено</value>
+  </data>
+  <data name="StartupDisable" xml:space="preserve">
+    <value>Вимкнути</value>
+  </data>
+  <data name="StartupEnable" xml:space="preserve">
+    <value>Увімкнути</value>
+  </data>
+  <data name="StartupToggleFailedTitle" xml:space="preserve">
+    <value>Елемент автозапуску не змінено</value>
+  </data>
+  <data name="SearchMalwareBazaar" xml:space="preserve">
+    <value>Шукати на MalwareBazaar</value>
+  </data>
+  <data name="CheckRemoteAddress" xml:space="preserve">
+    <value>Перевірити репутацію віддаленої IP на AbuseIPDB (відкриває браузер лише з IP)</value>
+  </data>
+  <data name="TabPolicies" xml:space="preserve">
+    <value>Політики</value>
+  </data>
+  <data name="PoliciesTitle" xml:space="preserve">
+    <value>Примусові групові політики</value>
+  </data>
+  <data name="PoliciesDescription" xml:space="preserve">
+    <value>Значення в HKLM і HKCU\SOFTWARE\Policies перевизначають параметри Windows і часто залишаються після інших твікерів. Скиньте область, щоб повернути керування Windows: TweakHub видалить значення, збереже копію та зможе це скасувати.</value>
+  </data>
+  <data name="PoliciesManagedWarning" xml:space="preserve">
+    <value>Цей ПК приєднано до домену або ним керує організація (MDM): її політики повернуться під час наступної синхронізації. Не скидайте їх без адміністратора.</value>
+  </data>
+  <data name="PoliciesCategorySummary" xml:space="preserve">
+    <value>Значень: {0} · можна скинути: {1} · можна скасувати: {2}</value>
+  </data>
+  <data name="PoliciesAllReset" xml:space="preserve">
+    <value>У цій області не залишилося значень.</value>
+  </data>
+  <data name="PoliciesNone" xml:space="preserve">
+    <value>Примусових політик не знайдено: Windows використовує власні параметри.</value>
+  </data>
+  <data name="PoliciesSummary" xml:space="preserve">
+    <value>Значень: {0}, областей: {1}; задано не TweakHub: {2}.</value>
+  </data>
+  <data name="PoliciesReset" xml:space="preserve">
+    <value>Скинути</value>
+  </data>
+  <data name="PoliciesResetTitle" xml:space="preserve">
+    <value>Скинути політики</value>
+  </data>
+  <data name="PoliciesResetConfirm" xml:space="preserve">
+    <value>{0}: ці значення ({1}) буде видалено, щоб Windows використовувала типові. Копія зберігається, «Скасувати» поверне їх.
+
+{2}</value>
+  </data>
+  <data name="PoliciesFailed" xml:space="preserve">
+    <value>Не всі значення вдалося змінити (запит адміністратора відхилено?). Нічого не залишено наполовину: змінені значення повернуто.</value>
+  </data>
+  <data name="PoliciesOwnedNote" xml:space="preserve">
+    <value>Значення з позначкою [TweakHub] належать твікам TweakHub і тут не скидаються: скасуйте їх у «Твіках реєстру».</value>
+  </data>
+  <data name="PoliciesShowValues" xml:space="preserve">
+    <value>Показати значення в цій області</value>
+  </data>
+  <data name="StartupPageTitle" xml:space="preserve">
+    <value>Автозапуск</value>
+  </data>
+  <data name="StartupPageDescription" xml:space="preserve">
+    <value>Усе, що запускається з Windows або під час входу: ключі Run, папки автозавантаження, заплановані завдання, служби, драйвери, розширення Провідника, точки перехоплення та підписки WMI. Видалені елементи спершу копіюються, їх можна відновити.</value>
+  </data>
+  <data name="StartupMovedDescription" xml:space="preserve">
+    <value>Елементи автозапуску, заплановані завдання та служби мають окрему сторінку з вимкненням, видаленням і відновленням.</value>
+  </data>
+  <data name="StartupOpenPage" xml:space="preserve">
+    <value>Відкрити «Автозапуск»</value>
+  </data>
+  <data name="StartupScanElevatedHint" xml:space="preserve">
+    <value>Також показує завдання, споживачів і ключі, які можуть читати лише адміністратори.</value>
+  </data>
+  <data name="StartupScannedPartial" xml:space="preserve">
+    <value>Проскановано о {0}. Деякі завдання та підписки WMI потребують сканування від імені адміністратора.</value>
+  </data>
+  <data name="StartupPolicyRun" xml:space="preserve">
+    <value>Run (політика)</value>
+  </data>
+  <data name="StartupActiveSetup" xml:space="preserve">
+    <value>Active Setup</value>
+  </data>
+  <data name="StartupDriver" xml:space="preserve">
+    <value>Драйвер</value>
+  </data>
+  <data name="StartupShellEx" xml:space="preserve">
+    <value>Розширення Провідника</value>
+  </data>
+  <data name="StartupIfeo" xml:space="preserve">
+    <value>Налагоджувач (IFEO)</value>
+  </data>
+  <data name="StartupAppInit" xml:space="preserve">
+    <value>AppInit DLL</value>
+  </data>
+  <data name="StartupWmi" xml:space="preserve">
+    <value>Підписка WMI</value>
+  </data>
+  <data name="StartupCategoryAll" xml:space="preserve">
+    <value>Усі</value>
+  </data>
+  <data name="StartupCategoryLogon" xml:space="preserve">
+    <value>Вхід</value>
+  </data>
+  <data name="StartupCategoryTasks" xml:space="preserve">
+    <value>Заплановані завдання</value>
+  </data>
+  <data name="StartupCategoryServices" xml:space="preserve">
+    <value>Служби</value>
+  </data>
+  <data name="StartupCategoryDrivers" xml:space="preserve">
+    <value>Драйвери</value>
+  </data>
+  <data name="StartupCategoryExplorer" xml:space="preserve">
+    <value>Провідник</value>
+  </data>
+  <data name="StartupCategoryHijacks" xml:space="preserve">
+    <value>Перехоплення</value>
+  </data>
+  <data name="StartupCategoryWmi" xml:space="preserve">
+    <value>WMI</value>
+  </data>
+  <data name="TriggerEvent" xml:space="preserve">
+    <value>Подія</value>
+  </data>
+  <data name="TriggerTime" xml:space="preserve">
+    <value>Одноразово</value>
+  </data>
+  <data name="TriggerDaily" xml:space="preserve">
+    <value>Щодня</value>
+  </data>
+  <data name="TriggerWeekly" xml:space="preserve">
+    <value>Щотижня</value>
+  </data>
+  <data name="TriggerMonthly" xml:space="preserve">
+    <value>Щомісяця</value>
+  </data>
+  <data name="TriggerIdle" xml:space="preserve">
+    <value>Простій</value>
+  </data>
+  <data name="TriggerRegistration" xml:space="preserve">
+    <value>Під час створення</value>
+  </data>
+  <data name="TriggerBoot" xml:space="preserve">
+    <value>Під час запуску</value>
+  </data>
+  <data name="TriggerLogon" xml:space="preserve">
+    <value>Під час входу</value>
+  </data>
+  <data name="TriggerSessionState" xml:space="preserve">
+    <value>Блокування/розблокування</value>
+  </data>
+  <data name="TriggerOther" xml:space="preserve">
+    <value>Інше</value>
+  </data>
+  <data name="ColumnCategory" xml:space="preserve">
+    <value>Категорія</value>
+  </data>
+  <data name="ColumnImage" xml:space="preserve">
+    <value>Шлях образу</value>
+  </data>
+  <data name="ColumnLocation" xml:space="preserve">
+    <value>Розташування</value>
+  </data>
+  <data name="ColumnTrigger" xml:space="preserve">
+    <value>Тригер</value>
+  </data>
+  <data name="ColumnUser" xml:space="preserve">
+    <value>Користувач</value>
+  </data>
+  <data name="ColumnLastRun" xml:space="preserve">
+    <value>Останній запуск</value>
+  </data>
+  <data name="ColumnNextRun" xml:space="preserve">
+    <value>Наступний запуск</value>
+  </data>
+  <data name="ColumnFileDate" xml:space="preserve">
+    <value>Дата файла</value>
+  </data>
+  <data name="ColumnDeleted" xml:space="preserve">
+    <value>Видалені</value>
+  </data>
+  <data name="StartupHideMicrosoft" xml:space="preserve">
+    <value>Приховати елементи Microsoft і Windows</value>
+  </data>
+  <data name="StartupUnsignedOnly" xml:space="preserve">
+    <value>Лише непідписані</value>
+  </data>
+  <data name="StartupMissingOnly" xml:space="preserve">
+    <value>Лише відсутні файли</value>
+  </data>
+  <data name="StartupFileMissing" xml:space="preserve">
+    <value>Файл відсутній</value>
+  </data>
+  <data name="StartupFileMissingHint" xml:space="preserve">
+    <value>Програми більше не існує: запис осиротілий, його безпечно видалити.</value>
+  </data>
+  <data name="StartupDelete" xml:space="preserve">
+    <value>Видалити</value>
+  </data>
+  <data name="StartupDeleteTitle" xml:space="preserve">
+    <value>Видалити елемент автозапуску</value>
+  </data>
+  <data name="StartupDeleteConfirm" xml:space="preserve">
+    <value>Видалити «{0}»? Спершу зберігається копія, її можна відновити з «Видалених».</value>
+  </data>
+  <data name="StartupDeleteServiceConfirm" xml:space="preserve">
+    <value>Видалити службу «{0}»? Зазвичай досить її вимкнути. Якщо вона працює, її спершу буде зупинено, але ніколи — коли від неї залежать інші запущені служби. Спершу зберігається копія її ключа реєстру; відновлена служба повертається після перезавантаження.</value>
+  </data>
+  <data name="StartupDeleteFailedTitle" xml:space="preserve">
+    <value>Елемент не видалено</value>
+  </data>
+  <data name="StartupDeleted" xml:space="preserve">
+    <value>«{0}» видалено. Копія — у «Видалених».</value>
+  </data>
+  <data name="StartupBackupsTitle" xml:space="preserve">
+    <value>Видалені ({0})</value>
+  </data>
+  <data name="StartupRestore" xml:space="preserve">
+    <value>Відновити</value>
+  </data>
+  <data name="StartupRestoreFailedTitle" xml:space="preserve">
+    <value>Елемент не відновлено</value>
+  </data>
+  <data name="StartupRestored" xml:space="preserve">
+    <value>«{0}» відновлено. Проскануйте ще раз, щоб побачити в списку.</value>
+  </data>
+  <data name="StartupRestoredService" xml:space="preserve">
+    <value>«{0}» відновлено. Служба повернеться після перезавантаження; проскануйте ще раз, щоб побачити її.</value>
+  </data>
+  <data name="StartupJumpToEntry" xml:space="preserve">
+    <value>Відкрити розташування (реєстр, папка чи Планувальник завдань)</value>
+  </data>
+  <data name="StartupFileProperties" xml:space="preserve">
+    <value>Властивості файла</value>
+  </data>
+  <data name="StartupProtectedDriver" xml:space="preserve">
+    <value>Драйвери тут доступні лише для читання.</value>
+  </data>
+  <data name="StartupProtectedWinlogon" xml:space="preserve">
+    <value>Видалення оболонки входу може залишити Windows без робочого стола: виправте значення в редакторі реєстру.</value>
+  </data>
+  <data name="StartupProtectedWindows" xml:space="preserve">
+    <value>Частина Windows: видалити не можна.</value>
+  </data>
+  <data name="StartupProtectedWindowsService" xml:space="preserve">
+    <value>Служба Windows: необов’язковими керуйте в «Безпека → Служби».</value>
+  </data>
+  <data name="DeviceGuardDetail" xml:space="preserve">
+    <value>VBS: {0} · Цілісність пам’яті налаштована: {1} · Політика: {2}</value>
+  </data>
+  <data name="DeviceGuardNotRunning" xml:space="preserve">
+    <value>Налаштовано, зупинено</value>
+  </data>
+  <data name="DeviceGuardLocked" xml:space="preserve">
+    <value>Увімкнено з блокуванням UEFI</value>
+  </data>
+  <data name="DeviceGuardUnlocked" xml:space="preserve">
+    <value>Увімкнено без блокування UEFI</value>
+  </data>
+  <data name="CheckStatusPassed" xml:space="preserve"><value>Пройдено</value></data>
+  <data name="CheckStatusFailed" xml:space="preserve"><value>Потребує уваги</value></data>
+  <data name="CheckStatusUnknown" xml:space="preserve"><value>Стан недоступний</value></data>
+  <data name="ProtectionChecksTitle" xml:space="preserve"><value>Перевірки захисту</value></data>
+  <data name="TabOutbound" xml:space="preserve">
+    <value>Вихідні</value>
+  </data>
+  <data name="OutboundTitle" xml:space="preserve">
+    <value>Блокувати вихідні підключення</value>
+  </data>
+  <data name="OutboundDescription" xml:space="preserve">
+    <value>Розширена функція за бажанням. Брандмауер Windows блокує всі вихідні підключення, крім необхідних для Windows і дозволених вами застосунків. Це може не дати невідомій програмі, наприклад викрадачу даних, надсилати їх напряму. Windows не повідомляє, коли блокує застосунок: перевіряйте «Нещодавно заблоковані».</value>
+  </data>
+  <data name="OutboundLimits" xml:space="preserve">
+    <value>Обмеження: це не зупиняє все шкідливе ПЗ. Шкідливе ПЗ з правами адміністратора може змінити брандмауер; код, що виконується через дозволений застосунок (браузер, хости скриптів), проходить; DNS лишається дозволеним; наявні дозвільні правила діють; локальній крадіжці чи пошкодженню це не запобігає. Інструменти віддаленого доступу та VPN від’єднаються, якщо їх не дозволити.</value>
+  </data>
+  <data name="OutboundStatusOn" xml:space="preserve">
+    <value>Стан: вихідні підключення заблоковано.</value>
+  </data>
+  <data name="OutboundStatusPending" xml:space="preserve">
+    <value>Стан: заблоковано, очікується ваше підтвердження. Без підтвердження повернеться автоматично.</value>
+  </data>
+  <data name="OutboundStatusOff" xml:space="preserve">
+    <value>Стан: вимкнено (типово для Windows).</value>
+  </data>
+  <data name="OutboundEnable" xml:space="preserve">
+    <value>Увімкнути</value>
+  </data>
+  <data name="OutboundDisable" xml:space="preserve">
+    <value>Вимкнути й відновити</value>
+  </data>
+  <data name="OutboundAllowedTitle" xml:space="preserve">
+    <value>Дозволені застосунки</value>
+  </data>
+  <data name="OutboundEssentials" xml:space="preserve">
+    <value>Завжди дозволені: служби Windows, що працюють під системними обліковими записами (SYSTEM, Local Service, Network Service), як-от Windows Update, Delivery Optimization, Служба часу Windows і Microsoft Defender. Програмам, що працюють від вашого користувача, зокрема шкідливим без прав адміністратора, тут потрібне дозвільне правило. DNS і DHCP використовують вбудовані правила Windows.</value>
+  </data>
+  <data name="OutboundAddApp" xml:space="preserve">
+    <value>Додати застосунок…</value>
+  </data>
+  <data name="OutboundRemove" xml:space="preserve">
+    <value>Видалити</value>
+  </data>
+  <data name="OutboundBlockedTitle" xml:space="preserve">
+    <value>Нещодавно заблоковані</value>
+  </data>
+  <data name="OutboundBlockedDescription" xml:space="preserve">
+    <value>Вихідні підключення, заблоковані за останню годину (подія безпеки 5157). Ніщо не дозволяється автоматично.</value>
+  </data>
+  <data name="OutboundBlockedLoad" xml:space="preserve">
+    <value>Завантажити (адміністратор)</value>
+  </data>
+  <data name="OutboundBlockedNone" xml:space="preserve">
+    <value>За останню годину заблокованих вихідних підключень немає.</value>
+  </data>
+  <data name="OutboundBlockedDetails" xml:space="preserve">
+    <value>Заблоковано підключень: {0}, останнє до {1}</value>
+  </data>
+  <data name="OutboundAllow" xml:space="preserve">
+    <value>Дозволити</value>
+  </data>
+  <data name="OutboundEnableConfirm" xml:space="preserve">
+    <value>Брандмауер Windows блокуватиме вихідні підключення в усіх мережах, крім необхідних для Windows і дозволених вами застосунків. Браузери та інші застосунки втратять доступ до інтернету, доки ви їх не дозволите.
+
+Після ввімкнення підтвердьте протягом 60 секунд, інакше все повернеться автоматично. Увімкнути?</value>
+  </data>
+  <data name="OutboundKeepTitle" xml:space="preserve">
+    <value>Зберегти цей параметр?</value>
+  </data>
+  <data name="OutboundKeepMessage" xml:space="preserve">
+    <value>Вихідні підключення тепер заблоковано. Якщо не вибрати «Зберегти», Брандмауер Windows о {0} повернеться до попереднього параметра, навіть якщо TweakHub закриється.</value>
+  </data>
+  <data name="OutboundKeep" xml:space="preserve">
+    <value>Зберегти</value>
+  </data>
+  <data name="OutboundRevert" xml:space="preserve">
+    <value>Повернути зараз</value>
+  </data>
+  <data name="OutboundAlreadyReverted" xml:space="preserve">
+    <value>Відкат за таймером уже виконано: вихідні підключення знову дозволені.</value>
+  </data>
+  <data name="OutboundExeFilter" xml:space="preserve">
+    <value>Програми (*.exe)|*.exe</value>
+  </data>
+  <data name="OutboundAllowConfirm" xml:space="preserve">
+    <value>Дозволити цій програмі підключатися до інтернету?
+
+{0}</value>
+  </data>
+  <data name="OutboundWarnScriptHost" xml:space="preserve">
+    <value>Увага: хости скриптів і системні хости виконують сторонній код. Дозвіл для них відкриває підключення скриптам і шкідливому ПЗ.</value>
+  </data>
+  <data name="OutboundWarnUnsigned" xml:space="preserve">
+    <value>Увага: ця програма в папці, куди ваш обліковий запис може записувати, і не має дійсного підпису. Шкідливе ПЗ може її підмінити.</value>
+  </data>
+  <data name="OutboundWarnVersioned" xml:space="preserve">
+    <value>Увага: цей шлях містить номер версії. Правило перестане діяти після оновлення застосунку.</value>
+  </data>
+  <data name="OutboundRefuseOff" xml:space="preserve">
+    <value>Не вдається увімкнути: Брандмауер Windows вимкнено принаймні для одного профілю мережі.</value>
+  </data>
+  <data name="OutboundRefuseLocalRules" xml:space="preserve">
+    <value>Не вдається увімкнути: політика змушує Брандмауер Windows ігнорувати локальні правила, тож дозвільні правила не діяли б.</value>
+  </data>
+  <data name="OutboundRefusePolicy" xml:space="preserve">
+    <value>Не вдається увімкнути: на цьому ПК Брандмауером Windows керує групова політика.</value>
+  </data>
+  <data name="OutboundRefuseThirdParty" xml:space="preserve">
+    <value>Не вдається увімкнути: зареєстровано інший брандмауер ({0}). Використовуйте лише один засіб керування брандмауером.</value>
+  </data>
+  <data name="OutboundAlreadyBlocked" xml:space="preserve">
+    <value>Вихідні підключення вже заблоковано іншим параметром. TweakHub не перебирає блокування, яке не встановлював.</value>
+  </data>
+  <data name="OutboundOnlyLocalExe" xml:space="preserve">
+    <value>Виберіть файл програми (.exe) на локальному диску.</value>
+  </data>
+  <data name="TabBrowsers" xml:space="preserve">
+    <value>Браузери</value>
+  </data>
+  <data name="BrowsersTitle" xml:space="preserve">
+    <value>Захист браузера</value>
+  </data>
+  <data name="BrowsersDescription" xml:space="preserve">
+    <value>Рекомендовані розширення та параметри для браузерів на цьому ПК.
+• Для кожної зміни є копія, її можна скасувати тут.
+• Якщо зміна потребує перезапуску браузера, поруч з’являється значок перезапуску.</value>
+  </data>
+  <data name="BrowsersNone" xml:space="preserve">
+    <value>Браузерів Chromium не знайдено (Chrome, Edge, Brave, Vivaldi, Chromium).</value>
+  </data>
+  <data name="BrowsersExtensionsNote" xml:space="preserve">
+    <value>«Встановити» додає розширення з магазину браузера й тримає його увімкненим: браузер показує «Керується вашою організацією». «Вимкнути» відключає його політикою браузера. «Деінсталювати» прибирає встановлені TweakHub; для інших переводить у браузер.</value>
+  </data>
+  <data name="BrowserExtInstall" xml:space="preserve">
+    <value>Встановити</value>
+  </data>
+  <data name="BrowserExtStore" xml:space="preserve">
+    <value>Сторінка в магазині</value>
+  </data>
+  <data name="BrowserExtProject" xml:space="preserve">
+    <value>Сторінка проєкту</value>
+  </data>
+  <data name="BrowserExtByTweakHub" xml:space="preserve">
+    <value>Встановлено TweakHub</value>
+  </data>
+  <data name="BrowserExtElsewhere" xml:space="preserve">
+    <value>Встановлено іншою політикою</value>
+  </data>
+  <data name="BrowserManualInstall" xml:space="preserve">
+    <value>Цей браузер не може використовувати оновлювач Chrome Web Store: встановлюйте розширення вручну зі сторінки проєкту.</value>
+  </data>
+  <data name="BrowserInstallConfirm" xml:space="preserve">
+    <value>Встановити {0} у {1}?
+
+TweakHub додасть це значення політики:
+{2}
+
+Браузер покаже «Керується вашою організацією» та встановить розширення під час наступного запуску. Щоб скасувати, видаліть його тут.</value>
+  </data>
+  <data name="BrowserRemoveConfirm" xml:space="preserve">
+    <value>Видалити {0} з {1}? TweakHub видалить додане значення політики, і браузер деінсталює розширення під час наступного запуску.</value>
+  </data>
+  <data name="BrowserActionFailed" xml:space="preserve">
+    <value>Зміну не застосовано. Можливо, запит адміністратора скасовано або значення змінено поза TweakHub.</value>
+  </data>
+  <data name="BrowserPoliciesTitle" xml:space="preserve">
+    <value>Політики браузерів</value>
+  </data>
+  <data name="BrowserPolicyApplied" xml:space="preserve">
+    <value>Застосовано</value>
+  </data>
+  <data name="BrowserPolicyNotApplied" xml:space="preserve">
+    <value>Не застосовано</value>
+  </data>
+  <data name="BrowserPolicyPartial" xml:space="preserve">
+    <value>Застосовано частково</value>
+  </data>
+  <data name="BrowserPolicyConfirm" xml:space="preserve">
+    <value>{0}
+
+Буде записано ці значення. Щоб застосувати, перезапустіть браузер.
+{1}</value>
+  </data>
+  <data name="BrowserSettingsTitle" xml:space="preserve">
+    <value>Налаштування</value>
+  </data>
+  <data name="BrowserSettingsDescription" xml:space="preserve">
+    <value>Вмикайте чи вимикайте кожен параметр або почніть із пресета; розгорніть рядок, щоб побачити, що він робить.
+Щоб створити власний пресет, позначте зірочкою параметри й розширення або скористайтеся «Зберегти вибір», щоб додати вже увімкнене. «Застосувати» вмикає все одним клацанням, зокрема на новому ПК після імпорту профілю. «Відновити все» скасовує параметри; розширення мають власну кнопку «Видалити».</value>
+  </data>
+  <data name="BrowserPresetLabel" xml:space="preserve">
+    <value>Пресети застосовуються до параметрів і розширень нижче. Поточний: {0}</value>
+  </data>
+  <data name="BrowserPreset_privacy" xml:space="preserve">
+    <value>Конфіденційність</value>
+  </data>
+  <data name="BrowserPreset_performance" xml:space="preserve">
+    <value>Продуктивність</value>
+  </data>
+  <data name="BrowserPreset_security" xml:space="preserve">
+    <value>Безпека</value>
+  </data>
+  <data name="BrowserPresetCustom" xml:space="preserve">
+    <value>Власні</value>
+  </data>
+  <data name="BrowserPresetNone" xml:space="preserve">
+    <value>немає</value>
+  </data>
+  <data name="BrowserRestoreAll" xml:space="preserve">
+    <value>Відновити все</value>
+  </data>
+  <data name="BrowserCategory_privacy" xml:space="preserve">
+    <value>Конфіденційність</value>
+  </data>
+  <data name="BrowserCategory_ai" xml:space="preserve">
+    <value>Штучний інтелект</value>
+  </data>
+  <data name="BrowserCategory_performance" xml:space="preserve">
+    <value>Продуктивність</value>
+  </data>
+  <data name="BrowserCategory_security" xml:space="preserve">
+    <value>Безпека</value>
+  </data>
+  <data name="BrowserSettingApplyConfirm" xml:space="preserve">
+    <value>{0}
+
+Буде внесено ці зміни, а початкові значення збережено для відновлення:
+{1}</value>
+  </data>
+  <data name="BrowserSettingRestoreConfirm" xml:space="preserve">
+    <value>{0}
+
+Значення, змінені TweakHub, повернуться до попередніх. Значення, задані кимось іншим, не чіпаються.
+{1}</value>
+  </data>
+  <data name="BrowserFlagPreview" xml:space="preserve">
+    <value>Прапорець {0} = Enabled ({1})</value>
+  </data>
+  <data name="BrowserCloseFirst" xml:space="preserve">
+    <value>Закрийте {0} і повторіть спробу: браузер перезаписує свій файл налаштувань під час виходу.</value>
+  </data>
+  <data name="BrowserLegacyDescription" xml:space="preserve">
+    <value>Групи, застосовані TweakHub 1.10 або 1.11. Відновіть їх тут або вимкніть окремі параметри вище, що охоплюють ті самі значення.</value>
+  </data>
+  <data name="BrowserOpenPolicies" xml:space="preserve">
+    <value>Сторінка політик</value>
+  </data>
+  <data name="BrowserOpenFlags" xml:space="preserve">
+    <value>Сторінка прапорців</value>
+  </data>
+  <data name="BrowserSetting_third_party_cookies" xml:space="preserve">
+    <value>Блокувати сторонні файли cookie</value>
+  </data>
+  <data name="BrowserSetting_third_party_cookies_Desc" xml:space="preserve">
+    <value>Сайти не зможуть стежити за вами через cookie інших доменів. Деякі входи, вбудовані з іншого сайту, можуть перестати працювати.</value>
+  </data>
+  <data name="BrowserSetting_url_data_collection" xml:space="preserve">
+    <value>Без анонімного збору відвіданих URL</value>
+  </data>
+  <data name="BrowserSetting_url_data_collection_Desc" xml:space="preserve">
+    <value>Браузери на базі Chrome припиняють надсилати адреси відвіданих сторінок для покращення пошуку та перегляду.</value>
+  </data>
+  <data name="BrowserSetting_domain_reliability" xml:space="preserve">
+    <value>Без звітів Domain Reliability</value>
+  </data>
+  <data name="BrowserSetting_domain_reliability_Desc" xml:space="preserve">
+    <value>Прихована служба, що надсилає Google звіти про мережеві помилки з відвіданими сайтами. Жоден параметр браузера її не вимикає.</value>
+  </data>
+  <data name="BrowserSetting_cloud_spellcheck" xml:space="preserve">
+    <value>Перевірка правопису лише на цьому ПК</value>
+  </data>
+  <data name="BrowserSetting_cloud_spellcheck_Desc" xml:space="preserve">
+    <value>Введений текст більше не надсилається службі правопису Google; вбудований словник працює й далі.</value>
+  </data>
+  <data name="BrowserSetting_feedback_surveys" xml:space="preserve">
+    <value>Без опитувань відгуків</value>
+  </data>
+  <data name="BrowserSetting_feedback_surveys_Desc" xml:space="preserve">
+    <value>Chrome припиняє показувати опитування в браузері, зокрема щодо Safe Browsing.</value>
+  </data>
+  <data name="BrowserSetting_error_page_service" xml:space="preserve">
+    <value>Сторінки помилок без вебслужби</value>
+  </data>
+  <data name="BrowserSetting_error_page_service_Desc" xml:space="preserve">
+    <value>Коли сторінка не завантажується, адреса не надсилається Google чи Microsoft для пропозиції схожих сторінок.</value>
+  </data>
+  <data name="BrowserSetting_browser_telemetry" xml:space="preserve">
+    <value>Телеметрію браузера вимкнено</value>
+  </data>
+  <data name="BrowserSetting_browser_telemetry_Desc" xml:space="preserve">
+    <value>Вимикає статистику використання в Brave (P3A, stats ping), діагностичні дані в Edge та телеметрію й дослідження у Firefox. Chrome відхиляє цю політику на некерованому ПК.</value>
+  </data>
+  <data name="BrowserSetting_network_prediction" xml:space="preserve">
+    <value>Без попереднього завантаження сторінок</value>
+  </data>
+  <data name="BrowserSetting_network_prediction_Desc" xml:space="preserve">
+    <value>Браузер припиняє завантажувати сторінки та шукати адреси до вашого клацання. Менше даних іде на сайти, які ви не відкриваєте; клацання може здаватися трохи повільнішим.</value>
+  </data>
+  <data name="BrowserSetting_webrtc_local_ip" xml:space="preserve">
+    <value>Не розкривати локальну IP через WebRTC</value>
+  </data>
+  <data name="BrowserSetting_webrtc_local_ip_Desc" xml:space="preserve">
+    <value>Сайти з WebRTC (відеодзвінки) бачать лише вашу загальнодоступну адресу, а не адресу в домашній мережі.</value>
+  </data>
+  <data name="BrowserSetting_search_suggestions" xml:space="preserve">
+    <value>Без пошукових підказок під час введення</value>
+  </data>
+  <data name="BrowserSetting_search_suggestions_Desc" xml:space="preserve">
+    <value>Те, що ви вводите в адресному рядку, більше не надсилається пошуковій системі до натискання Enter.</value>
+  </data>
+  <data name="BrowserSetting_chrome_variations" xml:space="preserve">
+    <value>Експерименти Google: лише критичні виправлення</value>
+  </data>
+  <data name="BrowserSetting_chrome_variations_Desc" xml:space="preserve">
+    <value>Chrome припиняє участь у польових випробуваннях Google на користувачах, але й далі отримує критичні виправлення, що доставляються тим самим шляхом.</value>
+  </data>
+  <data name="BrowserSetting_edge_personalization" xml:space="preserve">
+    <value>Edge: без звітів для персоналізації</value>
+  </data>
+  <data name="BrowserSetting_edge_personalization_Desc" xml:space="preserve">
+    <value>Edge припиняє надсилати Microsoft дані перегляду для персоналізації реклами, новин та інших служб.</value>
+  </data>
+  <data name="BrowserSetting_edge_shopping" xml:space="preserve">
+    <value>Edge: без помічника з покупок</value>
+  </data>
+  <data name="BrowserSetting_edge_shopping_Desc" xml:space="preserve">
+    <value>Без порівняння цін, купонів і кешбеку під час покупок.</value>
+  </data>
+  <data name="BrowserSetting_edge_recommendations" xml:space="preserve">
+    <value>Edge: без рекомендацій, Spotlight і Rewards</value>
+  </data>
+  <data name="BrowserSetting_edge_recommendations_Desc" xml:space="preserve">
+    <value>Приховує рекламу Microsoft у браузері, пропозиції Spotlight і кнопку Microsoft Rewards.</value>
+  </data>
+  <data name="BrowserSetting_edge_tracking_strict" xml:space="preserve">
+    <value>Edge: суворе запобігання стеженню</value>
+  </data>
+  <data name="BrowserSetting_edge_tracking_strict_Desc" xml:space="preserve">
+    <value>Блокує більшість трекерів на сайтах. Деякі сторінки, відео чи входи можуть не працювати, доки ви не дозволите сайт.</value>
+  </data>
+  <data name="BrowserSetting_firefox_tracking_protection" xml:space="preserve">
+    <value>Firefox: захист від стеження з криптомайнерами та відбитками</value>
+  </data>
+  <data name="BrowserSetting_firefox_tracking_protection_Desc" xml:space="preserve">
+    <value>Вмикає захист від стеження Firefox і також блокує скрипти криптомайнінгу та цифрових відбитків.</value>
+  </data>
+  <data name="BrowserSetting_firefox_messaging" xml:space="preserve">
+    <value>Firefox: без рекомендацій і вступного знайомства</value>
+  </data>
+  <data name="BrowserSetting_firefox_messaging_Desc" xml:space="preserve">
+    <value>Без рекомендацій розширень і функцій, без розділу More from Mozilla і вступного знайомства під час першого запуску.</value>
+  </data>
+  <data name="BrowserSetting_local_ai_model" xml:space="preserve">
+    <value>Не завантажувати локальну модель ШІ</value>
+  </data>
+  <data name="BrowserSetting_local_ai_model_Desc" xml:space="preserve">
+    <value>Chrome та Edge припиняють завантажувати свою локальну модель ШІ (Gemini Nano, близько 4 ГБ) і видаляють уже завантажену. Функції, яким вона потрібна, перестають працювати.</value>
+  </data>
+  <data name="BrowserSetting_chrome_ai_features" xml:space="preserve">
+    <value>Chrome: без Gemini та функцій ШІ</value>
+  </data>
+  <data name="BrowserSetting_chrome_ai_features_Desc" xml:space="preserve">
+    <value>Вимикає Gemini у Chrome, режим ШІ, «Допоможи написати», порівняння вкладок і допомогу ШІ в DevTools.</value>
+  </data>
+  <data name="BrowserSetting_edge_copilot" xml:space="preserve">
+    <value>Edge: без значка та бічної панелі Copilot</value>
+  </data>
+  <data name="BrowserSetting_edge_copilot_Desc" xml:space="preserve">
+    <value>Приховує кнопку Copilot і бічну панель, що також припиняє фонове завантаження її застосунків.</value>
+  </data>
+  <data name="BrowserSetting_brave_leo" xml:space="preserve">
+    <value>Brave: без Leo</value>
+  </data>
+  <data name="BrowserSetting_brave_leo_Desc" xml:space="preserve">
+    <value>Вимикає Leo — ШІ-помічника Brave.</value>
+  </data>
+  <data name="BrowserSetting_firefox_ai" xml:space="preserve">
+    <value>Firefox: без функцій ШІ</value>
+  </data>
+  <data name="BrowserSetting_firefox_ai_Desc" xml:space="preserve">
+    <value>Вимикає функції генеративного ШІ Firefox, як-от бічну панель чат-бота та попередній перегляд посилань.</value>
+  </data>
+  <data name="BrowserSetting_background_mode" xml:space="preserve">
+    <value>Без фонових процесів після закриття</value>
+  </data>
+  <data name="BrowserSetting_background_mode_Desc" xml:space="preserve">
+    <value>Браузер справді закривається, коли ви закриваєте останнє вікно, а не лишається в треї.</value>
+  </data>
+  <data name="BrowserSetting_memory_saver" xml:space="preserve">
+    <value>Економію пам’яті ввімкнено</value>
+  </data>
+  <data name="BrowserSetting_memory_saver_Desc" xml:space="preserve">
+    <value>Вкладки, якими давно не користувалися, вивантажуються для звільнення пам’яті та перезавантажуються під час відкриття.</value>
+  </data>
+  <data name="BrowserSetting_edge_startup_boost" xml:space="preserve">
+    <value>Edge: без прискореного запуску</value>
+  </data>
+  <data name="BrowserSetting_edge_startup_boost_Desc" xml:space="preserve">
+    <value>Edge припиняє запускатися з Windows і тримати процеси, щоб відкриватися швидше.</value>
+  </data>
+  <data name="BrowserSetting_edge_sleeping_tabs" xml:space="preserve">
+    <value>Edge: сплячі вкладки увімкнено</value>
+  </data>
+  <data name="BrowserSetting_edge_sleeping_tabs_Desc" xml:space="preserve">
+    <value>Неактивні вкладки засинають, щоб заощаджувати пам’ять і ЦП.</value>
+  </data>
+  <data name="BrowserSetting_edge_news_feed" xml:space="preserve">
+    <value>Edge: нова вкладка без стрічки новин</value>
+  </data>
+  <data name="BrowserSetting_edge_news_feed_Desc" xml:space="preserve">
+    <value>Сторінка нової вкладки більше не завантажує новини, рекламу та віджети Microsoft Start.</value>
+  </data>
+  <data name="BrowserSetting_brave_extras" xml:space="preserve">
+    <value>Brave: без Rewards, Wallet, VPN і News</value>
+  </data>
+  <data name="BrowserSetting_brave_extras_Desc" xml:space="preserve">
+    <value>Вимикає вбудовані в Brave криптослужби, VPN і новини, що також припиняє їхню фонову роботу.</value>
+  </data>
+  <data name="BrowserSetting_parallel_downloads" xml:space="preserve">
+    <value>Паралельне завантаження</value>
+  </data>
+  <data name="BrowserSetting_parallel_downloads_Desc" xml:space="preserve">
+    <value>Великі файли завантажуються кількома з’єднаннями одночасно, що часто швидше. Закрийте браузер перед зміною.</value>
+  </data>
+  <data name="BrowserSetting_dns_over_https" xml:space="preserve">
+    <value>DNS over HTTPS (автоматично)</value>
+  </data>
+  <data name="BrowserSetting_dns_over_https_Desc" xml:space="preserve">
+    <value>Пошук адрес сайтів шифрується, якщо ваш DNS-провайдер це підтримує, зі звичайним запитом як резервом.</value>
+  </data>
+  <data name="BrowserSetting_https_upgrades" xml:space="preserve">
+    <value>Переходити на HTTPS, коли можливо</value>
+  </data>
+  <data name="BrowserSetting_https_upgrades_Desc" xml:space="preserve">
+    <value>Посилання на сторінки http:// відкриваються через HTTPS, якщо сайт це підтримує.</value>
+  </data>
+  <data name="BrowserSetting_https_only_balanced" xml:space="preserve">
+    <value>Попереджати перед сайтами лише з HTTP</value>
+  </data>
+  <data name="BrowserSetting_https_only_balanced_Desc" xml:space="preserve">
+    <value>Режим «лише HTTPS», збалансований: браузер попереджає перед відкриттям сайту зовсім без HTTPS.</value>
+  </data>
+  <data name="BrowserSetting_block_external_extensions" xml:space="preserve">
+    <value>Блокувати розширення, встановлені іншими програмами</value>
+  </data>
+  <data name="BrowserSetting_block_external_extensions_Desc" xml:space="preserve">
+    <value>Інше ПЗ більше не зможе додавати розширення в браузер потай від вас.</value>
+  </data>
+  <data name="BrowserSetting_password_leak" xml:space="preserve">
+    <value>Перевіряти паролі на витоки</value>
+  </data>
+  <data name="BrowserSetting_password_leak_Desc" xml:space="preserve">
+    <value>Збережені паролі звіряються з відомими витоками даних (перевірка паролів Chrome, Edge Password Monitor).</value>
+  </data>
+  <data name="BrowserSetting_edge_typosquatting" xml:space="preserve">
+    <value>Edge: захист від помилок в адресах сайтів</value>
+  </data>
+  <data name="BrowserSetting_edge_typosquatting_Desc" xml:space="preserve">
+    <value>Edge попереджає, коли ви помиляєтеся в адресі популярного сайту й потрапляєте на його двійника.</value>
+  </data>
+  <data name="BrowserSetting_download_restrictions" xml:space="preserve">
+    <value>Блокувати шкідливі завантаження</value>
+  </data>
+  <data name="BrowserSetting_download_restrictions_Desc" xml:space="preserve">
+    <value>Завантаження, які Safe Browsing чи SmartScreen визначають як шкідливі, блокуються, а не лише супроводжуються попередженням.</value>
+  </data>
+  <data name="BrowserSetting_enhanced_safe_browsing" xml:space="preserve">
+    <value>Покращений Safe Browsing</value>
+  </data>
+  <data name="BrowserSetting_enhanced_safe_browsing_Desc" xml:space="preserve">
+    <value>Сильніший захист від фішингу та шкідливого ПЗ в реальному часі. Надсилає Google більше даних перегляду.</value>
+  </data>
+  <data name="BrowserSetting_block_device_apis" xml:space="preserve">
+    <value>Сайти не можуть запитувати USB, послідовні, HID і Bluetooth пристрої</value>
+  </data>
+  <data name="BrowserSetting_block_device_apis_Desc" xml:space="preserve">
+    <value>Сайти більше не можуть просити доступ до підключених пристроїв. Вебконфігуратори мишей, клавіатур і контролерів перестають працювати.</value>
+  </data>
+  <data name="BrowserSetting_strict_origin_isolation" xml:space="preserve">
+    <value>Сувора ізоляція джерел</value>
+  </data>
+  <data name="BrowserSetting_strict_origin_isolation_Desc" xml:space="preserve">
+    <value>Кожне джерело сайту отримує власний процес — міцніший бар’єр проти атак побічними каналами. Використовує більше пам’яті. Закрийте браузер перед зміною.</value>
+  </data>
+  <data name="BrowserSettingBrowsers" xml:space="preserve">
+    <value>Браузери: {0}</value>
+  </data>
+  <data name="BrowserSettingNotInstalled" xml:space="preserve">
+    <value>{0} (не встановлено)</value>
+  </data>
+  <data name="BrowserSettingNoBrowser" xml:space="preserve">
+    <value>Недоступно: жоден із цих браузерів не встановлено ({0}).</value>
+  </data>
+  <data name="BrowserSettingFlagNote" xml:space="preserve">
+    <value>Експериментальний прапорець: записується у файл налаштувань самого браузера, тому браузер спершу треба закрити.</value>
+  </data>
+  <data name="BrowserSettingRestartNote" xml:space="preserve">
+    <value>Набуває чинності після перезапуску браузера.</value>
+  </data>
+  <data name="BrowserSettingDetails" xml:space="preserve">
+    <value>Показати подробиці</value>
+  </data>
+  <data name="BrowserSettingLocked" xml:space="preserve">
+    <value>Задано поза TweakHub. Клацніть, щоб керувати тут.</value>
+  </data>
+  <data name="BrowserRestartButton" xml:space="preserve">
+    <value>Перезапустити {0}</value>
+  </data>
+  <data name="BrowserRestartHint" xml:space="preserve">
+    <value>Перезапустіть {0}, щоб застосувати цю зміну</value>
+  </data>
+  <data name="BrowserRestartConfirm" xml:space="preserve">
+    <value>{0} закриється та відкриється знову, щоб застосувати зміни. Відкрити знову вкладки, відкриті зараз?</value>
+  </data>
+  <data name="BrowserRestartKeepTabs" xml:space="preserve">
+    <value>Перезапустити та відкрити вкладки</value>
+  </data>
+  <data name="BrowserRestartNoTabs" xml:space="preserve">
+    <value>Перезапустити без вкладок</value>
+  </data>
+  <data name="BrowserRestartFirefox" xml:space="preserve">
+    <value>Firefox закриється та відкриється знову, щоб застосувати зміни. Вкладки відновляться, лише якщо в його налаштуваннях увімкнено «Відкривати попередні вікна та вкладки».</value>
+  </data>
+  <data name="BrowserRestartFailed" xml:space="preserve">
+    <value>{0} не закрився. Закрийте його самі й відкрийте знову.</value>
+  </data>
+  <data name="BrowserExtensionsTitle" xml:space="preserve">
+    <value>Розширення</value>
+  </data>
+  <data name="BrowserExtInstalled" xml:space="preserve">
+    <value>Встановлено</value>
+  </data>
+  <data name="BrowserExtAvailable" xml:space="preserve">
+    <value>Рекомендовані, не встановлені</value>
+  </data>
+  <data name="BrowserSaveSelection" xml:space="preserve">
+    <value>Зберегти вибір</value>
+  </data>
+  <data name="BrowserMyPreset" xml:space="preserve">
+    <value>Мій пресет</value>
+  </data>
+  <data name="BrowserInPreset" xml:space="preserve">
+    <value>Додати в мій пресет або прибрати з нього</value>
+  </data>
+  <data name="BrowserApplyHint" xml:space="preserve">
+    <value>Застосувати мій пресет: вмикає позначені зірочкою параметри та встановлює позначені розширення.</value>
+  </data>
+  <data name="BrowserSaveHint" xml:space="preserve">
+    <value>Додати в мій пресет усе, що ввімкнено чи встановлено на цьому ПК.</value>
+  </data>
+  <data name="BrowserSettingRelock" xml:space="preserve">
+    <value>Розблоковано: TweakHub може це змінювати. Клацніть, щоб заблокувати знову.</value>
+  </data>
+  <data name="BrowserPresetsLabel" xml:space="preserve">
+    <value>Пресети</value>
+  </data>
+  <data name="BrowserPresetHint" xml:space="preserve">
+    <value>Вмикає параметрів: {0}. Встановлює: {1}</value>
+  </data>
+  <data name="BrowserExtDisable" xml:space="preserve">
+    <value>Вимкнути</value>
+  </data>
+  <data name="BrowserExtEnable" xml:space="preserve">
+    <value>Увімкнути</value>
+  </data>
+  <data name="BrowserExtUninstall" xml:space="preserve">
+    <value>Деінсталювати</value>
+  </data>
+  <data name="BrowserExtDisabled" xml:space="preserve">
+    <value>Вимкнено TweakHub</value>
+  </data>
+  <data name="BrowserExtBlockedElsewhere" xml:space="preserve">
+    <value>Заблоковано іншою політикою</value>
+  </data>
+  <data name="BrowserExtensionsPage" xml:space="preserve">
+    <value>Сторінка розширень</value>
+  </data>
+  <data name="BrowserOpenBrowser" xml:space="preserve">
+    <value>Відкрити {0}</value>
+  </data>
+  <data name="BrowserPasteAddress" xml:space="preserve">
+    <value>{0} не дозволяє іншим програмам відкривати цю сторінку.
+
+Адресу вже скопійовано. Відкрийте {0}, клацніть адресний рядок, натисніть Ctrl+V, а потім Enter.</value>
+  </data>
+  <data name="BrowserDisableConfirm" xml:space="preserve">
+    <value>Вимкнути {0} у {1}? Його відключить політика браузера; «Увімкнути» тут поверне його.
+
+{2}</value>
+  </data>
+  <data name="BrowserUninstallConfirm" xml:space="preserve">
+    <value>{0} встановлено не TweakHub, тому видалити його має {1}: скористайтеся кнопкою на сторінці в магазині або сторінкою розширень.</value>
+  </data>
+  <data name="GamingSetup" xml:space="preserve">
+    <value>Ігрове налаштування</value>
+  </data>
+  <data name="GamingSetupHint" xml:space="preserve">
+    <value>Вимикає короткий фіксований список фонових служб, програм автозапуску та завдань. Нічого не видаляється, «Відновити» все скасовує.</value>
+  </data>
+  <data name="GamingRestore" xml:space="preserve">
+    <value>Відновити ігрове налаштування</value>
+  </data>
+  <data name="GamingPreviewTitle" xml:space="preserve">
+    <value>Ігрове налаштування</value>
+  </data>
+  <data name="GamingPreviewMessage" xml:space="preserve">
+    <value>Позначте, що вимкнути. Нічого не деінсталюється, «Відновити» повертає все. Показана потім кількість процесів — лише спостереження, а не обіцянка вищої продуктивності.</value>
+  </data>
+  <data name="GamingPreviewElevation" xml:space="preserve">
+    <value>Windows один раз запитає дозвіл адміністратора.</value>
+  </data>
+  <data name="GamingResultTitle" xml:space="preserve">
+    <value>Результат ігрового налаштування</value>
+  </data>
+  <data name="GamingRestoreTitle" xml:space="preserve">
+    <value>Відновити ігрове налаштування</value>
+  </data>
+  <data name="GamingRestoreConfirm" xml:space="preserve">
+    <value>Повернути параметри автозапуску, змінені ігровим налаштуванням? Усе, що ви змінили самі після цього, не чіпається.</value>
+  </data>
+  <data name="GamingNothingToDo" xml:space="preserve">
+    <value>Зараз нічого змінювати:</value>
+  </data>
+  <data name="GamingProcesses" xml:space="preserve">
+    <value>Запущених процесів: {0} до, {1} після (лише спостереження).</value>
+  </data>
+  <data name="GamingDeferred" xml:space="preserve">
+    <value>Змін, що набудуть чинності після виходу із системи чи перезавантаження: {0}.</value>
+  </data>
+  <data name="GamingOutcomeStoppedNow" xml:space="preserve">
+    <value>{0}: вимкнено й зупинено зараз</value>
+  </data>
+  <data name="GamingOutcomeStartupChanged" xml:space="preserve">
+    <value>{0}: вимкнено з наступного входу чи перезавантаження</value>
+  </data>
+  <data name="GamingOutcomeAlreadyConfigured" xml:space="preserve">
+    <value>{0}: уже вимкнено</value>
+  </data>
+  <data name="GamingOutcomeSkipped" xml:space="preserve">
+    <value>{0}: пропущено</value>
+  </data>
+  <data name="GamingOutcomeFailed" xml:space="preserve">
+    <value>{0}: помилка</value>
+  </data>
+  <data name="GamingOutcomeRestored" xml:space="preserve">
+    <value>{0}: відновлено</value>
+  </data>
+  <data name="GamingOutcomeAlreadyRestored" xml:space="preserve">
+    <value>{0}: уже як раніше</value>
+  </data>
+  <data name="GamingOutcomeConflict" xml:space="preserve">
+    <value>{0}: не чіпали, змінено після ігрового налаштування</value>
+  </data>
+  <data name="GamingReasonNotFound" xml:space="preserve">
+    <value>не знайдено</value>
+  </data>
+  <data name="GamingReasonUnverified" xml:space="preserve">
+    <value>не вдалося підтвердити, що це очікувана програма</value>
+  </data>
+  <data name="GamingReasonManagedElsewhere" xml:space="preserve">
+    <value>керується в «Обслуговуванні» чи «Автозапуску»</value>
+  </data>
+  <data name="GamingReasonChanged" xml:space="preserve">
+    <value>змінено після попереднього перегляду</value>
+  </data>
+  <data name="GamingReasonOtherAccount" xml:space="preserve">
+    <value>належить іншому обліковому запису</value>
+  </data>
+  <data name="GamingReasonDependentsRunning" xml:space="preserve">
+    <value>від нього залежать інші запущені служби</value>
+  </data>
+  <data name="GamingReasonFeatureInUse" xml:space="preserve">
+    <value>функція використовується</value>
+  </data>
+  <data name="GamingReasonUnknown" xml:space="preserve">
+    <value>неочікуваний стан</value>
+  </data>
+  <data name="GamingReasonStartFailed" xml:space="preserve">
+    <value>не вдалося запустити знову</value>
+  </data>
+  <data name="GamingItemMapsBroker" xml:space="preserve">
+    <value>Служба автономних карт</value>
+  </data>
+  <data name="GamingItemPcaSvc" xml:space="preserve">
+    <value>Помічник із сумісності програм</value>
+  </data>
+  <data name="GamingItemRetailDemo" xml:space="preserve">
+    <value>Служба демонстраційного режиму</value>
+  </data>
+  <data name="GamingItemDiscord" xml:space="preserve">
+    <value>Discord під час входу</value>
+  </data>
+  <data name="GamingItemSteam" xml:space="preserve">
+    <value>Steam під час входу</value>
+  </data>
+  <data name="GamingItemEpicGamesLauncher" xml:space="preserve">
+    <value>Epic Games Launcher під час входу</value>
+  </data>
+  <data name="GamingItemEdgeAutoLaunch" xml:space="preserve">
+    <value>Фоновий запуск Edge під час входу</value>
+  </data>
+  <data name="GamingItemCeipConsolidator" xml:space="preserve">
+    <value>Завдання програми покращення якості</value>
+  </data>
+  <data name="GamingItemFeedbackDmClient" xml:space="preserve">
+    <value>Завдання опитування відгуків</value>
+  </data>
+  <data name="GamingItemFeedbackDmClientScenario" xml:space="preserve">
+    <value>Завдання завантаження опитувань відгуків</value>
+  </data>
+  <data name="GamingItemChromePehDaily" xml:space="preserve">
+    <value>Допоміжне завдання Chrome (щоденне)</value>
+  </data>
+  <data name="GamingItemChromePehMetrics" xml:space="preserve">
+    <value>Допоміжне завдання Chrome (метрики)</value>
+  </data>
+  <data name="GamingImpactMapsBroker" xml:space="preserve">
+    <value>Завантажені автономні карти перестають оновлюватися у фоні.</value>
+  </data>
+  <data name="GamingImpactPcaSvc" xml:space="preserve">
+    <value>Windows більше не пропонує виправлення сумісності для старих програм.</value>
+  </data>
+  <data name="GamingImpactRetailDemo" xml:space="preserve">
+    <value>Для звичайного ПК — нічого: служба потрібна лише для демонстрації в магазинах.</value>
+  </data>
+  <data name="GamingImpactDiscord" xml:space="preserve">
+    <value>Discord більше не відкривається під час входу; запускайте його самі за потреби.</value>
+  </data>
+  <data name="GamingImpactSteam" xml:space="preserve">
+    <value>Steam більше не відкривається під час входу; завантаження чекають, доки ви його запустите.</value>
+  </data>
+  <data name="GamingImpactEpicGamesLauncher" xml:space="preserve">
+    <value>Epic Games Launcher більше не відкривається під час входу; оновлення чекають, доки ви його запустите.</value>
+  </data>
+  <data name="GamingImpactEdgeAutoLaunch" xml:space="preserve">
+    <value>Edge більше не завантажується заздалегідь у фоні; відкриватися може трохи повільніше.</value>
+  </data>
+  <data name="GamingImpactCeipConsolidator" xml:space="preserve">
+    <value>Windows припиняє надсилати статистику використання з цього завдання.</value>
+  </data>
+  <data name="GamingImpactFeedbackDmClient" xml:space="preserve">
+    <value>Windows більше не готує опитування відгуків.</value>
+  </data>
+  <data name="GamingImpactFeedbackDmClientScenario" xml:space="preserve">
+    <value>Windows більше не завантажує вміст опитувань відгуків.</value>
+  </data>
+  <data name="GamingImpactChromePehDaily" xml:space="preserve">
+    <value>Помічник Chrome більше не виконує щоденну перевірку.</value>
+  </data>
+  <data name="GamingImpactChromePehMetrics" xml:space="preserve">
+    <value>Помічник Chrome більше не надсилає метрики використання.</value>
+  </data>
+</root>

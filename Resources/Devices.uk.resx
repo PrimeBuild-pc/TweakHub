@@ -1,0 +1,1121 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Title" xml:space="preserve">
+    <value>Пристрої та затримка</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Перегляньте пристрої, які можна безпечно вимкнути, параметри переривань, USB-шлях пристроїв введення та твіки, що шкодять стабільності. Кожна зміна потребує підтвердження й може бути скасована.</value>
+  </data>
+  <data name="TabDevices" xml:space="preserve">
+    <value>Пристрої</value>
+  </data>
+  <data name="TabInterrupts" xml:space="preserve">
+    <value>Переривання та MSI</value>
+  </data>
+  <data name="TabUsb" xml:space="preserve">
+    <value>USB і введення</value>
+  </data>
+  <data name="TabChecks" xml:space="preserve">
+    <value>Перевірка твіків</value>
+  </data>
+  <data name="TabTools" xml:space="preserve">
+    <value>Інструменти та ресурси</value>
+  </data>
+  <data name="Scan" xml:space="preserve">
+    <value>Сканувати</value>
+  </data>
+  <data name="Scanning" xml:space="preserve">
+    <value>Зчитування пристроїв Plug and Play…</value>
+  </data>
+  <data name="Scanned" xml:space="preserve">
+    <value>Проскановано о {0}. Нічого не змінюється, доки ви не виберете дію.</value>
+  </data>
+  <data name="ScanFailed" xml:space="preserve">
+    <value>Не вдалося завершити сканування: {0}</value>
+  </data>
+  <data name="DevicesDescription" xml:space="preserve">
+    <value>Перелік пристроїв Plug and Play з примітками про ті, які часто вимикають за порадами щодо затримки, і що тоді перестане працювати. «Відсутній» чи «без дочірніх» не доводить, що пристрій не використовується.</value>
+  </data>
+  <data name="EnableAll" xml:space="preserve">
+    <value>Увімкнути всі знову</value>
+  </data>
+  <data name="EnableAllHint" xml:space="preserve">
+    <value>Знову вмикає всі пристрої, вимкнені TweakHub. Пристрої, вимкнені деінде, лишаються як є.</value>
+  </data>
+  <data name="Export" xml:space="preserve">
+    <value>Експортувати звіт</value>
+  </data>
+  <data name="TileTotal" xml:space="preserve">
+    <value>Пристрої</value>
+  </data>
+  <data name="TileSuggested" xml:space="preserve">
+    <value>З примітками</value>
+  </data>
+  <data name="TileDisabled" xml:space="preserve">
+    <value>Вимкнено</value>
+  </data>
+  <data name="TileProblems" xml:space="preserve">
+    <value>З проблемами</value>
+  </data>
+  <data name="CategoriesTitle" xml:space="preserve">
+    <value>Стан пристрою</value>
+  </data>
+  <data name="SuggestedOnly" xml:space="preserve">
+    <value>Лише пристрої з примітками</value>
+  </data>
+  <data name="ColumnClass" xml:space="preserve">
+    <value>Клас</value>
+  </data>
+  <data name="ColumnCategory" xml:space="preserve">
+    <value>Стан</value>
+  </data>
+  <data name="ColumnAdvice" xml:space="preserve">
+    <value>Примітка</value>
+  </data>
+  <data name="Breaks" xml:space="preserve">
+    <value>Перестає працювати:</value>
+  </data>
+  <data name="Disable" xml:space="preserve">
+    <value>Вимкнути</value>
+  </data>
+  <data name="Enable" xml:space="preserve">
+    <value>Увімкнути</value>
+  </data>
+  <data name="DisableConfirmTitle" xml:space="preserve">
+    <value>Вимкнути пристрій?</value>
+  </data>
+  <data name="DisableConfirmMessage" xml:space="preserve">
+    <value>{0} буде вимкнено в Диспетчері пристроїв. Увімкнути знову можна з цього списку чи кнопкою «Увімкнути всі знову».</value>
+  </data>
+  <data name="HighRiskWarning" xml:space="preserve">
+    <value>Увага: це основний системний, накопичувальний, мережевий пристрій або пристрій введення. Його вимкнення може завадити завантаженню Windows або залишити вас без клавіатури, миші чи мережі.</value>
+  </data>
+  <data name="AvoidWarning" xml:space="preserve">
+    <value>Цей пристрій часто згадують у порадах щодо затримки, але його вимкнення не дає надійної користі й може спричинити проблеми. TweakHub радить залишити його увімкненим.</value>
+  </data>
+  <data name="ToggleFailedTitle" xml:space="preserve">
+    <value>Пристрій не змінено</value>
+  </data>
+  <data name="InterruptsDescription" xml:space="preserve">
+    <value>Пристрої PCI та спосіб, яким вони сигналізують ЦП. MSI (переривання, ініційовані повідомленнями) уникає спільних ліній переривань; пріоритет і прив’язка до ЦП — розширені параметри, корисні лише в окремих випадках.</value>
+  </data>
+  <data name="RestartNote" xml:space="preserve">
+    <value>Зміни застосовуються після перезавантаження.</value>
+  </data>
+  <data name="TilePciDevices" xml:space="preserve">
+    <value>Пристрої PCI</value>
+  </data>
+  <data name="TileMsi" xml:space="preserve">
+    <value>Використовують MSI</value>
+  </data>
+  <data name="TileAffinity" xml:space="preserve">
+    <value>Власна прив’язка</value>
+  </data>
+  <data name="InterruptModeByClass" xml:space="preserve">
+    <value>Режим переривань за класом</value>
+  </data>
+  <data name="InterruptMsi" xml:space="preserve">
+    <value>MSI</value>
+  </data>
+  <data name="InterruptLineBased" xml:space="preserve">
+    <value>Лінійні</value>
+  </data>
+  <data name="ColumnMode" xml:space="preserve">
+    <value>Режим</value>
+  </data>
+  <data name="ColumnLimit" xml:space="preserve">
+    <value>Повідомлення</value>
+  </data>
+  <data name="ColumnPriority" xml:space="preserve">
+    <value>Пріоритет</value>
+  </data>
+  <data name="ColumnAffinity" xml:space="preserve">
+    <value>Прив’язка до ЦП</value>
+  </data>
+  <data name="AffinityAuto" xml:space="preserve">
+    <value>Автоматично (Windows)</value>
+  </data>
+  <data name="PriorityUndefined" xml:space="preserve">
+    <value>Типовий</value>
+  </data>
+  <data name="PriorityLow" xml:space="preserve">
+    <value>Низький</value>
+  </data>
+  <data name="PriorityNormal" xml:space="preserve">
+    <value>Звичайний</value>
+  </data>
+  <data name="PriorityHigh" xml:space="preserve">
+    <value>Високий</value>
+  </data>
+  <data name="EditorHint" xml:space="preserve">
+    <value>Змінюйте лише потрібне, по одному пристрою, і перевіряйте після перезавантаження. «Відновити початкові» повертає значення, які знайшов TweakHub.</value>
+  </data>
+  <data name="UseMsi" xml:space="preserve">
+    <value>Використовувати переривання, ініційовані повідомленнями (MSI)</value>
+  </data>
+  <data name="MsiNotSupported" xml:space="preserve">
+    <value>Драйвер цього пристрою не заявляє підтримку MSI.</value>
+  </data>
+  <data name="AffinityHint" xml:space="preserve">
+    <value>Виберіть ЦП, які можуть обробляти переривання цього пристрою. Залиште все вимкненим, щоб зберегти поточний параметр; для повернення до автоматичного — «Відновити початкові».</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Застосувати</value>
+  </data>
+  <data name="RestoreOriginal" xml:space="preserve">
+    <value>Відновити оригінал</value>
+  </data>
+  <data name="ApplyConfirmTitle" xml:space="preserve">
+    <value>Змінити параметри переривань?</value>
+  </data>
+  <data name="ApplyConfirmMessage" xml:space="preserve">
+    <value>TweakHub зробить копію та змінить параметри переривань для {0}. Якщо після перезавантаження пристрій перестане працювати, скористайтеся «Відновити початкові» або безпечним режимом.</value>
+  </data>
+  <data name="ApplyFailedTitle" xml:space="preserve">
+    <value>Зміну не застосовано</value>
+  </data>
+  <data name="ApplyFailedMessage" xml:space="preserve">
+    <value>Не вдалося записати чи перевірити зміну. Переконайтеся, що ви прийняли запит адміністратора.</value>
+  </data>
+  <data name="UsbDescription" xml:space="preserve">
+    <value>Шлях від кожної миші, клавіатури й контролера до ЦП: кожен зовнішній хаб додає ланку, а енергозбереження USB може додавати затримки пробудження.</value>
+  </data>
+  <data name="PlanSuspendTitle" xml:space="preserve">
+    <value>Вибіркове призупинення USB</value>
+  </data>
+  <data name="PlanSuspendDescription" xml:space="preserve">
+    <value>Дозволяє Windows вимикати живлення неактивних USB-пристроїв в активній схемі. Вимкнення усуває сплески пробудження на настільних ПК; ноутбуки можуть трохи втратити в автономності.</value>
+  </data>
+  <data name="PlanSuspendOn" xml:space="preserve">
+    <value>Увімкнено в активній схемі (від мережі)</value>
+  </data>
+  <data name="PlanSuspendOff" xml:space="preserve">
+    <value>Вимкнено в активній схемі (від мережі)</value>
+  </data>
+  <data name="PlanSuspendUnknown" xml:space="preserve">
+    <value>Недоступно в активній схемі</value>
+  </data>
+  <data name="PlanSuspendDisable" xml:space="preserve">
+    <value>Вимкнути</value>
+  </data>
+  <data name="PollingTitle" xml:space="preserve">
+    <value>Тест частоти опитування миші</value>
+  </data>
+  <data name="PollingDescription" xml:space="preserve">
+    <value>Оцінює, як часто миша звітує Windows, за повідомленнями raw input. Локально, без браузера; для мікросекундної точності використовуйте DeepPoll.</value>
+  </data>
+  <data name="PollingStart" xml:space="preserve">
+    <value>Почати тест</value>
+  </data>
+  <data name="PollingMove" xml:space="preserve">
+    <value>Швидко водіть мишею по колу 4 секунди…</value>
+  </data>
+  <data name="PollingTooFew" xml:space="preserve">
+    <value>Зафіксовано замало рухів. Тримайте TweakHub у фокусі та рухайте мишею безперервно.</value>
+  </data>
+  <data name="PollingResult" xml:space="preserve">
+    <value>Виміряно звітів: {0}. Стовпчики показують, наскільки стабільною була частота.</value>
+  </data>
+  <data name="ControllerTestTitle" xml:space="preserve"><value>Час звітів контролера</value></data>
+  <data name="ControllerTestDescription" xml:space="preserve"><value>Вимірює, як часто й наскільки регулярно кожен підключений контролер надсилає звіти Windows: XInput для Xbox, Raw Input для DualShock 4, DualSense та інших HID-геймпадів.</value></data>
+  <data name="ControllerTestLimits" xml:space="preserve"><value>Це не повна затримка від кнопки до екрана: для її вимірювання потрібне зовнішнє обладнання. Контролери Xbox рахують звіт лише за зміни, тож нерухомий чи впертий у край стік занижує результат.</value></data>
+  <data name="ControllerTestMove" xml:space="preserve"><value>Повільно обертайте обидва стіки по колу {0} с без зупинок…</value></data>
+  <data name="ControllerTestNone" xml:space="preserve"><value>Контролер не знайдено. Підключіть його, натисніть кнопку, щоб розбудити, і почніть тест знову.</value></data>
+  <data name="ControllerTestFailed" xml:space="preserve"><value>Не вдалося виконати тест: {0}</value></data>
+  <data name="ControllerTestTooFew" xml:space="preserve"><value>Замало звітів від цього контролера ({0}). Почніть знову й рухайте обидва стіки протягом усього тесту.</value></data>
+  <data name="ControllerTestDisconnected" xml:space="preserve"><value>Контролер від’єднався під час тесту: дані охоплюють лише час до цього.</value></data>
+  <data name="ControllerXInput" xml:space="preserve"><value>Контролер XInput {0}</value></data>
+  <data name="ControllerTimingIntervals" xml:space="preserve"><value>Медіанний інтервал {0} мс · джитер {1} мс (середнє відхилення від медіани) · 99% інтервалів у межах {2} мс</value></data>
+  <data name="ControllerTimingSamples" xml:space="preserve"><value>Виміряно інтервалів: {0} · пропущено звітів, що прийшли разом з іншими: {1}</value></data>
+  <data name="ControllerReadStep" xml:space="preserve"><value>Стан контролера зчитується в середньому кожні {0} мс: менших різниць не видно.</value></data>
+  <data name="ControllerAverageWait" xml:space="preserve"><value>Оцінка: нове введення чекає наступного звіту в середньому близько {0} мс (половина медіанного інтервалу). Це розраховано, а не виміряно.</value></data>
+  <data name="DualShockToolsNote" xml:space="preserve"><value>Маєте DualShock 4, DualSense чи DualSense Edge? DualShock Tools тестує та калібрує їх. Це зовнішній сайт, якому потрібен Chrome або Edge (WebHID). Калібрування може змінити сам контролер: спершу прочитайте інструкції сайту.</value></data>
+  <data name="DualShockToolsOpen" xml:space="preserve"><value>Відкрити DualShock Tools</value></data>
+  <data name="InputDevicesTitle" xml:space="preserve">
+    <value>Пристрої введення</value>
+  </data>
+  <data name="NoInputDevices" xml:space="preserve">
+    <value>Мишу, клавіатуру чи контролер не знайдено.</value>
+  </data>
+  <data name="InputMouse" xml:space="preserve">
+    <value>Миша</value>
+  </data>
+  <data name="InputKeyboard" xml:space="preserve">
+    <value>Клавіатура</value>
+  </data>
+  <data name="InputController" xml:space="preserve">
+    <value>Контролер</value>
+  </data>
+  <data name="NotUsb" xml:space="preserve">
+    <value>Підключено не через USB</value>
+  </data>
+  <data name="HubsNone" xml:space="preserve">
+    <value>Напряму до контролера (без зовнішніх хабів)</value>
+  </data>
+  <data name="Hubs" xml:space="preserve">
+    <value>Зовнішніх хабів на шляху: {0}</value>
+  </data>
+  <data name="HopController" xml:space="preserve">
+    <value>USB-контролер</value>
+  </data>
+  <data name="HopHub" xml:space="preserve">
+    <value>Хаб</value>
+  </data>
+  <data name="HopCpu" xml:space="preserve">
+    <value>Процесор і чипсет</value>
+  </data>
+  <data name="ControllerMode" xml:space="preserve">
+    <value>Контролер: {0}</value>
+  </data>
+  <data name="ControllerUnknown" xml:space="preserve">
+    <value>Режим контролера невідомий</value>
+  </data>
+  <data name="DeviceSuspendOn" xml:space="preserve">
+    <value>енергозбереження дозволено</value>
+  </data>
+  <data name="DeviceSuspendOff" xml:space="preserve">
+    <value>енергозбереження вимкнено</value>
+  </data>
+  <data name="DeviceSuspendDisable" xml:space="preserve">
+    <value>Вимкнути енергозбереження</value>
+  </data>
+  <data name="ReconnectNote" xml:space="preserve">
+    <value>Готово. Від’єднайте та підключіть пристрій знову або перезавантажтеся, щоб застосувати зміну.</value>
+  </data>
+  <data name="ChecksDescription" xml:space="preserve">
+    <value>Шукає популярні твіки, що шкодять стабільності, безпеці чи введенню (список RepairBadTweaks), і повертає типові значення Windows. Виправлення реєстру зберігають копію та можуть бути скасовані.</value>
+  </data>
+  <data name="ChecksScan" xml:space="preserve">
+    <value>Перевірити</value>
+  </data>
+  <data name="ChecksScanElevatedHint" xml:space="preserve">
+    <value>Також зчитує параметри таймерів завантаження, для чого потрібні права адміністратора.</value>
+  </data>
+  <data name="ChecksSummary" xml:space="preserve">
+    <value>Перевірок: {0}, виправити: {1}.</value>
+  </data>
+  <data name="ChecksManagedNote" xml:space="preserve">
+    <value>Win32PrioritySeparation, Prefetch і SysMain керуються у «Твіках реєстру», де TweakHub зберігає їхні копії.</value>
+  </data>
+  <data name="Repair" xml:space="preserve">
+    <value>Відновити типове</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Скасувати</value>
+  </data>
+  <data name="RepairConfirmTitle" xml:space="preserve">
+    <value>Відновити типове значення Windows?</value>
+  </data>
+  <data name="RepairConfirmMessage" xml:space="preserve">
+    <value>{0} буде повернуто до типового значення Windows.</value>
+  </data>
+  <data name="RepairNoUndo" xml:space="preserve">
+    <value>Це виправлення виконує команду Windows і не може бути скасоване з TweakHub.</value>
+  </data>
+  <data name="RepairVerifyFailed" xml:space="preserve">
+    <value>Зміну реєстру не вдалося перевірити.</value>
+  </data>
+  <data name="CheckStatusOk" xml:space="preserve">
+    <value>Типовий</value>
+  </data>
+  <data name="CheckStatusFlagged" xml:space="preserve">
+    <value>Змінено твіком</value>
+  </data>
+  <data name="CheckStatusNeedsAdministrator" xml:space="preserve">
+    <value>Перевірте від імені адміністратора, щоб зчитати</value>
+  </data>
+  <data name="CategoryHealthy" xml:space="preserve">
+    <value>Працює</value>
+  </data>
+  <data name="CategoryHealthyHint" xml:space="preserve">
+    <value>Присутній і без проблем Plug and Play. Це не показує, наскільки він використовується.</value>
+  </data>
+  <data name="CategoryNotPresent" xml:space="preserve">
+    <value>Відсутній</value>
+  </data>
+  <data name="CategoryNotPresentHint" xml:space="preserve">
+    <value>Windows його пам’ятає, але зараз він не підключений (зазвичай код 45): наприклад, старий порт USB, монітор чи віртуальний пристрій. Це не несправність і не проблема затримки; вимикати немає сенсу.</value>
+  </data>
+  <data name="CategoryDisabled" xml:space="preserve">
+    <value>Вимкнено</value>
+  </data>
+  <data name="CategoryDisabledHint" xml:space="preserve">
+    <value>Вимкнено в Диспетчері пристроїв (код проблеми 22).</value>
+  </data>
+  <data name="CategoryProblem" xml:space="preserve">
+    <value>З проблемами</value>
+  </data>
+  <data name="CategoryProblemHint" xml:space="preserve">
+    <value>Windows повідомляє про помилку цього пристрою: діагностуйте драйвер замість вимикати пристрій.</value>
+  </data>
+  <data name="CategoryIdleBus" xml:space="preserve">
+    <value>Шина без дочірніх пристроїв</value>
+  </data>
+  <data name="CategoryIdleBusHint" xml:space="preserve">
+    <value>Шина чи перелічувач, до якого зараз нічого не підключено; може знадобитися, коли пристрій з’явиться пізніше.</value>
+  </data>
+  <data name="AdviceCommon" xml:space="preserve">
+    <value>Зазвичай безпечно вимкнути</value>
+  </data>
+  <data name="AdviceSituational" xml:space="preserve">
+    <value>Залежить від того, чим ви користуєтеся</value>
+  </data>
+  <data name="AdviceAvoid" xml:space="preserve">
+    <value>Залишити увімкненим</value>
+  </data>
+  <data name="RuleHpet" xml:space="preserve">
+    <value>Високоточний таймер подій: часто вимикають за порадами щодо затримки, але сучасна Windows сама вибирає таймери, і вимкнення не дає надійного виграшу.</value>
+  </data>
+  <data name="RuleHpetBreaks" xml:space="preserve">
+    <value>Деякі ігри, інструменти та старі драйвери, що на нього розраховують; точність часу може стати менш стабільною.</value>
+  </data>
+  <data name="RuleSmBus" xml:space="preserve">
+    <value>Контролер SMBus: зчитує мікросхеми пам’яті та датчиків на материнській платі.</value>
+  </data>
+  <data name="RuleSmBusBreaks" xml:space="preserve">
+    <value>Інструменти моніторингу обладнання, відомості про ОЗП, RGB-підсвітка та керування вентиляторами.</value>
+  </data>
+  <data name="RuleKernelDebug" xml:space="preserve">
+    <value>Мережевий адаптер лише для налагодження ядра мережею.</value>
+  </data>
+  <data name="RuleKernelDebugBreaks" xml:space="preserve">
+    <value>Налагодження ядра мережею (лише для розробників).</value>
+  </data>
+  <data name="RuleSystemSpeaker" xml:space="preserve">
+    <value>Динамік материнської плати для старих системних сигналів.</value>
+  </data>
+  <data name="RuleSystemSpeakerBreaks" xml:space="preserve">
+    <value>Лише сигнал динаміка материнської плати.</value>
+  </data>
+  <data name="RuleWanMiniport" xml:space="preserve">
+    <value>Вбудовані протоколи VPN і комутованого доступу (IKEv2, L2TP, PPTP, SSTP, PPPoE).</value>
+  </data>
+  <data name="RuleWanMiniportBreaks" xml:space="preserve">
+    <value>VPN-підключення Windows, інтернет PPPoE та деякі сторонні VPN-клієнти.</value>
+  </data>
+  <data name="RuleRdpBus" xml:space="preserve">
+    <value>Перенаправляє локальні пристрої в сеанси віддаленого робочого стола.</value>
+  </data>
+  <data name="RuleRdpBusBreaks" xml:space="preserve">
+    <value>Принтери, диски та USB-пристрої в сеансах віддаленого робочого стола.</value>
+  </data>
+  <data name="RuleVirtualDrive" xml:space="preserve">
+    <value>Створює віртуальні диски, які Windows монтує з файлів VHD і VHDX.</value>
+  </data>
+  <data name="RuleVirtualDriveBreaks" xml:space="preserve">
+    <value>Монтування віртуальних дисків (VHD/VHDX) та інструменти, що на них спираються.</value>
+  </data>
+  <data name="RuleNdisVirtual" xml:space="preserve">
+    <value>Створює віртуальні мережеві адаптери для VPN та засобів віртуалізації.</value>
+  </data>
+  <data name="RuleNdisVirtualBreaks" xml:space="preserve">
+    <value>Деякі VPN-клієнти та мережа віртуальних машин.</value>
+  </data>
+  <data name="RuleUmBus" xml:space="preserve">
+    <value>Шина для драйверів користувацького режиму.</value>
+  </data>
+  <data name="RuleUmBusBreaks" xml:space="preserve">
+    <value>Деякі датчики, портативні пристрої, принтери та гарнітури змішаної реальності.</value>
+  </data>
+  <data name="RuleCompositeBus" xml:space="preserve">
+    <value>Шина, якою Windows будує складені пристрої.</value>
+  </data>
+  <data name="RuleCompositeBusBreaks" xml:space="preserve">
+    <value>Деякі бездротові адаптери, пристрої Bluetooth LE та док-станції.</value>
+  </data>
+  <data name="RuleHyperV" xml:space="preserve">
+    <value>Інфраструктура віртуалізації Hyper-V.</value>
+  </data>
+  <data name="RuleHyperVBreaks" xml:space="preserve">
+    <value>Hyper-V, WSL 2, пісочниця Windows, Docker Desktop і безпека на основі віртуалізації.</value>
+  </data>
+  <data name="RuleWifiDirect" xml:space="preserve">
+    <value>Віртуальний адаптер для підключень Wi-Fi Direct.</value>
+  </data>
+  <data name="RuleWifiDirectBreaks" xml:space="preserve">
+    <value>Мобільна точка доступу, бездротовий дисплей (Miracast) та обмін із пристроями поблизу через Wi-Fi.</value>
+  </data>
+  <data name="RuleTeredo" xml:space="preserve">
+    <value>Адаптери тунелювання IPv6 (Teredo, ISATAP).</value>
+  </data>
+  <data name="RuleTeredoBreaks" xml:space="preserve">
+    <value>Груповий чат і мережева гра Xbox у деяких мережах, а також старі конфігурації IPv6.</value>
+  </data>
+  <data name="RuleVirtualPrinter" xml:space="preserve">
+    <value>Черга віртуального принтера (PDF, XPS, факс або OneNote).</value>
+  </data>
+  <data name="RuleVirtualPrinterBreaks" xml:space="preserve">
+    <value>Друк на цей віртуальний принтер.</value>
+  </data>
+  <data name="CheckBcdTimers" xml:space="preserve">
+    <value>Примусові таймери завантаження (bcdedit)</value>
+  </data>
+  <data name="CheckBcdTimersExplain" xml:space="preserve">
+    <value>useplatformclock, disabledynamictick, useplatformtick і tscsyncpolicy призначені для налагодження; їх примусове ввімкнення зазвичай збільшує накладні витрати таймера.</value>
+  </data>
+  <data name="CheckMitigations" xml:space="preserve">
+    <value>Захист від уразливостей ЦП</value>
+  </data>
+  <data name="CheckMitigationsExplain" xml:space="preserve">
+    <value>FeatureSettingsOverride вимикає захист від Spectre та Meltdown. Приріст швидкості на сучасних ЦП малий, а ПК стає вразливим.</value>
+  </data>
+  <data name="CheckAutoTuning" xml:space="preserve">
+    <value>Автоналаштування вікна прийому TCP</value>
+  </data>
+  <data name="CheckAutoTuningExplain" xml:space="preserve">
+    <value>Обмеження автоналаштування зменшує швидкість завантаження на швидких з’єднаннях і не знижує пінг.</value>
+  </data>
+  <data name="CheckSvcHostSplit" xml:space="preserve">
+    <value>Групування хостів служб</value>
+  </data>
+  <data name="CheckSvcHostSplitExplain" xml:space="preserve">
+    <value>Збільшення SvcHostSplitThresholdInKB лише ховає процеси в Диспетчері завдань; окремі хости служб стабільніші.</value>
+  </data>
+  <data name="CheckThreadDpc" xml:space="preserve">
+    <value>Потокові DPC</value>
+  </data>
+  <data name="CheckThreadDpcExplain" xml:space="preserve">
+    <value>ThreadDpcEnable=0 змушує всі відкладені виклики процедур виконуватися з високим пріоритетом, що може погіршити затримку.</value>
+  </data>
+  <data name="CheckErrorReporting" xml:space="preserve">
+    <value>Звіти про помилки Windows</value>
+  </data>
+  <data name="CheckErrorReportingExplain" xml:space="preserve">
+    <value>Вимкнення прибирає звіти про збої, що допомагають діагностувати проблеми, і не покращує продуктивність.</value>
+  </data>
+  <data name="CheckInputQueues" xml:space="preserve">
+    <value>Розмір черги миші та клавіатури</value>
+  </data>
+  <data name="CheckInputQueuesExplain" xml:space="preserve">
+    <value>Зменшення MouseDataQueueSize чи KeyboardDataQueueSize може призводити до втрати введення під час сплесків; затримку введення це не зменшує.</value>
+  </data>
+  <data name="CheckCsrssPriority" xml:space="preserve">
+    <value>Пріоритет csrss.exe</value>
+  </data>
+  <data name="CheckCsrssPriorityExplain" xml:space="preserve">
+    <value>csrss.exe — критичний процес Windows; примусовий пріоритет ЦП чи вводу-виводу не дає вимірної користі й може спричинити нестабільність.</value>
+  </data>
+  <data name="CheckMpo" xml:space="preserve">
+    <value>Multi-plane overlay вимкнено</value>
+  </data>
+  <data name="CheckMpoExplain" xml:space="preserve">
+    <value>OverlayTestMode вимикає MPO. Залишайте, лише якщо це прибирає мерехтіння на вашому GPU; інакше MPO зменшує затримку у віконних іграх.</value>
+  </data>
+  <data name="CheckMemoryManagement" xml:space="preserve">
+    <value>Параметри диспетчера пам’яті</value>
+  </data>
+  <data name="CheckMemoryManagementExplain" xml:space="preserve">
+    <value>DisablePagingExecutive, LargeSystemCache, IoPageLockLimit і CacheUnmapBehindLengthInMB — значення з епохи серверів, які марнують пам’ять на настільних ПК.</value>
+  </data>
+  <data name="CheckRawMouseThrottle" xml:space="preserve">
+    <value>Обмеження raw-введення миші</value>
+  </data>
+  <data name="CheckRawMouseThrottleExplain" xml:space="preserve">
+    <value>Значення RawMouseThrottle мають значення лише для фонових вікон; їх примусове задання змінює поведінку мишей з високою частотою опитування й нічого не дає в іграх.</value>
+  </data>
+  <data name="CheckGlobalTimer" xml:space="preserve">
+    <value>Глобальні запити роздільності таймера</value>
+  </data>
+  <data name="CheckGlobalTimerExplain" xml:space="preserve">
+    <value>Змушує всі процеси використовувати найточніший таймер, який запитує будь-який застосунок, як у Windows 10. Збільшує енергоспоживання; залишайте, лише якщо це потрібно конкретній старій грі.</value>
+  </data>
+  <data name="CheckProcessorStateRange" xml:space="preserve">
+    <value>Мінімальний стан процесора заблоковано</value>
+  </data>
+  <data name="CheckProcessorStateRangeExplain" xml:space="preserve">
+    <value>Інструмент твіків знизив найвище значення, яке Windows дозволяє для мінімального стану процесора (зазвичай 100%). Параметр застряг на цьому значенні, редактор схем живлення не може його підняти, і твік тротлінгу ЦП може не спрацювати. Виправлення повертає обмеження Windows 100%.</value>
+  </data>
+  <data name="ScriptsTitle" xml:space="preserve">
+    <value>Скрипти Маріуса Геєра</value>
+  </data>
+  <data name="ScriptsDescription" xml:space="preserve">
+    <value>Інтерактивні інструменти автора, що запускаються точно так, як він описує: TweakHub відкриває вікно PowerShell адміністратора, яке завантажує скрипт із tools.mariusheier.com і запускає його. TweakHub не перевіряє та не змінює дії скрипту.</value>
+  </data>
+  <data name="ScriptCpuDirect" xml:space="preserve">
+    <value>Зіставляє кожен USB-пристрій із контролером і ЦП, а потім пропонує ввімкнути MSI та вимкнути енергозбереження USB.</value>
+  </data>
+  <data name="ScriptDeepPoll" xml:space="preserve">
+    <value>Вимірює реальну частоту опитування та джитер миші й контролера за допомогою трасування ядра.</value>
+  </data>
+  <data name="ScriptDeepLog" xml:space="preserve">
+    <value>Записує 30 секунд введення контролера; перед вивантаженням показує, що буде надіслано.</value>
+  </data>
+  <data name="ScriptRig" xml:space="preserve">
+    <value>Порівнює ваші USB-налаштування з профілями інших користувачів і може надіслати ваші.</value>
+  </data>
+  <data name="ScriptRun" xml:space="preserve">
+    <value>Запустити як адміністратор</value>
+  </data>
+  <data name="ScriptPage" xml:space="preserve">
+    <value>Відкрити офіційну сторінку</value>
+  </data>
+  <data name="ScriptWarningTitle" xml:space="preserve">
+    <value>Сторонній скрипт</value>
+  </data>
+  <data name="ScriptWarningMessage" xml:space="preserve">
+    <value>{0} створено {2}, а не TweakHub. TweakHub один раз завантажив цю версію із сайту автора — той самий файл, що запускає його однорядкова команда:
+
+{1}
+
+SHA-256: {3}
+
+Якщо продовжити, він виконається з правами адміністратора після запиту UAC, і лише поки файл відповідає цьому хешу. TweakHub не може перевірити дії скрипту, а хеш охоплює лише основний скрипт: усе, що він завантажує під час роботи, не перевіряється. Якщо сумніваєтеся, спершу прочитайте його на офіційній сторінці. Це попередження з’явиться знову, щойно автор змінить {0}.</value>
+  </data>
+  <data name="LoadingInterrupts" xml:space="preserve">
+    <value>Зчитування параметрів переривань…</value>
+  </data>
+  <data name="LoadingUsb" xml:space="preserve">
+    <value>Відстеження USB-пристроїв до ЦП…</value>
+  </data>
+  <data name="LoadingChecks" xml:space="preserve">
+    <value>Пошук шкідливих твіків…</value>
+  </data>
+  <data name="TabLinks" xml:space="preserve">
+    <value>Підключення</value>
+  </data>
+  <data name="LinksDescription" xml:space="preserve">
+    <value>Перевіряє, чи працюють GPU, накопичувачі NVMe, карти PCIe та USB-пристрої на повній ширині й швидкості та що проходить через чипсет. Лише читання: переставте пристрій в інший слот чи порт і натисніть «Сканувати» ще раз.</value>
+  </data>
+  <data name="LoadingLinks" xml:space="preserve">
+    <value>Зчитування ліній PCIe…</value>
+  </data>
+  <data name="PlatformTitle" xml:space="preserve">
+    <value>Платформа</value>
+  </data>
+  <data name="BoardLabel" xml:space="preserve">
+    <value>Материнська плата</value>
+  </data>
+  <data name="CpuLabel" xml:space="preserve">
+    <value>Процесор</value>
+  </data>
+  <data name="ChipsetLabel" xml:space="preserve">
+    <value>Чипсет</value>
+  </data>
+  <data name="UplinkLabel" xml:space="preserve">
+    <value>Лінія ЦП–чипсет</value>
+  </data>
+  <data name="LinksTitle" xml:space="preserve">
+    <value>Пристрої PCIe</value>
+  </data>
+  <data name="NoLinkDevices" xml:space="preserve">
+    <value>Пристроїв PCIe з даними про з’єднання не знайдено.</value>
+  </data>
+  <data name="LinkKindGpu" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="LinkKindNvme" xml:space="preserve">
+    <value>NVMe SSD</value>
+  </data>
+  <data name="LinkKindNetwork" xml:space="preserve">
+    <value>Мережа</value>
+  </data>
+  <data name="LinkKindOther" xml:space="preserve">
+    <value>Пристрій PCIe</value>
+  </data>
+  <data name="LinkStatusOk" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="LinkStatusCheck" xml:space="preserve">
+    <value>Перевірити</value>
+  </data>
+  <data name="LinkStatusBad" xml:space="preserve">
+    <value>Втрачає продуктивність</value>
+  </data>
+  <data name="LinkStatusUnknown" xml:space="preserve">
+    <value>Не зчитується</value>
+  </data>
+  <data name="AttachCpu" xml:space="preserve">
+    <value>Підключено до ЦП</value>
+  </data>
+  <data name="AttachChipset" xml:space="preserve">
+    <value>Підключено до чипсета</value>
+  </data>
+  <data name="AttachUnknown" xml:space="preserve">
+    <value>Підключення не визначено</value>
+  </data>
+  <data name="RootPort" xml:space="preserve">
+    <value>кореневий порт {0}</value>
+  </data>
+  <data name="LinkOk" xml:space="preserve">
+    <value>Працює на всіх лініях і на повній підтримуваній швидкості.</value>
+  </data>
+  <data name="LinkOkChipset" xml:space="preserve">
+    <value>Працює на всіх лініях і на повній швидкості. Проходить через чипсет, який ділить одну лінію до ЦП з USB, SATA та іншими пристроями на ньому.</value>
+  </data>
+  <data name="LinkLanesMissing" xml:space="preserve">
+    <value>Працює на x{0} замість x{1}. Зазвичай слот вужчий або сусідній M.2 чи слот ділить його лінії: перевірте таблицю розподілу ліній у посібнику материнської плати або переставте пристрій у слот повної ширини.</value>
+  </data>
+  <data name="LinkGpuOnChipset" xml:space="preserve">
+    <value>GPU проходить через чипсет і ділить його лінію до ЦП з USB, SATA та іншими накопичувачами. Переставте його в основний слот x16, найближчий до ЦП.</value>
+  </data>
+  <data name="LinkGpuGenLower" xml:space="preserve">
+    <value>Лінія на PCIe {0} замість {1}. GPU знижують її в простої: відкрийте гру чи 3D-застосунок і натисніть «Сканувати». Якщо нічого не зміниться, слот або ЦП обмежені PCIe {0}.</value>
+  </data>
+  <data name="LinkGenLower" xml:space="preserve">
+    <value>Лінія на PCIe {0} замість {1}: слот повільніший за пристрій. Якщо на платі є вільний слот PCIe {1}, переставте його туди.</value>
+  </data>
+  <data name="LinkHidden" xml:space="preserve">
+    <value>Ця карта має власний комутатор PCIe: Windows бачить лише внутрішнє з’єднання, а справжнє не зчитати без даних драйвера GPU.</value>
+  </data>
+  <data name="LinkChipsetUnknown" xml:space="preserve">
+    <value>Чипсет не розпізнано: спільну пропускну здатність неможливо обчислити.</value>
+  </data>
+  <data name="LinkChipsetIdle" xml:space="preserve">
+    <value>Жоден швидкий пристрій не проходить через чипсет.</value>
+  </data>
+  <data name="LinkChipsetOk" xml:space="preserve">
+    <value>Швидких пристроїв на чипсеті: {0}, до {1:0.#} ГБ/с. Лінії {3} ({2:0.#} ГБ/с) достатньо.</value>
+  </data>
+  <data name="LinkChipsetShared" xml:space="preserve">
+    <value>Швидких пристроїв на чипсеті: {0}, разом до {1:0.#} ГБ/с — більше, ніж лінія {3} до ЦП ({2:0.#} ГБ/с). За одночасного використання, наприклад копіювання між двома SSD, вони ділять пропускну здатність. Це теоретична пропускна здатність, а не виміряний трафік.</value>
+  </data>
+  <data name="UsbTitle" xml:space="preserve">
+    <value>USB-пристрої</value>
+  </data>
+  <data name="UsbKindHub" xml:space="preserve">
+    <value>Хаб</value>
+  </data>
+  <data name="UsbKindStorage" xml:space="preserve">
+    <value>Накопичувач</value>
+  </data>
+  <data name="UsbKindVideo" xml:space="preserve">
+    <value>Камера</value>
+  </data>
+  <data name="UsbKindInput" xml:space="preserve">
+    <value>Введення</value>
+  </data>
+  <data name="UsbKindAudio" xml:space="preserve">
+    <value>Звук</value>
+  </data>
+  <data name="UsbKindOther" xml:space="preserve">
+    <value>USB-пристрій</value>
+  </data>
+  <data name="LinkUsbSlowPort" xml:space="preserve">
+    <value>Підтримує USB 3, але працює на USB 2 (480 Мбіт/с). Підключіть його до порту USB 3 (зазвичай синього чи з позначкою SS) кабелем USB 3 без хаба USB 2 між ними, потім натисніть «Сканувати».</value>
+  </data>
+  <data name="LinkUsbInputHub" xml:space="preserve">
+    <value>Проходить через хабів: {0}. Для миші чи клавіатури краще порт на ПК: він не ділить хаб з іншими пристроями.</value>
+  </data>
+  <data name="LinkUsbSharedHub" xml:space="preserve">
+    <value>Ділить хаб з {0}: усе за хабом іде через одне з’єднання з ПК, тож за одночасного використання вони ділять пропускну здатність. Підключіть один із них прямо в ПК.</value>
+  </data>
+  <data name="LinkUsbOk" xml:space="preserve">
+    <value>Працює на підтримуваній швидкості.</value>
+  </data>
+  <data name="LinkUsbUnknown" xml:space="preserve">
+    <value>Хаб не повідомив швидкість цього порту.</value>
+  </data>
+  <data name="SourceCpu" xml:space="preserve">
+    <value>ЦП</value>
+  </data>
+  <data name="SourceChipset" xml:space="preserve">
+    <value>Чипсет</value>
+  </data>
+  <data name="M2Label" xml:space="preserve">
+    <value>Слоти M.2</value>
+  </data>
+  <data name="SlotsLabel" xml:space="preserve">
+    <value>Слоти PCIe</value>
+  </data>
+  <data name="SharingLabel" xml:space="preserve">
+    <value>Розподіл ліній</value>
+  </data>
+  <data name="SharingNone" xml:space="preserve">
+    <value>Немає для цих слотів</value>
+  </data>
+  <data name="SharingDisables" xml:space="preserve">
+    <value>Використовується {0}: вимикається {1}</value>
+  </data>
+  <data name="SharingLanes" xml:space="preserve">
+    <value>Використовується {0}: {1} працює на x{2}</value>
+  </data>
+  <data name="BoardNotListed" xml:space="preserve">
+    <value>Цієї материнської плати ще немає в списку TweakHub: порада лишається загальною.</value>
+  </data>
+  <data name="HintSharing" xml:space="preserve">
+    <value>На цій материнській платі: {0}.</value>
+  </data>
+  <data name="HintFasterM2" xml:space="preserve">
+    <value>Слотів M.2 до PCIe {0} на цій платі: {1}.</value>
+  </data>
+  <data name="HintCpuM2" xml:space="preserve">
+    <value>Слотів M.2, підключених до ЦП на цій платі: {0}. Принаймні один, схоже, вільний: це найкраще місце для системного диска чи диска з іграми.</value>
+  </data>
+  <data name="HintSlotGen" xml:space="preserve">
+    <value>Основний слот цієї плати ({0}) працює до PCIe {1}.</value>
+  </data>
+  <data name="LinkSlotLimit" xml:space="preserve">
+    <value>Слот працює до PCIe {0}: пристрій на максимумі, який дозволяє ця плата.</value>
+  </data>
+  <data name="LinkSlotLanes" xml:space="preserve">
+    <value>Ця плата підводить до слота M.2 ліній: x{0}. Накопичувач працює на тому, що дає слот, а не на повній швидкості.</value>
+  </data>
+  <data name="HintWiderM2" xml:space="preserve">
+    <value>Слотів M.2 з лініями x{0} на цій платі: {1}.</value>
+  </data>
+  <data name="AdviceUnknown" xml:space="preserve">
+    <value>Не оцінено — залиште увімкненим</value>
+  </data>
+  <data name="RuleUnknown" xml:space="preserve">
+    <value>Для цього пристрою немає перевіреної рекомендації щодо вимкнення. Робочий пристрій чи шина без дочірніх не свідчать про марну витрату часу ЦП; залиште увімкненим, якщо не знаєте його функцію.</value>
+  </data>
+  <data name="RuleUnknownBreaks" xml:space="preserve">
+    <value>Пристрій і всі залежні функції. Точний вплив невідомий; спершу перевірте його драйвер і підключені пристрої.</value>
+  </data>
+  <data name="RuleUsbHub" xml:space="preserve">
+    <value>USB-хаб, зокрема внутрішні хаби материнської плати. Залиште увімкненим: внутрішнє USB-підключення може обслуговувати RGB, контролери вентиляторів, Bluetooth чи порти корпусу.</value>
+  </data>
+  <data name="RuleUsbHubBreaks" xml:space="preserve">
+    <value>Усі пристрої під цим хабом, можливо зокрема миша/клавіатура, керування підсвіткою, охолодженням чи внутрішня периферія. Не вимикайте заради зменшення затримки.</value>
+  </data>
+  <data name="LinkUsbHub" xml:space="preserve">
+    <value>USB-хаб (можливо, внутрішній). Хаби USB 3 мають і супутник USB 2: самі лише 480 Мбіт/с не доводять повільне з’єднання. Назва хаба не визначає RGB-пристрої чи вентилятори за ним.</value>
+  </data>
+  <data name="CheckPreviewReads" xml:space="preserve">
+    <value>Зчитує</value>
+  </data>
+  <data name="CheckPreviewRepair" xml:space="preserve">
+    <value>Виправлення виконує</value>
+  </data>
+  <data name="CheckPreviewTooltip" xml:space="preserve">
+    <value>Показати, що зчитує перевірка й що змінює виправлення</value>
+  </data>
+  <data name="DisableUnused" xml:space="preserve">
+    <value>Вимкнути невикористовувані</value>
+  </data>
+  <data name="DisableUnusedHint" xml:space="preserve">
+    <value>Знаходить пристрої, які цей ПК не використовує, і вимикає позначені з одним запитом адміністратора. «Увімкнути всі знову» повертає їх.</value>
+  </data>
+  <data name="UnusedNone" xml:space="preserve">
+    <value>Невикористовуваних пристроїв не знайдено: нічого вимикати.</value>
+  </data>
+  <data name="UnusedMessage" xml:space="preserve">
+    <value>Ці пристрої не використовуються на цьому ПК. Зніміть позначки з тих, які хочете залишити. Їх можна знову ввімкнути будь-коли кнопкою «Увімкнути всі знову». Мережеві карти не позначені: позначайте, лише якщо ніколи нею не користуєтеся (наприклад, Wi-Fi на настільному ПК завжди з кабелем).</value>
+  </data>
+  <data name="UnusedFailed" xml:space="preserve">
+    <value>Ці пристрої не вдалося вимкнути:
+{0}</value>
+  </data>
+  <data name="UnusedAlways" xml:space="preserve">
+    <value>ніколи не потрібен на звичайному ПК</value>
+  </data>
+  <data name="UnusedTunnel" xml:space="preserve">
+    <value>старий тунель IPv6, рідко використовується</value>
+  </data>
+  <data name="UnusedRemoteDesktop" xml:space="preserve">
+    <value>віддалений робочий стіл вимкнено</value>
+  </data>
+  <data name="UnusedVpn" xml:space="preserve">
+    <value>не налаштовано жодного VPN чи PPPoE-підключення Windows</value>
+  </data>
+  <data name="UnusedNic" xml:space="preserve">
+    <value>мережева карта без з’єднання; підключена інша карта</value>
+  </data>
+  <data name="UnusedNicSlower" xml:space="preserve"><value>Підключено, але {0} швидший: з двома активними з’єднаннями Windows може вести ігри через повільніше.</value></data>
+  <data name="UnusedGpuAudio" xml:space="preserve"><value>Звук HDMI/DisplayPort відеокарти, не ваш типовий пристрій відтворення чи запису. Залиште, якщо користуєтеся динаміками монітора.</value></data>
+  <data name="UnusedOnboardAudio" xml:space="preserve"><value>Вбудована звукова карта, не ваш типовий пристрій відтворення чи запису. Залиште, якщо щось підключаєте в аудіороз’єми ПК.</value></data>
+  <data name="TabDrivers" xml:space="preserve">
+    <value>Драйвери</value>
+  </data>
+  <data name="DriversTitle" xml:space="preserve">
+    <value>Старі версії драйверів</value>
+  </data>
+  <data name="DriversDescription" xml:space="preserve">
+    <value>Знаходить старі сторонні пакети драйверів, замінені новішою версією й не використовувані жодним пристроєм. Кожен пакет перед видаленням Windows експортується в копію, і його можна відновити нижче. Драйвери, що використовуються, VPN, віртуальних машин і фільтрів ніколи не пропонуються. Для сканування потрібні права адміністратора.</value>
+  </data>
+  <data name="DriversScan" xml:space="preserve">
+    <value>Сканувати сховище драйверів</value>
+  </data>
+  <data name="DriversScanning" xml:space="preserve">
+    <value>Зчитування сховища драйверів…</value>
+  </data>
+  <data name="DriversScanned" xml:space="preserve">
+    <value>Сторонніх пакетів: {0}, старих версій, які можна видалити: {1}.</value>
+  </data>
+  <data name="DriversNone" xml:space="preserve">
+    <value>Сторонніх пакетів: {0}. Старих версій для видалення немає.</value>
+  </data>
+  <data name="DriversRemove" xml:space="preserve">
+    <value>Видалити старі версії</value>
+  </data>
+  <data name="DriversRemoveMessage" xml:space="preserve">
+    <value>Зніміть позначки з пакетів, які хочете залишити. Для кожного спершу створюється копія; Windows відмовиться видаляти пакет, який ще використовує пристрій.</value>
+  </data>
+  <data name="DriversRemoving" xml:space="preserve">
+    <value>Створення копій і видалення…</value>
+  </data>
+  <data name="DriversRemoved" xml:space="preserve">
+    <value>Видалено пакетів: {0}. Їхні копії наведено нижче.</value>
+  </data>
+  <data name="DriversFailed" xml:space="preserve">
+    <value>Ці пакети залишено:
+{0}</value>
+  </data>
+  <data name="DriversBackups" xml:space="preserve">
+    <value>Копії видалених драйверів</value>
+  </data>
+  <data name="DriversNoBackups" xml:space="preserve">
+    <value>Видалених драйверів немає.</value>
+  </data>
+  <data name="DriversRestore" xml:space="preserve">
+    <value>Відновити</value>
+  </data>
+  <data name="DriversRestoreConfirm" xml:space="preserve">
+    <value>Повернути {0} у сховище драйверів Windows? Після відновлення копія видаляється.</value>
+  </data>
+  <data name="DriversColumnProvider" xml:space="preserve">
+    <value>Постачальник</value>
+  </data>
+  <data name="DriversColumnVersion" xml:space="preserve">
+    <value>Версія</value>
+  </data>
+  <data name="DriversColumnNewer" xml:space="preserve">
+    <value>Новіша версія</value>
+  </data>
+  <data name="DriversColumnDate" xml:space="preserve">
+    <value>Дата</value>
+  </data>
+  <data name="UnusedVpnOtherUser" xml:space="preserve">
+    <value>у вас немає VPN чи PPPoE-підключення, але в іншого користувача є ({0}): залиште увімкненим, якщо він ним користується</value>
+  </data>
+  <data name="UnusedVpnUnchecked" xml:space="preserve">
+    <value>у вас немає VPN чи PPPoE-підключення; підключення {0} не вдалося перевірити (запустіть TweakHub від імені адміністратора, щоб зчитати)</value>
+  </data>
+  <data name="RemoveGhosts" xml:space="preserve">
+    <value>Видалити пристрої-привиди</value>
+  </data>
+  <data name="RemoveGhostsHint" xml:space="preserve">
+    <value>Видаляє пристрої, які встановлені, але більше не підключені (показані як відсутні). Присутні пристрої ніколи не чіпаються.</value>
+  </data>
+  <data name="RemoveGhostsMessage" xml:space="preserve">
+    <value>Встановлених, але не підключених пристроїв: {0}. Позначені буде видалено з Windows. Нещодавно використані за замовчуванням приховані й не видаляються, поки приховані. Програмні пристрої (ROOT, SWD, SW, UMB, HTREE) наведені, але не позначені: деякі приховані навмисно й досі потрібні.
+
+Видалення не можна скасувати з TweakHub. Видалений пристрій повернеться, лише коли Windows виявить його знову, наприклад після повторного підключення; його параметри (як-от фіксований COM-порт чи мережеві) можуть бути втрачені.</value>
+  </data>
+  <data name="RemoveGhostsDone" xml:space="preserve">
+    <value>Видалено пристроїв: {0} з {1}.</value>
+  </data>
+  <data name="RemoveGhostsNotRemoved" xml:space="preserve">
+    <value>Не видалено (знову підключені або Windows відмовила):
+{0}</value>
+  </data>
+  <data name="RemoveGhostsNone" xml:space="preserve">
+    <value>Немає встановлених, але від’єднаних пристроїв.</value>
+  </data>
+  <data name="RemoveGhostsConfirm" xml:space="preserve">
+    <value>Видалити пристроїв із Windows: {0}? Це не можна скасувати з TweakHub.</value>
+  </data>
+  <data name="GhostHideRecent" xml:space="preserve">
+    <value>Приховати пристрої, використані за останні</value>
+  </data>
+  <data name="GhostHideRecentDays" xml:space="preserve">
+    <value>днів</value>
+  </data>
+  <data name="GhostLastUsedUnknown" xml:space="preserve">
+    <value>Невідомо</value>
+  </data>
+  <data name="GhostLastUsedUnknownHint" xml:space="preserve">
+    <value>Windows не записала дату для цього пристрою</value>
+  </data>
+  <data name="GhostColumnDevice" xml:space="preserve">
+    <value>Пристрій</value>
+  </data>
+  <data name="GhostColumnLastUsed" xml:space="preserve">
+    <value>Востаннє використано</value>
+  </data>
+  <data name="GhostToday" xml:space="preserve">
+    <value>Сьогодні</value>
+  </data>
+  <data name="GhostYesterday" xml:space="preserve">
+    <value>Учора</value>
+  </data>
+  <data name="GhostDaysAgo" xml:space="preserve">
+    <value>{0} дн. тому</value>
+  </data>
+  <data name="GhostSelected" xml:space="preserve">
+    <value>Вибрано: {0} з {1}</value>
+  </data>
+  <data name="GhostRemoveButton" xml:space="preserve">
+    <value>Видалити {0}</value>
+  </data>
+  <data name="GhostUnnamed" xml:space="preserve">
+    <value>Пристрій без назви</value>
+  </data>
+  <data name="GhostSelectAll" xml:space="preserve">
+    <value>Вибрати все</value>
+  </data>
+  <data name="GhostSelectNone" xml:space="preserve">
+    <value>Зняти весь вибір</value>
+  </data>
+  <data name="GhostColumnInstalled" xml:space="preserve">
+    <value>Встановлено</value>
+  </data>
+  <data name="MissingDrivers" xml:space="preserve"><value>Відсутні драйвери</value></data>
+  <data name="DriverOemHint" xml:space="preserve"><value>Код 28 означає відсутній драйвер. Для прошивки, BIOS і критичних для завантаження драйверів скористайтеся підтримкою саме вашої моделі ПК чи материнської плати.</value></data>
+  <data name="SearchWindowsDrivers" xml:space="preserve"><value>Шукати драйвери у Windows Update</value></data>
+  <data name="WindowsCode" xml:space="preserve"><value>Код Windows</value></data>
+  <data name="NoDeviceProblems" xml:space="preserve"><value>Проблем із пристроями не знайдено.</value></data>
+  <data name="DriverSearchFound" xml:space="preserve"><value>Кандидати для вибраного пристрою</value></data>
+  <data name="DriverSearchNone" xml:space="preserve"><value>Відповідних кандидатів не повернуто.</value></data>
+  <data name="DriverSearchUnavailable" xml:space="preserve"><value>Пошук драйверів недоступний</value></data>
+  <data name="DriverSearchPolicy" xml:space="preserve"><value>Доступ заблоковано політикою Windows Update</value></data>
+  <data name="BoosterExternal" xml:space="preserve"><value>Відкрити офіційний сайт? Цей зовнішній продукт містить рекламні пропозиції.</value></data>
+  <data name="DriverInventoryUnavailable" xml:space="preserve"><value>Перелік WinGet недоступний.</value></data>
+  <data name="DriverInstallUnverified" xml:space="preserve"><value>Встановлення не вдалося перевірити.</value></data>
+  <data name="DriverOpenManually" xml:space="preserve"><value>Відкрийте {0} з меню «Пуск» або з папки встановлення. Єдиного зареєстрованого засобу запуску не знайдено.</value></data>
+  <data name="UsbTopologyTitle" xml:space="preserve"><value>Топологія USB</value></data>
+  <data name="UsbExport" xml:space="preserve"><value>Експортувати діагностику USB</value></data>
+  <data name="UsbControllerCountLabel" xml:space="preserve"><value>Контролери USB Windows</value></data>
+  <data name="UsbTopologySummary" xml:space="preserve"><value>Кожен блок — це роз’єм: його половини USB 2 і USB 3 об’єднуються, коли драйвер хаба їх повідомляє. Підключення до ЦП чи чипсета визначено за даними пристрою PCI; розташування — як заявляє материнська плата.</value></data>
+  <data name="UsbSelectionHint" xml:space="preserve"><value>Виберіть пристрій, щоб переглянути узгоджену швидкість і стан з’єднання.</value></data>
+  <data name="CompanionPorts" xml:space="preserve"><value>Порти {0} + {1}</value></data>
+  <data name="UsbDeclaredLocation" xml:space="preserve"><value>Розташування, заявлене материнською платою: {0}</value></data>
+  <data name="UsbPortInternal" xml:space="preserve"><value>Внутрішній порт (недоступний користувачу)</value></data>
+  <data name="UsbTypeC" xml:space="preserve"><value>Роз’єм USB-C</value></data>
+  <data name="UsbPanelBack" xml:space="preserve"><value>ззаду</value></data>
+  <data name="UsbPanelFront" xml:space="preserve"><value>спереду</value></data>
+  <data name="UsbPanelTop" xml:space="preserve"><value>зверху</value></data>
+  <data name="UsbPanelBottom" xml:space="preserve"><value>знизу</value></data>
+  <data name="UsbPanelLeft" xml:space="preserve"><value>ліворуч</value></data>
+  <data name="UsbPanelRight" xml:space="preserve"><value>праворуч</value></data>
+  <data name="UsbDeclaredPolling" xml:space="preserve"><value>Заявлена частота опитування: {0} Гц (інтервал {1} мкс, з дескрипторів пристрою, не виміряно)</value></data>
+  <data name="UsbAudioVideo" xml:space="preserve"><value>Аудіо/відеопристрій (за класами пристроїв Windows)</value></data>
+  <data name="UsbMaxPower" xml:space="preserve"><value>Максимальний запитаний струм: {0} мА (заявлений пристроєм, а не його споживання)</value></data>
+  <data name="UsbRecommended" xml:space="preserve"><value>Рекомендовано</value></data>
+  <data name="UsbRecommendedReason" xml:space="preserve"><value>Рекомендований вільний порт. {0}; аудіо/відеопристроїв на тому самому контролері: {1}. З’єднання визначено непрямо: виграш у затримці не гарантується.</value></data>
+  <data name="UsbTreeView" xml:space="preserve"><value>Деревоподібний вигляд</value></data>
+  <data name="UsbAllPorts" xml:space="preserve"><value>Показати всі порти</value></data>
+  <data name="UsbBehindHub" xml:space="preserve"><value>За хабом</value></data>
+  <data name="UsbInferredShort" xml:space="preserve"><value>{0} (визначено непрямо)</value></data>
+  <data name="UsbInternalShort" xml:space="preserve"><value>Внутрішній</value></data>
+  <data name="UsbLocationShort" xml:space="preserve"><value>{0} (заявлено)</value></data>
+  <data name="UsbPollingShort" xml:space="preserve"><value>{0} Гц заявлено</value></data>
+  <data name="UsbAudioVideoShort" xml:space="preserve"><value>Аудіо/відео</value></data>
+  <data name="UsbMaxPowerShort" xml:space="preserve"><value>макс. {0} мА</value></data>
+  <data name="UsbHighlightRecommended" xml:space="preserve"><value>Підсвітити рекомендований порт</value></data>
+  <data name="LogicalPort" xml:space="preserve"><value>Логічний порт {0}</value></data>
+  <data name="EmptyPort" xml:space="preserve"><value>Порожній</value></data>
+  <data name="UnknownUsbPath" xml:space="preserve"><value>Батьківський пристрій недоступний</value></data>
+  <data name="UsbInferredAttachment" xml:space="preserve"><value>{0} (визначено за даними пристрою PCI)</value></data>
+  <data name="UsbIdentify" xml:space="preserve"><value>Визначити роз’єм</value></data>
+  <data name="UsbCancelIdentify" xml:space="preserve"><value>Скасувати визначення</value></data>
+  <data name="UsbConnectorName" xml:space="preserve"><value>Назва роз’єму</value></data>
+  <data name="UsbConfirmConnector" xml:space="preserve"><value>Підтвердити роз’єм</value></data>
+  <data name="UsbForgetConnector" xml:space="preserve"><value>Видалити назву</value></data>
+  <data name="UsbMappingHint" xml:space="preserve"><value>Визначте фізичний роз’єм або виберіть логічний порт, який уже відстежили. USB 2 і USB 3 можуть мати окремі логічні порти.</value></data>
+  <data name="UsbConnectOne" xml:space="preserve"><value>Підключіть один пристрій у роз’єм і дочекайтеся сканування або натисніть «Сканувати». Якщо змінилося кілька портів, від’єднайте тестовий пристрій і почніть знову.</value></data>
+  <data name="UsbConnectorDetected" xml:space="preserve"><value>Виявлено {0} · {1}. Назвіть фізичний роз’єм, щоб підтвердити.</value></data>
+  <data name="UsbConnectorNameRequired" xml:space="preserve"><value>Введіть назву роз’єму.</value></data>
+  <data name="UsbConnectorConfirmed" xml:space="preserve"><value>Роз’єм збережено на цьому ПК.</value></data>
+  <data name="UsbConnectorForgotten" xml:space="preserve"><value>Назву роз’єму видалено.</value></data>
+  <data name="UsbPortError" xml:space="preserve"><value>Помилка підключення</value></data>
+  <data name="DriverProblemsTab" xml:space="preserve"><value>Проблеми пристроїв</value></data>
+  <data name="DriverStoreTab" xml:space="preserve"><value>Сховище драйверів</value></data>
+  <data name="DriverHardwareIds" xml:space="preserve"><value>Ідентифікатори обладнання</value></data>
+  <data name="DriverStatusColumn" xml:space="preserve"><value>Стан</value></data>
+  <data name="DriverOpenTool" xml:space="preserve"><value>Відкрити</value></data>
+  <data name="DriverInstallAndOpen" xml:space="preserve"><value>Встановити й відкрити</value></data>
+  <data name="PresetStandard" xml:space="preserve"><value>Стандартний</value></data>
+  <data name="PresetGaming" xml:space="preserve"><value>Ігри</value></data>
+  <data name="PresetLabel" xml:space="preserve"><value>Пресет вимкнення</value></data>
+  <data name="PresetHint" xml:space="preserve"><value>«Стандартний» рекомендує лише явно невикористовувані пристрої. «Ігровий» також рекомендує мережеві карти без кабелю та аудіофункції, якими ви не користуєтеся.</value></data>
+  <data name="UndoLast" xml:space="preserve"><value>Скасувати останнє вимкнення</value></data>
+  <data name="UndoLastHint" xml:space="preserve"><value>Знову вмикає те, що вимкнув останній запуск «Вимкнути невикористовувані», навіть якщо він зупинився на півдорозі або перед перезавантаженням.</value></data>
+  <data name="UndoLastConfirm" xml:space="preserve"><value>Знову ввімкнути пристрої, вимкнені під час останнього запуску?</value></data>
+  <data name="PlanExcludedState" xml:space="preserve"><value>Не в робочому стані.</value></data>
+  <data name="PlanExcludedAvoid" xml:space="preserve"><value>Вимикати не рекомендується.</value></data>
+  <data name="PlanExcludedClass" xml:space="preserve"><value>Основний клас пристроїв: ніколи не пропонується.</value></data>
+  <data name="PlanExcludedProtected" xml:space="preserve"><value>Від нього залежить накопичувач, введення, мережеве з’єднання або вибраний звук.</value></data>
+  <data name="CautionRemoteSession" xml:space="preserve"><value>Ви в сеансі віддаленого робочого стола: вимкнення може його обірвати.</value></data>
+  <data name="CautionNicBound" xml:space="preserve"><value>Цю карту використовує віртуальний комутатор чи міст (Hyper-V, віртуальні машини).</value></data>
+  <data name="CautionCable" xml:space="preserve"><value>Кабель, підключений пізніше, не працюватиме, доки ви знову не ввімкнете карту.</value></data>
+  <data name="PlanExcludedAudioDefault" xml:space="preserve"><value>Цей аудіопристрій використовується як типовий у Windows. Щоб його можна було вибрати, змініть типовий у параметрах звуку Windows.</value></data>
+  <data name="OpenSoundSettings" xml:space="preserve"><value>Відкрити параметри звуку Windows</value></data>
+  <data name="SoundEnhancementsHint" xml:space="preserve"><value>Щоб вимкнути покращення звуку там, де вони є, виберіть свій вихід або мікрофон у параметрах звуку Windows. Це може вплинути на придушення відлуння та шуму.</value></data>
+  <data name="AudioPairTitle" xml:space="preserve"><value>Звук, який ви залишаєте</value></data>
+  <data name="AudioPairMessage" xml:space="preserve"><value>Виберіть пристрій відтворення та мікрофон, якими користуєтеся. Аудіофункції, що не обслуговують жоден із них, тоді можна вимкнути.</value></data>
+  <data name="AudioPairOutput" xml:space="preserve"><value>Відтворення</value></data>
+  <data name="AudioPairMic" xml:space="preserve"><value>Запис</value></data>
+  <data name="AudioPairNone" xml:space="preserve"><value>немає</value></data>
+  <data name="AudioPairUnknown" xml:space="preserve"><value>Windows не змогла повідомити аудіопристрої, тож жодну аудіофункцію не буде зачеплено.</value></data>
+  <data name="AudioPairConfirm" xml:space="preserve"><value>Підтвердити</value></data>
+  <data name="AudioPairSkip" xml:space="preserve"><value>Пропустити звук</value></data>
+  <data name="BusIntegrated" xml:space="preserve"><value>Вбудований</value></data>
+  <data name="UnusedHeader" xml:space="preserve"><value>Пресет: {0} · Відтворення: {1} · Запис: {2}</value></data>
+  <data name="UnusedAudioSkipped" xml:space="preserve"><value>Звук пропущено: жодну аудіофункцію не зачеплено.</value></data>
+  <data name="UnusedRecommended" xml:space="preserve"><value>Рекомендовано ({0})</value></data>
+  <data name="UnusedReview" xml:space="preserve"><value>До перегляду ({0})</value></data>
+  <data name="UnusedChangeAudio" xml:space="preserve"><value>Змінити звук</value></data>
+  <data name="UnusedDisableSelected" xml:space="preserve"><value>Вимкнути вибрані ({0})</value></data>
+  <data name="OutcomeChanged" xml:space="preserve"><value>Виконано ({0}):</value></data>
+  <data name="OutcomeRestart" xml:space="preserve"><value>Виконано, потрібне перезавантаження ({0}):</value></data>
+  <data name="OutcomeSkipped" xml:space="preserve"><value>Пропущено ({0}):</value></data>
+  <data name="OutcomeFailed" xml:space="preserve"><value>Не вдалося ({0}):</value></data>
+  <data name="OutcomeInterrupted" xml:space="preserve"><value>Не дійшло, стан невідомий ({0}):</value></data>
+  <data name="OutcomePending" xml:space="preserve"><value>Буде повторено, коли пристрій повернеться ({0}):</value></data>
+  <data name="OutcomeAlready" xml:space="preserve"><value>уже вимкнено</value></data>
+  <data name="OutcomeStateChanged" xml:space="preserve"><value>стан змінився після попереднього перегляду</value></data>
+  <data name="OperationNotRun" xml:space="preserve"><value>Нічого не змінено: {0}</value></data>
+  <data name="RestartNotice" xml:space="preserve"><value>Перезавантажте Windows, щоб завершити зміну для: {0}</value></data>
+  <data name="VerifyOk" xml:space="preserve"><value>Після перезавантаження остання зміна пристроїв чинна.</value></data>
+  <data name="VerifyBad" xml:space="preserve"><value>Після перезавантаження ці пристрої не в очікуваному стані: {0}</value></data>
+  <data name="CheckDiagnosticServices" xml:space="preserve"><value>Служби діагностики</value></data>
+  <data name="CheckDiagnosticServicesExplain" xml:space="preserve"><value>Вимкнені служби діагностики можуть завадити Windows усувати проблеми з пристроями чи мережею.</value></data>
+  <data name="CheckSystemEventLogging" xml:space="preserve"><value>Журналювання системних подій</value></data>
+  <data name="CheckSystemEventLoggingExplain" xml:space="preserve"><value>Вимкнені сеанси журналу подій можуть залишати прогалини в записах для діагностики збоїв чи розслідування інцидентів.</value></data>
+  <data name="InventoryStorage" xml:space="preserve"><value>Системний диск</value></data>
+  <data name="InventoryGraphics" xml:space="preserve"><value>Графіка</value></data>
+  <data name="InventoryApps" xml:space="preserve"><value>Застосунки Windows</value></data>
+  <data name="InventoryRefresh" xml:space="preserve"><value>Сканувати</value></data>
+  <data name="InventoryCompress" xml:space="preserve"><value>Стиснути Windows</value></data>
+  <data name="InventoryDecompress" xml:space="preserve"><value>Розпакувати Windows</value></data>
+  <data name="InventoryProvisioned" xml:space="preserve"><value>Застосунки, підготовлені для нових користувачів</value></data>
+  <data name="InventorySelectedApp" xml:space="preserve"><value>Відкрити параметри вибраного застосунку</value></data>
+  <data name="InventoryCurrentUser" xml:space="preserve"><value>Застосунки поточного користувача</value></data>
+  <data name="InventoryReport" xml:space="preserve"><value>Результати сканування</value></data>
+  <data name="InventoryStorageDescription" xml:space="preserve"><value>Перевірка CompactOS, вільного місця, сповіщень TRIM і зарезервованого сховища на диску Windows. Повне сканування потребує прав адміністратора.</value></data>
+  <data name="InventoryGraphicsDescription" xml:space="preserve"><value>Перегляньте графічні адаптери, виявлені Windows. У параметрах графіки виберіть застосунок, щоб задати йому GPU чи налаштувати віконні оптимізації.</value></data>
+  <data name="InventoryAppsDescription" xml:space="preserve"><value>Керуйте пакетними застосунками свого облікового запису. Утримуйте Ctrl або Shift, щоб вибрати кілька підтримуваних. Підготовлені застосунки показано окремо.</value></data>
+  <data name="InventoryGraphicsSettings" xml:space="preserve"><value>Відкрити параметри графіки Windows</value></data>
+  <data name="InventoryAppsSettings" xml:space="preserve"><value>Відкрити встановлені застосунки</value></data>
+  <data name="InventoryProvisionedHint" xml:space="preserve"><value>Натисніть кнопку вище, щоб просканувати пакети, підготовлені для нових облікових записів. Сканування потребує прав адміністратора.</value></data>
+  <data name="InventoryEmpty" xml:space="preserve"><value>Елементів не знайдено.</value></data>
+  <data name="InventoryDiskSpace" xml:space="preserve"><value>{0}  ·  вільно {1:N1} ГіБ із {2:N1} ГіБ</value></data>
+  <data name="InventoryTrim" xml:space="preserve"><value>Політика сповіщень TRIM</value></data>
+  <data name="InventoryReserved" xml:space="preserve"><value>Зарезервоване сховище</value></data>
+  <data name="InventoryCompressConfirm" xml:space="preserve"><value>Увімкніть CompactOS, щоб заощадити місце, стиснувши системні файли Windows. Операція може тривати.</value></data>
+  <data name="InventoryDecompressConfirm" xml:space="preserve"><value>Вимкніть CompactOS, щоб розпакувати системні файли Windows. Переконайтеся, що на системному диску досить вільного місця.</value></data>
+  <data name="InventoryAppProtected" xml:space="preserve"><value>Захищений</value></data>
+  <data name="InventoryAppScope" xml:space="preserve"><value>Деінсталяція в параметрах Windows стосується цього облікового запису. Повторне встановлення залежить від джерела пакета, як-от Microsoft Store чи вашої організації.</value></data>
+  <data name="InventoryLoading" xml:space="preserve"><value>Зчитування конфігурації Windows…</value></data>
+  <data name="InventoryAppReady" xml:space="preserve"><value>Можна видалити</value></data>
+  <data name="InventoryAppUseSettings" xml:space="preserve"><value>Керувати в «Параметрах» Windows</value></data>
+  <data name="InventoryAppLocalAvailable" xml:space="preserve"><value>Не встановлено · Доступне локальне відновлення</value></data>
+  <data name="InventoryAppStoreAvailable" xml:space="preserve"><value>Не встановлено · Див. Microsoft Store</value></data>
+  <data name="InventoryAppRemove" xml:space="preserve"><value>Видалити вибрані застосунки</value></data>
+  <data name="InventoryAppRemoveConfirm" xml:space="preserve"><value>Видалити ці застосунки для {0}? Локальні дані застосунків можуть бути втрачені.
+
+{1}</value></data>
+  <data name="InventoryAppRestore" xml:space="preserve"><value>Відновити локальний застосунок</value></data>
+  <data name="InventoryAppStore" xml:space="preserve"><value>Відкрити в Microsoft Store</value></data>
+  <data name="InventoryAppRemoved" xml:space="preserve"><value>Видалено</value></data>
+  <data name="InventoryAppRestored" xml:space="preserve"><value>Відновлено</value></data>
+  <data name="InventoryAppNotCompleted" xml:space="preserve"><value>Не вдалося завершити зміну</value></data>
+  <data name="InventoryAppImpactNews" xml:space="preserve"><value>Ви втратите доступ до застосунку MSN Новини та його стрічок.</value></data>
+  <data name="InventoryAppImpactWeather" xml:space="preserve"><value>Ви втратите прогнози погоди та збережені місця в застосунку MSN Погода.</value></data>
+  <data name="InventoryAppImpactSolitaire" xml:space="preserve"><value>Ви втратите доступ до ігор і випробувань цієї добірки.</value></data>
+  <data name="InventoryAppImpactFeedback" xml:space="preserve"><value>Ви втратите застосунок для надсилання та відстеження відгуків про Windows.</value></data>
+  <data name="InventoryAppReinstallHint" xml:space="preserve"><value>Ці застосунки можна встановити знову з Microsoft Store за списком застосунків у TweakHub.</value></data>
+</root>
