@@ -189,6 +189,8 @@ public partial class MainWindow : Window
                 _ => new RegistryTweaksPage()
             };
         }
+        // Frame stops property inheritance: without this, unstyled text stays black in the dark theme.
+        page.SetResourceReference(Page.ForegroundProperty, "SystemControlForegroundBaseHighBrush");
         MainFrame.Navigate(page);
         if (destination == "registry") UpdateRegistryTweaksBadge();
     }
