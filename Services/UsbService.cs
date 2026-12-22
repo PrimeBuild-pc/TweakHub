@@ -115,14 +115,40 @@ public sealed class UsbService
     /// <summary>Polling-rate estimate from raw input arrival times: the median interval resists the gaps when the mouse slows down.</summary>
     internal static (double Hz, IReadOnlyList<int> Histogram) AnalyzeIntervals(IReadOnlyList<double> intervalsMs)
     {
-        // Gaps over 50 ms are pauses in movement, not polling intervals.
-        var valid = intervalsMs.Where(interval => interval is > 0 and < 50).OrderBy(interval => interval).ToList();
+        var valid = ValidIntervals(intervalsMs);
         if (valid.Count < 20) return (0, new int[PollingBuckets.Length]);
         var median = valid[valid.Count / 2];
         var histogram = new int[PollingBuckets.Length];
         foreach (var rate in valid.Select(interval => 1000 / interval))
             histogram[Array.FindLastIndex(PollingBuckets, bucket => rate >= bucket * 0.85)] += 1;
         return (1000 / median, histogram);
+    }
+
+    // Gaps over 50 ms are pauses in movement, not polling intervals.
+    private static List<double> ValidIntervals(IEnumerable<double> intervalsMs) =>
+        intervalsMs.Where(interval => interval is > 0 and < 50).OrderBy(interval => interval).ToList();
+
+    /// <summary>Below this many intervals a 99th percentile is just the slowest sample.</summary>
+    internal const int MinControllerIntervals = 100;
+
+    /// <summary>Rate and regularity of a controller's reports; null when too few arrived.</summary>
+    internal static ReportTiming? AnalyzeReports(IReadOnlyList<ReportArrival> reports, long ticksPerSecond)
+    {
+        var intervals = new List<double>();
+        long merged = 0;
+        foreach (var (previous, current) in reports.Zip(reports.Skip(1)))
+        {
+            // The packet number is a wrapping counter; a step above 1 has unknown arrival times in between, so it gives no interval.
+            var step = unchecked(current.Packet - previous.Packet);
+            if (step == 1) intervals.Add((current.Timestamp - previous.Timestamp) * 1000.0 / ticksPerSecond);
+            else if (step > 1) merged += step - 1;
+        }
+        var valid = ValidIntervals(intervals);
+        if (valid.Count < MinControllerIntervals) return null;
+        var (hz, histogram) = AnalyzeIntervals(valid);
+        var median = 1000 / hz;
+        return new(hz, median, valid.Average(interval => Math.Abs(interval - median)),
+            valid[(int)Math.Ceiling(valid.Count * 0.99) - 1], valid.Count, merged, histogram);
     }
 
     /// <summary>Lower bound of each histogram column in Hz; 15% tolerance absorbs scheduling jitter.</summary>

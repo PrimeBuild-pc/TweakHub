@@ -228,6 +228,21 @@
   <data name="PollingResult" xml:space="preserve">
     <value>{0} 件のレポートを測定しました。バーはレートの安定度を示します。</value>
   </data>
+  <data name="ControllerTestTitle" xml:space="preserve"><value>コントローラーのレポート間隔</value></data>
+  <data name="ControllerTestDescription" xml:space="preserve"><value>接続中の各コントローラーが Windows にレポートを送る頻度と規則性を測定します。Xbox パッドは XInput、DualShock 4、DualSense などの HID パッドは Raw Input を使います。</value></data>
+  <data name="ControllerTestLimits" xml:space="preserve"><value>ボタンから画面までの総遅延ではありません。その測定には外部機器が必要です。Xbox パッドは状態が変わったときだけレポートを数えるため、スティックを止めたり端に倒したままにすると結果が低くなります。</value></data>
+  <data name="ControllerTestMove" xml:space="preserve"><value>{0} 秒間、両方のスティックを止めずにゆっくり回してください…</value></data>
+  <data name="ControllerTestNone" xml:space="preserve"><value>コントローラーが見つかりません。接続してボタンを押し、起動させてからテストをやり直してください。</value></data>
+  <data name="ControllerTestFailed" xml:space="preserve"><value>テストを実行できませんでした: {0}</value></data>
+  <data name="ControllerTestTooFew" xml:space="preserve"><value>このコントローラーのレポートが不足しています ({0})。テストをやり直し、最後まで両方のスティックを動かし続けてください。</value></data>
+  <data name="ControllerTestDisconnected" xml:space="preserve"><value>テスト中にコントローラーが切断されました。データは切断前の時間だけのものです。</value></data>
+  <data name="ControllerXInput" xml:space="preserve"><value>XInput コントローラー {0}</value></data>
+  <data name="ControllerTimingIntervals" xml:space="preserve"><value>間隔の中央値 {0} ms · ジッター {1} ms (中央値からの平均偏差) · 間隔の 99% が {2} ms 以内</value></data>
+  <data name="ControllerTimingSamples" xml:space="preserve"><value>測定した間隔: {0} · 他と同時に届いたため除外したレポート: {1}</value></data>
+  <data name="ControllerReadStep" xml:space="preserve"><value>コントローラーの状態を平均 {0} ms ごとに読み取りました。これより小さい差は見えません。</value></data>
+  <data name="ControllerAverageWait" xml:space="preserve"><value>推定: 新しい入力は次のレポートまで平均約 {0} ms 待ちます (間隔の中央値の半分)。測定値ではなく計算値です。</value></data>
+  <data name="DualShockToolsNote" xml:space="preserve"><value>DualShock 4、DualSense、DualSense Edge をお使いですか？DualShock Tools でテストと調整ができます。Chrome または Edge (WebHID) が必要な外部サイトです。調整によってコントローラー自体が変更されることがあるため、先にサイトの説明を読んでください。</value></data>
+  <data name="DualShockToolsOpen" xml:space="preserve"><value>DualShock Tools を開く</value></data>
   <data name="InputDevicesTitle" xml:space="preserve">
     <value>入力デバイス</value>
   </data>

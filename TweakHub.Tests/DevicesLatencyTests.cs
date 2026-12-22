@@ -180,6 +180,62 @@ public class DevicesLatencyTests
         });
     }
 
+    // 1000 ticks per second: timestamps read as milliseconds.
+    private static List<ReportArrival> Reports(IEnumerable<int> intervals, uint firstPacket = 0)
+    {
+        var reports = new List<ReportArrival> { new(0, firstPacket) };
+        foreach (var interval in intervals) reports.Add(new(reports[^1].Timestamp + interval, unchecked(reports[^1].Packet + 1)));
+        return reports;
+    }
+
+    [Test]
+    public void ControllerTimingReportsMedianJitterAndPercentile()
+    {
+        var timing = UsbService.AnalyzeReports(Reports(Enumerable.Repeat(4, 190).Concat(Enumerable.Repeat(8, 10)).Append(400)), 1000)!;
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(timing.Hz, Is.EqualTo(250).Within(0.001));
+            Assert.That(timing.MedianMs, Is.EqualTo(4).Within(0.001));
+            Assert.That(timing.JitterMs, Is.EqualTo(0.2).Within(0.001), "10 of 200 intervals are 4 ms late");
+            Assert.That(timing.P99Ms, Is.EqualTo(8));
+            Assert.That(timing.Count, Is.EqualTo(200), "The 400 ms pause is not a report interval");
+            Assert.That(timing.Merged, Is.Zero);
+            Assert.That(timing.Histogram[Array.IndexOf(UsbService.PollingBuckets, 250)], Is.EqualTo(190));
+        });
+    }
+
+    [Test]
+    public void ControllerTimingCountsSkippedPacketsWithoutTimingThem()
+    {
+        var reports = Reports(Enumerable.Repeat(1, 150), uint.MaxValue - 20);
+        reports.Add(new(reports[^1].Timestamp + 3, unchecked(reports[^1].Packet + 3)));
+        var timing = UsbService.AnalyzeReports(reports, 1000)!;
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(timing.Merged, Is.EqualTo(2), "The counter wrapping past its maximum is not a skip");
+            Assert.That(timing.Count, Is.EqualTo(150));
+            Assert.That(timing.P99Ms, Is.EqualTo(1));
+        });
+    }
+
+    [Test]
+    public void ControllerTimingNeedsEnoughReports()
+    {
+        Assert.Multiple(() =>
+        {
+            Assert.That(UsbService.AnalyzeReports([], 1000), Is.Null);
+            Assert.That(UsbService.AnalyzeReports(Reports(Enumerable.Repeat(4, UsbService.MinControllerIntervals - 1)), 1000), Is.Null);
+            Assert.That(UsbService.AnalyzeReports(Reports(Enumerable.Repeat(4, UsbService.MinControllerIntervals)), 1000), Is.Not.Null);
+        });
+    }
+
+    [Test]
+    public void RawInputPathBecomesInstanceId() =>
+        Assert.That(ControllerTimingService.InstanceId(@"\\?\HID#VID_054C&PID_09CC&MI_03#8&1&0&0000#{4d1e55b2-f16f-11cf-88cb-001111000030}"),
+            Is.EqualTo(@"HID\VID_054C&PID_09CC&MI_03\8&1&0&0000"));
+
     [Test]
     public void TweakChecksFlagBadValuesAndBuildRepairs()
     {

@@ -228,6 +228,21 @@
   <data name="PollingResult" xml:space="preserve">
     <value>已测量 {0} 个报告。条形图显示频率的稳定程度。</value>
   </data>
+  <data name="ControllerTestTitle" xml:space="preserve"><value>控制器报告间隔</value></data>
+  <data name="ControllerTestDescription" xml:space="preserve"><value>测量每个已连接的控制器向 Windows 发送报告的频率和规律性：Xbox 手柄使用 XInput，DualShock 4、DualSense 和其他 HID 手柄使用 Raw Input。</value></data>
+  <data name="ControllerTestLimits" xml:space="preserve"><value>这不是从按键到屏幕的总延迟：测量总延迟需要外部硬件。Xbox 手柄只在状态变化时计入报告，因此摇杆静止或一直推到边缘会使结果偏低。</value></data>
+  <data name="ControllerTestMove" xml:space="preserve"><value>请在 {0} 秒内不停地缓慢转动两个摇杆…</value></data>
+  <data name="ControllerTestNone" xml:space="preserve"><value>未找到控制器。请连接控制器，按任意键唤醒，然后重新开始测试。</value></data>
+  <data name="ControllerTestFailed" xml:space="preserve"><value>无法运行测试：{0}</value></data>
+  <data name="ControllerTestTooFew" xml:space="preserve"><value>此控制器的报告不足（{0}）。请重新测试，并在整个过程中持续转动两个摇杆。</value></data>
+  <data name="ControllerTestDisconnected" xml:space="preserve"><value>控制器在测试期间断开连接：数据仅涵盖断开之前的时间。</value></data>
+  <data name="ControllerXInput" xml:space="preserve"><value>XInput 控制器 {0}</value></data>
+  <data name="ControllerTimingIntervals" xml:space="preserve"><value>间隔中位数 {0} 毫秒 · 抖动 {1} 毫秒（与中位数的平均偏差）· 99% 的间隔不超过 {2} 毫秒</value></data>
+  <data name="ControllerTimingSamples" xml:space="preserve"><value>已测量 {0} 个间隔 · 已排除 {1} 个与其他报告同时到达的报告</value></data>
+  <data name="ControllerReadStep" xml:space="preserve"><value>平均每 {0} 毫秒读取一次控制器状态：更小的差异无法看到。</value></data>
+  <data name="ControllerAverageWait" xml:space="preserve"><value>估算：新的输入平均等待约 {0} 毫秒才会进入下一个报告（间隔中位数的一半）。这是计算值，不是测量值。</value></data>
+  <data name="DualShockToolsNote" xml:space="preserve"><value>使用 DualShock 4、DualSense 或 DualSense Edge？DualShock Tools 可以测试和校准它们。这是一个外部网站，需要 Chrome 或 Edge（WebHID）。校准可能会更改控制器本身：请先阅读网站上的说明。</value></data>
+  <data name="DualShockToolsOpen" xml:space="preserve"><value>打开 DualShock Tools</value></data>
   <data name="InputDevicesTitle" xml:space="preserve">
     <value>输入设备</value>
   </data>
