@@ -975,7 +975,7 @@
     <value>基于浏览器 WebHID 的手柄与 HID 轮询分析器；受浏览器计时限制，精度约为 250 Hz。无需安装。仅打开官方页面。</value>
   </data>
   <data name="DescriptionHidusbf" xml:space="preserve">
-    <value>通过筛选驱动超频 USB 鼠标和手柄的轮询率。未签名或测试签名的驱动可能被安全启动、内存完整性或反作弊软件拦截，错误设置可能导致设备无法工作。无许可证文件。仅打开官方仓库。</value>
+    <value>通过 SweetLow 的第三方内核驱动更改 USB 鼠标、键盘和手柄的轮询率。TweakHub 可以下载、校验、安装和移除其中不修改 Windows 的版本；反作弊软件仍可能拦截它。文件中没有许可证，因此 TweakHub 不会再分发它们。</value>
   </data>
   <data name="DescriptionBattleBeaver" xml:space="preserve">
     <value>在 PC 上超频 PlayStation 和 Xbox 手柄以提高轮询率的指南。仅在自己的硬件上操作，并查看反作弊规则。仅打开官方页面。</value>
@@ -1284,5 +1284,122 @@
   </data>
   <data name="ManagedOpened" xml:space="preserve">
     <value>已打开 {0}。</value>
+  </data>
+  <data name="HidusbfManage" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="HidusbfTitle" xml:space="preserve">
+    <value>USB 轮询率 (hidusbf)</value>
+  </data>
+  <data name="HidusbfHelp" xml:space="preserve">
+    <value>1. 安装驱动。2. 选择设备和频率并应用。3. 确认设备仍可正常工作。每一步都可以撤销。请备好另一只鼠标或键盘。</value>
+  </data>
+  <data name="HidusbfRefresh" xml:space="preserve">
+    <value>刷新</value>
+  </data>
+  <data name="HidusbfInstall" xml:space="preserve">
+    <value>安装驱动</value>
+  </data>
+  <data name="HidusbfUninstall" xml:space="preserve">
+    <value>卸载驱动</value>
+  </data>
+  <data name="HidusbfDevice" xml:space="preserve">
+    <value>USB 设备</value>
+  </data>
+  <data name="HidusbfRate" xml:space="preserve">
+    <value>轮询率</value>
+  </data>
+  <data name="HidusbfApply" xml:space="preserve">
+    <value>应用频率</value>
+  </data>
+  <data name="HidusbfRestore" xml:space="preserve">
+    <value>还原设备</value>
+  </data>
+  <data name="HidusbfKeep" xml:space="preserve">
+    <value>设备正常：保留该频率（{0} 秒）</value>
+  </data>
+  <data name="HidusbfRateDefault" xml:space="preserve">
+    <value>设备默认值</value>
+  </data>
+  <data name="HidusbfHashMismatch" xml:space="preserve">
+    <value>hidusbf 文件与 TweakHub 验证过的版本不一致。未安装任何内容。</value>
+  </data>
+  <data name="HidusbfUnsupported" xml:space="preserve">
+    <value>TweakHub 仅在 64 位 x86 Windows (x64) 上支持 hidusbf。</value>
+  </data>
+  <data name="HidusbfNotActive" xml:space="preserve">
+    <value>设备未能使用 hidusbf 驱动重新启动。</value>
+  </data>
+  <data name="HidusbfFilterRemains" xml:space="preserve">
+    <value>仍有设备在使用 hidusbf 筛选器，因此未移除驱动：</value>
+  </data>
+  <data name="HidusbfInstallWarning" xml:space="preserve">
+    <value>hidusbf 是第三方内核驱动，并非由 TweakHub 维护。它以对 Windows 的完全访问权限运行。
+
+• 反作弊软件可能阻止游戏或对您的帐户采取措施。
+• 设备可能停止响应。
+• 不保证能达到新的轮询率。
+
+TweakHub 会下载不修改 Windows 的版本，核对其 SHA-256 并加载一次。如果 Windows 拒绝，TweakHub 会将其移除。此步骤不会更改任何设备，安全启动和内存完整性也保持不变。
+
+来源：{0}</value>
+  </data>
+  <data name="HidusbfApplyWarning" xml:space="preserve">
+    <value>{0} 将被设为 {1} Hz 并重新启动，因此会短暂断开。
+
+随后您有 {2} 秒确认它仍可正常工作。若未确认，TweakHub 会自动还原。在此期间请勿关闭电脑。</value>
+  </data>
+  <data name="HidusbfRestoreWarning" xml:space="preserve">
+    <value>TweakHub 将从 {0} 移除 hidusbf 筛选器，保留其他筛选器并重新启动设备。设备将恢复自身的频率。</value>
+  </data>
+  <data name="HidusbfUninstallWarning" xml:space="preserve">
+    <value>TweakHub 会先从所有设备（包括未连接的设备）移除 hidusbf 筛选器，并重新启动已连接的设备，之后才移除驱动。
+
+{0}</value>
+  </data>
+  <data name="HidusbfReverted" xml:space="preserve">
+    <value>未确认该频率，因此 TweakHub 已还原设备。</value>
+  </data>
+  <data name="HidusbfRestart" xml:space="preserve">
+    <value>请重启 Windows 以完成 hidusbf 的移除。</value>
+  </data>
+  <data name="HidusbfWorking" xml:space="preserve">
+    <value>正在处理…</value>
+  </data>
+  <data name="HidusbfStateNotInstalled" xml:space="preserve">
+    <value>驱动：未安装</value>
+  </data>
+  <data name="HidusbfStateInstalled" xml:space="preserve">
+    <value>驱动：已安装，经验证且不修改 Windows 的版本</value>
+  </data>
+  <data name="HidusbfStateOther" xml:space="preserve">
+    <value>驱动：已安装其他版本的 hidusbf。TweakHub 只能将其移除。</value>
+  </data>
+  <data name="HidusbfStateBroken" xml:space="preserve">
+    <value>驱动：缺失，但仍有设备需要它，可能无法工作。请选择“卸载驱动”进行修复。</value>
+  </data>
+  <data name="HidusbfStateRestartPending" xml:space="preserve">
+    <value>驱动：正在移除，请重启 Windows 以完成</value>
+  </data>
+  <data name="HidusbfDevices" xml:space="preserve">
+    <value>USB 输入设备：</value>
+  </data>
+  <data name="HidusbfNoDevices" xml:space="preserve">
+    <value>未找到 USB 设备。</value>
+  </data>
+  <data name="HidusbfFilterOn" xml:space="preserve">
+    <value>hidusbf 筛选器已启用，设定频率：{0}</value>
+  </data>
+  <data name="HidusbfFilterOff" xml:space="preserve">
+    <value>无 hidusbf 筛选器</value>
+  </data>
+  <data name="HidusbfNotConnected" xml:space="preserve">
+    <value>未连接</value>
+  </data>
+  <data name="HidusbfNoRates" xml:space="preserve">
+    <value>USB 速度未知或不受支持</value>
+  </data>
+  <data name="HidusbfSecurityNote" xml:space="preserve">
+    <value>设定频率只是请求值：请用轮询测试测量实际值。TweakHub 使用的版本可在安全启动和内存完整性开启时工作。不支持需要关闭内存完整性的 hidusbf 版本。</value>
   </data>
 </root>
