@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Reparar</value></data>
+  <data name="Description" xml:space="preserve"><value>Diagnóstico somente leitura da memória de kernel do Windows.</value></data>
+  <data name="Overview" xml:space="preserve"><value>Visão geral da memória</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Atualizar instantâneo</value></data>
+  <data name="Snapshot" xml:space="preserve"><value>Pool não paginado {0:N1} MiB · Pool paginado {1:N1} MiB · Disponível {2:N1} MiB · Confirmado {3:N1} / {4:N1} MiB ({5:N1}%)</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>Indisponível (erro {0} do Windows)</value></data>
+  <data name="Session" xml:space="preserve"><value>Gravação do pool de kernel</value></data>
+  <data name="Instructions" xml:space="preserve"><value>Comece com o PC ocioso. Selecione Iniciar carga pouco antes de reproduzir o sintoma e depois Voltar ao ocioso no fim da carga. Mantenha o PC ocioso por pelo menos um minuto antes de parar. A gravação termina sozinha após 30 minutos ou quando você sai desta página. Repita com a mesma carga para comparar resultados.</value></data>
+  <data name="Start" xml:space="preserve"><value>Iniciar gravação</value></data>
+  <data name="Mark" xml:space="preserve"><value>Marcar sintoma</value></data>
+  <data name="Stop" xml:space="preserve"><value>Finalizar e avaliar</value></data>
+  <data name="BeginLoad" xml:space="preserve"><value>Iniciar carga</value></data>
+  <data name="BeginIdle" xml:space="preserve"><value>Voltar ao ocioso</value></data>
+  <data name="Minimum" xml:space="preserve"><value>{0} · faltam pelo menos {1:N0} s</value></data>
+  <data name="Baseline" xml:space="preserve"><value>Base ociosa</value></data>
+  <data name="Workload" xml:space="preserve"><value>Carga</value></data>
+  <data name="Recovery" xml:space="preserve"><value>Ocioso após a carga</value></data>
+  <data name="Symptom" xml:space="preserve"><value>Sintoma marcado</value></data>
+  <data name="Coverage" xml:space="preserve"><value>Amostras de memória coletadas {0} / {1}</value></data>
+  <data name="Timeline" xml:space="preserve"><value>Linha do tempo da memória</value></data>
+  <data name="Time" xml:space="preserve"><value>Decorrido</value></data>
+  <data name="Phase" xml:space="preserve"><value>Fase</value></data>
+  <data name="Nonpaged" xml:space="preserve"><value>Não paginado (MiB)</value></data>
+  <data name="Paged" xml:space="preserve"><value>Paginado (MiB)</value></data>
+  <data name="Available" xml:space="preserve"><value>Disponível (MiB)</value></data>
+  <data name="Commit" xml:space="preserve"><value>Confirmado (%)</value></data>
+  <data name="NoGrowth" xml:space="preserve"><value>Nenhum crescimento sustentado do pool não paginado observado nesta sessão.</value></data>
+  <data name="SuspectedGrowth" xml:space="preserve"><value>Suspeita de crescimento do pool não paginado. Ele subiu repetidamente sob carga e continuou elevado no ocioso. A causa segue desconhecida. Compare as tags com o PoolMon.</value></data>
+  <data name="Inconclusive" xml:space="preserve"><value>Tendência inconclusiva. Repita com a mesma carga, uma base estável e um período ocioso mais longo.</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>Tendência não verificada. Uma fase foi curta demais, uma amostra falhou ou houve uma lacuna na amostragem.</value></data>
+  <data name="Evidence" xml:space="preserve"><value>Base ociosa {0:N1} MiB · Variação após a carga {1:+0.0;-0.0;0.0} MiB</value></data>
+  <data name="Previous" xml:space="preserve"><value>Gravação anterior nesta sessão do aplicativo ({0:g}) · Variação do pool {2:+0.0;-0.0;0.0} MiB. {1}</value></data>
+  <data name="Tools" xml:space="preserve"><value>Ferramentas de solução de problemas da Microsoft</value></data>
+  <data name="PoolMonGuide" xml:space="preserve"><value> — Compare bytes, alocações e liberações por tag sob carga e no ocioso. Uma tag sozinha não identifica um driver.</value></data>
+  <data name="RamMapGuide" xml:space="preserve"><value> — Compare instantâneos da memória física dos mesmos períodos de carga e de ociosidade.</value></data>
+  <data name="WprGuide" xml:space="preserve"><value> — Se uma tag for ambígua, grave um rastreamento curto de Pool usage e inspecione as pilhas de alocação no WPA. Mantenha o rastreamento local.</value></data>
+  <data name="LinkError" xml:space="preserve"><value>Não foi possível abrir a documentação da Microsoft. {0}</value></data>
+  <data name="DeviceTitle" xml:space="preserve"><value>Dispositivos e interrupções</value></data>
+  <data name="DeviceInstructions" xml:space="preserve"><value>Grave uma captura curta enquanto reproduz uma queda ou engasgo. Marque quando acontecer para comparar com as amostras de CPU e os eventos de dispositivo do log do Sistema. Cada amostra mostra a CPU com o maior tempo somado de DPC e ISR. A captura não consegue identificar qual driver causou um pico.</value></data>
+  <data name="DeviceStart" xml:space="preserve"><value>Iniciar captura de dispositivos</value></data>
+  <data name="DeviceCapturing" xml:space="preserve"><value>Gravando. Reproduza o sintoma e marque quando ocorrer.</value></data>
+  <data name="DeviceCancelled" xml:space="preserve"><value>Captura cancelada.</value></data>
+  <data name="DeviceFailed" xml:space="preserve"><value>Captura indisponível. Tente de novo se os contadores de desempenho do Windows e o log do Sistema estiverem disponíveis.</value></data>
+  <data name="DeviceMarked" xml:space="preserve"><value>Gravando · {0} marcadores de sintoma</value></data>
+  <data name="DeviceObservation" xml:space="preserve"><value>Observação</value></data>
+  <data name="DeviceCoverage" xml:space="preserve"><value>Amostras de CPU: {0}/{1} · {2}</value></data>
+  <data name="DeviceEventCount" xml:space="preserve"><value>Eventos de dispositivo: {0}</value></data>
+  <data name="DeviceEventLimit" xml:space="preserve"><value>Eventos de dispositivo: mostrando os {0} mais recentes</value></data>
+  <data name="DeviceEventUnavailable" xml:space="preserve"><value>Log do Sistema não verificado</value></data>
+  <data name="DeviceCounters" xml:space="preserve"><value>CPU {0} · tempo de DPC {1}% · tempo de interrupção {2}% · interrupções/s {3:N0} · DPCs enfileirados/s {4:N0}</value></data>
+  <data name="DeviceEvent" xml:space="preserve"><value>Log do Sistema · {0} · Evento {1}</value></data>
+</root>

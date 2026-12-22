@@ -1,0 +1,156 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="InputTitle" xml:space="preserve"><value>Testes de periféricos</value></data>
+  <data name="InputHelp" xml:space="preserve"><value>A entrada do teclado só é lida enquanto esta janela está ativa. Para o controle, escolha o slot XInput dele. Nos padrões de tela, use Espaço ou clique para mudar a cor e Esc ou botão direito para sair.</value></data>
+  <data name="Keyboard" xml:space="preserve"><value>Testar rollover do teclado</value></data>
+  <data name="Stop" xml:space="preserve"><value>Parar</value></data>
+  <data name="Controller" xml:space="preserve"><value>Testar controle XInput</value></data>
+  <data name="Neutral" xml:space="preserve"><value>Medir centro do analógico por 3 s</value></data>
+  <data name="Monitor" xml:space="preserve"><value>Mostrar padrões de monitor</value></data>
+  <data name="ShowMotion" xml:space="preserve"><value>Mostrar teste de movimento</value></data>
+  <data name="MotionHelp" xml:space="preserve"><value>Observe rastros na borda em movimento. Esc ou botão direito sai.</value></data>
+  <data name="RenderRate" xml:space="preserve"><value>Estimativa de renderização do WPF · {0:N1} atualizações/s</value></data>
+  <data name="DisplayMax" xml:space="preserve"><value>Maior modo do Windows nesta resolução · {0}</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Atualizar</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>Indisponível</value></data>
+  <data name="KeyboardHelp" xml:space="preserve"><value>Segure várias teclas juntas. O atual e o pico são contados separadamente para cada teclado. Os scan codes identificam as teclas físicas. Esc encerra o teste.</value></data>
+  <data name="KeyboardResult" xml:space="preserve"><value>{0} · Pressionadas {1}, pico {2}
+Scan codes {3}</value></data>
+  <data name="NoController" xml:space="preserve"><value>Nenhum controle XInput neste slot. Desconexões observadas: {0}.</value></data>
+  <data name="ControllerState" xml:space="preserve"><value>Esquerdo X {0:P1}, Y {1:P1} · Direito X {2:P1}, Y {3:P1}
+Gatilhos {4}/255 e {5}/255 · Botões 0x{6:X4}
+Desconexões observadas {7}</value></data>
+  <data name="NeutralMeasuring" xml:space="preserve"><value>Medindo. Não toque nos dois analógicos. {0} amostras. Desvios máximos LX {1:P1}, LY {2:P1}, RX {3:P1}, RY {4:P1}.</value></data>
+  <data name="NeutralResult" xml:space="preserve"><value>Teste de centro concluído. {0} amostras. Desvios máximos LX {1:P1}, LY {2:P1}, RX {3:P1}, RY {4:P1}.</value></data>
+  <data name="NeutralRange" xml:space="preserve"><value>Variação observada LX {0:P1}, LY {1:P1}, RX {2:P1}, RY {3:P1}.</value></data>
+  <data name="Stopped" xml:space="preserve"><value>Interrompido. Os resultados são parciais se a sessão estava em andamento.</value></data>
+  <data name="DisplayMode" xml:space="preserve"><value>Modo de exibição ativo do Windows · {0}</value></data>
+  <data name="MonitorHelp" xml:space="preserve"><value>Use cores sólidas para procurar áreas irregulares ou pixels presos. Espaço ou clique muda a cor. Esc ou botão direito sai.</value></data>
+  <data name="Frames" xml:space="preserve"><value>Comparar capturas</value></data>
+  <data name="FrameHelp" xml:space="preserve"><value>Importe execuções JSON do CapFrameX antes e depois do mesmo playbook. Confirme que a cena e as configurações são iguais. Descarte execuções interrompidas antes de importar.</value></data>
+  <data name="Scene" xml:space="preserve"><value>Jogo e cena</value></data>
+  <data name="FrameSettings" xml:space="preserve"><value>Configurações do jogo</value></data>
+  <data name="Resolution" xml:space="preserve"><value>Resolução</value></data>
+  <data name="ImportBefore" xml:space="preserve"><value>Importar antes</value></data>
+  <data name="ImportAfter" xml:space="preserve"><value>Importar depois</value></data>
+  <data name="Save" xml:space="preserve"><value>Salvar comparação</value></data>
+  <data name="ReadFailed" xml:space="preserve"><value>Não foi possível ler os dados. Verifique se a fonte está disponível e tente de novo.</value></data>
+  <data name="CaptureInvalid" xml:space="preserve"><value>Falha na importação. Selecione até 20 arquivos JSON do CapFrameX com dados de tempo de quadro utilizáveis. As importações anteriores são mantidas.</value></data>
+  <data name="FrameRequired" xml:space="preserve"><value>Informe a cena, as configurações e a resolução e importe pelo menos um conjunto de execuções.</value></data>
+  <data name="Saved" xml:space="preserve"><value>Comparação salva para esta versão do playbook.</value></data>
+  <data name="SaveFailed" xml:space="preserve"><value>Não foi possível salvar os dados.</value></data>
+  <data name="Before" xml:space="preserve"><value>Antes</value></data>
+  <data name="After" xml:space="preserve"><value>Depois</value></data>
+  <data name="NoData" xml:space="preserve"><value>Nenhum dado disponível.</value></data>
+  <data name="DifferentProcess" xml:space="preserve"><value>O executável difere entre as capturas ou está ausente. Compare os valores de cada execução individualmente.</value></data>
+  <data name="DifferentDriver" xml:space="preserve"><value>A versão do driver da GPU difere entre as capturas ou está ausente.</value></data>
+  <data name="MoreRuns" xml:space="preserve"><value>Procure ter pelo menos três execuções por condição para verificar a repetibilidade.</value></data>
+  <data name="DifferentDuration" xml:space="preserve"><value>A duração das execuções varia mais de 15%. Verifique se há execuções interrompidas ou incompatíveis.</value></data>
+  <data name="FrameDelta" xml:space="preserve"><value>Depois menos antes, média das execuções · {0:+0.00;-0.00;0.00} FPS · p95 {1:+0.00;-0.00;0.00} ms · p99 {2:+0.00;-0.00;0.00} ms</value></data>
+  <data name="FrameRun" xml:space="preserve"><value>Execução {0} · {1:N1} s · {2:N0} quadros · {3:N2} FPS · p50 {4:N2} ms · p95 {5:N2} ms · p99 {6:N2} ms</value></data>
+  <data name="Diagnostics" xml:space="preserve"><value>Diagnóstico e histórico de incidentes</value></data>
+  <data name="Incidents" xml:space="preserve"><value>Ler histórico de incidentes</value></data>
+  <data name="Firmware" xml:space="preserve"><value>Firmware e placa-mãe</value></data>
+  <data name="FirmwareSource" xml:space="preserve"><value>Fonte · Windows CIM e o catálogo de placas-mãe do TweakHub.</value></data>
+  <data name="Manual" xml:space="preserve"><value>Abrir manual do fabricante</value></data>
+  <data name="IncidentHelp" xml:space="preserve"><value>Eventos do Windows e operações do TweakHub compartilham uma linha do tempo. Entradas próximas podem orientar a solução de problemas. Os campos mostrados omitem o texto bruto dos eventos e os caminhos.</value></data>
+  <data name="Range" xml:space="preserve"><value>Intervalo de tempo dos incidentes</value></data>
+  <data name="Day" xml:space="preserve"><value>24 horas</value></data>
+  <data name="Week" xml:space="preserve"><value>7 dias</value></data>
+  <data name="Fortnight" xml:space="preserve"><value>14 dias</value></data>
+  <data name="IncidentFilter" xml:space="preserve"><value>Filtro de incidentes</value></data>
+  <data name="AllIncidents" xml:space="preserve"><value>Todos os tipos de incidente</value></data>
+  <data name="DiskEvents" xml:space="preserve"><value>Apenas eventos de disco</value></data>
+  <data name="DiskHealth" xml:space="preserve"><value>Saúde do disco</value></data>
+  <data name="Marker" xml:space="preserve"><value>Marcar horário atual</value></data>
+  <data name="OpenRepair" xml:space="preserve"><value>Abrir Reparo</value></data>
+  <data name="OpenStorage" xml:space="preserve"><value>Abrir Armazenamento</value></data>
+  <data name="OpenLinks" xml:space="preserve"><value>Abrir topologia PCIe</value></data>
+  <data name="Reading" xml:space="preserve"><value>Lendo dados…</value></data>
+  <data name="ChannelFailed" xml:space="preserve"><value>{0} · falha de leitura ou acesso negado. Eventos disponíveis: {1}.</value></data>
+  <data name="ChannelTruncated" xml:space="preserve"><value>{0} · mostrando os {1} eventos correspondentes mais recentes.</value></data>
+  <data name="ChannelCount" xml:space="preserve"><value>{0} · {1} eventos correspondentes.</value></data>
+  <data name="EventHang" xml:space="preserve"><value>Aplicativo travado</value></data>
+  <data name="EventCrash" xml:space="preserve"><value>Falha de aplicativo</value></data>
+  <data name="EventHardware" xml:space="preserve"><value>Evento de hardware</value></data>
+  <data name="EventShutdown" xml:space="preserve"><value>Desligamento inesperado</value></data>
+  <data name="EventBugcheck" xml:space="preserve"><value>Verificação de erros do sistema</value></data>
+  <data name="EventDisplay" xml:space="preserve"><value>Evento gráfico</value></data>
+  <data name="EventDisk" xml:space="preserve"><value>Evento de armazenamento</value></data>
+  <data name="OperationShort" xml:space="preserve"><value>TweakHub · {0} · {1}</value></data>
+  <data name="Succeeded" xml:space="preserve"><value>Bem-sucedido</value></data>
+  <data name="Failed" xml:space="preserve"><value>Falhou</value></data>
+  <data name="OperationLimit" xml:space="preserve"><value>As operações do TweakHub se limitam aos últimos 500 registros nos 2 MiB finais do log.</value></data>
+  <data name="OperationUnavailable" xml:space="preserve"><value>Não foi possível ler o log de operações do TweakHub.</value></data>
+  <data name="MarkerUnavailable" xml:space="preserve"><value>Não foi possível ler os marcadores locais da linha do tempo.</value></data>
+  <data name="ManualMarker" xml:space="preserve"><value>Marcador do usuário</value></data>
+  <data name="DiskSource" xml:space="preserve"><value>Fonte · Contadores de confiabilidade do Armazenamento do Windows. O provedor e a conexão podem limitar os campos disponíveis. O histórico de eventos de disco mostra os eventos de armazenamento do Windows.</value></data>
+  <data name="DiskUnknown" xml:space="preserve"><value>O provedor de armazenamento não retornou contadores de confiabilidade.</value></data>
+  <data name="DiskCounters" xml:space="preserve"><value>Temperatura {0} · desgaste {1} · horas ligado {2}
+Erros de leitura {3}, não corrigidos {5} · erros de gravação {4}, não corrigidos {6}</value></data>
+  <data name="Board" xml:space="preserve"><value>Placa-mãe · {0} {1} · revisão {2}</value></data>
+  <data name="Bios" xml:space="preserve"><value>BIOS · {0} · data {1}</value></data>
+  <data name="FirmwareUnknown" xml:space="preserve"><value>O CIM informa a velocidade configurada da memória. Os estados de XMP, EXPO, modo de canal e ReBAR exigem outras fontes.</value></data>
+  <data name="ManualMatch" xml:space="preserve"><value>Correspondência no catálogo · {0}. Compare as revisões suportadas no manual com a revisão acima.</value></data>
+  <data name="NoManual" xml:space="preserve"><value>Nenhum manual do fabricante verificado para este modelo no catálogo.</value></data>
+  <data name="Memory" xml:space="preserve"><value>RAM · slot {0} · módulo {1} · configurada {2}</value></data>
+  <data name="History" xml:space="preserve"><value>Histórico de alterações</value></data>
+  <data name="HistoryHelp" xml:space="preserve"><value>O log de auditoria mostra as operações recentes. Selecione um ajuste do Registro com backup para ver os valores original, último verificado e atual.</value></data>
+  <data name="HistoryTweak" xml:space="preserve"><value>Ajuste com backup</value></data>
+  <data name="Undo" xml:space="preserve"><value>Restaurar ajuste selecionado</value></data>
+  <data name="HistoryState" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="HistoryOwned" xml:space="preserve"><value>Backup e estado atual verificados</value></data>
+  <data name="HistoryConflict" xml:space="preserve"><value>Conflito de estado ou de propriedade. A restauração não está disponível aqui.</value></data>
+  <data name="NoManagedHistory" xml:space="preserve"><value>Nenhum ajuste do Registro com backup disponível nesta visão.</value></data>
+  <data name="RestartPending" xml:space="preserve"><value>Reinicialização pendente</value></data>
+  <data name="RestartRequired" xml:space="preserve"><value>Alterações neste ajuste exigem reiniciar</value></data>
+  <data name="NoRestart" xml:space="preserve"><value>Nenhuma reinicialização registrada para este ajuste</value></data>
+  <data name="HistorySetting" xml:space="preserve"><value>{0} · {1}
+Original {2}
+Último verificado {3}
+Atual {4}
+</value></data>
+  <data name="ConfirmUndo" xml:space="preserve"><value>Restaurar os valores originais de {0}?</value></data>
+  <data name="Restored" xml:space="preserve"><value>Valores originais restaurados e verificados.</value></data>
+  <data name="RestoreFailed" xml:space="preserve"><value>Não foi possível verificar a restauração. O backup foi mantido se a operação falhou ou entrou em conflito.</value></data>
+  <data name="Absent" xml:space="preserve"><value>Valor ausente</value></data>
+  <data name="StartupComparison" xml:space="preserve"><value>Comparação da inicialização</value></data>
+  <data name="StartupHelp" xml:space="preserve"><value>Salve uma base local e verifique de novo para ver mudanças. As comparações usam o mesmo nível de permissão. Uma verificação parcial pode omitir entradas protegidas.</value></data>
+  <data name="StartupScanCompare" xml:space="preserve"><value>Verificar e comparar</value></data>
+  <data name="StartupBaseline" xml:space="preserve"><value>Verificar e salvar base</value></data>
+  <data name="StartupStart" xml:space="preserve"><value>Salve uma base ou compare agora com uma base salva.</value></data>
+  <data name="StartupConfirm" xml:space="preserve"><value>Verificar agora e substituir a base salva deste nível de permissão?</value></data>
+  <data name="StartupSaved" xml:space="preserve"><value>Base salva · {0:g} · {1} entradas.</value></data>
+  <data name="NoBaseline" xml:space="preserve"><value>Não há base para este nível de permissão. Salve uma primeiro.</value></data>
+  <data name="StartupSummary" xml:space="preserve"><value>Base {0:g} · atual {1:g} · {2} mudanças</value></data>
+  <data name="StartupChanged" xml:space="preserve"><value>Alterado</value></data>
+  <data name="StartupRemoved" xml:space="preserve"><value>Ausente na verificação atual</value></data>
+  <data name="StartupAdded" xml:space="preserve"><value>Adicionado</value></data>
+  <data name="Enabled" xml:space="preserve"><value>Ativado</value></data>
+  <data name="Disabled" xml:space="preserve"><value>Desativado</value></data>
+  <data name="GpuSession" xml:space="preserve"><value>Medição da GPU</value></data>
+  <data name="GpuHelp" xml:space="preserve"><value>Rode sua própria carga durante a medição. A geração e a largura PCIe atuais podem mudar com a carga. As leituras disponíveis dependem do driver.</value></data>
+  <data name="Start" xml:space="preserve"><value>Iniciar medição</value></data>
+  <data name="NoGpuSensors" xml:space="preserve"><value>Nenhum provedor de telemetria NVIDIA ou AMD compatível está disponível. Você ainda pode inspecionar os dados de dispositivo do Windows na topologia PCIe.</value></data>
+  <data name="GpuReady" xml:space="preserve"><value>Escolha uma GPU e inicie sua carga durante a medição.</value></data>
+  <data name="Sampling" xml:space="preserve"><value>Medindo até 15 amostras. Você pode mudar para sua carga agora.</value></data>
+  <data name="GpuDone" xml:space="preserve"><value>Medição concluída.</value></data>
+  <data name="GpuSamples" xml:space="preserve"><value>Leituras bem-sucedidas {0}/{1}</value></data>
+  <data name="GpuNvidia" xml:space="preserve"><value>Fonte · Driver NVIDIA via nvidia-smi. Os valores máximos de link são os máximos informados pelo driver.</value></data>
+  <data name="GpuAmd" xml:space="preserve"><value>Fonte · AMD ADLX. Esta integração do provedor informa apenas o link PCIe.</value></data>
+  <data name="GpuPeak" xml:space="preserve"><value>Temperatura máxima observada · {0}</value></data>
+  <data name="GpuSample" xml:space="preserve"><value>{0:T} · carga {1} · {2} · {3} · PCIe Gen {4} ×{5}, máx. Gen {6} ×{7} · {8}</value></data>
+  <data name="GpuNoLimit" xml:space="preserve"><value>Nenhum evento de clock informado</value></data>
+  <data name="GpuIdle" xml:space="preserve"><value>Ocioso</value></data>
+  <data name="GpuAppClock" xml:space="preserve"><value>Configuração de clock do aplicativo</value></data>
+  <data name="GpuPower" xml:space="preserve"><value>Limite de potência por software</value></data>
+  <data name="GpuSlowdown" xml:space="preserve"><value>Redução por hardware</value></data>
+  <data name="GpuSync" xml:space="preserve"><value>Sync boost</value></data>
+  <data name="GpuThermal" xml:space="preserve"><value>Limite térmico</value></data>
+  <data name="GpuPowerBrake" xml:space="preserve"><value>Freio de energia externo</value></data>
+  <data name="GpuDisplayClock" xml:space="preserve"><value>Configuração de clock de exibição</value></data>
+</root>
