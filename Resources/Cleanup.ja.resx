@@ -9,30 +9,19 @@
   <data name="CleanSelected" xml:space="preserve"><value>選択項目を削除</value></data>
   <data name="PreviewCleanup" xml:space="preserve"><value>クリーンアップのプレビュー</value></data>
   <data name="PreviewItems" xml:space="preserve"><value>削除対象として選択された項目</value></data>
-  <data name="PreviewExcluded" xml:space="preserve"><value>見積もりとクリーンアップの対象外 ({0})。</value></data>
-  <data name="StorageRecommendations" xml:space="preserve"><value>クリーンアップの推奨事項</value></data>
-  <data name="SavePreferences" xml:space="preserve"><value>選択を保存</value></data>
   <data name="Components" xml:space="preserve"><value>Windows コンポーネントストア</value></data>
   <data name="ComponentHint" xml:space="preserve"><value>コンポーネントストアは個別に分析します。クリーンアップには時間がかかることがあり、スケジュールされたタスクの猶予期間なしで、置き換え済みのコンポーネントをすぐに削除します。管理者の承認が必要です。</value></data>
   <data name="Analyze" xml:space="preserve"><value>管理者として分析</value></data>
   <data name="CleanComponents" xml:space="preserve"><value>コンポーネントを削除</value></data>
   <data name="OriginalOutput" xml:space="preserve"><value>DISM の元の出力</value></data>
-  <data name="Review" xml:space="preserve"><value>スキャンが完了しました。選択内容を確認してください。</value></data>
   <data name="ScanCanceled" xml:space="preserve"><value>スキャンをキャンセルしました。クリーンアップするには再度スキャンしてください。</value></data>
-  <data name="ConfirmClean" xml:space="preserve"><value>確認すると、これらの項目は完全に削除されます。スキャン後に変更されたファイルはスキップされます。</value></data>
-  <data name="Cleaning" xml:space="preserve"><value>選択したカテゴリをクリーンアップ中…</value></data>
-  <data name="CleanFinished" xml:space="preserve"><value>クリーンアップが終了しました。もう一度行う前に再度スキャンしてください。</value></data>
   <data name="AnalyzeAgain" xml:space="preserve"><value>クリーンアップの前に、コンポーネントを再度分析してください。</value></data>
   <data name="ConfirmComponents" xml:space="preserve"><value>DISM のコンポーネントクリーンアップを今すぐ実行しますか？置き換え済みのバージョンはすぐに削除されます。</value></data>
   <data name="Servicing" xml:space="preserve"><value>DISM の完了を待っています…</value></data>
   <data name="AnalysisResult" xml:space="preserve"><value>Windows によるクリーンアップの推奨: {0}。回収可能なパッケージ数: {1}。</value></data>
   <data name="SettingsUnavailable" xml:space="preserve"><value>このデバイスでは、Windows のクリーンアップの推奨事項を開けませんでした。</value></data>
-  <data name="PreferencesSaved" xml:space="preserve"><value>カテゴリの設定を保存しました。</value></data>
   <data name="Unknown" xml:space="preserve"><value>利用不可</value></data>
-  <data name="CacheEstimate" xml:space="preserve"><value>配信の最適化のキャッシュは Windows が管理しています。解放できる容量は不明です。</value></data>
-  <data name="ExecutionResult" xml:space="preserve"><value>{0}。完了: {1:N0}。スキップ: {2:N0}。失敗: {3:N0}。</value></data>
   <data name="Reason" xml:space="preserve"><value>{0:N0} {1}</value></data>
-  <data name="SpaceChange" xml:space="preserve"><value>空き容量の変化: {0}</value></data>
   <data name="Unexpected" xml:space="preserve"><value>予期しない、または読み取れない結果です。</value></data>
   <data name="UserTemp" xml:space="preserve"><value>ユーザーの一時ファイル</value></data>
   <data name="UserTempHint" xml:space="preserve"><value>サインイン中のユーザーの既知のローカル Temp フォルダー。最近のファイルと、認識された診断ログは残します。</value></data>
@@ -47,7 +36,6 @@
   <data name="Failed" xml:space="preserve"><value>失敗</value></data>
   <data name="RestartRequired" xml:space="preserve"><value>再起動が必要</value></data>
   <data name="NoRestart" xml:space="preserve"><value>再起動は不要です。</value></data>
-  <data name="NoFreeSpace" xml:space="preserve"><value>Windows から空き容量を取得できませんでした。</value></data>
   <data name="Missing" xml:space="preserve"><value>存在しない場所または項目</value></data>
   <data name="Inaccessible" xml:space="preserve"><value>アクセスできない場所または項目</value></data>
   <data name="Unsafe" xml:space="preserve"><value>リンク、リダイレクト、または非対応の場所や項目</value></data>
@@ -60,24 +48,175 @@
   <data name="CacheFailed" xml:space="preserve"><value>Windows でキャッシュの削除を確認できませんでした。</value></data>
   <data name="ServicingBusy" xml:space="preserve"><value>Windows コンポーネントのメンテナンスはすでに進行中です。</value></data>
   <data name="ComponentVerificationFailed" xml:space="preserve"><value>クリーンアップは実行されましたが、その後 DISM でコンポーネントストアを確認できませんでした。もう一度分析して結果を確認してください。</value></data>
-  <data name="Disks" xml:space="preserve"><value>ローカルディスク</value></data>
-  <data name="ReadingDisks" xml:space="preserve"><value>ディスク容量を読み取り中…</value></data>
-  <data name="DiskUsage" xml:space="preserve"><value>使用 {0} · 空き {1} · 合計 {2}</value></data>
-  <data name="SpaceChangeHint" xml:space="preserve"><value>クリーンアップ中の空き容量の変化です。他のアプリの動作による変化も含みます。</value></data>
-  <data name="Presets" xml:space="preserve"><value>プリセット</value></data>
-  <data name="PresetTemp" xml:space="preserve"><value>一時ファイル</value></data>
-  <data name="PresetShaders" xml:space="preserve"><value>シェーダーキャッシュ</value></data>
-  <data name="PresetAll" xml:space="preserve"><value>すべてのカテゴリ</value></data>
-  <data name="PresetSaved" xml:space="preserve"><value>保存した選択</value></data>
-  <data name="Categories" xml:space="preserve"><value>カテゴリ</value></data>
-  <data name="Details" xml:space="preserve"><value>詳細</value></data>
-  <data name="Tools" xml:space="preserve"><value>Windows ツール</value></data>
-  <data name="Ready" xml:space="preserve"><value>スキャンすると、削除できるファイルとキャッシュが見つかります。</value></data>
-  <data name="ScanProgress" xml:space="preserve"><value>スキャン中 · {0}/{1} カテゴリ</value></data>
-  <data name="Candidates" xml:space="preserve"><value>候補 {0:N0} 件</value></data>
-  <data name="SelectionSize" xml:space="preserve"><value>選択中 · {0}</value></data>
-  <data name="SelectionSummary" xml:space="preserve"><value>選択中 · 推定 {0} · {1:N0} 項目</value></data>
-  <data name="SelectionSummaryUnknown" xml:space="preserve"><value>選択中 · 容量の見積もり不可 · {0:N0} 項目</value></data>
-  <data name="SelectionPartial" xml:space="preserve"><value>選択中 · {0} · 一部のみの見積もり · {1:N0} 項目</value></data>
-  <data name="EstimateHint" xml:space="preserve"><value>見積もりはファイルサイズの合計です。実際に解放される容量とは異なる場合があります。</value></data>
+  <data name="WindowsUpdate" xml:space="preserve">
+    <value>Windows Update のダウンロード キャッシュ</value>
+  </data>
+  <data name="WindowsUpdateHint" xml:space="preserve">
+    <value>ダウンロード済みの更新プログラムです。必要になれば Windows が再度ダウンロードします。</value>
+  </data>
+  <data name="UpdatePending" xml:space="preserve">
+    <value>更新プログラムが再起動を待っています。Windows を再起動してから、もう一度スキャンしてください。</value>
+  </data>
+  <data name="RecycleBin" xml:space="preserve">
+    <value>ごみ箱</value>
+  </data>
+  <data name="RecycleBinHint" xml:space="preserve">
+    <value>以前に削除したファイルです。空にすると完全に削除されます。</value>
+  </data>
+  <data name="WindowsOldHint" xml:space="preserve">
+    <value>以前の Windows です。前のバージョンに戻すために使います。TweakHub は削除しません。Windows の設定を使用してください。</value>
+  </data>
+  <data name="BrowserHint" xml:space="preserve">
+    <value>再作成できるキャッシュのみです。Cookie、履歴、パスワード、拡張機能には触れません。初回の読み込みは少し遅くなります。</value>
+  </data>
+  <data name="BrowserRunning" xml:space="preserve">
+    <value>{0} が実行中です。キャッシュを削除するには、終了してからもう一度スキャンしてください。</value>
+  </data>
+  <data name="StillRunning" xml:space="preserve">
+    <value>アプリがまだ実行中です</value>
+  </data>
+  <data name="PackageCacheHint" xml:space="preserve">
+    <value>ダウンロード済みパッケージです。次回のビルドやインストール時に再度ダウンロードされます。</value>
+  </data>
+  <data name="DockerHint" xml:space="preserve">
+    <value>ビルド キャッシュとタグのないイメージのみです。ボリューム、コンテナー、タグ付きイメージは残ります。次回のビルドは遅くなります。</value>
+  </data>
+  <data name="ProjectFolders" xml:space="preserve">
+    <value>プロジェクトのビルド フォルダー</value>
+  </data>
+  <data name="ProjectFoldersHint" xml:space="preserve">
+    <value>プロジェクト ファイルの隣にある bin、obj、node_modules、target で、git で追跡されたものがないフォルダーです。再ビルドか再インストールで戻ります。</value>
+  </data>
+  <data name="AgeDays" xml:space="preserve">
+    <value>{0} 日前</value>
+  </data>
+  <data name="Installers" xml:space="preserve">
+    <value>ダウンロードとデスクトップのインストーラー</value>
+  </data>
+  <data name="InstallersHint" xml:space="preserve">
+    <value>不要になった可能性のあるセットアップ ファイルです。必要になれば再ダウンロードが必要なので、一つずつ確認してください。</value>
+  </data>
+  <data name="EvidenceDiscImage" xml:space="preserve">
+    <value>ディスク イメージ</value>
+  </data>
+  <data name="EvidencePackage" xml:space="preserve">
+    <value>インストール パッケージ</value>
+  </data>
+  <data name="EvidenceDescription" xml:space="preserve">
+    <value>ファイル自体がセットアップ プログラムと記述しています</value>
+  </data>
+  <data name="EvidenceBuilder" xml:space="preserve">
+    <value>{0} で作成されたインストーラー</value>
+  </data>
+  <data name="EvidenceInstalled" xml:space="preserve">
+    <value>{0} はインストール済みです</value>
+  </data>
+  <data name="DuplicateHint" xml:space="preserve">
+    <value>同一のファイルが {0} 個あります。少なくとも 1 つは必ず残ります。</value>
+  </data>
+  <data name="KeepOneCopy" xml:space="preserve">
+    <value>各ファイルは少なくとも 1 つ残してください。</value>
+  </data>
+  <data name="OpenSettings" xml:space="preserve">
+    <value>Windows の設定を開く</value>
+  </data>
+  <data name="Rescan" xml:space="preserve">
+    <value>再スキャン</value>
+  </data>
+  <data name="LegendUsed" xml:space="preserve">
+    <value>使用中</value>
+  </data>
+  <data name="LegendFreeable" xml:space="preserve">
+    <value>解放可能</value>
+  </data>
+  <data name="LegendFree" xml:space="preserve">
+    <value>空き</value>
+  </data>
+  <data name="GroupSafe" xml:space="preserve">
+    <value>安全に削除できる項目</value>
+  </data>
+  <data name="ShaderCardTitle" xml:space="preserve">
+    <value>ドライバーやゲームの更新後に、カクつき、ちらつき、クラッシュが起きますか?</value>
+  </data>
+  <data name="ShaderCardText" xml:space="preserve">
+    <value>シェーダー キャッシュを再作成します。その後の初回起動は、再作成のため遅くなります。</value>
+  </data>
+  <data name="ShaderRebuild" xml:space="preserve">
+    <value>シェーダー キャッシュを再作成</value>
+  </data>
+  <data name="GroupBrowsers" xml:space="preserve">
+    <value>ブラウザーのキャッシュ</value>
+  </data>
+  <data name="GroupReview" xml:space="preserve">
+    <value>自分で確認する項目</value>
+  </data>
+  <data name="ReviewHint" xml:space="preserve">
+    <value>ここは何も事前選択されません。選んだものはごみ箱に移動します。</value>
+  </data>
+  <data name="FindDuplicates" xml:space="preserve">
+    <value>重複ファイルを検索</value>
+  </data>
+  <data name="GroupDeveloper" xml:space="preserve">
+    <value>開発用データ</value>
+  </data>
+  <data name="GoDeeper" xml:space="preserve">
+    <value>さらに詳しく</value>
+  </data>
+  <data name="GoDeeperHint" xml:space="preserve">
+    <value>ディスクの調査やアンインストール向けの専用ツールです。外部ツールで開きます。</value>
+  </data>
+  <data name="ScanFailed" xml:space="preserve">
+    <value>一部の場所はスキャンできませんでした。</value>
+  </data>
+  <data name="FindingDuplicates" xml:space="preserve">
+    <value>ファイルを比較しています…</value>
+  </data>
+  <data name="NoDuplicates" xml:space="preserve">
+    <value>重複ファイルは見つかりませんでした。</value>
+  </data>
+  <data name="NothingToClean" xml:space="preserve">
+    <value>削除するものはありません: {0}</value>
+  </data>
+  <data name="DiskLine" xml:space="preserve">
+    <value>使用中 {0} · 解放可能 {1} · 空き {2}</value>
+  </data>
+  <data name="Scanning" xml:space="preserve">
+    <value>スキャンしています…</value>
+  </data>
+  <data name="FreeSentence" xml:space="preserve">
+    <value>大切なものを失わずに {0} を解放できます</value>
+  </data>
+  <data name="NothingImportant" xml:space="preserve">
+    <value>今は大きく削除できるものはありません。</value>
+  </data>
+  <data name="CleanSelectedSize" xml:space="preserve">
+    <value>選択項目を削除 ({0})</value>
+  </data>
+  <data name="CleaningItem" xml:space="preserve">
+    <value>{0} を削除しています…</value>
+  </data>
+  <data name="ConfirmSummary" xml:space="preserve">
+    <value>完全に削除: {0}。ごみ箱へ移動: {1}。スキャン後に変更されたファイルはスキップされます。</value>
+  </data>
+  <data name="ToRecycleBin" xml:space="preserve">
+    <value>ごみ箱へ</value>
+  </data>
+  <data name="Permanent" xml:space="preserve">
+    <value>完全削除</value>
+  </data>
+  <data name="ResultFreed" xml:space="preserve">
+    <value>解放した容量: {0}</value>
+  </data>
+  <data name="ResultRecycled" xml:space="preserve">
+    <value>ごみ箱へ移動: {0}。容量を解放するにはごみ箱を空にしてください。</value>
+  </data>
+  <data name="CouldNotRemove" xml:space="preserve">
+    <value>削除できませんでした</value>
+  </data>
+  <data name="ResultSkipped" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="ShowFiles" xml:space="preserve">
+    <value>ファイルを表示 ({0})</value>
+  </data>
 </root>

@@ -9,30 +9,19 @@
   <data name="CleanSelected" xml:space="preserve"><value>Очистить выбранное</value></data>
   <data name="PreviewCleanup" xml:space="preserve"><value>Предпросмотр очистки</value></data>
   <data name="PreviewItems" xml:space="preserve"><value>Элементы, выбранные для удаления</value></data>
-  <data name="PreviewExcluded" xml:space="preserve"><value>Исключено из оценки и очистки ({0}).</value></data>
-  <data name="StorageRecommendations" xml:space="preserve"><value>Рекомендации по очистке</value></data>
-  <data name="SavePreferences" xml:space="preserve"><value>Сохранить выбор</value></data>
   <data name="Components" xml:space="preserve"><value>Хранилище компонентов Windows</value></data>
   <data name="ComponentHint" xml:space="preserve"><value>Хранилище компонентов анализируется отдельно. Очистка может занять больше времени и сразу удаляет заменённые версии компонентов, без отсрочки, предусмотренной запланированной задачей. Требуется разрешение администратора.</value></data>
   <data name="Analyze" xml:space="preserve"><value>Анализировать от имени администратора</value></data>
   <data name="CleanComponents" xml:space="preserve"><value>Очистить компоненты</value></data>
   <data name="OriginalOutput" xml:space="preserve"><value>Исходный вывод DISM</value></data>
-  <data name="Review" xml:space="preserve"><value>Сканирование завершено. Проверьте выбор.</value></data>
   <data name="ScanCanceled" xml:space="preserve"><value>Сканирование отменено. Чтобы выполнить очистку, просканируйте снова.</value></data>
-  <data name="ConfirmClean" xml:space="preserve"><value>Подтвердите безвозвратное удаление этих элементов. Файлы, изменённые после сканирования, будут пропущены.</value></data>
-  <data name="Cleaning" xml:space="preserve"><value>Очистка выбранных категорий…</value></data>
-  <data name="CleanFinished" xml:space="preserve"><value>Очистка завершена. Перед следующей очисткой просканируйте снова.</value></data>
   <data name="AnalyzeAgain" xml:space="preserve"><value>Перед очисткой повторите анализ компонентов.</value></data>
   <data name="ConfirmComponents" xml:space="preserve"><value>Запустить очистку компонентов DISM сейчас? Заменённые версии компонентов будут удалены сразу.</value></data>
   <data name="Servicing" xml:space="preserve"><value>Ожидание завершения DISM…</value></data>
   <data name="AnalysisResult" xml:space="preserve"><value>Windows рекомендует очистку: {0}. Пакетов, которые можно удалить: {1}.</value></data>
   <data name="SettingsUnavailable" xml:space="preserve"><value>Windows не удалось открыть рекомендации по очистке на этом устройстве.</value></data>
-  <data name="PreferencesSaved" xml:space="preserve"><value>Настройки категорий сохранены.</value></data>
   <data name="Unknown" xml:space="preserve"><value>Недоступно</value></data>
-  <data name="CacheEstimate" xml:space="preserve"><value>Кэшем оптимизации доставки управляет Windows. Сколько места можно освободить, неизвестно.</value></data>
-  <data name="ExecutionResult" xml:space="preserve"><value>{0}. Выполнено: {1:N0}. Пропущено: {2:N0}. С ошибкой: {3:N0}.</value></data>
   <data name="Reason" xml:space="preserve"><value>{0:N0} {1}</value></data>
-  <data name="SpaceChange" xml:space="preserve"><value>Изменение свободного места: {0}</value></data>
   <data name="Unexpected" xml:space="preserve"><value>Неожиданные или нечитаемые результаты.</value></data>
   <data name="UserTemp" xml:space="preserve"><value>Ваши временные файлы</value></data>
   <data name="UserTempHint" xml:space="preserve"><value>Известная локальная папка Temp текущего пользователя. Недавние файлы и распознанные журналы диагностики сохраняются.</value></data>
@@ -47,7 +36,6 @@
   <data name="Failed" xml:space="preserve"><value>Ошибка</value></data>
   <data name="RestartRequired" xml:space="preserve"><value>Требуется перезагрузка</value></data>
   <data name="NoRestart" xml:space="preserve"><value>Перезагрузка не требуется.</value></data>
-  <data name="NoFreeSpace" xml:space="preserve"><value>Windows не сообщила объём свободного места.</value></data>
   <data name="Missing" xml:space="preserve"><value>отсутствующие расположения или записи</value></data>
   <data name="Inaccessible" xml:space="preserve"><value>недоступные расположения или записи</value></data>
   <data name="Unsafe" xml:space="preserve"><value>связанные, перенаправленные или неподдерживаемые расположения или записи</value></data>
@@ -60,24 +48,175 @@
   <data name="CacheFailed" xml:space="preserve"><value>Windows не подтвердила очистку кэша.</value></data>
   <data name="ServicingBusy" xml:space="preserve"><value>Обслуживание компонентов Windows уже выполняется.</value></data>
   <data name="ComponentVerificationFailed" xml:space="preserve"><value>Очистка выполнена, но затем DISM не удалось проверить хранилище компонентов. Повторите анализ, чтобы узнать результат.</value></data>
-  <data name="Disks" xml:space="preserve"><value>Локальные диски</value></data>
-  <data name="ReadingDisks" xml:space="preserve"><value>Чтение данных о месте на дисках…</value></data>
-  <data name="DiskUsage" xml:space="preserve"><value>Занято {0} · свободно {1} · всего {2}</value></data>
-  <data name="SpaceChangeHint" xml:space="preserve"><value>Изменение свободного места во время очистки с учётом работы других приложений.</value></data>
-  <data name="Presets" xml:space="preserve"><value>Наборы</value></data>
-  <data name="PresetTemp" xml:space="preserve"><value>Временные файлы</value></data>
-  <data name="PresetShaders" xml:space="preserve"><value>Кэш шейдеров</value></data>
-  <data name="PresetAll" xml:space="preserve"><value>Все категории</value></data>
-  <data name="PresetSaved" xml:space="preserve"><value>Сохранённый выбор</value></data>
-  <data name="Categories" xml:space="preserve"><value>Категории</value></data>
-  <data name="Details" xml:space="preserve"><value>Подробности</value></data>
-  <data name="Tools" xml:space="preserve"><value>Средства Windows</value></data>
-  <data name="Ready" xml:space="preserve"><value>Просканируйте, чтобы найти файлы и кэш, которые можно удалить.</value></data>
-  <data name="ScanProgress" xml:space="preserve"><value>Сканирование · категории {0}/{1}</value></data>
-  <data name="Candidates" xml:space="preserve"><value>Кандидатов: {0:N0}</value></data>
-  <data name="SelectionSize" xml:space="preserve"><value>Выбрано · {0}</value></data>
-  <data name="SelectionSummary" xml:space="preserve"><value>Выбрано · примерно {0} · элементов: {1:N0}</value></data>
-  <data name="SelectionSummaryUnknown" xml:space="preserve"><value>Выбрано · оценка места недоступна · элементов: {0:N0}</value></data>
-  <data name="SelectionPartial" xml:space="preserve"><value>Выбрано · {0} · неполная оценка · элементов: {1:N0}</value></data>
-  <data name="EstimateHint" xml:space="preserve"><value>Оценка — это сумма размеров файлов. Фактически освобождённое место может отличаться.</value></data>
+  <data name="WindowsUpdate" xml:space="preserve">
+    <value>Кэш загрузок Центра обновления Windows</value>
+  </data>
+  <data name="WindowsUpdateHint" xml:space="preserve">
+    <value>Файлы уже загруженных обновлений. При необходимости Windows скачает их снова.</value>
+  </data>
+  <data name="UpdatePending" xml:space="preserve">
+    <value>Обновление ожидает перезагрузки. Перезагрузите Windows и повторите сканирование.</value>
+  </data>
+  <data name="RecycleBin" xml:space="preserve">
+    <value>Корзина</value>
+  </data>
+  <data name="RecycleBinHint" xml:space="preserve">
+    <value>Ранее удалённые вами файлы. После очистки корзины их не восстановить.</value>
+  </data>
+  <data name="WindowsOldHint" xml:space="preserve">
+    <value>Предыдущая установка Windows: с её помощью можно вернуться к прежней версии. TweakHub не удаляет её; используйте параметры Windows.</value>
+  </data>
+  <data name="BrowserHint" xml:space="preserve">
+    <value>Только восстанавливаемый кэш. Файлы cookie, история, пароли и расширения не затрагиваются. В первый раз страницы загружаются чуть медленнее.</value>
+  </data>
+  <data name="BrowserRunning" xml:space="preserve">
+    <value>{0} запущен. Закройте его и повторите сканирование, чтобы очистить кэш.</value>
+  </data>
+  <data name="StillRunning" xml:space="preserve">
+    <value>Приложение всё ещё запущено</value>
+  </data>
+  <data name="PackageCacheHint" xml:space="preserve">
+    <value>Загруженные пакеты, восстанавливаются по требованию. При следующей сборке или установке они скачаются снова.</value>
+  </data>
+  <data name="DockerHint" xml:space="preserve">
+    <value>Только кэш сборки и образы без тегов. Тома, контейнеры и образы с тегами сохраняются. Следующая сборка будет медленнее.</value>
+  </data>
+  <data name="ProjectFolders" xml:space="preserve">
+    <value>Папки сборки в ваших проектах</value>
+  </data>
+  <data name="ProjectFoldersHint" xml:space="preserve">
+    <value>Папки bin, obj, node_modules и target рядом с файлом проекта, без файлов под контролем git. Восстанавливаются повторной сборкой или установкой.</value>
+  </data>
+  <data name="AgeDays" xml:space="preserve">
+    <value>{0} дн. назад</value>
+  </data>
+  <data name="Installers" xml:space="preserve">
+    <value>Установщики в «Загрузках» и на рабочем столе</value>
+  </data>
+  <data name="InstallersHint" xml:space="preserve">
+    <value>Установочные файлы, которые могут быть уже не нужны. Проверьте каждый: придётся скачивать заново.</value>
+  </data>
+  <data name="EvidenceDiscImage" xml:space="preserve">
+    <value>Образ диска</value>
+  </data>
+  <data name="EvidencePackage" xml:space="preserve">
+    <value>Установочный пакет</value>
+  </data>
+  <data name="EvidenceDescription" xml:space="preserve">
+    <value>Файл сам описывает себя как установщик</value>
+  </data>
+  <data name="EvidenceBuilder" xml:space="preserve">
+    <value>Создан установщиком {0}</value>
+  </data>
+  <data name="EvidenceInstalled" xml:space="preserve">
+    <value>{0} уже установлен</value>
+  </data>
+  <data name="DuplicateHint" xml:space="preserve">
+    <value>Одинаковых копий: {0}. Хотя бы одна всегда остаётся.</value>
+  </data>
+  <data name="KeepOneCopy" xml:space="preserve">
+    <value>Оставьте хотя бы одну копию каждого файла.</value>
+  </data>
+  <data name="OpenSettings" xml:space="preserve">
+    <value>Открыть параметры Windows</value>
+  </data>
+  <data name="Rescan" xml:space="preserve">
+    <value>Сканировать снова</value>
+  </data>
+  <data name="LegendUsed" xml:space="preserve">
+    <value>Занято</value>
+  </data>
+  <data name="LegendFreeable" xml:space="preserve">
+    <value>Можно освободить</value>
+  </data>
+  <data name="LegendFree" xml:space="preserve">
+    <value>Свободно</value>
+  </data>
+  <data name="GroupSafe" xml:space="preserve">
+    <value>Можно безопасно удалить</value>
+  </data>
+  <data name="ShaderCardTitle" xml:space="preserve">
+    <value>Игры тормозят, мерцают или вылетают после обновления драйвера или игры?</value>
+  </data>
+  <data name="ShaderCardText" xml:space="preserve">
+    <value>Пересоздайте кэш шейдеров. Первый запуск после этого будет медленнее.</value>
+  </data>
+  <data name="ShaderRebuild" xml:space="preserve">
+    <value>Пересоздать кэш шейдеров</value>
+  </data>
+  <data name="GroupBrowsers" xml:space="preserve">
+    <value>Кэш браузеров</value>
+  </data>
+  <data name="GroupReview" xml:space="preserve">
+    <value>Проверьте сами</value>
+  </data>
+  <data name="ReviewHint" xml:space="preserve">
+    <value>Здесь ничего не выбрано заранее. Выбранное переместится в корзину.</value>
+  </data>
+  <data name="FindDuplicates" xml:space="preserve">
+    <value>Найти дубликаты файлов</value>
+  </data>
+  <data name="GroupDeveloper" xml:space="preserve">
+    <value>Данные разработки</value>
+  </data>
+  <data name="GoDeeper" xml:space="preserve">
+    <value>Копнуть глубже</value>
+  </data>
+  <data name="GoDeeperHint" xml:space="preserve">
+    <value>Специальные инструменты для анализа диска и удаления программ. Открываются во «Внешних инструментах».</value>
+  </data>
+  <data name="ScanFailed" xml:space="preserve">
+    <value>Некоторые расположения не удалось просканировать.</value>
+  </data>
+  <data name="FindingDuplicates" xml:space="preserve">
+    <value>Сравнение файлов…</value>
+  </data>
+  <data name="NoDuplicates" xml:space="preserve">
+    <value>Дубликаты не найдены.</value>
+  </data>
+  <data name="NothingToClean" xml:space="preserve">
+    <value>Очищать нечего: {0}</value>
+  </data>
+  <data name="DiskLine" xml:space="preserve">
+    <value>Занято {0} · можно освободить {1} · свободно {2}</value>
+  </data>
+  <data name="Scanning" xml:space="preserve">
+    <value>Сканирование…</value>
+  </data>
+  <data name="FreeSentence" xml:space="preserve">
+    <value>Можно освободить {0}, не потеряв ничего важного</value>
+  </data>
+  <data name="NothingImportant" xml:space="preserve">
+    <value>Сейчас нечего очищать.</value>
+  </data>
+  <data name="CleanSelectedSize" xml:space="preserve">
+    <value>Очистить выбранное ({0})</value>
+  </data>
+  <data name="CleaningItem" xml:space="preserve">
+    <value>Очистка: {0}…</value>
+  </data>
+  <data name="ConfirmSummary" xml:space="preserve">
+    <value>Удаляется безвозвратно: {0}. В корзину: {1}. Файлы, изменённые после сканирования, пропускаются.</value>
+  </data>
+  <data name="ToRecycleBin" xml:space="preserve">
+    <value>в корзину</value>
+  </data>
+  <data name="Permanent" xml:space="preserve">
+    <value>безвозвратно</value>
+  </data>
+  <data name="ResultFreed" xml:space="preserve">
+    <value>Освобождено: {0}</value>
+  </data>
+  <data name="ResultRecycled" xml:space="preserve">
+    <value>Перемещено в корзину: {0}. Очистите её, чтобы освободить место.</value>
+  </data>
+  <data name="CouldNotRemove" xml:space="preserve">
+    <value>не удалось удалить</value>
+  </data>
+  <data name="ResultSkipped" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="ShowFiles" xml:space="preserve">
+    <value>Показать файлы ({0})</value>
+  </data>
 </root>

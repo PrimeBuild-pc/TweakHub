@@ -303,6 +303,179 @@ public class CleanupTests
         });
     }
 
+    [Test]
+    public void CleanFilesRefusesARootOutsideTheAllowedList()
+    {
+        var old = CreateAged(Root, "old.tmp");
+        var preview = CleanupService.ScanFiles([Root], Cutoff, CancellationToken.None);
+
+        var result = CleanupService.CleanFiles([Path.Combine(_sandbox.FullName, "other")], preview.Roots, Cutoff);
+
+        Assert.That(result.Detail, Is.EqualTo("IdentityChanged"));
+        Assert.That(File.Exists(old), Is.True);
+    }
+
+    [Test]
+    public void RecycleSkipsChangedFilesAndFilesOutsideTheRoots()
+    {
+        var changed = Candidate(CreateAged(Root, "changed.txt"));
+        var outside = Candidate(CreateAged(_sandbox.FullName, "outside.txt"));
+        Thread.Sleep(50);
+        File.WriteAllText(changed.Path, "new content");
+        var sent = new List<string>();
+
+        var result = CleanupScanner.Recycle([changed, outside], [Root], path => { sent.Add(path); return true; });
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(sent, Is.Empty);
+            Assert.That(result.Counts.Skipped.GetValueOrDefault(CleanupReason.Changed), Is.EqualTo(1));
+            Assert.That(result.Counts.Skipped.GetValueOrDefault(CleanupReason.Unsafe), Is.EqualTo(1));
+        });
+    }
+
+    [Test]
+    public void DuplicateRemovalAlwaysLeavesOneCopy()
+    {
+        var copies = new[] { "a.txt", "b.txt", "c.txt" }.Select(name => Candidate(CreateAged(Root, name))).ToArray();
+        bool Delete(string path) { File.Delete(path); return true; }
+
+        var all = CleanupScanner.RecycleDuplicates(copies, copies, [Root], Delete);
+        Assert.That(all.Detail, Is.EqualTo("KeepOneCopy"));
+        Assert.That(copies.All(copy => File.Exists(copy.Path)), Is.True);
+
+        // The copy that was going to stay has disappeared: the next untouched one is held instead.
+        File.Delete(copies[0].Path);
+        var rest = CleanupScanner.RecycleDuplicates(copies, [copies[2]], [Root], Delete);
+        Assert.That(rest.Counts.Completed, Is.EqualTo(1));
+        Assert.That(File.Exists(copies[1].Path), Is.True);
+
+        var last = CleanupScanner.RecycleDuplicates(copies, [copies[1]], [Root], Delete);
+        Assert.That(last.Detail, Is.EqualTo("KeepOneCopy"));
+        Assert.That(File.Exists(copies[1].Path), Is.True);
+    }
+
+    [Test]
+    public void DuplicatesNeedTheSameContentAndSkipLinkedHiddenAndProjectFiles()
+    {
+        var first = CreateAged(Root, "first.txt");
+        var third = CreateAged(Root, "third.txt");
+        CreateAged(Root, "second.txt");
+        File.WriteAllText(Path.Combine(Root, "same-size.txt"), "new");
+        File.SetAttributes(CreateAged(Root, "hidden.txt"), FileAttributes.Hidden);
+        Assert.That(CreateHardLink(Path.Combine(Root, "hard.txt"), first, IntPtr.Zero), Is.True);
+        var project = Directory.CreateDirectory(Path.Combine(Root, "project")).FullName;
+        Directory.CreateDirectory(Path.Combine(project, ".git"));
+        CreateAged(project, "copy.txt");
+        var outside = Directory.CreateDirectory(Path.Combine(_sandbox.FullName, "outside")).FullName;
+        CreateAged(outside, "copy.txt");
+        CreateJunction(Path.Combine(Root, "link"), outside);
+
+        var files = CleanupScanner.PersonalFiles([Root], extension => extension == ".txt", CancellationToken.None);
+        var groups = CleanupScanner.FindDuplicates(files, 1, CancellationToken.None);
+
+        Assert.That(groups, Has.Count.EqualTo(1));
+        var names = groups[0].Select(file => Path.GetFileName(file.Path)).ToArray();
+        // A file with a second name elsewhere is never offered: removing one name frees nothing.
+        Assert.That(names, Is.EquivalentTo(new[] { "second.txt", "third.txt" }));
+        Directory.Delete(Path.Combine(Root, "link"));
+    }
+
+    [Test]
+    public void AProgramIsAnInstallerOnlyWithEvidence()
+    {
+        var installed = new HashSet<string>();
+        var portable = CreateAged(Root, "setup-portable.exe");
+        var package = CreateAged(Root, "tool.msi");
+        var built = Path.Combine(Root, "game.exe");
+        File.WriteAllText(built, "MZ Nullsoft.NSIS");
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(CleanupScanner.InstallerEvidence(portable, installed), Is.Null);
+            Assert.That(CleanupScanner.InstallerEvidence(package, installed), Is.Not.Null);
+            Assert.That(CleanupScanner.InstallerEvidence(built, installed), Does.Contain("NSIS"));
+        });
+    }
+
+    [Test]
+    public void BrowserCleanupTargetsOnlyCacheFolders()
+    {
+        foreach (var folder in new[] { @"Default\Cache", @"Default\Code Cache", @"Default\Network", @"Default\Local Storage",
+                     @"Default\Service Worker", @"Default\Extensions", @"Profile 2\GPUCache", "ShaderCache" })
+            Directory.CreateDirectory(Path.Combine(Root, folder));
+        var firefox = Path.Combine(_sandbox.FullName, "firefox");
+        Directory.CreateDirectory(Path.Combine(firefox, "abc.default", "cache2"));
+        Directory.CreateDirectory(Path.Combine(firefox, "abc.default", "storage"));
+
+        Assert.That(CleanupScanner.ChromiumCacheRoots(Root).Select(path => Path.GetRelativePath(Root, path)),
+            Is.EquivalentTo(new[] { @"Default\Cache", @"Default\Code Cache", @"Profile 2\GPUCache", "ShaderCache" }));
+        Assert.That(CleanupScanner.FirefoxCacheRoots(firefox).Select(path => Path.GetRelativePath(firefox, path)),
+            Is.EqualTo(new[] { @"abc.default\cache2" }));
+    }
+
+    [Test]
+    public void BuildFoldersNeedTheirProjectFile()
+    {
+        foreach (var folder in new[] { @"web\node_modules\inner", @"app\bin", @"app\obj", @"rust\target", @"tools\bin", "node_modules" })
+            Directory.CreateDirectory(Path.Combine(Root, folder));
+        File.WriteAllText(Path.Combine(Root, "web", "package.json"), "{}");
+        File.WriteAllText(Path.Combine(Root, "app", "app.csproj"), "<Project />");
+        File.WriteAllText(Path.Combine(Root, "rust", "Cargo.toml"), "");
+
+        Assert.That(CleanupScanner.BuildFolders([Root], CancellationToken.None).Select(path => Path.GetRelativePath(Root, path)),
+            Is.EquivalentTo(new[] { @"web\node_modules", @"app\bin", @"app\obj", @"rust\target" }));
+    }
+
+    [Test]
+    public void BuildFoldersWithFilesTrackedByGitAreKept()
+    {
+        var tracked = Directory.CreateDirectory(Path.Combine(Root, "bin")).FullName;
+        var untracked = Directory.CreateDirectory(Path.Combine(Root, "obj")).FullName;
+        CreateAged(tracked, "script.cmd");
+        CreateAged(untracked, "output.dll");
+        Run("git.exe", $"-C \"{Root}\" init -q");
+        Run("git.exe", $"-C \"{Root}\" add bin");
+
+        Assert.That(CleanupScanner.HasTrackedFiles(tracked, CancellationToken.None), Is.True);
+        Assert.That(CleanupScanner.HasTrackedFiles(untracked, CancellationToken.None), Is.False);
+        // Git marks its objects read-only, which would stop the sandbox from being deleted.
+        foreach (var file in Directory.EnumerateFiles(Root, "*", SearchOption.AllDirectories))
+            File.SetAttributes(file, FileAttributes.Normal);
+    }
+
+    [Test]
+    public void SteamLibraryAndDockerOutputAreParsed()
+    {
+        Assert.That(CleanupScope.SteamLibraries("\"path\"\t\t\"D:\\\\Games\"\n\"path\" \"relative\""),
+            Is.EqualTo(new[] { @"D:\Games" }));
+        Assert.That(CleanupScanner.DockerSize("1.5GB (30%)"), Is.EqualTo(1_500_000_000));
+        Assert.That(CleanupScanner.DockerSize("12kB"), Is.EqualTo(12_000));
+        Assert.That(CleanupScanner.DockerSize("nothing"), Is.Zero);
+    }
+
+    [Test]
+    public void RecycleBinReceivesTheFile()
+    {
+        if (Environment.GetEnvironmentVariable("CI") is null) Assert.Ignore("Writes to the real Recycle Bin: CI only.");
+        var file = CreateAged(Root, "recycled.txt");
+
+        Assert.That(RecycleBin.Send(file), Is.True);
+        Assert.That(File.Exists(file), Is.False);
+    }
+
+    private static CleanupFile Candidate(string path) => new(path, CleanupFiles.Stamp(path));
+
+    [System.Runtime.InteropServices.DllImport("kernel32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
+    private static extern bool CreateHardLink(string link, string existing, IntPtr security);
+
+    private static void Run(string program, string arguments)
+    {
+        using var process = Process.Start(new ProcessStartInfo(program, arguments) { CreateNoWindow = true, UseShellExecute = false })!;
+        process.WaitForExit();
+        Assert.That(process.ExitCode, Is.Zero);
+    }
+
     private static string CreateAged(string folder, string name)
     {
         var file = Path.Combine(folder, name);

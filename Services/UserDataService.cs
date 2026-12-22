@@ -42,7 +42,6 @@ public sealed class UserDataService
     private readonly string _customTweaksFile;
     private readonly string _customToolsFile;
     private readonly string _appearanceFile;
-    private readonly string _cleanupPreferencesFile;
     private readonly string _playbooksFile;
     private readonly string _browserSettingsFile;
     private readonly string _pendingRestartsFile;
@@ -65,7 +64,6 @@ public sealed class UserDataService
         _customTweaksFile = Path.Combine(dataDirectory, "custom-tweaks.json");
         _customToolsFile = Path.Combine(dataDirectory, "custom-tools.json");
         _appearanceFile = Path.Combine(dataDirectory, "appearance.json");
-        _cleanupPreferencesFile = Path.Combine(dataDirectory, "cleanup-preferences.json");
         _playbooksFile = Path.Combine(dataDirectory, "playbooks.json");
         _browserSettingsFile = Path.Combine(dataDirectory, "browser-settings.json");
         _pendingRestartsFile = Path.Combine(dataDirectory, "pending-restarts.json");
@@ -100,17 +98,6 @@ public sealed class UserDataService
 
     public AppearanceSettings LoadAppearance() => Load<AppearanceSettings>(_appearanceFile);
     public void SaveAppearance(AppearanceSettings appearance) => Save(_appearanceFile, appearance);
-
-    internal IReadOnlyList<CleanupCategory> LoadCleanupPreferences() =>
-        Load<CleanupPreferences>(_cleanupPreferencesFile).Categories?.Where(Enum.IsDefined).ToArray() ?? CleanupService.Defaults;
-
-    internal void SaveCleanupPreferences(IEnumerable<CleanupCategory> categories) =>
-        Save(_cleanupPreferencesFile, new CleanupPreferences { Categories = categories.ToArray() });
-
-    private sealed class CleanupPreferences
-    {
-        public CleanupCategory[]? Categories { get; set; }
-    }
 
     public void ExportProfile(string path) => Save(path, CollectProfile(strict: false));
 

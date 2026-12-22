@@ -2,176 +2,224 @@
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:loc="clr-namespace:TweakHub.Localization"
-      Title="{loc:Loc Cleanup:Title}" Background="Transparent"
-      Loaded="Page_Loaded" Unloaded="Page_Unloaded">
+      Title="{loc:Loc Cleanup:Title}" Background="Transparent" Loaded="Page_Loaded">
     <Page.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="SectionStyles.xaml"/>
             </ResourceDictionary.MergedDictionaries>
-            <Style x:Key="CleanupOptionalText" TargetType="TextBlock" BasedOn="{StaticResource DescriptionTextStyle}">
+            <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+            <Style x:Key="OptionalText" TargetType="TextBlock" BasedOn="{StaticResource DescriptionTextStyle}">
                 <Style.Triggers>
                     <Trigger Property="Text" Value="">
                         <Setter Property="Visibility" Value="Collapsed"/>
                     </Trigger>
                 </Style.Triggers>
             </Style>
-            <Style x:Key="CleanupChartBar" TargetType="ProgressBar">
-                <Setter Property="Height" Value="7"/>
-                <Setter Property="Background" Value="{DynamicResource SystemControlBackgroundBaseLowBrush}"/>
-                <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
-                <Setter Property="IsHitTestVisible" Value="False"/>
-                <Setter Property="Template">
-                    <Setter.Value>
-                        <ControlTemplate TargetType="ProgressBar">
-                            <Border Background="{TemplateBinding Background}" CornerRadius="3">
-                                <Grid x:Name="PART_Track">
-                                    <Border x:Name="PART_Indicator" Background="{TemplateBinding Foreground}"
-                                            CornerRadius="3" HorizontalAlignment="Left"/>
-                                </Grid>
-                            </Border>
-                        </ControlTemplate>
-                    </Setter.Value>
-                </Setter>
+            <Style x:Key="LegendSwatch" TargetType="Border">
+                <Setter Property="Width" Value="10"/>
+                <Setter Property="Height" Value="10"/>
+                <Setter Property="CornerRadius" Value="2"/>
+                <Setter Property="Margin" Value="0,0,6,0"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
             </Style>
-        </ResourceDictionary>
-    </Page.Resources>
-    <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
-        </Grid.RowDefinitions>
-        <ScrollViewer VerticalScrollBarVisibility="Auto">
-            <StackPanel Margin="24,20,20,12" MaxWidth="1024">
-                <TextBlock Text="{loc:Loc Cleanup:Title}" Style="{StaticResource PageHeadingTextStyle}" Margin="0,0,0,14"/>
-                <Border Style="{StaticResource SettingsCardStyle}" Padding="16" Margin="0,0,0,18">
+
+            <DataTemplate x:Key="RowTemplate">
+                <Border Style="{StaticResource SettingsCardStyle}" Padding="12,8" Margin="0,0,0,6">
                     <StackPanel>
-                        <TextBlock Text="{loc:Loc Cleanup:Disks}" Style="{StaticResource SectionTitleStyle}"/>
-                        <TextBlock x:Name="VolumeStatus" Style="{StaticResource CleanupOptionalText}"/>
-                        <ItemsControl x:Name="VolumeList">
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate>
-                                    <StackPanel Margin="0,0,0,10">
-                                        <DockPanel LastChildFill="True">
-                                            <TextBlock DockPanel.Dock="Left" Text="{Binding Name}" FontWeight="SemiBold"
-                                                       VerticalAlignment="Center" Margin="0,0,12,0"/>
-                                            <TextBlock Text="{Binding Summary}" Style="{StaticResource DescriptionTextStyle}"
-                                                       TextAlignment="Right"/>
-                                        </DockPanel>
-                                        <ProgressBar Style="{StaticResource CleanupChartBar}" Margin="0,4,0,0"
-                                                     Value="{Binding UsedPercent, Mode=OneWay}" AutomationProperties.Name="{Binding Summary}"/>
-                                        <TextBlock Text="{Binding Change}" Style="{StaticResource CleanupOptionalText}" Margin="0,3,0,0"
-                                                   ToolTip="{loc:Loc Cleanup:SpaceChangeHint}"/>
-                                    </StackPanel>
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
-                    </StackPanel>
-                </Border>
-
-                <TextBlock Text="{loc:Loc Cleanup:Presets}" Style="{StaticResource SectionTitleStyle}"/>
-                <WrapPanel x:Name="PresetPanel" Margin="0,0,0,10">
-                    <Button Content="{loc:Loc Cleanup:PresetTemp}" Tag="Temp" Click="Preset_Click"
-                            Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,6"/>
-                    <Button Content="{loc:Loc Cleanup:PresetShaders}" Tag="Shaders" Click="Preset_Click"
-                            Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,6"/>
-                    <Button Content="{loc:Loc Cleanup:PresetAll}" Tag="All" Click="Preset_Click"
-                            Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,6"/>
-                    <Button Content="{loc:Loc Cleanup:PresetSaved}" Tag="Saved" Click="Preset_Click"
-                            Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,6"/>
-                </WrapPanel>
-
-                <DockPanel Margin="0,0,0,8">
-                    <Button x:Name="SavePreferencesButton" DockPanel.Dock="Right" Content="{loc:Loc Cleanup:SavePreferences}"
-                            Click="SavePreferences_Click" Style="{StaticResource SecondaryButtonStyle}" Margin="8,0,0,0"/>
-                    <TextBlock Text="{loc:Loc Cleanup:Categories}" Style="{StaticResource SectionTitleStyle}"
-                               VerticalAlignment="Center" Margin="0"/>
-                </DockPanel>
-                <ItemsControl x:Name="CategoryList">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-                            <Border Style="{StaticResource SettingsCardStyle}" Padding="12,8" Margin="0,0,0,6">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Right" Text="{Binding Size}" FontWeight="SemiBold" Margin="12,6,0,0"
+                                       Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                            <CheckBox IsChecked="{Binding Selected}" IsEnabled="{Binding Enabled}" MinWidth="0"
+                                      HorizontalAlignment="Stretch" VerticalContentAlignment="Top"
+                                      AutomationProperties.Name="{Binding AccessibleName}"
+                                      AutomationProperties.HelpText="{Binding Hint}">
                                 <StackPanel>
-                                    <DockPanel>
-                                        <TextBlock DockPanel.Dock="Right" Text="{Binding Size}" FontWeight="SemiBold"
-                                                   VerticalAlignment="Center" Margin="8,0,0,0"/>
-                                        <CheckBox IsChecked="{Binding Selected, Mode=TwoWay}" Checked="Category_Changed"
-                                                  Unchecked="Category_Changed" FontWeight="SemiBold"
-                                                  AutomationProperties.Name="{Binding Title}">
-                                            <TextBlock Text="{Binding Title}" TextWrapping="Wrap"/>
-                                        </CheckBox>
-                                    </DockPanel>
-                                    <ProgressBar Value="{Binding BarValue, Mode=OneWay}" Margin="0,3,0,0"
-                                                 AutomationProperties.Name="{Binding Size}">
-                                        <ProgressBar.Style>
-                                            <Style TargetType="ProgressBar" BasedOn="{StaticResource CleanupChartBar}">
-                                                <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}"/>
-                                                <Style.Triggers>
-                                                    <DataTrigger Binding="{Binding HasEstimate}" Value="False">
-                                                        <Setter Property="Visibility" Value="Collapsed"/>
-                                                    </DataTrigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </ProgressBar.Style>
-                                    </ProgressBar>
-                                    <TextBlock Text="{Binding Count}" Style="{StaticResource CleanupOptionalText}" Margin="0,3,0,0"/>
-                                    <TextBlock Text="{Binding Result}" Style="{StaticResource CleanupOptionalText}"
-                                               Margin="0,3,0,0" AutomationProperties.LiveSetting="Polite"/>
-                                    <Expander Header="{loc:Loc Cleanup:Details}" Margin="0,3,0,0">
-                                        <StackPanel>
-                                            <TextBlock Text="{Binding Description}" Style="{StaticResource DescriptionTextStyle}"/>
-                                            <TextBlock Text="{Binding Preview}" Style="{StaticResource CleanupOptionalText}" Margin="0,3,0,0"/>
-                                        </StackPanel>
-                                    </Expander>
+                                    <TextBlock Text="{Binding Title}" TextWrapping="Wrap" FontWeight="SemiBold"/>
+                                    <TextBlock Text="{Binding Hint}" Style="{StaticResource DescriptionTextStyle}"/>
+                                    <TextBlock Text="{Binding Note}" Style="{StaticResource OptionalText}"
+                                               Foreground="{DynamicResource WarningBrush}"
+                                               AutomationProperties.LiveSetting="Polite"/>
                                 </StackPanel>
-                            </Border>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
-
-                <Border Style="{StaticResource SettingsCardStyle}" Padding="12,8" Margin="0,10,0,0">
-                    <StackPanel>
-                        <TextBlock Text="{loc:Loc Cleanup:Tools}" Style="{StaticResource SectionTitleStyle}"/>
-                        <Button Content="{loc:Loc Cleanup:StorageRecommendations}" Click="Storage_Click"
-                                Style="{StaticResource SecondaryButtonStyle}" HorizontalAlignment="Left" Margin="0,0,0,6"/>
-                        <Expander x:Name="ComponentsExpander" Header="{loc:Loc Cleanup:Components}">
-                            <StackPanel>
-                                <TextBlock Text="{loc:Loc Cleanup:ComponentHint}" Style="{StaticResource DescriptionTextStyle}"
-                                           Margin="0,4,0,8"/>
-                                <WrapPanel>
-                                    <Button x:Name="AnalyzeButton" Content="{loc:Loc Cleanup:Analyze}" Click="Analyze_Click"
-                                            Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,6"/>
-                                    <Button x:Name="ComponentsButton" Content="{loc:Loc Cleanup:CleanComponents}" Click="Components_Click"
-                                            Style="{StaticResource SecondaryButtonStyle}" IsEnabled="False" Margin="0,0,8,6"/>
-                                </WrapPanel>
-                                <TextBlock x:Name="ComponentStatus" Style="{StaticResource CleanupOptionalText}"
-                                           TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
-                                <TextBox x:Name="ComponentOutput" Visibility="Collapsed" IsReadOnly="True" TextWrapping="Wrap"
-                                         MaxHeight="210" VerticalScrollBarVisibility="Auto"
-                                         AutomationProperties.Name="{loc:Loc Cleanup:OriginalOutput}"/>
-                            </StackPanel>
+                            </CheckBox>
+                        </DockPanel>
+                        <Button Content="{loc:Loc Cleanup:OpenSettings}" Tag="{Binding}" Click="Settings_Click"
+                                Visibility="{Binding HasSettings, Converter={StaticResource BoolToVis}}"
+                                Style="{StaticResource SecondaryButtonStyle}" HorizontalAlignment="Left" Margin="28,6,0,0"/>
+                        <Expander Header="{Binding ListHeader}" IsExpanded="{Binding IsExpanded}" Margin="28,4,0,0"
+                                  Visibility="{Binding HasEntries, Converter={StaticResource BoolToVis}}">
+                            <ScrollViewer MaxHeight="240" VerticalScrollBarVisibility="Auto">
+                            <ItemsControl ItemsSource="{Binding Entries}" Focusable="False" Margin="0,0,20,0">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <DockPanel Margin="0,1">
+                                            <TextBlock DockPanel.Dock="Right" Text="{Binding Size}" Margin="12,0,0,0"
+                                                       Style="{StaticResource DescriptionTextStyle}"/>
+                                            <Grid>
+                                                <CheckBox IsChecked="{Binding Selected}" IsEnabled="{Binding Enabled}"
+                                                          Visibility="{Binding CanPick, Converter={StaticResource BoolToVis}}"
+                                                          AutomationProperties.Name="{Binding Label}" MinWidth="0">
+                                                    <TextBlock Text="{Binding Label}" TextWrapping="Wrap" FontSize="12"/>
+                                                </CheckBox>
+                                                <TextBlock Text="{Binding Label}" Style="{StaticResource DescriptionTextStyle}">
+                                                    <TextBlock.Visibility>
+                                                        <Binding Path="PathVisibility"/>
+                                                    </TextBlock.Visibility>
+                                                </TextBlock>
+                                            </Grid>
+                                        </DockPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            </ScrollViewer>
                         </Expander>
                     </StackPanel>
                 </Border>
-            </StackPanel>
-        </ScrollViewer>
+            </DataTemplate>
+        </ResourceDictionary>
+    </Page.Resources>
 
-        <Border Grid.Row="1" Background="{DynamicResource CardBrush}"
-                BorderBrush="{DynamicResource SystemControlBorderBaseLowBrush}" BorderThickness="0,1,0,0" Padding="24,10,20,6">
-            <StackPanel MaxWidth="1024">
-                <TextBlock x:Name="EstimateText" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"
-                           ToolTip="{loc:Loc Cleanup:EstimateHint}"/>
-                <TextBlock x:Name="StatusText" Style="{StaticResource CleanupOptionalText}" Margin="0,2,0,6"
-                           AutomationProperties.LiveSetting="Polite"/>
-                <WrapPanel Margin="0,3,0,0">
-                    <Button x:Name="ScanButton" Content="{loc:Loc Cleanup:Scan}" Click="Scan_Click"
-                            Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,4"/>
-                    <Button x:Name="CancelScanButton" Content="{loc:Loc UI:Cancel}" Click="CancelScan_Click"
-                            Visibility="Collapsed" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,4"/>
-                    <Button x:Name="CleanButton" Content="{loc:Loc Cleanup:PreviewCleanup}" Click="Clean_Click"
-                            IsEnabled="False" Style="{StaticResource ModernButtonStyle}" Margin="0,0,8,4"/>
-                </WrapPanel>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24,20,20,24" MaxWidth="1024">
+            <DockPanel Margin="0,0,0,12">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="RescanButton" Content="{loc:Loc Cleanup:Rescan}" Click="Rescan_Click"
+                            Style="{StaticResource SecondaryButtonStyle}"/>
+                    <Button x:Name="CancelButton" Content="{loc:Loc UI:Cancel}" Click="Cancel_Click" Visibility="Collapsed"
+                            Style="{StaticResource SecondaryButtonStyle}" Margin="8,0,0,0"/>
+                </StackPanel>
+                <TextBlock Text="{loc:Loc Cleanup:Title}" Style="{StaticResource PageHeadingTextStyle}" Margin="0"/>
+            </DockPanel>
+
+            <!-- Disks, the one sentence and the one primary button. -->
+            <Border x:Name="SummaryCard" Style="{StaticResource SettingsCardStyle}" Padding="16" Margin="0,0,0,12">
+                <StackPanel>
+                    <ItemsControl x:Name="DiskList" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="0,0,0,10">
+                                    <DockPanel>
+                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Margin="0,0,12,0"
+                                                   Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                                        <TextBlock Text="{Binding Summary}" Style="{StaticResource DescriptionTextStyle}"
+                                                   TextAlignment="Right"/>
+                                    </DockPanel>
+                                    <Grid Height="12" Margin="0,4,0,0" AutomationProperties.Name="{Binding Summary}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="{Binding Used}"/>
+                                            <ColumnDefinition Width="{Binding Freeable}"/>
+                                            <ColumnDefinition Width="{Binding Free}"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Border Background="{DynamicResource AccentBrush}"/>
+                                        <Border Grid.Column="1" Background="{DynamicResource SuccessBrush}"/>
+                                        <Border Grid.Column="2" Background="{DynamicResource SystemControlBackgroundBaseLowBrush}"/>
+                                    </Grid>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <WrapPanel Margin="0,0,0,12">
+                        <Border Style="{StaticResource LegendSwatch}" Background="{DynamicResource AccentBrush}"/>
+                        <TextBlock Text="{loc:Loc Cleanup:LegendUsed}" Style="{StaticResource LabelTextStyle}" Margin="0,0,14,0"/>
+                        <Border Style="{StaticResource LegendSwatch}" Background="{DynamicResource SuccessBrush}"/>
+                        <TextBlock Text="{loc:Loc Cleanup:LegendFreeable}" Style="{StaticResource LabelTextStyle}" Margin="0,0,14,0"/>
+                        <Border Style="{StaticResource LegendSwatch}" Background="{DynamicResource SystemControlBackgroundBaseLowBrush}"/>
+                        <TextBlock Text="{loc:Loc Cleanup:LegendFree}" Style="{StaticResource LabelTextStyle}"/>
+                    </WrapPanel>
+                    <WrapPanel>
+                        <TextBlock x:Name="HeadlineText" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap"
+                                   Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"
+                                   VerticalAlignment="Center" Margin="0,0,16,8" AutomationProperties.LiveSetting="Polite"/>
+                        <Button x:Name="CleanButton" Click="Clean_Click" IsEnabled="False"
+                                Style="{StaticResource ModernButtonStyle}" Margin="0,0,0,8"/>
+                    </WrapPanel>
+                    <ProgressBar x:Name="Progress" Visibility="Collapsed" Height="4"
+                                 AutomationProperties.Name="{Binding Text, ElementName=StatusText}"/>
+                    <TextBlock x:Name="StatusText" Style="{StaticResource OptionalText}" Margin="0,6,0,0"
+                               AutomationProperties.LiveSetting="Polite"/>
+                </StackPanel>
+            </Border>
+
+            <Border x:Name="ResultCard" Style="{StaticResource SettingsCardStyle}" Padding="16" Margin="0,0,0,12"
+                    BorderBrush="{DynamicResource SuccessBrush}" Visibility="Collapsed">
+                <TextBlock x:Name="ResultText" Style="{StaticResource ValueTextStyle}" AutomationProperties.LiveSetting="Assertive"/>
+            </Border>
+
+            <StackPanel x:Name="Groups">
+                <StackPanel x:Name="SafeSection" Margin="0,0,0,12">
+                    <TextBlock Text="{loc:Loc Cleanup:GroupSafe}" Style="{StaticResource SectionTitleStyle}"/>
+                    <ItemsControl x:Name="SafeList" ItemTemplate="{StaticResource RowTemplate}" Focusable="False"/>
+                    <TextBlock x:Name="SafeEmpty" Style="{StaticResource OptionalText}" Margin="0,0,0,6"/>
+                    <Expander x:Name="ComponentsExpander" Header="{loc:Loc Cleanup:Components}">
+                        <StackPanel>
+                            <TextBlock Text="{loc:Loc Cleanup:ComponentHint}" Style="{StaticResource DescriptionTextStyle}"
+                                       Margin="0,4,0,8"/>
+                            <WrapPanel>
+                                <Button x:Name="AnalyzeButton" Content="{loc:Loc Cleanup:Analyze}" Click="Analyze_Click"
+                                        Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,6"/>
+                                <Button x:Name="ComponentsButton" Content="{loc:Loc Cleanup:CleanComponents}" Click="Components_Click"
+                                        Style="{StaticResource SecondaryButtonStyle}" IsEnabled="False" Margin="0,0,8,6"/>
+                            </WrapPanel>
+                            <TextBlock x:Name="ComponentStatus" Style="{StaticResource OptionalText}"
+                                       AutomationProperties.LiveSetting="Polite"/>
+                            <TextBox x:Name="ComponentOutput" Visibility="Collapsed" IsReadOnly="True" TextWrapping="Wrap"
+                                     MaxHeight="210" VerticalScrollBarVisibility="Auto"
+                                     AutomationProperties.Name="{loc:Loc Cleanup:OriginalOutput}"/>
+                        </StackPanel>
+                    </Expander>
+                </StackPanel>
+
+                <Border x:Name="ShaderCard" Style="{StaticResource SettingsCardStyle}" Padding="16" Margin="0,0,0,12"
+                        BorderBrush="{DynamicResource AccentBrush}" BorderThickness="2">
+                    <StackPanel>
+                        <TextBlock Text="{loc:Loc Cleanup:ShaderCardTitle}" Style="{StaticResource SectionTitleStyle}"
+                                   TextWrapping="Wrap"/>
+                        <TextBlock Text="{loc:Loc Cleanup:ShaderCardText}" Style="{StaticResource DescriptionTextStyle}"
+                                   Margin="0,0,0,8"/>
+                        <Button x:Name="ShaderButton" Content="{loc:Loc Cleanup:ShaderRebuild}" Click="Shader_Click"
+                                IsEnabled="False" Style="{StaticResource SecondaryButtonStyle}" HorizontalAlignment="Left"
+                                Margin="0,0,0,8"/>
+                        <ItemsControl x:Name="GamesList" ItemTemplate="{StaticResource RowTemplate}" Focusable="False"/>
+                        <TextBlock x:Name="GamesEmpty" Style="{StaticResource OptionalText}"/>
+                    </StackPanel>
+                </Border>
+
+                <StackPanel x:Name="BrowserSection" Margin="0,0,0,12" Visibility="Collapsed">
+                    <TextBlock Text="{loc:Loc Cleanup:GroupBrowsers}" Style="{StaticResource SectionTitleStyle}"/>
+                    <ItemsControl x:Name="BrowserList" ItemTemplate="{StaticResource RowTemplate}" Focusable="False"/>
+                    <TextBlock x:Name="BrowserEmpty" Style="{StaticResource OptionalText}"/>
+                </StackPanel>
+
+                <StackPanel x:Name="ReviewSection" Margin="0,0,0,12">
+                    <TextBlock Text="{loc:Loc Cleanup:GroupReview}" Style="{StaticResource SectionTitleStyle}"/>
+                    <TextBlock Text="{loc:Loc Cleanup:ReviewHint}" Style="{StaticResource DescriptionTextStyle}" Margin="0,0,0,8"/>
+                    <ItemsControl x:Name="ReviewList" ItemTemplate="{StaticResource RowTemplate}" Focusable="False"/>
+                    <Button x:Name="DuplicatesButton" Content="{loc:Loc Cleanup:FindDuplicates}" Click="Duplicates_Click"
+                            Style="{StaticResource SecondaryButtonStyle}" HorizontalAlignment="Left"/>
+                    <TextBlock x:Name="DuplicatesStatus" Style="{StaticResource OptionalText}" Margin="0,6,0,0"
+                               AutomationProperties.LiveSetting="Polite"/>
+                </StackPanel>
+
+                <StackPanel x:Name="DeveloperSection" Margin="0,0,0,12" Visibility="Collapsed">
+                    <TextBlock Text="{loc:Loc Cleanup:GroupDeveloper}" Style="{StaticResource SectionTitleStyle}"/>
+                    <ItemsControl x:Name="DeveloperList" ItemTemplate="{StaticResource RowTemplate}" Focusable="False"/>
+                    <TextBlock x:Name="DeveloperEmpty" Style="{StaticResource OptionalText}"/>
+                </StackPanel>
             </StackPanel>
-        </Border>
-    </Grid>
+
+            <Border Style="{StaticResource SettingsCardStyle}" Padding="16">
+                <StackPanel>
+                    <TextBlock Text="{loc:Loc Cleanup:GoDeeper}" Style="{StaticResource SectionTitleStyle}"/>
+                    <TextBlock Text="{loc:Loc Cleanup:GoDeeperHint}" Style="{StaticResource DescriptionTextStyle}" Margin="0,0,0,8"/>
+                    <WrapPanel x:Name="ToolButtons">
+                        <Button Content="TreeSize Free" Click="Tool_Click" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,6"/>
+                        <Button Content="WizTree" Click="Tool_Click" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,6"/>
+                        <Button Content="Cleanmgr+" Click="Tool_Click" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,6"/>
+                        <Button Content="Bulk Crap Uninstaller" Click="Tool_Click" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,6"/>
+                        <Button Content="Revo Uninstaller" Click="Tool_Click" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,6"/>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
 </Page>

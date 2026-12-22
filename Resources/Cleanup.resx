@@ -9,30 +9,19 @@
   <data name="CleanSelected" xml:space="preserve"><value>Clean selected</value></data>
   <data name="PreviewCleanup" xml:space="preserve"><value>Preview cleanup</value></data>
   <data name="PreviewItems" xml:space="preserve"><value>Items selected for removal</value></data>
-  <data name="PreviewExcluded" xml:space="preserve"><value>Excluded from the estimate and cleanup ({0}).</value></data>
-  <data name="StorageRecommendations" xml:space="preserve"><value>Cleanup recommendations</value></data>
-  <data name="SavePreferences" xml:space="preserve"><value>Save selection</value></data>
   <data name="Components" xml:space="preserve"><value>Windows component store</value></data>
   <data name="ComponentHint" xml:space="preserve"><value>Analyze the component store separately. Cleanup can take longer and immediately removes superseded component versions, without the scheduled task’s grace period. Administrator approval is required.</value></data>
   <data name="Analyze" xml:space="preserve"><value>Analyze as administrator</value></data>
   <data name="CleanComponents" xml:space="preserve"><value>Clean components</value></data>
   <data name="OriginalOutput" xml:space="preserve"><value>Original DISM output</value></data>
-  <data name="Review" xml:space="preserve"><value>Scan complete. Check your selection.</value></data>
   <data name="ScanCanceled" xml:space="preserve"><value>Scan canceled. Run a new scan to clean.</value></data>
-  <data name="ConfirmClean" xml:space="preserve"><value>Confirm to permanently remove these items. Files that change after the scan will be skipped.</value></data>
-  <data name="Cleaning" xml:space="preserve"><value>Cleaning selected categories…</value></data>
-  <data name="CleanFinished" xml:space="preserve"><value>Cleanup finished. Run a new scan before cleaning again.</value></data>
   <data name="AnalyzeAgain" xml:space="preserve"><value>Run a new component analysis before cleaning.</value></data>
   <data name="ConfirmComponents" xml:space="preserve"><value>Run DISM component cleanup now? Superseded component versions will be removed immediately.</value></data>
   <data name="Servicing" xml:space="preserve"><value>Waiting for DISM to finish…</value></data>
   <data name="AnalysisResult" xml:space="preserve"><value>Windows recommends cleanup: {0}. Reclaimable package count: {1}.</value></data>
   <data name="SettingsUnavailable" xml:space="preserve"><value>Windows could not open cleanup recommendations on this device.</value></data>
-  <data name="PreferencesSaved" xml:space="preserve"><value>Category preferences saved.</value></data>
   <data name="Unknown" xml:space="preserve"><value>Unavailable</value></data>
-  <data name="CacheEstimate" xml:space="preserve"><value>Windows manages the Delivery Optimization cache. The amount of disk space it can free is unknown.</value></data>
-  <data name="ExecutionResult" xml:space="preserve"><value>{0}. Completed: {1:N0}. Skipped: {2:N0}. Failed: {3:N0}.</value></data>
   <data name="Reason" xml:space="preserve"><value>{0:N0} {1}</value></data>
-  <data name="SpaceChange" xml:space="preserve"><value>Free space change: {0}</value></data>
   <data name="Unexpected" xml:space="preserve"><value>Unexpected or unreadable results.</value></data>
   <data name="UserTemp" xml:space="preserve"><value>Your temporary files</value></data>
   <data name="UserTempHint" xml:space="preserve"><value>Known local Temp directory for the signed-in user. Preserves recent files and recognized diagnostic logs.</value></data>
@@ -47,7 +36,6 @@
   <data name="Failed" xml:space="preserve"><value>Failed</value></data>
   <data name="RestartRequired" xml:space="preserve"><value>Restart required</value></data>
   <data name="NoRestart" xml:space="preserve"><value>No restart is required.</value></data>
-  <data name="NoFreeSpace" xml:space="preserve"><value>Windows did not report free space.</value></data>
   <data name="Missing" xml:space="preserve"><value>missing locations or entries</value></data>
   <data name="Inaccessible" xml:space="preserve"><value>inaccessible locations or entries</value></data>
   <data name="Unsafe" xml:space="preserve"><value>linked, redirected or unsupported locations or entries</value></data>
@@ -60,24 +48,175 @@
   <data name="CacheFailed" xml:space="preserve"><value>Windows did not confirm the cache cleanup.</value></data>
   <data name="ServicingBusy" xml:space="preserve"><value>Windows component servicing is already in progress.</value></data>
   <data name="ComponentVerificationFailed" xml:space="preserve"><value>The cleanup ran, but DISM could not verify the component store afterward. Run Analyze again to check the result.</value></data>
-  <data name="Disks" xml:space="preserve"><value>Local disks</value></data>
-  <data name="ReadingDisks" xml:space="preserve"><value>Reading disk space…</value></data>
-  <data name="DiskUsage" xml:space="preserve"><value>{0} used · {1} free · {2} total</value></data>
-  <data name="SpaceChangeHint" xml:space="preserve"><value>Change in free space during cleanup, including activity from other apps.</value></data>
-  <data name="Presets" xml:space="preserve"><value>Presets</value></data>
-  <data name="PresetTemp" xml:space="preserve"><value>Temporary files</value></data>
-  <data name="PresetShaders" xml:space="preserve"><value>Shader caches</value></data>
-  <data name="PresetAll" xml:space="preserve"><value>All categories</value></data>
-  <data name="PresetSaved" xml:space="preserve"><value>Saved selection</value></data>
-  <data name="Categories" xml:space="preserve"><value>Categories</value></data>
-  <data name="Details" xml:space="preserve"><value>Details</value></data>
-  <data name="Tools" xml:space="preserve"><value>Windows tools</value></data>
-  <data name="Ready" xml:space="preserve"><value>Scan to find files and caches you can remove.</value></data>
-  <data name="ScanProgress" xml:space="preserve"><value>Scanning · {0}/{1} categories</value></data>
-  <data name="Candidates" xml:space="preserve"><value>{0:N0} candidates</value></data>
-  <data name="SelectionSize" xml:space="preserve"><value>Selected · {0}</value></data>
-  <data name="SelectionSummary" xml:space="preserve"><value>Selected · {0} estimated · {1:N0} items</value></data>
-  <data name="SelectionSummaryUnknown" xml:space="preserve"><value>Selected · space estimate unavailable · {0:N0} items</value></data>
-  <data name="SelectionPartial" xml:space="preserve"><value>Selected · {0} · partial estimate · {1:N0} items</value></data>
-  <data name="EstimateHint" xml:space="preserve"><value>Estimates add up file sizes. The space Windows frees may differ.</value></data>
+  <data name="WindowsUpdate" xml:space="preserve">
+    <value>Windows Update download cache</value>
+  </data>
+  <data name="WindowsUpdateHint" xml:space="preserve">
+    <value>Installers of updates already downloaded. Windows downloads them again if it needs them.</value>
+  </data>
+  <data name="UpdatePending" xml:space="preserve">
+    <value>An update is waiting for a restart. Restart Windows, then scan again.</value>
+  </data>
+  <data name="RecycleBin" xml:space="preserve">
+    <value>Recycle Bin</value>
+  </data>
+  <data name="RecycleBinHint" xml:space="preserve">
+    <value>Files you deleted earlier. Emptying it removes them for good.</value>
+  </data>
+  <data name="WindowsOldHint" xml:space="preserve">
+    <value>Your previous Windows installation: it is the way back to the earlier version. TweakHub does not delete it; use the Windows setting.</value>
+  </data>
+  <data name="BrowserHint" xml:space="preserve">
+    <value>Only rebuildable caches. Cookies, history, passwords and extensions are not touched. Pages load a bit slower the first time.</value>
+  </data>
+  <data name="BrowserRunning" xml:space="preserve">
+    <value>{0} is running. Close it and scan again to clean its cache.</value>
+  </data>
+  <data name="StillRunning" xml:space="preserve">
+    <value>The app is still running</value>
+  </data>
+  <data name="PackageCacheHint" xml:space="preserve">
+    <value>Downloaded packages, regenerated on demand. The next build or install downloads them again.</value>
+  </data>
+  <data name="DockerHint" xml:space="preserve">
+    <value>Build cache and dangling images only. Volumes, containers and tagged images are kept. The next build is slower.</value>
+  </data>
+  <data name="ProjectFolders" xml:space="preserve">
+    <value>Build folders in your projects</value>
+  </data>
+  <data name="ProjectFoldersHint" xml:space="preserve">
+    <value>bin, obj, node_modules and target folders next to a project file, with nothing tracked by git. Rebuild or reinstall to get them back.</value>
+  </data>
+  <data name="AgeDays" xml:space="preserve">
+    <value>{0} days old</value>
+  </data>
+  <data name="Installers" xml:space="preserve">
+    <value>Installers in Downloads and Desktop</value>
+  </data>
+  <data name="InstallersHint" xml:space="preserve">
+    <value>Setup files you may no longer need. Check each one: you would have to download it again.</value>
+  </data>
+  <data name="EvidenceDiscImage" xml:space="preserve">
+    <value>Disc image</value>
+  </data>
+  <data name="EvidencePackage" xml:space="preserve">
+    <value>Installation package</value>
+  </data>
+  <data name="EvidenceDescription" xml:space="preserve">
+    <value>The file describes itself as a setup program</value>
+  </data>
+  <data name="EvidenceBuilder" xml:space="preserve">
+    <value>Built with the {0} installer</value>
+  </data>
+  <data name="EvidenceInstalled" xml:space="preserve">
+    <value>{0} is already installed</value>
+  </data>
+  <data name="DuplicateHint" xml:space="preserve">
+    <value>{0} identical copies. At least one is always kept.</value>
+  </data>
+  <data name="KeepOneCopy" xml:space="preserve">
+    <value>Keep at least one copy of each file.</value>
+  </data>
+  <data name="OpenSettings" xml:space="preserve">
+    <value>Open Windows settings</value>
+  </data>
+  <data name="Rescan" xml:space="preserve">
+    <value>Rescan</value>
+  </data>
+  <data name="LegendUsed" xml:space="preserve">
+    <value>Used</value>
+  </data>
+  <data name="LegendFreeable" xml:space="preserve">
+    <value>Can be freed</value>
+  </data>
+  <data name="LegendFree" xml:space="preserve">
+    <value>Free</value>
+  </data>
+  <data name="GroupSafe" xml:space="preserve">
+    <value>Safe to remove</value>
+  </data>
+  <data name="ShaderCardTitle" xml:space="preserve">
+    <value>Games stutter, flicker or crash after a driver or game update?</value>
+  </data>
+  <data name="ShaderCardText" xml:space="preserve">
+    <value>Rebuild the shader cache. The first launch afterwards is slower while it is rebuilt.</value>
+  </data>
+  <data name="ShaderRebuild" xml:space="preserve">
+    <value>Rebuild the shader cache</value>
+  </data>
+  <data name="GroupBrowsers" xml:space="preserve">
+    <value>Browser caches</value>
+  </data>
+  <data name="GroupReview" xml:space="preserve">
+    <value>Review yourself</value>
+  </data>
+  <data name="ReviewHint" xml:space="preserve">
+    <value>Nothing here is preselected. What you choose goes to the Recycle Bin.</value>
+  </data>
+  <data name="FindDuplicates" xml:space="preserve">
+    <value>Find duplicate files</value>
+  </data>
+  <data name="GroupDeveloper" xml:space="preserve">
+    <value>Developer data</value>
+  </data>
+  <data name="GoDeeper" xml:space="preserve">
+    <value>Go deeper</value>
+  </data>
+  <data name="GoDeeperHint" xml:space="preserve">
+    <value>Specialised tools to explore the disk or uninstall programs. They open in External tools.</value>
+  </data>
+  <data name="ScanFailed" xml:space="preserve">
+    <value>Some locations could not be scanned.</value>
+  </data>
+  <data name="FindingDuplicates" xml:space="preserve">
+    <value>Comparing files…</value>
+  </data>
+  <data name="NoDuplicates" xml:space="preserve">
+    <value>No duplicate files found.</value>
+  </data>
+  <data name="NothingToClean" xml:space="preserve">
+    <value>Nothing to clean: {0}</value>
+  </data>
+  <data name="DiskLine" xml:space="preserve">
+    <value>{0} used · {1} can be freed · {2} free</value>
+  </data>
+  <data name="Scanning" xml:space="preserve">
+    <value>Scanning…</value>
+  </data>
+  <data name="FreeSentence" xml:space="preserve">
+    <value>You can free {0} without losing anything important</value>
+  </data>
+  <data name="NothingImportant" xml:space="preserve">
+    <value>Nothing significant to clean right now.</value>
+  </data>
+  <data name="CleanSelectedSize" xml:space="preserve">
+    <value>Clean selected ({0})</value>
+  </data>
+  <data name="CleaningItem" xml:space="preserve">
+    <value>Cleaning {0}…</value>
+  </data>
+  <data name="ConfirmSummary" xml:space="preserve">
+    <value>Permanently deleted: {0}. Moved to the Recycle Bin: {1}. Files changed since the scan are skipped.</value>
+  </data>
+  <data name="ToRecycleBin" xml:space="preserve">
+    <value>to the Recycle Bin</value>
+  </data>
+  <data name="Permanent" xml:space="preserve">
+    <value>permanent</value>
+  </data>
+  <data name="ResultFreed" xml:space="preserve">
+    <value>Space freed: {0}</value>
+  </data>
+  <data name="ResultRecycled" xml:space="preserve">
+    <value>Moved to the Recycle Bin: {0}. Empty it to free the space.</value>
+  </data>
+  <data name="CouldNotRemove" xml:space="preserve">
+    <value>could not be removed</value>
+  </data>
+  <data name="ResultSkipped" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="ShowFiles" xml:space="preserve">
+    <value>Show files ({0})</value>
+  </data>
 </root>
