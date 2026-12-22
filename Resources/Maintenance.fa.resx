@@ -1,0 +1,101 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="DisablePowerThrottlingName" xml:space="preserve"><value>غیرفعال کردن Power Throttling سراسری</value></data>
+  <data name="DisablePowerThrottlingDescription" xml:space="preserve"><value>‏Power Throttling ویندوز را برای برنامه‌های پس‌زمینه خاموش می‌کند. جدا از حداقل وضعیت CPU در طرح برق است؛ محافظت حرارتی را غیرفعال نمی‌کند. اختیاری، خودکار توصیه نمی‌شود: ممکن است مصرف برق و دما را بالا ببرد، بدون سود تضمین‌شده در بازی. راه‌اندازی مجدد لازم است. «بازیابی» مقدار اصلی رجیستری را برمی‌گرداند.</value></data>
+  <data name="DisableHibernationName" xml:space="preserve"><value>غیرفعال کردن hibernation</value></data>
+  <data name="DisableHibernationDescription" xml:space="preserve"><value>با powercfg فایل hibernation را حذف می‌کند و فضای دیسک را پس می‌گیرد، FPS را بالا نمی‌برد. Fast Startup و hybrid sleep هم در دسترس نخواهند بود. نوع و اندازه اصلی hibernation برای بازیابی ذخیره می‌شود. دسترسی مدیر لازم است. تغییرات پس از بستن برنامه قابل‌حمل باقی می‌مانند: برای حفظ اطلاعات واگرد، پوشه Data آن را نگه دارید.</value></data>
+  <data name="HibernationUnavailable" xml:space="preserve"><value>‏Hibernation بدون پشتیبان TweakHub از قبل غیرفعال است، یا نوع/اندازه اصلی آن با اطمینان خوانده نمی‌شود. از تنظیمات برق Windows استفاده کنید؛ هیچ پیکربندی حدسی نوشته نمی‌شود.</value></data>
+  <data name="ServicesTitle" xml:space="preserve"><value>سرویس‌های اختیاری</value></data>
+  <data name="ServicesDescription" xml:space="preserve"><value>فقط سرویس‌هایی را تغییر دهید که قابلیت‌هایشان را استفاده نمی‌کنید. Manual اجرای درخواستی یا با محرک را اجازه می‌دهد؛ Disabled جلویش را می‌گیرد. هیچ چیز خودکار انتخاب یا تغییر نمی‌شود. SysMain و تله‌متری از توییک‌های موجود خود استفاده می‌کنند؛ گزارش خطا برای عیب‌یابی نگه داشته می‌شود. وعده کلی FPS داده نمی‌شود.</value></data>
+  <data name="ServicesNoStop" xml:space="preserve"><value>فقط پیکربندی راه‌اندازی: سرویس‌های در حال اجرا متوقف نمی‌شوند، وابستگی‌ها و محرک‌ها حفظ می‌شوند. اثرها ممکن است به راه‌اندازی مجدد Windows نیاز داشته باشند. برای بازیابی پیکربندی اصلی، پوشه Data این نسخه را نگه دارید.</value></data>
+  <data name="ServiceConfirm" xml:space="preserve"><value>پیکربندی راه‌اندازی {0} به {2} تغییر کند؟
+
+{1}
+
+دسترسی مدیر لازم است. این سرویس را همین حالا متوقف نمی‌کند. پیش از اعمال تغییر پشتیبان ذخیره می‌شود؛ برای بازیابی نگهش دارید.</value></data>
+  <data name="ServiceFailed" xml:space="preserve"><value>پیکربندی سرویس تأیید نشد. پشتیبانی دور ریخته نشد. تازه‌سازی کنید، سپس در صورت لزوم پیکربندی اصلی را بازیابی کنید.</value></data>
+  <data name="ServiceManagedElsewhere" xml:space="preserve"><value>این سرویس در بخش دیگری از TweakHub پشتیبان دارد. برای پرهیز از پشتیبان‌های متناقض، اول از همان بخش بازیابی‌اش کنید.</value></data>
+  <data name="ServiceSysMain" xml:space="preserve"><value>پیش‌بارگذاری و کش برنامه. SSD این سرویس را بی‌فایده نمی‌کند. مگر در حال عیب‌یابی مشکلی خاص، فعال بماند؛ توییک اختیاری آن در «توییک‌های رجیستری» وجود دارد.</value></data>
+  <data name="ServiceMapsBroker" xml:space="preserve"><value>نقشه‌های دانلودشده/آفلاین. فقط اگر استفاده نمی‌کنید تغییرش را در نظر بگیرید. سرویس متوقف از قبل برای کار در حال اجرا CPU مصرف نمی‌کند.</value></data>
+  <data name="ServiceRetailDemo" xml:space="preserve"><value>حالت نمایشی فروشگاه برای رایانه‌های ویترینی. معمولاً در رایانه شخصی غیرضروری است؛ در دستگاه نمایشی فروشگاه تغییر ندهید.</value></data>
+  <data name="ServiceDiagTrack" xml:space="preserve"><value>تجربه‌های کاربر متصل و تله‌متری. از قبل با توییک تله‌متری پوشش داده شده؛ تغییرش می‌تواند داده‌های تشخیصی را کم کند. اینجا کنترل تکراری نیست.</value></data>
+  <data name="Servicedmwappushservice" xml:space="preserve"><value>مسیریابی WAP push مدیریت دستگاه، نه صرفاً تله‌متری. در دستگاه‌های سازمانی/مدیریت‌شده با MDM فعال بماند. غیرفعال کردن ممکن است پیام‌های مدیریتی را قطع کند.</value></data>
+  <data name="ServiceWbioSrvc" xml:space="preserve"><value>زیست‌سنجی Windows. اگر از اثر انگشت یا تشخیص چهره استفاده می‌کنید غیرفعال نکنید؛ آن قابلیت‌های ورود ممکن است از کار بیفتند.</value></data>
+  <data name="ServiceWerSvc" xml:space="preserve"><value>‏Windows Error Reporting به تشخیص خرابی‌ها کمک می‌کند. نگه داشته شده و به‌عنوان توییک عملکرد پیشنهاد نمی‌شود.</value></data>
+  <data name="ServicePcaSvc" xml:space="preserve"><value>‏Program Compatibility Assistant. ممکن است به برنامه‌ها و نصب‌کننده‌های قدیمی کمک کند؛ غیرفعال کردنش می‌تواند کمک سازگاری را حذف کند.</value></data>
+  <data name="Missing" xml:space="preserve"><value>نصب نشده</value></data>
+  <data name="DelayedAuto" xml:space="preserve"><value>خودکار (با تأخیر)</value></data>
+  <data name="Automatic" xml:space="preserve"><value>خودکار</value></data>
+  <data name="Manual" xml:space="preserve"><value>دستی</value></data>
+  <data name="Disabled" xml:space="preserve"><value>غیرفعال</value></data>
+  <data name="Unknown" xml:space="preserve"><value>ناشناخته</value></data>
+  <data name="TronDescription" xml:space="preserve"><value>پاک‌سازی و ضدعفونی پیشرفته شخص ثالث، نه اسکن فقط‌خواندنی. بسته کامل ناشر را دانلود کنید، SHA-256 را بررسی کنید، سپس فقط با تأیید صریح استخراج و اجرا کنید. می‌تواند فایل‌ها/برنامه‌ها را حذف و Windows را تغییر دهد؛ TweakHub همه کارهایش را نمی‌تواند واگرد کند. چند ساعت وقت بگذارید و اول خودتان پشتیبان بگیرید.</value></data>
+  <data name="TronDownload" xml:space="preserve"><value>1. دانلود بسته</value></data>
+  <data name="TronExtract" xml:space="preserve"><value>2. استخراج بسته تأییدشده</value></data>
+  <data name="TronRun" xml:space="preserve"><value>3. اجرای Tron</value></data>
+  <data name="TronSource" xml:space="preserve"><value>مستندات رسمی</value></data>
+  <data name="TronDownloadConfirm" xml:space="preserve"><value>بسته کامل خودبازشونده Tron از bmrf.org (صدها MB) در پوشه Data/Tools/Tron این نسخه دانلود شود؟ اندازه و SHA-256 با مانیفست HTTPS ناشر بررسی می‌شوند. این بررسی یکپارچگی است، نه گواهی مستقل. در این مرحله هیچ کد دانلودشده‌ای اجرا نمی‌شود.</value></data>
+  <data name="TronExtractConfirm" xml:space="preserve"><value>این کار خودبازکننده تأییدشده ناشر را بدون درخواست دسترسی بالاتر اجرا می‌کند (دسترسی فعلی TweakHub را به ارث می‌برد). نسخه استخراج‌شده قدیمی‌تر جایگزین می‌شود؛ تغییرات محلی آن از دست می‌رود. بسته و فایل‌های استخراج‌شده پیش از اجرا بررسی می‌شوند. خود پاک‌سازی Tron در این مرحله شروع نمی‌شود.</value></data>
+  <data name="TronRunConfirm" xml:space="preserve"><value>از فایل‌هایتان پشتیبان گرفته و برای کامل شدن به‌روزرسانی‌های معلق Windows راه‌اندازی مجدد کرده‌اید؟ Tron می‌تواند نرم‌افزار/فایل حذف کند، تنظیمات را تغییر دهد و ساعت‌ها اجرا شود؛ قطع شدنش می‌تواند Windows را نیمه‌تغییرکرده بگذارد. سازگاری با build شما تضمین نمی‌شود: بررسی‌های سیستم‌عامل Tron را دور نزنید.
+
+با دسترسی بالا در یک کنسول دیدنی و با سلب مسئولیت خودش اجرا شود. آرگومان‌ها: ‎-p -spr -m -sor -se -scs تنظیمات برق، پیکربندی pagefile، برنامه‌های پیش‌فرض، OneDrive و گزارش رویدادها را حفظ و اسکریپت‌های سفارشی را رد می‌کنند. عملیات دیگر پاک‌سازی/تعمیر همچنان اجرا می‌شوند. پذیرش خودکار EULA، راه‌اندازی مجدد، ایمیل یا بارگذاری گزارش فعال نیست. پشتیبان‌های TweakHub نمی‌توانند Tron را واگرد کنند. ادامه می‌دهید؟</value></data>
+  <data name="TronReady" xml:space="preserve"><value>فایل‌های استخراج‌شده تأیید شدند. پیش از اجرای Tron مستندات را بررسی کنید.</value></data>
+  <data name="TronStarted" xml:space="preserve"><value>‏Tron در کنسول جداگانه با دسترسی بالا اجرا شد. راهنمایی‌هایش را دنبال کنید. بستن TweakHub متوقفش نمی‌کند؛ این گزارش پاک‌سازی موفق نیست.</value></data>
+  <data name="Working" xml:space="preserve"><value>در حال انجام… صبر کنید.</value></data>
+  <data name="AffinityTitle" xml:space="preserve"><value>Affinity</value></data>
+  <data name="AffinityDescription" xml:space="preserve"><value>وقفه‌های دستگاه PCI را به CPUهای منطقی اختصاص دهید، نه فرایندهای برنامه. دستگاه‌های USB/HID معمولاً وقفه‌های کنترلر میزبان خود را مشترک‌اند. برچسب‌های CPU هم‌هسته، خواهران SMT را نشان می‌دهند. درایورها ممکن است سیاست را نادیده بگیرند؛ تنظیم غلط می‌تواند به تأخیر یا پایداری آسیب بزند. راه‌اندازی مجدد لازم است، بهینه‌سازی خودکار نیست.</value></data>
+  <data name="AutomaticAffinity" xml:space="preserve"><value>جایگذاری خودکار Windows</value></data>
+  <data name="AffinityHint" xml:space="preserve"><value>یک یا چند CPU منطقی انتخاب کنید، یا جایگذاری خودکار Windows را برگزینید. برچسب‌های هسته فیزیکی خواهران SMT را گروه می‌کنند. «بازیابی اصلی» فقط affinity را تغییر می‌دهد، نه MSI یا اولویت.</value></data>
+  <data name="AffinityUnsupported" xml:space="preserve"><value>‏Affinity دستی در دسترس نیست: توپولوژی خوانده نشد یا این رایانه چند گروه پردازنده دارد. هیچ ماسک 64 بیتی حدس زده یا بریده نمی‌شود. جایگذاری خودکار و بازیابی پشتیبان موجود همچنان در دسترس‌اند.</value></data>
+  <data name="AffinitySelectionRequired" xml:space="preserve"><value>دست‌کم یک CPU پشتیبانی‌شده انتخاب کنید یا از جایگذاری خودکار Windows استفاده کنید.</value></data>
+  <data name="CpuLabel" xml:space="preserve"><value>‏CPU ‏{0} · هسته {1}</value></data>
+  <data name="NoAutoSleepName" xml:space="preserve"><value>هنگام اتصال به برق هرگز خودکار نخوابد</value></data>
+  <data name="NoAutoSleepDescription" xml:space="preserve"><value>سیاست‌های برق Windows ‏(Group Policy ← Power Management) را طوری تنظیم می‌کند که هنگام اتصال به برق، رایانه هرگز خودبه‌خود به sleep یا hibernate نرود، hybrid sleep خاموش باشد، دیسک‌ها متوقف نشوند و Energy Saver خودکار روشن نشود یا اجباری روشن نماند. بر همه طرح‌های برق اعمال می‌شود؛ روی باتری چیزی تغییر نمی‌کند. همچنان می‌توانید دستی رایانه را بخوابانید. ویرایشگر Group Policy همچنان «Not configured» نشان می‌دهد چون مقادیر مستقیم در رجیستری نوشته می‌شوند. «بازیابی» مقادیر اصلی را برمی‌گرداند. راه‌اندازی مجدد لازم است.</value></data>
+  <data name="DisableSleepName" xml:space="preserve"><value>خاموش کردن کامل sleep هنگام اتصال به برق</value></data>
+  <data name="DisableSleepDescription" xml:space="preserve"><value>هنگام اتصال به برق، Windows دیگر standby ‏(S1–S3) را اجازه نمی‌دهد، کلید sleep کاری نمی‌کند و «Sleep» از منوی برق Start پنهان می‌شود. فقط اگر هرگز این رایانه را نمی‌خوابانید استفاده کنید. اختیاری، خودکار توصیه نمی‌شود. رایانه‌های دارای Modern Standby از S1–S3 استفاده نمی‌کنند و sleep خودشان را دارند. «بازیابی» مقادیر اصلی را برمی‌گرداند. راه‌اندازی مجدد لازم است.</value></data>
+  <data name="TronBlockedByAntivirus" xml:space="preserve"><value>‏Microsoft Defender (یا آنتی‌ویروس شما) بسته Tron را به‌عنوان نرم‌افزار احتمالاً ناخواسته مسدود و حذف کرد. TweakHub هرگز استثنای آنتی‌ویروس اضافه نمی‌کند. اگر به Tron اعتماد دارید، خودتان برای پوشه Data\Tools\Tron این نسخه و برای C:\ProgramData\TweakHub-Tron-*‎ استثنا بیفزایید و دوباره تلاش کنید.</value></data>
+  <data name="LayoutButton" xml:space="preserve"><value>چیدمان پیشنهادی بر پایه نقش</value></data>
+  <data name="LayoutTitle" xml:space="preserve"><value>چیدمان پیشنهادی وقفه</value></data>
+  <data name="LayoutIntro" xml:space="preserve"><value>برای هر یک از گرافیک، USB، شبکه و صدا یک هسته فیزیکی، بیرون از هسته 0، بر پایه توپولوژی همین CPU. چیدمانی پیشنهادی برای اندازه‌گیری است: سودش ثابت نشده. فقط affinity تغییر می‌کند؛ MSI و اولویت می‌مانند. علامت دستگاه‌هایی را که می‌خواهید دست‌نخورده بمانند بردارید.</value></data>
+  <data name="LayoutRoleGpu" xml:space="preserve"><value>گرافیک</value></data>
+  <data name="LayoutRoleUsb" xml:space="preserve"><value>USB</value></data>
+  <data name="LayoutRoleNetwork" xml:space="preserve"><value>شبکه</value></data>
+  <data name="LayoutRoleAudio" xml:space="preserve"><value>صدا</value></data>
+  <data name="LayoutNoteHybrid" xml:space="preserve"><value>‏CPU ترکیبی: فقط P-core‌ها استفاده می‌شوند.</value></data>
+  <data name="LayoutNoteCache" xml:space="preserve"><value>‏CPU با چند کش L3 ‏(CCD): دستگاه‌ها به CCD بدون 3D V-Cache، یا اگر کش‌ها برابرند به CCD بدون CPU 0 می‌روند.</value></data>
+  <data name="LayoutNoteShared" xml:space="preserve"><value>این CPU شش هسته یا کمتر دارد: شبکه و صدا یک هسته را مشترک‌اند.</value></data>
+  <data name="LayoutRss" xml:space="preserve"><value>‏RSS شبکه تغییر نمی‌کند: جابه‌جا کردن شروع آن باعث می‌شود Windows صف‌ها و پردازنده‌ها را هم تغییر دهد که دقیق بازیابی نمی‌شوند.</value></data>
+  <data name="LayoutUnavailable" xml:space="preserve"><value>در این رایانه چیدمانی قابل پیشنهاد نیست: چند گروه پردازنده، هسته خیلی کم یا توپولوژی ناخوانا.</value></data>
+  <data name="LayoutNothingToDo" xml:space="preserve"><value>همه دستگاه‌ها از قبل affinity پیشنهادی را دارند.</value></data>
+  <data name="LayoutReminder" xml:space="preserve"><value>با Restart راه‌اندازی مجدد کنید، نه Shut down (Fast Startup وضعیت قدیم را نگه می‌دارد). پس از هر به‌روزرسانی درایور GPU دوباره بررسی کنید که ممکن است این مقادیر را بازنشانی کند. زمان فریم 1% و 0.1% پایین را مقایسه کنید، نه فقط FPS میانگین. دکمه بازیابی هر دستگاه آن را واگرد می‌کند.</value></data>
+  <data name="LayoutChoice" xml:space="preserve"><value>{0}: ‏CPU ‏{1} – {2}</value></data>
+  <data name="LayoutGpuAudio" xml:space="preserve"><value>{0}: صدای HDMI/DisplayPort کارت گرافیک، جابه‌جا نشد (صدای بازی نیست).</value></data>
+  <data name="LayoutAudioUnused" xml:space="preserve"><value>{0}: دستگاه صوتی فعالی پشت آن نیست (غیرفعال یا غایب)، جابه‌جا نشد.</value></data>
+  <data name="LayoutAudioUsb" xml:space="preserve"><value>کارت صدای داخلی در حال استفاده نیست: صدای USB (هدست، DAC، رابط صوتی) از هسته کنترلر USB که به آن وصل است پیروی می‌کند.</value></data>
+  <data name="LayoutUsbController" xml:space="preserve"><value>‏USB ‏{0}: ‏{1}</value></data>
+  <data name="LayoutUsbMouse" xml:space="preserve"><value>ماوس</value></data>
+  <data name="LayoutUsbKeyboard" xml:space="preserve"><value>صفحه‌کلید</value></data>
+  <data name="LayoutUsbCamera" xml:space="preserve"><value>دوربین</value></data>
+  <data name="LayoutUsbAudio" xml:space="preserve"><value>صدا: {0}</value></data>
+  <data name="LayoutUsbNothing" xml:space="preserve"><value>بدون ماوس، صفحه‌کلید، دوربین یا دستگاه صوتی پیش‌فرض</value></data>
+  <data name="LayoutUsbAudioShared" xml:space="preserve"><value>{0} کنترلر USB خود را با ماوس یا صفحه‌کلید مشترک دارد، پس روی هسته USB می‌ماند. برای دادن هسته جدا، آن را به درگاه کنترلری بدون ماوس و صفحه‌کلید وصل کنید (فهرست بالا را ببینید)، سپس این چیدمان را دوباره باز کنید.</value></data>
+  <data name="LayoutFrontJack" xml:space="preserve"><value>{0} به جک پنل جلوی کیس وصل است: آن کابل از داخل کیس می‌گذرد و اغلب نویز می‌گیرد. برای بازی از جک پشت مادربرد استفاده کنید.</value></data>
+  <data name="LayoutLoadTitle" xml:space="preserve"><value>بار اندازه‌گیری‌شده اکنون طی 2 ثانیه (هنگام اجرای بازی فرق می‌کند):</value></data>
+  <data name="LayoutLoadCpu" xml:space="preserve"><value>‏CPU ‏{0}: ‏{1:0}% مشغول، {2:0.0}% وقفه و DPC، ‏{3:0} وقفه/ثانیه</value></data>
+  <data name="LayoutLoadBusy" xml:space="preserve"><value>‏CPU ‏{0} همین حالا {1:0}% مشغول است: برنامه‌ای از آن استفاده می‌کند. پیش از اعمال Task Manager را بررسی کنید.</value></data>
+  <data name="LayoutDisabled" xml:space="preserve"><value>{0}: غیرفعال یا ازکارافتاده، از چیدمان کنار گذاشته شد.</value></data>
+  <data name="LayoutNetDisconnected" xml:space="preserve"><value>{0}: پیوند شبکه ندارد، از چیدمان کنار گذاشته شد.</value></data>
+  <data name="LayoutMsiChoice" xml:space="preserve"><value>‏MSI را برای {0} روشن کنید (درایورش پشتیبانی می‌کند، اکنون خاموش است)</value></data>
+  <data name="LayoutStoragePinned" xml:space="preserve"><value>{0} فقط به {1} بسته شده: کنترلرهای ذخیره‌سازی چندصفی با پخش پیش‌فرض Windows سریع‌ترند. برای بازنشانی affinity از دکمه بازیابی یا ویرایشگر استفاده کنید.</value></data>
+  <data name="LayoutActive" xml:space="preserve"><value>اکنون فعال: {0}</value></data>
+  <data name="LayoutPendingRestart" xml:space="preserve"><value>تنظیم شد، اما Windows تا راه‌اندازی مجدد از هسته‌های قدیمی استفاده می‌کند: {0}</value></data>
+  <data name="LayoutResetTitle" xml:space="preserve"><value>چیدمان وقفه بازنشانی شد</value></data>
+  <data name="LayoutResetMessage" xml:space="preserve"><value>‏affinity پیشنهادی وقفه روی این دستگاه‌ها از بین رفته، معمولاً پس از به‌روزرسانی درایور:
+{0}
+
+«دستگاه‌ها ← Affinity» را باز کنید و چیدمان پیشنهادی را دوباره اعمال کنید.</value></data>
+</root>

@@ -1,0 +1,1777 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TabOverview" xml:space="preserve">
+    <value>نمای کلی</value>
+  </data>
+  <data name="TabDefender" xml:space="preserve">
+    <value>Microsoft Defender</value>
+  </data>
+  <data name="TabFileAnalysis" xml:space="preserve">
+    <value>تحلیل فایل</value>
+  </data>
+  <data name="TabTools" xml:space="preserve">
+    <value>ابزارها و منابع</value>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>تازه‌سازی</value>
+  </data>
+  <data name="LoadFailed" xml:space="preserve">
+    <value>وضعیت امنیت خوانده نشد: {0}</value>
+  </data>
+  <data name="ScoreTitle" xml:space="preserve">
+    <value>امتیاز امنیت</value>
+  </data>
+  <data name="ScoreGood" xml:space="preserve">
+    <value>خوب محافظت شده</value>
+  </data>
+  <data name="ScoreFair" xml:space="preserve">
+    <value>نیازمند توجه</value>
+  </data>
+  <data name="ScorePoor" xml:space="preserve">
+    <value>در خطر</value>
+  </data>
+  <data name="ScoreSummary" xml:space="preserve">
+    <value>{0} از {1} بررسی موفق</value>
+  </data>
+  <data name="ScoreHint" xml:space="preserve">
+    <value>برای رفتن به هر بررسی، بخش آن در حلقه را انتخاب کنید.</value>
+  </data>
+  <data name="Fix" xml:space="preserve">
+    <value>اصلاح</value>
+  </data>
+  <data name="OpenSettings" xml:space="preserve">
+    <value>باز کردن تنظیمات</value>
+  </data>
+  <data name="OpenFailedTitle" xml:space="preserve">
+    <value>باز نشد</value>
+  </data>
+  <data name="RequiresAdministrator" xml:space="preserve">
+    <value>به دسترسی مدیر نیاز دارد</value>
+  </data>
+  <data name="FixConfirmTitle" xml:space="preserve">
+    <value>اصلاح اعمال شود؟</value>
+  </data>
+  <data name="FixConfirmMessage" xml:space="preserve">
+    <value>{0}
+
+TweakHub این فرمان را به‌عنوان مدیر اجرا می‌کند:
+
+{1}</value>
+  </data>
+  <data name="FixRestartNote" xml:space="preserve">
+    <value>برای کامل شدن تغییر، راه‌اندازی مجدد لازم است.</value>
+  </data>
+  <data name="FixFailedTitle" xml:space="preserve">
+    <value>اصلاح اعمال نشد</value>
+  </data>
+  <data name="FixFailed" xml:space="preserve">
+    <value>اصلاح اعمال نشد. ممکن است Windows تغییر را مسدود کند (مثلاً Tamper Protection یا سیاست گروهی).
+
+{0}</value>
+  </data>
+  <data name="CheckAntivirus" xml:space="preserve">
+    <value>آنتی‌ویروس</value>
+  </data>
+  <data name="CheckAntivirusPassed" xml:space="preserve">
+    <value>محافظت بلادرنگ آنتی‌ویروس فعال است.</value>
+  </data>
+  <data name="CheckAntivirusFailed" xml:space="preserve">
+    <value>محافظت بلادرنگ آنتی‌ویروس خاموش است. رایانه در معرض بدافزار است.</value>
+  </data>
+  <data name="CheckAntivirusUnknown" xml:space="preserve">
+    <value>‏Windows Security Center وضعیت آنتی‌ویروسی گزارش نکرده است.</value>
+  </data>
+  <data name="CheckSignatures" xml:space="preserve">
+    <value>اطلاعات امنیتی</value>
+  </data>
+  <data name="CheckSignaturesPassed" xml:space="preserve">
+    <value>تعاریف آنتی‌ویروس به‌روز است.</value>
+  </data>
+  <data name="CheckSignaturesFailed" xml:space="preserve">
+    <value>تعاریف آنتی‌ویروس بیش از 3 روز قدیمی است.</value>
+  </data>
+  <data name="CheckSignaturesUnknown" xml:space="preserve">
+    <value>عمر تعاریف آنتی‌ویروس در دسترس نیست.</value>
+  </data>
+  <data name="CheckFirewall" xml:space="preserve">
+    <value>دیوار آتش</value>
+  </data>
+  <data name="CheckFirewallPassed" xml:space="preserve">
+    <value>‏Windows Firewall برای شبکه‌های دامنه، خصوصی و عمومی روشن است.</value>
+  </data>
+  <data name="CheckFirewallFailed" xml:space="preserve">
+    <value>‏Windows Firewall دست‌کم برای یک پروفایل شبکه خاموش است.</value>
+  </data>
+  <data name="CheckFirewallUnknown" xml:space="preserve">
+    <value>وضعیت دیوار آتش خوانده نشد.</value>
+  </data>
+  <data name="CheckUac" xml:space="preserve">
+    <value>User Account Control</value>
+  </data>
+  <data name="CheckUacPassed" xml:space="preserve">
+    <value>برنامه‌ها پیش از تغییر به‌عنوان مدیر باید اجازه بگیرند.</value>
+  </data>
+  <data name="CheckUacFailed" xml:space="preserve">
+    <value>‏UAC خاموش است یا بدون پرسش سطح دسترسی را بالا می‌برد: هر برنامه‌ای می‌تواند بی‌صدا کنترل کامل بگیرد.</value>
+  </data>
+  <data name="CheckUacUnknown" xml:space="preserve">
+    <value>پیکربندی UAC خوانده نشد.</value>
+  </data>
+  <data name="CheckUpdates" xml:space="preserve">
+    <value>Windows Update</value>
+  </data>
+  <data name="CheckUpdatesPassed" xml:space="preserve">
+    <value>در 45 روز گذشته یک به‌روزرسانی نصب شده است.</value>
+  </data>
+  <data name="CheckUpdatesFailed" xml:space="preserve">
+    <value>در 45 روز گذشته به‌روزرسانی‌ای نصب نشده: ممکن است اصلاحات امنیتی کم باشد.</value>
+  </data>
+  <data name="CheckUpdatesUnknown" xml:space="preserve">
+    <value>تاریخچه به‌روزرسانی خوانده نشد.</value>
+  </data>
+  <data name="CheckSmb1" xml:space="preserve">
+    <value>پروتکل SMBv1</value>
+  </data>
+  <data name="CheckSmb1Passed" xml:space="preserve">
+    <value>پروتکل منسوخ اشتراک فایل SMBv1 غیرفعال است.</value>
+  </data>
+  <data name="CheckSmb1Failed" xml:space="preserve">
+    <value>‏SMBv1 فعال است. باج‌افزارهایی مانند WannaCry از آن بهره‌برداری کرده‌اند.</value>
+  </data>
+  <data name="CheckSmb1Unknown" xml:space="preserve">
+    <value>وضعیت SMBv1 خوانده نشد.</value>
+  </data>
+  <data name="CheckRemoteDesktop" xml:space="preserve">
+    <value>Remote Desktop</value>
+  </data>
+  <data name="CheckRemoteDesktopPassed" xml:space="preserve">
+    <value>اتصال‌های ورودی Remote Desktop غیرفعال است.</value>
+  </data>
+  <data name="CheckRemoteDesktopFailed" xml:space="preserve">
+    <value>‏Remote Desktop اتصال می‌پذیرد. اگر استفاده نمی‌کنید غیرفعالش کنید.</value>
+  </data>
+  <data name="CheckRemoteDesktopUnknown" xml:space="preserve">
+    <value>وضعیت Remote Desktop خوانده نشد.</value>
+  </data>
+  <data name="CheckBitLocker" xml:space="preserve">
+    <value>رمزگذاری درایو</value>
+  </data>
+  <data name="CheckBitLockerPassed" xml:space="preserve">
+    <value>درایو سیستم با BitLocker محافظت می‌شود.</value>
+  </data>
+  <data name="CheckBitLockerFailed" xml:space="preserve">
+    <value>درایو سیستم رمزگذاری نشده: اگر رایانه گم یا دزدیده شود، داده‌ها خواندنی‌اند. پیش از فعال کردن، از کلید بازیابی پشتیبان بگیرید.</value>
+  </data>
+  <data name="CheckBitLockerUnknown" xml:space="preserve">
+    <value>‏BitLocker در این نسخه یا درایو در دسترس نیست.</value>
+  </data>
+  <data name="CheckSecureBoot" xml:space="preserve">
+    <value>Secure Boot</value>
+  </data>
+  <data name="CheckSecureBootPassed" xml:space="preserve">
+    <value>‏Secure Boot بوت‌لودرهای نامعتبر و rootkit‌ها را مسدود می‌کند.</value>
+  </data>
+  <data name="CheckSecureBootFailed" xml:space="preserve">
+    <value>‏Secure Boot خاموش است. آن را در تنظیمات فرم‌ویر UEFI فعال کنید.</value>
+  </data>
+  <data name="CheckSecureBootUnknown" xml:space="preserve">
+    <value>‏Secure Boot پشتیبانی نمی‌شود (بوت BIOS قدیمی).</value>
+  </data>
+  <data name="CheckMemoryIntegrity" xml:space="preserve">
+    <value>Memory integrity</value>
+  </data>
+  <data name="CheckMemoryIntegrityPassed" xml:space="preserve">
+    <value>‏Core isolation هسته را در برابر درایورهای مخرب محافظت می‌کند.</value>
+  </data>
+  <data name="CheckMemoryIntegrityFailed" xml:space="preserve">
+    <value>‏Memory integrity خاموش است. پس از بررسی سازگاری درایورها از Windows Security فعالش کنید؛ ممکن است عملکرد بازی را کمی کم کند.</value>
+  </data>
+  <data name="CheckMemoryIntegrityUnknown" xml:space="preserve">
+    <value>وضعیت memory integrity خوانده نشد.</value>
+  </data>
+  <data name="DefenderInactive" xml:space="preserve">
+    <value>‏Microsoft Defender آنتی‌ویروس فعال نیست، پس وضعیت و اسکن‌هایش در دسترس نیست.</value>
+  </data>
+  <data name="RealTimeProtection" xml:space="preserve">
+    <value>محافظت بلادرنگ</value>
+  </data>
+  <data name="TamperProtection" xml:space="preserve">
+    <value>محافظت در برابر دستکاری</value>
+  </data>
+  <data name="SignatureVersion" xml:space="preserve">
+    <value>نسخه تعاریف</value>
+  </data>
+  <data name="EngineVersion" xml:space="preserve">
+    <value>نسخه پلتفرم</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>روشن</value>
+  </data>
+  <data name="Off" xml:space="preserve">
+    <value>خاموش</value>
+  </data>
+  <data name="ProtectionAge" xml:space="preserve">
+    <value>تازگی محافظت</value>
+  </data>
+  <data name="AgeSignatures" xml:space="preserve">
+    <value>تعاریف</value>
+  </data>
+  <data name="AgeQuickScan" xml:space="preserve">
+    <value>اسکن سریع</value>
+  </data>
+  <data name="AgeFullScan" xml:space="preserve">
+    <value>اسکن کامل</value>
+  </data>
+  <data name="AgeDays" xml:space="preserve">
+    <value>{0} روز پیش</value>
+  </data>
+  <data name="AgeToday" xml:space="preserve">
+    <value>امروز</value>
+  </data>
+  <data name="AgeNever" xml:space="preserve">
+    <value>هرگز</value>
+  </data>
+  <data name="AgeRecommended" xml:space="preserve">
+    <value>توصیه: دست‌کم هر {0} روز. نشانگر، حد را نشان می‌دهد.</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>اسکن و به‌روزرسانی</value>
+  </data>
+  <data name="QuickScan" xml:space="preserve">
+    <value>اسکن سریع</value>
+  </data>
+  <data name="FullScan" xml:space="preserve">
+    <value>اسکن کامل</value>
+  </data>
+  <data name="OfflineScan" xml:space="preserve">
+    <value>اسکن آفلاین</value>
+  </data>
+  <data name="UpdateSignatures" xml:space="preserve">
+    <value>به‌روزرسانی تعاریف</value>
+  </data>
+  <data name="ActionRunning" xml:space="preserve">
+    <value>{0} در حال انجام است… می‌توانید به استفاده از TweakHub ادامه دهید.</value>
+  </data>
+  <data name="ActionCompleted" xml:space="preserve">
+    <value>{0} کامل شد.</value>
+  </data>
+  <data name="ActionFailed" xml:space="preserve">
+    <value>{0} ناموفق بود: {1}</value>
+  </data>
+  <data name="OfflineConfirmTitle" xml:space="preserve">
+    <value>برای اسکن آفلاین راه‌اندازی مجدد شود؟</value>
+  </data>
+  <data name="OfflineConfirmMessage" xml:space="preserve">
+    <value>‏Microsoft Defender Offline رایانه را فوراً دوباره راه‌اندازی و پیش از شروع Windows حدود 15 دقیقه اسکن می‌کند. rootkit‌هایی را پیدا می‌کند که هنگام اجرای Windows پنهان می‌شوند. اول کارتان را ذخیره کنید.</value>
+  </data>
+  <data name="SafetyScannerTitle" xml:space="preserve">
+    <value>Microsoft Safety Scanner</value>
+  </data>
+  <data name="SafetyScannerDescription" xml:space="preserve">
+    <value>نظر دوم از Microsoft. TweakHub آن را از Microsoft دانلود، امضای دیجیتالش را تأیید و در حالت فقط‌شناسایی اجرا می‌کند، پس هیچ فایلی حذف نمی‌شود.</value>
+  </data>
+  <data name="SafetyScannerRun" xml:space="preserve">
+    <value>دانلود و اجرا</value>
+  </data>
+  <data name="SafetyScannerDownloading" xml:space="preserve">
+    <value>در حال دانلود Microsoft Safety Scanner… ‏{0}%</value>
+  </data>
+  <data name="SafetyScannerStarted" xml:space="preserve">
+    <value>‏Microsoft Safety Scanner در حالت فقط‌شناسایی اجرا شد. برای انتخاب نوع اسکن، پنجره آن را دنبال کنید.</value>
+  </data>
+  <data name="SafetyScannerFailed" xml:space="preserve">
+    <value>‏Microsoft Safety Scanner اجرا نشد: {0}</value>
+  </data>
+  <data name="SafetyScannerSignatureInvalid" xml:space="preserve">
+    <value>فایل دانلودشده امضای معتبر Microsoft نداشت و حذف شد.</value>
+  </data>
+  <data name="Threats" xml:space="preserve">
+    <value>تاریخچه شناسایی</value>
+  </data>
+  <data name="NoThreats" xml:space="preserve">
+    <value>تهدیدی شناسایی نشد.</value>
+  </data>
+  <data name="OpenWindowsSecurity" xml:space="preserve">
+    <value>باز کردن در Windows Security</value>
+  </data>
+  <data name="SeverityLow" xml:space="preserve">
+    <value>کم</value>
+  </data>
+  <data name="SeverityModerate" xml:space="preserve">
+    <value>متوسط</value>
+  </data>
+  <data name="SeverityHigh" xml:space="preserve">
+    <value>بالا</value>
+  </data>
+  <data name="SeveritySevere" xml:space="preserve">
+    <value>شدید</value>
+  </data>
+  <data name="FileDrop" xml:space="preserve">
+    <value>فایلی را اینجا بکشید</value>
+  </data>
+  <data name="FileDropHint" xml:space="preserve">
+    <value>TweakHub هش‌ها را محاسبه و امضای دیجیتال را به‌صورت محلی بررسی می‌کند. چیزی بارگذاری نمی‌شود.</value>
+  </data>
+  <data name="Browse" xml:space="preserve">
+    <value>مرور…</value>
+  </data>
+  <data name="FileAnalyzing" xml:space="preserve">
+    <value>در حال تحلیل فایل…</value>
+  </data>
+  <data name="FileFailed" xml:space="preserve">
+    <value>فایل تحلیل نشد: {0}</value>
+  </data>
+  <data name="FileNotAFile" xml:space="preserve">
+    <value>یک فایل انتخاب کنید، نه پوشه.</value>
+  </data>
+  <data name="HashPrivacyNote" xml:space="preserve">
+    <value>جست‌وجوها مرورگر شما را فقط با هش SHA-256 باز می‌کنند؛ خود فایل هرگز بارگذاری نمی‌شود.</value>
+  </data>
+  <data name="CopyHash" xml:space="preserve">
+    <value>کپی</value>
+  </data>
+  <data name="SearchVirusTotal" xml:space="preserve">
+    <value>جست‌وجو در VirusTotal</value>
+  </data>
+  <data name="SearchTriage" xml:space="preserve">
+    <value>جست‌وجو در Triage</value>
+  </data>
+  <data name="CopyReport" xml:space="preserve">
+    <value>کپی گزارش</value>
+  </data>
+  <data name="Signature" xml:space="preserve">
+    <value>امضای دیجیتال</value>
+  </data>
+  <data name="SignatureValid" xml:space="preserve">
+    <value>معتبر و مورد اعتماد</value>
+  </data>
+  <data name="SignatureNotSigned" xml:space="preserve">
+    <value>امضا نشده</value>
+  </data>
+  <data name="SignatureNotApplicable" xml:space="preserve">
+    <value>برای این نوع فایل کاربرد ندارد</value>
+  </data>
+  <data name="SignatureUnknown" xml:space="preserve">
+    <value>قابل تأیید نبود</value>
+  </data>
+  <data name="SignatureInvalid" xml:space="preserve">
+    <value>نامعتبر ({0})</value>
+  </data>
+  <data name="Signer" xml:space="preserve">
+    <value>امضاکننده</value>
+  </data>
+  <data name="Issuer" xml:space="preserve">
+    <value>صادرکننده</value>
+  </data>
+  <data name="ValidUntil" xml:space="preserve">
+    <value>اعتبار گواهی تا</value>
+  </data>
+  <data name="Timestamp" xml:space="preserve">
+    <value>مُهر زمانی از</value>
+  </data>
+  <data name="SignatureType" xml:space="preserve">
+    <value>نوع امضا</value>
+  </data>
+  <data name="SignatureTypeEmbedded" xml:space="preserve">
+    <value>جاسازی‌شده در فایل</value>
+  </data>
+  <data name="SignatureTypeCatalog" xml:space="preserve">
+    <value>کاتالوگ Windows</value>
+  </data>
+  <data name="Company" xml:space="preserve">
+    <value>شرکت</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>محصول</value>
+  </data>
+  <data name="FileDescription" xml:space="preserve">
+    <value>توضیح</value>
+  </data>
+  <data name="FileVersion" xml:space="preserve">
+    <value>نسخه</value>
+  </data>
+  <data name="OriginalName" xml:space="preserve">
+    <value>نام اصلی فایل</value>
+  </data>
+  <data name="Size" xml:space="preserve">
+    <value>اندازه</value>
+  </data>
+  <data name="TabSystem" xml:space="preserve">
+    <value>سیستم</value>
+  </data>
+  <data name="TabPrivacy" xml:space="preserve">
+    <value>حریم خصوصی و حساب‌ها</value>
+  </data>
+  <data name="SystemDescription" xml:space="preserve">
+    <value>اتصالات شبکه به تفکیک فرایند، همراه امضای دیجیتال هر برنامه.</value>
+  </data>
+  <data name="SystemScan" xml:space="preserve">
+    <value>اسکن</value>
+  </data>
+  <data name="SystemScanElevated" xml:space="preserve">
+    <value>اسکن به‌عنوان مدیر</value>
+  </data>
+  <data name="SystemScanElevatedHint" xml:space="preserve">
+    <value>مسیر فایل فرایندهای سیستمی و دارای دسترسی بالا را هم نشان می‌دهد.</value>
+  </data>
+  <data name="SystemScanning" xml:space="preserve">
+    <value>در حال گردآوری اتصال‌ها، موارد راه‌اندازی و امضاها…</value>
+  </data>
+  <data name="SystemScannedPartial" xml:space="preserve">
+    <value>اسکن‌شده در {0}. مسیر فرایندهای سیستمی به اسکن مدیر نیاز دارد.</value>
+  </data>
+  <data name="SystemScannedElevated" xml:space="preserve">
+    <value>به‌عنوان مدیر در {0} اسکن شد.</value>
+  </data>
+  <data name="SystemScanFailed" xml:space="preserve">
+    <value>اسکن کامل نشد: {0}</value>
+  </data>
+  <data name="ExportReport" xml:space="preserve">
+    <value>صدور گزارش</value>
+  </data>
+  <data name="ExportFailedTitle" xml:space="preserve">
+    <value>صدور ناموفق بود</value>
+  </data>
+  <data name="TileEstablished" xml:space="preserve">
+    <value>اتصال‌های فعال</value>
+  </data>
+  <data name="TileListening" xml:space="preserve">
+    <value>پورت‌های در حال شنود</value>
+  </data>
+  <data name="TileReview" xml:space="preserve">
+    <value>برای بازبینی</value>
+  </data>
+  <data name="ConnectionsTitle" xml:space="preserve">
+    <value>اتصالات شبکه</value>
+  </data>
+  <data name="TopProcesses" xml:space="preserve">
+    <value>فرایندهای دارای بیشترین اتصال</value>
+  </data>
+  <data name="ChartFilterHint" xml:space="preserve">
+    <value>برای پالایش فهرست یک ستون را انتخاب کنید؛ برای پاک کردن دوباره انتخابش کنید.</value>
+  </data>
+  <data name="ChartEstablished" xml:space="preserve">
+    <value>{0} فعال</value>
+  </data>
+  <data name="ChartListening" xml:space="preserve">
+    <value>{0} در حال شنود</value>
+  </data>
+  <data name="FilterPlaceholder" xml:space="preserve">
+    <value>پالایه</value>
+  </data>
+  <data name="EstablishedOnly" xml:space="preserve">
+    <value>فقط فعال‌ها</value>
+  </data>
+  <data name="HideLoopback" xml:space="preserve">
+    <value>پنهان کردن محلی (loopback)</value>
+  </data>
+  <data name="ReviewOnly" xml:space="preserve">
+    <value>فقط موارد نیازمند بازبینی</value>
+  </data>
+  <data name="ColumnProcess" xml:space="preserve">
+    <value>فرایند</value>
+  </data>
+  <data name="ColumnProtocol" xml:space="preserve">
+    <value>پروتکل</value>
+  </data>
+  <data name="ColumnLocal" xml:space="preserve">
+    <value>نشانی محلی</value>
+  </data>
+  <data name="ColumnRemote" xml:space="preserve">
+    <value>نشانی راه دور</value>
+  </data>
+  <data name="ColumnState" xml:space="preserve">
+    <value>وضعیت</value>
+  </data>
+  <data name="ColumnSigner" xml:space="preserve">
+    <value>ناشر</value>
+  </data>
+  <data name="ColumnName" xml:space="preserve">
+    <value>نام</value>
+  </data>
+  <data name="ColumnType" xml:space="preserve">
+    <value>نوع</value>
+  </data>
+  <data name="ColumnCommand" xml:space="preserve">
+    <value>فرمان</value>
+  </data>
+  <data name="StateListening" xml:space="preserve">
+    <value>در حال شنود</value>
+  </data>
+  <data name="StateEstablished" xml:space="preserve">
+    <value>برقرار</value>
+  </data>
+  <data name="TrustUnsigned" xml:space="preserve">
+    <value>امضا نشده</value>
+  </data>
+  <data name="TrustScriptHost" xml:space="preserve">
+    <value>اسکریپت یا برنامه میزبان</value>
+  </data>
+  <data name="TrustMissing" xml:space="preserve">
+    <value>فایل پیدا نشد</value>
+  </data>
+  <data name="TrustUnknown" xml:space="preserve">
+    <value>تأیید نشده</value>
+  </data>
+  <data name="OpenLocation" xml:space="preserve">
+    <value>باز کردن محل فایل</value>
+  </data>
+  <data name="AnalyzeFile" xml:space="preserve">
+    <value>تحلیل فایل</value>
+  </data>
+  <data name="PathUnavailable" xml:space="preserve">
+    <value>مسیر فایل در دسترس نیست. اسکن به‌عنوان مدیر را امتحان کنید.</value>
+  </data>
+  <data name="StartupTitle" xml:space="preserve">
+    <value>راه‌اندازی خودکار و ماندگاری</value>
+  </data>
+  <data name="StartupRun" xml:space="preserve">
+    <value>Registry Run</value>
+  </data>
+  <data name="StartupFolder" xml:space="preserve">
+    <value>پوشه Startup</value>
+  </data>
+  <data name="StartupTask" xml:space="preserve">
+    <value>وظیفه زمان‌بندی‌شده</value>
+  </data>
+  <data name="StartupService" xml:space="preserve">
+    <value>سرویس</value>
+  </data>
+  <data name="StartupWinlogon" xml:space="preserve">
+    <value>Winlogon</value>
+  </data>
+  <data name="PasswordTitle" xml:space="preserve">
+    <value>بررسی گذرواژه لورفته</value>
+  </data>
+  <data name="PasswordDescription" xml:space="preserve">
+    <value>پایگاه Have I Been Pwned را با k-anonymity بررسی می‌کند: فقط 5 نویسه اول هش SHA-1 گذرواژه فرستاده می‌شود، هرگز خود گذرواژه.</value>
+  </data>
+  <data name="PasswordPlaceholder" xml:space="preserve">
+    <value>گذرواژه برای بررسی</value>
+  </data>
+  <data name="PasswordCheck" xml:space="preserve">
+    <value>بررسی</value>
+  </data>
+  <data name="PasswordSafe" xml:space="preserve">
+    <value>در نشت‌های شناخته‌شده پیدا نشد. آن را فقط برای یک حساب به کار ببرید و بلند نگه دارید.</value>
+  </data>
+  <data name="PasswordBreached" xml:space="preserve">
+    <value>{0} بار در نشت‌های داده پیدا شد. آن را هر جا استفاده می‌کنید عوض کنید.</value>
+  </data>
+  <data name="NetworkFailed" xml:space="preserve">
+    <value>دسترسی به سرویس ممکن نشد: {0}</value>
+  </data>
+  <data name="DnsTitle" xml:space="preserve">
+    <value>‏DNS پالایشی و Pi-hole</value>
+  </data>
+  <data name="DnsDescription" xml:space="preserve">
+    <value>از یک سرویس DNS که بدافزار یا ردیاب‌ها را مسدود می‌کند، یا Pi-hole خودتان، روی همه کارت‌های متصل استفاده کنید. پیکربندی اصلی ذخیره می‌شود و قابل بازیابی است.</value>
+  </data>
+  <data name="DnsAutomatic" xml:space="preserve">
+    <value>خودکار (DHCP)</value>
+  </data>
+  <data name="DnsQuad9" xml:space="preserve">
+    <value>‏Quad9 – مسدودکننده بدافزار</value>
+  </data>
+  <data name="DnsCloudflareMalware" xml:space="preserve">
+    <value>‏Cloudflare – مسدودکننده بدافزار</value>
+  </data>
+  <data name="DnsAdGuard" xml:space="preserve">
+    <value>‏AdGuard – مسدودکننده تبلیغ و ردیاب</value>
+  </data>
+  <data name="DnsCustom" xml:space="preserve">
+    <value>‏Pi-hole یا سرور سفارشی</value>
+  </data>
+  <data name="DnsCustomPlaceholder" xml:space="preserve">
+    <value>مثلاً 192.168.1.2</value>
+  </data>
+  <data name="DnsTest" xml:space="preserve">
+    <value>آزمون</value>
+  </data>
+  <data name="DnsApply" xml:space="preserve">
+    <value>اعمال</value>
+  </data>
+  <data name="DnsRestore" xml:space="preserve">
+    <value>بازیابی اصلی</value>
+  </data>
+  <data name="DnsTesting" xml:space="preserve">
+    <value>در حال ارسال پرس‌وجوی آزمایشی…</value>
+  </data>
+  <data name="DnsTestOk" xml:space="preserve">
+    <value>{0} درست پاسخ می‌دهد.</value>
+  </data>
+  <data name="DnsTestFailed" xml:space="preserve">
+    <value>{0} پاسخ نداد. نشانی و دسترس‌پذیری پورت 53 را بررسی کنید.</value>
+  </data>
+  <data name="DnsTestAutomatic" xml:space="preserve">
+    <value>حالت خودکار از سرورهای روتر شما استفاده می‌کند.</value>
+  </data>
+  <data name="DnsInvalid" xml:space="preserve">
+    <value>یک تا چهار نشانی IPv4 یا IPv6 معتبر جداشده با ویرگول وارد کنید.</value>
+  </data>
+  <data name="DnsNoAdapters" xml:space="preserve">
+    <value>کارت شبکه متصل دارای gateway پیدا نشد.</value>
+  </data>
+  <data name="DnsConfirmTitle" xml:space="preserve">
+    <value>سرورهای DNS تغییر کنند؟</value>
+  </data>
+  <data name="DnsConfirmMessage" xml:space="preserve">
+    <value>کارت‌ها: {0}
+DNS جدید: {1}
+
+پیکربندی فعلی بار نخست ذخیره می‌شود تا بتوانید آن را بازیابی کنید.</value>
+  </data>
+  <data name="DnsPiholeNote" xml:space="preserve">
+    <value>روتر شما ممکن است همچنان سرورهای DNS نسخه IPv6 بدهد که Pi-hole را دور می‌زنند. اول سرور را آزمایش کنید: اگر در دسترس نباشد، سایت‌ها تا زمان بازیابی باز نمی‌شوند.</value>
+  </data>
+  <data name="DnsApplied" xml:space="preserve">
+    <value>سرورهای DNS به‌روز و کش DNS پاک شد.</value>
+  </data>
+  <data name="DnsRestored" xml:space="preserve">
+    <value>پیکربندی اصلی DNS بازیابی شد.</value>
+  </data>
+  <data name="DnsAdapterChanged" xml:space="preserve">
+    <value>کارت شبکه تغییر کرده است. فهرست را تازه و دوباره تلاش کنید.</value>
+  </data>
+  <data name="DnsBackupUnusable" xml:space="preserve">
+    <value>هیچ تنظیم DNS ذخیره‌شده‌ای با کارت‌های فعلی مطابقت نکرد. پشتیبان نگه داشته شد.</value>
+  </data>
+  <data name="DnsRestorePartial" xml:space="preserve">
+    <value>‏DNS برای کارت‌های موجود بازیابی شد. سوابق باقی‌مانده در پشتیبان نگه داشته شد.</value>
+  </data>
+  <data name="DnsFailed" xml:space="preserve">
+    <value>تغییر DNS ناموفق بود: {0}</value>
+  </data>
+  <data name="AccountsTitle" xml:space="preserve">
+    <value>حذف حساب‌هایتان</value>
+  </data>
+  <data name="AccountsDescription" xml:space="preserve">
+    <value>پیوندهای مستقیم به صفحه حذف حساب صدها سرویس از فهرست JustDeleteMe ‏(MIT). فهرست فقط وقتی بخواهید از GitHub دانلود می‌شود.</value>
+  </data>
+  <data name="AccountsLoad" xml:space="preserve">
+    <value>دانلود فهرست</value>
+  </data>
+  <data name="AccountsUpdate" xml:space="preserve">
+    <value>به‌روزرسانی فهرست</value>
+  </data>
+  <data name="AccountsDownloading" xml:space="preserve">
+    <value>در حال دانلود فهرست JustDeleteMe…</value>
+  </data>
+  <data name="AccountsLoaded" xml:space="preserve">
+    <value>{0} سرویس موجود است.</value>
+  </data>
+  <data name="AccountsInvalidData" xml:space="preserve">
+    <value>فهرست دانلودشده معتبر نیست.</value>
+  </data>
+  <data name="AccountsDifficulty" xml:space="preserve">
+    <value>دشواری حذف</value>
+  </data>
+  <data name="AccountsSearch" xml:space="preserve">
+    <value>جست‌وجوی سرویس یا دامنه</value>
+  </data>
+  <data name="AccountsOpen" xml:space="preserve">
+    <value>باز کردن صفحه حذف</value>
+  </data>
+  <data name="AccountsMore" xml:space="preserve">
+    <value>{0} نتیجه دیگر: جست‌وجو را دقیق‌تر کنید.</value>
+  </data>
+  <data name="AccountsNone" xml:space="preserve">
+    <value>سرویسی پیدا نشد.</value>
+  </data>
+  <data name="DifficultyEasy" xml:space="preserve">
+    <value>آسان</value>
+  </data>
+  <data name="DifficultyMedium" xml:space="preserve">
+    <value>متوسط</value>
+  </data>
+  <data name="DifficultyHard" xml:space="preserve">
+    <value>سخت</value>
+  </data>
+  <data name="DifficultyImpossible" xml:space="preserve">
+    <value>ناممکن</value>
+  </data>
+  <data name="DifficultyUnknown" xml:space="preserve">
+    <value>ناشناخته</value>
+  </data>
+  <data name="MetadataTitle" xml:space="preserve">
+    <value>فراداده فایل</value>
+  </data>
+  <data name="MetadataDescription" xml:space="preserve">
+    <value>عکس‌ها و اسناد می‌توانند موقعیت GPS، دستگاه، نویسنده و نرم‌افزار را آشکار کنند. ExifTool این فراداده را به‌صورت محلی می‌خواند و حذف می‌کند.</value>
+  </data>
+  <data name="MetadataInstall" xml:space="preserve">
+    <value>نصب ExifTool</value>
+  </data>
+  <data name="MetadataInstallFailed" xml:space="preserve">
+    <value>‏ExifTool با winget نصب نشد.</value>
+  </data>
+  <data name="MetadataMissing" xml:space="preserve">
+    <value>‏ExifTool نصب نیست.</value>
+  </data>
+  <data name="MetadataPick" xml:space="preserve">
+    <value>انتخاب فایل…</value>
+  </data>
+  <data name="MetadataRemove" xml:space="preserve">
+    <value>حذف فراداده</value>
+  </data>
+  <data name="MetadataRemoveTitle" xml:space="preserve">
+    <value>همه فراداده حذف شود؟</value>
+  </data>
+  <data name="MetadataRemoveMessage" xml:space="preserve">
+    <value>همه فراداده قابل‌نوشتن از {0} حذف می‌شود. ExifTool یک نسخه دست‌نخورده با پسوند ‎_original کنار فایل نگه می‌دارد.</value>
+  </data>
+  <data name="MetadataRemoved" xml:space="preserve">
+    <value>اصل فایل با نام {0} نگه داشته شد.</value>
+  </data>
+  <data name="MetadataSummary" xml:space="preserve">
+    <value>{0}: ‏{1} برچسب، {2} مورد احتمالاً حساس.</value>
+  </data>
+  <data name="MetadataFailed" xml:space="preserve">
+    <value>فراداده پردازش نشد: {0}</value>
+  </data>
+  <data name="MetadataSensitive" xml:space="preserve">
+    <value>ممکن است مکان، هویت یا دستگاه را آشکار کند</value>
+  </data>
+  <data name="MetadataGroup" xml:space="preserve">
+    <value>گروه</value>
+  </data>
+  <data name="MetadataTag" xml:space="preserve">
+    <value>برچسب</value>
+  </data>
+  <data name="MetadataValue" xml:space="preserve">
+    <value>مقدار</value>
+  </data>
+  <data name="DnsIntercepted" xml:space="preserve">
+    <value>شبکه شما به پرس‌وجوهای DNS فرستاده‌شده به هر نشانی پاسخ می‌دهد: روتر، ISP یا VPN در حال رهگیری DNS است. آزمون نمی‌تواند سرور را تأیید کند و تغییر DNS ممکن است تا غیرفعال شدن رهگیری اثری نداشته باشد.</value>
+  </data>
+  <data name="StartupEnabled" xml:space="preserve">
+    <value>فعال</value>
+  </data>
+  <data name="StartupDisabled" xml:space="preserve">
+    <value>غیرفعال</value>
+  </data>
+  <data name="StartupDisable" xml:space="preserve">
+    <value>غیرفعال کردن</value>
+  </data>
+  <data name="StartupEnable" xml:space="preserve">
+    <value>فعال‌سازی</value>
+  </data>
+  <data name="StartupToggleFailedTitle" xml:space="preserve">
+    <value>مورد راه‌اندازی تغییر نکرد</value>
+  </data>
+  <data name="SearchMalwareBazaar" xml:space="preserve">
+    <value>جست‌وجو در MalwareBazaar</value>
+  </data>
+  <data name="CheckRemoteAddress" xml:space="preserve">
+    <value>اعتبار IP راه دور را در AbuseIPDB بررسی کنید (مرورگر فقط با IP باز می‌شود)</value>
+  </data>
+  <data name="TabPolicies" xml:space="preserve">
+    <value>سیاست‌ها</value>
+  </data>
+  <data name="PoliciesTitle" xml:space="preserve">
+    <value>سیاست‌های گروهی تحمیلی</value>
+  </data>
+  <data name="PoliciesDescription" xml:space="preserve">
+    <value>مقادیر زیر HKLM و HKCU\SOFTWARE\Policies تنظیمات Windows را لغو می‌کنند و اغلب پس از ابزارهای توییک دیگر باقی می‌مانند. هر بخش را بازنشانی کنید تا کنترل به Windows برگردد: TweakHub مقادیر را حذف می‌کند، پشتیبان نگه می‌دارد و می‌تواند واگرد کند.</value>
+  </data>
+  <data name="PoliciesManagedWarning" xml:space="preserve">
+    <value>این رایانه عضو دامنه است یا سازمان مدیریتش می‌کند (MDM): سیاست‌هایش در همگام‌سازی بعدی برمی‌گردند. بدون مدیر خود آن‌ها را بازنشانی نکنید.</value>
+  </data>
+  <data name="PoliciesCategorySummary" xml:space="preserve">
+    <value>{0} مقدار · {1} قابل بازنشانی · {2} قابل واگرد</value>
+  </data>
+  <data name="PoliciesAllReset" xml:space="preserve">
+    <value>مقداری در این بخش نمانده است.</value>
+  </data>
+  <data name="PoliciesNone" xml:space="preserve">
+    <value>سیاست تحمیلی پیدا نشد: Windows از تنظیمات خودش استفاده می‌کند.</value>
+  </data>
+  <data name="PoliciesSummary" xml:space="preserve">
+    <value>{0} مقدار در {1} بخش؛ {2} مورد را TweakHub تنظیم نکرده است.</value>
+  </data>
+  <data name="PoliciesReset" xml:space="preserve">
+    <value>بازنشانی</value>
+  </data>
+  <data name="PoliciesResetTitle" xml:space="preserve">
+    <value>بازنشانی سیاست‌ها</value>
+  </data>
+  <data name="PoliciesResetConfirm" xml:space="preserve">
+    <value>{0}: این {1} مقدار حذف می‌شوند تا Windows از پیش‌فرض خود استفاده کند. پشتیبان نگه داشته می‌شود و «واگرد» آن‌ها را برمی‌گرداند.
+
+{2}</value>
+  </data>
+  <data name="PoliciesFailed" xml:space="preserve">
+    <value>همه مقادیر تغییر نکردند (درخواست مدیر رد شد؟). چیزی نیمه‌کاره نماند: مقادیر تغییرکرده برگردانده شدند.</value>
+  </data>
+  <data name="PoliciesOwnedNote" xml:space="preserve">
+    <value>مقادیر دارای نشان [TweakHub] متعلق به توییک‌های TweakHub هستند و اینجا بازنشانی نمی‌شوند: آن‌ها را در «توییک‌های رجیستری» واگرد کنید.</value>
+  </data>
+  <data name="PoliciesShowValues" xml:space="preserve">
+    <value>نمایش مقادیر این بخش</value>
+  </data>
+  <data name="StartupPageTitle" xml:space="preserve">
+    <value>راه‌اندازی</value>
+  </data>
+  <data name="StartupPageDescription" xml:space="preserve">
+    <value>هر چیزی که با Windows یا هنگام ورود اجرا می‌شود: کلیدهای Run، پوشه‌های راه‌اندازی، وظایف زمان‌بندی‌شده، سرویس‌ها، درایورها، افزونه‌های Explorer، نقاط ربایش و اشتراک‌های WMI. ورودی‌های حذف‌شده ابتدا پشتیبان‌گیری می‌شوند و قابل بازیابی‌اند.</value>
+  </data>
+  <data name="StartupMovedDescription" xml:space="preserve">
+    <value>ورودی‌های راه‌اندازی، وظایف زمان‌بندی‌شده و سرویس‌ها صفحه خود را دارند، با غیرفعال کردن، حذف و بازیابی.</value>
+  </data>
+  <data name="StartupOpenPage" xml:space="preserve">
+    <value>باز کردن «راه‌اندازی»</value>
+  </data>
+  <data name="StartupScanElevatedHint" xml:space="preserve">
+    <value>وظایف، مصرف‌کننده‌ها و کلیدهایی را که فقط مدیران می‌توانند بخوانند هم فهرست می‌کند.</value>
+  </data>
+  <data name="StartupScannedPartial" xml:space="preserve">
+    <value>اسکن‌شده در {0}. برخی وظایف و اشتراک‌های WMI به اسکن به‌عنوان مدیر نیاز دارند.</value>
+  </data>
+  <data name="StartupPolicyRun" xml:space="preserve">
+    <value>‏Run (سیاست)</value>
+  </data>
+  <data name="StartupActiveSetup" xml:space="preserve">
+    <value>Active Setup</value>
+  </data>
+  <data name="StartupDriver" xml:space="preserve">
+    <value>درایور</value>
+  </data>
+  <data name="StartupShellEx" xml:space="preserve">
+    <value>افزونه Explorer</value>
+  </data>
+  <data name="StartupIfeo" xml:space="preserve">
+    <value>Debugger (IFEO)</value>
+  </data>
+  <data name="StartupAppInit" xml:space="preserve">
+    <value>AppInit DLL</value>
+  </data>
+  <data name="StartupWmi" xml:space="preserve">
+    <value>اشتراک WMI</value>
+  </data>
+  <data name="StartupCategoryAll" xml:space="preserve">
+    <value>همه</value>
+  </data>
+  <data name="StartupCategoryLogon" xml:space="preserve">
+    <value>ورود</value>
+  </data>
+  <data name="StartupCategoryTasks" xml:space="preserve">
+    <value>وظایف زمان‌بندی‌شده</value>
+  </data>
+  <data name="StartupCategoryServices" xml:space="preserve">
+    <value>سرویس‌ها</value>
+  </data>
+  <data name="StartupCategoryDrivers" xml:space="preserve">
+    <value>درایورها</value>
+  </data>
+  <data name="StartupCategoryExplorer" xml:space="preserve">
+    <value>Explorer</value>
+  </data>
+  <data name="StartupCategoryHijacks" xml:space="preserve">
+    <value>ربایش‌ها</value>
+  </data>
+  <data name="StartupCategoryWmi" xml:space="preserve">
+    <value>WMI</value>
+  </data>
+  <data name="TriggerEvent" xml:space="preserve">
+    <value>رویداد</value>
+  </data>
+  <data name="TriggerTime" xml:space="preserve">
+    <value>یک‌بار</value>
+  </data>
+  <data name="TriggerDaily" xml:space="preserve">
+    <value>روزانه</value>
+  </data>
+  <data name="TriggerWeekly" xml:space="preserve">
+    <value>هفتگی</value>
+  </data>
+  <data name="TriggerMonthly" xml:space="preserve">
+    <value>ماهانه</value>
+  </data>
+  <data name="TriggerIdle" xml:space="preserve">
+    <value>بیکاری</value>
+  </data>
+  <data name="TriggerRegistration" xml:space="preserve">
+    <value>هنگام ایجاد</value>
+  </data>
+  <data name="TriggerBoot" xml:space="preserve">
+    <value>هنگام راه‌اندازی</value>
+  </data>
+  <data name="TriggerLogon" xml:space="preserve">
+    <value>هنگام ورود</value>
+  </data>
+  <data name="TriggerSessionState" xml:space="preserve">
+    <value>قفل/باز کردن قفل</value>
+  </data>
+  <data name="TriggerOther" xml:space="preserve">
+    <value>سایر</value>
+  </data>
+  <data name="ColumnCategory" xml:space="preserve">
+    <value>دسته</value>
+  </data>
+  <data name="ColumnImage" xml:space="preserve">
+    <value>مسیر فایل اجرایی</value>
+  </data>
+  <data name="ColumnLocation" xml:space="preserve">
+    <value>محل</value>
+  </data>
+  <data name="ColumnTrigger" xml:space="preserve">
+    <value>محرک</value>
+  </data>
+  <data name="ColumnUser" xml:space="preserve">
+    <value>کاربر</value>
+  </data>
+  <data name="ColumnLastRun" xml:space="preserve">
+    <value>آخرین اجرا</value>
+  </data>
+  <data name="ColumnNextRun" xml:space="preserve">
+    <value>اجرای بعدی</value>
+  </data>
+  <data name="ColumnFileDate" xml:space="preserve">
+    <value>تاریخ فایل</value>
+  </data>
+  <data name="ColumnDeleted" xml:space="preserve">
+    <value>حذف‌شده</value>
+  </data>
+  <data name="StartupHideMicrosoft" xml:space="preserve">
+    <value>پنهان کردن ورودی‌های Microsoft و Windows</value>
+  </data>
+  <data name="StartupUnsignedOnly" xml:space="preserve">
+    <value>فقط امضانشده‌ها</value>
+  </data>
+  <data name="StartupMissingOnly" xml:space="preserve">
+    <value>فقط فایل‌های گم‌شده</value>
+  </data>
+  <data name="StartupFileMissing" xml:space="preserve">
+    <value>فایل گم شده</value>
+  </data>
+  <data name="StartupFileMissingHint" xml:space="preserve">
+    <value>برنامه دیگر وجود ندارد: ورودی یتیم است و حذفش امن است.</value>
+  </data>
+  <data name="StartupDelete" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="StartupDeleteTitle" xml:space="preserve">
+    <value>حذف ورودی راه‌اندازی</value>
+  </data>
+  <data name="StartupDeleteConfirm" xml:space="preserve">
+    <value>«{0}» حذف شود؟ ابتدا پشتیبان ذخیره می‌شود و می‌توان آن را از «ورودی‌های حذف‌شده» بازیابی کرد.</value>
+  </data>
+  <data name="StartupDeleteServiceConfirm" xml:space="preserve">
+    <value>سرویس «{0}» حذف شود؟ معمولاً غیرفعال کردنش کافی است. اگر در حال اجرا باشد اول متوقف می‌شود، اما هرگز وقتی سرویس‌های در حال اجرای دیگری به آن وابسته باشند. ابتدا از کلید رجیستری آن پشتیبان ذخیره می‌شود؛ سرویس بازیابی‌شده پس از راه‌اندازی مجدد برمی‌گردد.</value>
+  </data>
+  <data name="StartupDeleteFailedTitle" xml:space="preserve">
+    <value>ورودی حذف نشد</value>
+  </data>
+  <data name="StartupDeleted" xml:space="preserve">
+    <value>«{0}» حذف شد. پشتیبان در «ورودی‌های حذف‌شده» است.</value>
+  </data>
+  <data name="StartupBackupsTitle" xml:space="preserve">
+    <value>ورودی‌های حذف‌شده ({0})</value>
+  </data>
+  <data name="StartupRestore" xml:space="preserve">
+    <value>بازیابی</value>
+  </data>
+  <data name="StartupRestoreFailedTitle" xml:space="preserve">
+    <value>ورودی بازیابی نشد</value>
+  </data>
+  <data name="StartupRestored" xml:space="preserve">
+    <value>«{0}» بازیابی شد. برای دیدنش در فهرست دوباره اسکن کنید.</value>
+  </data>
+  <data name="StartupRestoredService" xml:space="preserve">
+    <value>«{0}» بازیابی شد. سرویس پس از راه‌اندازی مجدد برمی‌گردد؛ برای دیدنش دوباره اسکن کنید.</value>
+  </data>
+  <data name="StartupJumpToEntry" xml:space="preserve">
+    <value>باز کردن محل (رجیستری، پوشه یا Task Scheduler)</value>
+  </data>
+  <data name="StartupFileProperties" xml:space="preserve">
+    <value>ویژگی‌های فایل</value>
+  </data>
+  <data name="StartupProtectedDriver" xml:space="preserve">
+    <value>درایورها اینجا فقط‌خواندنی‌اند.</value>
+  </data>
+  <data name="StartupProtectedWinlogon" xml:space="preserve">
+    <value>حذف پوسته ورود می‌تواند Windows را بدون دسکتاپ بگذارد: مقدار را در ویرایشگر رجیستری درست کنید.</value>
+  </data>
+  <data name="StartupProtectedWindows" xml:space="preserve">
+    <value>بخشی از Windows: قابل حذف نیست.</value>
+  </data>
+  <data name="StartupProtectedWindowsService" xml:space="preserve">
+    <value>سرویس Windows: سرویس‌های اختیاری را در «امنیت ← سرویس‌ها» مدیریت کنید.</value>
+  </data>
+  <data name="DeviceGuardDetail" xml:space="preserve">
+    <value>‏VBS: ‏{0} · ‏Memory integrity پیکربندی‌شده: {1} · سیاست: {2}</value>
+  </data>
+  <data name="DeviceGuardNotRunning" xml:space="preserve">
+    <value>پیکربندی‌شده، متوقف</value>
+  </data>
+  <data name="DeviceGuardLocked" xml:space="preserve">
+    <value>روشن با قفل UEFI</value>
+  </data>
+  <data name="DeviceGuardUnlocked" xml:space="preserve">
+    <value>روشن بدون قفل UEFI</value>
+  </data>
+  <data name="CheckStatusPassed" xml:space="preserve"><value>موفق</value></data>
+  <data name="CheckStatusFailed" xml:space="preserve"><value>نیازمند توجه</value></data>
+  <data name="CheckStatusUnknown" xml:space="preserve"><value>وضعیت در دسترس نیست</value></data>
+  <data name="ProtectionChecksTitle" xml:space="preserve"><value>بررسی‌های محافظت</value></data>
+  <data name="TabOutbound" xml:space="preserve">
+    <value>خروجی</value>
+  </data>
+  <data name="OutboundTitle" xml:space="preserve">
+    <value>مسدود کردن اتصال‌های خروجی</value>
+  </data>
+  <data name="OutboundDescription" xml:space="preserve">
+    <value>پیشرفته و اختیاری. Windows Firewall همه اتصال‌های خروجی را جز موارد ضروری Windows و برنامه‌هایی که اجازه می‌دهید مسدود می‌کند. می‌تواند جلوی ارسال مستقیم داده توسط یک برنامه ناشناس، مانند infostealer، را بگیرد. Windows هنگام مسدود کردن برنامه اعلانی نمی‌دهد: «اخیراً مسدودشده» را بررسی کنید.</value>
+  </data>
+  <data name="OutboundLimits" xml:space="preserve">
+    <value>محدودیت‌ها: همه بدافزارها را متوقف نمی‌کند. بدافزاری که به‌عنوان مدیر اجرا شود می‌تواند دیوار آتش را تغییر دهد؛ کدی که از برنامه‌ای مجاز (مرورگر، میزبان اسکریپت) اجرا شود عبور می‌کند؛ DNS مجاز می‌ماند؛ قانون‌های اجازه موجود معتبر می‌مانند؛ از سرقت یا آسیب محلی جلوگیری نمی‌شود. ابزارهای دسترسی از راه دور و VPN قطع می‌شوند مگر اجازه‌شان دهید.</value>
+  </data>
+  <data name="OutboundStatusOn" xml:space="preserve">
+    <value>وضعیت: اتصال‌های خروجی مسدودند.</value>
+  </data>
+  <data name="OutboundStatusPending" xml:space="preserve">
+    <value>وضعیت: مسدود، در انتظار تأیید شما. اگر تأیید نشود خودکار برمی‌گردد.</value>
+  </data>
+  <data name="OutboundStatusOff" xml:space="preserve">
+    <value>وضعیت: خاموش (پیش‌فرض Windows).</value>
+  </data>
+  <data name="OutboundEnable" xml:space="preserve">
+    <value>روشن کردن</value>
+  </data>
+  <data name="OutboundDisable" xml:space="preserve">
+    <value>خاموش کردن و بازیابی</value>
+  </data>
+  <data name="OutboundAllowedTitle" xml:space="preserve">
+    <value>برنامه‌های مجاز</value>
+  </data>
+  <data name="OutboundEssentials" xml:space="preserve">
+    <value>همیشه مجاز: سرویس‌های Windows که با حساب‌های سیستمی (SYSTEM، Local Service، Network Service) اجرا می‌شوند، مانند Windows Update، Delivery Optimization، Windows Time و Microsoft Defender. برنامه‌هایی که با کاربر شما اجرا می‌شوند، از جمله بدافزار بدون دسترسی مدیر، اینجا به قانون اجازه نیاز دارند. DNS و DHCP از قانون‌های داخلی Windows استفاده می‌کنند.</value>
+  </data>
+  <data name="OutboundAddApp" xml:space="preserve">
+    <value>افزودن برنامه…</value>
+  </data>
+  <data name="OutboundRemove" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="OutboundBlockedTitle" xml:space="preserve">
+    <value>اخیراً مسدودشده</value>
+  </data>
+  <data name="OutboundBlockedDescription" xml:space="preserve">
+    <value>اتصال‌های خروجی مسدودشده در یک ساعت گذشته (رویداد امنیتی 5157). هیچ چیز خودکار مجاز نمی‌شود.</value>
+  </data>
+  <data name="OutboundBlockedLoad" xml:space="preserve">
+    <value>بارگذاری (مدیر)</value>
+  </data>
+  <data name="OutboundBlockedNone" xml:space="preserve">
+    <value>در یک ساعت گذشته اتصال خروجی مسدودی نبوده است.</value>
+  </data>
+  <data name="OutboundBlockedDetails" xml:space="preserve">
+    <value>{0} اتصال مسدودشده، آخرین به {1}</value>
+  </data>
+  <data name="OutboundAllow" xml:space="preserve">
+    <value>اجازه</value>
+  </data>
+  <data name="OutboundEnableConfirm" xml:space="preserve">
+    <value>‏Windows Firewall اتصال‌های خروجی را در همه شبکه‌ها مسدود می‌کند، جز موارد ضروری Windows و برنامه‌هایی که اجازه داده‌اید. مرورگرها و برنامه‌های دیگر تا زمانی که اجازه‌شان ندهید اینترنت ندارند.
+
+پس از روشن کردن، ظرف 60 ثانیه تأیید کنید وگرنه خودکار برمی‌گردد. روشن شود؟</value>
+  </data>
+  <data name="OutboundKeepTitle" xml:space="preserve">
+    <value>این تنظیم نگه داشته شود؟</value>
+  </data>
+  <data name="OutboundKeepMessage" xml:space="preserve">
+    <value>اتصال‌های خروجی اکنون مسدودند. اگر «نگه داشتن» را انتخاب نکنید، Windows Firewall در {0} به تنظیم قبلی برمی‌گردد، حتی اگر TweakHub بسته شود.</value>
+  </data>
+  <data name="OutboundKeep" xml:space="preserve">
+    <value>نگه داشتن</value>
+  </data>
+  <data name="OutboundRevert" xml:space="preserve">
+    <value>همین حالا برگردان</value>
+  </data>
+  <data name="OutboundAlreadyReverted" xml:space="preserve">
+    <value>بازگشت زمان‌بندی‌شده پیش‌تر اجرا شد: اتصال‌های خروجی دوباره مجازند.</value>
+  </data>
+  <data name="OutboundExeFilter" xml:space="preserve">
+    <value>برنامه‌ها (*.exe)|*.exe</value>
+  </data>
+  <data name="OutboundAllowConfirm" xml:space="preserve">
+    <value>این برنامه اجازه اتصال به اینترنت داشته باشد؟
+
+{0}</value>
+  </data>
+  <data name="OutboundWarnScriptHost" xml:space="preserve">
+    <value>هشدار: میزبان‌های اسکریپت و میزبان‌های سیستمی کد دیگری را اجرا می‌کنند. اجازه دادن به آن‌ها به اسکریپت‌ها و بدافزار امکان اتصال از طریقشان را می‌دهد.</value>
+  </data>
+  <data name="OutboundWarnUnsigned" xml:space="preserve">
+    <value>هشدار: این برنامه در پوشه‌ای است که حساب کاربری شما می‌تواند در آن بنویسد و امضای معتبر ندارد. بدافزار می‌تواند جایگزینش کند.</value>
+  </data>
+  <data name="OutboundWarnVersioned" xml:space="preserve">
+    <value>هشدار: این مسیر شامل شماره نسخه است. قانون پس از به‌روزرسانی برنامه دیگر تطبیق نمی‌کند.</value>
+  </data>
+  <data name="OutboundRefuseOff" xml:space="preserve">
+    <value>روشن کردن ممکن نیست: Windows Firewall دست‌کم برای یک پروفایل شبکه خاموش است.</value>
+  </data>
+  <data name="OutboundRefuseLocalRules" xml:space="preserve">
+    <value>روشن کردن ممکن نیست: سیاستی باعث می‌شود Windows Firewall قانون‌های محلی را نادیده بگیرد، پس قانون‌های اجازه اعمال نمی‌شوند.</value>
+  </data>
+  <data name="OutboundRefusePolicy" xml:space="preserve">
+    <value>روشن کردن ممکن نیست: Windows Firewall در این رایانه با سیاست گروهی مدیریت می‌شود.</value>
+  </data>
+  <data name="OutboundRefuseThirdParty" xml:space="preserve">
+    <value>روشن کردن ممکن نیست: دیوار آتش دیگری ثبت شده است ({0}). هر بار فقط از یک مدیر دیوار آتش استفاده کنید.</value>
+  </data>
+  <data name="OutboundAlreadyBlocked" xml:space="preserve">
+    <value>اتصال‌های خروجی از قبل با تنظیم دیگری مسدودند. TweakHub انسدادی را که خودش تنظیم نکرده بر عهده نمی‌گیرد.</value>
+  </data>
+  <data name="OutboundOnlyLocalExe" xml:space="preserve">
+    <value>یک فایل برنامه (‎.exe) روی درایو محلی انتخاب کنید.</value>
+  </data>
+  <data name="TabBrowsers" xml:space="preserve">
+    <value>مرورگرها</value>
+  </data>
+  <data name="BrowsersTitle" xml:space="preserve">
+    <value>مقاوم‌سازی مرورگر</value>
+  </data>
+  <data name="BrowsersDescription" xml:space="preserve">
+    <value>افزونه‌ها و تنظیمات پیشنهادی برای مرورگرهای این رایانه.
+• از هر تغییر پشتیبان گرفته می‌شود و همین‌جا قابل واگرد است.
+• وقتی تغییری به راه‌اندازی مجدد مرورگر نیاز داشته باشد، نماد راه‌اندازی مجدد کنارش دیده می‌شود.</value>
+  </data>
+  <data name="BrowsersNone" xml:space="preserve">
+    <value>مرورگر Chromium پیدا نشد (Chrome، Edge، Brave، Vivaldi، Chromium).</value>
+  </data>
+  <data name="BrowsersExtensionsNote" xml:space="preserve">
+    <value>«نصب» افزونه را از فروشگاه مرورگر اضافه و روشن نگه می‌دارد: مرورگر پیام «Managed by your organization» را نشان می‌دهد. «غیرفعال کردن» یکی را با سیاست مرورگر خاموش می‌کند. «حذف نصب» آن‌هایی را که TweakHub نصب کرده برمی‌دارد؛ برای بقیه شما را به مرورگر می‌برد.</value>
+  </data>
+  <data name="BrowserExtInstall" xml:space="preserve">
+    <value>نصب</value>
+  </data>
+  <data name="BrowserExtStore" xml:space="preserve">
+    <value>صفحه فروشگاه</value>
+  </data>
+  <data name="BrowserExtProject" xml:space="preserve">
+    <value>صفحه پروژه</value>
+  </data>
+  <data name="BrowserExtByTweakHub" xml:space="preserve">
+    <value>نصب‌شده توسط TweakHub</value>
+  </data>
+  <data name="BrowserExtElsewhere" xml:space="preserve">
+    <value>نصب‌شده با سیاستی دیگر</value>
+  </data>
+  <data name="BrowserManualInstall" xml:space="preserve">
+    <value>این مرورگر نمی‌تواند از به‌روزرسان Chrome Web Store استفاده کند: افزونه‌ها را دستی از صفحه پروژه نصب کنید.</value>
+  </data>
+  <data name="BrowserInstallConfirm" xml:space="preserve">
+    <value>{0} در {1} نصب شود؟
+
+TweakHub این مقدار سیاست را اضافه می‌کند:
+{2}
+
+مرورگر پیام «Managed by your organization» را نشان می‌دهد و افزونه را در اجرای بعدی نصب می‌کند. برای واگرد، همین‌جا حذفش کنید.</value>
+  </data>
+  <data name="BrowserRemoveConfirm" xml:space="preserve">
+    <value>{0} از {1} حذف شود؟ TweakHub مقدار سیاستی را که افزوده حذف می‌کند و مرورگر افزونه را در اجرای بعدی حذف نصب می‌کند.</value>
+  </data>
+  <data name="BrowserActionFailed" xml:space="preserve">
+    <value>تغییر اعمال نشد. شاید درخواست مدیر لغو شده یا مقدار بیرون از TweakHub تغییر کرده است.</value>
+  </data>
+  <data name="BrowserPoliciesTitle" xml:space="preserve">
+    <value>سیاست‌های مرورگر</value>
+  </data>
+  <data name="BrowserPolicyApplied" xml:space="preserve">
+    <value>اعمال شد</value>
+  </data>
+  <data name="BrowserPolicyNotApplied" xml:space="preserve">
+    <value>اعمال‌نشده</value>
+  </data>
+  <data name="BrowserPolicyPartial" xml:space="preserve">
+    <value>تا حدی اعمال شده</value>
+  </data>
+  <data name="BrowserPolicyConfirm" xml:space="preserve">
+    <value>{0}
+
+این مقادیر نوشته می‌شوند. برای اعمال، مرورگر را دوباره راه‌اندازی کنید.
+{1}</value>
+  </data>
+  <data name="BrowserSettingsTitle" xml:space="preserve">
+    <value>تنظیمات</value>
+  </data>
+  <data name="BrowserSettingsDescription" xml:space="preserve">
+    <value>هر تنظیم را روشن یا خاموش کنید، یا از یک پیش‌تنظیم شروع کنید؛ برای دیدن کارکرد هر ردیف جزئیاتش را باز کنید.
+برای ساخت پیش‌تنظیم خودتان، تنظیمات و افزونه‌ها را ستاره‌دار کنید، یا با «ذخیره انتخاب» آنچه روشن است بیفزایید. «اعمال» همه را با یک کلیک روشن می‌کند، حتی روی رایانه تازه پس از ورود پروفایل. «بازیابی همه» تنظیمات را واگرد می‌کند؛ افزونه‌ها دکمه «حذف» خود را دارند.</value>
+  </data>
+  <data name="BrowserPresetLabel" xml:space="preserve">
+    <value>پیش‌تنظیم‌ها روی تنظیمات و افزونه‌های زیر اعمال می‌شوند. فعلی: {0}</value>
+  </data>
+  <data name="BrowserPreset_privacy" xml:space="preserve">
+    <value>حریم خصوصی</value>
+  </data>
+  <data name="BrowserPreset_performance" xml:space="preserve">
+    <value>عملکرد</value>
+  </data>
+  <data name="BrowserPreset_security" xml:space="preserve">
+    <value>امنیت</value>
+  </data>
+  <data name="BrowserPresetCustom" xml:space="preserve">
+    <value>سفارشی</value>
+  </data>
+  <data name="BrowserPresetNone" xml:space="preserve">
+    <value>هیچ‌کدام</value>
+  </data>
+  <data name="BrowserRestoreAll" xml:space="preserve">
+    <value>بازیابی همه</value>
+  </data>
+  <data name="BrowserCategory_privacy" xml:space="preserve">
+    <value>حریم خصوصی</value>
+  </data>
+  <data name="BrowserCategory_ai" xml:space="preserve">
+    <value>هوش مصنوعی</value>
+  </data>
+  <data name="BrowserCategory_performance" xml:space="preserve">
+    <value>عملکرد</value>
+  </data>
+  <data name="BrowserCategory_security" xml:space="preserve">
+    <value>امنیت</value>
+  </data>
+  <data name="BrowserSettingApplyConfirm" xml:space="preserve">
+    <value>{0}
+
+این تغییرات انجام می‌شود و مقادیر اصلی برای بازیابی ذخیره می‌شوند:
+{1}</value>
+  </data>
+  <data name="BrowserSettingRestoreConfirm" xml:space="preserve">
+    <value>{0}
+
+مقادیری که TweakHub تغییر داده به حالت قبل برمی‌گردند. مقادیر تنظیم‌شده توسط دیگران دست‌نخورده می‌مانند.
+{1}</value>
+  </data>
+  <data name="BrowserFlagPreview" xml:space="preserve">
+    <value>‏Flag {0} = Enabled ({1})</value>
+  </data>
+  <data name="BrowserCloseFirst" xml:space="preserve">
+    <value>{0} را ببندید و دوباره تلاش کنید: مرورگر هنگام خروج فایل تنظیماتش را بازنویسی می‌کند.</value>
+  </data>
+  <data name="BrowserLegacyDescription" xml:space="preserve">
+    <value>گروه‌هایی که با TweakHub 1.10 یا 1.11 اعمال شده‌اند. اینجا بازیابی‌شان کنید، یا تنظیمات تکی بالا را که همان مقادیر را پوشش می‌دهند خاموش کنید.</value>
+  </data>
+  <data name="BrowserOpenPolicies" xml:space="preserve">
+    <value>صفحه سیاست‌ها</value>
+  </data>
+  <data name="BrowserOpenFlags" xml:space="preserve">
+    <value>صفحه Flags</value>
+  </data>
+  <data name="BrowserSetting_third_party_cookies" xml:space="preserve">
+    <value>مسدود کردن کوکی‌های شخص ثالث</value>
+  </data>
+  <data name="BrowserSetting_third_party_cookies_Desc" xml:space="preserve">
+    <value>سایت‌ها نمی‌توانند با کوکی‌های دامنه‌های دیگر شما را دنبال کنند. برخی ورودهای جاسازی‌شده از سایت دیگر ممکن است از کار بیفتند.</value>
+  </data>
+  <data name="BrowserSetting_url_data_collection" xml:space="preserve">
+    <value>بدون گردآوری ناشناس نشانی‌های بازدیدشده</value>
+  </data>
+  <data name="BrowserSetting_url_data_collection_Desc" xml:space="preserve">
+    <value>مرورگرهای مبتنی بر Chrome دیگر نشانی صفحه‌های بازدیدشده را برای بهبود جست‌وجو و مرور نمی‌فرستند.</value>
+  </data>
+  <data name="BrowserSetting_domain_reliability" xml:space="preserve">
+    <value>بدون گزارش‌های Domain Reliability</value>
+  </data>
+  <data name="BrowserSetting_domain_reliability_Desc" xml:space="preserve">
+    <value>سرویسی پنهان که گزارش خطاهای شبکه را همراه سایت‌های بازدیدشده برای Google می‌فرستد. هیچ تنظیمی در مرورگر خاموشش نمی‌کند.</value>
+  </data>
+  <data name="BrowserSetting_cloud_spellcheck" xml:space="preserve">
+    <value>غلط‌یابی فقط در همین رایانه</value>
+  </data>
+  <data name="BrowserSetting_cloud_spellcheck_Desc" xml:space="preserve">
+    <value>متنی که می‌نویسید دیگر به سرویس غلط‌یابی Google فرستاده نمی‌شود؛ واژه‌نامه داخلی همچنان کار می‌کند.</value>
+  </data>
+  <data name="BrowserSetting_feedback_surveys" xml:space="preserve">
+    <value>بدون نظرسنجی بازخورد</value>
+  </data>
+  <data name="BrowserSetting_feedback_surveys_Desc" xml:space="preserve">
+    <value>‏Chrome دیگر نظرسنجی درون مرورگر، از جمله نظرسنجی‌های Safe Browsing، نشان نمی‌دهد.</value>
+  </data>
+  <data name="BrowserSetting_error_page_service" xml:space="preserve">
+    <value>صفحه‌های خطا بدون سرویس وب</value>
+  </data>
+  <data name="BrowserSetting_error_page_service_Desc" xml:space="preserve">
+    <value>وقتی صفحه‌ای باز نمی‌شود، نشانی برای پیشنهاد صفحه‌های مشابه به Google یا Microsoft فرستاده نمی‌شود.</value>
+  </data>
+  <data name="BrowserSetting_browser_telemetry" xml:space="preserve">
+    <value>خاموش کردن تله‌متری مرورگر</value>
+  </data>
+  <data name="BrowserSetting_browser_telemetry_Desc" xml:space="preserve">
+    <value>آمار استفاده در Brave ‏(P3A، پینگ آمار)، داده‌های تشخیصی در Edge و تله‌متری و مطالعات در Firefox را خاموش می‌کند. Chrome این سیاست را در رایانه مدیریت‌نشده نمی‌پذیرد.</value>
+  </data>
+  <data name="BrowserSetting_network_prediction" xml:space="preserve">
+    <value>بدون پیش‌بارگذاری صفحه‌ها</value>
+  </data>
+  <data name="BrowserSetting_network_prediction_Desc" xml:space="preserve">
+    <value>مرورگر دیگر پیش از کلیک شما صفحه بارگذاری و نشانی جست‌وجو نمی‌کند. داده کمتری به سایت‌هایی می‌رود که هرگز باز نمی‌کنید؛ کلیک ممکن است کمی کندتر حس شود.</value>
+  </data>
+  <data name="BrowserSetting_webrtc_local_ip" xml:space="preserve">
+    <value>فاش نکردن IP محلی از طریق WebRTC</value>
+  </data>
+  <data name="BrowserSetting_webrtc_local_ip_Desc" xml:space="preserve">
+    <value>سایت‌هایی که از WebRTC (تماس تصویری) استفاده می‌کنند فقط نشانی عمومی شما را می‌بینند، نه نشانی شبکه خانگی.</value>
+  </data>
+  <data name="BrowserSetting_search_suggestions" xml:space="preserve">
+    <value>بدون پیشنهاد جست‌وجو هنگام تایپ</value>
+  </data>
+  <data name="BrowserSetting_search_suggestions_Desc" xml:space="preserve">
+    <value>آنچه در نوار نشانی می‌نویسید دیگر پیش از فشردن Enter به موتور جست‌وجو فرستاده نمی‌شود.</value>
+  </data>
+  <data name="BrowserSetting_chrome_variations" xml:space="preserve">
+    <value>آزمایش‌های Google: فقط اصلاحات حیاتی</value>
+  </data>
+  <data name="BrowserSetting_chrome_variations_Desc" xml:space="preserve">
+    <value>‏Chrome دیگر در آزمایش‌های میدانی Google روی کاربران شرکت نمی‌کند، اما اصلاحات حیاتی را که به همان روش می‌رسند دریافت می‌کند.</value>
+  </data>
+  <data name="BrowserSetting_edge_personalization" xml:space="preserve">
+    <value>‏Edge: بدون گزارش برای شخصی‌سازی</value>
+  </data>
+  <data name="BrowserSetting_edge_personalization_Desc" xml:space="preserve">
+    <value>‏Edge دیگر داده‌های مرور را برای شخصی‌سازی تبلیغات، اخبار و سرویس‌های دیگر به Microsoft نمی‌فرستد.</value>
+  </data>
+  <data name="BrowserSetting_edge_shopping" xml:space="preserve">
+    <value>‏Edge: بدون دستیار خرید</value>
+  </data>
+  <data name="BrowserSetting_edge_shopping_Desc" xml:space="preserve">
+    <value>هنگام خرید، مقایسه قیمت، کوپن یا پیشنهاد بازگشت وجه نشان داده نمی‌شود.</value>
+  </data>
+  <data name="BrowserSetting_edge_recommendations" xml:space="preserve">
+    <value>‏Edge: بدون توصیه‌ها، Spotlight یا Rewards</value>
+  </data>
+  <data name="BrowserSetting_edge_recommendations_Desc" xml:space="preserve">
+    <value>تبلیغات درون‌مرورگری Microsoft، پیشنهادهای Spotlight و دکمه Microsoft Rewards را پنهان می‌کند.</value>
+  </data>
+  <data name="BrowserSetting_edge_tracking_strict" xml:space="preserve">
+    <value>‏Edge: پیشگیری سخت‌گیرانه از ردیابی</value>
+  </data>
+  <data name="BrowserSetting_edge_tracking_strict_Desc" xml:space="preserve">
+    <value>بیشتر ردیاب‌ها را در سایت‌ها مسدود می‌کند. برخی صفحه‌ها، ویدیوها یا ورودها ممکن است تا مجاز کردن سایت کار نکنند.</value>
+  </data>
+  <data name="BrowserSetting_firefox_tracking_protection" xml:space="preserve">
+    <value>‏Firefox: محافظت ردیابی با cryptominer و fingerprinting</value>
+  </data>
+  <data name="BrowserSetting_firefox_tracking_protection_Desc" xml:space="preserve">
+    <value>محافظت ردیابی Firefox را روشن و اسکریپت‌های استخراج رمزارز و انگشت‌نگاری را هم مسدود می‌کند.</value>
+  </data>
+  <data name="BrowserSetting_firefox_messaging" xml:space="preserve">
+    <value>‏Firefox: بدون توصیه‌ها و راهنمای شروع</value>
+  </data>
+  <data name="BrowserSetting_firefox_messaging_Desc" xml:space="preserve">
+    <value>بدون توصیه افزونه و قابلیت، بدون بخش More from Mozilla و بدون راهنمای اجرای نخست.</value>
+  </data>
+  <data name="BrowserSetting_local_ai_model" xml:space="preserve">
+    <value>دانلود نکردن مدل هوش مصنوعی محلی</value>
+  </data>
+  <data name="BrowserSetting_local_ai_model_Desc" xml:space="preserve">
+    <value>‏Chrome و Edge دیگر مدل هوش مصنوعی روی دستگاه خود (Gemini Nano، حدود 4 GB) را دانلود نمی‌کنند و نسخه دانلودشده را حذف می‌کنند. قابلیت‌های وابسته به آن از کار می‌افتند.</value>
+  </data>
+  <data name="BrowserSetting_chrome_ai_features" xml:space="preserve">
+    <value>‏Chrome: بدون Gemini و قابلیت‌های هوش مصنوعی</value>
+  </data>
+  <data name="BrowserSetting_chrome_ai_features_Desc" xml:space="preserve">
+    <value>‏Gemini در Chrome، ‏AI Mode، ‏Help me write، ‏Tab compare و کمک هوش مصنوعی در DevTools را خاموش می‌کند.</value>
+  </data>
+  <data name="BrowserSetting_edge_copilot" xml:space="preserve">
+    <value>‏Edge: بدون نماد Copilot و نوار کناری</value>
+  </data>
+  <data name="BrowserSetting_edge_copilot_Desc" xml:space="preserve">
+    <value>دکمه Copilot و نوار کناری را پنهان می‌کند و بارگذاری برنامه‌هایش در پس‌زمینه هم متوقف می‌شود.</value>
+  </data>
+  <data name="BrowserSetting_brave_leo" xml:space="preserve">
+    <value>‏Brave: بدون Leo</value>
+  </data>
+  <data name="BrowserSetting_brave_leo_Desc" xml:space="preserve">
+    <value>‏Leo، دستیار هوش مصنوعی Brave، را خاموش می‌کند.</value>
+  </data>
+  <data name="BrowserSetting_firefox_ai" xml:space="preserve">
+    <value>‏Firefox: بدون قابلیت‌های هوش مصنوعی</value>
+  </data>
+  <data name="BrowserSetting_firefox_ai_Desc" xml:space="preserve">
+    <value>قابلیت‌های هوش مصنوعی مولد Firefox، مانند نوار کناری گفت‌وگو و پیش‌نمایش پیوند، را خاموش می‌کند.</value>
+  </data>
+  <data name="BrowserSetting_background_mode" xml:space="preserve">
+    <value>بدون فرایند پس‌زمینه پس از بستن</value>
+  </data>
+  <data name="BrowserSetting_background_mode_Desc" xml:space="preserve">
+    <value>با بستن آخرین پنجره، مرورگر واقعاً بسته می‌شود و در ناحیه اعلان نمی‌ماند.</value>
+  </data>
+  <data name="BrowserSetting_memory_saver" xml:space="preserve">
+    <value>روشن کردن Memory Saver</value>
+  </data>
+  <data name="BrowserSetting_memory_saver_Desc" xml:space="preserve">
+    <value>زبانه‌هایی که مدتی استفاده نکرده‌اید برای آزاد کردن حافظه تخلیه و هنگام باز کردن دوباره بارگذاری می‌شوند.</value>
+  </data>
+  <data name="BrowserSetting_edge_startup_boost" xml:space="preserve">
+    <value>‏Edge: بدون Startup boost</value>
+  </data>
+  <data name="BrowserSetting_edge_startup_boost_Desc" xml:space="preserve">
+    <value>‏Edge دیگر با Windows شروع نمی‌شود و برای سریع‌تر باز شدن فرایندها را در حال اجرا نگه نمی‌دارد.</value>
+  </data>
+  <data name="BrowserSetting_edge_sleeping_tabs" xml:space="preserve">
+    <value>‏Edge: خواباندن زبانه‌ها</value>
+  </data>
+  <data name="BrowserSetting_edge_sleeping_tabs_Desc" xml:space="preserve">
+    <value>زبانه‌های غیرفعال برای صرفه‌جویی در حافظه و CPU به خواب می‌روند.</value>
+  </data>
+  <data name="BrowserSetting_edge_news_feed" xml:space="preserve">
+    <value>‏Edge: زبانه تازه بدون فید خبر</value>
+  </data>
+  <data name="BrowserSetting_edge_news_feed_Desc" xml:space="preserve">
+    <value>صفحه زبانه تازه دیگر اخبار، تبلیغات و ابزارک‌های Microsoft Start را بارگذاری نمی‌کند.</value>
+  </data>
+  <data name="BrowserSetting_brave_extras" xml:space="preserve">
+    <value>‏Brave: بدون Rewards، ‏Wallet، ‏VPN و News</value>
+  </data>
+  <data name="BrowserSetting_brave_extras_Desc" xml:space="preserve">
+    <value>سرویس‌های داخلی رمزارز، VPN و خبر Brave را خاموش می‌کند و کار پس‌زمینه‌شان هم متوقف می‌شود.</value>
+  </data>
+  <data name="BrowserSetting_parallel_downloads" xml:space="preserve">
+    <value>دانلود موازی</value>
+  </data>
+  <data name="BrowserSetting_parallel_downloads_Desc" xml:space="preserve">
+    <value>فایل‌های بزرگ با چند اتصال هم‌زمان دانلود می‌شوند که اغلب سریع‌تر است. پیش از تغییر، مرورگر را ببندید.</value>
+  </data>
+  <data name="BrowserSetting_dns_over_https" xml:space="preserve">
+    <value>‏DNS over HTTPS (خودکار)</value>
+  </data>
+  <data name="BrowserSetting_dns_over_https_Desc" xml:space="preserve">
+    <value>وقتی ارائه‌دهنده DNS پشتیبانی کند، جست‌وجوی نشانی سایت‌ها رمزگذاری می‌شود و در غیر این صورت جست‌وجوی عادی انجام می‌شود.</value>
+  </data>
+  <data name="BrowserSetting_https_upgrades" xml:space="preserve">
+    <value>رفتن به HTTPS در صورت امکان</value>
+  </data>
+  <data name="BrowserSetting_https_upgrades_Desc" xml:space="preserve">
+    <value>پیوندهای صفحه‌های http://‎ در صورت پشتیبانی سایت با HTTPS باز می‌شوند.</value>
+  </data>
+  <data name="BrowserSetting_https_only_balanced" xml:space="preserve">
+    <value>هشدار پیش از سایت‌های فقط HTTP</value>
+  </data>
+  <data name="BrowserSetting_https_only_balanced_Desc" xml:space="preserve">
+    <value>حالت HTTPS-Only متعادل: مرورگر پیش از باز کردن سایتی که هیچ HTTPS ندارد هشدار می‌دهد.</value>
+  </data>
+  <data name="BrowserSetting_block_external_extensions" xml:space="preserve">
+    <value>مسدود کردن افزونه‌های نصب‌شده توسط برنامه‌های دیگر</value>
+  </data>
+  <data name="BrowserSetting_block_external_extensions_Desc" xml:space="preserve">
+    <value>نرم‌افزارهای دیگر دیگر نمی‌توانند بی‌خبر افزونه به مرورگر اضافه کنند.</value>
+  </data>
+  <data name="BrowserSetting_password_leak" xml:space="preserve">
+    <value>بررسی گذرواژه‌های لورفته</value>
+  </data>
+  <data name="BrowserSetting_password_leak_Desc" xml:space="preserve">
+    <value>گذرواژه‌های ذخیره‌شده با نشت‌های داده شناخته‌شده مقایسه می‌شوند (بررسی گذرواژه Chrome، ‏Password Monitor در Edge).</value>
+  </data>
+  <data name="BrowserSetting_edge_typosquatting" xml:space="preserve">
+    <value>‏Edge: محافظت در برابر غلط تایپی نشانی</value>
+  </data>
+  <data name="BrowserSetting_edge_typosquatting_Desc" xml:space="preserve">
+    <value>‏Edge وقتی نشانی سایتی پرطرفدار را اشتباه بنویسید و به سایت مشابه برسید هشدار می‌دهد.</value>
+  </data>
+  <data name="BrowserSetting_download_restrictions" xml:space="preserve">
+    <value>مسدود کردن دانلودهای مخرب</value>
+  </data>
+  <data name="BrowserSetting_download_restrictions_Desc" xml:space="preserve">
+    <value>دانلودهایی که Safe Browsing یا SmartScreen بدافزار تشخیص دهند مسدود می‌شوند، نه فقط هشدار داده شوند.</value>
+  </data>
+  <data name="BrowserSetting_enhanced_safe_browsing" xml:space="preserve">
+    <value>‏Safe Browsing پیشرفته</value>
+  </data>
+  <data name="BrowserSetting_enhanced_safe_browsing_Desc" xml:space="preserve">
+    <value>محافظت قوی‌تر و بلادرنگ در برابر فیشینگ و بدافزار. داده‌های مرور بیشتری برای Google می‌فرستد.</value>
+  </data>
+  <data name="BrowserSetting_block_device_apis" xml:space="preserve">
+    <value>سایت‌ها نمی‌توانند دستگاه‌های USB، سریال، HID یا Bluetooth بخواهند</value>
+  </data>
+  <data name="BrowserSetting_block_device_apis_Desc" xml:space="preserve">
+    <value>سایت‌ها دیگر نمی‌توانند دسترسی به دستگاه‌های متصل درخواست کنند. ابزارهای پیکربندی تحت وب برای ماوس، صفحه‌کلید و دسته بازی از کار می‌افتند.</value>
+  </data>
+  <data name="BrowserSetting_strict_origin_isolation" xml:space="preserve">
+    <value>جداسازی سخت‌گیرانه مبدأ</value>
+  </data>
+  <data name="BrowserSetting_strict_origin_isolation_Desc" xml:space="preserve">
+    <value>هر مبدأ سایت فرایند خود را می‌گیرد که سدی قوی‌تر در برابر حمله‌های کانال جانبی است. حافظه بیشتری مصرف می‌کند. پیش از تغییر، مرورگر را ببندید.</value>
+  </data>
+  <data name="BrowserSettingBrowsers" xml:space="preserve">
+    <value>مرورگرها: {0}</value>
+  </data>
+  <data name="BrowserSettingNotInstalled" xml:space="preserve">
+    <value>{0} (نصب نشده)</value>
+  </data>
+  <data name="BrowserSettingNoBrowser" xml:space="preserve">
+    <value>در دسترس نیست: هیچ‌یک از این مرورگرها نصب نیست ({0}).</value>
+  </data>
+  <data name="BrowserSettingFlagNote" xml:space="preserve">
+    <value>‏Flag آزمایشی: در فایل تنظیمات خود مرورگر نوشته می‌شود، پس اول باید مرورگر بسته شود.</value>
+  </data>
+  <data name="BrowserSettingRestartNote" xml:space="preserve">
+    <value>پس از راه‌اندازی مجدد مرورگر اثر می‌کند.</value>
+  </data>
+  <data name="BrowserSettingDetails" xml:space="preserve">
+    <value>نمایش جزئیات</value>
+  </data>
+  <data name="BrowserSettingLocked" xml:space="preserve">
+    <value>بیرون از TweakHub تنظیم شده. برای مدیریت در اینجا کلیک کنید.</value>
+  </data>
+  <data name="BrowserRestartButton" xml:space="preserve">
+    <value>راه‌اندازی مجدد {0}</value>
+  </data>
+  <data name="BrowserRestartHint" xml:space="preserve">
+    <value>برای اعمال این تغییر {0} را دوباره راه‌اندازی کنید</value>
+  </data>
+  <data name="BrowserRestartConfirm" xml:space="preserve">
+    <value>{0} برای اعمال تغییرات بسته و دوباره باز می‌شود. زبانه‌های باز فعلی دوباره باز شوند؟</value>
+  </data>
+  <data name="BrowserRestartKeepTabs" xml:space="preserve">
+    <value>راه‌اندازی مجدد و باز کردن زبانه‌ها</value>
+  </data>
+  <data name="BrowserRestartNoTabs" xml:space="preserve">
+    <value>راه‌اندازی مجدد بدون زبانه‌ها</value>
+  </data>
+  <data name="BrowserRestartFirefox" xml:space="preserve">
+    <value>‏Firefox برای اعمال تغییرات بسته و دوباره باز می‌شود. زبانه‌هایتان را فقط وقتی باز می‌کند که «Open previous windows and tabs» در تنظیماتش روشن باشد.</value>
+  </data>
+  <data name="BrowserRestartFailed" xml:space="preserve">
+    <value>{0} بسته نشد. خودتان ببندید و دوباره بازش کنید.</value>
+  </data>
+  <data name="BrowserExtensionsTitle" xml:space="preserve">
+    <value>افزونه‌ها</value>
+  </data>
+  <data name="BrowserExtInstalled" xml:space="preserve">
+    <value>نصب‌شده</value>
+  </data>
+  <data name="BrowserExtAvailable" xml:space="preserve">
+    <value>پیشنهادی، نصب نشده</value>
+  </data>
+  <data name="BrowserSaveSelection" xml:space="preserve">
+    <value>ذخیره انتخاب</value>
+  </data>
+  <data name="BrowserMyPreset" xml:space="preserve">
+    <value>پیش‌تنظیم من</value>
+  </data>
+  <data name="BrowserInPreset" xml:space="preserve">
+    <value>افزودن به پیش‌تنظیم من یا حذف از آن</value>
+  </data>
+  <data name="BrowserApplyHint" xml:space="preserve">
+    <value>اعمال پیش‌تنظیم من: تنظیمات ستاره‌دار را روشن و افزونه‌های ستاره‌دار را نصب می‌کند.</value>
+  </data>
+  <data name="BrowserSaveHint" xml:space="preserve">
+    <value>هر چه در این رایانه روشن یا نصب است به پیش‌تنظیم من افزوده شود.</value>
+  </data>
+  <data name="BrowserSettingRelock" xml:space="preserve">
+    <value>قفل باز: TweakHub می‌تواند تغییرش دهد. برای قفل دوباره کلیک کنید.</value>
+  </data>
+  <data name="BrowserPresetsLabel" xml:space="preserve">
+    <value>پیش‌تنظیم‌ها</value>
+  </data>
+  <data name="BrowserPresetHint" xml:space="preserve">
+    <value>{0} تنظیم را روشن می‌کند. نصب: {1}</value>
+  </data>
+  <data name="BrowserExtDisable" xml:space="preserve">
+    <value>غیرفعال کردن</value>
+  </data>
+  <data name="BrowserExtEnable" xml:space="preserve">
+    <value>فعال‌سازی</value>
+  </data>
+  <data name="BrowserExtUninstall" xml:space="preserve">
+    <value>حذف نصب</value>
+  </data>
+  <data name="BrowserExtDisabled" xml:space="preserve">
+    <value>غیرفعال‌شده توسط TweakHub</value>
+  </data>
+  <data name="BrowserExtBlockedElsewhere" xml:space="preserve">
+    <value>مسدودشده با سیاستی دیگر</value>
+  </data>
+  <data name="BrowserExtensionsPage" xml:space="preserve">
+    <value>صفحه افزونه‌ها</value>
+  </data>
+  <data name="BrowserOpenBrowser" xml:space="preserve">
+    <value>باز کردن {0}</value>
+  </data>
+  <data name="BrowserPasteAddress" xml:space="preserve">
+    <value>{0} اجازه نمی‌دهد برنامه‌های دیگر این صفحه را باز کنند.
+
+نشانی از قبل کپی شده. {0} را باز کنید، روی نوار نشانی کلیک کنید، Ctrl+V و سپس Enter را بزنید.</value>
+  </data>
+  <data name="BrowserDisableConfirm" xml:space="preserve">
+    <value>{0} در {1} غیرفعال شود؟ سیاست مرورگر خاموشش می‌کند؛ «فعال کردن» در اینجا دوباره روشنش می‌کند.
+
+{2}</value>
+  </data>
+  <data name="BrowserUninstallConfirm" xml:space="preserve">
+    <value>{0} توسط TweakHub نصب نشده، پس {1} باید حذفش کند: از دکمه صفحه فروشگاه آن یا صفحه افزونه‌ها استفاده کنید.</value>
+  </data>
+  <data name="GamingSetup" xml:space="preserve">
+    <value>راه‌اندازی بازی</value>
+  </data>
+  <data name="GamingSetupHint" xml:space="preserve">
+    <value>فهرستی کوتاه و ثابت از سرویس‌های پس‌زمینه، برنامه‌های راه‌اندازی و وظایف را خاموش کنید. چیزی حذف نمی‌شود و «بازیابی» آن را واگرد می‌کند.</value>
+  </data>
+  <data name="GamingRestore" xml:space="preserve">
+    <value>بازیابی راه‌اندازی بازی</value>
+  </data>
+  <data name="GamingPreviewTitle" xml:space="preserve">
+    <value>راه‌اندازی بازی</value>
+  </data>
+  <data name="GamingPreviewMessage" xml:space="preserve">
+    <value>آنچه باید خاموش شود علامت بزنید. چیزی حذف نصب نمی‌شود و «بازیابی» همه را برمی‌گرداند. تعداد فرایندهایی که بعداً نشان داده می‌شود فقط مشاهده است، نه وعده عملکرد بیشتر.</value>
+  </data>
+  <data name="GamingPreviewElevation" xml:space="preserve">
+    <value>‏Windows یک بار دسترسی مدیر می‌خواهد.</value>
+  </data>
+  <data name="GamingResultTitle" xml:space="preserve">
+    <value>نتیجه راه‌اندازی بازی</value>
+  </data>
+  <data name="GamingRestoreTitle" xml:space="preserve">
+    <value>بازیابی راه‌اندازی بازی</value>
+  </data>
+  <data name="GamingRestoreConfirm" xml:space="preserve">
+    <value>تنظیمات راه‌اندازی که «راه‌اندازی بازی» تغییر داده برگردانده شوند؟ هر چه خودتان پس از آن تغییر داده‌اید دست‌نخورده می‌ماند.</value>
+  </data>
+  <data name="GamingNothingToDo" xml:space="preserve">
+    <value>اکنون چیزی برای تغییر نیست:</value>
+  </data>
+  <data name="GamingProcesses" xml:space="preserve">
+    <value>فرایندهای در حال اجرا: {0} پیش، {1} پس (فقط مشاهده).</value>
+  </data>
+  <data name="GamingDeferred" xml:space="preserve">
+    <value>{0} تغییر پس از خروج از حساب یا راه‌اندازی مجدد اثر می‌کند.</value>
+  </data>
+  <data name="GamingOutcomeStoppedNow" xml:space="preserve">
+    <value>{0}: خاموش و همین حالا متوقف شد</value>
+  </data>
+  <data name="GamingOutcomeStartupChanged" xml:space="preserve">
+    <value>{0}: از ورود یا راه‌اندازی مجدد بعدی خاموش است</value>
+  </data>
+  <data name="GamingOutcomeAlreadyConfigured" xml:space="preserve">
+    <value>{0}: از قبل خاموش</value>
+  </data>
+  <data name="GamingOutcomeSkipped" xml:space="preserve">
+    <value>{0}: رد شد</value>
+  </data>
+  <data name="GamingOutcomeFailed" xml:space="preserve">
+    <value>{0}: ناموفق</value>
+  </data>
+  <data name="GamingOutcomeRestored" xml:space="preserve">
+    <value>{0}: بازیابی شد</value>
+  </data>
+  <data name="GamingOutcomeAlreadyRestored" xml:space="preserve">
+    <value>{0}: از قبل مانند پیش است</value>
+  </data>
+  <data name="GamingOutcomeConflict" xml:space="preserve">
+    <value>{0}: دست‌نخورده ماند، پس از «راه‌اندازی بازی» تغییر کرده است</value>
+  </data>
+  <data name="GamingReasonNotFound" xml:space="preserve">
+    <value>پیدا نشد</value>
+  </data>
+  <data name="GamingReasonUnverified" xml:space="preserve">
+    <value>برنامه مورد انتظار بودنش تأیید نشد</value>
+  </data>
+  <data name="GamingReasonManagedElsewhere" xml:space="preserve">
+    <value>در «نگهداری» یا «راه‌اندازی» مدیریت می‌شود</value>
+  </data>
+  <data name="GamingReasonChanged" xml:space="preserve">
+    <value>از زمان پیش‌نمایش تغییر کرده است</value>
+  </data>
+  <data name="GamingReasonOtherAccount" xml:space="preserve">
+    <value>متعلق به حساب دیگری است</value>
+  </data>
+  <data name="GamingReasonDependentsRunning" xml:space="preserve">
+    <value>سرویس‌های در حال اجرای دیگر به آن وابسته‌اند</value>
+  </data>
+  <data name="GamingReasonFeatureInUse" xml:space="preserve">
+    <value>این قابلیت در حال استفاده است</value>
+  </data>
+  <data name="GamingReasonUnknown" xml:space="preserve">
+    <value>وضعیت غیرمنتظره</value>
+  </data>
+  <data name="GamingReasonStartFailed" xml:space="preserve">
+    <value>دوباره راه نیفتاد</value>
+  </data>
+  <data name="GamingItemMapsBroker" xml:space="preserve">
+    <value>سرویس نقشه‌های آفلاین</value>
+  </data>
+  <data name="GamingItemPcaSvc" xml:space="preserve">
+    <value>‏Program Compatibility Assistant</value>
+  </data>
+  <data name="GamingItemRetailDemo" xml:space="preserve">
+    <value>سرویس نسخه نمایشی فروشگاه</value>
+  </data>
+  <data name="GamingItemDiscord" xml:space="preserve">
+    <value>‏Discord هنگام ورود</value>
+  </data>
+  <data name="GamingItemSteam" xml:space="preserve">
+    <value>‏Steam هنگام ورود</value>
+  </data>
+  <data name="GamingItemEpicGamesLauncher" xml:space="preserve">
+    <value>‏Epic Games Launcher هنگام ورود</value>
+  </data>
+  <data name="GamingItemEdgeAutoLaunch" xml:space="preserve">
+    <value>شروع پس‌زمینه Edge هنگام ورود</value>
+  </data>
+  <data name="GamingItemCeipConsolidator" xml:space="preserve">
+    <value>وظیفه Customer Experience Improvement</value>
+  </data>
+  <data name="GamingItemFeedbackDmClient" xml:space="preserve">
+    <value>وظیفه نظرسنجی بازخورد</value>
+  </data>
+  <data name="GamingItemFeedbackDmClientScenario" xml:space="preserve">
+    <value>وظیفه دانلود نظرسنجی بازخورد</value>
+  </data>
+  <data name="GamingItemChromePehDaily" xml:space="preserve">
+    <value>وظیفه کمکی Chrome (روزانه)</value>
+  </data>
+  <data name="GamingItemChromePehMetrics" xml:space="preserve">
+    <value>وظیفه کمکی Chrome (سنجه‌ها)</value>
+  </data>
+  <data name="GamingImpactMapsBroker" xml:space="preserve">
+    <value>نقشه‌های آفلاین دانلودشده دیگر در پس‌زمینه به‌روز نمی‌شوند.</value>
+  </data>
+  <data name="GamingImpactPcaSvc" xml:space="preserve">
+    <value>‏Windows دیگر اصلاحات سازگاری برای برنامه‌های قدیمی پیشنهاد نمی‌دهد.</value>
+  </data>
+  <data name="GamingImpactRetailDemo" xml:space="preserve">
+    <value>در رایانه معمولی هیچ: فقط به حالت نمایشی فروشگاه خدمت می‌کند.</value>
+  </data>
+  <data name="GamingImpactDiscord" xml:space="preserve">
+    <value>‏Discord دیگر هنگام ورود باز نمی‌شود؛ هر وقت لازم بود خودتان اجرایش کنید.</value>
+  </data>
+  <data name="GamingImpactSteam" xml:space="preserve">
+    <value>‏Steam دیگر هنگام ورود باز نمی‌شود؛ دانلودها تا اجرای آن منتظر می‌مانند.</value>
+  </data>
+  <data name="GamingImpactEpicGamesLauncher" xml:space="preserve">
+    <value>‏Epic Games Launcher دیگر هنگام ورود باز نمی‌شود؛ به‌روزرسانی‌ها تا اجرای آن منتظر می‌مانند.</value>
+  </data>
+  <data name="GamingImpactEdgeAutoLaunch" xml:space="preserve">
+    <value>‏Edge دیگر در پس‌زمینه پیش‌بارگذاری نمی‌شود؛ ممکن است کمی کندتر باز شود.</value>
+  </data>
+  <data name="GamingImpactCeipConsolidator" xml:space="preserve">
+    <value>‏Windows دیگر آمار استفاده را از این وظیفه نمی‌فرستد.</value>
+  </data>
+  <data name="GamingImpactFeedbackDmClient" xml:space="preserve">
+    <value>‏Windows دیگر نظرسنجی بازخورد آماده نمی‌کند.</value>
+  </data>
+  <data name="GamingImpactFeedbackDmClientScenario" xml:space="preserve">
+    <value>‏Windows دیگر محتوای نظرسنجی بازخورد دانلود نمی‌کند.</value>
+  </data>
+  <data name="GamingImpactChromePehDaily" xml:space="preserve">
+    <value>کمک‌برنامه Chrome دیگر بررسی روزانه‌اش را اجرا نمی‌کند.</value>
+  </data>
+  <data name="GamingImpactChromePehMetrics" xml:space="preserve">
+    <value>کمک‌برنامه Chrome دیگر سنجه‌های استفاده‌اش را نمی‌فرستد.</value>
+  </data>
+</root>

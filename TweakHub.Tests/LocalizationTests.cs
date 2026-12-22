@@ -46,7 +46,9 @@ public class LocalizationTests
             Assert.That(Placeholders(translated[key]), Is.EquivalentTo(Placeholders(neutral[key])), $"Placeholder mismatch for {domain}:{key} ({culture})");
             Assert.That(translated[key].Count(character => character == '|'), Is.EqualTo(neutral[key].Count(character => character == '|')), $"File-filter separator mismatch for {domain}:{key} ({culture})");
             // Machine-translated text tends to carry zero-width spaces, and a space after 。 shows up as a gap in CJK text.
-            Assert.That(translated[key], Does.Not.Match("[​‌‍⁠﻿]|。 "), $"Invisible character or stray space in {domain}:{key} ({culture})");
+            // Persian spelling needs the zero-width non-joiner (U+200C).
+            var invisible = culture == "fa" ? "[\u200B\u200D\u2060\uFEFF]|。 " : "[\u200B\u200C\u200D\u2060\uFEFF]|。 ";
+            Assert.That(translated[key], Does.Not.Match(invisible), $"Invisible character or stray space in {domain}:{key} ({culture})");
         }
     }
 

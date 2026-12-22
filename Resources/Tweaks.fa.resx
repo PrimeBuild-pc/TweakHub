@@ -1,0 +1,959 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="RegistryTweaksPageRegistryTweaks" xml:space="preserve">
+    <value>توییک‌های رجیستری</value>
+  </data>
+  <data name="RegistryTweaksPageOnlyPartOfThisGrouped" xml:space="preserve">
+    <value>اکنون فقط بخشی از این توییک گروهی اعمال شده است</value>
+  </data>
+  <data name="RegistryTweaksPageRestartWindowsToMakeThis" xml:space="preserve">
+    <value>برای اثر کامل این تغییر، Windows را دوباره راه‌اندازی کنید</value>
+  </data>
+  <data name="RegistryTweaksPageAddOrRemoveFromFavorites" xml:space="preserve">
+    <value>افزودن به علاقه‌مندی‌ها یا حذف از آن‌ها</value>
+  </data>
+  <data name="RegistryTweaksPageToggleFavorite" xml:space="preserve">
+    <value>تغییر وضعیت علاقه‌مندی</value>
+  </data>
+  <data name="RegistryTweaksPageEnableTweak" xml:space="preserve">
+    <value>فعال کردن توییک</value>
+  </data>
+  <data name="RegistryTweaksPagePreviewRegistryChanges" xml:space="preserve">
+    <value>پیش‌نمایش تغییرات رجیستری</value>
+  </data>
+  <data name="RegistryTweaksPagePreviewRegistryChanges2" xml:space="preserve">
+    <value>پیش‌نمایش تغییرات رجیستری</value>
+  </data>
+  <data name="RegistryTweaksPageThisRegistryValueCurrentlyMatches" xml:space="preserve">
+    <value>این مقدار رجیستری اکنون با توییک سفارشی مطابقت دارد</value>
+  </data>
+  <data name="RegistryTweaksPageAddOrRemoveFromFavorites2" xml:space="preserve">
+    <value>افزودن به علاقه‌مندی‌ها یا حذف از آن‌ها</value>
+  </data>
+  <data name="RegistryTweaksPageToggleFavorite2" xml:space="preserve">
+    <value>تغییر وضعیت علاقه‌مندی</value>
+  </data>
+  <data name="RegistryTweaksPageView" xml:space="preserve">
+    <value>مشاهده</value>
+  </data>
+  <data name="RegistryTweaksPageApply" xml:space="preserve">
+    <value>اعمال</value>
+  </data>
+  <data name="RegistryTweaksPageRestore" xml:space="preserve">
+    <value>بازیابی</value>
+  </data>
+  <data name="RegistryTweaksPageEdit" xml:space="preserve">
+    <value>ویرایش</value>
+  </data>
+  <data name="RegistryTweaksPageDelete" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="RegistryTweaksPageDetails" xml:space="preserve">
+    <value>جزئیات</value>
+  </data>
+  <data name="RegistryTweaksPageRegistryTweaks2" xml:space="preserve">
+    <value>توییک‌های رجیستری</value>
+  </data>
+  <data name="RegistryTweaksPageOptimizeWindowsPerformanceThroughRegistry" xml:space="preserve">
+    <value>عملکرد Windows را با تغییرات رجیستری بهینه کنید. از تغییرات به‌صورت خودکار پشتیبان گرفته می‌شود.</value>
+  </data>
+  <data name="RegistryTweaksPageRefreshStatus" xml:space="preserve">
+    <value>تازه‌سازی وضعیت</value>
+  </data>
+  <data name="RegistryTweaksPageCreateBackup" xml:space="preserve">
+    <value>ایجاد نسخه پشتیبان</value>
+  </data>
+  <data name="RegistryTweaksPageCreateRestorePoint" xml:space="preserve">
+    <value>ایجاد نقطه بازیابی</value>
+  </data>
+  <data name="RegistryTweaksPageApplyRecommended" xml:space="preserve">
+    <value>اعمال موارد پیشنهادی</value>
+  </data>
+  <data name="RegistryTweaksPageRestoreAllChanges" xml:space="preserve">
+    <value>بازیابی همه تغییرات</value>
+  </data>
+  <data name="RegistryTweaksPageRecommended" xml:space="preserve">
+    <value>پیشنهادی</value>
+  </data>
+  <data name="RegistryTweaksPageCustomTweaks" xml:space="preserve">
+    <value>توییک‌های سفارشی</value>
+  </data>
+  <data name="RegistryTweaksPageCustomRegistryTweaks" xml:space="preserve">
+    <value>توییک‌های سفارشی رجیستری</value>
+  </data>
+  <data name="RegistryTweaksPageCreateAndManageYourOwn" xml:space="preserve">
+    <value>ورودی‌های رجیستری خودتان را بسازید و مدیریت کنید.</value>
+  </data>
+  <data name="RegistryTweaksPageNewTweak" xml:space="preserve">
+    <value>توییک جدید</value>
+  </data>
+  <data name="RegistryTweaksPageFavorites" xml:space="preserve">
+    <value>علاقه‌مندی‌ها</value>
+  </data>
+  <data name="RegistryTweaksPageNoFavoriteRegistryTweaksYet" xml:space="preserve">
+    <value>هنوز توییک رجیستری مورد علاقه‌ای ندارید. برای افزودن، یک ستاره را انتخاب کنید.</value>
+  </data>
+  <data name="RegistryTweaksPageRecommended2" xml:space="preserve">
+    <value>پیشنهادی</value>
+  </data>
+  <data name="RegistryTweaksPageCustomTweaks2" xml:space="preserve">
+    <value>توییک‌های سفارشی</value>
+  </data>
+  <data name="CategoryOrTweakNameCPUProcessorOptimization" xml:space="preserve">
+    <value>بهینه‌سازی CPU و پردازنده</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionOptimizeCPUSchedulingPriorityAndProcessor" xml:space="preserve">
+    <value>بهینه‌سازی زمان‌بندی، اولویت و عملکرد پردازنده</value>
+  </data>
+  <data name="CategoryOrTweakNamePrioritizeForegroundPrograms" xml:space="preserve">
+    <value>اولویت دادن به برنامه‌های پیش‌زمینه</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionUsesTheWindowsForegroundProgramScheduling" xml:space="preserve">
+    <value>از پروفایل زمان‌بندی برنامه پیش‌زمینه Windows استفاده می‌کند و مقدار اصلی ثبت‌شده را بازیابی می‌کند.</value>
+  </data>
+  <data name="CategoryOrTweakNameMaximumCPUPerformanceOnAC" xml:space="preserve">
+    <value>حداکثر عملکرد CPU هنگام اتصال به برق</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionSetsTheActivePowerPlanMinimum" xml:space="preserve">
+    <value>حداقل وضعیت پردازنده طرح مصرف برق فعال را هنگام اتصال به برق 100% می‌کند. مصرف برق و دما را بالا می‌برد.</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableCPUCoreParking" xml:space="preserve">
+    <value>غیرفعال کردن Core Parking پردازنده</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionSetsTheActivePowerPlanMinimum2" xml:space="preserve">
+    <value>حداقل پردازنده‌های منطقی پارک‌نشده طرح مصرف برق فعال را هنگام اتصال به برق 100% می‌کند که Core Parking را غیرفعال می‌کند. مصرف برق و دما را بالا می‌برد.</value>
+  </data>
+  <data name="CategoryOrTweakNameForceHighPerformancePowerPlan" xml:space="preserve">
+    <value>اجبار طرح مصرف برق High Performance</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionActivatesTheWindowsHighPerformancePlan" xml:space="preserve">
+    <value>طرح عملکردی انتخاب‌شده در کارت «طرح مصرف برق عملکرد» را فعال می‌کند (به‌طور پیش‌فرض High performance ویندوز که در صورت نبود دوباره ساخته می‌شود) و هنگام غیرفعال شدن، طرح فعال قبلی را برمی‌گرداند.</value>
+  </data>
+  <data name="CategoryOrTweakNameNetworkLatencyReduction" xml:space="preserve">
+    <value>کاهش تأخیر شبکه</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionOptimizeNetworkStackForMinimalLatency" xml:space="preserve">
+    <value>بهینه‌سازی پشته شبکه برای کمترین تأخیر و بیشترین پاسخ‌دهی</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableNetworkThrottlingIndex" xml:space="preserve">
+    <value>غیرفعال کردن Network Throttling Index</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionUsesTheDisabledDWORDValueAnd" xml:space="preserve">
+    <value>از مقدار DWORD غیرفعال استفاده می‌کند و تنظیم اصلی ثبت‌شده را بازیابی می‌کند.</value>
+  </data>
+  <data name="CategoryOrTweakNameGamingPerformance" xml:space="preserve">
+    <value>عملکرد در بازی</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionOptimizeSystemForGamingPerformanceAnd" xml:space="preserve">
+    <value>بهینه‌سازی سیستم برای عملکرد بازی و پاسخ‌دهی ورودی</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableMouseAcceleration" xml:space="preserve">
+    <value>غیرفعال کردن شتاب ماوس</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionChangesMouseSpeedAndBothThresholdValues" xml:space="preserve">
+    <value>MouseSpeed و هر دو مقدار آستانه را در یک عملیات قابل‌بازیابی تغییر می‌دهد.</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableFullscreenOptimizations" xml:space="preserve">
+    <value>غیرفعال کردن بهینه‌سازی‌های تمام‌صفحه</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionDisablesWindowsFullscreenOptimizationsForBetter" xml:space="preserve">
+    <value>در Windows 11 توصیه نمی‌شود: independent flip را مسدود می‌کند و می‌تواند در بازی‌های پنجره‌ای و بدون حاشیه تأخیر اضافه کند. به‌جای آن از «بهینه‌سازی نمایش برای independent flip» استفاده کنید؛ برای واگرد تغییرات قدیمی نگه داشته شده است.</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableXboxGameBar" xml:space="preserve">
+    <value>غیرفعال کردن ضبط Game Bar</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionDisablesXboxGameBarToReduce" xml:space="preserve">
+    <value>تنظیم ضبط Game Bar کاربر فعلی را خاموش می‌کند. باز شدن روکش و میان‌برها کنترل جداگانه‌ای دارند.</value>
+  </data>
+  <data name="CategoryOrTweakNameSystemResponsiveness" xml:space="preserve">
+    <value>پاسخ‌دهی سیستم</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionImproveOverallSystemResponsivenessAndUI" xml:space="preserve">
+    <value>بهبود پاسخ‌دهی کلی سیستم و عملکرد رابط کاربری</value>
+  </data>
+  <data name="CategoryOrTweakNameReduceMenuShowDelay" xml:space="preserve">
+    <value>کاهش تأخیر نمایش منو</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionMakesMenusAppearInstantlyForBetter" xml:space="preserve">
+    <value>منوها فوراً ظاهر می‌شوند تا پاسخ‌دهی بهتر شود</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableStartupApplicationDelay" xml:space="preserve">
+    <value>غیرفعال کردن تأخیر برنامه‌های راه‌اندازی خودکار</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionRemovesArtificialDelayForStartupApplications" xml:space="preserve">
+    <value>تأخیر ساختگی برنامه‌های راه‌اندازی خودکار را حذف می‌کند</value>
+  </data>
+  <data name="CategoryOrTweakNameMemoryManagement" xml:space="preserve">
+    <value>مدیریت حافظه</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionWindowsNormallyUsesSpareRAMAs" xml:space="preserve">
+    <value>Windows معمولاً از RAM آزاد به‌عنوان حافظه نهان استفاده می‌کند و وقتی برنامه‌ها نیاز داشته باشند فوراً آزادش می‌کند. SysMain و Prefetch را فعال بگذارید، مگر اینکه اندازه‌گیری‌ها آن‌ها را عامل مشکل نشان دهند.</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableSysMainSuperfetch" xml:space="preserve">
+    <value>غیرفعال کردن SysMain (Superfetch)</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionStopsAndDisablesSysMainUsuallyLeave" xml:space="preserve">
+    <value>SysMain را متوقف و غیرفعال می‌کند. معمولاً روشن بماند؛ فقط برای کندی‌های مستند، به‌ویژه هنگام عیب‌یابی سیستمی با حافظه کم یا درایو سیستم مکانیکی، غیرفعال کردنش را در نظر بگیرید.</value>
+  </data>
+  <data name="CategoryOrTweakNameDisablePrefetch" xml:space="preserve">
+    <value>غیرفعال کردن Prefetch</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionDisablesApplicationAndBootPrefetchingUsually" xml:space="preserve">
+    <value>پیش‌واکشی برنامه‌ها و بوت را غیرفعال می‌کند. معمولاً روشن بماند؛ فقط پس از مستند کردن مشکلی مرتبط با Prefetch غیرفعالش کنید. ممکن است برنامه‌ها و بازی‌ها کندتر باز شوند.</value>
+  </data>
+  <data name="CategoryOrTweakNamePrivacyDeviceControl" xml:space="preserve">
+    <value>حریم خصوصی و کنترل دستگاه</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionReversiblePrivacyAndDeviceInstallationPolicies" xml:space="preserve">
+    <value>سیاست‌های برگشت‌پذیر حریم خصوصی و نصب دستگاه. موارد پرخطر را پیش از اعمال بازبینی کنید.</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableWindowsAIPolicies" xml:space="preserve">
+    <value>غیرفعال کردن سیاست‌های Windows AI</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionHidesTheWindowsAIComponentsSettings" xml:space="preserve">
+    <value>از طریق سیاست‌ها صفحه تنظیمات اجزای Windows AI را پنهان و Copilot، تصاویر Recall،‏ Click to Do و قابلیت‌های هوش مصنوعی Notepad را خاموش می‌کند. حذف بسته‌ها جداگانه در اسکریپت‌های خودکار در دسترس است.</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableWindowsPlatformBinaryTableWPBT" xml:space="preserve">
+    <value>غیرفعال کردن Windows Platform Binary Table (WPBT)</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionPreventsFirmwareProvidedWPBTSoftwareFrom" xml:space="preserve">
+    <value>از اجرای نرم‌افزار WPBT ارائه‌شده توسط فرم‌ویر هنگام بوت جلوگیری می‌کند. این کار می‌تواند نرم‌افزارهای امنیت، بازیابی یا مدیریت سازنده را غیرفعال کند.</value>
+  </data>
+  <data name="CategoryOrTweakNamePreventDeviceCompanionApps" xml:space="preserve">
+    <value>جلوگیری از برنامه‌های همراه دستگاه</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionPreventsAutomaticDownloadOfApplicationsAnd" xml:space="preserve">
+    <value>از دانلود خودکار برنامه‌ها و فراداده مربوط به دستگاه‌های متصل جلوگیری می‌کند. همه درایورهای Windows Update را مسدود نمی‌کند.</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableAutomaticDriverSearchAndCo" xml:space="preserve">
+    <value>غیرفعال کردن جست‌وجوی خودکار درایور و co-installerها</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionDisablesAutomaticDriverSearchingAndAll" xml:space="preserve">
+    <value>جست‌وجوی خودکار درایور و همه co-installerهای دستگاه را غیرفعال می‌کند. اثر آن سراسری است و به دستگاه‌های Razer محدود نیست.</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableNotificationsAndCalendar" xml:space="preserve">
+    <value>غیرفعال کردن اعلان‌ها و تقویم</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionDisablesNotificationCenterToastNotificationsAnd" xml:space="preserve">
+    <value>مرکز اعلان، اعلان‌های toast و پنجره تقویم مرتبط را برای کاربر فعلی غیرفعال می‌کند.</value>
+  </data>
+  <data name="CategoryOrTweakNameAdvanced" xml:space="preserve">
+    <value>پیشرفته</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionHigherImpactChangesThatTradeWindows" xml:space="preserve">
+    <value>تغییرات پراثرتر که در ازای فعالیت کمتر در پس‌زمینه، بخشی از قابلیت‌های Windows را کنار می‌گذارند</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableWindowsSearchIndexing" xml:space="preserve">
+    <value>غیرفعال کردن نمایه‌سازی Windows Search</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionDisablesWindowsSearchIndexingAndRestores" xml:space="preserve">
+    <value>نمایه‌سازی Windows Search را غیرفعال می‌کند و هنگام فعال‌سازی دوباره، پیکربندی ثبت‌شده سرویس را بازیابی می‌کند.</value>
+  </data>
+  <data name="CategoryOrTweakNameWindowsUpdateControl" xml:space="preserve">
+    <value>کنترل Windows Update</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionControlDriverDeliveryAndUseA" xml:space="preserve">
+    <value>تحویل درایور را کنترل کنید و از سیاست محتاطانه به‌روزرسانی دستی استفاده کنید</value>
+  </data>
+  <data name="CategoryOrTweakNameExcludeDriversFromWindowsUpdate" xml:space="preserve">
+    <value>حذف درایورها از Windows Update</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionPreventsWindowsUpdateQualityUpdatesFrom" xml:space="preserve">
+    <value>مانع می‌شود به‌روزرسانی‌های کیفی Windows Update درایور دستگاه‌ها را خودکار تحویل دهند.</value>
+  </data>
+  <data name="CategoryOrTweakNameVisualEffectsPerformance" xml:space="preserve">
+    <value>جلوه‌های بصری و عملکرد</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionOptimizeVisualEffectsForBetterPerformance" xml:space="preserve">
+    <value>بهینه‌سازی جلوه‌های بصری برای عملکرد و پاسخ‌دهی بهتر</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableWindowAnimations" xml:space="preserve">
+    <value>غیرفعال کردن پویانمایی پنجره‌ها</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionDisablesWindowAnimationsForFasterUI" xml:space="preserve">
+    <value>پویانمایی پنجره‌ها را غیرفعال می‌کند تا رابط سریع‌تر پاسخ دهد و منابع کمتری مصرف شود</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableWindowTransparency" xml:space="preserve">
+    <value>غیرفعال کردن شفافیت پنجره‌ها</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionDisablesWindowTransparencyEffectsToImprove" xml:space="preserve">
+    <value>جلوه‌های شفافیت پنجره را برای بهبود عملکرد غیرفعال می‌کند</value>
+  </data>
+  <data name="CategoryOrTweakNameOptimizeForPerformance" xml:space="preserve">
+    <value>بهینه‌سازی برای عملکرد</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionSetsVisualEffectsToAdjustFor" xml:space="preserve">
+    <value>جلوه‌های بصری را روی حالت «Adjust for best performance» می‌گذارد</value>
+  </data>
+  <data name="RegistryTweakApplied" xml:space="preserve">
+    <value>توییک رجیستری اعمال شد.</value>
+  </data>
+  <data name="RegistryTweakApplyFailed" xml:space="preserve">
+    <value>اعمال توییک رجیستری ناموفق بود.</value>
+  </data>
+  <data name="RegistryValueRestored" xml:space="preserve">
+    <value>مقدار اصلی رجیستری بازیابی شد.</value>
+  </data>
+  <data name="NoBackupAvailable" xml:space="preserve">
+    <value>برای این مقدار نسخه پشتیبانی موجود نیست.</value>
+  </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>تأیید</value>
+  </data>
+  <data name="DeleteTweakMessage" xml:space="preserve">
+    <value>'{0}' حذف شود؟</value>
+  </data>
+  <data name="BinaryInvalid" xml:space="preserve">
+    <value>داده دودویی باید از جفت‌های کامل بایت هگزادسیمال تشکیل شود.</value>
+  </data>
+  <data name="AddCustomRegistryTweak" xml:space="preserve">
+    <value>افزودن توییک سفارشی رجیستری</value>
+  </data>
+  <data name="EditCustomRegistryTweak" xml:space="preserve">
+    <value>ویرایش توییک سفارشی رجیستری</value>
+  </data>
+  <data name="CreateCustomTweak" xml:space="preserve">
+    <value>ایجاد توییک سفارشی</value>
+  </data>
+  <data name="EditCustomTweak" xml:space="preserve">
+    <value>ویرایش توییک سفارشی</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>نام</value>
+  </data>
+  <data name="RegistryPathLabel" xml:space="preserve">
+    <value>مسیر رجیستری (مثلاً HKCU\Software\...)</value>
+  </data>
+  <data name="ValueName" xml:space="preserve">
+    <value>نام مقدار</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>نوع</value>
+  </data>
+  <data name="Value" xml:space="preserve">
+    <value>مقدار</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>لغو</value>
+  </data>
+  <data name="Create" xml:space="preserve">
+    <value>ایجاد</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>ذخیره</value>
+  </data>
+  <data name="InvalidRegistryTweak" xml:space="preserve">
+    <value>توییک رجیستری نامعتبر</value>
+  </data>
+  <data name="RequiredCustomFields" xml:space="preserve">
+    <value>لطفاً نام، مسیر و نام مقدار را پر کنید.</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>اعمال</value>
+  </data>
+  <data name="TweakApplicationFailed" xml:space="preserve">
+    <value>اعمال توییک ناموفق بود</value>
+  </data>
+  <data name="TweakApplicationFailedMessage" xml:space="preserve">
+    <value>اعمال توییک ناموفق بود: {0}
+
+علت ممکن است مجوز ناکافی یا محدودیت‌های سیستم باشد.</value>
+  </data>
+  <data name="TweakError" xml:space="preserve">
+    <value>خطای توییک</value>
+  </data>
+  <data name="TweakErrorMessage" xml:space="preserve">
+    <value>هنگام اعمال توییک خطایی رخ داد:
+
+{0}</value>
+  </data>
+  <data name="CompositePreview" xml:space="preserve">
+    <value># {0}
+# ریسک: {1}/5
+
+# اعمال
+{2}
+
+# بازیابی
+TweakHub همه مقادیر اصلی ثبت‌شده را بازیابی می‌کند.</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value># {0}
+# ریسک: {1}/5
+
+# اعمال
+{2}
+
+# بازیابی
+TweakHub مقدار اصلی ثبت‌شده را بازیابی می‌کند.</value>
+  </data>
+  <data name="BackupCreated" xml:space="preserve">
+    <value>نسخه پشتیبان ایجاد شد</value>
+  </data>
+  <data name="BackupCreatedMessage" xml:space="preserve">
+    <value>پشتیبان رجیستری ایجاد شد ({0} مقدار جدید ثبت شد).
+
+محل پشتیبان: {1}</value>
+  </data>
+  <data name="BackupFailed" xml:space="preserve">
+    <value>پشتیبان‌گیری ناموفق بود</value>
+  </data>
+  <data name="ApplyAllRecommended" xml:space="preserve">
+    <value>اعمال همه توییک‌های پیشنهادی</value>
+  </data>
+  <data name="ApplyAllRecommendedMessage" xml:space="preserve">
+    <value>این کار مجموعه عملکرد و حداکثر حریم خصوصی را همراه با حالت Security در Windows Update اعمال می‌کند. شامل سیاست‌های حریم خصوصی پراثری است که می‌توانند قابلیت‌های Windows یا یکپارچه‌سازی دستگاه‌ها را غیرفعال کنند. SysMain،‏ Prefetch و بهینه‌سازی‌های تمام‌صفحه بدون تغییر می‌مانند، چون غیرفعال کردنشان می‌تواند عملکرد را کم کند؛ پیش‌تنظیم شبکه کم‌تأخیر به انتخاب خودتان است.
+
+پیش از اعمال تغییرات، یک نسخه پشتیبان به‌صورت خودکار ساخته می‌شود.</value>
+  </data>
+  <data name="NoChangesNeeded" xml:space="preserve">
+    <value>تغییری لازم نیست</value>
+  </data>
+  <data name="RecommendedAlreadyApplied" xml:space="preserve">
+    <value>همه توییک‌های پیشنهادی از قبل اعمال شده‌اند.</value>
+  </data>
+  <data name="ApplyingRecommended" xml:space="preserve">
+    <value>در حال اعمال {0} توییک پیشنهادی...</value>
+  </data>
+  <data name="AppliedCount" xml:space="preserve">
+    <value>اعمال‌شده: {0}</value>
+  </data>
+  <data name="FailedCount" xml:space="preserve">
+    <value>اعمال ناموفق: {0}</value>
+  </data>
+  <data name="TweaksApplied" xml:space="preserve">
+    <value>توییک‌ها اعمال شدند</value>
+  </data>
+  <data name="CreateRestorePointMessage" xml:space="preserve">
+    <value>این کار بی‌صدا یک نقطه بازیابی سیستم با نام 'TweakHub - Pre Tweaks' می‌سازد.
+
+ساخت آن ممکن است یک دقیقه طول بکشد و به دسترسی مدیر نیاز دارد.</value>
+  </data>
+  <data name="CreateRestorePoint" xml:space="preserve">
+    <value>ایجاد نقطه بازیابی</value>
+  </data>
+  <data name="CreatingRestorePoint" xml:space="preserve">
+    <value>در حال ایجاد نقطه بازیابی سیستم...</value>
+  </data>
+  <data name="RequestingRestorePoint" xml:space="preserve">
+    <value>در حال درخواست نقطه بازیابی...</value>
+  </data>
+  <data name="RestorePointCreated" xml:space="preserve">
+    <value>نقطه بازیابی ایجاد شد</value>
+  </data>
+  <data name="RestorePointCreatedMessage" xml:space="preserve">
+    <value>نقطه بازیابی با موفقیت ایجاد شد.</value>
+  </data>
+  <data name="RestorePointFailed" xml:space="preserve">
+    <value>ایجاد نقطه بازیابی ناموفق بود</value>
+  </data>
+  <data name="RestoreAllChanges" xml:space="preserve">
+    <value>بازیابی همه تغییرات</value>
+  </data>
+  <data name="BulkElevateMessage" xml:space="preserve">
+    <value>{0} تغییر ممکن است به دسترسی مدیر نیاز داشته باشد و هر کدام UAC می‌خواهد. TweakHub می‌تواند با یک درخواست UAC به‌عنوان مدیر دوباره اجرا شود: سپس دکمه را دوباره بزنید. یا ادامه دهید و هر درخواست را تأیید کنید.</value>
+  </data>
+  <data name="RestoreAllMessage" xml:space="preserve">
+    <value>این کار تلاش می‌کند همه توییک‌های رجیستری را به مقادیر اصلی برگرداند.</value>
+  </data>
+  <data name="Restore" xml:space="preserve">
+    <value>بازیابی</value>
+  </data>
+  <data name="RestoringAll" xml:space="preserve">
+    <value>در حال بازیابی همه توییک‌های رجیستری...</value>
+  </data>
+  <data name="Restoring" xml:space="preserve">
+    <value>در حال بازیابی...</value>
+  </data>
+  <data name="RestoredCount" xml:space="preserve">
+    <value>بازیابی‌شده: {0}</value>
+  </data>
+  <data name="RestoreFailedCount" xml:space="preserve">
+    <value>بازیابی ناموفق: {0}</value>
+  </data>
+  <data name="RestoreComplete" xml:space="preserve">
+    <value>بازیابی کامل شد</value>
+  </data>
+  <data name="WindowsUpdateLegacyBackup" xml:space="preserve">
+    <value>یک پشتیبان قدیمی Windows Update باید دستی بازبینی شود. windows-update-backup.json را نگه دارید و آن را با وضعیت این رایانه مقایسه کنید. وقتی آماده استفاده دوباره از پیش‌تنظیم‌ها شدید، آن را از پوشه Data خارج کنید.</value>
+  </data>
+  <data name="RestoreFailed" xml:space="preserve">
+    <value>بازیابی ناموفق بود</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableAdvertisingId" xml:space="preserve"><value>غیرفعال کردن شناسه تبلیغاتی</value></data>
+  <data name="CategoryOrTweakDescriptionDisableAdvertisingId" xml:space="preserve"><value>مانع می‌شود برنامه‌ها از شناسه تبلیغاتی هر کاربر برای شخصی‌سازی بین برنامه‌ها استفاده کنند.</value></data>
+  <data name="CategoryOrTweakNameDisableTailoredExperiences" xml:space="preserve"><value>غیرفعال کردن تجربه‌های متناسب‌شده</value></data>
+  <data name="CategoryOrTweakDescriptionDisableTailoredExperiences" xml:space="preserve"><value>مانع می‌شود Windows پیشنهادها و تبلیغات را با داده‌های تشخیصی شخصی‌سازی کند.</value></data>
+  <data name="CategoryOrTweakNameDisableActivityHistory" xml:space="preserve"><value>غیرفعال کردن تاریخچه فعالیت و همگام‌سازی</value></data>
+  <data name="CategoryOrTweakDescriptionDisableActivityHistory" xml:space="preserve"><value>فید فعالیت Windows را غیرفعال می‌کند و از انتشار یا بارگذاری فعالیت‌های کاربر بین دستگاه‌ها جلوگیری می‌کند.</value></data>
+  <data name="Description" xml:space="preserve">
+    <value>توضیح</value>
+  </data>
+  <data name="WindowsUpdatePresets" xml:space="preserve">
+    <value>حالت Windows Update</value>
+  </data>
+  <data name="WindowsUpdatePresetsDescription" xml:space="preserve">
+    <value>یک پیکربندی کامل Windows Update که همراه برنامه است انتخاب کنید. TweakHub پیش از تغییر، تنظیمات اصلی را ثبت می‌کند.</value>
+  </data>
+  <data name="WindowsUpdatePresetDefault" xml:space="preserve">
+    <value>پیش‌فرض</value>
+  </data>
+  <data name="WindowsUpdatePresetDisabled" xml:space="preserve">
+    <value>غیرفعال / متوقف</value>
+  </data>
+  <data name="WindowsUpdatePresetSecurity" xml:space="preserve">
+    <value>امنیت</value>
+  </data>
+  <data name="WindowsUpdatePresetCustom" xml:space="preserve">
+    <value>سفارشی یا تا حدی اعمال‌شده</value>
+  </data>
+  <data name="WindowsUpdatePresetDefaultDescription" xml:space="preserve">
+    <value>سیاست‌های مدیریت‌شده توسط این پیش‌تنظیم‌ها را حذف می‌کند، نوع راه‌اندازی استاندارد سرویس‌های به‌روزرسانی را برمی‌گرداند و وظایف به‌روزرسانی را فعال می‌کند.</value>
+  </data>
+  <data name="WindowsUpdatePresetDisabledDescription" xml:space="preserve">
+    <value>سرویس‌ها و وظایف Windows Update را متوقف و غیرفعال، به‌روزرسانی خودکار را مسدود و فایل‌های دانلودشده به‌روزرسانی را پاک می‌کند.</value>
+  </data>
+  <data name="WindowsUpdatePresetSecurityDescription" xml:space="preserve">
+    <value>به‌روزرسانی‌های امنیتی به تعویق نمی‌افتند، اما هیچ چیز خودکار دانلود، نصب یا راه‌اندازی مجدد نمی‌شود: Windows به شما اطلاع می‌دهد و خودتان دانلود، نصب و راه‌اندازی مجدد می‌کنید. درایورها کنار گذاشته می‌شوند و به‌روزرسانی‌های ویژگی 365 روز به تعویق می‌افتند.</value>
+  </data>
+  <data name="WindowsUpdateSecurityHomeTitle" xml:space="preserve">
+    <value>حالت امنیت در Windows Home</value>
+  </data>
+  <data name="WindowsUpdateSecurityHomeMessage" xml:space="preserve">
+    <value>Windows Home فقط بخشی از این حالت را اجرا می‌کند.
+
+در دسترس نیست: تعویق 365 روزه به‌روزرسانی‌های ویژگی. این سیاستِ Windows Update for Business است که فقط Pro،‏ Enterprise و Education آن را رعایت می‌کنند، بنابراین Home نسخه جدید Windows را هر وقت Microsoft عرضه کند نصب می‌کند.
+
+تنظیم می‌شود اما تضمینی نیست: اطلاع‌رسانی پیش از دانلود، بدون راه‌اندازی مجدد خودکار و بدون درایور از Windows Update. Microsoft این سیاست‌ها را برای Pro و بالاتر مستند کرده و برخی ساخت‌های Home آن‌ها را نادیده می‌گیرند. اگر به‌روزرسانی‌ها خودبه‌خود دانلود شدند، ساخت شما آن‌ها را نادیده می‌گیرد.
+
+در Home همچنان می‌توانید از Settings &gt; Windows Update به‌روزرسانی‌ها را تا 5 هفته متوقف کنید.</value>
+  </data>
+  <data name="WindowsUpdatePresetCustomDescription" xml:space="preserve">
+    <value>تنظیمات فعلی Windows دقیقاً با هیچ پیش‌تنظیم TweakHub مطابقت ندارد. برای جایگزینی آن‌ها یک حالت انتخاب کنید.</value>
+  </data>
+  <data name="WindowsUpdateCurrentMode" xml:space="preserve">
+    <value>حالت فعلی: {0}</value>
+  </data>
+  <data name="WindowsUpdateBundledScript" xml:space="preserve">
+    <value>اسکریپت محلی همراه برنامه؛ هیچ کد راه دوری دانلود نمی‌شود</value>
+  </data>
+  <data name="WindowsUpdateSelectedMode" xml:space="preserve">
+    <value>حالت انتخاب‌شده: {0}</value>
+  </data>
+  <data name="WindowsUpdateScriptMissing" xml:space="preserve">
+    <value>اسکریپت پیش‌تنظیم Windows Update همراه برنامه پیدا نشد.</value>
+  </data>
+  <data name="WindowsUpdateDisableTitle" xml:space="preserve">
+    <value>Windows Update غیرفعال شود؟</value>
+  </data>
+  <data name="WindowsUpdateDisableWarning" xml:space="preserve">
+    <value>این کار سرویس‌های به‌روزرسانی را متوقف، وظایف مرتبط را غیرفعال و فایل‌های دانلودشده به‌روزرسانی را حذف می‌کند. تا انتخاب حالت دیگر، به‌روزرسانی‌های امنیتی نصب نمی‌شوند. ادامه می‌دهید؟</value>
+  </data>
+  <data name="WindowsUpdateApplying" xml:space="preserve">
+    <value>در حال اعمال حالت Windows Update...</value>
+  </data>
+  <data name="WindowsUpdateApplyFailed" xml:space="preserve">
+    <value>حالت Windows Update ناموفق بود</value>
+  </data>
+  <data name="WindowsUpdateApplied" xml:space="preserve">
+    <value>حالت Windows Update اعمال شد</value>
+  </data>
+  <data name="WindowsUpdateAppliedMessage" xml:space="preserve">
+    <value>حالت {0} با موفقیت اعمال شد.</value>
+  </data>
+  <data name="WindowsUpdateRestartMessage" xml:space="preserve">
+    <value>برای تکمیل اعمال حالت Windows Update، ویندوز را دوباره راه‌اندازی کنید.</value>
+  </data>
+  <data name="RestartVerificationTitle" xml:space="preserve">
+    <value>بررسی پس از راه‌اندازی مجدد</value>
+  </data>
+  <data name="RestartVerificationDescription" xml:space="preserve">
+    <value>TweakHub تغییراتی را که منتظر راه‌اندازی مجدد Windows بودند بررسی کرد.</value>
+  </data>
+  <data name="RestartVerificationVerified" xml:space="preserve">
+    <value>تأیید شد: وضعیت مورد انتظار فعال است.</value>
+  </data>
+  <data name="RestartVerificationFailed" xml:space="preserve">
+    <value>ناموفق: وضعیت مورد انتظار فعال نیست.</value>
+  </data>
+  <data name="RestartVerificationPartial" xml:space="preserve">
+    <value>ناقص: فقط بخشی از تغییر گروهی فعال است.</value>
+  </data>
+  <data name="RestartVerificationUnavailable" xml:space="preserve">
+    <value>در دسترس نیست: این مورد دیگر در فهرست فعلی وجود ندارد.</value>
+  </data>
+  <data name="RestartVerificationRetry" xml:space="preserve">
+    <value>تلاش دوباره</value>
+  </data>
+  <data name="RestartVerificationRestore" xml:space="preserve">
+    <value>بازیابی اصلی</value>
+  </data>
+  <data name="RestartVerificationAcknowledge" xml:space="preserve">
+    <value>متوجه شدم</value>
+  </data>
+  <data name="RestartVerificationRetryStarted" xml:space="preserve">
+    <value>تغییر دوباره اعمال شد. برای بررسی آن Windows را دوباره راه‌اندازی کنید.</value>
+  </data>
+  <data name="RestartVerificationRestored" xml:space="preserve">
+    <value>وضعیت اصلی بازیابی شد.</value>
+  </data>
+  <data name="RestartVerificationActionFailed" xml:space="preserve">
+    <value>عملیات ناموفق بود.</value>
+  </data>
+  <data name="PowerPlanTitle" xml:space="preserve">
+    <value>طرح مصرف برق عملکرد</value>
+  </data>
+  <data name="PowerPlanDescription" xml:space="preserve">
+    <value>انتخاب کنید توییک «اجبار طرح مصرف برق High Performance» کدام طرح را فعال کند. طرح‌های سفارشی (مثلاً طرح‌های تنظیم واردشده) پس از انتخاب شناخته می‌شوند؛ اگر High performance ویندوز حذف شده باشد، TweakHub آن را از الگوی Windows دوباره می‌سازد.</value>
+  </data>
+  <data name="PowerPlanUse" xml:space="preserve">
+    <value>استفاده از این طرح</value>
+  </data>
+  <data name="PowerPlanOpenOptions" xml:space="preserve">
+    <value>گزینه‌های مصرف برق</value>
+  </data>
+  <data name="PowerPlanActive" xml:space="preserve">
+    <value>{0} (فعال)</value>
+  </data>
+  <data name="PowerPlanRecreateHighPerformance" xml:space="preserve">
+    <value>High performance (ویندوز، دوباره ساخته می‌شود)</value>
+  </data>
+  <data name="PowerPlanCurrent" xml:space="preserve">
+    <value>طرح فعال: {0}</value>
+  </data>
+  <data name="PowerPlanApplyFailed" xml:space="preserve">
+    <value>طرح مصرف برق تغییر نکرد</value>
+  </data>
+  <data name="PowerPlanApplyFailedMessage" xml:space="preserve">
+    <value>طرح را نمی‌توان فعال یا دوباره ساخت. بررسی کنید طرح هنوز در گزینه‌های مصرف برق وجود دارد و درخواست مدیر را پذیرفته‌اید.</value>
+  </data>
+  <data name="PowerSectionTitle" xml:space="preserve">
+    <value>طرح مصرف برق</value>
+  </data>
+  <data name="PowerSectionDescription" xml:space="preserve">
+    <value>همه تنظیمات یک طرح مصرف برق، حتی تنظیمات پنهان، را ویرایش کنید، آن را با طرح دیگری مقایسه و طرح‌هایتان را مدیریت کنید. مقادیر از همان Windows API که powercfg استفاده می‌کند نوشته می‌شوند.</value>
+  </data>
+  <data name="PowerTabEditor" xml:space="preserve">
+    <value>ویرایشگر تنظیمات</value>
+  </data>
+  <data name="PowerTabPlans" xml:space="preserve">
+    <value>طرح‌ها</value>
+  </data>
+  <data name="PowerEditPlan" xml:space="preserve">
+    <value>طرح برای ویرایش</value>
+  </data>
+  <data name="PowerComparePlan" xml:space="preserve">
+    <value>مقایسه با</value>
+  </data>
+  <data name="PowerNoComparison" xml:space="preserve">
+    <value>بدون مقایسه</value>
+  </data>
+  <data name="PowerSearch" xml:space="preserve">
+    <value>جست‌وجو</value>
+  </data>
+  <data name="PowerSearchPlaceholder" xml:space="preserve">
+    <value>نام، توضیح یا GUID</value>
+  </data>
+  <data name="PowerDifferentOnly" xml:space="preserve">
+    <value>فقط مقادیر متفاوت</value>
+  </data>
+  <data name="PowerShowHidden" xml:space="preserve">
+    <value>نمایش تنظیمات پنهان</value>
+  </data>
+  <data name="PowerSubgroups" xml:space="preserve">
+    <value>گروه‌های تنظیمات</value>
+  </data>
+  <data name="PowerAllSettings" xml:space="preserve">
+    <value>همه تنظیمات</value>
+  </data>
+  <data name="PowerOtherSettings" xml:space="preserve">
+    <value>سایر تنظیمات</value>
+  </data>
+  <data name="PowerHidden" xml:space="preserve">
+    <value>پنهان</value>
+  </data>
+  <data name="PowerModified" xml:space="preserve">
+    <value>اعمال‌نشده</value>
+  </data>
+  <data name="PowerUseCompare" xml:space="preserve">
+    <value>استفاده از این مقدار</value>
+  </data>
+  <data name="PowerCompareValue" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="PowerPluggedIn" xml:space="preserve">
+    <value>متصل به برق</value>
+  </data>
+  <data name="PowerOnBattery" xml:space="preserve">
+    <value>روی باتری</value>
+  </data>
+  <data name="PowerNoSettings" xml:space="preserve">
+    <value>هیچ تنظیمی با فیلترها مطابقت ندارد.</value>
+  </data>
+  <data name="PowerNoPending" xml:space="preserve">
+    <value>در حال ویرایش {0}. تغییرات فقط با زدن «اعمال» اعمال می‌شوند.</value>
+  </data>
+  <data name="PowerPending" xml:space="preserve">
+    <value>{0} تغییر هنوز اعمال نشده است</value>
+  </data>
+  <data name="PowerApplied" xml:space="preserve">
+    <value>{0} تنظیم روی {1} اعمال شد.</value>
+  </data>
+  <data name="PowerDiscard" xml:space="preserve">
+    <value>کنار گذاشتن تغییرات</value>
+  </data>
+  <data name="PowerDiscardTitle" xml:space="preserve">
+    <value>تغییرات کنار گذاشته شوند؟</value>
+  </data>
+  <data name="PowerDiscardMessage" xml:space="preserve">
+    <value>{0} تغییر اعمال نشده و با باز کردن طرح دیگر از دست می‌رود.</value>
+  </data>
+  <data name="PowerApplyFailed" xml:space="preserve">
+    <value>برخی تنظیمات اعمال نشدند</value>
+  </data>
+  <data name="PowerApplyFailedMessage" xml:space="preserve">
+    <value>Windows حتی با دسترسی مدیر {0} مقدار را نپذیرفت.
+
+{1}</value>
+  </data>
+  <data name="PowerPlansTitle" xml:space="preserve">
+    <value>طرح‌های نصب‌شده</value>
+  </data>
+  <data name="PowerPlansDescription" xml:space="preserve">
+    <value>یک طرح را فعال، تکثیر، تغییر نام، صادر یا حذف کنید. پیش از آزمایش، طرح را تکثیر کنید تا بتوانید به آن برگردید.</value>
+  </data>
+  <data name="PowerActive" xml:space="preserve">
+    <value>طرح فعال</value>
+  </data>
+  <data name="PowerActivate" xml:space="preserve">
+    <value>فعال‌سازی</value>
+  </data>
+  <data name="PowerEditSettings" xml:space="preserve">
+    <value>ویرایش تنظیمات</value>
+  </data>
+  <data name="PowerDuplicate" xml:space="preserve">
+    <value>تکثیر</value>
+  </data>
+  <data name="PowerRename" xml:space="preserve">
+    <value>تغییر نام</value>
+  </data>
+  <data name="PowerExport" xml:space="preserve">
+    <value>صدور (.pow)</value>
+  </data>
+  <data name="PowerImport" xml:space="preserve">
+    <value>ورود .pow</value>
+  </data>
+  <data name="PowerDelete" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="PowerDeleteMessage" xml:space="preserve">
+    <value>طرح «{0}» حذف شود؟ Windows نمی‌تواند طرح سفارشی حذف‌شده را بازیابی کند؛ اگر ممکن است دوباره لازم شود، اول آن را صادر کنید.</value>
+  </data>
+  <data name="PowerNewName" xml:space="preserve">
+    <value>نام طرح</value>
+  </data>
+  <data name="PowerCopyName" xml:space="preserve">
+    <value>{0} (رونوشت)</value>
+  </data>
+  <data name="PowerActionFailed" xml:space="preserve">
+    <value>Windows عمل را کامل نکرد</value>
+  </data>
+  <data name="PowerFileFilter" xml:space="preserve">
+    <value>طرح مصرف برق (*.pow)|*.pow</value>
+  </data>
+  <data name="CategoryOrTweakNameEnableTaskbarEndTask" xml:space="preserve">
+    <value>افزودن "End task" به منوی نوار وظیفه</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionEnableTaskbarEndTask" xml:space="preserve">
+    <value>راست‌کلیک روی برنامه در نوار وظیفه گزینه End task را نشان می‌دهد که برنامه متوقف‌شده را بدون باز کردن Task Manager می‌بندد. به Windows 11 23H2 یا جدیدتر نیاز دارد.</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableTelemetry" xml:space="preserve">
+    <value>کاهش دورسنجی Windows</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionDisableTelemetry" xml:space="preserve">
+    <value>داده‌های تشخیصی را روی پایین‌ترین سطح مجاز نسخه (در Home و Pro: Required) می‌گذارد، سرویس Connected User Experiences and Telemetry‏ (DiagTrack) را غیرفعال و درخواست‌های بازخورد را متوقف می‌کند. ساخت‌های Windows Insider به روشن کردن دوباره آن نیاز دارند.</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableConsumerContent" xml:space="preserve">
+    <value>غیرفعال کردن محتوای پیشنهادی و نصب خودکار برنامه</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionDisableConsumerContent" xml:space="preserve">
+    <value>مانع می‌شود Windows برنامه‌های تبلیغی را بی‌صدا نصب کند و نکته‌ها، پیشنهادهای Start و Settings، توصیه‌های Start و صفحه «تکمیل راه‌اندازی دستگاه» را خاموش می‌کند.</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableBingSearch" xml:space="preserve">
+    <value>حذف نتایج وب Bing از جست‌وجوی Windows</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionDisableBingSearch" xml:space="preserve">
+    <value>جست‌وجوی Start و نوار وظیفه فقط نتایج محلی نشان می‌دهد: بدون پیشنهاد وب Bing و برجسته‌سازی جست‌وجو. پس از خروج از حساب یا راه‌اندازی مجدد اثر می‌کند.</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableFastStartup" xml:space="preserve">
+    <value>غیرفعال کردن Fast Startup</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionDisableFastStartup" xml:space="preserve">
+    <value>به‌جای به خواب زمستانی بردن هسته، کاملاً خاموش می‌کند. درایورها و به‌روزرسانی‌ها در هر روشن شدن تمیز بارگذاری می‌شوند و بوت دوگانه یا تغییرات BIOS امن‌تر است؛ راه‌اندازی چند ثانیه بیشتر طول می‌کشد.</value>
+  </data>
+  <data name="CategoryOrTweakNameDetailedBsod" xml:space="preserve">
+    <value>نمایش جزئیات در صفحه آبی</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionDetailedBsod" xml:space="preserve">
+    <value>پس از خرابی، صفحه توقف پارامترهای خطا را هم نشان می‌دهد که به شناسایی درایور مقصر کمک می‌کند. چیز دیگری را تغییر نمی‌دهد.</value>
+  </data>
+  <data name="CategoryOrTweakNameOptimizeNetworkForGaming" xml:space="preserve">
+    <value>پیش‌تنظیم شبکه کم‌تأخیر برای بازی</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionOptimizeNetworkForGaming" xml:space="preserve">
+    <value>روی کارت‌های انتخابی، interrupt moderation و صرفه‌جویی برق Ethernet ‏(EEE،‏ Green Ethernet، توان بسیار کم) را برای Ethernet‌های Intel و Realtek و صرفه‌جویی برق و دسته‌بندی بسته‌ها را برای Wi-Fi اینتل خاموش می‌کند. فقط تنظیماتی که خود درایور اعلام می‌کند تغییر می‌کنند؛ کارت‌های دیگر پشتیبانی نمی‌شوند. پینگ کمتر و جهش کمتر، مصرف CPU کمی بیشتر. bufferbloat دانلود در روتر حل می‌شود (SQM:‏ fq_codel یا CAKE). پس از راه‌اندازی مجدد اثر می‌کند؛ بازیابی همه مقادیر را برمی‌گرداند.</value>
+  </data>
+  <data name="CategoryOrTweakNameOptimizeFlipModel" xml:space="preserve">
+    <value>بهینه‌سازی نمایش برای independent flip</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionOptimizeFlipModel" xml:space="preserve">
+    <value>Independent flip زمان‌بندی GPU با شتاب سخت‌افزاری، بهینه‌سازی‌های بازی پنجره‌ای و بهینه‌سازی‌های تمام‌صفحه را پیکربندی می‌کند. سایر تنظیمات DirectX حفظ می‌شوند. زمان‌بندی GPU به سخت‌افزار و درایور سازگار نیاز دارد.</value>
+  </data>
+  <data name="CategoryOrTweakNameLimitBackgroundUpdates" xml:space="preserve">
+    <value>محدود کردن دانلود پس‌زمینه Windows Update</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionLimitBackgroundUpdates" xml:space="preserve">
+    <value>دانلود پس‌زمینه به‌روزرسانی‌ها و برنامه‌های Store را به 30% پهنای باند موجود محدود می‌کند تا دیگر خط را پر نکنند و هنگام بازی یا تماس پینگ را بالا نبرند. دانلودهایی که خودتان شروع می‌کنید محدود نمی‌شوند.</value>
+  </data>
+  <data name="NetworkPresetUnavailable" xml:space="preserve">
+    <value>در این رایانه در دسترس نیست: فقط با کارت‌های Ethernet اینتل یا Realtek و Wi-Fi اینتل که درایورشان این تنظیمات را اعلام کند کار می‌کند. شناسایی‌شده: {0}.</value>
+  </data>
+  <data name="NetworkPresetNoAdapters" xml:space="preserve">
+    <value>بدون کارت Ethernet یا Wi-Fi</value>
+  </data>
+  <data name="NetworkPresetChooseTitle" xml:space="preserve">
+    <value>انتخاب کارت‌های شبکه</value>
+  </data>
+  <data name="NetworkPresetChooseMessage" xml:space="preserve">
+    <value>پیش‌تنظیم کم‌تأخیر را روی این کارت‌ها اعمال کنید. فقط کارت‌های پشتیبانی‌شده فهرست شده‌اند؛ کارتی که با آن بازی می‌کنید معمولاً همان کارت سیمیِ متصل است.</value>
+  </data>
+  <data name="NetworkAdapterConnected" xml:space="preserve">
+    <value>متصل</value>
+  </data>
+  <data name="RevertedTweaksTitle" xml:space="preserve">
+    <value>توییک‌هایی که Windows برگردانده است</value>
+  </data>
+  <data name="RevertedTweaksMessage" xml:space="preserve">
+    <value>TweakHub این توییک‌ها را اعمال کرده بود، اما تنظیماتشان معمولاً پس از یک به‌روزرسانی Windows به مقادیر قبلی برگشته است: {0}. اعمال دوباره پشتیبان اصلی شما را حفظ می‌کند، پس «بازیابی» همچنان مقادیر اصلی را برمی‌گرداند.</value>
+  </data>
+  <data name="RevertedTweaksReapply" xml:space="preserve">
+    <value>اعمال دوباره</value>
+  </data>
+  <data name="RiskSafe" xml:space="preserve">
+    <value>امن</value>
+  </data>
+  <data name="RiskCosmetic" xml:space="preserve">
+    <value>ظاهری</value>
+  </data>
+  <data name="RiskModerate" xml:space="preserve">
+    <value>متوسط</value>
+  </data>
+  <data name="RiskCaution" xml:space="preserve">
+    <value>احتیاط</value>
+  </data>
+  <data name="RiskSafeHint" xml:space="preserve">
+    <value>کم‌خطر: واگرد آن آسان است و اثر جانبی بر پایداری ندارد.</value>
+  </data>
+  <data name="RiskCosmeticHint" xml:space="preserve">
+    <value>فقط ظاهر یا واکنش بصری Windows را تغییر می‌دهد.</value>
+  </data>
+  <data name="RiskModerateHint" xml:space="preserve">
+    <value>رفتار سیستم را تغییر می‌دهد: توضیح را بخوانید و پشتیبان را نگه دارید.</value>
+  </data>
+  <data name="RiskCautionHint" xml:space="preserve">
+    <value>می‌تواند قابلیت‌ها یا محافظت‌های Windows را غیرفعال کند: فقط اگر می‌دانید به آن نیاز دارید اعمال کنید.</value>
+  </data>
+  <data name="RiskLabel" xml:space="preserve">
+    <value>سطح ریسک</value>
+  </data>
+  <data name="RiskFilterLabel" xml:space="preserve">
+    <value>نمایش</value>
+  </data>
+  <data name="RiskFilterAll" xml:space="preserve">
+    <value>همه توییک‌ها</value>
+  </data>
+  <data name="RiskFilterRecommended" xml:space="preserve">
+    <value>پیشنهادی</value>
+  </data>
+  <data name="RiskFilterCount" xml:space="preserve">
+    <value>{0} توییک</value>
+  </data>
+  <data name="WindowsBuildUnavailable" xml:space="preserve">
+    <value>کاربردپذیری روی این ساخت Windows بررسی نشده است.</value>
+  </data>
+  <data name="TogglePresetConflict" xml:space="preserve"><value>پیش از تغییر این تنظیم، پیش‌تنظیم فعال Windows Update را بازیابی کنید.</value></data>
+  <data name="PresetToggleConflict" xml:space="preserve"><value>پیش از اعمال پیش‌تنظیم Windows Update، تنظیمات جداگانه درایور یا فراداده دستگاه را بازیابی کنید.</value></data>
+  <data name="FullscreenTweakConflict" xml:space="preserve"><value>پیش از تغییر این مورد، تنظیم دیگر بهینه‌سازی تمام‌صفحه را بازیابی کنید.</value></data>
+  <data name="RegistryBackupRetained" xml:space="preserve"><value>پشتیبان همچنان موجود است. بازیابی تأیید نشد. ممکن است مقدار فعلی رجیستری بیرون از TweakHub تغییر کرده باشد.</value></data>
+  <data name="AiVisibilityConflict" xml:space="preserve"><value>سیاست فعلی نمایش صفحه‌های Settings را نمی‌توان بدون اثر بر صفحه‌های دیگر تغییر داد.</value></data>
+  <data name="RegistryRollbackIncomplete" xml:space="preserve"><value>واگرد کامل نشد. TweakHub پشتیبان را نگه داشت.</value></data>
+  <data name="CategoryOrTweakNameBrowsers" xml:space="preserve">
+    <value>مرورگرها</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionBrowsers" xml:space="preserve">
+    <value>سیاست‌های سراسری برای Chrome،‏ Edge،‏ Brave،‏ Vivaldi،‏ Chromium و Firefox. مرورگرها سپس «Managed by your organization» را نشان می‌دهند. برای اعمال، مرورگر را دوباره اجرا کنید.</value>
+  </data>
+  <data name="CategoryOrTweakNameBrowserPrivacy" xml:space="preserve">
+    <value>محدود کردن دورسنجی و ردیابی مرورگر</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionBrowserPrivacy" xml:space="preserve">
+    <value>در Chrome،‏ Brave،‏ Vivaldi و Chromium گردآوری داده URL، غلط‌یابی ابری و گزارش خطای شبکه، در Chrome نظرسنجی‌ها و پیشنهادهای صفحه خطا، در Brave گزارش استفاده، در Edge داده‌های تشخیصی، توصیه‌ها و دستیار خرید و در Firefox دورسنجی و مطالعات را خاموش می‌کند. کوکی‌های شخص ثالث را در مرورگرهای Chromium مسدود می‌کند که می‌تواند برخی ورودها و محتوای تعبیه‌شده را خراب کند. Chrome در رایانه‌هایی که سازمان مدیریتشان نمی‌کند تنظیم گزارش استفاده را نادیده می‌گیرد.</value>
+  </data>
+  <data name="CategoryOrTweakNameBrowserNoBackground" xml:space="preserve">
+    <value>جلوگیری از اجرای مرورگرها در پس‌زمینه</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionBrowserNoBackground" xml:space="preserve">
+    <value>Chrome،‏ Edge،‏ Brave،‏ Vivaldi و Chromium پس از بستن آخرین پنجره متوقف می‌شوند، Edge دیگر هنگام ورود پیش‌بارگذاری نمی‌کند و زبانه‌های غیرفعال برای صرفه‌جویی حافظه به خواب می‌روند (sleeping tabs در Edge،‏ Memory Saver در Chrome،‏ Brave و Vivaldi).</value>
+  </data>
+  <data name="CategoryOrTweakNameBrowserSecurity" xml:space="preserve">
+    <value>تقویت امنیت مرورگر</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionBrowserSecurity" xml:space="preserve">
+    <value>Chrome،‏ Edge،‏ Brave،‏ Vivaldi و Chromium وقتی ارائه‌دهنده DNS پشتیبانی کند از DNS over HTTPS استفاده می‌کنند و افزونه‌هایی را که برنامه‌های دیگر بیرون از فروشگاه مرورگر نصب می‌کنند مسدود می‌کنند. Chrome،‏ Brave،‏ Vivaldi و Chromium صفحه‌ها را هم به HTTPS ارتقا می‌دهند؛ Chrome درباره گذرواژه‌های لورفته هشدار می‌دهد و Edge بررسی‌گر typosquatting را روشن نگه می‌دارد.</value>
+  </data>
+  <data name="ShowExplorerExtensions" xml:space="preserve"><value>نمایش پسوند نام فایل</value></data>
+  <data name="ShowExplorerExtensionsDescription" xml:space="preserve"><value>پسوند انواع فایل شناخته‌شده را در File Explorer نشان می‌دهد.</value></data>
+  <data name="HideExplorerHistory" xml:space="preserve"><value>پنهان کردن موارد اخیر و پرتکرار</value></data>
+  <data name="HideExplorerHistoryDescription" xml:space="preserve"><value>فایل‌های اخیر و پوشه‌های پرکاربرد را در صفحه Home از File Explorer پنهان می‌کند.</value></data>
+  <data name="CategoryOrTweakNameNvidiaContiguousMemory" xml:space="preserve">
+    <value>حافظه سیستمی پیوسته NVIDIA</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionNvidiaContiguousMemory" xml:space="preserve">
+    <value>از درایور NVIDIA می‌خواهد بلوک‌های پیوسته RAM را ترجیح دهد. اثر آن به نسخه درایور بستگی دارد.</value>
+  </data>
+  <data name="NvidiaContiguousMemoryUnavailable" xml:space="preserve">
+    <value>هیچ GPU انویدیا با درایور نمایش NVIDIA شناسایی نشد.</value>
+  </data>
+  <data name="DetailMinimumProcessorState" xml:space="preserve"><value>نگه داشتن پردازنده در حداقل وضعیت عملکرد بالا می‌تواند حتی در کارهای سبک صدای فن‌ها را بیشتر کند. پیش از نگه داشتن این تنظیم، دما و عملکرد را در کار خودتان مقایسه کنید.</value></data>
+  <data name="DetailWindowsSearch" xml:space="preserve"><value>جست‌وجوی فایل و محتوا ممکن است بیشتر طول بکشد. برنامه‌هایی که از نمایه Windows استفاده می‌کنند، مانند Outlook کلاسیک، هم ممکن است نتایج را کندتر برگردانند. اگر نمایه‌سازی بیش از حد مشغول است، دامنه آن را در تنظیمات Windows محدود کنید.</value></data>
+  <data name="DetailHibernation" xml:space="preserve"><value>لپ‌تاپ دیگر نمی‌تواند پیش از تمام شدن باتری، نشست را روی دیسک ذخیره کند. اگر برای ادامه کارتان به آن تکیه می‌کنید، hibernation را در دسترس نگه دارید.</value></data>
+  <data name="DetailRestartWindows" xml:space="preserve"><value>برای تکمیل بررسی، Windows را دوباره راه‌اندازی کنید.</value></data>
+  <data name="DetailNoRestart" xml:space="preserve"><value>راه‌اندازی مجدد لازم نیست.</value></data>
+  <data name="DetailMicrosoftDocumentation" xml:space="preserve"><value>مستندات Microsoft</value></data>
+  <data name="AdvertisingPrivacyPreset" xml:space="preserve"><value>تبلیغات و پیشنهادها</value></data>
+  <data name="AdvertisingPrivacyMachineScope" xml:space="preserve"><value>کل رایانه (این سیاست در Windows Enterprise و Education اثر دارد)</value></data>
+  <data name="AdvertisingPrivacyAlreadyActive" xml:space="preserve"><value>از قبل فعال است</value></data>
+  <data name="AdvertisingPrivacyWillApply" xml:space="preserve"><value>اعمال خواهد شد</value></data>
+  <data name="AdvertisingPrivacyPartiallyActive" xml:space="preserve"><value>{0} فعال، {1} اعمال خواهد شد</value></data>
+  <data name="AdvertisingPrivacyApplyFailed" xml:space="preserve"><value>TweakHub نتوانست پیش‌تنظیم را کامل کند. برای بررسی تنظیمات فعلی، پیش‌نمایش را دوباره باز کنید.</value></data>
+  <data name="TweakOperationBusy" xml:space="preserve"><value>عملیات دیگری در حال انجام است. صبر کنید تمام شود و دوباره تلاش کنید.</value></data>
+  <data name="TweakVerificationFailed" xml:space="preserve"><value>TweakHub نتوانست وضعیت درخواستی را تأیید کند. پیش از تلاش دوباره، تازه‌سازی و وضعیت فعلی را بررسی کنید.</value></data>
+  <data name="RegistryChangedBeforeApply" xml:space="preserve"><value>مقدار رجیستری هنگام آماده‌سازی تغییر کرد. پیش از تلاش دوباره، پیش‌نمایش را تازه کنید.</value></data>
+  <data name="TweakStateActive" xml:space="preserve"><value>فعال</value></data>
+  <data name="TweakStateApplying" xml:space="preserve"><value>در حال اعمال تغییر…</value></data>
+  <data name="TweakStateFailed" xml:space="preserve"><value>آخرین تغییر ناموفق بود</value></data>
+  <data name="TweakStateRestartPending" xml:space="preserve"><value>راه‌اندازی مجدد Windows در انتظار است</value></data>
+  <data name="NetworkPresetNoSupportedAdapters" xml:space="preserve"><value>هیچ کارت شبکه انتخاب‌شده‌ای این پیش‌تنظیم را پشتیبانی نمی‌کند. پیش از تلاش دوباره، انتخاب کارت‌ها را بازبینی کنید.</value></data>
+</root>

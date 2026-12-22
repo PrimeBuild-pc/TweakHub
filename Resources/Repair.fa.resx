@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Title" xml:space="preserve"><value>تعمیر</value></data>
+  <data name="Description" xml:space="preserve"><value>تشخیص فقط‌خواندنی Windows برای حافظه هسته.</value></data>
+  <data name="Overview" xml:space="preserve"><value>نمای کلی حافظه</value></data>
+  <data name="Refresh" xml:space="preserve"><value>تازه‌سازی نمای لحظه‌ای</value></data>
+  <data name="Snapshot" xml:space="preserve"><value>‏Nonpaged pool ‏{0:N1} MiB · ‏Paged pool ‏{1:N1} MiB · در دسترس {2:N1} MiB · ‏Commit ‏{3:N1} / {4:N1} MiB ‏({5:N1}%)</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>در دسترس نیست (خطای Windows ‏{0})</value></data>
+  <data name="Session" xml:space="preserve"><value>ضبط kernel pool</value></data>
+  <data name="Instructions" xml:space="preserve"><value>وقتی رایانه بیکار است شروع کنید. درست پیش از بازتولید نشانه «شروع بار کاری» را بزنید، در پایان بار کاری «بازگشت به بیکاری» را انتخاب کنید. پیش از توقف دست‌کم یک دقیقه رایانه بیکار بماند. ضبط پس از 30 دقیقه یا با ترک این صفحه خودکار پایان می‌یابد. برای مقایسه نتایج با همان بار کاری تکرار کنید.</value></data>
+  <data name="Start" xml:space="preserve"><value>شروع ضبط</value></data>
+  <data name="Mark" xml:space="preserve"><value>علامت‌گذاری نشانه</value></data>
+  <data name="Stop" xml:space="preserve"><value>پایان و ارزیابی</value></data>
+  <data name="BeginLoad" xml:space="preserve"><value>شروع بار کاری</value></data>
+  <data name="BeginIdle" xml:space="preserve"><value>بازگشت به بیکاری</value></data>
+  <data name="Minimum" xml:space="preserve"><value>{0} · دست‌کم {1:N0} ثانیه مانده</value></data>
+  <data name="Baseline" xml:space="preserve"><value>خط مبنای بیکاری</value></data>
+  <data name="Workload" xml:space="preserve"><value>بار کاری</value></data>
+  <data name="Recovery" xml:space="preserve"><value>بیکاری پس از بار کاری</value></data>
+  <data name="Symptom" xml:space="preserve"><value>نشانه علامت‌گذاری شد</value></data>
+  <data name="Coverage" xml:space="preserve"><value>نمونه‌های حافظه گردآوری‌شده {0} / {1}</value></data>
+  <data name="Timeline" xml:space="preserve"><value>خط زمانی حافظه</value></data>
+  <data name="Time" xml:space="preserve"><value>سپری‌شده</value></data>
+  <data name="Phase" xml:space="preserve"><value>مرحله</value></data>
+  <data name="Nonpaged" xml:space="preserve"><value>Nonpaged (MiB)</value></data>
+  <data name="Paged" xml:space="preserve"><value>Paged (MiB)</value></data>
+  <data name="Available" xml:space="preserve"><value>در دسترس (MiB)</value></data>
+  <data name="Commit" xml:space="preserve"><value>Commit (%)</value></data>
+  <data name="NoGrowth" xml:space="preserve"><value>در این نشست رشد پایدار nonpaged pool دیده نشد.</value></data>
+  <data name="SuspectedGrowth" xml:space="preserve"><value>رشد مشکوک nonpaged pool. زیر بار مکرر بالا رفت و در بیکاری بالا ماند. علت همچنان ناشناخته است. برچسب‌ها را با PoolMon مقایسه کنید.</value></data>
+  <data name="Inconclusive" xml:space="preserve"><value>روند نامشخص. با همان بار کاری، خط مبنای پایدار و بیکاری طولانی‌تر تکرار کنید.</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>روند بررسی نشد. مرحله‌ای خیلی کوتاه بود، نمونه‌ای ناموفق شد یا در نمونه‌برداری خلأ بود.</value></data>
+  <data name="Evidence" xml:space="preserve"><value>خط مبنای بیکاری {0:N1} MiB · تغییر پس از بار کاری {1:+0.0;-0.0;0.0} MiB</value></data>
+  <data name="Previous" xml:space="preserve"><value>ضبط قبلی در این نشست برنامه ({0:g}) · تغییر pool ‏{2:+0.0;-0.0;0.0} MiB. ‏{1}</value></data>
+  <data name="Tools" xml:space="preserve"><value>ابزارهای عیب‌یابی Microsoft</value></data>
+  <data name="PoolMonGuide" xml:space="preserve"><value> — بایت‌ها، تخصیص‌ها و آزادسازی‌های برچسب را زیر بار و در بیکاری مقایسه کنید. برچسب به‌تنهایی درایور را مشخص نمی‌کند.</value></data>
+  <data name="RamMapGuide" xml:space="preserve"><value> — نماهای حافظه فیزیکی از همان بار کاری و دوره‌های بیکاری را مقایسه کنید.</value></data>
+  <data name="WprGuide" xml:space="preserve"><value> — اگر برچسبی مبهم است، ردیابی کوتاه Pool usage ضبط کنید و پشته‌های تخصیص را در WPA بررسی کنید. ردیابی را محلی نگه دارید.</value></data>
+  <data name="LinkError" xml:space="preserve"><value>مستندات Microsoft باز نشد. {0}</value></data>
+  <data name="DeviceTitle" xml:space="preserve"><value>دستگاه‌ها و وقفه‌ها</value></data>
+  <data name="DeviceInstructions" xml:space="preserve"><value>هنگام بازتولید قطعی یا stutter ضبط کوتاهی بگیرید. لحظه رخداد را علامت بزنید تا با نمونه‌های CPU و رویدادهای دستگاه در گزارش System مقایسه شود. هر نمونه CPU دارای بیشترین مجموع زمان DPC و ISR را نشان می‌دهد. ضبط نمی‌تواند مشخص کند کدام درایور جهش را ایجاد کرده.</value></data>
+  <data name="DeviceStart" xml:space="preserve"><value>شروع ضبط دستگاه</value></data>
+  <data name="DeviceCapturing" xml:space="preserve"><value>در حال ضبط. نشانه را بازتولید و لحظه وقوعش را علامت بزنید.</value></data>
+  <data name="DeviceCancelled" xml:space="preserve"><value>ضبط لغو شد.</value></data>
+  <data name="DeviceFailed" xml:space="preserve"><value>ضبط در دسترس نیست. اگر شمارنده‌های عملکرد Windows و گزارش System در دسترس‌اند دوباره تلاش کنید.</value></data>
+  <data name="DeviceMarked" xml:space="preserve"><value>در حال ضبط · {0} نشانگر نشانه</value></data>
+  <data name="DeviceObservation" xml:space="preserve"><value>مشاهده</value></data>
+  <data name="DeviceCoverage" xml:space="preserve"><value>نمونه‌های CPU: ‏{0}/{1} · ‏{2}</value></data>
+  <data name="DeviceEventCount" xml:space="preserve"><value>رویدادهای دستگاه: {0}</value></data>
+  <data name="DeviceEventLimit" xml:space="preserve"><value>رویدادهای دستگاه: نمایش {0} مورد آخر</value></data>
+  <data name="DeviceEventUnavailable" xml:space="preserve"><value>گزارش System بررسی نشد</value></data>
+  <data name="DeviceCounters" xml:space="preserve"><value>‏CPU ‏{0} · زمان DPC ‏{1}% · زمان وقفه {2}% · وقفه/ثانیه {3:N0} · ‏DPC صف‌شده/ثانیه {4:N0}</value></data>
+  <data name="DeviceEvent" xml:space="preserve"><value>گزارش System · ‏{0} · رویداد {1}</value></data>
+</root>
