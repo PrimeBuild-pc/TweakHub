@@ -72,6 +72,7 @@ public partial class App : Application
                 return;
             }
             L.Initialize(UserDataService.Instance.LoadAppearance().Language);
+            L.ApplyFlowDirection();
             var backups = Stopwatch.StartNew();
             RegistryService.Instance.Initialize();
             Views.SplashWindow.BackupsRead = backups.Elapsed;
@@ -89,7 +90,7 @@ public partial class App : Application
             (StartupPlaybookId, StartupPlaybookFingerprint, StartupPlaybookSelection) = (selectedId, selectedFingerprint, selection);
         if (Environment.OSVersion.Version.Build < 22000)
         {
-            MessageBox.Show(L.Get("UI:WindowsVersionMessage"), L.Get("UI:WindowsVersionTitle"), MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(L.Get("UI:WindowsVersionMessage"), L.Get("UI:WindowsVersionTitle"), MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, L.MessageBoxOptions);
             Shutdown();
             return;
         }
@@ -133,7 +134,7 @@ public partial class App : Application
     private void ShowStartupFailure(string message)
     {
         L.Initialize(null);
-        MessageBox.Show(L.Get(message), "TweakHub", MessageBoxButton.OK, MessageBoxImage.Error);
+        MessageBox.Show(L.Get(message), "TweakHub", MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, L.MessageBoxOptions);
         Shutdown(-1);
     }
 
@@ -223,7 +224,7 @@ public partial class App : Application
         // Closing while a dialog is open can leave work that fails after Exit; the user is already leaving, so only log it.
         if (_exiting) return;
         MessageBox.Show(L.Format("UI:UnexpectedErrorMessage", e.Exception.Message, logPath), L.Get("UI:UnexpectedErrorTitle"),
-            MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, L.MessageBoxOptions);
         Shutdown(-1);
     }
 

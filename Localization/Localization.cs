@@ -1,6 +1,7 @@
 using System.Collections.Concurrent;
 using System.Globalization;
 using System.Resources;
+using System.Windows;
 using System.Windows.Markup;
 
 namespace TweakHub.Localization;
@@ -8,7 +9,12 @@ namespace TweakHub.Localization;
 public static class L
 {
     private static readonly ConcurrentDictionary<string, ResourceManager> Managers = new();
-    private static readonly string[] Supported = ["en", "ru", "zh-CN", "es", "it", "ja", "pl"];
+    // Order of the language menu; a language is listed here once its Resources\*.<code>.resx files exist.
+    internal static readonly (string Code, string Name)[] Languages =
+    [
+        ("en", "English"), ("ru", "Русский"), ("zh-CN", "简体中文"), ("es", "Español"), ("it", "Italiano"), ("ja", "日本語"), ("pl", "Polski")
+    ];
+    private static readonly string[] Supported = Languages.Select(language => language.Code).ToArray();
     private static CultureInfo _systemCulture = CultureInfo.CurrentUICulture;
 
     public static CultureInfo Culture { get; private set; } = CultureInfo.GetCultureInfo("en");
@@ -24,11 +30,46 @@ public static class L
     internal static CultureInfo ResolveCulture(string? language, CultureInfo systemCulture)
     {
         var normalized = Normalize(language);
-        if (normalized != "System") return CultureInfo.GetCultureInfo(normalized);
-        return CultureInfo.GetCultureInfo(Supported.FirstOrDefault(code =>
-            systemCulture.Name.Equals(code, StringComparison.OrdinalIgnoreCase)
-            || systemCulture.Name.StartsWith(code + "-", StringComparison.OrdinalIgnoreCase)
-            || code == "zh-CN" && systemCulture.TwoLetterISOLanguageName == "zh") ?? "en");
+        return Create(normalized != "System" ? normalized : MatchSystemLanguage(systemCulture.Name));
+    }
+
+    internal static string MatchSystemLanguage(string systemName)
+    {
+        var parts = systemName.Split('-', '_');
+        var language = parts[0].ToLowerInvariant() switch { "iw" => "he", "in" => "id", var value => value };
+        var code = language switch
+        {
+            "zh" => parts.Skip(1).Any(part => part.ToUpperInvariant() is "TW" or "HK" or "MO" or "HANT") ? "zh-TW" : "zh-CN",
+            "pt" => "pt-BR",
+            _ => language
+        };
+        // Traditional Chinese falls back to Simplified rather than English while zh-TW is not listed.
+        return Supported.Contains(code) ? code : language == "zh" ? "zh-CN" : "en";
+    }
+
+    private static CultureInfo Create(string code)
+    {
+        var culture = CultureInfo.GetCultureInfo(code);
+        if (!culture.TextInfo.IsRightToLeft) return culture;
+        // Numbers, sizes and Gregorian dates stay as written in left-to-right technical text.
+        var copy = (CultureInfo)culture.Clone();
+        copy.NumberFormat = (NumberFormatInfo)NumberFormatInfo.InvariantInfo.Clone();
+        copy.DateTimeFormat = (DateTimeFormatInfo)DateTimeFormatInfo.InvariantInfo.Clone();
+        return copy;
+    }
+
+    public static bool IsRightToLeft => Culture.TextInfo.IsRightToLeft;
+
+    public static MessageBoxOptions MessageBoxOptions =>
+        IsRightToLeft ? MessageBoxOptions.RtlReading | MessageBoxOptions.RightAlign : MessageBoxOptions.None;
+
+    // Window itself already overrides FlowDirection, so each of our window types gets the right-to-left default.
+    public static void ApplyFlowDirection()
+    {
+        if (!IsRightToLeft) return;
+        foreach (var window in typeof(L).Assembly.GetTypes().Where(type => type.IsSubclassOf(typeof(Window))))
+            FrameworkElement.FlowDirectionProperty.OverrideMetadata(window,
+                new FrameworkPropertyMetadata(FlowDirection.RightToLeft, FrameworkPropertyMetadataOptions.Inherits));
     }
 
     public static bool RequiresRestart(string? language) => ResolveCulture(language, _systemCulture).Name != Culture.Name;

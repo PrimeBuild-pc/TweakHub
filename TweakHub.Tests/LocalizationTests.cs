@@ -10,16 +10,23 @@ namespace TweakHub.Tests;
 public class LocalizationTests
 {
     private static readonly string[] Domains = ["UI", "Tweaks", "Tools", "Scripts", "Security", "Devices", "Maintenance", "Repair", "Cleanup", "Workshop"];
-    private static readonly string[] Cultures = ["ru", "zh-CN", "es", "it", "ja", "pl"];
+    private static readonly string[] Cultures = L.Languages.Select(language => language.Code).Where(code => code != "en").ToArray();
 
     [TestCase("pl-PL", "pl")]
     [TestCase("ja-JP", "ja")]
     [TestCase("it-IT", "it")]
     [TestCase("ru-RU", "ru")]
-    [TestCase("zh-TW", "zh-CN")]
-    [TestCase("de-DE", "en")]
+    [TestCase("zh-SG", "zh-CN")]
+    [TestCase("nl-NL", "en")]
     public void SystemLanguageResolvesToSupportedCulture(string system, string expected) =>
         Assert.That(L.ResolveCulture("System", CultureInfo.GetCultureInfo(system)).Name, Is.EqualTo(expected));
+
+    [Test]
+    public void EveryListedLanguageIsSelectedFromItsOwnSystemCulture()
+    {
+        foreach (var (code, _) in L.Languages)
+            Assert.That(L.MatchSystemLanguage(code), Is.EqualTo(code));
+    }
 
     [Test]
     public void ExplicitLanguageOverridesSystemLanguage() =>

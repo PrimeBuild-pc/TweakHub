@@ -50,7 +50,7 @@
                                         <TextBlock Text="{loc:Loc Security:ScoreHint}" Style="{StaticResource DescriptionTextStyle}"/>
                                     </StackPanel>
                                     <Grid Width="200" Height="200" HorizontalAlignment="Center">
-                                        <Canvas x:Name="ScoreRing" Width="200" Height="200"/>
+                                        <Canvas x:Name="ScoreRing" Width="200" Height="200" FlowDirection="LeftToRight"/>
                                         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False">
                                             <TextBlock x:Name="ScoreText" Text="–" FontSize="40" FontWeight="SemiBold"
                                                        HorizontalAlignment="Center" Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
