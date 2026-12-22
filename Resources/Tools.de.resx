@@ -975,7 +975,7 @@ Mögliche Ursache sind fehlende Berechtigungen oder eine nicht verfügbare Ziela
     <value>Browserbasierter Analysator für die Abfragerate von Gamepads und HID-Geräten über WebHID; das Browser-Timing begrenzt die Genauigkeit auf etwa 250 Hz. Nichts zu installieren. Öffnet nur die offizielle Seite.</value>
   </data>
   <data name="DescriptionHidusbf" xml:space="preserve">
-    <value>Übertaktet die Abfragerate von USB-Mäusen und -Controllern mit einem Filtertreiber. Nicht oder nur testsignierte Treiber können von Secure Boot, Speicherintegrität oder Anti-Cheat-Software blockiert werden, und eine falsche Einstellung kann das Gerät lahmlegen. Keine Lizenzdatei. Öffnet nur das offizielle Repository.</value>
+    <value>Changes the polling rate of USB mice, keyboards and controllers with a third-party kernel driver by SweetLow. TweakHub can download, verify, install and remove its version that does not patch Windows; anti-cheat software may still block it. The files contain no license, so TweakHub does not redistribute them.</value>
   </data>
   <data name="DescriptionBattleBeaver" xml:space="preserve">
     <value>Anleitung zum Übertakten von PlayStation- und Xbox-Controllern am PC für eine höhere Abfragerate. Nur mit eigener Hardware befolgen und Anti-Cheat-Regeln prüfen. Öffnet nur die offizielle Seite.</value>
@@ -1284,5 +1284,122 @@ Bestätigen, um Download und Installation zu starten.</value>
   </data>
   <data name="ManagedOpened" xml:space="preserve">
     <value>{0} geöffnet.</value>
+  </data>
+  <data name="HidusbfManage" xml:space="preserve">
+    <value>Einrichten</value>
+  </data>
+  <data name="HidusbfTitle" xml:space="preserve">
+    <value>USB-Abfragerate (hidusbf)</value>
+  </data>
+  <data name="HidusbfHelp" xml:space="preserve">
+    <value>1. Treiber installieren. 2. Gerät und Rate wählen, dann anwenden. 3. Bestätigen, dass das Gerät noch funktioniert. Jeder Schritt lässt sich rückgängig machen. Halten Sie eine zweite Maus oder Tastatur bereit.</value>
+  </data>
+  <data name="HidusbfRefresh" xml:space="preserve">
+    <value>Aktualisieren</value>
+  </data>
+  <data name="HidusbfInstall" xml:space="preserve">
+    <value>Treiber installieren</value>
+  </data>
+  <data name="HidusbfUninstall" xml:space="preserve">
+    <value>Treiber deinstallieren</value>
+  </data>
+  <data name="HidusbfDevice" xml:space="preserve">
+    <value>USB-Gerät</value>
+  </data>
+  <data name="HidusbfRate" xml:space="preserve">
+    <value>Abfragerate</value>
+  </data>
+  <data name="HidusbfApply" xml:space="preserve">
+    <value>Rate anwenden</value>
+  </data>
+  <data name="HidusbfRestore" xml:space="preserve">
+    <value>Gerät wiederherstellen</value>
+  </data>
+  <data name="HidusbfKeep" xml:space="preserve">
+    <value>Gerät funktioniert: Rate behalten ({0} s)</value>
+  </data>
+  <data name="HidusbfRateDefault" xml:space="preserve">
+    <value>Gerätestandard</value>
+  </data>
+  <data name="HidusbfHashMismatch" xml:space="preserve">
+    <value>Die hidusbf-Datei entspricht nicht der von TweakHub geprüften Version. Es wurde nichts installiert.</value>
+  </data>
+  <data name="HidusbfUnsupported" xml:space="preserve">
+    <value>TweakHub unterstützt hidusbf nur auf 64-Bit-x86-Windows (x64).</value>
+  </data>
+  <data name="HidusbfNotActive" xml:space="preserve">
+    <value>Das Gerät ist nicht wieder mit dem hidusbf-Treiber gestartet.</value>
+  </data>
+  <data name="HidusbfFilterRemains" xml:space="preserve">
+    <value>Einige Geräte verwenden noch den hidusbf-Filter, daher wurde sein Treiber nicht entfernt:</value>
+  </data>
+  <data name="HidusbfInstallWarning" xml:space="preserve">
+    <value>hidusbf ist ein Kerneltreiber eines Drittanbieters, den TweakHub nicht pflegt. Er läuft mit vollem Zugriff auf Windows.
+
+• Anti-Cheat-Software kann ein Spiel blockieren oder gegen Ihr Konto vorgehen.
+• Ein Gerät reagiert möglicherweise nicht mehr.
+• Die neue Abfragerate ist nicht garantiert.
+
+TweakHub lädt die Version herunter, die Windows nicht patcht, prüft ihren SHA-256 und lädt sie einmal. Lehnt Windows sie ab, entfernt TweakHub sie. In diesem Schritt wird kein Gerät geändert; Secure Boot und Speicherintegrität bleiben unverändert.
+
+Quelle: {0}</value>
+  </data>
+  <data name="HidusbfApplyWarning" xml:space="preserve">
+    <value>{0} wird auf {1} Hz gesetzt und neu gestartet, die Verbindung wird daher kurz getrennt.
+
+Danach haben Sie {2} Sekunden, um zu bestätigen, dass es noch funktioniert. Ohne Bestätigung stellt TweakHub es automatisch wieder her. Schalten Sie den PC währenddessen nicht aus.</value>
+  </data>
+  <data name="HidusbfRestoreWarning" xml:space="preserve">
+    <value>TweakHub entfernt den hidusbf-Filter von {0}, behält dessen andere Filter und startet das Gerät neu. Es kehrt zu seiner eigenen Rate zurück.</value>
+  </data>
+  <data name="HidusbfUninstallWarning" xml:space="preserve">
+    <value>TweakHub entfernt zuerst den hidusbf-Filter von allen Geräten, auch von nicht angeschlossenen, und startet die angeschlossenen neu. Erst dann wird der Treiber entfernt.
+
+{0}</value>
+  </data>
+  <data name="HidusbfReverted" xml:space="preserve">
+    <value>Die Rate wurde nicht bestätigt, daher hat TweakHub das Gerät wiederhergestellt.</value>
+  </data>
+  <data name="HidusbfRestart" xml:space="preserve">
+    <value>Starten Sie Windows neu, um das Entfernen von hidusbf abzuschließen.</value>
+  </data>
+  <data name="HidusbfWorking" xml:space="preserve">
+    <value>Wird ausgeführt…</value>
+  </data>
+  <data name="HidusbfStateNotInstalled" xml:space="preserve">
+    <value>Treiber: nicht installiert</value>
+  </data>
+  <data name="HidusbfStateInstalled" xml:space="preserve">
+    <value>Treiber: installiert, geprüfte Version, die Windows nicht patcht</value>
+  </data>
+  <data name="HidusbfStateOther" xml:space="preserve">
+    <value>Treiber: Eine andere Version von hidusbf ist installiert. TweakHub kann sie nur entfernen.</value>
+  </data>
+  <data name="HidusbfStateBroken" xml:space="preserve">
+    <value>Treiber: fehlt, aber einige Geräte fordern ihn noch an und funktionieren möglicherweise nicht. Wählen Sie „Treiber deinstallieren“, um sie zu reparieren.</value>
+  </data>
+  <data name="HidusbfStateRestartPending" xml:space="preserve">
+    <value>Treiber: wird entfernt, zum Abschluss Windows neu starten</value>
+  </data>
+  <data name="HidusbfDevices" xml:space="preserve">
+    <value>USB-Eingabegeräte:</value>
+  </data>
+  <data name="HidusbfNoDevices" xml:space="preserve">
+    <value>Kein USB-Gerät gefunden.</value>
+  </data>
+  <data name="HidusbfFilterOn" xml:space="preserve">
+    <value>hidusbf-Filter aktiv, eingestellte Rate: {0}</value>
+  </data>
+  <data name="HidusbfFilterOff" xml:space="preserve">
+    <value>kein hidusbf-Filter</value>
+  </data>
+  <data name="HidusbfNotConnected" xml:space="preserve">
+    <value>nicht angeschlossen</value>
+  </data>
+  <data name="HidusbfNoRates" xml:space="preserve">
+    <value>USB-Geschwindigkeit unbekannt oder nicht unterstützt</value>
+  </data>
+  <data name="HidusbfSecurityNote" xml:space="preserve">
+    <value>Die eingestellte Rate ist eine Anforderung: Messen Sie die tatsächliche mit einem Abfragetest. Die von TweakHub verwendete Version funktioniert mit aktiviertem Secure Boot und aktivierter Speicherintegrität. hidusbf-Versionen, die eine deaktivierte Speicherintegrität benötigen, werden nicht unterstützt.</value>
   </data>
 </root>

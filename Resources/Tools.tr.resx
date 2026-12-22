@@ -975,7 +975,7 @@ Bunun nedeni yetersiz izinler veya hedef uygulamanın bulunmaması olabilir.</va
     <value>WebHID üzerinden tarayıcı tabanlı oyun kumandası ve HID yoklama analizörü; tarayıcı zamanlaması hassasiyeti yaklaşık 250 Hz ile sınırlar. Yüklenecek bir şey yoktur. Yalnızca resmî sayfayı açar.</value>
   </data>
   <data name="DescriptionHidusbf" xml:space="preserve">
-    <value>Bir filtre sürücüsüyle USB fare ve kumandaların yoklama hızını aşırtır. İmzasız veya test imzalı sürücüler Güvenli Önyükleme, bellek bütünlüğü veya hile önleme yazılımı tarafından engellenebilir; yanlış bir ayar aygıtın çalışmasını durdurabilir. Lisans dosyası yoktur. Yalnızca resmî depoyu açar.</value>
+    <value>Changes the polling rate of USB mice, keyboards and controllers with a third-party kernel driver by SweetLow. TweakHub can download, verify, install and remove its version that does not patch Windows; anti-cheat software may still block it. The files contain no license, so TweakHub does not redistribute them.</value>
   </data>
   <data name="DescriptionBattleBeaver" xml:space="preserve">
     <value>Daha yüksek yoklama hızı için PlayStation ve Xbox kumandalarını bilgisayarda hız aşırtma rehberi. Yalnızca kendi donanımınızda uygulayın ve hile önleme kurallarını denetleyin. Yalnızca resmî sayfayı açar.</value>
@@ -1284,5 +1284,122 @@ Bunun nedeni yetersiz izinler veya hedef uygulamanın bulunmaması olabilir.</va
   </data>
   <data name="ManagedOpened" xml:space="preserve">
     <value>{0} açıldı.</value>
+  </data>
+  <data name="HidusbfManage" xml:space="preserve">
+    <value>Ayarla</value>
+  </data>
+  <data name="HidusbfTitle" xml:space="preserve">
+    <value>USB yoklama hızı (hidusbf)</value>
+  </data>
+  <data name="HidusbfHelp" xml:space="preserve">
+    <value>1. Sürücüyü yükleyin. 2. Bir cihaz ve hız seçip uygulayın. 3. Cihazın hâlâ çalıştığını onaylayın. Her adımı geri alabilirsiniz. Yedek bir fare veya klavye elinizin altında olsun.</value>
+  </data>
+  <data name="HidusbfRefresh" xml:space="preserve">
+    <value>Yenile</value>
+  </data>
+  <data name="HidusbfInstall" xml:space="preserve">
+    <value>Sürücüyü yükle</value>
+  </data>
+  <data name="HidusbfUninstall" xml:space="preserve">
+    <value>Sürücüyü kaldır</value>
+  </data>
+  <data name="HidusbfDevice" xml:space="preserve">
+    <value>USB aygıtı</value>
+  </data>
+  <data name="HidusbfRate" xml:space="preserve">
+    <value>Yoklama hızı</value>
+  </data>
+  <data name="HidusbfApply" xml:space="preserve">
+    <value>Hızı uygula</value>
+  </data>
+  <data name="HidusbfRestore" xml:space="preserve">
+    <value>Cihazı geri yükle</value>
+  </data>
+  <data name="HidusbfKeep" xml:space="preserve">
+    <value>Cihaz çalışıyor: hızı koru ({0} sn)</value>
+  </data>
+  <data name="HidusbfRateDefault" xml:space="preserve">
+    <value>cihaz varsayılanı</value>
+  </data>
+  <data name="HidusbfHashMismatch" xml:space="preserve">
+    <value>hidusbf dosyası TweakHub’ın doğruladığı sürümle eşleşmiyor. Hiçbir şey yüklenmedi.</value>
+  </data>
+  <data name="HidusbfUnsupported" xml:space="preserve">
+    <value>TweakHub hidusbf’yi yalnızca 64 bit x86 Windows (x64) üzerinde destekler.</value>
+  </data>
+  <data name="HidusbfNotActive" xml:space="preserve">
+    <value>Cihaz hidusbf sürücüsüyle yeniden başlamadı.</value>
+  </data>
+  <data name="HidusbfFilterRemains" xml:space="preserve">
+    <value>Bazı cihazlar hâlâ hidusbf filtresini kullandığından sürücüsü kaldırılmadı:</value>
+  </data>
+  <data name="HidusbfInstallWarning" xml:space="preserve">
+    <value>hidusbf, TweakHub’ın bakımını yapmadığı üçüncü taraf bir çekirdek sürücüsüdür. Windows’a tam erişimle çalışır.
+
+• Hile önleme yazılımı bir oyunu engelleyebilir veya hesabınıza işlem uygulayabilir.
+• Bir cihaz yanıt vermeyebilir.
+• Yeni yoklama hızı garanti edilmez.
+
+TweakHub, Windows’u yamalamayan sürümü indirir, SHA-256 değerini denetler ve bir kez yükler. Windows reddederse TweakHub onu kaldırır. Bu adımda hiçbir cihaz değişmez; Güvenli Önyükleme ve bellek bütünlüğü olduğu gibi kalır.
+
+Kaynak: {0}</value>
+  </data>
+  <data name="HidusbfApplyWarning" xml:space="preserve">
+    <value>{0} {1} Hz olarak ayarlanacak ve yeniden başlatılacak, bu yüzden bağlantısı kısa süre kesilir.
+
+Ardından hâlâ çalıştığını onaylamak için {2} saniyeniz olur. Onay verilmezse TweakHub cihazı otomatik olarak geri yükler. Bu sırada bilgisayarı kapatmayın.</value>
+  </data>
+  <data name="HidusbfRestoreWarning" xml:space="preserve">
+    <value>TweakHub hidusbf filtresini {0} cihazından kaldırır, diğer filtrelerini korur ve cihazı yeniden başlatır. Cihaz kendi hızına döner.</value>
+  </data>
+  <data name="HidusbfUninstallWarning" xml:space="preserve">
+    <value>TweakHub önce hidusbf filtresini bağlı olmayanlar dahil tüm cihazlardan kaldırır ve bağlı olanları yeniden başlatır. Sürücüyü ancak bundan sonra kaldırır.
+
+{0}</value>
+  </data>
+  <data name="HidusbfReverted" xml:space="preserve">
+    <value>Hız onaylanmadığı için TweakHub cihazı geri yükledi.</value>
+  </data>
+  <data name="HidusbfRestart" xml:space="preserve">
+    <value>hidusbf’nin kaldırılmasını tamamlamak için Windows’u yeniden başlatın.</value>
+  </data>
+  <data name="HidusbfWorking" xml:space="preserve">
+    <value>İşleniyor…</value>
+  </data>
+  <data name="HidusbfStateNotInstalled" xml:space="preserve">
+    <value>Sürücü: yüklü değil</value>
+  </data>
+  <data name="HidusbfStateInstalled" xml:space="preserve">
+    <value>Sürücü: yüklü, Windows’u yamalamayan doğrulanmış sürüm</value>
+  </data>
+  <data name="HidusbfStateOther" xml:space="preserve">
+    <value>Sürücü: hidusbf’nin başka bir sürümü yüklü. TweakHub onu yalnızca kaldırabilir.</value>
+  </data>
+  <data name="HidusbfStateBroken" xml:space="preserve">
+    <value>Sürücü: eksik, ancak bazı cihazlar hâlâ onu istiyor ve çalışmayabilir. Onarmak için “Sürücüyü kaldır” seçeneğini kullanın.</value>
+  </data>
+  <data name="HidusbfStateRestartPending" xml:space="preserve">
+    <value>Sürücü: kaldırılıyor, tamamlamak için Windows’u yeniden başlatın</value>
+  </data>
+  <data name="HidusbfDevices" xml:space="preserve">
+    <value>USB giriş cihazları:</value>
+  </data>
+  <data name="HidusbfNoDevices" xml:space="preserve">
+    <value>USB cihazı bulunamadı.</value>
+  </data>
+  <data name="HidusbfFilterOn" xml:space="preserve">
+    <value>hidusbf filtresi açık, ayarlanan hız: {0}</value>
+  </data>
+  <data name="HidusbfFilterOff" xml:space="preserve">
+    <value>hidusbf filtresi yok</value>
+  </data>
+  <data name="HidusbfNotConnected" xml:space="preserve">
+    <value>bağlı değil</value>
+  </data>
+  <data name="HidusbfNoRates" xml:space="preserve">
+    <value>USB hızı bilinmiyor veya desteklenmiyor</value>
+  </data>
+  <data name="HidusbfSecurityNote" xml:space="preserve">
+    <value>Ayarlanan hız bir istektir: gerçek hızı bir yoklama testiyle ölçün. TweakHub’ın kullandığı sürüm, Güvenli Önyükleme ve bellek bütünlüğü açıkken çalışır. Bellek bütünlüğünün kapatılmasını gerektiren hidusbf sürümleri desteklenmez.</value>
   </data>
 </root>

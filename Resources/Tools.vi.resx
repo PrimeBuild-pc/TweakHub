@@ -975,7 +975,7 @@ Có thể do thiếu quyền hoặc ứng dụng đích không khả dụng.</va
     <value>Trình phân tích tần số tay cầm và HID trên trình duyệt qua WebHID; bộ định thời trình duyệt giới hạn độ chính xác khoảng 250 Hz. Không cần cài gì. Chỉ mở trang chính thức.</value>
   </data>
   <data name="DescriptionHidusbf" xml:space="preserve">
-    <value>Ép xung tần số gửi tín hiệu của chuột và tay cầm USB bằng trình điều khiển lọc. Trình điều khiển chưa ký hoặc ký thử có thể bị Secure Boot, memory integrity hoặc phần mềm chống gian lận chặn, và cài đặt sai có thể làm thiết bị ngừng hoạt động. Không có tệp giấy phép. Chỉ mở kho mã chính thức.</value>
+    <value>Changes the polling rate of USB mice, keyboards and controllers with a third-party kernel driver by SweetLow. TweakHub can download, verify, install and remove its version that does not patch Windows; anti-cheat software may still block it. The files contain no license, so TweakHub does not redistribute them.</value>
   </data>
   <data name="DescriptionBattleBeaver" xml:space="preserve">
     <value>Hướng dẫn ép xung tay cầm PlayStation và Xbox trên PC để tăng tần số gửi tín hiệu. Chỉ làm theo với phần cứng của bạn và kiểm tra quy định chống gian lận. Chỉ mở trang chính thức.</value>
@@ -1284,5 +1284,122 @@ Xác nhận để bắt đầu tải xuống và cài đặt.</value>
   </data>
   <data name="ManagedOpened" xml:space="preserve">
     <value>Đã mở {0}.</value>
+  </data>
+  <data name="HidusbfManage" xml:space="preserve">
+    <value>Thiết lập</value>
+  </data>
+  <data name="HidusbfTitle" xml:space="preserve">
+    <value>Tần số thăm dò USB (hidusbf)</value>
+  </data>
+  <data name="HidusbfHelp" xml:space="preserve">
+    <value>1. Cài đặt trình điều khiển. 2. Chọn thiết bị và tần số, rồi áp dụng. 3. Xác nhận thiết bị vẫn hoạt động. Bạn có thể hoàn tác từng bước. Hãy để sẵn một chuột hoặc bàn phím thứ hai.</value>
+  </data>
+  <data name="HidusbfRefresh" xml:space="preserve">
+    <value>Làm mới</value>
+  </data>
+  <data name="HidusbfInstall" xml:space="preserve">
+    <value>Cài trình điều khiển</value>
+  </data>
+  <data name="HidusbfUninstall" xml:space="preserve">
+    <value>Gỡ trình điều khiển</value>
+  </data>
+  <data name="HidusbfDevice" xml:space="preserve">
+    <value>Thiết bị USB</value>
+  </data>
+  <data name="HidusbfRate" xml:space="preserve">
+    <value>Tần số thăm dò</value>
+  </data>
+  <data name="HidusbfApply" xml:space="preserve">
+    <value>Áp dụng tần số</value>
+  </data>
+  <data name="HidusbfRestore" xml:space="preserve">
+    <value>Khôi phục thiết bị</value>
+  </data>
+  <data name="HidusbfKeep" xml:space="preserve">
+    <value>Thiết bị hoạt động: giữ tần số ({0} giây)</value>
+  </data>
+  <data name="HidusbfRateDefault" xml:space="preserve">
+    <value>mặc định của thiết bị</value>
+  </data>
+  <data name="HidusbfHashMismatch" xml:space="preserve">
+    <value>Tệp hidusbf không khớp với phiên bản mà TweakHub đã xác minh. Chưa cài đặt gì.</value>
+  </data>
+  <data name="HidusbfUnsupported" xml:space="preserve">
+    <value>TweakHub chỉ hỗ trợ hidusbf trên Windows x86 64-bit (x64).</value>
+  </data>
+  <data name="HidusbfNotActive" xml:space="preserve">
+    <value>Thiết bị không khởi động lại được với trình điều khiển hidusbf.</value>
+  </data>
+  <data name="HidusbfFilterRemains" xml:space="preserve">
+    <value>Một số thiết bị vẫn dùng bộ lọc hidusbf nên trình điều khiển của nó chưa được gỡ:</value>
+  </data>
+  <data name="HidusbfInstallWarning" xml:space="preserve">
+    <value>hidusbf là trình điều khiển nhân của bên thứ ba, không do TweakHub duy trì. Nó chạy với toàn quyền truy cập Windows.
+
+• Phần mềm chống gian lận có thể chặn trò chơi hoặc xử lý tài khoản của bạn.
+• Thiết bị có thể ngừng phản hồi.
+• Không bảo đảm đạt được tần số thăm dò mới.
+
+TweakHub tải phiên bản không vá Windows, kiểm tra SHA-256 và nạp một lần. Nếu Windows từ chối, TweakHub sẽ gỡ nó. Bước này không thay đổi thiết bị nào; Secure Boot và tính toàn vẹn bộ nhớ giữ nguyên.
+
+Nguồn: {0}</value>
+  </data>
+  <data name="HidusbfApplyWarning" xml:space="preserve">
+    <value>{0} sẽ được đặt thành {1} Hz và khởi động lại, nên sẽ ngắt kết nối trong giây lát.
+
+Sau đó bạn có {2} giây để xác nhận thiết bị vẫn hoạt động. Nếu không xác nhận, TweakHub tự động khôi phục. Đừng tắt PC trong thời gian này.</value>
+  </data>
+  <data name="HidusbfRestoreWarning" xml:space="preserve">
+    <value>TweakHub gỡ bộ lọc hidusbf khỏi {0}, giữ các bộ lọc khác và khởi động lại thiết bị. Thiết bị trở về tần số của chính nó.</value>
+  </data>
+  <data name="HidusbfUninstallWarning" xml:space="preserve">
+    <value>Trước tiên TweakHub gỡ bộ lọc hidusbf khỏi mọi thiết bị, kể cả thiết bị không kết nối, và khởi động lại các thiết bị đang kết nối. Sau đó mới gỡ trình điều khiển.
+
+{0}</value>
+  </data>
+  <data name="HidusbfReverted" xml:space="preserve">
+    <value>Tần số không được xác nhận nên TweakHub đã khôi phục thiết bị.</value>
+  </data>
+  <data name="HidusbfRestart" xml:space="preserve">
+    <value>Khởi động lại Windows để hoàn tất việc gỡ hidusbf.</value>
+  </data>
+  <data name="HidusbfWorking" xml:space="preserve">
+    <value>Đang xử lý…</value>
+  </data>
+  <data name="HidusbfStateNotInstalled" xml:space="preserve">
+    <value>Trình điều khiển: chưa cài đặt</value>
+  </data>
+  <data name="HidusbfStateInstalled" xml:space="preserve">
+    <value>Trình điều khiển: đã cài, phiên bản đã xác minh và không vá Windows</value>
+  </data>
+  <data name="HidusbfStateOther" xml:space="preserve">
+    <value>Trình điều khiển: đã cài một phiên bản hidusbf khác. TweakHub chỉ có thể gỡ nó.</value>
+  </data>
+  <data name="HidusbfStateBroken" xml:space="preserve">
+    <value>Trình điều khiển: bị thiếu, nhưng một số thiết bị vẫn yêu cầu nó và có thể không hoạt động. Chọn “Gỡ trình điều khiển” để sửa.</value>
+  </data>
+  <data name="HidusbfStateRestartPending" xml:space="preserve">
+    <value>Trình điều khiển: đang được gỡ, khởi động lại Windows để hoàn tất</value>
+  </data>
+  <data name="HidusbfDevices" xml:space="preserve">
+    <value>Thiết bị nhập USB:</value>
+  </data>
+  <data name="HidusbfNoDevices" xml:space="preserve">
+    <value>Không tìm thấy thiết bị USB.</value>
+  </data>
+  <data name="HidusbfFilterOn" xml:space="preserve">
+    <value>bộ lọc hidusbf đang bật, tần số đặt: {0}</value>
+  </data>
+  <data name="HidusbfFilterOff" xml:space="preserve">
+    <value>không có bộ lọc hidusbf</value>
+  </data>
+  <data name="HidusbfNotConnected" xml:space="preserve">
+    <value>chưa kết nối</value>
+  </data>
+  <data name="HidusbfNoRates" xml:space="preserve">
+    <value>Tốc độ USB không xác định hoặc không được hỗ trợ</value>
+  </data>
+  <data name="HidusbfSecurityNote" xml:space="preserve">
+    <value>Tần số đã đặt chỉ là yêu cầu: hãy đo tần số thực bằng bài kiểm tra thăm dò. Phiên bản TweakHub dùng hoạt động khi bật Secure Boot và tính toàn vẹn bộ nhớ. Không hỗ trợ các phiên bản hidusbf yêu cầu tắt tính toàn vẹn bộ nhớ.</value>
   </data>
 </root>

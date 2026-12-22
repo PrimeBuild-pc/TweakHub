@@ -975,7 +975,7 @@
     <value>محلل استقصاء لوحدات التحكم وأجهزة HID من المتصفح عبر WebHID؛ يحد توقيت المتصفح الدقة إلى نحو 250 Hz. لا شيء للتثبيت. يفتح الصفحة الرسمية فقط.</value>
   </data>
   <data name="DescriptionHidusbf" xml:space="preserve">
-    <value>يرفع معدل استقصاء فئران USB ووحدات التحكم باستخدام برنامج تشغيل تصفية. قد يحظر Secure Boot أو تكامل الذاكرة أو برامج مكافحة الغش برامج التشغيل غير الموقعة أو الموقعة للاختبار، وقد يوقف إعداد خاطئ الجهاز عن العمل. لا يوجد ملف ترخيص. يفتح المستودع الرسمي فقط.</value>
+    <value>Changes the polling rate of USB mice, keyboards and controllers with a third-party kernel driver by SweetLow. TweakHub can download, verify, install and remove its version that does not patch Windows; anti-cheat software may still block it. The files contain no license, so TweakHub does not redistribute them.</value>
   </data>
   <data name="DescriptionBattleBeaver" xml:space="preserve">
     <value>دليل لرفع تردد استقصاء وحدات تحكم PlayStation وXbox على الحاسوب. اتبعه على عتادك الخاص فقط وتحقق من قواعد مكافحة الغش. يفتح الصفحة الرسمية فقط.</value>
@@ -1284,5 +1284,122 @@
   </data>
   <data name="ManagedOpened" xml:space="preserve">
     <value>تم فتح {0}.</value>
+  </data>
+  <data name="HidusbfManage" xml:space="preserve">
+    <value>إعداد</value>
+  </data>
+  <data name="HidusbfTitle" xml:space="preserve">
+    <value>معدل استطلاع USB ‏(hidusbf)</value>
+  </data>
+  <data name="HidusbfHelp" xml:space="preserve">
+    <value>1. ثبّت برنامج التشغيل. 2. اختر جهازًا ومعدلًا، ثم طبّق. 3. أكّد أن الجهاز لا يزال يعمل. يمكنك التراجع عن كل خطوة. أبقِ فأرة أو لوحة مفاتيح ثانية في متناول يدك.</value>
+  </data>
+  <data name="HidusbfRefresh" xml:space="preserve">
+    <value>تحديث</value>
+  </data>
+  <data name="HidusbfInstall" xml:space="preserve">
+    <value>تثبيت برنامج التشغيل</value>
+  </data>
+  <data name="HidusbfUninstall" xml:space="preserve">
+    <value>إلغاء تثبيت برنامج التشغيل</value>
+  </data>
+  <data name="HidusbfDevice" xml:space="preserve">
+    <value>جهاز USB</value>
+  </data>
+  <data name="HidusbfRate" xml:space="preserve">
+    <value>معدل الاستطلاع</value>
+  </data>
+  <data name="HidusbfApply" xml:space="preserve">
+    <value>تطبيق المعدل</value>
+  </data>
+  <data name="HidusbfRestore" xml:space="preserve">
+    <value>استعادة الجهاز</value>
+  </data>
+  <data name="HidusbfKeep" xml:space="preserve">
+    <value>الجهاز يعمل: الإبقاء على المعدل ({0} ث)</value>
+  </data>
+  <data name="HidusbfRateDefault" xml:space="preserve">
+    <value>الإعداد الافتراضي للجهاز</value>
+  </data>
+  <data name="HidusbfHashMismatch" xml:space="preserve">
+    <value>ملف hidusbf لا يطابق الإصدار الذي تحقق منه TweakHub. لم يتم تثبيت أي شيء.</value>
+  </data>
+  <data name="HidusbfUnsupported" xml:space="preserve">
+    <value>لا يدعم TweakHub أداة hidusbf إلا على Windows x86 بإصدار 64 بت (x64).</value>
+  </data>
+  <data name="HidusbfNotActive" xml:space="preserve">
+    <value>لم يبدأ الجهاز من جديد باستخدام برنامج التشغيل hidusbf.</value>
+  </data>
+  <data name="HidusbfFilterRemains" xml:space="preserve">
+    <value>لا تزال بعض الأجهزة تستخدم مرشح hidusbf، لذلك لم تتم إزالة برنامج تشغيله:</value>
+  </data>
+  <data name="HidusbfInstallWarning" xml:space="preserve">
+    <value>‏hidusbf برنامج تشغيل نواة تابع لجهة خارجية لا يتولى TweakHub صيانته. يعمل بصلاحية وصول كاملة إلى Windows.
+
+• قد تحظر برامج مكافحة الغش لعبة أو تتخذ إجراءً بحق حسابك.
+• قد يتوقف جهاز عن الاستجابة.
+• معدل الاستطلاع الجديد غير مضمون.
+
+ينزّل TweakHub الإصدار الذي لا يعدّل Windows، ويتحقق من SHA-256 الخاص به ويحمّله مرة واحدة. إذا رفضه Windows، يزيله TweakHub. لا يتغير أي جهاز في هذه الخطوة، ويبقى التمهيد الآمن وسلامة الذاكرة كما هما.
+
+المصدر: {0}</value>
+  </data>
+  <data name="HidusbfApplyWarning" xml:space="preserve">
+    <value>سيُضبط {0} على {1} Hz ويُعاد تشغيله، لذلك سينقطع اتصاله للحظة.
+
+بعدها لديك {2} ثانية لتأكيد أنه لا يزال يعمل. من دون تأكيد يستعيده TweakHub تلقائيًا. لا توقف تشغيل الكمبيوتر خلال ذلك.</value>
+  </data>
+  <data name="HidusbfRestoreWarning" xml:space="preserve">
+    <value>يزيل TweakHub مرشح hidusbf من {0}، ويُبقي مرشحاته الأخرى ويعيد تشغيله. يعود الجهاز إلى معدله الأصلي.</value>
+  </data>
+  <data name="HidusbfUninstallWarning" xml:space="preserve">
+    <value>يزيل TweakHub أولًا مرشح hidusbf من جميع الأجهزة، بما فيها غير المتصلة، ويعيد تشغيل المتصلة. بعد ذلك فقط يزيل برنامج التشغيل.
+
+{0}</value>
+  </data>
+  <data name="HidusbfReverted" xml:space="preserve">
+    <value>لم يتم تأكيد المعدل، لذلك استعاد TweakHub الجهاز.</value>
+  </data>
+  <data name="HidusbfRestart" xml:space="preserve">
+    <value>أعد تشغيل Windows لإكمال إزالة hidusbf.</value>
+  </data>
+  <data name="HidusbfWorking" xml:space="preserve">
+    <value>جارٍ العمل…</value>
+  </data>
+  <data name="HidusbfStateNotInstalled" xml:space="preserve">
+    <value>برنامج التشغيل: غير مثبت</value>
+  </data>
+  <data name="HidusbfStateInstalled" xml:space="preserve">
+    <value>برنامج التشغيل: مثبت، إصدار متحقَّق منه لا يعدّل Windows</value>
+  </data>
+  <data name="HidusbfStateOther" xml:space="preserve">
+    <value>برنامج التشغيل: إصدار آخر من hidusbf مثبت. يمكن لـ TweakHub إزالته فقط.</value>
+  </data>
+  <data name="HidusbfStateBroken" xml:space="preserve">
+    <value>برنامج التشغيل: مفقود، لكن بعض الأجهزة لا تزال تطلبه وقد لا تعمل. اختر «إلغاء تثبيت برنامج التشغيل» لإصلاحها.</value>
+  </data>
+  <data name="HidusbfStateRestartPending" xml:space="preserve">
+    <value>برنامج التشغيل: قيد الإزالة، أعد تشغيل Windows للإكمال</value>
+  </data>
+  <data name="HidusbfDevices" xml:space="preserve">
+    <value>أجهزة إدخال USB:</value>
+  </data>
+  <data name="HidusbfNoDevices" xml:space="preserve">
+    <value>لم يتم العثور على جهاز USB.</value>
+  </data>
+  <data name="HidusbfFilterOn" xml:space="preserve">
+    <value>مرشح hidusbf مفعّل، المعدل المضبوط: {0}</value>
+  </data>
+  <data name="HidusbfFilterOff" xml:space="preserve">
+    <value>لا يوجد مرشح hidusbf</value>
+  </data>
+  <data name="HidusbfNotConnected" xml:space="preserve">
+    <value>غير متصل</value>
+  </data>
+  <data name="HidusbfNoRates" xml:space="preserve">
+    <value>سرعة USB غير معروفة أو غير مدعومة</value>
+  </data>
+  <data name="HidusbfSecurityNote" xml:space="preserve">
+    <value>المعدل المضبوط مجرد طلب: قِس المعدل الفعلي باختبار استطلاع. يعمل الإصدار الذي يستخدمه TweakHub مع تفعيل التمهيد الآمن وسلامة الذاكرة. إصدارات hidusbf التي تتطلب إيقاف سلامة الذاكرة غير مدعومة.</value>
   </data>
 </root>

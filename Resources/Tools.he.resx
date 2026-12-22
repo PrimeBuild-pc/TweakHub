@@ -975,7 +975,7 @@
     <value>מנתח דגימה של בקרי משחק ו-HID בדפדפן דרך WebHID; תזמון הדפדפן מגביל את הדיוק לכ-250 Hz. אין צורך בהתקנה. פותח את הדף הרשמי בלבד.</value>
   </data>
   <data name="DescriptionHidusbf" xml:space="preserve">
-    <value>מבצע המהרה לקצב הדגימה של עכברים ובקרי USB באמצעות מנהל התקן מסנן. מנהלי התקנים לא חתומים או חתומים לבדיקה עלולים להיחסם על ידי Secure Boot, שלמות הזיכרון או תוכנות נגד רמאות, והגדרה שגויה עלולה להפסיק את פעולת ההתקן. אין קובץ רישיון. פותח את המאגר הרשמי בלבד.</value>
+    <value>Changes the polling rate of USB mice, keyboards and controllers with a third-party kernel driver by SweetLow. TweakHub can download, verify, install and remove its version that does not patch Windows; anti-cheat software may still block it. The files contain no license, so TweakHub does not redistribute them.</value>
   </data>
   <data name="DescriptionBattleBeaver" xml:space="preserve">
     <value>מדריך להמהרת בקרי PlayStation ו-Xbox במחשב לקצב דגימה גבוה יותר. פעלו לפיו רק עם חומרה שלכם ובדקו את כללי ההגנה מפני רמאות. פותח את הדף הרשמי בלבד.</value>
@@ -1284,5 +1284,122 @@
   </data>
   <data name="ManagedOpened" xml:space="preserve">
     <value>{0} נפתח.</value>
+  </data>
+  <data name="HidusbfManage" xml:space="preserve">
+    <value>הגדרה</value>
+  </data>
+  <data name="HidusbfTitle" xml:space="preserve">
+    <value>קצב דגימת USB ‏(hidusbf)</value>
+  </data>
+  <data name="HidusbfHelp" xml:space="preserve">
+    <value>1. התקינו את מנהל ההתקן. 2. בחרו התקן וקצב, ואז החילו. 3. אשרו שההתקן עדיין פועל. אפשר לבטל כל שלב. החזיקו בהישג יד עכבר או מקלדת נוספים.</value>
+  </data>
+  <data name="HidusbfRefresh" xml:space="preserve">
+    <value>רענון</value>
+  </data>
+  <data name="HidusbfInstall" xml:space="preserve">
+    <value>התקנת מנהל ההתקן</value>
+  </data>
+  <data name="HidusbfUninstall" xml:space="preserve">
+    <value>הסרת מנהל ההתקן</value>
+  </data>
+  <data name="HidusbfDevice" xml:space="preserve">
+    <value>התקן USB</value>
+  </data>
+  <data name="HidusbfRate" xml:space="preserve">
+    <value>קצב דגימה</value>
+  </data>
+  <data name="HidusbfApply" xml:space="preserve">
+    <value>החלת הקצב</value>
+  </data>
+  <data name="HidusbfRestore" xml:space="preserve">
+    <value>שחזור ההתקן</value>
+  </data>
+  <data name="HidusbfKeep" xml:space="preserve">
+    <value>ההתקן פועל: שמירת הקצב ({0} שנ')</value>
+  </data>
+  <data name="HidusbfRateDefault" xml:space="preserve">
+    <value>ברירת המחדל של ההתקן</value>
+  </data>
+  <data name="HidusbfHashMismatch" xml:space="preserve">
+    <value>קובץ hidusbf אינו תואם לגרסה ש-TweakHub אימת. לא הותקן דבר.</value>
+  </data>
+  <data name="HidusbfUnsupported" xml:space="preserve">
+    <value>TweakHub תומך ב-hidusbf רק ב-Windows x86 של 64 סיביות (x64).</value>
+  </data>
+  <data name="HidusbfNotActive" xml:space="preserve">
+    <value>ההתקן לא עלה מחדש עם מנהל ההתקן hidusbf.</value>
+  </data>
+  <data name="HidusbfFilterRemains" xml:space="preserve">
+    <value>התקנים מסוימים עדיין משתמשים במסנן hidusbf, ולכן מנהל ההתקן שלו לא הוסר:</value>
+  </data>
+  <data name="HidusbfInstallWarning" xml:space="preserve">
+    <value>hidusbf הוא מנהל התקן ליבה של צד שלישי ש-TweakHub אינו מתחזק. הוא פועל עם גישה מלאה ל-Windows.
+
+• תוכנה נגד רמאות עלולה לחסום משחק או לפעול נגד החשבון שלכם.
+• התקן עלול להפסיק להגיב.
+• קצב הדגימה החדש אינו מובטח.
+
+TweakHub מוריד את הגרסה שאינה מטליאה את Windows, בודק את ה-SHA-256 שלה וטוען אותה פעם אחת. אם Windows דוחה אותה, TweakHub מסיר אותה. שום התקן אינו משתנה בשלב זה, ו-Secure Boot ושלמות הזיכרון נשארים כפי שהם.
+
+מקור: {0}</value>
+  </data>
+  <data name="HidusbfApplyWarning" xml:space="preserve">
+    <value>{0} יוגדר ל-{1} Hz ויופעל מחדש, ולכן יתנתק לרגע.
+
+לאחר מכן יש לכם {2} שניות לאשר שהוא עדיין פועל. ללא אישור, TweakHub ישחזר אותו אוטומטית. אל תכבו את המחשב בינתיים.</value>
+  </data>
+  <data name="HidusbfRestoreWarning" xml:space="preserve">
+    <value>TweakHub מסיר את מסנן hidusbf מ-{0}, שומר את שאר המסננים שלו ומפעיל אותו מחדש. ההתקן חוזר לקצב שלו.</value>
+  </data>
+  <data name="HidusbfUninstallWarning" xml:space="preserve">
+    <value>TweakHub מסיר תחילה את מסנן hidusbf מכל ההתקנים, כולל אלה שאינם מחוברים, ומפעיל מחדש את המחוברים. רק אז הוא מסיר את מנהל ההתקן.
+
+{0}</value>
+  </data>
+  <data name="HidusbfReverted" xml:space="preserve">
+    <value>הקצב לא אושר, ולכן TweakHub שחזר את ההתקן.</value>
+  </data>
+  <data name="HidusbfRestart" xml:space="preserve">
+    <value>הפעילו מחדש את Windows כדי להשלים את הסרת hidusbf.</value>
+  </data>
+  <data name="HidusbfWorking" xml:space="preserve">
+    <value>בתהליך…</value>
+  </data>
+  <data name="HidusbfStateNotInstalled" xml:space="preserve">
+    <value>מנהל התקן: לא מותקן</value>
+  </data>
+  <data name="HidusbfStateInstalled" xml:space="preserve">
+    <value>מנהל התקן: מותקן, גרסה מאומתת שאינה מטליאה את Windows</value>
+  </data>
+  <data name="HidusbfStateOther" xml:space="preserve">
+    <value>מנהל התקן: מותקנת גרסה אחרת של hidusbf. ‏TweakHub יכול רק להסיר אותה.</value>
+  </data>
+  <data name="HidusbfStateBroken" xml:space="preserve">
+    <value>מנהל התקן: חסר, אך התקנים מסוימים עדיין דורשים אותו ואולי לא יפעלו. בחרו "הסרת מנהל ההתקן" כדי לתקן אותם.</value>
+  </data>
+  <data name="HidusbfStateRestartPending" xml:space="preserve">
+    <value>מנהל התקן: בהסרה, הפעילו מחדש את Windows להשלמה</value>
+  </data>
+  <data name="HidusbfDevices" xml:space="preserve">
+    <value>התקני קלט USB:</value>
+  </data>
+  <data name="HidusbfNoDevices" xml:space="preserve">
+    <value>לא נמצא התקן USB.</value>
+  </data>
+  <data name="HidusbfFilterOn" xml:space="preserve">
+    <value>מסנן hidusbf פעיל, קצב שהוגדר: {0}</value>
+  </data>
+  <data name="HidusbfFilterOff" xml:space="preserve">
+    <value>אין מסנן hidusbf</value>
+  </data>
+  <data name="HidusbfNotConnected" xml:space="preserve">
+    <value>לא מחובר</value>
+  </data>
+  <data name="HidusbfNoRates" xml:space="preserve">
+    <value>מהירות ה-USB לא ידועה או לא נתמכת</value>
+  </data>
+  <data name="HidusbfSecurityNote" xml:space="preserve">
+    <value>הקצב שהוגדר הוא בקשה בלבד: מדדו את הקצב האמיתי בבדיקת דגימה. הגרסה ש-TweakHub משתמש בה פועלת כש-Secure Boot ושלמות הזיכרון מופעלים. גרסאות hidusbf שדורשות לכבות את שלמות הזיכרון אינן נתמכות.</value>
   </data>
 </root>

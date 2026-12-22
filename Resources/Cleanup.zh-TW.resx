@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -12,21 +12,21 @@
   <data name="PreviewExcluded" xml:space="preserve"><value>不計入估算和清理的項目（{0}）。</value></data>
   <data name="StorageRecommendations" xml:space="preserve"><value>清理建議</value></data>
   <data name="SavePreferences" xml:space="preserve"><value>儲存目前選擇</value></data>
-  <data name="Components" xml:space="preserve"><value>Windows 元件儲存</value></data>
-  <data name="ComponentHint" xml:space="preserve"><value>元件儲存需單獨分析。清理可能耗時較長，並會立即刪除已被取代的元件版本，沒有計劃任務的寬限期。需要系統管理員批準。</value></data>
-  <data name="Analyze" xml:space="preserve"><value>以系統管理員身份分析</value></data>
+  <data name="Components" xml:space="preserve"><value>Windows 元件存儲</value></data>
+  <data name="ComponentHint" xml:space="preserve"><value>元件存儲需單獨分析。清理可能耗時較長，并會立即刪除已被取代的元件版本，沒有計劃任務的寬限期。需要管理員批準。</value></data>
+  <data name="Analyze" xml:space="preserve"><value>以管理員身份分析</value></data>
   <data name="CleanComponents" xml:space="preserve"><value>清理元件</value></data>
   <data name="OriginalOutput" xml:space="preserve"><value>DISM 原始輸出</value></data>
   <data name="Review" xml:space="preserve"><value>掃描完成。請檢查所選項目。</value></data>
-  <data name="ScanCanceled" xml:space="preserve"><value>掃描已取消。請重新掃描後再清理。</value></data>
-  <data name="ConfirmClean" xml:space="preserve"><value>確認後將永久刪除這些項目。掃描後發生更改的檔案會被跳過。</value></data>
+  <data name="ScanCanceled" xml:space="preserve"><value>掃描已取消。請重新掃描后再清理。</value></data>
+  <data name="ConfirmClean" xml:space="preserve"><value>確認后將永久刪除這些項目。掃描后發生更改的檔案會被跳過。</value></data>
   <data name="Cleaning" xml:space="preserve"><value>正在清理所選類別…</value></data>
   <data name="CleanFinished" xml:space="preserve"><value>清理已結束。再次清理前請重新掃描。</value></data>
   <data name="AnalyzeAgain" xml:space="preserve"><value>清理前請重新分析元件。</value></data>
   <data name="ConfirmComponents" xml:space="preserve"><value>現在執行 DISM 元件清理嗎？已被取代的元件版本將立即刪除。</value></data>
   <data name="Servicing" xml:space="preserve"><value>正在等待 DISM 完成…</value></data>
   <data name="AnalysisResult" xml:space="preserve"><value>Windows 建議清理：{0}。可回收的包數量：{1}。</value></data>
-  <data name="SettingsUnavailable" xml:space="preserve"><value>Windows 無法在此裝置上開啟清理建議。</value></data>
+  <data name="SettingsUnavailable" xml:space="preserve"><value>Windows 無法在此設備上開啟清理建議。</value></data>
   <data name="PreferencesSaved" xml:space="preserve"><value>類別偏好已儲存。</value></data>
   <data name="Unknown" xml:space="preserve"><value>不可用</value></data>
   <data name="CacheEstimate" xml:space="preserve"><value>傳遞最佳化快取由 Windows 管理，可釋放的磁碟空間未知。</value></data>
@@ -37,9 +37,9 @@
   <data name="UserTemp" xml:space="preserve"><value>你的臨時檔案</value></data>
   <data name="UserTempHint" xml:space="preserve"><value>目前登入使用者的已知本機 Temp 目錄。保留近期檔案和已識別的診斷記錄檔。</value></data>
   <data name="WindowsTemp" xml:space="preserve"><value>Windows 臨時檔案</value></data>
-  <data name="WindowsTempHint" xml:space="preserve"><value>最後修改時間至少在一天前的 Windows Temp 檔案。僅包含此會話可訪問的項目。</value></data>
+  <data name="WindowsTempHint" xml:space="preserve"><value>最后修改時間至少在一天前的 Windows Temp 檔案。僅包含此會話可訪問的項目。</value></data>
   <data name="DeliveryOptimization" xml:space="preserve"><value>傳遞最佳化快取</value></data>
-  <data name="DeliveryOptimizationHint" xml:space="preserve"><value>由 Windows 識別的已完成且未固定的快取條目。刪除需要系統管理員批準。</value></data>
+  <data name="DeliveryOptimizationHint" xml:space="preserve"><value>由 Windows 識別的已完成且未固定的快取條目。刪除需要管理員批準。</value></data>
   <data name="ShaderCache" xml:space="preserve"><value>DirectX 和 GPU 著色器快取</value></data>
   <data name="ShaderCacheHint" xml:space="preserve"><value>可選的快取清理。重建著色器時，遊戲或圖形套用可能會短暫卡頓。</value></data>
   <data name="Completed" xml:space="preserve"><value>已完成</value></data>
@@ -53,13 +53,13 @@
   <data name="Unsafe" xml:space="preserve"><value>連結、重定向或不受支援的位置或條目</value></data>
   <data name="RecentOrProtected" xml:space="preserve"><value>近期或受保護的條目</value></data>
   <data name="Locked" xml:space="preserve"><value>正在使用的位置或條目</value></data>
-  <data name="Changed" xml:space="preserve"><value>預覽後已更改的條目</value></data>
+  <data name="Changed" xml:space="preserve"><value>預覽后已更改的條目</value></data>
   <data name="IdentityChanged" xml:space="preserve"><value>無法驗證原始使用者或允許的路徑。請重新掃描。</value></data>
   <data name="NoPreview" xml:space="preserve"><value>沒有可清理的已驗證快取條目。</value></data>
-  <data name="ElevationDeclined" xml:space="preserve"><value>系統管理員批準被拒絕。</value></data>
+  <data name="ElevationDeclined" xml:space="preserve"><value>管理員批準被拒絕。</value></data>
   <data name="CacheFailed" xml:space="preserve"><value>Windows 未確認快取清理。</value></data>
   <data name="ServicingBusy" xml:space="preserve"><value>Windows 元件維護已在進行中。</value></data>
-  <data name="ComponentVerificationFailed" xml:space="preserve"><value>清理已執行，但 DISM 隨後無法驗證元件儲存。請再次分析以檢視結果。</value></data>
+  <data name="ComponentVerificationFailed" xml:space="preserve"><value>清理已執行，但 DISM 隨后無法驗證元件存儲。請再次分析以檢視結果。</value></data>
   <data name="Disks" xml:space="preserve"><value>本機磁碟</value></data>
   <data name="ReadingDisks" xml:space="preserve"><value>正在讀取磁碟空間…</value></data>
   <data name="DiskUsage" xml:space="preserve"><value>已用 {0} · 可用 {1} · 共 {2}</value></data>

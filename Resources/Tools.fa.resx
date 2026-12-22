@@ -975,7 +975,7 @@
     <value>تحلیلگر مرورگری نرخ نمونه‌برداری دسته و HID از طریق WebHID؛ زمان‌بندی مرورگر دقت را به حدود 250 Hz محدود می‌کند. چیزی نصب نمی‌شود. فقط صفحه رسمی را باز می‌کند.</value>
   </data>
   <data name="DescriptionHidusbf" xml:space="preserve">
-    <value>نرخ نمونه‌برداری ماوس‌ها و دسته‌های USB را با یک filter driver اورکلاک می‌کند. درایورهای بدون امضا یا با امضای آزمایشی ممکن است با Secure Boot، ‏memory integrity یا ضدتقلب مسدود شوند و تنظیم نادرست می‌تواند دستگاه را از کار بیندازد. فایل مجوز ندارد. فقط مخزن رسمی را باز می‌کند.</value>
+    <value>Changes the polling rate of USB mice, keyboards and controllers with a third-party kernel driver by SweetLow. TweakHub can download, verify, install and remove its version that does not patch Windows; anti-cheat software may still block it. The files contain no license, so TweakHub does not redistribute them.</value>
   </data>
   <data name="DescriptionBattleBeaver" xml:space="preserve">
     <value>راهنمای اورکلاک دسته‌های PlayStation و Xbox روی رایانه برای نرخ نمونه‌برداری بالاتر. فقط با سخت‌افزار خودتان دنبال کنید و قوانین ضدتقلب را بررسی کنید. فقط صفحه رسمی را باز می‌کند.</value>
@@ -1284,5 +1284,122 @@
   </data>
   <data name="ManagedOpened" xml:space="preserve">
     <value>{0} باز شد.</value>
+  </data>
+  <data name="HidusbfManage" xml:space="preserve">
+    <value>راه‌اندازی</value>
+  </data>
+  <data name="HidusbfTitle" xml:space="preserve">
+    <value>‏نرخ نمونه‌برداری USB ‏(hidusbf)</value>
+  </data>
+  <data name="HidusbfHelp" xml:space="preserve">
+    <value>1. درایور را نصب کنید. 2. دستگاه و نرخ را انتخاب کنید و سپس اعمال کنید. 3. تأیید کنید که دستگاه همچنان کار می‌کند. هر مرحله قابل بازگشت است. یک ماوس یا صفحه‌کلید دوم دم دست داشته باشید.</value>
+  </data>
+  <data name="HidusbfRefresh" xml:space="preserve">
+    <value>تازه‌سازی</value>
+  </data>
+  <data name="HidusbfInstall" xml:space="preserve">
+    <value>نصب درایور</value>
+  </data>
+  <data name="HidusbfUninstall" xml:space="preserve">
+    <value>حذف نصب درایور</value>
+  </data>
+  <data name="HidusbfDevice" xml:space="preserve">
+    <value>دستگاه USB</value>
+  </data>
+  <data name="HidusbfRate" xml:space="preserve">
+    <value>نرخ نمونه‌برداری</value>
+  </data>
+  <data name="HidusbfApply" xml:space="preserve">
+    <value>اعمال نرخ</value>
+  </data>
+  <data name="HidusbfRestore" xml:space="preserve">
+    <value>بازیابی دستگاه</value>
+  </data>
+  <data name="HidusbfKeep" xml:space="preserve">
+    <value>دستگاه کار می‌کند: نرخ حفظ شود ({0} ثانیه)</value>
+  </data>
+  <data name="HidusbfRateDefault" xml:space="preserve">
+    <value>پیش‌فرض دستگاه</value>
+  </data>
+  <data name="HidusbfHashMismatch" xml:space="preserve">
+    <value>فایل hidusbf با نسخه‌ای که TweakHub تأیید کرده مطابقت ندارد. چیزی نصب نشد.</value>
+  </data>
+  <data name="HidusbfUnsupported" xml:space="preserve">
+    <value>‏TweakHub فقط در Windows x86 ‏64 بیتی (x64) از hidusbf پشتیبانی می‌کند.</value>
+  </data>
+  <data name="HidusbfNotActive" xml:space="preserve">
+    <value>دستگاه با درایور hidusbf دوباره راه‌اندازی نشد.</value>
+  </data>
+  <data name="HidusbfFilterRemains" xml:space="preserve">
+    <value>برخی دستگاه‌ها هنوز از فیلتر hidusbf استفاده می‌کنند، بنابراین درایور آن حذف نشد:</value>
+  </data>
+  <data name="HidusbfInstallWarning" xml:space="preserve">
+    <value>‏hidusbf یک درایور هسته‌ی شخص ثالث است که TweakHub آن را نگهداری نمی‌کند. با دسترسی کامل به Windows اجرا می‌شود.
+
+• نرم‌افزار ضدتقلب ممکن است بازی را مسدود کند یا درباره‌ی حساب شما اقدام کند.
+• ممکن است دستگاهی از پاسخ دادن بازبماند.
+• نرخ نمونه‌برداری جدید تضمین نمی‌شود.
+
+‏TweakHub نسخه‌ای را دانلود می‌کند که Windows را وصله نمی‌کند، SHA-256 آن را بررسی و یک بار بارگذاری می‌کند. اگر Windows آن را نپذیرد، TweakHub حذفش می‌کند. در این مرحله هیچ دستگاهی تغییر نمی‌کند و Secure Boot و یکپارچگی حافظه به همان حال می‌مانند.
+
+منبع: {0}</value>
+  </data>
+  <data name="HidusbfApplyWarning" xml:space="preserve">
+    <value>‏{0} روی {1} Hz تنظیم و دوباره راه‌اندازی می‌شود، بنابراین لحظه‌ای قطع می‌شود.
+
+سپس {2} ثانیه فرصت دارید تأیید کنید که همچنان کار می‌کند. بدون تأیید، TweakHub آن را خودکار بازیابی می‌کند. در این مدت رایانه را خاموش نکنید.</value>
+  </data>
+  <data name="HidusbfRestoreWarning" xml:space="preserve">
+    <value>‏TweakHub فیلتر hidusbf را از {0} برمی‌دارد، فیلترهای دیگر آن را نگه می‌دارد و آن را دوباره راه‌اندازی می‌کند. دستگاه به نرخ خودش برمی‌گردد.</value>
+  </data>
+  <data name="HidusbfUninstallWarning" xml:space="preserve">
+    <value>‏TweakHub ابتدا فیلتر hidusbf را از همه‌ی دستگاه‌ها، از جمله دستگاه‌های متصل‌نشده، برمی‌دارد و دستگاه‌های متصل را دوباره راه‌اندازی می‌کند. تنها پس از آن درایور را حذف می‌کند.
+
+{0}</value>
+  </data>
+  <data name="HidusbfReverted" xml:space="preserve">
+    <value>نرخ تأیید نشد، بنابراین TweakHub دستگاه را بازیابی کرد.</value>
+  </data>
+  <data name="HidusbfRestart" xml:space="preserve">
+    <value>برای تکمیل حذف hidusbf، Windows را دوباره راه‌اندازی کنید.</value>
+  </data>
+  <data name="HidusbfWorking" xml:space="preserve">
+    <value>در حال انجام…</value>
+  </data>
+  <data name="HidusbfStateNotInstalled" xml:space="preserve">
+    <value>درایور: نصب نشده</value>
+  </data>
+  <data name="HidusbfStateInstalled" xml:space="preserve">
+    <value>درایور: نصب شده، نسخه‌ی تأییدشده‌ای که Windows را وصله نمی‌کند</value>
+  </data>
+  <data name="HidusbfStateOther" xml:space="preserve">
+    <value>درایور: نسخه‌ی دیگری از hidusbf نصب است. TweakHub فقط می‌تواند آن را حذف کند.</value>
+  </data>
+  <data name="HidusbfStateBroken" xml:space="preserve">
+    <value>درایور: موجود نیست، اما برخی دستگاه‌ها هنوز آن را می‌خواهند و ممکن است کار نکنند. برای تعمیر آن‌ها «حذف نصب درایور» را انتخاب کنید.</value>
+  </data>
+  <data name="HidusbfStateRestartPending" xml:space="preserve">
+    <value>درایور: در حال حذف، برای تکمیل Windows را دوباره راه‌اندازی کنید</value>
+  </data>
+  <data name="HidusbfDevices" xml:space="preserve">
+    <value>دستگاه‌های ورودی USB:</value>
+  </data>
+  <data name="HidusbfNoDevices" xml:space="preserve">
+    <value>هیچ دستگاه USB پیدا نشد.</value>
+  </data>
+  <data name="HidusbfFilterOn" xml:space="preserve">
+    <value>‏فیلتر hidusbf روشن، نرخ تنظیم‌شده: {0}</value>
+  </data>
+  <data name="HidusbfFilterOff" xml:space="preserve">
+    <value>بدون فیلتر hidusbf</value>
+  </data>
+  <data name="HidusbfNotConnected" xml:space="preserve">
+    <value>متصل نیست</value>
+  </data>
+  <data name="HidusbfNoRates" xml:space="preserve">
+    <value>‏سرعت USB نامشخص یا پشتیبانی‌نشده</value>
+  </data>
+  <data name="HidusbfSecurityNote" xml:space="preserve">
+    <value>نرخ تنظیم‌شده فقط یک درخواست است: نرخ واقعی را با آزمون نمونه‌برداری بسنجید. نسخه‌ای که TweakHub استفاده می‌کند با روشن بودن Secure Boot و یکپارچگی حافظه کار می‌کند. نسخه‌هایی از hidusbf که به خاموش بودن یکپارچگی حافظه نیاز دارند پشتیبانی نمی‌شوند.</value>
   </data>
 </root>

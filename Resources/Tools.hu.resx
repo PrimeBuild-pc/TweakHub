@@ -975,7 +975,7 @@ Oka elégtelen jogosultság vagy a célalkalmazás hiánya lehet.</value>
     <value>Böngészőalapú gamepad- és HID-lekérdezés-elemző WebHID-en keresztül; a böngésző időzítése a pontosságot kb. 250 Hz-re korlátozza. Nem kell telepíteni. Csak a hivatalos oldalt nyitja meg.</value>
   </data>
   <data name="DescriptionHidusbf" xml:space="preserve">
-    <value>Szűrő-illesztőprogrammal túlhajtja az USB-egerek és kontrollerek lekérdezési gyakoriságát. Az aláíratlan vagy tesztaláírású illesztőprogramokat a Secure Boot, a memóriaintegritás vagy a csalás elleni szoftver blokkolhatja, és egy rossz beállítás miatt az eszköz leállhat. Nincs licencfájl. Csak a hivatalos tárolót nyitja meg.</value>
+    <value>Changes the polling rate of USB mice, keyboards and controllers with a third-party kernel driver by SweetLow. TweakHub can download, verify, install and remove its version that does not patch Windows; anti-cheat software may still block it. The files contain no license, so TweakHub does not redistribute them.</value>
   </data>
   <data name="DescriptionBattleBeaver" xml:space="preserve">
     <value>Útmutató PlayStation és Xbox kontrollerek túlhajtásához PC-n a magasabb lekérdezési gyakoriságért. Csak saját hardveren kövesse, és ellenőrizze a csalás elleni szabályokat. Csak a hivatalos oldalt nyitja meg.</value>
@@ -1284,5 +1284,122 @@ Erősítse meg a letöltés és telepítés indítását.</value>
   </data>
   <data name="ManagedOpened" xml:space="preserve">
     <value>{0} megnyitva.</value>
+  </data>
+  <data name="HidusbfManage" xml:space="preserve">
+    <value>Beállítás</value>
+  </data>
+  <data name="HidusbfTitle" xml:space="preserve">
+    <value>USB lekérdezési gyakoriság (hidusbf)</value>
+  </data>
+  <data name="HidusbfHelp" xml:space="preserve">
+    <value>1. Telepítse az illesztőprogramot. 2. Válasszon eszközt és gyakoriságot, majd alkalmazza. 3. Erősítse meg, hogy az eszköz továbbra is működik. Minden lépés visszavonható. Legyen kéznél egy tartalék egér vagy billentyűzet.</value>
+  </data>
+  <data name="HidusbfRefresh" xml:space="preserve">
+    <value>Frissítés</value>
+  </data>
+  <data name="HidusbfInstall" xml:space="preserve">
+    <value>Illesztőprogram telepítése</value>
+  </data>
+  <data name="HidusbfUninstall" xml:space="preserve">
+    <value>Illesztőprogram eltávolítása</value>
+  </data>
+  <data name="HidusbfDevice" xml:space="preserve">
+    <value>USB-eszköz</value>
+  </data>
+  <data name="HidusbfRate" xml:space="preserve">
+    <value>Lekérdezési gyakoriság</value>
+  </data>
+  <data name="HidusbfApply" xml:space="preserve">
+    <value>Gyakoriság alkalmazása</value>
+  </data>
+  <data name="HidusbfRestore" xml:space="preserve">
+    <value>Eszköz visszaállítása</value>
+  </data>
+  <data name="HidusbfKeep" xml:space="preserve">
+    <value>Az eszköz működik: gyakoriság megtartása ({0} mp)</value>
+  </data>
+  <data name="HidusbfRateDefault" xml:space="preserve">
+    <value>az eszköz alapértéke</value>
+  </data>
+  <data name="HidusbfHashMismatch" xml:space="preserve">
+    <value>A hidusbf fájl nem egyezik a TweakHub által ellenőrzött verzióval. Semmi sem települt.</value>
+  </data>
+  <data name="HidusbfUnsupported" xml:space="preserve">
+    <value>A TweakHub csak 64 bites x86 Windowson (x64) támogatja a hidusbf-et.</value>
+  </data>
+  <data name="HidusbfNotActive" xml:space="preserve">
+    <value>Az eszköz nem indult újra a hidusbf illesztőprogrammal.</value>
+  </data>
+  <data name="HidusbfFilterRemains" xml:space="preserve">
+    <value>Néhány eszköz még használja a hidusbf szűrőt, ezért az illesztőprogramja nem lett eltávolítva:</value>
+  </data>
+  <data name="HidusbfInstallWarning" xml:space="preserve">
+    <value>A hidusbf külső fejlesztésű kernel-illesztőprogram, amelyet nem a TweakHub tart karban. Teljes hozzáféréssel fut a Windowshoz.
+
+• A csalásgátló szoftver letilthat egy játékot, vagy intézkedhet a fiókja ellen.
+• Előfordulhat, hogy egy eszköz nem válaszol.
+• Az új lekérdezési gyakoriság nem garantált.
+
+A TweakHub azt a verziót tölti le, amely nem módosítja a Windowst, ellenőrzi az SHA-256 értékét, és egyszer betölti. Ha a Windows elutasítja, a TweakHub eltávolítja. Ebben a lépésben egy eszköz sem változik, a Biztonságos rendszerindítás és a memóriaintegritás pedig változatlan marad.
+
+Forrás: {0}</value>
+  </data>
+  <data name="HidusbfApplyWarning" xml:space="preserve">
+    <value>A(z) {0} {1} Hz-re lesz állítva és újraindul, ezért egy pillanatra lecsatlakozik.
+
+Ezután {2} másodperce van megerősíteni, hogy továbbra is működik. Megerősítés nélkül a TweakHub automatikusan visszaállítja. Közben ne kapcsolja ki a számítógépet.</value>
+  </data>
+  <data name="HidusbfRestoreWarning" xml:space="preserve">
+    <value>A TweakHub eltávolítja a hidusbf szűrőt a(z) {0} eszközről, megtartja a többi szűrőjét, és újraindítja. Az eszköz visszatér a saját gyakoriságára.</value>
+  </data>
+  <data name="HidusbfUninstallWarning" xml:space="preserve">
+    <value>A TweakHub először minden eszközről eltávolítja a hidusbf szűrőt, a nem csatlakoztatottakról is, és újraindítja a csatlakoztatottakat. Csak ezután távolítja el az illesztőprogramot.
+
+{0}</value>
+  </data>
+  <data name="HidusbfReverted" xml:space="preserve">
+    <value>A gyakoriság nem lett megerősítve, ezért a TweakHub visszaállította az eszközt.</value>
+  </data>
+  <data name="HidusbfRestart" xml:space="preserve">
+    <value>Indítsa újra a Windowst a hidusbf eltávolításának befejezéséhez.</value>
+  </data>
+  <data name="HidusbfWorking" xml:space="preserve">
+    <value>Folyamatban…</value>
+  </data>
+  <data name="HidusbfStateNotInstalled" xml:space="preserve">
+    <value>Illesztőprogram: nincs telepítve</value>
+  </data>
+  <data name="HidusbfStateInstalled" xml:space="preserve">
+    <value>Illesztőprogram: telepítve, ellenőrzött verzió, amely nem módosítja a Windowst</value>
+  </data>
+  <data name="HidusbfStateOther" xml:space="preserve">
+    <value>Illesztőprogram: a hidusbf egy másik verziója van telepítve. A TweakHub csak eltávolítani tudja.</value>
+  </data>
+  <data name="HidusbfStateBroken" xml:space="preserve">
+    <value>Illesztőprogram: hiányzik, de néhány eszköz még igényli, és lehet, hogy nem működik. A javításukhoz válassza az „Illesztőprogram eltávolítása” lehetőséget.</value>
+  </data>
+  <data name="HidusbfStateRestartPending" xml:space="preserve">
+    <value>Illesztőprogram: eltávolítás alatt, a befejezéshez indítsa újra a Windowst</value>
+  </data>
+  <data name="HidusbfDevices" xml:space="preserve">
+    <value>USB beviteli eszközök:</value>
+  </data>
+  <data name="HidusbfNoDevices" xml:space="preserve">
+    <value>Nem található USB-eszköz.</value>
+  </data>
+  <data name="HidusbfFilterOn" xml:space="preserve">
+    <value>hidusbf szűrő bekapcsolva, beállított gyakoriság: {0}</value>
+  </data>
+  <data name="HidusbfFilterOff" xml:space="preserve">
+    <value>nincs hidusbf szűrő</value>
+  </data>
+  <data name="HidusbfNotConnected" xml:space="preserve">
+    <value>nincs csatlakoztatva</value>
+  </data>
+  <data name="HidusbfNoRates" xml:space="preserve">
+    <value>Ismeretlen vagy nem támogatott USB-sebesség</value>
+  </data>
+  <data name="HidusbfSecurityNote" xml:space="preserve">
+    <value>A beállított gyakoriság csak kérés: a valósat lekérdezési teszttel mérje meg. A TweakHub által használt verzió bekapcsolt Biztonságos rendszerindítás és memóriaintegritás mellett működik. A memóriaintegritás kikapcsolását igénylő hidusbf verziók nem támogatottak.</value>
   </data>
 </root>

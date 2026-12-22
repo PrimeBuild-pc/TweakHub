@@ -975,7 +975,7 @@ Cela peut venir d’autorisations insuffisantes ou d’une application cible ind
     <value>Analyseur de manettes et d’interrogation HID dans le navigateur via WebHID ; la précision est limitée à environ 250 Hz par le navigateur. Rien à installer. Ouvre uniquement la page officielle.</value>
   </data>
   <data name="DescriptionHidusbf" xml:space="preserve">
-    <value>Overclocke le taux d’interrogation des souris et manettes USB avec un pilote filtre. Les pilotes non signés ou de test peuvent être bloqués par Secure Boot, l’intégrité de la mémoire ou un anti-triche, et un mauvais réglage peut empêcher le périphérique de fonctionner. Aucun fichier de licence. Ouvre uniquement le dépôt officiel.</value>
+    <value>Changes the polling rate of USB mice, keyboards and controllers with a third-party kernel driver by SweetLow. TweakHub can download, verify, install and remove its version that does not patch Windows; anti-cheat software may still block it. The files contain no license, so TweakHub does not redistribute them.</value>
   </data>
   <data name="DescriptionBattleBeaver" xml:space="preserve">
     <value>Guide pour overclocker les manettes PlayStation et Xbox sur PC et obtenir un taux d’interrogation plus élevé. Suivez-le uniquement avec votre propre matériel et vérifiez les règles anti-triche. Ouvre uniquement la page officielle.</value>
@@ -1284,5 +1284,122 @@ Confirmez pour lancer le téléchargement et l’installation.</value>
   </data>
   <data name="ManagedOpened" xml:space="preserve">
     <value>{0} ouvert.</value>
+  </data>
+  <data name="HidusbfManage" xml:space="preserve">
+    <value>Configurer</value>
+  </data>
+  <data name="HidusbfTitle" xml:space="preserve">
+    <value>Fréquence d’interrogation USB (hidusbf)</value>
+  </data>
+  <data name="HidusbfHelp" xml:space="preserve">
+    <value>1. Installez le pilote. 2. Choisissez un périphérique et une fréquence, puis appliquez. 3. Vérifiez que le périphérique fonctionne toujours. Chaque étape est réversible. Gardez une seconde souris ou un second clavier à portée de main.</value>
+  </data>
+  <data name="HidusbfRefresh" xml:space="preserve">
+    <value>Actualiser</value>
+  </data>
+  <data name="HidusbfInstall" xml:space="preserve">
+    <value>Installer le pilote</value>
+  </data>
+  <data name="HidusbfUninstall" xml:space="preserve">
+    <value>Désinstaller le pilote</value>
+  </data>
+  <data name="HidusbfDevice" xml:space="preserve">
+    <value>Périphérique USB</value>
+  </data>
+  <data name="HidusbfRate" xml:space="preserve">
+    <value>Fréquence d’interrogation</value>
+  </data>
+  <data name="HidusbfApply" xml:space="preserve">
+    <value>Appliquer la fréquence</value>
+  </data>
+  <data name="HidusbfRestore" xml:space="preserve">
+    <value>Restaurer le périphérique</value>
+  </data>
+  <data name="HidusbfKeep" xml:space="preserve">
+    <value>Le périphérique fonctionne : garder la fréquence ({0} s)</value>
+  </data>
+  <data name="HidusbfRateDefault" xml:space="preserve">
+    <value>valeur par défaut du périphérique</value>
+  </data>
+  <data name="HidusbfHashMismatch" xml:space="preserve">
+    <value>Le fichier hidusbf ne correspond pas à la version vérifiée par TweakHub. Rien n’a été installé.</value>
+  </data>
+  <data name="HidusbfUnsupported" xml:space="preserve">
+    <value>TweakHub ne prend en charge hidusbf que sur Windows x86 64 bits (x64).</value>
+  </data>
+  <data name="HidusbfNotActive" xml:space="preserve">
+    <value>Le périphérique n’a pas redémarré avec le pilote hidusbf.</value>
+  </data>
+  <data name="HidusbfFilterRemains" xml:space="preserve">
+    <value>Certains périphériques utilisent encore le filtre hidusbf, son pilote n’a donc pas été supprimé :</value>
+  </data>
+  <data name="HidusbfInstallWarning" xml:space="preserve">
+    <value>hidusbf est un pilote noyau tiers que TweakHub ne maintient pas. Il s’exécute avec un accès complet à Windows.
+
+• Un logiciel anti-triche peut bloquer un jeu ou sanctionner votre compte.
+• Un périphérique peut cesser de répondre.
+• La nouvelle fréquence d’interrogation n’est pas garantie.
+
+TweakHub télécharge la version qui ne modifie pas Windows, vérifie son SHA-256 et la charge une fois. Si Windows la refuse, TweakHub la supprime. Aucun périphérique n’est modifié à cette étape ; le démarrage sécurisé et l’intégrité de la mémoire restent inchangés.
+
+Source : {0}</value>
+  </data>
+  <data name="HidusbfApplyWarning" xml:space="preserve">
+    <value>{0} sera réglé sur {1} Hz et redémarré : il se déconnectera un instant.
+
+Vous aurez ensuite {2} secondes pour confirmer qu’il fonctionne toujours. Sans confirmation, TweakHub le restaure automatiquement. N’éteignez pas le PC entre-temps.</value>
+  </data>
+  <data name="HidusbfRestoreWarning" xml:space="preserve">
+    <value>TweakHub retire le filtre hidusbf de {0}, conserve ses autres filtres et le redémarre. Le périphérique revient à sa propre fréquence.</value>
+  </data>
+  <data name="HidusbfUninstallWarning" xml:space="preserve">
+    <value>TweakHub retire d’abord le filtre hidusbf de tous les périphériques, y compris ceux non connectés, et redémarre ceux qui sont connectés. Ce n’est qu’ensuite qu’il supprime le pilote.
+
+{0}</value>
+  </data>
+  <data name="HidusbfReverted" xml:space="preserve">
+    <value>La fréquence n’a pas été confirmée, TweakHub a donc restauré le périphérique.</value>
+  </data>
+  <data name="HidusbfRestart" xml:space="preserve">
+    <value>Redémarrez Windows pour terminer la suppression de hidusbf.</value>
+  </data>
+  <data name="HidusbfWorking" xml:space="preserve">
+    <value>Traitement en cours…</value>
+  </data>
+  <data name="HidusbfStateNotInstalled" xml:space="preserve">
+    <value>Pilote : non installé</value>
+  </data>
+  <data name="HidusbfStateInstalled" xml:space="preserve">
+    <value>Pilote : installé, version vérifiée qui ne modifie pas Windows</value>
+  </data>
+  <data name="HidusbfStateOther" xml:space="preserve">
+    <value>Pilote : une autre version de hidusbf est installée. TweakHub peut seulement la supprimer.</value>
+  </data>
+  <data name="HidusbfStateBroken" xml:space="preserve">
+    <value>Pilote : absent, mais certains périphériques le demandent encore et pourraient ne pas fonctionner. Choisissez « Désinstaller le pilote » pour les réparer.</value>
+  </data>
+  <data name="HidusbfStateRestartPending" xml:space="preserve">
+    <value>Pilote : en cours de suppression, redémarrez Windows pour terminer</value>
+  </data>
+  <data name="HidusbfDevices" xml:space="preserve">
+    <value>Périphériques d’entrée USB :</value>
+  </data>
+  <data name="HidusbfNoDevices" xml:space="preserve">
+    <value>Aucun périphérique USB trouvé.</value>
+  </data>
+  <data name="HidusbfFilterOn" xml:space="preserve">
+    <value>filtre hidusbf actif, fréquence réglée : {0}</value>
+  </data>
+  <data name="HidusbfFilterOff" xml:space="preserve">
+    <value>aucun filtre hidusbf</value>
+  </data>
+  <data name="HidusbfNotConnected" xml:space="preserve">
+    <value>non connecté</value>
+  </data>
+  <data name="HidusbfNoRates" xml:space="preserve">
+    <value>Vitesse USB inconnue ou non prise en charge</value>
+  </data>
+  <data name="HidusbfSecurityNote" xml:space="preserve">
+    <value>La fréquence réglée est une demande : mesurez la fréquence réelle avec un test d’interrogation. La version utilisée par TweakHub fonctionne avec le démarrage sécurisé et l’intégrité de la mémoire activés. Les versions de hidusbf qui exigent de désactiver l’intégrité de la mémoire ne sont pas prises en charge.</value>
   </data>
 </root>

@@ -975,7 +975,7 @@ Ini mungkin disebabkan izin yang tidak cukup atau aplikasi target tidak tersedia
     <value>Penganalisis polling gamepad dan HID berbasis browser lewat WebHID; pewaktuan browser membatasi presisi hingga sekitar 250 Hz. Tidak perlu memasang apa pun. Hanya membuka halaman resmi.</value>
   </data>
   <data name="DescriptionHidusbf" xml:space="preserve">
-    <value>Meng-overclock polling rate mouse dan kontroler USB dengan driver filter. Driver tidak bertanda tangan atau bertanda tangan uji dapat diblokir oleh Secure Boot, integritas memori, atau perangkat lunak anti-cheat, dan pengaturan yang buruk dapat membuat perangkat berhenti berfungsi. Tanpa file lisensi. Hanya membuka repositori resmi.</value>
+    <value>Changes the polling rate of USB mice, keyboards and controllers with a third-party kernel driver by SweetLow. TweakHub can download, verify, install and remove its version that does not patch Windows; anti-cheat software may still block it. The files contain no license, so TweakHub does not redistribute them.</value>
   </data>
   <data name="DescriptionBattleBeaver" xml:space="preserve">
     <value>Panduan overclocking kontroler PlayStation dan Xbox di PC untuk polling rate yang lebih tinggi. Ikuti hanya dengan perangkat keras Anda sendiri dan periksa aturan anti-cheat. Hanya membuka halaman resmi.</value>
@@ -1284,5 +1284,122 @@ Konfirmasi untuk memulai unduhan dan instalasi.</value>
   </data>
   <data name="ManagedOpened" xml:space="preserve">
     <value>{0} dibuka.</value>
+  </data>
+  <data name="HidusbfManage" xml:space="preserve">
+    <value>Siapkan</value>
+  </data>
+  <data name="HidusbfTitle" xml:space="preserve">
+    <value>Laju polling USB (hidusbf)</value>
+  </data>
+  <data name="HidusbfHelp" xml:space="preserve">
+    <value>1. Instal driver. 2. Pilih perangkat dan laju, lalu terapkan. 3. Konfirmasikan bahwa perangkat masih berfungsi. Setiap langkah bisa dibatalkan. Siapkan mouse atau keyboard cadangan.</value>
+  </data>
+  <data name="HidusbfRefresh" xml:space="preserve">
+    <value>Segarkan</value>
+  </data>
+  <data name="HidusbfInstall" xml:space="preserve">
+    <value>Instal driver</value>
+  </data>
+  <data name="HidusbfUninstall" xml:space="preserve">
+    <value>Copot driver</value>
+  </data>
+  <data name="HidusbfDevice" xml:space="preserve">
+    <value>Perangkat USB</value>
+  </data>
+  <data name="HidusbfRate" xml:space="preserve">
+    <value>Laju polling</value>
+  </data>
+  <data name="HidusbfApply" xml:space="preserve">
+    <value>Terapkan laju</value>
+  </data>
+  <data name="HidusbfRestore" xml:space="preserve">
+    <value>Pulihkan perangkat</value>
+  </data>
+  <data name="HidusbfKeep" xml:space="preserve">
+    <value>Perangkat berfungsi: pertahankan laju ({0} dtk)</value>
+  </data>
+  <data name="HidusbfRateDefault" xml:space="preserve">
+    <value>bawaan perangkat</value>
+  </data>
+  <data name="HidusbfHashMismatch" xml:space="preserve">
+    <value>Berkas hidusbf tidak cocok dengan versi yang diverifikasi TweakHub. Tidak ada yang diinstal.</value>
+  </data>
+  <data name="HidusbfUnsupported" xml:space="preserve">
+    <value>TweakHub mendukung hidusbf hanya di Windows x86 64-bit (x64).</value>
+  </data>
+  <data name="HidusbfNotActive" xml:space="preserve">
+    <value>Perangkat tidak mulai kembali dengan driver hidusbf.</value>
+  </data>
+  <data name="HidusbfFilterRemains" xml:space="preserve">
+    <value>Beberapa perangkat masih memakai filter hidusbf, sehingga drivernya tidak dihapus:</value>
+  </data>
+  <data name="HidusbfInstallWarning" xml:space="preserve">
+    <value>hidusbf adalah driver kernel pihak ketiga yang tidak dipelihara TweakHub. Driver ini berjalan dengan akses penuh ke Windows.
+
+• Perangkat lunak anti-cheat dapat memblokir game atau menindak akun Anda.
+• Perangkat bisa berhenti merespons.
+• Laju polling baru tidak dijamin.
+
+TweakHub mengunduh versi yang tidak menambal Windows, memeriksa SHA-256-nya, dan memuatnya sekali. Jika Windows menolaknya, TweakHub menghapusnya. Tidak ada perangkat yang berubah pada langkah ini; Secure Boot dan integritas memori tetap seperti semula.
+
+Sumber: {0}</value>
+  </data>
+  <data name="HidusbfApplyWarning" xml:space="preserve">
+    <value>{0} akan disetel ke {1} Hz dan dimulai ulang, sehingga terputus sesaat.
+
+Setelah itu Anda punya {2} detik untuk mengonfirmasi bahwa perangkat masih berfungsi. Tanpa konfirmasi, TweakHub memulihkannya secara otomatis. Jangan matikan PC selama itu.</value>
+  </data>
+  <data name="HidusbfRestoreWarning" xml:space="preserve">
+    <value>TweakHub menghapus filter hidusbf dari {0}, mempertahankan filter lainnya, dan memulai ulang perangkat. Perangkat kembali ke lajunya sendiri.</value>
+  </data>
+  <data name="HidusbfUninstallWarning" xml:space="preserve">
+    <value>TweakHub lebih dulu menghapus filter hidusbf dari semua perangkat, termasuk yang tidak tersambung, dan memulai ulang yang tersambung. Baru setelah itu driver dihapus.
+
+{0}</value>
+  </data>
+  <data name="HidusbfReverted" xml:space="preserve">
+    <value>Laju tidak dikonfirmasi, sehingga TweakHub memulihkan perangkat.</value>
+  </data>
+  <data name="HidusbfRestart" xml:space="preserve">
+    <value>Mulai ulang Windows untuk menyelesaikan penghapusan hidusbf.</value>
+  </data>
+  <data name="HidusbfWorking" xml:space="preserve">
+    <value>Sedang diproses…</value>
+  </data>
+  <data name="HidusbfStateNotInstalled" xml:space="preserve">
+    <value>Driver: tidak terinstal</value>
+  </data>
+  <data name="HidusbfStateInstalled" xml:space="preserve">
+    <value>Driver: terinstal, versi terverifikasi yang tidak menambal Windows</value>
+  </data>
+  <data name="HidusbfStateOther" xml:space="preserve">
+    <value>Driver: versi hidusbf lain terinstal. TweakHub hanya bisa menghapusnya.</value>
+  </data>
+  <data name="HidusbfStateBroken" xml:space="preserve">
+    <value>Driver: hilang, tetapi beberapa perangkat masih memintanya dan mungkin tidak berfungsi. Pilih “Copot driver” untuk memperbaikinya.</value>
+  </data>
+  <data name="HidusbfStateRestartPending" xml:space="preserve">
+    <value>Driver: sedang dihapus, mulai ulang Windows untuk menyelesaikan</value>
+  </data>
+  <data name="HidusbfDevices" xml:space="preserve">
+    <value>Perangkat input USB:</value>
+  </data>
+  <data name="HidusbfNoDevices" xml:space="preserve">
+    <value>Tidak ada perangkat USB ditemukan.</value>
+  </data>
+  <data name="HidusbfFilterOn" xml:space="preserve">
+    <value>filter hidusbf aktif, laju disetel: {0}</value>
+  </data>
+  <data name="HidusbfFilterOff" xml:space="preserve">
+    <value>tanpa filter hidusbf</value>
+  </data>
+  <data name="HidusbfNotConnected" xml:space="preserve">
+    <value>tidak tersambung</value>
+  </data>
+  <data name="HidusbfNoRates" xml:space="preserve">
+    <value>Kecepatan USB tidak diketahui atau tidak didukung</value>
+  </data>
+  <data name="HidusbfSecurityNote" xml:space="preserve">
+    <value>Laju yang disetel hanyalah permintaan: ukur laju sebenarnya dengan uji polling. Versi yang dipakai TweakHub berfungsi dengan Secure Boot dan integritas memori aktif. Versi hidusbf yang mengharuskan integritas memori dimatikan tidak didukung.</value>
   </data>
 </root>
