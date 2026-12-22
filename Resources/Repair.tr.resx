@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Onarım</value></data>
+  <data name="Description" xml:space="preserve"><value>Çekirdek belleği için salt okunur Windows tanılaması.</value></data>
+  <data name="Overview" xml:space="preserve"><value>Belleğe genel bakış</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Anlık görüntüyü yenile</value></data>
+  <data name="Snapshot" xml:space="preserve"><value>Disk belleğine alınmayan havuz {0:N1} MiB · Disk belleğine alınan havuz {1:N1} MiB · Kullanılabilir {2:N1} MiB · Kaydedilen {3:N1} / {4:N1} MiB (%{5:N1})</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>Kullanılamıyor (Windows hatası {0})</value></data>
+  <data name="Session" xml:space="preserve"><value>Çekirdek havuzu kaydı</value></data>
+  <data name="Instructions" xml:space="preserve"><value>Bilgisayar boştayken başlatın. Belirtiyi yeniden oluşturmadan hemen önce İş yükünü başlat'ı seçin, iş yükünün sonunda Boşta durumuna dön'ü seçin. Durdurmadan önce bilgisayarı en az bir dakika boşta tutun. Kayıt 30 dakika sonra veya bu sayfadan ayrıldığınızda otomatik biter. Sonuçları karşılaştırmak için aynı iş yüküyle tekrarlayın.</value></data>
+  <data name="Start" xml:space="preserve"><value>Kaydı başlat</value></data>
+  <data name="Mark" xml:space="preserve"><value>Belirtiyi işaretle</value></data>
+  <data name="Stop" xml:space="preserve"><value>Bitir ve değerlendir</value></data>
+  <data name="BeginLoad" xml:space="preserve"><value>İş yükünü başlat</value></data>
+  <data name="BeginIdle" xml:space="preserve"><value>Boşta durumuna dön</value></data>
+  <data name="Minimum" xml:space="preserve"><value>{0} · en az {1:N0} sn kaldı</value></data>
+  <data name="Baseline" xml:space="preserve"><value>Boşta referans değeri</value></data>
+  <data name="Workload" xml:space="preserve"><value>İş yükü</value></data>
+  <data name="Recovery" xml:space="preserve"><value>İş yükünden sonra boşta</value></data>
+  <data name="Symptom" xml:space="preserve"><value>Belirti işaretlendi</value></data>
+  <data name="Coverage" xml:space="preserve"><value>Toplanan bellek örnekleri {0} / {1}</value></data>
+  <data name="Timeline" xml:space="preserve"><value>Bellek zaman çizelgesi</value></data>
+  <data name="Time" xml:space="preserve"><value>Geçen süre</value></data>
+  <data name="Phase" xml:space="preserve"><value>Aşama</value></data>
+  <data name="Nonpaged" xml:space="preserve"><value>Sayfalanmayan (MiB)</value></data>
+  <data name="Paged" xml:space="preserve"><value>Sayfalanan (MiB)</value></data>
+  <data name="Available" xml:space="preserve"><value>Kullanılabilir (MiB)</value></data>
+  <data name="Commit" xml:space="preserve"><value>Kaydedilen (%)</value></data>
+  <data name="NoGrowth" xml:space="preserve"><value>Bu oturumda sayfalanmayan havuzda sürekli bir büyüme gözlenmedi.</value></data>
+  <data name="SuspectedGrowth" xml:space="preserve"><value>Sayfalanmayan havuzda büyüme şüphesi. Yük altında tekrar tekrar arttı ve boşta yüksek kaldı. Nedeni hâlâ bilinmiyor. Etiketleri PoolMon ile karşılaştırın.</value></data>
+  <data name="Inconclusive" xml:space="preserve"><value>Belirsiz eğilim. Aynı iş yüküyle, kararlı bir referans değeri ve daha uzun bir boşta süresiyle tekrarlayın.</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>Eğilim denetlenmedi. Bir aşama çok kısaydı, bir örnek alınamadı veya örneklemede boşluk vardı.</value></data>
+  <data name="Evidence" xml:space="preserve"><value>Boşta referans {0:N1} MiB · İş yükünden sonraki değişim {1:+0.0;-0.0;0.0} MiB</value></data>
+  <data name="Previous" xml:space="preserve"><value>Bu uygulama oturumundaki önceki kayıt ({0:g}) · Havuz değişimi {2:+0.0;-0.0;0.0} MiB. {1}</value></data>
+  <data name="Tools" xml:space="preserve"><value>Microsoft sorun giderme araçları</value></data>
+  <data name="PoolMonGuide" xml:space="preserve"><value> — Yük altında ve boşta etiket baytlarını, ayırmaları ve serbest bırakmaları karşılaştırın. Etiket tek başına bir sürücüyü tanımlamaz.</value></data>
+  <data name="RamMapGuide" xml:space="preserve"><value> — Aynı iş yükü ve boşta dönemlerine ait fiziksel bellek anlık görüntülerini karşılaştırın.</value></data>
+  <data name="WprGuide" xml:space="preserve"><value> — Bir etiket belirsizse kısa bir Havuz kullanımı izlemesi kaydedin ve ayırma yığınlarını WPA'da inceleyin. İzlemeyi yerelde tutun.</value></data>
+  <data name="LinkError" xml:space="preserve"><value>Microsoft belgeleri açılamadı. {0}</value></data>
+  <data name="DeviceTitle" xml:space="preserve"><value>Aygıtlar ve kesmeler</value></data>
+  <data name="DeviceInstructions" xml:space="preserve"><value>Bir kesilmeyi veya takılmayı yeniden oluştururken kısa bir yakalama kaydedin. CPU örnekleri ve Sistem günlüğündeki aygıt olaylarıyla karşılaştırmak için gerçekleştiği anı işaretleyin. Her örnek, toplam DPC ve ISR süresi en yüksek olan CPU'yu gösterir. Yakalama, sıçramaya hangi sürücünün neden olduğunu belirleyemez.</value></data>
+  <data name="DeviceStart" xml:space="preserve"><value>Aygıt yakalamayı başlat</value></data>
+  <data name="DeviceCapturing" xml:space="preserve"><value>Kaydediliyor. Belirtiyi yeniden oluşturun ve gerçekleştiğinde işaretleyin.</value></data>
+  <data name="DeviceCancelled" xml:space="preserve"><value>Yakalama iptal edildi.</value></data>
+  <data name="DeviceFailed" xml:space="preserve"><value>Yakalama kullanılamıyor. Windows performans sayaçları ve Sistem günlüğü kullanılabiliyorsa yeniden deneyin.</value></data>
+  <data name="DeviceMarked" xml:space="preserve"><value>Kaydediliyor · {0} belirti işareti</value></data>
+  <data name="DeviceObservation" xml:space="preserve"><value>Gözlem</value></data>
+  <data name="DeviceCoverage" xml:space="preserve"><value>CPU örnekleri: {0}/{1} · {2}</value></data>
+  <data name="DeviceEventCount" xml:space="preserve"><value>Aygıt olayları: {0}</value></data>
+  <data name="DeviceEventLimit" xml:space="preserve"><value>Aygıt olayları: en son {0} gösteriliyor</value></data>
+  <data name="DeviceEventUnavailable" xml:space="preserve"><value>Sistem günlüğü denetlenmedi</value></data>
+  <data name="DeviceCounters" xml:space="preserve"><value>CPU {0} · DPC süresi %{1} · Kesme süresi %{2} · Kesme/sn {3:N0} · Kuyruğa alınan DPC/sn {4:N0}</value></data>
+  <data name="DeviceEvent" xml:space="preserve"><value>Sistem günlüğü · {0} · Olay {1}</value></data>
+</root>

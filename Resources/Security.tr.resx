@@ -1,0 +1,1777 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TabOverview" xml:space="preserve">
+    <value>Genel bakış</value>
+  </data>
+  <data name="TabDefender" xml:space="preserve">
+    <value>Microsoft Defender</value>
+  </data>
+  <data name="TabFileAnalysis" xml:space="preserve">
+    <value>Dosya analizi</value>
+  </data>
+  <data name="TabTools" xml:space="preserve">
+    <value>Araçlar ve kaynaklar</value>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>Yenile</value>
+  </data>
+  <data name="LoadFailed" xml:space="preserve">
+    <value>Güvenlik durumu okunamadı: {0}</value>
+  </data>
+  <data name="ScoreTitle" xml:space="preserve">
+    <value>Güvenlik puanı</value>
+  </data>
+  <data name="ScoreGood" xml:space="preserve">
+    <value>İyi korunuyor</value>
+  </data>
+  <data name="ScoreFair" xml:space="preserve">
+    <value>Dikkat gerektiriyor</value>
+  </data>
+  <data name="ScorePoor" xml:space="preserve">
+    <value>Risk altında</value>
+  </data>
+  <data name="ScoreSummary" xml:space="preserve">
+    <value>{1} denetimden {0} tanesi başarılı</value>
+  </data>
+  <data name="ScoreHint" xml:space="preserve">
+    <value>Denetimine gitmek için halkanın bir dilimini seçin.</value>
+  </data>
+  <data name="Fix" xml:space="preserve">
+    <value>Düzelt</value>
+  </data>
+  <data name="OpenSettings" xml:space="preserve">
+    <value>Ayarları aç</value>
+  </data>
+  <data name="OpenFailedTitle" xml:space="preserve">
+    <value>Açılamadı</value>
+  </data>
+  <data name="RequiresAdministrator" xml:space="preserve">
+    <value>Yönetici hakları gerektirir</value>
+  </data>
+  <data name="FixConfirmTitle" xml:space="preserve">
+    <value>Düzeltme uygulansın mı?</value>
+  </data>
+  <data name="FixConfirmMessage" xml:space="preserve">
+    <value>{0}
+
+TweakHub bu komutu yönetici olarak çalıştıracak:
+
+{1}</value>
+  </data>
+  <data name="FixRestartNote" xml:space="preserve">
+    <value>Değişikliği tamamlamak için yeniden başlatma gerekli.</value>
+  </data>
+  <data name="FixFailedTitle" xml:space="preserve">
+    <value>Düzeltme uygulanmadı</value>
+  </data>
+  <data name="FixFailed" xml:space="preserve">
+    <value>Düzeltme uygulanamadı. Windows değişikliği engelliyor olabilir (örneğin Kurcalama Koruması veya bir grup ilkesi).
+
+{0}</value>
+  </data>
+  <data name="CheckAntivirus" xml:space="preserve">
+    <value>Virüsten koruma</value>
+  </data>
+  <data name="CheckAntivirusPassed" xml:space="preserve">
+    <value>Gerçek zamanlı virüsten koruma etkin.</value>
+  </data>
+  <data name="CheckAntivirusFailed" xml:space="preserve">
+    <value>Gerçek zamanlı virüsten koruma kapalı. Bilgisayar kötü amaçlı yazılımlara açık.</value>
+  </data>
+  <data name="CheckAntivirusUnknown" xml:space="preserve">
+    <value>Windows Güvenlik Merkezi virüsten koruma durumu bildirmedi.</value>
+  </data>
+  <data name="CheckSignatures" xml:space="preserve">
+    <value>Güvenlik zekâsı</value>
+  </data>
+  <data name="CheckSignaturesPassed" xml:space="preserve">
+    <value>Virüsten koruma tanımları güncel.</value>
+  </data>
+  <data name="CheckSignaturesFailed" xml:space="preserve">
+    <value>Virüsten koruma tanımları 3 günden eski.</value>
+  </data>
+  <data name="CheckSignaturesUnknown" xml:space="preserve">
+    <value>Virüsten koruma tanımlarının yaşı alınamıyor.</value>
+  </data>
+  <data name="CheckFirewall" xml:space="preserve">
+    <value>Güvenlik duvarı</value>
+  </data>
+  <data name="CheckFirewallPassed" xml:space="preserve">
+    <value>Windows Güvenlik Duvarı etki alanı, özel ve ortak ağlar için açık.</value>
+  </data>
+  <data name="CheckFirewallFailed" xml:space="preserve">
+    <value>Windows Güvenlik Duvarı en az bir ağ profili için kapalı.</value>
+  </data>
+  <data name="CheckFirewallUnknown" xml:space="preserve">
+    <value>Güvenlik duvarı durumu okunamadı.</value>
+  </data>
+  <data name="CheckUac" xml:space="preserve">
+    <value>Kullanıcı Hesabı Denetimi</value>
+  </data>
+  <data name="CheckUacPassed" xml:space="preserve">
+    <value>Uygulamalar yönetici olarak değişiklik yapmadan önce sormalıdır.</value>
+  </data>
+  <data name="CheckUacFailed" xml:space="preserve">
+    <value>UAC kapalı veya sormadan yükseltiyor: herhangi bir uygulama sessizce tam denetim elde edebilir.</value>
+  </data>
+  <data name="CheckUacUnknown" xml:space="preserve">
+    <value>UAC yapılandırması okunamadı.</value>
+  </data>
+  <data name="CheckUpdates" xml:space="preserve">
+    <value>Windows Update</value>
+  </data>
+  <data name="CheckUpdatesPassed" xml:space="preserve">
+    <value>Son 45 gün içinde bir güncelleme yüklendi.</value>
+  </data>
+  <data name="CheckUpdatesFailed" xml:space="preserve">
+    <value>Son 45 günde güncelleme yüklenmedi: güvenlik düzeltmeleri eksik olabilir.</value>
+  </data>
+  <data name="CheckUpdatesUnknown" xml:space="preserve">
+    <value>Güncelleme geçmişi okunamadı.</value>
+  </data>
+  <data name="CheckSmb1" xml:space="preserve">
+    <value>SMBv1 protokolü</value>
+  </data>
+  <data name="CheckSmb1Passed" xml:space="preserve">
+    <value>Eskimiş SMBv1 dosya paylaşım protokolü devre dışı.</value>
+  </data>
+  <data name="CheckSmb1Failed" xml:space="preserve">
+    <value>SMBv1 etkin. WannaCry gibi fidye yazılımları tarafından istismar edildi.</value>
+  </data>
+  <data name="CheckSmb1Unknown" xml:space="preserve">
+    <value>SMBv1 durumu okunamadı.</value>
+  </data>
+  <data name="CheckRemoteDesktop" xml:space="preserve">
+    <value>Uzak Masaüstü</value>
+  </data>
+  <data name="CheckRemoteDesktopPassed" xml:space="preserve">
+    <value>Gelen Uzak Masaüstü bağlantıları devre dışı.</value>
+  </data>
+  <data name="CheckRemoteDesktopFailed" xml:space="preserve">
+    <value>Uzak Masaüstü bağlantıları kabul ediyor. Kullanmıyorsanız devre dışı bırakın.</value>
+  </data>
+  <data name="CheckRemoteDesktopUnknown" xml:space="preserve">
+    <value>Uzak Masaüstü durumu okunamadı.</value>
+  </data>
+  <data name="CheckBitLocker" xml:space="preserve">
+    <value>Sürücü şifreleme</value>
+  </data>
+  <data name="CheckBitLockerPassed" xml:space="preserve">
+    <value>Sistem sürücüsü BitLocker ile korunuyor.</value>
+  </data>
+  <data name="CheckBitLockerFailed" xml:space="preserve">
+    <value>Sistem sürücüsü şifrelenmemiş: bilgisayar kaybolur veya çalınırsa veriler okunabilir. Etkinleştirmeden önce kurtarma anahtarını yedekleyin.</value>
+  </data>
+  <data name="CheckBitLockerUnknown" xml:space="preserve">
+    <value>BitLocker bu sürümde veya sürücüde kullanılamıyor.</value>
+  </data>
+  <data name="CheckSecureBoot" xml:space="preserve">
+    <value>Güvenli Önyükleme</value>
+  </data>
+  <data name="CheckSecureBootPassed" xml:space="preserve">
+    <value>Güvenli Önyükleme güvenilmeyen önyükleyicileri ve rootkit'leri engeller.</value>
+  </data>
+  <data name="CheckSecureBootFailed" xml:space="preserve">
+    <value>Güvenli Önyükleme kapalı. UEFI ürün yazılımı ayarlarından etkinleştirin.</value>
+  </data>
+  <data name="CheckSecureBootUnknown" xml:space="preserve">
+    <value>Güvenli Önyükleme desteklenmiyor (eski BIOS önyüklemesi).</value>
+  </data>
+  <data name="CheckMemoryIntegrity" xml:space="preserve">
+    <value>Bellek bütünlüğü</value>
+  </data>
+  <data name="CheckMemoryIntegrityPassed" xml:space="preserve">
+    <value>Çekirdek yalıtımı, çekirdeği kötü amaçlı sürücülerden korur.</value>
+  </data>
+  <data name="CheckMemoryIntegrityFailed" xml:space="preserve">
+    <value>Bellek bütünlüğü kapalı. Sürücü uyumluluğunu denetledikten sonra Windows Güvenliği'nden etkinleştirin; oyun performansını biraz düşürebilir.</value>
+  </data>
+  <data name="CheckMemoryIntegrityUnknown" xml:space="preserve">
+    <value>Bellek bütünlüğü durumu okunamadı.</value>
+  </data>
+  <data name="DefenderInactive" xml:space="preserve">
+    <value>Microsoft Defender etkin virüsten koruma yazılımı değil; bu yüzden durumu ve taramaları kullanılamıyor.</value>
+  </data>
+  <data name="RealTimeProtection" xml:space="preserve">
+    <value>Gerçek zamanlı koruma</value>
+  </data>
+  <data name="TamperProtection" xml:space="preserve">
+    <value>Kurcalama koruması</value>
+  </data>
+  <data name="SignatureVersion" xml:space="preserve">
+    <value>Tanım sürümü</value>
+  </data>
+  <data name="EngineVersion" xml:space="preserve">
+    <value>Platform sürümü</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>Açık</value>
+  </data>
+  <data name="Off" xml:space="preserve">
+    <value>Kapalı</value>
+  </data>
+  <data name="ProtectionAge" xml:space="preserve">
+    <value>Koruma güncelliği</value>
+  </data>
+  <data name="AgeSignatures" xml:space="preserve">
+    <value>Tanımlar</value>
+  </data>
+  <data name="AgeQuickScan" xml:space="preserve">
+    <value>Hızlı tarama</value>
+  </data>
+  <data name="AgeFullScan" xml:space="preserve">
+    <value>Tam tarama</value>
+  </data>
+  <data name="AgeDays" xml:space="preserve">
+    <value>{0} gün önce</value>
+  </data>
+  <data name="AgeToday" xml:space="preserve">
+    <value>Bugün</value>
+  </data>
+  <data name="AgeNever" xml:space="preserve">
+    <value>Hiçbir zaman</value>
+  </data>
+  <data name="AgeRecommended" xml:space="preserve">
+    <value>Önerilen: en az her {0} günde bir. İşaret sınırı gösterir.</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>Taramalar ve güncellemeler</value>
+  </data>
+  <data name="QuickScan" xml:space="preserve">
+    <value>Hızlı tarama</value>
+  </data>
+  <data name="FullScan" xml:space="preserve">
+    <value>Tam tarama</value>
+  </data>
+  <data name="OfflineScan" xml:space="preserve">
+    <value>Çevrim dışı tarama</value>
+  </data>
+  <data name="UpdateSignatures" xml:space="preserve">
+    <value>Tanımları güncelle</value>
+  </data>
+  <data name="ActionRunning" xml:space="preserve">
+    <value>{0} sürüyor… TweakHub'ı kullanmaya devam edebilirsiniz.</value>
+  </data>
+  <data name="ActionCompleted" xml:space="preserve">
+    <value>{0} tamamlandı.</value>
+  </data>
+  <data name="ActionFailed" xml:space="preserve">
+    <value>{0} başarısız: {1}</value>
+  </data>
+  <data name="OfflineConfirmTitle" xml:space="preserve">
+    <value>Çevrim dışı tarama için yeniden başlatılsın mı?</value>
+  </data>
+  <data name="OfflineConfirmMessage" xml:space="preserve">
+    <value>Microsoft Defender Çevrimdışı bilgisayarı hemen yeniden başlatır ve Windows başlamadan önce yaklaşık 15 dakika tarar. Windows çalışırken gizlenen rootkit'leri bulur. Önce çalışmanızı kaydedin.</value>
+  </data>
+  <data name="SafetyScannerTitle" xml:space="preserve">
+    <value>Microsoft Safety Scanner</value>
+  </data>
+  <data name="SafetyScannerDescription" xml:space="preserve">
+    <value>Microsoft'tan ikinci bir görüş. TweakHub onu Microsoft'tan indirir, dijital imzasını doğrular ve yalnızca algılama modunda başlatır; böylece hiçbir dosya kaldırılmaz.</value>
+  </data>
+  <data name="SafetyScannerRun" xml:space="preserve">
+    <value>İndir ve çalıştır</value>
+  </data>
+  <data name="SafetyScannerDownloading" xml:space="preserve">
+    <value>Microsoft Safety Scanner indiriliyor… %{0}</value>
+  </data>
+  <data name="SafetyScannerStarted" xml:space="preserve">
+    <value>Microsoft Safety Scanner yalnızca algılama modunda başlatıldı. Tarama türünü seçmek için penceresini izleyin.</value>
+  </data>
+  <data name="SafetyScannerFailed" xml:space="preserve">
+    <value>Microsoft Safety Scanner başlatılamadı: {0}</value>
+  </data>
+  <data name="SafetyScannerSignatureInvalid" xml:space="preserve">
+    <value>İndirilen dosya geçerli bir Microsoft imzası taşımıyordu ve silindi.</value>
+  </data>
+  <data name="Threats" xml:space="preserve">
+    <value>Algılama geçmişi</value>
+  </data>
+  <data name="NoThreats" xml:space="preserve">
+    <value>Tehdit algılanmadı.</value>
+  </data>
+  <data name="OpenWindowsSecurity" xml:space="preserve">
+    <value>Windows Güvenliği'nde aç</value>
+  </data>
+  <data name="SeverityLow" xml:space="preserve">
+    <value>Düşük</value>
+  </data>
+  <data name="SeverityModerate" xml:space="preserve">
+    <value>Orta</value>
+  </data>
+  <data name="SeverityHigh" xml:space="preserve">
+    <value>Yüksek</value>
+  </data>
+  <data name="SeveritySevere" xml:space="preserve">
+    <value>Ciddi</value>
+  </data>
+  <data name="FileDrop" xml:space="preserve">
+    <value>Buraya bir dosya sürükleyin</value>
+  </data>
+  <data name="FileDropHint" xml:space="preserve">
+    <value>TweakHub karmalarını hesaplar ve dijital imzayı yerel olarak denetler. Hiçbir şey yüklenmez.</value>
+  </data>
+  <data name="Browse" xml:space="preserve">
+    <value>Gözat…</value>
+  </data>
+  <data name="FileAnalyzing" xml:space="preserve">
+    <value>Dosya analiz ediliyor…</value>
+  </data>
+  <data name="FileFailed" xml:space="preserve">
+    <value>Dosya analiz edilemedi: {0}</value>
+  </data>
+  <data name="FileNotAFile" xml:space="preserve">
+    <value>Klasör değil, tek bir dosya seçin.</value>
+  </data>
+  <data name="HashPrivacyNote" xml:space="preserve">
+    <value>Aramalar tarayıcınızı yalnızca SHA-256 karmasıyla açar; dosyanın kendisi asla yüklenmez.</value>
+  </data>
+  <data name="CopyHash" xml:space="preserve">
+    <value>Kopyala</value>
+  </data>
+  <data name="SearchVirusTotal" xml:space="preserve">
+    <value>VirusTotal'da ara</value>
+  </data>
+  <data name="SearchTriage" xml:space="preserve">
+    <value>Triage'da ara</value>
+  </data>
+  <data name="CopyReport" xml:space="preserve">
+    <value>Raporu kopyala</value>
+  </data>
+  <data name="Signature" xml:space="preserve">
+    <value>Dijital imza</value>
+  </data>
+  <data name="SignatureValid" xml:space="preserve">
+    <value>Geçerli ve güvenilir</value>
+  </data>
+  <data name="SignatureNotSigned" xml:space="preserve">
+    <value>İmzasız</value>
+  </data>
+  <data name="SignatureNotApplicable" xml:space="preserve">
+    <value>Bu dosya türü için geçerli değil</value>
+  </data>
+  <data name="SignatureUnknown" xml:space="preserve">
+    <value>Doğrulanamadı</value>
+  </data>
+  <data name="SignatureInvalid" xml:space="preserve">
+    <value>Geçersiz ({0})</value>
+  </data>
+  <data name="Signer" xml:space="preserve">
+    <value>İmzalayan</value>
+  </data>
+  <data name="Issuer" xml:space="preserve">
+    <value>Veren</value>
+  </data>
+  <data name="ValidUntil" xml:space="preserve">
+    <value>Sertifika geçerlilik sonu</value>
+  </data>
+  <data name="Timestamp" xml:space="preserve">
+    <value>Zaman damgası veren</value>
+  </data>
+  <data name="SignatureType" xml:space="preserve">
+    <value>İmza türü</value>
+  </data>
+  <data name="SignatureTypeEmbedded" xml:space="preserve">
+    <value>Dosyaya gömülü</value>
+  </data>
+  <data name="SignatureTypeCatalog" xml:space="preserve">
+    <value>Windows kataloğu</value>
+  </data>
+  <data name="Company" xml:space="preserve">
+    <value>Şirket</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>Ürün</value>
+  </data>
+  <data name="FileDescription" xml:space="preserve">
+    <value>Açıklama</value>
+  </data>
+  <data name="FileVersion" xml:space="preserve">
+    <value>Sürüm</value>
+  </data>
+  <data name="OriginalName" xml:space="preserve">
+    <value>Özgün dosya adı</value>
+  </data>
+  <data name="Size" xml:space="preserve">
+    <value>Boyut</value>
+  </data>
+  <data name="TabSystem" xml:space="preserve">
+    <value>Sistem</value>
+  </data>
+  <data name="TabPrivacy" xml:space="preserve">
+    <value>Gizlilik ve hesaplar</value>
+  </data>
+  <data name="SystemDescription" xml:space="preserve">
+    <value>İşlem başına ağ bağlantıları, her programın dijital imzasıyla.</value>
+  </data>
+  <data name="SystemScan" xml:space="preserve">
+    <value>Tara</value>
+  </data>
+  <data name="SystemScanElevated" xml:space="preserve">
+    <value>Yönetici olarak tara</value>
+  </data>
+  <data name="SystemScanElevatedHint" xml:space="preserve">
+    <value>Sistem ve yükseltilmiş işlemlerin dosya yolunu da gösterir.</value>
+  </data>
+  <data name="SystemScanning" xml:space="preserve">
+    <value>Bağlantılar, başlangıç girişleri ve imzalar toplanıyor…</value>
+  </data>
+  <data name="SystemScannedPartial" xml:space="preserve">
+    <value>Tarama zamanı: {0}. Sistem işlemlerinin yolları için yönetici olarak tarama gerekir.</value>
+  </data>
+  <data name="SystemScannedElevated" xml:space="preserve">
+    <value>Yönetici olarak tarama zamanı: {0}.</value>
+  </data>
+  <data name="SystemScanFailed" xml:space="preserve">
+    <value>Tarama tamamlanamadı: {0}</value>
+  </data>
+  <data name="ExportReport" xml:space="preserve">
+    <value>Raporu dışa aktar</value>
+  </data>
+  <data name="ExportFailedTitle" xml:space="preserve">
+    <value>Dışa aktarma başarısız</value>
+  </data>
+  <data name="TileEstablished" xml:space="preserve">
+    <value>Etkin bağlantılar</value>
+  </data>
+  <data name="TileListening" xml:space="preserve">
+    <value>Dinlenen bağlantı noktaları</value>
+  </data>
+  <data name="TileReview" xml:space="preserve">
+    <value>İncelenecek</value>
+  </data>
+  <data name="ConnectionsTitle" xml:space="preserve">
+    <value>Ağ Bağlantıları</value>
+  </data>
+  <data name="TopProcesses" xml:space="preserve">
+    <value>En çok bağlantısı olan işlemler</value>
+  </data>
+  <data name="ChartFilterHint" xml:space="preserve">
+    <value>Listeyi filtrelemek için bir çubuk seçin; temizlemek için yeniden seçin.</value>
+  </data>
+  <data name="ChartEstablished" xml:space="preserve">
+    <value>{0} etkin</value>
+  </data>
+  <data name="ChartListening" xml:space="preserve">
+    <value>{0} dinliyor</value>
+  </data>
+  <data name="FilterPlaceholder" xml:space="preserve">
+    <value>Filtrele</value>
+  </data>
+  <data name="EstablishedOnly" xml:space="preserve">
+    <value>Yalnızca etkin</value>
+  </data>
+  <data name="HideLoopback" xml:space="preserve">
+    <value>Yerel olanları gizle (geri döngü)</value>
+  </data>
+  <data name="ReviewOnly" xml:space="preserve">
+    <value>Yalnızca incelenecek öğeler</value>
+  </data>
+  <data name="ColumnProcess" xml:space="preserve">
+    <value>İşlem</value>
+  </data>
+  <data name="ColumnProtocol" xml:space="preserve">
+    <value>Protokol</value>
+  </data>
+  <data name="ColumnLocal" xml:space="preserve">
+    <value>Yerel adres</value>
+  </data>
+  <data name="ColumnRemote" xml:space="preserve">
+    <value>Uzak adres</value>
+  </data>
+  <data name="ColumnState" xml:space="preserve">
+    <value>Durum</value>
+  </data>
+  <data name="ColumnSigner" xml:space="preserve">
+    <value>Yayıncı</value>
+  </data>
+  <data name="ColumnName" xml:space="preserve">
+    <value>Ad</value>
+  </data>
+  <data name="ColumnType" xml:space="preserve">
+    <value>Tür</value>
+  </data>
+  <data name="ColumnCommand" xml:space="preserve">
+    <value>Komut</value>
+  </data>
+  <data name="StateListening" xml:space="preserve">
+    <value>Dinliyor</value>
+  </data>
+  <data name="StateEstablished" xml:space="preserve">
+    <value>Kuruldu</value>
+  </data>
+  <data name="TrustUnsigned" xml:space="preserve">
+    <value>İmzasız</value>
+  </data>
+  <data name="TrustScriptHost" xml:space="preserve">
+    <value>Betik veya barındırıcı program</value>
+  </data>
+  <data name="TrustMissing" xml:space="preserve">
+    <value>Dosya bulunamadı</value>
+  </data>
+  <data name="TrustUnknown" xml:space="preserve">
+    <value>Doğrulanmadı</value>
+  </data>
+  <data name="OpenLocation" xml:space="preserve">
+    <value>Dosya konumunu aç</value>
+  </data>
+  <data name="AnalyzeFile" xml:space="preserve">
+    <value>Dosyayı analiz et</value>
+  </data>
+  <data name="PathUnavailable" xml:space="preserve">
+    <value>Dosya yolu alınamıyor. Yönetici olarak taramayı deneyin.</value>
+  </data>
+  <data name="StartupTitle" xml:space="preserve">
+    <value>Başlangıç ve kalıcılık</value>
+  </data>
+  <data name="StartupRun" xml:space="preserve">
+    <value>Kayıt Defteri Run</value>
+  </data>
+  <data name="StartupFolder" xml:space="preserve">
+    <value>Başlangıç klasörü</value>
+  </data>
+  <data name="StartupTask" xml:space="preserve">
+    <value>Zamanlanmış görev</value>
+  </data>
+  <data name="StartupService" xml:space="preserve">
+    <value>Hizmet</value>
+  </data>
+  <data name="StartupWinlogon" xml:space="preserve">
+    <value>Winlogon</value>
+  </data>
+  <data name="PasswordTitle" xml:space="preserve">
+    <value>Sızdırılmış parola denetimi</value>
+  </data>
+  <data name="PasswordDescription" xml:space="preserve">
+    <value>Have I Been Pwned veritabanını k-anonimlik ile denetler: parolanın SHA-1 karmasının yalnızca ilk 5 karakteri gönderilir, parola asla gönderilmez.</value>
+  </data>
+  <data name="PasswordPlaceholder" xml:space="preserve">
+    <value>Denetlenecek parola</value>
+  </data>
+  <data name="PasswordCheck" xml:space="preserve">
+    <value>Denetle</value>
+  </data>
+  <data name="PasswordSafe" xml:space="preserve">
+    <value>Bilinen ihlallerde bulunamadı. Yalnızca tek bir hesap için kullanın ve uzun tutun.</value>
+  </data>
+  <data name="PasswordBreached" xml:space="preserve">
+    <value>Veri ihlallerinde {0} kez bulundu. Kullandığınız her yerde değiştirin.</value>
+  </data>
+  <data name="NetworkFailed" xml:space="preserve">
+    <value>Hizmete ulaşılamadı: {0}</value>
+  </data>
+  <data name="DnsTitle" xml:space="preserve">
+    <value>Filtreleyen DNS ve Pi-hole</value>
+  </data>
+  <data name="DnsDescription" xml:space="preserve">
+    <value>Bağlı her bağdaştırıcıda kötü amaçlı yazılımları veya izleyicileri engelleyen bir DNS hizmeti ya da kendi Pi-hole'unuzu kullanın. Özgün yapılandırma kaydedilir ve geri yüklenebilir.</value>
+  </data>
+  <data name="DnsAutomatic" xml:space="preserve">
+    <value>Otomatik (DHCP)</value>
+  </data>
+  <data name="DnsQuad9" xml:space="preserve">
+    <value>Quad9 – kötü amaçlı yazılımları engeller</value>
+  </data>
+  <data name="DnsCloudflareMalware" xml:space="preserve">
+    <value>Cloudflare – kötü amaçlı yazılımları engeller</value>
+  </data>
+  <data name="DnsAdGuard" xml:space="preserve">
+    <value>AdGuard – reklamları ve izleyicileri engeller</value>
+  </data>
+  <data name="DnsCustom" xml:space="preserve">
+    <value>Pi-hole veya özel sunucu</value>
+  </data>
+  <data name="DnsCustomPlaceholder" xml:space="preserve">
+    <value>ör. 192.168.1.2</value>
+  </data>
+  <data name="DnsTest" xml:space="preserve">
+    <value>Test et</value>
+  </data>
+  <data name="DnsApply" xml:space="preserve">
+    <value>Uygula</value>
+  </data>
+  <data name="DnsRestore" xml:space="preserve">
+    <value>Özgün hâline döndür</value>
+  </data>
+  <data name="DnsTesting" xml:space="preserve">
+    <value>Test sorgusu gönderiliyor…</value>
+  </data>
+  <data name="DnsTestOk" xml:space="preserve">
+    <value>{0} doğru yanıt veriyor.</value>
+  </data>
+  <data name="DnsTestFailed" xml:space="preserve">
+    <value>{0} yanıt vermedi. Adresi ve 53 numaralı bağlantı noktasına erişilebildiğini denetleyin.</value>
+  </data>
+  <data name="DnsTestAutomatic" xml:space="preserve">
+    <value>Otomatik, yönlendiricinizin sağladığı sunucuları kullanır.</value>
+  </data>
+  <data name="DnsInvalid" xml:space="preserve">
+    <value>Virgülle ayrılmış bir ila dört geçerli IPv4 veya IPv6 adresi girin.</value>
+  </data>
+  <data name="DnsNoAdapters" xml:space="preserve">
+    <value>Ağ geçidi olan bağlı ağ bağdaştırıcısı bulunamadı.</value>
+  </data>
+  <data name="DnsConfirmTitle" xml:space="preserve">
+    <value>DNS sunucuları değiştirilsin mi?</value>
+  </data>
+  <data name="DnsConfirmMessage" xml:space="preserve">
+    <value>Bağdaştırıcılar: {0}
+Yeni DNS: {1}
+
+Geri yükleyebilmeniz için geçerli yapılandırma ilk seferde kaydedilir.</value>
+  </data>
+  <data name="DnsPiholeNote" xml:space="preserve">
+    <value>Yönlendiriciniz hâlâ Pi-hole'u atlayan IPv6 DNS sunucuları dağıtıyor olabilir. Önce sunucuyu test edin: erişilemezse geri yükleyene kadar web siteleri açılmaz.</value>
+  </data>
+  <data name="DnsApplied" xml:space="preserve">
+    <value>DNS sunucuları güncellendi ve DNS önbelleği temizlendi.</value>
+  </data>
+  <data name="DnsRestored" xml:space="preserve">
+    <value>Özgün DNS yapılandırması geri yüklendi.</value>
+  </data>
+  <data name="DnsAdapterChanged" xml:space="preserve">
+    <value>Ağ bağdaştırıcısı değişti. Listeyi yenileyip yeniden deneyin.</value>
+  </data>
+  <data name="DnsBackupUnusable" xml:space="preserve">
+    <value>Kaydedilmiş DNS ayarlarının hiçbiri mevcut bir bağdaştırıcıyla eşleştirilemedi. Yedek saklandı.</value>
+  </data>
+  <data name="DnsRestorePartial" xml:space="preserve">
+    <value>DNS, mevcut bağdaştırıcılar için geri yüklendi. Kalan kayıtlar yedekte tutuldu.</value>
+  </data>
+  <data name="DnsFailed" xml:space="preserve">
+    <value>DNS değişikliği başarısız oldu: {0}</value>
+  </data>
+  <data name="AccountsTitle" xml:space="preserve">
+    <value>Hesaplarınızı silin</value>
+  </data>
+  <data name="AccountsDescription" xml:space="preserve">
+    <value>JustDeleteMe dizininden (MIT) yüzlerce hizmetin hesap silme sayfalarına doğrudan bağlantılar. Liste yalnızca siz istediğinizde GitHub'dan indirilir.</value>
+  </data>
+  <data name="AccountsLoad" xml:space="preserve">
+    <value>Listeyi indir</value>
+  </data>
+  <data name="AccountsUpdate" xml:space="preserve">
+    <value>Listeyi güncelle</value>
+  </data>
+  <data name="AccountsDownloading" xml:space="preserve">
+    <value>JustDeleteMe listesi indiriliyor…</value>
+  </data>
+  <data name="AccountsLoaded" xml:space="preserve">
+    <value>{0} hizmet mevcut.</value>
+  </data>
+  <data name="AccountsInvalidData" xml:space="preserve">
+    <value>İndirilen liste geçerli değil.</value>
+  </data>
+  <data name="AccountsDifficulty" xml:space="preserve">
+    <value>Silme zorluğu</value>
+  </data>
+  <data name="AccountsSearch" xml:space="preserve">
+    <value>Hizmet veya alan adı ara</value>
+  </data>
+  <data name="AccountsOpen" xml:space="preserve">
+    <value>Silme sayfasını aç</value>
+  </data>
+  <data name="AccountsMore" xml:space="preserve">
+    <value>{0} sonuç daha var: aramayı daraltın.</value>
+  </data>
+  <data name="AccountsNone" xml:space="preserve">
+    <value>Hizmet bulunamadı.</value>
+  </data>
+  <data name="DifficultyEasy" xml:space="preserve">
+    <value>Kolay</value>
+  </data>
+  <data name="DifficultyMedium" xml:space="preserve">
+    <value>Orta</value>
+  </data>
+  <data name="DifficultyHard" xml:space="preserve">
+    <value>Zor</value>
+  </data>
+  <data name="DifficultyImpossible" xml:space="preserve">
+    <value>İmkânsız</value>
+  </data>
+  <data name="DifficultyUnknown" xml:space="preserve">
+    <value>Bilinmiyor</value>
+  </data>
+  <data name="MetadataTitle" xml:space="preserve">
+    <value>Dosya meta verileri</value>
+  </data>
+  <data name="MetadataDescription" xml:space="preserve">
+    <value>Fotoğraflar ve belgeler GPS konumunu, aygıtı, yazarı ve yazılımı açığa çıkarabilir. ExifTool bu meta verileri yerel olarak okur ve kaldırır.</value>
+  </data>
+  <data name="MetadataInstall" xml:space="preserve">
+    <value>ExifTool'u yükle</value>
+  </data>
+  <data name="MetadataInstallFailed" xml:space="preserve">
+    <value>ExifTool winget ile yüklenemedi.</value>
+  </data>
+  <data name="MetadataMissing" xml:space="preserve">
+    <value>ExifTool yüklü değil.</value>
+  </data>
+  <data name="MetadataPick" xml:space="preserve">
+    <value>Dosya seç…</value>
+  </data>
+  <data name="MetadataRemove" xml:space="preserve">
+    <value>Meta verileri kaldır</value>
+  </data>
+  <data name="MetadataRemoveTitle" xml:space="preserve">
+    <value>Tüm meta veriler kaldırılsın mı?</value>
+  </data>
+  <data name="MetadataRemoveMessage" xml:space="preserve">
+    <value>Yazılabilir tüm meta veriler {0} dosyasından kaldırılacak. ExifTool, dosyanın yanında _original son ekiyle dokunulmamış bir kopya saklar.</value>
+  </data>
+  <data name="MetadataRemoved" xml:space="preserve">
+    <value>Özgün dosya {0} olarak saklandı.</value>
+  </data>
+  <data name="MetadataSummary" xml:space="preserve">
+    <value>{0}: {1} etiket, {2} tanesi hassas olabilir.</value>
+  </data>
+  <data name="MetadataFailed" xml:space="preserve">
+    <value>Meta veriler işlenemedi: {0}</value>
+  </data>
+  <data name="MetadataSensitive" xml:space="preserve">
+    <value>Konum, kimlik veya aygıt bilgisi açığa çıkarabilir</value>
+  </data>
+  <data name="MetadataGroup" xml:space="preserve">
+    <value>Grup</value>
+  </data>
+  <data name="MetadataTag" xml:space="preserve">
+    <value>Etiket</value>
+  </data>
+  <data name="MetadataValue" xml:space="preserve">
+    <value>Değer</value>
+  </data>
+  <data name="DnsIntercepted" xml:space="preserve">
+    <value>Ağınız herhangi bir adrese gönderilen DNS sorgularını yanıtlıyor: bir yönlendirici, İSS veya VPN DNS'e müdahale ediyor. Test sunucuyu doğrulayamaz ve müdahale kapatılana kadar DNS değişiklikleri etkisiz kalabilir.</value>
+  </data>
+  <data name="StartupEnabled" xml:space="preserve">
+    <value>Etkin</value>
+  </data>
+  <data name="StartupDisabled" xml:space="preserve">
+    <value>Devre dışı</value>
+  </data>
+  <data name="StartupDisable" xml:space="preserve">
+    <value>Devre dışı bırak</value>
+  </data>
+  <data name="StartupEnable" xml:space="preserve">
+    <value>Etkinleştir</value>
+  </data>
+  <data name="StartupToggleFailedTitle" xml:space="preserve">
+    <value>Başlangıç girişi değiştirilmedi</value>
+  </data>
+  <data name="SearchMalwareBazaar" xml:space="preserve">
+    <value>MalwareBazaar'da ara</value>
+  </data>
+  <data name="CheckRemoteAddress" xml:space="preserve">
+    <value>Uzak IP itibarını AbuseIPDB'de denetle (tarayıcıyı yalnızca IP ile açar)</value>
+  </data>
+  <data name="TabPolicies" xml:space="preserve">
+    <value>İlkeler</value>
+  </data>
+  <data name="PoliciesTitle" xml:space="preserve">
+    <value>Zorlanan Grup İlkeleri</value>
+  </data>
+  <data name="PoliciesDescription" xml:space="preserve">
+    <value>HKLM ve HKCU\SOFTWARE\Policies altındaki değerler Windows ayarlarını geçersiz kılar ve çoğu zaman başka ayar araçlarından geride kalır. Denetimi Windows'a geri vermek için bir alanı sıfırlayın: TweakHub değerleri siler, yedek tutar ve işlemi geri alabilir.</value>
+  </data>
+  <data name="PoliciesManagedWarning" xml:space="preserve">
+    <value>Bu bilgisayar bir etki alanına katılmış veya bir kuruluş tarafından yönetiliyor (MDM): ilkeleri bir sonraki eşitlemede geri gelir. Yöneticiniz olmadan sıfırlamayın.</value>
+  </data>
+  <data name="PoliciesCategorySummary" xml:space="preserve">
+    <value>{0} değer · {1} tanesi sıfırlanabilir · {2} tanesi geri alınabilir</value>
+  </data>
+  <data name="PoliciesAllReset" xml:space="preserve">
+    <value>Bu alanda değer kalmadı.</value>
+  </data>
+  <data name="PoliciesNone" xml:space="preserve">
+    <value>Zorlanan ilke bulunamadı: Windows kendi ayarlarını kullanıyor.</value>
+  </data>
+  <data name="PoliciesSummary" xml:space="preserve">
+    <value>{1} alanda {0} değer; {2} tanesi TweakHub tarafından ayarlanmamış.</value>
+  </data>
+  <data name="PoliciesReset" xml:space="preserve">
+    <value>Sıfırla</value>
+  </data>
+  <data name="PoliciesResetTitle" xml:space="preserve">
+    <value>İlkeleri sıfırla</value>
+  </data>
+  <data name="PoliciesResetConfirm" xml:space="preserve">
+    <value>{0}: Windows'un varsayılanını kullanması için bu {1} değer silinecek. Yedek tutulur ve Geri al bunları yerine koyar.
+
+{2}</value>
+  </data>
+  <data name="PoliciesFailed" xml:space="preserve">
+    <value>Değerlerin tümü değiştirilemedi (yönetici istemi reddedildi mi?). Hiçbir şey yarım bırakılmadı: değişen değerler eski hâline getirildi.</value>
+  </data>
+  <data name="PoliciesOwnedNote" xml:space="preserve">
+    <value>[TweakHub] işaretli değerler TweakHub ayarlarına aittir ve burada sıfırlanmaz: Kayıt Defteri Ayarları'ndan geri alın.</value>
+  </data>
+  <data name="PoliciesShowValues" xml:space="preserve">
+    <value>Bu alandaki değerleri göster</value>
+  </data>
+  <data name="StartupPageTitle" xml:space="preserve">
+    <value>Başlangıç</value>
+  </data>
+  <data name="StartupPageDescription" xml:space="preserve">
+    <value>Windows ile veya oturum açılırken başlayan her şey: Run anahtarları, başlangıç klasörleri, zamanlanmış görevler, hizmetler, sürücüler, Explorer uzantıları, ele geçirme noktaları ve WMI abonelikleri. Silinen girişler önce yedeklenir ve geri yüklenebilir.</value>
+  </data>
+  <data name="StartupMovedDescription" xml:space="preserve">
+    <value>Başlangıç girişleri, zamanlanmış görevler ve hizmetlerin devre dışı bırakma, silme ve geri yükleme sunan kendi sayfası vardır.</value>
+  </data>
+  <data name="StartupOpenPage" xml:space="preserve">
+    <value>Başlangıç'ı aç</value>
+  </data>
+  <data name="StartupScanElevatedHint" xml:space="preserve">
+    <value>Yalnızca yöneticilerin okuyabildiği görevleri, tüketicileri ve anahtarları da listeler.</value>
+  </data>
+  <data name="StartupScannedPartial" xml:space="preserve">
+    <value>Tarama zamanı: {0}. Bazı görevler ve WMI abonelikleri için yönetici olarak tarama gerekir.</value>
+  </data>
+  <data name="StartupPolicyRun" xml:space="preserve">
+    <value>Run (ilke)</value>
+  </data>
+  <data name="StartupActiveSetup" xml:space="preserve">
+    <value>Active Setup</value>
+  </data>
+  <data name="StartupDriver" xml:space="preserve">
+    <value>Sürücü</value>
+  </data>
+  <data name="StartupShellEx" xml:space="preserve">
+    <value>Explorer uzantısı</value>
+  </data>
+  <data name="StartupIfeo" xml:space="preserve">
+    <value>Hata ayıklayıcı (IFEO)</value>
+  </data>
+  <data name="StartupAppInit" xml:space="preserve">
+    <value>AppInit DLL</value>
+  </data>
+  <data name="StartupWmi" xml:space="preserve">
+    <value>WMI aboneliği</value>
+  </data>
+  <data name="StartupCategoryAll" xml:space="preserve">
+    <value>Tümü</value>
+  </data>
+  <data name="StartupCategoryLogon" xml:space="preserve">
+    <value>Oturum açma</value>
+  </data>
+  <data name="StartupCategoryTasks" xml:space="preserve">
+    <value>Zamanlanmış görevler</value>
+  </data>
+  <data name="StartupCategoryServices" xml:space="preserve">
+    <value>Hizmetler</value>
+  </data>
+  <data name="StartupCategoryDrivers" xml:space="preserve">
+    <value>Sürücüler</value>
+  </data>
+  <data name="StartupCategoryExplorer" xml:space="preserve">
+    <value>Explorer</value>
+  </data>
+  <data name="StartupCategoryHijacks" xml:space="preserve">
+    <value>Ele geçirmeler</value>
+  </data>
+  <data name="StartupCategoryWmi" xml:space="preserve">
+    <value>WMI</value>
+  </data>
+  <data name="TriggerEvent" xml:space="preserve">
+    <value>Olay</value>
+  </data>
+  <data name="TriggerTime" xml:space="preserve">
+    <value>Bir kez</value>
+  </data>
+  <data name="TriggerDaily" xml:space="preserve">
+    <value>Günlük</value>
+  </data>
+  <data name="TriggerWeekly" xml:space="preserve">
+    <value>Haftalık</value>
+  </data>
+  <data name="TriggerMonthly" xml:space="preserve">
+    <value>Aylık</value>
+  </data>
+  <data name="TriggerIdle" xml:space="preserve">
+    <value>Boşta</value>
+  </data>
+  <data name="TriggerRegistration" xml:space="preserve">
+    <value>Oluşturulurken</value>
+  </data>
+  <data name="TriggerBoot" xml:space="preserve">
+    <value>Sistem başlangıcında</value>
+  </data>
+  <data name="TriggerLogon" xml:space="preserve">
+    <value>Oturum açılışında</value>
+  </data>
+  <data name="TriggerSessionState" xml:space="preserve">
+    <value>Kilitleme/kilit açma</value>
+  </data>
+  <data name="TriggerOther" xml:space="preserve">
+    <value>Diğer</value>
+  </data>
+  <data name="ColumnCategory" xml:space="preserve">
+    <value>Kategori</value>
+  </data>
+  <data name="ColumnImage" xml:space="preserve">
+    <value>Görüntü yolu</value>
+  </data>
+  <data name="ColumnLocation" xml:space="preserve">
+    <value>Konum</value>
+  </data>
+  <data name="ColumnTrigger" xml:space="preserve">
+    <value>Tetikleyici</value>
+  </data>
+  <data name="ColumnUser" xml:space="preserve">
+    <value>Kullanıcı</value>
+  </data>
+  <data name="ColumnLastRun" xml:space="preserve">
+    <value>Son çalıştırma</value>
+  </data>
+  <data name="ColumnNextRun" xml:space="preserve">
+    <value>Sonraki çalıştırma</value>
+  </data>
+  <data name="ColumnFileDate" xml:space="preserve">
+    <value>Dosya tarihi</value>
+  </data>
+  <data name="ColumnDeleted" xml:space="preserve">
+    <value>Silinen</value>
+  </data>
+  <data name="StartupHideMicrosoft" xml:space="preserve">
+    <value>Microsoft ve Windows girişlerini gizle</value>
+  </data>
+  <data name="StartupUnsignedOnly" xml:space="preserve">
+    <value>Yalnızca imzasız</value>
+  </data>
+  <data name="StartupMissingOnly" xml:space="preserve">
+    <value>Yalnızca eksik dosyalar</value>
+  </data>
+  <data name="StartupFileMissing" xml:space="preserve">
+    <value>Dosya eksik</value>
+  </data>
+  <data name="StartupFileMissingHint" xml:space="preserve">
+    <value>Program artık yok: giriş sahipsiz ve güvenle silinebilir.</value>
+  </data>
+  <data name="StartupDelete" xml:space="preserve">
+    <value>Sil</value>
+  </data>
+  <data name="StartupDeleteTitle" xml:space="preserve">
+    <value>Başlangıç girişini sil</value>
+  </data>
+  <data name="StartupDeleteConfirm" xml:space="preserve">
+    <value>"{0}" silinsin mi? Önce yedek kaydedilir ve Silinen girişler bölümünden geri yüklenebilir.</value>
+  </data>
+  <data name="StartupDeleteServiceConfirm" xml:space="preserve">
+    <value>"{0}" hizmeti silinsin mi? Devre dışı bırakmak genellikle yeterlidir. Çalışıyorsa önce durdurulur, ancak çalışan başka hizmetler ona bağımlıysa asla durdurulmaz. Önce kayıt defteri anahtarının yedeği kaydedilir; geri yüklenen hizmet yeniden başlatmadan sonra geri gelir.</value>
+  </data>
+  <data name="StartupDeleteFailedTitle" xml:space="preserve">
+    <value>Giriş silinmedi</value>
+  </data>
+  <data name="StartupDeleted" xml:space="preserve">
+    <value>"{0}" silindi. Yedek, Silinen girişler altında.</value>
+  </data>
+  <data name="StartupBackupsTitle" xml:space="preserve">
+    <value>Silinen girişler ({0})</value>
+  </data>
+  <data name="StartupRestore" xml:space="preserve">
+    <value>Geri yükle</value>
+  </data>
+  <data name="StartupRestoreFailedTitle" xml:space="preserve">
+    <value>Giriş geri yüklenmedi</value>
+  </data>
+  <data name="StartupRestored" xml:space="preserve">
+    <value>"{0}" geri yüklendi. Listede görmek için yeniden tarayın.</value>
+  </data>
+  <data name="StartupRestoredService" xml:space="preserve">
+    <value>"{0}" geri yüklendi. Hizmet yeniden başlatmadan sonra geri gelir; görmek için yeniden tarayın.</value>
+  </data>
+  <data name="StartupJumpToEntry" xml:space="preserve">
+    <value>Konumu aç (kayıt defteri, klasör veya Görev Zamanlayıcı)</value>
+  </data>
+  <data name="StartupFileProperties" xml:space="preserve">
+    <value>Dosya özellikleri</value>
+  </data>
+  <data name="StartupProtectedDriver" xml:space="preserve">
+    <value>Sürücüler burada salt okunurdur.</value>
+  </data>
+  <data name="StartupProtectedWinlogon" xml:space="preserve">
+    <value>Oturum açma kabuğunu kaldırmak Windows'u masaüstüsüz bırakabilir: değeri kayıt defteri düzenleyicisinde düzeltin.</value>
+  </data>
+  <data name="StartupProtectedWindows" xml:space="preserve">
+    <value>Windows'un parçası: silinemez.</value>
+  </data>
+  <data name="StartupProtectedWindowsService" xml:space="preserve">
+    <value>Windows hizmeti: isteğe bağlı olanları Güvenlik → Hizmetler bölümünden yönetin.</value>
+  </data>
+  <data name="DeviceGuardDetail" xml:space="preserve">
+    <value>VBS: {0} · Yapılandırılan bellek bütünlüğü: {1} · İlke: {2}</value>
+  </data>
+  <data name="DeviceGuardNotRunning" xml:space="preserve">
+    <value>Yapılandırılmış, durdurulmuş</value>
+  </data>
+  <data name="DeviceGuardLocked" xml:space="preserve">
+    <value>UEFI kilidiyle açık</value>
+  </data>
+  <data name="DeviceGuardUnlocked" xml:space="preserve">
+    <value>UEFI kilidi olmadan açık</value>
+  </data>
+  <data name="CheckStatusPassed" xml:space="preserve"><value>Başarılı</value></data>
+  <data name="CheckStatusFailed" xml:space="preserve"><value>Dikkat gerektiriyor</value></data>
+  <data name="CheckStatusUnknown" xml:space="preserve"><value>Durum alınamıyor</value></data>
+  <data name="ProtectionChecksTitle" xml:space="preserve"><value>Koruma denetimleri</value></data>
+  <data name="TabOutbound" xml:space="preserve">
+    <value>Giden</value>
+  </data>
+  <data name="OutboundTitle" xml:space="preserve">
+    <value>Giden bağlantıları engelle</value>
+  </data>
+  <data name="OutboundDescription" xml:space="preserve">
+    <value>Gelişmiş ve isteğe bağlı. Windows Güvenlik Duvarı, Windows'un temel bileşenleri ve izin verdiğiniz uygulamalar dışındaki tüm giden bağlantıları engeller. Bilgi hırsızı gibi bilinmeyen bir programın doğrudan veri göndermesini durdurabilir. Windows bir uygulamayı engellediğinde uyarı vermez: Son engellenenler'i denetleyin.</value>
+  </data>
+  <data name="OutboundLimits" xml:space="preserve">
+    <value>Sınırlar: her kötü amaçlı yazılımı durdurmaz. Yönetici olarak çalışan kötü amaçlı yazılım güvenlik duvarını değiştirebilir; izinli bir uygulama üzerinden çalışan kod (tarayıcı, betik barındırıcıları) geçer; DNS izinli kalır; mevcut izin kuralları geçerli kalır; yerel hırsızlık veya hasar önlenmez. İzin vermezseniz uzaktan erişim ve VPN araçlarının bağlantısı kesilir.</value>
+  </data>
+  <data name="OutboundStatusOn" xml:space="preserve">
+    <value>Durum: giden bağlantılar engelli.</value>
+  </data>
+  <data name="OutboundStatusPending" xml:space="preserve">
+    <value>Durum: engelli, onayınız bekleniyor. Onaylanmazsa otomatik olarak geri alınır.</value>
+  </data>
+  <data name="OutboundStatusOff" xml:space="preserve">
+    <value>Durum: kapalı (Windows varsayılanı).</value>
+  </data>
+  <data name="OutboundEnable" xml:space="preserve">
+    <value>Aç</value>
+  </data>
+  <data name="OutboundDisable" xml:space="preserve">
+    <value>Kapat ve geri yükle</value>
+  </data>
+  <data name="OutboundAllowedTitle" xml:space="preserve">
+    <value>İzin verilen uygulamalar</value>
+  </data>
+  <data name="OutboundEssentials" xml:space="preserve">
+    <value>Her zaman izinli: Windows Update, Teslim İyileştirme, Windows Saati ve Microsoft Defender gibi sistem hesaplarıyla (SYSTEM, Local Service, Network Service) çalışan Windows hizmetleri. Yönetici hakları olmayan kötü amaçlı yazılımlar dahil, kullanıcınız olarak çalışan programlar burada izin kuralı gerektirir. DNS ve DHCP yerleşik Windows kurallarını kullanır.</value>
+  </data>
+  <data name="OutboundAddApp" xml:space="preserve">
+    <value>Uygulama ekle…</value>
+  </data>
+  <data name="OutboundRemove" xml:space="preserve">
+    <value>Kaldır</value>
+  </data>
+  <data name="OutboundBlockedTitle" xml:space="preserve">
+    <value>Son engellenenler</value>
+  </data>
+  <data name="OutboundBlockedDescription" xml:space="preserve">
+    <value>Son bir saatte engellenen giden bağlantılar (Güvenlik olayı 5157). Hiçbir şeye otomatik olarak izin verilmez.</value>
+  </data>
+  <data name="OutboundBlockedLoad" xml:space="preserve">
+    <value>Yükle (yönetici)</value>
+  </data>
+  <data name="OutboundBlockedNone" xml:space="preserve">
+    <value>Son bir saatte engellenen giden bağlantı yok.</value>
+  </data>
+  <data name="OutboundBlockedDetails" xml:space="preserve">
+    <value>{0} engellenen bağlantı, sonuncusu {1} adresine</value>
+  </data>
+  <data name="OutboundAllow" xml:space="preserve">
+    <value>İzin ver</value>
+  </data>
+  <data name="OutboundEnableConfirm" xml:space="preserve">
+    <value>Windows Güvenlik Duvarı, Windows'un temel bileşenleri ve izin verdiğiniz uygulamalar dışında tüm ağlarda giden bağlantıları engelleyecek. Tarayıcılar ve diğer uygulamalar siz izin verene kadar internet erişimini kaybeder.
+
+Açtıktan sonra 60 saniye içinde onaylayın, yoksa otomatik olarak geri alınır. Açılsın mı?</value>
+  </data>
+  <data name="OutboundKeepTitle" xml:space="preserve">
+    <value>Bu ayar korunsun mu?</value>
+  </data>
+  <data name="OutboundKeepMessage" xml:space="preserve">
+    <value>Giden bağlantılar artık engelli. Koru'yu seçmezseniz TweakHub kapansa bile Windows Güvenlik Duvarı {0} anında önceki ayara döner.</value>
+  </data>
+  <data name="OutboundKeep" xml:space="preserve">
+    <value>Koru</value>
+  </data>
+  <data name="OutboundRevert" xml:space="preserve">
+    <value>Şimdi geri al</value>
+  </data>
+  <data name="OutboundAlreadyReverted" xml:space="preserve">
+    <value>Zamanlanmış geri alma zaten çalıştı: giden bağlantılara yeniden izin veriliyor.</value>
+  </data>
+  <data name="OutboundExeFilter" xml:space="preserve">
+    <value>Programlar (*.exe)|*.exe</value>
+  </data>
+  <data name="OutboundAllowConfirm" xml:space="preserve">
+    <value>Bu programın internete bağlanmasına izin verilsin mi?
+
+{0}</value>
+  </data>
+  <data name="OutboundWarnScriptHost" xml:space="preserve">
+    <value>Uyarı: betik ve sistem barındırıcıları başka kod çalıştırır. Onlara izin vermek, betiklerin ve kötü amaçlı yazılımların onlar üzerinden bağlanmasına olanak tanır.</value>
+  </data>
+  <data name="OutboundWarnUnsigned" xml:space="preserve">
+    <value>Uyarı: bu program kullanıcı hesabınızın yazabildiği bir klasörde ve geçerli biçimde imzalanmamış. Kötü amaçlı yazılım onu değiştirebilir.</value>
+  </data>
+  <data name="OutboundWarnVersioned" xml:space="preserve">
+    <value>Uyarı: bu yol bir sürüm numarası içeriyor. Uygulama güncellendikten sonra kural eşleşmez olur.</value>
+  </data>
+  <data name="OutboundRefuseOff" xml:space="preserve">
+    <value>Açılamıyor: Windows Güvenlik Duvarı en az bir ağ profili için kapalı.</value>
+  </data>
+  <data name="OutboundRefuseLocalRules" xml:space="preserve">
+    <value>Açılamıyor: bir ilke Windows Güvenlik Duvarı'nın yerel kuralları yok saymasına neden oluyor, bu yüzden izin kuralları uygulanmaz.</value>
+  </data>
+  <data name="OutboundRefusePolicy" xml:space="preserve">
+    <value>Açılamıyor: bu bilgisayarda Windows Güvenlik Duvarı Grup İlkesi ile yönetiliyor.</value>
+  </data>
+  <data name="OutboundRefuseThirdParty" xml:space="preserve">
+    <value>Açılamıyor: başka bir güvenlik duvarı kayıtlı ({0}). Aynı anda tek bir güvenlik duvarı yöneticisi kullanın.</value>
+  </data>
+  <data name="OutboundAlreadyBlocked" xml:space="preserve">
+    <value>Giden bağlantılar zaten başka bir ayarla engellenmiş. TweakHub kendi koymadığı bir engeli devralmaz.</value>
+  </data>
+  <data name="OutboundOnlyLocalExe" xml:space="preserve">
+    <value>Yerel bir sürücüde bir program dosyası (.exe) seçin.</value>
+  </data>
+  <data name="TabBrowsers" xml:space="preserve">
+    <value>Tarayıcılar</value>
+  </data>
+  <data name="BrowsersTitle" xml:space="preserve">
+    <value>Tarayıcı güçlendirme</value>
+  </data>
+  <data name="BrowsersDescription" xml:space="preserve">
+    <value>Bu bilgisayardaki tarayıcılar için önerilen uzantılar ve ayarlar.
+• Her değişiklik yedeklenir ve buradan geri alınabilir.
+• Bir değişiklik tarayıcının yeniden başlatılmasını gerektirdiğinde yanında yeniden başlatma simgesi görünür.</value>
+  </data>
+  <data name="BrowsersNone" xml:space="preserve">
+    <value>Chromium tarayıcı bulunamadı (Chrome, Edge, Brave, Vivaldi, Chromium).</value>
+  </data>
+  <data name="BrowsersExtensionsNote" xml:space="preserve">
+    <value>Yükle, uzantıyı tarayıcının mağazasından ekler ve açık tutar: tarayıcı "Kuruluşunuz tarafından yönetiliyor" gösterir. Devre dışı bırak, bir tarayıcı ilkesiyle uzantıyı kapatır. Kaldır, TweakHub'ın yüklediklerini siler; diğerleri için sizi tarayıcıya götürür.</value>
+  </data>
+  <data name="BrowserExtInstall" xml:space="preserve">
+    <value>Yükle</value>
+  </data>
+  <data name="BrowserExtStore" xml:space="preserve">
+    <value>Mağaza sayfası</value>
+  </data>
+  <data name="BrowserExtProject" xml:space="preserve">
+    <value>Proje sayfası</value>
+  </data>
+  <data name="BrowserExtByTweakHub" xml:space="preserve">
+    <value>TweakHub tarafından yüklendi</value>
+  </data>
+  <data name="BrowserExtElsewhere" xml:space="preserve">
+    <value>Başka bir ilkeyle yüklendi</value>
+  </data>
+  <data name="BrowserManualInstall" xml:space="preserve">
+    <value>Bu tarayıcı Chrome Web Mağazası güncelleyicisini kullanamıyor: uzantıları proje sayfasından elle yükleyin.</value>
+  </data>
+  <data name="BrowserInstallConfirm" xml:space="preserve">
+    <value>{0}, {1} tarayıcısına yüklensin mi?
+
+TweakHub şu ilke değerini ekler:
+{2}
+
+Tarayıcı "Kuruluşunuz tarafından yönetiliyor" gösterir ve uzantıyı bir sonraki açılışta yükler. Geri almak için buradan kaldırın.</value>
+  </data>
+  <data name="BrowserRemoveConfirm" xml:space="preserve">
+    <value>{0}, {1} tarayıcısından kaldırılsın mı? TweakHub eklediği ilke değerini siler ve tarayıcı bir sonraki açılışta uzantıyı kaldırır.</value>
+  </data>
+  <data name="BrowserActionFailed" xml:space="preserve">
+    <value>Değişiklik uygulanmadı. Yönetici istemi iptal edilmiş veya değer TweakHub dışında değiştirilmiş olabilir.</value>
+  </data>
+  <data name="BrowserPoliciesTitle" xml:space="preserve">
+    <value>Tarayıcı ilkeleri</value>
+  </data>
+  <data name="BrowserPolicyApplied" xml:space="preserve">
+    <value>Uygulandı</value>
+  </data>
+  <data name="BrowserPolicyNotApplied" xml:space="preserve">
+    <value>Uygulanmadı</value>
+  </data>
+  <data name="BrowserPolicyPartial" xml:space="preserve">
+    <value>Kısmen uygulandı</value>
+  </data>
+  <data name="BrowserPolicyConfirm" xml:space="preserve">
+    <value>{0}
+
+Bu değerler yazılacak. Uygulamak için tarayıcıyı yeniden başlatın.
+{1}</value>
+  </data>
+  <data name="BrowserSettingsTitle" xml:space="preserve">
+    <value>Ayarlar</value>
+  </data>
+  <data name="BrowserSettingsDescription" xml:space="preserve">
+    <value>Her ayarı açıp kapatın veya bir ön ayardan başlayın; ne yaptığını görmek için bir satırın ayrıntılarını açın.
+Kendi ön ayarınızı oluşturmak için ayar ve uzantıları yıldızlayın ya da zaten açık olanları eklemek için Seçimi kaydet'i kullanın. Uygula, profilinizi içe aktardıktan sonra yeni bir bilgisayarda da hepsini tek tıkla açar. Tümünü geri yükle ayarları geri alır; uzantıların kendi Kaldır düğmesi vardır.</value>
+  </data>
+  <data name="BrowserPresetLabel" xml:space="preserve">
+    <value>Ön ayarlar aşağıdaki ayarlara ve uzantılara uygulanır. Geçerli: {0}</value>
+  </data>
+  <data name="BrowserPreset_privacy" xml:space="preserve">
+    <value>Gizlilik</value>
+  </data>
+  <data name="BrowserPreset_performance" xml:space="preserve">
+    <value>Performans</value>
+  </data>
+  <data name="BrowserPreset_security" xml:space="preserve">
+    <value>Güvenlik</value>
+  </data>
+  <data name="BrowserPresetCustom" xml:space="preserve">
+    <value>Özel</value>
+  </data>
+  <data name="BrowserPresetNone" xml:space="preserve">
+    <value>yok</value>
+  </data>
+  <data name="BrowserRestoreAll" xml:space="preserve">
+    <value>Tümünü geri yükle</value>
+  </data>
+  <data name="BrowserCategory_privacy" xml:space="preserve">
+    <value>Gizlilik</value>
+  </data>
+  <data name="BrowserCategory_ai" xml:space="preserve">
+    <value>Yapay zekâ</value>
+  </data>
+  <data name="BrowserCategory_performance" xml:space="preserve">
+    <value>Performans</value>
+  </data>
+  <data name="BrowserCategory_security" xml:space="preserve">
+    <value>Güvenlik</value>
+  </data>
+  <data name="BrowserSettingApplyConfirm" xml:space="preserve">
+    <value>{0}
+
+Şu değişiklikler yapılacak; geri yüklenebilmeleri için özgün değerler kaydedilir:
+{1}</value>
+  </data>
+  <data name="BrowserSettingRestoreConfirm" xml:space="preserve">
+    <value>{0}
+
+TweakHub'ın değiştirdiği değerler eski hâline getirilecek. Başkasının ayarladığı değerlere dokunulmaz.
+{1}</value>
+  </data>
+  <data name="BrowserFlagPreview" xml:space="preserve">
+    <value>{0} bayrağı = Etkin ({1})</value>
+  </data>
+  <data name="BrowserCloseFirst" xml:space="preserve">
+    <value>{0} tarayıcısını kapatıp yeniden deneyin: tarayıcı çıkışta ayar dosyasını yeniden yazar.</value>
+  </data>
+  <data name="BrowserLegacyDescription" xml:space="preserve">
+    <value>TweakHub 1.10 veya 1.11 ile uygulanan gruplar. Buradan geri yükleyin ya da aynı değerleri kapsayan yukarıdaki tekil ayarları kapatın.</value>
+  </data>
+  <data name="BrowserOpenPolicies" xml:space="preserve">
+    <value>İlke sayfası</value>
+  </data>
+  <data name="BrowserOpenFlags" xml:space="preserve">
+    <value>Bayraklar sayfası</value>
+  </data>
+  <data name="BrowserSetting_third_party_cookies" xml:space="preserve">
+    <value>Üçüncü taraf çerezlerini engelle</value>
+  </data>
+  <data name="BrowserSetting_third_party_cookies_Desc" xml:space="preserve">
+    <value>Siteler, başka alan adlarının ayarladığı çerezlerle sizi takip edemez. Başka bir siteden gömülü birkaç oturum açma çalışmayabilir.</value>
+  </data>
+  <data name="BrowserSetting_url_data_collection" xml:space="preserve">
+    <value>Ziyaret edilen URL'lerin anonim toplanmasını kapat</value>
+  </data>
+  <data name="BrowserSetting_url_data_collection_Desc" xml:space="preserve">
+    <value>Chrome tabanlı tarayıcılar, aramayı ve gezinmeyi iyileştirmek için ziyaret ettiğiniz sayfaların adreslerini göndermeyi bırakır.</value>
+  </data>
+  <data name="BrowserSetting_domain_reliability" xml:space="preserve">
+    <value>Domain Reliability raporlarını kapat</value>
+  </data>
+  <data name="BrowserSetting_domain_reliability_Desc" xml:space="preserve">
+    <value>Ziyaret ettiğiniz sitelerle ilgili ağ hatalarını Google'a bildiren gizli bir hizmet. Tarayıcıdaki hiçbir ayar onu kapatmaz.</value>
+  </data>
+  <data name="BrowserSetting_cloud_spellcheck" xml:space="preserve">
+    <value>Yazım denetimi yalnızca bu bilgisayarda</value>
+  </data>
+  <data name="BrowserSetting_cloud_spellcheck_Desc" xml:space="preserve">
+    <value>Yazdığınız metin artık Google'ın yazım hizmetine gönderilmez; yerleşik sözlük çalışmaya devam eder.</value>
+  </data>
+  <data name="BrowserSetting_feedback_surveys" xml:space="preserve">
+    <value>Geri bildirim anketlerini kapat</value>
+  </data>
+  <data name="BrowserSetting_feedback_surveys_Desc" xml:space="preserve">
+    <value>Chrome, Güvenli Tarama anketleri dahil tarayıcı içi anketleri göstermeyi bırakır.</value>
+  </data>
+  <data name="BrowserSetting_error_page_service" xml:space="preserve">
+    <value>Hata sayfalarında web hizmeti kullanma</value>
+  </data>
+  <data name="BrowserSetting_error_page_service_Desc" xml:space="preserve">
+    <value>Bir sayfa yüklenmediğinde, benzer sayfalar önermesi için adres Google'a veya Microsoft'a gönderilmez.</value>
+  </data>
+  <data name="BrowserSetting_browser_telemetry" xml:space="preserve">
+    <value>Tarayıcı telemetrisini kapat</value>
+  </data>
+  <data name="BrowserSetting_browser_telemetry_Desc" xml:space="preserve">
+    <value>Brave'de kullanım istatistiklerini (P3A, istatistik pingi), Edge'de tanılama verilerini ve Firefox'ta telemetri ile çalışmaları kapatır. Chrome, yönetilmeyen bir bilgisayarda bu ilkeyi reddeder.</value>
+  </data>
+  <data name="BrowserSetting_network_prediction" xml:space="preserve">
+    <value>Sayfa ön yüklemesini kapat</value>
+  </data>
+  <data name="BrowserSetting_network_prediction_Desc" xml:space="preserve">
+    <value>Tarayıcı, siz tıklamadan sayfaları yüklemeyi ve adresleri sorgulamayı bırakır. Hiç açmadığınız sitelere daha az veri gider; tıklama biraz daha yavaş hissedilebilir.</value>
+  </data>
+  <data name="BrowserSetting_webrtc_local_ip" xml:space="preserve">
+    <value>Yerel IP'yi WebRTC üzerinden açığa vurma</value>
+  </data>
+  <data name="BrowserSetting_webrtc_local_ip_Desc" xml:space="preserve">
+    <value>WebRTC kullanan web siteleri (görüntülü aramalar) ev ağınızdaki adresi değil, yalnızca genel adresinizi görür.</value>
+  </data>
+  <data name="BrowserSetting_search_suggestions" xml:space="preserve">
+    <value>Yazarken arama önerilerini kapat</value>
+  </data>
+  <data name="BrowserSetting_search_suggestions_Desc" xml:space="preserve">
+    <value>Adres çubuğuna yazdıklarınız, Enter'a basmadan önce artık arama motoruna gönderilmez.</value>
+  </data>
+  <data name="BrowserSetting_chrome_variations" xml:space="preserve">
+    <value>Google deneyleri: yalnızca kritik düzeltmeler</value>
+  </data>
+  <data name="BrowserSetting_chrome_variations_Desc" xml:space="preserve">
+    <value>Chrome, Google'ın kullanıcılar üzerinde yürüttüğü saha denemelerine katılmayı bırakır, ancak aynı yolla sunulan kritik düzeltmeleri almaya devam eder.</value>
+  </data>
+  <data name="BrowserSetting_edge_personalization" xml:space="preserve">
+    <value>Edge: kişiselleştirme bildirimi yok</value>
+  </data>
+  <data name="BrowserSetting_edge_personalization_Desc" xml:space="preserve">
+    <value>Edge, reklamları, haberleri ve diğer hizmetleri kişiselleştirmek için Microsoft'a gezinme verisi göndermeyi bırakır.</value>
+  </data>
+  <data name="BrowserSetting_edge_shopping" xml:space="preserve">
+    <value>Edge: alışveriş yardımcısı yok</value>
+  </data>
+  <data name="BrowserSetting_edge_shopping_Desc" xml:space="preserve">
+    <value>Alışveriş yaparken fiyat karşılaştırması, kupon veya para iadesi teklifi gösterilmez.</value>
+  </data>
+  <data name="BrowserSetting_edge_recommendations" xml:space="preserve">
+    <value>Edge: öneriler, Spotlight ve Rewards yok</value>
+  </data>
+  <data name="BrowserSetting_edge_recommendations_Desc" xml:space="preserve">
+    <value>Microsoft'un tarayıcı içi tanıtımlarını, Spotlight önerilerini ve Microsoft Rewards düğmesini gizler.</value>
+  </data>
+  <data name="BrowserSetting_edge_tracking_strict" xml:space="preserve">
+    <value>Edge: sıkı izleme önleme</value>
+  </data>
+  <data name="BrowserSetting_edge_tracking_strict_Desc" xml:space="preserve">
+    <value>Siteler arası izleyicilerin çoğunu engeller. Siteye izin verene kadar bazı sayfalar, videolar veya oturum açmalar çalışmayabilir.</value>
+  </data>
+  <data name="BrowserSetting_firefox_tracking_protection" xml:space="preserve">
+    <value>Firefox: kripto madencilerine ve parmak izi almaya karşı izleme koruması</value>
+  </data>
+  <data name="BrowserSetting_firefox_tracking_protection_Desc" xml:space="preserve">
+    <value>Firefox izleme korumasını açar ve kripto madenciliği ile parmak izi alma betiklerini de engeller.</value>
+  </data>
+  <data name="BrowserSetting_firefox_messaging" xml:space="preserve">
+    <value>Firefox: öneri ve tanıtım turu yok</value>
+  </data>
+  <data name="BrowserSetting_firefox_messaging_Desc" xml:space="preserve">
+    <value>Uzantı ve özellik önerileri, Mozilla'dan daha fazlası bölümü ve ilk açılış tanıtımı gösterilmez.</value>
+  </data>
+  <data name="BrowserSetting_local_ai_model" xml:space="preserve">
+    <value>Yerel yapay zekâ modelini indirme</value>
+  </data>
+  <data name="BrowserSetting_local_ai_model_Desc" xml:space="preserve">
+    <value>Chrome ve Edge aygıt üzerindeki yapay zekâ modelini (Gemini Nano, yaklaşık 4 GB) indirmeyi bırakır ve indirilmiş olanı siler. Ona ihtiyaç duyan özellikler çalışmaz.</value>
+  </data>
+  <data name="BrowserSetting_chrome_ai_features" xml:space="preserve">
+    <value>Chrome: Gemini ve yapay zekâ özellikleri yok</value>
+  </data>
+  <data name="BrowserSetting_chrome_ai_features_Desc" xml:space="preserve">
+    <value>Chrome'da Gemini'yi, Yapay Zekâ Modu'nu, Yazmama yardım et'i, Sekme karşılaştırmayı ve DevTools'taki yapay zekâ desteğini kapatır.</value>
+  </data>
+  <data name="BrowserSetting_edge_copilot" xml:space="preserve">
+    <value>Edge: Copilot simgesi ve kenar çubuğu yok</value>
+  </data>
+  <data name="BrowserSetting_edge_copilot_Desc" xml:space="preserve">
+    <value>Copilot düğmesini ve kenar çubuğunu gizler; böylece uygulamalarının arka planda yüklenmesi de durur.</value>
+  </data>
+  <data name="BrowserSetting_brave_leo" xml:space="preserve">
+    <value>Brave: Leo yok</value>
+  </data>
+  <data name="BrowserSetting_brave_leo_Desc" xml:space="preserve">
+    <value>Brave'in yapay zekâ asistanı Leo'yu kapatır.</value>
+  </data>
+  <data name="BrowserSetting_firefox_ai" xml:space="preserve">
+    <value>Firefox: yapay zekâ özellikleri yok</value>
+  </data>
+  <data name="BrowserSetting_firefox_ai_Desc" xml:space="preserve">
+    <value>Sohbet botu kenar çubuğu ve bağlantı önizlemeleri gibi Firefox'un üretken yapay zekâ özelliklerini kapatır.</value>
+  </data>
+  <data name="BrowserSetting_background_mode" xml:space="preserve">
+    <value>Kapattıktan sonra arka plan işlemi kalmasın</value>
+  </data>
+  <data name="BrowserSetting_background_mode_Desc" xml:space="preserve">
+    <value>Son pencereyi kapattığınızda tarayıcı tepside kalmak yerine gerçekten kapanır.</value>
+  </data>
+  <data name="BrowserSetting_memory_saver" xml:space="preserve">
+    <value>Bellek Tasarrufu açık</value>
+  </data>
+  <data name="BrowserSetting_memory_saver_Desc" xml:space="preserve">
+    <value>Bir süredir kullanmadığınız sekmeler belleği boşaltmak için bellekten çıkarılır ve açtığınızda yeniden yüklenir.</value>
+  </data>
+  <data name="BrowserSetting_edge_startup_boost" xml:space="preserve">
+    <value>Edge: Başlangıç hızlandırma yok</value>
+  </data>
+  <data name="BrowserSetting_edge_startup_boost_Desc" xml:space="preserve">
+    <value>Edge, daha hızlı açılmak için Windows ile başlamayı ve işlemleri çalışır durumda tutmayı bırakır.</value>
+  </data>
+  <data name="BrowserSetting_edge_sleeping_tabs" xml:space="preserve">
+    <value>Edge: uyuyan sekmeler açık</value>
+  </data>
+  <data name="BrowserSetting_edge_sleeping_tabs_Desc" xml:space="preserve">
+    <value>Etkin olmayan sekmeler bellek ve CPU tasarrufu için uykuya alınır.</value>
+  </data>
+  <data name="BrowserSetting_edge_news_feed" xml:space="preserve">
+    <value>Edge: haber akışı olmayan yeni sekme</value>
+  </data>
+  <data name="BrowserSetting_edge_news_feed_Desc" xml:space="preserve">
+    <value>Yeni sekme sayfası artık Microsoft Start haberlerini, reklamlarını ve pencere öğelerini yüklemez.</value>
+  </data>
+  <data name="BrowserSetting_brave_extras" xml:space="preserve">
+    <value>Brave: Rewards, Wallet, VPN ve News yok</value>
+  </data>
+  <data name="BrowserSetting_brave_extras_Desc" xml:space="preserve">
+    <value>Brave'in yerleşik kripto, VPN ve haber hizmetlerini kapatır; arka plan çalışmaları da durur.</value>
+  </data>
+  <data name="BrowserSetting_parallel_downloads" xml:space="preserve">
+    <value>Paralel indirme</value>
+  </data>
+  <data name="BrowserSetting_parallel_downloads_Desc" xml:space="preserve">
+    <value>Büyük dosyalar aynı anda birkaç bağlantı üzerinden indirilir; bu genellikle daha hızlıdır. Değiştirmeden önce tarayıcıyı kapatın.</value>
+  </data>
+  <data name="BrowserSetting_dns_over_https" xml:space="preserve">
+    <value>HTTPS üzerinden DNS (otomatik)</value>
+  </data>
+  <data name="BrowserSetting_dns_over_https_Desc" xml:space="preserve">
+    <value>DNS sağlayıcınız destekliyorsa site sorguları şifrelenir; desteklemiyorsa normal sorguya dönülür.</value>
+  </data>
+  <data name="BrowserSetting_https_upgrades" xml:space="preserve">
+    <value>Mümkün olduğunda HTTPS'ye geç</value>
+  </data>
+  <data name="BrowserSetting_https_upgrades_Desc" xml:space="preserve">
+    <value>Site destekliyorsa http:// sayfalarına giden bağlantılar HTTPS üzerinden açılır.</value>
+  </data>
+  <data name="BrowserSetting_https_only_balanced" xml:space="preserve">
+    <value>Yalnızca HTTP kullanan sitelerden önce uyar</value>
+  </data>
+  <data name="BrowserSetting_https_only_balanced_Desc" xml:space="preserve">
+    <value>Dengeli Yalnızca HTTPS modu: hiç HTTPS'si olmayan bir siteyi açmadan önce tarayıcı sizi uyarır.</value>
+  </data>
+  <data name="BrowserSetting_block_external_extensions" xml:space="preserve">
+    <value>Başka programların yüklediği uzantıları engelle</value>
+  </data>
+  <data name="BrowserSetting_block_external_extensions_Desc" xml:space="preserve">
+    <value>Diğer yazılımlar artık sizden habersiz tarayıcıya uzantı ekleyemez.</value>
+  </data>
+  <data name="BrowserSetting_password_leak" xml:space="preserve">
+    <value>Sızdırılmış parolaları denetle</value>
+  </data>
+  <data name="BrowserSetting_password_leak_Desc" xml:space="preserve">
+    <value>Kayıtlı parolalar bilinen veri ihlalleriyle karşılaştırılır (Chrome parola denetimi, Edge Parola İzleyicisi).</value>
+  </data>
+  <data name="BrowserSetting_edge_typosquatting" xml:space="preserve">
+    <value>Edge: web sitesi yazım hatası koruması</value>
+  </data>
+  <data name="BrowserSetting_edge_typosquatting_Desc" xml:space="preserve">
+    <value>Popüler bir sitenin adresini yanlış yazıp benzer görünümlü bir siteye geldiğinizde Edge uyarır.</value>
+  </data>
+  <data name="BrowserSetting_download_restrictions" xml:space="preserve">
+    <value>Kötü amaçlı indirmeleri engelle</value>
+  </data>
+  <data name="BrowserSetting_download_restrictions_Desc" xml:space="preserve">
+    <value>Güvenli Tarama veya SmartScreen'in kötü amaçlı yazılım olarak tanımladığı indirmeler yalnızca uyarılmak yerine engellenir.</value>
+  </data>
+  <data name="BrowserSetting_enhanced_safe_browsing" xml:space="preserve">
+    <value>Gelişmiş Güvenli Tarama</value>
+  </data>
+  <data name="BrowserSetting_enhanced_safe_browsing_Desc" xml:space="preserve">
+    <value>Kimlik avı ve kötü amaçlı yazılımlara karşı daha güçlü, gerçek zamanlı koruma. Google'a daha fazla gezinme verisi gönderir.</value>
+  </data>
+  <data name="BrowserSetting_block_device_apis" xml:space="preserve">
+    <value>Siteler USB, seri, HID veya Bluetooth aygıtları isteyemesin</value>
+  </data>
+  <data name="BrowserSetting_block_device_apis_Desc" xml:space="preserve">
+    <value>Web siteleri artık bağlı aygıtlara erişim isteyemez. Fare, klavye ve oyun kumandaları için web tabanlı yapılandırıcılar çalışmaz.</value>
+  </data>
+  <data name="BrowserSetting_strict_origin_isolation" xml:space="preserve">
+    <value>Sıkı kaynak yalıtımı</value>
+  </data>
+  <data name="BrowserSetting_strict_origin_isolation_Desc" xml:space="preserve">
+    <value>Her site kaynağı kendi işlemini alır; bu, yan kanal saldırılarına karşı daha güçlü bir engeldir. Daha fazla bellek kullanır. Değiştirmeden önce tarayıcıyı kapatın.</value>
+  </data>
+  <data name="BrowserSettingBrowsers" xml:space="preserve">
+    <value>Tarayıcılar: {0}</value>
+  </data>
+  <data name="BrowserSettingNotInstalled" xml:space="preserve">
+    <value>{0} (yüklü değil)</value>
+  </data>
+  <data name="BrowserSettingNoBrowser" xml:space="preserve">
+    <value>Kullanılamıyor: bu tarayıcıların hiçbiri yüklü değil ({0}).</value>
+  </data>
+  <data name="BrowserSettingFlagNote" xml:space="preserve">
+    <value>Deneysel bayrak: tarayıcının kendi ayar dosyasına yazılır, bu yüzden önce tarayıcı kapatılmalıdır.</value>
+  </data>
+  <data name="BrowserSettingRestartNote" xml:space="preserve">
+    <value>Tarayıcı yeniden başlatıldıktan sonra geçerli olur.</value>
+  </data>
+  <data name="BrowserSettingDetails" xml:space="preserve">
+    <value>Ayrıntıları göster</value>
+  </data>
+  <data name="BrowserSettingLocked" xml:space="preserve">
+    <value>TweakHub dışında ayarlanmış. Buradan yönetmek için tıklayın.</value>
+  </data>
+  <data name="BrowserRestartButton" xml:space="preserve">
+    <value>{0} tarayıcısını yeniden başlat</value>
+  </data>
+  <data name="BrowserRestartHint" xml:space="preserve">
+    <value>Bu değişikliği uygulamak için {0} tarayıcısını yeniden başlatın</value>
+  </data>
+  <data name="BrowserRestartConfirm" xml:space="preserve">
+    <value>{0}, değişiklikleri uygulamak için kapanıp yeniden açılacak. Şu anda açık olan sekmeler yeniden açılsın mı?</value>
+  </data>
+  <data name="BrowserRestartKeepTabs" xml:space="preserve">
+    <value>Yeniden başlat ve sekmeleri aç</value>
+  </data>
+  <data name="BrowserRestartNoTabs" xml:space="preserve">
+    <value>Sekmeler olmadan yeniden başlat</value>
+  </data>
+  <data name="BrowserRestartFirefox" xml:space="preserve">
+    <value>Firefox, değişiklikleri uygulamak için kapanıp yeniden açılacak. Sekmelerinizi yalnızca ayarlarında "Önceki pencere ve sekmeleri aç" etkinse yeniden açar.</value>
+  </data>
+  <data name="BrowserRestartFailed" xml:space="preserve">
+    <value>{0} kapanmadı. Kendiniz kapatıp yeniden açın.</value>
+  </data>
+  <data name="BrowserExtensionsTitle" xml:space="preserve">
+    <value>Uzantılar</value>
+  </data>
+  <data name="BrowserExtInstalled" xml:space="preserve">
+    <value>Yüklü</value>
+  </data>
+  <data name="BrowserExtAvailable" xml:space="preserve">
+    <value>Önerilen, yüklü değil</value>
+  </data>
+  <data name="BrowserSaveSelection" xml:space="preserve">
+    <value>Seçimi kaydet</value>
+  </data>
+  <data name="BrowserMyPreset" xml:space="preserve">
+    <value>Ön ayarım</value>
+  </data>
+  <data name="BrowserInPreset" xml:space="preserve">
+    <value>Ön ayarıma ekle veya çıkar</value>
+  </data>
+  <data name="BrowserApplyHint" xml:space="preserve">
+    <value>Ön ayarımı uygula: yıldızlı ayarları açar ve yıldızlı uzantıları yükler.</value>
+  </data>
+  <data name="BrowserSaveHint" xml:space="preserve">
+    <value>Bu bilgisayarda açık veya yüklü olan her şeyi ön ayarıma ekle.</value>
+  </data>
+  <data name="BrowserSettingRelock" xml:space="preserve">
+    <value>Kilit açık: TweakHub değiştirebilir. Yeniden kilitlemek için tıklayın.</value>
+  </data>
+  <data name="BrowserPresetsLabel" xml:space="preserve">
+    <value>Hazır setler</value>
+  </data>
+  <data name="BrowserPresetHint" xml:space="preserve">
+    <value>{0} ayarı açar. Yükler: {1}</value>
+  </data>
+  <data name="BrowserExtDisable" xml:space="preserve">
+    <value>Devre dışı bırak</value>
+  </data>
+  <data name="BrowserExtEnable" xml:space="preserve">
+    <value>Etkinleştir</value>
+  </data>
+  <data name="BrowserExtUninstall" xml:space="preserve">
+    <value>Kaldır</value>
+  </data>
+  <data name="BrowserExtDisabled" xml:space="preserve">
+    <value>TweakHub tarafından devre dışı bırakıldı</value>
+  </data>
+  <data name="BrowserExtBlockedElsewhere" xml:space="preserve">
+    <value>Başka bir ilkeyle engellendi</value>
+  </data>
+  <data name="BrowserExtensionsPage" xml:space="preserve">
+    <value>Uzantılar sayfası</value>
+  </data>
+  <data name="BrowserOpenBrowser" xml:space="preserve">
+    <value>{0} tarayıcısını aç</value>
+  </data>
+  <data name="BrowserPasteAddress" xml:space="preserve">
+    <value>{0}, başka programların bu sayfayı açmasına izin vermiyor.
+
+Adres zaten kopyalandı. {0} tarayıcısını açın, adres çubuğuna tıklayın, Ctrl+V ve ardından Enter tuşuna basın.</value>
+  </data>
+  <data name="BrowserDisableConfirm" xml:space="preserve">
+    <value>{1} tarayıcısında {0} devre dışı bırakılsın mı? Bir tarayıcı ilkesi onu kapatır; buradaki Etkinleştir yeniden açar.
+
+{2}</value>
+  </data>
+  <data name="BrowserUninstallConfirm" xml:space="preserve">
+    <value>{0}, TweakHub tarafından yüklenmedi; bu yüzden {1} tarayıcısının kaldırması gerekir: mağaza sayfasındaki düğmeyi veya uzantılar sayfasını kullanın.</value>
+  </data>
+  <data name="GamingSetup" xml:space="preserve">
+    <value>Oyun hazırlığı</value>
+  </data>
+  <data name="GamingSetupHint" xml:space="preserve">
+    <value>Kısa ve sabit bir listedeki arka plan hizmetlerini, başlangıç uygulamalarını ve görevleri kapatır. Hiçbir şey kaldırılmaz ve Geri yükle geri alır.</value>
+  </data>
+  <data name="GamingRestore" xml:space="preserve">
+    <value>Oyun hazırlığını geri yükle</value>
+  </data>
+  <data name="GamingPreviewTitle" xml:space="preserve">
+    <value>Oyun hazırlığı</value>
+  </data>
+  <data name="GamingPreviewMessage" xml:space="preserve">
+    <value>Kapatılacakları işaretleyin. Hiçbir şey kaldırılmaz ve Geri yükle her şeyi yerine koyar. Sonrasında gösterilen işlem sayıları yalnızca gözlemdir, daha fazla performans vaadi değildir.</value>
+  </data>
+  <data name="GamingPreviewElevation" xml:space="preserve">
+    <value>Windows bir kez yönetici izni isteyecek.</value>
+  </data>
+  <data name="GamingResultTitle" xml:space="preserve">
+    <value>Oyun hazırlığı sonucu</value>
+  </data>
+  <data name="GamingRestoreTitle" xml:space="preserve">
+    <value>Oyun hazırlığını geri yükle</value>
+  </data>
+  <data name="GamingRestoreConfirm" xml:space="preserve">
+    <value>Oyun hazırlığının değiştirdiği başlangıç ayarları geri konsun mu? O zamandan beri sizin değiştirdiklerinize dokunulmaz.</value>
+  </data>
+  <data name="GamingNothingToDo" xml:space="preserve">
+    <value>Şu anda değiştirilecek bir şey yok:</value>
+  </data>
+  <data name="GamingProcesses" xml:space="preserve">
+    <value>Çalışan işlemler: önce {0}, sonra {1} (yalnızca gözlem).</value>
+  </data>
+  <data name="GamingDeferred" xml:space="preserve">
+    <value>{0} değişiklik, oturumu kapattıktan veya yeniden başlattıktan sonra geçerli olur.</value>
+  </data>
+  <data name="GamingOutcomeStoppedNow" xml:space="preserve">
+    <value>{0}: kapatıldı ve şimdi durduruldu</value>
+  </data>
+  <data name="GamingOutcomeStartupChanged" xml:space="preserve">
+    <value>{0}: sonraki oturum açma veya yeniden başlatmadan itibaren kapalı</value>
+  </data>
+  <data name="GamingOutcomeAlreadyConfigured" xml:space="preserve">
+    <value>{0}: zaten kapalı</value>
+  </data>
+  <data name="GamingOutcomeSkipped" xml:space="preserve">
+    <value>{0}: atlandı</value>
+  </data>
+  <data name="GamingOutcomeFailed" xml:space="preserve">
+    <value>{0}: başarısız</value>
+  </data>
+  <data name="GamingOutcomeRestored" xml:space="preserve">
+    <value>{0}: geri yüklendi</value>
+  </data>
+  <data name="GamingOutcomeAlreadyRestored" xml:space="preserve">
+    <value>{0}: zaten önceki gibi</value>
+  </data>
+  <data name="GamingOutcomeConflict" xml:space="preserve">
+    <value>{0}: dokunulmadı, Oyun hazırlığından sonra değişmiş</value>
+  </data>
+  <data name="GamingReasonNotFound" xml:space="preserve">
+    <value>bulunamadı</value>
+  </data>
+  <data name="GamingReasonUnverified" xml:space="preserve">
+    <value>beklenen program olduğu doğrulanamadı</value>
+  </data>
+  <data name="GamingReasonManagedElsewhere" xml:space="preserve">
+    <value>Bakım veya Başlangıç bölümünden yönetilir</value>
+  </data>
+  <data name="GamingReasonChanged" xml:space="preserve">
+    <value>önizlemeden sonra değişti</value>
+  </data>
+  <data name="GamingReasonOtherAccount" xml:space="preserve">
+    <value>başka bir hesaba ait</value>
+  </data>
+  <data name="GamingReasonDependentsRunning" xml:space="preserve">
+    <value>çalışan başka hizmetler ona bağımlı</value>
+  </data>
+  <data name="GamingReasonFeatureInUse" xml:space="preserve">
+    <value>özellik kullanımda</value>
+  </data>
+  <data name="GamingReasonUnknown" xml:space="preserve">
+    <value>beklenmeyen durum</value>
+  </data>
+  <data name="GamingReasonStartFailed" xml:space="preserve">
+    <value>yeniden başlatılamadı</value>
+  </data>
+  <data name="GamingItemMapsBroker" xml:space="preserve">
+    <value>Çevrim dışı haritalar hizmeti</value>
+  </data>
+  <data name="GamingItemPcaSvc" xml:space="preserve">
+    <value>Program Uyumluluk Yardımcısı</value>
+  </data>
+  <data name="GamingItemRetailDemo" xml:space="preserve">
+    <value>Mağaza gösterim hizmeti</value>
+  </data>
+  <data name="GamingItemDiscord" xml:space="preserve">
+    <value>Oturum açılışında Discord</value>
+  </data>
+  <data name="GamingItemSteam" xml:space="preserve">
+    <value>Oturum açılışında Steam</value>
+  </data>
+  <data name="GamingItemEpicGamesLauncher" xml:space="preserve">
+    <value>Oturum açılışında Epic Games Launcher</value>
+  </data>
+  <data name="GamingItemEdgeAutoLaunch" xml:space="preserve">
+    <value>Oturum açılışında Edge arka plan başlatması</value>
+  </data>
+  <data name="GamingItemCeipConsolidator" xml:space="preserve">
+    <value>Müşteri Deneyimi Geliştirme görevi</value>
+  </data>
+  <data name="GamingItemFeedbackDmClient" xml:space="preserve">
+    <value>Geri bildirim anketi görevi</value>
+  </data>
+  <data name="GamingItemFeedbackDmClientScenario" xml:space="preserve">
+    <value>Geri bildirim anketi indirme görevi</value>
+  </data>
+  <data name="GamingItemChromePehDaily" xml:space="preserve">
+    <value>Chrome yardımcı görevi (günlük)</value>
+  </data>
+  <data name="GamingItemChromePehMetrics" xml:space="preserve">
+    <value>Chrome yardımcı görevi (ölçümler)</value>
+  </data>
+  <data name="GamingImpactMapsBroker" xml:space="preserve">
+    <value>İndirilen çevrim dışı haritalar arka planda güncellenmez.</value>
+  </data>
+  <data name="GamingImpactPcaSvc" xml:space="preserve">
+    <value>Windows artık eski programlar için uyumluluk düzeltmeleri önermez.</value>
+  </data>
+  <data name="GamingImpactRetailDemo" xml:space="preserve">
+    <value>Normal bir bilgisayarda hiçbir şey: yalnızca mağaza gösterim moduna hizmet eder.</value>
+  </data>
+  <data name="GamingImpactDiscord" xml:space="preserve">
+    <value>Discord artık oturum açtığınızda açılmaz; gerektiğinde kendiniz başlatın.</value>
+  </data>
+  <data name="GamingImpactSteam" xml:space="preserve">
+    <value>Steam artık oturum açtığınızda açılmaz; indirmeler siz başlatana kadar bekler.</value>
+  </data>
+  <data name="GamingImpactEpicGamesLauncher" xml:space="preserve">
+    <value>Epic Games Launcher artık oturum açtığınızda açılmaz; güncellemeler siz başlatana kadar bekler.</value>
+  </data>
+  <data name="GamingImpactEdgeAutoLaunch" xml:space="preserve">
+    <value>Edge artık arka planda önceden yüklenmez; biraz daha yavaş açılabilir.</value>
+  </data>
+  <data name="GamingImpactCeipConsolidator" xml:space="preserve">
+    <value>Windows bu görevden kullanım istatistiği göndermeyi bırakır.</value>
+  </data>
+  <data name="GamingImpactFeedbackDmClient" xml:space="preserve">
+    <value>Windows artık geri bildirim anketleri hazırlamaz.</value>
+  </data>
+  <data name="GamingImpactFeedbackDmClientScenario" xml:space="preserve">
+    <value>Windows artık geri bildirim anketi içeriği indirmez.</value>
+  </data>
+  <data name="GamingImpactChromePehDaily" xml:space="preserve">
+    <value>Chrome'un yardımcısı artık günlük denetimini çalıştırmaz.</value>
+  </data>
+  <data name="GamingImpactChromePehMetrics" xml:space="preserve">
+    <value>Chrome'un yardımcısı artık kullanım ölçümlerini göndermez.</value>
+  </data>
+</root>
