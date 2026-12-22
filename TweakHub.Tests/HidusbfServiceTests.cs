@@ -3,6 +3,7 @@ using System.IO.Compression;
 using System.Security.Cryptography;
 using Microsoft.Win32;
 using NUnit.Framework;
+using TweakHub.Localization;
 using TweakHub.Services;
 
 namespace TweakHub.Tests;
@@ -78,6 +79,23 @@ public class HidusbfServiceTests
             Assert.That(HidusbfService.ExtractDriver(zip, zipHash, driverHash), Is.EqualTo(new byte[] { 1, 2, 3 }));
             Assert.Throws<InvalidDataException>(() => HidusbfService.ExtractDriver(zip));
             Assert.Throws<InvalidDataException>(() => HidusbfService.ExtractDriver(zip, zipHash));
+        });
+    }
+
+    [Test]
+    public void FailedActivationIsUndoneAndSaysWhenWindowsMustRestart()
+    {
+        var failure = new InvalidOperationException("activation");
+        var undone = 0;
+        Task Apply(bool restart) => HidusbfService.ActivateOrUndoAsync(
+            () => Task.FromException(failure), () => { undone++; return Task.FromResult(restart); });
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(Assert.ThrowsAsync<InvalidOperationException>(() => Apply(false)), Is.SameAs(failure));
+            Assert.That(Assert.ThrowsAsync<InvalidOperationException>(() => Apply(true))!.Message,
+                Is.EqualTo($"activation\n{L.Get("Tools:HidusbfRestart")}"));
+            Assert.That(undone, Is.EqualTo(2));
         });
     }
 

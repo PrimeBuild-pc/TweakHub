@@ -200,11 +200,19 @@ internal static class HidusbfService
             changes.Add(before with { Value = wanted, Kind = RegistryValueKind.MultiString });
         if (await RegistryService.Instance.ApplyValuesWithDetailsAsync(changes, before) is { } error)
             throw new InvalidOperationException(error);
-        try { await RunAsync(BuildActivateScript(device.Id)); }
+        await ActivateOrUndoAsync(() => RunAsync(BuildActivateScript(device.Id)), () => RemoveAsync(device.Id));
+    }
+
+    // When Windows cannot restart the device for the new rate, it usually cannot for the undo either: say so.
+    internal static async Task ActivateOrUndoAsync(Func<Task> activate, Func<Task<bool>> undo)
+    {
+        try { await activate(); }
         catch (Exception ex)
         {
-            try { await RemoveAsync(device.Id); }
-            catch (Exception undo) { throw new InvalidOperationException($"{ex.Message}\n{undo.Message}", ex); }
+            bool restart;
+            try { restart = await undo(); }
+            catch (Exception failure) { throw new InvalidOperationException($"{ex.Message}\n{failure.Message}", ex); }
+            if (restart) throw new InvalidOperationException($"{ex.Message}\n{L.Get("Tools:HidusbfRestart")}", ex);
             throw;
         }
     }
