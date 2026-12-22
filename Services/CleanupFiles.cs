@@ -8,7 +8,7 @@ internal sealed record CleanupFile(string Path, CleanupFileStamp Stamp);
 internal readonly record struct CleanupFileStamp(ulong Volume, ulong IdLow, ulong IdHigh, long Created,
     long Modified, long Changed, long Length);
 
-internal enum CleanupReason { Missing, Inaccessible, Unsafe, RecentOrProtected, Locked, Changed, Unexpected }
+internal enum CleanupReason { Missing, Inaccessible, Unsafe, RecentOrProtected, Locked, Changed, NoRoomInBin, Unexpected }
 
 internal sealed class CleanupCounts
 {

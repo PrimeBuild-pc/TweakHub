@@ -1,18 +1,42 @@
+using Microsoft.Win32;
 using System.Runtime.InteropServices;
+using System.Text;
 
 namespace TweakHub.Services;
 
 /// <summary>
-/// Moves one file to the Recycle Bin, or does nothing. The simpler shell calls delete for good when a file does not fit
-/// in the bin; here the progress sink refuses any deletion that Windows does not announce as recycling.
+/// Moves one file to the Recycle Bin, or does nothing. The progress sink refuses a deletion that Windows does not
+/// announce as recycling, but a file over the bin's quota is announced the same way, so the room is checked first.
 /// </summary>
 internal static class RecycleBin
 {
-    // Silent, no confirmation, allow undo, no error UI, recycle on delete, stop at the first error.
-    private const uint Flags = 0x4 | 0x10 | 0x40 | 0x400 | 0x80000 | 0x100000;
+    // Silent, no confirmation, allow undo, no error UI, recycle on delete, stop at the first error. 0x4000 makes
+    // Windows ask before deleting for good, in case its limit differs from the one Fits reads (a policy, for one).
+    private const uint Flags = 0x4 | 0x10 | 0x40 | 0x400 | 0x4000 | 0x80000 | 0x100000;
+
+    /// <summary>Whether the bin of the file's volume is on and large enough; otherwise Windows deletes for good.</summary>
+    internal static bool Fits(string path, long length)
+    {
+        var mount = new StringBuilder(260);
+        var volume = new StringBuilder(64);
+        if (!GetVolumePathName(path, mount, mount.Capacity)
+            || !GetVolumeNameForVolumeMountPoint(mount.ToString(), volume, volume.Capacity)) return false;
+        var guid = volume.ToString();
+        var start = guid.IndexOf('{');
+        if (start < 0) return false;
+        using var key = Registry.CurrentUser.OpenSubKey(
+            @"Software\Microsoft\Windows\CurrentVersion\Explorer\BitBucket\Volume\" + guid[start..(guid.IndexOf('}') + 1)]);
+        if (key?.GetValue("NukeOnDelete") is 1) return false;
+        // Without a stored quota, stay below the smallest one Windows picks by default (5% of the drive).
+        var capacity = key?.GetValue("MaxCapacity") is int megabytes
+            ? megabytes * 1048576L : new System.IO.DriveInfo(mount.ToString()).TotalSize / 20;
+        return length < capacity;
+    }
 
     internal static bool Send(string path, Func<bool>? stillSame = null)
     {
+        var file = new System.IO.FileInfo(path);
+        if (!file.Exists || !Fits(path, file.Length)) return false;
         var sent = false;
         // The shell's file operations need a single-threaded apartment.
         var thread = new Thread(() =>
@@ -77,6 +101,12 @@ internal static class RecycleBin
 
     [DllImport("shell32.dll", CharSet = CharSet.Unicode, PreserveSig = false)]
     private static extern void SHCreateItemFromParsingName(string path, IntPtr context, ref Guid id, out IShellItem item);
+
+    [DllImport("kernel32.dll", EntryPoint = "GetVolumePathNameW", CharSet = CharSet.Unicode)]
+    private static extern bool GetVolumePathName(string path, StringBuilder mount, int length);
+
+    [DllImport("kernel32.dll", EntryPoint = "GetVolumeNameForVolumeMountPointW", CharSet = CharSet.Unicode)]
+    private static extern bool GetVolumeNameForVolumeMountPoint(string mount, StringBuilder volume, int length);
 
     [ComImport, Guid("43826d1e-e718-42ee-bc55-a1e261c37bfe"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
     private interface IShellItem { }

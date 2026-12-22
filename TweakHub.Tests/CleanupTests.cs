@@ -316,6 +316,10 @@ public class CleanupTests
     }
 
     [Test]
+    public void AFileTheBinCannotHoldDoesNotFit() =>
+        Assert.That(RecycleBin.Fits(CreateAged(Root, "huge.bin"), long.MaxValue), Is.False);
+
+    [Test]
     public void RecycleRefusesAFileReplacedAfterTheCheck()
     {
         var file = Candidate(CreateAged(Root, "picked.txt"));

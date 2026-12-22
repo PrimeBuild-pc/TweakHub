@@ -256,6 +256,7 @@ internal sealed partial class CleanupScanner
                     counts.Bytes += file.Stamp.Length;
                 }
                 else if (replaced) counts.Skip(CleanupReason.Changed);
+                else if (!RecycleBin.Fits(file.Path, file.Stamp.Length)) counts.Skip(CleanupReason.NoRoomInBin);
                 else counts.Failed++;
             }
             catch (CleanupPathException ex) { counts.Record(ex); }
