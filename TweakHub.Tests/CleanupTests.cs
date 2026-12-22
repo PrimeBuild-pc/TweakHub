@@ -232,6 +232,21 @@ public class CleanupTests
         });
     }
 
+    [Test]
+    public async Task ComponentOutputDropsDismProgressBars()
+    {
+        var service = new CleanupService((_, _, _) => Task.FromResult(new PowerShellResult
+        {
+            ExitCode = 0, Success = true,
+            Output = "Image Version: 10.0\r\n\r\n\r\n[=                          3.4%                           ] \r\n\r\n" +
+                     "[===========================59.5%==                        ] \r\n\r\n[==========================100.0%==========================] \r\n\r\n" +
+                     "Component Store (WinSxS) information:\r\n"
+        }));
+
+        Assert.That((await service.RunComponentsAsync(clean: false)).Output,
+            Is.EqualTo("Image Version: 10.0\r\n\r\n\r\nComponent Store (WinSxS) information:"));
+    }
+
     [TestCase(3010, true)]
     [TestCase(1618, false)]
     public async Task ComponentCleanupDoesNotRequestResetBaseAndHandlesPendingServicing(int exitCode, bool restart)
