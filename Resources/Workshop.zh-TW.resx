@@ -1,0 +1,156 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="InputTitle" xml:space="preserve"><value>外設測試</value></data>
+  <data name="InputHelp" xml:space="preserve"><value>僅在此視窗處于活動狀態時讀取鍵盤輸入。測試手柄時，請選擇其 XInput 插槽。在螢幕圖案中，按空格鍵或單擊可切換顏色，按 Esc 或右鍵單擊可退出。</value></data>
+  <data name="Keyboard" xml:space="preserve"><value>測試鍵盤多鍵同按</value></data>
+  <data name="Stop" xml:space="preserve"><value>停止</value></data>
+  <data name="Controller" xml:space="preserve"><value>測試 XInput 手柄</value></data>
+  <data name="Neutral" xml:space="preserve"><value>測量搖桿中心 3 秒</value></data>
+  <data name="Monitor" xml:space="preserve"><value>顯示螢幕圖案</value></data>
+  <data name="ShowMotion" xml:space="preserve"><value>顯示動態測試</value></data>
+  <data name="MotionHelp" xml:space="preserve"><value>觀察移動的邊緣是否有拖影。按 Esc 或右鍵單擊可退出。</value></data>
+  <data name="RenderRate" xml:space="preserve"><value>WPF 渲染估算 · {0:N1} 次更新/秒</value></data>
+  <data name="DisplayMax" xml:space="preserve"><value>此解析度下 Windows 的最高模式 · {0}</value></data>
+  <data name="Refresh" xml:space="preserve"><value>重新整理</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>不可用</value></data>
+  <data name="KeyboardHelp" xml:space="preserve"><value>同時按住多個按鍵。每個鍵盤的目前數量和最大數量分別統計。掃描碼用于標識物理按鍵。按 Esc 停止測試。</value></data>
+  <data name="KeyboardResult" xml:space="preserve"><value>{0} · 按住 {1}，最多 {2}
+掃描碼 {3}</value></data>
+  <data name="NoController" xml:space="preserve"><value>此插槽中沒有 XInput 手柄。觀察到的斷開次數 {0}。</value></data>
+  <data name="ControllerState" xml:space="preserve"><value>左 X {0:P1}，Y {1:P1} · 右 X {2:P1}，Y {3:P1}
+扳機 {4}/255 和 {5}/255 · 按鍵 0x{6:X4}
+觀察到的斷開次數 {7}</value></data>
+  <data name="NeutralMeasuring" xml:space="preserve"><value>正在測量。請勿觸碰兩個搖桿。{0} 個樣本。最大偏移 LX {1:P1}，LY {2:P1}，RX {3:P1}，RY {4:P1}。</value></data>
+  <data name="NeutralResult" xml:space="preserve"><value>中心測試已結束。{0} 個樣本。最大偏移 LX {1:P1}，LY {2:P1}，RX {3:P1}，RY {4:P1}。</value></data>
+  <data name="NeutralRange" xml:space="preserve"><value>觀察到的波動 LX {0:P1}，LY {1:P1}，RX {2:P1}，RY {3:P1}。</value></data>
+  <data name="Stopped" xml:space="preserve"><value>已停止。如果會話尚未完成，則結果不完整。</value></data>
+  <data name="DisplayMode" xml:space="preserve"><value>Windows 目前顯示模式 · {0}</value></data>
+  <data name="MonitorHelp" xml:space="preserve"><value>使用純色查找不均勻區域或卡住的像素。按空格鍵或單擊可切換顏色，按 Esc 或右鍵單擊可退出。</value></data>
+  <data name="Frames" xml:space="preserve"><value>比較采集結果</value></data>
+  <data name="FrameHelp" xml:space="preserve"><value>匯入同一操作手冊執行前后的 CapFrameX JSON 記錄。請確認場景和設定一致，并在匯入前排除中斷的記錄。</value></data>
+  <data name="Scene" xml:space="preserve"><value>遊戲和場景</value></data>
+  <data name="FrameSettings" xml:space="preserve"><value>遊戲設定</value></data>
+  <data name="Resolution" xml:space="preserve"><value>解析度</value></data>
+  <data name="ImportBefore" xml:space="preserve"><value>匯入執行前</value></data>
+  <data name="ImportAfter" xml:space="preserve"><value>匯入執行后</value></data>
+  <data name="Save" xml:space="preserve"><value>儲存比較</value></data>
+  <data name="ReadFailed" xml:space="preserve"><value>無法讀取資料。請檢查資料源是否可用，然后重試。</value></data>
+  <data name="CaptureInvalid" xml:space="preserve"><value>匯入失敗。請選擇最多 20 個包含可用影格時間資料的 CapFrameX JSON 檔案。之前的匯入會保留。</value></data>
+  <data name="FrameRequired" xml:space="preserve"><value>請填寫場景、設定和解析度，并至少匯入一組記錄。</value></data>
+  <data name="Saved" xml:space="preserve"><value>已儲存此版本操作手冊的比較。</value></data>
+  <data name="SaveFailed" xml:space="preserve"><value>無法儲存資料。</value></data>
+  <data name="Before" xml:space="preserve"><value>執行前</value></data>
+  <data name="After" xml:space="preserve"><value>執行后</value></data>
+  <data name="NoData" xml:space="preserve"><value>沒有可用資料。</value></data>
+  <data name="DifferentProcess" xml:space="preserve"><value>各次采集的可執行檔案不同或缺失。請分別比較每次記錄的數值。</value></data>
+  <data name="DifferentDriver" xml:space="preserve"><value>各次采集的 GPU 驅動程式版本不同或缺失。</value></data>
+  <data name="MoreRuns" xml:space="preserve"><value>建議每種條件至少記錄三次，以檢查可重復性。</value></data>
+  <data name="DifferentDuration" xml:space="preserve"><value>各次記錄的時長相差超過 15%。請檢查是否有中斷或不匹配的記錄。</value></data>
+  <data name="FrameDelta" xml:space="preserve"><value>執行后減執行前，記錄平均值 · {0:+0.00;-0.00;0.00} FPS · p95 {1:+0.00;-0.00;0.00} ms · p99 {2:+0.00;-0.00;0.00} ms</value></data>
+  <data name="FrameRun" xml:space="preserve"><value>記錄 {0} · {1:N1} 秒 · {2:N0} 影格 · {3:N2} FPS · p50 {4:N2} ms · p95 {5:N2} ms · p99 {6:N2} ms</value></data>
+  <data name="Diagnostics" xml:space="preserve"><value>診斷和故障歷史</value></data>
+  <data name="Incidents" xml:space="preserve"><value>讀取故障歷史</value></data>
+  <data name="Firmware" xml:space="preserve"><value>韌體和主板</value></data>
+  <data name="FirmwareSource" xml:space="preserve"><value>來源 · Windows CIM 和 TweakHub 主板目錄。</value></data>
+  <data name="Manual" xml:space="preserve"><value>開啟制造商手冊</value></data>
+  <data name="IncidentHelp" xml:space="preserve"><value>Windows 事件和 TweakHub 操作顯示在同一時間線上。時間相近的條目有助于排查問題。顯示的字段不包含事件原文和路徑。</value></data>
+  <data name="Range" xml:space="preserve"><value>時間范圍</value></data>
+  <data name="Day" xml:space="preserve"><value>24 小時</value></data>
+  <data name="Week" xml:space="preserve"><value>7 天</value></data>
+  <data name="Fortnight" xml:space="preserve"><value>14 天</value></data>
+  <data name="IncidentFilter" xml:space="preserve"><value>故障篩選</value></data>
+  <data name="AllIncidents" xml:space="preserve"><value>所有故障類型</value></data>
+  <data name="DiskEvents" xml:space="preserve"><value>僅磁碟事件</value></data>
+  <data name="DiskHealth" xml:space="preserve"><value>磁碟健康狀況</value></data>
+  <data name="Marker" xml:space="preserve"><value>標記目前時間</value></data>
+  <data name="OpenRepair" xml:space="preserve"><value>開啟「修復」</value></data>
+  <data name="OpenStorage" xml:space="preserve"><value>開啟「系統盤」</value></data>
+  <data name="OpenLinks" xml:space="preserve"><value>開啟 PCIe 拓撲</value></data>
+  <data name="Reading" xml:space="preserve"><value>正在讀取資料…</value></data>
+  <data name="ChannelFailed" xml:space="preserve"><value>{0} · 讀取失敗或訪問被拒絕。可用事件 {1} 個。</value></data>
+  <data name="ChannelTruncated" xml:space="preserve"><value>{0} · 顯示最新的 {1} 個匹配事件。</value></data>
+  <data name="ChannelCount" xml:space="preserve"><value>{0} · {1} 個匹配事件。</value></data>
+  <data name="EventHang" xml:space="preserve"><value>套用無回應</value></data>
+  <data name="EventCrash" xml:space="preserve"><value>套用崩潰</value></data>
+  <data name="EventHardware" xml:space="preserve"><value>硬體事件</value></data>
+  <data name="EventShutdown" xml:space="preserve"><value>意外關機</value></data>
+  <data name="EventBugcheck" xml:space="preserve"><value>系統錯誤檢查</value></data>
+  <data name="EventDisplay" xml:space="preserve"><value>圖形事件</value></data>
+  <data name="EventDisk" xml:space="preserve"><value>存儲事件</value></data>
+  <data name="OperationShort" xml:space="preserve"><value>TweakHub · {0} · {1}</value></data>
+  <data name="Succeeded" xml:space="preserve"><value>成功</value></data>
+  <data name="Failed" xml:space="preserve"><value>失敗</value></data>
+  <data name="OperationLimit" xml:space="preserve"><value>TweakHub 操作僅限記錄檔最后 2 MiB 中的最新 500 條記錄。</value></data>
+  <data name="OperationUnavailable" xml:space="preserve"><value>無法讀取 TweakHub 操作記錄檔。</value></data>
+  <data name="MarkerUnavailable" xml:space="preserve"><value>無法讀取本機時間線標記。</value></data>
+  <data name="ManualMarker" xml:space="preserve"><value>使用者標記</value></data>
+  <data name="DiskSource" xml:space="preserve"><value>來源 · Windows 存儲可靠性計數器。可用字段可能受提供程式和連接方式限制。歷史記錄顯示 Windows 存儲事件。</value></data>
+  <data name="DiskUnknown" xml:space="preserve"><value>存儲提供程式未返回可靠性計數器。</value></data>
+  <data name="DiskCounters" xml:space="preserve"><value>溫度 {0} · 磨損 {1} · 通電時間 {2}
+讀取錯誤 {3}，未糾正 {5} · 寫入錯誤 {4}，未糾正 {6}</value></data>
+  <data name="Board" xml:space="preserve"><value>主板 · {0} {1} · 修訂版 {2}</value></data>
+  <data name="Bios" xml:space="preserve"><value>BIOS · {0} · 日期 {1}</value></data>
+  <data name="FirmwareUnknown" xml:space="preserve"><value>CIM 報告的是已設定的記憶體速度。XMP、EXPO、通道模式和 ReBAR 狀態需要其他來源。</value></data>
+  <data name="ManualMatch" xml:space="preserve"><value>目錄匹配 · {0}。請將手冊支援的修訂版與上方的修訂版核對。</value></data>
+  <data name="NoManual" xml:space="preserve"><value>目錄中沒有經過驗證的此型號制造商手冊。</value></data>
+  <data name="Memory" xml:space="preserve"><value>記憶體 · 插槽 {0} · 模組 {1} · 已設定 {2}</value></data>
+  <data name="History" xml:space="preserve"><value>更改歷史</value></data>
+  <data name="HistoryHelp" xml:space="preserve"><value>審核記錄檔顯示最近的操作。選擇已備份的登錄檔調整，可檢視其原始值、上次驗證值和目前值。</value></data>
+  <data name="HistoryTweak" xml:space="preserve"><value>已備份的調整</value></data>
+  <data name="Undo" xml:space="preserve"><value>還原所選調整</value></data>
+  <data name="HistoryState" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="HistoryOwned" xml:space="preserve"><value>備份和目前狀態已驗證</value></data>
+  <data name="HistoryConflict" xml:space="preserve"><value>狀態或所有權沖突。無法在此處還原。</value></data>
+  <data name="NoManagedHistory" xml:space="preserve"><value>此視圖中沒有已備份的登錄檔調整。</value></data>
+  <data name="RestartPending" xml:space="preserve"><value>等待重新啟動</value></data>
+  <data name="RestartRequired" xml:space="preserve"><value>此調整的更改需要重新啟動</value></data>
+  <data name="NoRestart" xml:space="preserve"><value>此調整沒有重新啟動記錄</value></data>
+  <data name="HistorySetting" xml:space="preserve"><value>{0} · {1}
+原始值 {2}
+上次驗證值 {3}
+目前值 {4}
+</value></data>
+  <data name="ConfirmUndo" xml:space="preserve"><value>要還原 {0} 的原始值嗎？</value></data>
+  <data name="Restored" xml:space="preserve"><value>原始值已還原并驗證。</value></data>
+  <data name="RestoreFailed" xml:space="preserve"><value>無法驗證還原結果。如果操作失敗或發生沖突，備份會保留。</value></data>
+  <data name="Absent" xml:space="preserve"><value>值不存在</value></data>
+  <data name="StartupComparison" xml:space="preserve"><value>啟動項比較</value></data>
+  <data name="StartupHelp" xml:space="preserve"><value>儲存本機基線后重新掃描，即可檢視變化。比較使用相同的權限級別。部分掃描可能會遺漏受保護的條目。</value></data>
+  <data name="StartupScanCompare" xml:space="preserve"><value>掃描并比較</value></data>
+  <data name="StartupBaseline" xml:space="preserve"><value>掃描并儲存基線</value></data>
+  <data name="StartupStart" xml:space="preserve"><value>儲存基線，或立即與已儲存的基線比較。</value></data>
+  <data name="StartupConfirm" xml:space="preserve"><value>立即掃描并替換此權限級別的已儲存基線嗎？</value></data>
+  <data name="StartupSaved" xml:space="preserve"><value>基線已儲存 · {0:g} · {1} 個條目。</value></data>
+  <data name="NoBaseline" xml:space="preserve"><value>此權限級別沒有基線。請先儲存一個。</value></data>
+  <data name="StartupSummary" xml:space="preserve"><value>基線 {0:g} · 目前 {1:g} · {2} 處更改</value></data>
+  <data name="StartupChanged" xml:space="preserve"><value>已更改</value></data>
+  <data name="StartupRemoved" xml:space="preserve"><value>目前掃描中不存在</value></data>
+  <data name="StartupAdded" xml:space="preserve"><value>已新增</value></data>
+  <data name="Enabled" xml:space="preserve"><value>已啟用</value></data>
+  <data name="Disabled" xml:space="preserve"><value>已停用</value></data>
+  <data name="GpuSession" xml:space="preserve"><value>GPU 測量</value></data>
+  <data name="GpuHelp" xml:space="preserve"><value>測量期間請執行你自己的負載。目前 PCIe 代數和通道寬度可能隨負載變化。可用讀數取決于驅動程式。</value></data>
+  <data name="Start" xml:space="preserve"><value>開始測量</value></data>
+  <data name="NoGpuSensors" xml:space="preserve"><value>沒有受支援的 NVIDIA 或 AMD 遙測來源。你仍可在 PCIe 拓撲中檢視 Windows 設備資料。</value></data>
+  <data name="GpuReady" xml:space="preserve"><value>選擇 GPU，并在測量期間啟動你的負載。</value></data>
+  <data name="Sampling" xml:space="preserve"><value>正在測量，最多 15 個樣本。現在可以切換到你的遊戲或套用。</value></data>
+  <data name="GpuDone" xml:space="preserve"><value>測量已結束。</value></data>
+  <data name="GpuSamples" xml:space="preserve"><value>成功讀取 {0}/{1}</value></data>
+  <data name="GpuNvidia" xml:space="preserve"><value>來源 · 透過 nvidia-smi 讀取的 NVIDIA 驅動程式。鏈路最大值由驅動程式報告。</value></data>
+  <data name="GpuAmd" xml:space="preserve"><value>來源 · AMD ADLX。此集成僅報告 PCIe 鏈路。</value></data>
+  <data name="GpuPeak" xml:space="preserve"><value>觀察到的最高溫度 · {0}</value></data>
+  <data name="GpuSample" xml:space="preserve"><value>{0:T} · 負載 {1} · {2} · {3} · PCIe Gen {4} ×{5}，最大 Gen {6} ×{7} · {8}</value></data>
+  <data name="GpuNoLimit" xml:space="preserve"><value>未報告時鐘事件</value></data>
+  <data name="GpuIdle" xml:space="preserve"><value>空閑時</value></data>
+  <data name="GpuAppClock" xml:space="preserve"><value>應用程式時鐘設定</value></data>
+  <data name="GpuPower" xml:space="preserve"><value>軟體功耗限制</value></data>
+  <data name="GpuSlowdown" xml:space="preserve"><value>硬體降速</value></data>
+  <data name="GpuSync" xml:space="preserve"><value>同步加速</value></data>
+  <data name="GpuThermal" xml:space="preserve"><value>溫度限制</value></data>
+  <data name="GpuPowerBrake" xml:space="preserve"><value>外部功率制動</value></data>
+  <data name="GpuDisplayClock" xml:space="preserve"><value>顯示時鐘設定</value></data>
+</root>

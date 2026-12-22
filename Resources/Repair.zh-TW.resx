@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Title" xml:space="preserve"><value>修復</value></data>
+  <data name="Description" xml:space="preserve"><value>以只讀方式診斷 Windows 核心記憶體。</value></data>
+  <data name="Overview" xml:space="preserve"><value>記憶體概覽</value></data>
+  <data name="Refresh" xml:space="preserve"><value>重新整理快照</value></data>
+  <data name="Snapshot" xml:space="preserve"><value>非分頁池 {0:N1} MiB · 分頁池 {1:N1} MiB · 可用 {2:N1} MiB · 已提交 {3:N1} / {4:N1} MiB（{5:N1}%）</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>不可用（Windows 錯誤 {0}）</value></data>
+  <data name="Session" xml:space="preserve"><value>核心池記錄</value></data>
+  <data name="Instructions" xml:space="preserve"><value>讓電腦保持空閑后開始。在重現癥狀前選擇「開始負載」，結束負載后選擇「恢復空閑」。停止記錄前請至少保持空閑一分鐘。記錄將在 30 分鐘后或離開此頁面時結束。使用相同負載重復操作以比較結果。</value></data>
+  <data name="Start" xml:space="preserve"><value>開始記錄</value></data>
+  <data name="Mark" xml:space="preserve"><value>標記癥狀</value></data>
+  <data name="Stop" xml:space="preserve"><value>結束并評估</value></data>
+  <data name="BeginLoad" xml:space="preserve"><value>開始負載</value></data>
+  <data name="BeginIdle" xml:space="preserve"><value>恢復空閑</value></data>
+  <data name="Minimum" xml:space="preserve"><value>{0} · 至少還需 {1:N0} 秒</value></data>
+  <data name="Baseline" xml:space="preserve"><value>空閑基線</value></data>
+  <data name="Workload" xml:space="preserve"><value>負載</value></data>
+  <data name="Recovery" xml:space="preserve"><value>負載后空閑</value></data>
+  <data name="Symptom" xml:space="preserve"><value>已標記癥狀</value></data>
+  <data name="Coverage" xml:space="preserve"><value>已采集記憶體樣本 {0} / {1}</value></data>
+  <data name="Timeline" xml:space="preserve"><value>記憶體時間線</value></data>
+  <data name="Time" xml:space="preserve"><value>經過時間</value></data>
+  <data name="Phase" xml:space="preserve"><value>階段</value></data>
+  <data name="Nonpaged" xml:space="preserve"><value>非分頁 (MiB)</value></data>
+  <data name="Paged" xml:space="preserve"><value>分頁 (MiB)</value></data>
+  <data name="Available" xml:space="preserve"><value>可用 (MiB)</value></data>
+  <data name="Commit" xml:space="preserve"><value>已提交 (%)</value></data>
+  <data name="NoGrowth" xml:space="preserve"><value>本次記錄未觀察到非分頁池持續增長。</value></data>
+  <data name="SuspectedGrowth" xml:space="preserve"><value>疑似非分頁池增長。池在負載期間多次增加，空閑后仍處于較高水平。原因未知。請使用 PoolMon 比較池標記。</value></data>
+  <data name="Inconclusive" xml:space="preserve"><value>趨勢不明確。請以穩定的空閑基線、相同負載和更長的負載后空閑時間重新測量。</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>未評估趨勢。某個階段時間過短、采樣失敗或采樣中斷。</value></data>
+  <data name="Evidence" xml:space="preserve"><value>空閑基線 {0:N1} MiB · 負載后變化 {1:+0.0;-0.0;0.0} MiB</value></data>
+  <data name="Previous" xml:space="preserve"><value>本次套用會話的上一次記錄（{0:g}）· 池變化 {2:+0.0;-0.0;0.0} MiB。{1}</value></data>
+  <data name="Tools" xml:space="preserve"><value>Microsoft 診斷工具</value></data>
+  <data name="PoolMonGuide" xml:space="preserve"><value> — 比較負載和空閑期間每個標記的字節數、分配及釋放。僅憑標記無法識別驅動程式。</value></data>
+  <data name="RamMapGuide" xml:space="preserve"><value> — 比較相同負載及空閑階段的物理記憶體快照。</value></data>
+  <data name="WprGuide" xml:space="preserve"><value> — 若標記來源不明，請短暫記錄池使用情況，然后在 WPA 中檢查分配堆棧。請在本機保留跟蹤檔案。</value></data>
+  <data name="LinkError" xml:space="preserve"><value>無法開啟 Microsoft 文檔。{0}</value></data>
+  <data name="DeviceTitle" xml:space="preserve"><value>設備和中斷</value></data>
+  <data name="DeviceInstructions" xml:space="preserve"><value>在復現斷連或卡頓時進行短時采集。標記故障出現的時刻，以便與 CPU 樣本和系統記錄檔事件對照。每個樣本會顯示 DPC 和 ISR 合計耗時最高的 CPU。單憑此次采集無法確定哪個驅動程式導致峰值。</value></data>
+  <data name="DeviceStart" xml:space="preserve"><value>開始設備采集</value></data>
+  <data name="DeviceCapturing" xml:space="preserve"><value>正在采集。請復現問題并標記出現的時刻。</value></data>
+  <data name="DeviceCancelled" xml:space="preserve"><value>采集已取消。</value></data>
+  <data name="DeviceFailed" xml:space="preserve"><value>無法采集。確認 Windows 性能計數器和系統記錄檔可用后重試。</value></data>
+  <data name="DeviceMarked" xml:space="preserve"><value>正在采集 · {0} 個標記</value></data>
+  <data name="DeviceObservation" xml:space="preserve"><value>觀測結果</value></data>
+  <data name="DeviceCoverage" xml:space="preserve"><value>CPU 樣本：{0}/{1} · {2}</value></data>
+  <data name="DeviceEventCount" xml:space="preserve"><value>設備事件：{0} 條</value></data>
+  <data name="DeviceEventLimit" xml:space="preserve"><value>設備事件：顯示最近 {0} 條</value></data>
+  <data name="DeviceEventUnavailable" xml:space="preserve"><value>未檢查系統記錄檔</value></data>
+  <data name="DeviceCounters" xml:space="preserve"><value>CPU {0} · DPC 時間 {1}% · 中斷時間 {2}% · 中斷/秒 {3:N0} · 進入佇列的 DPC/秒 {4:N0}</value></data>
+  <data name="DeviceEvent" xml:space="preserve"><value>系統記錄檔 · {0} · 事件 {1}</value></data>
+</root>

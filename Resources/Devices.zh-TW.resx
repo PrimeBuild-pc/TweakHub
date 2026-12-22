@@ -1,0 +1,1121 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Title" xml:space="preserve">
+    <value>設備與延遲</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>檢視可以安全停用的設備、中斷設定、輸入設備的 USB 路徑以及影響穩定性的調整。每項更改都會請求確認并可復原。</value>
+  </data>
+  <data name="TabDevices" xml:space="preserve">
+    <value>設備</value>
+  </data>
+  <data name="TabInterrupts" xml:space="preserve">
+    <value>中斷與 MSI</value>
+  </data>
+  <data name="TabUsb" xml:space="preserve">
+    <value>USB 與輸入</value>
+  </data>
+  <data name="TabChecks" xml:space="preserve">
+    <value>調整檢查</value>
+  </data>
+  <data name="TabTools" xml:space="preserve">
+    <value>工具與資源</value>
+  </data>
+  <data name="Scan" xml:space="preserve">
+    <value>掃描</value>
+  </data>
+  <data name="Scanning" xml:space="preserve">
+    <value>正在讀取即插即用設備…</value>
+  </data>
+  <data name="Scanned" xml:space="preserve">
+    <value>掃描于 {0}。在你選擇操作之前不會做任何更改。</value>
+  </data>
+  <data name="ScanFailed" xml:space="preserve">
+    <value>無法完成掃描：{0}</value>
+  </data>
+  <data name="DevicesDescription" xml:space="preserve">
+    <value>即插即用設備清單，并注明延遲最佳化指南常建議停用的設備以及停用后會失效的功能。「不存在」或「無子設備」并不能證明設備未被使用。</value>
+  </data>
+  <data name="EnableAll" xml:space="preserve">
+    <value>全部重新啟用</value>
+  </data>
+  <data name="EnableAllHint" xml:space="preserve">
+    <value>重新啟用 TweakHub 停用的所有設備。在其他地方停用的設備保持不變。</value>
+  </data>
+  <data name="Export" xml:space="preserve">
+    <value>匯出報告</value>
+  </data>
+  <data name="TileTotal" xml:space="preserve">
+    <value>設備</value>
+  </data>
+  <data name="TileSuggested" xml:space="preserve">
+    <value>有說明</value>
+  </data>
+  <data name="TileDisabled" xml:space="preserve">
+    <value>已停用</value>
+  </data>
+  <data name="TileProblems" xml:space="preserve">
+    <value>有問題</value>
+  </data>
+  <data name="CategoriesTitle" xml:space="preserve">
+    <value>設備狀態</value>
+  </data>
+  <data name="SuggestedOnly" xml:space="preserve">
+    <value>僅顯示有說明的設備</value>
+  </data>
+  <data name="ColumnClass" xml:space="preserve">
+    <value>類別</value>
+  </data>
+  <data name="ColumnCategory" xml:space="preserve">
+    <value>狀態</value>
+  </data>
+  <data name="ColumnAdvice" xml:space="preserve">
+    <value>說明</value>
+  </data>
+  <data name="Breaks" xml:space="preserve">
+    <value>將失效：</value>
+  </data>
+  <data name="Disable" xml:space="preserve">
+    <value>停用</value>
+  </data>
+  <data name="Enable" xml:space="preserve">
+    <value>啟用</value>
+  </data>
+  <data name="DisableConfirmTitle" xml:space="preserve">
+    <value>停用設備？</value>
+  </data>
+  <data name="DisableConfirmMessage" xml:space="preserve">
+    <value>將在設備管理器中停用 {0}。可從此列表或「全部重新啟用」再次啟用。</value>
+  </data>
+  <data name="HighRiskWarning" xml:space="preserve">
+    <value>警告：這是關鍵的系統、存儲、網路或輸入設備。停用后可能導致 Windows 無法啟動，或使鍵盤、滑鼠、網路無法使用。</value>
+  </data>
+  <data name="AvoidWarning" xml:space="preserve">
+    <value>該設備常出現在延遲最佳化指南中，但停用它沒有可靠的收益，還可能引發問題。TweakHub 建議保持啟用。</value>
+  </data>
+  <data name="ToggleFailedTitle" xml:space="preserve">
+    <value>設備未更改</value>
+  </data>
+  <data name="InterruptsDescription" xml:space="preserve">
+    <value>PCI 設備及其通知 CPU 的方式。MSI（消息信號中斷）可避免共享中斷線；優先級和 CPU 親和性屬于進階設定，僅在特定情況下有用。</value>
+  </data>
+  <data name="RestartNote" xml:space="preserve">
+    <value>更改將在重新啟動后生效。</value>
+  </data>
+  <data name="TilePciDevices" xml:space="preserve">
+    <value>PCI 設備</value>
+  </data>
+  <data name="TileMsi" xml:space="preserve">
+    <value>使用 MSI</value>
+  </data>
+  <data name="TileAffinity" xml:space="preserve">
+    <value>自定義親和性</value>
+  </data>
+  <data name="InterruptModeByClass" xml:space="preserve">
+    <value>按類別的中斷模式</value>
+  </data>
+  <data name="InterruptMsi" xml:space="preserve">
+    <value>MSI</value>
+  </data>
+  <data name="InterruptLineBased" xml:space="preserve">
+    <value>基于線路</value>
+  </data>
+  <data name="ColumnMode" xml:space="preserve">
+    <value>模式</value>
+  </data>
+  <data name="ColumnLimit" xml:space="preserve">
+    <value>消息數</value>
+  </data>
+  <data name="ColumnPriority" xml:space="preserve">
+    <value>優先級</value>
+  </data>
+  <data name="ColumnAffinity" xml:space="preserve">
+    <value>CPU 親和性</value>
+  </data>
+  <data name="AffinityAuto" xml:space="preserve">
+    <value>自動 (Windows)</value>
+  </data>
+  <data name="PriorityUndefined" xml:space="preserve">
+    <value>預設</value>
+  </data>
+  <data name="PriorityLow" xml:space="preserve">
+    <value>低</value>
+  </data>
+  <data name="PriorityNormal" xml:space="preserve">
+    <value>正常</value>
+  </data>
+  <data name="PriorityHigh" xml:space="preserve">
+    <value>高</value>
+  </data>
+  <data name="EditorHint" xml:space="preserve">
+    <value>只修改必要的內容，一次一個設備，并在重新啟動后測試。「恢復原始設定」會還原 TweakHub 找到的值。</value>
+  </data>
+  <data name="UseMsi" xml:space="preserve">
+    <value>使用消息信號中斷 (MSI)</value>
+  </data>
+  <data name="MsiNotSupported" xml:space="preserve">
+    <value>該設備的驅動程式未聲明支援 MSI。</value>
+  </data>
+  <data name="AffinityHint" xml:space="preserve">
+    <value>選擇可處理該設備中斷的 CPU。全部不選則保持目前設定；使用「恢復原始設定」可恢復為自動。</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>套用</value>
+  </data>
+  <data name="RestoreOriginal" xml:space="preserve">
+    <value>還原原始狀態</value>
+  </data>
+  <data name="ApplyConfirmTitle" xml:space="preserve">
+    <value>更改中斷設定？</value>
+  </data>
+  <data name="ApplyConfirmMessage" xml:space="preserve">
+    <value>TweakHub 將備份并更改 {0} 的中斷設定。如果重新啟動后設備無法工作，請使用「恢復原始設定」或安全模式。</value>
+  </data>
+  <data name="ApplyFailedTitle" xml:space="preserve">
+    <value>更改未套用</value>
+  </data>
+  <data name="ApplyFailedMessage" xml:space="preserve">
+    <value>無法寫入或驗證該更改。請檢查是否已接受管理員提示。</value>
+  </data>
+  <data name="UsbDescription" xml:space="preserve">
+    <value>每個滑鼠、鍵盤和手柄到 CPU 的路徑：每個外部集線器都會增加一跳，USB 節能可能帶來喚醒延遲。</value>
+  </data>
+  <data name="PlanSuspendTitle" xml:space="preserve">
+    <value>USB 選擇性掛起</value>
+  </data>
+  <data name="PlanSuspendDescription" xml:space="preserve">
+    <value>允許 Windows 在目前計劃中關閉空閑的 USB 設備。關閉后可避免臺式機喚醒時的延遲尖峰；筆記本電腦可能會損失部分續航。</value>
+  </data>
+  <data name="PlanSuspendOn" xml:space="preserve">
+    <value>目前計劃中已啟用（接通電源時）</value>
+  </data>
+  <data name="PlanSuspendOff" xml:space="preserve">
+    <value>目前計劃中已停用（接通電源時）</value>
+  </data>
+  <data name="PlanSuspendUnknown" xml:space="preserve">
+    <value>目前計劃中不可用</value>
+  </data>
+  <data name="PlanSuspendDisable" xml:space="preserve">
+    <value>關閉</value>
+  </data>
+  <data name="PollingTitle" xml:space="preserve">
+    <value>滑鼠輪詢測試</value>
+  </data>
+  <data name="PollingDescription" xml:space="preserve">
+    <value>根據原始輸入消息估算滑鼠向 Windows 報告的頻率。本機執行，無需瀏覽器；如需微秒級精度請使用 DeepPoll。</value>
+  </data>
+  <data name="PollingStart" xml:space="preserve">
+    <value>開始測試</value>
+  </data>
+  <data name="PollingMove" xml:space="preserve">
+    <value>請在 4 秒內快速畫圈移動滑鼠…</value>
+  </data>
+  <data name="PollingTooFew" xml:space="preserve">
+    <value>捕獲的移動不足。請保持 TweakHub 在前臺并持續移動滑鼠。</value>
+  </data>
+  <data name="PollingResult" xml:space="preserve">
+    <value>已測量 {0} 個報告。條形圖顯示頻率的穩定程度。</value>
+  </data>
+  <data name="ControllerTestTitle" xml:space="preserve"><value>控制器報告間隔</value></data>
+  <data name="ControllerTestDescription" xml:space="preserve"><value>測量每個已連接的控制器向 Windows 發送報告的頻率和規律性：Xbox 手柄使用 XInput，DualShock 4、DualSense 和其他 HID 手柄使用 Raw Input。</value></data>
+  <data name="ControllerTestLimits" xml:space="preserve"><value>這不是從按鍵到螢幕的總延遲：測量總延遲需要外部硬體。Xbox 手柄只在狀態變化時計入報告，因此搖桿靜止或一直推到邊緣會使結果偏低。</value></data>
+  <data name="ControllerTestMove" xml:space="preserve"><value>請在 {0} 秒內不停地緩慢轉動兩個搖桿…</value></data>
+  <data name="ControllerTestNone" xml:space="preserve"><value>未找到控制器。請連接控制器，按任意鍵喚醒，然后重新開始測試。</value></data>
+  <data name="ControllerTestFailed" xml:space="preserve"><value>無法執行測試：{0}</value></data>
+  <data name="ControllerTestTooFew" xml:space="preserve"><value>此控制器的報告不足（{0}）。請重新測試，并在整個過程中持續轉動兩個搖桿。</value></data>
+  <data name="ControllerTestDisconnected" xml:space="preserve"><value>控制器在測試期間斷開連接：資料僅涵蓋斷開之前的時間。</value></data>
+  <data name="ControllerXInput" xml:space="preserve"><value>XInput 控制器 {0}</value></data>
+  <data name="ControllerTimingIntervals" xml:space="preserve"><value>間隔中位數 {0} 毫秒 · 抖動 {1} 毫秒（與中位數的平均偏差）· 99% 的間隔不超過 {2} 毫秒</value></data>
+  <data name="ControllerTimingSamples" xml:space="preserve"><value>已測量 {0} 個間隔 · 已排除 {1} 個與其他報告同時到達的報告</value></data>
+  <data name="ControllerReadStep" xml:space="preserve"><value>平均每 {0} 毫秒讀取一次控制器狀態：更小的差異無法看到。</value></data>
+  <data name="ControllerAverageWait" xml:space="preserve"><value>估算：新的輸入平均等待約 {0} 毫秒才會進入下一個報告（間隔中位數的一半）。這是計算值，不是測量值。</value></data>
+  <data name="DualShockToolsNote" xml:space="preserve"><value>使用 DualShock 4、DualSense 或 DualSense Edge？DualShock Tools 可以測試和校準它們。這是一個外部網站，需要 Chrome 或 Edge（WebHID）。校準可能會更改控制器本身：請先閱讀網站上的說明。</value></data>
+  <data name="DualShockToolsOpen" xml:space="preserve"><value>開啟 DualShock Tools</value></data>
+  <data name="InputDevicesTitle" xml:space="preserve">
+    <value>輸入設備</value>
+  </data>
+  <data name="NoInputDevices" xml:space="preserve">
+    <value>未找到滑鼠、鍵盤或手柄。</value>
+  </data>
+  <data name="InputMouse" xml:space="preserve">
+    <value>滑鼠</value>
+  </data>
+  <data name="InputKeyboard" xml:space="preserve">
+    <value>鍵盤</value>
+  </data>
+  <data name="InputController" xml:space="preserve">
+    <value>手柄</value>
+  </data>
+  <data name="NotUsb" xml:space="preserve">
+    <value>未透過 USB 連接</value>
+  </data>
+  <data name="HubsNone" xml:space="preserve">
+    <value>直連控制器（無外部集線器）</value>
+  </data>
+  <data name="Hubs" xml:space="preserve">
+    <value>路徑中有 {0} 個外部集線器</value>
+  </data>
+  <data name="HopController" xml:space="preserve">
+    <value>USB 控制器</value>
+  </data>
+  <data name="HopHub" xml:space="preserve">
+    <value>集線器</value>
+  </data>
+  <data name="HopCpu" xml:space="preserve">
+    <value>處理器與晶片組</value>
+  </data>
+  <data name="ControllerMode" xml:space="preserve">
+    <value>控制器：{0}</value>
+  </data>
+  <data name="ControllerUnknown" xml:space="preserve">
+    <value>控制器模式未知</value>
+  </data>
+  <data name="DeviceSuspendOn" xml:space="preserve">
+    <value>允許節能</value>
+  </data>
+  <data name="DeviceSuspendOff" xml:space="preserve">
+    <value>節能已關閉</value>
+  </data>
+  <data name="DeviceSuspendDisable" xml:space="preserve">
+    <value>關閉節能</value>
+  </data>
+  <data name="ReconnectNote" xml:space="preserve">
+    <value>已完成。請重新插拔設備或重新啟動以套用更改。</value>
+  </data>
+  <data name="ChecksDescription" xml:space="preserve">
+    <value>查找會損害穩定性、安全性或輸入的常見調整（RepairBadTweaks 列表），并恢復 Windows 預設值。登錄檔修復會保留備份，可以復原。</value>
+  </data>
+  <data name="ChecksScan" xml:space="preserve">
+    <value>檢查</value>
+  </data>
+  <data name="ChecksScanElevatedHint" xml:space="preserve">
+    <value>同時讀取需要管理員權限的啟動計時器設定。</value>
+  </data>
+  <data name="ChecksSummary" xml:space="preserve">
+    <value>共 {0} 項檢查，{1} 項需要修復。</value>
+  </data>
+  <data name="ChecksManagedNote" xml:space="preserve">
+    <value>Win32PrioritySeparation、Prefetch 和 SysMain 由「登錄檔調整」管理，TweakHub 在那裡保留它們的備份。</value>
+  </data>
+  <data name="Repair" xml:space="preserve">
+    <value>恢復預設</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>復原</value>
+  </data>
+  <data name="RepairConfirmTitle" xml:space="preserve">
+    <value>恢復 Windows 預設值？</value>
+  </data>
+  <data name="RepairConfirmMessage" xml:space="preserve">
+    <value>{0} 將恢復為 Windows 預設值。</value>
+  </data>
+  <data name="RepairNoUndo" xml:space="preserve">
+    <value>此修復會執行 Windows 命令，無法在 TweakHub 中復原。</value>
+  </data>
+  <data name="RepairVerifyFailed" xml:space="preserve">
+    <value>無法驗證登錄檔更改。</value>
+  </data>
+  <data name="CheckStatusOk" xml:space="preserve">
+    <value>預設</value>
+  </data>
+  <data name="CheckStatusFlagged" xml:space="preserve">
+    <value>已被調整修改</value>
+  </data>
+  <data name="CheckStatusNeedsAdministrator" xml:space="preserve">
+    <value>需以管理員身份檢查才能讀取</value>
+  </data>
+  <data name="CategoryHealthy" xml:space="preserve">
+    <value>正常</value>
+  </data>
+  <data name="CategoryHealthyHint" xml:space="preserve">
+    <value>存在且無即插即用問題。這并不表示其使用頻率。</value>
+  </data>
+  <data name="CategoryNotPresent" xml:space="preserve">
+    <value>不存在</value>
+  </data>
+  <data name="CategoryNotPresentHint" xml:space="preserve">
+    <value>Windows 記得該設備，但目前未連接（通常為程式碼 45）：例如舊的 USB 連接埠、顯示器或虛擬設備。這不是故障，也不是延遲問題；停用它沒有任何好處。</value>
+  </data>
+  <data name="CategoryDisabled" xml:space="preserve">
+    <value>已停用</value>
+  </data>
+  <data name="CategoryDisabledHint" xml:space="preserve">
+    <value>已在設備管理器中停用（問題程式碼 22）。</value>
+  </data>
+  <data name="CategoryProblem" xml:space="preserve">
+    <value>有問題</value>
+  </data>
+  <data name="CategoryProblemHint" xml:space="preserve">
+    <value>Windows 報告該設備出錯：請排查驅動程式，而不是停用它。</value>
+  </data>
+  <data name="CategoryIdleBus" xml:space="preserve">
+    <value>無子設備的總線</value>
+  </data>
+  <data name="CategoryIdleBusHint" xml:space="preserve">
+    <value>目前未連接設備的總線或枚舉器；之后出現設備時可能需要它。</value>
+  </data>
+  <data name="AdviceCommon" xml:space="preserve">
+    <value>通常可安全停用</value>
+  </data>
+  <data name="AdviceSituational" xml:space="preserve">
+    <value>取決于你的用途</value>
+  </data>
+  <data name="AdviceAvoid" xml:space="preserve">
+    <value>保持啟用</value>
+  </data>
+  <data name="RuleHpet" xml:space="preserve">
+    <value>高精度事件計時器：延遲最佳化指南常建議停用，但現代 Windows 會自行選擇計時器，關閉它不會帶來可靠收益。</value>
+  </data>
+  <data name="RuleHpetBreaks" xml:space="preserve">
+    <value>依賴它的部分遊戲、工具和舊驅動；計時可能變得不穩定。</value>
+  </data>
+  <data name="RuleSmBus" xml:space="preserve">
+    <value>SMBus 控制器：讀取主板上的記憶體和傳感器晶片。</value>
+  </data>
+  <data name="RuleSmBusBreaks" xml:space="preserve">
+    <value>硬體監控、記憶體資訊、RGB 燈效和風扇控制工具。</value>
+  </data>
+  <data name="RuleKernelDebug" xml:space="preserve">
+    <value>僅用于透過網路進行核心調試的網路適配器。</value>
+  </data>
+  <data name="RuleKernelDebugBreaks" xml:space="preserve">
+    <value>網路核心調試（僅限開發者）。</value>
+  </data>
+  <data name="RuleSystemSpeaker" xml:space="preserve">
+    <value>主板蜂鳴器，用于傳統系統提示音。</value>
+  </data>
+  <data name="RuleSystemSpeakerBreaks" xml:space="preserve">
+    <value>僅主板提示音。</value>
+  </data>
+  <data name="RuleWanMiniport" xml:space="preserve">
+    <value>內置 VPN 和撥號協議（IKEv2、L2TP、PPTP、SSTP、PPPoE）。</value>
+  </data>
+  <data name="RuleWanMiniportBreaks" xml:space="preserve">
+    <value>Windows VPN 連接、PPPoE 上網以及部分第三方 VPN 客戶端。</value>
+  </data>
+  <data name="RuleRdpBus" xml:space="preserve">
+    <value>將本機設備重定向到遠端桌面會話。</value>
+  </data>
+  <data name="RuleRdpBusBreaks" xml:space="preserve">
+    <value>遠端桌面會話中的列印機、驅動器和 USB 設備。</value>
+  </data>
+  <data name="RuleVirtualDrive" xml:space="preserve">
+    <value>建立 Windows 從 VHD 和 VHDX 檔案掛載的虛擬磁碟。</value>
+  </data>
+  <data name="RuleVirtualDriveBreaks" xml:space="preserve">
+    <value>掛載虛擬磁碟（VHD/VHDX）及依賴它們的工具。</value>
+  </data>
+  <data name="RuleNdisVirtual" xml:space="preserve">
+    <value>為 VPN 和虛擬化工具建立虛擬網路適配器。</value>
+  </data>
+  <data name="RuleNdisVirtualBreaks" xml:space="preserve">
+    <value>部分 VPN 客戶端和虛擬機網路。</value>
+  </data>
+  <data name="RuleUmBus" xml:space="preserve">
+    <value>使用者模式驅動程式的總線。</value>
+  </data>
+  <data name="RuleUmBusBreaks" xml:space="preserve">
+    <value>部分傳感器、便攜設備、列印機和混合現實頭顯。</value>
+  </data>
+  <data name="RuleCompositeBus" xml:space="preserve">
+    <value>Windows 用于構建復合設備的總線。</value>
+  </data>
+  <data name="RuleCompositeBusBreaks" xml:space="preserve">
+    <value>部分無線適配器、藍牙 LE 設備和擴展塢。</value>
+  </data>
+  <data name="RuleHyperV" xml:space="preserve">
+    <value>Hyper-V 虛擬化基礎結構。</value>
+  </data>
+  <data name="RuleHyperVBreaks" xml:space="preserve">
+    <value>Hyper-V、WSL 2、Windows 沙盒、Docker Desktop 和基于虛擬化的安全性。</value>
+  </data>
+  <data name="RuleWifiDirect" xml:space="preserve">
+    <value>用于 Wi-Fi Direct 連接的虛擬適配器。</value>
+  </data>
+  <data name="RuleWifiDirectBreaks" xml:space="preserve">
+    <value>移動熱點、無線投屏 (Miracast) 和透過 Wi-Fi 的就近共享。</value>
+  </data>
+  <data name="RuleTeredo" xml:space="preserve">
+    <value>IPv6 隧道適配器（Teredo、ISATAP）。</value>
+  </data>
+  <data name="RuleTeredoBreaks" xml:space="preserve">
+    <value>部分網路下的 Xbox 網路派對聊天和多人遊戲，以及舊的 IPv6 設定。</value>
+  </data>
+  <data name="RuleVirtualPrinter" xml:space="preserve">
+    <value>虛擬列印佇列（PDF、XPS、傳真或 OneNote）。</value>
+  </data>
+  <data name="RuleVirtualPrinterBreaks" xml:space="preserve">
+    <value>列印到該虛擬列印機。</value>
+  </data>
+  <data name="CheckBcdTimers" xml:space="preserve">
+    <value>強制啟動計時器 (bcdedit)</value>
+  </data>
+  <data name="CheckBcdTimersExplain" xml:space="preserve">
+    <value>useplatformclock、disabledynamictick、useplatformtick 和 tscsyncpolicy 用于調試；強制設定通常會增加計時器開銷。</value>
+  </data>
+  <data name="CheckMitigations" xml:space="preserve">
+    <value>CPU 漏洞緩解措施</value>
+  </data>
+  <data name="CheckMitigationsExplain" xml:space="preserve">
+    <value>FeatureSettingsOverride 會關閉 Spectre 和 Meltdown 防護。在現代 CPU 上提速很小，卻會使電腦易受攻擊。</value>
+  </data>
+  <data name="CheckAutoTuning" xml:space="preserve">
+    <value>TCP 接收視窗自動調整</value>
+  </data>
+  <data name="CheckAutoTuningExplain" xml:space="preserve">
+    <value>限制自動調整會降低高速網路的下載速度，并不會降低延遲。</value>
+  </data>
+  <data name="CheckSvcHostSplit" xml:space="preserve">
+    <value>服務主機分組</value>
+  </data>
+  <data name="CheckSvcHostSplitExplain" xml:space="preserve">
+    <value>調高 SvcHostSplitThresholdInKB 只會讓工作管理員中的處理程序看起來變少；獨立的服務主機更穩定。</value>
+  </data>
+  <data name="CheckThreadDpc" xml:space="preserve">
+    <value>執行緒化 DPC</value>
+  </data>
+  <data name="CheckThreadDpcExplain" xml:space="preserve">
+    <value>ThreadDpcEnable=0 會強制所有延遲過程調用以高優先級執行，可能使延遲更差。</value>
+  </data>
+  <data name="CheckErrorReporting" xml:space="preserve">
+    <value>Windows 錯誤報告</value>
+  </data>
+  <data name="CheckErrorReportingExplain" xml:space="preserve">
+    <value>停用后將失去有助于診斷問題的崩潰報告，也不會提升性能。</value>
+  </data>
+  <data name="CheckInputQueues" xml:space="preserve">
+    <value>滑鼠與鍵盤佇列大小</value>
+  </data>
+  <data name="CheckInputQueuesExplain" xml:space="preserve">
+    <value>減小 MouseDataQueueSize 或 KeyboardDataQueueSize 可能在輸入密集時丟失輸入，并不會降低輸入延遲。</value>
+  </data>
+  <data name="CheckCsrssPriority" xml:space="preserve">
+    <value>csrss.exe 優先級</value>
+  </data>
+  <data name="CheckCsrssPriorityExplain" xml:space="preserve">
+    <value>csrss.exe 是關鍵的 Windows 處理程序；強制其 CPU 或 I/O 優先級沒有可測量的收益，還可能導致不穩定。</value>
+  </data>
+  <data name="CheckMpo" xml:space="preserve">
+    <value>已停用多平面疊加</value>
+  </data>
+  <data name="CheckMpoExplain" xml:space="preserve">
+    <value>OverlayTestMode 會關閉 MPO。僅當它能修復你的 GPU 閃爍時才保留；否則 MPO 可降低視窗化遊戲的延遲。</value>
+  </data>
+  <data name="CheckMemoryManagement" xml:space="preserve">
+    <value>記憶體管理器設定</value>
+  </data>
+  <data name="CheckMemoryManagementExplain" xml:space="preserve">
+    <value>DisablePagingExecutive、LargeSystemCache、IoPageLockLimit 和 CacheUnmapBehindLengthInMB 是舊式伺服器的設定，在臺式機上會浪費記憶體。</value>
+  </data>
+  <data name="CheckRawMouseThrottle" xml:space="preserve">
+    <value>原始滑鼠節流</value>
+  </data>
+  <data name="CheckRawMouseThrottleExplain" xml:space="preserve">
+    <value>RawMouseThrottle 值只影響后臺視窗；強制設定會改變高輪詢率滑鼠的行為，對遊戲沒有收益。</value>
+  </data>
+  <data name="CheckGlobalTimer" xml:space="preserve">
+    <value>全局計時器解析度請求</value>
+  </data>
+  <data name="CheckGlobalTimerExplain" xml:space="preserve">
+    <value>使所有處理程序共享任一套用請求的最高計時器精度（與 Windows 10 相同）。會增加功耗；僅在特定舊遊戲需要時保留。</value>
+  </data>
+  <data name="CheckProcessorStateRange" xml:space="preserve">
+    <value>最小處理器狀態被鎖定</value>
+  </data>
+  <data name="CheckProcessorStateRangeExplain" xml:space="preserve">
+    <value>某個最佳化工具降低了 Windows 允許的最小處理器狀態上限（通常為 100%）。該設定會卡在這個值，電源計劃編輯器無法調高它，CPU 節流最佳化也可能失敗。修復會恢復 Windows 的 100% 上限。</value>
+  </data>
+  <data name="ScriptsTitle" xml:space="preserve">
+    <value>Marius Heier 腳本</value>
+  </data>
+  <data name="ScriptsDescription" xml:space="preserve">
+    <value>作者的交互式工具，完全按其說明執行：TweakHub 開啟管理員 PowerShell 視窗，從 tools.mariusheier.com 下載并執行腳本。TweakHub 不檢查也不修改腳本的行為。</value>
+  </data>
+  <data name="ScriptCpuDirect" xml:space="preserve">
+    <value>將每個 USB 設備映射到其控制器和 CPU，然后提供啟用 MSI 和關閉 USB 節能的選項。</value>
+  </data>
+  <data name="ScriptDeepPoll" xml:space="preserve">
+    <value>透過核心跟蹤測量滑鼠和手柄的實際輪詢率和抖動。</value>
+  </data>
+  <data name="ScriptDeepLog" xml:space="preserve">
+    <value>錄制 30 秒手柄輸入；上傳前會列出將發送的內容。</value>
+  </data>
+  <data name="ScriptRig" xml:space="preserve">
+    <value>將你的 USB 設定與其他使用者共享的設定進行比較，并可提交你的設定。</value>
+  </data>
+  <data name="ScriptRun" xml:space="preserve">
+    <value>以管理員身份執行</value>
+  </data>
+  <data name="ScriptPage" xml:space="preserve">
+    <value>開啟官方頁面</value>
+  </data>
+  <data name="ScriptWarningTitle" xml:space="preserve">
+    <value>第三方腳本</value>
+  </data>
+  <data name="ScriptWarningMessage" xml:space="preserve">
+    <value>{0} 由 {2} 制作，并非 TweakHub。TweakHub 已從作者網站下載此版本一次，與作者的一行命令執行的是同一檔案：
+
+{1}
+
+SHA-256：{3}
+
+如果繼續，它將在 UAC 提示后以管理員權限執行，并且僅當檔案仍與此哈希一致時才會執行。TweakHub 無法檢查腳本的行為，且哈希僅涵蓋此主腳本：腳本執行時下載的任何內容都不會被檢查。如有疑慮，請先在官方頁面閱讀腳本。每當作者修改 {0} 時，此警告都會再次出現。</value>
+  </data>
+  <data name="LoadingInterrupts" xml:space="preserve">
+    <value>正在讀取中斷設定…</value>
+  </data>
+  <data name="LoadingUsb" xml:space="preserve">
+    <value>正在追蹤 USB 設備到 CPU 的路徑…</value>
+  </data>
+  <data name="LoadingChecks" xml:space="preserve">
+    <value>正在檢查有害調整…</value>
+  </data>
+  <data name="TabLinks" xml:space="preserve">
+    <value>連接</value>
+  </data>
+  <data name="LinksDescription" xml:space="preserve">
+    <value>檢查顯示卡、NVMe 固態硬碟、PCIe 擴展卡和 USB 設備是否以全部通道和最高速度執行，以及哪些設備經過晶片組。只讀：把設備換到其他插槽或介面后，再次點擊「掃描」。</value>
+  </data>
+  <data name="LoadingLinks" xml:space="preserve">
+    <value>正在讀取 PCIe 鏈路…</value>
+  </data>
+  <data name="PlatformTitle" xml:space="preserve">
+    <value>平臺</value>
+  </data>
+  <data name="BoardLabel" xml:space="preserve">
+    <value>主板</value>
+  </data>
+  <data name="CpuLabel" xml:space="preserve">
+    <value>處理器</value>
+  </data>
+  <data name="ChipsetLabel" xml:space="preserve">
+    <value>晶片組</value>
+  </data>
+  <data name="UplinkLabel" xml:space="preserve">
+    <value>CPU–晶片組鏈路</value>
+  </data>
+  <data name="LinksTitle" xml:space="preserve">
+    <value>PCIe 設備</value>
+  </data>
+  <data name="NoLinkDevices" xml:space="preserve">
+    <value>未找到帶有鏈路資訊的 PCIe 設備。</value>
+  </data>
+  <data name="LinkKindGpu" xml:space="preserve">
+    <value>顯示卡</value>
+  </data>
+  <data name="LinkKindNvme" xml:space="preserve">
+    <value>NVMe 固態硬碟</value>
+  </data>
+  <data name="LinkKindNetwork" xml:space="preserve">
+    <value>網路</value>
+  </data>
+  <data name="LinkKindOther" xml:space="preserve">
+    <value>PCIe 設備</value>
+  </data>
+  <data name="LinkStatusOk" xml:space="preserve">
+    <value>確定</value>
+  </data>
+  <data name="LinkStatusCheck" xml:space="preserve">
+    <value>檢查</value>
+  </data>
+  <data name="LinkStatusBad" xml:space="preserve">
+    <value>性能受損</value>
+  </data>
+  <data name="LinkStatusUnknown" xml:space="preserve">
+    <value>無法讀取</value>
+  </data>
+  <data name="AttachCpu" xml:space="preserve">
+    <value>連接到 CPU</value>
+  </data>
+  <data name="AttachChipset" xml:space="preserve">
+    <value>連接到晶片組</value>
+  </data>
+  <data name="AttachUnknown" xml:space="preserve">
+    <value>無法確定連接位置</value>
+  </data>
+  <data name="RootPort" xml:space="preserve">
+    <value>根連接埠 {0}</value>
+  </data>
+  <data name="LinkOk" xml:space="preserve">
+    <value>以全部通道和支援的最高速度執行。</value>
+  </data>
+  <data name="LinkOkChipset" xml:space="preserve">
+    <value>以全部通道和最高速度執行。它經過晶片組，晶片組與 USB、SATA 及其他設備共享一條到 CPU 的鏈路。</value>
+  </data>
+  <data name="LinkLanesMissing" xml:space="preserve">
+    <value>以 x{0} 而不是 x{1} 執行。通常是插槽較窄，或附近的 M.2 或插槽共享了通道：請檢視主板說明書中的通道共享表，或把設備移到全速插槽。</value>
+  </data>
+  <data name="LinkGpuOnChipset" xml:space="preserve">
+    <value>顯示卡經過晶片組，與 USB、SATA 和其他硬碟共享到 CPU 的鏈路。請把它移到主 x16 插槽，也就是最靠近 CPU 的那個。</value>
+  </data>
+  <data name="LinkGpuGenLower" xml:space="preserve">
+    <value>鏈路為 PCIe {0} 而不是 {1}。顯示卡空閑時會降低鏈路速度：開啟遊戲或 3D 套用后點擊「掃描」。如果沒有變化，說明插槽或 CPU 限制為 PCIe {0}。</value>
+  </data>
+  <data name="LinkGenLower" xml:space="preserve">
+    <value>鏈路為 PCIe {0} 而不是 {1}：插槽比設備慢。如果主板有空閑的 PCIe {1} 插槽，請移到那裡。</value>
+  </data>
+  <data name="LinkHidden" xml:space="preserve">
+    <value>此卡板載 PCIe 交換晶片：Windows 只能看到內部鏈路，沒有顯示卡驅動提供的資料就無法讀取真實鏈路。</value>
+  </data>
+  <data name="LinkChipsetUnknown" xml:space="preserve">
+    <value>無法識別晶片組，因此無法計算共享頻寬。</value>
+  </data>
+  <data name="LinkChipsetIdle" xml:space="preserve">
+    <value>沒有高速設備經過晶片組。</value>
+  </data>
+  <data name="LinkChipsetOk" xml:space="preserve">
+    <value>晶片組上的高速設備：{0} 個，最高 {1:0.#} GB/s。{3} 鏈路（{2:0.#} GB/s）足夠。</value>
+  </data>
+  <data name="LinkChipsetShared" xml:space="preserve">
+    <value>晶片組上的高速設備：{0} 個，合計最高 {1:0.#} GB/s，超過到 CPU 的 {3} 鏈路（{2:0.#} GB/s）。同時使用時（例如在兩塊 SSD 之間複製）會共享頻寬。這是理論頻寬，不是實測流量。</value>
+  </data>
+  <data name="UsbTitle" xml:space="preserve">
+    <value>USB 設備</value>
+  </data>
+  <data name="UsbKindHub" xml:space="preserve">
+    <value>集線器</value>
+  </data>
+  <data name="UsbKindStorage" xml:space="preserve">
+    <value>存儲設備</value>
+  </data>
+  <data name="UsbKindVideo" xml:space="preserve">
+    <value>攝影機</value>
+  </data>
+  <data name="UsbKindInput" xml:space="preserve">
+    <value>輸入設備</value>
+  </data>
+  <data name="UsbKindAudio" xml:space="preserve">
+    <value>音訊</value>
+  </data>
+  <data name="UsbKindOther" xml:space="preserve">
+    <value>USB 設備</value>
+  </data>
+  <data name="LinkUsbSlowPort" xml:space="preserve">
+    <value>支援 USB 3，但正以 USB 2（480 Mb/s）執行。請用 USB 3 線纜把它接到 USB 3 介面（通常為藍色或標有 SS），中間不要經過 USB 2 集線器，然后點擊「掃描」。</value>
+  </data>
+  <data name="LinkUsbInputHub" xml:space="preserve">
+    <value>經過 {0} 個集線器。滑鼠和鍵盤最好直接接到電腦的介面上，這樣不會與其他設備共享集線器。</value>
+  </data>
+  <data name="LinkUsbSharedHub" xml:space="preserve">
+    <value>與 {0} 共用一個集線器：集線器后面的所有設備都透過同一條鏈路連接電腦，同時使用時會共享頻寬。請把其中一個直接接到電腦上。</value>
+  </data>
+  <data name="LinkUsbOk" xml:space="preserve">
+    <value>以其支援的速度執行。</value>
+  </data>
+  <data name="LinkUsbUnknown" xml:space="preserve">
+    <value>集線器沒有報告此介面的速度。</value>
+  </data>
+  <data name="SourceCpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="SourceChipset" xml:space="preserve">
+    <value>晶片組</value>
+  </data>
+  <data name="M2Label" xml:space="preserve">
+    <value>M.2 插槽</value>
+  </data>
+  <data name="SlotsLabel" xml:space="preserve">
+    <value>PCIe 插槽</value>
+  </data>
+  <data name="SharingLabel" xml:space="preserve">
+    <value>通道共享</value>
+  </data>
+  <data name="SharingNone" xml:space="preserve">
+    <value>這些插槽沒有共享</value>
+  </data>
+  <data name="SharingDisables" xml:space="preserve">
+    <value>使用 {0} 時：{1} 不可用</value>
+  </data>
+  <data name="SharingLanes" xml:space="preserve">
+    <value>使用 {0} 時：{1} 降為 x{2}</value>
+  </data>
+  <data name="BoardNotListed" xml:space="preserve">
+    <value>這塊主板尚未收錄在 TweakHub 的列表中，因此建議是通用的。</value>
+  </data>
+  <data name="HintSharing" xml:space="preserve">
+    <value>這塊主板上：{0}。</value>
+  </data>
+  <data name="HintFasterM2" xml:space="preserve">
+    <value>這塊主板上最高支援 PCIe {0} 的 M.2 插槽：{1}。</value>
+  </data>
+  <data name="HintCpuM2" xml:space="preserve">
+    <value>這塊主板上直連 CPU 的 M.2 插槽：{0}。至少有一個似乎空閑，最適合放系統盤或遊戲盤。</value>
+  </data>
+  <data name="HintSlotGen" xml:space="preserve">
+    <value>這塊主板的主插槽（{0}）最高支援 PCIe {1}。</value>
+  </data>
+  <data name="LinkSlotLimit" xml:space="preserve">
+    <value>插槽最高支援 PCIe {0}：設備已達到這塊主板允許的最高速度。</value>
+  </data>
+  <data name="LinkSlotLanes" xml:space="preserve">
+    <value>這塊主板的 M.2 插槽只接了 x{0} 通道：硬碟以插槽提供的速度執行，而不是它的最高速度。</value>
+  </data>
+  <data name="HintWiderM2" xml:space="preserve">
+    <value>這塊主板上有 x{0} 通道的 M.2 插槽：{1}。</value>
+  </data>
+  <data name="AdviceUnknown" xml:space="preserve">
+    <value>未評估 — 保持啟用</value>
+  </data>
+  <data name="RuleUnknown" xml:space="preserve">
+    <value>沒有經過驗證的停用建議。正常工作的設備或沒有子設備的總線并不代表浪費 CPU；不了解其用途時請保持啟用。</value>
+  </data>
+  <data name="RuleUnknownBreaks" xml:space="preserve">
+    <value>該設備及其依賴功能。具體影響未知；請先檢查驅動程式和連接的設備。</value>
+  </data>
+  <data name="RuleUsbHub" xml:space="preserve">
+    <value>USB 集線器，包括主板內部集線器。請保持啟用：內部 USB 可能用于 RGB、風扇控制器、藍牙或機箱介面。</value>
+  </data>
+  <data name="RuleUsbHubBreaks" xml:space="preserve">
+    <value>集線器下的所有設備，可能包括滑鼠/鍵盤、燈光控制、散熱控制或內部外設。不要為了降低延遲而停用。</value>
+  </data>
+  <data name="LinkUsbHub" xml:space="preserve">
+    <value>USB 集線器（可能位于內部）。USB 3 集線器還會提供 USB 2 分支：僅憑 480 Mb/s 無法證明連接緩慢。集線器名稱不能識別下游的 RGB/風扇設備。</value>
+  </data>
+  <data name="CheckPreviewReads" xml:space="preserve">
+    <value>讀取</value>
+  </data>
+  <data name="CheckPreviewRepair" xml:space="preserve">
+    <value>修復將執行</value>
+  </data>
+  <data name="CheckPreviewTooltip" xml:space="preserve">
+    <value>顯示此檢查讀取的內容以及修復會更改的內容</value>
+  </data>
+  <data name="DisableUnused" xml:space="preserve">
+    <value>停用未使用的設備</value>
+  </data>
+  <data name="DisableUnusedHint" xml:space="preserve">
+    <value>查找這臺電腦未使用的設備，并只需一次管理員確認即可停用你勾選的設備。「全部重新啟用」可恢復它們。</value>
+  </data>
+  <data name="UnusedNone" xml:space="preserve">
+    <value>未找到未使用的設備：沒有需要停用的內容。</value>
+  </data>
+  <data name="UnusedMessage" xml:space="preserve">
+    <value>這些設備在這臺電腦上未被使用。取消勾選你想保留的設備。可隨時透過「全部重新啟用」重新啟用。網路卡預設不勾選：只有從不使用時才勾選（例如始終使用有線連接的臺式機上的 Wi-Fi）。</value>
+  </data>
+  <data name="UnusedFailed" xml:space="preserve">
+    <value>以下設備無法停用：
+{0}</value>
+  </data>
+  <data name="UnusedAlways" xml:space="preserve">
+    <value>普通電腦上從不需要</value>
+  </data>
+  <data name="UnusedTunnel" xml:space="preserve">
+    <value>舊的 IPv6 隧道，很少使用</value>
+  </data>
+  <data name="UnusedRemoteDesktop" xml:space="preserve">
+    <value>遠端桌面已關閉</value>
+  </data>
+  <data name="UnusedVpn" xml:space="preserve">
+    <value>未設定任何 Windows VPN 或 PPPoE 連接</value>
+  </data>
+  <data name="UnusedNic" xml:space="preserve">
+    <value>網路卡未連接；另一張網路卡已連接</value>
+  </data>
+  <data name="UnusedNicSlower" xml:space="preserve"><value>已連接，但 {0} 更快：有兩個活動連接時，Windows 可能讓遊戲走較慢的那個。</value></data>
+  <data name="UnusedGpuAudio" xml:space="preserve"><value>顯示卡的 HDMI/DisplayPort 音訊，不是你的預設播放或錄音設備。如果使用顯示器揚聲器請保留。</value></data>
+  <data name="UnusedOnboardAudio" xml:space="preserve"><value>不是預設播放或錄音設備的板載音效卡。如果你會在電腦音訊插孔上插設備請保留。</value></data>
+  <data name="TabDrivers" xml:space="preserve">
+    <value>驅動程式</value>
+  </data>
+  <data name="DriversTitle" xml:space="preserve">
+    <value>舊版本驅動程式</value>
+  </data>
+  <data name="DriversDescription" xml:space="preserve">
+    <value>查找已被新版本取代且沒有設備使用的舊版第三方驅動程式包。Windows 刪除前會先將每個包匯出到備份，并可在下方還原。正在使用的驅動程式、VPN、虛擬機和篩選驅動程式永遠不會被列出。掃描需要管理員權限。</value>
+  </data>
+  <data name="DriversScan" xml:space="preserve">
+    <value>掃描驅動程式存儲</value>
+  </data>
+  <data name="DriversScanning" xml:space="preserve">
+    <value>正在讀取驅動程式存儲…</value>
+  </data>
+  <data name="DriversScanned" xml:space="preserve">
+    <value>{0} 個第三方包，{1} 個可刪除的舊版本。</value>
+  </data>
+  <data name="DriversNone" xml:space="preserve">
+    <value>{0} 個第三方包：沒有可刪除的舊版本。</value>
+  </data>
+  <data name="DriversRemove" xml:space="preserve">
+    <value>刪除舊版本</value>
+  </data>
+  <data name="DriversRemoveMessage" xml:space="preserve">
+    <value>取消勾選你想保留的包。每個包都會先備份；Windows 會拒絕刪除仍被設備使用的包。</value>
+  </data>
+  <data name="DriversRemoving" xml:space="preserve">
+    <value>正在備份并刪除…</value>
+  </data>
+  <data name="DriversRemoved" xml:space="preserve">
+    <value>已刪除 {0} 個包。它們的備份列在下方。</value>
+  </data>
+  <data name="DriversFailed" xml:space="preserve">
+    <value>以下包已保留：
+{0}</value>
+  </data>
+  <data name="DriversBackups" xml:space="preserve">
+    <value>已刪除驅動程式的備份</value>
+  </data>
+  <data name="DriversNoBackups" xml:space="preserve">
+    <value>沒有已刪除的驅動程式。</value>
+  </data>
+  <data name="DriversRestore" xml:space="preserve">
+    <value>還原</value>
+  </data>
+  <data name="DriversRestoreConfirm" xml:space="preserve">
+    <value>要將 {0} 重新新增到 Windows 驅動程式存儲嗎？還原后備份將被刪除。</value>
+  </data>
+  <data name="DriversColumnProvider" xml:space="preserve">
+    <value>提供商</value>
+  </data>
+  <data name="DriversColumnVersion" xml:space="preserve">
+    <value>版本</value>
+  </data>
+  <data name="DriversColumnNewer" xml:space="preserve">
+    <value>較新版本</value>
+  </data>
+  <data name="DriversColumnDate" xml:space="preserve">
+    <value>日期</value>
+  </data>
+  <data name="UnusedVpnOtherUser" xml:space="preserve">
+    <value>你沒有 VPN 或 PPPoE 連接，但其他使用者有（{0}）：如果該使用者在使用，請保持啟用</value>
+  </data>
+  <data name="UnusedVpnUnchecked" xml:space="preserve">
+    <value>你沒有 VPN 或 PPPoE 連接；無法檢查 {0} 的連接（以管理員身份啟動 TweakHub 才能讀取）</value>
+  </data>
+  <data name="RemoveGhosts" xml:space="preserve">
+    <value>刪除幽靈設備</value>
+  </data>
+  <data name="RemoveGhostsHint" xml:space="preserve">
+    <value>刪除已安裝但不再連接的設備（顯示為不存在）。絕不會觸及目前存在的設備。</value>
+  </data>
+  <data name="RemoveGhostsMessage" xml:space="preserve">
+    <value>有 {0} 個設備已安裝但未連接。勾選的設備將從 Windows 中刪除。最近使用過的設備預設隱藏，隱藏期間不會被刪除。軟體設備（ROOT、SWD、SW、UMB、HTREE）會列出但不勾選：其中一些是有意隱藏且仍然需要的。
+
+刪除無法在 TweakHub 中復原。已刪除的設備只有在 Windows 再次檢測到它時（例如重新連接時）才會恢復；其設定（如固定的 COM 連接埠或網路設定）可能會丟失。</value>
+  </data>
+  <data name="RemoveGhostsDone" xml:space="preserve">
+    <value>已刪除 {0} 個設備（共 {1} 個）。</value>
+  </data>
+  <data name="RemoveGhostsNotRemoved" xml:space="preserve">
+    <value>未刪除（已重新連接或被 Windows 拒絕）：
+{0}</value>
+  </data>
+  <data name="RemoveGhostsNone" xml:space="preserve">
+    <value>沒有已安裝但未連接的設備。</value>
+  </data>
+  <data name="RemoveGhostsConfirm" xml:space="preserve">
+    <value>要從 Windows 中刪除 {0} 個設備嗎？此操作無法在 TweakHub 中復原。</value>
+  </data>
+  <data name="GhostHideRecent" xml:space="preserve">
+    <value>隱藏最近使用過的設備，天數：</value>
+  </data>
+  <data name="GhostHideRecentDays" xml:space="preserve">
+    <value>天</value>
+  </data>
+  <data name="GhostLastUsedUnknown" xml:space="preserve">
+    <value>未知</value>
+  </data>
+  <data name="GhostLastUsedUnknownHint" xml:space="preserve">
+    <value>Windows 未記錄此設備的日期</value>
+  </data>
+  <data name="GhostColumnDevice" xml:space="preserve">
+    <value>設備</value>
+  </data>
+  <data name="GhostColumnLastUsed" xml:space="preserve">
+    <value>上次使用</value>
+  </data>
+  <data name="GhostToday" xml:space="preserve">
+    <value>今天</value>
+  </data>
+  <data name="GhostYesterday" xml:space="preserve">
+    <value>昨天</value>
+  </data>
+  <data name="GhostDaysAgo" xml:space="preserve">
+    <value>{0} 天前</value>
+  </data>
+  <data name="GhostSelected" xml:space="preserve">
+    <value>已選擇 {0}/{1}</value>
+  </data>
+  <data name="GhostRemoveButton" xml:space="preserve">
+    <value>刪除 {0} 個</value>
+  </data>
+  <data name="GhostUnnamed" xml:space="preserve">
+    <value>未命名設備</value>
+  </data>
+  <data name="GhostSelectAll" xml:space="preserve">
+    <value>全選</value>
+  </data>
+  <data name="GhostSelectNone" xml:space="preserve">
+    <value>全不選</value>
+  </data>
+  <data name="GhostColumnInstalled" xml:space="preserve">
+    <value>已安裝</value>
+  </data>
+  <data name="MissingDrivers" xml:space="preserve"><value>缺少驅動程式</value></data>
+  <data name="DriverOemHint" xml:space="preserve"><value>程式碼 28 表示缺少驅動程式。對于韌體、BIOS 和啟動所需的驅動程式，請按電腦或主板的具體型號訪問廠商支援網站。</value></data>
+  <data name="SearchWindowsDrivers" xml:space="preserve"><value>使用 Windows 更新搜尋驅動程式</value></data>
+  <data name="WindowsCode" xml:space="preserve"><value>Windows 程式碼</value></data>
+  <data name="NoDeviceProblems" xml:space="preserve"><value>未發現設備問題。</value></data>
+  <data name="DriverSearchFound" xml:space="preserve"><value>與所選設備匹配的候選驅動程式</value></data>
+  <data name="DriverSearchNone" xml:space="preserve"><value>未返回匹配的候選驅動程式。</value></data>
+  <data name="DriverSearchUnavailable" xml:space="preserve"><value>驅動程式搜尋不可用</value></data>
+  <data name="DriverSearchPolicy" xml:space="preserve"><value>Windows 更新策略阻止了訪問</value></data>
+  <data name="BoosterExternal" xml:space="preserve"><value>開啟官方網站？此第三方產品包含促銷內容。</value></data>
+  <data name="DriverInventoryUnavailable" xml:space="preserve"><value>WinGet 清單不可用。</value></data>
+  <data name="DriverInstallUnverified" xml:space="preserve"><value>無法驗證安裝結果。</value></data>
+  <data name="DriverOpenManually" xml:space="preserve"><value>請從開始功能表或安裝資料夾開啟 {0}。無法確定唯一的啟動項。</value></data>
+  <data name="UsbTopologyTitle" xml:space="preserve"><value>USB 拓撲</value></data>
+  <data name="UsbExport" xml:space="preserve"><value>匯出 USB 診斷</value></data>
+  <data name="UsbControllerCountLabel" xml:space="preserve"><value>Windows USB 控制器</value></data>
+  <data name="UsbTopologySummary" xml:space="preserve"><value>每個方框代表一個介面：當集線器驅動報告時，其 USB 2 和 USB 3 兩部分會合并顯示。與 CPU 或晶片組的連接是根據 PCI 設備資料推斷的；位置為主板聲明的值。</value></data>
+  <data name="UsbSelectionHint" xml:space="preserve"><value>選擇設備以檢視協商速度和連接狀態。</value></data>
+  <data name="CompanionPorts" xml:space="preserve"><value>連接埠 {0} + {1}</value></data>
+  <data name="UsbDeclaredLocation" xml:space="preserve"><value>主板聲明的位置：{0}</value></data>
+  <data name="UsbPortInternal" xml:space="preserve"><value>內部連接埠（使用者無法連接）</value></data>
+  <data name="UsbTypeC" xml:space="preserve"><value>USB-C 介面</value></data>
+  <data name="UsbPanelBack" xml:space="preserve"><value>背面</value></data>
+  <data name="UsbPanelFront" xml:space="preserve"><value>前面</value></data>
+  <data name="UsbPanelTop" xml:space="preserve"><value>頂部</value></data>
+  <data name="UsbPanelBottom" xml:space="preserve"><value>底部</value></data>
+  <data name="UsbPanelLeft" xml:space="preserve"><value>左側</value></data>
+  <data name="UsbPanelRight" xml:space="preserve"><value>右側</value></data>
+  <data name="UsbDeclaredPolling" xml:space="preserve"><value>聲明的回報率：{0} Hz（間隔 {1} µs，來自設備描述符，非實測）</value></data>
+  <data name="UsbAudioVideo" xml:space="preserve"><value>音訊/視訊設備（依據 Windows 設備類別）</value></data>
+  <data name="UsbMaxPower" xml:space="preserve"><value>請求的最大電流：{0} mA（設備聲明值，不是實際耗電）</value></data>
+  <data name="UsbRecommended" xml:space="preserve"><value>推薦</value></data>
+  <data name="UsbRecommendedReason" xml:space="preserve"><value>推薦的空閑連接埠。{0}；同一控制器上的音訊/視訊設備：{1} 個。連接關系為推斷結果，不保證降低延遲。</value></data>
+  <data name="UsbTreeView" xml:space="preserve"><value>樹狀視圖</value></data>
+  <data name="UsbAllPorts" xml:space="preserve"><value>顯示所有連接埠</value></data>
+  <data name="UsbBehindHub" xml:space="preserve"><value>經過集線器</value></data>
+  <data name="UsbInferredShort" xml:space="preserve"><value>{0}（推斷）</value></data>
+  <data name="UsbInternalShort" xml:space="preserve"><value>內部</value></data>
+  <data name="UsbLocationShort" xml:space="preserve"><value>{0}（聲明）</value></data>
+  <data name="UsbPollingShort" xml:space="preserve"><value>聲明 {0} Hz</value></data>
+  <data name="UsbAudioVideoShort" xml:space="preserve"><value>音訊/視訊</value></data>
+  <data name="UsbMaxPowerShort" xml:space="preserve"><value>最大 {0} mA</value></data>
+  <data name="UsbHighlightRecommended" xml:space="preserve"><value>突出顯示推薦連接埠</value></data>
+  <data name="LogicalPort" xml:space="preserve"><value>邏輯連接埠 {0}</value></data>
+  <data name="EmptyPort" xml:space="preserve"><value>空閑</value></data>
+  <data name="UnknownUsbPath" xml:space="preserve"><value>父設備不可用</value></data>
+  <data name="UsbInferredAttachment" xml:space="preserve"><value>{0}（根據 PCI 設備資料推斷）</value></data>
+  <data name="UsbIdentify" xml:space="preserve"><value>識別介面</value></data>
+  <data name="UsbCancelIdentify" xml:space="preserve"><value>取消識別</value></data>
+  <data name="UsbConnectorName" xml:space="preserve"><value>介面名稱</value></data>
+  <data name="UsbConfirmConnector" xml:space="preserve"><value>確認介面</value></data>
+  <data name="UsbForgetConnector" xml:space="preserve"><value>移除名稱</value></data>
+  <data name="UsbMappingHint" xml:space="preserve"><value>識別物理介面，或選擇已核對的邏輯連接埠。USB 2 和 USB 3 可能對應不同的邏輯連接埠。</value></data>
+  <data name="UsbConnectOne" xml:space="preserve"><value>將一個設備插入介面，等待或手動開始掃描。如果多個連接埠發生變化，請拔下測試設備后重試。</value></data>
+  <data name="UsbConnectorDetected" xml:space="preserve"><value>檢測到 {0} · {1}。為物理介面命名以確認。</value></data>
+  <data name="UsbConnectorNameRequired" xml:space="preserve"><value>請輸入介面名稱。</value></data>
+  <data name="UsbConnectorConfirmed" xml:space="preserve"><value>介面已儲存在此電腦上。</value></data>
+  <data name="UsbConnectorForgotten" xml:space="preserve"><value>介面名稱已移除。</value></data>
+  <data name="UsbPortError" xml:space="preserve"><value>連接錯誤</value></data>
+  <data name="DriverProblemsTab" xml:space="preserve"><value>設備問題</value></data>
+  <data name="DriverStoreTab" xml:space="preserve"><value>驅動程式存儲</value></data>
+  <data name="DriverHardwareIds" xml:space="preserve"><value>硬體 ID</value></data>
+  <data name="DriverStatusColumn" xml:space="preserve"><value>狀態</value></data>
+  <data name="DriverOpenTool" xml:space="preserve"><value>開啟</value></data>
+  <data name="DriverInstallAndOpen" xml:space="preserve"><value>安裝并開啟</value></data>
+  <data name="PresetStandard" xml:space="preserve"><value>標準</value></data>
+  <data name="PresetGaming" xml:space="preserve"><value>遊戲</value></data>
+  <data name="PresetLabel" xml:space="preserve"><value>停用預設</value></data>
+  <data name="PresetHint" xml:space="preserve"><value>「標準」僅推薦明顯未使用的設備。「遊戲」還會推薦未接網線的網路卡和你不使用的音訊功能。</value></data>
+  <data name="UndoLast" xml:space="preserve"><value>復原上次停用</value></data>
+  <data name="UndoLastHint" xml:space="preserve"><value>重新啟用上次「停用未使用的設備」所停用的項目，即使它中途停止或在重新啟動之前也可以。</value></data>
+  <data name="UndoLastConfirm" xml:space="preserve"><value>要重新啟用上次停用所關閉的設備嗎？</value></data>
+  <data name="PlanExcludedState" xml:space="preserve"><value>不處于正常工作狀態。</value></data>
+  <data name="PlanExcludedAvoid" xml:space="preserve"><value>不建議停用。</value></data>
+  <data name="PlanExcludedClass" xml:space="preserve"><value>核心設備類別：從不提供。</value></data>
+  <data name="PlanExcludedProtected" xml:space="preserve"><value>存儲、輸入、網路連接或所選音訊依賴于它。</value></data>
+  <data name="CautionRemoteSession" xml:space="preserve"><value>你正處于遠端桌面會話中：停用此項可能會使連接中斷。</value></data>
+  <data name="CautionNicBound" xml:space="preserve"><value>虛擬交換機或網橋正在使用此網路卡（Hyper-V、虛擬機）。</value></data>
+  <data name="CautionCable" xml:space="preserve"><value>之后插入的網線在你重新啟用網路卡之前無法工作。</value></data>
+  <data name="PlanExcludedAudioDefault" xml:space="preserve"><value>Windows 的預設音訊端點依賴此設備。請在 Windows 聲音設定中更改預設設備，使其可選。</value></data>
+  <data name="OpenSoundSettings" xml:space="preserve"><value>開啟 Windows 聲音設定</value></data>
+  <data name="SoundEnhancementsHint" xml:space="preserve"><value>如有音訊增強選項，可在 Windows 聲音設定中選擇輸出設備或麥克風并關閉音訊增強。這可能影響回聲消除和噪聲抑制。</value></data>
+  <data name="AudioPairTitle" xml:space="preserve"><value>保留的音訊</value></data>
+  <data name="AudioPairMessage" xml:space="preserve"><value>選擇你使用的播放設備和麥克風。之后即可停用兩者都用不到的音訊功能。</value></data>
+  <data name="AudioPairOutput" xml:space="preserve"><value>播放</value></data>
+  <data name="AudioPairMic" xml:space="preserve"><value>錄制</value></data>
+  <data name="AudioPairNone" xml:space="preserve"><value>無</value></data>
+  <data name="AudioPairUnknown" xml:space="preserve"><value>Windows 無法報告音訊設備，因此不會改動任何音訊功能。</value></data>
+  <data name="AudioPairConfirm" xml:space="preserve"><value>確認</value></data>
+  <data name="AudioPairSkip" xml:space="preserve"><value>跳過音訊</value></data>
+  <data name="BusIntegrated" xml:space="preserve"><value>集成</value></data>
+  <data name="UnusedHeader" xml:space="preserve"><value>預設 {0} · 播放：{1} · 錄制：{2}</value></data>
+  <data name="UnusedAudioSkipped" xml:space="preserve"><value>已跳過音訊：不會改動任何音訊功能。</value></data>
+  <data name="UnusedRecommended" xml:space="preserve"><value>推薦（{0}）</value></data>
+  <data name="UnusedReview" xml:space="preserve"><value>待檢查（{0}）</value></data>
+  <data name="UnusedChangeAudio" xml:space="preserve"><value>更改音訊</value></data>
+  <data name="UnusedDisableSelected" xml:space="preserve"><value>停用所選（{0}）</value></data>
+  <data name="OutcomeChanged" xml:space="preserve"><value>完成（{0}）：</value></data>
+  <data name="OutcomeRestart" xml:space="preserve"><value>完成，需要重新啟動（{0}）：</value></data>
+  <data name="OutcomeSkipped" xml:space="preserve"><value>已跳過（{0}）：</value></data>
+  <data name="OutcomeFailed" xml:space="preserve"><value>失敗（{0}）：</value></data>
+  <data name="OutcomeInterrupted" xml:space="preserve"><value>未處理，狀態未知（{0}）：</value></data>
+  <data name="OutcomePending" xml:space="preserve"><value>設備恢復后將重試（{0}）：</value></data>
+  <data name="OutcomeAlready" xml:space="preserve"><value>已被停用</value></data>
+  <data name="OutcomeStateChanged" xml:space="preserve"><value>自預覽以來其狀態已更改</value></data>
+  <data name="OperationNotRun" xml:space="preserve"><value>未更改任何內容：{0}</value></data>
+  <data name="RestartNotice" xml:space="preserve"><value>請重新啟動 Windows 以完成以下項目的更改：{0}</value></data>
+  <data name="VerifyOk" xml:space="preserve"><value>重新啟動后，上次的設備更改已生效。</value></data>
+  <data name="VerifyBad" xml:space="preserve"><value>重新啟動后，以下設備與預期不符：{0}</value></data>
+  <data name="CheckDiagnosticServices" xml:space="preserve"><value>診斷服務</value></data>
+  <data name="CheckDiagnosticServicesExplain" xml:space="preserve"><value>停用診斷服務可能導致 Windows 無法排查網路或設備問題。</value></data>
+  <data name="CheckSystemEventLogging" xml:space="preserve"><value>系統事件記錄</value></data>
+  <data name="CheckSystemEventLoggingExplain" xml:space="preserve"><value>停用事件記錄會使排查故障或調查事件所需的記錄檔不完整。</value></data>
+  <data name="InventoryStorage" xml:space="preserve"><value>系統盤</value></data>
+  <data name="InventoryGraphics" xml:space="preserve"><value>圖形</value></data>
+  <data name="InventoryApps" xml:space="preserve"><value>Windows 套用</value></data>
+  <data name="InventoryRefresh" xml:space="preserve"><value>掃描</value></data>
+  <data name="InventoryCompress" xml:space="preserve"><value>壓縮 Windows</value></data>
+  <data name="InventoryDecompress" xml:space="preserve"><value>解壓縮 Windows</value></data>
+  <data name="InventoryProvisioned" xml:space="preserve"><value>為新使用者預配的套用</value></data>
+  <data name="InventorySelectedApp" xml:space="preserve"><value>開啟所選套用的設定</value></data>
+  <data name="InventoryCurrentUser" xml:space="preserve"><value>目前使用者的套用</value></data>
+  <data name="InventoryReport" xml:space="preserve"><value>掃描結果</value></data>
+  <data name="InventoryStorageDescription" xml:space="preserve"><value>檢查 Windows 系統盤的 CompactOS、可用空間、TRIM 通知和保留存儲。完整掃描需要管理員權限。</value></data>
+  <data name="InventoryGraphicsDescription" xml:space="preserve"><value>檢視 Windows 檢測到的顯示適配器。在「圖形」設定中，可選擇套用使用的 GPU 或調整視窗化最佳化。</value></data>
+  <data name="InventoryAppsDescription" xml:space="preserve"><value>管理目前帳戶的打包套用。按住 Ctrl 或 Shift 可選擇多個受支援的套用。預配套用將單獨顯示。</value></data>
+  <data name="InventoryGraphicsSettings" xml:space="preserve"><value>開啟 Windows 圖形設定</value></data>
+  <data name="InventoryAppsSettings" xml:space="preserve"><value>開啟已安裝的套用</value></data>
+  <data name="InventoryProvisionedHint" xml:space="preserve"><value>選擇上方按鈕掃描為新帳戶預配的套用包。此掃描需要管理員權限。</value></data>
+  <data name="InventoryEmpty" xml:space="preserve"><value>未找到項目。</value></data>
+  <data name="InventoryDiskSpace" xml:space="preserve"><value>{0} · 可用 {1:N1} GiB，共 {2:N1} GiB</value></data>
+  <data name="InventoryTrim" xml:space="preserve"><value>TRIM 通知策略</value></data>
+  <data name="InventoryReserved" xml:space="preserve"><value>保留存儲</value></data>
+  <data name="InventoryCompressConfirm" xml:space="preserve"><value>啟用 CompactOS，透過壓縮 Windows 系統檔案節省空間。此操作可能需要一些時間。</value></data>
+  <data name="InventoryDecompressConfirm" xml:space="preserve"><value>關閉 CompactOS 以解壓縮 Windows 系統檔案。請確保系統盤有足夠的可用空間。</value></data>
+  <data name="InventoryAppProtected" xml:space="preserve"><value>受保護</value></data>
+  <data name="InventoryAppScope" xml:space="preserve"><value>在 Windows 設定中解除安裝只影響此帳戶。能否重新安裝取決于套用包來源，例如 Microsoft Store 或你的組織。</value></data>
+  <data name="InventoryLoading" xml:space="preserve"><value>正在讀取 Windows 設定…</value></data>
+  <data name="InventoryAppReady" xml:space="preserve"><value>支援移除</value></data>
+  <data name="InventoryAppUseSettings" xml:space="preserve"><value>在 Windows 設定中管理</value></data>
+  <data name="InventoryAppLocalAvailable" xml:space="preserve"><value>未安裝 · 可在本機恢復</value></data>
+  <data name="InventoryAppStoreAvailable" xml:space="preserve"><value>未安裝 · 檢視 Microsoft Store</value></data>
+  <data name="InventoryAppRemove" xml:space="preserve"><value>移除所選套用</value></data>
+  <data name="InventoryAppRemoveConfirm" xml:space="preserve"><value>要從 {0} 移除這些套用嗎？套用的本機資料可能會丟失。
+
+{1}</value></data>
+  <data name="InventoryAppRestore" xml:space="preserve"><value>恢復本機套用</value></data>
+  <data name="InventoryAppStore" xml:space="preserve"><value>在 Microsoft Store 中開啟</value></data>
+  <data name="InventoryAppRemoved" xml:space="preserve"><value>已移除</value></data>
+  <data name="InventoryAppRestored" xml:space="preserve"><value>已恢復</value></data>
+  <data name="InventoryAppNotCompleted" xml:space="preserve"><value>無法完成更改</value></data>
+  <data name="InventoryAppImpactNews" xml:space="preserve"><value>你將無法使用 MSN 新聞套用及其訂閱源。</value></data>
+  <data name="InventoryAppImpactWeather" xml:space="preserve"><value>你將無法檢視 MSN 天氣套用內的預報和已儲存的位置。</value></data>
+  <data name="InventoryAppImpactSolitaire" xml:space="preserve"><value>你將無法使用此合集中的遊戲和挑戰。</value></data>
+  <data name="InventoryAppImpactFeedback" xml:space="preserve"><value>你將無法透過此套用提交和跟蹤 Windows 反饋。</value></data>
+  <data name="InventoryAppReinstallHint" xml:space="preserve"><value>可以在 TweakHub 的套用列表中開啟 Microsoft Store 并重新安裝這些套用。</value></data>
+</root>
