@@ -36,7 +36,7 @@ internal class WorkshopWindow : Window
         Report.TextChanged += (_, _) => Report.Visibility = Report.Text.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
     }
 
-    protected static string T(string key) => L.Get($"Workshop:{key}");
+    protected static string T(string key) => L.Get(key.Contains(':') ? key : $"Workshop:{key}");
     protected static string F(string key, params object?[] values) => L.Format($"Workshop:{key}", values);
 
     protected void Note(string key) => Actions.Children.Add(new TextBlock

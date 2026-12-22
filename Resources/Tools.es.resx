@@ -975,7 +975,7 @@ Esto puede deberse a permisos insuficientes o a que la aplicación de destino no
     <value>Analizador del sondeo de mandos y HID en el navegador mediante WebHID; la temporización del navegador limita la precisión a unos 250 Hz. No requiere instalación. Abre solo la página oficial.</value>
   </data>
   <data name="DescriptionHidusbf" xml:space="preserve">
-    <value>Aumenta la tasa de sondeo de ratones y mandos USB con un controlador de filtro. Los controladores sin firmar o con firma de prueba pueden ser bloqueados por el arranque seguro, la integridad de memoria o los antitrampas, y un ajuste erróneo puede hacer que el dispositivo deje de funcionar. Sin archivo de licencia. Abre solo el repositorio oficial.</value>
+    <value>Cambia la tasa de sondeo de ratones, teclados y mandos USB con un controlador de kernel de terceros de SweetLow. TweakHub puede descargar, verificar, instalar y quitar su versión que no modifica Windows; un antitrampas aún puede bloquearla. Los archivos no incluyen licencia, así que TweakHub no los redistribuye.</value>
   </data>
   <data name="DescriptionBattleBeaver" xml:space="preserve">
     <value>Guía para hacer overclock a mandos de PlayStation y Xbox en PC y obtener mayor tasa de sondeo. Síguela solo con tu propio hardware y revisa las normas antitrampas. Abre solo la página oficial.</value>
@@ -1284,5 +1284,122 @@ Confirma para iniciar la descarga y la instalación.</value>
   </data>
   <data name="ManagedOpened" xml:space="preserve">
     <value>Se abrió {0}.</value>
+  </data>
+  <data name="HidusbfManage" xml:space="preserve">
+    <value>Configurar</value>
+  </data>
+  <data name="HidusbfTitle" xml:space="preserve">
+    <value>Tasa de sondeo USB (hidusbf)</value>
+  </data>
+  <data name="HidusbfHelp" xml:space="preserve">
+    <value>1. Instala el controlador. 2. Elige un dispositivo y una frecuencia y aplícala. 3. Confirma que el dispositivo sigue funcionando. Puedes deshacer cada paso. Ten a mano un segundo ratón o teclado.</value>
+  </data>
+  <data name="HidusbfRefresh" xml:space="preserve">
+    <value>Actualizar</value>
+  </data>
+  <data name="HidusbfInstall" xml:space="preserve">
+    <value>Instalar controlador</value>
+  </data>
+  <data name="HidusbfUninstall" xml:space="preserve">
+    <value>Desinstalar controlador</value>
+  </data>
+  <data name="HidusbfDevice" xml:space="preserve">
+    <value>Dispositivo USB</value>
+  </data>
+  <data name="HidusbfRate" xml:space="preserve">
+    <value>Frecuencia de sondeo</value>
+  </data>
+  <data name="HidusbfApply" xml:space="preserve">
+    <value>Aplicar frecuencia</value>
+  </data>
+  <data name="HidusbfRestore" xml:space="preserve">
+    <value>Restaurar dispositivo</value>
+  </data>
+  <data name="HidusbfKeep" xml:space="preserve">
+    <value>El dispositivo funciona: conservar la frecuencia ({0} s)</value>
+  </data>
+  <data name="HidusbfRateDefault" xml:space="preserve">
+    <value>predeterminada del dispositivo</value>
+  </data>
+  <data name="HidusbfHashMismatch" xml:space="preserve">
+    <value>El archivo de hidusbf no coincide con la versión verificada por TweakHub. No se ha instalado nada.</value>
+  </data>
+  <data name="HidusbfUnsupported" xml:space="preserve">
+    <value>TweakHub admite hidusbf solo en Windows x86 de 64 bits (x64).</value>
+  </data>
+  <data name="HidusbfNotActive" xml:space="preserve">
+    <value>El dispositivo no se reinició con el controlador hidusbf.</value>
+  </data>
+  <data name="HidusbfFilterRemains" xml:space="preserve">
+    <value>Algunos dispositivos aún usan el filtro hidusbf, por lo que no se quitó el controlador:</value>
+  </data>
+  <data name="HidusbfInstallWarning" xml:space="preserve">
+    <value>hidusbf es un controlador de kernel de terceros que TweakHub no mantiene. Funciona con acceso completo a Windows.
+
+• Un antitrampas puede bloquear un juego o actuar sobre tu cuenta.
+• Un dispositivo puede dejar de responder.
+• La nueva frecuencia de sondeo no está garantizada.
+
+TweakHub descarga la versión que no modifica Windows, comprueba su SHA-256 y la carga una vez. Si Windows la rechaza, TweakHub la quita. En este paso no cambia ningún dispositivo, y el arranque seguro y la integridad de memoria quedan como están.
+
+Origen: {0}</value>
+  </data>
+  <data name="HidusbfApplyWarning" xml:space="preserve">
+    <value>{0} se ajustará a {1} Hz y se reiniciará, por lo que se desconectará un momento.
+
+Después tendrás {2} segundos para confirmar que sigue funcionando. Sin confirmación, TweakHub lo restaura automáticamente. No apagues el PC mientras tanto.</value>
+  </data>
+  <data name="HidusbfRestoreWarning" xml:space="preserve">
+    <value>TweakHub quita el filtro hidusbf de {0}, conserva los demás filtros y lo reinicia. El dispositivo vuelve a su propia frecuencia.</value>
+  </data>
+  <data name="HidusbfUninstallWarning" xml:space="preserve">
+    <value>TweakHub quita primero el filtro hidusbf de todos los dispositivos, incluso los no conectados, y reinicia los conectados. Solo después quita el controlador.
+
+{0}</value>
+  </data>
+  <data name="HidusbfReverted" xml:space="preserve">
+    <value>No se confirmó la frecuencia, así que TweakHub restauró el dispositivo.</value>
+  </data>
+  <data name="HidusbfRestart" xml:space="preserve">
+    <value>Reinicia Windows para terminar de quitar hidusbf.</value>
+  </data>
+  <data name="HidusbfWorking" xml:space="preserve">
+    <value>En curso…</value>
+  </data>
+  <data name="HidusbfStateNotInstalled" xml:space="preserve">
+    <value>Controlador: no instalado</value>
+  </data>
+  <data name="HidusbfStateInstalled" xml:space="preserve">
+    <value>Controlador: instalado, versión verificada que no modifica Windows</value>
+  </data>
+  <data name="HidusbfStateOther" xml:space="preserve">
+    <value>Controlador: hay otra versión de hidusbf instalada. TweakHub solo puede quitarla.</value>
+  </data>
+  <data name="HidusbfStateBroken" xml:space="preserve">
+    <value>Controlador: falta, pero algunos dispositivos aún lo piden y pueden no funcionar. Elige «Desinstalar controlador» para repararlos.</value>
+  </data>
+  <data name="HidusbfStateRestartPending" xml:space="preserve">
+    <value>Controlador: en proceso de eliminación, reinicia Windows para terminar</value>
+  </data>
+  <data name="HidusbfDevices" xml:space="preserve">
+    <value>Dispositivos de entrada USB:</value>
+  </data>
+  <data name="HidusbfNoDevices" xml:space="preserve">
+    <value>No se encontraron dispositivos USB.</value>
+  </data>
+  <data name="HidusbfFilterOn" xml:space="preserve">
+    <value>filtro hidusbf activo, frecuencia ajustada: {0}</value>
+  </data>
+  <data name="HidusbfFilterOff" xml:space="preserve">
+    <value>sin filtro hidusbf</value>
+  </data>
+  <data name="HidusbfNotConnected" xml:space="preserve">
+    <value>no conectado</value>
+  </data>
+  <data name="HidusbfNoRates" xml:space="preserve">
+    <value>velocidad USB desconocida o no compatible</value>
+  </data>
+  <data name="HidusbfSecurityNote" xml:space="preserve">
+    <value>La frecuencia ajustada es una petición: mide la real con una prueba de sondeo. La versión que usa TweakHub funciona con el arranque seguro y la integridad de memoria activados. Las versiones de hidusbf que exigen desactivar la integridad de memoria no son compatibles.</value>
   </data>
 </root>

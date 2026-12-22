@@ -975,7 +975,7 @@
     <value>WebHID を使ったブラウザー上のゲームパッド/HID ポーリング分析ツール。ブラウザーのタイミング制約により精度は約 250 Hz までです。インストール不要。公式ページのみを開きます。</value>
   </data>
   <data name="DescriptionHidusbf" xml:space="preserve">
-    <value>フィルター ドライバーで USB マウスやコントローラーのポーリング レートをオーバークロックします。署名なしやテスト署名のドライバーはセキュア ブート、メモリ整合性、アンチチートでブロックされることがあり、誤った設定でデバイスが動作しなくなる場合があります。ライセンス ファイルなし。公式リポジトリのみを開きます。</value>
+    <value>SweetLow 氏によるサードパーティのカーネル ドライバーで、USB マウス、キーボード、コントローラーのポーリング レートを変更します。TweakHub は Windows を改変しない版をダウンロード、検証、インストール、削除できますが、アンチチートにブロックされる場合があります。ファイルにライセンスがないため、TweakHub は再配布しません。</value>
   </data>
   <data name="DescriptionBattleBeaver" xml:space="preserve">
     <value>PC で PlayStation/Xbox コントローラーをオーバークロックしてポーリング レートを上げるためのガイド。自分のハードウェアでのみ行い、アンチチートの規則を確認してください。公式ページのみを開きます。</value>
@@ -1284,5 +1284,122 @@
   </data>
   <data name="ManagedOpened" xml:space="preserve">
     <value>{0} を開きました。</value>
+  </data>
+  <data name="HidusbfManage" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="HidusbfTitle" xml:space="preserve">
+    <value>USB ポーリング レート (hidusbf)</value>
+  </data>
+  <data name="HidusbfHelp" xml:space="preserve">
+    <value>1. ドライバーをインストールします。2. デバイスとレートを選んで適用します。3. デバイスが動作することを確認します。各手順は元に戻せます。予備のマウスかキーボードを用意してください。</value>
+  </data>
+  <data name="HidusbfRefresh" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="HidusbfInstall" xml:space="preserve">
+    <value>ドライバーをインストール</value>
+  </data>
+  <data name="HidusbfUninstall" xml:space="preserve">
+    <value>ドライバーをアンインストール</value>
+  </data>
+  <data name="HidusbfDevice" xml:space="preserve">
+    <value>USB デバイス</value>
+  </data>
+  <data name="HidusbfRate" xml:space="preserve">
+    <value>ポーリング レート</value>
+  </data>
+  <data name="HidusbfApply" xml:space="preserve">
+    <value>レートを適用</value>
+  </data>
+  <data name="HidusbfRestore" xml:space="preserve">
+    <value>デバイスを元に戻す</value>
+  </data>
+  <data name="HidusbfKeep" xml:space="preserve">
+    <value>デバイスは動作中: レートを維持 ({0} 秒)</value>
+  </data>
+  <data name="HidusbfRateDefault" xml:space="preserve">
+    <value>デバイスの既定値</value>
+  </data>
+  <data name="HidusbfHashMismatch" xml:space="preserve">
+    <value>hidusbf のファイルが TweakHub の検証済みバージョンと一致しません。何もインストールされていません。</value>
+  </data>
+  <data name="HidusbfUnsupported" xml:space="preserve">
+    <value>TweakHub の hidusbf 対応は 64 ビット x86 版 Windows (x64) のみです。</value>
+  </data>
+  <data name="HidusbfNotActive" xml:space="preserve">
+    <value>デバイスは hidusbf ドライバーで再起動しませんでした。</value>
+  </data>
+  <data name="HidusbfFilterRemains" xml:space="preserve">
+    <value>hidusbf フィルターを使用中のデバイスがあるため、ドライバーは削除されませんでした:</value>
+  </data>
+  <data name="HidusbfInstallWarning" xml:space="preserve">
+    <value>hidusbf は TweakHub が管理していないサードパーティのカーネル ドライバーで、Windows への完全なアクセス権で動作します。
+
+• アンチチートがゲームをブロックしたり、アカウントに措置を取ったりする場合があります。
+• デバイスが応答しなくなる場合があります。
+• 新しいポーリング レートは保証されません。
+
+TweakHub は Windows を改変しない版をダウンロードし、SHA-256 を確認して一度読み込みます。Windows が拒否した場合は削除します。この手順ではデバイスは変更されず、セキュア ブートとメモリ整合性もそのままです。
+
+入手元: {0}</value>
+  </data>
+  <data name="HidusbfApplyWarning" xml:space="preserve">
+    <value>{0} を {1} Hz に設定して再起動するため、一時的に切断されます。
+
+その後 {2} 秒以内に動作を確認してください。確認がなければ TweakHub が自動的に元に戻します。その間は PC の電源を切らないでください。</value>
+  </data>
+  <data name="HidusbfRestoreWarning" xml:space="preserve">
+    <value>TweakHub は {0} から hidusbf フィルターを削除し、他のフィルターを残して再起動します。デバイスは本来のレートに戻ります。</value>
+  </data>
+  <data name="HidusbfUninstallWarning" xml:space="preserve">
+    <value>TweakHub はまず未接続のものを含むすべてのデバイスから hidusbf フィルターを削除し、接続中のデバイスを再起動します。その後でドライバーを削除します。
+
+{0}</value>
+  </data>
+  <data name="HidusbfReverted" xml:space="preserve">
+    <value>レートが確認されなかったため、TweakHub がデバイスを元に戻しました。</value>
+  </data>
+  <data name="HidusbfRestart" xml:space="preserve">
+    <value>hidusbf の削除を完了するには Windows を再起動してください。</value>
+  </data>
+  <data name="HidusbfWorking" xml:space="preserve">
+    <value>処理中…</value>
+  </data>
+  <data name="HidusbfStateNotInstalled" xml:space="preserve">
+    <value>ドライバー: 未インストール</value>
+  </data>
+  <data name="HidusbfStateInstalled" xml:space="preserve">
+    <value>ドライバー: インストール済み (Windows を改変しない検証済みバージョン)</value>
+  </data>
+  <data name="HidusbfStateOther" xml:space="preserve">
+    <value>ドライバー: 別のバージョンの hidusbf がインストールされています。TweakHub では削除のみ可能です。</value>
+  </data>
+  <data name="HidusbfStateBroken" xml:space="preserve">
+    <value>ドライバー: 見つかりませんが、まだ必要とするデバイスがあり、動作しない可能性があります。「ドライバーをアンインストール」で修復してください。</value>
+  </data>
+  <data name="HidusbfStateRestartPending" xml:space="preserve">
+    <value>ドライバー: 削除中 (完了するには Windows を再起動してください)</value>
+  </data>
+  <data name="HidusbfDevices" xml:space="preserve">
+    <value>USB 入力デバイス:</value>
+  </data>
+  <data name="HidusbfNoDevices" xml:space="preserve">
+    <value>USB デバイスが見つかりません。</value>
+  </data>
+  <data name="HidusbfFilterOn" xml:space="preserve">
+    <value>hidusbf フィルター有効、設定レート: {0}</value>
+  </data>
+  <data name="HidusbfFilterOff" xml:space="preserve">
+    <value>hidusbf フィルターなし</value>
+  </data>
+  <data name="HidusbfNotConnected" xml:space="preserve">
+    <value>未接続</value>
+  </data>
+  <data name="HidusbfNoRates" xml:space="preserve">
+    <value>USB 速度が不明または非対応</value>
+  </data>
+  <data name="HidusbfSecurityNote" xml:space="preserve">
+    <value>設定レートは要求値です。実際の値はポーリング テストで測定してください。TweakHub が使用する版はセキュア ブートとメモリ整合性が有効でも動作します。メモリ整合性の無効化が必要な hidusbf の版には対応していません。</value>
   </data>
 </root>

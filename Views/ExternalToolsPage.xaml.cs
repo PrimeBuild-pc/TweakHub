@@ -41,6 +41,7 @@ namespace TweakHub.Views
                 Tool.WingetId is "lostindark.DriverStoreExplorer" or "GlennDelahoy.SnappyDriverInstallerOrigin";
             public string? SecondaryAction => Script is not null ? L.Get("Devices:ScriptRun")
                 : IsManagedSecurityTool ? L.Get("Tools:OpenProject")
+                : IsHidusbf ? L.Get("Tools:HidusbfManage")
                 : Tool.ReleasesUrl is not null ? L.Get("Tools:OpenReleases")
                 : HasDriverLauncher && CanUninstall ? L.Get("Devices:DriverOpenTool") : null;
             public bool CanRunSecondaryAction => SecondaryAction is not null;
@@ -48,6 +49,7 @@ namespace TweakHub.Views
             public bool IsManagedSecurityTool => SecurityToolInstaller.CanRunInstallers &&
                 (SecurityToolInstaller.IsTorlink(Tool) || SecurityToolInstaller.IsWiretap(Tool));
             public bool HasManagedReleaseLink => IsManagedSecurityTool && Tool.ReleasesUrl is not null;
+            public bool IsHidusbf => !Tool.IsCustom && Tool.DownloadUrl == HidusbfService.ProjectUrl;
             public bool IsWinget => !string.IsNullOrWhiteSpace(Tool.WingetId);
             public InstalledTool? LocalInstallation { get; private set; }
             public bool CanSelect => CanUninstall || IsWinget && _isInstalled == false && LocalInstallation is null;
@@ -430,6 +432,8 @@ namespace TweakHub.Views
             {
                 if (item.Script is { } thirdPartyScript)
                     await RunScriptAsync(thirdPartyScript);
+                else if (item.IsHidusbf)
+                    HidusbfWindow.Open(owner);
                 else if (item.IsManagedSecurityTool)
                     Process.Start(new ProcessStartInfo(item.Tool.DownloadUrl) { UseShellExecute = true })?.Dispose();
                 else if (item.Tool.ReleasesUrl is { } releasesUrl)
