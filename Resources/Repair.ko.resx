@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Title" xml:space="preserve"><value>복구</value></data>
+  <data name="Description" xml:space="preserve"><value>커널 메모리에 대한 읽기 전용 Windows 진단입니다.</value></data>
+  <data name="Overview" xml:space="preserve"><value>메모리 개요</value></data>
+  <data name="Refresh" xml:space="preserve"><value>스냅샷 새로 고침</value></data>
+  <data name="Snapshot" xml:space="preserve"><value>비페이징 풀 {0:N1} MiB · 페이징 풀 {1:N1} MiB · 사용 가능 {2:N1} MiB · 커밋 {3:N1} / {4:N1} MiB ({5:N1}%)</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>사용할 수 없음(Windows 오류 {0})</value></data>
+  <data name="Session" xml:space="preserve"><value>커널 풀 기록</value></data>
+  <data name="Instructions" xml:space="preserve"><value>PC가 유휴 상태일 때 시작하세요. 증상을 재현하기 직전에 ‘작업 시작’을 선택하고, 작업이 끝나면 ‘유휴로 돌아감’을 선택하세요. 중지하기 전에 PC를 1분 이상 유휴 상태로 두세요. 기록은 30분 후 또는 이 페이지를 벗어나면 자동으로 끝납니다. 같은 작업으로 반복해 결과를 비교하세요.</value></data>
+  <data name="Start" xml:space="preserve"><value>기록 시작</value></data>
+  <data name="Mark" xml:space="preserve"><value>증상 표시</value></data>
+  <data name="Stop" xml:space="preserve"><value>마치고 평가</value></data>
+  <data name="BeginLoad" xml:space="preserve"><value>작업 시작</value></data>
+  <data name="BeginIdle" xml:space="preserve"><value>유휴로 돌아감</value></data>
+  <data name="Minimum" xml:space="preserve"><value>{0} · 최소 {1:N0}초 남음</value></data>
+  <data name="Baseline" xml:space="preserve"><value>유휴 기준선</value></data>
+  <data name="Workload" xml:space="preserve"><value>작업 부하</value></data>
+  <data name="Recovery" xml:space="preserve"><value>작업 후 유휴</value></data>
+  <data name="Symptom" xml:space="preserve"><value>증상 표시됨</value></data>
+  <data name="Coverage" xml:space="preserve"><value>수집한 메모리 샘플 {0} / {1}</value></data>
+  <data name="Timeline" xml:space="preserve"><value>메모리 타임라인</value></data>
+  <data name="Time" xml:space="preserve"><value>경과</value></data>
+  <data name="Phase" xml:space="preserve"><value>단계</value></data>
+  <data name="Nonpaged" xml:space="preserve"><value>비페이징 (MiB)</value></data>
+  <data name="Paged" xml:space="preserve"><value>페이징 (MiB)</value></data>
+  <data name="Available" xml:space="preserve"><value>사용 가능 (MiB)</value></data>
+  <data name="Commit" xml:space="preserve"><value>커밋 (%)</value></data>
+  <data name="NoGrowth" xml:space="preserve"><value>이 세션에서 비페이징 풀의 지속적인 증가는 관찰되지 않았습니다.</value></data>
+  <data name="SuspectedGrowth" xml:space="preserve"><value>비페이징 풀 증가가 의심됩니다. 부하 중에 반복해서 늘었고 유휴 상태에서도 높게 유지됐습니다. 원인은 알 수 없습니다. PoolMon으로 태그를 비교하세요.</value></data>
+  <data name="Inconclusive" xml:space="preserve"><value>추세를 판단할 수 없습니다. 같은 작업 부하로 안정된 기준선과 더 긴 유휴 시간을 두고 반복하세요.</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>추세를 확인하지 않았습니다. 단계가 너무 짧았거나 샘플이 실패했거나 샘플링에 공백이 있었습니다.</value></data>
+  <data name="Evidence" xml:space="preserve"><value>유휴 기준선 {0:N1} MiB · 작업 후 변화 {1:+0.0;-0.0;0.0} MiB</value></data>
+  <data name="Previous" xml:space="preserve"><value>이 앱 세션의 이전 기록({0:g}) · 풀 변화 {2:+0.0;-0.0;0.0} MiB. {1}</value></data>
+  <data name="Tools" xml:space="preserve"><value>Microsoft 문제 해결 도구</value></data>
+  <data name="PoolMonGuide" xml:space="preserve"><value> — 부하 중과 유휴 상태의 태그 바이트, 할당, 해제를 비교합니다. 태그만으로는 드라이버를 식별할 수 없습니다.</value></data>
+  <data name="RamMapGuide" xml:space="preserve"><value> — 같은 작업 부하와 유휴 시간의 실제 메모리 스냅샷을 비교합니다.</value></data>
+  <data name="WprGuide" xml:space="preserve"><value> — 태그가 모호하면 짧은 풀 사용 추적을 기록하고 WPA에서 할당 스택을 살펴보세요. 추적은 로컬에 보관하세요.</value></data>
+  <data name="LinkError" xml:space="preserve"><value>Microsoft 설명서를 열 수 없습니다. {0}</value></data>
+  <data name="DeviceTitle" xml:space="preserve"><value>장치 및 인터럽트</value></data>
+  <data name="DeviceInstructions" xml:space="preserve"><value>끊김이나 버벅임을 재현하면서 짧게 캡처하세요. 발생 순간을 표시해 CPU 샘플 및 시스템 로그의 장치 이벤트와 비교합니다. 각 샘플은 DPC와 ISR 합산 시간이 가장 높은 CPU를 보여 줍니다. 캡처로는 어느 드라이버가 급증을 일으켰는지 알 수 없습니다.</value></data>
+  <data name="DeviceStart" xml:space="preserve"><value>장치 캡처 시작</value></data>
+  <data name="DeviceCapturing" xml:space="preserve"><value>기록 중입니다. 증상을 재현하고 발생할 때 표시하세요.</value></data>
+  <data name="DeviceCancelled" xml:space="preserve"><value>캡처를 취소했습니다.</value></data>
+  <data name="DeviceFailed" xml:space="preserve"><value>캡처를 사용할 수 없습니다. Windows 성능 카운터와 시스템 로그를 사용할 수 있으면 다시 시도하세요.</value></data>
+  <data name="DeviceMarked" xml:space="preserve"><value>기록 중 · 증상 표시 {0}개</value></data>
+  <data name="DeviceObservation" xml:space="preserve"><value>관찰 결과</value></data>
+  <data name="DeviceCoverage" xml:space="preserve"><value>CPU 샘플: {0}/{1} · {2}</value></data>
+  <data name="DeviceEventCount" xml:space="preserve"><value>장치 이벤트: {0}</value></data>
+  <data name="DeviceEventLimit" xml:space="preserve"><value>장치 이벤트: 최근 {0}개 표시</value></data>
+  <data name="DeviceEventUnavailable" xml:space="preserve"><value>시스템 로그 확인 안 함</value></data>
+  <data name="DeviceCounters" xml:space="preserve"><value>CPU {0} · DPC 시간 {1}% · 인터럽트 시간 {2}% · 인터럽트/s {3:N0} · 큐에 넣은 DPC/s {4:N0}</value></data>
+  <data name="DeviceEvent" xml:space="preserve"><value>시스템 로그 · {0} · 이벤트 {1}</value></data>
+</root>

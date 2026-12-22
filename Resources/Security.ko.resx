@@ -1,0 +1,1777 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TabOverview" xml:space="preserve">
+    <value>개요</value>
+  </data>
+  <data name="TabDefender" xml:space="preserve">
+    <value>Microsoft Defender</value>
+  </data>
+  <data name="TabFileAnalysis" xml:space="preserve">
+    <value>파일 분석</value>
+  </data>
+  <data name="TabTools" xml:space="preserve">
+    <value>도구 및 자료</value>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>새로 고침</value>
+  </data>
+  <data name="LoadFailed" xml:space="preserve">
+    <value>보안 상태를 읽을 수 없습니다: {0}</value>
+  </data>
+  <data name="ScoreTitle" xml:space="preserve">
+    <value>보안 점수</value>
+  </data>
+  <data name="ScoreGood" xml:space="preserve">
+    <value>잘 보호됨</value>
+  </data>
+  <data name="ScoreFair" xml:space="preserve">
+    <value>주의 필요</value>
+  </data>
+  <data name="ScorePoor" xml:space="preserve">
+    <value>위험</value>
+  </data>
+  <data name="ScoreSummary" xml:space="preserve">
+    <value>검사 {1}개 중 {0}개 통과</value>
+  </data>
+  <data name="ScoreHint" xml:space="preserve">
+    <value>링의 구간을 선택하면 해당 검사로 이동합니다.</value>
+  </data>
+  <data name="Fix" xml:space="preserve">
+    <value>수정</value>
+  </data>
+  <data name="OpenSettings" xml:space="preserve">
+    <value>설정 열기</value>
+  </data>
+  <data name="OpenFailedTitle" xml:space="preserve">
+    <value>열 수 없음</value>
+  </data>
+  <data name="RequiresAdministrator" xml:space="preserve">
+    <value>관리자 권한 필요</value>
+  </data>
+  <data name="FixConfirmTitle" xml:space="preserve">
+    <value>수정을 적용할까요?</value>
+  </data>
+  <data name="FixConfirmMessage" xml:space="preserve">
+    <value>{0}
+
+TweakHub가 이 명령을 관리자 권한으로 실행합니다:
+
+{1}</value>
+  </data>
+  <data name="FixRestartNote" xml:space="preserve">
+    <value>변경을 완료하려면 다시 시작해야 합니다.</value>
+  </data>
+  <data name="FixFailedTitle" xml:space="preserve">
+    <value>수정이 적용되지 않음</value>
+  </data>
+  <data name="FixFailed" xml:space="preserve">
+    <value>수정을 적용할 수 없습니다. Windows가 변경을 차단했을 수 있습니다(예: 변조 방지 또는 그룹 정책).
+
+{0}</value>
+  </data>
+  <data name="CheckAntivirus" xml:space="preserve">
+    <value>바이러스 백신</value>
+  </data>
+  <data name="CheckAntivirusPassed" xml:space="preserve">
+    <value>실시간 바이러스 백신 보호가 켜져 있습니다.</value>
+  </data>
+  <data name="CheckAntivirusFailed" xml:space="preserve">
+    <value>실시간 바이러스 백신 보호가 꺼져 있습니다. PC가 맬웨어에 노출되어 있습니다.</value>
+  </data>
+  <data name="CheckAntivirusUnknown" xml:space="preserve">
+    <value>Windows 보안 센터에서 보고한 바이러스 백신 상태가 없습니다.</value>
+  </data>
+  <data name="CheckSignatures" xml:space="preserve">
+    <value>보안 인텔리전스</value>
+  </data>
+  <data name="CheckSignaturesPassed" xml:space="preserve">
+    <value>바이러스 백신 정의가 최신입니다.</value>
+  </data>
+  <data name="CheckSignaturesFailed" xml:space="preserve">
+    <value>바이러스 백신 정의가 3일 넘게 지났습니다.</value>
+  </data>
+  <data name="CheckSignaturesUnknown" xml:space="preserve">
+    <value>바이러스 백신 정의의 경과 기간을 알 수 없습니다.</value>
+  </data>
+  <data name="CheckFirewall" xml:space="preserve">
+    <value>방화벽</value>
+  </data>
+  <data name="CheckFirewallPassed" xml:space="preserve">
+    <value>도메인, 개인, 공용 네트워크에서 Windows 방화벽이 켜져 있습니다.</value>
+  </data>
+  <data name="CheckFirewallFailed" xml:space="preserve">
+    <value>하나 이상의 네트워크 프로필에서 Windows 방화벽이 꺼져 있습니다.</value>
+  </data>
+  <data name="CheckFirewallUnknown" xml:space="preserve">
+    <value>방화벽 상태를 읽을 수 없습니다.</value>
+  </data>
+  <data name="CheckUac" xml:space="preserve">
+    <value>사용자 계정 컨트롤</value>
+  </data>
+  <data name="CheckUacPassed" xml:space="preserve">
+    <value>앱이 관리자 권한으로 변경하기 전에 확인을 요청해야 합니다.</value>
+  </data>
+  <data name="CheckUacFailed" xml:space="preserve">
+    <value>UAC가 꺼져 있거나 묻지 않고 권한을 올립니다. 모든 앱이 몰래 전체 제어 권한을 얻을 수 있습니다.</value>
+  </data>
+  <data name="CheckUacUnknown" xml:space="preserve">
+    <value>UAC 구성을 읽을 수 없습니다.</value>
+  </data>
+  <data name="CheckUpdates" xml:space="preserve">
+    <value>Windows 업데이트</value>
+  </data>
+  <data name="CheckUpdatesPassed" xml:space="preserve">
+    <value>최근 45일 안에 업데이트가 설치되었습니다.</value>
+  </data>
+  <data name="CheckUpdatesFailed" xml:space="preserve">
+    <value>최근 45일 동안 설치된 업데이트가 없습니다. 보안 수정이 빠져 있을 수 있습니다.</value>
+  </data>
+  <data name="CheckUpdatesUnknown" xml:space="preserve">
+    <value>업데이트 기록을 읽을 수 없습니다.</value>
+  </data>
+  <data name="CheckSmb1" xml:space="preserve">
+    <value>SMBv1 프로토콜</value>
+  </data>
+  <data name="CheckSmb1Passed" xml:space="preserve">
+    <value>오래된 SMBv1 파일 공유 프로토콜이 꺼져 있습니다.</value>
+  </data>
+  <data name="CheckSmb1Failed" xml:space="preserve">
+    <value>SMBv1이 켜져 있습니다. WannaCry 같은 랜섬웨어가 이를 악용했습니다.</value>
+  </data>
+  <data name="CheckSmb1Unknown" xml:space="preserve">
+    <value>SMBv1 상태를 읽을 수 없습니다.</value>
+  </data>
+  <data name="CheckRemoteDesktop" xml:space="preserve">
+    <value>원격 데스크톱</value>
+  </data>
+  <data name="CheckRemoteDesktopPassed" xml:space="preserve">
+    <value>들어오는 원격 데스크톱 연결이 꺼져 있습니다.</value>
+  </data>
+  <data name="CheckRemoteDesktopFailed" xml:space="preserve">
+    <value>원격 데스크톱이 연결을 허용합니다. 사용하지 않으면 끄세요.</value>
+  </data>
+  <data name="CheckRemoteDesktopUnknown" xml:space="preserve">
+    <value>원격 데스크톱 상태를 읽을 수 없습니다.</value>
+  </data>
+  <data name="CheckBitLocker" xml:space="preserve">
+    <value>드라이브 암호화</value>
+  </data>
+  <data name="CheckBitLockerPassed" xml:space="preserve">
+    <value>시스템 드라이브가 BitLocker로 보호되어 있습니다.</value>
+  </data>
+  <data name="CheckBitLockerFailed" xml:space="preserve">
+    <value>시스템 드라이브가 암호화되지 않았습니다. PC를 분실하거나 도난당하면 데이터를 읽을 수 있습니다. 사용하기 전에 복구 키를 백업하세요.</value>
+  </data>
+  <data name="CheckBitLockerUnknown" xml:space="preserve">
+    <value>이 버전 또는 드라이브에서는 BitLocker를 사용할 수 없습니다.</value>
+  </data>
+  <data name="CheckSecureBoot" xml:space="preserve">
+    <value>Secure Boot</value>
+  </data>
+  <data name="CheckSecureBootPassed" xml:space="preserve">
+    <value>Secure Boot는 신뢰할 수 없는 부트로더와 루트킷을 차단합니다.</value>
+  </data>
+  <data name="CheckSecureBootFailed" xml:space="preserve">
+    <value>Secure Boot가 꺼져 있습니다. UEFI 펌웨어 설정에서 켜세요.</value>
+  </data>
+  <data name="CheckSecureBootUnknown" xml:space="preserve">
+    <value>Secure Boot를 지원하지 않습니다(레거시 BIOS 부팅).</value>
+  </data>
+  <data name="CheckMemoryIntegrity" xml:space="preserve">
+    <value>메모리 무결성</value>
+  </data>
+  <data name="CheckMemoryIntegrityPassed" xml:space="preserve">
+    <value>코어 격리는 악성 드라이버로부터 커널을 보호합니다.</value>
+  </data>
+  <data name="CheckMemoryIntegrityFailed" xml:space="preserve">
+    <value>메모리 무결성이 꺼져 있습니다. 드라이버 호환성을 확인한 뒤 Windows 보안에서 켜세요. 게임 성능이 약간 낮아질 수 있습니다.</value>
+  </data>
+  <data name="CheckMemoryIntegrityUnknown" xml:space="preserve">
+    <value>메모리 무결성 상태를 읽을 수 없습니다.</value>
+  </data>
+  <data name="DefenderInactive" xml:space="preserve">
+    <value>Microsoft Defender가 활성 바이러스 백신이 아니므로 상태와 검사를 사용할 수 없습니다.</value>
+  </data>
+  <data name="RealTimeProtection" xml:space="preserve">
+    <value>실시간 보호</value>
+  </data>
+  <data name="TamperProtection" xml:space="preserve">
+    <value>변조 방지</value>
+  </data>
+  <data name="SignatureVersion" xml:space="preserve">
+    <value>정의 버전</value>
+  </data>
+  <data name="EngineVersion" xml:space="preserve">
+    <value>플랫폼 버전</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>켜짐</value>
+  </data>
+  <data name="Off" xml:space="preserve">
+    <value>꺼짐</value>
+  </data>
+  <data name="ProtectionAge" xml:space="preserve">
+    <value>보호 최신 상태</value>
+  </data>
+  <data name="AgeSignatures" xml:space="preserve">
+    <value>정의</value>
+  </data>
+  <data name="AgeQuickScan" xml:space="preserve">
+    <value>빠른 검사</value>
+  </data>
+  <data name="AgeFullScan" xml:space="preserve">
+    <value>전체 검사</value>
+  </data>
+  <data name="AgeDays" xml:space="preserve">
+    <value>{0}일 전</value>
+  </data>
+  <data name="AgeToday" xml:space="preserve">
+    <value>오늘</value>
+  </data>
+  <data name="AgeNever" xml:space="preserve">
+    <value>없음</value>
+  </data>
+  <data name="AgeRecommended" xml:space="preserve">
+    <value>권장: 최소 {0}일마다. 표시가 한계선입니다.</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>검사 및 업데이트</value>
+  </data>
+  <data name="QuickScan" xml:space="preserve">
+    <value>빠른 검사</value>
+  </data>
+  <data name="FullScan" xml:space="preserve">
+    <value>전체 검사</value>
+  </data>
+  <data name="OfflineScan" xml:space="preserve">
+    <value>오프라인 검사</value>
+  </data>
+  <data name="UpdateSignatures" xml:space="preserve">
+    <value>정의 업데이트</value>
+  </data>
+  <data name="ActionRunning" xml:space="preserve">
+    <value>{0} 진행 중… TweakHub를 계속 사용할 수 있습니다.</value>
+  </data>
+  <data name="ActionCompleted" xml:space="preserve">
+    <value>{0} 완료.</value>
+  </data>
+  <data name="ActionFailed" xml:space="preserve">
+    <value>{0} 실패: {1}</value>
+  </data>
+  <data name="OfflineConfirmTitle" xml:space="preserve">
+    <value>오프라인 검사를 위해 다시 시작할까요?</value>
+  </data>
+  <data name="OfflineConfirmMessage" xml:space="preserve">
+    <value>Microsoft Defender 오프라인은 PC를 즉시 다시 시작하고 Windows가 시작되기 전에 약 15분간 검사합니다. Windows 실행 중에 숨는 루트킷을 찾아냅니다. 먼저 작업을 저장하세요.</value>
+  </data>
+  <data name="SafetyScannerTitle" xml:space="preserve">
+    <value>Microsoft Safety Scanner</value>
+  </data>
+  <data name="SafetyScannerDescription" xml:space="preserve">
+    <value>Microsoft의 2차 진단입니다. TweakHub가 Microsoft에서 다운로드해 디지털 서명을 확인한 뒤 검색 전용 모드로 실행하므로 파일은 제거되지 않습니다.</value>
+  </data>
+  <data name="SafetyScannerRun" xml:space="preserve">
+    <value>다운로드 및 실행</value>
+  </data>
+  <data name="SafetyScannerDownloading" xml:space="preserve">
+    <value>Microsoft Safety Scanner 다운로드 중… {0}%</value>
+  </data>
+  <data name="SafetyScannerStarted" xml:space="preserve">
+    <value>Microsoft Safety Scanner를 검색 전용 모드로 시작했습니다. 해당 창에서 검사 유형을 선택하세요.</value>
+  </data>
+  <data name="SafetyScannerFailed" xml:space="preserve">
+    <value>Microsoft Safety Scanner를 시작할 수 없습니다: {0}</value>
+  </data>
+  <data name="SafetyScannerSignatureInvalid" xml:space="preserve">
+    <value>다운로드한 파일에 유효한 Microsoft 서명이 없어 삭제했습니다.</value>
+  </data>
+  <data name="Threats" xml:space="preserve">
+    <value>검색 기록</value>
+  </data>
+  <data name="NoThreats" xml:space="preserve">
+    <value>발견된 위협이 없습니다.</value>
+  </data>
+  <data name="OpenWindowsSecurity" xml:space="preserve">
+    <value>Windows 보안에서 열기</value>
+  </data>
+  <data name="SeverityLow" xml:space="preserve">
+    <value>낮음</value>
+  </data>
+  <data name="SeverityModerate" xml:space="preserve">
+    <value>보통</value>
+  </data>
+  <data name="SeverityHigh" xml:space="preserve">
+    <value>높음</value>
+  </data>
+  <data name="SeveritySevere" xml:space="preserve">
+    <value>심각</value>
+  </data>
+  <data name="FileDrop" xml:space="preserve">
+    <value>여기로 파일 끌어 놓기</value>
+  </data>
+  <data name="FileDropHint" xml:space="preserve">
+    <value>TweakHub가 로컬에서 해시를 계산하고 디지털 서명을 확인합니다. 아무것도 업로드하지 않습니다.</value>
+  </data>
+  <data name="Browse" xml:space="preserve">
+    <value>찾아보기…</value>
+  </data>
+  <data name="FileAnalyzing" xml:space="preserve">
+    <value>파일 분석 중…</value>
+  </data>
+  <data name="FileFailed" xml:space="preserve">
+    <value>파일을 분석할 수 없습니다: {0}</value>
+  </data>
+  <data name="FileNotAFile" xml:space="preserve">
+    <value>폴더가 아닌 파일 하나를 선택하세요.</value>
+  </data>
+  <data name="HashPrivacyNote" xml:space="preserve">
+    <value>검색은 SHA-256 해시만 담아 브라우저를 열며, 파일 자체는 업로드하지 않습니다.</value>
+  </data>
+  <data name="CopyHash" xml:space="preserve">
+    <value>복사</value>
+  </data>
+  <data name="SearchVirusTotal" xml:space="preserve">
+    <value>VirusTotal에서 검색</value>
+  </data>
+  <data name="SearchTriage" xml:space="preserve">
+    <value>Triage에서 검색</value>
+  </data>
+  <data name="CopyReport" xml:space="preserve">
+    <value>보고서 복사</value>
+  </data>
+  <data name="Signature" xml:space="preserve">
+    <value>디지털 서명</value>
+  </data>
+  <data name="SignatureValid" xml:space="preserve">
+    <value>유효하며 신뢰됨</value>
+  </data>
+  <data name="SignatureNotSigned" xml:space="preserve">
+    <value>서명 안 됨</value>
+  </data>
+  <data name="SignatureNotApplicable" xml:space="preserve">
+    <value>이 파일 형식에는 해당 없음</value>
+  </data>
+  <data name="SignatureUnknown" xml:space="preserve">
+    <value>확인할 수 없음</value>
+  </data>
+  <data name="SignatureInvalid" xml:space="preserve">
+    <value>유효하지 않음 ({0})</value>
+  </data>
+  <data name="Signer" xml:space="preserve">
+    <value>서명자</value>
+  </data>
+  <data name="Issuer" xml:space="preserve">
+    <value>발급자</value>
+  </data>
+  <data name="ValidUntil" xml:space="preserve">
+    <value>인증서 유효 기간</value>
+  </data>
+  <data name="Timestamp" xml:space="preserve">
+    <value>타임스탬프 발급자</value>
+  </data>
+  <data name="SignatureType" xml:space="preserve">
+    <value>서명 유형</value>
+  </data>
+  <data name="SignatureTypeEmbedded" xml:space="preserve">
+    <value>파일에 포함됨</value>
+  </data>
+  <data name="SignatureTypeCatalog" xml:space="preserve">
+    <value>Windows 카탈로그</value>
+  </data>
+  <data name="Company" xml:space="preserve">
+    <value>회사</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>제품</value>
+  </data>
+  <data name="FileDescription" xml:space="preserve">
+    <value>설명</value>
+  </data>
+  <data name="FileVersion" xml:space="preserve">
+    <value>버전</value>
+  </data>
+  <data name="OriginalName" xml:space="preserve">
+    <value>원래 파일 이름</value>
+  </data>
+  <data name="Size" xml:space="preserve">
+    <value>크기</value>
+  </data>
+  <data name="TabSystem" xml:space="preserve">
+    <value>시스템</value>
+  </data>
+  <data name="TabPrivacy" xml:space="preserve">
+    <value>개인정보 및 계정</value>
+  </data>
+  <data name="SystemDescription" xml:space="preserve">
+    <value>프로세스별 네트워크 연결과 각 프로그램의 디지털 서명.</value>
+  </data>
+  <data name="SystemScan" xml:space="preserve">
+    <value>검사</value>
+  </data>
+  <data name="SystemScanElevated" xml:space="preserve">
+    <value>관리자 권한으로 검사</value>
+  </data>
+  <data name="SystemScanElevatedHint" xml:space="preserve">
+    <value>시스템 프로세스와 권한이 상승된 프로세스의 파일 경로도 표시합니다.</value>
+  </data>
+  <data name="SystemScanning" xml:space="preserve">
+    <value>연결, 시작 항목, 서명 수집 중…</value>
+  </data>
+  <data name="SystemScannedPartial" xml:space="preserve">
+    <value>{0}에 검사했습니다. 시스템 프로세스 경로를 보려면 관리자 권한으로 검사해야 합니다.</value>
+  </data>
+  <data name="SystemScannedElevated" xml:space="preserve">
+    <value>{0}에 관리자 권한으로 검사했습니다.</value>
+  </data>
+  <data name="SystemScanFailed" xml:space="preserve">
+    <value>검사를 완료할 수 없습니다: {0}</value>
+  </data>
+  <data name="ExportReport" xml:space="preserve">
+    <value>보고서 내보내기</value>
+  </data>
+  <data name="ExportFailedTitle" xml:space="preserve">
+    <value>내보내기 실패</value>
+  </data>
+  <data name="TileEstablished" xml:space="preserve">
+    <value>활성 연결</value>
+  </data>
+  <data name="TileListening" xml:space="preserve">
+    <value>수신 대기 포트</value>
+  </data>
+  <data name="TileReview" xml:space="preserve">
+    <value>검토 대상</value>
+  </data>
+  <data name="ConnectionsTitle" xml:space="preserve">
+    <value>네트워크 연결</value>
+  </data>
+  <data name="TopProcesses" xml:space="preserve">
+    <value>연결이 가장 많은 프로세스</value>
+  </data>
+  <data name="ChartFilterHint" xml:space="preserve">
+    <value>막대를 선택하면 목록이 필터링되고, 다시 선택하면 해제됩니다.</value>
+  </data>
+  <data name="ChartEstablished" xml:space="preserve">
+    <value>활성 {0}개</value>
+  </data>
+  <data name="ChartListening" xml:space="preserve">
+    <value>수신 대기 {0}개</value>
+  </data>
+  <data name="FilterPlaceholder" xml:space="preserve">
+    <value>필터</value>
+  </data>
+  <data name="EstablishedOnly" xml:space="preserve">
+    <value>활성 항목만</value>
+  </data>
+  <data name="HideLoopback" xml:space="preserve">
+    <value>로컬(루프백) 숨기기</value>
+  </data>
+  <data name="ReviewOnly" xml:space="preserve">
+    <value>검토 대상만</value>
+  </data>
+  <data name="ColumnProcess" xml:space="preserve">
+    <value>프로세스</value>
+  </data>
+  <data name="ColumnProtocol" xml:space="preserve">
+    <value>프로토콜</value>
+  </data>
+  <data name="ColumnLocal" xml:space="preserve">
+    <value>로컬 주소</value>
+  </data>
+  <data name="ColumnRemote" xml:space="preserve">
+    <value>원격 주소</value>
+  </data>
+  <data name="ColumnState" xml:space="preserve">
+    <value>상태</value>
+  </data>
+  <data name="ColumnSigner" xml:space="preserve">
+    <value>게시자</value>
+  </data>
+  <data name="ColumnName" xml:space="preserve">
+    <value>이름</value>
+  </data>
+  <data name="ColumnType" xml:space="preserve">
+    <value>형식</value>
+  </data>
+  <data name="ColumnCommand" xml:space="preserve">
+    <value>명령</value>
+  </data>
+  <data name="StateListening" xml:space="preserve">
+    <value>수신 대기</value>
+  </data>
+  <data name="StateEstablished" xml:space="preserve">
+    <value>연결됨</value>
+  </data>
+  <data name="TrustUnsigned" xml:space="preserve">
+    <value>서명 안 됨</value>
+  </data>
+  <data name="TrustScriptHost" xml:space="preserve">
+    <value>스크립트 또는 호스트 프로그램</value>
+  </data>
+  <data name="TrustMissing" xml:space="preserve">
+    <value>파일을 찾을 수 없음</value>
+  </data>
+  <data name="TrustUnknown" xml:space="preserve">
+    <value>확인되지 않음</value>
+  </data>
+  <data name="OpenLocation" xml:space="preserve">
+    <value>파일 위치 열기</value>
+  </data>
+  <data name="AnalyzeFile" xml:space="preserve">
+    <value>파일 분석</value>
+  </data>
+  <data name="PathUnavailable" xml:space="preserve">
+    <value>파일 경로를 알 수 없습니다. 관리자 권한으로 검사해 보세요.</value>
+  </data>
+  <data name="StartupTitle" xml:space="preserve">
+    <value>시작 프로그램 및 지속성</value>
+  </data>
+  <data name="StartupRun" xml:space="preserve">
+    <value>레지스트리 Run</value>
+  </data>
+  <data name="StartupFolder" xml:space="preserve">
+    <value>시작 프로그램 폴더</value>
+  </data>
+  <data name="StartupTask" xml:space="preserve">
+    <value>예약된 작업</value>
+  </data>
+  <data name="StartupService" xml:space="preserve">
+    <value>서비스</value>
+  </data>
+  <data name="StartupWinlogon" xml:space="preserve">
+    <value>Winlogon</value>
+  </data>
+  <data name="PasswordTitle" xml:space="preserve">
+    <value>유출된 암호 확인</value>
+  </data>
+  <data name="PasswordDescription" xml:space="preserve">
+    <value>k-익명성으로 Have I Been Pwned 데이터베이스를 확인합니다. 암호의 SHA-1 해시 중 앞 5자만 전송하며 암호는 절대 보내지 않습니다.</value>
+  </data>
+  <data name="PasswordPlaceholder" xml:space="preserve">
+    <value>확인할 암호</value>
+  </data>
+  <data name="PasswordCheck" xml:space="preserve">
+    <value>확인</value>
+  </data>
+  <data name="PasswordSafe" xml:space="preserve">
+    <value>알려진 유출에서 발견되지 않았습니다. 한 계정에만 사용하고 길게 유지하세요.</value>
+  </data>
+  <data name="PasswordBreached" xml:space="preserve">
+    <value>데이터 유출에서 {0}회 발견되었습니다. 사용하는 모든 곳에서 변경하세요.</value>
+  </data>
+  <data name="NetworkFailed" xml:space="preserve">
+    <value>서비스에 연결할 수 없습니다: {0}</value>
+  </data>
+  <data name="DnsTitle" xml:space="preserve">
+    <value>필터링 DNS 및 Pi-hole</value>
+  </data>
+  <data name="DnsDescription" xml:space="preserve">
+    <value>연결된 모든 어댑터에서 맬웨어나 추적기를 차단하는 DNS 서비스 또는 본인의 Pi-hole을 사용합니다. 원래 구성은 저장되며 복원할 수 있습니다.</value>
+  </data>
+  <data name="DnsAutomatic" xml:space="preserve">
+    <value>자동 (DHCP)</value>
+  </data>
+  <data name="DnsQuad9" xml:space="preserve">
+    <value>Quad9 – 맬웨어 차단</value>
+  </data>
+  <data name="DnsCloudflareMalware" xml:space="preserve">
+    <value>Cloudflare – 맬웨어 차단</value>
+  </data>
+  <data name="DnsAdGuard" xml:space="preserve">
+    <value>AdGuard – 광고 및 추적기 차단</value>
+  </data>
+  <data name="DnsCustom" xml:space="preserve">
+    <value>Pi-hole 또는 사용자 지정 서버</value>
+  </data>
+  <data name="DnsCustomPlaceholder" xml:space="preserve">
+    <value>예: 192.168.1.2</value>
+  </data>
+  <data name="DnsTest" xml:space="preserve">
+    <value>테스트</value>
+  </data>
+  <data name="DnsApply" xml:space="preserve">
+    <value>적용</value>
+  </data>
+  <data name="DnsRestore" xml:space="preserve">
+    <value>원래대로 복원</value>
+  </data>
+  <data name="DnsTesting" xml:space="preserve">
+    <value>테스트 쿼리 보내는 중…</value>
+  </data>
+  <data name="DnsTestOk" xml:space="preserve">
+    <value>{0}이(가) 올바르게 응답합니다.</value>
+  </data>
+  <data name="DnsTestFailed" xml:space="preserve">
+    <value>{0}이(가) 응답하지 않았습니다. 주소와 포트 53에 연결할 수 있는지 확인하세요.</value>
+  </data>
+  <data name="DnsTestAutomatic" xml:space="preserve">
+    <value>‘자동’은 라우터가 제공하는 서버를 사용합니다.</value>
+  </data>
+  <data name="DnsInvalid" xml:space="preserve">
+    <value>쉼표로 구분해 올바른 IPv4 또는 IPv6 주소를 1~4개 입력하세요.</value>
+  </data>
+  <data name="DnsNoAdapters" xml:space="preserve">
+    <value>게이트웨이가 있는 연결된 네트워크 어댑터를 찾을 수 없습니다.</value>
+  </data>
+  <data name="DnsConfirmTitle" xml:space="preserve">
+    <value>DNS 서버를 변경할까요?</value>
+  </data>
+  <data name="DnsConfirmMessage" xml:space="preserve">
+    <value>어댑터: {0}
+새 DNS: {1}
+
+복원할 수 있도록 처음 변경할 때 현재 구성을 저장합니다.</value>
+  </data>
+  <data name="DnsPiholeNote" xml:space="preserve">
+    <value>라우터가 Pi-hole을 우회하는 IPv6 DNS 서버를 계속 배포할 수 있습니다. 먼저 서버를 테스트하세요. 서버에 연결할 수 없으면 복원할 때까지 웹사이트가 열리지 않습니다.</value>
+  </data>
+  <data name="DnsApplied" xml:space="preserve">
+    <value>DNS 서버를 업데이트하고 DNS 캐시를 비웠습니다.</value>
+  </data>
+  <data name="DnsRestored" xml:space="preserve">
+    <value>원래 DNS 구성을 복원했습니다.</value>
+  </data>
+  <data name="DnsAdapterChanged" xml:space="preserve">
+    <value>네트워크 어댑터가 변경되었습니다. 목록을 새로 고친 뒤 다시 시도하세요.</value>
+  </data>
+  <data name="DnsBackupUnusable" xml:space="preserve">
+    <value>저장된 DNS 설정과 일치하는 현재 어댑터가 없습니다. 백업은 유지됩니다.</value>
+  </data>
+  <data name="DnsRestorePartial" xml:space="preserve">
+    <value>사용 가능한 어댑터의 DNS를 복원했습니다. 나머지 기록은 백업에 보관됩니다.</value>
+  </data>
+  <data name="DnsFailed" xml:space="preserve">
+    <value>DNS 변경 실패: {0}</value>
+  </data>
+  <data name="AccountsTitle" xml:space="preserve">
+    <value>계정 삭제</value>
+  </data>
+  <data name="AccountsDescription" xml:space="preserve">
+    <value>JustDeleteMe 디렉터리(MIT)의 수백 개 서비스 계정 삭제 페이지 직접 링크. 목록은 요청할 때에만 GitHub에서 다운로드합니다.</value>
+  </data>
+  <data name="AccountsLoad" xml:space="preserve">
+    <value>목록 다운로드</value>
+  </data>
+  <data name="AccountsUpdate" xml:space="preserve">
+    <value>목록 업데이트</value>
+  </data>
+  <data name="AccountsDownloading" xml:space="preserve">
+    <value>JustDeleteMe 목록 다운로드 중…</value>
+  </data>
+  <data name="AccountsLoaded" xml:space="preserve">
+    <value>서비스 {0}개 사용 가능.</value>
+  </data>
+  <data name="AccountsInvalidData" xml:space="preserve">
+    <value>다운로드한 목록이 올바르지 않습니다.</value>
+  </data>
+  <data name="AccountsDifficulty" xml:space="preserve">
+    <value>삭제 난이도</value>
+  </data>
+  <data name="AccountsSearch" xml:space="preserve">
+    <value>서비스 또는 도메인 검색</value>
+  </data>
+  <data name="AccountsOpen" xml:space="preserve">
+    <value>삭제 페이지 열기</value>
+  </data>
+  <data name="AccountsMore" xml:space="preserve">
+    <value>결과가 {0}개 더 있습니다. 검색어를 좁혀 보세요.</value>
+  </data>
+  <data name="AccountsNone" xml:space="preserve">
+    <value>서비스를 찾을 수 없습니다.</value>
+  </data>
+  <data name="DifficultyEasy" xml:space="preserve">
+    <value>쉬움</value>
+  </data>
+  <data name="DifficultyMedium" xml:space="preserve">
+    <value>보통</value>
+  </data>
+  <data name="DifficultyHard" xml:space="preserve">
+    <value>어려움</value>
+  </data>
+  <data name="DifficultyImpossible" xml:space="preserve">
+    <value>불가능</value>
+  </data>
+  <data name="DifficultyUnknown" xml:space="preserve">
+    <value>알 수 없음</value>
+  </data>
+  <data name="MetadataTitle" xml:space="preserve">
+    <value>파일 메타데이터</value>
+  </data>
+  <data name="MetadataDescription" xml:space="preserve">
+    <value>사진과 문서에서 GPS 위치, 장치, 작성자, 소프트웨어가 드러날 수 있습니다. ExifTool은 이 메타데이터를 로컬에서 읽고 제거합니다.</value>
+  </data>
+  <data name="MetadataInstall" xml:space="preserve">
+    <value>ExifTool 설치</value>
+  </data>
+  <data name="MetadataInstallFailed" xml:space="preserve">
+    <value>winget으로 ExifTool을 설치할 수 없습니다.</value>
+  </data>
+  <data name="MetadataMissing" xml:space="preserve">
+    <value>ExifTool이 설치되어 있지 않습니다.</value>
+  </data>
+  <data name="MetadataPick" xml:space="preserve">
+    <value>파일 선택…</value>
+  </data>
+  <data name="MetadataRemove" xml:space="preserve">
+    <value>메타데이터 제거</value>
+  </data>
+  <data name="MetadataRemoveTitle" xml:space="preserve">
+    <value>모든 메타데이터를 제거할까요?</value>
+  </data>
+  <data name="MetadataRemoveMessage" xml:space="preserve">
+    <value>{0}에서 쓸 수 있는 모든 메타데이터를 제거합니다. ExifTool은 파일 옆에 접미사 _original이 붙은 원본 사본을 남깁니다.</value>
+  </data>
+  <data name="MetadataRemoved" xml:space="preserve">
+    <value>원본은 {0}(으)로 보관됩니다.</value>
+  </data>
+  <data name="MetadataSummary" xml:space="preserve">
+    <value>{0}: 태그 {1}개, 민감할 수 있는 태그 {2}개.</value>
+  </data>
+  <data name="MetadataFailed" xml:space="preserve">
+    <value>메타데이터를 처리할 수 없습니다: {0}</value>
+  </data>
+  <data name="MetadataSensitive" xml:space="preserve">
+    <value>위치, 신원, 장치가 드러날 수 있음</value>
+  </data>
+  <data name="MetadataGroup" xml:space="preserve">
+    <value>그룹</value>
+  </data>
+  <data name="MetadataTag" xml:space="preserve">
+    <value>태그</value>
+  </data>
+  <data name="MetadataValue" xml:space="preserve">
+    <value>값</value>
+  </data>
+  <data name="DnsIntercepted" xml:space="preserve">
+    <value>네트워크가 어떤 주소로 보낸 DNS 쿼리에도 응답합니다. 라우터, ISP 또는 VPN이 DNS를 가로채고 있습니다. 이 테스트로는 서버를 확인할 수 없으며, 가로채기를 끄기 전까지 DNS 변경이 효과가 없을 수 있습니다.</value>
+  </data>
+  <data name="StartupEnabled" xml:space="preserve">
+    <value>사용</value>
+  </data>
+  <data name="StartupDisabled" xml:space="preserve">
+    <value>사용 안 함</value>
+  </data>
+  <data name="StartupDisable" xml:space="preserve">
+    <value>사용 안 함</value>
+  </data>
+  <data name="StartupEnable" xml:space="preserve">
+    <value>사용</value>
+  </data>
+  <data name="StartupToggleFailedTitle" xml:space="preserve">
+    <value>시작 항목이 변경되지 않음</value>
+  </data>
+  <data name="SearchMalwareBazaar" xml:space="preserve">
+    <value>MalwareBazaar에서 검색</value>
+  </data>
+  <data name="CheckRemoteAddress" xml:space="preserve">
+    <value>AbuseIPDB에서 원격 IP 평판 확인(IP만 담아 브라우저를 엶)</value>
+  </data>
+  <data name="TabPolicies" xml:space="preserve">
+    <value>정책</value>
+  </data>
+  <data name="PoliciesTitle" xml:space="preserve">
+    <value>강제 그룹 정책</value>
+  </data>
+  <data name="PoliciesDescription" xml:space="preserve">
+    <value>HKLM 및 HKCU\SOFTWARE\Policies 아래의 값은 Windows 설정보다 우선하며, 다른 트윅 도구를 사용한 뒤 남아 있는 경우가 많습니다. 영역을 초기화하면 Windows가 다시 제어합니다. TweakHub는 값을 삭제하고 백업을 보관하며 실행 취소할 수 있습니다.</value>
+  </data>
+  <data name="PoliciesManagedWarning" xml:space="preserve">
+    <value>이 PC는 도메인에 가입했거나 조직(MDM)이 관리합니다. 다음 동기화 때 정책이 다시 적용됩니다. 관리자 없이 초기화하지 마세요.</value>
+  </data>
+  <data name="PoliciesCategorySummary" xml:space="preserve">
+    <value>값 {0}개 · {1}개 초기화 가능 · {2}개 실행 취소 가능</value>
+  </data>
+  <data name="PoliciesAllReset" xml:space="preserve">
+    <value>이 영역에 남은 값이 없습니다.</value>
+  </data>
+  <data name="PoliciesNone" xml:space="preserve">
+    <value>강제 적용된 정책이 없습니다. Windows가 자체 설정을 사용합니다.</value>
+  </data>
+  <data name="PoliciesSummary" xml:space="preserve">
+    <value>{1}개 영역에 값 {0}개. {2}개는 TweakHub가 설정하지 않았습니다.</value>
+  </data>
+  <data name="PoliciesReset" xml:space="preserve">
+    <value>초기화</value>
+  </data>
+  <data name="PoliciesResetTitle" xml:space="preserve">
+    <value>정책 초기화</value>
+  </data>
+  <data name="PoliciesResetConfirm" xml:space="preserve">
+    <value>{0}: Windows가 기본값을 사용하도록 이 값 {1}개를 삭제합니다. 백업이 보관되며 ‘실행 취소’로 되돌릴 수 있습니다.
+
+{2}</value>
+  </data>
+  <data name="PoliciesFailed" xml:space="preserve">
+    <value>일부 값을 변경하지 못했습니다(관리자 확인 요청을 거절했나요?). 중간 상태로 남은 것은 없습니다. 변경된 값은 되돌렸습니다.</value>
+  </data>
+  <data name="PoliciesOwnedNote" xml:space="preserve">
+    <value>[TweakHub]로 표시된 값은 TweakHub 트윅의 것이므로 여기서 초기화하지 않습니다. ‘레지스트리 트윅’에서 되돌리세요.</value>
+  </data>
+  <data name="PoliciesShowValues" xml:space="preserve">
+    <value>이 영역의 값 표시</value>
+  </data>
+  <data name="StartupPageTitle" xml:space="preserve">
+    <value>시작 프로그램</value>
+  </data>
+  <data name="StartupPageDescription" xml:space="preserve">
+    <value>Windows 시작이나 로그인 때 실행되는 모든 항목: Run 키, 시작 프로그램 폴더, 예약된 작업, 서비스, 드라이버, 탐색기 확장, 하이재킹 지점, WMI 구독. 삭제한 항목은 먼저 백업되며 복원할 수 있습니다.</value>
+  </data>
+  <data name="StartupMovedDescription" xml:space="preserve">
+    <value>시작 항목, 예약된 작업, 서비스는 전용 페이지에서 사용 안 함, 삭제, 복원을 할 수 있습니다.</value>
+  </data>
+  <data name="StartupOpenPage" xml:space="preserve">
+    <value>‘시작 프로그램’ 열기</value>
+  </data>
+  <data name="StartupScanElevatedHint" xml:space="preserve">
+    <value>관리자만 읽을 수 있는 작업, 소비자, 키도 나열합니다.</value>
+  </data>
+  <data name="StartupScannedPartial" xml:space="preserve">
+    <value>{0}에 검사했습니다. 일부 작업과 WMI 구독은 관리자 권한으로 검사해야 합니다.</value>
+  </data>
+  <data name="StartupPolicyRun" xml:space="preserve">
+    <value>Run (정책)</value>
+  </data>
+  <data name="StartupActiveSetup" xml:space="preserve">
+    <value>Active Setup</value>
+  </data>
+  <data name="StartupDriver" xml:space="preserve">
+    <value>드라이버</value>
+  </data>
+  <data name="StartupShellEx" xml:space="preserve">
+    <value>탐색기 확장</value>
+  </data>
+  <data name="StartupIfeo" xml:space="preserve">
+    <value>디버거 (IFEO)</value>
+  </data>
+  <data name="StartupAppInit" xml:space="preserve">
+    <value>AppInit DLL</value>
+  </data>
+  <data name="StartupWmi" xml:space="preserve">
+    <value>WMI 구독</value>
+  </data>
+  <data name="StartupCategoryAll" xml:space="preserve">
+    <value>전체</value>
+  </data>
+  <data name="StartupCategoryLogon" xml:space="preserve">
+    <value>로그온</value>
+  </data>
+  <data name="StartupCategoryTasks" xml:space="preserve">
+    <value>예약된 작업</value>
+  </data>
+  <data name="StartupCategoryServices" xml:space="preserve">
+    <value>서비스</value>
+  </data>
+  <data name="StartupCategoryDrivers" xml:space="preserve">
+    <value>드라이버</value>
+  </data>
+  <data name="StartupCategoryExplorer" xml:space="preserve">
+    <value>탐색기</value>
+  </data>
+  <data name="StartupCategoryHijacks" xml:space="preserve">
+    <value>하이재킹</value>
+  </data>
+  <data name="StartupCategoryWmi" xml:space="preserve">
+    <value>WMI</value>
+  </data>
+  <data name="TriggerEvent" xml:space="preserve">
+    <value>이벤트</value>
+  </data>
+  <data name="TriggerTime" xml:space="preserve">
+    <value>한 번</value>
+  </data>
+  <data name="TriggerDaily" xml:space="preserve">
+    <value>매일</value>
+  </data>
+  <data name="TriggerWeekly" xml:space="preserve">
+    <value>매주</value>
+  </data>
+  <data name="TriggerMonthly" xml:space="preserve">
+    <value>매월</value>
+  </data>
+  <data name="TriggerIdle" xml:space="preserve">
+    <value>유휴 상태</value>
+  </data>
+  <data name="TriggerRegistration" xml:space="preserve">
+    <value>만들 때</value>
+  </data>
+  <data name="TriggerBoot" xml:space="preserve">
+    <value>시작할 때</value>
+  </data>
+  <data name="TriggerLogon" xml:space="preserve">
+    <value>로그온할 때</value>
+  </data>
+  <data name="TriggerSessionState" xml:space="preserve">
+    <value>잠금/잠금 해제</value>
+  </data>
+  <data name="TriggerOther" xml:space="preserve">
+    <value>기타</value>
+  </data>
+  <data name="ColumnCategory" xml:space="preserve">
+    <value>범주</value>
+  </data>
+  <data name="ColumnImage" xml:space="preserve">
+    <value>이미지 경로</value>
+  </data>
+  <data name="ColumnLocation" xml:space="preserve">
+    <value>위치</value>
+  </data>
+  <data name="ColumnTrigger" xml:space="preserve">
+    <value>트리거</value>
+  </data>
+  <data name="ColumnUser" xml:space="preserve">
+    <value>사용자</value>
+  </data>
+  <data name="ColumnLastRun" xml:space="preserve">
+    <value>마지막 실행</value>
+  </data>
+  <data name="ColumnNextRun" xml:space="preserve">
+    <value>다음 실행</value>
+  </data>
+  <data name="ColumnFileDate" xml:space="preserve">
+    <value>파일 날짜</value>
+  </data>
+  <data name="ColumnDeleted" xml:space="preserve">
+    <value>삭제됨</value>
+  </data>
+  <data name="StartupHideMicrosoft" xml:space="preserve">
+    <value>Microsoft 및 Windows 항목 숨기기</value>
+  </data>
+  <data name="StartupUnsignedOnly" xml:space="preserve">
+    <value>서명 안 된 항목만</value>
+  </data>
+  <data name="StartupMissingOnly" xml:space="preserve">
+    <value>파일이 없는 항목만</value>
+  </data>
+  <data name="StartupFileMissing" xml:space="preserve">
+    <value>파일 없음</value>
+  </data>
+  <data name="StartupFileMissingHint" xml:space="preserve">
+    <value>프로그램이 더 이상 없습니다. 남은 항목이므로 안전하게 삭제할 수 있습니다.</value>
+  </data>
+  <data name="StartupDelete" xml:space="preserve">
+    <value>삭제</value>
+  </data>
+  <data name="StartupDeleteTitle" xml:space="preserve">
+    <value>시작 항목 삭제</value>
+  </data>
+  <data name="StartupDeleteConfirm" xml:space="preserve">
+    <value>"{0}"을(를) 삭제할까요? 먼저 백업을 저장하며 ‘삭제된 항목’에서 복원할 수 있습니다.</value>
+  </data>
+  <data name="StartupDeleteServiceConfirm" xml:space="preserve">
+    <value>"{0}" 서비스를 삭제할까요? 보통은 사용 안 함으로 충분합니다. 실행 중이면 먼저 중지하지만, 실행 중인 다른 서비스가 의존하는 경우에는 중지하지 않습니다. 레지스트리 키의 백업을 먼저 저장하며, 복원한 서비스는 다시 시작한 후 돌아옵니다.</value>
+  </data>
+  <data name="StartupDeleteFailedTitle" xml:space="preserve">
+    <value>항목이 삭제되지 않음</value>
+  </data>
+  <data name="StartupDeleted" xml:space="preserve">
+    <value>"{0}"을(를) 삭제했습니다. 백업은 ‘삭제된 항목’에 있습니다.</value>
+  </data>
+  <data name="StartupBackupsTitle" xml:space="preserve">
+    <value>삭제된 항목 ({0})</value>
+  </data>
+  <data name="StartupRestore" xml:space="preserve">
+    <value>복원</value>
+  </data>
+  <data name="StartupRestoreFailedTitle" xml:space="preserve">
+    <value>항목이 복원되지 않음</value>
+  </data>
+  <data name="StartupRestored" xml:space="preserve">
+    <value>"{0}"을(를) 복원했습니다. 목록에서 보려면 다시 검사하세요.</value>
+  </data>
+  <data name="StartupRestoredService" xml:space="preserve">
+    <value>"{0}"을(를) 복원했습니다. 서비스는 다시 시작한 후 돌아옵니다. 다시 검사해 확인하세요.</value>
+  </data>
+  <data name="StartupJumpToEntry" xml:space="preserve">
+    <value>위치 열기(레지스트리, 폴더 또는 작업 스케줄러)</value>
+  </data>
+  <data name="StartupFileProperties" xml:space="preserve">
+    <value>파일 속성</value>
+  </data>
+  <data name="StartupProtectedDriver" xml:space="preserve">
+    <value>드라이버는 여기에서 읽기 전용입니다.</value>
+  </data>
+  <data name="StartupProtectedWinlogon" xml:space="preserve">
+    <value>로그온 셸을 제거하면 Windows에 바탕 화면이 없어질 수 있습니다. 레지스트리 편집기에서 값을 수정하세요.</value>
+  </data>
+  <data name="StartupProtectedWindows" xml:space="preserve">
+    <value>Windows의 일부이므로 삭제할 수 없습니다.</value>
+  </data>
+  <data name="StartupProtectedWindowsService" xml:space="preserve">
+    <value>Windows 서비스입니다. 선택적 서비스는 ‘보안 → 서비스’에서 관리하세요.</value>
+  </data>
+  <data name="DeviceGuardDetail" xml:space="preserve">
+    <value>VBS: {0} · 메모리 무결성 구성: {1} · 정책: {2}</value>
+  </data>
+  <data name="DeviceGuardNotRunning" xml:space="preserve">
+    <value>구성됨, 중지됨</value>
+  </data>
+  <data name="DeviceGuardLocked" xml:space="preserve">
+    <value>UEFI 잠금으로 켜짐</value>
+  </data>
+  <data name="DeviceGuardUnlocked" xml:space="preserve">
+    <value>UEFI 잠금 없이 켜짐</value>
+  </data>
+  <data name="CheckStatusPassed" xml:space="preserve"><value>통과</value></data>
+  <data name="CheckStatusFailed" xml:space="preserve"><value>주의 필요</value></data>
+  <data name="CheckStatusUnknown" xml:space="preserve"><value>상태를 알 수 없음</value></data>
+  <data name="ProtectionChecksTitle" xml:space="preserve"><value>보호 검사</value></data>
+  <data name="TabOutbound" xml:space="preserve">
+    <value>아웃바운드</value>
+  </data>
+  <data name="OutboundTitle" xml:space="preserve">
+    <value>아웃바운드 연결 차단</value>
+  </data>
+  <data name="OutboundDescription" xml:space="preserve">
+    <value>고급 선택 기능입니다. Windows 방화벽이 Windows 필수 요소와 허용한 앱을 제외한 모든 아웃바운드 연결을 차단합니다. 정보 탈취 악성코드 같은 알 수 없는 프로그램이 데이터를 직접 보내는 것을 막을 수 있습니다. Windows는 앱을 차단할 때 알리지 않으니 ‘최근 차단됨’을 확인하세요.</value>
+  </data>
+  <data name="OutboundLimits" xml:space="preserve">
+    <value>한계: 모든 맬웨어를 막지는 못합니다. 관리자 권한으로 실행되는 맬웨어는 방화벽을 바꿀 수 있고, 허용된 앱(브라우저, 스크립트 호스트)을 통해 실행되는 코드는 통과하며, DNS는 계속 허용되고, 기존 허용 규칙은 유지되며, 로컬에서의 도난이나 손상은 막지 못합니다. 원격 액세스와 VPN 도구는 허용하지 않으면 연결이 끊깁니다.</value>
+  </data>
+  <data name="OutboundStatusOn" xml:space="preserve">
+    <value>상태: 아웃바운드 연결이 차단되어 있습니다.</value>
+  </data>
+  <data name="OutboundStatusPending" xml:space="preserve">
+    <value>상태: 차단됨, 확인을 기다리는 중. 확인하지 않으면 자동으로 되돌립니다.</value>
+  </data>
+  <data name="OutboundStatusOff" xml:space="preserve">
+    <value>상태: 꺼짐(Windows 기본값).</value>
+  </data>
+  <data name="OutboundEnable" xml:space="preserve">
+    <value>켜기</value>
+  </data>
+  <data name="OutboundDisable" xml:space="preserve">
+    <value>끄고 복원</value>
+  </data>
+  <data name="OutboundAllowedTitle" xml:space="preserve">
+    <value>허용된 앱</value>
+  </data>
+  <data name="OutboundEssentials" xml:space="preserve">
+    <value>항상 허용: Windows 업데이트, 배달 최적화, Windows 시간, Microsoft Defender처럼 시스템 계정(SYSTEM, Local Service, Network Service)으로 실행되는 Windows 서비스. 관리자 권한이 없는 맬웨어를 포함해 사용자 계정으로 실행되는 프로그램은 여기에 허용 규칙이 필요합니다. DNS와 DHCP는 Windows 기본 제공 규칙을 사용합니다.</value>
+  </data>
+  <data name="OutboundAddApp" xml:space="preserve">
+    <value>앱 추가…</value>
+  </data>
+  <data name="OutboundRemove" xml:space="preserve">
+    <value>제거</value>
+  </data>
+  <data name="OutboundBlockedTitle" xml:space="preserve">
+    <value>최근 차단됨</value>
+  </data>
+  <data name="OutboundBlockedDescription" xml:space="preserve">
+    <value>지난 1시간 동안 차단된 아웃바운드 연결(보안 이벤트 5157). 자동으로 허용되는 것은 없습니다.</value>
+  </data>
+  <data name="OutboundBlockedLoad" xml:space="preserve">
+    <value>불러오기 (관리자)</value>
+  </data>
+  <data name="OutboundBlockedNone" xml:space="preserve">
+    <value>지난 1시간 동안 차단된 아웃바운드 연결이 없습니다.</value>
+  </data>
+  <data name="OutboundBlockedDetails" xml:space="preserve">
+    <value>차단된 연결 {0}건, 마지막 대상 {1}</value>
+  </data>
+  <data name="OutboundAllow" xml:space="preserve">
+    <value>허용</value>
+  </data>
+  <data name="OutboundEnableConfirm" xml:space="preserve">
+    <value>Windows 방화벽이 Windows 필수 요소와 허용한 앱을 제외하고 모든 네트워크의 아웃바운드 연결을 차단합니다. 브라우저와 다른 앱은 허용하기 전까지 인터넷에 접속할 수 없습니다.
+
+켠 후 60초 안에 확인하지 않으면 자동으로 되돌립니다. 켤까요?</value>
+  </data>
+  <data name="OutboundKeepTitle" xml:space="preserve">
+    <value>이 설정을 유지할까요?</value>
+  </data>
+  <data name="OutboundKeepMessage" xml:space="preserve">
+    <value>이제 아웃바운드 연결이 차단됩니다. ‘유지’를 선택하지 않으면 TweakHub가 닫혀 있어도 {0}에 Windows 방화벽이 이전 설정으로 돌아갑니다.</value>
+  </data>
+  <data name="OutboundKeep" xml:space="preserve">
+    <value>유지</value>
+  </data>
+  <data name="OutboundRevert" xml:space="preserve">
+    <value>지금 되돌리기</value>
+  </data>
+  <data name="OutboundAlreadyReverted" xml:space="preserve">
+    <value>예약된 되돌리기가 이미 실행되었습니다. 아웃바운드 연결이 다시 허용됩니다.</value>
+  </data>
+  <data name="OutboundExeFilter" xml:space="preserve">
+    <value>프로그램 (*.exe)|*.exe</value>
+  </data>
+  <data name="OutboundAllowConfirm" xml:space="preserve">
+    <value>이 프로그램의 인터넷 연결을 허용할까요?
+
+{0}</value>
+  </data>
+  <data name="OutboundWarnScriptHost" xml:space="preserve">
+    <value>경고: 스크립트 호스트와 시스템 호스트는 다른 코드를 실행합니다. 이를 허용하면 스크립트와 맬웨어가 이를 통해 연결할 수 있습니다.</value>
+  </data>
+  <data name="OutboundWarnUnsigned" xml:space="preserve">
+    <value>경고: 이 프로그램은 사용자 계정이 쓸 수 있는 폴더에 있고 유효한 서명이 없습니다. 맬웨어가 바꿔치기할 수 있습니다.</value>
+  </data>
+  <data name="OutboundWarnVersioned" xml:space="preserve">
+    <value>경고: 이 경로에는 버전 번호가 있습니다. 앱이 업데이트되면 규칙이 더 이상 일치하지 않습니다.</value>
+  </data>
+  <data name="OutboundRefuseOff" xml:space="preserve">
+    <value>켤 수 없음: 하나 이상의 네트워크 프로필에서 Windows 방화벽이 꺼져 있습니다.</value>
+  </data>
+  <data name="OutboundRefuseLocalRules" xml:space="preserve">
+    <value>켤 수 없음: 정책 때문에 Windows 방화벽이 로컬 규칙을 무시하므로 허용 규칙이 적용되지 않습니다.</value>
+  </data>
+  <data name="OutboundRefusePolicy" xml:space="preserve">
+    <value>켤 수 없음: 이 PC의 Windows 방화벽은 그룹 정책으로 관리됩니다.</value>
+  </data>
+  <data name="OutboundRefuseThirdParty" xml:space="preserve">
+    <value>켤 수 없음: 다른 방화벽이 등록되어 있습니다({0}). 방화벽 관리자는 한 번에 하나만 사용하세요.</value>
+  </data>
+  <data name="OutboundAlreadyBlocked" xml:space="preserve">
+    <value>다른 설정이 이미 아웃바운드 연결을 차단하고 있습니다. TweakHub는 직접 설정하지 않은 차단을 넘겨받지 않습니다.</value>
+  </data>
+  <data name="OutboundOnlyLocalExe" xml:space="preserve">
+    <value>로컬 드라이브의 프로그램 파일(.exe)을 선택하세요.</value>
+  </data>
+  <data name="TabBrowsers" xml:space="preserve">
+    <value>브라우저</value>
+  </data>
+  <data name="BrowsersTitle" xml:space="preserve">
+    <value>브라우저 강화</value>
+  </data>
+  <data name="BrowsersDescription" xml:space="preserve">
+    <value>이 PC의 브라우저를 위한 권장 확장 프로그램과 설정.
+• 모든 변경은 백업되며 여기에서 실행 취소할 수 있습니다.
+• 브라우저를 다시 시작해야 하는 변경 옆에는 다시 시작 아이콘이 표시됩니다.</value>
+  </data>
+  <data name="BrowsersNone" xml:space="preserve">
+    <value>Chromium 브라우저(Chrome, Edge, Brave, Vivaldi, Chromium)를 찾을 수 없습니다.</value>
+  </data>
+  <data name="BrowsersExtensionsNote" xml:space="preserve">
+    <value>‘설치’는 브라우저 스토어의 확장 프로그램을 추가하고 켜진 상태로 유지합니다. 브라우저에는 “조직에서 관리”가 표시됩니다. ‘사용 안 함’은 브라우저 정책으로 끕니다. ‘제거’는 TweakHub가 설치한 것을 제거하며, 그 밖의 것은 브라우저로 안내합니다.</value>
+  </data>
+  <data name="BrowserExtInstall" xml:space="preserve">
+    <value>설치</value>
+  </data>
+  <data name="BrowserExtStore" xml:space="preserve">
+    <value>스토어 페이지</value>
+  </data>
+  <data name="BrowserExtProject" xml:space="preserve">
+    <value>프로젝트 페이지</value>
+  </data>
+  <data name="BrowserExtByTweakHub" xml:space="preserve">
+    <value>TweakHub가 설치함</value>
+  </data>
+  <data name="BrowserExtElsewhere" xml:space="preserve">
+    <value>다른 정책이 설치함</value>
+  </data>
+  <data name="BrowserManualInstall" xml:space="preserve">
+    <value>이 브라우저는 Chrome 웹 스토어 업데이터를 사용할 수 없습니다. 프로젝트 페이지에서 확장 프로그램을 직접 설치하세요.</value>
+  </data>
+  <data name="BrowserInstallConfirm" xml:space="preserve">
+    <value>{1}에 {0}을(를) 설치할까요?
+
+TweakHub가 다음 정책 값을 추가합니다:
+{2}
+
+브라우저에 “조직에서 관리”가 표시되고 다음 시작 때 확장 프로그램이 설치됩니다. 되돌리려면 여기에서 제거하세요.</value>
+  </data>
+  <data name="BrowserRemoveConfirm" xml:space="preserve">
+    <value>{1}에서 {0}을(를) 제거할까요? TweakHub가 추가한 정책 값을 삭제하며, 브라우저는 다음 시작 때 확장 프로그램을 제거합니다.</value>
+  </data>
+  <data name="BrowserActionFailed" xml:space="preserve">
+    <value>변경이 적용되지 않았습니다. 관리자 확인 요청이 취소되었거나 값이 TweakHub 밖에서 변경되었을 수 있습니다.</value>
+  </data>
+  <data name="BrowserPoliciesTitle" xml:space="preserve">
+    <value>브라우저 정책</value>
+  </data>
+  <data name="BrowserPolicyApplied" xml:space="preserve">
+    <value>적용됨</value>
+  </data>
+  <data name="BrowserPolicyNotApplied" xml:space="preserve">
+    <value>적용 안 됨</value>
+  </data>
+  <data name="BrowserPolicyPartial" xml:space="preserve">
+    <value>일부 적용됨</value>
+  </data>
+  <data name="BrowserPolicyConfirm" xml:space="preserve">
+    <value>{0}
+
+다음 값을 기록합니다. 적용하려면 브라우저를 다시 시작하세요.
+{1}</value>
+  </data>
+  <data name="BrowserSettingsTitle" xml:space="preserve">
+    <value>설정</value>
+  </data>
+  <data name="BrowserSettingsDescription" xml:space="preserve">
+    <value>설정을 하나씩 켜고 끄거나 프리셋에서 시작하세요. 행의 세부 정보를 열면 기능을 볼 수 있습니다.
+직접 프리셋을 만들려면 설정과 확장 프로그램에 별표를 표시하거나, ‘선택 저장’으로 이미 켜진 항목을 추가하세요. ‘적용’은 프로필을 가져온 새 PC에서도 클릭 한 번으로 모두 켭니다. ‘모두 복원’은 설정을 되돌리며, 확장 프로그램에는 별도의 ‘제거’ 버튼이 있습니다.</value>
+  </data>
+  <data name="BrowserPresetLabel" xml:space="preserve">
+    <value>프리셋은 아래 설정과 확장 프로그램에 적용됩니다. 현재: {0}</value>
+  </data>
+  <data name="BrowserPreset_privacy" xml:space="preserve">
+    <value>개인정보</value>
+  </data>
+  <data name="BrowserPreset_performance" xml:space="preserve">
+    <value>성능</value>
+  </data>
+  <data name="BrowserPreset_security" xml:space="preserve">
+    <value>보안</value>
+  </data>
+  <data name="BrowserPresetCustom" xml:space="preserve">
+    <value>사용자 지정</value>
+  </data>
+  <data name="BrowserPresetNone" xml:space="preserve">
+    <value>없음</value>
+  </data>
+  <data name="BrowserRestoreAll" xml:space="preserve">
+    <value>모두 복원</value>
+  </data>
+  <data name="BrowserCategory_privacy" xml:space="preserve">
+    <value>개인정보</value>
+  </data>
+  <data name="BrowserCategory_ai" xml:space="preserve">
+    <value>인공 지능</value>
+  </data>
+  <data name="BrowserCategory_performance" xml:space="preserve">
+    <value>성능</value>
+  </data>
+  <data name="BrowserCategory_security" xml:space="preserve">
+    <value>보안</value>
+  </data>
+  <data name="BrowserSettingApplyConfirm" xml:space="preserve">
+    <value>{0}
+
+다음과 같이 변경하며, 복원할 수 있도록 원래 값을 저장합니다:
+{1}</value>
+  </data>
+  <data name="BrowserSettingRestoreConfirm" xml:space="preserve">
+    <value>{0}
+
+TweakHub가 변경한 값을 원래대로 되돌립니다. 다른 곳에서 설정한 값은 그대로 둡니다.
+{1}</value>
+  </data>
+  <data name="BrowserFlagPreview" xml:space="preserve">
+    <value>플래그 {0} = Enabled ({1})</value>
+  </data>
+  <data name="BrowserCloseFirst" xml:space="preserve">
+    <value>{0}을(를) 닫고 다시 시도하세요. 브라우저는 종료할 때 설정 파일을 다시 씁니다.</value>
+  </data>
+  <data name="BrowserLegacyDescription" xml:space="preserve">
+    <value>TweakHub 1.10 또는 1.11에서 적용한 그룹입니다. 여기에서 복원하거나, 같은 값을 다루는 위의 개별 설정을 끄세요.</value>
+  </data>
+  <data name="BrowserOpenPolicies" xml:space="preserve">
+    <value>정책 페이지</value>
+  </data>
+  <data name="BrowserOpenFlags" xml:space="preserve">
+    <value>플래그 페이지</value>
+  </data>
+  <data name="BrowserSetting_third_party_cookies" xml:space="preserve">
+    <value>타사 쿠키 차단</value>
+  </data>
+  <data name="BrowserSetting_third_party_cookies_Desc" xml:space="preserve">
+    <value>다른 도메인이 설정한 쿠키로 사이트가 사용자를 추적할 수 없습니다. 다른 사이트에서 삽입된 일부 로그인이 작동하지 않을 수 있습니다.</value>
+  </data>
+  <data name="BrowserSetting_url_data_collection" xml:space="preserve">
+    <value>방문한 URL의 익명 수집 안 함</value>
+  </data>
+  <data name="BrowserSetting_url_data_collection_Desc" xml:space="preserve">
+    <value>Chrome 기반 브라우저가 검색 및 탐색 개선용으로 방문한 페이지 주소를 보내지 않습니다.</value>
+  </data>
+  <data name="BrowserSetting_domain_reliability" xml:space="preserve">
+    <value>Domain Reliability 보고 안 함</value>
+  </data>
+  <data name="BrowserSetting_domain_reliability_Desc" xml:space="preserve">
+    <value>방문한 사이트의 네트워크 오류를 Google에 보고하는 숨은 서비스입니다. 브라우저 설정으로는 끌 수 없습니다.</value>
+  </data>
+  <data name="BrowserSetting_cloud_spellcheck" xml:space="preserve">
+    <value>이 PC에서만 맞춤법 검사</value>
+  </data>
+  <data name="BrowserSetting_cloud_spellcheck_Desc" xml:space="preserve">
+    <value>입력한 텍스트를 Google 맞춤법 서비스로 더 이상 보내지 않습니다. 기본 제공 사전은 계속 작동합니다.</value>
+  </data>
+  <data name="BrowserSetting_feedback_surveys" xml:space="preserve">
+    <value>피드백 설문 안 함</value>
+  </data>
+  <data name="BrowserSetting_feedback_surveys_Desc" xml:space="preserve">
+    <value>Chrome이 세이프 브라우징 설문을 포함한 브라우저 내 설문을 표시하지 않습니다.</value>
+  </data>
+  <data name="BrowserSetting_error_page_service" xml:space="preserve">
+    <value>웹 서비스 없는 오류 페이지</value>
+  </data>
+  <data name="BrowserSetting_error_page_service_Desc" xml:space="preserve">
+    <value>페이지가 열리지 않을 때 비슷한 페이지를 제안하려고 주소를 Google이나 Microsoft에 보내지 않습니다.</value>
+  </data>
+  <data name="BrowserSetting_browser_telemetry" xml:space="preserve">
+    <value>브라우저 원격 분석 끄기</value>
+  </data>
+  <data name="BrowserSetting_browser_telemetry_Desc" xml:space="preserve">
+    <value>Brave의 사용 통계(P3A, stats ping), Edge의 진단 데이터, Firefox의 원격 분석과 연구를 끕니다. 관리되지 않는 PC에서 Chrome은 이 정책을 거부합니다.</value>
+  </data>
+  <data name="BrowserSetting_network_prediction" xml:space="preserve">
+    <value>페이지 미리 로드 안 함</value>
+  </data>
+  <data name="BrowserSetting_network_prediction_Desc" xml:space="preserve">
+    <value>클릭하기 전에 브라우저가 페이지를 로드하거나 주소를 조회하지 않습니다. 열지 않는 사이트로 가는 데이터가 줄지만 클릭이 약간 느리게 느껴질 수 있습니다.</value>
+  </data>
+  <data name="BrowserSetting_webrtc_local_ip" xml:space="preserve">
+    <value>WebRTC로 로컬 IP 노출 안 함</value>
+  </data>
+  <data name="BrowserSetting_webrtc_local_ip_Desc" xml:space="preserve">
+    <value>WebRTC를 사용하는 웹사이트(영상 통화)는 홈 네트워크 주소가 아닌 공용 주소만 볼 수 있습니다.</value>
+  </data>
+  <data name="BrowserSetting_search_suggestions" xml:space="preserve">
+    <value>입력 중 검색 추천 안 함</value>
+  </data>
+  <data name="BrowserSetting_search_suggestions_Desc" xml:space="preserve">
+    <value>Enter를 누르기 전에는 주소 표시줄에 입력한 내용을 검색 엔진에 보내지 않습니다.</value>
+  </data>
+  <data name="BrowserSetting_chrome_variations" xml:space="preserve">
+    <value>Google 실험: 중요 수정만</value>
+  </data>
+  <data name="BrowserSetting_chrome_variations_Desc" xml:space="preserve">
+    <value>Chrome이 Google이 사용자에게 진행하는 필드 테스트에 참여하지 않지만, 같은 방식으로 배포되는 중요 수정은 계속 받습니다.</value>
+  </data>
+  <data name="BrowserSetting_edge_personalization" xml:space="preserve">
+    <value>Edge: 개인 맞춤 보고 안 함</value>
+  </data>
+  <data name="BrowserSetting_edge_personalization_Desc" xml:space="preserve">
+    <value>Edge가 광고, 뉴스, 기타 서비스를 개인 맞춤하려고 탐색 데이터를 Microsoft에 보내지 않습니다.</value>
+  </data>
+  <data name="BrowserSetting_edge_shopping" xml:space="preserve">
+    <value>Edge: 쇼핑 도우미 안 함</value>
+  </data>
+  <data name="BrowserSetting_edge_shopping_Desc" xml:space="preserve">
+    <value>쇼핑 중 가격 비교, 쿠폰, 캐시백 제안을 표시하지 않습니다.</value>
+  </data>
+  <data name="BrowserSetting_edge_recommendations" xml:space="preserve">
+    <value>Edge: 추천, Spotlight, Rewards 안 함</value>
+  </data>
+  <data name="BrowserSetting_edge_recommendations_Desc" xml:space="preserve">
+    <value>Microsoft의 브라우저 내 홍보, Spotlight 제안, Microsoft Rewards 버튼을 숨깁니다.</value>
+  </data>
+  <data name="BrowserSetting_edge_tracking_strict" xml:space="preserve">
+    <value>Edge: 엄격한 추적 방지</value>
+  </data>
+  <data name="BrowserSetting_edge_tracking_strict_Desc" xml:space="preserve">
+    <value>여러 사이트의 추적기를 대부분 차단합니다. 사이트를 허용하기 전에는 일부 페이지, 동영상, 로그인이 작동하지 않을 수 있습니다.</value>
+  </data>
+  <data name="BrowserSetting_firefox_tracking_protection" xml:space="preserve">
+    <value>Firefox: 암호화폐 채굴기·지문 인식까지 추적 방지</value>
+  </data>
+  <data name="BrowserSetting_firefox_tracking_protection_Desc" xml:space="preserve">
+    <value>Firefox 추적 방지를 켜고 암호화폐 채굴 및 지문 인식 스크립트도 차단합니다.</value>
+  </data>
+  <data name="BrowserSetting_firefox_messaging" xml:space="preserve">
+    <value>Firefox: 추천 및 온보딩 안 함</value>
+  </data>
+  <data name="BrowserSetting_firefox_messaging_Desc" xml:space="preserve">
+    <value>확장 프로그램·기능 추천, More from Mozilla 섹션, 첫 실행 온보딩을 표시하지 않습니다.</value>
+  </data>
+  <data name="BrowserSetting_local_ai_model" xml:space="preserve">
+    <value>로컬 AI 모델 다운로드 안 함</value>
+  </data>
+  <data name="BrowserSetting_local_ai_model_Desc" xml:space="preserve">
+    <value>Chrome과 Edge가 온디바이스 AI 모델(Gemini Nano, 약 4 GB)의 다운로드를 중지하고 이미 받은 모델을 삭제합니다. 이 모델이 필요한 기능은 작동하지 않습니다.</value>
+  </data>
+  <data name="BrowserSetting_chrome_ai_features" xml:space="preserve">
+    <value>Chrome: Gemini 및 AI 기능 안 함</value>
+  </data>
+  <data name="BrowserSetting_chrome_ai_features_Desc" xml:space="preserve">
+    <value>Chrome의 Gemini, AI 모드, Help me write, Tab compare, DevTools의 AI 지원을 끕니다.</value>
+  </data>
+  <data name="BrowserSetting_edge_copilot" xml:space="preserve">
+    <value>Edge: Copilot 아이콘과 사이드바 안 함</value>
+  </data>
+  <data name="BrowserSetting_edge_copilot_Desc" xml:space="preserve">
+    <value>Copilot 버튼과 사이드바를 숨기며, 사이드바 앱이 백그라운드에서 로드되지 않습니다.</value>
+  </data>
+  <data name="BrowserSetting_brave_leo" xml:space="preserve">
+    <value>Brave: Leo 안 함</value>
+  </data>
+  <data name="BrowserSetting_brave_leo_Desc" xml:space="preserve">
+    <value>Brave의 AI 도우미 Leo를 끕니다.</value>
+  </data>
+  <data name="BrowserSetting_firefox_ai" xml:space="preserve">
+    <value>Firefox: AI 기능 안 함</value>
+  </data>
+  <data name="BrowserSetting_firefox_ai_Desc" xml:space="preserve">
+    <value>챗봇 사이드바와 링크 미리 보기 같은 Firefox의 생성형 AI 기능을 끕니다.</value>
+  </data>
+  <data name="BrowserSetting_background_mode" xml:space="preserve">
+    <value>닫은 후 백그라운드 프로세스 없음</value>
+  </data>
+  <data name="BrowserSetting_background_mode_Desc" xml:space="preserve">
+    <value>마지막 창을 닫으면 브라우저가 트레이에 남지 않고 실제로 종료됩니다.</value>
+  </data>
+  <data name="BrowserSetting_memory_saver" xml:space="preserve">
+    <value>메모리 절약 모드 켜기</value>
+  </data>
+  <data name="BrowserSetting_memory_saver_Desc" xml:space="preserve">
+    <value>한동안 사용하지 않은 탭을 메모리에서 내려놓고, 다시 열면 새로 로드합니다.</value>
+  </data>
+  <data name="BrowserSetting_edge_startup_boost" xml:space="preserve">
+    <value>Edge: 시작 부스트 안 함</value>
+  </data>
+  <data name="BrowserSetting_edge_startup_boost_Desc" xml:space="preserve">
+    <value>Edge가 더 빨리 열리려고 Windows와 함께 시작하거나 프로세스를 계속 실행하지 않습니다.</value>
+  </data>
+  <data name="BrowserSetting_edge_sleeping_tabs" xml:space="preserve">
+    <value>Edge: 절전 탭 켜기</value>
+  </data>
+  <data name="BrowserSetting_edge_sleeping_tabs_Desc" xml:space="preserve">
+    <value>비활성 탭을 절전 상태로 전환해 메모리와 CPU를 아낍니다.</value>
+  </data>
+  <data name="BrowserSetting_edge_news_feed" xml:space="preserve">
+    <value>Edge: 뉴스 피드 없는 새 탭</value>
+  </data>
+  <data name="BrowserSetting_edge_news_feed_Desc" xml:space="preserve">
+    <value>새 탭 페이지에서 Microsoft Start 뉴스, 광고, 위젯을 더 이상 로드하지 않습니다.</value>
+  </data>
+  <data name="BrowserSetting_brave_extras" xml:space="preserve">
+    <value>Brave: Rewards, Wallet, VPN, News 안 함</value>
+  </data>
+  <data name="BrowserSetting_brave_extras_Desc" xml:space="preserve">
+    <value>Brave에 내장된 암호화폐, VPN, 뉴스 서비스를 끄며 백그라운드 작업도 중지됩니다.</value>
+  </data>
+  <data name="BrowserSetting_parallel_downloads" xml:space="preserve">
+    <value>병렬 다운로드</value>
+  </data>
+  <data name="BrowserSetting_parallel_downloads_Desc" xml:space="preserve">
+    <value>큰 파일을 여러 연결로 동시에 다운로드하며 보통 더 빠릅니다. 변경하기 전에 브라우저를 닫으세요.</value>
+  </data>
+  <data name="BrowserSetting_dns_over_https" xml:space="preserve">
+    <value>DNS over HTTPS (자동)</value>
+  </data>
+  <data name="BrowserSetting_dns_over_https_Desc" xml:space="preserve">
+    <value>DNS 공급자가 지원하면 사이트 조회를 암호화하고, 아니면 일반 조회를 사용합니다.</value>
+  </data>
+  <data name="BrowserSetting_https_upgrades" xml:space="preserve">
+    <value>가능하면 HTTPS로 전환</value>
+  </data>
+  <data name="BrowserSetting_https_upgrades_Desc" xml:space="preserve">
+    <value>사이트가 지원하면 http:// 페이지 링크를 HTTPS로 엽니다.</value>
+  </data>
+  <data name="BrowserSetting_https_only_balanced" xml:space="preserve">
+    <value>HTTP 전용 사이트 전에 경고</value>
+  </data>
+  <data name="BrowserSetting_https_only_balanced_Desc" xml:space="preserve">
+    <value>균형 모드의 HTTPS 전용: HTTPS가 전혀 없는 사이트를 열기 전에 브라우저가 경고합니다.</value>
+  </data>
+  <data name="BrowserSetting_block_external_extensions" xml:space="preserve">
+    <value>다른 프로그램이 설치하는 확장 프로그램 차단</value>
+  </data>
+  <data name="BrowserSetting_block_external_extensions_Desc" xml:space="preserve">
+    <value>다른 소프트웨어가 몰래 브라우저에 확장 프로그램을 추가할 수 없습니다.</value>
+  </data>
+  <data name="BrowserSetting_password_leak" xml:space="preserve">
+    <value>유출된 암호 확인</value>
+  </data>
+  <data name="BrowserSetting_password_leak_Desc" xml:space="preserve">
+    <value>저장한 암호를 알려진 데이터 유출과 대조합니다(Chrome 비밀번호 검사, Edge 암호 모니터).</value>
+  </data>
+  <data name="BrowserSetting_edge_typosquatting" xml:space="preserve">
+    <value>Edge: 웹사이트 오타 보호</value>
+  </data>
+  <data name="BrowserSetting_edge_typosquatting_Desc" xml:space="preserve">
+    <value>인기 사이트 주소를 잘못 입력해 비슷한 사이트에 접속하면 Edge가 경고합니다.</value>
+  </data>
+  <data name="BrowserSetting_download_restrictions" xml:space="preserve">
+    <value>악성 다운로드 차단</value>
+  </data>
+  <data name="BrowserSetting_download_restrictions_Desc" xml:space="preserve">
+    <value>세이프 브라우징이나 SmartScreen이 맬웨어로 식별한 다운로드를 경고만 하지 않고 차단합니다.</value>
+  </data>
+  <data name="BrowserSetting_enhanced_safe_browsing" xml:space="preserve">
+    <value>향상된 세이프 브라우징</value>
+  </data>
+  <data name="BrowserSetting_enhanced_safe_browsing_Desc" xml:space="preserve">
+    <value>피싱과 맬웨어에 대한 더 강력한 실시간 보호입니다. 더 많은 탐색 데이터를 Google에 보냅니다.</value>
+  </data>
+  <data name="BrowserSetting_block_device_apis" xml:space="preserve">
+    <value>사이트의 USB, 직렬, HID, Bluetooth 장치 요청 금지</value>
+  </data>
+  <data name="BrowserSetting_block_device_apis_Desc" xml:space="preserve">
+    <value>웹사이트가 연결된 장치에 대한 접근을 요청할 수 없습니다. 마우스, 키보드, 컨트롤러의 웹 기반 설정 도구가 작동하지 않습니다.</value>
+  </data>
+  <data name="BrowserSetting_strict_origin_isolation" xml:space="preserve">
+    <value>엄격한 원본 격리</value>
+  </data>
+  <data name="BrowserSetting_strict_origin_isolation_Desc" xml:space="preserve">
+    <value>각 사이트 원본에 별도 프로세스를 사용해 부채널 공격을 더 강하게 막습니다. 메모리를 더 사용합니다. 변경하기 전에 브라우저를 닫으세요.</value>
+  </data>
+  <data name="BrowserSettingBrowsers" xml:space="preserve">
+    <value>브라우저: {0}</value>
+  </data>
+  <data name="BrowserSettingNotInstalled" xml:space="preserve">
+    <value>{0} (설치 안 됨)</value>
+  </data>
+  <data name="BrowserSettingNoBrowser" xml:space="preserve">
+    <value>사용할 수 없음: 다음 브라우저가 모두 설치되어 있지 않습니다({0}).</value>
+  </data>
+  <data name="BrowserSettingFlagNote" xml:space="preserve">
+    <value>실험적 플래그: 브라우저의 설정 파일에 직접 기록하므로 먼저 브라우저를 닫아야 합니다.</value>
+  </data>
+  <data name="BrowserSettingRestartNote" xml:space="preserve">
+    <value>브라우저를 다시 시작한 후 적용됩니다.</value>
+  </data>
+  <data name="BrowserSettingDetails" xml:space="preserve">
+    <value>세부 정보 표시</value>
+  </data>
+  <data name="BrowserSettingLocked" xml:space="preserve">
+    <value>TweakHub 밖에서 설정됨. 여기에서 관리하려면 클릭하세요.</value>
+  </data>
+  <data name="BrowserRestartButton" xml:space="preserve">
+    <value>{0} 다시 시작</value>
+  </data>
+  <data name="BrowserRestartHint" xml:space="preserve">
+    <value>이 변경을 적용하려면 {0}을(를) 다시 시작하세요</value>
+  </data>
+  <data name="BrowserRestartConfirm" xml:space="preserve">
+    <value>변경을 적용하려고 {0}을(를) 닫았다가 다시 엽니다. 지금 열린 탭을 다시 열까요?</value>
+  </data>
+  <data name="BrowserRestartKeepTabs" xml:space="preserve">
+    <value>다시 시작하고 탭 다시 열기</value>
+  </data>
+  <data name="BrowserRestartNoTabs" xml:space="preserve">
+    <value>탭 없이 다시 시작</value>
+  </data>
+  <data name="BrowserRestartFirefox" xml:space="preserve">
+    <value>변경을 적용하려고 Firefox를 닫았다가 다시 엽니다. 설정에서 “이전 창과 탭 열기”가 켜져 있을 때에만 탭이 다시 열립니다.</value>
+  </data>
+  <data name="BrowserRestartFailed" xml:space="preserve">
+    <value>{0}이(가) 닫히지 않았습니다. 직접 닫았다가 다시 여세요.</value>
+  </data>
+  <data name="BrowserExtensionsTitle" xml:space="preserve">
+    <value>확장 프로그램</value>
+  </data>
+  <data name="BrowserExtInstalled" xml:space="preserve">
+    <value>설치됨</value>
+  </data>
+  <data name="BrowserExtAvailable" xml:space="preserve">
+    <value>권장, 설치 안 됨</value>
+  </data>
+  <data name="BrowserSaveSelection" xml:space="preserve">
+    <value>선택 저장</value>
+  </data>
+  <data name="BrowserMyPreset" xml:space="preserve">
+    <value>내 프리셋</value>
+  </data>
+  <data name="BrowserInPreset" xml:space="preserve">
+    <value>내 프리셋에 추가 또는 제거</value>
+  </data>
+  <data name="BrowserApplyHint" xml:space="preserve">
+    <value>내 프리셋 적용: 별표한 설정을 켜고 별표한 확장 프로그램을 설치합니다.</value>
+  </data>
+  <data name="BrowserSaveHint" xml:space="preserve">
+    <value>이 PC에서 켜져 있거나 설치된 모든 항목을 내 프리셋에 추가합니다.</value>
+  </data>
+  <data name="BrowserSettingRelock" xml:space="preserve">
+    <value>잠금 해제됨: TweakHub가 변경할 수 있습니다. 다시 잠그려면 클릭하세요.</value>
+  </data>
+  <data name="BrowserPresetsLabel" xml:space="preserve">
+    <value>프리셋</value>
+  </data>
+  <data name="BrowserPresetHint" xml:space="preserve">
+    <value>설정 {0}개를 켭니다. 설치: {1}</value>
+  </data>
+  <data name="BrowserExtDisable" xml:space="preserve">
+    <value>사용 안 함</value>
+  </data>
+  <data name="BrowserExtEnable" xml:space="preserve">
+    <value>사용</value>
+  </data>
+  <data name="BrowserExtUninstall" xml:space="preserve">
+    <value>제거</value>
+  </data>
+  <data name="BrowserExtDisabled" xml:space="preserve">
+    <value>TweakHub가 사용 안 함</value>
+  </data>
+  <data name="BrowserExtBlockedElsewhere" xml:space="preserve">
+    <value>다른 정책이 차단함</value>
+  </data>
+  <data name="BrowserExtensionsPage" xml:space="preserve">
+    <value>확장 프로그램 페이지</value>
+  </data>
+  <data name="BrowserOpenBrowser" xml:space="preserve">
+    <value>{0} 열기</value>
+  </data>
+  <data name="BrowserPasteAddress" xml:space="preserve">
+    <value>{0}은(는) 다른 프로그램이 이 페이지를 여는 것을 허용하지 않습니다.
+
+주소를 이미 복사했습니다. {0}을(를) 열고 주소 표시줄을 클릭한 다음 Ctrl+V, Enter를 누르세요.</value>
+  </data>
+  <data name="BrowserDisableConfirm" xml:space="preserve">
+    <value>{1}에서 {0}을(를) 사용 안 함으로 설정할까요? 브라우저 정책으로 끄며, 여기에서 ‘사용’을 누르면 다시 켜집니다.
+
+{2}</value>
+  </data>
+  <data name="BrowserUninstallConfirm" xml:space="preserve">
+    <value>{0}은(는) TweakHub가 설치하지 않았으므로 {1}에서 제거해야 합니다. 스토어 페이지의 버튼이나 확장 프로그램 페이지를 이용하세요.</value>
+  </data>
+  <data name="GamingSetup" xml:space="preserve">
+    <value>게이밍 설정</value>
+  </data>
+  <data name="GamingSetupHint" xml:space="preserve">
+    <value>짧게 정해진 목록의 백그라운드 서비스, 시작 앱, 작업을 끕니다. 아무것도 제거하지 않으며 ‘복원’으로 되돌릴 수 있습니다.</value>
+  </data>
+  <data name="GamingRestore" xml:space="preserve">
+    <value>게이밍 설정 복원</value>
+  </data>
+  <data name="GamingPreviewTitle" xml:space="preserve">
+    <value>게이밍 설정</value>
+  </data>
+  <data name="GamingPreviewMessage" xml:space="preserve">
+    <value>끌 항목을 선택하세요. 아무것도 제거하지 않으며 ‘복원’으로 모두 되돌립니다. 이후 표시되는 프로세스 수는 관찰 결과일 뿐 성능 향상을 약속하지 않습니다.</value>
+  </data>
+  <data name="GamingPreviewElevation" xml:space="preserve">
+    <value>Windows가 관리자 권한을 한 번 요청합니다.</value>
+  </data>
+  <data name="GamingResultTitle" xml:space="preserve">
+    <value>게이밍 설정 결과</value>
+  </data>
+  <data name="GamingRestoreTitle" xml:space="preserve">
+    <value>게이밍 설정 복원</value>
+  </data>
+  <data name="GamingRestoreConfirm" xml:space="preserve">
+    <value>게이밍 설정이 변경한 시작 설정을 되돌릴까요? 그 후 직접 변경한 항목은 그대로 둡니다.</value>
+  </data>
+  <data name="GamingNothingToDo" xml:space="preserve">
+    <value>지금 변경할 항목이 없습니다:</value>
+  </data>
+  <data name="GamingProcesses" xml:space="preserve">
+    <value>실행 중인 프로세스: 이전 {0}, 이후 {1}(관찰 결과일 뿐).</value>
+  </data>
+  <data name="GamingDeferred" xml:space="preserve">
+    <value>변경 {0}건은 로그아웃하거나 다시 시작한 후 적용됩니다.</value>
+  </data>
+  <data name="GamingOutcomeStoppedNow" xml:space="preserve">
+    <value>{0}: 지금 끄고 중지함</value>
+  </data>
+  <data name="GamingOutcomeStartupChanged" xml:space="preserve">
+    <value>{0}: 다음 로그인 또는 다시 시작부터 꺼짐</value>
+  </data>
+  <data name="GamingOutcomeAlreadyConfigured" xml:space="preserve">
+    <value>{0}: 이미 꺼져 있음</value>
+  </data>
+  <data name="GamingOutcomeSkipped" xml:space="preserve">
+    <value>{0}: 건너뜀</value>
+  </data>
+  <data name="GamingOutcomeFailed" xml:space="preserve">
+    <value>{0}: 실패</value>
+  </data>
+  <data name="GamingOutcomeRestored" xml:space="preserve">
+    <value>{0}: 복원함</value>
+  </data>
+  <data name="GamingOutcomeAlreadyRestored" xml:space="preserve">
+    <value>{0}: 이미 이전과 같음</value>
+  </data>
+  <data name="GamingOutcomeConflict" xml:space="preserve">
+    <value>{0}: 게이밍 설정 후 변경되어 그대로 둠</value>
+  </data>
+  <data name="GamingReasonNotFound" xml:space="preserve">
+    <value>찾을 수 없음</value>
+  </data>
+  <data name="GamingReasonUnverified" xml:space="preserve">
+    <value>예상한 프로그램인지 확인할 수 없음</value>
+  </data>
+  <data name="GamingReasonManagedElsewhere" xml:space="preserve">
+    <value>유지 관리 또는 시작 프로그램에서 관리함</value>
+  </data>
+  <data name="GamingReasonChanged" xml:space="preserve">
+    <value>미리 보기 이후 변경됨</value>
+  </data>
+  <data name="GamingReasonOtherAccount" xml:space="preserve">
+    <value>다른 계정의 항목</value>
+  </data>
+  <data name="GamingReasonDependentsRunning" xml:space="preserve">
+    <value>실행 중인 다른 서비스가 의존함</value>
+  </data>
+  <data name="GamingReasonFeatureInUse" xml:space="preserve">
+    <value>기능 사용 중</value>
+  </data>
+  <data name="GamingReasonUnknown" xml:space="preserve">
+    <value>예상치 못한 상태</value>
+  </data>
+  <data name="GamingReasonStartFailed" xml:space="preserve">
+    <value>다시 시작할 수 없음</value>
+  </data>
+  <data name="GamingItemMapsBroker" xml:space="preserve">
+    <value>오프라인 지도 서비스</value>
+  </data>
+  <data name="GamingItemPcaSvc" xml:space="preserve">
+    <value>프로그램 호환성 관리자</value>
+  </data>
+  <data name="GamingItemRetailDemo" xml:space="preserve">
+    <value>소매점 데모 서비스</value>
+  </data>
+  <data name="GamingItemDiscord" xml:space="preserve">
+    <value>로그인 시 Discord</value>
+  </data>
+  <data name="GamingItemSteam" xml:space="preserve">
+    <value>로그인 시 Steam</value>
+  </data>
+  <data name="GamingItemEpicGamesLauncher" xml:space="preserve">
+    <value>로그인 시 Epic Games Launcher</value>
+  </data>
+  <data name="GamingItemEdgeAutoLaunch" xml:space="preserve">
+    <value>로그인 시 Edge 백그라운드 시작</value>
+  </data>
+  <data name="GamingItemCeipConsolidator" xml:space="preserve">
+    <value>사용자 환경 개선 프로그램 작업</value>
+  </data>
+  <data name="GamingItemFeedbackDmClient" xml:space="preserve">
+    <value>피드백 설문 작업</value>
+  </data>
+  <data name="GamingItemFeedbackDmClientScenario" xml:space="preserve">
+    <value>피드백 설문 다운로드 작업</value>
+  </data>
+  <data name="GamingItemChromePehDaily" xml:space="preserve">
+    <value>Chrome 도우미 작업(매일)</value>
+  </data>
+  <data name="GamingItemChromePehMetrics" xml:space="preserve">
+    <value>Chrome 도우미 작업(측정 데이터)</value>
+  </data>
+  <data name="GamingImpactMapsBroker" xml:space="preserve">
+    <value>다운로드한 오프라인 지도가 백그라운드에서 더 이상 업데이트되지 않습니다.</value>
+  </data>
+  <data name="GamingImpactPcaSvc" xml:space="preserve">
+    <value>Windows가 오래된 프로그램의 호환성 수정을 더 이상 제안하지 않습니다.</value>
+  </data>
+  <data name="GamingImpactRetailDemo" xml:space="preserve">
+    <value>일반 PC에는 영향이 없습니다. 매장 데모 모드에만 쓰입니다.</value>
+  </data>
+  <data name="GamingImpactDiscord" xml:space="preserve">
+    <value>로그인할 때 Discord가 더 이상 열리지 않습니다. 필요할 때 직접 실행하세요.</value>
+  </data>
+  <data name="GamingImpactSteam" xml:space="preserve">
+    <value>로그인할 때 Steam이 더 이상 열리지 않습니다. 실행하기 전까지 다운로드가 대기합니다.</value>
+  </data>
+  <data name="GamingImpactEpicGamesLauncher" xml:space="preserve">
+    <value>로그인할 때 Epic Games Launcher가 더 이상 열리지 않습니다. 실행하기 전까지 업데이트가 대기합니다.</value>
+  </data>
+  <data name="GamingImpactEdgeAutoLaunch" xml:space="preserve">
+    <value>Edge를 백그라운드에서 미리 로드하지 않으므로 여는 속도가 약간 느려질 수 있습니다.</value>
+  </data>
+  <data name="GamingImpactCeipConsolidator" xml:space="preserve">
+    <value>Windows가 이 작업의 사용 통계를 보내지 않습니다.</value>
+  </data>
+  <data name="GamingImpactFeedbackDmClient" xml:space="preserve">
+    <value>Windows가 피드백 설문을 더 이상 준비하지 않습니다.</value>
+  </data>
+  <data name="GamingImpactFeedbackDmClientScenario" xml:space="preserve">
+    <value>Windows가 피드백 설문 콘텐츠를 더 이상 다운로드하지 않습니다.</value>
+  </data>
+  <data name="GamingImpactChromePehDaily" xml:space="preserve">
+    <value>Chrome 도우미가 매일 하는 검사를 더 이상 실행하지 않습니다.</value>
+  </data>
+  <data name="GamingImpactChromePehMetrics" xml:space="preserve">
+    <value>Chrome 도우미가 사용 측정 데이터를 더 이상 보내지 않습니다.</value>
+  </data>
+</root>
