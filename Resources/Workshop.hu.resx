@@ -1,0 +1,156 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="InputTitle" xml:space="preserve"><value>Perifériatesztek</value></data>
+  <data name="InputHelp" xml:space="preserve"><value>A billentyűzetbevitel csak akkor olvasódik, amíg ez az ablak aktív. Kontrollerhez válassza ki az XInput helyét. A kijelzőmintáknál a szóköz vagy kattintás színt vált, az Esc vagy jobb kattintás kilép.</value></data>
+  <data name="Keyboard" xml:space="preserve"><value>Billentyűzet-rollover teszt</value></data>
+  <data name="Stop" xml:space="preserve"><value>Leállítás</value></data>
+  <data name="Controller" xml:space="preserve"><value>XInput kontroller tesztelése</value></data>
+  <data name="Neutral" xml:space="preserve"><value>Kar középállásának mérése 3 mp-ig</value></data>
+  <data name="Monitor" xml:space="preserve"><value>Monitorminták megjelenítése</value></data>
+  <data name="ShowMotion" xml:space="preserve"><value>Mozgásteszt megjelenítése</value></data>
+  <data name="MotionHelp" xml:space="preserve"><value>Figyelje a mozgó él utánhúzását. Az Esc vagy jobb kattintás kilép.</value></data>
+  <data name="RenderRate" xml:space="preserve"><value>WPF renderelési becslés · {0:N1} frissítés/s</value></data>
+  <data name="DisplayMax" xml:space="preserve"><value>A legmagasabb Windows-mód ezen a felbontáson · {0}</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Frissítés</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>Nem elérhető</value></data>
+  <data name="KeyboardHelp" xml:space="preserve"><value>Tartson lenyomva több billentyűt egyszerre. Az aktuális és a csúcsértéket billentyűzetenként külön számoljuk. A scan kódok a fizikai billentyűket azonosítják. Az Esc leállítja a tesztet.</value></data>
+  <data name="KeyboardResult" xml:space="preserve"><value>{0} · Lenyomva {1}, csúcs {2}
+Scan kódok: {3}</value></data>
+  <data name="NoController" xml:space="preserve"><value>Ezen a helyen nincs XInput kontroller. Észlelt lecsatlakozások: {0}.</value></data>
+  <data name="ControllerState" xml:space="preserve"><value>Bal X {0:P1}, Y {1:P1} · Jobb X {2:P1}, Y {3:P1}
+Ravaszok {4}/255 és {5}/255 · Gombok 0x{6:X4}
+Észlelt lecsatlakozások: {7}</value></data>
+  <data name="NeutralMeasuring" xml:space="preserve"><value>Mérés. Ne érjen egyik karhoz se. {0} minta. Csúcseltérések: LX {1:P1}, LY {2:P1}, RX {3:P1}, RY {4:P1}.</value></data>
+  <data name="NeutralResult" xml:space="preserve"><value>A középállás-teszt kész. {0} minta. Csúcseltérések: LX {1:P1}, LY {2:P1}, RX {3:P1}, RY {4:P1}.</value></data>
+  <data name="NeutralRange" xml:space="preserve"><value>Észlelt ingadozás: LX {0:P1}, LY {1:P1}, RX {2:P1}, RY {3:P1}.</value></data>
+  <data name="Stopped" xml:space="preserve"><value>Leállítva. Ha a munkamenet folyamatban volt, az eredmények részlegesek.</value></data>
+  <data name="DisplayMode" xml:space="preserve"><value>Aktív Windows kijelzőmód · {0}</value></data>
+  <data name="MonitorHelp" xml:space="preserve"><value>Egyszínű képekkel keresse az egyenetlen területeket vagy beragadt képpontokat. A szóköz vagy kattintás színt vált. Az Esc vagy jobb kattintás kilép.</value></data>
+  <data name="Frames" xml:space="preserve"><value>Mérések összevetése</value></data>
+  <data name="FrameHelp" xml:space="preserve"><value>Importáljon CapFrameX JSON futásokat ugyanazon playbook előtti és utáni állapotból. Ellenőrizze, hogy a jelenet és a beállítások egyeznek. Importálás előtt dobja el a megszakadt futásokat.</value></data>
+  <data name="Scene" xml:space="preserve"><value>Játék és jelenet</value></data>
+  <data name="FrameSettings" xml:space="preserve"><value>Játékbeállítások</value></data>
+  <data name="Resolution" xml:space="preserve"><value>Felbontás</value></data>
+  <data name="ImportBefore" xml:space="preserve"><value>Előtte importálása</value></data>
+  <data name="ImportAfter" xml:space="preserve"><value>Utána importálása</value></data>
+  <data name="Save" xml:space="preserve"><value>Összehasonlítás mentése</value></data>
+  <data name="ReadFailed" xml:space="preserve"><value>Az adatok nem olvashatók. Ellenőrizze, hogy a forrás elérhető, és próbálja újra.</value></data>
+  <data name="CaptureInvalid" xml:space="preserve"><value>Az importálás sikertelen. Válasszon legfeljebb 20 CapFrameX JSON fájlt használható képkockaidő-adatokkal. A korábbi importok megmaradnak.</value></data>
+  <data name="FrameRequired" xml:space="preserve"><value>Adja meg a jelenetet, a beállításokat és a felbontást, és importáljon legalább egy futássorozatot.</value></data>
+  <data name="Saved" xml:space="preserve"><value>Az összehasonlítás elmentve a playbook ezen verziójához.</value></data>
+  <data name="SaveFailed" xml:space="preserve"><value>Az adatokat nem sikerült menteni.</value></data>
+  <data name="Before" xml:space="preserve"><value>Előtte</value></data>
+  <data name="After" xml:space="preserve"><value>Utána</value></data>
+  <data name="NoData" xml:space="preserve"><value>Nincs elérhető adat.</value></data>
+  <data name="DifferentProcess" xml:space="preserve"><value>A futtatható fájl eltér a mérések között, vagy hiányzik. Hasonlítsa össze futásonként az értékeket.</value></data>
+  <data name="DifferentDriver" xml:space="preserve"><value>A GPU-illesztőprogram verziója eltér a mérések között, vagy hiányzik.</value></data>
+  <data name="MoreRuns" xml:space="preserve"><value>Az ismételhetőség ellenőrzéséhez állapotonként legalább három futásra törekedjen.</value></data>
+  <data name="DifferentDuration" xml:space="preserve"><value>A futások időtartama 15%-nál jobban eltér. Keressen megszakadt vagy nem egyező futásokat.</value></data>
+  <data name="FrameDelta" xml:space="preserve"><value>Utána mínusz előtte, futások átlaga · {0:+0.00;-0.00;0.00} FPS · p95 {1:+0.00;-0.00;0.00} ms · p99 {2:+0.00;-0.00;0.00} ms</value></data>
+  <data name="FrameRun" xml:space="preserve"><value>{0}. futás · {1:N1} mp · {2:N0} képkocka · {3:N2} FPS · p50 {4:N2} ms · p95 {5:N2} ms · p99 {6:N2} ms</value></data>
+  <data name="Diagnostics" xml:space="preserve"><value>Diagnosztika és incidenselőzmények</value></data>
+  <data name="Incidents" xml:space="preserve"><value>Incidenselőzmények olvasása</value></data>
+  <data name="Firmware" xml:space="preserve"><value>Firmware és alaplap</value></data>
+  <data name="FirmwareSource" xml:space="preserve"><value>Forrás · Windows CIM és a TweakHub alaplapkatalógusa.</value></data>
+  <data name="Manual" xml:space="preserve"><value>Gyártói kézikönyv megnyitása</value></data>
+  <data name="IncidentHelp" xml:space="preserve"><value>A Windows-események és a TweakHub-műveletek közös idővonalon vannak. A közeli bejegyzések segíthetik a hibaelhárítást. A megjelenített mezők nem tartalmazzák a nyers eseményszöveget és az útvonalakat.</value></data>
+  <data name="Range" xml:space="preserve"><value>Incidens időtartománya</value></data>
+  <data name="Day" xml:space="preserve"><value>24 óra</value></data>
+  <data name="Week" xml:space="preserve"><value>7 nap</value></data>
+  <data name="Fortnight" xml:space="preserve"><value>14 nap</value></data>
+  <data name="IncidentFilter" xml:space="preserve"><value>Incidensszűrő</value></data>
+  <data name="AllIncidents" xml:space="preserve"><value>Minden incidenstípus</value></data>
+  <data name="DiskEvents" xml:space="preserve"><value>Csak lemezesemények</value></data>
+  <data name="DiskHealth" xml:space="preserve"><value>Lemez állapota</value></data>
+  <data name="Marker" xml:space="preserve"><value>Aktuális időpont megjelölése</value></data>
+  <data name="OpenRepair" xml:space="preserve"><value>A „Javítás” megnyitása</value></data>
+  <data name="OpenStorage" xml:space="preserve"><value>A „Tárhely” megnyitása</value></data>
+  <data name="OpenLinks" xml:space="preserve"><value>PCIe-topológia megnyitása</value></data>
+  <data name="Reading" xml:space="preserve"><value>Adatok olvasása…</value></data>
+  <data name="ChannelFailed" xml:space="preserve"><value>{0} · az olvasás sikertelen vagy a hozzáférés megtagadva. Elérhető események: {1}.</value></data>
+  <data name="ChannelTruncated" xml:space="preserve"><value>{0} · a legújabb {1} egyező esemény látható.</value></data>
+  <data name="ChannelCount" xml:space="preserve"><value>{0} · {1} egyező esemény.</value></data>
+  <data name="EventHang" xml:space="preserve"><value>Alkalmazás lefagyása</value></data>
+  <data name="EventCrash" xml:space="preserve"><value>Alkalmazás összeomlása</value></data>
+  <data name="EventHardware" xml:space="preserve"><value>Hardveresemény</value></data>
+  <data name="EventShutdown" xml:space="preserve"><value>Váratlan leállás</value></data>
+  <data name="EventBugcheck" xml:space="preserve"><value>Rendszer-bugcheck</value></data>
+  <data name="EventDisplay" xml:space="preserve"><value>Grafikus esemény</value></data>
+  <data name="EventDisk" xml:space="preserve"><value>Tárolási esemény</value></data>
+  <data name="OperationShort" xml:space="preserve"><value>TweakHub · {0} · {1}</value></data>
+  <data name="Succeeded" xml:space="preserve"><value>Sikerült</value></data>
+  <data name="Failed" xml:space="preserve"><value>Sikertelen</value></data>
+  <data name="OperationLimit" xml:space="preserve"><value>A TweakHub-műveletek a napló utolsó 2 MiB-jában lévő legutóbbi 500 bejegyzésre korlátozódnak.</value></data>
+  <data name="OperationUnavailable" xml:space="preserve"><value>A TweakHub műveleti naplója nem olvasható.</value></data>
+  <data name="MarkerUnavailable" xml:space="preserve"><value>A helyi idővonal-jelölők nem olvashatók.</value></data>
+  <data name="ManualMarker" xml:space="preserve"><value>Felhasználói jelölő</value></data>
+  <data name="DiskSource" xml:space="preserve"><value>Forrás · Windows Storage megbízhatósági számlálók. A szolgáltató és a csatlakozás korlátozhatja az elérhető mezőket. A lemezesemény-előzmények a Windows tárolási eseményeit mutatják.</value></data>
+  <data name="DiskUnknown" xml:space="preserve"><value>A tárolószolgáltató nem adott vissza megbízhatósági számlálókat.</value></data>
+  <data name="DiskCounters" xml:space="preserve"><value>Hőmérséklet {0} · kopás {1} · üzemórák {2}
+Olvasási hibák {3}, javítatlan {5} · írási hibák {4}, javítatlan {6}</value></data>
+  <data name="Board" xml:space="preserve"><value>Alaplap · {0} {1} · revízió {2}</value></data>
+  <data name="Bios" xml:space="preserve"><value>BIOS · {0} · dátum: {1}</value></data>
+  <data name="FirmwareUnknown" xml:space="preserve"><value>A CIM a beállított memóriasebességet jelenti. Az XMP, EXPO, csatornamód és ReBAR állapot más forrást igényel.</value></data>
+  <data name="ManualMatch" xml:space="preserve"><value>Katalógusegyezés · {0}. Vesse össze a kézikönyv támogatott revízióit a fenti revízióval.</value></data>
+  <data name="NoManual" xml:space="preserve"><value>A katalógusban nincs ellenőrzött, típusspecifikus gyártói kézikönyv.</value></data>
+  <data name="Memory" xml:space="preserve"><value>RAM · {0}. foglalat · modul {1} · beállítva {2}</value></data>
+  <data name="History" xml:space="preserve"><value>Módosítási előzmények</value></data>
+  <data name="HistoryHelp" xml:space="preserve"><value>Az auditnapló a legutóbbi műveleteket mutatja. Válasszon mentett beállításjegyzék-finomhangolást az eredeti, az utoljára ellenőrzött és a jelenlegi értékek megtekintéséhez.</value></data>
+  <data name="HistoryTweak" xml:space="preserve"><value>Mentett finomhangolás</value></data>
+  <data name="Undo" xml:space="preserve"><value>Kijelölt finomhangolás visszaállítása</value></data>
+  <data name="HistoryState" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="HistoryOwned" xml:space="preserve"><value>A mentés és a jelenlegi állapot ellenőrizve</value></data>
+  <data name="HistoryConflict" xml:space="preserve"><value>Állapot- vagy tulajdonosi ütközés. Itt nem állítható vissza.</value></data>
+  <data name="NoManagedHistory" xml:space="preserve"><value>Ebben a nézetben nincs mentett beállításjegyzék-finomhangolás.</value></data>
+  <data name="RestartPending" xml:space="preserve"><value>Újraindítás függőben</value></data>
+  <data name="RestartRequired" xml:space="preserve"><value>A finomhangolás módosításaihoz újraindítás kell</value></data>
+  <data name="NoRestart" xml:space="preserve"><value>Ehhez a finomhangoláshoz nincs rögzített újraindítás</value></data>
+  <data name="HistorySetting" xml:space="preserve"><value>{0} · {1}
+Eredeti {2}
+Utoljára ellenőrzött {3}
+Jelenlegi {4}
+</value></data>
+  <data name="ConfirmUndo" xml:space="preserve"><value>Visszaállítja ennek az eredeti értékeit: {0}?</value></data>
+  <data name="Restored" xml:space="preserve"><value>Az eredeti értékek visszaállítva és ellenőrizve.</value></data>
+  <data name="RestoreFailed" xml:space="preserve"><value>A visszaállítás nem ellenőrizhető. Ha a művelet sikertelen volt vagy ütközött, a mentés megmaradt.</value></data>
+  <data name="Absent" xml:space="preserve"><value>Az érték hiányzik</value></data>
+  <data name="StartupComparison" xml:space="preserve"><value>Indítási összehasonlítás</value></data>
+  <data name="StartupHelp" xml:space="preserve"><value>Mentsen helyi alapállapotot, majd vizsgáljon újra a változások megtekintéséhez. Az összehasonlítás azonos jogosultsági szintet használ. A részleges vizsgálatból hiányozhatnak a védett bejegyzések.</value></data>
+  <data name="StartupScanCompare" xml:space="preserve"><value>Vizsgálat és összevetés</value></data>
+  <data name="StartupBaseline" xml:space="preserve"><value>Vizsgálat és alapállapot mentése</value></data>
+  <data name="StartupStart" xml:space="preserve"><value>Mentsen alapállapotot, vagy vesse össze most egy mentettel.</value></data>
+  <data name="StartupConfirm" xml:space="preserve"><value>Vizsgál most, és lecseréli a mentett alapállapotot ehhez a jogosultsági szinthez?</value></data>
+  <data name="StartupSaved" xml:space="preserve"><value>Alapállapot elmentve · {0:g} · {1} bejegyzés.</value></data>
+  <data name="NoBaseline" xml:space="preserve"><value>Ehhez a jogosultsági szinthez nincs alapállapot. Előbb mentsen egyet.</value></data>
+  <data name="StartupSummary" xml:space="preserve"><value>Alapállapot {0:g} · jelenlegi {1:g} · {2} változás</value></data>
+  <data name="StartupChanged" xml:space="preserve"><value>Megváltozott</value></data>
+  <data name="StartupRemoved" xml:space="preserve"><value>Hiányzik a jelenlegi vizsgálatból</value></data>
+  <data name="StartupAdded" xml:space="preserve"><value>Hozzáadva</value></data>
+  <data name="Enabled" xml:space="preserve"><value>Engedélyezve</value></data>
+  <data name="Disabled" xml:space="preserve"><value>Letiltva</value></data>
+  <data name="GpuSession" xml:space="preserve"><value>GPU-mérés</value></data>
+  <data name="GpuHelp" xml:space="preserve"><value>A mérés alatt futtassa a saját terhelését. A jelenlegi PCIe-generáció és -szélesség a terheléssel változhat. Az elérhető értékek az illesztőprogramtól függnek.</value></data>
+  <data name="Start" xml:space="preserve"><value>Mérés indítása</value></data>
+  <data name="NoGpuSensors" xml:space="preserve"><value>Nem érhető el támogatott NVIDIA vagy AMD telemetriaszolgáltató. A Windows eszközadatait a PCIe-topológiában továbbra is megnézheti.</value></data>
+  <data name="GpuReady" xml:space="preserve"><value>Válasszon GPU-t, és a mérés alatt indítsa el a terhelést.</value></data>
+  <data name="Sampling" xml:space="preserve"><value>Legfeljebb 15 minta mérése. Most átválthat a terhelésre.</value></data>
+  <data name="GpuDone" xml:space="preserve"><value>A mérés befejeződött.</value></data>
+  <data name="GpuSamples" xml:space="preserve"><value>Sikeres olvasások: {0}/{1}</value></data>
+  <data name="GpuNvidia" xml:space="preserve"><value>Forrás · NVIDIA illesztőprogram az nvidia-smi segítségével. A kapcsolat maximális értékei az illesztőprogram által jelentett maximumok.</value></data>
+  <data name="GpuAmd" xml:space="preserve"><value>Forrás · AMD ADLX. Ez a szolgáltatóintegráció csak a PCIe-kapcsolatot jelenti.</value></data>
+  <data name="GpuPeak" xml:space="preserve"><value>Legnagyobb észlelt hőmérséklet · {0}</value></data>
+  <data name="GpuSample" xml:space="preserve"><value>{0:T} · terhelés {1} · {2} · {3} · PCIe Gen {4} ×{5}, max. Gen {6} ×{7} · {8}</value></data>
+  <data name="GpuNoLimit" xml:space="preserve"><value>Nincs jelentett órajel-esemény</value></data>
+  <data name="GpuIdle" xml:space="preserve"><value>Üresjárat</value></data>
+  <data name="GpuAppClock" xml:space="preserve"><value>Alkalmazás-órajel beállítás</value></data>
+  <data name="GpuPower" xml:space="preserve"><value>Szoftveres teljesítménykorlát</value></data>
+  <data name="GpuSlowdown" xml:space="preserve"><value>Hardveres lassítás</value></data>
+  <data name="GpuSync" xml:space="preserve"><value>Sync boost</value></data>
+  <data name="GpuThermal" xml:space="preserve"><value>Hőkorlát</value></data>
+  <data name="GpuPowerBrake" xml:space="preserve"><value>Külső energiafék</value></data>
+  <data name="GpuDisplayClock" xml:space="preserve"><value>Kijelző-órajel beállítás</value></data>
+</root>

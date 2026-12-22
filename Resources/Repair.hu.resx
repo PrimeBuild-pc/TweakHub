@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Javítás</value></data>
+  <data name="Description" xml:space="preserve"><value>Csak olvasó Windows-diagnosztika a rendszermag memóriájához.</value></data>
+  <data name="Overview" xml:space="preserve"><value>Memória áttekintése</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Pillanatkép frissítése</value></data>
+  <data name="Snapshot" xml:space="preserve"><value>Nem lapozható készlet {0:N1} MiB · Lapozható készlet {1:N1} MiB · Elérhető {2:N1} MiB · Commit {3:N1} / {4:N1} MiB ({5:N1}%)</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>Nem elérhető (Windows-hiba: {0})</value></data>
+  <data name="Session" xml:space="preserve"><value>Rendszermag-készlet rögzítése</value></data>
+  <data name="Instructions" xml:space="preserve"><value>Indítsa el, amikor a gép tétlen. Közvetlenül a tünet előidézése előtt válassza a „Terhelés indítása” gombot, a terhelés végén pedig a „Vissza tétlenbe” gombot. Leállítás előtt tartsa a gépet legalább egy percig tétlenül. A rögzítés 30 perc után, vagy az oldal elhagyásakor automatikusan véget ér. Az eredmények összevetéséhez ismételje ugyanazzal a terheléssel.</value></data>
+  <data name="Start" xml:space="preserve"><value>Rögzítés indítása</value></data>
+  <data name="Mark" xml:space="preserve"><value>Tünet megjelölése</value></data>
+  <data name="Stop" xml:space="preserve"><value>Befejezés és értékelés</value></data>
+  <data name="BeginLoad" xml:space="preserve"><value>Terhelés indítása</value></data>
+  <data name="BeginIdle" xml:space="preserve"><value>Vissza tétlenbe</value></data>
+  <data name="Minimum" xml:space="preserve"><value>{0} · még legalább {1:N0} mp</value></data>
+  <data name="Baseline" xml:space="preserve"><value>Tétlen alapszint</value></data>
+  <data name="Workload" xml:space="preserve"><value>Terhelés</value></data>
+  <data name="Recovery" xml:space="preserve"><value>Tétlen a terhelés után</value></data>
+  <data name="Symptom" xml:space="preserve"><value>Tünet megjelölve</value></data>
+  <data name="Coverage" xml:space="preserve"><value>Összegyűjtött memóriaminták: {0} / {1}</value></data>
+  <data name="Timeline" xml:space="preserve"><value>Memória-idővonal</value></data>
+  <data name="Time" xml:space="preserve"><value>Eltelt</value></data>
+  <data name="Phase" xml:space="preserve"><value>Fázis</value></data>
+  <data name="Nonpaged" xml:space="preserve"><value>Nem lapozható (MiB)</value></data>
+  <data name="Paged" xml:space="preserve"><value>Lapozható (MiB)</value></data>
+  <data name="Available" xml:space="preserve"><value>Elérhető (MiB)</value></data>
+  <data name="Commit" xml:space="preserve"><value>Commit (%)</value></data>
+  <data name="NoGrowth" xml:space="preserve"><value>Ebben a munkamenetben nem figyelhető meg tartós növekedés a nem lapozható készletben.</value></data>
+  <data name="SuspectedGrowth" xml:space="preserve"><value>Gyanús növekedés a nem lapozható készletben. Terhelés alatt többször emelkedett, és tétlenül is magas maradt. Az ok ismeretlen. Hasonlítsa össze a címkéket a PoolMonnal.</value></data>
+  <data name="Inconclusive" xml:space="preserve"><value>Nem egyértelmű trend. Ismételje ugyanazzal a terheléssel, stabil alapszinttel és hosszabb tétlen időszakkal.</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>A trend nincs ellenőrizve. Egy fázis túl rövid volt, egy mintavétel sikertelen volt, vagy kimaradás volt a mintavételben.</value></data>
+  <data name="Evidence" xml:space="preserve"><value>Tétlen alapszint {0:N1} MiB · Változás terhelés után {1:+0.0;-0.0;0.0} MiB</value></data>
+  <data name="Previous" xml:space="preserve"><value>Előző rögzítés ebben az alkalmazás-munkamenetben ({0:g}) · Készletváltozás {2:+0.0;-0.0;0.0} MiB. {1}</value></data>
+  <data name="Tools" xml:space="preserve"><value>Microsoft hibaelhárító eszközök</value></data>
+  <data name="PoolMonGuide" xml:space="preserve"><value> — Hasonlítsa össze a címkék bájtjait, foglalásait és felszabadításait terhelés alatt és tétlenül. Egy címke önmagában nem azonosít illesztőprogramot.</value></data>
+  <data name="RamMapGuide" xml:space="preserve"><value> — Hasonlítsa össze a fizikai memória pillanatképeit azonos terhelésű és tétlen időszakokból.</value></data>
+  <data name="WprGuide" xml:space="preserve"><value> — Ha egy címke nem egyértelmű, rögzítsen rövid Pool usage nyomkövetést, és vizsgálja meg a foglalási veremeket a WPA-ban. A nyomkövetést tartsa helyben.</value></data>
+  <data name="LinkError" xml:space="preserve"><value>Nem sikerült megnyitni a Microsoft dokumentációját. {0}</value></data>
+  <data name="DeviceTitle" xml:space="preserve"><value>Eszközök és megszakítások</value></data>
+  <data name="DeviceInstructions" xml:space="preserve"><value>Rögzítsen rövid mintát egy kimaradás vagy akadozás előidézése közben. Jelölje meg, amikor történik, hogy összevethesse a CPU-mintákkal és a Rendszer napló eszközeseményeivel. Minden minta a legnagyobb együttes DPC- és ISR-idejű CPU-t mutatja. A rögzítés nem tudja megmondani, melyik illesztőprogram okozta a tüskét.</value></data>
+  <data name="DeviceStart" xml:space="preserve"><value>Eszközrögzítés indítása</value></data>
+  <data name="DeviceCapturing" xml:space="preserve"><value>Rögzítés folyamatban. Idézze elő a tünetet, és jelölje meg, amikor jelentkezik.</value></data>
+  <data name="DeviceCancelled" xml:space="preserve"><value>A rögzítés megszakítva.</value></data>
+  <data name="DeviceFailed" xml:space="preserve"><value>A rögzítés nem elérhető. Próbálja újra, ha a Windows teljesítményszámlálói és a Rendszer napló elérhetők.</value></data>
+  <data name="DeviceMarked" xml:space="preserve"><value>Rögzítés · {0} tünetjelölő</value></data>
+  <data name="DeviceObservation" xml:space="preserve"><value>Megfigyelés</value></data>
+  <data name="DeviceCoverage" xml:space="preserve"><value>CPU-minták: {0}/{1} · {2}</value></data>
+  <data name="DeviceEventCount" xml:space="preserve"><value>Eszközesemények: {0}</value></data>
+  <data name="DeviceEventLimit" xml:space="preserve"><value>Eszközesemények: a legutóbbi {0} látható</value></data>
+  <data name="DeviceEventUnavailable" xml:space="preserve"><value>A Rendszer napló nincs ellenőrizve</value></data>
+  <data name="DeviceCounters" xml:space="preserve"><value>CPU {0} · DPC-idő {1}% · Megszakítási idő {2}% · Megszakítás/s {3:N0} · Sorba állított DPC/s {4:N0}</value></data>
+  <data name="DeviceEvent" xml:space="preserve"><value>Rendszer napló · {0} · Esemény: {1}</value></data>
+</root>

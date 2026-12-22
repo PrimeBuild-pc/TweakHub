@@ -1,0 +1,101 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="DisablePowerThrottlingName" xml:space="preserve"><value>Globális Power Throttling letiltása</value></data>
+  <data name="DisablePowerThrottlingDescription" xml:space="preserve"><value>Kikapcsolja a Windows Power Throttling funkcióját a háttéralkalmazásoknál. Független az energiaséma minimális CPU-állapotától; a hővédelmet nem tiltja le. Választható, automatikusan nem ajánlott: növelheti a fogyasztást és a hőmérsékletet, játékbeli előny nem garantált. Újraindítás szükséges. A visszaállítás az eredeti beállításjegyzék-értéket adja vissza.</value></data>
+  <data name="DisableHibernationName" xml:space="preserve"><value>Hibernálás letiltása</value></data>
+  <data name="DisableHibernationDescription" xml:space="preserve"><value>A powercfg segítségével eltávolítja a hibernálási fájlt és lemezterületet szabadít fel, nem az FPS-t növeli. A gyorsindítás és a hibrid alvó állapot is elérhetetlenné válik. Menti az eredeti hibernálási típust és méretet a visszaállításhoz. Rendszergazdai jog kell. A módosítás a hordozható alkalmazás bezárása után is megmarad: a visszavonási adatok megőrzéséhez tartsa meg a Data mappát.</value></data>
+  <data name="HibernationUnavailable" xml:space="preserve"><value>A hibernálás már le van tiltva TweakHub-mentés nélkül, vagy az eredeti típusa/mérete nem olvasható biztonságosan. Használja a Windows energiagazdálkodási beállításait; találgatott konfigurációt nem írunk.</value></data>
+  <data name="ServicesTitle" xml:space="preserve"><value>Nem kötelező szolgáltatások</value></data>
+  <data name="ServicesDescription" xml:space="preserve"><value>Csak olyan szolgáltatást módosítson, amelynek funkcióit nem használja. A Kézi igény szerinti/eseményre induló indítást enged; a Letiltva megakadályozza. Semmi sem jelölődik ki vagy változik automatikusan. A SysMain és a telemetria a meglévő finomhangolásaikat használja; a hibajelentés a diagnosztikához megmarad. Általános FPS-ígéret nincs.</value></data>
+  <data name="ServicesNoStop" xml:space="preserve"><value>Csak az indítási konfiguráció: a futó szolgáltatások nem állnak le, a függőségek és eseményindítók megmaradnak. A hatáshoz a Windows újraindítása lehet szükséges. Az eredeti konfiguráció visszaállításához tartsa meg ennek a példánynak a Data mappáját.</value></data>
+  <data name="ServiceConfirm" xml:space="preserve"><value>Módosítja ennek az indítási konfigurációját: {0}, erre: {2}?
+
+{1}
+
+Rendszergazdai jog kell. A szolgáltatás most nem áll le. A módosítás előtt mentés készül; a visszaállításhoz tartsa meg.</value></data>
+  <data name="ServiceFailed" xml:space="preserve"><value>A szolgáltatás konfigurációját nem sikerült ellenőrizni. Mentést nem dobtunk el. Frissítsen, majd szükség esetén állítsa vissza az eredeti konfigurációt.</value></data>
+  <data name="ServiceManagedElsewhere" xml:space="preserve"><value>Ennek a szolgáltatásnak a TweakHub másik részében van mentése. Az ütköző mentések elkerülésére előbb onnan állítsa vissza.</value></data>
+  <data name="ServiceSysMain" xml:space="preserve"><value>Alkalmazások előbetöltése és gyorsítótárazása. SSD mellett sem felesleges ez a szolgáltatás. Hagyja bekapcsolva, hacsak nem egy konkrét hibát diagnosztizál; a választható finomhangolása már megtalálható a Beállításjegyzék-finomhangolások között.</value></data>
+  <data name="ServiceMapsBroker" xml:space="preserve"><value>Letöltött/offline térképek. Csak akkor módosítsa, ha nem használja őket. A leállított szolgáltatás már nem használ CPU-t.</value></data>
+  <data name="ServiceRetailDemo" xml:space="preserve"><value>Áruházi bemutató mód kiállított gépekhez. Személyes gépen általában felesleges; bemutatógépen ne módosítsa.</value></data>
+  <data name="ServiceDiagTrack" xml:space="preserve"><value>Csatlakoztatott felhasználói élmény és telemetria. A telemetria finomhangolás már lefedi; a módosítása csökkentheti a diagnosztikai adatokat. Itt nincs külön vezérlő.</value></data>
+  <data name="Servicedmwappushservice" xml:space="preserve"><value>Eszközfelügyeleti WAP Push útválasztás, nem egyszerűen telemetria. Szervezet/MDM által felügyelt eszközön hagyja bekapcsolva. A letiltása megszakíthatja a felügyeleti üzeneteket.</value></data>
+  <data name="ServiceWbioSrvc" xml:space="preserve"><value>Windows biometria. Ne tiltsa le, ha ujjlenyomatot vagy arcfelismerést használ; ezek a bejelentkezési funkciók leállhatnak.</value></data>
+  <data name="ServiceWerSvc" xml:space="preserve"><value>A Windows hibajelentés az összeomlások diagnosztikáját segíti. Megtartva, nem ajánljuk teljesítmény-finomhangolásként.</value></data>
+  <data name="ServicePcaSvc" xml:space="preserve"><value>Programkompatibilitási segéd. Segíthet régebbi alkalmazásoknak és telepítőknek; a letiltása megszüntetheti a kompatibilitási segítséget.</value></data>
+  <data name="Missing" xml:space="preserve"><value>Nincs telepítve</value></data>
+  <data name="DelayedAuto" xml:space="preserve"><value>Automatikus (késleltetett)</value></data>
+  <data name="Automatic" xml:space="preserve"><value>Automatikus</value></data>
+  <data name="Manual" xml:space="preserve"><value>Kézi</value></data>
+  <data name="Disabled" xml:space="preserve"><value>Letiltva</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Ismeretlen</value></data>
+  <data name="TronDescription" xml:space="preserve"><value>Haladó, harmadik féltől származó tisztítás és fertőtlenítés, nem csak olvasó vizsgálat. Töltse le a teljes kiadói csomagot, ellenőrizze az SHA-256-ot, majd csak kifejezett megerősítéssel bontsa ki és futtassa. Fájlokat/alkalmazásokat törölhet és módosíthatja a Windowst; a TweakHub nem tudja minden műveletét visszavonni. Számoljon órákkal, és előbb készítsen saját mentést.</value></data>
+  <data name="TronDownload" xml:space="preserve"><value>1. Csomag letöltése</value></data>
+  <data name="TronExtract" xml:space="preserve"><value>2. Ellenőrzött csomag kibontása</value></data>
+  <data name="TronRun" xml:space="preserve"><value>3. Tron futtatása</value></data>
+  <data name="TronSource" xml:space="preserve"><value>Hivatalos dokumentáció</value></data>
+  <data name="TronDownloadConfirm" xml:space="preserve"><value>Letölti a teljes önkicsomagoló Tron csomagot a bmrf.org oldalról (több száz MB) ennek a példánynak a Data/Tools/Tron mappájába? A méretet és az SHA-256-ot a kiadó HTTPS-jegyzékével ellenőrizzük. Ez sértetlenség-ellenőrzés, nem független tanúsítás. Ebben a lépésben nem fut letöltött kód.</value></data>
+  <data name="TronExtractConfirm" xml:space="preserve"><value>Lefuttatja a kiadó ellenőrzött önkicsomagolóját további jogosultságemelés kérése nélkül (a TweakHub jelenlegi jogosultságait örökli). A régebbi kibontott példány lecserélődik; a helyi módosításai elvesznek. A csomagot és a kibontott fájlokat indítás előtt ellenőrizzük. A Tron tisztítás ebben a lépésben nem indul el.</value></data>
+  <data name="TronRunConfirm" xml:space="preserve"><value>Mentette a fájljait, és újraindította a gépet a függőben lévő Windows-frissítések befejezéséhez? A Tron szoftvereket/fájlokat távolíthat el, beállításokat módosíthat, és órákig futhat; a megszakítása félig módosított Windowst hagyhat. A kompatibilitás az Ön buildjével nem garantált: ne bírálja felül a Tron operációsrendszer-ellenőrzéseit.
+
+Indítás emelt jogosultsággal látható konzolban, saját felelősségkizáró nyilatkozattal. Argumentumok: -p -spr -m -sor -se -scs: megőrzik az energiabeállításokat, a lapozófájl konfigurációját, az alapértelmezett alkalmazásokat, a OneDrive-ot és az eseménynaplókat, és kihagyják az egyéni szkripteket. A többi tisztítási/javítási művelet ettől még lefut. Automatikus EULA-elfogadás, újraindítás, e-mail vagy naplófeltöltés nincs bekapcsolva. A TweakHub mentései nem tudják visszavonni a Tront. Folytatja?</value></data>
+  <data name="TronReady" xml:space="preserve"><value>A kibontott fájlok ellenőrizve. A Tron futtatása előtt olvassa át a dokumentációt.</value></data>
+  <data name="TronStarted" xml:space="preserve"><value>A Tron külön, emelt jogosultságú konzolban elindult. Kövesse az utasításait. A TweakHub bezárása nem állítja le; ez nem a sikeres tisztítás jelentése.</value></data>
+  <data name="Working" xml:space="preserve"><value>Folyamatban… kérjük, várjon.</value></data>
+  <data name="AffinityTitle" xml:space="preserve"><value>Affinitás</value></data>
+  <data name="AffinityDescription" xml:space="preserve"><value>PCI-eszközök megszakításainak logikai CPU-khoz rendelése, nem alkalmazásfolyamatoké. Az USB/HID-eszközök általában a gazdavezérlőjük megszakításain osztoznak. Az azonos magot jelölő CPU-címkék az SMT-párokat mutatják. Az illesztőprogramok figyelmen kívül hagyhatják a házirendet; a rossz beállítás ronthatja a késleltetést vagy a stabilitást. Újraindítás szükséges, automatikus optimalizálás nincs.</value></data>
+  <data name="AutomaticAffinity" xml:space="preserve"><value>Windows automatikus elhelyezés</value></data>
+  <data name="AffinityHint" xml:space="preserve"><value>Válasszon egy vagy több logikai CPU-t, vagy a Windows automatikus elhelyezését. A fizikai mag címkék az SMT-párokat csoportosítják. Az „Eredeti visszaállítása” csak az affinitást érinti, az MSI-t és a prioritást nem.</value></data>
+  <data name="AffinityUnsupported" xml:space="preserve"><value>A kézi affinitás nem érhető el: a topológia nem olvasható, vagy a gép több processzorcsoportot használ. Nem találgatunk és nem vágunk le 64 bites maszkot. Az automatikus elhelyezés és a meglévő mentés visszaállítása elérhető marad.</value></data>
+  <data name="AffinitySelectionRequired" xml:space="preserve"><value>Válasszon legalább egy támogatott CPU-t, vagy használja a Windows automatikus elhelyezését.</value></data>
+  <data name="CpuLabel" xml:space="preserve"><value>CPU {0} · {1}. mag</value></data>
+  <data name="NoAutoSleepName" xml:space="preserve"><value>Hálózati tápról soha ne aludjon el automatikusan</value></data>
+  <data name="NoAutoSleepDescription" xml:space="preserve"><value>Beállítja a Windows energiagazdálkodási házirendjeit (Csoportházirend → Energiagazdálkodás) úgy, hogy hálózati tápról a gép magától soha ne kerüljön alvó vagy hibernált állapotba, a hibrid alvó állapot ki legyen kapcsolva, a lemezek soha ne álljanak le, és az energiatakarékos mód ne kapcsoljon be automatikusan és ne maradjon kényszerítve. Minden energiasémára érvényes; akkumulátorról semmi sem változik. A gépet kézzel továbbra is altathatja. A csoportházirend-szerkesztő továbbra is „Nincs konfigurálva” értéket mutat, mert az értékek közvetlenül a beállításjegyzékbe íródnak. A visszaállítás az eredeti értékeket adja vissza. Újraindítás szükséges.</value></data>
+  <data name="DisableSleepName" xml:space="preserve"><value>Alvás teljes kikapcsolása hálózati tápról</value></data>
+  <data name="DisableSleepDescription" xml:space="preserve"><value>Hálózati tápról a Windows nem engedi többé a készenléti állapotot (S1–S3), az alvó gomb nem csinál semmit, és az Alvó állapot eltűnik a Start menü energiamenüjéből. Csak akkor használja, ha soha nem altatja ezt a gépet. Választható, automatikusan nem ajánlott. A Modern Standby-t használó gépek nem S1–S3-at használnak, és megtartják a saját alvásukat. A visszaállítás az eredeti értékeket adja vissza. Újraindítás szükséges.</value></data>
+  <data name="TronBlockedByAntivirus" xml:space="preserve"><value>A Microsoft Defender (vagy a víruskereső) potenciálisan nemkívánatos szoftverként blokkolta és eltávolította a Tron csomagot. A TweakHub soha nem ad hozzá víruskereső-kivételeket. Ha megbízik a Tronban, maga adjon kivételt ennek a példánynak a Data\Tools\Tron mappájára és a C:\ProgramData\TweakHub-Tron-* mappákra, majd próbálja újra.</value></data>
+  <data name="LayoutButton" xml:space="preserve"><value>Javasolt elrendezés szerepek szerint</value></data>
+  <data name="LayoutTitle" xml:space="preserve"><value>Javasolt megszakítás-elrendezés</value></data>
+  <data name="LayoutIntro" xml:space="preserve"><value>Egy-egy fizikai mag a grafikának, az USB-nek, a hálózatnak és a hangnak, a 0. magon kívül, ennek a CPU-nak a topológiája alapján. Ez mérendő javaslat: az előny nem bizonyított. Csak az affinitás változik; az MSI és a prioritás marad. Vegye ki a jelölést azokról az eszközökről, amelyeket nem szeretne módosítani.</value></data>
+  <data name="LayoutRoleGpu" xml:space="preserve"><value>Grafika</value></data>
+  <data name="LayoutRoleUsb" xml:space="preserve"><value>USB</value></data>
+  <data name="LayoutRoleNetwork" xml:space="preserve"><value>Hálózat</value></data>
+  <data name="LayoutRoleAudio" xml:space="preserve"><value>Hang</value></data>
+  <data name="LayoutNoteHybrid" xml:space="preserve"><value>Hibrid CPU: csak a P-magokat használjuk.</value></data>
+  <data name="LayoutNoteCache" xml:space="preserve"><value>Több L3 gyorsítótáras (CCD-s) CPU: az eszközök a 3D V-Cache nélküli CCD-re kerülnek, vagy egyenlő gyorsítótárak esetén arra, amelyiken nincs a CPU 0.</value></data>
+  <data name="LayoutNoteShared" xml:space="preserve"><value>Ennek a CPU-nak 6 vagy kevesebb magja van: a hálózat és a hang egy magon osztozik.</value></data>
+  <data name="LayoutRss" xml:space="preserve"><value>A hálózati RSS nem változik: a kezdőpontjának áthelyezése miatt a Windows a sorokat és a processzorokat is módosítaná, amit nem lehet pontosan visszaállítani.</value></data>
+  <data name="LayoutUnavailable" xml:space="preserve"><value>Ezen a gépen nem javasolható elrendezés: több processzorcsoport, túl kevés mag vagy olvashatatlan topológia.</value></data>
+  <data name="LayoutNothingToDo" xml:space="preserve"><value>Minden eszköz affinitása már a javasolt.</value></data>
+  <data name="LayoutReminder" xml:space="preserve"><value>Az „Újraindítás” menüponttal indítsa újra, ne a „Leállítás”-sal (a gyorsindítás megőrzi a régi állapotot). Minden GPU-illesztőprogram-frissítés után ellenőrizze újra, mert visszaállíthatja ezeket az értékeket. Az 1% és 0,1% low képkockaidőket hasonlítsa össze, ne csak az átlagos FPS-t. Minden eszköz visszaállítás gombja visszavonja.</value></data>
+  <data name="LayoutChoice" xml:space="preserve"><value>{0}: CPU {1} – {2}</value></data>
+  <data name="LayoutGpuAudio" xml:space="preserve"><value>{0}: a videokártya HDMI/DisplayPort hangja, nem került áthelyezésre (nem ez a játékhang).</value></data>
+  <data name="LayoutAudioUnused" xml:space="preserve"><value>{0}: nincs mögötte működő hangeszköz (letiltva vagy hiányzik), nem került áthelyezésre.</value></data>
+  <data name="LayoutAudioUsb" xml:space="preserve"><value>Nincs használatban beépített hangkártya: az USB-hang (headsetek, DAC-ok, hanginterfészek) annak az USB-vezérlőnek a magját követi, amelyhez csatlakozik.</value></data>
+  <data name="LayoutUsbController" xml:space="preserve"><value>USB {0}: {1}</value></data>
+  <data name="LayoutUsbMouse" xml:space="preserve"><value>Egér</value></data>
+  <data name="LayoutUsbKeyboard" xml:space="preserve"><value>Billentyűzet</value></data>
+  <data name="LayoutUsbCamera" xml:space="preserve"><value>Kamera</value></data>
+  <data name="LayoutUsbAudio" xml:space="preserve"><value>hang: {0}</value></data>
+  <data name="LayoutUsbNothing" xml:space="preserve"><value>nincs egér, billentyűzet, kamera vagy alapértelmezett hangeszköz</value></data>
+  <data name="LayoutUsbAudioShared" xml:space="preserve"><value>{0} az egérrel vagy billentyűzettel osztozik az USB-vezérlőn, ezért az USB-magon marad. Ha saját magot szeretne neki, csatlakoztassa egy olyan vezérlő portjába, amelyen nincs egér és billentyűzet (lásd a fenti listát), majd nyissa meg újra ezt az elrendezést.</value></data>
+  <data name="LayoutFrontJack" xml:space="preserve"><value>{0} a gépház előlapi csatlakozójába van dugva: ez a kábel a házon belül fut, és gyakran zajt szed fel. Játékhoz az alaplap hátsó csatlakozóját használja.</value></data>
+  <data name="LayoutLoadTitle" xml:space="preserve"><value>Most, 2 másodperc alatt mért terhelés (játék futása közben más):</value></data>
+  <data name="LayoutLoadCpu" xml:space="preserve"><value>CPU {0}: {1:0}% foglalt, {2:0.0}% megszakítás és DPC, {3:0} megszakítás/s</value></data>
+  <data name="LayoutLoadBusy" xml:space="preserve"><value>A CPU {0} már most {1:0}%-ban foglalt: egy program használja. Alkalmazás előtt nézze meg a Feladatkezelőt.</value></data>
+  <data name="LayoutDisabled" xml:space="preserve"><value>{0}: letiltva vagy nem működik, kimaradt az elrendezésből.</value></data>
+  <data name="LayoutNetDisconnected" xml:space="preserve"><value>{0}: nincs hálózati kapcsolat, kimaradt az elrendezésből.</value></data>
+  <data name="LayoutMsiChoice" xml:space="preserve"><value>MSI bekapcsolása ennél: {0} (az illesztőprogramja támogatja, most ki van kapcsolva)</value></data>
+  <data name="LayoutStoragePinned" xml:space="preserve"><value>{0} csak ehhez van kötve: {1}. A több sorral rendelkező tárolóvezérlők a Windows alapértelmezett elosztásával gyorsabbak. Az affinitás alaphelyzetbe állításához használja a visszaállítás gombot vagy a szerkesztőt.</value></data>
+  <data name="LayoutActive" xml:space="preserve"><value>Most aktív: {0}</value></data>
+  <data name="LayoutPendingRestart" xml:space="preserve"><value>Beállítva, de a Windows újraindításig még a régi magokat használja: {0}</value></data>
+  <data name="LayoutResetTitle" xml:space="preserve"><value>Megszakítás-elrendezés visszaállt</value></data>
+  <data name="LayoutResetMessage" xml:space="preserve"><value>A javasolt megszakítás-affinitás eltűnt ezekről az eszközökről, általában illesztőprogram-frissítés után:
+{0}
+
+Nyissa meg az Eszközök → Affinitás részt, és alkalmazza újra a javasolt elrendezést.</value></data>
+</root>

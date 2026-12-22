@@ -1,0 +1,1121 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Title" xml:space="preserve">
+    <value>Eszközök és késleltetés</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Tekintse át a biztonságosan letiltható eszközöket, a megszakítás-beállításokat, a beviteli eszközök USB-útvonalát és a stabilitást rontó finomhangolásokat. Minden módosítás megerősítést kér és visszavonható.</value>
+  </data>
+  <data name="TabDevices" xml:space="preserve">
+    <value>Eszközök</value>
+  </data>
+  <data name="TabInterrupts" xml:space="preserve">
+    <value>Megszakítások és MSI</value>
+  </data>
+  <data name="TabUsb" xml:space="preserve">
+    <value>USB és bevitel</value>
+  </data>
+  <data name="TabChecks" xml:space="preserve">
+    <value>Finomhangolás-ellenőrzés</value>
+  </data>
+  <data name="TabTools" xml:space="preserve">
+    <value>Eszközök és források</value>
+  </data>
+  <data name="Scan" xml:space="preserve">
+    <value>Vizsgálat</value>
+  </data>
+  <data name="Scanning" xml:space="preserve">
+    <value>Plug and Play eszközök olvasása…</value>
+  </data>
+  <data name="Scanned" xml:space="preserve">
+    <value>Vizsgálva: {0}. Semmi sem változik, amíg nem választ műveletet.</value>
+  </data>
+  <data name="ScanFailed" xml:space="preserve">
+    <value>A vizsgálat nem fejezhető be: {0}</value>
+  </data>
+  <data name="DevicesDescription" xml:space="preserve">
+    <value>Plug and Play leltár megjegyzésekkel azokról az eszközökről, amelyeket a késleltetési útmutatók gyakran letiltanak, és arról, mi nem működik utána. A „Nincs jelen” vagy a „nincs gyermekeszköz” soha nem bizonyítja, hogy egy eszköz használaton kívül van.</value>
+  </data>
+  <data name="EnableAll" xml:space="preserve">
+    <value>Mind újraengedélyezése</value>
+  </data>
+  <data name="EnableAllHint" xml:space="preserve">
+    <value>Újraengedélyez minden, a TweakHub által letiltott eszközt. A máshol letiltottak változatlanok maradnak.</value>
+  </data>
+  <data name="Export" xml:space="preserve">
+    <value>Jelentés exportálása</value>
+  </data>
+  <data name="TileTotal" xml:space="preserve">
+    <value>Eszközök</value>
+  </data>
+  <data name="TileSuggested" xml:space="preserve">
+    <value>Megjegyzéssel</value>
+  </data>
+  <data name="TileDisabled" xml:space="preserve">
+    <value>Letiltva</value>
+  </data>
+  <data name="TileProblems" xml:space="preserve">
+    <value>Problémás</value>
+  </data>
+  <data name="CategoriesTitle" xml:space="preserve">
+    <value>Eszközállapot</value>
+  </data>
+  <data name="SuggestedOnly" xml:space="preserve">
+    <value>Csak a megjegyzéssel ellátott eszközök</value>
+  </data>
+  <data name="ColumnClass" xml:space="preserve">
+    <value>Osztály</value>
+  </data>
+  <data name="ColumnCategory" xml:space="preserve">
+    <value>Állapot</value>
+  </data>
+  <data name="ColumnAdvice" xml:space="preserve">
+    <value>Megjegyzés</value>
+  </data>
+  <data name="Breaks" xml:space="preserve">
+    <value>Ami nem fog működni:</value>
+  </data>
+  <data name="Disable" xml:space="preserve">
+    <value>Letiltás</value>
+  </data>
+  <data name="Enable" xml:space="preserve">
+    <value>Bekapcsolás</value>
+  </data>
+  <data name="DisableConfirmTitle" xml:space="preserve">
+    <value>Letiltja az eszközt?</value>
+  </data>
+  <data name="DisableConfirmMessage" xml:space="preserve">
+    <value>A(z) {0} eszköz le lesz tiltva az Eszközkezelőben. Ebből a listából vagy a „Mind újraengedélyezése” gombbal ismét engedélyezheti.</value>
+  </data>
+  <data name="HighRiskWarning" xml:space="preserve">
+    <value>Figyelem: ez alapvető rendszer-, tároló-, hálózati vagy beviteli eszköz. A letiltása megakadályozhatja a Windows indulását, vagy billentyűzet, egér vagy hálózat nélkül hagyhatja.</value>
+  </data>
+  <data name="AvoidWarning" xml:space="preserve">
+    <value>Ez az eszköz gyakran szerepel késleltetési útmutatókban, de a letiltása nem hoz megbízható előnyt, és gondokat okozhat. A TweakHub azt javasolja, hogy hagyja engedélyezve.</value>
+  </data>
+  <data name="ToggleFailedTitle" xml:space="preserve">
+    <value>Az eszköz nem változott</value>
+  </data>
+  <data name="InterruptsDescription" xml:space="preserve">
+    <value>PCI-eszközök és az, hogyan jeleznek a CPU-nak. Az MSI (üzenetjelzéses megszakítás) elkerüli a megosztott megszakítási vonalakat; a prioritás és a CPU-affinitás haladó beállítás, amely csak bizonyos esetekben segít.</value>
+  </data>
+  <data name="RestartNote" xml:space="preserve">
+    <value>A módosítások újraindítás után lépnek életbe.</value>
+  </data>
+  <data name="TilePciDevices" xml:space="preserve">
+    <value>PCI-eszközök</value>
+  </data>
+  <data name="TileMsi" xml:space="preserve">
+    <value>MSI-t használ</value>
+  </data>
+  <data name="TileAffinity" xml:space="preserve">
+    <value>Egyéni affinitás</value>
+  </data>
+  <data name="InterruptModeByClass" xml:space="preserve">
+    <value>Megszakítási mód osztályonként</value>
+  </data>
+  <data name="InterruptMsi" xml:space="preserve">
+    <value>MSI</value>
+  </data>
+  <data name="InterruptLineBased" xml:space="preserve">
+    <value>Vonalalapú</value>
+  </data>
+  <data name="ColumnMode" xml:space="preserve">
+    <value>Mód</value>
+  </data>
+  <data name="ColumnLimit" xml:space="preserve">
+    <value>Üzenetek</value>
+  </data>
+  <data name="ColumnPriority" xml:space="preserve">
+    <value>Prioritás</value>
+  </data>
+  <data name="ColumnAffinity" xml:space="preserve">
+    <value>CPU-affinitás</value>
+  </data>
+  <data name="AffinityAuto" xml:space="preserve">
+    <value>Automatikus (Windows)</value>
+  </data>
+  <data name="PriorityUndefined" xml:space="preserve">
+    <value>Alapértelmezett</value>
+  </data>
+  <data name="PriorityLow" xml:space="preserve">
+    <value>Alacsony</value>
+  </data>
+  <data name="PriorityNormal" xml:space="preserve">
+    <value>Normál</value>
+  </data>
+  <data name="PriorityHigh" xml:space="preserve">
+    <value>Magas</value>
+  </data>
+  <data name="EditorHint" xml:space="preserve">
+    <value>Csak a szükségeset módosítsa, egyszerre egy eszközt, és újraindítás után tesztelje. Az „Eredeti visszaállítása” a TweakHub által talált értékeket állítja vissza.</value>
+  </data>
+  <data name="UseMsi" xml:space="preserve">
+    <value>Üzenetjelzéses megszakítás (MSI) használata</value>
+  </data>
+  <data name="MsiNotSupported" xml:space="preserve">
+    <value>Az eszköz illesztőprogramja nem deklarál MSI-támogatást.</value>
+  </data>
+  <data name="AffinityHint" xml:space="preserve">
+    <value>Jelölje ki az eszköz megszakításait kezelhető CPU-kat. Az aktuális beállítás megtartásához hagyja mindet kikapcsolva; az automatikushoz az „Eredeti visszaállítása” gombot használja.</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Alkalmazás</value>
+  </data>
+  <data name="RestoreOriginal" xml:space="preserve">
+    <value>Eredeti visszaállítása</value>
+  </data>
+  <data name="ApplyConfirmTitle" xml:space="preserve">
+    <value>Módosítja a megszakítás-beállításokat?</value>
+  </data>
+  <data name="ApplyConfirmMessage" xml:space="preserve">
+    <value>A TweakHub elmenti és módosítja a(z) {0} megszakítás-beállításait. Ha az eszköz újraindítás után nem működik, használja az „Eredeti visszaállítása” gombot vagy a csökkentett módot.</value>
+  </data>
+  <data name="ApplyFailedTitle" xml:space="preserve">
+    <value>A módosítás nem lett alkalmazva</value>
+  </data>
+  <data name="ApplyFailedMessage" xml:space="preserve">
+    <value>A módosítást nem sikerült kiírni vagy ellenőrizni. Ellenőrizze, hogy elfogadta-e a rendszergazdai kérést.</value>
+  </data>
+  <data name="UsbDescription" xml:space="preserve">
+    <value>Az út minden egértől, billentyűzettől és kontrollertől a CPU-ig: minden külső hub egy ugrást ad hozzá, az USB energiatakarékosság pedig ébredési késést okozhat.</value>
+  </data>
+  <data name="PlanSuspendTitle" xml:space="preserve">
+    <value>USB szelektív felfüggesztés</value>
+  </data>
+  <data name="PlanSuspendDescription" xml:space="preserve">
+    <value>Engedi, hogy a Windows az aktív sémában lekapcsolja a tétlen USB-eszközök áramát. Kikapcsolva asztali gépen elkerülhetők az ébredési tüskék; laptopon rövidülhet az akkumulátor üzemideje.</value>
+  </data>
+  <data name="PlanSuspendOn" xml:space="preserve">
+    <value>Engedélyezve az aktív sémában (hálózati tápról)</value>
+  </data>
+  <data name="PlanSuspendOff" xml:space="preserve">
+    <value>Letiltva az aktív sémában (hálózati tápról)</value>
+  </data>
+  <data name="PlanSuspendUnknown" xml:space="preserve">
+    <value>Nem érhető el az aktív sémában</value>
+  </data>
+  <data name="PlanSuspendDisable" xml:space="preserve">
+    <value>Kikapcsolás</value>
+  </data>
+  <data name="PollingTitle" xml:space="preserve">
+    <value>Egér-lekérdezési teszt</value>
+  </data>
+  <data name="PollingDescription" xml:space="preserve">
+    <value>A nyers bemeneti üzenetekből becsüli, milyen gyakran jelent az egér a Windowsnak. Böngésző nélkül, helyben; mikroszekundumos pontossághoz használja a DeepPollt.</value>
+  </data>
+  <data name="PollingStart" xml:space="preserve">
+    <value>Teszt indítása</value>
+  </data>
+  <data name="PollingMove" xml:space="preserve">
+    <value>Mozgassa gyorsan körben az egeret 4 másodpercig…</value>
+  </data>
+  <data name="PollingTooFew" xml:space="preserve">
+    <value>Nem volt elég mozgás. Tartsa fókuszban a TweakHubot, és mozgassa folyamatosan az egeret.</value>
+  </data>
+  <data name="PollingResult" xml:space="preserve">
+    <value>{0} jelentés mérve. Az oszlopok a gyakoriság stabilitását mutatják.</value>
+  </data>
+  <data name="ControllerTestTitle" xml:space="preserve"><value>Kontrollerjelentések időzítése</value></data>
+  <data name="ControllerTestDescription" xml:space="preserve"><value>Azt méri, milyen gyakran és milyen egyenletesen küldenek jelentést a csatlakoztatott kontrollerek a Windowsnak: Xbox padoknál XInput, DualShock 4, DualSense és más HID padoknál Raw Input.</value></data>
+  <data name="ControllerTestLimits" xml:space="preserve"><value>Ez nem a gombnyomástól a képernyőig tartó teljes késleltetés: annak méréséhez külső hardver kell. Az Xbox padok csak változáskor számítanak jelentést, ezért a mozdulatlanul vagy ütközésig tartott kar rontja az eredményt.</value></data>
+  <data name="ControllerTestMove" xml:space="preserve"><value>Forgassa lassan körben mindkét kart {0} másodpercig, megállás nélkül…</value></data>
+  <data name="ControllerTestNone" xml:space="preserve"><value>Nem található kontroller. Csatlakoztasson egyet, egy gombbal ébressze fel, és indítsa újra a tesztet.</value></data>
+  <data name="ControllerTestFailed" xml:space="preserve"><value>A teszt nem futtatható: {0}</value></data>
+  <data name="ControllerTestTooFew" xml:space="preserve"><value>Nem érkezett elég jelentés ettől a kontrollertől ({0}). Indítsa újra, és az egész teszt alatt mozgassa mindkét kart.</value></data>
+  <data name="ControllerTestDisconnected" xml:space="preserve"><value>A kontroller a teszt közben lekapcsolódott: az adatok csak az addigi időt fedik le.</value></data>
+  <data name="ControllerXInput" xml:space="preserve"><value>XInput kontroller {0}</value></data>
+  <data name="ControllerTimingIntervals" xml:space="preserve"><value>Medián időköz {0} ms · ingadozás {1} ms (átlagos eltérés a mediántól) · az időközök 99%-a {2} ms-on belül</value></data>
+  <data name="ControllerTimingSamples" xml:space="preserve"><value>{0} időköz mérve · {1}, másokkal együtt érkezett jelentés kihagyva</value></data>
+  <data name="ControllerReadStep" xml:space="preserve"><value>A kontroller állapota átlagosan {0} ms-onként olvasódik ki: ennél kisebb különbségek nem látszanak.</value></data>
+  <data name="ControllerAverageWait" xml:space="preserve"><value>Becslés: egy új bemenet átlagosan kb. {0} ms-ot vár a következő jelentésre (a medián időköz fele). Ez számított, nem mért érték.</value></data>
+  <data name="DualShockToolsNote" xml:space="preserve"><value>DualShock 4, DualSense vagy DualSense Edge kontrollert használ? A DualShock Tools teszteli és kalibrálja őket. Külső webhely, Chrome vagy Edge kell hozzá (WebHID). A kalibrálás magát a kontrollert módosíthatja: előbb olvassa el a webhely utasításait.</value></data>
+  <data name="DualShockToolsOpen" xml:space="preserve"><value>DualShock Tools megnyitása</value></data>
+  <data name="InputDevicesTitle" xml:space="preserve">
+    <value>Beviteli eszközök</value>
+  </data>
+  <data name="NoInputDevices" xml:space="preserve">
+    <value>Nem található egér, billentyűzet vagy kontroller.</value>
+  </data>
+  <data name="InputMouse" xml:space="preserve">
+    <value>Egér</value>
+  </data>
+  <data name="InputKeyboard" xml:space="preserve">
+    <value>Billentyűzet</value>
+  </data>
+  <data name="InputController" xml:space="preserve">
+    <value>Kontroller</value>
+  </data>
+  <data name="NotUsb" xml:space="preserve">
+    <value>Nem USB-n csatlakozik</value>
+  </data>
+  <data name="HubsNone" xml:space="preserve">
+    <value>Közvetlenül a vezérlőre (külső hub nélkül)</value>
+  </data>
+  <data name="Hubs" xml:space="preserve">
+    <value>{0} külső hub az útvonalban</value>
+  </data>
+  <data name="HopController" xml:space="preserve">
+    <value>USB-vezérlő</value>
+  </data>
+  <data name="HopHub" xml:space="preserve">
+    <value>Hub</value>
+  </data>
+  <data name="HopCpu" xml:space="preserve">
+    <value>Processzor és lapkakészlet</value>
+  </data>
+  <data name="ControllerMode" xml:space="preserve">
+    <value>Vezérlő: {0}</value>
+  </data>
+  <data name="ControllerUnknown" xml:space="preserve">
+    <value>Ismeretlen vezérlőmód</value>
+  </data>
+  <data name="DeviceSuspendOn" xml:space="preserve">
+    <value>energiatakarékosság engedélyezve</value>
+  </data>
+  <data name="DeviceSuspendOff" xml:space="preserve">
+    <value>energiatakarékosság kikapcsolva</value>
+  </data>
+  <data name="DeviceSuspendDisable" xml:space="preserve">
+    <value>Energiatakarékosság kikapcsolása</value>
+  </data>
+  <data name="ReconnectNote" xml:space="preserve">
+    <value>Kész. A módosítás alkalmazásához húzza ki és csatlakoztassa újra az eszközt, vagy indítsa újra a gépet.</value>
+  </data>
+  <data name="ChecksDescription" xml:space="preserve">
+    <value>Megkeresi a stabilitást, biztonságot vagy bevitelt rontó népszerű finomhangolásokat (a RepairBadTweaks listáját), és visszaállítja a Windows alapértelmezését. A beállításjegyzék-javításokról mentés készül, és visszavonhatók.</value>
+  </data>
+  <data name="ChecksScan" xml:space="preserve">
+    <value>Ellenőrzés</value>
+  </data>
+  <data name="ChecksScanElevatedHint" xml:space="preserve">
+    <value>A rendszerindítási időzítő-beállításokat is olvassa, amihez rendszergazdai jog kell.</value>
+  </data>
+  <data name="ChecksSummary" xml:space="preserve">
+    <value>{0} ellenőrzés, {1} javítandó.</value>
+  </data>
+  <data name="ChecksManagedNote" xml:space="preserve">
+    <value>A Win32PrioritySeparation, Prefetch és SysMain értékeket a „Beállításjegyzék-finomhangolások” kezelik, a TweakHub ott őrzi a mentéseiket.</value>
+  </data>
+  <data name="Repair" xml:space="preserve">
+    <value>Alapértelmezés visszaállítása</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Visszavonás</value>
+  </data>
+  <data name="RepairConfirmTitle" xml:space="preserve">
+    <value>Visszaállítja a Windows alapértelmezését?</value>
+  </data>
+  <data name="RepairConfirmMessage" xml:space="preserve">
+    <value>{0} visszaáll a Windows alapértelmezésére.</value>
+  </data>
+  <data name="RepairNoUndo" xml:space="preserve">
+    <value>Ez a javítás Windows-parancsot futtat, és a TweakHubból nem vonható vissza.</value>
+  </data>
+  <data name="RepairVerifyFailed" xml:space="preserve">
+    <value>A beállításjegyzék módosítását nem sikerült ellenőrizni.</value>
+  </data>
+  <data name="CheckStatusOk" xml:space="preserve">
+    <value>Alapértelmezett</value>
+  </data>
+  <data name="CheckStatusFlagged" xml:space="preserve">
+    <value>Finomhangolás módosította</value>
+  </data>
+  <data name="CheckStatusNeedsAdministrator" xml:space="preserve">
+    <value>Ellenőrizze rendszergazdaként az olvasáshoz</value>
+  </data>
+  <data name="CategoryHealthy" xml:space="preserve">
+    <value>Működik</value>
+  </data>
+  <data name="CategoryHealthyHint" xml:space="preserve">
+    <value>Jelen van, Plug and Play probléma nélkül. Ez nem méri, mennyire használják.</value>
+  </data>
+  <data name="CategoryNotPresent" xml:space="preserve">
+    <value>Nincs jelen</value>
+  </data>
+  <data name="CategoryNotPresentHint" xml:space="preserve">
+    <value>A Windows emlékszik rá, de most nincs csatlakoztatva (általában 45-ös kód): például régi USB-port, monitor vagy virtuális eszköz. Nem hiba és nem késleltetési gond; a letiltása nem hoz előnyt.</value>
+  </data>
+  <data name="CategoryDisabled" xml:space="preserve">
+    <value>Letiltva</value>
+  </data>
+  <data name="CategoryDisabledHint" xml:space="preserve">
+    <value>Letiltva az Eszközkezelőben (22-es hibakód).</value>
+  </data>
+  <data name="CategoryProblem" xml:space="preserve">
+    <value>Problémás</value>
+  </data>
+  <data name="CategoryProblemHint" xml:space="preserve">
+    <value>A Windows hibát jelez ennél az eszköznél: letiltás helyett az illesztőprogramot vizsgálja meg.</value>
+  </data>
+  <data name="CategoryIdleBus" xml:space="preserve">
+    <value>Busz gyermekeszközök nélkül</value>
+  </data>
+  <data name="CategoryIdleBusHint" xml:space="preserve">
+    <value>Busz vagy felsoroló, amelyhez most nem csatlakozik eszköz; szükség lehet rá, amikor később megjelenik egy.</value>
+  </data>
+  <data name="AdviceCommon" xml:space="preserve">
+    <value>Általában biztonságosan letiltható</value>
+  </data>
+  <data name="AdviceSituational" xml:space="preserve">
+    <value>Attól függ, mit használ</value>
+  </data>
+  <data name="AdviceAvoid" xml:space="preserve">
+    <value>Hagyja engedélyezve</value>
+  </data>
+  <data name="RuleHpet" xml:space="preserve">
+    <value>Nagy pontosságú eseményidőzítő: a késleltetési útmutatók gyakran letiltják, de a modern Windows maga választ időzítőt, és a kikapcsolása nem hoz megbízható nyereséget.</value>
+  </data>
+  <data name="RuleHpetBreaks" xml:space="preserve">
+    <value>Egyes játékok, eszközök és régebbi illesztőprogramok, amelyek számítanak rá; az időzítés kevésbé stabil lehet.</value>
+  </data>
+  <data name="RuleSmBus" xml:space="preserve">
+    <value>SMBus-vezérlő: az alaplapi memória- és érzékelőlapkákat olvassa.</value>
+  </data>
+  <data name="RuleSmBusBreaks" xml:space="preserve">
+    <value>Hardverfigyelő, RAM-információs, RGB-világítás- és ventilátorvezérlő eszközök.</value>
+  </data>
+  <data name="RuleKernelDebug" xml:space="preserve">
+    <value>Csak hálózaton keresztüli rendszermag-hibakereséshez használt hálózati adapter.</value>
+  </data>
+  <data name="RuleKernelDebugBreaks" xml:space="preserve">
+    <value>Hálózati rendszermag-hibakeresés (csak fejlesztőknek).</value>
+  </data>
+  <data name="RuleSystemSpeaker" xml:space="preserve">
+    <value>Alaplapi hangjelző a régi típusú rendszersípokhoz.</value>
+  </data>
+  <data name="RuleSystemSpeakerBreaks" xml:space="preserve">
+    <value>Csak az alaplapi sípolás.</value>
+  </data>
+  <data name="RuleWanMiniport" xml:space="preserve">
+    <value>Beépített VPN- és betárcsázós protokollok (IKEv2, L2TP, PPTP, SSTP, PPPoE).</value>
+  </data>
+  <data name="RuleWanMiniportBreaks" xml:space="preserve">
+    <value>Windows VPN-kapcsolatok, PPPoE internet és egyes harmadik féltől származó VPN-kliensek.</value>
+  </data>
+  <data name="RuleRdpBus" xml:space="preserve">
+    <value>A helyi eszközöket a távoli asztali munkamenetekbe irányítja át.</value>
+  </data>
+  <data name="RuleRdpBusBreaks" xml:space="preserve">
+    <value>Nyomtatók, meghajtók és USB-eszközök a távoli asztali munkameneteken belül.</value>
+  </data>
+  <data name="RuleVirtualDrive" xml:space="preserve">
+    <value>Létrehozza a virtuális lemezeket, amelyeket a Windows VHD és VHDX fájlokból csatol.</value>
+  </data>
+  <data name="RuleVirtualDriveBreaks" xml:space="preserve">
+    <value>Virtuális lemezek (VHD/VHDX) csatolása és az ezekre épülő eszközök.</value>
+  </data>
+  <data name="RuleNdisVirtual" xml:space="preserve">
+    <value>Virtuális hálózati adaptereket hoz létre VPN-ekhez és virtualizációs eszközökhöz.</value>
+  </data>
+  <data name="RuleNdisVirtualBreaks" xml:space="preserve">
+    <value>Egyes VPN-kliensek és virtuális gépek hálózata.</value>
+  </data>
+  <data name="RuleUmBus" xml:space="preserve">
+    <value>Busz a felhasználói módú illesztőprogramokhoz.</value>
+  </data>
+  <data name="RuleUmBusBreaks" xml:space="preserve">
+    <value>Egyes érzékelők, hordozható eszközök, nyomtatók és vegyesvalóság-headsetek.</value>
+  </data>
+  <data name="RuleCompositeBus" xml:space="preserve">
+    <value>A Windows ezzel a busszal épít összetett eszközöket.</value>
+  </data>
+  <data name="RuleCompositeBusBreaks" xml:space="preserve">
+    <value>Egyes vezeték nélküli adapterek, Bluetooth LE eszközök és dokkolók.</value>
+  </data>
+  <data name="RuleHyperV" xml:space="preserve">
+    <value>Hyper-V virtualizációs infrastruktúra.</value>
+  </data>
+  <data name="RuleHyperVBreaks" xml:space="preserve">
+    <value>Hyper-V, WSL 2, Windows Sandbox, Docker Desktop és virtualizáción alapuló biztonság.</value>
+  </data>
+  <data name="RuleWifiDirect" xml:space="preserve">
+    <value>Virtuális adapter Wi-Fi Direct kapcsolatokhoz.</value>
+  </data>
+  <data name="RuleWifiDirectBreaks" xml:space="preserve">
+    <value>Mobil elérési pont, vezeték nélküli kijelző (Miracast) és közeli megosztás Wi-Fin.</value>
+  </data>
+  <data name="RuleTeredo" xml:space="preserve">
+    <value>IPv6 alagútadapterek (Teredo, ISATAP).</value>
+  </data>
+  <data name="RuleTeredoBreaks" xml:space="preserve">
+    <value>Xbox hálózati csoportos csevegés és többjátékos mód egyes hálózatokon, valamint régebbi IPv6-beállítások.</value>
+  </data>
+  <data name="RuleVirtualPrinter" xml:space="preserve">
+    <value>Virtuális nyomtatási sor (PDF, XPS, Fax vagy OneNote).</value>
+  </data>
+  <data name="RuleVirtualPrinterBreaks" xml:space="preserve">
+    <value>Nyomtatás arra a virtuális nyomtatóra.</value>
+  </data>
+  <data name="CheckBcdTimers" xml:space="preserve">
+    <value>Kényszerített rendszerindítási időzítők (bcdedit)</value>
+  </data>
+  <data name="CheckBcdTimersExplain" xml:space="preserve">
+    <value>A useplatformclock, disabledynamictick, useplatformtick és tscsyncpolicy hibakeresésre szolgál; a kényszerítésük általában növeli az időzítő többletterhét.</value>
+  </data>
+  <data name="CheckMitigations" xml:space="preserve">
+    <value>CPU-sebezhetőségek elleni védelmek</value>
+  </data>
+  <data name="CheckMitigationsExplain" xml:space="preserve">
+    <value>A FeatureSettingsOverride kikapcsolja a Spectre és Meltdown elleni védelmet. A jelenlegi CPU-kon kicsi a sebességnyereség, a gép pedig kihasználhatóvá válik.</value>
+  </data>
+  <data name="CheckAutoTuning" xml:space="preserve">
+    <value>TCP fogadási ablak automatikus hangolása</value>
+  </data>
+  <data name="CheckAutoTuningExplain" xml:space="preserve">
+    <value>Az automatikus hangolás korlátozása lassítja a letöltést gyors kapcsolatokon, és nem csökkenti a pinget.</value>
+  </data>
+  <data name="CheckSvcHostSplit" xml:space="preserve">
+    <value>Szolgáltatásgazdák csoportosítása</value>
+  </data>
+  <data name="CheckSvcHostSplitExplain" xml:space="preserve">
+    <value>Az SvcHostSplitThresholdInKB növelése csak elrejti a folyamatokat a Feladatkezelőben; a külön szolgáltatásgazdák stabilabbak.</value>
+  </data>
+  <data name="CheckThreadDpc" xml:space="preserve">
+    <value>Szálas DPC-k</value>
+  </data>
+  <data name="CheckThreadDpcExplain" xml:space="preserve">
+    <value>A ThreadDpcEnable=0 minden halasztott eljáráshívást magas prioritáson futtat, ami ronthatja a késleltetést.</value>
+  </data>
+  <data name="CheckErrorReporting" xml:space="preserve">
+    <value>Windows hibajelentés</value>
+  </data>
+  <data name="CheckErrorReportingExplain" xml:space="preserve">
+    <value>A letiltása megszünteti a hibák diagnosztizálását segítő összeomlási jelentéseket, és nem javítja a teljesítményt.</value>
+  </data>
+  <data name="CheckInputQueues" xml:space="preserve">
+    <value>Egér- és billentyűzetsor mérete</value>
+  </data>
+  <data name="CheckInputQueuesExplain" xml:space="preserve">
+    <value>A MouseDataQueueSize vagy KeyboardDataQueueSize csökkentése bevitelt veszíthet el löketekben; a bemeneti késleltetést nem csökkenti.</value>
+  </data>
+  <data name="CheckCsrssPriority" xml:space="preserve">
+    <value>csrss.exe prioritása</value>
+  </data>
+  <data name="CheckCsrssPriorityExplain" xml:space="preserve">
+    <value>A csrss.exe kritikus Windows-folyamat; a CPU- vagy I/O-prioritásának kényszerítése nem hoz mérhető előnyt, és instabilitást okozhat.</value>
+  </data>
+  <data name="CheckMpo" xml:space="preserve">
+    <value>Multi-plane overlay letiltva</value>
+  </data>
+  <data name="CheckMpoExplain" xml:space="preserve">
+    <value>Az OverlayTestMode kikapcsolja az MPO-t. Csak akkor tartsa meg, ha a GPU-ján villódzást javít; egyébként az MPO csökkenti a késleltetést ablakos játékoknál.</value>
+  </data>
+  <data name="CheckMemoryManagement" xml:space="preserve">
+    <value>Memóriakezelő beállításai</value>
+  </data>
+  <data name="CheckMemoryManagementExplain" xml:space="preserve">
+    <value>A DisablePagingExecutive, LargeSystemCache, IoPageLockLimit és CacheUnmapBehindLengthInMB szerverkorszakbeli értékek, amelyek asztali gépen pazarolják a memóriát.</value>
+  </data>
+  <data name="CheckRawMouseThrottle" xml:space="preserve">
+    <value>Nyers egérbevitel korlátozása</value>
+  </data>
+  <data name="CheckRawMouseThrottleExplain" xml:space="preserve">
+    <value>A RawMouseThrottle értékek csak a háttérablakoknál számítanak; a kényszerítésük megváltoztatja a magas lekérdezési gyakoriságú egerek viselkedését, és játékban nem hoz nyereséget.</value>
+  </data>
+  <data name="CheckGlobalTimer" xml:space="preserve">
+    <value>Globális időzítő-felbontási kérések</value>
+  </data>
+  <data name="CheckGlobalTimerExplain" xml:space="preserve">
+    <value>Minden folyamat a bármely alkalmazás által kért legfinomabb időzítőt kapja, mint a Windows 10-en. Növeli az energiafogyasztást; csak akkor tartsa meg, ha egy adott régi játéknak kell.</value>
+  </data>
+  <data name="CheckProcessorStateRange" xml:space="preserve">
+    <value>Minimális processzorállapot zárolva</value>
+  </data>
+  <data name="CheckProcessorStateRangeExplain" xml:space="preserve">
+    <value>Egy finomhangoló eszköz lecsökkentette a minimális processzorállapot Windows által engedett legnagyobb értékét (normál esetben 100%). A beállítás ezen az értéken ragad, az energiaséma-szerkesztő nem tudja emelni, és a CPU-visszafogás finomhangolás sikertelen lehet. A javítás visszaállítja a Windows 100%-os korlátját.</value>
+  </data>
+  <data name="ScriptsTitle" xml:space="preserve">
+    <value>Marius Heier szkriptjei</value>
+  </data>
+  <data name="ScriptsDescription" xml:space="preserve">
+    <value>A szerző interaktív eszközei pontosan az általa leírt módon futtatva: a TweakHub rendszergazdai PowerShell ablakot nyit, amely letölti a szkriptet a tools.mariusheier.com oldalról és futtatja. A TweakHub nem ellenőrzi és nem módosítja, mit csinál a szkript.</value>
+  </data>
+  <data name="ScriptCpuDirect" xml:space="preserve">
+    <value>Minden USB-eszközt a vezérlőjéhez és a CPU-hoz rendel, majd felajánlja az MSI bekapcsolását és az USB energiatakarékosság kikapcsolását.</value>
+  </data>
+  <data name="ScriptDeepPoll" xml:space="preserve">
+    <value>Rendszermag-követéssel méri az egér és a kontroller valós lekérdezési gyakoriságát és ingadozását.</value>
+  </data>
+  <data name="ScriptDeepLog" xml:space="preserve">
+    <value>30 másodpercnyi kontrollerbevitelt rögzít; feltöltés előtt felsorolja, mit küldene.</value>
+  </data>
+  <data name="ScriptRig" xml:space="preserve">
+    <value>Összeveti USB-konfigurációját más felhasználók megosztott profiljaival, és beküldheti a sajátját.</value>
+  </data>
+  <data name="ScriptRun" xml:space="preserve">
+    <value>Futtatás rendszergazdaként</value>
+  </data>
+  <data name="ScriptPage" xml:space="preserve">
+    <value>A hivatalos oldal megnyitása</value>
+  </data>
+  <data name="ScriptWarningTitle" xml:space="preserve">
+    <value>Harmadik féltől származó szkript</value>
+  </data>
+  <data name="ScriptWarningMessage" xml:space="preserve">
+    <value>A(z) {0} szkriptet {2} készítette, nem a TweakHub. A TweakHub ezt a verziót egyszer töltötte le a szerző webhelyéről, ugyanazt a fájlt, amelyet a szerző egysoros parancsa futtat:
+
+{1}
+
+SHA-256: {3}
+
+Ha folytatja, UAC-kérés után rendszergazdai jogosultsággal fut, és csak addig, amíg a fájl egyezik ezzel a hash-sel. A TweakHub nem tudja ellenőrizni, mit csinál a szkript, és a hash csak ezt a fő szkriptet fedi le: amit futás közben letölt, az nincs ellenőrizve. Ha bizonytalan, előbb olvassa el a hivatalos oldalon. Ez a figyelmeztetés újra megjelenik, valahányszor a szerző módosítja ezt: {0}.</value>
+  </data>
+  <data name="LoadingInterrupts" xml:space="preserve">
+    <value>Megszakítás-beállítások olvasása…</value>
+  </data>
+  <data name="LoadingUsb" xml:space="preserve">
+    <value>USB-eszközök követése a CPU-ig…</value>
+  </data>
+  <data name="LoadingChecks" xml:space="preserve">
+    <value>Káros finomhangolások keresése…</value>
+  </data>
+  <data name="TabLinks" xml:space="preserve">
+    <value>Kapcsolatok</value>
+  </data>
+  <data name="LinksDescription" xml:space="preserve">
+    <value>Ellenőrzi, hogy a GPU, az NVMe meghajtók, a PCIe kártyák és az USB-eszközök teljes szélességen és sebességgel működnek-e, és mi megy a lapkakészleten át. Csak olvas: helyezze át az eszközt másik foglalatba vagy portba, majd nyomja meg újra a „Vizsgálat” gombot.</value>
+  </data>
+  <data name="LoadingLinks" xml:space="preserve">
+    <value>PCIe-kapcsolatok olvasása…</value>
+  </data>
+  <data name="PlatformTitle" xml:space="preserve">
+    <value>Platform</value>
+  </data>
+  <data name="BoardLabel" xml:space="preserve">
+    <value>Alaplap</value>
+  </data>
+  <data name="CpuLabel" xml:space="preserve">
+    <value>Processzor</value>
+  </data>
+  <data name="ChipsetLabel" xml:space="preserve">
+    <value>Lapkakészlet</value>
+  </data>
+  <data name="UplinkLabel" xml:space="preserve">
+    <value>CPU–lapkakészlet kapcsolat</value>
+  </data>
+  <data name="LinksTitle" xml:space="preserve">
+    <value>PCIe-eszközök</value>
+  </data>
+  <data name="NoLinkDevices" xml:space="preserve">
+    <value>Nem található kapcsolati adattal rendelkező PCIe-eszköz.</value>
+  </data>
+  <data name="LinkKindGpu" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="LinkKindNvme" xml:space="preserve">
+    <value>NVMe SSD</value>
+  </data>
+  <data name="LinkKindNetwork" xml:space="preserve">
+    <value>Hálózat</value>
+  </data>
+  <data name="LinkKindOther" xml:space="preserve">
+    <value>PCIe-eszköz</value>
+  </data>
+  <data name="LinkStatusOk" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="LinkStatusCheck" xml:space="preserve">
+    <value>Ellenőrzés</value>
+  </data>
+  <data name="LinkStatusBad" xml:space="preserve">
+    <value>Teljesítményt veszít</value>
+  </data>
+  <data name="LinkStatusUnknown" xml:space="preserve">
+    <value>Nem olvasható</value>
+  </data>
+  <data name="AttachCpu" xml:space="preserve">
+    <value>A CPU-hoz csatlakozik</value>
+  </data>
+  <data name="AttachChipset" xml:space="preserve">
+    <value>A lapkakészlethez csatlakozik</value>
+  </data>
+  <data name="AttachUnknown" xml:space="preserve">
+    <value>A csatlakozás nem határozható meg</value>
+  </data>
+  <data name="RootPort" xml:space="preserve">
+    <value>gyökérport: {0}</value>
+  </data>
+  <data name="LinkOk" xml:space="preserve">
+    <value>Minden sávval és az általa támogatott teljes sebességgel fut.</value>
+  </data>
+  <data name="LinkOkChipset" xml:space="preserve">
+    <value>Minden sávval és teljes sebességgel fut. A lapkakészleten halad át, amely egyetlen kapcsolaton osztozik a CPU felé az USB, SATA és a többi rajta lévő eszközzel.</value>
+  </data>
+  <data name="LinkLanesMissing" xml:space="preserve">
+    <value>x{1} helyett x{0} szélességgel fut. Általában a foglalat keskenyebb, vagy egy közeli M.2 vagy foglalat osztozik a sávjain: nézze meg az alaplap kézikönyvének sávmegosztási táblázatát, vagy helyezze az eszközt teljes szélességű foglalatba.</value>
+  </data>
+  <data name="LinkGpuOnChipset" xml:space="preserve">
+    <value>A GPU a lapkakészleten át csatlakozik, és az USB, SATA és más meghajtókkal osztozik a CPU felé vezető kapcsolaton. Helyezze a fő x16 foglalatba, amely a CPU-hoz legközelebb van.</value>
+  </data>
+  <data name="LinkGpuGenLower" xml:space="preserve">
+    <value>A kapcsolat PCIe {1} helyett PCIe {0}. A GPU-k tétlenül visszaveszik: indítson játékot vagy 3D-alkalmazást, és nyomja meg a „Vizsgálat” gombot. Ha ugyanaz marad, a foglalat vagy a CPU PCIe {0}-ra korlátozott.</value>
+  </data>
+  <data name="LinkGenLower" xml:space="preserve">
+    <value>A kapcsolat PCIe {1} helyett PCIe {0}: a foglalat lassabb az eszköznél. Ha az alaplapon van szabad PCIe {1} foglalat, helyezze át oda.</value>
+  </data>
+  <data name="LinkHidden" xml:space="preserve">
+    <value>Ezen a kártyán PCIe-kapcsoló van: a Windows csak a belső kapcsolatot látja, a valódi a GPU-illesztőprogram adatai nélkül nem olvasható.</value>
+  </data>
+  <data name="LinkChipsetUnknown" xml:space="preserve">
+    <value>A lapkakészlet nem ismerhető fel: a megosztott sávszélesség nem számítható ki.</value>
+  </data>
+  <data name="LinkChipsetIdle" xml:space="preserve">
+    <value>Egyetlen gyors eszköz sem megy át a lapkakészleten.</value>
+  </data>
+  <data name="LinkChipsetOk" xml:space="preserve">
+    <value>Gyors eszközök a lapkakészleten: {0}, legfeljebb {1:0.#} GB/s. A(z) {3} kapcsolat ({2:0.#} GB/s) elegendő.</value>
+  </data>
+  <data name="LinkChipsetShared" xml:space="preserve">
+    <value>Gyors eszközök a lapkakészleten: {0}, együtt legfeljebb {1:0.#} GB/s, több, mint a CPU felé vezető {3} kapcsolat ({2:0.#} GB/s). Egyszerre használva, például két SSD közötti másoláskor, megosztják a sávszélességet. Ez elméleti sávszélesség, nem mért forgalom.</value>
+  </data>
+  <data name="UsbTitle" xml:space="preserve">
+    <value>USB-eszközök</value>
+  </data>
+  <data name="UsbKindHub" xml:space="preserve">
+    <value>Hub</value>
+  </data>
+  <data name="UsbKindStorage" xml:space="preserve">
+    <value>Tárolás</value>
+  </data>
+  <data name="UsbKindVideo" xml:space="preserve">
+    <value>Kamera</value>
+  </data>
+  <data name="UsbKindInput" xml:space="preserve">
+    <value>Bevitel</value>
+  </data>
+  <data name="UsbKindAudio" xml:space="preserve">
+    <value>Hang</value>
+  </data>
+  <data name="UsbKindOther" xml:space="preserve">
+    <value>USB-eszköz</value>
+  </data>
+  <data name="LinkUsbSlowPort" xml:space="preserve">
+    <value>Támogatja az USB 3-at, de USB 2 sebességgel fut (480 Mb/s). Csatlakoztassa USB 3 portba (általában kék vagy SS jelölésű) USB 3 kábellel, USB 2 hub közbeiktatása nélkül, majd nyomja meg a „Vizsgálat” gombot.</value>
+  </data>
+  <data name="LinkUsbInputHub" xml:space="preserve">
+    <value>{0} hubon halad át. Egérnek vagy billentyűzetnek jobb a gép egyik portja: ott nem osztozik a hubon más eszközökkel.</value>
+  </data>
+  <data name="LinkUsbSharedHub" xml:space="preserve">
+    <value>Hubon osztozik ezzel: {0}. A hub mögött minden egyetlen kapcsolaton jut a géphez, így együtt használva megosztják a sávszélességet. Csatlakoztassa valamelyiket közvetlenül a géphez.</value>
+  </data>
+  <data name="LinkUsbOk" xml:space="preserve">
+    <value>A támogatott sebességgel fut.</value>
+  </data>
+  <data name="LinkUsbUnknown" xml:space="preserve">
+    <value>A hub nem jelentette ennek a portnak a sebességét.</value>
+  </data>
+  <data name="SourceCpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="SourceChipset" xml:space="preserve">
+    <value>Lapkakészlet</value>
+  </data>
+  <data name="M2Label" xml:space="preserve">
+    <value>M.2 foglalatok</value>
+  </data>
+  <data name="SlotsLabel" xml:space="preserve">
+    <value>PCIe foglalatok</value>
+  </data>
+  <data name="SharingLabel" xml:space="preserve">
+    <value>Sávmegosztás</value>
+  </data>
+  <data name="SharingNone" xml:space="preserve">
+    <value>Ezeknél a foglalatoknál nincs</value>
+  </data>
+  <data name="SharingDisables" xml:space="preserve">
+    <value>{0} használatban: {1} letiltva</value>
+  </data>
+  <data name="SharingLanes" xml:space="preserve">
+    <value>{0} használatban: {1} x{2} szélességgel fut</value>
+  </data>
+  <data name="BoardNotListed" xml:space="preserve">
+    <value>Ez az alaplap még nem szerepel a TweakHub listáján: a tanács általános marad.</value>
+  </data>
+  <data name="HintSharing" xml:space="preserve">
+    <value>Ezen az alaplapon: {0}.</value>
+  </data>
+  <data name="HintFasterM2" xml:space="preserve">
+    <value>M.2 foglalatok PCIe {0} sebességig ezen az alaplapon: {1}.</value>
+  </data>
+  <data name="HintCpuM2" xml:space="preserve">
+    <value>Ezen az alaplapon a CPU-hoz kötött M.2 foglalatok: {0}. Legalább egy szabadnak tűnik: ez a legjobb hely a rendszer- vagy játékmeghajtónak.</value>
+  </data>
+  <data name="HintSlotGen" xml:space="preserve">
+    <value>Az alaplap fő foglalata ({0}) PCIe {1} sebességig működik.</value>
+  </data>
+  <data name="LinkSlotLimit" xml:space="preserve">
+    <value>A foglalat PCIe {0} sebességig működik: az eszköz eléri az alaplap által engedett maximumot.</value>
+  </data>
+  <data name="LinkSlotLanes" xml:space="preserve">
+    <value>Ez az alaplap x{0} sávval köti be az M.2 foglalatot: a meghajtó a foglalat adta sebességgel fut, nem a teljes sebességén.</value>
+  </data>
+  <data name="HintWiderM2" xml:space="preserve">
+    <value>x{0} sávos M.2 foglalatok ezen az alaplapon: {1}.</value>
+  </data>
+  <data name="AdviceUnknown" xml:space="preserve">
+    <value>Nem értékelt — hagyja engedélyezve</value>
+  </data>
+  <data name="RuleUnknown" xml:space="preserve">
+    <value>Ehhez az eszközhöz nincs ellenőrzött letiltási javaslat. A működő eszköz vagy a gyermekek nélküli busz nem bizonyít elpazarolt CPU-időt; hagyja engedélyezve, ha nem ismeri a funkcióját.</value>
+  </data>
+  <data name="RuleUnknownBreaks" xml:space="preserve">
+    <value>Az eszköz és a tőle függő funkciók. A pontos hatás ismeretlen; előbb ellenőrizze az illesztőprogramját és a csatlakoztatott eszközöket.</value>
+  </data>
+  <data name="RuleUsbHub" xml:space="preserve">
+    <value>USB-hub, az alaplapi belső hubokat is beleértve. Hagyja engedélyezve: egy belső USB-kapcsolat RGB-t, ventilátorvezérlőt, Bluetooth-t vagy házportokat szolgálhat ki.</value>
+  </data>
+  <data name="RuleUsbHubBreaks" xml:space="preserve">
+    <value>A hub alatti összes eszköz, akár az egér/billentyűzet, világításvezérlés, hűtésvezérlés vagy belső perifériák. Késleltetés csökkentésére ne tiltsa le.</value>
+  </data>
+  <data name="LinkUsbHub" xml:space="preserve">
+    <value>USB-hub (lehet belső). Az USB 3 hubok USB 2 társat is mutatnak: a 480 Mb/s önmagában nem bizonyít lassú kapcsolatot. A hub neve nem azonosítja a mögötte lévő RGB/ventilátoreszközöket.</value>
+  </data>
+  <data name="CheckPreviewReads" xml:space="preserve">
+    <value>Olvassa</value>
+  </data>
+  <data name="CheckPreviewRepair" xml:space="preserve">
+    <value>A javítás futtatja</value>
+  </data>
+  <data name="CheckPreviewTooltip" xml:space="preserve">
+    <value>Mit olvas ez az ellenőrzés és mit módosít a javítás</value>
+  </data>
+  <data name="DisableUnused" xml:space="preserve">
+    <value>Nem használtak letiltása</value>
+  </data>
+  <data name="DisableUnusedHint" xml:space="preserve">
+    <value>Megkeresi a gépen nem használt eszközöket, és egyetlen rendszergazdai kéréssel letiltja a bejelölteket. A „Mind újraengedélyezése” visszakapcsolja őket.</value>
+  </data>
+  <data name="UnusedNone" xml:space="preserve">
+    <value>Nem található nem használt eszköz: nincs mit letiltani.</value>
+  </data>
+  <data name="UnusedMessage" xml:space="preserve">
+    <value>Ezek az eszközök nincsenek használatban a gépen. Vegye ki a jelölést arról, amelyiket meg akarja tartani. A „Mind újraengedélyezése” gombbal bármikor visszakapcsolhatók. A hálózati kártyák nincsenek bejelölve: csak akkor jelöljön be egyet, ha soha nem használja (például Wi-Fi egy mindig kábelen lévő asztali gépen).</value>
+  </data>
+  <data name="UnusedFailed" xml:space="preserve">
+    <value>Ezeket az eszközöket nem sikerült letiltani:
+{0}</value>
+  </data>
+  <data name="UnusedAlways" xml:space="preserve">
+    <value>normál gépen soha nem kell</value>
+  </data>
+  <data name="UnusedTunnel" xml:space="preserve">
+    <value>régi IPv6 alagút, ritkán használt</value>
+  </data>
+  <data name="UnusedRemoteDesktop" xml:space="preserve">
+    <value>a távoli asztal ki van kapcsolva</value>
+  </data>
+  <data name="UnusedVpn" xml:space="preserve">
+    <value>nincs beállított Windows VPN- vagy PPPoE-kapcsolat</value>
+  </data>
+  <data name="UnusedNic" xml:space="preserve">
+    <value>hálózati kártya kapcsolat nélkül; egy másik kártya csatlakozik</value>
+  </data>
+  <data name="UnusedNicSlower" xml:space="preserve"><value>Csatlakozik, de ez gyorsabb: {0}. Két élő kapcsolatnál a Windows a lassabbon küldheti a játékok adatait.</value></data>
+  <data name="UnusedGpuAudio" xml:space="preserve"><value>A videokártya HDMI/DisplayPort hangja, nem az alapértelmezett lejátszó- vagy felvevőeszköz. Tartsa meg, ha a monitor hangszóróit használja.</value></data>
+  <data name="UnusedOnboardAudio" xml:space="preserve"><value>Beépített hangkártya, amely nem az alapértelmezett lejátszó- vagy felvevőeszköz. Tartsa meg, ha bármit a gép hangcsatlakozóiba dug.</value></data>
+  <data name="TabDrivers" xml:space="preserve">
+    <value>Illesztőprogramok</value>
+  </data>
+  <data name="DriversTitle" xml:space="preserve">
+    <value>Régi illesztőprogram-verziók</value>
+  </data>
+  <data name="DriversDescription" xml:space="preserve">
+    <value>Megkeresi a régebbi, külső illesztőprogram-csomagokat, amelyeket újabb verzió váltott fel, és egyetlen eszköz sem használ. Minden csomag mentésbe exportálódik, mielőtt a Windows eltávolítja, és lent visszaállítható. Használatban lévő, VPN-, virtuálisgép- és szűrő-illesztőprogramok soha nem szerepelnek a javaslatban. A vizsgálathoz rendszergazdai jog kell.</value>
+  </data>
+  <data name="DriversScan" xml:space="preserve">
+    <value>Illesztőprogram-tár vizsgálata</value>
+  </data>
+  <data name="DriversScanning" xml:space="preserve">
+    <value>Illesztőprogram-tár olvasása…</value>
+  </data>
+  <data name="DriversScanned" xml:space="preserve">
+    <value>{0} külső csomag, {1} eltávolítható régi verzió.</value>
+  </data>
+  <data name="DriversNone" xml:space="preserve">
+    <value>{0} külső csomag: nincs eltávolítandó régi verzió.</value>
+  </data>
+  <data name="DriversRemove" xml:space="preserve">
+    <value>Régi verziók eltávolítása</value>
+  </data>
+  <data name="DriversRemoveMessage" xml:space="preserve">
+    <value>Vegye ki a jelölést arról a csomagról, amelyiket meg akarja tartani. Mindegyikről előbb mentés készül; a Windows nem engedi eltávolítani az eszköz által még használt csomagot.</value>
+  </data>
+  <data name="DriversRemoving" xml:space="preserve">
+    <value>Mentés és eltávolítás…</value>
+  </data>
+  <data name="DriversRemoved" xml:space="preserve">
+    <value>{0} csomag eltávolítva. A mentéseik lent láthatók.</value>
+  </data>
+  <data name="DriversFailed" xml:space="preserve">
+    <value>Ezek a csomagok megmaradtak:
+{0}</value>
+  </data>
+  <data name="DriversBackups" xml:space="preserve">
+    <value>Eltávolított illesztőprogramok mentései</value>
+  </data>
+  <data name="DriversNoBackups" xml:space="preserve">
+    <value>Nincs eltávolított illesztőprogram.</value>
+  </data>
+  <data name="DriversRestore" xml:space="preserve">
+    <value>Visszaállítás</value>
+  </data>
+  <data name="DriversRestoreConfirm" xml:space="preserve">
+    <value>Visszahelyezi ezt a Windows illesztőprogram-tárába: {0}? A mentés a visszaállítás után törlődik.</value>
+  </data>
+  <data name="DriversColumnProvider" xml:space="preserve">
+    <value>Szolgáltató</value>
+  </data>
+  <data name="DriversColumnVersion" xml:space="preserve">
+    <value>Verzió</value>
+  </data>
+  <data name="DriversColumnNewer" xml:space="preserve">
+    <value>Újabb verzió</value>
+  </data>
+  <data name="DriversColumnDate" xml:space="preserve">
+    <value>Dátum</value>
+  </data>
+  <data name="UnusedVpnOtherUser" xml:space="preserve">
+    <value>Önnek nincs VPN- vagy PPPoE-kapcsolata, de egy másik felhasználónak van ({0}): ha használja, hagyja bekapcsolva</value>
+  </data>
+  <data name="UnusedVpnUnchecked" xml:space="preserve">
+    <value>Önnek nincs VPN- vagy PPPoE-kapcsolata; ezek kapcsolatai nem ellenőrizhetők: {0} (olvasásukhoz indítsa a TweakHubot rendszergazdaként)</value>
+  </data>
+  <data name="RemoveGhosts" xml:space="preserve">
+    <value>Szellemeszközök eltávolítása</value>
+  </data>
+  <data name="RemoveGhostsHint" xml:space="preserve">
+    <value>Eltávolítja a telepített, de már nem csatlakozó (nincs jelen állapotú) eszközöket. A jelen lévő eszközöket soha nem érinti.</value>
+  </data>
+  <data name="RemoveGhostsMessage" xml:space="preserve">
+    <value>{0} eszköz telepítve van, de nem csatlakozik. A bejelöltek el lesznek távolítva a Windowsból. A nemrég használt eszközök alapértelmezés szerint rejtve vannak, és rejtve soha nem törlődnek. A szoftvereszközök (ROOT, SWD, SW, UMB, HTREE) szerepelnek a listán, de nincsenek bejelölve: egyeseket szándékosan rejtettek el, és még szükségesek.
+
+Az eltávolítás a TweakHubból nem vonható vissza. Az eltávolított eszköz csak akkor tér vissza, ha a Windows újra észleli, például amikor újra csatlakoztatja; a beállításai (például rögzített COM-port vagy hálózati beállítások) elveszhetnek.</value>
+  </data>
+  <data name="RemoveGhostsDone" xml:space="preserve">
+    <value>{1} eszközből {0} eltávolítva.</value>
+  </data>
+  <data name="RemoveGhostsNotRemoved" xml:space="preserve">
+    <value>Nem lett eltávolítva (újra csatlakozik, vagy a Windows elutasította):
+{0}</value>
+  </data>
+  <data name="RemoveGhostsNone" xml:space="preserve">
+    <value>Nincs telepített, de leválasztott eszköz.</value>
+  </data>
+  <data name="RemoveGhostsConfirm" xml:space="preserve">
+    <value>Eltávolít {0} eszközt a Windowsból? A TweakHubból nem vonható vissza.</value>
+  </data>
+  <data name="GhostHideRecent" xml:space="preserve">
+    <value>Az utóbbi időben használt eszközök elrejtése:</value>
+  </data>
+  <data name="GhostHideRecentDays" xml:space="preserve">
+    <value>nap</value>
+  </data>
+  <data name="GhostLastUsedUnknown" xml:space="preserve">
+    <value>Ismeretlen</value>
+  </data>
+  <data name="GhostLastUsedUnknownHint" xml:space="preserve">
+    <value>A Windows nem rögzített dátumot ehhez az eszközhöz</value>
+  </data>
+  <data name="GhostColumnDevice" xml:space="preserve">
+    <value>Eszköz</value>
+  </data>
+  <data name="GhostColumnLastUsed" xml:space="preserve">
+    <value>Utolsó használat</value>
+  </data>
+  <data name="GhostToday" xml:space="preserve">
+    <value>Ma</value>
+  </data>
+  <data name="GhostYesterday" xml:space="preserve">
+    <value>Tegnap</value>
+  </data>
+  <data name="GhostDaysAgo" xml:space="preserve">
+    <value>{0} napja</value>
+  </data>
+  <data name="GhostSelected" xml:space="preserve">
+    <value>{1}-ból {0} kijelölve</value>
+  </data>
+  <data name="GhostRemoveButton" xml:space="preserve">
+    <value>{0} eltávolítása</value>
+  </data>
+  <data name="GhostUnnamed" xml:space="preserve">
+    <value>Névtelen eszköz</value>
+  </data>
+  <data name="GhostSelectAll" xml:space="preserve">
+    <value>Összes kijelölése</value>
+  </data>
+  <data name="GhostSelectNone" xml:space="preserve">
+    <value>Kijelölés törlése</value>
+  </data>
+  <data name="GhostColumnInstalled" xml:space="preserve">
+    <value>Telepítve</value>
+  </data>
+  <data name="MissingDrivers" xml:space="preserve"><value>Hiányzó illesztőprogramok</value></data>
+  <data name="DriverOemHint" xml:space="preserve"><value>A 28-as kód hiányzó illesztőprogramot jelez. Firmware-, BIOS- és rendszerindításhoz kritikus illesztőprogramoknál a pontos gép- vagy alaplaptípus támogatási oldalát használja.</value></data>
+  <data name="SearchWindowsDrivers" xml:space="preserve"><value>Illesztőprogramok keresése a Windows Update-ben</value></data>
+  <data name="WindowsCode" xml:space="preserve"><value>Windows-kód</value></data>
+  <data name="NoDeviceProblems" xml:space="preserve"><value>Nem található eszközprobléma.</value></data>
+  <data name="DriverSearchFound" xml:space="preserve"><value>A kijelölt eszközhöz illő jelöltek</value></data>
+  <data name="DriverSearchNone" xml:space="preserve"><value>Nem érkezett egyező jelölt.</value></data>
+  <data name="DriverSearchUnavailable" xml:space="preserve"><value>Az illesztőprogram-keresés nem érhető el</value></data>
+  <data name="DriverSearchPolicy" xml:space="preserve"><value>A hozzáférést Windows Update-házirend blokkolja</value></data>
+  <data name="BoosterExternal" xml:space="preserve"><value>Megnyitja a hivatalos webhelyet? Ez a külső termék promóciós ajánlatokat tartalmaz.</value></data>
+  <data name="DriverInventoryUnavailable" xml:space="preserve"><value>A WinGet-leltár nem érhető el.</value></data>
+  <data name="DriverInstallUnverified" xml:space="preserve"><value>A telepítés nem igazolható.</value></data>
+  <data name="DriverOpenManually" xml:space="preserve"><value>Nyissa meg a Start menüből vagy a telepítési mappájából: {0}. Nem található egyértelmű regisztrált indító.</value></data>
+  <data name="UsbTopologyTitle" xml:space="preserve"><value>USB-topológia</value></data>
+  <data name="UsbExport" xml:space="preserve"><value>USB-diagnosztika exportálása</value></data>
+  <data name="UsbControllerCountLabel" xml:space="preserve"><value>Windows USB-vezérlők</value></data>
+  <data name="UsbTopologySummary" xml:space="preserve"><value>Minden doboz egy csatlakozó: az USB 2 és USB 3 fele össze van vonva, ha a hub illesztőprogramja jelenti. A CPU-hoz vagy lapkakészlethez való kapcsolódást PCI-eszközadatokból következtetjük; a pozíciók az alaplap deklarációja szerintiek.</value></data>
+  <data name="UsbSelectionHint" xml:space="preserve"><value>Válasszon eszközt az egyeztetett sebesség és a kapcsolat állapotának megtekintéséhez.</value></data>
+  <data name="CompanionPorts" xml:space="preserve"><value>{0} + {1} portok</value></data>
+  <data name="UsbDeclaredLocation" xml:space="preserve"><value>Az alaplap által deklarált pozíció: {0}</value></data>
+  <data name="UsbPortInternal" xml:space="preserve"><value>Belső port (felhasználó nem csatlakoztathat)</value></data>
+  <data name="UsbTypeC" xml:space="preserve"><value>USB-C csatlakozó</value></data>
+  <data name="UsbPanelBack" xml:space="preserve"><value>hátul</value></data>
+  <data name="UsbPanelFront" xml:space="preserve"><value>elöl</value></data>
+  <data name="UsbPanelTop" xml:space="preserve"><value>fent</value></data>
+  <data name="UsbPanelBottom" xml:space="preserve"><value>lent</value></data>
+  <data name="UsbPanelLeft" xml:space="preserve"><value>balra</value></data>
+  <data name="UsbPanelRight" xml:space="preserve"><value>jobbra</value></data>
+  <data name="UsbDeclaredPolling" xml:space="preserve"><value>Deklarált lekérdezési gyakoriság: {0} Hz ({1} µs időköz, az eszközleírókból, nem mért)</value></data>
+  <data name="UsbAudioVideo" xml:space="preserve"><value>Audio/video eszköz (a Windows eszközosztályai alapján)</value></data>
+  <data name="UsbMaxPower" xml:space="preserve"><value>Kért legnagyobb áram: {0} mA (az eszköz deklarálja, nem a fogyasztása)</value></data>
+  <data name="UsbRecommended" xml:space="preserve"><value>Ajánlott</value></data>
+  <data name="UsbRecommendedReason" xml:space="preserve"><value>Ajánlott szabad port. {0}; {1} audio/video eszköz ugyanazon a vezérlőn. A kapcsolat következtetett: késleltetési nyereséget nem ígérünk.</value></data>
+  <data name="UsbTreeView" xml:space="preserve"><value>Fanézet</value></data>
+  <data name="UsbAllPorts" xml:space="preserve"><value>Összes port megjelenítése</value></data>
+  <data name="UsbBehindHub" xml:space="preserve"><value>Hub mögött</value></data>
+  <data name="UsbInferredShort" xml:space="preserve"><value>{0} (következtetett)</value></data>
+  <data name="UsbInternalShort" xml:space="preserve"><value>Belső</value></data>
+  <data name="UsbLocationShort" xml:space="preserve"><value>{0} (deklarált)</value></data>
+  <data name="UsbPollingShort" xml:space="preserve"><value>{0} Hz deklarált</value></data>
+  <data name="UsbAudioVideoShort" xml:space="preserve"><value>Audio/video</value></data>
+  <data name="UsbMaxPowerShort" xml:space="preserve"><value>max. {0} mA</value></data>
+  <data name="UsbHighlightRecommended" xml:space="preserve"><value>Ajánlott port kiemelése</value></data>
+  <data name="LogicalPort" xml:space="preserve"><value>{0}. logikai port</value></data>
+  <data name="EmptyPort" xml:space="preserve"><value>Üres</value></data>
+  <data name="UnknownUsbPath" xml:space="preserve"><value>A szülő nem érhető el</value></data>
+  <data name="UsbInferredAttachment" xml:space="preserve"><value>{0} (PCI-eszközadatokból következtetve)</value></data>
+  <data name="UsbIdentify" xml:space="preserve"><value>Csatlakozó azonosítása</value></data>
+  <data name="UsbCancelIdentify" xml:space="preserve"><value>Azonosítás megszakítása</value></data>
+  <data name="UsbConnectorName" xml:space="preserve"><value>Csatlakozó neve</value></data>
+  <data name="UsbConfirmConnector" xml:space="preserve"><value>Csatlakozó megerősítése</value></data>
+  <data name="UsbForgetConnector" xml:space="preserve"><value>Név eltávolítása</value></data>
+  <data name="UsbMappingHint" xml:space="preserve"><value>Azonosítson egy fizikai csatlakozót, vagy válasszon egy már követett logikai portot. Az USB 2 és USB 3 külön logikai portokat mutathat.</value></data>
+  <data name="UsbConnectOne" xml:space="preserve"><value>Dugjon egy eszközt a csatlakozóba, és várja meg a vizsgálatot, vagy nyomja meg a „Vizsgálat” gombot. Ha több port változott, húzza ki a tesztelt eszközt, és kezdje újra.</value></data>
+  <data name="UsbConnectorDetected" xml:space="preserve"><value>Észlelve: {0} · {1}. A megerősítéshez nevezze el a fizikai csatlakozót.</value></data>
+  <data name="UsbConnectorNameRequired" xml:space="preserve"><value>Adja meg a csatlakozó nevét.</value></data>
+  <data name="UsbConnectorConfirmed" xml:space="preserve"><value>A csatlakozó elmentve ezen a gépen.</value></data>
+  <data name="UsbConnectorForgotten" xml:space="preserve"><value>A csatlakozó neve eltávolítva.</value></data>
+  <data name="UsbPortError" xml:space="preserve"><value>Kapcsolódási hiba</value></data>
+  <data name="DriverProblemsTab" xml:space="preserve"><value>Eszközproblémák</value></data>
+  <data name="DriverStoreTab" xml:space="preserve"><value>Illesztőprogram-tár</value></data>
+  <data name="DriverHardwareIds" xml:space="preserve"><value>Hardverazonosítók</value></data>
+  <data name="DriverStatusColumn" xml:space="preserve"><value>Állapot</value></data>
+  <data name="DriverOpenTool" xml:space="preserve"><value>Megnyitás</value></data>
+  <data name="DriverInstallAndOpen" xml:space="preserve"><value>Telepítés és megnyitás</value></data>
+  <data name="PresetStandard" xml:space="preserve"><value>Normál</value></data>
+  <data name="PresetGaming" xml:space="preserve"><value>Játék</value></data>
+  <data name="PresetLabel" xml:space="preserve"><value>Letiltási előbeállítás</value></data>
+  <data name="PresetHint" xml:space="preserve"><value>A Normál csak a nyilvánvalóan nem használt eszközöket javasolja. A Játék a kábel nélküli hálózati kártyákat és a nem használt hangfunkciókat is.</value></data>
+  <data name="UndoLast" xml:space="preserve"><value>Utolsó letiltás visszavonása</value></data>
+  <data name="UndoLastHint" xml:space="preserve"><value>Visszakapcsolja, amit az utolsó „Nem használtak letiltása” futtatás kikapcsolt, akkor is, ha félúton vagy újraindítás előtt megállt.</value></data>
+  <data name="UndoLastConfirm" xml:space="preserve"><value>Újraengedélyezi az utolsó letiltáskor kikapcsolt eszközöket?</value></data>
+  <data name="PlanExcludedState" xml:space="preserve"><value>Nincs működő állapotban.</value></data>
+  <data name="PlanExcludedAvoid" xml:space="preserve"><value>A letiltása nem ajánlott.</value></data>
+  <data name="PlanExcludedClass" xml:space="preserve"><value>Alapvető eszközosztály: soha nem ajánljuk fel.</value></data>
+  <data name="PlanExcludedProtected" xml:space="preserve"><value>Tárolás, bevitel, a hálózati kapcsolat vagy a kiválasztott hang függ tőle.</value></data>
+  <data name="CautionRemoteSession" xml:space="preserve"><value>Távoli asztali munkamenetben van: a letiltása megszakíthatja.</value></data>
+  <data name="CautionNicBound" xml:space="preserve"><value>Egy virtuális kapcsoló vagy híd használja ezt a kártyát (Hyper-V, virtuális gépek).</value></data>
+  <data name="CautionCable" xml:space="preserve"><value>A később bedugott kábel nem fog működni, amíg újra nem engedélyezi a kártyát.</value></data>
+  <data name="PlanExcludedAudioDefault" xml:space="preserve"><value>Egy aktív Windows-alapértelmezés ezt a hangeszközt használja. A jogosultsághoz módosítsa az alapértelmezést a Windows hangbeállításaiban.</value></data>
+  <data name="OpenSoundSettings" xml:space="preserve"><value>Windows hangbeállítások megnyitása</value></data>
+  <data name="SoundEnhancementsHint" xml:space="preserve"><value>A hangjavítások kikapcsolásához (ahol elérhető) válassza ki a kimenetet vagy mikrofont a Windows hangbeállításaiban. Ez befolyásolhatja a visszhang- és zajszűrést.</value></data>
+  <data name="AudioPairTitle" xml:space="preserve"><value>Megtartott hang</value></data>
+  <data name="AudioPairMessage" xml:space="preserve"><value>Válassza ki a használt lejátszóeszközt és mikrofont. A mindkettőt nem szolgáló hangfunkciók ezután letilthatók.</value></data>
+  <data name="AudioPairOutput" xml:space="preserve"><value>Lejátszás</value></data>
+  <data name="AudioPairMic" xml:space="preserve"><value>Felvétel</value></data>
+  <data name="AudioPairNone" xml:space="preserve"><value>nincs</value></data>
+  <data name="AudioPairUnknown" xml:space="preserve"><value>A Windows nem tudta jelenteni a hangeszközöket, ezért egyetlen hangfunkció sem változik.</value></data>
+  <data name="AudioPairConfirm" xml:space="preserve"><value>Megerősítés</value></data>
+  <data name="AudioPairSkip" xml:space="preserve"><value>Hang kihagyása</value></data>
+  <data name="BusIntegrated" xml:space="preserve"><value>Integrált</value></data>
+  <data name="UnusedHeader" xml:space="preserve"><value>Előbeállítás: {0} · Lejátszás: {1} · Felvétel: {2}</value></data>
+  <data name="UnusedAudioSkipped" xml:space="preserve"><value>Hang kihagyva: egyetlen hangfunkció sem változik.</value></data>
+  <data name="UnusedRecommended" xml:space="preserve"><value>Ajánlott ({0})</value></data>
+  <data name="UnusedReview" xml:space="preserve"><value>Átnézendő ({0})</value></data>
+  <data name="UnusedChangeAudio" xml:space="preserve"><value>Hang módosítása</value></data>
+  <data name="UnusedDisableSelected" xml:space="preserve"><value>Kijelöltek letiltása ({0})</value></data>
+  <data name="OutcomeChanged" xml:space="preserve"><value>Kész ({0}):</value></data>
+  <data name="OutcomeRestart" xml:space="preserve"><value>Kész, újraindítás szükséges ({0}):</value></data>
+  <data name="OutcomeSkipped" xml:space="preserve"><value>Kihagyva ({0}):</value></data>
+  <data name="OutcomeFailed" xml:space="preserve"><value>Sikertelen ({0}):</value></data>
+  <data name="OutcomeInterrupted" xml:space="preserve"><value>Nem került sorra, ismeretlen állapot ({0}):</value></data>
+  <data name="OutcomePending" xml:space="preserve"><value>Újrapróbáljuk, amikor az eszköz visszatér ({0}):</value></data>
+  <data name="OutcomeAlready" xml:space="preserve"><value>már le van tiltva</value></data>
+  <data name="OutcomeStateChanged" xml:space="preserve"><value>az állapota az előnézet óta megváltozott</value></data>
+  <data name="OperationNotRun" xml:space="preserve"><value>Semmi sem változott: {0}</value></data>
+  <data name="RestartNotice" xml:space="preserve"><value>Indítsa újra a Windowst a módosítás befejezéséhez: {0}</value></data>
+  <data name="VerifyOk" xml:space="preserve"><value>Az újraindítás után az utolsó eszközmódosítás érvényben van.</value></data>
+  <data name="VerifyBad" xml:space="preserve"><value>Az újraindítás után ezek az eszközök nem a várt állapotban vannak: {0}</value></data>
+  <data name="CheckDiagnosticServices" xml:space="preserve"><value>Diagnosztikai szolgáltatások</value></data>
+  <data name="CheckDiagnosticServicesExplain" xml:space="preserve"><value>A letiltott diagnosztikai szolgáltatások megakadályozhatják, hogy a Windows elhárítsa az eszköz- vagy hálózati hibákat.</value></data>
+  <data name="CheckSystemEventLogging" xml:space="preserve"><value>Rendszeresemény-naplózás</value></data>
+  <data name="CheckSystemEventLoggingExplain" xml:space="preserve"><value>A letiltott eseménynapló-munkamenetek hiányokat hagyhatnak a hibák diagnosztizálásához vagy incidensek kivizsgálásához használt bejegyzésekben.</value></data>
+  <data name="InventoryStorage" xml:space="preserve"><value>Rendszermeghajtó</value></data>
+  <data name="InventoryGraphics" xml:space="preserve"><value>Grafika</value></data>
+  <data name="InventoryApps" xml:space="preserve"><value>Windows-alkalmazások</value></data>
+  <data name="InventoryRefresh" xml:space="preserve"><value>Vizsgálat</value></data>
+  <data name="InventoryCompress" xml:space="preserve"><value>Windows tömörítése</value></data>
+  <data name="InventoryDecompress" xml:space="preserve"><value>Windows kibontása</value></data>
+  <data name="InventoryProvisioned" xml:space="preserve"><value>Új felhasználóknak előkészített alkalmazások</value></data>
+  <data name="InventorySelectedApp" xml:space="preserve"><value>A kijelölt alkalmazás beállításainak megnyitása</value></data>
+  <data name="InventoryCurrentUser" xml:space="preserve"><value>Az aktuális felhasználó alkalmazásai</value></data>
+  <data name="InventoryReport" xml:space="preserve"><value>Vizsgálati eredmények</value></data>
+  <data name="InventoryStorageDescription" xml:space="preserve"><value>Ellenőrzi a CompactOS-t, a szabad helyet, a TRIM-értesítéseket és a fenntartott tárhelyet a Windows meghajtón. A teljes vizsgálathoz rendszergazdai hozzáférés kell.</value></data>
+  <data name="InventoryGraphicsDescription" xml:space="preserve"><value>A Windows által észlelt grafikus adapterek megtekintése. A Grafikus beállításokban válasszon alkalmazást a GPU-ja kiválasztásához vagy az ablakos optimalizálások módosításához.</value></data>
+  <data name="InventoryAppsDescription" xml:space="preserve"><value>A fiókjához tartozó csomagolt alkalmazások kezelése. A Ctrl vagy Shift lenyomásával több támogatott alkalmazást is kijelölhet. Az előkészített alkalmazások külön jelennek meg.</value></data>
+  <data name="InventoryGraphicsSettings" xml:space="preserve"><value>Windows grafikus beállításainak megnyitása</value></data>
+  <data name="InventoryAppsSettings" xml:space="preserve"><value>Telepített alkalmazások megnyitása</value></data>
+  <data name="InventoryProvisionedHint" xml:space="preserve"><value>A fenti gombbal vizsgálja meg az új fiókoknak előkészített csomagokat. Ehhez rendszergazdai hozzáférés kell.</value></data>
+  <data name="InventoryEmpty" xml:space="preserve"><value>Nem található elem.</value></data>
+  <data name="InventoryDiskSpace" xml:space="preserve"><value>{0}  ·  {1:N1} GiB szabad ebből: {2:N1} GiB</value></data>
+  <data name="InventoryTrim" xml:space="preserve"><value>TRIM-értesítési házirend</value></data>
+  <data name="InventoryReserved" xml:space="preserve"><value>Fenntartott tárhely</value></data>
+  <data name="InventoryCompressConfirm" xml:space="preserve"><value>Kapcsolja be a CompactOS-t, hogy a Windows rendszerfájljainak tömörítésével helyet spóroljon. A művelet időbe telhet.</value></data>
+  <data name="InventoryDecompressConfirm" xml:space="preserve"><value>Kapcsolja ki a CompactOS-t a Windows rendszerfájljainak kibontásához. Győződjön meg róla, hogy a rendszermeghajtón elég a szabad hely.</value></data>
+  <data name="InventoryAppProtected" xml:space="preserve"><value>Védett</value></data>
+  <data name="InventoryAppScope" xml:space="preserve"><value>A Windows beállításaiban végzett eltávolítás ezt a fiókot érinti. Az újratelepítés a csomag forrásától függ, például a Microsoft Store-tól vagy a szervezetétől.</value></data>
+  <data name="InventoryLoading" xml:space="preserve"><value>Windows-konfiguráció olvasása…</value></data>
+  <data name="InventoryAppReady" xml:space="preserve"><value>Eltávolítható</value></data>
+  <data name="InventoryAppUseSettings" xml:space="preserve"><value>Kezelés a Windows Gépházban</value></data>
+  <data name="InventoryAppLocalAvailable" xml:space="preserve"><value>Nincs telepítve · Helyi visszaállítás elérhető</value></data>
+  <data name="InventoryAppStoreAvailable" xml:space="preserve"><value>Nincs telepítve · Lásd a Microsoft Store-t</value></data>
+  <data name="InventoryAppRemove" xml:space="preserve"><value>Kijelölt alkalmazások eltávolítása</value></data>
+  <data name="InventoryAppRemoveConfirm" xml:space="preserve"><value>Eltávolítja ezeket az alkalmazásokat a(z) {0} fiókból? A helyi alkalmazásadatok elveszhetnek.
+
+{1}</value></data>
+  <data name="InventoryAppRestore" xml:space="preserve"><value>Helyi alkalmazás visszaállítása</value></data>
+  <data name="InventoryAppStore" xml:space="preserve"><value>Megnyitás a Microsoft Store-ban</value></data>
+  <data name="InventoryAppRemoved" xml:space="preserve"><value>Eltávolítva</value></data>
+  <data name="InventoryAppRestored" xml:space="preserve"><value>Visszaállítva</value></data>
+  <data name="InventoryAppNotCompleted" xml:space="preserve"><value>A módosítást nem sikerült végrehajtani</value></data>
+  <data name="InventoryAppImpactNews" xml:space="preserve"><value>Elveszíti a hozzáférést az MSN Hírek alkalmazáshoz és hírfolyamaihoz.</value></data>
+  <data name="InventoryAppImpactWeather" xml:space="preserve"><value>Elveszíti az időjárás-előrejelzéseket és a mentett helyeket az MSN Időjárás alkalmazásban.</value></data>
+  <data name="InventoryAppImpactSolitaire" xml:space="preserve"><value>Elveszíti a hozzáférést a gyűjtemény játékaihoz és kihívásaihoz.</value></data>
+  <data name="InventoryAppImpactFeedback" xml:space="preserve"><value>Elveszíti a Windows-visszajelzések beküldésére és követésére szolgáló alkalmazást.</value></data>
+  <data name="InventoryAppReinstallHint" xml:space="preserve"><value>Ezeket az alkalmazásokat a Microsoft Store-ból telepítheti újra a TweakHub alkalmazáslistájával.</value></data>
+</root>
