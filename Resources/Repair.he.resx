@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Title" xml:space="preserve"><value>תיקון</value></data>
+  <data name="Description" xml:space="preserve"><value>אבחון Windows לקריאה בלבד עבור זיכרון הליבה.</value></data>
+  <data name="Overview" xml:space="preserve"><value>סקירת זיכרון</value></data>
+  <data name="Refresh" xml:space="preserve"><value>רענון תמונת מצב</value></data>
+  <data name="Snapshot" xml:space="preserve"><value>מאגר לא ניתן לדפדוף {0:N1} MiB · מאגר ניתן לדפדוף {1:N1} MiB · זמין {2:N1} MiB · מוקצה {3:N1} / {4:N1} MiB‏ ({5:N1}%)</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>לא זמין (שגיאת Windows‏ {0})</value></data>
+  <data name="Session" xml:space="preserve"><value>הקלטת מאגר הליבה</value></data>
+  <data name="Instructions" xml:space="preserve"><value>התחילו כשהמחשב במנוחה. בחרו ״התחלת עומס״ ממש לפני שחזור התסמין, ואז בחרו ״חזרה למנוחה״ בסוף העומס. השאירו את המחשב במנוחה לפחות דקה לפני העצירה. ההקלטה מסתיימת אוטומטית אחרי 30 דקות או כשעוזבים את הדף. חזרו עם אותו עומס כדי להשוות תוצאות.</value></data>
+  <data name="Start" xml:space="preserve"><value>התחלת הקלטה</value></data>
+  <data name="Mark" xml:space="preserve"><value>סימון תסמין</value></data>
+  <data name="Stop" xml:space="preserve"><value>סיום והערכה</value></data>
+  <data name="BeginLoad" xml:space="preserve"><value>התחלת עומס</value></data>
+  <data name="BeginIdle" xml:space="preserve"><value>חזרה למנוחה</value></data>
+  <data name="Minimum" xml:space="preserve"><value>{0} · נותרו לפחות {1:N0} שניות</value></data>
+  <data name="Baseline" xml:space="preserve"><value>קו בסיס במנוחה</value></data>
+  <data name="Workload" xml:space="preserve"><value>עומס</value></data>
+  <data name="Recovery" xml:space="preserve"><value>מנוחה לאחר העומס</value></data>
+  <data name="Symptom" xml:space="preserve"><value>התסמין סומן</value></data>
+  <data name="Coverage" xml:space="preserve"><value>דגימות זיכרון שנאספו {0} / {1}</value></data>
+  <data name="Timeline" xml:space="preserve"><value>ציר זמן של הזיכרון</value></data>
+  <data name="Time" xml:space="preserve"><value>זמן שעבר</value></data>
+  <data name="Phase" xml:space="preserve"><value>שלב</value></data>
+  <data name="Nonpaged" xml:space="preserve"><value>לא ניתן לדפדוף (MiB)</value></data>
+  <data name="Paged" xml:space="preserve"><value>ניתן לדפדוף (MiB)</value></data>
+  <data name="Available" xml:space="preserve"><value>זמין (MiB)</value></data>
+  <data name="Commit" xml:space="preserve"><value>מוקצה (%)</value></data>
+  <data name="NoGrowth" xml:space="preserve"><value>לא נצפתה בהפעלה זו גדילה מתמשכת של המאגר הלא ניתן לדפדוף.</value></data>
+  <data name="SuspectedGrowth" xml:space="preserve"><value>חשד לגדילה של המאגר הלא ניתן לדפדוף. הוא עלה שוב ושוב תחת עומס ונשאר גבוה במנוחה. הסיבה עדיין אינה ידועה. השוו תגים עם PoolMon.</value></data>
+  <data name="Inconclusive" xml:space="preserve"><value>מגמה לא חד-משמעית. חזרו תחת אותו עומס עם קו בסיס יציב ותקופת מנוחה ארוכה יותר.</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>המגמה לא נבדקה. שלב היה קצר מדי, דגימה נכשלה, או שהיה פער בדגימה.</value></data>
+  <data name="Evidence" xml:space="preserve"><value>קו בסיס במנוחה {0:N1} MiB · שינוי לאחר העומס {1:+0.0;-0.0;0.0} MiB</value></data>
+  <data name="Previous" xml:space="preserve"><value>הקלטה קודמת בהפעלה זו של היישום ({0:g}) · שינוי במאגר {2:+0.0;-0.0;0.0} MiB.‏ {1}</value></data>
+  <data name="Tools" xml:space="preserve"><value>כלי פתרון הבעיות של Microsoft</value></data>
+  <data name="PoolMonGuide" xml:space="preserve"><value> — השוו בייטים, הקצאות ושחרורים לפי תג תחת עומס ובמנוחה. תג לבדו אינו מזהה מנהל התקן.</value></data>
+  <data name="RamMapGuide" xml:space="preserve"><value> — השוו תמונות מצב של זיכרון פיזי מאותן תקופות עומס ומנוחה.</value></data>
+  <data name="WprGuide" xml:space="preserve"><value> — אם תג אינו חד-משמעי, הקליטו מעקב Pool usage קצר ובדקו את מחסניות ההקצאה ב-WPA. שמרו את המעקב מקומי.</value></data>
+  <data name="LinkError" xml:space="preserve"><value>לא ניתן היה לפתוח את התיעוד של Microsoft.‏ {0}</value></data>
+  <data name="DeviceTitle" xml:space="preserve"><value>התקנים ופסיקות</value></data>
+  <data name="DeviceInstructions" xml:space="preserve"><value>הקליטו לכידה קצרה בזמן שחזור ניתוק או גמגום. סמנו מתי זה קורה כדי להשוות לדגימות CPU ולאירועי התקנים ביומן System. כל דגימה מציגה את ה-CPU עם זמן ה-DPC וה-ISR המשולב הגבוה ביותר. הלכידה אינה יכולה לזהות איזה מנהל התקן גרם לקפיצה.</value></data>
+  <data name="DeviceStart" xml:space="preserve"><value>התחלת לכידת התקנים</value></data>
+  <data name="DeviceCapturing" xml:space="preserve"><value>מקליט. שחזרו את התסמין וסמנו מתי הוא מתרחש.</value></data>
+  <data name="DeviceCancelled" xml:space="preserve"><value>הלכידה בוטלה.</value></data>
+  <data name="DeviceFailed" xml:space="preserve"><value>הלכידה לא זמינה. נסו שוב אם מוני הביצועים של Windows ויומן System זמינים.</value></data>
+  <data name="DeviceMarked" xml:space="preserve"><value>מקליט · {0} סימוני תסמין</value></data>
+  <data name="DeviceObservation" xml:space="preserve"><value>תצפית</value></data>
+  <data name="DeviceCoverage" xml:space="preserve"><value>דגימות CPU‏: {0}/{1} · {2}</value></data>
+  <data name="DeviceEventCount" xml:space="preserve"><value>אירועי התקנים: {0}</value></data>
+  <data name="DeviceEventLimit" xml:space="preserve"><value>אירועי התקנים: מוצגים {0} האחרונים</value></data>
+  <data name="DeviceEventUnavailable" xml:space="preserve"><value>יומן System לא נבדק</value></data>
+  <data name="DeviceCounters" xml:space="preserve"><value>CPU {0} · זמן DPC‏ {1}% · זמן פסיקות {2}% · פסיקות לשנייה {3:N0} · DPC בתור לשנייה {4:N0}</value></data>
+  <data name="DeviceEvent" xml:space="preserve"><value>יומן System‏ · {0} · אירוע {1}</value></data>
+</root>

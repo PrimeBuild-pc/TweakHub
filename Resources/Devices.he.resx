@@ -1,0 +1,1121 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Title" xml:space="preserve">
+    <value>התקנים ושיהוי</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>עיינו בהתקנים שאפשר להשבית בבטחה, בהגדרות פסיקות, בנתיב ה-USB של התקני הקלט ובכוונונים שפוגעים ביציבות. כל שינוי מבקש אישור וניתן לבטלו.</value>
+  </data>
+  <data name="TabDevices" xml:space="preserve">
+    <value>התקנים</value>
+  </data>
+  <data name="TabInterrupts" xml:space="preserve">
+    <value>פסיקות ו-MSI</value>
+  </data>
+  <data name="TabUsb" xml:space="preserve">
+    <value>USB וקלט</value>
+  </data>
+  <data name="TabChecks" xml:space="preserve">
+    <value>בדיקת כוונונים</value>
+  </data>
+  <data name="TabTools" xml:space="preserve">
+    <value>כלים ומשאבים</value>
+  </data>
+  <data name="Scan" xml:space="preserve">
+    <value>סריקה</value>
+  </data>
+  <data name="Scanning" xml:space="preserve">
+    <value>קורא התקני Plug and Play…</value>
+  </data>
+  <data name="Scanned" xml:space="preserve">
+    <value>נסרק ב-{0}. דבר אינו משתנה עד שתבחרו פעולה.</value>
+  </data>
+  <data name="ScanFailed" xml:space="preserve">
+    <value>לא ניתן היה להשלים את הסריקה: {0}</value>
+  </data>
+  <data name="DevicesDescription" xml:space="preserve">
+    <value>מלאי Plug and Play עם הערות על התקנים שמדריכי שיהוי משביתים לעיתים קרובות, ומה מפסיק לעבוד אם תעשו זאת. ״לא קיים״ או ״אין צאצאים״ לעולם אינו מוכיח שהתקן אינו בשימוש.</value>
+  </data>
+  <data name="EnableAll" xml:space="preserve">
+    <value>הפעלה מחדש של הכול</value>
+  </data>
+  <data name="EnableAllHint" xml:space="preserve">
+    <value>מפעיל מחדש כל התקן ש-TweakHub השבית. התקנים שהושבתו במקום אחר נשארים כמו שהם.</value>
+  </data>
+  <data name="Export" xml:space="preserve">
+    <value>ייצוא הדוח</value>
+  </data>
+  <data name="TileTotal" xml:space="preserve">
+    <value>התקנים</value>
+  </data>
+  <data name="TileSuggested" xml:space="preserve">
+    <value>עם הערות</value>
+  </data>
+  <data name="TileDisabled" xml:space="preserve">
+    <value>מושבת</value>
+  </data>
+  <data name="TileProblems" xml:space="preserve">
+    <value>עם בעיות</value>
+  </data>
+  <data name="CategoriesTitle" xml:space="preserve">
+    <value>מצב ההתקן</value>
+  </data>
+  <data name="SuggestedOnly" xml:space="preserve">
+    <value>רק התקנים עם הערות</value>
+  </data>
+  <data name="ColumnClass" xml:space="preserve">
+    <value>מחלקה</value>
+  </data>
+  <data name="ColumnCategory" xml:space="preserve">
+    <value>מצב</value>
+  </data>
+  <data name="ColumnAdvice" xml:space="preserve">
+    <value>הערה</value>
+  </data>
+  <data name="Breaks" xml:space="preserve">
+    <value>מפסיק לעבוד:</value>
+  </data>
+  <data name="Disable" xml:space="preserve">
+    <value>השבתה</value>
+  </data>
+  <data name="Enable" xml:space="preserve">
+    <value>הפעלה</value>
+  </data>
+  <data name="DisableConfirmTitle" xml:space="preserve">
+    <value>להשבית את ההתקן?</value>
+  </data>
+  <data name="DisableConfirmMessage" xml:space="preserve">
+    <value>{0} יושבת במנהל ההתקנים. אפשר להפעיל אותו שוב מהרשימה הזו או עם ״הפעלה מחדש של הכול״.</value>
+  </data>
+  <data name="HighRiskWarning" xml:space="preserve">
+    <value>אזהרה: זהו התקן ליבה של המערכת, אחסון, רשת או קלט. השבתתו עלולה למנוע את עליית Windows או להשאיר אתכם ללא מקלדת, עכבר או רשת.</value>
+  </data>
+  <data name="AvoidWarning" xml:space="preserve">
+    <value>התקן זה מופיע לעיתים קרובות במדריכי שיהוי, אך השבתתו אינה מביאה תועלת אמינה ועלולה לגרום לבעיות. TweakHub ממליץ להשאיר אותו פעיל.</value>
+  </data>
+  <data name="ToggleFailedTitle" xml:space="preserve">
+    <value>ההתקן לא שונה</value>
+  </data>
+  <data name="InterruptsDescription" xml:space="preserve">
+    <value>התקני PCI ואופן האיתות שלהם למעבד. MSI (פסיקות מאותתות בהודעות) נמנע מקווי פסיקה משותפים; עדיפות ושיוך מעבדים הן הגדרות מתקדמות שעוזרות רק במקרים מסוימים.</value>
+  </data>
+  <data name="RestartNote" xml:space="preserve">
+    <value>השינויים חלים לאחר הפעלה מחדש.</value>
+  </data>
+  <data name="TilePciDevices" xml:space="preserve">
+    <value>התקני PCI</value>
+  </data>
+  <data name="TileMsi" xml:space="preserve">
+    <value>משתמשים ב-MSI</value>
+  </data>
+  <data name="TileAffinity" xml:space="preserve">
+    <value>שיוך מותאם אישית</value>
+  </data>
+  <data name="InterruptModeByClass" xml:space="preserve">
+    <value>מצב פסיקה לפי מחלקה</value>
+  </data>
+  <data name="InterruptMsi" xml:space="preserve">
+    <value>MSI</value>
+  </data>
+  <data name="InterruptLineBased" xml:space="preserve">
+    <value>מבוסס קו</value>
+  </data>
+  <data name="ColumnMode" xml:space="preserve">
+    <value>מצב</value>
+  </data>
+  <data name="ColumnLimit" xml:space="preserve">
+    <value>הודעות</value>
+  </data>
+  <data name="ColumnPriority" xml:space="preserve">
+    <value>עדיפות</value>
+  </data>
+  <data name="ColumnAffinity" xml:space="preserve">
+    <value>שיוך מעבדים</value>
+  </data>
+  <data name="AffinityAuto" xml:space="preserve">
+    <value>אוטומטי (Windows)</value>
+  </data>
+  <data name="PriorityUndefined" xml:space="preserve">
+    <value>ברירת מחדל</value>
+  </data>
+  <data name="PriorityLow" xml:space="preserve">
+    <value>נמוכה</value>
+  </data>
+  <data name="PriorityNormal" xml:space="preserve">
+    <value>רגילה</value>
+  </data>
+  <data name="PriorityHigh" xml:space="preserve">
+    <value>גבוהה</value>
+  </data>
+  <data name="EditorHint" xml:space="preserve">
+    <value>שנו רק את מה שצריך, התקן אחד בכל פעם, ובדקו לאחר ההפעלה מחדש. ״שחזור המקור״ מחזיר את הערכים ש-TweakHub מצא.</value>
+  </data>
+  <data name="UseMsi" xml:space="preserve">
+    <value>שימוש בפסיקות מאותתות בהודעות (MSI)</value>
+  </data>
+  <data name="MsiNotSupported" xml:space="preserve">
+    <value>מנהל ההתקן של התקן זה אינו מצהיר על תמיכה ב-MSI.</value>
+  </data>
+  <data name="AffinityHint" xml:space="preserve">
+    <value>בחרו את המעבדים שרשאים לטפל בפסיקות של התקן זה. השאירו הכול כבוי כדי לשמור על ההגדרה הנוכחית; השתמשו ב״שחזור המקור״ כדי לחזור לאוטומטי.</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>החלה</value>
+  </data>
+  <data name="RestoreOriginal" xml:space="preserve">
+    <value>שחזור המקור</value>
+  </data>
+  <data name="ApplyConfirmTitle" xml:space="preserve">
+    <value>לשנות הגדרות פסיקה?</value>
+  </data>
+  <data name="ApplyConfirmMessage" xml:space="preserve">
+    <value>TweakHub יגבה וישנה את הגדרות הפסיקה של {0}. אם ההתקן מפסיק לעבוד לאחר ההפעלה מחדש, השתמשו ב״שחזור המקור״ או במצב בטוח.</value>
+  </data>
+  <data name="ApplyFailedTitle" xml:space="preserve">
+    <value>השינוי לא הוחל</value>
+  </data>
+  <data name="ApplyFailedMessage" xml:space="preserve">
+    <value>לא ניתן היה לכתוב או לאמת את השינוי. ודאו שאישרתם את בקשת המנהל.</value>
+  </data>
+  <data name="UsbDescription" xml:space="preserve">
+    <value>הנתיב מכל עכבר, מקלדת ובקר משחק אל המעבד: כל רכזת חיצונית מוסיפה קפיצה, וחיסכון בחשמל של USB עלול להוסיף השהיות התעוררות.</value>
+  </data>
+  <data name="PlanSuspendTitle" xml:space="preserve">
+    <value>השעיה סלקטיבית של USB</value>
+  </data>
+  <data name="PlanSuspendDescription" xml:space="preserve">
+    <value>מאפשר ל-Windows לכבות התקני USB לא פעילים בתוכנית הפעילה. כיבוי מונע קפיצות שיהוי בהתעוררות במחשבים נייחים; מחשבים ניידים עלולים לאבד מעט מחיי הסוללה.</value>
+  </data>
+  <data name="PlanSuspendOn" xml:space="preserve">
+    <value>מופעל בתוכנית הפעילה (בחיבור לחשמל)</value>
+  </data>
+  <data name="PlanSuspendOff" xml:space="preserve">
+    <value>מושבת בתוכנית הפעילה (בחיבור לחשמל)</value>
+  </data>
+  <data name="PlanSuspendUnknown" xml:space="preserve">
+    <value>לא זמין בתוכנית הפעילה</value>
+  </data>
+  <data name="PlanSuspendDisable" xml:space="preserve">
+    <value>כיבוי</value>
+  </data>
+  <data name="PollingTitle" xml:space="preserve">
+    <value>בדיקת דגימת עכבר</value>
+  </data>
+  <data name="PollingDescription" xml:space="preserve">
+    <value>מעריך באיזו תדירות העכבר מדווח ל-Windows לפי הודעות קלט גולמי. מקומי וללא דפדפן; לדיוק של מיקרו-שניות השתמשו ב-DeepPoll.</value>
+  </data>
+  <data name="PollingStart" xml:space="preserve">
+    <value>התחלת בדיקה</value>
+  </data>
+  <data name="PollingMove" xml:space="preserve">
+    <value>הזיזו את העכבר במהירות במעגלים במשך 4 שניות…</value>
+  </data>
+  <data name="PollingTooFew" xml:space="preserve">
+    <value>לא נקלטה מספיק תנועה. השאירו את TweakHub בפוקוס והזיזו את העכבר ברציפות.</value>
+  </data>
+  <data name="PollingResult" xml:space="preserve">
+    <value>נמדדו {0} דיווחים. העמודות מציגות עד כמה הקצב היה יציב.</value>
+  </data>
+  <data name="ControllerTestTitle" xml:space="preserve"><value>תזמון דיווחי בקר משחק</value></data>
+  <data name="ControllerTestDescription" xml:space="preserve"><value>מודד באיזו תדירות ובאיזו סדירות כל בקר מחובר שולח דיווחים ל-Windows: XInput לבקרי Xbox, ‏Raw Input ל-DualShock 4, ‏DualSense ובקרי HID אחרים.</value></data>
+  <data name="ControllerTestLimits" xml:space="preserve"><value>זה אינו השיהוי הכולל מלחיצת הכפתור ועד המסך: מדידה כזו דורשת חומרה חיצונית. בקרי Xbox נספרים רק כשמשהו משתנה, ולכן סטיק שמוחזק ללא תנועה, או צמוד לקצה, מוריד את התוצאה.</value></data>
+  <data name="ControllerTestMove" xml:space="preserve"><value>סובבו את שני הסטיקים לאט במעגלים במשך {0} שניות, בלי לעצור…</value></data>
+  <data name="ControllerTestNone" xml:space="preserve"><value>לא נמצא בקר. חברו בקר, לחצו על כפתור כדי להעיר אותו והתחילו את הבדיקה מחדש.</value></data>
+  <data name="ControllerTestFailed" xml:space="preserve"><value>לא ניתן היה להריץ את הבדיקה: {0}</value></data>
+  <data name="ControllerTestTooFew" xml:space="preserve"><value>לא התקבלו מספיק דיווחים מהבקר הזה ({0}). התחילו שוב והמשיכו להזיז את שני הסטיקים לאורך כל הבדיקה.</value></data>
+  <data name="ControllerTestDisconnected" xml:space="preserve"><value>הבקר התנתק במהלך הבדיקה: הנתונים מכסים רק את הזמן שלפני כן.</value></data>
+  <data name="ControllerXInput" xml:space="preserve"><value>בקר XInput‏ {0}</value></data>
+  <data name="ControllerTimingIntervals" xml:space="preserve"><value>מרווח חציוני {0} ms · ‏jitter‏ {1} ms (סטייה ממוצעת מהחציון) · 99% מהמרווחים בתוך {2} ms</value></data>
+  <data name="ControllerTimingSamples" xml:space="preserve"><value>נמדדו {0} מרווחים · {1} דיווחים שהגיעו יחד עם אחרים הושמטו</value></data>
+  <data name="ControllerReadStep" xml:space="preserve"><value>מצב הבקר נקרא כל {0} ms בממוצע: הבדלים קטנים יותר אינם נראים.</value></data>
+  <data name="ControllerAverageWait" xml:space="preserve"><value>הערכה: קלט חדש ממתין בממוצע כ-{0} ms לדיווח הבא (מחצית מהמרווח החציוני). זה מחושב, לא נמדד.</value></data>
+  <data name="DualShockToolsNote" xml:space="preserve"><value>משתמשים ב-DualShock 4, ‏DualSense או DualSense Edge? ‏DualShock Tools בודק ומכייל אותם. זהו אתר חיצוני שדורש Chrome או Edge‏ (WebHID). כיול יכול לשנות את הבקר עצמו: קראו תחילה את ההוראות באתר.</value></data>
+  <data name="DualShockToolsOpen" xml:space="preserve"><value>פתיחת DualShock Tools</value></data>
+  <data name="InputDevicesTitle" xml:space="preserve">
+    <value>התקני קלט</value>
+  </data>
+  <data name="NoInputDevices" xml:space="preserve">
+    <value>לא נמצא עכבר, מקלדת או בקר משחק.</value>
+  </data>
+  <data name="InputMouse" xml:space="preserve">
+    <value>עכבר</value>
+  </data>
+  <data name="InputKeyboard" xml:space="preserve">
+    <value>מקלדת</value>
+  </data>
+  <data name="InputController" xml:space="preserve">
+    <value>בקר משחק</value>
+  </data>
+  <data name="NotUsb" xml:space="preserve">
+    <value>לא מחובר דרך USB</value>
+  </data>
+  <data name="HubsNone" xml:space="preserve">
+    <value>ישירות לבקר ה-USB (ללא רכזות חיצוניות)</value>
+  </data>
+  <data name="Hubs" xml:space="preserve">
+    <value>{0} רכזות חיצוניות בנתיב</value>
+  </data>
+  <data name="HopController" xml:space="preserve">
+    <value>בקר USB</value>
+  </data>
+  <data name="HopHub" xml:space="preserve">
+    <value>רכזת</value>
+  </data>
+  <data name="HopCpu" xml:space="preserve">
+    <value>מעבד וערכת שבבים</value>
+  </data>
+  <data name="ControllerMode" xml:space="preserve">
+    <value>בקר USB‏: {0}</value>
+  </data>
+  <data name="ControllerUnknown" xml:space="preserve">
+    <value>מצב הבקר לא ידוע</value>
+  </data>
+  <data name="DeviceSuspendOn" xml:space="preserve">
+    <value>חיסכון בחשמל מותר</value>
+  </data>
+  <data name="DeviceSuspendOff" xml:space="preserve">
+    <value>חיסכון בחשמל כבוי</value>
+  </data>
+  <data name="DeviceSuspendDisable" xml:space="preserve">
+    <value>כיבוי החיסכון בחשמל</value>
+  </data>
+  <data name="ReconnectNote" xml:space="preserve">
+    <value>בוצע. נתקו וחברו מחדש את ההתקן, או הפעילו מחדש, כדי להחיל את השינוי.</value>
+  </data>
+  <data name="ChecksDescription" xml:space="preserve">
+    <value>מחפש כוונונים פופולריים שפוגעים ביציבות, באבטחה או בקלט (רשימת RepairBadTweaks) ומחזיר את ברירת המחדל של Windows. תיקוני רישום שומרים גיבוי וניתן לבטלם.</value>
+  </data>
+  <data name="ChecksScan" xml:space="preserve">
+    <value>בדיקה</value>
+  </data>
+  <data name="ChecksScanElevatedHint" xml:space="preserve">
+    <value>קורא גם את הגדרות טיימר האתחול, הדורשות הרשאות מנהל.</value>
+  </data>
+  <data name="ChecksSummary" xml:space="preserve">
+    <value>{0} בדיקות, {1} לתיקון.</value>
+  </data>
+  <data name="ChecksManagedNote" xml:space="preserve">
+    <value>Win32PrioritySeparation, ‏Prefetch ו-SysMain מנוהלים על ידי ״כוונוני רישום״, שם TweakHub שומר את הגיבויים שלהם.</value>
+  </data>
+  <data name="Repair" xml:space="preserve">
+    <value>שחזור ברירת המחדל</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>ביטול</value>
+  </data>
+  <data name="RepairConfirmTitle" xml:space="preserve">
+    <value>לשחזר את ברירת המחדל של Windows?</value>
+  </data>
+  <data name="RepairConfirmMessage" xml:space="preserve">
+    <value>{0} יוחזר לברירת המחדל של Windows.</value>
+  </data>
+  <data name="RepairNoUndo" xml:space="preserve">
+    <value>תיקון זה מריץ פקודת Windows ולא ניתן לבטלו מ-TweakHub.</value>
+  </data>
+  <data name="RepairVerifyFailed" xml:space="preserve">
+    <value>לא ניתן היה לאמת את שינוי הרישום.</value>
+  </data>
+  <data name="CheckStatusOk" xml:space="preserve">
+    <value>ברירת מחדל</value>
+  </data>
+  <data name="CheckStatusFlagged" xml:space="preserve">
+    <value>שונה על ידי כוונון</value>
+  </data>
+  <data name="CheckStatusNeedsAdministrator" xml:space="preserve">
+    <value>בדקו כמנהל כדי לקרוא זאת</value>
+  </data>
+  <data name="CategoryHealthy" xml:space="preserve">
+    <value>תקין</value>
+  </data>
+  <data name="CategoryHealthyHint" xml:space="preserve">
+    <value>קיים וללא בעיות Plug and Play. זה לא מודד כמה משתמשים בו.</value>
+  </data>
+  <data name="CategoryNotPresent" xml:space="preserve">
+    <value>לא קיים</value>
+  </data>
+  <data name="CategoryNotPresentHint" xml:space="preserve">
+    <value>Windows זוכר אותו אך הוא אינו מחובר כעת (בדרך כלל קוד 45): למשל יציאת USB, צג או התקן וירטואלי ישנים. אינו תקלה או בעיית שיהוי; להשבתתו אין תועלת.</value>
+  </data>
+  <data name="CategoryDisabled" xml:space="preserve">
+    <value>מושבת</value>
+  </data>
+  <data name="CategoryDisabledHint" xml:space="preserve">
+    <value>מושבת במנהל ההתקנים (קוד בעיה 22).</value>
+  </data>
+  <data name="CategoryProblem" xml:space="preserve">
+    <value>עם בעיות</value>
+  </data>
+  <data name="CategoryProblemHint" xml:space="preserve">
+    <value>Windows מדווח על שגיאה בהתקן זה: אבחנו את מנהל ההתקן במקום להשבית אותו.</value>
+  </data>
+  <data name="CategoryIdleBus" xml:space="preserve">
+    <value>אפיק ללא צאצאים</value>
+  </data>
+  <data name="CategoryIdleBusHint" xml:space="preserve">
+    <value>אפיק או מונה ללא התקנים מחוברים כרגע; ייתכן שיידרש כשיופיע התקן בהמשך.</value>
+  </data>
+  <data name="AdviceCommon" xml:space="preserve">
+    <value>בדרך כלל בטוח להשבית</value>
+  </data>
+  <data name="AdviceSituational" xml:space="preserve">
+    <value>תלוי במה שאתם משתמשים</value>
+  </data>
+  <data name="AdviceAvoid" xml:space="preserve">
+    <value>להשאיר פעיל</value>
+  </data>
+  <data name="RuleHpet" xml:space="preserve">
+    <value>טיימר אירועים בדיוק גבוה: מושבת לעיתים קרובות במדריכי שיהוי, אך Windows מודרני בוחר את הטיימרים שלו בעצמו וכיבויו אינו מביא רווח אמין.</value>
+  </data>
+  <data name="RuleHpetBreaks" xml:space="preserve">
+    <value>חלק מהמשחקים, הכלים ומנהלי ההתקנים הישנים שמצפים לו; התזמון עלול להיות פחות יציב.</value>
+  </data>
+  <data name="RuleSmBus" xml:space="preserve">
+    <value>בקר SMBus: קורא שבבי זיכרון וחיישנים בלוח האם.</value>
+  </data>
+  <data name="RuleSmBusBreaks" xml:space="preserve">
+    <value>כלי ניטור חומרה, מידע על RAM, תאורת RGB ובקרת מאווררים.</value>
+  </data>
+  <data name="RuleKernelDebug" xml:space="preserve">
+    <value>מתאם רשת המשמש רק לניפוי שגיאות בליבה דרך הרשת.</value>
+  </data>
+  <data name="RuleKernelDebugBreaks" xml:space="preserve">
+    <value>ניפוי שגיאות בליבה דרך הרשת (למפתחים בלבד).</value>
+  </data>
+  <data name="RuleSystemSpeaker" xml:space="preserve">
+    <value>זמזם לוח האם לצפצופי מערכת בסגנון ישן.</value>
+  </data>
+  <data name="RuleSystemSpeakerBreaks" xml:space="preserve">
+    <value>רק צפצוף לוח האם.</value>
+  </data>
+  <data name="RuleWanMiniport" xml:space="preserve">
+    <value>פרוטוקולי VPN וחיוג מובנים (IKEv2, ‏L2TP, ‏PPTP, ‏SSTP, ‏PPPoE).</value>
+  </data>
+  <data name="RuleWanMiniportBreaks" xml:space="preserve">
+    <value>חיבורי VPN של Windows, אינטרנט PPPoE וחלק מלקוחות VPN של צד שלישי.</value>
+  </data>
+  <data name="RuleRdpBus" xml:space="preserve">
+    <value>מפנה התקנים מקומיים לתוך הפעלות שולחן עבודה מרוחק.</value>
+  </data>
+  <data name="RuleRdpBusBreaks" xml:space="preserve">
+    <value>מדפסות, כוננים והתקני USB בתוך הפעלות שולחן עבודה מרוחק.</value>
+  </data>
+  <data name="RuleVirtualDrive" xml:space="preserve">
+    <value>יוצר את הדיסקים הווירטואליים ש-Windows מעגן מקובצי VHD ו-VHDX.</value>
+  </data>
+  <data name="RuleVirtualDriveBreaks" xml:space="preserve">
+    <value>עיגון דיסקים וירטואליים (VHD/VHDX) וכלים שמסתמכים עליהם.</value>
+  </data>
+  <data name="RuleNdisVirtual" xml:space="preserve">
+    <value>יוצר מתאמי רשת וירטואליים ל-VPN ולכלי וירטואליזציה.</value>
+  </data>
+  <data name="RuleNdisVirtualBreaks" xml:space="preserve">
+    <value>חלק מלקוחות VPN ורשתות של מכונות וירטואליות.</value>
+  </data>
+  <data name="RuleUmBus" xml:space="preserve">
+    <value>אפיק למנהלי התקנים במצב משתמש.</value>
+  </data>
+  <data name="RuleUmBusBreaks" xml:space="preserve">
+    <value>חלק מהחיישנים, ההתקנים הניידים, המדפסות ואוזניות המציאות המעורבת.</value>
+  </data>
+  <data name="RuleCompositeBus" xml:space="preserve">
+    <value>אפיק ש-Windows משתמש בו לבניית התקנים מורכבים.</value>
+  </data>
+  <data name="RuleCompositeBusBreaks" xml:space="preserve">
+    <value>חלק מהמתאמים האלחוטיים, התקני Bluetooth LE ותחנות עגינה.</value>
+  </data>
+  <data name="RuleHyperV" xml:space="preserve">
+    <value>תשתית הווירטואליזציה של Hyper-V.</value>
+  </data>
+  <data name="RuleHyperVBreaks" xml:space="preserve">
+    <value>Hyper-V, ‏WSL 2, ‏Windows Sandbox, ‏Docker Desktop ואבטחה מבוססת וירטואליזציה.</value>
+  </data>
+  <data name="RuleWifiDirect" xml:space="preserve">
+    <value>מתאם וירטואלי לחיבורי Wi-Fi Direct.</value>
+  </data>
+  <data name="RuleWifiDirectBreaks" xml:space="preserve">
+    <value>נקודה חמה ניידת, תצוגה אלחוטית (Miracast) ושיתוף קרוב דרך Wi-Fi.</value>
+  </data>
+  <data name="RuleTeredo" xml:space="preserve">
+    <value>מתאמי מנהור IPv6‏ (Teredo, ‏ISATAP).</value>
+  </data>
+  <data name="RuleTeredoBreaks" xml:space="preserve">
+    <value>צ'אט מסיבה ומשחק מרובה משתתפים ברשת Xbox ברשתות מסוימות, והגדרות IPv6 ישנות.</value>
+  </data>
+  <data name="RuleVirtualPrinter" xml:space="preserve">
+    <value>תור מדפסת וירטואלית (PDF, ‏XPS, פקס או OneNote).</value>
+  </data>
+  <data name="RuleVirtualPrinterBreaks" xml:space="preserve">
+    <value>הדפסה למדפסת הווירטואלית הזו.</value>
+  </data>
+  <data name="CheckBcdTimers" xml:space="preserve">
+    <value>טיימרי אתחול כפויים (bcdedit)</value>
+  </data>
+  <data name="CheckBcdTimersExplain" xml:space="preserve">
+    <value>useplatformclock, ‏disabledynamictick, ‏useplatformtick ו-tscsyncpolicy מיועדים לניפוי שגיאות; כפייתם לרוב מגדילה את תקורת הטיימר.</value>
+  </data>
+  <data name="CheckMitigations" xml:space="preserve">
+    <value>הגנות מפני פגיעויות מעבד</value>
+  </data>
+  <data name="CheckMitigationsExplain" xml:space="preserve">
+    <value>FeatureSettingsOverride מכבה את ההגנות מפני Spectre ו-Meltdown. שיפור המהירות במעבדים עדכניים קטן והמחשב נעשה ניתן לניצול.</value>
+  </data>
+  <data name="CheckAutoTuning" xml:space="preserve">
+    <value>כוונון אוטומטי של חלון הקבלה ב-TCP</value>
+  </data>
+  <data name="CheckAutoTuningExplain" xml:space="preserve">
+    <value>הגבלת הכוונון האוטומטי מגבילה את מהירות ההורדה בחיבורים מהירים ואינה מורידה את ה-ping.</value>
+  </data>
+  <data name="CheckSvcHostSplit" xml:space="preserve">
+    <value>קיבוץ מארחי שירותים</value>
+  </data>
+  <data name="CheckSvcHostSplitExplain" xml:space="preserve">
+    <value>הגדלת SvcHostSplitThresholdInKB רק מסתירה תהליכים במנהל המשימות; מארחי שירותים נפרדים יציבים יותר.</value>
+  </data>
+  <data name="CheckThreadDpc" xml:space="preserve">
+    <value>DPC בהליכים נפרדים</value>
+  </data>
+  <data name="CheckThreadDpcExplain" xml:space="preserve">
+    <value>ThreadDpcEnable=0 כופה על כל קריאות ההליך המושהות לרוץ בעדיפות גבוהה, מה שעלול להחמיר את השיהוי.</value>
+  </data>
+  <data name="CheckErrorReporting" xml:space="preserve">
+    <value>דיווח שגיאות של Windows</value>
+  </data>
+  <data name="CheckErrorReportingExplain" xml:space="preserve">
+    <value>השבתתו מסירה דוחות קריסה שעוזרים לאבחן בעיות ואינה משפרת ביצועים.</value>
+  </data>
+  <data name="CheckInputQueues" xml:space="preserve">
+    <value>גודל תור העכבר והמקלדת</value>
+  </data>
+  <data name="CheckInputQueuesExplain" xml:space="preserve">
+    <value>הקטנת MouseDataQueueSize או KeyboardDataQueueSize עלולה לאבד קלט בפרצים; היא אינה מפחיתה השהיית קלט.</value>
+  </data>
+  <data name="CheckCsrssPriority" xml:space="preserve">
+    <value>עדיפות csrss.exe</value>
+  </data>
+  <data name="CheckCsrssPriorityExplain" xml:space="preserve">
+    <value>csrss.exe הוא תהליך קריטי של Windows; כפיית עדיפות CPU או קלט/פלט שלו אינה מביאה תועלת מדידה ועלולה לגרום לחוסר יציבות.</value>
+  </data>
+  <data name="CheckMpo" xml:space="preserve">
+    <value>Multi-plane overlay מושבת</value>
+  </data>
+  <data name="CheckMpoExplain" xml:space="preserve">
+    <value>OverlayTestMode מכבה את MPO. השאירו אותו רק אם הוא מתקן הבהוב ב-GPU שלכם; אחרת MPO מפחית שיהוי במשחקים בחלון.</value>
+  </data>
+  <data name="CheckMemoryManagement" xml:space="preserve">
+    <value>הגדרות מנהל הזיכרון</value>
+  </data>
+  <data name="CheckMemoryManagementExplain" xml:space="preserve">
+    <value>DisablePagingExecutive, ‏LargeSystemCache, ‏IoPageLockLimit ו-CacheUnmapBehindLengthInMB הם ערכים מעידן השרתים שמבזבזים זיכרון במחשבים שולחניים.</value>
+  </data>
+  <data name="CheckRawMouseThrottle" xml:space="preserve">
+    <value>ויסות עכבר גולמי</value>
+  </data>
+  <data name="CheckRawMouseThrottleExplain" xml:space="preserve">
+    <value>ערכי RawMouseThrottle רלוונטיים רק לחלונות ברקע; כפייתם משנה את התנהגות עכברים בקצב דגימה גבוה ואינה מביאה רווח במשחקים.</value>
+  </data>
+  <data name="CheckGlobalTimer" xml:space="preserve">
+    <value>בקשות רזולוציית טיימר גלובליות</value>
+  </data>
+  <data name="CheckGlobalTimerExplain" xml:space="preserve">
+    <value>גורם לכל תהליך לשתף את הטיימר העדין ביותר שיישום כלשהו מבקש, כמו ב-Windows 10. זה מעלה צריכת חשמל; השאירו רק אם משחק ישן מסוים זקוק לזה.</value>
+  </data>
+  <data name="CheckProcessorStateRange" xml:space="preserve">
+    <value>מצב המעבד המינימלי נעול</value>
+  </data>
+  <data name="CheckProcessorStateRangeExplain" xml:space="preserve">
+    <value>כלי כוונון הוריד את הערך הגבוה ביותר ש-Windows מתיר למצב המעבד המינימלי (בדרך כלל 100%). ההגדרה נתקעת בערך הזה, עורך תוכנית החשמל אינו יכול להעלות אותה וכוונון ויסות ה-CPU עלול להיכשל. התיקון מחזיר את מגבלת Windows של 100%.</value>
+  </data>
+  <data name="ScriptsTitle" xml:space="preserve">
+    <value>הסקריפטים של Marius Heier</value>
+  </data>
+  <data name="ScriptsDescription" xml:space="preserve">
+    <value>הכלים האינטראקטיביים של המחבר, שרצים בדיוק כפי שהוא מתעד אותם: TweakHub פותח חלון PowerShell של מנהל שמוריד את הסקריפט מ-tools.mariusheier.com ומריץ אותו. TweakHub אינו בודק או משנה את מה שהסקריפט עושה.</value>
+  </data>
+  <data name="ScriptCpuDirect" xml:space="preserve">
+    <value>ממפה כל התקן USB לבקר ולמעבד שלו, ואז מציע להפעיל MSI ולכבות את החיסכון בחשמל של USB.</value>
+  </data>
+  <data name="ScriptDeepPoll" xml:space="preserve">
+    <value>מודד את קצב הדגימה וה-jitter האמיתיים של העכבר והבקר באמצעות מעקב ליבה.</value>
+  </data>
+  <data name="ScriptDeepLog" xml:space="preserve">
+    <value>מקליט 30 שניות של קלט מהבקר; הוא מפרט מה ישלח לפני כל העלאה.</value>
+  </data>
+  <data name="ScriptRig" xml:space="preserve">
+    <value>משווה את הגדרת ה-USB שלכם לפרופילים שמשתמשים אחרים שיתפו ויכול לשלוח את שלכם.</value>
+  </data>
+  <data name="ScriptRun" xml:space="preserve">
+    <value>הרצה כמנהל</value>
+  </data>
+  <data name="ScriptPage" xml:space="preserve">
+    <value>פתיחת הדף הרשמי</value>
+  </data>
+  <data name="ScriptWarningTitle" xml:space="preserve">
+    <value>סקריפט צד שלישי</value>
+  </data>
+  <data name="ScriptWarningMessage" xml:space="preserve">
+    <value>{0} נוצר על ידי {2}, לא על ידי TweakHub. ‏TweakHub הוריד את הגרסה הזו פעם אחת מאתר המחבר, אותו קובץ שהפקודה בשורה אחת של המחבר מריצה:
+
+{1}
+
+SHA-256‏: {3}
+
+אם תמשיכו, הוא ירוץ עם הרשאות מנהל לאחר בקשת UAC, ורק כל עוד הקובץ עדיין תואם את הגיבוב הזה. TweakHub אינו יכול לבדוק מה הסקריפט עושה, והגיבוב מכסה רק את הסקריפט הראשי: כל מה שהוא מוריד בזמן הריצה אינו נבדק. אם אינכם בטוחים, קראו אותו קודם בדף הרשמי. אזהרה זו תופיע שוב בכל פעם שהמחבר ישנה את {0}.</value>
+  </data>
+  <data name="LoadingInterrupts" xml:space="preserve">
+    <value>קורא הגדרות פסיקות…</value>
+  </data>
+  <data name="LoadingUsb" xml:space="preserve">
+    <value>עוקב אחר התקני USB עד למעבד…</value>
+  </data>
+  <data name="LoadingChecks" xml:space="preserve">
+    <value>בודק כוונונים מזיקים…</value>
+  </data>
+  <data name="TabLinks" xml:space="preserve">
+    <value>חיבורים</value>
+  </data>
+  <data name="LinksDescription" xml:space="preserve">
+    <value>בודק אם ה-GPU, כונני NVMe, כרטיסי PCIe והתקני USB רצים ברוחב ובמהירות מלאים, ומה עובר דרך ערכת השבבים. לקריאה בלבד: העבירו התקן לחריץ או ליציאה אחרים ואז לחצו שוב ״סריקה״.</value>
+  </data>
+  <data name="LoadingLinks" xml:space="preserve">
+    <value>קורא קישורי PCIe…</value>
+  </data>
+  <data name="PlatformTitle" xml:space="preserve">
+    <value>פלטפורמה</value>
+  </data>
+  <data name="BoardLabel" xml:space="preserve">
+    <value>לוח אם</value>
+  </data>
+  <data name="CpuLabel" xml:space="preserve">
+    <value>מעבד</value>
+  </data>
+  <data name="ChipsetLabel" xml:space="preserve">
+    <value>ערכת שבבים</value>
+  </data>
+  <data name="UplinkLabel" xml:space="preserve">
+    <value>קישור מעבד–ערכת שבבים</value>
+  </data>
+  <data name="LinksTitle" xml:space="preserve">
+    <value>התקני PCIe</value>
+  </data>
+  <data name="NoLinkDevices" xml:space="preserve">
+    <value>לא נמצא התקן PCIe עם מידע על קישור.</value>
+  </data>
+  <data name="LinkKindGpu" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="LinkKindNvme" xml:space="preserve">
+    <value>כונן NVMe SSD</value>
+  </data>
+  <data name="LinkKindNetwork" xml:space="preserve">
+    <value>רשת</value>
+  </data>
+  <data name="LinkKindOther" xml:space="preserve">
+    <value>התקן PCIe</value>
+  </data>
+  <data name="LinkStatusOk" xml:space="preserve">
+    <value>אישור</value>
+  </data>
+  <data name="LinkStatusCheck" xml:space="preserve">
+    <value>בדיקה</value>
+  </data>
+  <data name="LinkStatusBad" xml:space="preserve">
+    <value>מאבד ביצועים</value>
+  </data>
+  <data name="LinkStatusUnknown" xml:space="preserve">
+    <value>לא ניתן לקריאה</value>
+  </data>
+  <data name="AttachCpu" xml:space="preserve">
+    <value>מחובר למעבד</value>
+  </data>
+  <data name="AttachChipset" xml:space="preserve">
+    <value>מחובר לערכת השבבים</value>
+  </data>
+  <data name="AttachUnknown" xml:space="preserve">
+    <value>החיבור לא נקבע</value>
+  </data>
+  <data name="RootPort" xml:space="preserve">
+    <value>יציאת שורש {0}</value>
+  </data>
+  <data name="LinkOk" xml:space="preserve">
+    <value>רץ עם כל הנתיבים ובמהירות המלאה שהוא תומך בה.</value>
+  </data>
+  <data name="LinkOkChipset" xml:space="preserve">
+    <value>רץ עם כל הנתיבים ובמהירות מלאה. הוא עובר דרך ערכת השבבים, שחולקת קישור אחד למעבד עם USB, ‏SATA ושאר ההתקנים עליה.</value>
+  </data>
+  <data name="LinkLanesMissing" xml:space="preserve">
+    <value>רץ ב-x{0} במקום x{1}. בדרך כלל החריץ צר יותר, או ש-M.2 או חריץ סמוך חולק את הנתיבים שלו: בדקו את טבלת חלוקת הנתיבים במדריך לוח האם, או העבירו את ההתקן לחריץ ברוחב מלא.</value>
+  </data>
+  <data name="LinkGpuOnChipset" xml:space="preserve">
+    <value>ה-GPU עובר דרך ערכת השבבים וחולק את הקישור שלה למעבד עם USB, ‏SATA וכוננים אחרים. העבירו אותו לחריץ x16 הראשי, הקרוב ביותר למעבד.</value>
+  </data>
+  <data name="LinkGpuGenLower" xml:space="preserve">
+    <value>הקישור ב-PCIe {0} במקום {1}. כרטיסי GPU מורידים אותו במנוחה: פתחו משחק או יישום תלת-ממד ולחצו ״סריקה״. אם זה נשאר, החריץ או המעבד מוגבלים ל-PCIe {0}.</value>
+  </data>
+  <data name="LinkGenLower" xml:space="preserve">
+    <value>הקישור ב-PCIe {0} במקום {1}: החריץ איטי מההתקן. אם ללוח האם יש חריץ PCIe {1} פנוי, העבירו אותו לשם.</value>
+  </data>
+  <data name="LinkHidden" xml:space="preserve">
+    <value>לכרטיס זה יש מתג PCIe מובנה: Windows רואה רק את הקישור הפנימי, ואת הקישור האמיתי לא ניתן לקרוא ללא נתונים ממנהל ההתקן של ה-GPU.</value>
+  </data>
+  <data name="LinkChipsetUnknown" xml:space="preserve">
+    <value>ערכת השבבים לא זוהתה: לא ניתן לחשב את רוחב הפס המשותף.</value>
+  </data>
+  <data name="LinkChipsetIdle" xml:space="preserve">
+    <value>אין התקן מהיר שעובר דרך ערכת השבבים.</value>
+  </data>
+  <data name="LinkChipsetOk" xml:space="preserve">
+    <value>התקנים מהירים בערכת השבבים: {0}, עד {1:0.#} GB/s. קישור {3} ‏({2:0.#} GB/s) מספיק.</value>
+  </data>
+  <data name="LinkChipsetShared" xml:space="preserve">
+    <value>התקנים מהירים בערכת השבבים: {0}, יחד עד {1:0.#} GB/s, יותר מקישור {3} למעבד ({2:0.#} GB/s). בשימוש בו-זמני, למשל בהעתקה בין שני כונני SSD, הם חולקים את רוחב הפס. זהו רוחב פס תאורטי, לא תעבורה שנמדדה.</value>
+  </data>
+  <data name="UsbTitle" xml:space="preserve">
+    <value>התקני USB</value>
+  </data>
+  <data name="UsbKindHub" xml:space="preserve">
+    <value>רכזת</value>
+  </data>
+  <data name="UsbKindStorage" xml:space="preserve">
+    <value>אחסון</value>
+  </data>
+  <data name="UsbKindVideo" xml:space="preserve">
+    <value>מצלמה</value>
+  </data>
+  <data name="UsbKindInput" xml:space="preserve">
+    <value>קלט</value>
+  </data>
+  <data name="UsbKindAudio" xml:space="preserve">
+    <value>שמע</value>
+  </data>
+  <data name="UsbKindOther" xml:space="preserve">
+    <value>התקן USB</value>
+  </data>
+  <data name="LinkUsbSlowPort" xml:space="preserve">
+    <value>הוא תומך ב-USB 3 אך רץ ב-USB 2‏ (480 Mb/s). חברו אותו ליציאת USB 3 (בדרך כלל כחולה או מסומנת SS) עם כבל USB 3 וללא רכזת USB 2 באמצע, ואז לחצו ״סריקה״.</value>
+  </data>
+  <data name="LinkUsbInputHub" xml:space="preserve">
+    <value>הוא עובר דרך {0} רכזות. לעכבר או למקלדת עדיפה יציאה במחשב: היא לא חולקת את הרכזת עם התקנים אחרים.</value>
+  </data>
+  <data name="LinkUsbSharedHub" xml:space="preserve">
+    <value>חולק רכזת עם {0}: כל מה שמאחורי רכזת עובר בקישור אחד למחשב, ולכן בשימוש יחד הם מתחלקים ברוחב הפס. חברו אחד מהם ישירות למחשב.</value>
+  </data>
+  <data name="LinkUsbOk" xml:space="preserve">
+    <value>רץ במהירות שהוא תומך בה.</value>
+  </data>
+  <data name="LinkUsbUnknown" xml:space="preserve">
+    <value>הרכזת לא דיווחה על מהירות היציאה הזו.</value>
+  </data>
+  <data name="SourceCpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="SourceChipset" xml:space="preserve">
+    <value>ערכת שבבים</value>
+  </data>
+  <data name="M2Label" xml:space="preserve">
+    <value>חריצי M.2</value>
+  </data>
+  <data name="SlotsLabel" xml:space="preserve">
+    <value>חריצי PCIe</value>
+  </data>
+  <data name="SharingLabel" xml:space="preserve">
+    <value>חלוקת נתיבים</value>
+  </data>
+  <data name="SharingNone" xml:space="preserve">
+    <value>אין לחריצים אלה</value>
+  </data>
+  <data name="SharingDisables" xml:space="preserve">
+    <value>{0} בשימוש: {1} מושבת</value>
+  </data>
+  <data name="SharingLanes" xml:space="preserve">
+    <value>{0} בשימוש: {1} רץ ב-x{2}</value>
+  </data>
+  <data name="BoardNotListed" xml:space="preserve">
+    <value>לוח אם זה עדיין אינו ברשימה של TweakHub: העצה נשארת כללית.</value>
+  </data>
+  <data name="HintSharing" xml:space="preserve">
+    <value>בלוח אם זה: {0}.</value>
+  </data>
+  <data name="HintFasterM2" xml:space="preserve">
+    <value>חריצי M.2 עד PCIe {0} בלוח אם זה: {1}.</value>
+  </data>
+  <data name="HintCpuM2" xml:space="preserve">
+    <value>חריצי M.2 המחווטים למעבד בלוח אם זה: {0}. לפחות אחד נראה פנוי: זה המקום הטוב ביותר לכונן המערכת או המשחקים.</value>
+  </data>
+  <data name="HintSlotGen" xml:space="preserve">
+    <value>החריץ הראשי בלוח אם זה ({0}) פועל עד PCIe {1}.</value>
+  </data>
+  <data name="LinkSlotLimit" xml:space="preserve">
+    <value>החריץ פועל עד PCIe {0}: ההתקן במקסימום שלוח האם הזה מאפשר.</value>
+  </data>
+  <data name="LinkSlotLanes" xml:space="preserve">
+    <value>לוח אם זה מחווט את חריץ M.2 עם נתיבי x{0}: הכונן רץ לפי מה שהחריץ מציע, לא במהירותו המלאה.</value>
+  </data>
+  <data name="HintWiderM2" xml:space="preserve">
+    <value>חריצי M.2 עם נתיבי x{0} בלוח אם זה: {1}.</value>
+  </data>
+  <data name="AdviceUnknown" xml:space="preserve">
+    <value>לא הוערך — להשאיר פעיל</value>
+  </data>
+  <data name="RuleUnknown" xml:space="preserve">
+    <value>אין המלצת השבתה מאומתת להתקן זה. התקן תקין או אפיק ללא צאצאים אינם ראיה לבזבוז זמן CPU; השאירו פעיל אלא אם אתם יודעים את תפקידו.</value>
+  </data>
+  <data name="RuleUnknownBreaks" xml:space="preserve">
+    <value>ההתקן וכל פונקציה התלויה בו. ההשפעה המדויקת אינה ידועה; בדקו תחילה את מנהל ההתקן ואת ההתקנים המחוברים.</value>
+  </data>
+  <data name="RuleUsbHub" xml:space="preserve">
+    <value>רכזת USB, כולל רכזות פנימיות בלוח האם. השאירו פעיל: חיבור USB פנימי עשוי לשמש ל-RGB, בקרי מאווררים, Bluetooth או יציאות במארז.</value>
+  </data>
+  <data name="RuleUsbHubBreaks" xml:space="preserve">
+    <value>כל ההתקנים מתחת לרכזת זו, אולי כולל עכבר/מקלדת, בקרת תאורה, בקרת קירור או התקנים פנימיים. אל תשביתו כדי להפחית שיהוי.</value>
+  </data>
+  <data name="LinkUsbHub" xml:space="preserve">
+    <value>רכזת USB (אולי פנימית). רכזות USB 3 חושפות גם רכיב USB 2 נלווה: 480 Mb/s לבדו אינו מוכיח חיבור איטי. שם הרכזת אינו מזהה התקני RGB/מאווררים במורד הזרם.</value>
+  </data>
+  <data name="CheckPreviewReads" xml:space="preserve">
+    <value>קורא</value>
+  </data>
+  <data name="CheckPreviewRepair" xml:space="preserve">
+    <value>התיקון מריץ</value>
+  </data>
+  <data name="CheckPreviewTooltip" xml:space="preserve">
+    <value>הצגת מה שהבדיקה קוראת ומה ש״תיקון״ משנה</value>
+  </data>
+  <data name="DisableUnused" xml:space="preserve">
+    <value>השבתת לא בשימוש</value>
+  </data>
+  <data name="DisableUnusedHint" xml:space="preserve">
+    <value>מוצא התקנים שמחשב זה אינו משתמש בהם ומשבית את אלה שתסמנו, עם בקשת מנהל אחת. ״הפעלה מחדש של הכול״ מחזיר אותם.</value>
+  </data>
+  <data name="UnusedNone" xml:space="preserve">
+    <value>לא נמצאו התקנים שאינם בשימוש: אין מה להשבית.</value>
+  </data>
+  <data name="UnusedMessage" xml:space="preserve">
+    <value>התקנים אלה אינם בשימוש במחשב זה. בטלו סימון של מה שתרצו לשמור. אפשר להפעיל אותם שוב בכל עת עם ״הפעלה מחדש של הכול״. כרטיסי רשת אינם מסומנים: סמנו אחד רק אם אינכם משתמשים בו לעולם (למשל Wi-Fi במחשב נייח שתמיד מחובר בכבל).</value>
+  </data>
+  <data name="UnusedFailed" xml:space="preserve">
+    <value>לא ניתן היה להשבית את ההתקנים האלה:
+{0}</value>
+  </data>
+  <data name="UnusedAlways" xml:space="preserve">
+    <value>לעולם לא נדרש במחשב רגיל</value>
+  </data>
+  <data name="UnusedTunnel" xml:space="preserve">
+    <value>מנהרת IPv6 ישנה, בשימוש נדיר</value>
+  </data>
+  <data name="UnusedRemoteDesktop" xml:space="preserve">
+    <value>שולחן העבודה המרוחק כבוי</value>
+  </data>
+  <data name="UnusedVpn" xml:space="preserve">
+    <value>לא מוגדר חיבור VPN או PPPoE של Windows</value>
+  </data>
+  <data name="UnusedNic" xml:space="preserve">
+    <value>כרטיס רשת ללא קישור; כרטיס אחר מחובר</value>
+  </data>
+  <data name="UnusedNicSlower" xml:space="preserve"><value>מחובר, אך {0} מהיר יותר: עם שני חיבורים פעילים Windows עלול לשלוח משחקים דרך האיטי.</value></data>
+  <data name="UnusedGpuAudio" xml:space="preserve"><value>שמע HDMI/DisplayPort של כרטיס המסך, אינו התקן ההשמעה או ההקלטה שלכם כברירת מחדל. השאירו אם אתם משתמשים ברמקולים של הצג.</value></data>
+  <data name="UnusedOnboardAudio" xml:space="preserve"><value>כרטיס קול מובנה שאינו התקן ההשמעה או ההקלטה שלכם כברירת מחדל. השאירו אם אתם מחברים משהו לשקעי השמע של המחשב.</value></data>
+  <data name="TabDrivers" xml:space="preserve">
+    <value>מנהלי התקנים</value>
+  </data>
+  <data name="DriversTitle" xml:space="preserve">
+    <value>גרסאות ישנות של מנהלי התקנים</value>
+  </data>
+  <data name="DriversDescription" xml:space="preserve">
+    <value>מוצא חבילות מנהלי התקנים ישנות של צד שלישי שהוחלפו בגרסה חדשה יותר ואינן בשימוש באף התקן. כל חבילה מיוצאת לגיבוי לפני ש-Windows מסיר אותה וניתן לשחזר אותה למטה. מנהלי התקנים בשימוש, של VPN, מכונות וירטואליות ומסננים לעולם אינם מוצעים. הסריקה דורשת הרשאות מנהל.</value>
+  </data>
+  <data name="DriversScan" xml:space="preserve">
+    <value>סריקת מאגר מנהלי ההתקנים</value>
+  </data>
+  <data name="DriversScanning" xml:space="preserve">
+    <value>קורא את מאגר מנהלי ההתקנים…</value>
+  </data>
+  <data name="DriversScanned" xml:space="preserve">
+    <value>{0} חבילות צד שלישי, {1} גרסאות ישנות שניתן להסיר.</value>
+  </data>
+  <data name="DriversNone" xml:space="preserve">
+    <value>{0} חבילות צד שלישי: אין גרסאות ישנות להסרה.</value>
+  </data>
+  <data name="DriversRemove" xml:space="preserve">
+    <value>הסרת גרסאות ישנות</value>
+  </data>
+  <data name="DriversRemoveMessage" xml:space="preserve">
+    <value>בטלו סימון של כל חבילה שתרצו לשמור. כל אחת מגובה תחילה; Windows מסרב להסיר חבילה שהתקן עדיין משתמש בה.</value>
+  </data>
+  <data name="DriversRemoving" xml:space="preserve">
+    <value>מגבה ומסיר…</value>
+  </data>
+  <data name="DriversRemoved" xml:space="preserve">
+    <value>{0} חבילות הוסרו. הגיבויים שלהן מופיעים למטה.</value>
+  </data>
+  <data name="DriversFailed" xml:space="preserve">
+    <value>החבילות האלה נשמרו:
+{0}</value>
+  </data>
+  <data name="DriversBackups" xml:space="preserve">
+    <value>גיבויי מנהלי התקנים שהוסרו</value>
+  </data>
+  <data name="DriversNoBackups" xml:space="preserve">
+    <value>אין מנהלי התקנים שהוסרו.</value>
+  </data>
+  <data name="DriversRestore" xml:space="preserve">
+    <value>שחזור</value>
+  </data>
+  <data name="DriversRestoreConfirm" xml:space="preserve">
+    <value>להוסיף את {0} בחזרה למאגר מנהלי ההתקנים של Windows? הגיבוי נמחק לאחר השחזור.</value>
+  </data>
+  <data name="DriversColumnProvider" xml:space="preserve">
+    <value>ספק</value>
+  </data>
+  <data name="DriversColumnVersion" xml:space="preserve">
+    <value>גרסה</value>
+  </data>
+  <data name="DriversColumnNewer" xml:space="preserve">
+    <value>גרסה חדשה יותר</value>
+  </data>
+  <data name="DriversColumnDate" xml:space="preserve">
+    <value>תאריך</value>
+  </data>
+  <data name="UnusedVpnOtherUser" xml:space="preserve">
+    <value>אין לכם חיבור VPN או PPPoE, אך למשתמש אחר יש ({0}): השאירו אותו אם הוא משתמש בו</value>
+  </data>
+  <data name="UnusedVpnUnchecked" xml:space="preserve">
+    <value>אין לכם חיבור VPN או PPPoE; לא ניתן היה לבדוק את החיבורים של {0} (הפעילו את TweakHub כמנהל כדי לקרוא אותם)</value>
+  </data>
+  <data name="RemoveGhosts" xml:space="preserve">
+    <value>הסרת התקני רפאים</value>
+  </data>
+  <data name="RemoveGhostsHint" xml:space="preserve">
+    <value>מסיר התקנים המותקנים אך כבר לא מחוברים (מוצגים כלא קיימים). התקנים קיימים לעולם אינם נוגעים בהם.</value>
+  </data>
+  <data name="RemoveGhostsMessage" xml:space="preserve">
+    <value>{0} התקנים מותקנים אך לא מחוברים. המסומנים יוסרו מ-Windows. התקנים שהיו בשימוש לאחרונה מוסתרים כברירת מחדל ולעולם אינם מוסרים כשהם מוסתרים. התקני תוכנה (ROOT, ‏SWD, ‏SW, ‏UMB, ‏HTREE) מופיעים אך אינם מסומנים: חלקם מוסתרים בכוונה ועדיין נדרשים.
+
+לא ניתן לבטל את ההסרה מ-TweakHub. התקן שהוסר חוזר רק כש-Windows מזהה אותו שוב, למשל כשמחברים אותו מחדש; ההגדרות שלו (כגון יציאת COM קבועה או הגדרות רשת) עלולות להאבד.</value>
+  </data>
+  <data name="RemoveGhostsDone" xml:space="preserve">
+    <value>הוסרו {0} מתוך {1} התקנים.</value>
+  </data>
+  <data name="RemoveGhostsNotRemoved" xml:space="preserve">
+    <value>לא הוסרו (חוברו שוב, או ש-Windows סירב):
+{0}</value>
+  </data>
+  <data name="RemoveGhostsNone" xml:space="preserve">
+    <value>אין התקן מותקן שאינו מחובר.</value>
+  </data>
+  <data name="RemoveGhostsConfirm" xml:space="preserve">
+    <value>להסיר {0} התקנים מ-Windows? לא ניתן לבטל זאת מ-TweakHub.</value>
+  </data>
+  <data name="GhostHideRecent" xml:space="preserve">
+    <value>הסתרת התקנים שהיו בשימוש בתוך</value>
+  </data>
+  <data name="GhostHideRecentDays" xml:space="preserve">
+    <value>ימים</value>
+  </data>
+  <data name="GhostLastUsedUnknown" xml:space="preserve">
+    <value>לא ידוע</value>
+  </data>
+  <data name="GhostLastUsedUnknownHint" xml:space="preserve">
+    <value>Windows לא רשם תאריך להתקן זה</value>
+  </data>
+  <data name="GhostColumnDevice" xml:space="preserve">
+    <value>התקן</value>
+  </data>
+  <data name="GhostColumnLastUsed" xml:space="preserve">
+    <value>שימוש אחרון</value>
+  </data>
+  <data name="GhostToday" xml:space="preserve">
+    <value>היום</value>
+  </data>
+  <data name="GhostYesterday" xml:space="preserve">
+    <value>אתמול</value>
+  </data>
+  <data name="GhostDaysAgo" xml:space="preserve">
+    <value>לפני {0} ימים</value>
+  </data>
+  <data name="GhostSelected" xml:space="preserve">
+    <value>נבחרו {0} מתוך {1}</value>
+  </data>
+  <data name="GhostRemoveButton" xml:space="preserve">
+    <value>הסרת {0}</value>
+  </data>
+  <data name="GhostUnnamed" xml:space="preserve">
+    <value>התקן ללא שם</value>
+  </data>
+  <data name="GhostSelectAll" xml:space="preserve">
+    <value>בחירת הכול</value>
+  </data>
+  <data name="GhostSelectNone" xml:space="preserve">
+    <value>ביטול כל הבחירה</value>
+  </data>
+  <data name="GhostColumnInstalled" xml:space="preserve">
+    <value>מותקן</value>
+  </data>
+  <data name="MissingDrivers" xml:space="preserve"><value>מנהלי התקנים חסרים</value></data>
+  <data name="DriverOemHint" xml:space="preserve"><value>קוד 28 מציין מנהל התקן חסר. לקושחה, BIOS ומנהלי התקנים קריטיים לאתחול, השתמשו בתמיכה של הדגם המדויק של המחשב או לוח האם שלכם.</value></data>
+  <data name="SearchWindowsDrivers" xml:space="preserve"><value>חיפוש מנהלי התקנים ב-Windows Update</value></data>
+  <data name="WindowsCode" xml:space="preserve"><value>קוד Windows</value></data>
+  <data name="NoDeviceProblems" xml:space="preserve"><value>לא נמצאו בעיות בהתקנים.</value></data>
+  <data name="DriverSearchFound" xml:space="preserve"><value>מועמדים התואמים להתקן שנבחר</value></data>
+  <data name="DriverSearchNone" xml:space="preserve"><value>לא הוחזר מועמד תואם.</value></data>
+  <data name="DriverSearchUnavailable" xml:space="preserve"><value>חיפוש מנהלי התקנים לא זמין</value></data>
+  <data name="DriverSearchPolicy" xml:space="preserve"><value>הגישה חסומה על ידי מדיניות Windows Update</value></data>
+  <data name="BoosterExternal" xml:space="preserve"><value>לפתוח את האתר הרשמי? מוצר חיצוני זה כולל הצעות פרסומיות.</value></data>
+  <data name="DriverInventoryUnavailable" xml:space="preserve"><value>מלאי WinGet לא זמין.</value></data>
+  <data name="DriverInstallUnverified" xml:space="preserve"><value>לא ניתן היה לאמת את ההתקנה.</value></data>
+  <data name="DriverOpenManually" xml:space="preserve"><value>פתחו את {0} מתפריט ״התחל״ או מתיקיית ההתקנה שלו. לא נמצא משגר רשום ייחודי.</value></data>
+  <data name="UsbTopologyTitle" xml:space="preserve"><value>טופולוגיית USB</value></data>
+  <data name="UsbExport" xml:space="preserve"><value>ייצוא אבחון USB</value></data>
+  <data name="UsbControllerCountLabel" xml:space="preserve"><value>בקרי USB של Windows</value></data>
+  <data name="UsbTopologySummary" xml:space="preserve"><value>כל תיבה היא מחבר: חצאי USB 2 ו-USB 3 שלו מאוחדים כשמנהל ההתקן של הרכזת מדווח עליהם. החיבור למעבד או לערכת השבבים מוסק מנתוני התקן PCI; המיקומים הם כפי שלוח האם מצהיר עליהם.</value></data>
+  <data name="UsbSelectionHint" xml:space="preserve"><value>בחרו התקן כדי לבדוק את המהירות שנקבעה ואת מצב הקישור.</value></data>
+  <data name="CompanionPorts" xml:space="preserve"><value>יציאות {0} + {1}</value></data>
+  <data name="UsbDeclaredLocation" xml:space="preserve"><value>המיקום שלוח האם מצהיר עליו: {0}</value></data>
+  <data name="UsbPortInternal" xml:space="preserve"><value>יציאה פנימית (לא ניתנת לחיבור על ידי המשתמש)</value></data>
+  <data name="UsbTypeC" xml:space="preserve"><value>מחבר USB-C</value></data>
+  <data name="UsbPanelBack" xml:space="preserve"><value>אחורי</value></data>
+  <data name="UsbPanelFront" xml:space="preserve"><value>קדמי</value></data>
+  <data name="UsbPanelTop" xml:space="preserve"><value>עליון</value></data>
+  <data name="UsbPanelBottom" xml:space="preserve"><value>תחתון</value></data>
+  <data name="UsbPanelLeft" xml:space="preserve"><value>שמאלי</value></data>
+  <data name="UsbPanelRight" xml:space="preserve"><value>ימני</value></data>
+  <data name="UsbDeclaredPolling" xml:space="preserve"><value>קצב דגימה מוצהר: {0} Hz (מרווח {1} µs, לפי מתארי ההתקן, לא נמדד)</value></data>
+  <data name="UsbAudioVideo" xml:space="preserve"><value>התקן שמע/וידאו (לפי מחלקות ההתקן של Windows)</value></data>
+  <data name="UsbMaxPower" xml:space="preserve"><value>זרם מרבי מבוקש: {0} mA (לפי הצהרת ההתקן, לא צריכתו)</value></data>
+  <data name="UsbRecommended" xml:space="preserve"><value>מומלץ</value></data>
+  <data name="UsbRecommendedReason" xml:space="preserve"><value>יציאה פנויה מומלצת. {0}; ‏{1} התקני שמע/וידאו על אותו בקר. הקישור מוסק: לא מובטח רווח בשיהוי.</value></data>
+  <data name="UsbTreeView" xml:space="preserve"><value>תצוגת עץ</value></data>
+  <data name="UsbAllPorts" xml:space="preserve"><value>הצגת כל היציאות</value></data>
+  <data name="UsbBehindHub" xml:space="preserve"><value>מאחורי רכזת</value></data>
+  <data name="UsbInferredShort" xml:space="preserve"><value>{0} (מוסק)</value></data>
+  <data name="UsbInternalShort" xml:space="preserve"><value>פנימי</value></data>
+  <data name="UsbLocationShort" xml:space="preserve"><value>{0} (מוצהר)</value></data>
+  <data name="UsbPollingShort" xml:space="preserve"><value>{0} Hz מוצהר</value></data>
+  <data name="UsbAudioVideoShort" xml:space="preserve"><value>שמע/וידאו</value></data>
+  <data name="UsbMaxPowerShort" xml:space="preserve"><value>מרבי {0} mA</value></data>
+  <data name="UsbHighlightRecommended" xml:space="preserve"><value>הדגשת היציאה המומלצת</value></data>
+  <data name="LogicalPort" xml:space="preserve"><value>יציאה לוגית {0}</value></data>
+  <data name="EmptyPort" xml:space="preserve"><value>ריקה</value></data>
+  <data name="UnknownUsbPath" xml:space="preserve"><value>התקן האב לא זמין</value></data>
+  <data name="UsbInferredAttachment" xml:space="preserve"><value>{0} (מוסק מנתוני התקן PCI)</value></data>
+  <data name="UsbIdentify" xml:space="preserve"><value>זיהוי מחבר</value></data>
+  <data name="UsbCancelIdentify" xml:space="preserve"><value>ביטול הזיהוי</value></data>
+  <data name="UsbConnectorName" xml:space="preserve"><value>שם המחבר</value></data>
+  <data name="UsbConfirmConnector" xml:space="preserve"><value>אישור המחבר</value></data>
+  <data name="UsbForgetConnector" xml:space="preserve"><value>הסרת השם</value></data>
+  <data name="UsbMappingHint" xml:space="preserve"><value>זהו מחבר פיזי, או בחרו יציאה לוגית שכבר עקבתם אחריה. USB 2 ו-USB 3 עשויים לחשוף יציאות לוגיות נפרדות.</value></data>
+  <data name="UsbConnectOne" xml:space="preserve"><value>חברו התקן אחד למחבר והמתינו לסריקה, או בחרו ״סריקה״. אם השתנו כמה יציאות, נתקו את התקן הבדיקה והתחילו שוב.</value></data>
+  <data name="UsbConnectorDetected" xml:space="preserve"><value>זוהה {0} · {1}. תנו שם למחבר הפיזי כדי לאשר אותו.</value></data>
+  <data name="UsbConnectorNameRequired" xml:space="preserve"><value>הזינו שם למחבר.</value></data>
+  <data name="UsbConnectorConfirmed" xml:space="preserve"><value>המחבר נשמר במחשב זה.</value></data>
+  <data name="UsbConnectorForgotten" xml:space="preserve"><value>שם המחבר הוסר.</value></data>
+  <data name="UsbPortError" xml:space="preserve"><value>שגיאת חיבור</value></data>
+  <data name="DriverProblemsTab" xml:space="preserve"><value>בעיות בהתקנים</value></data>
+  <data name="DriverStoreTab" xml:space="preserve"><value>מאגר מנהלי ההתקנים</value></data>
+  <data name="DriverHardwareIds" xml:space="preserve"><value>מזהי חומרה</value></data>
+  <data name="DriverStatusColumn" xml:space="preserve"><value>מצב</value></data>
+  <data name="DriverOpenTool" xml:space="preserve"><value>פתיחה</value></data>
+  <data name="DriverInstallAndOpen" xml:space="preserve"><value>התקנה ופתיחה</value></data>
+  <data name="PresetStandard" xml:space="preserve"><value>רגיל</value></data>
+  <data name="PresetGaming" xml:space="preserve"><value>גיימינג</value></data>
+  <data name="PresetLabel" xml:space="preserve"><value>הגדרת השבתה מוכנה</value></data>
+  <data name="PresetHint" xml:space="preserve"><value>״רגיל״ ממליץ רק על התקנים שבבירור אינם בשימוש. ״גיימינג״ ממליץ גם על כרטיסי רשת ללא כבל ופונקציות שמע שאינכם משתמשים בהן.</value></data>
+  <data name="UndoLast" xml:space="preserve"><value>ביטול ההשבתה האחרונה</value></data>
+  <data name="UndoLastHint" xml:space="preserve"><value>מפעיל מחדש את מה שההרצה האחרונה של ״השבתת לא בשימוש״ כיבתה, גם אם נעצרה באמצע או לפני הפעלה מחדש.</value></data>
+  <data name="UndoLastConfirm" xml:space="preserve"><value>להפעיל מחדש את ההתקנים שהרצת ההשבתה האחרונה כיבתה?</value></data>
+  <data name="PlanExcludedState" xml:space="preserve"><value>לא במצב תקין.</value></data>
+  <data name="PlanExcludedAvoid" xml:space="preserve"><value>השבתתו אינה מומלצת.</value></data>
+  <data name="PlanExcludedClass" xml:space="preserve"><value>מחלקת התקנים ליבתית: לעולם אינה מוצעת.</value></data>
+  <data name="PlanExcludedProtected" xml:space="preserve"><value>אחסון, קלט, חיבור הרשת או השמע שנבחר תלויים בו.</value></data>
+  <data name="CautionRemoteSession" xml:space="preserve"><value>אתם בהפעלת שולחן עבודה מרוחק: השבתה של זה עלולה לנתק אותה.</value></data>
+  <data name="CautionNicBound" xml:space="preserve"><value>מתג או גשר וירטואלי משתמשים בכרטיס זה (Hyper-V, מכונות וירטואליות).</value></data>
+  <data name="CautionCable" xml:space="preserve"><value>כבל שיחובר בהמשך לא יעבוד עד שתפעילו מחדש את הכרטיס.</value></data>
+  <data name="PlanExcludedAudioDefault" xml:space="preserve"><value>ברירת מחדל פעילה של Windows משתמשת בהתקן שמע זה. שנו את ברירת המחדל בהגדרות הקול של Windows כדי שההתקן יהיה זמין להשבתה.</value></data>
+  <data name="OpenSoundSettings" xml:space="preserve"><value>פתיחת הגדרות הקול של Windows</value></data>
+  <data name="SoundEnhancementsHint" xml:space="preserve"><value>כדי לכבות שיפורי שמע כשאפשר, בחרו את הפלט או המיקרופון בהגדרות הקול של Windows. זה עלול להשפיע על ביטול הד ודיכוי רעשים.</value></data>
+  <data name="AudioPairTitle" xml:space="preserve"><value>השמע שאתם משאירים</value></data>
+  <data name="AudioPairMessage" xml:space="preserve"><value>בחרו את התקן ההשמעה ואת המיקרופון שבהם אתם משתמשים. פונקציות שמע שאינן משרתות אף אחד מהם ניתנות אז להשבתה.</value></data>
+  <data name="AudioPairOutput" xml:space="preserve"><value>השמעה</value></data>
+  <data name="AudioPairMic" xml:space="preserve"><value>הקלטה</value></data>
+  <data name="AudioPairNone" xml:space="preserve"><value>אין</value></data>
+  <data name="AudioPairUnknown" xml:space="preserve"><value>Windows לא הצליח לדווח על התקני השמע, ולכן לא ניגע באף פונקציית שמע.</value></data>
+  <data name="AudioPairConfirm" xml:space="preserve"><value>אישור</value></data>
+  <data name="AudioPairSkip" xml:space="preserve"><value>דילוג על שמע</value></data>
+  <data name="BusIntegrated" xml:space="preserve"><value>מובנה</value></data>
+  <data name="UnusedHeader" xml:space="preserve"><value>הגדרה מוכנה {0} · השמעה: {1} · הקלטה: {2}</value></data>
+  <data name="UnusedAudioSkipped" xml:space="preserve"><value>השמע דולג: לא נוגעים באף פונקציית שמע.</value></data>
+  <data name="UnusedRecommended" xml:space="preserve"><value>מומלצים ({0})</value></data>
+  <data name="UnusedReview" xml:space="preserve"><value>לבדיקה ({0})</value></data>
+  <data name="UnusedChangeAudio" xml:space="preserve"><value>שינוי שמע</value></data>
+  <data name="UnusedDisableSelected" xml:space="preserve"><value>השבתת הנבחרים ({0})</value></data>
+  <data name="OutcomeChanged" xml:space="preserve"><value>בוצע ({0}):</value></data>
+  <data name="OutcomeRestart" xml:space="preserve"><value>בוצע, נדרשת הפעלה מחדש ({0}):</value></data>
+  <data name="OutcomeSkipped" xml:space="preserve"><value>דולגו ({0}):</value></data>
+  <data name="OutcomeFailed" xml:space="preserve"><value>נכשלו ({0}):</value></data>
+  <data name="OutcomeInterrupted" xml:space="preserve"><value>לא הגענו אליהם, המצב לא ידוע ({0}):</value></data>
+  <data name="OutcomePending" xml:space="preserve"><value>יינסו שוב כשההתקן יחזור ({0}):</value></data>
+  <data name="OutcomeAlready" xml:space="preserve"><value>כבר מושבת</value></data>
+  <data name="OutcomeStateChanged" xml:space="preserve"><value>מצבו השתנה מאז התצוגה המקדימה</value></data>
+  <data name="OperationNotRun" xml:space="preserve"><value>דבר לא שונה: {0}</value></data>
+  <data name="RestartNotice" xml:space="preserve"><value>הפעילו מחדש את Windows כדי להשלים את השינוי עבור: {0}</value></data>
+  <data name="VerifyOk" xml:space="preserve"><value>לאחר ההפעלה מחדש, השינוי האחרון בהתקנים בתוקף.</value></data>
+  <data name="VerifyBad" xml:space="preserve"><value>לאחר ההפעלה מחדש, ההתקנים האלה אינם כצפוי: {0}</value></data>
+  <data name="CheckDiagnosticServices" xml:space="preserve"><value>שירותי אבחון</value></data>
+  <data name="CheckDiagnosticServicesExplain" xml:space="preserve"><value>שירותי אבחון מושבתים עלולים למנוע מ-Windows לפתור בעיות בהתקנים או ברשת.</value></data>
+  <data name="CheckSystemEventLogging" xml:space="preserve"><value>רישום אירועי מערכת</value></data>
+  <data name="CheckSystemEventLoggingExplain" xml:space="preserve"><value>הפעלות יומן אירועים מושבתות עלולות להשאיר פערים ברשומות שמשמשות לאבחון תקלות או לחקירת אירועים.</value></data>
+  <data name="InventoryStorage" xml:space="preserve"><value>כונן המערכת</value></data>
+  <data name="InventoryGraphics" xml:space="preserve"><value>גרפיקה</value></data>
+  <data name="InventoryApps" xml:space="preserve"><value>יישומי Windows</value></data>
+  <data name="InventoryRefresh" xml:space="preserve"><value>סריקה</value></data>
+  <data name="InventoryCompress" xml:space="preserve"><value>דחיסת Windows</value></data>
+  <data name="InventoryDecompress" xml:space="preserve"><value>ביטול דחיסת Windows</value></data>
+  <data name="InventoryProvisioned" xml:space="preserve"><value>יישומים מוכנים למשתמשים חדשים</value></data>
+  <data name="InventorySelectedApp" xml:space="preserve"><value>פתיחת הגדרות היישום שנבחר</value></data>
+  <data name="InventoryCurrentUser" xml:space="preserve"><value>יישומים של המשתמש הנוכחי</value></data>
+  <data name="InventoryReport" xml:space="preserve"><value>תוצאות הסריקה</value></data>
+  <data name="InventoryStorageDescription" xml:space="preserve"><value>בדיקת CompactOS, שטח פנוי, התראות TRIM ואחסון שמור בכונן Windows. הסריקה המלאה דורשת הרשאות מנהל.</value></data>
+  <data name="InventoryGraphicsDescription" xml:space="preserve"><value>צפו במתאמי הגרפיקה ש-Windows זיהה. בהגדרות הגרפיקה, בחרו יישום כדי לקבוע את ה-GPU שלו או להתאים אופטימיזציות למשחקים בחלון.</value></data>
+  <data name="InventoryAppsDescription" xml:space="preserve"><value>ניהול יישומים ארוזים בחשבון שלכם. החזיקו Ctrl או Shift כדי לבחור כמה יישומים נתמכים. יישומים שהוקצו מוצגים בנפרד.</value></data>
+  <data name="InventoryGraphicsSettings" xml:space="preserve"><value>פתיחת הגדרות הגרפיקה של Windows</value></data>
+  <data name="InventoryAppsSettings" xml:space="preserve"><value>פתיחת היישומים המותקנים</value></data>
+  <data name="InventoryProvisionedHint" xml:space="preserve"><value>בחרו בכפתור שלמעלה כדי לסרוק את החבילות המוכנות לחשבונות חדשים. סריקה זו דורשת הרשאות מנהל.</value></data>
+  <data name="InventoryEmpty" xml:space="preserve"><value>לא נמצאו פריטים.</value></data>
+  <data name="InventoryDiskSpace" xml:space="preserve"><value>{0}  ·  {1:N1} GiB פנויים מתוך {2:N1} GiB</value></data>
+  <data name="InventoryTrim" xml:space="preserve"><value>מדיניות התראות TRIM</value></data>
+  <data name="InventoryReserved" xml:space="preserve"><value>אחסון שמור</value></data>
+  <data name="InventoryCompressConfirm" xml:space="preserve"><value>הפעילו CompactOS כדי לחסוך מקום על ידי דחיסת קובצי המערכת של Windows. הפעולה עשויה להימשך זמן מה.</value></data>
+  <data name="InventoryDecompressConfirm" xml:space="preserve"><value>כבו CompactOS כדי לבטל את דחיסת קובצי המערכת של Windows. ודאו שבכונן המערכת יש מספיק מקום פנוי.</value></data>
+  <data name="InventoryAppProtected" xml:space="preserve"><value>מוגן</value></data>
+  <data name="InventoryAppScope" xml:space="preserve"><value>הסרה בהגדרות Windows משפיעה על חשבון זה. התקנה מחדש תלויה במקור החבילה, כגון Microsoft Store או הארגון שלכם.</value></data>
+  <data name="InventoryLoading" xml:space="preserve"><value>קורא את תצורת Windows…</value></data>
+  <data name="InventoryAppReady" xml:space="preserve"><value>תומך בהסרה</value></data>
+  <data name="InventoryAppUseSettings" xml:space="preserve"><value>ניהול בהגדרות Windows</value></data>
+  <data name="InventoryAppLocalAvailable" xml:space="preserve"><value>לא מותקן · שחזור מקומי זמין</value></data>
+  <data name="InventoryAppStoreAvailable" xml:space="preserve"><value>לא מותקן · ראו Microsoft Store</value></data>
+  <data name="InventoryAppRemove" xml:space="preserve"><value>הסרת היישומים שנבחרו</value></data>
+  <data name="InventoryAppRemoveConfirm" xml:space="preserve"><value>להסיר את היישומים האלה מ-{0}? נתוני יישום מקומיים עלולים להאבד.
+
+{1}</value></data>
+  <data name="InventoryAppRestore" xml:space="preserve"><value>שחזור יישום מקומי</value></data>
+  <data name="InventoryAppStore" xml:space="preserve"><value>פתיחה ב-Microsoft Store</value></data>
+  <data name="InventoryAppRemoved" xml:space="preserve"><value>הוסר</value></data>
+  <data name="InventoryAppRestored" xml:space="preserve"><value>שוחזר</value></data>
+  <data name="InventoryAppNotCompleted" xml:space="preserve"><value>לא ניתן היה להשלים את השינוי</value></data>
+  <data name="InventoryAppImpactNews" xml:space="preserve"><value>תאבדו את הגישה ליישום MSN News ולעדכונים שלו.</value></data>
+  <data name="InventoryAppImpactWeather" xml:space="preserve"><value>תאבדו את תחזיות מזג האוויר והמיקומים השמורים ביישום MSN Weather.</value></data>
+  <data name="InventoryAppImpactSolitaire" xml:space="preserve"><value>תאבדו את הגישה למשחקים ולאתגרים באוסף זה.</value></data>
+  <data name="InventoryAppImpactFeedback" xml:space="preserve"><value>תאבדו את היישום לשליחת משוב על Windows ולמעקב אחריו.</value></data>
+  <data name="InventoryAppReinstallHint" xml:space="preserve"><value>אפשר להתקין מחדש יישומים אלה מ-Microsoft Store באמצעות רשימת היישומים ב-TweakHub.</value></data>
+</root>

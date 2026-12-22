@@ -12,7 +12,7 @@ public static class L
     // Order of the language menu; a language is listed here once its Resources\*.<code>.resx files exist.
     internal static readonly (string Code, string Name)[] Languages =
     [
-        ("en", "English"), ("vi", "Tiếng Việt"), ("zh-TW", "繁體中文"), ("zh-CN", "简体中文"), ("ru", "Русский"), ("fr", "Français"), ("de", "Deutsch"), ("es", "Español"), ("ja", "日本語"), ("pl", "Polski"), ("it", "Italiano")
+        ("en", "English"), ("vi", "Tiếng Việt"), ("zh-TW", "繁體中文"), ("zh-CN", "简体中文"), ("ru", "Русский"), ("fr", "Français"), ("de", "Deutsch"), ("he", "עברית"), ("es", "Español"), ("ja", "日本語"), ("pl", "Polski"), ("it", "Italiano")
     ];
     private static readonly string[] Supported = Languages.Select(language => language.Code).ToArray();
     private static CultureInfo _systemCulture = CultureInfo.CurrentUICulture;

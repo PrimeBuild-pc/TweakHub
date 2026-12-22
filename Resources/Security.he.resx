@@ -1,0 +1,1777 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TabOverview" xml:space="preserve">
+    <value>סקירה כללית</value>
+  </data>
+  <data name="TabDefender" xml:space="preserve">
+    <value>Microsoft Defender</value>
+  </data>
+  <data name="TabFileAnalysis" xml:space="preserve">
+    <value>ניתוח קבצים</value>
+  </data>
+  <data name="TabTools" xml:space="preserve">
+    <value>כלים ומשאבים</value>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>רענון</value>
+  </data>
+  <data name="LoadFailed" xml:space="preserve">
+    <value>לא ניתן היה לקרוא את מצב האבטחה: {0}</value>
+  </data>
+  <data name="ScoreTitle" xml:space="preserve">
+    <value>ציון אבטחה</value>
+  </data>
+  <data name="ScoreGood" xml:space="preserve">
+    <value>מוגן היטב</value>
+  </data>
+  <data name="ScoreFair" xml:space="preserve">
+    <value>דורש תשומת לב</value>
+  </data>
+  <data name="ScorePoor" xml:space="preserve">
+    <value>בסיכון</value>
+  </data>
+  <data name="ScoreSummary" xml:space="preserve">
+    <value>{0} מתוך {1} בדיקות עברו</value>
+  </data>
+  <data name="ScoreHint" xml:space="preserve">
+    <value>בחרו מקטע בטבעת כדי לעבור לבדיקה שלו.</value>
+  </data>
+  <data name="Fix" xml:space="preserve">
+    <value>תיקון</value>
+  </data>
+  <data name="OpenSettings" xml:space="preserve">
+    <value>פתיחת ההגדרות</value>
+  </data>
+  <data name="OpenFailedTitle" xml:space="preserve">
+    <value>לא ניתן לפתוח</value>
+  </data>
+  <data name="RequiresAdministrator" xml:space="preserve">
+    <value>דורש הרשאות מנהל</value>
+  </data>
+  <data name="FixConfirmTitle" xml:space="preserve">
+    <value>להחיל את התיקון?</value>
+  </data>
+  <data name="FixConfirmMessage" xml:space="preserve">
+    <value>{0}
+
+TweakHub יריץ את הפקודה הזו כמנהל:
+
+{1}</value>
+  </data>
+  <data name="FixRestartNote" xml:space="preserve">
+    <value>נדרשת הפעלה מחדש להשלמת השינוי.</value>
+  </data>
+  <data name="FixFailedTitle" xml:space="preserve">
+    <value>התיקון לא הוחל</value>
+  </data>
+  <data name="FixFailed" xml:space="preserve">
+    <value>לא ניתן היה להחיל את התיקון. ייתכן ש-Windows חוסם את השינוי (למשל Tamper Protection או מדיניות קבוצתית).
+
+{0}</value>
+  </data>
+  <data name="CheckAntivirus" xml:space="preserve">
+    <value>אנטי-וירוס</value>
+  </data>
+  <data name="CheckAntivirusPassed" xml:space="preserve">
+    <value>הגנת האנטי-וירוס בזמן אמת פעילה.</value>
+  </data>
+  <data name="CheckAntivirusFailed" xml:space="preserve">
+    <value>הגנת האנטי-וירוס בזמן אמת כבויה. המחשב חשוף לנוזקות.</value>
+  </data>
+  <data name="CheckAntivirusUnknown" xml:space="preserve">
+    <value>מרכז האבטחה של Windows לא דיווח על מצב אנטי-וירוס.</value>
+  </data>
+  <data name="CheckSignatures" xml:space="preserve">
+    <value>מודיעין אבטחה</value>
+  </data>
+  <data name="CheckSignaturesPassed" xml:space="preserve">
+    <value>הגדרות האנטי-וירוס עדכניות.</value>
+  </data>
+  <data name="CheckSignaturesFailed" xml:space="preserve">
+    <value>הגדרות האנטי-וירוס בנות יותר מ-3 ימים.</value>
+  </data>
+  <data name="CheckSignaturesUnknown" xml:space="preserve">
+    <value>גיל הגדרות האנטי-וירוס אינו זמין.</value>
+  </data>
+  <data name="CheckFirewall" xml:space="preserve">
+    <value>חומת אש</value>
+  </data>
+  <data name="CheckFirewallPassed" xml:space="preserve">
+    <value>חומת האש של Windows פעילה ברשתות תחום, פרטיות וציבוריות.</value>
+  </data>
+  <data name="CheckFirewallFailed" xml:space="preserve">
+    <value>חומת האש של Windows כבויה לפחות בפרופיל רשת אחד.</value>
+  </data>
+  <data name="CheckFirewallUnknown" xml:space="preserve">
+    <value>לא ניתן היה לקרוא את מצב חומת האש.</value>
+  </data>
+  <data name="CheckUac" xml:space="preserve">
+    <value>בקרת חשבון משתמש</value>
+  </data>
+  <data name="CheckUacPassed" xml:space="preserve">
+    <value>יישומים חייבים לבקש אישור לפני ביצוע שינויים כמנהל.</value>
+  </data>
+  <data name="CheckUacFailed" xml:space="preserve">
+    <value>UAC כבוי או מעלה הרשאות בלי לשאול: כל יישום יכול לקבל שליטה מלאה בשקט.</value>
+  </data>
+  <data name="CheckUacUnknown" xml:space="preserve">
+    <value>לא ניתן היה לקרוא את תצורת ה-UAC.</value>
+  </data>
+  <data name="CheckUpdates" xml:space="preserve">
+    <value>Windows Update</value>
+  </data>
+  <data name="CheckUpdatesPassed" xml:space="preserve">
+    <value>הותקן עדכון ב-45 הימים האחרונים.</value>
+  </data>
+  <data name="CheckUpdatesFailed" xml:space="preserve">
+    <value>לא הותקן עדכון ב-45 הימים האחרונים: ייתכן שחסרים תיקוני אבטחה.</value>
+  </data>
+  <data name="CheckUpdatesUnknown" xml:space="preserve">
+    <value>לא ניתן היה לקרוא את היסטוריית העדכונים.</value>
+  </data>
+  <data name="CheckSmb1" xml:space="preserve">
+    <value>פרוטוקול SMBv1</value>
+  </data>
+  <data name="CheckSmb1Passed" xml:space="preserve">
+    <value>פרוטוקול שיתוף הקבצים המיושן SMBv1 מושבת.</value>
+  </data>
+  <data name="CheckSmb1Failed" xml:space="preserve">
+    <value>SMBv1 מופעל. הוא נוצל על ידי תוכנות כופר כגון WannaCry.</value>
+  </data>
+  <data name="CheckSmb1Unknown" xml:space="preserve">
+    <value>לא ניתן היה לקרוא את מצב SMBv1.</value>
+  </data>
+  <data name="CheckRemoteDesktop" xml:space="preserve">
+    <value>שולחן עבודה מרוחק</value>
+  </data>
+  <data name="CheckRemoteDesktopPassed" xml:space="preserve">
+    <value>חיבורים נכנסים לשולחן עבודה מרוחק מושבתים.</value>
+  </data>
+  <data name="CheckRemoteDesktopFailed" xml:space="preserve">
+    <value>שולחן העבודה המרוחק מקבל חיבורים. השביתו אותו אם אינכם משתמשים בו.</value>
+  </data>
+  <data name="CheckRemoteDesktopUnknown" xml:space="preserve">
+    <value>לא ניתן היה לקרוא את מצב שולחן העבודה המרוחק.</value>
+  </data>
+  <data name="CheckBitLocker" xml:space="preserve">
+    <value>הצפנת כונן</value>
+  </data>
+  <data name="CheckBitLockerPassed" xml:space="preserve">
+    <value>כונן המערכת מוגן על ידי BitLocker.</value>
+  </data>
+  <data name="CheckBitLockerFailed" xml:space="preserve">
+    <value>כונן המערכת אינו מוצפן: אם המחשב יאבד או ייגנב, אפשר לקרוא את הנתונים. גבו את מפתח השחזור לפני ההפעלה.</value>
+  </data>
+  <data name="CheckBitLockerUnknown" xml:space="preserve">
+    <value>BitLocker אינו זמין במהדורה או בכונן הזה.</value>
+  </data>
+  <data name="CheckSecureBoot" xml:space="preserve">
+    <value>Secure Boot</value>
+  </data>
+  <data name="CheckSecureBootPassed" xml:space="preserve">
+    <value>Secure Boot חוסם טועני אתחול לא מהימנים ו-rootkits.</value>
+  </data>
+  <data name="CheckSecureBootFailed" xml:space="preserve">
+    <value>Secure Boot כבוי. הפעילו אותו בהגדרות קושחת UEFI.</value>
+  </data>
+  <data name="CheckSecureBootUnknown" xml:space="preserve">
+    <value>Secure Boot אינו נתמך (אתחול BIOS ישן).</value>
+  </data>
+  <data name="CheckMemoryIntegrity" xml:space="preserve">
+    <value>שלמות הזיכרון</value>
+  </data>
+  <data name="CheckMemoryIntegrityPassed" xml:space="preserve">
+    <value>בידוד הליבה מגן על ליבת המערכת מפני מנהלי התקנים זדוניים.</value>
+  </data>
+  <data name="CheckMemoryIntegrityFailed" xml:space="preserve">
+    <value>שלמות הזיכרון כבויה. הפעילו אותה מ״אבטחת Windows״ לאחר בדיקת תאימות מנהלי ההתקנים; היא עלולה להפחית מעט את ביצועי המשחקים.</value>
+  </data>
+  <data name="CheckMemoryIntegrityUnknown" xml:space="preserve">
+    <value>לא ניתן היה לקרוא את מצב שלמות הזיכרון.</value>
+  </data>
+  <data name="DefenderInactive" xml:space="preserve">
+    <value>Microsoft Defender אינו האנטי-וירוס הפעיל, ולכן מצבו וסריקותיו אינם זמינים.</value>
+  </data>
+  <data name="RealTimeProtection" xml:space="preserve">
+    <value>הגנה בזמן אמת</value>
+  </data>
+  <data name="TamperProtection" xml:space="preserve">
+    <value>הגנה מפני שיבוש</value>
+  </data>
+  <data name="SignatureVersion" xml:space="preserve">
+    <value>גרסת ההגדרות</value>
+  </data>
+  <data name="EngineVersion" xml:space="preserve">
+    <value>גרסת הפלטפורמה</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>פועל</value>
+  </data>
+  <data name="Off" xml:space="preserve">
+    <value>כבוי</value>
+  </data>
+  <data name="ProtectionAge" xml:space="preserve">
+    <value>עדכניות ההגנה</value>
+  </data>
+  <data name="AgeSignatures" xml:space="preserve">
+    <value>הגדרות</value>
+  </data>
+  <data name="AgeQuickScan" xml:space="preserve">
+    <value>סריקה מהירה</value>
+  </data>
+  <data name="AgeFullScan" xml:space="preserve">
+    <value>סריקה מלאה</value>
+  </data>
+  <data name="AgeDays" xml:space="preserve">
+    <value>לפני {0} ימים</value>
+  </data>
+  <data name="AgeToday" xml:space="preserve">
+    <value>היום</value>
+  </data>
+  <data name="AgeNever" xml:space="preserve">
+    <value>אף פעם</value>
+  </data>
+  <data name="AgeRecommended" xml:space="preserve">
+    <value>מומלץ: לפחות כל {0} ימים. הסמן מציג את הגבול.</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>סריקות ועדכונים</value>
+  </data>
+  <data name="QuickScan" xml:space="preserve">
+    <value>סריקה מהירה</value>
+  </data>
+  <data name="FullScan" xml:space="preserve">
+    <value>סריקה מלאה</value>
+  </data>
+  <data name="OfflineScan" xml:space="preserve">
+    <value>סריקה לא מקוונת</value>
+  </data>
+  <data name="UpdateSignatures" xml:space="preserve">
+    <value>עדכון הגדרות</value>
+  </data>
+  <data name="ActionRunning" xml:space="preserve">
+    <value>{0} בתהליך… אפשר להמשיך להשתמש ב-TweakHub.</value>
+  </data>
+  <data name="ActionCompleted" xml:space="preserve">
+    <value>{0} הושלם.</value>
+  </data>
+  <data name="ActionFailed" xml:space="preserve">
+    <value>{0} נכשל: {1}</value>
+  </data>
+  <data name="OfflineConfirmTitle" xml:space="preserve">
+    <value>להפעיל מחדש לסריקה לא מקוונת?</value>
+  </data>
+  <data name="OfflineConfirmMessage" xml:space="preserve">
+    <value>Microsoft Defender Offline מפעיל מחדש את המחשב מיד וסורק כ-15 דקות לפני ש-Windows עולה. הוא מוצא rootkits שמתחבאים בזמן ש-Windows פועל. שמרו קודם את העבודה.</value>
+  </data>
+  <data name="SafetyScannerTitle" xml:space="preserve">
+    <value>Microsoft Safety Scanner</value>
+  </data>
+  <data name="SafetyScannerDescription" xml:space="preserve">
+    <value>חוות דעת שנייה מ-Microsoft. ‏TweakHub מוריד אותו מ-Microsoft, מאמת את החתימה הדיגיטלית שלו ומפעיל אותו במצב זיהוי בלבד, כך שאף קובץ לא מוסר.</value>
+  </data>
+  <data name="SafetyScannerRun" xml:space="preserve">
+    <value>הורדה והרצה</value>
+  </data>
+  <data name="SafetyScannerDownloading" xml:space="preserve">
+    <value>מוריד את Microsoft Safety Scanner…‏ {0}%</value>
+  </data>
+  <data name="SafetyScannerStarted" xml:space="preserve">
+    <value>Microsoft Safety Scanner הופעל במצב זיהוי בלבד. עקבו אחר החלון שלו כדי לבחור את סוג הסריקה.</value>
+  </data>
+  <data name="SafetyScannerFailed" xml:space="preserve">
+    <value>לא ניתן היה להפעיל את Microsoft Safety Scanner‏: {0}</value>
+  </data>
+  <data name="SafetyScannerSignatureInvalid" xml:space="preserve">
+    <value>הקובץ שהורד אינו נושא חתימה תקפה של Microsoft ונמחק.</value>
+  </data>
+  <data name="Threats" xml:space="preserve">
+    <value>היסטוריית זיהויים</value>
+  </data>
+  <data name="NoThreats" xml:space="preserve">
+    <value>לא זוהו איומים.</value>
+  </data>
+  <data name="OpenWindowsSecurity" xml:space="preserve">
+    <value>פתיחה באבטחת Windows</value>
+  </data>
+  <data name="SeverityLow" xml:space="preserve">
+    <value>נמוכה</value>
+  </data>
+  <data name="SeverityModerate" xml:space="preserve">
+    <value>מתון</value>
+  </data>
+  <data name="SeverityHigh" xml:space="preserve">
+    <value>גבוהה</value>
+  </data>
+  <data name="SeveritySevere" xml:space="preserve">
+    <value>חמורה</value>
+  </data>
+  <data name="FileDrop" xml:space="preserve">
+    <value>גררו קובץ לכאן</value>
+  </data>
+  <data name="FileDropHint" xml:space="preserve">
+    <value>TweakHub מחשב את הגיבובים ובודק את החתימה הדיגיטלית באופן מקומי. דבר אינו מועלה.</value>
+  </data>
+  <data name="Browse" xml:space="preserve">
+    <value>עיון…</value>
+  </data>
+  <data name="FileAnalyzing" xml:space="preserve">
+    <value>מנתח את הקובץ…</value>
+  </data>
+  <data name="FileFailed" xml:space="preserve">
+    <value>לא ניתן היה לנתח את הקובץ: {0}</value>
+  </data>
+  <data name="FileNotAFile" xml:space="preserve">
+    <value>בחרו קובץ יחיד, לא תיקייה.</value>
+  </data>
+  <data name="HashPrivacyNote" xml:space="preserve">
+    <value>החיפושים פותחים את הדפדפן עם גיבוב SHA-256 בלבד; הקובץ עצמו לעולם אינו מועלה.</value>
+  </data>
+  <data name="CopyHash" xml:space="preserve">
+    <value>העתקה</value>
+  </data>
+  <data name="SearchVirusTotal" xml:space="preserve">
+    <value>חיפוש ב-VirusTotal</value>
+  </data>
+  <data name="SearchTriage" xml:space="preserve">
+    <value>חיפוש ב-Triage</value>
+  </data>
+  <data name="CopyReport" xml:space="preserve">
+    <value>העתקת הדוח</value>
+  </data>
+  <data name="Signature" xml:space="preserve">
+    <value>חתימה דיגיטלית</value>
+  </data>
+  <data name="SignatureValid" xml:space="preserve">
+    <value>תקפה ומהימנה</value>
+  </data>
+  <data name="SignatureNotSigned" xml:space="preserve">
+    <value>לא חתום</value>
+  </data>
+  <data name="SignatureNotApplicable" xml:space="preserve">
+    <value>לא רלוונטי לסוג קובץ זה</value>
+  </data>
+  <data name="SignatureUnknown" xml:space="preserve">
+    <value>לא ניתן היה לאמת</value>
+  </data>
+  <data name="SignatureInvalid" xml:space="preserve">
+    <value>לא תקפה ({0})</value>
+  </data>
+  <data name="Signer" xml:space="preserve">
+    <value>נחתם על ידי</value>
+  </data>
+  <data name="Issuer" xml:space="preserve">
+    <value>הונפק על ידי</value>
+  </data>
+  <data name="ValidUntil" xml:space="preserve">
+    <value>האישור בתוקף עד</value>
+  </data>
+  <data name="Timestamp" xml:space="preserve">
+    <value>חותמת זמן על ידי</value>
+  </data>
+  <data name="SignatureType" xml:space="preserve">
+    <value>סוג החתימה</value>
+  </data>
+  <data name="SignatureTypeEmbedded" xml:space="preserve">
+    <value>מוטבעת בקובץ</value>
+  </data>
+  <data name="SignatureTypeCatalog" xml:space="preserve">
+    <value>קטלוג Windows</value>
+  </data>
+  <data name="Company" xml:space="preserve">
+    <value>חברה</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>מוצר</value>
+  </data>
+  <data name="FileDescription" xml:space="preserve">
+    <value>תיאור</value>
+  </data>
+  <data name="FileVersion" xml:space="preserve">
+    <value>גרסה</value>
+  </data>
+  <data name="OriginalName" xml:space="preserve">
+    <value>שם הקובץ המקורי</value>
+  </data>
+  <data name="Size" xml:space="preserve">
+    <value>גודל</value>
+  </data>
+  <data name="TabSystem" xml:space="preserve">
+    <value>מערכת</value>
+  </data>
+  <data name="TabPrivacy" xml:space="preserve">
+    <value>פרטיות וחשבונות</value>
+  </data>
+  <data name="SystemDescription" xml:space="preserve">
+    <value>חיבורי רשת לפי תהליך, עם החתימה הדיגיטלית של כל תוכנית.</value>
+  </data>
+  <data name="SystemScan" xml:space="preserve">
+    <value>סריקה</value>
+  </data>
+  <data name="SystemScanElevated" xml:space="preserve">
+    <value>סריקה כמנהל</value>
+  </data>
+  <data name="SystemScanElevatedHint" xml:space="preserve">
+    <value>מציג גם את נתיב הקובץ של תהליכי מערכת ותהליכים מורשים.</value>
+  </data>
+  <data name="SystemScanning" xml:space="preserve">
+    <value>אוסף חיבורים, פריטי הפעלה וחתימות…</value>
+  </data>
+  <data name="SystemScannedPartial" xml:space="preserve">
+    <value>נסרק ב-{0}. נתיבים של תהליכי מערכת מחייבים סריקה כמנהל.</value>
+  </data>
+  <data name="SystemScannedElevated" xml:space="preserve">
+    <value>נסרק כמנהל ב-{0}.</value>
+  </data>
+  <data name="SystemScanFailed" xml:space="preserve">
+    <value>לא ניתן היה להשלים את הסריקה: {0}</value>
+  </data>
+  <data name="ExportReport" xml:space="preserve">
+    <value>ייצוא הדוח</value>
+  </data>
+  <data name="ExportFailedTitle" xml:space="preserve">
+    <value>הייצוא נכשל</value>
+  </data>
+  <data name="TileEstablished" xml:space="preserve">
+    <value>חיבורים פעילים</value>
+  </data>
+  <data name="TileListening" xml:space="preserve">
+    <value>יציאות מאזינות</value>
+  </data>
+  <data name="TileReview" xml:space="preserve">
+    <value>לבדיקה</value>
+  </data>
+  <data name="ConnectionsTitle" xml:space="preserve">
+    <value>חיבורי רשת</value>
+  </data>
+  <data name="TopProcesses" xml:space="preserve">
+    <value>התהליכים עם הכי הרבה חיבורים</value>
+  </data>
+  <data name="ChartFilterHint" xml:space="preserve">
+    <value>בחרו עמודה כדי לסנן את הרשימה; בחרו אותה שוב לניקוי.</value>
+  </data>
+  <data name="ChartEstablished" xml:space="preserve">
+    <value>{0} פעילים</value>
+  </data>
+  <data name="ChartListening" xml:space="preserve">
+    <value>{0} מאזינים</value>
+  </data>
+  <data name="FilterPlaceholder" xml:space="preserve">
+    <value>סינון</value>
+  </data>
+  <data name="EstablishedOnly" xml:space="preserve">
+    <value>פעילים בלבד</value>
+  </data>
+  <data name="HideLoopback" xml:space="preserve">
+    <value>הסתרת מקומיים (loopback)</value>
+  </data>
+  <data name="ReviewOnly" xml:space="preserve">
+    <value>פריטים לבדיקה בלבד</value>
+  </data>
+  <data name="ColumnProcess" xml:space="preserve">
+    <value>תהליך</value>
+  </data>
+  <data name="ColumnProtocol" xml:space="preserve">
+    <value>פרוטוקול</value>
+  </data>
+  <data name="ColumnLocal" xml:space="preserve">
+    <value>כתובת מקומית</value>
+  </data>
+  <data name="ColumnRemote" xml:space="preserve">
+    <value>כתובת מרוחקת</value>
+  </data>
+  <data name="ColumnState" xml:space="preserve">
+    <value>מצב</value>
+  </data>
+  <data name="ColumnSigner" xml:space="preserve">
+    <value>מפרסם</value>
+  </data>
+  <data name="ColumnName" xml:space="preserve">
+    <value>שם</value>
+  </data>
+  <data name="ColumnType" xml:space="preserve">
+    <value>סוג</value>
+  </data>
+  <data name="ColumnCommand" xml:space="preserve">
+    <value>פקודה</value>
+  </data>
+  <data name="StateListening" xml:space="preserve">
+    <value>מאזין</value>
+  </data>
+  <data name="StateEstablished" xml:space="preserve">
+    <value>מחובר</value>
+  </data>
+  <data name="TrustUnsigned" xml:space="preserve">
+    <value>לא חתום</value>
+  </data>
+  <data name="TrustScriptHost" xml:space="preserve">
+    <value>סקריפט או תוכנית מארחת</value>
+  </data>
+  <data name="TrustMissing" xml:space="preserve">
+    <value>הקובץ לא נמצא</value>
+  </data>
+  <data name="TrustUnknown" xml:space="preserve">
+    <value>לא אומת</value>
+  </data>
+  <data name="OpenLocation" xml:space="preserve">
+    <value>פתיחת מיקום הקובץ</value>
+  </data>
+  <data name="AnalyzeFile" xml:space="preserve">
+    <value>ניתוח הקובץ</value>
+  </data>
+  <data name="PathUnavailable" xml:space="preserve">
+    <value>נתיב הקובץ אינו זמין. נסו סריקה כמנהל.</value>
+  </data>
+  <data name="StartupTitle" xml:space="preserve">
+    <value>הפעלה אוטומטית והתמדה</value>
+  </data>
+  <data name="StartupRun" xml:space="preserve">
+    <value>מפתח Run ברישום</value>
+  </data>
+  <data name="StartupFolder" xml:space="preserve">
+    <value>תיקיית ההפעלה</value>
+  </data>
+  <data name="StartupTask" xml:space="preserve">
+    <value>משימה מתוזמנת</value>
+  </data>
+  <data name="StartupService" xml:space="preserve">
+    <value>שירות</value>
+  </data>
+  <data name="StartupWinlogon" xml:space="preserve">
+    <value>Winlogon</value>
+  </data>
+  <data name="PasswordTitle" xml:space="preserve">
+    <value>בדיקת סיסמאות שדלפו</value>
+  </data>
+  <data name="PasswordDescription" xml:space="preserve">
+    <value>בודק את מסד הנתונים Have I Been Pwned בשיטת k-anonymity: נשלחים רק 5 התווים הראשונים של גיבוב SHA-1 של הסיסמה, לעולם לא הסיסמה.</value>
+  </data>
+  <data name="PasswordPlaceholder" xml:space="preserve">
+    <value>סיסמה לבדיקה</value>
+  </data>
+  <data name="PasswordCheck" xml:space="preserve">
+    <value>בדיקה</value>
+  </data>
+  <data name="PasswordSafe" xml:space="preserve">
+    <value>לא נמצאה בדליפות ידועות. השתמשו בה לחשבון אחד בלבד ושמרו שתהיה ארוכה.</value>
+  </data>
+  <data name="PasswordBreached" xml:space="preserve">
+    <value>נמצאה {0} פעמים בדליפות נתונים. החליפו אותה בכל מקום שבו אתם משתמשים בה.</value>
+  </data>
+  <data name="NetworkFailed" xml:space="preserve">
+    <value>לא ניתן היה להגיע לשירות: {0}</value>
+  </data>
+  <data name="DnsTitle" xml:space="preserve">
+    <value>DNS מסנן ו-Pi-hole</value>
+  </data>
+  <data name="DnsDescription" xml:space="preserve">
+    <value>השתמשו בשירות DNS שחוסם נוזקות או עוקבים, או ב-Pi-hole שלכם, בכל מתאם מחובר. התצורה המקורית נשמרת וניתן לשחזר אותה.</value>
+  </data>
+  <data name="DnsAutomatic" xml:space="preserve">
+    <value>אוטומטי (DHCP)</value>
+  </data>
+  <data name="DnsQuad9" xml:space="preserve">
+    <value>Quad9 – חוסם נוזקות</value>
+  </data>
+  <data name="DnsCloudflareMalware" xml:space="preserve">
+    <value>Cloudflare – חוסם נוזקות</value>
+  </data>
+  <data name="DnsAdGuard" xml:space="preserve">
+    <value>AdGuard – חוסם פרסומות ועוקבים</value>
+  </data>
+  <data name="DnsCustom" xml:space="preserve">
+    <value>Pi-hole או שרת מותאם</value>
+  </data>
+  <data name="DnsCustomPlaceholder" xml:space="preserve">
+    <value>למשל 192.168.1.2</value>
+  </data>
+  <data name="DnsTest" xml:space="preserve">
+    <value>בדיקה</value>
+  </data>
+  <data name="DnsApply" xml:space="preserve">
+    <value>החלה</value>
+  </data>
+  <data name="DnsRestore" xml:space="preserve">
+    <value>שחזור המקור</value>
+  </data>
+  <data name="DnsTesting" xml:space="preserve">
+    <value>שולח שאילתת בדיקה…</value>
+  </data>
+  <data name="DnsTestOk" xml:space="preserve">
+    <value>{0} עונה כראוי.</value>
+  </data>
+  <data name="DnsTestFailed" xml:space="preserve">
+    <value>{0} לא ענה. בדקו את הכתובת ושיציאה 53 נגישה.</value>
+  </data>
+  <data name="DnsTestAutomatic" xml:space="preserve">
+    <value>במצב אוטומטי משתמשים בשרתים שמספק הנתב.</value>
+  </data>
+  <data name="DnsInvalid" xml:space="preserve">
+    <value>הזינו אחת עד ארבע כתובות IPv4 או IPv6 תקינות מופרדות בפסיקים.</value>
+  </data>
+  <data name="DnsNoAdapters" xml:space="preserve">
+    <value>לא נמצא מתאם רשת מחובר עם שער.</value>
+  </data>
+  <data name="DnsConfirmTitle" xml:space="preserve">
+    <value>לשנות את שרתי ה-DNS?</value>
+  </data>
+  <data name="DnsConfirmMessage" xml:space="preserve">
+    <value>מתאמים: {0}
+DNS חדש: {1}
+
+התצורה הנוכחית נשמרת בפעם הראשונה כדי שתוכלו לשחזר אותה.</value>
+  </data>
+  <data name="DnsPiholeNote" xml:space="preserve">
+    <value>ייתכן שהנתב עדיין מחלק שרתי DNS של IPv6 שעוקפים את Pi-hole. בדקו קודם את השרת: אם אינו נגיש, אתרים יפסיקו להיטען עד לשחזור.</value>
+  </data>
+  <data name="DnsApplied" xml:space="preserve">
+    <value>שרתי ה-DNS עודכנו ומטמון ה-DNS נוקה.</value>
+  </data>
+  <data name="DnsRestored" xml:space="preserve">
+    <value>תצורת ה-DNS המקורית שוחזרה.</value>
+  </data>
+  <data name="DnsAdapterChanged" xml:space="preserve">
+    <value>מתאם הרשת השתנה. רעננו את הרשימה ונסו שוב.</value>
+  </data>
+  <data name="DnsBackupUnusable" xml:space="preserve">
+    <value>לא ניתן היה להתאים הגדרות DNS שמורות למתאם קיים. הגיבוי נשמר.</value>
+  </data>
+  <data name="DnsRestorePartial" xml:space="preserve">
+    <value>ה-DNS שוחזר למתאמים הזמינים. שאר הרשומות נשמרו בגיבוי.</value>
+  </data>
+  <data name="DnsFailed" xml:space="preserve">
+    <value>שינוי ה-DNS נכשל: {0}</value>
+  </data>
+  <data name="AccountsTitle" xml:space="preserve">
+    <value>מחיקת החשבונות שלכם</value>
+  </data>
+  <data name="AccountsDescription" xml:space="preserve">
+    <value>קישורים ישירים לדפי מחיקת החשבון של מאות שירותים, ממדריך JustDeleteMe‏ (MIT). הרשימה מורדת מ-GitHub רק כשאתם מבקשים.</value>
+  </data>
+  <data name="AccountsLoad" xml:space="preserve">
+    <value>הורדת הרשימה</value>
+  </data>
+  <data name="AccountsUpdate" xml:space="preserve">
+    <value>עדכון הרשימה</value>
+  </data>
+  <data name="AccountsDownloading" xml:space="preserve">
+    <value>מוריד את רשימת JustDeleteMe…</value>
+  </data>
+  <data name="AccountsLoaded" xml:space="preserve">
+    <value>{0} שירותים זמינים.</value>
+  </data>
+  <data name="AccountsInvalidData" xml:space="preserve">
+    <value>הרשימה שהורדה אינה תקינה.</value>
+  </data>
+  <data name="AccountsDifficulty" xml:space="preserve">
+    <value>קושי המחיקה</value>
+  </data>
+  <data name="AccountsSearch" xml:space="preserve">
+    <value>חיפוש שירות או דומיין</value>
+  </data>
+  <data name="AccountsOpen" xml:space="preserve">
+    <value>פתיחת דף המחיקה</value>
+  </data>
+  <data name="AccountsMore" xml:space="preserve">
+    <value>עוד {0} תוצאות: צמצמו את החיפוש.</value>
+  </data>
+  <data name="AccountsNone" xml:space="preserve">
+    <value>לא נמצא שירות.</value>
+  </data>
+  <data name="DifficultyEasy" xml:space="preserve">
+    <value>קל</value>
+  </data>
+  <data name="DifficultyMedium" xml:space="preserve">
+    <value>בינוני</value>
+  </data>
+  <data name="DifficultyHard" xml:space="preserve">
+    <value>קשה</value>
+  </data>
+  <data name="DifficultyImpossible" xml:space="preserve">
+    <value>בלתי אפשרי</value>
+  </data>
+  <data name="DifficultyUnknown" xml:space="preserve">
+    <value>לא ידוע</value>
+  </data>
+  <data name="MetadataTitle" xml:space="preserve">
+    <value>מטא-נתונים של קבצים</value>
+  </data>
+  <data name="MetadataDescription" xml:space="preserve">
+    <value>תמונות ומסמכים יכולים לחשוף מיקום GPS, התקן, מחבר ותוכנה. ExifTool קורא ומסיר את המטא-נתונים האלה מקומית.</value>
+  </data>
+  <data name="MetadataInstall" xml:space="preserve">
+    <value>התקנת ExifTool</value>
+  </data>
+  <data name="MetadataInstallFailed" xml:space="preserve">
+    <value>לא ניתן היה להתקין את ExifTool עם winget.</value>
+  </data>
+  <data name="MetadataMissing" xml:space="preserve">
+    <value>ExifTool אינו מותקן.</value>
+  </data>
+  <data name="MetadataPick" xml:space="preserve">
+    <value>בחירת קובץ…</value>
+  </data>
+  <data name="MetadataRemove" xml:space="preserve">
+    <value>הסרת מטא-נתונים</value>
+  </data>
+  <data name="MetadataRemoveTitle" xml:space="preserve">
+    <value>להסיר את כל המטא-נתונים?</value>
+  </data>
+  <data name="MetadataRemoveMessage" xml:space="preserve">
+    <value>כל המטא-נתונים הניתנים לכתיבה יוסרו מ-{0}. ‏ExifTool שומר לצד הקובץ עותק שלא נגעו בו עם הסיומת ‎_original.</value>
+  </data>
+  <data name="MetadataRemoved" xml:space="preserve">
+    <value>המקור נשמר בשם {0}.</value>
+  </data>
+  <data name="MetadataSummary" xml:space="preserve">
+    <value>{0}: {1} תגים, {2} עשויים להיות רגישים.</value>
+  </data>
+  <data name="MetadataFailed" xml:space="preserve">
+    <value>לא ניתן היה לעבד את המטא-נתונים: {0}</value>
+  </data>
+  <data name="MetadataSensitive" xml:space="preserve">
+    <value>עשוי לחשוף מיקום, זהות או התקן</value>
+  </data>
+  <data name="MetadataGroup" xml:space="preserve">
+    <value>קבוצה</value>
+  </data>
+  <data name="MetadataTag" xml:space="preserve">
+    <value>תג</value>
+  </data>
+  <data name="MetadataValue" xml:space="preserve">
+    <value>ערך</value>
+  </data>
+  <data name="DnsIntercepted" xml:space="preserve">
+    <value>הרשת שלכם עונה לשאילתות DNS שנשלחות לכל כתובת: נתב, ספק אינטרנט או VPN מיירטים DNS. הבדיקה אינה יכולה לאמת את השרת, ושינויי DNS עשויים לא להשפיע עד שהיירוט יושבת.</value>
+  </data>
+  <data name="StartupEnabled" xml:space="preserve">
+    <value>מופעל</value>
+  </data>
+  <data name="StartupDisabled" xml:space="preserve">
+    <value>מושבת</value>
+  </data>
+  <data name="StartupDisable" xml:space="preserve">
+    <value>השבתה</value>
+  </data>
+  <data name="StartupEnable" xml:space="preserve">
+    <value>הפעלה</value>
+  </data>
+  <data name="StartupToggleFailedTitle" xml:space="preserve">
+    <value>פריט ההפעלה לא שונה</value>
+  </data>
+  <data name="SearchMalwareBazaar" xml:space="preserve">
+    <value>חיפוש ב-MalwareBazaar</value>
+  </data>
+  <data name="CheckRemoteAddress" xml:space="preserve">
+    <value>בדיקת המוניטין של כתובת ה-IP המרוחקת ב-AbuseIPDB (פותח את הדפדפן עם כתובת ה-IP בלבד)</value>
+  </data>
+  <data name="TabPolicies" xml:space="preserve">
+    <value>מדיניות</value>
+  </data>
+  <data name="PoliciesTitle" xml:space="preserve">
+    <value>מדיניות קבוצתית כפויה</value>
+  </data>
+  <data name="PoliciesDescription" xml:space="preserve">
+    <value>ערכים תחת HKLM ו-HKCU\SOFTWARE\Policies עוקפים את הגדרות Windows ולעיתים נשארים אחרי כלי כוונון אחרים. אפסו אזור כדי להחזיר את השליטה ל-Windows: TweakHub מוחק את הערכים, שומר גיבוי ויכול לבטל זאת.</value>
+  </data>
+  <data name="PoliciesManagedWarning" xml:space="preserve">
+    <value>מחשב זה מצורף לתחום או מנוהל על ידי ארגון (MDM): המדיניות שלו תחזור בסנכרון הבא. אל תאפסו אותה בלי מנהל המערכת.</value>
+  </data>
+  <data name="PoliciesCategorySummary" xml:space="preserve">
+    <value>{0} ערכים · {1} ניתנים לאיפוס · {2} ניתנים לביטול</value>
+  </data>
+  <data name="PoliciesAllReset" xml:space="preserve">
+    <value>לא נותרו ערכים באזור זה.</value>
+  </data>
+  <data name="PoliciesNone" xml:space="preserve">
+    <value>לא נמצאה מדיניות כפויה: Windows משתמש בהגדרות שלו.</value>
+  </data>
+  <data name="PoliciesSummary" xml:space="preserve">
+    <value>{0} ערכים ב-{1} אזורים; {2} לא הוגדרו על ידי TweakHub.</value>
+  </data>
+  <data name="PoliciesReset" xml:space="preserve">
+    <value>איפוס</value>
+  </data>
+  <data name="PoliciesResetTitle" xml:space="preserve">
+    <value>איפוס מדיניות</value>
+  </data>
+  <data name="PoliciesResetConfirm" xml:space="preserve">
+    <value>{0}: {1} הערכים הבאים יימחקו כדי ש-Windows ישתמש בברירת המחדל שלו. נשמר גיבוי ו״ביטול״ מחזיר אותם.
+
+{2}</value>
+  </data>
+  <data name="PoliciesFailed" xml:space="preserve">
+    <value>לא ניתן היה לשנות כל ערך (האם בקשת המנהל נדחתה?). דבר לא נשאר חצי גמור: הערכים שהשתנו הוחזרו.</value>
+  </data>
+  <data name="PoliciesOwnedNote" xml:space="preserve">
+    <value>ערכים המסומנים [TweakHub] שייכים לכוונונים של TweakHub ואינם מאופסים כאן: בטלו אותם ב״כוונוני רישום״.</value>
+  </data>
+  <data name="PoliciesShowValues" xml:space="preserve">
+    <value>הצגת הערכים באזור זה</value>
+  </data>
+  <data name="StartupPageTitle" xml:space="preserve">
+    <value>הפעלה אוטומטית</value>
+  </data>
+  <data name="StartupPageDescription" xml:space="preserve">
+    <value>כל מה שעולה עם Windows או בכניסה: מפתחות Run, תיקיות הפעלה, משימות מתוזמנות, שירותים, מנהלי התקנים, הרחבות סייר, נקודות חטיפה והרשמות WMI. פריטים שנמחקו מגובים קודם וניתנים לשחזור.</value>
+  </data>
+  <data name="StartupMovedDescription" xml:space="preserve">
+    <value>לפריטי הפעלה, משימות מתוזמנות ושירותים יש דף משלהם, עם השבתה, מחיקה ושחזור.</value>
+  </data>
+  <data name="StartupOpenPage" xml:space="preserve">
+    <value>פתיחת ״הפעלה אוטומטית״</value>
+  </data>
+  <data name="StartupScanElevatedHint" xml:space="preserve">
+    <value>מציג גם את המשימות, הצרכנים והמפתחות שרק מנהלים יכולים לקרוא.</value>
+  </data>
+  <data name="StartupScannedPartial" xml:space="preserve">
+    <value>נסרק ב-{0}. חלק מהמשימות ומהרשמות WMI מחייבים סריקה כמנהל.</value>
+  </data>
+  <data name="StartupPolicyRun" xml:space="preserve">
+    <value>Run (מדיניות)</value>
+  </data>
+  <data name="StartupActiveSetup" xml:space="preserve">
+    <value>Active Setup</value>
+  </data>
+  <data name="StartupDriver" xml:space="preserve">
+    <value>מנהל התקן</value>
+  </data>
+  <data name="StartupShellEx" xml:space="preserve">
+    <value>הרחבת סייר</value>
+  </data>
+  <data name="StartupIfeo" xml:space="preserve">
+    <value>מנפה שגיאות (IFEO)</value>
+  </data>
+  <data name="StartupAppInit" xml:space="preserve">
+    <value>AppInit DLL</value>
+  </data>
+  <data name="StartupWmi" xml:space="preserve">
+    <value>הרשמת WMI</value>
+  </data>
+  <data name="StartupCategoryAll" xml:space="preserve">
+    <value>הכול</value>
+  </data>
+  <data name="StartupCategoryLogon" xml:space="preserve">
+    <value>כניסה</value>
+  </data>
+  <data name="StartupCategoryTasks" xml:space="preserve">
+    <value>משימות מתוזמנות</value>
+  </data>
+  <data name="StartupCategoryServices" xml:space="preserve">
+    <value>שירותים</value>
+  </data>
+  <data name="StartupCategoryDrivers" xml:space="preserve">
+    <value>מנהלי התקנים</value>
+  </data>
+  <data name="StartupCategoryExplorer" xml:space="preserve">
+    <value>סייר</value>
+  </data>
+  <data name="StartupCategoryHijacks" xml:space="preserve">
+    <value>חטיפות</value>
+  </data>
+  <data name="StartupCategoryWmi" xml:space="preserve">
+    <value>WMI</value>
+  </data>
+  <data name="TriggerEvent" xml:space="preserve">
+    <value>אירוע</value>
+  </data>
+  <data name="TriggerTime" xml:space="preserve">
+    <value>פעם אחת</value>
+  </data>
+  <data name="TriggerDaily" xml:space="preserve">
+    <value>יומי</value>
+  </data>
+  <data name="TriggerWeekly" xml:space="preserve">
+    <value>שבועי</value>
+  </data>
+  <data name="TriggerMonthly" xml:space="preserve">
+    <value>חודשי</value>
+  </data>
+  <data name="TriggerIdle" xml:space="preserve">
+    <value>בזמן סרק</value>
+  </data>
+  <data name="TriggerRegistration" xml:space="preserve">
+    <value>בעת יצירה</value>
+  </data>
+  <data name="TriggerBoot" xml:space="preserve">
+    <value>בעליית המחשב</value>
+  </data>
+  <data name="TriggerLogon" xml:space="preserve">
+    <value>בכניסה</value>
+  </data>
+  <data name="TriggerSessionState" xml:space="preserve">
+    <value>נעילה/ביטול נעילה</value>
+  </data>
+  <data name="TriggerOther" xml:space="preserve">
+    <value>אחר</value>
+  </data>
+  <data name="ColumnCategory" xml:space="preserve">
+    <value>קטגוריה</value>
+  </data>
+  <data name="ColumnImage" xml:space="preserve">
+    <value>נתיב התמונה</value>
+  </data>
+  <data name="ColumnLocation" xml:space="preserve">
+    <value>מיקום</value>
+  </data>
+  <data name="ColumnTrigger" xml:space="preserve">
+    <value>מפעיל</value>
+  </data>
+  <data name="ColumnUser" xml:space="preserve">
+    <value>משתמש</value>
+  </data>
+  <data name="ColumnLastRun" xml:space="preserve">
+    <value>הרצה אחרונה</value>
+  </data>
+  <data name="ColumnNextRun" xml:space="preserve">
+    <value>הרצה הבאה</value>
+  </data>
+  <data name="ColumnFileDate" xml:space="preserve">
+    <value>תאריך הקובץ</value>
+  </data>
+  <data name="ColumnDeleted" xml:space="preserve">
+    <value>נמחק</value>
+  </data>
+  <data name="StartupHideMicrosoft" xml:space="preserve">
+    <value>הסתרת פריטי Microsoft ו-Windows</value>
+  </data>
+  <data name="StartupUnsignedOnly" xml:space="preserve">
+    <value>לא חתומים בלבד</value>
+  </data>
+  <data name="StartupMissingOnly" xml:space="preserve">
+    <value>קבצים חסרים בלבד</value>
+  </data>
+  <data name="StartupFileMissing" xml:space="preserve">
+    <value>הקובץ חסר</value>
+  </data>
+  <data name="StartupFileMissingHint" xml:space="preserve">
+    <value>התוכנית כבר לא קיימת: הפריט יתום ובטוח למחוק אותו.</value>
+  </data>
+  <data name="StartupDelete" xml:space="preserve">
+    <value>מחיקה</value>
+  </data>
+  <data name="StartupDeleteTitle" xml:space="preserve">
+    <value>מחיקת פריט הפעלה</value>
+  </data>
+  <data name="StartupDeleteConfirm" xml:space="preserve">
+    <value>למחוק את ״{0}״? תחילה נשמר גיבוי וניתן לשחזר אותו מ״פריטים שנמחקו״.</value>
+  </data>
+  <data name="StartupDeleteServiceConfirm" xml:space="preserve">
+    <value>למחוק את השירות ״{0}״? בדרך כלל די להשבית אותו. אם הוא רץ הוא נעצר תחילה, אך לעולם לא כששירותים פעילים אחרים תלויים בו. גיבוי של מפתח הרישום שלו נשמר תחילה; שירות משוחזר חוזר לאחר הפעלה מחדש.</value>
+  </data>
+  <data name="StartupDeleteFailedTitle" xml:space="preserve">
+    <value>הפריט לא נמחק</value>
+  </data>
+  <data name="StartupDeleted" xml:space="preserve">
+    <value>״{0}״ נמחק. הגיבוי נמצא ב״פריטים שנמחקו״.</value>
+  </data>
+  <data name="StartupBackupsTitle" xml:space="preserve">
+    <value>פריטים שנמחקו ({0})</value>
+  </data>
+  <data name="StartupRestore" xml:space="preserve">
+    <value>שחזור</value>
+  </data>
+  <data name="StartupRestoreFailedTitle" xml:space="preserve">
+    <value>הפריט לא שוחזר</value>
+  </data>
+  <data name="StartupRestored" xml:space="preserve">
+    <value>״{0}״ שוחזר. סרקו שוב כדי לראות אותו ברשימה.</value>
+  </data>
+  <data name="StartupRestoredService" xml:space="preserve">
+    <value>״{0}״ שוחזר. השירות חוזר לאחר הפעלה מחדש; סרקו שוב כדי לראות אותו.</value>
+  </data>
+  <data name="StartupJumpToEntry" xml:space="preserve">
+    <value>פתיחת המיקום (רישום, תיקייה או מתזמן המשימות)</value>
+  </data>
+  <data name="StartupFileProperties" xml:space="preserve">
+    <value>מאפייני הקובץ</value>
+  </data>
+  <data name="StartupProtectedDriver" xml:space="preserve">
+    <value>מנהלי התקנים כאן לקריאה בלבד.</value>
+  </data>
+  <data name="StartupProtectedWinlogon" xml:space="preserve">
+    <value>הסרת מעטפת הכניסה עלולה להשאיר את Windows ללא שולחן עבודה: תקנו את הערך בעורך הרישום.</value>
+  </data>
+  <data name="StartupProtectedWindows" xml:space="preserve">
+    <value>חלק מ-Windows: לא ניתן למחוק.</value>
+  </data>
+  <data name="StartupProtectedWindowsService" xml:space="preserve">
+    <value>שירות של Windows: את האופציונליים נהלו תחת אבטחה ← שירותים.</value>
+  </data>
+  <data name="DeviceGuardDetail" xml:space="preserve">
+    <value>VBS‏: {0} · שלמות הזיכרון מוגדרת: {1} · מדיניות: {2}</value>
+  </data>
+  <data name="DeviceGuardNotRunning" xml:space="preserve">
+    <value>מוגדר, עצור</value>
+  </data>
+  <data name="DeviceGuardLocked" xml:space="preserve">
+    <value>פועל עם נעילת UEFI</value>
+  </data>
+  <data name="DeviceGuardUnlocked" xml:space="preserve">
+    <value>פועל ללא נעילת UEFI</value>
+  </data>
+  <data name="CheckStatusPassed" xml:space="preserve"><value>עבר</value></data>
+  <data name="CheckStatusFailed" xml:space="preserve"><value>דורש תשומת לב</value></data>
+  <data name="CheckStatusUnknown" xml:space="preserve"><value>מצב לא זמין</value></data>
+  <data name="ProtectionChecksTitle" xml:space="preserve"><value>בדיקות הגנה</value></data>
+  <data name="TabOutbound" xml:space="preserve">
+    <value>יוצא</value>
+  </data>
+  <data name="OutboundTitle" xml:space="preserve">
+    <value>חסימת חיבורים יוצאים</value>
+  </data>
+  <data name="OutboundDescription" xml:space="preserve">
+    <value>מתקדם ולבחירה. חומת האש של Windows חוסמת כל חיבור יוצא למעט הדברים החיוניים של Windows והיישומים שאתם מתירים. היא יכולה לעצור תוכנית לא מוכרת, כגון גונב מידע, משליחת נתונים ישירות. Windows לא מציג הודעה כשהוא חוסם יישום: בדקו ב״נחסמו לאחרונה״.</value>
+  </data>
+  <data name="OutboundLimits" xml:space="preserve">
+    <value>מגבלות: זה לא עוצר כל נוזקה. נוזקה שרצה כמנהל יכולה לשנות את חומת האש; קוד שרץ דרך יישום מותר (דפדפן, מארחי סקריפטים) עובר; DNS נשאר מותר; כללי ההיתר הקיימים נשארים בתוקף; גניבה או נזק מקומיים אינם נמנעים. כלי גישה מרחוק ו-VPN מתנתקים אלא אם תתירו אותם.</value>
+  </data>
+  <data name="OutboundStatusOn" xml:space="preserve">
+    <value>מצב: חיבורים יוצאים חסומים.</value>
+  </data>
+  <data name="OutboundStatusPending" xml:space="preserve">
+    <value>מצב: חסום, ממתין לאישורכם. חוזר אוטומטית אם לא אושר.</value>
+  </data>
+  <data name="OutboundStatusOff" xml:space="preserve">
+    <value>מצב: כבוי (ברירת המחדל של Windows).</value>
+  </data>
+  <data name="OutboundEnable" xml:space="preserve">
+    <value>הפעלה</value>
+  </data>
+  <data name="OutboundDisable" xml:space="preserve">
+    <value>כיבוי ושחזור</value>
+  </data>
+  <data name="OutboundAllowedTitle" xml:space="preserve">
+    <value>יישומים מותרים</value>
+  </data>
+  <data name="OutboundEssentials" xml:space="preserve">
+    <value>מותרים תמיד: שירותי Windows שרצים כחשבונות מערכת (SYSTEM, ‏Local Service, ‏Network Service), כגון Windows Update, ‏Delivery Optimization, זמן Windows ו-Microsoft Defender. תוכניות שרצות כמשתמש שלכם, כולל נוזקות ללא הרשאות מנהל, זקוקות כאן לכלל היתר. DNS ו-DHCP משתמשים בכללים המובנים של Windows.</value>
+  </data>
+  <data name="OutboundAddApp" xml:space="preserve">
+    <value>הוספת יישום…</value>
+  </data>
+  <data name="OutboundRemove" xml:space="preserve">
+    <value>הסרה</value>
+  </data>
+  <data name="OutboundBlockedTitle" xml:space="preserve">
+    <value>נחסמו לאחרונה</value>
+  </data>
+  <data name="OutboundBlockedDescription" xml:space="preserve">
+    <value>חיבורים יוצאים שנחסמו בשעה האחרונה (אירוע אבטחה 5157). דבר אינו מותר אוטומטית.</value>
+  </data>
+  <data name="OutboundBlockedLoad" xml:space="preserve">
+    <value>טעינה (מנהל)</value>
+  </data>
+  <data name="OutboundBlockedNone" xml:space="preserve">
+    <value>לא נחסמו חיבורים יוצאים בשעה האחרונה.</value>
+  </data>
+  <data name="OutboundBlockedDetails" xml:space="preserve">
+    <value>{0} חיבורים חסומים, האחרון אל {1}</value>
+  </data>
+  <data name="OutboundAllow" xml:space="preserve">
+    <value>התרה</value>
+  </data>
+  <data name="OutboundEnableConfirm" xml:space="preserve">
+    <value>חומת האש של Windows תחסום חיבורים יוצאים בכל הרשתות, למעט הדברים החיוניים של Windows והיישומים שהתרתם. דפדפנים ויישומים אחרים מאבדים גישה לאינטרנט עד שתתירו אותם.
+
+לאחר ההפעלה אשרו תוך 60 שניות, אחרת ההגדרה תוחזר אוטומטית. להפעיל?</value>
+  </data>
+  <data name="OutboundKeepTitle" xml:space="preserve">
+    <value>לשמור את ההגדרה הזו?</value>
+  </data>
+  <data name="OutboundKeepMessage" xml:space="preserve">
+    <value>חיבורים יוצאים חסומים כעת. אם לא תבחרו ״שמירה״, חומת האש של Windows תחזור להגדרה הקודמת ב-{0}, גם אם TweakHub ייסגר.</value>
+  </data>
+  <data name="OutboundKeep" xml:space="preserve">
+    <value>שמירה</value>
+  </data>
+  <data name="OutboundRevert" xml:space="preserve">
+    <value>ביטול עכשיו</value>
+  </data>
+  <data name="OutboundAlreadyReverted" xml:space="preserve">
+    <value>הביטול המתוזמן כבר רץ: חיבורים יוצאים מותרים שוב.</value>
+  </data>
+  <data name="OutboundExeFilter" xml:space="preserve">
+    <value>תוכניות (*.exe)|*.exe</value>
+  </data>
+  <data name="OutboundAllowConfirm" xml:space="preserve">
+    <value>להתיר לתוכנית זו להתחבר לאינטרנט?
+
+{0}</value>
+  </data>
+  <data name="OutboundWarnScriptHost" xml:space="preserve">
+    <value>אזהרה: מארחי סקריפטים ומארחי מערכת מריצים קוד אחר. התרתם מאפשרת לסקריפטים ולנוזקות להתחבר דרכם.</value>
+  </data>
+  <data name="OutboundWarnUnsigned" xml:space="preserve">
+    <value>אזהרה: תוכנית זו נמצאת בתיקייה שלחשבון המשתמש שלכם יש בה הרשאת כתיבה, ואינה חתומה בצורה תקפה. נוזקה עלולה להחליף אותה.</value>
+  </data>
+  <data name="OutboundWarnVersioned" xml:space="preserve">
+    <value>אזהרה: נתיב זה מכיל מספר גרסה. הכלל יפסיק להתאים לאחר עדכון היישום.</value>
+  </data>
+  <data name="OutboundRefuseOff" xml:space="preserve">
+    <value>לא ניתן להפעיל: חומת האש של Windows כבויה לפחות בפרופיל רשת אחד.</value>
+  </data>
+  <data name="OutboundRefuseLocalRules" xml:space="preserve">
+    <value>לא ניתן להפעיל: מדיניות גורמת לחומת האש של Windows להתעלם מכללים מקומיים, לכן כללי ההיתר לא יחולו.</value>
+  </data>
+  <data name="OutboundRefusePolicy" xml:space="preserve">
+    <value>לא ניתן להפעיל: חומת האש של Windows במחשב זה מנוהלת על ידי מדיניות קבוצתית.</value>
+  </data>
+  <data name="OutboundRefuseThirdParty" xml:space="preserve">
+    <value>לא ניתן להפעיל: רשומה חומת אש אחרת ({0}). השתמשו במנהל חומת אש אחד בכל פעם.</value>
+  </data>
+  <data name="OutboundAlreadyBlocked" xml:space="preserve">
+    <value>חיבורים יוצאים כבר חסומים על ידי הגדרה אחרת. TweakHub אינו משתלט על חסימה שלא הוא הגדיר.</value>
+  </data>
+  <data name="OutboundOnlyLocalExe" xml:space="preserve">
+    <value>בחרו קובץ תוכנית (‎.exe) בכונן מקומי.</value>
+  </data>
+  <data name="TabBrowsers" xml:space="preserve">
+    <value>דפדפנים</value>
+  </data>
+  <data name="BrowsersTitle" xml:space="preserve">
+    <value>הקשחת דפדפנים</value>
+  </data>
+  <data name="BrowsersDescription" xml:space="preserve">
+    <value>הרחבות והגדרות מומלצות לדפדפנים במחשב זה.
+• כל שינוי מגובה וניתן לבטל אותו כאן.
+• כששינוי דורש הפעלה מחדש של הדפדפן, סמל ההפעלה מחדש מופיע לידו.</value>
+  </data>
+  <data name="BrowsersNone" xml:space="preserve">
+    <value>לא נמצא דפדפן מבוסס Chromium‏ (Chrome, ‏Edge, ‏Brave, ‏Vivaldi, ‏Chromium).</value>
+  </data>
+  <data name="BrowsersExtensionsNote" xml:space="preserve">
+    <value>״התקנה״ מוסיפה את ההרחבה מחנות הדפדפן ושומרת אותה פעילה: הדפדפן מציג ״מנוהל על ידי הארגון שלכם״. ״השבתה״ מכבה הרחבה באמצעות מדיניות דפדפן. ״הסרה״ מסירה את אלה ש-TweakHub התקין; עבור האחרות היא מעבירה אתכם לדפדפן.</value>
+  </data>
+  <data name="BrowserExtInstall" xml:space="preserve">
+    <value>התקנה</value>
+  </data>
+  <data name="BrowserExtStore" xml:space="preserve">
+    <value>דף בחנות</value>
+  </data>
+  <data name="BrowserExtProject" xml:space="preserve">
+    <value>דף הפרויקט</value>
+  </data>
+  <data name="BrowserExtByTweakHub" xml:space="preserve">
+    <value>הותקנה על ידי TweakHub</value>
+  </data>
+  <data name="BrowserExtElsewhere" xml:space="preserve">
+    <value>הותקנה על ידי מדיניות אחרת</value>
+  </data>
+  <data name="BrowserManualInstall" xml:space="preserve">
+    <value>דפדפן זה אינו יכול להשתמש בשירות העדכונים של Chrome Web Store: התקינו הרחבות ידנית מדף הפרויקט.</value>
+  </data>
+  <data name="BrowserInstallConfirm" xml:space="preserve">
+    <value>להתקין את {0} ב-{1}?
+
+TweakHub מוסיף את ערך המדיניות הזה:
+{2}
+
+הדפדפן מציג ״מנוהל על ידי הארגון שלכם״ ומתקין את ההרחבה בהפעלה הבאה. הסירו אותה כאן כדי לבטל.</value>
+  </data>
+  <data name="BrowserRemoveConfirm" xml:space="preserve">
+    <value>להסיר את {0} מ-{1}? TweakHub מוחק את ערך המדיניות שהוסיף, והדפדפן מסיר את ההרחבה בהפעלה הבאה.</value>
+  </data>
+  <data name="BrowserActionFailed" xml:space="preserve">
+    <value>השינוי לא הוחל. ייתכן שבקשת המנהל בוטלה, או שהערך שונה מחוץ ל-TweakHub.</value>
+  </data>
+  <data name="BrowserPoliciesTitle" xml:space="preserve">
+    <value>מדיניות דפדפן</value>
+  </data>
+  <data name="BrowserPolicyApplied" xml:space="preserve">
+    <value>הוחל</value>
+  </data>
+  <data name="BrowserPolicyNotApplied" xml:space="preserve">
+    <value>לא הוחל</value>
+  </data>
+  <data name="BrowserPolicyPartial" xml:space="preserve">
+    <value>הוחל חלקית</value>
+  </data>
+  <data name="BrowserPolicyConfirm" xml:space="preserve">
+    <value>{0}
+
+הערכים האלה ייכתבו. הפעילו מחדש את הדפדפן כדי להחיל אותם.
+{1}</value>
+  </data>
+  <data name="BrowserSettingsTitle" xml:space="preserve">
+    <value>הגדרות</value>
+  </data>
+  <data name="BrowserSettingsDescription" xml:space="preserve">
+    <value>הפעילו או כבו כל הגדרה, או התחילו מהגדרה מוכנה; פתחו את פרטי השורה כדי לראות מה היא עושה.
+כדי ליצור הגדרה מוכנה משלכם, סמנו בכוכב הגדרות והרחבות, או השתמשו ב״שמירת הבחירה״ כדי להוסיף את מה שכבר פעיל. ״החלה״ מפעילה הכול בלחיצה אחת, גם במחשב חדש לאחר ייבוא הפרופיל. ״שחזור הכול״ מבטל הגדרות; להרחבות יש כפתור הסרה משלהן.</value>
+  </data>
+  <data name="BrowserPresetLabel" xml:space="preserve">
+    <value>ההגדרות המוכנות חלות על ההגדרות וההרחבות שלמטה. נוכחית: {0}</value>
+  </data>
+  <data name="BrowserPreset_privacy" xml:space="preserve">
+    <value>פרטיות</value>
+  </data>
+  <data name="BrowserPreset_performance" xml:space="preserve">
+    <value>ביצועים</value>
+  </data>
+  <data name="BrowserPreset_security" xml:space="preserve">
+    <value>אבטחה</value>
+  </data>
+  <data name="BrowserPresetCustom" xml:space="preserve">
+    <value>מותאם אישית</value>
+  </data>
+  <data name="BrowserPresetNone" xml:space="preserve">
+    <value>אין</value>
+  </data>
+  <data name="BrowserRestoreAll" xml:space="preserve">
+    <value>שחזור הכול</value>
+  </data>
+  <data name="BrowserCategory_privacy" xml:space="preserve">
+    <value>פרטיות</value>
+  </data>
+  <data name="BrowserCategory_ai" xml:space="preserve">
+    <value>בינה מלאכותית</value>
+  </data>
+  <data name="BrowserCategory_performance" xml:space="preserve">
+    <value>ביצועים</value>
+  </data>
+  <data name="BrowserCategory_security" xml:space="preserve">
+    <value>אבטחה</value>
+  </data>
+  <data name="BrowserSettingApplyConfirm" xml:space="preserve">
+    <value>{0}
+
+השינויים האלה יבוצעו, והערכים המקוריים יישמרו כדי שניתן יהיה לשחזר אותם:
+{1}</value>
+  </data>
+  <data name="BrowserSettingRestoreConfirm" xml:space="preserve">
+    <value>{0}
+
+הערכים ש-TweakHub שינה יוחזרו למצבם. ערכים שהוגדרו על ידי מישהו אחר לא ישתנו.
+{1}</value>
+  </data>
+  <data name="BrowserFlagPreview" xml:space="preserve">
+    <value>דגל {0} = Enabled ‏({1})</value>
+  </data>
+  <data name="BrowserCloseFirst" xml:space="preserve">
+    <value>סגרו את {0} ונסו שוב: הדפדפן כותב מחדש את קובץ ההגדרות שלו ביציאה.</value>
+  </data>
+  <data name="BrowserLegacyDescription" xml:space="preserve">
+    <value>קבוצות שהוחלו עם TweakHub 1.10 או 1.11. שחזרו אותן כאן, או כבו את ההגדרות הבודדות שלמעלה שמכסות את אותם ערכים.</value>
+  </data>
+  <data name="BrowserOpenPolicies" xml:space="preserve">
+    <value>דף המדיניות</value>
+  </data>
+  <data name="BrowserOpenFlags" xml:space="preserve">
+    <value>דף הדגלים</value>
+  </data>
+  <data name="BrowserSetting_third_party_cookies" xml:space="preserve">
+    <value>חסימת קובצי Cookie של צד שלישי</value>
+  </data>
+  <data name="BrowserSetting_third_party_cookies_Desc" xml:space="preserve">
+    <value>אתרים לא יכולים לעקוב אחריכם באמצעות קובצי Cookie שהוגדרו על ידי דומיינים אחרים. חלק מהתחברויות המוטמעות מאתר אחר עלולות להפסיק לעבוד.</value>
+  </data>
+  <data name="BrowserSetting_url_data_collection" xml:space="preserve">
+    <value>ללא איסוף אנונימי של כתובות שביקרתם</value>
+  </data>
+  <data name="BrowserSetting_url_data_collection_Desc" xml:space="preserve">
+    <value>דפדפנים מבוססי Chrome מפסיקים לשלוח את כתובות הדפים שאתם מבקרים בהם כדי לשפר חיפוש וגלישה.</value>
+  </data>
+  <data name="BrowserSetting_domain_reliability" xml:space="preserve">
+    <value>ללא דוחות Domain Reliability</value>
+  </data>
+  <data name="BrowserSetting_domain_reliability_Desc" xml:space="preserve">
+    <value>שירות נסתר ששולח ל-Google דוחות על שגיאות רשת יחד עם האתרים שאתם מבקרים בהם. אין בדפדפן הגדרה שמכבה אותו.</value>
+  </data>
+  <data name="BrowserSetting_cloud_spellcheck" xml:space="preserve">
+    <value>בדיקת איות במחשב זה בלבד</value>
+  </data>
+  <data name="BrowserSetting_cloud_spellcheck_Desc" xml:space="preserve">
+    <value>טקסט שאתם מקלידים כבר לא נשלח לשירות האיות של Google; המילון המובנה ממשיך לעבוד.</value>
+  </data>
+  <data name="BrowserSetting_feedback_surveys" xml:space="preserve">
+    <value>ללא סקרי משוב</value>
+  </data>
+  <data name="BrowserSetting_feedback_surveys_Desc" xml:space="preserve">
+    <value>Chrome מפסיק להציג סקרים בתוך הדפדפן, כולל אלה של Safe Browsing.</value>
+  </data>
+  <data name="BrowserSetting_error_page_service" xml:space="preserve">
+    <value>דפי שגיאה ללא שירות אינטרנט</value>
+  </data>
+  <data name="BrowserSetting_error_page_service_Desc" xml:space="preserve">
+    <value>כשדף לא נטען, הכתובת לא נשלחת ל-Google או ל-Microsoft כדי להציע דפים דומים.</value>
+  </data>
+  <data name="BrowserSetting_browser_telemetry" xml:space="preserve">
+    <value>טלמטריית הדפדפן כבויה</value>
+  </data>
+  <data name="BrowserSetting_browser_telemetry_Desc" xml:space="preserve">
+    <value>מכבה את נתוני השימוש ב-Brave‏ (P3A, ‏stats ping), את נתוני האבחון ב-Edge ואת הטלמטריה והמחקרים ב-Firefox. ‏Chrome דוחה מדיניות זו במחשב שאינו מנוהל.</value>
+  </data>
+  <data name="BrowserSetting_network_prediction" xml:space="preserve">
+    <value>ללא טעינה מוקדמת של דפים</value>
+  </data>
+  <data name="BrowserSetting_network_prediction_Desc" xml:space="preserve">
+    <value>הדפדפן מפסיק לטעון דפים ולחפש כתובות לפני שאתם לוחצים עליהם. פחות נתונים נשלחים לאתרים שלעולם לא תפתחו; לחיצה עשויה להרגיש מעט איטית יותר.</value>
+  </data>
+  <data name="BrowserSetting_webrtc_local_ip" xml:space="preserve">
+    <value>לא לחשוף את כתובת ה-IP המקומית דרך WebRTC</value>
+  </data>
+  <data name="BrowserSetting_webrtc_local_ip_Desc" xml:space="preserve">
+    <value>אתרים שמשתמשים ב-WebRTC (שיחות וידאו) רואים רק את הכתובת הציבורית שלכם, לא את הכתובת ברשת הביתית.</value>
+  </data>
+  <data name="BrowserSetting_search_suggestions" xml:space="preserve">
+    <value>ללא הצעות חיפוש בזמן הקלדה</value>
+  </data>
+  <data name="BrowserSetting_search_suggestions_Desc" xml:space="preserve">
+    <value>מה שאתם מקלידים בשורת הכתובת לא נשלח למנוע החיפוש לפני שתלחצו Enter.</value>
+  </data>
+  <data name="BrowserSetting_chrome_variations" xml:space="preserve">
+    <value>ניסויי Google: תיקונים קריטיים בלבד</value>
+  </data>
+  <data name="BrowserSetting_chrome_variations_Desc" xml:space="preserve">
+    <value>Chrome מפסיק להצטרף לניסויי השטח ש-Google מריצה על משתמשים, אך עדיין מקבל תיקונים קריטיים שמועברים באותה דרך.</value>
+  </data>
+  <data name="BrowserSetting_edge_personalization" xml:space="preserve">
+    <value>Edge: ללא דיווח להתאמה אישית</value>
+  </data>
+  <data name="BrowserSetting_edge_personalization_Desc" xml:space="preserve">
+    <value>Edge מפסיק לשלוח ל-Microsoft נתוני גלישה להתאמה אישית של פרסומות, חדשות ושירותים אחרים.</value>
+  </data>
+  <data name="BrowserSetting_edge_shopping" xml:space="preserve">
+    <value>Edge: ללא עוזר קניות</value>
+  </data>
+  <data name="BrowserSetting_edge_shopping_Desc" xml:space="preserve">
+    <value>ללא השוואות מחירים, קופונים או הצעות cashback בזמן הקניות.</value>
+  </data>
+  <data name="BrowserSetting_edge_recommendations" xml:space="preserve">
+    <value>Edge: ללא המלצות, Spotlight או Rewards</value>
+  </data>
+  <data name="BrowserSetting_edge_recommendations_Desc" xml:space="preserve">
+    <value>מסתיר את הקידומים של Microsoft בתוך הדפדפן, את הצעות Spotlight ואת כפתור Microsoft Rewards.</value>
+  </data>
+  <data name="BrowserSetting_edge_tracking_strict" xml:space="preserve">
+    <value>Edge: מניעת מעקב קפדנית</value>
+  </data>
+  <data name="BrowserSetting_edge_tracking_strict_Desc" xml:space="preserve">
+    <value>חוסם את רוב העוקבים בין אתרים. חלק מהדפים, הסרטונים או ההתחברויות עלולים לא לעבוד עד שתתירו את האתר.</value>
+  </data>
+  <data name="BrowserSetting_firefox_tracking_protection" xml:space="preserve">
+    <value>Firefox: הגנה מפני מעקב, כולל כורי קריפטו וטביעות אצבע</value>
+  </data>
+  <data name="BrowserSetting_firefox_tracking_protection_Desc" xml:space="preserve">
+    <value>מפעיל את הגנת המעקב של Firefox וגם חוסם סקריפטים לכריית קריפטו ולטביעת אצבע.</value>
+  </data>
+  <data name="BrowserSetting_firefox_messaging" xml:space="preserve">
+    <value>Firefox: ללא המלצות או הדרכת פתיחה</value>
+  </data>
+  <data name="BrowserSetting_firefox_messaging_Desc" xml:space="preserve">
+    <value>ללא המלצות להרחבות ולתכונות, ללא אזור ״עוד מ-Mozilla״ וללא הדרכה בהפעלה הראשונה.</value>
+  </data>
+  <data name="BrowserSetting_local_ai_model" xml:space="preserve">
+    <value>לא להוריד את מודל ה-AI המקומי</value>
+  </data>
+  <data name="BrowserSetting_local_ai_model_Desc" xml:space="preserve">
+    <value>Chrome ו-Edge מפסיקים להוריד את מודל ה-AI שעל ההתקן (Gemini Nano, כ-4 GB) ומוחקים את זה שכבר הורד. תכונות שזקוקות לו מפסיקות לעבוד.</value>
+  </data>
+  <data name="BrowserSetting_chrome_ai_features" xml:space="preserve">
+    <value>Chrome: ללא Gemini ותכונות AI</value>
+  </data>
+  <data name="BrowserSetting_chrome_ai_features_Desc" xml:space="preserve">
+    <value>מכבה את Gemini ב-Chrome, ‏AI Mode, ״עזרו לי לכתוב״, השוואת כרטיסיות ואת סיוע ה-AI ב-DevTools.</value>
+  </data>
+  <data name="BrowserSetting_edge_copilot" xml:space="preserve">
+    <value>Edge: ללא סמל וסרגל צד של Copilot</value>
+  </data>
+  <data name="BrowserSetting_edge_copilot_Desc" xml:space="preserve">
+    <value>מסתיר את כפתור Copilot ואת סרגל הצד, שמפסיק גם לטעון את היישומים שלו ברקע.</value>
+  </data>
+  <data name="BrowserSetting_brave_leo" xml:space="preserve">
+    <value>Brave: ללא Leo</value>
+  </data>
+  <data name="BrowserSetting_brave_leo_Desc" xml:space="preserve">
+    <value>מכבה את Leo, עוזר ה-AI של Brave.</value>
+  </data>
+  <data name="BrowserSetting_firefox_ai" xml:space="preserve">
+    <value>Firefox: ללא תכונות AI</value>
+  </data>
+  <data name="BrowserSetting_firefox_ai_Desc" xml:space="preserve">
+    <value>מכבה את תכונות ה-AI היוצר של Firefox, כגון סרגל הצד של צ'אטבוט ותצוגות מקדימות של קישורים.</value>
+  </data>
+  <data name="BrowserSetting_background_mode" xml:space="preserve">
+    <value>ללא תהליכי רקע לאחר סגירה</value>
+  </data>
+  <data name="BrowserSetting_background_mode_Desc" xml:space="preserve">
+    <value>הדפדפן באמת נסגר כשאתם סוגרים את החלון האחרון, במקום להישאר באזור ההתראות.</value>
+  </data>
+  <data name="BrowserSetting_memory_saver" xml:space="preserve">
+    <value>חיסכון בזיכרון פועל</value>
+  </data>
+  <data name="BrowserSetting_memory_saver_Desc" xml:space="preserve">
+    <value>כרטיסיות שלא השתמשתם בהן זמן מה נפרקות כדי לפנות זיכרון ונטענות מחדש כשפותחים אותן.</value>
+  </data>
+  <data name="BrowserSetting_edge_startup_boost" xml:space="preserve">
+    <value>Edge: ללא Startup boost</value>
+  </data>
+  <data name="BrowserSetting_edge_startup_boost_Desc" xml:space="preserve">
+    <value>Edge מפסיק לעלות עם Windows ולהשאיר תהליכים פועלים כדי להיפתח מהר יותר.</value>
+  </data>
+  <data name="BrowserSetting_edge_sleeping_tabs" xml:space="preserve">
+    <value>Edge: כרטיסיות ישנות פועל</value>
+  </data>
+  <data name="BrowserSetting_edge_sleeping_tabs_Desc" xml:space="preserve">
+    <value>כרטיסיות לא פעילות נרדמות כדי לחסוך זיכרון ו-CPU.</value>
+  </data>
+  <data name="BrowserSetting_edge_news_feed" xml:space="preserve">
+    <value>Edge: כרטיסייה חדשה ללא פיד החדשות</value>
+  </data>
+  <data name="BrowserSetting_edge_news_feed_Desc" xml:space="preserve">
+    <value>דף הכרטיסייה החדשה כבר לא טוען חדשות, פרסומות ווידג'טים של Microsoft Start.</value>
+  </data>
+  <data name="BrowserSetting_brave_extras" xml:space="preserve">
+    <value>Brave: ללא Rewards, ‏Wallet, ‏VPN ו-News</value>
+  </data>
+  <data name="BrowserSetting_brave_extras_Desc" xml:space="preserve">
+    <value>מכבה את שירותי הקריפטו, ה-VPN והחדשות המובנים של Brave, וכך גם את עבודת הרקע שלהם.</value>
+  </data>
+  <data name="BrowserSetting_parallel_downloads" xml:space="preserve">
+    <value>הורדה מקבילה</value>
+  </data>
+  <data name="BrowserSetting_parallel_downloads_Desc" xml:space="preserve">
+    <value>קבצים גדולים מורדים בכמה חיבורים בו-זמנית, ולרוב מהר יותר. סגרו את הדפדפן לפני השינוי.</value>
+  </data>
+  <data name="BrowserSetting_dns_over_https" xml:space="preserve">
+    <value>DNS over HTTPS (אוטומטי)</value>
+  </data>
+  <data name="BrowserSetting_dns_over_https_Desc" xml:space="preserve">
+    <value>חיפושי אתרים מוצפנים כשספק ה-DNS שלכם תומך בכך, עם חיפוש רגיל כגיבוי.</value>
+  </data>
+  <data name="BrowserSetting_https_upgrades" xml:space="preserve">
+    <value>מעבר ל-HTTPS כשאפשר</value>
+  </data>
+  <data name="BrowserSetting_https_upgrades_Desc" xml:space="preserve">
+    <value>קישורים לדפי http://‎ נפתחים ב-HTTPS כשהאתר תומך בכך.</value>
+  </data>
+  <data name="BrowserSetting_https_only_balanced" xml:space="preserve">
+    <value>אזהרה לפני אתרים עם HTTP בלבד</value>
+  </data>
+  <data name="BrowserSetting_https_only_balanced_Desc" xml:space="preserve">
+    <value>מצב HTTPS בלבד, מאוזן: הדפדפן מזהיר לפני פתיחת אתר שאין לו HTTPS כלל.</value>
+  </data>
+  <data name="BrowserSetting_block_external_extensions" xml:space="preserve">
+    <value>חסימת הרחבות שמותקנות על ידי תוכניות אחרות</value>
+  </data>
+  <data name="BrowserSetting_block_external_extensions_Desc" xml:space="preserve">
+    <value>תוכנה אחרת כבר לא יכולה להוסיף הרחבות לדפדפן מאחורי גבכם.</value>
+  </data>
+  <data name="BrowserSetting_password_leak" xml:space="preserve">
+    <value>בדיקת סיסמאות שדלפו</value>
+  </data>
+  <data name="BrowserSetting_password_leak_Desc" xml:space="preserve">
+    <value>סיסמאות שמורות נבדקות מול דליפות נתונים ידועות (בדיקת הסיסמאות של Chrome, ‏Password Monitor של Edge).</value>
+  </data>
+  <data name="BrowserSetting_edge_typosquatting" xml:space="preserve">
+    <value>Edge: הגנה מפני שגיאות הקלדה בכתובות אתרים</value>
+  </data>
+  <data name="BrowserSetting_edge_typosquatting_Desc" xml:space="preserve">
+    <value>Edge מזהיר כשאתם מקלידים בשגיאה כתובת של אתר פופולרי ומגיעים לאתר דומה.</value>
+  </data>
+  <data name="BrowserSetting_download_restrictions" xml:space="preserve">
+    <value>חסימת הורדות זדוניות</value>
+  </data>
+  <data name="BrowserSetting_download_restrictions_Desc" xml:space="preserve">
+    <value>הורדות ש-Safe Browsing או SmartScreen מזהים כנוזקות נחסמות במקום רק לקבל אזהרה.</value>
+  </data>
+  <data name="BrowserSetting_enhanced_safe_browsing" xml:space="preserve">
+    <value>Safe Browsing משופר</value>
+  </data>
+  <data name="BrowserSetting_enhanced_safe_browsing_Desc" xml:space="preserve">
+    <value>הגנה חזקה בזמן אמת מפני דיוג ונוזקות. שולח ל-Google יותר נתוני גלישה.</value>
+  </data>
+  <data name="BrowserSetting_block_device_apis" xml:space="preserve">
+    <value>אתרים לא יכולים לבקש התקני USB, טוריים, HID או Bluetooth</value>
+  </data>
+  <data name="BrowserSetting_block_device_apis_Desc" xml:space="preserve">
+    <value>אתרים כבר לא יכולים לבקש גישה להתקנים מחוברים. כלי הגדרה מבוססי אינטרנט לעכברים, מקלדות ובקרי משחק מפסיקים לעבוד.</value>
+  </data>
+  <data name="BrowserSetting_strict_origin_isolation" xml:space="preserve">
+    <value>בידוד מקור קפדני</value>
+  </data>
+  <data name="BrowserSetting_strict_origin_isolation_Desc" xml:space="preserve">
+    <value>כל מקור של אתר מקבל תהליך משלו, מחסום חזק יותר מפני התקפות ערוץ צדדי. צורך יותר זיכרון. סגרו את הדפדפן לפני השינוי.</value>
+  </data>
+  <data name="BrowserSettingBrowsers" xml:space="preserve">
+    <value>דפדפנים: {0}</value>
+  </data>
+  <data name="BrowserSettingNotInstalled" xml:space="preserve">
+    <value>{0} (לא מותקן)</value>
+  </data>
+  <data name="BrowserSettingNoBrowser" xml:space="preserve">
+    <value>לא זמין: אף אחד מהדפדפנים האלה לא מותקן ({0}).</value>
+  </data>
+  <data name="BrowserSettingFlagNote" xml:space="preserve">
+    <value>דגל ניסיוני: נכתב לקובץ ההגדרות של הדפדפן עצמו, ולכן יש לסגור קודם את הדפדפן.</value>
+  </data>
+  <data name="BrowserSettingRestartNote" xml:space="preserve">
+    <value>נכנס לתוקף לאחר הפעלה מחדש של הדפדפן.</value>
+  </data>
+  <data name="BrowserSettingDetails" xml:space="preserve">
+    <value>הצגת פרטים</value>
+  </data>
+  <data name="BrowserSettingLocked" xml:space="preserve">
+    <value>הוגדר מחוץ ל-TweakHub. לחצו כדי לנהל זאת כאן.</value>
+  </data>
+  <data name="BrowserRestartButton" xml:space="preserve">
+    <value>הפעלה מחדש של {0}</value>
+  </data>
+  <data name="BrowserRestartHint" xml:space="preserve">
+    <value>הפעילו מחדש את {0} כדי להחיל את השינוי</value>
+  </data>
+  <data name="BrowserRestartConfirm" xml:space="preserve">
+    <value>{0} ייסגר וייפתח שוב כדי להחיל את השינויים. לפתוח מחדש את הכרטיסיות הפתוחות כעת?</value>
+  </data>
+  <data name="BrowserRestartKeepTabs" xml:space="preserve">
+    <value>הפעלה מחדש ופתיחת הכרטיסיות</value>
+  </data>
+  <data name="BrowserRestartNoTabs" xml:space="preserve">
+    <value>הפעלה מחדש ללא כרטיסיות</value>
+  </data>
+  <data name="BrowserRestartFirefox" xml:space="preserve">
+    <value>Firefox ייסגר וייפתח שוב כדי להחיל את השינויים. הוא פותח מחדש את הכרטיסיות רק אם ״פתיחת חלונות וכרטיסיות קודמים״ מופעל בהגדרות שלו.</value>
+  </data>
+  <data name="BrowserRestartFailed" xml:space="preserve">
+    <value>{0} לא נסגר. סגרו אותו בעצמכם ופתחו שוב.</value>
+  </data>
+  <data name="BrowserExtensionsTitle" xml:space="preserve">
+    <value>הרחבות</value>
+  </data>
+  <data name="BrowserExtInstalled" xml:space="preserve">
+    <value>מותקן</value>
+  </data>
+  <data name="BrowserExtAvailable" xml:space="preserve">
+    <value>מומלצות, לא מותקנות</value>
+  </data>
+  <data name="BrowserSaveSelection" xml:space="preserve">
+    <value>שמירת הבחירה</value>
+  </data>
+  <data name="BrowserMyPreset" xml:space="preserve">
+    <value>ההגדרה המוכנה שלי</value>
+  </data>
+  <data name="BrowserInPreset" xml:space="preserve">
+    <value>הוספה להגדרה המוכנה שלי או הסרה ממנה</value>
+  </data>
+  <data name="BrowserApplyHint" xml:space="preserve">
+    <value>החלת ההגדרה המוכנה שלי: מפעילה את ההגדרות המסומנות בכוכב ומתקינה את ההרחבות המסומנות בכוכב.</value>
+  </data>
+  <data name="BrowserSaveHint" xml:space="preserve">
+    <value>הוספת כל מה שפעיל או מותקן במחשב זה להגדרה המוכנה שלי.</value>
+  </data>
+  <data name="BrowserSettingRelock" xml:space="preserve">
+    <value>לא נעול: TweakHub יכול לשנות אותו. לחצו כדי לנעול שוב.</value>
+  </data>
+  <data name="BrowserPresetsLabel" xml:space="preserve">
+    <value>הגדרות קבועות</value>
+  </data>
+  <data name="BrowserPresetHint" xml:space="preserve">
+    <value>מפעיל {0} הגדרות. מתקין: {1}</value>
+  </data>
+  <data name="BrowserExtDisable" xml:space="preserve">
+    <value>השבתה</value>
+  </data>
+  <data name="BrowserExtEnable" xml:space="preserve">
+    <value>הפעלה</value>
+  </data>
+  <data name="BrowserExtUninstall" xml:space="preserve">
+    <value>הסרת התקנה</value>
+  </data>
+  <data name="BrowserExtDisabled" xml:space="preserve">
+    <value>הושבתה על ידי TweakHub</value>
+  </data>
+  <data name="BrowserExtBlockedElsewhere" xml:space="preserve">
+    <value>חסומה על ידי מדיניות אחרת</value>
+  </data>
+  <data name="BrowserExtensionsPage" xml:space="preserve">
+    <value>דף ההרחבות</value>
+  </data>
+  <data name="BrowserOpenBrowser" xml:space="preserve">
+    <value>פתיחת {0}</value>
+  </data>
+  <data name="BrowserPasteAddress" xml:space="preserve">
+    <value>{0} לא מאפשר לתוכניות אחרות לפתוח את הדף הזה.
+
+הכתובת כבר הועתקה. פתחו את {0}, לחצו על שורת הכתובת, הקישו Ctrl+V ואז Enter.</value>
+  </data>
+  <data name="BrowserDisableConfirm" xml:space="preserve">
+    <value>להשבית את {0} ב-{1}? מדיניות דפדפן מכבה אותה; ״הפעלה״ כאן מדליקה אותה שוב.
+
+{2}</value>
+  </data>
+  <data name="BrowserUninstallConfirm" xml:space="preserve">
+    <value>{0} לא הותקנה על ידי TweakHub, ולכן {1} צריך להסיר אותה: השתמשו בכפתור בדף שלה בחנות, או בדף ההרחבות.</value>
+  </data>
+  <data name="GamingSetup" xml:space="preserve">
+    <value>הגדרות גיימינג</value>
+  </data>
+  <data name="GamingSetupHint" xml:space="preserve">
+    <value>כיבוי רשימה קצרה וקבועה של שירותי רקע, יישומי הפעלה ומשימות. דבר לא מוסר ו״שחזור״ מבטל זאת.</value>
+  </data>
+  <data name="GamingRestore" xml:space="preserve">
+    <value>שחזור הגדרות הגיימינג</value>
+  </data>
+  <data name="GamingPreviewTitle" xml:space="preserve">
+    <value>הגדרות גיימינג</value>
+  </data>
+  <data name="GamingPreviewMessage" xml:space="preserve">
+    <value>סמנו מה לכבות. דבר לא מוסר מההתקנה, ו״שחזור״ מחזיר הכול. מספרי התהליכים שמוצגים אחר כך הם תצפיות בלבד, לא הבטחה לביצועים טובים יותר.</value>
+  </data>
+  <data name="GamingPreviewElevation" xml:space="preserve">
+    <value>Windows יבקש הרשאת מנהל פעם אחת.</value>
+  </data>
+  <data name="GamingResultTitle" xml:space="preserve">
+    <value>תוצאות הגדרות הגיימינג</value>
+  </data>
+  <data name="GamingRestoreTitle" xml:space="preserve">
+    <value>שחזור הגדרות הגיימינג</value>
+  </data>
+  <data name="GamingRestoreConfirm" xml:space="preserve">
+    <value>להחזיר את הגדרות ההפעלה ש״הגדרות גיימינג״ שינה? כל מה ששיניתם בעצמכם מאז לא ישתנה.</value>
+  </data>
+  <data name="GamingNothingToDo" xml:space="preserve">
+    <value>אין מה לשנות כרגע:</value>
+  </data>
+  <data name="GamingProcesses" xml:space="preserve">
+    <value>תהליכים פועלים: {0} לפני, {1} אחרי (תצפית בלבד).</value>
+  </data>
+  <data name="GamingDeferred" xml:space="preserve">
+    <value>{0} שינויים ייכנסו לתוקף לאחר יציאה מהחשבון או הפעלה מחדש.</value>
+  </data>
+  <data name="GamingOutcomeStoppedNow" xml:space="preserve">
+    <value>{0}: כובה ונעצר כעת</value>
+  </data>
+  <data name="GamingOutcomeStartupChanged" xml:space="preserve">
+    <value>{0}: כבוי החל מהכניסה או ההפעלה מחדש הבאה</value>
+  </data>
+  <data name="GamingOutcomeAlreadyConfigured" xml:space="preserve">
+    <value>{0}: כבר כבוי</value>
+  </data>
+  <data name="GamingOutcomeSkipped" xml:space="preserve">
+    <value>{0}: דולג</value>
+  </data>
+  <data name="GamingOutcomeFailed" xml:space="preserve">
+    <value>{0}: נכשל</value>
+  </data>
+  <data name="GamingOutcomeRestored" xml:space="preserve">
+    <value>{0}: שוחזר</value>
+  </data>
+  <data name="GamingOutcomeAlreadyRestored" xml:space="preserve">
+    <value>{0}: כבר כמו קודם</value>
+  </data>
+  <data name="GamingOutcomeConflict" xml:space="preserve">
+    <value>{0}: לא נגענו, השתנה לאחר הגדרות הגיימינג</value>
+  </data>
+  <data name="GamingReasonNotFound" xml:space="preserve">
+    <value>לא נמצא</value>
+  </data>
+  <data name="GamingReasonUnverified" xml:space="preserve">
+    <value>לא ניתן היה לאמת שזו התוכנית הצפויה</value>
+  </data>
+  <data name="GamingReasonManagedElsewhere" xml:space="preserve">
+    <value>מנוהל ב״תחזוקה״ או ב״הפעלה אוטומטית״</value>
+  </data>
+  <data name="GamingReasonChanged" xml:space="preserve">
+    <value>השתנה מאז התצוגה המקדימה</value>
+  </data>
+  <data name="GamingReasonOtherAccount" xml:space="preserve">
+    <value>שייך לחשבון אחר</value>
+  </data>
+  <data name="GamingReasonDependentsRunning" xml:space="preserve">
+    <value>שירותים פעילים אחרים תלויים בו</value>
+  </data>
+  <data name="GamingReasonFeatureInUse" xml:space="preserve">
+    <value>התכונה בשימוש</value>
+  </data>
+  <data name="GamingReasonUnknown" xml:space="preserve">
+    <value>מצב לא צפוי</value>
+  </data>
+  <data name="GamingReasonStartFailed" xml:space="preserve">
+    <value>לא ניתן היה להפעיל שוב</value>
+  </data>
+  <data name="GamingItemMapsBroker" xml:space="preserve">
+    <value>שירות מפות לא מקוונות</value>
+  </data>
+  <data name="GamingItemPcaSvc" xml:space="preserve">
+    <value>מסייע תאימות תוכניות</value>
+  </data>
+  <data name="GamingItemRetailDemo" xml:space="preserve">
+    <value>שירות מצב הדגמה לחנויות</value>
+  </data>
+  <data name="GamingItemDiscord" xml:space="preserve">
+    <value>Discord בכניסה</value>
+  </data>
+  <data name="GamingItemSteam" xml:space="preserve">
+    <value>Steam בכניסה</value>
+  </data>
+  <data name="GamingItemEpicGamesLauncher" xml:space="preserve">
+    <value>Epic Games Launcher בכניסה</value>
+  </data>
+  <data name="GamingItemEdgeAutoLaunch" xml:space="preserve">
+    <value>הפעלת Edge ברקע בכניסה</value>
+  </data>
+  <data name="GamingItemCeipConsolidator" xml:space="preserve">
+    <value>משימת התוכנית לשיפור חוויית הלקוח</value>
+  </data>
+  <data name="GamingItemFeedbackDmClient" xml:space="preserve">
+    <value>משימת סקר משוב</value>
+  </data>
+  <data name="GamingItemFeedbackDmClientScenario" xml:space="preserve">
+    <value>משימת הורדת סקר משוב</value>
+  </data>
+  <data name="GamingItemChromePehDaily" xml:space="preserve">
+    <value>משימת העזר של Chrome‏ (יומית)</value>
+  </data>
+  <data name="GamingItemChromePehMetrics" xml:space="preserve">
+    <value>משימת העזר של Chrome‏ (מדדים)</value>
+  </data>
+  <data name="GamingImpactMapsBroker" xml:space="preserve">
+    <value>מפות לא מקוונות שהורדו מפסיקות להתעדכן ברקע.</value>
+  </data>
+  <data name="GamingImpactPcaSvc" xml:space="preserve">
+    <value>Windows כבר לא מציע תיקוני תאימות לתוכניות ישנות.</value>
+  </data>
+  <data name="GamingImpactRetailDemo" xml:space="preserve">
+    <value>שום דבר במחשב רגיל: משמש רק למצב הדגמה בחנויות.</value>
+  </data>
+  <data name="GamingImpactDiscord" xml:space="preserve">
+    <value>Discord כבר לא נפתח בכניסה; הפעילו אותו בעצמכם בעת הצורך.</value>
+  </data>
+  <data name="GamingImpactSteam" xml:space="preserve">
+    <value>Steam כבר לא נפתח בכניסה; הורדות ממתינות עד שתפעילו אותו.</value>
+  </data>
+  <data name="GamingImpactEpicGamesLauncher" xml:space="preserve">
+    <value>Epic Games Launcher כבר לא נפתח בכניסה; עדכונים ממתינים עד שתפעילו אותו.</value>
+  </data>
+  <data name="GamingImpactEdgeAutoLaunch" xml:space="preserve">
+    <value>Edge כבר לא נטען מראש ברקע; ייתכן שייפתח מעט לאט יותר.</value>
+  </data>
+  <data name="GamingImpactCeipConsolidator" xml:space="preserve">
+    <value>Windows מפסיק לשלוח נתוני שימוש מהמשימה הזו.</value>
+  </data>
+  <data name="GamingImpactFeedbackDmClient" xml:space="preserve">
+    <value>Windows כבר לא מכין סקרי משוב.</value>
+  </data>
+  <data name="GamingImpactFeedbackDmClientScenario" xml:space="preserve">
+    <value>Windows כבר לא מוריד תוכן של סקרי משוב.</value>
+  </data>
+  <data name="GamingImpactChromePehDaily" xml:space="preserve">
+    <value>כלי העזר של Chrome כבר לא מריץ את הבדיקה היומית.</value>
+  </data>
+  <data name="GamingImpactChromePehMetrics" xml:space="preserve">
+    <value>כלי העזר של Chrome כבר לא שולח את מדדי השימוש שלו.</value>
+  </data>
+</root>
