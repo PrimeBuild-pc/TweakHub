@@ -1,13 +1,13 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
   <data name="DisablePowerThrottlingName" xml:space="preserve"><value>停用全局 Power Throttling</value></data>
-  <data name="DisablePowerThrottlingDescription" xml:space="preserve"><value>關閉后臺套用的 Windows Power Throttling。不同于電源計劃的最低 CPU 狀態，不會關閉過熱保護。此項可選，不會自動推薦：可能增加功耗和溫度，不保證提升遊戲性能。需要重新啟動；恢復會還原原始登錄檔值。</value></data>
+  <data name="DisablePowerThrottlingDescription" xml:space="preserve"><value>關閉後臺套用的 Windows Power Throttling。不同於電源計劃的最低 CPU 狀態，不會關閉過熱保護。此項可選，不會自動推薦：可能增加功耗和溫度，不保證提升遊戲效能。需要重新啟動；恢復會還原原始登錄檔值。</value></data>
   <data name="DisableHibernationName" xml:space="preserve"><value>停用休眠</value></data>
-  <data name="DisableHibernationDescription" xml:space="preserve"><value>使用 powercfg 刪除休眠檔案以釋放磁碟空間，而非提高 FPS。快速啟動和混合睡眠也將不可用。儲存原始檔案類型和大小以便恢復。需要管理員權限。關閉便攜套用后更改仍存在：請保留 Data 資料夾以便復原。</value></data>
+  <data name="DisableHibernationDescription" xml:space="preserve"><value>使用 powercfg 刪除休眠檔案以釋放磁碟空間，而非提高 FPS。快速啟動和混合睡眠也將不可用。儲存原始檔案類型和大小以便恢復。需要系統管理員權限。關閉便攜套用後更改仍存在：請保留 Data 資料夾以便復原。</value></data>
   <data name="HibernationUnavailable" xml:space="preserve"><value>休眠已停用且無 TweakHub 備份，或無法安全讀取原始類型/大小。請使用 Windows 電源設定；不會寫入猜測值。</value></data>
   <data name="ServicesTitle" xml:space="preserve"><value>可選服務</value></data>
   <data name="ServicesDescription" xml:space="preserve"><value>僅修改你不用的功能所對應的服務。「手動」允許按需或觸發啟動；「停用」則阻止啟動。不會自動選擇或修改。SysMain 和遙測沿用現有選項；保留錯誤報告以便診斷。不承諾提高 FPS。</value></data>
@@ -16,16 +16,16 @@
 
 {1}
 
-需要管理員權限。不會立即停止服務。更改前會儲存備份，請保留以便恢復。</value></data>
+需要系統管理員權限。不會立即停止服務。更改前會儲存備份，請保留以便恢復。</value></data>
   <data name="ServiceFailed" xml:space="preserve"><value>無法驗證服務設定，備份已保留。請重新整理，必要時恢復原始設定。</value></data>
   <data name="ServiceManagedElsewhere" xml:space="preserve"><value>TweakHub 的其他區域已備份此服務。請先在原區域恢復，避免備份沖突。</value></data>
   <data name="ServiceSysMain" xml:space="preserve"><value>套用預載入和快取。使用 SSD 不代表服務無用。除非診斷特定問題，否則保持啟用；登錄檔調整中已有對應選項。</value></data>
   <data name="ServiceMapsBroker" xml:space="preserve"><value>下載/離線地圖。僅在不用地圖時考慮更改。已停止的服務不會執行消耗 CPU 的任務。</value></data>
   <data name="ServiceRetailDemo" xml:space="preserve"><value>商店展示電腦的零售演示模式。個人電腦通常不需要；不要修改演示機器。</value></data>
   <data name="ServiceDiagTrack" xml:space="preserve"><value>連接使用者體驗和遙測。已有遙測選項；修改可能減少診斷資料，此處不提供重復控制。</value></data>
-  <data name="Servicedmwappushservice" xml:space="preserve"><value>設備管理 WAP 推送路由，并非單純遙測。在企業/MDM 管理設備上保持啟用；停用可能中斷管理消息。</value></data>
+  <data name="Servicedmwappushservice" xml:space="preserve"><value>裝置管理 WAP 推送路由，並非單純遙測。在企業/MDM 管理裝置上保持啟用；停用可能中斷管理消息。</value></data>
   <data name="ServiceWbioSrvc" xml:space="preserve"><value>Windows 生物識別。使用指紋或面部登入時不要停用，否則這些登入方式可能失效。</value></data>
-  <data name="ServiceWerSvc" xml:space="preserve"><value>Windows 錯誤報告用于崩潰診斷。保留此服務，不作為性能調整。</value></data>
+  <data name="ServiceWerSvc" xml:space="preserve"><value>Windows 錯誤報告用於崩潰診斷。保留此服務，不作為效能調整。</value></data>
   <data name="ServicePcaSvc" xml:space="preserve"><value>程式相容性助手。舊程式或安裝程式可能需要；停用將失去相關相容性幫助。</value></data>
   <data name="Missing" xml:space="preserve"><value>未安裝</value></data>
   <data name="DelayedAuto" xml:space="preserve"><value>自動（延遲啟動）</value></data>
@@ -33,69 +33,69 @@
   <data name="Manual" xml:space="preserve"><value>手動</value></data>
   <data name="Disabled" xml:space="preserve"><value>已停用</value></data>
   <data name="Unknown" xml:space="preserve"><value>未知</value></data>
-  <data name="TronDescription" xml:space="preserve"><value>第三方進階清理與消毒工具，并非只讀掃描。下載完整軟體包、驗證 SHA-256，然后明確確認才能解壓和執行。可能刪除檔案/套用并修改 Windows；TweakHub 無法復原全部操作。可能需要數小時，請先自行備份。</value></data>
-  <data name="TronDownload" xml:space="preserve"><value>1. 下載軟體包</value></data>
-  <data name="TronExtract" xml:space="preserve"><value>2. 解壓已驗證的軟體包</value></data>
+  <data name="TronDescription" xml:space="preserve"><value>第三方進階清理與消毒工具，並非唯讀掃描。下載完整套件、驗證 SHA-256，然後明確確認才能解壓和執行。可能刪除檔案/套用並修改 Windows；TweakHub 無法復原全部操作。可能需要數小時，請先自行備份。</value></data>
+  <data name="TronDownload" xml:space="preserve"><value>1. 下載套件</value></data>
+  <data name="TronExtract" xml:space="preserve"><value>2. 解壓已驗證的套件</value></data>
   <data name="TronRun" xml:space="preserve"><value>3. 執行 Tron</value></data>
   <data name="TronSource" xml:space="preserve"><value>官方文檔</value></data>
-  <data name="TronDownloadConfirm" xml:space="preserve"><value>從 bmrf.org 下載完整自解壓包（數百 MB）到 Data/Tools/Tron？將按發布者的 HTTPS 清單驗證大小和 SHA-256。這是完整性檢查，并非獨立認證。本步驟不會執行下載的程式碼。</value></data>
-  <data name="TronExtractConfirm" xml:space="preserve"><value>執行已驗證的自解壓程式，不額外請求提權（繼承 TweakHub 目前權限）。舊的解壓副本將被替換，本機更改會丟失。執行前驗證軟體包及解壓檔案。本步驟不會啟動 Tron 清理。</value></data>
-  <data name="TronRunConfirm" xml:space="preserve"><value>是否已備份檔案并重新啟動以完成待處理的 Windows 更新？Tron 可刪除軟體/檔案、更改設定并執行數小時；中斷可能使 Windows 處于部分修改狀態。不保證相容目前系統版本，請勿繞過其操作系統檢查。
+  <data name="TronDownloadConfirm" xml:space="preserve"><value>從 bmrf.org 下載完整自解壓包（數百 MB）到 Data/Tools/Tron？將按發佈者的 HTTPS 清單驗證大小和 SHA-256。這是完整性檢查，並非獨立認證。本步驟不會執行下載的程式碼。</value></data>
+  <data name="TronExtractConfirm" xml:space="preserve"><value>執行已驗證的自解壓程式，不額外請求提權（繼承 TweakHub 目前權限）。舊的解壓副本將被替換，本機更改會丟失。執行前驗證套件及解壓檔案。本步驟不會啟動 Tron 清理。</value></data>
+  <data name="TronRunConfirm" xml:space="preserve"><value>是否已備份檔案並重新啟動以完成待處理的 Windows 更新？Tron 可刪除軟體/檔案、更改設定並執行數小時；中斷可能使 Windows 處於部分修改狀態。不保證相容目前系統版本，請勿繞過其操作系統檢查。
 
-將在單獨的管理員控制臺顯示 Tron 自己的免責聲明。參數 -p -spr -m -sor -se -scs 保留電源、分頁檔案設定、預設套用、OneDrive、事件記錄檔并跳過自定義腳本。其他清理/修復仍會執行。不啟用自動接受 EULA、重新啟動、郵件或記錄檔上傳。TweakHub 備份無法復原 Tron。繼續？</value></data>
+將在單獨的系統管理員控制臺顯示 Tron 自己的免責聲明。參數 -p -spr -m -sor -se -scs 保留電源、分頁檔案設定、預設套用、OneDrive、事件記錄檔並跳過自定義腳本。其他清理/修復仍會執行。不啟用自動接受 EULA、重新啟動、郵件或記錄檔上傳。TweakHub 備份無法復原 Tron。繼續？</value></data>
   <data name="TronReady" xml:space="preserve"><value>解壓檔案驗證透過。執行前請閱讀文檔。</value></data>
-  <data name="TronStarted" xml:space="preserve"><value>已在單獨的管理員控制臺啟動 Tron。請按其提示操作。關閉 TweakHub 不會停止 Tron；此狀態不代表清理成功。</value></data>
+  <data name="TronStarted" xml:space="preserve"><value>已在單獨的系統管理員控制臺啟動 Tron。請按其提示操作。關閉 TweakHub 不會停止 Tron；此狀態不代表清理成功。</value></data>
   <data name="Working" xml:space="preserve"><value>處理中…請稍候。</value></data>
   <data name="AffinityTitle" xml:space="preserve"><value>CPU 親和性</value></data>
-  <data name="AffinityDescription" xml:space="preserve"><value>將 PCI 設備中斷分配給邏輯 CPU，而非套用處理程序。USB/HID 通常共享主機控制器的中斷。相同核心編號標識 SMT 執行緒。驅動可能忽略策略；錯誤選擇會損害延遲或穩定性。需要重新啟動，不自動最佳化。</value></data>
+  <data name="AffinityDescription" xml:space="preserve"><value>將 PCI 裝置中斷分配給邏輯 CPU，而非套用處理程序。USB/HID 通常共享主機控制器的中斷。相同核心編號標識 SMT 執行緒。驅動可能忽略策略；錯誤選擇會損害延遲或穩定性。需要重新啟動，不自動最佳化。</value></data>
   <data name="AutomaticAffinity" xml:space="preserve"><value>由 Windows 自動分配</value></data>
-  <data name="AffinityHint" xml:space="preserve"><value>選擇一個或多個邏輯 CPU，或使用自動分配。核心標簽將 SMT 執行緒分組。恢復原始設定只影響親和性，不改變 MSI 或優先級。</value></data>
+  <data name="AffinityHint" xml:space="preserve"><value>選擇一個或多個邏輯 CPU，或使用自動分配。核心分頁將 SMT 執行緒分組。恢復原始設定只影響親和性，不改變 MSI 或優先順序。</value></data>
   <data name="AffinityUnsupported" xml:space="preserve"><value>無法手動設定親和性：無法讀取拓撲或此電腦有多個處理器組。不會猜測或截斷 64 位掩碼。仍可自動分配或恢復備份。</value></data>
   <data name="AffinitySelectionRequired" xml:space="preserve"><value>請至少選擇一個支援的 CPU，或使用自動分配。</value></data>
   <data name="CpuLabel" xml:space="preserve"><value>CPU {0} · 核心 {1}</value></data>
   <data name="NoAutoSleepName" xml:space="preserve"><value>接通電源時從不自動睡眠</value></data>
-  <data name="NoAutoSleepDescription" xml:space="preserve"><value>設定 Windows 電源策略（組策略 → 電源管理），使電腦接通電源時從不自動睡眠或休眠，關閉混合睡眠，硬碟從不關閉，節能模式不會自動開啟也不會被強制始終開啟。適用于所有電源計劃；使用電池時不做任何更改。仍可手動讓電腦睡眠。由于數值直接寫入登錄檔，組策略編輯器仍顯示「未設定」。還原會恢復原始值。需要重新啟動。</value></data>
+  <data name="NoAutoSleepDescription" xml:space="preserve"><value>設定 Windows 電源策略（組策略 → 電源管理），使電腦接通電源時從不自動睡眠或休眠，關閉混合睡眠，硬碟從不關閉，節能模式不會自動開啟也不會被強制始終開啟。適用於所有電源計劃；使用電池時不做任何更改。仍可手動讓電腦睡眠。由於數值直接寫入登錄檔，組策略編輯器仍顯示「未設定」。還原會恢復原始值。需要重新啟動。</value></data>
   <data name="DisableSleepName" xml:space="preserve"><value>接通電源時完全關閉睡眠</value></data>
-  <data name="DisableSleepDescription" xml:space="preserve"><value>接通電源時，Windows 不再允許待機狀態 (S1–S3)，睡眠鍵不執行任何操作，并從「開始」的電源功能表中隱藏「睡眠」。僅在從不讓這臺電腦睡眠時使用。可選，不包含在推薦項中。使用現代待機 (Modern Standby) 的電腦不使用 S1–S3，保留其自身的睡眠功能。還原會恢復原始值。需要重新啟動。</value></data>
-  <data name="TronBlockedByAntivirus" xml:space="preserve"><value>Microsoft Defender（或你的殺毒軟體）將 Tron 軟體包識別為可能不需要的軟體并已將其刪除。TweakHub 從不新增殺毒軟體排除項。如果你信任 Tron，請自行為此副本的 Data\Tools\Tron 資料夾和 C:\ProgramData\TweakHub-Tron-* 新增排除項，然后重試。</value></data>
-  <data name="LayoutButton" xml:space="preserve"><value>按用途的建議布局</value></data>
-  <data name="LayoutTitle" xml:space="preserve"><value>建議的中斷布局</value></data>
-  <data name="LayoutIntro" xml:space="preserve"><value>根據此 CPU 的拓撲，為顯示卡、USB、網路和音訊各分配一個物理核心，避開核心 0。這是需要實測的建議布局：效果尚未得到證實。只更改關聯性，MSI 和優先級保持不變。取消勾選不想更改的設備。</value></data>
+  <data name="DisableSleepDescription" xml:space="preserve"><value>接通電源時，Windows 不再允許待機狀態 (S1–S3)，睡眠鍵不執行任何操作，並從「開始」的電源功能表中隱藏「睡眠」。僅在從不讓這臺電腦睡眠時使用。可選，不包含在推薦項中。使用現代待機 (Modern Standby) 的電腦不使用 S1–S3，保留其自身的睡眠功能。還原會恢復原始值。需要重新啟動。</value></data>
+  <data name="TronBlockedByAntivirus" xml:space="preserve"><value>Microsoft Defender（或你的殺毒軟體）將 Tron 套件識別為可能不需要的軟體並已將其刪除。TweakHub 從不新增殺毒軟體排除項。如果你信任 Tron，請自行為此副本的 Data\Tools\Tron 資料夾和 C:\ProgramData\TweakHub-Tron-* 新增排除項，然後重試。</value></data>
+  <data name="LayoutButton" xml:space="preserve"><value>按用途的建議版面配置</value></data>
+  <data name="LayoutTitle" xml:space="preserve"><value>建議的中斷版面配置</value></data>
+  <data name="LayoutIntro" xml:space="preserve"><value>根據此 CPU 的拓撲，為顯示卡、USB、網路和音訊各分配一個物理核心，避開核心 0。這是需要實測的建議版面配置：效果尚未得到證實。只更改關聯性，MSI 和優先順序保持不變。取消勾選不想更改的裝置。</value></data>
   <data name="LayoutRoleGpu" xml:space="preserve"><value>圖形</value></data>
   <data name="LayoutRoleUsb" xml:space="preserve"><value>USB</value></data>
   <data name="LayoutRoleNetwork" xml:space="preserve"><value>網路</value></data>
   <data name="LayoutRoleAudio" xml:space="preserve"><value>音訊</value></data>
   <data name="LayoutNoteHybrid" xml:space="preserve"><value>混合架構 CPU：只使用 P 核。</value></data>
-  <data name="LayoutNoteCache" xml:space="preserve"><value>具有多個 L3 快取（CCD）的 CPU：設備分配到沒有 3D V-Cache 的 CCD；快取相同時，分配到不含 CPU 0 的 CCD。</value></data>
+  <data name="LayoutNoteCache" xml:space="preserve"><value>具有多個 L3 快取（CCD）的 CPU：裝置分配到沒有 3D V-Cache 的 CCD；快取相同時，分配到不含 CPU 0 的 CCD。</value></data>
   <data name="LayoutNoteShared" xml:space="preserve"><value>此 CPU 只有 6 個或更少核心：網路和音訊共用一個核心。</value></data>
   <data name="LayoutRss" xml:space="preserve"><value>不會更改網路 RSS：移動其起始位置會讓 Windows 同時更改佇列和處理器，無法精確還原。</value></data>
-  <data name="LayoutUnavailable" xml:space="preserve"><value>無法在此電腦上建議布局：存在多個處理器組、核心太少或無法讀取拓撲。</value></data>
-  <data name="LayoutNothingToDo" xml:space="preserve"><value>所有設備都已是建議的關聯性。</value></data>
-  <data name="LayoutReminder" xml:space="preserve"><value>請使用「重新啟動」而不是「關機」（快速啟動會保留舊狀態）。每次更新 GPU 驅動后請重新檢查，驅動可能會重設這些值。請比較 1% 和 0.1% low 影格時間，而不只是平均 FPS。每個設備的還原按鈕可復原此更改。</value></data>
+  <data name="LayoutUnavailable" xml:space="preserve"><value>無法在此電腦上建議版面配置：存在多個處理器組、核心太少或無法讀取拓撲。</value></data>
+  <data name="LayoutNothingToDo" xml:space="preserve"><value>所有裝置都已是建議的關聯性。</value></data>
+  <data name="LayoutReminder" xml:space="preserve"><value>請使用「重新啟動」而不是「關機」（快速啟動會保留舊狀態）。每次更新 GPU 驅動後請重新檢查，驅動可能會重設這些值。請比較 1% 和 0.1% low 影格時間，而不只是平均 FPS。每個裝置的還原按鈕可復原此更改。</value></data>
   <data name="LayoutChoice" xml:space="preserve"><value>{0}：CPU {1} – {2}</value></data>
   <data name="LayoutGpuAudio" xml:space="preserve"><value>{0}：顯示卡的 HDMI/DisplayPort 音訊，不移動（它不是遊戲音訊）。</value></data>
-  <data name="LayoutAudioUnused" xml:space="preserve"><value>{0}：其后沒有可用的音訊設備（已停用或不存在），不移動。</value></data>
+  <data name="LayoutAudioUnused" xml:space="preserve"><value>{0}：其後沒有可用的音訊裝置（已停用或不存在），不移動。</value></data>
   <data name="LayoutAudioUsb" xml:space="preserve"><value>未使用板載音效卡：USB 音訊（耳機、DAC、音訊介面）跟隨其所連接 USB 控制器的核心。</value></data>
   <data name="LayoutUsbController" xml:space="preserve"><value>USB {0}：{1}</value></data>
   <data name="LayoutUsbMouse" xml:space="preserve"><value>滑鼠</value></data>
   <data name="LayoutUsbKeyboard" xml:space="preserve"><value>鍵盤</value></data>
   <data name="LayoutUsbCamera" xml:space="preserve"><value>攝影機</value></data>
   <data name="LayoutUsbAudio" xml:space="preserve"><value>音訊：{0}</value></data>
-  <data name="LayoutUsbNothing" xml:space="preserve"><value>沒有滑鼠、鍵盤、攝影機或預設音訊設備</value></data>
-  <data name="LayoutUsbAudioShared" xml:space="preserve"><value>{0} 與滑鼠或鍵盤共用 USB 控制器，因此留在 USB 核心上。若要為它分配獨立核心，請將其插入沒有滑鼠和鍵盤的控制器連接埠（見上面的列表），然后重新開啟此布局。</value></data>
+  <data name="LayoutUsbNothing" xml:space="preserve"><value>沒有滑鼠、鍵盤、攝影機或預設音訊裝置</value></data>
+  <data name="LayoutUsbAudioShared" xml:space="preserve"><value>{0} 與滑鼠或鍵盤共用 USB 控制器，因此留在 USB 核心上。若要為它分配獨立核心，請將其插入沒有滑鼠和鍵盤的控制器連接埠（見上面的清單），然後重新開啟此版面配置。</value></data>
   <data name="LayoutFrontJack" xml:space="preserve"><value>{0} 插在機箱前面板的插孔上：該線纜經過機箱內部，容易受到干擾。玩遊戲時請使用主板背面的插孔。</value></data>
   <data name="LayoutLoadTitle" xml:space="preserve"><value>目前測量 2 秒的負載（遊戲執行時會不同）：</value></data>
   <data name="LayoutLoadCpu" xml:space="preserve"><value>CPU {0}：佔用 {1:0}%，中斷和 DPC {2:0.0}%，每秒 {3:0} 次中斷</value></data>
   <data name="LayoutLoadBusy" xml:space="preserve"><value>CPU {0} 目前已佔用 {1:0}%：有程式正在使用它。套用前請檢查工作管理員。</value></data>
-  <data name="LayoutDisabled" xml:space="preserve"><value>{0}：已停用或無法工作，不參與布局。</value></data>
-  <data name="LayoutNetDisconnected" xml:space="preserve"><value>{0}：沒有網路連接，不參與布局。</value></data>
+  <data name="LayoutDisabled" xml:space="preserve"><value>{0}：已停用或無法工作，不參與版面配置。</value></data>
+  <data name="LayoutNetDisconnected" xml:space="preserve"><value>{0}：沒有網路連接，不參與版面配置。</value></data>
   <data name="LayoutMsiChoice" xml:space="preserve"><value>為 {0} 開啟 MSI（驅動支援，目前關閉）</value></data>
-  <data name="LayoutStoragePinned" xml:space="preserve"><value>{0} 僅綁定到 {1}：多佇列存儲控制器使用 Windows 預設分布更快。請用還原按鈕或編輯器重設其親和性。</value></data>
+  <data name="LayoutStoragePinned" xml:space="preserve"><value>{0} 僅綁定到 {1}：多佇列儲存控制器使用 Windows 預設分佈更快。請用還原按鈕或編輯器重設其親和性。</value></data>
   <data name="LayoutActive" xml:space="preserve"><value>目前生效：{0}</value></data>
   <data name="LayoutPendingRestart" xml:space="preserve"><value>已設定，但重新啟動前 Windows 仍使用之前的核心：{0}</value></data>
-  <data name="LayoutResetTitle" xml:space="preserve"><value>中斷布局已被重設</value></data>
-  <data name="LayoutResetMessage" xml:space="preserve"><value>這些設備上建議的中斷親和性已消失，通常是在驅動更新之后：
+  <data name="LayoutResetTitle" xml:space="preserve"><value>中斷版面配置已被重設</value></data>
+  <data name="LayoutResetMessage" xml:space="preserve"><value>這些裝置上建議的中斷親和性已消失，通常是在驅動更新之後：
 {0}
 
-請開啟「設備」→「親和性」，再次套用建議的布局。</value></data>
+請開啟「裝置」→「親和性」，再次套用建議的版面配置。</value></data>
 </root>

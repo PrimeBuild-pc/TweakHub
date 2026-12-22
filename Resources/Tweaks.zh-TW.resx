@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -67,7 +67,7 @@
     <value>登錄檔調整</value>
   </data>
   <data name="RegistryTweaksPageOptimizeWindowsPerformanceThroughRegistry" xml:space="preserve">
-    <value>透過登錄檔修改最佳化 Windows 性能。更改會自動備份。</value>
+    <value>透過登錄檔修改最佳化 Windows 效能。更改會自動備份。</value>
   </data>
   <data name="RegistryTweaksPageRefreshStatus" xml:space="preserve">
     <value>重新整理狀態</value>
@@ -115,16 +115,16 @@
     <value>CPU 與處理器最佳化</value>
   </data>
   <data name="CategoryOrTweakDescriptionOptimizeCPUSchedulingPriorityAndProcessor" xml:space="preserve">
-    <value>最佳化 CPU 調度、優先級和處理器性能</value>
+    <value>最佳化 CPU 調度、優先順序和處理器效能</value>
   </data>
   <data name="CategoryOrTweakNamePrioritizeForegroundPrograms" xml:space="preserve">
     <value>優先處理前臺程式</value>
   </data>
   <data name="CategoryOrTweakDescriptionUsesTheWindowsForegroundProgramScheduling" xml:space="preserve">
-    <value>使用 Windows 前臺程式調度設定檔案并恢復捕獲的原始值。</value>
+    <value>使用 Windows 前臺程式調度設定檔案並恢復捕獲的原始值。</value>
   </data>
   <data name="CategoryOrTweakNameMaximumCPUPerformanceOnAC" xml:space="preserve">
-    <value>交流電下的最大 CPU 性能</value>
+    <value>交流電下的最大 CPU 效能</value>
   </data>
   <data name="CategoryOrTweakDescriptionSetsTheActivePowerPlanMinimum" xml:space="preserve">
     <value>在插入電源時將活動電源計劃的最小處理器狀態設定為 100%。增加功耗和熱量。</value>
@@ -136,10 +136,10 @@
     <value>將接通電源時活動電源計劃的未停駐邏輯處理器最小比例設定為 100%，即停用核心停駐。增加功耗和發熱。</value>
   </data>
   <data name="CategoryOrTweakNameForceHighPerformancePowerPlan" xml:space="preserve">
-    <value>強制高性能電源計劃</value>
+    <value>強制高效能電源計劃</value>
   </data>
   <data name="CategoryOrTweakDescriptionActivatesTheWindowsHighPerformancePlan" xml:space="preserve">
-    <value>啟用在「性能電源計劃」卡片中選擇的計劃（預設 Windows 高性能，缺失時重新建立），并在停用時恢復先前的計劃。</value>
+    <value>啟用在「效能電源計劃」卡片中選擇的計劃（預設 Windows 高效能，缺失時重新建立），並在停用時恢復先前的計劃。</value>
   </data>
   <data name="CategoryOrTweakNameNetworkLatencyReduction" xml:space="preserve">
     <value>網路延遲降低</value>
@@ -151,13 +151,13 @@
     <value>停用網路節流索引</value>
   </data>
   <data name="CategoryOrTweakDescriptionUsesTheDisabledDWORDValueAnd" xml:space="preserve">
-    <value>使用已停用的 DWORD 值并恢復捕獲的原始設定。</value>
+    <value>使用已停用的 DWORD 值並恢復捕獲的原始設定。</value>
   </data>
   <data name="CategoryOrTweakNameGamingPerformance" xml:space="preserve">
-    <value>遊戲性能</value>
+    <value>遊戲效能</value>
   </data>
   <data name="CategoryOrTweakDescriptionOptimizeSystemForGamingPerformanceAnd" xml:space="preserve">
-    <value>最佳化系統以提升遊戲性能和輸入回應性</value>
+    <value>最佳化系統以提升遊戲效能和輸入回應性</value>
   </data>
   <data name="CategoryOrTweakNameDisableMouseAcceleration" xml:space="preserve">
     <value>停用滑鼠加速</value>
@@ -169,7 +169,7 @@
     <value>停用全螢幕最佳化</value>
   </data>
   <data name="CategoryOrTweakDescriptionDisablesWindowsFullscreenOptimizationsForBetter" xml:space="preserve">
-    <value>不建議在 Windows 11 上使用：它會阻斷獨立翻轉，并可能增加視窗和無邊框遊戲的延遲。請改用「為獨立翻轉 (Independent Flip) 最佳化呈現」；保留此項是為了能復原之前的更改。</value>
+    <value>不建議在 Windows 11 上使用：它會阻斷獨立翻轉，並可能增加視窗和無邊框遊戲的延遲。請改用「為獨立翻轉 (Independent Flip) 最佳化呈現」；保留此項是為了能復原之前的更改。</value>
   </data>
   <data name="CategoryOrTweakNameDisableXboxGameBar" xml:space="preserve">
     <value>關閉 Game Bar 捕獲</value>
@@ -181,7 +181,7 @@
     <value>系統回應能力</value>
   </data>
   <data name="CategoryOrTweakDescriptionImproveOverallSystemResponsivenessAndUI" xml:space="preserve">
-    <value>提高整體系統回應能力和使用者介面性能</value>
+    <value>提高整體系統回應能力和使用者介面效能</value>
   </data>
   <data name="CategoryOrTweakNameReduceMenuShowDelay" xml:space="preserve">
     <value>減少功能表顯示延遲</value>
@@ -199,31 +199,31 @@
     <value>記憶體管理</value>
   </data>
   <data name="CategoryOrTweakDescriptionWindowsNormallyUsesSpareRAMAs" xml:space="preserve">
-    <value>Windows 通常使用多余的 RAM 作為快取，并在應用程式需要時立即釋放。除非測量結果顯示它們是問題的原因，否則請保持 SysMain 和 Prefetch 啟用。</value>
+    <value>Windows 通常使用多余的 RAM 作為快取，並在應用程式需要時立即釋放。除非測量結果顯示它們是問題的原因，否則請保持 SysMain 和 Prefetch 啟用。</value>
   </data>
   <data name="CategoryOrTweakNameDisableSysMainSuperfetch" xml:space="preserve">
     <value>停用 SysMain（Superfetch）</value>
   </data>
   <data name="CategoryOrTweakDescriptionStopsAndDisablesSysMainUsuallyLeave" xml:space="preserve">
-    <value>停止并停用 SysMain。通常保持啟用狀態；僅在有文檔記錄的性能下降或診斷低記憶體系統或機械系統盤時考慮停用。</value>
+    <value>停止並停用 SysMain。通常保持啟用狀態；僅在有文檔記錄的效能下降或診斷低記憶體系統或機械系統盤時考慮停用。</value>
   </data>
   <data name="CategoryOrTweakNameDisablePrefetch" xml:space="preserve">
     <value>停用 Prefetch</value>
   </data>
   <data name="CategoryOrTweakDescriptionDisablesApplicationAndBootPrefetchingUsually" xml:space="preserve">
-    <value>停用應用程式和啟動預取功能。通常保持啟用狀態；僅在有 Prefetch 相關問題的文檔記錄后停用。停用可能使應用程式和遊戲開啟更慢。</value>
+    <value>停用應用程式和啟動預取功能。通常保持啟用狀態；僅在有 Prefetch 相關問題的文檔記錄後停用。停用可能使應用程式和遊戲開啟更慢。</value>
   </data>
   <data name="CategoryOrTweakNamePrivacyDeviceControl" xml:space="preserve">
-    <value>隱私與設備控制</value>
+    <value>隱私與裝置控制</value>
   </data>
   <data name="CategoryOrTweakDescriptionReversiblePrivacyAndDeviceInstallationPolicies" xml:space="preserve">
-    <value>可逆的隱私和設備安裝策略。套用前請檢查高風險項。</value>
+    <value>可逆的隱私和裝置安裝策略。套用前請檢查高風險項。</value>
   </data>
   <data name="CategoryOrTweakNameDisableWindowsAIPolicies" xml:space="preserve">
     <value>停用 Windows AI 策略</value>
   </data>
   <data name="CategoryOrTweakDescriptionHidesTheWindowsAIComponentsSettings" xml:space="preserve">
-    <value>透過策略隱藏 Windows AI 元件設定頁面，并關閉 Copilot、Recall 快照、Click to Do 和記事本 AI 功能。軟體包移除可在自動化腳本中單獨使用。</value>
+    <value>透過策略隱藏 Windows AI 元件設定頁面，並關閉 Copilot、Recall 快照、Click to Do 和記事本 AI 功能。套件移除可在自動化腳本中單獨使用。</value>
   </data>
   <data name="CategoryOrTweakNameDisableWindowsPlatformBinaryTableWPBT" xml:space="preserve">
     <value>停用 Windows 平臺二進制表 (WPBT)</value>
@@ -232,16 +232,16 @@
     <value>防止韌體提供的 WPBT 軟體在啟動時執行。這可能會停用廠商的安全、恢復或管理軟體。</value>
   </data>
   <data name="CategoryOrTweakNamePreventDeviceCompanionApps" xml:space="preserve">
-    <value>阻止設備伴隨套用</value>
+    <value>阻止裝置伴隨套用</value>
   </data>
   <data name="CategoryOrTweakDescriptionPreventsAutomaticDownloadOfApplicationsAnd" xml:space="preserve">
-    <value>防止自動下載與連接設備相關的應用程式和元資料。這不會阻止來自 Windows Update 的所有驅動程式。</value>
+    <value>防止自動下載與連接裝置相關的應用程式和元資料。這不會阻止來自 Windows Update 的所有驅動程式。</value>
   </data>
   <data name="CategoryOrTweakNameDisableAutomaticDriverSearchAndCo" xml:space="preserve">
     <value>停用自動驅動搜尋和共同安裝程式</value>
   </data>
   <data name="CategoryOrTweakDescriptionDisablesAutomaticDriverSearchingAndAll" xml:space="preserve">
-    <value>停用自動驅動搜尋和所有設備共同安裝程式。此設定作用于整個系統，并不限于 Razer 設備。</value>
+    <value>停用自動驅動搜尋和所有裝置共同安裝程式。此設定作用於整個系統，並不限於 Razer 裝置。</value>
   </data>
   <data name="CategoryOrTweakNameDisableNotificationsAndCalendar" xml:space="preserve">
     <value>停用通知和日歷</value>
@@ -253,49 +253,49 @@
     <value>進階</value>
   </data>
   <data name="CategoryOrTweakDescriptionHigherImpactChangesThatTradeWindows" xml:space="preserve">
-    <value>影響較大的更改：以犧牲部分 Windows 功能換取更少的后臺活動</value>
+    <value>影響較大的更改：以犧牲部分 Windows 功能換取更少的後臺活動</value>
   </data>
   <data name="CategoryOrTweakNameDisableWindowsSearchIndexing" xml:space="preserve">
     <value>停用 Windows 搜尋索引</value>
   </data>
   <data name="CategoryOrTweakDescriptionDisablesWindowsSearchIndexingAndRestores" xml:space="preserve">
-    <value>停用 Windows 搜尋索引，并在重新啟用時還原之前記錄的服務設定。</value>
+    <value>停用 Windows 搜尋索引，並在重新啟用時還原之前記錄的服務設定。</value>
   </data>
   <data name="CategoryOrTweakNameWindowsUpdateControl" xml:space="preserve">
     <value>Windows 更新控制</value>
   </data>
   <data name="CategoryOrTweakDescriptionControlDriverDeliveryAndUseA" xml:space="preserve">
-    <value>控制驅動程式交付，并使用保守的手動更新策略</value>
+    <value>控制驅動程式交付，並使用保守的手動更新策略</value>
   </data>
   <data name="CategoryOrTweakNameExcludeDriversFromWindowsUpdate" xml:space="preserve">
     <value>從 Windows 更新中排除驅動程式</value>
   </data>
   <data name="CategoryOrTweakDescriptionPreventsWindowsUpdateQualityUpdatesFrom" xml:space="preserve">
-    <value>防止 Windows 更新的品質更新自動推送設備驅動程式。</value>
+    <value>防止 Windows 更新的品質更新自動推送裝置驅動程式。</value>
   </data>
   <data name="CategoryOrTweakNameVisualEffectsPerformance" xml:space="preserve">
-    <value>視覺效果與性能</value>
+    <value>視覺效果與效能</value>
   </data>
   <data name="CategoryOrTweakDescriptionOptimizeVisualEffectsForBetterPerformance" xml:space="preserve">
-    <value>最佳化視覺效果以提升性能和回應速度</value>
+    <value>最佳化視覺效果以提升效能和回應速度</value>
   </data>
   <data name="CategoryOrTweakNameDisableWindowAnimations" xml:space="preserve">
     <value>停用視窗動畫</value>
   </data>
   <data name="CategoryOrTweakDescriptionDisablesWindowAnimationsForFasterUI" xml:space="preserve">
-    <value>停用視窗動畫以加快介面回應并降低資源使用</value>
+    <value>停用視窗動畫以加快介面回應並降低資源使用</value>
   </data>
   <data name="CategoryOrTweakNameDisableWindowTransparency" xml:space="preserve">
     <value>停用視窗透明度</value>
   </data>
   <data name="CategoryOrTweakDescriptionDisablesWindowTransparencyEffectsToImprove" xml:space="preserve">
-    <value>停用視窗透明效果以提高性能</value>
+    <value>停用視窗透明效果以提高效能</value>
   </data>
   <data name="CategoryOrTweakNameOptimizeForPerformance" xml:space="preserve">
-    <value>最佳化性能</value>
+    <value>最佳化效能</value>
   </data>
   <data name="CategoryOrTweakDescriptionSetsVisualEffectsToAdjustFor" xml:space="preserve">
-    <value>將視覺效果設定為「調整以獲得最佳性能」模式</value>
+    <value>將視覺效果設定為「調整以獲得最佳效能」模式</value>
   </data>
   <data name="RegistryTweakApplied" xml:space="preserve">
     <value>登錄檔調整已套用。</value>
@@ -369,7 +369,7 @@
   <data name="TweakApplicationFailedMessage" xml:space="preserve">
     <value>套用調整失敗：{0}
 
-這可能是由于權限不足或系統限制造成的。</value>
+這可能是由於權限不足或系統限制造成的。</value>
   </data>
   <data name="TweakError" xml:space="preserve">
     <value>調整錯誤</value>
@@ -414,7 +414,7 @@ TweakHub 會恢復捕獲的原始值。</value>
     <value>套用所有推薦的最佳化</value>
   </data>
   <data name="ApplyAllRecommendedMessage" xml:space="preserve">
-    <value>將套用性能與最高隱私設定以及 Windows 更新安全模式。其中包含可能停用 Windows 功能或設備集成的高影響隱私策略。SysMain、預讀取和全螢幕最佳化保持不變，因為停用它們可能降低性能；低延遲網路預設由你自行決定是否套用。
+    <value>將套用效能與最高隱私設定以及 Windows 更新安全模式。其中包含可能停用 Windows 功能或裝置集成的高影響隱私策略。SysMain、預讀取和全螢幕最佳化保持不變，因為停用它們可能降低效能；低延遲網路預設由你自行決定是否套用。
 
 套用更改前會自動建立備份。</value>
   </data>
@@ -439,7 +439,7 @@ TweakHub 會恢復捕獲的原始值。</value>
   <data name="CreateRestorePointMessage" xml:space="preserve">
     <value>這將靜默建立一個名為 'TweakHub - Pre Tweaks' 的系統還原點。
 
-建立可能需要一分鐘，并且需要管理員權限。</value>
+建立可能需要一分鐘，並且需要系統管理員權限。</value>
   </data>
   <data name="CreateRestorePoint" xml:space="preserve">
     <value>建立還原點</value>
@@ -463,7 +463,7 @@ TweakHub 會恢復捕獲的原始值。</value>
     <value>恢復所有更改</value>
   </data>
   <data name="BulkElevateMessage" xml:space="preserve">
-    <value>{0} 項更改可能需要管理員權限，每項都會彈出 UAC 確認。TweakHub 可以以管理員身份重新啟動，只需一次 UAC 確認：之后請再次點擊該按鈕。也可以繼續并逐個確認。</value>
+    <value>{0} 項更改可能需要系統管理員權限，每項都會彈出 UAC 確認。TweakHub 可以以系統管理員身份重新啟動，只需一次 UAC 確認：之後請再次點擊該按鈕。也可以繼續並逐個確認。</value>
   </data>
   <data name="RestoreAllMessage" xml:space="preserve">
     <value>這將嘗試將所有登錄檔調整恢復到原始值。</value>
@@ -487,7 +487,7 @@ TweakHub 會恢復捕獲的原始值。</value>
     <value>恢復完成</value>
   </data>
   <data name="WindowsUpdateLegacyBackup" xml:space="preserve">
-    <value>舊的 Windows 更新備份需要手動檢查。請保留 windows-update-backup.json，并將其與此電腦的設定進行比較。準備再次使用預設時，請將該檔案移出 Data 資料夾。</value>
+    <value>舊的 Windows 更新備份需要手動檢查。請保留 windows-update-backup.json，並將其與此電腦的設定進行比較。準備再次使用預設時，請將該檔案移出 Data 資料夾。</value>
   </data>
   <data name="RestoreFailed" xml:space="preserve">
     <value>恢復失敗</value>
@@ -497,7 +497,7 @@ TweakHub 會恢復捕獲的原始值。</value>
   <data name="CategoryOrTweakNameDisableTailoredExperiences" xml:space="preserve"><value>停用定制體驗</value></data>
   <data name="CategoryOrTweakDescriptionDisableTailoredExperiences" xml:space="preserve"><value>阻止 Windows 使用診斷資料個性化建議和優惠。</value></data>
   <data name="CategoryOrTweakNameDisableActivityHistory" xml:space="preserve"><value>停用活動歷史記錄和同步</value></data>
-  <data name="CategoryOrTweakDescriptionDisableActivityHistory" xml:space="preserve"><value>停用 Windows 活動源，并阻止在設備間發布或上傳使用者活動。</value></data>
+  <data name="CategoryOrTweakDescriptionDisableActivityHistory" xml:space="preserve"><value>停用 Windows 活動源，並阻止在裝置間發佈或上傳使用者活動。</value></data>
   <data name="Description" xml:space="preserve">
     <value>說明</value>
   </data>
@@ -520,13 +520,13 @@ TweakHub 會恢復捕獲的原始值。</value>
     <value>自定義或部分套用</value>
   </data>
   <data name="WindowsUpdatePresetDefaultDescription" xml:space="preserve">
-    <value>刪除這些模式管理的策略，恢復更新服務的標準啟動方式并啟用更新任務。</value>
+    <value>刪除這些模式管理的策略，恢復更新服務的標準啟動方式並啟用更新任務。</value>
   </data>
   <data name="WindowsUpdatePresetDisabledDescription" xml:space="preserve">
-    <value>停止并停用 Windows 更新服務和任務，阻止自動更新并清除已下載的更新檔案。</value>
+    <value>停止並停用 Windows 更新服務和任務，阻止自動更新並清除已下載的更新檔案。</value>
   </data>
   <data name="WindowsUpdatePresetSecurityDescription" xml:space="preserve">
-    <value>安全更新不會推遲，但不會自動下載、安裝或重新啟動：Windows 會通知你，由你下載、安裝并重新啟動。排除驅動程式，并將功能更新推遲 365 天。</value>
+    <value>安全更新不會推遲，但不會自動下載、安裝或重新啟動：Windows 會通知你，由你下載、安裝並重新啟動。排除驅動程式，並將功能更新推遲 365 天。</value>
   </data>
   <data name="WindowsUpdateSecurityHomeTitle" xml:space="preserve">
     <value>Windows 家庭版上的安全模式</value>
@@ -536,7 +536,7 @@ TweakHub 會恢復捕獲的原始值。</value>
 
 不可用：將功能更新推遲 365 天。這是 Windows 更新企業版策略，只有專業版、企業版和教育版會遵循，因此家庭版會在 Microsoft 推送時安裝新版 Windows。
 
-已寫入但不保證生效：下載前通知、不自動重新啟動、不從 Windows 更新獲取驅動程式。Microsoft 將這些策略記錄為適用于專業版及更高版本，部分家庭版會忽略它們。如果更新開始自動下載，說明你的版本忽略了這些策略。
+已寫入但不保證生效：下載前通知、不自動重新啟動、不從 Windows 更新獲取驅動程式。Microsoft 將這些策略記錄為適用於專業版及更高版本，部分家庭版會忽略它們。如果更新開始自動下載，說明你的版本忽略了這些策略。
 
 在家庭版上，你仍可在「設定」&gt;「Windows 更新」中暫停更新，最長 5 周。</value>
   </data>
@@ -559,7 +559,7 @@ TweakHub 會恢復捕獲的原始值。</value>
     <value>停用 Windows 更新？</value>
   </data>
   <data name="WindowsUpdateDisableWarning" xml:space="preserve">
-    <value>此模式會停止更新服務、停用相關任務并刪除已下載的更新檔案。在選擇其他模式前不會安裝安全更新。是否繼續？</value>
+    <value>此模式會停止更新服務、停用相關任務並刪除已下載的更新檔案。在選擇其他模式前不會安裝安全更新。是否繼續？</value>
   </data>
   <data name="WindowsUpdateApplying" xml:space="preserve">
     <value>正在套用 Windows 更新模式...</value>
@@ -577,7 +577,7 @@ TweakHub 會恢復捕獲的原始值。</value>
     <value>請重新啟動 Windows 以完成更新模式的套用。</value>
   </data>
   <data name="RestartVerificationTitle" xml:space="preserve">
-    <value>重新啟動后驗證</value>
+    <value>重新啟動後驗證</value>
   </data>
   <data name="RestartVerificationDescription" xml:space="preserve">
     <value>TweakHub 已檢查等待 Windows 重新啟動的更改。</value>
@@ -613,10 +613,10 @@ TweakHub 會恢復捕獲的原始值。</value>
     <value>操作失敗。</value>
   </data>
   <data name="PowerPlanTitle" xml:space="preserve">
-    <value>性能電源計劃</value>
+    <value>效能電源計劃</value>
   </data>
   <data name="PowerPlanDescription" xml:space="preserve">
-    <value>選擇「強制高性能電源計劃」調整要啟用的計劃。自定義計劃（例如匯入的調優計劃）在選擇后即可識別；如果 Windows 高性能計劃已被刪除，TweakHub 會從 Windows 模板重新建立。</value>
+    <value>選擇「強制高效能電源計劃」調整要啟用的計劃。自定義計劃（例如匯入的調優計劃）在選擇後即可識別；如果 Windows 高效能計劃已被刪除，TweakHub 會從 Windows 模板重新建立。</value>
   </data>
   <data name="PowerPlanUse" xml:space="preserve">
     <value>使用此計劃</value>
@@ -628,7 +628,7 @@ TweakHub 會恢復捕獲的原始值。</value>
     <value>{0}（目前）</value>
   </data>
   <data name="PowerPlanRecreateHighPerformance" xml:space="preserve">
-    <value>高性能（Windows，將重新建立）</value>
+    <value>高效能（Windows，將重新建立）</value>
   </data>
   <data name="PowerPlanCurrent" xml:space="preserve">
     <value>目前計劃：{0}</value>
@@ -637,13 +637,13 @@ TweakHub 會恢復捕獲的原始值。</value>
     <value>電源計劃未更改</value>
   </data>
   <data name="PowerPlanApplyFailedMessage" xml:space="preserve">
-    <value>無法啟用或重新建立該計劃。請檢查它是否仍存在于電源選項中，以及是否已接受管理員提示。</value>
+    <value>無法啟用或重新建立該計劃。請檢查它是否仍存在於電源選項中，以及是否已接受系統管理員提示。</value>
   </data>
   <data name="PowerSectionTitle" xml:space="preserve">
     <value>電源計劃</value>
   </data>
   <data name="PowerSectionDescription" xml:space="preserve">
-    <value>編輯電源計劃的每項設定（包括隱藏設定），與其他計劃比較，并管理你的計劃。值透過與 powercfg 相同的 Windows API 寫入。</value>
+    <value>編輯電源計劃的每項設定（包括隱藏設定），與其他計劃比較，並管理你的計劃。值透過與 powercfg 相同的 Windows API 寫入。</value>
   </data>
   <data name="PowerTabEditor" xml:space="preserve">
     <value>設定編輯器</value>
@@ -703,7 +703,7 @@ TweakHub 會恢復捕獲的原始值。</value>
     <value>沒有符合篩選條件的設定。</value>
   </data>
   <data name="PowerNoPending" xml:space="preserve">
-    <value>正在編輯 {0}。只有按「套用」后更改才會生效。</value>
+    <value>正在編輯 {0}。只有按「套用」後更改才會生效。</value>
   </data>
   <data name="PowerPending" xml:space="preserve">
     <value>還有 {0} 項更改未套用</value>
@@ -724,7 +724,7 @@ TweakHub 會恢復捕獲的原始值。</value>
     <value>部分設定未套用</value>
   </data>
   <data name="PowerApplyFailedMessage" xml:space="preserve">
-    <value>即使以管理員身份，Windows 也拒絕了 {0} 個值。
+    <value>即使以系統管理員身份，Windows 也拒絕了 {0} 個值。
 
 {1}</value>
   </data>
@@ -759,7 +759,7 @@ TweakHub 會恢復捕獲的原始值。</value>
     <value>刪除</value>
   </data>
   <data name="PowerDeleteMessage" xml:space="preserve">
-    <value>刪除計劃「{0}」？Windows 無法恢復已刪除的自定義計劃；如果以后可能需要，請先匯出。</value>
+    <value>刪除計劃「{0}」？Windows 無法恢復已刪除的自定義計劃；如果以後可能需要，請先匯出。</value>
   </data>
   <data name="PowerNewName" xml:space="preserve">
     <value>計劃名稱</value>
@@ -783,19 +783,19 @@ TweakHub 會恢復捕獲的原始值。</value>
     <value>減少 Windows 遙測</value>
   </data>
   <data name="CategoryOrTweakDescriptionDisableTelemetry" xml:space="preserve">
-    <value>將診斷資料設為該版本允許的最低級別（家庭版和專業版為「必需」），停用「已連接的使用者體驗和遙測」服務 (DiagTrack)，并停止反饋請求。使用 Windows 預覽體驗版本時需要復原此項。</value>
+    <value>將診斷資料設為該版本允許的最低級別（家庭版和專業版為「必需」），停用「已連接的使用者體驗和遙測」服務 (DiagTrack)，並停止反饋請求。使用 Windows 預覽體驗版本時需要復原此項。</value>
   </data>
   <data name="CategoryOrTweakNameDisableConsumerContent" xml:space="preserve">
     <value>停用推薦內容和自動安裝套用</value>
   </data>
   <data name="CategoryOrTweakDescriptionDisableConsumerContent" xml:space="preserve">
-    <value>阻止 Windows 靜默安裝推廣套用，并關閉提示、「開始」和「設定」中的建議、「開始」推薦以及「完成設備設定」螢幕。</value>
+    <value>阻止 Windows 靜默安裝推廣套用，並關閉提示、「開始」和「設定」中的建議、「開始」推薦以及「完成裝置設定」螢幕。</value>
   </data>
   <data name="CategoryOrTweakNameDisableBingSearch" xml:space="preserve">
     <value>從 Windows 搜尋中移除 Bing 網頁結果</value>
   </data>
   <data name="CategoryOrTweakDescriptionDisableBingSearch" xml:space="preserve">
-    <value>「開始」和工作列搜尋僅顯示本機結果：沒有 Bing 網頁建議和搜尋要點。登出或重新啟動后生效。</value>
+    <value>「開始」和工作列搜尋僅顯示本機結果：沒有 Bing 網頁建議和搜尋要點。登出或重新啟動後生效。</value>
   </data>
   <data name="CategoryOrTweakNameDisableFastStartup" xml:space="preserve">
     <value>停用快速啟動</value>
@@ -807,37 +807,37 @@ TweakHub 會恢復捕獲的原始值。</value>
     <value>在藍屏上顯示詳細資訊</value>
   </data>
   <data name="CategoryOrTweakDescriptionDetailedBsod" xml:space="preserve">
-    <value>系統崩潰后，停止螢幕還會顯示錯誤參數，有助于找出出錯的驅動程式。不更改其他任何設定。</value>
+    <value>系統崩潰後，停止螢幕還會顯示錯誤參數，有助於找出出錯的驅動程式。不更改其他任何設定。</value>
   </data>
   <data name="CategoryOrTweakNameOptimizeNetworkForGaming" xml:space="preserve">
     <value>遊戲低延遲網路預設</value>
   </data>
   <data name="CategoryOrTweakDescriptionOptimizeNetworkForGaming" xml:space="preserve">
-    <value>在所選適配器上，為 Intel 和 Realtek 以太網關閉中斷節流和以太網節能 (EEE、Green Ethernet、超低功耗)，為 Intel Wi-Fi 關閉節能和資料包合并。只更改驅動程式自身聲明的設定，不支援其他適配器。ping 更低、波動更少，CPU 佔用略有增加。下載方向的緩沖膨脹需在路由器上解決 (SQM：fq_codel 或 CAKE)。重新啟動后生效；還原會恢復所有值。</value>
+    <value>在所選介面卡上，為 Intel 和 Realtek 以太網關閉中斷節流和以太網節能 (EEE、Green Ethernet、超低功耗)，為 Intel Wi-Fi 關閉節能和資料包合併。只更改驅動程式自身聲明的設定，不支援其他介面卡。ping 更低、波動更少，CPU 佔用略有增加。下載方向的緩沖膨脹需在路由器上解決 (SQM：fq_codel 或 CAKE)。重新啟動後生效；還原會恢復所有值。</value>
   </data>
   <data name="CategoryOrTweakNameOptimizeFlipModel" xml:space="preserve">
     <value>為獨立翻轉 (Independent Flip) 最佳化呈現</value>
   </data>
   <data name="CategoryOrTweakDescriptionOptimizeFlipModel" xml:space="preserve">
-    <value>獨立翻轉模式會設定硬體加速 GPU 調度以及視窗化遊戲和全螢幕最佳化，并保留其他 DirectX 設定。GPU 調度需要相容的硬體和驅動程式。</value>
+    <value>獨立翻轉模式會設定硬體加速 GPU 調度以及視窗化遊戲和全螢幕最佳化，並保留其他 DirectX 設定。GPU 調度需要相容的硬體和驅動程式。</value>
   </data>
   <data name="CategoryOrTweakNameLimitBackgroundUpdates" xml:space="preserve">
-    <value>限制 Windows 更新的后臺下載</value>
+    <value>限制 Windows 更新的後臺下載</value>
   </data>
   <data name="CategoryOrTweakDescriptionLimitBackgroundUpdates" xml:space="preserve">
-    <value>將更新和套用商店套用的后臺下載限制為可用頻寬的 30%，避免在遊戲或通話時占滿線路、抬高 ping。你自己啟動的下載不受限制。</value>
+    <value>將更新和套用商店套用的後臺下載限制為可用頻寬的 30%，避免在遊戲或通話時占滿線路、抬高 ping。你自己啟動的下載不受限制。</value>
   </data>
   <data name="NetworkPresetUnavailable" xml:space="preserve">
-    <value>此電腦不可用：僅適用于驅動程式聲明了這些設定的 Intel 或 Realtek 以太網以及 Intel Wi-Fi 適配器。檢測到：{0}。</value>
+    <value>此電腦不可用：僅適用於驅動程式聲明了這些設定的 Intel 或 Realtek 以太網以及 Intel Wi-Fi 介面卡。檢測到：{0}。</value>
   </data>
   <data name="NetworkPresetNoAdapters" xml:space="preserve">
-    <value>沒有以太網或 Wi-Fi 適配器</value>
+    <value>沒有以太網或 Wi-Fi 介面卡</value>
   </data>
   <data name="NetworkPresetChooseTitle" xml:space="preserve">
-    <value>選擇網路適配器</value>
+    <value>選擇網路介面卡</value>
   </data>
   <data name="NetworkPresetChooseMessage" xml:space="preserve">
-    <value>將低延遲預設套用到這些適配器。僅列出受支援的適配器；用于遊戲的通常是已連接的有線適配器。</value>
+    <value>將低延遲預設套用到這些介面卡。僅列出受支援的介面卡；用於遊戲的通常是已連接的有線介面卡。</value>
   </data>
   <data name="NetworkAdapterConnected" xml:space="preserve">
     <value>已連接</value>
@@ -846,7 +846,7 @@ TweakHub 會恢復捕獲的原始值。</value>
     <value>被 Windows 復原的調整</value>
   </data>
   <data name="RevertedTweaksMessage" xml:space="preserve">
-    <value>TweakHub 已套用這些調整，但其設定已恢復為之前的值，通常是在 Windows 更新之后：{0}。重新套用會保留原始備份，因此「還原」仍會恢復原始值。</value>
+    <value>TweakHub 已套用這些調整，但其設定已恢復為之前的值，通常是在 Windows 更新之後：{0}。重新套用會保留原始備份，因此「還原」仍會恢復原始值。</value>
   </data>
   <data name="RevertedTweaksReapply" xml:space="preserve">
     <value>重新套用</value>
@@ -864,13 +864,13 @@ TweakHub 會恢復捕獲的原始值。</value>
     <value>謹慎</value>
   </data>
   <data name="RiskSafeHint" xml:space="preserve">
-    <value>風險低：易于復原，不影響穩定性。</value>
+    <value>風險低：易於復原，不影響穩定性。</value>
   </data>
   <data name="RiskCosmeticHint" xml:space="preserve">
     <value>只改變 Windows 的外觀或視覺回應。</value>
   </data>
   <data name="RiskModerateHint" xml:space="preserve">
-    <value>會改變系統行為：請閱讀說明并保留備份。</value>
+    <value>會改變系統行為：請閱讀說明並保留備份。</value>
   </data>
   <data name="RiskCautionHint" xml:space="preserve">
     <value>可能關閉 Windows 功能或保護：僅在確定需要時套用。</value>
@@ -893,8 +893,8 @@ TweakHub 會恢復捕獲的原始值。</value>
   <data name="WindowsBuildUnavailable" xml:space="preserve">
     <value>尚未驗證此 Windows 內部版本的適用性。</value>
   </data>
-  <data name="TogglePresetConflict" xml:space="preserve"><value>請先還原目前的 Windows 更新預設，然后再更改此設定。</value></data>
-  <data name="PresetToggleConflict" xml:space="preserve"><value>請先還原驅動程式或設備元資料的單獨設定，再套用 Windows 更新預設。</value></data>
+  <data name="TogglePresetConflict" xml:space="preserve"><value>請先還原目前的 Windows 更新預設，然後再更改此設定。</value></data>
+  <data name="PresetToggleConflict" xml:space="preserve"><value>請先還原驅動程式或裝置元資料的單獨設定，再套用 Windows 更新預設。</value></data>
   <data name="FullscreenTweakConflict" xml:space="preserve"><value>請先還原另一項全螢幕最佳化設定，再更改此項。</value></data>
   <data name="RegistryBackupRetained" xml:space="preserve"><value>備份仍然可用。無法驗證還原結果。登錄檔值可能已在 TweakHub 之外被更改。</value></data>
   <data name="AiVisibilityConflict" xml:space="preserve"><value>調整目前的設定頁面可見性策略會影響其他頁面。</value></data>
@@ -903,7 +903,7 @@ TweakHub 會恢復捕獲的原始值。</value>
     <value>瀏覽器</value>
   </data>
   <data name="CategoryOrTweakDescriptionBrowsers" xml:space="preserve">
-    <value>適用于 Chrome、Edge、Brave、Vivaldi、Chromium 和 Firefox 的全機策略。瀏覽器隨后會顯示「由你的組織管理」。重新啟動瀏覽器后生效。</value>
+    <value>適用於 Chrome、Edge、Brave、Vivaldi、Chromium 和 Firefox 的全機策略。瀏覽器隨後會顯示「由你的組織管理」。重新啟動瀏覽器後生效。</value>
   </data>
   <data name="CategoryOrTweakNameBrowserPrivacy" xml:space="preserve">
     <value>限制瀏覽器遙測和跟蹤</value>
@@ -912,33 +912,33 @@ TweakHub 會恢復捕獲的原始值。</value>
     <value>關閉 Chrome、Brave、Vivaldi 和 Chromium 的 URL 資料收集、云端拼寫檢查和網路錯誤報告，關閉 Chrome 調查和錯誤頁面建議、Brave 使用情況報告、Edge 診斷資料、推薦和購物助手，以及 Firefox 遙測和研究。在 Chromium 瀏覽器中阻止第三方 Cookie，這可能導致部分登入和嵌入內容無法使用。在未由組織管理的電腦上，Chrome 會忽略使用情況報告設定。</value>
   </data>
   <data name="CategoryOrTweakNameBrowserNoBackground" xml:space="preserve">
-    <value>阻止瀏覽器在后臺執行</value>
+    <value>阻止瀏覽器在後臺執行</value>
   </data>
   <data name="CategoryOrTweakDescriptionBrowserNoBackground" xml:space="preserve">
-    <value>Chrome、Edge、Brave、Vivaldi 和 Chromium 在關閉最后一個視窗后停止執行，Edge 不再在登入時預載入，非活動標簽頁會進入休眠以節省記憶體（Edge 睡眠標簽頁，Chrome、Brave 和 Vivaldi 的記憶體節省程式）。</value>
+    <value>Chrome、Edge、Brave、Vivaldi 和 Chromium 在關閉最後一個視窗後停止執行，Edge 不再在登入時預載入，非活動分頁頁會進入休眠以節省記憶體（Edge 睡眠分頁頁，Chrome、Brave 和 Vivaldi 的記憶體節省程式）。</value>
   </data>
   <data name="CategoryOrTweakNameBrowserSecurity" xml:space="preserve">
     <value>加強瀏覽器安全</value>
   </data>
   <data name="CategoryOrTweakDescriptionBrowserSecurity" xml:space="preserve">
-    <value>Chrome、Edge、Brave、Vivaldi 和 Chromium 在 DNS 提供商支援時使用 DNS over HTTPS，并阻止其他程式在瀏覽器商店之外安裝的擴展。Chrome、Brave、Vivaldi 和 Chromium 還會將頁面升級到 HTTPS；Chrome 會提示密碼泄露，Edge 保持域名拼寫錯誤檢查開啟。</value>
+    <value>Chrome、Edge、Brave、Vivaldi 和 Chromium 在 DNS 提供商支援時使用 DNS over HTTPS，並阻止其他程式在瀏覽器商店之外安裝的擴充。Chrome、Brave、Vivaldi 和 Chromium 還會將頁面升級到 HTTPS；Chrome 會提示密碼泄露，Edge 保持域名拼寫錯誤檢查開啟。</value>
   </data>
-  <data name="ShowExplorerExtensions" xml:space="preserve"><value>顯示檔案擴展名</value></data>
-  <data name="ShowExplorerExtensionsDescription" xml:space="preserve"><value>在檔案資源管理器中顯示已知檔案類型的擴展名。</value></data>
+  <data name="ShowExplorerExtensions" xml:space="preserve"><value>顯示檔案擴充名</value></data>
+  <data name="ShowExplorerExtensionsDescription" xml:space="preserve"><value>在檔案資源管理器中顯示已知檔案類型的擴充名。</value></data>
   <data name="HideExplorerHistory" xml:space="preserve"><value>隱藏最近和常用的項目</value></data>
   <data name="HideExplorerHistoryDescription" xml:space="preserve"><value>在檔案資源管理器主頁中隱藏最近使用的檔案和常用資料夾。</value></data>
   <data name="CategoryOrTweakNameNvidiaContiguousMemory" xml:space="preserve">
     <value>NVIDIA - 連續系統記憶體</value>
   </data>
   <data name="CategoryOrTweakDescriptionNvidiaContiguousMemory" xml:space="preserve">
-    <value>請求 NVIDIA 驅動程式優先使用連續的系統記憶體塊。實際效果取決于驅動程式版本。</value>
+    <value>請求 NVIDIA 驅動程式優先使用連續的系統記憶體塊。實際效果取決於驅動程式版本。</value>
   </data>
   <data name="NvidiaContiguousMemoryUnavailable" xml:space="preserve">
     <value>未檢測到使用 NVIDIA 顯示驅動程式的 NVIDIA GPU。</value>
   </data>
-  <data name="DetailMinimumProcessorState" xml:space="preserve"><value>即使負載較低，較高的最低處理器性能狀態也可能增大風扇噪聲。保留此設定前，請比較日常任務中的溫度和性能。</value></data>
-  <data name="DetailWindowsSearch" xml:space="preserve"><value>搜尋檔案及其內容可能需要更長時間。經典版 Outlook 等使用 Windows 索引的套用也可能更慢。如果索引佔用資源過多，可以在 Windows 設定中縮小索引范圍。</value></data>
-  <data name="DetailHibernation" xml:space="preserve"><value>筆記本電腦在電池耗盡前將無法把會話儲存到磁碟。如果需要利用休眠恢復工作，請保留休眠功能。</value></data>
+  <data name="DetailMinimumProcessorState" xml:space="preserve"><value>即使負載較低，較高的最低處理器效能狀態也可能增大風扇噪聲。保留此設定前，請比較日常任務中的溫度和效能。</value></data>
+  <data name="DetailWindowsSearch" xml:space="preserve"><value>搜尋檔案及其內容可能需要更長時間。經典版 Outlook 等使用 Windows 索引的套用也可能更慢。如果索引佔用資源過多，可以在 Windows 設定中縮小索引範圍。</value></data>
+  <data name="DetailHibernation" xml:space="preserve"><value>筆記型電腦在電池耗盡前將無法把會話儲存到磁碟。如果需要利用休眠恢復工作，請保留休眠功能。</value></data>
   <data name="DetailRestartWindows" xml:space="preserve"><value>請重新啟動 Windows 以完成驗證。</value></data>
   <data name="DetailNoRestart" xml:space="preserve"><value>無需重新啟動。</value></data>
   <data name="DetailMicrosoftDocumentation" xml:space="preserve"><value>Microsoft 文檔</value></data>
@@ -948,12 +948,12 @@ TweakHub 會恢復捕獲的原始值。</value>
   <data name="AdvertisingPrivacyWillApply" xml:space="preserve"><value>將套用</value></data>
   <data name="AdvertisingPrivacyPartiallyActive" xml:space="preserve"><value>已生效：{0} 項，將套用：{1} 項</value></data>
   <data name="AdvertisingPrivacyApplyFailed" xml:space="preserve"><value>TweakHub 未能完成此預設。請重新開啟預覽以檢查目前設定。</value></data>
-  <data name="TweakOperationBusy" xml:space="preserve"><value>另一項操作正在進行。請等待操作完成后重試。</value></data>
-  <data name="TweakVerificationFailed" xml:space="preserve"><value>TweakHub 無法驗證所請求的狀態。請重新整理并檢查目前狀態后重試。</value></data>
-  <data name="RegistryChangedBeforeApply" xml:space="preserve"><value>登錄檔值在準備過程中發生了變化。請重新整理預覽后重試。</value></data>
+  <data name="TweakOperationBusy" xml:space="preserve"><value>另一項操作正在進行。請等待操作完成後重試。</value></data>
+  <data name="TweakVerificationFailed" xml:space="preserve"><value>TweakHub 無法驗證所請求的狀態。請重新整理並檢查目前狀態後重試。</value></data>
+  <data name="RegistryChangedBeforeApply" xml:space="preserve"><value>登錄檔值在準備過程中發生了變化。請重新整理預覽後重試。</value></data>
   <data name="TweakStateActive" xml:space="preserve"><value>已啟用</value></data>
   <data name="TweakStateApplying" xml:space="preserve"><value>正在套用更改…</value></data>
   <data name="TweakStateFailed" xml:space="preserve"><value>上次更改失敗</value></data>
   <data name="TweakStateRestartPending" xml:space="preserve"><value>等待重新啟動 Windows</value></data>
-  <data name="NetworkPresetNoSupportedAdapters" xml:space="preserve"><value>所選網路卡均不支援此預設。請檢查網路卡選擇后重試。</value></data>
+  <data name="NetworkPresetNoSupportedAdapters" xml:space="preserve"><value>所選網路卡均不支援此預設。請檢查網路卡選擇後重試。</value></data>
 </root>
