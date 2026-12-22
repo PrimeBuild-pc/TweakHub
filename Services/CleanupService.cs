@@ -255,7 +255,7 @@ internal sealed partial class CleanupService
             _ when clean && status == CleanupActionStatus.Completed && !verified => "ComponentVerificationFailed",
             _ => null
         };
-        var originalOutput = ComponentVerification().Replace(result.Output, string.Empty);
+        var originalOutput = DismProgress().Replace(ComponentVerification().Replace(result.Output, string.Empty), string.Empty);
         var output = string.Join(Environment.NewLine, new[] { originalOutput, result.Error }.Where(value => value.Length > 0)).Trim();
         if (status == CleanupActionStatus.Completed && (!clean || verified))
         {
@@ -277,6 +277,10 @@ internal sealed partial class CleanupService
     [GeneratedRegex(@"^[ \t]*Number of Reclaimable Packages[ \t]*:[ \t]*([0-9]+)[ \t]*\r?$",
         RegexOptions.Multiline | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex DismPackages();
+
+    // Redirected, DISM prints every step of its progress bar on a new line: "[=====   49.1%   ]".
+    [GeneratedRegex(@"^[ \t]*\[[= ]*[0-9.]+%[= ]*\][ \t]*[\r\n]*", RegexOptions.Multiline | RegexOptions.CultureInvariant)]
+    private static partial Regex DismProgress();
 
     [GeneratedRegex(@"^TWEAKHUB_VERIFY_EXIT=(-?[0-9]+)\r?$", RegexOptions.Multiline | RegexOptions.CultureInvariant)]
     private static partial Regex ComponentVerification();
