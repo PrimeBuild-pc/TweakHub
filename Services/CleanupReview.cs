@@ -203,7 +203,7 @@ internal sealed partial class CleanupScanner
 
     /// <summary>Recycles the chosen copies while holding one that stays, so a group can never lose every copy.</summary>
     internal static CleanupResult RecycleDuplicates(IReadOnlyList<CleanupFile> copies, IReadOnlyList<CleanupFile> chosen,
-        IReadOnlyList<string> roots, Func<string, bool>? recycle = null)
+        IReadOnlyList<string> roots, Func<string, Func<bool>, bool>? recycle = null)
     {
         var counts = new CleanupCounts();
         SafeFileHandle? keeper = null;
@@ -230,7 +230,7 @@ internal sealed partial class CleanupScanner
 
     /// <summary>Sends unchanged files under the roots to the Recycle Bin. Nothing is ever deleted outright.</summary>
     internal static CleanupResult Recycle(IEnumerable<CleanupFile> files, IReadOnlyList<string> roots,
-        Func<string, bool>? recycle = null)
+        Func<string, Func<bool>, bool>? recycle = null)
     {
         var counts = new CleanupCounts();
         foreach (var file in files)
@@ -240,12 +240,22 @@ internal sealed partial class CleanupScanner
                 if (!roots.Any(root => root.Length > 0 && CleanupFiles.IsWithin(root, file.Path)))
                     throw new CleanupPathException(CleanupReason.Unsafe);
                 using var ancestors = CleanupFiles.LockPath(Path.GetDirectoryName(file.Path)!);
-                if (CleanupFiles.Stamp(file.Path) != file.Stamp) throw new CleanupPathException(CleanupReason.Changed);
-                if ((recycle ?? RecycleBin.Send)(file.Path))
+                // Held until the shell is done: no writes, and renaming stays possible for the move to the bin.
+                using var held = CleanupFiles.Hold(file, FileShare.Read | FileShare.Delete);
+                var replaced = false;
+                // Asked again as the shell is about to move it, since the path could name another file by then.
+                bool StillSame()
+                {
+                    try { replaced = CleanupFiles.Stamp(file.Path) != file.Stamp; }
+                    catch (CleanupPathException) { replaced = true; }
+                    return !replaced;
+                }
+                if ((recycle ?? RecycleBin.Send)(file.Path, StillSame))
                 {
                     counts.Completed++;
                     counts.Bytes += file.Stamp.Length;
                 }
+                else if (replaced) counts.Skip(CleanupReason.Changed);
                 else counts.Failed++;
             }
             catch (CleanupPathException ex) { counts.Record(ex); }

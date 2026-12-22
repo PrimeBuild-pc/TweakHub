@@ -316,6 +316,25 @@ public class CleanupTests
     }
 
     [Test]
+    public void RecycleRefusesAFileReplacedAfterTheCheck()
+    {
+        var file = Candidate(CreateAged(Root, "picked.txt"));
+        // Outside the folders the cleanup keeps locked, which block renames within them.
+        var elsewhere = Directory.CreateDirectory(Path.Combine(_sandbox.FullName, "elsewhere")).FullName;
+
+        var result = CleanupScanner.Recycle([file], [Root], (path, stillSame) =>
+        {
+            Assert.That(() => File.WriteAllText(path, "other"), Throws.InstanceOf<IOException>());
+            File.Move(path, Path.Combine(elsewhere, "moved.txt"));
+            File.WriteAllText(path, "replacement");
+            return stillSame();
+        });
+
+        Assert.That(result.Counts.Completed, Is.Zero);
+        Assert.That(result.Counts.Skipped.GetValueOrDefault(CleanupReason.Changed), Is.EqualTo(1));
+    }
+
+    [Test]
     public void RecycleSkipsChangedFilesAndFilesOutsideTheRoots()
     {
         var changed = Candidate(CreateAged(Root, "changed.txt"));
@@ -324,7 +343,7 @@ public class CleanupTests
         File.WriteAllText(changed.Path, "new content");
         var sent = new List<string>();
 
-        var result = CleanupScanner.Recycle([changed, outside], [Root], path => { sent.Add(path); return true; });
+        var result = CleanupScanner.Recycle([changed, outside], [Root], (path, _) => { sent.Add(path); return true; });
 
         Assert.Multiple(() =>
         {
@@ -338,7 +357,7 @@ public class CleanupTests
     public void DuplicateRemovalAlwaysLeavesOneCopy()
     {
         var copies = new[] { "a.txt", "b.txt", "c.txt" }.Select(name => Candidate(CreateAged(Root, name))).ToArray();
-        bool Delete(string path) { File.Delete(path); return true; }
+        bool Delete(string path, Func<bool> _) { File.Delete(path); return true; }
 
         var all = CleanupScanner.RecycleDuplicates(copies, copies, [Root], Delete);
         Assert.That(all.Detail, Is.EqualTo("KeepOneCopy"));
@@ -486,7 +505,10 @@ public class CleanupTests
         if (Environment.GetEnvironmentVariable("CI") is null) Assert.Ignore("Writes to the real Recycle Bin: CI only.");
         var file = CreateAged(Root, "recycled.txt");
 
-        Assert.That(RecycleBin.Send(file), Is.True);
+        Assert.That(RecycleBin.Send(file, () => false), Is.False);
+        Assert.That(File.Exists(file), Is.True);
+        // The whole path, so the shell is seen to move a file that is held open.
+        Assert.That(CleanupScanner.Recycle([Candidate(file)], [Root]).Counts.Completed, Is.EqualTo(1));
         Assert.That(File.Exists(file), Is.False);
     }
 

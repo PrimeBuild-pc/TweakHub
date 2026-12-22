@@ -11,7 +11,7 @@ internal static class RecycleBin
     // Silent, no confirmation, allow undo, no error UI, recycle on delete, stop at the first error.
     private const uint Flags = 0x4 | 0x10 | 0x40 | 0x400 | 0x80000 | 0x100000;
 
-    internal static bool Send(string path)
+    internal static bool Send(string path, Func<bool>? stillSame = null)
     {
         var sent = false;
         // The shell's file operations need a single-threaded apartment.
@@ -24,7 +24,7 @@ internal static class RecycleBin
                 var files = (IFileOperation)operation!;
                 var id = typeof(IShellItem).GUID;
                 SHCreateItemFromParsingName(path, IntPtr.Zero, ref id, out var item);
-                var sink = new Sink();
+                var sink = new Sink(stillSame);
                 files.SetOperationFlags(Flags);
                 files.DeleteItem(item, sink);
                 files.PerformOperations();
@@ -44,13 +44,13 @@ internal static class RecycleBin
         return sent;
     }
 
-    private sealed class Sink : IFileOperationProgressSink
+    private sealed class Sink(Func<bool>? stillSame) : IFileOperationProgressSink
     {
         private const uint RecycleIfPossible = 0x80;
         public bool Recycled { get; private set; }
 
         public int PreDeleteItem(uint flags, IShellItem item) =>
-            (flags & RecycleIfPossible) != 0 ? 0 : unchecked((int)0x80004004); // E_ABORT
+            (flags & RecycleIfPossible) != 0 && stillSame?.Invoke() != false ? 0 : unchecked((int)0x80004004); // E_ABORT
 
         public int PostDeleteItem(uint flags, IShellItem item, int result, IShellItem? inRecycleBin)
         {

@@ -180,10 +180,13 @@ internal static class CleanupFiles
         return ReadStamp(handle, Read<BasicInformation>(handle, FileBasicInfo));
     }
 
-    /// <summary>Keeps an unchanged file from being written, renamed or deleted while the handle is open.</summary>
-    internal static SafeFileHandle Hold(CleanupFile item)
+    /// <summary>
+    /// Keeps an unchanged file from being written while the handle is open, and from being renamed or deleted
+    /// unless <paramref name="share"/> allows it.
+    /// </summary>
+    internal static SafeFileHandle Hold(CleanupFile item, FileShare share = FileShare.Read)
     {
-        var handle = Open(item.Path, ReadAttributes | GenericRead, FileShare.Read);
+        var handle = Open(item.Path, ReadAttributes | GenericRead, share);
         try
         {
             if (ReadStamp(handle, Read<BasicInformation>(handle, FileBasicInfo)) != item.Stamp)
