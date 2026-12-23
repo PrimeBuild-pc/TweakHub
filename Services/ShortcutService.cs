@@ -84,6 +84,8 @@ public sealed class ShortcutService
             new ExternalTool { Name = "Everything", Description = L.Get("Tools:DescriptionFastLocalFileAndFolderSearch"), Category = "System Utilities", WingetId = "voidtools.Everything" },
             new ExternalTool { Name = "rustyfiles", Description = L.Get("Tools:DescriptionRustyfiles"), Category = "System Utilities", DownloadUrl = "https://github.com/gelenmedya/rustyfiles/releases" },
             new ExternalTool { Name = "WizTree", Description = L.Get("Tools:DescriptionFastVisualDiskSpaceAnalyzer"), Category = "System Utilities", WingetId = "AntibodySoftware.WizTree" },
+            new ExternalTool { Name = "TreeSize Free", Description = L.Get("Tools:DescriptionTreeSizeFree"), Category = "System Utilities", WingetId = "JAMSoftware.TreeSize.Free" },
+            new ExternalTool { Name = "Revo Uninstaller", Description = L.Get("Tools:DescriptionRevoUninstaller"), Category = "System Utilities", WingetId = "RevoUninstaller.RevoUninstaller" },
             new ExternalTool { Name = "scrcpy", Description = L.Get("Tools:DescriptionScrcpy"), Category = "System Utilities", WingetId = "Genymobile.scrcpy" },
 
             // CPU and memory

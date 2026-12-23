@@ -8,13 +8,23 @@ internal sealed record CleanupFile(string Path, CleanupFileStamp Stamp);
 internal readonly record struct CleanupFileStamp(ulong Volume, ulong IdLow, ulong IdHigh, long Created,
     long Modified, long Changed, long Length);
 
-internal enum CleanupReason { Missing, Inaccessible, Unsafe, RecentOrProtected, Locked, Changed, Unexpected }
+internal enum CleanupReason { Missing, Inaccessible, Unsafe, RecentOrProtected, Locked, Changed, NoRoomInBin, Unexpected }
 
 internal sealed class CleanupCounts
 {
     public int Completed { get; set; }
     public Dictionary<CleanupReason, int> Skipped { get; } = [];
     public int Failed { get; set; }
+    public long Bytes { get; set; }
+
+    public void Add(CleanupCounts other)
+    {
+        Completed += other.Completed;
+        Failed += other.Failed;
+        Bytes += other.Bytes;
+        foreach (var (reason, count) in other.Skipped)
+            Skipped[reason] = Skipped.GetValueOrDefault(reason) + count;
+    }
 
     public void Skip(CleanupReason reason) => Skipped[reason] = Skipped.GetValueOrDefault(reason) + 1;
     public void Record(CleanupPathException exception)
@@ -34,6 +44,7 @@ internal static class CleanupFiles
     private const uint ReadAttributes = 0x80;
     private const uint ListDirectory = 0x1;
     private const uint DeleteAccess = 0x10000;
+    private const uint GenericRead = 0x80000000;
     private const uint OpenExisting = 3;
     private const uint NoFollow = 0x00200000;
     private const uint BackupSemantics = 0x02000000;
@@ -52,8 +63,9 @@ internal static class CleanupFiles
         ".log", ".etl", ".evtx", ".dmp", ".mdmp", ".hdmp", ".wer", ".blg", ".pml", ".trace"
     };
 
+    /// <param name="include">Asked for every entry before it is opened; false drops a file or a whole folder.</param>
     internal static IReadOnlyList<CleanupFile> Scan(string root, DateTime cutoff, CleanupCounts counts,
-        CancellationToken token)
+        CancellationToken token, Func<FileSystemInfo, bool>? include = null)
     {
         var candidates = new List<CleanupFile>();
         try
@@ -68,9 +80,13 @@ internal static class CleanupFiles
         {
             try
             {
-                foreach (var entry in Directory.EnumerateFileSystemEntries(directory))
+                // The default options would silently skip hidden and system entries instead of counting them.
+                var options = new EnumerationOptions { AttributesToSkip = 0, IgnoreInaccessible = false };
+                foreach (var info in new DirectoryInfo(directory).EnumerateFileSystemInfos("*", options))
                 {
                     token.ThrowIfCancellationRequested();
+                    var entry = info.FullName;
+                    if (include?.Invoke(info) == false) continue;
                     try
                     {
                         using var handle = Open(entry, ReadAttributes, FileShare.Read);
@@ -125,6 +141,7 @@ internal static class CleanupFiles
                         if (!SetFileInformationByHandle(handle, FileDispositionInfo, ref delete, sizeof(byte)))
                             throw MapError();
                         counts.Completed++;
+                        counts.Bytes += item.Stamp.Length;
                     }
                     catch (CleanupPathException ex) { counts.Record(ex); }
                 }
@@ -137,7 +154,7 @@ internal static class CleanupFiles
         return counts;
     }
 
-    private static bool IsWithin(string root, string path)
+    internal static bool IsWithin(string root, string path)
     {
         var relative = Path.GetRelativePath(root, path);
         return !Path.IsPathRooted(relative) && relative != ".." && !relative.StartsWith(@"..\", StringComparison.Ordinal);
@@ -154,6 +171,33 @@ internal static class CleanupFiles
         // Hard links may refer to a file outside the selected root, and cannot be estimated as reclaimed.
         if (standard.LinkCount != 1) throw new CleanupPathException(CleanupReason.Unsafe);
         return new(id.Volume, id.Low, id.High, basic.Created, basic.Modified, basic.Changed, standard.Length);
+    }
+
+    /// <summary>The stamp of an ordinary, single-linked local file, read without touching its content.</summary>
+    internal static CleanupFileStamp Stamp(string path)
+    {
+        using var handle = Open(path, ReadAttributes, FileShare.ReadWrite | FileShare.Delete);
+        return ReadStamp(handle, Read<BasicInformation>(handle, FileBasicInfo));
+    }
+
+    /// <summary>
+    /// Keeps an unchanged file from being written while the handle is open, and from being renamed or deleted
+    /// unless <paramref name="share"/> allows it.
+    /// </summary>
+    internal static SafeFileHandle Hold(CleanupFile item, FileShare share = FileShare.Read)
+    {
+        var handle = Open(item.Path, ReadAttributes | GenericRead, share);
+        try
+        {
+            if (ReadStamp(handle, Read<BasicInformation>(handle, FileBasicInfo)) != item.Stamp)
+                throw new CleanupPathException(CleanupReason.Changed);
+            return handle;
+        }
+        catch
+        {
+            handle.Dispose();
+            throw;
+        }
     }
 
     internal static LockedDirectories LockPath(string path)

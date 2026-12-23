@@ -148,6 +148,14 @@ namespace TweakHub.Views
             Loaded += ExternalToolsPage_Loaded;
         }
 
+        /// <summary>Opens the catalog on one tool, with no other filter hiding it.</summary>
+        internal void ShowTool(string name)
+        {
+            FavoritesOnlyButton.IsChecked = false;
+            InstalledOnlyCheckBox.IsChecked = false;
+            SearchBox.Text = name;
+        }
+
         private async void ExternalToolsPage_Loaded(object sender, RoutedEventArgs e)
         {
             if (ToolsControl.ItemsSource is null)
