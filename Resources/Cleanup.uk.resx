@@ -1,0 +1,230 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Очищення</value></data>
+  <data name="Scan" xml:space="preserve"><value>Швидке сканування</value></data>
+  <data name="CleanSelected" xml:space="preserve"><value>Очистити вибране</value></data>
+  <data name="PreviewCleanup" xml:space="preserve"><value>Попередній перегляд очищення</value></data>
+  <data name="PreviewItems" xml:space="preserve"><value>Елементи, вибрані для видалення</value></data>
+  <data name="Components" xml:space="preserve"><value>Сховище компонентів Windows</value></data>
+  <data name="ComponentHint" xml:space="preserve"><value>Проаналізуйте сховище компонентів окремо. Очищення може тривати довше й одразу видаляє замінені версії компонентів без пільгового періоду запланованого завдання. Потрібне схвалення адміністратора.</value></data>
+  <data name="Analyze" xml:space="preserve"><value>Аналізувати як адміністратор</value></data>
+  <data name="CleanComponents" xml:space="preserve"><value>Очистити компоненти</value></data>
+  <data name="OriginalOutput" xml:space="preserve"><value>Оригінальний вивід DISM</value></data>
+  <data name="ScanCanceled" xml:space="preserve"><value>Сканування скасовано. Щоб очистити, проскануйте знову.</value></data>
+  <data name="AnalyzeAgain" xml:space="preserve"><value>Перед очищенням запустіть новий аналіз компонентів.</value></data>
+  <data name="ConfirmComponents" xml:space="preserve"><value>Запустити очищення компонентів DISM зараз? Замінені версії компонентів буде видалено негайно.</value></data>
+  <data name="Servicing" xml:space="preserve"><value>Очікування завершення DISM…</value></data>
+  <data name="AnalysisResult" xml:space="preserve"><value>Windows рекомендує очищення: {0}. Пакетів, які можна звільнити: {1}.</value></data>
+  <data name="SettingsUnavailable" xml:space="preserve"><value>Windows не змогла відкрити рекомендації з очищення на цьому пристрої.</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Недоступно</value></data>
+  <data name="Reason" xml:space="preserve"><value>{0:N0} {1}</value></data>
+  <data name="Unexpected" xml:space="preserve"><value>Неочікувані або нечитабельні результати.</value></data>
+  <data name="UserTemp" xml:space="preserve"><value>Ваші тимчасові файли</value></data>
+  <data name="UserTempHint" xml:space="preserve"><value>Відомий локальний каталог Temp поточного користувача. Зберігає нещодавні файли та розпізнані діагностичні журнали.</value></data>
+  <data name="WindowsTemp" xml:space="preserve"><value>Тимчасові файли Windows</value></data>
+  <data name="WindowsTempHint" xml:space="preserve"><value>Файли Windows Temp, змінені щонайменше день тому. Враховуються лише доступні в цьому сеансі.</value></data>
+  <data name="DeliveryOptimization" xml:space="preserve"><value>Кеш оптимізації доставки</value></data>
+  <data name="DeliveryOptimizationHint" xml:space="preserve"><value>Завершені незакріплені записи кешу, визначені Windows. Для видалення потрібне схвалення адміністратора.</value></data>
+  <data name="ShaderCache" xml:space="preserve"><value>Кеші шейдерів DirectX та GPU</value></data>
+  <data name="ShaderCacheHint" xml:space="preserve">
+    <value>Файли шейдерів DirectX, AMD, NVIDIA, Intel і Steam.</value>
+  </data>
+  <data name="Completed" xml:space="preserve"><value>Виконано</value></data>
+  <data name="Skipped" xml:space="preserve"><value>Пропущено</value></data>
+  <data name="Failed" xml:space="preserve"><value>Не вдалося</value></data>
+  <data name="RestartRequired" xml:space="preserve"><value>Потрібен перезапуск</value></data>
+  <data name="NoRestart" xml:space="preserve"><value>Перезавантаження не потрібне.</value></data>
+  <data name="Missing" xml:space="preserve"><value>відсутні розташування чи записи</value></data>
+  <data name="Inaccessible" xml:space="preserve"><value>недоступні розташування чи записи</value></data>
+  <data name="Unsafe" xml:space="preserve"><value>пов’язані, перенаправлені чи непідтримувані розташування або записи</value></data>
+  <data name="RecentOrProtected" xml:space="preserve"><value>нещодавні чи захищені записи</value></data>
+  <data name="Locked" xml:space="preserve"><value>розташування чи записи, що використовуються</value></data>
+  <data name="Changed" xml:space="preserve"><value>записи, змінені після попереднього перегляду</value></data>
+  <data name="IdentityChanged" xml:space="preserve"><value>Не вдалося перевірити початкового користувача чи дозволені шляхи. Проскануйте знову.</value></data>
+  <data name="NoPreview" xml:space="preserve"><value>Немає перевірених записів кешу для очищення.</value></data>
+  <data name="ElevationDeclined" xml:space="preserve"><value>Схвалення адміністратора відхилено.</value></data>
+  <data name="CacheFailed" xml:space="preserve"><value>Windows не підтвердила очищення кешу.</value></data>
+  <data name="ServicingBusy" xml:space="preserve"><value>Обслуговування компонентів Windows уже триває.</value></data>
+  <data name="ComponentVerificationFailed" xml:space="preserve"><value>Очищення виконано, але DISM не зміг потім перевірити сховище компонентів. Запустіть аналіз знову, щоб перевірити результат.</value></data>
+  <data name="NoRoomInBin" xml:space="preserve">
+    <value>файли, які не вміщає кошик (вимкнений, заповнений або замалий), залишено на місці</value>
+  </data>
+  <data name="WindowsUpdate" xml:space="preserve">
+    <value>Кеш завантажень Windows Update</value>
+  </data>
+  <data name="WindowsUpdateHint" xml:space="preserve">
+    <value>Інсталятори вже завантажених оновлень. Windows завантажить їх знову, якщо знадобляться.</value>
+  </data>
+  <data name="UpdatePending" xml:space="preserve">
+    <value>Оновлення чекає на перезавантаження. Перезавантажте Windows і проскануйте ще раз.</value>
+  </data>
+  <data name="RecycleBin" xml:space="preserve">
+    <value>Кошик</value>
+  </data>
+  <data name="RecycleBinHint" xml:space="preserve">
+    <value>Файли, які ви видалили раніше. Очищення кошика видаляє їх назавжди.</value>
+  </data>
+  <data name="WindowsOldHint" xml:space="preserve">
+    <value>Ваша попередня інсталяція Windows: це шлях назад до попередньої версії. TweakHub її не видаляє; скористайтеся параметром Windows.</value>
+  </data>
+  <data name="BrowserHint" xml:space="preserve">
+    <value>Лише кеші, що відновлюються. Файли cookie, історія, паролі та розширення не зачіпаються. Уперше сторінки завантажуватимуться трохи повільніше.</value>
+  </data>
+  <data name="BrowserRunning" xml:space="preserve">
+    <value>{0} працює, можливо у фоновому режимі без вікна. Вимкніть фонову роботу та прискорений запуск у його налаштуваннях або завершіть його в диспетчері завдань, а потім проскануйте ще раз, щоб очистити кеш.</value>
+  </data>
+  <data name="StillRunning" xml:space="preserve">
+    <value>Програма досі працює</value>
+  </data>
+  <data name="PackageCacheHint" xml:space="preserve">
+    <value>Завантажені пакети, що відновлюються за потреби. Наступна збірка або встановлення завантажить їх знову.</value>
+  </data>
+  <data name="DockerHint" xml:space="preserve">
+    <value>Лише кеш збірки та непотрібні образи без тегів. Томи, контейнери й образи з тегами зберігаються. Наступна збірка буде повільнішою.</value>
+  </data>
+  <data name="ProjectFolders" xml:space="preserve">
+    <value>Папки збірки у ваших проєктах</value>
+  </data>
+  <data name="ProjectFoldersHint" xml:space="preserve">
+    <value>Папки bin, obj, node_modules і target поруч із файлом проєкту, у яких git нічого не відстежує. Щоб їх відновити, перезберіть або перевстановіть. Дані, які там зберегла ваша програма, також буде видалено.</value>
+  </data>
+  <data name="AgeDays" xml:space="preserve">
+    <value>Вік у днях: {0}</value>
+  </data>
+  <data name="Installers" xml:space="preserve">
+    <value>Інсталятори в «Завантаженнях» і на робочому столі</value>
+  </data>
+  <data name="InstallersHint" xml:space="preserve">
+    <value>Файли встановлення, які вам, можливо, уже не потрібні. Перевірте кожен: його довелося б завантажувати знову.</value>
+  </data>
+  <data name="EvidenceDiscImage" xml:space="preserve">
+    <value>Образ диска</value>
+  </data>
+  <data name="EvidencePackage" xml:space="preserve">
+    <value>Інсталяційний пакет</value>
+  </data>
+  <data name="EvidenceDescription" xml:space="preserve">
+    <value>Файл описує себе як програму встановлення</value>
+  </data>
+  <data name="EvidenceBuilder" xml:space="preserve">
+    <value>Створено інсталятором {0}</value>
+  </data>
+  <data name="EvidenceInstalled" xml:space="preserve">
+    <value>{0} уже встановлено</value>
+  </data>
+  <data name="DuplicateHint" xml:space="preserve">
+    <value>Однакових копій: {0}. Принаймні одна завжди зберігається.</value>
+  </data>
+  <data name="KeepOneCopy" xml:space="preserve">
+    <value>Залиште хоча б одну копію кожного файлу.</value>
+  </data>
+  <data name="OpenSettings" xml:space="preserve">
+    <value>Відкрити параметри Windows</value>
+  </data>
+  <data name="Rescan" xml:space="preserve">
+    <value>Сканувати знову</value>
+  </data>
+  <data name="LegendUsed" xml:space="preserve">
+    <value>Зайнято</value>
+  </data>
+  <data name="LegendFreeable" xml:space="preserve">
+    <value>Можна звільнити</value>
+  </data>
+  <data name="LegendFree" xml:space="preserve">
+    <value>Вільно</value>
+  </data>
+  <data name="GroupSafe" xml:space="preserve">
+    <value>Безпечно видалити</value>
+  </data>
+  <data name="ShaderCardTitle" xml:space="preserve">
+    <value>Ігри гальмують, мерехтять або вилітають після оновлення драйвера чи гри?</value>
+  </data>
+  <data name="ShaderCardText" xml:space="preserve">
+    <value>Перший запуск після цього повільніший, поки кеш створюється заново.</value>
+  </data>
+  <data name="ShaderRebuild" xml:space="preserve">
+    <value>Перебудувати кеш шейдерів</value>
+  </data>
+  <data name="GroupBrowsers" xml:space="preserve">
+    <value>Кеші браузерів</value>
+  </data>
+  <data name="GroupReview" xml:space="preserve">
+    <value>Перевірте самі</value>
+  </data>
+  <data name="ReviewHint" xml:space="preserve">
+    <value>Тут нічого не вибрано заздалегідь. Вибране потрапляє в кошик.</value>
+  </data>
+  <data name="FindDuplicates" xml:space="preserve">
+    <value>Знайти дублікати файлів</value>
+  </data>
+  <data name="GroupDeveloper" xml:space="preserve">
+    <value>Дані розробника</value>
+  </data>
+  <data name="GoDeeper" xml:space="preserve">
+    <value>Копнути глибше</value>
+  </data>
+  <data name="GoDeeperHint" xml:space="preserve">
+    <value>Спеціалізовані інструменти для дослідження диска або видалення програм. Вони відкриваються в розділі зовнішніх інструментів.</value>
+  </data>
+  <data name="ScanFailed" xml:space="preserve">
+    <value>Деякі розташування не вдалося просканувати.</value>
+  </data>
+  <data name="FindingDuplicates" xml:space="preserve">
+    <value>Порівняння файлів…</value>
+  </data>
+  <data name="NoDuplicates" xml:space="preserve">
+    <value>Дублікатів файлів не знайдено.</value>
+  </data>
+  <data name="NothingToClean" xml:space="preserve">
+    <value>Нема чого очищати: {0}</value>
+  </data>
+  <data name="DiskLine" xml:space="preserve">
+    <value>Зайнято {0} · можна звільнити {1} · вільно {2}</value>
+  </data>
+  <data name="Scanning" xml:space="preserve">
+    <value>Сканування…</value>
+  </data>
+  <data name="FreeSentence" xml:space="preserve">
+    <value>Можна звільнити {0}, не втративши нічого важливого</value>
+  </data>
+  <data name="NothingImportant" xml:space="preserve">
+    <value>Зараз немає нічого вагомого для очищення.</value>
+  </data>
+  <data name="CleanSelectedSize" xml:space="preserve">
+    <value>Очистити вибране ({0})</value>
+  </data>
+  <data name="CleaningItem" xml:space="preserve">
+    <value>Очищення: {0}…</value>
+  </data>
+  <data name="ConfirmSummary" xml:space="preserve">
+    <value>Буде видалено назавжди: {0}. Переміщено в кошик: {1}. Файли, змінені після сканування, пропускаються.</value>
+  </data>
+  <data name="ToRecycleBin" xml:space="preserve">
+    <value>у кошик</value>
+  </data>
+  <data name="Permanent" xml:space="preserve">
+    <value>назавжди</value>
+  </data>
+  <data name="ResultFreed" xml:space="preserve">
+    <value>Звільнено місця: {0}</value>
+  </data>
+  <data name="ResultRecycled" xml:space="preserve">
+    <value>Переміщено в кошик: {0}. Очистіть його, щоб звільнити місце.</value>
+  </data>
+  <data name="CouldNotRemove" xml:space="preserve">
+    <value>не вдалося видалити</value>
+  </data>
+  <data name="ResultSkipped" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="ShowFiles" xml:space="preserve">
+    <value>Показати файли ({0})</value>
+  </data>
+  <data name="MoreFiles" xml:space="preserve">
+    <value>і ще файлів: {0}</value>
+  </data>
+</root>

@@ -1,0 +1,230 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Temizlik</value></data>
+  <data name="Scan" xml:space="preserve"><value>Hızlı tarama</value></data>
+  <data name="CleanSelected" xml:space="preserve"><value>Seçilenleri temizle</value></data>
+  <data name="PreviewCleanup" xml:space="preserve"><value>Temizliği önizle</value></data>
+  <data name="PreviewItems" xml:space="preserve"><value>Kaldırılmak üzere seçilen öğeler</value></data>
+  <data name="Components" xml:space="preserve"><value>Windows bileşen deposu</value></data>
+  <data name="ComponentHint" xml:space="preserve"><value>Bileşen deposunu ayrıca analiz edin. Temizlik daha uzun sürebilir ve zamanlanmış görevin bekleme süresi olmadan, yerini yenisi alan bileşen sürümlerini hemen kaldırır. Yönetici onayı gerekir.</value></data>
+  <data name="Analyze" xml:space="preserve"><value>Yönetici olarak analiz et</value></data>
+  <data name="CleanComponents" xml:space="preserve"><value>Bileşenleri temizle</value></data>
+  <data name="OriginalOutput" xml:space="preserve"><value>Özgün DISM çıktısı</value></data>
+  <data name="ScanCanceled" xml:space="preserve"><value>Tarama iptal edildi. Temizlemek için yeni bir tarama çalıştırın.</value></data>
+  <data name="AnalyzeAgain" xml:space="preserve"><value>Temizlemeden önce yeni bir bileşen analizi çalıştırın.</value></data>
+  <data name="ConfirmComponents" xml:space="preserve"><value>DISM bileşen temizliği şimdi çalıştırılsın mı? Yerini yenisi alan bileşen sürümleri hemen kaldırılır.</value></data>
+  <data name="Servicing" xml:space="preserve"><value>DISM'in bitmesi bekleniyor…</value></data>
+  <data name="AnalysisResult" xml:space="preserve"><value>Windows temizlik öneriyor: {0}. Geri kazanılabilir paket sayısı: {1}.</value></data>
+  <data name="SettingsUnavailable" xml:space="preserve"><value>Windows bu cihazda temizlik önerilerini açamadı.</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Kullanılamıyor</value></data>
+  <data name="Reason" xml:space="preserve"><value>{0:N0} {1}</value></data>
+  <data name="Unexpected" xml:space="preserve"><value>Beklenmeyen veya okunamayan sonuçlar.</value></data>
+  <data name="UserTemp" xml:space="preserve"><value>Geçici dosyalarınız</value></data>
+  <data name="UserTempHint" xml:space="preserve"><value>Oturum açmış kullanıcının bilinen yerel Temp klasörü. Yeni dosyaları ve tanınan tanılama günlüklerini korur.</value></data>
+  <data name="WindowsTemp" xml:space="preserve"><value>Windows geçici dosyaları</value></data>
+  <data name="WindowsTempHint" xml:space="preserve"><value>En az bir gün önce değiştirilmiş Windows Temp dosyaları. Yalnızca bu oturumun erişebildiği öğeler dikkate alınır.</value></data>
+  <data name="DeliveryOptimization" xml:space="preserve"><value>Teslim İyileştirme önbelleği</value></data>
+  <data name="DeliveryOptimizationHint" xml:space="preserve"><value>Windows'un belirlediği, tamamlanmış ve sabitlenmemiş önbellek girdileri. Kaldırmak için yönetici onayı gerekir.</value></data>
+  <data name="ShaderCache" xml:space="preserve"><value>DirectX ve GPU gölgelendirici önbellekleri</value></data>
+  <data name="ShaderCacheHint" xml:space="preserve">
+    <value>DirectX, AMD, NVIDIA, Intel ve Steam gölgelendirici dosyaları.</value>
+  </data>
+  <data name="Completed" xml:space="preserve"><value>Tamamlandı</value></data>
+  <data name="Skipped" xml:space="preserve"><value>Atlandı</value></data>
+  <data name="Failed" xml:space="preserve"><value>Başarısız</value></data>
+  <data name="RestartRequired" xml:space="preserve"><value>Yeniden Başlatma Gerekli</value></data>
+  <data name="NoRestart" xml:space="preserve"><value>Yeniden başlatma gerekmiyor.</value></data>
+  <data name="Missing" xml:space="preserve"><value>eksik konumlar veya girdiler</value></data>
+  <data name="Inaccessible" xml:space="preserve"><value>erişilemeyen konumlar veya girdiler</value></data>
+  <data name="Unsafe" xml:space="preserve"><value>bağlantılı, yeniden yönlendirilmiş veya desteklenmeyen konumlar ya da girdiler</value></data>
+  <data name="RecentOrProtected" xml:space="preserve"><value>yeni veya korunan girdiler</value></data>
+  <data name="Locked" xml:space="preserve"><value>kullanımdaki konumlar veya girdiler</value></data>
+  <data name="Changed" xml:space="preserve"><value>önizlemeden sonra değişen girdiler</value></data>
+  <data name="IdentityChanged" xml:space="preserve"><value>Özgün kullanıcı veya izin verilen yollar doğrulanamadı. Yeni bir tarama çalıştırın.</value></data>
+  <data name="NoPreview" xml:space="preserve"><value>Temizlenecek doğrulanmış önbellek girdisi yok.</value></data>
+  <data name="ElevationDeclined" xml:space="preserve"><value>Yönetici onayı reddedildi.</value></data>
+  <data name="CacheFailed" xml:space="preserve"><value>Windows önbellek temizliğini onaylamadı.</value></data>
+  <data name="ServicingBusy" xml:space="preserve"><value>Windows bileşen bakımı zaten sürüyor.</value></data>
+  <data name="ComponentVerificationFailed" xml:space="preserve"><value>Temizlik çalıştı, ancak DISM sonrasında bileşen deposunu doğrulayamadı. Sonucu denetlemek için Analiz'i yeniden çalıştırın.</value></data>
+  <data name="NoRoomInBin" xml:space="preserve">
+    <value>Geri Dönüşüm Kutusu’nun alamadığı dosyalar (kapalı, dolu veya çok küçük) yerinde bırakıldı</value>
+  </data>
+  <data name="WindowsUpdate" xml:space="preserve">
+    <value>Windows Update indirme önbelleği</value>
+  </data>
+  <data name="WindowsUpdateHint" xml:space="preserve">
+    <value>Daha önce indirilen güncelleştirmelerin yükleyicileri. Windows gerekirse yeniden indirir.</value>
+  </data>
+  <data name="UpdatePending" xml:space="preserve">
+    <value>Bir güncelleştirme yeniden başlatma bekliyor. Windows’u yeniden başlatıp tekrar tarayın.</value>
+  </data>
+  <data name="RecycleBin" xml:space="preserve">
+    <value>Geri Dönüşüm Kutusu</value>
+  </data>
+  <data name="RecycleBinHint" xml:space="preserve">
+    <value>Daha önce sildiğiniz dosyalar. Boşaltmak onları kalıcı olarak kaldırır.</value>
+  </data>
+  <data name="WindowsOldHint" xml:space="preserve">
+    <value>Önceki Windows yüklemeniz: eski sürüme dönmenin yolu budur. TweakHub onu silmez; Windows ayarını kullanın.</value>
+  </data>
+  <data name="BrowserHint" xml:space="preserve">
+    <value>Yalnızca yeniden oluşturulabilen önbellekler. Tanımlama bilgileri, geçmiş, parolalar ve uzantılara dokunulmaz. Sayfalar ilk seferde biraz daha yavaş yüklenir.</value>
+  </data>
+  <data name="BrowserRunning" xml:space="preserve">
+    <value>{0} çalışıyor, belki penceresiz olarak arka planda. Ayarlarından arka planda çalışmayı ve başlangıç hızlandırmayı kapatın veya Görev Yöneticisi’nden sonlandırın, ardından önbelleğini temizlemek için yeniden tarayın.</value>
+  </data>
+  <data name="StillRunning" xml:space="preserve">
+    <value>Uygulama hâlâ çalışıyor</value>
+  </data>
+  <data name="PackageCacheHint" xml:space="preserve">
+    <value>İndirilen paketler, gerektiğinde yeniden oluşturulur. Sonraki derleme veya kurulum onları yeniden indirir.</value>
+  </data>
+  <data name="DockerHint" xml:space="preserve">
+    <value>Yalnızca derleme önbelleği ve sahipsiz imajlar. Birimler, kapsayıcılar ve etiketli imajlar korunur. Sonraki derleme daha yavaş olur.</value>
+  </data>
+  <data name="ProjectFolders" xml:space="preserve">
+    <value>Projelerinizdeki derleme klasörleri</value>
+  </data>
+  <data name="ProjectFoldersHint" xml:space="preserve">
+    <value>Bir proje dosyasının yanındaki, git tarafından izlenen hiçbir şey içermeyen bin, obj, node_modules ve target klasörleri. Geri getirmek için yeniden derleyin veya kurun. Programınızın oraya kaydettiği veriler de silinir.</value>
+  </data>
+  <data name="AgeDays" xml:space="preserve">
+    <value>{0} günlük</value>
+  </data>
+  <data name="Installers" xml:space="preserve">
+    <value>İndirilenler ve Masaüstündeki yükleyiciler</value>
+  </data>
+  <data name="InstallersHint" xml:space="preserve">
+    <value>Artık gerekmeyebilecek kurulum dosyaları. Her birini kontrol edin: yeniden indirmeniz gerekir.</value>
+  </data>
+  <data name="EvidenceDiscImage" xml:space="preserve">
+    <value>Disk görüntüsü</value>
+  </data>
+  <data name="EvidencePackage" xml:space="preserve">
+    <value>Kurulum paketi</value>
+  </data>
+  <data name="EvidenceDescription" xml:space="preserve">
+    <value>Dosya kendini bir kurulum programı olarak tanımlıyor</value>
+  </data>
+  <data name="EvidenceBuilder" xml:space="preserve">
+    <value>{0} yükleyicisiyle oluşturulmuş</value>
+  </data>
+  <data name="EvidenceInstalled" xml:space="preserve">
+    <value>{0} zaten yüklü</value>
+  </data>
+  <data name="DuplicateHint" xml:space="preserve">
+    <value>{0} özdeş kopya. En az biri her zaman korunur.</value>
+  </data>
+  <data name="KeepOneCopy" xml:space="preserve">
+    <value>Her dosyanın en az bir kopyasını saklayın.</value>
+  </data>
+  <data name="OpenSettings" xml:space="preserve">
+    <value>Windows ayarlarını aç</value>
+  </data>
+  <data name="Rescan" xml:space="preserve">
+    <value>Yeniden tara</value>
+  </data>
+  <data name="LegendUsed" xml:space="preserve">
+    <value>Kullanılan</value>
+  </data>
+  <data name="LegendFreeable" xml:space="preserve">
+    <value>Boşaltılabilir</value>
+  </data>
+  <data name="LegendFree" xml:space="preserve">
+    <value>Boş</value>
+  </data>
+  <data name="GroupSafe" xml:space="preserve">
+    <value>Güvenle kaldırılabilir</value>
+  </data>
+  <data name="ShaderCardTitle" xml:space="preserve">
+    <value>Sürücü veya oyun güncellemesinden sonra oyunlar takılıyor, titriyor ya da çöküyor mu?</value>
+  </data>
+  <data name="ShaderCardText" xml:space="preserve">
+    <value>Sonraki ilk açılış, önbellek yeniden oluşturulurken daha yavaştır.</value>
+  </data>
+  <data name="ShaderRebuild" xml:space="preserve">
+    <value>Gölgelendirici önbelleğini yeniden oluştur</value>
+  </data>
+  <data name="GroupBrowsers" xml:space="preserve">
+    <value>Tarayıcı önbellekleri</value>
+  </data>
+  <data name="GroupReview" xml:space="preserve">
+    <value>Kendiniz inceleyin</value>
+  </data>
+  <data name="ReviewHint" xml:space="preserve">
+    <value>Burada hiçbir şey önceden seçili değildir. Seçtikleriniz Geri Dönüşüm Kutusu’na gider.</value>
+  </data>
+  <data name="FindDuplicates" xml:space="preserve">
+    <value>Yinelenen dosyaları bul</value>
+  </data>
+  <data name="GroupDeveloper" xml:space="preserve">
+    <value>Geliştirici verileri</value>
+  </data>
+  <data name="GoDeeper" xml:space="preserve">
+    <value>Daha derine in</value>
+  </data>
+  <data name="GoDeeperHint" xml:space="preserve">
+    <value>Diski incelemek veya program kaldırmak için uzman araçlar. Harici Araçlar’da açılır.</value>
+  </data>
+  <data name="ScanFailed" xml:space="preserve">
+    <value>Bazı konumlar taranamadı.</value>
+  </data>
+  <data name="FindingDuplicates" xml:space="preserve">
+    <value>Dosyalar karşılaştırılıyor…</value>
+  </data>
+  <data name="NoDuplicates" xml:space="preserve">
+    <value>Yinelenen dosya bulunamadı.</value>
+  </data>
+  <data name="NothingToClean" xml:space="preserve">
+    <value>Temizlenecek bir şey yok: {0}</value>
+  </data>
+  <data name="DiskLine" xml:space="preserve">
+    <value>{0} kullanılıyor · {1} boşaltılabilir · {2} boş</value>
+  </data>
+  <data name="Scanning" xml:space="preserve">
+    <value>Taranıyor…</value>
+  </data>
+  <data name="FreeSentence" xml:space="preserve">
+    <value>Önemli hiçbir şey kaybetmeden {0} yer açabilirsiniz</value>
+  </data>
+  <data name="NothingImportant" xml:space="preserve">
+    <value>Şu anda temizlenecek kayda değer bir şey yok.</value>
+  </data>
+  <data name="CleanSelectedSize" xml:space="preserve">
+    <value>Seçilenleri temizle ({0})</value>
+  </data>
+  <data name="CleaningItem" xml:space="preserve">
+    <value>{0} temizleniyor…</value>
+  </data>
+  <data name="ConfirmSummary" xml:space="preserve">
+    <value>Kalıcı olarak silinen: {0}. Geri Dönüşüm Kutusu’na taşınan: {1}. Taramadan sonra değişen dosyalar atlanır.</value>
+  </data>
+  <data name="ToRecycleBin" xml:space="preserve">
+    <value>Geri Dönüşüm Kutusu’na</value>
+  </data>
+  <data name="Permanent" xml:space="preserve">
+    <value>kalıcı</value>
+  </data>
+  <data name="ResultFreed" xml:space="preserve">
+    <value>Boşaltılan alan: {0}</value>
+  </data>
+  <data name="ResultRecycled" xml:space="preserve">
+    <value>Geri Dönüşüm Kutusu’na taşınan: {0}. Yer açmak için kutuyu boşaltın.</value>
+  </data>
+  <data name="CouldNotRemove" xml:space="preserve">
+    <value>kaldırılamadı</value>
+  </data>
+  <data name="ResultSkipped" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="ShowFiles" xml:space="preserve">
+    <value>Dosyaları göster ({0})</value>
+  </data>
+  <data name="MoreFiles" xml:space="preserve">
+    <value>ve {0} dosya daha</value>
+  </data>
+</root>

@@ -1,0 +1,447 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Title" xml:space="preserve"><value>修復</value></data>
+  <data name="Description" xml:space="preserve">
+    <value>告訴我們哪裡出了問題。TweakHub 會在不做任何變更的情況下檢查電腦，說明發現的結果並提出修復方法。</value>
+  </data>
+  <data name="Unavailable" xml:space="preserve"><value>不可用（Windows 錯誤 {0}）</value></data>
+  <data name="Session" xml:space="preserve"><value>核心池記錄</value></data>
+  <data name="Start" xml:space="preserve"><value>開始記錄</value></data>
+  <data name="Mark" xml:space="preserve"><value>標記癥狀</value></data>
+  <data name="Stop" xml:space="preserve"><value>結束並評估</value></data>
+  <data name="BeginLoad" xml:space="preserve"><value>開始負載</value></data>
+  <data name="BeginIdle" xml:space="preserve"><value>恢復空閑</value></data>
+  <data name="Baseline" xml:space="preserve"><value>空閑基線</value></data>
+  <data name="Workload" xml:space="preserve"><value>負載</value></data>
+  <data name="Recovery" xml:space="preserve"><value>負載後空閑</value></data>
+  <data name="Symptom" xml:space="preserve"><value>已標記癥狀</value></data>
+  <data name="Coverage" xml:space="preserve"><value>已採集記憶體樣本 {0} / {1}</value></data>
+  <data name="Timeline" xml:space="preserve"><value>記憶體時間線</value></data>
+  <data name="Time" xml:space="preserve"><value>經過時間</value></data>
+  <data name="Phase" xml:space="preserve"><value>階段</value></data>
+  <data name="Nonpaged" xml:space="preserve"><value>非分頁 (MiB)</value></data>
+  <data name="Paged" xml:space="preserve"><value>分頁 (MiB)</value></data>
+  <data name="Available" xml:space="preserve"><value>可用 (MiB)</value></data>
+  <data name="Commit" xml:space="preserve"><value>已提交 (%)</value></data>
+  <data name="NoGrowth" xml:space="preserve"><value>本次記錄未觀察到非分頁池持續增長。</value></data>
+  <data name="SuspectedGrowth" xml:space="preserve"><value>疑似非分頁池增長。池在負載期間多次增加，空閑後仍處於較高水平。原因未知。請使用 PoolMon 比較池標記。</value></data>
+  <data name="Inconclusive" xml:space="preserve"><value>趨勢不明確。請以穩定的空閑基線、相同負載和更長的負載後空閑時間重新測量。</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>未評估趨勢。某個階段時間過短、採樣失敗或採樣中斷。</value></data>
+  <data name="Evidence" xml:space="preserve"><value>空閑基線 {0:N1} MiB · 負載後變化 {1:+0.0;-0.0;0.0} MiB</value></data>
+  <data name="Previous" xml:space="preserve"><value>本次套用會話的上一次記錄（{0:g}）· 池變化 {2:+0.0;-0.0;0.0} MiB。{1}</value></data>
+  <data name="Tools" xml:space="preserve"><value>Microsoft 診斷工具</value></data>
+  <data name="PoolMonGuide" xml:space="preserve"><value> — 比較負載和空閑期間每個標記的字節數、分配及釋放。僅憑標記無法識別驅動程式。</value></data>
+  <data name="RamMapGuide" xml:space="preserve"><value> — 比較相同負載及空閑階段的物理記憶體快照。</value></data>
+  <data name="WprGuide" xml:space="preserve"><value> — 若標記來源不明，請短暫記錄池使用情況，然後在 WPA 中檢查分配堆棧。請在本機保留跟蹤檔案。</value></data>
+  <data name="LinkError" xml:space="preserve"><value>無法開啟 Microsoft 文檔。{0}</value></data>
+  <data name="DeviceTitle" xml:space="preserve"><value>裝置和中斷</value></data>
+  <data name="DeviceStart" xml:space="preserve"><value>開始裝置採集</value></data>
+  <data name="DeviceCapturing" xml:space="preserve"><value>正在採集。請復現問題並標記出現的時刻。</value></data>
+  <data name="DeviceCancelled" xml:space="preserve"><value>採集已取消。</value></data>
+  <data name="DeviceFailed" xml:space="preserve"><value>無法採集。確認 Windows 效能計數器和系統記錄檔可用後重試。</value></data>
+  <data name="DeviceMarked" xml:space="preserve"><value>正在採集 · {0} 個標記</value></data>
+  <data name="DeviceObservation" xml:space="preserve"><value>觀測結果</value></data>
+  <data name="DeviceCoverage" xml:space="preserve"><value>CPU 樣本：{0}/{1} · {2}</value></data>
+  <data name="DeviceEventCount" xml:space="preserve"><value>裝置事件：{0} 條</value></data>
+  <data name="DeviceEventLimit" xml:space="preserve"><value>裝置事件：顯示最近 {0} 條</value></data>
+  <data name="DeviceEventUnavailable" xml:space="preserve"><value>未檢查系統記錄檔</value></data>
+  <data name="DeviceCounters" xml:space="preserve"><value>CPU {0} · DPC 時間 {1}% · 中斷時間 {2}% · 中斷/秒 {3:N0} · 進入佇列的 DPC/秒 {4:N0}</value></data>
+  <data name="DeviceEvent" xml:space="preserve"><value>系統記錄檔 · {0} · 事件 {1}</value></data>
+  <data name="Question" xml:space="preserve">
+    <value>發生了什麼事？</value>
+  </data>
+  <data name="Symptom_Games" xml:space="preserve">
+    <value>遊戲卡頓或延遲</value>
+  </data>
+  <data name="Symptom_Games_Hint" xml:space="preserve">
+    <value>突然掉幀、頓挫或輸入延遲</value>
+  </data>
+  <data name="Symptom_Crashes" xml:space="preserve">
+    <value>當機、閃退或藍白畫面</value>
+  </data>
+  <data name="Symptom_Crashes_Hint" xml:space="preserve">
+    <value>電腦停住、重新啟動或關閉程式</value>
+  </data>
+  <data name="Symptom_Dropouts" xml:space="preserve">
+    <value>裝置斷線</value>
+  </data>
+  <data name="Symptom_Dropouts_Hint" xml:space="preserve">
+    <value>USB、滑鼠、控制器或音訊</value>
+  </data>
+  <data name="Symptom_Slow" xml:space="preserve">
+    <value>電腦很慢或記憶體不足</value>
+  </data>
+  <data name="Symptom_Slow_Hint" xml:space="preserve">
+    <value>所有操作都變久，或隨時間越來越嚴重</value>
+  </data>
+  <data name="Symptom_Broken" xml:space="preserve">
+    <value>Windows 或應用程式行為異常</value>
+  </data>
+  <data name="Symptom_Broken_Hint" xml:space="preserve">
+    <value>檔案損毀、Microsoft Store、開始功能表</value>
+  </data>
+  <data name="Symptom_Network" xml:space="preserve">
+    <value>網際網路或網路問題</value>
+  </data>
+  <data name="Symptom_Network_Hint" xml:space="preserve">
+    <value>無法連線，或網站打不開</value>
+  </data>
+  <data name="Symptom_Update" xml:space="preserve">
+    <value>Windows Update 失敗</value>
+  </data>
+  <data name="Symptom_Update_Hint" xml:space="preserve">
+    <value>更新無法下載或安裝</value>
+  </data>
+  <data name="Symptom_Features" xml:space="preserve">
+    <value>列印、OneDrive 或 Gaming Services</value>
+  </data>
+  <data name="Symptom_Features_Hint" xml:space="preserve">
+    <value>其中一項 Windows 功能停止運作</value>
+  </data>
+  <data name="Symptom_General" xml:space="preserve">
+    <value>不確定：執行一般檢查</value>
+  </data>
+  <data name="Symptom_General_Hint" xml:space="preserve">
+    <value>檢查上面列出的所有項目</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>返回所有問題</value>
+  </data>
+  <data name="Step1" xml:space="preserve">
+    <value>1. 檢查</value>
+  </data>
+  <data name="Step2" xml:space="preserve">
+    <value>2. 發現的結果</value>
+  </data>
+  <data name="Step3" xml:space="preserve">
+    <value>3. 您可以做什麼</value>
+  </data>
+  <data name="Step4" xml:space="preserve">
+    <value>4. 再次檢查</value>
+  </data>
+  <data name="Checking" xml:space="preserve">
+    <value>檢查中。不會變更任何內容。</value>
+  </data>
+  <data name="CheckCancelled" xml:space="preserve">
+    <value>已取消檢查。</value>
+  </data>
+  <data name="CheckAgain" xml:space="preserve">
+    <value>再次檢查</value>
+  </data>
+  <data name="Found" xml:space="preserve">
+    <value>發現的結果</value>
+  </data>
+  <data name="SummaryIssues" xml:space="preserve">
+    <value>需要留意的項目：{0}。</value>
+  </data>
+  <data name="SummaryNone" xml:space="preserve">
+    <value>這些檢查沒有發現問題，但這不代表一定沒有問題。</value>
+  </data>
+  <data name="SummaryNotChecked" xml:space="preserve">
+    <value>未檢查：{0}。</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>依據</value>
+  </data>
+  <data name="LastSeen" xml:space="preserve">
+    <value>記錄次數：{0} · 最近一次 {1:g}</value>
+  </data>
+  <data name="State_NoIssue" xml:space="preserve">
+    <value>未發現問題</value>
+  </data>
+  <data name="State_Suspected" xml:space="preserve">
+    <value>疑似</value>
+  </data>
+  <data name="State_Confirmed" xml:space="preserve">
+    <value>已確認</value>
+  </data>
+  <data name="State_NotChecked" xml:space="preserve">
+    <value>未檢查</value>
+  </data>
+  <data name="Check_BlueScreens" xml:space="preserve">
+    <value>藍白畫面</value>
+  </data>
+  <data name="Check_Shutdowns" xml:space="preserve">
+    <value>非預期關機</value>
+  </data>
+  <data name="Check_Hardware" xml:space="preserve">
+    <value>硬體錯誤 (WHEA)</value>
+  </data>
+  <data name="Check_Display" xml:space="preserve">
+    <value>顯示驅動程式重設</value>
+  </data>
+  <data name="Check_AppCrashes" xml:space="preserve">
+    <value>應用程式當掉</value>
+  </data>
+  <data name="Check_Disks" xml:space="preserve">
+    <value>磁碟健康狀態</value>
+  </data>
+  <data name="Check_Devices" xml:space="preserve">
+    <value>有問題的裝置</value>
+  </data>
+  <data name="Check_Memory" xml:space="preserve">
+    <value>目前的記憶體</value>
+  </data>
+  <data name="Check_PendingRestart" xml:space="preserve">
+    <value>等待重新啟動</value>
+  </data>
+  <data name="Check_FreeSpace" xml:space="preserve">
+    <value>Windows 磁碟機的可用空間</value>
+  </data>
+  <data name="Check_NetworkLink" xml:space="preserve">
+    <value>網路連線</value>
+  </data>
+  <data name="Check_NetworkDns" xml:space="preserve">
+    <value>名稱解析 (DNS)</value>
+  </data>
+  <data name="Check_UpdateHistory" xml:space="preserve">
+    <value>失敗的更新</value>
+  </data>
+  <data name="Check_Services" xml:space="preserve">
+    <value>已停用的 Windows 服務</value>
+  </data>
+  <data name="Find_BlueScreens" xml:space="preserve">
+    <value>Windows 記錄到 {0} 次藍白畫面（最近 {1} 天）。記錄中沒有說明原因。</value>
+  </data>
+  <data name="Find_NoBlueScreens" xml:space="preserve">
+    <value>最近 {0} 天沒有藍白畫面記錄。</value>
+  </data>
+  <data name="Find_Shutdowns" xml:space="preserve">
+    <value>最近 {1} 天的非預期關機：{0} 次。停電、強制關機或當機在此看起來都一樣。</value>
+  </data>
+  <data name="Find_NoShutdowns" xml:space="preserve">
+    <value>最近 {0} 天沒有非預期關機記錄。</value>
+  </data>
+  <data name="Find_Hardware" xml:space="preserve">
+    <value>最近 {1} 天的硬體錯誤事件：{0}。可能來自處理器、記憶體、PCIe 裝置或超頻。</value>
+  </data>
+  <data name="Find_NoHardware" xml:space="preserve">
+    <value>最近 {0} 天沒有硬體錯誤記錄。</value>
+  </data>
+  <data name="Find_Display" xml:space="preserve">
+    <value>顯示驅動程式停止回應並被重設 {0} 次（最近 {1} 天）。</value>
+  </data>
+  <data name="Find_NoDisplay" xml:space="preserve">
+    <value>最近 {0} 天沒有顯示驅動程式重設記錄。</value>
+  </data>
+  <data name="Find_UpdateHistory" xml:space="preserve">
+    <value>最近 {1} 天安裝失敗的更新：{0}。之後的嘗試可能已成功；錯誤代碼列在依據中。</value>
+  </data>
+  <data name="Find_NoUpdateHistory" xml:space="preserve">
+    <value>最近 {0} 天沒有更新安裝失敗的記錄。</value>
+  </data>
+  <data name="Find_LogTruncated" xml:space="preserve">
+    <value>事件記錄太長，無法完整讀取，因此無法排除此問題。</value>
+  </data>
+  <data name="Find_NotChecked" xml:space="preserve">
+    <value>Windows 沒有傳回此資訊（缺少權限、資料無法取得或逾時）。</value>
+  </data>
+  <data name="Find_AppCrashes" xml:space="preserve">
+    <value>最近 {1} 天的應用程式當掉次數：{0}。依據中列出是哪些程式。</value>
+  </data>
+  <data name="Find_NoAppCrashes" xml:space="preserve">
+    <value>最近 {1} 天的應用程式當掉次數：{0}，屬於正常範圍。</value>
+  </data>
+  <data name="Find_DiskUnhealthy" xml:space="preserve">
+    <value>Windows 回報狀況不良的磁碟機：{0}。請先備份檔案再做其他事。</value>
+  </data>
+  <data name="Find_DiskErrors" xml:space="preserve">
+    <value>記錄到磁碟錯誤（最近 {1} 天的事件：{0}，或某磁碟機上有未修正的錯誤）。請檢查纜線並備份。</value>
+  </data>
+  <data name="Find_NoDisks" xml:space="preserve">
+    <value>Windows 回報所有磁碟機狀況良好，最近 {0} 天沒有磁碟錯誤。</value>
+  </data>
+  <data name="Find_NoDisksNoCounters" xml:space="preserve">
+    <value>Windows 回報所有磁碟機狀況良好，最近 {0} 天沒有磁碟錯誤。無法讀取詳細的錯誤計數器。</value>
+  </data>
+  <data name="Find_Devices" xml:space="preserve">
+    <value>被 Windows 標示問題代碼的裝置：{0}。</value>
+  </data>
+  <data name="Find_NoDevices" xml:space="preserve">
+    <value>沒有任何已連接的裝置回報問題。</value>
+  </data>
+  <data name="Find_MemoryFull" xml:space="preserve">
+    <value>記憶體目前幾乎用盡：認可 {0}%，可用 {1} MiB。請關閉程式或錄製增長情況。</value>
+  </data>
+  <data name="Find_PoolLarge" xml:space="preserve">
+    <value>核心記憶體異常龐大（非分頁集區 {0} MiB）。單次讀數無法證明洩漏：請長時間錄製。</value>
+  </data>
+  <data name="Find_NoMemory" xml:space="preserve">
+    <value>記憶體目前還有空間。緩慢增長只能在錄製中看出。</value>
+  </data>
+  <data name="Find_PendingRestart" xml:space="preserve">
+    <value>Windows 正在等待重新啟動以完成安裝或變更。</value>
+  </data>
+  <data name="Find_NoPendingRestart" xml:space="preserve">
+    <value>沒有等待中的重新啟動。</value>
+  </data>
+  <data name="Find_FreeSpace" xml:space="preserve">
+    <value>Windows 磁碟機空間不足：剩 {0} GB（{1}%）。更新與遊戲需要空間。</value>
+  </data>
+  <data name="Find_NoFreeSpace" xml:space="preserve">
+    <value>Windows 磁碟機可用 {0} GB（{1}%）。</value>
+  </data>
+  <data name="Find_NetworkLink" xml:space="preserve">
+    <value>沒有任何網路介面卡連線。請檢查網路線或 Wi-Fi。</value>
+  </data>
+  <data name="Find_NoNetworkLink" xml:space="preserve">
+    <value>已有網路介面卡連線。</value>
+  </data>
+  <data name="Find_NetworkDns" xml:space="preserve">
+    <value>已連線，但無法解析測試名稱。原因可能是 DNS 伺服器、路由器或篩選器。</value>
+  </data>
+  <data name="Find_NoNetworkDns" xml:space="preserve">
+    <value>測試名稱解析正常。</value>
+  </data>
+  <data name="Find_Services" xml:space="preserve">
+    <value>此處需要的服務已停用：{0}。可能是某項調整或其他工具將其關閉。</value>
+  </data>
+  <data name="Find_NoServices" xml:space="preserve">
+    <value>相關的 Windows 服務未被停用。</value>
+  </data>
+  <data name="WhatToDo" xml:space="preserve">
+    <value>您可以做什麼</value>
+  </data>
+  <data name="SafestFirst" xml:space="preserve">
+    <value>最安全的排在前面。在您選擇並確認之前，不會執行任何動作。</value>
+  </data>
+  <data name="Supported" xml:space="preserve">
+    <value>依據發現結果建議</value>
+  </data>
+  <data name="Attempt" xml:space="preserve">
+    <value>僅為嘗試：沒有任何發現指向它</value>
+  </data>
+  <data name="Admin" xml:space="preserve">
+    <value>需要系統管理員</value>
+  </data>
+  <data name="NoAdmin" xml:space="preserve">
+    <value>不需要系統管理員</value>
+  </data>
+  <data name="NeedsRestart" xml:space="preserve">
+    <value>需要重新啟動</value>
+  </data>
+  <data name="Duration" xml:space="preserve">
+    <value>最多 {0} 分鐘</value>
+  </data>
+  <data name="Undo_NothingChanges" xml:space="preserve">
+    <value>本身不做任何變更</value>
+  </data>
+  <data name="Undo_Partly" xml:space="preserve">
+    <value>只能部分復原</value>
+  </data>
+  <data name="Undo_No" xml:space="preserve">
+    <value>無法復原</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>開啟</value>
+  </data>
+  <data name="ShowRecording" xml:space="preserve">
+    <value>顯示錄製結果</value>
+  </data>
+  <data name="Run" xml:space="preserve">
+    <value>執行…</value>
+  </data>
+  <data name="Act_cleanup" xml:space="preserve">
+    <value>釋放空間並清除著色器快取</value>
+  </data>
+  <data name="Act_cleanup_What" xml:space="preserve">
+    <value>開啟「清理」，由您選擇要刪除的項目。重建著色器快取有助改善卡頓。</value>
+  </data>
+  <data name="Act_devices" xml:space="preserve">
+    <value>檢查裝置與驅動程式</value>
+  </data>
+  <data name="Act_devices_What" xml:space="preserve">
+    <value>開啟「裝置」以查看問題代碼、驅動程式與連線。</value>
+  </data>
+  <data name="Act_power" xml:space="preserve">
+    <value>檢查電源設定</value>
+  </data>
+  <data name="Act_power_What" xml:space="preserve">
+    <value>省電功能可能暫停 USB 連接埠或降低時脈。</value>
+  </data>
+  <data name="Act_startup" xml:space="preserve">
+    <value>檢查啟動程式</value>
+  </data>
+  <data name="Act_startup_What" xml:space="preserve">
+    <value>隨 Windows 啟動的程式會占用記憶體與處理器時間。</value>
+  </data>
+  <data name="Act_diagnostics" xml:space="preserve">
+    <value>查看事件歷程</value>
+  </data>
+  <data name="Act_diagnostics_What" xml:space="preserve">
+    <value>開啟工作坊診斷，顯示錯誤時間軸與磁碟詳細資料。</value>
+  </data>
+  <data name="Act_memory" xml:space="preserve">
+    <value>在問題發生時錄製記憶體</value>
+  </data>
+  <data name="Act_memory_What" xml:space="preserve">
+    <value>引導式錄製，顯示核心記憶體是否增長並居高不下。</value>
+  </data>
+  <data name="Act_device" xml:space="preserve">
+    <value>在問題發生時錄製裝置與中斷</value>
+  </data>
+  <data name="Act_device_What" xml:space="preserve">
+    <value>短時間擷取，將您的標記與處理器中斷及裝置事件對齊。</value>
+  </data>
+  <data name="Act_backup" xml:space="preserve">
+    <value>備份檔案並檢查磁碟機</value>
+  </data>
+  <data name="Act_backup_What" xml:space="preserve">
+    <value>先將重要資料複製到其他磁碟機，再測試此磁碟機與纜線。修復和長時間掃描可能加重故障磁碟機的負擔。</value>
+  </data>
+  <data name="Act_restart" xml:space="preserve">
+    <value>重新啟動電腦</value>
+  </data>
+  <data name="Act_restart_What" xml:space="preserve">
+    <value>儲存工作，從開始功能表重新啟動，然後再次檢查。</value>
+  </data>
+  <data name="AfterSuccess" xml:space="preserve">
+    <value>{0} 已順利完成。但這不代表問題已解決：若系統要求請重新啟動，然後再次檢查。</value>
+  </data>
+  <data name="AfterFailure" xml:space="preserve">
+    <value>{0} 未能成功完成。請查看「自動化腳本」中的腳本記錄。</value>
+  </data>
+  <data name="Change" xml:space="preserve">
+    <value>{0}：{1} → {2}</value>
+  </data>
+  <data name="NoChanges" xml:space="preserve">
+    <value>自上次檢查以來，沒有任何結果改變。</value>
+  </data>
+  <data name="Recordings" xml:space="preserve">
+    <value>進階錄製</value>
+  </data>
+  <data name="RecordingsHere" xml:space="preserve">
+    <value>在問題發生時錄製下來</value>
+  </data>
+  <data name="MemoryStep1" xml:space="preserve">
+    <value>步驟 1。在電腦閒置時選取「開始錄製」並等待。</value>
+  </data>
+  <data name="MemoryStep2" xml:space="preserve">
+    <value>步驟 2。選取「開始工作負載」，然後執行會引發問題的操作。</value>
+  </data>
+  <data name="MemoryStep3" xml:space="preserve">
+    <value>步驟 3。關閉該程式，選取「回到閒置」，至少等一分鐘後結束。錄製會在 30 分鐘後或您離開此頁面時自動停止。</value>
+  </data>
+  <data name="Elapsed" xml:space="preserve">
+    <value>{0} · 已經過 {1} · {2:N0} 秒後進行下一步</value>
+  </data>
+  <data name="ElapsedReady" xml:space="preserve">
+    <value>{0} · 已經過 {1} · 可以繼續</value>
+  </data>
+  <data name="DeviceStep1" xml:space="preserve">
+    <value>步驟 1。選取「開始裝置擷取」，約需 20 秒。</value>
+  </data>
+  <data name="DeviceStep2" xml:space="preserve">
+    <value>步驟 2。重現斷線或卡頓，並在發生的瞬間選取「標記症狀」。</value>
+  </data>
+  <data name="DeviceStep3" xml:space="preserve">
+    <value>步驟 3。將您的標記與下方各列比對。每個取樣顯示 DPC 與中斷時間最高的處理器；擷取無法指出造成尖峰的驅動程式。</value>
+  </data>
+  <data name="DeviceElapsed" xml:space="preserve">
+    <value>已經過 {0} · 自動停止，最長 {1}</value>
+  </data>
+</root>

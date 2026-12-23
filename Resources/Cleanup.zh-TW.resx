@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>清理</value></data>
+  <data name="Scan" xml:space="preserve"><value>快速掃描</value></data>
+  <data name="CleanSelected" xml:space="preserve"><value>清理所選項</value></data>
+  <data name="PreviewCleanup" xml:space="preserve"><value>預覽清理</value></data>
+  <data name="PreviewItems" xml:space="preserve"><value>選定要刪除的項目</value></data>
+  <data name="Components" xml:space="preserve"><value>Windows 元件儲存</value></data>
+  <data name="ComponentHint" xml:space="preserve"><value>元件儲存需單獨分析。清理可能耗時較長，並會立即刪除已被取代的元件版本，沒有計劃任務的寬限期。需要系統管理員批准。</value></data>
+  <data name="Analyze" xml:space="preserve"><value>以系統管理員身份分析</value></data>
+  <data name="CleanComponents" xml:space="preserve"><value>清理元件</value></data>
+  <data name="OriginalOutput" xml:space="preserve"><value>DISM 原始輸出</value></data>
+  <data name="ScanCanceled" xml:space="preserve"><value>掃描已取消。請重新掃描後再清理。</value></data>
+  <data name="AnalyzeAgain" xml:space="preserve"><value>清理前請重新分析元件。</value></data>
+  <data name="ConfirmComponents" xml:space="preserve"><value>現在執行 DISM 元件清理嗎？已被取代的元件版本將立即刪除。</value></data>
+  <data name="Servicing" xml:space="preserve"><value>正在等待 DISM 完成…</value></data>
+  <data name="AnalysisResult" xml:space="preserve"><value>Windows 建議清理：{0}。可回收的包數量：{1}。</value></data>
+  <data name="SettingsUnavailable" xml:space="preserve"><value>Windows 無法在此裝置上開啟清理建議。</value></data>
+  <data name="Unknown" xml:space="preserve"><value>不可用</value></data>
+  <data name="Reason" xml:space="preserve"><value>{0:N0} {1}</value></data>
+  <data name="Unexpected" xml:space="preserve"><value>結果異常或無法讀取。</value></data>
+  <data name="UserTemp" xml:space="preserve"><value>你的臨時檔案</value></data>
+  <data name="UserTempHint" xml:space="preserve"><value>目前登入使用者的已知本機 Temp 目錄。保留近期檔案和已識別的診斷記錄檔。</value></data>
+  <data name="WindowsTemp" xml:space="preserve"><value>Windows 臨時檔案</value></data>
+  <data name="WindowsTempHint" xml:space="preserve"><value>最後修改時間至少在一天前的 Windows Temp 檔案。僅包含此會話可訪問的項目。</value></data>
+  <data name="DeliveryOptimization" xml:space="preserve"><value>傳遞最佳化快取</value></data>
+  <data name="DeliveryOptimizationHint" xml:space="preserve"><value>由 Windows 識別的已完成且未固定的快取條目。刪除需要系統管理員批准。</value></data>
+  <data name="ShaderCache" xml:space="preserve"><value>DirectX 和 GPU 著色器快取</value></data>
+  <data name="ShaderCacheHint" xml:space="preserve">
+    <value>DirectX、AMD、NVIDIA、Intel 與 Steam 的著色器檔案。</value>
+  </data>
+  <data name="Completed" xml:space="preserve"><value>已完成</value></data>
+  <data name="Skipped" xml:space="preserve"><value>已跳過</value></data>
+  <data name="Failed" xml:space="preserve"><value>失敗</value></data>
+  <data name="RestartRequired" xml:space="preserve"><value>需要重新啟動</value></data>
+  <data name="NoRestart" xml:space="preserve"><value>無需重新啟動。</value></data>
+  <data name="Missing" xml:space="preserve"><value>不存在的位置或條目</value></data>
+  <data name="Inaccessible" xml:space="preserve"><value>無法訪問的位置或條目</value></data>
+  <data name="Unsafe" xml:space="preserve"><value>連結、重定向或不受支援的位置或條目</value></data>
+  <data name="RecentOrProtected" xml:space="preserve"><value>近期或受保護的條目</value></data>
+  <data name="Locked" xml:space="preserve"><value>正在使用的位置或條目</value></data>
+  <data name="Changed" xml:space="preserve"><value>預覽後已更改的條目</value></data>
+  <data name="IdentityChanged" xml:space="preserve"><value>無法驗證原始使用者或允許的路徑。請重新掃描。</value></data>
+  <data name="NoPreview" xml:space="preserve"><value>沒有可清理的已驗證快取條目。</value></data>
+  <data name="ElevationDeclined" xml:space="preserve"><value>系統管理員批准被拒絕。</value></data>
+  <data name="CacheFailed" xml:space="preserve"><value>Windows 未確認快取清理。</value></data>
+  <data name="ServicingBusy" xml:space="preserve"><value>Windows 元件維護已在進行中。</value></data>
+  <data name="ComponentVerificationFailed" xml:space="preserve"><value>清理已執行，但 DISM 隨後無法驗證元件儲存。請再次分析以檢視結果。</value></data>
+  <data name="NoRoomInBin" xml:space="preserve">
+    <value>資源回收筒容納不下的檔案（已停用、已滿或太小），保留在原處</value>
+  </data>
+  <data name="WindowsUpdate" xml:space="preserve">
+    <value>Windows Update 下載快取</value>
+  </data>
+  <data name="WindowsUpdateHint" xml:space="preserve">
+    <value>已下載更新的安裝程式。需要時 Windows 會重新下載。</value>
+  </data>
+  <data name="UpdatePending" xml:space="preserve">
+    <value>有更新正在等待重新啟動。請重新啟動 Windows 後再掃描一次。</value>
+  </data>
+  <data name="RecycleBin" xml:space="preserve">
+    <value>資源回收筒</value>
+  </data>
+  <data name="RecycleBinHint" xml:space="preserve">
+    <value>您先前刪除的檔案。清空後會永久移除。</value>
+  </data>
+  <data name="WindowsOldHint" xml:space="preserve">
+    <value>您先前的 Windows 安裝：這是回到舊版本的途徑。TweakHub 不會刪除它；請使用 Windows 設定。</value>
+  </data>
+  <data name="BrowserHint" xml:space="preserve">
+    <value>僅限可重建的快取。不會動到 Cookie、記錄、密碼與擴充功能。第一次載入網頁會稍慢。</value>
+  </data>
+  <data name="BrowserRunning" xml:space="preserve">
+    <value>{0} 正在執行，可能在沒有視窗的背景中。請在其設定中關閉背景執行與啟動加速，或在工作管理員中結束它，然後重新掃描以清除快取。</value>
+  </data>
+  <data name="StillRunning" xml:space="preserve">
+    <value>應用程式仍在執行</value>
+  </data>
+  <data name="PackageCacheHint" xml:space="preserve">
+    <value>已下載的套件，需要時會重新產生。下次建置或安裝時會再次下載。</value>
+  </data>
+  <data name="DockerHint" xml:space="preserve">
+    <value>僅限建置快取與懸空映像。磁碟區、容器和有標籤的映像會保留。下次建置會較慢。</value>
+  </data>
+  <data name="ProjectFolders" xml:space="preserve">
+    <value>專案中的建置資料夾</value>
+  </data>
+  <data name="ProjectFoldersHint" xml:space="preserve">
+    <value>專案檔旁的 bin、obj、node_modules 與 target 資料夾，且沒有任何 git 追蹤的內容。重新建置或安裝即可還原。您的程式儲存在其中的資料也會一併刪除。</value>
+  </data>
+  <data name="AgeDays" xml:space="preserve">
+    <value>已存在 {0} 天</value>
+  </data>
+  <data name="Installers" xml:space="preserve">
+    <value>「下載」與桌面中的安裝程式</value>
+  </data>
+  <data name="InstallersHint" xml:space="preserve">
+    <value>可能已不需要的安裝檔。請逐一檢查：刪除後需要重新下載。</value>
+  </data>
+  <data name="EvidenceDiscImage" xml:space="preserve">
+    <value>光碟映像</value>
+  </data>
+  <data name="EvidencePackage" xml:space="preserve">
+    <value>安裝套件</value>
+  </data>
+  <data name="EvidenceDescription" xml:space="preserve">
+    <value>檔案自述為安裝程式</value>
+  </data>
+  <data name="EvidenceBuilder" xml:space="preserve">
+    <value>以 {0} 安裝程式製作</value>
+  </data>
+  <data name="EvidenceInstalled" xml:space="preserve">
+    <value>{0} 已安裝</value>
+  </data>
+  <data name="DuplicateHint" xml:space="preserve">
+    <value>{0} 個相同的複本。至少一定會保留一個。</value>
+  </data>
+  <data name="KeepOneCopy" xml:space="preserve">
+    <value>每個檔案請至少保留一個複本。</value>
+  </data>
+  <data name="OpenSettings" xml:space="preserve">
+    <value>開啟 Windows 設定</value>
+  </data>
+  <data name="Rescan" xml:space="preserve">
+    <value>重新掃描</value>
+  </data>
+  <data name="LegendUsed" xml:space="preserve">
+    <value>已使用</value>
+  </data>
+  <data name="LegendFreeable" xml:space="preserve">
+    <value>可釋放</value>
+  </data>
+  <data name="LegendFree" xml:space="preserve">
+    <value>可用</value>
+  </data>
+  <data name="GroupSafe" xml:space="preserve">
+    <value>可安全移除</value>
+  </data>
+  <data name="ShaderCardTitle" xml:space="preserve">
+    <value>更新驅動程式或遊戲後，遊戲卡頓、閃爍或當掉？</value>
+  </data>
+  <data name="ShaderCardText" xml:space="preserve">
+    <value>之後第一次啟動會因重建快取而較慢。</value>
+  </data>
+  <data name="ShaderRebuild" xml:space="preserve">
+    <value>重建著色器快取</value>
+  </data>
+  <data name="GroupBrowsers" xml:space="preserve">
+    <value>瀏覽器快取</value>
+  </data>
+  <data name="GroupReview" xml:space="preserve">
+    <value>自行檢查</value>
+  </data>
+  <data name="ReviewHint" xml:space="preserve">
+    <value>這裡沒有任何預先勾選的項目。您選擇的內容會移至資源回收筒。</value>
+  </data>
+  <data name="FindDuplicates" xml:space="preserve">
+    <value>尋找重複檔案</value>
+  </data>
+  <data name="GroupDeveloper" xml:space="preserve">
+    <value>開發者資料</value>
+  </data>
+  <data name="GoDeeper" xml:space="preserve">
+    <value>深入探索</value>
+  </data>
+  <data name="GoDeeperHint" xml:space="preserve">
+    <value>用於分析磁碟或解除安裝程式的專業工具。會在「外部工具」中開啟。</value>
+  </data>
+  <data name="ScanFailed" xml:space="preserve">
+    <value>部分位置無法掃描。</value>
+  </data>
+  <data name="FindingDuplicates" xml:space="preserve">
+    <value>正在比對檔案…</value>
+  </data>
+  <data name="NoDuplicates" xml:space="preserve">
+    <value>找不到重複檔案。</value>
+  </data>
+  <data name="NothingToClean" xml:space="preserve">
+    <value>沒有可清理的項目：{0}</value>
+  </data>
+  <data name="DiskLine" xml:space="preserve">
+    <value>已使用 {0} · 可釋放 {1} · 可用 {2}</value>
+  </data>
+  <data name="Scanning" xml:space="preserve">
+    <value>正在掃描…</value>
+  </data>
+  <data name="FreeSentence" xml:space="preserve">
+    <value>您可以釋放 {0}，且不會失去任何重要內容</value>
+  </data>
+  <data name="NothingImportant" xml:space="preserve">
+    <value>目前沒有值得清理的項目。</value>
+  </data>
+  <data name="CleanSelectedSize" xml:space="preserve">
+    <value>清理所選項目（{0}）</value>
+  </data>
+  <data name="CleaningItem" xml:space="preserve">
+    <value>正在清理 {0}…</value>
+  </data>
+  <data name="ConfirmSummary" xml:space="preserve">
+    <value>永久刪除：{0}。移至資源回收筒：{1}。掃描後變更過的檔案會略過。</value>
+  </data>
+  <data name="ToRecycleBin" xml:space="preserve">
+    <value>移至資源回收筒</value>
+  </data>
+  <data name="Permanent" xml:space="preserve">
+    <value>永久刪除</value>
+  </data>
+  <data name="ResultFreed" xml:space="preserve">
+    <value>已釋放空間：{0}</value>
+  </data>
+  <data name="ResultRecycled" xml:space="preserve">
+    <value>已移至資源回收筒：{0}。清空後即可釋放空間。</value>
+  </data>
+  <data name="CouldNotRemove" xml:space="preserve">
+    <value>無法移除</value>
+  </data>
+  <data name="ResultSkipped" xml:space="preserve">
+    <value>{0}：{1}</value>
+  </data>
+  <data name="ShowFiles" xml:space="preserve">
+    <value>顯示檔案（{0}）</value>
+  </data>
+  <data name="MoreFiles" xml:space="preserve">
+    <value>以及另外 {0} 個檔案</value>
+  </data>
+</root>

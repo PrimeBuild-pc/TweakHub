@@ -1,0 +1,101 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="DisablePowerThrottlingName" xml:space="preserve"><value>Вимкнути глобальне регулювання живлення</value></data>
+  <data name="DisablePowerThrottlingDescription" xml:space="preserve"><value>Вимикає Power Throttling Windows для фонових застосунків. Не залежить від мінімального стану ЦП у схемі живлення; не вимикає тепловий захист. За бажанням, не рекомендується автоматично: може збільшити енергоспоживання й температури без гарантованої користі в іграх. Потрібне перезавантаження. «Відновити» повертає початкове значення реєстру.</value></data>
+  <data name="DisableHibernationName" xml:space="preserve"><value>Вимкнути глибокий сон</value></data>
+  <data name="DisableHibernationDescription" xml:space="preserve"><value>Використовує powercfg, щоб видалити файл глибокого сну та звільнити місце на диску, а не підняти FPS. Також робить недоступними швидкий запуск і гібридний сон. Зберігає початковий тип і розмір для відновлення. Потрібні права адміністратора. Зміни лишаються після закриття портативної версії: збережіть її папку Data, щоб не втратити дані для скасування.</value></data>
+  <data name="HibernationUnavailable" xml:space="preserve"><value>Глибокий сон уже вимкнено без копії TweakHub, або його початковий тип чи розмір не вдається надійно зчитати. Скористайтеся параметрами живлення Windows; вгадана конфігурація не записуватиметься.</value></data>
+  <data name="ServicesTitle" xml:space="preserve"><value>Необов’язкові служби</value></data>
+  <data name="ServicesDescription" xml:space="preserve"><value>Змінюйте лише служби, функціями яких не користуєтеся. «Вручну» дозволяє запуск на вимогу чи за тригером; «Вимкнено» забороняє його. Нічого не вибирається й не змінюється автоматично. SysMain і телеметрія використовують наявні твіки; звіти про помилки залишено для діагностики. Жодних загальних обіцянок щодо FPS.</value></data>
+  <data name="ServicesNoStop" xml:space="preserve"><value>Лише конфігурація запуску: запущені служби не зупиняються, залежності й тригери зберігаються. Для ефекту може знадобитися перезавантаження Windows. Збережіть папку Data цієї копії, щоб відновити початкову конфігурацію.</value></data>
+  <data name="ServiceConfirm" xml:space="preserve"><value>Змінити конфігурацію запуску {0}: {2}?
+
+{1}
+
+Потрібні права адміністратора. Службу зараз не буде зупинено. Перед змінами зберігається копія; не видаляйте її, вона потрібна для відновлення.</value></data>
+  <data name="ServiceFailed" xml:space="preserve"><value>Не вдалося перевірити конфігурацію служби. Жодну копію не відкинуто. Оновіть і за потреби відновіть початкову конфігурацію.</value></data>
+  <data name="ServiceManagedElsewhere" xml:space="preserve"><value>Для цієї служби є копія в іншому розділі TweakHub. Спершу відновіть її з того розділу, щоб копії не суперечили одна одній.</value></data>
+  <data name="ServiceSysMain" xml:space="preserve"><value>Попереднє завантаження та кешування застосунків. SSD не робить цю службу марною. Залиште увімкненою, якщо не діагностуєте конкретну проблему; необов’язковий твік уже є у «Твіках реєстру».</value></data>
+  <data name="ServiceMapsBroker" xml:space="preserve"><value>Завантажені/автономні карти. Змінюйте, лише якщо не користуєтеся ними. Зупинена служба й так не витрачає ЦП на поточну роботу.</value></data>
+  <data name="ServiceRetailDemo" xml:space="preserve"><value>Демонстраційний режим для вітринних ПК. Зазвичай не потрібен на особистому ПК; не змінюйте на демонстраційному комп’ютері в магазині.</value></data>
+  <data name="ServiceDiagTrack" xml:space="preserve"><value>Функціональні можливості для підключених користувачів і телеметрія. Уже охоплено твіком телеметрії; зміна може зменшити обсяг діагностичних даних. Тут дубльованого керування немає.</value></data>
+  <data name="Servicedmwappushservice" xml:space="preserve"><value>Маршрутизація WAP push для керування пристроями, а не просто телеметрія. Залиште увімкненою на пристроях під керуванням організації чи MDM. Вимкнення може перервати повідомлення керування.</value></data>
+  <data name="ServiceWbioSrvc" xml:space="preserve"><value>Біометрія Windows. Не вимикайте, якщо користуєтеся відбитком пальця чи розпізнаванням обличчя: ці способи входу можуть перестати працювати.</value></data>
+  <data name="ServiceWerSvc" xml:space="preserve"><value>Звіти про помилки Windows допомагають діагностувати збої. Залишено, не пропонується як твік продуктивності.</value></data>
+  <data name="ServicePcaSvc" xml:space="preserve"><value>Помічник із сумісності програм. Може допомагати старим застосункам та інсталяторам; вимкнення прибирає допомогу із сумісністю.</value></data>
+  <data name="Missing" xml:space="preserve"><value>Не встановлено</value></data>
+  <data name="DelayedAuto" xml:space="preserve"><value>Автоматично (із затримкою)</value></data>
+  <data name="Automatic" xml:space="preserve"><value>Автоматично</value></data>
+  <data name="Manual" xml:space="preserve"><value>Вручну</value></data>
+  <data name="Disabled" xml:space="preserve"><value>Вимкнено</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Невідомо</value></data>
+  <data name="TronDescription" xml:space="preserve"><value>Розширене стороннє очищення та дезінфекція, а не сканування лише для читання. Завантажте повний пакет видавця, перевірте SHA-256, потім розпакуйте й запускайте лише після явного підтвердження. Може видаляти файли й застосунки та змінювати Windows; TweakHub не може скасувати всі його дії. Виділіть кілька годин і спершу зробіть власну резервну копію.</value></data>
+  <data name="TronDownload" xml:space="preserve"><value>1. Завантажити пакет</value></data>
+  <data name="TronExtract" xml:space="preserve"><value>2. Розпакувати перевірений пакет</value></data>
+  <data name="TronRun" xml:space="preserve"><value>3. Запустити Tron</value></data>
+  <data name="TronSource" xml:space="preserve"><value>Офіційна документація</value></data>
+  <data name="TronDownloadConfirm" xml:space="preserve"><value>Завантажити повний саморозпакувальний пакет Tron із bmrf.org (сотні МБ) у папку Data/Tools/Tron цієї копії? Розмір і SHA-256 звіряються з HTTPS-маніфестом видавця. Це перевірка цілісності, а не незалежна сертифікація. На цьому кроці завантажений код не виконується.</value></data>
+  <data name="TronExtractConfirm" xml:space="preserve"><value>Запускає перевірений саморозпакувальник видавця без запиту додаткового підвищення прав (успадковує поточні права TweakHub). Стару розпаковану копію буде замінено; локальні зміни в ній буде втрачено. Пакет і розпаковані файли перевіряються перед запуском. Саме очищення Tron на цьому кроці не починається.</value></data>
+  <data name="TronRunConfirm" xml:space="preserve"><value>Ви зробили резервну копію файлів і перезавантажилися, щоб завершити оновлення Windows? Tron може видаляти програми й файли, змінювати параметри та працювати годинами; переривання може залишити Windows частково зміненою. Сумісність із вашою збіркою не гарантується: не обходьте перевірки ОС у Tron.
+
+Запуск із підвищеними правами у видимій консолі з власним застереженням. Аргументи: -p -spr -m -sor -se -scs зберігають параметри живлення, конфігурацію файла підкачки, типові програми, OneDrive та журнали подій і пропускають власні скрипти. Інші операції очищення та відновлення виконуються. Автоматичне прийняття EULA, перезавантаження, листи чи вивантаження журналів не вмикаються. Копії TweakHub не можуть скасувати дії Tron. Продовжити?</value></data>
+  <data name="TronReady" xml:space="preserve"><value>Розпаковані файли перевірено. Перед запуском Tron перегляньте документацію.</value></data>
+  <data name="TronStarted" xml:space="preserve"><value>Tron запущено в окремій консолі з підвищеними правами. Виконуйте її вказівки. Закриття TweakHub його не зупиняє; це не звіт про успішне очищення.</value></data>
+  <data name="Working" xml:space="preserve"><value>Виконується… зачекайте.</value></data>
+  <data name="AffinityTitle" xml:space="preserve"><value>Прив’язка</value></data>
+  <data name="AffinityDescription" xml:space="preserve"><value>Призначає переривання пристроїв PCI логічним ЦП, а не процеси застосунків. Пристрої USB/HID зазвичай ділять переривання свого хост-контролера. Однакові позначки ядер означають потоки SMT одного ядра. Драйвери можуть ігнорувати політику; хибні параметри можуть погіршити затримку чи стабільність. Потрібне перезавантаження, автоматичної оптимізації немає.</value></data>
+  <data name="AutomaticAffinity" xml:space="preserve"><value>Автоматичний розподіл Windows</value></data>
+  <data name="AffinityHint" xml:space="preserve"><value>Виберіть один чи кілька логічних ЦП або автоматичний розподіл Windows. Позначки фізичних ядер групують потоки SMT. «Відновити початкові» стосується лише прив’язки, не MSI чи пріоритету.</value></data>
+  <data name="AffinityUnsupported" xml:space="preserve"><value>Ручна прив’язка недоступна: топологію не вдалося зчитати або на цьому ПК кілька груп процесорів. 64-бітна маска не вгадується й не обрізається. Автоматичний розподіл і відновлення наявної копії доступні.</value></data>
+  <data name="AffinitySelectionRequired" xml:space="preserve"><value>Виберіть принаймні один підтримуваний ЦП або автоматичний розподіл Windows.</value></data>
+  <data name="CpuLabel" xml:space="preserve"><value>ЦП {0} · Ядро {1}</value></data>
+  <data name="NoAutoSleepName" xml:space="preserve"><value>Ніколи не засинати автоматично від мережі</value></data>
+  <data name="NoAutoSleepDescription" xml:space="preserve"><value>Задає політики живлення Windows (Групова політика → Керування живленням) так, щоб від мережі ПК ніколи сам не переходив у сон чи глибокий сон, гібридний сон був вимкнений, диски не зупинялися, а економія заряду не вмикалася автоматично й не була примусовою. Діє на всі схеми живлення; від батареї нічого не змінюється. Перевести ПК у сон вручну все ще можна. Редактор групової політики й далі показує «Не налаштовано», бо значення записуються прямо в реєстр. «Відновити» повертає початкові значення. Потрібне перезавантаження.</value></data>
+  <data name="DisableSleepName" xml:space="preserve"><value>Повністю вимкнути сон від мережі</value></data>
+  <data name="DisableSleepDescription" xml:space="preserve"><value>Від мережі Windows більше не дозволяє режим очікування (S1–S3), клавіша сну нічого не робить, а «Сон» прихований з меню живлення «Пуск». Користуйтеся, лише якщо ніколи не переводите цей ПК у сон. За бажанням, не рекомендується автоматично. ПК із Modern Standby не використовують S1–S3 і зберігають власний сон. «Відновити» повертає початкові значення. Потрібне перезавантаження.</value></data>
+  <data name="TronBlockedByAntivirus" xml:space="preserve"><value>Microsoft Defender (або ваш антивірус) заблокував пакет Tron як потенційно небажане ПЗ і видалив його. TweakHub ніколи не додає винятків антивіруса. Якщо довіряєте Tron, самі додайте винятки для папки Data\Tools\Tron цієї копії та для C:\ProgramData\TweakHub-Tron-*, а потім повторіть.</value></data>
+  <data name="LayoutButton" xml:space="preserve"><value>Рекомендована схема за ролями</value></data>
+  <data name="LayoutTitle" xml:space="preserve"><value>Рекомендована схема переривань</value></data>
+  <data name="LayoutIntro" xml:space="preserve"><value>По одному фізичному ядру для графіки, USB, мережі та звуку, окрім ядра 0, з урахуванням топології цього ЦП. Це пропонована схема для вимірювання: користь не доведена. Змінюється лише прив’язка; MSI та пріоритет лишаються. Зніміть позначки з пристроїв, які не треба чіпати.</value></data>
+  <data name="LayoutRoleGpu" xml:space="preserve"><value>Графіка</value></data>
+  <data name="LayoutRoleUsb" xml:space="preserve"><value>USB</value></data>
+  <data name="LayoutRoleNetwork" xml:space="preserve"><value>Мережа</value></data>
+  <data name="LayoutRoleAudio" xml:space="preserve"><value>Звук</value></data>
+  <data name="LayoutNoteHybrid" xml:space="preserve"><value>Гібридний ЦП: використовуються лише P-ядра.</value></data>
+  <data name="LayoutNoteCache" xml:space="preserve"><value>ЦП з кількома кешами L3 (CCD): пристрої йдуть на CCD без 3D V-Cache або, якщо кеші однакові, на CCD без ЦП 0.</value></data>
+  <data name="LayoutNoteShared" xml:space="preserve"><value>Цей ЦП має 6 ядер або менше: мережа та звук ділять одне ядро.</value></data>
+  <data name="LayoutRss" xml:space="preserve"><value>RSS мережі не змінюється: зсув його початку змушує Windows міняти також черги та процесори, чого не можна точно відновити.</value></data>
+  <data name="LayoutUnavailable" xml:space="preserve"><value>На цьому ПК неможливо запропонувати схему: кілька груп процесорів, замало ядер або топологію не зчитати.</value></data>
+  <data name="LayoutNothingToDo" xml:space="preserve"><value>Усі пристрої вже мають рекомендовану прив’язку.</value></data>
+  <data name="LayoutReminder" xml:space="preserve"><value>Перезавантажуйте через «Перезавантажити», а не «Завершити роботу» (швидкий запуск зберігає старий стан). Перевіряйте після кожного оновлення драйвера GPU, яке може скинути ці значення. Порівнюйте 1% і 0,1% low часу кадру, а не лише середній FPS. Кнопка відновлення кожного пристрою це скасовує.</value></data>
+  <data name="LayoutChoice" xml:space="preserve"><value>{0}: ЦП {1} – {2}</value></data>
+  <data name="LayoutGpuAudio" xml:space="preserve"><value>{0}: звук HDMI/DisplayPort відеокарти, не переміщено (це не ігровий звук).</value></data>
+  <data name="LayoutAudioUnused" xml:space="preserve"><value>{0}: за ним немає робочого аудіопристрою (вимкнений чи відсутній), не переміщено.</value></data>
+  <data name="LayoutAudioUsb" xml:space="preserve"><value>Вбудована звукова карта не використовується: USB-звук (гарнітури, ЦАП, аудіоінтерфейси) слідує за ядром USB-контролера, до якого підключений.</value></data>
+  <data name="LayoutUsbController" xml:space="preserve"><value>USB {0}: {1}</value></data>
+  <data name="LayoutUsbMouse" xml:space="preserve"><value>Миша</value></data>
+  <data name="LayoutUsbKeyboard" xml:space="preserve"><value>Клавіатура</value></data>
+  <data name="LayoutUsbCamera" xml:space="preserve"><value>Камера</value></data>
+  <data name="LayoutUsbAudio" xml:space="preserve"><value>звук: {0}</value></data>
+  <data name="LayoutUsbNothing" xml:space="preserve"><value>немає миші, клавіатури, камери чи типового аудіопристрою</value></data>
+  <data name="LayoutUsbAudioShared" xml:space="preserve"><value>{0} ділить USB-контролер із мишею чи клавіатурою, тому лишається на ядрі USB. Щоб дати власне ядро, підключіть його до порту контролера без миші й клавіатури (див. список вище), а потім відкрийте цю схему знову.</value></data>
+  <data name="LayoutFrontJack" xml:space="preserve"><value>{0} підключено до роз’єму на передній панелі корпусу: цей кабель іде всередині корпусу й часто ловить шум. Для ігор користуйтеся роз’ємом на задній панелі материнської плати.</value></data>
+  <data name="LayoutLoadTitle" xml:space="preserve"><value>Навантаження виміряно зараз за 2 секунди (під час гри воно інше):</value></data>
+  <data name="LayoutLoadCpu" xml:space="preserve"><value>ЦП {0}: зайнятий на {1:0}%, {2:0.0}% переривань і DPC, переривань за секунду: {3:0}</value></data>
+  <data name="LayoutLoadBusy" xml:space="preserve"><value>ЦП {0} уже зараз зайнятий на {1:0}%: ним користується якась програма. Перед застосуванням перевірте диспетчер завдань.</value></data>
+  <data name="LayoutDisabled" xml:space="preserve"><value>{0}: вимкнений або не працює, не включено в схему.</value></data>
+  <data name="LayoutNetDisconnected" xml:space="preserve"><value>{0}: немає мережевого з’єднання, не включено в схему.</value></data>
+  <data name="LayoutMsiChoice" xml:space="preserve"><value>Увімкніть MSI для {0} (драйвер підтримує, зараз вимкнено)</value></data>
+  <data name="LayoutStoragePinned" xml:space="preserve"><value>{0} прив’язано лише до {1}: контролери накопичувачів із кількома чергами швидші за типового розподілу Windows. Скиньте прив’язку кнопкою відновлення чи в редакторі.</value></data>
+  <data name="LayoutActive" xml:space="preserve"><value>Активно зараз: {0}</value></data>
+  <data name="LayoutPendingRestart" xml:space="preserve"><value>Задано, але Windows використовує старі ядра до перезавантаження: {0}</value></data>
+  <data name="LayoutResetTitle" xml:space="preserve"><value>Схему переривань скинуто</value></data>
+  <data name="LayoutResetMessage" xml:space="preserve"><value>Рекомендована прив’язка переривань зникла на цих пристроях, зазвичай після оновлення драйвера:
+{0}
+
+Відкрийте «Пристрої» → «Прив’язка» й застосуйте рекомендовану схему знову.</value></data>
+</root>

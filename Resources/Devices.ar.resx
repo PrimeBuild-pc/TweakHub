@@ -1,0 +1,1121 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Title" xml:space="preserve">
+    <value>الأجهزة وزمن الاستجابة</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>راجع الأجهزة التي يمكنك تعطيلها بأمان وإعدادات المقاطعات ومسار USB لأجهزة الإدخال والتعديلات التي تضر بالاستقرار. يطلب كل تغيير تأكيدًا ويمكن التراجع عنه.</value>
+  </data>
+  <data name="TabDevices" xml:space="preserve">
+    <value>الأجهزة</value>
+  </data>
+  <data name="TabInterrupts" xml:space="preserve">
+    <value>المقاطعات وMSI</value>
+  </data>
+  <data name="TabUsb" xml:space="preserve">
+    <value>‏USB والإدخال</value>
+  </data>
+  <data name="TabChecks" xml:space="preserve">
+    <value>فحص التعديلات</value>
+  </data>
+  <data name="TabTools" xml:space="preserve">
+    <value>الأدوات والموارد</value>
+  </data>
+  <data name="Scan" xml:space="preserve">
+    <value>فحص</value>
+  </data>
+  <data name="Scanning" xml:space="preserve">
+    <value>جارٍ قراءة أجهزة التوصيل والتشغيل…</value>
+  </data>
+  <data name="Scanned" xml:space="preserve">
+    <value>فُحص عند {0}. لا يتغير شيء حتى تختار إجراءً.</value>
+  </data>
+  <data name="ScanFailed" xml:space="preserve">
+    <value>تعذّر إكمال الفحص: {0}</value>
+  </data>
+  <data name="DevicesDescription" xml:space="preserve">
+    <value>جرد التوصيل والتشغيل مع ملاحظات حول الأجهزة التي غالبًا ما تعطّلها أدلة زمن الاستجابة، وما يتوقف عن العمل إذا فعلت ذلك. "غير موجود" أو "دون أجهزة فرعية" لا يثبت أبدًا أن الجهاز غير مستخدم.</value>
+  </data>
+  <data name="EnableAll" xml:space="preserve">
+    <value>إعادة تمكين الكل</value>
+  </data>
+  <data name="EnableAllHint" xml:space="preserve">
+    <value>يعيد تمكين كل جهاز عطّله TweakHub. تُترك الأجهزة المعطلة من مكان آخر كما هي.</value>
+  </data>
+  <data name="Export" xml:space="preserve">
+    <value>تصدير التقرير</value>
+  </data>
+  <data name="TileTotal" xml:space="preserve">
+    <value>الأجهزة</value>
+  </data>
+  <data name="TileSuggested" xml:space="preserve">
+    <value>ذات ملاحظات</value>
+  </data>
+  <data name="TileDisabled" xml:space="preserve">
+    <value>معطَّل</value>
+  </data>
+  <data name="TileProblems" xml:space="preserve">
+    <value>ذات مشكلات</value>
+  </data>
+  <data name="CategoriesTitle" xml:space="preserve">
+    <value>حالة الجهاز</value>
+  </data>
+  <data name="SuggestedOnly" xml:space="preserve">
+    <value>الأجهزة ذات الملاحظات فقط</value>
+  </data>
+  <data name="ColumnClass" xml:space="preserve">
+    <value>الفئة</value>
+  </data>
+  <data name="ColumnCategory" xml:space="preserve">
+    <value>الحالة</value>
+  </data>
+  <data name="ColumnAdvice" xml:space="preserve">
+    <value>ملاحظة</value>
+  </data>
+  <data name="Breaks" xml:space="preserve">
+    <value>ما يتوقف عن العمل:</value>
+  </data>
+  <data name="Disable" xml:space="preserve">
+    <value>تعطيل</value>
+  </data>
+  <data name="Enable" xml:space="preserve">
+    <value>تمكين</value>
+  </data>
+  <data name="DisableConfirmTitle" xml:space="preserve">
+    <value>هل تريد تعطيل الجهاز؟</value>
+  </data>
+  <data name="DisableConfirmMessage" xml:space="preserve">
+    <value>سيُعطَّل {0} في "إدارة الأجهزة". يمكنك تمكينه مجددًا من هذه القائمة أو عبر "إعادة تمكين الكل".</value>
+  </data>
+  <data name="HighRiskWarning" xml:space="preserve">
+    <value>تحذير: هذا جهاز أساسي للنظام أو للتخزين أو للشبكة أو للإدخال. قد يمنع تعطيله Windows من الإقلاع أو يتركك دون لوحة مفاتيح أو فأرة أو شبكة.</value>
+  </data>
+  <data name="AvoidWarning" xml:space="preserve">
+    <value>كثيرًا ما يرد هذا الجهاز في أدلة زمن الاستجابة، لكن تعطيله لا يمنح فائدة موثوقة وقد يسبب مشكلات. يوصي TweakHub بتركه ممكَّنًا.</value>
+  </data>
+  <data name="ToggleFailedTitle" xml:space="preserve">
+    <value>لم يتغير الجهاز</value>
+  </data>
+  <data name="InterruptsDescription" xml:space="preserve">
+    <value>أجهزة PCI وطريقة إشارتها إلى المعالج. يتجنب MSI (المقاطعات المشارة بالرسائل) خطوط المقاطعة المشتركة؛ أما الأولوية وانتماء المعالج فإعدادات متقدمة لا تفيد إلا في حالات محددة.</value>
+  </data>
+  <data name="RestartNote" xml:space="preserve">
+    <value>تسري التغييرات بعد إعادة التشغيل.</value>
+  </data>
+  <data name="TilePciDevices" xml:space="preserve">
+    <value>أجهزة PCI</value>
+  </data>
+  <data name="TileMsi" xml:space="preserve">
+    <value>تستخدم MSI</value>
+  </data>
+  <data name="TileAffinity" xml:space="preserve">
+    <value>انتماء مخصص</value>
+  </data>
+  <data name="InterruptModeByClass" xml:space="preserve">
+    <value>وضع المقاطعات حسب الفئة</value>
+  </data>
+  <data name="InterruptMsi" xml:space="preserve">
+    <value>MSI</value>
+  </data>
+  <data name="InterruptLineBased" xml:space="preserve">
+    <value>قائمة على الخط</value>
+  </data>
+  <data name="ColumnMode" xml:space="preserve">
+    <value>الوضع</value>
+  </data>
+  <data name="ColumnLimit" xml:space="preserve">
+    <value>الرسائل</value>
+  </data>
+  <data name="ColumnPriority" xml:space="preserve">
+    <value>الأولوية</value>
+  </data>
+  <data name="ColumnAffinity" xml:space="preserve">
+    <value>انتماء المعالج</value>
+  </data>
+  <data name="AffinityAuto" xml:space="preserve">
+    <value>تلقائي (Windows)</value>
+  </data>
+  <data name="PriorityUndefined" xml:space="preserve">
+    <value>افتراضي</value>
+  </data>
+  <data name="PriorityLow" xml:space="preserve">
+    <value>منخفض</value>
+  </data>
+  <data name="PriorityNormal" xml:space="preserve">
+    <value>عادي</value>
+  </data>
+  <data name="PriorityHigh" xml:space="preserve">
+    <value>مرتفع</value>
+  </data>
+  <data name="EditorHint" xml:space="preserve">
+    <value>غيّر ما تحتاجه فقط، جهازًا واحدًا في كل مرة، واختبر بعد إعادة التشغيل. يعيد "استعادة الأصلي" القيم التي وجدها TweakHub.</value>
+  </data>
+  <data name="UseMsi" xml:space="preserve">
+    <value>استخدام المقاطعات المشارة بالرسائل (MSI)</value>
+  </data>
+  <data name="MsiNotSupported" xml:space="preserve">
+    <value>لا يعلن برنامج تشغيل هذا الجهاز دعمه لـ MSI.</value>
+  </data>
+  <data name="AffinityHint" xml:space="preserve">
+    <value>حدد المعالجات التي يمكنها معالجة مقاطعات هذا الجهاز. اترك الكل غير محدد للإبقاء على الإعداد الحالي؛ استخدم "استعادة الأصلي" للعودة إلى التلقائي.</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>تطبيق</value>
+  </data>
+  <data name="RestoreOriginal" xml:space="preserve">
+    <value>استعادة الأصلي</value>
+  </data>
+  <data name="ApplyConfirmTitle" xml:space="preserve">
+    <value>هل تريد تغيير إعدادات المقاطعات؟</value>
+  </data>
+  <data name="ApplyConfirmMessage" xml:space="preserve">
+    <value>سينسخ TweakHub إعدادات مقاطعات {0} احتياطيًا ثم يغيّرها. إذا توقف الجهاز عن العمل بعد إعادة التشغيل، استخدم "استعادة الأصلي" أو الوضع الآمن.</value>
+  </data>
+  <data name="ApplyFailedTitle" xml:space="preserve">
+    <value>لم يُطبَّق التغيير</value>
+  </data>
+  <data name="ApplyFailedMessage" xml:space="preserve">
+    <value>تعذّرت كتابة التغيير أو التحقق منه. تأكد من أنك قبلت مطالبة المسؤول.</value>
+  </data>
+  <data name="UsbDescription" xml:space="preserve">
+    <value>المسار من كل فأرة ولوحة مفاتيح ووحدة تحكم إلى المعالج: كل موزع خارجي يضيف قفزة، وقد يضيف توفير طاقة USB تأخيرًا عند الاستيقاظ.</value>
+  </data>
+  <data name="PlanSuspendTitle" xml:space="preserve">
+    <value>التعليق الانتقائي لـ USB</value>
+  </data>
+  <data name="PlanSuspendDescription" xml:space="preserve">
+    <value>يتيح لـ Windows إيقاف تشغيل أجهزة USB الخاملة في الخطة النشطة. يؤدي إيقافه إلى تجنب تأخيرات الاستيقاظ على الحواسيب المكتبية؛ وقد تفقد الحواسيب المحمولة بعضًا من عمر البطارية.</value>
+  </data>
+  <data name="PlanSuspendOn" xml:space="preserve">
+    <value>ممكَّن في الخطة النشطة (على التيار المتردد)</value>
+  </data>
+  <data name="PlanSuspendOff" xml:space="preserve">
+    <value>معطَّل في الخطة النشطة (على التيار المتردد)</value>
+  </data>
+  <data name="PlanSuspendUnknown" xml:space="preserve">
+    <value>غير متاح في الخطة النشطة</value>
+  </data>
+  <data name="PlanSuspendDisable" xml:space="preserve">
+    <value>إيقاف</value>
+  </data>
+  <data name="PollingTitle" xml:space="preserve">
+    <value>اختبار استقصاء الماوس</value>
+  </data>
+  <data name="PollingDescription" xml:space="preserve">
+    <value>يقدّر عدد مرات إبلاغ الماوس لـ Windows من رسائل الإدخال الأولية. دون متصفح ومحلي؛ للحصول على دقة بالميكروثانية استخدم DeepPoll.</value>
+  </data>
+  <data name="PollingStart" xml:space="preserve">
+    <value>بدء الاختبار</value>
+  </data>
+  <data name="PollingMove" xml:space="preserve">
+    <value>حرّك الماوس بسرعة في دوائر لمدة 4 ثوانٍ…</value>
+  </data>
+  <data name="PollingTooFew" xml:space="preserve">
+    <value>لم تُلتقط حركة كافية. أبقِ TweakHub في المقدمة وحرّك الماوس باستمرار.</value>
+  </data>
+  <data name="PollingResult" xml:space="preserve">
+    <value>تم قياس {0} من التقارير. تبين الأشرطة مدى استقرار المعدل.</value>
+  </data>
+  <data name="ControllerTestTitle" xml:space="preserve"><value>توقيت تقارير وحدة التحكم</value></data>
+  <data name="ControllerTestDescription" xml:space="preserve"><value>يقيس عدد المرات ومدى انتظام إرسال كل وحدة تحكم متصلة تقاريرها إلى Windows: XInput لوحدات Xbox، وRaw Input لوحدات DualShock 4 وDualSense ووحدات HID الأخرى.</value></data>
+  <data name="ControllerTestLimits" xml:space="preserve"><value>هذا ليس زمن الاستجابة الإجمالي من الزر إلى الشاشة: قياسه يتطلب عتادًا خارجيًا. لا تحتسب وحدات Xbox تقريرًا إلا عند تغير شيء ما، لذا فإن إبقاء العصا ثابتة، أو على حافتها، يخفض النتيجة.</value></data>
+  <data name="ControllerTestMove" xml:space="preserve"><value>دوّر العصوين ببطء في دوائر لمدة {0} من الثواني دون توقف…</value></data>
+  <data name="ControllerTestNone" xml:space="preserve"><value>لم يُعثر على وحدة تحكم. وصّل واحدة واضغط زرًا لإيقاظها وابدأ الاختبار مجددًا.</value></data>
+  <data name="ControllerTestFailed" xml:space="preserve"><value>تعذّر تشغيل الاختبار: {0}</value></data>
+  <data name="ControllerTestTooFew" xml:space="preserve"><value>تقارير غير كافية من وحدة التحكم هذه ({0}). ابدأ مجددًا وحرّك العصوين طوال الاختبار.</value></data>
+  <data name="ControllerTestDisconnected" xml:space="preserve"><value>انقطع اتصال وحدة التحكم أثناء الاختبار: لا تغطي البيانات إلا الوقت السابق لذلك.</value></data>
+  <data name="ControllerXInput" xml:space="preserve"><value>وحدة تحكم XInput ‏{0}</value></data>
+  <data name="ControllerTimingIntervals" xml:space="preserve"><value>الفاصل الوسيط {0} مللي ثانية · التذبذب {1} مللي ثانية (متوسط الانحراف عن الوسيط) · 99% من الفواصل ضمن {2} مللي ثانية</value></data>
+  <data name="ControllerTimingSamples" xml:space="preserve"><value>تم قياس {0} من الفواصل · استُبعد {1} من التقارير التي وصلت مع غيرها</value></data>
+  <data name="ControllerReadStep" xml:space="preserve"><value>تُقرأ حالة وحدة التحكم كل {0} مللي ثانية في المتوسط: الفروق الأصغر غير مرئية.</value></data>
+  <data name="ControllerAverageWait" xml:space="preserve"><value>تقدير: ينتظر الإدخال الجديد نحو {0} مللي ثانية في المتوسط حتى التقرير التالي (نصف الفاصل الوسيط). هذه قيمة محسوبة لا مقاسة.</value></data>
+  <data name="DualShockToolsNote" xml:space="preserve"><value>تستخدم DualShock 4 أو DualSense أو DualSense Edge؟ تختبرها وتعايرها أداة DualShock Tools. إنها موقع خارجي يحتاج إلى Chrome أو Edge ‏(WebHID). قد تغيّر المعايرة وحدة التحكم نفسها: اقرأ تعليمات الموقع أولًا.</value></data>
+  <data name="DualShockToolsOpen" xml:space="preserve"><value>فتح DualShock Tools</value></data>
+  <data name="InputDevicesTitle" xml:space="preserve">
+    <value>أجهزة الإدخال</value>
+  </data>
+  <data name="NoInputDevices" xml:space="preserve">
+    <value>لم يُعثر على ماوس أو لوحة مفاتيح أو وحدة تحكم.</value>
+  </data>
+  <data name="InputMouse" xml:space="preserve">
+    <value>الماوس</value>
+  </data>
+  <data name="InputKeyboard" xml:space="preserve">
+    <value>لوحة المفاتيح</value>
+  </data>
+  <data name="InputController" xml:space="preserve">
+    <value>وحدة التحكم</value>
+  </data>
+  <data name="NotUsb" xml:space="preserve">
+    <value>غير متصل عبر USB</value>
+  </data>
+  <data name="HubsNone" xml:space="preserve">
+    <value>مباشرة إلى وحدة التحكم (دون موزعات خارجية)</value>
+  </data>
+  <data name="Hubs" xml:space="preserve">
+    <value>{0} من الموزعات الخارجية في المسار</value>
+  </data>
+  <data name="HopController" xml:space="preserve">
+    <value>وحدة تحكم USB</value>
+  </data>
+  <data name="HopHub" xml:space="preserve">
+    <value>موزّع</value>
+  </data>
+  <data name="HopCpu" xml:space="preserve">
+    <value>المعالج ومجموعة الشرائح</value>
+  </data>
+  <data name="ControllerMode" xml:space="preserve">
+    <value>وحدة التحكم: {0}</value>
+  </data>
+  <data name="ControllerUnknown" xml:space="preserve">
+    <value>وضع وحدة التحكم غير معروف</value>
+  </data>
+  <data name="DeviceSuspendOn" xml:space="preserve">
+    <value>توفير الطاقة مسموح</value>
+  </data>
+  <data name="DeviceSuspendOff" xml:space="preserve">
+    <value>توفير الطاقة متوقف</value>
+  </data>
+  <data name="DeviceSuspendDisable" xml:space="preserve">
+    <value>إيقاف توفير الطاقة</value>
+  </data>
+  <data name="ReconnectNote" xml:space="preserve">
+    <value>تم. افصل الجهاز وأعد توصيله، أو أعد التشغيل، لتطبيق التغيير.</value>
+  </data>
+  <data name="ChecksDescription" xml:space="preserve">
+    <value>يبحث عن التعديلات الشائعة التي تضر بالاستقرار أو الأمان أو الإدخال (قائمة RepairBadTweaks) ويعيد إعداد Windows الافتراضي. تحتفظ إصلاحات السجل بنسخة احتياطية ويمكن التراجع عنها.</value>
+  </data>
+  <data name="ChecksScan" xml:space="preserve">
+    <value>فحص</value>
+  </data>
+  <data name="ChecksScanElevatedHint" xml:space="preserve">
+    <value>يقرأ أيضًا إعدادات مؤقت الإقلاع، التي تحتاج إلى صلاحيات المسؤول.</value>
+  </data>
+  <data name="ChecksSummary" xml:space="preserve">
+    <value>{0} من الفحوصات، {1} يحتاج إلى إصلاح.</value>
+  </data>
+  <data name="ChecksManagedNote" xml:space="preserve">
+    <value>تتم إدارة Win32PrioritySeparation وPrefetch وSysMain من خلال "تعديلات السجل"، حيث يحتفظ TweakHub بنسخها الاحتياطية.</value>
+  </data>
+  <data name="Repair" xml:space="preserve">
+    <value>استعادة الافتراضي</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>تراجع</value>
+  </data>
+  <data name="RepairConfirmTitle" xml:space="preserve">
+    <value>هل تريد استعادة إعداد Windows الافتراضي؟</value>
+  </data>
+  <data name="RepairConfirmMessage" xml:space="preserve">
+    <value>ستُعاد {0} إلى إعداد Windows الافتراضي.</value>
+  </data>
+  <data name="RepairNoUndo" xml:space="preserve">
+    <value>يشغّل هذا الإصلاح أمر Windows ولا يمكن التراجع عنه من TweakHub.</value>
+  </data>
+  <data name="RepairVerifyFailed" xml:space="preserve">
+    <value>تعذّر التحقق من تغيير السجل.</value>
+  </data>
+  <data name="CheckStatusOk" xml:space="preserve">
+    <value>افتراضي</value>
+  </data>
+  <data name="CheckStatusFlagged" xml:space="preserve">
+    <value>غيّره تعديل</value>
+  </data>
+  <data name="CheckStatusNeedsAdministrator" xml:space="preserve">
+    <value>افحص كمسؤول لقراءة هذا</value>
+  </data>
+  <data name="CategoryHealthy" xml:space="preserve">
+    <value>يعمل</value>
+  </data>
+  <data name="CategoryHealthyHint" xml:space="preserve">
+    <value>موجود ودون مشكلات توصيل وتشغيل. لا يقيس هذا مقدار استخدامه.</value>
+  </data>
+  <data name="CategoryNotPresent" xml:space="preserve">
+    <value>غير موجود</value>
+  </data>
+  <data name="CategoryNotPresentHint" xml:space="preserve">
+    <value>يتذكره Windows لكنه غير متصل الآن (عادةً الرمز 45): مثل منفذ USB قديم أو شاشة أو جهاز افتراضي. ليس عيبًا ولا مشكلة في زمن الاستجابة؛ وتعطيله لا يفيد.</value>
+  </data>
+  <data name="CategoryDisabled" xml:space="preserve">
+    <value>معطَّل</value>
+  </data>
+  <data name="CategoryDisabledHint" xml:space="preserve">
+    <value>معطَّل في "إدارة الأجهزة" (رمز المشكلة 22).</value>
+  </data>
+  <data name="CategoryProblem" xml:space="preserve">
+    <value>ذات مشكلات</value>
+  </data>
+  <data name="CategoryProblemHint" xml:space="preserve">
+    <value>يبلّغ Windows عن خطأ في هذا الجهاز: شخّص برنامج التشغيل بدلًا من تعطيله.</value>
+  </data>
+  <data name="CategoryIdleBus" xml:space="preserve">
+    <value>ناقل دون أجهزة فرعية</value>
+  </data>
+  <data name="CategoryIdleBusHint" xml:space="preserve">
+    <value>ناقل أو معدِّد دون أجهزة متصلة حاليًا؛ قد يلزم عند ظهور جهاز لاحقًا.</value>
+  </data>
+  <data name="AdviceCommon" xml:space="preserve">
+    <value>يمكن تعطيله بأمان عادةً</value>
+  </data>
+  <data name="AdviceSituational" xml:space="preserve">
+    <value>يعتمد على ما تستخدمه</value>
+  </data>
+  <data name="AdviceAvoid" xml:space="preserve">
+    <value>اتركه ممكَّنًا</value>
+  </data>
+  <data name="RuleHpet" xml:space="preserve">
+    <value>مؤقت الأحداث عالي الدقة: يُعطَّل كثيرًا في أدلة زمن الاستجابة، لكن Windows الحديث يختار مؤقتاته بنفسه ولا يجلب إيقافه مكسبًا موثوقًا.</value>
+  </data>
+  <data name="RuleHpetBreaks" xml:space="preserve">
+    <value>بعض الألعاب والأدوات وبرامج التشغيل الأقدم التي تتوقعه؛ قد يصبح التوقيت أقل استقرارًا.</value>
+  </data>
+  <data name="RuleSmBus" xml:space="preserve">
+    <value>وحدة تحكم SMBus: تقرأ شرائح الذاكرة والحساسات على اللوحة الأم.</value>
+  </data>
+  <data name="RuleSmBusBreaks" xml:space="preserve">
+    <value>مراقبة العتاد ومعلومات RAM وأدوات إضاءة RGB والتحكم في المراوح.</value>
+  </data>
+  <data name="RuleKernelDebug" xml:space="preserve">
+    <value>محول شبكة يُستخدم فقط لتصحيح أخطاء النواة عبر الشبكة.</value>
+  </data>
+  <data name="RuleKernelDebugBreaks" xml:space="preserve">
+    <value>تصحيح أخطاء النواة عبر الشبكة (للمطورين فقط).</value>
+  </data>
+  <data name="RuleSystemSpeaker" xml:space="preserve">
+    <value>صافرة اللوحة الأم لأصوات النظام القديمة.</value>
+  </data>
+  <data name="RuleSystemSpeakerBreaks" xml:space="preserve">
+    <value>صافرة اللوحة الأم فقط.</value>
+  </data>
+  <data name="RuleWanMiniport" xml:space="preserve">
+    <value>بروتوكولات VPN والطلب الهاتفي المدمجة (IKEv2 وL2TP وPPTP وSSTP وPPPoE).</value>
+  </data>
+  <data name="RuleWanMiniportBreaks" xml:space="preserve">
+    <value>اتصالات VPN في Windows وإنترنت PPPoE وبعض عملاء VPN من أطراف ثالثة.</value>
+  </data>
+  <data name="RuleRdpBus" xml:space="preserve">
+    <value>يعيد توجيه الأجهزة المحلية إلى جلسات سطح المكتب البعيد.</value>
+  </data>
+  <data name="RuleRdpBusBreaks" xml:space="preserve">
+    <value>الطابعات ومحركات الأقراص وأجهزة USB داخل جلسات سطح المكتب البعيد.</value>
+  </data>
+  <data name="RuleVirtualDrive" xml:space="preserve">
+    <value>ينشئ الأقراص الافتراضية التي يركّبها Windows من ملفات VHD وVHDX.</value>
+  </data>
+  <data name="RuleVirtualDriveBreaks" xml:space="preserve">
+    <value>تركيب الأقراص الافتراضية (VHD/VHDX) والأدوات التي تعتمد عليها.</value>
+  </data>
+  <data name="RuleNdisVirtual" xml:space="preserve">
+    <value>ينشئ محولات شبكة افتراضية لشبكات VPN وأدوات المحاكاة الافتراضية.</value>
+  </data>
+  <data name="RuleNdisVirtualBreaks" xml:space="preserve">
+    <value>بعض عملاء VPN وشبكات الأجهزة الافتراضية.</value>
+  </data>
+  <data name="RuleUmBus" xml:space="preserve">
+    <value>ناقل لبرامج تشغيل وضع المستخدم.</value>
+  </data>
+  <data name="RuleUmBusBreaks" xml:space="preserve">
+    <value>بعض الحساسات والأجهزة المحمولة والطابعات وسماعات الواقع المختلط.</value>
+  </data>
+  <data name="RuleCompositeBus" xml:space="preserve">
+    <value>ناقل يستخدمه Windows لبناء الأجهزة المركّبة.</value>
+  </data>
+  <data name="RuleCompositeBusBreaks" xml:space="preserve">
+    <value>بعض المحولات اللاسلكية وأجهزة Bluetooth LE ومحطات الإرساء.</value>
+  </data>
+  <data name="RuleHyperV" xml:space="preserve">
+    <value>بنية المحاكاة الافتراضية لـ Hyper-V.</value>
+  </data>
+  <data name="RuleHyperVBreaks" xml:space="preserve">
+    <value>‏Hyper-V وWSL 2 وWindows Sandbox وDocker Desktop والأمان القائم على المحاكاة الافتراضية.</value>
+  </data>
+  <data name="RuleWifiDirect" xml:space="preserve">
+    <value>محول افتراضي لاتصالات Wi-Fi Direct.</value>
+  </data>
+  <data name="RuleWifiDirectBreaks" xml:space="preserve">
+    <value>نقطة اتصال الهاتف والعرض اللاسلكي (Miracast) والمشاركة القريبة عبر Wi-Fi.</value>
+  </data>
+  <data name="RuleTeredo" xml:space="preserve">
+    <value>محولات أنفاق IPv6 ‏(Teredo وISATAP).</value>
+  </data>
+  <data name="RuleTeredoBreaks" xml:space="preserve">
+    <value>دردشة حفلة شبكة Xbox واللعب الجماعي على بعض الشبكات وإعدادات IPv6 القديمة.</value>
+  </data>
+  <data name="RuleVirtualPrinter" xml:space="preserve">
+    <value>قائمة انتظار طابعة افتراضية (PDF أو XPS أو الفاكس أو OneNote).</value>
+  </data>
+  <data name="RuleVirtualPrinterBreaks" xml:space="preserve">
+    <value>الطباعة على تلك الطابعة الافتراضية.</value>
+  </data>
+  <data name="CheckBcdTimers" xml:space="preserve">
+    <value>مؤقتات الإقلاع المفروضة (bcdedit)</value>
+  </data>
+  <data name="CheckBcdTimersExplain" xml:space="preserve">
+    <value>‏useplatformclock وdisabledynamictick وuseplatformtick وtscsyncpolicy مخصصة لتصحيح الأخطاء؛ وفرضها يزيد عادةً العبء الإضافي للمؤقتات.</value>
+  </data>
+  <data name="CheckMitigations" xml:space="preserve">
+    <value>إجراءات التخفيف من ثغرات المعالج</value>
+  </data>
+  <data name="CheckMitigationsExplain" xml:space="preserve">
+    <value>يوقف FeatureSettingsOverride حماية Spectre وMeltdown. مكسب السرعة على المعالجات الحالية صغير ويصبح الحاسوب قابلًا للاستغلال.</value>
+  </data>
+  <data name="CheckAutoTuning" xml:space="preserve">
+    <value>الضبط التلقائي لنافذة استقبال TCP</value>
+  </data>
+  <data name="CheckAutoTuningExplain" xml:space="preserve">
+    <value>تقييد الضبط التلقائي يحد من سرعة التنزيل على الاتصالات السريعة ولا يخفض ping.</value>
+  </data>
+  <data name="CheckSvcHostSplit" xml:space="preserve">
+    <value>تجميع مضيفي الخدمات</value>
+  </data>
+  <data name="CheckSvcHostSplitExplain" xml:space="preserve">
+    <value>رفع SvcHostSplitThresholdInKB يخفي العمليات في "إدارة المهام" فقط؛ ومضيفو الخدمات المنفصلون أكثر استقرارًا.</value>
+  </data>
+  <data name="CheckThreadDpc" xml:space="preserve">
+    <value>‏DPCs المترابطة</value>
+  </data>
+  <data name="CheckThreadDpcExplain" xml:space="preserve">
+    <value>‏ThreadDpcEnable=0 يفرض تشغيل كل استدعاءات الإجراءات المؤجلة بأولوية عالية، مما قد يزيد زمن الاستجابة سوءًا.</value>
+  </data>
+  <data name="CheckErrorReporting" xml:space="preserve">
+    <value>الإبلاغ عن أخطاء Windows</value>
+  </data>
+  <data name="CheckErrorReportingExplain" xml:space="preserve">
+    <value>تعطيله يزيل تقارير الأعطال التي تساعد على تشخيص المشكلات ولا يحسّن الأداء.</value>
+  </data>
+  <data name="CheckInputQueues" xml:space="preserve">
+    <value>حجم قائمة انتظار الماوس ولوحة المفاتيح</value>
+  </data>
+  <data name="CheckInputQueuesExplain" xml:space="preserve">
+    <value>تقليص MouseDataQueueSize أو KeyboardDataQueueSize قد يُسقط إدخالات أثناء الدفعات؛ ولا يقلل تأخر الإدخال.</value>
+  </data>
+  <data name="CheckCsrssPriority" xml:space="preserve">
+    <value>أولوية csrss.exe</value>
+  </data>
+  <data name="CheckCsrssPriorityExplain" xml:space="preserve">
+    <value>‏csrss.exe عملية حرجة في Windows؛ فرض أولوية المعالج أو الإدخال/الإخراج لها لا يمنح فائدة ملموسة وقد يسبب عدم استقرار.</value>
+  </data>
+  <data name="CheckMpo" xml:space="preserve">
+    <value>التراكب متعدد المستويات معطَّل</value>
+  </data>
+  <data name="CheckMpoExplain" xml:space="preserve">
+    <value>يوقف OverlayTestMode ‏MPO. أبقه فقط إذا كان يصلح الوميض على معالج الرسومات لديك؛ وإلا فإن MPO يخفض زمن الاستجابة في الألعاب ضمن نوافذ.</value>
+  </data>
+  <data name="CheckMemoryManagement" xml:space="preserve">
+    <value>إعدادات مدير الذاكرة</value>
+  </data>
+  <data name="CheckMemoryManagementExplain" xml:space="preserve">
+    <value>‏DisablePagingExecutive وLargeSystemCache وIoPageLockLimit وCacheUnmapBehindLengthInMB قيم من عصر الخوادم تهدر الذاكرة على الحواسيب المكتبية.</value>
+  </data>
+  <data name="CheckRawMouseThrottle" xml:space="preserve">
+    <value>خنق الماوس الأولي</value>
+  </data>
+  <data name="CheckRawMouseThrottleExplain" xml:space="preserve">
+    <value>قيم RawMouseThrottle تخص النوافذ في الخلفية فقط؛ وفرضها يغيّر سلوك الفئران ذات معدل الاستقصاء العالي ولا يمنح مكسبًا في الألعاب.</value>
+  </data>
+  <data name="CheckGlobalTimer" xml:space="preserve">
+    <value>طلبات دقة المؤقت العامة</value>
+  </data>
+  <data name="CheckGlobalTimerExplain" xml:space="preserve">
+    <value>يجعل كل العمليات تتشارك أدق مؤقت يطلبه أي تطبيق، كما في Windows 10. يرفع استهلاك الطاقة؛ أبقه فقط إذا احتاجته لعبة قديمة محددة.</value>
+  </data>
+  <data name="CheckProcessorStateRange" xml:space="preserve">
+    <value>الحد الأدنى لحالة المعالج مقفل</value>
+  </data>
+  <data name="CheckProcessorStateRangeExplain" xml:space="preserve">
+    <value>خفضت أداة تعديل أعلى قيمة يسمح بها Windows للحد الأدنى لحالة المعالج (عادةً 100%). يبقى الإعداد عالقًا عند تلك القيمة، ولا يستطيع محرر خطة الطاقة رفعه، وقد يفشل تعديل خنق المعالج. يعيد الإصلاح حد Windows البالغ 100%.</value>
+  </data>
+  <data name="ScriptsTitle" xml:space="preserve">
+    <value>سكربتات Marius Heier</value>
+  </data>
+  <data name="ScriptsDescription" xml:space="preserve">
+    <value>أدوات المؤلف التفاعلية، تُشغَّل تمامًا كما يوثقها: يفتح TweakHub نافذة PowerShell كمسؤول تنزّل السكربت من tools.mariusheier.com وتشغّله. لا يفحص TweakHub ولا يغيّر ما يفعله السكربت.</value>
+  </data>
+  <data name="ScriptCpuDirect" xml:space="preserve">
+    <value>يرسم خريطة كل جهاز USB إلى وحدة تحكمه والمعالج، ثم يعرض تفعيل MSI وإيقاف توفير طاقة USB.</value>
+  </data>
+  <data name="ScriptDeepPoll" xml:space="preserve">
+    <value>يقيس معدل الاستقصاء الحقيقي وتذبذب الماوس ووحدة التحكم عبر تتبع النواة.</value>
+  </data>
+  <data name="ScriptDeepLog" xml:space="preserve">
+    <value>يسجل 30 ثانية من إدخال وحدة التحكم؛ ويسرد ما سيرسله قبل أي رفع.</value>
+  </data>
+  <data name="ScriptRig" xml:space="preserve">
+    <value>يقارن إعداد USB لديك بملفات تعريف شاركها مستخدمون آخرون ويمكنه إرسال إعدادك.</value>
+  </data>
+  <data name="ScriptRun" xml:space="preserve">
+    <value>تشغيل كمسؤول</value>
+  </data>
+  <data name="ScriptPage" xml:space="preserve">
+    <value>فتح الصفحة الرسمية</value>
+  </data>
+  <data name="ScriptWarningTitle" xml:space="preserve">
+    <value>سكربت من طرف ثالث</value>
+  </data>
+  <data name="ScriptWarningMessage" xml:space="preserve">
+    <value>‏{0} من صنع {2} وليس TweakHub. نزّل TweakHub هذا الإصدار مرة واحدة من موقع المؤلف، وهو الملف نفسه الذي يشغّله أمر المؤلف ذو السطر الواحد:
+
+{1}
+
+SHA-256: {3}
+
+إذا تابعت، فسيعمل بصلاحيات المسؤول بعد مطالبة UAC، وفقط ما دام الملف يطابق هذه التجزئة. لا يستطيع TweakHub فحص ما يفعله السكربت، ولا تغطي التجزئة إلا هذا السكربت الرئيسي: كل ما ينزّله أثناء تشغيله لا يُفحص. اقرأه أولًا في الصفحة الرسمية إذا لم تكن متأكدًا. يظهر هذا التحذير مجددًا كلما غيّر المؤلف {0}.</value>
+  </data>
+  <data name="LoadingInterrupts" xml:space="preserve">
+    <value>جارٍ قراءة إعدادات المقاطعات…</value>
+  </data>
+  <data name="LoadingUsb" xml:space="preserve">
+    <value>جارٍ تتبع أجهزة USB حتى المعالج…</value>
+  </data>
+  <data name="LoadingChecks" xml:space="preserve">
+    <value>جارٍ البحث عن التعديلات الضارة…</value>
+  </data>
+  <data name="TabLinks" xml:space="preserve">
+    <value>الاتصالات</value>
+  </data>
+  <data name="LinksDescription" xml:space="preserve">
+    <value>يفحص ما إذا كانت GPU ومحركات NVMe وبطاقات PCIe وأجهزة USB تعمل بالعرض والسرعة الكاملين، وما الذي يمر عبر مجموعة الشرائح. للقراءة فقط: انقل جهازًا إلى فتحة أو منفذ آخر ثم اضغط "فحص" مجددًا.</value>
+  </data>
+  <data name="LoadingLinks" xml:space="preserve">
+    <value>جارٍ قراءة روابط PCIe…</value>
+  </data>
+  <data name="PlatformTitle" xml:space="preserve">
+    <value>المنصة</value>
+  </data>
+  <data name="BoardLabel" xml:space="preserve">
+    <value>اللوحة الأم</value>
+  </data>
+  <data name="CpuLabel" xml:space="preserve">
+    <value>المعالج</value>
+  </data>
+  <data name="ChipsetLabel" xml:space="preserve">
+    <value>مجموعة الشرائح</value>
+  </data>
+  <data name="UplinkLabel" xml:space="preserve">
+    <value>رابط المعالج–مجموعة الشرائح</value>
+  </data>
+  <data name="LinksTitle" xml:space="preserve">
+    <value>أجهزة PCIe</value>
+  </data>
+  <data name="NoLinkDevices" xml:space="preserve">
+    <value>لم يُعثر على جهاز PCIe يتوفر له معلومات الرابط.</value>
+  </data>
+  <data name="LinkKindGpu" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="LinkKindNvme" xml:space="preserve">
+    <value>NVMe SSD</value>
+  </data>
+  <data name="LinkKindNetwork" xml:space="preserve">
+    <value>الشبكة</value>
+  </data>
+  <data name="LinkKindOther" xml:space="preserve">
+    <value>جهاز PCIe</value>
+  </data>
+  <data name="LinkStatusOk" xml:space="preserve">
+    <value>موافق</value>
+  </data>
+  <data name="LinkStatusCheck" xml:space="preserve">
+    <value>فحص</value>
+  </data>
+  <data name="LinkStatusBad" xml:space="preserve">
+    <value>يفقد أداءً</value>
+  </data>
+  <data name="LinkStatusUnknown" xml:space="preserve">
+    <value>غير قابل للقراءة</value>
+  </data>
+  <data name="AttachCpu" xml:space="preserve">
+    <value>متصل بالمعالج</value>
+  </data>
+  <data name="AttachChipset" xml:space="preserve">
+    <value>متصل بمجموعة الشرائح</value>
+  </data>
+  <data name="AttachUnknown" xml:space="preserve">
+    <value>لم يُحدَّد الاتصال</value>
+  </data>
+  <data name="RootPort" xml:space="preserve">
+    <value>المنفذ الجذر {0}</value>
+  </data>
+  <data name="LinkOk" xml:space="preserve">
+    <value>يعمل بكل المسارات وبالسرعة الكاملة التي يدعمها.</value>
+  </data>
+  <data name="LinkOkChipset" xml:space="preserve">
+    <value>يعمل بكل المسارات وبالسرعة الكاملة. يمر عبر مجموعة الشرائح التي تشترك في رابط واحد إلى المعالج مع USB وSATA والأجهزة الأخرى عليها.</value>
+  </data>
+  <data name="LinkLanesMissing" xml:space="preserve">
+    <value>يعمل بـ x{0} بدلًا من x{1}. عادةً تكون الفتحة أضيق أو تشترك معها في المسارات فتحة M.2 أو فتحة قريبة: راجع جدول مشاركة المسارات في دليل اللوحة الأم، أو انقل الجهاز إلى فتحة كاملة العرض.</value>
+  </data>
+  <data name="LinkGpuOnChipset" xml:space="preserve">
+    <value>تمر GPU عبر مجموعة الشرائح وتشترك في رابطها إلى المعالج مع USB وSATA ومحركات الأقراص الأخرى. انقلها إلى فتحة x16 الرئيسية، الأقرب إلى المعالج.</value>
+  </data>
+  <data name="LinkGpuGenLower" xml:space="preserve">
+    <value>الرابط عند PCIe {0} بدلًا من {1}. تخفضه معالجات الرسومات في الخمول: افتح لعبة أو تطبيقًا ثلاثي الأبعاد واضغط "فحص". إذا بقي كما هو، فالفتحة أو المعالج محدودان بـ PCIe {0}.</value>
+  </data>
+  <data name="LinkGenLower" xml:space="preserve">
+    <value>الرابط عند PCIe {0} بدلًا من {1}: الفتحة أبطأ من الجهاز. إذا كانت في اللوحة الأم فتحة PCIe {1} فارغة، فانقله إليها.</value>
+  </data>
+  <data name="LinkHidden" xml:space="preserve">
+    <value>تحتوي هذه البطاقة على مبدّل PCIe مدمج: لا يرى Windows إلا الرابط الداخلي، ولا يمكن قراءة الرابط الحقيقي دون بيانات من برنامج تشغيل GPU.</value>
+  </data>
+  <data name="LinkChipsetUnknown" xml:space="preserve">
+    <value>لم تُعرف مجموعة الشرائح: لا يمكن حساب النطاق الترددي المشترك.</value>
+  </data>
+  <data name="LinkChipsetIdle" xml:space="preserve">
+    <value>لا يمر أي جهاز سريع عبر مجموعة الشرائح.</value>
+  </data>
+  <data name="LinkChipsetOk" xml:space="preserve">
+    <value>الأجهزة السريعة على مجموعة الشرائح: {0}، حتى {1:0.#} GB/s. رابط {3} ‏({2:0.#} GB/s) كافٍ.</value>
+  </data>
+  <data name="LinkChipsetShared" xml:space="preserve">
+    <value>الأجهزة السريعة على مجموعة الشرائح: {0}، مجتمعة حتى {1:0.#} GB/s، أكثر من رابط {3} إلى المعالج ({2:0.#} GB/s). عند استخدامها في الوقت نفسه، مثل النسخ بين قرصي SSD، تتقاسم النطاق الترددي. هذا نطاق نظري وليس حركة مقاسة.</value>
+  </data>
+  <data name="UsbTitle" xml:space="preserve">
+    <value>أجهزة USB</value>
+  </data>
+  <data name="UsbKindHub" xml:space="preserve">
+    <value>موزّع</value>
+  </data>
+  <data name="UsbKindStorage" xml:space="preserve">
+    <value>التخزين</value>
+  </data>
+  <data name="UsbKindVideo" xml:space="preserve">
+    <value>الكاميرا</value>
+  </data>
+  <data name="UsbKindInput" xml:space="preserve">
+    <value>الإدخال</value>
+  </data>
+  <data name="UsbKindAudio" xml:space="preserve">
+    <value>الصوت</value>
+  </data>
+  <data name="UsbKindOther" xml:space="preserve">
+    <value>جهاز USB</value>
+  </data>
+  <data name="LinkUsbSlowPort" xml:space="preserve">
+    <value>يدعم USB 3 لكنه يعمل بسرعة USB 2 ‏(480 Mb/s). وصّله بمنفذ USB 3 (أزرق عادةً أو عليه علامة SS) بكابل USB 3 ودون موزع USB 2 بينهما، ثم اضغط "فحص".</value>
+  </data>
+  <data name="LinkUsbInputHub" xml:space="preserve">
+    <value>يمر عبر {0} من الموزعات. للماوس أو لوحة المفاتيح يكون منفذ على الحاسوب أفضل: لا يشارك الموزع مع أجهزة أخرى.</value>
+  </data>
+  <data name="LinkUsbSharedHub" xml:space="preserve">
+    <value>يشترك في موزع مع {0}: كل ما خلف الموزع يمر عبر رابط واحد إلى الحاسوب، لذا تتقاسم النطاق الترددي عند استخدامها معًا. وصّل أحدها مباشرة بالحاسوب.</value>
+  </data>
+  <data name="LinkUsbOk" xml:space="preserve">
+    <value>يعمل بالسرعة التي يدعمها.</value>
+  </data>
+  <data name="LinkUsbUnknown" xml:space="preserve">
+    <value>لم يبلّغ الموزع عن سرعة هذا المنفذ.</value>
+  </data>
+  <data name="SourceCpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="SourceChipset" xml:space="preserve">
+    <value>مجموعة الشرائح</value>
+  </data>
+  <data name="M2Label" xml:space="preserve">
+    <value>فتحات M.2</value>
+  </data>
+  <data name="SlotsLabel" xml:space="preserve">
+    <value>فتحات PCIe</value>
+  </data>
+  <data name="SharingLabel" xml:space="preserve">
+    <value>مشاركة المسارات</value>
+  </data>
+  <data name="SharingNone" xml:space="preserve">
+    <value>لا شيء لهذه الفتحات</value>
+  </data>
+  <data name="SharingDisables" xml:space="preserve">
+    <value>‏{0} قيد الاستخدام: {1} معطَّلة</value>
+  </data>
+  <data name="SharingLanes" xml:space="preserve">
+    <value>‏{0} قيد الاستخدام: {1} تعمل بـ x{2}</value>
+  </data>
+  <data name="BoardNotListed" xml:space="preserve">
+    <value>هذه اللوحة الأم ليست في قائمة TweakHub بعد: تبقى النصائح عامة.</value>
+  </data>
+  <data name="HintSharing" xml:space="preserve">
+    <value>على هذه اللوحة الأم: {0}.</value>
+  </data>
+  <data name="HintFasterM2" xml:space="preserve">
+    <value>فتحات M.2 حتى PCIe {0} على هذه اللوحة الأم: {1}.</value>
+  </data>
+  <data name="HintCpuM2" xml:space="preserve">
+    <value>فتحات M.2 المتصلة بالمعالج على هذه اللوحة الأم: {0}. تبدو واحدة على الأقل فارغة: إنها أفضل مكان لقرص النظام أو الألعاب.</value>
+  </data>
+  <data name="HintSlotGen" xml:space="preserve">
+    <value>تعمل الفتحة الرئيسية على هذه اللوحة الأم ({0}) حتى PCIe {1}.</value>
+  </data>
+  <data name="LinkSlotLimit" xml:space="preserve">
+    <value>تعمل الفتحة حتى PCIe {0}: الجهاز عند أقصى ما تسمح به هذه اللوحة الأم.</value>
+  </data>
+  <data name="LinkSlotLanes" xml:space="preserve">
+    <value>توصل هذه اللوحة الأم فتحة M.2 بمسارات x{0}: يعمل القرص بما توفره الفتحة وليس بسرعته الكاملة.</value>
+  </data>
+  <data name="HintWiderM2" xml:space="preserve">
+    <value>فتحات M.2 ذات مسارات x{0} على هذه اللوحة الأم: {1}.</value>
+  </data>
+  <data name="AdviceUnknown" xml:space="preserve">
+    <value>لم يُقيَّم — اتركه ممكَّنًا</value>
+  </data>
+  <data name="RuleUnknown" xml:space="preserve">
+    <value>لا توجد توصية موثقة بتعطيل هذا الجهاز. كون الجهاز يعمل أو كون الناقل دون أجهزة فرعية ليس دليلًا على هدر وقت المعالج؛ اتركه ممكَّنًا ما لم تعرف وظيفته.</value>
+  </data>
+  <data name="RuleUnknownBreaks" xml:space="preserve">
+    <value>الجهاز وأي وظائف تعتمد عليه. التأثير الدقيق غير معروف؛ تحقق من برنامج تشغيله والأجهزة المتصلة أولًا.</value>
+  </data>
+  <data name="RuleUsbHub" xml:space="preserve">
+    <value>موزع USB، بما فيه موزعات اللوحة الأم الداخلية. اتركه ممكَّنًا: قد يخدم اتصال USB داخلي إضاءة RGB أو وحدات التحكم في المراوح أو Bluetooth أو منافذ الصندوق.</value>
+  </data>
+  <data name="RuleUsbHubBreaks" xml:space="preserve">
+    <value>كل الأجهزة أسفل هذا الموزع، وربما الماوس/لوحة المفاتيح والتحكم في الإضاءة أو التبريد أو ملحقات داخلية. لا تعطّله لتقليل زمن الاستجابة.</value>
+  </data>
+  <data name="LinkUsbHub" xml:space="preserve">
+    <value>موزع USB (ربما داخلي). تعرض موزعات USB 3 أيضًا رفيق USB 2: ‏480 Mb/s وحدها لا تثبت اتصالًا بطيئًا. لا يحدد اسم الموزع أجهزة RGB/المراوح خلفه.</value>
+  </data>
+  <data name="CheckPreviewReads" xml:space="preserve">
+    <value>يقرأ</value>
+  </data>
+  <data name="CheckPreviewRepair" xml:space="preserve">
+    <value>ينفّذ الإصلاح</value>
+  </data>
+  <data name="CheckPreviewTooltip" xml:space="preserve">
+    <value>عرض ما يقرؤه هذا الفحص وما يغيّره "إصلاح"</value>
+  </data>
+  <data name="DisableUnused" xml:space="preserve">
+    <value>تعطيل غير المستخدَمة</value>
+  </data>
+  <data name="DisableUnusedHint" xml:space="preserve">
+    <value>يبحث عن الأجهزة التي لا يستخدمها هذا الحاسوب ويعطّل ما تحدده منها، بمطالبة مسؤول واحدة. يعيد "إعادة تمكين الكل" تشغيلها.</value>
+  </data>
+  <data name="UnusedNone" xml:space="preserve">
+    <value>لم يُعثر على أجهزة غير مستخدمة: لا شيء لتعطيله.</value>
+  </data>
+  <data name="UnusedMessage" xml:space="preserve">
+    <value>لا تُستخدم هذه الأجهزة على هذا الحاسوب. ألغِ تحديد ما تريد الإبقاء عليه. يمكن إعادة تشغيلها في أي وقت عبر "إعادة تمكين الكل". بطاقات الشبكة غير محددة: حدد واحدة فقط إذا كنت لا تستخدمها أبدًا (مثل Wi-Fi على حاسوب مكتبي متصل بالكابل دائمًا).</value>
+  </data>
+  <data name="UnusedFailed" xml:space="preserve">
+    <value>تعذّر تعطيل هذه الأجهزة:
+{0}</value>
+  </data>
+  <data name="UnusedAlways" xml:space="preserve">
+    <value>لا يلزم أبدًا على حاسوب عادي</value>
+  </data>
+  <data name="UnusedTunnel" xml:space="preserve">
+    <value>نفق IPv6 قديم، نادر الاستخدام</value>
+  </data>
+  <data name="UnusedRemoteDesktop" xml:space="preserve">
+    <value>سطح المكتب البعيد متوقف</value>
+  </data>
+  <data name="UnusedVpn" xml:space="preserve">
+    <value>لا يوجد اتصال VPN أو PPPoE مُعدّ في Windows</value>
+  </data>
+  <data name="UnusedNic" xml:space="preserve">
+    <value>بطاقة شبكة دون رابط؛ توجد بطاقة أخرى متصلة</value>
+  </data>
+  <data name="UnusedNicSlower" xml:space="preserve"><value>متصلة، لكن {0} أسرع: مع اتصالين نشطين قد يرسل Windows الألعاب عبر الأبطأ.</value></data>
+  <data name="UnusedGpuAudio" xml:space="preserve"><value>صوت HDMI/DisplayPort لبطاقة الرسومات، وليس جهاز التشغيل أو التسجيل الافتراضي. أبقه إذا كنت تستخدم مكبرات الشاشة.</value></data>
+  <data name="UnusedOnboardAudio" xml:space="preserve"><value>بطاقة صوت مدمجة ليست جهاز التشغيل أو التسجيل الافتراضي. أبقها إذا كنت توصل أي شيء بمقابس الصوت في الحاسوب.</value></data>
+  <data name="TabDrivers" xml:space="preserve">
+    <value>برامج التشغيل</value>
+  </data>
+  <data name="DriversTitle" xml:space="preserve">
+    <value>إصدارات برامج التشغيل القديمة</value>
+  </data>
+  <data name="DriversDescription" xml:space="preserve">
+    <value>يبحث عن حزم برامج تشغيل أقدم من أطراف ثالثة حلت محلها إصدارات أحدث ولا يستخدمها أي جهاز. تُصدَّر كل حزمة إلى نسخة احتياطية قبل أن يزيلها Windows، ويمكن استعادتها أدناه. لا يُقترح أبدًا برامج التشغيل المستخدمة أو برامج تشغيل VPN والأجهزة الافتراضية والمرشحات. يحتاج الفحص إلى صلاحيات المسؤول.</value>
+  </data>
+  <data name="DriversScan" xml:space="preserve">
+    <value>فحص مخزن برامج التشغيل</value>
+  </data>
+  <data name="DriversScanning" xml:space="preserve">
+    <value>جارٍ قراءة مخزن برامج التشغيل…</value>
+  </data>
+  <data name="DriversScanned" xml:space="preserve">
+    <value>‏{0} من حزم الأطراف الثالثة، و{1} من الإصدارات القديمة التي يمكن إزالتها.</value>
+  </data>
+  <data name="DriversNone" xml:space="preserve">
+    <value>‏{0} من حزم الأطراف الثالثة: لا إصدارات قديمة لإزالتها.</value>
+  </data>
+  <data name="DriversRemove" xml:space="preserve">
+    <value>إزالة الإصدارات القديمة</value>
+  </data>
+  <data name="DriversRemoveMessage" xml:space="preserve">
+    <value>ألغِ تحديد أي حزمة تريد الإبقاء عليها. تُنسخ كل واحدة احتياطيًا أولًا؛ ويرفض Windows إزالة حزمة لا يزال جهاز يستخدمها.</value>
+  </data>
+  <data name="DriversRemoving" xml:space="preserve">
+    <value>جارٍ النسخ الاحتياطي والإزالة…</value>
+  </data>
+  <data name="DriversRemoved" xml:space="preserve">
+    <value>تمت إزالة {0} من الحزم. نسخها الاحتياطية مدرجة أدناه.</value>
+  </data>
+  <data name="DriversFailed" xml:space="preserve">
+    <value>تم الإبقاء على هذه الحزم:
+{0}</value>
+  </data>
+  <data name="DriversBackups" xml:space="preserve">
+    <value>النسخ الاحتياطية لبرامج التشغيل المزالة</value>
+  </data>
+  <data name="DriversNoBackups" xml:space="preserve">
+    <value>لا توجد برامج تشغيل مزالة.</value>
+  </data>
+  <data name="DriversRestore" xml:space="preserve">
+    <value>استعادة</value>
+  </data>
+  <data name="DriversRestoreConfirm" xml:space="preserve">
+    <value>هل تريد إعادة {0} إلى مخزن برامج تشغيل Windows؟ تُحذف النسخة الاحتياطية بعد استعادتها.</value>
+  </data>
+  <data name="DriversColumnProvider" xml:space="preserve">
+    <value>المزود</value>
+  </data>
+  <data name="DriversColumnVersion" xml:space="preserve">
+    <value>الإصدار</value>
+  </data>
+  <data name="DriversColumnNewer" xml:space="preserve">
+    <value>إصدار أحدث</value>
+  </data>
+  <data name="DriversColumnDate" xml:space="preserve">
+    <value>التاريخ</value>
+  </data>
+  <data name="UnusedVpnOtherUser" xml:space="preserve">
+    <value>لا يوجد اتصال VPN أو PPPoE لك، لكن لدى مستخدم آخر اتصال ({0}): اتركه مشغلًا إذا كان يستخدمه</value>
+  </data>
+  <data name="UnusedVpnUnchecked" xml:space="preserve">
+    <value>لا يوجد اتصال VPN أو PPPoE لك؛ وتعذّر فحص اتصالات {0} (شغّل TweakHub كمسؤول لقراءتها)</value>
+  </data>
+  <data name="RemoveGhosts" xml:space="preserve">
+    <value>إزالة الأجهزة الشبحية</value>
+  </data>
+  <data name="RemoveGhostsHint" xml:space="preserve">
+    <value>يزيل الأجهزة المثبتة وغير المتصلة بعد الآن (تظهر على أنها غير موجودة). لا تُمس الأجهزة الموجودة أبدًا.</value>
+  </data>
+  <data name="RemoveGhostsMessage" xml:space="preserve">
+    <value>‏{0} من الأجهزة مثبتة لكنها غير متصلة. ستُزال المحددة منها من Windows. تُخفى الأجهزة المستخدمة مؤخرًا افتراضيًا ولا تُزال أبدًا وهي مخفية. تُدرج أجهزة البرامج (ROOT وSWD وSW وUMB وHTREE) دون تحديد: بعضها مخفي عمدًا ولا يزال مطلوبًا.
+
+لا يمكن التراجع عن الإزالة من TweakHub. لا يعود الجهاز المزال إلا عندما يكتشفه Windows مجددًا، مثل إعادة توصيله؛ وقد تُفقد إعداداته (مثل منفذ COM ثابت أو إعدادات الشبكة).</value>
+  </data>
+  <data name="RemoveGhostsDone" xml:space="preserve">
+    <value>تمت إزالة {0} من {1} من الأجهزة.</value>
+  </data>
+  <data name="RemoveGhostsNotRemoved" xml:space="preserve">
+    <value>لم تُزَل (اتصلت مجددًا أو رفض Windows):
+{0}</value>
+  </data>
+  <data name="RemoveGhostsNone" xml:space="preserve">
+    <value>لا يوجد جهاز مثبت وغير متصل.</value>
+  </data>
+  <data name="RemoveGhostsConfirm" xml:space="preserve">
+    <value>هل تريد إزالة {0} من الأجهزة من Windows؟ لا يمكن التراجع عن ذلك من TweakHub.</value>
+  </data>
+  <data name="GhostHideRecent" xml:space="preserve">
+    <value>إخفاء الأجهزة المستخدمة خلال آخر</value>
+  </data>
+  <data name="GhostHideRecentDays" xml:space="preserve">
+    <value>يومًا</value>
+  </data>
+  <data name="GhostLastUsedUnknown" xml:space="preserve">
+    <value>غير معروف</value>
+  </data>
+  <data name="GhostLastUsedUnknownHint" xml:space="preserve">
+    <value>لم يسجل Windows تاريخًا لهذا الجهاز</value>
+  </data>
+  <data name="GhostColumnDevice" xml:space="preserve">
+    <value>جهاز</value>
+  </data>
+  <data name="GhostColumnLastUsed" xml:space="preserve">
+    <value>آخر استخدام</value>
+  </data>
+  <data name="GhostToday" xml:space="preserve">
+    <value>اليوم</value>
+  </data>
+  <data name="GhostYesterday" xml:space="preserve">
+    <value>أمس</value>
+  </data>
+  <data name="GhostDaysAgo" xml:space="preserve">
+    <value>منذ {0} من الأيام</value>
+  </data>
+  <data name="GhostSelected" xml:space="preserve">
+    <value>‏{0} من {1} محددة</value>
+  </data>
+  <data name="GhostRemoveButton" xml:space="preserve">
+    <value>إزالة {0}</value>
+  </data>
+  <data name="GhostUnnamed" xml:space="preserve">
+    <value>جهاز دون اسم</value>
+  </data>
+  <data name="GhostSelectAll" xml:space="preserve">
+    <value>تحديد الكل</value>
+  </data>
+  <data name="GhostSelectNone" xml:space="preserve">
+    <value>إلغاء تحديد الكل</value>
+  </data>
+  <data name="GhostColumnInstalled" xml:space="preserve">
+    <value>مثبَّت</value>
+  </data>
+  <data name="MissingDrivers" xml:space="preserve"><value>برامج تشغيل مفقودة</value></data>
+  <data name="DriverOemHint" xml:space="preserve"><value>يشير الرمز 28 إلى برنامج تشغيل مفقود. بالنسبة للبرنامج الثابت وBIOS وبرامج التشغيل الحرجة للإقلاع، استخدم الدعم الخاص بطراز حاسوبك أو لوحتك الأم تحديدًا.</value></data>
+  <data name="SearchWindowsDrivers" xml:space="preserve"><value>البحث في Windows Update عن برامج التشغيل</value></data>
+  <data name="WindowsCode" xml:space="preserve"><value>رمز Windows</value></data>
+  <data name="NoDeviceProblems" xml:space="preserve"><value>لم يُعثر على مشكلات في الأجهزة.</value></data>
+  <data name="DriverSearchFound" xml:space="preserve"><value>المرشحون المطابقون للجهاز المحدد</value></data>
+  <data name="DriverSearchNone" xml:space="preserve"><value>لم يُرجَع أي مرشح مطابق.</value></data>
+  <data name="DriverSearchUnavailable" xml:space="preserve"><value>البحث عن برامج التشغيل غير متاح</value></data>
+  <data name="DriverSearchPolicy" xml:space="preserve"><value>الوصول محظور بنهج Windows Update</value></data>
+  <data name="BoosterExternal" xml:space="preserve"><value>هل تريد فتح الموقع الرسمي؟ يتضمن هذا المنتج الخارجي عروضًا ترويجية.</value></data>
+  <data name="DriverInventoryUnavailable" xml:space="preserve"><value>جرد WinGet غير متاح.</value></data>
+  <data name="DriverInstallUnverified" xml:space="preserve"><value>تعذّر التحقق من التثبيت.</value></data>
+  <data name="DriverOpenManually" xml:space="preserve"><value>افتح {0} من "ابدأ" أو من مجلد تثبيته. لم يُعثر على مشغّل مسجَّل فريد.</value></data>
+  <data name="UsbTopologyTitle" xml:space="preserve"><value>مخطط USB</value></data>
+  <data name="UsbExport" xml:space="preserve"><value>تصدير تشخيصات USB</value></data>
+  <data name="UsbControllerCountLabel" xml:space="preserve"><value>وحدات تحكم USB في Windows</value></data>
+  <data name="UsbTopologySummary" xml:space="preserve"><value>كل مربع هو موصل: يُدمج نصفاه USB 2 وUSB 3 عندما يبلّغ برنامج تشغيل الموزع عنهما. يُستنتج الارتباط بالمعالج أو مجموعة الشرائح من بيانات أجهزة PCI؛ والمواضع كما تعلنها اللوحة الأم.</value></data>
+  <data name="UsbSelectionHint" xml:space="preserve"><value>حدد جهازًا لفحص سرعته المتفاوض عليها وحالة رابطه.</value></data>
+  <data name="CompanionPorts" xml:space="preserve"><value>المنفذان {0} + {1}</value></data>
+  <data name="UsbDeclaredLocation" xml:space="preserve"><value>الموضع المعلن من اللوحة الأم: {0}</value></data>
+  <data name="UsbPortInternal" xml:space="preserve"><value>منفذ داخلي (لا يمكن للمستخدم التوصيل به)</value></data>
+  <data name="UsbTypeC" xml:space="preserve"><value>موصل USB-C</value></data>
+  <data name="UsbPanelBack" xml:space="preserve"><value>خلفي</value></data>
+  <data name="UsbPanelFront" xml:space="preserve"><value>أمامي</value></data>
+  <data name="UsbPanelTop" xml:space="preserve"><value>علوي</value></data>
+  <data name="UsbPanelBottom" xml:space="preserve"><value>سفلي</value></data>
+  <data name="UsbPanelLeft" xml:space="preserve"><value>يسار</value></data>
+  <data name="UsbPanelRight" xml:space="preserve"><value>يمين</value></data>
+  <data name="UsbDeclaredPolling" xml:space="preserve"><value>معدل الاستقصاء المعلن: {0} Hz ‏(فاصل {1} µs، من واصفات الجهاز، غير مقاس)</value></data>
+  <data name="UsbAudioVideo" xml:space="preserve"><value>جهاز صوت/فيديو (من فئات أجهزته في Windows)</value></data>
+  <data name="UsbMaxPower" xml:space="preserve"><value>أقصى تيار مطلوب: {0} mA ‏(يعلنه الجهاز، وليس استهلاكه)</value></data>
+  <data name="UsbRecommended" xml:space="preserve"><value>موصى به</value></data>
+  <data name="UsbRecommendedReason" xml:space="preserve"><value>منفذ فارغ مُوصى به. {0}؛ {1} من أجهزة الصوت/الفيديو على وحدة التحكم نفسها. الرابط مستنتج: لا يوجد وعد بتحسن زمن الاستجابة.</value></data>
+  <data name="UsbTreeView" xml:space="preserve"><value>عرض شجري</value></data>
+  <data name="UsbAllPorts" xml:space="preserve"><value>عرض كل المنافذ</value></data>
+  <data name="UsbBehindHub" xml:space="preserve"><value>خلف موزع</value></data>
+  <data name="UsbInferredShort" xml:space="preserve"><value>‏{0} (مستنتج)</value></data>
+  <data name="UsbInternalShort" xml:space="preserve"><value>داخلي</value></data>
+  <data name="UsbLocationShort" xml:space="preserve"><value>‏{0} (معلن)</value></data>
+  <data name="UsbPollingShort" xml:space="preserve"><value>‏{0} Hz معلن</value></data>
+  <data name="UsbAudioVideoShort" xml:space="preserve"><value>صوت/فيديو</value></data>
+  <data name="UsbMaxPowerShort" xml:space="preserve"><value>بحد أقصى {0} mA</value></data>
+  <data name="UsbHighlightRecommended" xml:space="preserve"><value>تمييز المنفذ المُوصى به</value></data>
+  <data name="LogicalPort" xml:space="preserve"><value>المنفذ المنطقي {0}</value></data>
+  <data name="EmptyPort" xml:space="preserve"><value>فارغ</value></data>
+  <data name="UnknownUsbPath" xml:space="preserve"><value>الأصل غير متاح</value></data>
+  <data name="UsbInferredAttachment" xml:space="preserve"><value>‏{0} (مستنتج من بيانات أجهزة PCI)</value></data>
+  <data name="UsbIdentify" xml:space="preserve"><value>تحديد الموصل</value></data>
+  <data name="UsbCancelIdentify" xml:space="preserve"><value>إلغاء التحديد</value></data>
+  <data name="UsbConnectorName" xml:space="preserve"><value>اسم الموصل</value></data>
+  <data name="UsbConfirmConnector" xml:space="preserve"><value>تأكيد الموصل</value></data>
+  <data name="UsbForgetConnector" xml:space="preserve"><value>إزالة الاسم</value></data>
+  <data name="UsbMappingHint" xml:space="preserve"><value>حدد موصلًا فعليًا، أو اختر منفذًا منطقيًا سبق أن تتبعته. قد يعرض USB 2 وUSB 3 منافذ منطقية منفصلة.</value></data>
+  <data name="UsbConnectOne" xml:space="preserve"><value>وصّل جهازًا واحدًا بالموصل وانتظر الفحص، أو اختر "فحص". إذا تغيرت عدة منافذ، فافصل جهاز الاختبار وابدأ من جديد.</value></data>
+  <data name="UsbConnectorDetected" xml:space="preserve"><value>تم اكتشاف {0} · {1}. سمِّ الموصل الفعلي لتأكيده.</value></data>
+  <data name="UsbConnectorNameRequired" xml:space="preserve"><value>أدخل اسمًا للموصل.</value></data>
+  <data name="UsbConnectorConfirmed" xml:space="preserve"><value>تم حفظ الموصل على هذا الحاسوب.</value></data>
+  <data name="UsbConnectorForgotten" xml:space="preserve"><value>تمت إزالة اسم الموصل.</value></data>
+  <data name="UsbPortError" xml:space="preserve"><value>خطأ في الاتصال</value></data>
+  <data name="DriverProblemsTab" xml:space="preserve"><value>مشكلات الأجهزة</value></data>
+  <data name="DriverStoreTab" xml:space="preserve"><value>مخزن برامج التشغيل</value></data>
+  <data name="DriverHardwareIds" xml:space="preserve"><value>معرّفات العتاد</value></data>
+  <data name="DriverStatusColumn" xml:space="preserve"><value>الحالة</value></data>
+  <data name="DriverOpenTool" xml:space="preserve"><value>فتح</value></data>
+  <data name="DriverInstallAndOpen" xml:space="preserve"><value>تثبيت وفتح</value></data>
+  <data name="PresetStandard" xml:space="preserve"><value>قياسي</value></data>
+  <data name="PresetGaming" xml:space="preserve"><value>الألعاب</value></data>
+  <data name="PresetLabel" xml:space="preserve"><value>إعداد التعطيل المسبق</value></data>
+  <data name="PresetHint" xml:space="preserve"><value>يوصي "قياسي" بالأجهزة غير المستخدمة بوضوح فقط. ويوصي "الألعاب" أيضًا ببطاقات الشبكة دون كابل ووظائف الصوت التي لا تستخدمها.</value></data>
+  <data name="UndoLast" xml:space="preserve"><value>التراجع عن آخر تعطيل</value></data>
+  <data name="UndoLastHint" xml:space="preserve"><value>يعيد تشغيل ما أوقفه آخر تنفيذ لـ "تعطيل غير المستخدَمة"، حتى لو توقف في منتصف الطريق أو قبل إعادة التشغيل.</value></data>
+  <data name="UndoLastConfirm" xml:space="preserve"><value>هل تريد إعادة تمكين الأجهزة التي أوقفها آخر تعطيل؟</value></data>
+  <data name="PlanExcludedState" xml:space="preserve"><value>ليس في حالة عمل.</value></data>
+  <data name="PlanExcludedAvoid" xml:space="preserve"><value>تعطيله غير مُوصى به.</value></data>
+  <data name="PlanExcludedClass" xml:space="preserve"><value>فئة أجهزة أساسية: لا تُعرض أبدًا.</value></data>
+  <data name="PlanExcludedProtected" xml:space="preserve"><value>يعتمد عليه التخزين أو الإدخال أو اتصال الشبكة أو الصوت المختار.</value></data>
+  <data name="CautionRemoteSession" xml:space="preserve"><value>أنت في جلسة سطح مكتب بعيد: قد يؤدي تعطيل هذا إلى قطعها.</value></data>
+  <data name="CautionNicBound" xml:space="preserve"><value>يستخدم مبدّل أو جسر افتراضي هذه البطاقة (Hyper-V والأجهزة الافتراضية).</value></data>
+  <data name="CautionCable" xml:space="preserve"><value>لن يعمل كابل يُوصَّل لاحقًا حتى تعيد تمكين البطاقة.</value></data>
+  <data name="PlanExcludedAudioDefault" xml:space="preserve"><value>يستخدم إعداد افتراضي نشط في Windows جهاز الصوت هذا. غيّر الافتراضي في إعدادات الصوت في Windows ليصبح الجهاز مؤهلًا.</value></data>
+  <data name="OpenSoundSettings" xml:space="preserve"><value>فتح إعدادات الصوت في Windows</value></data>
+  <data name="SoundEnhancementsHint" xml:space="preserve"><value>لإيقاف تحسينات الصوت حيثما توفرت، حدد الإخراج أو الميكروفون في إعدادات الصوت في Windows. قد يؤثر هذا على إلغاء الصدى وكبت الضوضاء.</value></data>
+  <data name="AudioPairTitle" xml:space="preserve"><value>الصوت الذي تبقيه</value></data>
+  <data name="AudioPairMessage" xml:space="preserve"><value>اختر جهاز التشغيل والميكروفون اللذين تستخدمهما. يمكن بعدها تعطيل وظائف الصوت التي لا تخدم أيًا منهما.</value></data>
+  <data name="AudioPairOutput" xml:space="preserve"><value>التشغيل</value></data>
+  <data name="AudioPairMic" xml:space="preserve"><value>التسجيل</value></data>
+  <data name="AudioPairNone" xml:space="preserve"><value>لا شيء</value></data>
+  <data name="AudioPairUnknown" xml:space="preserve"><value>تعذّر على Windows الإبلاغ عن أجهزة الصوت، لذا لن تُمس أي وظيفة صوتية.</value></data>
+  <data name="AudioPairConfirm" xml:space="preserve"><value>تأكيد</value></data>
+  <data name="AudioPairSkip" xml:space="preserve"><value>تخطي الصوت</value></data>
+  <data name="BusIntegrated" xml:space="preserve"><value>مدمج</value></data>
+  <data name="UnusedHeader" xml:space="preserve"><value>الإعداد المسبق {0} · التشغيل: {1} · التسجيل: {2}</value></data>
+  <data name="UnusedAudioSkipped" xml:space="preserve"><value>تم تخطي الصوت: لا تُمس أي وظيفة صوتية.</value></data>
+  <data name="UnusedRecommended" xml:space="preserve"><value>مُوصى به ({0})</value></data>
+  <data name="UnusedReview" xml:space="preserve"><value>للمراجعة ({0})</value></data>
+  <data name="UnusedChangeAudio" xml:space="preserve"><value>تغيير الصوت</value></data>
+  <data name="UnusedDisableSelected" xml:space="preserve"><value>تعطيل المحدد ({0})</value></data>
+  <data name="OutcomeChanged" xml:space="preserve"><value>تم ({0}):</value></data>
+  <data name="OutcomeRestart" xml:space="preserve"><value>تم، تلزم إعادة التشغيل ({0}):</value></data>
+  <data name="OutcomeSkipped" xml:space="preserve"><value>تم التخطي ({0}):</value></data>
+  <data name="OutcomeFailed" xml:space="preserve"><value>فشل ({0}):</value></data>
+  <data name="OutcomeInterrupted" xml:space="preserve"><value>لم يُبلَغ إليه، الحالة غير معروفة ({0}):</value></data>
+  <data name="OutcomePending" xml:space="preserve"><value>ستُعاد المحاولة عند عودة الجهاز ({0}):</value></data>
+  <data name="OutcomeAlready" xml:space="preserve"><value>معطَّل بالفعل</value></data>
+  <data name="OutcomeStateChanged" xml:space="preserve"><value>تغيرت حالته منذ المعاينة</value></data>
+  <data name="OperationNotRun" xml:space="preserve"><value>لم يتغير شيء: {0}</value></data>
+  <data name="RestartNotice" xml:space="preserve"><value>أعد تشغيل Windows لإتمام التغيير على: {0}</value></data>
+  <data name="VerifyOk" xml:space="preserve"><value>بعد إعادة التشغيل، أصبح آخر تغيير للأجهزة ساريًا.</value></data>
+  <data name="VerifyBad" xml:space="preserve"><value>بعد إعادة التشغيل، هذه الأجهزة ليست كما هو متوقع: {0}</value></data>
+  <data name="CheckDiagnosticServices" xml:space="preserve"><value>خدمات التشخيص</value></data>
+  <data name="CheckDiagnosticServicesExplain" xml:space="preserve"><value>قد تمنع خدمات التشخيص المعطَّلة Windows من استكشاف مشكلات الأجهزة أو الشبكة وإصلاحها.</value></data>
+  <data name="CheckSystemEventLogging" xml:space="preserve"><value>تسجيل أحداث النظام</value></data>
+  <data name="CheckSystemEventLoggingExplain" xml:space="preserve"><value>قد تترك جلسات سجل الأحداث المعطَّلة ثغرات في السجلات المستخدمة لتشخيص الأعطال أو التحقيق في الحوادث.</value></data>
+  <data name="InventoryStorage" xml:space="preserve"><value>محرك أقراص النظام</value></data>
+  <data name="InventoryGraphics" xml:space="preserve"><value>الرسومات</value></data>
+  <data name="InventoryApps" xml:space="preserve"><value>تطبيقات Windows</value></data>
+  <data name="InventoryRefresh" xml:space="preserve"><value>فحص</value></data>
+  <data name="InventoryCompress" xml:space="preserve"><value>ضغط Windows</value></data>
+  <data name="InventoryDecompress" xml:space="preserve"><value>فك ضغط Windows</value></data>
+  <data name="InventoryProvisioned" xml:space="preserve"><value>التطبيقات المجهَّزة للمستخدمين الجدد</value></data>
+  <data name="InventorySelectedApp" xml:space="preserve"><value>فتح إعدادات التطبيق المحدد</value></data>
+  <data name="InventoryCurrentUser" xml:space="preserve"><value>تطبيقات المستخدم الحالي</value></data>
+  <data name="InventoryReport" xml:space="preserve"><value>نتائج الفحص</value></data>
+  <data name="InventoryStorageDescription" xml:space="preserve"><value>افحص CompactOS والمساحة الفارغة وإشعارات TRIM والتخزين المحجوز على محرك Windows. يحتاج الفحص الكامل إلى وصول المسؤول.</value></data>
+  <data name="InventoryGraphicsDescription" xml:space="preserve"><value>اطّلع على محولات الرسومات التي اكتشفها Windows. في إعدادات الرسومات، اختر تطبيقًا لتحديد GPU الخاصة به أو ضبط تحسينات وضع النوافذ.</value></data>
+  <data name="InventoryAppsDescription" xml:space="preserve"><value>أدر التطبيقات المحزَّمة لحسابك. اضغط باستمرار على Ctrl أو Shift لتحديد عدة تطبيقات مدعومة. تُعرض التطبيقات المجهَّزة بشكل منفصل.</value></data>
+  <data name="InventoryGraphicsSettings" xml:space="preserve"><value>فتح إعدادات الرسومات في Windows</value></data>
+  <data name="InventoryAppsSettings" xml:space="preserve"><value>فتح التطبيقات المثبتة</value></data>
+  <data name="InventoryProvisionedHint" xml:space="preserve"><value>اختر الزر أعلاه لفحص الحزم المجهَّزة للحسابات الجديدة. يحتاج هذا الفحص إلى وصول المسؤول.</value></data>
+  <data name="InventoryEmpty" xml:space="preserve"><value>لم يُعثر على عناصر.</value></data>
+  <data name="InventoryDiskSpace" xml:space="preserve"><value>‏{0}  ·  {1:N1} GiB فارغة من {2:N1} GiB</value></data>
+  <data name="InventoryTrim" xml:space="preserve"><value>نهج إشعارات TRIM</value></data>
+  <data name="InventoryReserved" xml:space="preserve"><value>التخزين المحجوز</value></data>
+  <data name="InventoryCompressConfirm" xml:space="preserve"><value>فعّل CompactOS لتوفير المساحة بضغط ملفات نظام Windows. قد تستغرق هذه العملية وقتًا.</value></data>
+  <data name="InventoryDecompressConfirm" xml:space="preserve"><value>أوقف CompactOS لفك ضغط ملفات نظام Windows. تأكد من وجود مساحة فارغة كافية على محرك النظام.</value></data>
+  <data name="InventoryAppProtected" xml:space="preserve"><value>محمي</value></data>
+  <data name="InventoryAppScope" xml:space="preserve"><value>يؤثر إلغاء التثبيت في إعدادات Windows على هذا الحساب. تعتمد إعادة التثبيت على مصدر الحزمة، مثل Microsoft Store أو مؤسستك.</value></data>
+  <data name="InventoryLoading" xml:space="preserve"><value>جارٍ قراءة تهيئة Windows…</value></data>
+  <data name="InventoryAppReady" xml:space="preserve"><value>يدعم الإزالة</value></data>
+  <data name="InventoryAppUseSettings" xml:space="preserve"><value>الإدارة في إعدادات Windows</value></data>
+  <data name="InventoryAppLocalAvailable" xml:space="preserve"><value>غير مثبت · تتوفر استعادة محلية</value></data>
+  <data name="InventoryAppStoreAvailable" xml:space="preserve"><value>غير مثبت · راجع Microsoft Store</value></data>
+  <data name="InventoryAppRemove" xml:space="preserve"><value>إزالة التطبيقات المحددة</value></data>
+  <data name="InventoryAppRemoveConfirm" xml:space="preserve"><value>هل تريد إزالة هذه التطبيقات من {0}؟ قد تُفقد بيانات التطبيقات المحلية.
+
+{1}</value></data>
+  <data name="InventoryAppRestore" xml:space="preserve"><value>استعادة التطبيق المحلي</value></data>
+  <data name="InventoryAppStore" xml:space="preserve"><value>فتح في Microsoft Store</value></data>
+  <data name="InventoryAppRemoved" xml:space="preserve"><value>تمت الإزالة</value></data>
+  <data name="InventoryAppRestored" xml:space="preserve"><value>تمت الاستعادة</value></data>
+  <data name="InventoryAppNotCompleted" xml:space="preserve"><value>تعذّر إكمال التغيير</value></data>
+  <data name="InventoryAppImpactNews" xml:space="preserve"><value>تفقد الوصول إلى تطبيق MSN News وموجزاته.</value></data>
+  <data name="InventoryAppImpactWeather" xml:space="preserve"><value>تفقد توقعات الطقس والمواقع المحفوظة في تطبيق MSN Weather.</value></data>
+  <data name="InventoryAppImpactSolitaire" xml:space="preserve"><value>تفقد الوصول إلى الألعاب والتحديات في هذه المجموعة.</value></data>
+  <data name="InventoryAppImpactFeedback" xml:space="preserve"><value>تفقد التطبيق المخصص لإرسال ملاحظات Windows ومتابعتها.</value></data>
+  <data name="InventoryAppReinstallHint" xml:space="preserve"><value>يمكنك إعادة تثبيت هذه التطبيقات من Microsoft Store باستخدام قائمة التطبيقات في TweakHub.</value></data>
+</root>

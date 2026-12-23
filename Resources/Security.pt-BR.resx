@@ -1,0 +1,1777 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TabOverview" xml:space="preserve">
+    <value>Visão geral</value>
+  </data>
+  <data name="TabDefender" xml:space="preserve">
+    <value>Microsoft Defender</value>
+  </data>
+  <data name="TabFileAnalysis" xml:space="preserve">
+    <value>Análise de arquivos</value>
+  </data>
+  <data name="TabTools" xml:space="preserve">
+    <value>Ferramentas e recursos</value>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>Atualizar</value>
+  </data>
+  <data name="LoadFailed" xml:space="preserve">
+    <value>Não foi possível ler o status de segurança: {0}</value>
+  </data>
+  <data name="ScoreTitle" xml:space="preserve">
+    <value>Pontuação de segurança</value>
+  </data>
+  <data name="ScoreGood" xml:space="preserve">
+    <value>Bem protegido</value>
+  </data>
+  <data name="ScoreFair" xml:space="preserve">
+    <value>Precisa de atenção</value>
+  </data>
+  <data name="ScorePoor" xml:space="preserve">
+    <value>Em risco</value>
+  </data>
+  <data name="ScoreSummary" xml:space="preserve">
+    <value>{0} de {1} verificações aprovadas</value>
+  </data>
+  <data name="ScoreHint" xml:space="preserve">
+    <value>Selecione um segmento do anel para ir à verificação correspondente.</value>
+  </data>
+  <data name="Fix" xml:space="preserve">
+    <value>Corrigir</value>
+  </data>
+  <data name="OpenSettings" xml:space="preserve">
+    <value>Abrir configurações</value>
+  </data>
+  <data name="OpenFailedTitle" xml:space="preserve">
+    <value>Não foi possível abrir</value>
+  </data>
+  <data name="RequiresAdministrator" xml:space="preserve">
+    <value>Requer direitos de administrador</value>
+  </data>
+  <data name="FixConfirmTitle" xml:space="preserve">
+    <value>Aplicar correção?</value>
+  </data>
+  <data name="FixConfirmMessage" xml:space="preserve">
+    <value>{0}
+
+O TweakHub executará este comando como administrador:
+
+{1}</value>
+  </data>
+  <data name="FixRestartNote" xml:space="preserve">
+    <value>É necessário reiniciar para concluir a alteração.</value>
+  </data>
+  <data name="FixFailedTitle" xml:space="preserve">
+    <value>Correção não aplicada</value>
+  </data>
+  <data name="FixFailed" xml:space="preserve">
+    <value>Não foi possível aplicar a correção. O Windows pode bloquear a alteração (por exemplo, Proteção contra Violações ou uma política de grupo).
+
+{0}</value>
+  </data>
+  <data name="CheckAntivirus" xml:space="preserve">
+    <value>Antivírus</value>
+  </data>
+  <data name="CheckAntivirusPassed" xml:space="preserve">
+    <value>A proteção antivírus em tempo real está ativa.</value>
+  </data>
+  <data name="CheckAntivirusFailed" xml:space="preserve">
+    <value>A proteção antivírus em tempo real está desativada. O PC está exposto a malware.</value>
+  </data>
+  <data name="CheckAntivirusUnknown" xml:space="preserve">
+    <value>A Central de Segurança do Windows não informou nenhum status de antivírus.</value>
+  </data>
+  <data name="CheckSignatures" xml:space="preserve">
+    <value>Inteligência de segurança</value>
+  </data>
+  <data name="CheckSignaturesPassed" xml:space="preserve">
+    <value>As definições de antivírus estão atualizadas.</value>
+  </data>
+  <data name="CheckSignaturesFailed" xml:space="preserve">
+    <value>As definições de antivírus têm mais de 3 dias.</value>
+  </data>
+  <data name="CheckSignaturesUnknown" xml:space="preserve">
+    <value>A idade das definições de antivírus não está disponível.</value>
+  </data>
+  <data name="CheckFirewall" xml:space="preserve">
+    <value>Firewall</value>
+  </data>
+  <data name="CheckFirewallPassed" xml:space="preserve">
+    <value>O Firewall do Windows está ativado nas redes de domínio, privadas e públicas.</value>
+  </data>
+  <data name="CheckFirewallFailed" xml:space="preserve">
+    <value>O Firewall do Windows está desativado em pelo menos um perfil de rede.</value>
+  </data>
+  <data name="CheckFirewallUnknown" xml:space="preserve">
+    <value>Não foi possível ler o estado do firewall.</value>
+  </data>
+  <data name="CheckUac" xml:space="preserve">
+    <value>Controle de Conta de Usuário</value>
+  </data>
+  <data name="CheckUacPassed" xml:space="preserve">
+    <value>Os aplicativos precisam pedir antes de fazer alterações como administrador.</value>
+  </data>
+  <data name="CheckUacFailed" xml:space="preserve">
+    <value>O UAC está desativado ou eleva sem perguntar: qualquer aplicativo pode obter controle total silenciosamente.</value>
+  </data>
+  <data name="CheckUacUnknown" xml:space="preserve">
+    <value>Não foi possível ler a configuração do UAC.</value>
+  </data>
+  <data name="CheckUpdates" xml:space="preserve">
+    <value>Windows Update</value>
+  </data>
+  <data name="CheckUpdatesPassed" xml:space="preserve">
+    <value>Uma atualização foi instalada nos últimos 45 dias.</value>
+  </data>
+  <data name="CheckUpdatesFailed" xml:space="preserve">
+    <value>Nenhuma atualização instalada nos últimos 45 dias: podem faltar correções de segurança.</value>
+  </data>
+  <data name="CheckUpdatesUnknown" xml:space="preserve">
+    <value>Não foi possível ler o histórico de atualizações.</value>
+  </data>
+  <data name="CheckSmb1" xml:space="preserve">
+    <value>Protocolo SMBv1</value>
+  </data>
+  <data name="CheckSmb1Passed" xml:space="preserve">
+    <value>O protocolo obsoleto de compartilhamento de arquivos SMBv1 está desativado.</value>
+  </data>
+  <data name="CheckSmb1Failed" xml:space="preserve">
+    <value>O SMBv1 está ativado. Ele foi explorado por ransomware como o WannaCry.</value>
+  </data>
+  <data name="CheckSmb1Unknown" xml:space="preserve">
+    <value>Não foi possível ler o estado do SMBv1.</value>
+  </data>
+  <data name="CheckRemoteDesktop" xml:space="preserve">
+    <value>Área de Trabalho Remota</value>
+  </data>
+  <data name="CheckRemoteDesktopPassed" xml:space="preserve">
+    <value>As conexões de Área de Trabalho Remota de entrada estão desativadas.</value>
+  </data>
+  <data name="CheckRemoteDesktopFailed" xml:space="preserve">
+    <value>A Área de Trabalho Remota aceita conexões. Desative-a se não a usa.</value>
+  </data>
+  <data name="CheckRemoteDesktopUnknown" xml:space="preserve">
+    <value>Não foi possível ler o estado da Área de Trabalho Remota.</value>
+  </data>
+  <data name="CheckBitLocker" xml:space="preserve">
+    <value>Criptografia de unidade</value>
+  </data>
+  <data name="CheckBitLockerPassed" xml:space="preserve">
+    <value>A unidade do sistema está protegida pelo BitLocker.</value>
+  </data>
+  <data name="CheckBitLockerFailed" xml:space="preserve">
+    <value>A unidade do sistema não está criptografada: os dados podem ser lidos se o PC for perdido ou roubado. Faça backup da chave de recuperação antes de ativar.</value>
+  </data>
+  <data name="CheckBitLockerUnknown" xml:space="preserve">
+    <value>O BitLocker não está disponível nesta edição ou unidade.</value>
+  </data>
+  <data name="CheckSecureBoot" xml:space="preserve">
+    <value>Inicialização Segura</value>
+  </data>
+  <data name="CheckSecureBootPassed" xml:space="preserve">
+    <value>A Inicialização Segura bloqueia bootloaders e rootkits não confiáveis.</value>
+  </data>
+  <data name="CheckSecureBootFailed" xml:space="preserve">
+    <value>A Inicialização Segura está desativada. Ative-a nas configurações do firmware UEFI.</value>
+  </data>
+  <data name="CheckSecureBootUnknown" xml:space="preserve">
+    <value>A Inicialização Segura não é compatível (inicialização por BIOS legado).</value>
+  </data>
+  <data name="CheckMemoryIntegrity" xml:space="preserve">
+    <value>Integridade da memória</value>
+  </data>
+  <data name="CheckMemoryIntegrityPassed" xml:space="preserve">
+    <value>O isolamento de núcleo protege o kernel contra drivers maliciosos.</value>
+  </data>
+  <data name="CheckMemoryIntegrityFailed" xml:space="preserve">
+    <value>A integridade da memória está desativada. Ative-a na Segurança do Windows depois de conferir a compatibilidade dos drivers; pode reduzir um pouco o desempenho em jogos.</value>
+  </data>
+  <data name="CheckMemoryIntegrityUnknown" xml:space="preserve">
+    <value>Não foi possível ler o estado da integridade da memória.</value>
+  </data>
+  <data name="DefenderInactive" xml:space="preserve">
+    <value>O Microsoft Defender não é o antivírus ativo, então o status e as verificações dele não estão disponíveis.</value>
+  </data>
+  <data name="RealTimeProtection" xml:space="preserve">
+    <value>Proteção em tempo real</value>
+  </data>
+  <data name="TamperProtection" xml:space="preserve">
+    <value>Proteção contra violações</value>
+  </data>
+  <data name="SignatureVersion" xml:space="preserve">
+    <value>Versão das definições</value>
+  </data>
+  <data name="EngineVersion" xml:space="preserve">
+    <value>Versão da plataforma</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>Ativada</value>
+  </data>
+  <data name="Off" xml:space="preserve">
+    <value>Desativada</value>
+  </data>
+  <data name="ProtectionAge" xml:space="preserve">
+    <value>Atualidade da proteção</value>
+  </data>
+  <data name="AgeSignatures" xml:space="preserve">
+    <value>Definições</value>
+  </data>
+  <data name="AgeQuickScan" xml:space="preserve">
+    <value>Verificação rápida</value>
+  </data>
+  <data name="AgeFullScan" xml:space="preserve">
+    <value>Verificação completa</value>
+  </data>
+  <data name="AgeDays" xml:space="preserve">
+    <value>há {0} dias</value>
+  </data>
+  <data name="AgeToday" xml:space="preserve">
+    <value>Hoje</value>
+  </data>
+  <data name="AgeNever" xml:space="preserve">
+    <value>Nunca</value>
+  </data>
+  <data name="AgeRecommended" xml:space="preserve">
+    <value>Recomendado: no mínimo a cada {0} dias. O marcador mostra o limite.</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>Verificações e atualizações</value>
+  </data>
+  <data name="QuickScan" xml:space="preserve">
+    <value>Verificação rápida</value>
+  </data>
+  <data name="FullScan" xml:space="preserve">
+    <value>Verificação completa</value>
+  </data>
+  <data name="OfflineScan" xml:space="preserve">
+    <value>Verificação offline</value>
+  </data>
+  <data name="UpdateSignatures" xml:space="preserve">
+    <value>Atualizar definições</value>
+  </data>
+  <data name="ActionRunning" xml:space="preserve">
+    <value>{0} em andamento… Você pode continuar usando o TweakHub.</value>
+  </data>
+  <data name="ActionCompleted" xml:space="preserve">
+    <value>{0} concluído.</value>
+  </data>
+  <data name="ActionFailed" xml:space="preserve">
+    <value>{0} falhou: {1}</value>
+  </data>
+  <data name="OfflineConfirmTitle" xml:space="preserve">
+    <value>Reiniciar para uma verificação offline?</value>
+  </data>
+  <data name="OfflineConfirmMessage" xml:space="preserve">
+    <value>O Microsoft Defender Offline reinicia o PC imediatamente e verifica por cerca de 15 minutos antes de o Windows iniciar. Ele encontra rootkits que se escondem enquanto o Windows está rodando. Salve seu trabalho antes.</value>
+  </data>
+  <data name="SafetyScannerTitle" xml:space="preserve">
+    <value>Microsoft Safety Scanner</value>
+  </data>
+  <data name="SafetyScannerDescription" xml:space="preserve">
+    <value>Uma segunda opinião da Microsoft. O TweakHub o baixa da Microsoft, verifica a assinatura digital e o inicia no modo somente detecção, então nenhum arquivo é removido.</value>
+  </data>
+  <data name="SafetyScannerRun" xml:space="preserve">
+    <value>Baixar e executar</value>
+  </data>
+  <data name="SafetyScannerDownloading" xml:space="preserve">
+    <value>Baixando o Microsoft Safety Scanner… {0}%</value>
+  </data>
+  <data name="SafetyScannerStarted" xml:space="preserve">
+    <value>O Microsoft Safety Scanner foi iniciado no modo somente detecção. Siga a janela dele para escolher o tipo de verificação.</value>
+  </data>
+  <data name="SafetyScannerFailed" xml:space="preserve">
+    <value>Não foi possível iniciar o Microsoft Safety Scanner: {0}</value>
+  </data>
+  <data name="SafetyScannerSignatureInvalid" xml:space="preserve">
+    <value>O arquivo baixado não tem uma assinatura válida da Microsoft e foi excluído.</value>
+  </data>
+  <data name="Threats" xml:space="preserve">
+    <value>Histórico de detecções</value>
+  </data>
+  <data name="NoThreats" xml:space="preserve">
+    <value>Nenhuma ameaça detectada.</value>
+  </data>
+  <data name="OpenWindowsSecurity" xml:space="preserve">
+    <value>Abrir na Segurança do Windows</value>
+  </data>
+  <data name="SeverityLow" xml:space="preserve">
+    <value>Baixa</value>
+  </data>
+  <data name="SeverityModerate" xml:space="preserve">
+    <value>Moderado</value>
+  </data>
+  <data name="SeverityHigh" xml:space="preserve">
+    <value>Alta</value>
+  </data>
+  <data name="SeveritySevere" xml:space="preserve">
+    <value>Grave</value>
+  </data>
+  <data name="FileDrop" xml:space="preserve">
+    <value>Arraste um arquivo para cá</value>
+  </data>
+  <data name="FileDropHint" xml:space="preserve">
+    <value>O TweakHub calcula os hashes e verifica a assinatura digital localmente. Nada é enviado.</value>
+  </data>
+  <data name="Browse" xml:space="preserve">
+    <value>Procurar…</value>
+  </data>
+  <data name="FileAnalyzing" xml:space="preserve">
+    <value>Analisando arquivo…</value>
+  </data>
+  <data name="FileFailed" xml:space="preserve">
+    <value>Não foi possível analisar o arquivo: {0}</value>
+  </data>
+  <data name="FileNotAFile" xml:space="preserve">
+    <value>Selecione um único arquivo, não uma pasta.</value>
+  </data>
+  <data name="HashPrivacyNote" xml:space="preserve">
+    <value>As pesquisas abrem o navegador apenas com o hash SHA-256; o arquivo em si nunca é enviado.</value>
+  </data>
+  <data name="CopyHash" xml:space="preserve">
+    <value>Copiar</value>
+  </data>
+  <data name="SearchVirusTotal" xml:space="preserve">
+    <value>Pesquisar no VirusTotal</value>
+  </data>
+  <data name="SearchTriage" xml:space="preserve">
+    <value>Pesquisar no Triage</value>
+  </data>
+  <data name="CopyReport" xml:space="preserve">
+    <value>Copiar relatório</value>
+  </data>
+  <data name="Signature" xml:space="preserve">
+    <value>Assinatura digital</value>
+  </data>
+  <data name="SignatureValid" xml:space="preserve">
+    <value>Válida e confiável</value>
+  </data>
+  <data name="SignatureNotSigned" xml:space="preserve">
+    <value>Não assinado</value>
+  </data>
+  <data name="SignatureNotApplicable" xml:space="preserve">
+    <value>Não se aplica a este tipo de arquivo</value>
+  </data>
+  <data name="SignatureUnknown" xml:space="preserve">
+    <value>Não foi possível verificar</value>
+  </data>
+  <data name="SignatureInvalid" xml:space="preserve">
+    <value>Não válida ({0})</value>
+  </data>
+  <data name="Signer" xml:space="preserve">
+    <value>Assinado por</value>
+  </data>
+  <data name="Issuer" xml:space="preserve">
+    <value>Emitido por</value>
+  </data>
+  <data name="ValidUntil" xml:space="preserve">
+    <value>Certificado válido até</value>
+  </data>
+  <data name="Timestamp" xml:space="preserve">
+    <value>Carimbo de data/hora por</value>
+  </data>
+  <data name="SignatureType" xml:space="preserve">
+    <value>Tipo de assinatura</value>
+  </data>
+  <data name="SignatureTypeEmbedded" xml:space="preserve">
+    <value>Incorporada no arquivo</value>
+  </data>
+  <data name="SignatureTypeCatalog" xml:space="preserve">
+    <value>Catálogo do Windows</value>
+  </data>
+  <data name="Company" xml:space="preserve">
+    <value>Empresa</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>Produto</value>
+  </data>
+  <data name="FileDescription" xml:space="preserve">
+    <value>Descrição</value>
+  </data>
+  <data name="FileVersion" xml:space="preserve">
+    <value>Versão</value>
+  </data>
+  <data name="OriginalName" xml:space="preserve">
+    <value>Nome original do arquivo</value>
+  </data>
+  <data name="Size" xml:space="preserve">
+    <value>Tamanho</value>
+  </data>
+  <data name="TabSystem" xml:space="preserve">
+    <value>Sistema</value>
+  </data>
+  <data name="TabPrivacy" xml:space="preserve">
+    <value>Privacidade e contas</value>
+  </data>
+  <data name="SystemDescription" xml:space="preserve">
+    <value>Conexões de rede por processo, com a assinatura digital de cada programa.</value>
+  </data>
+  <data name="SystemScan" xml:space="preserve">
+    <value>Verificar</value>
+  </data>
+  <data name="SystemScanElevated" xml:space="preserve">
+    <value>Verificar como administrador</value>
+  </data>
+  <data name="SystemScanElevatedHint" xml:space="preserve">
+    <value>Mostra também o caminho dos arquivos de processos do sistema e elevados.</value>
+  </data>
+  <data name="SystemScanning" xml:space="preserve">
+    <value>Coletando conexões, itens de inicialização e assinaturas…</value>
+  </data>
+  <data name="SystemScannedPartial" xml:space="preserve">
+    <value>Verificado às {0}. Os caminhos de processos do sistema exigem verificação como administrador.</value>
+  </data>
+  <data name="SystemScannedElevated" xml:space="preserve">
+    <value>Verificado como administrador às {0}.</value>
+  </data>
+  <data name="SystemScanFailed" xml:space="preserve">
+    <value>Não foi possível concluir a verificação: {0}</value>
+  </data>
+  <data name="ExportReport" xml:space="preserve">
+    <value>Exportar relatório</value>
+  </data>
+  <data name="ExportFailedTitle" xml:space="preserve">
+    <value>Falha na exportação</value>
+  </data>
+  <data name="TileEstablished" xml:space="preserve">
+    <value>Conexões ativas</value>
+  </data>
+  <data name="TileListening" xml:space="preserve">
+    <value>Portas em escuta</value>
+  </data>
+  <data name="TileReview" xml:space="preserve">
+    <value>A revisar</value>
+  </data>
+  <data name="ConnectionsTitle" xml:space="preserve">
+    <value>Conexões de Rede</value>
+  </data>
+  <data name="TopProcesses" xml:space="preserve">
+    <value>Processos com mais conexões</value>
+  </data>
+  <data name="ChartFilterHint" xml:space="preserve">
+    <value>Selecione uma barra para filtrar a lista; selecione de novo para limpar.</value>
+  </data>
+  <data name="ChartEstablished" xml:space="preserve">
+    <value>{0} ativas</value>
+  </data>
+  <data name="ChartListening" xml:space="preserve">
+    <value>{0} em escuta</value>
+  </data>
+  <data name="FilterPlaceholder" xml:space="preserve">
+    <value>Filtrar</value>
+  </data>
+  <data name="EstablishedOnly" xml:space="preserve">
+    <value>Apenas ativas</value>
+  </data>
+  <data name="HideLoopback" xml:space="preserve">
+    <value>Ocultar locais (loopback)</value>
+  </data>
+  <data name="ReviewOnly" xml:space="preserve">
+    <value>Apenas itens a revisar</value>
+  </data>
+  <data name="ColumnProcess" xml:space="preserve">
+    <value>Processo</value>
+  </data>
+  <data name="ColumnProtocol" xml:space="preserve">
+    <value>Protocolo</value>
+  </data>
+  <data name="ColumnLocal" xml:space="preserve">
+    <value>Endereço local</value>
+  </data>
+  <data name="ColumnRemote" xml:space="preserve">
+    <value>Endereço remoto</value>
+  </data>
+  <data name="ColumnState" xml:space="preserve">
+    <value>Estado</value>
+  </data>
+  <data name="ColumnSigner" xml:space="preserve">
+    <value>Editor</value>
+  </data>
+  <data name="ColumnName" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="ColumnType" xml:space="preserve">
+    <value>Tipo</value>
+  </data>
+  <data name="ColumnCommand" xml:space="preserve">
+    <value>Comando</value>
+  </data>
+  <data name="StateListening" xml:space="preserve">
+    <value>Em escuta</value>
+  </data>
+  <data name="StateEstablished" xml:space="preserve">
+    <value>Estabelecida</value>
+  </data>
+  <data name="TrustUnsigned" xml:space="preserve">
+    <value>Não assinado</value>
+  </data>
+  <data name="TrustScriptHost" xml:space="preserve">
+    <value>Script ou programa hospedeiro</value>
+  </data>
+  <data name="TrustMissing" xml:space="preserve">
+    <value>Arquivo não encontrado</value>
+  </data>
+  <data name="TrustUnknown" xml:space="preserve">
+    <value>Não verificado</value>
+  </data>
+  <data name="OpenLocation" xml:space="preserve">
+    <value>Abrir local do arquivo</value>
+  </data>
+  <data name="AnalyzeFile" xml:space="preserve">
+    <value>Analisar arquivo</value>
+  </data>
+  <data name="PathUnavailable" xml:space="preserve">
+    <value>O caminho do arquivo não está disponível. Tente uma verificação como administrador.</value>
+  </data>
+  <data name="StartupTitle" xml:space="preserve">
+    <value>Inicialização e persistência</value>
+  </data>
+  <data name="StartupRun" xml:space="preserve">
+    <value>Run do Registro</value>
+  </data>
+  <data name="StartupFolder" xml:space="preserve">
+    <value>Pasta Inicializar</value>
+  </data>
+  <data name="StartupTask" xml:space="preserve">
+    <value>Tarefa agendada</value>
+  </data>
+  <data name="StartupService" xml:space="preserve">
+    <value>Serviço</value>
+  </data>
+  <data name="StartupWinlogon" xml:space="preserve">
+    <value>Winlogon</value>
+  </data>
+  <data name="PasswordTitle" xml:space="preserve">
+    <value>Verificação de senhas vazadas</value>
+  </data>
+  <data name="PasswordDescription" xml:space="preserve">
+    <value>Consulta o banco de dados Have I Been Pwned com k-anonimato: apenas os 5 primeiros caracteres do hash SHA-1 da senha são enviados, nunca a senha.</value>
+  </data>
+  <data name="PasswordPlaceholder" xml:space="preserve">
+    <value>Senha a verificar</value>
+  </data>
+  <data name="PasswordCheck" xml:space="preserve">
+    <value>Verificar senha</value>
+  </data>
+  <data name="PasswordSafe" xml:space="preserve">
+    <value>Não encontrada em vazamentos conhecidos. Use-a em apenas uma conta e mantenha-a longa.</value>
+  </data>
+  <data name="PasswordBreached" xml:space="preserve">
+    <value>Encontrada {0} vezes em vazamentos de dados. Troque-a em todos os lugares onde a usa.</value>
+  </data>
+  <data name="NetworkFailed" xml:space="preserve">
+    <value>Não foi possível acessar o serviço: {0}</value>
+  </data>
+  <data name="DnsTitle" xml:space="preserve">
+    <value>DNS com filtro e Pi-hole</value>
+  </data>
+  <data name="DnsDescription" xml:space="preserve">
+    <value>Use um serviço de DNS que bloqueia malware ou rastreadores, ou o seu Pi-hole, em todos os adaptadores conectados. A configuração original é salva e pode ser restaurada.</value>
+  </data>
+  <data name="DnsAutomatic" xml:space="preserve">
+    <value>Automático (DHCP)</value>
+  </data>
+  <data name="DnsQuad9" xml:space="preserve">
+    <value>Quad9 – bloqueia malware</value>
+  </data>
+  <data name="DnsCloudflareMalware" xml:space="preserve">
+    <value>Cloudflare – bloqueia malware</value>
+  </data>
+  <data name="DnsAdGuard" xml:space="preserve">
+    <value>AdGuard – bloqueia anúncios e rastreadores</value>
+  </data>
+  <data name="DnsCustom" xml:space="preserve">
+    <value>Pi-hole ou servidor personalizado</value>
+  </data>
+  <data name="DnsCustomPlaceholder" xml:space="preserve">
+    <value>ex.: 192.168.1.2</value>
+  </data>
+  <data name="DnsTest" xml:space="preserve">
+    <value>Testar</value>
+  </data>
+  <data name="DnsApply" xml:space="preserve">
+    <value>Aplicar</value>
+  </data>
+  <data name="DnsRestore" xml:space="preserve">
+    <value>Restaurar original</value>
+  </data>
+  <data name="DnsTesting" xml:space="preserve">
+    <value>Enviando uma consulta de teste…</value>
+  </data>
+  <data name="DnsTestOk" xml:space="preserve">
+    <value>{0} responde corretamente.</value>
+  </data>
+  <data name="DnsTestFailed" xml:space="preserve">
+    <value>{0} não respondeu. Verifique o endereço e se a porta 53 está acessível.</value>
+  </data>
+  <data name="DnsTestAutomatic" xml:space="preserve">
+    <value>Automático usa os servidores fornecidos pelo seu roteador.</value>
+  </data>
+  <data name="DnsInvalid" xml:space="preserve">
+    <value>Digite de um a quatro endereços IPv4 ou IPv6 válidos separados por vírgulas.</value>
+  </data>
+  <data name="DnsNoAdapters" xml:space="preserve">
+    <value>Nenhum adaptador de rede conectado com gateway foi encontrado.</value>
+  </data>
+  <data name="DnsConfirmTitle" xml:space="preserve">
+    <value>Alterar servidores DNS?</value>
+  </data>
+  <data name="DnsConfirmMessage" xml:space="preserve">
+    <value>Adaptadores: {0}
+Novo DNS: {1}
+
+A configuração atual é salva na primeira vez para que você possa restaurá-la.</value>
+  </data>
+  <data name="DnsPiholeNote" xml:space="preserve">
+    <value>Seu roteador ainda pode distribuir servidores DNS IPv6 que contornam o Pi-hole. Teste o servidor antes: se estiver inacessível, os sites param de carregar até você restaurar.</value>
+  </data>
+  <data name="DnsApplied" xml:space="preserve">
+    <value>Servidores DNS atualizados e cache DNS limpo.</value>
+  </data>
+  <data name="DnsRestored" xml:space="preserve">
+    <value>Configuração original de DNS restaurada.</value>
+  </data>
+  <data name="DnsAdapterChanged" xml:space="preserve">
+    <value>O adaptador de rede mudou. Atualize a lista e tente de novo.</value>
+  </data>
+  <data name="DnsBackupUnusable" xml:space="preserve">
+    <value>Nenhuma configuração de DNS salva corresponde a um adaptador atual. O backup foi mantido.</value>
+  </data>
+  <data name="DnsRestorePartial" xml:space="preserve">
+    <value>O DNS foi restaurado nos adaptadores disponíveis. Os registros restantes foram mantidos no backup.</value>
+  </data>
+  <data name="DnsFailed" xml:space="preserve">
+    <value>Falha na alteração do DNS: {0}</value>
+  </data>
+  <data name="AccountsTitle" xml:space="preserve">
+    <value>Excluir suas contas</value>
+  </data>
+  <data name="AccountsDescription" xml:space="preserve">
+    <value>Links diretos para as páginas de exclusão de conta de centenas de serviços, do diretório JustDeleteMe (MIT). A lista só é baixada do GitHub quando você pede.</value>
+  </data>
+  <data name="AccountsLoad" xml:space="preserve">
+    <value>Baixar lista</value>
+  </data>
+  <data name="AccountsUpdate" xml:space="preserve">
+    <value>Atualizar lista</value>
+  </data>
+  <data name="AccountsDownloading" xml:space="preserve">
+    <value>Baixando a lista do JustDeleteMe…</value>
+  </data>
+  <data name="AccountsLoaded" xml:space="preserve">
+    <value>{0} serviços disponíveis.</value>
+  </data>
+  <data name="AccountsInvalidData" xml:space="preserve">
+    <value>A lista baixada não é válida.</value>
+  </data>
+  <data name="AccountsDifficulty" xml:space="preserve">
+    <value>Dificuldade de exclusão</value>
+  </data>
+  <data name="AccountsSearch" xml:space="preserve">
+    <value>Pesquisar um serviço ou domínio</value>
+  </data>
+  <data name="AccountsOpen" xml:space="preserve">
+    <value>Abrir página de exclusão</value>
+  </data>
+  <data name="AccountsMore" xml:space="preserve">
+    <value>Mais {0} resultados: refine a pesquisa.</value>
+  </data>
+  <data name="AccountsNone" xml:space="preserve">
+    <value>Nenhum serviço encontrado.</value>
+  </data>
+  <data name="DifficultyEasy" xml:space="preserve">
+    <value>Fácil</value>
+  </data>
+  <data name="DifficultyMedium" xml:space="preserve">
+    <value>Média</value>
+  </data>
+  <data name="DifficultyHard" xml:space="preserve">
+    <value>Difícil</value>
+  </data>
+  <data name="DifficultyImpossible" xml:space="preserve">
+    <value>Impossível</value>
+  </data>
+  <data name="DifficultyUnknown" xml:space="preserve">
+    <value>Desconhecido</value>
+  </data>
+  <data name="MetadataTitle" xml:space="preserve">
+    <value>Metadados de arquivos</value>
+  </data>
+  <data name="MetadataDescription" xml:space="preserve">
+    <value>Fotos e documentos podem revelar posição GPS, dispositivo, autor e software. O ExifTool lê e remove esses metadados localmente.</value>
+  </data>
+  <data name="MetadataInstall" xml:space="preserve">
+    <value>Instalar ExifTool</value>
+  </data>
+  <data name="MetadataInstallFailed" xml:space="preserve">
+    <value>Não foi possível instalar o ExifTool com o winget.</value>
+  </data>
+  <data name="MetadataMissing" xml:space="preserve">
+    <value>O ExifTool não está instalado.</value>
+  </data>
+  <data name="MetadataPick" xml:space="preserve">
+    <value>Escolher arquivo…</value>
+  </data>
+  <data name="MetadataRemove" xml:space="preserve">
+    <value>Remover metadados</value>
+  </data>
+  <data name="MetadataRemoveTitle" xml:space="preserve">
+    <value>Remover todos os metadados?</value>
+  </data>
+  <data name="MetadataRemoveMessage" xml:space="preserve">
+    <value>Todos os metadados graváveis serão removidos de {0}. O ExifTool mantém uma cópia intacta com o sufixo _original ao lado do arquivo.</value>
+  </data>
+  <data name="MetadataRemoved" xml:space="preserve">
+    <value>Original mantido como {0}.</value>
+  </data>
+  <data name="MetadataSummary" xml:space="preserve">
+    <value>{0}: {1} tags, {2} potencialmente sensíveis.</value>
+  </data>
+  <data name="MetadataFailed" xml:space="preserve">
+    <value>Não foi possível processar os metadados: {0}</value>
+  </data>
+  <data name="MetadataSensitive" xml:space="preserve">
+    <value>Pode revelar localização, identidade ou dispositivo</value>
+  </data>
+  <data name="MetadataGroup" xml:space="preserve">
+    <value>Grupo</value>
+  </data>
+  <data name="MetadataTag" xml:space="preserve">
+    <value>Tag</value>
+  </data>
+  <data name="MetadataValue" xml:space="preserve">
+    <value>Valor</value>
+  </data>
+  <data name="DnsIntercepted" xml:space="preserve">
+    <value>Sua rede responde a consultas DNS enviadas para qualquer endereço: um roteador, provedor ou VPN está interceptando o DNS. O teste não consegue verificar o servidor, e mudanças de DNS podem não ter efeito até a interceptação ser desativada.</value>
+  </data>
+  <data name="StartupEnabled" xml:space="preserve">
+    <value>Ativado</value>
+  </data>
+  <data name="StartupDisabled" xml:space="preserve">
+    <value>Desativado</value>
+  </data>
+  <data name="StartupDisable" xml:space="preserve">
+    <value>Desativar</value>
+  </data>
+  <data name="StartupEnable" xml:space="preserve">
+    <value>Ativar</value>
+  </data>
+  <data name="StartupToggleFailedTitle" xml:space="preserve">
+    <value>Item de inicialização não alterado</value>
+  </data>
+  <data name="SearchMalwareBazaar" xml:space="preserve">
+    <value>Pesquisar no MalwareBazaar</value>
+  </data>
+  <data name="CheckRemoteAddress" xml:space="preserve">
+    <value>Verificar a reputação do IP remoto no AbuseIPDB (abre o navegador apenas com o IP)</value>
+  </data>
+  <data name="TabPolicies" xml:space="preserve">
+    <value>Políticas</value>
+  </data>
+  <data name="PoliciesTitle" xml:space="preserve">
+    <value>Políticas de Grupo forçadas</value>
+  </data>
+  <data name="PoliciesDescription" xml:space="preserve">
+    <value>Valores em HKLM e HKCU\SOFTWARE\Policies substituem as configurações do Windows e muitas vezes ficam para trás após outras ferramentas de ajuste. Redefina uma área para devolver o controle ao Windows: o TweakHub exclui os valores, guarda um backup e pode desfazer.</value>
+  </data>
+  <data name="PoliciesManagedWarning" xml:space="preserve">
+    <value>Este PC está em um domínio ou é gerenciado por uma organização (MDM): as políticas dele voltam na próxima sincronização. Não as redefina sem o seu administrador.</value>
+  </data>
+  <data name="PoliciesCategorySummary" xml:space="preserve">
+    <value>{0} valores · {1} podem ser redefinidos · {2} podem ser desfeitos</value>
+  </data>
+  <data name="PoliciesAllReset" xml:space="preserve">
+    <value>Nenhum valor restante nesta área.</value>
+  </data>
+  <data name="PoliciesNone" xml:space="preserve">
+    <value>Nenhuma política forçada encontrada: o Windows usa suas próprias configurações.</value>
+  </data>
+  <data name="PoliciesSummary" xml:space="preserve">
+    <value>{0} valores em {1} áreas; {2} não foram definidos pelo TweakHub.</value>
+  </data>
+  <data name="PoliciesReset" xml:space="preserve">
+    <value>Redefinir</value>
+  </data>
+  <data name="PoliciesResetTitle" xml:space="preserve">
+    <value>Redefinir políticas</value>
+  </data>
+  <data name="PoliciesResetConfirm" xml:space="preserve">
+    <value>{0}: estes {1} valores serão excluídos para que o Windows use o padrão dele. Um backup é guardado e Desfazer os devolve.
+
+{2}</value>
+  </data>
+  <data name="PoliciesFailed" xml:space="preserve">
+    <value>Nem todos os valores puderam ser alterados (o aviso de administrador foi recusado?). Nada ficou pela metade: os valores alterados foram devolvidos.</value>
+  </data>
+  <data name="PoliciesOwnedNote" xml:space="preserve">
+    <value>Os valores marcados com [TweakHub] pertencem a ajustes do TweakHub e não são redefinidos aqui: desfaça-os em Ajustes do Registro.</value>
+  </data>
+  <data name="PoliciesShowValues" xml:space="preserve">
+    <value>Mostrar os valores desta área</value>
+  </data>
+  <data name="StartupPageTitle" xml:space="preserve">
+    <value>Inicialização</value>
+  </data>
+  <data name="StartupPageDescription" xml:space="preserve">
+    <value>Tudo o que inicia com o Windows ou no logon: chaves Run, pastas Inicializar, tarefas agendadas, serviços, drivers, extensões do Explorer, pontos de sequestro e assinaturas WMI. Itens excluídos passam antes por backup e podem ser restaurados.</value>
+  </data>
+  <data name="StartupMovedDescription" xml:space="preserve">
+    <value>Itens de inicialização, tarefas agendadas e serviços têm página própria, com desativar, excluir e restaurar.</value>
+  </data>
+  <data name="StartupOpenPage" xml:space="preserve">
+    <value>Abrir Inicialização</value>
+  </data>
+  <data name="StartupScanElevatedHint" xml:space="preserve">
+    <value>Lista também as tarefas, consumidores e chaves que só administradores podem ler.</value>
+  </data>
+  <data name="StartupScannedPartial" xml:space="preserve">
+    <value>Verificado às {0}. Algumas tarefas e assinaturas WMI exigem verificação como administrador.</value>
+  </data>
+  <data name="StartupPolicyRun" xml:space="preserve">
+    <value>Run (política)</value>
+  </data>
+  <data name="StartupActiveSetup" xml:space="preserve">
+    <value>Active Setup</value>
+  </data>
+  <data name="StartupDriver" xml:space="preserve">
+    <value>Driver</value>
+  </data>
+  <data name="StartupShellEx" xml:space="preserve">
+    <value>Extensão do Explorer</value>
+  </data>
+  <data name="StartupIfeo" xml:space="preserve">
+    <value>Depurador (IFEO)</value>
+  </data>
+  <data name="StartupAppInit" xml:space="preserve">
+    <value>DLL AppInit</value>
+  </data>
+  <data name="StartupWmi" xml:space="preserve">
+    <value>Assinatura WMI</value>
+  </data>
+  <data name="StartupCategoryAll" xml:space="preserve">
+    <value>Tudo</value>
+  </data>
+  <data name="StartupCategoryLogon" xml:space="preserve">
+    <value>Logon</value>
+  </data>
+  <data name="StartupCategoryTasks" xml:space="preserve">
+    <value>Tarefas agendadas</value>
+  </data>
+  <data name="StartupCategoryServices" xml:space="preserve">
+    <value>Serviços</value>
+  </data>
+  <data name="StartupCategoryDrivers" xml:space="preserve">
+    <value>Drivers</value>
+  </data>
+  <data name="StartupCategoryExplorer" xml:space="preserve">
+    <value>Explorer</value>
+  </data>
+  <data name="StartupCategoryHijacks" xml:space="preserve">
+    <value>Sequestros</value>
+  </data>
+  <data name="StartupCategoryWmi" xml:space="preserve">
+    <value>WMI</value>
+  </data>
+  <data name="TriggerEvent" xml:space="preserve">
+    <value>Evento</value>
+  </data>
+  <data name="TriggerTime" xml:space="preserve">
+    <value>Uma vez</value>
+  </data>
+  <data name="TriggerDaily" xml:space="preserve">
+    <value>Diariamente</value>
+  </data>
+  <data name="TriggerWeekly" xml:space="preserve">
+    <value>Semanalmente</value>
+  </data>
+  <data name="TriggerMonthly" xml:space="preserve">
+    <value>Mensalmente</value>
+  </data>
+  <data name="TriggerIdle" xml:space="preserve">
+    <value>Ocioso</value>
+  </data>
+  <data name="TriggerRegistration" xml:space="preserve">
+    <value>Na criação</value>
+  </data>
+  <data name="TriggerBoot" xml:space="preserve">
+    <value>Na inicialização</value>
+  </data>
+  <data name="TriggerLogon" xml:space="preserve">
+    <value>No logon</value>
+  </data>
+  <data name="TriggerSessionState" xml:space="preserve">
+    <value>Bloqueio/desbloqueio</value>
+  </data>
+  <data name="TriggerOther" xml:space="preserve">
+    <value>Outro</value>
+  </data>
+  <data name="ColumnCategory" xml:space="preserve">
+    <value>Categoria</value>
+  </data>
+  <data name="ColumnImage" xml:space="preserve">
+    <value>Caminho da imagem</value>
+  </data>
+  <data name="ColumnLocation" xml:space="preserve">
+    <value>Local</value>
+  </data>
+  <data name="ColumnTrigger" xml:space="preserve">
+    <value>Gatilho</value>
+  </data>
+  <data name="ColumnUser" xml:space="preserve">
+    <value>Usuário</value>
+  </data>
+  <data name="ColumnLastRun" xml:space="preserve">
+    <value>Última execução</value>
+  </data>
+  <data name="ColumnNextRun" xml:space="preserve">
+    <value>Próxima execução</value>
+  </data>
+  <data name="ColumnFileDate" xml:space="preserve">
+    <value>Data do arquivo</value>
+  </data>
+  <data name="ColumnDeleted" xml:space="preserve">
+    <value>Excluído</value>
+  </data>
+  <data name="StartupHideMicrosoft" xml:space="preserve">
+    <value>Ocultar itens da Microsoft e do Windows</value>
+  </data>
+  <data name="StartupUnsignedOnly" xml:space="preserve">
+    <value>Apenas não assinados</value>
+  </data>
+  <data name="StartupMissingOnly" xml:space="preserve">
+    <value>Apenas arquivos ausentes</value>
+  </data>
+  <data name="StartupFileMissing" xml:space="preserve">
+    <value>Arquivo ausente</value>
+  </data>
+  <data name="StartupFileMissingHint" xml:space="preserve">
+    <value>O programa não existe mais: o item está órfão e pode ser excluído com segurança.</value>
+  </data>
+  <data name="StartupDelete" xml:space="preserve">
+    <value>Excluir</value>
+  </data>
+  <data name="StartupDeleteTitle" xml:space="preserve">
+    <value>Excluir item de inicialização</value>
+  </data>
+  <data name="StartupDeleteConfirm" xml:space="preserve">
+    <value>Excluir “{0}”? Um backup é salvo antes e pode ser restaurado em Itens excluídos.</value>
+  </data>
+  <data name="StartupDeleteServiceConfirm" xml:space="preserve">
+    <value>Excluir o serviço “{0}”? Desativá-lo costuma bastar. Se estiver em execução, ele é parado antes, mas nunca quando outros serviços em execução dependem dele. Um backup da chave do Registro é salvo antes; um serviço restaurado volta após reiniciar.</value>
+  </data>
+  <data name="StartupDeleteFailedTitle" xml:space="preserve">
+    <value>Item não excluído</value>
+  </data>
+  <data name="StartupDeleted" xml:space="preserve">
+    <value>“{0}” excluído. O backup está em Itens excluídos.</value>
+  </data>
+  <data name="StartupBackupsTitle" xml:space="preserve">
+    <value>Itens excluídos ({0})</value>
+  </data>
+  <data name="StartupRestore" xml:space="preserve">
+    <value>Restaurar</value>
+  </data>
+  <data name="StartupRestoreFailedTitle" xml:space="preserve">
+    <value>Item não restaurado</value>
+  </data>
+  <data name="StartupRestored" xml:space="preserve">
+    <value>“{0}” restaurado. Verifique de novo para vê-lo na lista.</value>
+  </data>
+  <data name="StartupRestoredService" xml:space="preserve">
+    <value>“{0}” restaurado. O serviço volta após reiniciar; verifique de novo para vê-lo.</value>
+  </data>
+  <data name="StartupJumpToEntry" xml:space="preserve">
+    <value>Abrir local (Registro, pasta ou Agendador de Tarefas)</value>
+  </data>
+  <data name="StartupFileProperties" xml:space="preserve">
+    <value>Propriedades do arquivo</value>
+  </data>
+  <data name="StartupProtectedDriver" xml:space="preserve">
+    <value>Drivers são somente leitura aqui.</value>
+  </data>
+  <data name="StartupProtectedWinlogon" xml:space="preserve">
+    <value>Remover o shell de logon pode deixar o Windows sem Área de Trabalho: corrija o valor no editor do Registro.</value>
+  </data>
+  <data name="StartupProtectedWindows" xml:space="preserve">
+    <value>Parte do Windows: não pode ser excluído.</value>
+  </data>
+  <data name="StartupProtectedWindowsService" xml:space="preserve">
+    <value>Serviço do Windows: gerencie os opcionais em Segurança → Serviços.</value>
+  </data>
+  <data name="DeviceGuardDetail" xml:space="preserve">
+    <value>VBS: {0} · Integridade da memória configurada: {1} · Política: {2}</value>
+  </data>
+  <data name="DeviceGuardNotRunning" xml:space="preserve">
+    <value>Configurado, parado</value>
+  </data>
+  <data name="DeviceGuardLocked" xml:space="preserve">
+    <value>Ativado com bloqueio UEFI</value>
+  </data>
+  <data name="DeviceGuardUnlocked" xml:space="preserve">
+    <value>Ativado sem bloqueio UEFI</value>
+  </data>
+  <data name="CheckStatusPassed" xml:space="preserve"><value>Aprovado</value></data>
+  <data name="CheckStatusFailed" xml:space="preserve"><value>Precisa de atenção</value></data>
+  <data name="CheckStatusUnknown" xml:space="preserve"><value>Status indisponível</value></data>
+  <data name="ProtectionChecksTitle" xml:space="preserve"><value>Verificações de proteção</value></data>
+  <data name="TabOutbound" xml:space="preserve">
+    <value>Saída</value>
+  </data>
+  <data name="OutboundTitle" xml:space="preserve">
+    <value>Bloquear conexões de saída</value>
+  </data>
+  <data name="OutboundDescription" xml:space="preserve">
+    <value>Avançado e opcional. O Firewall do Windows bloqueia todas as conexões de saída, exceto o essencial do Windows e os aplicativos que você permitir. Isso pode impedir um programa desconhecido, como um ladrão de informações, de enviar dados diretamente. O Windows não avisa quando bloqueia um aplicativo: confira Bloqueados recentemente.</value>
+  </data>
+  <data name="OutboundLimits" xml:space="preserve">
+    <value>Limites: não detém todo malware. Malware executado como administrador pode alterar o firewall; código executado por um aplicativo permitido (navegador, hosts de script) passa; o DNS continua permitido; regras de permissão existentes continuam válidas; roubo ou dano local não é impedido. Ferramentas de acesso remoto e VPN desconectam, a menos que você as permita.</value>
+  </data>
+  <data name="OutboundStatusOn" xml:space="preserve">
+    <value>Status: conexões de saída bloqueadas.</value>
+  </data>
+  <data name="OutboundStatusPending" xml:space="preserve">
+    <value>Status: bloqueadas, aguardando sua confirmação. Reverte automaticamente se não for confirmado.</value>
+  </data>
+  <data name="OutboundStatusOff" xml:space="preserve">
+    <value>Status: desativado (padrão do Windows).</value>
+  </data>
+  <data name="OutboundEnable" xml:space="preserve">
+    <value>Ativar</value>
+  </data>
+  <data name="OutboundDisable" xml:space="preserve">
+    <value>Desativar e restaurar</value>
+  </data>
+  <data name="OutboundAllowedTitle" xml:space="preserve">
+    <value>Aplicativos permitidos</value>
+  </data>
+  <data name="OutboundEssentials" xml:space="preserve">
+    <value>Sempre permitidos: serviços do Windows que rodam como contas do sistema (SYSTEM, Serviço Local, Serviço de Rede), como Windows Update, Otimização de Entrega, Horário do Windows e Microsoft Defender. Programas que rodam com o seu usuário, incluindo malware sem direitos de administrador, precisam de uma regra de permissão aqui. DNS e DHCP usam as regras internas do Windows.</value>
+  </data>
+  <data name="OutboundAddApp" xml:space="preserve">
+    <value>Adicionar aplicativo…</value>
+  </data>
+  <data name="OutboundRemove" xml:space="preserve">
+    <value>Remover</value>
+  </data>
+  <data name="OutboundBlockedTitle" xml:space="preserve">
+    <value>Bloqueados recentemente</value>
+  </data>
+  <data name="OutboundBlockedDescription" xml:space="preserve">
+    <value>Conexões de saída bloqueadas na última hora (evento de Segurança 5157). Nada é permitido automaticamente.</value>
+  </data>
+  <data name="OutboundBlockedLoad" xml:space="preserve">
+    <value>Carregar (administrador)</value>
+  </data>
+  <data name="OutboundBlockedNone" xml:space="preserve">
+    <value>Nenhuma conexão de saída bloqueada na última hora.</value>
+  </data>
+  <data name="OutboundBlockedDetails" xml:space="preserve">
+    <value>{0} conexões bloqueadas, a última para {1}</value>
+  </data>
+  <data name="OutboundAllow" xml:space="preserve">
+    <value>Permitir</value>
+  </data>
+  <data name="OutboundEnableConfirm" xml:space="preserve">
+    <value>O Firewall do Windows bloqueará as conexões de saída em todas as redes, exceto o essencial do Windows e os aplicativos que você permitiu. Navegadores e outros aplicativos ficam sem internet até você permiti-los.
+
+Depois de ativar, confirme em até 60 segundos ou a mudança é revertida automaticamente. Ativar?</value>
+  </data>
+  <data name="OutboundKeepTitle" xml:space="preserve">
+    <value>Manter esta configuração?</value>
+  </data>
+  <data name="OutboundKeepMessage" xml:space="preserve">
+    <value>As conexões de saída estão bloqueadas agora. Se você não escolher Manter, o Firewall do Windows volta à configuração anterior às {0}, mesmo que o TweakHub feche.</value>
+  </data>
+  <data name="OutboundKeep" xml:space="preserve">
+    <value>Manter</value>
+  </data>
+  <data name="OutboundRevert" xml:space="preserve">
+    <value>Reverter agora</value>
+  </data>
+  <data name="OutboundAlreadyReverted" xml:space="preserve">
+    <value>A reversão programada já ocorreu: as conexões de saída estão permitidas novamente.</value>
+  </data>
+  <data name="OutboundExeFilter" xml:space="preserve">
+    <value>Programas (*.exe)|*.exe</value>
+  </data>
+  <data name="OutboundAllowConfirm" xml:space="preserve">
+    <value>Permitir que este programa se conecte à internet?
+
+{0}</value>
+  </data>
+  <data name="OutboundWarnScriptHost" xml:space="preserve">
+    <value>Aviso: hosts de script e hosts do sistema executam outro código. Permiti-los deixa scripts e malware se conectarem por meio deles.</value>
+  </data>
+  <data name="OutboundWarnUnsigned" xml:space="preserve">
+    <value>Aviso: este programa está em uma pasta na qual sua conta de usuário pode gravar e não tem assinatura válida. Um malware poderia substituí-lo.</value>
+  </data>
+  <data name="OutboundWarnVersioned" xml:space="preserve">
+    <value>Aviso: este caminho contém um número de versão. A regra deixa de corresponder após o aplicativo atualizar.</value>
+  </data>
+  <data name="OutboundRefuseOff" xml:space="preserve">
+    <value>Não é possível ativar: o Firewall do Windows está desativado em pelo menos um perfil de rede.</value>
+  </data>
+  <data name="OutboundRefuseLocalRules" xml:space="preserve">
+    <value>Não é possível ativar: uma política faz o Firewall do Windows ignorar regras locais, então as regras de permissão não se aplicariam.</value>
+  </data>
+  <data name="OutboundRefusePolicy" xml:space="preserve">
+    <value>Não é possível ativar: neste PC o Firewall do Windows é gerenciado por Política de Grupo.</value>
+  </data>
+  <data name="OutboundRefuseThirdParty" xml:space="preserve">
+    <value>Não é possível ativar: há outro firewall registrado ({0}). Use um gerenciador de firewall por vez.</value>
+  </data>
+  <data name="OutboundAlreadyBlocked" xml:space="preserve">
+    <value>As conexões de saída já estão bloqueadas por outra configuração. O TweakHub não assume um bloqueio que não definiu.</value>
+  </data>
+  <data name="OutboundOnlyLocalExe" xml:space="preserve">
+    <value>Escolha um arquivo de programa (.exe) em uma unidade local.</value>
+  </data>
+  <data name="TabBrowsers" xml:space="preserve">
+    <value>Navegadores</value>
+  </data>
+  <data name="BrowsersTitle" xml:space="preserve">
+    <value>Proteção do navegador</value>
+  </data>
+  <data name="BrowsersDescription" xml:space="preserve">
+    <value>Extensões e configurações recomendadas para os navegadores deste PC.
+• Toda alteração tem backup e pode ser desfeita aqui.
+• Quando uma alteração exige reiniciar o navegador, o ícone de reinício aparece ao lado.</value>
+  </data>
+  <data name="BrowsersNone" xml:space="preserve">
+    <value>Nenhum navegador Chromium encontrado (Chrome, Edge, Brave, Vivaldi, Chromium).</value>
+  </data>
+  <data name="BrowsersExtensionsNote" xml:space="preserve">
+    <value>Instalar adiciona a extensão da loja do navegador e a mantém ativa: o navegador mostra “Gerenciado pela sua organização”. Desativar desliga uma delas por política do navegador. Desinstalar remove as que o TweakHub instalou; para as outras, leva você ao navegador.</value>
+  </data>
+  <data name="BrowserExtInstall" xml:space="preserve">
+    <value>Instalar</value>
+  </data>
+  <data name="BrowserExtStore" xml:space="preserve">
+    <value>Página na loja</value>
+  </data>
+  <data name="BrowserExtProject" xml:space="preserve">
+    <value>Página do projeto</value>
+  </data>
+  <data name="BrowserExtByTweakHub" xml:space="preserve">
+    <value>Instalada pelo TweakHub</value>
+  </data>
+  <data name="BrowserExtElsewhere" xml:space="preserve">
+    <value>Instalada por outra política</value>
+  </data>
+  <data name="BrowserManualInstall" xml:space="preserve">
+    <value>Este navegador não pode usar o atualizador da Chrome Web Store: instale as extensões manualmente pela página do projeto.</value>
+  </data>
+  <data name="BrowserInstallConfirm" xml:space="preserve">
+    <value>Instalar {0} no {1}?
+
+O TweakHub adiciona este valor de política:
+{2}
+
+O navegador mostra “Gerenciado pela sua organização” e instala a extensão na próxima inicialização. Remova aqui para desfazer.</value>
+  </data>
+  <data name="BrowserRemoveConfirm" xml:space="preserve">
+    <value>Remover {0} do {1}? O TweakHub exclui o valor de política que adicionou, e o navegador desinstala a extensão na próxima inicialização.</value>
+  </data>
+  <data name="BrowserActionFailed" xml:space="preserve">
+    <value>A alteração não foi aplicada. O aviso de administrador pode ter sido cancelado, ou o valor foi alterado fora do TweakHub.</value>
+  </data>
+  <data name="BrowserPoliciesTitle" xml:space="preserve">
+    <value>Políticas do navegador</value>
+  </data>
+  <data name="BrowserPolicyApplied" xml:space="preserve">
+    <value>Aplicado</value>
+  </data>
+  <data name="BrowserPolicyNotApplied" xml:space="preserve">
+    <value>Não aplicado</value>
+  </data>
+  <data name="BrowserPolicyPartial" xml:space="preserve">
+    <value>Aplicado parcialmente</value>
+  </data>
+  <data name="BrowserPolicyConfirm" xml:space="preserve">
+    <value>{0}
+
+Estes valores serão gravados. Reinicie o navegador para aplicá-los.
+{1}</value>
+  </data>
+  <data name="BrowserSettingsTitle" xml:space="preserve">
+    <value>Configurações</value>
+  </data>
+  <data name="BrowserSettingsDescription" xml:space="preserve">
+    <value>Ative ou desative cada configuração, ou comece por um predefinido; abra os detalhes de uma linha para ver o que ela faz.
+Para criar seu próprio predefinido, marque configurações e extensões com estrela ou use Salvar seleção para adicionar o que já está ativo. Aplicar ativa tudo com um clique, também em um PC novo após importar seu perfil. Restaurar tudo desfaz as configurações; as extensões têm botão Remover próprio.</value>
+  </data>
+  <data name="BrowserPresetLabel" xml:space="preserve">
+    <value>Os predefinidos valem para as configurações e extensões abaixo. Atual: {0}</value>
+  </data>
+  <data name="BrowserPreset_privacy" xml:space="preserve">
+    <value>Privacidade</value>
+  </data>
+  <data name="BrowserPreset_performance" xml:space="preserve">
+    <value>Desempenho</value>
+  </data>
+  <data name="BrowserPreset_security" xml:space="preserve">
+    <value>Segurança</value>
+  </data>
+  <data name="BrowserPresetCustom" xml:space="preserve">
+    <value>Personalizado</value>
+  </data>
+  <data name="BrowserPresetNone" xml:space="preserve">
+    <value>nenhum</value>
+  </data>
+  <data name="BrowserRestoreAll" xml:space="preserve">
+    <value>Restaurar tudo</value>
+  </data>
+  <data name="BrowserCategory_privacy" xml:space="preserve">
+    <value>Privacidade</value>
+  </data>
+  <data name="BrowserCategory_ai" xml:space="preserve">
+    <value>Inteligência artificial</value>
+  </data>
+  <data name="BrowserCategory_performance" xml:space="preserve">
+    <value>Desempenho</value>
+  </data>
+  <data name="BrowserCategory_security" xml:space="preserve">
+    <value>Segurança</value>
+  </data>
+  <data name="BrowserSettingApplyConfirm" xml:space="preserve">
+    <value>{0}
+
+Estas alterações serão feitas, com os valores originais salvos para poderem ser restaurados:
+{1}</value>
+  </data>
+  <data name="BrowserSettingRestoreConfirm" xml:space="preserve">
+    <value>{0}
+
+Os valores que o TweakHub alterou voltam a ser como eram. Valores definidos por outros não são tocados.
+{1}</value>
+  </data>
+  <data name="BrowserFlagPreview" xml:space="preserve">
+    <value>Flag {0} = Ativada ({1})</value>
+  </data>
+  <data name="BrowserCloseFirst" xml:space="preserve">
+    <value>Feche o {0} e tente de novo: o navegador reescreve o arquivo de configurações ao sair.</value>
+  </data>
+  <data name="BrowserLegacyDescription" xml:space="preserve">
+    <value>Grupos aplicados com o TweakHub 1.10 ou 1.11. Restaure-os aqui ou desative acima as configurações individuais que cobrem os mesmos valores.</value>
+  </data>
+  <data name="BrowserOpenPolicies" xml:space="preserve">
+    <value>Página de políticas</value>
+  </data>
+  <data name="BrowserOpenFlags" xml:space="preserve">
+    <value>Página de flags</value>
+  </data>
+  <data name="BrowserSetting_third_party_cookies" xml:space="preserve">
+    <value>Bloquear cookies de terceiros</value>
+  </data>
+  <data name="BrowserSetting_third_party_cookies_Desc" xml:space="preserve">
+    <value>Os sites não podem seguir você por cookies definidos por outros domínios. Alguns logins incorporados de outro site podem parar de funcionar.</value>
+  </data>
+  <data name="BrowserSetting_url_data_collection" xml:space="preserve">
+    <value>Sem coleta anônima de URLs visitadas</value>
+  </data>
+  <data name="BrowserSetting_url_data_collection_Desc" xml:space="preserve">
+    <value>Navegadores baseados no Chrome deixam de enviar os endereços das páginas que você visita para melhorar pesquisa e navegação.</value>
+  </data>
+  <data name="BrowserSetting_domain_reliability" xml:space="preserve">
+    <value>Sem relatórios Domain Reliability</value>
+  </data>
+  <data name="BrowserSetting_domain_reliability_Desc" xml:space="preserve">
+    <value>Um serviço oculto que envia ao Google relatórios de erros de rede com os sites que você visita. Nenhuma configuração do navegador o desativa.</value>
+  </data>
+  <data name="BrowserSetting_cloud_spellcheck" xml:space="preserve">
+    <value>Verificação ortográfica só neste PC</value>
+  </data>
+  <data name="BrowserSetting_cloud_spellcheck_Desc" xml:space="preserve">
+    <value>O texto digitado não é mais enviado ao serviço de ortografia do Google; o dicionário integrado continua funcionando.</value>
+  </data>
+  <data name="BrowserSetting_feedback_surveys" xml:space="preserve">
+    <value>Sem pesquisas de opinião</value>
+  </data>
+  <data name="BrowserSetting_feedback_surveys_Desc" xml:space="preserve">
+    <value>O Chrome deixa de mostrar pesquisas no navegador, incluindo as do Navegação segura.</value>
+  </data>
+  <data name="BrowserSetting_error_page_service" xml:space="preserve">
+    <value>Páginas de erro sem serviço web</value>
+  </data>
+  <data name="BrowserSetting_error_page_service_Desc" xml:space="preserve">
+    <value>Quando uma página não carrega, o endereço não é enviado ao Google ou à Microsoft para sugerir páginas parecidas.</value>
+  </data>
+  <data name="BrowserSetting_browser_telemetry" xml:space="preserve">
+    <value>Telemetria do navegador desativada</value>
+  </data>
+  <data name="BrowserSetting_browser_telemetry_Desc" xml:space="preserve">
+    <value>Desativa estatísticas de uso no Brave (P3A, ping de estatísticas), dados de diagnóstico no Edge e telemetria e estudos no Firefox. O Chrome recusa esta política em um PC não gerenciado.</value>
+  </data>
+  <data name="BrowserSetting_network_prediction" xml:space="preserve">
+    <value>Sem pré-carregamento de páginas</value>
+  </data>
+  <data name="BrowserSetting_network_prediction_Desc" xml:space="preserve">
+    <value>O navegador deixa de carregar páginas e resolver endereços antes de você clicar. Menos dados enviados a sites que você nunca abre; um clique pode parecer um pouco mais lento.</value>
+  </data>
+  <data name="BrowserSetting_webrtc_local_ip" xml:space="preserve">
+    <value>Não revelar o IP local via WebRTC</value>
+  </data>
+  <data name="BrowserSetting_webrtc_local_ip_Desc" xml:space="preserve">
+    <value>Sites que usam WebRTC (chamadas de vídeo) veem apenas seu endereço público, não o endereço na sua rede doméstica.</value>
+  </data>
+  <data name="BrowserSetting_search_suggestions" xml:space="preserve">
+    <value>Sem sugestões de pesquisa ao digitar</value>
+  </data>
+  <data name="BrowserSetting_search_suggestions_Desc" xml:space="preserve">
+    <value>O que você digita na barra de endereços não é mais enviado ao mecanismo de pesquisa antes de você pressionar Enter.</value>
+  </data>
+  <data name="BrowserSetting_chrome_variations" xml:space="preserve">
+    <value>Experimentos do Google: só correções críticas</value>
+  </data>
+  <data name="BrowserSetting_chrome_variations_Desc" xml:space="preserve">
+    <value>O Chrome deixa de participar dos testes que o Google executa em usuários, mas continua recebendo correções críticas entregues da mesma forma.</value>
+  </data>
+  <data name="BrowserSetting_edge_personalization" xml:space="preserve">
+    <value>Edge: sem relatórios de personalização</value>
+  </data>
+  <data name="BrowserSetting_edge_personalization_Desc" xml:space="preserve">
+    <value>O Edge deixa de enviar dados de navegação à Microsoft para personalizar anúncios, notícias e outros serviços.</value>
+  </data>
+  <data name="BrowserSetting_edge_shopping" xml:space="preserve">
+    <value>Edge: sem assistente de compras</value>
+  </data>
+  <data name="BrowserSetting_edge_shopping_Desc" xml:space="preserve">
+    <value>Sem comparação de preços, cupons ou cashback enquanto você compra.</value>
+  </data>
+  <data name="BrowserSetting_edge_recommendations" xml:space="preserve">
+    <value>Edge: sem recomendações, Spotlight ou Rewards</value>
+  </data>
+  <data name="BrowserSetting_edge_recommendations_Desc" xml:space="preserve">
+    <value>Oculta as promoções da Microsoft no navegador, as sugestões do Spotlight e o botão do Microsoft Rewards.</value>
+  </data>
+  <data name="BrowserSetting_edge_tracking_strict" xml:space="preserve">
+    <value>Edge: prevenção de rastreamento estrita</value>
+  </data>
+  <data name="BrowserSetting_edge_tracking_strict_Desc" xml:space="preserve">
+    <value>Bloqueia a maioria dos rastreadores entre sites. Algumas páginas, vídeos ou logins podem não funcionar até você permitir o site.</value>
+  </data>
+  <data name="BrowserSetting_firefox_tracking_protection" xml:space="preserve">
+    <value>Firefox: proteção contra rastreamento com criptomineradores e fingerprinting</value>
+  </data>
+  <data name="BrowserSetting_firefox_tracking_protection_Desc" xml:space="preserve">
+    <value>Ativa a proteção contra rastreamento do Firefox e bloqueia também scripts de mineração de criptomoedas e de fingerprinting.</value>
+  </data>
+  <data name="BrowserSetting_firefox_messaging" xml:space="preserve">
+    <value>Firefox: sem recomendações nem apresentação inicial</value>
+  </data>
+  <data name="BrowserSetting_firefox_messaging_Desc" xml:space="preserve">
+    <value>Sem recomendações de extensões e recursos, sem a seção Mais da Mozilla e sem a apresentação da primeira execução.</value>
+  </data>
+  <data name="BrowserSetting_local_ai_model" xml:space="preserve">
+    <value>Não baixar o modelo de IA local</value>
+  </data>
+  <data name="BrowserSetting_local_ai_model_Desc" xml:space="preserve">
+    <value>Chrome e Edge deixam de baixar o modelo de IA no dispositivo (Gemini Nano, cerca de 4 GB) e excluem o já baixado. Recursos que dependem dele param de funcionar.</value>
+  </data>
+  <data name="BrowserSetting_chrome_ai_features" xml:space="preserve">
+    <value>Chrome: sem Gemini e recursos de IA</value>
+  </data>
+  <data name="BrowserSetting_chrome_ai_features_Desc" xml:space="preserve">
+    <value>Desativa o Gemini no Chrome, o Modo IA, Me ajude a escrever, Comparar guias e a assistência de IA no DevTools.</value>
+  </data>
+  <data name="BrowserSetting_edge_copilot" xml:space="preserve">
+    <value>Edge: sem ícone do Copilot e barra lateral</value>
+  </data>
+  <data name="BrowserSetting_edge_copilot_Desc" xml:space="preserve">
+    <value>Oculta o botão Copilot e a barra lateral, o que também impede o carregamento dos aplicativos dela em segundo plano.</value>
+  </data>
+  <data name="BrowserSetting_brave_leo" xml:space="preserve">
+    <value>Brave: sem Leo</value>
+  </data>
+  <data name="BrowserSetting_brave_leo_Desc" xml:space="preserve">
+    <value>Desativa o Leo, o assistente de IA do Brave.</value>
+  </data>
+  <data name="BrowserSetting_firefox_ai" xml:space="preserve">
+    <value>Firefox: sem recursos de IA</value>
+  </data>
+  <data name="BrowserSetting_firefox_ai_Desc" xml:space="preserve">
+    <value>Desativa os recursos de IA generativa do Firefox, como a barra lateral de chatbot e a prévia de links.</value>
+  </data>
+  <data name="BrowserSetting_background_mode" xml:space="preserve">
+    <value>Sem processos em segundo plano após fechar</value>
+  </data>
+  <data name="BrowserSetting_background_mode_Desc" xml:space="preserve">
+    <value>O navegador fecha de verdade quando você fecha a última janela, em vez de ficar na bandeja.</value>
+  </data>
+  <data name="BrowserSetting_memory_saver" xml:space="preserve">
+    <value>Economia de memória ativada</value>
+  </data>
+  <data name="BrowserSetting_memory_saver_Desc" xml:space="preserve">
+    <value>Guias não usadas há algum tempo são descarregadas para liberar memória e recarregam quando você as abre.</value>
+  </data>
+  <data name="BrowserSetting_edge_startup_boost" xml:space="preserve">
+    <value>Edge: sem Startup boost</value>
+  </data>
+  <data name="BrowserSetting_edge_startup_boost_Desc" xml:space="preserve">
+    <value>O Edge deixa de iniciar com o Windows e de manter processos rodando para abrir mais rápido.</value>
+  </data>
+  <data name="BrowserSetting_edge_sleeping_tabs" xml:space="preserve">
+    <value>Edge: guias em suspensão ativadas</value>
+  </data>
+  <data name="BrowserSetting_edge_sleeping_tabs_Desc" xml:space="preserve">
+    <value>Guias inativas entram em suspensão para economizar memória e CPU.</value>
+  </data>
+  <data name="BrowserSetting_edge_news_feed" xml:space="preserve">
+    <value>Edge: nova guia sem o feed de notícias</value>
+  </data>
+  <data name="BrowserSetting_edge_news_feed_Desc" xml:space="preserve">
+    <value>A página de nova guia não carrega mais notícias, anúncios e widgets do Microsoft Start.</value>
+  </data>
+  <data name="BrowserSetting_brave_extras" xml:space="preserve">
+    <value>Brave: sem Rewards, Wallet, VPN e News</value>
+  </data>
+  <data name="BrowserSetting_brave_extras_Desc" xml:space="preserve">
+    <value>Desativa os serviços integrados de cripto, VPN e notícias do Brave, o que também encerra o trabalho deles em segundo plano.</value>
+  </data>
+  <data name="BrowserSetting_parallel_downloads" xml:space="preserve">
+    <value>Downloads paralelos</value>
+  </data>
+  <data name="BrowserSetting_parallel_downloads_Desc" xml:space="preserve">
+    <value>Arquivos grandes são baixados por várias conexões ao mesmo tempo, o que costuma ser mais rápido. Feche o navegador antes de alterar.</value>
+  </data>
+  <data name="BrowserSetting_dns_over_https" xml:space="preserve">
+    <value>DNS sobre HTTPS (automático)</value>
+  </data>
+  <data name="BrowserSetting_dns_over_https_Desc" xml:space="preserve">
+    <value>As consultas de sites são criptografadas quando seu provedor de DNS oferece suporte, com consulta normal como alternativa.</value>
+  </data>
+  <data name="BrowserSetting_https_upgrades" xml:space="preserve">
+    <value>Mudar para HTTPS quando possível</value>
+  </data>
+  <data name="BrowserSetting_https_upgrades_Desc" xml:space="preserve">
+    <value>Links para páginas http:// são abertos por HTTPS quando o site oferece suporte.</value>
+  </data>
+  <data name="BrowserSetting_https_only_balanced" xml:space="preserve">
+    <value>Avisar antes de sites apenas HTTP</value>
+  </data>
+  <data name="BrowserSetting_https_only_balanced_Desc" xml:space="preserve">
+    <value>Modo somente HTTPS, equilibrado: o navegador avisa antes de abrir um site sem nenhum HTTPS.</value>
+  </data>
+  <data name="BrowserSetting_block_external_extensions" xml:space="preserve">
+    <value>Bloquear extensões instaladas por outros programas</value>
+  </data>
+  <data name="BrowserSetting_block_external_extensions_Desc" xml:space="preserve">
+    <value>Outros softwares não podem mais adicionar extensões ao navegador sem você saber.</value>
+  </data>
+  <data name="BrowserSetting_password_leak" xml:space="preserve">
+    <value>Verificar senhas vazadas</value>
+  </data>
+  <data name="BrowserSetting_password_leak_Desc" xml:space="preserve">
+    <value>Senhas salvas são comparadas com vazamentos de dados conhecidos (verificação de senhas do Chrome, Password Monitor do Edge).</value>
+  </data>
+  <data name="BrowserSetting_edge_typosquatting" xml:space="preserve">
+    <value>Edge: proteção contra erros de digitação de sites</value>
+  </data>
+  <data name="BrowserSetting_edge_typosquatting_Desc" xml:space="preserve">
+    <value>O Edge avisa quando você digita errado o endereço de um site popular e cai em um parecido.</value>
+  </data>
+  <data name="BrowserSetting_download_restrictions" xml:space="preserve">
+    <value>Bloquear downloads maliciosos</value>
+  </data>
+  <data name="BrowserSetting_download_restrictions_Desc" xml:space="preserve">
+    <value>Downloads que o Navegação segura ou o SmartScreen identificam como malware são bloqueados, e não apenas sinalizados.</value>
+  </data>
+  <data name="BrowserSetting_enhanced_safe_browsing" xml:space="preserve">
+    <value>Navegação segura com proteção reforçada</value>
+  </data>
+  <data name="BrowserSetting_enhanced_safe_browsing_Desc" xml:space="preserve">
+    <value>Proteção mais forte e em tempo real contra phishing e malware. Envia mais dados de navegação ao Google.</value>
+  </data>
+  <data name="BrowserSetting_block_device_apis" xml:space="preserve">
+    <value>Sites não podem pedir dispositivos USB, seriais, HID ou Bluetooth</value>
+  </data>
+  <data name="BrowserSetting_block_device_apis_Desc" xml:space="preserve">
+    <value>Sites não podem mais pedir acesso a dispositivos conectados. Configuradores web para mouses, teclados e controles param de funcionar.</value>
+  </data>
+  <data name="BrowserSetting_strict_origin_isolation" xml:space="preserve">
+    <value>Isolamento estrito por origem</value>
+  </data>
+  <data name="BrowserSetting_strict_origin_isolation_Desc" xml:space="preserve">
+    <value>Cada origem de site ganha seu próprio processo, uma barreira mais forte contra ataques de canal lateral. Usa mais memória. Feche o navegador antes de alterar.</value>
+  </data>
+  <data name="BrowserSettingBrowsers" xml:space="preserve">
+    <value>Navegadores: {0}</value>
+  </data>
+  <data name="BrowserSettingNotInstalled" xml:space="preserve">
+    <value>{0} (não instalado)</value>
+  </data>
+  <data name="BrowserSettingNoBrowser" xml:space="preserve">
+    <value>Indisponível: nenhum destes navegadores está instalado ({0}).</value>
+  </data>
+  <data name="BrowserSettingFlagNote" xml:space="preserve">
+    <value>Flag experimental: gravada no arquivo de configurações do próprio navegador, então ele precisa estar fechado antes.</value>
+  </data>
+  <data name="BrowserSettingRestartNote" xml:space="preserve">
+    <value>Entra em vigor após o navegador reiniciar.</value>
+  </data>
+  <data name="BrowserSettingDetails" xml:space="preserve">
+    <value>Mostrar detalhes</value>
+  </data>
+  <data name="BrowserSettingLocked" xml:space="preserve">
+    <value>Definida fora do TweakHub. Clique para gerenciá-la aqui.</value>
+  </data>
+  <data name="BrowserRestartButton" xml:space="preserve">
+    <value>Reiniciar {0}</value>
+  </data>
+  <data name="BrowserRestartHint" xml:space="preserve">
+    <value>Reinicie o {0} para aplicar esta alteração</value>
+  </data>
+  <data name="BrowserRestartConfirm" xml:space="preserve">
+    <value>O {0} vai fechar e abrir de novo para aplicar as alterações. Reabrir as guias abertas agora?</value>
+  </data>
+  <data name="BrowserRestartKeepTabs" xml:space="preserve">
+    <value>Reiniciar e reabrir guias</value>
+  </data>
+  <data name="BrowserRestartNoTabs" xml:space="preserve">
+    <value>Reiniciar sem guias</value>
+  </data>
+  <data name="BrowserRestartFirefox" xml:space="preserve">
+    <value>O Firefox vai fechar e abrir de novo para aplicar as alterações. Ele só reabre suas guias se “Abrir janelas e abas anteriores” estiver ativado nas configurações dele.</value>
+  </data>
+  <data name="BrowserRestartFailed" xml:space="preserve">
+    <value>O {0} não fechou. Feche-o você mesmo e abra de novo.</value>
+  </data>
+  <data name="BrowserExtensionsTitle" xml:space="preserve">
+    <value>Extensões</value>
+  </data>
+  <data name="BrowserExtInstalled" xml:space="preserve">
+    <value>Instalado</value>
+  </data>
+  <data name="BrowserExtAvailable" xml:space="preserve">
+    <value>Recomendadas, não instaladas</value>
+  </data>
+  <data name="BrowserSaveSelection" xml:space="preserve">
+    <value>Salvar seleção</value>
+  </data>
+  <data name="BrowserMyPreset" xml:space="preserve">
+    <value>Meu predefinido</value>
+  </data>
+  <data name="BrowserInPreset" xml:space="preserve">
+    <value>Adicionar ou remover do meu predefinido</value>
+  </data>
+  <data name="BrowserApplyHint" xml:space="preserve">
+    <value>Aplicar meu predefinido: ativa as configurações com estrela e instala as extensões com estrela.</value>
+  </data>
+  <data name="BrowserSaveHint" xml:space="preserve">
+    <value>Adicionar ao meu predefinido tudo o que está ativo ou instalado neste PC.</value>
+  </data>
+  <data name="BrowserSettingRelock" xml:space="preserve">
+    <value>Desbloqueada: o TweakHub pode alterá-la. Clique para bloquear de novo.</value>
+  </data>
+  <data name="BrowserPresetsLabel" xml:space="preserve">
+    <value>Predefinidos</value>
+  </data>
+  <data name="BrowserPresetHint" xml:space="preserve">
+    <value>Ativa {0} configurações. Instala: {1}</value>
+  </data>
+  <data name="BrowserExtDisable" xml:space="preserve">
+    <value>Desativar</value>
+  </data>
+  <data name="BrowserExtEnable" xml:space="preserve">
+    <value>Ativar</value>
+  </data>
+  <data name="BrowserExtUninstall" xml:space="preserve">
+    <value>Desinstalar</value>
+  </data>
+  <data name="BrowserExtDisabled" xml:space="preserve">
+    <value>Desativada pelo TweakHub</value>
+  </data>
+  <data name="BrowserExtBlockedElsewhere" xml:space="preserve">
+    <value>Bloqueada por outra política</value>
+  </data>
+  <data name="BrowserExtensionsPage" xml:space="preserve">
+    <value>Página de extensões</value>
+  </data>
+  <data name="BrowserOpenBrowser" xml:space="preserve">
+    <value>Abrir {0}</value>
+  </data>
+  <data name="BrowserPasteAddress" xml:space="preserve">
+    <value>O {0} não deixa outros programas abrirem esta página.
+
+O endereço já foi copiado. Abra o {0}, clique na barra de endereços, pressione Ctrl+V e depois Enter.</value>
+  </data>
+  <data name="BrowserDisableConfirm" xml:space="preserve">
+    <value>Desativar {0} no {1}? Uma política do navegador a desliga; Ativar aqui a liga de novo.
+
+{2}</value>
+  </data>
+  <data name="BrowserUninstallConfirm" xml:space="preserve">
+    <value>{0} não foi instalada pelo TweakHub, então o {1} precisa removê-la: use o botão na página da loja ou a página de extensões.</value>
+  </data>
+  <data name="GamingSetup" xml:space="preserve">
+    <value>Configuração para jogos</value>
+  </data>
+  <data name="GamingSetupHint" xml:space="preserve">
+    <value>Desative uma lista curta e fixa de serviços em segundo plano, aplicativos de inicialização e tarefas. Nada é removido e Restaurar desfaz.</value>
+  </data>
+  <data name="GamingRestore" xml:space="preserve">
+    <value>Restaurar configuração para jogos</value>
+  </data>
+  <data name="GamingPreviewTitle" xml:space="preserve">
+    <value>Configuração para jogos</value>
+  </data>
+  <data name="GamingPreviewMessage" xml:space="preserve">
+    <value>Marque o que desativar. Nada é desinstalado, e Restaurar devolve tudo. As contagens de processos mostradas depois são apenas observações, não uma promessa de mais desempenho.</value>
+  </data>
+  <data name="GamingPreviewElevation" xml:space="preserve">
+    <value>O Windows pedirá permissão de administrador uma vez.</value>
+  </data>
+  <data name="GamingResultTitle" xml:space="preserve">
+    <value>Resultado da configuração para jogos</value>
+  </data>
+  <data name="GamingRestoreTitle" xml:space="preserve">
+    <value>Restaurar configuração para jogos</value>
+  </data>
+  <data name="GamingRestoreConfirm" xml:space="preserve">
+    <value>Devolver as configurações de inicialização que a Configuração para jogos alterou? O que você mudou por conta própria desde então não é tocado.</value>
+  </data>
+  <data name="GamingNothingToDo" xml:space="preserve">
+    <value>Nada a alterar agora:</value>
+  </data>
+  <data name="GamingProcesses" xml:space="preserve">
+    <value>Processos em execução: {0} antes, {1} depois (apenas observação).</value>
+  </data>
+  <data name="GamingDeferred" xml:space="preserve">
+    <value>{0} alteração(ões) entram em vigor depois de sair da conta ou reiniciar.</value>
+  </data>
+  <data name="GamingOutcomeStoppedNow" xml:space="preserve">
+    <value>{0}: desativado e parado agora</value>
+  </data>
+  <data name="GamingOutcomeStartupChanged" xml:space="preserve">
+    <value>{0}: desativado a partir do próximo logon ou reinicialização</value>
+  </data>
+  <data name="GamingOutcomeAlreadyConfigured" xml:space="preserve">
+    <value>{0}: já estava desativado</value>
+  </data>
+  <data name="GamingOutcomeSkipped" xml:space="preserve">
+    <value>{0}: ignorado</value>
+  </data>
+  <data name="GamingOutcomeFailed" xml:space="preserve">
+    <value>{0}: falhou</value>
+  </data>
+  <data name="GamingOutcomeRestored" xml:space="preserve">
+    <value>{0}: restaurado</value>
+  </data>
+  <data name="GamingOutcomeAlreadyRestored" xml:space="preserve">
+    <value>{0}: já estava como antes</value>
+  </data>
+  <data name="GamingOutcomeConflict" xml:space="preserve">
+    <value>{0}: não tocado, mudou depois da Configuração para jogos</value>
+  </data>
+  <data name="GamingReasonNotFound" xml:space="preserve">
+    <value>não encontrado</value>
+  </data>
+  <data name="GamingReasonUnverified" xml:space="preserve">
+    <value>não foi possível confirmar que é o programa esperado</value>
+  </data>
+  <data name="GamingReasonManagedElsewhere" xml:space="preserve">
+    <value>gerenciado em Manutenção ou Inicialização</value>
+  </data>
+  <data name="GamingReasonChanged" xml:space="preserve">
+    <value>mudou desde a prévia</value>
+  </data>
+  <data name="GamingReasonOtherAccount" xml:space="preserve">
+    <value>pertence a outra conta</value>
+  </data>
+  <data name="GamingReasonDependentsRunning" xml:space="preserve">
+    <value>outros serviços em execução dependem dele</value>
+  </data>
+  <data name="GamingReasonFeatureInUse" xml:space="preserve">
+    <value>o recurso está em uso</value>
+  </data>
+  <data name="GamingReasonUnknown" xml:space="preserve">
+    <value>estado inesperado</value>
+  </data>
+  <data name="GamingReasonStartFailed" xml:space="preserve">
+    <value>não foi possível iniciá-lo de novo</value>
+  </data>
+  <data name="GamingItemMapsBroker" xml:space="preserve">
+    <value>Serviço de mapas offline</value>
+  </data>
+  <data name="GamingItemPcaSvc" xml:space="preserve">
+    <value>Auxiliar de Compatibilidade de Programas</value>
+  </data>
+  <data name="GamingItemRetailDemo" xml:space="preserve">
+    <value>Serviço de demonstração de loja</value>
+  </data>
+  <data name="GamingItemDiscord" xml:space="preserve">
+    <value>Discord no logon</value>
+  </data>
+  <data name="GamingItemSteam" xml:space="preserve">
+    <value>Steam no logon</value>
+  </data>
+  <data name="GamingItemEpicGamesLauncher" xml:space="preserve">
+    <value>Epic Games Launcher no logon</value>
+  </data>
+  <data name="GamingItemEdgeAutoLaunch" xml:space="preserve">
+    <value>Início do Edge em segundo plano no logon</value>
+  </data>
+  <data name="GamingItemCeipConsolidator" xml:space="preserve">
+    <value>Tarefa do programa de melhoria da experiência</value>
+  </data>
+  <data name="GamingItemFeedbackDmClient" xml:space="preserve">
+    <value>Tarefa de pesquisa de opinião</value>
+  </data>
+  <data name="GamingItemFeedbackDmClientScenario" xml:space="preserve">
+    <value>Tarefa de download de pesquisa de opinião</value>
+  </data>
+  <data name="GamingItemChromePehDaily" xml:space="preserve">
+    <value>Tarefa auxiliar do Chrome (diária)</value>
+  </data>
+  <data name="GamingItemChromePehMetrics" xml:space="preserve">
+    <value>Tarefa auxiliar do Chrome (métricas)</value>
+  </data>
+  <data name="GamingImpactMapsBroker" xml:space="preserve">
+    <value>Mapas offline baixados deixam de ser atualizados em segundo plano.</value>
+  </data>
+  <data name="GamingImpactPcaSvc" xml:space="preserve">
+    <value>O Windows não sugere mais correções de compatibilidade para programas antigos.</value>
+  </data>
+  <data name="GamingImpactRetailDemo" xml:space="preserve">
+    <value>Nada em um PC normal: serve apenas ao modo de demonstração em lojas.</value>
+  </data>
+  <data name="GamingImpactDiscord" xml:space="preserve">
+    <value>O Discord não abre mais no logon; abra você mesmo quando precisar.</value>
+  </data>
+  <data name="GamingImpactSteam" xml:space="preserve">
+    <value>A Steam não abre mais no logon; os downloads esperam até você abri-la.</value>
+  </data>
+  <data name="GamingImpactEpicGamesLauncher" xml:space="preserve">
+    <value>O Epic Games Launcher não abre mais no logon; as atualizações esperam até você abri-lo.</value>
+  </data>
+  <data name="GamingImpactEdgeAutoLaunch" xml:space="preserve">
+    <value>O Edge não é mais pré-carregado em segundo plano; pode abrir um pouco mais devagar.</value>
+  </data>
+  <data name="GamingImpactCeipConsolidator" xml:space="preserve">
+    <value>O Windows deixa de enviar estatísticas de uso por esta tarefa.</value>
+  </data>
+  <data name="GamingImpactFeedbackDmClient" xml:space="preserve">
+    <value>O Windows não prepara mais pesquisas de opinião.</value>
+  </data>
+  <data name="GamingImpactFeedbackDmClientScenario" xml:space="preserve">
+    <value>O Windows não baixa mais o conteúdo de pesquisas de opinião.</value>
+  </data>
+  <data name="GamingImpactChromePehDaily" xml:space="preserve">
+    <value>O auxiliar do Chrome não executa mais a verificação diária.</value>
+  </data>
+  <data name="GamingImpactChromePehMetrics" xml:space="preserve">
+    <value>O auxiliar do Chrome não envia mais as métricas de uso.</value>
+  </data>
+</root>

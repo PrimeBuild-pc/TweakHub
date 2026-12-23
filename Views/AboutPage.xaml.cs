@@ -40,6 +40,9 @@ public partial class AboutPage : Page
         UseSystemAccentToggle.IsOn = _themeService.UseSystemAccent;
         AccentColorTextBox.Text = _themeService.UseSystemAccent ? "#0078D4" : _themeService.CustomAccent;
         TransparencyToggle.IsOn = _themeService.TransparencyEnabled;
+        if (LanguageComboBox.Items.Count == 1)
+            foreach (var (code, name) in L.Languages)
+                LanguageComboBox.Items.Add(new ComboBoxItem { Content = name, Tag = code });
         LanguageComboBox.SelectedValue = L.Normalize(UserDataService.Instance.LoadAppearance().Language);
         UpdateAccentInput();
     }

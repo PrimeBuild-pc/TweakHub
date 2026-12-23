@@ -1,0 +1,156 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="InputTitle" xml:space="preserve"><value>Çevre birimi testleri</value></data>
+  <data name="InputHelp" xml:space="preserve"><value>Klavye girişi yalnızca bu pencere etkinken okunur. Oyun kumandası için XInput yuvasını seçin. Ekran desenlerinde renk değiştirmek için Boşluk'a basın veya tıklayın, çıkmak için Esc veya sağ tıklayın.</value></data>
+  <data name="Keyboard" xml:space="preserve"><value>Klavye eşzamanlı tuş testi</value></data>
+  <data name="Stop" xml:space="preserve"><value>Durdur</value></data>
+  <data name="Controller" xml:space="preserve"><value>XInput kumandasını test et</value></data>
+  <data name="Neutral" xml:space="preserve"><value>Çubuk merkezini 3 sn ölç</value></data>
+  <data name="Monitor" xml:space="preserve"><value>Monitör desenlerini göster</value></data>
+  <data name="ShowMotion" xml:space="preserve"><value>Hareket testini göster</value></data>
+  <data name="MotionHelp" xml:space="preserve"><value>Hareket eden kenarda iz olup olmadığına bakın. Esc veya sağ tık çıkar.</value></data>
+  <data name="RenderRate" xml:space="preserve"><value>WPF işleme tahmini · saniyede {0:N1} güncelleme</value></data>
+  <data name="DisplayMax" xml:space="preserve"><value>Bu çözünürlükteki en yüksek Windows modu · {0}</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Yenile</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>Kullanılamıyor</value></data>
+  <data name="KeyboardHelp" xml:space="preserve"><value>Birkaç tuşu birlikte basılı tutun. Güncel ve en yüksek sayı her klavye için ayrı sayılır. Tarama kodları fiziksel tuşları tanımlar. Esc testi durdurur.</value></data>
+  <data name="KeyboardResult" xml:space="preserve"><value>{0} · Basılı {1}, en fazla {2}
+Tarama kodları {3}</value></data>
+  <data name="NoController" xml:space="preserve"><value>Bu yuvada XInput kumandası yok. Gözlenen bağlantı kopmaları {0}.</value></data>
+  <data name="ControllerState" xml:space="preserve"><value>Sol X {0:P1}, Y {1:P1} · Sağ X {2:P1}, Y {3:P1}
+Tetikler {4}/255 ve {5}/255 · Düğmeler 0x{6:X4}
+Gözlenen bağlantı kopmaları {7}</value></data>
+  <data name="NeutralMeasuring" xml:space="preserve"><value>Ölçülüyor. İki çubuğa da dokunmayın. {0} örnek. En yüksek sapmalar LX {1:P1}, LY {2:P1}, RX {3:P1}, RY {4:P1}.</value></data>
+  <data name="NeutralResult" xml:space="preserve"><value>Merkez testi bitti. {0} örnek. En yüksek sapmalar LX {1:P1}, LY {2:P1}, RX {3:P1}, RY {4:P1}.</value></data>
+  <data name="NeutralRange" xml:space="preserve"><value>Gözlenen değişkenlik LX {0:P1}, LY {1:P1}, RX {2:P1}, RY {3:P1}.</value></data>
+  <data name="Stopped" xml:space="preserve"><value>Durduruldu. Oturum sürüyorduysa sonuçlar kısmidir.</value></data>
+  <data name="DisplayMode" xml:space="preserve"><value>Etkin Windows ekran modu · {0}</value></data>
+  <data name="MonitorHelp" xml:space="preserve"><value>Düzensiz bölgeleri veya takılı pikselleri aramak için düz renkleri kullanın. Boşluk veya tıklama rengi değiştirir. Esc veya sağ tık çıkar.</value></data>
+  <data name="Frames" xml:space="preserve"><value>Yakalamaları karşılaştır</value></data>
+  <data name="FrameHelp" xml:space="preserve"><value>Aynı playbook'tan önceki ve sonraki CapFrameX JSON çalıştırmalarını içe aktarın. Sahnenin ve ayarların eşleştiğini doğrulayın. İçe aktarmadan önce kesintiye uğrayan çalıştırmaları atın.</value></data>
+  <data name="Scene" xml:space="preserve"><value>Oyun ve sahne</value></data>
+  <data name="FrameSettings" xml:space="preserve"><value>Oyun ayarları</value></data>
+  <data name="Resolution" xml:space="preserve"><value>Çözünürlük</value></data>
+  <data name="ImportBefore" xml:space="preserve"><value>Öncesini içe aktar</value></data>
+  <data name="ImportAfter" xml:space="preserve"><value>Sonrasını içe aktar</value></data>
+  <data name="Save" xml:space="preserve"><value>Karşılaştırmayı kaydet</value></data>
+  <data name="ReadFailed" xml:space="preserve"><value>Veriler okunamadı. Kaynağın kullanılabilir olduğunu denetleyip yeniden deneyin.</value></data>
+  <data name="CaptureInvalid" xml:space="preserve"><value>İçe aktarma başarısız. Kullanılabilir kare süresi verisi olan en fazla 20 CapFrameX JSON dosyası seçin. Önceki içe aktarmalar korunur.</value></data>
+  <data name="FrameRequired" xml:space="preserve"><value>Sahneyi, ayarları ve çözünürlüğü girin ve en az bir çalıştırma kümesi içe aktarın.</value></data>
+  <data name="Saved" xml:space="preserve"><value>Karşılaştırma, playbook'un bu sürümü için kaydedildi.</value></data>
+  <data name="SaveFailed" xml:space="preserve"><value>Veriler kaydedilemedi.</value></data>
+  <data name="Before" xml:space="preserve"><value>Önce</value></data>
+  <data name="After" xml:space="preserve"><value>Sonra</value></data>
+  <data name="NoData" xml:space="preserve"><value>Veri yok.</value></data>
+  <data name="DifferentProcess" xml:space="preserve"><value>Çalıştırılabilir dosya yakalamalar arasında farklı veya eksik. Çalıştırma değerlerini tek tek karşılaştırın.</value></data>
+  <data name="DifferentDriver" xml:space="preserve"><value>GPU sürücüsü sürümü yakalamalar arasında farklı veya eksik.</value></data>
+  <data name="MoreRuns" xml:space="preserve"><value>Tekrarlanabilirliği denetlemek için koşul başına en az üç çalıştırma hedefleyin.</value></data>
+  <data name="DifferentDuration" xml:space="preserve"><value>Çalıştırma süreleri %15'ten fazla değişiyor. Kesintiye uğrayan veya uyuşmayan çalıştırmaları denetleyin.</value></data>
+  <data name="FrameDelta" xml:space="preserve"><value>Sonra eksi önce, çalıştırma ortalaması · {0:+0.00;-0.00;0.00} FPS · p95 {1:+0.00;-0.00;0.00} ms · p99 {2:+0.00;-0.00;0.00} ms</value></data>
+  <data name="FrameRun" xml:space="preserve"><value>Çalıştırma {0} · {1:N1} sn · {2:N0} kare · {3:N2} FPS · p50 {4:N2} ms · p95 {5:N2} ms · p99 {6:N2} ms</value></data>
+  <data name="Diagnostics" xml:space="preserve"><value>Tanılama ve olay geçmişi</value></data>
+  <data name="Incidents" xml:space="preserve"><value>Olay geçmişini oku</value></data>
+  <data name="Firmware" xml:space="preserve"><value>Ürün yazılımı ve anakart</value></data>
+  <data name="FirmwareSource" xml:space="preserve"><value>Kaynak · Windows CIM ve TweakHub anakart kataloğu.</value></data>
+  <data name="Manual" xml:space="preserve"><value>Üretici kılavuzunu aç</value></data>
+  <data name="IncidentHelp" xml:space="preserve"><value>Windows olayları ve TweakHub işlemleri ortak bir zaman çizelgesindedir. Yakın kayıtlar sorun gidermeye yön verebilir. Gösterilen alanlar ham olay metnini ve yolları içermez.</value></data>
+  <data name="Range" xml:space="preserve"><value>Olay zaman aralığı</value></data>
+  <data name="Day" xml:space="preserve"><value>24 saat</value></data>
+  <data name="Week" xml:space="preserve"><value>7 gün</value></data>
+  <data name="Fortnight" xml:space="preserve"><value>14 gün</value></data>
+  <data name="IncidentFilter" xml:space="preserve"><value>Olay filtresi</value></data>
+  <data name="AllIncidents" xml:space="preserve"><value>Tüm olay türleri</value></data>
+  <data name="DiskEvents" xml:space="preserve"><value>Yalnızca disk olayları</value></data>
+  <data name="DiskHealth" xml:space="preserve"><value>Disk sağlığı</value></data>
+  <data name="Marker" xml:space="preserve"><value>Şu anı işaretle</value></data>
+  <data name="OpenRepair" xml:space="preserve"><value>Onarım'ı aç</value></data>
+  <data name="OpenStorage" xml:space="preserve"><value>Depolama'yı aç</value></data>
+  <data name="OpenLinks" xml:space="preserve"><value>PCIe topolojisini aç</value></data>
+  <data name="Reading" xml:space="preserve"><value>Veriler okunuyor…</value></data>
+  <data name="ChannelFailed" xml:space="preserve"><value>{0} · okuma başarısız veya erişim reddedildi. Kullanılabilir olaylar {1}.</value></data>
+  <data name="ChannelTruncated" xml:space="preserve"><value>{0} · eşleşen en yeni {1} olay gösteriliyor.</value></data>
+  <data name="ChannelCount" xml:space="preserve"><value>{0} · eşleşen {1} olay.</value></data>
+  <data name="EventHang" xml:space="preserve"><value>Uygulama yanıt vermiyor</value></data>
+  <data name="EventCrash" xml:space="preserve"><value>Uygulama çökmesi</value></data>
+  <data name="EventHardware" xml:space="preserve"><value>Donanım olayı</value></data>
+  <data name="EventShutdown" xml:space="preserve"><value>Beklenmeyen kapanma</value></data>
+  <data name="EventBugcheck" xml:space="preserve"><value>Sistem hata denetimi</value></data>
+  <data name="EventDisplay" xml:space="preserve"><value>Grafik olayı</value></data>
+  <data name="EventDisk" xml:space="preserve"><value>Depolama olayı</value></data>
+  <data name="OperationShort" xml:space="preserve"><value>TweakHub · {0} · {1}</value></data>
+  <data name="Succeeded" xml:space="preserve"><value>Başarılı</value></data>
+  <data name="Failed" xml:space="preserve"><value>Başarısız</value></data>
+  <data name="OperationLimit" xml:space="preserve"><value>TweakHub işlemleri, günlüğün son 2 MiB'lık bölümündeki en son 500 kayıtla sınırlıdır.</value></data>
+  <data name="OperationUnavailable" xml:space="preserve"><value>TweakHub işlem günlüğü okunamadı.</value></data>
+  <data name="MarkerUnavailable" xml:space="preserve"><value>Yerel zaman çizelgesi işaretleri okunamadı.</value></data>
+  <data name="ManualMarker" xml:space="preserve"><value>Kullanıcı işareti</value></data>
+  <data name="DiskSource" xml:space="preserve"><value>Kaynak · Windows Depolama güvenilirlik sayaçları. Sağlayıcı ve bağlantı, kullanılabilir alanları sınırlayabilir. Disk olay geçmişi Windows depolama olaylarını gösterir.</value></data>
+  <data name="DiskUnknown" xml:space="preserve"><value>Depolama sağlayıcısı güvenilirlik sayaçlarını döndürmedi.</value></data>
+  <data name="DiskCounters" xml:space="preserve"><value>Sıcaklık {0} · aşınma {1} · çalışma saati {2}
+Okuma hataları {3}, düzeltilemeyen {5} · yazma hataları {4}, düzeltilemeyen {6}</value></data>
+  <data name="Board" xml:space="preserve"><value>Anakart · {0} {1} · revizyon {2}</value></data>
+  <data name="Bios" xml:space="preserve"><value>BIOS · {0} · tarih {1}</value></data>
+  <data name="FirmwareUnknown" xml:space="preserve"><value>CIM yapılandırılmış bellek hızını bildirir. XMP, EXPO, kanal modu ve ReBAR durumu başka kaynaklar gerektirir.</value></data>
+  <data name="ManualMatch" xml:space="preserve"><value>Katalog eşleşmesi · {0}. Kılavuzdaki desteklenen revizyonları yukarıdaki revizyonla karşılaştırın.</value></data>
+  <data name="NoManual" xml:space="preserve"><value>Katalogda modele özel doğrulanmış üretici kılavuzu yok.</value></data>
+  <data name="Memory" xml:space="preserve"><value>RAM · yuva {0} · modül {1} · yapılandırılan {2}</value></data>
+  <data name="History" xml:space="preserve"><value>Değişiklik geçmişi</value></data>
+  <data name="HistoryHelp" xml:space="preserve"><value>Denetim günlüğü son işlemleri gösterir. Özgün, son doğrulanan ve güncel değerlerini incelemek için yedeklenmiş bir kayıt defteri ayarı seçin.</value></data>
+  <data name="HistoryTweak" xml:space="preserve"><value>Yedeklenmiş ayar</value></data>
+  <data name="Undo" xml:space="preserve"><value>Seçili ayarı geri yükle</value></data>
+  <data name="HistoryState" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="HistoryOwned" xml:space="preserve"><value>Yedek ve güncel durum doğrulandı</value></data>
+  <data name="HistoryConflict" xml:space="preserve"><value>Durum veya sahiplik çakışması. Geri yükleme burada kullanılamaz.</value></data>
+  <data name="NoManagedHistory" xml:space="preserve"><value>Bu görünümde yedeklenmiş kayıt defteri ayarı yok.</value></data>
+  <data name="RestartPending" xml:space="preserve"><value>Yeniden başlatma bekliyor</value></data>
+  <data name="RestartRequired" xml:space="preserve"><value>Bu ayardaki değişiklikler yeniden başlatma gerektirir</value></data>
+  <data name="NoRestart" xml:space="preserve"><value>Bu ayar için kayıtlı yeniden başlatma yok</value></data>
+  <data name="HistorySetting" xml:space="preserve"><value>{0} · {1}
+Özgün {2}
+Son doğrulanan {3}
+Güncel {4}
+</value></data>
+  <data name="ConfirmUndo" xml:space="preserve"><value>{0} için özgün değerler geri yüklensin mi?</value></data>
+  <data name="Restored" xml:space="preserve"><value>Özgün değerler geri yüklendi ve doğrulandı.</value></data>
+  <data name="RestoreFailed" xml:space="preserve"><value>Geri yükleme doğrulanamadı. İşlem başarısız olduysa veya çakıştıysa yedek korundu.</value></data>
+  <data name="Absent" xml:space="preserve"><value>Değer yok</value></data>
+  <data name="StartupComparison" xml:space="preserve"><value>Başlangıç karşılaştırması</value></data>
+  <data name="StartupHelp" xml:space="preserve"><value>Değişiklikleri görmek için yerel bir referans kaydedip yeniden tarayın. Karşılaştırmalar aynı izin düzeyini kullanır. Kısmi tarama korumalı girdileri atlayabilir.</value></data>
+  <data name="StartupScanCompare" xml:space="preserve"><value>Tara ve karşılaştır</value></data>
+  <data name="StartupBaseline" xml:space="preserve"><value>Tara ve referans kaydet</value></data>
+  <data name="StartupStart" xml:space="preserve"><value>Bir referans kaydedin veya kayıtlı referansla şimdi karşılaştırın.</value></data>
+  <data name="StartupConfirm" xml:space="preserve"><value>Şimdi taranıp bu izin düzeyi için kayıtlı referans değiştirilsin mi?</value></data>
+  <data name="StartupSaved" xml:space="preserve"><value>Referans kaydedildi · {0:g} · {1} girdi.</value></data>
+  <data name="NoBaseline" xml:space="preserve"><value>Bu izin düzeyi için referans yok. Önce bir tane kaydedin.</value></data>
+  <data name="StartupSummary" xml:space="preserve"><value>Referans {0:g} · güncel {1:g} · {2} değişiklik</value></data>
+  <data name="StartupChanged" xml:space="preserve"><value>Değişti</value></data>
+  <data name="StartupRemoved" xml:space="preserve"><value>Güncel taramada eksik</value></data>
+  <data name="StartupAdded" xml:space="preserve"><value>Eklendi</value></data>
+  <data name="Enabled" xml:space="preserve"><value>Etkin</value></data>
+  <data name="Disabled" xml:space="preserve"><value>Devre dışı</value></data>
+  <data name="GpuSession" xml:space="preserve"><value>GPU ölçümü</value></data>
+  <data name="GpuHelp" xml:space="preserve"><value>Ölçüm sırasında kendi iş yükünüzü çalıştırın. Geçerli PCIe nesli ve genişliği yükle değişebilir. Kullanılabilir okumalar sürücüye bağlıdır.</value></data>
+  <data name="Start" xml:space="preserve"><value>Ölçümü başlat</value></data>
+  <data name="NoGpuSensors" xml:space="preserve"><value>Desteklenen bir NVIDIA veya AMD telemetri sağlayıcısı yok. Windows aygıt verilerini PCIe topolojisinde yine inceleyebilirsiniz.</value></data>
+  <data name="GpuReady" xml:space="preserve"><value>Bir GPU seçin ve ölçüm sırasında iş yükünüzü başlatın.</value></data>
+  <data name="Sampling" xml:space="preserve"><value>En fazla 15 örnek ölçülüyor. Şimdi iş yükünüze geçebilirsiniz.</value></data>
+  <data name="GpuDone" xml:space="preserve"><value>Ölçüm bitti.</value></data>
+  <data name="GpuSamples" xml:space="preserve"><value>Başarılı okumalar {0}/{1}</value></data>
+  <data name="GpuNvidia" xml:space="preserve"><value>Kaynak · nvidia-smi aracılığıyla NVIDIA sürücüsü. En yüksek bağlantı değerleri, sürücünün bildirdiği en yüksek değerlerdir.</value></data>
+  <data name="GpuAmd" xml:space="preserve"><value>Kaynak · AMD ADLX. Bu sağlayıcı entegrasyonu yalnızca PCIe bağlantısını bildirir.</value></data>
+  <data name="GpuPeak" xml:space="preserve"><value>Gözlenen en yüksek sıcaklık · {0}</value></data>
+  <data name="GpuSample" xml:space="preserve"><value>{0:T} · yük {1} · {2} · {3} · PCIe Gen {4} ×{5}, en fazla Gen {6} ×{7} · {8}</value></data>
+  <data name="GpuNoLimit" xml:space="preserve"><value>Saat olayı bildirilmedi</value></data>
+  <data name="GpuIdle" xml:space="preserve"><value>Boşta</value></data>
+  <data name="GpuAppClock" xml:space="preserve"><value>Uygulama saat ayarı</value></data>
+  <data name="GpuPower" xml:space="preserve"><value>Yazılım güç sınırı</value></data>
+  <data name="GpuSlowdown" xml:space="preserve"><value>Donanım yavaşlaması</value></data>
+  <data name="GpuSync" xml:space="preserve"><value>Eşzamanlı hızlandırma</value></data>
+  <data name="GpuThermal" xml:space="preserve"><value>Termal sınır</value></data>
+  <data name="GpuPowerBrake" xml:space="preserve"><value>Harici güç freni</value></data>
+  <data name="GpuDisplayClock" xml:space="preserve"><value>Ekran saati ayarı</value></data>
+</root>

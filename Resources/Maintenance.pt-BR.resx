@@ -1,0 +1,101 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="DisablePowerThrottlingName" xml:space="preserve"><value>Desativar o Power Throttling global</value></data>
+  <data name="DisablePowerThrottlingDescription" xml:space="preserve"><value>Desliga o Power Throttling do Windows para aplicativos em segundo plano. É separado do estado mínimo da CPU do plano de energia; não desativa a proteção térmica. Opcional, não recomendado automaticamente: pode aumentar consumo e temperaturas, sem ganho garantido em jogos. Exige reiniciar. Restaurar devolve o valor original do Registro.</value></data>
+  <data name="DisableHibernationName" xml:space="preserve"><value>Desativar hibernação</value></data>
+  <data name="DisableHibernationDescription" xml:space="preserve"><value>Usa o powercfg para remover o arquivo de hibernação e liberar espaço em disco, não para aumentar o FPS. Também torna indisponíveis a Inicialização Rápida e a suspensão híbrida. Salva o tipo e o tamanho originais da hibernação para restauração. Exige direitos de administrador. As mudanças persistem após fechar o aplicativo portátil: mantenha a pasta Data dele para preservar os dados de desfazer.</value></data>
+  <data name="HibernationUnavailable" xml:space="preserve"><value>A hibernação já está desativada sem backup do TweakHub, ou o tipo/tamanho originais não podem ser lidos com segurança. Use as configurações de energia do Windows; nenhuma configuração presumida será gravada.</value></data>
+  <data name="ServicesTitle" xml:space="preserve"><value>Serviços opcionais</value></data>
+  <data name="ServicesDescription" xml:space="preserve"><value>Altere apenas serviços cujos recursos você não usa. Manual permite inícios sob demanda/por gatilho; Desativado os impede. Nada é selecionado ou alterado automaticamente. SysMain e telemetria usam os ajustes já existentes; o relatório de erros é mantido para diagnóstico. Sem promessas genéricas de FPS.</value></data>
+  <data name="ServicesNoStop" xml:space="preserve"><value>Apenas a configuração de inicialização: serviços em execução não são parados, dependências e gatilhos são preservados. Os efeitos podem exigir reiniciar o Windows. Mantenha a pasta Data desta cópia para restaurar a configuração original.</value></data>
+  <data name="ServiceConfirm" xml:space="preserve"><value>Alterar a configuração de inicialização de {0}: {2}?
+
+{1}
+
+Exige direitos de administrador. Isso não para o serviço agora. Um backup é salvo antes de aplicar as mudanças; guarde-o para a restauração.</value></data>
+  <data name="ServiceFailed" xml:space="preserve"><value>Não foi possível verificar a configuração do serviço. Nenhum backup foi descartado. Atualize e restaure a configuração original se necessário.</value></data>
+  <data name="ServiceManagedElsewhere" xml:space="preserve"><value>Este serviço tem um backup em outra seção do TweakHub. Restaure-o primeiro por aquela seção para evitar backups conflitantes.</value></data>
+  <data name="ServiceSysMain" xml:space="preserve"><value>Pré-carregamento e cache de aplicativos. Um SSD não torna este serviço inútil. Deixe ativado, a menos que esteja diagnosticando um problema específico; o ajuste opcional dele já existe nos Ajustes do Registro.</value></data>
+  <data name="ServiceMapsBroker" xml:space="preserve"><value>Mapas baixados/offline. Considere alterar apenas se não os usa. Um serviço parado já não consome CPU.</value></data>
+  <data name="ServiceRetailDemo" xml:space="preserve"><value>Modo de demonstração para PCs de vitrine. Em geral desnecessário em um PC pessoal; não altere em uma máquina de demonstração de loja.</value></data>
+  <data name="ServiceDiagTrack" xml:space="preserve"><value>Experiências do usuário conectado e telemetria. Já coberto pelo ajuste de telemetria; alterá-lo pode reduzir os dados de diagnóstico. Sem controle duplicado aqui.</value></data>
+  <data name="Servicedmwappushservice" xml:space="preserve"><value>Roteamento de push WAP para gerenciamento de dispositivos, não simplesmente telemetria. Deixe ativado em dispositivos gerenciados por organização/MDM. Desativar pode interromper mensagens de gerenciamento.</value></data>
+  <data name="ServiceWbioSrvc" xml:space="preserve"><value>Biometria do Windows. Não desative se usa impressão digital ou reconhecimento facial; esses recursos de entrada podem parar de funcionar.</value></data>
+  <data name="ServiceWerSvc" xml:space="preserve"><value>O Relatório de Erros do Windows apoia o diagnóstico de falhas. Mantido, não oferecido como ajuste de desempenho.</value></data>
+  <data name="ServicePcaSvc" xml:space="preserve"><value>Auxiliar de Compatibilidade de Programas. Pode ajudar aplicativos e instaladores antigos; desativá-lo pode remover a assistência de compatibilidade.</value></data>
+  <data name="Missing" xml:space="preserve"><value>Não instalado</value></data>
+  <data name="DelayedAuto" xml:space="preserve"><value>Automático (atrasado)</value></data>
+  <data name="Automatic" xml:space="preserve"><value>Automático</value></data>
+  <data name="Manual" xml:space="preserve"><value>Manual</value></data>
+  <data name="Disabled" xml:space="preserve"><value>Desativado</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Desconhecido</value></data>
+  <data name="TronDescription" xml:space="preserve"><value>Limpeza e desinfecção avançadas de terceiros, não uma verificação somente leitura. Baixe o pacote completo do autor, confira o SHA-256 e depois extraia e execute só com confirmação explícita. Pode excluir arquivos/aplicativos e alterar o Windows; o TweakHub não consegue desfazer todas as ações. Reserve horas e faça antes seu próprio backup.</value></data>
+  <data name="TronDownload" xml:space="preserve"><value>1. Baixar pacote</value></data>
+  <data name="TronExtract" xml:space="preserve"><value>2. Extrair pacote verificado</value></data>
+  <data name="TronRun" xml:space="preserve"><value>3. Executar Tron</value></data>
+  <data name="TronSource" xml:space="preserve"><value>Documentação oficial</value></data>
+  <data name="TronDownloadConfirm" xml:space="preserve"><value>Baixar o pacote autoextraível completo do Tron de bmrf.org (centenas de MB) para a pasta Data/Tools/Tron desta cópia? Tamanho e SHA-256 são conferidos com o manifesto HTTPS do autor. É uma verificação de integridade, não uma certificação independente. Nenhum código baixado é executado neste passo.</value></data>
+  <data name="TronExtractConfirm" xml:space="preserve"><value>Isso executa o autoextrator verificado do autor sem pedir elevação adicional (ele herda os privilégios atuais do TweakHub). Uma cópia extraída anteriormente será substituída; as alterações locais nela serão perdidas. O pacote e os arquivos extraídos são conferidos antes da execução. A limpeza do Tron em si não é iniciada neste passo.</value></data>
+  <data name="TronRunConfirm" xml:space="preserve"><value>Você fez backup dos seus arquivos e reiniciou para concluir as atualizações pendentes do Windows? O Tron pode remover programas/arquivos, alterar configurações e rodar por horas; uma interrupção pode deixar o Windows parcialmente modificado. A compatibilidade com sua compilação não é garantida: não contorne as verificações de SO do Tron.
+
+Iniciar com elevação em um console visível com o próprio aviso legal. Os argumentos -p -spr -m -sor -se -scs preservam configurações de energia, arquivo de paginação, aplicativos padrão, OneDrive e logs de eventos, e ignoram scripts personalizados. As outras operações de limpeza/reparo continuam rodando. Não são ativados aceite automático de EULA, reinicialização, e-mail nem envio de logs. Os backups do TweakHub não desfazem o Tron. Continuar?</value></data>
+  <data name="TronReady" xml:space="preserve"><value>Arquivos extraídos verificados. Revise a documentação antes de executar o Tron.</value></data>
+  <data name="TronStarted" xml:space="preserve"><value>O Tron foi iniciado em um console elevado separado. Siga as instruções dele. Fechar o TweakHub não o interrompe; isto não é um relatório de limpeza bem-sucedida.</value></data>
+  <data name="Working" xml:space="preserve"><value>Trabalhando… aguarde.</value></data>
+  <data name="AffinityTitle" xml:space="preserve"><value>Afinidade</value></data>
+  <data name="AffinityDescription" xml:space="preserve"><value>Atribua interrupções de dispositivos PCI a CPUs lógicas, não processos de aplicativos. Dispositivos USB/HID normalmente compartilham as interrupções da controladora. Rótulos de CPU do mesmo núcleo identificam pares SMT. Os drivers podem ignorar a política; configurações erradas podem prejudicar latência ou estabilidade. Exige reiniciar, sem otimização automática.</value></data>
+  <data name="AutomaticAffinity" xml:space="preserve"><value>Posicionamento automático do Windows</value></data>
+  <data name="AffinityHint" xml:space="preserve"><value>Selecione uma ou mais CPUs lógicas ou escolha o posicionamento automático do Windows. Os rótulos de núcleo físico agrupam os pares SMT. Restaurar original afeta apenas a afinidade, não o MSI nem a prioridade.</value></data>
+  <data name="AffinityUnsupported" xml:space="preserve"><value>A afinidade manual está indisponível: não foi possível ler a topologia ou este PC usa vários grupos de processadores. Nenhuma máscara de 64 bits é presumida ou truncada. O posicionamento automático e a restauração de um backup existente continuam disponíveis.</value></data>
+  <data name="AffinitySelectionRequired" xml:space="preserve"><value>Selecione pelo menos uma CPU compatível ou use o posicionamento automático do Windows.</value></data>
+  <data name="CpuLabel" xml:space="preserve"><value>CPU {0} · Núcleo {1}</value></data>
+  <data name="NoAutoSleepName" xml:space="preserve"><value>Nunca suspender automaticamente quando na tomada</value></data>
+  <data name="NoAutoSleepDescription" xml:space="preserve"><value>Define as políticas de energia do Windows (Política de Grupo → Gerenciamento de Energia) para que, na tomada, o PC nunca suspenda nem hiberne sozinho, a suspensão híbrida fique desativada, os discos nunca parem de girar e a Economia de energia nunca ligue automaticamente nem fique forçada. Vale para todos os planos de energia; nada muda na bateria. Você ainda pode suspender o PC manualmente. O editor de Política de Grupo continua mostrando “Não configurado” porque os valores são gravados direto no Registro. Restaurar devolve os valores originais. Exige reiniciar.</value></data>
+  <data name="DisableSleepName" xml:space="preserve"><value>Desativar totalmente a suspensão quando na tomada</value></data>
+  <data name="DisableSleepDescription" xml:space="preserve"><value>Na tomada, o Windows não permite mais o modo de espera (S1–S3), a tecla de suspensão não faz nada e Suspender some do menu de energia do Iniciar. Use apenas se você nunca suspende este PC. Opcional, não recomendado automaticamente. PCs com Modern Standby não usam S1–S3 e mantêm a suspensão própria. Restaurar devolve os valores originais. Exige reiniciar.</value></data>
+  <data name="TronBlockedByAntivirus" xml:space="preserve"><value>O Microsoft Defender (ou seu antivírus) bloqueou o pacote do Tron como software potencialmente indesejado e o removeu. O TweakHub nunca adiciona exclusões no antivírus. Se você confia no Tron, adicione você mesmo as exclusões para a pasta Data\Tools\Tron desta cópia e para C:\ProgramData\TweakHub-Tron-*, depois tente de novo.</value></data>
+  <data name="LayoutButton" xml:space="preserve"><value>Disposição sugerida por função</value></data>
+  <data name="LayoutTitle" xml:space="preserve"><value>Disposição de interrupções sugerida</value></data>
+  <data name="LayoutIntro" xml:space="preserve"><value>Um núcleo físico para cada um: gráficos, USB, rede e áudio, fora do núcleo 0, escolhidos pela topologia desta CPU. É uma disposição sugerida para medir: o benefício não é comprovado. Só a afinidade muda; MSI e prioridade ficam como estão. Desmarque os dispositivos que quiser deixar como estão.</value></data>
+  <data name="LayoutRoleGpu" xml:space="preserve"><value>Gráficos</value></data>
+  <data name="LayoutRoleUsb" xml:space="preserve"><value>USB</value></data>
+  <data name="LayoutRoleNetwork" xml:space="preserve"><value>Rede</value></data>
+  <data name="LayoutRoleAudio" xml:space="preserve"><value>Áudio</value></data>
+  <data name="LayoutNoteHybrid" xml:space="preserve"><value>CPU híbrida: apenas P-cores são usados.</value></data>
+  <data name="LayoutNoteCache" xml:space="preserve"><value>CPU com vários caches L3 (CCDs): os dispositivos vão para o CCD sem 3D V-Cache, ou para o que não tem a CPU 0 quando os caches são iguais.</value></data>
+  <data name="LayoutNoteShared" xml:space="preserve"><value>Esta CPU tem 6 núcleos ou menos: rede e áudio dividem um núcleo.</value></data>
+  <data name="LayoutRss" xml:space="preserve"><value>O RSS da rede não é alterado: mover o início dele faz o Windows mudar também as filas e os processadores, o que não pode ser restaurado com exatidão.</value></data>
+  <data name="LayoutUnavailable" xml:space="preserve"><value>Nenhuma disposição pode ser sugerida neste PC: vários grupos de processadores, poucos núcleos ou topologia ilegível.</value></data>
+  <data name="LayoutNothingToDo" xml:space="preserve"><value>Todos os dispositivos já têm a afinidade sugerida.</value></data>
+  <data name="LayoutReminder" xml:space="preserve"><value>Reinicie com Reiniciar, não Desligar (a Inicialização Rápida mantém o estado antigo). Confira de novo após cada atualização do driver da GPU, que pode redefinir estes valores. Compare os tempos de quadro 1% e 0,1% low, não só o FPS médio. O botão de restaurar de cada dispositivo desfaz.</value></data>
+  <data name="LayoutChoice" xml:space="preserve"><value>{0}: CPU {1} – {2}</value></data>
+  <data name="LayoutGpuAudio" xml:space="preserve"><value>{0}: áudio HDMI/DisplayPort da placa de vídeo, não movido (não é o áudio dos jogos).</value></data>
+  <data name="LayoutAudioUnused" xml:space="preserve"><value>{0}: nenhum dispositivo de áudio funcional por trás (desativado ou ausente), não movido.</value></data>
+  <data name="LayoutAudioUsb" xml:space="preserve"><value>Nenhuma placa de som integrada em uso: áudio USB (headsets, DACs, interfaces de áudio) segue o núcleo da controladora USB em que está conectado.</value></data>
+  <data name="LayoutUsbController" xml:space="preserve"><value>USB {0}: {1}</value></data>
+  <data name="LayoutUsbMouse" xml:space="preserve"><value>Mouse</value></data>
+  <data name="LayoutUsbKeyboard" xml:space="preserve"><value>Teclado</value></data>
+  <data name="LayoutUsbCamera" xml:space="preserve"><value>Câmera</value></data>
+  <data name="LayoutUsbAudio" xml:space="preserve"><value>áudio: {0}</value></data>
+  <data name="LayoutUsbNothing" xml:space="preserve"><value>sem mouse, teclado, câmera ou dispositivo de áudio padrão</value></data>
+  <data name="LayoutUsbAudioShared" xml:space="preserve"><value>{0} divide a controladora USB com o mouse ou o teclado, então fica no núcleo USB. Para dar a ele um núcleo próprio, conecte-o a uma porta de uma controladora sem mouse e teclado (veja a lista acima) e abra esta disposição de novo.</value></data>
+  <data name="LayoutFrontJack" xml:space="preserve"><value>{0} está conectado em uma entrada do painel frontal do gabinete: esse cabo passa por dentro do gabinete e costuma captar ruído. Para jogar, use a entrada na traseira da placa-mãe.</value></data>
+  <data name="LayoutLoadTitle" xml:space="preserve"><value>Carga medida agora ao longo de 2 segundos (é diferente com um jogo rodando):</value></data>
+  <data name="LayoutLoadCpu" xml:space="preserve"><value>CPU {0}: {1:0}% ocupada, {2:0.0}% interrupções e DPC, {3:0} interrupções/s</value></data>
+  <data name="LayoutLoadBusy" xml:space="preserve"><value>A CPU {0} já está {1:0}% ocupada agora: um programa a está usando. Verifique o Gerenciador de Tarefas antes de aplicar.</value></data>
+  <data name="LayoutDisabled" xml:space="preserve"><value>{0}: desativado ou sem funcionar, fora da disposição.</value></data>
+  <data name="LayoutNetDisconnected" xml:space="preserve"><value>{0}: sem link de rede, fora da disposição.</value></data>
+  <data name="LayoutMsiChoice" xml:space="preserve"><value>Ativar MSI em {0} (compatível com o driver, agora desligado)</value></data>
+  <data name="LayoutStoragePinned" xml:space="preserve"><value>{0} está preso só à {1}: controladoras de armazenamento com várias filas são mais rápidas com a distribuição padrão do Windows. Use o botão de restaurar ou o editor para redefinir a afinidade.</value></data>
+  <data name="LayoutActive" xml:space="preserve"><value>Ativo agora: {0}</value></data>
+  <data name="LayoutPendingRestart" xml:space="preserve"><value>Definido, mas o Windows ainda usa os núcleos antigos até reiniciar: {0}</value></data>
+  <data name="LayoutResetTitle" xml:space="preserve"><value>Disposição de interrupções redefinida</value></data>
+  <data name="LayoutResetMessage" xml:space="preserve"><value>A afinidade de interrupções sugerida sumiu nestes dispositivos, em geral após uma atualização de driver:
+{0}
+
+Abra Dispositivos → Afinidade e aplique a disposição sugerida de novo.</value></data>
+</root>

@@ -95,7 +95,7 @@
                                    Style="{StaticResource SettingsRowTitleStyle}" VerticalAlignment="Center" Margin="0,0,16,0"/>
                         <TextBox x:Name="AccentColorTextBox" Grid.Column="1" Width="240" VerticalAlignment="Center"
                                  AutomationProperties.LabeledBy="{Binding ElementName=AccentColorLabel}"
-                                 Style="{StaticResource FieldInputStyle}" MaxLength="7"
+                                 Style="{StaticResource FieldInputStyle}" MaxLength="7" FlowDirection="LeftToRight"
                                  ToolTip="{loc:Loc UI:AboutPageHexColorForExample0078D4}"/>
                     </Grid>
                 </Border>
@@ -127,13 +127,6 @@
                                   AutomationProperties.LabeledBy="{Binding ElementName=LanguageLabel}"
                                   Style="{StaticResource FluentDropDownStyle}" SelectedValuePath="Tag">
                             <ComboBoxItem Content="{loc:Loc UI:AboutPageUseWindowsSetting2}" Tag="System"/>
-                            <ComboBoxItem Content="English" Tag="en"/>
-                            <ComboBoxItem Content="Русский" Tag="ru"/>
-                            <ComboBoxItem Content="简体中文" Tag="zh-CN"/>
-                            <ComboBoxItem Content="Español" Tag="es"/>
-                            <ComboBoxItem Content="Italiano" Tag="it"/>
-                            <ComboBoxItem Content="日本語" Tag="ja"/>
-                            <ComboBoxItem Content="Polski" Tag="pl"/>
                         </ComboBox>
                     </Grid>
                 </Border>

@@ -1,0 +1,801 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AutomatedScriptsPageAutomatedScripts" xml:space="preserve">
+    <value>Automatizált szkriptek</value>
+  </data>
+  <data name="AutomatedScriptsPageView" xml:space="preserve">
+    <value>Megtekintés</value>
+  </data>
+  <data name="AutomatedScriptsPageDetails" xml:space="preserve">
+    <value>Részletek</value>
+  </data>
+  <data name="AutomatedScriptsPageCopy" xml:space="preserve">
+    <value>Másolás</value>
+  </data>
+  <data name="AutomatedScriptsPageStop" xml:space="preserve">
+    <value>Leállítás</value>
+  </data>
+  <data name="AutomatedScriptsPageExport" xml:space="preserve">
+    <value>Exportálás</value>
+  </data>
+  <data name="AutomatedScriptsPageEdit" xml:space="preserve">
+    <value>Szerkesztés</value>
+  </data>
+  <data name="AutomatedScriptsPageDelete" xml:space="preserve">
+    <value>Törlés</value>
+  </data>
+  <data name="AutomatedScriptsPageAutomatedScripts2" xml:space="preserve">
+    <value>Automatizált szkriptek</value>
+  </data>
+  <data name="AutomatedScriptsPageRunMaintenanceCommandsAndManage" xml:space="preserve">
+    <value>Karbantartási parancsok futtatása és egyéni PowerShell- vagy CMD-szkriptek kezelése.</value>
+  </data>
+  <data name="AutomatedScriptsPageImport" xml:space="preserve">
+    <value>Szkriptfájlok importálása</value>
+  </data>
+  <data name="AutomatedScriptsPageNewScript" xml:space="preserve">
+    <value>Új szkript</value>
+  </data>
+  <data name="winget_Name" xml:space="preserve">
+    <value>WinGet telepítése vagy javítása</value>
+  </data>
+  <data name="winget_Description" xml:space="preserve">
+    <value>Telepíti vagy javítja a Microsoft WinGetet, ellenőrzi a forrásait, és a siker jelentése előtt egy valódi csomagkereséssel igazolja.</value>
+  </data>
+  <data name="winget_Category" xml:space="preserve">
+    <value>Csomagkezelő</value>
+  </data>
+  <data name="winget_Execute" xml:space="preserve">
+    <value>Végrehajtás</value>
+  </data>
+  <data name="winget_Confirmation" xml:space="preserve">
+    <value>Telepíti vagy javítja a Microsoft WinGetet, és csak akkor állítja alaphelyzetbe a forrásait, ha a biztonságosabb javítási lépések nem sikerülnek?</value>
+  </data>
+  <data name="gaming_runtimes_Name" xml:space="preserve">
+    <value>Játékos futtatókörnyezetek telepítése</value>
+  </data>
+  <data name="gaming_runtimes_Description" xml:space="preserve">
+    <value>Hivatalos Visual C++, régi DirectX, OpenAL, XNA és NVIDIA PhysX futtatókörnyezet-csomagok telepítése WinGettel.</value>
+  </data>
+  <data name="gaming_runtimes_Category" xml:space="preserve">
+    <value>Játék</value>
+  </data>
+  <data name="gaming_runtimes_Confirmation" xml:space="preserve">
+    <value>Ehhez WinGet szükséges; x86/x64 Visual C++ futtatókörnyezeteket, régi DirectX-összetevőket, OpenAL, XNA, valamint jelenlegi/régi PhysX csomagot telepít vagy frissít. Folytatja?</value>
+  </data>
+  <data name="dotnet_developer_setup_Name" xml:space="preserve">
+    <value>.NET fejlesztői környezet telepítése</value>
+  </data>
+  <data name="dotnet_developer_setup_Description" xml:space="preserve">
+    <value>Git, .NET 10 SDK és Visual Studio Community 2022 telepítése a .NET asztali számítási feladattal.</value>
+  </data>
+  <data name="dotnet_developer_setup_Category" xml:space="preserve">
+    <value>Fejlesztés</value>
+  </data>
+  <data name="dotnet_developer_setup_Confirmation" xml:space="preserve">
+    <value>Ez nagy letöltés, és sokáig tarthat. A Visual Studio Community licenckorlátozásai érvényesek. Folytatja?</value>
+  </data>
+  <data name="change_local_password_Name" xml:space="preserve">
+    <value>Helyi fiók jelszavának módosítása</value>
+  </data>
+  <data name="change_local_password_Description" xml:space="preserve">
+    <value>Látható rendszergazdai terminál megnyitása, amely biztonságosan bekéri a jelenlegi helyi fiók új jelszavát.</value>
+  </data>
+  <data name="change_local_password_Confirmation" xml:space="preserve">
+    <value>Egy látható rendszergazdai terminál kétszer kéri az új jelszót. A beírt jelszó rejtve marad. Csak helyi Windows-fiókokkal működik.</value>
+  </data>
+  <data name="ctt_winutil_Name" xml:space="preserve">
+    <value>CTT-eszköz – Winutil</value>
+  </data>
+  <data name="ctt_winutil_Description" xml:space="preserve">
+    <value>Chris Titus Tech aktuális Windows-segédszkriptjének letöltése és futtatása.</value>
+  </data>
+  <data name="ctt_winutil_Category" xml:space="preserve">
+    <value>Segédprogramok</value>
+  </data>
+  <data name="ctt_winutil_Execute" xml:space="preserve">
+    <value>Futtatás</value>
+  </data>
+  <data name="dism_sfc_chkdsk_Name" xml:space="preserve">
+    <value>DISM + SFC + CHKDSK rendszerjavítás</value>
+  </data>
+  <data name="dism_sfc_chkdsk_Description" xml:space="preserve">
+    <value>A Windows-lemezkép és a rendszerfájlok javítása, majd a rendszermeghajtó fájlrendszerhibáinak ellenőrzése.</value>
+  </data>
+  <data name="dism_sfc_chkdsk_Category" xml:space="preserve">
+    <value>Javítás</value>
+  </data>
+  <data name="dism_sfc_chkdsk_Execute" xml:space="preserve">
+    <value>Javítás futtatása</value>
+  </data>
+  <data name="dism_sfc_chkdsk_Confirmation" xml:space="preserve">
+    <value>A rendszerjavítás 15–90 percig tarthat. Futás közben ne zárja be a TweakHubot.</value>
+  </data>
+  <data name="dism_sfc_chkdsk_CompletionNote" xml:space="preserve">
+    <value>A javítások után ajánlott az újraindítás.</value>
+  </data>
+  <data name="component_cleanup_Name" xml:space="preserve">
+    <value>Összetevőtár tisztítása</value>
+  </data>
+  <data name="component_cleanup_Description" xml:space="preserve">
+    <value>Elavult Windows-összetevőverziók eltávolítása lemezterület felszabadításához.</value>
+  </data>
+  <data name="component_cleanup_Category" xml:space="preserve">
+    <value>Karbantartás</value>
+  </data>
+  <data name="component_cleanup_Execute" xml:space="preserve">
+    <value>Tisztítás futtatása</value>
+  </data>
+  <data name="component_cleanup_Confirmation" xml:space="preserve">
+    <value>Ez eltávolítja az elavult Windows-összetevőket. Folytatja?</value>
+  </data>
+  <data name="network_reset_Name" xml:space="preserve">
+    <value>Hálózati verem alaphelyzetbe állítása</value>
+  </data>
+  <data name="network_reset_Description" xml:space="preserve">
+    <value>DNS ürítése, valamint a Winsock és a TCP/IP alaphelyzetbe állítása a tartós hálózati hibák javításához.</value>
+  </data>
+  <data name="network_reset_Category" xml:space="preserve">
+    <value>Hálózat</value>
+  </data>
+  <data name="network_reset_Execute" xml:space="preserve">
+    <value>Alaphelyzetbe állítás futtatása</value>
+  </data>
+  <data name="network_reset_Confirmation" xml:space="preserve">
+    <value>Ez érintheti a statikus hálózati beállításokat, és újraindítást igényel. Folytatja?</value>
+  </data>
+  <data name="network_reset_CompletionNote" xml:space="preserve">
+    <value>A kapcsolat tesztelése előtt indítsa újra a Windowst.</value>
+  </data>
+  <data name="windows_update_reset_Name" xml:space="preserve">
+    <value>Windows Update-összetevők alaphelyzetbe állítása</value>
+  </data>
+  <data name="windows_update_reset_Description" xml:space="preserve">
+    <value>A Windows Update letöltési és katalógus-gyorsítótárának újraépítése, ha a frissítések elakadnak.</value>
+  </data>
+  <data name="windows_update_reset_Category" xml:space="preserve">
+    <value>Javítás</value>
+  </data>
+  <data name="windows_update_reset_Execute" xml:space="preserve">
+    <value>Alaphelyzetbe állítás futtatása</value>
+  </data>
+  <data name="windows_update_reset_Confirmation" xml:space="preserve">
+    <value>Ez törli a gyorsítótárazott frissítésletöltéseket és a Gépházban megjelenő frissítési előzményeket. Folytatja?</value>
+  </data>
+  <data name="empty_standby_list_Name" xml:space="preserve">
+    <value>Készenléti lista ürítése</value>
+  </data>
+  <data name="empty_standby_list_Description" xml:space="preserve">
+    <value>A gyorsítótárazott készenléti memória ürítése Microsoft RAMMap segítségével, csak mért memóriaprobléma diagnosztizálásakor.</value>
+  </data>
+  <data name="empty_standby_list_Category" xml:space="preserve">
+    <value>Memória</value>
+  </data>
+  <data name="empty_standby_list_Execute" xml:space="preserve">
+    <value>Futtatás egyszer</value>
+  </data>
+  <data name="empty_standby_list_Confirmation" xml:space="preserve">
+    <value>A gyorsítótárazott RAM automatikusan felszabadul, ha az alkalmazásoknak szükségük van rá. A rendszeres ürítése nem javítja az FPS-t vagy a gép teljesítményét, és lassíthatja a játékok betöltését. Csak dokumentált készenlétilista-probléma esetén folytassa.</value>
+  </data>
+  <data name="battery_health_Name" xml:space="preserve">
+    <value>Akkumulátor-állapot teszt</value>
+  </data>
+  <data name="battery_health_Description" xml:space="preserve">
+    <value>Összeveti a firmware szerinti kapacitást és töltési ciklusokat egy akkumulátorról végzett 60 másodperces üresjárati és teljes terheléses méréssel, majd állapotpontszámot ad. Használt laptop ellenőrzéséhez hasznos.</value>
+  </data>
+  <data name="battery_health_Category" xml:space="preserve">
+    <value>Diagnosztika</value>
+  </data>
+  <data name="battery_health_Execute" xml:space="preserve">
+    <value>Teszt futtatása</value>
+  </data>
+  <data name="battery_health_Confirmation" xml:space="preserve">
+    <value>A terheléses teszthez a töltőt ki kell húzni: a CPU körülbelül 45 másodpercig teljes terhelésen fut, és kevés töltést használ. Csatlakoztatott töltővel csak a kapacitás- és ciklusadatok ellenőrzése történik meg.</value>
+  </data>
+  <data name="remove_windows_ai_Name" xml:space="preserve">
+    <value>Windows AI – letiltás és eltávolítás</value>
+  </data>
+  <data name="remove_windows_ai_Description" xml:space="preserve">
+    <value>A Windows AI-szabályzatok letiltása, valamint az elérhető Copilot/CoreAI-csomagok és a Recall eltávolítása.</value>
+  </data>
+  <data name="remove_windows_ai_Category" xml:space="preserve">
+    <value>Adatvédelem</value>
+  </data>
+  <data name="remove_windows_ai_Execute" xml:space="preserve">
+    <value>Futtatás</value>
+  </data>
+  <data name="remove_windows_ai_Confirmation" xml:space="preserve">
+    <value>Ez csomagokat távolít el és funkciókat tilt le. Részben visszafordíthatatlan, és a TweakHub nem tudja garantálni az automatikus újratelepítést. Folytatja?</value>
+  </data>
+  <data name="adobe_hosts_block_Name" xml:space="preserve">
+    <value>Adobe URL-tiltólista – bekapcsolás</value>
+  </data>
+  <data name="adobe_hosts_block_Description" xml:space="preserve">
+    <value>A Ruddernation Designs karbantartott Adobe tiltólistájának hozzáadása a hosts fájlhoz TweakHub-jelölők között.</value>
+  </data>
+  <data name="adobe_hosts_block_Category" xml:space="preserve">
+    <value>Adatvédelem</value>
+  </data>
+  <data name="adobe_hosts_block_Execute" xml:space="preserve">
+    <value>Bekapcsolás</value>
+  </data>
+  <data name="adobe_hosts_block_Confirmation" xml:space="preserve">
+    <value>Ez letölt egy harmadik féltől származó listát, és az egész rendszerre blokkolja a benne szereplő Adobe-kiszolgálókat. Folytatja?</value>
+  </data>
+  <data name="adobe_hosts_unblock_Name" xml:space="preserve">
+    <value>Adobe URL-tiltólista – eltávolítás</value>
+  </data>
+  <data name="adobe_hosts_unblock_Description" xml:space="preserve">
+    <value>Csak a hosts fájlban korábban TweakHub-jelölők közé beírt tiltást távolítja el.</value>
+  </data>
+  <data name="adobe_hosts_unblock_Category" xml:space="preserve">
+    <value>Adatvédelem</value>
+  </data>
+  <data name="adobe_hosts_unblock_Execute" xml:space="preserve">
+    <value>Eltávolítás</value>
+  </data>
+  <data name="adobe_hosts_unblock_Confirmation" xml:space="preserve">
+    <value>Eltávolítja a TweakHub Adobe-tiltását a hosts fájlból?</value>
+  </data>
+  <data name="CompletedOnThisPc" xml:space="preserve">
+    <value>Ezen a gépen elvégezve: {0}</value>
+  </data>
+  <data name="ImportFilter" xml:space="preserve">
+    <value>Szkriptek (*.ps1;*.cmd;*.bat)|*.ps1;*.cmd;*.bat</value>
+  </data>
+  <data name="PowerShellFilter" xml:space="preserve">
+    <value>PowerShell (*.ps1)|*.ps1</value>
+  </data>
+  <data name="CmdFilter" xml:space="preserve">
+    <value>CMD (*.cmd)|*.cmd</value>
+  </data>
+  <data name="AdministratorScript" xml:space="preserve">
+    <value>Rendszergazdai szkript</value>
+  </data>
+  <data name="AdministratorScriptMessage" xml:space="preserve">
+    <value>Futtatja a(z) „{0}” szkriptet rendszergazdai jogosultsággal?</value>
+  </data>
+  <data name="Run" xml:space="preserve">
+    <value>Futtatás</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Mégse</value>
+  </data>
+  <data name="CustomScriptCompleted" xml:space="preserve">
+    <value>A szkript {0:F1} mp alatt befejeződött.</value>
+  </data>
+  <data name="CustomScriptFailed" xml:space="preserve">
+    <value>A szkript sikertelen ({0} kilépési kód) {1:F1} mp után.</value>
+  </data>
+  <data name="CreateCustomScript" xml:space="preserve">
+    <value>Egyéni szkript létrehozása</value>
+  </data>
+  <data name="EditCustomScript" xml:space="preserve">
+    <value>Egyéni szkript szerkesztése</value>
+  </data>
+  <data name="EnterScriptName" xml:space="preserve">
+    <value>Adja meg a szkript nevét</value>
+  </data>
+  <data name="CmdBatch" xml:space="preserve">
+    <value>CMD kötegfájl</value>
+  </data>
+  <data name="RequiresAdministrator" xml:space="preserve">
+    <value>Rendszergazdát igényel</value>
+  </data>
+  <data name="Create" xml:space="preserve">
+    <value>Létrehozás</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Mentés</value>
+  </data>
+  <data name="InvalidScript" xml:space="preserve">
+    <value>Érvénytelen szkript</value>
+  </data>
+  <data name="NameRequired" xml:space="preserve">
+    <value>A név kötelező.</value>
+  </data>
+  <data name="ScriptCreated" xml:space="preserve">
+    <value>Szkript létrehozva</value>
+  </data>
+  <data name="ScriptUpdated" xml:space="preserve">
+    <value>Szkript frissítve</value>
+  </data>
+  <data name="ScriptCreatedMessage" xml:space="preserve">
+    <value>A(z) „{0}” szkript sikeresen létrejött.</value>
+  </data>
+  <data name="ScriptUpdatedMessage" xml:space="preserve">
+    <value>A(z) „{0}” szkript sikeresen frissült.</value>
+  </data>
+  <data name="ScriptRunning" xml:space="preserve">
+    <value>A szkript fut</value>
+  </data>
+  <data name="StopBeforeDeleting" xml:space="preserve">
+    <value>Törlés előtt állítsa le a szkriptet.</value>
+  </data>
+  <data name="ConfirmDelete" xml:space="preserve">
+    <value>Törlés megerősítése</value>
+  </data>
+  <data name="ConfirmDeleteMessage" xml:space="preserve">
+    <value>Biztosan törli a(z) „{0}” szkriptet?
+
+A művelet nem vonható vissza.</value>
+  </data>
+  <data name="ScriptDeleted" xml:space="preserve">
+    <value>Szkript törölve</value>
+  </data>
+  <data name="ScriptDeletedMessage" xml:space="preserve">
+    <value>A(z) „{0}” szkript törölve.</value>
+  </data>
+  <data name="ScriptLoadError" xml:space="preserve">
+    <value># Hiba a szkript betöltésekor:
+{0}</value>
+  </data>
+  <data name="WingetScriptMissingPreview" xml:space="preserve">
+    <value># A WinGetInstall.ps1 nem található a Scripts mappában.</value>
+  </data>
+  <data name="Install" xml:space="preserve">
+    <value>Telepítés</value>
+  </data>
+  <data name="InstallationError" xml:space="preserve">
+    <value>Telepítési hiba</value>
+  </data>
+  <data name="WingetScriptNotFound" xml:space="preserve">
+    <value>A WinGetInstall.ps1 nem található.</value>
+  </data>
+  <data name="InstallingWinget" xml:space="preserve">
+    <value>WinGet telepítése vagy javítása</value>
+  </data>
+  <data name="RunningWingetScript" xml:space="preserve">
+    <value>Az ellenőrzött WinGet javítószkript futtatása...</value>
+  </data>
+  <data name="InstallationComplete" xml:space="preserve">
+    <value>WinGet ellenőrizve</value>
+  </data>
+  <data name="InstallationFailed" xml:space="preserve">
+    <value>A telepítés sikertelen</value>
+  </data>
+  <data name="WingetInstallationFailed" xml:space="preserve">
+    <value>A WinGet javítása sikertelen.
+
+{0}
+{1}</value>
+  </data>
+  <data name="RunningCommands" xml:space="preserve">
+    <value>Parancsok futtatása. Ne zárja be a TweakHubot...</value>
+  </data>
+  <data name="LogSaveFailed" xml:space="preserve">
+    <value>A napló nem menthető: {0}</value>
+  </data>
+  <data name="CompletedSuccessfully" xml:space="preserve">
+    <value>Sikeresen befejeződött.</value>
+  </data>
+  <data name="FailedExitCode" xml:space="preserve">
+    <value>Sikertelen, kilépési kód: {0}.</value>
+  </data>
+  <data name="BuiltInResult" xml:space="preserve">
+    <value>{0}
+{1}
+
+{2}
+
+Napló: {3}</value>
+  </data>
+  <data name="Complete" xml:space="preserve">
+    <value>Kész</value>
+  </data>
+  <data name="Failed" xml:space="preserve">
+    <value>Sikertelen</value>
+  </data>
+  <data name="NamedScriptFailed" xml:space="preserve">
+    <value>{0} sikertelen</value>
+  </data>
+  <data name="CurrentUser" xml:space="preserve">
+    <value>Jelenlegi felhasználó</value>
+  </data>
+  <data name="Administrator" xml:space="preserve">
+    <value>Rendszergazda</value>
+  </data>
+  <data name="Execute" xml:space="preserve">
+    <value>Végrehajtás</value>
+  </data>
+  <data name="AppsFolder" xml:space="preserve">
+    <value>Apps mappa</value>
+  </data>
+  <data name="NewPlaybook" xml:space="preserve">
+    <value>Új playbook</value>
+  </data>
+  <data name="Playbooks" xml:space="preserve">
+    <value>Playbookok</value>
+  </data>
+  <data name="PlaybooksDescription" xml:space="preserve">
+    <value>Mentse el egy kattintással a gép konfigurációját, és alkalmazza újra újratelepítés után vagy másik gépen: energiaséma, finomhangolások, megszakítás- és USB-beállítások, letiltott eszközök, alkalmazások és szkriptek.</value>
+  </data>
+  <data name="BuiltInScripts" xml:space="preserve">
+    <value>Beépített szkriptek</value>
+  </data>
+  <data name="CustomScripts" xml:space="preserve">
+    <value>Egyéni szkriptek</value>
+  </data>
+  <data name="DeletePlaybook" xml:space="preserve">
+    <value>Playbook törlése</value>
+  </data>
+  <data name="DeletePlaybookMessage" xml:space="preserve">
+    <value>Törli a(z) „{0}” playbookot?</value>
+  </data>
+  <data name="PlaybookCannotRun" xml:space="preserve">
+    <value>A playbook nem futtatható</value>
+  </data>
+  <data name="PlaybookMissingReference" xml:space="preserve">
+    <value>Hiányzó hivatkozás: {0}</value>
+  </data>
+  <data name="PlaybookInvalidWinget" xml:space="preserve">
+    <value>Érvénytelen WinGet-csomagazonosító: {0}</value>
+  </data>
+  <data name="PlaybookEmpty" xml:space="preserve">
+    <value>Adjon hozzá legalább egy lépést.</value>
+  </data>
+  <data name="PlaybookRunConfirmation" xml:space="preserve">
+    <value>Futtatás előtt nézze át a lépéseket sorrendben. A végrehajtás az első hibánál leáll.
+
+{0}</value>
+  </data>
+  <data name="PlaybookRunResult" xml:space="preserve">
+    <value>{1} lépésből {0} befejezve.
+Napló: {2}</value>
+  </data>
+  <data name="CreatePlaybook" xml:space="preserve">
+    <value>Playbook létrehozása</value>
+  </data>
+  <data name="EditPlaybook" xml:space="preserve">
+    <value>Playbook szerkesztése</value>
+  </data>
+  <data name="PlaybookName" xml:space="preserve">
+    <value>Playbook neve</value>
+  </data>
+  <data name="PlaybookDescription" xml:space="preserve">
+    <value>Leírás</value>
+  </data>
+  <data name="PlaybookInvalid" xml:space="preserve">
+    <value>Érvénytelen playbook</value>
+  </data>
+  <data name="MoveUp" xml:space="preserve">
+    <value>Fel</value>
+  </data>
+  <data name="MoveDown" xml:space="preserve">
+    <value>Le</value>
+  </data>
+  <data name="RemoveStep" xml:space="preserve">
+    <value>Eltávolítás</value>
+  </data>
+  <data name="TweakTargetEnabled" xml:space="preserve">
+    <value>Finomhangolás bekapcsolása (törölje a jelölést a visszaállításhoz)</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>Hozzáadás</value>
+  </data>
+  <data name="PlaybookStepCount" xml:space="preserve">
+    <value>{0} lépés</value>
+  </data>
+  <data name="PlaybookTweakSummary" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="PlaybookEnable" xml:space="preserve">
+    <value>Bekapcsolás</value>
+  </data>
+  <data name="PlaybookRestore" xml:space="preserve">
+    <value>Visszaállítás</value>
+  </data>
+  <data name="FavoriteScript" xml:space="preserve">
+    <value>Szkript kedvenc váltása</value>
+  </data>
+  <data name="ScriptFileImportDescription" xml:space="preserve">
+    <value>A „Szkriptfájlok importálása” .ps1, .cmd vagy .bat tartalmat olvas be új egyéni szkriptekbe. Nem futtatja őket, nem másolja a forrásfájlokat, és nem importál TweakHub-profilt.</value>
+  </data>
+  <data name="ScriptFilesImported" xml:space="preserve">
+    <value>Szkriptfájlok importálva</value>
+  </data>
+  <data name="ScriptFilesImportedMessage" xml:space="preserve">
+    <value>{0} egyéni szkriptfájl importálva. Futtatás előtt nézze át őket.</value>
+  </data>
+  <data name="ScriptImportFailed" xml:space="preserve">
+    <value>A szkript importálása sikertelen</value>
+  </data>
+  <data name="ScriptFileTooLarge" xml:space="preserve">
+    <value>{0} meghaladja az 1 MB-os szkriptkorlátot.</value>
+  </data>
+  <data name="ScriptFileTypeUnsupported" xml:space="preserve">
+    <value>{0} nem támogatott .ps1, .cmd vagy .bat fájl.</value>
+  </data>
+  <data name="microsoft_store_repair_Name" xml:space="preserve">
+    <value>Microsoft Store javítása</value>
+  </data>
+  <data name="microsoft_store_repair_Description" xml:space="preserve">
+    <value>Megjavítja a Store gyorsítótárát és csomagregisztrációját, majd ellenőrzi, hogy a Microsoft Store elindul.</value>
+  </data>
+  <data name="microsoft_store_repair_Confirmation" xml:space="preserve">
+    <value>Ez alaphelyzetbe állíthatja a Microsoft Store gyorsítótárát és csomagregisztrációját. A telepített alkalmazások és vásárlások megmaradnak. Folytatja?</value>
+  </data>
+  <data name="gaming_services_repair_Name" xml:space="preserve">
+    <value>Xbox Gaming Services javítása</value>
+  </data>
+  <data name="gaming_services_repair_Description" xml:space="preserve">
+    <value>Futtatja a Microsoft aláírt Gaming Services javítóeszközét, szükség esetén megjavítja a kapcsolódó csomagokat, és ellenőrzi a szolgáltatásokat.</value>
+  </data>
+  <data name="gaming_services_repair_Confirmation" xml:space="preserve">
+    <value>Ez letölti és futtatja a Microsoft aláírt Gaming Services javítóeszközét, és alaphelyzetbe állíthatja a Gaming Services és az Xbox alkalmazáscsomagokat. Folytatja?</value>
+  </data>
+  <data name="print_spooler_repair_Name" xml:space="preserve">
+    <value>Nyomtatásisor-kezelő javítása</value>
+  </data>
+  <data name="print_spooler_repair_Description" xml:space="preserve">
+    <value>Újraindítja a Nyomtatásisor-kezelőt, törli az elakadt nyomtatási feladatokat, és ellenőrzi a szolgáltatást és a sort.</value>
+  </data>
+  <data name="print_spooler_repair_Confirmation" xml:space="preserve">
+    <value>Ez rövid időre leállítja a nyomtatást, és eltávolít minden függő nyomtatási feladatot a helyi sorból. Folytatja?</value>
+  </data>
+  <data name="onedrive_repair_Name" xml:space="preserve">
+    <value>OneDrive javítása</value>
+  </data>
+  <data name="onedrive_repair_Description" xml:space="preserve">
+    <value>Alaphelyzetbe állítja a telepített OneDrive klienst, újraindítja, és ellenőrzi, hogy fut a folyamata.</value>
+  </data>
+  <data name="onedrive_repair_Confirmation" xml:space="preserve">
+    <value>Ez alaphelyzetbe állítja a OneDrive klienst, és újraindítja a szinkronizálást. A felhőbeli és helyi fájlok megmaradnak. Folytatja?</value>
+  </data>
+  <data name="wsl_setup_Name" xml:space="preserve">
+    <value>WSL 2 és Ubuntu beállítása</value>
+  </data>
+  <data name="wsl_setup_Description" xml:space="preserve">
+    <value>Engedélyezi a szükséges Windows-szolgáltatásokat, frissíti a WSL-t, WSL 2-t választ, és telepíti az Ubuntut, ha hiányzik.</value>
+  </data>
+  <data name="wsl_setup_Confirmation" xml:space="preserve">
+    <value>Ez engedélyezi a Windows Subsystem for Linux és a Virtual Machine Platform szolgáltatást, frissíti a WSL-t, és szükség esetén telepíti az Ubuntut. Folytatja?</value>
+  </data>
+  <data name="wsl_setup_CompletionNote" xml:space="preserve">
+    <value>Ha az eredmény újraindítást jelez, indítsa újra a Windowst, majd nyissa meg egyszer az Ubuntut az első indítási beállítás befejezéséhez.</value>
+  </data>
+  <data name="PlaybookFromSystem" xml:space="preserve">
+    <value>Létrehozás erről a gépről</value>
+  </data>
+  <data name="PlaybookFromSystemHint" xml:space="preserve">
+    <value>Beolvassa, mit módosított a TweakHub és Ön ezen a gépen, és lépésekként felajánlja; Ön választja ki, mi maradjon.</value>
+  </data>
+  <data name="ImportPlaybook" xml:space="preserve">
+    <value>Playbook importálása</value>
+  </data>
+  <data name="ExportPlaybook" xml:space="preserve">
+    <value>Exportálás</value>
+  </data>
+  <data name="PlaybookFileFilter" xml:space="preserve">
+    <value>TweakHub-playbook (*.tweakhub-playbook.json)|*.tweakhub-playbook.json|JSON (*.json)|*.json</value>
+  </data>
+  <data name="PlaybookImported" xml:space="preserve">
+    <value>A(z) „{0}” hozzáadva {1} lépéssel. Új egyéni finomhangolások: {2}. Új szkriptek: {3}. Futtatás előtt nézze át a lépéseket.</value>
+  </data>
+  <data name="PlaybookStepsTitle" xml:space="preserve">
+    <value>Lépések</value>
+  </data>
+  <data name="PlaybookStepsHint" xml:space="preserve">
+    <value>Csak a bejelölt lépések mentődnek. Felülről lefelé futnak, és az első hibánál leállnak; a gépen hiányzó eszközökre vonatkozó lépések kimaradnak.</value>
+  </data>
+  <data name="PlaybookDetect" xml:space="preserve">
+    <value>Észlelés erről a gépről</value>
+  </data>
+  <data name="PlaybookDetectHint" xml:space="preserve">
+    <value>Hozzáadja az aktív energiasémát, az aktív finomhangolásokat, a TweakHub által módosított megszakítás- és USB-energiabeállításokat, a letiltott eszközöket és a kedvenc alkalmazásokat (bejelöletlenül).</value>
+  </data>
+  <data name="PlaybookDetecting" xml:space="preserve">
+    <value>A gép konfigurációjának beolvasása…</value>
+  </data>
+  <data name="PlaybookNoSteps" xml:space="preserve">
+    <value>Még nincsenek lépések. Észlelje őket erről a gépről, vagy adjon hozzá lent finomhangolásokat, alkalmazásokat és szkripteket.</value>
+  </data>
+  <data name="PlaybookAddStep" xml:space="preserve">
+    <value>Lépés hozzáadása</value>
+  </data>
+  <data name="PlaybookCapturedName" xml:space="preserve">
+    <value>{0} konfigurációja ({1})</value>
+  </data>
+  <data name="PlaybookTypeTweak" xml:space="preserve">
+    <value>Finomhangolás</value>
+  </data>
+  <data name="PlaybookTypeWinget" xml:space="preserve">
+    <value>Alkalmazás (winget)</value>
+  </data>
+  <data name="PlaybookTypeScript" xml:space="preserve">
+    <value>Szkript</value>
+  </data>
+  <data name="PlaybookTypeDevice" xml:space="preserve">
+    <value>Eszköz</value>
+  </data>
+  <data name="PlaybookTypeRegistry" xml:space="preserve">
+    <value>Megszakítások és USB-energia</value>
+  </data>
+  <data name="PlaybookTypePowerPlan" xml:space="preserve">
+    <value>Energiaséma</value>
+  </data>
+  <data name="PlaybookDisableDevice" xml:space="preserve">
+    <value>Eszköz letiltása: {0}</value>
+  </data>
+  <data name="PlaybookEnableDevice" xml:space="preserve">
+    <value>Eszköz engedélyezése: {0}</value>
+  </data>
+  <data name="PlaybookRegistrySummary" xml:space="preserve">
+    <value>Megszakítás- és USB-energiabeállítások: {0}</value>
+  </data>
+  <data name="PlaybookPowerSummary" xml:space="preserve">
+    <value>Energiaséma: {0}</value>
+  </data>
+  <data name="PlaybookPowerApplied" xml:space="preserve">
+    <value>{0} beállítás kiírva; {1} nem létezik ezen a gépen.</value>
+  </data>
+  <data name="PlaybookSkipped" xml:space="preserve">
+    <value>Kihagyva: nem található ezen a gépen.</value>
+  </data>
+  <data name="PlaybookInvalidData" xml:space="preserve">
+    <value>A(z) „{0}” olyan adatot tartalmaz, amelyet a TweakHub nem fogad el.</value>
+  </data>
+  <data name="PlaybookElevateTitle" xml:space="preserve">
+    <value>Futtatás egyetlen UAC-kéréssel?</value>
+  </data>
+  <data name="PlaybookElevateMessage" xml:space="preserve">
+    <value>{0} lépéshez rendszergazdai jog szükséges. A TweakHub egyetlen UAC-kéréssel újraindulhat rendszergazdaként és azonnal futtathatja a playbookot, vagy folytathatja lépésenkénti kéréssel.</value>
+  </data>
+  <data name="PlaybookElevateRestart" xml:space="preserve">
+    <value>Újraindítás rendszergazdaként</value>
+  </data>
+  <data name="PlaybookElevateContinue" xml:space="preserve">
+    <value>Kérdezzen minden lépésnél</value>
+  </data>
+  <data name="temp_cleanup_Name" xml:space="preserve">
+    <value>Ideiglenes fájlok törlése</value>
+  </data>
+  <data name="temp_cleanup_Description" xml:space="preserve">
+    <value>Törli az egy napnál régebbi ideiglenes fájlokat a felhasználói és a Windows Temp mappából, és kiüríti a Kézbesítésoptimalizálás gyorsítótárát. A használatban lévő fájlok kimaradnak.</value>
+  </data>
+  <data name="temp_cleanup_Category" xml:space="preserve">
+    <value>Karbantartás</value>
+  </data>
+  <data name="temp_cleanup_Execute" xml:space="preserve">
+    <value>Tisztítás futtatása</value>
+  </data>
+  <data name="temp_cleanup_Confirmation" xml:space="preserve">
+    <value>Ez törli az egy napnál régebbi ideiglenes fájlokat és a Kézbesítésoptimalizálás gyorsítótárát. Folytatja?</value>
+  </data>
+  <data name="shader_cache_cleanup_Name" xml:space="preserve">
+    <value>GPU shader-gyorsítótár tisztítása</value>
+  </data>
+  <data name="shader_cache_cleanup_Description" xml:space="preserve">
+    <value>Törli a jelenlegi felhasználó DirectX, AMD, NVIDIA és Intel shader-gyorsítótárát. Az illesztőprogram újraépíti, így minden játék első indítása kissé akadozhat. Illesztőprogram-frissítés után vagy grafikai hibák esetén hasznos.</value>
+  </data>
+  <data name="shader_cache_cleanup_Confirmation" xml:space="preserve">
+    <value>Előbb zárja be a futó játékokat: a használatban lévő fájlok megmaradnak. A gyorsítótárak automatikusan újraépülnek, ezért minden játék következő indítása tovább tarthat. Folytatja?</value>
+  </data>
+  <data name="driver_backup_Name" xml:space="preserve">
+    <value>Illesztőprogramok biztonsági mentése</value>
+  </data>
+  <data name="driver_backup_Description" xml:space="preserve">
+    <value>A pnputil segítségével exportálja a gépen telepített összes külső illesztőprogram-csomagot, tiszta Windows-telepítéshez készen. A hordozható változat a TweakHub melletti Data\Drivers mappába menti; a telepített változat a Dokumentumok\TweakHub\Drivers mappába. A mentés néhány GB lehet.</value>
+  </data>
+  <data name="driver_backup_Confirmation" xml:space="preserve">
+    <value>Ez az összes telepített külső illesztőprogramot a TweakHub Drivers mappájába exportálja. A gépen semmi sem változik. Folytatja?</value>
+  </data>
+  <data name="driver_backup_CompletionNote" xml:space="preserve">
+    <value>Tiszta telepítés utáni újratelepítéshez futtassa rendszergazdaként: pnputil /add-driver "&lt;mentési mappa&gt;\*.inf" /subdirs /install</value>
+  </data>
+  <data name="PlaybookTypeTweakCheck" xml:space="preserve">
+    <value>Finomhangolás-ellenőrzés javítása</value>
+  </data>
+  <data name="PlaybookTypeSecurityFix" xml:space="preserve">
+    <value>Biztonsági javítás</value>
+  </data>
+  <data name="PlaybookTypeWindowsUpdate" xml:space="preserve">
+    <value>Windows Update előbeállítás</value>
+  </data>
+  <data name="PlaybookTypeService" xml:space="preserve">
+    <value>Választható szolgáltatás</value>
+  </data>
+  <data name="PlaybookTypeDns" xml:space="preserve">
+    <value>DNS-kiszolgálók</value>
+  </data>
+  <data name="PlaybookTweakCheckSummary" xml:space="preserve">
+    <value>Finomhangolás-ellenőrzés, javítás ha módosult: {0}</value>
+  </data>
+  <data name="PlaybookSecurityFixSummary" xml:space="preserve">
+    <value>Biztonság, javítás szükség esetén: {0}</value>
+  </data>
+  <data name="PlaybookWindowsUpdateSummary" xml:space="preserve">
+    <value>Windows Update előbeállítás: {0}</value>
+  </data>
+  <data name="PlaybookServiceSummary" xml:space="preserve">
+    <value>{0} szolgáltatás: {1}</value>
+  </data>
+  <data name="PlaybookDnsSummary" xml:space="preserve">
+    <value>DNS {0}: {1}</value>
+  </data>
+  <data name="PlaybookAlreadyDone" xml:space="preserve">
+    <value>Kihagyva: ezen a gépen már megfelelő.</value>
+  </data>
+  <data name="PlaybookDnsInvalid" xml:space="preserve">
+    <value>Válasszon DNS-előbeállítást, vagy írjon be legfeljebb 8 IP-címet vesszővel elválasztva.</value>
+  </data>
+  <data name="driver_restore_Name" xml:space="preserve">
+    <value>Illesztőprogramok visszaállítása mentésből</value>
+  </data>
+  <data name="driver_restore_Description" xml:space="preserve">
+    <value>A pnputil segítségével telepíti egy mentési mappa (például az illesztőprogram-mentéssel készült) csomagjait: közvetlenül tiszta Windows-telepítés után hasznos. A mappát Ön választja ki.</value>
+  </data>
+  <data name="driver_restore_Execute" xml:space="preserve">
+    <value>Mappa választása</value>
+  </data>
+  <data name="driver_restore_Confirmation" xml:space="preserve">
+    <value>A Windows minden csomagot felvesz az illesztőprogram-tárba, és telepíti a megfelelő eszközökre. A gépben nem található hardver csomagjai csak tárolódnak. Az aláíratlan vagy régebbi illesztőprogramokat a Windows elutasíthatja.</value>
+  </data>
+  <data name="driver_restore_CompletionNote" xml:space="preserve">
+    <value>Ellenőrizze az Eszközkezelőt; indítsa újra a Windowst, ha egy illesztőprogram kéri.</value>
+  </data>
+  <data name="driver_restore_NoPackages" xml:space="preserve">
+    <value>Nem található illesztőprogram-csomag (.inf fájl) itt: {0}. Válassza az illesztőprogram-mentéssel létrehozott mappát.</value>
+  </data>
+  <data name="driver_restore_ConfirmFolder" xml:space="preserve">
+    <value>{0} illesztőprogram-csomag települ innen:
+{1}</value>
+  </data>
+  <data name="PlaybookImportReview" xml:space="preserve">
+    <value>A(z) „{0}” ezt a kódot adja a TweakHubhoz. A playbook futtatásakor fut le, rendszergazdai jogosultsággal, ha meg van jelölve. Csak akkor importálja, ha megbízik a fájl forrásában.
+
+{1}</value>
+  </data>
+  <data name="ScriptRunLabelOptional" xml:space="preserve">
+    <value>Futtatás gomb felirata (nem kötelező)</value>
+  </data>
+  <data name="ScriptDescriptionOptional" xml:space="preserve">
+    <value>Leírás (nem kötelező)</value>
+  </data>
+  <data name="ScriptCode" xml:space="preserve">
+    <value>Szkriptkód</value>
+  </data>
+  <data name="PlaybookAlreadyRunning" xml:space="preserve"><value>Már fut egy playbook.</value></data>
+  <data name="PlaybookStepsCompleted" xml:space="preserve"><value>Befejezett lépések: {1} közül {0}.</value></data>
+  <data name="PlaybookLogError" xml:space="preserve"><value>A playbook naplója nem menthető: {0}</value></data>
+  <data name="PlaybookRestorePointPrompt" xml:space="preserve"><value>Létrehoz Windows visszaállítási pontot a playbook első lépése előtt?</value></data>
+  <data name="PlaybookSkipRestorePoint" xml:space="preserve"><value>Folytatás visszaállítási pont nélkül</value></data>
+  <data name="PlaybookPreviewChange" xml:space="preserve"><value>Változás észlelve</value></data>
+  <data name="PlaybookDnsTarget" xml:space="preserve"><value>Elérhető hálózati adapterek</value></data>
+  <data name="PlaybookAtTarget" xml:space="preserve"><value>Már be van állítva</value></data>
+  <data name="PlaybookReviewTitle" xml:space="preserve"><value>{0} áttekintése</value></data>
+  <data name="PlaybookReviewHint" xml:space="preserve"><value>Jelenlegi → Kívánt. Törölje a jelölést a mostani futtatásból kihagyandó lépésekről.</value></data>
+  <data name="PlaybookReviewDifferences" xml:space="preserve"><value>Csak az eltérések</value></data>
+  <data name="PlaybookReviewNoDifferences" xml:space="preserve"><value>Minden ellenőrzött állapot már egyezik.</value></data>
+  <data name="PlaybookReviewSelection" xml:space="preserve"><value>{1} lépésből {0} kijelölve</value></data>
+  <data name="PlaybookPreviewUnknown" xml:space="preserve"><value>Ismeretlen</value></data>
+  <data name="PlaybookPreviewMissing" xml:space="preserve"><value>Hiányzik</value></data>
+  <data name="PlaybookPreviewNoBackup" xml:space="preserve"><value>Nincs mentés ezen a gépen</value></data>
+  <data name="PlaybookPreviewRestoreConflict" xml:space="preserve"><value>A jelenlegi érték eltér a legutóbb rögzített írástól.</value></data>
+  <data name="PlaybookPreviewInstalled" xml:space="preserve"><value>Telepítve</value></data>
+  <data name="PlaybookPreviewPackageNotDetected" xml:space="preserve"><value>Nem észlelhető</value></data>
+  <data name="PlaybookPreviewUnavailable" xml:space="preserve"><value>Nem érhető el ezen a gépen</value></data>
+  <data name="PlaybookPreviewUnknownEffect" xml:space="preserve"><value>A hatások előre nem határozhatók meg</value></data>
+  <data name="PlaybookWingetSearch" xml:space="preserve"><value>Keresés a WinGetben</value></data>
+  <data name="PlaybookWingetSearchQuery" xml:space="preserve"><value>Csomag neve vagy azonosítója</value></data>
+  <data name="PlaybookWingetSearchButton" xml:space="preserve"><value>Keresés</value></data>
+  <data name="PlaybookWingetSearchResults" xml:space="preserve"><value>Keresési eredmények</value></data>
+  <data name="PlaybookWingetSearchBusy" xml:space="preserve"><value>Keresés a WinGetben…</value></data>
+  <data name="PlaybookWingetSearchEmpty" xml:space="preserve"><value>Nincs egyező csomag.</value></data>
+  <data name="PlaybookWingetSearchFailed" xml:space="preserve"><value>A WinGet-keresés nem sikerült. Ellenőrizze, hogy a WinGet elérhető-e, és próbálja újra.</value></data>
+  <data name="PlaybookWingetSearchAdd" xml:space="preserve"><value>Hozzáadás a playbookhoz</value></data>
+  <data name="PlaybookWingetSearchPublisher" xml:space="preserve"><value>Kiadó: {0}</value></data>
+  <data name="PlaybookWingetSearchSource" xml:space="preserve"><value>Forrás: {0}</value></data>
+</root>

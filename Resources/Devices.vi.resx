@@ -1,0 +1,1121 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Title" xml:space="preserve">
+    <value>Thiết bị và độ trễ</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Xem thiết bị có thể tắt an toàn, cài đặt ngắt, đường USB của thiết bị nhập và tinh chỉnh gây hại độ ổn định. Mọi thay đổi đều hỏi xác nhận và hoàn tác được.</value>
+  </data>
+  <data name="TabDevices" xml:space="preserve">
+    <value>Thiết bị</value>
+  </data>
+  <data name="TabInterrupts" xml:space="preserve">
+    <value>Ngắt và MSI</value>
+  </data>
+  <data name="TabUsb" xml:space="preserve">
+    <value>USB và thiết bị nhập</value>
+  </data>
+  <data name="TabChecks" xml:space="preserve">
+    <value>Kiểm tra tinh chỉnh</value>
+  </data>
+  <data name="TabTools" xml:space="preserve">
+    <value>Công cụ và tài nguyên</value>
+  </data>
+  <data name="Scan" xml:space="preserve">
+    <value>Quét</value>
+  </data>
+  <data name="Scanning" xml:space="preserve">
+    <value>Đang đọc thiết bị Plug and Play…</value>
+  </data>
+  <data name="Scanned" xml:space="preserve">
+    <value>Đã quét lúc {0}. Không thay đổi gì cho đến khi bạn chọn thao tác.</value>
+  </data>
+  <data name="ScanFailed" xml:space="preserve">
+    <value>Không hoàn tất được lượt quét: {0}</value>
+  </data>
+  <data name="DevicesDescription" xml:space="preserve">
+    <value>Danh sách Plug and Play kèm ghi chú về thiết bị mà hướng dẫn giảm độ trễ hay tắt, và những gì ngừng chạy nếu bạn tắt. "Không có mặt" hay "không có thiết bị con" không bao giờ chứng minh thiết bị không được dùng.</value>
+  </data>
+  <data name="EnableAll" xml:space="preserve">
+    <value>Bật lại tất cả</value>
+  </data>
+  <data name="EnableAllHint" xml:space="preserve">
+    <value>Bật lại mọi thiết bị TweakHub đã tắt. Thiết bị tắt ở nơi khác được giữ nguyên.</value>
+  </data>
+  <data name="Export" xml:space="preserve">
+    <value>Xuất báo cáo</value>
+  </data>
+  <data name="TileTotal" xml:space="preserve">
+    <value>Thiết bị</value>
+  </data>
+  <data name="TileSuggested" xml:space="preserve">
+    <value>Có ghi chú</value>
+  </data>
+  <data name="TileDisabled" xml:space="preserve">
+    <value>Đã tắt</value>
+  </data>
+  <data name="TileProblems" xml:space="preserve">
+    <value>Có vấn đề</value>
+  </data>
+  <data name="CategoriesTitle" xml:space="preserve">
+    <value>Trạng thái thiết bị</value>
+  </data>
+  <data name="SuggestedOnly" xml:space="preserve">
+    <value>Chỉ thiết bị có ghi chú</value>
+  </data>
+  <data name="ColumnClass" xml:space="preserve">
+    <value>Lớp</value>
+  </data>
+  <data name="ColumnCategory" xml:space="preserve">
+    <value>Trạng thái</value>
+  </data>
+  <data name="ColumnAdvice" xml:space="preserve">
+    <value>Ghi chú</value>
+  </data>
+  <data name="Breaks" xml:space="preserve">
+    <value>Ngừng hoạt động:</value>
+  </data>
+  <data name="Disable" xml:space="preserve">
+    <value>Tắt</value>
+  </data>
+  <data name="Enable" xml:space="preserve">
+    <value>Bật</value>
+  </data>
+  <data name="DisableConfirmTitle" xml:space="preserve">
+    <value>Tắt thiết bị?</value>
+  </data>
+  <data name="DisableConfirmMessage" xml:space="preserve">
+    <value>{0} sẽ bị tắt trong Device Manager. Bạn bật lại được từ danh sách này hoặc bằng Bật lại tất cả.</value>
+  </data>
+  <data name="HighRiskWarning" xml:space="preserve">
+    <value>Cảnh báo: đây là thiết bị hệ thống lõi, lưu trữ, mạng hoặc nhập liệu. Tắt nó có thể khiến Windows không khởi động được hoặc bạn mất bàn phím, chuột hay mạng.</value>
+  </data>
+  <data name="AvoidWarning" xml:space="preserve">
+    <value>Thiết bị này hay được nêu trong hướng dẫn giảm độ trễ, nhưng tắt nó không mang lại lợi ích đáng tin cậy và có thể gây sự cố. TweakHub khuyên giữ bật.</value>
+  </data>
+  <data name="ToggleFailedTitle" xml:space="preserve">
+    <value>Thiết bị chưa được thay đổi</value>
+  </data>
+  <data name="InterruptsDescription" xml:space="preserve">
+    <value>Thiết bị PCI và cách chúng báo tín hiệu cho CPU. MSI (ngắt báo bằng thông điệp) tránh dùng chung đường ngắt; mức ưu tiên và gán CPU là cài đặt nâng cao chỉ giúp trong trường hợp cụ thể.</value>
+  </data>
+  <data name="RestartNote" xml:space="preserve">
+    <value>Thay đổi áp dụng sau khi khởi động lại.</value>
+  </data>
+  <data name="TilePciDevices" xml:space="preserve">
+    <value>Thiết bị PCI</value>
+  </data>
+  <data name="TileMsi" xml:space="preserve">
+    <value>Đang dùng MSI</value>
+  </data>
+  <data name="TileAffinity" xml:space="preserve">
+    <value>Gán CPU tùy chỉnh</value>
+  </data>
+  <data name="InterruptModeByClass" xml:space="preserve">
+    <value>Chế độ ngắt theo lớp</value>
+  </data>
+  <data name="InterruptMsi" xml:space="preserve">
+    <value>MSI</value>
+  </data>
+  <data name="InterruptLineBased" xml:space="preserve">
+    <value>Theo đường ngắt</value>
+  </data>
+  <data name="ColumnMode" xml:space="preserve">
+    <value>Chế độ</value>
+  </data>
+  <data name="ColumnLimit" xml:space="preserve">
+    <value>Số thông điệp</value>
+  </data>
+  <data name="ColumnPriority" xml:space="preserve">
+    <value>Mức ưu tiên</value>
+  </data>
+  <data name="ColumnAffinity" xml:space="preserve">
+    <value>Gán CPU</value>
+  </data>
+  <data name="AffinityAuto" xml:space="preserve">
+    <value>Tự động (Windows)</value>
+  </data>
+  <data name="PriorityUndefined" xml:space="preserve">
+    <value>Mặc định</value>
+  </data>
+  <data name="PriorityLow" xml:space="preserve">
+    <value>Thấp</value>
+  </data>
+  <data name="PriorityNormal" xml:space="preserve">
+    <value>Bình thường</value>
+  </data>
+  <data name="PriorityHigh" xml:space="preserve">
+    <value>Cao</value>
+  </data>
+  <data name="EditorHint" xml:space="preserve">
+    <value>Chỉ đổi những gì cần, mỗi lần một thiết bị, và thử sau khi khởi động lại. Khôi phục gốc đưa lại giá trị TweakHub đã thấy.</value>
+  </data>
+  <data name="UseMsi" xml:space="preserve">
+    <value>Dùng ngắt báo bằng thông điệp (MSI)</value>
+  </data>
+  <data name="MsiNotSupported" xml:space="preserve">
+    <value>Trình điều khiển của thiết bị này không khai báo hỗ trợ MSI.</value>
+  </data>
+  <data name="AffinityHint" xml:space="preserve">
+    <value>Chọn CPU được xử lý ngắt của thiết bị này. Để trống tất cả để giữ cài đặt hiện tại; dùng Khôi phục gốc để về tự động.</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Áp dụng</value>
+  </data>
+  <data name="RestoreOriginal" xml:space="preserve">
+    <value>Khôi phục gốc</value>
+  </data>
+  <data name="ApplyConfirmTitle" xml:space="preserve">
+    <value>Đổi cài đặt ngắt?</value>
+  </data>
+  <data name="ApplyConfirmMessage" xml:space="preserve">
+    <value>TweakHub sẽ sao lưu và đổi cài đặt ngắt của {0}. Nếu thiết bị ngừng hoạt động sau khi khởi động lại, dùng Khôi phục gốc hoặc Safe Mode.</value>
+  </data>
+  <data name="ApplyFailedTitle" xml:space="preserve">
+    <value>Thay đổi chưa được áp dụng</value>
+  </data>
+  <data name="ApplyFailedMessage" xml:space="preserve">
+    <value>Không ghi hoặc không xác minh được thay đổi. Kiểm tra bạn đã chấp nhận lời nhắc quản trị viên.</value>
+  </data>
+  <data name="UsbDescription" xml:space="preserve">
+    <value>Đường đi từ mỗi chuột, bàn phím và tay cầm đến CPU: mỗi hub ngoài thêm một chặng, và tiết kiệm điện USB có thể thêm trễ khi đánh thức.</value>
+  </data>
+  <data name="PlanSuspendTitle" xml:space="preserve">
+    <value>Tạm ngưng chọn lọc USB</value>
+  </data>
+  <data name="PlanSuspendDescription" xml:space="preserve">
+    <value>Cho phép Windows ngắt điện thiết bị USB rảnh trong gói nguồn hiện hành. Tắt đi để tránh trễ đột biến khi đánh thức trên máy bàn; laptop có thể giảm thời lượng pin.</value>
+  </data>
+  <data name="PlanSuspendOn" xml:space="preserve">
+    <value>Đang bật trong gói hiện hành (khi cắm điện)</value>
+  </data>
+  <data name="PlanSuspendOff" xml:space="preserve">
+    <value>Đang tắt trong gói hiện hành (khi cắm điện)</value>
+  </data>
+  <data name="PlanSuspendUnknown" xml:space="preserve">
+    <value>Không có trong gói hiện hành</value>
+  </data>
+  <data name="PlanSuspendDisable" xml:space="preserve">
+    <value>Tắt</value>
+  </data>
+  <data name="PollingTitle" xml:space="preserve">
+    <value>Kiểm tra tần số chuột</value>
+  </data>
+  <data name="PollingDescription" xml:space="preserve">
+    <value>Ước tính tần suất chuột báo cho Windows từ thông điệp raw input. Không cần trình duyệt, chạy tại máy; muốn chính xác tới micro giây hãy dùng DeepPoll.</value>
+  </data>
+  <data name="PollingStart" xml:space="preserve">
+    <value>Bắt đầu kiểm tra</value>
+  </data>
+  <data name="PollingMove" xml:space="preserve">
+    <value>Di chuyển chuột thật nhanh theo vòng tròn trong 4 giây…</value>
+  </data>
+  <data name="PollingTooFew" xml:space="preserve">
+    <value>Không ghi được đủ chuyển động. Giữ TweakHub ở trên và di chuyển chuột liên tục.</value>
+  </data>
+  <data name="PollingResult" xml:space="preserve">
+    <value>Đo được {0} báo cáo. Các thanh cho thấy tần số ổn định đến đâu.</value>
+  </data>
+  <data name="ControllerTestTitle" xml:space="preserve"><value>Nhịp báo cáo của tay cầm</value></data>
+  <data name="ControllerTestDescription" xml:space="preserve"><value>Đo mức thường xuyên và đều đặn mỗi tay cầm đang kết nối gửi báo cáo cho Windows: XInput cho tay cầm Xbox, Raw Input cho DualShock 4, DualSense và tay cầm HID khác.</value></data>
+  <data name="ControllerTestLimits" xml:space="preserve"><value>Đây không phải tổng độ trễ từ nút bấm đến màn hình: đo điều đó cần phần cứng ngoài. Tay cầm Xbox chỉ tính báo cáo khi có thay đổi, nên cần giữ yên hoặc ép sát mép sẽ làm kết quả thấp đi.</value></data>
+  <data name="ControllerTestMove" xml:space="preserve"><value>Xoay chậm cả hai cần analog theo vòng tròn trong {0} giây, không dừng…</value></data>
+  <data name="ControllerTestNone" xml:space="preserve"><value>Không tìm thấy tay cầm. Kết nối, nhấn một nút để đánh thức rồi bắt đầu lại.</value></data>
+  <data name="ControllerTestFailed" xml:space="preserve"><value>Không chạy được kiểm tra: {0}</value></data>
+  <data name="ControllerTestTooFew" xml:space="preserve"><value>Không đủ báo cáo từ tay cầm này ({0}). Bắt đầu lại và giữ cả hai cần chuyển động suốt bài kiểm tra.</value></data>
+  <data name="ControllerTestDisconnected" xml:space="preserve"><value>Tay cầm ngắt kết nối trong khi kiểm tra: dữ liệu chỉ gồm thời gian trước đó.</value></data>
+  <data name="ControllerXInput" xml:space="preserve"><value>Tay cầm XInput {0}</value></data>
+  <data name="ControllerTimingIntervals" xml:space="preserve"><value>Khoảng trung vị {0} ms · dao động {1} ms (độ lệch trung bình so với trung vị) · 99% khoảng trong {2} ms</value></data>
+  <data name="ControllerTimingSamples" xml:space="preserve"><value>Đo {0} khoảng · bỏ {1} báo cáo đến cùng lúc với báo cáo khác</value></data>
+  <data name="ControllerReadStep" xml:space="preserve"><value>Trạng thái tay cầm được đọc trung bình mỗi {0} ms: không thấy được khác biệt nhỏ hơn.</value></data>
+  <data name="ControllerAverageWait" xml:space="preserve"><value>Ước tính: một thao tác mới chờ trung bình khoảng {0} ms đến báo cáo tiếp theo (nửa khoảng trung vị). Đây là số tính, không phải đo.</value></data>
+  <data name="DualShockToolsNote" xml:space="preserve"><value>Đang dùng DualShock 4, DualSense hoặc DualSense Edge? DualShock Tools kiểm tra và hiệu chỉnh chúng. Đó là website bên ngoài cần Chrome hoặc Edge (WebHID). Hiệu chỉnh có thể thay đổi chính tay cầm: đọc hướng dẫn của trang trước.</value></data>
+  <data name="DualShockToolsOpen" xml:space="preserve"><value>Mở DualShock Tools</value></data>
+  <data name="InputDevicesTitle" xml:space="preserve">
+    <value>Thiết bị nhập</value>
+  </data>
+  <data name="NoInputDevices" xml:space="preserve">
+    <value>Không tìm thấy chuột, bàn phím hay tay cầm.</value>
+  </data>
+  <data name="InputMouse" xml:space="preserve">
+    <value>Chuột</value>
+  </data>
+  <data name="InputKeyboard" xml:space="preserve">
+    <value>Bàn phím</value>
+  </data>
+  <data name="InputController" xml:space="preserve">
+    <value>Tay cầm</value>
+  </data>
+  <data name="NotUsb" xml:space="preserve">
+    <value>Không kết nối qua USB</value>
+  </data>
+  <data name="HubsNone" xml:space="preserve">
+    <value>Nối thẳng vào bộ điều khiển (không hub ngoài)</value>
+  </data>
+  <data name="Hubs" xml:space="preserve">
+    <value>{0} hub ngoài trên đường truyền</value>
+  </data>
+  <data name="HopController" xml:space="preserve">
+    <value>Bộ điều khiển USB</value>
+  </data>
+  <data name="HopHub" xml:space="preserve">
+    <value>Hub</value>
+  </data>
+  <data name="HopCpu" xml:space="preserve">
+    <value>Bộ xử lý và chipset</value>
+  </data>
+  <data name="ControllerMode" xml:space="preserve">
+    <value>Bộ điều khiển: {0}</value>
+  </data>
+  <data name="ControllerUnknown" xml:space="preserve">
+    <value>Không rõ chế độ bộ điều khiển</value>
+  </data>
+  <data name="DeviceSuspendOn" xml:space="preserve">
+    <value>cho phép tiết kiệm điện</value>
+  </data>
+  <data name="DeviceSuspendOff" xml:space="preserve">
+    <value>đã tắt tiết kiệm điện</value>
+  </data>
+  <data name="DeviceSuspendDisable" xml:space="preserve">
+    <value>Tắt tiết kiệm điện</value>
+  </data>
+  <data name="ReconnectNote" xml:space="preserve">
+    <value>Xong. Rút và cắm lại thiết bị, hoặc khởi động lại, để áp dụng thay đổi.</value>
+  </data>
+  <data name="ChecksDescription" xml:space="preserve">
+    <value>Tìm các tinh chỉnh phổ biến gây hại độ ổn định, bảo mật hoặc nhập liệu (danh sách RepairBadTweaks) và đưa lại mặc định Windows. Sửa registry giữ bản sao lưu và hoàn tác được.</value>
+  </data>
+  <data name="ChecksScan" xml:space="preserve">
+    <value>Kiểm tra</value>
+  </data>
+  <data name="ChecksScanElevatedHint" xml:space="preserve">
+    <value>Đọc cả cài đặt bộ đếm giờ khởi động, cần quyền quản trị viên.</value>
+  </data>
+  <data name="ChecksSummary" xml:space="preserve">
+    <value>{0} mục kiểm tra, {1} mục cần sửa.</value>
+  </data>
+  <data name="ChecksManagedNote" xml:space="preserve">
+    <value>Win32PrioritySeparation, Prefetch và SysMain do Tinh chỉnh Registry quản lý, nơi TweakHub giữ bản sao lưu.</value>
+  </data>
+  <data name="Repair" xml:space="preserve">
+    <value>Khôi phục mặc định</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Hoàn tác</value>
+  </data>
+  <data name="RepairConfirmTitle" xml:space="preserve">
+    <value>Khôi phục mặc định Windows?</value>
+  </data>
+  <data name="RepairConfirmMessage" xml:space="preserve">
+    <value>{0} sẽ được đặt về mặc định Windows.</value>
+  </data>
+  <data name="RepairNoUndo" xml:space="preserve">
+    <value>Bản sửa này chạy lệnh Windows và không hoàn tác được từ TweakHub.</value>
+  </data>
+  <data name="RepairVerifyFailed" xml:space="preserve">
+    <value>Không xác minh được thay đổi registry.</value>
+  </data>
+  <data name="CheckStatusOk" xml:space="preserve">
+    <value>Mặc định</value>
+  </data>
+  <data name="CheckStatusFlagged" xml:space="preserve">
+    <value>Đã bị tinh chỉnh thay đổi</value>
+  </data>
+  <data name="CheckStatusNeedsAdministrator" xml:space="preserve">
+    <value>Kiểm tra với quyền quản trị viên để đọc mục này</value>
+  </data>
+  <data name="CategoryHealthy" xml:space="preserve">
+    <value>Đang hoạt động</value>
+  </data>
+  <data name="CategoryHealthyHint" xml:space="preserve">
+    <value>Có mặt và không có vấn đề Plug and Play. Điều này không đo mức độ được dùng.</value>
+  </data>
+  <data name="CategoryNotPresent" xml:space="preserve">
+    <value>Không có mặt</value>
+  </data>
+  <data name="CategoryNotPresentHint" xml:space="preserve">
+    <value>Windows còn nhớ nhưng hiện không kết nối (thường là mã 45): ví dụ cổng USB cũ, màn hình hay thiết bị ảo. Không phải lỗi hay vấn đề độ trễ; tắt nó không có lợi.</value>
+  </data>
+  <data name="CategoryDisabled" xml:space="preserve">
+    <value>Đã tắt</value>
+  </data>
+  <data name="CategoryDisabledHint" xml:space="preserve">
+    <value>Đã tắt trong Device Manager (mã sự cố 22).</value>
+  </data>
+  <data name="CategoryProblem" xml:space="preserve">
+    <value>Có vấn đề</value>
+  </data>
+  <data name="CategoryProblemHint" xml:space="preserve">
+    <value>Windows báo lỗi cho thiết bị này: hãy chẩn đoán trình điều khiển thay vì tắt nó.</value>
+  </data>
+  <data name="CategoryIdleBus" xml:space="preserve">
+    <value>Bus không có thiết bị con</value>
+  </data>
+  <data name="CategoryIdleBusHint" xml:space="preserve">
+    <value>Bus hoặc bộ liệt kê hiện không gắn thiết bị nào; có thể cần khi thiết bị xuất hiện sau này.</value>
+  </data>
+  <data name="AdviceCommon" xml:space="preserve">
+    <value>Thường tắt an toàn</value>
+  </data>
+  <data name="AdviceSituational" xml:space="preserve">
+    <value>Tùy bạn dùng gì</value>
+  </data>
+  <data name="AdviceAvoid" xml:space="preserve">
+    <value>Giữ bật</value>
+  </data>
+  <data name="RuleHpet" xml:space="preserve">
+    <value>Bộ đếm thời gian chính xác cao: hay bị tắt trong hướng dẫn giảm độ trễ, nhưng Windows hiện đại tự chọn bộ đếm và tắt nó không mang lại lợi ích đáng tin.</value>
+  </data>
+  <data name="RuleHpetBreaks" xml:space="preserve">
+    <value>Một số game, công cụ và trình điều khiển cũ cần nó; định thời có thể kém ổn định.</value>
+  </data>
+  <data name="RuleSmBus" xml:space="preserve">
+    <value>Bộ điều khiển SMBus: đọc chip bộ nhớ và cảm biến trên bo mạch chủ.</value>
+  </data>
+  <data name="RuleSmBusBreaks" xml:space="preserve">
+    <value>Công cụ theo dõi phần cứng, thông tin RAM, đèn RGB và điều khiển quạt.</value>
+  </data>
+  <data name="RuleKernelDebug" xml:space="preserve">
+    <value>Bộ điều hợp mạng chỉ dùng để gỡ lỗi nhân qua mạng.</value>
+  </data>
+  <data name="RuleKernelDebugBreaks" xml:space="preserve">
+    <value>Gỡ lỗi nhân qua mạng (chỉ cho nhà phát triển).</value>
+  </data>
+  <data name="RuleSystemSpeaker" xml:space="preserve">
+    <value>Còi bo mạch chủ cho tiếng bíp kiểu cũ.</value>
+  </data>
+  <data name="RuleSystemSpeakerBreaks" xml:space="preserve">
+    <value>Chỉ tiếng bíp của bo mạch chủ.</value>
+  </data>
+  <data name="RuleWanMiniport" xml:space="preserve">
+    <value>Giao thức VPN và quay số tích hợp (IKEv2, L2TP, PPTP, SSTP, PPPoE).</value>
+  </data>
+  <data name="RuleWanMiniportBreaks" xml:space="preserve">
+    <value>Kết nối VPN của Windows, internet PPPoE và một số trình khách VPN bên thứ ba.</value>
+  </data>
+  <data name="RuleRdpBus" xml:space="preserve">
+    <value>Chuyển hướng thiết bị cục bộ vào phiên Remote Desktop.</value>
+  </data>
+  <data name="RuleRdpBusBreaks" xml:space="preserve">
+    <value>Máy in, ổ đĩa và thiết bị USB trong phiên Remote Desktop.</value>
+  </data>
+  <data name="RuleVirtualDrive" xml:space="preserve">
+    <value>Tạo đĩa ảo Windows gắn từ tệp VHD và VHDX.</value>
+  </data>
+  <data name="RuleVirtualDriveBreaks" xml:space="preserve">
+    <value>Gắn đĩa ảo (VHD/VHDX) và công cụ dựa vào chúng.</value>
+  </data>
+  <data name="RuleNdisVirtual" xml:space="preserve">
+    <value>Tạo bộ điều hợp mạng ảo cho VPN và công cụ ảo hóa.</value>
+  </data>
+  <data name="RuleNdisVirtualBreaks" xml:space="preserve">
+    <value>Một số trình khách VPN và mạng máy ảo.</value>
+  </data>
+  <data name="RuleUmBus" xml:space="preserve">
+    <value>Bus cho trình điều khiển chế độ người dùng.</value>
+  </data>
+  <data name="RuleUmBusBreaks" xml:space="preserve">
+    <value>Một số cảm biến, thiết bị di động, máy in và kính thực tế hỗn hợp.</value>
+  </data>
+  <data name="RuleCompositeBus" xml:space="preserve">
+    <value>Bus Windows dùng để dựng thiết bị ghép.</value>
+  </data>
+  <data name="RuleCompositeBusBreaks" xml:space="preserve">
+    <value>Một số bộ điều hợp không dây, thiết bị Bluetooth LE và đế cắm.</value>
+  </data>
+  <data name="RuleHyperV" xml:space="preserve">
+    <value>Hạ tầng ảo hóa Hyper-V.</value>
+  </data>
+  <data name="RuleHyperVBreaks" xml:space="preserve">
+    <value>Hyper-V, WSL 2, Windows Sandbox, Docker Desktop và bảo mật dựa trên ảo hóa.</value>
+  </data>
+  <data name="RuleWifiDirect" xml:space="preserve">
+    <value>Bộ điều hợp ảo cho kết nối Wi-Fi Direct.</value>
+  </data>
+  <data name="RuleWifiDirectBreaks" xml:space="preserve">
+    <value>Điểm phát sóng di động, màn hình không dây (Miracast) và chia sẻ lân cận qua Wi-Fi.</value>
+  </data>
+  <data name="RuleTeredo" xml:space="preserve">
+    <value>Bộ điều hợp đường hầm IPv6 (Teredo, ISATAP).</value>
+  </data>
+  <data name="RuleTeredoBreaks" xml:space="preserve">
+    <value>Trò chuyện nhóm và chơi mạng Xbox trên một số mạng, và thiết lập IPv6 cũ.</value>
+  </data>
+  <data name="RuleVirtualPrinter" xml:space="preserve">
+    <value>Hàng đợi máy in ảo (PDF, XPS, Fax hoặc OneNote).</value>
+  </data>
+  <data name="RuleVirtualPrinterBreaks" xml:space="preserve">
+    <value>In ra máy in ảo đó.</value>
+  </data>
+  <data name="CheckBcdTimers" xml:space="preserve">
+    <value>Bộ đếm giờ khởi động bị ép (bcdedit)</value>
+  </data>
+  <data name="CheckBcdTimersExplain" xml:space="preserve">
+    <value>useplatformclock, disabledynamictick, useplatformtick và tscsyncpolicy dành cho gỡ lỗi; ép chúng thường làm tăng chi phí bộ đếm.</value>
+  </data>
+  <data name="CheckMitigations" xml:space="preserve">
+    <value>Biện pháp giảm thiểu lỗ hổng CPU</value>
+  </data>
+  <data name="CheckMitigationsExplain" xml:space="preserve">
+    <value>FeatureSettingsOverride tắt bảo vệ Spectre và Meltdown. Mức tăng tốc trên CPU hiện nay rất nhỏ và PC trở nên khai thác được.</value>
+  </data>
+  <data name="CheckAutoTuning" xml:space="preserve">
+    <value>Tự động điều chỉnh cửa sổ nhận TCP</value>
+  </data>
+  <data name="CheckAutoTuningExplain" xml:space="preserve">
+    <value>Hạn chế auto-tuning làm giảm tốc độ tải trên kết nối nhanh và không làm giảm ping.</value>
+  </data>
+  <data name="CheckSvcHostSplit" xml:space="preserve">
+    <value>Gộp tiến trình chủ dịch vụ</value>
+  </data>
+  <data name="CheckSvcHostSplitExplain" xml:space="preserve">
+    <value>Tăng SvcHostSplitThresholdInKB chỉ giấu tiến trình trong Task Manager; tiến trình chủ tách riêng ổn định hơn.</value>
+  </data>
+  <data name="CheckThreadDpc" xml:space="preserve">
+    <value>DPC theo luồng</value>
+  </data>
+  <data name="CheckThreadDpcExplain" xml:space="preserve">
+    <value>ThreadDpcEnable=0 buộc mọi lệnh gọi thủ tục trì hoãn chạy ở mức ưu tiên cao, có thể làm độ trễ tệ hơn.</value>
+  </data>
+  <data name="CheckErrorReporting" xml:space="preserve">
+    <value>Báo cáo lỗi Windows</value>
+  </data>
+  <data name="CheckErrorReportingExplain" xml:space="preserve">
+    <value>Tắt nó làm mất báo cáo sự cố giúp chẩn đoán vấn đề và không cải thiện hiệu năng.</value>
+  </data>
+  <data name="CheckInputQueues" xml:space="preserve">
+    <value>Kích thước hàng đợi chuột và bàn phím</value>
+  </data>
+  <data name="CheckInputQueuesExplain" xml:space="preserve">
+    <value>Thu nhỏ MouseDataQueueSize hoặc KeyboardDataQueueSize có thể làm mất thao tác khi dồn dập; không giảm trễ nhập.</value>
+  </data>
+  <data name="CheckCsrssPriority" xml:space="preserve">
+    <value>Mức ưu tiên csrss.exe</value>
+  </data>
+  <data name="CheckCsrssPriorityExplain" xml:space="preserve">
+    <value>csrss.exe là tiến trình Windows thiết yếu; ép mức ưu tiên CPU hay I/O không mang lại lợi ích đo được và có thể gây mất ổn định.</value>
+  </data>
+  <data name="CheckMpo" xml:space="preserve">
+    <value>Multi-plane overlay bị tắt</value>
+  </data>
+  <data name="CheckMpoExplain" xml:space="preserve">
+    <value>OverlayTestMode tắt MPO. Chỉ giữ nếu nó sửa nhấp nháy trên GPU của bạn; nếu không, MPO giảm độ trễ trong game chạy cửa sổ.</value>
+  </data>
+  <data name="CheckMemoryManagement" xml:space="preserve">
+    <value>Cài đặt trình quản lý bộ nhớ</value>
+  </data>
+  <data name="CheckMemoryManagementExplain" xml:space="preserve">
+    <value>DisablePagingExecutive, LargeSystemCache, IoPageLockLimit và CacheUnmapBehindLengthInMB là giá trị thời máy chủ, lãng phí bộ nhớ trên máy bàn.</value>
+  </data>
+  <data name="CheckRawMouseThrottle" xml:space="preserve">
+    <value>Giới hạn raw mouse</value>
+  </data>
+  <data name="CheckRawMouseThrottleExplain" xml:space="preserve">
+    <value>Giá trị RawMouseThrottle chỉ ảnh hưởng cửa sổ nền; ép chúng làm đổi hành vi chuột tần số cao và không lợi gì trong game.</value>
+  </data>
+  <data name="CheckGlobalTimer" xml:space="preserve">
+    <value>Yêu cầu độ phân giải bộ đếm toàn cục</value>
+  </data>
+  <data name="CheckGlobalTimerExplain" xml:space="preserve">
+    <value>Khiến mọi tiến trình dùng chung bộ đếm mịn nhất mà ứng dụng nào đó yêu cầu, như trên Windows 10. Tốn điện hơn; chỉ giữ nếu một game cũ cụ thể cần.</value>
+  </data>
+  <data name="CheckProcessorStateRange" xml:space="preserve">
+    <value>Trạng thái bộ xử lý tối thiểu bị khóa</value>
+  </data>
+  <data name="CheckProcessorStateRangeExplain" xml:space="preserve">
+    <value>Một công cụ tinh chỉnh đã hạ giá trị cao nhất Windows cho phép cho trạng thái bộ xử lý tối thiểu (bình thường 100%). Cài đặt kẹt ở giá trị đó, trình sửa gói nguồn không nâng được và tinh chỉnh giảm xung CPU có thể thất bại. Bản sửa đưa lại giới hạn 100% của Windows.</value>
+  </data>
+  <data name="ScriptsTitle" xml:space="preserve">
+    <value>Tập lệnh Marius Heier</value>
+  </data>
+  <data name="ScriptsDescription" xml:space="preserve">
+    <value>Công cụ tương tác của tác giả, chạy đúng như tài liệu của họ: TweakHub mở cửa sổ PowerShell quản trị viên, tải tập lệnh từ tools.mariusheier.com và chạy. TweakHub không kiểm tra hay thay đổi việc tập lệnh làm.</value>
+  </data>
+  <data name="ScriptCpuDirect" xml:space="preserve">
+    <value>Ánh xạ mọi thiết bị USB đến bộ điều khiển và CPU, rồi đề nghị bật MSI và tắt tiết kiệm điện USB.</value>
+  </data>
+  <data name="ScriptDeepPoll" xml:space="preserve">
+    <value>Đo tần số thực và dao động của chuột và tay cầm bằng kernel tracing.</value>
+  </data>
+  <data name="ScriptDeepLog" xml:space="preserve">
+    <value>Ghi 30 giây thao tác tay cầm; liệt kê những gì sẽ gửi trước khi tải lên.</value>
+  </data>
+  <data name="ScriptRig" xml:space="preserve">
+    <value>So thiết lập USB của bạn với hồ sơ người dùng khác chia sẻ và có thể gửi hồ sơ của bạn.</value>
+  </data>
+  <data name="ScriptRun" xml:space="preserve">
+    <value>Chạy bằng quản trị viên</value>
+  </data>
+  <data name="ScriptPage" xml:space="preserve">
+    <value>Mở trang chính thức</value>
+  </data>
+  <data name="ScriptWarningTitle" xml:space="preserve">
+    <value>Tập lệnh bên thứ ba</value>
+  </data>
+  <data name="ScriptWarningMessage" xml:space="preserve">
+    <value>{0} do {2} làm, không phải TweakHub. TweakHub tải phiên bản này một lần từ trang của tác giả, cùng tệp mà lệnh một dòng của tác giả chạy:
+
+{1}
+
+SHA-256: {3}
+
+Nếu tiếp tục, nó chạy với quyền quản trị viên sau lời nhắc UAC, và chỉ khi tệp còn khớp mã băm này. TweakHub không kiểm tra được tập lệnh làm gì, và mã băm chỉ bao tập lệnh chính: mọi thứ nó tải khi chạy đều không được kiểm tra. Nếu chưa chắc, hãy đọc trên trang chính thức trước. Cảnh báo này hiện lại mỗi khi tác giả đổi {0}.</value>
+  </data>
+  <data name="LoadingInterrupts" xml:space="preserve">
+    <value>Đang đọc cài đặt ngắt…</value>
+  </data>
+  <data name="LoadingUsb" xml:space="preserve">
+    <value>Đang lần thiết bị USB đến CPU…</value>
+  </data>
+  <data name="LoadingChecks" xml:space="preserve">
+    <value>Đang kiểm tra tinh chỉnh có hại…</value>
+  </data>
+  <data name="TabLinks" xml:space="preserve">
+    <value>Liên kết</value>
+  </data>
+  <data name="LinksDescription" xml:space="preserve">
+    <value>Kiểm tra GPU, ổ NVMe, card PCIe và thiết bị USB có chạy đủ độ rộng và tốc độ không, và gì đi qua chipset. Chỉ đọc: chuyển thiết bị sang khe hoặc cổng khác rồi nhấn Quét lại.</value>
+  </data>
+  <data name="LoadingLinks" xml:space="preserve">
+    <value>Đang đọc liên kết PCIe…</value>
+  </data>
+  <data name="PlatformTitle" xml:space="preserve">
+    <value>Nền tảng</value>
+  </data>
+  <data name="BoardLabel" xml:space="preserve">
+    <value>Bo mạch chủ</value>
+  </data>
+  <data name="CpuLabel" xml:space="preserve">
+    <value>Bộ xử lý</value>
+  </data>
+  <data name="ChipsetLabel" xml:space="preserve">
+    <value>Chipset</value>
+  </data>
+  <data name="UplinkLabel" xml:space="preserve">
+    <value>Liên kết CPU–chipset</value>
+  </data>
+  <data name="LinksTitle" xml:space="preserve">
+    <value>Thiết bị PCIe</value>
+  </data>
+  <data name="NoLinkDevices" xml:space="preserve">
+    <value>Không tìm thấy thiết bị PCIe có thông tin liên kết.</value>
+  </data>
+  <data name="LinkKindGpu" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="LinkKindNvme" xml:space="preserve">
+    <value>NVMe SSD</value>
+  </data>
+  <data name="LinkKindNetwork" xml:space="preserve">
+    <value>Mạng</value>
+  </data>
+  <data name="LinkKindOther" xml:space="preserve">
+    <value>Thiết bị PCIe</value>
+  </data>
+  <data name="LinkStatusOk" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="LinkStatusCheck" xml:space="preserve">
+    <value>Kiểm tra</value>
+  </data>
+  <data name="LinkStatusBad" xml:space="preserve">
+    <value>Mất hiệu năng</value>
+  </data>
+  <data name="LinkStatusUnknown" xml:space="preserve">
+    <value>Không đọc được</value>
+  </data>
+  <data name="AttachCpu" xml:space="preserve">
+    <value>Nối với CPU</value>
+  </data>
+  <data name="AttachChipset" xml:space="preserve">
+    <value>Nối với chipset</value>
+  </data>
+  <data name="AttachUnknown" xml:space="preserve">
+    <value>Không xác định được kết nối</value>
+  </data>
+  <data name="RootPort" xml:space="preserve">
+    <value>cổng gốc {0}</value>
+  </data>
+  <data name="LinkOk" xml:space="preserve">
+    <value>Chạy đủ làn và đủ tốc độ hỗ trợ.</value>
+  </data>
+  <data name="LinkOkChipset" xml:space="preserve">
+    <value>Chạy đủ làn và đủ tốc độ. Đi qua chipset, nơi chia sẻ một liên kết tới CPU với USB, SATA và thiết bị khác.</value>
+  </data>
+  <data name="LinkLanesMissing" xml:space="preserve">
+    <value>Chạy x{0} thay vì x{1}. Thường do khe hẹp hơn hoặc M.2 hay khe lân cận dùng chung làn: xem bảng chia làn trong sách hướng dẫn bo mạch chủ, hoặc chuyển thiết bị sang khe đủ độ rộng.</value>
+  </data>
+  <data name="LinkGpuOnChipset" xml:space="preserve">
+    <value>GPU đi qua chipset và chia sẻ liên kết tới CPU với USB, SATA và ổ khác. Chuyển sang khe x16 chính, khe gần CPU nhất.</value>
+  </data>
+  <data name="LinkGpuGenLower" xml:space="preserve">
+    <value>Liên kết ở PCIe {0} thay vì {1}. GPU hạ mức này khi rảnh: mở game hoặc ứng dụng 3D rồi nhấn Quét. Nếu vẫn vậy, khe hoặc CPU bị giới hạn ở PCIe {0}.</value>
+  </data>
+  <data name="LinkGenLower" xml:space="preserve">
+    <value>Liên kết ở PCIe {0} thay vì {1}: khe chậm hơn thiết bị. Nếu bo mạch chủ có khe PCIe {1} trống, hãy chuyển sang đó.</value>
+  </data>
+  <data name="LinkHidden" xml:space="preserve">
+    <value>Card này có switch PCIe trên bo: Windows chỉ thấy liên kết nội bộ, không đọc được liên kết thật nếu không có dữ liệu từ trình điều khiển GPU.</value>
+  </data>
+  <data name="LinkChipsetUnknown" xml:space="preserve">
+    <value>Không nhận ra chipset: không tính được băng thông dùng chung.</value>
+  </data>
+  <data name="LinkChipsetIdle" xml:space="preserve">
+    <value>Không thiết bị nhanh nào đi qua chipset.</value>
+  </data>
+  <data name="LinkChipsetOk" xml:space="preserve">
+    <value>Thiết bị nhanh trên chipset: {0}, tối đa {1:0.#} GB/s. Liên kết {3} ({2:0.#} GB/s) là đủ.</value>
+  </data>
+  <data name="LinkChipsetShared" xml:space="preserve">
+    <value>Thiết bị nhanh trên chipset: {0}, cộng lại tối đa {1:0.#} GB/s, hơn liên kết {3} tới CPU ({2:0.#} GB/s). Khi dùng cùng lúc, ví dụ sao chép giữa hai SSD, chúng chia băng thông. Đây là băng thông lý thuyết, không phải lưu lượng đo được.</value>
+  </data>
+  <data name="UsbTitle" xml:space="preserve">
+    <value>Thiết bị USB</value>
+  </data>
+  <data name="UsbKindHub" xml:space="preserve">
+    <value>Hub</value>
+  </data>
+  <data name="UsbKindStorage" xml:space="preserve">
+    <value>Lưu trữ</value>
+  </data>
+  <data name="UsbKindVideo" xml:space="preserve">
+    <value>Máy ảnh</value>
+  </data>
+  <data name="UsbKindInput" xml:space="preserve">
+    <value>Nhập liệu</value>
+  </data>
+  <data name="UsbKindAudio" xml:space="preserve">
+    <value>Âm thanh</value>
+  </data>
+  <data name="UsbKindOther" xml:space="preserve">
+    <value>Thiết bị USB</value>
+  </data>
+  <data name="LinkUsbSlowPort" xml:space="preserve">
+    <value>Hỗ trợ USB 3 nhưng đang chạy ở USB 2 (480 Mb/s). Cắm vào cổng USB 3 (thường màu xanh hoặc ghi SS) bằng cáp USB 3, không qua hub USB 2, rồi nhấn Quét.</value>
+  </data>
+  <data name="LinkUsbInputHub" xml:space="preserve">
+    <value>Đi qua {0} hub. Với chuột hay bàn phím, cổng trên PC tốt hơn: không chia hub với thiết bị khác.</value>
+  </data>
+  <data name="LinkUsbSharedHub" xml:space="preserve">
+    <value>Dùng chung hub với {0}: mọi thứ sau hub đi qua một liên kết tới PC, nên dùng cùng lúc sẽ chia băng thông. Cắm thẳng một thiết bị vào PC.</value>
+  </data>
+  <data name="LinkUsbOk" xml:space="preserve">
+    <value>Đang chạy đúng tốc độ hỗ trợ.</value>
+  </data>
+  <data name="LinkUsbUnknown" xml:space="preserve">
+    <value>Hub không báo tốc độ của cổng này.</value>
+  </data>
+  <data name="SourceCpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="SourceChipset" xml:space="preserve">
+    <value>Chipset</value>
+  </data>
+  <data name="M2Label" xml:space="preserve">
+    <value>Khe M.2</value>
+  </data>
+  <data name="SlotsLabel" xml:space="preserve">
+    <value>Khe PCIe</value>
+  </data>
+  <data name="SharingLabel" xml:space="preserve">
+    <value>Chia làn</value>
+  </data>
+  <data name="SharingNone" xml:space="preserve">
+    <value>Không có cho các khe này</value>
+  </data>
+  <data name="SharingDisables" xml:space="preserve">
+    <value>{0} đang dùng: {1} bị tắt</value>
+  </data>
+  <data name="SharingLanes" xml:space="preserve">
+    <value>{0} đang dùng: {1} chạy x{2}</value>
+  </data>
+  <data name="BoardNotListed" xml:space="preserve">
+    <value>Bo mạch chủ này chưa có trong danh sách của TweakHub: lời khuyên chỉ mang tính chung.</value>
+  </data>
+  <data name="HintSharing" xml:space="preserve">
+    <value>Trên bo mạch chủ này: {0}.</value>
+  </data>
+  <data name="HintFasterM2" xml:space="preserve">
+    <value>Khe M.2 đến PCIe {0} trên bo mạch chủ này: {1}.</value>
+  </data>
+  <data name="HintCpuM2" xml:space="preserve">
+    <value>Khe M.2 nối thẳng CPU trên bo mạch chủ này: {0}. Ít nhất một khe có vẻ trống: đó là chỗ tốt nhất cho ổ hệ thống hoặc ổ game.</value>
+  </data>
+  <data name="HintSlotGen" xml:space="preserve">
+    <value>Khe chính trên bo mạch chủ này ({0}) chạy tối đa PCIe {1}.</value>
+  </data>
+  <data name="LinkSlotLimit" xml:space="preserve">
+    <value>Khe chạy tối đa PCIe {0}: thiết bị đã ở mức cao nhất bo mạch chủ cho phép.</value>
+  </data>
+  <data name="LinkSlotLanes" xml:space="preserve">
+    <value>Bo mạch chủ này nối khe M.2 với x{0} làn: ổ chạy theo khả năng của khe, không phải tốc độ tối đa của ổ.</value>
+  </data>
+  <data name="HintWiderM2" xml:space="preserve">
+    <value>Khe M.2 có x{0} làn trên bo mạch chủ này: {1}.</value>
+  </data>
+  <data name="AdviceUnknown" xml:space="preserve">
+    <value>Chưa đánh giá — giữ bật</value>
+  </data>
+  <data name="RuleUnknown" xml:space="preserve">
+    <value>Không có khuyến nghị tắt đã kiểm chứng cho thiết bị này. Thiết bị đang chạy hay bus không có thiết bị con không phải bằng chứng lãng phí CPU; giữ bật trừ khi bạn biết chức năng của nó.</value>
+  </data>
+  <data name="RuleUnknownBreaks" xml:space="preserve">
+    <value>Thiết bị và mọi chức năng phụ thuộc. Chưa rõ tác động chính xác; kiểm tra trình điều khiển và thiết bị đang nối trước.</value>
+  </data>
+  <data name="RuleUsbHub" xml:space="preserve">
+    <value>Hub USB, gồm cả hub bên trong bo mạch chủ. Giữ bật: kết nối USB bên trong có thể phục vụ RGB, bộ điều khiển quạt, Bluetooth hoặc cổng thùng máy.</value>
+  </data>
+  <data name="RuleUsbHubBreaks" xml:space="preserve">
+    <value>Mọi thiết bị dưới hub này, có thể gồm chuột/bàn phím, điều khiển đèn, điều khiển tản nhiệt hoặc ngoại vi bên trong. Đừng tắt để giảm độ trễ.</value>
+  </data>
+  <data name="LinkUsbHub" xml:space="preserve">
+    <value>Hub USB (có thể ở bên trong). Hub USB 3 cũng có một hub USB 2 đi kèm: riêng 480 Mb/s không chứng minh kết nối chậm. Tên hub không cho biết thiết bị RGB/quạt phía dưới.</value>
+  </data>
+  <data name="CheckPreviewReads" xml:space="preserve">
+    <value>Đọc</value>
+  </data>
+  <data name="CheckPreviewRepair" xml:space="preserve">
+    <value>Bản sửa chạy</value>
+  </data>
+  <data name="CheckPreviewTooltip" xml:space="preserve">
+    <value>Hiện mục này đọc gì và Sửa đổi gì</value>
+  </data>
+  <data name="DisableUnused" xml:space="preserve">
+    <value>Tắt thiết bị không dùng</value>
+  </data>
+  <data name="DisableUnusedHint" xml:space="preserve">
+    <value>Tìm thiết bị PC này không dùng và tắt mục bạn đánh dấu, chỉ với một lời nhắc quản trị viên. "Bật lại tất cả" sẽ bật lại.</value>
+  </data>
+  <data name="UnusedNone" xml:space="preserve">
+    <value>Không tìm thấy thiết bị không dùng: không có gì để tắt.</value>
+  </data>
+  <data name="UnusedMessage" xml:space="preserve">
+    <value>Các thiết bị này không được dùng trên PC này. Bỏ đánh dấu mục muốn giữ. Có thể bật lại bất cứ lúc nào bằng "Bật lại tất cả". Card mạng không được đánh dấu sẵn: chỉ đánh dấu nếu bạn không bao giờ dùng (ví dụ Wi-Fi trên máy bàn luôn cắm dây).</value>
+  </data>
+  <data name="UnusedFailed" xml:space="preserve">
+    <value>Không tắt được các thiết bị này:
+{0}</value>
+  </data>
+  <data name="UnusedAlways" xml:space="preserve">
+    <value>không bao giờ cần trên PC thường</value>
+  </data>
+  <data name="UnusedTunnel" xml:space="preserve">
+    <value>đường hầm IPv6 cũ, hiếm khi dùng</value>
+  </data>
+  <data name="UnusedRemoteDesktop" xml:space="preserve">
+    <value>Remote Desktop đang tắt</value>
+  </data>
+  <data name="UnusedVpn" xml:space="preserve">
+    <value>không thiết lập kết nối VPN hay PPPoE nào của Windows</value>
+  </data>
+  <data name="UnusedNic" xml:space="preserve">
+    <value>card mạng không có liên kết; card khác đang kết nối</value>
+  </data>
+  <data name="UnusedNicSlower" xml:space="preserve"><value>Đang kết nối, nhưng {0} nhanh hơn: khi có hai kết nối, Windows có thể gửi game qua kết nối chậm hơn.</value></data>
+  <data name="UnusedGpuAudio" xml:space="preserve"><value>Âm thanh HDMI/DisplayPort của card đồ họa, không phải thiết bị phát hay ghi mặc định. Giữ nếu bạn dùng loa màn hình.</value></data>
+  <data name="UnusedOnboardAudio" xml:space="preserve"><value>Card âm thanh tích hợp không phải thiết bị phát hay ghi mặc định. Giữ nếu bạn cắm gì vào giắc âm thanh của PC.</value></data>
+  <data name="TabDrivers" xml:space="preserve">
+    <value>Trình điều khiển</value>
+  </data>
+  <data name="DriversTitle" xml:space="preserve">
+    <value>Phiên bản trình điều khiển cũ</value>
+  </data>
+  <data name="DriversDescription" xml:space="preserve">
+    <value>Tìm gói trình điều khiển bên thứ ba cũ đã bị phiên bản mới thay thế và không thiết bị nào dùng. Mỗi gói được xuất sao lưu trước khi Windows xóa, và khôi phục được bên dưới. Trình điều khiển đang dùng, VPN, máy ảo và trình điều khiển lọc không bao giờ được đề xuất. Quét cần quyền quản trị viên.</value>
+  </data>
+  <data name="DriversScan" xml:space="preserve">
+    <value>Quét kho trình điều khiển</value>
+  </data>
+  <data name="DriversScanning" xml:space="preserve">
+    <value>Đang đọc kho trình điều khiển…</value>
+  </data>
+  <data name="DriversScanned" xml:space="preserve">
+    <value>{0} gói bên thứ ba, {1} phiên bản cũ có thể xóa.</value>
+  </data>
+  <data name="DriversNone" xml:space="preserve">
+    <value>{0} gói bên thứ ba: không có phiên bản cũ cần xóa.</value>
+  </data>
+  <data name="DriversRemove" xml:space="preserve">
+    <value>Xóa phiên bản cũ</value>
+  </data>
+  <data name="DriversRemoveMessage" xml:space="preserve">
+    <value>Bỏ đánh dấu gói muốn giữ. Mỗi gói được sao lưu trước; Windows từ chối xóa gói mà thiết bị còn dùng.</value>
+  </data>
+  <data name="DriversRemoving" xml:space="preserve">
+    <value>Đang sao lưu và xóa…</value>
+  </data>
+  <data name="DriversRemoved" xml:space="preserve">
+    <value>Đã xóa {0} gói. Bản sao lưu được liệt kê bên dưới.</value>
+  </data>
+  <data name="DriversFailed" xml:space="preserve">
+    <value>Các gói này được giữ lại:
+{0}</value>
+  </data>
+  <data name="DriversBackups" xml:space="preserve">
+    <value>Bản sao lưu trình điều khiển đã xóa</value>
+  </data>
+  <data name="DriversNoBackups" xml:space="preserve">
+    <value>Không có trình điều khiển đã xóa.</value>
+  </data>
+  <data name="DriversRestore" xml:space="preserve">
+    <value>Khôi phục</value>
+  </data>
+  <data name="DriversRestoreConfirm" xml:space="preserve">
+    <value>Thêm {0} trở lại kho trình điều khiển Windows? Bản sao lưu bị xóa sau khi khôi phục.</value>
+  </data>
+  <data name="DriversColumnProvider" xml:space="preserve">
+    <value>Nhà cung cấp</value>
+  </data>
+  <data name="DriversColumnVersion" xml:space="preserve">
+    <value>Phiên bản</value>
+  </data>
+  <data name="DriversColumnNewer" xml:space="preserve">
+    <value>Phiên bản mới hơn</value>
+  </data>
+  <data name="DriversColumnDate" xml:space="preserve">
+    <value>Ngày</value>
+  </data>
+  <data name="UnusedVpnOtherUser" xml:space="preserve">
+    <value>bạn không có kết nối VPN hay PPPoE, nhưng người dùng khác có ({0}): giữ bật nếu họ dùng</value>
+  </data>
+  <data name="UnusedVpnUnchecked" xml:space="preserve">
+    <value>bạn không có kết nối VPN hay PPPoE; không kiểm tra được kết nối của {0} (chạy TweakHub bằng quản trị viên để đọc)</value>
+  </data>
+  <data name="RemoveGhosts" xml:space="preserve">
+    <value>Xóa thiết bị ma</value>
+  </data>
+  <data name="RemoveGhostsHint" xml:space="preserve">
+    <value>Xóa thiết bị đã cài nhưng không còn kết nối (hiện là không có mặt). Thiết bị đang có mặt không bao giờ bị động đến.</value>
+  </data>
+  <data name="RemoveGhostsMessage" xml:space="preserve">
+    <value>{0} thiết bị đã cài nhưng không kết nối. Mục được đánh dấu sẽ bị xóa khỏi Windows. Thiết bị dùng gần đây được ẩn mặc định và không bao giờ bị xóa khi đang ẩn. Thiết bị phần mềm (ROOT, SWD, SW, UMB, HTREE) được liệt kê nhưng không đánh dấu: một số được ẩn có chủ đích và vẫn cần.
+
+Không hoàn tác việc xóa được từ TweakHub. Thiết bị đã xóa chỉ trở lại khi Windows phát hiện lại, ví dụ khi bạn cắm lại; cài đặt của nó (như cổng COM cố định hay cài đặt mạng) có thể mất.</value>
+  </data>
+  <data name="RemoveGhostsDone" xml:space="preserve">
+    <value>Đã xóa {0} trong {1} thiết bị.</value>
+  </data>
+  <data name="RemoveGhostsNotRemoved" xml:space="preserve">
+    <value>Chưa xóa (đã kết nối lại, hoặc Windows từ chối):
+{0}</value>
+  </data>
+  <data name="RemoveGhostsNone" xml:space="preserve">
+    <value>Không có thiết bị nào đã cài mà đang ngắt kết nối.</value>
+  </data>
+  <data name="RemoveGhostsConfirm" xml:space="preserve">
+    <value>Xóa {0} thiết bị khỏi Windows? Không hoàn tác được từ TweakHub.</value>
+  </data>
+  <data name="GhostHideRecent" xml:space="preserve">
+    <value>Ẩn thiết bị dùng trong</value>
+  </data>
+  <data name="GhostHideRecentDays" xml:space="preserve">
+    <value>ngày gần đây</value>
+  </data>
+  <data name="GhostLastUsedUnknown" xml:space="preserve">
+    <value>Không rõ</value>
+  </data>
+  <data name="GhostLastUsedUnknownHint" xml:space="preserve">
+    <value>Windows không ghi ngày cho thiết bị này</value>
+  </data>
+  <data name="GhostColumnDevice" xml:space="preserve">
+    <value>Thiết bị</value>
+  </data>
+  <data name="GhostColumnLastUsed" xml:space="preserve">
+    <value>Dùng lần cuối</value>
+  </data>
+  <data name="GhostToday" xml:space="preserve">
+    <value>Hôm nay</value>
+  </data>
+  <data name="GhostYesterday" xml:space="preserve">
+    <value>Hôm qua</value>
+  </data>
+  <data name="GhostDaysAgo" xml:space="preserve">
+    <value>{0} ngày trước</value>
+  </data>
+  <data name="GhostSelected" xml:space="preserve">
+    <value>Đã chọn {0} trong {1}</value>
+  </data>
+  <data name="GhostRemoveButton" xml:space="preserve">
+    <value>Xóa {0}</value>
+  </data>
+  <data name="GhostUnnamed" xml:space="preserve">
+    <value>Thiết bị không tên</value>
+  </data>
+  <data name="GhostSelectAll" xml:space="preserve">
+    <value>Chọn tất cả</value>
+  </data>
+  <data name="GhostSelectNone" xml:space="preserve">
+    <value>Bỏ chọn tất cả</value>
+  </data>
+  <data name="GhostColumnInstalled" xml:space="preserve">
+    <value>Đã cài</value>
+  </data>
+  <data name="MissingDrivers" xml:space="preserve"><value>Thiếu trình điều khiển</value></data>
+  <data name="DriverOemHint" xml:space="preserve"><value>Mã 28 cho biết thiếu trình điều khiển. Với firmware, BIOS và trình điều khiển khởi động quan trọng, dùng trang hỗ trợ đúng model PC hoặc bo mạch chủ.</value></data>
+  <data name="SearchWindowsDrivers" xml:space="preserve"><value>Tìm trình điều khiển trên Windows Update</value></data>
+  <data name="WindowsCode" xml:space="preserve"><value>Mã Windows</value></data>
+  <data name="NoDeviceProblems" xml:space="preserve"><value>Không thấy vấn đề thiết bị.</value></data>
+  <data name="DriverSearchFound" xml:space="preserve"><value>Ứng viên khớp với thiết bị đã chọn</value></data>
+  <data name="DriverSearchNone" xml:space="preserve"><value>Không có ứng viên khớp.</value></data>
+  <data name="DriverSearchUnavailable" xml:space="preserve"><value>Không tìm được trình điều khiển</value></data>
+  <data name="DriverSearchPolicy" xml:space="preserve"><value>Chính sách Windows Update chặn truy cập</value></data>
+  <data name="BoosterExternal" xml:space="preserve"><value>Mở website chính thức? Sản phẩm bên ngoài này có kèm ưu đãi quảng cáo.</value></data>
+  <data name="DriverInventoryUnavailable" xml:space="preserve"><value>Không có danh sách WinGet.</value></data>
+  <data name="DriverInstallUnverified" xml:space="preserve"><value>Không xác minh được việc cài đặt.</value></data>
+  <data name="DriverOpenManually" xml:space="preserve"><value>Mở {0} từ Start hoặc thư mục cài đặt. Không tìm thấy trình khởi chạy đã đăng ký duy nhất.</value></data>
+  <data name="UsbTopologyTitle" xml:space="preserve"><value>Sơ đồ USB</value></data>
+  <data name="UsbExport" xml:space="preserve"><value>Xuất chẩn đoán USB</value></data>
+  <data name="UsbControllerCountLabel" xml:space="preserve"><value>Bộ điều khiển USB của Windows</value></data>
+  <data name="UsbTopologySummary" xml:space="preserve"><value>Mỗi ô là một đầu nối: hai nửa USB 2 và USB 3 được ghép khi trình điều khiển hub báo. Việc nối vào CPU hay chipset được suy ra từ dữ liệu thiết bị PCI; vị trí theo khai báo của bo mạch chủ.</value></data>
+  <data name="UsbSelectionHint" xml:space="preserve"><value>Chọn một thiết bị để xem tốc độ thỏa thuận và trạng thái liên kết.</value></data>
+  <data name="CompanionPorts" xml:space="preserve"><value>Cổng {0} + {1}</value></data>
+  <data name="UsbDeclaredLocation" xml:space="preserve"><value>Vị trí do bo mạch chủ khai báo: {0}</value></data>
+  <data name="UsbPortInternal" xml:space="preserve"><value>Cổng trong (người dùng không cắm được)</value></data>
+  <data name="UsbTypeC" xml:space="preserve"><value>Đầu nối USB-C</value></data>
+  <data name="UsbPanelBack" xml:space="preserve"><value>sau</value></data>
+  <data name="UsbPanelFront" xml:space="preserve"><value>trước</value></data>
+  <data name="UsbPanelTop" xml:space="preserve"><value>trên</value></data>
+  <data name="UsbPanelBottom" xml:space="preserve"><value>dưới</value></data>
+  <data name="UsbPanelLeft" xml:space="preserve"><value>trái</value></data>
+  <data name="UsbPanelRight" xml:space="preserve"><value>phải</value></data>
+  <data name="UsbDeclaredPolling" xml:space="preserve"><value>Tần số khai báo: {0} Hz (khoảng {1} µs, từ mô tả thiết bị, không phải đo)</value></data>
+  <data name="UsbAudioVideo" xml:space="preserve"><value>Thiết bị âm thanh/video (theo lớp thiết bị Windows)</value></data>
+  <data name="UsbMaxPower" xml:space="preserve"><value>Dòng tối đa yêu cầu: {0} mA (do thiết bị khai báo, không phải mức tiêu thụ)</value></data>
+  <data name="UsbRecommended" xml:space="preserve"><value>Đề xuất</value></data>
+  <data name="UsbRecommendedReason" xml:space="preserve"><value>Cổng trống được đề xuất. {0}; {1} thiết bị âm thanh/video trên cùng bộ điều khiển. Liên kết là suy đoán: không hứa giảm độ trễ.</value></data>
+  <data name="UsbTreeView" xml:space="preserve"><value>Dạng cây</value></data>
+  <data name="UsbAllPorts" xml:space="preserve"><value>Hiện mọi cổng</value></data>
+  <data name="UsbBehindHub" xml:space="preserve"><value>Sau một hub</value></data>
+  <data name="UsbInferredShort" xml:space="preserve"><value>{0} (suy đoán)</value></data>
+  <data name="UsbInternalShort" xml:space="preserve"><value>Bên trong</value></data>
+  <data name="UsbLocationShort" xml:space="preserve"><value>{0} (khai báo)</value></data>
+  <data name="UsbPollingShort" xml:space="preserve"><value>khai báo {0} Hz</value></data>
+  <data name="UsbAudioVideoShort" xml:space="preserve"><value>Âm thanh/video</value></data>
+  <data name="UsbMaxPowerShort" xml:space="preserve"><value>tối đa {0} mA</value></data>
+  <data name="UsbHighlightRecommended" xml:space="preserve"><value>Tô sáng cổng đề xuất</value></data>
+  <data name="LogicalPort" xml:space="preserve"><value>Cổng logic {0}</value></data>
+  <data name="EmptyPort" xml:space="preserve"><value>Trống</value></data>
+  <data name="UnknownUsbPath" xml:space="preserve"><value>Không có thiết bị cha</value></data>
+  <data name="UsbInferredAttachment" xml:space="preserve"><value>{0} (suy ra từ dữ liệu thiết bị PCI)</value></data>
+  <data name="UsbIdentify" xml:space="preserve"><value>Nhận diện đầu nối</value></data>
+  <data name="UsbCancelIdentify" xml:space="preserve"><value>Hủy nhận diện</value></data>
+  <data name="UsbConnectorName" xml:space="preserve"><value>Tên đầu nối</value></data>
+  <data name="UsbConfirmConnector" xml:space="preserve"><value>Xác nhận đầu nối</value></data>
+  <data name="UsbForgetConnector" xml:space="preserve"><value>Xóa tên</value></data>
+  <data name="UsbMappingHint" xml:space="preserve"><value>Nhận diện một đầu nối vật lý, hoặc chọn cổng logic bạn đã lần ra. USB 2 và USB 3 có thể hiện thành các cổng logic riêng.</value></data>
+  <data name="UsbConnectOne" xml:space="preserve"><value>Cắm một thiết bị vào đầu nối và chờ quét, hoặc chọn Quét. Nếu nhiều cổng thay đổi, rút thiết bị thử và làm lại.</value></data>
+  <data name="UsbConnectorDetected" xml:space="preserve"><value>Phát hiện {0} · {1}. Đặt tên đầu nối vật lý để xác nhận.</value></data>
+  <data name="UsbConnectorNameRequired" xml:space="preserve"><value>Nhập tên đầu nối.</value></data>
+  <data name="UsbConnectorConfirmed" xml:space="preserve"><value>Đã lưu đầu nối trên PC này.</value></data>
+  <data name="UsbConnectorForgotten" xml:space="preserve"><value>Đã xóa tên đầu nối.</value></data>
+  <data name="UsbPortError" xml:space="preserve"><value>Lỗi kết nối</value></data>
+  <data name="DriverProblemsTab" xml:space="preserve"><value>Sự cố thiết bị</value></data>
+  <data name="DriverStoreTab" xml:space="preserve"><value>Kho trình điều khiển</value></data>
+  <data name="DriverHardwareIds" xml:space="preserve"><value>ID phần cứng</value></data>
+  <data name="DriverStatusColumn" xml:space="preserve"><value>Trạng thái</value></data>
+  <data name="DriverOpenTool" xml:space="preserve"><value>Mở</value></data>
+  <data name="DriverInstallAndOpen" xml:space="preserve"><value>Cài đặt và mở</value></data>
+  <data name="PresetStandard" xml:space="preserve"><value>Tiêu chuẩn</value></data>
+  <data name="PresetGaming" xml:space="preserve"><value>Chơi game</value></data>
+  <data name="PresetLabel" xml:space="preserve"><value>Thiết lập tắt</value></data>
+  <data name="PresetHint" xml:space="preserve"><value>Tiêu chuẩn chỉ đề xuất thiết bị rõ ràng không dùng. Chơi game đề xuất thêm card mạng không cắm cáp và chức năng âm thanh bạn không dùng.</value></data>
+  <data name="UndoLast" xml:space="preserve"><value>Hoàn tác lần tắt gần nhất</value></data>
+  <data name="UndoLastHint" xml:space="preserve"><value>Bật lại những gì lần chạy "Tắt thiết bị không dùng" gần nhất đã tắt, kể cả khi nó dừng giữa chừng hoặc trước khi khởi động lại.</value></data>
+  <data name="UndoLastConfirm" xml:space="preserve"><value>Bật lại các thiết bị mà lần tắt gần nhất đã tắt?</value></data>
+  <data name="PlanExcludedState" xml:space="preserve"><value>Không ở trạng thái hoạt động.</value></data>
+  <data name="PlanExcludedAvoid" xml:space="preserve"><value>Không khuyến nghị tắt.</value></data>
+  <data name="PlanExcludedClass" xml:space="preserve"><value>Lớp thiết bị lõi: không bao giờ đề xuất.</value></data>
+  <data name="PlanExcludedProtected" xml:space="preserve"><value>Lưu trữ, nhập liệu, kết nối mạng hoặc âm thanh đã chọn phụ thuộc vào nó.</value></data>
+  <data name="CautionRemoteSession" xml:space="preserve"><value>Bạn đang trong phiên Remote Desktop: tắt mục này có thể làm đứt phiên.</value></data>
+  <data name="CautionNicBound" xml:space="preserve"><value>Một switch ảo hoặc bridge đang dùng card này (Hyper-V, máy ảo).</value></data>
+  <data name="CautionCable" xml:space="preserve"><value>Cáp cắm sau sẽ không hoạt động cho đến khi bạn bật lại card.</value></data>
+  <data name="PlanExcludedAudioDefault" xml:space="preserve"><value>Một mặc định đang hoạt động của Windows dùng thiết bị âm thanh này. Đổi mặc định trong cài đặt Âm thanh của Windows để thiết bị đủ điều kiện.</value></data>
+  <data name="OpenSoundSettings" xml:space="preserve"><value>Mở cài đặt Âm thanh Windows</value></data>
+  <data name="SoundEnhancementsHint" xml:space="preserve"><value>Để tắt tăng cường âm thanh khi có, chọn đầu ra hoặc micro trong cài đặt Âm thanh Windows. Việc này có thể ảnh hưởng khử tiếng vọng và giảm ồn.</value></data>
+  <data name="AudioPairTitle" xml:space="preserve"><value>Âm thanh bạn giữ lại</value></data>
+  <data name="AudioPairMessage" xml:space="preserve"><value>Chọn thiết bị phát và micro bạn dùng. Chức năng âm thanh không phục vụ cái nào có thể được tắt.</value></data>
+  <data name="AudioPairOutput" xml:space="preserve"><value>Phát</value></data>
+  <data name="AudioPairMic" xml:space="preserve"><value>Ghi âm</value></data>
+  <data name="AudioPairNone" xml:space="preserve"><value>không có</value></data>
+  <data name="AudioPairUnknown" xml:space="preserve"><value>Windows không báo được thiết bị âm thanh, nên không chức năng âm thanh nào bị động đến.</value></data>
+  <data name="AudioPairConfirm" xml:space="preserve"><value>Xác nhận</value></data>
+  <data name="AudioPairSkip" xml:space="preserve"><value>Bỏ qua âm thanh</value></data>
+  <data name="BusIntegrated" xml:space="preserve"><value>Tích hợp</value></data>
+  <data name="UnusedHeader" xml:space="preserve"><value>Thiết lập {0} · Phát: {1} · Ghi âm: {2}</value></data>
+  <data name="UnusedAudioSkipped" xml:space="preserve"><value>Đã bỏ qua âm thanh: không chức năng âm thanh nào bị động đến.</value></data>
+  <data name="UnusedRecommended" xml:space="preserve"><value>Đề xuất ({0})</value></data>
+  <data name="UnusedReview" xml:space="preserve"><value>Cần xem lại ({0})</value></data>
+  <data name="UnusedChangeAudio" xml:space="preserve"><value>Đổi âm thanh</value></data>
+  <data name="UnusedDisableSelected" xml:space="preserve"><value>Tắt mục đã chọn ({0})</value></data>
+  <data name="OutcomeChanged" xml:space="preserve"><value>Xong ({0}):</value></data>
+  <data name="OutcomeRestart" xml:space="preserve"><value>Xong, cần khởi động lại ({0}):</value></data>
+  <data name="OutcomeSkipped" xml:space="preserve"><value>Đã bỏ qua ({0}):</value></data>
+  <data name="OutcomeFailed" xml:space="preserve"><value>Thất bại ({0}):</value></data>
+  <data name="OutcomeInterrupted" xml:space="preserve"><value>Chưa đến lượt, không rõ trạng thái ({0}):</value></data>
+  <data name="OutcomePending" xml:space="preserve"><value>Sẽ thử lại khi thiết bị trở lại ({0}):</value></data>
+  <data name="OutcomeAlready" xml:space="preserve"><value>đã tắt sẵn</value></data>
+  <data name="OutcomeStateChanged" xml:space="preserve"><value>trạng thái đã đổi kể từ lần xem trước</value></data>
+  <data name="OperationNotRun" xml:space="preserve"><value>Không thay đổi gì: {0}</value></data>
+  <data name="RestartNotice" xml:space="preserve"><value>Khởi động lại Windows để hoàn tất thay đổi cho: {0}</value></data>
+  <data name="VerifyOk" xml:space="preserve"><value>Sau khi khởi động lại, thay đổi thiết bị gần nhất đã có hiệu lực.</value></data>
+  <data name="VerifyBad" xml:space="preserve"><value>Sau khi khởi động lại, các thiết bị này không như mong đợi: {0}</value></data>
+  <data name="CheckDiagnosticServices" xml:space="preserve"><value>Dịch vụ chẩn đoán</value></data>
+  <data name="CheckDiagnosticServicesExplain" xml:space="preserve"><value>Dịch vụ chẩn đoán bị tắt có thể khiến Windows không khắc phục được sự cố thiết bị hay mạng.</value></data>
+  <data name="CheckSystemEventLogging" xml:space="preserve"><value>Ghi nhật ký sự kiện hệ thống</value></data>
+  <data name="CheckSystemEventLoggingExplain" xml:space="preserve"><value>Phiên nhật ký sự kiện bị tắt có thể để lại khoảng trống trong bản ghi dùng để chẩn đoán lỗi hoặc điều tra sự cố.</value></data>
+  <data name="InventoryStorage" xml:space="preserve"><value>Ổ hệ thống</value></data>
+  <data name="InventoryGraphics" xml:space="preserve"><value>Đồ họa</value></data>
+  <data name="InventoryApps" xml:space="preserve"><value>Ứng dụng Windows</value></data>
+  <data name="InventoryRefresh" xml:space="preserve"><value>Quét</value></data>
+  <data name="InventoryCompress" xml:space="preserve"><value>Nén Windows</value></data>
+  <data name="InventoryDecompress" xml:space="preserve"><value>Giải nén Windows</value></data>
+  <data name="InventoryProvisioned" xml:space="preserve"><value>Ứng dụng chuẩn bị cho người dùng mới</value></data>
+  <data name="InventorySelectedApp" xml:space="preserve"><value>Mở cài đặt ứng dụng đã chọn</value></data>
+  <data name="InventoryCurrentUser" xml:space="preserve"><value>Ứng dụng của người dùng hiện tại</value></data>
+  <data name="InventoryReport" xml:space="preserve"><value>Kết quả quét</value></data>
+  <data name="InventoryStorageDescription" xml:space="preserve"><value>Kiểm tra CompactOS, dung lượng trống, thông báo TRIM và bộ nhớ dành riêng trên ổ Windows. Quét đầy đủ cần quyền quản trị viên.</value></data>
+  <data name="InventoryGraphicsDescription" xml:space="preserve"><value>Xem card đồ họa Windows phát hiện. Trong cài đặt Đồ họa, chọn một ứng dụng để chọn GPU hoặc chỉnh tối ưu cho chế độ cửa sổ.</value></data>
+  <data name="InventoryAppsDescription" xml:space="preserve"><value>Quản lý ứng dụng đóng gói của tài khoản bạn. Giữ Ctrl hoặc Shift để chọn nhiều ứng dụng được hỗ trợ. Ứng dụng được cấp sẵn hiển thị riêng.</value></data>
+  <data name="InventoryGraphicsSettings" xml:space="preserve"><value>Mở cài đặt đồ họa Windows</value></data>
+  <data name="InventoryAppsSettings" xml:space="preserve"><value>Mở ứng dụng đã cài</value></data>
+  <data name="InventoryProvisionedHint" xml:space="preserve"><value>Chọn nút phía trên để quét các gói chuẩn bị cho tài khoản mới. Lượt quét này cần quyền quản trị viên.</value></data>
+  <data name="InventoryEmpty" xml:space="preserve"><value>Không tìm thấy mục nào.</value></data>
+  <data name="InventoryDiskSpace" xml:space="preserve"><value>{0}  ·  còn {1:N1} GiB trong {2:N1} GiB</value></data>
+  <data name="InventoryTrim" xml:space="preserve"><value>Chính sách thông báo TRIM</value></data>
+  <data name="InventoryReserved" xml:space="preserve"><value>Bộ nhớ dành riêng</value></data>
+  <data name="InventoryCompressConfirm" xml:space="preserve"><value>Bật CompactOS để tiết kiệm dung lượng bằng cách nén tệp hệ thống Windows. Thao tác có thể mất thời gian.</value></data>
+  <data name="InventoryDecompressConfirm" xml:space="preserve"><value>Tắt CompactOS để giải nén tệp hệ thống Windows. Đảm bảo ổ hệ thống còn đủ dung lượng.</value></data>
+  <data name="InventoryAppProtected" xml:space="preserve"><value>Được bảo vệ</value></data>
+  <data name="InventoryAppScope" xml:space="preserve"><value>Gỡ cài đặt trong cài đặt Windows ảnh hưởng tài khoản này. Cài lại tùy nguồn gói, như Microsoft Store hoặc tổ chức của bạn.</value></data>
+  <data name="InventoryLoading" xml:space="preserve"><value>Đang đọc cấu hình Windows…</value></data>
+  <data name="InventoryAppReady" xml:space="preserve"><value>Hỗ trợ gỡ bỏ</value></data>
+  <data name="InventoryAppUseSettings" xml:space="preserve"><value>Quản lý trong Cài đặt Windows</value></data>
+  <data name="InventoryAppLocalAvailable" xml:space="preserve"><value>Chưa cài · Khôi phục được tại máy</value></data>
+  <data name="InventoryAppStoreAvailable" xml:space="preserve"><value>Chưa cài · Xem Microsoft Store</value></data>
+  <data name="InventoryAppRemove" xml:space="preserve"><value>Gỡ ứng dụng đã chọn</value></data>
+  <data name="InventoryAppRemoveConfirm" xml:space="preserve"><value>Gỡ các ứng dụng này khỏi {0}? Dữ liệu ứng dụng trên máy có thể mất.
+
+{1}</value></data>
+  <data name="InventoryAppRestore" xml:space="preserve"><value>Khôi phục ứng dụng tại máy</value></data>
+  <data name="InventoryAppStore" xml:space="preserve"><value>Mở trong Microsoft Store</value></data>
+  <data name="InventoryAppRemoved" xml:space="preserve"><value>Đã gỡ</value></data>
+  <data name="InventoryAppRestored" xml:space="preserve"><value>Đã khôi phục</value></data>
+  <data name="InventoryAppNotCompleted" xml:space="preserve"><value>Không hoàn tất được thay đổi</value></data>
+  <data name="InventoryAppImpactNews" xml:space="preserve"><value>Bạn mất quyền dùng ứng dụng MSN News và bảng tin của nó.</value></data>
+  <data name="InventoryAppImpactWeather" xml:space="preserve"><value>Bạn mất dự báo thời tiết và vị trí đã lưu trong ứng dụng MSN Weather.</value></data>
+  <data name="InventoryAppImpactSolitaire" xml:space="preserve"><value>Bạn mất quyền chơi game và thử thách trong bộ sưu tập này.</value></data>
+  <data name="InventoryAppImpactFeedback" xml:space="preserve"><value>Bạn mất ứng dụng gửi và theo dõi phản hồi Windows.</value></data>
+  <data name="InventoryAppReinstallHint" xml:space="preserve"><value>Bạn cài lại được các ứng dụng này từ Microsoft Store bằng danh sách ứng dụng trong TweakHub.</value></data>
+</root>

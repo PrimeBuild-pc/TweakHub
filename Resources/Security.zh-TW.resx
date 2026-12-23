@@ -1,0 +1,1777 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TabOverview" xml:space="preserve">
+    <value>概覽</value>
+  </data>
+  <data name="TabDefender" xml:space="preserve">
+    <value>Microsoft Defender</value>
+  </data>
+  <data name="TabFileAnalysis" xml:space="preserve">
+    <value>檔案分析</value>
+  </data>
+  <data name="TabTools" xml:space="preserve">
+    <value>工具與資源</value>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>重新整理</value>
+  </data>
+  <data name="LoadFailed" xml:space="preserve">
+    <value>無法讀取安全狀態：{0}</value>
+  </data>
+  <data name="ScoreTitle" xml:space="preserve">
+    <value>安全評分</value>
+  </data>
+  <data name="ScoreGood" xml:space="preserve">
+    <value>防護良好</value>
+  </data>
+  <data name="ScoreFair" xml:space="preserve">
+    <value>需要注意</value>
+  </data>
+  <data name="ScorePoor" xml:space="preserve">
+    <value>存在風險</value>
+  </data>
+  <data name="ScoreSummary" xml:space="preserve">
+    <value>已透過 {0}/{1} 項檢查</value>
+  </data>
+  <data name="ScoreHint" xml:space="preserve">
+    <value>選擇圓環中的分段可跳轉到對應檢查項。</value>
+  </data>
+  <data name="Fix" xml:space="preserve">
+    <value>修復</value>
+  </data>
+  <data name="OpenSettings" xml:space="preserve">
+    <value>開啟設定</value>
+  </data>
+  <data name="OpenFailedTitle" xml:space="preserve">
+    <value>無法開啟</value>
+  </data>
+  <data name="RequiresAdministrator" xml:space="preserve">
+    <value>需要系統管理員權限</value>
+  </data>
+  <data name="FixConfirmTitle" xml:space="preserve">
+    <value>套用修復？</value>
+  </data>
+  <data name="FixConfirmMessage" xml:space="preserve">
+    <value>{0}
+
+TweakHub 將以系統管理員身份執行此命令：
+
+{1}</value>
+  </data>
+  <data name="FixRestartNote" xml:space="preserve">
+    <value>需要重新啟動才能完成更改。</value>
+  </data>
+  <data name="FixFailedTitle" xml:space="preserve">
+    <value>修復未套用</value>
+  </data>
+  <data name="FixFailed" xml:space="preserve">
+    <value>無法套用修復。Windows 可能阻止了此更改（例如防篡改保護或組策略）。
+
+{0}</value>
+  </data>
+  <data name="CheckAntivirus" xml:space="preserve">
+    <value>防病毒</value>
+  </data>
+  <data name="CheckAntivirusPassed" xml:space="preserve">
+    <value>實時防病毒保護已啟用。</value>
+  </data>
+  <data name="CheckAntivirusFailed" xml:space="preserve">
+    <value>實時防病毒保護已關閉。電腦易受惡意軟體攻擊。</value>
+  </data>
+  <data name="CheckAntivirusUnknown" xml:space="preserve">
+    <value>Windows 安全中心未報告防病毒狀態。</value>
+  </data>
+  <data name="CheckSignatures" xml:space="preserve">
+    <value>安全智能更新</value>
+  </data>
+  <data name="CheckSignaturesPassed" xml:space="preserve">
+    <value>病毒定義已是最新。</value>
+  </data>
+  <data name="CheckSignaturesFailed" xml:space="preserve">
+    <value>病毒定義已超過 3 天未更新。</value>
+  </data>
+  <data name="CheckSignaturesUnknown" xml:space="preserve">
+    <value>無法獲取病毒定義的更新時間。</value>
+  </data>
+  <data name="CheckFirewall" xml:space="preserve">
+    <value>防火牆</value>
+  </data>
+  <data name="CheckFirewallPassed" xml:space="preserve">
+    <value>Windows 防火牆已對域、專用和公用網路啟用。</value>
+  </data>
+  <data name="CheckFirewallFailed" xml:space="preserve">
+    <value>至少一個網路設定檔案的 Windows 防火牆已關閉。</value>
+  </data>
+  <data name="CheckFirewallUnknown" xml:space="preserve">
+    <value>無法讀取防火牆狀態。</value>
+  </data>
+  <data name="CheckUac" xml:space="preserve">
+    <value>使用者帳戶控制</value>
+  </data>
+  <data name="CheckUacPassed" xml:space="preserve">
+    <value>套用以系統管理員身份進行更改前必須先征求同意。</value>
+  </data>
+  <data name="CheckUacFailed" xml:space="preserve">
+    <value>UAC 已關閉或無需詢問即可提升權限：任何套用都能悄悄獲得完全控制。</value>
+  </data>
+  <data name="CheckUacUnknown" xml:space="preserve">
+    <value>無法讀取 UAC 設定。</value>
+  </data>
+  <data name="CheckUpdates" xml:space="preserve">
+    <value>Windows 更新</value>
+  </data>
+  <data name="CheckUpdatesPassed" xml:space="preserve">
+    <value>過去 45 天內已安裝更新。</value>
+  </data>
+  <data name="CheckUpdatesFailed" xml:space="preserve">
+    <value>過去 45 天未安裝任何更新：可能缺少安全修復。</value>
+  </data>
+  <data name="CheckUpdatesUnknown" xml:space="preserve">
+    <value>無法讀取更新歷史記錄。</value>
+  </data>
+  <data name="CheckSmb1" xml:space="preserve">
+    <value>SMBv1 通訊協定</value>
+  </data>
+  <data name="CheckSmb1Passed" xml:space="preserve">
+    <value>過時的 SMBv1 檔案共享通訊協定已停用。</value>
+  </data>
+  <data name="CheckSmb1Failed" xml:space="preserve">
+    <value>SMBv1 已啟用。它曾被 WannaCry 等勒索軟體利用。</value>
+  </data>
+  <data name="CheckSmb1Unknown" xml:space="preserve">
+    <value>無法讀取 SMBv1 狀態。</value>
+  </data>
+  <data name="CheckRemoteDesktop" xml:space="preserve">
+    <value>遠端桌面</value>
+  </data>
+  <data name="CheckRemoteDesktopPassed" xml:space="preserve">
+    <value>已停用傳入的遠端桌面連接。</value>
+  </data>
+  <data name="CheckRemoteDesktopFailed" xml:space="preserve">
+    <value>遠端桌面正在接受連接。如果不使用，請將其停用。</value>
+  </data>
+  <data name="CheckRemoteDesktopUnknown" xml:space="preserve">
+    <value>無法讀取遠端桌面狀態。</value>
+  </data>
+  <data name="CheckBitLocker" xml:space="preserve">
+    <value>驅動器加密</value>
+  </data>
+  <data name="CheckBitLockerPassed" xml:space="preserve">
+    <value>系統驅動器受 BitLocker 保護。</value>
+  </data>
+  <data name="CheckBitLockerFailed" xml:space="preserve">
+    <value>系統驅動器未加密：電腦丟失或被盜時資料可被讀取。啟用前請備份恢復密鑰。</value>
+  </data>
+  <data name="CheckBitLockerUnknown" xml:space="preserve">
+    <value>此版本或驅動器不支援 BitLocker。</value>
+  </data>
+  <data name="CheckSecureBoot" xml:space="preserve">
+    <value>安全啟動</value>
+  </data>
+  <data name="CheckSecureBootPassed" xml:space="preserve">
+    <value>安全啟動可阻止不受信任的引導載入程式和 rootkit。</value>
+  </data>
+  <data name="CheckSecureBootFailed" xml:space="preserve">
+    <value>安全啟動已關閉。請在 UEFI 韌體設定中啟用。</value>
+  </data>
+  <data name="CheckSecureBootUnknown" xml:space="preserve">
+    <value>不支援安全啟動（舊版 BIOS 啟動）。</value>
+  </data>
+  <data name="CheckMemoryIntegrity" xml:space="preserve">
+    <value>記憶體完整性</value>
+  </data>
+  <data name="CheckMemoryIntegrityPassed" xml:space="preserve">
+    <value>核心隔離可保護核心免受惡意驅動程式侵害。</value>
+  </data>
+  <data name="CheckMemoryIntegrityFailed" xml:space="preserve">
+    <value>記憶體完整性已關閉。請在檢查驅動程式相容性後從 Windows 安全中心啟用；可能會略微降低遊戲效能。</value>
+  </data>
+  <data name="CheckMemoryIntegrityUnknown" xml:space="preserve">
+    <value>無法讀取記憶體完整性狀態。</value>
+  </data>
+  <data name="DefenderInactive" xml:space="preserve">
+    <value>Microsoft Defender 不是目前啟用的防病毒軟體，因此無法使用其狀態和掃描。</value>
+  </data>
+  <data name="RealTimeProtection" xml:space="preserve">
+    <value>實時保護</value>
+  </data>
+  <data name="TamperProtection" xml:space="preserve">
+    <value>防篡改保護</value>
+  </data>
+  <data name="SignatureVersion" xml:space="preserve">
+    <value>定義版本</value>
+  </data>
+  <data name="EngineVersion" xml:space="preserve">
+    <value>平臺版本</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>已開啟</value>
+  </data>
+  <data name="Off" xml:space="preserve">
+    <value>已關閉</value>
+  </data>
+  <data name="ProtectionAge" xml:space="preserve">
+    <value>防護時效</value>
+  </data>
+  <data name="AgeSignatures" xml:space="preserve">
+    <value>定義</value>
+  </data>
+  <data name="AgeQuickScan" xml:space="preserve">
+    <value>快速掃描</value>
+  </data>
+  <data name="AgeFullScan" xml:space="preserve">
+    <value>完全掃描</value>
+  </data>
+  <data name="AgeDays" xml:space="preserve">
+    <value>{0} 天前</value>
+  </data>
+  <data name="AgeToday" xml:space="preserve">
+    <value>今天</value>
+  </data>
+  <data name="AgeNever" xml:space="preserve">
+    <value>從未</value>
+  </data>
+  <data name="AgeRecommended" xml:space="preserve">
+    <value>建議：至少每 {0} 天一次。標記表示上限。</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>掃描與更新</value>
+  </data>
+  <data name="QuickScan" xml:space="preserve">
+    <value>快速掃描</value>
+  </data>
+  <data name="FullScan" xml:space="preserve">
+    <value>完全掃描</value>
+  </data>
+  <data name="OfflineScan" xml:space="preserve">
+    <value>脫機掃描</value>
+  </data>
+  <data name="UpdateSignatures" xml:space="preserve">
+    <value>更新定義</value>
+  </data>
+  <data name="ActionRunning" xml:space="preserve">
+    <value>正在進行 {0}… 你可以繼續使用 TweakHub。</value>
+  </data>
+  <data name="ActionCompleted" xml:space="preserve">
+    <value>{0} 已完成。</value>
+  </data>
+  <data name="ActionFailed" xml:space="preserve">
+    <value>{0} 失敗：{1}</value>
+  </data>
+  <data name="OfflineConfirmTitle" xml:space="preserve">
+    <value>要重新啟動以進行脫機掃描嗎？</value>
+  </data>
+  <data name="OfflineConfirmMessage" xml:space="preserve">
+    <value>Microsoft Defender 脫機版會立即重新啟動電腦，並在 Windows 啟動前掃描約 15 分鐘。它能發現在 Windows 執行時隱藏的 rootkit。請先儲存工作。</value>
+  </data>
+  <data name="SafetyScannerTitle" xml:space="preserve">
+    <value>Microsoft Safety Scanner</value>
+  </data>
+  <data name="SafetyScannerDescription" xml:space="preserve">
+    <value>來自 Microsoft 的第二意見。TweakHub 從 Microsoft 下載它，驗證數字簽名後以僅檢測模式啟動，因此不會刪除任何檔案。</value>
+  </data>
+  <data name="SafetyScannerRun" xml:space="preserve">
+    <value>下載並執行</value>
+  </data>
+  <data name="SafetyScannerDownloading" xml:space="preserve">
+    <value>正在下載 Microsoft Safety Scanner… {0}%</value>
+  </data>
+  <data name="SafetyScannerStarted" xml:space="preserve">
+    <value>Microsoft Safety Scanner 已以僅檢測模式啟動。請在其視窗中選擇掃描類型。</value>
+  </data>
+  <data name="SafetyScannerFailed" xml:space="preserve">
+    <value>無法啟動 Microsoft Safety Scanner：{0}</value>
+  </data>
+  <data name="SafetyScannerSignatureInvalid" xml:space="preserve">
+    <value>下載的檔案沒有有效的 Microsoft 簽名，已被刪除。</value>
+  </data>
+  <data name="Threats" xml:space="preserve">
+    <value>檢測歷史記錄</value>
+  </data>
+  <data name="NoThreats" xml:space="preserve">
+    <value>未檢測到威脅。</value>
+  </data>
+  <data name="OpenWindowsSecurity" xml:space="preserve">
+    <value>在 Windows 安全中心中開啟</value>
+  </data>
+  <data name="SeverityLow" xml:space="preserve">
+    <value>低</value>
+  </data>
+  <data name="SeverityModerate" xml:space="preserve">
+    <value>中等</value>
+  </data>
+  <data name="SeverityHigh" xml:space="preserve">
+    <value>高</value>
+  </data>
+  <data name="SeveritySevere" xml:space="preserve">
+    <value>嚴重</value>
+  </data>
+  <data name="FileDrop" xml:space="preserve">
+    <value>將檔案拖到此處</value>
+  </data>
+  <data name="FileDropHint" xml:space="preserve">
+    <value>TweakHub 會在本機計算哈希並檢查數字簽名，不會上傳任何內容。</value>
+  </data>
+  <data name="Browse" xml:space="preserve">
+    <value>瀏覽…</value>
+  </data>
+  <data name="FileAnalyzing" xml:space="preserve">
+    <value>正在分析檔案…</value>
+  </data>
+  <data name="FileFailed" xml:space="preserve">
+    <value>無法分析檔案：{0}</value>
+  </data>
+  <data name="FileNotAFile" xml:space="preserve">
+    <value>請選擇單個檔案，而不是資料夾。</value>
+  </data>
+  <data name="HashPrivacyNote" xml:space="preserve">
+    <value>搜尋只會在瀏覽器中開啟 SHA-256 哈希；檔案本身不會被上傳。</value>
+  </data>
+  <data name="CopyHash" xml:space="preserve">
+    <value>複製</value>
+  </data>
+  <data name="SearchVirusTotal" xml:space="preserve">
+    <value>在 VirusTotal 上搜尋</value>
+  </data>
+  <data name="SearchTriage" xml:space="preserve">
+    <value>在 Triage 上搜尋</value>
+  </data>
+  <data name="CopyReport" xml:space="preserve">
+    <value>複製報告</value>
+  </data>
+  <data name="Signature" xml:space="preserve">
+    <value>數字簽名</value>
+  </data>
+  <data name="SignatureValid" xml:space="preserve">
+    <value>有效且受信任</value>
+  </data>
+  <data name="SignatureNotSigned" xml:space="preserve">
+    <value>未簽名</value>
+  </data>
+  <data name="SignatureNotApplicable" xml:space="preserve">
+    <value>不適用於此檔案類型</value>
+  </data>
+  <data name="SignatureUnknown" xml:space="preserve">
+    <value>無法驗證</value>
+  </data>
+  <data name="SignatureInvalid" xml:space="preserve">
+    <value>無效（{0}）</value>
+  </data>
+  <data name="Signer" xml:space="preserve">
+    <value>簽名者</value>
+  </data>
+  <data name="Issuer" xml:space="preserve">
+    <value>頒發者</value>
+  </data>
+  <data name="ValidUntil" xml:space="preserve">
+    <value>證書有效期至</value>
+  </data>
+  <data name="Timestamp" xml:space="preserve">
+    <value>時間戳頒發者</value>
+  </data>
+  <data name="SignatureType" xml:space="preserve">
+    <value>簽名類型</value>
+  </data>
+  <data name="SignatureTypeEmbedded" xml:space="preserve">
+    <value>嵌入檔案中</value>
+  </data>
+  <data name="SignatureTypeCatalog" xml:space="preserve">
+    <value>Windows 目錄</value>
+  </data>
+  <data name="Company" xml:space="preserve">
+    <value>公司</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>產品</value>
+  </data>
+  <data name="FileDescription" xml:space="preserve">
+    <value>說明</value>
+  </data>
+  <data name="FileVersion" xml:space="preserve">
+    <value>版本</value>
+  </data>
+  <data name="OriginalName" xml:space="preserve">
+    <value>原始檔案名</value>
+  </data>
+  <data name="Size" xml:space="preserve">
+    <value>大小</value>
+  </data>
+  <data name="TabSystem" xml:space="preserve">
+    <value>系統</value>
+  </data>
+  <data name="TabPrivacy" xml:space="preserve">
+    <value>隱私與帳戶</value>
+  </data>
+  <data name="SystemDescription" xml:space="preserve">
+    <value>按處理程序列出的網路連接，以及每個程式的數字簽名。</value>
+  </data>
+  <data name="SystemScan" xml:space="preserve">
+    <value>掃描</value>
+  </data>
+  <data name="SystemScanElevated" xml:space="preserve">
+    <value>以系統管理員身份掃描</value>
+  </data>
+  <data name="SystemScanElevatedHint" xml:space="preserve">
+    <value>同時顯示系統處理程序和提升權限處理程序的檔案路徑。</value>
+  </data>
+  <data name="SystemScanning" xml:space="preserve">
+    <value>正在收集連接、啟動項和簽名…</value>
+  </data>
+  <data name="SystemScannedPartial" xml:space="preserve">
+    <value>掃描於 {0}。系統處理程序的路徑需要以系統管理員身份掃描。</value>
+  </data>
+  <data name="SystemScannedElevated" xml:space="preserve">
+    <value>已於 {0} 以系統管理員身份掃描。</value>
+  </data>
+  <data name="SystemScanFailed" xml:space="preserve">
+    <value>無法完成掃描：{0}</value>
+  </data>
+  <data name="ExportReport" xml:space="preserve">
+    <value>匯出報告</value>
+  </data>
+  <data name="ExportFailedTitle" xml:space="preserve">
+    <value>匯出失敗</value>
+  </data>
+  <data name="TileEstablished" xml:space="preserve">
+    <value>活動連接</value>
+  </data>
+  <data name="TileListening" xml:space="preserve">
+    <value>監聽連接埠</value>
+  </data>
+  <data name="TileReview" xml:space="preserve">
+    <value>待檢查</value>
+  </data>
+  <data name="ConnectionsTitle" xml:space="preserve">
+    <value>網路連接</value>
+  </data>
+  <data name="TopProcesses" xml:space="preserve">
+    <value>連接最多的處理程序</value>
+  </data>
+  <data name="ChartFilterHint" xml:space="preserve">
+    <value>選擇條形可篩選清單；再次選擇可清除篩選。</value>
+  </data>
+  <data name="ChartEstablished" xml:space="preserve">
+    <value>{0} 個活動</value>
+  </data>
+  <data name="ChartListening" xml:space="preserve">
+    <value>{0} 個監聽</value>
+  </data>
+  <data name="FilterPlaceholder" xml:space="preserve">
+    <value>篩選</value>
+  </data>
+  <data name="EstablishedOnly" xml:space="preserve">
+    <value>僅活動</value>
+  </data>
+  <data name="HideLoopback" xml:space="preserve">
+    <value>隱藏本機（環回）</value>
+  </data>
+  <data name="ReviewOnly" xml:space="preserve">
+    <value>僅待檢查項</value>
+  </data>
+  <data name="ColumnProcess" xml:space="preserve">
+    <value>處理程序</value>
+  </data>
+  <data name="ColumnProtocol" xml:space="preserve">
+    <value>通訊協定</value>
+  </data>
+  <data name="ColumnLocal" xml:space="preserve">
+    <value>本機地址</value>
+  </data>
+  <data name="ColumnRemote" xml:space="preserve">
+    <value>遠端地址</value>
+  </data>
+  <data name="ColumnState" xml:space="preserve">
+    <value>狀態</value>
+  </data>
+  <data name="ColumnSigner" xml:space="preserve">
+    <value>發佈者</value>
+  </data>
+  <data name="ColumnName" xml:space="preserve">
+    <value>名稱</value>
+  </data>
+  <data name="ColumnType" xml:space="preserve">
+    <value>類型</value>
+  </data>
+  <data name="ColumnCommand" xml:space="preserve">
+    <value>命令</value>
+  </data>
+  <data name="StateListening" xml:space="preserve">
+    <value>監聽</value>
+  </data>
+  <data name="StateEstablished" xml:space="preserve">
+    <value>已建立</value>
+  </data>
+  <data name="TrustUnsigned" xml:space="preserve">
+    <value>未簽名</value>
+  </data>
+  <data name="TrustScriptHost" xml:space="preserve">
+    <value>腳本或宿主程式</value>
+  </data>
+  <data name="TrustMissing" xml:space="preserve">
+    <value>找不到檔案</value>
+  </data>
+  <data name="TrustUnknown" xml:space="preserve">
+    <value>未驗證</value>
+  </data>
+  <data name="OpenLocation" xml:space="preserve">
+    <value>開啟檔案位置</value>
+  </data>
+  <data name="AnalyzeFile" xml:space="preserve">
+    <value>分析檔案</value>
+  </data>
+  <data name="PathUnavailable" xml:space="preserve">
+    <value>無法獲取檔案路徑。請嘗試以系統管理員身份掃描。</value>
+  </data>
+  <data name="StartupTitle" xml:space="preserve">
+    <value>自動啟動與持久化</value>
+  </data>
+  <data name="StartupRun" xml:space="preserve">
+    <value>登錄檔 Run</value>
+  </data>
+  <data name="StartupFolder" xml:space="preserve">
+    <value>啟動資料夾</value>
+  </data>
+  <data name="StartupTask" xml:space="preserve">
+    <value>計劃任務</value>
+  </data>
+  <data name="StartupService" xml:space="preserve">
+    <value>服務</value>
+  </data>
+  <data name="StartupWinlogon" xml:space="preserve">
+    <value>Winlogon</value>
+  </data>
+  <data name="PasswordTitle" xml:space="preserve">
+    <value>密碼泄露檢查</value>
+  </data>
+  <data name="PasswordDescription" xml:space="preserve">
+    <value>使用 k-匿名方式查詢 Have I Been Pwned 資料庫：只發送密碼 SHA-1 哈希的前 5 個字元，絕不發送密碼本身。</value>
+  </data>
+  <data name="PasswordPlaceholder" xml:space="preserve">
+    <value>要檢查的密碼</value>
+  </data>
+  <data name="PasswordCheck" xml:space="preserve">
+    <value>檢查</value>
+  </data>
+  <data name="PasswordSafe" xml:space="preserve">
+    <value>未在已知泄露中找到。請僅用於一個帳戶並保持足夠長度。</value>
+  </data>
+  <data name="PasswordBreached" xml:space="preserve">
+    <value>在資料泄露中出現 {0} 次。請在所有使用它的地方更改。</value>
+  </data>
+  <data name="NetworkFailed" xml:space="preserve">
+    <value>無法連接到服務：{0}</value>
+  </data>
+  <data name="DnsTitle" xml:space="preserve">
+    <value>過濾 DNS 與 Pi-hole</value>
+  </data>
+  <data name="DnsDescription" xml:space="preserve">
+    <value>在所有已連接的介面卡上使用可攔截惡意軟體或跟蹤器的 DNS 服務，或你的 Pi-hole。原始設定會被儲存並可恢復。</value>
+  </data>
+  <data name="DnsAutomatic" xml:space="preserve">
+    <value>自動 (DHCP)</value>
+  </data>
+  <data name="DnsQuad9" xml:space="preserve">
+    <value>Quad9 – 攔截惡意軟體</value>
+  </data>
+  <data name="DnsCloudflareMalware" xml:space="preserve">
+    <value>Cloudflare – 攔截惡意軟體</value>
+  </data>
+  <data name="DnsAdGuard" xml:space="preserve">
+    <value>AdGuard – 攔截廣告和跟蹤器</value>
+  </data>
+  <data name="DnsCustom" xml:space="preserve">
+    <value>Pi-hole 或自定義伺服器</value>
+  </data>
+  <data name="DnsCustomPlaceholder" xml:space="preserve">
+    <value>例如 192.168.1.2</value>
+  </data>
+  <data name="DnsTest" xml:space="preserve">
+    <value>測試</value>
+  </data>
+  <data name="DnsApply" xml:space="preserve">
+    <value>套用</value>
+  </data>
+  <data name="DnsRestore" xml:space="preserve">
+    <value>還原原始狀態</value>
+  </data>
+  <data name="DnsTesting" xml:space="preserve">
+    <value>正在發送測試查詢…</value>
+  </data>
+  <data name="DnsTestOk" xml:space="preserve">
+    <value>{0} 回應正常。</value>
+  </data>
+  <data name="DnsTestFailed" xml:space="preserve">
+    <value>{0} 未回應。請檢查地址以及 53 連接埠是否可達。</value>
+  </data>
+  <data name="DnsTestAutomatic" xml:space="preserve">
+    <value>自動模式使用路由器提供的伺服器。</value>
+  </data>
+  <data name="DnsInvalid" xml:space="preserve">
+    <value>請輸入 1 到 4 個有效的 IPv4 或 IPv6 地址，用逗號分隔。</value>
+  </data>
+  <data name="DnsNoAdapters" xml:space="preserve">
+    <value>未找到帶網關的已連接網路介面卡。</value>
+  </data>
+  <data name="DnsConfirmTitle" xml:space="preserve">
+    <value>更改 DNS 伺服器？</value>
+  </data>
+  <data name="DnsConfirmMessage" xml:space="preserve">
+    <value>介面卡：{0}
+新 DNS：{1}
+
+首次更改時會儲存目前設定，以便恢復。</value>
+  </data>
+  <data name="DnsPiholeNote" xml:space="preserve">
+    <value>路由器可能仍會分發繞過 Pi-hole 的 IPv6 DNS 伺服器。請先測試伺服器：如果無法訪問，在恢復之前網站將無法載入。</value>
+  </data>
+  <data name="DnsApplied" xml:space="preserve">
+    <value>已更新 DNS 伺服器並清除 DNS 快取。</value>
+  </data>
+  <data name="DnsRestored" xml:space="preserve">
+    <value>已恢復原始 DNS 設定。</value>
+  </data>
+  <data name="DnsAdapterChanged" xml:space="preserve">
+    <value>網路介面卡已更改。請重新整理清單後重試。</value>
+  </data>
+  <data name="DnsBackupUnusable" xml:space="preserve">
+    <value>無法將已儲存的 DNS 設定與目前介面卡匹配。備份已保留。</value>
+  </data>
+  <data name="DnsRestorePartial" xml:space="preserve">
+    <value>已恢復可用介面卡的 DNS 設定。其余記錄已保留在備份中。</value>
+  </data>
+  <data name="DnsFailed" xml:space="preserve">
+    <value>DNS 更改失敗：{0}</value>
+  </data>
+  <data name="AccountsTitle" xml:space="preserve">
+    <value>刪除你的帳戶</value>
+  </data>
+  <data name="AccountsDescription" xml:space="preserve">
+    <value>來自 JustDeleteMe 目錄（MIT）的數百個服務帳戶刪除頁面直達連結。僅在你請求時才從 GitHub 下載清單。</value>
+  </data>
+  <data name="AccountsLoad" xml:space="preserve">
+    <value>下載清單</value>
+  </data>
+  <data name="AccountsUpdate" xml:space="preserve">
+    <value>更新清單</value>
+  </data>
+  <data name="AccountsDownloading" xml:space="preserve">
+    <value>正在下載 JustDeleteMe 清單…</value>
+  </data>
+  <data name="AccountsLoaded" xml:space="preserve">
+    <value>共 {0} 個服務。</value>
+  </data>
+  <data name="AccountsInvalidData" xml:space="preserve">
+    <value>下載的清單無效。</value>
+  </data>
+  <data name="AccountsDifficulty" xml:space="preserve">
+    <value>刪除難度</value>
+  </data>
+  <data name="AccountsSearch" xml:space="preserve">
+    <value>搜尋服務或域名</value>
+  </data>
+  <data name="AccountsOpen" xml:space="preserve">
+    <value>開啟刪除頁面</value>
+  </data>
+  <data name="AccountsMore" xml:space="preserve">
+    <value>還有 {0} 個結果：請細化搜尋。</value>
+  </data>
+  <data name="AccountsNone" xml:space="preserve">
+    <value>未找到服務。</value>
+  </data>
+  <data name="DifficultyEasy" xml:space="preserve">
+    <value>簡單</value>
+  </data>
+  <data name="DifficultyMedium" xml:space="preserve">
+    <value>中等</value>
+  </data>
+  <data name="DifficultyHard" xml:space="preserve">
+    <value>困難</value>
+  </data>
+  <data name="DifficultyImpossible" xml:space="preserve">
+    <value>無法刪除</value>
+  </data>
+  <data name="DifficultyUnknown" xml:space="preserve">
+    <value>未知</value>
+  </data>
+  <data name="MetadataTitle" xml:space="preserve">
+    <value>檔案元資料</value>
+  </data>
+  <data name="MetadataDescription" xml:space="preserve">
+    <value>照片和文檔可能泄露 GPS 位置、裝置、作者和軟體資訊。ExifTool 會在本機讀取並刪除這些元資料。</value>
+  </data>
+  <data name="MetadataInstall" xml:space="preserve">
+    <value>安裝 ExifTool</value>
+  </data>
+  <data name="MetadataInstallFailed" xml:space="preserve">
+    <value>無法透過 winget 安裝 ExifTool。</value>
+  </data>
+  <data name="MetadataMissing" xml:space="preserve">
+    <value>未安裝 ExifTool。</value>
+  </data>
+  <data name="MetadataPick" xml:space="preserve">
+    <value>選擇檔案…</value>
+  </data>
+  <data name="MetadataRemove" xml:space="preserve">
+    <value>刪除元資料</value>
+  </data>
+  <data name="MetadataRemoveTitle" xml:space="preserve">
+    <value>刪除所有元資料？</value>
+  </data>
+  <data name="MetadataRemoveMessage" xml:space="preserve">
+    <value>將從 {0} 中刪除所有可寫元資料。ExifTool 會在檔案旁保留一個帶 _original 後綴的原始副本。</value>
+  </data>
+  <data name="MetadataRemoved" xml:space="preserve">
+    <value>原始檔案已儲存為 {0}。</value>
+  </data>
+  <data name="MetadataSummary" xml:space="preserve">
+    <value>{0}：{1} 個分頁，其中 {2} 個可能敏感。</value>
+  </data>
+  <data name="MetadataFailed" xml:space="preserve">
+    <value>無法處理元資料：{0}</value>
+  </data>
+  <data name="MetadataSensitive" xml:space="preserve">
+    <value>可能泄露位置、身份或裝置</value>
+  </data>
+  <data name="MetadataGroup" xml:space="preserve">
+    <value>組</value>
+  </data>
+  <data name="MetadataTag" xml:space="preserve">
+    <value>分頁</value>
+  </data>
+  <data name="MetadataValue" xml:space="preserve">
+    <value>值</value>
+  </data>
+  <data name="DnsIntercepted" xml:space="preserve">
+    <value>你的網路會回應發往任意地址的 DNS 查詢：路由器、ISP 或 VPN 正在攔截 DNS。測試無法驗證伺服器，在攔截解除之前，DNS 更改可能不會生效。</value>
+  </data>
+  <data name="StartupEnabled" xml:space="preserve">
+    <value>已啟用</value>
+  </data>
+  <data name="StartupDisabled" xml:space="preserve">
+    <value>已停用</value>
+  </data>
+  <data name="StartupDisable" xml:space="preserve">
+    <value>停用</value>
+  </data>
+  <data name="StartupEnable" xml:space="preserve">
+    <value>啟用</value>
+  </data>
+  <data name="StartupToggleFailedTitle" xml:space="preserve">
+    <value>啟動項未更改</value>
+  </data>
+  <data name="SearchMalwareBazaar" xml:space="preserve">
+    <value>在 MalwareBazaar 上搜尋</value>
+  </data>
+  <data name="CheckRemoteAddress" xml:space="preserve">
+    <value>在 AbuseIPDB 上檢查遠端 IP 的信譽（僅攜帶 IP 開啟瀏覽器）</value>
+  </data>
+  <data name="TabPolicies" xml:space="preserve">
+    <value>策略</value>
+  </data>
+  <data name="PoliciesTitle" xml:space="preserve">
+    <value>強制組策略</value>
+  </data>
+  <data name="PoliciesDescription" xml:space="preserve">
+    <value>HKLM 和 HKCU\SOFTWARE\Policies 下的值會覆蓋 Windows 設定，常在使用其他最佳化工具後殘留。重設某個區域即可把控制權還給 Windows：TweakHub 刪除這些值、保留備份並可復原。</value>
+  </data>
+  <data name="PoliciesManagedWarning" xml:space="preserve">
+    <value>此電腦已加入域或由組織管理 (MDM)：其策略會在下次同步時恢復。未經系統管理員同意請勿重設。</value>
+  </data>
+  <data name="PoliciesCategorySummary" xml:space="preserve">
+    <value>{0} 個值 · {1} 個可重設 · {2} 個可復原</value>
+  </data>
+  <data name="PoliciesAllReset" xml:space="preserve">
+    <value>此區域已沒有值。</value>
+  </data>
+  <data name="PoliciesNone" xml:space="preserve">
+    <value>未發現強制策略：Windows 使用自身設定。</value>
+  </data>
+  <data name="PoliciesSummary" xml:space="preserve">
+    <value>{1} 個區域中共 {0} 個值；其中 {2} 個不是 TweakHub 設定的。</value>
+  </data>
+  <data name="PoliciesReset" xml:space="preserve">
+    <value>重設</value>
+  </data>
+  <data name="PoliciesResetTitle" xml:space="preserve">
+    <value>重設策略</value>
+  </data>
+  <data name="PoliciesResetConfirm" xml:space="preserve">
+    <value>{0}：將刪除這 {1} 個值，使 Windows 使用預設設定。會保留備份，「復原」可恢復。
+
+{2}</value>
+  </data>
+  <data name="PoliciesFailed" xml:space="preserve">
+    <value>並非所有值都已更改（是否拒絕了系統管理員提示？）。沒有留下半途的修改：已更改的值已恢復。</value>
+  </data>
+  <data name="PoliciesOwnedNote" xml:space="preserve">
+    <value>標記為 [TweakHub] 的值屬於 TweakHub 調整，不在此處重設：請在 Registry Tweaks 中復原。</value>
+  </data>
+  <data name="PoliciesShowValues" xml:space="preserve">
+    <value>顯示此區域的值</value>
+  </data>
+  <data name="StartupPageTitle" xml:space="preserve">
+    <value>啟動項</value>
+  </data>
+  <data name="StartupPageDescription" xml:space="preserve">
+    <value>隨 Windows 或登入時啟動的所有內容：Run 鍵、啟動資料夾、計劃任務、服務、驅動程式、資源管理器擴充、劫持點和 WMI 訂閱。刪除條目前會先備份，之後可以還原。</value>
+  </data>
+  <data name="StartupMovedDescription" xml:space="preserve">
+    <value>啟動項、計劃任務和服務有單獨的頁面，可停用、刪除和還原。</value>
+  </data>
+  <data name="StartupOpenPage" xml:space="preserve">
+    <value>開啟啟動項</value>
+  </data>
+  <data name="StartupScanElevatedHint" xml:space="preserve">
+    <value>同時列出僅系統管理員可讀取的任務、訂閱和登錄檔項。</value>
+  </data>
+  <data name="StartupScannedPartial" xml:space="preserve">
+    <value>掃描於 {0}。部分任務和 WMI 訂閱需要以系統管理員身份掃描。</value>
+  </data>
+  <data name="StartupPolicyRun" xml:space="preserve">
+    <value>Run（策略）</value>
+  </data>
+  <data name="StartupActiveSetup" xml:space="preserve">
+    <value>Active Setup</value>
+  </data>
+  <data name="StartupDriver" xml:space="preserve">
+    <value>驅動程式</value>
+  </data>
+  <data name="StartupShellEx" xml:space="preserve">
+    <value>資源管理器擴充</value>
+  </data>
+  <data name="StartupIfeo" xml:space="preserve">
+    <value>偵錯工具 (IFEO)</value>
+  </data>
+  <data name="StartupAppInit" xml:space="preserve">
+    <value>AppInit DLL</value>
+  </data>
+  <data name="StartupWmi" xml:space="preserve">
+    <value>WMI 訂閱</value>
+  </data>
+  <data name="StartupCategoryAll" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="StartupCategoryLogon" xml:space="preserve">
+    <value>登入</value>
+  </data>
+  <data name="StartupCategoryTasks" xml:space="preserve">
+    <value>計劃任務</value>
+  </data>
+  <data name="StartupCategoryServices" xml:space="preserve">
+    <value>服務</value>
+  </data>
+  <data name="StartupCategoryDrivers" xml:space="preserve">
+    <value>驅動程式</value>
+  </data>
+  <data name="StartupCategoryExplorer" xml:space="preserve">
+    <value>資源管理器</value>
+  </data>
+  <data name="StartupCategoryHijacks" xml:space="preserve">
+    <value>劫持</value>
+  </data>
+  <data name="StartupCategoryWmi" xml:space="preserve">
+    <value>WMI</value>
+  </data>
+  <data name="TriggerEvent" xml:space="preserve">
+    <value>事件</value>
+  </data>
+  <data name="TriggerTime" xml:space="preserve">
+    <value>一次</value>
+  </data>
+  <data name="TriggerDaily" xml:space="preserve">
+    <value>每天</value>
+  </data>
+  <data name="TriggerWeekly" xml:space="preserve">
+    <value>每周</value>
+  </data>
+  <data name="TriggerMonthly" xml:space="preserve">
+    <value>每月</value>
+  </data>
+  <data name="TriggerIdle" xml:space="preserve">
+    <value>空閑時</value>
+  </data>
+  <data name="TriggerRegistration" xml:space="preserve">
+    <value>建立時</value>
+  </data>
+  <data name="TriggerBoot" xml:space="preserve">
+    <value>啟動時</value>
+  </data>
+  <data name="TriggerLogon" xml:space="preserve">
+    <value>登入時</value>
+  </data>
+  <data name="TriggerSessionState" xml:space="preserve">
+    <value>鎖定/解鎖</value>
+  </data>
+  <data name="TriggerOther" xml:space="preserve">
+    <value>其他</value>
+  </data>
+  <data name="ColumnCategory" xml:space="preserve">
+    <value>類別</value>
+  </data>
+  <data name="ColumnImage" xml:space="preserve">
+    <value>映像路徑</value>
+  </data>
+  <data name="ColumnLocation" xml:space="preserve">
+    <value>位置</value>
+  </data>
+  <data name="ColumnTrigger" xml:space="preserve">
+    <value>觸發器</value>
+  </data>
+  <data name="ColumnUser" xml:space="preserve">
+    <value>使用者</value>
+  </data>
+  <data name="ColumnLastRun" xml:space="preserve">
+    <value>上次執行</value>
+  </data>
+  <data name="ColumnNextRun" xml:space="preserve">
+    <value>下次執行</value>
+  </data>
+  <data name="ColumnFileDate" xml:space="preserve">
+    <value>檔案日期</value>
+  </data>
+  <data name="ColumnDeleted" xml:space="preserve">
+    <value>刪除時間</value>
+  </data>
+  <data name="StartupHideMicrosoft" xml:space="preserve">
+    <value>隱藏 Microsoft 和 Windows 條目</value>
+  </data>
+  <data name="StartupUnsignedOnly" xml:space="preserve">
+    <value>僅未簽名</value>
+  </data>
+  <data name="StartupMissingOnly" xml:space="preserve">
+    <value>僅缺失檔案</value>
+  </data>
+  <data name="StartupFileMissing" xml:space="preserve">
+    <value>檔案缺失</value>
+  </data>
+  <data name="StartupFileMissingHint" xml:space="preserve">
+    <value>程式已不存在：該條目已失效，可以放心刪除。</value>
+  </data>
+  <data name="StartupDelete" xml:space="preserve">
+    <value>刪除</value>
+  </data>
+  <data name="StartupDeleteTitle" xml:space="preserve">
+    <value>刪除啟動項</value>
+  </data>
+  <data name="StartupDeleteConfirm" xml:space="preserve">
+    <value>刪除「{0}」？會先儲存備份，可在「已刪除的條目」中還原。</value>
+  </data>
+  <data name="StartupDeleteServiceConfirm" xml:space="preserve">
+    <value>刪除服務「{0}」？通常停用即可。如果服務正在執行，會先將其停止；但如果有其他正在執行的服務依賴它，則不會停止也不會刪除。會先備份其登錄檔項；還原的服務需重新啟動後才會恢復。</value>
+  </data>
+  <data name="StartupDeleteFailedTitle" xml:space="preserve">
+    <value>未刪除條目</value>
+  </data>
+  <data name="StartupDeleted" xml:space="preserve">
+    <value>已刪除「{0}」。備份位於「已刪除的條目」。</value>
+  </data>
+  <data name="StartupBackupsTitle" xml:space="preserve">
+    <value>已刪除的條目 ({0})</value>
+  </data>
+  <data name="StartupRestore" xml:space="preserve">
+    <value>還原</value>
+  </data>
+  <data name="StartupRestoreFailedTitle" xml:space="preserve">
+    <value>未還原條目</value>
+  </data>
+  <data name="StartupRestored" xml:space="preserve">
+    <value>已還原「{0}」。請重新掃描以在清單中檢視。</value>
+  </data>
+  <data name="StartupRestoredService" xml:space="preserve">
+    <value>已還原「{0}」。服務將在重新啟動後恢復；請重新掃描檢視。</value>
+  </data>
+  <data name="StartupJumpToEntry" xml:space="preserve">
+    <value>開啟位置（登錄檔、資料夾或任務計劃程式）</value>
+  </data>
+  <data name="StartupFileProperties" xml:space="preserve">
+    <value>檔案屬性</value>
+  </data>
+  <data name="StartupProtectedDriver" xml:space="preserve">
+    <value>此處驅動程式為唯讀。</value>
+  </data>
+  <data name="StartupProtectedWinlogon" xml:space="preserve">
+    <value>刪除登入 shell 可能導致 Windows 沒有桌面：請在登錄檔編輯器中修正該值。</value>
+  </data>
+  <data name="StartupProtectedWindows" xml:space="preserve">
+    <value>Windows 元件：無法刪除。</value>
+  </data>
+  <data name="StartupProtectedWindowsService" xml:space="preserve">
+    <value>Windows 服務：可選服務請在「安全」→「服務」中管理。</value>
+  </data>
+  <data name="DeviceGuardDetail" xml:space="preserve">
+    <value>VBS：{0} · 記憶體完整性設定：{1} · 策略：{2}</value>
+  </data>
+  <data name="DeviceGuardNotRunning" xml:space="preserve">
+    <value>已設定，未執行</value>
+  </data>
+  <data name="DeviceGuardLocked" xml:space="preserve">
+    <value>開啟並使用 UEFI 鎖定</value>
+  </data>
+  <data name="DeviceGuardUnlocked" xml:space="preserve">
+    <value>開啟，未使用 UEFI 鎖定</value>
+  </data>
+  <data name="CheckStatusPassed" xml:space="preserve"><value>已透過</value></data>
+  <data name="CheckStatusFailed" xml:space="preserve"><value>需要注意</value></data>
+  <data name="CheckStatusUnknown" xml:space="preserve"><value>狀態不可用</value></data>
+  <data name="ProtectionChecksTitle" xml:space="preserve"><value>防護檢查</value></data>
+  <data name="TabOutbound" xml:space="preserve">
+    <value>出站</value>
+  </data>
+  <data name="OutboundTitle" xml:space="preserve">
+    <value>阻止出站連接</value>
+  </data>
+  <data name="OutboundDescription" xml:space="preserve">
+    <value>進階可選功能。Windows 防火牆會阻止除 Windows 必要服務和你允許的套用之外的所有出站連接。它可以阻止未知程式 (例如資訊竊取木馬) 直接發送資料。Windows 阻止套用時不會提示，請檢視「最近阻止」。</value>
+  </data>
+  <data name="OutboundLimits" xml:space="preserve">
+    <value>限制: 它不能阻止所有惡意軟體。以系統管理員身份執行的惡意軟體可以更改防火牆；透過已允許套用 (瀏覽器、腳本宿主) 執行的程式碼仍可透過；DNS 仍被允許；現有的允許規則仍然有效；無法防止本機竊取或破壞。遠端訪問工具和 VPN 會斷開連接，除非你允許它們。</value>
+  </data>
+  <data name="OutboundStatusOn" xml:space="preserve">
+    <value>狀態: 出站連接已被阻止。</value>
+  </data>
+  <data name="OutboundStatusPending" xml:space="preserve">
+    <value>狀態: 已阻止，等待你確認。未確認時會自動還原。</value>
+  </data>
+  <data name="OutboundStatusOff" xml:space="preserve">
+    <value>狀態: 關閉 (Windows 預設)。</value>
+  </data>
+  <data name="OutboundEnable" xml:space="preserve">
+    <value>開啟</value>
+  </data>
+  <data name="OutboundDisable" xml:space="preserve">
+    <value>關閉並還原</value>
+  </data>
+  <data name="OutboundAllowedTitle" xml:space="preserve">
+    <value>已允許的套用</value>
+  </data>
+  <data name="OutboundEssentials" xml:space="preserve">
+    <value>始終允許: 以系統帳戶 (SYSTEM、本機服務、網路服務) 執行的 Windows 服務，例如 Windows 更新、傳遞最佳化、Windows 時間和 Microsoft Defender。以你的使用者身份執行的程式 (包括沒有系統管理員權限的惡意軟體) 需要在此新增允許規則。DNS 和 DHCP 使用 Windows 內置規則。</value>
+  </data>
+  <data name="OutboundAddApp" xml:space="preserve">
+    <value>新增套用…</value>
+  </data>
+  <data name="OutboundRemove" xml:space="preserve">
+    <value>刪除</value>
+  </data>
+  <data name="OutboundBlockedTitle" xml:space="preserve">
+    <value>最近阻止</value>
+  </data>
+  <data name="OutboundBlockedDescription" xml:space="preserve">
+    <value>過去一小時內被阻止的出站連接 (安全事件 5157)。不會自動允許任何程式。</value>
+  </data>
+  <data name="OutboundBlockedLoad" xml:space="preserve">
+    <value>載入 (系統管理員)</value>
+  </data>
+  <data name="OutboundBlockedNone" xml:space="preserve">
+    <value>過去一小時內沒有被阻止的出站連接。</value>
+  </data>
+  <data name="OutboundBlockedDetails" xml:space="preserve">
+    <value>已阻止 {0} 個連接，最近一次連接到 {1}</value>
+  </data>
+  <data name="OutboundAllow" xml:space="preserve">
+    <value>允許</value>
+  </data>
+  <data name="OutboundEnableConfirm" xml:space="preserve">
+    <value>Windows 防火牆將在所有網路上阻止出站連接，Windows 必要服務和已允許的套用除外。瀏覽器和其他套用在你允許之前將無法訪問網際網路。
+
+開啟後請在 60 秒內確認，否則會自動還原。要開啟嗎?</value>
+  </data>
+  <data name="OutboundKeepTitle" xml:space="preserve">
+    <value>保留此設定?</value>
+  </data>
+  <data name="OutboundKeepMessage" xml:space="preserve">
+    <value>出站連接現已被阻止。如果不選擇「保留」，即使 TweakHub 已關閉，Windows 防火牆也會在 {0} 恢復之前的設定。</value>
+  </data>
+  <data name="OutboundKeep" xml:space="preserve">
+    <value>保留</value>
+  </data>
+  <data name="OutboundRevert" xml:space="preserve">
+    <value>立即還原</value>
+  </data>
+  <data name="OutboundAlreadyReverted" xml:space="preserve">
+    <value>自動還原已經執行: 出站連接已重新允許。</value>
+  </data>
+  <data name="OutboundExeFilter" xml:space="preserve">
+    <value>程式 (*.exe)|*.exe</value>
+  </data>
+  <data name="OutboundAllowConfirm" xml:space="preserve">
+    <value>允許此程式連接到網際網路?
+
+{0}</value>
+  </data>
+  <data name="OutboundWarnScriptHost" xml:space="preserve">
+    <value>警告: 腳本宿主和系統宿主會執行其他程式碼。允許它們會讓腳本和惡意軟體透過它們進行連接。</value>
+  </data>
+  <data name="OutboundWarnUnsigned" xml:space="preserve">
+    <value>警告: 此程式位於你的帳戶可寫入的資料夾中，且沒有有效簽名。惡意軟體可能會替換它。</value>
+  </data>
+  <data name="OutboundWarnVersioned" xml:space="preserve">
+    <value>警告: 此路徑包含版本號。套用更新後，規則將不再匹配。</value>
+  </data>
+  <data name="OutboundRefuseOff" xml:space="preserve">
+    <value>無法開啟: 至少一個網路設定檔案的 Windows 防火牆處於關閉狀態。</value>
+  </data>
+  <data name="OutboundRefuseLocalRules" xml:space="preserve">
+    <value>無法開啟: 策略使 Windows 防火牆忽略本機規則，因此允許規則不會生效。</value>
+  </data>
+  <data name="OutboundRefusePolicy" xml:space="preserve">
+    <value>無法開啟: 此電腦上的 Windows 防火牆由組策略管理。</value>
+  </data>
+  <data name="OutboundRefuseThirdParty" xml:space="preserve">
+    <value>無法開啟: 已注冊其他防火牆 ({0})。請一次只使用一個防火牆管理工具。</value>
+  </data>
+  <data name="OutboundAlreadyBlocked" xml:space="preserve">
+    <value>出站連接已被其他設定阻止。TweakHub 不會接管不是由它設定的阻止。</value>
+  </data>
+  <data name="OutboundOnlyLocalExe" xml:space="preserve">
+    <value>請選擇本機驅動器上的程式檔案 (.exe)。</value>
+  </data>
+  <data name="TabBrowsers" xml:space="preserve">
+    <value>瀏覽器</value>
+  </data>
+  <data name="BrowsersTitle" xml:space="preserve">
+    <value>瀏覽器加固</value>
+  </data>
+  <data name="BrowsersDescription" xml:space="preserve">
+    <value>為此電腦上的瀏覽器推薦的擴充和設定。
+• 每項更改都有備份，可在此復原。
+• 需要重新啟動瀏覽器的更改旁會顯示重新啟動圖標。</value>
+  </data>
+  <data name="BrowsersNone" xml:space="preserve">
+    <value>未找到 Chromium 瀏覽器（Chrome、Edge、Brave、Vivaldi、Chromium）。</value>
+  </data>
+  <data name="BrowsersExtensionsNote" xml:space="preserve">
+    <value>「安裝」從瀏覽器商店新增擴充並保持啟用：瀏覽器會顯示「由貴組織管理」。「停用」透過瀏覽器策略關閉擴充。「解除安裝」會刪除由 TweakHub 安裝的擴充；其他擴充會引導你到瀏覽器中刪除。</value>
+  </data>
+  <data name="BrowserExtInstall" xml:space="preserve">
+    <value>安裝</value>
+  </data>
+  <data name="BrowserExtStore" xml:space="preserve">
+    <value>商店頁面</value>
+  </data>
+  <data name="BrowserExtProject" xml:space="preserve">
+    <value>項目頁面</value>
+  </data>
+  <data name="BrowserExtByTweakHub" xml:space="preserve">
+    <value>已由 TweakHub 安裝</value>
+  </data>
+  <data name="BrowserExtElsewhere" xml:space="preserve">
+    <value>已由其他策略安裝</value>
+  </data>
+  <data name="BrowserManualInstall" xml:space="preserve">
+    <value>此瀏覽器無法使用 Chrome 套用商店更新程式：請從項目頁面手動安裝擴充。</value>
+  </data>
+  <data name="BrowserInstallConfirm" xml:space="preserve">
+    <value>要在 {1} 中安裝 {0} 嗎？
+
+TweakHub 將新增此策略值：
+{2}
+
+瀏覽器會顯示「由你的組織管理」，並在下次啟動時安裝擴充。要復原，請在此處移除。</value>
+  </data>
+  <data name="BrowserRemoveConfirm" xml:space="preserve">
+    <value>要從 {1} 中移除 {0} 嗎？TweakHub 將刪除它新增的策略值，瀏覽器會在下次啟動時解除安裝該擴充。</value>
+  </data>
+  <data name="BrowserActionFailed" xml:space="preserve">
+    <value>未套用更改。可能取消了系統管理員提示，或該值已在 TweakHub 之外被更改。</value>
+  </data>
+  <data name="BrowserPoliciesTitle" xml:space="preserve">
+    <value>瀏覽器策略</value>
+  </data>
+  <data name="BrowserPolicyApplied" xml:space="preserve">
+    <value>已套用</value>
+  </data>
+  <data name="BrowserPolicyNotApplied" xml:space="preserve">
+    <value>未套用</value>
+  </data>
+  <data name="BrowserPolicyPartial" xml:space="preserve">
+    <value>部分套用</value>
+  </data>
+  <data name="BrowserPolicyConfirm" xml:space="preserve">
+    <value>{0}
+
+將寫入以下值。重新啟動瀏覽器後生效。
+{1}</value>
+  </data>
+  <data name="BrowserSettingsTitle" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="BrowserSettingsDescription" xml:space="preserve">
+    <value>逐項開啟或關閉設定，或從預設開始；展開某一行可檢視其作用。
+要建立自己的預設，請給設定和擴充加星標，或用「儲存目前選擇」新增已開啟的項目。「套用」可一鍵全部開啟，在新電腦上匯入設定檔案後同樣可用。「全部還原」復原設定；擴充請用各自的刪除按鈕。</value>
+  </data>
+  <data name="BrowserPresetLabel" xml:space="preserve">
+    <value>預設作用於下面的設定和擴充。目前：{0}</value>
+  </data>
+  <data name="BrowserPreset_privacy" xml:space="preserve">
+    <value>隱私</value>
+  </data>
+  <data name="BrowserPreset_performance" xml:space="preserve">
+    <value>效能</value>
+  </data>
+  <data name="BrowserPreset_security" xml:space="preserve">
+    <value>安全</value>
+  </data>
+  <data name="BrowserPresetCustom" xml:space="preserve">
+    <value>自定義</value>
+  </data>
+  <data name="BrowserPresetNone" xml:space="preserve">
+    <value>無</value>
+  </data>
+  <data name="BrowserRestoreAll" xml:space="preserve">
+    <value>全部還原</value>
+  </data>
+  <data name="BrowserCategory_privacy" xml:space="preserve">
+    <value>隱私</value>
+  </data>
+  <data name="BrowserCategory_ai" xml:space="preserve">
+    <value>人工智能</value>
+  </data>
+  <data name="BrowserCategory_performance" xml:space="preserve">
+    <value>效能</value>
+  </data>
+  <data name="BrowserCategory_security" xml:space="preserve">
+    <value>安全</value>
+  </data>
+  <data name="BrowserSettingApplyConfirm" xml:space="preserve">
+    <value>{0}
+
+將進行以下更改，並儲存原始值以便還原：
+{1}</value>
+  </data>
+  <data name="BrowserSettingRestoreConfirm" xml:space="preserve">
+    <value>{0}
+
+TweakHub 更改過的值將恢復原樣。他人設定的值保持不變。
+{1}</value>
+  </data>
+  <data name="BrowserFlagPreview" xml:space="preserve">
+    <value>標志 {0} = Enabled（{1}）</value>
+  </data>
+  <data name="BrowserCloseFirst" xml:space="preserve">
+    <value>請關閉 {0} 後重試：瀏覽器退出時會重寫其設定檔案。</value>
+  </data>
+  <data name="BrowserLegacyDescription" xml:space="preserve">
+    <value>使用 TweakHub 1.10 或 1.11 套用的設定組。可在此還原，或關閉上方涉及相同值的單項設定。</value>
+  </data>
+  <data name="BrowserOpenPolicies" xml:space="preserve">
+    <value>策略頁面</value>
+  </data>
+  <data name="BrowserOpenFlags" xml:space="preserve">
+    <value>標志頁面</value>
+  </data>
+  <data name="BrowserSetting_third_party_cookies" xml:space="preserve">
+    <value>阻止第三方 Cookie</value>
+  </data>
+  <data name="BrowserSetting_third_party_cookies_Desc" xml:space="preserve">
+    <value>網站無法透過其他域的 Cookie 跟蹤你。少數嵌入自其他網站的登入可能無法使用。</value>
+  </data>
+  <data name="BrowserSetting_url_data_collection" xml:space="preserve">
+    <value>不匿名收集訪問過的網址</value>
+  </data>
+  <data name="BrowserSetting_url_data_collection_Desc" xml:space="preserve">
+    <value>基於 Chrome 的瀏覽器不再發送你訪問的頁面地址用於改進搜尋和瀏覽。</value>
+  </data>
+  <data name="BrowserSetting_domain_reliability" xml:space="preserve">
+    <value>不發送 Domain Reliability 報告</value>
+  </data>
+  <data name="BrowserSetting_domain_reliability_Desc" xml:space="preserve">
+    <value>一項隱藏服務，會向 Google 發送你訪問網站時的網路錯誤報告。瀏覽器中沒有關閉它的選項。</value>
+  </data>
+  <data name="BrowserSetting_cloud_spellcheck" xml:space="preserve">
+    <value>僅在本機檢查拼寫</value>
+  </data>
+  <data name="BrowserSetting_cloud_spellcheck_Desc" xml:space="preserve">
+    <value>輸入的文字不再發送到 Google 的拼寫服務；內置詞典仍可使用。</value>
+  </data>
+  <data name="BrowserSetting_feedback_surveys" xml:space="preserve">
+    <value>不顯示反饋調查</value>
+  </data>
+  <data name="BrowserSetting_feedback_surveys_Desc" xml:space="preserve">
+    <value>Chrome 不再在瀏覽器中顯示調查，包括安全瀏覽調查。</value>
+  </data>
+  <data name="BrowserSetting_error_page_service" xml:space="preserve">
+    <value>錯誤頁面不使用網路服務</value>
+  </data>
+  <data name="BrowserSetting_error_page_service_Desc" xml:space="preserve">
+    <value>頁面無法載入時，不會把地址發送給 Google 或 Microsoft 來推薦相似頁面。</value>
+  </data>
+  <data name="BrowserSetting_browser_telemetry" xml:space="preserve">
+    <value>關閉瀏覽器遙測</value>
+  </data>
+  <data name="BrowserSetting_browser_telemetry_Desc" xml:space="preserve">
+    <value>關閉 Brave 的使用統計（P3A、stats ping）、Edge 的診斷資料以及 Firefox 的遙測和研究。在未受管理的電腦上 Chrome 不接受此策略。</value>
+  </data>
+  <data name="BrowserSetting_network_prediction" xml:space="preserve">
+    <value>不預載入頁面</value>
+  </data>
+  <data name="BrowserSetting_network_prediction_Desc" xml:space="preserve">
+    <value>瀏覽器不再在你點擊前載入頁面和解析地址。向未開啟的網站發送的資料更少；點擊後可能稍慢。</value>
+  </data>
+  <data name="BrowserSetting_webrtc_local_ip" xml:space="preserve">
+    <value>不透過 WebRTC 暴露本機 IP</value>
+  </data>
+  <data name="BrowserSetting_webrtc_local_ip_Desc" xml:space="preserve">
+    <value>使用 WebRTC（視訊通話）的網站只能看到你的公網地址，看不到家庭網路中的地址。</value>
+  </data>
+  <data name="BrowserSetting_search_suggestions" xml:space="preserve">
+    <value>輸入時不顯示搜尋建議</value>
+  </data>
+  <data name="BrowserSetting_search_suggestions_Desc" xml:space="preserve">
+    <value>在你按 Enter 之前，地址欄中輸入的內容不再發送給搜尋引擎。</value>
+  </data>
+  <data name="BrowserSetting_chrome_variations" xml:space="preserve">
+    <value>Google 實驗：僅關鍵修復</value>
+  </data>
+  <data name="BrowserSetting_chrome_variations_Desc" xml:space="preserve">
+    <value>Chrome 不再參與 Google 對使用者進行的現場試驗，但仍會接收以同樣方式下發的關鍵修復。</value>
+  </data>
+  <data name="BrowserSetting_edge_personalization" xml:space="preserve">
+    <value>Edge：不發送個性化報告</value>
+  </data>
+  <data name="BrowserSetting_edge_personalization_Desc" xml:space="preserve">
+    <value>Edge 不再向 Microsoft 發送瀏覽資料用於個性化廣告、新聞和其他服務。</value>
+  </data>
+  <data name="BrowserSetting_edge_shopping" xml:space="preserve">
+    <value>Edge：關閉購物助手</value>
+  </data>
+  <data name="BrowserSetting_edge_shopping_Desc" xml:space="preserve">
+    <value>購物時不再顯示比價、優惠券或返現優惠。</value>
+  </data>
+  <data name="BrowserSetting_edge_recommendations" xml:space="preserve">
+    <value>Edge：關閉推薦、Spotlight 和 Rewards</value>
+  </data>
+  <data name="BrowserSetting_edge_recommendations_Desc" xml:space="preserve">
+    <value>隱藏瀏覽器中的 Microsoft 推廣、Spotlight 建議和 Microsoft Rewards 按鈕。</value>
+  </data>
+  <data name="BrowserSetting_edge_tracking_strict" xml:space="preserve">
+    <value>Edge：嚴格防跟蹤</value>
+  </data>
+  <data name="BrowserSetting_edge_tracking_strict_Desc" xml:space="preserve">
+    <value>阻止大多數跨網站跟蹤器。部分頁面、視訊或登入在你允許該網站前可能無法使用。</value>
+  </data>
+  <data name="BrowserSetting_firefox_tracking_protection" xml:space="preserve">
+    <value>Firefox：跟蹤保護並阻止挖礦和指紋</value>
+  </data>
+  <data name="BrowserSetting_firefox_tracking_protection_Desc" xml:space="preserve">
+    <value>開啟 Firefox 跟蹤保護，同時阻止加密挖礦和指紋識別腳本。</value>
+  </data>
+  <data name="BrowserSetting_firefox_messaging" xml:space="preserve">
+    <value>Firefox：不顯示推薦和新手引導</value>
+  </data>
+  <data name="BrowserSetting_firefox_messaging_Desc" xml:space="preserve">
+    <value>不推薦擴充和功能，不顯示「更多 Mozilla 產品」，也不顯示首次執行引導。</value>
+  </data>
+  <data name="BrowserSetting_local_ai_model" xml:space="preserve">
+    <value>不下載本機 AI 模型</value>
+  </data>
+  <data name="BrowserSetting_local_ai_model_Desc" xml:space="preserve">
+    <value>Chrome 和 Edge 不再下載裝置端 AI 模型（Gemini Nano，約 4 GB），並刪除已下載的模型。依賴它的功能將無法使用。</value>
+  </data>
+  <data name="BrowserSetting_chrome_ai_features" xml:space="preserve">
+    <value>Chrome：關閉 Gemini 和 AI 功能</value>
+  </data>
+  <data name="BrowserSetting_chrome_ai_features_Desc" xml:space="preserve">
+    <value>關閉 Chrome 中的 Gemini、AI Mode、幫我寫、分頁頁比較以及 DevTools 中的 AI 輔助。</value>
+  </data>
+  <data name="BrowserSetting_edge_copilot" xml:space="preserve">
+    <value>Edge：隱藏 Copilot 圖標和邊欄</value>
+  </data>
+  <data name="BrowserSetting_edge_copilot_Desc" xml:space="preserve">
+    <value>隱藏 Copilot 按鈕和邊欄，邊欄也不再在後臺載入其套用。</value>
+  </data>
+  <data name="BrowserSetting_brave_leo" xml:space="preserve">
+    <value>Brave：關閉 Leo</value>
+  </data>
+  <data name="BrowserSetting_brave_leo_Desc" xml:space="preserve">
+    <value>關閉 Brave 的 AI 助手 Leo。</value>
+  </data>
+  <data name="BrowserSetting_firefox_ai" xml:space="preserve">
+    <value>Firefox：關閉 AI 功能</value>
+  </data>
+  <data name="BrowserSetting_firefox_ai_Desc" xml:space="preserve">
+    <value>關閉 Firefox 的生成式 AI 功能，例如聊天機器人邊欄和連結預覽。</value>
+  </data>
+  <data name="BrowserSetting_background_mode" xml:space="preserve">
+    <value>關閉後不在後臺執行</value>
+  </data>
+  <data name="BrowserSetting_background_mode_Desc" xml:space="preserve">
+    <value>關閉最後一個視窗時瀏覽器會真正退出，而不是留在系統系統匣中。</value>
+  </data>
+  <data name="BrowserSetting_memory_saver" xml:space="preserve">
+    <value>開啟節省記憶體</value>
+  </data>
+  <data name="BrowserSetting_memory_saver_Desc" xml:space="preserve">
+    <value>一段時間未使用的分頁頁會被解除安裝以釋放記憶體，開啟時重新載入。</value>
+  </data>
+  <data name="BrowserSetting_edge_startup_boost" xml:space="preserve">
+    <value>Edge：關閉啟動增強</value>
+  </data>
+  <data name="BrowserSetting_edge_startup_boost_Desc" xml:space="preserve">
+    <value>Edge 不再隨 Windows 啟動並保持處理程序執行以加快開啟速度。</value>
+  </data>
+  <data name="BrowserSetting_edge_sleeping_tabs" xml:space="preserve">
+    <value>Edge：開啟睡眠分頁頁</value>
+  </data>
+  <data name="BrowserSetting_edge_sleeping_tabs_Desc" xml:space="preserve">
+    <value>不活動的分頁頁會進入睡眠以節省記憶體和 CPU。</value>
+  </data>
+  <data name="BrowserSetting_edge_news_feed" xml:space="preserve">
+    <value>Edge：新分頁頁不顯示資訊</value>
+  </data>
+  <data name="BrowserSetting_edge_news_feed_Desc" xml:space="preserve">
+    <value>新分頁頁不再載入 Microsoft Start 的新聞、廣告和小元件。</value>
+  </data>
+  <data name="BrowserSetting_brave_extras" xml:space="preserve">
+    <value>Brave：關閉 Rewards、Wallet、VPN 和 News</value>
+  </data>
+  <data name="BrowserSetting_brave_extras_Desc" xml:space="preserve">
+    <value>關閉 Brave 內置的加密貨幣、VPN 和新聞服務，以及它們的後臺活動。</value>
+  </data>
+  <data name="BrowserSetting_parallel_downloads" xml:space="preserve">
+    <value>並行下載</value>
+  </data>
+  <data name="BrowserSetting_parallel_downloads_Desc" xml:space="preserve">
+    <value>大檔案會同時透過多個連接下載，通常更快。更改前請先關閉瀏覽器。</value>
+  </data>
+  <data name="BrowserSetting_dns_over_https" xml:space="preserve">
+    <value>DNS over HTTPS（自動）</value>
+  </data>
+  <data name="BrowserSetting_dns_over_https_Desc" xml:space="preserve">
+    <value>當你的 DNS 提供商支援時加密域名查詢，不支援時使用普通查詢。</value>
+  </data>
+  <data name="BrowserSetting_https_upgrades" xml:space="preserve">
+    <value>盡可能切換到 HTTPS</value>
+  </data>
+  <data name="BrowserSetting_https_upgrades_Desc" xml:space="preserve">
+    <value>當網站支援時，指向 http:// 頁面的連結會透過 HTTPS 開啟。</value>
+  </data>
+  <data name="BrowserSetting_https_only_balanced" xml:space="preserve">
+    <value>訪問僅 HTTP 的網站前警告</value>
+  </data>
+  <data name="BrowserSetting_https_only_balanced_Desc" xml:space="preserve">
+    <value>HTTPS-Only 模式（平衡）：開啟完全不支援 HTTPS 的網站前，瀏覽器會提醒你。</value>
+  </data>
+  <data name="BrowserSetting_block_external_extensions" xml:space="preserve">
+    <value>阻止其他程式安裝的擴充</value>
+  </data>
+  <data name="BrowserSetting_block_external_extensions_Desc" xml:space="preserve">
+    <value>其他軟體無法再在你不知情的情況下向瀏覽器新增擴充。</value>
+  </data>
+  <data name="BrowserSetting_password_leak" xml:space="preserve">
+    <value>檢查泄露的密碼</value>
+  </data>
+  <data name="BrowserSetting_password_leak_Desc" xml:space="preserve">
+    <value>將已儲存的密碼與已知的資料泄露進行比對（Chrome 密碼檢查、Edge 密碼監視器）。</value>
+  </data>
+  <data name="BrowserSetting_edge_typosquatting" xml:space="preserve">
+    <value>Edge：網址拼寫錯誤保護</value>
+  </data>
+  <data name="BrowserSetting_edge_typosquatting_Desc" xml:space="preserve">
+    <value>當你輸錯知名網站的地址並進入仿冒網站時，Edge 會發出警告。</value>
+  </data>
+  <data name="BrowserSetting_download_restrictions" xml:space="preserve">
+    <value>阻止惡意下載</value>
+  </data>
+  <data name="BrowserSetting_download_restrictions_Desc" xml:space="preserve">
+    <value>被安全瀏覽或 SmartScreen 識別為惡意軟體的下載會被直接阻止，而不只是警告。</value>
+  </data>
+  <data name="BrowserSetting_enhanced_safe_browsing" xml:space="preserve">
+    <value>增強型安全瀏覽</value>
+  </data>
+  <data name="BrowserSetting_enhanced_safe_browsing_Desc" xml:space="preserve">
+    <value>更強的實時防護，抵御網路釣魚和惡意軟體。會向 Google 發送更多瀏覽資料。</value>
+  </data>
+  <data name="BrowserSetting_block_device_apis" xml:space="preserve">
+    <value>網站不能請求 USB、串口、HID 或藍牙裝置</value>
+  </data>
+  <data name="BrowserSetting_block_device_apis_Desc" xml:space="preserve">
+    <value>網站無法再請求訪問已連接的裝置。滑鼠、鍵盤和手柄的網頁設定工具將無法使用。</value>
+  </data>
+  <data name="BrowserSetting_strict_origin_isolation" xml:space="preserve">
+    <value>嚴格按源隔離</value>
+  </data>
+  <data name="BrowserSetting_strict_origin_isolation_Desc" xml:space="preserve">
+    <value>每個網站源都使用獨立處理程序，更好地防御側信道攻擊。會佔用更多記憶體。更改前請先關閉瀏覽器。</value>
+  </data>
+  <data name="BrowserSettingBrowsers" xml:space="preserve">
+    <value>瀏覽器：{0}</value>
+  </data>
+  <data name="BrowserSettingNotInstalled" xml:space="preserve">
+    <value>{0}（未安裝）</value>
+  </data>
+  <data name="BrowserSettingNoBrowser" xml:space="preserve">
+    <value>不可用：未安裝這些瀏覽器中的任何一個（{0}）。</value>
+  </data>
+  <data name="BrowserSettingFlagNote" xml:space="preserve">
+    <value>實驗性標志：寫入瀏覽器自己的設定檔案，因此需要先關閉瀏覽器。</value>
+  </data>
+  <data name="BrowserSettingRestartNote" xml:space="preserve">
+    <value>重新啟動瀏覽器後生效。</value>
+  </data>
+  <data name="BrowserSettingDetails" xml:space="preserve">
+    <value>顯示詳細資訊</value>
+  </data>
+  <data name="BrowserSettingLocked" xml:space="preserve">
+    <value>已在 TweakHub 之外設定。單擊可在此管理。</value>
+  </data>
+  <data name="BrowserRestartButton" xml:space="preserve">
+    <value>重新啟動 {0}</value>
+  </data>
+  <data name="BrowserRestartHint" xml:space="preserve">
+    <value>重新啟動 {0} 以套用此更改</value>
+  </data>
+  <data name="BrowserRestartConfirm" xml:space="preserve">
+    <value>{0} 將關閉並重新開啟以套用更改。是否重新開啟目前已開啟的分頁頁？</value>
+  </data>
+  <data name="BrowserRestartKeepTabs" xml:space="preserve">
+    <value>重新啟動並恢復分頁頁</value>
+  </data>
+  <data name="BrowserRestartNoTabs" xml:space="preserve">
+    <value>重新啟動但不恢復分頁頁</value>
+  </data>
+  <data name="BrowserRestartFirefox" xml:space="preserve">
+    <value>Firefox 將關閉並重新開啟以套用更改。只有在其設定中開啟了「開啟先前的視窗和分頁頁」時，才會恢復分頁頁。</value>
+  </data>
+  <data name="BrowserRestartFailed" xml:space="preserve">
+    <value>{0} 未能關閉。請手動關閉後重新開啟。</value>
+  </data>
+  <data name="BrowserExtensionsTitle" xml:space="preserve">
+    <value>擴充</value>
+  </data>
+  <data name="BrowserExtInstalled" xml:space="preserve">
+    <value>已安裝</value>
+  </data>
+  <data name="BrowserExtAvailable" xml:space="preserve">
+    <value>推薦，尚未安裝</value>
+  </data>
+  <data name="BrowserSaveSelection" xml:space="preserve">
+    <value>儲存目前選擇</value>
+  </data>
+  <data name="BrowserMyPreset" xml:space="preserve">
+    <value>我的預設</value>
+  </data>
+  <data name="BrowserInPreset" xml:space="preserve">
+    <value>加入或移出我的預設</value>
+  </data>
+  <data name="BrowserApplyHint" xml:space="preserve">
+    <value>套用我的預設：開啟帶星標的設定並安裝帶星標的擴充。</value>
+  </data>
+  <data name="BrowserSaveHint" xml:space="preserve">
+    <value>將本機已開啟的設定和已安裝的擴充加入我的預設。</value>
+  </data>
+  <data name="BrowserSettingRelock" xml:space="preserve">
+    <value>已解鎖：TweakHub 可以更改它。點擊可重新鎖定。</value>
+  </data>
+  <data name="BrowserPresetsLabel" xml:space="preserve">
+    <value>預設</value>
+  </data>
+  <data name="BrowserPresetHint" xml:space="preserve">
+    <value>開啟 {0} 項設定。安裝：{1}</value>
+  </data>
+  <data name="BrowserExtDisable" xml:space="preserve">
+    <value>停用</value>
+  </data>
+  <data name="BrowserExtEnable" xml:space="preserve">
+    <value>啟用</value>
+  </data>
+  <data name="BrowserExtUninstall" xml:space="preserve">
+    <value>解除安裝</value>
+  </data>
+  <data name="BrowserExtDisabled" xml:space="preserve">
+    <value>已由 TweakHub 停用</value>
+  </data>
+  <data name="BrowserExtBlockedElsewhere" xml:space="preserve">
+    <value>被其他策略阻止</value>
+  </data>
+  <data name="BrowserExtensionsPage" xml:space="preserve">
+    <value>擴充頁面</value>
+  </data>
+  <data name="BrowserOpenBrowser" xml:space="preserve">
+    <value>開啟 {0}</value>
+  </data>
+  <data name="BrowserPasteAddress" xml:space="preserve">
+    <value>{0} 不允許其他程式開啟此頁面。
+
+地址已複製。開啟 {0}，點擊地址欄，按 Ctrl+V，然後按 Enter。</value>
+  </data>
+  <data name="BrowserDisableConfirm" xml:space="preserve">
+    <value>要在 {1} 中停用 {0} 嗎？瀏覽器策略會將其關閉；在此點「啟用」可重新開啟。
+
+{2}</value>
+  </data>
+  <data name="BrowserUninstallConfirm" xml:space="preserve">
+    <value>{0} 並非由 TweakHub 安裝，需由 {1} 刪除：請使用其商店頁面上的按鈕，或擴充頁面。</value>
+  </data>
+  <data name="GamingSetup" xml:space="preserve">
+    <value>遊戲最佳化設定</value>
+  </data>
+  <data name="GamingSetupHint" xml:space="preserve">
+    <value>關閉一份簡短、固定的後臺服務、啟動套用和任務清單。不會刪除任何內容，「還原」可復原。</value>
+  </data>
+  <data name="GamingRestore" xml:space="preserve">
+    <value>還原遊戲最佳化設定</value>
+  </data>
+  <data name="GamingPreviewTitle" xml:space="preserve">
+    <value>遊戲最佳化設定</value>
+  </data>
+  <data name="GamingPreviewMessage" xml:space="preserve">
+    <value>勾選要關閉的項目。不會解除安裝任何內容，「還原」可恢復所有改動。之後顯示的處理程序數量只是觀測值，並不保證效能提升。</value>
+  </data>
+  <data name="GamingPreviewElevation" xml:space="preserve">
+    <value>Windows 將只請求一次系統管理員權限。</value>
+  </data>
+  <data name="GamingResultTitle" xml:space="preserve">
+    <value>遊戲最佳化設定結果</value>
+  </data>
+  <data name="GamingRestoreTitle" xml:space="preserve">
+    <value>還原遊戲最佳化設定</value>
+  </data>
+  <data name="GamingRestoreConfirm" xml:space="preserve">
+    <value>要恢復遊戲最佳化設定更改過的啟動設定嗎？此後你自己改動的項目不會被觸及。</value>
+  </data>
+  <data name="GamingNothingToDo" xml:space="preserve">
+    <value>目前沒有需要更改的內容：</value>
+  </data>
+  <data name="GamingProcesses" xml:space="preserve">
+    <value>執行中的處理程序：之前 {0} 個，之後 {1} 個（僅為觀測）。</value>
+  </data>
+  <data name="GamingDeferred" xml:space="preserve">
+    <value>有 {0} 項更改將在登出或重新啟動後生效。</value>
+  </data>
+  <data name="GamingOutcomeStoppedNow" xml:space="preserve">
+    <value>{0}：已關閉並立即停止</value>
+  </data>
+  <data name="GamingOutcomeStartupChanged" xml:space="preserve">
+    <value>{0}：將從下次登入或重新啟動起關閉</value>
+  </data>
+  <data name="GamingOutcomeAlreadyConfigured" xml:space="preserve">
+    <value>{0}：已處於關閉狀態</value>
+  </data>
+  <data name="GamingOutcomeSkipped" xml:space="preserve">
+    <value>{0}：已跳過</value>
+  </data>
+  <data name="GamingOutcomeFailed" xml:space="preserve">
+    <value>{0}：失敗</value>
+  </data>
+  <data name="GamingOutcomeRestored" xml:space="preserve">
+    <value>{0}：已還原</value>
+  </data>
+  <data name="GamingOutcomeAlreadyRestored" xml:space="preserve">
+    <value>{0}：已是原來的狀態</value>
+  </data>
+  <data name="GamingOutcomeConflict" xml:space="preserve">
+    <value>{0}：未改動，因為它在遊戲最佳化設定之後被更改過</value>
+  </data>
+  <data name="GamingReasonNotFound" xml:space="preserve">
+    <value>未找到</value>
+  </data>
+  <data name="GamingReasonUnverified" xml:space="preserve">
+    <value>無法確認是預期的程式</value>
+  </data>
+  <data name="GamingReasonManagedElsewhere" xml:space="preserve">
+    <value>已在維護或啟動頁面中管理</value>
+  </data>
+  <data name="GamingReasonChanged" xml:space="preserve">
+    <value>預覽之後已更改</value>
+  </data>
+  <data name="GamingReasonOtherAccount" xml:space="preserve">
+    <value>屬於其他帳戶</value>
+  </data>
+  <data name="GamingReasonDependentsRunning" xml:space="preserve">
+    <value>其他正在執行的服務依賴它</value>
+  </data>
+  <data name="GamingReasonFeatureInUse" xml:space="preserve">
+    <value>該功能正在使用</value>
+  </data>
+  <data name="GamingReasonUnknown" xml:space="preserve">
+    <value>意外狀態</value>
+  </data>
+  <data name="GamingReasonStartFailed" xml:space="preserve">
+    <value>無法重新啟動</value>
+  </data>
+  <data name="GamingItemMapsBroker" xml:space="preserve">
+    <value>離線地圖服務</value>
+  </data>
+  <data name="GamingItemPcaSvc" xml:space="preserve">
+    <value>程式相容性助手</value>
+  </data>
+  <data name="GamingItemRetailDemo" xml:space="preserve">
+    <value>零售演示服務</value>
+  </data>
+  <data name="GamingItemDiscord" xml:space="preserve">
+    <value>登入時啟動 Discord</value>
+  </data>
+  <data name="GamingItemSteam" xml:space="preserve">
+    <value>登入時啟動 Steam</value>
+  </data>
+  <data name="GamingItemEpicGamesLauncher" xml:space="preserve">
+    <value>登入時啟動 Epic Games Launcher</value>
+  </data>
+  <data name="GamingItemEdgeAutoLaunch" xml:space="preserve">
+    <value>登入時 Edge 後臺啟動</value>
+  </data>
+  <data name="GamingItemCeipConsolidator" xml:space="preserve">
+    <value>客戶體驗改善計劃任務</value>
+  </data>
+  <data name="GamingItemFeedbackDmClient" xml:space="preserve">
+    <value>反饋調查任務</value>
+  </data>
+  <data name="GamingItemFeedbackDmClientScenario" xml:space="preserve">
+    <value>反饋調查下載任務</value>
+  </data>
+  <data name="GamingItemChromePehDaily" xml:space="preserve">
+    <value>Chrome 輔助任務（每日）</value>
+  </data>
+  <data name="GamingItemChromePehMetrics" xml:space="preserve">
+    <value>Chrome 輔助任務（指標）</value>
+  </data>
+  <data name="GamingImpactMapsBroker" xml:space="preserve">
+    <value>已下載的離線地圖將不再在後臺更新。</value>
+  </data>
+  <data name="GamingImpactPcaSvc" xml:space="preserve">
+    <value>Windows 不再為舊程式推薦相容性修復。</value>
+  </data>
+  <data name="GamingImpactRetailDemo" xml:space="preserve">
+    <value>普通電腦上沒有影響：它只用於商店演示模式。</value>
+  </data>
+  <data name="GamingImpactDiscord" xml:space="preserve">
+    <value>登入時不再自動開啟 Discord；需要時請自行啟動。</value>
+  </data>
+  <data name="GamingImpactSteam" xml:space="preserve">
+    <value>登入時不再自動開啟 Steam；下載將等到你啟動它。</value>
+  </data>
+  <data name="GamingImpactEpicGamesLauncher" xml:space="preserve">
+    <value>登入時不再自動開啟 Epic Games Launcher；更新將等到你啟動它。</value>
+  </data>
+  <data name="GamingImpactEdgeAutoLaunch" xml:space="preserve">
+    <value>Edge 不再在後臺預載入，開啟時可能稍慢。</value>
+  </data>
+  <data name="GamingImpactCeipConsolidator" xml:space="preserve">
+    <value>Windows 不再透過此任務發送使用統計。</value>
+  </data>
+  <data name="GamingImpactFeedbackDmClient" xml:space="preserve">
+    <value>Windows 不再準備反饋調查。</value>
+  </data>
+  <data name="GamingImpactFeedbackDmClientScenario" xml:space="preserve">
+    <value>Windows 不再下載反饋調查內容。</value>
+  </data>
+  <data name="GamingImpactChromePehDaily" xml:space="preserve">
+    <value>Chrome 輔助程式不再執行每日檢查。</value>
+  </data>
+  <data name="GamingImpactChromePehMetrics" xml:space="preserve">
+    <value>Chrome 輔助程式不再發送使用指標。</value>
+  </data>
+</root>

@@ -1,0 +1,1121 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Title" xml:space="preserve">
+    <value>Aygıtlar ve gecikme</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Güvenle devre dışı bırakabileceğiniz aygıtları, kesme ayarlarını, giriş aygıtlarınızın USB yolunu ve kararlılığa zarar veren ayarları gözden geçirin. Her değişiklik onay ister ve geri alınabilir.</value>
+  </data>
+  <data name="TabDevices" xml:space="preserve">
+    <value>Aygıtlar</value>
+  </data>
+  <data name="TabInterrupts" xml:space="preserve">
+    <value>Kesmeler ve MSI</value>
+  </data>
+  <data name="TabUsb" xml:space="preserve">
+    <value>USB ve giriş</value>
+  </data>
+  <data name="TabChecks" xml:space="preserve">
+    <value>Ayar denetimi</value>
+  </data>
+  <data name="TabTools" xml:space="preserve">
+    <value>Araçlar ve kaynaklar</value>
+  </data>
+  <data name="Scan" xml:space="preserve">
+    <value>Tara</value>
+  </data>
+  <data name="Scanning" xml:space="preserve">
+    <value>Tak ve Çalıştır aygıtları okunuyor…</value>
+  </data>
+  <data name="Scanned" xml:space="preserve">
+    <value>Tarama zamanı: {0}. Siz bir eylem seçene kadar hiçbir şey değiştirilmez.</value>
+  </data>
+  <data name="ScanFailed" xml:space="preserve">
+    <value>Tarama tamamlanamadı: {0}</value>
+  </data>
+  <data name="DevicesDescription" xml:space="preserve">
+    <value>Gecikme kılavuzlarının sıkça devre dışı bıraktığı aygıtlarla ilgili notlar ve bunu yaparsanız neyin çalışmayacağını içeren Tak ve Çalıştır envanteri. "Mevcut değil" veya "alt aygıt yok", bir aygıtın kullanılmadığını asla kanıtlamaz.</value>
+  </data>
+  <data name="EnableAll" xml:space="preserve">
+    <value>Tümünü yeniden etkinleştir</value>
+  </data>
+  <data name="EnableAllHint" xml:space="preserve">
+    <value>TweakHub'ın devre dışı bıraktığı her aygıtı yeniden etkinleştirir. Başka yerde devre dışı bırakılan aygıtlar olduğu gibi bırakılır.</value>
+  </data>
+  <data name="Export" xml:space="preserve">
+    <value>Raporu dışa aktar</value>
+  </data>
+  <data name="TileTotal" xml:space="preserve">
+    <value>Aygıtlar</value>
+  </data>
+  <data name="TileSuggested" xml:space="preserve">
+    <value>Notu olanlar</value>
+  </data>
+  <data name="TileDisabled" xml:space="preserve">
+    <value>Devre dışı</value>
+  </data>
+  <data name="TileProblems" xml:space="preserve">
+    <value>Sorunlu olanlar</value>
+  </data>
+  <data name="CategoriesTitle" xml:space="preserve">
+    <value>Aygıt durumu</value>
+  </data>
+  <data name="SuggestedOnly" xml:space="preserve">
+    <value>Yalnızca notu olan aygıtlar</value>
+  </data>
+  <data name="ColumnClass" xml:space="preserve">
+    <value>Sınıf</value>
+  </data>
+  <data name="ColumnCategory" xml:space="preserve">
+    <value>Durum</value>
+  </data>
+  <data name="ColumnAdvice" xml:space="preserve">
+    <value>Not</value>
+  </data>
+  <data name="Breaks" xml:space="preserve">
+    <value>Çalışmayacak olanlar:</value>
+  </data>
+  <data name="Disable" xml:space="preserve">
+    <value>Devre dışı bırak</value>
+  </data>
+  <data name="Enable" xml:space="preserve">
+    <value>Etkinleştir</value>
+  </data>
+  <data name="DisableConfirmTitle" xml:space="preserve">
+    <value>Aygıt devre dışı bırakılsın mı?</value>
+  </data>
+  <data name="DisableConfirmMessage" xml:space="preserve">
+    <value>{0} Aygıt Yöneticisi'nde devre dışı bırakılacak. Bu listeden veya Tümünü yeniden etkinleştir ile yeniden etkinleştirebilirsiniz.</value>
+  </data>
+  <data name="HighRiskWarning" xml:space="preserve">
+    <value>Uyarı: bu bir çekirdek sistem, depolama, ağ veya giriş aygıtı. Devre dışı bırakmak Windows'un önyüklenmesini engelleyebilir ya da sizi klavyesiz, faresiz veya ağsız bırakabilir.</value>
+  </data>
+  <data name="AvoidWarning" xml:space="preserve">
+    <value>Bu aygıt gecikme kılavuzlarında sıkça listelenir, ancak devre dışı bırakmak güvenilir bir fayda sağlamaz ve sorunlara yol açabilir. TweakHub etkin bırakmanızı önerir.</value>
+  </data>
+  <data name="ToggleFailedTitle" xml:space="preserve">
+    <value>Aygıt değiştirilmedi</value>
+  </data>
+  <data name="InterruptsDescription" xml:space="preserve">
+    <value>PCI aygıtları ve CPU'ya nasıl sinyal verdikleri. MSI (ileti sinyalli kesmeler) paylaşılan kesme hatlarını önler; öncelik ve CPU benzeşimi yalnızca belirli durumlarda yardımcı olan gelişmiş ayarlardır.</value>
+  </data>
+  <data name="RestartNote" xml:space="preserve">
+    <value>Değişiklikler yeniden başlatmadan sonra uygulanır.</value>
+  </data>
+  <data name="TilePciDevices" xml:space="preserve">
+    <value>PCI aygıtları</value>
+  </data>
+  <data name="TileMsi" xml:space="preserve">
+    <value>MSI kullanan</value>
+  </data>
+  <data name="TileAffinity" xml:space="preserve">
+    <value>Özel benzeşim</value>
+  </data>
+  <data name="InterruptModeByClass" xml:space="preserve">
+    <value>Sınıfa göre kesme modu</value>
+  </data>
+  <data name="InterruptMsi" xml:space="preserve">
+    <value>MSI</value>
+  </data>
+  <data name="InterruptLineBased" xml:space="preserve">
+    <value>Hat tabanlı</value>
+  </data>
+  <data name="ColumnMode" xml:space="preserve">
+    <value>Mod</value>
+  </data>
+  <data name="ColumnLimit" xml:space="preserve">
+    <value>İletiler</value>
+  </data>
+  <data name="ColumnPriority" xml:space="preserve">
+    <value>Öncelik</value>
+  </data>
+  <data name="ColumnAffinity" xml:space="preserve">
+    <value>CPU benzeşimi</value>
+  </data>
+  <data name="AffinityAuto" xml:space="preserve">
+    <value>Otomatik (Windows)</value>
+  </data>
+  <data name="PriorityUndefined" xml:space="preserve">
+    <value>Varsayılan</value>
+  </data>
+  <data name="PriorityLow" xml:space="preserve">
+    <value>Düşük</value>
+  </data>
+  <data name="PriorityNormal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="PriorityHigh" xml:space="preserve">
+    <value>Yüksek</value>
+  </data>
+  <data name="EditorHint" xml:space="preserve">
+    <value>Yalnızca gerekeni değiştirin, her seferinde tek aygıt, ve yeniden başlatmadan sonra test edin. Özgünü geri yükle, TweakHub'ın bulduğu değerleri yerine koyar.</value>
+  </data>
+  <data name="UseMsi" xml:space="preserve">
+    <value>İleti sinyalli kesmeleri (MSI) kullan</value>
+  </data>
+  <data name="MsiNotSupported" xml:space="preserve">
+    <value>Bu aygıtın sürücüsü MSI desteği bildirmiyor.</value>
+  </data>
+  <data name="AffinityHint" xml:space="preserve">
+    <value>Bu aygıtın kesmelerini işleyebilecek CPU'ları seçin. Geçerli ayarı korumak için hepsini kapalı bırakın; otomatiğe dönmek için Özgünü geri yükle'yi kullanın.</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Uygula</value>
+  </data>
+  <data name="RestoreOriginal" xml:space="preserve">
+    <value>Özgün hâline döndür</value>
+  </data>
+  <data name="ApplyConfirmTitle" xml:space="preserve">
+    <value>Kesme ayarları değiştirilsin mi?</value>
+  </data>
+  <data name="ApplyConfirmMessage" xml:space="preserve">
+    <value>TweakHub, {0} aygıtının kesme ayarlarını yedekleyip değiştirecek. Yeniden başlatmadan sonra aygıt çalışmazsa Özgünü geri yükle'yi veya Güvenli Mod'u kullanın.</value>
+  </data>
+  <data name="ApplyFailedTitle" xml:space="preserve">
+    <value>Değişiklik uygulanmadı</value>
+  </data>
+  <data name="ApplyFailedMessage" xml:space="preserve">
+    <value>Değişiklik yazılamadı veya doğrulanamadı. Yönetici istemini kabul ettiğinizi denetleyin.</value>
+  </data>
+  <data name="UsbDescription" xml:space="preserve">
+    <value>Her fare, klavye ve oyun kumandasından CPU'ya giden yol: her harici hub bir atlama ekler ve USB güç tasarrufu uyanma gecikmeleri ekleyebilir.</value>
+  </data>
+  <data name="PlanSuspendTitle" xml:space="preserve">
+    <value>USB seçmeli askıya alma</value>
+  </data>
+  <data name="PlanSuspendDescription" xml:space="preserve">
+    <value>Windows'un etkin planda boştaki USB aygıtlarının gücünü kesmesine izin verir. Kapatmak masaüstlerinde uyanma sıçramalarını önler; dizüstüler bir miktar pil ömrü kaybedebilir.</value>
+  </data>
+  <data name="PlanSuspendOn" xml:space="preserve">
+    <value>Etkin planda açık (fişe takılıyken)</value>
+  </data>
+  <data name="PlanSuspendOff" xml:space="preserve">
+    <value>Etkin planda kapalı (fişe takılıyken)</value>
+  </data>
+  <data name="PlanSuspendUnknown" xml:space="preserve">
+    <value>Etkin planda kullanılamıyor</value>
+  </data>
+  <data name="PlanSuspendDisable" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="PollingTitle" xml:space="preserve">
+    <value>Fare yoklama testi</value>
+  </data>
+  <data name="PollingDescription" xml:space="preserve">
+    <value>Farenizin Windows'a ne sıklıkta bildirim gönderdiğini ham giriş iletilerinden tahmin eder. Tarayıcısız ve yereldir; mikrosaniye hassasiyeti için DeepPoll kullanın.</value>
+  </data>
+  <data name="PollingStart" xml:space="preserve">
+    <value>Testi başlat</value>
+  </data>
+  <data name="PollingMove" xml:space="preserve">
+    <value>Fareyi 4 saniye boyunca hızla daireler çizerek hareket ettirin…</value>
+  </data>
+  <data name="PollingTooFew" xml:space="preserve">
+    <value>Yeterli hareket yakalanamadı. TweakHub'ı odakta tutun ve fareyi sürekli hareket ettirin.</value>
+  </data>
+  <data name="PollingResult" xml:space="preserve">
+    <value>{0} bildirim ölçüldü. Çubuklar hızın ne kadar kararlı olduğunu gösterir.</value>
+  </data>
+  <data name="ControllerTestTitle" xml:space="preserve"><value>Kumanda bildirim zamanlaması</value></data>
+  <data name="ControllerTestDescription" xml:space="preserve"><value>Bağlı her oyun kumandasının Windows'a ne sıklıkta ve ne kadar düzenli bildirim gönderdiğini ölçer: Xbox kumandaları için XInput; DualShock 4, DualSense ve diğer HID kumandaları için Raw Input.</value></data>
+  <data name="ControllerTestLimits" xml:space="preserve"><value>Bu, düğmeden ekrana toplam gecikme değildir: onu ölçmek harici donanım gerektirir. Xbox kumandaları yalnızca bir şey değiştiğinde bildirim sayar, bu yüzden sabit veya kenarında tutulan bir çubuk sonucu düşürür.</value></data>
+  <data name="ControllerTestMove" xml:space="preserve"><value>Her iki çubuğu {0} saniye boyunca durmadan yavaşça daireler çizerek çevirin…</value></data>
+  <data name="ControllerTestNone" xml:space="preserve"><value>Kumanda bulunamadı. Birini bağlayın, uyandırmak için bir düğmeye basın ve testi yeniden başlatın.</value></data>
+  <data name="ControllerTestFailed" xml:space="preserve"><value>Test çalıştırılamadı: {0}</value></data>
+  <data name="ControllerTestTooFew" xml:space="preserve"><value>Bu kumandadan yeterli bildirim alınamadı ({0}). Yeniden başlatın ve test boyunca iki çubuğu da hareket ettirin.</value></data>
+  <data name="ControllerTestDisconnected" xml:space="preserve"><value>Test sırasında kumandanın bağlantısı kesildi: veriler yalnızca o ana kadarki süreyi kapsar.</value></data>
+  <data name="ControllerXInput" xml:space="preserve"><value>XInput kumandası {0}</value></data>
+  <data name="ControllerTimingIntervals" xml:space="preserve"><value>Ortanca aralık {0} ms · seğirme {1} ms (ortancadan ortalama sapma) · aralıkların %99'u {2} ms içinde</value></data>
+  <data name="ControllerTimingSamples" xml:space="preserve"><value>{0} aralık ölçüldü · diğerleriyle birlikte gelen {1} bildirim hariç tutuldu</value></data>
+  <data name="ControllerReadStep" xml:space="preserve"><value>Kumanda durumu ortalama her {0} ms'de okundu: daha küçük farklar görülmez.</value></data>
+  <data name="ControllerAverageWait" xml:space="preserve"><value>Tahmin: yeni bir giriş bir sonraki bildirimi ortalama yaklaşık {0} ms bekler (ortanca aralığın yarısı). Bu ölçülmedi, hesaplandı.</value></data>
+  <data name="DualShockToolsNote" xml:space="preserve"><value>DualShock 4, DualSense veya DualSense Edge mi kullanıyorsunuz? DualShock Tools onları test eder ve kalibre eder. Chrome veya Edge (WebHID) gerektiren harici bir web sitesidir. Kalibrasyon kumandanın kendisini değiştirebilir: önce sitenin talimatlarını okuyun.</value></data>
+  <data name="DualShockToolsOpen" xml:space="preserve"><value>DualShock Tools'u aç</value></data>
+  <data name="InputDevicesTitle" xml:space="preserve">
+    <value>Giriş aygıtları</value>
+  </data>
+  <data name="NoInputDevices" xml:space="preserve">
+    <value>Fare, klavye veya oyun kumandası bulunamadı.</value>
+  </data>
+  <data name="InputMouse" xml:space="preserve">
+    <value>Fare</value>
+  </data>
+  <data name="InputKeyboard" xml:space="preserve">
+    <value>Klavye</value>
+  </data>
+  <data name="InputController" xml:space="preserve">
+    <value>Oyun kumandası</value>
+  </data>
+  <data name="NotUsb" xml:space="preserve">
+    <value>USB üzerinden bağlı değil</value>
+  </data>
+  <data name="HubsNone" xml:space="preserve">
+    <value>Doğrudan denetleyiciye (harici hub yok)</value>
+  </data>
+  <data name="Hubs" xml:space="preserve">
+    <value>Yolda {0} harici hub</value>
+  </data>
+  <data name="HopController" xml:space="preserve">
+    <value>USB denetleyicisi</value>
+  </data>
+  <data name="HopHub" xml:space="preserve">
+    <value>Hub</value>
+  </data>
+  <data name="HopCpu" xml:space="preserve">
+    <value>İşlemci ve yonga seti</value>
+  </data>
+  <data name="ControllerMode" xml:space="preserve">
+    <value>Denetleyici: {0}</value>
+  </data>
+  <data name="ControllerUnknown" xml:space="preserve">
+    <value>Denetleyici modu bilinmiyor</value>
+  </data>
+  <data name="DeviceSuspendOn" xml:space="preserve">
+    <value>güç tasarrufuna izin veriliyor</value>
+  </data>
+  <data name="DeviceSuspendOff" xml:space="preserve">
+    <value>güç tasarrufu kapalı</value>
+  </data>
+  <data name="DeviceSuspendDisable" xml:space="preserve">
+    <value>Güç tasarrufunu kapat</value>
+  </data>
+  <data name="ReconnectNote" xml:space="preserve">
+    <value>Tamam. Değişikliği uygulamak için aygıtı çıkarıp yeniden takın veya bilgisayarı yeniden başlatın.</value>
+  </data>
+  <data name="ChecksDescription" xml:space="preserve">
+    <value>Kararlılığa, güvenliğe veya girişe zarar veren popüler ayarları (RepairBadTweaks listesi) arar ve Windows varsayılanını geri koyar. Kayıt defteri onarımları yedek tutar ve geri alınabilir.</value>
+  </data>
+  <data name="ChecksScan" xml:space="preserve">
+    <value>Denetle</value>
+  </data>
+  <data name="ChecksScanElevatedHint" xml:space="preserve">
+    <value>Yönetici hakları gerektiren önyükleme zamanlayıcı ayarlarını da okur.</value>
+  </data>
+  <data name="ChecksSummary" xml:space="preserve">
+    <value>{0} denetim, {1} tanesi düzeltilecek.</value>
+  </data>
+  <data name="ChecksManagedNote" xml:space="preserve">
+    <value>Win32PrioritySeparation, Prefetch ve SysMain, TweakHub'ın yedeklerini tuttuğu Kayıt Defteri Ayarları tarafından yönetilir.</value>
+  </data>
+  <data name="Repair" xml:space="preserve">
+    <value>Varsayılana döndür</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Geri al</value>
+  </data>
+  <data name="RepairConfirmTitle" xml:space="preserve">
+    <value>Windows varsayılanı geri yüklensin mi?</value>
+  </data>
+  <data name="RepairConfirmMessage" xml:space="preserve">
+    <value>{0} Windows varsayılanına döndürülecek.</value>
+  </data>
+  <data name="RepairNoUndo" xml:space="preserve">
+    <value>Bu onarım bir Windows komutu çalıştırır ve TweakHub'dan geri alınamaz.</value>
+  </data>
+  <data name="RepairVerifyFailed" xml:space="preserve">
+    <value>Kayıt defteri değişikliği doğrulanamadı.</value>
+  </data>
+  <data name="CheckStatusOk" xml:space="preserve">
+    <value>Varsayılan</value>
+  </data>
+  <data name="CheckStatusFlagged" xml:space="preserve">
+    <value>Bir ayar tarafından değiştirilmiş</value>
+  </data>
+  <data name="CheckStatusNeedsAdministrator" xml:space="preserve">
+    <value>Okumak için yönetici olarak denetleyin</value>
+  </data>
+  <data name="CategoryHealthy" xml:space="preserve">
+    <value>Çalışıyor</value>
+  </data>
+  <data name="CategoryHealthyHint" xml:space="preserve">
+    <value>Mevcut ve Tak ve Çalıştır sorunu yok. Bu, ne kadar kullanıldığını ölçmez.</value>
+  </data>
+  <data name="CategoryNotPresent" xml:space="preserve">
+    <value>Mevcut değil</value>
+  </data>
+  <data name="CategoryNotPresentHint" xml:space="preserve">
+    <value>Windows tarafından hatırlanıyor ama şu anda bağlı değil (genellikle kod 45): örneğin eski bir USB bağlantı noktası, monitör veya sanal aygıt. Arıza ya da gecikme sorunu değildir; devre dışı bırakmanın faydası yoktur.</value>
+  </data>
+  <data name="CategoryDisabled" xml:space="preserve">
+    <value>Devre dışı</value>
+  </data>
+  <data name="CategoryDisabledHint" xml:space="preserve">
+    <value>Aygıt Yöneticisi'nde devre dışı (sorun kodu 22).</value>
+  </data>
+  <data name="CategoryProblem" xml:space="preserve">
+    <value>Sorunlu olanlar</value>
+  </data>
+  <data name="CategoryProblemHint" xml:space="preserve">
+    <value>Windows bu aygıt için bir hata bildiriyor: devre dışı bırakmak yerine sürücüyü teşhis edin.</value>
+  </data>
+  <data name="CategoryIdleBus" xml:space="preserve">
+    <value>Alt aygıtı olmayan veri yolu</value>
+  </data>
+  <data name="CategoryIdleBusHint" xml:space="preserve">
+    <value>Şu anda bağlı aygıtı olmayan bir veri yolu veya numaralandırıcı; sonradan bir aygıt göründüğünde gerekebilir.</value>
+  </data>
+  <data name="AdviceCommon" xml:space="preserve">
+    <value>Devre dışı bırakmak genellikle güvenlidir</value>
+  </data>
+  <data name="AdviceSituational" xml:space="preserve">
+    <value>Ne kullandığınıza bağlı</value>
+  </data>
+  <data name="AdviceAvoid" xml:space="preserve">
+    <value>Etkin bırakın</value>
+  </data>
+  <data name="RuleHpet" xml:space="preserve">
+    <value>Yüksek hassasiyetli olay zamanlayıcısı: gecikme kılavuzlarında sıkça devre dışı bırakılır, ancak modern Windows zamanlayıcılarını kendisi seçer ve kapatmak güvenilir bir kazanç sağlamaz.</value>
+  </data>
+  <data name="RuleHpetBreaks" xml:space="preserve">
+    <value>Onu bekleyen bazı oyunlar, araçlar ve eski sürücüler; zamanlama daha az kararlı olabilir.</value>
+  </data>
+  <data name="RuleSmBus" xml:space="preserve">
+    <value>SMBus denetleyicisi: anakart üzerindeki bellek ve sensör yongalarını okur.</value>
+  </data>
+  <data name="RuleSmBusBreaks" xml:space="preserve">
+    <value>Donanım izleme, RAM bilgisi, RGB aydınlatma ve fan kontrol araçları.</value>
+  </data>
+  <data name="RuleKernelDebug" xml:space="preserve">
+    <value>Yalnızca ağ üzerinden çekirdek hata ayıklaması için kullanılan ağ bağdaştırıcısı.</value>
+  </data>
+  <data name="RuleKernelDebugBreaks" xml:space="preserve">
+    <value>Ağ üzerinden çekirdek hata ayıklaması (yalnızca geliştiriciler).</value>
+  </data>
+  <data name="RuleSystemSpeaker" xml:space="preserve">
+    <value>Eski tarz sistem bipleri için anakart hoparlörü.</value>
+  </data>
+  <data name="RuleSystemSpeakerBreaks" xml:space="preserve">
+    <value>Yalnızca anakart bip sesi.</value>
+  </data>
+  <data name="RuleWanMiniport" xml:space="preserve">
+    <value>Yerleşik VPN ve çevirmeli bağlantı protokolleri (IKEv2, L2TP, PPTP, SSTP, PPPoE).</value>
+  </data>
+  <data name="RuleWanMiniportBreaks" xml:space="preserve">
+    <value>Windows VPN bağlantıları, PPPoE internet ve bazı üçüncü taraf VPN istemcileri.</value>
+  </data>
+  <data name="RuleRdpBus" xml:space="preserve">
+    <value>Yerel aygıtları Uzak Masaüstü oturumlarına yönlendirir.</value>
+  </data>
+  <data name="RuleRdpBusBreaks" xml:space="preserve">
+    <value>Uzak Masaüstü oturumlarındaki yazıcılar, sürücüler ve USB aygıtları.</value>
+  </data>
+  <data name="RuleVirtualDrive" xml:space="preserve">
+    <value>Windows'un VHD ve VHDX dosyalarından bağladığı sanal diskleri oluşturur.</value>
+  </data>
+  <data name="RuleVirtualDriveBreaks" xml:space="preserve">
+    <value>Sanal disk (VHD/VHDX) bağlama ve buna dayanan araçlar.</value>
+  </data>
+  <data name="RuleNdisVirtual" xml:space="preserve">
+    <value>VPN'ler ve sanallaştırma araçları için sanal ağ bağdaştırıcıları oluşturur.</value>
+  </data>
+  <data name="RuleNdisVirtualBreaks" xml:space="preserve">
+    <value>Bazı VPN istemcileri ve sanal makine ağı.</value>
+  </data>
+  <data name="RuleUmBus" xml:space="preserve">
+    <value>Kullanıcı modu sürücüleri için veri yolu.</value>
+  </data>
+  <data name="RuleUmBusBreaks" xml:space="preserve">
+    <value>Bazı sensörler, taşınabilir aygıtlar, yazıcılar ve karma gerçeklik başlıkları.</value>
+  </data>
+  <data name="RuleCompositeBus" xml:space="preserve">
+    <value>Windows'un bileşik aygıtlar oluşturmak için kullandığı veri yolu.</value>
+  </data>
+  <data name="RuleCompositeBusBreaks" xml:space="preserve">
+    <value>Bazı kablosuz bağdaştırıcılar, Bluetooth LE aygıtları ve yerleştirme istasyonları.</value>
+  </data>
+  <data name="RuleHyperV" xml:space="preserve">
+    <value>Hyper-V sanallaştırma altyapısı.</value>
+  </data>
+  <data name="RuleHyperVBreaks" xml:space="preserve">
+    <value>Hyper-V, WSL 2, Windows Korumalı Alanı, Docker Desktop ve sanallaştırma tabanlı güvenlik.</value>
+  </data>
+  <data name="RuleWifiDirect" xml:space="preserve">
+    <value>Wi-Fi Direct bağlantıları için sanal bağdaştırıcı.</value>
+  </data>
+  <data name="RuleWifiDirectBreaks" xml:space="preserve">
+    <value>Mobil etkin nokta, kablosuz ekran (Miracast) ve Wi-Fi üzerinden yakın çevreyle paylaşım.</value>
+  </data>
+  <data name="RuleTeredo" xml:space="preserve">
+    <value>IPv6 tünel bağdaştırıcıları (Teredo, ISATAP).</value>
+  </data>
+  <data name="RuleTeredoBreaks" xml:space="preserve">
+    <value>Bazı ağlarda Xbox parti sohbeti ve çok oyunculu oyun ile eski IPv6 kurulumları.</value>
+  </data>
+  <data name="RuleVirtualPrinter" xml:space="preserve">
+    <value>Sanal yazıcı kuyruğu (PDF, XPS, Faks veya OneNote).</value>
+  </data>
+  <data name="RuleVirtualPrinterBreaks" xml:space="preserve">
+    <value>O sanal yazıcıya yazdırma.</value>
+  </data>
+  <data name="CheckBcdTimers" xml:space="preserve">
+    <value>Zorlanan önyükleme zamanlayıcıları (bcdedit)</value>
+  </data>
+  <data name="CheckBcdTimersExplain" xml:space="preserve">
+    <value>useplatformclock, disabledynamictick, useplatformtick ve tscsyncpolicy hata ayıklama içindir; zorlamak genellikle zamanlayıcı yükünü artırır.</value>
+  </data>
+  <data name="CheckMitigations" xml:space="preserve">
+    <value>CPU güvenlik açığı azaltmaları</value>
+  </data>
+  <data name="CheckMitigationsExplain" xml:space="preserve">
+    <value>FeatureSettingsOverride, Spectre ve Meltdown korumalarını kapatır. Güncel CPU'larda hız kazancı küçüktür ve bilgisayar istismara açık hale gelir.</value>
+  </data>
+  <data name="CheckAutoTuning" xml:space="preserve">
+    <value>TCP alma penceresi otomatik ayarlama</value>
+  </data>
+  <data name="CheckAutoTuningExplain" xml:space="preserve">
+    <value>Otomatik ayarlamayı kısıtlamak hızlı bağlantılarda indirme hızını sınırlar ve ping'i düşürmez.</value>
+  </data>
+  <data name="CheckSvcHostSplit" xml:space="preserve">
+    <value>Hizmet barındırıcısı gruplama</value>
+  </data>
+  <data name="CheckSvcHostSplitExplain" xml:space="preserve">
+    <value>SvcHostSplitThresholdInKB değerini yükseltmek yalnızca Görev Yöneticisi'ndeki işlemleri gizler; ayrı hizmet barındırıcıları daha kararlıdır.</value>
+  </data>
+  <data name="CheckThreadDpc" xml:space="preserve">
+    <value>İş parçacıklı DPC'ler</value>
+  </data>
+  <data name="CheckThreadDpcExplain" xml:space="preserve">
+    <value>ThreadDpcEnable=0, tüm ertelenmiş yordam çağrılarını yüksek öncelikte çalışmaya zorlar; bu gecikmeyi kötüleştirebilir.</value>
+  </data>
+  <data name="CheckErrorReporting" xml:space="preserve">
+    <value>Windows Hata Bildirimi</value>
+  </data>
+  <data name="CheckErrorReportingExplain" xml:space="preserve">
+    <value>Devre dışı bırakmak, sorunları teşhis etmeye yardımcı olan çökme raporlarını kaldırır ve performansı artırmaz.</value>
+  </data>
+  <data name="CheckInputQueues" xml:space="preserve">
+    <value>Fare ve klavye kuyruk boyutu</value>
+  </data>
+  <data name="CheckInputQueuesExplain" xml:space="preserve">
+    <value>MouseDataQueueSize veya KeyboardDataQueueSize değerini küçültmek ani yoğunluklarda giriş kaybına yol açabilir; giriş gecikmesini azaltmaz.</value>
+  </data>
+  <data name="CheckCsrssPriority" xml:space="preserve">
+    <value>csrss.exe önceliği</value>
+  </data>
+  <data name="CheckCsrssPriorityExplain" xml:space="preserve">
+    <value>csrss.exe kritik bir Windows işlemidir; CPU veya G/Ç önceliğini zorlamak ölçülebilir fayda sağlamaz ve kararsızlığa yol açabilir.</value>
+  </data>
+  <data name="CheckMpo" xml:space="preserve">
+    <value>Çok düzlemli kaplama devre dışı</value>
+  </data>
+  <data name="CheckMpoExplain" xml:space="preserve">
+    <value>OverlayTestMode MPO'yu kapatır. Yalnızca ekran kartınızdaki titremeyi gideriyorsa tutun; aksi halde MPO pencereli oyunlarda gecikmeyi düşürür.</value>
+  </data>
+  <data name="CheckMemoryManagement" xml:space="preserve">
+    <value>Bellek yöneticisi ayarları</value>
+  </data>
+  <data name="CheckMemoryManagementExplain" xml:space="preserve">
+    <value>DisablePagingExecutive, LargeSystemCache, IoPageLockLimit ve CacheUnmapBehindLengthInMB, masaüstlerinde bellek israf eden sunucu dönemi değerleridir.</value>
+  </data>
+  <data name="CheckRawMouseThrottle" xml:space="preserve">
+    <value>Ham fare kısıtlaması</value>
+  </data>
+  <data name="CheckRawMouseThrottleExplain" xml:space="preserve">
+    <value>RawMouseThrottle değerleri yalnızca arka plan pencereleri için önemlidir; zorlamak yüksek yoklama hızlı farelerin davranışını değiştirir ve oyunlarda kazanç sağlamaz.</value>
+  </data>
+  <data name="CheckGlobalTimer" xml:space="preserve">
+    <value>Genel zamanlayıcı çözünürlüğü istekleri</value>
+  </data>
+  <data name="CheckGlobalTimerExplain" xml:space="preserve">
+    <value>Windows 10'daki gibi, her işlemin herhangi bir uygulamanın istediği en ince zamanlayıcıyı paylaşmasını sağlar. Güç tüketimini artırır; yalnızca belirli eski bir oyun gerektiriyorsa tutun.</value>
+  </data>
+  <data name="CheckProcessorStateRange" xml:space="preserve">
+    <value>En düşük işlemci durumu kilitli</value>
+  </data>
+  <data name="CheckProcessorStateRangeExplain" xml:space="preserve">
+    <value>Bir ayar aracı, Windows'un en düşük işlemci durumu için izin verdiği en yüksek değeri (normalde %100) düşürmüş. Ayar o değerde takılı kalır, güç planı düzenleyicisi onu yükseltemez ve CPU kısıtlama ayarı başarısız olabilir. Onarım, Windows'un %100 sınırını geri koyar.</value>
+  </data>
+  <data name="ScriptsTitle" xml:space="preserve">
+    <value>Marius Heier betikleri</value>
+  </data>
+  <data name="ScriptsDescription" xml:space="preserve">
+    <value>Yazarın etkileşimli araçları, tam olarak onun belgelediği şekilde çalıştırılır: TweakHub, betiği tools.mariusheier.com adresinden indirip çalıştıran bir yönetici PowerShell penceresi açar. TweakHub betiğin ne yaptığını denetlemez veya değiştirmez.</value>
+  </data>
+  <data name="ScriptCpuDirect" xml:space="preserve">
+    <value>Her USB aygıtını denetleyicisine ve CPU'suna eşler, ardından MSI'yi etkinleştirmeyi ve USB güç tasarrufunu kapatmayı önerir.</value>
+  </data>
+  <data name="ScriptDeepPoll" xml:space="preserve">
+    <value>Çekirdek izlemeyle farenin ve oyun kumandasının gerçek yoklama hızını ve seğirmesini ölçer.</value>
+  </data>
+  <data name="ScriptDeepLog" xml:space="preserve">
+    <value>30 saniyelik oyun kumandası girişini kaydeder; herhangi bir yüklemeden önce ne göndereceğini listeler.</value>
+  </data>
+  <data name="ScriptRig" xml:space="preserve">
+    <value>USB kurulumunuzu diğer kullanıcıların paylaştığı profillerle karşılaştırır ve sizinkini gönderebilir.</value>
+  </data>
+  <data name="ScriptRun" xml:space="preserve">
+    <value>Yönetici olarak çalıştır</value>
+  </data>
+  <data name="ScriptPage" xml:space="preserve">
+    <value>Resmî sayfayı aç</value>
+  </data>
+  <data name="ScriptWarningTitle" xml:space="preserve">
+    <value>Üçüncü taraf betik</value>
+  </data>
+  <data name="ScriptWarningMessage" xml:space="preserve">
+    <value>{0}, TweakHub tarafından değil {2} tarafından yapılmıştır. TweakHub bu sürümü yazarın sitesinden bir kez indirdi; yazarın tek satırlık komutunun çalıştırdığı dosyanın aynısıdır:
+
+{1}
+
+SHA-256: {3}
+
+Devam ederseniz UAC isteminden sonra yönetici haklarıyla çalışır ve yalnızca dosya hâlâ bu karmayla eşleşirken. TweakHub betiğin ne yaptığını denetleyemez ve karma yalnızca bu ana betiği kapsar: çalışırken indirdiği hiçbir şey denetlenmez. Emin değilseniz önce resmî sayfada okuyun. Yazar {0} betiğini her değiştirdiğinde bu uyarı yeniden görünür.</value>
+  </data>
+  <data name="LoadingInterrupts" xml:space="preserve">
+    <value>Kesme ayarları okunuyor…</value>
+  </data>
+  <data name="LoadingUsb" xml:space="preserve">
+    <value>USB aygıtları CPU'ya kadar izleniyor…</value>
+  </data>
+  <data name="LoadingChecks" xml:space="preserve">
+    <value>Zararlı ayarlar denetleniyor…</value>
+  </data>
+  <data name="TabLinks" xml:space="preserve">
+    <value>Bağlantılar</value>
+  </data>
+  <data name="LinksDescription" xml:space="preserve">
+    <value>Ekran kartının, NVMe sürücülerin, PCIe kartların ve USB aygıtlarının tam genişlik ve hızda çalışıp çalışmadığını ve yonga setinden neler geçtiğini denetler. Salt okunur: bir aygıtı başka bir yuvaya veya bağlantı noktasına taşıyın, ardından yeniden Tara'ya basın.</value>
+  </data>
+  <data name="LoadingLinks" xml:space="preserve">
+    <value>PCIe bağlantıları okunuyor…</value>
+  </data>
+  <data name="PlatformTitle" xml:space="preserve">
+    <value>Platform</value>
+  </data>
+  <data name="BoardLabel" xml:space="preserve">
+    <value>Anakart</value>
+  </data>
+  <data name="CpuLabel" xml:space="preserve">
+    <value>İşlemci</value>
+  </data>
+  <data name="ChipsetLabel" xml:space="preserve">
+    <value>Yonga seti</value>
+  </data>
+  <data name="UplinkLabel" xml:space="preserve">
+    <value>CPU–yonga seti bağlantısı</value>
+  </data>
+  <data name="LinksTitle" xml:space="preserve">
+    <value>PCIe aygıtları</value>
+  </data>
+  <data name="NoLinkDevices" xml:space="preserve">
+    <value>Bağlantı bilgisi olan PCIe aygıtı bulunamadı.</value>
+  </data>
+  <data name="LinkKindGpu" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="LinkKindNvme" xml:space="preserve">
+    <value>NVMe SSD</value>
+  </data>
+  <data name="LinkKindNetwork" xml:space="preserve">
+    <value>Ağ</value>
+  </data>
+  <data name="LinkKindOther" xml:space="preserve">
+    <value>PCIe aygıtı</value>
+  </data>
+  <data name="LinkStatusOk" xml:space="preserve">
+    <value>Tamam</value>
+  </data>
+  <data name="LinkStatusCheck" xml:space="preserve">
+    <value>Denetle</value>
+  </data>
+  <data name="LinkStatusBad" xml:space="preserve">
+    <value>Performans kaybediyor</value>
+  </data>
+  <data name="LinkStatusUnknown" xml:space="preserve">
+    <value>Okunamıyor</value>
+  </data>
+  <data name="AttachCpu" xml:space="preserve">
+    <value>CPU'ya bağlı</value>
+  </data>
+  <data name="AttachChipset" xml:space="preserve">
+    <value>Yonga setine bağlı</value>
+  </data>
+  <data name="AttachUnknown" xml:space="preserve">
+    <value>Bağlantı belirlenemedi</value>
+  </data>
+  <data name="RootPort" xml:space="preserve">
+    <value>kök bağlantı noktası {0}</value>
+  </data>
+  <data name="LinkOk" xml:space="preserve">
+    <value>Tüm şeritlerle ve desteklediği tam hızda çalışıyor.</value>
+  </data>
+  <data name="LinkOkChipset" xml:space="preserve">
+    <value>Tüm şeritlerle ve tam hızda çalışıyor. Yonga setinden geçer; yonga seti CPU'ya giden tek bağlantıyı USB, SATA ve üzerindeki diğer aygıtlarla paylaşır.</value>
+  </data>
+  <data name="LinkLanesMissing" xml:space="preserve">
+    <value>x{1} yerine x{0} olarak çalışıyor. Genellikle yuva daha dardır veya yakındaki bir M.2 ya da yuva şeritlerini paylaşıyordur: anakart kılavuzundaki şerit paylaşım tablosuna bakın veya aygıtı tam genişlikte bir yuvaya taşıyın.</value>
+  </data>
+  <data name="LinkGpuOnChipset" xml:space="preserve">
+    <value>Ekran kartı yonga setinden geçiyor ve CPU'ya giden bağlantısını USB, SATA ve diğer sürücülerle paylaşıyor. CPU'ya en yakın olan ana x16 yuvasına taşıyın.</value>
+  </data>
+  <data name="LinkGpuGenLower" xml:space="preserve">
+    <value>Bağlantı {1} yerine PCIe {0}. Ekran kartları boştayken bunu düşürür: bir oyun veya 3D uygulama açıp Tara'ya basın. Aynı kalırsa yuva veya CPU PCIe {0} ile sınırlıdır.</value>
+  </data>
+  <data name="LinkGenLower" xml:space="preserve">
+    <value>Bağlantı {1} yerine PCIe {0}: yuva aygıttan daha yavaş. Anakartta boş bir PCIe {1} yuvası varsa oraya taşıyın.</value>
+  </data>
+  <data name="LinkHidden" xml:space="preserve">
+    <value>Bu kartın üzerinde bir PCIe anahtarı var: Windows yalnızca iç bağlantıyı görür ve gerçek bağlantı ekran kartı sürücüsünden veri alınmadan okunamaz.</value>
+  </data>
+  <data name="LinkChipsetUnknown" xml:space="preserve">
+    <value>Yonga seti tanınmadı: paylaşılan bant genişliği hesaplanamıyor.</value>
+  </data>
+  <data name="LinkChipsetIdle" xml:space="preserve">
+    <value>Yonga setinden geçen hızlı aygıt yok.</value>
+  </data>
+  <data name="LinkChipsetOk" xml:space="preserve">
+    <value>Yonga setindeki hızlı aygıtlar: {0}, en fazla {1:0.#} GB/s. {3} bağlantısı ({2:0.#} GB/s) yeterli.</value>
+  </data>
+  <data name="LinkChipsetShared" xml:space="preserve">
+    <value>Yonga setindeki hızlı aygıtlar: {0}, birlikte en fazla {1:0.#} GB/s; bu, CPU'ya giden {3} bağlantısından ({2:0.#} GB/s) fazla. Aynı anda kullanıldıklarında, örneğin iki SSD arasında kopyalarken, bant genişliğini bölüşürler. Bu ölçülen trafik değil, kuramsal bant genişliğidir.</value>
+  </data>
+  <data name="UsbTitle" xml:space="preserve">
+    <value>USB aygıtları</value>
+  </data>
+  <data name="UsbKindHub" xml:space="preserve">
+    <value>Hub</value>
+  </data>
+  <data name="UsbKindStorage" xml:space="preserve">
+    <value>Depolama</value>
+  </data>
+  <data name="UsbKindVideo" xml:space="preserve">
+    <value>Kamera</value>
+  </data>
+  <data name="UsbKindInput" xml:space="preserve">
+    <value>Giriş</value>
+  </data>
+  <data name="UsbKindAudio" xml:space="preserve">
+    <value>Ses</value>
+  </data>
+  <data name="UsbKindOther" xml:space="preserve">
+    <value>USB aygıtı</value>
+  </data>
+  <data name="LinkUsbSlowPort" xml:space="preserve">
+    <value>USB 3'ü destekliyor ancak USB 2 hızında (480 Mb/s) çalışıyor. Arada USB 2 hub olmadan USB 3 kablosuyla bir USB 3 bağlantı noktasına (genellikle mavi veya SS işaretli) takın, ardından Tara'ya basın.</value>
+  </data>
+  <data name="LinkUsbInputHub" xml:space="preserve">
+    <value>{0} hub üzerinden geçiyor. Fare veya klavye için bilgisayardaki bir bağlantı noktası daha iyidir: hub'ı başka aygıtlarla paylaşmaz.</value>
+  </data>
+  <data name="LinkUsbSharedHub" xml:space="preserve">
+    <value>Bir hub'ı {0} ile paylaşıyor: hub arkasındaki her şey bilgisayara tek bir bağlantıdan geçer, bu yüzden birlikte kullanıldıklarında bant genişliğini bölüşürler. Birini doğrudan bilgisayara takın.</value>
+  </data>
+  <data name="LinkUsbOk" xml:space="preserve">
+    <value>Desteklediği hızda çalışıyor.</value>
+  </data>
+  <data name="LinkUsbUnknown" xml:space="preserve">
+    <value>Hub bu bağlantı noktasının hızını bildirmedi.</value>
+  </data>
+  <data name="SourceCpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="SourceChipset" xml:space="preserve">
+    <value>Yonga seti</value>
+  </data>
+  <data name="M2Label" xml:space="preserve">
+    <value>M.2 yuvaları</value>
+  </data>
+  <data name="SlotsLabel" xml:space="preserve">
+    <value>PCIe yuvaları</value>
+  </data>
+  <data name="SharingLabel" xml:space="preserve">
+    <value>Şerit paylaşımı</value>
+  </data>
+  <data name="SharingNone" xml:space="preserve">
+    <value>Bu yuvalar için yok</value>
+  </data>
+  <data name="SharingDisables" xml:space="preserve">
+    <value>{0} kullanımda: {1} devre dışı</value>
+  </data>
+  <data name="SharingLanes" xml:space="preserve">
+    <value>{0} kullanımda: {1} x{2} olarak çalışıyor</value>
+  </data>
+  <data name="BoardNotListed" xml:space="preserve">
+    <value>Bu anakart henüz TweakHub'ın listesinde değil: öneriler genel kalır.</value>
+  </data>
+  <data name="HintSharing" xml:space="preserve">
+    <value>Bu anakartta: {0}.</value>
+  </data>
+  <data name="HintFasterM2" xml:space="preserve">
+    <value>Bu anakartta PCIe {0}'e kadar M.2 yuvaları: {1}.</value>
+  </data>
+  <data name="HintCpuM2" xml:space="preserve">
+    <value>Bu anakartta CPU'ya bağlı M.2 yuvaları: {0}. En az biri boş görünüyor: sistem veya oyun sürücüsü için en iyi yer orası.</value>
+  </data>
+  <data name="HintSlotGen" xml:space="preserve">
+    <value>Bu anakarttaki ana yuva ({0}) en fazla PCIe {1} hızında çalışır.</value>
+  </data>
+  <data name="LinkSlotLimit" xml:space="preserve">
+    <value>Yuva en fazla PCIe {0} hızında çalışır: aygıt bu anakartın izin verdiği en yüksek düzeyde.</value>
+  </data>
+  <data name="LinkSlotLanes" xml:space="preserve">
+    <value>Bu anakart M.2 yuvasını x{0} şeritle bağlıyor: sürücü tam hızında değil, yuvanın sunduğu hızda çalışır.</value>
+  </data>
+  <data name="HintWiderM2" xml:space="preserve">
+    <value>Bu anakartta x{0} şeritli M.2 yuvaları: {1}.</value>
+  </data>
+  <data name="AdviceUnknown" xml:space="preserve">
+    <value>Değerlendirilmedi — etkin bırakın</value>
+  </data>
+  <data name="RuleUnknown" xml:space="preserve">
+    <value>Bu aygıt için doğrulanmış bir devre dışı bırakma önerisi yok. Çalışan bir aygıt veya alt aygıtı olmayan bir veri yolu, CPU zamanının boşa harcandığının kanıtı değildir; işlevini bilmiyorsanız etkin bırakın.</value>
+  </data>
+  <data name="RuleUnknownBreaks" xml:space="preserve">
+    <value>Aygıt ve ona bağlı tüm işlevler. Kesin etki bilinmiyor; önce sürücüsünü ve bağlı aygıtları denetleyin.</value>
+  </data>
+  <data name="RuleUsbHub" xml:space="preserve">
+    <value>Anakart içindekiler dahil USB hub. Etkin bırakın: iç USB bağlantısı RGB, fan denetleyicileri, Bluetooth veya kasa bağlantı noktalarına hizmet edebilir.</value>
+  </data>
+  <data name="RuleUsbHubBreaks" xml:space="preserve">
+    <value>Bu hub'ın altındaki tüm aygıtlar; fare/klavye, aydınlatma kontrolü, soğutma kontrolü veya dahili çevre birimleri de olabilir. Gecikmeyi azaltmak için devre dışı bırakmayın.</value>
+  </data>
+  <data name="LinkUsbHub" xml:space="preserve">
+    <value>USB hub (dahili olabilir). USB 3 hub'ları bir de USB 2 eşi gösterir: tek başına 480 Mb/s yavaş bağlantıyı kanıtlamaz. Hub adı, altındaki RGB/fan aygıtlarını belirtmez.</value>
+  </data>
+  <data name="CheckPreviewReads" xml:space="preserve">
+    <value>Okudukları</value>
+  </data>
+  <data name="CheckPreviewRepair" xml:space="preserve">
+    <value>Onarımın çalıştırdıkları</value>
+  </data>
+  <data name="CheckPreviewTooltip" xml:space="preserve">
+    <value>Bu denetimin ne okuduğunu ve Onar'ın neyi değiştirdiğini göster</value>
+  </data>
+  <data name="DisableUnused" xml:space="preserve">
+    <value>Kullanılmayanları devre dışı bırak</value>
+  </data>
+  <data name="DisableUnusedHint" xml:space="preserve">
+    <value>Bu bilgisayarın kullanmadığı aygıtları bulur ve işaretlediklerinizi tek bir yönetici istemiyle devre dışı bırakır. "Tümünü yeniden etkinleştir" onları geri açar.</value>
+  </data>
+  <data name="UnusedNone" xml:space="preserve">
+    <value>Kullanılmayan aygıt bulunamadı: devre dışı bırakılacak bir şey yok.</value>
+  </data>
+  <data name="UnusedMessage" xml:space="preserve">
+    <value>Bu aygıtlar bu bilgisayarda kullanılmıyor. Tutmak istediklerinizin işaretini kaldırın. "Tümünü yeniden etkinleştir" ile istediğiniz zaman geri açılabilirler. Ağ kartları işaretli değildir: yalnızca hiç kullanmıyorsanız işaretleyin (örneğin hep kabloyla bağlı bir masaüstünde Wi-Fi).</value>
+  </data>
+  <data name="UnusedFailed" xml:space="preserve">
+    <value>Şu aygıtlar devre dışı bırakılamadı:
+{0}</value>
+  </data>
+  <data name="UnusedAlways" xml:space="preserve">
+    <value>normal bir bilgisayarda hiç gerekmez</value>
+  </data>
+  <data name="UnusedTunnel" xml:space="preserve">
+    <value>eski IPv6 tüneli, nadiren kullanılır</value>
+  </data>
+  <data name="UnusedRemoteDesktop" xml:space="preserve">
+    <value>Uzak Masaüstü kapalı</value>
+  </data>
+  <data name="UnusedVpn" xml:space="preserve">
+    <value>kurulu bir Windows VPN veya PPPoE bağlantısı yok</value>
+  </data>
+  <data name="UnusedNic" xml:space="preserve">
+    <value>bağlantısı olmayan ağ kartı; başka bir kart bağlı</value>
+  </data>
+  <data name="UnusedNicSlower" xml:space="preserve"><value>Bağlı, ancak {0} daha hızlı: iki canlı bağlantıda Windows oyunları yavaş olandan gönderebilir.</value></data>
+  <data name="UnusedGpuAudio" xml:space="preserve"><value>Ekran kartının HDMI/DisplayPort sesi, varsayılan oynatma veya kayıt aygıtınız değil. Monitörün hoparlörlerini kullanıyorsanız tutun.</value></data>
+  <data name="UnusedOnboardAudio" xml:space="preserve"><value>Varsayılan oynatma veya kayıt aygıtınız olmayan yerleşik ses kartı. Bilgisayarın ses girişlerine bir şey takıyorsanız tutun.</value></data>
+  <data name="TabDrivers" xml:space="preserve">
+    <value>Sürücüler</value>
+  </data>
+  <data name="DriversTitle" xml:space="preserve">
+    <value>Eski sürücü sürümleri</value>
+  </data>
+  <data name="DriversDescription" xml:space="preserve">
+    <value>Daha yeni bir sürümle değiştirilmiş ve hiçbir aygıtın kullanmadığı eski üçüncü taraf sürücü paketlerini bulur. Her paket, Windows onu kaldırmadan önce yedeğe aktarılır ve aşağıdan geri yüklenebilir. Kullanımdaki sürücüler, VPN, sanal makine ve filtre sürücüleri asla önerilmez. Tarama yönetici hakları gerektirir.</value>
+  </data>
+  <data name="DriversScan" xml:space="preserve">
+    <value>Sürücü deposunu tara</value>
+  </data>
+  <data name="DriversScanning" xml:space="preserve">
+    <value>Sürücü deposu okunuyor…</value>
+  </data>
+  <data name="DriversScanned" xml:space="preserve">
+    <value>{0} üçüncü taraf paket, kaldırılabilecek {1} eski sürüm.</value>
+  </data>
+  <data name="DriversNone" xml:space="preserve">
+    <value>{0} üçüncü taraf paket: kaldırılacak eski sürüm yok.</value>
+  </data>
+  <data name="DriversRemove" xml:space="preserve">
+    <value>Eski sürümleri kaldır</value>
+  </data>
+  <data name="DriversRemoveMessage" xml:space="preserve">
+    <value>Tutmak istediğiniz paketlerin işaretini kaldırın. Her biri önce yedeklenir; Windows, bir aygıtın hâlâ kullandığı paketi kaldırmayı reddeder.</value>
+  </data>
+  <data name="DriversRemoving" xml:space="preserve">
+    <value>Yedekleniyor ve kaldırılıyor…</value>
+  </data>
+  <data name="DriversRemoved" xml:space="preserve">
+    <value>{0} paket kaldırıldı. Yedekleri aşağıda listeleniyor.</value>
+  </data>
+  <data name="DriversFailed" xml:space="preserve">
+    <value>Şu paketler tutuldu:
+{0}</value>
+  </data>
+  <data name="DriversBackups" xml:space="preserve">
+    <value>Kaldırılan sürücü yedekleri</value>
+  </data>
+  <data name="DriversNoBackups" xml:space="preserve">
+    <value>Kaldırılan sürücü yok.</value>
+  </data>
+  <data name="DriversRestore" xml:space="preserve">
+    <value>Geri yükle</value>
+  </data>
+  <data name="DriversRestoreConfirm" xml:space="preserve">
+    <value>{0} Windows sürücü deposuna yeniden eklensin mi? Geri yüklendikten sonra yedek silinir.</value>
+  </data>
+  <data name="DriversColumnProvider" xml:space="preserve">
+    <value>Sağlayıcı</value>
+  </data>
+  <data name="DriversColumnVersion" xml:space="preserve">
+    <value>Sürüm</value>
+  </data>
+  <data name="DriversColumnNewer" xml:space="preserve">
+    <value>Daha yeni sürüm</value>
+  </data>
+  <data name="DriversColumnDate" xml:space="preserve">
+    <value>Tarih</value>
+  </data>
+  <data name="UnusedVpnOtherUser" xml:space="preserve">
+    <value>sizin VPN veya PPPoE bağlantınız yok, ancak başka bir kullanıcının var ({0}): o kullanıyorsa açık bırakın</value>
+  </data>
+  <data name="UnusedVpnUnchecked" xml:space="preserve">
+    <value>sizin VPN veya PPPoE bağlantınız yok; {0} hesabının bağlantıları denetlenemedi (okumak için TweakHub'ı yönetici olarak başlatın)</value>
+  </data>
+  <data name="RemoveGhosts" xml:space="preserve">
+    <value>Hayalet aygıtları kaldır</value>
+  </data>
+  <data name="RemoveGhostsHint" xml:space="preserve">
+    <value>Yüklü olup artık bağlı olmayan (mevcut değil olarak gösterilen) aygıtları kaldırır. Mevcut aygıtlara asla dokunulmaz.</value>
+  </data>
+  <data name="RemoveGhostsMessage" xml:space="preserve">
+    <value>{0} aygıt yüklü ama bağlı değil. İşaretli olanlar Windows'tan kaldırılacak. Yakın zamanda kullanılan aygıtlar varsayılan olarak gizlidir ve gizliyken asla kaldırılmaz. Yazılım aygıtları (ROOT, SWD, SW, UMB, HTREE) listelenir ama işaretlenmez: bazıları bilerek gizlenmiştir ve hâlâ gereklidir.
+
+Kaldırma TweakHub'dan geri alınamaz. Kaldırılan bir aygıt yalnızca Windows onu yeniden algıladığında, örneğin yeniden bağladığınızda geri gelir; ayarları (sabit bir COM bağlantı noktası veya ağ ayarları gibi) kaybolabilir.</value>
+  </data>
+  <data name="RemoveGhostsDone" xml:space="preserve">
+    <value>{1} aygıttan {0} tanesi kaldırıldı.</value>
+  </data>
+  <data name="RemoveGhostsNotRemoved" xml:space="preserve">
+    <value>Kaldırılmadı (yeniden bağlandı veya Windows reddetti):
+{0}</value>
+  </data>
+  <data name="RemoveGhostsNone" xml:space="preserve">
+    <value>Yüklü olup bağlantısı kesik aygıt yok.</value>
+  </data>
+  <data name="RemoveGhostsConfirm" xml:space="preserve">
+    <value>{0} aygıt Windows'tan kaldırılsın mı? Bu, TweakHub'dan geri alınamaz.</value>
+  </data>
+  <data name="GhostHideRecent" xml:space="preserve">
+    <value>Son şu süre içinde kullanılan aygıtları gizle:</value>
+  </data>
+  <data name="GhostHideRecentDays" xml:space="preserve">
+    <value>gün</value>
+  </data>
+  <data name="GhostLastUsedUnknown" xml:space="preserve">
+    <value>Bilinmiyor</value>
+  </data>
+  <data name="GhostLastUsedUnknownHint" xml:space="preserve">
+    <value>Windows bu aygıt için tarih kaydetmemiş</value>
+  </data>
+  <data name="GhostColumnDevice" xml:space="preserve">
+    <value>Aygıt</value>
+  </data>
+  <data name="GhostColumnLastUsed" xml:space="preserve">
+    <value>Son kullanım</value>
+  </data>
+  <data name="GhostToday" xml:space="preserve">
+    <value>Bugün</value>
+  </data>
+  <data name="GhostYesterday" xml:space="preserve">
+    <value>Dün</value>
+  </data>
+  <data name="GhostDaysAgo" xml:space="preserve">
+    <value>{0} gün önce</value>
+  </data>
+  <data name="GhostSelected" xml:space="preserve">
+    <value>{1} öğeden {0} tanesi seçili</value>
+  </data>
+  <data name="GhostRemoveButton" xml:space="preserve">
+    <value>{0} aygıtı kaldır</value>
+  </data>
+  <data name="GhostUnnamed" xml:space="preserve">
+    <value>Adsız aygıt</value>
+  </data>
+  <data name="GhostSelectAll" xml:space="preserve">
+    <value>Tümünü seç</value>
+  </data>
+  <data name="GhostSelectNone" xml:space="preserve">
+    <value>Hiçbirini seçme</value>
+  </data>
+  <data name="GhostColumnInstalled" xml:space="preserve">
+    <value>Yüklü</value>
+  </data>
+  <data name="MissingDrivers" xml:space="preserve"><value>Eksik sürücüler</value></data>
+  <data name="DriverOemHint" xml:space="preserve"><value>Kod 28 eksik bir sürücüyü gösterir. Ürün yazılımı, BIOS ve önyükleme için kritik sürücülerde, tam bilgisayar veya anakart modelinizin desteğini kullanın.</value></data>
+  <data name="SearchWindowsDrivers" xml:space="preserve"><value>Windows Update'te sürücü ara</value></data>
+  <data name="WindowsCode" xml:space="preserve"><value>Windows kodu</value></data>
+  <data name="NoDeviceProblems" xml:space="preserve"><value>Aygıt sorunu bulunamadı.</value></data>
+  <data name="DriverSearchFound" xml:space="preserve"><value>Seçili aygıtla eşleşen adaylar</value></data>
+  <data name="DriverSearchNone" xml:space="preserve"><value>Eşleşen aday dönmedi.</value></data>
+  <data name="DriverSearchUnavailable" xml:space="preserve"><value>Sürücü araması kullanılamıyor</value></data>
+  <data name="DriverSearchPolicy" xml:space="preserve"><value>Erişim Windows Update ilkesiyle engellendi</value></data>
+  <data name="BoosterExternal" xml:space="preserve"><value>Resmî web sitesi açılsın mı? Bu harici ürün tanıtım teklifleri içerir.</value></data>
+  <data name="DriverInventoryUnavailable" xml:space="preserve"><value>WinGet envanteri kullanılamıyor.</value></data>
+  <data name="DriverInstallUnverified" xml:space="preserve"><value>Kurulum doğrulanamadı.</value></data>
+  <data name="DriverOpenManually" xml:space="preserve"><value>{0} uygulamasını Başlat'tan veya kurulum klasöründen açın. Kayıtlı tek bir başlatıcı bulunamadı.</value></data>
+  <data name="UsbTopologyTitle" xml:space="preserve"><value>USB topolojisi</value></data>
+  <data name="UsbExport" xml:space="preserve"><value>USB tanılama bilgilerini dışa aktar</value></data>
+  <data name="UsbControllerCountLabel" xml:space="preserve"><value>Windows USB denetleyicileri</value></data>
+  <data name="UsbTopologySummary" xml:space="preserve"><value>Her kutu bir konektördür: hub sürücüsü bildirdiğinde USB 2 ve USB 3 yarıları birleştirilir. CPU veya yonga seti bağlantısı PCI aygıt verilerinden çıkarılır; konumlar anakartın bildirdiği gibidir.</value></data>
+  <data name="UsbSelectionHint" xml:space="preserve"><value>Anlaşılan hızını ve bağlantı durumunu incelemek için bir aygıt seçin.</value></data>
+  <data name="CompanionPorts" xml:space="preserve"><value>{0} + {1} numaralı bağlantı noktaları</value></data>
+  <data name="UsbDeclaredLocation" xml:space="preserve"><value>Anakartın bildirdiği konum: {0}</value></data>
+  <data name="UsbPortInternal" xml:space="preserve"><value>Dahili bağlantı noktası (kullanıcı bağlayamaz)</value></data>
+  <data name="UsbTypeC" xml:space="preserve"><value>USB-C konektörü</value></data>
+  <data name="UsbPanelBack" xml:space="preserve"><value>arka</value></data>
+  <data name="UsbPanelFront" xml:space="preserve"><value>ön</value></data>
+  <data name="UsbPanelTop" xml:space="preserve"><value>üst</value></data>
+  <data name="UsbPanelBottom" xml:space="preserve"><value>alt</value></data>
+  <data name="UsbPanelLeft" xml:space="preserve"><value>sol</value></data>
+  <data name="UsbPanelRight" xml:space="preserve"><value>sağ</value></data>
+  <data name="UsbDeclaredPolling" xml:space="preserve"><value>Bildirilen yoklama hızı: {0} Hz ({1} µs aralık, aygıt tanımlayıcılarından, ölçülmedi)</value></data>
+  <data name="UsbAudioVideo" xml:space="preserve"><value>Ses/video aygıtı (Windows aygıt sınıflarına göre)</value></data>
+  <data name="UsbMaxPower" xml:space="preserve"><value>İstenen en yüksek akım: {0} mA (aygıtın bildirdiği, tüketimi değil)</value></data>
+  <data name="UsbRecommended" xml:space="preserve"><value>Önerilen</value></data>
+  <data name="UsbRecommendedReason" xml:space="preserve"><value>Önerilen boş bağlantı noktası. {0}; aynı denetleyicide {1} ses/video aygıtı. Bağlantı çıkarımdır: gecikme kazancı vaat edilmez.</value></data>
+  <data name="UsbTreeView" xml:space="preserve"><value>Ağaç görünümü</value></data>
+  <data name="UsbAllPorts" xml:space="preserve"><value>Tüm bağlantı noktalarını göster</value></data>
+  <data name="UsbBehindHub" xml:space="preserve"><value>Bir hub arkasında</value></data>
+  <data name="UsbInferredShort" xml:space="preserve"><value>{0} (çıkarım)</value></data>
+  <data name="UsbInternalShort" xml:space="preserve"><value>Dahili</value></data>
+  <data name="UsbLocationShort" xml:space="preserve"><value>{0} (bildirilen)</value></data>
+  <data name="UsbPollingShort" xml:space="preserve"><value>{0} Hz bildirilen</value></data>
+  <data name="UsbAudioVideoShort" xml:space="preserve"><value>Ses/video</value></data>
+  <data name="UsbMaxPowerShort" xml:space="preserve"><value>en fazla {0} mA</value></data>
+  <data name="UsbHighlightRecommended" xml:space="preserve"><value>Önerilen bağlantı noktasını vurgula</value></data>
+  <data name="LogicalPort" xml:space="preserve"><value>Mantıksal bağlantı noktası {0}</value></data>
+  <data name="EmptyPort" xml:space="preserve"><value>Boş</value></data>
+  <data name="UnknownUsbPath" xml:space="preserve"><value>Üst aygıt kullanılamıyor</value></data>
+  <data name="UsbInferredAttachment" xml:space="preserve"><value>{0} (PCI aygıt verilerinden çıkarım)</value></data>
+  <data name="UsbIdentify" xml:space="preserve"><value>Konektörü tanımla</value></data>
+  <data name="UsbCancelIdentify" xml:space="preserve"><value>Tanımlamayı iptal et</value></data>
+  <data name="UsbConnectorName" xml:space="preserve"><value>Konektör adı</value></data>
+  <data name="UsbConfirmConnector" xml:space="preserve"><value>Konektörü onayla</value></data>
+  <data name="UsbForgetConnector" xml:space="preserve"><value>Adı kaldır</value></data>
+  <data name="UsbMappingHint" xml:space="preserve"><value>Fiziksel bir konektörü tanımlayın veya daha önce izlediğiniz bir mantıksal bağlantı noktasını seçin. USB 2 ve USB 3 ayrı mantıksal bağlantı noktaları gösterebilir.</value></data>
+  <data name="UsbConnectOne" xml:space="preserve"><value>Konektöre bir aygıt takın ve taramayı bekleyin veya Tara'yı seçin. Birden fazla bağlantı noktası değiştiyse test aygıtını çıkarıp yeniden başlayın.</value></data>
+  <data name="UsbConnectorDetected" xml:space="preserve"><value>{0} · {1} algılandı. Onaylamak için fiziksel konektöre ad verin.</value></data>
+  <data name="UsbConnectorNameRequired" xml:space="preserve"><value>Bir konektör adı girin.</value></data>
+  <data name="UsbConnectorConfirmed" xml:space="preserve"><value>Konektör bu bilgisayara kaydedildi.</value></data>
+  <data name="UsbConnectorForgotten" xml:space="preserve"><value>Konektör adı kaldırıldı.</value></data>
+  <data name="UsbPortError" xml:space="preserve"><value>Bağlantı hatası</value></data>
+  <data name="DriverProblemsTab" xml:space="preserve"><value>Aygıt sorunları</value></data>
+  <data name="DriverStoreTab" xml:space="preserve"><value>Sürücü deposu</value></data>
+  <data name="DriverHardwareIds" xml:space="preserve"><value>Donanım kimlikleri</value></data>
+  <data name="DriverStatusColumn" xml:space="preserve"><value>Durum</value></data>
+  <data name="DriverOpenTool" xml:space="preserve"><value>Aç</value></data>
+  <data name="DriverInstallAndOpen" xml:space="preserve"><value>Yükle ve aç</value></data>
+  <data name="PresetStandard" xml:space="preserve"><value>Standart</value></data>
+  <data name="PresetGaming" xml:space="preserve"><value>Oyun</value></data>
+  <data name="PresetLabel" xml:space="preserve"><value>Devre dışı bırakma ön ayarı</value></data>
+  <data name="PresetHint" xml:space="preserve"><value>Standart yalnızca açıkça kullanılmayan aygıtları önerir. Oyun ayrıca kablosuz ağ kartlarını ve kullanmadığınız ses işlevlerini de önerir.</value></data>
+  <data name="UndoLast" xml:space="preserve"><value>Son devre dışı bırakmayı geri al</value></data>
+  <data name="UndoLastHint" xml:space="preserve"><value>Son "Kullanılmayanları devre dışı bırak" çalıştırmasının kapattıklarını, yarıda kalmış veya yeniden başlatmadan önce olsa bile, geri açar.</value></data>
+  <data name="UndoLastConfirm" xml:space="preserve"><value>Son devre dışı bırakma çalıştırmasının kapattığı aygıtlar yeniden etkinleştirilsin mi?</value></data>
+  <data name="PlanExcludedState" xml:space="preserve"><value>Çalışır durumda değil.</value></data>
+  <data name="PlanExcludedAvoid" xml:space="preserve"><value>Devre dışı bırakılması önerilmez.</value></data>
+  <data name="PlanExcludedClass" xml:space="preserve"><value>Çekirdek aygıt sınıfı: asla önerilmez.</value></data>
+  <data name="PlanExcludedProtected" xml:space="preserve"><value>Depolama, giriş, ağ bağlantısı veya seçilen ses buna bağlı.</value></data>
+  <data name="CautionRemoteSession" xml:space="preserve"><value>Uzak Masaüstü oturumundasınız: bunu devre dışı bırakmak bağlantıyı kesebilir.</value></data>
+  <data name="CautionNicBound" xml:space="preserve"><value>Bir sanal anahtar veya köprü bu kartı kullanıyor (Hyper-V, sanal makineler).</value></data>
+  <data name="CautionCable" xml:space="preserve"><value>Sonradan takılan bir kablo, kartı yeniden etkinleştirene kadar çalışmaz.</value></data>
+  <data name="PlanExcludedAudioDefault" xml:space="preserve"><value>Etkin bir Windows varsayılanı bu ses aygıtını kullanıyor. Aygıtı uygun hale getirmek için Windows Ses ayarlarında varsayılanı değiştirin.</value></data>
+  <data name="OpenSoundSettings" xml:space="preserve"><value>Windows Ses ayarlarını aç</value></data>
+  <data name="SoundEnhancementsHint" xml:space="preserve"><value>Varsa ses geliştirmelerini kapatmak için Windows Ses ayarlarında çıkışınızı veya mikrofonunuzu seçin. Bu, yankı giderme ve gürültü bastırmayı etkileyebilir.</value></data>
+  <data name="AudioPairTitle" xml:space="preserve"><value>Koruyacağınız ses</value></data>
+  <data name="AudioPairMessage" xml:space="preserve"><value>Kullandığınız oynatma aygıtını ve mikrofonu seçin. İkisine de hizmet etmeyen ses işlevleri devre dışı bırakılabilir.</value></data>
+  <data name="AudioPairOutput" xml:space="preserve"><value>Oynatma</value></data>
+  <data name="AudioPairMic" xml:space="preserve"><value>Kayıt</value></data>
+  <data name="AudioPairNone" xml:space="preserve"><value>yok</value></data>
+  <data name="AudioPairUnknown" xml:space="preserve"><value>Windows ses aygıtlarını bildiremedi, bu yüzden hiçbir ses işlevine dokunulmayacak.</value></data>
+  <data name="AudioPairConfirm" xml:space="preserve"><value>Onayla</value></data>
+  <data name="AudioPairSkip" xml:space="preserve"><value>Sesi atla</value></data>
+  <data name="BusIntegrated" xml:space="preserve"><value>Tümleşik</value></data>
+  <data name="UnusedHeader" xml:space="preserve"><value>Ön ayar {0} · Oynatma: {1} · Kayıt: {2}</value></data>
+  <data name="UnusedAudioSkipped" xml:space="preserve"><value>Ses atlandı: hiçbir ses işlevine dokunulmaz.</value></data>
+  <data name="UnusedRecommended" xml:space="preserve"><value>Önerilen ({0})</value></data>
+  <data name="UnusedReview" xml:space="preserve"><value>İncelenecek ({0})</value></data>
+  <data name="UnusedChangeAudio" xml:space="preserve"><value>Sesi değiştir</value></data>
+  <data name="UnusedDisableSelected" xml:space="preserve"><value>Seçilenleri devre dışı bırak ({0})</value></data>
+  <data name="OutcomeChanged" xml:space="preserve"><value>Tamamlandı ({0}):</value></data>
+  <data name="OutcomeRestart" xml:space="preserve"><value>Tamamlandı, yeniden başlatma gerekli ({0}):</value></data>
+  <data name="OutcomeSkipped" xml:space="preserve"><value>Atlandı ({0}):</value></data>
+  <data name="OutcomeFailed" xml:space="preserve"><value>Başarısız ({0}):</value></data>
+  <data name="OutcomeInterrupted" xml:space="preserve"><value>Ulaşılamadı, durum bilinmiyor ({0}):</value></data>
+  <data name="OutcomePending" xml:space="preserve"><value>Aygıt geri döndüğünde yeniden denenecek ({0}):</value></data>
+  <data name="OutcomeAlready" xml:space="preserve"><value>zaten devre dışı</value></data>
+  <data name="OutcomeStateChanged" xml:space="preserve"><value>durumu önizlemeden sonra değişti</value></data>
+  <data name="OperationNotRun" xml:space="preserve"><value>Hiçbir şey değiştirilmedi: {0}</value></data>
+  <data name="RestartNotice" xml:space="preserve"><value>Şunlar için değişikliği tamamlamak üzere Windows'u yeniden başlatın: {0}</value></data>
+  <data name="VerifyOk" xml:space="preserve"><value>Yeniden başlatmadan sonra son aygıt değişikliği geçerli.</value></data>
+  <data name="VerifyBad" xml:space="preserve"><value>Yeniden başlatmadan sonra şu aygıtlar beklendiği gibi değil: {0}</value></data>
+  <data name="CheckDiagnosticServices" xml:space="preserve"><value>Tanılama hizmetleri</value></data>
+  <data name="CheckDiagnosticServicesExplain" xml:space="preserve"><value>Devre dışı bırakılan tanılama hizmetleri, Windows'un aygıt veya ağ sorunlarını gidermesini engelleyebilir.</value></data>
+  <data name="CheckSystemEventLogging" xml:space="preserve"><value>Sistem olay günlüğü</value></data>
+  <data name="CheckSystemEventLoggingExplain" xml:space="preserve"><value>Devre dışı bırakılan olay günlüğü oturumları, arızaları teşhis etmek veya olayları araştırmak için kullanılan kayıtlarda boşluklar bırakabilir.</value></data>
+  <data name="InventoryStorage" xml:space="preserve"><value>Sistem sürücüsü</value></data>
+  <data name="InventoryGraphics" xml:space="preserve"><value>Grafik</value></data>
+  <data name="InventoryApps" xml:space="preserve"><value>Windows uygulamaları</value></data>
+  <data name="InventoryRefresh" xml:space="preserve"><value>Tara</value></data>
+  <data name="InventoryCompress" xml:space="preserve"><value>Windows'u sıkıştır</value></data>
+  <data name="InventoryDecompress" xml:space="preserve"><value>Windows sıkıştırmasını aç</value></data>
+  <data name="InventoryProvisioned" xml:space="preserve"><value>Yeni kullanıcılar için hazırlanan uygulamalar</value></data>
+  <data name="InventorySelectedApp" xml:space="preserve"><value>Seçili uygulamanın ayarlarını aç</value></data>
+  <data name="InventoryCurrentUser" xml:space="preserve"><value>Geçerli kullanıcının uygulamaları</value></data>
+  <data name="InventoryReport" xml:space="preserve"><value>Tarama sonuçları</value></data>
+  <data name="InventoryStorageDescription" xml:space="preserve"><value>Windows sürücüsünde CompactOS'u, boş alanı, TRIM bildirimlerini ve ayrılmış depolamayı denetleyin. Tam tarama yönetici erişimi gerektirir.</value></data>
+  <data name="InventoryGraphicsDescription" xml:space="preserve"><value>Windows'un algıladığı ekran bağdaştırıcılarını görün. Grafik ayarlarında bir uygulama seçerek GPU'sunu belirleyin veya pencereli optimizasyonları ayarlayın.</value></data>
+  <data name="InventoryAppsDescription" xml:space="preserve"><value>Hesabınızın paketlenmiş uygulamalarını yönetin. Desteklenen birden fazla uygulama seçmek için Ctrl veya Shift tuşunu basılı tutun. Hazırlanan uygulamalar ayrı gösterilir.</value></data>
+  <data name="InventoryGraphicsSettings" xml:space="preserve"><value>Windows grafik ayarlarını aç</value></data>
+  <data name="InventoryAppsSettings" xml:space="preserve"><value>Yüklü uygulamaları aç</value></data>
+  <data name="InventoryProvisionedHint" xml:space="preserve"><value>Yeni hesaplar için hazırlanan paketleri taramak üzere yukarıdaki düğmeyi seçin. Bu tarama yönetici erişimi gerektirir.</value></data>
+  <data name="InventoryEmpty" xml:space="preserve"><value>Öğe bulunamadı.</value></data>
+  <data name="InventoryDiskSpace" xml:space="preserve"><value>{0}  ·  {2:N1} GiB alanın {1:N1} GiB'ı boş</value></data>
+  <data name="InventoryTrim" xml:space="preserve"><value>TRIM bildirim ilkesi</value></data>
+  <data name="InventoryReserved" xml:space="preserve"><value>Ayrılmış depolama</value></data>
+  <data name="InventoryCompressConfirm" xml:space="preserve"><value>Windows sistem dosyalarını sıkıştırarak yer açmak için CompactOS'u açın. Bu işlem zaman alabilir.</value></data>
+  <data name="InventoryDecompressConfirm" xml:space="preserve"><value>Windows sistem dosyalarının sıkıştırmasını açmak için CompactOS'u kapatın. Sistem sürücüsünde yeterli boş alan olduğundan emin olun.</value></data>
+  <data name="InventoryAppProtected" xml:space="preserve"><value>Korumalı</value></data>
+  <data name="InventoryAppScope" xml:space="preserve"><value>Windows ayarlarından kaldırma bu hesabı etkiler. Yeniden yükleme, Microsoft Store veya kuruluşunuz gibi paket kaynağına bağlıdır.</value></data>
+  <data name="InventoryLoading" xml:space="preserve"><value>Windows yapılandırması okunuyor…</value></data>
+  <data name="InventoryAppReady" xml:space="preserve"><value>Kaldırmayı destekler</value></data>
+  <data name="InventoryAppUseSettings" xml:space="preserve"><value>Windows Ayarları'nda yönet</value></data>
+  <data name="InventoryAppLocalAvailable" xml:space="preserve"><value>Yüklü değil · Yerel geri yükleme mevcut</value></data>
+  <data name="InventoryAppStoreAvailable" xml:space="preserve"><value>Yüklü değil · Microsoft Store'a bakın</value></data>
+  <data name="InventoryAppRemove" xml:space="preserve"><value>Seçili uygulamaları kaldır</value></data>
+  <data name="InventoryAppRemoveConfirm" xml:space="preserve"><value>Bu uygulamalar {0} hesabından kaldırılsın mı? Yerel uygulama verileri kaybolabilir.
+
+{1}</value></data>
+  <data name="InventoryAppRestore" xml:space="preserve"><value>Yerel uygulamayı geri yükle</value></data>
+  <data name="InventoryAppStore" xml:space="preserve"><value>Microsoft Store'da aç</value></data>
+  <data name="InventoryAppRemoved" xml:space="preserve"><value>Kaldırıldı</value></data>
+  <data name="InventoryAppRestored" xml:space="preserve"><value>Geri yüklendi</value></data>
+  <data name="InventoryAppNotCompleted" xml:space="preserve"><value>Değişiklik tamamlanamadı</value></data>
+  <data name="InventoryAppImpactNews" xml:space="preserve"><value>MSN Haberler uygulamasına ve akışlarına erişiminizi kaybedersiniz.</value></data>
+  <data name="InventoryAppImpactWeather" xml:space="preserve"><value>MSN Hava Durumu uygulamasındaki hava tahminlerini ve kayıtlı konumları kaybedersiniz.</value></data>
+  <data name="InventoryAppImpactSolitaire" xml:space="preserve"><value>Bu koleksiyondaki oyunlara ve meydan okumalara erişiminizi kaybedersiniz.</value></data>
+  <data name="InventoryAppImpactFeedback" xml:space="preserve"><value>Windows geri bildirimi göndermeye ve takip etmeye yarayan uygulamayı kaybedersiniz.</value></data>
+  <data name="InventoryAppReinstallHint" xml:space="preserve"><value>Bu uygulamaları TweakHub'daki uygulama listesini kullanarak Microsoft Store'dan yeniden yükleyebilirsiniz.</value></data>
+</root>

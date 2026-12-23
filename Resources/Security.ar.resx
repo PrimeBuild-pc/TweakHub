@@ -1,0 +1,1777 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TabOverview" xml:space="preserve">
+    <value>نظرة عامة</value>
+  </data>
+  <data name="TabDefender" xml:space="preserve">
+    <value>Microsoft Defender</value>
+  </data>
+  <data name="TabFileAnalysis" xml:space="preserve">
+    <value>تحليل الملفات</value>
+  </data>
+  <data name="TabTools" xml:space="preserve">
+    <value>الأدوات والموارد</value>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>تحديث</value>
+  </data>
+  <data name="LoadFailed" xml:space="preserve">
+    <value>تعذّرت قراءة حالة الأمان: {0}</value>
+  </data>
+  <data name="ScoreTitle" xml:space="preserve">
+    <value>درجة الأمان</value>
+  </data>
+  <data name="ScoreGood" xml:space="preserve">
+    <value>محمي جيدًا</value>
+  </data>
+  <data name="ScoreFair" xml:space="preserve">
+    <value>يحتاج إلى انتباه</value>
+  </data>
+  <data name="ScorePoor" xml:space="preserve">
+    <value>معرّض للخطر</value>
+  </data>
+  <data name="ScoreSummary" xml:space="preserve">
+    <value>اجتاز {0} من {1} من الفحوصات</value>
+  </data>
+  <data name="ScoreHint" xml:space="preserve">
+    <value>حدد قطاعًا من الحلقة للانتقال إلى فحصه.</value>
+  </data>
+  <data name="Fix" xml:space="preserve">
+    <value>إصلاح</value>
+  </data>
+  <data name="OpenSettings" xml:space="preserve">
+    <value>فتح الإعدادات</value>
+  </data>
+  <data name="OpenFailedTitle" xml:space="preserve">
+    <value>تعذّر الفتح</value>
+  </data>
+  <data name="RequiresAdministrator" xml:space="preserve">
+    <value>يتطلب صلاحيات المسؤول</value>
+  </data>
+  <data name="FixConfirmTitle" xml:space="preserve">
+    <value>هل تريد تطبيق الإصلاح؟</value>
+  </data>
+  <data name="FixConfirmMessage" xml:space="preserve">
+    <value>{0}
+
+سيشغّل TweakHub هذا الأمر كمسؤول:
+
+{1}</value>
+  </data>
+  <data name="FixRestartNote" xml:space="preserve">
+    <value>يلزم إعادة التشغيل لإكمال التغيير.</value>
+  </data>
+  <data name="FixFailedTitle" xml:space="preserve">
+    <value>لم يُطبَّق الإصلاح</value>
+  </data>
+  <data name="FixFailed" xml:space="preserve">
+    <value>تعذّر تطبيق الإصلاح. قد يحظر Windows التغيير (مثل Tamper Protection أو نهج مجموعة).
+
+{0}</value>
+  </data>
+  <data name="CheckAntivirus" xml:space="preserve">
+    <value>مكافح الفيروسات</value>
+  </data>
+  <data name="CheckAntivirusPassed" xml:space="preserve">
+    <value>حماية مكافح الفيروسات الفورية نشطة.</value>
+  </data>
+  <data name="CheckAntivirusFailed" xml:space="preserve">
+    <value>حماية مكافح الفيروسات الفورية متوقفة. الحاسوب معرّض للبرمجيات الضارة.</value>
+  </data>
+  <data name="CheckAntivirusUnknown" xml:space="preserve">
+    <value>لم يبلّغ مركز أمان Windows عن حالة مكافح الفيروسات.</value>
+  </data>
+  <data name="CheckSignatures" xml:space="preserve">
+    <value>معلومات الأمان</value>
+  </data>
+  <data name="CheckSignaturesPassed" xml:space="preserve">
+    <value>تعريفات مكافح الفيروسات محدَّثة.</value>
+  </data>
+  <data name="CheckSignaturesFailed" xml:space="preserve">
+    <value>مضى على تعريفات مكافح الفيروسات أكثر من 3 أيام.</value>
+  </data>
+  <data name="CheckSignaturesUnknown" xml:space="preserve">
+    <value>عمر تعريفات مكافح الفيروسات غير متاح.</value>
+  </data>
+  <data name="CheckFirewall" xml:space="preserve">
+    <value>جدار الحماية</value>
+  </data>
+  <data name="CheckFirewallPassed" xml:space="preserve">
+    <value>جدار حماية Windows مفعّل لشبكات المجال والخاصة والعامة.</value>
+  </data>
+  <data name="CheckFirewallFailed" xml:space="preserve">
+    <value>جدار حماية Windows متوقف لملف تعريف شبكة واحد على الأقل.</value>
+  </data>
+  <data name="CheckFirewallUnknown" xml:space="preserve">
+    <value>تعذّرت قراءة حالة جدار الحماية.</value>
+  </data>
+  <data name="CheckUac" xml:space="preserve">
+    <value>التحكم في حساب المستخدم</value>
+  </data>
+  <data name="CheckUacPassed" xml:space="preserve">
+    <value>يجب على التطبيقات الاستئذان قبل إجراء تغييرات كمسؤول.</value>
+  </data>
+  <data name="CheckUacFailed" xml:space="preserve">
+    <value>‏UAC متوقف أو يرفع الصلاحيات دون سؤال: يمكن لأي تطبيق الحصول على تحكم كامل بصمت.</value>
+  </data>
+  <data name="CheckUacUnknown" xml:space="preserve">
+    <value>تعذّرت قراءة تهيئة UAC.</value>
+  </data>
+  <data name="CheckUpdates" xml:space="preserve">
+    <value>Windows Update</value>
+  </data>
+  <data name="CheckUpdatesPassed" xml:space="preserve">
+    <value>تم تثبيت تحديث خلال آخر 45 يومًا.</value>
+  </data>
+  <data name="CheckUpdatesFailed" xml:space="preserve">
+    <value>لم يُثبَّت أي تحديث خلال آخر 45 يومًا: قد تكون إصلاحات الأمان مفقودة.</value>
+  </data>
+  <data name="CheckUpdatesUnknown" xml:space="preserve">
+    <value>تعذّرت قراءة سجل التحديثات.</value>
+  </data>
+  <data name="CheckSmb1" xml:space="preserve">
+    <value>بروتوكول SMBv1</value>
+  </data>
+  <data name="CheckSmb1Passed" xml:space="preserve">
+    <value>بروتوكول مشاركة الملفات القديم SMBv1 معطّل.</value>
+  </data>
+  <data name="CheckSmb1Failed" xml:space="preserve">
+    <value>‏SMBv1 مفعّل. وقد استغلته برمجيات فدية مثل WannaCry.</value>
+  </data>
+  <data name="CheckSmb1Unknown" xml:space="preserve">
+    <value>تعذّرت قراءة حالة SMBv1.</value>
+  </data>
+  <data name="CheckRemoteDesktop" xml:space="preserve">
+    <value>سطح المكتب البعيد</value>
+  </data>
+  <data name="CheckRemoteDesktopPassed" xml:space="preserve">
+    <value>اتصالات سطح المكتب البعيد الواردة معطلة.</value>
+  </data>
+  <data name="CheckRemoteDesktopFailed" xml:space="preserve">
+    <value>سطح المكتب البعيد يقبل الاتصالات. عطّله إذا لم تكن تستخدمه.</value>
+  </data>
+  <data name="CheckRemoteDesktopUnknown" xml:space="preserve">
+    <value>تعذّرت قراءة حالة سطح المكتب البعيد.</value>
+  </data>
+  <data name="CheckBitLocker" xml:space="preserve">
+    <value>تشفير محرك الأقراص</value>
+  </data>
+  <data name="CheckBitLockerPassed" xml:space="preserve">
+    <value>قرص النظام محمي بـ BitLocker.</value>
+  </data>
+  <data name="CheckBitLockerFailed" xml:space="preserve">
+    <value>قرص النظام غير مشفَّر: يمكن قراءة البيانات إذا فُقد الحاسوب أو سُرق. انسخ مفتاح الاسترداد احتياطيًا قبل تمكينه.</value>
+  </data>
+  <data name="CheckBitLockerUnknown" xml:space="preserve">
+    <value>‏BitLocker غير متاح في هذا الإصدار أو على هذا القرص.</value>
+  </data>
+  <data name="CheckSecureBoot" xml:space="preserve">
+    <value>التمهيد الآمن</value>
+  </data>
+  <data name="CheckSecureBootPassed" xml:space="preserve">
+    <value>يحظر Secure Boot محمّلات الإقلاع غير الموثوقة والبرمجيات الخفية (rootkits).</value>
+  </data>
+  <data name="CheckSecureBootFailed" xml:space="preserve">
+    <value>‏Secure Boot متوقف. فعّله من إعدادات البرنامج الثابت UEFI.</value>
+  </data>
+  <data name="CheckSecureBootUnknown" xml:space="preserve">
+    <value>‏Secure Boot غير مدعوم (إقلاع BIOS قديم).</value>
+  </data>
+  <data name="CheckMemoryIntegrity" xml:space="preserve">
+    <value>تكامل الذاكرة</value>
+  </data>
+  <data name="CheckMemoryIntegrityPassed" xml:space="preserve">
+    <value>يحمي عزل النواة نواة النظام من برامج التشغيل الضارة.</value>
+  </data>
+  <data name="CheckMemoryIntegrityFailed" xml:space="preserve">
+    <value>تكامل الذاكرة متوقف. فعّله من "أمن Windows" بعد التحقق من توافق برامج التشغيل؛ قد يقلل أداء الألعاب قليلًا.</value>
+  </data>
+  <data name="CheckMemoryIntegrityUnknown" xml:space="preserve">
+    <value>تعذّرت قراءة حالة تكامل الذاكرة.</value>
+  </data>
+  <data name="DefenderInactive" xml:space="preserve">
+    <value>‏Microsoft Defender ليس مكافح الفيروسات النشط، لذا لا تتوفر حالته ولا عمليات الفحص.</value>
+  </data>
+  <data name="RealTimeProtection" xml:space="preserve">
+    <value>الحماية في الوقت الفعلي</value>
+  </data>
+  <data name="TamperProtection" xml:space="preserve">
+    <value>الحماية من العبث</value>
+  </data>
+  <data name="SignatureVersion" xml:space="preserve">
+    <value>إصدار التعريفات</value>
+  </data>
+  <data name="EngineVersion" xml:space="preserve">
+    <value>إصدار النظام الأساسي</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>مفعّل</value>
+  </data>
+  <data name="Off" xml:space="preserve">
+    <value>متوقف</value>
+  </data>
+  <data name="ProtectionAge" xml:space="preserve">
+    <value>حداثة الحماية</value>
+  </data>
+  <data name="AgeSignatures" xml:space="preserve">
+    <value>التعريفات</value>
+  </data>
+  <data name="AgeQuickScan" xml:space="preserve">
+    <value>فحص سريع</value>
+  </data>
+  <data name="AgeFullScan" xml:space="preserve">
+    <value>فحص كامل</value>
+  </data>
+  <data name="AgeDays" xml:space="preserve">
+    <value>منذ {0} من الأيام</value>
+  </data>
+  <data name="AgeToday" xml:space="preserve">
+    <value>اليوم</value>
+  </data>
+  <data name="AgeNever" xml:space="preserve">
+    <value>أبدًا</value>
+  </data>
+  <data name="AgeRecommended" xml:space="preserve">
+    <value>المُوصى به: كل {0} من الأيام على الأقل. تبيّن العلامة الحد.</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>الفحص والتحديثات</value>
+  </data>
+  <data name="QuickScan" xml:space="preserve">
+    <value>فحص سريع</value>
+  </data>
+  <data name="FullScan" xml:space="preserve">
+    <value>فحص كامل</value>
+  </data>
+  <data name="OfflineScan" xml:space="preserve">
+    <value>فحص دون اتصال</value>
+  </data>
+  <data name="UpdateSignatures" xml:space="preserve">
+    <value>تحديث التعريفات</value>
+  </data>
+  <data name="ActionRunning" xml:space="preserve">
+    <value>{0} قيد التنفيذ… يمكنك الاستمرار في استخدام TweakHub.</value>
+  </data>
+  <data name="ActionCompleted" xml:space="preserve">
+    <value>اكتمل {0}.</value>
+  </data>
+  <data name="ActionFailed" xml:space="preserve">
+    <value>فشل {0}: {1}</value>
+  </data>
+  <data name="OfflineConfirmTitle" xml:space="preserve">
+    <value>هل تريد إعادة التشغيل لإجراء فحص دون اتصال؟</value>
+  </data>
+  <data name="OfflineConfirmMessage" xml:space="preserve">
+    <value>يعيد Microsoft Defender Offline تشغيل الحاسوب فورًا ويفحص لنحو 15 دقيقة قبل بدء Windows. يعثر على البرمجيات الخفية (rootkits) التي تختبئ أثناء تشغيل Windows. احفظ عملك أولًا.</value>
+  </data>
+  <data name="SafetyScannerTitle" xml:space="preserve">
+    <value>Microsoft Safety Scanner</value>
+  </data>
+  <data name="SafetyScannerDescription" xml:space="preserve">
+    <value>رأي ثانٍ من Microsoft. ينزّله TweakHub من Microsoft ويتحقق من توقيعه الرقمي ويشغّله في وضع الكشف فقط، فلا يُزال أي ملف.</value>
+  </data>
+  <data name="SafetyScannerRun" xml:space="preserve">
+    <value>تنزيل وتشغيل</value>
+  </data>
+  <data name="SafetyScannerDownloading" xml:space="preserve">
+    <value>جارٍ تنزيل Microsoft Safety Scanner… ‏{0}%</value>
+  </data>
+  <data name="SafetyScannerStarted" xml:space="preserve">
+    <value>بدأ Microsoft Safety Scanner في وضع الكشف فقط. اتبع نافذته لاختيار نوع الفحص.</value>
+  </data>
+  <data name="SafetyScannerFailed" xml:space="preserve">
+    <value>تعذّر بدء Microsoft Safety Scanner: {0}</value>
+  </data>
+  <data name="SafetyScannerSignatureInvalid" xml:space="preserve">
+    <value>لا يحمل الملف المنزَّل توقيع Microsoft صالحًا وقد حُذف.</value>
+  </data>
+  <data name="Threats" xml:space="preserve">
+    <value>سجل الاكتشافات</value>
+  </data>
+  <data name="NoThreats" xml:space="preserve">
+    <value>لم تُكتشف أي تهديدات.</value>
+  </data>
+  <data name="OpenWindowsSecurity" xml:space="preserve">
+    <value>فتح في "أمن Windows"</value>
+  </data>
+  <data name="SeverityLow" xml:space="preserve">
+    <value>منخفض</value>
+  </data>
+  <data name="SeverityModerate" xml:space="preserve">
+    <value>متوسط</value>
+  </data>
+  <data name="SeverityHigh" xml:space="preserve">
+    <value>مرتفع</value>
+  </data>
+  <data name="SeveritySevere" xml:space="preserve">
+    <value>شديد</value>
+  </data>
+  <data name="FileDrop" xml:space="preserve">
+    <value>اسحب ملفًا إلى هنا</value>
+  </data>
+  <data name="FileDropHint" xml:space="preserve">
+    <value>يحسب TweakHub تجزئاته ويتحقق من التوقيع الرقمي محليًا. لا يُرفع أي شيء.</value>
+  </data>
+  <data name="Browse" xml:space="preserve">
+    <value>استعراض…</value>
+  </data>
+  <data name="FileAnalyzing" xml:space="preserve">
+    <value>جارٍ تحليل الملف…</value>
+  </data>
+  <data name="FileFailed" xml:space="preserve">
+    <value>تعذّر تحليل الملف: {0}</value>
+  </data>
+  <data name="FileNotAFile" xml:space="preserve">
+    <value>حدد ملفًا واحدًا، لا مجلدًا.</value>
+  </data>
+  <data name="HashPrivacyNote" xml:space="preserve">
+    <value>تفتح عمليات البحث متصفحك بتجزئة SHA-256 فقط؛ ولا يُرفع الملف نفسه أبدًا.</value>
+  </data>
+  <data name="CopyHash" xml:space="preserve">
+    <value>نسخ</value>
+  </data>
+  <data name="SearchVirusTotal" xml:space="preserve">
+    <value>البحث في VirusTotal</value>
+  </data>
+  <data name="SearchTriage" xml:space="preserve">
+    <value>البحث في Triage</value>
+  </data>
+  <data name="CopyReport" xml:space="preserve">
+    <value>نسخ التقرير</value>
+  </data>
+  <data name="Signature" xml:space="preserve">
+    <value>التوقيع الرقمي</value>
+  </data>
+  <data name="SignatureValid" xml:space="preserve">
+    <value>صالح وموثوق</value>
+  </data>
+  <data name="SignatureNotSigned" xml:space="preserve">
+    <value>غير موقَّع</value>
+  </data>
+  <data name="SignatureNotApplicable" xml:space="preserve">
+    <value>لا ينطبق على هذا النوع من الملفات</value>
+  </data>
+  <data name="SignatureUnknown" xml:space="preserve">
+    <value>تعذّر التحقق</value>
+  </data>
+  <data name="SignatureInvalid" xml:space="preserve">
+    <value>غير صالح ({0})</value>
+  </data>
+  <data name="Signer" xml:space="preserve">
+    <value>موقَّع بواسطة</value>
+  </data>
+  <data name="Issuer" xml:space="preserve">
+    <value>صادر عن</value>
+  </data>
+  <data name="ValidUntil" xml:space="preserve">
+    <value>الشهادة صالحة حتى</value>
+  </data>
+  <data name="Timestamp" xml:space="preserve">
+    <value>مختوم زمنيًا بواسطة</value>
+  </data>
+  <data name="SignatureType" xml:space="preserve">
+    <value>نوع التوقيع</value>
+  </data>
+  <data name="SignatureTypeEmbedded" xml:space="preserve">
+    <value>مضمَّن في الملف</value>
+  </data>
+  <data name="SignatureTypeCatalog" xml:space="preserve">
+    <value>فهرس Windows</value>
+  </data>
+  <data name="Company" xml:space="preserve">
+    <value>الشركة</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>المنتج</value>
+  </data>
+  <data name="FileDescription" xml:space="preserve">
+    <value>الوصف</value>
+  </data>
+  <data name="FileVersion" xml:space="preserve">
+    <value>الإصدار</value>
+  </data>
+  <data name="OriginalName" xml:space="preserve">
+    <value>اسم الملف الأصلي</value>
+  </data>
+  <data name="Size" xml:space="preserve">
+    <value>الحجم</value>
+  </data>
+  <data name="TabSystem" xml:space="preserve">
+    <value>النظام</value>
+  </data>
+  <data name="TabPrivacy" xml:space="preserve">
+    <value>الخصوصية والحسابات</value>
+  </data>
+  <data name="SystemDescription" xml:space="preserve">
+    <value>اتصالات الشبكة لكل عملية، مع التوقيع الرقمي لكل برنامج.</value>
+  </data>
+  <data name="SystemScan" xml:space="preserve">
+    <value>فحص</value>
+  </data>
+  <data name="SystemScanElevated" xml:space="preserve">
+    <value>فحص كمسؤول</value>
+  </data>
+  <data name="SystemScanElevatedHint" xml:space="preserve">
+    <value>يعرض أيضًا مسار ملفات عمليات النظام والعمليات ذات الصلاحيات المرفوعة.</value>
+  </data>
+  <data name="SystemScanning" xml:space="preserve">
+    <value>جارٍ جمع الاتصالات وعناصر بدء التشغيل والتواقيع…</value>
+  </data>
+  <data name="SystemScannedPartial" xml:space="preserve">
+    <value>فُحص عند {0}. مسارات عمليات النظام تحتاج إلى فحص كمسؤول.</value>
+  </data>
+  <data name="SystemScannedElevated" xml:space="preserve">
+    <value>فُحص كمسؤول عند {0}.</value>
+  </data>
+  <data name="SystemScanFailed" xml:space="preserve">
+    <value>تعذّر إكمال الفحص: {0}</value>
+  </data>
+  <data name="ExportReport" xml:space="preserve">
+    <value>تصدير التقرير</value>
+  </data>
+  <data name="ExportFailedTitle" xml:space="preserve">
+    <value>فشل التصدير</value>
+  </data>
+  <data name="TileEstablished" xml:space="preserve">
+    <value>الاتصالات النشطة</value>
+  </data>
+  <data name="TileListening" xml:space="preserve">
+    <value>منافذ الاستماع</value>
+  </data>
+  <data name="TileReview" xml:space="preserve">
+    <value>للمراجعة</value>
+  </data>
+  <data name="ConnectionsTitle" xml:space="preserve">
+    <value>اتصالات الشبكة</value>
+  </data>
+  <data name="TopProcesses" xml:space="preserve">
+    <value>العمليات ذات أكثر الاتصالات</value>
+  </data>
+  <data name="ChartFilterHint" xml:space="preserve">
+    <value>حدد شريطًا لتصفية القائمة؛ وحدده مجددًا للمسح.</value>
+  </data>
+  <data name="ChartEstablished" xml:space="preserve">
+    <value>{0} نشطة</value>
+  </data>
+  <data name="ChartListening" xml:space="preserve">
+    <value>{0} قيد الاستماع</value>
+  </data>
+  <data name="FilterPlaceholder" xml:space="preserve">
+    <value>تصفية</value>
+  </data>
+  <data name="EstablishedOnly" xml:space="preserve">
+    <value>النشطة فقط</value>
+  </data>
+  <data name="HideLoopback" xml:space="preserve">
+    <value>إخفاء المحلية (loopback)</value>
+  </data>
+  <data name="ReviewOnly" xml:space="preserve">
+    <value>العناصر المطلوب مراجعتها فقط</value>
+  </data>
+  <data name="ColumnProcess" xml:space="preserve">
+    <value>العملية</value>
+  </data>
+  <data name="ColumnProtocol" xml:space="preserve">
+    <value>البروتوكول</value>
+  </data>
+  <data name="ColumnLocal" xml:space="preserve">
+    <value>العنوان المحلي</value>
+  </data>
+  <data name="ColumnRemote" xml:space="preserve">
+    <value>العنوان البعيد</value>
+  </data>
+  <data name="ColumnState" xml:space="preserve">
+    <value>الحالة</value>
+  </data>
+  <data name="ColumnSigner" xml:space="preserve">
+    <value>الناشر</value>
+  </data>
+  <data name="ColumnName" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="ColumnType" xml:space="preserve">
+    <value>النوع</value>
+  </data>
+  <data name="ColumnCommand" xml:space="preserve">
+    <value>الأمر</value>
+  </data>
+  <data name="StateListening" xml:space="preserve">
+    <value>قيد الاستماع</value>
+  </data>
+  <data name="StateEstablished" xml:space="preserve">
+    <value>متصل</value>
+  </data>
+  <data name="TrustUnsigned" xml:space="preserve">
+    <value>غير موقَّع</value>
+  </data>
+  <data name="TrustScriptHost" xml:space="preserve">
+    <value>سكربت أو برنامج مضيف</value>
+  </data>
+  <data name="TrustMissing" xml:space="preserve">
+    <value>الملف غير موجود</value>
+  </data>
+  <data name="TrustUnknown" xml:space="preserve">
+    <value>لم يتم التحقق</value>
+  </data>
+  <data name="OpenLocation" xml:space="preserve">
+    <value>فتح موقع الملف</value>
+  </data>
+  <data name="AnalyzeFile" xml:space="preserve">
+    <value>تحليل الملف</value>
+  </data>
+  <data name="PathUnavailable" xml:space="preserve">
+    <value>مسار الملف غير متاح. جرّب الفحص كمسؤول.</value>
+  </data>
+  <data name="StartupTitle" xml:space="preserve">
+    <value>بدء التشغيل والاستمرار</value>
+  </data>
+  <data name="StartupRun" xml:space="preserve">
+    <value>مفتاح Run في السجل</value>
+  </data>
+  <data name="StartupFolder" xml:space="preserve">
+    <value>مجلد بدء التشغيل</value>
+  </data>
+  <data name="StartupTask" xml:space="preserve">
+    <value>مهمة مجدولة</value>
+  </data>
+  <data name="StartupService" xml:space="preserve">
+    <value>خدمة</value>
+  </data>
+  <data name="StartupWinlogon" xml:space="preserve">
+    <value>Winlogon</value>
+  </data>
+  <data name="PasswordTitle" xml:space="preserve">
+    <value>فحص كلمات المرور المسرَّبة</value>
+  </data>
+  <data name="PasswordDescription" xml:space="preserve">
+    <value>يتحقق من قاعدة بيانات Have I Been Pwned باستخدام k-anonymity: لا تُرسل إلا أول 5 أحرف من تجزئة SHA-1 لكلمة المرور، ولا تُرسل كلمة المرور أبدًا.</value>
+  </data>
+  <data name="PasswordPlaceholder" xml:space="preserve">
+    <value>كلمة المرور المراد فحصها</value>
+  </data>
+  <data name="PasswordCheck" xml:space="preserve">
+    <value>فحص</value>
+  </data>
+  <data name="PasswordSafe" xml:space="preserve">
+    <value>لم يُعثر عليها في التسريبات المعروفة. استخدمها لحساب واحد فقط واجعلها طويلة.</value>
+  </data>
+  <data name="PasswordBreached" xml:space="preserve">
+    <value>عُثر عليها {0} من المرات في تسريبات البيانات. غيّرها في كل مكان تستخدمها فيه.</value>
+  </data>
+  <data name="NetworkFailed" xml:space="preserve">
+    <value>تعذّر الوصول إلى الخدمة: {0}</value>
+  </data>
+  <data name="DnsTitle" xml:space="preserve">
+    <value>تصفية DNS وPi-hole</value>
+  </data>
+  <data name="DnsDescription" xml:space="preserve">
+    <value>استخدم خدمة DNS تحظر البرمجيات الضارة أو أدوات التتبع، أو Pi-hole الخاص بك، على كل محول متصل. تُحفظ التهيئة الأصلية ويمكن استعادتها.</value>
+  </data>
+  <data name="DnsAutomatic" xml:space="preserve">
+    <value>تلقائي (DHCP)</value>
+  </data>
+  <data name="DnsQuad9" xml:space="preserve">
+    <value>‏Quad9 – يحظر البرمجيات الضارة</value>
+  </data>
+  <data name="DnsCloudflareMalware" xml:space="preserve">
+    <value>‏Cloudflare – يحظر البرمجيات الضارة</value>
+  </data>
+  <data name="DnsAdGuard" xml:space="preserve">
+    <value>‏AdGuard – يحظر الإعلانات وأدوات التتبع</value>
+  </data>
+  <data name="DnsCustom" xml:space="preserve">
+    <value>‏Pi-hole أو خادم مخصص</value>
+  </data>
+  <data name="DnsCustomPlaceholder" xml:space="preserve">
+    <value>مثلًا 192.168.1.2</value>
+  </data>
+  <data name="DnsTest" xml:space="preserve">
+    <value>اختبار</value>
+  </data>
+  <data name="DnsApply" xml:space="preserve">
+    <value>تطبيق</value>
+  </data>
+  <data name="DnsRestore" xml:space="preserve">
+    <value>استعادة الأصلي</value>
+  </data>
+  <data name="DnsTesting" xml:space="preserve">
+    <value>جارٍ إرسال استعلام تجريبي…</value>
+  </data>
+  <data name="DnsTestOk" xml:space="preserve">
+    <value>{0} يجيب بشكل صحيح.</value>
+  </data>
+  <data name="DnsTestFailed" xml:space="preserve">
+    <value>{0} لم يُجب. تحقق من العنوان ومن إمكانية الوصول إلى المنفذ 53.</value>
+  </data>
+  <data name="DnsTestAutomatic" xml:space="preserve">
+    <value>يستخدم الوضع التلقائي الخوادم التي يوفرها الموجّه.</value>
+  </data>
+  <data name="DnsInvalid" xml:space="preserve">
+    <value>أدخل من واحد إلى أربعة عناوين IPv4 أو IPv6 صالحة مفصولة بفواصل.</value>
+  </data>
+  <data name="DnsNoAdapters" xml:space="preserve">
+    <value>لم يُعثر على محول شبكة متصل له بوابة.</value>
+  </data>
+  <data name="DnsConfirmTitle" xml:space="preserve">
+    <value>هل تريد تغيير خوادم DNS؟</value>
+  </data>
+  <data name="DnsConfirmMessage" xml:space="preserve">
+    <value>المحولات: {0}
+DNS الجديد: {1}
+
+تُحفظ التهيئة الحالية في المرة الأولى لتتمكن من استعادتها.</value>
+  </data>
+  <data name="DnsPiholeNote" xml:space="preserve">
+    <value>قد يستمر الموجّه في توزيع خوادم DNS بـ IPv6 تتجاوز Pi-hole. اختبر الخادم أولًا: إذا تعذّر الوصول إليه فستتوقف المواقع عن التحميل حتى تستعيد الإعدادات.</value>
+  </data>
+  <data name="DnsApplied" xml:space="preserve">
+    <value>حُدِّثت خوادم DNS ومُسحت ذاكرة DNS المؤقتة.</value>
+  </data>
+  <data name="DnsRestored" xml:space="preserve">
+    <value>استُعيدت تهيئة DNS الأصلية.</value>
+  </data>
+  <data name="DnsAdapterChanged" xml:space="preserve">
+    <value>تغيّر محول الشبكة. حدّث القائمة وأعد المحاولة.</value>
+  </data>
+  <data name="DnsBackupUnusable" xml:space="preserve">
+    <value>تعذّرت مطابقة أي من إعدادات DNS المحفوظة مع محول حالي. احتُفظ بالنسخة الاحتياطية.</value>
+  </data>
+  <data name="DnsRestorePartial" xml:space="preserve">
+    <value>استُعيد DNS للمحولات المتاحة. احتُفظ بالسجلات المتبقية في النسخة الاحتياطية.</value>
+  </data>
+  <data name="DnsFailed" xml:space="preserve">
+    <value>فشل تغيير DNS: {0}</value>
+  </data>
+  <data name="AccountsTitle" xml:space="preserve">
+    <value>احذف حساباتك</value>
+  </data>
+  <data name="AccountsDescription" xml:space="preserve">
+    <value>روابط مباشرة لصفحات حذف الحسابات في مئات الخدمات، من دليل JustDeleteMe ‏(MIT). لا تُنزَّل القائمة من GitHub إلا عند طلبك.</value>
+  </data>
+  <data name="AccountsLoad" xml:space="preserve">
+    <value>تنزيل القائمة</value>
+  </data>
+  <data name="AccountsUpdate" xml:space="preserve">
+    <value>تحديث القائمة</value>
+  </data>
+  <data name="AccountsDownloading" xml:space="preserve">
+    <value>جارٍ تنزيل قائمة JustDeleteMe…</value>
+  </data>
+  <data name="AccountsLoaded" xml:space="preserve">
+    <value>{0} من الخدمات متاحة.</value>
+  </data>
+  <data name="AccountsInvalidData" xml:space="preserve">
+    <value>القائمة المنزَّلة غير صالحة.</value>
+  </data>
+  <data name="AccountsDifficulty" xml:space="preserve">
+    <value>صعوبة الحذف</value>
+  </data>
+  <data name="AccountsSearch" xml:space="preserve">
+    <value>ابحث عن خدمة أو نطاق</value>
+  </data>
+  <data name="AccountsOpen" xml:space="preserve">
+    <value>فتح صفحة الحذف</value>
+  </data>
+  <data name="AccountsMore" xml:space="preserve">
+    <value>{0} من النتائج الأخرى: حسّن البحث.</value>
+  </data>
+  <data name="AccountsNone" xml:space="preserve">
+    <value>لم يُعثر على خدمة.</value>
+  </data>
+  <data name="DifficultyEasy" xml:space="preserve">
+    <value>سهل</value>
+  </data>
+  <data name="DifficultyMedium" xml:space="preserve">
+    <value>متوسط</value>
+  </data>
+  <data name="DifficultyHard" xml:space="preserve">
+    <value>صعب</value>
+  </data>
+  <data name="DifficultyImpossible" xml:space="preserve">
+    <value>مستحيل</value>
+  </data>
+  <data name="DifficultyUnknown" xml:space="preserve">
+    <value>غير معروف</value>
+  </data>
+  <data name="MetadataTitle" xml:space="preserve">
+    <value>بيانات الملف الوصفية</value>
+  </data>
+  <data name="MetadataDescription" xml:space="preserve">
+    <value>يمكن للصور والمستندات أن تكشف موقع GPS والجهاز والمؤلف والبرنامج. يقرأ ExifTool هذه البيانات الوصفية ويزيلها محليًا.</value>
+  </data>
+  <data name="MetadataInstall" xml:space="preserve">
+    <value>تثبيت ExifTool</value>
+  </data>
+  <data name="MetadataInstallFailed" xml:space="preserve">
+    <value>تعذّر تثبيت ExifTool باستخدام winget.</value>
+  </data>
+  <data name="MetadataMissing" xml:space="preserve">
+    <value>‏ExifTool غير مثبَّت.</value>
+  </data>
+  <data name="MetadataPick" xml:space="preserve">
+    <value>اختيار ملف…</value>
+  </data>
+  <data name="MetadataRemove" xml:space="preserve">
+    <value>إزالة البيانات الوصفية</value>
+  </data>
+  <data name="MetadataRemoveTitle" xml:space="preserve">
+    <value>هل تريد إزالة جميع البيانات الوصفية؟</value>
+  </data>
+  <data name="MetadataRemoveMessage" xml:space="preserve">
+    <value>ستُزال جميع البيانات الوصفية القابلة للكتابة من {0}. يحتفظ ExifTool بنسخة أصلية باللاحقة _original بجوار الملف.</value>
+  </data>
+  <data name="MetadataRemoved" xml:space="preserve">
+    <value>احتُفظ بالأصل باسم {0}.</value>
+  </data>
+  <data name="MetadataSummary" xml:space="preserve">
+    <value>{0}: {1} من الوسوم، منها {2} قد تكون حساسة.</value>
+  </data>
+  <data name="MetadataFailed" xml:space="preserve">
+    <value>تعذّرت معالجة البيانات الوصفية: {0}</value>
+  </data>
+  <data name="MetadataSensitive" xml:space="preserve">
+    <value>قد تكشف الموقع أو الهوية أو الجهاز</value>
+  </data>
+  <data name="MetadataGroup" xml:space="preserve">
+    <value>المجموعة</value>
+  </data>
+  <data name="MetadataTag" xml:space="preserve">
+    <value>الوسم</value>
+  </data>
+  <data name="MetadataValue" xml:space="preserve">
+    <value>القيمة</value>
+  </data>
+  <data name="DnsIntercepted" xml:space="preserve">
+    <value>تجيب شبكتك على استعلامات DNS المرسلة إلى أي عنوان: موجّه أو مزود إنترنت أو VPN يعترض DNS. لا يستطيع الاختبار التحقق من الخادم، وقد لا يكون لتغييرات DNS أي أثر حتى يُعطَّل الاعتراض.</value>
+  </data>
+  <data name="StartupEnabled" xml:space="preserve">
+    <value>ممكَّن</value>
+  </data>
+  <data name="StartupDisabled" xml:space="preserve">
+    <value>معطَّل</value>
+  </data>
+  <data name="StartupDisable" xml:space="preserve">
+    <value>تعطيل</value>
+  </data>
+  <data name="StartupEnable" xml:space="preserve">
+    <value>تمكين</value>
+  </data>
+  <data name="StartupToggleFailedTitle" xml:space="preserve">
+    <value>لم يتغير عنصر بدء التشغيل</value>
+  </data>
+  <data name="SearchMalwareBazaar" xml:space="preserve">
+    <value>البحث في MalwareBazaar</value>
+  </data>
+  <data name="CheckRemoteAddress" xml:space="preserve">
+    <value>تحقق من سمعة عنوان IP البعيد على AbuseIPDB (يفتح المتصفح بعنوان IP فقط)</value>
+  </data>
+  <data name="TabPolicies" xml:space="preserve">
+    <value>النُهج</value>
+  </data>
+  <data name="PoliciesTitle" xml:space="preserve">
+    <value>نُهج المجموعة المفروضة</value>
+  </data>
+  <data name="PoliciesDescription" xml:space="preserve">
+    <value>تتجاوز القيم الموجودة تحت HKLM وHKCU\SOFTWARE\Policies إعدادات Windows وغالبًا ما تبقى بعد أدوات تعديل أخرى. أعد تعيين منطقة لإعادة التحكم إلى Windows: يحذف TweakHub القيم ويحتفظ بنسخة احتياطية ويمكنه التراجع عن ذلك.</value>
+  </data>
+  <data name="PoliciesManagedWarning" xml:space="preserve">
+    <value>هذا الحاسوب منضم إلى مجال أو تديره مؤسسة (MDM): ستعود نُهجها عند المزامنة التالية. لا تعد تعيينها دون مسؤولك.</value>
+  </data>
+  <data name="PoliciesCategorySummary" xml:space="preserve">
+    <value>{0} من القيم · يمكن إعادة تعيين {1} · يمكن التراجع عن {2}</value>
+  </data>
+  <data name="PoliciesAllReset" xml:space="preserve">
+    <value>لم تبقَ قيم في هذه المنطقة.</value>
+  </data>
+  <data name="PoliciesNone" xml:space="preserve">
+    <value>لم يُعثر على نُهج مفروضة: يستخدم Windows إعداداته الخاصة.</value>
+  </data>
+  <data name="PoliciesSummary" xml:space="preserve">
+    <value>{0} من القيم في {1} من المناطق؛ لم يضبط TweakHub ‏{2} منها.</value>
+  </data>
+  <data name="PoliciesReset" xml:space="preserve">
+    <value>إعادة تعيين</value>
+  </data>
+  <data name="PoliciesResetTitle" xml:space="preserve">
+    <value>إعادة تعيين النُهج</value>
+  </data>
+  <data name="PoliciesResetConfirm" xml:space="preserve">
+    <value>{0}: ستُحذف هذه القيم ({1}) ليستخدم Windows إعداده الافتراضي. يُحتفظ بنسخة احتياطية ويعيدها "تراجع".
+
+{2}</value>
+  </data>
+  <data name="PoliciesFailed" xml:space="preserve">
+    <value>تعذّر تغيير كل القيم (هل رُفضت مطالبة المسؤول؟). لم يُترك شيء غير مكتمل: أُعيدت القيم التي تغيرت.</value>
+  </data>
+  <data name="PoliciesOwnedNote" xml:space="preserve">
+    <value>القيم المعلَّمة بـ [TweakHub] تخص تعديلات TweakHub ولا يُعاد تعيينها هنا: تراجع عنها من "تعديلات السجل".</value>
+  </data>
+  <data name="PoliciesShowValues" xml:space="preserve">
+    <value>عرض القيم في هذه المنطقة</value>
+  </data>
+  <data name="StartupPageTitle" xml:space="preserve">
+    <value>بدء التشغيل</value>
+  </data>
+  <data name="StartupPageDescription" xml:space="preserve">
+    <value>كل ما يبدأ مع Windows أو عند تسجيل الدخول: مفاتيح Run ومجلدات بدء التشغيل والمهام المجدولة والخدمات وبرامج التشغيل وملحقات Explorer ونقاط الاختطاف واشتراكات WMI. تُنسخ العناصر المحذوفة احتياطيًا أولًا ويمكن استعادتها.</value>
+  </data>
+  <data name="StartupMovedDescription" xml:space="preserve">
+    <value>لعناصر بدء التشغيل والمهام المجدولة والخدمات صفحتها الخاصة، مع التعطيل والحذف والاستعادة.</value>
+  </data>
+  <data name="StartupOpenPage" xml:space="preserve">
+    <value>فتح "بدء التشغيل"</value>
+  </data>
+  <data name="StartupScanElevatedHint" xml:space="preserve">
+    <value>يعرض أيضًا المهام والمستهلكين والمفاتيح التي لا يقرؤها إلا المسؤولون.</value>
+  </data>
+  <data name="StartupScannedPartial" xml:space="preserve">
+    <value>فُحص عند {0}. بعض المهام واشتراكات WMI تحتاج إلى فحص كمسؤول.</value>
+  </data>
+  <data name="StartupPolicyRun" xml:space="preserve">
+    <value>‏Run (نهج)</value>
+  </data>
+  <data name="StartupActiveSetup" xml:space="preserve">
+    <value>Active Setup</value>
+  </data>
+  <data name="StartupDriver" xml:space="preserve">
+    <value>برنامج تشغيل</value>
+  </data>
+  <data name="StartupShellEx" xml:space="preserve">
+    <value>ملحق Explorer</value>
+  </data>
+  <data name="StartupIfeo" xml:space="preserve">
+    <value>مصحح الأخطاء (IFEO)</value>
+  </data>
+  <data name="StartupAppInit" xml:space="preserve">
+    <value>AppInit DLL</value>
+  </data>
+  <data name="StartupWmi" xml:space="preserve">
+    <value>اشتراك WMI</value>
+  </data>
+  <data name="StartupCategoryAll" xml:space="preserve">
+    <value>الكل</value>
+  </data>
+  <data name="StartupCategoryLogon" xml:space="preserve">
+    <value>تسجيل الدخول</value>
+  </data>
+  <data name="StartupCategoryTasks" xml:space="preserve">
+    <value>المهام المجدولة</value>
+  </data>
+  <data name="StartupCategoryServices" xml:space="preserve">
+    <value>الخدمات</value>
+  </data>
+  <data name="StartupCategoryDrivers" xml:space="preserve">
+    <value>برامج التشغيل</value>
+  </data>
+  <data name="StartupCategoryExplorer" xml:space="preserve">
+    <value>Explorer</value>
+  </data>
+  <data name="StartupCategoryHijacks" xml:space="preserve">
+    <value>الاختطافات</value>
+  </data>
+  <data name="StartupCategoryWmi" xml:space="preserve">
+    <value>WMI</value>
+  </data>
+  <data name="TriggerEvent" xml:space="preserve">
+    <value>حدث</value>
+  </data>
+  <data name="TriggerTime" xml:space="preserve">
+    <value>مرة واحدة</value>
+  </data>
+  <data name="TriggerDaily" xml:space="preserve">
+    <value>يوميًا</value>
+  </data>
+  <data name="TriggerWeekly" xml:space="preserve">
+    <value>أسبوعيًا</value>
+  </data>
+  <data name="TriggerMonthly" xml:space="preserve">
+    <value>شهريًا</value>
+  </data>
+  <data name="TriggerIdle" xml:space="preserve">
+    <value>الخمول</value>
+  </data>
+  <data name="TriggerRegistration" xml:space="preserve">
+    <value>عند الإنشاء</value>
+  </data>
+  <data name="TriggerBoot" xml:space="preserve">
+    <value>عند بدء التشغيل</value>
+  </data>
+  <data name="TriggerLogon" xml:space="preserve">
+    <value>عند تسجيل الدخول</value>
+  </data>
+  <data name="TriggerSessionState" xml:space="preserve">
+    <value>القفل/إلغاء القفل</value>
+  </data>
+  <data name="TriggerOther" xml:space="preserve">
+    <value>أخرى</value>
+  </data>
+  <data name="ColumnCategory" xml:space="preserve">
+    <value>الفئة</value>
+  </data>
+  <data name="ColumnImage" xml:space="preserve">
+    <value>مسار الملف التنفيذي</value>
+  </data>
+  <data name="ColumnLocation" xml:space="preserve">
+    <value>الموقع</value>
+  </data>
+  <data name="ColumnTrigger" xml:space="preserve">
+    <value>المشغِّل</value>
+  </data>
+  <data name="ColumnUser" xml:space="preserve">
+    <value>المستخدم</value>
+  </data>
+  <data name="ColumnLastRun" xml:space="preserve">
+    <value>آخر تشغيل</value>
+  </data>
+  <data name="ColumnNextRun" xml:space="preserve">
+    <value>التشغيل التالي</value>
+  </data>
+  <data name="ColumnFileDate" xml:space="preserve">
+    <value>تاريخ الملف</value>
+  </data>
+  <data name="ColumnDeleted" xml:space="preserve">
+    <value>محذوف</value>
+  </data>
+  <data name="StartupHideMicrosoft" xml:space="preserve">
+    <value>إخفاء عناصر Microsoft وWindows</value>
+  </data>
+  <data name="StartupUnsignedOnly" xml:space="preserve">
+    <value>غير الموقَّعة فقط</value>
+  </data>
+  <data name="StartupMissingOnly" xml:space="preserve">
+    <value>ذات الملفات المفقودة فقط</value>
+  </data>
+  <data name="StartupFileMissing" xml:space="preserve">
+    <value>الملف مفقود</value>
+  </data>
+  <data name="StartupFileMissingHint" xml:space="preserve">
+    <value>لم يعد البرنامج موجودًا: العنصر يتيم ويمكن حذفه بأمان.</value>
+  </data>
+  <data name="StartupDelete" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="StartupDeleteTitle" xml:space="preserve">
+    <value>حذف عنصر بدء التشغيل</value>
+  </data>
+  <data name="StartupDeleteConfirm" xml:space="preserve">
+    <value>هل تريد حذف "{0}"؟ تُحفظ نسخة احتياطية أولًا ويمكن استعادتها من "العناصر المحذوفة".</value>
+  </data>
+  <data name="StartupDeleteServiceConfirm" xml:space="preserve">
+    <value>هل تريد حذف الخدمة "{0}"؟ عادةً يكفي تعطيلها. إذا كانت قيد التشغيل تُوقَف أولًا، لكن ليس أبدًا عندما تعتمد عليها خدمات أخرى قيد التشغيل. تُحفظ نسخة احتياطية من مفتاح السجل أولًا؛ وتعود الخدمة المستعادة بعد إعادة التشغيل.</value>
+  </data>
+  <data name="StartupDeleteFailedTitle" xml:space="preserve">
+    <value>لم يُحذف العنصر</value>
+  </data>
+  <data name="StartupDeleted" xml:space="preserve">
+    <value>تم حذف "{0}". النسخة الاحتياطية ضمن "العناصر المحذوفة".</value>
+  </data>
+  <data name="StartupBackupsTitle" xml:space="preserve">
+    <value>العناصر المحذوفة ({0})</value>
+  </data>
+  <data name="StartupRestore" xml:space="preserve">
+    <value>استعادة</value>
+  </data>
+  <data name="StartupRestoreFailedTitle" xml:space="preserve">
+    <value>لم يُستعد العنصر</value>
+  </data>
+  <data name="StartupRestored" xml:space="preserve">
+    <value>تمت استعادة "{0}". افحص مجددًا لرؤيته في القائمة.</value>
+  </data>
+  <data name="StartupRestoredService" xml:space="preserve">
+    <value>تمت استعادة "{0}". تعود الخدمة بعد إعادة التشغيل؛ افحص مجددًا لرؤيتها.</value>
+  </data>
+  <data name="StartupJumpToEntry" xml:space="preserve">
+    <value>فتح الموقع (السجل أو المجلد أو "جدولة المهام")</value>
+  </data>
+  <data name="StartupFileProperties" xml:space="preserve">
+    <value>خصائص الملف</value>
+  </data>
+  <data name="StartupProtectedDriver" xml:space="preserve">
+    <value>برامج التشغيل للقراءة فقط هنا.</value>
+  </data>
+  <data name="StartupProtectedWinlogon" xml:space="preserve">
+    <value>قد تؤدي إزالة قشرة تسجيل الدخول إلى ترك Windows دون سطح مكتب: أصلح القيمة في محرر السجل.</value>
+  </data>
+  <data name="StartupProtectedWindows" xml:space="preserve">
+    <value>جزء من Windows: لا يمكن حذفه.</value>
+  </data>
+  <data name="StartupProtectedWindowsService" xml:space="preserve">
+    <value>خدمة Windows: أدر الاختيارية منها في "الأمان ← الخدمات".</value>
+  </data>
+  <data name="DeviceGuardDetail" xml:space="preserve">
+    <value>‏VBS: ‏{0} · تكامل الذاكرة المهيأ: {1} · النهج: {2}</value>
+  </data>
+  <data name="DeviceGuardNotRunning" xml:space="preserve">
+    <value>مهيأ، متوقف</value>
+  </data>
+  <data name="DeviceGuardLocked" xml:space="preserve">
+    <value>مفعّل مع قفل UEFI</value>
+  </data>
+  <data name="DeviceGuardUnlocked" xml:space="preserve">
+    <value>مفعّل دون قفل UEFI</value>
+  </data>
+  <data name="CheckStatusPassed" xml:space="preserve"><value>ناجح</value></data>
+  <data name="CheckStatusFailed" xml:space="preserve"><value>يحتاج إلى انتباه</value></data>
+  <data name="CheckStatusUnknown" xml:space="preserve"><value>الحالة غير متاحة</value></data>
+  <data name="ProtectionChecksTitle" xml:space="preserve"><value>فحوصات الحماية</value></data>
+  <data name="TabOutbound" xml:space="preserve">
+    <value>الصادر</value>
+  </data>
+  <data name="OutboundTitle" xml:space="preserve">
+    <value>حظر الاتصالات الصادرة</value>
+  </data>
+  <data name="OutboundDescription" xml:space="preserve">
+    <value>متقدم واختياري. يحظر جدار حماية Windows كل اتصال صادر باستثناء أساسيات Windows والتطبيقات التي تسمح بها. يمكنه منع برنامج مجهول، مثل سارق المعلومات، من إرسال البيانات مباشرة. لا يعرض Windows أي مطالبة عند حظر تطبيق: تحقق من "المحظورة مؤخرًا".</value>
+  </data>
+  <data name="OutboundLimits" xml:space="preserve">
+    <value>الحدود: لا يوقف كل البرمجيات الضارة. يمكن للبرمجيات الضارة العاملة كمسؤول تغيير جدار الحماية؛ والكود الذي يعمل عبر تطبيق مسموح (المتصفح ومضيفو السكربتات) يمر؛ ويبقى DNS مسموحًا؛ وتبقى قواعد السماح الحالية سارية؛ ولا يمنع السرقة أو التلف المحلي. تنقطع أدوات الوصول عن بُعد وVPN ما لم تسمح بها.</value>
+  </data>
+  <data name="OutboundStatusOn" xml:space="preserve">
+    <value>الحالة: الاتصالات الصادرة محظورة.</value>
+  </data>
+  <data name="OutboundStatusPending" xml:space="preserve">
+    <value>الحالة: محظورة، بانتظار تأكيدك. تعود تلقائيًا إذا لم تؤكَّد.</value>
+  </data>
+  <data name="OutboundStatusOff" xml:space="preserve">
+    <value>الحالة: متوقف (إعداد Windows الافتراضي).</value>
+  </data>
+  <data name="OutboundEnable" xml:space="preserve">
+    <value>تفعيل</value>
+  </data>
+  <data name="OutboundDisable" xml:space="preserve">
+    <value>إيقاف واستعادة</value>
+  </data>
+  <data name="OutboundAllowedTitle" xml:space="preserve">
+    <value>التطبيقات المسموحة</value>
+  </data>
+  <data name="OutboundEssentials" xml:space="preserve">
+    <value>مسموحة دائمًا: خدمات Windows التي تعمل بحسابات النظام (SYSTEM وLocal Service وNetwork Service)، مثل Windows Update وDelivery Optimization وWindows Time وMicrosoft Defender. البرامج التي تعمل بحسابك، بما فيها البرمجيات الضارة دون صلاحيات المسؤول، تحتاج إلى قاعدة سماح هنا. يستخدم DNS وDHCP قواعد Windows المدمجة.</value>
+  </data>
+  <data name="OutboundAddApp" xml:space="preserve">
+    <value>إضافة تطبيق…</value>
+  </data>
+  <data name="OutboundRemove" xml:space="preserve">
+    <value>إزالة</value>
+  </data>
+  <data name="OutboundBlockedTitle" xml:space="preserve">
+    <value>المحظورة مؤخرًا</value>
+  </data>
+  <data name="OutboundBlockedDescription" xml:space="preserve">
+    <value>الاتصالات الصادرة المحظورة خلال الساعة الأخيرة (حدث الأمان 5157). لا يُسمح بأي شيء تلقائيًا.</value>
+  </data>
+  <data name="OutboundBlockedLoad" xml:space="preserve">
+    <value>تحميل (مسؤول)</value>
+  </data>
+  <data name="OutboundBlockedNone" xml:space="preserve">
+    <value>لا توجد اتصالات صادرة محظورة خلال الساعة الأخيرة.</value>
+  </data>
+  <data name="OutboundBlockedDetails" xml:space="preserve">
+    <value>{0} من الاتصالات المحظورة، آخرها إلى {1}</value>
+  </data>
+  <data name="OutboundAllow" xml:space="preserve">
+    <value>سماح</value>
+  </data>
+  <data name="OutboundEnableConfirm" xml:space="preserve">
+    <value>سيحظر جدار حماية Windows الاتصالات الصادرة على جميع الشبكات، باستثناء أساسيات Windows والتطبيقات التي سمحت بها. تفقد المتصفحات والتطبيقات الأخرى الوصول إلى الإنترنت حتى تسمح بها.
+
+بعد تفعيله، أكّد خلال 60 ثانية وإلا عاد تلقائيًا. هل تريد التفعيل؟</value>
+  </data>
+  <data name="OutboundKeepTitle" xml:space="preserve">
+    <value>هل تريد الإبقاء على هذا الإعداد؟</value>
+  </data>
+  <data name="OutboundKeepMessage" xml:space="preserve">
+    <value>الاتصالات الصادرة محظورة الآن. إذا لم تختر "إبقاء"، يعود جدار حماية Windows إلى الإعداد السابق عند {0}، حتى لو أُغلق TweakHub.</value>
+  </data>
+  <data name="OutboundKeep" xml:space="preserve">
+    <value>إبقاء</value>
+  </data>
+  <data name="OutboundRevert" xml:space="preserve">
+    <value>التراجع الآن</value>
+  </data>
+  <data name="OutboundAlreadyReverted" xml:space="preserve">
+    <value>تم بالفعل تنفيذ التراجع المؤقت: الاتصالات الصادرة مسموحة مجددًا.</value>
+  </data>
+  <data name="OutboundExeFilter" xml:space="preserve">
+    <value>البرامج (*.exe)|*.exe</value>
+  </data>
+  <data name="OutboundAllowConfirm" xml:space="preserve">
+    <value>هل تريد السماح لهذا البرنامج بالاتصال بالإنترنت؟
+
+{0}</value>
+  </data>
+  <data name="OutboundWarnScriptHost" xml:space="preserve">
+    <value>تحذير: مضيفو السكربتات ومضيفو النظام يشغّلون كودًا آخر. السماح بهم يتيح للسكربتات والبرمجيات الضارة الاتصال من خلالهم.</value>
+  </data>
+  <data name="OutboundWarnUnsigned" xml:space="preserve">
+    <value>تحذير: هذا البرنامج في مجلد يمكن لحسابك الكتابة فيه وهو غير موقَّع بشكل صالح. يمكن لبرمجيات ضارة استبداله.</value>
+  </data>
+  <data name="OutboundWarnVersioned" xml:space="preserve">
+    <value>تحذير: يحتوي هذا المسار على رقم إصدار. تتوقف القاعدة عن المطابقة بعد تحديث التطبيق.</value>
+  </data>
+  <data name="OutboundRefuseOff" xml:space="preserve">
+    <value>تعذّر التفعيل: جدار حماية Windows متوقف لملف تعريف شبكة واحد على الأقل.</value>
+  </data>
+  <data name="OutboundRefuseLocalRules" xml:space="preserve">
+    <value>تعذّر التفعيل: هناك نهج يجعل جدار حماية Windows يتجاهل القواعد المحلية، لذا لن تُطبَّق قواعد السماح.</value>
+  </data>
+  <data name="OutboundRefusePolicy" xml:space="preserve">
+    <value>تعذّر التفعيل: جدار حماية Windows تديره نهج المجموعة على هذا الحاسوب.</value>
+  </data>
+  <data name="OutboundRefuseThirdParty" xml:space="preserve">
+    <value>تعذّر التفعيل: جدار حماية آخر مسجَّل ({0}). استخدم مدير جدار حماية واحدًا في كل مرة.</value>
+  </data>
+  <data name="OutboundAlreadyBlocked" xml:space="preserve">
+    <value>الاتصالات الصادرة محظورة بالفعل بإعداد آخر. لا يتولى TweakHub حظرًا لم يضبطه.</value>
+  </data>
+  <data name="OutboundOnlyLocalExe" xml:space="preserve">
+    <value>اختر ملف برنامج (‎.exe‎) على محرك أقراص محلي.</value>
+  </data>
+  <data name="TabBrowsers" xml:space="preserve">
+    <value>المتصفحات</value>
+  </data>
+  <data name="BrowsersTitle" xml:space="preserve">
+    <value>تعزيز المتصفح</value>
+  </data>
+  <data name="BrowsersDescription" xml:space="preserve">
+    <value>الإضافات والإعدادات المُوصى بها لمتصفحات هذا الحاسوب.
+• كل تغيير يُنسخ احتياطيًا ويمكن التراجع عنه هنا.
+• عندما يتطلب تغيير إعادة تشغيل المتصفح، تظهر أيقونة إعادة التشغيل بجانبه.</value>
+  </data>
+  <data name="BrowsersNone" xml:space="preserve">
+    <value>لم يُعثر على متصفح Chromium ‏(Chrome أو Edge أو Brave أو Vivaldi أو Chromium).</value>
+  </data>
+  <data name="BrowsersExtensionsNote" xml:space="preserve">
+    <value>يضيف "تثبيت" الإضافة من متجر المتصفح ويبقيها مفعّلة: يعرض المتصفح "تتم إدارته من قِبل مؤسستك". يعطّل "تعطيل" إحداها بنهج للمتصفح. يزيل "إلغاء التثبيت" ما ثبّته TweakHub؛ وللأخرى ينقلك إلى المتصفح.</value>
+  </data>
+  <data name="BrowserExtInstall" xml:space="preserve">
+    <value>تثبيت</value>
+  </data>
+  <data name="BrowserExtStore" xml:space="preserve">
+    <value>صفحة المتجر</value>
+  </data>
+  <data name="BrowserExtProject" xml:space="preserve">
+    <value>صفحة المشروع</value>
+  </data>
+  <data name="BrowserExtByTweakHub" xml:space="preserve">
+    <value>ثبّتها TweakHub</value>
+  </data>
+  <data name="BrowserExtElsewhere" xml:space="preserve">
+    <value>ثبّتها نهج آخر</value>
+  </data>
+  <data name="BrowserManualInstall" xml:space="preserve">
+    <value>لا يمكن لهذا المتصفح استخدام محدِّث Chrome Web Store: ثبّت الإضافات يدويًا من صفحة المشروع.</value>
+  </data>
+  <data name="BrowserInstallConfirm" xml:space="preserve">
+    <value>هل تريد تثبيت {0} في {1}؟
+
+يضيف TweakHub قيمة النهج هذه:
+{2}
+
+يعرض المتصفح "تتم إدارته من قِبل مؤسستك" ويثبّت الإضافة عند تشغيله التالي. أزلها هنا للتراجع.</value>
+  </data>
+  <data name="BrowserRemoveConfirm" xml:space="preserve">
+    <value>هل تريد إزالة {0} من {1}؟ يحذف TweakHub قيمة النهج التي أضافها، ويلغي المتصفح تثبيت الإضافة عند تشغيله التالي.</value>
+  </data>
+  <data name="BrowserActionFailed" xml:space="preserve">
+    <value>لم يُطبَّق التغيير. ربما أُلغيت مطالبة المسؤول أو غُيّرت القيمة خارج TweakHub.</value>
+  </data>
+  <data name="BrowserPoliciesTitle" xml:space="preserve">
+    <value>نُهج المتصفح</value>
+  </data>
+  <data name="BrowserPolicyApplied" xml:space="preserve">
+    <value>تم التطبيق</value>
+  </data>
+  <data name="BrowserPolicyNotApplied" xml:space="preserve">
+    <value>غير مطبق</value>
+  </data>
+  <data name="BrowserPolicyPartial" xml:space="preserve">
+    <value>مطبَّق جزئيًا</value>
+  </data>
+  <data name="BrowserPolicyConfirm" xml:space="preserve">
+    <value>{0}
+
+ستُكتب هذه القيم. أعد تشغيل المتصفح لتطبيقها.
+{1}</value>
+  </data>
+  <data name="BrowserSettingsTitle" xml:space="preserve">
+    <value>الإعدادات</value>
+  </data>
+  <data name="BrowserSettingsDescription" xml:space="preserve">
+    <value>فعّل كل إعداد أو أوقفه، أو ابدأ من إعداد مسبق؛ وافتح تفاصيل الصف لمعرفة ما يفعله.
+لإنشاء إعدادك المسبق، ضع نجمة على الإعدادات والإضافات، أو استخدم "حفظ التحديد" لإضافة ما هو مفعّل بالفعل. يفعّل "تطبيق" الكل بنقرة واحدة، وعلى حاسوب جديد أيضًا بعد استيراد ملف تعريفك. يتراجع "استعادة الكل" عن الإعدادات؛ وللإضافات زر "إزالة" خاص بها.</value>
+  </data>
+  <data name="BrowserPresetLabel" xml:space="preserve">
+    <value>تنطبق الإعدادات المسبقة على الإعدادات والإضافات أدناه. الحالي: {0}</value>
+  </data>
+  <data name="BrowserPreset_privacy" xml:space="preserve">
+    <value>الخصوصية</value>
+  </data>
+  <data name="BrowserPreset_performance" xml:space="preserve">
+    <value>الأداء</value>
+  </data>
+  <data name="BrowserPreset_security" xml:space="preserve">
+    <value>الأمان</value>
+  </data>
+  <data name="BrowserPresetCustom" xml:space="preserve">
+    <value>مخصص</value>
+  </data>
+  <data name="BrowserPresetNone" xml:space="preserve">
+    <value>لا شيء</value>
+  </data>
+  <data name="BrowserRestoreAll" xml:space="preserve">
+    <value>استعادة الكل</value>
+  </data>
+  <data name="BrowserCategory_privacy" xml:space="preserve">
+    <value>الخصوصية</value>
+  </data>
+  <data name="BrowserCategory_ai" xml:space="preserve">
+    <value>الذكاء الاصطناعي</value>
+  </data>
+  <data name="BrowserCategory_performance" xml:space="preserve">
+    <value>الأداء</value>
+  </data>
+  <data name="BrowserCategory_security" xml:space="preserve">
+    <value>الأمان</value>
+  </data>
+  <data name="BrowserSettingApplyConfirm" xml:space="preserve">
+    <value>{0}
+
+ستُجرى هذه التغييرات، مع حفظ القيم الأصلية لإمكانية استعادتها:
+{1}</value>
+  </data>
+  <data name="BrowserSettingRestoreConfirm" xml:space="preserve">
+    <value>{0}
+
+ستُعاد القيم التي غيّرها TweakHub إلى ما كانت عليه. تُترك القيم التي ضبطها غيره كما هي.
+{1}</value>
+  </data>
+  <data name="BrowserFlagPreview" xml:space="preserve">
+    <value>العلامة {0} = ممكَّنة ({1})</value>
+  </data>
+  <data name="BrowserCloseFirst" xml:space="preserve">
+    <value>أغلق {0} وأعد المحاولة: يعيد المتصفح كتابة ملف إعداداته عند الإغلاق.</value>
+  </data>
+  <data name="BrowserLegacyDescription" xml:space="preserve">
+    <value>مجموعات طُبِّقت باستخدام TweakHub 1.10 أو 1.11. استعدها هنا، أو أوقف الإعدادات المنفردة أعلاه التي تغطي القيم نفسها.</value>
+  </data>
+  <data name="BrowserOpenPolicies" xml:space="preserve">
+    <value>صفحة النهج</value>
+  </data>
+  <data name="BrowserOpenFlags" xml:space="preserve">
+    <value>صفحة العلامات</value>
+  </data>
+  <data name="BrowserSetting_third_party_cookies" xml:space="preserve">
+    <value>حظر ملفات تعريف الارتباط للأطراف الثالثة</value>
+  </data>
+  <data name="BrowserSetting_third_party_cookies_Desc" xml:space="preserve">
+    <value>لا تستطيع المواقع تتبعك عبر ملفات تعريف ارتباط تضبطها نطاقات أخرى. قد تتوقف بعض عمليات تسجيل الدخول المضمَّنة من موقع آخر عن العمل.</value>
+  </data>
+  <data name="BrowserSetting_url_data_collection" xml:space="preserve">
+    <value>دون جمع مجهول للعناوين التي تزورها</value>
+  </data>
+  <data name="BrowserSetting_url_data_collection_Desc" xml:space="preserve">
+    <value>تتوقف المتصفحات المبنية على Chrome عن إرسال عناوين الصفحات التي تزورها لتحسين البحث والتصفح.</value>
+  </data>
+  <data name="BrowserSetting_domain_reliability" xml:space="preserve">
+    <value>دون تقارير Domain Reliability</value>
+  </data>
+  <data name="BrowserSetting_domain_reliability_Desc" xml:space="preserve">
+    <value>خدمة خفية ترسل إلى Google تقارير عن أخطاء الشبكة مع المواقع التي تزورها. لا يوقفها أي إعداد في المتصفح.</value>
+  </data>
+  <data name="BrowserSetting_cloud_spellcheck" xml:space="preserve">
+    <value>التدقيق الإملائي على هذا الحاسوب فقط</value>
+  </data>
+  <data name="BrowserSetting_cloud_spellcheck_Desc" xml:space="preserve">
+    <value>لم يعد النص الذي تكتبه يُرسل إلى خدمة التدقيق الإملائي من Google؛ ويستمر القاموس المدمج في العمل.</value>
+  </data>
+  <data name="BrowserSetting_feedback_surveys" xml:space="preserve">
+    <value>دون استطلاعات رأي</value>
+  </data>
+  <data name="BrowserSetting_feedback_surveys_Desc" xml:space="preserve">
+    <value>يتوقف Chrome عن عرض الاستطلاعات داخل المتصفح، بما فيها استطلاعات Safe Browsing.</value>
+  </data>
+  <data name="BrowserSetting_error_page_service" xml:space="preserve">
+    <value>صفحات خطأ دون خدمة ويب</value>
+  </data>
+  <data name="BrowserSetting_error_page_service_Desc" xml:space="preserve">
+    <value>عندما لا تُحمَّل صفحة، لا يُرسل العنوان إلى Google أو Microsoft لاقتراح صفحات مشابهة.</value>
+  </data>
+  <data name="BrowserSetting_browser_telemetry" xml:space="preserve">
+    <value>إيقاف القياس عن بُعد للمتصفح</value>
+  </data>
+  <data name="BrowserSetting_browser_telemetry_Desc" xml:space="preserve">
+    <value>يوقف إحصاءات الاستخدام في Brave ‏(P3A واختبار الإحصاءات) وبيانات التشخيص في Edge والقياس عن بُعد والدراسات في Firefox. يرفض Chrome هذا النهج على حاسوب غير مُدار.</value>
+  </data>
+  <data name="BrowserSetting_network_prediction" xml:space="preserve">
+    <value>دون تحميل مسبق للصفحات</value>
+  </data>
+  <data name="BrowserSetting_network_prediction_Desc" xml:space="preserve">
+    <value>يتوقف المتصفح عن تحميل الصفحات والبحث عن العناوين قبل أن تنقر عليها. بيانات أقل ترسل إلى مواقع لا تفتحها أبدًا؛ وقد يبدو النقر أبطأ قليلًا.</value>
+  </data>
+  <data name="BrowserSetting_webrtc_local_ip" xml:space="preserve">
+    <value>عدم كشف عنوان IP المحلي عبر WebRTC</value>
+  </data>
+  <data name="BrowserSetting_webrtc_local_ip_Desc" xml:space="preserve">
+    <value>لا ترى المواقع التي تستخدم WebRTC (مكالمات الفيديو) إلا عنوانك العام، لا عنوانك على شبكتك المنزلية.</value>
+  </data>
+  <data name="BrowserSetting_search_suggestions" xml:space="preserve">
+    <value>دون اقتراحات بحث أثناء الكتابة</value>
+  </data>
+  <data name="BrowserSetting_search_suggestions_Desc" xml:space="preserve">
+    <value>لم يعد ما تكتبه في شريط العناوين يُرسل إلى محرك البحث قبل أن تضغط Enter.</value>
+  </data>
+  <data name="BrowserSetting_chrome_variations" xml:space="preserve">
+    <value>تجارب Google: الإصلاحات الحرجة فقط</value>
+  </data>
+  <data name="BrowserSetting_chrome_variations_Desc" xml:space="preserve">
+    <value>يتوقف Chrome عن الانضمام إلى التجارب الميدانية التي تجريها Google على المستخدمين، لكنه يظل يتلقى الإصلاحات الحرجة المسلَّمة بالطريقة نفسها.</value>
+  </data>
+  <data name="BrowserSetting_edge_personalization" xml:space="preserve">
+    <value>‏Edge: دون تقارير للتخصيص</value>
+  </data>
+  <data name="BrowserSetting_edge_personalization_Desc" xml:space="preserve">
+    <value>يتوقف Edge عن إرسال بيانات التصفح إلى Microsoft لتخصيص الإعلانات والأخبار والخدمات الأخرى.</value>
+  </data>
+  <data name="BrowserSetting_edge_shopping" xml:space="preserve">
+    <value>‏Edge: دون مساعد التسوق</value>
+  </data>
+  <data name="BrowserSetting_edge_shopping_Desc" xml:space="preserve">
+    <value>دون مقارنة أسعار أو قسائم أو عروض استرداد نقدي أثناء التسوق.</value>
+  </data>
+  <data name="BrowserSetting_edge_recommendations" xml:space="preserve">
+    <value>‏Edge: دون توصيات أو Spotlight أو Rewards</value>
+  </data>
+  <data name="BrowserSetting_edge_recommendations_Desc" xml:space="preserve">
+    <value>يخفي عروض Microsoft الترويجية داخل المتصفح واقتراحات Spotlight وزر Microsoft Rewards.</value>
+  </data>
+  <data name="BrowserSetting_edge_tracking_strict" xml:space="preserve">
+    <value>‏Edge: منع تتبع صارم</value>
+  </data>
+  <data name="BrowserSetting_edge_tracking_strict_Desc" xml:space="preserve">
+    <value>يحظر معظم أدوات التتبع عبر المواقع. قد لا تعمل بعض الصفحات أو مقاطع الفيديو أو عمليات تسجيل الدخول حتى تسمح بالموقع.</value>
+  </data>
+  <data name="BrowserSetting_firefox_tracking_protection" xml:space="preserve">
+    <value>‏Firefox: حماية من التتبع مع معدِّني العملات وأخذ البصمات</value>
+  </data>
+  <data name="BrowserSetting_firefox_tracking_protection_Desc" xml:space="preserve">
+    <value>يفعّل حماية Firefox من التتبع ويحظر أيضًا سكربتات تعدين العملات المشفرة وأخذ البصمات.</value>
+  </data>
+  <data name="BrowserSetting_firefox_messaging" xml:space="preserve">
+    <value>‏Firefox: دون توصيات أو جولة تعريفية</value>
+  </data>
+  <data name="BrowserSetting_firefox_messaging_Desc" xml:space="preserve">
+    <value>دون توصيات بإضافات أو ميزات، ودون قسم "المزيد من Mozilla"، ودون جولة تعريفية عند التشغيل الأول.</value>
+  </data>
+  <data name="BrowserSetting_local_ai_model" xml:space="preserve">
+    <value>عدم تنزيل نموذج الذكاء الاصطناعي المحلي</value>
+  </data>
+  <data name="BrowserSetting_local_ai_model_Desc" xml:space="preserve">
+    <value>يتوقف Chrome وEdge عن تنزيل نموذج الذكاء الاصطناعي على الجهاز (Gemini Nano، نحو 4 GB) ويحذفان النموذج المنزَّل بالفعل. تتوقف الميزات التي تحتاجه عن العمل.</value>
+  </data>
+  <data name="BrowserSetting_chrome_ai_features" xml:space="preserve">
+    <value>‏Chrome: دون Gemini وميزات الذكاء الاصطناعي</value>
+  </data>
+  <data name="BrowserSetting_chrome_ai_features_Desc" xml:space="preserve">
+    <value>يوقف Gemini في Chrome ووضع الذكاء الاصطناعي و"ساعدني في الكتابة" و"مقارنة علامات التبويب" ومساعدة الذكاء الاصطناعي في DevTools.</value>
+  </data>
+  <data name="BrowserSetting_edge_copilot" xml:space="preserve">
+    <value>‏Edge: دون أيقونة Copilot والشريط الجانبي</value>
+  </data>
+  <data name="BrowserSetting_edge_copilot_Desc" xml:space="preserve">
+    <value>يخفي زر Copilot والشريط الجانبي، مما يوقف أيضًا تحميل تطبيقاته في الخلفية.</value>
+  </data>
+  <data name="BrowserSetting_brave_leo" xml:space="preserve">
+    <value>‏Brave: دون Leo</value>
+  </data>
+  <data name="BrowserSetting_brave_leo_Desc" xml:space="preserve">
+    <value>يوقف Leo، مساعد الذكاء الاصطناعي في Brave.</value>
+  </data>
+  <data name="BrowserSetting_firefox_ai" xml:space="preserve">
+    <value>‏Firefox: دون ميزات الذكاء الاصطناعي</value>
+  </data>
+  <data name="BrowserSetting_firefox_ai_Desc" xml:space="preserve">
+    <value>يوقف ميزات الذكاء الاصطناعي التوليدي في Firefox، مثل الشريط الجانبي لروبوت الدردشة ومعاينات الروابط.</value>
+  </data>
+  <data name="BrowserSetting_background_mode" xml:space="preserve">
+    <value>دون عمليات في الخلفية بعد الإغلاق</value>
+  </data>
+  <data name="BrowserSetting_background_mode_Desc" xml:space="preserve">
+    <value>يُغلق المتصفح فعلًا عند إغلاق آخر نافذة له بدلًا من البقاء في منطقة الإعلام.</value>
+  </data>
+  <data name="BrowserSetting_memory_saver" xml:space="preserve">
+    <value>تفعيل موفّر الذاكرة</value>
+  </data>
+  <data name="BrowserSetting_memory_saver_Desc" xml:space="preserve">
+    <value>تُفرَّغ علامات التبويب التي لم تستخدمها منذ فترة لتحرير الذاكرة وتُعاد تحميلها عند فتحها.</value>
+  </data>
+  <data name="BrowserSetting_edge_startup_boost" xml:space="preserve">
+    <value>‏Edge: دون تعزيز بدء التشغيل</value>
+  </data>
+  <data name="BrowserSetting_edge_startup_boost_Desc" xml:space="preserve">
+    <value>يتوقف Edge عن البدء مع Windows وعن إبقاء العمليات قيد التشغيل ليفتح أسرع.</value>
+  </data>
+  <data name="BrowserSetting_edge_sleeping_tabs" xml:space="preserve">
+    <value>‏Edge: تفعيل علامات التبويب النائمة</value>
+  </data>
+  <data name="BrowserSetting_edge_sleeping_tabs_Desc" xml:space="preserve">
+    <value>تنام علامات التبويب غير النشطة لتوفير الذاكرة والمعالج.</value>
+  </data>
+  <data name="BrowserSetting_edge_news_feed" xml:space="preserve">
+    <value>‏Edge: علامة تبويب جديدة دون موجز الأخبار</value>
+  </data>
+  <data name="BrowserSetting_edge_news_feed_Desc" xml:space="preserve">
+    <value>لم تعد صفحة علامة التبويب الجديدة تحمّل أخبار Microsoft Start وإعلاناتها وأدواتها المصغرة.</value>
+  </data>
+  <data name="BrowserSetting_brave_extras" xml:space="preserve">
+    <value>‏Brave: دون Rewards وWallet وVPN وNews</value>
+  </data>
+  <data name="BrowserSetting_brave_extras_Desc" xml:space="preserve">
+    <value>يوقف خدمات العملات المشفرة وVPN والأخبار المدمجة في Brave، مما يوقف أيضًا عملها في الخلفية.</value>
+  </data>
+  <data name="BrowserSetting_parallel_downloads" xml:space="preserve">
+    <value>التنزيل المتوازي</value>
+  </data>
+  <data name="BrowserSetting_parallel_downloads_Desc" xml:space="preserve">
+    <value>تُنزَّل الملفات الكبيرة عبر عدة اتصالات في وقت واحد، وهو أسرع غالبًا. أغلق المتصفح قبل تغييره.</value>
+  </data>
+  <data name="BrowserSetting_dns_over_https" xml:space="preserve">
+    <value>‏DNS عبر HTTPS (تلقائي)</value>
+  </data>
+  <data name="BrowserSetting_dns_over_https_Desc" xml:space="preserve">
+    <value>تُشفَّر عمليات البحث عن المواقع عندما يدعم ذلك مزود DNS، مع بحث عادي كبديل احتياطي.</value>
+  </data>
+  <data name="BrowserSetting_https_upgrades" xml:space="preserve">
+    <value>التبديل إلى HTTPS عند الإمكان</value>
+  </data>
+  <data name="BrowserSetting_https_upgrades_Desc" xml:space="preserve">
+    <value>تُفتح روابط صفحات http:// عبر HTTPS عندما يدعم الموقع ذلك.</value>
+  </data>
+  <data name="BrowserSetting_https_only_balanced" xml:space="preserve">
+    <value>التحذير قبل المواقع التي تستخدم HTTP فقط</value>
+  </data>
+  <data name="BrowserSetting_https_only_balanced_Desc" xml:space="preserve">
+    <value>وضع HTTPS فقط المتوازن: يحذّرك المتصفح قبل فتح موقع لا يتوفر عليه HTTPS إطلاقًا.</value>
+  </data>
+  <data name="BrowserSetting_block_external_extensions" xml:space="preserve">
+    <value>حظر الإضافات التي تثبّتها برامج أخرى</value>
+  </data>
+  <data name="BrowserSetting_block_external_extensions_Desc" xml:space="preserve">
+    <value>لم يعد بإمكان البرامج الأخرى إضافة إضافات إلى المتصفح من دون علمك.</value>
+  </data>
+  <data name="BrowserSetting_password_leak" xml:space="preserve">
+    <value>التحقق من كلمات المرور المسرَّبة</value>
+  </data>
+  <data name="BrowserSetting_password_leak_Desc" xml:space="preserve">
+    <value>تُفحص كلمات المرور المحفوظة مقابل تسريبات البيانات المعروفة (فحص كلمات المرور في Chrome ومراقب كلمات المرور في Edge).</value>
+  </data>
+  <data name="BrowserSetting_edge_typosquatting" xml:space="preserve">
+    <value>‏Edge: الحماية من أخطاء كتابة المواقع</value>
+  </data>
+  <data name="BrowserSetting_edge_typosquatting_Desc" xml:space="preserve">
+    <value>يحذّرك Edge عندما تخطئ في كتابة عنوان موقع شهير وتصل إلى موقع مشابه.</value>
+  </data>
+  <data name="BrowserSetting_download_restrictions" xml:space="preserve">
+    <value>حظر التنزيلات الضارة</value>
+  </data>
+  <data name="BrowserSetting_download_restrictions_Desc" xml:space="preserve">
+    <value>تُحظر التنزيلات التي يحددها Safe Browsing أو SmartScreen على أنها برمجيات ضارة بدلًا من التحذير منها فقط.</value>
+  </data>
+  <data name="BrowserSetting_enhanced_safe_browsing" xml:space="preserve">
+    <value>‏Safe Browsing المحسَّن</value>
+  </data>
+  <data name="BrowserSetting_enhanced_safe_browsing_Desc" xml:space="preserve">
+    <value>حماية أقوى وفي الوقت الفعلي من التصيد والبرمجيات الضارة. ترسل مزيدًا من بيانات التصفح إلى Google.</value>
+  </data>
+  <data name="BrowserSetting_block_device_apis" xml:space="preserve">
+    <value>لا تستطيع المواقع طلب أجهزة USB أو التسلسلية أو HID أو Bluetooth</value>
+  </data>
+  <data name="BrowserSetting_block_device_apis_Desc" xml:space="preserve">
+    <value>لم يعد بإمكان المواقع طلب الوصول إلى الأجهزة المتصلة. تتوقف أدوات التهيئة المستندة إلى الويب للفئران ولوحات المفاتيح ووحدات التحكم عن العمل.</value>
+  </data>
+  <data name="BrowserSetting_strict_origin_isolation" xml:space="preserve">
+    <value>العزل الصارم للمصادر</value>
+  </data>
+  <data name="BrowserSetting_strict_origin_isolation_Desc" xml:space="preserve">
+    <value>يحصل كل مصدر موقع على عملية خاصة به، وهو حاجز أقوى ضد هجمات القنوات الجانبية. يستخدم ذاكرة أكثر. أغلق المتصفح قبل تغييره.</value>
+  </data>
+  <data name="BrowserSettingBrowsers" xml:space="preserve">
+    <value>المتصفحات: {0}</value>
+  </data>
+  <data name="BrowserSettingNotInstalled" xml:space="preserve">
+    <value>{0} (غير مثبَّت)</value>
+  </data>
+  <data name="BrowserSettingNoBrowser" xml:space="preserve">
+    <value>غير متاح: لا يوجد أي من هذه المتصفحات مثبتًا ({0}).</value>
+  </data>
+  <data name="BrowserSettingFlagNote" xml:space="preserve">
+    <value>علامة تجريبية: تُكتب في ملف إعدادات المتصفح نفسه، لذا يجب إغلاق المتصفح أولًا.</value>
+  </data>
+  <data name="BrowserSettingRestartNote" xml:space="preserve">
+    <value>يسري بعد إعادة تشغيل المتصفح.</value>
+  </data>
+  <data name="BrowserSettingDetails" xml:space="preserve">
+    <value>عرض التفاصيل</value>
+  </data>
+  <data name="BrowserSettingLocked" xml:space="preserve">
+    <value>مضبوط خارج TweakHub. انقر لإدارته هنا.</value>
+  </data>
+  <data name="BrowserRestartButton" xml:space="preserve">
+    <value>إعادة تشغيل {0}</value>
+  </data>
+  <data name="BrowserRestartHint" xml:space="preserve">
+    <value>أعد تشغيل {0} لتطبيق هذا التغيير</value>
+  </data>
+  <data name="BrowserRestartConfirm" xml:space="preserve">
+    <value>سيُغلق {0} ويُفتح مجددًا لتطبيق التغييرات. هل تريد إعادة فتح علامات التبويب المفتوحة الآن؟</value>
+  </data>
+  <data name="BrowserRestartKeepTabs" xml:space="preserve">
+    <value>إعادة التشغيل وإعادة فتح علامات التبويب</value>
+  </data>
+  <data name="BrowserRestartNoTabs" xml:space="preserve">
+    <value>إعادة التشغيل دون علامات تبويب</value>
+  </data>
+  <data name="BrowserRestartFirefox" xml:space="preserve">
+    <value>سيُغلق Firefox ويُفتح مجددًا لتطبيق التغييرات. لا يعيد فتح علامات التبويب إلا إذا كان خيار "فتح النوافذ والألسنة السابقة" مفعّلًا في إعداداته.</value>
+  </data>
+  <data name="BrowserRestartFailed" xml:space="preserve">
+    <value>لم يُغلق {0}. أغلقه بنفسك وافتحه مجددًا.</value>
+  </data>
+  <data name="BrowserExtensionsTitle" xml:space="preserve">
+    <value>الإضافات</value>
+  </data>
+  <data name="BrowserExtInstalled" xml:space="preserve">
+    <value>مثبَّت</value>
+  </data>
+  <data name="BrowserExtAvailable" xml:space="preserve">
+    <value>مُوصى بها وغير مثبَّتة</value>
+  </data>
+  <data name="BrowserSaveSelection" xml:space="preserve">
+    <value>حفظ التحديد</value>
+  </data>
+  <data name="BrowserMyPreset" xml:space="preserve">
+    <value>إعدادي المسبق</value>
+  </data>
+  <data name="BrowserInPreset" xml:space="preserve">
+    <value>إضافة إلى إعدادي المسبق أو إزالته منه</value>
+  </data>
+  <data name="BrowserApplyHint" xml:space="preserve">
+    <value>تطبيق إعدادي المسبق: يفعّل الإعدادات المعلَّمة بنجمة ويثبّت الإضافات المعلَّمة بنجمة.</value>
+  </data>
+  <data name="BrowserSaveHint" xml:space="preserve">
+    <value>أضف إلى إعدادي المسبق كل ما هو مفعّل أو مثبت على هذا الحاسوب.</value>
+  </data>
+  <data name="BrowserSettingRelock" xml:space="preserve">
+    <value>مفتوح القفل: يمكن لـ TweakHub تغييره. انقر لقفله مجددًا.</value>
+  </data>
+  <data name="BrowserPresetsLabel" xml:space="preserve">
+    <value>الإعدادات المسبقة</value>
+  </data>
+  <data name="BrowserPresetHint" xml:space="preserve">
+    <value>يفعّل {0} من الإعدادات. يثبّت: {1}</value>
+  </data>
+  <data name="BrowserExtDisable" xml:space="preserve">
+    <value>تعطيل</value>
+  </data>
+  <data name="BrowserExtEnable" xml:space="preserve">
+    <value>تمكين</value>
+  </data>
+  <data name="BrowserExtUninstall" xml:space="preserve">
+    <value>إلغاء التثبيت</value>
+  </data>
+  <data name="BrowserExtDisabled" xml:space="preserve">
+    <value>عطّلها TweakHub</value>
+  </data>
+  <data name="BrowserExtBlockedElsewhere" xml:space="preserve">
+    <value>محظورة بنهج آخر</value>
+  </data>
+  <data name="BrowserExtensionsPage" xml:space="preserve">
+    <value>صفحة الإضافات</value>
+  </data>
+  <data name="BrowserOpenBrowser" xml:space="preserve">
+    <value>فتح {0}</value>
+  </data>
+  <data name="BrowserPasteAddress" xml:space="preserve">
+    <value>لا يسمح {0} للبرامج الأخرى بفتح هذه الصفحة.
+
+تم نسخ العنوان بالفعل. افتح {0} وانقر شريط العناوين واضغط Ctrl+V ثم Enter.</value>
+  </data>
+  <data name="BrowserDisableConfirm" xml:space="preserve">
+    <value>هل تريد تعطيل {0} في {1}؟ يوقفها نهج للمتصفح؛ ويعيد "تمكين" هنا تشغيلها.
+
+{2}</value>
+  </data>
+  <data name="BrowserUninstallConfirm" xml:space="preserve">
+    <value>لم يثبّت TweakHub ‏{0}، لذا يجب على {1} إزالتها: استخدم الزر في صفحة المتجر أو صفحة الإضافات.</value>
+  </data>
+  <data name="GamingSetup" xml:space="preserve">
+    <value>إعداد الألعاب</value>
+  </data>
+  <data name="GamingSetupHint" xml:space="preserve">
+    <value>أوقف قائمة قصيرة ثابتة من خدمات الخلفية وتطبيقات بدء التشغيل والمهام. لا يُزال شيء ويتراجع "استعادة" عن ذلك.</value>
+  </data>
+  <data name="GamingRestore" xml:space="preserve">
+    <value>استعادة إعداد الألعاب</value>
+  </data>
+  <data name="GamingPreviewTitle" xml:space="preserve">
+    <value>إعداد الألعاب</value>
+  </data>
+  <data name="GamingPreviewMessage" xml:space="preserve">
+    <value>حدد ما تريد إيقافه. لا يُلغى تثبيت أي شيء، ويعيد "استعادة" كل شيء كما كان. أعداد العمليات المعروضة بعد ذلك مجرد ملاحظات، وليست وعدًا بأداء أعلى.</value>
+  </data>
+  <data name="GamingPreviewElevation" xml:space="preserve">
+    <value>سيطلب Windows إذن المسؤول مرة واحدة.</value>
+  </data>
+  <data name="GamingResultTitle" xml:space="preserve">
+    <value>نتيجة إعداد الألعاب</value>
+  </data>
+  <data name="GamingRestoreTitle" xml:space="preserve">
+    <value>استعادة إعداد الألعاب</value>
+  </data>
+  <data name="GamingRestoreConfirm" xml:space="preserve">
+    <value>هل تريد إعادة إعدادات بدء التشغيل التي غيّرها "إعداد الألعاب"؟ يُترك كل ما غيّرته بنفسك منذ ذلك الحين.</value>
+  </data>
+  <data name="GamingNothingToDo" xml:space="preserve">
+    <value>لا شيء لتغييره حاليًا:</value>
+  </data>
+  <data name="GamingProcesses" xml:space="preserve">
+    <value>العمليات قيد التشغيل: {0} قبل، {1} بعد (ملاحظة فقط).</value>
+  </data>
+  <data name="GamingDeferred" xml:space="preserve">
+    <value>{0} من التغييرات تسري بعد تسجيل الخروج أو إعادة التشغيل.</value>
+  </data>
+  <data name="GamingOutcomeStoppedNow" xml:space="preserve">
+    <value>{0}: تم إيقافه الآن</value>
+  </data>
+  <data name="GamingOutcomeStartupChanged" xml:space="preserve">
+    <value>{0}: أُوقف اعتبارًا من تسجيل الدخول أو إعادة التشغيل التالية</value>
+  </data>
+  <data name="GamingOutcomeAlreadyConfigured" xml:space="preserve">
+    <value>{0}: متوقف بالفعل</value>
+  </data>
+  <data name="GamingOutcomeSkipped" xml:space="preserve">
+    <value>{0}: تم التخطي</value>
+  </data>
+  <data name="GamingOutcomeFailed" xml:space="preserve">
+    <value>{0}: فشل</value>
+  </data>
+  <data name="GamingOutcomeRestored" xml:space="preserve">
+    <value>{0}: تمت الاستعادة</value>
+  </data>
+  <data name="GamingOutcomeAlreadyRestored" xml:space="preserve">
+    <value>{0}: كما كان بالفعل</value>
+  </data>
+  <data name="GamingOutcomeConflict" xml:space="preserve">
+    <value>{0}: تُرك كما هو، فقد تغير بعد "إعداد الألعاب"</value>
+  </data>
+  <data name="GamingReasonNotFound" xml:space="preserve">
+    <value>لم يُعثر عليه</value>
+  </data>
+  <data name="GamingReasonUnverified" xml:space="preserve">
+    <value>تعذّر التحقق من أنه البرنامج المتوقع</value>
+  </data>
+  <data name="GamingReasonManagedElsewhere" xml:space="preserve">
+    <value>تتم إدارته في "الصيانة" أو "بدء التشغيل"</value>
+  </data>
+  <data name="GamingReasonChanged" xml:space="preserve">
+    <value>تغيّر منذ المعاينة</value>
+  </data>
+  <data name="GamingReasonOtherAccount" xml:space="preserve">
+    <value>يعود لحساب آخر</value>
+  </data>
+  <data name="GamingReasonDependentsRunning" xml:space="preserve">
+    <value>تعتمد عليه خدمات أخرى قيد التشغيل</value>
+  </data>
+  <data name="GamingReasonFeatureInUse" xml:space="preserve">
+    <value>الميزة قيد الاستخدام</value>
+  </data>
+  <data name="GamingReasonUnknown" xml:space="preserve">
+    <value>حالة غير متوقعة</value>
+  </data>
+  <data name="GamingReasonStartFailed" xml:space="preserve">
+    <value>تعذّر تشغيله مجددًا</value>
+  </data>
+  <data name="GamingItemMapsBroker" xml:space="preserve">
+    <value>خدمة الخرائط دون اتصال</value>
+  </data>
+  <data name="GamingItemPcaSvc" xml:space="preserve">
+    <value>مساعد توافق البرامج</value>
+  </data>
+  <data name="GamingItemRetailDemo" xml:space="preserve">
+    <value>خدمة العرض التجريبي للمتاجر</value>
+  </data>
+  <data name="GamingItemDiscord" xml:space="preserve">
+    <value>‏Discord عند تسجيل الدخول</value>
+  </data>
+  <data name="GamingItemSteam" xml:space="preserve">
+    <value>‏Steam عند تسجيل الدخول</value>
+  </data>
+  <data name="GamingItemEpicGamesLauncher" xml:space="preserve">
+    <value>‏Epic Games Launcher عند تسجيل الدخول</value>
+  </data>
+  <data name="GamingItemEdgeAutoLaunch" xml:space="preserve">
+    <value>بدء Edge في الخلفية عند تسجيل الدخول</value>
+  </data>
+  <data name="GamingItemCeipConsolidator" xml:space="preserve">
+    <value>مهمة برنامج تحسين تجربة العملاء</value>
+  </data>
+  <data name="GamingItemFeedbackDmClient" xml:space="preserve">
+    <value>مهمة استطلاع الرأي</value>
+  </data>
+  <data name="GamingItemFeedbackDmClientScenario" xml:space="preserve">
+    <value>مهمة تنزيل استطلاع الرأي</value>
+  </data>
+  <data name="GamingItemChromePehDaily" xml:space="preserve">
+    <value>مهمة مساعد Chrome ‏(يومية)</value>
+  </data>
+  <data name="GamingItemChromePehMetrics" xml:space="preserve">
+    <value>مهمة مساعد Chrome ‏(القياسات)</value>
+  </data>
+  <data name="GamingImpactMapsBroker" xml:space="preserve">
+    <value>تتوقف الخرائط المنزَّلة دون اتصال عن التحديث في الخلفية.</value>
+  </data>
+  <data name="GamingImpactPcaSvc" xml:space="preserve">
+    <value>لم يعد Windows يقترح إصلاحات توافق للبرامج القديمة.</value>
+  </data>
+  <data name="GamingImpactRetailDemo" xml:space="preserve">
+    <value>لا شيء على حاسوب عادي: لا تخدم إلا وضع العرض التجريبي في المتاجر.</value>
+  </data>
+  <data name="GamingImpactDiscord" xml:space="preserve">
+    <value>لم يعد Discord يُفتح عند تسجيل الدخول؛ شغّله بنفسك عند الحاجة.</value>
+  </data>
+  <data name="GamingImpactSteam" xml:space="preserve">
+    <value>لم يعد Steam يُفتح عند تسجيل الدخول؛ تنتظر التنزيلات حتى تشغّله.</value>
+  </data>
+  <data name="GamingImpactEpicGamesLauncher" xml:space="preserve">
+    <value>لم يعد Epic Games Launcher يُفتح عند تسجيل الدخول؛ تنتظر التحديثات حتى تشغّله.</value>
+  </data>
+  <data name="GamingImpactEdgeAutoLaunch" xml:space="preserve">
+    <value>لم يعد Edge يُحمَّل مسبقًا في الخلفية؛ قد يُفتح أبطأ قليلًا.</value>
+  </data>
+  <data name="GamingImpactCeipConsolidator" xml:space="preserve">
+    <value>يتوقف Windows عن إرسال إحصاءات الاستخدام من هذه المهمة.</value>
+  </data>
+  <data name="GamingImpactFeedbackDmClient" xml:space="preserve">
+    <value>لم يعد Windows يعدّ استطلاعات الرأي.</value>
+  </data>
+  <data name="GamingImpactFeedbackDmClientScenario" xml:space="preserve">
+    <value>لم يعد Windows ينزّل محتوى استطلاعات الرأي.</value>
+  </data>
+  <data name="GamingImpactChromePehDaily" xml:space="preserve">
+    <value>لم يعد مساعد Chrome يُجري فحصه اليومي.</value>
+  </data>
+  <data name="GamingImpactChromePehMetrics" xml:space="preserve">
+    <value>لم يعد مساعد Chrome يرسل قياسات استخدامه.</value>
+  </data>
+</root>

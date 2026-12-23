@@ -1,0 +1,230 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>پاک‌سازی</value></data>
+  <data name="Scan" xml:space="preserve"><value>اسکن سریع</value></data>
+  <data name="CleanSelected" xml:space="preserve"><value>پاک کردن انتخاب‌شده‌ها</value></data>
+  <data name="PreviewCleanup" xml:space="preserve"><value>پیش‌نمایش پاک‌سازی</value></data>
+  <data name="PreviewItems" xml:space="preserve"><value>موارد انتخاب‌شده برای حذف</value></data>
+  <data name="Components" xml:space="preserve"><value>مخزن مؤلفه‌های Windows</value></data>
+  <data name="ComponentHint" xml:space="preserve"><value>مخزن مؤلفه‌ها را جداگانه تحلیل کنید. پاک‌سازی ممکن است بیشتر طول بکشد و نسخه‌های جایگزین‌شده مؤلفه‌ها را فوراً حذف می‌کند، بدون مهلت وظیفه زمان‌بندی‌شده. تأیید مدیر لازم است.</value></data>
+  <data name="Analyze" xml:space="preserve"><value>تحلیل به‌عنوان مدیر</value></data>
+  <data name="CleanComponents" xml:space="preserve"><value>پاک‌سازی مؤلفه‌ها</value></data>
+  <data name="OriginalOutput" xml:space="preserve"><value>خروجی اصلی DISM</value></data>
+  <data name="ScanCanceled" xml:space="preserve"><value>اسکن لغو شد. برای پاک‌سازی اسکن تازه‌ای اجرا کنید.</value></data>
+  <data name="AnalyzeAgain" xml:space="preserve"><value>پیش از پاک‌سازی تحلیل تازه‌ای از مؤلفه‌ها اجرا کنید.</value></data>
+  <data name="ConfirmComponents" xml:space="preserve"><value>پاک‌سازی مؤلفه‌های DISM اکنون اجرا شود؟ نسخه‌های جایگزین‌شده مؤلفه‌ها فوراً حذف می‌شوند.</value></data>
+  <data name="Servicing" xml:space="preserve"><value>در انتظار پایان DISM…</value></data>
+  <data name="AnalysisResult" xml:space="preserve"><value>‏Windows پاک‌سازی را توصیه می‌کند: {0}. تعداد بسته‌های قابل بازپس‌گیری: {1}.</value></data>
+  <data name="SettingsUnavailable" xml:space="preserve"><value>‏Windows نتوانست پیشنهادهای پاک‌سازی را در این دستگاه باز کند.</value></data>
+  <data name="Unknown" xml:space="preserve"><value>در دسترس نیست</value></data>
+  <data name="Reason" xml:space="preserve"><value>{0:N0} {1}</value></data>
+  <data name="Unexpected" xml:space="preserve"><value>نتایج غیرمنتظره یا ناخوانا.</value></data>
+  <data name="UserTemp" xml:space="preserve"><value>فایل‌های موقت شما</value></data>
+  <data name="UserTempHint" xml:space="preserve"><value>پوشه Temp محلی شناخته‌شده کاربر واردشده. فایل‌های اخیر و گزارش‌های تشخیصی شناخته‌شده حفظ می‌شوند.</value></data>
+  <data name="WindowsTemp" xml:space="preserve"><value>فایل‌های موقت Windows</value></data>
+  <data name="WindowsTempHint" xml:space="preserve"><value>فایل‌های Windows Temp که دست‌کم یک روز پیش تغییر کرده‌اند. فقط موارد در دسترس این نشست در نظر گرفته می‌شوند.</value></data>
+  <data name="DeliveryOptimization" xml:space="preserve"><value>کش Delivery Optimization</value></data>
+  <data name="DeliveryOptimizationHint" xml:space="preserve"><value>ورودی‌های کش کامل‌شده و سنجاق‌نشده که Windows شناسایی کرده. حذف به تأیید مدیر نیاز دارد.</value></data>
+  <data name="ShaderCache" xml:space="preserve"><value>کش‌های شیدر DirectX و GPU</value></data>
+  <data name="ShaderCacheHint" xml:space="preserve">
+    <value>فایل‌های سایه‌زن DirectX، AMD، NVIDIA، Intel و Steam.</value>
+  </data>
+  <data name="Completed" xml:space="preserve"><value>انجام شد</value></data>
+  <data name="Skipped" xml:space="preserve"><value>رد شد</value></data>
+  <data name="Failed" xml:space="preserve"><value>ناموفق</value></data>
+  <data name="RestartRequired" xml:space="preserve"><value>نیاز به راه‌اندازی مجدد</value></data>
+  <data name="NoRestart" xml:space="preserve"><value>راه‌اندازی مجدد لازم نیست.</value></data>
+  <data name="Missing" xml:space="preserve"><value>مکان‌ها یا ورودی‌های ناموجود</value></data>
+  <data name="Inaccessible" xml:space="preserve"><value>مکان‌ها یا ورودی‌های غیرقابل دسترس</value></data>
+  <data name="Unsafe" xml:space="preserve"><value>مکان‌ها یا ورودی‌های پیوندی، تغییرمسیریافته یا پشتیبانی‌نشده</value></data>
+  <data name="RecentOrProtected" xml:space="preserve"><value>ورودی‌های اخیر یا محافظت‌شده</value></data>
+  <data name="Locked" xml:space="preserve"><value>مکان‌ها یا ورودی‌های در حال استفاده</value></data>
+  <data name="Changed" xml:space="preserve"><value>ورودی‌های تغییرکرده از زمان پیش‌نمایش</value></data>
+  <data name="IdentityChanged" xml:space="preserve"><value>کاربر اصلی یا مسیرهای مجاز تأیید نشد. اسکن تازه‌ای اجرا کنید.</value></data>
+  <data name="NoPreview" xml:space="preserve"><value>ورودی کش تأییدشده‌ای برای پاک‌سازی موجود نیست.</value></data>
+  <data name="ElevationDeclined" xml:space="preserve"><value>تأیید مدیر رد شد.</value></data>
+  <data name="CacheFailed" xml:space="preserve"><value>‏Windows پاک‌سازی کش را تأیید نکرد.</value></data>
+  <data name="ServicingBusy" xml:space="preserve"><value>سرویس‌دهی مؤلفه‌های Windows از قبل در حال اجراست.</value></data>
+  <data name="ComponentVerificationFailed" xml:space="preserve"><value>پاک‌سازی اجرا شد، اما DISM نتوانست پس از آن مخزن مؤلفه‌ها را تأیید کند. برای بررسی نتیجه دوباره «تحلیل» را اجرا کنید.</value></data>
+  <data name="NoRoomInBin" xml:space="preserve">
+    <value>فایل‌هایی که سطل بازیافت نمی‌تواند نگه دارد (خاموش، پر یا بیش از حد کوچک) سر جایشان ماندند</value>
+  </data>
+  <data name="WindowsUpdate" xml:space="preserve">
+    <value>حافظهٔ پنهان دانلود Windows Update</value>
+  </data>
+  <data name="WindowsUpdateHint" xml:space="preserve">
+    <value>نصب‌کننده‌های به‌روزرسانی‌هایی که قبلاً دانلود شده‌اند. Windows در صورت نیاز دوباره دانلودشان می‌کند.</value>
+  </data>
+  <data name="UpdatePending" xml:space="preserve">
+    <value>یک به‌روزرسانی منتظر راه‌اندازی مجدد است. Windows را دوباره راه‌اندازی کنید و دوباره اسکن کنید.</value>
+  </data>
+  <data name="RecycleBin" xml:space="preserve">
+    <value>سطل بازیافت</value>
+  </data>
+  <data name="RecycleBinHint" xml:space="preserve">
+    <value>فایل‌هایی که قبلاً حذف کرده‌اید. خالی کردن سطل آن‌ها را برای همیشه حذف می‌کند.</value>
+  </data>
+  <data name="WindowsOldHint" xml:space="preserve">
+    <value>نصب قبلی Windows شما: راه بازگشت به نسخهٔ قبلی همین است. TweakHub آن را حذف نمی‌کند؛ از تنظیمات Windows استفاده کنید.</value>
+  </data>
+  <data name="BrowserHint" xml:space="preserve">
+    <value>فقط حافظه‌های پنهان قابل بازسازی. کوکی‌ها، تاریخچه، گذرواژه‌ها و افزونه‌ها دست نمی‌خورند. صفحه‌ها بار اول کمی کندتر باز می‌شوند.</value>
+  </data>
+  <data name="BrowserRunning" xml:space="preserve">
+    <value>{0} در حال اجراست، شاید در پس‌زمینه و بدون پنجره. اجرای پس‌زمینه و تقویت راه‌اندازی را در تنظیمات آن خاموش کنید یا در Task Manager آن را ببندید، سپس برای پاک کردن حافظهٔ پنهان دوباره اسکن کنید.</value>
+  </data>
+  <data name="StillRunning" xml:space="preserve">
+    <value>برنامه هنوز در حال اجراست</value>
+  </data>
+  <data name="PackageCacheHint" xml:space="preserve">
+    <value>بسته‌های دانلودشده که در صورت نیاز دوباره ساخته می‌شوند. ساخت یا نصب بعدی دوباره دانلودشان می‌کند.</value>
+  </data>
+  <data name="DockerHint" xml:space="preserve">
+    <value>فقط حافظهٔ پنهان ساخت و ایمیج‌های بی‌صاحب. حجم‌ها، کانتینرها و ایمیج‌های برچسب‌دار نگه داشته می‌شوند. ساخت بعدی کندتر است.</value>
+  </data>
+  <data name="ProjectFolders" xml:space="preserve">
+    <value>پوشه‌های ساخت در پروژه‌های شما</value>
+  </data>
+  <data name="ProjectFoldersHint" xml:space="preserve">
+    <value>پوشه‌های bin، obj، node_modules و target کنار فایل پروژه که git چیزی از آن‌ها را دنبال نمی‌کند. برای بازگرداندنشان دوباره بسازید یا نصب کنید. داده‌هایی که برنامهٔ شما آنجا ذخیره کرده نیز حذف می‌شود.</value>
+  </data>
+  <data name="AgeDays" xml:space="preserve">
+    <value>قدمت به روز: {0}</value>
+  </data>
+  <data name="Installers" xml:space="preserve">
+    <value>نصب‌کننده‌های موجود در Downloads و دسکتاپ</value>
+  </data>
+  <data name="InstallersHint" xml:space="preserve">
+    <value>فایل‌های نصبی که شاید دیگر لازم ندارید. هر کدام را بررسی کنید: باید دوباره دانلودش کنید.</value>
+  </data>
+  <data name="EvidenceDiscImage" xml:space="preserve">
+    <value>تصویر دیسک</value>
+  </data>
+  <data name="EvidencePackage" xml:space="preserve">
+    <value>بستهٔ نصب</value>
+  </data>
+  <data name="EvidenceDescription" xml:space="preserve">
+    <value>فایل خود را برنامهٔ نصب معرفی می‌کند</value>
+  </data>
+  <data name="EvidenceBuilder" xml:space="preserve">
+    <value>ساخته‌شده با نصب‌ساز {0}</value>
+  </data>
+  <data name="EvidenceInstalled" xml:space="preserve">
+    <value>{0} از قبل نصب است</value>
+  </data>
+  <data name="DuplicateHint" xml:space="preserve">
+    <value>تعداد نسخه‌های یکسان: {0}. دست‌کم یکی همیشه نگه داشته می‌شود.</value>
+  </data>
+  <data name="KeepOneCopy" xml:space="preserve">
+    <value>از هر فایل دست‌کم یک نسخه نگه دارید.</value>
+  </data>
+  <data name="OpenSettings" xml:space="preserve">
+    <value>باز کردن تنظیمات Windows</value>
+  </data>
+  <data name="Rescan" xml:space="preserve">
+    <value>اسکن دوباره</value>
+  </data>
+  <data name="LegendUsed" xml:space="preserve">
+    <value>استفاده‌شده</value>
+  </data>
+  <data name="LegendFreeable" xml:space="preserve">
+    <value>قابل آزادسازی</value>
+  </data>
+  <data name="LegendFree" xml:space="preserve">
+    <value>خالی</value>
+  </data>
+  <data name="GroupSafe" xml:space="preserve">
+    <value>حذف امن</value>
+  </data>
+  <data name="ShaderCardTitle" xml:space="preserve">
+    <value>بازی‌ها پس از به‌روزرسانی درایور یا بازی گیر می‌کنند، سوسو می‌زنند یا بسته می‌شوند؟</value>
+  </data>
+  <data name="ShaderCardText" xml:space="preserve">
+    <value>اولین اجرای بعدی هنگام بازسازی حافظهٔ پنهان کندتر است.</value>
+  </data>
+  <data name="ShaderRebuild" xml:space="preserve">
+    <value>بازسازی حافظهٔ پنهان سایه‌زن</value>
+  </data>
+  <data name="GroupBrowsers" xml:space="preserve">
+    <value>حافظهٔ پنهان مرورگرها</value>
+  </data>
+  <data name="GroupReview" xml:space="preserve">
+    <value>خودتان بررسی کنید</value>
+  </data>
+  <data name="ReviewHint" xml:space="preserve">
+    <value>هیچ موردی اینجا از پیش انتخاب نشده است. انتخاب‌های شما به سطل بازیافت می‌رود.</value>
+  </data>
+  <data name="FindDuplicates" xml:space="preserve">
+    <value>یافتن فایل‌های تکراری</value>
+  </data>
+  <data name="GroupDeveloper" xml:space="preserve">
+    <value>داده‌های توسعه‌دهنده</value>
+  </data>
+  <data name="GoDeeper" xml:space="preserve">
+    <value>بررسی عمیق‌تر</value>
+  </data>
+  <data name="GoDeeperHint" xml:space="preserve">
+    <value>ابزارهای تخصصی برای کاوش دیسک یا حذف برنامه‌ها. در ابزارهای خارجی باز می‌شوند.</value>
+  </data>
+  <data name="ScanFailed" xml:space="preserve">
+    <value>اسکن برخی مکان‌ها ممکن نشد.</value>
+  </data>
+  <data name="FindingDuplicates" xml:space="preserve">
+    <value>در حال مقایسهٔ فایل‌ها…</value>
+  </data>
+  <data name="NoDuplicates" xml:space="preserve">
+    <value>فایل تکراری پیدا نشد.</value>
+  </data>
+  <data name="NothingToClean" xml:space="preserve">
+    <value>چیزی برای پاک‌سازی نیست: {0}</value>
+  </data>
+  <data name="DiskLine" xml:space="preserve">
+    <value>استفاده‌شده {0} · قابل آزادسازی {1} · خالی {2}</value>
+  </data>
+  <data name="Scanning" xml:space="preserve">
+    <value>در حال اسکن…</value>
+  </data>
+  <data name="FreeSentence" xml:space="preserve">
+    <value>می‌توانید {0} فضا آزاد کنید بی‌آنکه چیز مهمی از دست برود</value>
+  </data>
+  <data name="NothingImportant" xml:space="preserve">
+    <value>فعلاً چیز قابل توجهی برای پاک‌سازی نیست.</value>
+  </data>
+  <data name="CleanSelectedSize" xml:space="preserve">
+    <value>پاک‌سازی انتخاب‌شده‌ها ({0})</value>
+  </data>
+  <data name="CleaningItem" xml:space="preserve">
+    <value>در حال پاک‌سازی {0}…</value>
+  </data>
+  <data name="ConfirmSummary" xml:space="preserve">
+    <value>حذف دائمی: {0}. انتقال به سطل بازیافت: {1}. فایل‌هایی که پس از اسکن تغییر کرده‌اند رد می‌شوند.</value>
+  </data>
+  <data name="ToRecycleBin" xml:space="preserve">
+    <value>به سطل بازیافت</value>
+  </data>
+  <data name="Permanent" xml:space="preserve">
+    <value>دائمی</value>
+  </data>
+  <data name="ResultFreed" xml:space="preserve">
+    <value>فضای آزادشده: {0}</value>
+  </data>
+  <data name="ResultRecycled" xml:space="preserve">
+    <value>به سطل بازیافت منتقل شد: {0}. برای آزاد شدن فضا آن را خالی کنید.</value>
+  </data>
+  <data name="CouldNotRemove" xml:space="preserve">
+    <value>حذف نشد</value>
+  </data>
+  <data name="ResultSkipped" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="ShowFiles" xml:space="preserve">
+    <value>نمایش فایل‌ها ({0})</value>
+  </data>
+  <data name="MoreFiles" xml:space="preserve">
+    <value>و {0} فایل دیگر</value>
+  </data>
+</root>

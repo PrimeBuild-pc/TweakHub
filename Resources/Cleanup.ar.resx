@@ -1,0 +1,230 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>التنظيف</value></data>
+  <data name="Scan" xml:space="preserve"><value>فحص سريع</value></data>
+  <data name="CleanSelected" xml:space="preserve"><value>تنظيف المحدد</value></data>
+  <data name="PreviewCleanup" xml:space="preserve"><value>معاينة التنظيف</value></data>
+  <data name="PreviewItems" xml:space="preserve"><value>العناصر المحددة للإزالة</value></data>
+  <data name="Components" xml:space="preserve"><value>مخزن مكونات Windows</value></data>
+  <data name="ComponentHint" xml:space="preserve"><value>حلّل مخزن المكونات بشكل منفصل. قد يستغرق التنظيف وقتًا أطول ويزيل فورًا إصدارات المكونات المستبدلة، دون فترة السماح الخاصة بالمهمة المجدولة. تلزم موافقة المسؤول.</value></data>
+  <data name="Analyze" xml:space="preserve"><value>تحليل كمسؤول</value></data>
+  <data name="CleanComponents" xml:space="preserve"><value>تنظيف المكونات</value></data>
+  <data name="OriginalOutput" xml:space="preserve"><value>مخرجات DISM الأصلية</value></data>
+  <data name="ScanCanceled" xml:space="preserve"><value>أُلغي الفحص. شغّل فحصًا جديدًا للتنظيف.</value></data>
+  <data name="AnalyzeAgain" xml:space="preserve"><value>شغّل تحليل مكونات جديدًا قبل التنظيف.</value></data>
+  <data name="ConfirmComponents" xml:space="preserve"><value>هل تريد تشغيل تنظيف مكونات DISM الآن؟ ستُزال إصدارات المكونات المستبدلة فورًا.</value></data>
+  <data name="Servicing" xml:space="preserve"><value>جارٍ انتظار انتهاء DISM…</value></data>
+  <data name="AnalysisResult" xml:space="preserve"><value>يوصي Windows بالتنظيف: {0}. عدد الحزم القابلة للاسترداد: {1}.</value></data>
+  <data name="SettingsUnavailable" xml:space="preserve"><value>تعذّر على Windows فتح توصيات التنظيف على هذا الجهاز.</value></data>
+  <data name="Unknown" xml:space="preserve"><value>غير متاح</value></data>
+  <data name="Reason" xml:space="preserve"><value>{0:N0} {1}</value></data>
+  <data name="Unexpected" xml:space="preserve"><value>نتائج غير متوقعة أو غير قابلة للقراءة.</value></data>
+  <data name="UserTemp" xml:space="preserve"><value>ملفاتك المؤقتة</value></data>
+  <data name="UserTempHint" xml:space="preserve"><value>دليل Temp المحلي المعروف للمستخدم المسجَّل دخوله. يحافظ على الملفات الحديثة وسجلات التشخيص المعروفة.</value></data>
+  <data name="WindowsTemp" xml:space="preserve"><value>ملفات Windows المؤقتة</value></data>
+  <data name="WindowsTempHint" xml:space="preserve"><value>ملفات Windows Temp المعدَّلة آخر مرة قبل يوم على الأقل. تُراعى فقط العناصر التي يمكن لهذه الجلسة الوصول إليها.</value></data>
+  <data name="DeliveryOptimization" xml:space="preserve"><value>ذاكرة التخزين المؤقت لـ Delivery Optimization</value></data>
+  <data name="DeliveryOptimizationHint" xml:space="preserve"><value>إدخالات ذاكرة التخزين المؤقت المكتملة وغير المثبَّتة التي يحددها Windows. تلزم موافقة المسؤول للإزالة.</value></data>
+  <data name="ShaderCache" xml:space="preserve"><value>ذاكرات التخزين المؤقت لمظللات DirectX وGPU</value></data>
+  <data name="ShaderCacheHint" xml:space="preserve">
+    <value>ملفات المظللات الخاصة بـ DirectX وAMD وNVIDIA وIntel وSteam.</value>
+  </data>
+  <data name="Completed" xml:space="preserve"><value>مكتمل</value></data>
+  <data name="Skipped" xml:space="preserve"><value>متخطى</value></data>
+  <data name="Failed" xml:space="preserve"><value>فشل</value></data>
+  <data name="RestartRequired" xml:space="preserve"><value>يلزم إعادة التشغيل</value></data>
+  <data name="NoRestart" xml:space="preserve"><value>لا تلزم إعادة التشغيل.</value></data>
+  <data name="Missing" xml:space="preserve"><value>مواقع أو إدخالات مفقودة</value></data>
+  <data name="Inaccessible" xml:space="preserve"><value>مواقع أو إدخالات يتعذر الوصول إليها</value></data>
+  <data name="Unsafe" xml:space="preserve"><value>مواقع أو إدخالات مرتبطة أو معاد توجيهها أو غير مدعومة</value></data>
+  <data name="RecentOrProtected" xml:space="preserve"><value>إدخالات حديثة أو محمية</value></data>
+  <data name="Locked" xml:space="preserve"><value>مواقع أو إدخالات قيد الاستخدام</value></data>
+  <data name="Changed" xml:space="preserve"><value>إدخالات تغيرت منذ المعاينة</value></data>
+  <data name="IdentityChanged" xml:space="preserve"><value>تعذّر التحقق من المستخدم الأصلي أو المسارات المسموحة. شغّل فحصًا جديدًا.</value></data>
+  <data name="NoPreview" xml:space="preserve"><value>لا توجد إدخالات ذاكرة مؤقتة متحقق منها لتنظيفها.</value></data>
+  <data name="ElevationDeclined" xml:space="preserve"><value>رُفضت موافقة المسؤول.</value></data>
+  <data name="CacheFailed" xml:space="preserve"><value>لم يؤكد Windows تنظيف الذاكرة المؤقتة.</value></data>
+  <data name="ServicingBusy" xml:space="preserve"><value>خدمة مكونات Windows قيد التنفيذ بالفعل.</value></data>
+  <data name="ComponentVerificationFailed" xml:space="preserve"><value>تم التنظيف، لكن تعذّر على DISM التحقق من مخزن المكونات بعده. شغّل "تحليل" مجددًا للتحقق من النتيجة.</value></data>
+  <data name="NoRoomInBin" xml:space="preserve">
+    <value>ملفات لا تستوعبها سلة المحذوفات (معطلة أو ممتلئة أو صغيرة جدًا)، تُركت في مكانها</value>
+  </data>
+  <data name="WindowsUpdate" xml:space="preserve">
+    <value>ذاكرة تنزيلات Windows Update المؤقتة</value>
+  </data>
+  <data name="WindowsUpdateHint" xml:space="preserve">
+    <value>مثبتات التحديثات التي نُزّلت بالفعل. يعيد Windows تنزيلها عند الحاجة.</value>
+  </data>
+  <data name="UpdatePending" xml:space="preserve">
+    <value>يوجد تحديث ينتظر إعادة التشغيل. أعد تشغيل Windows ثم افحص من جديد.</value>
+  </data>
+  <data name="RecycleBin" xml:space="preserve">
+    <value>سلة المحذوفات</value>
+  </data>
+  <data name="RecycleBinHint" xml:space="preserve">
+    <value>ملفات حذفتها سابقًا. تفريغ السلة يزيلها نهائيًا.</value>
+  </data>
+  <data name="WindowsOldHint" xml:space="preserve">
+    <value>تثبيت Windows السابق لديك: إنه طريق العودة إلى الإصدار الأقدم. لا يحذفه TweakHub؛ استخدم إعداد Windows.</value>
+  </data>
+  <data name="BrowserHint" xml:space="preserve">
+    <value>ذاكرات مؤقتة يمكن إعادة بنائها فقط. لا تُمس ملفات تعريف الارتباط ولا السجل ولا كلمات المرور ولا الإضافات. تُحمّل الصفحات ببطء قليلًا في المرة الأولى.</value>
+  </data>
+  <data name="BrowserRunning" xml:space="preserve">
+    <value>{0} قيد التشغيل، ربما في الخلفية دون نافذة. أوقف التشغيل في الخلفية وتسريع بدء التشغيل من إعداداته، أو أنهِه من إدارة المهام، ثم افحص من جديد لتنظيف ذاكرته المؤقتة.</value>
+  </data>
+  <data name="StillRunning" xml:space="preserve">
+    <value>التطبيق ما زال قيد التشغيل</value>
+  </data>
+  <data name="PackageCacheHint" xml:space="preserve">
+    <value>حزم منزّلة يعاد إنشاؤها عند الطلب. سيعيد البناء أو التثبيت التالي تنزيلها.</value>
+  </data>
+  <data name="DockerHint" xml:space="preserve">
+    <value>ذاكرة البناء المؤقتة والصور المعلّقة فقط. تبقى وحدات التخزين والحاويات والصور ذات الوسوم. سيكون البناء التالي أبطأ.</value>
+  </data>
+  <data name="ProjectFolders" xml:space="preserve">
+    <value>مجلدات البناء في مشاريعك</value>
+  </data>
+  <data name="ProjectFoldersHint" xml:space="preserve">
+    <value>مجلدات bin وobj وnode_modules وtarget المجاورة لملف مشروع، ولا يتتبع git فيها شيئًا. أعد البناء أو التثبيت لاستعادتها. تُحذف أيضًا البيانات التي حفظها برنامجك هناك.</value>
+  </data>
+  <data name="AgeDays" xml:space="preserve">
+    <value>عمره بالأيام: {0}</value>
+  </data>
+  <data name="Installers" xml:space="preserve">
+    <value>المثبتات في التنزيلات وسطح المكتب</value>
+  </data>
+  <data name="InstallersHint" xml:space="preserve">
+    <value>ملفات إعداد ربما لم تعد بحاجة إليها. تحقق من كل منها: ستضطر إلى تنزيله مجددًا.</value>
+  </data>
+  <data name="EvidenceDiscImage" xml:space="preserve">
+    <value>صورة قرص</value>
+  </data>
+  <data name="EvidencePackage" xml:space="preserve">
+    <value>حزمة تثبيت</value>
+  </data>
+  <data name="EvidenceDescription" xml:space="preserve">
+    <value>يصف الملف نفسه بأنه برنامج إعداد</value>
+  </data>
+  <data name="EvidenceBuilder" xml:space="preserve">
+    <value>أُنشئ بمثبّت {0}</value>
+  </data>
+  <data name="EvidenceInstalled" xml:space="preserve">
+    <value>{0} مثبّت بالفعل</value>
+  </data>
+  <data name="DuplicateHint" xml:space="preserve">
+    <value>عدد النسخ المتطابقة: {0}. تُبقى نسخة واحدة على الأقل دائمًا.</value>
+  </data>
+  <data name="KeepOneCopy" xml:space="preserve">
+    <value>أبقِ نسخة واحدة على الأقل من كل ملف.</value>
+  </data>
+  <data name="OpenSettings" xml:space="preserve">
+    <value>فتح إعدادات Windows</value>
+  </data>
+  <data name="Rescan" xml:space="preserve">
+    <value>إعادة الفحص</value>
+  </data>
+  <data name="LegendUsed" xml:space="preserve">
+    <value>المستخدم</value>
+  </data>
+  <data name="LegendFreeable" xml:space="preserve">
+    <value>يمكن تحريره</value>
+  </data>
+  <data name="LegendFree" xml:space="preserve">
+    <value>الفارغ</value>
+  </data>
+  <data name="GroupSafe" xml:space="preserve">
+    <value>آمن للحذف</value>
+  </data>
+  <data name="ShaderCardTitle" xml:space="preserve">
+    <value>هل تتقطع الألعاب أو ترمش أو تنهار بعد تحديث برنامج التشغيل أو اللعبة؟</value>
+  </data>
+  <data name="ShaderCardText" xml:space="preserve">
+    <value>يكون التشغيل الأول بعدها أبطأ أثناء إعادة بناء الذاكرة المؤقتة.</value>
+  </data>
+  <data name="ShaderRebuild" xml:space="preserve">
+    <value>إعادة بناء ذاكرة المظللات المؤقتة</value>
+  </data>
+  <data name="GroupBrowsers" xml:space="preserve">
+    <value>ذاكرات المتصفحات المؤقتة</value>
+  </data>
+  <data name="GroupReview" xml:space="preserve">
+    <value>راجعها بنفسك</value>
+  </data>
+  <data name="ReviewHint" xml:space="preserve">
+    <value>لا شيء هنا محدد مسبقًا. ما تختاره ينتقل إلى سلة المحذوفات.</value>
+  </data>
+  <data name="FindDuplicates" xml:space="preserve">
+    <value>البحث عن الملفات المكررة</value>
+  </data>
+  <data name="GroupDeveloper" xml:space="preserve">
+    <value>بيانات المطوّرين</value>
+  </data>
+  <data name="GoDeeper" xml:space="preserve">
+    <value>تعمّق أكثر</value>
+  </data>
+  <data name="GoDeeperHint" xml:space="preserve">
+    <value>أدوات متخصصة لاستكشاف القرص أو إلغاء تثبيت البرامج. تُفتح في الأدوات الخارجية.</value>
+  </data>
+  <data name="ScanFailed" xml:space="preserve">
+    <value>تعذر فحص بعض المواقع.</value>
+  </data>
+  <data name="FindingDuplicates" xml:space="preserve">
+    <value>جارٍ مقارنة الملفات…</value>
+  </data>
+  <data name="NoDuplicates" xml:space="preserve">
+    <value>لم يُعثر على ملفات مكررة.</value>
+  </data>
+  <data name="NothingToClean" xml:space="preserve">
+    <value>لا شيء للتنظيف: {0}</value>
+  </data>
+  <data name="DiskLine" xml:space="preserve">
+    <value>المستخدم {0} · يمكن تحريره {1} · الفارغ {2}</value>
+  </data>
+  <data name="Scanning" xml:space="preserve">
+    <value>جارٍ الفحص…</value>
+  </data>
+  <data name="FreeSentence" xml:space="preserve">
+    <value>يمكنك تحرير {0} دون خسارة أي شيء مهم</value>
+  </data>
+  <data name="NothingImportant" xml:space="preserve">
+    <value>لا يوجد ما يستحق التنظيف حاليًا.</value>
+  </data>
+  <data name="CleanSelectedSize" xml:space="preserve">
+    <value>تنظيف المحدد ({0})</value>
+  </data>
+  <data name="CleaningItem" xml:space="preserve">
+    <value>جارٍ تنظيف {0}…</value>
+  </data>
+  <data name="ConfirmSummary" xml:space="preserve">
+    <value>يُحذف نهائيًا: {0}. يُنقل إلى سلة المحذوفات: {1}. تُتخطى الملفات التي تغيرت منذ الفحص.</value>
+  </data>
+  <data name="ToRecycleBin" xml:space="preserve">
+    <value>إلى سلة المحذوفات</value>
+  </data>
+  <data name="Permanent" xml:space="preserve">
+    <value>نهائي</value>
+  </data>
+  <data name="ResultFreed" xml:space="preserve">
+    <value>المساحة المحررة: {0}</value>
+  </data>
+  <data name="ResultRecycled" xml:space="preserve">
+    <value>نُقل إلى سلة المحذوفات: {0}. أفرغها لتحرير المساحة.</value>
+  </data>
+  <data name="CouldNotRemove" xml:space="preserve">
+    <value>تعذرت إزالته</value>
+  </data>
+  <data name="ResultSkipped" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="ShowFiles" xml:space="preserve">
+    <value>عرض الملفات ({0})</value>
+  </data>
+  <data name="MoreFiles" xml:space="preserve">
+    <value>و{0} ملفات أخرى</value>
+  </data>
+</root>

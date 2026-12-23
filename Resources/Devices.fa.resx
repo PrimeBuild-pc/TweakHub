@@ -1,0 +1,1121 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Title" xml:space="preserve">
+    <value>دستگاه‌ها و تأخیر</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>دستگاه‌هایی را که می‌توان با خیال راحت غیرفعال کرد، تنظیمات وقفه، مسیر USB دستگاه‌های ورودی و توییک‌های آسیب‌زننده به پایداری را بازبینی کنید. هر تغییر تأیید می‌خواهد و قابل واگرد است.</value>
+  </data>
+  <data name="TabDevices" xml:space="preserve">
+    <value>دستگاه‌ها</value>
+  </data>
+  <data name="TabInterrupts" xml:space="preserve">
+    <value>وقفه‌ها و MSI</value>
+  </data>
+  <data name="TabUsb" xml:space="preserve">
+    <value>‏USB و ورودی</value>
+  </data>
+  <data name="TabChecks" xml:space="preserve">
+    <value>بررسی توییک</value>
+  </data>
+  <data name="TabTools" xml:space="preserve">
+    <value>ابزارها و منابع</value>
+  </data>
+  <data name="Scan" xml:space="preserve">
+    <value>اسکن</value>
+  </data>
+  <data name="Scanning" xml:space="preserve">
+    <value>در حال خواندن دستگاه‌های Plug and Play…</value>
+  </data>
+  <data name="Scanned" xml:space="preserve">
+    <value>اسکن‌شده در {0}. تا اقدامی انتخاب نکنید چیزی تغییر نمی‌کند.</value>
+  </data>
+  <data name="ScanFailed" xml:space="preserve">
+    <value>اسکن کامل نشد: {0}</value>
+  </data>
+  <data name="DevicesDescription" xml:space="preserve">
+    <value>فهرست Plug and Play با یادداشت درباره دستگاه‌هایی که راهنماهای تأخیر اغلب غیرفعال می‌کنند و آنچه در این صورت از کار می‌افتد. «حاضر نیست» یا «بدون فرزند» هرگز ثابت نمی‌کند دستگاهی بی‌استفاده است.</value>
+  </data>
+  <data name="EnableAll" xml:space="preserve">
+    <value>فعال کردن دوباره همه</value>
+  </data>
+  <data name="EnableAllHint" xml:space="preserve">
+    <value>همه دستگاه‌هایی را که TweakHub غیرفعال کرده دوباره فعال می‌کند. دستگاه‌های غیرفعال‌شده در جای دیگر دست‌نخورده می‌مانند.</value>
+  </data>
+  <data name="Export" xml:space="preserve">
+    <value>صدور گزارش</value>
+  </data>
+  <data name="TileTotal" xml:space="preserve">
+    <value>دستگاه‌ها</value>
+  </data>
+  <data name="TileSuggested" xml:space="preserve">
+    <value>دارای یادداشت</value>
+  </data>
+  <data name="TileDisabled" xml:space="preserve">
+    <value>غیرفعال</value>
+  </data>
+  <data name="TileProblems" xml:space="preserve">
+    <value>دارای مشکل</value>
+  </data>
+  <data name="CategoriesTitle" xml:space="preserve">
+    <value>وضعیت دستگاه</value>
+  </data>
+  <data name="SuggestedOnly" xml:space="preserve">
+    <value>فقط دستگاه‌های دارای یادداشت</value>
+  </data>
+  <data name="ColumnClass" xml:space="preserve">
+    <value>کلاس</value>
+  </data>
+  <data name="ColumnCategory" xml:space="preserve">
+    <value>وضعیت</value>
+  </data>
+  <data name="ColumnAdvice" xml:space="preserve">
+    <value>یادداشت</value>
+  </data>
+  <data name="Breaks" xml:space="preserve">
+    <value>از کار می‌افتد:</value>
+  </data>
+  <data name="Disable" xml:space="preserve">
+    <value>غیرفعال کردن</value>
+  </data>
+  <data name="Enable" xml:space="preserve">
+    <value>فعال‌سازی</value>
+  </data>
+  <data name="DisableConfirmTitle" xml:space="preserve">
+    <value>دستگاه غیرفعال شود؟</value>
+  </data>
+  <data name="DisableConfirmMessage" xml:space="preserve">
+    <value>{0} در Device Manager غیرفعال می‌شود. می‌توانید دوباره از همین فهرست یا با «فعال کردن دوباره همه» فعالش کنید.</value>
+  </data>
+  <data name="HighRiskWarning" xml:space="preserve">
+    <value>هشدار: این دستگاه اصلی سیستم، ذخیره‌سازی، شبکه یا ورودی است. غیرفعال کردنش می‌تواند از بوت شدن Windows جلوگیری کند یا شما را بدون صفحه‌کلید، ماوس یا شبکه بگذارد.</value>
+  </data>
+  <data name="AvoidWarning" xml:space="preserve">
+    <value>این دستگاه اغلب در راهنماهای تأخیر آمده، اما غیرفعال کردنش سود قابل اتکایی ندارد و می‌تواند مشکل بسازد. TweakHub توصیه می‌کند فعال بماند.</value>
+  </data>
+  <data name="ToggleFailedTitle" xml:space="preserve">
+    <value>دستگاه تغییر نکرد</value>
+  </data>
+  <data name="InterruptsDescription" xml:space="preserve">
+    <value>دستگاه‌های PCI و شیوه علامت دادنشان به CPU. ‏MSI ‏(message signaled interrupts) از خطوط وقفه مشترک پرهیز می‌کند؛ اولویت و CPU affinity تنظیمات پیشرفته‌ای‌اند که فقط در موارد خاص کمک می‌کنند.</value>
+  </data>
+  <data name="RestartNote" xml:space="preserve">
+    <value>تغییرات پس از راه‌اندازی مجدد اعمال می‌شوند.</value>
+  </data>
+  <data name="TilePciDevices" xml:space="preserve">
+    <value>دستگاه‌های PCI</value>
+  </data>
+  <data name="TileMsi" xml:space="preserve">
+    <value>از MSI استفاده می‌کنند</value>
+  </data>
+  <data name="TileAffinity" xml:space="preserve">
+    <value>‏Affinity سفارشی</value>
+  </data>
+  <data name="InterruptModeByClass" xml:space="preserve">
+    <value>حالت وقفه بر پایه کلاس</value>
+  </data>
+  <data name="InterruptMsi" xml:space="preserve">
+    <value>MSI</value>
+  </data>
+  <data name="InterruptLineBased" xml:space="preserve">
+    <value>خط‌محور</value>
+  </data>
+  <data name="ColumnMode" xml:space="preserve">
+    <value>حالت</value>
+  </data>
+  <data name="ColumnLimit" xml:space="preserve">
+    <value>پیام‌ها</value>
+  </data>
+  <data name="ColumnPriority" xml:space="preserve">
+    <value>اولویت</value>
+  </data>
+  <data name="ColumnAffinity" xml:space="preserve">
+    <value>وابستگی CPU</value>
+  </data>
+  <data name="AffinityAuto" xml:space="preserve">
+    <value>خودکار (Windows)</value>
+  </data>
+  <data name="PriorityUndefined" xml:space="preserve">
+    <value>پیش‌فرض</value>
+  </data>
+  <data name="PriorityLow" xml:space="preserve">
+    <value>کم</value>
+  </data>
+  <data name="PriorityNormal" xml:space="preserve">
+    <value>عادی</value>
+  </data>
+  <data name="PriorityHigh" xml:space="preserve">
+    <value>بالا</value>
+  </data>
+  <data name="EditorHint" xml:space="preserve">
+    <value>فقط آنچه لازم است، هر بار یک دستگاه، تغییر دهید و پس از راه‌اندازی مجدد آزمایش کنید. «بازیابی اصلی» مقادیری را که TweakHub یافته برمی‌گرداند.</value>
+  </data>
+  <data name="UseMsi" xml:space="preserve">
+    <value>استفاده از message signaled interrupts ‏(MSI)</value>
+  </data>
+  <data name="MsiNotSupported" xml:space="preserve">
+    <value>درایور این دستگاه پشتیبانی MSI را اعلام نکرده است.</value>
+  </data>
+  <data name="AffinityHint" xml:space="preserve">
+    <value>CPUهایی را که می‌توانند وقفه‌های این دستگاه را پردازش کنند انتخاب کنید. برای حفظ تنظیم فعلی همه را خاموش بگذارید؛ برای بازگشت به حالت خودکار «بازیابی اصلی» را بزنید.</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>اعمال</value>
+  </data>
+  <data name="RestoreOriginal" xml:space="preserve">
+    <value>بازیابی اصلی</value>
+  </data>
+  <data name="ApplyConfirmTitle" xml:space="preserve">
+    <value>تنظیمات وقفه تغییر کند؟</value>
+  </data>
+  <data name="ApplyConfirmMessage" xml:space="preserve">
+    <value>TweakHub از تنظیمات وقفه {0} پشتیبان می‌گیرد و آن‌ها را تغییر می‌دهد. اگر دستگاه پس از راه‌اندازی مجدد از کار افتاد، از «بازیابی اصلی» یا Safe Mode استفاده کنید.</value>
+  </data>
+  <data name="ApplyFailedTitle" xml:space="preserve">
+    <value>تغییر اعمال نشد</value>
+  </data>
+  <data name="ApplyFailedMessage" xml:space="preserve">
+    <value>تغییر نوشته یا تأیید نشد. بررسی کنید که درخواست مدیر را پذیرفته‌اید.</value>
+  </data>
+  <data name="UsbDescription" xml:space="preserve">
+    <value>مسیر هر ماوس، صفحه‌کلید و دسته بازی تا CPU: هر هاب خارجی یک گام می‌افزاید و صرفه‌جویی برق USB می‌تواند تأخیر بیدارشدن اضافه کند.</value>
+  </data>
+  <data name="PlanSuspendTitle" xml:space="preserve">
+    <value>‏USB selective suspend</value>
+  </data>
+  <data name="PlanSuspendDescription" xml:space="preserve">
+    <value>به Windows اجازه می‌دهد در طرح فعال برق دستگاه‌های USB بیکار را قطع کند. خاموش کردنش در رایانه رومیزی از جهش‌های تأخیر بیدارشدن جلوگیری می‌کند؛ لپ‌تاپ ممکن است کمی از عمر باتری از دست بدهد.</value>
+  </data>
+  <data name="PlanSuspendOn" xml:space="preserve">
+    <value>فعال در طرح فعال (با برق شهر)</value>
+  </data>
+  <data name="PlanSuspendOff" xml:space="preserve">
+    <value>غیرفعال در طرح فعال (با برق شهر)</value>
+  </data>
+  <data name="PlanSuspendUnknown" xml:space="preserve">
+    <value>در طرح فعال در دسترس نیست</value>
+  </data>
+  <data name="PlanSuspendDisable" xml:space="preserve">
+    <value>خاموش کردن</value>
+  </data>
+  <data name="PollingTitle" xml:space="preserve">
+    <value>آزمون polling ماوس</value>
+  </data>
+  <data name="PollingDescription" xml:space="preserve">
+    <value>از پیام‌های ورودی خام برآورد می‌کند ماوس هر چند وقت به Windows گزارش می‌دهد. بدون مرورگر و محلی؛ برای دقت میکروثانیه از DeepPoll استفاده کنید.</value>
+  </data>
+  <data name="PollingStart" xml:space="preserve">
+    <value>شروع آزمون</value>
+  </data>
+  <data name="PollingMove" xml:space="preserve">
+    <value>ماوس را 4 ثانیه سریع دایره‌ای حرکت دهید…</value>
+  </data>
+  <data name="PollingTooFew" xml:space="preserve">
+    <value>حرکت کافی ثبت نشد. TweakHub را در کانون نگه دارید و ماوس را پیوسته حرکت دهید.</value>
+  </data>
+  <data name="PollingResult" xml:space="preserve">
+    <value>{0} گزارش اندازه‌گیری شد. ستون‌ها پایداری نرخ را نشان می‌دهند.</value>
+  </data>
+  <data name="ControllerTestTitle" xml:space="preserve"><value>زمان‌بندی گزارش دسته بازی</value></data>
+  <data name="ControllerTestDescription" xml:space="preserve"><value>اندازه می‌گیرد هر دسته متصل هر چند وقت و با چه نظمی به Windows گزارش می‌فرستد: XInput برای دسته‌های Xbox، ‏Raw Input برای DualShock 4، ‏DualSense و دیگر دسته‌های HID.</value></data>
+  <data name="ControllerTestLimits" xml:space="preserve"><value>این کل تأخیر از دکمه تا صفحه نیست: اندازه‌گیری آن سخت‌افزار خارجی می‌خواهد. دسته‌های Xbox گزارش را فقط هنگام تغییر می‌شمارند، پس استیک ثابت یا تکیه‌داده به لبه نتیجه را پایین می‌آورد.</value></data>
+  <data name="ControllerTestMove" xml:space="preserve"><value>هر دو استیک را {0} ثانیه بدون توقف آهسته دایره‌ای بچرخانید…</value></data>
+  <data name="ControllerTestNone" xml:space="preserve"><value>دسته‌ای پیدا نشد. یکی وصل کنید، دکمه‌ای بزنید تا بیدار شود و آزمون را دوباره شروع کنید.</value></data>
+  <data name="ControllerTestFailed" xml:space="preserve"><value>آزمون اجرا نشد: {0}</value></data>
+  <data name="ControllerTestTooFew" xml:space="preserve"><value>گزارش کافی از این دسته نرسید ({0}). دوباره شروع کنید و هر دو استیک را تا پایان آزمون حرکت دهید.</value></data>
+  <data name="ControllerTestDisconnected" xml:space="preserve"><value>دسته هنگام آزمون قطع شد: داده‌ها فقط زمان پیش از آن را پوشش می‌دهند.</value></data>
+  <data name="ControllerXInput" xml:space="preserve"><value>دسته XInput ‏{0}</value></data>
+  <data name="ControllerTimingIntervals" xml:space="preserve"><value>میانه فاصله {0} ms · ‏jitter ‏{1} ms (میانگین انحراف از میانه) · 99% فاصله‌ها در {2} ms</value></data>
+  <data name="ControllerTimingSamples" xml:space="preserve"><value>{0} فاصله اندازه‌گیری شد · {1} گزارش که همراه دیگران رسیده بود کنار گذاشته شد</value></data>
+  <data name="ControllerReadStep" xml:space="preserve"><value>وضعیت دسته به‌طور میانگین هر {0} ms خوانده شد: تفاوت‌های کوچک‌تر دیده نمی‌شوند.</value></data>
+  <data name="ControllerAverageWait" xml:space="preserve"><value>برآورد: ورودی تازه به‌طور میانگین حدود {0} ms منتظر گزارش بعدی می‌ماند (نصف میانه فاصله). این محاسبه است، نه اندازه‌گیری.</value></data>
+  <data name="DualShockToolsNote" xml:space="preserve"><value>از DualShock 4، ‏DualSense یا DualSense Edge استفاده می‌کنید؟ DualShock Tools آن‌ها را آزمایش و کالیبره می‌کند. سایتی خارجی است که Chrome یا Edge ‏(WebHID) می‌خواهد. کالیبراسیون می‌تواند خود دسته را تغییر دهد: اول دستورالعمل سایت را بخوانید.</value></data>
+  <data name="DualShockToolsOpen" xml:space="preserve"><value>باز کردن DualShock Tools</value></data>
+  <data name="InputDevicesTitle" xml:space="preserve">
+    <value>دستگاه‌های ورودی</value>
+  </data>
+  <data name="NoInputDevices" xml:space="preserve">
+    <value>ماوس، صفحه‌کلید یا دسته‌ای پیدا نشد.</value>
+  </data>
+  <data name="InputMouse" xml:space="preserve">
+    <value>ماوس</value>
+  </data>
+  <data name="InputKeyboard" xml:space="preserve">
+    <value>صفحه‌کلید</value>
+  </data>
+  <data name="InputController" xml:space="preserve">
+    <value>دسته بازی</value>
+  </data>
+  <data name="NotUsb" xml:space="preserve">
+    <value>از طریق USB وصل نیست</value>
+  </data>
+  <data name="HubsNone" xml:space="preserve">
+    <value>مستقیم به کنترلر (بدون هاب خارجی)</value>
+  </data>
+  <data name="Hubs" xml:space="preserve">
+    <value>{0} هاب خارجی در مسیر</value>
+  </data>
+  <data name="HopController" xml:space="preserve">
+    <value>کنترلر USB</value>
+  </data>
+  <data name="HopHub" xml:space="preserve">
+    <value>هاب</value>
+  </data>
+  <data name="HopCpu" xml:space="preserve">
+    <value>پردازنده و چیپ‌ست</value>
+  </data>
+  <data name="ControllerMode" xml:space="preserve">
+    <value>کنترلر: {0}</value>
+  </data>
+  <data name="ControllerUnknown" xml:space="preserve">
+    <value>حالت کنترلر ناشناخته</value>
+  </data>
+  <data name="DeviceSuspendOn" xml:space="preserve">
+    <value>صرفه‌جویی برق مجاز</value>
+  </data>
+  <data name="DeviceSuspendOff" xml:space="preserve">
+    <value>صرفه‌جویی برق خاموش</value>
+  </data>
+  <data name="DeviceSuspendDisable" xml:space="preserve">
+    <value>خاموش کردن صرفه‌جویی برق</value>
+  </data>
+  <data name="ReconnectNote" xml:space="preserve">
+    <value>انجام شد. برای اعمال تغییر، دستگاه را جدا و دوباره وصل کنید یا رایانه را دوباره راه‌اندازی کنید.</value>
+  </data>
+  <data name="ChecksDescription" xml:space="preserve">
+    <value>توییک‌های رایج آسیب‌زننده به پایداری، امنیت یا ورودی را جست‌وجو می‌کند (فهرست RepairBadTweaks) و پیش‌فرض Windows را برمی‌گرداند. تعمیرهای رجیستری پشتیبان نگه می‌دارند و قابل واگردند.</value>
+  </data>
+  <data name="ChecksScan" xml:space="preserve">
+    <value>بررسی</value>
+  </data>
+  <data name="ChecksScanElevatedHint" xml:space="preserve">
+    <value>تنظیمات تایمر بوت را هم می‌خواند که به دسترسی مدیر نیاز دارد.</value>
+  </data>
+  <data name="ChecksSummary" xml:space="preserve">
+    <value>{0} بررسی، {1} مورد برای رفع.</value>
+  </data>
+  <data name="ChecksManagedNote" xml:space="preserve">
+    <value>‏Win32PrioritySeparation، ‏Prefetch و SysMain در «توییک‌های رجیستری» مدیریت می‌شوند که TweakHub پشتیبانشان را آنجا نگه می‌دارد.</value>
+  </data>
+  <data name="Repair" xml:space="preserve">
+    <value>بازیابی پیش‌فرض</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>واگرد</value>
+  </data>
+  <data name="RepairConfirmTitle" xml:space="preserve">
+    <value>پیش‌فرض Windows بازیابی شود؟</value>
+  </data>
+  <data name="RepairConfirmMessage" xml:space="preserve">
+    <value>{0} به پیش‌فرض Windows برمی‌گردد.</value>
+  </data>
+  <data name="RepairNoUndo" xml:space="preserve">
+    <value>این تعمیر یک فرمان Windows اجرا می‌کند و از TweakHub قابل واگرد نیست.</value>
+  </data>
+  <data name="RepairVerifyFailed" xml:space="preserve">
+    <value>تغییر رجیستری تأیید نشد.</value>
+  </data>
+  <data name="CheckStatusOk" xml:space="preserve">
+    <value>پیش‌فرض</value>
+  </data>
+  <data name="CheckStatusFlagged" xml:space="preserve">
+    <value>تغییرداده‌شده با توییک</value>
+  </data>
+  <data name="CheckStatusNeedsAdministrator" xml:space="preserve">
+    <value>برای خواندن، به‌عنوان مدیر بررسی کنید</value>
+  </data>
+  <data name="CategoryHealthy" xml:space="preserve">
+    <value>در حال کار</value>
+  </data>
+  <data name="CategoryHealthyHint" xml:space="preserve">
+    <value>حاضر و بدون مشکل Plug and Play. این میزان استفاده از آن را نمی‌سنجد.</value>
+  </data>
+  <data name="CategoryNotPresent" xml:space="preserve">
+    <value>حاضر نیست</value>
+  </data>
+  <data name="CategoryNotPresentHint" xml:space="preserve">
+    <value>‏Windows به یاد دارد اما اکنون وصل نیست (معمولاً کد 45): مثلاً درگاه USB، نمایشگر یا دستگاه مجازی قدیمی. خرابی یا مشکل تأخیر نیست؛ غیرفعال کردنش سودی ندارد.</value>
+  </data>
+  <data name="CategoryDisabled" xml:space="preserve">
+    <value>غیرفعال</value>
+  </data>
+  <data name="CategoryDisabledHint" xml:space="preserve">
+    <value>در Device Manager غیرفعال است (کد مشکل 22).</value>
+  </data>
+  <data name="CategoryProblem" xml:space="preserve">
+    <value>دارای مشکل</value>
+  </data>
+  <data name="CategoryProblemHint" xml:space="preserve">
+    <value>‏Windows برای این دستگاه خطا گزارش می‌کند: به‌جای غیرفعال کردن، درایور را عیب‌یابی کنید.</value>
+  </data>
+  <data name="CategoryIdleBus" xml:space="preserve">
+    <value>گذرگاه بدون فرزند</value>
+  </data>
+  <data name="CategoryIdleBusHint" xml:space="preserve">
+    <value>گذرگاه یا شمارنده‌ای که اکنون دستگاهی به آن وصل نیست؛ ممکن است هنگام ظاهر شدن دستگاهی لازم شود.</value>
+  </data>
+  <data name="AdviceCommon" xml:space="preserve">
+    <value>معمولاً غیرفعال کردنش امن است</value>
+  </data>
+  <data name="AdviceSituational" xml:space="preserve">
+    <value>به آنچه استفاده می‌کنید بستگی دارد</value>
+  </data>
+  <data name="AdviceAvoid" xml:space="preserve">
+    <value>فعال بماند</value>
+  </data>
+  <data name="RuleHpet" xml:space="preserve">
+    <value>تایمر رویداد با دقت بالا: اغلب در راهنماهای تأخیر غیرفعال می‌شود، اما Windows امروزی خودش تایمرهایش را انتخاب می‌کند و خاموش کردنش سود قابل اتکایی ندارد.</value>
+  </data>
+  <data name="RuleHpetBreaks" xml:space="preserve">
+    <value>برخی بازی‌ها، ابزارها و درایورهای قدیمی که انتظارش را دارند؛ زمان‌بندی ممکن است ناپایدارتر شود.</value>
+  </data>
+  <data name="RuleSmBus" xml:space="preserve">
+    <value>کنترلر SMBus: تراشه‌های حافظه و حسگر روی مادربرد را می‌خواند.</value>
+  </data>
+  <data name="RuleSmBusBreaks" xml:space="preserve">
+    <value>پایش سخت‌افزار، اطلاعات RAM، نورپردازی RGB و ابزارهای کنترل فن.</value>
+  </data>
+  <data name="RuleKernelDebug" xml:space="preserve">
+    <value>کارت شبکه‌ای که فقط برای اشکال‌زدایی هسته از راه شبکه استفاده می‌شود.</value>
+  </data>
+  <data name="RuleKernelDebugBreaks" xml:space="preserve">
+    <value>اشکال‌زدایی هسته از راه شبکه (فقط توسعه‌دهندگان).</value>
+  </data>
+  <data name="RuleSystemSpeaker" xml:space="preserve">
+    <value>بوق‌زن مادربرد برای بوق‌های سیستمی قدیمی.</value>
+  </data>
+  <data name="RuleSystemSpeakerBreaks" xml:space="preserve">
+    <value>فقط بوق مادربرد.</value>
+  </data>
+  <data name="RuleWanMiniport" xml:space="preserve">
+    <value>پروتکل‌های داخلی VPN و شماره‌گیری (IKEv2، ‏L2TP، ‏PPTP، ‏SSTP، ‏PPPoE).</value>
+  </data>
+  <data name="RuleWanMiniportBreaks" xml:space="preserve">
+    <value>اتصال‌های VPN ویندوز، اینترنت PPPoE و برخی کلاینت‌های VPN شخص ثالث.</value>
+  </data>
+  <data name="RuleRdpBus" xml:space="preserve">
+    <value>دستگاه‌های محلی را به نشست‌های Remote Desktop هدایت می‌کند.</value>
+  </data>
+  <data name="RuleRdpBusBreaks" xml:space="preserve">
+    <value>چاپگرها، درایوها و دستگاه‌های USB درون نشست‌های Remote Desktop.</value>
+  </data>
+  <data name="RuleVirtualDrive" xml:space="preserve">
+    <value>دیسک‌های مجازی‌ای را می‌سازد که Windows از فایل‌های VHD و VHDX سوار می‌کند.</value>
+  </data>
+  <data name="RuleVirtualDriveBreaks" xml:space="preserve">
+    <value>سوار کردن دیسک‌های مجازی (VHD/VHDX) و ابزارهای وابسته به آن‌ها.</value>
+  </data>
+  <data name="RuleNdisVirtual" xml:space="preserve">
+    <value>کارت‌های شبکه مجازی برای VPN و ابزارهای مجازی‌سازی می‌سازد.</value>
+  </data>
+  <data name="RuleNdisVirtualBreaks" xml:space="preserve">
+    <value>برخی کلاینت‌های VPN و شبکه ماشین مجازی.</value>
+  </data>
+  <data name="RuleUmBus" xml:space="preserve">
+    <value>گذرگاه درایورهای حالت کاربر.</value>
+  </data>
+  <data name="RuleUmBusBreaks" xml:space="preserve">
+    <value>برخی حسگرها، دستگاه‌های قابل‌حمل، چاپگرها و هدست‌های واقعیت ترکیبی.</value>
+  </data>
+  <data name="RuleCompositeBus" xml:space="preserve">
+    <value>گذرگاهی که Windows برای ساخت دستگاه‌های ترکیبی استفاده می‌کند.</value>
+  </data>
+  <data name="RuleCompositeBusBreaks" xml:space="preserve">
+    <value>برخی کارت‌های بی‌سیم، دستگاه‌های Bluetooth LE و داک استیشن‌ها.</value>
+  </data>
+  <data name="RuleHyperV" xml:space="preserve">
+    <value>زیرساخت مجازی‌سازی Hyper-V.</value>
+  </data>
+  <data name="RuleHyperVBreaks" xml:space="preserve">
+    <value>‏Hyper-V، ‏WSL 2، ‏Windows Sandbox، ‏Docker Desktop و امنیت مبتنی بر مجازی‌سازی.</value>
+  </data>
+  <data name="RuleWifiDirect" xml:space="preserve">
+    <value>کارت مجازی برای اتصال‌های Wi-Fi Direct.</value>
+  </data>
+  <data name="RuleWifiDirectBreaks" xml:space="preserve">
+    <value>نقطه اتصال همراه، نمایشگر بی‌سیم (Miracast) و اشتراک با اطراف از طریق Wi-Fi.</value>
+  </data>
+  <data name="RuleTeredo" xml:space="preserve">
+    <value>کارت‌های تونل‌زنی IPv6 ‏(Teredo، ‏ISATAP).</value>
+  </data>
+  <data name="RuleTeredoBreaks" xml:space="preserve">
+    <value>گپ گروهی و بازی چندنفره شبکه Xbox در برخی شبکه‌ها، و پیکربندی‌های قدیمی IPv6.</value>
+  </data>
+  <data name="RuleVirtualPrinter" xml:space="preserve">
+    <value>صف چاپگر مجازی (PDF، ‏XPS، ‏Fax یا OneNote).</value>
+  </data>
+  <data name="RuleVirtualPrinterBreaks" xml:space="preserve">
+    <value>چاپ در آن چاپگر مجازی.</value>
+  </data>
+  <data name="CheckBcdTimers" xml:space="preserve">
+    <value>تایمرهای بوت تحمیلی (bcdedit)</value>
+  </data>
+  <data name="CheckBcdTimersExplain" xml:space="preserve">
+    <value>‏useplatformclock، ‏disabledynamictick، ‏useplatformtick و tscsyncpolicy برای اشکال‌زدایی‌اند؛ تحمیلشان معمولاً سربار تایمر را بیشتر می‌کند.</value>
+  </data>
+  <data name="CheckMitigations" xml:space="preserve">
+    <value>کاهش‌دهنده‌های آسیب‌پذیری CPU</value>
+  </data>
+  <data name="CheckMitigationsExplain" xml:space="preserve">
+    <value>‏FeatureSettingsOverride محافظت‌های Spectre و Meltdown را خاموش می‌کند. افزایش سرعت در CPUهای امروزی ناچیز است و رایانه قابل بهره‌برداری می‌شود.</value>
+  </data>
+  <data name="CheckAutoTuning" xml:space="preserve">
+    <value>تنظیم خودکار پنجره دریافت TCP</value>
+  </data>
+  <data name="CheckAutoTuningExplain" xml:space="preserve">
+    <value>محدود کردن تنظیم خودکار سرعت دانلود را در اتصال‌های پرسرعت محدود می‌کند و ping را کم نمی‌کند.</value>
+  </data>
+  <data name="CheckSvcHostSplit" xml:space="preserve">
+    <value>گروه‌بندی میزبان سرویس</value>
+  </data>
+  <data name="CheckSvcHostSplitExplain" xml:space="preserve">
+    <value>بالا بردن SvcHostSplitThresholdInKB فقط فرایندها را در Task Manager پنهان می‌کند؛ میزبان‌های سرویس جداگانه پایدارترند.</value>
+  </data>
+  <data name="CheckThreadDpc" xml:space="preserve">
+    <value>‏Threaded DPC</value>
+  </data>
+  <data name="CheckThreadDpcExplain" xml:space="preserve">
+    <value>‏ThreadDpcEnable=0 همه فراخوانی‌های رویه معوق را وادار به اجرا با اولویت بالا می‌کند که می‌تواند تأخیر را بدتر کند.</value>
+  </data>
+  <data name="CheckErrorReporting" xml:space="preserve">
+    <value>گزارش خطای Windows</value>
+  </data>
+  <data name="CheckErrorReportingExplain" xml:space="preserve">
+    <value>غیرفعال کردنش گزارش‌های خرابی را که به عیب‌یابی کمک می‌کنند حذف می‌کند و عملکرد را بهتر نمی‌کند.</value>
+  </data>
+  <data name="CheckInputQueues" xml:space="preserve">
+    <value>اندازه صف ماوس و صفحه‌کلید</value>
+  </data>
+  <data name="CheckInputQueuesExplain" xml:space="preserve">
+    <value>کوچک کردن MouseDataQueueSize یا KeyboardDataQueueSize می‌تواند در فشار ورودی داده‌ها را از دست بدهد؛ تأخیر ورودی را کم نمی‌کند.</value>
+  </data>
+  <data name="CheckCsrssPriority" xml:space="preserve">
+    <value>اولویت csrss.exe</value>
+  </data>
+  <data name="CheckCsrssPriorityExplain" xml:space="preserve">
+    <value>‏csrss.exe فرایندی حیاتی از Windows است؛ تحمیل اولویت CPU یا I/O به آن سود قابل اندازه‌گیری ندارد و می‌تواند ناپایداری ایجاد کند.</value>
+  </data>
+  <data name="CheckMpo" xml:space="preserve">
+    <value>‏Multi-plane overlay غیرفعال</value>
+  </data>
+  <data name="CheckMpoExplain" xml:space="preserve">
+    <value>‏OverlayTestMode، ‏MPO را خاموش می‌کند. فقط اگر سوسو زدن GPU شما را برطرف می‌کند نگهش دارید؛ در غیر این صورت MPO تأخیر را در بازی‌های پنجره‌ای کم می‌کند.</value>
+  </data>
+  <data name="CheckMemoryManagement" xml:space="preserve">
+    <value>تنظیمات مدیر حافظه</value>
+  </data>
+  <data name="CheckMemoryManagementExplain" xml:space="preserve">
+    <value>‏DisablePagingExecutive، ‏LargeSystemCache، ‏IoPageLockLimit و CacheUnmapBehindLengthInMB مقادیر دوران سرورند که در دسکتاپ حافظه هدر می‌دهند.</value>
+  </data>
+  <data name="CheckRawMouseThrottle" xml:space="preserve">
+    <value>محدودکننده ورودی خام ماوس</value>
+  </data>
+  <data name="CheckRawMouseThrottleExplain" xml:space="preserve">
+    <value>مقادیر RawMouseThrottle فقط برای پنجره‌های پس‌زمینه مهم‌اند؛ تحمیلشان رفتار ماوس‌های با polling بالا را تغییر می‌دهد و در بازی سودی ندارد.</value>
+  </data>
+  <data name="CheckGlobalTimer" xml:space="preserve">
+    <value>درخواست‌های سراسری دقت تایمر</value>
+  </data>
+  <data name="CheckGlobalTimerExplain" xml:space="preserve">
+    <value>همه فرایندها را وادار می‌کند دقیق‌ترین تایمر درخواستی هر برنامه را به اشتراک بگذارند، مانند Windows 10. مصرف برق را بالا می‌برد؛ فقط اگر بازی قدیمی خاصی لازم دارد نگهش دارید.</value>
+  </data>
+  <data name="CheckProcessorStateRange" xml:space="preserve">
+    <value>حداقل وضعیت پردازنده قفل شده</value>
+  </data>
+  <data name="CheckProcessorStateRangeExplain" xml:space="preserve">
+    <value>یک ابزار توییک بیشترین مقداری را که Windows برای «حداقل وضعیت پردازنده» اجازه می‌دهد پایین آورده (معمولاً 100%). تنظیم در آن مقدار گیر کرده، ویرایشگر طرح برق نمی‌تواند بالاترش ببرد و توییک CPU throttling ممکن است ناموفق شود. تعمیر، حد 100% ویندوز را برمی‌گرداند.</value>
+  </data>
+  <data name="ScriptsTitle" xml:space="preserve">
+    <value>اسکریپت‌های Marius Heier</value>
+  </data>
+  <data name="ScriptsDescription" xml:space="preserve">
+    <value>ابزارهای تعاملی نویسنده، دقیقاً همان‌طور که خودش مستند کرده اجرا می‌شوند: TweakHub یک پنجره PowerShell مدیر باز می‌کند که اسکریپت را از tools.mariusheier.com دانلود و اجرا می‌کند. TweakHub کار اسکریپت را بررسی یا تغییر نمی‌دهد.</value>
+  </data>
+  <data name="ScriptCpuDirect" xml:space="preserve">
+    <value>هر دستگاه USB را به کنترلر و CPU آن نگاشت می‌کند، سپس پیشنهاد فعال کردن MSI و خاموش کردن صرفه‌جویی برق USB می‌دهد.</value>
+  </data>
+  <data name="ScriptDeepPoll" xml:space="preserve">
+    <value>نرخ polling واقعی و jitter ماوس و دسته بازی را با ردیابی هسته اندازه می‌گیرد.</value>
+  </data>
+  <data name="ScriptDeepLog" xml:space="preserve">
+    <value>30 ثانیه از ورودی دسته را ضبط می‌کند؛ پیش از هر بارگذاری فهرست می‌کند چه چیزی خواهد فرستاد.</value>
+  </data>
+  <data name="ScriptRig" xml:space="preserve">
+    <value>پیکربندی USB شما را با پروفایل‌های کاربران دیگر مقایسه می‌کند و می‌تواند پروفایل شما را ارسال کند.</value>
+  </data>
+  <data name="ScriptRun" xml:space="preserve">
+    <value>اجرا به‌عنوان مدیر</value>
+  </data>
+  <data name="ScriptPage" xml:space="preserve">
+    <value>باز کردن صفحه رسمی</value>
+  </data>
+  <data name="ScriptWarningTitle" xml:space="preserve">
+    <value>اسکریپت شخص ثالث</value>
+  </data>
+  <data name="ScriptWarningMessage" xml:space="preserve">
+    <value>{0} ساخته {2} است، نه TweakHub. TweakHub این نسخه را یک بار از سایت نویسنده دانلود کرده، همان فایلی که فرمان یک‌خطی نویسنده اجرا می‌کند:
+
+{1}
+
+SHA-256: ‏{3}
+
+اگر ادامه دهید، پس از درخواست UAC با دسترسی مدیر اجرا می‌شود و فقط تا وقتی فایل با این هش مطابقت دارد. TweakHub نمی‌تواند کار اسکریپت را بررسی کند و هش فقط این اسکریپت اصلی را پوشش می‌دهد: هر چه هنگام اجرا دانلود کند بررسی نمی‌شود. اگر مطمئن نیستید اول آن را در صفحه رسمی بخوانید. هر بار که نویسنده {0} را تغییر دهد این هشدار دوباره نمایش داده می‌شود.</value>
+  </data>
+  <data name="LoadingInterrupts" xml:space="preserve">
+    <value>در حال خواندن تنظیمات وقفه…</value>
+  </data>
+  <data name="LoadingUsb" xml:space="preserve">
+    <value>در حال ردیابی دستگاه‌های USB تا CPU…</value>
+  </data>
+  <data name="LoadingChecks" xml:space="preserve">
+    <value>در حال بررسی توییک‌های آسیب‌زننده…</value>
+  </data>
+  <data name="TabLinks" xml:space="preserve">
+    <value>اتصال‌ها</value>
+  </data>
+  <data name="LinksDescription" xml:space="preserve">
+    <value>بررسی می‌کند GPU، درایوهای NVMe، کارت‌های PCIe و دستگاه‌های USB با پهنا و سرعت کامل کار می‌کنند یا نه و چه چیزی از چیپ‌ست عبور می‌کند. فقط خواندنی: دستگاهی را به اسلات یا درگاه دیگری ببرید و دوباره «اسکن» را بزنید.</value>
+  </data>
+  <data name="LoadingLinks" xml:space="preserve">
+    <value>در حال خواندن پیوندهای PCIe…</value>
+  </data>
+  <data name="PlatformTitle" xml:space="preserve">
+    <value>پلتفرم</value>
+  </data>
+  <data name="BoardLabel" xml:space="preserve">
+    <value>مادربرد</value>
+  </data>
+  <data name="CpuLabel" xml:space="preserve">
+    <value>پردازنده</value>
+  </data>
+  <data name="ChipsetLabel" xml:space="preserve">
+    <value>چیپ‌ست</value>
+  </data>
+  <data name="UplinkLabel" xml:space="preserve">
+    <value>پیوند CPU–چیپ‌ست</value>
+  </data>
+  <data name="LinksTitle" xml:space="preserve">
+    <value>دستگاه‌های PCIe</value>
+  </data>
+  <data name="NoLinkDevices" xml:space="preserve">
+    <value>دستگاه PCIe دارای اطلاعات پیوند پیدا نشد.</value>
+  </data>
+  <data name="LinkKindGpu" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="LinkKindNvme" xml:space="preserve">
+    <value>NVMe SSD</value>
+  </data>
+  <data name="LinkKindNetwork" xml:space="preserve">
+    <value>شبکه</value>
+  </data>
+  <data name="LinkKindOther" xml:space="preserve">
+    <value>دستگاه PCIe</value>
+  </data>
+  <data name="LinkStatusOk" xml:space="preserve">
+    <value>تأیید</value>
+  </data>
+  <data name="LinkStatusCheck" xml:space="preserve">
+    <value>بررسی</value>
+  </data>
+  <data name="LinkStatusBad" xml:space="preserve">
+    <value>کاهش عملکرد</value>
+  </data>
+  <data name="LinkStatusUnknown" xml:space="preserve">
+    <value>قابل خواندن نیست</value>
+  </data>
+  <data name="AttachCpu" xml:space="preserve">
+    <value>وصل به CPU</value>
+  </data>
+  <data name="AttachChipset" xml:space="preserve">
+    <value>وصل به چیپ‌ست</value>
+  </data>
+  <data name="AttachUnknown" xml:space="preserve">
+    <value>نوع اتصال مشخص نشد</value>
+  </data>
+  <data name="RootPort" xml:space="preserve">
+    <value>‏root port ‏{0}</value>
+  </data>
+  <data name="LinkOk" xml:space="preserve">
+    <value>با همه lane‌ها و سرعت کامل پشتیبانی‌شده کار می‌کند.</value>
+  </data>
+  <data name="LinkOkChipset" xml:space="preserve">
+    <value>با همه lane‌ها و سرعت کامل کار می‌کند. از چیپ‌ست می‌گذرد که یک پیوند به CPU را با USB، ‏SATA و دستگاه‌های دیگرش مشترک دارد.</value>
+  </data>
+  <data name="LinkLanesMissing" xml:space="preserve">
+    <value>با x{0} به‌جای x{1} کار می‌کند. معمولاً اسلات باریک‌تر است یا M.2 یا اسلات نزدیکی lane‌هایش را مشترک دارد: جدول اشتراک lane در دفترچه مادربرد را ببینید، یا دستگاه را به اسلات تمام‌پهنا ببرید.</value>
+  </data>
+  <data name="LinkGpuOnChipset" xml:space="preserve">
+    <value>‏GPU از چیپ‌ست می‌گذرد و پیوندش به CPU را با USB، ‏SATA و درایوهای دیگر مشترک دارد. آن را به اسلات اصلی x16، نزدیک‌ترین به CPU، ببرید.</value>
+  </data>
+  <data name="LinkGpuGenLower" xml:space="preserve">
+    <value>پیوند با PCIe {0} به‌جای {1}. ‏GPU‌ها در بیکاری آن را پایین می‌آورند: بازی یا برنامه سه‌بعدی باز کنید و «اسکن» را بزنید. اگر همان ماند، اسلات یا CPU به PCIe {0} محدود است.</value>
+  </data>
+  <data name="LinkGenLower" xml:space="preserve">
+    <value>پیوند با PCIe {0} به‌جای {1}: اسلات کندتر از دستگاه است. اگر مادربرد اسلات PCIe {1} خالی دارد، دستگاه را آنجا ببرید.</value>
+  </data>
+  <data name="LinkHidden" xml:space="preserve">
+    <value>این کارت سوئیچ PCIe داخلی دارد: Windows فقط پیوند داخلی را می‌بیند و پیوند واقعی بدون داده‌های درایور GPU خوانده نمی‌شود.</value>
+  </data>
+  <data name="LinkChipsetUnknown" xml:space="preserve">
+    <value>چیپ‌ست شناخته نشد: پهنای باند مشترک قابل محاسبه نیست.</value>
+  </data>
+  <data name="LinkChipsetIdle" xml:space="preserve">
+    <value>هیچ دستگاه پرسرعتی از چیپ‌ست نمی‌گذرد.</value>
+  </data>
+  <data name="LinkChipsetOk" xml:space="preserve">
+    <value>دستگاه‌های پرسرعت روی چیپ‌ست: {0}، تا {1:0.#} GB/s. پیوند {3} ‏({2:0.#} GB/s) کافی است.</value>
+  </data>
+  <data name="LinkChipsetShared" xml:space="preserve">
+    <value>دستگاه‌های پرسرعت روی چیپ‌ست: {0}، مجموعاً تا {1:0.#} GB/s، بیش از پیوند {3} به CPU ‏({2:0.#} GB/s). استفاده هم‌زمان، مثلاً کپی بین دو SSD، پهنای باند را تقسیم می‌کند. این پهنای باند نظری است، نه ترافیک اندازه‌گیری‌شده.</value>
+  </data>
+  <data name="UsbTitle" xml:space="preserve">
+    <value>دستگاه‌های USB</value>
+  </data>
+  <data name="UsbKindHub" xml:space="preserve">
+    <value>هاب</value>
+  </data>
+  <data name="UsbKindStorage" xml:space="preserve">
+    <value>ذخیره‌سازی</value>
+  </data>
+  <data name="UsbKindVideo" xml:space="preserve">
+    <value>دوربین</value>
+  </data>
+  <data name="UsbKindInput" xml:space="preserve">
+    <value>ورودی</value>
+  </data>
+  <data name="UsbKindAudio" xml:space="preserve">
+    <value>صدا</value>
+  </data>
+  <data name="UsbKindOther" xml:space="preserve">
+    <value>دستگاه USB</value>
+  </data>
+  <data name="LinkUsbSlowPort" xml:space="preserve">
+    <value>از USB 3 پشتیبانی می‌کند اما با USB 2 ‏(480 Mb/s) کار می‌کند. آن را با کابل USB 3 و بدون هاب USB 2 در میان به درگاه USB 3 (معمولاً آبی یا با نشان SS) وصل کنید و «اسکن» را بزنید.</value>
+  </data>
+  <data name="LinkUsbInputHub" xml:space="preserve">
+    <value>از {0} هاب می‌گذرد. برای ماوس یا صفحه‌کلید درگاه روی خود رایانه بهتر است: هاب را با دستگاه‌های دیگر شریک نمی‌شود.</value>
+  </data>
+  <data name="LinkUsbSharedHub" xml:space="preserve">
+    <value>با {0} یک هاب مشترک دارد: همه چیز پشت هاب از یک پیوند به رایانه می‌رود، پس استفاده هم‌زمان پهنای باند را تقسیم می‌کند. یکی را مستقیم به رایانه وصل کنید.</value>
+  </data>
+  <data name="LinkUsbOk" xml:space="preserve">
+    <value>با سرعت پشتیبانی‌شده کار می‌کند.</value>
+  </data>
+  <data name="LinkUsbUnknown" xml:space="preserve">
+    <value>هاب سرعت این درگاه را گزارش نکرد.</value>
+  </data>
+  <data name="SourceCpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="SourceChipset" xml:space="preserve">
+    <value>چیپ‌ست</value>
+  </data>
+  <data name="M2Label" xml:space="preserve">
+    <value>اسلات‌های M.2</value>
+  </data>
+  <data name="SlotsLabel" xml:space="preserve">
+    <value>اسلات‌های PCIe</value>
+  </data>
+  <data name="SharingLabel" xml:space="preserve">
+    <value>اشتراک lane</value>
+  </data>
+  <data name="SharingNone" xml:space="preserve">
+    <value>برای این اسلات‌ها هیچ</value>
+  </data>
+  <data name="SharingDisables" xml:space="preserve">
+    <value>{0} در حال استفاده: {1} غیرفعال</value>
+  </data>
+  <data name="SharingLanes" xml:space="preserve">
+    <value>{0} در حال استفاده: {1} با x{2} کار می‌کند</value>
+  </data>
+  <data name="BoardNotListed" xml:space="preserve">
+    <value>این مادربرد هنوز در فهرست TweakHub نیست: توصیه کلی می‌ماند.</value>
+  </data>
+  <data name="HintSharing" xml:space="preserve">
+    <value>روی این مادربرد: {0}.</value>
+  </data>
+  <data name="HintFasterM2" xml:space="preserve">
+    <value>اسلات‌های M.2 تا PCIe {0} روی این مادربرد: {1}.</value>
+  </data>
+  <data name="HintCpuM2" xml:space="preserve">
+    <value>اسلات‌های M.2 متصل به CPU روی این مادربرد: {0}. دست‌کم یکی خالی به نظر می‌رسد: بهترین جا برای درایو سیستم یا بازی است.</value>
+  </data>
+  <data name="HintSlotGen" xml:space="preserve">
+    <value>اسلات اصلی این مادربرد ({0}) تا PCIe {1} کار می‌کند.</value>
+  </data>
+  <data name="LinkSlotLimit" xml:space="preserve">
+    <value>اسلات تا PCIe {0} کار می‌کند: دستگاه در بیشترین حد مجاز این مادربرد است.</value>
+  </data>
+  <data name="LinkSlotLanes" xml:space="preserve">
+    <value>این مادربرد اسلات M.2 را با x{0} lane سیم‌کشی کرده: درایو با آنچه اسلات ارائه می‌دهد کار می‌کند، نه سرعت کامل خود.</value>
+  </data>
+  <data name="HintWiderM2" xml:space="preserve">
+    <value>اسلات‌های M.2 با x{0} lane روی این مادربرد: {1}.</value>
+  </data>
+  <data name="AdviceUnknown" xml:space="preserve">
+    <value>ارزیابی نشده — فعال بماند</value>
+  </data>
+  <data name="RuleUnknown" xml:space="preserve">
+    <value>توصیه تأییدشده‌ای برای غیرفعال کردن این دستگاه نیست. دستگاه در حال کار یا گذرگاه بدون فرزند نشانه اتلاف وقت CPU نیست؛ مگر کارکردش را بدانید، فعال بماند.</value>
+  </data>
+  <data name="RuleUnknownBreaks" xml:space="preserve">
+    <value>دستگاه و همه قابلیت‌های وابسته. اثر دقیق ناشناخته است؛ اول درایور و دستگاه‌های متصلش را بررسی کنید.</value>
+  </data>
+  <data name="RuleUsbHub" xml:space="preserve">
+    <value>هاب USB، از جمله هاب‌های داخلی مادربرد. فعال بماند: اتصال USB داخلی ممکن است RGB، کنترلر فن، Bluetooth یا درگاه‌های کیس را تغذیه کند.</value>
+  </data>
+  <data name="RuleUsbHubBreaks" xml:space="preserve">
+    <value>همه دستگاه‌های زیر این هاب، احتمالاً شامل ماوس/صفحه‌کلید، کنترل نورپردازی، کنترل خنک‌کننده یا قطعات داخلی. برای کاهش تأخیر غیرفعال نکنید.</value>
+  </data>
+  <data name="LinkUsbHub" xml:space="preserve">
+    <value>هاب USB (احتمالاً داخلی). هاب‌های USB 3 یک همتای USB 2 هم نشان می‌دهند: 480 Mb/s به‌تنهایی اتصال کند را ثابت نمی‌کند. نام هاب دستگاه‌های RGB/فن پایین‌دست را مشخص نمی‌کند.</value>
+  </data>
+  <data name="CheckPreviewReads" xml:space="preserve">
+    <value>می‌خواند</value>
+  </data>
+  <data name="CheckPreviewRepair" xml:space="preserve">
+    <value>تعمیر اجرا می‌کند</value>
+  </data>
+  <data name="CheckPreviewTooltip" xml:space="preserve">
+    <value>نمایش آنچه این بررسی می‌خواند و «تعمیر» تغییر می‌دهد</value>
+  </data>
+  <data name="DisableUnused" xml:space="preserve">
+    <value>غیرفعال کردن موارد بی‌استفاده</value>
+  </data>
+  <data name="DisableUnusedHint" xml:space="preserve">
+    <value>دستگاه‌هایی را که این رایانه استفاده نمی‌کند پیدا و موارد علامت‌خورده را با یک درخواست مدیر غیرفعال می‌کند. «فعال کردن دوباره همه» آن‌ها را روشن می‌کند.</value>
+  </data>
+  <data name="UnusedNone" xml:space="preserve">
+    <value>دستگاه بی‌استفاده‌ای پیدا نشد: چیزی برای غیرفعال کردن نیست.</value>
+  </data>
+  <data name="UnusedMessage" xml:space="preserve">
+    <value>این دستگاه‌ها در این رایانه استفاده نمی‌شوند. علامت هر کدام را که می‌خواهید نگه دارید بردارید. هر زمان با «فعال کردن دوباره همه» قابل روشن شدن‌اند. کارت‌های شبکه علامت نخورده‌اند: فقط اگر هرگز استفاده نمی‌کنید علامت بزنید (مثلاً Wi-Fi در رایانه رومیزی که همیشه با کابل است).</value>
+  </data>
+  <data name="UnusedFailed" xml:space="preserve">
+    <value>این دستگاه‌ها غیرفعال نشدند:
+{0}</value>
+  </data>
+  <data name="UnusedAlways" xml:space="preserve">
+    <value>در رایانه معمولی هرگز لازم نیست</value>
+  </data>
+  <data name="UnusedTunnel" xml:space="preserve">
+    <value>تونل قدیمی IPv6، به‌ندرت استفاده می‌شود</value>
+  </data>
+  <data name="UnusedRemoteDesktop" xml:space="preserve">
+    <value>‏Remote Desktop خاموش است</value>
+  </data>
+  <data name="UnusedVpn" xml:space="preserve">
+    <value>هیچ اتصال VPN یا PPPoE ویندوز پیکربندی نشده است</value>
+  </data>
+  <data name="UnusedNic" xml:space="preserve">
+    <value>کارت شبکه بدون پیوند؛ کارت دیگری وصل است</value>
+  </data>
+  <data name="UnusedNicSlower" xml:space="preserve"><value>وصل است، اما {0} سریع‌تر است: با دو اتصال فعال، Windows ممکن است بازی‌ها را از اتصال کندتر بفرستد.</value></data>
+  <data name="UnusedGpuAudio" xml:space="preserve"><value>صدای HDMI/DisplayPort کارت گرافیک، دستگاه پیش‌فرض پخش یا ضبط شما نیست. اگر از بلندگوی نمایشگر استفاده می‌کنید نگهش دارید.</value></data>
+  <data name="UnusedOnboardAudio" xml:space="preserve"><value>کارت صدای داخلی که دستگاه پیش‌فرض پخش یا ضبط شما نیست. اگر چیزی به جک‌های صدای رایانه وصل می‌کنید نگهش دارید.</value></data>
+  <data name="TabDrivers" xml:space="preserve">
+    <value>درایورها</value>
+  </data>
+  <data name="DriversTitle" xml:space="preserve">
+    <value>نسخه‌های قدیمی درایور</value>
+  </data>
+  <data name="DriversDescription" xml:space="preserve">
+    <value>بسته‌های درایور شخص ثالث قدیمی‌تری را پیدا می‌کند که نسخه تازه‌تری جایشان را گرفته و هیچ دستگاهی استفاده‌شان نمی‌کند. هر بسته پیش از حذف توسط Windows پشتیبان‌گیری می‌شود و پایین قابل بازیابی است. درایورهای در حال استفاده، VPN، ماشین مجازی و درایورهای پالایه هرگز پیشنهاد نمی‌شوند. اسکن به دسترسی مدیر نیاز دارد.</value>
+  </data>
+  <data name="DriversScan" xml:space="preserve">
+    <value>اسکن مخزن درایور</value>
+  </data>
+  <data name="DriversScanning" xml:space="preserve">
+    <value>در حال خواندن مخزن درایور…</value>
+  </data>
+  <data name="DriversScanned" xml:space="preserve">
+    <value>{0} بسته شخص ثالث، {1} نسخه قدیمی قابل حذف.</value>
+  </data>
+  <data name="DriversNone" xml:space="preserve">
+    <value>{0} بسته شخص ثالث: نسخه قدیمی‌ای برای حذف نیست.</value>
+  </data>
+  <data name="DriversRemove" xml:space="preserve">
+    <value>حذف نسخه‌های قدیمی</value>
+  </data>
+  <data name="DriversRemoveMessage" xml:space="preserve">
+    <value>علامت هر بسته‌ای را که می‌خواهید نگه دارید بردارید. ابتدا از هر کدام پشتیبان گرفته می‌شود؛ Windows بسته‌ای را که دستگاهی هنوز استفاده می‌کند حذف نمی‌کند.</value>
+  </data>
+  <data name="DriversRemoving" xml:space="preserve">
+    <value>در حال پشتیبان‌گیری و حذف…</value>
+  </data>
+  <data name="DriversRemoved" xml:space="preserve">
+    <value>{0} بسته حذف شد. پشتیبان‌هایشان پایین فهرست شده‌اند.</value>
+  </data>
+  <data name="DriversFailed" xml:space="preserve">
+    <value>این بسته‌ها نگه داشته شدند:
+{0}</value>
+  </data>
+  <data name="DriversBackups" xml:space="preserve">
+    <value>پشتیبان درایورهای حذف‌شده</value>
+  </data>
+  <data name="DriversNoBackups" xml:space="preserve">
+    <value>درایور حذف‌شده‌ای نیست.</value>
+  </data>
+  <data name="DriversRestore" xml:space="preserve">
+    <value>بازیابی</value>
+  </data>
+  <data name="DriversRestoreConfirm" xml:space="preserve">
+    <value>{0} دوباره به مخزن درایور Windows افزوده شود؟ پشتیبان پس از بازیابی حذف می‌شود.</value>
+  </data>
+  <data name="DriversColumnProvider" xml:space="preserve">
+    <value>ارائه‌دهنده</value>
+  </data>
+  <data name="DriversColumnVersion" xml:space="preserve">
+    <value>نسخه</value>
+  </data>
+  <data name="DriversColumnNewer" xml:space="preserve">
+    <value>نسخه تازه‌تر</value>
+  </data>
+  <data name="DriversColumnDate" xml:space="preserve">
+    <value>تاریخ</value>
+  </data>
+  <data name="UnusedVpnOtherUser" xml:space="preserve">
+    <value>شما اتصال VPN یا PPPoE ندارید، اما کاربر دیگری دارد ({0}): اگر استفاده می‌کنند روشن بماند</value>
+  </data>
+  <data name="UnusedVpnUnchecked" xml:space="preserve">
+    <value>شما اتصال VPN یا PPPoE ندارید؛ اتصال‌های {0} بررسی نشد (برای خواندنشان TweakHub را به‌عنوان مدیر اجرا کنید)</value>
+  </data>
+  <data name="RemoveGhosts" xml:space="preserve">
+    <value>حذف دستگاه‌های شبح</value>
+  </data>
+  <data name="RemoveGhostsHint" xml:space="preserve">
+    <value>دستگاه‌هایی را حذف می‌کند که نصب‌اند اما دیگر وصل نیستند (با «حاضر نیست» نشان داده می‌شوند). به دستگاه‌های حاضر هرگز دست زده نمی‌شود.</value>
+  </data>
+  <data name="RemoveGhostsMessage" xml:space="preserve">
+    <value>{0} دستگاه نصب است اما وصل نیست. موارد علامت‌خورده از Windows حذف می‌شوند. دستگاه‌های اخیراً استفاده‌شده به‌طور پیش‌فرض پنهان‌اند و تا وقتی پنهان‌اند حذف نمی‌شوند. دستگاه‌های نرم‌افزاری (ROOT، ‏SWD، ‏SW، ‏UMB، ‏HTREE) فهرست می‌شوند اما علامت نمی‌خورند: برخی عمداً پنهان و هنوز لازم‌اند.
+
+حذف از TweakHub قابل واگرد نیست. دستگاه حذف‌شده فقط وقتی برمی‌گردد که Windows دوباره آن را شناسایی کند، مثلاً هنگام اتصال دوباره؛ تنظیماتش (مانند درگاه COM ثابت یا تنظیمات شبکه) ممکن است از دست برود.</value>
+  </data>
+  <data name="RemoveGhostsDone" xml:space="preserve">
+    <value>{0} از {1} دستگاه حذف شد.</value>
+  </data>
+  <data name="RemoveGhostsNotRemoved" xml:space="preserve">
+    <value>حذف نشده (دوباره وصل شده یا Windows نپذیرفت):
+{0}</value>
+  </data>
+  <data name="RemoveGhostsNone" xml:space="preserve">
+    <value>دستگاهی نصب‌شده و قطع‌شده وجود ندارد.</value>
+  </data>
+  <data name="RemoveGhostsConfirm" xml:space="preserve">
+    <value>{0} دستگاه از Windows حذف شود؟ از TweakHub قابل واگرد نیست.</value>
+  </data>
+  <data name="GhostHideRecent" xml:space="preserve">
+    <value>پنهان کردن دستگاه‌های استفاده‌شده در</value>
+  </data>
+  <data name="GhostHideRecentDays" xml:space="preserve">
+    <value>روز گذشته</value>
+  </data>
+  <data name="GhostLastUsedUnknown" xml:space="preserve">
+    <value>ناشناخته</value>
+  </data>
+  <data name="GhostLastUsedUnknownHint" xml:space="preserve">
+    <value>‏Windows تاریخی برای این دستگاه ثبت نکرده</value>
+  </data>
+  <data name="GhostColumnDevice" xml:space="preserve">
+    <value>دستگاه</value>
+  </data>
+  <data name="GhostColumnLastUsed" xml:space="preserve">
+    <value>آخرین استفاده</value>
+  </data>
+  <data name="GhostToday" xml:space="preserve">
+    <value>امروز</value>
+  </data>
+  <data name="GhostYesterday" xml:space="preserve">
+    <value>دیروز</value>
+  </data>
+  <data name="GhostDaysAgo" xml:space="preserve">
+    <value>{0} روز پیش</value>
+  </data>
+  <data name="GhostSelected" xml:space="preserve">
+    <value>{0} از {1} انتخاب شده</value>
+  </data>
+  <data name="GhostRemoveButton" xml:space="preserve">
+    <value>حذف {0}</value>
+  </data>
+  <data name="GhostUnnamed" xml:space="preserve">
+    <value>دستگاه بی‌نام</value>
+  </data>
+  <data name="GhostSelectAll" xml:space="preserve">
+    <value>انتخاب همه</value>
+  </data>
+  <data name="GhostSelectNone" xml:space="preserve">
+    <value>انتخاب هیچ‌کدام</value>
+  </data>
+  <data name="GhostColumnInstalled" xml:space="preserve">
+    <value>نصب‌شده</value>
+  </data>
+  <data name="MissingDrivers" xml:space="preserve"><value>درایورهای گم‌شده</value></data>
+  <data name="DriverOemHint" xml:space="preserve"><value>کد 28 نشان‌دهنده درایور گم‌شده است. برای فرم‌ویر، BIOS و درایورهای حیاتی بوت، از پشتیبانی مدل دقیق رایانه یا مادربردتان استفاده کنید.</value></data>
+  <data name="SearchWindowsDrivers" xml:space="preserve"><value>جست‌وجوی درایور در Windows Update</value></data>
+  <data name="WindowsCode" xml:space="preserve"><value>کد Windows</value></data>
+  <data name="NoDeviceProblems" xml:space="preserve"><value>مشکل دستگاهی پیدا نشد.</value></data>
+  <data name="DriverSearchFound" xml:space="preserve"><value>گزینه‌های مطابق دستگاه انتخاب‌شده</value></data>
+  <data name="DriverSearchNone" xml:space="preserve"><value>گزینه مطابقی برنگشت.</value></data>
+  <data name="DriverSearchUnavailable" xml:space="preserve"><value>جست‌وجوی درایور در دسترس نیست</value></data>
+  <data name="DriverSearchPolicy" xml:space="preserve"><value>دسترسی با سیاست Windows Update مسدود است</value></data>
+  <data name="BoosterExternal" xml:space="preserve"><value>سایت رسمی باز شود؟ این محصول خارجی پیشنهادهای تبلیغاتی دارد.</value></data>
+  <data name="DriverInventoryUnavailable" xml:space="preserve"><value>فهرست WinGet در دسترس نیست.</value></data>
+  <data name="DriverInstallUnverified" xml:space="preserve"><value>نصب قابل تأیید نبود.</value></data>
+  <data name="DriverOpenManually" xml:space="preserve"><value>{0} را از Start یا پوشه نصبش باز کنید. راه‌انداز ثبت‌شده یکتایی پیدا نشد.</value></data>
+  <data name="UsbTopologyTitle" xml:space="preserve"><value>توپولوژی USB</value></data>
+  <data name="UsbExport" xml:space="preserve"><value>صدور اطلاعات تشخیصی USB</value></data>
+  <data name="UsbControllerCountLabel" xml:space="preserve"><value>کنترلرهای USB ویندوز</value></data>
+  <data name="UsbTopologySummary" xml:space="preserve"><value>هر کادر یک کانکتور است: نیمه‌های USB 2 و USB 3 آن وقتی درایور هاب گزارش دهد به هم پیوسته‌اند. اتصال به CPU یا چیپ‌ست از داده‌های دستگاه PCI استنباط می‌شود؛ جایگاه‌ها همان اعلام مادربردند.</value></data>
+  <data name="UsbSelectionHint" xml:space="preserve"><value>برای دیدن سرعت توافق‌شده و وضعیت پیوند یک دستگاه انتخاب کنید.</value></data>
+  <data name="CompanionPorts" xml:space="preserve"><value>درگاه‌های {0} + {1}</value></data>
+  <data name="UsbDeclaredLocation" xml:space="preserve"><value>جایگاه اعلام‌شده توسط مادربرد: {0}</value></data>
+  <data name="UsbPortInternal" xml:space="preserve"><value>درگاه داخلی (کاربر نمی‌تواند وصل کند)</value></data>
+  <data name="UsbTypeC" xml:space="preserve"><value>کانکتور USB-C</value></data>
+  <data name="UsbPanelBack" xml:space="preserve"><value>پشت</value></data>
+  <data name="UsbPanelFront" xml:space="preserve"><value>جلو</value></data>
+  <data name="UsbPanelTop" xml:space="preserve"><value>بالا</value></data>
+  <data name="UsbPanelBottom" xml:space="preserve"><value>پایین</value></data>
+  <data name="UsbPanelLeft" xml:space="preserve"><value>چپ</value></data>
+  <data name="UsbPanelRight" xml:space="preserve"><value>راست</value></data>
+  <data name="UsbDeclaredPolling" xml:space="preserve"><value>نرخ polling اعلام‌شده: {0} Hz (فاصله {1} µs، از توصیف‌گرهای دستگاه، اندازه‌گیری‌نشده)</value></data>
+  <data name="UsbAudioVideo" xml:space="preserve"><value>دستگاه صدا/تصویر (بر پایه کلاس‌های دستگاه Windows)</value></data>
+  <data name="UsbMaxPower" xml:space="preserve"><value>بیشترین جریان درخواستی: {0} mA (اعلام دستگاه، نه مصرف آن)</value></data>
+  <data name="UsbRecommended" xml:space="preserve"><value>پیشنهادی</value></data>
+  <data name="UsbRecommendedReason" xml:space="preserve"><value>درگاه خالی پیشنهادی. {0}؛ {1} دستگاه صدا/تصویر روی همان کنترلر. پیوند استنباطی است: بهبود تأخیر وعده داده نمی‌شود.</value></data>
+  <data name="UsbTreeView" xml:space="preserve"><value>نمای درختی</value></data>
+  <data name="UsbAllPorts" xml:space="preserve"><value>نمایش همه درگاه‌ها</value></data>
+  <data name="UsbBehindHub" xml:space="preserve"><value>پشت یک هاب</value></data>
+  <data name="UsbInferredShort" xml:space="preserve"><value>{0} (استنباطی)</value></data>
+  <data name="UsbInternalShort" xml:space="preserve"><value>داخلی</value></data>
+  <data name="UsbLocationShort" xml:space="preserve"><value>{0} (اعلام‌شده)</value></data>
+  <data name="UsbPollingShort" xml:space="preserve"><value>{0} Hz اعلام‌شده</value></data>
+  <data name="UsbAudioVideoShort" xml:space="preserve"><value>صدا/تصویر</value></data>
+  <data name="UsbMaxPowerShort" xml:space="preserve"><value>حداکثر {0} mA</value></data>
+  <data name="UsbHighlightRecommended" xml:space="preserve"><value>برجسته کردن درگاه پیشنهادی</value></data>
+  <data name="LogicalPort" xml:space="preserve"><value>درگاه منطقی {0}</value></data>
+  <data name="EmptyPort" xml:space="preserve"><value>خالی</value></data>
+  <data name="UnknownUsbPath" xml:space="preserve"><value>والد در دسترس نیست</value></data>
+  <data name="UsbInferredAttachment" xml:space="preserve"><value>{0} (استنباط از داده‌های دستگاه PCI)</value></data>
+  <data name="UsbIdentify" xml:space="preserve"><value>شناسایی کانکتور</value></data>
+  <data name="UsbCancelIdentify" xml:space="preserve"><value>لغو شناسایی</value></data>
+  <data name="UsbConnectorName" xml:space="preserve"><value>نام کانکتور</value></data>
+  <data name="UsbConfirmConnector" xml:space="preserve"><value>تأیید کانکتور</value></data>
+  <data name="UsbForgetConnector" xml:space="preserve"><value>حذف نام</value></data>
+  <data name="UsbMappingHint" xml:space="preserve"><value>یک کانکتور فیزیکی را شناسایی کنید، یا درگاه منطقی‌ای را که قبلاً ردیابی کرده‌اید انتخاب کنید. USB 2 و USB 3 ممکن است درگاه‌های منطقی جدا نشان دهند.</value></data>
+  <data name="UsbConnectOne" xml:space="preserve"><value>یک دستگاه به کانکتور وصل کنید و منتظر اسکن بمانید، یا «اسکن» را بزنید. اگر چند درگاه تغییر کرد، دستگاه آزمایشی را جدا کنید و از نو شروع کنید.</value></data>
+  <data name="UsbConnectorDetected" xml:space="preserve"><value>{0} شناسایی شد · {1}. برای تأیید، کانکتور فیزیکی را نام‌گذاری کنید.</value></data>
+  <data name="UsbConnectorNameRequired" xml:space="preserve"><value>نام کانکتور را وارد کنید.</value></data>
+  <data name="UsbConnectorConfirmed" xml:space="preserve"><value>کانکتور در این رایانه ذخیره شد.</value></data>
+  <data name="UsbConnectorForgotten" xml:space="preserve"><value>نام کانکتور حذف شد.</value></data>
+  <data name="UsbPortError" xml:space="preserve"><value>خطای اتصال</value></data>
+  <data name="DriverProblemsTab" xml:space="preserve"><value>مشکلات دستگاه</value></data>
+  <data name="DriverStoreTab" xml:space="preserve"><value>مخزن درایور</value></data>
+  <data name="DriverHardwareIds" xml:space="preserve"><value>شناسه‌های سخت‌افزار</value></data>
+  <data name="DriverStatusColumn" xml:space="preserve"><value>وضعیت</value></data>
+  <data name="DriverOpenTool" xml:space="preserve"><value>باز کردن</value></data>
+  <data name="DriverInstallAndOpen" xml:space="preserve"><value>نصب و باز کردن</value></data>
+  <data name="PresetStandard" xml:space="preserve"><value>استاندارد</value></data>
+  <data name="PresetGaming" xml:space="preserve"><value>بازی</value></data>
+  <data name="PresetLabel" xml:space="preserve"><value>پیش‌تنظیم غیرفعال‌سازی</value></data>
+  <data name="PresetHint" xml:space="preserve"><value>«استاندارد» فقط دستگاه‌هایی را پیشنهاد می‌کند که آشکارا بی‌استفاده‌اند. «بازی» کارت‌های شبکه بدون کابل و قابلیت‌های صوتی استفاده‌نشده را هم پیشنهاد می‌کند.</value></data>
+  <data name="UndoLast" xml:space="preserve"><value>واگرد آخرین غیرفعال‌سازی</value></data>
+  <data name="UndoLastHint" xml:space="preserve"><value>آنچه آخرین اجرای «غیرفعال کردن موارد بی‌استفاده» خاموش کرده دوباره روشن می‌شود، حتی اگر نیمه‌کاره یا پیش از راه‌اندازی مجدد متوقف شده باشد.</value></data>
+  <data name="UndoLastConfirm" xml:space="preserve"><value>دستگاه‌هایی که آخرین غیرفعال‌سازی خاموش کرده دوباره فعال شوند؟</value></data>
+  <data name="PlanExcludedState" xml:space="preserve"><value>در وضعیت کاری نیست.</value></data>
+  <data name="PlanExcludedAvoid" xml:space="preserve"><value>غیرفعال کردنش توصیه نمی‌شود.</value></data>
+  <data name="PlanExcludedClass" xml:space="preserve"><value>کلاس دستگاه اصلی: هرگز پیشنهاد نمی‌شود.</value></data>
+  <data name="PlanExcludedProtected" xml:space="preserve"><value>ذخیره‌سازی، ورودی، اتصال شبکه یا صدای انتخاب‌شده به آن وابسته است.</value></data>
+  <data name="CautionRemoteSession" xml:space="preserve"><value>در نشست Remote Desktop هستید: غیرفعال کردن این می‌تواند آن را قطع کند.</value></data>
+  <data name="CautionNicBound" xml:space="preserve"><value>یک سوئیچ یا پل مجازی از این کارت استفاده می‌کند (Hyper-V، ماشین‌های مجازی).</value></data>
+  <data name="CautionCable" xml:space="preserve"><value>کابلی که بعداً وصل شود تا کارت را دوباره فعال نکنید کار نمی‌کند.</value></data>
+  <data name="PlanExcludedAudioDefault" xml:space="preserve"><value>یک پیش‌فرض فعال Windows از این دستگاه صوتی استفاده می‌کند. برای واجد شرایط شدن دستگاه، پیش‌فرض را در تنظیمات صدای Windows عوض کنید.</value></data>
+  <data name="OpenSoundSettings" xml:space="preserve"><value>باز کردن تنظیمات صدای Windows</value></data>
+  <data name="SoundEnhancementsHint" xml:space="preserve"><value>برای خاموش کردن بهبودهای صدا در صورت وجود، خروجی یا میکروفون خود را در تنظیمات صدای Windows انتخاب کنید. این می‌تواند بر حذف پژواک و کاهش نویز اثر بگذارد.</value></data>
+  <data name="AudioPairTitle" xml:space="preserve"><value>صدایی که نگه می‌دارید</value></data>
+  <data name="AudioPairMessage" xml:space="preserve"><value>دستگاه پخش و میکروفونی را که استفاده می‌کنید انتخاب کنید. قابلیت‌های صوتی که به هیچ‌کدام خدمت نمی‌کنند می‌توانند غیرفعال شوند.</value></data>
+  <data name="AudioPairOutput" xml:space="preserve"><value>پخش</value></data>
+  <data name="AudioPairMic" xml:space="preserve"><value>ضبط</value></data>
+  <data name="AudioPairNone" xml:space="preserve"><value>هیچ‌کدام</value></data>
+  <data name="AudioPairUnknown" xml:space="preserve"><value>‏Windows نتوانست دستگاه‌های صوتی را گزارش کند، پس به هیچ قابلیت صوتی دست زده نمی‌شود.</value></data>
+  <data name="AudioPairConfirm" xml:space="preserve"><value>تأیید</value></data>
+  <data name="AudioPairSkip" xml:space="preserve"><value>رد کردن صدا</value></data>
+  <data name="BusIntegrated" xml:space="preserve"><value>داخلی</value></data>
+  <data name="UnusedHeader" xml:space="preserve"><value>پیش‌تنظیم {0} · پخش: {1} · ضبط: {2}</value></data>
+  <data name="UnusedAudioSkipped" xml:space="preserve"><value>صدا رد شد: به هیچ قابلیت صوتی دست زده نمی‌شود.</value></data>
+  <data name="UnusedRecommended" xml:space="preserve"><value>پیشنهادی ({0})</value></data>
+  <data name="UnusedReview" xml:space="preserve"><value>برای بازبینی ({0})</value></data>
+  <data name="UnusedChangeAudio" xml:space="preserve"><value>تغییر صدا</value></data>
+  <data name="UnusedDisableSelected" xml:space="preserve"><value>غیرفعال کردن انتخاب‌شده‌ها ({0})</value></data>
+  <data name="OutcomeChanged" xml:space="preserve"><value>انجام شد ({0}):</value></data>
+  <data name="OutcomeRestart" xml:space="preserve"><value>انجام شد، راه‌اندازی مجدد لازم ({0}):</value></data>
+  <data name="OutcomeSkipped" xml:space="preserve"><value>رد شد ({0}):</value></data>
+  <data name="OutcomeFailed" xml:space="preserve"><value>ناموفق ({0}):</value></data>
+  <data name="OutcomeInterrupted" xml:space="preserve"><value>به آن نرسید، وضعیت ناشناخته ({0}):</value></data>
+  <data name="OutcomePending" xml:space="preserve"><value>وقتی دستگاه برگردد دوباره تلاش می‌شود ({0}):</value></data>
+  <data name="OutcomeAlready" xml:space="preserve"><value>از قبل غیرفعال</value></data>
+  <data name="OutcomeStateChanged" xml:space="preserve"><value>وضعیتش از زمان پیش‌نمایش تغییر کرده است</value></data>
+  <data name="OperationNotRun" xml:space="preserve"><value>چیزی تغییر نکرد: {0}</value></data>
+  <data name="RestartNotice" xml:space="preserve"><value>برای کامل شدن تغییر، Windows را دوباره راه‌اندازی کنید: {0}</value></data>
+  <data name="VerifyOk" xml:space="preserve"><value>پس از راه‌اندازی مجدد، آخرین تغییر دستگاه‌ها برقرار است.</value></data>
+  <data name="VerifyBad" xml:space="preserve"><value>پس از راه‌اندازی مجدد، این دستگاه‌ها مطابق انتظار نیستند: {0}</value></data>
+  <data name="CheckDiagnosticServices" xml:space="preserve"><value>سرویس‌های تشخیصی</value></data>
+  <data name="CheckDiagnosticServicesExplain" xml:space="preserve"><value>غیرفعال بودن سرویس‌های تشخیصی می‌تواند مانع عیب‌یابی مشکلات دستگاه یا شبکه توسط Windows شود.</value></data>
+  <data name="CheckSystemEventLogging" xml:space="preserve"><value>ثبت رویدادهای سیستم</value></data>
+  <data name="CheckSystemEventLoggingExplain" xml:space="preserve"><value>غیرفعال بودن نشست‌های ثبت رویداد می‌تواند در سوابق مورد استفاده برای تشخیص خرابی یا بررسی رخدادها خلأ ایجاد کند.</value></data>
+  <data name="InventoryStorage" xml:space="preserve"><value>درایو سیستم</value></data>
+  <data name="InventoryGraphics" xml:space="preserve"><value>گرافیک</value></data>
+  <data name="InventoryApps" xml:space="preserve"><value>برنامه‌های Windows</value></data>
+  <data name="InventoryRefresh" xml:space="preserve"><value>اسکن</value></data>
+  <data name="InventoryCompress" xml:space="preserve"><value>فشرده‌سازی Windows</value></data>
+  <data name="InventoryDecompress" xml:space="preserve"><value>خارج کردن Windows از فشرده‌سازی</value></data>
+  <data name="InventoryProvisioned" xml:space="preserve"><value>برنامه‌های آماده برای کاربران تازه</value></data>
+  <data name="InventorySelectedApp" xml:space="preserve"><value>باز کردن تنظیمات برنامه انتخاب‌شده</value></data>
+  <data name="InventoryCurrentUser" xml:space="preserve"><value>برنامه‌های کاربر فعلی</value></data>
+  <data name="InventoryReport" xml:space="preserve"><value>نتایج اسکن</value></data>
+  <data name="InventoryStorageDescription" xml:space="preserve"><value>‏CompactOS، فضای خالی، اعلان‌های TRIM و فضای رزروشده را در درایو Windows بررسی کنید. اسکن کامل به دسترسی مدیر نیاز دارد.</value></data>
+  <data name="InventoryGraphicsDescription" xml:space="preserve"><value>کارت‌های گرافیک شناسایی‌شده توسط Windows را ببینید. در تنظیمات گرافیک، برنامه‌ای را انتخاب کنید تا GPU آن را برگزینید یا بهینه‌سازی‌های حالت پنجره‌ای را تنظیم کنید.</value></data>
+  <data name="InventoryAppsDescription" xml:space="preserve"><value>برنامه‌های بسته‌بندی‌شده حساب خود را مدیریت کنید. برای انتخاب چند برنامه پشتیبانی‌شده Ctrl یا Shift را نگه دارید. برنامه‌های آماده‌شده جدا نشان داده می‌شوند.</value></data>
+  <data name="InventoryGraphicsSettings" xml:space="preserve"><value>باز کردن تنظیمات گرافیک Windows</value></data>
+  <data name="InventoryAppsSettings" xml:space="preserve"><value>باز کردن برنامه‌های نصب‌شده</value></data>
+  <data name="InventoryProvisionedHint" xml:space="preserve"><value>برای اسکن بسته‌های آماده برای حساب‌های تازه دکمه بالا را بزنید. این اسکن به دسترسی مدیر نیاز دارد.</value></data>
+  <data name="InventoryEmpty" xml:space="preserve"><value>موردی پیدا نشد.</value></data>
+  <data name="InventoryDiskSpace" xml:space="preserve"><value>{0}  ·  {1:N1} GiB خالی از {2:N1} GiB</value></data>
+  <data name="InventoryTrim" xml:space="preserve"><value>سیاست اعلان TRIM</value></data>
+  <data name="InventoryReserved" xml:space="preserve"><value>فضای ذخیره رزروشده</value></data>
+  <data name="InventoryCompressConfirm" xml:space="preserve"><value>‏CompactOS را روشن کنید تا با فشرده‌سازی فایل‌های سیستمی Windows فضا آزاد شود. این عملیات ممکن است زمان ببرد.</value></data>
+  <data name="InventoryDecompressConfirm" xml:space="preserve"><value>‏CompactOS را خاموش کنید تا فایل‌های سیستمی Windows از فشرده‌سازی خارج شوند. مطمئن شوید درایو سیستم فضای خالی کافی دارد.</value></data>
+  <data name="InventoryAppProtected" xml:space="preserve"><value>محافظت‌شده</value></data>
+  <data name="InventoryAppScope" xml:space="preserve"><value>حذف نصب در تنظیمات Windows بر این حساب اثر می‌گذارد. نصب دوباره به منبع بسته، مانند Microsoft Store یا سازمان شما، بستگی دارد.</value></data>
+  <data name="InventoryLoading" xml:space="preserve"><value>در حال خواندن پیکربندی Windows…</value></data>
+  <data name="InventoryAppReady" xml:space="preserve"><value>از حذف پشتیبانی می‌کند</value></data>
+  <data name="InventoryAppUseSettings" xml:space="preserve"><value>مدیریت در تنظیمات Windows</value></data>
+  <data name="InventoryAppLocalAvailable" xml:space="preserve"><value>نصب نشده · بازیابی محلی موجود است</value></data>
+  <data name="InventoryAppStoreAvailable" xml:space="preserve"><value>نصب نشده · Microsoft Store را ببینید</value></data>
+  <data name="InventoryAppRemove" xml:space="preserve"><value>حذف برنامه‌های انتخاب‌شده</value></data>
+  <data name="InventoryAppRemoveConfirm" xml:space="preserve"><value>این برنامه‌ها از {0} حذف شوند؟ داده‌های محلی برنامه ممکن است از دست برود.
+
+{1}</value></data>
+  <data name="InventoryAppRestore" xml:space="preserve"><value>بازیابی برنامه محلی</value></data>
+  <data name="InventoryAppStore" xml:space="preserve"><value>باز کردن در Microsoft Store</value></data>
+  <data name="InventoryAppRemoved" xml:space="preserve"><value>حذف شد</value></data>
+  <data name="InventoryAppRestored" xml:space="preserve"><value>بازیابی شد</value></data>
+  <data name="InventoryAppNotCompleted" xml:space="preserve"><value>تغییر کامل نشد</value></data>
+  <data name="InventoryAppImpactNews" xml:space="preserve"><value>دسترسی به برنامه MSN News و فیدهایش را از دست می‌دهید.</value></data>
+  <data name="InventoryAppImpactWeather" xml:space="preserve"><value>پیش‌بینی هوا و مکان‌های ذخیره‌شده در برنامه MSN Weather را از دست می‌دهید.</value></data>
+  <data name="InventoryAppImpactSolitaire" xml:space="preserve"><value>دسترسی به بازی‌ها و چالش‌های این مجموعه را از دست می‌دهید.</value></data>
+  <data name="InventoryAppImpactFeedback" xml:space="preserve"><value>برنامه ارسال و پیگیری بازخورد Windows را از دست می‌دهید.</value></data>
+  <data name="InventoryAppReinstallHint" xml:space="preserve"><value>می‌توانید این برنامه‌ها را از طریق فهرست برنامه‌های TweakHub از Microsoft Store دوباره نصب کنید.</value></data>
+</root>

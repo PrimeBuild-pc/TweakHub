@@ -1,0 +1,101 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="DisablePowerThrottlingName" xml:space="preserve"><value>Nonaktifkan Power Throttling global</value></data>
+  <data name="DisablePowerThrottlingDescription" xml:space="preserve"><value>Mematikan Windows Power Throttling untuk aplikasi latar belakang. Terpisah dari status CPU minimum rencana daya; tidak mematikan perlindungan termal. Opsional, tidak disarankan otomatis: dapat menaikkan konsumsi daya dan suhu, tanpa jaminan manfaat di game. Perlu mulai ulang. Pulihkan mengembalikan nilai registry asli.</value></data>
+  <data name="DisableHibernationName" xml:space="preserve"><value>Nonaktifkan hibernasi</value></data>
+  <data name="DisableHibernationDescription" xml:space="preserve"><value>Memakai powercfg untuk menghapus file hibernasi dan membebaskan ruang disk, bukan menaikkan FPS. Juga membuat Fast Startup dan hybrid sleep tidak tersedia. Menyimpan jenis dan ukuran hibernasi asli untuk pemulihan. Memerlukan hak administrator. Perubahan tetap ada setelah aplikasi portabel ditutup: simpan folder Data agar informasi urungkan tidak hilang.</value></data>
+  <data name="HibernationUnavailable" xml:space="preserve"><value>Hibernasi sudah nonaktif tanpa cadangan TweakHub, atau jenis/ukuran aslinya tidak dapat dibaca dengan aman. Gunakan pengaturan daya Windows; tidak ada konfigurasi tebakan yang akan ditulis.</value></data>
+  <data name="ServicesTitle" xml:space="preserve"><value>Layanan opsional</value></data>
+  <data name="ServicesDescription" xml:space="preserve"><value>Ubah hanya layanan yang fiturnya tidak Anda pakai. Manual mengizinkan start sesuai kebutuhan/pemicu; Disabled mencegahnya. Tidak ada yang dipilih atau diubah otomatis. SysMain dan telemetri memakai tweak yang sudah ada; pelaporan kesalahan dipertahankan untuk diagnostik. Tanpa janji FPS umum.</value></data>
+  <data name="ServicesNoStop" xml:space="preserve"><value>Hanya konfigurasi startup: layanan yang berjalan tidak dihentikan, dependensi dan pemicu dipertahankan. Efeknya mungkin memerlukan mulai ulang Windows. Simpan folder Data salinan ini untuk memulihkan konfigurasi asli.</value></data>
+  <data name="ServiceConfirm" xml:space="preserve"><value>Ubah konfigurasi startup {0}: {2}?
+
+{1}
+
+Memerlukan hak administrator. Ini tidak menghentikan layanan sekarang. Cadangan disimpan sebelum perubahan diterapkan; simpan untuk pemulihan.</value></data>
+  <data name="ServiceFailed" xml:space="preserve"><value>Konfigurasi layanan tidak dapat diverifikasi. Tidak ada cadangan yang dibuang. Segarkan, lalu pulihkan konfigurasi asli bila perlu.</value></data>
+  <data name="ServiceManagedElsewhere" xml:space="preserve"><value>Layanan ini punya cadangan di bagian lain TweakHub. Pulihkan dari bagian itu dulu agar tidak ada cadangan yang bertentangan.</value></data>
+  <data name="ServiceSysMain" xml:space="preserve"><value>Pramuat dan cache aplikasi. SSD tidak membuat layanan ini sia-sia. Biarkan aktif kecuali sedang mendiagnosis masalah tertentu; tweak opsionalnya sudah ada di Tweak Registry.</value></data>
+  <data name="ServiceMapsBroker" xml:space="preserve"><value>Peta unduhan/offline. Pertimbangkan mengubahnya hanya jika Anda tidak memakainya. Layanan yang berhenti sudah tidak memakai CPU.</value></data>
+  <data name="ServiceRetailDemo" xml:space="preserve"><value>Mode demonstrasi toko untuk PC pajangan. Biasanya tidak perlu di PC pribadi; jangan diubah pada mesin demonstrasi toko.</value></data>
+  <data name="ServiceDiagTrack" xml:space="preserve"><value>Connected user experiences dan telemetri. Sudah dicakup tweak telemetri; mengubahnya dapat mengurangi data diagnostik. Tidak ada kontrol ganda di sini.</value></data>
+  <data name="Servicedmwappushservice" xml:space="preserve"><value>Perutean WAP push manajemen perangkat, bukan sekadar telemetri. Biarkan aktif pada perangkat yang dikelola organisasi/MDM. Menonaktifkannya dapat mengganggu pesan manajemen.</value></data>
+  <data name="ServiceWbioSrvc" xml:space="preserve"><value>Biometrik Windows. Jangan nonaktifkan jika Anda memakai sidik jari atau pengenalan wajah; fitur masuk tersebut mungkin berhenti berfungsi.</value></data>
+  <data name="ServiceWerSvc" xml:space="preserve"><value>Windows Error Reporting mendukung diagnostik crash. Dipertahankan, tidak ditawarkan sebagai tweak performa.</value></data>
+  <data name="ServicePcaSvc" xml:space="preserve"><value>Program Compatibility Assistant. Dapat membantu aplikasi dan installer lama; menonaktifkannya dapat menghilangkan bantuan kompatibilitas.</value></data>
+  <data name="Missing" xml:space="preserve"><value>Tidak terpasang</value></data>
+  <data name="DelayedAuto" xml:space="preserve"><value>Otomatis (tertunda)</value></data>
+  <data name="Automatic" xml:space="preserve"><value>Otomatis</value></data>
+  <data name="Manual" xml:space="preserve"><value>Manual</value></data>
+  <data name="Disabled" xml:space="preserve"><value>Dinonaktifkan</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Tidak diketahui</value></data>
+  <data name="TronDescription" xml:space="preserve"><value>Pembersihan dan disinfeksi lanjutan pihak ketiga, bukan pemindaian hanya-baca. Unduh paket lengkap dari penerbit, verifikasi SHA-256, lalu ekstrak dan jalankan hanya dengan konfirmasi eksplisit. Dapat menghapus file/aplikasi dan mengubah Windows; TweakHub tidak dapat mengurungkan semua tindakannya. Sediakan waktu berjam-jam dan buat cadangan sendiri dulu.</value></data>
+  <data name="TronDownload" xml:space="preserve"><value>1. Unduh paket</value></data>
+  <data name="TronExtract" xml:space="preserve"><value>2. Ekstrak paket terverifikasi</value></data>
+  <data name="TronRun" xml:space="preserve"><value>3. Jalankan Tron</value></data>
+  <data name="TronSource" xml:space="preserve"><value>Dokumentasi resmi</value></data>
+  <data name="TronDownloadConfirm" xml:space="preserve"><value>Unduh paket Tron lengkap yang mengekstrak sendiri dari bmrf.org (ratusan MB) ke folder Data/Tools/Tron salinan ini? Ukuran dan SHA-256 diperiksa terhadap manifes HTTPS penerbit. Ini pemeriksaan integritas, bukan sertifikasi independen. Tidak ada kode unduhan yang dijalankan pada langkah ini.</value></data>
+  <data name="TronExtractConfirm" xml:space="preserve"><value>Ini menjalankan pengekstrak mandiri penerbit yang sudah diverifikasi tanpa meminta peningkatan hak tambahan (mewarisi hak TweakHub saat ini). Salinan hasil ekstraksi lama akan diganti; perubahan lokalnya hilang. Paket dan file hasil ekstraksi diperiksa sebelum dijalankan. Pembersihan Tron sendiri tidak dimulai pada langkah ini.</value></data>
+  <data name="TronRunConfirm" xml:space="preserve"><value>Sudahkah Anda mencadangkan file dan memulai ulang untuk menyelesaikan pembaruan Windows yang tertunda? Tron dapat menghapus perangkat lunak/file, mengubah pengaturan, dan berjalan berjam-jam; interupsi dapat meninggalkan Windows termodifikasi sebagian. Kompatibilitas dengan build Anda tidak dijamin: jangan timpa pemeriksaan OS milik Tron.
+
+Jalankan dengan hak tinggi di konsol terlihat dengan disclaimer-nya sendiri. Argumen: -p -spr -m -sor -se -scs mempertahankan pengaturan daya, konfigurasi pagefile, aplikasi default, OneDrive, dan log peristiwa, serta melewati skrip kustom. Operasi pembersihan/perbaikan lain tetap berjalan. Tidak ada penerimaan EULA otomatis, mulai ulang, email, atau unggah log yang diaktifkan. Cadangan TweakHub tidak dapat mengurungkan Tron. Lanjutkan?</value></data>
+  <data name="TronReady" xml:space="preserve"><value>File hasil ekstraksi terverifikasi. Tinjau dokumentasi sebelum menjalankan Tron.</value></data>
+  <data name="TronStarted" xml:space="preserve"><value>Tron dijalankan di konsol terpisah dengan hak tinggi. Ikuti petunjuknya. Menutup TweakHub tidak menghentikannya; ini bukan laporan pembersihan berhasil.</value></data>
+  <data name="Working" xml:space="preserve"><value>Sedang bekerja… mohon tunggu.</value></data>
+  <data name="AffinityTitle" xml:space="preserve"><value>Afinitas</value></data>
+  <data name="AffinityDescription" xml:space="preserve"><value>Menetapkan interrupt perangkat PCI ke CPU logis, bukan proses aplikasi. Perangkat USB/HID biasanya berbagi interrupt kontroler host-nya. Label CPU pada core yang sama menandai saudara SMT. Driver mungkin mengabaikan kebijakan; pengaturan salah dapat memperburuk latensi atau stabilitas. Perlu mulai ulang, tanpa optimasi otomatis.</value></data>
+  <data name="AutomaticAffinity" xml:space="preserve"><value>Penempatan otomatis Windows</value></data>
+  <data name="AffinityHint" xml:space="preserve"><value>Pilih satu atau lebih CPU logis, atau pilih penempatan otomatis Windows. Label core fisik mengelompokkan saudara SMT. Pulihkan asli hanya memengaruhi afinitas, bukan MSI atau prioritas.</value></data>
+  <data name="AffinityUnsupported" xml:space="preserve"><value>Afinitas manual tidak tersedia: topologi tidak dapat dibaca atau PC ini memakai beberapa grup prosesor. Tidak ada mask 64-bit yang ditebak atau dipotong. Penempatan otomatis dan pemulihan cadangan yang ada tetap tersedia.</value></data>
+  <data name="AffinitySelectionRequired" xml:space="preserve"><value>Pilih setidaknya satu CPU yang didukung atau gunakan penempatan otomatis Windows.</value></data>
+  <data name="CpuLabel" xml:space="preserve"><value>CPU {0} · Core {1}</value></data>
+  <data name="NoAutoSleepName" xml:space="preserve"><value>Jangan tidur otomatis saat tersambung listrik</value></data>
+  <data name="NoAutoSleepDescription" xml:space="preserve"><value>Menetapkan kebijakan daya Windows (Group Policy → Power Management) agar, saat tersambung listrik, PC tidak pernah tidur atau hibernasi sendiri, hybrid sleep mati, disk tidak pernah berhenti berputar, dan Energy Saver tidak pernah aktif otomatis atau dipaksa tetap aktif. Berlaku untuk setiap rencana daya; tidak ada perubahan saat memakai baterai. Anda tetap dapat menidurkan PC secara manual. Editor Group Policy tetap menampilkan "Not configured" karena nilai ditulis langsung ke registry. Pulihkan mengembalikan nilai asli. Perlu mulai ulang.</value></data>
+  <data name="DisableSleepName" xml:space="preserve"><value>Matikan tidur sepenuhnya saat tersambung listrik</value></data>
+  <data name="DisableSleepDescription" xml:space="preserve"><value>Saat tersambung listrik, Windows tidak lagi mengizinkan standby (S1–S3), tombol tidur tidak berfungsi, dan Sleep disembunyikan dari menu daya Start. Gunakan hanya jika Anda tidak pernah menidurkan PC ini. Opsional, tidak disarankan otomatis. PC dengan Modern Standby tidak memakai S1–S3 dan tetap memakai mode tidurnya sendiri. Pulihkan mengembalikan nilai asli. Perlu mulai ulang.</value></data>
+  <data name="TronBlockedByAntivirus" xml:space="preserve"><value>Microsoft Defender (atau antivirus Anda) memblokir paket Tron sebagai perangkat lunak yang mungkin tidak diinginkan dan menghapusnya. TweakHub tidak pernah menambahkan pengecualian antivirus. Jika Anda memercayai Tron, tambahkan sendiri pengecualian untuk folder Data\Tools\Tron salinan ini dan untuk C:\ProgramData\TweakHub-Tron-*, lalu coba lagi.</value></data>
+  <data name="LayoutButton" xml:space="preserve"><value>Tata letak yang disarankan menurut peran</value></data>
+  <data name="LayoutTitle" xml:space="preserve"><value>Tata letak interrupt yang disarankan</value></data>
+  <data name="LayoutIntro" xml:space="preserve"><value>Satu core fisik masing-masing untuk grafis, USB, jaringan, dan audio, di luar core 0, dipilih dari topologi CPU ini. Ini tata letak saran untuk diukur: manfaatnya tidak terbukti. Hanya afinitas yang berubah; MSI dan prioritas tetap. Hapus centang pada perangkat yang ingin dibiarkan.</value></data>
+  <data name="LayoutRoleGpu" xml:space="preserve"><value>Grafis</value></data>
+  <data name="LayoutRoleUsb" xml:space="preserve"><value>USB</value></data>
+  <data name="LayoutRoleNetwork" xml:space="preserve"><value>Jaringan</value></data>
+  <data name="LayoutRoleAudio" xml:space="preserve"><value>Audio</value></data>
+  <data name="LayoutNoteHybrid" xml:space="preserve"><value>CPU hibrida: hanya P-core yang dipakai.</value></data>
+  <data name="LayoutNoteCache" xml:space="preserve"><value>CPU dengan beberapa cache L3 (CCD): perangkat ditempatkan di CCD tanpa 3D V-Cache, atau di CCD tanpa CPU 0 jika cache sama.</value></data>
+  <data name="LayoutNoteShared" xml:space="preserve"><value>CPU ini punya 6 core atau kurang: jaringan dan audio berbagi satu core.</value></data>
+  <data name="LayoutRss" xml:space="preserve"><value>RSS jaringan tidak diubah: memindahkan awalnya membuat Windows juga mengubah antrean dan prosesor, yang tidak dapat dipulihkan persis.</value></data>
+  <data name="LayoutUnavailable" xml:space="preserve"><value>Tidak ada tata letak yang dapat disarankan di PC ini: beberapa grup prosesor, terlalu sedikit core, atau topologi tidak terbaca.</value></data>
+  <data name="LayoutNothingToDo" xml:space="preserve"><value>Setiap perangkat sudah memiliki afinitas yang disarankan.</value></data>
+  <data name="LayoutReminder" xml:space="preserve"><value>Mulai ulang dengan Restart, bukan Shut down (Fast Startup mempertahankan keadaan lama). Periksa lagi setelah setiap pembaruan driver GPU, yang dapat mengatur ulang nilai ini. Bandingkan frame time 1% dan 0,1% low, bukan hanya FPS rata-rata. Tombol pulihkan tiap perangkat mengurungkannya.</value></data>
+  <data name="LayoutChoice" xml:space="preserve"><value>{0}: CPU {1} – {2}</value></data>
+  <data name="LayoutGpuAudio" xml:space="preserve"><value>{0}: audio HDMI/DisplayPort kartu grafis, tidak dipindah (bukan audio gaming).</value></data>
+  <data name="LayoutAudioUnused" xml:space="preserve"><value>{0}: tidak ada perangkat audio yang berfungsi di baliknya (dinonaktifkan atau tidak ada), tidak dipindah.</value></data>
+  <data name="LayoutAudioUsb" xml:space="preserve"><value>Tidak ada kartu suara bawaan yang dipakai: audio USB (headset, DAC, antarmuka audio) mengikuti core kontroler USB tempatnya dicolokkan.</value></data>
+  <data name="LayoutUsbController" xml:space="preserve"><value>USB {0}: {1}</value></data>
+  <data name="LayoutUsbMouse" xml:space="preserve"><value>Mouse</value></data>
+  <data name="LayoutUsbKeyboard" xml:space="preserve"><value>Keyboard</value></data>
+  <data name="LayoutUsbCamera" xml:space="preserve"><value>Kamera</value></data>
+  <data name="LayoutUsbAudio" xml:space="preserve"><value>audio: {0}</value></data>
+  <data name="LayoutUsbNothing" xml:space="preserve"><value>tidak ada mouse, keyboard, kamera, atau perangkat audio default</value></data>
+  <data name="LayoutUsbAudioShared" xml:space="preserve"><value>{0} berbagi kontroler USB dengan mouse atau keyboard, jadi tetap di core USB. Agar mendapat core sendiri, colokkan ke port kontroler tanpa mouse dan keyboard (lihat daftar di atas), lalu buka tata letak ini lagi.</value></data>
+  <data name="LayoutFrontJack" xml:space="preserve"><value>{0} dicolokkan ke jack panel depan casing: kabel itu berjalan di dalam casing dan sering menangkap derau. Untuk gaming, gunakan jack di belakang motherboard.</value></data>
+  <data name="LayoutLoadTitle" xml:space="preserve"><value>Beban yang diukur sekarang selama 2 detik (berbeda saat game berjalan):</value></data>
+  <data name="LayoutLoadCpu" xml:space="preserve"><value>CPU {0}: {1:0}% sibuk, {2:0.0}% interrupt dan DPC, {3:0} interrupt/dtk</value></data>
+  <data name="LayoutLoadBusy" xml:space="preserve"><value>CPU {0} sekarang sudah {1:0}% sibuk: sebuah program memakainya. Periksa Task Manager sebelum menerapkan.</value></data>
+  <data name="LayoutDisabled" xml:space="preserve"><value>{0}: dinonaktifkan atau tidak berfungsi, tidak disertakan dalam tata letak.</value></data>
+  <data name="LayoutNetDisconnected" xml:space="preserve"><value>{0}: tanpa tautan jaringan, tidak disertakan dalam tata letak.</value></data>
+  <data name="LayoutMsiChoice" xml:space="preserve"><value>Aktifkan MSI untuk {0} (didukung drivernya, sekarang mati)</value></data>
+  <data name="LayoutStoragePinned" xml:space="preserve"><value>{0} terikat hanya ke {1}: kontroler penyimpanan dengan beberapa antrean lebih cepat dengan sebaran default Windows. Gunakan tombol pulihkan atau editor untuk mengatur ulang afinitasnya.</value></data>
+  <data name="LayoutActive" xml:space="preserve"><value>Aktif sekarang: {0}</value></data>
+  <data name="LayoutPendingRestart" xml:space="preserve"><value>Sudah diatur, tetapi Windows masih memakai core lama sampai mulai ulang: {0}</value></data>
+  <data name="LayoutResetTitle" xml:space="preserve"><value>Tata letak interrupt diatur ulang</value></data>
+  <data name="LayoutResetMessage" xml:space="preserve"><value>Afinitas interrupt yang disarankan hilang pada perangkat ini, biasanya setelah pembaruan driver:
+{0}
+
+Buka Perangkat → Afinitas dan terapkan lagi tata letak yang disarankan.</value></data>
+</root>

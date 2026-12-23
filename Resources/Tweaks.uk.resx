@@ -1,0 +1,959 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="RegistryTweaksPageRegistryTweaks" xml:space="preserve">
+    <value>Твіки реєстру</value>
+  </data>
+  <data name="RegistryTweaksPageOnlyPartOfThisGrouped" xml:space="preserve">
+    <value>Наразі застосовано лише частину цього згрупованого твіка</value>
+  </data>
+  <data name="RegistryTweaksPageRestartWindowsToMakeThis" xml:space="preserve">
+    <value>Перезавантажте Windows, щоб ця зміна набула повної чинності</value>
+  </data>
+  <data name="RegistryTweaksPageAddOrRemoveFromFavorites" xml:space="preserve">
+    <value>Додати до обраного або вилучити з нього</value>
+  </data>
+  <data name="RegistryTweaksPageToggleFavorite" xml:space="preserve">
+    <value>Перемкнути обране</value>
+  </data>
+  <data name="RegistryTweaksPageEnableTweak" xml:space="preserve">
+    <value>Увімкнути твік</value>
+  </data>
+  <data name="RegistryTweaksPagePreviewRegistryChanges" xml:space="preserve">
+    <value>Переглянути зміни реєстру</value>
+  </data>
+  <data name="RegistryTweaksPagePreviewRegistryChanges2" xml:space="preserve">
+    <value>Переглянути зміни реєстру</value>
+  </data>
+  <data name="RegistryTweaksPageThisRegistryValueCurrentlyMatches" xml:space="preserve">
+    <value>Це значення реєстру наразі відповідає власному твіку</value>
+  </data>
+  <data name="RegistryTweaksPageAddOrRemoveFromFavorites2" xml:space="preserve">
+    <value>Додати до обраного або вилучити з нього</value>
+  </data>
+  <data name="RegistryTweaksPageToggleFavorite2" xml:space="preserve">
+    <value>Перемкнути обране</value>
+  </data>
+  <data name="RegistryTweaksPageView" xml:space="preserve">
+    <value>Переглянути</value>
+  </data>
+  <data name="RegistryTweaksPageApply" xml:space="preserve">
+    <value>Застосувати</value>
+  </data>
+  <data name="RegistryTweaksPageRestore" xml:space="preserve">
+    <value>Відновити</value>
+  </data>
+  <data name="RegistryTweaksPageEdit" xml:space="preserve">
+    <value>Редагувати</value>
+  </data>
+  <data name="RegistryTweaksPageDelete" xml:space="preserve">
+    <value>Видалити</value>
+  </data>
+  <data name="RegistryTweaksPageDetails" xml:space="preserve">
+    <value>Подробиці</value>
+  </data>
+  <data name="RegistryTweaksPageRegistryTweaks2" xml:space="preserve">
+    <value>Твіки реєстру</value>
+  </data>
+  <data name="RegistryTweaksPageOptimizeWindowsPerformanceThroughRegistry" xml:space="preserve">
+    <value>Оптимізуйте продуктивність Windows змінами реєстру. Зміни автоматично резервуються.</value>
+  </data>
+  <data name="RegistryTweaksPageRefreshStatus" xml:space="preserve">
+    <value>Оновити стан</value>
+  </data>
+  <data name="RegistryTweaksPageCreateBackup" xml:space="preserve">
+    <value>Створити резервну копію</value>
+  </data>
+  <data name="RegistryTweaksPageCreateRestorePoint" xml:space="preserve">
+    <value>Створити точку відновлення</value>
+  </data>
+  <data name="RegistryTweaksPageApplyRecommended" xml:space="preserve">
+    <value>Застосувати рекомендовані</value>
+  </data>
+  <data name="RegistryTweaksPageRestoreAllChanges" xml:space="preserve">
+    <value>Відновити всі зміни</value>
+  </data>
+  <data name="RegistryTweaksPageRecommended" xml:space="preserve">
+    <value>Рекомендовано</value>
+  </data>
+  <data name="RegistryTweaksPageCustomTweaks" xml:space="preserve">
+    <value>Власні твіки</value>
+  </data>
+  <data name="RegistryTweaksPageCustomRegistryTweaks" xml:space="preserve">
+    <value>Власні твіки реєстру</value>
+  </data>
+  <data name="RegistryTweaksPageCreateAndManageYourOwn" xml:space="preserve">
+    <value>Створюйте власні записи реєстру та керуйте ними.</value>
+  </data>
+  <data name="RegistryTweaksPageNewTweak" xml:space="preserve">
+    <value>Новий твік</value>
+  </data>
+  <data name="RegistryTweaksPageFavorites" xml:space="preserve">
+    <value>Обране</value>
+  </data>
+  <data name="RegistryTweaksPageNoFavoriteRegistryTweaksYet" xml:space="preserve">
+    <value>Обраних твіків реєстру ще немає. Позначте зірочкою, щоб додати.</value>
+  </data>
+  <data name="RegistryTweaksPageRecommended2" xml:space="preserve">
+    <value>Рекомендовано</value>
+  </data>
+  <data name="RegistryTweaksPageCustomTweaks2" xml:space="preserve">
+    <value>Власні твіки</value>
+  </data>
+  <data name="CategoryOrTweakNameCPUProcessorOptimization" xml:space="preserve">
+    <value>Оптимізація ЦП і процесора</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionOptimizeCPUSchedulingPriorityAndProcessor" xml:space="preserve">
+    <value>Оптимізація планування ЦП, пріоритетів і продуктивності процесора</value>
+  </data>
+  <data name="CategoryOrTweakNamePrioritizeForegroundPrograms" xml:space="preserve">
+    <value>Пріоритет програм переднього плану</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionUsesTheWindowsForegroundProgramScheduling" xml:space="preserve">
+    <value>Використовує профіль планування Windows для програм переднього плану та відновлює збережене початкове значення.</value>
+  </data>
+  <data name="CategoryOrTweakNameMaximumCPUPerformanceOnAC" xml:space="preserve">
+    <value>Максимальна продуктивність ЦП від мережі</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionSetsTheActivePowerPlanMinimum" xml:space="preserve">
+    <value>Встановлює мінімальний стан процесора активної схеми живлення на 100% під час роботи від мережі. Збільшує споживання та нагрівання.</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableCPUCoreParking" xml:space="preserve">
+    <value>Вимкнути паркування ядер ЦП</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionSetsTheActivePowerPlanMinimum2" xml:space="preserve">
+    <value>Встановлює мінімум незапаркованих логічних процесорів активної схеми живлення на 100% під час роботи від мережі, що вимикає паркування ядер. Збільшує споживання та нагрівання.</value>
+  </data>
+  <data name="CategoryOrTweakNameForceHighPerformancePowerPlan" xml:space="preserve">
+    <value>Примусова схема «Висока продуктивність»</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionActivatesTheWindowsHighPerformancePlan" xml:space="preserve">
+    <value>Активує схему продуктивності, вибрану в картці схеми живлення (типово «Висока продуктивність» Windows, за відсутності створюється заново), а після вимкнення повертає попередню активну схему.</value>
+  </data>
+  <data name="CategoryOrTweakNameNetworkLatencyReduction" xml:space="preserve">
+    <value>Зменшення мережевої затримки</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionOptimizeNetworkStackForMinimalLatency" xml:space="preserve">
+    <value>Оптимізація мережевого стека для мінімальної затримки та максимальної чуйності</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableNetworkThrottlingIndex" xml:space="preserve">
+    <value>Вимкнути Network Throttling Index</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionUsesTheDisabledDWORDValueAnd" xml:space="preserve">
+    <value>Використовує вимкнене значення DWORD і відновлює збережений початковий параметр.</value>
+  </data>
+  <data name="CategoryOrTweakNameGamingPerformance" xml:space="preserve">
+    <value>Ігрова продуктивність</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionOptimizeSystemForGamingPerformanceAnd" xml:space="preserve">
+    <value>Оптимізація системи для ігрової продуктивності та чуйності введення</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableMouseAcceleration" xml:space="preserve">
+    <value>Вимкнути прискорення миші</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionChangesMouseSpeedAndBothThresholdValues" xml:space="preserve">
+    <value>Змінює MouseSpeed та обидва порогові значення однією оборотною операцією.</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableFullscreenOptimizations" xml:space="preserve">
+    <value>Вимкнути повноекранні оптимізації</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionDisablesWindowsFullscreenOptimizationsForBetter" xml:space="preserve">
+    <value>Не рекомендовано на Windows 11: блокує independent flip і може додати затримку в іграх у вікні та без рамок. Натомість скористайтеся «Оптимізувати вивід для independent flip»; залишено, щоб можна було скасувати старі зміни.</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableXboxGameBar" xml:space="preserve">
+    <value>Вимкнути запис Game Bar</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionDisablesXboxGameBarToReduce" xml:space="preserve">
+    <value>Вимикає запис Game Bar для поточного користувача. Запуск оверлею та гарячі клавіші керуються окремо.</value>
+  </data>
+  <data name="CategoryOrTweakNameSystemResponsiveness" xml:space="preserve">
+    <value>Чуйність системи</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionImproveOverallSystemResponsivenessAndUI" xml:space="preserve">
+    <value>Покращення загальної чуйності системи та інтерфейсу</value>
+  </data>
+  <data name="CategoryOrTweakNameReduceMenuShowDelay" xml:space="preserve">
+    <value>Зменшити затримку появи меню</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionMakesMenusAppearInstantlyForBetter" xml:space="preserve">
+    <value>Меню з’являються миттєво для кращої чуйності</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableStartupApplicationDelay" xml:space="preserve">
+    <value>Вимкнути затримку запуску застосунків</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionRemovesArtificialDelayForStartupApplications" xml:space="preserve">
+    <value>Прибирає штучну затримку для програм автозапуску</value>
+  </data>
+  <data name="CategoryOrTweakNameMemoryManagement" xml:space="preserve">
+    <value>Керування пам’яттю</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionWindowsNormallyUsesSpareRAMAs" xml:space="preserve">
+    <value>Зазвичай Windows використовує вільну оперативну пам’ять як кеш і негайно звільняє її, коли вона потрібна застосункам. Залишайте SysMain і Prefetch увімкненими, якщо вимірювання не показують, що проблема саме в них.</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableSysMainSuperfetch" xml:space="preserve">
+    <value>Вимкнути SysMain (Superfetch)</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionStopsAndDisablesSysMainUsuallyLeave" xml:space="preserve">
+    <value>Зупиняє та вимикає SysMain. Зазвичай краще залишити увімкненим; вимикайте лише за задокументованих сповільнень, особливо під час діагностики системи з малим обсягом пам’яті або механічним системним диском.</value>
+  </data>
+  <data name="CategoryOrTweakNameDisablePrefetch" xml:space="preserve">
+    <value>Вимкнути Prefetch</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionDisablesApplicationAndBootPrefetchingUsually" xml:space="preserve">
+    <value>Вимикає попереднє завантаження застосунків і системи. Зазвичай краще залишити увімкненим; вимикайте лише після задокументованої проблеми з Prefetch. Застосунки та ігри можуть відкриватися повільніше.</value>
+  </data>
+  <data name="CategoryOrTweakNamePrivacyDeviceControl" xml:space="preserve">
+    <value>Конфіденційність і керування пристроями</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionReversiblePrivacyAndDeviceInstallationPolicies" xml:space="preserve">
+    <value>Оборотні політики конфіденційності та встановлення пристроїв. Перед застосуванням перегляньте пункти з високим ризиком.</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableWindowsAIPolicies" xml:space="preserve">
+    <value>Вимкнути політики Windows AI</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionHidesTheWindowsAIComponentsSettings" xml:space="preserve">
+    <value>Через політики приховує сторінку компонентів Windows AI у «Параметрах» і вимикає Copilot, знімки Recall, Click to Do та функції ШІ в Блокноті. Видалення пакетів доступне окремо в «Автоматизованих скриптах».</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableWindowsPlatformBinaryTableWPBT" xml:space="preserve">
+    <value>Вимкнути Windows Platform Binary Table (WPBT)</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionPreventsFirmwareProvidedWPBTSoftwareFrom" xml:space="preserve">
+    <value>Не дає програмам WPBT із прошивки запускатися під час завантаження. Це може вимкнути засоби безпеки, відновлення чи керування від виробника.</value>
+  </data>
+  <data name="CategoryOrTweakNamePreventDeviceCompanionApps" xml:space="preserve">
+    <value>Заборонити супутні застосунки пристроїв</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionPreventsAutomaticDownloadOfApplicationsAnd" xml:space="preserve">
+    <value>Забороняє автоматичне завантаження застосунків і метаданих, пов’язаних із підключеними пристроями. Це не блокує всі драйвери з Windows Update.</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableAutomaticDriverSearchAndCo" xml:space="preserve">
+    <value>Вимкнути автопошук драйверів і співінсталятори</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionDisablesAutomaticDriverSearchingAndAll" xml:space="preserve">
+    <value>Вимикає автоматичний пошук драйверів і всі співінсталятори пристроїв. Діє на всю систему, а не лише на пристрої Razer.</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableNotificationsAndCalendar" xml:space="preserve">
+    <value>Вимкнути сповіщення та календар</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionDisablesNotificationCenterToastNotificationsAnd" xml:space="preserve">
+    <value>Вимикає Центр сповіщень, спливні сповіщення та пов’язаний календар для поточного користувача.</value>
+  </data>
+  <data name="CategoryOrTweakNameAdvanced" xml:space="preserve">
+    <value>Додатково</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionHigherImpactChangesThatTradeWindows" xml:space="preserve">
+    <value>Зміни з більшим впливом: менше фонової активності ціною функцій Windows</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableWindowsSearchIndexing" xml:space="preserve">
+    <value>Вимкнути індексування Windows Search</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionDisablesWindowsSearchIndexingAndRestores" xml:space="preserve">
+    <value>Вимикає індексування Windows Search і відновлює збережену конфігурацію служби після повторного ввімкнення.</value>
+  </data>
+  <data name="CategoryOrTweakNameWindowsUpdateControl" xml:space="preserve">
+    <value>Керування Windows Update</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionControlDriverDeliveryAndUseA" xml:space="preserve">
+    <value>Керування доставкою драйверів і консервативна політика ручного оновлення</value>
+  </data>
+  <data name="CategoryOrTweakNameExcludeDriversFromWindowsUpdate" xml:space="preserve">
+    <value>Виключити драйвери з Windows Update</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionPreventsWindowsUpdateQualityUpdatesFrom" xml:space="preserve">
+    <value>Забороняє якісним оновленням Windows Update автоматично встановлювати драйвери пристроїв.</value>
+  </data>
+  <data name="CategoryOrTweakNameVisualEffectsPerformance" xml:space="preserve">
+    <value>Візуальні ефекти та продуктивність</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionOptimizeVisualEffectsForBetterPerformance" xml:space="preserve">
+    <value>Оптимізація візуальних ефектів для кращої продуктивності та чуйності</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableWindowAnimations" xml:space="preserve">
+    <value>Вимкнути анімацію вікон</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionDisablesWindowAnimationsForFasterUI" xml:space="preserve">
+    <value>Вимикає анімацію вікон для швидшого інтерфейсу та меншого використання ресурсів</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableWindowTransparency" xml:space="preserve">
+    <value>Вимкнути прозорість вікон</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionDisablesWindowTransparencyEffectsToImprove" xml:space="preserve">
+    <value>Вимикає ефекти прозорості вікон для покращення продуктивності</value>
+  </data>
+  <data name="CategoryOrTweakNameOptimizeForPerformance" xml:space="preserve">
+    <value>Оптимізувати для продуктивності</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionSetsVisualEffectsToAdjustFor" xml:space="preserve">
+    <value>Встановлює візуальні ефекти в режим «Забезпечити найкращу швидкодію»</value>
+  </data>
+  <data name="RegistryTweakApplied" xml:space="preserve">
+    <value>Твік реєстру застосовано.</value>
+  </data>
+  <data name="RegistryTweakApplyFailed" xml:space="preserve">
+    <value>Не вдалося застосувати твік реєстру.</value>
+  </data>
+  <data name="RegistryValueRestored" xml:space="preserve">
+    <value>Початкове значення реєстру відновлено.</value>
+  </data>
+  <data name="NoBackupAvailable" xml:space="preserve">
+    <value>Для цього значення немає резервної копії.</value>
+  </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>Підтвердити</value>
+  </data>
+  <data name="DeleteTweakMessage" xml:space="preserve">
+    <value>Видалити «{0}»?</value>
+  </data>
+  <data name="BinaryInvalid" xml:space="preserve">
+    <value>Двійкові дані мають містити повні пари шістнадцяткових байтів.</value>
+  </data>
+  <data name="AddCustomRegistryTweak" xml:space="preserve">
+    <value>Додати власний твік реєстру</value>
+  </data>
+  <data name="EditCustomRegistryTweak" xml:space="preserve">
+    <value>Редагувати власний твік реєстру</value>
+  </data>
+  <data name="CreateCustomTweak" xml:space="preserve">
+    <value>Створити власний твік</value>
+  </data>
+  <data name="EditCustomTweak" xml:space="preserve">
+    <value>Редагувати власний твік</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Назва</value>
+  </data>
+  <data name="RegistryPathLabel" xml:space="preserve">
+    <value>Шлях реєстру (наприклад, HKCU\Software\...)</value>
+  </data>
+  <data name="ValueName" xml:space="preserve">
+    <value>Назва значення</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>Тип</value>
+  </data>
+  <data name="Value" xml:space="preserve">
+    <value>Значення</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Скасувати</value>
+  </data>
+  <data name="Create" xml:space="preserve">
+    <value>Створити</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Зберегти</value>
+  </data>
+  <data name="InvalidRegistryTweak" xml:space="preserve">
+    <value>Недійсний твік реєстру</value>
+  </data>
+  <data name="RequiredCustomFields" xml:space="preserve">
+    <value>Заповніть назву, шлях і назву значення.</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Застосувати</value>
+  </data>
+  <data name="TweakApplicationFailed" xml:space="preserve">
+    <value>Не вдалося застосувати твік</value>
+  </data>
+  <data name="TweakApplicationFailedMessage" xml:space="preserve">
+    <value>Не вдалося застосувати твік: {0}
+
+Можливо, бракує прав або є системні обмеження.</value>
+  </data>
+  <data name="TweakError" xml:space="preserve">
+    <value>Помилка твіка</value>
+  </data>
+  <data name="TweakErrorMessage" xml:space="preserve">
+    <value>Під час застосування твіка сталася помилка:
+
+{0}</value>
+  </data>
+  <data name="CompositePreview" xml:space="preserve">
+    <value># {0}
+# Ризик: {1}/5
+
+# Застосування
+{2}
+
+# Відновлення
+TweakHub відновлює кожне збережене початкове значення.</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value># {0}
+# Ризик: {1}/5
+
+# Застосування
+{2}
+
+# Відновлення
+TweakHub відновлює збережене початкове значення.</value>
+  </data>
+  <data name="BackupCreated" xml:space="preserve">
+    <value>Резервну копію створено</value>
+  </data>
+  <data name="BackupCreatedMessage" xml:space="preserve">
+    <value>Резервну копію реєстру створено (нових збережених значень: {0}).
+
+Розташування копії: {1}</value>
+  </data>
+  <data name="BackupFailed" xml:space="preserve">
+    <value>Не вдалося створити резервну копію</value>
+  </data>
+  <data name="ApplyAllRecommended" xml:space="preserve">
+    <value>Застосувати всі рекомендовані твіки</value>
+  </data>
+  <data name="ApplyAllRecommendedMessage" xml:space="preserve">
+    <value>Застосовує набір для продуктивності й максимальної конфіденційності, а також режим Windows Update «Безпека». Він містить політики конфіденційності з великим впливом, які можуть вимкнути функції Windows або інтеграції пристроїв. SysMain, Prefetch і повноекранні оптимізації не змінюються, бо їх вимкнення може знизити продуктивність; мережевий пресет низької затримки залишено на ваш розсуд.
+
+Перед застосуванням змін автоматично буде створено резервну копію.</value>
+  </data>
+  <data name="NoChangesNeeded" xml:space="preserve">
+    <value>Зміни не потрібні</value>
+  </data>
+  <data name="RecommendedAlreadyApplied" xml:space="preserve">
+    <value>Усі рекомендовані твіки вже застосовано.</value>
+  </data>
+  <data name="ApplyingRecommended" xml:space="preserve">
+    <value>Застосування рекомендованих твіків: {0}...</value>
+  </data>
+  <data name="AppliedCount" xml:space="preserve">
+    <value>Застосовано: {0}</value>
+  </data>
+  <data name="FailedCount" xml:space="preserve">
+    <value>Не вдалося застосувати: {0}</value>
+  </data>
+  <data name="TweaksApplied" xml:space="preserve">
+    <value>Твіки застосовано</value>
+  </data>
+  <data name="CreateRestorePointMessage" xml:space="preserve">
+    <value>Буде тихо створено точку відновлення системи з назвою «TweakHub - Pre Tweaks».
+
+Її створення може тривати хвилину й потребує прав адміністратора.</value>
+  </data>
+  <data name="CreateRestorePoint" xml:space="preserve">
+    <value>Створити точку відновлення</value>
+  </data>
+  <data name="CreatingRestorePoint" xml:space="preserve">
+    <value>Створення точки відновлення системи...</value>
+  </data>
+  <data name="RequestingRestorePoint" xml:space="preserve">
+    <value>Запит точки відновлення...</value>
+  </data>
+  <data name="RestorePointCreated" xml:space="preserve">
+    <value>Точку відновлення створено</value>
+  </data>
+  <data name="RestorePointCreatedMessage" xml:space="preserve">
+    <value>Точку відновлення успішно створено.</value>
+  </data>
+  <data name="RestorePointFailed" xml:space="preserve">
+    <value>Не вдалося створити точку відновлення</value>
+  </data>
+  <data name="RestoreAllChanges" xml:space="preserve">
+    <value>Відновити всі зміни</value>
+  </data>
+  <data name="BulkElevateMessage" xml:space="preserve">
+    <value>Змін, що можуть потребувати прав адміністратора: {0}, і кожна запитує UAC. TweakHub може перезапуститися від імені адміністратора з одним запитом UAC: після цього натисніть кнопку ще раз. Або продовжуйте та підтверджуйте кожен запит.</value>
+  </data>
+  <data name="RestoreAllMessage" xml:space="preserve">
+    <value>Буде зроблено спробу відновити початкові значення всіх твіків реєстру.</value>
+  </data>
+  <data name="Restore" xml:space="preserve">
+    <value>Відновити</value>
+  </data>
+  <data name="RestoringAll" xml:space="preserve">
+    <value>Відновлення всіх твіків реєстру...</value>
+  </data>
+  <data name="Restoring" xml:space="preserve">
+    <value>Відновлення...</value>
+  </data>
+  <data name="RestoredCount" xml:space="preserve">
+    <value>Відновлено: {0}</value>
+  </data>
+  <data name="RestoreFailedCount" xml:space="preserve">
+    <value>Не вдалося відновити: {0}</value>
+  </data>
+  <data name="RestoreComplete" xml:space="preserve">
+    <value>Відновлення завершено</value>
+  </data>
+  <data name="WindowsUpdateLegacyBackup" xml:space="preserve">
+    <value>Старішу резервну копію Windows Update потрібно перевірити вручну. Збережіть windows-update-backup.json і звірте його з цим ПК. Коли будете готові знову користуватися пресетами, перемістіть його з папки Data.</value>
+  </data>
+  <data name="RestoreFailed" xml:space="preserve">
+    <value>Не вдалося відновити</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableAdvertisingId" xml:space="preserve"><value>Вимкнути рекламний ідентифікатор</value></data>
+  <data name="CategoryOrTweakDescriptionDisableAdvertisingId" xml:space="preserve"><value>Не дає застосункам використовувати рекламний ідентифікатор користувача для персоналізації між застосунками.</value></data>
+  <data name="CategoryOrTweakNameDisableTailoredExperiences" xml:space="preserve"><value>Вимкнути персоналізовані пропозиції</value></data>
+  <data name="CategoryOrTweakDescriptionDisableTailoredExperiences" xml:space="preserve"><value>Забороняє Windows персоналізувати підказки та пропозиції на основі діагностичних даних.</value></data>
+  <data name="CategoryOrTweakNameDisableActivityHistory" xml:space="preserve"><value>Вимкнути журнал дій і синхронізацію</value></data>
+  <data name="CategoryOrTweakDescriptionDisableActivityHistory" xml:space="preserve"><value>Вимикає стрічку дій Windows і не дає публікувати чи передавати дії користувача між пристроями.</value></data>
+  <data name="Description" xml:space="preserve">
+    <value>Опис</value>
+  </data>
+  <data name="WindowsUpdatePresets" xml:space="preserve">
+    <value>Режим Windows Update</value>
+  </data>
+  <data name="WindowsUpdatePresetsDescription" xml:space="preserve">
+    <value>Виберіть повну, вбудовану локально конфігурацію Windows Update. TweakHub зберігає початкові параметри перед їх зміною.</value>
+  </data>
+  <data name="WindowsUpdatePresetDefault" xml:space="preserve">
+    <value>Типовий</value>
+  </data>
+  <data name="WindowsUpdatePresetDisabled" xml:space="preserve">
+    <value>Вимкнено / зупинено</value>
+  </data>
+  <data name="WindowsUpdatePresetSecurity" xml:space="preserve">
+    <value>Безпека</value>
+  </data>
+  <data name="WindowsUpdatePresetCustom" xml:space="preserve">
+    <value>Власний або застосований частково</value>
+  </data>
+  <data name="WindowsUpdatePresetDefaultDescription" xml:space="preserve">
+    <value>Прибирає політики, якими керують ці пресети, відновлює стандартні типи запуску служб оновлення та вмикає завдання оновлення.</value>
+  </data>
+  <data name="WindowsUpdatePresetDisabledDescription" xml:space="preserve">
+    <value>Зупиняє та вимикає служби й завдання Windows Update, блокує автоматичні оновлення та видаляє завантажені файли оновлень.</value>
+  </data>
+  <data name="WindowsUpdatePresetSecurityDescription" xml:space="preserve">
+    <value>Оновлення безпеки не відкладаються, але нічого не завантажується, не встановлюється й не перезапускається автоматично: Windows сповіщає вас, а ви завантажуєте, встановлюєте й перезапускаєте. Драйвери виключено, а оновлення функцій відкладено на 365 днів.</value>
+  </data>
+  <data name="WindowsUpdateSecurityHomeTitle" xml:space="preserve">
+    <value>Режим «Безпека» на Windows Home</value>
+  </data>
+  <data name="WindowsUpdateSecurityHomeMessage" xml:space="preserve">
+    <value>Windows Home дотримується цього режиму лише частково.
+
+Недоступно: відкладення оновлень функцій на 365 днів. Це політика Windows Update for Business, яку виконують лише Pro, Enterprise та Education, тому Home встановлює нову версію Windows, щойно Microsoft її пропонує.
+
+Задано, але не гарантовано: сповіщення перед завантаженням, без автоматичного перезапуску та без драйверів із Windows Update. Microsoft документує ці політики для Pro і вище, а деякі збірки Home їх ігнорують. Якщо оновлення починають завантажуватися самі, ваша збірка їх ігнорує.
+
+На Home оновлення все одно можна призупинити на термін до 5 тижнів у «Параметри» &gt; Windows Update.</value>
+  </data>
+  <data name="WindowsUpdatePresetCustomDescription" xml:space="preserve">
+    <value>Поточні параметри Windows не збігаються повністю з жодним пресетом TweakHub. Виберіть режим, щоб замінити їх.</value>
+  </data>
+  <data name="WindowsUpdateCurrentMode" xml:space="preserve">
+    <value>Поточний режим: {0}</value>
+  </data>
+  <data name="WindowsUpdateBundledScript" xml:space="preserve">
+    <value>Вбудований локальний скрипт; віддалений код не завантажується</value>
+  </data>
+  <data name="WindowsUpdateSelectedMode" xml:space="preserve">
+    <value>Вибраний режим: {0}</value>
+  </data>
+  <data name="WindowsUpdateScriptMissing" xml:space="preserve">
+    <value>Вбудований скрипт пресету Windows Update відсутній.</value>
+  </data>
+  <data name="WindowsUpdateDisableTitle" xml:space="preserve">
+    <value>Вимкнути Windows Update?</value>
+  </data>
+  <data name="WindowsUpdateDisableWarning" xml:space="preserve">
+    <value>Це зупинить служби оновлення, вимкне пов’язані завдання та видалить завантажені файли оновлень. Оновлення безпеки не встановлюватимуться, доки не буде вибрано інший режим. Продовжити?</value>
+  </data>
+  <data name="WindowsUpdateApplying" xml:space="preserve">
+    <value>Застосування режиму Windows Update...</value>
+  </data>
+  <data name="WindowsUpdateApplyFailed" xml:space="preserve">
+    <value>Помилка режиму Windows Update</value>
+  </data>
+  <data name="WindowsUpdateApplied" xml:space="preserve">
+    <value>Режим Windows Update застосовано</value>
+  </data>
+  <data name="WindowsUpdateAppliedMessage" xml:space="preserve">
+    <value>Режим «{0}» успішно застосовано.</value>
+  </data>
+  <data name="WindowsUpdateRestartMessage" xml:space="preserve">
+    <value>Перезавантажте Windows, щоб завершити застосування режиму Windows Update.</value>
+  </data>
+  <data name="RestartVerificationTitle" xml:space="preserve">
+    <value>Перевірка після перезавантаження</value>
+  </data>
+  <data name="RestartVerificationDescription" xml:space="preserve">
+    <value>TweakHub перевірив зміни, що очікували на перезавантаження Windows.</value>
+  </data>
+  <data name="RestartVerificationVerified" xml:space="preserve">
+    <value>Перевірено: очікуваний стан активний.</value>
+  </data>
+  <data name="RestartVerificationFailed" xml:space="preserve">
+    <value>Помилка: очікуваний стан не активний.</value>
+  </data>
+  <data name="RestartVerificationPartial" xml:space="preserve">
+    <value>Частково: активна лише частина згрупованої зміни.</value>
+  </data>
+  <data name="RestartVerificationUnavailable" xml:space="preserve">
+    <value>Недоступно: цього пункту більше немає в поточному каталозі.</value>
+  </data>
+  <data name="RestartVerificationRetry" xml:space="preserve">
+    <value>Повторити</value>
+  </data>
+  <data name="RestartVerificationRestore" xml:space="preserve">
+    <value>Відновити оригінал</value>
+  </data>
+  <data name="RestartVerificationAcknowledge" xml:space="preserve">
+    <value>Підтвердити</value>
+  </data>
+  <data name="RestartVerificationRetryStarted" xml:space="preserve">
+    <value>Зміну застосовано повторно. Перезавантажте Windows, щоб перевірити її.</value>
+  </data>
+  <data name="RestartVerificationRestored" xml:space="preserve">
+    <value>Початковий стан відновлено.</value>
+  </data>
+  <data name="RestartVerificationActionFailed" xml:space="preserve">
+    <value>Операція не вдалася.</value>
+  </data>
+  <data name="PowerPlanTitle" xml:space="preserve">
+    <value>Схема живлення для продуктивності</value>
+  </data>
+  <data name="PowerPlanDescription" xml:space="preserve">
+    <value>Виберіть, яку схему активує твік «Примусова схема „Висока продуктивність“». Власні схеми (наприклад, імпортовані) розпізнаються після вибору; якщо «Висока продуктивність» Windows була видалена, TweakHub створить її знову з шаблону Windows.</value>
+  </data>
+  <data name="PowerPlanUse" xml:space="preserve">
+    <value>Використовувати цю схему</value>
+  </data>
+  <data name="PowerPlanOpenOptions" xml:space="preserve">
+    <value>Параметри живлення</value>
+  </data>
+  <data name="PowerPlanActive" xml:space="preserve">
+    <value>{0} (активна)</value>
+  </data>
+  <data name="PowerPlanRecreateHighPerformance" xml:space="preserve">
+    <value>Висока продуктивність (Windows, буде створена знову)</value>
+  </data>
+  <data name="PowerPlanCurrent" xml:space="preserve">
+    <value>Активна схема: {0}</value>
+  </data>
+  <data name="PowerPlanApplyFailed" xml:space="preserve">
+    <value>Схему живлення не змінено</value>
+  </data>
+  <data name="PowerPlanApplyFailedMessage" xml:space="preserve">
+    <value>Не вдалося активувати або відтворити схему. Переконайтеся, що вона досі є в «Параметрах живлення» і що ви прийняли запит адміністратора.</value>
+  </data>
+  <data name="PowerSectionTitle" xml:space="preserve">
+    <value>Схема живлення</value>
+  </data>
+  <data name="PowerSectionDescription" xml:space="preserve">
+    <value>Редагуйте будь-які параметри схеми живлення, зокрема приховані, порівнюйте її з іншою та керуйте своїми схемами. Значення записуються через той самий Windows API, що й powercfg.</value>
+  </data>
+  <data name="PowerTabEditor" xml:space="preserve">
+    <value>Редактор параметрів</value>
+  </data>
+  <data name="PowerTabPlans" xml:space="preserve">
+    <value>Схеми</value>
+  </data>
+  <data name="PowerEditPlan" xml:space="preserve">
+    <value>Схема для редагування</value>
+  </data>
+  <data name="PowerComparePlan" xml:space="preserve">
+    <value>Порівняти з</value>
+  </data>
+  <data name="PowerNoComparison" xml:space="preserve">
+    <value>Без порівняння</value>
+  </data>
+  <data name="PowerSearch" xml:space="preserve">
+    <value>Пошук</value>
+  </data>
+  <data name="PowerSearchPlaceholder" xml:space="preserve">
+    <value>Назва, опис або GUID</value>
+  </data>
+  <data name="PowerDifferentOnly" xml:space="preserve">
+    <value>Лише відмінні значення</value>
+  </data>
+  <data name="PowerShowHidden" xml:space="preserve">
+    <value>Показати приховані параметри</value>
+  </data>
+  <data name="PowerSubgroups" xml:space="preserve">
+    <value>Групи параметрів</value>
+  </data>
+  <data name="PowerAllSettings" xml:space="preserve">
+    <value>Усі параметри</value>
+  </data>
+  <data name="PowerOtherSettings" xml:space="preserve">
+    <value>Інші параметри</value>
+  </data>
+  <data name="PowerHidden" xml:space="preserve">
+    <value>Приховано</value>
+  </data>
+  <data name="PowerModified" xml:space="preserve">
+    <value>Не застосовано</value>
+  </data>
+  <data name="PowerUseCompare" xml:space="preserve">
+    <value>Використати це значення</value>
+  </data>
+  <data name="PowerCompareValue" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="PowerPluggedIn" xml:space="preserve">
+    <value>Від мережі</value>
+  </data>
+  <data name="PowerOnBattery" xml:space="preserve">
+    <value>Від акумулятора</value>
+  </data>
+  <data name="PowerNoSettings" xml:space="preserve">
+    <value>Жоден параметр не відповідає фільтрам.</value>
+  </data>
+  <data name="PowerNoPending" xml:space="preserve">
+    <value>Редагується {0}. Зміни застосовуються лише після натискання «Застосувати».</value>
+  </data>
+  <data name="PowerPending" xml:space="preserve">
+    <value>Ще не застосовано змін: {0}</value>
+  </data>
+  <data name="PowerApplied" xml:space="preserve">
+    <value>До {1} застосовано параметрів: {0}.</value>
+  </data>
+  <data name="PowerDiscard" xml:space="preserve">
+    <value>Відкинути зміни</value>
+  </data>
+  <data name="PowerDiscardTitle" xml:space="preserve">
+    <value>Відкинути зміни?</value>
+  </data>
+  <data name="PowerDiscardMessage" xml:space="preserve">
+    <value>Незастосованих змін: {0}. Вони будуть втрачені, якщо відкрити іншу схему.</value>
+  </data>
+  <data name="PowerApplyFailed" xml:space="preserve">
+    <value>Деякі параметри не застосовано</value>
+  </data>
+  <data name="PowerApplyFailedMessage" xml:space="preserve">
+    <value>Windows відхилила значень: {0}, навіть від імені адміністратора.
+
+{1}</value>
+  </data>
+  <data name="PowerPlansTitle" xml:space="preserve">
+    <value>Установлені схеми</value>
+  </data>
+  <data name="PowerPlansDescription" xml:space="preserve">
+    <value>Активуйте, дублюйте, перейменовуйте, експортуйте або видаляйте схеми. Перед експериментами продублюйте схему, щоб мати змогу повернутися до неї.</value>
+  </data>
+  <data name="PowerActive" xml:space="preserve">
+    <value>Активна схема</value>
+  </data>
+  <data name="PowerActivate" xml:space="preserve">
+    <value>Активувати</value>
+  </data>
+  <data name="PowerEditSettings" xml:space="preserve">
+    <value>Редагувати параметри</value>
+  </data>
+  <data name="PowerDuplicate" xml:space="preserve">
+    <value>Дублювати</value>
+  </data>
+  <data name="PowerRename" xml:space="preserve">
+    <value>Перейменувати</value>
+  </data>
+  <data name="PowerExport" xml:space="preserve">
+    <value>Експортувати (.pow)</value>
+  </data>
+  <data name="PowerImport" xml:space="preserve">
+    <value>Імпортувати .pow</value>
+  </data>
+  <data name="PowerDelete" xml:space="preserve">
+    <value>Видалити</value>
+  </data>
+  <data name="PowerDeleteMessage" xml:space="preserve">
+    <value>Видалити схему «{0}»? Windows не може відновити видалену власну схему; спершу експортуйте її, якщо вона може знову знадобитися.</value>
+  </data>
+  <data name="PowerNewName" xml:space="preserve">
+    <value>Назва схеми</value>
+  </data>
+  <data name="PowerCopyName" xml:space="preserve">
+    <value>{0} (копія)</value>
+  </data>
+  <data name="PowerActionFailed" xml:space="preserve">
+    <value>Windows не виконала дію</value>
+  </data>
+  <data name="PowerFileFilter" xml:space="preserve">
+    <value>Схема живлення (*.pow)|*.pow</value>
+  </data>
+  <data name="CategoryOrTweakNameEnableTaskbarEndTask" xml:space="preserve">
+    <value>Додати «Завершити завдання» в меню панелі завдань</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionEnableTaskbarEndTask" xml:space="preserve">
+    <value>Клацання правою кнопкою по застосунку на панелі завдань показує «Завершити завдання», що закриває завислий застосунок без Диспетчера завдань. Потрібна Windows 11 23H2 або новіша.</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableTelemetry" xml:space="preserve">
+    <value>Зменшити телеметрію Windows</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionDisableTelemetry" xml:space="preserve">
+    <value>Встановлює для діагностичних даних найнижчий рівень, дозволений редакцією (на Home і Pro — «Обов’язкові»), вимикає службу Connected User Experiences and Telemetry (DiagTrack) і припиняє запити відгуків. Для збірок Windows Insider це треба вимкнути назад.</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableConsumerContent" xml:space="preserve">
+    <value>Вимкнути рекомендований вміст і автовстановлення застосунків</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionDisableConsumerContent" xml:space="preserve">
+    <value>Забороняє Windows тихо встановлювати рекламовані застосунки та вимикає поради, пропозиції в меню «Пуск» і «Параметрах», рекомендації в «Пуску» та екран «завершіть налаштування пристрою».</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableBingSearch" xml:space="preserve">
+    <value>Прибрати результати Bing із пошуку Windows</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionDisableBingSearch" xml:space="preserve">
+    <value>Пошук у меню «Пуск» і на панелі завдань показує лише локальні результати: без вебпідказок Bing і без пошукових акцентів. Набуває чинності після виходу з системи або перезавантаження.</value>
+  </data>
+  <data name="CategoryOrTweakNameDisableFastStartup" xml:space="preserve">
+    <value>Вимкнути швидкий запуск</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionDisableFastStartup" xml:space="preserve">
+    <value>Повне вимкнення замість гібернації ядра. Драйвери й оновлення чисто завантажуються при кожному ввімкненні, а подвійне завантаження чи зміни BIOS безпечніші; запуск триває на кілька секунд довше.</value>
+  </data>
+  <data name="CategoryOrTweakNameDetailedBsod" xml:space="preserve">
+    <value>Показувати подробиці на синьому екрані</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionDetailedBsod" xml:space="preserve">
+    <value>Після збою екран зупинки також показує параметри помилки, які допомагають визначити винний драйвер. Більше нічого не змінює.</value>
+  </data>
+  <data name="CategoryOrTweakNameOptimizeNetworkForGaming" xml:space="preserve">
+    <value>Мережевий пресет низької затримки для ігор</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionOptimizeNetworkForGaming" xml:space="preserve">
+    <value>На вибраних адаптерах вимикає модерацію переривань та енергозбереження Ethernet (EEE, Green Ethernet, ultra low power) для Ethernet Intel і Realtek, а також енергозбереження та пакетування для Wi-Fi Intel. Змінюються лише параметри, які оголошує сам драйвер; інші адаптери не підтримуються. Нижчий пінг і менше стрибків, трохи більше навантаження на ЦП. Bufferbloat під час завантаження усувається на маршрутизаторі (SQM: fq_codel або CAKE). Набуває чинності після перезавантаження; відновлення повертає всі значення.</value>
+  </data>
+  <data name="CategoryOrTweakNameOptimizeFlipModel" xml:space="preserve">
+    <value>Оптимізувати вивід для independent flip</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionOptimizeFlipModel" xml:space="preserve">
+    <value>Independent flip налаштовує апаратне планування GPU, оптимізації для ігор у вікні та повноекранні оптимізації. Інші параметри DirectX зберігаються. Планування GPU потребує сумісного обладнання та драйвера.</value>
+  </data>
+  <data name="CategoryOrTweakNameLimitBackgroundUpdates" xml:space="preserve">
+    <value>Обмежити фонові завантаження Windows Update</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionLimitBackgroundUpdates" xml:space="preserve">
+    <value>Обмежує фонові завантаження оновлень і застосунків Store до 30% доступної пропускної здатності, щоб вони не забивали канал і не підвищували пінг під час ігор чи дзвінків. Завантаження, запущені вами, не обмежуються.</value>
+  </data>
+  <data name="NetworkPresetUnavailable" xml:space="preserve">
+    <value>Недоступно на цьому ПК: працює лише з адаптерами Ethernet Intel чи Realtek і Wi-Fi Intel, драйвер яких оголошує ці параметри. Виявлено: {0}.</value>
+  </data>
+  <data name="NetworkPresetNoAdapters" xml:space="preserve">
+    <value>немає адаптерів Ethernet чи Wi-Fi</value>
+  </data>
+  <data name="NetworkPresetChooseTitle" xml:space="preserve">
+    <value>Вибір мережевих адаптерів</value>
+  </data>
+  <data name="NetworkPresetChooseMessage" xml:space="preserve">
+    <value>Застосуйте пресет низької затримки до цих адаптерів. Перелічено лише підтримувані; зазвичай для гри використовується підключений дротовий.</value>
+  </data>
+  <data name="NetworkAdapterConnected" xml:space="preserve">
+    <value>підключено</value>
+  </data>
+  <data name="RevertedTweaksTitle" xml:space="preserve">
+    <value>Твіки, скасовані Windows</value>
+  </data>
+  <data name="RevertedTweaksMessage" xml:space="preserve">
+    <value>TweakHub застосував ці твіки, але їхні параметри повернулися до попередніх значень, зазвичай після оновлення Windows: {0}. Повторне застосування зберігає вашу початкову копію, тож «Відновити» й надалі повертає початкові значення.</value>
+  </data>
+  <data name="RevertedTweaksReapply" xml:space="preserve">
+    <value>Застосувати знову</value>
+  </data>
+  <data name="RiskSafe" xml:space="preserve">
+    <value>Безпечно</value>
+  </data>
+  <data name="RiskCosmetic" xml:space="preserve">
+    <value>Косметичний</value>
+  </data>
+  <data name="RiskModerate" xml:space="preserve">
+    <value>Помірний</value>
+  </data>
+  <data name="RiskCaution" xml:space="preserve">
+    <value>Обережно</value>
+  </data>
+  <data name="RiskSafeHint" xml:space="preserve">
+    <value>Низький ризик: легко скасувати, без побічних ефектів для стабільності.</value>
+  </data>
+  <data name="RiskCosmeticHint" xml:space="preserve">
+    <value>Змінює лише вигляд або візуальну реакцію Windows.</value>
+  </data>
+  <data name="RiskModerateHint" xml:space="preserve">
+    <value>Змінює поведінку системи: прочитайте опис і зберігайте резервну копію.</value>
+  </data>
+  <data name="RiskCautionHint" xml:space="preserve">
+    <value>Може вимкнути функції чи захист Windows: застосовуйте, лише якщо знаєте, що вам це потрібно.</value>
+  </data>
+  <data name="RiskLabel" xml:space="preserve">
+    <value>Рівень ризику</value>
+  </data>
+  <data name="RiskFilterLabel" xml:space="preserve">
+    <value>Показати</value>
+  </data>
+  <data name="RiskFilterAll" xml:space="preserve">
+    <value>Усі твіки</value>
+  </data>
+  <data name="RiskFilterRecommended" xml:space="preserve">
+    <value>Рекомендовано</value>
+  </data>
+  <data name="RiskFilterCount" xml:space="preserve">
+    <value>Твіків: {0}</value>
+  </data>
+  <data name="WindowsBuildUnavailable" xml:space="preserve">
+    <value>Застосовність не перевірено на цій збірці Windows.</value>
+  </data>
+  <data name="TogglePresetConflict" xml:space="preserve"><value>Перш ніж змінювати цей параметр, відновіть активний пресет Windows Update.</value></data>
+  <data name="PresetToggleConflict" xml:space="preserve"><value>Перш ніж застосувати пресет Windows Update, відновіть окремі параметри драйверів чи метаданих пристроїв.</value></data>
+  <data name="FullscreenTweakConflict" xml:space="preserve"><value>Перш ніж змінювати цей параметр, відновіть інший параметр повноекранної оптимізації.</value></data>
+  <data name="RegistryBackupRetained" xml:space="preserve"><value>Резервна копія досі доступна. Відновлення не підтверджено. Поточне значення реєстру могло змінитися поза TweakHub.</value></data>
+  <data name="AiVisibilityConflict" xml:space="preserve"><value>Поточну політику видимості сторінок «Параметрів» не можна змінити, не зачепивши інші сторінки.</value></data>
+  <data name="RegistryRollbackIncomplete" xml:space="preserve"><value>Відкат неповний. TweakHub зберіг резервну копію.</value></data>
+  <data name="CategoryOrTweakNameBrowsers" xml:space="preserve">
+    <value>Браузери</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionBrowsers" xml:space="preserve">
+    <value>Політики на рівні комп’ютера для Chrome, Edge, Brave, Vivaldi, Chromium і Firefox. Після цього браузери показують «Керується вашою організацією». Перезапустіть браузер, щоб застосувати.</value>
+  </data>
+  <data name="CategoryOrTweakNameBrowserPrivacy" xml:space="preserve">
+    <value>Обмежити телеметрію та стеження в браузерах</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionBrowserPrivacy" xml:space="preserve">
+    <value>Вимикає збирання URL-даних, хмарну перевірку правопису та звіти про мережеві помилки в Chrome, Brave, Vivaldi і Chromium, опитування Chrome та підказки на сторінках помилок, звіти про використання Brave, діагностичні дані, рекомендації та помічника покупок Edge, телеметрію й дослідження Firefox. Блокує сторонні cookie в браузерах на Chromium, що може порушити деякі входи та вбудований вміст. Chrome ігнорує параметр звітів про використання на ПК, не керованих організацією.</value>
+  </data>
+  <data name="CategoryOrTweakNameBrowserNoBackground" xml:space="preserve">
+    <value>Заборонити браузерам працювати у фоні</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionBrowserNoBackground" xml:space="preserve">
+    <value>Chrome, Edge, Brave, Vivaldi і Chromium припиняють роботу після закриття останнього вікна, Edge не завантажується заздалегідь під час входу, а неактивні вкладки присипляються для економії пам’яті (сплячі вкладки Edge, Memory Saver у Chrome, Brave і Vivaldi).</value>
+  </data>
+  <data name="CategoryOrTweakNameBrowserSecurity" xml:space="preserve">
+    <value>Посилити безпеку браузерів</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionBrowserSecurity" xml:space="preserve">
+    <value>Chrome, Edge, Brave, Vivaldi і Chromium використовують DNS over HTTPS, якщо постачальник DNS це підтримує, і блокують розширення, які інші програми встановлюють поза магазином браузера. Chrome, Brave, Vivaldi і Chromium також переводять сторінки на HTTPS; Chrome попереджає про викрадені паролі, а Edge залишає перевірку тайпсквотингу ввімкненою.</value>
+  </data>
+  <data name="ShowExplorerExtensions" xml:space="preserve"><value>Показувати розширення файлів</value></data>
+  <data name="ShowExplorerExtensionsDescription" xml:space="preserve"><value>Показувати розширення відомих типів файлів у Провіднику.</value></data>
+  <data name="HideExplorerHistory" xml:space="preserve"><value>Приховати нещодавні та часті елементи</value></data>
+  <data name="HideExplorerHistoryDescription" xml:space="preserve"><value>Приховати нещодавні файли та часто використовувані папки на головній сторінці Провідника.</value></data>
+  <data name="CategoryOrTweakNameNvidiaContiguousMemory" xml:space="preserve">
+    <value>Суцільна системна пам’ять NVIDIA</value>
+  </data>
+  <data name="CategoryOrTweakDescriptionNvidiaContiguousMemory" xml:space="preserve">
+    <value>Просить драйвер NVIDIA віддавати перевагу суцільним блокам оперативної пам’яті. Ефект залежить від версії драйвера.</value>
+  </data>
+  <data name="NvidiaContiguousMemoryUnavailable" xml:space="preserve">
+    <value>Не виявлено GPU NVIDIA з графічним драйвером NVIDIA.</value>
+  </data>
+  <data name="DetailMinimumProcessorState" xml:space="preserve"><value>Утримання процесора на високому мінімальному рівні продуктивності може зробити вентилятори гучнішими навіть за легких навантажень. Перш ніж залишити цей параметр, порівняйте температури та продуктивність на власних задачах.</value></data>
+  <data name="DetailWindowsSearch" xml:space="preserve"><value>Пошук файлів і вмісту може тривати довше. Застосунки, що використовують індекс Windows, як-от класичний Outlook, також можуть повільніше видавати результати. Якщо індексування надто активне, спробуйте звузити його область у «Параметрах» Windows.</value></data>
+  <data name="DetailHibernation" xml:space="preserve"><value>Ноутбук більше не зможе зберегти сеанс на диск перед повним розрядженням. Залиште гібернацію, якщо покладаєтеся на неї для відновлення роботи.</value></data>
+  <data name="DetailRestartWindows" xml:space="preserve"><value>Перезавантажте Windows, щоб завершити перевірку.</value></data>
+  <data name="DetailNoRestart" xml:space="preserve"><value>Перезавантаження не потрібне.</value></data>
+  <data name="DetailMicrosoftDocumentation" xml:space="preserve"><value>Документація Microsoft</value></data>
+  <data name="AdvertisingPrivacyPreset" xml:space="preserve"><value>Реклама та пропозиції</value></data>
+  <data name="AdvertisingPrivacyMachineScope" xml:space="preserve"><value>Увесь ПК (політика діє у Windows Enterprise та Education)</value></data>
+  <data name="AdvertisingPrivacyAlreadyActive" xml:space="preserve"><value>Уже активно</value></data>
+  <data name="AdvertisingPrivacyWillApply" xml:space="preserve"><value>Буде застосовано</value></data>
+  <data name="AdvertisingPrivacyPartiallyActive" xml:space="preserve"><value>Активно: {0}, буде застосовано: {1}</value></data>
+  <data name="AdvertisingPrivacyApplyFailed" xml:space="preserve"><value>TweakHub не вдалося завершити пресет. Відкрийте попередній перегляд знову, щоб перевірити поточні параметри.</value></data>
+  <data name="TweakOperationBusy" xml:space="preserve"><value>Триває інша операція. Дочекайтеся її завершення й повторіть спробу.</value></data>
+  <data name="TweakVerificationFailed" xml:space="preserve"><value>TweakHub не вдалося перевірити потрібний стан. Оновіть і перевірте поточний стан перед повторною спробою.</value></data>
+  <data name="RegistryChangedBeforeApply" xml:space="preserve"><value>Значення реєстру змінилося під час підготовки. Оновіть попередній перегляд перед повторною спробою.</value></data>
+  <data name="TweakStateActive" xml:space="preserve"><value>Активно</value></data>
+  <data name="TweakStateApplying" xml:space="preserve"><value>Застосування зміни…</value></data>
+  <data name="TweakStateFailed" xml:space="preserve"><value>Остання зміна не вдалася</value></data>
+  <data name="TweakStateRestartPending" xml:space="preserve"><value>Очікує перезавантаження Windows</value></data>
+  <data name="NetworkPresetNoSupportedAdapters" xml:space="preserve"><value>Жоден вибраний мережевий адаптер не підтримує цей пресет. Перевірте вибір адаптерів перед повторною спробою.</value></data>
+</root>

@@ -60,7 +60,7 @@
                                         Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
                                         Visibility="{Binding IsPreviewVisible, Converter={StaticResource BoolToVis}}">
                                     <TextBox Text="{Binding Preview, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap" BorderThickness="0"
-                                             Background="Transparent" FontFamily="Cascadia Mono, Consolas" FontSize="12" Margin="4"
+                                             Background="Transparent" FontFamily="Cascadia Mono, Consolas" FlowDirection="LeftToRight" FontSize="12" Margin="4"
                                              AutomationProperties.Name="{loc:Loc Security:PoliciesShowValues}"/>
                                 </Border>
                             </StackPanel>

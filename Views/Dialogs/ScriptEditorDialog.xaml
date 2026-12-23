@@ -58,7 +58,7 @@
             <DockPanel Grid.Row="4">
                 <TextBlock x:Name="ContentLabel" Text="{loc:Loc Scripts:ScriptCode}" Style="{StaticResource FieldLabelStyle}" DockPanel.Dock="Top"/>
                 <TextBox x:Name="ContentTextBox" Style="{StaticResource FieldMultilineStyle}" AcceptsReturn="True" AcceptsTab="True" TextWrapping="Wrap"
-                         VerticalScrollBarVisibility="Auto" FontFamily="Consolas" VerticalContentAlignment="Top"
+                         VerticalScrollBarVisibility="Auto" FontFamily="Consolas" FlowDirection="LeftToRight" VerticalContentAlignment="Top"
                          AutomationProperties.LabeledBy="{Binding ElementName=ContentLabel}"/>
             </DockPanel>
 

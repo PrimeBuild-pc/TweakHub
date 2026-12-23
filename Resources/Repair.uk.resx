@@ -1,0 +1,447 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Відновлення</value></data>
+  <data name="Description" xml:space="preserve">
+    <value>Розкажіть, що не так. TweakHub перевіряє ПК, нічого не змінюючи, пояснює знайдене та пропонує рішення.</value>
+  </data>
+  <data name="Unavailable" xml:space="preserve"><value>Недоступно (помилка Windows {0})</value></data>
+  <data name="Session" xml:space="preserve"><value>Запис пулу ядра</value></data>
+  <data name="Start" xml:space="preserve"><value>Почати запис</value></data>
+  <data name="Mark" xml:space="preserve"><value>Позначити симптом</value></data>
+  <data name="Stop" xml:space="preserve"><value>Завершити й оцінити</value></data>
+  <data name="BeginLoad" xml:space="preserve"><value>Почати навантаження</value></data>
+  <data name="BeginIdle" xml:space="preserve"><value>Повернутися до простою</value></data>
+  <data name="Baseline" xml:space="preserve"><value>Базовий простій</value></data>
+  <data name="Workload" xml:space="preserve"><value>Навантаження</value></data>
+  <data name="Recovery" xml:space="preserve"><value>Простій після навантаження</value></data>
+  <data name="Symptom" xml:space="preserve"><value>Симптом позначено</value></data>
+  <data name="Coverage" xml:space="preserve"><value>Зібрано зразків пам’яті: {0} / {1}</value></data>
+  <data name="Timeline" xml:space="preserve"><value>Хронологія пам’яті</value></data>
+  <data name="Time" xml:space="preserve"><value>Минуло</value></data>
+  <data name="Phase" xml:space="preserve"><value>Фаза</value></data>
+  <data name="Nonpaged" xml:space="preserve"><value>Невивантажуваний (МіБ)</value></data>
+  <data name="Paged" xml:space="preserve"><value>Вивантажуваний (МіБ)</value></data>
+  <data name="Available" xml:space="preserve"><value>Доступно (МіБ)</value></data>
+  <data name="Commit" xml:space="preserve"><value>Виділено (%)</value></data>
+  <data name="NoGrowth" xml:space="preserve"><value>У цьому сеансі стійкого зростання невивантажуваного пулу не спостерігалося.</value></data>
+  <data name="SuspectedGrowth" xml:space="preserve"><value>Підозра на зростання невивантажуваного пулу. Він неодноразово зростав під навантаженням і лишався підвищеним у простої. Причина невідома. Порівняйте теги за допомогою PoolMon.</value></data>
+  <data name="Inconclusive" xml:space="preserve"><value>Тенденція непереконлива. Повторіть із тим самим навантаженням, стабільним базовим станом і довшим простоєм.</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>Тенденцію не перевірено. Фаза була закороткою, зразок не вдався або був розрив у вибірці.</value></data>
+  <data name="Evidence" xml:space="preserve"><value>Базовий простій {0:N1} МіБ · Зміна після навантаження {1:+0.0;-0.0;0.0} МіБ</value></data>
+  <data name="Previous" xml:space="preserve"><value>Попередній запис у цьому сеансі застосунку ({0:g}) · Зміна пулу {2:+0.0;-0.0;0.0} МіБ. {1}</value></data>
+  <data name="Tools" xml:space="preserve"><value>Інструменти усунення несправностей Microsoft</value></data>
+  <data name="PoolMonGuide" xml:space="preserve"><value> — Порівнюйте байти, виділення та звільнення за тегами під навантаженням і в простої. Сам тег не визначає драйвер.</value></data>
+  <data name="RamMapGuide" xml:space="preserve"><value> — Порівнюйте знімки фізичної пам’яті за однакових періодів навантаження та простою.</value></data>
+  <data name="WprGuide" xml:space="preserve"><value> — Якщо тег неоднозначний, запишіть коротке трасування Pool usage і перегляньте стеки виділень у WPA. Трасування зберігайте локально.</value></data>
+  <data name="LinkError" xml:space="preserve"><value>Не вдалося відкрити документацію Microsoft. {0}</value></data>
+  <data name="DeviceTitle" xml:space="preserve"><value>Пристрої та переривання</value></data>
+  <data name="DeviceStart" xml:space="preserve"><value>Почати захоплення пристроїв</value></data>
+  <data name="DeviceCapturing" xml:space="preserve"><value>Триває запис. Відтворіть симптом і позначте, коли він виникає.</value></data>
+  <data name="DeviceCancelled" xml:space="preserve"><value>Захоплення скасовано.</value></data>
+  <data name="DeviceFailed" xml:space="preserve"><value>Захоплення недоступне. Повторіть, якщо лічильники продуктивності Windows і журнал «Система» доступні.</value></data>
+  <data name="DeviceMarked" xml:space="preserve"><value>Триває запис · позначок симптомів: {0}</value></data>
+  <data name="DeviceObservation" xml:space="preserve"><value>Спостереження</value></data>
+  <data name="DeviceCoverage" xml:space="preserve"><value>Зразки ЦП: {0}/{1} · {2}</value></data>
+  <data name="DeviceEventCount" xml:space="preserve"><value>Події пристроїв: {0}</value></data>
+  <data name="DeviceEventLimit" xml:space="preserve"><value>Події пристроїв: показано останні {0}</value></data>
+  <data name="DeviceEventUnavailable" xml:space="preserve"><value>Журнал «Система» не перевірено</value></data>
+  <data name="DeviceCounters" xml:space="preserve"><value>ЦП {0} · час DPC {1}% · час переривань {2}% · переривань/с {3:N0} · DPC у черзі/с {4:N0}</value></data>
+  <data name="DeviceEvent" xml:space="preserve"><value>Журнал «Система» · {0} · Подія {1}</value></data>
+  <data name="Question" xml:space="preserve">
+    <value>Що відбувається?</value>
+  </data>
+  <data name="Symptom_Games" xml:space="preserve">
+    <value>Ігри смикаються або гальмують</value>
+  </data>
+  <data name="Symptom_Games_Hint" xml:space="preserve">
+    <value>Раптові просідання, ривки або затримка керування</value>
+  </data>
+  <data name="Symptom_Crashes" xml:space="preserve">
+    <value>Зависання, збої або сині екрани</value>
+  </data>
+  <data name="Symptom_Crashes_Hint" xml:space="preserve">
+    <value>ПК зупиняється, перезавантажується або закриває програми</value>
+  </data>
+  <data name="Symptom_Dropouts" xml:space="preserve">
+    <value>Пристрій відключається</value>
+  </data>
+  <data name="Symptom_Dropouts_Hint" xml:space="preserve">
+    <value>USB, миша, контролер або звук</value>
+  </data>
+  <data name="Symptom_Slow" xml:space="preserve">
+    <value>ПК повільний або бракує пам'яті</value>
+  </data>
+  <data name="Symptom_Slow_Hint" xml:space="preserve">
+    <value>Усе триває довше або з часом гіршає</value>
+  </data>
+  <data name="Symptom_Broken" xml:space="preserve">
+    <value>Windows або програми поводяться дивно</value>
+  </data>
+  <data name="Symptom_Broken_Hint" xml:space="preserve">
+    <value>Пошкоджені файли, Microsoft Store, меню «Пуск»</value>
+  </data>
+  <data name="Symptom_Network" xml:space="preserve">
+    <value>Проблеми з інтернетом або мережею</value>
+  </data>
+  <data name="Symptom_Network_Hint" xml:space="preserve">
+    <value>Немає з'єднання або сайти не відкриваються</value>
+  </data>
+  <data name="Symptom_Update" xml:space="preserve">
+    <value>Windows Update дає збій</value>
+  </data>
+  <data name="Symptom_Update_Hint" xml:space="preserve">
+    <value>Оновлення не завантажуються або не встановлюються</value>
+  </data>
+  <data name="Symptom_Features" xml:space="preserve">
+    <value>Друк, OneDrive або Gaming Services</value>
+  </data>
+  <data name="Symptom_Features_Hint" xml:space="preserve">
+    <value>Одна з цих функцій Windows перестала працювати</value>
+  </data>
+  <data name="Symptom_General" xml:space="preserve">
+    <value>Не знаю: виконати загальну перевірку</value>
+  </data>
+  <data name="Symptom_General_Hint" xml:space="preserve">
+    <value>Перевіряє все, що перелічено вище</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Назад до всіх проблем</value>
+  </data>
+  <data name="Step1" xml:space="preserve">
+    <value>1. Перевірка</value>
+  </data>
+  <data name="Step2" xml:space="preserve">
+    <value>2. Що ми знайшли</value>
+  </data>
+  <data name="Step3" xml:space="preserve">
+    <value>3. Що можна зробити</value>
+  </data>
+  <data name="Step4" xml:space="preserve">
+    <value>4. Перевірити знову</value>
+  </data>
+  <data name="Checking" xml:space="preserve">
+    <value>Триває перевірка. Нічого не змінюється.</value>
+  </data>
+  <data name="CheckCancelled" xml:space="preserve">
+    <value>Перевірку скасовано.</value>
+  </data>
+  <data name="CheckAgain" xml:space="preserve">
+    <value>Перевірити знову</value>
+  </data>
+  <data name="Found" xml:space="preserve">
+    <value>Що ми знайшли</value>
+  </data>
+  <data name="SummaryIssues" xml:space="preserve">
+    <value>Пункти, на які варто звернути увагу: {0}.</value>
+  </data>
+  <data name="SummaryNone" xml:space="preserve">
+    <value>Ці перевірки не виявили проблем. Це не означає, що проблеми немає.</value>
+  </data>
+  <data name="SummaryNotChecked" xml:space="preserve">
+    <value>Не перевірено: {0}.</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Подробиці</value>
+  </data>
+  <data name="LastSeen" xml:space="preserve">
+    <value>Зафіксовано разів: {0} · востаннє {1:g}</value>
+  </data>
+  <data name="State_NoIssue" xml:space="preserve">
+    <value>Проблем не виявлено</value>
+  </data>
+  <data name="State_Suspected" xml:space="preserve">
+    <value>Підозра</value>
+  </data>
+  <data name="State_Confirmed" xml:space="preserve">
+    <value>Підтверджено</value>
+  </data>
+  <data name="State_NotChecked" xml:space="preserve">
+    <value>Не перевірено</value>
+  </data>
+  <data name="Check_BlueScreens" xml:space="preserve">
+    <value>Сині екрани</value>
+  </data>
+  <data name="Check_Shutdowns" xml:space="preserve">
+    <value>Неочікувані вимкнення</value>
+  </data>
+  <data name="Check_Hardware" xml:space="preserve">
+    <value>Апаратні помилки (WHEA)</value>
+  </data>
+  <data name="Check_Display" xml:space="preserve">
+    <value>Скидання відеодрайвера</value>
+  </data>
+  <data name="Check_AppCrashes" xml:space="preserve">
+    <value>Збої програм</value>
+  </data>
+  <data name="Check_Disks" xml:space="preserve">
+    <value>Стан дисків</value>
+  </data>
+  <data name="Check_Devices" xml:space="preserve">
+    <value>Пристрої з проблемами</value>
+  </data>
+  <data name="Check_Memory" xml:space="preserve">
+    <value>Пам'ять зараз</value>
+  </data>
+  <data name="Check_PendingRestart" xml:space="preserve">
+    <value>Очікуване перезавантаження</value>
+  </data>
+  <data name="Check_FreeSpace" xml:space="preserve">
+    <value>Вільне місце на диску Windows</value>
+  </data>
+  <data name="Check_NetworkLink" xml:space="preserve">
+    <value>Мережеве з'єднання</value>
+  </data>
+  <data name="Check_NetworkDns" xml:space="preserve">
+    <value>Розпізнавання імен (DNS)</value>
+  </data>
+  <data name="Check_UpdateHistory" xml:space="preserve">
+    <value>Невдалі оновлення</value>
+  </data>
+  <data name="Check_Services" xml:space="preserve">
+    <value>Вимкнені служби Windows</value>
+  </data>
+  <data name="Find_BlueScreens" xml:space="preserve">
+    <value>Windows зафіксувала синіх екранів: {0} за останні {1} днів. Запис не повідомляє причину.</value>
+  </data>
+  <data name="Find_NoBlueScreens" xml:space="preserve">
+    <value>За останні {0} днів синіх екранів не зафіксовано.</value>
+  </data>
+  <data name="Find_Shutdowns" xml:space="preserve">
+    <value>Неочікуваних вимкнень за останні {1} днів: {0}. Зникнення живлення, примусове вимкнення й зависання тут виглядають однаково.</value>
+  </data>
+  <data name="Find_NoShutdowns" xml:space="preserve">
+    <value>За останні {0} днів неочікуваних вимкнень не зафіксовано.</value>
+  </data>
+  <data name="Find_Hardware" xml:space="preserve">
+    <value>Подій апаратних помилок за останні {1} днів: {0}. Їх можуть спричиняти процесор, пам'ять, пристрої PCIe або розгін.</value>
+  </data>
+  <data name="Find_NoHardware" xml:space="preserve">
+    <value>За останні {0} днів апаратних помилок не зафіксовано.</value>
+  </data>
+  <data name="Find_Display" xml:space="preserve">
+    <value>Відеодрайвер переставав відповідати й був скинутий разів: {0} за останні {1} днів.</value>
+  </data>
+  <data name="Find_NoDisplay" xml:space="preserve">
+    <value>За останні {0} днів скидань відеодрайвера не зафіксовано.</value>
+  </data>
+  <data name="Find_UpdateHistory" xml:space="preserve">
+    <value>Невдалих установлень оновлень за останні {1} днів: {0}. Пізніша спроба могла бути успішною; коди помилок є в подробицях.</value>
+  </data>
+  <data name="Find_NoUpdateHistory" xml:space="preserve">
+    <value>За останні {0} днів невдалих установлень оновлень не зафіксовано.</value>
+  </data>
+  <data name="Find_LogTruncated" xml:space="preserve">
+    <value>Журнал подій задовгий, щоб прочитати його повністю, тому це не можна виключити.</value>
+  </data>
+  <data name="Find_NotChecked" xml:space="preserve">
+    <value>Windows не повернула цю інформацію (бракує дозволу, дані недоступні або минув час очікування).</value>
+  </data>
+  <data name="Find_AppCrashes" xml:space="preserve">
+    <value>Збоїв програм за останні {1} днів: {0}. У подробицях перелічено, яких саме.</value>
+  </data>
+  <data name="Find_NoAppCrashes" xml:space="preserve">
+    <value>Збоїв програм за останні {1} днів: {0}, це в межах норми.</value>
+  </data>
+  <data name="Find_DiskUnhealthy" xml:space="preserve">
+    <value>Дисків, які Windows позначає як несправні: {0}. Насамперед створіть резервну копію файлів.</value>
+  </data>
+  <data name="Find_DiskErrors" xml:space="preserve">
+    <value>Зафіксовано помилки диска (подій за останні {1} днів: {0}, або невиправлені помилки на диску). Перевірте кабелі та зробіть резервну копію.</value>
+  </data>
+  <data name="Find_NoDisks" xml:space="preserve">
+    <value>Windows повідомляє, що всі диски справні, помилок диска за останні {0} днів немає.</value>
+  </data>
+  <data name="Find_NoDisksNoCounters" xml:space="preserve">
+    <value>Windows повідомляє, що всі диски справні, помилок диска за останні {0} днів немає. Докладні лічильники помилок прочитати не вдалося.</value>
+  </data>
+  <data name="Find_Devices" xml:space="preserve">
+    <value>Пристроїв, які Windows позначає кодом проблеми: {0}.</value>
+  </data>
+  <data name="Find_NoDevices" xml:space="preserve">
+    <value>Жоден підключений пристрій не повідомляє про проблему.</value>
+  </data>
+  <data name="Find_MemoryFull" xml:space="preserve">
+    <value>Пам'ять зараз майже заповнена: виділено {0}%, доступно {1} МіБ. Закрийте програми або запишіть зростання.</value>
+  </data>
+  <data name="Find_PoolLarge" xml:space="preserve">
+    <value>Пам'ять ядра незвично велика ({0} МіБ невивантажуваного пулу). Один замір не доводить витік: записуйте її з плином часу.</value>
+  </data>
+  <data name="Find_NoMemory" xml:space="preserve">
+    <value>Зараз пам'яті достатньо. Повільне зростання видно лише в записі.</value>
+  </data>
+  <data name="Find_PendingRestart" xml:space="preserve">
+    <value>Windows чекає перезавантаження, щоб завершити встановлення або зміну.</value>
+  </data>
+  <data name="Find_NoPendingRestart" xml:space="preserve">
+    <value>Перезавантаження не очікується.</value>
+  </data>
+  <data name="Find_FreeSpace" xml:space="preserve">
+    <value>На диску Windows мало місця: вільно {0} ГБ ({1}%). Оновленням та іграм потрібен простір.</value>
+  </data>
+  <data name="Find_NoFreeSpace" xml:space="preserve">
+    <value>Вільно {0} ГБ на диску Windows ({1}%).</value>
+  </data>
+  <data name="Find_NetworkLink" xml:space="preserve">
+    <value>Жоден мережевий адаптер не підключений. Перевірте кабель або Wi-Fi.</value>
+  </data>
+  <data name="Find_NoNetworkLink" xml:space="preserve">
+    <value>Мережевий адаптер підключений.</value>
+  </data>
+  <data name="Find_NetworkDns" xml:space="preserve">
+    <value>З'єднання є, але тестове ім'я не розпізналося. Причиною може бути DNS-сервер, маршрутизатор або фільтр.</value>
+  </data>
+  <data name="Find_NoNetworkDns" xml:space="preserve">
+    <value>Тестове ім'я успішно розпізнано.</value>
+  </data>
+  <data name="Find_Services" xml:space="preserve">
+    <value>Потрібні тут служби вимкнені: {0}. Їх міг вимкнути твік або інший інструмент.</value>
+  </data>
+  <data name="Find_NoServices" xml:space="preserve">
+    <value>Відповідні служби Windows не вимкнені.</value>
+  </data>
+  <data name="WhatToDo" xml:space="preserve">
+    <value>Що можна зробити</value>
+  </data>
+  <data name="SafestFirst" xml:space="preserve">
+    <value>Спочатку найбезпечніше. Нічого не запуститься, доки ви не виберете й не підтвердите.</value>
+  </data>
+  <data name="Supported" xml:space="preserve">
+    <value>Підказано знайденим</value>
+  </data>
+  <data name="Attempt" xml:space="preserve">
+    <value>Спроба: знайдене на це не вказує</value>
+  </data>
+  <data name="Admin" xml:space="preserve">
+    <value>Потрібні права адміністратора</value>
+  </data>
+  <data name="NoAdmin" xml:space="preserve">
+    <value>Права адміністратора не потрібні</value>
+  </data>
+  <data name="NeedsRestart" xml:space="preserve">
+    <value>Потрібне перезавантаження</value>
+  </data>
+  <data name="Duration" xml:space="preserve">
+    <value>До {0} хв</value>
+  </data>
+  <data name="Undo_NothingChanges" xml:space="preserve">
+    <value>Сам по собі нічого не змінює</value>
+  </data>
+  <data name="Undo_Partly" xml:space="preserve">
+    <value>Скасовується лише частково</value>
+  </data>
+  <data name="Undo_No" xml:space="preserve">
+    <value>Неможливо скасувати</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>Відкрити</value>
+  </data>
+  <data name="ShowRecording" xml:space="preserve">
+    <value>Показати запис</value>
+  </data>
+  <data name="Run" xml:space="preserve">
+    <value>Запустити…</value>
+  </data>
+  <data name="Act_cleanup" xml:space="preserve">
+    <value>Звільнити місце та очистити кеші шейдерів</value>
+  </data>
+  <data name="Act_cleanup_What" xml:space="preserve">
+    <value>Відкриває «Очищення», де ви вибираєте, що видалити. Перебудова кешів шейдерів може допомогти від ривків.</value>
+  </data>
+  <data name="Act_devices" xml:space="preserve">
+    <value>Перевірити пристрої та драйвери</value>
+  </data>
+  <data name="Act_devices_What" xml:space="preserve">
+    <value>Відкриває «Пристрої», щоб переглянути коди проблем, драйвери та з'єднання.</value>
+  </data>
+  <data name="Act_power" xml:space="preserve">
+    <value>Перевірити параметри живлення</value>
+  </data>
+  <data name="Act_power_What" xml:space="preserve">
+    <value>Енергозбереження може призупиняти порти USB або знижувати частоти.</value>
+  </data>
+  <data name="Act_startup" xml:space="preserve">
+    <value>Перевірити програми автозапуску</value>
+  </data>
+  <data name="Act_startup_What" xml:space="preserve">
+    <value>Програми, що запускаються разом із Windows, займають пам'ять і час процесора.</value>
+  </data>
+  <data name="Act_diagnostics" xml:space="preserve">
+    <value>Переглянути історію інцидентів</value>
+  </data>
+  <data name="Act_diagnostics_What" xml:space="preserve">
+    <value>Відкриває діагностику Майстерні з хронологією помилок і відомостями про диски.</value>
+  </data>
+  <data name="Act_memory" xml:space="preserve">
+    <value>Записати пам'ять під час проблеми</value>
+  </data>
+  <data name="Act_memory_What" xml:space="preserve">
+    <value>Покроковий запис, який показує, чи росте пам'ять ядра та чи лишається високою.</value>
+  </data>
+  <data name="Act_device" xml:space="preserve">
+    <value>Записати пристрої та переривання під час проблеми</value>
+  </data>
+  <data name="Act_device_What" xml:space="preserve">
+    <value>Короткий захват, що зіставляє вашу позначку з перериваннями процесора та подіями пристроїв.</value>
+  </data>
+  <data name="Act_backup" xml:space="preserve">
+    <value>Створити копію файлів і перевірити диск</value>
+  </data>
+  <data name="Act_backup_What" xml:space="preserve">
+    <value>Спочатку скопіюйте важливе на інший диск, потім перевірте цей і його кабелі. Відновлення й довгі сканування можуть навантажити несправний диск.</value>
+  </data>
+  <data name="Act_restart" xml:space="preserve">
+    <value>Перезавантажити ПК</value>
+  </data>
+  <data name="Act_restart_What" xml:space="preserve">
+    <value>Збережіть роботу, перезавантажте через меню «Пуск» і перевірте знову.</value>
+  </data>
+  <data name="AfterSuccess" xml:space="preserve">
+    <value>{0} завершено без помилок. Це не доводить, що проблема зникла: перезавантажтеся, якщо попросять, і перевірте знову.</value>
+  </data>
+  <data name="AfterFailure" xml:space="preserve">
+    <value>{0} не завершено успішно. Дивіться журнал скрипту в «Автоматизованих скриптах».</value>
+  </data>
+  <data name="Change" xml:space="preserve">
+    <value>{0}: {1} → {2}</value>
+  </data>
+  <data name="NoChanges" xml:space="preserve">
+    <value>Після попередньої перевірки жоден результат не змінився.</value>
+  </data>
+  <data name="Recordings" xml:space="preserve">
+    <value>Розширені записи</value>
+  </data>
+  <data name="RecordingsHere" xml:space="preserve">
+    <value>Запишіть проблему, поки вона відбувається</value>
+  </data>
+  <data name="MemoryStep1" xml:space="preserve">
+    <value>Крок 1. Коли ПК не навантажений, виберіть «Почати запис» і зачекайте.</value>
+  </data>
+  <data name="MemoryStep2" xml:space="preserve">
+    <value>Крок 2. Виберіть «Почати навантаження», а потім зробіть те, що викликає проблему.</value>
+  </data>
+  <data name="MemoryStep3" xml:space="preserve">
+    <value>Крок 3. Закрийте ту програму, виберіть «Повернутися до простою», зачекайте щонайменше хвилину й завершіть. Запис зупиниться сам через 30 хвилин або коли ви покинете сторінку.</value>
+  </data>
+  <data name="Elapsed" xml:space="preserve">
+    <value>{0} · минуло {1} · наступний крок через {2:N0} с</value>
+  </data>
+  <data name="ElapsedReady" xml:space="preserve">
+    <value>{0} · минуло {1} · можна продовжувати</value>
+  </data>
+  <data name="DeviceStep1" xml:space="preserve">
+    <value>Крок 1. Виберіть «Почати захват пристроїв». Це триває близько 20 секунд.</value>
+  </data>
+  <data name="DeviceStep2" xml:space="preserve">
+    <value>Крок 2. Відтворіть відключення чи ривок і виберіть «Позначити симптом» у мить, коли це стається.</value>
+  </data>
+  <data name="DeviceStep3" xml:space="preserve">
+    <value>Крок 3. Порівняйте позначку з рядками нижче. Кожен замір показує процесор із найбільшим часом DPC та переривань; захват не може назвати драйвер, що спричинив сплеск.</value>
+  </data>
+  <data name="DeviceElapsed" xml:space="preserve">
+    <value>Минуло {0} · зупиниться сам, не більше {1}</value>
+  </data>
+</root>

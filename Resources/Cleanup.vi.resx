@@ -1,0 +1,230 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Dọn dẹp</value></data>
+  <data name="Scan" xml:space="preserve"><value>Quét nhanh</value></data>
+  <data name="CleanSelected" xml:space="preserve"><value>Dọn mục đã chọn</value></data>
+  <data name="PreviewCleanup" xml:space="preserve"><value>Xem trước dọn dẹp</value></data>
+  <data name="PreviewItems" xml:space="preserve"><value>Mục đã chọn để xóa</value></data>
+  <data name="Components" xml:space="preserve"><value>Kho thành phần Windows</value></data>
+  <data name="ComponentHint" xml:space="preserve"><value>Phân tích kho thành phần riêng. Dọn có thể lâu hơn và xóa ngay các phiên bản thành phần đã bị thay thế, không có thời gian ân hạn của tác vụ theo lịch. Cần quản trị viên chấp thuận.</value></data>
+  <data name="Analyze" xml:space="preserve"><value>Phân tích với quyền quản trị viên</value></data>
+  <data name="CleanComponents" xml:space="preserve"><value>Dọn thành phần</value></data>
+  <data name="OriginalOutput" xml:space="preserve"><value>Đầu ra DISM gốc</value></data>
+  <data name="ScanCanceled" xml:space="preserve"><value>Đã hủy quét. Quét lại để dọn.</value></data>
+  <data name="AnalyzeAgain" xml:space="preserve"><value>Chạy phân tích thành phần mới trước khi dọn.</value></data>
+  <data name="ConfirmComponents" xml:space="preserve"><value>Chạy dọn thành phần DISM ngay? Các phiên bản thành phần đã bị thay thế sẽ bị xóa ngay.</value></data>
+  <data name="Servicing" xml:space="preserve"><value>Đang chờ DISM hoàn tất…</value></data>
+  <data name="AnalysisResult" xml:space="preserve"><value>Windows khuyến nghị dọn dẹp: {0}. Số gói thu hồi được: {1}.</value></data>
+  <data name="SettingsUnavailable" xml:space="preserve"><value>Windows không mở được đề xuất dọn dẹp trên thiết bị này.</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Không khả dụng</value></data>
+  <data name="Reason" xml:space="preserve"><value>{0:N0} {1}</value></data>
+  <data name="Unexpected" xml:space="preserve"><value>Kết quả không mong đợi hoặc không đọc được.</value></data>
+  <data name="UserTemp" xml:space="preserve"><value>Tệp tạm của bạn</value></data>
+  <data name="UserTempHint" xml:space="preserve"><value>Thư mục Temp cục bộ đã biết của người dùng đang đăng nhập. Giữ tệp gần đây và nhật ký chẩn đoán nhận ra được.</value></data>
+  <data name="WindowsTemp" xml:space="preserve"><value>Tệp tạm của Windows</value></data>
+  <data name="WindowsTempHint" xml:space="preserve"><value>Tệp trong Windows Temp sửa lần cuối ít nhất một ngày trước. Chỉ xét mục phiên này truy cập được.</value></data>
+  <data name="DeliveryOptimization" xml:space="preserve"><value>Bộ đệm Delivery Optimization</value></data>
+  <data name="DeliveryOptimizationHint" xml:space="preserve"><value>Mục đệm đã hoàn tất, không ghim, do Windows xác định. Cần quản trị viên chấp thuận để xóa.</value></data>
+  <data name="ShaderCache" xml:space="preserve"><value>Bộ đệm shader DirectX và GPU</value></data>
+  <data name="ShaderCacheHint" xml:space="preserve">
+    <value>Tệp shader của DirectX, AMD, NVIDIA, Intel và Steam.</value>
+  </data>
+  <data name="Completed" xml:space="preserve"><value>Đã hoàn tất</value></data>
+  <data name="Skipped" xml:space="preserve"><value>Đã bỏ qua</value></data>
+  <data name="Failed" xml:space="preserve"><value>Thất bại</value></data>
+  <data name="RestartRequired" xml:space="preserve"><value>Cần khởi động lại</value></data>
+  <data name="NoRestart" xml:space="preserve"><value>Không cần khởi động lại.</value></data>
+  <data name="Missing" xml:space="preserve"><value>vị trí hoặc mục bị thiếu</value></data>
+  <data name="Inaccessible" xml:space="preserve"><value>vị trí hoặc mục không truy cập được</value></data>
+  <data name="Unsafe" xml:space="preserve"><value>vị trí hoặc mục liên kết, chuyển hướng hay không hỗ trợ</value></data>
+  <data name="RecentOrProtected" xml:space="preserve"><value>mục gần đây hoặc được bảo vệ</value></data>
+  <data name="Locked" xml:space="preserve"><value>vị trí hoặc mục đang dùng</value></data>
+  <data name="Changed" xml:space="preserve"><value>mục đã đổi kể từ lần xem trước</value></data>
+  <data name="IdentityChanged" xml:space="preserve"><value>Không xác minh được người dùng gốc hoặc đường dẫn được phép. Hãy quét lại.</value></data>
+  <data name="NoPreview" xml:space="preserve"><value>Không có mục đệm đã xác minh để dọn.</value></data>
+  <data name="ElevationDeclined" xml:space="preserve"><value>Đã từ chối quyền quản trị viên.</value></data>
+  <data name="CacheFailed" xml:space="preserve"><value>Windows không xác nhận việc dọn bộ đệm.</value></data>
+  <data name="ServicingBusy" xml:space="preserve"><value>Windows đang bảo dưỡng thành phần.</value></data>
+  <data name="ComponentVerificationFailed" xml:space="preserve"><value>Đã dọn, nhưng DISM không xác minh được kho thành phần sau đó. Chạy Phân tích lại để kiểm tra kết quả.</value></data>
+  <data name="NoRoomInBin" xml:space="preserve">
+    <value>các tệp mà Thùng rác không chứa được (đã tắt, đầy hoặc quá nhỏ), được giữ nguyên</value>
+  </data>
+  <data name="WindowsUpdate" xml:space="preserve">
+    <value>Bộ nhớ đệm tải xuống của Windows Update</value>
+  </data>
+  <data name="WindowsUpdateHint" xml:space="preserve">
+    <value>Trình cài đặt của các bản cập nhật đã tải. Windows sẽ tải lại nếu cần.</value>
+  </data>
+  <data name="UpdatePending" xml:space="preserve">
+    <value>Có bản cập nhật đang chờ khởi động lại. Hãy khởi động lại Windows rồi quét lại.</value>
+  </data>
+  <data name="RecycleBin" xml:space="preserve">
+    <value>Thùng rác</value>
+  </data>
+  <data name="RecycleBinHint" xml:space="preserve">
+    <value>Các tệp bạn đã xóa trước đó. Dọn thùng rác sẽ xóa chúng vĩnh viễn.</value>
+  </data>
+  <data name="WindowsOldHint" xml:space="preserve">
+    <value>Bản cài Windows trước đây của bạn: đây là đường quay về phiên bản cũ. TweakHub không xóa nó; hãy dùng cài đặt của Windows.</value>
+  </data>
+  <data name="BrowserHint" xml:space="preserve">
+    <value>Chỉ bộ nhớ đệm có thể tạo lại. Không đụng đến cookie, lịch sử, mật khẩu và tiện ích mở rộng. Lần đầu trang tải chậm hơn một chút.</value>
+  </data>
+  <data name="BrowserRunning" xml:space="preserve">
+    <value>{0} đang chạy, có thể chạy nền không có cửa sổ. Hãy tắt chạy nền và tăng tốc khởi động trong cài đặt của nó, hoặc kết thúc trong Trình quản lý tác vụ, rồi quét lại để dọn bộ nhớ đệm.</value>
+  </data>
+  <data name="StillRunning" xml:space="preserve">
+    <value>Ứng dụng vẫn đang chạy</value>
+  </data>
+  <data name="PackageCacheHint" xml:space="preserve">
+    <value>Các gói đã tải, được tạo lại khi cần. Lần biên dịch hoặc cài đặt sau sẽ tải lại.</value>
+  </data>
+  <data name="DockerHint" xml:space="preserve">
+    <value>Chỉ bộ nhớ đệm build và image mồ côi. Volume, container và image có tag được giữ lại. Lần build sau sẽ chậm hơn.</value>
+  </data>
+  <data name="ProjectFolders" xml:space="preserve">
+    <value>Thư mục build trong các dự án của bạn</value>
+  </data>
+  <data name="ProjectFoldersHint" xml:space="preserve">
+    <value>Thư mục bin, obj, node_modules và target cạnh tệp dự án, không có gì được git theo dõi. Build hoặc cài lại để có lại. Dữ liệu chương trình của bạn lưu ở đó cũng bị xóa.</value>
+  </data>
+  <data name="AgeDays" xml:space="preserve">
+    <value>Đã {0} ngày</value>
+  </data>
+  <data name="Installers" xml:space="preserve">
+    <value>Trình cài đặt trong Tải xuống và Màn hình nền</value>
+  </data>
+  <data name="InstallersHint" xml:space="preserve">
+    <value>Tệp cài đặt có thể bạn không còn cần. Kiểm tra từng tệp: bạn sẽ phải tải lại.</value>
+  </data>
+  <data name="EvidenceDiscImage" xml:space="preserve">
+    <value>Ảnh đĩa</value>
+  </data>
+  <data name="EvidencePackage" xml:space="preserve">
+    <value>Gói cài đặt</value>
+  </data>
+  <data name="EvidenceDescription" xml:space="preserve">
+    <value>Tệp tự mô tả là chương trình cài đặt</value>
+  </data>
+  <data name="EvidenceBuilder" xml:space="preserve">
+    <value>Được tạo bằng trình cài đặt {0}</value>
+  </data>
+  <data name="EvidenceInstalled" xml:space="preserve">
+    <value>{0} đã được cài đặt</value>
+  </data>
+  <data name="DuplicateHint" xml:space="preserve">
+    <value>{0} bản sao giống hệt nhau. Luôn giữ lại ít nhất một bản.</value>
+  </data>
+  <data name="KeepOneCopy" xml:space="preserve">
+    <value>Hãy giữ ít nhất một bản sao của mỗi tệp.</value>
+  </data>
+  <data name="OpenSettings" xml:space="preserve">
+    <value>Mở cài đặt Windows</value>
+  </data>
+  <data name="Rescan" xml:space="preserve">
+    <value>Quét lại</value>
+  </data>
+  <data name="LegendUsed" xml:space="preserve">
+    <value>Đã dùng</value>
+  </data>
+  <data name="LegendFreeable" xml:space="preserve">
+    <value>Có thể giải phóng</value>
+  </data>
+  <data name="LegendFree" xml:space="preserve">
+    <value>Trống</value>
+  </data>
+  <data name="GroupSafe" xml:space="preserve">
+    <value>Xóa an toàn</value>
+  </data>
+  <data name="ShaderCardTitle" xml:space="preserve">
+    <value>Trò chơi giật, nhấp nháy hoặc văng sau khi cập nhật trình điều khiển hay trò chơi?</value>
+  </data>
+  <data name="ShaderCardText" xml:space="preserve">
+    <value>Lần mở đầu tiên sau đó sẽ chậm hơn trong khi tạo lại bộ nhớ đệm.</value>
+  </data>
+  <data name="ShaderRebuild" xml:space="preserve">
+    <value>Tạo lại bộ nhớ đệm shader</value>
+  </data>
+  <data name="GroupBrowsers" xml:space="preserve">
+    <value>Bộ nhớ đệm trình duyệt</value>
+  </data>
+  <data name="GroupReview" xml:space="preserve">
+    <value>Tự xem xét</value>
+  </data>
+  <data name="ReviewHint" xml:space="preserve">
+    <value>Không mục nào được chọn sẵn. Những gì bạn chọn sẽ vào Thùng rác.</value>
+  </data>
+  <data name="FindDuplicates" xml:space="preserve">
+    <value>Tìm tệp trùng lặp</value>
+  </data>
+  <data name="GroupDeveloper" xml:space="preserve">
+    <value>Dữ liệu lập trình</value>
+  </data>
+  <data name="GoDeeper" xml:space="preserve">
+    <value>Đi sâu hơn</value>
+  </data>
+  <data name="GoDeeperHint" xml:space="preserve">
+    <value>Công cụ chuyên dụng để khám phá ổ đĩa hoặc gỡ chương trình. Chúng mở trong Công cụ bên ngoài.</value>
+  </data>
+  <data name="ScanFailed" xml:space="preserve">
+    <value>Không quét được một số vị trí.</value>
+  </data>
+  <data name="FindingDuplicates" xml:space="preserve">
+    <value>Đang so sánh tệp…</value>
+  </data>
+  <data name="NoDuplicates" xml:space="preserve">
+    <value>Không tìm thấy tệp trùng lặp.</value>
+  </data>
+  <data name="NothingToClean" xml:space="preserve">
+    <value>Không có gì để dọn: {0}</value>
+  </data>
+  <data name="DiskLine" xml:space="preserve">
+    <value>Đã dùng {0} · có thể giải phóng {1} · trống {2}</value>
+  </data>
+  <data name="Scanning" xml:space="preserve">
+    <value>Đang quét…</value>
+  </data>
+  <data name="FreeSentence" xml:space="preserve">
+    <value>Bạn có thể giải phóng {0} mà không mất gì quan trọng</value>
+  </data>
+  <data name="NothingImportant" xml:space="preserve">
+    <value>Hiện không có gì đáng kể để dọn.</value>
+  </data>
+  <data name="CleanSelectedSize" xml:space="preserve">
+    <value>Dọn mục đã chọn ({0})</value>
+  </data>
+  <data name="CleaningItem" xml:space="preserve">
+    <value>Đang dọn {0}…</value>
+  </data>
+  <data name="ConfirmSummary" xml:space="preserve">
+    <value>Xóa vĩnh viễn: {0}. Chuyển vào Thùng rác: {1}. Các tệp đã thay đổi sau khi quét sẽ được bỏ qua.</value>
+  </data>
+  <data name="ToRecycleBin" xml:space="preserve">
+    <value>vào Thùng rác</value>
+  </data>
+  <data name="Permanent" xml:space="preserve">
+    <value>vĩnh viễn</value>
+  </data>
+  <data name="ResultFreed" xml:space="preserve">
+    <value>Dung lượng đã giải phóng: {0}</value>
+  </data>
+  <data name="ResultRecycled" xml:space="preserve">
+    <value>Đã chuyển vào Thùng rác: {0}. Dọn thùng rác để giải phóng dung lượng.</value>
+  </data>
+  <data name="CouldNotRemove" xml:space="preserve">
+    <value>không thể xóa</value>
+  </data>
+  <data name="ResultSkipped" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="ShowFiles" xml:space="preserve">
+    <value>Hiện tệp ({0})</value>
+  </data>
+  <data name="MoreFiles" xml:space="preserve">
+    <value>và {0} tệp khác</value>
+  </data>
+</root>

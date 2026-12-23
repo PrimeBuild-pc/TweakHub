@@ -1,0 +1,447 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Title" xml:space="preserve"><value>تعمیر</value></data>
+  <data name="Description" xml:space="preserve">
+    <value>بگویید مشکل چیست. TweakHub بدون تغییر دادن چیزی رایانه را بررسی می‌کند، یافته‌ها را توضیح می‌دهد و راه‌حل پیشنهاد می‌کند.</value>
+  </data>
+  <data name="Unavailable" xml:space="preserve"><value>در دسترس نیست (خطای Windows ‏{0})</value></data>
+  <data name="Session" xml:space="preserve"><value>ضبط kernel pool</value></data>
+  <data name="Start" xml:space="preserve"><value>شروع ضبط</value></data>
+  <data name="Mark" xml:space="preserve"><value>علامت‌گذاری نشانه</value></data>
+  <data name="Stop" xml:space="preserve"><value>پایان و ارزیابی</value></data>
+  <data name="BeginLoad" xml:space="preserve"><value>شروع بار کاری</value></data>
+  <data name="BeginIdle" xml:space="preserve"><value>بازگشت به بیکاری</value></data>
+  <data name="Baseline" xml:space="preserve"><value>خط مبنای بیکاری</value></data>
+  <data name="Workload" xml:space="preserve"><value>بار کاری</value></data>
+  <data name="Recovery" xml:space="preserve"><value>بیکاری پس از بار کاری</value></data>
+  <data name="Symptom" xml:space="preserve"><value>نشانه علامت‌گذاری شد</value></data>
+  <data name="Coverage" xml:space="preserve"><value>نمونه‌های حافظه گردآوری‌شده {0} / {1}</value></data>
+  <data name="Timeline" xml:space="preserve"><value>خط زمانی حافظه</value></data>
+  <data name="Time" xml:space="preserve"><value>سپری‌شده</value></data>
+  <data name="Phase" xml:space="preserve"><value>مرحله</value></data>
+  <data name="Nonpaged" xml:space="preserve"><value>Nonpaged (MiB)</value></data>
+  <data name="Paged" xml:space="preserve"><value>Paged (MiB)</value></data>
+  <data name="Available" xml:space="preserve"><value>در دسترس (MiB)</value></data>
+  <data name="Commit" xml:space="preserve"><value>Commit (%)</value></data>
+  <data name="NoGrowth" xml:space="preserve"><value>در این نشست رشد پایدار nonpaged pool دیده نشد.</value></data>
+  <data name="SuspectedGrowth" xml:space="preserve"><value>رشد مشکوک nonpaged pool. زیر بار مکرر بالا رفت و در بیکاری بالا ماند. علت همچنان ناشناخته است. برچسب‌ها را با PoolMon مقایسه کنید.</value></data>
+  <data name="Inconclusive" xml:space="preserve"><value>روند نامشخص. با همان بار کاری، خط مبنای پایدار و بیکاری طولانی‌تر تکرار کنید.</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>روند بررسی نشد. مرحله‌ای خیلی کوتاه بود، نمونه‌ای ناموفق شد یا در نمونه‌برداری خلأ بود.</value></data>
+  <data name="Evidence" xml:space="preserve"><value>خط مبنای بیکاری {0:N1} MiB · تغییر پس از بار کاری {1:+0.0;-0.0;0.0} MiB</value></data>
+  <data name="Previous" xml:space="preserve"><value>ضبط قبلی در این نشست برنامه ({0:g}) · تغییر pool ‏{2:+0.0;-0.0;0.0} MiB. ‏{1}</value></data>
+  <data name="Tools" xml:space="preserve"><value>ابزارهای عیب‌یابی Microsoft</value></data>
+  <data name="PoolMonGuide" xml:space="preserve"><value> — بایت‌ها، تخصیص‌ها و آزادسازی‌های برچسب را زیر بار و در بیکاری مقایسه کنید. برچسب به‌تنهایی درایور را مشخص نمی‌کند.</value></data>
+  <data name="RamMapGuide" xml:space="preserve"><value> — نماهای حافظه فیزیکی از همان بار کاری و دوره‌های بیکاری را مقایسه کنید.</value></data>
+  <data name="WprGuide" xml:space="preserve"><value> — اگر برچسبی مبهم است، ردیابی کوتاه Pool usage ضبط کنید و پشته‌های تخصیص را در WPA بررسی کنید. ردیابی را محلی نگه دارید.</value></data>
+  <data name="LinkError" xml:space="preserve"><value>مستندات Microsoft باز نشد. {0}</value></data>
+  <data name="DeviceTitle" xml:space="preserve"><value>دستگاه‌ها و وقفه‌ها</value></data>
+  <data name="DeviceStart" xml:space="preserve"><value>شروع ضبط دستگاه</value></data>
+  <data name="DeviceCapturing" xml:space="preserve"><value>در حال ضبط. نشانه را بازتولید و لحظه وقوعش را علامت بزنید.</value></data>
+  <data name="DeviceCancelled" xml:space="preserve"><value>ضبط لغو شد.</value></data>
+  <data name="DeviceFailed" xml:space="preserve"><value>ضبط در دسترس نیست. اگر شمارنده‌های عملکرد Windows و گزارش System در دسترس‌اند دوباره تلاش کنید.</value></data>
+  <data name="DeviceMarked" xml:space="preserve"><value>در حال ضبط · {0} نشانگر نشانه</value></data>
+  <data name="DeviceObservation" xml:space="preserve"><value>مشاهده</value></data>
+  <data name="DeviceCoverage" xml:space="preserve"><value>نمونه‌های CPU: ‏{0}/{1} · ‏{2}</value></data>
+  <data name="DeviceEventCount" xml:space="preserve"><value>رویدادهای دستگاه: {0}</value></data>
+  <data name="DeviceEventLimit" xml:space="preserve"><value>رویدادهای دستگاه: نمایش {0} مورد آخر</value></data>
+  <data name="DeviceEventUnavailable" xml:space="preserve"><value>گزارش System بررسی نشد</value></data>
+  <data name="DeviceCounters" xml:space="preserve"><value>‏CPU ‏{0} · زمان DPC ‏{1}% · زمان وقفه {2}% · وقفه/ثانیه {3:N0} · ‏DPC صف‌شده/ثانیه {4:N0}</value></data>
+  <data name="DeviceEvent" xml:space="preserve"><value>گزارش System · ‏{0} · رویداد {1}</value></data>
+  <data name="Question" xml:space="preserve">
+    <value>چه اتفاقی می‌افتد؟</value>
+  </data>
+  <data name="Symptom_Games" xml:space="preserve">
+    <value>بازی‌ها گیر می‌کنند یا کند می‌شوند</value>
+  </data>
+  <data name="Symptom_Games_Hint" xml:space="preserve">
+    <value>افت ناگهانی، مکث یا تأخیر در ورودی</value>
+  </data>
+  <data name="Symptom_Crashes" xml:space="preserve">
+    <value>هنگ، خرابی یا صفحه آبی</value>
+  </data>
+  <data name="Symptom_Crashes_Hint" xml:space="preserve">
+    <value>رایانه متوقف می‌شود، بازراه‌اندازی می‌شود یا برنامه‌ها را می‌بندد</value>
+  </data>
+  <data name="Symptom_Dropouts" xml:space="preserve">
+    <value>اتصال یک دستگاه قطع می‌شود</value>
+  </data>
+  <data name="Symptom_Dropouts_Hint" xml:space="preserve">
+    <value>USB، ماوس، دسته بازی یا صدا</value>
+  </data>
+  <data name="Symptom_Slow" xml:space="preserve">
+    <value>رایانه کند است یا حافظه کم می‌آورد</value>
+  </data>
+  <data name="Symptom_Slow_Hint" xml:space="preserve">
+    <value>همه‌چیز بیشتر طول می‌کشد یا با گذشت زمان بدتر می‌شود</value>
+  </data>
+  <data name="Symptom_Broken" xml:space="preserve">
+    <value>Windows یا برنامه‌ها رفتار عجیبی دارند</value>
+  </data>
+  <data name="Symptom_Broken_Hint" xml:space="preserve">
+    <value>پرونده‌های خراب، Microsoft Store، منوی شروع</value>
+  </data>
+  <data name="Symptom_Network" xml:space="preserve">
+    <value>مشکلات اینترنت یا شبکه</value>
+  </data>
+  <data name="Symptom_Network_Hint" xml:space="preserve">
+    <value>اتصال برقرار نیست یا سایت‌ها باز نمی‌شوند</value>
+  </data>
+  <data name="Symptom_Update" xml:space="preserve">
+    <value>Windows Update ناموفق است</value>
+  </data>
+  <data name="Symptom_Update_Hint" xml:space="preserve">
+    <value>به‌روزرسانی‌ها دانلود یا نصب نمی‌شوند</value>
+  </data>
+  <data name="Symptom_Features" xml:space="preserve">
+    <value>چاپ، OneDrive یا Gaming Services</value>
+  </data>
+  <data name="Symptom_Features_Hint" xml:space="preserve">
+    <value>یکی از این قابلیت‌های Windows از کار افتاده است</value>
+  </data>
+  <data name="Symptom_General" xml:space="preserve">
+    <value>مطمئن نیستم: اجرای بررسی کلی</value>
+  </data>
+  <data name="Symptom_General_Hint" xml:space="preserve">
+    <value>همه موارد بالا را بررسی می‌کند</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>بازگشت به همه مشکلات</value>
+  </data>
+  <data name="Step1" xml:space="preserve">
+    <value>1. بررسی</value>
+  </data>
+  <data name="Step2" xml:space="preserve">
+    <value>2. یافته‌ها</value>
+  </data>
+  <data name="Step3" xml:space="preserve">
+    <value>3. کارهایی که می‌توانید انجام دهید</value>
+  </data>
+  <data name="Step4" xml:space="preserve">
+    <value>4. بررسی دوباره</value>
+  </data>
+  <data name="Checking" xml:space="preserve">
+    <value>در حال بررسی. چیزی تغییر نمی‌کند.</value>
+  </data>
+  <data name="CheckCancelled" xml:space="preserve">
+    <value>بررسی لغو شد.</value>
+  </data>
+  <data name="CheckAgain" xml:space="preserve">
+    <value>بررسی دوباره</value>
+  </data>
+  <data name="Found" xml:space="preserve">
+    <value>یافته‌ها</value>
+  </data>
+  <data name="SummaryIssues" xml:space="preserve">
+    <value>موارد قابل توجه: {0}.</value>
+  </data>
+  <data name="SummaryNone" xml:space="preserve">
+    <value>این بررسی‌ها مشکلی مشاهده نکردند. این به معنای نبودِ مشکل نیست.</value>
+  </data>
+  <data name="SummaryNotChecked" xml:space="preserve">
+    <value>بررسی‌نشده: {0}.</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>شواهد</value>
+  </data>
+  <data name="LastSeen" xml:space="preserve">
+    <value>دفعات ثبت‌شده: {0} · آخرین بار {1:g}</value>
+  </data>
+  <data name="State_NoIssue" xml:space="preserve">
+    <value>مشکلی مشاهده نشد</value>
+  </data>
+  <data name="State_Suspected" xml:space="preserve">
+    <value>مشکوک</value>
+  </data>
+  <data name="State_Confirmed" xml:space="preserve">
+    <value>تأییدشده</value>
+  </data>
+  <data name="State_NotChecked" xml:space="preserve">
+    <value>بررسی‌نشده</value>
+  </data>
+  <data name="Check_BlueScreens" xml:space="preserve">
+    <value>صفحه‌های آبی</value>
+  </data>
+  <data name="Check_Shutdowns" xml:space="preserve">
+    <value>خاموش شدن‌های ناگهانی</value>
+  </data>
+  <data name="Check_Hardware" xml:space="preserve">
+    <value>خطاهای سخت‌افزاری (WHEA)</value>
+  </data>
+  <data name="Check_Display" xml:space="preserve">
+    <value>بازنشانی‌های راه‌انداز نمایش</value>
+  </data>
+  <data name="Check_AppCrashes" xml:space="preserve">
+    <value>خرابی برنامه‌ها</value>
+  </data>
+  <data name="Check_Disks" xml:space="preserve">
+    <value>سلامت دیسک‌ها</value>
+  </data>
+  <data name="Check_Devices" xml:space="preserve">
+    <value>دستگاه‌های مشکل‌دار</value>
+  </data>
+  <data name="Check_Memory" xml:space="preserve">
+    <value>حافظه در این لحظه</value>
+  </data>
+  <data name="Check_PendingRestart" xml:space="preserve">
+    <value>بازراه‌اندازی در انتظار</value>
+  </data>
+  <data name="Check_FreeSpace" xml:space="preserve">
+    <value>فضای خالی درایو Windows</value>
+  </data>
+  <data name="Check_NetworkLink" xml:space="preserve">
+    <value>اتصال شبکه</value>
+  </data>
+  <data name="Check_NetworkDns" xml:space="preserve">
+    <value>تبدیل نام (DNS)</value>
+  </data>
+  <data name="Check_UpdateHistory" xml:space="preserve">
+    <value>به‌روزرسانی‌های ناموفق</value>
+  </data>
+  <data name="Check_Services" xml:space="preserve">
+    <value>سرویس‌های غیرفعال Windows</value>
+  </data>
+  <data name="Find_BlueScreens" xml:space="preserve">
+    <value>Windows در {1} روز گذشته {0} صفحه آبی ثبت کرده است. در ثبت، علت آن نیامده است.</value>
+  </data>
+  <data name="Find_NoBlueScreens" xml:space="preserve">
+    <value>در {0} روز گذشته صفحه آبی ثبت نشده است.</value>
+  </data>
+  <data name="Find_Shutdowns" xml:space="preserve">
+    <value>خاموش شدن‌های ناگهانی در {1} روز گذشته: {0}. قطع برق، خاموش کردن اجباری و هنگ در اینجا یکسان دیده می‌شوند.</value>
+  </data>
+  <data name="Find_NoShutdowns" xml:space="preserve">
+    <value>در {0} روز گذشته خاموش شدن ناگهانی ثبت نشده است.</value>
+  </data>
+  <data name="Find_Hardware" xml:space="preserve">
+    <value>رویدادهای خطای سخت‌افزاری در {1} روز گذشته: {0}. ممکن است از پردازنده، حافظه، دستگاه‌های PCIe یا اورکلاک باشند.</value>
+  </data>
+  <data name="Find_NoHardware" xml:space="preserve">
+    <value>در {0} روز گذشته خطای سخت‌افزاری ثبت نشده است.</value>
+  </data>
+  <data name="Find_Display" xml:space="preserve">
+    <value>راه‌انداز نمایش از پاسخ دادن بازماند و در {1} روز گذشته {0} بار بازنشانی شد.</value>
+  </data>
+  <data name="Find_NoDisplay" xml:space="preserve">
+    <value>در {0} روز گذشته بازنشانی راه‌انداز نمایش ثبت نشده است.</value>
+  </data>
+  <data name="Find_UpdateHistory" xml:space="preserve">
+    <value>نصب‌های ناموفق به‌روزرسانی در {1} روز گذشته: {0}. شاید تلاش بعدی موفق شده باشد؛ کدهای خطا در شواهد آمده است.</value>
+  </data>
+  <data name="Find_NoUpdateHistory" xml:space="preserve">
+    <value>در {0} روز گذشته نصب ناموفق به‌روزرسانی ثبت نشده است.</value>
+  </data>
+  <data name="Find_LogTruncated" xml:space="preserve">
+    <value>گزارش رویدادها برای خواندن کامل بیش از حد طولانی است، پس نمی‌توان این را رد کرد.</value>
+  </data>
+  <data name="Find_NotChecked" xml:space="preserve">
+    <value>Windows این اطلاعات را برنگرداند (نبود مجوز، در دسترس نبودن داده یا پایان مهلت).</value>
+  </data>
+  <data name="Find_AppCrashes" xml:space="preserve">
+    <value>خرابی برنامه‌ها در {1} روز گذشته: {0}. در شواهد آمده که کدام برنامه‌ها.</value>
+  </data>
+  <data name="Find_NoAppCrashes" xml:space="preserve">
+    <value>خرابی برنامه‌ها در {1} روز گذشته: {0}، در حد معمول.</value>
+  </data>
+  <data name="Find_DiskUnhealthy" xml:space="preserve">
+    <value>درایوهایی که Windows ناسالم گزارش می‌کند: {0}. پیش از هر کاری از پرونده‌هایتان پشتیبان بگیرید.</value>
+  </data>
+  <data name="Find_DiskErrors" xml:space="preserve">
+    <value>خطاهای دیسک ثبت شده است (رویدادها در {1} روز گذشته: {0}، یا خطاهای اصلاح‌نشده روی یک درایو). کابل‌ها را بررسی کنید و پشتیبان بگیرید.</value>
+  </data>
+  <data name="Find_NoDisks" xml:space="preserve">
+    <value>Windows همه درایوها را سالم گزارش می‌کند و در {0} روز گذشته خطای دیسکی نبوده است.</value>
+  </data>
+  <data name="Find_NoDisksNoCounters" xml:space="preserve">
+    <value>Windows همه درایوها را سالم گزارش می‌کند و در {0} روز گذشته خطای دیسکی نبوده است. شمارنده‌های دقیق خطا خوانده نشدند.</value>
+  </data>
+  <data name="Find_Devices" xml:space="preserve">
+    <value>دستگاه‌هایی که Windows با کد مشکل علامت زده است: {0}.</value>
+  </data>
+  <data name="Find_NoDevices" xml:space="preserve">
+    <value>هیچ دستگاه متصلی مشکلی گزارش نمی‌کند.</value>
+  </data>
+  <data name="Find_MemoryFull" xml:space="preserve">
+    <value>حافظه اکنون تقریباً پر است: تخصیص‌یافته {0}%، {1} MiB در دسترس. برنامه‌ها را ببندید یا رشد آن را ضبط کنید.</value>
+  </data>
+  <data name="Find_PoolLarge" xml:space="preserve">
+    <value>حافظه هسته به‌طور غیرعادی بزرگ است ({0} MiB از مخزن صفحه‌بندی‌نشده). یک اندازه‌گیری نشتی را ثابت نمی‌کند: آن را در طول زمان ضبط کنید.</value>
+  </data>
+  <data name="Find_NoMemory" xml:space="preserve">
+    <value>اکنون حافظه جا دارد. رشد آهسته فقط در ضبط دیده می‌شود.</value>
+  </data>
+  <data name="Find_PendingRestart" xml:space="preserve">
+    <value>Windows برای تکمیل یک نصب یا تغییر منتظر بازراه‌اندازی است.</value>
+  </data>
+  <data name="Find_NoPendingRestart" xml:space="preserve">
+    <value>بازراه‌اندازی در انتظار نیست.</value>
+  </data>
+  <data name="Find_FreeSpace" xml:space="preserve">
+    <value>فضای کمی روی درایو Windows مانده است: {0} GB خالی ({1}%). به‌روزرسانی‌ها و بازی‌ها به فضا نیاز دارند.</value>
+  </data>
+  <data name="Find_NoFreeSpace" xml:space="preserve">
+    <value>{0} GB خالی روی درایو Windows ({1}%).</value>
+  </data>
+  <data name="Find_NetworkLink" xml:space="preserve">
+    <value>هیچ کارت شبکه‌ای متصل نیست. کابل یا Wi-Fi را بررسی کنید.</value>
+  </data>
+  <data name="Find_NoNetworkLink" xml:space="preserve">
+    <value>یک کارت شبکه متصل است.</value>
+  </data>
+  <data name="Find_NetworkDns" xml:space="preserve">
+    <value>متصل است، اما یک نام آزمایشی تبدیل نشد. علت می‌تواند سرور DNS، مسیریاب یا یک فیلتر باشد.</value>
+  </data>
+  <data name="Find_NoNetworkDns" xml:space="preserve">
+    <value>نام آزمایشی درست تبدیل شد.</value>
+  </data>
+  <data name="Find_Services" xml:space="preserve">
+    <value>سرویس‌های لازم در اینجا غیرفعال‌اند: {0}. شاید یک تنظیم یا ابزار دیگر آن‌ها را خاموش کرده باشد.</value>
+  </data>
+  <data name="Find_NoServices" xml:space="preserve">
+    <value>سرویس‌های مربوط Windows غیرفعال نیستند.</value>
+  </data>
+  <data name="WhatToDo" xml:space="preserve">
+    <value>کارهایی که می‌توانید انجام دهید</value>
+  </data>
+  <data name="SafestFirst" xml:space="preserve">
+    <value>امن‌ترین‌ها اول. تا انتخاب و تأیید نکنید چیزی اجرا نمی‌شود.</value>
+  </data>
+  <data name="Supported" xml:space="preserve">
+    <value>پیشنهادشده بر پایه یافته‌ها</value>
+  </data>
+  <data name="Attempt" xml:space="preserve">
+    <value>صرفاً یک تلاش: هیچ یافته‌ای به آن اشاره نمی‌کند</value>
+  </data>
+  <data name="Admin" xml:space="preserve">
+    <value>نیازمند مدیر سیستم</value>
+  </data>
+  <data name="NoAdmin" xml:space="preserve">
+    <value>بدون نیاز به مدیر سیستم</value>
+  </data>
+  <data name="NeedsRestart" xml:space="preserve">
+    <value>نیازمند بازراه‌اندازی</value>
+  </data>
+  <data name="Duration" xml:space="preserve">
+    <value>حداکثر {0} دقیقه</value>
+  </data>
+  <data name="Undo_NothingChanges" xml:space="preserve">
+    <value>به‌خودی‌خود چیزی را تغییر نمی‌دهد</value>
+  </data>
+  <data name="Undo_Partly" xml:space="preserve">
+    <value>فقط تا حدی قابل بازگشت است</value>
+  </data>
+  <data name="Undo_No" xml:space="preserve">
+    <value>قابل بازگشت نیست</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>باز کردن</value>
+  </data>
+  <data name="ShowRecording" xml:space="preserve">
+    <value>نمایش ضبط</value>
+  </data>
+  <data name="Run" xml:space="preserve">
+    <value>اجرا…</value>
+  </data>
+  <data name="Act_cleanup" xml:space="preserve">
+    <value>آزاد کردن فضا و پاک کردن کش سایه‌زن‌ها</value>
+  </data>
+  <data name="Act_cleanup_What" xml:space="preserve">
+    <value>بخش پاکسازی را باز می‌کند تا انتخاب کنید چه حذف شود. بازسازی کش سایه‌زن‌ها می‌تواند به رفع گیرها کمک کند.</value>
+  </data>
+  <data name="Act_devices" xml:space="preserve">
+    <value>بررسی دستگاه‌ها و راه‌اندازها</value>
+  </data>
+  <data name="Act_devices_What" xml:space="preserve">
+    <value>بخش دستگاه‌ها را باز می‌کند تا کدهای مشکل، راه‌اندازها و اتصال‌ها را ببینید.</value>
+  </data>
+  <data name="Act_power" xml:space="preserve">
+    <value>بررسی تنظیمات برق</value>
+  </data>
+  <data name="Act_power_What" xml:space="preserve">
+    <value>صرفه‌جویی انرژی می‌تواند درگاه‌های USB را معلق کند یا سرعت ساعت را پایین بیاورد.</value>
+  </data>
+  <data name="Act_startup" xml:space="preserve">
+    <value>بررسی برنامه‌های راه‌اندازی</value>
+  </data>
+  <data name="Act_startup_What" xml:space="preserve">
+    <value>برنامه‌هایی که با Windows اجرا می‌شوند حافظه و زمان پردازنده مصرف می‌کنند.</value>
+  </data>
+  <data name="Act_diagnostics" xml:space="preserve">
+    <value>دیدن تاریخچه رخدادها</value>
+  </data>
+  <data name="Act_diagnostics_What" xml:space="preserve">
+    <value>عیب‌یابی کارگاه را با خط زمانی خطاها و جزئیات دیسک‌ها باز می‌کند.</value>
+  </data>
+  <data name="Act_memory" xml:space="preserve">
+    <value>ضبط حافظه هنگام بروز مشکل</value>
+  </data>
+  <data name="Act_memory_What" xml:space="preserve">
+    <value>ضبطی راهنمایی‌شده که نشان می‌دهد آیا حافظه هسته رشد می‌کند و بالا می‌ماند.</value>
+  </data>
+  <data name="Act_device" xml:space="preserve">
+    <value>ضبط دستگاه‌ها و وقفه‌ها هنگام بروز مشکل</value>
+  </data>
+  <data name="Act_device_What" xml:space="preserve">
+    <value>ثبتی کوتاه که نشانه شما را با وقفه‌های پردازنده و رویدادهای دستگاه تطبیق می‌دهد.</value>
+  </data>
+  <data name="Act_backup" xml:space="preserve">
+    <value>پشتیبان‌گیری از پرونده‌ها و بررسی درایو</value>
+  </data>
+  <data name="Act_backup_What" xml:space="preserve">
+    <value>اول موارد مهم را روی درایو دیگری کپی کنید، سپس این درایو و کابل‌هایش را بیازمایید. تعمیر و پویش طولانی می‌تواند به درایو معیوب فشار بیاورد.</value>
+  </data>
+  <data name="Act_restart" xml:space="preserve">
+    <value>بازراه‌اندازی رایانه</value>
+  </data>
+  <data name="Act_restart_What" xml:space="preserve">
+    <value>کارتان را ذخیره کنید، از منوی شروع بازراه‌اندازی کنید و دوباره بررسی کنید.</value>
+  </data>
+  <data name="AfterSuccess" xml:space="preserve">
+    <value>{0} بدون خطا پایان یافت. این ثابت نمی‌کند مشکل رفع شده است: اگر خواسته شد بازراه‌اندازی کنید و دوباره بررسی کنید.</value>
+  </data>
+  <data name="AfterFailure" xml:space="preserve">
+    <value>{0} با موفقیت پایان نیافت. گزارش اسکریپت را در «اسکریپت‌های خودکار» ببینید.</value>
+  </data>
+  <data name="Change" xml:space="preserve">
+    <value>{0}: {1} ← {2}</value>
+  </data>
+  <data name="NoChanges" xml:space="preserve">
+    <value>از بررسی قبلی هیچ نتیجه‌ای تغییر نکرده است.</value>
+  </data>
+  <data name="Recordings" xml:space="preserve">
+    <value>ضبط‌های پیشرفته</value>
+  </data>
+  <data name="RecordingsHere" xml:space="preserve">
+    <value>مشکل را هنگام بروز آن ضبط کنید</value>
+  </data>
+  <data name="MemoryStep1" xml:space="preserve">
+    <value>گام 1. وقتی رایانه بیکار است «شروع ضبط» را انتخاب کنید و منتظر بمانید.</value>
+  </data>
+  <data name="MemoryStep2" xml:space="preserve">
+    <value>گام 2. «شروع بار کاری» را انتخاب کنید و کاری را که باعث مشکل می‌شود انجام دهید.</value>
+  </data>
+  <data name="MemoryStep3" xml:space="preserve">
+    <value>گام 3. آن برنامه را ببندید، «بازگشت به بیکاری» را انتخاب کنید، دست‌کم یک دقیقه صبر کنید و پایان دهید. ضبط پس از 30 دقیقه یا با ترک صفحه خودکار متوقف می‌شود.</value>
+  </data>
+  <data name="Elapsed" xml:space="preserve">
+    <value>{0} · سپری‌شده {1} · گام بعد تا {2:N0} ثانیه</value>
+  </data>
+  <data name="ElapsedReady" xml:space="preserve">
+    <value>{0} · سپری‌شده {1} · می‌توانید ادامه دهید</value>
+  </data>
+  <data name="DeviceStep1" xml:space="preserve">
+    <value>گام 1. «شروع ثبت دستگاه» را انتخاب کنید. حدود 20 ثانیه طول می‌کشد.</value>
+  </data>
+  <data name="DeviceStep2" xml:space="preserve">
+    <value>گام 2. قطعی یا گیر را دوباره ایجاد کنید و همان لحظه «علامت‌گذاری نشانه» را انتخاب کنید.</value>
+  </data>
+  <data name="DeviceStep3" xml:space="preserve">
+    <value>گام 3. نشانه خود را با ردیف‌های زیر مقایسه کنید. هر نمونه پردازنده با بیشترین زمان DPC و وقفه را نشان می‌دهد؛ ثبت نمی‌تواند راه‌انداز عامل جهش را نام ببرد.</value>
+  </data>
+  <data name="DeviceElapsed" xml:space="preserve">
+    <value>سپری‌شده {0} · خودکار متوقف می‌شود، حداکثر {1}</value>
+  </data>
+</root>

@@ -1,0 +1,230 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Nettoyage</value></data>
+  <data name="Scan" xml:space="preserve"><value>Analyse rapide</value></data>
+  <data name="CleanSelected" xml:space="preserve"><value>Nettoyer la sélection</value></data>
+  <data name="PreviewCleanup" xml:space="preserve"><value>Aperçu du nettoyage</value></data>
+  <data name="PreviewItems" xml:space="preserve"><value>Éléments sélectionnés pour suppression</value></data>
+  <data name="Components" xml:space="preserve"><value>Magasin de composants Windows</value></data>
+  <data name="ComponentHint" xml:space="preserve"><value>Analysez le magasin de composants à part. Le nettoyage peut être plus long et supprime immédiatement les versions remplacées, sans le délai de grâce de la tâche planifiée. Approbation administrateur requise.</value></data>
+  <data name="Analyze" xml:space="preserve"><value>Analyser en administrateur</value></data>
+  <data name="CleanComponents" xml:space="preserve"><value>Nettoyer les composants</value></data>
+  <data name="OriginalOutput" xml:space="preserve"><value>Sortie DISM d’origine</value></data>
+  <data name="ScanCanceled" xml:space="preserve"><value>Analyse annulée. Relancez-en une pour nettoyer.</value></data>
+  <data name="AnalyzeAgain" xml:space="preserve"><value>Lancez une nouvelle analyse des composants avant de nettoyer.</value></data>
+  <data name="ConfirmComponents" xml:space="preserve"><value>Lancer le nettoyage DISM des composants ? Les versions remplacées seront supprimées immédiatement.</value></data>
+  <data name="Servicing" xml:space="preserve"><value>En attente de la fin de DISM…</value></data>
+  <data name="AnalysisResult" xml:space="preserve"><value>Windows recommande un nettoyage : {0}. Paquets récupérables : {1}.</value></data>
+  <data name="SettingsUnavailable" xml:space="preserve"><value>Windows n’a pas pu ouvrir les recommandations de nettoyage sur cet appareil.</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Indisponible</value></data>
+  <data name="Reason" xml:space="preserve"><value>{0:N0} {1}</value></data>
+  <data name="Unexpected" xml:space="preserve"><value>Résultats inattendus ou illisibles.</value></data>
+  <data name="UserTemp" xml:space="preserve"><value>Vos fichiers temporaires</value></data>
+  <data name="UserTempHint" xml:space="preserve"><value>Dossier Temp local connu de l’utilisateur connecté. Conserve les fichiers récents et les journaux de diagnostic reconnus.</value></data>
+  <data name="WindowsTemp" xml:space="preserve"><value>Fichiers temporaires Windows</value></data>
+  <data name="WindowsTempHint" xml:space="preserve"><value>Fichiers Temp de Windows modifiés il y a au moins un jour. Seuls les éléments accessibles à cette session sont pris en compte.</value></data>
+  <data name="DeliveryOptimization" xml:space="preserve"><value>Cache d’optimisation de livraison</value></data>
+  <data name="DeliveryOptimizationHint" xml:space="preserve"><value>Entrées de cache terminées et non épinglées identifiées par Windows. Leur suppression exige l’approbation administrateur.</value></data>
+  <data name="ShaderCache" xml:space="preserve"><value>Caches de shaders DirectX et GPU</value></data>
+  <data name="ShaderCacheHint" xml:space="preserve">
+    <value>Fichiers de shaders DirectX, AMD, NVIDIA, Intel et Steam.</value>
+  </data>
+  <data name="Completed" xml:space="preserve"><value>Terminé</value></data>
+  <data name="Skipped" xml:space="preserve"><value>Ignoré</value></data>
+  <data name="Failed" xml:space="preserve"><value>Échec</value></data>
+  <data name="RestartRequired" xml:space="preserve"><value>Redémarrage requis</value></data>
+  <data name="NoRestart" xml:space="preserve"><value>Aucun redémarrage nécessaire.</value></data>
+  <data name="Missing" xml:space="preserve"><value>emplacements ou entrées manquants</value></data>
+  <data name="Inaccessible" xml:space="preserve"><value>emplacements ou entrées inaccessibles</value></data>
+  <data name="Unsafe" xml:space="preserve"><value>emplacements ou entrées liés, redirigés ou non pris en charge</value></data>
+  <data name="RecentOrProtected" xml:space="preserve"><value>entrées récentes ou protégées</value></data>
+  <data name="Locked" xml:space="preserve"><value>emplacements ou entrées en cours d’utilisation</value></data>
+  <data name="Changed" xml:space="preserve"><value>entrées modifiées depuis l’aperçu</value></data>
+  <data name="IdentityChanged" xml:space="preserve"><value>Impossible de vérifier l’utilisateur d’origine ou les chemins autorisés. Relancez une analyse.</value></data>
+  <data name="NoPreview" xml:space="preserve"><value>Aucune entrée de cache vérifiée à nettoyer.</value></data>
+  <data name="ElevationDeclined" xml:space="preserve"><value>Approbation administrateur refusée.</value></data>
+  <data name="CacheFailed" xml:space="preserve"><value>Windows n’a pas confirmé le nettoyage du cache.</value></data>
+  <data name="ServicingBusy" xml:space="preserve"><value>La maintenance des composants Windows est déjà en cours.</value></data>
+  <data name="ComponentVerificationFailed" xml:space="preserve"><value>Le nettoyage a été exécuté, mais DISM n’a pas pu vérifier le magasin de composants ensuite. Relancez Analyser pour contrôler le résultat.</value></data>
+  <data name="NoRoomInBin" xml:space="preserve">
+    <value>fichiers que la Corbeille ne peut pas contenir (désactivée, pleine ou trop petite), laissés en place</value>
+  </data>
+  <data name="WindowsUpdate" xml:space="preserve">
+    <value>Cache de téléchargement de Windows Update</value>
+  </data>
+  <data name="WindowsUpdateHint" xml:space="preserve">
+    <value>Programmes d’installation de mises à jour déjà téléchargées. Windows les retélécharge au besoin.</value>
+  </data>
+  <data name="UpdatePending" xml:space="preserve">
+    <value>Une mise à jour attend un redémarrage. Redémarrez Windows, puis relancez l’analyse.</value>
+  </data>
+  <data name="RecycleBin" xml:space="preserve">
+    <value>Corbeille</value>
+  </data>
+  <data name="RecycleBinHint" xml:space="preserve">
+    <value>Fichiers que vous avez déjà supprimés. La vider les efface définitivement.</value>
+  </data>
+  <data name="WindowsOldHint" xml:space="preserve">
+    <value>Votre ancienne installation de Windows : c’est le moyen de revenir à la version précédente. TweakHub ne la supprime pas ; utilisez le paramètre Windows.</value>
+  </data>
+  <data name="BrowserHint" xml:space="preserve">
+    <value>Uniquement des caches reconstructibles. Cookies, historique, mots de passe et extensions ne sont pas touchés. Les pages se chargent un peu plus lentement la première fois.</value>
+  </data>
+  <data name="BrowserRunning" xml:space="preserve">
+    <value>{0} est en cours d’exécution, peut-être en arrière-plan sans fenêtre. Désactivez l’exécution en arrière-plan et le démarrage anticipé dans ses paramètres, ou fermez-le dans le Gestionnaire des tâches, puis relancez l’analyse pour vider son cache.</value>
+  </data>
+  <data name="StillRunning" xml:space="preserve">
+    <value>L’application est toujours en cours d’exécution</value>
+  </data>
+  <data name="PackageCacheHint" xml:space="preserve">
+    <value>Paquets téléchargés, régénérés à la demande. La prochaine compilation ou installation les retélécharge.</value>
+  </data>
+  <data name="DockerHint" xml:space="preserve">
+    <value>Uniquement le cache de build et les images pendantes. Volumes, conteneurs et images étiquetées sont conservés. La prochaine compilation sera plus lente.</value>
+  </data>
+  <data name="ProjectFolders" xml:space="preserve">
+    <value>Dossiers de build de vos projets</value>
+  </data>
+  <data name="ProjectFoldersHint" xml:space="preserve">
+    <value>Dossiers bin, obj, node_modules et target à côté d’un fichier projet, sans aucun fichier suivi par git. Recompilez ou réinstallez pour les retrouver. Les données que votre programme y a enregistrées sont aussi supprimées.</value>
+  </data>
+  <data name="AgeDays" xml:space="preserve">
+    <value>Âge : {0} jours</value>
+  </data>
+  <data name="Installers" xml:space="preserve">
+    <value>Programmes d’installation dans Téléchargements et sur le Bureau</value>
+  </data>
+  <data name="InstallersHint" xml:space="preserve">
+    <value>Fichiers d’installation peut-être devenus inutiles. Vérifiez chacun : il faudrait le retélécharger.</value>
+  </data>
+  <data name="EvidenceDiscImage" xml:space="preserve">
+    <value>Image disque</value>
+  </data>
+  <data name="EvidencePackage" xml:space="preserve">
+    <value>Package d’installation</value>
+  </data>
+  <data name="EvidenceDescription" xml:space="preserve">
+    <value>Le fichier se décrit comme un programme d’installation</value>
+  </data>
+  <data name="EvidenceBuilder" xml:space="preserve">
+    <value>Créé avec l’installateur {0}</value>
+  </data>
+  <data name="EvidenceInstalled" xml:space="preserve">
+    <value>{0} est déjà installé</value>
+  </data>
+  <data name="DuplicateHint" xml:space="preserve">
+    <value>{0} copies identiques. Au moins une est toujours conservée.</value>
+  </data>
+  <data name="KeepOneCopy" xml:space="preserve">
+    <value>Conservez au moins une copie de chaque fichier.</value>
+  </data>
+  <data name="OpenSettings" xml:space="preserve">
+    <value>Ouvrir les paramètres Windows</value>
+  </data>
+  <data name="Rescan" xml:space="preserve">
+    <value>Relancer l’analyse</value>
+  </data>
+  <data name="LegendUsed" xml:space="preserve">
+    <value>Utilisé</value>
+  </data>
+  <data name="LegendFreeable" xml:space="preserve">
+    <value>Libérable</value>
+  </data>
+  <data name="LegendFree" xml:space="preserve">
+    <value>Libre</value>
+  </data>
+  <data name="GroupSafe" xml:space="preserve">
+    <value>Suppression sans risque</value>
+  </data>
+  <data name="ShaderCardTitle" xml:space="preserve">
+    <value>Les jeux saccadent, scintillent ou plantent après une mise à jour du pilote ou du jeu ?</value>
+  </data>
+  <data name="ShaderCardText" xml:space="preserve">
+    <value>Le lancement suivant est plus lent pendant la reconstruction du cache.</value>
+  </data>
+  <data name="ShaderRebuild" xml:space="preserve">
+    <value>Reconstruire le cache de shaders</value>
+  </data>
+  <data name="GroupBrowsers" xml:space="preserve">
+    <value>Caches des navigateurs</value>
+  </data>
+  <data name="GroupReview" xml:space="preserve">
+    <value>À vérifier vous-même</value>
+  </data>
+  <data name="ReviewHint" xml:space="preserve">
+    <value>Rien n’est présélectionné ici. Ce que vous choisissez va dans la Corbeille.</value>
+  </data>
+  <data name="FindDuplicates" xml:space="preserve">
+    <value>Rechercher les fichiers en double</value>
+  </data>
+  <data name="GroupDeveloper" xml:space="preserve">
+    <value>Données de développement</value>
+  </data>
+  <data name="GoDeeper" xml:space="preserve">
+    <value>Aller plus loin</value>
+  </data>
+  <data name="GoDeeperHint" xml:space="preserve">
+    <value>Outils spécialisés pour explorer le disque ou désinstaller des programmes. Ils s’ouvrent dans Outils externes.</value>
+  </data>
+  <data name="ScanFailed" xml:space="preserve">
+    <value>Certains emplacements n’ont pas pu être analysés.</value>
+  </data>
+  <data name="FindingDuplicates" xml:space="preserve">
+    <value>Comparaison des fichiers…</value>
+  </data>
+  <data name="NoDuplicates" xml:space="preserve">
+    <value>Aucun fichier en double trouvé.</value>
+  </data>
+  <data name="NothingToClean" xml:space="preserve">
+    <value>Rien à nettoyer : {0}</value>
+  </data>
+  <data name="DiskLine" xml:space="preserve">
+    <value>{0} utilisés · {1} libérables · {2} libres</value>
+  </data>
+  <data name="Scanning" xml:space="preserve">
+    <value>Analyse…</value>
+  </data>
+  <data name="FreeSentence" xml:space="preserve">
+    <value>Vous pouvez libérer {0} sans rien perdre d’important</value>
+  </data>
+  <data name="NothingImportant" xml:space="preserve">
+    <value>Rien de notable à nettoyer pour le moment.</value>
+  </data>
+  <data name="CleanSelectedSize" xml:space="preserve">
+    <value>Nettoyer la sélection ({0})</value>
+  </data>
+  <data name="CleaningItem" xml:space="preserve">
+    <value>Nettoyage : {0}…</value>
+  </data>
+  <data name="ConfirmSummary" xml:space="preserve">
+    <value>Suppression définitive : {0}. Envoi à la Corbeille : {1}. Les fichiers modifiés depuis l’analyse sont ignorés.</value>
+  </data>
+  <data name="ToRecycleBin" xml:space="preserve">
+    <value>vers la Corbeille</value>
+  </data>
+  <data name="Permanent" xml:space="preserve">
+    <value>définitif</value>
+  </data>
+  <data name="ResultFreed" xml:space="preserve">
+    <value>Espace libéré : {0}</value>
+  </data>
+  <data name="ResultRecycled" xml:space="preserve">
+    <value>Envoyé à la Corbeille : {0}. Videz-la pour libérer l’espace.</value>
+  </data>
+  <data name="CouldNotRemove" xml:space="preserve">
+    <value>suppression impossible</value>
+  </data>
+  <data name="ResultSkipped" xml:space="preserve">
+    <value>{0} : {1}</value>
+  </data>
+  <data name="ShowFiles" xml:space="preserve">
+    <value>Afficher les fichiers ({0})</value>
+  </data>
+  <data name="MoreFiles" xml:space="preserve">
+    <value>et {0} fichiers de plus</value>
+  </data>
+</root>

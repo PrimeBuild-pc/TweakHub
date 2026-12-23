@@ -117,7 +117,7 @@ public partial class GhostDevicesDialog : Window
             names.Children.Add(Secondary(new TextBlock { Text = details, FontSize = 12, TextTrimming = TextTrimming.CharacterEllipsis, ToolTip = details }));
         names.Children.Add(Secondary(new TextBlock
         {
-            Text = device.Id, FontSize = 11, FontFamily = new FontFamily("Cascadia Mono, Consolas"), Opacity = 0.8,
+            Text = device.Id, FontSize = 11, FontFamily = new FontFamily("Cascadia Mono, Consolas"), Opacity = 0.8, FlowDirection = FlowDirection.LeftToRight,
             TextTrimming = TextTrimming.CharacterEllipsis, ToolTip = device.Id, Margin = new Thickness(0, 2, 0, 0)
         }));
         var lastUsed = Secondary(new TextBlock

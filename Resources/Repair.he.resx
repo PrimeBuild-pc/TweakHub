@@ -1,0 +1,447 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Title" xml:space="preserve"><value>תיקון</value></data>
+  <data name="Description" xml:space="preserve">
+    <value>ספרו לנו מה לא בסדר. TweakHub בודק את המחשב בלי לשנות דבר, מסביר מה מצא ומציע פתרון.</value>
+  </data>
+  <data name="Unavailable" xml:space="preserve"><value>לא זמין (שגיאת Windows‏ {0})</value></data>
+  <data name="Session" xml:space="preserve"><value>הקלטת מאגר הליבה</value></data>
+  <data name="Start" xml:space="preserve"><value>התחלת הקלטה</value></data>
+  <data name="Mark" xml:space="preserve"><value>סימון תסמין</value></data>
+  <data name="Stop" xml:space="preserve"><value>סיום והערכה</value></data>
+  <data name="BeginLoad" xml:space="preserve"><value>התחלת עומס</value></data>
+  <data name="BeginIdle" xml:space="preserve"><value>חזרה למנוחה</value></data>
+  <data name="Baseline" xml:space="preserve"><value>קו בסיס במנוחה</value></data>
+  <data name="Workload" xml:space="preserve"><value>עומס</value></data>
+  <data name="Recovery" xml:space="preserve"><value>מנוחה לאחר העומס</value></data>
+  <data name="Symptom" xml:space="preserve"><value>התסמין סומן</value></data>
+  <data name="Coverage" xml:space="preserve"><value>דגימות זיכרון שנאספו {0} / {1}</value></data>
+  <data name="Timeline" xml:space="preserve"><value>ציר זמן של הזיכרון</value></data>
+  <data name="Time" xml:space="preserve"><value>זמן שעבר</value></data>
+  <data name="Phase" xml:space="preserve"><value>שלב</value></data>
+  <data name="Nonpaged" xml:space="preserve"><value>לא ניתן לדפדוף (MiB)</value></data>
+  <data name="Paged" xml:space="preserve"><value>ניתן לדפדוף (MiB)</value></data>
+  <data name="Available" xml:space="preserve"><value>זמין (MiB)</value></data>
+  <data name="Commit" xml:space="preserve"><value>מוקצה (%)</value></data>
+  <data name="NoGrowth" xml:space="preserve"><value>לא נצפתה בהפעלה זו גדילה מתמשכת של המאגר הלא ניתן לדפדוף.</value></data>
+  <data name="SuspectedGrowth" xml:space="preserve"><value>חשד לגדילה של המאגר הלא ניתן לדפדוף. הוא עלה שוב ושוב תחת עומס ונשאר גבוה במנוחה. הסיבה עדיין אינה ידועה. השוו תגים עם PoolMon.</value></data>
+  <data name="Inconclusive" xml:space="preserve"><value>מגמה לא חד-משמעית. חזרו תחת אותו עומס עם קו בסיס יציב ותקופת מנוחה ארוכה יותר.</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>המגמה לא נבדקה. שלב היה קצר מדי, דגימה נכשלה, או שהיה פער בדגימה.</value></data>
+  <data name="Evidence" xml:space="preserve"><value>קו בסיס במנוחה {0:N1} MiB · שינוי לאחר העומס {1:+0.0;-0.0;0.0} MiB</value></data>
+  <data name="Previous" xml:space="preserve"><value>הקלטה קודמת בהפעלה זו של היישום ({0:g}) · שינוי במאגר {2:+0.0;-0.0;0.0} MiB.‏ {1}</value></data>
+  <data name="Tools" xml:space="preserve"><value>כלי פתרון הבעיות של Microsoft</value></data>
+  <data name="PoolMonGuide" xml:space="preserve"><value> — השוו בייטים, הקצאות ושחרורים לפי תג תחת עומס ובמנוחה. תג לבדו אינו מזהה מנהל התקן.</value></data>
+  <data name="RamMapGuide" xml:space="preserve"><value> — השוו תמונות מצב של זיכרון פיזי מאותן תקופות עומס ומנוחה.</value></data>
+  <data name="WprGuide" xml:space="preserve"><value> — אם תג אינו חד-משמעי, הקליטו מעקב Pool usage קצר ובדקו את מחסניות ההקצאה ב-WPA. שמרו את המעקב מקומי.</value></data>
+  <data name="LinkError" xml:space="preserve"><value>לא ניתן היה לפתוח את התיעוד של Microsoft.‏ {0}</value></data>
+  <data name="DeviceTitle" xml:space="preserve"><value>התקנים ופסיקות</value></data>
+  <data name="DeviceStart" xml:space="preserve"><value>התחלת לכידת התקנים</value></data>
+  <data name="DeviceCapturing" xml:space="preserve"><value>מקליט. שחזרו את התסמין וסמנו מתי הוא מתרחש.</value></data>
+  <data name="DeviceCancelled" xml:space="preserve"><value>הלכידה בוטלה.</value></data>
+  <data name="DeviceFailed" xml:space="preserve"><value>הלכידה לא זמינה. נסו שוב אם מוני הביצועים של Windows ויומן System זמינים.</value></data>
+  <data name="DeviceMarked" xml:space="preserve"><value>מקליט · {0} סימוני תסמין</value></data>
+  <data name="DeviceObservation" xml:space="preserve"><value>תצפית</value></data>
+  <data name="DeviceCoverage" xml:space="preserve"><value>דגימות CPU‏: {0}/{1} · {2}</value></data>
+  <data name="DeviceEventCount" xml:space="preserve"><value>אירועי התקנים: {0}</value></data>
+  <data name="DeviceEventLimit" xml:space="preserve"><value>אירועי התקנים: מוצגים {0} האחרונים</value></data>
+  <data name="DeviceEventUnavailable" xml:space="preserve"><value>יומן System לא נבדק</value></data>
+  <data name="DeviceCounters" xml:space="preserve"><value>CPU {0} · זמן DPC‏ {1}% · זמן פסיקות {2}% · פסיקות לשנייה {3:N0} · DPC בתור לשנייה {4:N0}</value></data>
+  <data name="DeviceEvent" xml:space="preserve"><value>יומן System‏ · {0} · אירוע {1}</value></data>
+  <data name="Question" xml:space="preserve">
+    <value>מה קורה?</value>
+  </data>
+  <data name="Symptom_Games" xml:space="preserve">
+    <value>משחקים מגמגמים או מתעכבים</value>
+  </data>
+  <data name="Symptom_Games_Hint" xml:space="preserve">
+    <value>נפילות פתאומיות, תקיעות או השהיה בקלט</value>
+  </data>
+  <data name="Symptom_Crashes" xml:space="preserve">
+    <value>קפיאות, קריסות או מסכים כחולים</value>
+  </data>
+  <data name="Symptom_Crashes_Hint" xml:space="preserve">
+    <value>המחשב נעצר, מופעל מחדש או סוגר תוכניות</value>
+  </data>
+  <data name="Symptom_Dropouts" xml:space="preserve">
+    <value>התקן מתנתק</value>
+  </data>
+  <data name="Symptom_Dropouts_Hint" xml:space="preserve">
+    <value>USB, עכבר, בקר משחק או שמע</value>
+  </data>
+  <data name="Symptom_Slow" xml:space="preserve">
+    <value>המחשב איטי או שנגמר לו הזיכרון</value>
+  </data>
+  <data name="Symptom_Slow_Hint" xml:space="preserve">
+    <value>הכול לוקח יותר זמן, או מחמיר עם הזמן</value>
+  </data>
+  <data name="Symptom_Broken" xml:space="preserve">
+    <value>Windows או אפליקציות מתנהגים באופן מוזר</value>
+  </data>
+  <data name="Symptom_Broken_Hint" xml:space="preserve">
+    <value>קבצים פגומים, Microsoft Store, תפריט התחלה</value>
+  </data>
+  <data name="Symptom_Network" xml:space="preserve">
+    <value>בעיות אינטרנט או רשת</value>
+  </data>
+  <data name="Symptom_Network_Hint" xml:space="preserve">
+    <value>אין חיבור, או שאתרים לא נפתחים</value>
+  </data>
+  <data name="Symptom_Update" xml:space="preserve">
+    <value>Windows Update נכשל</value>
+  </data>
+  <data name="Symptom_Update_Hint" xml:space="preserve">
+    <value>עדכונים לא יורדים או לא מותקנים</value>
+  </data>
+  <data name="Symptom_Features" xml:space="preserve">
+    <value>הדפסה, OneDrive או Gaming Services</value>
+  </data>
+  <data name="Symptom_Features_Hint" xml:space="preserve">
+    <value>אחת מתכונות Windows האלה הפסיקה לעבוד</value>
+  </data>
+  <data name="Symptom_General" xml:space="preserve">
+    <value>לא בטוח: הפעלת בדיקה כללית</value>
+  </data>
+  <data name="Symptom_General_Hint" xml:space="preserve">
+    <value>בודק את כל מה שמופיע למעלה</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>חזרה לכל הבעיות</value>
+  </data>
+  <data name="Step1" xml:space="preserve">
+    <value>1. בדיקה</value>
+  </data>
+  <data name="Step2" xml:space="preserve">
+    <value>2. מה מצאנו</value>
+  </data>
+  <data name="Step3" xml:space="preserve">
+    <value>3. מה אפשר לעשות</value>
+  </data>
+  <data name="Step4" xml:space="preserve">
+    <value>4. בדיקה חוזרת</value>
+  </data>
+  <data name="Checking" xml:space="preserve">
+    <value>בודק. שום דבר לא משתנה.</value>
+  </data>
+  <data name="CheckCancelled" xml:space="preserve">
+    <value>הבדיקה בוטלה.</value>
+  </data>
+  <data name="CheckAgain" xml:space="preserve">
+    <value>בדיקה חוזרת</value>
+  </data>
+  <data name="Found" xml:space="preserve">
+    <value>מה מצאנו</value>
+  </data>
+  <data name="SummaryIssues" xml:space="preserve">
+    <value>נקודות לבדיקה: {0}.</value>
+  </data>
+  <data name="SummaryNone" xml:space="preserve">
+    <value>הבדיקות האלה לא זיהו בעיה. זה לא שולל קיום בעיה.</value>
+  </data>
+  <data name="SummaryNotChecked" xml:space="preserve">
+    <value>לא נבדק: {0}.</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>ממצאים</value>
+  </data>
+  <data name="LastSeen" xml:space="preserve">
+    <value>מספר רישומים: {0} · אחרון ב-{1:g}</value>
+  </data>
+  <data name="State_NoIssue" xml:space="preserve">
+    <value>לא זוהתה בעיה</value>
+  </data>
+  <data name="State_Suspected" xml:space="preserve">
+    <value>חשד</value>
+  </data>
+  <data name="State_Confirmed" xml:space="preserve">
+    <value>אומת</value>
+  </data>
+  <data name="State_NotChecked" xml:space="preserve">
+    <value>לא נבדק</value>
+  </data>
+  <data name="Check_BlueScreens" xml:space="preserve">
+    <value>מסכים כחולים</value>
+  </data>
+  <data name="Check_Shutdowns" xml:space="preserve">
+    <value>כיבויים בלתי צפויים</value>
+  </data>
+  <data name="Check_Hardware" xml:space="preserve">
+    <value>שגיאות חומרה (WHEA)</value>
+  </data>
+  <data name="Check_Display" xml:space="preserve">
+    <value>איפוסי מנהל התצוגה</value>
+  </data>
+  <data name="Check_AppCrashes" xml:space="preserve">
+    <value>קריסות אפליקציות</value>
+  </data>
+  <data name="Check_Disks" xml:space="preserve">
+    <value>תקינות הדיסקים</value>
+  </data>
+  <data name="Check_Devices" xml:space="preserve">
+    <value>התקנים עם בעיות</value>
+  </data>
+  <data name="Check_Memory" xml:space="preserve">
+    <value>הזיכרון כרגע</value>
+  </data>
+  <data name="Check_PendingRestart" xml:space="preserve">
+    <value>הפעלה מחדש ממתינה</value>
+  </data>
+  <data name="Check_FreeSpace" xml:space="preserve">
+    <value>מקום פנוי בכונן Windows</value>
+  </data>
+  <data name="Check_NetworkLink" xml:space="preserve">
+    <value>חיבור רשת</value>
+  </data>
+  <data name="Check_NetworkDns" xml:space="preserve">
+    <value>תרגום שמות (DNS)</value>
+  </data>
+  <data name="Check_UpdateHistory" xml:space="preserve">
+    <value>עדכונים שנכשלו</value>
+  </data>
+  <data name="Check_Services" xml:space="preserve">
+    <value>שירותי Windows מושבתים</value>
+  </data>
+  <data name="Find_BlueScreens" xml:space="preserve">
+    <value>Windows רשם {0} מסכים כחולים ב-{1} הימים האחרונים. הרישום אינו מציין את הסיבה.</value>
+  </data>
+  <data name="Find_NoBlueScreens" xml:space="preserve">
+    <value>לא נרשם מסך כחול ב-{0} הימים האחרונים.</value>
+  </data>
+  <data name="Find_Shutdowns" xml:space="preserve">
+    <value>כיבויים בלתי צפויים ב-{1} הימים האחרונים: {0}. הפסקת חשמל, כיבוי כפוי או קפיאה נראים כאן אותו דבר.</value>
+  </data>
+  <data name="Find_NoShutdowns" xml:space="preserve">
+    <value>לא נרשם כיבוי בלתי צפוי ב-{0} הימים האחרונים.</value>
+  </data>
+  <data name="Find_Hardware" xml:space="preserve">
+    <value>אירועי שגיאת חומרה ב-{1} הימים האחרונים: {0}. מקורם עשוי להיות במעבד, בזיכרון, בהתקני PCIe או בהאצת שעון.</value>
+  </data>
+  <data name="Find_NoHardware" xml:space="preserve">
+    <value>לא נרשמה שגיאת חומרה ב-{0} הימים האחרונים.</value>
+  </data>
+  <data name="Find_Display" xml:space="preserve">
+    <value>מנהל התצוגה הפסיק להגיב ואופס {0} פעמים ב-{1} הימים האחרונים.</value>
+  </data>
+  <data name="Find_NoDisplay" xml:space="preserve">
+    <value>לא נרשם איפוס של מנהל התצוגה ב-{0} הימים האחרונים.</value>
+  </data>
+  <data name="Find_UpdateHistory" xml:space="preserve">
+    <value>התקנות עדכונים שנכשלו ב-{1} הימים האחרונים: {0}. ייתכן שניסיון מאוחר יותר הצליח; קודי השגיאה בממצאים.</value>
+  </data>
+  <data name="Find_NoUpdateHistory" xml:space="preserve">
+    <value>לא נרשמה התקנת עדכון שנכשלה ב-{0} הימים האחרונים.</value>
+  </data>
+  <data name="Find_LogTruncated" xml:space="preserve">
+    <value>יומן האירועים ארוך מכדי לקרוא את כולו, ולכן אי אפשר לשלול זאת.</value>
+  </data>
+  <data name="Find_NotChecked" xml:space="preserve">
+    <value>Windows לא החזיר את המידע הזה (חסרה הרשאה, הנתונים אינם זמינים או שתם הזמן).</value>
+  </data>
+  <data name="Find_AppCrashes" xml:space="preserve">
+    <value>קריסות אפליקציות ב-{1} הימים האחרונים: {0}. הממצאים מפרטים אילו תוכניות.</value>
+  </data>
+  <data name="Find_NoAppCrashes" xml:space="preserve">
+    <value>קריסות אפליקציות ב-{1} הימים האחרונים: {0}, בתחום הרגיל.</value>
+  </data>
+  <data name="Find_DiskUnhealthy" xml:space="preserve">
+    <value>כוננים ש-Windows מדווח כלא תקינים: {0}. גבו את הקבצים לפני כל דבר אחר.</value>
+  </data>
+  <data name="Find_DiskErrors" xml:space="preserve">
+    <value>נרשמו שגיאות דיסק (אירועים ב-{1} הימים האחרונים: {0}, או שגיאות שלא תוקנו בכונן). בדקו כבלים וצרו גיבוי.</value>
+  </data>
+  <data name="Find_NoDisks" xml:space="preserve">
+    <value>Windows מדווח שכל הכוננים תקינים, ללא שגיאות דיסק ב-{0} הימים האחרונים.</value>
+  </data>
+  <data name="Find_NoDisksNoCounters" xml:space="preserve">
+    <value>Windows מדווח שכל הכוננים תקינים, ללא שגיאות דיסק ב-{0} הימים האחרונים. לא ניתן היה לקרוא את מוני השגיאות המפורטים.</value>
+  </data>
+  <data name="Find_Devices" xml:space="preserve">
+    <value>התקנים ש-Windows מסמן בקוד בעיה: {0}.</value>
+  </data>
+  <data name="Find_NoDevices" xml:space="preserve">
+    <value>אף התקן מחובר אינו מדווח על בעיה.</value>
+  </data>
+  <data name="Find_MemoryFull" xml:space="preserve">
+    <value>הזיכרון כמעט מלא כרגע: מוקצה {0}%, זמינים {1} MiB. סגרו תוכניות או הקליטו את הגידול.</value>
+  </data>
+  <data name="Find_PoolLarge" xml:space="preserve">
+    <value>זיכרון הליבה גדול באופן חריג ({0} MiB במאגר ללא דפדוף). מדידה אחת אינה מוכיחה דליפה: הקליטו לאורך זמן.</value>
+  </data>
+  <data name="Find_NoMemory" xml:space="preserve">
+    <value>יש כרגע זיכרון פנוי. גידול איטי נראה רק בהקלטה.</value>
+  </data>
+  <data name="Find_PendingRestart" xml:space="preserve">
+    <value>Windows ממתין להפעלה מחדש כדי להשלים התקנה או שינוי.</value>
+  </data>
+  <data name="Find_NoPendingRestart" xml:space="preserve">
+    <value>אין הפעלה מחדש ממתינה.</value>
+  </data>
+  <data name="Find_FreeSpace" xml:space="preserve">
+    <value>נותר מעט מקום בכונן Windows: ‏{0} GB פנויים ({1}%). עדכונים ומשחקים זקוקים למקום.</value>
+  </data>
+  <data name="Find_NoFreeSpace" xml:space="preserve">
+    <value>{0} GB פנויים בכונן Windows ‏({1}%).</value>
+  </data>
+  <data name="Find_NetworkLink" xml:space="preserve">
+    <value>אין מתאם רשת מחובר. בדקו את הכבל או את ה-Wi-Fi.</value>
+  </data>
+  <data name="Find_NoNetworkLink" xml:space="preserve">
+    <value>מתאם רשת מחובר.</value>
+  </data>
+  <data name="Find_NetworkDns" xml:space="preserve">
+    <value>יש חיבור, אך לא ניתן היה לתרגם שם בדיקה. הסיבה עשויה להיות שרת ה-DNS, הנתב או מסנן.</value>
+  </data>
+  <data name="Find_NoNetworkDns" xml:space="preserve">
+    <value>שם הבדיקה תורגם כהלכה.</value>
+  </data>
+  <data name="Find_Services" xml:space="preserve">
+    <value>שירותים שנדרשים כאן מושבתים: {0}. ייתכן שכוונון או כלי אחר כיבה אותם.</value>
+  </data>
+  <data name="Find_NoServices" xml:space="preserve">
+    <value>שירותי Windows הרלוונטיים אינם מושבתים.</value>
+  </data>
+  <data name="WhatToDo" xml:space="preserve">
+    <value>מה אפשר לעשות</value>
+  </data>
+  <data name="SafestFirst" xml:space="preserve">
+    <value>הבטוח ביותר תחילה. שום דבר לא רץ עד שתבחרו ותאשרו.</value>
+  </data>
+  <data name="Supported" xml:space="preserve">
+    <value>מוצע על סמך הממצאים</value>
+  </data>
+  <data name="Attempt" xml:space="preserve">
+    <value>ניסיון בלבד: שום ממצא אינו מצביע על כך</value>
+  </data>
+  <data name="Admin" xml:space="preserve">
+    <value>נדרש מנהל מערכת</value>
+  </data>
+  <data name="NoAdmin" xml:space="preserve">
+    <value>לא נדרש מנהל מערכת</value>
+  </data>
+  <data name="NeedsRestart" xml:space="preserve">
+    <value>נדרשת הפעלה מחדש</value>
+  </data>
+  <data name="Duration" xml:space="preserve">
+    <value>עד {0} דק'</value>
+  </data>
+  <data name="Undo_NothingChanges" xml:space="preserve">
+    <value>לא משנה דבר בעצמו</value>
+  </data>
+  <data name="Undo_Partly" xml:space="preserve">
+    <value>הפיך רק בחלקו</value>
+  </data>
+  <data name="Undo_No" xml:space="preserve">
+    <value>לא ניתן לביטול</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>פתיחה</value>
+  </data>
+  <data name="ShowRecording" xml:space="preserve">
+    <value>הצגת ההקלטה</value>
+  </data>
+  <data name="Run" xml:space="preserve">
+    <value>הפעלה…</value>
+  </data>
+  <data name="Act_cleanup" xml:space="preserve">
+    <value>פינוי מקום וניקוי מטמוני הצללה</value>
+  </data>
+  <data name="Act_cleanup_What" xml:space="preserve">
+    <value>פותח את הניקוי, שבו בוחרים מה למחוק. בנייה מחדש של מטמוני ההצללה עשויה לעזור בגמגומים.</value>
+  </data>
+  <data name="Act_devices" xml:space="preserve">
+    <value>בדיקת התקנים ומנהלי התקנים</value>
+  </data>
+  <data name="Act_devices_What" xml:space="preserve">
+    <value>פותח את «התקנים» כדי לבדוק קודי בעיה, מנהלי התקנים וחיבורים.</value>
+  </data>
+  <data name="Act_power" xml:space="preserve">
+    <value>בדיקת הגדרות צריכת חשמל</value>
+  </data>
+  <data name="Act_power_What" xml:space="preserve">
+    <value>חיסכון בחשמל עלול להשעות יציאות USB או להוריד מהירויות שעון.</value>
+  </data>
+  <data name="Act_startup" xml:space="preserve">
+    <value>בדיקת תוכניות ההפעלה</value>
+  </data>
+  <data name="Act_startup_What" xml:space="preserve">
+    <value>תוכניות שעולות עם Windows צורכות זיכרון וזמן מעבד.</value>
+  </data>
+  <data name="Act_diagnostics" xml:space="preserve">
+    <value>צפייה בהיסטוריית התקלות</value>
+  </data>
+  <data name="Act_diagnostics_What" xml:space="preserve">
+    <value>פותח את אבחון הסדנה עם ציר הזמן של השגיאות ופרטי הדיסקים.</value>
+  </data>
+  <data name="Act_memory" xml:space="preserve">
+    <value>הקלטת הזיכרון בזמן שזה קורה</value>
+  </data>
+  <data name="Act_memory_What" xml:space="preserve">
+    <value>הקלטה מודרכת שמראה אם זיכרון הליבה גדל ונשאר גבוה.</value>
+  </data>
+  <data name="Act_device" xml:space="preserve">
+    <value>הקלטת התקנים ופסיקות בזמן שזה קורה</value>
+  </data>
+  <data name="Act_device_What" xml:space="preserve">
+    <value>לכידה קצרה שמיישרת את הסימון שלכם מול פסיקות המעבד ואירועי ההתקנים.</value>
+  </data>
+  <data name="Act_backup" xml:space="preserve">
+    <value>גיבוי הקבצים ובדיקת הכונן</value>
+  </data>
+  <data name="Act_backup_What" xml:space="preserve">
+    <value>העתיקו תחילה את מה שחשוב לכונן אחר, ואז בדקו את הכונן הזה ואת הכבלים. תיקונים וסריקות ארוכות עלולים להעמיס על כונן תקול.</value>
+  </data>
+  <data name="Act_restart" xml:space="preserve">
+    <value>הפעלה מחדש של המחשב</value>
+  </data>
+  <data name="Act_restart_What" xml:space="preserve">
+    <value>שמרו את העבודה, הפעילו מחדש מתפריט התחלה ובדקו שוב.</value>
+  </data>
+  <data name="AfterSuccess" xml:space="preserve">
+    <value>{0} הסתיים ללא שגיאות. זה לא מוכיח שהבעיה נעלמה: הפעילו מחדש אם תתבקשו ובדקו שוב.</value>
+  </data>
+  <data name="AfterFailure" xml:space="preserve">
+    <value>{0} לא הסתיים בהצלחה. ראו את יומן הסקריפט ב«סקריפטים אוטומטיים».</value>
+  </data>
+  <data name="Change" xml:space="preserve">
+    <value>{0}: {1} ← {2}</value>
+  </data>
+  <data name="NoChanges" xml:space="preserve">
+    <value>מאז הבדיקה הקודמת שום תוצאה לא השתנתה.</value>
+  </data>
+  <data name="Recordings" xml:space="preserve">
+    <value>הקלטות מתקדמות</value>
+  </data>
+  <data name="RecordingsHere" xml:space="preserve">
+    <value>הקליטו את הבעיה בזמן שהיא מתרחשת</value>
+  </data>
+  <data name="MemoryStep1" xml:space="preserve">
+    <value>שלב 1. כשהמחשב במנוחה, בחרו «התחלת הקלטה» והמתינו.</value>
+  </data>
+  <data name="MemoryStep2" xml:space="preserve">
+    <value>שלב 2. בחרו «התחלת עומס», ואז עשו את מה שגורם לבעיה.</value>
+  </data>
+  <data name="MemoryStep3" xml:space="preserve">
+    <value>שלב 3. סגרו את התוכנית, בחרו «חזרה למנוחה», המתינו לפחות דקה וסיימו. ההקלטה נעצרת מעצמה אחרי 30 דקות או כשעוזבים את הדף.</value>
+  </data>
+  <data name="Elapsed" xml:space="preserve">
+    <value>{0} · חלפו {1} · השלב הבא בעוד {2:N0} שנ'</value>
+  </data>
+  <data name="ElapsedReady" xml:space="preserve">
+    <value>{0} · חלפו {1} · אפשר להמשיך</value>
+  </data>
+  <data name="DeviceStep1" xml:space="preserve">
+    <value>שלב 1. בחרו «התחלת לכידת התקנים». נמשך כ-20 שניות.</value>
+  </data>
+  <data name="DeviceStep2" xml:space="preserve">
+    <value>שלב 2. שחזרו את הניתוק או הגמגום ובחרו «סימון התסמין» ברגע שזה קורה.</value>
+  </data>
+  <data name="DeviceStep3" xml:space="preserve">
+    <value>שלב 3. השוו את הסימון לשורות שלמטה. כל דגימה מציגה את המעבד עם זמן ה-DPC והפסיקות הגבוה ביותר; הלכידה אינה יכולה לנקוב במנהל ההתקן שגרם לקפיצה.</value>
+  </data>
+  <data name="DeviceElapsed" xml:space="preserve">
+    <value>חלפו {0} · נעצרת מעצמה, לכל היותר {1}</value>
+  </data>
+</root>

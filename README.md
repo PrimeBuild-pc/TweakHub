@@ -15,7 +15,7 @@
     <a href="https://github.com/PrimeBuild-pc/TweakHub/releases"><img alt="Total downloads" src="https://img.shields.io/github/downloads/PrimeBuild-pc/TweakHub/total?style=plastic&amp;logo=github&amp;label=downloads&amp;color=2ea44f"></a>
     <img alt="Windows 11" src="https://img.shields.io/badge/Windows-11-0078D4?style=plastic&amp;logo=windows&amp;logoColor=white">
     <img alt=".NET 10" src="https://img.shields.io/badge/.NET-10-512BD4?style=plastic&amp;logo=dotnet&amp;logoColor=white">
-    <a href="#languages"><img alt="Seven interface languages" src="https://img.shields.io/badge/UI%20languages-7-5B5FC7?style=plastic&amp;logo=googletranslate&amp;logoColor=white"></a>
+    <a href="#languages"><img alt="Twenty interface languages" src="https://img.shields.io/badge/UI%20languages-20-5B5FC7?style=plastic&amp;logo=googletranslate&amp;logoColor=white"></a>
     <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/PrimeBuild-pc/TweakHub?style=plastic"></a>
   </p>
   <p>
@@ -126,7 +126,7 @@ Portable does not mean system changes disappear when the app closes: keep the co
 
 TweakHub supports **Windows 11 build 22000 or newer**.
 
-<a id="languages"></a>The interface and installer support English, Russian, Simplified Chinese, Spanish, Italian, Japanese and Polish. TweakHub follows the Windows display language by default; an explicit language can be selected under **Settings**.
+<a id="languages"></a>The interface is available in English, Vietnamese, Traditional Chinese, Simplified Chinese, Russian, French, German, Hebrew, Korean, Spanish, Japanese, Polish, Brazilian Portuguese, Turkish, Arabic, Indonesian, Italian, Persian, Hungarian and Ukrainian; Hebrew, Arabic and Persian use a right-to-left layout. The installer covers the same languages except Traditional Chinese, Vietnamese, Indonesian and Persian, where it is shown in English. TweakHub follows the Windows display language by default; an explicit language can be selected under **Settings**.
 
 ## Download & quick start
 

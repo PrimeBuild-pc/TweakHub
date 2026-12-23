@@ -183,7 +183,7 @@
                                                 ElementStyle="{StaticResource DeviceCellTextStyle}"/>
                             <DataGridTextColumn Header="{loc:Loc Devices:ColumnAdvice}" Binding="{Binding AdviceText}" Width="*"
                                                 ElementStyle="{StaticResource DeviceCellTextStyle}"/>
-                            <DataGridTemplateColumn Width="Auto" MinWidth="112">
+                            <DataGridTemplateColumn Width="Auto" MinWidth="132">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <Button Click="Toggle_Click" Content="{Binding ToggleText}" Style="{StaticResource SecondaryButtonStyle}"
@@ -210,7 +210,7 @@
                                         <Run Text=" · "/>
                                         <Run Text="{Binding Problem, Mode=OneWay}"/>
                                     </TextBlock>
-                                    <TextBlock Text="{Binding Id}" FontSize="11" FontFamily="Cascadia Mono, Consolas" Margin="0,6,0,0"
+                                    <TextBlock Text="{Binding Id}" FontSize="11" FontFamily="Cascadia Mono, Consolas" FlowDirection="LeftToRight" Margin="0,6,0,0"
                                                Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}" TextWrapping="Wrap"/>
                                 </StackPanel>
                             </DataTemplate>

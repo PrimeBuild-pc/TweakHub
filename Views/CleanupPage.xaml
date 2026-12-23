@@ -59,9 +59,9 @@
                                                 <CheckBox IsChecked="{Binding Selected}" IsEnabled="{Binding Enabled}"
                                                           Visibility="{Binding CanPick, Converter={StaticResource BoolToVis}}"
                                                           AutomationProperties.Name="{Binding Label}" MinWidth="0">
-                                                    <TextBlock Text="{Binding Label}" TextWrapping="Wrap" FontSize="12"/>
+                                                    <TextBlock FlowDirection="LeftToRight" Text="{Binding Label}" TextWrapping="Wrap" FontSize="12"/>
                                                 </CheckBox>
-                                                <TextBlock Text="{Binding Label}" Style="{StaticResource DescriptionTextStyle}">
+                                                <TextBlock FlowDirection="LeftToRight" Text="{Binding Label}" Style="{StaticResource DescriptionTextStyle}">
                                                     <TextBlock.Visibility>
                                                         <Binding Path="PathVisibility"/>
                                                     </TextBlock.Visibility>
@@ -99,7 +99,7 @@
                             <DataTemplate>
                                 <StackPanel Margin="0,0,0,10">
                                     <DockPanel>
-                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Margin="0,0,12,0"
+                                        <TextBlock Text="{Binding Name}" FlowDirection="LeftToRight" FontWeight="SemiBold" Margin="0,0,12,0"
                                                    Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
                                         <TextBlock Text="{Binding Summary}" Style="{StaticResource DescriptionTextStyle}"
                                                    TextAlignment="Right"/>

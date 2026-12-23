@@ -1,0 +1,101 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="DisablePowerThrottlingName" xml:space="preserve"><value>전역 전원 스로틀링 끄기</value></data>
+  <data name="DisablePowerThrottlingDescription" xml:space="preserve"><value>백그라운드 앱의 Windows 전원 스로틀링을 끕니다. 전원 관리 옵션의 CPU 최소 상태와는 별개이며 열 보호는 끄지 않습니다. 선택 사항이며 자동으로 권장하지 않습니다. 전력 소비와 온도가 늘 수 있고 게임 성능 이득은 보장하지 않습니다. 다시 시작해야 합니다. 복원하면 원래 레지스트리 값이 돌아옵니다.</value></data>
+  <data name="DisableHibernationName" xml:space="preserve"><value>최대 절전 모드 끄기</value></data>
+  <data name="DisableHibernationDescription" xml:space="preserve"><value>powercfg로 최대 절전 모드 파일을 제거해 디스크 공간을 확보하며 FPS를 올리지는 않습니다. 빠른 시작과 하이브리드 절전도 사용할 수 없게 됩니다. 복원을 위해 원래 유형과 크기를 저장합니다. 관리자 권한이 필요합니다. 포터블 앱을 닫아도 변경은 유지되므로 실행 취소 정보를 위해 Data 폴더를 보관하세요.</value></data>
+  <data name="HibernationUnavailable" xml:space="preserve"><value>TweakHub 백업 없이 최대 절전 모드가 이미 꺼져 있거나 원래 유형·크기를 안전하게 읽을 수 없습니다. Windows 전원 설정을 사용하세요. 추측한 구성은 기록하지 않습니다.</value></data>
+  <data name="ServicesTitle" xml:space="preserve"><value>선택적 서비스</value></data>
+  <data name="ServicesDescription" xml:space="preserve"><value>기능을 사용하지 않는 서비스만 변경하세요. ‘수동’은 요청이나 트리거에 따른 시작을 허용하고 ‘사용 안 함’은 막습니다. 자동으로 선택하거나 변경하는 것은 없습니다. SysMain과 원격 분석은 기존 트윅을 사용하며 오류 보고는 진단용으로 유지합니다. 일반적인 FPS 향상은 약속하지 않습니다.</value></data>
+  <data name="ServicesNoStop" xml:space="preserve"><value>시작 구성만 변경합니다. 실행 중인 서비스는 중지하지 않으며 종속성과 트리거는 유지합니다. 효과를 보려면 Windows를 다시 시작해야 할 수 있습니다. 원래 구성을 복원하려면 이 사본의 Data 폴더를 보관하세요.</value></data>
+  <data name="ServiceConfirm" xml:space="preserve"><value>{0}의 시작 구성을 {2}(으)로 변경할까요?
+
+{1}
+
+관리자 권한이 필요합니다. 지금 서비스를 중지하지는 않습니다. 변경 전에 백업을 저장하니 복원을 위해 보관하세요.</value></data>
+  <data name="ServiceFailed" xml:space="preserve"><value>서비스 구성을 확인할 수 없습니다. 백업은 삭제하지 않았습니다. 새로 고친 다음 필요하면 원래 구성을 복원하세요.</value></data>
+  <data name="ServiceManagedElsewhere" xml:space="preserve"><value>이 서비스는 TweakHub의 다른 섹션에 백업이 있습니다. 백업이 충돌하지 않도록 먼저 그 섹션에서 복원하세요.</value></data>
+  <data name="ServiceSysMain" xml:space="preserve"><value>앱 미리 로드와 캐시. SSD라고 해서 이 서비스가 쓸모없어지지는 않습니다. 특정 문제를 진단하는 경우가 아니면 켜 두세요. 선택적 트윅은 레지스트리 트윅에 이미 있습니다.</value></data>
+  <data name="ServiceMapsBroker" xml:space="preserve"><value>다운로드한/오프라인 지도. 사용하지 않는 경우에만 변경을 고려하세요. 중지된 서비스는 이미 CPU를 쓰지 않습니다.</value></data>
+  <data name="ServiceRetailDemo" xml:space="preserve"><value>전시용 PC의 소매점 데모 모드. 개인 PC에서는 보통 필요 없으며, 매장 데모 컴퓨터에서는 변경하지 마세요.</value></data>
+  <data name="ServiceDiagTrack" xml:space="preserve"><value>연결된 사용자 환경 및 원격 분석. 원격 분석 트윅에서 이미 다루며 변경하면 진단 데이터가 줄 수 있습니다. 여기에 중복 컨트롤은 없습니다.</value></data>
+  <data name="Servicedmwappushservice" xml:space="preserve"><value>단순한 원격 분석이 아니라 장치 관리용 WAP 푸시 라우팅입니다. 조직/MDM 관리 장치에서는 켜 두세요. 끄면 관리 메시지가 끊길 수 있습니다.</value></data>
+  <data name="ServiceWbioSrvc" xml:space="preserve"><value>Windows 생체 인식. 지문이나 얼굴 인식을 사용하면 끄지 마세요. 해당 로그인 기능이 작동하지 않을 수 있습니다.</value></data>
+  <data name="ServiceWerSvc" xml:space="preserve"><value>Windows 오류 보고는 충돌 진단을 지원합니다. 유지하며 성능 트윅으로 제공하지 않습니다.</value></data>
+  <data name="ServicePcaSvc" xml:space="preserve"><value>프로그램 호환성 관리자. 구형 앱과 설치 프로그램에 도움이 될 수 있으며 끄면 호환성 지원이 없어질 수 있습니다.</value></data>
+  <data name="Missing" xml:space="preserve"><value>설치 안 됨</value></data>
+  <data name="DelayedAuto" xml:space="preserve"><value>자동(지연된 시작)</value></data>
+  <data name="Automatic" xml:space="preserve"><value>자동</value></data>
+  <data name="Manual" xml:space="preserve"><value>수동</value></data>
+  <data name="Disabled" xml:space="preserve"><value>사용 안 함</value></data>
+  <data name="Unknown" xml:space="preserve"><value>알 수 없음</value></data>
+  <data name="TronDescription" xml:space="preserve"><value>읽기 전용 검사가 아닌 고급 타사 정리 및 치료 도구입니다. 게시자의 전체 패키지를 다운로드해 SHA-256을 확인한 다음 명시적으로 확인한 경우에만 압축을 풀고 실행합니다. 파일과 앱을 삭제하고 Windows를 변경할 수 있으며 TweakHub는 모든 동작을 실행 취소할 수 없습니다. 몇 시간이 걸릴 수 있으니 먼저 직접 백업하세요.</value></data>
+  <data name="TronDownload" xml:space="preserve"><value>1. 패키지 다운로드</value></data>
+  <data name="TronExtract" xml:space="preserve"><value>2. 확인된 패키지 압축 풀기</value></data>
+  <data name="TronRun" xml:space="preserve"><value>3. Tron 실행</value></data>
+  <data name="TronSource" xml:space="preserve"><value>공식 설명서</value></data>
+  <data name="TronDownloadConfirm" xml:space="preserve"><value>bmrf.org에서 전체 Tron 자동 압축 해제 패키지(수백 MB)를 이 사본의 Data/Tools/Tron 폴더에 다운로드할까요? 크기와 SHA-256은 게시자의 HTTPS 매니페스트와 대조합니다. 이는 무결성 검사이며 독립적인 인증이 아닙니다. 이 단계에서는 다운로드한 코드를 실행하지 않습니다.</value></data>
+  <data name="TronExtractConfirm" xml:space="preserve"><value>확인된 게시자의 자동 압축 해제 파일을 추가 권한 상승 없이 실행합니다(TweakHub의 현재 권한을 이어받음). 이전에 푼 사본은 교체되며 그 안의 변경은 없어집니다. 실행 전에 패키지와 압축 푼 파일을 확인합니다. 이 단계에서는 Tron 정리를 시작하지 않습니다.</value></data>
+  <data name="TronRunConfirm" xml:space="preserve"><value>파일을 백업하고 대기 중인 Windows 업데이트를 마치도록 다시 시작했나요? Tron은 소프트웨어와 파일을 제거하고 설정을 바꾸며 몇 시간 동안 실행될 수 있습니다. 중단하면 Windows가 일부만 변경된 상태로 남을 수 있습니다. 사용 중인 빌드와의 호환성은 보장되지 않으니 Tron의 OS 검사를 무시하지 마세요.
+
+자체 고지 사항이 있는 표시 콘솔에서 관리자 권한으로 실행합니다. 인수: -p -spr -m -sor -se -scs는 전원 설정, 페이지 파일 구성, 기본 앱, OneDrive, 이벤트 로그를 유지하고 사용자 지정 스크립트를 건너뜁니다. 다른 정리·복구 작업은 실행됩니다. EULA 자동 동의, 다시 시작, 메일, 로그 업로드는 사용하지 않습니다. TweakHub 백업으로는 Tron을 실행 취소할 수 없습니다. 계속할까요?</value></data>
+  <data name="TronReady" xml:space="preserve"><value>압축 푼 파일을 확인했습니다. Tron을 실행하기 전에 설명서를 검토하세요.</value></data>
+  <data name="TronStarted" xml:space="preserve"><value>Tron을 별도의 관리자 콘솔에서 실행했습니다. 화면의 안내를 따르세요. TweakHub를 닫아도 중지되지 않으며, 이 메시지는 정리에 성공했다는 보고가 아닙니다.</value></data>
+  <data name="Working" xml:space="preserve"><value>작업 중… 잠시 기다려 주세요.</value></data>
+  <data name="AffinityTitle" xml:space="preserve"><value>선호도</value></data>
+  <data name="AffinityDescription" xml:space="preserve"><value>애플리케이션 프로세스가 아니라 PCI 장치 인터럽트를 논리 CPU에 할당합니다. USB/HID 장치는 보통 호스트 컨트롤러의 인터럽트를 공유합니다. 같은 코어의 CPU 표시는 SMT 형제를 뜻합니다. 드라이버가 정책을 무시할 수 있고 잘못 설정하면 지연 시간이나 안정성이 나빠질 수 있습니다. 다시 시작해야 하며 자동 최적화는 없습니다.</value></data>
+  <data name="AutomaticAffinity" xml:space="preserve"><value>Windows 자동 배치</value></data>
+  <data name="AffinityHint" xml:space="preserve"><value>논리 CPU를 하나 이상 선택하거나 Windows 자동 배치를 선택하세요. 물리 코어 표시는 SMT 형제를 묶습니다. ‘원래대로 복원’은 선호도에만 적용되며 MSI나 우선순위에는 적용되지 않습니다.</value></data>
+  <data name="AffinityUnsupported" xml:space="preserve"><value>수동 선호도를 사용할 수 없습니다. 토폴로지를 읽지 못했거나 이 PC가 프로세서 그룹을 여러 개 사용합니다. 64비트 마스크를 추측하거나 자르지 않습니다. 자동 배치와 기존 백업 복원은 사용할 수 있습니다.</value></data>
+  <data name="AffinitySelectionRequired" xml:space="preserve"><value>지원되는 CPU를 하나 이상 선택하거나 Windows 자동 배치를 사용하세요.</value></data>
+  <data name="CpuLabel" xml:space="preserve"><value>CPU {0} · 코어 {1}</value></data>
+  <data name="NoAutoSleepName" xml:space="preserve"><value>전원에 연결된 상태에서 자동 절전 안 함</value></data>
+  <data name="NoAutoSleepDescription" xml:space="preserve"><value>전원에 연결되어 있으면 PC가 스스로 절전이나 최대 절전으로 들어가지 않고, 하이브리드 절전이 꺼지며, 디스크가 멈추지 않고, 배터리 절약 모드가 자동으로 켜지거나 강제로 유지되지 않도록 Windows 전원 정책(그룹 정책 → 전원 관리)을 설정합니다. 모든 전원 관리 옵션에 적용되며 배터리 사용 시에는 바뀌지 않습니다. PC를 수동으로 절전할 수는 있습니다. 값을 레지스트리에 직접 쓰므로 그룹 정책 편집기에는 계속 “구성되지 않음”으로 표시됩니다. 복원하면 원래 값이 돌아옵니다. 다시 시작해야 합니다.</value></data>
+  <data name="DisableSleepName" xml:space="preserve"><value>전원 연결 시 절전 완전히 끄기</value></data>
+  <data name="DisableSleepDescription" xml:space="preserve"><value>전원에 연결되어 있으면 Windows가 대기 모드(S1–S3)를 허용하지 않고, 절전 키가 작동하지 않으며, 시작 전원 메뉴에서 ‘절전’이 숨겨집니다. 이 PC를 절전하는 일이 전혀 없을 때에만 사용하세요. 선택 사항이며 자동으로 권장하지 않습니다. 최신 대기 모드 PC는 S1–S3를 사용하지 않고 자체 절전을 유지합니다. 복원하면 원래 값이 돌아옵니다. 다시 시작해야 합니다.</value></data>
+  <data name="TronBlockedByAntivirus" xml:space="preserve"><value>Microsoft Defender(또는 백신)가 Tron 패키지를 원치 않을 수 있는 소프트웨어로 차단하고 제거했습니다. TweakHub는 백신 예외를 추가하지 않습니다. Tron을 신뢰한다면 이 사본의 Data\Tools\Tron 폴더와 C:\ProgramData\TweakHub-Tron-*에 직접 예외를 추가한 후 다시 시도하세요.</value></data>
+  <data name="LayoutButton" xml:space="preserve"><value>역할별 권장 배치</value></data>
+  <data name="LayoutTitle" xml:space="preserve"><value>권장 인터럽트 배치</value></data>
+  <data name="LayoutIntro" xml:space="preserve"><value>이 CPU의 토폴로지를 바탕으로 코어 0을 제외하고 그래픽, USB, 네트워크, 오디오에 물리 코어를 하나씩 지정합니다. 측정해 볼 권장 배치이며 이득은 입증되지 않았습니다. 선호도만 바꾸고 MSI와 우선순위는 그대로입니다. 그대로 두려는 장치는 선택 해제하세요.</value></data>
+  <data name="LayoutRoleGpu" xml:space="preserve"><value>그래픽</value></data>
+  <data name="LayoutRoleUsb" xml:space="preserve"><value>USB</value></data>
+  <data name="LayoutRoleNetwork" xml:space="preserve"><value>네트워크</value></data>
+  <data name="LayoutRoleAudio" xml:space="preserve"><value>오디오</value></data>
+  <data name="LayoutNoteHybrid" xml:space="preserve"><value>하이브리드 CPU: P 코어만 사용합니다.</value></data>
+  <data name="LayoutNoteCache" xml:space="preserve"><value>L3 캐시(CCD)가 여러 개인 CPU: 장치를 3D V-Cache가 없는 CCD에 배치하며, 캐시가 같으면 CPU 0이 없는 CCD에 배치합니다.</value></data>
+  <data name="LayoutNoteShared" xml:space="preserve"><value>이 CPU는 코어가 6개 이하이므로 네트워크와 오디오가 코어 하나를 공유합니다.</value></data>
+  <data name="LayoutRss" xml:space="preserve"><value>네트워크 RSS는 변경하지 않습니다. 시작 위치를 옮기면 Windows가 큐와 프로세서도 바꾸며 정확히 복원할 수 없습니다.</value></data>
+  <data name="LayoutUnavailable" xml:space="preserve"><value>이 PC에서는 배치를 제안할 수 없습니다. 프로세서 그룹이 여러 개이거나 코어가 너무 적거나 토폴로지를 읽을 수 없습니다.</value></data>
+  <data name="LayoutNothingToDo" xml:space="preserve"><value>모든 장치에 이미 권장 선호도가 설정되어 있습니다.</value></data>
+  <data name="LayoutReminder" xml:space="preserve"><value>‘종료’가 아니라 ‘다시 시작’으로 재부팅하세요(빠른 시작은 이전 상태를 유지함). GPU 드라이버를 업데이트할 때마다 값이 초기화될 수 있으니 다시 확인하세요. 평균 FPS뿐 아니라 1% 및 0.1% 하위 프레임 시간을 비교하세요. 각 장치의 복원 버튼으로 되돌릴 수 있습니다.</value></data>
+  <data name="LayoutChoice" xml:space="preserve"><value>{0}: CPU {1} – {2}</value></data>
+  <data name="LayoutGpuAudio" xml:space="preserve"><value>{0}: 그래픽 카드의 HDMI/DisplayPort 오디오, 이동하지 않음(게임 오디오가 아님).</value></data>
+  <data name="LayoutAudioUnused" xml:space="preserve"><value>{0}: 작동하는 오디오 장치가 없어(꺼져 있거나 없음) 이동하지 않음.</value></data>
+  <data name="LayoutAudioUsb" xml:space="preserve"><value>사용 중인 내장 사운드 카드 없음: USB 오디오(헤드셋, DAC, 오디오 인터페이스)는 연결된 USB 컨트롤러의 코어를 따릅니다.</value></data>
+  <data name="LayoutUsbController" xml:space="preserve"><value>USB {0}: {1}</value></data>
+  <data name="LayoutUsbMouse" xml:space="preserve"><value>마우스</value></data>
+  <data name="LayoutUsbKeyboard" xml:space="preserve"><value>키보드</value></data>
+  <data name="LayoutUsbCamera" xml:space="preserve"><value>카메라</value></data>
+  <data name="LayoutUsbAudio" xml:space="preserve"><value>오디오: {0}</value></data>
+  <data name="LayoutUsbNothing" xml:space="preserve"><value>마우스, 키보드, 카메라, 기본 오디오 장치 없음</value></data>
+  <data name="LayoutUsbAudioShared" xml:space="preserve"><value>{0}은(는) 마우스나 키보드와 USB 컨트롤러를 공유하므로 USB 코어에 남습니다. 전용 코어를 주려면 마우스와 키보드가 없는 컨트롤러의 포트에 꽂고(위 목록 참조) 이 배치를 다시 여세요.</value></data>
+  <data name="LayoutFrontJack" xml:space="preserve"><value>{0}이(가) 케이스 전면 패널 단자에 꽂혀 있습니다. 그 케이블은 케이스 내부를 지나며 노이즈를 잘 받습니다. 게이밍에는 메인보드 뒷면 단자를 사용하세요.</value></data>
+  <data name="LayoutLoadTitle" xml:space="preserve"><value>지금 2초간 측정한 부하(게임 실행 중에는 다름):</value></data>
+  <data name="LayoutLoadCpu" xml:space="preserve"><value>CPU {0}: 사용률 {1:0}%, 인터럽트 및 DPC {2:0.0}%, 인터럽트 {3:0}/s</value></data>
+  <data name="LayoutLoadBusy" xml:space="preserve"><value>CPU {0}의 사용률이 지금 이미 {1:0}%입니다. 어떤 프로그램이 사용 중입니다. 적용하기 전에 작업 관리자를 확인하세요.</value></data>
+  <data name="LayoutDisabled" xml:space="preserve"><value>{0}: 꺼져 있거나 작동하지 않아 배치에서 제외함.</value></data>
+  <data name="LayoutNetDisconnected" xml:space="preserve"><value>{0}: 네트워크 링크가 없어 배치에서 제외함.</value></data>
+  <data name="LayoutMsiChoice" xml:space="preserve"><value>{0}의 MSI 사용(드라이버가 지원하며 지금은 꺼짐)</value></data>
+  <data name="LayoutStoragePinned" xml:space="preserve"><value>{0}이(가) {1}에만 고정되어 있습니다. 큐가 여러 개인 저장소 컨트롤러는 Windows 기본 분산이 더 빠릅니다. 복원 버튼이나 편집기로 선호도를 초기화하세요.</value></data>
+  <data name="LayoutActive" xml:space="preserve"><value>지금 적용 중: {0}</value></data>
+  <data name="LayoutPendingRestart" xml:space="preserve"><value>설정했지만 다시 시작하기 전까지 Windows가 이전 코어를 사용함: {0}</value></data>
+  <data name="LayoutResetTitle" xml:space="preserve"><value>인터럽트 배치가 초기화됨</value></data>
+  <data name="LayoutResetMessage" xml:space="preserve"><value>다음 장치에서 권장 인터럽트 선호도가 사라졌습니다. 보통 드라이버 업데이트 때문입니다:
+{0}
+
+‘장치 → 선호도’를 열고 권장 배치를 다시 적용하세요.</value></data>
+</root>

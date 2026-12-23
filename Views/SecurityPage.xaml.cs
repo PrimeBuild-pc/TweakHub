@@ -376,6 +376,7 @@ public partial class SecurityPage : Page
             AddCell(HashGrid, row, 0, label, "SystemControlForegroundBaseMediumBrush");
             var text = AddCell(HashGrid, row, 1, value, "SystemControlForegroundBaseHighBrush");
             text.FontFamily = new FontFamily("Cascadia Mono, Consolas");
+            text.FlowDirection = FlowDirection.LeftToRight;
             text.FontSize = 11;
             var copy = new Button
             {
@@ -456,7 +457,9 @@ public partial class SecurityPage : Page
         return cell;
     }
 
-    private static string FormatSize(long bytes) => bytes switch
+    private static string FormatSize(long bytes) => L.Culture.TextInfo.IsRightToLeft ? "\u200E" + Size(bytes) + "\u200E" : Size(bytes);
+
+    private static string Size(long bytes) => bytes switch
     {
         >= 1L << 30 => $"{bytes / (double)(1L << 30):0.##} GB",
         >= 1L << 20 => $"{bytes / (double)(1L << 20):0.##} MB",

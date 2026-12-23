@@ -74,7 +74,7 @@
                                     <TextBlock Text="{Binding Title}" FontSize="14" FontWeight="Normal" TextWrapping="Wrap"
                                                Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
                                     <TextBlock Text="{Binding Explanation}" Style="{StaticResource DescriptionTextStyle}" Margin="0,2,0,0"/>
-                                    <TextBlock Text="{Binding Current}" FontSize="11" FontFamily="Cascadia Mono, Consolas" Margin="0,4,0,0" TextWrapping="Wrap"
+                                    <TextBlock Text="{Binding Current}" FontSize="11" FontFamily="Cascadia Mono, Consolas" FlowDirection="LeftToRight" Margin="0,4,0,0" TextWrapping="Wrap"
                                                Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
                                 </StackPanel>
                                 <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
@@ -116,7 +116,7 @@
                                     </Binding>
                                 </Border.Visibility>
                                 <TextBox Text="{Binding Preview, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap" BorderThickness="0"
-                                         Background="Transparent" FontFamily="Cascadia Mono, Consolas" FontSize="12" Margin="4"
+                                         Background="Transparent" FontFamily="Cascadia Mono, Consolas" FlowDirection="LeftToRight" FontSize="12" Margin="4"
                                          AutomationProperties.Name="{loc:Loc Devices:CheckPreviewTooltip}"/>
                             </Border>
                             </StackPanel>

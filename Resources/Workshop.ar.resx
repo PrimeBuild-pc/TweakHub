@@ -1,0 +1,156 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="InputTitle" xml:space="preserve"><value>اختبارات الملحقات</value></data>
+  <data name="InputHelp" xml:space="preserve"><value>لا يُقرأ إدخال لوحة المفاتيح إلا عندما تكون هذه النافذة نشطة. لوحدة التحكم، اختر خانة XInput الخاصة بها. لأنماط العرض، استخدم مفتاح المسافة أو انقر لتغيير اللون، وEsc أو النقر بالزر الأيمن للخروج.</value></data>
+  <data name="Keyboard" xml:space="preserve"><value>اختبار الضغط المتزامن للمفاتيح</value></data>
+  <data name="Stop" xml:space="preserve"><value>إيقاف</value></data>
+  <data name="Controller" xml:space="preserve"><value>اختبار وحدة تحكم XInput</value></data>
+  <data name="Neutral" xml:space="preserve"><value>قياس مركز العصا لمدة 3 ث</value></data>
+  <data name="Monitor" xml:space="preserve"><value>عرض أنماط الشاشة</value></data>
+  <data name="ShowMotion" xml:space="preserve"><value>عرض اختبار الحركة</value></data>
+  <data name="MotionHelp" xml:space="preserve"><value>راقب الحافة المتحركة بحثًا عن آثار. Esc أو النقر بالزر الأيمن للخروج.</value></data>
+  <data name="RenderRate" xml:space="preserve"><value>تقدير عرض WPF · ‏{0:N1} تحديث/ث</value></data>
+  <data name="DisplayMax" xml:space="preserve"><value>أعلى وضع في Windows بهذه الدقة · {0}</value></data>
+  <data name="Refresh" xml:space="preserve"><value>تحديث</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>غير متاح</value></data>
+  <data name="KeyboardHelp" xml:space="preserve"><value>اضغط عدة مفاتيح معًا. يُحتسب الحالي والذروة لكل لوحة مفاتيح على حدة. تحدد رموز المسح المفاتيح الفعلية. يوقف Esc الاختبار.</value></data>
+  <data name="KeyboardResult" xml:space="preserve"><value>‏{0} · مضغوطة {1}، الذروة {2}
+رموز المسح {3}</value></data>
+  <data name="NoController" xml:space="preserve"><value>لا توجد وحدة تحكم XInput في هذه الخانة. انقطاعات الاتصال الملاحظة {0}.</value></data>
+  <data name="ControllerState" xml:space="preserve"><value>اليسرى X ‏{0:P1}، Y ‏{1:P1} · اليمنى X ‏{2:P1}، Y ‏{3:P1}
+الزنادان {4}/255 و{5}/255 · الأزرار 0x{6:X4}
+انقطاعات الاتصال الملاحظة {7}</value></data>
+  <data name="NeutralMeasuring" xml:space="preserve"><value>جارٍ القياس. لا تلمس العصوين. {0} من العينات. أقصى انحرافات LX ‏{1:P1}، LY ‏{2:P1}، RX ‏{3:P1}، RY ‏{4:P1}.</value></data>
+  <data name="NeutralResult" xml:space="preserve"><value>انتهى اختبار المركز. {0} من العينات. أقصى انحرافات LX ‏{1:P1}، LY ‏{2:P1}، RX ‏{3:P1}، RY ‏{4:P1}.</value></data>
+  <data name="NeutralRange" xml:space="preserve"><value>التباين الملاحظ LX ‏{0:P1}، LY ‏{1:P1}، RX ‏{2:P1}، RY ‏{3:P1}.</value></data>
+  <data name="Stopped" xml:space="preserve"><value>متوقف. النتائج جزئية إذا كانت الجلسة جارية.</value></data>
+  <data name="DisplayMode" xml:space="preserve"><value>وضع عرض Windows النشط · {0}</value></data>
+  <data name="MonitorHelp" xml:space="preserve"><value>استخدم الألوان الصلبة للبحث عن المناطق غير المتجانسة أو البكسلات العالقة. مفتاح المسافة أو النقر يغير اللون. Esc أو النقر بالزر الأيمن للخروج.</value></data>
+  <data name="Frames" xml:space="preserve"><value>مقارنة الالتقاطات</value></data>
+  <data name="FrameHelp" xml:space="preserve"><value>استورد تشغيلات CapFrameX بصيغة JSON قبل Playbook نفسه وبعده. تحقق من تطابق المشهد والإعدادات. تخلص من التشغيلات المنقطعة قبل الاستيراد.</value></data>
+  <data name="Scene" xml:space="preserve"><value>اللعبة والمشهد</value></data>
+  <data name="FrameSettings" xml:space="preserve"><value>إعدادات اللعبة</value></data>
+  <data name="Resolution" xml:space="preserve"><value>الدقة</value></data>
+  <data name="ImportBefore" xml:space="preserve"><value>استيراد "قبل"</value></data>
+  <data name="ImportAfter" xml:space="preserve"><value>استيراد "بعد"</value></data>
+  <data name="Save" xml:space="preserve"><value>حفظ المقارنة</value></data>
+  <data name="ReadFailed" xml:space="preserve"><value>تعذّرت قراءة البيانات. تحقق من توفر المصدر وأعد المحاولة.</value></data>
+  <data name="CaptureInvalid" xml:space="preserve"><value>فشل الاستيراد. حدد حتى 20 ملف CapFrameX JSON تحتوي على بيانات أزمنة إطارات صالحة. يُحتفظ بالاستيرادات السابقة.</value></data>
+  <data name="FrameRequired" xml:space="preserve"><value>أدخل المشهد والإعدادات والدقة، واستورد مجموعة تشغيلات واحدة على الأقل.</value></data>
+  <data name="Saved" xml:space="preserve"><value>تم حفظ المقارنة لهذا الإصدار من Playbook.</value></data>
+  <data name="SaveFailed" xml:space="preserve"><value>تعذّر حفظ البيانات.</value></data>
+  <data name="Before" xml:space="preserve"><value>قبل</value></data>
+  <data name="After" xml:space="preserve"><value>بعد</value></data>
+  <data name="NoData" xml:space="preserve"><value>لا تتوفر بيانات.</value></data>
+  <data name="DifferentProcess" xml:space="preserve"><value>يختلف الملف التنفيذي بين الالتقاطات أو هو مفقود. قارن قيم كل تشغيل على حدة.</value></data>
+  <data name="DifferentDriver" xml:space="preserve"><value>يختلف إصدار برنامج تشغيل GPU بين الالتقاطات أو هو مفقود.</value></data>
+  <data name="MoreRuns" xml:space="preserve"><value>استهدف ثلاثة تشغيلات على الأقل لكل حالة للتحقق من قابلية التكرار.</value></data>
+  <data name="DifferentDuration" xml:space="preserve"><value>تختلف مدد التشغيلات بأكثر من 15%. تحقق من التشغيلات المنقطعة أو غير المتطابقة.</value></data>
+  <data name="FrameDelta" xml:space="preserve"><value>بعد ناقص قبل، متوسط التشغيلات · {0:+0.00;-0.00;0.00} FPS · p95 ‏{1:+0.00;-0.00;0.00} ms · p99 ‏{2:+0.00;-0.00;0.00} ms</value></data>
+  <data name="FrameRun" xml:space="preserve"><value>التشغيل {0} · {1:N1} ث · {2:N0} إطار · {3:N2} FPS · p50 ‏{4:N2} ms · p95 ‏{5:N2} ms · p99 ‏{6:N2} ms</value></data>
+  <data name="Diagnostics" xml:space="preserve"><value>التشخيصات وسجل الحوادث</value></data>
+  <data name="Incidents" xml:space="preserve"><value>قراءة سجل الحوادث</value></data>
+  <data name="Firmware" xml:space="preserve"><value>البرنامج الثابت واللوحة الأم</value></data>
+  <data name="FirmwareSource" xml:space="preserve"><value>المصدر · Windows CIM ودليل اللوحات الأم في TweakHub.</value></data>
+  <data name="Manual" xml:space="preserve"><value>فتح دليل الشركة المصنّعة</value></data>
+  <data name="IncidentHelp" xml:space="preserve"><value>تتشارك أحداث Windows وعمليات TweakHub خطًا زمنيًا واحدًا. قد ترشد الإدخالات المتقاربة استكشاف الأخطاء. تحذف الحقول المعروضة نص الحدث الخام والمسارات.</value></data>
+  <data name="Range" xml:space="preserve"><value>النطاق الزمني للحوادث</value></data>
+  <data name="Day" xml:space="preserve"><value>24 ساعة</value></data>
+  <data name="Week" xml:space="preserve"><value>7 أيام</value></data>
+  <data name="Fortnight" xml:space="preserve"><value>14 يومًا</value></data>
+  <data name="IncidentFilter" xml:space="preserve"><value>مرشح الحوادث</value></data>
+  <data name="AllIncidents" xml:space="preserve"><value>كل أنواع الحوادث</value></data>
+  <data name="DiskEvents" xml:space="preserve"><value>أحداث القرص فقط</value></data>
+  <data name="DiskHealth" xml:space="preserve"><value>صحة القرص</value></data>
+  <data name="Marker" xml:space="preserve"><value>تعليم الوقت الحالي</value></data>
+  <data name="OpenRepair" xml:space="preserve"><value>فتح "الإصلاح"</value></data>
+  <data name="OpenStorage" xml:space="preserve"><value>فتح "التخزين"</value></data>
+  <data name="OpenLinks" xml:space="preserve"><value>فتح مخطط PCIe</value></data>
+  <data name="Reading" xml:space="preserve"><value>جارٍ قراءة البيانات…</value></data>
+  <data name="ChannelFailed" xml:space="preserve"><value>‏{0} · فشلت القراءة أو رُفض الوصول. الأحداث المتاحة {1}.</value></data>
+  <data name="ChannelTruncated" xml:space="preserve"><value>‏{0} · عرض أحدث {1} من الأحداث المطابقة.</value></data>
+  <data name="ChannelCount" xml:space="preserve"><value>‏{0} · {1} من الأحداث المطابقة.</value></data>
+  <data name="EventHang" xml:space="preserve"><value>تعليق تطبيق</value></data>
+  <data name="EventCrash" xml:space="preserve"><value>تعطل تطبيق</value></data>
+  <data name="EventHardware" xml:space="preserve"><value>حدث عتاد</value></data>
+  <data name="EventShutdown" xml:space="preserve"><value>إيقاف تشغيل غير متوقع</value></data>
+  <data name="EventBugcheck" xml:space="preserve"><value>فحص أخطاء النظام</value></data>
+  <data name="EventDisplay" xml:space="preserve"><value>حدث رسومات</value></data>
+  <data name="EventDisk" xml:space="preserve"><value>حدث تخزين</value></data>
+  <data name="OperationShort" xml:space="preserve"><value>TweakHub · {0} · {1}</value></data>
+  <data name="Succeeded" xml:space="preserve"><value>نجح</value></data>
+  <data name="Failed" xml:space="preserve"><value>فشل</value></data>
+  <data name="OperationLimit" xml:space="preserve"><value>تقتصر عمليات TweakHub على أحدث 500 سجل ضمن آخر 2 MiB من السجل.</value></data>
+  <data name="OperationUnavailable" xml:space="preserve"><value>تعذّرت قراءة سجل عمليات TweakHub.</value></data>
+  <data name="MarkerUnavailable" xml:space="preserve"><value>تعذّرت قراءة علامات الخط الزمني المحلية.</value></data>
+  <data name="ManualMarker" xml:space="preserve"><value>علامة المستخدم</value></data>
+  <data name="DiskSource" xml:space="preserve"><value>المصدر · عدادات موثوقية تخزين Windows. قد يقيد المزود والاتصال الحقول المتاحة. يعرض سجل أحداث القرص أحداث تخزين Windows.</value></data>
+  <data name="DiskUnknown" xml:space="preserve"><value>لم يُرجع مزود التخزين عدادات الموثوقية.</value></data>
+  <data name="DiskCounters" xml:space="preserve"><value>الحرارة {0} · التآكل {1} · ساعات التشغيل {2}
+أخطاء القراءة {3}، غير المصححة {5} · أخطاء الكتابة {4}، غير المصححة {6}</value></data>
+  <data name="Board" xml:space="preserve"><value>اللوحة الأم · {0} {1} · المراجعة {2}</value></data>
+  <data name="Bios" xml:space="preserve"><value>‏BIOS · ‏{0} · التاريخ {1}</value></data>
+  <data name="FirmwareUnknown" xml:space="preserve"><value>يبلّغ CIM عن سرعة الذاكرة المهيأة. تتطلب XMP وEXPO ووضع القنوات وحالة ReBAR مصادر أخرى.</value></data>
+  <data name="ManualMatch" xml:space="preserve"><value>تطابق الدليل · {0}. تحقق من المراجعات المدعومة في الدليل مقابل المراجعة أعلاه.</value></data>
+  <data name="NoManual" xml:space="preserve"><value>لا يوجد دليل شركة مصنّعة خاص بالطراز متحقق منه في القائمة.</value></data>
+  <data name="Memory" xml:space="preserve"><value>‏RAM · الفتحة {0} · الوحدة {1} · المهيأة {2}</value></data>
+  <data name="History" xml:space="preserve"><value>سجل التغييرات</value></data>
+  <data name="HistoryHelp" xml:space="preserve"><value>يعرض سجل التدقيق العمليات الأخيرة. حدد تعديل سجل له نسخة احتياطية لفحص قيمه الأصلية وآخر قيمة متحقق منها والحالية.</value></data>
+  <data name="HistoryTweak" xml:space="preserve"><value>التعديل المنسوخ احتياطيًا</value></data>
+  <data name="Undo" xml:space="preserve"><value>استعادة التعديل المحدد</value></data>
+  <data name="HistoryState" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="HistoryOwned" xml:space="preserve"><value>تم التحقق من النسخة الاحتياطية والحالة الحالية</value></data>
+  <data name="HistoryConflict" xml:space="preserve"><value>تعارض في الحالة أو الملكية. الاستعادة غير متاحة هنا.</value></data>
+  <data name="NoManagedHistory" xml:space="preserve"><value>لا يتوفر تعديل سجل له نسخة احتياطية في هذا العرض.</value></data>
+  <data name="RestartPending" xml:space="preserve"><value>إعادة التشغيل معلقة</value></data>
+  <data name="RestartRequired" xml:space="preserve"><value>تتطلب التغييرات على هذا التعديل إعادة تشغيل</value></data>
+  <data name="NoRestart" xml:space="preserve"><value>لم تُسجَّل إعادة تشغيل لهذا التعديل</value></data>
+  <data name="HistorySetting" xml:space="preserve"><value>‏{0} · {1}
+الأصلية {2}
+آخر متحقق منها {3}
+الحالية {4}
+</value></data>
+  <data name="ConfirmUndo" xml:space="preserve"><value>هل تريد استعادة القيم الأصلية لـ {0}؟</value></data>
+  <data name="Restored" xml:space="preserve"><value>استُعيدت القيم الأصلية وتم التحقق منها.</value></data>
+  <data name="RestoreFailed" xml:space="preserve"><value>تعذّر التحقق من الاستعادة. احتُفظ بالنسخة الاحتياطية إذا فشلت العملية أو تعارضت.</value></data>
+  <data name="Absent" xml:space="preserve"><value>القيمة غائبة</value></data>
+  <data name="StartupComparison" xml:space="preserve"><value>مقارنة بدء التشغيل</value></data>
+  <data name="StartupHelp" xml:space="preserve"><value>احفظ خط أساس محليًا وأعد الفحص لرؤية التغييرات. تستخدم المقارنات مستوى الأذونات نفسه. قد يغفل الفحص الجزئي الإدخالات المحمية.</value></data>
+  <data name="StartupScanCompare" xml:space="preserve"><value>فحص ومقارنة</value></data>
+  <data name="StartupBaseline" xml:space="preserve"><value>فحص وحفظ خط الأساس</value></data>
+  <data name="StartupStart" xml:space="preserve"><value>احفظ خط أساس، أو قارن بخط أساس محفوظ الآن.</value></data>
+  <data name="StartupConfirm" xml:space="preserve"><value>هل تريد الفحص الآن واستبدال خط الأساس المحفوظ لمستوى الأذونات هذا؟</value></data>
+  <data name="StartupSaved" xml:space="preserve"><value>تم حفظ خط الأساس · {0:g} · {1} من الإدخالات.</value></data>
+  <data name="NoBaseline" xml:space="preserve"><value>لا يوجد خط أساس لمستوى الأذونات هذا. احفظ واحدًا أولًا.</value></data>
+  <data name="StartupSummary" xml:space="preserve"><value>خط الأساس {0:g} · الحالي {1:g} · {2} من التغييرات</value></data>
+  <data name="StartupChanged" xml:space="preserve"><value>تغيّر</value></data>
+  <data name="StartupRemoved" xml:space="preserve"><value>مفقود من الفحص الحالي</value></data>
+  <data name="StartupAdded" xml:space="preserve"><value>مضاف</value></data>
+  <data name="Enabled" xml:space="preserve"><value>ممكَّن</value></data>
+  <data name="Disabled" xml:space="preserve"><value>معطَّل</value></data>
+  <data name="GpuSession" xml:space="preserve"><value>قياس GPU</value></data>
+  <data name="GpuHelp" xml:space="preserve"><value>شغّل حمل عملك أثناء القياس. قد يتغير جيل PCIe وعرضه الحاليان مع الحمل. تعتمد القراءات المتاحة على برنامج التشغيل.</value></data>
+  <data name="Start" xml:space="preserve"><value>بدء القياس</value></data>
+  <data name="NoGpuSensors" xml:space="preserve"><value>لا يتوفر مزود قياس عن بُعد مدعوم من NVIDIA أو AMD. لا يزال بإمكانك فحص بيانات أجهزة Windows في مخطط PCIe.</value></data>
+  <data name="GpuReady" xml:space="preserve"><value>اختر GPU وابدأ حمل عملك أثناء القياس.</value></data>
+  <data name="Sampling" xml:space="preserve"><value>جارٍ قياس ما يصل إلى 15 عينة. يمكنك الانتقال إلى حمل عملك الآن.</value></data>
+  <data name="GpuDone" xml:space="preserve"><value>انتهى القياس.</value></data>
+  <data name="GpuSamples" xml:space="preserve"><value>القراءات الناجحة {0}/{1}</value></data>
+  <data name="GpuNvidia" xml:space="preserve"><value>المصدر · برنامج تشغيل NVIDIA عبر nvidia-smi. قيم الرابط القصوى هي الحد الأقصى الذي يبلّغ عنه برنامج التشغيل.</value></data>
+  <data name="GpuAmd" xml:space="preserve"><value>المصدر · AMD ADLX. يبلّغ تكامل هذا المزود عن رابط PCIe فقط.</value></data>
+  <data name="GpuPeak" xml:space="preserve"><value>أقصى درجة حرارة ملاحظة · {0}</value></data>
+  <data name="GpuSample" xml:space="preserve"><value>‏{0:T} · الحمل {1} · {2} · {3} · PCIe Gen {4} ×{5}، الأقصى Gen {6} ×{7} · {8}</value></data>
+  <data name="GpuNoLimit" xml:space="preserve"><value>لم يُبلَّغ عن حدث ساعة</value></data>
+  <data name="GpuIdle" xml:space="preserve"><value>الخمول</value></data>
+  <data name="GpuAppClock" xml:space="preserve"><value>إعداد ساعة التطبيق</value></data>
+  <data name="GpuPower" xml:space="preserve"><value>حد الطاقة البرمجي</value></data>
+  <data name="GpuSlowdown" xml:space="preserve"><value>إبطاء عتادي</value></data>
+  <data name="GpuSync" xml:space="preserve"><value>تعزيز متزامن</value></data>
+  <data name="GpuThermal" xml:space="preserve"><value>الحد الحراري</value></data>
+  <data name="GpuPowerBrake" xml:space="preserve"><value>كبح طاقة خارجي</value></data>
+  <data name="GpuDisplayClock" xml:space="preserve"><value>إعداد ساعة العرض</value></data>
+</root>

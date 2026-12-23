@@ -10,16 +10,23 @@ namespace TweakHub.Tests;
 public class LocalizationTests
 {
     private static readonly string[] Domains = ["UI", "Tweaks", "Tools", "Scripts", "Security", "Devices", "Maintenance", "Repair", "Cleanup", "Workshop"];
-    private static readonly string[] Cultures = ["ru", "zh-CN", "es", "it", "ja", "pl"];
+    private static readonly string[] Cultures = L.Languages.Select(language => language.Code).Where(code => code != "en").ToArray();
 
     [TestCase("pl-PL", "pl")]
     [TestCase("ja-JP", "ja")]
     [TestCase("it-IT", "it")]
     [TestCase("ru-RU", "ru")]
-    [TestCase("zh-TW", "zh-CN")]
-    [TestCase("de-DE", "en")]
+    [TestCase("zh-SG", "zh-CN")]
+    [TestCase("nl-NL", "en")]
     public void SystemLanguageResolvesToSupportedCulture(string system, string expected) =>
         Assert.That(L.ResolveCulture("System", CultureInfo.GetCultureInfo(system)).Name, Is.EqualTo(expected));
+
+    [Test]
+    public void EveryListedLanguageIsSelectedFromItsOwnSystemCulture()
+    {
+        foreach (var (code, _) in L.Languages)
+            Assert.That(L.MatchSystemLanguage(code), Is.EqualTo(code));
+    }
 
     [Test]
     public void ExplicitLanguageOverridesSystemLanguage() =>
@@ -39,7 +46,9 @@ public class LocalizationTests
             Assert.That(Placeholders(translated[key]), Is.EquivalentTo(Placeholders(neutral[key])), $"Placeholder mismatch for {domain}:{key} ({culture})");
             Assert.That(translated[key].Count(character => character == '|'), Is.EqualTo(neutral[key].Count(character => character == '|')), $"File-filter separator mismatch for {domain}:{key} ({culture})");
             // Machine-translated text tends to carry zero-width spaces, and a space after 。 shows up as a gap in CJK text.
-            Assert.That(translated[key], Does.Not.Match("[​‌‍⁠﻿]|。 "), $"Invisible character or stray space in {domain}:{key} ({culture})");
+            // Persian spelling needs the zero-width non-joiner (U+200C).
+            var invisible = culture == "fa" ? "[\u200B\u200D\u2060\uFEFF]|。 " : "[\u200B\u200C\u200D\u2060\uFEFF]|。 ";
+            Assert.That(translated[key], Does.Not.Match(invisible), $"Invisible character or stray space in {domain}:{key} ({culture})");
         }
     }
 
@@ -56,7 +65,31 @@ public class LocalizationTests
         "it/Scripts:PlaybookTypeScript", "it/Scripts:PlaybookTypeTweak", "it/Scripts:PlaybookTypeWinget", "it/Scripts:adobe_hosts_block_Category",
         "it/Scripts:adobe_hosts_unblock_Category", "it/Scripts:gaming_runtimes_Category", "it/Scripts:remove_windows_ai_Category",
         "it/Security:ColumnTrigger", "it/Security:BrowserPreset_privacy", "it/Security:BrowserCategory_privacy",
-        "es/Security:BrowserFlagPreview", "it/Security:BrowserFlagPreview", "it/Security:StartupDriver", "it/Security:StartupIfeo", "it/Tools:CategoryDisplay", "Workshop:OperationShort"
+        "es/Security:BrowserFlagPreview", "it/Security:BrowserFlagPreview", "it/Security:StartupDriver", "it/Security:StartupIfeo", "it/Tools:CategoryDisplay", "Workshop:OperationShort",
+        "Repair:Commit", "Repair:Nonpaged", "Repair:Paged", "Security:BrowserFlagPreview", "Security:StartupCategoryExplorer",
+        "Workshop:GpuSync", "ar/Scripts:PlaybookFileFilter", "de/Cleanup:Details", "de/Devices:ColumnCategory", "de/Devices:ControllerMode",
+        "de/Devices:DriversColumnVersion", "de/Devices:DriverStatusColumn", "de/Devices:InputController", "de/Devices:PresetGaming", "de/Devices:PresetStandard",
+        "de/Devices:PriorityNormal", "de/Repair:Phase", "de/Scripts:Administrator", "de/Scripts:AutomatedScriptsPageDetails", "de/Scripts:gaming_runtimes_Category",
+        "de/Scripts:Playbooks", "de/Scripts:PlaybookTypeTweak", "de/Scripts:PlaybookTypeWinget", "de/Security:CheckSecureBoot", "de/Security:ColumnName",
+        "de/Security:FileVersion", "de/Security:FilterPlaceholder", "de/Security:StartupIfeo", "de/Security:TabSystem", "de/Tools:CustomToolDialogName",
+        "de/Tools:OpenReleases", "de/Tools:ToolCount", "de/Tools:Website", "de/Tweaks:Name", "de/Tweaks:RegistryTweaksPageDetails",
+        "de/UI:AboutPageUpdates", "fa/Devices:PlanSuspendTitle", "fa/Devices:RootPort", "fa/Security:CheckSecureBoot", "fa/Security:GamingItemPcaSvc",
+        "fr/Devices:ColumnAdvice", "fr/Devices:ColumnLimit", "fr/Devices:ColumnMode", "fr/Devices:CompanionPorts", "fr/Devices:DriversColumnDate",
+        "fr/Devices:DriversColumnVersion", "fr/Devices:PresetStandard", "fr/Repair:DeviceObservation", "fr/Repair:Phase", "fr/Scripts:component_cleanup_Category",
+        "fr/Scripts:ImportFilter", "fr/Scripts:PlaybookDescription", "fr/Scripts:PlaybookPreviewMissing", "fr/Scripts:Playbooks", "fr/Scripts:PlaybookTypeScript",
+        "fr/Scripts:temp_cleanup_Category", "fr/Security:BrowserExtensionsTitle", "fr/Security:ColumnType", "fr/Security:DifficultyImpossible", "fr/Security:FileDescription",
+        "fr/Security:FileVersion", "fr/Security:StartupCategoryServices", "fr/Security:StartupService", "fr/Tools:ActionInstallation", "fr/Tools:CategoryMaintenance",
+        "fr/Tools:CustomToolDialogAction", "fr/Tools:CustomToolDialogDescription", "fr/Tools:ShortcutNameServices", "fr/Tweaks:Description", "fr/Tweaks:Type",
+        "fr/UI:SplashInterface", "fr/Workshop:Bios", "he/Security:CheckSecureBoot", "hu/Devices:PlatformTitle", "hu/Devices:UsbAudioVideoShort",
+        "id/Devices:BoardLabel", "id/Devices:ColumnCategory", "id/Devices:ColumnMode", "id/Devices:DriverStatusColumn", "id/Devices:InputKeyboard",
+        "id/Devices:InputMouse", "id/Devices:PlatformTitle", "id/Devices:PresetGaming", "id/Devices:PriorityNormal", "id/Devices:UsbAudioVideoShort",
+        "id/Devices:UsbInternalShort", "id/Devices:UsbKindInput", "id/Maintenance:CpuLabel", "id/Maintenance:Manual", "id/Scripts:Administrator",
+        "id/Scripts:AutomatedScriptsPageEdit", "id/Scripts:EditPlaybook", "id/Scripts:gaming_runtimes_Category", "id/Scripts:Playbooks", "id/Scripts:PlaybookTypeTweak",
+        "id/Security:CheckSecureBoot", "id/Security:FilterPlaceholder", "id/Security:StartupDriver", "id/Security:StartupIfeo", "id/Security:StartupPageTitle",
+        "id/Tools:EditQuickAccess", "id/Tools:EditToolNamed", "id/Tweaks:RegistryTweaksPageEdit", "pt/Devices:ColumnCategory", "pt/Devices:DriverStatusColumn",
+        "pt/Devices:InputMouse", "pt/Devices:PriorityNormal", "pt/Devices:TabDrivers", "pt/Maintenance:Manual", "pt/Scripts:ImportFilter",
+        "pt/Scripts:Playbooks", "pt/Scripts:PlaybookTypeScript", "pt/Security:StartupCategoryDrivers", "pt/Security:StartupCategoryLogon", "pt/Security:StartupDriver",
+        "pt/UI:SplashInterface", "tr/Devices:PlatformTitle", "tr/Devices:PriorityNormal", "uk/Scripts:Playbooks", "vi/Security:CheckSecureBoot"
     ];
 
     [TestCaseSource(nameof(ResourceCases))]

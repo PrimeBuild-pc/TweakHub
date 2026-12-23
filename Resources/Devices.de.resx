@@ -1,0 +1,1121 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Title" xml:space="preserve">
+    <value>Geräte und Latenz</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Geräte prüfen, die Sie gefahrlos deaktivieren können, Interrupt-Einstellungen, den USB-Pfad Ihrer Eingabegeräte und Tweaks, die der Stabilität schaden. Jede Änderung fragt nach Bestätigung und lässt sich rückgängig machen.</value>
+  </data>
+  <data name="TabDevices" xml:space="preserve">
+    <value>Geräte</value>
+  </data>
+  <data name="TabInterrupts" xml:space="preserve">
+    <value>Interrupts und MSI</value>
+  </data>
+  <data name="TabUsb" xml:space="preserve">
+    <value>USB und Eingabe</value>
+  </data>
+  <data name="TabChecks" xml:space="preserve">
+    <value>Tweak-Prüfung</value>
+  </data>
+  <data name="TabTools" xml:space="preserve">
+    <value>Tools und Ressourcen</value>
+  </data>
+  <data name="Scan" xml:space="preserve">
+    <value>Scannen</value>
+  </data>
+  <data name="Scanning" xml:space="preserve">
+    <value>Plug-and-Play-Geräte werden gelesen…</value>
+  </data>
+  <data name="Scanned" xml:space="preserve">
+    <value>Gescannt um {0}. Nichts wird geändert, bis Sie eine Aktion wählen.</value>
+  </data>
+  <data name="ScanFailed" xml:space="preserve">
+    <value>Der Scan konnte nicht abgeschlossen werden: {0}</value>
+  </data>
+  <data name="DevicesDescription" xml:space="preserve">
+    <value>Plug-and-Play-Inventar mit Hinweisen zu Geräten, die Latenzanleitungen oft deaktivieren, und dazu, was dann nicht mehr funktioniert. „Nicht vorhanden“ oder „keine untergeordneten Geräte“ beweist nie, dass ein Gerät ungenutzt ist.</value>
+  </data>
+  <data name="EnableAll" xml:space="preserve">
+    <value>Alle wieder aktivieren</value>
+  </data>
+  <data name="EnableAllHint" xml:space="preserve">
+    <value>Aktiviert jedes von TweakHub deaktivierte Gerät wieder. Anderswo deaktivierte Geräte bleiben unverändert.</value>
+  </data>
+  <data name="Export" xml:space="preserve">
+    <value>Bericht exportieren</value>
+  </data>
+  <data name="TileTotal" xml:space="preserve">
+    <value>Geräte</value>
+  </data>
+  <data name="TileSuggested" xml:space="preserve">
+    <value>Mit Hinweisen</value>
+  </data>
+  <data name="TileDisabled" xml:space="preserve">
+    <value>Deaktiviert</value>
+  </data>
+  <data name="TileProblems" xml:space="preserve">
+    <value>Mit Problemen</value>
+  </data>
+  <data name="CategoriesTitle" xml:space="preserve">
+    <value>Gerätestatus</value>
+  </data>
+  <data name="SuggestedOnly" xml:space="preserve">
+    <value>Nur Geräte mit Hinweisen</value>
+  </data>
+  <data name="ColumnClass" xml:space="preserve">
+    <value>Klasse</value>
+  </data>
+  <data name="ColumnCategory" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="ColumnAdvice" xml:space="preserve">
+    <value>Hinweis</value>
+  </data>
+  <data name="Breaks" xml:space="preserve">
+    <value>Funktioniert dann nicht mehr:</value>
+  </data>
+  <data name="Disable" xml:space="preserve">
+    <value>Deaktivieren</value>
+  </data>
+  <data name="Enable" xml:space="preserve">
+    <value>Aktivieren</value>
+  </data>
+  <data name="DisableConfirmTitle" xml:space="preserve">
+    <value>Gerät deaktivieren?</value>
+  </data>
+  <data name="DisableConfirmMessage" xml:space="preserve">
+    <value>{0} wird im Geräte-Manager deaktiviert. Sie können es in dieser Liste oder mit „Alle wieder aktivieren“ wieder aktivieren.</value>
+  </data>
+  <data name="HighRiskWarning" xml:space="preserve">
+    <value>Warnung: Dies ist ein zentrales System-, Speicher-, Netzwerk- oder Eingabegerät. Es zu deaktivieren kann den Windows-Start verhindern oder Sie ohne Tastatur, Maus oder Netzwerk zurücklassen.</value>
+  </data>
+  <data name="AvoidWarning" xml:space="preserve">
+    <value>Dieses Gerät steht oft in Latenzanleitungen, doch das Deaktivieren bringt keinen verlässlichen Vorteil und kann Probleme verursachen. TweakHub empfiehlt, es aktiviert zu lassen.</value>
+  </data>
+  <data name="ToggleFailedTitle" xml:space="preserve">
+    <value>Gerät nicht geändert</value>
+  </data>
+  <data name="InterruptsDescription" xml:space="preserve">
+    <value>PCI-Geräte und wie sie der CPU Signale senden. MSI (Message Signaled Interrupts) vermeidet gemeinsam genutzte Interruptleitungen; Priorität und CPU-Affinität sind fortgeschrittene Einstellungen, die nur in bestimmten Fällen helfen.</value>
+  </data>
+  <data name="RestartNote" xml:space="preserve">
+    <value>Änderungen wirken nach einem Neustart.</value>
+  </data>
+  <data name="TilePciDevices" xml:space="preserve">
+    <value>PCI-Geräte</value>
+  </data>
+  <data name="TileMsi" xml:space="preserve">
+    <value>Mit MSI</value>
+  </data>
+  <data name="TileAffinity" xml:space="preserve">
+    <value>Eigene Affinität</value>
+  </data>
+  <data name="InterruptModeByClass" xml:space="preserve">
+    <value>Interrupt-Modus nach Klasse</value>
+  </data>
+  <data name="InterruptMsi" xml:space="preserve">
+    <value>MSI</value>
+  </data>
+  <data name="InterruptLineBased" xml:space="preserve">
+    <value>Leitungsbasiert</value>
+  </data>
+  <data name="ColumnMode" xml:space="preserve">
+    <value>Modus</value>
+  </data>
+  <data name="ColumnLimit" xml:space="preserve">
+    <value>Nachrichten</value>
+  </data>
+  <data name="ColumnPriority" xml:space="preserve">
+    <value>Priorität</value>
+  </data>
+  <data name="ColumnAffinity" xml:space="preserve">
+    <value>CPU-Affinität</value>
+  </data>
+  <data name="AffinityAuto" xml:space="preserve">
+    <value>Automatisch (Windows)</value>
+  </data>
+  <data name="PriorityUndefined" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="PriorityLow" xml:space="preserve">
+    <value>Niedrig</value>
+  </data>
+  <data name="PriorityNormal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="PriorityHigh" xml:space="preserve">
+    <value>Hoch</value>
+  </data>
+  <data name="EditorHint" xml:space="preserve">
+    <value>Ändern Sie nur, was nötig ist, ein Gerät nach dem anderen, und testen Sie nach dem Neustart. „Original wiederherstellen“ setzt die von TweakHub vorgefundenen Werte zurück.</value>
+  </data>
+  <data name="UseMsi" xml:space="preserve">
+    <value>Message Signaled Interrupts (MSI) verwenden</value>
+  </data>
+  <data name="MsiNotSupported" xml:space="preserve">
+    <value>Der Treiber dieses Geräts meldet keine MSI-Unterstützung.</value>
+  </data>
+  <data name="AffinityHint" xml:space="preserve">
+    <value>Wählen Sie die CPUs, die die Interrupts dieses Geräts bearbeiten dürfen. Lassen Sie alle aus, um die aktuelle Einstellung zu behalten; mit „Original wiederherstellen“ kehren Sie zu automatisch zurück.</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Anwenden</value>
+  </data>
+  <data name="RestoreOriginal" xml:space="preserve">
+    <value>Original wiederherstellen</value>
+  </data>
+  <data name="ApplyConfirmTitle" xml:space="preserve">
+    <value>Interrupt-Einstellungen ändern?</value>
+  </data>
+  <data name="ApplyConfirmMessage" xml:space="preserve">
+    <value>TweakHub sichert und ändert die Interrupt-Einstellungen von {0}. Funktioniert das Gerät nach dem Neustart nicht, verwenden Sie „Original wiederherstellen“ oder den abgesicherten Modus.</value>
+  </data>
+  <data name="ApplyFailedTitle" xml:space="preserve">
+    <value>Änderung nicht angewendet</value>
+  </data>
+  <data name="ApplyFailedMessage" xml:space="preserve">
+    <value>Die Änderung konnte nicht geschrieben oder bestätigt werden. Prüfen Sie, ob Sie die Administratorabfrage angenommen haben.</value>
+  </data>
+  <data name="UsbDescription" xml:space="preserve">
+    <value>Der Weg von jeder Maus, Tastatur und jedem Controller zur CPU: Jeder externe Hub fügt eine Station hinzu, und das USB-Energiesparen kann Aufwachverzögerungen verursachen.</value>
+  </data>
+  <data name="PlanSuspendTitle" xml:space="preserve">
+    <value>Selektives USB-Energiesparen</value>
+  </data>
+  <data name="PlanSuspendDescription" xml:space="preserve">
+    <value>Lässt Windows ungenutzte USB-Geräte im aktiven Plan abschalten. Das Ausschalten vermeidet Aufwachspitzen bei Desktop-PCs; Laptops verlieren eventuell etwas Akkulaufzeit.</value>
+  </data>
+  <data name="PlanSuspendOn" xml:space="preserve">
+    <value>Im aktiven Plan aktiviert (im Netzbetrieb)</value>
+  </data>
+  <data name="PlanSuspendOff" xml:space="preserve">
+    <value>Im aktiven Plan deaktiviert (im Netzbetrieb)</value>
+  </data>
+  <data name="PlanSuspendUnknown" xml:space="preserve">
+    <value>Im aktiven Plan nicht verfügbar</value>
+  </data>
+  <data name="PlanSuspendDisable" xml:space="preserve">
+    <value>Ausschalten</value>
+  </data>
+  <data name="PollingTitle" xml:space="preserve">
+    <value>Test der Maus-Abfragerate</value>
+  </data>
+  <data name="PollingDescription" xml:space="preserve">
+    <value>Schätzt anhand der Raw-Input-Nachrichten, wie oft Ihre Maus an Windows meldet. Ohne Browser und lokal; für Mikrosekundengenauigkeit verwenden Sie DeepPoll.</value>
+  </data>
+  <data name="PollingStart" xml:space="preserve">
+    <value>Test starten</value>
+  </data>
+  <data name="PollingMove" xml:space="preserve">
+    <value>Bewegen Sie die Maus 4 Sekunden lang schnell im Kreis…</value>
+  </data>
+  <data name="PollingTooFew" xml:space="preserve">
+    <value>Es wurde nicht genug Bewegung erfasst. Lassen Sie TweakHub im Vordergrund und bewegen Sie die Maus ununterbrochen.</value>
+  </data>
+  <data name="PollingResult" xml:space="preserve">
+    <value>{0} Meldungen gemessen. Die Balken zeigen, wie stabil die Rate war.</value>
+  </data>
+  <data name="ControllerTestTitle" xml:space="preserve"><value>Zeitverhalten der Controller-Meldungen</value></data>
+  <data name="ControllerTestDescription" xml:space="preserve"><value>Misst, wie oft und wie regelmäßig jeder angeschlossene Controller Meldungen an Windows sendet: XInput für Xbox-Pads, Raw Input für DualShock 4, DualSense und andere HID-Pads.</value></data>
+  <data name="ControllerTestLimits" xml:space="preserve"><value>Dies ist nicht die gesamte Latenz vom Knopfdruck bis zum Bildschirm: Dafür braucht es externe Hardware. Xbox-Pads zählen eine Meldung nur bei Änderungen, daher senkt ein still oder am Anschlag gehaltener Stick das Ergebnis.</value></data>
+  <data name="ControllerTestMove" xml:space="preserve"><value>Drehen Sie beide Sticks {0} Sekunden lang ohne Unterbrechung langsam im Kreis…</value></data>
+  <data name="ControllerTestNone" xml:space="preserve"><value>Kein Controller gefunden. Schließen Sie einen an, drücken Sie eine Taste zum Aufwecken und starten Sie den Test erneut.</value></data>
+  <data name="ControllerTestFailed" xml:space="preserve"><value>Der Test konnte nicht ausgeführt werden: {0}</value></data>
+  <data name="ControllerTestTooFew" xml:space="preserve"><value>Nicht genug Meldungen von diesem Controller ({0}). Starten Sie erneut und bewegen Sie beide Sticks während des ganzen Tests.</value></data>
+  <data name="ControllerTestDisconnected" xml:space="preserve"><value>Der Controller wurde während des Tests getrennt: Die Daten umfassen nur die Zeit davor.</value></data>
+  <data name="ControllerXInput" xml:space="preserve"><value>XInput-Controller {0}</value></data>
+  <data name="ControllerTimingIntervals" xml:space="preserve"><value>Median-Intervall {0} ms · Jitter {1} ms (mittlere Abweichung vom Median) · 99 % der Intervalle innerhalb von {2} ms</value></data>
+  <data name="ControllerTimingSamples" xml:space="preserve"><value>{0} Intervalle gemessen · {1} Meldungen, die zusammen mit anderen ankamen, ausgelassen</value></data>
+  <data name="ControllerReadStep" xml:space="preserve"><value>Controllerstatus im Schnitt alle {0} ms gelesen: Kleinere Unterschiede sind nicht sichtbar.</value></data>
+  <data name="ControllerAverageWait" xml:space="preserve"><value>Schätzung: Eine neue Eingabe wartet im Schnitt etwa {0} ms auf die nächste Meldung (halbes Median-Intervall). Dies ist berechnet, nicht gemessen.</value></data>
+  <data name="DualShockToolsNote" xml:space="preserve"><value>Verwenden Sie einen DualShock 4, DualSense oder DualSense Edge? DualShock Tools testet und kalibriert sie. Es ist eine externe Website, die Chrome oder Edge (WebHID) benötigt. Die Kalibrierung kann den Controller selbst verändern: Lesen Sie zuerst die Hinweise der Website.</value></data>
+  <data name="DualShockToolsOpen" xml:space="preserve"><value>DualShock Tools öffnen</value></data>
+  <data name="InputDevicesTitle" xml:space="preserve">
+    <value>Eingabegeräte</value>
+  </data>
+  <data name="NoInputDevices" xml:space="preserve">
+    <value>Keine Maus, Tastatur oder kein Controller gefunden.</value>
+  </data>
+  <data name="InputMouse" xml:space="preserve">
+    <value>Maus</value>
+  </data>
+  <data name="InputKeyboard" xml:space="preserve">
+    <value>Tastatur</value>
+  </data>
+  <data name="InputController" xml:space="preserve">
+    <value>Controller</value>
+  </data>
+  <data name="NotUsb" xml:space="preserve">
+    <value>Nicht über USB verbunden</value>
+  </data>
+  <data name="HubsNone" xml:space="preserve">
+    <value>Direkt am Controller (keine externen Hubs)</value>
+  </data>
+  <data name="Hubs" xml:space="preserve">
+    <value>{0} externe(r) Hub(s) im Pfad</value>
+  </data>
+  <data name="HopController" xml:space="preserve">
+    <value>USB-Controller</value>
+  </data>
+  <data name="HopHub" xml:space="preserve">
+    <value>Hub</value>
+  </data>
+  <data name="HopCpu" xml:space="preserve">
+    <value>Prozessor und Chipsatz</value>
+  </data>
+  <data name="ControllerMode" xml:space="preserve">
+    <value>Controller: {0}</value>
+  </data>
+  <data name="ControllerUnknown" xml:space="preserve">
+    <value>Controllermodus unbekannt</value>
+  </data>
+  <data name="DeviceSuspendOn" xml:space="preserve">
+    <value>Energiesparen erlaubt</value>
+  </data>
+  <data name="DeviceSuspendOff" xml:space="preserve">
+    <value>Energiesparen aus</value>
+  </data>
+  <data name="DeviceSuspendDisable" xml:space="preserve">
+    <value>Energiesparen ausschalten</value>
+  </data>
+  <data name="ReconnectNote" xml:space="preserve">
+    <value>Fertig. Trennen Sie das Gerät und schließen Sie es wieder an, oder starten Sie neu, um die Änderung anzuwenden.</value>
+  </data>
+  <data name="ChecksDescription" xml:space="preserve">
+    <value>Sucht nach beliebten Tweaks, die Stabilität, Sicherheit oder Eingabe schaden (Liste RepairBadTweaks), und stellt den Windows-Standard wieder her. Registrierungsreparaturen behalten eine Sicherung und können rückgängig gemacht werden.</value>
+  </data>
+  <data name="ChecksScan" xml:space="preserve">
+    <value>Prüfen</value>
+  </data>
+  <data name="ChecksScanElevatedHint" xml:space="preserve">
+    <value>Liest auch die Boot-Timer-Einstellungen, wofür Administratorrechte nötig sind.</value>
+  </data>
+  <data name="ChecksSummary" xml:space="preserve">
+    <value>{0} Prüfungen, {1} zu beheben.</value>
+  </data>
+  <data name="ChecksManagedNote" xml:space="preserve">
+    <value>Win32PrioritySeparation, Prefetch und SysMain werden unter „Registry-Tweaks“ verwaltet, wo TweakHub ihre Sicherungen aufbewahrt.</value>
+  </data>
+  <data name="Repair" xml:space="preserve">
+    <value>Standard wiederherstellen</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Rückgängig</value>
+  </data>
+  <data name="RepairConfirmTitle" xml:space="preserve">
+    <value>Windows-Standard wiederherstellen?</value>
+  </data>
+  <data name="RepairConfirmMessage" xml:space="preserve">
+    <value>{0} wird auf den Windows-Standard zurückgesetzt.</value>
+  </data>
+  <data name="RepairNoUndo" xml:space="preserve">
+    <value>Diese Reparatur führt einen Windows-Befehl aus und kann in TweakHub nicht rückgängig gemacht werden.</value>
+  </data>
+  <data name="RepairVerifyFailed" xml:space="preserve">
+    <value>Die Registrierungsänderung konnte nicht bestätigt werden.</value>
+  </data>
+  <data name="CheckStatusOk" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="CheckStatusFlagged" xml:space="preserve">
+    <value>Durch einen Tweak geändert</value>
+  </data>
+  <data name="CheckStatusNeedsAdministrator" xml:space="preserve">
+    <value>Zum Lesen als Administrator prüfen</value>
+  </data>
+  <data name="CategoryHealthy" xml:space="preserve">
+    <value>Funktioniert</value>
+  </data>
+  <data name="CategoryHealthyHint" xml:space="preserve">
+    <value>Vorhanden und ohne Plug-and-Play-Probleme. Dies misst nicht, wie stark es genutzt wird.</value>
+  </data>
+  <data name="CategoryNotPresent" xml:space="preserve">
+    <value>Nicht vorhanden</value>
+  </data>
+  <data name="CategoryNotPresentHint" xml:space="preserve">
+    <value>Windows kennt das Gerät, es ist aber derzeit nicht verbunden (meist Code 45): zum Beispiel ein alter USB-Anschluss, Monitor oder ein virtuelles Gerät. Weder Fehler noch Latenzproblem; das Deaktivieren bringt nichts.</value>
+  </data>
+  <data name="CategoryDisabled" xml:space="preserve">
+    <value>Deaktiviert</value>
+  </data>
+  <data name="CategoryDisabledHint" xml:space="preserve">
+    <value>Im Geräte-Manager deaktiviert (Problemcode 22).</value>
+  </data>
+  <data name="CategoryProblem" xml:space="preserve">
+    <value>Mit Problemen</value>
+  </data>
+  <data name="CategoryProblemHint" xml:space="preserve">
+    <value>Windows meldet für dieses Gerät einen Fehler: Untersuchen Sie den Treiber, statt das Gerät zu deaktivieren.</value>
+  </data>
+  <data name="CategoryIdleBus" xml:space="preserve">
+    <value>Bus ohne untergeordnete Geräte</value>
+  </data>
+  <data name="CategoryIdleBusHint" xml:space="preserve">
+    <value>Ein Bus oder Enumerator ohne derzeit angeschlossene Geräte; er kann gebraucht werden, wenn später ein Gerät erscheint.</value>
+  </data>
+  <data name="AdviceCommon" xml:space="preserve">
+    <value>Meist gefahrlos deaktivierbar</value>
+  </data>
+  <data name="AdviceSituational" xml:space="preserve">
+    <value>Hängt von Ihrer Nutzung ab</value>
+  </data>
+  <data name="AdviceAvoid" xml:space="preserve">
+    <value>Aktiviert lassen</value>
+  </data>
+  <data name="RuleHpet" xml:space="preserve">
+    <value>High Precision Event Timer: in Latenzanleitungen oft deaktiviert, doch modernes Windows wählt seine Timer selbst, und das Abschalten bringt keinen verlässlichen Gewinn.</value>
+  </data>
+  <data name="RuleHpetBreaks" xml:space="preserve">
+    <value>Manche Spiele, Tools und ältere Treiber, die ihn erwarten; das Zeitverhalten kann weniger stabil werden.</value>
+  </data>
+  <data name="RuleSmBus" xml:space="preserve">
+    <value>SMBus-Controller: liest Speicher- und Sensorchips auf dem Mainboard.</value>
+  </data>
+  <data name="RuleSmBusBreaks" xml:space="preserve">
+    <value>Hardwareüberwachung, RAM-Informationen, RGB-Beleuchtung und Lüftersteuerung.</value>
+  </data>
+  <data name="RuleKernelDebug" xml:space="preserve">
+    <value>Netzwerkadapter, der nur für Kernel-Debugging über das Netzwerk dient.</value>
+  </data>
+  <data name="RuleKernelDebugBreaks" xml:space="preserve">
+    <value>Kernel-Debugging über das Netzwerk (nur Entwickler).</value>
+  </data>
+  <data name="RuleSystemSpeaker" xml:space="preserve">
+    <value>Mainboard-Lautsprecher für klassische Systemtöne.</value>
+  </data>
+  <data name="RuleSystemSpeakerBreaks" xml:space="preserve">
+    <value>Nur der Piepton des Mainboards.</value>
+  </data>
+  <data name="RuleWanMiniport" xml:space="preserve">
+    <value>Integrierte VPN- und Einwahlprotokolle (IKEv2, L2TP, PPTP, SSTP, PPPoE).</value>
+  </data>
+  <data name="RuleWanMiniportBreaks" xml:space="preserve">
+    <value>Windows-VPN-Verbindungen, PPPoE-Internet und einige VPN-Clients von Drittanbietern.</value>
+  </data>
+  <data name="RuleRdpBus" xml:space="preserve">
+    <value>Leitet lokale Geräte in Remotedesktopsitzungen um.</value>
+  </data>
+  <data name="RuleRdpBusBreaks" xml:space="preserve">
+    <value>Drucker, Laufwerke und USB-Geräte in Remotedesktopsitzungen.</value>
+  </data>
+  <data name="RuleVirtualDrive" xml:space="preserve">
+    <value>Erstellt die virtuellen Datenträger, die Windows aus VHD- und VHDX-Dateien einbindet.</value>
+  </data>
+  <data name="RuleVirtualDriveBreaks" xml:space="preserve">
+    <value>Einbinden virtueller Datenträger (VHD/VHDX) und Tools, die darauf aufbauen.</value>
+  </data>
+  <data name="RuleNdisVirtual" xml:space="preserve">
+    <value>Erstellt virtuelle Netzwerkadapter für VPNs und Virtualisierungstools.</value>
+  </data>
+  <data name="RuleNdisVirtualBreaks" xml:space="preserve">
+    <value>Einige VPN-Clients und das Netzwerk virtueller Maschinen.</value>
+  </data>
+  <data name="RuleUmBus" xml:space="preserve">
+    <value>Bus für Treiber im Benutzermodus.</value>
+  </data>
+  <data name="RuleUmBusBreaks" xml:space="preserve">
+    <value>Einige Sensoren, tragbare Geräte, Drucker und Mixed-Reality-Headsets.</value>
+  </data>
+  <data name="RuleCompositeBus" xml:space="preserve">
+    <value>Bus, mit dem Windows zusammengesetzte Geräte aufbaut.</value>
+  </data>
+  <data name="RuleCompositeBusBreaks" xml:space="preserve">
+    <value>Einige WLAN-Adapter, Bluetooth-LE-Geräte und Dockingstationen.</value>
+  </data>
+  <data name="RuleHyperV" xml:space="preserve">
+    <value>Hyper-V-Virtualisierungsinfrastruktur.</value>
+  </data>
+  <data name="RuleHyperVBreaks" xml:space="preserve">
+    <value>Hyper-V, WSL 2, Windows-Sandbox, Docker Desktop und virtualisierungsbasierte Sicherheit.</value>
+  </data>
+  <data name="RuleWifiDirect" xml:space="preserve">
+    <value>Virtueller Adapter für Wi-Fi-Direct-Verbindungen.</value>
+  </data>
+  <data name="RuleWifiDirectBreaks" xml:space="preserve">
+    <value>Mobiler Hotspot, drahtlose Anzeige (Miracast) und Umgebungsfreigabe über WLAN.</value>
+  </data>
+  <data name="RuleTeredo" xml:space="preserve">
+    <value>IPv6-Tunneladapter (Teredo, ISATAP).</value>
+  </data>
+  <data name="RuleTeredoBreaks" xml:space="preserve">
+    <value>Party-Chat und Multiplayer im Xbox-Netzwerk in manchen Netzen sowie ältere IPv6-Einrichtungen.</value>
+  </data>
+  <data name="RuleVirtualPrinter" xml:space="preserve">
+    <value>Virtuelle Druckerwarteschlange (PDF, XPS, Fax oder OneNote).</value>
+  </data>
+  <data name="RuleVirtualPrinterBreaks" xml:space="preserve">
+    <value>Drucken auf diesen virtuellen Drucker.</value>
+  </data>
+  <data name="CheckBcdTimers" xml:space="preserve">
+    <value>Erzwungene Boot-Timer (bcdedit)</value>
+  </data>
+  <data name="CheckBcdTimersExplain" xml:space="preserve">
+    <value>useplatformclock, disabledynamictick, useplatformtick und tscsyncpolicy sind zum Debuggen gedacht; sie zu erzwingen erhöht meist den Timer-Aufwand.</value>
+  </data>
+  <data name="CheckMitigations" xml:space="preserve">
+    <value>Schutz vor CPU-Schwachstellen</value>
+  </data>
+  <data name="CheckMitigationsExplain" xml:space="preserve">
+    <value>FeatureSettingsOverride schaltet den Schutz vor Spectre und Meltdown ab. Der Geschwindigkeitsgewinn auf aktuellen CPUs ist gering, und der PC wird angreifbar.</value>
+  </data>
+  <data name="CheckAutoTuning" xml:space="preserve">
+    <value>Automatische Anpassung des TCP-Empfangsfensters</value>
+  </data>
+  <data name="CheckAutoTuningExplain" xml:space="preserve">
+    <value>Das Einschränken der automatischen Anpassung begrenzt die Downloadrate bei schnellen Verbindungen und senkt den Ping nicht.</value>
+  </data>
+  <data name="CheckSvcHostSplit" xml:space="preserve">
+    <value>Gruppierung der Diensthosts</value>
+  </data>
+  <data name="CheckSvcHostSplitExplain" xml:space="preserve">
+    <value>Ein höherer SvcHostSplitThresholdInKB versteckt nur Prozesse im Task-Manager; getrennte Diensthosts sind stabiler.</value>
+  </data>
+  <data name="CheckThreadDpc" xml:space="preserve">
+    <value>Thread-DPCs</value>
+  </data>
+  <data name="CheckThreadDpcExplain" xml:space="preserve">
+    <value>ThreadDpcEnable=0 zwingt alle verzögerten Prozeduraufrufe zu hoher Priorität, was die Latenz verschlechtern kann.</value>
+  </data>
+  <data name="CheckErrorReporting" xml:space="preserve">
+    <value>Windows-Fehlerberichterstattung</value>
+  </data>
+  <data name="CheckErrorReportingExplain" xml:space="preserve">
+    <value>Das Deaktivieren entfernt Absturzberichte, die bei der Fehlerdiagnose helfen, und verbessert die Leistung nicht.</value>
+  </data>
+  <data name="CheckInputQueues" xml:space="preserve">
+    <value>Größe der Maus- und Tastaturwarteschlange</value>
+  </data>
+  <data name="CheckInputQueuesExplain" xml:space="preserve">
+    <value>Ein kleinerer Wert für MouseDataQueueSize oder KeyboardDataQueueSize kann bei Eingabespitzen Eingaben verlieren; er verringert die Eingabeverzögerung nicht.</value>
+  </data>
+  <data name="CheckCsrssPriority" xml:space="preserve">
+    <value>Priorität von csrss.exe</value>
+  </data>
+  <data name="CheckCsrssPriorityExplain" xml:space="preserve">
+    <value>csrss.exe ist ein kritischer Windows-Prozess; seine CPU- oder E/A-Priorität zu erzwingen bringt keinen messbaren Nutzen und kann Instabilität verursachen.</value>
+  </data>
+  <data name="CheckMpo" xml:space="preserve">
+    <value>Multi-Plane Overlay deaktiviert</value>
+  </data>
+  <data name="CheckMpoExplain" xml:space="preserve">
+    <value>OverlayTestMode schaltet MPO ab. Behalten Sie es nur, wenn es Flackern auf Ihrer GPU behebt; sonst senkt MPO die Latenz in Spielen im Fenstermodus.</value>
+  </data>
+  <data name="CheckMemoryManagement" xml:space="preserve">
+    <value>Einstellungen der Speicherverwaltung</value>
+  </data>
+  <data name="CheckMemoryManagementExplain" xml:space="preserve">
+    <value>DisablePagingExecutive, LargeSystemCache, IoPageLockLimit und CacheUnmapBehindLengthInMB sind Werte aus der Serverzeit, die auf Desktop-PCs Speicher verschwenden.</value>
+  </data>
+  <data name="CheckRawMouseThrottle" xml:space="preserve">
+    <value>Raw-Maus-Drosselung</value>
+  </data>
+  <data name="CheckRawMouseThrottleExplain" xml:space="preserve">
+    <value>RawMouseThrottle-Werte zählen nur für Hintergrundfenster; sie zu erzwingen ändert das Verhalten von Mäusen mit hoher Abfragerate und bringt in Spielen keinen Gewinn.</value>
+  </data>
+  <data name="CheckGlobalTimer" xml:space="preserve">
+    <value>Globale Anforderungen der Timerauflösung</value>
+  </data>
+  <data name="CheckGlobalTimerExplain" xml:space="preserve">
+    <value>Lässt wie unter Windows 10 alle Prozesse den feinsten Timer teilen, den eine App anfordert. Das erhöht den Stromverbrauch; behalten Sie es nur, wenn ein bestimmtes altes Spiel es braucht.</value>
+  </data>
+  <data name="CheckProcessorStateRange" xml:space="preserve">
+    <value>Minimaler Prozessorzustand gesperrt</value>
+  </data>
+  <data name="CheckProcessorStateRangeExplain" xml:space="preserve">
+    <value>Ein Tuning-Tool hat den höchsten Wert gesenkt, den Windows für den minimalen Prozessorzustand zulässt (normal 100 %). Die Einstellung bleibt auf diesem Wert hängen, der Energieplan-Editor kann sie nicht erhöhen und der Tweak zur CPU-Drosselung kann fehlschlagen. Die Reparatur setzt die Windows-Grenze von 100 % zurück.</value>
+  </data>
+  <data name="ScriptsTitle" xml:space="preserve">
+    <value>Skripte von Marius Heier</value>
+  </data>
+  <data name="ScriptsDescription" xml:space="preserve">
+    <value>Die interaktiven Tools des Autors, genau so ausgeführt, wie er sie dokumentiert: TweakHub öffnet ein PowerShell-Fenster mit Administratorrechten, das das Skript von tools.mariusheier.com herunterlädt und ausführt. TweakHub prüft und ändert nicht, was das Skript tut.</value>
+  </data>
+  <data name="ScriptCpuDirect" xml:space="preserve">
+    <value>Ordnet jedes USB-Gerät seinem Controller und seiner CPU zu und bietet dann an, MSI zu aktivieren und das USB-Energiesparen abzuschalten.</value>
+  </data>
+  <data name="ScriptDeepPoll" xml:space="preserve">
+    <value>Misst die tatsächliche Abfragerate und den Jitter von Maus und Controller per Kernel-Tracing.</value>
+  </data>
+  <data name="ScriptDeepLog" xml:space="preserve">
+    <value>Zeichnet 30 Sekunden Controller-Eingaben auf; vor jedem Upload listet es auf, was gesendet würde.</value>
+  </data>
+  <data name="ScriptRig" xml:space="preserve">
+    <value>Vergleicht Ihre USB-Konfiguration mit Profilen anderer Nutzer und kann Ihres einreichen.</value>
+  </data>
+  <data name="ScriptRun" xml:space="preserve">
+    <value>Als Administrator ausführen</value>
+  </data>
+  <data name="ScriptPage" xml:space="preserve">
+    <value>Offizielle Seite öffnen</value>
+  </data>
+  <data name="ScriptWarningTitle" xml:space="preserve">
+    <value>Skript eines Drittanbieters</value>
+  </data>
+  <data name="ScriptWarningMessage" xml:space="preserve">
+    <value>{0} stammt von {2}, nicht von TweakHub. TweakHub hat diese Version einmal von der Website des Autors heruntergeladen, dieselbe Datei, die auch der Einzeiler des Autors ausführt:
+
+{1}
+
+SHA-256: {3}
+
+Wenn Sie fortfahren, läuft es nach einer UAC-Abfrage mit Administratorrechten, und nur solange die Datei noch diesem Hash entspricht. TweakHub kann nicht prüfen, was das Skript tut, und der Hash deckt nur dieses Hauptskript ab: Was es während der Ausführung herunterlädt, wird nicht geprüft. Lesen Sie es im Zweifel zuerst auf der offiziellen Seite. Diese Warnung erscheint erneut, sobald der Autor {0} ändert.</value>
+  </data>
+  <data name="LoadingInterrupts" xml:space="preserve">
+    <value>Interrupt-Einstellungen werden gelesen…</value>
+  </data>
+  <data name="LoadingUsb" xml:space="preserve">
+    <value>USB-Geräte werden bis zur CPU verfolgt…</value>
+  </data>
+  <data name="LoadingChecks" xml:space="preserve">
+    <value>Suche nach schädlichen Tweaks…</value>
+  </data>
+  <data name="TabLinks" xml:space="preserve">
+    <value>Verbindungen</value>
+  </data>
+  <data name="LinksDescription" xml:space="preserve">
+    <value>Prüft, ob GPU, NVMe-Laufwerke, PCIe-Karten und USB-Geräte mit voller Breite und Geschwindigkeit laufen und was über den Chipsatz geht. Nur lesend: Stecken Sie ein Gerät in einen anderen Steckplatz oder Anschluss und klicken Sie erneut auf „Scannen“.</value>
+  </data>
+  <data name="LoadingLinks" xml:space="preserve">
+    <value>PCIe-Verbindungen werden gelesen…</value>
+  </data>
+  <data name="PlatformTitle" xml:space="preserve">
+    <value>Plattform</value>
+  </data>
+  <data name="BoardLabel" xml:space="preserve">
+    <value>Mainboard</value>
+  </data>
+  <data name="CpuLabel" xml:space="preserve">
+    <value>Prozessor</value>
+  </data>
+  <data name="ChipsetLabel" xml:space="preserve">
+    <value>Chipsatz</value>
+  </data>
+  <data name="UplinkLabel" xml:space="preserve">
+    <value>Verbindung CPU–Chipsatz</value>
+  </data>
+  <data name="LinksTitle" xml:space="preserve">
+    <value>PCIe-Geräte</value>
+  </data>
+  <data name="NoLinkDevices" xml:space="preserve">
+    <value>Kein PCIe-Gerät mit Verbindungsinformationen gefunden.</value>
+  </data>
+  <data name="LinkKindGpu" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="LinkKindNvme" xml:space="preserve">
+    <value>NVMe SSD</value>
+  </data>
+  <data name="LinkKindNetwork" xml:space="preserve">
+    <value>Netzwerk</value>
+  </data>
+  <data name="LinkKindOther" xml:space="preserve">
+    <value>PCIe-Gerät</value>
+  </data>
+  <data name="LinkStatusOk" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="LinkStatusCheck" xml:space="preserve">
+    <value>Prüfen</value>
+  </data>
+  <data name="LinkStatusBad" xml:space="preserve">
+    <value>Verliert Leistung</value>
+  </data>
+  <data name="LinkStatusUnknown" xml:space="preserve">
+    <value>Nicht lesbar</value>
+  </data>
+  <data name="AttachCpu" xml:space="preserve">
+    <value>An der CPU angeschlossen</value>
+  </data>
+  <data name="AttachChipset" xml:space="preserve">
+    <value>Am Chipsatz angeschlossen</value>
+  </data>
+  <data name="AttachUnknown" xml:space="preserve">
+    <value>Verbindung nicht ermittelt</value>
+  </data>
+  <data name="RootPort" xml:space="preserve">
+    <value>Root-Port {0}</value>
+  </data>
+  <data name="LinkOk" xml:space="preserve">
+    <value>Läuft mit allen Lanes und mit der vollen unterstützten Geschwindigkeit.</value>
+  </data>
+  <data name="LinkOkChipset" xml:space="preserve">
+    <value>Läuft mit allen Lanes und voller Geschwindigkeit. Es geht über den Chipsatz, der sich eine Verbindung zur CPU mit USB, SATA und den anderen Geräten daran teilt.</value>
+  </data>
+  <data name="LinkLanesMissing" xml:space="preserve">
+    <value>Läuft mit x{0} statt x{1}. Meist ist der Steckplatz schmaler, oder ein benachbarter M.2- oder Steckplatz teilt sich die Lanes: Prüfen Sie die Tabelle zur Lane-Aufteilung im Mainboard-Handbuch oder stecken Sie das Gerät in einen Steckplatz mit voller Breite.</value>
+  </data>
+  <data name="LinkGpuOnChipset" xml:space="preserve">
+    <value>Die GPU geht über den Chipsatz und teilt sich dessen Verbindung zur CPU mit USB, SATA und anderen Laufwerken. Stecken Sie sie in den Haupt-x16-Steckplatz, der der CPU am nächsten liegt.</value>
+  </data>
+  <data name="LinkGpuGenLower" xml:space="preserve">
+    <value>Verbindung mit PCIe {0} statt {1}. GPUs senken sie im Leerlauf: Starten Sie ein Spiel oder eine 3D-App und klicken Sie auf „Scannen“. Bleibt sie gleich, ist der Steckplatz oder die CPU auf PCIe {0} begrenzt.</value>
+  </data>
+  <data name="LinkGenLower" xml:space="preserve">
+    <value>Verbindung mit PCIe {0} statt {1}: Der Steckplatz ist langsamer als das Gerät. Hat das Mainboard einen freien PCIe-{1}-Steckplatz, stecken Sie es dorthin.</value>
+  </data>
+  <data name="LinkHidden" xml:space="preserve">
+    <value>Diese Karte hat einen PCIe-Switch an Bord: Windows sieht nur die interne Verbindung, die echte lässt sich ohne Daten des GPU-Treibers nicht lesen.</value>
+  </data>
+  <data name="LinkChipsetUnknown" xml:space="preserve">
+    <value>Chipsatz nicht erkannt: Die gemeinsame Bandbreite kann nicht berechnet werden.</value>
+  </data>
+  <data name="LinkChipsetIdle" xml:space="preserve">
+    <value>Kein schnelles Gerät geht über den Chipsatz.</value>
+  </data>
+  <data name="LinkChipsetOk" xml:space="preserve">
+    <value>Schnelle Geräte am Chipsatz: {0}, bis zu {1:0.#} GB/s. Die {3}-Verbindung ({2:0.#} GB/s) reicht aus.</value>
+  </data>
+  <data name="LinkChipsetShared" xml:space="preserve">
+    <value>Schnelle Geräte am Chipsatz: {0}, zusammen bis zu {1:0.#} GB/s, mehr als die {3}-Verbindung zur CPU ({2:0.#} GB/s). Gleichzeitig genutzt, etwa beim Kopieren zwischen zwei SSDs, teilen sie sich die Bandbreite. Dies ist die theoretische Bandbreite, kein gemessener Datenverkehr.</value>
+  </data>
+  <data name="UsbTitle" xml:space="preserve">
+    <value>USB-Geräte</value>
+  </data>
+  <data name="UsbKindHub" xml:space="preserve">
+    <value>Hub</value>
+  </data>
+  <data name="UsbKindStorage" xml:space="preserve">
+    <value>Speicher</value>
+  </data>
+  <data name="UsbKindVideo" xml:space="preserve">
+    <value>Kamera</value>
+  </data>
+  <data name="UsbKindInput" xml:space="preserve">
+    <value>Eingabe</value>
+  </data>
+  <data name="UsbKindAudio" xml:space="preserve">
+    <value>Audio</value>
+  </data>
+  <data name="UsbKindOther" xml:space="preserve">
+    <value>USB-Gerät</value>
+  </data>
+  <data name="LinkUsbSlowPort" xml:space="preserve">
+    <value>Es unterstützt USB 3, läuft aber mit USB 2 (480 Mb/s). Schließen Sie es mit einem USB-3-Kabel an einen USB-3-Anschluss (meist blau oder mit SS markiert) ohne USB-2-Hub dazwischen an und klicken Sie auf „Scannen“.</value>
+  </data>
+  <data name="LinkUsbInputHub" xml:space="preserve">
+    <value>Es geht über {0} Hub(s). Für Maus oder Tastatur ist ein Anschluss am PC besser: Er teilt den Hub nicht mit anderen Geräten.</value>
+  </data>
+  <data name="LinkUsbSharedHub" xml:space="preserve">
+    <value>Teilt sich einen Hub mit {0}: Alles hinter einem Hub läuft über eine Verbindung zum PC, gleichzeitig genutzt teilen sie sich also die Bandbreite. Schließen Sie eines davon direkt am PC an.</value>
+  </data>
+  <data name="LinkUsbOk" xml:space="preserve">
+    <value>Läuft mit der unterstützten Geschwindigkeit.</value>
+  </data>
+  <data name="LinkUsbUnknown" xml:space="preserve">
+    <value>Der Hub hat die Geschwindigkeit dieses Anschlusses nicht gemeldet.</value>
+  </data>
+  <data name="SourceCpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="SourceChipset" xml:space="preserve">
+    <value>Chipsatz</value>
+  </data>
+  <data name="M2Label" xml:space="preserve">
+    <value>M.2-Steckplätze</value>
+  </data>
+  <data name="SlotsLabel" xml:space="preserve">
+    <value>PCIe-Steckplätze</value>
+  </data>
+  <data name="SharingLabel" xml:space="preserve">
+    <value>Lane-Aufteilung</value>
+  </data>
+  <data name="SharingNone" xml:space="preserve">
+    <value>Keine für diese Steckplätze</value>
+  </data>
+  <data name="SharingDisables" xml:space="preserve">
+    <value>{0} belegt: {1} deaktiviert</value>
+  </data>
+  <data name="SharingLanes" xml:space="preserve">
+    <value>{0} belegt: {1} läuft mit x{2}</value>
+  </data>
+  <data name="BoardNotListed" xml:space="preserve">
+    <value>Dieses Mainboard steht noch nicht in der Liste von TweakHub: Die Hinweise bleiben allgemein.</value>
+  </data>
+  <data name="HintSharing" xml:space="preserve">
+    <value>Auf diesem Mainboard: {0}.</value>
+  </data>
+  <data name="HintFasterM2" xml:space="preserve">
+    <value>M.2-Steckplätze bis PCIe {0} auf diesem Mainboard: {1}.</value>
+  </data>
+  <data name="HintCpuM2" xml:space="preserve">
+    <value>Mit der CPU verdrahtete M.2-Steckplätze auf diesem Mainboard: {0}. Mindestens einer scheint frei: Er ist der beste Platz für das System- oder Spielelaufwerk.</value>
+  </data>
+  <data name="HintSlotGen" xml:space="preserve">
+    <value>Der Hauptsteckplatz dieses Mainboards ({0}) läuft bis PCIe {1}.</value>
+  </data>
+  <data name="LinkSlotLimit" xml:space="preserve">
+    <value>Der Steckplatz läuft bis PCIe {0}: Das Gerät erreicht das Maximum, das dieses Mainboard zulässt.</value>
+  </data>
+  <data name="LinkSlotLanes" xml:space="preserve">
+    <value>Dieses Mainboard verdrahtet den M.2-Steckplatz mit x{0} Lanes: Das Laufwerk läuft mit dem, was der Steckplatz bietet, nicht mit voller Geschwindigkeit.</value>
+  </data>
+  <data name="HintWiderM2" xml:space="preserve">
+    <value>M.2-Steckplätze mit x{0} Lanes auf diesem Mainboard: {1}.</value>
+  </data>
+  <data name="AdviceUnknown" xml:space="preserve">
+    <value>Nicht bewertet — aktiviert lassen</value>
+  </data>
+  <data name="RuleUnknown" xml:space="preserve">
+    <value>Keine geprüfte Empfehlung zum Deaktivieren dieses Geräts. Ein funktionierendes Gerät oder ein Bus ohne untergeordnete Geräte beweist keine verschwendete CPU-Zeit; lassen Sie es aktiviert, außer Sie kennen seine Funktion.</value>
+  </data>
+  <data name="RuleUnknownBreaks" xml:space="preserve">
+    <value>Das Gerät und alle abhängigen Funktionen. Die genaue Auswirkung ist unbekannt; prüfen Sie zuerst Treiber und angeschlossene Geräte.</value>
+  </data>
+  <data name="RuleUsbHub" xml:space="preserve">
+    <value>USB-Hub, einschließlich interner Mainboard-Hubs. Aktiviert lassen: Ein interner USB-Anschluss kann RGB, Lüftercontroller, Bluetooth oder Gehäuseanschlüsse versorgen.</value>
+  </data>
+  <data name="RuleUsbHubBreaks" xml:space="preserve">
+    <value>Alle Geräte unter diesem Hub, möglicherweise auch Maus/Tastatur, Beleuchtungssteuerung, Kühlungssteuerung oder interne Peripherie. Nicht deaktivieren, um die Latenz zu senken.</value>
+  </data>
+  <data name="LinkUsbHub" xml:space="preserve">
+    <value>USB-Hub (möglicherweise intern). USB-3-Hubs stellen auch einen USB-2-Begleiter bereit: 480 Mb/s allein beweisen keine langsame Verbindung. Der Hubname verrät keine nachgelagerten RGB-/Lüftergeräte.</value>
+  </data>
+  <data name="CheckPreviewReads" xml:space="preserve">
+    <value>Liest</value>
+  </data>
+  <data name="CheckPreviewRepair" xml:space="preserve">
+    <value>Reparatur führt aus</value>
+  </data>
+  <data name="CheckPreviewTooltip" xml:space="preserve">
+    <value>Anzeigen, was diese Prüfung liest und was die Reparatur ändert</value>
+  </data>
+  <data name="DisableUnused" xml:space="preserve">
+    <value>Ungenutzte deaktivieren</value>
+  </data>
+  <data name="DisableUnusedHint" xml:space="preserve">
+    <value>Findet Geräte, die dieser PC nicht verwendet, und deaktiviert die markierten mit einer einzigen Administratorabfrage. „Alle wieder aktivieren“ schaltet sie wieder ein.</value>
+  </data>
+  <data name="UnusedNone" xml:space="preserve">
+    <value>Keine ungenutzten Geräte gefunden: nichts zu deaktivieren.</value>
+  </data>
+  <data name="UnusedMessage" xml:space="preserve">
+    <value>Diese Geräte werden auf diesem PC nicht verwendet. Heben Sie die Markierung bei denen auf, die Sie behalten möchten. Sie lassen sich jederzeit mit „Alle wieder aktivieren“ wieder einschalten. Netzwerkkarten sind nicht markiert: Markieren Sie eine nur, wenn Sie sie nie verwenden (z. B. WLAN an einem Desktop-PC, der immer per Kabel verbunden ist).</value>
+  </data>
+  <data name="UnusedFailed" xml:space="preserve">
+    <value>Diese Geräte konnten nicht deaktiviert werden:
+{0}</value>
+  </data>
+  <data name="UnusedAlways" xml:space="preserve">
+    <value>auf einem normalen PC nie nötig</value>
+  </data>
+  <data name="UnusedTunnel" xml:space="preserve">
+    <value>alter IPv6-Tunnel, selten genutzt</value>
+  </data>
+  <data name="UnusedRemoteDesktop" xml:space="preserve">
+    <value>Remotedesktop ist ausgeschaltet</value>
+  </data>
+  <data name="UnusedVpn" xml:space="preserve">
+    <value>keine Windows-VPN- oder PPPoE-Verbindung eingerichtet</value>
+  </data>
+  <data name="UnusedNic" xml:space="preserve">
+    <value>Netzwerkkarte ohne Verbindung; eine andere Karte ist verbunden</value>
+  </data>
+  <data name="UnusedNicSlower" xml:space="preserve"><value>Verbunden, aber {0} ist schneller: Bei zwei aktiven Verbindungen leitet Windows Spiele eventuell über die langsamere.</value></data>
+  <data name="UnusedGpuAudio" xml:space="preserve"><value>HDMI-/DisplayPort-Audio der Grafikkarte, nicht Ihr Standardgerät für Wiedergabe oder Aufnahme. Behalten Sie es, wenn Sie die Monitorlautsprecher nutzen.</value></data>
+  <data name="UnusedOnboardAudio" xml:space="preserve"><value>Integrierte Soundkarte, nicht Ihr Standardgerät für Wiedergabe oder Aufnahme. Behalten Sie sie, wenn Sie etwas an die Audiobuchsen des PCs anschließen.</value></data>
+  <data name="TabDrivers" xml:space="preserve">
+    <value>Treiber</value>
+  </data>
+  <data name="DriversTitle" xml:space="preserve">
+    <value>Alte Treiberversionen</value>
+  </data>
+  <data name="DriversDescription" xml:space="preserve">
+    <value>Findet ältere Treiberpakete von Drittanbietern, die durch eine neuere Version ersetzt wurden und von keinem Gerät genutzt werden. Jedes Paket wird vor dem Entfernen durch Windows in eine Sicherung exportiert und kann unten wiederhergestellt werden. Verwendete Treiber sowie VPN-, VM- und Filtertreiber werden nie vorgeschlagen. Der Scan benötigt Administratorrechte.</value>
+  </data>
+  <data name="DriversScan" xml:space="preserve">
+    <value>Treiberspeicher scannen</value>
+  </data>
+  <data name="DriversScanning" xml:space="preserve">
+    <value>Treiberspeicher wird gelesen…</value>
+  </data>
+  <data name="DriversScanned" xml:space="preserve">
+    <value>{0} Drittanbieterpakete, {1} alte Versionen, die entfernt werden können.</value>
+  </data>
+  <data name="DriversNone" xml:space="preserve">
+    <value>{0} Drittanbieterpakete: keine alten Versionen zu entfernen.</value>
+  </data>
+  <data name="DriversRemove" xml:space="preserve">
+    <value>Alte Versionen entfernen</value>
+  </data>
+  <data name="DriversRemoveMessage" xml:space="preserve">
+    <value>Heben Sie die Markierung bei Paketen auf, die Sie behalten möchten. Jedes wird zuerst gesichert; Windows entfernt kein Paket, das ein Gerät noch verwendet.</value>
+  </data>
+  <data name="DriversRemoving" xml:space="preserve">
+    <value>Sichern und Entfernen…</value>
+  </data>
+  <data name="DriversRemoved" xml:space="preserve">
+    <value>{0} Pakete entfernt. Ihre Sicherungen sind unten aufgeführt.</value>
+  </data>
+  <data name="DriversFailed" xml:space="preserve">
+    <value>Diese Pakete wurden behalten:
+{0}</value>
+  </data>
+  <data name="DriversBackups" xml:space="preserve">
+    <value>Sicherungen entfernter Treiber</value>
+  </data>
+  <data name="DriversNoBackups" xml:space="preserve">
+    <value>Keine entfernten Treiber.</value>
+  </data>
+  <data name="DriversRestore" xml:space="preserve">
+    <value>Wiederherstellen</value>
+  </data>
+  <data name="DriversRestoreConfirm" xml:space="preserve">
+    <value>{0} wieder zum Windows-Treiberspeicher hinzufügen? Die Sicherung wird nach der Wiederherstellung gelöscht.</value>
+  </data>
+  <data name="DriversColumnProvider" xml:space="preserve">
+    <value>Anbieter</value>
+  </data>
+  <data name="DriversColumnVersion" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="DriversColumnNewer" xml:space="preserve">
+    <value>Neuere Version</value>
+  </data>
+  <data name="DriversColumnDate" xml:space="preserve">
+    <value>Datum</value>
+  </data>
+  <data name="UnusedVpnOtherUser" xml:space="preserve">
+    <value>keine VPN- oder PPPoE-Verbindung für Sie, aber ein anderer Benutzer hat eine ({0}): aktiviert lassen, wenn er sie nutzt</value>
+  </data>
+  <data name="UnusedVpnUnchecked" xml:space="preserve">
+    <value>keine VPN- oder PPPoE-Verbindung für Sie; die Verbindungen von {0} konnten nicht geprüft werden (starten Sie TweakHub als Administrator, um sie zu lesen)</value>
+  </data>
+  <data name="RemoveGhosts" xml:space="preserve">
+    <value>Geistergeräte entfernen</value>
+  </data>
+  <data name="RemoveGhostsHint" xml:space="preserve">
+    <value>Entfernt installierte, aber nicht mehr verbundene Geräte (als „nicht vorhanden“ angezeigt). Vorhandene Geräte werden nie angerührt.</value>
+  </data>
+  <data name="RemoveGhostsMessage" xml:space="preserve">
+    <value>{0} Geräte sind installiert, aber nicht verbunden. Die markierten werden aus Windows entfernt. Kürzlich genutzte Geräte sind standardmäßig ausgeblendet und werden ausgeblendet nie entfernt. Softwaregeräte (ROOT, SWD, SW, UMB, HTREE) werden aufgeführt, aber nicht markiert: Manche sind absichtlich versteckt und weiterhin nötig.
+
+Das Entfernen kann in TweakHub nicht rückgängig gemacht werden. Ein entferntes Gerät kommt erst zurück, wenn Windows es erneut erkennt, etwa beim erneuten Anschließen; seine Einstellungen (z. B. ein fester COM-Port oder Netzwerkeinstellungen) können verloren gehen.</value>
+  </data>
+  <data name="RemoveGhostsDone" xml:space="preserve">
+    <value>{0} von {1} Geräten entfernt.</value>
+  </data>
+  <data name="RemoveGhostsNotRemoved" xml:space="preserve">
+    <value>Nicht entfernt (wieder verbunden oder von Windows abgelehnt):
+{0}</value>
+  </data>
+  <data name="RemoveGhostsNone" xml:space="preserve">
+    <value>Kein Gerät ist installiert und getrennt.</value>
+  </data>
+  <data name="RemoveGhostsConfirm" xml:space="preserve">
+    <value>{0} Geräte aus Windows entfernen? Dies kann in TweakHub nicht rückgängig gemacht werden.</value>
+  </data>
+  <data name="GhostHideRecent" xml:space="preserve">
+    <value>Geräte ausblenden, die genutzt wurden in den letzten</value>
+  </data>
+  <data name="GhostHideRecentDays" xml:space="preserve">
+    <value>Tagen</value>
+  </data>
+  <data name="GhostLastUsedUnknown" xml:space="preserve">
+    <value>Unbekannt</value>
+  </data>
+  <data name="GhostLastUsedUnknownHint" xml:space="preserve">
+    <value>Windows hat für dieses Gerät kein Datum gespeichert</value>
+  </data>
+  <data name="GhostColumnDevice" xml:space="preserve">
+    <value>Gerät</value>
+  </data>
+  <data name="GhostColumnLastUsed" xml:space="preserve">
+    <value>Zuletzt genutzt</value>
+  </data>
+  <data name="GhostToday" xml:space="preserve">
+    <value>Heute</value>
+  </data>
+  <data name="GhostYesterday" xml:space="preserve">
+    <value>Gestern</value>
+  </data>
+  <data name="GhostDaysAgo" xml:space="preserve">
+    <value>vor {0} Tagen</value>
+  </data>
+  <data name="GhostSelected" xml:space="preserve">
+    <value>{0} von {1} ausgewählt</value>
+  </data>
+  <data name="GhostRemoveButton" xml:space="preserve">
+    <value>{0} entfernen</value>
+  </data>
+  <data name="GhostUnnamed" xml:space="preserve">
+    <value>Unbenanntes Gerät</value>
+  </data>
+  <data name="GhostSelectAll" xml:space="preserve">
+    <value>Alle auswählen</value>
+  </data>
+  <data name="GhostSelectNone" xml:space="preserve">
+    <value>Keine auswählen</value>
+  </data>
+  <data name="GhostColumnInstalled" xml:space="preserve">
+    <value>Installiert</value>
+  </data>
+  <data name="MissingDrivers" xml:space="preserve"><value>Fehlende Treiber</value></data>
+  <data name="DriverOemHint" xml:space="preserve"><value>Code 28 bedeutet, dass ein Treiber fehlt. Nutzen Sie für Firmware, BIOS und startkritische Treiber den Support für genau Ihr PC- oder Mainboard-Modell.</value></data>
+  <data name="SearchWindowsDrivers" xml:space="preserve"><value>Treiber bei Windows Update suchen</value></data>
+  <data name="WindowsCode" xml:space="preserve"><value>Windows-Code</value></data>
+  <data name="NoDeviceProblems" xml:space="preserve"><value>Keine Geräteprobleme gefunden.</value></data>
+  <data name="DriverSearchFound" xml:space="preserve"><value>Passende Kandidaten für das ausgewählte Gerät</value></data>
+  <data name="DriverSearchNone" xml:space="preserve"><value>Kein passender Kandidat zurückgegeben.</value></data>
+  <data name="DriverSearchUnavailable" xml:space="preserve"><value>Treibersuche nicht verfügbar</value></data>
+  <data name="DriverSearchPolicy" xml:space="preserve"><value>Zugriff durch Windows-Update-Richtlinie blockiert</value></data>
+  <data name="BoosterExternal" xml:space="preserve"><value>Offizielle Website öffnen? Dieses externe Produkt enthält Werbeangebote.</value></data>
+  <data name="DriverInventoryUnavailable" xml:space="preserve"><value>WinGet-Inventar nicht verfügbar.</value></data>
+  <data name="DriverInstallUnverified" xml:space="preserve"><value>Die Installation konnte nicht bestätigt werden.</value></data>
+  <data name="DriverOpenManually" xml:space="preserve"><value>Öffnen Sie {0} über das Startmenü oder seinen Installationsordner. Kein eindeutig registrierter Starter gefunden.</value></data>
+  <data name="UsbTopologyTitle" xml:space="preserve"><value>USB-Topologie</value></data>
+  <data name="UsbExport" xml:space="preserve"><value>USB-Diagnose exportieren</value></data>
+  <data name="UsbControllerCountLabel" xml:space="preserve"><value>Windows-USB-Controller</value></data>
+  <data name="UsbTopologySummary" xml:space="preserve"><value>Jedes Kästchen ist ein Anschluss: Seine USB-2- und USB-3-Hälften werden zusammengefasst, wenn der Hubtreiber sie meldet. Die Anbindung an CPU oder Chipsatz wird aus PCI-Gerätedaten abgeleitet; Positionen sind so, wie das Mainboard sie angibt.</value></data>
+  <data name="UsbSelectionHint" xml:space="preserve"><value>Wählen Sie ein Gerät, um ausgehandelte Geschwindigkeit und Verbindungsstatus zu sehen.</value></data>
+  <data name="CompanionPorts" xml:space="preserve"><value>Anschlüsse {0} + {1}</value></data>
+  <data name="UsbDeclaredLocation" xml:space="preserve"><value>Vom Mainboard angegebene Position: {0}</value></data>
+  <data name="UsbPortInternal" xml:space="preserve"><value>Interner Anschluss (nicht vom Benutzer nutzbar)</value></data>
+  <data name="UsbTypeC" xml:space="preserve"><value>USB-C-Anschluss</value></data>
+  <data name="UsbPanelBack" xml:space="preserve"><value>hinten</value></data>
+  <data name="UsbPanelFront" xml:space="preserve"><value>vorne</value></data>
+  <data name="UsbPanelTop" xml:space="preserve"><value>oben</value></data>
+  <data name="UsbPanelBottom" xml:space="preserve"><value>unten</value></data>
+  <data name="UsbPanelLeft" xml:space="preserve"><value>links</value></data>
+  <data name="UsbPanelRight" xml:space="preserve"><value>rechts</value></data>
+  <data name="UsbDeclaredPolling" xml:space="preserve"><value>Angegebene Abfragerate: {0} Hz (Intervall {1} µs, aus den Gerätedeskriptoren, nicht gemessen)</value></data>
+  <data name="UsbAudioVideo" xml:space="preserve"><value>Audio-/Videogerät (laut seinen Windows-Geräteklassen)</value></data>
+  <data name="UsbMaxPower" xml:space="preserve"><value>Angeforderter Maximalstrom: {0} mA (vom Gerät angegeben, nicht sein Verbrauch)</value></data>
+  <data name="UsbRecommended" xml:space="preserve"><value>Empfohlen</value></data>
+  <data name="UsbRecommendedReason" xml:space="preserve"><value>Empfohlener freier Anschluss. {0}; {1} Audio-/Videogeräte am selben Controller. Die Verbindung ist abgeleitet: Es wird kein Latenzgewinn versprochen.</value></data>
+  <data name="UsbTreeView" xml:space="preserve"><value>Baumansicht</value></data>
+  <data name="UsbAllPorts" xml:space="preserve"><value>Alle Anschlüsse anzeigen</value></data>
+  <data name="UsbBehindHub" xml:space="preserve"><value>Hinter einem Hub</value></data>
+  <data name="UsbInferredShort" xml:space="preserve"><value>{0} (abgeleitet)</value></data>
+  <data name="UsbInternalShort" xml:space="preserve"><value>Intern</value></data>
+  <data name="UsbLocationShort" xml:space="preserve"><value>{0} (angegeben)</value></data>
+  <data name="UsbPollingShort" xml:space="preserve"><value>{0} Hz angegeben</value></data>
+  <data name="UsbAudioVideoShort" xml:space="preserve"><value>Audio/Video</value></data>
+  <data name="UsbMaxPowerShort" xml:space="preserve"><value>max. {0} mA</value></data>
+  <data name="UsbHighlightRecommended" xml:space="preserve"><value>Empfohlenen Anschluss hervorheben</value></data>
+  <data name="LogicalPort" xml:space="preserve"><value>Logischer Anschluss {0}</value></data>
+  <data name="EmptyPort" xml:space="preserve"><value>Leer</value></data>
+  <data name="UnknownUsbPath" xml:space="preserve"><value>Übergeordnetes Gerät nicht verfügbar</value></data>
+  <data name="UsbInferredAttachment" xml:space="preserve"><value>{0} (aus PCI-Gerätedaten abgeleitet)</value></data>
+  <data name="UsbIdentify" xml:space="preserve"><value>Anschluss identifizieren</value></data>
+  <data name="UsbCancelIdentify" xml:space="preserve"><value>Identifizierung abbrechen</value></data>
+  <data name="UsbConnectorName" xml:space="preserve"><value>Name des Anschlusses</value></data>
+  <data name="UsbConfirmConnector" xml:space="preserve"><value>Anschluss bestätigen</value></data>
+  <data name="UsbForgetConnector" xml:space="preserve"><value>Namen entfernen</value></data>
+  <data name="UsbMappingHint" xml:space="preserve"><value>Identifizieren Sie einen physischen Anschluss oder wählen Sie einen bereits verfolgten logischen Anschluss. USB 2 und USB 3 können getrennte logische Anschlüsse haben.</value></data>
+  <data name="UsbConnectOne" xml:space="preserve"><value>Stecken Sie ein Gerät in den Anschluss und warten Sie auf den Scan oder klicken Sie auf „Scannen“. Haben sich mehrere Anschlüsse geändert, ziehen Sie das Testgerät ab und beginnen Sie erneut.</value></data>
+  <data name="UsbConnectorDetected" xml:space="preserve"><value>Erkannt: {0} · {1}. Benennen Sie den physischen Anschluss, um ihn zu bestätigen.</value></data>
+  <data name="UsbConnectorNameRequired" xml:space="preserve"><value>Geben Sie einen Namen für den Anschluss ein.</value></data>
+  <data name="UsbConnectorConfirmed" xml:space="preserve"><value>Anschluss auf diesem PC gespeichert.</value></data>
+  <data name="UsbConnectorForgotten" xml:space="preserve"><value>Anschlussname entfernt.</value></data>
+  <data name="UsbPortError" xml:space="preserve"><value>Verbindungsfehler</value></data>
+  <data name="DriverProblemsTab" xml:space="preserve"><value>Geräteprobleme</value></data>
+  <data name="DriverStoreTab" xml:space="preserve"><value>Treiberspeicher</value></data>
+  <data name="DriverHardwareIds" xml:space="preserve"><value>Hardware-IDs</value></data>
+  <data name="DriverStatusColumn" xml:space="preserve"><value>Status</value></data>
+  <data name="DriverOpenTool" xml:space="preserve"><value>Öffnen</value></data>
+  <data name="DriverInstallAndOpen" xml:space="preserve"><value>Installieren und öffnen</value></data>
+  <data name="PresetStandard" xml:space="preserve"><value>Standard</value></data>
+  <data name="PresetGaming" xml:space="preserve"><value>Gaming</value></data>
+  <data name="PresetLabel" xml:space="preserve"><value>Vorgabe zum Deaktivieren</value></data>
+  <data name="PresetHint" xml:space="preserve"><value>„Standard“ empfiehlt nur eindeutig ungenutzte Geräte. „Gaming“ empfiehlt zusätzlich Netzwerkkarten ohne Kabel und Audiofunktionen, die Sie nicht nutzen.</value></data>
+  <data name="UndoLast" xml:space="preserve"><value>Letztes Deaktivieren rückgängig</value></data>
+  <data name="UndoLastHint" xml:space="preserve"><value>Schaltet wieder ein, was der letzte Lauf von „Ungenutzte deaktivieren“ abgeschaltet hat, auch wenn er auf halbem Weg oder vor einem Neustart abgebrochen ist.</value></data>
+  <data name="UndoLastConfirm" xml:space="preserve"><value>Die beim letzten Lauf deaktivierten Geräte wieder aktivieren?</value></data>
+  <data name="PlanExcludedState" xml:space="preserve"><value>Nicht funktionsfähig.</value></data>
+  <data name="PlanExcludedAvoid" xml:space="preserve"><value>Deaktivieren wird nicht empfohlen.</value></data>
+  <data name="PlanExcludedClass" xml:space="preserve"><value>Zentrale Geräteklasse: wird nie angeboten.</value></data>
+  <data name="PlanExcludedProtected" xml:space="preserve"><value>Speicher, Eingabe, die Netzwerkverbindung oder das gewählte Audio hängen davon ab.</value></data>
+  <data name="CautionRemoteSession" xml:space="preserve"><value>Sie sind in einer Remotedesktopsitzung: Das Deaktivieren kann sie trennen.</value></data>
+  <data name="CautionNicBound" xml:space="preserve"><value>Ein virtueller Switch oder eine Brücke nutzt diese Karte (Hyper-V, virtuelle Maschinen).</value></data>
+  <data name="CautionCable" xml:space="preserve"><value>Ein später eingestecktes Kabel funktioniert erst, wenn Sie die Karte wieder aktivieren.</value></data>
+  <data name="PlanExcludedAudioDefault" xml:space="preserve"><value>Ein aktiver Windows-Standard verwendet dieses Audiogerät. Ändern Sie den Standard in den Windows-Soundeinstellungen, damit das Gerät infrage kommt.</value></data>
+  <data name="OpenSoundSettings" xml:space="preserve"><value>Windows-Soundeinstellungen öffnen</value></data>
+  <data name="SoundEnhancementsHint" xml:space="preserve"><value>Um Audioverbesserungen abzuschalten, sofern vorhanden, wählen Sie Ihre Ausgabe oder Ihr Mikrofon in den Windows-Soundeinstellungen. Das kann Echounterdrückung und Rauschunterdrückung beeinflussen.</value></data>
+  <data name="AudioPairTitle" xml:space="preserve"><value>Audio, das Sie behalten</value></data>
+  <data name="AudioPairMessage" xml:space="preserve"><value>Wählen Sie das Wiedergabegerät und das Mikrofon, die Sie verwenden. Audiofunktionen, die keinem von beiden dienen, können dann deaktiviert werden.</value></data>
+  <data name="AudioPairOutput" xml:space="preserve"><value>Wiedergabe</value></data>
+  <data name="AudioPairMic" xml:space="preserve"><value>Aufnahme</value></data>
+  <data name="AudioPairNone" xml:space="preserve"><value>keine</value></data>
+  <data name="AudioPairUnknown" xml:space="preserve"><value>Windows konnte die Audiogeräte nicht melden, daher wird keine Audiofunktion angerührt.</value></data>
+  <data name="AudioPairConfirm" xml:space="preserve"><value>Bestätigen</value></data>
+  <data name="AudioPairSkip" xml:space="preserve"><value>Audio überspringen</value></data>
+  <data name="BusIntegrated" xml:space="preserve"><value>Integriert</value></data>
+  <data name="UnusedHeader" xml:space="preserve"><value>Vorgabe {0} · Wiedergabe: {1} · Aufnahme: {2}</value></data>
+  <data name="UnusedAudioSkipped" xml:space="preserve"><value>Audio übersprungen: Keine Audiofunktion wird angerührt.</value></data>
+  <data name="UnusedRecommended" xml:space="preserve"><value>Empfohlen ({0})</value></data>
+  <data name="UnusedReview" xml:space="preserve"><value>Zu prüfen ({0})</value></data>
+  <data name="UnusedChangeAudio" xml:space="preserve"><value>Audio ändern</value></data>
+  <data name="UnusedDisableSelected" xml:space="preserve"><value>Ausgewählte deaktivieren ({0})</value></data>
+  <data name="OutcomeChanged" xml:space="preserve"><value>Fertig ({0}):</value></data>
+  <data name="OutcomeRestart" xml:space="preserve"><value>Fertig, Neustart nötig ({0}):</value></data>
+  <data name="OutcomeSkipped" xml:space="preserve"><value>Übersprungen ({0}):</value></data>
+  <data name="OutcomeFailed" xml:space="preserve"><value>Fehlgeschlagen ({0}):</value></data>
+  <data name="OutcomeInterrupted" xml:space="preserve"><value>Nicht erreicht, Zustand unbekannt ({0}):</value></data>
+  <data name="OutcomePending" xml:space="preserve"><value>Wird wiederholt, sobald das Gerät zurück ist ({0}):</value></data>
+  <data name="OutcomeAlready" xml:space="preserve"><value>bereits deaktiviert</value></data>
+  <data name="OutcomeStateChanged" xml:space="preserve"><value>Zustand hat sich seit der Vorschau geändert</value></data>
+  <data name="OperationNotRun" xml:space="preserve"><value>Nichts wurde geändert: {0}</value></data>
+  <data name="RestartNotice" xml:space="preserve"><value>Starten Sie Windows neu, um die Änderung abzuschließen für: {0}</value></data>
+  <data name="VerifyOk" xml:space="preserve"><value>Nach dem Neustart ist die letzte Geräteänderung wirksam.</value></data>
+  <data name="VerifyBad" xml:space="preserve"><value>Nach dem Neustart sind diese Geräte nicht wie erwartet: {0}</value></data>
+  <data name="CheckDiagnosticServices" xml:space="preserve"><value>Diagnosedienste</value></data>
+  <data name="CheckDiagnosticServicesExplain" xml:space="preserve"><value>Deaktivierte Diagnosedienste können Windows daran hindern, Geräte- oder Netzwerkprobleme zu beheben.</value></data>
+  <data name="CheckSystemEventLogging" xml:space="preserve"><value>Systemereignisprotokollierung</value></data>
+  <data name="CheckSystemEventLoggingExplain" xml:space="preserve"><value>Deaktivierte Ereignisprotokollsitzungen können Lücken in den Aufzeichnungen hinterlassen, mit denen Fehler diagnostiziert oder Vorfälle untersucht werden.</value></data>
+  <data name="InventoryStorage" xml:space="preserve"><value>Systemlaufwerk</value></data>
+  <data name="InventoryGraphics" xml:space="preserve"><value>Grafik</value></data>
+  <data name="InventoryApps" xml:space="preserve"><value>Windows-Apps</value></data>
+  <data name="InventoryRefresh" xml:space="preserve"><value>Scannen</value></data>
+  <data name="InventoryCompress" xml:space="preserve"><value>Windows komprimieren</value></data>
+  <data name="InventoryDecompress" xml:space="preserve"><value>Windows dekomprimieren</value></data>
+  <data name="InventoryProvisioned" xml:space="preserve"><value>Für neue Benutzer bereitgestellte Apps</value></data>
+  <data name="InventorySelectedApp" xml:space="preserve"><value>Einstellungen der ausgewählten App öffnen</value></data>
+  <data name="InventoryCurrentUser" xml:space="preserve"><value>Apps des aktuellen Benutzers</value></data>
+  <data name="InventoryReport" xml:space="preserve"><value>Scanergebnisse</value></data>
+  <data name="InventoryStorageDescription" xml:space="preserve"><value>Prüft CompactOS, freien Speicherplatz, TRIM-Benachrichtigungen und reservierten Speicher auf dem Windows-Laufwerk. Der vollständige Scan benötigt Administratorzugriff.</value></data>
+  <data name="InventoryGraphicsDescription" xml:space="preserve"><value>Zeigt die von Windows erkannten Grafikadapter. Wählen Sie in den Grafikeinstellungen eine App, um ihre GPU festzulegen oder die Optimierungen für Fenstermodus anzupassen.</value></data>
+  <data name="InventoryAppsDescription" xml:space="preserve"><value>Verwalten Sie Paket-Apps für Ihr Konto. Halten Sie Strg oder Umschalt gedrückt, um mehrere unterstützte Apps auszuwählen. Bereitgestellte Apps werden getrennt angezeigt.</value></data>
+  <data name="InventoryGraphicsSettings" xml:space="preserve"><value>Windows-Grafikeinstellungen öffnen</value></data>
+  <data name="InventoryAppsSettings" xml:space="preserve"><value>Installierte Apps öffnen</value></data>
+  <data name="InventoryProvisionedHint" xml:space="preserve"><value>Klicken Sie auf die Schaltfläche oben, um die für neue Konten bereitgestellten Pakete zu scannen. Dieser Scan benötigt Administratorzugriff.</value></data>
+  <data name="InventoryEmpty" xml:space="preserve"><value>Keine Elemente gefunden.</value></data>
+  <data name="InventoryDiskSpace" xml:space="preserve"><value>{0}  ·  {1:N1} GiB frei von {2:N1} GiB</value></data>
+  <data name="InventoryTrim" xml:space="preserve"><value>Richtlinie für TRIM-Benachrichtigungen</value></data>
+  <data name="InventoryReserved" xml:space="preserve"><value>Reservierter Speicher</value></data>
+  <data name="InventoryCompressConfirm" xml:space="preserve"><value>CompactOS einschalten, um durch Komprimieren der Windows-Systemdateien Platz zu sparen. Der Vorgang kann dauern.</value></data>
+  <data name="InventoryDecompressConfirm" xml:space="preserve"><value>CompactOS ausschalten, um die Windows-Systemdateien zu dekomprimieren. Stellen Sie sicher, dass das Systemlaufwerk genug freien Platz hat.</value></data>
+  <data name="InventoryAppProtected" xml:space="preserve"><value>Geschützt</value></data>
+  <data name="InventoryAppScope" xml:space="preserve"><value>Die Deinstallation in den Windows-Einstellungen betrifft dieses Konto. Die Neuinstallation hängt von der Paketquelle ab, etwa dem Microsoft Store oder Ihrer Organisation.</value></data>
+  <data name="InventoryLoading" xml:space="preserve"><value>Windows-Konfiguration wird gelesen…</value></data>
+  <data name="InventoryAppReady" xml:space="preserve"><value>Entfernen möglich</value></data>
+  <data name="InventoryAppUseSettings" xml:space="preserve"><value>In den Windows-Einstellungen verwalten</value></data>
+  <data name="InventoryAppLocalAvailable" xml:space="preserve"><value>Nicht installiert · Lokale Wiederherstellung verfügbar</value></data>
+  <data name="InventoryAppStoreAvailable" xml:space="preserve"><value>Nicht installiert · Siehe Microsoft Store</value></data>
+  <data name="InventoryAppRemove" xml:space="preserve"><value>Ausgewählte Apps entfernen</value></data>
+  <data name="InventoryAppRemoveConfirm" xml:space="preserve"><value>Diese Apps von {0} entfernen? Lokale App-Daten können verloren gehen.
+
+{1}</value></data>
+  <data name="InventoryAppRestore" xml:space="preserve"><value>Lokale App wiederherstellen</value></data>
+  <data name="InventoryAppStore" xml:space="preserve"><value>Im Microsoft Store öffnen</value></data>
+  <data name="InventoryAppRemoved" xml:space="preserve"><value>Entfernt</value></data>
+  <data name="InventoryAppRestored" xml:space="preserve"><value>Wiederhergestellt</value></data>
+  <data name="InventoryAppNotCompleted" xml:space="preserve"><value>Die Änderung konnte nicht abgeschlossen werden</value></data>
+  <data name="InventoryAppImpactNews" xml:space="preserve"><value>Sie verlieren den Zugriff auf die App MSN Nachrichten und ihre Feeds.</value></data>
+  <data name="InventoryAppImpactWeather" xml:space="preserve"><value>Sie verlieren die Wettervorhersagen und gespeicherten Orte der App MSN Wetter.</value></data>
+  <data name="InventoryAppImpactSolitaire" xml:space="preserve"><value>Sie verlieren den Zugriff auf die Spiele und Herausforderungen dieser Sammlung.</value></data>
+  <data name="InventoryAppImpactFeedback" xml:space="preserve"><value>Sie verlieren die App zum Senden und Verfolgen von Windows-Feedback.</value></data>
+  <data name="InventoryAppReinstallHint" xml:space="preserve"><value>Sie können diese Apps über die App-Liste in TweakHub aus dem Microsoft Store neu installieren.</value></data>
+</root>

@@ -1,0 +1,101 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="DisablePowerThrottlingName" xml:space="preserve"><value>Genel Güç Kısıtlamasını devre dışı bırak</value></data>
+  <data name="DisablePowerThrottlingDescription" xml:space="preserve"><value>Arka plan uygulamaları için Windows Güç Kısıtlamasını kapatır. Güç planının en düşük CPU durumundan ayrıdır; termal korumayı devre dışı bırakmaz. İsteğe bağlıdır, otomatik olarak önerilmez: güç tüketimini ve sıcaklıkları artırabilir, oyun kazancı garanti edilmez. Yeniden başlatma gerekir. Geri yükle özgün kayıt defteri değerini geri getirir.</value></data>
+  <data name="DisableHibernationName" xml:space="preserve"><value>Hazırda bekletmeyi devre dışı bırak</value></data>
+  <data name="DisableHibernationDescription" xml:space="preserve"><value>Disk alanı açmak için powercfg ile hazırda bekletme dosyasını kaldırır; FPS'yi artırmaz. Hızlı Başlangıç ve karma uyku da kullanılamaz olur. Geri yükleme için özgün hazırda bekletme türü ve boyutu kaydedilir. Yönetici hakları gerekir. Değişiklikler taşınabilir uygulama kapatıldıktan sonra da sürer: geri alma bilgisini korumak için Data klasörünü saklayın.</value></data>
+  <data name="HibernationUnavailable" xml:space="preserve"><value>Hazırda bekletme TweakHub yedeği olmadan zaten devre dışı veya özgün türü/boyutu güvenle okunamıyor. Windows güç ayarlarını kullanın; tahmine dayalı hiçbir yapılandırma yazılmaz.</value></data>
+  <data name="ServicesTitle" xml:space="preserve"><value>İsteğe bağlı hizmetler</value></data>
+  <data name="ServicesDescription" xml:space="preserve"><value>Yalnızca özelliklerini kullanmadığınız hizmetleri değiştirin. El ile, istek üzerine/tetiklemeyle başlatmaya izin verir; Devre dışı bunu engeller. Hiçbir şey otomatik seçilmez veya değiştirilmez. SysMain ve telemetri mevcut ayarlarını kullanır; hata bildirimi tanılama için korunur. Genel FPS vaadi yoktur.</value></data>
+  <data name="ServicesNoStop" xml:space="preserve"><value>Yalnızca başlangıç yapılandırması: çalışan hizmetler durdurulmaz, bağımlılıklar ve tetikleyiciler korunur. Etkiler için Windows'u yeniden başlatmak gerekebilir. Özgün yapılandırmayı geri yüklemek için bu kopyanın Data klasörünü saklayın.</value></data>
+  <data name="ServiceConfirm" xml:space="preserve"><value>{0} için başlangıç yapılandırması {2} olarak değiştirilsin mi?
+
+{1}
+
+Yönetici hakları gerekir. Bu, hizmeti şimdi durdurmaz. Değişiklikler uygulanmadan önce yedek kaydedilir; geri yükleme için saklayın.</value></data>
+  <data name="ServiceFailed" xml:space="preserve"><value>Hizmet yapılandırması doğrulanamadı. Hiçbir yedek atılmadı. Yenileyin, ardından gerekirse özgün yapılandırmayı geri yükleyin.</value></data>
+  <data name="ServiceManagedElsewhere" xml:space="preserve"><value>Bu hizmetin TweakHub'ın başka bir bölümünde yedeği var. Çakışan yedeklerden kaçınmak için önce o bölümden geri yükleyin.</value></data>
+  <data name="ServiceSysMain" xml:space="preserve"><value>Uygulama ön yükleme ve önbelleğe alma. SSD bu hizmeti işe yaramaz hale getirmez. Belirli bir sorunu teşhis etmiyorsanız etkin bırakın; isteğe bağlı ayarı Kayıt Defteri Ayarları'nda zaten var.</value></data>
+  <data name="ServiceMapsBroker" xml:space="preserve"><value>İndirilen/çevrim dışı haritalar. Yalnızca kullanmıyorsanız değiştirmeyi düşünün. Durdurulmuş bir hizmet zaten CPU tüketmez.</value></data>
+  <data name="ServiceRetailDemo" xml:space="preserve"><value>Teşhir bilgisayarları için mağaza gösterim modu. Kişisel bilgisayarda genellikle gereksizdir; mağaza gösterim makinesinde değiştirmeyin.</value></data>
+  <data name="ServiceDiagTrack" xml:space="preserve"><value>Bağlı kullanıcı deneyimleri ve telemetri. Telemetri ayarı zaten kapsıyor; değiştirmek tanılama verilerini azaltabilir. Burada yinelenen denetim yok.</value></data>
+  <data name="Servicedmwappushservice" xml:space="preserve"><value>Aygıt yönetimi için WAP push yönlendirmesi, yalnızca telemetri değil. Kuruluş/MDM tarafından yönetilen aygıtlarda etkin bırakın. Devre dışı bırakmak yönetim iletilerini kesebilir.</value></data>
+  <data name="ServiceWbioSrvc" xml:space="preserve"><value>Windows biyometrisi. Parmak izi veya yüz tanıma kullanıyorsanız devre dışı bırakmayın; bu oturum açma özellikleri çalışmayabilir.</value></data>
+  <data name="ServiceWerSvc" xml:space="preserve"><value>Windows Hata Bildirimi çökme tanılamasını destekler. Korunur, performans ayarı olarak sunulmaz.</value></data>
+  <data name="ServicePcaSvc" xml:space="preserve"><value>Program Uyumluluk Yardımcısı. Eski uygulama ve yükleyicilere yardımcı olabilir; devre dışı bırakmak uyumluluk desteğini kaldırabilir.</value></data>
+  <data name="Missing" xml:space="preserve"><value>Yüklü değil</value></data>
+  <data name="DelayedAuto" xml:space="preserve"><value>Otomatik (gecikmeli)</value></data>
+  <data name="Automatic" xml:space="preserve"><value>Otomatik</value></data>
+  <data name="Manual" xml:space="preserve"><value>El ile</value></data>
+  <data name="Disabled" xml:space="preserve"><value>Devre dışı</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Bilinmiyor</value></data>
+  <data name="TronDescription" xml:space="preserve"><value>Gelişmiş üçüncü taraf temizlik ve dezenfeksiyon; salt okunur tarama değildir. Yayıncının tam paketini indirin, SHA-256'yı doğrulayın, ardından yalnızca açık onayla ayıklayıp çalıştırın. Dosya/uygulama silebilir ve Windows'u değiştirebilir; TweakHub tüm işlemlerini geri alamaz. Saatler ayırın ve önce kendi yedeğinizi alın.</value></data>
+  <data name="TronDownload" xml:space="preserve"><value>1. Paketi indir</value></data>
+  <data name="TronExtract" xml:space="preserve"><value>2. Doğrulanmış paketi ayıkla</value></data>
+  <data name="TronRun" xml:space="preserve"><value>3. Tron'u çalıştır</value></data>
+  <data name="TronSource" xml:space="preserve"><value>Resmî belgeler</value></data>
+  <data name="TronDownloadConfirm" xml:space="preserve"><value>Kendiliğinden açılan tam Tron paketi (yüzlerce MB) bmrf.org adresinden bu kopyanın Data/Tools/Tron klasörüne indirilsin mi? Boyut ve SHA-256, yayıncının HTTPS bildirimiyle karşılaştırılır. Bu bir bütünlük denetimidir, bağımsız sertifikasyon değildir. Bu adımda indirilen hiçbir kod çalışmaz.</value></data>
+  <data name="TronExtractConfirm" xml:space="preserve"><value>Bu işlem, doğrulanmış yayıncı arşivini ek yükseltme istemeden açar (TweakHub'ın mevcut ayrıcalıklarını devralır). Daha eski ayıklanmış kopya değiştirilir; içindeki yerel değişiklikler kaybolur. Paket ve ayıklanan dosyalar başlatılmadan önce denetlenir. Tron temizliği bu adımda başlatılmaz.</value></data>
+  <data name="TronRunConfirm" xml:space="preserve"><value>Dosyalarınızı yedeklediniz ve bekleyen Windows güncellemelerini tamamlamak için yeniden başlattınız mı? Tron yazılım/dosya kaldırabilir, ayarları değiştirebilir ve saatlerce çalışabilir; kesinti Windows'u kısmen değiştirilmiş bırakabilir. Derlemenizle uyumluluk garanti edilmez: Tron'un işletim sistemi denetimlerini geçersiz kılmayın.
+
+Kendi sorumluluk reddiyle görünür bir konsolda yükseltilmiş olarak başlatılır. -p -spr -m -sor -se -scs bağımsız değişkenleri güç ayarlarını, sayfalama dosyası yapılandırmasını, varsayılan uygulamaları, OneDrive'ı ve olay günlüklerini korur, özel betikleri atlar. Diğer temizlik/onarım işlemleri yine de çalışır. Otomatik EULA kabulü, yeniden başlatma, e-posta veya günlük yükleme etkin değildir. TweakHub yedekleri Tron'u geri alamaz. Devam edilsin mi?</value></data>
+  <data name="TronReady" xml:space="preserve"><value>Ayıklanan dosyalar doğrulandı. Tron'u çalıştırmadan önce belgeleri inceleyin.</value></data>
+  <data name="TronStarted" xml:space="preserve"><value>Tron ayrı bir yükseltilmiş konsolda başlatıldı. İstemlerini izleyin. TweakHub'ı kapatmak onu durdurmaz; bu, temizliğin başarılı olduğuna dair bir rapor değildir.</value></data>
+  <data name="Working" xml:space="preserve"><value>Çalışıyor… lütfen bekleyin.</value></data>
+  <data name="AffinityTitle" xml:space="preserve"><value>Benzeşim</value></data>
+  <data name="AffinityDescription" xml:space="preserve"><value>PCI aygıt kesmelerini uygulama işlemlerine değil, mantıksal CPU'lara atayın. USB/HID aygıtları normalde ana denetleyicilerinin kesmelerini paylaşır. Aynı çekirdek CPU etiketleri SMT kardeşlerini gösterir. Sürücüler ilkeyi yok sayabilir; yanlış ayarlar gecikmeye veya kararlılığa zarar verebilir. Yeniden başlatma gerekir, otomatik optimizasyon yoktur.</value></data>
+  <data name="AutomaticAffinity" xml:space="preserve"><value>Windows otomatik yerleşimi</value></data>
+  <data name="AffinityHint" xml:space="preserve"><value>Bir veya daha fazla mantıksal CPU seçin ya da Windows otomatik yerleşimini seçin. Fiziksel çekirdek etiketleri SMT kardeşlerini gruplar. Özgünü geri yükle yalnızca benzeşimi etkiler, MSI veya önceliği değil.</value></data>
+  <data name="AffinityUnsupported" xml:space="preserve"><value>El ile benzeşim kullanılamıyor: topoloji okunamadı veya bu bilgisayar birden fazla işlemci grubu kullanıyor. 64 bitlik maske tahmin edilmez veya kısaltılmaz. Otomatik yerleşim ve mevcut yedeği geri yükleme kullanılabilir.</value></data>
+  <data name="AffinitySelectionRequired" xml:space="preserve"><value>En az bir desteklenen CPU seçin veya Windows otomatik yerleşimini kullanın.</value></data>
+  <data name="CpuLabel" xml:space="preserve"><value>CPU {0} · Çekirdek {1}</value></data>
+  <data name="NoAutoSleepName" xml:space="preserve"><value>Fişe takılıyken asla otomatik uyuma</value></data>
+  <data name="NoAutoSleepDescription" xml:space="preserve"><value>Windows güç ilkelerini (Grup İlkesi → Güç Yönetimi) ayarlar; böylece fişe takılıyken bilgisayar kendiliğinden asla uyku veya hazırda bekletmeye geçmez, karma uyku kapalıdır, diskler durmaz ve Enerji Tasarrufu otomatik açılmaz ya da zorla açık kalmaz. Tüm güç planlarına uygulanır; pilde hiçbir şey değişmez. Bilgisayarı yine el ile uyutabilirsiniz. Değerler doğrudan kayıt defterine yazıldığından Grup İlkesi düzenleyicisi "Yapılandırılmadı" göstermeye devam eder. Geri yükle özgün değerleri geri getirir. Yeniden başlatma gerekir.</value></data>
+  <data name="DisableSleepName" xml:space="preserve"><value>Fişe takılıyken uykuyu tamamen kapat</value></data>
+  <data name="DisableSleepDescription" xml:space="preserve"><value>Fişe takılıyken Windows artık beklemeye (S1–S3) izin vermez, uyku tuşu hiçbir şey yapmaz ve Uyku, Başlat güç menüsünden gizlenir. Yalnızca bu bilgisayarı hiç uyutmuyorsanız kullanın. İsteğe bağlıdır, otomatik olarak önerilmez. Modern Bekleme'li bilgisayarlar S1–S3 kullanmaz ve kendi uykularını korur. Geri yükle özgün değerleri geri getirir. Yeniden başlatma gerekir.</value></data>
+  <data name="TronBlockedByAntivirus" xml:space="preserve"><value>Microsoft Defender (veya virüsten koruma yazılımınız) Tron paketini istenmeyebilecek yazılım olarak engelleyip kaldırdı. TweakHub asla virüsten koruma istisnası eklemez. Tron'a güveniyorsanız bu kopyanın Data\Tools\Tron klasörü ve C:\ProgramData\TweakHub-Tron-* için istisnaları kendiniz ekleyin, sonra yeniden deneyin.</value></data>
+  <data name="LayoutButton" xml:space="preserve"><value>Role göre önerilen düzen</value></data>
+  <data name="LayoutTitle" xml:space="preserve"><value>Önerilen kesme düzeni</value></data>
+  <data name="LayoutIntro" xml:space="preserve"><value>Grafik, USB, ağ ve ses için çekirdek 0 dışında, bu CPU'nun topolojisinden seçilen birer fiziksel çekirdek. Bu, ölçülmesi gereken önerilen bir düzendir: faydası kanıtlanmamıştır. Yalnızca benzeşim değişir; MSI ve öncelik olduğu gibi kalır. Dokunulmasını istemediğiniz aygıtların işaretini kaldırın.</value></data>
+  <data name="LayoutRoleGpu" xml:space="preserve"><value>Grafik</value></data>
+  <data name="LayoutRoleUsb" xml:space="preserve"><value>USB</value></data>
+  <data name="LayoutRoleNetwork" xml:space="preserve"><value>Ağ</value></data>
+  <data name="LayoutRoleAudio" xml:space="preserve"><value>Ses</value></data>
+  <data name="LayoutNoteHybrid" xml:space="preserve"><value>Hibrit CPU: yalnızca P çekirdekleri kullanılır.</value></data>
+  <data name="LayoutNoteCache" xml:space="preserve"><value>Birden fazla L3 önbelleği (CCD) olan CPU: aygıtlar 3D V-Cache olmayan CCD'ye veya önbellekler eşitse CPU 0 içermeyene gider.</value></data>
+  <data name="LayoutNoteShared" xml:space="preserve"><value>Bu CPU'da 6 veya daha az çekirdek var: ağ ve ses aynı çekirdeği paylaşır.</value></data>
+  <data name="LayoutRss" xml:space="preserve"><value>Ağ RSS değiştirilmez: başlangıcını taşımak Windows'un kuyrukları ve işlemcileri de değiştirmesine neden olur ve bunlar tam olarak geri yüklenemez.</value></data>
+  <data name="LayoutUnavailable" xml:space="preserve"><value>Bu bilgisayarda düzen önerilemez: birden fazla işlemci grubu, çok az çekirdek veya okunamayan topoloji.</value></data>
+  <data name="LayoutNothingToDo" xml:space="preserve"><value>Her aygıt zaten önerilen benzeşime sahip.</value></data>
+  <data name="LayoutReminder" xml:space="preserve"><value>Kapat ile değil Yeniden başlat ile yeniden başlatın (Hızlı Başlangıç eski durumu korur). Her ekran kartı sürücüsü güncellemesinden sonra yeniden denetleyin, bu değerler sıfırlanabilir. Yalnızca ortalama FPS'yi değil, %1 ve %0,1 düşük kare sürelerini karşılaştırın. Her aygıtın geri yükle düğmesi geri alır.</value></data>
+  <data name="LayoutChoice" xml:space="preserve"><value>{0}: CPU {1} – {2}</value></data>
+  <data name="LayoutGpuAudio" xml:space="preserve"><value>{0}: ekran kartının HDMI/DisplayPort sesi, taşınmadı (oyun sesi değil).</value></data>
+  <data name="LayoutAudioUnused" xml:space="preserve"><value>{0}: arkasında çalışan ses aygıtı yok (devre dışı veya eksik), taşınmadı.</value></data>
+  <data name="LayoutAudioUsb" xml:space="preserve"><value>Kullanımda yerleşik ses kartı yok: USB ses (kulaklıklar, DAC'ler, ses arayüzleri) takılı olduğu USB denetleyicisinin çekirdeğini izler.</value></data>
+  <data name="LayoutUsbController" xml:space="preserve"><value>USB {0}: {1}</value></data>
+  <data name="LayoutUsbMouse" xml:space="preserve"><value>Fare</value></data>
+  <data name="LayoutUsbKeyboard" xml:space="preserve"><value>Klavye</value></data>
+  <data name="LayoutUsbCamera" xml:space="preserve"><value>Kamera</value></data>
+  <data name="LayoutUsbAudio" xml:space="preserve"><value>ses: {0}</value></data>
+  <data name="LayoutUsbNothing" xml:space="preserve"><value>fare, klavye, kamera veya varsayılan ses aygıtı yok</value></data>
+  <data name="LayoutUsbAudioShared" xml:space="preserve"><value>{0}, USB denetleyicisini fare veya klavyeyle paylaşıyor, bu yüzden USB çekirdeğinde kalıyor. Ona ayrı bir çekirdek vermek için fare ve klavye olmayan bir denetleyicinin bağlantı noktasına takın (yukarıdaki listeye bakın), sonra bu düzeni yeniden açın.</value></data>
+  <data name="LayoutFrontJack" xml:space="preserve"><value>{0}, kasanın ön panel girişine takılı: bu kablo kasanın içinden geçer ve sıklıkla parazit alır. Oyun için anakartın arkasındaki girişi kullanın.</value></data>
+  <data name="LayoutLoadTitle" xml:space="preserve"><value>Yük şimdi 2 saniye boyunca ölçüldü (oyun çalışırken farklıdır):</value></data>
+  <data name="LayoutLoadCpu" xml:space="preserve"><value>CPU {0}: %{1:0} meşgul, %{2:0.0} kesme ve DPC, saniyede {3:0} kesme</value></data>
+  <data name="LayoutLoadBusy" xml:space="preserve"><value>CPU {0} şu anda zaten %{1:0} meşgul: bir program onu kullanıyor. Uygulamadan önce Görev Yöneticisi'ni denetleyin.</value></data>
+  <data name="LayoutDisabled" xml:space="preserve"><value>{0}: devre dışı veya çalışmıyor, düzenin dışında bırakıldı.</value></data>
+  <data name="LayoutNetDisconnected" xml:space="preserve"><value>{0}: ağ bağlantısı yok, düzenin dışında bırakıldı.</value></data>
+  <data name="LayoutMsiChoice" xml:space="preserve"><value>{0} için MSI'yi aç (sürücüsü destekliyor, şu anda kapalı)</value></data>
+  <data name="LayoutStoragePinned" xml:space="preserve"><value>{0} yalnızca {1} ile bağlı: birden fazla kuyruğu olan depolama denetleyicileri Windows'un varsayılan dağılımıyla daha hızlıdır. Benzeşimini sıfırlamak için geri yükle düğmesini veya düzenleyiciyi kullanın.</value></data>
+  <data name="LayoutActive" xml:space="preserve"><value>Şu an etkin: {0}</value></data>
+  <data name="LayoutPendingRestart" xml:space="preserve"><value>Ayarlandı, ancak Windows yeniden başlatılana kadar eski çekirdekleri kullanıyor: {0}</value></data>
+  <data name="LayoutResetTitle" xml:space="preserve"><value>Kesme düzeni sıfırlandı</value></data>
+  <data name="LayoutResetMessage" xml:space="preserve"><value>Önerilen kesme benzeşimi bu aygıtlarda artık yok, genellikle bir sürücü güncellemesinden sonra olur:
+{0}
+
+Aygıtlar → Benzeşim'i açıp önerilen düzeni yeniden uygulayın.</value></data>
+</root>

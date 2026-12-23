@@ -1,0 +1,1777 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TabOverview" xml:space="preserve">
+    <value>Áttekintés</value>
+  </data>
+  <data name="TabDefender" xml:space="preserve">
+    <value>Microsoft Defender</value>
+  </data>
+  <data name="TabFileAnalysis" xml:space="preserve">
+    <value>Fájlelemzés</value>
+  </data>
+  <data name="TabTools" xml:space="preserve">
+    <value>Eszközök és források</value>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>Frissítés</value>
+  </data>
+  <data name="LoadFailed" xml:space="preserve">
+    <value>A biztonsági állapot nem olvasható: {0}</value>
+  </data>
+  <data name="ScoreTitle" xml:space="preserve">
+    <value>Biztonsági pontszám</value>
+  </data>
+  <data name="ScoreGood" xml:space="preserve">
+    <value>Jól védett</value>
+  </data>
+  <data name="ScoreFair" xml:space="preserve">
+    <value>Figyelmet igényel</value>
+  </data>
+  <data name="ScorePoor" xml:space="preserve">
+    <value>Veszélyben</value>
+  </data>
+  <data name="ScoreSummary" xml:space="preserve">
+    <value>{1} ellenőrzésből {0} sikeres</value>
+  </data>
+  <data name="ScoreHint" xml:space="preserve">
+    <value>Válassza ki a gyűrű egy szeletét az ellenőrzéshez ugráshoz.</value>
+  </data>
+  <data name="Fix" xml:space="preserve">
+    <value>Javítás</value>
+  </data>
+  <data name="OpenSettings" xml:space="preserve">
+    <value>Beállítások megnyitása</value>
+  </data>
+  <data name="OpenFailedTitle" xml:space="preserve">
+    <value>Nem sikerült megnyitni</value>
+  </data>
+  <data name="RequiresAdministrator" xml:space="preserve">
+    <value>Rendszergazdai jogosultság szükséges</value>
+  </data>
+  <data name="FixConfirmTitle" xml:space="preserve">
+    <value>Alkalmazza a javítást?</value>
+  </data>
+  <data name="FixConfirmMessage" xml:space="preserve">
+    <value>{0}
+
+A TweakHub ezt a parancsot rendszergazdaként futtatja:
+
+{1}</value>
+  </data>
+  <data name="FixRestartNote" xml:space="preserve">
+    <value>A módosítás befejezéséhez újraindítás szükséges.</value>
+  </data>
+  <data name="FixFailedTitle" xml:space="preserve">
+    <value>A javítás nem lett alkalmazva</value>
+  </data>
+  <data name="FixFailed" xml:space="preserve">
+    <value>A javítást nem sikerült alkalmazni. A Windows blokkolhatja a módosítást (például illetéktelen módosítás elleni védelem vagy csoportházirend).
+
+{0}</value>
+  </data>
+  <data name="CheckAntivirus" xml:space="preserve">
+    <value>Víruskereső</value>
+  </data>
+  <data name="CheckAntivirusPassed" xml:space="preserve">
+    <value>A valós idejű vírusvédelem aktív.</value>
+  </data>
+  <data name="CheckAntivirusFailed" xml:space="preserve">
+    <value>A valós idejű vírusvédelem ki van kapcsolva. A gép ki van téve a kártevőknek.</value>
+  </data>
+  <data name="CheckAntivirusUnknown" xml:space="preserve">
+    <value>A Windows Biztonsági központ nem jelent víruskereső-állapotot.</value>
+  </data>
+  <data name="CheckSignatures" xml:space="preserve">
+    <value>Biztonsági intelligencia</value>
+  </data>
+  <data name="CheckSignaturesPassed" xml:space="preserve">
+    <value>A vírusdefiníciók naprakészek.</value>
+  </data>
+  <data name="CheckSignaturesFailed" xml:space="preserve">
+    <value>A vírusdefiníciók 3 napnál régebbiek.</value>
+  </data>
+  <data name="CheckSignaturesUnknown" xml:space="preserve">
+    <value>A vírusdefiníciók kora nem érhető el.</value>
+  </data>
+  <data name="CheckFirewall" xml:space="preserve">
+    <value>Tűzfal</value>
+  </data>
+  <data name="CheckFirewallPassed" xml:space="preserve">
+    <value>A Windows tűzfal be van kapcsolva a tartományi, magán- és nyilvános hálózatokon.</value>
+  </data>
+  <data name="CheckFirewallFailed" xml:space="preserve">
+    <value>A Windows tűzfal legalább egy hálózati profilnál ki van kapcsolva.</value>
+  </data>
+  <data name="CheckFirewallUnknown" xml:space="preserve">
+    <value>A tűzfal állapota nem olvasható.</value>
+  </data>
+  <data name="CheckUac" xml:space="preserve">
+    <value>Felhasználói fiókok felügyelete</value>
+  </data>
+  <data name="CheckUacPassed" xml:space="preserve">
+    <value>Az alkalmazásoknak engedélyt kell kérniük a rendszergazdai módosítások előtt.</value>
+  </data>
+  <data name="CheckUacFailed" xml:space="preserve">
+    <value>Az UAC ki van kapcsolva, vagy kérdés nélkül emel jogot: bármely alkalmazás csendben teljes irányítást szerezhet.</value>
+  </data>
+  <data name="CheckUacUnknown" xml:space="preserve">
+    <value>Az UAC beállítása nem olvasható.</value>
+  </data>
+  <data name="CheckUpdates" xml:space="preserve">
+    <value>Windows Update</value>
+  </data>
+  <data name="CheckUpdatesPassed" xml:space="preserve">
+    <value>Az elmúlt 45 napban települt frissítés.</value>
+  </data>
+  <data name="CheckUpdatesFailed" xml:space="preserve">
+    <value>Az elmúlt 45 napban nem települt frissítés: hiányozhatnak biztonsági javítások.</value>
+  </data>
+  <data name="CheckUpdatesUnknown" xml:space="preserve">
+    <value>A frissítési előzmények nem olvashatók.</value>
+  </data>
+  <data name="CheckSmb1" xml:space="preserve">
+    <value>SMBv1 protokoll</value>
+  </data>
+  <data name="CheckSmb1Passed" xml:space="preserve">
+    <value>Az elavult SMBv1 fájlmegosztási protokoll le van tiltva.</value>
+  </data>
+  <data name="CheckSmb1Failed" xml:space="preserve">
+    <value>Az SMBv1 engedélyezve van. Zsarolóvírusok, például a WannaCry kihasználták.</value>
+  </data>
+  <data name="CheckSmb1Unknown" xml:space="preserve">
+    <value>Az SMBv1 állapota nem olvasható.</value>
+  </data>
+  <data name="CheckRemoteDesktop" xml:space="preserve">
+    <value>Távoli asztal</value>
+  </data>
+  <data name="CheckRemoteDesktopPassed" xml:space="preserve">
+    <value>A bejövő távoli asztali kapcsolatok le vannak tiltva.</value>
+  </data>
+  <data name="CheckRemoteDesktopFailed" xml:space="preserve">
+    <value>A távoli asztal fogad kapcsolatokat. Ha nem használja, tiltsa le.</value>
+  </data>
+  <data name="CheckRemoteDesktopUnknown" xml:space="preserve">
+    <value>A távoli asztal állapota nem olvasható.</value>
+  </data>
+  <data name="CheckBitLocker" xml:space="preserve">
+    <value>Meghajtótitkosítás</value>
+  </data>
+  <data name="CheckBitLockerPassed" xml:space="preserve">
+    <value>A rendszermeghajtót BitLocker védi.</value>
+  </data>
+  <data name="CheckBitLockerFailed" xml:space="preserve">
+    <value>A rendszermeghajtó nincs titkosítva: a gép elvesztése vagy ellopása esetén az adatok olvashatók. Bekapcsolás előtt mentse a helyreállítási kulcsot.</value>
+  </data>
+  <data name="CheckBitLockerUnknown" xml:space="preserve">
+    <value>A BitLocker nem érhető el ezen a kiadáson vagy meghajtón.</value>
+  </data>
+  <data name="CheckSecureBoot" xml:space="preserve">
+    <value>Biztonságos rendszerindítás</value>
+  </data>
+  <data name="CheckSecureBootPassed" xml:space="preserve">
+    <value>A Secure Boot blokkolja a nem megbízható rendszerbetöltőket és rootkiteket.</value>
+  </data>
+  <data name="CheckSecureBootFailed" xml:space="preserve">
+    <value>A Secure Boot ki van kapcsolva. Kapcsolja be az UEFI firmware beállításaiban.</value>
+  </data>
+  <data name="CheckSecureBootUnknown" xml:space="preserve">
+    <value>A Secure Boot nem támogatott (régi BIOS rendszerindítás).</value>
+  </data>
+  <data name="CheckMemoryIntegrity" xml:space="preserve">
+    <value>Memóriaintegritás</value>
+  </data>
+  <data name="CheckMemoryIntegrityPassed" xml:space="preserve">
+    <value>A magelkülönítés védi a rendszermagot a kártékony illesztőprogramoktól.</value>
+  </data>
+  <data name="CheckMemoryIntegrityFailed" xml:space="preserve">
+    <value>A memóriaintegritás ki van kapcsolva. Az illesztőprogram-kompatibilitás ellenőrzése után kapcsolja be a Windows Biztonság alkalmazásban; kissé csökkentheti a játékteljesítményt.</value>
+  </data>
+  <data name="CheckMemoryIntegrityUnknown" xml:space="preserve">
+    <value>A memóriaintegritás állapota nem olvasható.</value>
+  </data>
+  <data name="DefenderInactive" xml:space="preserve">
+    <value>Nem a Microsoft Defender az aktív víruskereső, ezért az állapota és a vizsgálatai nem érhetők el.</value>
+  </data>
+  <data name="RealTimeProtection" xml:space="preserve">
+    <value>Valós idejű védelem</value>
+  </data>
+  <data name="TamperProtection" xml:space="preserve">
+    <value>Illetéktelen módosítás elleni védelem</value>
+  </data>
+  <data name="SignatureVersion" xml:space="preserve">
+    <value>Definíciók verziója</value>
+  </data>
+  <data name="EngineVersion" xml:space="preserve">
+    <value>Platform verziója</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>Be</value>
+  </data>
+  <data name="Off" xml:space="preserve">
+    <value>Ki</value>
+  </data>
+  <data name="ProtectionAge" xml:space="preserve">
+    <value>Védelem frissessége</value>
+  </data>
+  <data name="AgeSignatures" xml:space="preserve">
+    <value>Definíciók</value>
+  </data>
+  <data name="AgeQuickScan" xml:space="preserve">
+    <value>Gyorsvizsgálat</value>
+  </data>
+  <data name="AgeFullScan" xml:space="preserve">
+    <value>Teljes vizsgálat</value>
+  </data>
+  <data name="AgeDays" xml:space="preserve">
+    <value>{0} napja</value>
+  </data>
+  <data name="AgeToday" xml:space="preserve">
+    <value>Ma</value>
+  </data>
+  <data name="AgeNever" xml:space="preserve">
+    <value>Soha</value>
+  </data>
+  <data name="AgeRecommended" xml:space="preserve">
+    <value>Ajánlott: legalább {0} naponta. A jelölő a határt mutatja.</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>Vizsgálatok és frissítések</value>
+  </data>
+  <data name="QuickScan" xml:space="preserve">
+    <value>Gyorsvizsgálat</value>
+  </data>
+  <data name="FullScan" xml:space="preserve">
+    <value>Teljes vizsgálat</value>
+  </data>
+  <data name="OfflineScan" xml:space="preserve">
+    <value>Offline vizsgálat</value>
+  </data>
+  <data name="UpdateSignatures" xml:space="preserve">
+    <value>Definíciók frissítése</value>
+  </data>
+  <data name="ActionRunning" xml:space="preserve">
+    <value>{0} folyamatban… A TweakHub közben használható.</value>
+  </data>
+  <data name="ActionCompleted" xml:space="preserve">
+    <value>{0} befejeződött.</value>
+  </data>
+  <data name="ActionFailed" xml:space="preserve">
+    <value>{0} sikertelen: {1}</value>
+  </data>
+  <data name="OfflineConfirmTitle" xml:space="preserve">
+    <value>Újraindítja az offline vizsgálathoz?</value>
+  </data>
+  <data name="OfflineConfirmMessage" xml:space="preserve">
+    <value>A Microsoft Defender Offline azonnal újraindítja a gépet, és a Windows indulása előtt kb. 15 percig vizsgál. Megtalálja a Windows futása közben rejtőzködő rootkiteket. Előbb mentse a munkáját.</value>
+  </data>
+  <data name="SafetyScannerTitle" xml:space="preserve">
+    <value>Microsoft Safety Scanner</value>
+  </data>
+  <data name="SafetyScannerDescription" xml:space="preserve">
+    <value>Második vélemény a Microsofttól. A TweakHub letölti a Microsofttól, ellenőrzi a digitális aláírását, és csak észlelési módban indítja, így egy fájlt sem távolít el.</value>
+  </data>
+  <data name="SafetyScannerRun" xml:space="preserve">
+    <value>Letöltés és futtatás</value>
+  </data>
+  <data name="SafetyScannerDownloading" xml:space="preserve">
+    <value>Microsoft Safety Scanner letöltése… {0}%</value>
+  </data>
+  <data name="SafetyScannerStarted" xml:space="preserve">
+    <value>A Microsoft Safety Scanner csak észlelési módban elindult. A vizsgálat típusát az ablakában választhatja ki.</value>
+  </data>
+  <data name="SafetyScannerFailed" xml:space="preserve">
+    <value>A Microsoft Safety Scanner nem indítható: {0}</value>
+  </data>
+  <data name="SafetyScannerSignatureInvalid" xml:space="preserve">
+    <value>A letöltött fájlnak nincs érvényes Microsoft-aláírása, ezért töröltük.</value>
+  </data>
+  <data name="Threats" xml:space="preserve">
+    <value>Észlelési előzmények</value>
+  </data>
+  <data name="NoThreats" xml:space="preserve">
+    <value>Nem észlelhető fenyegetés.</value>
+  </data>
+  <data name="OpenWindowsSecurity" xml:space="preserve">
+    <value>Megnyitás a Windows Biztonságban</value>
+  </data>
+  <data name="SeverityLow" xml:space="preserve">
+    <value>Alacsony</value>
+  </data>
+  <data name="SeverityModerate" xml:space="preserve">
+    <value>Mérsékelt</value>
+  </data>
+  <data name="SeverityHigh" xml:space="preserve">
+    <value>Magas</value>
+  </data>
+  <data name="SeveritySevere" xml:space="preserve">
+    <value>Súlyos</value>
+  </data>
+  <data name="FileDrop" xml:space="preserve">
+    <value>Húzzon ide egy fájlt</value>
+  </data>
+  <data name="FileDropHint" xml:space="preserve">
+    <value>A TweakHub helyben kiszámítja a hasheket és ellenőrzi a digitális aláírást. Semmi sem töltődik fel.</value>
+  </data>
+  <data name="Browse" xml:space="preserve">
+    <value>Tallózás…</value>
+  </data>
+  <data name="FileAnalyzing" xml:space="preserve">
+    <value>Fájl elemzése…</value>
+  </data>
+  <data name="FileFailed" xml:space="preserve">
+    <value>A fájl nem elemezhető: {0}</value>
+  </data>
+  <data name="FileNotAFile" xml:space="preserve">
+    <value>Egyetlen fájlt válasszon, ne mappát.</value>
+  </data>
+  <data name="HashPrivacyNote" xml:space="preserve">
+    <value>A keresések csak a SHA-256 hash-sel nyitják meg a böngészőt; maga a fájl soha nem töltődik fel.</value>
+  </data>
+  <data name="CopyHash" xml:space="preserve">
+    <value>Másolás</value>
+  </data>
+  <data name="SearchVirusTotal" xml:space="preserve">
+    <value>Keresés a VirusTotalon</value>
+  </data>
+  <data name="SearchTriage" xml:space="preserve">
+    <value>Keresés a Triage-on</value>
+  </data>
+  <data name="CopyReport" xml:space="preserve">
+    <value>Jelentés másolása</value>
+  </data>
+  <data name="Signature" xml:space="preserve">
+    <value>Digitális aláírás</value>
+  </data>
+  <data name="SignatureValid" xml:space="preserve">
+    <value>Érvényes és megbízható</value>
+  </data>
+  <data name="SignatureNotSigned" xml:space="preserve">
+    <value>Nincs aláírva</value>
+  </data>
+  <data name="SignatureNotApplicable" xml:space="preserve">
+    <value>Ennél a fájltípusnál nem alkalmazható</value>
+  </data>
+  <data name="SignatureUnknown" xml:space="preserve">
+    <value>Nem ellenőrizhető</value>
+  </data>
+  <data name="SignatureInvalid" xml:space="preserve">
+    <value>Érvénytelen ({0})</value>
+  </data>
+  <data name="Signer" xml:space="preserve">
+    <value>Aláíró</value>
+  </data>
+  <data name="Issuer" xml:space="preserve">
+    <value>Kibocsátó</value>
+  </data>
+  <data name="ValidUntil" xml:space="preserve">
+    <value>Tanúsítvány érvényes eddig</value>
+  </data>
+  <data name="Timestamp" xml:space="preserve">
+    <value>Időbélyegző</value>
+  </data>
+  <data name="SignatureType" xml:space="preserve">
+    <value>Aláírás típusa</value>
+  </data>
+  <data name="SignatureTypeEmbedded" xml:space="preserve">
+    <value>A fájlba ágyazva</value>
+  </data>
+  <data name="SignatureTypeCatalog" xml:space="preserve">
+    <value>Windows-katalógus</value>
+  </data>
+  <data name="Company" xml:space="preserve">
+    <value>Cég</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>Termék</value>
+  </data>
+  <data name="FileDescription" xml:space="preserve">
+    <value>Leírás</value>
+  </data>
+  <data name="FileVersion" xml:space="preserve">
+    <value>Verzió</value>
+  </data>
+  <data name="OriginalName" xml:space="preserve">
+    <value>Eredeti fájlnév</value>
+  </data>
+  <data name="Size" xml:space="preserve">
+    <value>Méret</value>
+  </data>
+  <data name="TabSystem" xml:space="preserve">
+    <value>Rendszer</value>
+  </data>
+  <data name="TabPrivacy" xml:space="preserve">
+    <value>Adatvédelem és fiókok</value>
+  </data>
+  <data name="SystemDescription" xml:space="preserve">
+    <value>Folyamatonkénti hálózati kapcsolatok, minden program digitális aláírásával.</value>
+  </data>
+  <data name="SystemScan" xml:space="preserve">
+    <value>Vizsgálat</value>
+  </data>
+  <data name="SystemScanElevated" xml:space="preserve">
+    <value>Vizsgálat rendszergazdaként</value>
+  </data>
+  <data name="SystemScanElevatedHint" xml:space="preserve">
+    <value>A rendszer- és emelt jogú folyamatok fájlútvonalát is mutatja.</value>
+  </data>
+  <data name="SystemScanning" xml:space="preserve">
+    <value>Kapcsolatok, indítási bejegyzések és aláírások gyűjtése…</value>
+  </data>
+  <data name="SystemScannedPartial" xml:space="preserve">
+    <value>Vizsgálva: {0}. A rendszerfolyamatok útvonalához rendszergazdaként kell vizsgálni.</value>
+  </data>
+  <data name="SystemScannedElevated" xml:space="preserve">
+    <value>Rendszergazdaként vizsgálva: {0}.</value>
+  </data>
+  <data name="SystemScanFailed" xml:space="preserve">
+    <value>A vizsgálat nem fejezhető be: {0}</value>
+  </data>
+  <data name="ExportReport" xml:space="preserve">
+    <value>Jelentés exportálása</value>
+  </data>
+  <data name="ExportFailedTitle" xml:space="preserve">
+    <value>Az exportálás sikertelen</value>
+  </data>
+  <data name="TileEstablished" xml:space="preserve">
+    <value>Aktív kapcsolatok</value>
+  </data>
+  <data name="TileListening" xml:space="preserve">
+    <value>Figyelő portok</value>
+  </data>
+  <data name="TileReview" xml:space="preserve">
+    <value>Átnézendő</value>
+  </data>
+  <data name="ConnectionsTitle" xml:space="preserve">
+    <value>Hálózati kapcsolatok</value>
+  </data>
+  <data name="TopProcesses" xml:space="preserve">
+    <value>A legtöbb kapcsolatot tartó folyamatok</value>
+  </data>
+  <data name="ChartFilterHint" xml:space="preserve">
+    <value>Jelöljön ki egy oszlopot a lista szűréséhez; törléshez jelölje ki újra.</value>
+  </data>
+  <data name="ChartEstablished" xml:space="preserve">
+    <value>{0} aktív</value>
+  </data>
+  <data name="ChartListening" xml:space="preserve">
+    <value>{0} figyel</value>
+  </data>
+  <data name="FilterPlaceholder" xml:space="preserve">
+    <value>Szűrő</value>
+  </data>
+  <data name="EstablishedOnly" xml:space="preserve">
+    <value>Csak aktív</value>
+  </data>
+  <data name="HideLoopback" xml:space="preserve">
+    <value>Helyi (loopback) elrejtése</value>
+  </data>
+  <data name="ReviewOnly" xml:space="preserve">
+    <value>Csak az átnézendő elemek</value>
+  </data>
+  <data name="ColumnProcess" xml:space="preserve">
+    <value>Folyamat</value>
+  </data>
+  <data name="ColumnProtocol" xml:space="preserve">
+    <value>Protokoll</value>
+  </data>
+  <data name="ColumnLocal" xml:space="preserve">
+    <value>Helyi cím</value>
+  </data>
+  <data name="ColumnRemote" xml:space="preserve">
+    <value>Távoli cím</value>
+  </data>
+  <data name="ColumnState" xml:space="preserve">
+    <value>Állapot</value>
+  </data>
+  <data name="ColumnSigner" xml:space="preserve">
+    <value>Kiadó</value>
+  </data>
+  <data name="ColumnName" xml:space="preserve">
+    <value>Név</value>
+  </data>
+  <data name="ColumnType" xml:space="preserve">
+    <value>Típus</value>
+  </data>
+  <data name="ColumnCommand" xml:space="preserve">
+    <value>Parancs</value>
+  </data>
+  <data name="StateListening" xml:space="preserve">
+    <value>Figyel</value>
+  </data>
+  <data name="StateEstablished" xml:space="preserve">
+    <value>Létrejött</value>
+  </data>
+  <data name="TrustUnsigned" xml:space="preserve">
+    <value>Nincs aláírva</value>
+  </data>
+  <data name="TrustScriptHost" xml:space="preserve">
+    <value>Szkript vagy gazdaprogram</value>
+  </data>
+  <data name="TrustMissing" xml:space="preserve">
+    <value>A fájl nem található</value>
+  </data>
+  <data name="TrustUnknown" xml:space="preserve">
+    <value>Nem ellenőrzött</value>
+  </data>
+  <data name="OpenLocation" xml:space="preserve">
+    <value>Fájl helyének megnyitása</value>
+  </data>
+  <data name="AnalyzeFile" xml:space="preserve">
+    <value>Fájl elemzése</value>
+  </data>
+  <data name="PathUnavailable" xml:space="preserve">
+    <value>A fájl útvonala nem érhető el. Próbálja rendszergazdaként vizsgálni.</value>
+  </data>
+  <data name="StartupTitle" xml:space="preserve">
+    <value>Indítás és perzisztencia</value>
+  </data>
+  <data name="StartupRun" xml:space="preserve">
+    <value>Beállításjegyzék Run</value>
+  </data>
+  <data name="StartupFolder" xml:space="preserve">
+    <value>Indítópult mappa</value>
+  </data>
+  <data name="StartupTask" xml:space="preserve">
+    <value>Ütemezett feladat</value>
+  </data>
+  <data name="StartupService" xml:space="preserve">
+    <value>Szolgáltatás</value>
+  </data>
+  <data name="StartupWinlogon" xml:space="preserve">
+    <value>Winlogon</value>
+  </data>
+  <data name="PasswordTitle" xml:space="preserve">
+    <value>Kiszivárgott jelszó ellenőrzése</value>
+  </data>
+  <data name="PasswordDescription" xml:space="preserve">
+    <value>A Have I Been Pwned adatbázisát ellenőrzi k-anonimitással: csak a jelszó SHA-1 hashének első 5 karaktere kerül elküldésre, a jelszó soha.</value>
+  </data>
+  <data name="PasswordPlaceholder" xml:space="preserve">
+    <value>Ellenőrizendő jelszó</value>
+  </data>
+  <data name="PasswordCheck" xml:space="preserve">
+    <value>Ellenőrzés</value>
+  </data>
+  <data name="PasswordSafe" xml:space="preserve">
+    <value>Nem szerepel ismert szivárgásokban. Csak egy fiókhoz használja, és legyen hosszú.</value>
+  </data>
+  <data name="PasswordBreached" xml:space="preserve">
+    <value>{0} alkalommal szerepel adatszivárgásokban. Mindenhol cserélje le, ahol használja.</value>
+  </data>
+  <data name="NetworkFailed" xml:space="preserve">
+    <value>A szolgáltatás nem érhető el: {0}</value>
+  </data>
+  <data name="DnsTitle" xml:space="preserve">
+    <value>Szűrő DNS és Pi-hole</value>
+  </data>
+  <data name="DnsDescription" xml:space="preserve">
+    <value>Kártevőket vagy követőket blokkoló DNS-szolgáltatás vagy a saját Pi-hole használata minden csatlakoztatott adapteren. Az eredeti konfiguráció mentődik, és visszaállítható.</value>
+  </data>
+  <data name="DnsAutomatic" xml:space="preserve">
+    <value>Automatikus (DHCP)</value>
+  </data>
+  <data name="DnsQuad9" xml:space="preserve">
+    <value>Quad9 – kártevőket blokkol</value>
+  </data>
+  <data name="DnsCloudflareMalware" xml:space="preserve">
+    <value>Cloudflare – kártevőket blokkol</value>
+  </data>
+  <data name="DnsAdGuard" xml:space="preserve">
+    <value>AdGuard – hirdetéseket és követőket blokkol</value>
+  </data>
+  <data name="DnsCustom" xml:space="preserve">
+    <value>Pi-hole vagy egyéni kiszolgáló</value>
+  </data>
+  <data name="DnsCustomPlaceholder" xml:space="preserve">
+    <value>pl. 192.168.1.2</value>
+  </data>
+  <data name="DnsTest" xml:space="preserve">
+    <value>Teszt</value>
+  </data>
+  <data name="DnsApply" xml:space="preserve">
+    <value>Alkalmazás</value>
+  </data>
+  <data name="DnsRestore" xml:space="preserve">
+    <value>Eredeti visszaállítása</value>
+  </data>
+  <data name="DnsTesting" xml:space="preserve">
+    <value>Tesztlekérdezés küldése…</value>
+  </data>
+  <data name="DnsTestOk" xml:space="preserve">
+    <value>{0} helyesen válaszol.</value>
+  </data>
+  <data name="DnsTestFailed" xml:space="preserve">
+    <value>{0} nem válaszolt. Ellenőrizze a címet, és hogy az 53-as port elérhető-e.</value>
+  </data>
+  <data name="DnsTestAutomatic" xml:space="preserve">
+    <value>Az automatikus mód a router által adott kiszolgálókat használja.</value>
+  </data>
+  <data name="DnsInvalid" xml:space="preserve">
+    <value>Adjon meg egy–négy érvényes IPv4- vagy IPv6-címet vesszővel elválasztva.</value>
+  </data>
+  <data name="DnsNoAdapters" xml:space="preserve">
+    <value>Nem található átjáróval rendelkező, csatlakoztatott hálózati adapter.</value>
+  </data>
+  <data name="DnsConfirmTitle" xml:space="preserve">
+    <value>Módosítja a DNS-kiszolgálókat?</value>
+  </data>
+  <data name="DnsConfirmMessage" xml:space="preserve">
+    <value>Adapterek: {0}
+Új DNS: {1}
+
+Az első alkalommal mentődik a jelenlegi konfiguráció, hogy visszaállíthassa.</value>
+  </data>
+  <data name="DnsPiholeNote" xml:space="preserve">
+    <value>A router továbbra is kioszthat IPv6 DNS-kiszolgálókat, amelyek megkerülik a Pi-hole-t. Előbb tesztelje a kiszolgálót: ha nem érhető el, a webhelyek nem töltődnek be a visszaállításig.</value>
+  </data>
+  <data name="DnsApplied" xml:space="preserve">
+    <value>DNS-kiszolgálók frissítve, DNS-gyorsítótár kiürítve.</value>
+  </data>
+  <data name="DnsRestored" xml:space="preserve">
+    <value>Eredeti DNS-konfiguráció visszaállítva.</value>
+  </data>
+  <data name="DnsAdapterChanged" xml:space="preserve">
+    <value>A hálózati adapter megváltozott. Frissítse a listát, és próbálja újra.</value>
+  </data>
+  <data name="DnsBackupUnusable" xml:space="preserve">
+    <value>Egyetlen mentett DNS-beállítás sem párosítható a jelenlegi adapterekhez. A mentés megmaradt.</value>
+  </data>
+  <data name="DnsRestorePartial" xml:space="preserve">
+    <value>A DNS visszaállítva az elérhető adaptereken. A többi bejegyzés a mentésben maradt.</value>
+  </data>
+  <data name="DnsFailed" xml:space="preserve">
+    <value>A DNS módosítása sikertelen: {0}</value>
+  </data>
+  <data name="AccountsTitle" xml:space="preserve">
+    <value>Fiókjai törlése</value>
+  </data>
+  <data name="AccountsDescription" xml:space="preserve">
+    <value>Közvetlen hivatkozások több száz szolgáltatás fióktörlési oldalára a JustDeleteMe jegyzékből (MIT). A lista csak kérésre töltődik le a GitHubról.</value>
+  </data>
+  <data name="AccountsLoad" xml:space="preserve">
+    <value>Lista letöltése</value>
+  </data>
+  <data name="AccountsUpdate" xml:space="preserve">
+    <value>Lista frissítése</value>
+  </data>
+  <data name="AccountsDownloading" xml:space="preserve">
+    <value>A JustDeleteMe lista letöltése…</value>
+  </data>
+  <data name="AccountsLoaded" xml:space="preserve">
+    <value>{0} szolgáltatás érhető el.</value>
+  </data>
+  <data name="AccountsInvalidData" xml:space="preserve">
+    <value>A letöltött lista érvénytelen.</value>
+  </data>
+  <data name="AccountsDifficulty" xml:space="preserve">
+    <value>Törlés nehézsége</value>
+  </data>
+  <data name="AccountsSearch" xml:space="preserve">
+    <value>Szolgáltatás vagy domain keresése</value>
+  </data>
+  <data name="AccountsOpen" xml:space="preserve">
+    <value>Törlési oldal megnyitása</value>
+  </data>
+  <data name="AccountsMore" xml:space="preserve">
+    <value>Még {0} találat: szűkítse a keresést.</value>
+  </data>
+  <data name="AccountsNone" xml:space="preserve">
+    <value>Nem található szolgáltatás.</value>
+  </data>
+  <data name="DifficultyEasy" xml:space="preserve">
+    <value>Könnyű</value>
+  </data>
+  <data name="DifficultyMedium" xml:space="preserve">
+    <value>Közepes</value>
+  </data>
+  <data name="DifficultyHard" xml:space="preserve">
+    <value>Nehéz</value>
+  </data>
+  <data name="DifficultyImpossible" xml:space="preserve">
+    <value>Lehetetlen</value>
+  </data>
+  <data name="DifficultyUnknown" xml:space="preserve">
+    <value>Ismeretlen</value>
+  </data>
+  <data name="MetadataTitle" xml:space="preserve">
+    <value>Fájl metaadatai</value>
+  </data>
+  <data name="MetadataDescription" xml:space="preserve">
+    <value>A fényképek és dokumentumok felfedhetik a GPS-helyzetet, az eszközt, a szerzőt és a szoftvert. Az ExifTool helyben olvassa és távolítja el ezeket a metaadatokat.</value>
+  </data>
+  <data name="MetadataInstall" xml:space="preserve">
+    <value>ExifTool telepítése</value>
+  </data>
+  <data name="MetadataInstallFailed" xml:space="preserve">
+    <value>Az ExifToolt nem sikerült wingettel telepíteni.</value>
+  </data>
+  <data name="MetadataMissing" xml:space="preserve">
+    <value>Az ExifTool nincs telepítve.</value>
+  </data>
+  <data name="MetadataPick" xml:space="preserve">
+    <value>Fájl választása…</value>
+  </data>
+  <data name="MetadataRemove" xml:space="preserve">
+    <value>Metaadatok eltávolítása</value>
+  </data>
+  <data name="MetadataRemoveTitle" xml:space="preserve">
+    <value>Eltávolítja az összes metaadatot?</value>
+  </data>
+  <data name="MetadataRemoveMessage" xml:space="preserve">
+    <value>Minden írható metaadat törlődik innen: {0}. Az ExifTool a fájl mellett egy érintetlen, _original utótagú másolatot tart meg.</value>
+  </data>
+  <data name="MetadataRemoved" xml:space="preserve">
+    <value>Az eredeti megmaradt itt: {0}.</value>
+  </data>
+  <data name="MetadataSummary" xml:space="preserve">
+    <value>{0}: {1} címke, {2} potenciálisan érzékeny.</value>
+  </data>
+  <data name="MetadataFailed" xml:space="preserve">
+    <value>A metaadatok nem dolgozhatók fel: {0}</value>
+  </data>
+  <data name="MetadataSensitive" xml:space="preserve">
+    <value>Felfedhet helyet, személyazonosságot vagy eszközt</value>
+  </data>
+  <data name="MetadataGroup" xml:space="preserve">
+    <value>Csoport</value>
+  </data>
+  <data name="MetadataTag" xml:space="preserve">
+    <value>Címke</value>
+  </data>
+  <data name="MetadataValue" xml:space="preserve">
+    <value>Érték</value>
+  </data>
+  <data name="DnsIntercepted" xml:space="preserve">
+    <value>A hálózata bármely címre küldött DNS-lekérdezésre válaszol: egy router, internetszolgáltató vagy VPN elfogja a DNS-t. A teszt nem tudja ellenőrizni a kiszolgálót, és a DNS-módosításoknak nem lehet hatásuk, amíg az elfogás nincs kikapcsolva.</value>
+  </data>
+  <data name="StartupEnabled" xml:space="preserve">
+    <value>Engedélyezve</value>
+  </data>
+  <data name="StartupDisabled" xml:space="preserve">
+    <value>Letiltva</value>
+  </data>
+  <data name="StartupDisable" xml:space="preserve">
+    <value>Letiltás</value>
+  </data>
+  <data name="StartupEnable" xml:space="preserve">
+    <value>Bekapcsolás</value>
+  </data>
+  <data name="StartupToggleFailedTitle" xml:space="preserve">
+    <value>Az indítási bejegyzés nem változott</value>
+  </data>
+  <data name="SearchMalwareBazaar" xml:space="preserve">
+    <value>Keresés a MalwareBazaaron</value>
+  </data>
+  <data name="CheckRemoteAddress" xml:space="preserve">
+    <value>A távoli IP hírnevének ellenőrzése az AbuseIPDB-n (csak az IP-címmel nyitja meg a böngészőt)</value>
+  </data>
+  <data name="TabPolicies" xml:space="preserve">
+    <value>Házirendek</value>
+  </data>
+  <data name="PoliciesTitle" xml:space="preserve">
+    <value>Kényszerített csoportházirendek</value>
+  </data>
+  <data name="PoliciesDescription" xml:space="preserve">
+    <value>A HKLM és HKCU\SOFTWARE\Policies alatti értékek felülírják a Windows-beállításokat, és más finomhangoló eszközök után gyakran ott maradnak. Állítson vissza egy területet, hogy ismét a Windows irányítson: a TweakHub törli az értékeket, mentést tart, és vissza tudja vonni.</value>
+  </data>
+  <data name="PoliciesManagedWarning" xml:space="preserve">
+    <value>Ez a gép tartományhoz csatlakozik, vagy egy szervezet kezeli (MDM): a házirendjei a következő szinkronizáláskor visszatérnek. Ne állítsa vissza őket a rendszergazdája nélkül.</value>
+  </data>
+  <data name="PoliciesCategorySummary" xml:space="preserve">
+    <value>{0} érték · {1} állítható vissza · {2} vonható vissza</value>
+  </data>
+  <data name="PoliciesAllReset" xml:space="preserve">
+    <value>Nem maradt érték ezen a területen.</value>
+  </data>
+  <data name="PoliciesNone" xml:space="preserve">
+    <value>Nem található kényszerített házirend: a Windows a saját beállításait használja.</value>
+  </data>
+  <data name="PoliciesSummary" xml:space="preserve">
+    <value>{0} érték {1} területen; {2} nem a TweakHub állította be.</value>
+  </data>
+  <data name="PoliciesReset" xml:space="preserve">
+    <value>Alaphelyzet</value>
+  </data>
+  <data name="PoliciesResetTitle" xml:space="preserve">
+    <value>Házirendek alaphelyzetbe állítása</value>
+  </data>
+  <data name="PoliciesResetConfirm" xml:space="preserve">
+    <value>{0}: ez a(z) {1} érték törlődik, hogy a Windows az alapértelmezést használja. Mentés készül, a „Visszavonás” visszaállítja őket.
+
+{2}</value>
+  </data>
+  <data name="PoliciesFailed" xml:space="preserve">
+    <value>Nem minden érték volt módosítható (elutasította a rendszergazdai kérést?). Semmi sem maradt félbe: a módosult értékeket visszaállítottuk.</value>
+  </data>
+  <data name="PoliciesOwnedNote" xml:space="preserve">
+    <value>A [TweakHub] jelzésű értékek TweakHub-finomhangolásokhoz tartoznak, és itt nem állíthatók vissza: a „Beállításjegyzék-finomhangolások” lapon vonja vissza őket.</value>
+  </data>
+  <data name="PoliciesShowValues" xml:space="preserve">
+    <value>A terület értékeinek megjelenítése</value>
+  </data>
+  <data name="StartupPageTitle" xml:space="preserve">
+    <value>Indítás</value>
+  </data>
+  <data name="StartupPageDescription" xml:space="preserve">
+    <value>Minden, ami a Windowsszal vagy bejelentkezéskor indul: Run kulcsok, indítópult mappák, ütemezett feladatok, szolgáltatások, illesztőprogramok, Intéző-bővítmények, eltérítési pontok és WMI-előfizetések. A törölt bejegyzésekről előbb mentés készül, és visszaállíthatók.</value>
+  </data>
+  <data name="StartupMovedDescription" xml:space="preserve">
+    <value>Az indítási bejegyzéseknek, ütemezett feladatoknak és szolgáltatásoknak saját lapjuk van letiltással, törléssel és visszaállítással.</value>
+  </data>
+  <data name="StartupOpenPage" xml:space="preserve">
+    <value>Indítás megnyitása</value>
+  </data>
+  <data name="StartupScanElevatedHint" xml:space="preserve">
+    <value>Azokat a feladatokat, fogyasztókat és kulcsokat is felsorolja, amelyeket csak rendszergazda olvashat.</value>
+  </data>
+  <data name="StartupScannedPartial" xml:space="preserve">
+    <value>Vizsgálva: {0}. Egyes feladatokhoz és WMI-előfizetésekhez rendszergazdaként kell vizsgálni.</value>
+  </data>
+  <data name="StartupPolicyRun" xml:space="preserve">
+    <value>Run (házirend)</value>
+  </data>
+  <data name="StartupActiveSetup" xml:space="preserve">
+    <value>Active Setup</value>
+  </data>
+  <data name="StartupDriver" xml:space="preserve">
+    <value>Illesztőprogram</value>
+  </data>
+  <data name="StartupShellEx" xml:space="preserve">
+    <value>Intéző-bővítmény</value>
+  </data>
+  <data name="StartupIfeo" xml:space="preserve">
+    <value>Hibakereső (IFEO)</value>
+  </data>
+  <data name="StartupAppInit" xml:space="preserve">
+    <value>AppInit DLL</value>
+  </data>
+  <data name="StartupWmi" xml:space="preserve">
+    <value>WMI-előfizetés</value>
+  </data>
+  <data name="StartupCategoryAll" xml:space="preserve">
+    <value>Összes</value>
+  </data>
+  <data name="StartupCategoryLogon" xml:space="preserve">
+    <value>Bejelentkezés</value>
+  </data>
+  <data name="StartupCategoryTasks" xml:space="preserve">
+    <value>Ütemezett feladatok</value>
+  </data>
+  <data name="StartupCategoryServices" xml:space="preserve">
+    <value>Szolgáltatások</value>
+  </data>
+  <data name="StartupCategoryDrivers" xml:space="preserve">
+    <value>Illesztőprogramok</value>
+  </data>
+  <data name="StartupCategoryExplorer" xml:space="preserve">
+    <value>Intéző</value>
+  </data>
+  <data name="StartupCategoryHijacks" xml:space="preserve">
+    <value>Eltérítések</value>
+  </data>
+  <data name="StartupCategoryWmi" xml:space="preserve">
+    <value>WMI</value>
+  </data>
+  <data name="TriggerEvent" xml:space="preserve">
+    <value>Esemény</value>
+  </data>
+  <data name="TriggerTime" xml:space="preserve">
+    <value>Egyszeri</value>
+  </data>
+  <data name="TriggerDaily" xml:space="preserve">
+    <value>Naponta</value>
+  </data>
+  <data name="TriggerWeekly" xml:space="preserve">
+    <value>Hetente</value>
+  </data>
+  <data name="TriggerMonthly" xml:space="preserve">
+    <value>Havonta</value>
+  </data>
+  <data name="TriggerIdle" xml:space="preserve">
+    <value>Üresjárat</value>
+  </data>
+  <data name="TriggerRegistration" xml:space="preserve">
+    <value>Létrehozáskor</value>
+  </data>
+  <data name="TriggerBoot" xml:space="preserve">
+    <value>Rendszerindításkor</value>
+  </data>
+  <data name="TriggerLogon" xml:space="preserve">
+    <value>Bejelentkezéskor</value>
+  </data>
+  <data name="TriggerSessionState" xml:space="preserve">
+    <value>Zárolás/feloldás</value>
+  </data>
+  <data name="TriggerOther" xml:space="preserve">
+    <value>Egyéb</value>
+  </data>
+  <data name="ColumnCategory" xml:space="preserve">
+    <value>Kategória</value>
+  </data>
+  <data name="ColumnImage" xml:space="preserve">
+    <value>Programfájl útvonala</value>
+  </data>
+  <data name="ColumnLocation" xml:space="preserve">
+    <value>Hely</value>
+  </data>
+  <data name="ColumnTrigger" xml:space="preserve">
+    <value>Eseményindító</value>
+  </data>
+  <data name="ColumnUser" xml:space="preserve">
+    <value>Felhasználó</value>
+  </data>
+  <data name="ColumnLastRun" xml:space="preserve">
+    <value>Utolsó futás</value>
+  </data>
+  <data name="ColumnNextRun" xml:space="preserve">
+    <value>Következő futás</value>
+  </data>
+  <data name="ColumnFileDate" xml:space="preserve">
+    <value>Fájl dátuma</value>
+  </data>
+  <data name="ColumnDeleted" xml:space="preserve">
+    <value>Törölt</value>
+  </data>
+  <data name="StartupHideMicrosoft" xml:space="preserve">
+    <value>Microsoft- és Windows-bejegyzések elrejtése</value>
+  </data>
+  <data name="StartupUnsignedOnly" xml:space="preserve">
+    <value>Csak az aláíratlanok</value>
+  </data>
+  <data name="StartupMissingOnly" xml:space="preserve">
+    <value>Csak a hiányzó fájlok</value>
+  </data>
+  <data name="StartupFileMissing" xml:space="preserve">
+    <value>Hiányzó fájl</value>
+  </data>
+  <data name="StartupFileMissingHint" xml:space="preserve">
+    <value>A program már nem létezik: a bejegyzés árva, biztonságosan törölhető.</value>
+  </data>
+  <data name="StartupDelete" xml:space="preserve">
+    <value>Törlés</value>
+  </data>
+  <data name="StartupDeleteTitle" xml:space="preserve">
+    <value>Indítási bejegyzés törlése</value>
+  </data>
+  <data name="StartupDeleteConfirm" xml:space="preserve">
+    <value>Törli: „{0}”? Előbb mentés készül, amely a Törölt bejegyzésekből visszaállítható.</value>
+  </data>
+  <data name="StartupDeleteServiceConfirm" xml:space="preserve">
+    <value>Törli a(z) „{0}” szolgáltatást? Általában elég a letiltása. Ha fut, előbb leáll, de soha akkor, ha más futó szolgáltatások függenek tőle. Előbb mentés készül a beállításjegyzék-kulcsáról; a visszaállított szolgáltatás újraindítás után tér vissza.</value>
+  </data>
+  <data name="StartupDeleteFailedTitle" xml:space="preserve">
+    <value>A bejegyzés nem törlődött</value>
+  </data>
+  <data name="StartupDeleted" xml:space="preserve">
+    <value>„{0}” törölve. A mentés a Törölt bejegyzések között van.</value>
+  </data>
+  <data name="StartupBackupsTitle" xml:space="preserve">
+    <value>Törölt bejegyzések ({0})</value>
+  </data>
+  <data name="StartupRestore" xml:space="preserve">
+    <value>Visszaállítás</value>
+  </data>
+  <data name="StartupRestoreFailedTitle" xml:space="preserve">
+    <value>A bejegyzés nem lett visszaállítva</value>
+  </data>
+  <data name="StartupRestored" xml:space="preserve">
+    <value>„{0}” visszaállítva. Vizsgáljon újra, hogy megjelenjen a listában.</value>
+  </data>
+  <data name="StartupRestoredService" xml:space="preserve">
+    <value>„{0}” visszaállítva. A szolgáltatás újraindítás után tér vissza; vizsgáljon újra, hogy lássa.</value>
+  </data>
+  <data name="StartupJumpToEntry" xml:space="preserve">
+    <value>Hely megnyitása (beállításjegyzék, mappa vagy Feladatütemező)</value>
+  </data>
+  <data name="StartupFileProperties" xml:space="preserve">
+    <value>Fájl tulajdonságai</value>
+  </data>
+  <data name="StartupProtectedDriver" xml:space="preserve">
+    <value>Az illesztőprogramok itt csak olvashatók.</value>
+  </data>
+  <data name="StartupProtectedWinlogon" xml:space="preserve">
+    <value>A bejelentkezési rendszerhéj eltávolítása asztal nélkül hagyhatja a Windowst: javítsa az értéket a beállításszerkesztőben.</value>
+  </data>
+  <data name="StartupProtectedWindows" xml:space="preserve">
+    <value>A Windows része: nem törölhető.</value>
+  </data>
+  <data name="StartupProtectedWindowsService" xml:space="preserve">
+    <value>Windows-szolgáltatás: a választhatókat a Biztonság → Szolgáltatások részben kezelheti.</value>
+  </data>
+  <data name="DeviceGuardDetail" xml:space="preserve">
+    <value>VBS: {0} · Memóriaintegritás beállítva: {1} · Házirend: {2}</value>
+  </data>
+  <data name="DeviceGuardNotRunning" xml:space="preserve">
+    <value>Beállítva, leállítva</value>
+  </data>
+  <data name="DeviceGuardLocked" xml:space="preserve">
+    <value>Bekapcsolva UEFI-zárolással</value>
+  </data>
+  <data name="DeviceGuardUnlocked" xml:space="preserve">
+    <value>Bekapcsolva UEFI-zárolás nélkül</value>
+  </data>
+  <data name="CheckStatusPassed" xml:space="preserve"><value>Megfelelt</value></data>
+  <data name="CheckStatusFailed" xml:space="preserve"><value>Figyelmet igényel</value></data>
+  <data name="CheckStatusUnknown" xml:space="preserve"><value>Az állapot nem érhető el</value></data>
+  <data name="ProtectionChecksTitle" xml:space="preserve"><value>Védelmi ellenőrzések</value></data>
+  <data name="TabOutbound" xml:space="preserve">
+    <value>Kimenő</value>
+  </data>
+  <data name="OutboundTitle" xml:space="preserve">
+    <value>Kimenő kapcsolatok blokkolása</value>
+  </data>
+  <data name="OutboundDescription" xml:space="preserve">
+    <value>Haladó és választható. A Windows tűzfal minden kimenő kapcsolatot blokkol a Windows alapvető szolgáltatásai és az Ön által engedélyezett alkalmazások kivételével. Megakadályozhatja, hogy egy ismeretlen program, például egy adatlopó, közvetlenül adatot küldjön. A Windows nem kérdez, amikor blokkol egy alkalmazást: nézze meg a „Nemrég blokkolt” listát.</value>
+  </data>
+  <data name="OutboundLimits" xml:space="preserve">
+    <value>Korlátok: nem állít meg minden kártevőt. A rendszergazdaként futó kártevő módosíthatja a tűzfalat; az engedélyezett alkalmazáson (böngésző, szkriptgazda) futó kód átjut; a DNS engedélyezett marad; a meglévő engedélyező szabályok érvényben maradnak; a helyi lopást vagy kárt nem akadályozza meg. A távoli elérési és VPN-eszközök megszakadnak, ha nem engedélyezi őket.</value>
+  </data>
+  <data name="OutboundStatusOn" xml:space="preserve">
+    <value>Állapot: a kimenő kapcsolatok blokkolva.</value>
+  </data>
+  <data name="OutboundStatusPending" xml:space="preserve">
+    <value>Állapot: blokkolva, az Ön megerősítésére vár. Megerősítés nélkül automatikusan visszaáll.</value>
+  </data>
+  <data name="OutboundStatusOff" xml:space="preserve">
+    <value>Állapot: kikapcsolva (Windows alapértelmezés).</value>
+  </data>
+  <data name="OutboundEnable" xml:space="preserve">
+    <value>Bekapcsolás</value>
+  </data>
+  <data name="OutboundDisable" xml:space="preserve">
+    <value>Kikapcsolás és visszaállítás</value>
+  </data>
+  <data name="OutboundAllowedTitle" xml:space="preserve">
+    <value>Engedélyezett alkalmazások</value>
+  </data>
+  <data name="OutboundEssentials" xml:space="preserve">
+    <value>Mindig engedélyezett: a rendszerfiókokkal (SYSTEM, Local Service, Network Service) futó Windows-szolgáltatások, például a Windows Update, a Kézbesítésoptimalizálás, a Windows idő és a Microsoft Defender. Az Ön felhasználójaként futó programoknak, a rendszergazdai jog nélküli kártevőket is beleértve, itt engedélyező szabály kell. A DNS és DHCP a beépített Windows-szabályokat használja.</value>
+  </data>
+  <data name="OutboundAddApp" xml:space="preserve">
+    <value>Alkalmazás hozzáadása…</value>
+  </data>
+  <data name="OutboundRemove" xml:space="preserve">
+    <value>Eltávolítás</value>
+  </data>
+  <data name="OutboundBlockedTitle" xml:space="preserve">
+    <value>Nemrég blokkolt</value>
+  </data>
+  <data name="OutboundBlockedDescription" xml:space="preserve">
+    <value>Az elmúlt órában blokkolt kimenő kapcsolatok (Biztonság napló 5157-es esemény). Semmi sem engedélyeződik automatikusan.</value>
+  </data>
+  <data name="OutboundBlockedLoad" xml:space="preserve">
+    <value>Betöltés (rendszergazdaként)</value>
+  </data>
+  <data name="OutboundBlockedNone" xml:space="preserve">
+    <value>Az elmúlt órában nem volt blokkolt kimenő kapcsolat.</value>
+  </data>
+  <data name="OutboundBlockedDetails" xml:space="preserve">
+    <value>{0} blokkolt kapcsolat, a legutóbbi ide: {1}</value>
+  </data>
+  <data name="OutboundAllow" xml:space="preserve">
+    <value>Engedélyezés</value>
+  </data>
+  <data name="OutboundEnableConfirm" xml:space="preserve">
+    <value>A Windows tűzfal minden hálózaton blokkolni fogja a kimenő kapcsolatokat a Windows alapvető szolgáltatásai és az engedélyezett alkalmazások kivételével. A böngészők és más alkalmazások elveszítik az internet-hozzáférést, amíg nem engedélyezi őket.
+
+Bekapcsolás után 60 másodpercen belül erősítse meg, különben automatikusan visszaáll. Bekapcsolja?</value>
+  </data>
+  <data name="OutboundKeepTitle" xml:space="preserve">
+    <value>Megtartja ezt a beállítást?</value>
+  </data>
+  <data name="OutboundKeepMessage" xml:space="preserve">
+    <value>A kimenő kapcsolatok most blokkolva vannak. Ha nem a „Megtartás” lehetőséget választja, a Windows tűzfal ekkor visszaáll az előző beállításra: {0}, akkor is, ha a TweakHub bezárul.</value>
+  </data>
+  <data name="OutboundKeep" xml:space="preserve">
+    <value>Megtartás</value>
+  </data>
+  <data name="OutboundRevert" xml:space="preserve">
+    <value>Visszaállítás most</value>
+  </data>
+  <data name="OutboundAlreadyReverted" xml:space="preserve">
+    <value>Az időzített visszaállítás már lefutott: a kimenő kapcsolatok ismét engedélyezettek.</value>
+  </data>
+  <data name="OutboundExeFilter" xml:space="preserve">
+    <value>Programok (*.exe)|*.exe</value>
+  </data>
+  <data name="OutboundAllowConfirm" xml:space="preserve">
+    <value>Engedélyezi, hogy ez a program csatlakozzon az internethez?
+
+{0}</value>
+  </data>
+  <data name="OutboundWarnScriptHost" xml:space="preserve">
+    <value>Figyelem: a szkript- és rendszergazdaprogramok más kódot futtatnak. Engedélyezésükkel szkriptek és kártevők is csatlakozhatnak rajtuk keresztül.</value>
+  </data>
+  <data name="OutboundWarnUnsigned" xml:space="preserve">
+    <value>Figyelem: ez a program olyan mappában van, amelybe a felhasználói fiókja írhat, és nincs érvényes aláírása. Egy kártevő lecserélheti.</value>
+  </data>
+  <data name="OutboundWarnVersioned" xml:space="preserve">
+    <value>Figyelem: ez az útvonal verziószámot tartalmaz. Az alkalmazás frissítése után a szabály nem fog illeszkedni.</value>
+  </data>
+  <data name="OutboundRefuseOff" xml:space="preserve">
+    <value>Nem kapcsolható be: a Windows tűzfal legalább egy hálózati profilnál ki van kapcsolva.</value>
+  </data>
+  <data name="OutboundRefuseLocalRules" xml:space="preserve">
+    <value>Nem kapcsolható be: egy házirend miatt a Windows tűzfal figyelmen kívül hagyja a helyi szabályokat, így az engedélyező szabályok nem érvényesülnének.</value>
+  </data>
+  <data name="OutboundRefusePolicy" xml:space="preserve">
+    <value>Nem kapcsolható be: ezen a gépen a Windows tűzfalat csoportházirend kezeli.</value>
+  </data>
+  <data name="OutboundRefuseThirdParty" xml:space="preserve">
+    <value>Nem kapcsolható be: másik tűzfal van regisztrálva ({0}). Egyszerre csak egy tűzfalkezelőt használjon.</value>
+  </data>
+  <data name="OutboundAlreadyBlocked" xml:space="preserve">
+    <value>A kimenő kapcsolatokat már egy másik beállítás blokkolja. A TweakHub nem veszi át a nem általa beállított blokkolást.</value>
+  </data>
+  <data name="OutboundOnlyLocalExe" xml:space="preserve">
+    <value>Válasszon programfájlt (.exe) helyi meghajtón.</value>
+  </data>
+  <data name="TabBrowsers" xml:space="preserve">
+    <value>Böngészők</value>
+  </data>
+  <data name="BrowsersTitle" xml:space="preserve">
+    <value>Böngésző megerősítése</value>
+  </data>
+  <data name="BrowsersDescription" xml:space="preserve">
+    <value>Ajánlott bővítmények és beállítások a gépen lévő böngészőkhöz.
+• Minden módosításról mentés készül, és itt visszavonható.
+• Ha egy módosításhoz a böngésző újraindítása kell, az újraindítás ikon jelenik meg mellette.</value>
+  </data>
+  <data name="BrowsersNone" xml:space="preserve">
+    <value>Nem található Chromium-alapú böngésző (Chrome, Edge, Brave, Vivaldi, Chromium).</value>
+  </data>
+  <data name="BrowsersExtensionsNote" xml:space="preserve">
+    <value>A „Telepítés” a böngésző áruházából adja hozzá a bővítményt, és bekapcsolva tartja: a böngészőben „A szervezete kezeli” felirat jelenik meg. A „Letiltás” böngészőházirenddel kapcsolja ki. Az „Eltávolítás” a TweakHub által telepítetteket törli; a többinél a böngészőbe viszi.</value>
+  </data>
+  <data name="BrowserExtInstall" xml:space="preserve">
+    <value>Telepítés</value>
+  </data>
+  <data name="BrowserExtStore" xml:space="preserve">
+    <value>Áruházi oldal</value>
+  </data>
+  <data name="BrowserExtProject" xml:space="preserve">
+    <value>Projektoldal</value>
+  </data>
+  <data name="BrowserExtByTweakHub" xml:space="preserve">
+    <value>A TweakHub telepítette</value>
+  </data>
+  <data name="BrowserExtElsewhere" xml:space="preserve">
+    <value>Másik házirend telepítette</value>
+  </data>
+  <data name="BrowserManualInstall" xml:space="preserve">
+    <value>Ez a böngésző nem tudja használni a Chrome Web Store frissítőjét: telepítse a bővítményeket kézzel a projektoldalról.</value>
+  </data>
+  <data name="BrowserInstallConfirm" xml:space="preserve">
+    <value>Telepíti ezt: {0}, ebben: {1}?
+
+A TweakHub ezt a házirendértéket adja hozzá:
+{2}
+
+A böngészőben „A szervezete kezeli” felirat jelenik meg, és a következő indításkor telepíti a bővítményt. Itt eltávolítva visszavonható.</value>
+  </data>
+  <data name="BrowserRemoveConfirm" xml:space="preserve">
+    <value>Eltávolítja ezt: {0}, innen: {1}? A TweakHub törli az általa hozzáadott házirendértéket, és a böngésző a következő indításkor eltávolítja a bővítményt.</value>
+  </data>
+  <data name="BrowserActionFailed" xml:space="preserve">
+    <value>A módosítás nem lett alkalmazva. Lehet, hogy a rendszergazdai kérést elutasították, vagy az értéket a TweakHubon kívül módosították.</value>
+  </data>
+  <data name="BrowserPoliciesTitle" xml:space="preserve">
+    <value>Böngészőházirendek</value>
+  </data>
+  <data name="BrowserPolicyApplied" xml:space="preserve">
+    <value>Alkalmazva</value>
+  </data>
+  <data name="BrowserPolicyNotApplied" xml:space="preserve">
+    <value>Nincs alkalmazva</value>
+  </data>
+  <data name="BrowserPolicyPartial" xml:space="preserve">
+    <value>Részben alkalmazva</value>
+  </data>
+  <data name="BrowserPolicyConfirm" xml:space="preserve">
+    <value>{0}
+
+Ezek az értékek íródnak be. Az alkalmazásukhoz indítsa újra a böngészőt.
+{1}</value>
+  </data>
+  <data name="BrowserSettingsTitle" xml:space="preserve">
+    <value>Beállítások</value>
+  </data>
+  <data name="BrowserSettingsDescription" xml:space="preserve">
+    <value>Kapcsolja be vagy ki az egyes beállításokat, vagy induljon előbeállításból; nyissa le egy sor részleteit, hogy lássa, mit csinál.
+Saját előbeállításhoz csillagozzon meg beállításokat és bővítményeket, vagy a „Kijelölés mentése” gombbal vegye fel a már bekapcsoltakat. Az „Alkalmazás” egy kattintással mindet bekapcsolja, új gépen is a profil importálása után. A „Mind visszaállítása” a beállításokat vonja vissza; a bővítményeknek saját Eltávolítás gombjuk van.</value>
+  </data>
+  <data name="BrowserPresetLabel" xml:space="preserve">
+    <value>Az előbeállítások az alábbi beállításokra és bővítményekre vonatkoznak. Jelenlegi: {0}</value>
+  </data>
+  <data name="BrowserPreset_privacy" xml:space="preserve">
+    <value>Adatvédelem</value>
+  </data>
+  <data name="BrowserPreset_performance" xml:space="preserve">
+    <value>Teljesítmény</value>
+  </data>
+  <data name="BrowserPreset_security" xml:space="preserve">
+    <value>Biztonság</value>
+  </data>
+  <data name="BrowserPresetCustom" xml:space="preserve">
+    <value>Egyéni</value>
+  </data>
+  <data name="BrowserPresetNone" xml:space="preserve">
+    <value>nincs</value>
+  </data>
+  <data name="BrowserRestoreAll" xml:space="preserve">
+    <value>Mind visszaállítása</value>
+  </data>
+  <data name="BrowserCategory_privacy" xml:space="preserve">
+    <value>Adatvédelem</value>
+  </data>
+  <data name="BrowserCategory_ai" xml:space="preserve">
+    <value>Mesterséges intelligencia</value>
+  </data>
+  <data name="BrowserCategory_performance" xml:space="preserve">
+    <value>Teljesítmény</value>
+  </data>
+  <data name="BrowserCategory_security" xml:space="preserve">
+    <value>Biztonság</value>
+  </data>
+  <data name="BrowserSettingApplyConfirm" xml:space="preserve">
+    <value>{0}
+
+Ezek a módosítások történnek, az eredeti értékek mentésével, hogy visszaállíthatók legyenek:
+{1}</value>
+  </data>
+  <data name="BrowserSettingRestoreConfirm" xml:space="preserve">
+    <value>{0}
+
+A TweakHub által módosított értékek visszaállnak. A más által beállított értékek érintetlenek maradnak.
+{1}</value>
+  </data>
+  <data name="BrowserFlagPreview" xml:space="preserve">
+    <value>A(z) {0} flag = Engedélyezve ({1})</value>
+  </data>
+  <data name="BrowserCloseFirst" xml:space="preserve">
+    <value>Zárja be a(z) {0} böngészőt, és próbálja újra: kilépéskor átírja a beállításfájlját.</value>
+  </data>
+  <data name="BrowserLegacyDescription" xml:space="preserve">
+    <value>A TweakHub 1.10 vagy 1.11 verzióval alkalmazott csoportok. Itt állíthatja vissza őket, vagy kapcsolja ki a fenti, ugyanazokat az értékeket lefedő egyedi beállításokat.</value>
+  </data>
+  <data name="BrowserOpenPolicies" xml:space="preserve">
+    <value>Házirendoldal</value>
+  </data>
+  <data name="BrowserOpenFlags" xml:space="preserve">
+    <value>Flags oldal</value>
+  </data>
+  <data name="BrowserSetting_third_party_cookies" xml:space="preserve">
+    <value>Harmadik féltől származó cookie-k blokkolása</value>
+  </data>
+  <data name="BrowserSetting_third_party_cookies_Desc" xml:space="preserve">
+    <value>A webhelyek nem követhetik más domainek által beállított cookie-kkal. Néhány, másik webhelyről beágyazott bejelentkezés leállhat.</value>
+  </data>
+  <data name="BrowserSetting_url_data_collection" xml:space="preserve">
+    <value>Nincs névtelen URL-gyűjtés</value>
+  </data>
+  <data name="BrowserSetting_url_data_collection_Desc" xml:space="preserve">
+    <value>A Chrome-alapú böngészők nem küldik el a felkeresett oldalak címét a keresés és böngészés javításához.</value>
+  </data>
+  <data name="BrowserSetting_domain_reliability" xml:space="preserve">
+    <value>Nincsenek Domain Reliability jelentések</value>
+  </data>
+  <data name="BrowserSetting_domain_reliability_Desc" xml:space="preserve">
+    <value>Rejtett szolgáltatás, amely hálózati hibákról küld jelentést a Google-nek a felkeresett webhelyekkel együtt. A böngésző egyetlen beállítása sem kapcsolja ki.</value>
+  </data>
+  <data name="BrowserSetting_cloud_spellcheck" xml:space="preserve">
+    <value>Helyesírás-ellenőrzés csak ezen a gépen</value>
+  </data>
+  <data name="BrowserSetting_cloud_spellcheck_Desc" xml:space="preserve">
+    <value>A beírt szöveg nem kerül a Google helyesírás-szolgáltatásához; a beépített szótár továbbra is működik.</value>
+  </data>
+  <data name="BrowserSetting_feedback_surveys" xml:space="preserve">
+    <value>Nincsenek visszajelzési felmérések</value>
+  </data>
+  <data name="BrowserSetting_feedback_surveys_Desc" xml:space="preserve">
+    <value>A Chrome nem jelenít meg böngészőn belüli felméréseket, a Biztonságos Böngészés felméréseit sem.</value>
+  </data>
+  <data name="BrowserSetting_error_page_service" xml:space="preserve">
+    <value>Hibaoldalak webszolgáltatás nélkül</value>
+  </data>
+  <data name="BrowserSetting_error_page_service_Desc" xml:space="preserve">
+    <value>Ha egy oldal nem töltődik be, a cím nem kerül a Google-höz vagy a Microsofthoz hasonló oldalak javaslásához.</value>
+  </data>
+  <data name="BrowserSetting_browser_telemetry" xml:space="preserve">
+    <value>Böngészőtelemetria kikapcsolva</value>
+  </data>
+  <data name="BrowserSetting_browser_telemetry_Desc" xml:space="preserve">
+    <value>Kikapcsolja a használati statisztikát a Brave-ben (P3A, stats ping), a diagnosztikai adatokat az Edge-ben, valamint a telemetriát és tanulmányokat a Firefoxban. A Chrome nem kezelt gépen elutasítja ezt a házirendet.</value>
+  </data>
+  <data name="BrowserSetting_network_prediction" xml:space="preserve">
+    <value>Nincs oldal-előtöltés</value>
+  </data>
+  <data name="BrowserSetting_network_prediction_Desc" xml:space="preserve">
+    <value>A böngésző nem tölt be oldalakat és nem keres címeket, mielőtt rákattintana. Kevesebb adat jut a soha meg nem nyitott webhelyekhez; a kattintás kissé lassabbnak tűnhet.</value>
+  </data>
+  <data name="BrowserSetting_webrtc_local_ip" xml:space="preserve">
+    <value>A helyi IP elrejtése WebRTC esetén</value>
+  </data>
+  <data name="BrowserSetting_webrtc_local_ip_Desc" xml:space="preserve">
+    <value>A WebRTC-t használó webhelyek (videohívás) csak a nyilvános címét látják, az otthoni hálózaton belülit nem.</value>
+  </data>
+  <data name="BrowserSetting_search_suggestions" xml:space="preserve">
+    <value>Nincsenek keresési javaslatok gépelés közben</value>
+  </data>
+  <data name="BrowserSetting_search_suggestions_Desc" xml:space="preserve">
+    <value>A címsorba írt szöveg nem kerül a keresőhöz az Enter megnyomása előtt.</value>
+  </data>
+  <data name="BrowserSetting_chrome_variations" xml:space="preserve">
+    <value>Google-kísérletek: csak kritikus javítások</value>
+  </data>
+  <data name="BrowserSetting_chrome_variations_Desc" xml:space="preserve">
+    <value>A Chrome nem vesz részt a Google felhasználókon futtatott kísérleteiben, de az ugyanígy szállított kritikus javításokat megkapja.</value>
+  </data>
+  <data name="BrowserSetting_edge_personalization" xml:space="preserve">
+    <value>Edge: nincs személyre szabási adatküldés</value>
+  </data>
+  <data name="BrowserSetting_edge_personalization_Desc" xml:space="preserve">
+    <value>Az Edge nem küld böngészési adatokat a Microsoftnak a hirdetések, hírek és más szolgáltatások személyre szabásához.</value>
+  </data>
+  <data name="BrowserSetting_edge_shopping" xml:space="preserve">
+    <value>Edge: nincs vásárlási segéd</value>
+  </data>
+  <data name="BrowserSetting_edge_shopping_Desc" xml:space="preserve">
+    <value>Nincsenek árösszehasonlítások, kuponok vagy cashback ajánlatok vásárlás közben.</value>
+  </data>
+  <data name="BrowserSetting_edge_recommendations" xml:space="preserve">
+    <value>Edge: nincsenek ajánlások, Spotlight és Rewards</value>
+  </data>
+  <data name="BrowserSetting_edge_recommendations_Desc" xml:space="preserve">
+    <value>Elrejti a Microsoft böngészőn belüli promócióit, a Spotlight-javaslatokat és a Microsoft Rewards gombot.</value>
+  </data>
+  <data name="BrowserSetting_edge_tracking_strict" xml:space="preserve">
+    <value>Edge: szigorú követésmegelőzés</value>
+  </data>
+  <data name="BrowserSetting_edge_tracking_strict_Desc" xml:space="preserve">
+    <value>A legtöbb, webhelyeken átívelő követőt blokkolja. Egyes oldalak, videók vagy bejelentkezések nem működhetnek, amíg nem engedélyezi a webhelyet.</value>
+  </data>
+  <data name="BrowserSetting_firefox_tracking_protection" xml:space="preserve">
+    <value>Firefox: követés elleni védelem kriptobányászok és ujjlenyomatkészítők ellen is</value>
+  </data>
+  <data name="BrowserSetting_firefox_tracking_protection_Desc" xml:space="preserve">
+    <value>Bekapcsolja a Firefox követés elleni védelmét, és a kriptobányász és ujjlenyomat-készítő szkripteket is blokkolja.</value>
+  </data>
+  <data name="BrowserSetting_firefox_messaging" xml:space="preserve">
+    <value>Firefox: nincsenek ajánlások és bevezető</value>
+  </data>
+  <data name="BrowserSetting_firefox_messaging_Desc" xml:space="preserve">
+    <value>Nincsenek bővítmény- és funkcióajánlások, nincs „Több a Mozillától” rész, és nincs első indítási bevezető.</value>
+  </data>
+  <data name="BrowserSetting_local_ai_model" xml:space="preserve">
+    <value>A helyi MI-modell letöltésének tiltása</value>
+  </data>
+  <data name="BrowserSetting_local_ai_model_Desc" xml:space="preserve">
+    <value>A Chrome és az Edge nem tölti le az eszközön futó MI-modelljét (Gemini Nano, kb. 4 GB), és törli a már letöltöttet. Az ezt igénylő funkciók nem működnek.</value>
+  </data>
+  <data name="BrowserSetting_chrome_ai_features" xml:space="preserve">
+    <value>Chrome: nincs Gemini és MI-funkció</value>
+  </data>
+  <data name="BrowserSetting_chrome_ai_features_Desc" xml:space="preserve">
+    <value>Kikapcsolja a Geminit a Chrome-ban, az AI módot, a Segíts írni funkciót, a lapok összehasonlítását és a fejlesztői eszközök MI-segítségét.</value>
+  </data>
+  <data name="BrowserSetting_edge_copilot" xml:space="preserve">
+    <value>Edge: nincs Copilot ikon és oldalsáv</value>
+  </data>
+  <data name="BrowserSetting_edge_copilot_Desc" xml:space="preserve">
+    <value>Elrejti a Copilot gombot és az oldalsávot, így az abban futó alkalmazások sem töltődnek be a háttérben.</value>
+  </data>
+  <data name="BrowserSetting_brave_leo" xml:space="preserve">
+    <value>Brave: nincs Leo</value>
+  </data>
+  <data name="BrowserSetting_brave_leo_Desc" xml:space="preserve">
+    <value>Kikapcsolja Leót, a Brave MI-asszisztensét.</value>
+  </data>
+  <data name="BrowserSetting_firefox_ai" xml:space="preserve">
+    <value>Firefox: nincsenek MI-funkciók</value>
+  </data>
+  <data name="BrowserSetting_firefox_ai_Desc" xml:space="preserve">
+    <value>Kikapcsolja a Firefox generatív MI-funkcióit, például a csevegőbot-oldalsávot és a hivatkozás-előnézeteket.</value>
+  </data>
+  <data name="BrowserSetting_background_mode" xml:space="preserve">
+    <value>Nincsenek háttérfolyamatok bezárás után</value>
+  </data>
+  <data name="BrowserSetting_background_mode_Desc" xml:space="preserve">
+    <value>A böngésző tényleg bezárul az utolsó ablak bezárásakor, és nem marad a tálcán.</value>
+  </data>
+  <data name="BrowserSetting_memory_saver" xml:space="preserve">
+    <value>Memóriakímélő bekapcsolva</value>
+  </data>
+  <data name="BrowserSetting_memory_saver_Desc" xml:space="preserve">
+    <value>A rég nem használt lapok kikerülnek a memóriából, és megnyitáskor újratöltődnek.</value>
+  </data>
+  <data name="BrowserSetting_edge_startup_boost" xml:space="preserve">
+    <value>Edge: nincs rendszerindítási gyorsítás</value>
+  </data>
+  <data name="BrowserSetting_edge_startup_boost_Desc" xml:space="preserve">
+    <value>Az Edge nem indul el a Windowsszal, és nem tart futó folyamatokat a gyorsabb megnyitáshoz.</value>
+  </data>
+  <data name="BrowserSetting_edge_sleeping_tabs" xml:space="preserve">
+    <value>Edge: alvó lapok bekapcsolva</value>
+  </data>
+  <data name="BrowserSetting_edge_sleeping_tabs_Desc" xml:space="preserve">
+    <value>Az inaktív lapok alvó állapotba kerülnek a memória és a CPU kíméléséért.</value>
+  </data>
+  <data name="BrowserSetting_edge_news_feed" xml:space="preserve">
+    <value>Edge: új lap hírfolyam nélkül</value>
+  </data>
+  <data name="BrowserSetting_edge_news_feed_Desc" xml:space="preserve">
+    <value>Az új lap nem tölti be a Microsoft Start híreit, hirdetéseit és widgetjeit.</value>
+  </data>
+  <data name="BrowserSetting_brave_extras" xml:space="preserve">
+    <value>Brave: nincs Rewards, Wallet, VPN és Hírek</value>
+  </data>
+  <data name="BrowserSetting_brave_extras_Desc" xml:space="preserve">
+    <value>Kikapcsolja a Brave beépített kripto-, VPN- és hírszolgáltatásait, a háttérben futó működésüket is.</value>
+  </data>
+  <data name="BrowserSetting_parallel_downloads" xml:space="preserve">
+    <value>Párhuzamos letöltés</value>
+  </data>
+  <data name="BrowserSetting_parallel_downloads_Desc" xml:space="preserve">
+    <value>A nagy fájlok egyszerre több kapcsolaton töltődnek le, ami gyakran gyorsabb. Módosítás előtt zárja be a böngészőt.</value>
+  </data>
+  <data name="BrowserSetting_dns_over_https" xml:space="preserve">
+    <value>DNS over HTTPS (automatikus)</value>
+  </data>
+  <data name="BrowserSetting_dns_over_https_Desc" xml:space="preserve">
+    <value>A címlekérdezések titkosítva mennek, ha a DNS-szolgáltatója támogatja; egyébként normál lekérdezés történik.</value>
+  </data>
+  <data name="BrowserSetting_https_upgrades" xml:space="preserve">
+    <value>Váltás HTTPS-re, ha lehet</value>
+  </data>
+  <data name="BrowserSetting_https_upgrades_Desc" xml:space="preserve">
+    <value>A http:// oldalakra mutató hivatkozások HTTPS-en nyílnak meg, ha a webhely támogatja.</value>
+  </data>
+  <data name="BrowserSetting_https_only_balanced" xml:space="preserve">
+    <value>Figyelmeztetés a csak HTTP-s webhelyek előtt</value>
+  </data>
+  <data name="BrowserSetting_https_only_balanced_Desc" xml:space="preserve">
+    <value>Csak HTTPS mód, kiegyensúlyozott: a böngésző figyelmeztet, mielőtt HTTPS nélküli webhelyet nyitna meg.</value>
+  </data>
+  <data name="BrowserSetting_block_external_extensions" xml:space="preserve">
+    <value>Más programok által telepített bővítmények tiltása</value>
+  </data>
+  <data name="BrowserSetting_block_external_extensions_Desc" xml:space="preserve">
+    <value>Más szoftverek nem adhatnak többé a háta mögött bővítményt a böngészőhöz.</value>
+  </data>
+  <data name="BrowserSetting_password_leak" xml:space="preserve">
+    <value>Kiszivárgott jelszavak ellenőrzése</value>
+  </data>
+  <data name="BrowserSetting_password_leak_Desc" xml:space="preserve">
+    <value>A mentett jelszavakat ismert adatszivárgásokkal veti össze (Chrome jelszó-ellenőrzés, Edge Password Monitor).</value>
+  </data>
+  <data name="BrowserSetting_edge_typosquatting" xml:space="preserve">
+    <value>Edge: elírt webcímek elleni védelem</value>
+  </data>
+  <data name="BrowserSetting_edge_typosquatting_Desc" xml:space="preserve">
+    <value>Az Edge figyelmeztet, ha elírja egy népszerű webhely címét, és hasonmás oldalra jut.</value>
+  </data>
+  <data name="BrowserSetting_download_restrictions" xml:space="preserve">
+    <value>Kártékony letöltések blokkolása</value>
+  </data>
+  <data name="BrowserSetting_download_restrictions_Desc" xml:space="preserve">
+    <value>A Biztonságos Böngészés vagy a SmartScreen által kártevőnek minősített letöltések nem csak figyelmeztetést kapnak, hanem blokkolódnak.</value>
+  </data>
+  <data name="BrowserSetting_enhanced_safe_browsing" xml:space="preserve">
+    <value>Fokozott Biztonságos Böngészés</value>
+  </data>
+  <data name="BrowserSetting_enhanced_safe_browsing_Desc" xml:space="preserve">
+    <value>Erősebb, valós idejű védelem adathalászat és kártevők ellen. Több böngészési adatot küld a Google-nek.</value>
+  </data>
+  <data name="BrowserSetting_block_device_apis" xml:space="preserve">
+    <value>A webhelyek nem kérhetnek USB-, soros, HID- vagy Bluetooth-eszközt</value>
+  </data>
+  <data name="BrowserSetting_block_device_apis_Desc" xml:space="preserve">
+    <value>A webhelyek nem kérhetnek hozzáférést csatlakoztatott eszközökhöz. Az egerek, billentyűzetek és kontrollerek webes konfigurátorai nem működnek.</value>
+  </data>
+  <data name="BrowserSetting_strict_origin_isolation" xml:space="preserve">
+    <value>Szigorú eredetelkülönítés</value>
+  </data>
+  <data name="BrowserSetting_strict_origin_isolation_Desc" xml:space="preserve">
+    <value>Minden webhely-eredet saját folyamatot kap, ami erősebb gát az oldalcsatornás támadások ellen. Több memóriát használ. Módosítás előtt zárja be a böngészőt.</value>
+  </data>
+  <data name="BrowserSettingBrowsers" xml:space="preserve">
+    <value>Böngészők: {0}</value>
+  </data>
+  <data name="BrowserSettingNotInstalled" xml:space="preserve">
+    <value>{0} (nincs telepítve)</value>
+  </data>
+  <data name="BrowserSettingNoBrowser" xml:space="preserve">
+    <value>Nem érhető el: egyik böngésző sincs telepítve ({0}).</value>
+  </data>
+  <data name="BrowserSettingFlagNote" xml:space="preserve">
+    <value>Kísérleti flag: a böngésző saját beállításfájljába íródik, ezért a böngészőt előbb be kell zárni.</value>
+  </data>
+  <data name="BrowserSettingRestartNote" xml:space="preserve">
+    <value>A böngésző újraindítása után lép életbe.</value>
+  </data>
+  <data name="BrowserSettingDetails" xml:space="preserve">
+    <value>Részletek megjelenítése</value>
+  </data>
+  <data name="BrowserSettingLocked" xml:space="preserve">
+    <value>A TweakHubon kívül beállítva. Kattintson, hogy itt kezelje.</value>
+  </data>
+  <data name="BrowserRestartButton" xml:space="preserve">
+    <value>{0} újraindítása</value>
+  </data>
+  <data name="BrowserRestartHint" xml:space="preserve">
+    <value>A módosítás alkalmazásához indítsa újra: {0}</value>
+  </data>
+  <data name="BrowserRestartConfirm" xml:space="preserve">
+    <value>A(z) {0} bezárul, majd újra megnyílik a módosítások alkalmazásához. Újranyissa a most megnyitott lapokat?</value>
+  </data>
+  <data name="BrowserRestartKeepTabs" xml:space="preserve">
+    <value>Újraindítás a lapok visszanyitásával</value>
+  </data>
+  <data name="BrowserRestartNoTabs" xml:space="preserve">
+    <value>Újraindítás lapok nélkül</value>
+  </data>
+  <data name="BrowserRestartFirefox" xml:space="preserve">
+    <value>A Firefox bezárul, majd újra megnyílik a módosítások alkalmazásához. A lapokat csak akkor nyitja vissza, ha a beállításaiban be van kapcsolva az „Előző ablakok és lapok megnyitása”.</value>
+  </data>
+  <data name="BrowserRestartFailed" xml:space="preserve">
+    <value>A(z) {0} nem zárult be. Zárja be, és nyissa meg újra.</value>
+  </data>
+  <data name="BrowserExtensionsTitle" xml:space="preserve">
+    <value>Bővítmények</value>
+  </data>
+  <data name="BrowserExtInstalled" xml:space="preserve">
+    <value>Telepítve</value>
+  </data>
+  <data name="BrowserExtAvailable" xml:space="preserve">
+    <value>Ajánlott, nincs telepítve</value>
+  </data>
+  <data name="BrowserSaveSelection" xml:space="preserve">
+    <value>Kijelölés mentése</value>
+  </data>
+  <data name="BrowserMyPreset" xml:space="preserve">
+    <value>Saját előbeállítás</value>
+  </data>
+  <data name="BrowserInPreset" xml:space="preserve">
+    <value>Hozzáadás a saját előbeállításhoz vagy eltávolítás belőle</value>
+  </data>
+  <data name="BrowserApplyHint" xml:space="preserve">
+    <value>Saját előbeállítás alkalmazása: bekapcsolja a megcsillagozott beállításokat, és telepíti a megcsillagozott bővítményeket.</value>
+  </data>
+  <data name="BrowserSaveHint" xml:space="preserve">
+    <value>Hozzáadja a saját előbeállításhoz mindazt, ami ezen a gépen be van kapcsolva vagy telepítve.</value>
+  </data>
+  <data name="BrowserSettingRelock" xml:space="preserve">
+    <value>Feloldva: a TweakHub módosíthatja. Kattintson az újbóli zároláshoz.</value>
+  </data>
+  <data name="BrowserPresetsLabel" xml:space="preserve">
+    <value>Előbeállítások</value>
+  </data>
+  <data name="BrowserPresetHint" xml:space="preserve">
+    <value>{0} beállítást kapcsol be. Telepíti: {1}</value>
+  </data>
+  <data name="BrowserExtDisable" xml:space="preserve">
+    <value>Letiltás</value>
+  </data>
+  <data name="BrowserExtEnable" xml:space="preserve">
+    <value>Bekapcsolás</value>
+  </data>
+  <data name="BrowserExtUninstall" xml:space="preserve">
+    <value>Eltávolítás</value>
+  </data>
+  <data name="BrowserExtDisabled" xml:space="preserve">
+    <value>A TweakHub letiltotta</value>
+  </data>
+  <data name="BrowserExtBlockedElsewhere" xml:space="preserve">
+    <value>Másik házirend blokkolja</value>
+  </data>
+  <data name="BrowserExtensionsPage" xml:space="preserve">
+    <value>Bővítmények oldala</value>
+  </data>
+  <data name="BrowserOpenBrowser" xml:space="preserve">
+    <value>{0} megnyitása</value>
+  </data>
+  <data name="BrowserPasteAddress" xml:space="preserve">
+    <value>A(z) {0} nem engedi, hogy más programok megnyissák ezt az oldalt.
+
+A cím már a vágólapon van. Nyissa meg a(z) {0} böngészőt, kattintson a címsorba, nyomja meg a Ctrl+V, majd az Enter billentyűt.</value>
+  </data>
+  <data name="BrowserDisableConfirm" xml:space="preserve">
+    <value>Letiltja ezt: {0}, ebben: {1}? Böngészőházirend kapcsolja ki; az itteni „Engedélyezés” visszakapcsolja.
+
+{2}</value>
+  </data>
+  <data name="BrowserUninstallConfirm" xml:space="preserve">
+    <value>A(z) {0} bővítményt nem a TweakHub telepítette, ezért a(z) {1} böngészőnek kell eltávolítania: használja az áruházi oldalán vagy a bővítmények oldalán lévő gombot.</value>
+  </data>
+  <data name="GamingSetup" xml:space="preserve">
+    <value>Játékbeállítás</value>
+  </data>
+  <data name="GamingSetupHint" xml:space="preserve">
+    <value>Egy rövid, rögzített listán szereplő háttérszolgáltatások, indítási alkalmazások és feladatok kikapcsolása. Semmi sem törlődik, és a „Visszaállítás” visszavonja.</value>
+  </data>
+  <data name="GamingRestore" xml:space="preserve">
+    <value>Játékbeállítás visszaállítása</value>
+  </data>
+  <data name="GamingPreviewTitle" xml:space="preserve">
+    <value>Játékbeállítás</value>
+  </data>
+  <data name="GamingPreviewMessage" xml:space="preserve">
+    <value>Jelölje be, mit kapcsoljon ki. Semmi sem lesz eltávolítva, és a „Visszaállítás” mindent visszahoz. Az utána mutatott folyamatszámok csak megfigyelések, nem nagyobb teljesítmény ígérete.</value>
+  </data>
+  <data name="GamingPreviewElevation" xml:space="preserve">
+    <value>A Windows egyszer rendszergazdai engedélyt kér.</value>
+  </data>
+  <data name="GamingResultTitle" xml:space="preserve">
+    <value>Játékbeállítás eredménye</value>
+  </data>
+  <data name="GamingRestoreTitle" xml:space="preserve">
+    <value>Játékbeállítás visszaállítása</value>
+  </data>
+  <data name="GamingRestoreConfirm" xml:space="preserve">
+    <value>Visszaállítja a Játékbeállítás által módosított indítási beállításokat? Amit azóta Ön változtatott, az érintetlen marad.</value>
+  </data>
+  <data name="GamingNothingToDo" xml:space="preserve">
+    <value>Most nincs mit módosítani:</value>
+  </data>
+  <data name="GamingProcesses" xml:space="preserve">
+    <value>Futó folyamatok: {0} előtte, {1} utána (csak megfigyelés).</value>
+  </data>
+  <data name="GamingDeferred" xml:space="preserve">
+    <value>{0} módosítás kijelentkezés vagy újraindítás után lép életbe.</value>
+  </data>
+  <data name="GamingOutcomeStoppedNow" xml:space="preserve">
+    <value>{0}: kikapcsolva és most leállítva</value>
+  </data>
+  <data name="GamingOutcomeStartupChanged" xml:space="preserve">
+    <value>{0}: a következő bejelentkezéstől vagy újraindítástól kikapcsolva</value>
+  </data>
+  <data name="GamingOutcomeAlreadyConfigured" xml:space="preserve">
+    <value>{0}: már ki volt kapcsolva</value>
+  </data>
+  <data name="GamingOutcomeSkipped" xml:space="preserve">
+    <value>{0}: kihagyva</value>
+  </data>
+  <data name="GamingOutcomeFailed" xml:space="preserve">
+    <value>{0}: sikertelen</value>
+  </data>
+  <data name="GamingOutcomeRestored" xml:space="preserve">
+    <value>{0}: visszaállítva</value>
+  </data>
+  <data name="GamingOutcomeAlreadyRestored" xml:space="preserve">
+    <value>{0}: már a korábbi állapotban</value>
+  </data>
+  <data name="GamingOutcomeConflict" xml:space="preserve">
+    <value>{0}: érintetlenül hagyva, a Játékbeállítás után megváltozott</value>
+  </data>
+  <data name="GamingReasonNotFound" xml:space="preserve">
+    <value>nem található</value>
+  </data>
+  <data name="GamingReasonUnverified" xml:space="preserve">
+    <value>nem igazolható, hogy a várt program</value>
+  </data>
+  <data name="GamingReasonManagedElsewhere" xml:space="preserve">
+    <value>a Karbantartás vagy az Indítás részben kezelhető</value>
+  </data>
+  <data name="GamingReasonChanged" xml:space="preserve">
+    <value>az előnézet óta megváltozott</value>
+  </data>
+  <data name="GamingReasonOtherAccount" xml:space="preserve">
+    <value>másik fiókhoz tartozik</value>
+  </data>
+  <data name="GamingReasonDependentsRunning" xml:space="preserve">
+    <value>más futó szolgáltatások függenek tőle</value>
+  </data>
+  <data name="GamingReasonFeatureInUse" xml:space="preserve">
+    <value>a funkció használatban van</value>
+  </data>
+  <data name="GamingReasonUnknown" xml:space="preserve">
+    <value>váratlan állapot</value>
+  </data>
+  <data name="GamingReasonStartFailed" xml:space="preserve">
+    <value>nem indítható újra</value>
+  </data>
+  <data name="GamingItemMapsBroker" xml:space="preserve">
+    <value>Offline térképek szolgáltatás</value>
+  </data>
+  <data name="GamingItemPcaSvc" xml:space="preserve">
+    <value>Programkompatibilitási segéd</value>
+  </data>
+  <data name="GamingItemRetailDemo" xml:space="preserve">
+    <value>Kereskedelmi bemutató szolgáltatás</value>
+  </data>
+  <data name="GamingItemDiscord" xml:space="preserve">
+    <value>Discord bejelentkezéskor</value>
+  </data>
+  <data name="GamingItemSteam" xml:space="preserve">
+    <value>Steam bejelentkezéskor</value>
+  </data>
+  <data name="GamingItemEpicGamesLauncher" xml:space="preserve">
+    <value>Epic Games Launcher bejelentkezéskor</value>
+  </data>
+  <data name="GamingItemEdgeAutoLaunch" xml:space="preserve">
+    <value>Edge háttérindítás bejelentkezéskor</value>
+  </data>
+  <data name="GamingItemCeipConsolidator" xml:space="preserve">
+    <value>Felhasználói élmény fokozása program feladata</value>
+  </data>
+  <data name="GamingItemFeedbackDmClient" xml:space="preserve">
+    <value>Visszajelzési felmérés feladata</value>
+  </data>
+  <data name="GamingItemFeedbackDmClientScenario" xml:space="preserve">
+    <value>Visszajelzési felmérés letöltési feladata</value>
+  </data>
+  <data name="GamingItemChromePehDaily" xml:space="preserve">
+    <value>Chrome segédfeladat (napi)</value>
+  </data>
+  <data name="GamingItemChromePehMetrics" xml:space="preserve">
+    <value>Chrome segédfeladat (mérőszámok)</value>
+  </data>
+  <data name="GamingImpactMapsBroker" xml:space="preserve">
+    <value>A letöltött offline térképek nem frissülnek többé a háttérben.</value>
+  </data>
+  <data name="GamingImpactPcaSvc" xml:space="preserve">
+    <value>A Windows nem javasol többé kompatibilitási javításokat régi programokhoz.</value>
+  </data>
+  <data name="GamingImpactRetailDemo" xml:space="preserve">
+    <value>Normál gépen semmi: csak az áruházi bemutató módot szolgálja.</value>
+  </data>
+  <data name="GamingImpactDiscord" xml:space="preserve">
+    <value>A Discord nem nyílik meg bejelentkezéskor; szükség esetén indítsa el kézzel.</value>
+  </data>
+  <data name="GamingImpactSteam" xml:space="preserve">
+    <value>A Steam nem nyílik meg bejelentkezéskor; a letöltések várnak, amíg el nem indítja.</value>
+  </data>
+  <data name="GamingImpactEpicGamesLauncher" xml:space="preserve">
+    <value>Az Epic Games Launcher nem nyílik meg bejelentkezéskor; a frissítések várnak, amíg el nem indítja.</value>
+  </data>
+  <data name="GamingImpactEdgeAutoLaunch" xml:space="preserve">
+    <value>Az Edge nem töltődik be előre a háttérben; kissé lassabban nyílhat meg.</value>
+  </data>
+  <data name="GamingImpactCeipConsolidator" xml:space="preserve">
+    <value>A Windows nem küld többé használati statisztikát ebből a feladatból.</value>
+  </data>
+  <data name="GamingImpactFeedbackDmClient" xml:space="preserve">
+    <value>A Windows nem készít elő többé visszajelzési felméréseket.</value>
+  </data>
+  <data name="GamingImpactFeedbackDmClientScenario" xml:space="preserve">
+    <value>A Windows nem tölti le többé a visszajelzési felmérések tartalmát.</value>
+  </data>
+  <data name="GamingImpactChromePehDaily" xml:space="preserve">
+    <value>A Chrome segédprogramja nem futtatja többé a napi ellenőrzését.</value>
+  </data>
+  <data name="GamingImpactChromePehMetrics" xml:space="preserve">
+    <value>A Chrome segédprogramja nem küldi többé a használati mérőszámait.</value>
+  </data>
+</root>
