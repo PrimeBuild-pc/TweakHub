@@ -36,7 +36,7 @@
                 <Border Style="{StaticResource SettingsCardStyle}" CornerRadius="5">
                     <StackPanel>
                         <TextBlock x:Name="PathLabel" Text="{loc:Loc Tweaks:RegistryPathLabel}" Style="{StaticResource FieldLabelStyle}"/>
-                        <TextBox x:Name="PathTextBox" FontFamily="Consolas" Margin="0,0,0,12" Style="{StaticResource FieldInputStyle}"
+                        <TextBox x:Name="PathTextBox" FontFamily="Consolas" FlowDirection="LeftToRight" Margin="0,0,0,12" Style="{StaticResource FieldInputStyle}"
                                  AutomationProperties.LabeledBy="{Binding ElementName=PathLabel}"/>
 
                         <TextBlock x:Name="ValueNameLabel" Text="{loc:Loc Tweaks:ValueName}" Style="{StaticResource FieldLabelStyle}"/>
@@ -76,7 +76,7 @@
                         </Grid>
 
                         <TextBlock x:Name="DataLabel" Text="{loc:Loc Tweaks:Value}" Style="{StaticResource FieldLabelStyle}"/>
-                        <TextBox x:Name="DataTextBox" FontFamily="Consolas" Style="{StaticResource FieldInputStyle}"
+                        <TextBox x:Name="DataTextBox" FontFamily="Consolas" FlowDirection="LeftToRight" Style="{StaticResource FieldInputStyle}"
                                  AutomationProperties.LabeledBy="{Binding ElementName=DataLabel}"/>
                     </StackPanel>
                 </Border>

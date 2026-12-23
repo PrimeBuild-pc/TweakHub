@@ -51,7 +51,7 @@
 
                         <TextBlock x:Name="ActionValueLabel" Text="{loc:Loc Tools:CustomToolDialogValue}" Style="{StaticResource FieldLabelStyle}"/>
                         <TextBox x:Name="ActionValueTextBox" Style="{StaticResource FieldMultilineStyle}" MaxLength="8192" Height="88" AcceptsReturn="True"
-                                 TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" FontFamily="Consolas"
+                                 TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" FontFamily="Consolas" FlowDirection="LeftToRight"
                                  AutomationProperties.LabeledBy="{Binding ElementName=ActionValueLabel}"/>
                         <TextBlock x:Name="ActionHelpText" Margin="0,6,0,0" TextWrapping="Wrap"
                                    Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>

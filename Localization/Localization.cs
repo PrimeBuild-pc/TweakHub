@@ -63,13 +63,12 @@ public static class L
     public static MessageBoxOptions MessageBoxOptions =>
         IsRightToLeft ? MessageBoxOptions.RtlReading | MessageBoxOptions.RightAlign : MessageBoxOptions.None;
 
-    // Window itself already overrides FlowDirection, so each of our window types gets the right-to-left default.
+    // Set on each window instance: a metadata default is not inherited by the window's content.
     public static void ApplyFlowDirection()
     {
         if (!IsRightToLeft) return;
-        foreach (var window in typeof(L).Assembly.GetTypes().Where(type => type.IsSubclassOf(typeof(Window))))
-            FrameworkElement.FlowDirectionProperty.OverrideMetadata(window,
-                new FrameworkPropertyMetadata(FlowDirection.RightToLeft, FrameworkPropertyMetadataOptions.Inherits));
+        EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent,
+            new RoutedEventHandler((window, _) => ((Window)window).FlowDirection = FlowDirection.RightToLeft));
     }
 
     public static bool RequiresRestart(string? language) => ResolveCulture(language, _systemCulture).Name != Culture.Name;

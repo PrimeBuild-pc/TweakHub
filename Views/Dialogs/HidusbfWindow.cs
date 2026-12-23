@@ -38,6 +38,7 @@ internal sealed class HidusbfWindow : WorkshopWindow
         _devices.MaxWidth = 420;
         _rates = Choice(device, "Tools:HidusbfRate", Array.Empty<int>());
         _rates.ItemStringFormat = "{0} Hz";
+        _rates.FlowDirection = FlowDirection.LeftToRight;
         _devices.SelectionChanged += (_, _) => ShowDevice();
         _rates.SelectionChanged += (_, _) => UpdateButtons();
         _apply = Button(device, "Tools:HidusbfApply", async (_, _) => await ApplyAsync());

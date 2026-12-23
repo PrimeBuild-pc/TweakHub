@@ -67,7 +67,7 @@
                                 <TextBlock Text="{Binding KindText}" Style="{StaticResource LabelTextStyle}" Margin="10,0,0,0" VerticalAlignment="Center"/>
                                 <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource BadgeTemplate}"/>
                             </StackPanel>
-                            <TextBlock FontSize="12" FontFamily="Cascadia Mono, Consolas" Margin="0,4,0,0"
+                            <TextBlock FontSize="12" FontFamily="Cascadia Mono, Consolas" FlowDirection="LeftToRight" Margin="0,4,0,0"
                                        Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}">
                                 <Run Text="{Binding LinkText, Mode=OneWay}"/>
                                 <Run Text="  ·  "/>

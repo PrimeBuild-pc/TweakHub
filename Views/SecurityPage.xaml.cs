@@ -376,6 +376,7 @@ public partial class SecurityPage : Page
             AddCell(HashGrid, row, 0, label, "SystemControlForegroundBaseMediumBrush");
             var text = AddCell(HashGrid, row, 1, value, "SystemControlForegroundBaseHighBrush");
             text.FontFamily = new FontFamily("Cascadia Mono, Consolas");
+            text.FlowDirection = FlowDirection.LeftToRight;
             text.FontSize = 11;
             var copy = new Button
             {

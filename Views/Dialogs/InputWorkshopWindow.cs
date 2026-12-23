@@ -50,6 +50,7 @@ internal sealed partial class InputWorkshopWindow : WorkshopWindow
         Button(pads, "Neutral", (_, _) => StartController(true));
         var screens = Row();
         _displays = Choice(screens, "Monitor", ReadDisplays());
+        _displays.FlowDirection = FlowDirection.LeftToRight;
         Button(screens, "Monitor", (_, _) => ShowPatterns());
         Button(screens, "ShowMotion", (_, _) => ShowPatterns(motion: true));
         Button(screens, "Refresh", (_, _) =>
