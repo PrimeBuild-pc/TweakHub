@@ -10,6 +10,7 @@ internal sealed record DeviceDiagnosticRow(DateTimeOffset Time, InterruptSample?
 internal static class DeviceDiagnostics
 {
     internal const int SampleCount = 15;
+    internal static readonly TimeSpan Timeout = TimeSpan.FromSeconds(45);
 
     // WMI returns localized-Windows-independent counters. A failing read leaves a gap instead of recording zero activity.
     internal static string CaptureScript(int sampleCount) => $$"""
@@ -58,7 +59,7 @@ internal static class DeviceDiagnostics
     public static async Task<DeviceDiagnosticCapture?> CaptureAsync(CancellationToken cancellationToken)
     {
         var result = await PowerShellService.Instance.ExecuteScriptAsync(CaptureScript(SampleCount),
-            timeout: TimeSpan.FromSeconds(45), cancellationToken: cancellationToken).ConfigureAwait(false);
+            timeout: Timeout, cancellationToken: cancellationToken).ConfigureAwait(false);
         if (!result.Success || string.IsNullOrWhiteSpace(result.Output)) return null;
 
         var capture = JsonSerializer.Deserialize<DeviceDiagnosticCapture>(result.Output);
