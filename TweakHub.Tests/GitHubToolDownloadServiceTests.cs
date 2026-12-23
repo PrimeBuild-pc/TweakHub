@@ -7,6 +7,7 @@ using System.Text.Json;
 using NUnit.Framework;
 using TweakHub.Models;
 using TweakHub.Services;
+using TweakHub.Views;
 
 namespace TweakHub.Tests;
 
@@ -65,6 +66,16 @@ public class GitHubToolDownloadServiceTests
         var saved = await new GitHubToolDownloadService(client, () => directory.Path).DownloadAsync(source);
 
         Assert.That(Path.GetFileName(saved), Is.EqualTo(name));
+    }
+
+    [Test]
+    public void StuttometerDownloadsThePortableApp()
+    {
+        ShortcutService.Instance.Initialize();
+        var tool = ShortcutService.Instance.ExternalTools.Single(entry => entry.Name == "Stuttometer");
+
+        Assert.That(GitHubToolDownloadService.SourceFor(tool, Architecture.X64)?.InstallerName, Is.EqualTo("stuttometer_gui.exe"));
+        Assert.That(new ExternalToolsPage.ToolItem(tool, _ => { }, null, false).ActionText, Is.EqualTo(TweakHub.Localization.L.Get("Tools:DownloadFromPublisher")));
     }
 
     [TestCase("https://example.test/installer.exe")]

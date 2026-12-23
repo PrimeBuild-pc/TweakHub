@@ -948,7 +948,7 @@ Esto puede deberse a permisos insuficientes o a que la aplicación de destino no
     <value>Entorno de rescate gratuito basado en Windows 11 con herramientas de diagnóstico, restablecimiento de contraseñas, particiones, copias de seguridad y recuperación de datos. Graba la ISO en USB con Rufus o Ventoy y verifica antes su checksum. Abre solo el sitio oficial.</value>
   </data>
   <data name="DescriptionSCSKiller" xml:space="preserve">
-    <value>Precompila los shaders de los juegos en la caché del controlador NVIDIA o AMD antes de jugar para reducir los tirones por compilación de shaders. Las actualizaciones del controlador vacían la caché, así que vuelve a precompilar después. GPL-3.0; las únicas descargas oficiales son las versiones de GitHub, que se abren.</value>
+    <value>Precompila los shaders de los juegos en la caché del controlador NVIDIA o AMD antes de jugar para reducir los tirones por compilación de shaders. Las actualizaciones del controlador vacían la caché, así que vuelve a precompilar después. GPL-3.0. El grabador opcional añade una DLL a la carpeta del juego: no lo uses en juegos con antitrampas.</value>
   </data>
   <data name="DescriptionOpenBoardView" xml:space="preserve">
     <value>Visor de código abierto de archivos .brd y otros formatos boardview usados en la reparación a nivel de componente de placas base y GPU. Los archivos boardview proceden de terceros: abre solo archivos de fuentes de confianza. Abre solo la página oficial de versiones.</value>
@@ -1407,5 +1407,8 @@ Después tendrás {2} segundos para confirmar que sigue funcionando. Sin confirm
   </data>
   <data name="DescriptionRevoUninstaller" xml:space="preserve">
     <value>Desinstala programas y elimina los restos que dejan</value>
+  </data>
+  <data name="DescriptionStuttometer" xml:space="preserve">
+    <value>Muestra la causa probable de cada tirón en un juego: compilación de shaders, memoria de vídeo, controladores, disco u otros procesos que ocupan la CPU. Portátil y de código abierto (GPL-3.0); requiere permisos de administrador.</value>
   </data>
 </root>

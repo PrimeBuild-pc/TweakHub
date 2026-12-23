@@ -300,6 +300,7 @@ public class ShortcutServiceTests
     [TestCase("Canarytokens", "https://canarytokens.org/", "OSINT & Security")]
     [TestCase("scrcpy", "", "System Utilities", "Genymobile.scrcpy")]
     [TestCase("TMR (Test Memory R)", "https://github.com/jlpetz/Test-Memory-R/releases/latest", "CPU & Memory")]
+    [TestCase("Stuttometer", "https://github.com/xdr0p/stuttometer/releases/latest", "Monitoring & Diagnostics")]
     [TestCase("Zeyh DRAM Tweaker", "https://github.com/zeyhcrazy/ZeyhDramTweaker", "CPU & Memory")]
     [TestCase("Ryzen LoopFmax", "https://skatterbencher.com/ryzen-loopfmax/", "CPU & Memory")]
     [TestCase("CCBoot", "https://www.ccboot.com/download.htm", "Deployment & PXE")]

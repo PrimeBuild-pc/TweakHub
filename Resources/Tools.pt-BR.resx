@@ -948,7 +948,7 @@ Isso pode ocorrer por falta de permissões ou porque o aplicativo de destino nã
     <value>Ambiente de resgate gratuito baseado no Windows 11 com ferramentas de diagnóstico, redefinição de senha, particionamento, backup e recuperação de dados. Grave a ISO em um USB com Rufus ou Ventoy e verifique a soma de verificação antes. Abre apenas o site oficial.</value>
   </data>
   <data name="DescriptionSCSKiller" xml:space="preserve">
-    <value>Pré-compila shaders de jogos no cache do driver NVIDIA ou AMD antes de você jogar, para reduzir engasgos de compilação de shaders. Atualizações de driver limpam o cache, então aqueça-o de novo depois. GPL-3.0; os downloads oficiais são apenas as versões no GitHub, que este item abre.</value>
+    <value>Pré-compila shaders de jogos no cache do driver NVIDIA ou AMD antes de você jogar, para reduzir engasgos de compilação de shaders. Atualizações de driver limpam o cache, então aqueça-o de novo depois. GPL-3.0. O gravador opcional adiciona uma DLL à pasta do jogo: não o use em jogos com anti-cheat.</value>
   </data>
   <data name="DescriptionOpenBoardView" xml:space="preserve">
     <value>Visualizador de código aberto para arquivos .brd e outros boardview usados no reparo de placas-mãe e GPUs em nível de componente. Arquivos boardview vêm de terceiros; abra apenas arquivos de fontes em que você confia. Abre apenas a página oficial de versões.</value>
@@ -1407,5 +1407,8 @@ Depois você terá {2} segundos para confirmar que ele continua funcionando. Sem
   </data>
   <data name="DescriptionRevoUninstaller" xml:space="preserve">
     <value>Desinstala programas e remove o que eles deixam para trás</value>
+  </data>
+  <data name="DescriptionStuttometer" xml:space="preserve">
+    <value>Mostra a causa provável de cada engasgo em um jogo: compilação de shaders, memória de vídeo, drivers, disco ou outros processos ocupando a CPU. Portátil e de código aberto (GPL-3.0); requer direitos de administrador.</value>
   </data>
 </root>

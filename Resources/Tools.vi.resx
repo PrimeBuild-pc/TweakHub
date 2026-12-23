@@ -948,7 +948,7 @@ Có thể do thiếu quyền hoặc ứng dụng đích không khả dụng.</va
     <value>Môi trường cứu hộ miễn phí dựa trên Windows 11, có công cụ chẩn đoán, đặt lại mật khẩu, phân vùng, sao lưu và cứu dữ liệu. Ghi ISO vào USB bằng Rufus hoặc Ventoy và xác minh mã kiểm tra trước. Chỉ mở trang chính thức.</value>
   </data>
   <data name="DescriptionSCSKiller" xml:space="preserve">
-    <value>Biên dịch trước shader của game vào bộ đệm trình điều khiển NVIDIA hoặc AMD trước khi chơi để giảm giật do biên dịch shader. Cập nhật trình điều khiển sẽ xóa bộ đệm, nên hãy làm nóng lại sau đó. GPL-3.0; bản tải chính thức chỉ là các bản phát hành GitHub mà mục này mở.</value>
+    <value>Biên dịch trước shader của game vào bộ đệm trình điều khiển NVIDIA hoặc AMD trước khi chơi để giảm giật do biên dịch shader. Cập nhật trình điều khiển sẽ xóa bộ đệm, nên hãy làm nóng lại sau đó. GPL-3.0. Trình ghi tùy chọn thêm một tệp DLL vào thư mục game: không dùng với game có chống gian lận.</value>
   </data>
   <data name="DescriptionOpenBoardView" xml:space="preserve">
     <value>Trình xem mã nguồn mở cho tệp .brd và các tệp boardview khác dùng khi sửa bo mạch chủ và GPU ở mức linh kiện. Tệp boardview đến từ bên thứ ba; chỉ mở tệp từ nguồn bạn tin cậy. Chỉ mở trang bản phát hành chính thức.</value>
@@ -1407,5 +1407,8 @@ Sau đó bạn có {2} giây để xác nhận thiết bị vẫn hoạt động
   </data>
   <data name="DescriptionRevoUninstaller" xml:space="preserve">
     <value>Gỡ chương trình và xóa những gì chúng để lại</value>
+  </data>
+  <data name="DescriptionStuttometer" xml:space="preserve">
+    <value>Cho biết nguyên nhân có khả năng gây ra từng lần giật trong game: biên dịch shader, bộ nhớ đồ họa, trình điều khiển, ổ đĩa hoặc tiến trình khác chiếm CPU. Không cần cài đặt, mã nguồn mở (GPL-3.0); cần quyền quản trị viên.</value>
   </data>
 </root>
