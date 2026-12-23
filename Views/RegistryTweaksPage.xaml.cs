@@ -568,6 +568,7 @@ namespace TweakHub.Views
             finally
             {
                 toggle.IsEnabled = true;
+                if (tweak.Id == TweakService.ManualUpdatesId) await RefreshWindowsUpdatePresetAsync();
             }
         }
 
