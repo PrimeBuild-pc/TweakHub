@@ -1048,7 +1048,8 @@ namespace TweakHub.Services
 
             var changes = GetCompositeRegistryChanges(tweak.Id);
             if (tweak.Id == ManualUpdatesId)
-                return await SetManualUpdatesAsync(registry, enable, WindowsUpdatePresetService.Instance.HasAnySnapshot);
+                return await WindowsUpdatePresetService.Instance.RunExclusiveAsync(
+                    presetSnapshot => SetManualUpdatesAsync(registry, enable, presetSnapshot));
             if (changes.Count > 0)
                 return enable
                     ? await registry.ApplyValuesWithDetailsAsync(changes)

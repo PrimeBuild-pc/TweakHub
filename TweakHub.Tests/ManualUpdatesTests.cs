@@ -117,6 +117,24 @@ public class ManualUpdatesTests
         Assert.That(_registry.HasBackup(_switch[0].KeyPath, "AUOptions"), Is.False);
     }
 
+    [Test]
+    public async Task RefusesWhileAModeIsBeingAppliedAndWorksAfterwards()
+    {
+        var modes = new WindowsUpdatePresetService("missing.ps1", Path.Combine(_dataPath, "none.json"), () => false);
+        var running = new TaskCompletionSource<string?>();
+        var mode = modes.RunExclusiveAsync(_ => running.Task);
+        Write(4, null, null);
+
+        Assert.That(await modes.RunExclusiveAsync(_ => Set(true, presetSnapshot: false)),
+            Is.EqualTo(L.Get("Tweaks:TweakOperationBusy")));
+        Assert.That(Read(), Is.EqualTo(new object?[] { 4, null, null }));
+
+        running.SetResult(null);
+        await mode;
+        Assert.That(await modes.RunExclusiveAsync(_ => Set(true, presetSnapshot: false)), Is.Null);
+        Assert.That(Read(), Is.EqualTo(new object?[] { 2, 1, null }));
+    }
+
     private Task<string?> Set(bool enable, bool presetSnapshot) =>
         TweakService.SetManualUpdatesAsync(_registry, enable, presetSnapshot, _switch,
             [_switch[0] with { Value = 1 }, _switch[2] with { Value = 1 }]);
