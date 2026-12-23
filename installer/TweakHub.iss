@@ -145,6 +145,10 @@ begin
   DelTree(Local + '\Temp', True, True, True);
   DelTree(Local + '\pending-restarts.json*', False, True, False);
   DelTree(Local + '\usb-connectors.json*', False, True, False);
+  DelTree(Local + '\machine-script-history.json*', False, True, False);
   DeleteFile(Local + '\crash.log');
+  // Only the torlink copies TweakHub installed: anything else in Tools stays.
+  DelTree(Local + '\Tools\torlnk@*', False, True, True);
+  RemoveDir(Local + '\Tools');
   RemoveDir(Local);
 end;
