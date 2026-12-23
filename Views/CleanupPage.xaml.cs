@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
@@ -149,17 +150,28 @@ public partial class CleanupPage : Page
         ShowGroup(CleanupGroup.Games, GamesList, GamesEmpty, null);
         ShowGroup(CleanupGroup.Browsers, BrowserList, BrowserEmpty, BrowserSection);
         ShowGroup(CleanupGroup.Developer, DeveloperList, DeveloperEmpty, DeveloperSection);
-        ReviewList.ItemsSource = ordered.Where(row => row.Item.Group == CleanupGroup.Review).ToArray();
+        Sync(ReviewList, ordered.Where(row => row.Item.Group == CleanupGroup.Review));
         ShowSummary();
 
         void ShowGroup(CleanupGroup group, ItemsControl list, TextBlock empty, FrameworkElement? section)
         {
             var rows = ordered.Where(row => row.Item.Group == group).ToArray();
-            list.ItemsSource = rows.Where(row => !row.IsEmpty).ToArray();
+            Sync(list, rows.Where(row => !row.IsEmpty));
             var nothing = rows.Where(row => row.IsEmpty).Select(row => row.Title).ToArray();
             empty.Text = nothing.Length == 0 ? string.Empty : L.Format("Cleanup:NothingToClean", string.Join(", ", nothing));
             if (section is not null) section.Visibility = rows.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
         }
+    }
+
+    // Updated in place: a row given a new container keeps serving its old, detached one to screen readers.
+    private static void Sync(ItemsControl list, IEnumerable<Row> ordered)
+    {
+        if (list.ItemsSource is not ObservableCollection<Row> shown) list.ItemsSource = shown = [];
+        var rows = ordered.ToList();
+        foreach (var gone in shown.Except(rows).ToArray()) shown.Remove(gone);
+        // Sorting is stable as rows arrive, so the ones already shown never need to move.
+        for (var index = 0; index < rows.Count; index++)
+            if (!shown.Contains(rows[index])) shown.Insert(index, rows[index]);
     }
 
     /// <summary>Bars, sentence, button and enabled state: everything that follows the selection.</summary>
