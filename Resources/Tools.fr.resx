@@ -948,7 +948,7 @@ Cela peut venir d’autorisations insuffisantes ou d’une application cible ind
     <value>Environnement de secours gratuit basé sur Windows 11 avec des outils de diagnostic, réinitialisation de mot de passe, partitionnement, sauvegarde et récupération. Écrivez l’ISO sur USB avec Rufus ou Ventoy après vérification de la somme de contrôle. Ouvre uniquement le site officiel.</value>
   </data>
   <data name="DescriptionSCSKiller" xml:space="preserve">
-    <value>Précompile les shaders des jeux dans le cache du pilote NVIDIA ou AMD avant de jouer, pour réduire les saccades de compilation. Les mises à jour de pilote vident le cache : relancez ensuite. GPL-3.0 ; les seuls téléchargements officiels sont les versions GitHub, ouvertes par ce lien.</value>
+    <value>Précompile les shaders des jeux dans le cache du pilote NVIDIA ou AMD avant de jouer, pour réduire les saccades de compilation. Les mises à jour de pilote vident le cache : relancez ensuite. GPL-3.0. L’enregistreur facultatif ajoute une DLL au dossier du jeu : ne l’utilisez pas avec les jeux dotés d’un anti-triche.</value>
   </data>
   <data name="DescriptionOpenBoardView" xml:space="preserve">
     <value>Visionneuse open source de fichiers .brd et autres boardview utilisés en réparation au niveau composant des cartes mères et GPU. Les boardview viennent de tiers ; n’ouvrez que des fichiers de sources fiables. Ouvre uniquement la page officielle des versions.</value>
@@ -1407,5 +1407,8 @@ Vous aurez ensuite {2} secondes pour confirmer qu’il fonctionne toujours. Sans
   </data>
   <data name="DescriptionRevoUninstaller" xml:space="preserve">
     <value>Désinstalle des programmes et supprime ce qu’ils laissent derrière eux</value>
+  </data>
+  <data name="DescriptionStuttometer" xml:space="preserve">
+    <value>Indique la cause probable de chaque saccade dans un jeu : compilation des shaders, mémoire vidéo, pilotes, disque ou autres processus occupant le processeur. Portable et open source (GPL-3.0) ; nécessite les droits d’administrateur.</value>
   </data>
 </root>

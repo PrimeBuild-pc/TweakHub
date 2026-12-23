@@ -805,10 +805,10 @@ namespace TweakHub.Views
         {
             if (!string.IsNullOrWhiteSpace(tool.WingetId))
                 return L.Get("Tools:Install");
-            if (GitHubToolDownloadService.SourceFor(tool) is not null)
-                return L.Get("Tools:DownloadInstaller");
             if (tool.LinkActionKey is { } key)
                 return L.Get(key);
+            if (GitHubToolDownloadService.SourceFor(tool) is not null)
+                return L.Get("Tools:DownloadInstaller");
             if (!string.IsNullOrEmpty(tool.DownloadUrl) && tool.DownloadUrl.Contains("github.com"))
                 return "GitHub";
             if (!string.IsNullOrEmpty(tool.DownloadUrl))

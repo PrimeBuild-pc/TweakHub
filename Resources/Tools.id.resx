@@ -948,7 +948,7 @@ Ini mungkin disebabkan izin yang tidak cukup atau aplikasi target tidak tersedia
     <value>Lingkungan penyelamatan gratis berbasis Windows 11 dengan alat untuk diagnostik, pengaturan ulang kata sandi, partisi, pencadangan, dan pemulihan data. Tulis ISO ke USB dengan Rufus atau Ventoy dan verifikasi checksum-nya dulu. Hanya membuka situs resmi.</value>
   </data>
   <data name="DescriptionSCSKiller" xml:space="preserve">
-    <value>Mengompilasi shader game ke cache driver NVIDIA atau AMD sebelum Anda bermain untuk mengurangi stutter kompilasi shader. Pembaruan driver menghapus cache, jadi panaskan lagi setelahnya. GPL-3.0; unduhan resmi hanya rilis GitHub, yang dibuka oleh item ini.</value>
+    <value>Mengompilasi shader game ke cache driver NVIDIA atau AMD sebelum Anda bermain untuk mengurangi stutter kompilasi shader. Pembaruan driver menghapus cache, jadi panaskan lagi setelahnya. GPL-3.0. Perekam opsional menambahkan DLL ke folder game: jangan gunakan pada game dengan anti-cheat.</value>
   </data>
   <data name="DescriptionOpenBoardView" xml:space="preserve">
     <value>Penampil sumber terbuka untuk .brd dan file boardview lain yang dipakai dalam perbaikan motherboard dan GPU tingkat komponen. File boardview berasal dari pihak ketiga; buka hanya file dari sumber yang Anda percayai. Hanya membuka halaman rilis resmi.</value>
@@ -1407,5 +1407,8 @@ Setelah itu Anda punya {2} detik untuk mengonfirmasi bahwa perangkat masih berfu
   </data>
   <data name="DescriptionRevoUninstaller" xml:space="preserve">
     <value>Menghapus program beserta sisa yang ditinggalkannya</value>
+  </data>
+  <data name="DescriptionStuttometer" xml:space="preserve">
+    <value>Menunjukkan kemungkinan penyebab setiap stutter dalam game: kompilasi shader, memori video, driver, disk, atau proses lain yang memakai CPU. Portabel dan sumber terbuka (GPL-3.0); memerlukan hak administrator.</value>
   </data>
 </root>

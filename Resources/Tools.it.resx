@@ -948,7 +948,7 @@ Questo potrebbe essere dovuto a permessi insufficienti o al fatto che l'applicaz
     <value>Ambiente di soccorso gratuito basato su Windows 11 con strumenti per diagnostica, reset password, partizioni, backup e recupero dati. Scrivi l'ISO su USB con Rufus o Ventoy e verificane prima il checksum. Apre solo il sito ufficiale.</value>
   </data>
   <data name="DescriptionSCSKiller" xml:space="preserve">
-    <value>Precompila gli shader dei giochi nella cache del driver NVIDIA o AMD prima di giocare, per ridurre gli scatti da compilazione shader. Gli aggiornamenti dei driver svuotano la cache: ripeti la precompilazione dopo. GPL-3.0; i download ufficiali sono solo le release GitHub, che vengono aperte.</value>
+    <value>Precompila gli shader dei giochi nella cache del driver NVIDIA o AMD prima di giocare, per ridurre gli scatti da compilazione shader. Gli aggiornamenti dei driver svuotano la cache: ripeti la precompilazione dopo. GPL-3.0. Il registratore facoltativo aggiunge una DLL alla cartella del gioco: non usarlo nei giochi con anti-cheat.</value>
   </data>
   <data name="DescriptionOpenBoardView" xml:space="preserve">
     <value>Visualizzatore open source di file .brd e altri formati boardview usati nella riparazione a livello di componente di schede madri e GPU. I file boardview provengono da terze parti: apri solo file da fonti affidabili. Apre solo la pagina ufficiale delle release.</value>
@@ -1407,5 +1407,8 @@ Avrai poi {2} secondi per confermare che funziona ancora. Senza conferma TweakHu
   </data>
   <data name="DescriptionRevoUninstaller" xml:space="preserve">
     <value>Disinstalla i programmi e rimuove ciò che lasciano dietro</value>
+  </data>
+  <data name="DescriptionStuttometer" xml:space="preserve">
+    <value>Mostra la causa probabile di ogni scatto in un gioco: compilazione shader, memoria video, driver, disco o altri processi che occupano la CPU. Portatile e open source (GPL-3.0); richiede i diritti di amministratore.</value>
   </data>
 </root>

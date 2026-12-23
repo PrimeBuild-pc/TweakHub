@@ -17,6 +17,7 @@ internal sealed class GitHubToolDownloadService(HttpClient client, Func<string> 
     private static readonly Guid DownloadsFolderId = new("374DE290-123F-4565-9164-39C4925E467B");
     private static readonly ReleaseSource OpenMouse = new("OpenMouse-Project/Desktop", "OpenMouseDesktopSetup.exe");
     private static readonly ReleaseSource TestMemory = new("jlpetz/Test-Memory-R", null);
+    private static readonly ReleaseSource Stuttometer = new("xdr0p/stuttometer", "stuttometer_gui.exe");
 
     internal static GitHubToolDownloadService Instance { get; } =
         new(new HttpClient(new HttpClientHandler { AllowAutoRedirect = false })
@@ -50,6 +51,7 @@ internal sealed class GitHubToolDownloadService(HttpClient client, Func<string> 
 
         if (tool.DownloadUrl == OpenMouse.LatestRelease.AbsoluteUri) return OpenMouse;
         if (tool.DownloadUrl == TestMemory.LatestRelease.AbsoluteUri) return TestMemory;
+        if (tool.DownloadUrl == Stuttometer.LatestRelease.AbsoluteUri) return Stuttometer;
         return null;
     }
 
