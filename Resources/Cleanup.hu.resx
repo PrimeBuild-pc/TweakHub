@@ -9,30 +9,19 @@
   <data name="CleanSelected" xml:space="preserve"><value>Kijelöltek tisztítása</value></data>
   <data name="PreviewCleanup" xml:space="preserve"><value>Tisztítás előnézete</value></data>
   <data name="PreviewItems" xml:space="preserve"><value>Eltávolításra kijelölt elemek</value></data>
-  <data name="PreviewExcluded" xml:space="preserve"><value>A becslésből és a tisztításból kizárva ({0}).</value></data>
-  <data name="StorageRecommendations" xml:space="preserve"><value>Tisztítási javaslatok</value></data>
-  <data name="SavePreferences" xml:space="preserve"><value>Kijelölés mentése</value></data>
   <data name="Components" xml:space="preserve"><value>Windows összetevőtár</value></data>
   <data name="ComponentHint" xml:space="preserve"><value>Az összetevőtárat külön elemezze. A tisztítás tovább tarthat, és az ütemezett feladat türelmi ideje nélkül azonnal törli a felülírt összetevő-verziókat. Rendszergazdai jóváhagyás szükséges.</value></data>
   <data name="Analyze" xml:space="preserve"><value>Elemzés rendszergazdaként</value></data>
   <data name="CleanComponents" xml:space="preserve"><value>Összetevők tisztítása</value></data>
   <data name="OriginalOutput" xml:space="preserve"><value>Eredeti DISM-kimenet</value></data>
-  <data name="Review" xml:space="preserve"><value>A vizsgálat kész. Ellenőrizze a kijelölést.</value></data>
   <data name="ScanCanceled" xml:space="preserve"><value>A vizsgálat megszakítva. A tisztításhoz indítson új vizsgálatot.</value></data>
-  <data name="ConfirmClean" xml:space="preserve"><value>Erősítse meg az elemek végleges eltávolítását. A vizsgálat óta módosult fájlok kimaradnak.</value></data>
-  <data name="Cleaning" xml:space="preserve"><value>A kijelölt kategóriák tisztítása…</value></data>
-  <data name="CleanFinished" xml:space="preserve"><value>A tisztítás befejeződött. Az újabb tisztítás előtt indítson új vizsgálatot.</value></data>
   <data name="AnalyzeAgain" xml:space="preserve"><value>Tisztítás előtt futtasson új összetevő-elemzést.</value></data>
   <data name="ConfirmComponents" xml:space="preserve"><value>Lefuttatja most a DISM összetevő-tisztítást? A felülírt összetevő-verziók azonnal törlődnek.</value></data>
   <data name="Servicing" xml:space="preserve"><value>Várakozás a DISM befejezésére…</value></data>
   <data name="AnalysisResult" xml:space="preserve"><value>A Windows tisztítást javasol: {0}. Visszanyerhető csomagok száma: {1}.</value></data>
   <data name="SettingsUnavailable" xml:space="preserve"><value>A Windows nem tudta megnyitni a tisztítási javaslatokat ezen az eszközön.</value></data>
-  <data name="PreferencesSaved" xml:space="preserve"><value>A kategóriabeállítások elmentve.</value></data>
   <data name="Unknown" xml:space="preserve"><value>Nem elérhető</value></data>
-  <data name="CacheEstimate" xml:space="preserve"><value>A Delivery Optimization gyorsítótárat a Windows kezeli. A felszabadítható lemezterület mérete ismeretlen.</value></data>
-  <data name="ExecutionResult" xml:space="preserve"><value>{0}. Kész: {1:N0}. Kihagyva: {2:N0}. Sikertelen: {3:N0}.</value></data>
   <data name="Reason" xml:space="preserve"><value>{0:N0} {1}</value></data>
-  <data name="SpaceChange" xml:space="preserve"><value>Szabad hely változása: {0}</value></data>
   <data name="Unexpected" xml:space="preserve"><value>Váratlan vagy olvashatatlan eredmény.</value></data>
   <data name="UserTemp" xml:space="preserve"><value>Az Ön ideiglenes fájljai</value></data>
   <data name="UserTempHint" xml:space="preserve"><value>A bejelentkezett felhasználó ismert helyi Temp mappája. A friss fájlokat és a felismert diagnosztikai naplókat megtartja.</value></data>
@@ -41,13 +30,14 @@
   <data name="DeliveryOptimization" xml:space="preserve"><value>Delivery Optimization gyorsítótár</value></data>
   <data name="DeliveryOptimizationHint" xml:space="preserve"><value>A Windows által azonosított, befejezett, nem rögzített gyorsítótár-bejegyzések. Az eltávolításhoz rendszergazdai jóváhagyás kell.</value></data>
   <data name="ShaderCache" xml:space="preserve"><value>DirectX és GPU shader gyorsítótárak</value></data>
-  <data name="ShaderCacheHint" xml:space="preserve"><value>Nem kötelező gyorsítótár-tisztítás. A játékok vagy grafikus alkalmazások rövid ideig akadozhatnak, amíg újraépítik a shadereket.</value></data>
+  <data name="ShaderCacheHint" xml:space="preserve">
+    <value>DirectX, AMD, NVIDIA, Intel és Steam árnyalófájlok.</value>
+  </data>
   <data name="Completed" xml:space="preserve"><value>Kész</value></data>
   <data name="Skipped" xml:space="preserve"><value>Kihagyva</value></data>
   <data name="Failed" xml:space="preserve"><value>Sikertelen</value></data>
   <data name="RestartRequired" xml:space="preserve"><value>Újraindítás szükséges</value></data>
   <data name="NoRestart" xml:space="preserve"><value>Nincs szükség újraindításra.</value></data>
-  <data name="NoFreeSpace" xml:space="preserve"><value>A Windows nem jelentette a szabad helyet.</value></data>
   <data name="Missing" xml:space="preserve"><value>hiányzó helyek vagy bejegyzések</value></data>
   <data name="Inaccessible" xml:space="preserve"><value>elérhetetlen helyek vagy bejegyzések</value></data>
   <data name="Unsafe" xml:space="preserve"><value>hivatkozott, átirányított vagy nem támogatott helyek vagy bejegyzések</value></data>
@@ -60,24 +50,181 @@
   <data name="CacheFailed" xml:space="preserve"><value>A Windows nem erősítette meg a gyorsítótár tisztítását.</value></data>
   <data name="ServicingBusy" xml:space="preserve"><value>Windows összetevő-karbantartás már folyamatban van.</value></data>
   <data name="ComponentVerificationFailed" xml:space="preserve"><value>A tisztítás lefutott, de a DISM utána nem tudta ellenőrizni az összetevőtárat. Az eredmény ellenőrzéséhez futtassa újra az elemzést.</value></data>
-  <data name="Disks" xml:space="preserve"><value>Helyi lemezek</value></data>
-  <data name="ReadingDisks" xml:space="preserve"><value>Lemezterület olvasása…</value></data>
-  <data name="DiskUsage" xml:space="preserve"><value>{0} foglalt · {1} szabad · {2} összesen</value></data>
-  <data name="SpaceChangeHint" xml:space="preserve"><value>A szabad hely változása a tisztítás alatt, más alkalmazások tevékenységét is beleértve.</value></data>
-  <data name="Presets" xml:space="preserve"><value>Előbeállítások</value></data>
-  <data name="PresetTemp" xml:space="preserve"><value>Ideiglenes fájlok</value></data>
-  <data name="PresetShaders" xml:space="preserve"><value>Shader gyorsítótárak</value></data>
-  <data name="PresetAll" xml:space="preserve"><value>Minden kategória</value></data>
-  <data name="PresetSaved" xml:space="preserve"><value>Mentett kijelölés</value></data>
-  <data name="Categories" xml:space="preserve"><value>Kategóriák</value></data>
-  <data name="Details" xml:space="preserve"><value>Részletek</value></data>
-  <data name="Tools" xml:space="preserve"><value>Windows-eszközök</value></data>
-  <data name="Ready" xml:space="preserve"><value>Vizsgáljon az eltávolítható fájlok és gyorsítótárak megkereséséhez.</value></data>
-  <data name="ScanProgress" xml:space="preserve"><value>Vizsgálat · {0}/{1} kategória</value></data>
-  <data name="Candidates" xml:space="preserve"><value>{0:N0} jelölt</value></data>
-  <data name="SelectionSize" xml:space="preserve"><value>Kijelölve · {0}</value></data>
-  <data name="SelectionSummary" xml:space="preserve"><value>Kijelölve · becsült {0} · {1:N0} elem</value></data>
-  <data name="SelectionSummaryUnknown" xml:space="preserve"><value>Kijelölve · helybecslés nem érhető el · {0:N0} elem</value></data>
-  <data name="SelectionPartial" xml:space="preserve"><value>Kijelölve · {0} · részleges becslés · {1:N0} elem</value></data>
-  <data name="EstimateHint" xml:space="preserve"><value>A becslések a fájlméreteket adják össze. A Windows által felszabadított hely eltérhet.</value></data>
+  <data name="NoRoomInBin" xml:space="preserve">
+    <value>a Lomtárba nem férő fájlok (kikapcsolt, teli vagy túl kicsi), a helyükön maradtak</value>
+  </data>
+  <data name="WindowsUpdate" xml:space="preserve">
+    <value>Windows Update letöltési gyorsítótár</value>
+  </data>
+  <data name="WindowsUpdateHint" xml:space="preserve">
+    <value>A már letöltött frissítések telepítői. Ha kellenek, a Windows újra letölti őket.</value>
+  </data>
+  <data name="UpdatePending" xml:space="preserve">
+    <value>Egy frissítés újraindításra vár. Indítsa újra a Windowst, majd vizsgálja át újra.</value>
+  </data>
+  <data name="RecycleBin" xml:space="preserve">
+    <value>Lomtár</value>
+  </data>
+  <data name="RecycleBinHint" xml:space="preserve">
+    <value>A korábban törölt fájlok. Az ürítés végleg eltávolítja őket.</value>
+  </data>
+  <data name="WindowsOldHint" xml:space="preserve">
+    <value>Az előző Windows-telepítés: ezen keresztül lehet visszatérni a korábbi verzióra. A TweakHub nem törli; használja a Windows beállítását.</value>
+  </data>
+  <data name="BrowserHint" xml:space="preserve">
+    <value>Csak újraépíthető gyorsítótárak. A sütik, az előzmények, a jelszavak és a bővítmények érintetlenek maradnak. Az oldalak első alkalommal kicsit lassabban töltődnek be.</value>
+  </data>
+  <data name="BrowserRunning" xml:space="preserve">
+    <value>A(z) {0} fut, esetleg ablak nélkül a háttérben. Kapcsolja ki a beállításaiban a háttérben futást és az indításgyorsítást, vagy zárja be a Feladatkezelőben, majd vizsgálja át újra a gyorsítótár törléséhez.</value>
+  </data>
+  <data name="StillRunning" xml:space="preserve">
+    <value>Az alkalmazás még fut</value>
+  </data>
+  <data name="PackageCacheHint" xml:space="preserve">
+    <value>Letöltött csomagok, igény szerint újra létrejönnek. A következő fordítás vagy telepítés újra letölti őket.</value>
+  </data>
+  <data name="DockerHint" xml:space="preserve">
+    <value>Csak a build-gyorsítótár és az árva lemezképek. A kötetek, konténerek és címkézett lemezképek megmaradnak. A következő fordítás lassabb lesz.</value>
+  </data>
+  <data name="ProjectFolders" xml:space="preserve">
+    <value>Fordítási mappák a projektjeiben</value>
+  </data>
+  <data name="ProjectFoldersHint" xml:space="preserve">
+    <value>Projektfájl melletti bin, obj, node_modules és target mappák, amelyekben a git semmit sem követ. Visszaállításukhoz fordítson vagy telepítsen újra. A program által oda mentett adatok is törlődnek.</value>
+  </data>
+  <data name="AgeDays" xml:space="preserve">
+    <value>{0} napos</value>
+  </data>
+  <data name="Installers" xml:space="preserve">
+    <value>Telepítők a Letöltések mappában és az Asztalon</value>
+  </data>
+  <data name="InstallersHint" xml:space="preserve">
+    <value>Talán már nem szükséges telepítőfájlok. Ellenőrizze egyenként: újra le kellene tölteni.</value>
+  </data>
+  <data name="EvidenceDiscImage" xml:space="preserve">
+    <value>Lemezkép</value>
+  </data>
+  <data name="EvidencePackage" xml:space="preserve">
+    <value>Telepítőcsomag</value>
+  </data>
+  <data name="EvidenceDescription" xml:space="preserve">
+    <value>A fájl telepítőprogramként írja le magát</value>
+  </data>
+  <data name="EvidenceBuilder" xml:space="preserve">
+    <value>A(z) {0} telepítőkészítővel készült</value>
+  </data>
+  <data name="EvidenceInstalled" xml:space="preserve">
+    <value>A(z) {0} már telepítve van</value>
+  </data>
+  <data name="DuplicateHint" xml:space="preserve">
+    <value>{0} azonos példány. Legalább egy mindig megmarad.</value>
+  </data>
+  <data name="KeepOneCopy" xml:space="preserve">
+    <value>Minden fájlból tartson meg legalább egy példányt.</value>
+  </data>
+  <data name="OpenSettings" xml:space="preserve">
+    <value>Windows-beállítások megnyitása</value>
+  </data>
+  <data name="Rescan" xml:space="preserve">
+    <value>Újravizsgálat</value>
+  </data>
+  <data name="LegendUsed" xml:space="preserve">
+    <value>Foglalt</value>
+  </data>
+  <data name="LegendFreeable" xml:space="preserve">
+    <value>Felszabadítható</value>
+  </data>
+  <data name="LegendFree" xml:space="preserve">
+    <value>Szabad</value>
+  </data>
+  <data name="GroupSafe" xml:space="preserve">
+    <value>Biztonságosan törölhető</value>
+  </data>
+  <data name="ShaderCardTitle" xml:space="preserve">
+    <value>Akadoznak, villognak vagy összeomlanak a játékok illesztőprogram- vagy játékfrissítés után?</value>
+  </data>
+  <data name="ShaderCardText" xml:space="preserve">
+    <value>Az ezt követő első indítás lassabb, amíg a gyorsítótár újraépül.</value>
+  </data>
+  <data name="ShaderRebuild" xml:space="preserve">
+    <value>Árnyaló-gyorsítótár újraépítése</value>
+  </data>
+  <data name="GroupBrowsers" xml:space="preserve">
+    <value>Böngésző-gyorsítótárak</value>
+  </data>
+  <data name="GroupReview" xml:space="preserve">
+    <value>Nézze át saját maga</value>
+  </data>
+  <data name="ReviewHint" xml:space="preserve">
+    <value>Itt semmi sincs előre kijelölve. Amit kiválaszt, a Lomtárba kerül.</value>
+  </data>
+  <data name="FindDuplicates" xml:space="preserve">
+    <value>Ismétlődő fájlok keresése</value>
+  </data>
+  <data name="GroupDeveloper" xml:space="preserve">
+    <value>Fejlesztői adatok</value>
+  </data>
+  <data name="GoDeeper" xml:space="preserve">
+    <value>Mélyebbre</value>
+  </data>
+  <data name="GoDeeperHint" xml:space="preserve">
+    <value>Speciális eszközök a lemez feltérképezéséhez vagy programok eltávolításához. A Külső eszközök között nyílnak meg.</value>
+  </data>
+  <data name="ScanFailed" xml:space="preserve">
+    <value>Néhány helyet nem sikerült átvizsgálni.</value>
+  </data>
+  <data name="FindingDuplicates" xml:space="preserve">
+    <value>Fájlok összehasonlítása…</value>
+  </data>
+  <data name="NoDuplicates" xml:space="preserve">
+    <value>Nem találhatók ismétlődő fájlok.</value>
+  </data>
+  <data name="NothingToClean" xml:space="preserve">
+    <value>Nincs mit tisztítani: {0}</value>
+  </data>
+  <data name="DiskLine" xml:space="preserve">
+    <value>{0} foglalt · {1} felszabadítható · {2} szabad</value>
+  </data>
+  <data name="Scanning" xml:space="preserve">
+    <value>Vizsgálat…</value>
+  </data>
+  <data name="FreeSentence" xml:space="preserve">
+    <value>{0} szabadítható fel úgy, hogy semmi fontos nem vész el</value>
+  </data>
+  <data name="NothingImportant" xml:space="preserve">
+    <value>Jelenleg nincs jelentős tisztítanivaló.</value>
+  </data>
+  <data name="CleanSelectedSize" xml:space="preserve">
+    <value>Kijelöltek tisztítása ({0})</value>
+  </data>
+  <data name="CleaningItem" xml:space="preserve">
+    <value>{0} tisztítása…</value>
+  </data>
+  <data name="ConfirmSummary" xml:space="preserve">
+    <value>Végleges törlés: {0}. Lomtárba helyezés: {1}. A vizsgálat óta módosult fájlok kimaradnak.</value>
+  </data>
+  <data name="ToRecycleBin" xml:space="preserve">
+    <value>a Lomtárba</value>
+  </data>
+  <data name="Permanent" xml:space="preserve">
+    <value>végleges</value>
+  </data>
+  <data name="ResultFreed" xml:space="preserve">
+    <value>Felszabadított hely: {0}</value>
+  </data>
+  <data name="ResultRecycled" xml:space="preserve">
+    <value>A Lomtárba került: {0}. A hely felszabadításához ürítse ki.</value>
+  </data>
+  <data name="CouldNotRemove" xml:space="preserve">
+    <value>nem sikerült eltávolítani</value>
+  </data>
+  <data name="ResultSkipped" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="ShowFiles" xml:space="preserve">
+    <value>Fájlok megjelenítése ({0})</value>
+  </data>
+  <data name="MoreFiles" xml:space="preserve">
+    <value>és még {0} fájl</value>
+  </data>
 </root>

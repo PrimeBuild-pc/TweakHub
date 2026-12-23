@@ -9,30 +9,19 @@
   <data name="CleanSelected" xml:space="preserve"><value>Limpar selecionados</value></data>
   <data name="PreviewCleanup" xml:space="preserve"><value>Pré-visualizar limpeza</value></data>
   <data name="PreviewItems" xml:space="preserve"><value>Itens selecionados para remoção</value></data>
-  <data name="PreviewExcluded" xml:space="preserve"><value>Excluídos da estimativa e da limpeza ({0}).</value></data>
-  <data name="StorageRecommendations" xml:space="preserve"><value>Recomendações de limpeza</value></data>
-  <data name="SavePreferences" xml:space="preserve"><value>Salvar seleção</value></data>
   <data name="Components" xml:space="preserve"><value>Repositório de componentes do Windows</value></data>
   <data name="ComponentHint" xml:space="preserve"><value>Analise o repositório de componentes separadamente. A limpeza pode demorar mais e remove na hora as versões de componentes substituídas, sem o período de tolerância da tarefa agendada. Exige aprovação de administrador.</value></data>
   <data name="Analyze" xml:space="preserve"><value>Analisar como administrador</value></data>
   <data name="CleanComponents" xml:space="preserve"><value>Limpar componentes</value></data>
   <data name="OriginalOutput" xml:space="preserve"><value>Saída original do DISM</value></data>
-  <data name="Review" xml:space="preserve"><value>Verificação concluída. Confira sua seleção.</value></data>
   <data name="ScanCanceled" xml:space="preserve"><value>Verificação cancelada. Faça uma nova para limpar.</value></data>
-  <data name="ConfirmClean" xml:space="preserve"><value>Confirme para remover estes itens permanentemente. Arquivos alterados depois da verificação serão ignorados.</value></data>
-  <data name="Cleaning" xml:space="preserve"><value>Limpando as categorias selecionadas…</value></data>
-  <data name="CleanFinished" xml:space="preserve"><value>Limpeza concluída. Faça uma nova verificação antes de limpar de novo.</value></data>
   <data name="AnalyzeAgain" xml:space="preserve"><value>Faça uma nova análise dos componentes antes de limpar.</value></data>
   <data name="ConfirmComponents" xml:space="preserve"><value>Executar a limpeza de componentes do DISM agora? Versões substituídas serão removidas imediatamente.</value></data>
   <data name="Servicing" xml:space="preserve"><value>Aguardando o DISM terminar…</value></data>
   <data name="AnalysisResult" xml:space="preserve"><value>O Windows recomenda limpeza: {0}. Pacotes recuperáveis: {1}.</value></data>
   <data name="SettingsUnavailable" xml:space="preserve"><value>O Windows não conseguiu abrir as recomendações de limpeza neste dispositivo.</value></data>
-  <data name="PreferencesSaved" xml:space="preserve"><value>Preferências de categorias salvas.</value></data>
   <data name="Unknown" xml:space="preserve"><value>Indisponível</value></data>
-  <data name="CacheEstimate" xml:space="preserve"><value>O Windows gerencia o cache da Otimização de Entrega. O espaço em disco que ele pode liberar é desconhecido.</value></data>
-  <data name="ExecutionResult" xml:space="preserve"><value>{0}. Concluídos: {1:N0}. Ignorados: {2:N0}. Com falha: {3:N0}.</value></data>
   <data name="Reason" xml:space="preserve"><value>{0:N0} {1}</value></data>
-  <data name="SpaceChange" xml:space="preserve"><value>Variação do espaço livre: {0}</value></data>
   <data name="Unexpected" xml:space="preserve"><value>Resultados inesperados ou ilegíveis.</value></data>
   <data name="UserTemp" xml:space="preserve"><value>Seus arquivos temporários</value></data>
   <data name="UserTempHint" xml:space="preserve"><value>Pasta Temp local conhecida do usuário conectado. Preserva arquivos recentes e logs de diagnóstico reconhecidos.</value></data>
@@ -41,13 +30,14 @@
   <data name="DeliveryOptimization" xml:space="preserve"><value>Cache da Otimização de Entrega</value></data>
   <data name="DeliveryOptimizationHint" xml:space="preserve"><value>Entradas de cache concluídas e não fixadas, identificadas pelo Windows. A remoção exige aprovação de administrador.</value></data>
   <data name="ShaderCache" xml:space="preserve"><value>Caches de shaders do DirectX e da GPU</value></data>
-  <data name="ShaderCacheHint" xml:space="preserve"><value>Limpeza opcional de cache. Jogos ou aplicativos gráficos podem engasgar brevemente enquanto recriam os shaders.</value></data>
+  <data name="ShaderCacheHint" xml:space="preserve">
+    <value>Arquivos de shader do DirectX, AMD, NVIDIA, Intel e Steam.</value>
+  </data>
   <data name="Completed" xml:space="preserve"><value>Concluídos</value></data>
   <data name="Skipped" xml:space="preserve"><value>Ignorados</value></data>
   <data name="Failed" xml:space="preserve"><value>Falhou</value></data>
   <data name="RestartRequired" xml:space="preserve"><value>Reinicialização necessária</value></data>
   <data name="NoRestart" xml:space="preserve"><value>Não é preciso reiniciar.</value></data>
-  <data name="NoFreeSpace" xml:space="preserve"><value>O Windows não informou o espaço livre.</value></data>
   <data name="Missing" xml:space="preserve"><value>locais ou entradas ausentes</value></data>
   <data name="Inaccessible" xml:space="preserve"><value>locais ou entradas inacessíveis</value></data>
   <data name="Unsafe" xml:space="preserve"><value>locais ou entradas vinculados, redirecionados ou não suportados</value></data>
@@ -60,24 +50,181 @@
   <data name="CacheFailed" xml:space="preserve"><value>O Windows não confirmou a limpeza do cache.</value></data>
   <data name="ServicingBusy" xml:space="preserve"><value>A manutenção de componentes do Windows já está em andamento.</value></data>
   <data name="ComponentVerificationFailed" xml:space="preserve"><value>A limpeza foi executada, mas o DISM não conseguiu verificar o repositório de componentes depois. Execute Analisar de novo para conferir o resultado.</value></data>
-  <data name="Disks" xml:space="preserve"><value>Discos locais</value></data>
-  <data name="ReadingDisks" xml:space="preserve"><value>Lendo o espaço em disco…</value></data>
-  <data name="DiskUsage" xml:space="preserve"><value>{0} usados · {1} livres · {2} no total</value></data>
-  <data name="SpaceChangeHint" xml:space="preserve"><value>Variação do espaço livre durante a limpeza, incluindo a atividade de outros aplicativos.</value></data>
-  <data name="Presets" xml:space="preserve"><value>Predefinidos</value></data>
-  <data name="PresetTemp" xml:space="preserve"><value>Arquivos temporários</value></data>
-  <data name="PresetShaders" xml:space="preserve"><value>Caches de shaders</value></data>
-  <data name="PresetAll" xml:space="preserve"><value>Todas as categorias</value></data>
-  <data name="PresetSaved" xml:space="preserve"><value>Seleção salva</value></data>
-  <data name="Categories" xml:space="preserve"><value>Categorias</value></data>
-  <data name="Details" xml:space="preserve"><value>Detalhes</value></data>
-  <data name="Tools" xml:space="preserve"><value>Ferramentas do Windows</value></data>
-  <data name="Ready" xml:space="preserve"><value>Faça a verificação para encontrar arquivos e caches que você pode remover.</value></data>
-  <data name="ScanProgress" xml:space="preserve"><value>Verificando · {0}/{1} categorias</value></data>
-  <data name="Candidates" xml:space="preserve"><value>{0:N0} candidatos</value></data>
-  <data name="SelectionSize" xml:space="preserve"><value>Selecionado · {0}</value></data>
-  <data name="SelectionSummary" xml:space="preserve"><value>Selecionado · {0} estimados · {1:N0} itens</value></data>
-  <data name="SelectionSummaryUnknown" xml:space="preserve"><value>Selecionado · estimativa de espaço indisponível · {0:N0} itens</value></data>
-  <data name="SelectionPartial" xml:space="preserve"><value>Selecionado · {0} · estimativa parcial · {1:N0} itens</value></data>
-  <data name="EstimateHint" xml:space="preserve"><value>As estimativas somam os tamanhos dos arquivos. O espaço que o Windows libera pode ser diferente.</value></data>
+  <data name="NoRoomInBin" xml:space="preserve">
+    <value>arquivos que a Lixeira não comporta (desativada, cheia ou pequena demais), mantidos no lugar</value>
+  </data>
+  <data name="WindowsUpdate" xml:space="preserve">
+    <value>Cache de downloads do Windows Update</value>
+  </data>
+  <data name="WindowsUpdateHint" xml:space="preserve">
+    <value>Instaladores de atualizações já baixadas. O Windows os baixa novamente se precisar.</value>
+  </data>
+  <data name="UpdatePending" xml:space="preserve">
+    <value>Há uma atualização aguardando reinicialização. Reinicie o Windows e verifique novamente.</value>
+  </data>
+  <data name="RecycleBin" xml:space="preserve">
+    <value>Lixeira</value>
+  </data>
+  <data name="RecycleBinHint" xml:space="preserve">
+    <value>Arquivos que você excluiu antes. Esvaziá-la os remove de vez.</value>
+  </data>
+  <data name="WindowsOldHint" xml:space="preserve">
+    <value>Sua instalação anterior do Windows: é o caminho de volta à versão anterior. O TweakHub não a exclui; use a configuração do Windows.</value>
+  </data>
+  <data name="BrowserHint" xml:space="preserve">
+    <value>Apenas caches reconstruíveis. Cookies, histórico, senhas e extensões não são tocados. As páginas carregam um pouco mais devagar na primeira vez.</value>
+  </data>
+  <data name="BrowserRunning" xml:space="preserve">
+    <value>{0} está em execução, talvez em segundo plano sem janela. Desative a execução em segundo plano e a inicialização acelerada nas configurações dele, ou encerre-o no Gerenciador de Tarefas e verifique novamente para limpar o cache.</value>
+  </data>
+  <data name="StillRunning" xml:space="preserve">
+    <value>O aplicativo ainda está em execução</value>
+  </data>
+  <data name="PackageCacheHint" xml:space="preserve">
+    <value>Pacotes baixados, gerados novamente sob demanda. A próxima compilação ou instalação os baixa de novo.</value>
+  </data>
+  <data name="DockerHint" xml:space="preserve">
+    <value>Somente cache de build e imagens pendentes. Volumes, contêineres e imagens com tag são mantidos. A próxima compilação será mais lenta.</value>
+  </data>
+  <data name="ProjectFolders" xml:space="preserve">
+    <value>Pastas de build nos seus projetos</value>
+  </data>
+  <data name="ProjectFoldersHint" xml:space="preserve">
+    <value>Pastas bin, obj, node_modules e target ao lado de um arquivo de projeto, sem nada rastreado pelo git. Recompile ou reinstale para recuperá-las. Dados que seu programa salvou ali também são excluídos.</value>
+  </data>
+  <data name="AgeDays" xml:space="preserve">
+    <value>{0} dias de idade</value>
+  </data>
+  <data name="Installers" xml:space="preserve">
+    <value>Instaladores em Downloads e na Área de Trabalho</value>
+  </data>
+  <data name="InstallersHint" xml:space="preserve">
+    <value>Arquivos de instalação de que você talvez não precise mais. Confira um por um: seria preciso baixar de novo.</value>
+  </data>
+  <data name="EvidenceDiscImage" xml:space="preserve">
+    <value>Imagem de disco</value>
+  </data>
+  <data name="EvidencePackage" xml:space="preserve">
+    <value>Pacote de instalação</value>
+  </data>
+  <data name="EvidenceDescription" xml:space="preserve">
+    <value>O arquivo se descreve como um programa de instalação</value>
+  </data>
+  <data name="EvidenceBuilder" xml:space="preserve">
+    <value>Criado com o instalador {0}</value>
+  </data>
+  <data name="EvidenceInstalled" xml:space="preserve">
+    <value>{0} já está instalado</value>
+  </data>
+  <data name="DuplicateHint" xml:space="preserve">
+    <value>{0} cópias idênticas. Pelo menos uma é sempre mantida.</value>
+  </data>
+  <data name="KeepOneCopy" xml:space="preserve">
+    <value>Mantenha pelo menos uma cópia de cada arquivo.</value>
+  </data>
+  <data name="OpenSettings" xml:space="preserve">
+    <value>Abrir configurações do Windows</value>
+  </data>
+  <data name="Rescan" xml:space="preserve">
+    <value>Verificar novamente</value>
+  </data>
+  <data name="LegendUsed" xml:space="preserve">
+    <value>Usado</value>
+  </data>
+  <data name="LegendFreeable" xml:space="preserve">
+    <value>Pode ser liberado</value>
+  </data>
+  <data name="LegendFree" xml:space="preserve">
+    <value>Livre</value>
+  </data>
+  <data name="GroupSafe" xml:space="preserve">
+    <value>Seguro para remover</value>
+  </data>
+  <data name="ShaderCardTitle" xml:space="preserve">
+    <value>Os jogos engasgam, piscam ou travam após uma atualização de driver ou do jogo?</value>
+  </data>
+  <data name="ShaderCardText" xml:space="preserve">
+    <value>A primeira abertura depois disso é mais lenta enquanto o cache é reconstruído.</value>
+  </data>
+  <data name="ShaderRebuild" xml:space="preserve">
+    <value>Reconstruir o cache de shaders</value>
+  </data>
+  <data name="GroupBrowsers" xml:space="preserve">
+    <value>Caches de navegadores</value>
+  </data>
+  <data name="GroupReview" xml:space="preserve">
+    <value>Revise você mesmo</value>
+  </data>
+  <data name="ReviewHint" xml:space="preserve">
+    <value>Nada aqui vem pré-selecionado. O que você escolher vai para a Lixeira.</value>
+  </data>
+  <data name="FindDuplicates" xml:space="preserve">
+    <value>Localizar arquivos duplicados</value>
+  </data>
+  <data name="GroupDeveloper" xml:space="preserve">
+    <value>Dados de desenvolvimento</value>
+  </data>
+  <data name="GoDeeper" xml:space="preserve">
+    <value>Ir mais a fundo</value>
+  </data>
+  <data name="GoDeeperHint" xml:space="preserve">
+    <value>Ferramentas especializadas para explorar o disco ou desinstalar programas. Elas abrem em Ferramentas externas.</value>
+  </data>
+  <data name="ScanFailed" xml:space="preserve">
+    <value>Não foi possível verificar alguns locais.</value>
+  </data>
+  <data name="FindingDuplicates" xml:space="preserve">
+    <value>Comparando arquivos…</value>
+  </data>
+  <data name="NoDuplicates" xml:space="preserve">
+    <value>Nenhum arquivo duplicado encontrado.</value>
+  </data>
+  <data name="NothingToClean" xml:space="preserve">
+    <value>Nada para limpar: {0}</value>
+  </data>
+  <data name="DiskLine" xml:space="preserve">
+    <value>{0} usados · {1} podem ser liberados · {2} livres</value>
+  </data>
+  <data name="Scanning" xml:space="preserve">
+    <value>Verificando…</value>
+  </data>
+  <data name="FreeSentence" xml:space="preserve">
+    <value>Você pode liberar {0} sem perder nada importante</value>
+  </data>
+  <data name="NothingImportant" xml:space="preserve">
+    <value>Nada relevante para limpar no momento.</value>
+  </data>
+  <data name="CleanSelectedSize" xml:space="preserve">
+    <value>Limpar selecionados ({0})</value>
+  </data>
+  <data name="CleaningItem" xml:space="preserve">
+    <value>Limpando {0}…</value>
+  </data>
+  <data name="ConfirmSummary" xml:space="preserve">
+    <value>Excluído permanentemente: {0}. Movido para a Lixeira: {1}. Arquivos alterados desde a verificação são ignorados.</value>
+  </data>
+  <data name="ToRecycleBin" xml:space="preserve">
+    <value>para a Lixeira</value>
+  </data>
+  <data name="Permanent" xml:space="preserve">
+    <value>permanente</value>
+  </data>
+  <data name="ResultFreed" xml:space="preserve">
+    <value>Espaço liberado: {0}</value>
+  </data>
+  <data name="ResultRecycled" xml:space="preserve">
+    <value>Movido para a Lixeira: {0}. Esvazie-a para liberar o espaço.</value>
+  </data>
+  <data name="CouldNotRemove" xml:space="preserve">
+    <value>não foi possível remover</value>
+  </data>
+  <data name="ResultSkipped" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="ShowFiles" xml:space="preserve">
+    <value>Mostrar arquivos ({0})</value>
+  </data>
+  <data name="MoreFiles" xml:space="preserve">
+    <value>e mais {0} arquivos</value>
+  </data>
 </root>
