@@ -3,13 +3,13 @@ using System.IO;
 using System.Security.Principal;
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using Microsoft.Win32;
 
 namespace TweakHub.Services;
 
-internal enum CleanupCategory { UserTemp, WindowsTemp, DeliveryOptimization, ShaderCache }
+internal enum CleanupCategory { UserTemp, WindowsTemp, WindowsUpdate, DeliveryOptimization, ShaderCache }
 internal enum CleanupActionStatus { Completed, Skipped, Failed, RestartRequired }
 
-internal sealed record CleanupProgress(CleanupCategory Category, CleanupPreview Preview);
 internal sealed record CleanupPreview(IReadOnlyList<CleanupRoot> Roots, CleanupCounts Counts,
     long? EstimatedBytes = null, IReadOnlyList<DeliveryCacheEntry>? Cache = null)
 {
@@ -26,7 +26,6 @@ internal sealed record CleanupVolume(string Name, long Capacity, long Free);
 internal sealed partial class CleanupService
 {
     internal static readonly CleanupCategory[] Categories = Enum.GetValues<CleanupCategory>();
-    internal static readonly CleanupCategory[] Defaults = [CleanupCategory.UserTemp, CleanupCategory.WindowsTemp];
     internal const string DeliveryDeleteCommand = "Delete-DeliveryOptimizationCache";
     internal const string ComponentCleanupArguments = "/Online /Cleanup-Image /StartComponentCleanup";
     private const string ComponentAnalysisArguments = "/Online /Cleanup-Image /AnalyzeComponentStore";
@@ -62,22 +61,20 @@ internal sealed partial class CleanupService
         if (Get-Process -Name dism,dismhost -ErrorAction SilentlyContinue) { exit 1618 }
         """;
 
-    internal async Task<Dictionary<CleanupCategory, CleanupPreview>> ScanAsync(CleanupScope original,
-        IProgress<CleanupProgress> progress, CancellationToken token)
+    // Temporary and update files may still be in use by an installer for a while; caches are rebuilt on demand.
+    internal static DateTime CutoffFor(CleanupCategory category) =>
+        category is CleanupCategory.ShaderCache ? DateTime.MaxValue : DateTime.UtcNow.AddDays(-1);
+
+    internal async Task<CleanupPreview> ScanAsync(CleanupScope scope, CleanupCategory category, CancellationToken token)
     {
-        var previews = new Dictionary<CleanupCategory, CleanupPreview>();
-        var cutoff = DateTime.UtcNow.AddDays(-1);
-        foreach (var category in Categories)
+        if (category == CleanupCategory.DeliveryOptimization) return await ScanDeliveryAsync(token).ConfigureAwait(false);
+        return await Task.Run(() =>
         {
-            token.ThrowIfCancellationRequested();
-            CleanupPreview preview = category == CleanupCategory.DeliveryOptimization
-                ? await ScanDeliveryAsync(token).ConfigureAwait(false)
-                : await Task.Run(() => ScanFiles(original, category, cutoff, token), token).ConfigureAwait(false);
-            token.ThrowIfCancellationRequested();
-            previews.Add(category, preview);
-            progress.Report(new(category, preview));
-        }
-        return previews;
+            var roots = scope.Roots(category);
+            var preview = ScanFiles(roots, CutoffFor(category), token);
+            if (roots.Length == 0) preview.Counts.Skip(CleanupReason.Unsafe);
+            return preview;
+        }, token).ConfigureAwait(false);
     }
 
     internal static IReadOnlyList<CleanupVolume> ReadVolumes()
@@ -105,37 +102,35 @@ internal sealed partial class CleanupService
             return new(CleanupActionStatus.Skipped, new(), "IdentityChanged");
         if (category == CleanupCategory.DeliveryOptimization) return await CleanDeliveryAsync(preview).ConfigureAwait(false);
 
-        return await Task.Run(() =>
-        {
-            var allowedRoots = current.Roots(category).ToHashSet(StringComparer.OrdinalIgnoreCase);
-            var total = new CleanupCounts();
-            foreach (var root in preview.Roots)
-            {
-                if (!allowedRoots.Contains(root.Path))
-                    return new CleanupResult(CleanupActionStatus.Skipped, total, "IdentityChanged");
-
-                var counts = CleanupFiles.Clean(root.Path, root.Files, DateTime.UtcNow.AddDays(-1));
-                total.Completed += counts.Completed;
-                total.Failed += counts.Failed;
-                foreach (var (reason, count) in counts.Skipped)
-                    total.Skipped[reason] = total.Skipped.GetValueOrDefault(reason) + count;
-            }
-            return ToResult(total);
-        }).ConfigureAwait(false);
+        return await Task.Run(() => CleanFiles(current.Roots(category), preview.Roots, CutoffFor(category)))
+            .ConfigureAwait(false);
     }
 
-    private static CleanupPreview ScanFiles(CleanupScope scope, CleanupCategory category, DateTime cutoff,
-        CancellationToken token)
+    internal static CleanupPreview ScanFiles(IEnumerable<string> roots, DateTime cutoff, CancellationToken token)
     {
         var counts = new CleanupCounts();
-        var roots = scope.Roots(category);
-        if (roots.Length == 0) counts.Skip(CleanupReason.Unsafe);
-        var scanned = roots.Select(root => new CleanupRoot(root, CleanupFiles.Scan(root, cutoff, counts, token))).ToArray();
+        // A folder that was never created (another GPU vendor, an unused tool) is not something that was skipped.
+        var scanned = roots.Where(Path.Exists)
+            .Select(root => new CleanupRoot(root, CleanupFiles.Scan(root, cutoff, counts, token))).ToArray();
         long? total = scanned.SelectMany(root => root.Files).Sum(file => file.Stamp.Length);
         if (total == 0 && (counts.Failed > 0 || counts.Skipped.Keys.Any(reason =>
                 reason is CleanupReason.Unsafe or CleanupReason.Inaccessible or CleanupReason.Locked)))
             total = null;
         return new(scanned, counts, total);
+    }
+
+    /// <summary>The only way a scanned file is deleted: nothing outside <paramref name="allowed"/> is touched.</summary>
+    internal static CleanupResult CleanFiles(IEnumerable<string> allowed, IReadOnlyList<CleanupRoot> roots, DateTime cutoff)
+    {
+        var allowedRoots = allowed.ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var total = new CleanupCounts();
+        foreach (var root in roots)
+        {
+            if (!allowedRoots.Contains(root.Path))
+                return new CleanupResult(CleanupActionStatus.Skipped, total, "IdentityChanged");
+            total.Add(CleanupFiles.Clean(root.Path, root.Files, cutoff));
+        }
+        return ToResult(total);
     }
 
     private async Task<CleanupPreview> ScanDeliveryAsync(CancellationToken token)
@@ -213,7 +208,7 @@ internal sealed partial class CleanupService
         return new(CleanupActionStatus.Failed, new() { Failed = 1 }, "CacheFailed");
     }
 
-    private static CleanupResult ToResult(CleanupCounts counts) => new(
+    internal static CleanupResult ToResult(CleanupCounts counts) => new(
         counts.Failed > 0 ? CleanupActionStatus.Failed :
         counts.Completed > 0 ? CleanupActionStatus.Completed : CleanupActionStatus.Skipped, counts);
 
@@ -311,6 +306,8 @@ internal sealed record CleanupScope(string Identity, string? UserLocal, string W
     {
         CleanupCategory.UserTemp when UserLocal is not null => [Path.Combine(UserLocal, "Temp")],
         CleanupCategory.WindowsTemp when Path.IsPathFullyQualified(Windows) => [Path.Combine(Windows, "Temp")],
+        CleanupCategory.WindowsUpdate when Path.IsPathFullyQualified(Windows) =>
+            [Path.Combine(Windows, @"SoftwareDistribution\Download")],
         CleanupCategory.ShaderCache when UserLocal is not null =>
         [
             Path.Combine(UserLocal, "D3DSCache"),
@@ -322,10 +319,27 @@ internal sealed record CleanupScope(string Identity, string? UserLocal, string W
             Path.Combine(UserLocal, @"AMD\OglCache"),
             Path.Combine(UserLocal, @"NVIDIA\DXCache"),
             Path.Combine(UserLocal, @"NVIDIA\GLCache"),
-            Path.Combine(UserLocal, @"Intel\ShaderCache")
+            Path.Combine(UserLocal, @"Intel\ShaderCache"),
+            .. SteamShaderCaches()
         ],
         _ => []
     };
+
+    /// <summary>steamapps\shadercache of every Steam library. Steam writes the list in libraryfolders.vdf.</summary>
+    private static IEnumerable<string> SteamShaderCaches()
+    {
+        using var key = Registry.CurrentUser.OpenSubKey(@"Software\Valve\Steam");
+        if (key?.GetValue("SteamPath") is not string steam || !Path.IsPathFullyQualified(steam)) return [];
+        string[] libraries = [steam];
+        try { libraries = [steam, .. SteamLibraries(File.ReadAllText(Path.Combine(steam, @"steamapps\libraryfolders.vdf")))]; }
+        catch (IOException) { }
+        catch (UnauthorizedAccessException) { }
+        return libraries.Select(library => Path.GetFullPath(Path.Combine(library, @"steamapps\shadercache")))
+            .Distinct(StringComparer.OrdinalIgnoreCase);
+    }
+
+    internal static IEnumerable<string> SteamLibraries(string vdf) => Regex.Matches(vdf, "\"path\"\\s+\"([^\"]+)\"")
+        .Select(match => match.Groups[1].Value.Replace(@"\\", @"\")).Where(Path.IsPathFullyQualified);
 
     internal Dictionary<string, long> FreeSpace(bool includeAllFixedVolumes = false)
     {

@@ -9,30 +9,19 @@
   <data name="CleanSelected" xml:space="preserve"><value>Wyczyść zaznaczone</value></data>
   <data name="PreviewCleanup" xml:space="preserve"><value>Podgląd czyszczenia</value></data>
   <data name="PreviewItems" xml:space="preserve"><value>Elementy wybrane do usunięcia</value></data>
-  <data name="PreviewExcluded" xml:space="preserve"><value>Wykluczone z szacunku i czyszczenia ({0}).</value></data>
-  <data name="StorageRecommendations" xml:space="preserve"><value>Zalecenia dotyczące czyszczenia</value></data>
-  <data name="SavePreferences" xml:space="preserve"><value>Zapisz wybór</value></data>
   <data name="Components" xml:space="preserve"><value>Magazyn składników systemu Windows</value></data>
   <data name="ComponentHint" xml:space="preserve"><value>Przeanalizuj magazyn składników osobno. Czyszczenie może potrwać dłużej i od razu usuwa zastąpione wersje składników, bez okresu karencji zaplanowanego zadania. Wymagana jest zgoda administratora.</value></data>
   <data name="Analyze" xml:space="preserve"><value>Analizuj jako administrator</value></data>
   <data name="CleanComponents" xml:space="preserve"><value>Wyczyść składniki</value></data>
   <data name="OriginalOutput" xml:space="preserve"><value>Oryginalne dane wyjściowe DISM</value></data>
-  <data name="Review" xml:space="preserve"><value>Skanowanie zakończone. Sprawdź wybór.</value></data>
   <data name="ScanCanceled" xml:space="preserve"><value>Skanowanie anulowane. Przeskanuj ponownie, aby wyczyścić.</value></data>
-  <data name="ConfirmClean" xml:space="preserve"><value>Potwierdź, aby trwale usunąć te elementy. Pliki zmienione po skanowaniu zostaną pominięte.</value></data>
-  <data name="Cleaning" xml:space="preserve"><value>Czyszczenie wybranych kategorii…</value></data>
-  <data name="CleanFinished" xml:space="preserve"><value>Czyszczenie zakończone. Przeskanuj ponownie przed kolejnym czyszczeniem.</value></data>
   <data name="AnalyzeAgain" xml:space="preserve"><value>Przed czyszczeniem ponownie przeanalizuj składniki.</value></data>
   <data name="ConfirmComponents" xml:space="preserve"><value>Uruchomić teraz czyszczenie składników DISM? Zastąpione wersje składników zostaną od razu usunięte.</value></data>
   <data name="Servicing" xml:space="preserve"><value>Oczekiwanie na zakończenie DISM…</value></data>
   <data name="AnalysisResult" xml:space="preserve"><value>Windows zaleca czyszczenie: {0}. Liczba pakietów do odzyskania: {1}.</value></data>
   <data name="SettingsUnavailable" xml:space="preserve"><value>System Windows nie mógł otworzyć zaleceń dotyczących czyszczenia na tym urządzeniu.</value></data>
-  <data name="PreferencesSaved" xml:space="preserve"><value>Zapisano preferencje kategorii.</value></data>
   <data name="Unknown" xml:space="preserve"><value>Niedostępne</value></data>
-  <data name="CacheEstimate" xml:space="preserve"><value>Pamięcią podręczną optymalizacji dostarczania zarządza Windows. Nie wiadomo, ile miejsca można zwolnić.</value></data>
-  <data name="ExecutionResult" xml:space="preserve"><value>{0}. Ukończono: {1:N0}. Pominięto: {2:N0}. Niepowodzenia: {3:N0}.</value></data>
   <data name="Reason" xml:space="preserve"><value>{0:N0} {1}</value></data>
-  <data name="SpaceChange" xml:space="preserve"><value>Zmiana wolnego miejsca: {0}</value></data>
   <data name="Unexpected" xml:space="preserve"><value>Nieoczekiwane lub nieczytelne wyniki.</value></data>
   <data name="UserTemp" xml:space="preserve"><value>Twoje pliki tymczasowe</value></data>
   <data name="UserTempHint" xml:space="preserve"><value>Znany lokalny folder Temp zalogowanego użytkownika. Zachowuje ostatnie pliki i rozpoznane dzienniki diagnostyczne.</value></data>
@@ -41,43 +30,197 @@
   <data name="DeliveryOptimization" xml:space="preserve"><value>Pamięć podręczna optymalizacji dostarczania</value></data>
   <data name="DeliveryOptimizationHint" xml:space="preserve"><value>Ukończone, nieprzypięte wpisy pamięci podręcznej wskazane przez Windows. Usunięcie wymaga zgody administratora.</value></data>
   <data name="ShaderCache" xml:space="preserve"><value>Pamięć podręczna shaderów DirectX i GPU</value></data>
-  <data name="ShaderCacheHint" xml:space="preserve"><value>Opcjonalne czyszczenie. Gry i aplikacje graficzne mogą się chwilowo przycinać podczas odbudowy shaderów.</value></data>
+  <data name="ShaderCacheHint" xml:space="preserve"><value>Pliki shaderów DirectX, AMD, NVIDIA, Intel i Steam.</value></data>
   <data name="Completed" xml:space="preserve"><value>Ukończono</value></data>
   <data name="Skipped" xml:space="preserve"><value>Pominięto</value></data>
   <data name="Failed" xml:space="preserve"><value>Niepowodzenie</value></data>
   <data name="RestartRequired" xml:space="preserve"><value>Wymagane ponowne uruchomienie</value></data>
   <data name="NoRestart" xml:space="preserve"><value>Ponowne uruchomienie nie jest wymagane.</value></data>
-  <data name="NoFreeSpace" xml:space="preserve"><value>Windows nie podał ilości wolnego miejsca.</value></data>
   <data name="Missing" xml:space="preserve"><value>brakujące lokalizacje lub wpisy</value></data>
   <data name="Inaccessible" xml:space="preserve"><value>niedostępne lokalizacje lub wpisy</value></data>
   <data name="Unsafe" xml:space="preserve"><value>połączone, przekierowane lub nieobsługiwane lokalizacje lub wpisy</value></data>
   <data name="RecentOrProtected" xml:space="preserve"><value>ostatnie lub chronione wpisy</value></data>
   <data name="Locked" xml:space="preserve"><value>używane lokalizacje lub wpisy</value></data>
   <data name="Changed" xml:space="preserve"><value>wpisy zmienione od czasu podglądu</value></data>
+  <data name="NoRoomInBin" xml:space="preserve"><value>pliki, których Kosz nie pomieści (wyłączony, pełny lub za mały), pozostawione na miejscu</value></data>
   <data name="IdentityChanged" xml:space="preserve"><value>Nie udało się zweryfikować pierwotnego użytkownika lub dozwolonych ścieżek. Przeskanuj ponownie.</value></data>
   <data name="NoPreview" xml:space="preserve"><value>Brak zweryfikowanych wpisów pamięci podręcznej do wyczyszczenia.</value></data>
   <data name="ElevationDeclined" xml:space="preserve"><value>Odmówiono zgody administratora.</value></data>
   <data name="CacheFailed" xml:space="preserve"><value>Windows nie potwierdził wyczyszczenia pamięci podręcznej.</value></data>
   <data name="ServicingBusy" xml:space="preserve"><value>Obsługa składników systemu Windows jest już w toku.</value></data>
   <data name="ComponentVerificationFailed" xml:space="preserve"><value>Czyszczenie zostało wykonane, ale DISM nie mógł potem zweryfikować magazynu składników. Uruchom analizę ponownie, aby sprawdzić wynik.</value></data>
-  <data name="Disks" xml:space="preserve"><value>Dyski lokalne</value></data>
-  <data name="ReadingDisks" xml:space="preserve"><value>Odczytywanie miejsca na dyskach…</value></data>
-  <data name="DiskUsage" xml:space="preserve"><value>Zajęte {0} · wolne {1} · łącznie {2}</value></data>
-  <data name="SpaceChangeHint" xml:space="preserve"><value>Zmiana wolnego miejsca podczas czyszczenia, z uwzględnieniem działania innych aplikacji.</value></data>
-  <data name="Presets" xml:space="preserve"><value>Zestawy ustawień</value></data>
-  <data name="PresetTemp" xml:space="preserve"><value>Pliki tymczasowe</value></data>
-  <data name="PresetShaders" xml:space="preserve"><value>Pamięć podręczna shaderów</value></data>
-  <data name="PresetAll" xml:space="preserve"><value>Wszystkie kategorie</value></data>
-  <data name="PresetSaved" xml:space="preserve"><value>Zapisany wybór</value></data>
-  <data name="Categories" xml:space="preserve"><value>Kategorie</value></data>
-  <data name="Details" xml:space="preserve"><value>Szczegóły</value></data>
-  <data name="Tools" xml:space="preserve"><value>Narzędzia systemu Windows</value></data>
-  <data name="Ready" xml:space="preserve"><value>Przeskanuj, aby znaleźć pliki i pamięci podręczne, które możesz usunąć.</value></data>
-  <data name="ScanProgress" xml:space="preserve"><value>Skanowanie · kategorie {0}/{1}</value></data>
-  <data name="Candidates" xml:space="preserve"><value>Do usunięcia: {0:N0}</value></data>
-  <data name="SelectionSize" xml:space="preserve"><value>Wybrano · {0}</value></data>
-  <data name="SelectionSummary" xml:space="preserve"><value>Wybrano · szacunkowo {0} · elementy: {1:N0}</value></data>
-  <data name="SelectionSummaryUnknown" xml:space="preserve"><value>Wybrano · szacunek miejsca niedostępny · elementy: {0:N0}</value></data>
-  <data name="SelectionPartial" xml:space="preserve"><value>Wybrano · {0} · szacunek częściowy · elementy: {1:N0}</value></data>
-  <data name="EstimateHint" xml:space="preserve"><value>Szacunek to suma rozmiarów plików. Miejsce faktycznie zwolnione przez Windows może się różnić.</value></data>
+  <data name="WindowsUpdate" xml:space="preserve">
+    <value>Pamięć podręczna pobierania Windows Update</value>
+  </data>
+  <data name="WindowsUpdateHint" xml:space="preserve">
+    <value>Instalatory już pobranych aktualizacji. W razie potrzeby Windows pobierze je ponownie.</value>
+  </data>
+  <data name="UpdatePending" xml:space="preserve">
+    <value>Aktualizacja czeka na ponowne uruchomienie. Uruchom ponownie system Windows i przeskanuj jeszcze raz.</value>
+  </data>
+  <data name="RecycleBin" xml:space="preserve">
+    <value>Kosz</value>
+  </data>
+  <data name="RecycleBinHint" xml:space="preserve">
+    <value>Usunięte wcześniej pliki. Opróżnienie kosza usuwa je na zawsze.</value>
+  </data>
+  <data name="WindowsOldHint" xml:space="preserve">
+    <value>Poprzednia instalacja systemu Windows, która pozwala wrócić do wcześniejszej wersji. TweakHub jej nie usuwa; użyj ustawień systemu Windows.</value>
+  </data>
+  <data name="BrowserHint" xml:space="preserve">
+    <value>Tylko pamięć podręczna, którą można odtworzyć. Pliki cookie, historia, hasła i rozszerzenia pozostają nietknięte. Za pierwszym razem strony ładują się nieco wolniej.</value>
+  </data>
+  <data name="BrowserRunning" xml:space="preserve">
+    <value>{0} działa, być może w tle bez okna. Wyłącz w jego ustawieniach działanie w tle i przyspieszenie uruchamiania albo zakończ go w Menedżerze zadań, a potem przeskanuj ponownie, aby wyczyścić pamięć podręczną.</value>
+  </data>
+  <data name="StillRunning" xml:space="preserve">
+    <value>Aplikacja nadal działa</value>
+  </data>
+  <data name="PackageCacheHint" xml:space="preserve">
+    <value>Pobrane pakiety, odtwarzane na żądanie. Następna kompilacja lub instalacja pobierze je ponownie.</value>
+  </data>
+  <data name="DockerHint" xml:space="preserve">
+    <value>Tylko pamięć podręczna kompilacji i osierocone obrazy. Woluminy, kontenery i obrazy z tagami zostają. Następna kompilacja będzie wolniejsza.</value>
+  </data>
+  <data name="ProjectFolders" xml:space="preserve">
+    <value>Foldery kompilacji w projektach</value>
+  </data>
+  <data name="ProjectFoldersHint" xml:space="preserve">
+    <value>Foldery bin, obj, node_modules i target obok pliku projektu, bez plików śledzonych przez git. Wrócą po ponownej kompilacji lub instalacji. Usuwane są też dane zapisane tam przez Twój program.</value>
+  </data>
+  <data name="AgeDays" xml:space="preserve">
+    <value>sprzed {0} dni</value>
+  </data>
+  <data name="Installers" xml:space="preserve">
+    <value>Instalatory w folderach Pobrane i Pulpit</value>
+  </data>
+  <data name="InstallersHint" xml:space="preserve">
+    <value>Pliki instalacyjne, które mogą być już niepotrzebne. Sprawdź każdy: trzeba by go pobrać ponownie.</value>
+  </data>
+  <data name="EvidenceDiscImage" xml:space="preserve">
+    <value>Obraz dysku</value>
+  </data>
+  <data name="EvidencePackage" xml:space="preserve">
+    <value>Pakiet instalacyjny</value>
+  </data>
+  <data name="EvidenceDescription" xml:space="preserve">
+    <value>Plik opisuje siebie jako instalator</value>
+  </data>
+  <data name="EvidenceBuilder" xml:space="preserve">
+    <value>Instalator utworzony w {0}</value>
+  </data>
+  <data name="EvidenceInstalled" xml:space="preserve">
+    <value>{0} jest już zainstalowany</value>
+  </data>
+  <data name="DuplicateHint" xml:space="preserve">
+    <value>Identyczne kopie: {0}. Co najmniej jedna zawsze zostaje.</value>
+  </data>
+  <data name="KeepOneCopy" xml:space="preserve">
+    <value>Zostaw co najmniej jedną kopię każdego pliku.</value>
+  </data>
+  <data name="OpenSettings" xml:space="preserve">
+    <value>Otwórz ustawienia systemu Windows</value>
+  </data>
+  <data name="Rescan" xml:space="preserve">
+    <value>Skanuj ponownie</value>
+  </data>
+  <data name="LegendUsed" xml:space="preserve">
+    <value>Zajęte</value>
+  </data>
+  <data name="LegendFreeable" xml:space="preserve">
+    <value>Do zwolnienia</value>
+  </data>
+  <data name="LegendFree" xml:space="preserve">
+    <value>Wolne</value>
+  </data>
+  <data name="GroupSafe" xml:space="preserve">
+    <value>Można bezpiecznie usunąć</value>
+  </data>
+  <data name="ShaderCardTitle" xml:space="preserve">
+    <value>Gry przycinają się, migoczą lub zamykają po aktualizacji sterownika lub gry?</value>
+  </data>
+  <data name="ShaderCardText" xml:space="preserve">
+    <value>Pierwsze uruchomienie potem będzie wolniejsze, bo pamięć podręczna zostanie zbudowana od nowa.</value>
+  </data>
+  <data name="ShaderRebuild" xml:space="preserve">
+    <value>Odbuduj pamięć podręczną shaderów</value>
+  </data>
+  <data name="GroupBrowsers" xml:space="preserve">
+    <value>Pamięć podręczna przeglądarek</value>
+  </data>
+  <data name="GroupReview" xml:space="preserve">
+    <value>Do samodzielnego sprawdzenia</value>
+  </data>
+  <data name="ReviewHint" xml:space="preserve">
+    <value>Nic tutaj nie jest zaznaczone z góry. Wybrane elementy trafią do Kosza.</value>
+  </data>
+  <data name="FindDuplicates" xml:space="preserve">
+    <value>Znajdź zduplikowane pliki</value>
+  </data>
+  <data name="GroupDeveloper" xml:space="preserve">
+    <value>Dane programistyczne</value>
+  </data>
+  <data name="GoDeeper" xml:space="preserve">
+    <value>Sięgnij głębiej</value>
+  </data>
+  <data name="GoDeeperHint" xml:space="preserve">
+    <value>Narzędzia do przeglądania dysku i odinstalowywania programów. Otwierają się w Narzędziach zewnętrznych.</value>
+  </data>
+  <data name="ScanFailed" xml:space="preserve">
+    <value>Nie udało się przeskanować niektórych lokalizacji.</value>
+  </data>
+  <data name="FindingDuplicates" xml:space="preserve">
+    <value>Porównywanie plików…</value>
+  </data>
+  <data name="NoDuplicates" xml:space="preserve">
+    <value>Nie znaleziono duplikatów.</value>
+  </data>
+  <data name="NothingToClean" xml:space="preserve">
+    <value>Nie ma czego czyścić: {0}</value>
+  </data>
+  <data name="DiskLine" xml:space="preserve">
+    <value>Zajęte {0} · do zwolnienia {1} · wolne {2}</value>
+  </data>
+  <data name="Scanning" xml:space="preserve">
+    <value>Skanowanie…</value>
+  </data>
+  <data name="FreeSentence" xml:space="preserve">
+    <value>Możesz zwolnić {0} bez utraty niczego ważnego</value>
+  </data>
+  <data name="NothingImportant" xml:space="preserve">
+    <value>W tej chwili nie ma nic istotnego do wyczyszczenia.</value>
+  </data>
+  <data name="CleanSelectedSize" xml:space="preserve">
+    <value>Wyczyść zaznaczone ({0})</value>
+  </data>
+  <data name="CleaningItem" xml:space="preserve">
+    <value>Czyszczenie: {0}…</value>
+  </data>
+  <data name="ConfirmSummary" xml:space="preserve">
+    <value>Usuwane trwale: {0}. Do Kosza: {1}. Pliki zmienione po skanowaniu zostaną pominięte.</value>
+  </data>
+  <data name="ToRecycleBin" xml:space="preserve">
+    <value>do Kosza</value>
+  </data>
+  <data name="Permanent" xml:space="preserve">
+    <value>trwale</value>
+  </data>
+  <data name="ResultFreed" xml:space="preserve">
+    <value>Zwolnione miejsce: {0}</value>
+  </data>
+  <data name="ResultRecycled" xml:space="preserve">
+    <value>Przeniesiono do Kosza: {0}. Opróżnij go, aby zwolnić miejsce.</value>
+  </data>
+  <data name="CouldNotRemove" xml:space="preserve">
+    <value>nie udało się usunąć</value>
+  </data>
+  <data name="ResultSkipped" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="ShowFiles" xml:space="preserve">
+    <value>Pokaż pliki ({0})</value>
+  </data>
+  <data name="MoreFiles" xml:space="preserve">
+    <value>oraz {0} innych plików</value>
+  </data>
 </root>
