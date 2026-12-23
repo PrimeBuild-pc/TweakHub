@@ -5,19 +5,16 @@
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="Title" xml:space="preserve"><value>Perbaikan</value></data>
-  <data name="Description" xml:space="preserve"><value>Diagnostik Windows hanya-baca untuk memori kernel.</value></data>
-  <data name="Overview" xml:space="preserve"><value>Ikhtisar memori</value></data>
-  <data name="Refresh" xml:space="preserve"><value>Segarkan cuplikan</value></data>
-  <data name="Snapshot" xml:space="preserve"><value>Nonpaged pool {0:N1} MiB · Paged pool {1:N1} MiB · Tersedia {2:N1} MiB · Commit {3:N1} / {4:N1} MiB ({5:N1}%)</value></data>
+  <data name="Description" xml:space="preserve">
+    <value>Beri tahu kami apa yang salah. TweakHub memeriksa PC tanpa mengubah apa pun, menjelaskan temuannya, dan mengusulkan perbaikan.</value>
+  </data>
   <data name="Unavailable" xml:space="preserve"><value>Tidak tersedia (kesalahan Windows {0})</value></data>
   <data name="Session" xml:space="preserve"><value>Perekaman kernel pool</value></data>
-  <data name="Instructions" xml:space="preserve"><value>Mulai saat PC idle. Pilih Mulai beban kerja tepat sebelum mereproduksi gejala, lalu pilih Kembali ke idle di akhir beban kerja. Biarkan PC idle setidaknya satu menit sebelum berhenti. Perekaman berakhir otomatis setelah 30 menit atau saat Anda meninggalkan halaman ini. Ulangi dengan beban kerja yang sama untuk membandingkan hasil.</value></data>
   <data name="Start" xml:space="preserve"><value>Mulai merekam</value></data>
   <data name="Mark" xml:space="preserve"><value>Tandai gejala</value></data>
   <data name="Stop" xml:space="preserve"><value>Selesai dan nilai</value></data>
   <data name="BeginLoad" xml:space="preserve"><value>Mulai beban kerja</value></data>
   <data name="BeginIdle" xml:space="preserve"><value>Kembali ke idle</value></data>
-  <data name="Minimum" xml:space="preserve"><value>{0} · setidaknya {1:N0} dtk tersisa</value></data>
   <data name="Baseline" xml:space="preserve"><value>Garis dasar idle</value></data>
   <data name="Workload" xml:space="preserve"><value>Beban kerja</value></data>
   <data name="Recovery" xml:space="preserve"><value>Idle setelah beban kerja</value></data>
@@ -42,7 +39,6 @@
   <data name="WprGuide" xml:space="preserve"><value> — Jika tag ambigu, rekam trace Pool usage singkat dan periksa tumpukan alokasi di WPA. Simpan trace secara lokal.</value></data>
   <data name="LinkError" xml:space="preserve"><value>Tidak dapat membuka dokumentasi Microsoft. {0}</value></data>
   <data name="DeviceTitle" xml:space="preserve"><value>Perangkat dan interrupt</value></data>
-  <data name="DeviceInstructions" xml:space="preserve"><value>Rekam tangkapan singkat sambil mereproduksi putus suara atau stutter. Tandai saat terjadi untuk membandingkannya dengan sampel CPU dan peristiwa perangkat di log System. Tiap sampel menampilkan CPU dengan gabungan waktu DPC dan ISR tertinggi. Tangkapan tidak dapat mengenali driver mana yang menyebabkan lonjakan.</value></data>
   <data name="DeviceStart" xml:space="preserve"><value>Mulai tangkapan perangkat</value></data>
   <data name="DeviceCapturing" xml:space="preserve"><value>Merekam. Reproduksi gejala dan tandai saat terjadi.</value></data>
   <data name="DeviceCancelled" xml:space="preserve"><value>Tangkapan dibatalkan.</value></data>
@@ -55,4 +51,397 @@
   <data name="DeviceEventUnavailable" xml:space="preserve"><value>Log System tidak diperiksa</value></data>
   <data name="DeviceCounters" xml:space="preserve"><value>CPU {0} · Waktu DPC {1}% · Waktu interrupt {2}% · Interrupt/dtk {3:N0} · DPC diantrekan/dtk {4:N0}</value></data>
   <data name="DeviceEvent" xml:space="preserve"><value>Log System · {0} · Peristiwa {1}</value></data>
+  <data name="Question" xml:space="preserve">
+    <value>Apa yang terjadi?</value>
+  </data>
+  <data name="Symptom_Games" xml:space="preserve">
+    <value>Game tersendat atau lambat</value>
+  </data>
+  <data name="Symptom_Games_Hint" xml:space="preserve">
+    <value>Penurunan mendadak, sendatan, atau input tertunda</value>
+  </data>
+  <data name="Symptom_Crashes" xml:space="preserve">
+    <value>Macet, crash, atau layar biru</value>
+  </data>
+  <data name="Symptom_Crashes_Hint" xml:space="preserve">
+    <value>PC berhenti, mulai ulang, atau menutup program</value>
+  </data>
+  <data name="Symptom_Dropouts" xml:space="preserve">
+    <value>Perangkat terputus</value>
+  </data>
+  <data name="Symptom_Dropouts_Hint" xml:space="preserve">
+    <value>USB, mouse, kontroler, atau audio</value>
+  </data>
+  <data name="Symptom_Slow" xml:space="preserve">
+    <value>PC lambat atau kehabisan memori</value>
+  </data>
+  <data name="Symptom_Slow_Hint" xml:space="preserve">
+    <value>Semuanya makin lama, atau memburuk seiring waktu</value>
+  </data>
+  <data name="Symptom_Broken" xml:space="preserve">
+    <value>Windows atau aplikasi berperilaku aneh</value>
+  </data>
+  <data name="Symptom_Broken_Hint" xml:space="preserve">
+    <value>File rusak, Microsoft Store, menu Start</value>
+  </data>
+  <data name="Symptom_Network" xml:space="preserve">
+    <value>Masalah internet atau jaringan</value>
+  </data>
+  <data name="Symptom_Network_Hint" xml:space="preserve">
+    <value>Tidak ada koneksi, atau situs tidak bisa dibuka</value>
+  </data>
+  <data name="Symptom_Update" xml:space="preserve">
+    <value>Windows Update gagal</value>
+  </data>
+  <data name="Symptom_Update_Hint" xml:space="preserve">
+    <value>Pembaruan tidak terunduh atau tidak terpasang</value>
+  </data>
+  <data name="Symptom_Features" xml:space="preserve">
+    <value>Pencetakan, OneDrive, atau Gaming Services</value>
+  </data>
+  <data name="Symptom_Features_Hint" xml:space="preserve">
+    <value>Salah satu fitur Windows ini berhenti bekerja</value>
+  </data>
+  <data name="Symptom_General" xml:space="preserve">
+    <value>Tidak yakin: jalankan pemeriksaan umum</value>
+  </data>
+  <data name="Symptom_General_Hint" xml:space="preserve">
+    <value>Memeriksa semua yang tercantum di atas</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Kembali ke semua masalah</value>
+  </data>
+  <data name="Step1" xml:space="preserve">
+    <value>1. Periksa</value>
+  </data>
+  <data name="Step2" xml:space="preserve">
+    <value>2. Temuan kami</value>
+  </data>
+  <data name="Step3" xml:space="preserve">
+    <value>3. Yang bisa Anda lakukan</value>
+  </data>
+  <data name="Step4" xml:space="preserve">
+    <value>4. Periksa lagi</value>
+  </data>
+  <data name="Checking" xml:space="preserve">
+    <value>Memeriksa. Tidak ada yang diubah.</value>
+  </data>
+  <data name="CheckCancelled" xml:space="preserve">
+    <value>Pemeriksaan dibatalkan.</value>
+  </data>
+  <data name="CheckAgain" xml:space="preserve">
+    <value>Periksa lagi</value>
+  </data>
+  <data name="Found" xml:space="preserve">
+    <value>Temuan kami</value>
+  </data>
+  <data name="SummaryIssues" xml:space="preserve">
+    <value>Hal yang perlu dilihat: {0}.</value>
+  </data>
+  <data name="SummaryNone" xml:space="preserve">
+    <value>Pemeriksaan ini tidak menemukan masalah. Itu tidak meniadakan kemungkinan adanya masalah.</value>
+  </data>
+  <data name="SummaryNotChecked" xml:space="preserve">
+    <value>Tidak diperiksa: {0}.</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Bukti</value>
+  </data>
+  <data name="LastSeen" xml:space="preserve">
+    <value>Tercatat: {0} kali · terakhir pada {1:g}</value>
+  </data>
+  <data name="State_NoIssue" xml:space="preserve">
+    <value>Tidak ada masalah</value>
+  </data>
+  <data name="State_Suspected" xml:space="preserve">
+    <value>Dicurigai</value>
+  </data>
+  <data name="State_Confirmed" xml:space="preserve">
+    <value>Dipastikan</value>
+  </data>
+  <data name="State_NotChecked" xml:space="preserve">
+    <value>Tidak diperiksa</value>
+  </data>
+  <data name="Check_BlueScreens" xml:space="preserve">
+    <value>Layar biru</value>
+  </data>
+  <data name="Check_Shutdowns" xml:space="preserve">
+    <value>Mati tak terduga</value>
+  </data>
+  <data name="Check_Hardware" xml:space="preserve">
+    <value>Kesalahan perangkat keras (WHEA)</value>
+  </data>
+  <data name="Check_Display" xml:space="preserve">
+    <value>Reset driver tampilan</value>
+  </data>
+  <data name="Check_AppCrashes" xml:space="preserve">
+    <value>Crash aplikasi</value>
+  </data>
+  <data name="Check_Disks" xml:space="preserve">
+    <value>Kesehatan disk</value>
+  </data>
+  <data name="Check_Devices" xml:space="preserve">
+    <value>Perangkat bermasalah</value>
+  </data>
+  <data name="Check_Memory" xml:space="preserve">
+    <value>Memori saat ini</value>
+  </data>
+  <data name="Check_PendingRestart" xml:space="preserve">
+    <value>Mulai ulang tertunda</value>
+  </data>
+  <data name="Check_FreeSpace" xml:space="preserve">
+    <value>Ruang kosong di drive Windows</value>
+  </data>
+  <data name="Check_NetworkLink" xml:space="preserve">
+    <value>Koneksi jaringan</value>
+  </data>
+  <data name="Check_NetworkDns" xml:space="preserve">
+    <value>Resolusi nama (DNS)</value>
+  </data>
+  <data name="Check_UpdateHistory" xml:space="preserve">
+    <value>Pembaruan gagal</value>
+  </data>
+  <data name="Check_Services" xml:space="preserve">
+    <value>Layanan Windows yang dinonaktifkan</value>
+  </data>
+  <data name="Find_BlueScreens" xml:space="preserve">
+    <value>Windows mencatat {0} layar biru dalam {1} hari terakhir. Catatan tidak menyebut penyebabnya.</value>
+  </data>
+  <data name="Find_NoBlueScreens" xml:space="preserve">
+    <value>Tidak ada layar biru tercatat dalam {0} hari terakhir.</value>
+  </data>
+  <data name="Find_Shutdowns" xml:space="preserve">
+    <value>Mati tak terduga dalam {1} hari terakhir: {0}. Listrik padam, dimatikan paksa, atau macet terlihat sama di sini.</value>
+  </data>
+  <data name="Find_NoShutdowns" xml:space="preserve">
+    <value>Tidak ada mati tak terduga tercatat dalam {0} hari terakhir.</value>
+  </data>
+  <data name="Find_Hardware" xml:space="preserve">
+    <value>Peristiwa kesalahan perangkat keras dalam {1} hari terakhir: {0}. Bisa berasal dari prosesor, memori, perangkat PCIe, atau overclock.</value>
+  </data>
+  <data name="Find_NoHardware" xml:space="preserve">
+    <value>Tidak ada kesalahan perangkat keras tercatat dalam {0} hari terakhir.</value>
+  </data>
+  <data name="Find_Display" xml:space="preserve">
+    <value>Driver tampilan berhenti merespons dan direset {0} kali dalam {1} hari terakhir.</value>
+  </data>
+  <data name="Find_NoDisplay" xml:space="preserve">
+    <value>Tidak ada reset driver tampilan tercatat dalam {0} hari terakhir.</value>
+  </data>
+  <data name="Find_UpdateHistory" xml:space="preserve">
+    <value>Pemasangan pembaruan yang gagal dalam {1} hari terakhir: {0}. Percobaan berikutnya mungkin berhasil; kode kesalahan ada di bukti.</value>
+  </data>
+  <data name="Find_NoUpdateHistory" xml:space="preserve">
+    <value>Tidak ada pemasangan pembaruan gagal tercatat dalam {0} hari terakhir.</value>
+  </data>
+  <data name="Find_LogTruncated" xml:space="preserve">
+    <value>Log peristiwa terlalu panjang untuk dibaca seluruhnya, jadi ini tidak bisa dikesampingkan.</value>
+  </data>
+  <data name="Find_NotChecked" xml:space="preserve">
+    <value>Windows tidak mengembalikan informasi ini (izin kurang, data tidak tersedia, atau waktu habis).</value>
+  </data>
+  <data name="Find_AppCrashes" xml:space="preserve">
+    <value>Crash aplikasi dalam {1} hari terakhir: {0}. Bukti mencantumkan program mana.</value>
+  </data>
+  <data name="Find_NoAppCrashes" xml:space="preserve">
+    <value>Crash aplikasi dalam {1} hari terakhir: {0}, masih wajar.</value>
+  </data>
+  <data name="Find_DiskUnhealthy" xml:space="preserve">
+    <value>Drive yang dilaporkan Windows tidak sehat: {0}. Cadangkan file Anda sebelum melakukan apa pun.</value>
+  </data>
+  <data name="Find_DiskErrors" xml:space="preserve">
+    <value>Kesalahan disk tercatat (peristiwa dalam {1} hari terakhir: {0}, atau kesalahan tak terkoreksi pada drive). Periksa kabel dan buat cadangan.</value>
+  </data>
+  <data name="Find_NoDisks" xml:space="preserve">
+    <value>Windows melaporkan semua drive sehat, tanpa kesalahan disk dalam {0} hari terakhir.</value>
+  </data>
+  <data name="Find_NoDisksNoCounters" xml:space="preserve">
+    <value>Windows melaporkan semua drive sehat, tanpa kesalahan disk dalam {0} hari terakhir. Penghitung kesalahan rinci tidak bisa dibaca.</value>
+  </data>
+  <data name="Find_Devices" xml:space="preserve">
+    <value>Perangkat yang ditandai Windows dengan kode masalah: {0}.</value>
+  </data>
+  <data name="Find_NoDevices" xml:space="preserve">
+    <value>Tidak ada perangkat tersambung yang melaporkan masalah.</value>
+  </data>
+  <data name="Find_MemoryFull" xml:space="preserve">
+    <value>Memori hampir penuh saat ini: commit {0}%, {1} MiB tersedia. Tutup program atau rekam pertumbuhannya.</value>
+  </data>
+  <data name="Find_PoolLarge" xml:space="preserve">
+    <value>Memori kernel luar biasa besar ({0} MiB nonpaged pool). Satu pembacaan tidak membuktikan kebocoran: rekam seiring waktu.</value>
+  </data>
+  <data name="Find_NoMemory" xml:space="preserve">
+    <value>Memori masih lega saat ini. Pertumbuhan lambat hanya terlihat dalam rekaman.</value>
+  </data>
+  <data name="Find_PendingRestart" xml:space="preserve">
+    <value>Windows menunggu mulai ulang untuk menyelesaikan pemasangan atau perubahan.</value>
+  </data>
+  <data name="Find_NoPendingRestart" xml:space="preserve">
+    <value>Tidak ada mulai ulang tertunda.</value>
+  </data>
+  <data name="Find_FreeSpace" xml:space="preserve">
+    <value>Ruang tersisa sedikit di drive Windows: {0} GB kosong ({1}%). Pembaruan dan game butuh ruang.</value>
+  </data>
+  <data name="Find_NoFreeSpace" xml:space="preserve">
+    <value>{0} GB kosong di drive Windows ({1}%).</value>
+  </data>
+  <data name="Find_NetworkLink" xml:space="preserve">
+    <value>Tidak ada adaptor jaringan yang tersambung. Periksa kabel atau Wi-Fi.</value>
+  </data>
+  <data name="Find_NoNetworkLink" xml:space="preserve">
+    <value>Adaptor jaringan tersambung.</value>
+  </data>
+  <data name="Find_NetworkDns" xml:space="preserve">
+    <value>Tersambung, tetapi nama uji tidak bisa diresolusi. Penyebabnya bisa server DNS, router, atau filter.</value>
+  </data>
+  <data name="Find_NoNetworkDns" xml:space="preserve">
+    <value>Nama uji berhasil diresolusi.</value>
+  </data>
+  <data name="Find_Services" xml:space="preserve">
+    <value>Layanan yang dibutuhkan di sini dinonaktifkan: {0}. Tweak atau alat lain mungkin mematikannya.</value>
+  </data>
+  <data name="Find_NoServices" xml:space="preserve">
+    <value>Layanan Windows terkait tidak dinonaktifkan.</value>
+  </data>
+  <data name="WhatToDo" xml:space="preserve">
+    <value>Yang bisa Anda lakukan</value>
+  </data>
+  <data name="SafestFirst" xml:space="preserve">
+    <value>Yang paling aman lebih dulu. Tidak ada yang berjalan sampai Anda memilih dan mengonfirmasi.</value>
+  </data>
+  <data name="Supported" xml:space="preserve">
+    <value>Disarankan oleh temuan kami</value>
+  </data>
+  <data name="Attempt" xml:space="preserve">
+    <value>Sekadar percobaan: tidak ada temuan yang mengarah ke sini</value>
+  </data>
+  <data name="Admin" xml:space="preserve">
+    <value>Perlu administrator</value>
+  </data>
+  <data name="NoAdmin" xml:space="preserve">
+    <value>Tidak perlu administrator</value>
+  </data>
+  <data name="NeedsRestart" xml:space="preserve">
+    <value>Perlu mulai ulang</value>
+  </data>
+  <data name="Duration" xml:space="preserve">
+    <value>Hingga {0} mnt</value>
+  </data>
+  <data name="Undo_NothingChanges" xml:space="preserve">
+    <value>Tidak mengubah apa pun dengan sendirinya</value>
+  </data>
+  <data name="Undo_Partly" xml:space="preserve">
+    <value>Hanya sebagian bisa dibatalkan</value>
+  </data>
+  <data name="Undo_No" xml:space="preserve">
+    <value>Tidak bisa dibatalkan</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>Buka</value>
+  </data>
+  <data name="ShowRecording" xml:space="preserve">
+    <value>Tampilkan rekaman</value>
+  </data>
+  <data name="Run" xml:space="preserve">
+    <value>Jalankan…</value>
+  </data>
+  <data name="Act_cleanup" xml:space="preserve">
+    <value>Kosongkan ruang dan bersihkan cache shader</value>
+  </data>
+  <data name="Act_cleanup_What" xml:space="preserve">
+    <value>Membuka Pembersihan, tempat Anda memilih yang dihapus. Membangun ulang cache shader bisa membantu mengatasi sendatan.</value>
+  </data>
+  <data name="Act_devices" xml:space="preserve">
+    <value>Periksa perangkat dan driver</value>
+  </data>
+  <data name="Act_devices_What" xml:space="preserve">
+    <value>Membuka Perangkat untuk memeriksa kode masalah, driver, dan koneksi.</value>
+  </data>
+  <data name="Act_power" xml:space="preserve">
+    <value>Periksa pengaturan daya</value>
+  </data>
+  <data name="Act_power_What" xml:space="preserve">
+    <value>Penghematan daya dapat menangguhkan port USB atau menurunkan kecepatan clock.</value>
+  </data>
+  <data name="Act_startup" xml:space="preserve">
+    <value>Periksa program startup</value>
+  </data>
+  <data name="Act_startup_What" xml:space="preserve">
+    <value>Program yang mulai bersama Windows memakai memori dan waktu prosesor.</value>
+  </data>
+  <data name="Act_diagnostics" xml:space="preserve">
+    <value>Lihat riwayat insiden</value>
+  </data>
+  <data name="Act_diagnostics_What" xml:space="preserve">
+    <value>Membuka diagnostik Bengkel dengan linimasa kesalahan dan rincian disk.</value>
+  </data>
+  <data name="Act_memory" xml:space="preserve">
+    <value>Rekam memori saat masalah terjadi</value>
+  </data>
+  <data name="Act_memory_What" xml:space="preserve">
+    <value>Rekaman terpandu yang menunjukkan apakah memori kernel bertambah dan tetap tinggi.</value>
+  </data>
+  <data name="Act_device" xml:space="preserve">
+    <value>Rekam perangkat dan interupsi saat masalah terjadi</value>
+  </data>
+  <data name="Act_device_What" xml:space="preserve">
+    <value>Tangkapan singkat yang menyandingkan tanda Anda dengan interupsi prosesor dan peristiwa perangkat.</value>
+  </data>
+  <data name="Act_backup" xml:space="preserve">
+    <value>Cadangkan file dan periksa drive</value>
+  </data>
+  <data name="Act_backup_What" xml:space="preserve">
+    <value>Salin dulu yang penting ke drive lain, lalu uji drive ini dan kabelnya. Perbaikan dan pemindaian lama bisa membebani drive yang rusak.</value>
+  </data>
+  <data name="Act_restart" xml:space="preserve">
+    <value>Mulai ulang PC</value>
+  </data>
+  <data name="Act_restart_What" xml:space="preserve">
+    <value>Simpan pekerjaan, mulai ulang dari menu Start, lalu periksa lagi.</value>
+  </data>
+  <data name="AfterSuccess" xml:space="preserve">
+    <value>{0} selesai tanpa kesalahan. Itu tidak membuktikan masalahnya hilang: mulai ulang jika diminta, lalu periksa lagi.</value>
+  </data>
+  <data name="AfterFailure" xml:space="preserve">
+    <value>{0} tidak selesai dengan sukses. Lihat log skrip di Skrip Otomatis.</value>
+  </data>
+  <data name="Change" xml:space="preserve">
+    <value>{0}: {1} → {2}</value>
+  </data>
+  <data name="NoChanges" xml:space="preserve">
+    <value>Sejak pemeriksaan sebelumnya, tidak ada hasil yang berubah.</value>
+  </data>
+  <data name="Recordings" xml:space="preserve">
+    <value>Rekaman lanjutan</value>
+  </data>
+  <data name="RecordingsHere" xml:space="preserve">
+    <value>Rekam masalah saat terjadi</value>
+  </data>
+  <data name="MemoryStep1" xml:space="preserve">
+    <value>Langkah 1. Saat PC menganggur, pilih Mulai rekaman dan tunggu.</value>
+  </data>
+  <data name="MemoryStep2" xml:space="preserve">
+    <value>Langkah 2. Pilih Mulai beban kerja, lalu lakukan yang memicu masalah.</value>
+  </data>
+  <data name="MemoryStep3" xml:space="preserve">
+    <value>Langkah 3. Tutup program itu, pilih Kembali menganggur, tunggu minimal satu menit, lalu selesaikan. Rekaman berhenti sendiri setelah 30 menit atau saat Anda meninggalkan halaman.</value>
+  </data>
+  <data name="Elapsed" xml:space="preserve">
+    <value>{0} · berlalu {1} · langkah berikutnya dalam {2:N0} dtk</value>
+  </data>
+  <data name="ElapsedReady" xml:space="preserve">
+    <value>{0} · berlalu {1} · Anda bisa melanjutkan</value>
+  </data>
+  <data name="DeviceStep1" xml:space="preserve">
+    <value>Langkah 1. Pilih Mulai tangkapan perangkat. Perlu sekitar 20 detik.</value>
+  </data>
+  <data name="DeviceStep2" xml:space="preserve">
+    <value>Langkah 2. Ulangi pemutusan atau sendatan dan pilih Tandai gejala tepat saat terjadi.</value>
+  </data>
+  <data name="DeviceStep3" xml:space="preserve">
+    <value>Langkah 3. Bandingkan tanda Anda dengan baris di bawah. Tiap sampel menunjukkan prosesor dengan waktu DPC dan interupsi tertinggi; tangkapan tidak bisa menyebut driver di balik lonjakan.</value>
+  </data>
+  <data name="DeviceElapsed" xml:space="preserve">
+    <value>Berlalu {0} · berhenti sendiri, maksimum {1}</value>
+  </data>
 </root>

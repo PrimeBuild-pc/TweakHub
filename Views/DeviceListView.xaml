@@ -183,7 +183,7 @@
                                                 ElementStyle="{StaticResource DeviceCellTextStyle}"/>
                             <DataGridTextColumn Header="{loc:Loc Devices:ColumnAdvice}" Binding="{Binding AdviceText}" Width="*"
                                                 ElementStyle="{StaticResource DeviceCellTextStyle}"/>
-                            <DataGridTemplateColumn Width="Auto" MinWidth="112">
+                            <DataGridTemplateColumn Width="Auto" MinWidth="132">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <Button Click="Toggle_Click" Content="{Binding ToggleText}" Style="{StaticResource SecondaryButtonStyle}"

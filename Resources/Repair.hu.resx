@@ -5,19 +5,16 @@
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="Title" xml:space="preserve"><value>Javítás</value></data>
-  <data name="Description" xml:space="preserve"><value>Csak olvasó Windows-diagnosztika a rendszermag memóriájához.</value></data>
-  <data name="Overview" xml:space="preserve"><value>Memória áttekintése</value></data>
-  <data name="Refresh" xml:space="preserve"><value>Pillanatkép frissítése</value></data>
-  <data name="Snapshot" xml:space="preserve"><value>Nem lapozható készlet {0:N1} MiB · Lapozható készlet {1:N1} MiB · Elérhető {2:N1} MiB · Commit {3:N1} / {4:N1} MiB ({5:N1}%)</value></data>
+  <data name="Description" xml:space="preserve">
+    <value>Mondja el, mi a baj. A TweakHub semmit sem módosítva átvizsgálja a számítógépet, elmagyarázza, mit talált, és megoldást javasol.</value>
+  </data>
   <data name="Unavailable" xml:space="preserve"><value>Nem elérhető (Windows-hiba: {0})</value></data>
   <data name="Session" xml:space="preserve"><value>Rendszermag-készlet rögzítése</value></data>
-  <data name="Instructions" xml:space="preserve"><value>Indítsa el, amikor a gép tétlen. Közvetlenül a tünet előidézése előtt válassza a „Terhelés indítása” gombot, a terhelés végén pedig a „Vissza tétlenbe” gombot. Leállítás előtt tartsa a gépet legalább egy percig tétlenül. A rögzítés 30 perc után, vagy az oldal elhagyásakor automatikusan véget ér. Az eredmények összevetéséhez ismételje ugyanazzal a terheléssel.</value></data>
   <data name="Start" xml:space="preserve"><value>Rögzítés indítása</value></data>
   <data name="Mark" xml:space="preserve"><value>Tünet megjelölése</value></data>
   <data name="Stop" xml:space="preserve"><value>Befejezés és értékelés</value></data>
   <data name="BeginLoad" xml:space="preserve"><value>Terhelés indítása</value></data>
   <data name="BeginIdle" xml:space="preserve"><value>Vissza tétlenbe</value></data>
-  <data name="Minimum" xml:space="preserve"><value>{0} · még legalább {1:N0} mp</value></data>
   <data name="Baseline" xml:space="preserve"><value>Tétlen alapszint</value></data>
   <data name="Workload" xml:space="preserve"><value>Terhelés</value></data>
   <data name="Recovery" xml:space="preserve"><value>Tétlen a terhelés után</value></data>
@@ -42,7 +39,6 @@
   <data name="WprGuide" xml:space="preserve"><value> — Ha egy címke nem egyértelmű, rögzítsen rövid Pool usage nyomkövetést, és vizsgálja meg a foglalási veremeket a WPA-ban. A nyomkövetést tartsa helyben.</value></data>
   <data name="LinkError" xml:space="preserve"><value>Nem sikerült megnyitni a Microsoft dokumentációját. {0}</value></data>
   <data name="DeviceTitle" xml:space="preserve"><value>Eszközök és megszakítások</value></data>
-  <data name="DeviceInstructions" xml:space="preserve"><value>Rögzítsen rövid mintát egy kimaradás vagy akadozás előidézése közben. Jelölje meg, amikor történik, hogy összevethesse a CPU-mintákkal és a Rendszer napló eszközeseményeivel. Minden minta a legnagyobb együttes DPC- és ISR-idejű CPU-t mutatja. A rögzítés nem tudja megmondani, melyik illesztőprogram okozta a tüskét.</value></data>
   <data name="DeviceStart" xml:space="preserve"><value>Eszközrögzítés indítása</value></data>
   <data name="DeviceCapturing" xml:space="preserve"><value>Rögzítés folyamatban. Idézze elő a tünetet, és jelölje meg, amikor jelentkezik.</value></data>
   <data name="DeviceCancelled" xml:space="preserve"><value>A rögzítés megszakítva.</value></data>
@@ -55,4 +51,397 @@
   <data name="DeviceEventUnavailable" xml:space="preserve"><value>A Rendszer napló nincs ellenőrizve</value></data>
   <data name="DeviceCounters" xml:space="preserve"><value>CPU {0} · DPC-idő {1}% · Megszakítási idő {2}% · Megszakítás/s {3:N0} · Sorba állított DPC/s {4:N0}</value></data>
   <data name="DeviceEvent" xml:space="preserve"><value>Rendszer napló · {0} · Esemény: {1}</value></data>
+  <data name="Question" xml:space="preserve">
+    <value>Mi történik?</value>
+  </data>
+  <data name="Symptom_Games" xml:space="preserve">
+    <value>A játékok akadoznak vagy lassúak</value>
+  </data>
+  <data name="Symptom_Games_Hint" xml:space="preserve">
+    <value>Hirtelen esések, megakadások vagy késő bevitel</value>
+  </data>
+  <data name="Symptom_Crashes" xml:space="preserve">
+    <value>Lefagyás, összeomlás vagy kék képernyő</value>
+  </data>
+  <data name="Symptom_Crashes_Hint" xml:space="preserve">
+    <value>A gép megáll, újraindul vagy bezár programokat</value>
+  </data>
+  <data name="Symptom_Dropouts" xml:space="preserve">
+    <value>Egy eszköz lecsatlakozik</value>
+  </data>
+  <data name="Symptom_Dropouts_Hint" xml:space="preserve">
+    <value>USB, egér, játékvezérlő vagy hang</value>
+  </data>
+  <data name="Symptom_Slow" xml:space="preserve">
+    <value>A gép lassú, vagy elfogy a memória</value>
+  </data>
+  <data name="Symptom_Slow_Hint" xml:space="preserve">
+    <value>Minden tovább tart, vagy idővel romlik</value>
+  </data>
+  <data name="Symptom_Broken" xml:space="preserve">
+    <value>A Windows vagy az alkalmazások furcsán viselkednek</value>
+  </data>
+  <data name="Symptom_Broken_Hint" xml:space="preserve">
+    <value>Sérült fájlok, Microsoft Store, Start menü</value>
+  </data>
+  <data name="Symptom_Network" xml:space="preserve">
+    <value>Internet- vagy hálózati problémák</value>
+  </data>
+  <data name="Symptom_Network_Hint" xml:space="preserve">
+    <value>Nincs kapcsolat, vagy nem nyílnak meg oldalak</value>
+  </data>
+  <data name="Symptom_Update" xml:space="preserve">
+    <value>A Windows Update hibázik</value>
+  </data>
+  <data name="Symptom_Update_Hint" xml:space="preserve">
+    <value>A frissítések nem töltődnek le vagy nem települnek</value>
+  </data>
+  <data name="Symptom_Features" xml:space="preserve">
+    <value>Nyomtatás, OneDrive vagy Gaming Services</value>
+  </data>
+  <data name="Symptom_Features_Hint" xml:space="preserve">
+    <value>E Windows-funkciók egyike nem működik</value>
+  </data>
+  <data name="Symptom_General" xml:space="preserve">
+    <value>Nem tudom: általános ellenőrzés futtatása</value>
+  </data>
+  <data name="Symptom_General_Hint" xml:space="preserve">
+    <value>A fent felsoroltak mindegyikét megnézi</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Vissza az összes problémához</value>
+  </data>
+  <data name="Step1" xml:space="preserve">
+    <value>1. Ellenőrzés</value>
+  </data>
+  <data name="Step2" xml:space="preserve">
+    <value>2. Amit találtunk</value>
+  </data>
+  <data name="Step3" xml:space="preserve">
+    <value>3. Amit tehet</value>
+  </data>
+  <data name="Step4" xml:space="preserve">
+    <value>4. Újraellenőrzés</value>
+  </data>
+  <data name="Checking" xml:space="preserve">
+    <value>Ellenőrzés folyik. Semmi sem módosul.</value>
+  </data>
+  <data name="CheckCancelled" xml:space="preserve">
+    <value>Az ellenőrzés megszakítva.</value>
+  </data>
+  <data name="CheckAgain" xml:space="preserve">
+    <value>Újraellenőrzés</value>
+  </data>
+  <data name="Found" xml:space="preserve">
+    <value>Amit találtunk</value>
+  </data>
+  <data name="SummaryIssues" xml:space="preserve">
+    <value>Megnézendő pontok: {0}.</value>
+  </data>
+  <data name="SummaryNone" xml:space="preserve">
+    <value>Ezek az ellenőrzések nem észleltek hibát. Ez nem zárja ki, hogy van probléma.</value>
+  </data>
+  <data name="SummaryNotChecked" xml:space="preserve">
+    <value>Nem ellenőrzött: {0}.</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Bizonyítékok</value>
+  </data>
+  <data name="LastSeen" xml:space="preserve">
+    <value>Rögzített esetek: {0} · utolsó: {1:g}</value>
+  </data>
+  <data name="State_NoIssue" xml:space="preserve">
+    <value>Nem észlelt hiba</value>
+  </data>
+  <data name="State_Suspected" xml:space="preserve">
+    <value>Gyanús</value>
+  </data>
+  <data name="State_Confirmed" xml:space="preserve">
+    <value>Megerősített</value>
+  </data>
+  <data name="State_NotChecked" xml:space="preserve">
+    <value>Nem ellenőrzött</value>
+  </data>
+  <data name="Check_BlueScreens" xml:space="preserve">
+    <value>Kék képernyők</value>
+  </data>
+  <data name="Check_Shutdowns" xml:space="preserve">
+    <value>Váratlan leállások</value>
+  </data>
+  <data name="Check_Hardware" xml:space="preserve">
+    <value>Hardverhibák (WHEA)</value>
+  </data>
+  <data name="Check_Display" xml:space="preserve">
+    <value>Képernyő-illesztőprogram visszaállításai</value>
+  </data>
+  <data name="Check_AppCrashes" xml:space="preserve">
+    <value>Alkalmazás-összeomlások</value>
+  </data>
+  <data name="Check_Disks" xml:space="preserve">
+    <value>Lemezek állapota</value>
+  </data>
+  <data name="Check_Devices" xml:space="preserve">
+    <value>Hibás eszközök</value>
+  </data>
+  <data name="Check_Memory" xml:space="preserve">
+    <value>Memória most</value>
+  </data>
+  <data name="Check_PendingRestart" xml:space="preserve">
+    <value>Függőben lévő újraindítás</value>
+  </data>
+  <data name="Check_FreeSpace" xml:space="preserve">
+    <value>Szabad hely a Windows-meghajtón</value>
+  </data>
+  <data name="Check_NetworkLink" xml:space="preserve">
+    <value>Hálózati kapcsolat</value>
+  </data>
+  <data name="Check_NetworkDns" xml:space="preserve">
+    <value>Névfeloldás (DNS)</value>
+  </data>
+  <data name="Check_UpdateHistory" xml:space="preserve">
+    <value>Sikertelen frissítések</value>
+  </data>
+  <data name="Check_Services" xml:space="preserve">
+    <value>Letiltott Windows-szolgáltatások</value>
+  </data>
+  <data name="Find_BlueScreens" xml:space="preserve">
+    <value>A Windows {0} kék képernyőt rögzített az elmúlt {1} napban. A bejegyzés nem mondja meg az okát.</value>
+  </data>
+  <data name="Find_NoBlueScreens" xml:space="preserve">
+    <value>Az elmúlt {0} napban nincs rögzített kék képernyő.</value>
+  </data>
+  <data name="Find_Shutdowns" xml:space="preserve">
+    <value>Váratlan leállások az elmúlt {1} napban: {0}. Áramkimaradás, kényszerített kikapcsolás vagy lefagyás itt egyformának látszik.</value>
+  </data>
+  <data name="Find_NoShutdowns" xml:space="preserve">
+    <value>Az elmúlt {0} napban nincs rögzített váratlan leállás.</value>
+  </data>
+  <data name="Find_Hardware" xml:space="preserve">
+    <value>Hardverhiba-események az elmúlt {1} napban: {0}. Eredhetnek a processzorból, a memóriából, PCIe-eszközökből vagy túlhajtásból.</value>
+  </data>
+  <data name="Find_NoHardware" xml:space="preserve">
+    <value>Az elmúlt {0} napban nincs rögzített hardverhiba.</value>
+  </data>
+  <data name="Find_Display" xml:space="preserve">
+    <value>A képernyő-illesztőprogram nem válaszolt, és {0} alkalommal lett visszaállítva az elmúlt {1} napban.</value>
+  </data>
+  <data name="Find_NoDisplay" xml:space="preserve">
+    <value>Az elmúlt {0} napban nincs rögzített illesztőprogram-visszaállítás.</value>
+  </data>
+  <data name="Find_UpdateHistory" xml:space="preserve">
+    <value>Sikertelen frissítéstelepítések az elmúlt {1} napban: {0}. Egy későbbi próbálkozás sikerülhetett; a hibakódok a bizonyítékok között vannak.</value>
+  </data>
+  <data name="Find_NoUpdateHistory" xml:space="preserve">
+    <value>Az elmúlt {0} napban nincs rögzített sikertelen frissítéstelepítés.</value>
+  </data>
+  <data name="Find_LogTruncated" xml:space="preserve">
+    <value>Az eseménynapló túl hosszú a teljes beolvasáshoz, ezért ez nem zárható ki.</value>
+  </data>
+  <data name="Find_NotChecked" xml:space="preserve">
+    <value>A Windows nem adta vissza ezt az adatot (hiányzó engedély, nem elérhető adat vagy időtúllépés).</value>
+  </data>
+  <data name="Find_AppCrashes" xml:space="preserve">
+    <value>Alkalmazás-összeomlások az elmúlt {1} napban: {0}. A bizonyítékok felsorolják, mely programoké.</value>
+  </data>
+  <data name="Find_NoAppCrashes" xml:space="preserve">
+    <value>Alkalmazás-összeomlások az elmúlt {1} napban: {0}, ez még normális.</value>
+  </data>
+  <data name="Find_DiskUnhealthy" xml:space="preserve">
+    <value>A Windows által hibásnak jelzett meghajtók: {0}. Mindenekelőtt mentse a fájljait.</value>
+  </data>
+  <data name="Find_DiskErrors" xml:space="preserve">
+    <value>Lemezhibák lettek rögzítve (események az elmúlt {1} napban: {0}, vagy javítatlan hibák egy meghajtón). Ellenőrizze a kábeleket, és készítsen mentést.</value>
+  </data>
+  <data name="Find_NoDisks" xml:space="preserve">
+    <value>A Windows minden meghajtót egészségesnek jelez, az elmúlt {0} napban nem volt lemezhiba.</value>
+  </data>
+  <data name="Find_NoDisksNoCounters" xml:space="preserve">
+    <value>A Windows minden meghajtót egészségesnek jelez, az elmúlt {0} napban nem volt lemezhiba. A részletes hibaszámlálókat nem sikerült beolvasni.</value>
+  </data>
+  <data name="Find_Devices" xml:space="preserve">
+    <value>A Windows által hibakóddal jelölt eszközök: {0}.</value>
+  </data>
+  <data name="Find_NoDevices" xml:space="preserve">
+    <value>Egyetlen csatlakoztatott eszköz sem jelez hibát.</value>
+  </data>
+  <data name="Find_MemoryFull" xml:space="preserve">
+    <value>A memória most majdnem megtelt: lekötött {0}%, {1} MiB elérhető. Zárjon be programokat, vagy rögzítse a növekedést.</value>
+  </data>
+  <data name="Find_PoolLarge" xml:space="preserve">
+    <value>A kernelmemória szokatlanul nagy ({0} MiB nem lapozható készlet). Egyetlen mérés nem bizonyít szivárgást: rögzítse hosszabb időn át.</value>
+  </data>
+  <data name="Find_NoMemory" xml:space="preserve">
+    <value>Most van szabad memória. A lassú növekedés csak felvételen látszik.</value>
+  </data>
+  <data name="Find_PendingRestart" xml:space="preserve">
+    <value>A Windows újraindításra vár egy telepítés vagy módosítás befejezéséhez.</value>
+  </data>
+  <data name="Find_NoPendingRestart" xml:space="preserve">
+    <value>Nincs függőben lévő újraindítás.</value>
+  </data>
+  <data name="Find_FreeSpace" xml:space="preserve">
+    <value>Kevés a hely a Windows-meghajtón: {0} GB szabad ({1}%). A frissítésekhez és játékokhoz hely kell.</value>
+  </data>
+  <data name="Find_NoFreeSpace" xml:space="preserve">
+    <value>{0} GB szabad a Windows-meghajtón ({1}%).</value>
+  </data>
+  <data name="Find_NetworkLink" xml:space="preserve">
+    <value>Nincs csatlakoztatott hálózati adapter. Ellenőrizze a kábelt vagy a Wi-Fit.</value>
+  </data>
+  <data name="Find_NoNetworkLink" xml:space="preserve">
+    <value>Egy hálózati adapter csatlakozik.</value>
+  </data>
+  <data name="Find_NetworkDns" xml:space="preserve">
+    <value>Van kapcsolat, de egy próbanevet nem sikerült feloldani. Az ok lehet a DNS-kiszolgáló, az útválasztó vagy egy szűrő.</value>
+  </data>
+  <data name="Find_NoNetworkDns" xml:space="preserve">
+    <value>A próbanév helyesen feloldódott.</value>
+  </data>
+  <data name="Find_Services" xml:space="preserve">
+    <value>Az itt szükséges szolgáltatások le vannak tiltva: {0}. Lehet, hogy egy finomhangolás vagy más eszköz kapcsolta ki őket.</value>
+  </data>
+  <data name="Find_NoServices" xml:space="preserve">
+    <value>Az érintett Windows-szolgáltatások nincsenek letiltva.</value>
+  </data>
+  <data name="WhatToDo" xml:space="preserve">
+    <value>Amit tehet</value>
+  </data>
+  <data name="SafestFirst" xml:space="preserve">
+    <value>A legbiztonságosabb elöl. Semmi sem fut, amíg ki nem választja és meg nem erősíti.</value>
+  </data>
+  <data name="Supported" xml:space="preserve">
+    <value>A találatok alapján javasolt</value>
+  </data>
+  <data name="Attempt" xml:space="preserve">
+    <value>Próbálkozás: a találatok nem utalnak rá</value>
+  </data>
+  <data name="Admin" xml:space="preserve">
+    <value>Rendszergazda szükséges</value>
+  </data>
+  <data name="NoAdmin" xml:space="preserve">
+    <value>Nem kell rendszergazda</value>
+  </data>
+  <data name="NeedsRestart" xml:space="preserve">
+    <value>Újraindítás szükséges</value>
+  </data>
+  <data name="Duration" xml:space="preserve">
+    <value>Legfeljebb {0} perc</value>
+  </data>
+  <data name="Undo_NothingChanges" xml:space="preserve">
+    <value>Önmagában semmit sem módosít</value>
+  </data>
+  <data name="Undo_Partly" xml:space="preserve">
+    <value>Csak részben vonható vissza</value>
+  </data>
+  <data name="Undo_No" xml:space="preserve">
+    <value>Nem vonható vissza</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>Megnyitás</value>
+  </data>
+  <data name="ShowRecording" xml:space="preserve">
+    <value>Felvétel megjelenítése</value>
+  </data>
+  <data name="Run" xml:space="preserve">
+    <value>Futtatás…</value>
+  </data>
+  <data name="Act_cleanup" xml:space="preserve">
+    <value>Hely felszabadítása és árnyékoló-gyorsítótárak törlése</value>
+  </data>
+  <data name="Act_cleanup_What" xml:space="preserve">
+    <value>Megnyitja a Tisztítást, ahol kiválaszthatja a törlendőket. Az árnyékoló-gyorsítótárak újraépítése segíthet az akadozáson.</value>
+  </data>
+  <data name="Act_devices" xml:space="preserve">
+    <value>Eszközök és illesztőprogramok ellenőrzése</value>
+  </data>
+  <data name="Act_devices_What" xml:space="preserve">
+    <value>Megnyitja az Eszközöket a hibakódok, illesztőprogramok és kapcsolatok vizsgálatához.</value>
+  </data>
+  <data name="Act_power" xml:space="preserve">
+    <value>Energiabeállítások ellenőrzése</value>
+  </data>
+  <data name="Act_power_What" xml:space="preserve">
+    <value>Az energiatakarékosság felfüggesztheti az USB-portokat vagy csökkentheti az órajelet.</value>
+  </data>
+  <data name="Act_startup" xml:space="preserve">
+    <value>Indítási programok ellenőrzése</value>
+  </data>
+  <data name="Act_startup_What" xml:space="preserve">
+    <value>A Windowsszal induló programok memóriát és processzoridőt használnak.</value>
+  </data>
+  <data name="Act_diagnostics" xml:space="preserve">
+    <value>Az eseményelőzmények megtekintése</value>
+  </data>
+  <data name="Act_diagnostics_What" xml:space="preserve">
+    <value>Megnyitja a Műhely diagnosztikáját a hibák idővonalával és a lemezadatokkal.</value>
+  </data>
+  <data name="Act_memory" xml:space="preserve">
+    <value>Memória rögzítése, amíg a hiba jelentkezik</value>
+  </data>
+  <data name="Act_memory_What" xml:space="preserve">
+    <value>Vezetett felvétel, amely megmutatja, nő-e és magas marad-e a kernelmemória.</value>
+  </data>
+  <data name="Act_device" xml:space="preserve">
+    <value>Eszközök és megszakítások rögzítése, amíg a hiba jelentkezik</value>
+  </data>
+  <data name="Act_device_What" xml:space="preserve">
+    <value>Rövid rögzítés, amely a jelölését a processzor megszakításaihoz és az eszközeseményekhez igazítja.</value>
+  </data>
+  <data name="Act_backup" xml:space="preserve">
+    <value>Fájlok mentése és a meghajtó ellenőrzése</value>
+  </data>
+  <data name="Act_backup_What" xml:space="preserve">
+    <value>Először másolja a fontos adatokat másik meghajtóra, majd tesztelje ezt és a kábeleit. A javítás és a hosszú vizsgálat megterhelheti a hibás meghajtót.</value>
+  </data>
+  <data name="Act_restart" xml:space="preserve">
+    <value>A számítógép újraindítása</value>
+  </data>
+  <data name="Act_restart_What" xml:space="preserve">
+    <value>Mentse a munkáját, indítsa újra a Start menüből, majd ellenőrizze újra.</value>
+  </data>
+  <data name="AfterSuccess" xml:space="preserve">
+    <value>{0} hiba nélkül befejeződött. Ez nem bizonyítja, hogy a probléma megszűnt: ha kéri, indítsa újra, majd ellenőrizze újra.</value>
+  </data>
+  <data name="AfterFailure" xml:space="preserve">
+    <value>{0} nem fejeződött be sikeresen. Lásd a szkriptnaplót az Automatizált szkriptek között.</value>
+  </data>
+  <data name="Change" xml:space="preserve">
+    <value>{0}: {1} → {2}</value>
+  </data>
+  <data name="NoChanges" xml:space="preserve">
+    <value>Az előző ellenőrzés óta egyik eredmény sem változott.</value>
+  </data>
+  <data name="Recordings" xml:space="preserve">
+    <value>Speciális felvételek</value>
+  </data>
+  <data name="RecordingsHere" xml:space="preserve">
+    <value>Rögzítse a hibát, miközben jelentkezik</value>
+  </data>
+  <data name="MemoryStep1" xml:space="preserve">
+    <value>1. lépés. Tétlen gépnél válassza a Felvétel indítása lehetőséget, és várjon.</value>
+  </data>
+  <data name="MemoryStep2" xml:space="preserve">
+    <value>2. lépés. Válassza a Terhelés indítása lehetőséget, majd tegye azt, ami a hibát okozza.</value>
+  </data>
+  <data name="MemoryStep3" xml:space="preserve">
+    <value>3. lépés. Zárja be azt a programot, válassza a Vissza tétlen állapotba lehetőséget, várjon legalább egy percet, majd fejezze be. A felvétel 30 perc után vagy az oldal elhagyásakor magától leáll.</value>
+  </data>
+  <data name="Elapsed" xml:space="preserve">
+    <value>{0} · eltelt {1} · következő lépés {2:N0} mp múlva</value>
+  </data>
+  <data name="ElapsedReady" xml:space="preserve">
+    <value>{0} · eltelt {1} · folytathatja</value>
+  </data>
+  <data name="DeviceStep1" xml:space="preserve">
+    <value>1. lépés. Válassza az Eszközrögzítés indítása lehetőséget. Körülbelül 20 másodperc.</value>
+  </data>
+  <data name="DeviceStep2" xml:space="preserve">
+    <value>2. lépés. Idézze elő a lecsatlakozást vagy akadást, és abban a pillanatban válassza a Tünet megjelölése lehetőséget.</value>
+  </data>
+  <data name="DeviceStep3" xml:space="preserve">
+    <value>3. lépés. Hasonlítsa össze a jelölését az alábbi sorokkal. Minden minta a legnagyobb DPC- és megszakításidejű processzort mutatja; a rögzítés nem tudja megnevezni a kiugrást okozó illesztőprogramot.</value>
+  </data>
+  <data name="DeviceElapsed" xml:space="preserve">
+    <value>Eltelt {0} · magától leáll, legfeljebb {1}</value>
+  </data>
 </root>

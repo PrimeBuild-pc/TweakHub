@@ -5,19 +5,16 @@
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="Title" xml:space="preserve"><value>Onarım</value></data>
-  <data name="Description" xml:space="preserve"><value>Çekirdek belleği için salt okunur Windows tanılaması.</value></data>
-  <data name="Overview" xml:space="preserve"><value>Belleğe genel bakış</value></data>
-  <data name="Refresh" xml:space="preserve"><value>Anlık görüntüyü yenile</value></data>
-  <data name="Snapshot" xml:space="preserve"><value>Disk belleğine alınmayan havuz {0:N1} MiB · Disk belleğine alınan havuz {1:N1} MiB · Kullanılabilir {2:N1} MiB · Kaydedilen {3:N1} / {4:N1} MiB (%{5:N1})</value></data>
+  <data name="Description" xml:space="preserve">
+    <value>Neyin yanlış olduğunu söyleyin. TweakHub hiçbir şeyi değiştirmeden bilgisayarı denetler, bulduklarını açıklar ve bir çözüm önerir.</value>
+  </data>
   <data name="Unavailable" xml:space="preserve"><value>Kullanılamıyor (Windows hatası {0})</value></data>
   <data name="Session" xml:space="preserve"><value>Çekirdek havuzu kaydı</value></data>
-  <data name="Instructions" xml:space="preserve"><value>Bilgisayar boştayken başlatın. Belirtiyi yeniden oluşturmadan hemen önce İş yükünü başlat'ı seçin, iş yükünün sonunda Boşta durumuna dön'ü seçin. Durdurmadan önce bilgisayarı en az bir dakika boşta tutun. Kayıt 30 dakika sonra veya bu sayfadan ayrıldığınızda otomatik biter. Sonuçları karşılaştırmak için aynı iş yüküyle tekrarlayın.</value></data>
   <data name="Start" xml:space="preserve"><value>Kaydı başlat</value></data>
   <data name="Mark" xml:space="preserve"><value>Belirtiyi işaretle</value></data>
   <data name="Stop" xml:space="preserve"><value>Bitir ve değerlendir</value></data>
   <data name="BeginLoad" xml:space="preserve"><value>İş yükünü başlat</value></data>
   <data name="BeginIdle" xml:space="preserve"><value>Boşta durumuna dön</value></data>
-  <data name="Minimum" xml:space="preserve"><value>{0} · en az {1:N0} sn kaldı</value></data>
   <data name="Baseline" xml:space="preserve"><value>Boşta referans değeri</value></data>
   <data name="Workload" xml:space="preserve"><value>İş yükü</value></data>
   <data name="Recovery" xml:space="preserve"><value>İş yükünden sonra boşta</value></data>
@@ -42,7 +39,6 @@
   <data name="WprGuide" xml:space="preserve"><value> — Bir etiket belirsizse kısa bir Havuz kullanımı izlemesi kaydedin ve ayırma yığınlarını WPA'da inceleyin. İzlemeyi yerelde tutun.</value></data>
   <data name="LinkError" xml:space="preserve"><value>Microsoft belgeleri açılamadı. {0}</value></data>
   <data name="DeviceTitle" xml:space="preserve"><value>Aygıtlar ve kesmeler</value></data>
-  <data name="DeviceInstructions" xml:space="preserve"><value>Bir kesilmeyi veya takılmayı yeniden oluştururken kısa bir yakalama kaydedin. CPU örnekleri ve Sistem günlüğündeki aygıt olaylarıyla karşılaştırmak için gerçekleştiği anı işaretleyin. Her örnek, toplam DPC ve ISR süresi en yüksek olan CPU'yu gösterir. Yakalama, sıçramaya hangi sürücünün neden olduğunu belirleyemez.</value></data>
   <data name="DeviceStart" xml:space="preserve"><value>Aygıt yakalamayı başlat</value></data>
   <data name="DeviceCapturing" xml:space="preserve"><value>Kaydediliyor. Belirtiyi yeniden oluşturun ve gerçekleştiğinde işaretleyin.</value></data>
   <data name="DeviceCancelled" xml:space="preserve"><value>Yakalama iptal edildi.</value></data>
@@ -55,4 +51,397 @@
   <data name="DeviceEventUnavailable" xml:space="preserve"><value>Sistem günlüğü denetlenmedi</value></data>
   <data name="DeviceCounters" xml:space="preserve"><value>CPU {0} · DPC süresi %{1} · Kesme süresi %{2} · Kesme/sn {3:N0} · Kuyruğa alınan DPC/sn {4:N0}</value></data>
   <data name="DeviceEvent" xml:space="preserve"><value>Sistem günlüğü · {0} · Olay {1}</value></data>
+  <data name="Question" xml:space="preserve">
+    <value>Ne oluyor?</value>
+  </data>
+  <data name="Symptom_Games" xml:space="preserve">
+    <value>Oyunlar takılıyor veya kasıyor</value>
+  </data>
+  <data name="Symptom_Games_Hint" xml:space="preserve">
+    <value>Ani düşüşler, takılmalar veya gecikmeli giriş</value>
+  </data>
+  <data name="Symptom_Crashes" xml:space="preserve">
+    <value>Donma, çökme veya mavi ekran</value>
+  </data>
+  <data name="Symptom_Crashes_Hint" xml:space="preserve">
+    <value>Bilgisayar duruyor, yeniden başlıyor veya programları kapatıyor</value>
+  </data>
+  <data name="Symptom_Dropouts" xml:space="preserve">
+    <value>Bir aygıtın bağlantısı kopuyor</value>
+  </data>
+  <data name="Symptom_Dropouts_Hint" xml:space="preserve">
+    <value>USB, fare, oyun kumandası veya ses</value>
+  </data>
+  <data name="Symptom_Slow" xml:space="preserve">
+    <value>Bilgisayar yavaş veya belleği tükeniyor</value>
+  </data>
+  <data name="Symptom_Slow_Hint" xml:space="preserve">
+    <value>Her şey daha uzun sürüyor veya zamanla kötüleşiyor</value>
+  </data>
+  <data name="Symptom_Broken" xml:space="preserve">
+    <value>Windows veya uygulamalar tuhaf davranıyor</value>
+  </data>
+  <data name="Symptom_Broken_Hint" xml:space="preserve">
+    <value>Bozuk dosyalar, Microsoft Store, Başlat menüsü</value>
+  </data>
+  <data name="Symptom_Network" xml:space="preserve">
+    <value>İnternet veya ağ sorunları</value>
+  </data>
+  <data name="Symptom_Network_Hint" xml:space="preserve">
+    <value>Bağlantı yok veya siteler açılmıyor</value>
+  </data>
+  <data name="Symptom_Update" xml:space="preserve">
+    <value>Windows Update başarısız oluyor</value>
+  </data>
+  <data name="Symptom_Update_Hint" xml:space="preserve">
+    <value>Güncelleştirmeler inmiyor veya yüklenmiyor</value>
+  </data>
+  <data name="Symptom_Features" xml:space="preserve">
+    <value>Yazdırma, OneDrive veya Gaming Services</value>
+  </data>
+  <data name="Symptom_Features_Hint" xml:space="preserve">
+    <value>Bu Windows özelliklerinden biri çalışmaz oldu</value>
+  </data>
+  <data name="Symptom_General" xml:space="preserve">
+    <value>Emin değilim: genel denetim çalıştır</value>
+  </data>
+  <data name="Symptom_General_Hint" xml:space="preserve">
+    <value>Yukarıda sayılan her şeye bakar</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Tüm sorunlara dön</value>
+  </data>
+  <data name="Step1" xml:space="preserve">
+    <value>1. Denetle</value>
+  </data>
+  <data name="Step2" xml:space="preserve">
+    <value>2. Bulduklarımız</value>
+  </data>
+  <data name="Step3" xml:space="preserve">
+    <value>3. Yapabilecekleriniz</value>
+  </data>
+  <data name="Step4" xml:space="preserve">
+    <value>4. Yeniden denetle</value>
+  </data>
+  <data name="Checking" xml:space="preserve">
+    <value>Denetleniyor. Hiçbir şey değiştirilmiyor.</value>
+  </data>
+  <data name="CheckCancelled" xml:space="preserve">
+    <value>Denetim iptal edildi.</value>
+  </data>
+  <data name="CheckAgain" xml:space="preserve">
+    <value>Yeniden denetle</value>
+  </data>
+  <data name="Found" xml:space="preserve">
+    <value>Bulduklarımız</value>
+  </data>
+  <data name="SummaryIssues" xml:space="preserve">
+    <value>Bakılması gereken noktalar: {0}.</value>
+  </data>
+  <data name="SummaryNone" xml:space="preserve">
+    <value>Bu denetimlerde sorun gözlenmedi. Bu, bir sorun olmadığı anlamına gelmez.</value>
+  </data>
+  <data name="SummaryNotChecked" xml:space="preserve">
+    <value>Denetlenmedi: {0}.</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Kanıtlar</value>
+  </data>
+  <data name="LastSeen" xml:space="preserve">
+    <value>Kaydedilen sayı: {0} · sonuncusu {1:g}</value>
+  </data>
+  <data name="State_NoIssue" xml:space="preserve">
+    <value>Sorun gözlenmedi</value>
+  </data>
+  <data name="State_Suspected" xml:space="preserve">
+    <value>Şüpheli</value>
+  </data>
+  <data name="State_Confirmed" xml:space="preserve">
+    <value>Doğrulandı</value>
+  </data>
+  <data name="State_NotChecked" xml:space="preserve">
+    <value>Denetlenmedi</value>
+  </data>
+  <data name="Check_BlueScreens" xml:space="preserve">
+    <value>Mavi ekranlar</value>
+  </data>
+  <data name="Check_Shutdowns" xml:space="preserve">
+    <value>Beklenmeyen kapanmalar</value>
+  </data>
+  <data name="Check_Hardware" xml:space="preserve">
+    <value>Donanım hataları (WHEA)</value>
+  </data>
+  <data name="Check_Display" xml:space="preserve">
+    <value>Ekran sürücüsü sıfırlamaları</value>
+  </data>
+  <data name="Check_AppCrashes" xml:space="preserve">
+    <value>Uygulama çökmeleri</value>
+  </data>
+  <data name="Check_Disks" xml:space="preserve">
+    <value>Disk durumu</value>
+  </data>
+  <data name="Check_Devices" xml:space="preserve">
+    <value>Sorunlu aygıtlar</value>
+  </data>
+  <data name="Check_Memory" xml:space="preserve">
+    <value>Şu anki bellek</value>
+  </data>
+  <data name="Check_PendingRestart" xml:space="preserve">
+    <value>Bekleyen yeniden başlatma</value>
+  </data>
+  <data name="Check_FreeSpace" xml:space="preserve">
+    <value>Windows sürücüsündeki boş alan</value>
+  </data>
+  <data name="Check_NetworkLink" xml:space="preserve">
+    <value>Ağ bağlantısı</value>
+  </data>
+  <data name="Check_NetworkDns" xml:space="preserve">
+    <value>Ad çözümleme (DNS)</value>
+  </data>
+  <data name="Check_UpdateHistory" xml:space="preserve">
+    <value>Başarısız güncelleştirmeler</value>
+  </data>
+  <data name="Check_Services" xml:space="preserve">
+    <value>Devre dışı Windows hizmetleri</value>
+  </data>
+  <data name="Find_BlueScreens" xml:space="preserve">
+    <value>Windows son {1} günde {0} mavi ekran kaydetti. Kayıt, nedenini belirtmiyor.</value>
+  </data>
+  <data name="Find_NoBlueScreens" xml:space="preserve">
+    <value>Son {0} günde kayıtlı mavi ekran yok.</value>
+  </data>
+  <data name="Find_Shutdowns" xml:space="preserve">
+    <value>Son {1} gündeki beklenmeyen kapanmalar: {0}. Elektrik kesintisi, zorla kapatma veya donma burada aynı görünür.</value>
+  </data>
+  <data name="Find_NoShutdowns" xml:space="preserve">
+    <value>Son {0} günde kayıtlı beklenmeyen kapanma yok.</value>
+  </data>
+  <data name="Find_Hardware" xml:space="preserve">
+    <value>Son {1} gündeki donanım hatası olayları: {0}. İşlemciden, bellekten, PCIe aygıtlarından veya hız aşırtmadan kaynaklanabilir.</value>
+  </data>
+  <data name="Find_NoHardware" xml:space="preserve">
+    <value>Son {0} günde kayıtlı donanım hatası yok.</value>
+  </data>
+  <data name="Find_Display" xml:space="preserve">
+    <value>Ekran sürücüsü yanıt vermeyi bıraktı ve son {1} günde {0} kez sıfırlandı.</value>
+  </data>
+  <data name="Find_NoDisplay" xml:space="preserve">
+    <value>Son {0} günde kayıtlı ekran sürücüsü sıfırlaması yok.</value>
+  </data>
+  <data name="Find_UpdateHistory" xml:space="preserve">
+    <value>Son {1} günde başarısız olan güncelleştirme yüklemeleri: {0}. Sonraki bir deneme başarılı olmuş olabilir; hata kodları kanıtlarda.</value>
+  </data>
+  <data name="Find_NoUpdateHistory" xml:space="preserve">
+    <value>Son {0} günde kayıtlı başarısız güncelleştirme yüklemesi yok.</value>
+  </data>
+  <data name="Find_LogTruncated" xml:space="preserve">
+    <value>Olay günlüğü tamamen okunamayacak kadar uzun, bu yüzden bu olasılık dışlanamıyor.</value>
+  </data>
+  <data name="Find_NotChecked" xml:space="preserve">
+    <value>Windows bu bilgiyi döndürmedi (izin eksik, veri yok veya zaman aşımı).</value>
+  </data>
+  <data name="Find_AppCrashes" xml:space="preserve">
+    <value>Son {1} gündeki uygulama çökmeleri: {0}. Kanıtlar hangi programlar olduğunu listeler.</value>
+  </data>
+  <data name="Find_NoAppCrashes" xml:space="preserve">
+    <value>Son {1} gündeki uygulama çökmeleri: {0}, normal sınırlar içinde.</value>
+  </data>
+  <data name="Find_DiskUnhealthy" xml:space="preserve">
+    <value>Windows'un sağlıksız bildirdiği sürücüler: {0}. Her şeyden önce dosyalarınızı yedekleyin.</value>
+  </data>
+  <data name="Find_DiskErrors" xml:space="preserve">
+    <value>Disk hataları kaydedildi (son {1} gündeki olaylar: {0}, veya bir sürücüde düzeltilmemiş hatalar). Kabloları denetleyin ve yedek alın.</value>
+  </data>
+  <data name="Find_NoDisks" xml:space="preserve">
+    <value>Windows tüm sürücüleri sağlıklı bildiriyor; son {0} günde disk hatası yok.</value>
+  </data>
+  <data name="Find_NoDisksNoCounters" xml:space="preserve">
+    <value>Windows tüm sürücüleri sağlıklı bildiriyor; son {0} günde disk hatası yok. Ayrıntılı hata sayaçları okunamadı.</value>
+  </data>
+  <data name="Find_Devices" xml:space="preserve">
+    <value>Windows'un sorun koduyla işaretlediği aygıtlar: {0}.</value>
+  </data>
+  <data name="Find_NoDevices" xml:space="preserve">
+    <value>Bağlı hiçbir aygıt sorun bildirmiyor.</value>
+  </data>
+  <data name="Find_MemoryFull" xml:space="preserve">
+    <value>Bellek şu anda neredeyse dolu: ayrılan %{0}, {1} MiB kullanılabilir. Programları kapatın veya artışı kaydedin.</value>
+  </data>
+  <data name="Find_PoolLarge" xml:space="preserve">
+    <value>Çekirdek belleği olağandışı büyük ({0} MiB disk belleğine alınmayan havuz). Tek bir ölçüm sızıntıyı göstermez: zaman içinde kaydedin.</value>
+  </data>
+  <data name="Find_NoMemory" xml:space="preserve">
+    <value>Şu anda bellekte yer var. Yavaş bir artış yalnızca kayıtta görülür.</value>
+  </data>
+  <data name="Find_PendingRestart" xml:space="preserve">
+    <value>Windows bir yüklemeyi veya değişikliği tamamlamak için yeniden başlatmayı bekliyor.</value>
+  </data>
+  <data name="Find_NoPendingRestart" xml:space="preserve">
+    <value>Bekleyen yeniden başlatma yok.</value>
+  </data>
+  <data name="Find_FreeSpace" xml:space="preserve">
+    <value>Windows sürücüsünde az yer kaldı: {0} GB boş (%{1}). Güncelleştirmeler ve oyunlar için alan gerekir.</value>
+  </data>
+  <data name="Find_NoFreeSpace" xml:space="preserve">
+    <value>Windows sürücüsünde {0} GB boş (%{1}).</value>
+  </data>
+  <data name="Find_NetworkLink" xml:space="preserve">
+    <value>Hiçbir ağ bağdaştırıcısı bağlı değil. Kabloyu veya Wi-Fi'yi denetleyin.</value>
+  </data>
+  <data name="Find_NoNetworkLink" xml:space="preserve">
+    <value>Bir ağ bağdaştırıcısı bağlı.</value>
+  </data>
+  <data name="Find_NetworkDns" xml:space="preserve">
+    <value>Bağlantı var ama bir deneme adı çözümlenemedi. Nedeni DNS sunucusu, yönlendirici veya bir filtre olabilir.</value>
+  </data>
+  <data name="Find_NoNetworkDns" xml:space="preserve">
+    <value>Deneme adı doğru çözümlendi.</value>
+  </data>
+  <data name="Find_Services" xml:space="preserve">
+    <value>Burada gereken hizmetler devre dışı: {0}. Bir ayar veya başka bir araç kapatmış olabilir.</value>
+  </data>
+  <data name="Find_NoServices" xml:space="preserve">
+    <value>İlgili Windows hizmetleri devre dışı değil.</value>
+  </data>
+  <data name="WhatToDo" xml:space="preserve">
+    <value>Yapabilecekleriniz</value>
+  </data>
+  <data name="SafestFirst" xml:space="preserve">
+    <value>En güvenlisi önce. Siz seçip onaylamadan hiçbir şey çalışmaz.</value>
+  </data>
+  <data name="Supported" xml:space="preserve">
+    <value>Bulgularımızın önerdiği</value>
+  </data>
+  <data name="Attempt" xml:space="preserve">
+    <value>Bir deneme: bulunan hiçbir şey buna işaret etmiyor</value>
+  </data>
+  <data name="Admin" xml:space="preserve">
+    <value>Yönetici gerektirir</value>
+  </data>
+  <data name="NoAdmin" xml:space="preserve">
+    <value>Yönetici gerekmez</value>
+  </data>
+  <data name="NeedsRestart" xml:space="preserve">
+    <value>Yeniden başlatma gerektirir</value>
+  </data>
+  <data name="Duration" xml:space="preserve">
+    <value>En çok {0} dk</value>
+  </data>
+  <data name="Undo_NothingChanges" xml:space="preserve">
+    <value>Kendi başına bir şey değiştirmez</value>
+  </data>
+  <data name="Undo_Partly" xml:space="preserve">
+    <value>Yalnızca kısmen geri alınabilir</value>
+  </data>
+  <data name="Undo_No" xml:space="preserve">
+    <value>Geri alınamaz</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>Aç</value>
+  </data>
+  <data name="ShowRecording" xml:space="preserve">
+    <value>Kaydı göster</value>
+  </data>
+  <data name="Run" xml:space="preserve">
+    <value>Çalıştır…</value>
+  </data>
+  <data name="Act_cleanup" xml:space="preserve">
+    <value>Yer aç ve gölgelendirici önbelleklerini temizle</value>
+  </data>
+  <data name="Act_cleanup_What" xml:space="preserve">
+    <value>Neyin silineceğini seçtiğiniz Temizlik bölümünü açar. Gölgelendirici önbelleklerini yeniden oluşturmak takılmalara iyi gelebilir.</value>
+  </data>
+  <data name="Act_devices" xml:space="preserve">
+    <value>Aygıtları ve sürücüleri denetle</value>
+  </data>
+  <data name="Act_devices_What" xml:space="preserve">
+    <value>Sorun kodlarını, sürücüleri ve bağlantıları incelemek için Aygıtlar'ı açar.</value>
+  </data>
+  <data name="Act_power" xml:space="preserve">
+    <value>Güç ayarlarını denetle</value>
+  </data>
+  <data name="Act_power_What" xml:space="preserve">
+    <value>Güç tasarrufu USB bağlantı noktalarını askıya alabilir veya saat hızlarını düşürebilir.</value>
+  </data>
+  <data name="Act_startup" xml:space="preserve">
+    <value>Başlangıç programlarını denetle</value>
+  </data>
+  <data name="Act_startup_What" xml:space="preserve">
+    <value>Windows ile başlayan programlar bellek ve işlemci zamanı kullanır.</value>
+  </data>
+  <data name="Act_diagnostics" xml:space="preserve">
+    <value>Olay geçmişine bak</value>
+  </data>
+  <data name="Act_diagnostics_What" xml:space="preserve">
+    <value>Hataların zaman çizelgesi ve disk ayrıntılarıyla Atölye tanılamasını açar.</value>
+  </data>
+  <data name="Act_memory" xml:space="preserve">
+    <value>Sorun olurken belleği kaydet</value>
+  </data>
+  <data name="Act_memory_What" xml:space="preserve">
+    <value>Çekirdek belleğinin büyüyüp yüksek kalıp kalmadığını gösteren yönlendirmeli kayıt.</value>
+  </data>
+  <data name="Act_device" xml:space="preserve">
+    <value>Sorun olurken aygıtları ve kesmeleri kaydet</value>
+  </data>
+  <data name="Act_device_What" xml:space="preserve">
+    <value>İşaretinizi işlemci kesmeleri ve aygıt olaylarıyla eşleştiren kısa bir yakalama.</value>
+  </data>
+  <data name="Act_backup" xml:space="preserve">
+    <value>Dosyalarınızı yedekleyin ve sürücüyü denetleyin</value>
+  </data>
+  <data name="Act_backup_What" xml:space="preserve">
+    <value>Önce önemli olanları başka bir sürücüye kopyalayın, sonra bunu ve kablolarını sınayın. Onarımlar ve uzun taramalar arızalı bir sürücüyü zorlayabilir.</value>
+  </data>
+  <data name="Act_restart" xml:space="preserve">
+    <value>Bilgisayarı yeniden başlat</value>
+  </data>
+  <data name="Act_restart_What" xml:space="preserve">
+    <value>Çalışmanızı kaydedin, Başlat menüsünden yeniden başlatın ve yeniden denetleyin.</value>
+  </data>
+  <data name="AfterSuccess" xml:space="preserve">
+    <value>{0} hatasız tamamlandı. Bu, sorunun giderildiğini kanıtlamaz: istenirse yeniden başlatın ve yeniden denetleyin.</value>
+  </data>
+  <data name="AfterFailure" xml:space="preserve">
+    <value>{0} başarıyla tamamlanmadı. Otomatik Betikler'deki betik günlüğüne bakın.</value>
+  </data>
+  <data name="Change" xml:space="preserve">
+    <value>{0}: {1} → {2}</value>
+  </data>
+  <data name="NoChanges" xml:space="preserve">
+    <value>Önceki denetimden bu yana hiçbir sonuç değişmedi.</value>
+  </data>
+  <data name="Recordings" xml:space="preserve">
+    <value>Gelişmiş kayıtlar</value>
+  </data>
+  <data name="RecordingsHere" xml:space="preserve">
+    <value>Sorunu yaşanırken kaydedin</value>
+  </data>
+  <data name="MemoryStep1" xml:space="preserve">
+    <value>1. adım. Bilgisayar boştayken Kaydı başlat'ı seçip bekleyin.</value>
+  </data>
+  <data name="MemoryStep2" xml:space="preserve">
+    <value>2. adım. İş yükünü başlat'ı seçin, ardından soruna yol açan şeyi yapın.</value>
+  </data>
+  <data name="MemoryStep3" xml:space="preserve">
+    <value>3. adım. O programı kapatın, Boşta durumuna dön'ü seçin, en az bir dakika bekleyip bitirin. Kayıt 30 dakika sonra veya sayfadan ayrılınca kendiliğinden durur.</value>
+  </data>
+  <data name="Elapsed" xml:space="preserve">
+    <value>{0} · geçen süre {1} · sonraki adıma {2:N0} sn</value>
+  </data>
+  <data name="ElapsedReady" xml:space="preserve">
+    <value>{0} · geçen süre {1} · devam edebilirsiniz</value>
+  </data>
+  <data name="DeviceStep1" xml:space="preserve">
+    <value>1. adım. Aygıt yakalamayı başlat'ı seçin. Yaklaşık 20 saniye sürer.</value>
+  </data>
+  <data name="DeviceStep2" xml:space="preserve">
+    <value>2. adım. Kopmayı veya takılmayı yeniden oluşturun ve olduğu anda Belirtiyi işaretle'yi seçin.</value>
+  </data>
+  <data name="DeviceStep3" xml:space="preserve">
+    <value>3. adım. İşaretinizi aşağıdaki satırlarla karşılaştırın. Her örnek, DPC ve kesme süresi en yüksek işlemciyi gösterir; yakalama, bir sıçramanın ardındaki sürücüyü adlandıramaz.</value>
+  </data>
+  <data name="DeviceElapsed" xml:space="preserve">
+    <value>Geçen süre {0} · kendiliğinden durur, en çok {1}</value>
+  </data>
 </root>

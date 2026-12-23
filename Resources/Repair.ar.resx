@@ -5,19 +5,16 @@
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="Title" xml:space="preserve"><value>الإصلاح</value></data>
-  <data name="Description" xml:space="preserve"><value>تشخيصات Windows للقراءة فقط لذاكرة النواة.</value></data>
-  <data name="Overview" xml:space="preserve"><value>نظرة عامة على الذاكرة</value></data>
-  <data name="Refresh" xml:space="preserve"><value>تحديث اللقطة</value></data>
-  <data name="Snapshot" xml:space="preserve"><value>المجمع غير المرحَّل {0:N1} MiB · المجمع المرحَّل {1:N1} MiB · المتاح {2:N1} MiB · الالتزام {3:N1} / {4:N1} MiB ‏({5:N1}%)</value></data>
+  <data name="Description" xml:space="preserve">
+    <value>أخبرنا بالمشكلة. يفحص TweakHub الحاسوب دون تغيير أي شيء، ويشرح ما وجده ويقترح حلًا.</value>
+  </data>
   <data name="Unavailable" xml:space="preserve"><value>غير متاح (خطأ Windows ‏{0})</value></data>
   <data name="Session" xml:space="preserve"><value>تسجيل مجمع النواة</value></data>
-  <data name="Instructions" xml:space="preserve"><value>ابدأ والحاسوب في الخمول. اختر "بدء حمل العمل" قبل إعادة إنتاج العَرَض مباشرة، ثم اختر "العودة إلى الخمول" عند انتهاء حمل العمل. أبقِ الحاسوب خاملًا دقيقة واحدة على الأقل قبل الإيقاف. ينتهي التسجيل تلقائيًا بعد 30 دقيقة أو عند مغادرة هذه الصفحة. كرر بحمل العمل نفسه لمقارنة النتائج.</value></data>
   <data name="Start" xml:space="preserve"><value>بدء التسجيل</value></data>
   <data name="Mark" xml:space="preserve"><value>تعليم العَرَض</value></data>
   <data name="Stop" xml:space="preserve"><value>إنهاء وتقييم</value></data>
   <data name="BeginLoad" xml:space="preserve"><value>بدء حمل العمل</value></data>
   <data name="BeginIdle" xml:space="preserve"><value>العودة إلى الخمول</value></data>
-  <data name="Minimum" xml:space="preserve"><value>‏{0} · يتبقى {1:N0} ث على الأقل</value></data>
   <data name="Baseline" xml:space="preserve"><value>خط الأساس في الخمول</value></data>
   <data name="Workload" xml:space="preserve"><value>حمل العمل</value></data>
   <data name="Recovery" xml:space="preserve"><value>الخمول بعد حمل العمل</value></data>
@@ -42,7 +39,6 @@
   <data name="WprGuide" xml:space="preserve"><value> — إذا كان الوسم ملتبسًا، فسجل تتبعًا قصيرًا لاستخدام المجمع وافحص مكدسات التخصيص في WPA. أبقِ التتبع محليًا.</value></data>
   <data name="LinkError" xml:space="preserve"><value>تعذّر فتح وثائق Microsoft. {0}</value></data>
   <data name="DeviceTitle" xml:space="preserve"><value>الأجهزة والمقاطعات</value></data>
-  <data name="DeviceInstructions" xml:space="preserve"><value>سجّل التقاطًا قصيرًا أثناء إعادة إنتاج انقطاع أو تقطيع. علّم وقت حدوثه لمقارنته بعينات المعالج وأحداث الأجهزة في سجل النظام. تعرض كل عينة المعالج ذا أعلى وقت مجمع لـ DPC وISR. لا يستطيع الالتقاط تحديد برنامج التشغيل الذي سبب الارتفاع المفاجئ.</value></data>
   <data name="DeviceStart" xml:space="preserve"><value>بدء التقاط الأجهزة</value></data>
   <data name="DeviceCapturing" xml:space="preserve"><value>جارٍ التسجيل. أعد إنتاج العَرَض وعلّم وقت حدوثه.</value></data>
   <data name="DeviceCancelled" xml:space="preserve"><value>أُلغي الالتقاط.</value></data>
@@ -55,4 +51,397 @@
   <data name="DeviceEventUnavailable" xml:space="preserve"><value>لم يُفحص سجل النظام</value></data>
   <data name="DeviceCounters" xml:space="preserve"><value>المعالج {0} · وقت DPC ‏{1}% · وقت المقاطعات {2}% · المقاطعات/ث {3:N0} · DPCs المدرجة/ث {4:N0}</value></data>
   <data name="DeviceEvent" xml:space="preserve"><value>سجل النظام · {0} · الحدث {1}</value></data>
+  <data name="Question" xml:space="preserve">
+    <value>ماذا يحدث؟</value>
+  </data>
+  <data name="Symptom_Games" xml:space="preserve">
+    <value>الألعاب تتقطع أو تتأخر</value>
+  </data>
+  <data name="Symptom_Games_Hint" xml:space="preserve">
+    <value>هبوط مفاجئ أو تقطع أو تأخر في الإدخال</value>
+  </data>
+  <data name="Symptom_Crashes" xml:space="preserve">
+    <value>تجمّد أو انهيار أو شاشات زرقاء</value>
+  </data>
+  <data name="Symptom_Crashes_Hint" xml:space="preserve">
+    <value>يتوقف الحاسوب أو يعيد التشغيل أو يغلق البرامج</value>
+  </data>
+  <data name="Symptom_Dropouts" xml:space="preserve">
+    <value>جهاز ينقطع اتصاله</value>
+  </data>
+  <data name="Symptom_Dropouts_Hint" xml:space="preserve">
+    <value>USB أو الماوس أو يد التحكم أو الصوت</value>
+  </data>
+  <data name="Symptom_Slow" xml:space="preserve">
+    <value>الحاسوب بطيء أو تنفد ذاكرته</value>
+  </data>
+  <data name="Symptom_Slow_Hint" xml:space="preserve">
+    <value>كل شيء يستغرق وقتًا أطول أو يسوء مع الوقت</value>
+  </data>
+  <data name="Symptom_Broken" xml:space="preserve">
+    <value>يتصرف Windows أو التطبيقات بغرابة</value>
+  </data>
+  <data name="Symptom_Broken_Hint" xml:space="preserve">
+    <value>ملفات تالفة أو Microsoft Store أو قائمة «ابدأ»</value>
+  </data>
+  <data name="Symptom_Network" xml:space="preserve">
+    <value>مشاكل في الإنترنت أو الشبكة</value>
+  </data>
+  <data name="Symptom_Network_Hint" xml:space="preserve">
+    <value>لا يوجد اتصال أو مواقع لا تُفتح</value>
+  </data>
+  <data name="Symptom_Update" xml:space="preserve">
+    <value>يفشل Windows Update</value>
+  </data>
+  <data name="Symptom_Update_Hint" xml:space="preserve">
+    <value>التحديثات لا تُنزَّل أو لا تُثبَّت</value>
+  </data>
+  <data name="Symptom_Features" xml:space="preserve">
+    <value>الطباعة أو OneDrive أو Gaming Services</value>
+  </data>
+  <data name="Symptom_Features_Hint" xml:space="preserve">
+    <value>توقفت إحدى ميزات Windows هذه عن العمل</value>
+  </data>
+  <data name="Symptom_General" xml:space="preserve">
+    <value>لست متأكدًا: شغّل فحصًا عامًا</value>
+  </data>
+  <data name="Symptom_General_Hint" xml:space="preserve">
+    <value>يفحص كل ما ورد أعلاه</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>العودة إلى كل المشاكل</value>
+  </data>
+  <data name="Step1" xml:space="preserve">
+    <value>1. الفحص</value>
+  </data>
+  <data name="Step2" xml:space="preserve">
+    <value>2. ما وجدناه</value>
+  </data>
+  <data name="Step3" xml:space="preserve">
+    <value>3. ما يمكنك فعله</value>
+  </data>
+  <data name="Step4" xml:space="preserve">
+    <value>4. الفحص مجددًا</value>
+  </data>
+  <data name="Checking" xml:space="preserve">
+    <value>جارٍ الفحص. لا يتم تغيير أي شيء.</value>
+  </data>
+  <data name="CheckCancelled" xml:space="preserve">
+    <value>أُلغي الفحص.</value>
+  </data>
+  <data name="CheckAgain" xml:space="preserve">
+    <value>افحص مجددًا</value>
+  </data>
+  <data name="Found" xml:space="preserve">
+    <value>ما وجدناه</value>
+  </data>
+  <data name="SummaryIssues" xml:space="preserve">
+    <value>نقاط تستحق النظر: {0}.</value>
+  </data>
+  <data name="SummaryNone" xml:space="preserve">
+    <value>لم تلاحظ هذه الفحوص أي مشكلة. وهذا لا ينفي وجود مشكلة.</value>
+  </data>
+  <data name="SummaryNotChecked" xml:space="preserve">
+    <value>لم يُفحص: {0}.</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>الأدلة</value>
+  </data>
+  <data name="LastSeen" xml:space="preserve">
+    <value>مرات التسجيل: {0} · آخرها {1:g}</value>
+  </data>
+  <data name="State_NoIssue" xml:space="preserve">
+    <value>لم تُلاحظ مشكلة</value>
+  </data>
+  <data name="State_Suspected" xml:space="preserve">
+    <value>مشتبه به</value>
+  </data>
+  <data name="State_Confirmed" xml:space="preserve">
+    <value>مؤكد</value>
+  </data>
+  <data name="State_NotChecked" xml:space="preserve">
+    <value>لم يُفحص</value>
+  </data>
+  <data name="Check_BlueScreens" xml:space="preserve">
+    <value>الشاشات الزرقاء</value>
+  </data>
+  <data name="Check_Shutdowns" xml:space="preserve">
+    <value>حالات الإيقاف غير المتوقع</value>
+  </data>
+  <data name="Check_Hardware" xml:space="preserve">
+    <value>أخطاء العتاد (WHEA)</value>
+  </data>
+  <data name="Check_Display" xml:space="preserve">
+    <value>إعادات ضبط برنامج تشغيل العرض</value>
+  </data>
+  <data name="Check_AppCrashes" xml:space="preserve">
+    <value>انهيارات التطبيقات</value>
+  </data>
+  <data name="Check_Disks" xml:space="preserve">
+    <value>سلامة الأقراص</value>
+  </data>
+  <data name="Check_Devices" xml:space="preserve">
+    <value>أجهزة بها مشاكل</value>
+  </data>
+  <data name="Check_Memory" xml:space="preserve">
+    <value>الذاكرة الآن</value>
+  </data>
+  <data name="Check_PendingRestart" xml:space="preserve">
+    <value>إعادة تشغيل معلّقة</value>
+  </data>
+  <data name="Check_FreeSpace" xml:space="preserve">
+    <value>المساحة الحرة على محرك Windows</value>
+  </data>
+  <data name="Check_NetworkLink" xml:space="preserve">
+    <value>اتصال الشبكة</value>
+  </data>
+  <data name="Check_NetworkDns" xml:space="preserve">
+    <value>تحليل الأسماء (DNS)</value>
+  </data>
+  <data name="Check_UpdateHistory" xml:space="preserve">
+    <value>تحديثات فاشلة</value>
+  </data>
+  <data name="Check_Services" xml:space="preserve">
+    <value>خدمات Windows المعطلة</value>
+  </data>
+  <data name="Find_BlueScreens" xml:space="preserve">
+    <value>سجّل Windows {0} من الشاشات الزرقاء خلال آخر {1} يومًا. لا يذكر السجل سببها.</value>
+  </data>
+  <data name="Find_NoBlueScreens" xml:space="preserve">
+    <value>لم تُسجَّل أي شاشة زرقاء خلال آخر {0} يومًا.</value>
+  </data>
+  <data name="Find_Shutdowns" xml:space="preserve">
+    <value>حالات الإيقاف غير المتوقع خلال آخر {1} يومًا: {0}. انقطاع الكهرباء والإطفاء القسري والتجمّد تبدو هنا متشابهة.</value>
+  </data>
+  <data name="Find_NoShutdowns" xml:space="preserve">
+    <value>لم يُسجَّل أي إيقاف غير متوقع خلال آخر {0} يومًا.</value>
+  </data>
+  <data name="Find_Hardware" xml:space="preserve">
+    <value>أحداث أخطاء العتاد خلال آخر {1} يومًا: {0}. قد تأتي من المعالج أو الذاكرة أو أجهزة PCIe أو كسر السرعة.</value>
+  </data>
+  <data name="Find_NoHardware" xml:space="preserve">
+    <value>لم يُسجَّل أي خطأ في العتاد خلال آخر {0} يومًا.</value>
+  </data>
+  <data name="Find_Display" xml:space="preserve">
+    <value>توقف برنامج تشغيل العرض عن الاستجابة وأُعيد ضبطه {0} مرة خلال آخر {1} يومًا.</value>
+  </data>
+  <data name="Find_NoDisplay" xml:space="preserve">
+    <value>لم تُسجَّل أي إعادة ضبط لبرنامج تشغيل العرض خلال آخر {0} يومًا.</value>
+  </data>
+  <data name="Find_UpdateHistory" xml:space="preserve">
+    <value>عمليات تثبيت التحديثات الفاشلة خلال آخر {1} يومًا: {0}. ربما نجحت محاولة لاحقة؛ رموز الأخطاء ضمن الأدلة.</value>
+  </data>
+  <data name="Find_NoUpdateHistory" xml:space="preserve">
+    <value>لم يُسجَّل أي فشل في تثبيت التحديثات خلال آخر {0} يومًا.</value>
+  </data>
+  <data name="Find_LogTruncated" xml:space="preserve">
+    <value>سجل الأحداث أطول من أن يُقرأ كاملًا، لذا لا يمكن استبعاد ذلك.</value>
+  </data>
+  <data name="Find_NotChecked" xml:space="preserve">
+    <value>لم يُرجع Windows هذه المعلومة (إذن ناقص أو بيانات غير متاحة أو انتهاء المهلة).</value>
+  </data>
+  <data name="Find_AppCrashes" xml:space="preserve">
+    <value>انهيارات التطبيقات خلال آخر {1} يومًا: {0}. تسرد الأدلة أي البرامج.</value>
+  </data>
+  <data name="Find_NoAppCrashes" xml:space="preserve">
+    <value>انهيارات التطبيقات خلال آخر {1} يومًا: {0}، ضمن المعدل الطبيعي.</value>
+  </data>
+  <data name="Find_DiskUnhealthy" xml:space="preserve">
+    <value>محركات يفيد Windows بأنها غير سليمة: {0}. انسخ ملفاتك احتياطيًا قبل أي شيء.</value>
+  </data>
+  <data name="Find_DiskErrors" xml:space="preserve">
+    <value>سُجّلت أخطاء في القرص (أحداث خلال آخر {1} يومًا: {0}، أو أخطاء غير مصححة على محرك). افحص الكابلات وخذ نسخة احتياطية.</value>
+  </data>
+  <data name="Find_NoDisks" xml:space="preserve">
+    <value>يفيد Windows بأن كل المحركات سليمة، دون أخطاء قرص خلال آخر {0} يومًا.</value>
+  </data>
+  <data name="Find_NoDisksNoCounters" xml:space="preserve">
+    <value>يفيد Windows بأن كل المحركات سليمة، دون أخطاء قرص خلال آخر {0} يومًا. تعذرت قراءة عدادات الأخطاء التفصيلية.</value>
+  </data>
+  <data name="Find_Devices" xml:space="preserve">
+    <value>أجهزة يميّزها Windows برمز مشكلة: {0}.</value>
+  </data>
+  <data name="Find_NoDevices" xml:space="preserve">
+    <value>لا يبلّغ أي جهاز متصل عن مشكلة.</value>
+  </data>
+  <data name="Find_MemoryFull" xml:space="preserve">
+    <value>الذاكرة شبه ممتلئة الآن: المحجوز {0}%، والمتاح {1} MiB. أغلق البرامج أو سجّل النمو.</value>
+  </data>
+  <data name="Find_PoolLarge" xml:space="preserve">
+    <value>ذاكرة النواة كبيرة بشكل غير معتاد ({0} MiB من المجمع غير المقسم لصفحات). قراءة واحدة لا تثبت تسريبًا: سجّلها على مدى الوقت.</value>
+  </data>
+  <data name="Find_NoMemory" xml:space="preserve">
+    <value>توجد ذاكرة متاحة الآن. النمو البطيء لا يظهر إلا في التسجيل.</value>
+  </data>
+  <data name="Find_PendingRestart" xml:space="preserve">
+    <value>ينتظر Windows إعادة تشغيل لإكمال تثبيت أو تغيير.</value>
+  </data>
+  <data name="Find_NoPendingRestart" xml:space="preserve">
+    <value>لا توجد إعادة تشغيل معلّقة.</value>
+  </data>
+  <data name="Find_FreeSpace" xml:space="preserve">
+    <value>المساحة المتبقية على محرك Windows قليلة: {0} GB حرة ({1}%). التحديثات والألعاب تحتاج إلى مساحة.</value>
+  </data>
+  <data name="Find_NoFreeSpace" xml:space="preserve">
+    <value>{0} GB حرة على محرك Windows ({1}%).</value>
+  </data>
+  <data name="Find_NetworkLink" xml:space="preserve">
+    <value>لا يوجد محول شبكة متصل. افحص الكابل أو Wi-Fi.</value>
+  </data>
+  <data name="Find_NoNetworkLink" xml:space="preserve">
+    <value>يوجد محول شبكة متصل.</value>
+  </data>
+  <data name="Find_NetworkDns" xml:space="preserve">
+    <value>الاتصال قائم لكن تعذر تحليل اسم تجريبي. قد يكون السبب خادم DNS أو الموجّه أو عامل تصفية.</value>
+  </data>
+  <data name="Find_NoNetworkDns" xml:space="preserve">
+    <value>تم تحليل الاسم التجريبي بنجاح.</value>
+  </data>
+  <data name="Find_Services" xml:space="preserve">
+    <value>خدمات لازمة هنا معطلة: {0}. ربما أوقفها تعديل أو أداة أخرى.</value>
+  </data>
+  <data name="Find_NoServices" xml:space="preserve">
+    <value>خدمات Windows المعنية غير معطلة.</value>
+  </data>
+  <data name="WhatToDo" xml:space="preserve">
+    <value>ما يمكنك فعله</value>
+  </data>
+  <data name="SafestFirst" xml:space="preserve">
+    <value>الأكثر أمانًا أولًا. لا يُنفَّذ شيء حتى تختاره وتؤكده.</value>
+  </data>
+  <data name="Supported" xml:space="preserve">
+    <value>مقترح بناءً على ما وجدناه</value>
+  </data>
+  <data name="Attempt" xml:space="preserve">
+    <value>مجرد محاولة: لا شيء مما وُجد يشير إليه</value>
+  </data>
+  <data name="Admin" xml:space="preserve">
+    <value>يتطلب مسؤولًا</value>
+  </data>
+  <data name="NoAdmin" xml:space="preserve">
+    <value>لا يتطلب مسؤولًا</value>
+  </data>
+  <data name="NeedsRestart" xml:space="preserve">
+    <value>يتطلب إعادة تشغيل</value>
+  </data>
+  <data name="Duration" xml:space="preserve">
+    <value>حتى {0} دقيقة</value>
+  </data>
+  <data name="Undo_NothingChanges" xml:space="preserve">
+    <value>لا يغيّر شيئًا بذاته</value>
+  </data>
+  <data name="Undo_Partly" xml:space="preserve">
+    <value>يمكن التراجع عنه جزئيًا فقط</value>
+  </data>
+  <data name="Undo_No" xml:space="preserve">
+    <value>لا يمكن التراجع عنه</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>فتح</value>
+  </data>
+  <data name="ShowRecording" xml:space="preserve">
+    <value>عرض التسجيل</value>
+  </data>
+  <data name="Run" xml:space="preserve">
+    <value>تشغيل…</value>
+  </data>
+  <data name="Act_cleanup" xml:space="preserve">
+    <value>تحرير مساحة ومسح ذاكرة التظليل المؤقتة</value>
+  </data>
+  <data name="Act_cleanup_What" xml:space="preserve">
+    <value>يفتح «التنظيف» حيث تختار ما تحذفه. قد تساعد إعادة بناء ذاكرة التظليل في علاج التقطع.</value>
+  </data>
+  <data name="Act_devices" xml:space="preserve">
+    <value>فحص الأجهزة وبرامج التشغيل</value>
+  </data>
+  <data name="Act_devices_What" xml:space="preserve">
+    <value>يفتح «الأجهزة» لمعاينة رموز المشاكل وبرامج التشغيل والاتصالات.</value>
+  </data>
+  <data name="Act_power" xml:space="preserve">
+    <value>فحص إعدادات الطاقة</value>
+  </data>
+  <data name="Act_power_What" xml:space="preserve">
+    <value>قد يعلّق توفير الطاقة منافذ USB أو يخفض سرعات المعالجة.</value>
+  </data>
+  <data name="Act_startup" xml:space="preserve">
+    <value>فحص برامج بدء التشغيل</value>
+  </data>
+  <data name="Act_startup_What" xml:space="preserve">
+    <value>البرامج التي تبدأ مع Windows تستهلك الذاكرة ووقت المعالج.</value>
+  </data>
+  <data name="Act_diagnostics" xml:space="preserve">
+    <value>عرض سجل الحوادث</value>
+  </data>
+  <data name="Act_diagnostics_What" xml:space="preserve">
+    <value>يفتح تشخيصات الورشة مع الخط الزمني للأخطاء وتفاصيل الأقراص.</value>
+  </data>
+  <data name="Act_memory" xml:space="preserve">
+    <value>تسجيل الذاكرة أثناء حدوث المشكلة</value>
+  </data>
+  <data name="Act_memory_What" xml:space="preserve">
+    <value>تسجيل موجَّه يبيّن ما إذا كانت ذاكرة النواة تنمو وتبقى مرتفعة.</value>
+  </data>
+  <data name="Act_device" xml:space="preserve">
+    <value>تسجيل الأجهزة والمقاطعات أثناء حدوث المشكلة</value>
+  </data>
+  <data name="Act_device_What" xml:space="preserve">
+    <value>التقاط قصير يقابل علامتك بمقاطعات المعالج وأحداث الأجهزة.</value>
+  </data>
+  <data name="Act_backup" xml:space="preserve">
+    <value>انسخ ملفاتك احتياطيًا وافحص المحرك</value>
+  </data>
+  <data name="Act_backup_What" xml:space="preserve">
+    <value>انسخ المهم إلى محرك آخر أولًا، ثم اختبر هذا المحرك وكابلاته. قد ترهق الإصلاحات والفحوص الطويلة محركًا معطوبًا.</value>
+  </data>
+  <data name="Act_restart" xml:space="preserve">
+    <value>إعادة تشغيل الحاسوب</value>
+  </data>
+  <data name="Act_restart_What" xml:space="preserve">
+    <value>احفظ عملك وأعد التشغيل من قائمة «ابدأ» ثم افحص مجددًا.</value>
+  </data>
+  <data name="AfterSuccess" xml:space="preserve">
+    <value>انتهى {0} دون أخطاء. هذا لا يثبت زوال المشكلة: أعد التشغيل إن طُلب منك ثم افحص مجددًا.</value>
+  </data>
+  <data name="AfterFailure" xml:space="preserve">
+    <value>لم ينته {0} بنجاح. راجع سجل البرنامج النصي في «البرامج النصية المؤتمتة».</value>
+  </data>
+  <data name="Change" xml:space="preserve">
+    <value>{0}: {1} ← {2}</value>
+  </data>
+  <data name="NoChanges" xml:space="preserve">
+    <value>لم تتغير أي نتيجة منذ الفحص السابق.</value>
+  </data>
+  <data name="Recordings" xml:space="preserve">
+    <value>تسجيلات متقدمة</value>
+  </data>
+  <data name="RecordingsHere" xml:space="preserve">
+    <value>سجّل المشكلة أثناء حدوثها</value>
+  </data>
+  <data name="MemoryStep1" xml:space="preserve">
+    <value>الخطوة 1. والحاسوب خامل، اختر «بدء التسجيل» وانتظر.</value>
+  </data>
+  <data name="MemoryStep2" xml:space="preserve">
+    <value>الخطوة 2. اختر «بدء عبء العمل» ثم افعل ما يسبب المشكلة.</value>
+  </data>
+  <data name="MemoryStep3" xml:space="preserve">
+    <value>الخطوة 3. أغلق ذلك البرنامج واختر «العودة إلى الخمول» وانتظر دقيقة على الأقل ثم أنهِ. يتوقف التسجيل وحده بعد 30 دقيقة أو عند مغادرة الصفحة.</value>
+  </data>
+  <data name="Elapsed" xml:space="preserve">
+    <value>{0} · المنقضي {1} · الخطوة التالية بعد {2:N0} ث</value>
+  </data>
+  <data name="ElapsedReady" xml:space="preserve">
+    <value>{0} · المنقضي {1} · يمكنك المتابعة</value>
+  </data>
+  <data name="DeviceStep1" xml:space="preserve">
+    <value>الخطوة 1. اختر «بدء التقاط الأجهزة». يستغرق نحو 20 ثانية.</value>
+  </data>
+  <data name="DeviceStep2" xml:space="preserve">
+    <value>الخطوة 2. أعد إنتاج الانقطاع أو التقطع واختر «تحديد العَرَض» لحظة حدوثه.</value>
+  </data>
+  <data name="DeviceStep3" xml:space="preserve">
+    <value>الخطوة 3. قارن علامتك بالصفوف أدناه. تعرض كل عينة المعالج صاحب أعلى زمن DPC ومقاطعات؛ لا يستطيع الالتقاط تسمية برنامج التشغيل وراء الارتفاع.</value>
+  </data>
+  <data name="DeviceElapsed" xml:space="preserve">
+    <value>المنقضي {0} · يتوقف وحده، بحد أقصى {1}</value>
+  </data>
 </root>

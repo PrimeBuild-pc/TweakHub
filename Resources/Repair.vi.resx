@@ -5,19 +5,16 @@
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="Title" xml:space="preserve"><value>Sửa chữa</value></data>
-  <data name="Description" xml:space="preserve"><value>Chẩn đoán chỉ đọc của Windows cho bộ nhớ nhân.</value></data>
-  <data name="Overview" xml:space="preserve"><value>Tổng quan bộ nhớ</value></data>
-  <data name="Refresh" xml:space="preserve"><value>Làm mới ảnh chụp</value></data>
-  <data name="Snapshot" xml:space="preserve"><value>Nonpaged pool {0:N1} MiB · Paged pool {1:N1} MiB · Khả dụng {2:N1} MiB · Commit {3:N1} / {4:N1} MiB ({5:N1}%)</value></data>
+  <data name="Description" xml:space="preserve">
+    <value>Hãy cho biết điều gì không ổn. TweakHub kiểm tra máy mà không thay đổi gì, giải thích những gì tìm thấy và đề xuất cách khắc phục.</value>
+  </data>
   <data name="Unavailable" xml:space="preserve"><value>Không khả dụng (lỗi Windows {0})</value></data>
   <data name="Session" xml:space="preserve"><value>Ghi pool nhân</value></data>
-  <data name="Instructions" xml:space="preserve"><value>Bắt đầu khi PC đang rảnh. Chọn Bắt đầu tải ngay trước khi tái hiện triệu chứng, rồi chọn Trở về rảnh khi hết tải. Giữ PC rảnh ít nhất một phút trước khi dừng. Việc ghi tự kết thúc sau 30 phút hoặc khi bạn rời trang này. Lặp lại với cùng tải để so sánh.</value></data>
   <data name="Start" xml:space="preserve"><value>Bắt đầu ghi</value></data>
   <data name="Mark" xml:space="preserve"><value>Đánh dấu triệu chứng</value></data>
   <data name="Stop" xml:space="preserve"><value>Kết thúc và đánh giá</value></data>
   <data name="BeginLoad" xml:space="preserve"><value>Bắt đầu tải</value></data>
   <data name="BeginIdle" xml:space="preserve"><value>Trở về rảnh</value></data>
-  <data name="Minimum" xml:space="preserve"><value>{0} · còn ít nhất {1:N0} s</value></data>
   <data name="Baseline" xml:space="preserve"><value>Mốc lúc rảnh</value></data>
   <data name="Workload" xml:space="preserve"><value>Tải</value></data>
   <data name="Recovery" xml:space="preserve"><value>Rảnh sau tải</value></data>
@@ -42,7 +39,6 @@
   <data name="WprGuide" xml:space="preserve"><value> — Nếu tag không rõ ràng, ghi một trace Pool usage ngắn và xem stack cấp phát trong WPA. Giữ trace trên máy.</value></data>
   <data name="LinkError" xml:space="preserve"><value>Không mở được tài liệu Microsoft. {0}</value></data>
   <data name="DeviceTitle" xml:space="preserve"><value>Thiết bị và ngắt</value></data>
-  <data name="DeviceInstructions" xml:space="preserve"><value>Ghi một đoạn ngắn trong khi tái hiện mất kết nối hoặc giật. Đánh dấu khi nó xảy ra để so với mẫu CPU và sự kiện thiết bị trong nhật ký System. Mỗi mẫu cho biết CPU có tổng thời gian DPC và ISR cao nhất. Bản ghi không xác định được trình điều khiển nào gây đột biến.</value></data>
   <data name="DeviceStart" xml:space="preserve"><value>Bắt đầu ghi thiết bị</value></data>
   <data name="DeviceCapturing" xml:space="preserve"><value>Đang ghi. Hãy tái hiện triệu chứng và đánh dấu khi nó xảy ra.</value></data>
   <data name="DeviceCancelled" xml:space="preserve"><value>Đã hủy bản ghi.</value></data>
@@ -55,4 +51,397 @@
   <data name="DeviceEventUnavailable" xml:space="preserve"><value>Chưa kiểm tra nhật ký System</value></data>
   <data name="DeviceCounters" xml:space="preserve"><value>CPU {0} · Thời gian DPC {1}% · Thời gian ngắt {2}% · Ngắt/s {3:N0} · DPC xếp hàng/s {4:N0}</value></data>
   <data name="DeviceEvent" xml:space="preserve"><value>Nhật ký System · {0} · Sự kiện {1}</value></data>
+  <data name="Question" xml:space="preserve">
+    <value>Chuyện gì đang xảy ra?</value>
+  </data>
+  <data name="Symptom_Games" xml:space="preserve">
+    <value>Trò chơi bị giật hoặc lag</value>
+  </data>
+  <data name="Symptom_Games_Hint" xml:space="preserve">
+    <value>Tụt đột ngột, khựng hình hoặc phản hồi chậm</value>
+  </data>
+  <data name="Symptom_Crashes" xml:space="preserve">
+    <value>Treo, sập hoặc màn hình xanh</value>
+  </data>
+  <data name="Symptom_Crashes_Hint" xml:space="preserve">
+    <value>Máy đứng, khởi động lại hoặc đóng chương trình</value>
+  </data>
+  <data name="Symptom_Dropouts" xml:space="preserve">
+    <value>Một thiết bị bị mất kết nối</value>
+  </data>
+  <data name="Symptom_Dropouts_Hint" xml:space="preserve">
+    <value>USB, chuột, tay cầm hoặc âm thanh</value>
+  </data>
+  <data name="Symptom_Slow" xml:space="preserve">
+    <value>Máy chậm hoặc hết bộ nhớ</value>
+  </data>
+  <data name="Symptom_Slow_Hint" xml:space="preserve">
+    <value>Mọi thứ lâu hơn, hoặc tệ dần theo thời gian</value>
+  </data>
+  <data name="Symptom_Broken" xml:space="preserve">
+    <value>Windows hoặc ứng dụng hoạt động lạ</value>
+  </data>
+  <data name="Symptom_Broken_Hint" xml:space="preserve">
+    <value>Tệp hỏng, Microsoft Store, menu Start</value>
+  </data>
+  <data name="Symptom_Network" xml:space="preserve">
+    <value>Sự cố internet hoặc mạng</value>
+  </data>
+  <data name="Symptom_Network_Hint" xml:space="preserve">
+    <value>Không có kết nối, hoặc trang web không mở</value>
+  </data>
+  <data name="Symptom_Update" xml:space="preserve">
+    <value>Windows Update bị lỗi</value>
+  </data>
+  <data name="Symptom_Update_Hint" xml:space="preserve">
+    <value>Bản cập nhật không tải về hoặc không cài được</value>
+  </data>
+  <data name="Symptom_Features" xml:space="preserve">
+    <value>In ấn, OneDrive hoặc Gaming Services</value>
+  </data>
+  <data name="Symptom_Features_Hint" xml:space="preserve">
+    <value>Một trong các tính năng này của Windows ngừng hoạt động</value>
+  </data>
+  <data name="Symptom_General" xml:space="preserve">
+    <value>Không chắc: chạy kiểm tra tổng quát</value>
+  </data>
+  <data name="Symptom_General_Hint" xml:space="preserve">
+    <value>Xem xét mọi mục kể trên</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Quay lại tất cả sự cố</value>
+  </data>
+  <data name="Step1" xml:space="preserve">
+    <value>1. Kiểm tra</value>
+  </data>
+  <data name="Step2" xml:space="preserve">
+    <value>2. Những gì tìm thấy</value>
+  </data>
+  <data name="Step3" xml:space="preserve">
+    <value>3. Bạn có thể làm gì</value>
+  </data>
+  <data name="Step4" xml:space="preserve">
+    <value>4. Kiểm tra lại</value>
+  </data>
+  <data name="Checking" xml:space="preserve">
+    <value>Đang kiểm tra. Không có gì bị thay đổi.</value>
+  </data>
+  <data name="CheckCancelled" xml:space="preserve">
+    <value>Đã hủy kiểm tra.</value>
+  </data>
+  <data name="CheckAgain" xml:space="preserve">
+    <value>Kiểm tra lại</value>
+  </data>
+  <data name="Found" xml:space="preserve">
+    <value>Những gì tìm thấy</value>
+  </data>
+  <data name="SummaryIssues" xml:space="preserve">
+    <value>Điểm cần xem: {0}.</value>
+  </data>
+  <data name="SummaryNone" xml:space="preserve">
+    <value>Các kiểm tra này không thấy vấn đề. Điều đó không loại trừ khả năng có sự cố.</value>
+  </data>
+  <data name="SummaryNotChecked" xml:space="preserve">
+    <value>Chưa kiểm tra: {0}.</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Bằng chứng</value>
+  </data>
+  <data name="LastSeen" xml:space="preserve">
+    <value>Số lần ghi nhận: {0} · lần cuối {1:g}</value>
+  </data>
+  <data name="State_NoIssue" xml:space="preserve">
+    <value>Không thấy vấn đề</value>
+  </data>
+  <data name="State_Suspected" xml:space="preserve">
+    <value>Nghi ngờ</value>
+  </data>
+  <data name="State_Confirmed" xml:space="preserve">
+    <value>Đã xác nhận</value>
+  </data>
+  <data name="State_NotChecked" xml:space="preserve">
+    <value>Chưa kiểm tra</value>
+  </data>
+  <data name="Check_BlueScreens" xml:space="preserve">
+    <value>Màn hình xanh</value>
+  </data>
+  <data name="Check_Shutdowns" xml:space="preserve">
+    <value>Tắt máy bất ngờ</value>
+  </data>
+  <data name="Check_Hardware" xml:space="preserve">
+    <value>Lỗi phần cứng (WHEA)</value>
+  </data>
+  <data name="Check_Display" xml:space="preserve">
+    <value>Đặt lại trình điều khiển màn hình</value>
+  </data>
+  <data name="Check_AppCrashes" xml:space="preserve">
+    <value>Ứng dụng bị sập</value>
+  </data>
+  <data name="Check_Disks" xml:space="preserve">
+    <value>Tình trạng ổ đĩa</value>
+  </data>
+  <data name="Check_Devices" xml:space="preserve">
+    <value>Thiết bị có sự cố</value>
+  </data>
+  <data name="Check_Memory" xml:space="preserve">
+    <value>Bộ nhớ hiện tại</value>
+  </data>
+  <data name="Check_PendingRestart" xml:space="preserve">
+    <value>Đang chờ khởi động lại</value>
+  </data>
+  <data name="Check_FreeSpace" xml:space="preserve">
+    <value>Dung lượng trống trên ổ Windows</value>
+  </data>
+  <data name="Check_NetworkLink" xml:space="preserve">
+    <value>Kết nối mạng</value>
+  </data>
+  <data name="Check_NetworkDns" xml:space="preserve">
+    <value>Phân giải tên (DNS)</value>
+  </data>
+  <data name="Check_UpdateHistory" xml:space="preserve">
+    <value>Bản cập nhật thất bại</value>
+  </data>
+  <data name="Check_Services" xml:space="preserve">
+    <value>Dịch vụ Windows bị tắt</value>
+  </data>
+  <data name="Find_BlueScreens" xml:space="preserve">
+    <value>Windows ghi nhận {0} lần màn hình xanh trong {1} ngày qua. Bản ghi không cho biết nguyên nhân.</value>
+  </data>
+  <data name="Find_NoBlueScreens" xml:space="preserve">
+    <value>Không ghi nhận màn hình xanh nào trong {0} ngày qua.</value>
+  </data>
+  <data name="Find_Shutdowns" xml:space="preserve">
+    <value>Số lần tắt máy bất ngờ trong {1} ngày qua: {0}. Mất điện, ép tắt nguồn hay treo máy ở đây đều giống nhau.</value>
+  </data>
+  <data name="Find_NoShutdowns" xml:space="preserve">
+    <value>Không ghi nhận lần tắt máy bất ngờ nào trong {0} ngày qua.</value>
+  </data>
+  <data name="Find_Hardware" xml:space="preserve">
+    <value>Sự kiện lỗi phần cứng trong {1} ngày qua: {0}. Có thể do bộ xử lý, bộ nhớ, thiết bị PCIe hoặc ép xung.</value>
+  </data>
+  <data name="Find_NoHardware" xml:space="preserve">
+    <value>Không ghi nhận lỗi phần cứng nào trong {0} ngày qua.</value>
+  </data>
+  <data name="Find_Display" xml:space="preserve">
+    <value>Trình điều khiển màn hình ngừng phản hồi và bị đặt lại {0} lần trong {1} ngày qua.</value>
+  </data>
+  <data name="Find_NoDisplay" xml:space="preserve">
+    <value>Không ghi nhận lần đặt lại trình điều khiển màn hình nào trong {0} ngày qua.</value>
+  </data>
+  <data name="Find_UpdateHistory" xml:space="preserve">
+    <value>Số lần cài bản cập nhật thất bại trong {1} ngày qua: {0}. Lần thử sau có thể đã thành công; mã lỗi nằm trong phần bằng chứng.</value>
+  </data>
+  <data name="Find_NoUpdateHistory" xml:space="preserve">
+    <value>Không ghi nhận lần cài cập nhật thất bại nào trong {0} ngày qua.</value>
+  </data>
+  <data name="Find_LogTruncated" xml:space="preserve">
+    <value>Nhật ký sự kiện quá dài để đọc hết, nên không thể loại trừ điều này.</value>
+  </data>
+  <data name="Find_NotChecked" xml:space="preserve">
+    <value>Windows không trả về thông tin này (thiếu quyền, không có dữ liệu hoặc hết thời gian chờ).</value>
+  </data>
+  <data name="Find_AppCrashes" xml:space="preserve">
+    <value>Số lần ứng dụng bị sập trong {1} ngày qua: {0}. Phần bằng chứng liệt kê chương trình nào.</value>
+  </data>
+  <data name="Find_NoAppCrashes" xml:space="preserve">
+    <value>Số lần ứng dụng bị sập trong {1} ngày qua: {0}, ở mức bình thường.</value>
+  </data>
+  <data name="Find_DiskUnhealthy" xml:space="preserve">
+    <value>Số ổ đĩa Windows báo không ổn: {0}. Hãy sao lưu tệp trước khi làm bất cứ điều gì khác.</value>
+  </data>
+  <data name="Find_DiskErrors" xml:space="preserve">
+    <value>Đã ghi nhận lỗi đĩa (sự kiện trong {1} ngày qua: {0}, hoặc lỗi không sửa được trên một ổ). Kiểm tra cáp và sao lưu.</value>
+  </data>
+  <data name="Find_NoDisks" xml:space="preserve">
+    <value>Windows báo mọi ổ đĩa đều tốt, không có lỗi đĩa trong {0} ngày qua.</value>
+  </data>
+  <data name="Find_NoDisksNoCounters" xml:space="preserve">
+    <value>Windows báo mọi ổ đĩa đều tốt, không có lỗi đĩa trong {0} ngày qua. Không đọc được bộ đếm lỗi chi tiết.</value>
+  </data>
+  <data name="Find_Devices" xml:space="preserve">
+    <value>Số thiết bị Windows gắn mã sự cố: {0}.</value>
+  </data>
+  <data name="Find_NoDevices" xml:space="preserve">
+    <value>Không thiết bị nào đang kết nối báo sự cố.</value>
+  </data>
+  <data name="Find_MemoryFull" xml:space="preserve">
+    <value>Bộ nhớ hiện gần đầy: đã cam kết {0}%, còn {1} MiB. Hãy đóng chương trình hoặc ghi lại mức tăng.</value>
+  </data>
+  <data name="Find_PoolLarge" xml:space="preserve">
+    <value>Bộ nhớ nhân lớn bất thường ({0} MiB nonpaged pool). Một lần đo không chứng minh rò rỉ: hãy ghi theo thời gian.</value>
+  </data>
+  <data name="Find_NoMemory" xml:space="preserve">
+    <value>Hiện bộ nhớ còn chỗ. Mức tăng chậm chỉ thấy được qua bản ghi.</value>
+  </data>
+  <data name="Find_PendingRestart" xml:space="preserve">
+    <value>Windows đang chờ khởi động lại để hoàn tất một cài đặt hoặc thay đổi.</value>
+  </data>
+  <data name="Find_NoPendingRestart" xml:space="preserve">
+    <value>Không có lần khởi động lại nào đang chờ.</value>
+  </data>
+  <data name="Find_FreeSpace" xml:space="preserve">
+    <value>Ổ Windows còn ít chỗ: trống {0} GB ({1}%). Cập nhật và trò chơi cần dung lượng.</value>
+  </data>
+  <data name="Find_NoFreeSpace" xml:space="preserve">
+    <value>Ổ Windows còn trống {0} GB ({1}%).</value>
+  </data>
+  <data name="Find_NetworkLink" xml:space="preserve">
+    <value>Không có bộ điều hợp mạng nào được kết nối. Kiểm tra cáp hoặc Wi-Fi.</value>
+  </data>
+  <data name="Find_NoNetworkLink" xml:space="preserve">
+    <value>Đã có bộ điều hợp mạng được kết nối.</value>
+  </data>
+  <data name="Find_NetworkDns" xml:space="preserve">
+    <value>Đã kết nối nhưng không phân giải được tên thử. Nguyên nhân có thể là máy chủ DNS, bộ định tuyến hoặc bộ lọc.</value>
+  </data>
+  <data name="Find_NoNetworkDns" xml:space="preserve">
+    <value>Tên thử đã được phân giải đúng.</value>
+  </data>
+  <data name="Find_Services" xml:space="preserve">
+    <value>Dịch vụ cần thiết ở đây đang bị tắt: {0}. Có thể một tinh chỉnh hoặc công cụ khác đã tắt chúng.</value>
+  </data>
+  <data name="Find_NoServices" xml:space="preserve">
+    <value>Các dịch vụ Windows liên quan không bị tắt.</value>
+  </data>
+  <data name="WhatToDo" xml:space="preserve">
+    <value>Bạn có thể làm gì</value>
+  </data>
+  <data name="SafestFirst" xml:space="preserve">
+    <value>An toàn nhất xếp trước. Không có gì chạy cho đến khi bạn chọn và xác nhận.</value>
+  </data>
+  <data name="Supported" xml:space="preserve">
+    <value>Gợi ý từ những gì tìm thấy</value>
+  </data>
+  <data name="Attempt" xml:space="preserve">
+    <value>Chỉ là thử: không phát hiện nào chỉ đến việc này</value>
+  </data>
+  <data name="Admin" xml:space="preserve">
+    <value>Cần quyền quản trị</value>
+  </data>
+  <data name="NoAdmin" xml:space="preserve">
+    <value>Không cần quyền quản trị</value>
+  </data>
+  <data name="NeedsRestart" xml:space="preserve">
+    <value>Cần khởi động lại</value>
+  </data>
+  <data name="Duration" xml:space="preserve">
+    <value>Tối đa {0} phút</value>
+  </data>
+  <data name="Undo_NothingChanges" xml:space="preserve">
+    <value>Tự nó không thay đổi gì</value>
+  </data>
+  <data name="Undo_Partly" xml:space="preserve">
+    <value>Chỉ hoàn tác được một phần</value>
+  </data>
+  <data name="Undo_No" xml:space="preserve">
+    <value>Không thể hoàn tác</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>Mở</value>
+  </data>
+  <data name="ShowRecording" xml:space="preserve">
+    <value>Hiện bản ghi</value>
+  </data>
+  <data name="Run" xml:space="preserve">
+    <value>Chạy…</value>
+  </data>
+  <data name="Act_cleanup" xml:space="preserve">
+    <value>Giải phóng dung lượng và xóa bộ đệm shader</value>
+  </data>
+  <data name="Act_cleanup_What" xml:space="preserve">
+    <value>Mở Dọn dẹp, nơi bạn chọn những gì cần xóa. Tạo lại bộ đệm shader có thể giúp giảm giật.</value>
+  </data>
+  <data name="Act_devices" xml:space="preserve">
+    <value>Kiểm tra thiết bị và trình điều khiển</value>
+  </data>
+  <data name="Act_devices_What" xml:space="preserve">
+    <value>Mở Thiết bị để xem mã sự cố, trình điều khiển và kết nối.</value>
+  </data>
+  <data name="Act_power" xml:space="preserve">
+    <value>Kiểm tra cài đặt nguồn</value>
+  </data>
+  <data name="Act_power_What" xml:space="preserve">
+    <value>Tiết kiệm điện có thể tạm ngắt cổng USB hoặc giảm xung nhịp.</value>
+  </data>
+  <data name="Act_startup" xml:space="preserve">
+    <value>Kiểm tra chương trình khởi động</value>
+  </data>
+  <data name="Act_startup_What" xml:space="preserve">
+    <value>Chương trình chạy cùng Windows chiếm bộ nhớ và thời gian xử lý.</value>
+  </data>
+  <data name="Act_diagnostics" xml:space="preserve">
+    <value>Xem lịch sử sự cố</value>
+  </data>
+  <data name="Act_diagnostics_What" xml:space="preserve">
+    <value>Mở chẩn đoán của Xưởng với dòng thời gian lỗi và chi tiết ổ đĩa.</value>
+  </data>
+  <data name="Act_memory" xml:space="preserve">
+    <value>Ghi bộ nhớ khi sự cố xảy ra</value>
+  </data>
+  <data name="Act_memory_What" xml:space="preserve">
+    <value>Bản ghi có hướng dẫn cho thấy bộ nhớ nhân có tăng và giữ ở mức cao không.</value>
+  </data>
+  <data name="Act_device" xml:space="preserve">
+    <value>Ghi thiết bị và ngắt khi sự cố xảy ra</value>
+  </data>
+  <data name="Act_device_What" xml:space="preserve">
+    <value>Lần thu ngắn đối chiếu dấu của bạn với ngắt bộ xử lý và sự kiện thiết bị.</value>
+  </data>
+  <data name="Act_backup" xml:space="preserve">
+    <value>Sao lưu tệp và kiểm tra ổ đĩa</value>
+  </data>
+  <data name="Act_backup_What" xml:space="preserve">
+    <value>Trước hết chép dữ liệu quan trọng sang ổ khác, rồi kiểm tra ổ này và cáp. Sửa chữa và quét lâu có thể gây áp lực lên ổ đang hỏng.</value>
+  </data>
+  <data name="Act_restart" xml:space="preserve">
+    <value>Khởi động lại máy</value>
+  </data>
+  <data name="Act_restart_What" xml:space="preserve">
+    <value>Lưu công việc, khởi động lại từ menu Start rồi kiểm tra lại.</value>
+  </data>
+  <data name="AfterSuccess" xml:space="preserve">
+    <value>{0} đã xong không lỗi. Điều đó không chứng minh sự cố đã hết: khởi động lại nếu được yêu cầu, rồi kiểm tra lại.</value>
+  </data>
+  <data name="AfterFailure" xml:space="preserve">
+    <value>{0} không hoàn tất thành công. Xem nhật ký tập lệnh trong Tập lệnh tự động.</value>
+  </data>
+  <data name="Change" xml:space="preserve">
+    <value>{0}: {1} → {2}</value>
+  </data>
+  <data name="NoChanges" xml:space="preserve">
+    <value>Từ lần kiểm tra trước, không kết quả nào thay đổi.</value>
+  </data>
+  <data name="Recordings" xml:space="preserve">
+    <value>Bản ghi nâng cao</value>
+  </data>
+  <data name="RecordingsHere" xml:space="preserve">
+    <value>Ghi lại sự cố khi nó đang xảy ra</value>
+  </data>
+  <data name="MemoryStep1" xml:space="preserve">
+    <value>Bước 1. Khi máy đang rảnh, chọn Bắt đầu ghi và chờ.</value>
+  </data>
+  <data name="MemoryStep2" xml:space="preserve">
+    <value>Bước 2. Chọn Bắt đầu tải, rồi làm việc gây ra sự cố.</value>
+  </data>
+  <data name="MemoryStep3" xml:space="preserve">
+    <value>Bước 3. Đóng chương trình đó, chọn Trở về trạng thái rảnh, chờ ít nhất một phút rồi kết thúc. Bản ghi tự dừng sau 30 phút hoặc khi bạn rời trang.</value>
+  </data>
+  <data name="Elapsed" xml:space="preserve">
+    <value>{0} · đã qua {1} · bước tiếp sau {2:N0} giây</value>
+  </data>
+  <data name="ElapsedReady" xml:space="preserve">
+    <value>{0} · đã qua {1} · bạn có thể tiếp tục</value>
+  </data>
+  <data name="DeviceStep1" xml:space="preserve">
+    <value>Bước 1. Chọn Bắt đầu thu thiết bị. Mất khoảng 20 giây.</value>
+  </data>
+  <data name="DeviceStep2" xml:space="preserve">
+    <value>Bước 2. Tái hiện việc mất kết nối hoặc giật và chọn Đánh dấu triệu chứng ngay khi nó xảy ra.</value>
+  </data>
+  <data name="DeviceStep3" xml:space="preserve">
+    <value>Bước 3. So dấu của bạn với các dòng bên dưới. Mỗi mẫu cho thấy bộ xử lý có thời gian DPC và ngắt cao nhất; lần thu không thể chỉ ra trình điều khiển gây đỉnh.</value>
+  </data>
+  <data name="DeviceElapsed" xml:space="preserve">
+    <value>Đã qua {0} · tự dừng, tối đa {1}</value>
+  </data>
 </root>
