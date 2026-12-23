@@ -94,7 +94,7 @@ namespace TweakHub.Services
             await ApplyValuesWithDetailsAsync(changes) is null;
 
         internal async Task<string?> ApplyValuesWithDetailsAsync(IReadOnlyCollection<RegistryValueChange> changes,
-            RegistryValueChange? expectedBefore = null, bool direct = false)
+            RegistryValueChange? expectedBefore = null, bool direct = false, bool overPreset = false)
         {
             if (!_mutation.Wait(0)) return L.Get("Tweaks:TweakOperationBusy");
             List<RegistryBackup> before = [];
@@ -102,7 +102,8 @@ namespace TweakHub.Services
             var writeStarted = false;
             try
             {
-                if (changes.Any(IsOwnedByActivePreset)) return L.Get("Tweaks:TogglePresetConflict");
+                // overPreset: the original backup is kept and LastApplied follows the write, so the preset can still be restored.
+                if (!overPreset && changes.Any(IsOwnedByActivePreset)) return L.Get("Tweaks:TogglePresetConflict");
                 var locations = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
                 foreach (var change in changes)
                 {
