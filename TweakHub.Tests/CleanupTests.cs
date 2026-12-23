@@ -319,6 +319,15 @@ public class CleanupTests
     public void AFileTheBinCannotHoldDoesNotFit() =>
         Assert.That(RecycleBin.Fits(CreateAged(Root, "huge.bin"), long.MaxValue), Is.False);
 
+    [TestCase(40, 100, 0L, true)]
+    [TestCase(40, 100, 59L, true)]
+    [TestCase(40, 100, 60L, false, Description = "Would reach the quota together with what the bin holds")]
+    [TestCase(40, 100, 500L, false)]
+    [TestCase(100, 100, 0L, false)]
+    [TestCase(1, 100, null, false, Description = "The bin's contents could not be read")]
+    public void TheBinHasRoomOnlyForWhatItsContentsLeave(long length, long capacity, long? held, bool room) =>
+        Assert.That(RecycleBin.HasRoom(length, capacity, held), Is.EqualTo(room));
+
     [Test]
     public void RecycleRefusesAFileReplacedAfterTheCheck()
     {

@@ -14,7 +14,10 @@ internal static class RecycleBin
     // Windows ask before deleting for good, in case its limit differs from the one Fits reads (a policy, for one).
     private const uint Flags = 0x4 | 0x10 | 0x40 | 0x400 | 0x4000 | 0x80000 | 0x100000;
 
-    /// <summary>Whether the bin of the file's volume is on and large enough; otherwise Windows deletes for good.</summary>
+    /// <summary>
+    /// Whether the bin of the file's volume is on and has room left. Without room Windows deletes for good: the file
+    /// itself when it is over the quota, or else the oldest items already in the bin.
+    /// </summary>
     internal static bool Fits(string path, long length)
     {
         var mount = new StringBuilder(260);
@@ -30,8 +33,20 @@ internal static class RecycleBin
         // Without a stored quota, stay below the smallest one Windows picks by default (5% of the drive).
         var capacity = key?.GetValue("MaxCapacity") is int megabytes
             ? megabytes * 1048576L : new System.IO.DriveInfo(mount.ToString()).TotalSize / 20;
-        return length < capacity;
+        // Asked for every file, so a batch stops at the quota.
+        var bin = new QueryInfo { Size = Marshal.SizeOf<QueryInfo>() };
+        return HasRoom(length, capacity, SHQueryRecycleBin(mount.ToString(), ref bin) == 0 ? bin.Held : null);
     }
+
+    /// <summary>Unknown contents count as no room.</summary>
+    internal static bool HasRoom(long length, long capacity, long? held) => held is { } used && length < capacity - used;
+
+    // SHQUERYRBINFO with the 8-byte alignment of 64-bit Windows.
+    [StructLayout(LayoutKind.Sequential)]
+    private struct QueryInfo { public int Size; public long Held; public long Items; }
+
+    [DllImport("shell32.dll", CharSet = CharSet.Unicode, EntryPoint = "SHQueryRecycleBinW")]
+    private static extern int SHQueryRecycleBin(string root, ref QueryInfo info);
 
     internal static bool Send(string path, Func<bool>? stillSame = null)
     {
