@@ -22,7 +22,7 @@ Hardware, driver, device, startup and security information is read from Windows 
 Uninstalling the app (installer, WinGet or deleting the portable folder) removes the program, **not the changes it made to Windows**. Registry values, policies, service start types, power-plan values, hosts-file entries, removed or disabled devices and apps installed through winget stay as they are.
 
 - **Before uninstalling**, restore what you changed from inside TweakHub (each tweak has Undo/Restore; the Policies page can reset policies; driver packages can be added back from their backup).
-- **The installer's uninstaller** removes TweakHub's settings, backups, undo records, logs and the tools it downloaded into its own folders, for the account that runs it. Files you added yourself to `%LOCALAPPDATA%\TweakHub` are kept.
+- **The installer's uninstaller** removes TweakHub's settings, backups, undo records, logs and the tools it downloaded into its own folders, for the account that runs it. Files you added yourself to `%LOCALAPPDATA%\TweakHub` or its `Tools` folder are kept, but anything inside the `Temp` or `Tools\torlnk@*` folders is deleted with them.
 - **Portable copy:** deleting its folder leaves `%LOCALAPPDATA%\TweakHub` (machine records, crash log, downloaded torlink).
 - **Left on the PC in every case:** `%PROGRAMDATA%\TweakHub-DriverBackups` (driver backups, administrators only) and, if you ran Tron, `%PROGRAMDATA%\TweakHub-Tron-*` (administrators only). Delete them yourself once you no longer need to restore anything; this needs an administrator.
 - Tools you installed through `winget` are removed with `winget uninstall` or Settings, Apps.
