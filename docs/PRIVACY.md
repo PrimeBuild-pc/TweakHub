@@ -1,19 +1,19 @@
 # Privacy policy
 
-_Last updated: 2026-12-05_
+_Last updated: 2026-12-23_
 
-TweakHub is a free, open-source (MIT) Windows 11 tuning tool. This policy describes what the program does with your data. The source code is public, so every statement below can be checked.
+TweakHub is a free, open-source (GPL-3.0-only) Windows 11 tuning tool. This policy describes what the program does with your data. The source code is public, so every statement below can be checked.
 
 ## Summary
 
 - TweakHub has **no analytics, no telemetry, no crash reporting and no accounts**.
 - The project does not run any server and receives **no data** from your PC.
-- Everything TweakHub reads or writes stays on your computer, in the program folder (`Data`, portable mode) or `%LOCALAPPDATA%\TweakHub`.
+- Everything TweakHub reads or writes stays on your computer, in the program folder (`Data`, portable mode) or `%APPDATA%\TweakHub` (installed). A few records tied to this PC, such as script history and pending restart checks, are in `%LOCALAPPDATA%\TweakHub`.
 - The only network requests are the ones listed below, and each is started by an action of yours or by the update check of the installer and portable builds.
 
 ## Data stored locally
 
-Settings, tweak backups (original registry values), restore logs, script history, profiles and favourites. Nothing is uploaded. You can delete it by removing the `Data` folder (or `%LOCALAPPDATA%\TweakHub`) after restoring your tweaks.
+Settings, tweak backups (original registry values), restore logs, script history, profiles and favourites. Nothing is uploaded. You can delete it by removing the `Data` folder (or `%APPDATA%\TweakHub`) and `%LOCALAPPDATA%\TweakHub` after restoring your tweaks.
 
 Hardware, driver, device, startup and security information is read from Windows to show it to you in the app. It is not sent anywhere. Reports and CSV/JSON exports are written only where you choose, and you decide whether to share them.
 
@@ -22,7 +22,9 @@ Hardware, driver, device, startup and security information is read from Windows 
 Uninstalling the app (installer, WinGet or deleting the portable folder) removes the program, **not the changes it made to Windows**. Registry values, policies, service start types, power-plan values, hosts-file entries, removed or disabled devices and apps installed through winget stay as they are.
 
 - **Before uninstalling**, restore what you changed from inside TweakHub (each tweak has Undo/Restore; the Policies page can reset policies; driver packages can be added back from their backup).
-- **Left on the PC after uninstall:** `%LOCALAPPDATA%\TweakHub` (settings, backups, undo records, operation log, downloaded tools, crash log), `%PROGRAMDATA%\TweakHub-DriverBackups` (driver backups, administrators only) and, if you ran Tron, `%PROGRAMDATA%\TweakHub-Tron-*` (administrators only). Delete them yourself once you no longer need to restore anything; the two `%PROGRAMDATA%` folders need an administrator.
+- **The installer's uninstaller** removes TweakHub's settings, backups, undo records, logs and the tools it downloaded into its own folders, for the account that runs it. Files you added yourself to `%LOCALAPPDATA%\TweakHub` are kept.
+- **Portable copy:** deleting its folder leaves `%LOCALAPPDATA%\TweakHub` (machine records, crash log, downloaded torlink).
+- **Left on the PC in every case:** `%PROGRAMDATA%\TweakHub-DriverBackups` (driver backups, administrators only) and, if you ran Tron, `%PROGRAMDATA%\TweakHub-Tron-*` (administrators only). Delete them yourself once you no longer need to restore anything; this needs an administrator.
 - Tools you installed through `winget` are removed with `winget uninstall` or Settings, Apps.
 
 ## Network requests

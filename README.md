@@ -1,7 +1,7 @@
 <div align="center">
   <img src="assets/logo.png" alt="TweakHub wrench logo" width="128">
   <h1>TweakHub</h1>
-  <p><strong>Start here when setting up a Windows 11 PC. Find and install specialist tools, use built-in controls, and bring your own scripts in one portable hub.</strong><br>For advanced users and technicians who configure, rebuild and maintain PCs. Free and open source (MIT).</p>
+  <p><strong>Start here when setting up a Windows 11 PC. Find and install specialist tools, use built-in controls, and bring your own scripts in one portable hub.</strong><br>For advanced users and technicians who configure, rebuild and maintain PCs. Free and open source (GPL-3.0).</p>
   <p>
     <a href="https://github.com/PrimeBuild-pc/TweakHub/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/PrimeBuild-pc/TweakHub?style=plastic&amp;logo=git&amp;logoColor=white"></a>
     <a href="https://github.com/PrimeBuild-pc/TweakHub/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/PrimeBuild-pc/TweakHub?style=plastic&amp;logo=github"></a>
@@ -83,7 +83,7 @@ Start with TweakHub when setting up, tuning or maintaining a Windows 11 PC. It b
   <tr>
     <td width="50%" valign="top">
       <h3>⚡ Registry tweaks</h3>
-      Curated Windows 11 tweaks for CPU scheduling, network latency, privacy, telemetry, Windows AI and browser policies (Chrome, Edge, Brave, Firefox), each with a preview, automatic backup, verification and rollback. Includes a Windows Update mode selector and an optional low-latency network preset per adapter.
+      Curated Windows 11 tweaks for CPU scheduling, network latency, privacy, telemetry, Windows AI and browser policies (Chrome, Edge, Brave, Firefox), each with a preview, automatic backup, verification and rollback. Includes a Windows Update mode selector an advertising and suggestions privacy preset, and an optional low-latency network preset per adapter.
     </td>
     <td width="50%" valign="top">
       <h3>🛡️ Security</h3>
@@ -107,7 +107,7 @@ Start with TweakHub when setting up, tuning or maintaining a Windows 11 PC. It b
     </td>
     <td valign="top">
       <h3>🤖 Automation &amp; repair</h3>
-      Playbooks that capture this PC's configuration and apply it again elsewhere, built-in maintenance scripts, a DISM + SFC + CHKDSK repair workflow, a battery health test for laptops and portable PowerShell/CMD scripts with preview, elevation, timeout and cancellation.
+      Playbooks that capture this PC's configuration and apply it again elsewhere, built-in maintenance scripts, disk cleanup, repair that starts from the problem you have, a battery health test for laptops and portable PowerShell/CMD scripts with preview, elevation, timeout and cancellation.
     </td>
   </tr>
   <tr>
@@ -275,9 +275,19 @@ The sidebar **Security** section uses built-in Windows features instead of bundl
 - **Outbound, Policies and services**: an opt-in **Outbound** tab blocks outbound connections with Windows Firewall except Windows essentials and the apps you allow (it reverts after 60 seconds unless you confirm); **Policies** lists policies forced by other tools and resets them with a backup; optional services get individual startup-mode changes that can be restored.
 - **Startup** (sidebar): an Autoruns-style view of everything that starts with Windows (Run keys, startup folders, scheduled tasks, services, drivers, Explorer extensions, Winlogon, IFEO, WMI) with signatures and missing-file badges; entries can be disabled or deleted with a backup and restored, and Windows-critical entries are protected.
 - **Tron** is downloaded, checked against the publisher's SHA-256 list, extracted to an administrator-only folder and launched in separate confirmed steps. It can make irreversible changes, and TweakHub never adds antivirus exclusions.
-- **Tools and resources**: the **OSINT & Security** catalog with section-scoped search and favorites. Sigcheck, privacy.sexy, ungoogled-chromium, TapMap and ffuf install with winget; the other references (WPD, SecurityToolkit, EmailOSINT, Microsoft Safety Scanner, Follow the White Rabbit, Triage, User Scanner, Awesome Privacy, Pi-hole, Big-Ass Data Broker Opt-Out List, F*ck Data Brokers, JustDeleteMe, Personal Security Checklist, Xalgorix and hackingtool) only open the official HTTPS page. No email address is collected or transmitted by TweakHub. mVolt and Sparkle are in the main **External Tools** catalog.
+- **Tools and resources**: the **OSINT & Security** catalog with section-scoped search and favorites. Sigcheck, privacy.sexy, ungoogled-chromium, TapMap and ffuf install with winget; the other references (WPD, SecurityToolkit, EmailOSINT, Microsoft Safety Scanner, Follow the White Rabbit, Triage, User Scanner, Awesome Privacy, Pi-hole, Big-Ass Data Broker Opt-Out List, F*ck Data Brokers, JustDeleteMe, Personal Security Checklist, Xalgorix and hackingtool) only open the official HTTPS page. torlink (needs Node.js 22 or newer) and Wiretap (x64; packet capture needs Npcap) can be installed from their cards when TweakHub is not running as administrator. No email address is collected or transmitted by TweakHub. mVolt and Sparkle are in the main **External Tools** catalog.
 
 Review each card's warnings and upstream documentation before using a tool. In particular, mVolt tuning can damage GPU hardware; optional Sigcheck VirusTotal queries/uploads may disclose hashes or files; Safety Scanner is not resident protection; Triage submissions may become public; ffuf, Xalgorix and hackingtool must only be used against systems you are authorized to test. No third-party code or binaries are bundled or reused: SecurityToolkit and mVolt have unverified reuse licensing, and Sparkle and SCSKiller are GPL-3.0 references only. Sergei Strelec WinPE bundles many third-party tools under their own licenses; verify boot ISO checksums before writing them to USB.
+
+</details>
+
+<details>
+<summary><b>🧹 Cleanup, Repair and Gaming setup</b></summary>
+<br>
+
+- **Cleanup**: one scan shows what can be freed on each drive, and one button removes what you select: temporary files, Windows Update and Delivery Optimization downloads, the Recycle Bin, shader and browser caches (never cookies, history, passwords or extensions), developer caches (NuGet, npm, pnpm, Yarn, pip, Gradle, Cargo, Docker), build folders that git does not track, installers and duplicate files. Installers and duplicates are never preselected and go to the Recycle Bin.
+- **Repair**: choose the problem (games stutter, crashes, a device drops out, a slow PC, broken Windows apps, network, Windows Update, printing, OneDrive or Gaming Services, or a general check). TweakHub checks the PC without changing anything, explains what it found and proposes actions, safest first. Memory and device recordings capture a problem while it happens.
+- **Gaming setup** (Startup page): switches off a short, fixed list of background services, sign-in apps and scheduled tasks. You choose the items in a preview, nothing is uninstalled, and **Restore gaming setup** puts them back.
 
 </details>
 
@@ -290,6 +300,7 @@ The sidebar **Devices & latency** section brings the useful parts of popular lat
 - **Devices**: Plug and Play inventory (working, not present, disabled, problems, buses without children) with notes on devices latency guides often disable, what stops working if you do, and which ones to leave alone (for example HPET and SMBus). Devices can be disabled and re-enabled; everything TweakHub disabled can be re-enabled at once. Inspired by Device-Analyzer v1. **Disable unused** suggests devices this PC does not use and disables the ones you tick; ghost devices show whether they are disconnected and when they were last used before removal.
 - **Interrupts & MSI**: MSI mode, interrupt priority and CPU affinity per PCI device, as in GoInterruptPolicy, written through the registry backup used by Registry Tweaks and restorable per device. The **suggested interrupt layout** gives graphics, USB, network and audio one physical core each outside core 0, chosen from the CPU topology. Changes apply after a restart.
 - **USB & input**: the path from each mouse, keyboard and controller through external hubs to its USB controller (with the controller's MSI state), USB selective suspend in the active plan and per device, a local raw-input mouse polling test with a distribution chart, and a controller test that shows the report rate, median interval, jitter and 99th percentile of Xbox (XInput) and HID pads such as DualShock 4 and DualSense. It measures report timing, not button-to-screen latency. A button opens the external DualShock Tools site for calibration. Inspired by Marius Heier's USB Latency Analyzer and DeepPoll.
+- **System drive, Graphics and Windows apps**: inventories of the Windows drive (CompactOS, free space, TRIM, reserved storage, disk health), the detected graphics adapters, and the packaged apps of your account, with removal of the supported ones; apps staged for new users are listed separately.
 - **Connections**: read-only link diagnostics. The maximum and current PCIe link of the GPU, NVMe drives and PCIe cards (`PCIe x16 4.0 @ x16 4.0`, as in GPU-Z; Radeon cards are read through AMD ADLX from the installed driver), whether each device is wired to the CPU or the chipset, the CPU–chipset uplink with a warning when fast devices behind the chipset add up to more than it carries, and the negotiated speed of every USB port (USB 3 devices running at USB 2, input devices behind hubs, drives sharing one hub). A table of more than 180 AM4, AM5 and Intel 400–800 series motherboards, taken from the manufacturers' manuals and spec pages, explains M.2 and slot wiring and lane sharing. Move a device to another slot or port, then press **Scan** again.
 - **Drivers**: devices with driver problems, an on-demand Windows Update driver search under the current policy, and removal of old driver packages no device uses, with a backup of each package and one-click restore.
 - **Tweak check**: the RepairBadTweaks list (forced boot timers, disabled CPU mitigations, TCP auto-tuning, input queue sizes, csrss priority, MPO, memory manager values, raw mouse throttle, global timer requests, a locked minimum processor state) with explanations; registry repairs keep a backup and can be undone. Win32PrioritySeparation, Prefetch and SysMain stay managed by Registry Tweaks.
