@@ -948,7 +948,7 @@ Mögliche Ursache sind fehlende Berechtigungen oder eine nicht verfügbare Ziela
     <value>Kostenlose Rettungsumgebung auf Basis von Windows 11 mit Tools für Diagnose, Kennwortzurücksetzung, Partitionierung, Sicherung und Datenrettung. Schreiben Sie das ISO mit Rufus oder Ventoy auf USB und prüfen Sie zuerst die Prüfsumme. Öffnet nur die offizielle Website.</value>
   </data>
   <data name="DescriptionSCSKiller" xml:space="preserve">
-    <value>Kompiliert Spiele-Shader vor dem Spielen in den NVIDIA- oder AMD-Treibercache, um Ruckler durch Shader-Kompilierung zu verringern. Treiberupdates leeren den Cache, füllen Sie ihn danach also erneut. GPL-3.0; offizielle Downloads gibt es nur als GitHub-Releases, die hier geöffnet werden.</value>
+    <value>Kompiliert Spiele-Shader vor dem Spielen in den NVIDIA- oder AMD-Treibercache, um Ruckler durch Shader-Kompilierung zu verringern. Treiberupdates leeren den Cache, füllen Sie ihn danach also erneut. GPL-3.0. Der optionale Rekorder legt eine DLL im Spielordner ab: Verwenden Sie ihn nicht bei Spielen mit Anti-Cheat.</value>
   </data>
   <data name="DescriptionOpenBoardView" xml:space="preserve">
     <value>Quelloffener Betrachter für .brd- und andere Boardview-Dateien zur Reparatur von Mainboards und GPUs auf Bauteilebene. Boardview-Dateien stammen von Dritten; öffnen Sie nur Dateien aus vertrauenswürdigen Quellen. Öffnet nur die offizielle Releases-Seite.</value>
@@ -1407,5 +1407,8 @@ Danach haben Sie {2} Sekunden, um zu bestätigen, dass es noch funktioniert. Ohn
   </data>
   <data name="DescriptionRevoUninstaller" xml:space="preserve">
     <value>Programme deinstallieren und ihre Überreste entfernen</value>
+  </data>
+  <data name="DescriptionStuttometer" xml:space="preserve">
+    <value>Zeigt die wahrscheinliche Ursache jedes Rucklers in einem Spiel: Shader-Kompilierung, Grafikspeicher, Treiber, Datenträger oder andere Prozesse, die die CPU belegen. Portabel und quelloffen (GPL-3.0); benötigt Administratorrechte.</value>
   </data>
 </root>

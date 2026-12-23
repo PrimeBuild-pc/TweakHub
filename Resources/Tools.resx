@@ -948,7 +948,7 @@ This may be due to insufficient permissions or the target application not being 
     <value>Free Windows 11 based rescue environment with tools for diagnostics, password reset, partitioning, backup and data recovery. Write the ISO to USB with Rufus or Ventoy and verify its checksum first. Opens only the official site.</value>
   </data>
   <data name="DescriptionSCSKiller" xml:space="preserve">
-    <value>Precompiles game shaders into the NVIDIA or AMD driver cache before you play to reduce shader compilation stutter. Driver updates clear the cache, so warm it again afterwards. GPL-3.0; official downloads are only the GitHub releases, which this opens.</value>
+    <value>Precompiles game shaders into the NVIDIA or AMD driver cache before you play to reduce shader compilation stutter. Driver updates clear the cache, so warm it again afterwards. GPL-3.0. The optional recorder adds a DLL to the game folder: do not use it in games with anti-cheat.</value>
   </data>
   <data name="DescriptionOpenBoardView" xml:space="preserve">
     <value>Open-source viewer for .brd and other boardview files used in motherboard and GPU component-level repair. Boardview files come from third parties; open only files from sources you trust. Opens only the official releases page.</value>
@@ -1407,5 +1407,8 @@ You then have {2} seconds to confirm that it still works. Without confirmation T
   </data>
   <data name="DescriptionRevoUninstaller" xml:space="preserve">
     <value>Uninstall programs and remove what they leave behind</value>
+  </data>
+  <data name="DescriptionStuttometer" xml:space="preserve">
+    <value>Shows the likely cause of each stutter in a game: shader compilation, video memory, drivers, disk or other processes taking the CPU. Portable and open source (GPL-3.0); needs administrator rights.</value>
   </data>
 </root>

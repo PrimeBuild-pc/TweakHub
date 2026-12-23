@@ -948,7 +948,7 @@ Może to być spowodowane niewystarczającymi uprawnieniami lub niedostępności
     <value>Bezpłatne środowisko ratunkowe oparte na systemie Windows 11 z narzędziami do diagnostyki, resetowania hasła, partycjonowania, tworzenia kopii zapasowych i odzyskiwania danych. Zapisz ISO na USB za pomocą Rufusa lub Ventoy'a i najpierw sprawdź jego sumę kontrolną. Otwiera tylko oficjalną stronę.</value>
   </data>
   <data name="DescriptionSCSKiller" xml:space="preserve">
-    <value>Wstępnie kompiluje shadery gier do pamięci podręcznej sterownika NVIDIA lub AMD, aby ograniczyć zacięcia podczas kompilowania shaderów. Aktualizacje sterowników czyszczą pamięć podręczną, więc później ponownie wypełnij ją shaderami. GPL-3.0; oficjalne pliki do pobrania znajdują się wyłącznie w wydaniach GitHub, które otwiera ta opcja.</value>
+    <value>Wstępnie kompiluje shadery gier do pamięci podręcznej sterownika NVIDIA lub AMD, aby ograniczyć zacięcia podczas kompilowania shaderów. Aktualizacje sterowników czyszczą pamięć podręczną, więc później ponownie wypełnij ją shaderami. GPL-3.0. Opcjonalny rejestrator dodaje plik DLL do folderu gry: nie używaj go w grach z systemem antycheat.</value>
   </data>
   <data name="DescriptionOpenBoardView" xml:space="preserve">
     <value>Przeglądarka typu open source dla plików .brd i innych plików boardview używanych do naprawy na poziomie komponentów płyty głównej i procesora graficznego. Pliki Boardview pochodzą od stron trzecich; otwieraj tylko pliki z zaufanych źródeł. Otwiera tylko stronę oficjalnych wydań.</value>
@@ -1407,5 +1407,8 @@ Następnie masz {2} s na potwierdzenie, że nadal działa. Bez potwierdzenia Twe
   </data>
   <data name="DescriptionRevoUninstaller" xml:space="preserve">
     <value>Odinstalowuje programy i usuwa pozostałości po nich</value>
+  </data>
+  <data name="DescriptionStuttometer" xml:space="preserve">
+    <value>Pokazuje prawdopodobną przyczynę każdego zacięcia w grze: kompilację shaderów, pamięć karty graficznej, sterowniki, dysk lub inne procesy zajmujące procesor. Przenośny i otwartoźródłowy (GPL-3.0); wymaga uprawnień administratora.</value>
   </data>
 </root>

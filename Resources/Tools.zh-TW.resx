@@ -948,7 +948,7 @@
     <value>基於 Windows 11 的免費救援環境，提供診斷、密碼重設、分區、備份和資料恢復工具。請先驗證 ISO 驗證和，再用 Rufus 或 Ventoy 寫入 USB 隨身碟。僅開啟官方網站。</value>
   </data>
   <data name="DescriptionSCSKiller" xml:space="preserve">
-    <value>在遊戲前將著色器預編譯到 NVIDIA 或 AMD 驅動快取中，以減少著色器編譯造成的卡頓。驅動更新會清空快取，之後請重新預熱。GPL-3.0；官方下載僅為 GitHub 發佈頁，此處即開啟該頁面。</value>
+    <value>在遊戲前將著色器預編譯到 NVIDIA 或 AMD 驅動快取中，以減少著色器編譯造成的卡頓。驅動更新會清空快取，之後請重新預熱。GPL-3.0。選用的錄製器會在遊戲資料夾中加入 DLL：請勿在具有反作弊的遊戲中使用。</value>
   </data>
   <data name="DescriptionOpenBoardView" xml:space="preserve">
     <value>開源檢視器，用於主板和 GPU 元件級維修中使用的 .brd 等 boardview 檔案。boardview 檔案來自第三方，請只開啟可信來源的檔案。僅開啟官方發佈頁面。</value>
@@ -1407,5 +1407,8 @@ TweakHub 會下載不修補 Windows 的版本，檢查其 SHA-256 並載入一�
   </data>
   <data name="DescriptionRevoUninstaller" xml:space="preserve">
     <value>解除安裝程式並移除其殘留項目</value>
+  </data>
+  <data name="DescriptionStuttometer" xml:space="preserve">
+    <value>顯示遊戲中每次卡頓的可能原因：著色器編譯、顯示記憶體、驅動程式、磁碟或佔用 CPU 的其他處理程序。免安裝的開源工具（GPL-3.0）；需要系統管理員權限。</value>
   </data>
 </root>

@@ -948,7 +948,7 @@
     <value>診断、パスワード リセット、パーティション操作、バックアップ、データ復旧のツールを備えた、Windows 11 ベースの無料レスキュー環境。Rufus または Ventoy で ISO を USB に書き込み、事前にチェックサムを確認してください。公式サイトのみを開きます。</value>
   </data>
   <data name="DescriptionSCSKiller" xml:space="preserve">
-    <value>プレイ前にゲームのシェーダーを NVIDIA または AMD ドライバーのキャッシュへ事前コンパイルし、シェーダー コンパイルによるカクつきを減らします。ドライバー更新でキャッシュが消えるため、その後に再度実行してください。GPL-3.0。公式ダウンロードは GitHub のリリースのみで、そのページを開きます。</value>
+    <value>プレイ前にゲームのシェーダーを NVIDIA または AMD ドライバーのキャッシュへ事前コンパイルし、シェーダー コンパイルによるカクつきを減らします。ドライバー更新でキャッシュが消えるため、その後に再度実行してください。GPL-3.0。オプションのレコーダーはゲームのフォルダーに DLL を追加します。アンチチート搭載ゲームでは使用しないでください。</value>
   </data>
   <data name="DescriptionOpenBoardView" xml:space="preserve">
     <value>マザーボードや GPU の部品レベル修理で使う .brd などのボードビュー ファイルを表示するオープンソース ビューアー。ボードビュー ファイルは第三者が提供するものなので、信頼できる入手元のファイルのみを開いてください。公式リリース ページのみを開きます。</value>
@@ -1407,5 +1407,8 @@ TweakHub は Windows を改変しない版をダウンロードし、SHA-256 を
   </data>
   <data name="DescriptionRevoUninstaller" xml:space="preserve">
     <value>プログラムをアンインストールし、残ったデータを削除します</value>
+  </data>
+  <data name="DescriptionStuttometer" xml:space="preserve">
+    <value>ゲームのカクつきごとに、考えられる原因（シェーダーのコンパイル、ビデオメモリ、ドライバー、ディスク、CPU を占有する他のプロセス）を表示します。インストール不要のオープンソース（GPL-3.0）。管理者権限が必要です。</value>
   </data>
 </root>
