@@ -385,7 +385,10 @@ public partial class CleanupPage : Page
             tools.ShowTool((string)((Button)sender).Content);
     }
 
-    internal static string Bytes(long bytes) => bytes switch
+    // Left-to-right marks keep "1.5 GB" from turning into "GB 1.5" in right-to-left languages.
+    internal static string Bytes(long bytes) => L.Culture.TextInfo.IsRightToLeft ? "\u200E" + Size(bytes) + "\u200E" : Size(bytes);
+
+    private static string Size(long bytes) => bytes switch
     {
         >= 1L << 30 => (bytes / (double)(1L << 30)).ToString("N1", L.Culture) + " GB",
         >= 1L << 20 => (bytes / (double)(1L << 20)).ToString("N1", L.Culture) + " MB",
