@@ -208,6 +208,61 @@ public class UnusedDevicePlannerTests
         });
     }
 
+    // Seen on an HP EliteBook (Core Ultra 200V): the audio hangs below Intel Smart Sound, not HDAUDIO.
+    [TestCase(@"INTELAUDIO\FUNC_01&VEN_10EC&DEV_0245\1", "Integrated")]
+    [TestCase(@"INTELAUDIO\FUNC_01&VEN_8086&DEV_2820\1", "HDMI/DP")]
+    [TestCase(@"INTELAUDIO\CTLR_DEV_A828&LINKTYPE_02&DEVTYPE_00&VEN_8086&DEV_AE20\1", "Integrated")]
+    [TestCase(@"INTELAUDIO\CTLR_DEV_A828&LINKTYPE_03&DEVTYPE_00&VEN_8086&DEV_AE30\1", "Bluetooth")]
+    [TestCase(@"INTELAUDIO\CTLR_DEV_A828&LINKTYPE_06&DEVTYPE_06&VEN_8086&DEV_AE50\1", "USB")]
+    [TestCase(@"INTELAUDIO\CTLR_DEV_A828&LINKTYPE_09&DEVTYPE_00&VEN_8086\1", "")]
+    public void TheBusLabelReadsIntelSmartSound(string function, string expected)
+    {
+        const string dsp = @"INTELAUDIO\DSP_CTLR_DEV_A828&VEN_8086&DEV_0222\1", bus = @"PCI\VEN_8086&DEV_A828\1";
+        PnpDeviceInfo[] devices = [D(bus, "Bus"), D(dsp, "OED", parent: bus), D(function, "Audio", "MEDIA", dsp), Endpoint("{sst}", function)];
+        Assert.That(UnusedDevicePlanner.BusLabel("{sst}", devices), Is.EqualTo(expected == "Integrated" ? L.Get("Devices:BusIntegrated") : expected));
+    }
+
+    // Windows keeps old adapters ("Wi-Fi 2") with the PnP id of the card that is really there.
+    [Test]
+    public void AnAbsentCopyOfAnAdapterDoesNotMakeTheCardDisconnected()
+    {
+        var context = DeviceService.ParseUsageContext("""
+            {"RemoteDesktopOff":true,"DialUpEntries":0,"Nics":[
+              {"Id":"PCI\\WIFI","Name":"Wi-Fi","Connected":false,"Wireless":true,"Speed":0},
+              {"Id":"pci\\wifi","Name":"Wi-Fi","Connected":true,"Wireless":true,"Speed":432000000},
+              {"Id":"PCI\\WIFI","Name":"Wi-Fi","Connected":false,"Wireless":true,"Speed":0},
+              {"Id":"PCI\\MODEM","Name":"5G","Connected":false,"Speed":0},
+              {"Id":"PCI\\MODEM","Name":"5G","Connected":false,"Speed":0,"Bound":true}]}
+            """);
+        Assert.Multiple(() =>
+        {
+            Assert.That(context.DisconnectedNics, Is.EquivalentTo(new[] { @"PCI\MODEM" }));
+            Assert.That(context.Nics, Has.Count.EqualTo(2));
+            Assert.That(context.BoundNics, Is.EquivalentTo(new[] { @"PCI\MODEM" }), "a bridge on any copy still protects the card");
+            Assert.That(context.BestNic?.Speed, Is.EqualTo(432000000));
+            Assert.That(DeviceService.UnusedReason(D(@"PCI\WIFI", "Wi-Fi", "Net"), context), Is.Null);
+        });
+    }
+
+    [Test]
+    public void WirelessCardsAndModemsGetTheirOwnCaution()
+    {
+        var context = DeviceService.ParseUsageContext("""
+            {"RemoteDesktopOff":true,"DialUpEntries":0,"Nics":[
+              {"Id":"PCI\\ETH","Name":"Ethernet","Connected":true,"Speed":1000000000},
+              {"Id":"PCI\\WIFI","Name":"Wi-Fi","Connected":false,"Wireless":true,"Speed":0},
+              {"Id":"PCI\\MODEM","Name":"5G","Connected":false,"Cellular":true,"Speed":0}]}
+            """);
+        PnpDeviceInfo[] devices = [D(@"PCI\WIFI", "Wi-Fi", "Net"), D(@"PCI\MODEM", "5G", "Net")];
+        var plan = UnusedDevicePlanner.Plan(devices, context, DevicePreset.Gaming, null, Realtek);
+        Assert.Multiple(() =>
+        {
+            Assert.That(Find(plan, @"PCI\WIFI"), Has.Property("Decision").EqualTo(PlanDecision.Recommended).And.Property("CautionKey").EqualTo("Devices:CautionWireless"));
+            // A modem is the way online when Wi-Fi is missing: the user decides.
+            Assert.That(Find(plan, @"PCI\MODEM"), Has.Property("Decision").EqualTo(PlanDecision.Review).And.Property("CautionKey").EqualTo("Devices:CautionWireless"));
+        });
+    }
+
     private static readonly (string Id, string Name)[] Requested = [("A", "Alpha"), ("B", "Beta"), ("C", "Gamma"), ("D", "Delta"), ("E", "Epsilon")];
 
     [Test]
