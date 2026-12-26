@@ -104,6 +104,39 @@ public class GamingProfileServiceTests
         Assert.That(Plan([task]).Single(item => item.Key == "ChromePehDaily").Reason, Is.EqualTo("Unverified"));
     }
 
+    private const string TaskNamespace = "http://schemas.microsoft.com/windows/2004/02/mit/task";
+    private const string NoTriggers = $"<Triggers xmlns=\"{TaskNamespace}\" />";
+    private const string FeedbackDownload = $"<Triggers xmlns=\"{TaskNamespace}\"><WnfStateChangeTrigger><StateName>7518BEA3390B8A41</StateName></WnfStateChangeTrigger></Triggers>";
+    private const string OtherState = $"<Triggers xmlns=\"{TaskNamespace}\"><WnfStateChangeTrigger><StateName>7518BEA3390B8A42</StateName></WnfStateChangeTrigger></Triggers>";
+    private const string DownloadAndBoot = $"<Triggers xmlns=\"{TaskNamespace}\"><WnfStateChangeTrigger><StateName>7518BEA3390B8A41</StateName></WnfStateChangeTrigger><BootTrigger /></Triggers>";
+
+    // The trigger texts were read from Windows 11 build 26200.
+    [TestCase("DmClient", "", NoTriggers, true)]
+    [TestCase("DmClientOnScenarioDownload", "Other", FeedbackDownload, true)]
+    [TestCase("DmClient", "Other", FeedbackDownload, false)]
+    [TestCase("DmClient", "", "", false)]
+    [TestCase("DmClientOnScenarioDownload", "", NoTriggers, false)]
+    [TestCase("DmClientOnScenarioDownload", "Other", OtherState, false)]
+    [TestCase("DmClientOnScenarioDownload", "Other, Boot", DownloadAndBoot, false)]
+    public void PlanAcceptsOnlyTheExactFeedbackTaskTriggers(string name, string trigger, string definition, bool eligible)
+    {
+        var task = Task_(@"\Microsoft\Windows\Feedback\Siuf\", name, "dmclient.exe", "Microsoft Windows", "S-1-5-18")
+            with { Trigger = trigger, TaskDefinition = definition };
+
+        var item = Plan([task]).Single(item => item.Catalog.Kind == GamingItemKind.Task);
+
+        Assert.That((item.Preset, item.Reason), Is.EqualTo(eligible ? ((GamingOutcome?)null, "") : (GamingOutcome.Skipped, "Unverified")));
+    }
+
+    [Test]
+    public void AnotherTaskWithoutTriggersStaysUnverified()
+    {
+        var task = Task_(@"\GoogleUserPEH\", "RunPlatformExperienceHelper_Daily", "platform_experience_helper.exe", "Google LLC")
+            with { Trigger = "", TaskDefinition = NoTriggers };
+
+        Assert.That(Plan([task]).Single(item => item.Key == "ChromePehDaily").Reason, Is.EqualTo("Unverified"));
+    }
+
     [Test]
     public void PlanSkipsDisabledMissingAndManagedServices()
     {
