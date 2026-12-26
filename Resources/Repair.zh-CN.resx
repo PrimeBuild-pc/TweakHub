@@ -98,6 +98,8 @@
   <data name="Check_FreeSpace" xml:space="preserve"><value>系统盘可用空间</value></data>
   <data name="Check_NetworkLink" xml:space="preserve"><value>网络连接</value></data>
   <data name="Check_NetworkDns" xml:space="preserve"><value>域名解析 (DNS)</value></data>
+  <data name="Check_NetworkServices" xml:space="preserve"><value>Windows 网络服务</value></data>
+  <data name="Check_NetworkAdapters" xml:space="preserve"><value>网络适配器设置</value></data>
   <data name="Check_UpdateHistory" xml:space="preserve"><value>失败的更新</value></data>
   <data name="Check_Services" xml:space="preserve"><value>已禁用的 Windows 服务</value></data>
   <data name="Find_BlueScreens" xml:space="preserve"><value>Windows 在最近 {1} 天内记录了 {0} 次蓝屏。记录中没有说明原因。</value></data>
@@ -131,6 +133,12 @@
   <data name="Find_NoNetworkLink" xml:space="preserve"><value>网络适配器已连接。</value></data>
   <data name="Find_NetworkDns" xml:space="preserve"><value>已连接，但无法解析测试域名。原因可能是 DNS 服务器、路由器或过滤软件。</value></data>
   <data name="Find_NoNetworkDns" xml:space="preserve"><value>测试域名解析正常。</value></data>
+  <data name="Find_NetworkServices" xml:space="preserve"><value>网络所需的服务已被禁用：{0}。可能是某项调整或其他工具将其关闭。</value></data>
+  <data name="Find_NetworkServicesLocked" xml:space="preserve"><value>Windows 无法更改这些网络服务的设置：{0}。其他工具锁定了它们的注册表项，因此常规的网络重置和 Windows 更新都无法修复。</value></data>
+  <data name="Find_NetworkServicesOptional" xml:space="preserve"><value>可选的网络服务已被禁用：{0}。没有它们网络仍可工作，但可能缺少 Wi-Fi、网络映射、数据使用量或数据包捕获功能。这可能是有意为之。</value></data>
+  <data name="Find_NoNetworkServices" xml:space="preserve"><value>网络服务已启用，Windows 可以管理它们。</value></data>
+  <data name="Find_NetworkAdapters" xml:space="preserve"><value>Windows 尚未完成 {0} 个网络适配器的设置（代码 56）。这可能是暂时的：请先重启。如果仍然存在，请检查上面的网络服务，删除旧的 VPN 或网络过滤程序，然后在 Windows 设置中使用“网络重置”。</value></data>
+  <data name="Find_NoNetworkAdapters" xml:space="preserve"><value>没有网络适配器卡在设置阶段（代码 56）。</value></data>
   <data name="Find_Services" xml:space="preserve"><value>所需服务已被禁用：{0}。可能是某项优化或其他工具关闭了它们。</value></data>
   <data name="Find_NoServices" xml:space="preserve"><value>相关的 Windows 服务未被禁用。</value></data>
   <data name="WhatToDo" xml:space="preserve"><value>可以做什么</value></data>
@@ -144,6 +152,7 @@
   <data name="Undo_NothingChanges" xml:space="preserve"><value>本身不做任何更改</value></data>
   <data name="Undo_Partly" xml:space="preserve"><value>仅部分可撤销</value></data>
   <data name="Undo_No" xml:space="preserve"><value>无法撤销</value></data>
+  <data name="Undo_Saved" xml:space="preserve"><value>可从“自动化脚本”中撤销</value></data>
   <data name="Open" xml:space="preserve"><value>打开</value></data>
   <data name="ShowRecording" xml:space="preserve"><value>显示记录功能</value></data>
   <data name="Run" xml:space="preserve"><value>运行…</value></data>

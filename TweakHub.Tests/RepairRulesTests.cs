@@ -20,7 +20,7 @@ public class RepairRulesTests
         System = Channel(), Application = Channel(), Updates = Channel(),
         Disks = [Disk()], Devices = [], Memory = new PoolCounters(300, 500, 8000, 10000, 32000),
         PendingRestart = [], SystemDrive = new(200 * GiB, 500 * GiB), Network = new(true, true, true),
-        DisabledServices = [], Dumps = 0
+        DisabledServices = [], NetworkServices = [new("Dhcp", 2, false)], Dumps = 0
     };
 
     private static RepairFinding Finding(RepairFacts facts, RepairCheck check, RepairSymptom symptom = RepairSymptom.General) =>
@@ -130,6 +130,34 @@ public class RepairRulesTests
     }
 
     [Test]
+    public void NetworkServicesAreJudgedByWhatTheyBreak()
+    {
+        RepairFinding Judge(params NetworkServiceState[] services) => Finding(Healthy with { NetworkServices = services }, RepairCheck.NetworkServices);
+        Assert.Multiple(() =>
+        {
+            Assert.That(Judge(new NetworkServiceState("Dhcp", 4, false)).Key, Is.EqualTo("NetworkServices"));
+            Assert.That(Judge(new NetworkServiceState("Dhcp", 4, false)).State, Is.EqualTo(FindingState.Confirmed));
+            Assert.That(Judge(new NetworkServiceState("lltdio", 4, false)).State, Is.EqualTo(FindingState.Suspected), "turning discovery off can be a choice");
+            Assert.That(Judge(new NetworkServiceState("lltdio", 2, true)).Key, Is.EqualTo("NetworkServicesLocked"), "a locked key never is");
+            Assert.That(Judge(new NetworkServiceState("Dhcp", 3, false)).State, Is.EqualTo(FindingState.NoIssue), "a different start type still works");
+            Assert.That(Judge().State, Is.EqualTo(FindingState.NotChecked), "no service at all was not read");
+        });
+    }
+
+    [Test]
+    public void NetworkRepairComesBeforeTheResetAndOnlyWhenSomethingPointsToIt()
+    {
+        string[] Scripts(RepairFacts facts) => RepairRules.Actions(RepairSymptom.Network, RepairRules.Evaluate(RepairSymptom.Network, facts))
+            .Where(action => action.Kind == RepairActionKind.Script).Select(action => $"{action.Id}:{action.Supported}").ToArray();
+        Assert.Multiple(() =>
+        {
+            Assert.That(Scripts(Healthy), Is.EqualTo(new[] { "network-reset:False" }));
+            Assert.That(Scripts(Healthy with { NetworkServices = [new("NetSetupSvc", 4, true)] }), Is.EqualTo(new[] { "network-services-repair:True", "network-reset:False" }));
+            Assert.That(Scripts(Healthy with { Devices = [new("Ethernet", 56, "PCI\\X")] }), Is.EqualTo(new[] { "network-reset:False" }), "code 56 alone does not say that a service is the reason");
+        });
+    }
+
+    [Test]
     public void ScriptsExistAndComeAfterTheReadOnlySteps()
     {
         foreach (var symptom in Enum.GetValues<RepairSymptom>())
@@ -156,7 +184,8 @@ public class RepairRulesTests
         var bad = Healthy with
         {
             System = Channel(Event("EventBugcheck"), Event("EventShutdown"), Event("EventHardware"), Event("EventDisplay"), Event("EventDisk")),
-            Updates = Channel(Event("EventUpdate")), Devices = [new("Pad", 43, "USB\\X")], PendingRestart = ["x"],
+            Updates = Channel(Event("EventUpdate")), Devices = [new("Pad", 43, "USB\\X"), new("Ethernet", 56, "PCI\\X")], PendingRestart = ["x"],
+            NetworkServices = [new("Dhcp", 4, false)],
             Network = new(false, null, null), DisabledServices = ["Spooler"], SystemDrive = new(1, 500 * GiB),
             Application = Channel(Event("a"), Event("a"), Event("a"))
         };
@@ -176,7 +205,7 @@ public class RepairRulesTests
         keys.AddRange(Enum.GetNames<RepairCheck>().Select(name => $"Check_{name}"));
         keys.AddRange(Enum.GetNames<FindingState>().Select(name => $"State_{name}"));
         keys.AddRange(Enum.GetNames<RepairUndo>().Select(name => $"Undo_{name}"));
-        keys.AddRange(new[] { "LogTruncated", "MemoryFull", "PoolLarge", "DiskUnhealthy", "NoDisksNoCounters" }.Select(name => $"Find_{name}"));
+        keys.AddRange(new[] { "LogTruncated", "MemoryFull", "PoolLarge", "DiskUnhealthy", "NoDisksNoCounters", "NetworkServicesLocked", "NetworkServicesOptional" }.Select(name => $"Find_{name}"));
         Assert.That(keys.Distinct().Where(key => L.Get($"Repair:{key}").Contains(key)), Is.Empty);
     }
 }

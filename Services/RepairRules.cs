@@ -2,7 +2,7 @@ namespace TweakHub.Services;
 
 internal enum RepairSymptom { Games, Crashes, Dropouts, Slow, Broken, Network, Update, Features, General }
 
-internal enum RepairCheck { BlueScreens, Shutdowns, Hardware, Display, AppCrashes, Disks, Devices, Memory, PendingRestart, FreeSpace, NetworkLink, NetworkDns, UpdateHistory, Services }
+internal enum RepairCheck { BlueScreens, Shutdowns, Hardware, Display, AppCrashes, Disks, Devices, Memory, PendingRestart, FreeSpace, NetworkLink, NetworkDns, NetworkServices, NetworkAdapters, UpdateHistory, Services }
 
 internal enum FindingState { NoIssue, Suspected, Confirmed, NotChecked }
 
@@ -19,6 +19,7 @@ internal sealed record RepairFacts
     public DriveSpace? SystemDrive { get; init; }
     public NetworkState? Network { get; init; }
     public string[]? DisabledServices { get; init; }
+    public NetworkServiceState[]? NetworkServices { get; init; }
     public int? Dumps { get; init; }
 }
 
@@ -31,7 +32,7 @@ internal sealed record RepairFinding(RepairCheck Check, FindingState State, stri
     string[] Evidence, int Count = 0, DateTimeOffset? Last = null);
 
 internal enum RepairActionKind { Advice, Section, Recording, Restart, Script }
-internal enum RepairUndo { NothingChanges, Partly, No }
+internal enum RepairUndo { NothingChanges, Partly, No, Saved }
 
 /// <summary>Supported: a finding points to it. Otherwise it is offered as an attempt, never as the fix.</summary>
 internal sealed record RepairAction(string Id, RepairActionKind Kind, bool Supported,
@@ -51,7 +52,7 @@ internal static class RepairRules
         RepairSymptom.Dropouts => [RepairCheck.Devices, RepairCheck.Hardware, RepairCheck.PendingRestart],
         RepairSymptom.Slow => [RepairCheck.Memory, RepairCheck.Disks, RepairCheck.FreeSpace, RepairCheck.PendingRestart],
         RepairSymptom.Broken => [RepairCheck.Disks, RepairCheck.AppCrashes, RepairCheck.Shutdowns, RepairCheck.FreeSpace, RepairCheck.PendingRestart],
-        RepairSymptom.Network => [RepairCheck.NetworkLink, RepairCheck.NetworkDns, RepairCheck.Devices, RepairCheck.PendingRestart],
+        RepairSymptom.Network => [RepairCheck.NetworkLink, RepairCheck.NetworkDns, RepairCheck.NetworkServices, RepairCheck.NetworkAdapters, RepairCheck.Devices, RepairCheck.PendingRestart],
         RepairSymptom.Update => [RepairCheck.UpdateHistory, RepairCheck.Services, RepairCheck.PendingRestart, RepairCheck.FreeSpace, RepairCheck.Disks],
         RepairSymptom.Features => [RepairCheck.Services, RepairCheck.PendingRestart, RepairCheck.FreeSpace],
         _ => Enum.GetValues<RepairCheck>()
@@ -96,6 +97,15 @@ internal static class RepairRules
             { Connected: true, NameResolves: false } => new(check, FindingState.Suspected, "NetworkDns", [], ["dns.msftncsi.com"]),
             { Connected: true, NameResolves: true } => Fine(check, "NetworkDns", ["dns.msftncsi.com"]),
             _ => NotChecked(check)
+        },
+        RepairCheck.NetworkServices => JudgeNetworkServices(facts.NetworkServices),
+        RepairCheck.NetworkAdapters => facts.Devices switch
+        {
+            null => NotChecked(check),
+            // Windows sets up network adapters through NetSetupSvc; code 56 is that step not finishing. It can also be brief.
+            var devices when devices.Where(device => device.Code == TweakHub.Services.NetworkServices.NetSetupProblem).ToArray() is { Length: > 0 } stuck =>
+                new(check, FindingState.Confirmed, "NetworkAdapters", [stuck.Length], stuck.Select(device => $"{device.Name} · code {device.Code} · {device.Id}").ToArray(), stuck.Length),
+            _ => Fine(check, "NetworkAdapters")
         },
         RepairCheck.UpdateHistory => Events(check, facts.Updates, "EventUpdate", FindingState.Suspected, []),
         RepairCheck.Services => Services(symptom, facts.DisabledServices),
@@ -203,6 +213,22 @@ internal static class RepairRules
             : new(check, FindingState.Confirmed, "Services", [string.Join(", ", found)], found, found.Length);
     }
 
+    private static RepairFinding JudgeNetworkServices(NetworkServiceState[]? services)
+    {
+        const RepairCheck check = RepairCheck.NetworkServices;
+        // No key at all means the list could not be read, not that Windows has no network.
+        if (services is null or { Length: 0 }) return NotChecked(check);
+        var bad = services.Where(service => service.Disabled || service.Locked).ToArray();
+        if (bad.Length == 0) return Fine(check, "NetworkServices");
+        var names = string.Join(", ", bad.Select(service => service.Name));
+        var evidence = bad.Select(service => $"{service.Name} · start {service.Start?.ToString() ?? "?"}" + (service.Locked ? " · registry key locked (Deny)" : "")).ToArray();
+        // A locked key is never a normal setting. Turning off only discovery, capture or Wi-Fi can be somebody's choice.
+        if (bad.Any(service => service.Locked)) return new(check, FindingState.Confirmed, "NetworkServicesLocked", [names], evidence, bad.Length);
+        return bad.Any(service => TweakHub.Services.NetworkServices.IsCore(service.Name))
+            ? new(check, FindingState.Confirmed, "NetworkServices", [names], evidence, bad.Length)
+            : new(check, FindingState.Suspected, "NetworkServicesOptional", [names], evidence, bad.Length);
+    }
+
     internal static (RepairCheck Check, FindingState Before, FindingState After)[] Changes(RepairFinding[] before, RepairFinding[] after) =>
         after.Join(before, now => now.Check, old => old.Check, (now, old) => (now.Check, old.State, now.State))
             .Where(change => change.Item2 != change.Item3).ToArray();
@@ -244,6 +270,8 @@ internal static class RepairRules
         if (Is(RepairSymptom.Update))
             Script("windows-update-reset", Found(RepairCheck.UpdateHistory), restart: true, RepairUndo.Partly);
         if (Is(RepairSymptom.Broken, RepairSymptom.Crashes, RepairSymptom.Update)) Script("dism-sfc-chkdsk", Found(RepairCheck.Disks) && !unhealthy);
+        // Before the reset: Windows cannot rewrite keys that are still locked.
+        if (Found(RepairCheck.NetworkServices)) Script("network-services-repair", true, restart: true, RepairUndo.Saved);
         if (Is(RepairSymptom.Network)) Script("network-reset", Found(RepairCheck.NetworkDns), restart: true);
         // A general check has no symptom to justify an attempt: keep what the findings point to, plus the recordings.
         if (symptom == RepairSymptom.General)

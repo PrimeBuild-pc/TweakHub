@@ -198,6 +198,8 @@
   <data name="Check_NetworkDns" xml:space="preserve">
     <value>Névfeloldás (DNS)</value>
   </data>
+  <data name="Check_NetworkServices" xml:space="preserve"><value>Windows hálózati szolgáltatások</value></data>
+  <data name="Check_NetworkAdapters" xml:space="preserve"><value>Hálózati adapterek beállítása</value></data>
   <data name="Check_UpdateHistory" xml:space="preserve">
     <value>Sikertelen frissítések</value>
   </data>
@@ -297,6 +299,12 @@
   <data name="Find_NoNetworkDns" xml:space="preserve">
     <value>A próbanév helyesen feloldódott.</value>
   </data>
+  <data name="Find_NetworkServices" xml:space="preserve"><value>A hálózathoz szükséges szolgáltatások le vannak tiltva: {0}. Egy finomhangolás vagy más eszköz kapcsolhatta ki őket.</value></data>
+  <data name="Find_NetworkServicesLocked" xml:space="preserve"><value>A Windows nem tudja módosítani ezeknek a hálózati szolgáltatásoknak a beállításait: {0}. Egy másik eszköz zárolta a beállításkulcsaikat, ezért a szokásos hálózat-alaphelyzetbeállítás és a Windows Update nem tudja kijavítani őket.</value></data>
+  <data name="Find_NetworkServicesOptional" xml:space="preserve"><value>Választható hálózati szolgáltatások le vannak tiltva: {0}. A hálózat nélkülük is működhet, de hiányozhat a Wi-Fi, a hálózati térkép, az adathasználat vagy a csomagrögzítés. Lehet, hogy szándékos.</value></data>
+  <data name="Find_NoNetworkServices" xml:space="preserve"><value>A hálózati szolgáltatások engedélyezve vannak, és a Windows kezelni tudja őket.</value></data>
+  <data name="Find_NetworkAdapters" xml:space="preserve"><value>A Windows nem fejezte be {0} hálózati adapter beállítását (56-os kód). Lehet, hogy átmeneti: először indítsa újra a gépet. Ha megmarad, ellenőrizze a fenti hálózati szolgáltatásokat, távolítsa el a régi VPN- vagy hálózatszűrő programokat, majd használja a Hálózat alaphelyzetbe állítása funkciót a Windows Gépházban.</value></data>
+  <data name="Find_NoNetworkAdapters" xml:space="preserve"><value>Egyetlen hálózati adapter sem akadt el a beállításnál (56-os kód).</value></data>
   <data name="Find_Services" xml:space="preserve">
     <value>Az itt szükséges szolgáltatások le vannak tiltva: {0}. Lehet, hogy egy finomhangolás vagy más eszköz kapcsolta ki őket.</value>
   </data>
@@ -336,6 +344,7 @@
   <data name="Undo_No" xml:space="preserve">
     <value>Nem vonható vissza</value>
   </data>
+  <data name="Undo_Saved" xml:space="preserve"><value>Az Automatizált szkriptek között visszavonható</value></data>
   <data name="Open" xml:space="preserve">
     <value>Megnyitás</value>
   </data>

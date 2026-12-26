@@ -347,7 +347,7 @@ public class AutomatedScriptsPageTests
         foreach (var id in new[]
         {
             "ctt-winutil", "gaming-runtimes", "dotnet-developer-setup", "change-local-password",
-            "dism-sfc-chkdsk", "component-cleanup", "network-reset", "windows-update-reset",
+            "dism-sfc-chkdsk", "component-cleanup", "network-reset", "network-services-repair", "network-services-undo", "windows-update-reset",
             "winget", "microsoft-store-repair", "gaming-services-repair", "print-spooler-repair",
             "onedrive-repair", "wsl-setup", "empty-standby-list", "remove-windows-ai",
             "adobe-hosts-block", "adobe-hosts-unblock", "battery-health"

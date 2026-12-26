@@ -198,6 +198,8 @@
   <data name="Check_NetworkDns" xml:space="preserve">
     <value>Ad çözümleme (DNS)</value>
   </data>
+  <data name="Check_NetworkServices" xml:space="preserve"><value>Windows ağ hizmetleri</value></data>
+  <data name="Check_NetworkAdapters" xml:space="preserve"><value>Ağ bağdaştırıcısı kurulumu</value></data>
   <data name="Check_UpdateHistory" xml:space="preserve">
     <value>Başarısız güncelleştirmeler</value>
   </data>
@@ -297,6 +299,12 @@
   <data name="Find_NoNetworkDns" xml:space="preserve">
     <value>Deneme adı doğru çözümlendi.</value>
   </data>
+  <data name="Find_NetworkServices" xml:space="preserve"><value>Ağın ihtiyaç duyduğu hizmetler devre dışı: {0}. Bunları bir ince ayar veya başka bir araç kapatmış olabilir.</value></data>
+  <data name="Find_NetworkServicesLocked" xml:space="preserve"><value>Windows bu ağ hizmetlerinin ayarlarını değiştiremiyor: {0}. Başka bir araç kayıt defteri anahtarlarını kilitlemiş; bu nedenle normal bir ağ sıfırlama ve Windows Update bunları düzeltemez.</value></data>
+  <data name="Find_NetworkServicesOptional" xml:space="preserve"><value>İsteğe bağlı ağ hizmetleri devre dışı: {0}. Ağ bunlar olmadan da çalışabilir, ancak Wi-Fi, ağ haritası, veri kullanımı veya paket yakalama eksik olabilir. Bilerek yapılmış olabilir.</value></data>
+  <data name="Find_NoNetworkServices" xml:space="preserve"><value>Ağ hizmetleri etkin ve Windows bunları yönetebiliyor.</value></data>
+  <data name="Find_NetworkAdapters" xml:space="preserve"><value>Windows {0} ağ bağdaştırıcısının kurulumunu tamamlamadı (kod 56). Geçici olabilir: önce yeniden başlatın. Sorun sürerse yukarıdaki ağ hizmetlerini denetleyin, eski VPN veya ağ filtresi programlarını kaldırın, ardından Windows Ayarları'ndaki Ağ sıfırlama özelliğini kullanın.</value></data>
+  <data name="Find_NoNetworkAdapters" xml:space="preserve"><value>Kurulumda takılı kalan ağ bağdaştırıcısı yok (kod 56).</value></data>
   <data name="Find_Services" xml:space="preserve">
     <value>Burada gereken hizmetler devre dışı: {0}. Bir ayar veya başka bir araç kapatmış olabilir.</value>
   </data>
@@ -336,6 +344,7 @@
   <data name="Undo_No" xml:space="preserve">
     <value>Geri alınamaz</value>
   </data>
+  <data name="Undo_Saved" xml:space="preserve"><value>Otomatik Betikler'den geri alınabilir</value></data>
   <data name="Open" xml:space="preserve">
     <value>Aç</value>
   </data>

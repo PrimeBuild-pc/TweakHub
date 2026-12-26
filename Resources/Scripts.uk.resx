@@ -159,6 +159,12 @@
   <data name="network_reset_CompletionNote" xml:space="preserve">
     <value>Перезавантажте Windows, перш ніж перевіряти підключення.</value>
   </data>
+  <data name="network_services_repair_Name" xml:space="preserve"><value>Відновити заблоковані мережеві служби</value></data>
+  <data name="network_services_repair_Description" xml:space="preserve"><value>Вмикає мережеві служби Windows, вимкнені іншою програмою, і знімає блокування в реєстрі, які не дають Windows ними керувати. Усе інше лишається без змін.</value></data>
+  <data name="network_services_repair_Confirmation" xml:space="preserve"><value>TweakHub перевіряє 16 мережевих служб. Для кожної вимкненої або заблокованої він зберігає поточний стан, видаляє лише записи, що блокують Windows, і повертає типовий тип запуску. Служби, які вже працюють, не змінюються. Скасувати це можна за допомогою «Скасувати відновлення мережевих служб». Після цього перезавантажте Windows.</value></data>
+  <data name="network_services_undo_Name" xml:space="preserve"><value>Скасувати відновлення мережевих служб</value></data>
+  <data name="network_services_undo_Description" xml:space="preserve"><value>Повертає типи запуску та блокування в реєстрі, збережені дією «Відновити заблоковані мережеві служби».</value></data>
+  <data name="network_services_undo_Confirmation" xml:space="preserve"><value>Збережені служби повернуться до стану перед відновленням: вимкнені та заблоковані. Після перезавантаження мережа може перестати працювати. Якщо нічого не збережено, нічого не зміниться.</value></data>
   <data name="windows_update_reset_Name" xml:space="preserve">
     <value>Скидання компонентів Windows Update</value>
   </data>

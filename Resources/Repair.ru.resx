@@ -98,6 +98,8 @@
   <data name="Check_FreeSpace" xml:space="preserve"><value>Свободное место на системном диске</value></data>
   <data name="Check_NetworkLink" xml:space="preserve"><value>Сетевое подключение</value></data>
   <data name="Check_NetworkDns" xml:space="preserve"><value>Разрешение имён (DNS)</value></data>
+  <data name="Check_NetworkServices" xml:space="preserve"><value>Сетевые службы Windows</value></data>
+  <data name="Check_NetworkAdapters" xml:space="preserve"><value>Настройка сетевых адаптеров</value></data>
   <data name="Check_UpdateHistory" xml:space="preserve"><value>Неудачные обновления</value></data>
   <data name="Check_Services" xml:space="preserve"><value>Отключённые службы Windows</value></data>
   <data name="Find_BlueScreens" xml:space="preserve"><value>Windows зафиксировала синих экранов: {0} за последние {1} дней. Причина в записи не указана.</value></data>
@@ -131,6 +133,12 @@
   <data name="Find_NoNetworkLink" xml:space="preserve"><value>Сетевой адаптер подключён.</value></data>
   <data name="Find_NetworkDns" xml:space="preserve"><value>Подключение есть, но тестовое имя не разрешилось. Причиной может быть DNS-сервер, роутер или фильтр.</value></data>
   <data name="Find_NoNetworkDns" xml:space="preserve"><value>Тестовое имя разрешилось успешно.</value></data>
+  <data name="Find_NetworkServices" xml:space="preserve"><value>Отключены службы, необходимые для работы сети: {0}. Возможно, их отключил твик или другая программа.</value></data>
+  <data name="Find_NetworkServicesLocked" xml:space="preserve"><value>Windows не может изменить параметры этих сетевых служб: {0}. Другая программа заблокировала их разделы реестра, поэтому обычный сброс сети и Центр обновления Windows не могут их исправить.</value></data>
+  <data name="Find_NetworkServicesOptional" xml:space="preserve"><value>Отключены необязательные сетевые службы: {0}. Сеть может работать и без них, но могут быть недоступны Wi-Fi, карта сети, сведения об использовании данных или захват пакетов. Возможно, это сделано намеренно.</value></data>
+  <data name="Find_NoNetworkServices" xml:space="preserve"><value>Сетевые службы включены, и Windows может ими управлять.</value></data>
+  <data name="Find_NetworkAdapters" xml:space="preserve"><value>Windows не завершила настройку сетевых адаптеров: {0} (код 56). Это может быть временным: сначала перезагрузите компьютер. Если проблема осталась, проверьте сетевые службы выше, удалите старые VPN-программы или сетевые фильтры, затем используйте «Сброс сети» в параметрах Windows.</value></data>
+  <data name="Find_NoNetworkAdapters" xml:space="preserve"><value>Ни один сетевой адаптер не застрял на этапе настройки (код 56).</value></data>
   <data name="Find_Services" xml:space="preserve"><value>Нужные службы отключены: {0}. Их могла выключить настройка или сторонняя утилита.</value></data>
   <data name="Find_NoServices" xml:space="preserve"><value>Связанные службы Windows не отключены.</value></data>
   <data name="WhatToDo" xml:space="preserve"><value>Что можно сделать</value></data>
@@ -144,6 +152,7 @@
   <data name="Undo_NothingChanges" xml:space="preserve"><value>Само по себе ничего не меняет</value></data>
   <data name="Undo_Partly" xml:space="preserve"><value>Отменить можно лишь частично</value></data>
   <data name="Undo_No" xml:space="preserve"><value>Отменить нельзя</value></data>
+  <data name="Undo_Saved" xml:space="preserve"><value>Можно отменить в разделе «Автоматические сценарии»</value></data>
   <data name="Open" xml:space="preserve"><value>Открыть</value></data>
   <data name="ShowRecording" xml:space="preserve"><value>Показать запись</value></data>
   <data name="Run" xml:space="preserve"><value>Запустить…</value></data>

@@ -98,6 +98,8 @@
   <data name="Check_FreeSpace" xml:space="preserve"><value>Spazio libero sull’unità di Windows</value></data>
   <data name="Check_NetworkLink" xml:space="preserve"><value>Connessione di rete</value></data>
   <data name="Check_NetworkDns" xml:space="preserve"><value>Risoluzione dei nomi (DNS)</value></data>
+  <data name="Check_NetworkServices" xml:space="preserve"><value>Servizi di rete di Windows</value></data>
+  <data name="Check_NetworkAdapters" xml:space="preserve"><value>Configurazione delle schede di rete</value></data>
   <data name="Check_UpdateHistory" xml:space="preserve"><value>Aggiornamenti non riusciti</value></data>
   <data name="Check_Services" xml:space="preserve"><value>Servizi di Windows disabilitati</value></data>
   <data name="Find_BlueScreens" xml:space="preserve"><value>Windows ha registrato {0} schermate blu negli ultimi {1} giorni. La registrazione non ne indica la causa.</value></data>
@@ -131,6 +133,12 @@
   <data name="Find_NoNetworkLink" xml:space="preserve"><value>Una scheda di rete è connessa.</value></data>
   <data name="Find_NetworkDns" xml:space="preserve"><value>Connesso, ma non è stato possibile risolvere un nome di prova. Le cause possibili sono il server DNS, il router o un filtro.</value></data>
   <data name="Find_NoNetworkDns" xml:space="preserve"><value>Un nome di prova è stato risolto correttamente.</value></data>
+  <data name="Find_NetworkServices" xml:space="preserve"><value>Alcuni servizi necessari alla rete sono disabilitati: {0}. Potrebbe averli disattivati un tweak o un altro programma.</value></data>
+  <data name="Find_NetworkServicesLocked" xml:space="preserve"><value>Windows non può modificare le impostazioni di questi servizi di rete: {0}. Un altro programma ha bloccato le loro chiavi di registro, quindi un normale ripristino della rete e Windows Update non possono correggerli.</value></data>
+  <data name="Find_NetworkServicesOptional" xml:space="preserve"><value>Alcuni servizi di rete facoltativi sono disabilitati: {0}. La rete può funzionare lo stesso, ma potrebbero mancare Wi-Fi, mappa di rete, consumo dati o cattura dei pacchetti. Potrebbe essere una scelta voluta.</value></data>
+  <data name="Find_NoNetworkServices" xml:space="preserve"><value>I servizi di rete sono abilitati e Windows può gestirli.</value></data>
+  <data name="Find_NetworkAdapters" xml:space="preserve"><value>Windows non ha completato la configurazione di {0} schede di rete (codice 56). Può essere temporaneo: prima riavvia. Se rimane, controlla i servizi di rete qui sopra, rimuovi vecchi programmi VPN o filtri di rete, poi usa Ripristino rete nelle Impostazioni di Windows.</value></data>
+  <data name="Find_NoNetworkAdapters" xml:space="preserve"><value>Nessuna scheda di rete è bloccata nella configurazione (codice 56).</value></data>
   <data name="Find_Services" xml:space="preserve"><value>Servizi necessari sono disabilitati: {0}. Potrebbe averli spenti un tweak o un altro strumento.</value></data>
   <data name="Find_NoServices" xml:space="preserve"><value>I servizi di Windows coinvolti non sono disabilitati.</value></data>
   <data name="WhatToDo" xml:space="preserve"><value>Cosa puoi fare</value></data>
@@ -144,6 +152,7 @@
   <data name="Undo_NothingChanges" xml:space="preserve"><value>Di per sé non modifica nulla</value></data>
   <data name="Undo_Partly" xml:space="preserve"><value>Annullabile solo in parte</value></data>
   <data name="Undo_No" xml:space="preserve"><value>Non si può annullare</value></data>
+  <data name="Undo_Saved" xml:space="preserve"><value>Si può annullare da Script automatizzati</value></data>
   <data name="Open" xml:space="preserve"><value>Apri</value></data>
   <data name="ShowRecording" xml:space="preserve"><value>Mostra la registrazione</value></data>
   <data name="Run" xml:space="preserve"><value>Esegui…</value></data>

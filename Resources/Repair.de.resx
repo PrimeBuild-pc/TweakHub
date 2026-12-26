@@ -198,6 +198,8 @@
   <data name="Check_NetworkDns" xml:space="preserve">
     <value>Namensauflösung (DNS)</value>
   </data>
+  <data name="Check_NetworkServices" xml:space="preserve"><value>Windows-Netzwerkdienste</value></data>
+  <data name="Check_NetworkAdapters" xml:space="preserve"><value>Einrichtung der Netzwerkadapter</value></data>
   <data name="Check_UpdateHistory" xml:space="preserve">
     <value>Fehlgeschlagene Updates</value>
   </data>
@@ -297,6 +299,12 @@
   <data name="Find_NoNetworkDns" xml:space="preserve">
     <value>Ein Testname wurde korrekt aufgelöst.</value>
   </data>
+  <data name="Find_NetworkServices" xml:space="preserve"><value>Für das Netzwerk benötigte Dienste sind deaktiviert: {0}. Möglicherweise hat ein Tweak oder ein anderes Tool sie abgeschaltet.</value></data>
+  <data name="Find_NetworkServicesLocked" xml:space="preserve"><value>Windows kann die Einstellungen dieser Netzwerkdienste nicht ändern: {0}. Ein anderes Tool hat ihre Registrierungsschlüssel gesperrt, daher können eine normale Netzwerkzurücksetzung und Windows Update sie nicht reparieren.</value></data>
+  <data name="Find_NetworkServicesOptional" xml:space="preserve"><value>Optionale Netzwerkdienste sind deaktiviert: {0}. Das Netzwerk funktioniert auch ohne sie, aber WLAN, Netzwerkübersicht, Datennutzung oder Paketaufzeichnung fehlen möglicherweise. Das kann absichtlich so eingestellt worden sein.</value></data>
+  <data name="Find_NoNetworkServices" xml:space="preserve"><value>Die Netzwerkdienste sind aktiviert und Windows kann sie verwalten.</value></data>
+  <data name="Find_NetworkAdapters" xml:space="preserve"><value>Windows hat die Einrichtung von {0} Netzwerkadaptern nicht abgeschlossen (Code 56). Das kann vorübergehend sein: Starten Sie zuerst neu. Bleibt es bestehen, prüfen Sie die Netzwerkdienste oben, entfernen Sie alte VPN- oder Netzwerkfilterprogramme und verwenden Sie dann in den Windows-Einstellungen „Netzwerk zurücksetzen“.</value></data>
+  <data name="Find_NoNetworkAdapters" xml:space="preserve"><value>Kein Netzwerkadapter hängt in der Einrichtung fest (Code 56).</value></data>
   <data name="Find_Services" xml:space="preserve">
     <value>Hier benötigte Dienste sind deaktiviert: {0}. Ein Tweak oder ein anderes Tool hat sie womöglich abgeschaltet.</value>
   </data>
@@ -336,6 +344,7 @@
   <data name="Undo_No" xml:space="preserve">
     <value>Nicht rückgängig zu machen</value>
   </data>
+  <data name="Undo_Saved" xml:space="preserve"><value>Kann unter Automatisierte Skripte rückgängig gemacht werden</value></data>
   <data name="Open" xml:space="preserve">
     <value>Öffnen</value>
   </data>

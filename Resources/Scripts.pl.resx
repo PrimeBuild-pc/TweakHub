@@ -159,6 +159,12 @@
   <data name="network_reset_CompletionNote" xml:space="preserve">
     <value>Uruchom ponownie system Windows przed przetestowaniem połączenia.</value>
   </data>
+  <data name="network_services_repair_Name" xml:space="preserve"><value>Napraw zablokowane usługi sieciowe</value></data>
+  <data name="network_services_repair_Description" xml:space="preserve"><value>Włącza usługi sieciowe Windows wyłączone przez inne narzędzie i usuwa blokady w rejestrze, które uniemożliwiają Windows zarządzanie nimi. Wszystko inne pozostaje bez zmian.</value></data>
+  <data name="network_services_repair_Confirmation" xml:space="preserve"><value>TweakHub sprawdza 16 usług sieciowych. Dla każdej wyłączonej lub zablokowanej zapisuje bieżący stan, usuwa tylko wpisy blokujące Windows i przywraca domyślny typ uruchomienia. Działające usługi nie są zmieniane. Możesz to cofnąć za pomocą „Cofnij naprawę usług sieciowych”. Następnie uruchom ponownie Windows.</value></data>
+  <data name="network_services_undo_Name" xml:space="preserve"><value>Cofnij naprawę usług sieciowych</value></data>
+  <data name="network_services_undo_Description" xml:space="preserve"><value>Przywraca typy uruchomienia i blokady w rejestrze zapisane przez „Napraw zablokowane usługi sieciowe”.</value></data>
+  <data name="network_services_undo_Confirmation" xml:space="preserve"><value>Zapisane usługi wracają do stanu sprzed naprawy: wyłączone i zablokowane. Po ponownym uruchomieniu sieć może przestać działać. Jeśli nic nie zapisano, nic się nie zmieni.</value></data>
   <data name="windows_update_reset_Name" xml:space="preserve">
     <value>Resetowanie składników Windows Update</value>
   </data>

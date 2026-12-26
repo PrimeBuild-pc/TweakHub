@@ -198,6 +198,8 @@
   <data name="Check_NetworkDns" xml:space="preserve">
     <value>تبدیل نام (DNS)</value>
   </data>
+  <data name="Check_NetworkServices" xml:space="preserve"><value>سرویس‌های شبکه Windows</value></data>
+  <data name="Check_NetworkAdapters" xml:space="preserve"><value>راه‌اندازی کارت‌های شبکه</value></data>
   <data name="Check_UpdateHistory" xml:space="preserve">
     <value>به‌روزرسانی‌های ناموفق</value>
   </data>
@@ -297,6 +299,12 @@
   <data name="Find_NoNetworkDns" xml:space="preserve">
     <value>نام آزمایشی درست تبدیل شد.</value>
   </data>
+  <data name="Find_NetworkServices" xml:space="preserve"><value>سرویس‌های موردنیاز شبکه غیرفعال‌اند: {0}. ممکن است یک توییک یا ابزار دیگر آن‌ها را خاموش کرده باشد.</value></data>
+  <data name="Find_NetworkServicesLocked" xml:space="preserve"><value>Windows نمی‌تواند تنظیمات این سرویس‌های شبکه را تغییر دهد: {0}. ابزار دیگری کلیدهای رجیستری آن‌ها را قفل کرده، بنابراین بازنشانی عادی شبکه و Windows Update نمی‌توانند آن‌ها را درست کنند.</value></data>
+  <data name="Find_NetworkServicesOptional" xml:space="preserve"><value>سرویس‌های اختیاری شبکه غیرفعال‌اند: {0}. شبکه بدون آن‌ها هم کار می‌کند، اما ممکن است Wi-Fi، نقشه شبکه، مصرف داده یا ضبط بسته‌ها در دسترس نباشد. شاید عمدی باشد.</value></data>
+  <data name="Find_NoNetworkServices" xml:space="preserve"><value>سرویس‌های شبکه فعال‌اند و Windows می‌تواند آن‌ها را مدیریت کند.</value></data>
+  <data name="Find_NetworkAdapters" xml:space="preserve"><value>Windows راه‌اندازی {0} کارت شبکه را تمام نکرده است (کد 56). ممکن است موقتی باشد: ابتدا رایانه را دوباره راه‌اندازی کنید. اگر ادامه داشت، سرویس‌های شبکه بالا را بررسی کنید، برنامه‌های قدیمی VPN یا فیلتر شبکه را حذف کنید و سپس از «بازنشانی شبکه» در تنظیمات Windows استفاده کنید.</value></data>
+  <data name="Find_NoNetworkAdapters" xml:space="preserve"><value>هیچ کارت شبکه‌ای در مرحله راه‌اندازی گیر نکرده است (کد 56).</value></data>
   <data name="Find_Services" xml:space="preserve">
     <value>سرویس‌های لازم در اینجا غیرفعال‌اند: {0}. شاید یک تنظیم یا ابزار دیگر آن‌ها را خاموش کرده باشد.</value>
   </data>
@@ -336,6 +344,7 @@
   <data name="Undo_No" xml:space="preserve">
     <value>قابل بازگشت نیست</value>
   </data>
+  <data name="Undo_Saved" xml:space="preserve"><value>از «اسکریپت‌های خودکار» قابل بازگشت است</value></data>
   <data name="Open" xml:space="preserve">
     <value>باز کردن</value>
   </data>

@@ -159,6 +159,12 @@
   <data name="network_reset_CompletionNote" xml:space="preserve">
     <value>Reinicie o Windows antes de testar a conexão.</value>
   </data>
+  <data name="network_services_repair_Name" xml:space="preserve"><value>Reparar serviços de rede bloqueados</value></data>
+  <data name="network_services_repair_Description" xml:space="preserve"><value>Ativa os serviços de rede do Windows que outra ferramenta desativou e remove os bloqueios no Registro que impedem o Windows de gerenciá-los. Todo o resto permanece como está.</value></data>
+  <data name="network_services_repair_Confirmation" xml:space="preserve"><value>O TweakHub verifica 16 serviços de rede. Para cada um desativado ou bloqueado, salva o estado atual, remove apenas as entradas que bloqueiam o Windows e restaura o tipo de inicialização padrão. Serviços que já funcionam não são alterados. Você pode desfazer com “Desfazer o reparo dos serviços de rede”. Reinicie o Windows depois.</value></data>
+  <data name="network_services_undo_Name" xml:space="preserve"><value>Desfazer o reparo dos serviços de rede</value></data>
+  <data name="network_services_undo_Description" xml:space="preserve"><value>Restaura os tipos de inicialização e os bloqueios no Registro salvos por “Reparar serviços de rede bloqueados”.</value></data>
+  <data name="network_services_undo_Confirmation" xml:space="preserve"><value>Os serviços salvos voltam a como estavam antes do reparo, desativados e bloqueados. A rede pode parar de funcionar após a reinicialização. Se nada foi salvo, nada muda.</value></data>
   <data name="windows_update_reset_Name" xml:space="preserve">
     <value>Redefinição dos componentes do Windows Update</value>
   </data>
