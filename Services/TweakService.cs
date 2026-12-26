@@ -1275,6 +1275,12 @@ namespace TweakHub.Services
                 if (tweak.Applicability is not null)
                     tweak.UnavailableReason = BuildAllows(tweak, enable: false)
                         ? string.Empty : L.Get("Tweaks:WindowsBuildUnavailable");
+                if (tweak.LowersSecurity)
+                {
+                    // Once changed here it must stay restorable, whatever policy arrives later.
+                    var blocked = HasBackup(tweak) ? string.Empty : SecurityTweaks.BlockReason(tweak.Id);
+                    tweak.UnavailableReason = blocked == L.Get("Tweaks:VbsMemoryIntegrityFirst") ? string.Empty : blocked;
+                }
                 if (tweak.Id == "disable_hibernation")
                 {
                     tweak.UnavailableReason = HibernationService.Instance.UnavailableReason;
@@ -1302,12 +1308,6 @@ namespace TweakHub.Services
                             tweak.UnavailableReason = L.Get("Tweaks:NvidiaContiguousMemoryUnavailable");
                         continue;
                     }
-                }
-                if (tweak.LowersSecurity)
-                {
-                    // Once changed here it must stay restorable, whatever policy arrives later.
-                    var blocked = HasBackup(tweak) ? string.Empty : SecurityTweaks.BlockReason(tweak.Id);
-                    tweak.UnavailableReason = blocked == L.Get("Tweaks:VbsMemoryIntegrityFirst") ? string.Empty : blocked;
                 }
                 if (changes.Count > 0)
                 {
