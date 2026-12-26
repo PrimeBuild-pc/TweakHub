@@ -343,6 +343,28 @@ public class ShortcutServiceTests
         });
     }
 
+    [TestCase("NVIDIA MODS / MATS")]
+    [TestCase("AMD TServer / AGT")]
+    public void VendorDiagnosticsOfferGuidesInsteadOfFiles(string name)
+    {
+        ShortcutService.Instance.Initialize();
+        var tool = ShortcutService.Instance.ExternalTools.Single(entry => entry.Name == name);
+        var item = new ExternalToolsPage.ToolItem(tool, _ => { }, null, false);
+        string[] hosts = ["repair.wiki", "www.youtube.com", "www.reddit.com", "rupz.me"];
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(tool.Description, Is.Not.Empty.And.Not.StartWith("Description"));
+            Assert.That(tool.Guides, Has.Count.GreaterThan(1));
+            Assert.That(tool.Guides.Select(guide => guide.Url), Is.Unique.And.Contains(tool.DownloadUrl));
+            Assert.That(tool.Guides.Select(guide => new Uri(guide.Url).Scheme), Is.All.EqualTo("https"));
+            Assert.That(tool.Guides.Select(guide => new Uri(guide.Url).Host).Distinct(), Is.SubsetOf(hosts));
+            Assert.That(item.ActionText, Is.EqualTo(TweakHub.Localization.L.Get("Tools:OpenGuides")));
+            Assert.That(item.ActionIcon, Is.EqualTo("\uE71B"));
+            Assert.That(item.CanSelect, Is.False);
+        });
+    }
+
     [Test]
     public void ExistingSecurityAndNetworkToolsAreNotDuplicated()
     {

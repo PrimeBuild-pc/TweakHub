@@ -530,8 +530,25 @@ namespace TweakHub.Views
         private async void ToolAction_Click(object sender, RoutedEventArgs e)
         {
             e.Handled = true;
-            if (sender is Button { DataContext: ToolItem { CanRunAction: true } item, Tag: Border card })
-                await RunToolAsync(card, item);
+            if (sender is not Button { DataContext: ToolItem { CanRunAction: true } item, Tag: Border card } button) return;
+            if (item.Tool.Guides.Count > 0) ShowGuides(button, item.Tool);
+            else await RunToolAsync(card, item);
+        }
+
+        private void ShowGuides(Button button, ExternalTool tool)
+        {
+            var menu = new ContextMenu { PlacementTarget = button, Placement = PlacementMode.Bottom };
+            foreach (var guide in tool.Guides)
+            {
+                var entry = new MenuItem { Header = guide.Title, ToolTip = guide.Url };
+                entry.Click += async (_, _) =>
+                {
+                    try { Process.Start(new ProcessStartInfo(guide.Url) { UseShellExecute = true })?.Dispose(); }
+                    catch (Win32Exception ex) { await AppDialog.ShowErrorAsync(Window.GetWindow(this), tool.Name, ex.Message); }
+                };
+                menu.Items.Add(entry);
+            }
+            menu.IsOpen = true;
         }
 
         private async Task RunToolAsync(Border card, ToolItem item)
@@ -799,7 +816,7 @@ namespace TweakHub.Views
         }
 
         private static string GetDownloadIcon(ExternalTool tool) =>
-            !string.IsNullOrWhiteSpace(tool.WingetId) || GitHubToolDownloadService.SourceFor(tool) is not null ? "\uE896" : "\uE774";
+            tool.Guides.Count > 0 ? "\uE71B" : !string.IsNullOrWhiteSpace(tool.WingetId) || GitHubToolDownloadService.SourceFor(tool) is not null ? "\uE896" : "\uE774";
 
         private static string GetActionText(ExternalTool tool)
         {
