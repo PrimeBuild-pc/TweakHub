@@ -537,6 +537,35 @@
   <data name="CheckProcessorStateRangeExplain" xml:space="preserve">
     <value>某个优化工具降低了 Windows 允许的最小处理器状态上限（通常为 100%）。该设置会卡在这个值，电源计划编辑器无法调高它，CPU 节流优化也可能失败。修复会恢复 Windows 的 100% 上限。</value>
   </data>
+  <data name="CheckStatusReview" xml:space="preserve"><value>不是 Windows 默认值，可能是有意设置</value></data>
+  <data name="ChecksReviewSummary" xml:space="preserve"><value>{0} 项待查看：它们可能是有意设置的。</value></data>
+  <data name="CheckItemsHint" xml:space="preserve"><value>这些值可能是你或其他程序（例如 ThreadPilot）有意设置的。仅选择要恢复为 Windows 默认值的项目。</value></data>
+  <data name="CheckSelectFirst" xml:space="preserve"><value>请先至少选择一个条目。</value></data>
+  <data name="RepairBitLockerNote" xml:space="preserve"><value>这会更改启动选项。如果已启用 BitLocker，请准备好恢复密钥：Windows 可能会在下次重启时要求输入。</value></data>
+  <data name="CheckBcdHardware" xml:space="preserve"><value>强制指定的处理器和 PCI 启动选项</value></data>
+  <data name="CheckBcdHardwareExplain" xml:space="preserve"><value>x2apicpolicy、usephysicaldestination、configaccesspolicy、usefirmwarepcisettings 和 xsavedisable 会覆盖 Windows 自行检测到的设置。它们可能导致电脑无法启动，而 xsavedisable 会关闭许多游戏所需的 AVX。</value></data>
+  <data name="CheckBcdLimits" xml:space="preserve"><value>启动时处理器或内存受到限制</value></data>
+  <data name="CheckBcdLimitsExplain" xml:space="preserve"><value>numproc、truncatememory 和 removememory 会让 Windows 使用比电脑实际更少的处理器或内存。它们是测试选项，常在 msconfig 中被误设。</value></data>
+  <data name="CheckBcdSecurity" xml:space="preserve"><value>启动保护已关闭</value></data>
+  <data name="CheckBcdSecurityExplain" xml:space="preserve"><value>nointegritychecks 会跳过驱动程序签名检查，disableelamdrivers 会跳过早期启动的防病毒驱动程序，nx AlwaysOff 会关闭数据执行保护。它们都不会让电脑变快。</value></data>
+  <data name="CheckBcdHypervisor" xml:space="preserve"><value>Windows 虚拟机监控程序已关闭</value></data>
+  <data name="CheckBcdHypervisorExplain" xml:space="preserve"><value>当 hypervisorlaunchtype 为 off 时，内存完整性、WSL 2、Windows 沙盒和 Hyper-V 无法运行。有些人为使用其他虚拟机软件而这样设置；如果需要这些功能，请恢复。</value></data>
+  <data name="CheckSystemMitigations" xml:space="preserve"><value>整个系统的漏洞利用防护已关闭</value></data>
+  <data name="CheckSystemMitigationsExplain" xml:space="preserve"><value>Control Flow Guard、内存随机化 (ASLR)、堆检查或 SEHOP 对所有程序均已关闭。这会让任何应用中的漏洞更容易被利用。</value></data>
+  <data name="CheckDpcSettings" xml:space="preserve"><value>驱动程序工作队列和监视机制</value></data>
+  <data name="CheckDpcSettingsExplain" xml:space="preserve"><value>这些值会改变 Windows 执行驱动程序延迟任务 (DPC) 的时机，以及停止卡住的驱动程序的时机。干净的 Windows 不定义它们；没有监视机制时，有故障的驱动程序会使电脑冻结，且不留下错误报告。</value></data>
+  <data name="CheckGpuTimeout" xml:space="preserve"><value>图形驱动程序恢复</value></data>
+  <data name="CheckGpuTimeoutExplain" xml:space="preserve"><value>TdrLevel 会阻止 Windows 重启无响应的图形驱动程序，因此短暂的卡顿会变成画面冻结或崩溃。Microsoft 仅将其记录用于驱动程序测试。</value></data>
+  <data name="CheckNvmeDriver" xml:space="preserve"><value>强制指定的 NVMe 队列</value></data>
+  <data name="CheckNvmeDriverExplain" xml:space="preserve"><value>队列数量、深度和中断分组通常由 Windows 与每块 SSD 协商确定。固定值可能超出驱动器的支持范围，导致访问缓慢或存储错误。</value></data>
+  <data name="CheckModernStandby" xml:space="preserve"><value>Modern Standby 已关闭</value></data>
+  <data name="CheckModernStandbyExplain" xml:space="preserve"><value>PlatformAoAcOverride 会关闭 Modern Standby。在没有旧式 S3 睡眠的笔记本上，这会导致完全没有睡眠模式；在其他电脑上，这是常见的个人选择。</value></data>
+  <data name="CheckProgramPriority" xml:space="preserve"><value>为单个程序设置的固定优先级</value></data>
+  <data name="CheckProgramPriorityExplain" xml:space="preserve"><value>即使设置它的工具已经删除，Windows 仍会在每次启动该程序时应用此优先级。低优先级可能导致应用卡顿；高优先级可能抢占音频和输入的处理时间。</value></data>
+  <data name="CheckProgramCfg" xml:space="preserve"><value>单个程序的 Control Flow Guard 已关闭</value></data>
+  <data name="CheckProgramCfgExplain" xml:space="preserve"><value>Control Flow Guard 让内存错误更难被利用。一些优化工具会不加说明地为大量游戏、浏览器和工具关闭它。</value></data>
+  <data name="CheckQosPolicies" xml:space="preserve"><value>网络流量标记和限制 (QoS)</value></data>
+  <data name="CheckQosPoliciesExplain" xml:space="preserve"><value>这些策略会标记 (DSCP) 或限制某个程序的流量。家用路由器和运营商通常忽略标记，而遗忘的限制会拖慢下载。在工作电脑上，它们可能来自你的公司。</value></data>
   <data name="ScriptsTitle" xml:space="preserve">
     <value>Marius Heier 脚本</value>
   </data>

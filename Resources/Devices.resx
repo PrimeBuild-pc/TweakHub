@@ -537,6 +537,35 @@
   <data name="CheckProcessorStateRangeExplain" xml:space="preserve">
     <value>A tweaking tool lowered the highest value Windows allows for minimum processor state (normally 100%). The setting stays stuck at that value, the power plan editor cannot raise it and the CPU throttling tweak may fail. The repair puts the Windows limit of 100% back.</value>
   </data>
+  <data name="CheckStatusReview" xml:space="preserve"><value>Not the Windows default, possibly on purpose</value></data>
+  <data name="ChecksReviewSummary" xml:space="preserve"><value>{0} to review: they may have been set on purpose.</value></data>
+  <data name="CheckItemsHint" xml:space="preserve"><value>You or another program (for example ThreadPilot) may have set these on purpose. Select only the ones to put back to the Windows default.</value></data>
+  <data name="CheckSelectFirst" xml:space="preserve"><value>Select at least one entry first.</value></data>
+  <data name="RepairBitLockerNote" xml:space="preserve"><value>This changes a boot option. If BitLocker is on, have the recovery key at hand: Windows may ask for it at the next restart.</value></data>
+  <data name="CheckBcdHardware" xml:space="preserve"><value>Forced processor and PCI boot options</value></data>
+  <data name="CheckBcdHardwareExplain" xml:space="preserve"><value>x2apicpolicy, usephysicaldestination, configaccesspolicy, usefirmwarepcisettings and xsavedisable override what Windows detects by itself. They can stop the PC from starting, and xsavedisable turns off AVX, which many games need.</value></data>
+  <data name="CheckBcdLimits" xml:space="preserve"><value>Processor or memory limited at startup</value></data>
+  <data name="CheckBcdLimitsExplain" xml:space="preserve"><value>numproc, truncatememory and removememory make Windows use fewer processors or less memory than the PC has. They are test options, often set by mistake in msconfig.</value></data>
+  <data name="CheckBcdSecurity" xml:space="preserve"><value>Boot protections turned off</value></data>
+  <data name="CheckBcdSecurityExplain" xml:space="preserve"><value>nointegritychecks skips driver signature checks, disableelamdrivers skips the early antivirus driver and nx AlwaysOff turns off Data Execution Prevention. None of them makes the PC faster.</value></data>
+  <data name="CheckBcdHypervisor" xml:space="preserve"><value>Windows hypervisor turned off</value></data>
+  <data name="CheckBcdHypervisorExplain" xml:space="preserve"><value>With hypervisorlaunchtype off, memory integrity, WSL 2, Windows Sandbox and Hyper-V cannot run. Some people choose it for other virtual machine programs; put it back if you need those features.</value></data>
+  <data name="CheckSystemMitigations" xml:space="preserve"><value>Exploit protections turned off for the whole system</value></data>
+  <data name="CheckSystemMitigationsExplain" xml:space="preserve"><value>Control Flow Guard, memory randomization (ASLR), heap checks or SEHOP are turned off for every program. This makes a vulnerability in any app easier to exploit.</value></data>
+  <data name="CheckDpcSettings" xml:space="preserve"><value>Driver work queue and watchdog</value></data>
+  <data name="CheckDpcSettingsExplain" xml:space="preserve"><value>These values change when Windows runs deferred driver work (DPC) and when it stops a stuck driver. A clean Windows does not define them; without the watchdog a faulty driver freezes the PC and leaves no error report.</value></data>
+  <data name="CheckGpuTimeout" xml:space="preserve"><value>Graphics driver recovery</value></data>
+  <data name="CheckGpuTimeoutExplain" xml:space="preserve"><value>TdrLevel stops Windows from restarting a graphics driver that no longer responds, so a short hang becomes a frozen screen or a crash. Microsoft documents it for driver testing only.</value></data>
+  <data name="CheckNvmeDriver" xml:space="preserve"><value>Forced NVMe queues</value></data>
+  <data name="CheckNvmeDriverExplain" xml:space="preserve"><value>Queue counts, depth and interrupt grouping are normally agreed between Windows and each SSD. Fixed values can exceed what a drive supports and cause slow access or storage errors.</value></data>
+  <data name="CheckModernStandby" xml:space="preserve"><value>Modern Standby turned off</value></data>
+  <data name="CheckModernStandbyExplain" xml:space="preserve"><value>PlatformAoAcOverride turns off Modern Standby. On a laptop without the older S3 sleep this leaves no sleep mode at all; on others it is a common personal choice.</value></data>
+  <data name="CheckProgramPriority" xml:space="preserve"><value>Fixed priority for single programs</value></data>
+  <data name="CheckProgramPriorityExplain" xml:space="preserve"><value>Windows applies this priority every time the program starts, even after the tool that set it is gone. A low priority can make an app stutter; a high one can take time from audio and input.</value></data>
+  <data name="CheckProgramCfg" xml:space="preserve"><value>Control Flow Guard off for single programs</value></data>
+  <data name="CheckProgramCfgExplain" xml:space="preserve"><value>Control Flow Guard makes memory bugs harder to exploit. Some optimizers turn it off for long lists of games, browsers and tools without saying so.</value></data>
+  <data name="CheckQosPolicies" xml:space="preserve"><value>Network traffic marks and limits (QoS)</value></data>
+  <data name="CheckQosPoliciesExplain" xml:space="preserve"><value>These policies mark (DSCP) or limit the traffic of a program. Home routers and providers usually ignore the marks, and a forgotten limit slows downloads. On a work PC they may come from your company.</value></data>
   <data name="ScriptsTitle" xml:space="preserve">
     <value>Marius Heier scripts</value>
   </data>

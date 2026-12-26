@@ -30,6 +30,8 @@ public partial class TweakCheckView : UserControl
             foreach (var check in checks) check.IsFavorite = favorites.Contains(FavoriteKey(check));
             ChecksList.ItemsSource = checks.OrderByDescending(check => check.IsFavorite).ToList();
             SummaryText.Text = L.Format("Devices:ChecksSummary", checks.Count, checks.Count(check => check.Status == TweakCheckStatus.Flagged));
+            if (checks.Count(check => check.Status == TweakCheckStatus.Review) is > 0 and var review)
+                SummaryText.Text += " " + L.Format("Devices:ChecksReviewSummary", review);
         }
         catch (Exception ex) when (ex is InvalidOperationException or System.Text.Json.JsonException)
         {
@@ -70,8 +72,15 @@ public partial class TweakCheckView : UserControl
     private async void Repair_Click(object sender, RoutedEventArgs e)
     {
         if (sender is not Button { DataContext: TweakCheck check } button) return;
+        if (check.Items.Count > 0 && !check.Items.Any(item => item.IsSelected))
+        {
+            await AppDialog.ShowErrorAsync(Window.GetWindow(this), check.Title, L.Get("Devices:CheckSelectFirst"));
+            return;
+        }
         var message = L.Format("Devices:RepairConfirmMessage", check.Title);
-        if (check.Repair.Count == 0) message += "\n\n" + L.Get("Devices:RepairNoUndo");
+        if (check.Items.Count > 0) message += "\n\n" + string.Join("\n", check.Items.Where(item => item.IsSelected).Select(item => $"• {item.Name}"));
+        else if (check.Repair.Count == 0) message += "\n\n" + L.Get("Devices:RepairNoUndo");
+        if (check.ChangesBootOptions) message += "\n\n" + L.Get("Devices:RepairBitLockerNote");
         if (!await AppDialog.ConfirmAsync(Window.GetWindow(this), L.Get("Devices:RepairConfirmTitle"), message,
                 L.Get("Devices:Repair"), L.Get("Tools:Cancel"))) return;
 

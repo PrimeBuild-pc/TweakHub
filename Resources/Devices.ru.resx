@@ -537,6 +537,35 @@
   <data name="CheckProcessorStateRangeExplain" xml:space="preserve">
     <value>Утилита твиков снизила максимальное значение, которое Windows допускает для минимального состояния процессора (обычно 100%). Параметр застревает на этом значении, редактор схемы не может его повысить, а твик троттлинга ЦП может не сработать. Исправление возвращает предел Windows в 100%.</value>
   </data>
+  <data name="CheckStatusReview" xml:space="preserve"><value>Отличается от значения Windows, возможно намеренно</value></data>
+  <data name="ChecksReviewSummary" xml:space="preserve"><value>Требуют проверки: {0}. Возможно, они были заданы намеренно.</value></data>
+  <data name="CheckItemsHint" xml:space="preserve"><value>Вы или другая программа (например, ThreadPilot) могли задать эти значения намеренно. Выберите только те, которые нужно вернуть к значениям Windows по умолчанию.</value></data>
+  <data name="CheckSelectFirst" xml:space="preserve"><value>Сначала выберите хотя бы одну запись.</value></data>
+  <data name="RepairBitLockerNote" xml:space="preserve"><value>Это меняет параметр загрузки. Если BitLocker включён, держите под рукой ключ восстановления: Windows может запросить его при следующей перезагрузке.</value></data>
+  <data name="CheckBcdHardware" xml:space="preserve"><value>Принудительные параметры загрузки процессора и PCI</value></data>
+  <data name="CheckBcdHardwareExplain" xml:space="preserve"><value>x2apicpolicy, usephysicaldestination, configaccesspolicy, usefirmwarepcisettings и xsavedisable заменяют то, что Windows определяет сама. Они могут помешать запуску ПК, а xsavedisable отключает AVX, необходимый многим играм.</value></data>
+  <data name="CheckBcdLimits" xml:space="preserve"><value>Процессор или память ограничены при запуске</value></data>
+  <data name="CheckBcdLimitsExplain" xml:space="preserve"><value>numproc, truncatememory и removememory заставляют Windows использовать меньше процессоров или памяти, чем есть в ПК. Это тестовые параметры, их часто задают по ошибке в msconfig.</value></data>
+  <data name="CheckBcdSecurity" xml:space="preserve"><value>Защита при загрузке отключена</value></data>
+  <data name="CheckBcdSecurityExplain" xml:space="preserve"><value>nointegritychecks пропускает проверку подписей драйверов, disableelamdrivers пропускает антивирусный драйвер раннего запуска, а nx AlwaysOff отключает предотвращение выполнения данных. Ни один из этих параметров не ускоряет ПК.</value></data>
+  <data name="CheckBcdHypervisor" xml:space="preserve"><value>Гипервизор Windows отключён</value></data>
+  <data name="CheckBcdHypervisorExplain" xml:space="preserve"><value>Когда hypervisorlaunchtype имеет значение off, не работают целостность памяти, WSL 2, песочница Windows и Hyper-V. Некоторые выбирают это ради других программ виртуальных машин; верните значение, если эти функции вам нужны.</value></data>
+  <data name="CheckSystemMitigations" xml:space="preserve"><value>Защита от эксплойтов отключена для всей системы</value></data>
+  <data name="CheckSystemMitigationsExplain" xml:space="preserve"><value>Защита потока управления (Control Flow Guard), случайное распределение памяти (ASLR), проверки кучи или SEHOP отключены для всех программ. Из-за этого уязвимость в любом приложении проще использовать.</value></data>
+  <data name="CheckDpcSettings" xml:space="preserve"><value>Очередь работы драйверов и сторожевой контроль</value></data>
+  <data name="CheckDpcSettingsExplain" xml:space="preserve"><value>Эти значения меняют, когда Windows выполняет отложенную работу драйверов (DPC) и когда останавливает зависший драйвер. В чистой Windows они не заданы; без контроля неисправный драйвер подвешивает ПК и не оставляет отчёта об ошибке.</value></data>
+  <data name="CheckGpuTimeout" xml:space="preserve"><value>Восстановление графического драйвера</value></data>
+  <data name="CheckGpuTimeoutExplain" xml:space="preserve"><value>TdrLevel не даёт Windows перезапустить графический драйвер, переставший отвечать, и короткое зависание превращается в застывший экран или сбой. Microsoft описывает этот параметр только для тестирования драйверов.</value></data>
+  <data name="CheckNvmeDriver" xml:space="preserve"><value>Принудительные очереди NVMe</value></data>
+  <data name="CheckNvmeDriverExplain" xml:space="preserve"><value>Число и глубина очередей и группировка прерываний обычно согласуются между Windows и каждым SSD. Фиксированные значения могут превышать возможности накопителя и вызывать медленный доступ или ошибки хранилища.</value></data>
+  <data name="CheckModernStandby" xml:space="preserve"><value>Modern Standby отключён</value></data>
+  <data name="CheckModernStandbyExplain" xml:space="preserve"><value>PlatformAoAcOverride отключает Modern Standby. На ноутбуке без старого режима сна S3 не остаётся ни одного режима сна; на других это распространённый личный выбор.</value></data>
+  <data name="CheckProgramPriority" xml:space="preserve"><value>Фиксированный приоритет для отдельных программ</value></data>
+  <data name="CheckProgramPriorityExplain" xml:space="preserve"><value>Windows применяет этот приоритет при каждом запуске программы, даже после удаления инструмента, который его задал. Низкий приоритет может вызывать рывки в приложении, высокий — отнимать время у звука и ввода.</value></data>
+  <data name="CheckProgramCfg" xml:space="preserve"><value>Защита потока управления отключена для отдельных программ</value></data>
+  <data name="CheckProgramCfgExplain" xml:space="preserve"><value>Защита потока управления (Control Flow Guard) затрудняет использование ошибок памяти. Некоторые оптимизаторы молча отключают её для длинных списков игр, браузеров и утилит.</value></data>
+  <data name="CheckQosPolicies" xml:space="preserve"><value>Метки и ограничения сетевого трафика (QoS)</value></data>
+  <data name="CheckQosPoliciesExplain" xml:space="preserve"><value>Эти политики помечают (DSCP) или ограничивают трафик программы. Домашние маршрутизаторы и провайдеры обычно игнорируют метки, а забытое ограничение замедляет загрузки. На рабочем ПК они могут быть заданы вашей компанией.</value></data>
   <data name="ScriptsTitle" xml:space="preserve">
     <value>Скрипты Marius Heier</value>
   </data>

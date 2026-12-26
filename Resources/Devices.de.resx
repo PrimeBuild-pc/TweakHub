@@ -537,6 +537,35 @@
   <data name="CheckProcessorStateRangeExplain" xml:space="preserve">
     <value>Ein Tuning-Tool hat den höchsten Wert gesenkt, den Windows für den minimalen Prozessorzustand zulässt (normal 100 %). Die Einstellung bleibt auf diesem Wert hängen, der Energieplan-Editor kann sie nicht erhöhen und der Tweak zur CPU-Drosselung kann fehlschlagen. Die Reparatur setzt die Windows-Grenze von 100 % zurück.</value>
   </data>
+  <data name="CheckStatusReview" xml:space="preserve"><value>Nicht der Windows-Standard, möglicherweise gewollt</value></data>
+  <data name="ChecksReviewSummary" xml:space="preserve"><value>{0} zu überprüfen: Sie wurden möglicherweise absichtlich so eingestellt.</value></data>
+  <data name="CheckItemsHint" xml:space="preserve"><value>Sie oder ein anderes Programm (zum Beispiel ThreadPilot) haben diese Werte möglicherweise absichtlich gesetzt. Wählen Sie nur die aus, die auf den Windows-Standard zurückgesetzt werden sollen.</value></data>
+  <data name="CheckSelectFirst" xml:space="preserve"><value>Wählen Sie zuerst mindestens einen Eintrag aus.</value></data>
+  <data name="RepairBitLockerNote" xml:space="preserve"><value>Dies ändert eine Startoption. Wenn BitLocker aktiviert ist, halten Sie den Wiederherstellungsschlüssel bereit: Windows fragt beim nächsten Neustart möglicherweise danach.</value></data>
+  <data name="CheckBcdHardware" xml:space="preserve"><value>Erzwungene Startoptionen für Prozessor und PCI</value></data>
+  <data name="CheckBcdHardwareExplain" xml:space="preserve"><value>x2apicpolicy, usephysicaldestination, configaccesspolicy, usefirmwarepcisettings und xsavedisable überschreiben, was Windows selbst erkennt. Sie können den Start des PCs verhindern, und xsavedisable schaltet AVX ab, das viele Spiele benötigen.</value></data>
+  <data name="CheckBcdLimits" xml:space="preserve"><value>Prozessor oder Arbeitsspeicher beim Start begrenzt</value></data>
+  <data name="CheckBcdLimitsExplain" xml:space="preserve"><value>numproc, truncatememory und removememory lassen Windows weniger Prozessoren oder weniger Arbeitsspeicher nutzen, als der PC hat. Es sind Testoptionen, die oft versehentlich in msconfig gesetzt werden.</value></data>
+  <data name="CheckBcdSecurity" xml:space="preserve"><value>Startschutz deaktiviert</value></data>
+  <data name="CheckBcdSecurityExplain" xml:space="preserve"><value>nointegritychecks überspringt die Prüfung der Treibersignaturen, disableelamdrivers überspringt den früh geladenen Antivirentreiber und nx AlwaysOff schaltet die Datenausführungsverhinderung ab. Nichts davon macht den PC schneller.</value></data>
+  <data name="CheckBcdHypervisor" xml:space="preserve"><value>Windows-Hypervisor deaktiviert</value></data>
+  <data name="CheckBcdHypervisorExplain" xml:space="preserve"><value>Wenn hypervisorlaunchtype auf off steht, können Speicherintegrität, WSL 2, Windows-Sandbox und Hyper-V nicht ausgeführt werden. Manche wählen das für andere Programme für virtuelle Computer; stellen Sie es wieder her, wenn Sie diese Funktionen benötigen.</value></data>
+  <data name="CheckSystemMitigations" xml:space="preserve"><value>Exploit-Schutz für das gesamte System deaktiviert</value></data>
+  <data name="CheckSystemMitigationsExplain" xml:space="preserve"><value>Ablaufsteuerungsschutz (Control Flow Guard), zufällige Speicheranordnung (ASLR), Heap-Prüfungen oder SEHOP sind für alle Programme deaktiviert. Dadurch lässt sich eine Schwachstelle in jeder App leichter ausnutzen.</value></data>
+  <data name="CheckDpcSettings" xml:space="preserve"><value>Treiber-Arbeitswarteschlange und Watchdog</value></data>
+  <data name="CheckDpcSettingsExplain" xml:space="preserve"><value>Diese Werte ändern, wann Windows verzögerte Treiberarbeit (DPC) ausführt und wann es einen hängenden Treiber stoppt. Ein sauberes Windows definiert sie nicht; ohne den Watchdog friert ein fehlerhafter Treiber den PC ein und hinterlässt keinen Fehlerbericht.</value></data>
+  <data name="CheckGpuTimeout" xml:space="preserve"><value>Wiederherstellung des Grafiktreibers</value></data>
+  <data name="CheckGpuTimeoutExplain" xml:space="preserve"><value>TdrLevel hindert Windows daran, einen nicht mehr reagierenden Grafiktreiber neu zu starten, sodass aus einem kurzen Hänger ein eingefrorener Bildschirm oder ein Absturz wird. Microsoft dokumentiert den Wert nur für Treibertests.</value></data>
+  <data name="CheckNvmeDriver" xml:space="preserve"><value>Erzwungene NVMe-Warteschlangen</value></data>
+  <data name="CheckNvmeDriverExplain" xml:space="preserve"><value>Anzahl und Tiefe der Warteschlangen sowie die Interrupt-Gruppierung werden normalerweise zwischen Windows und jeder SSD ausgehandelt. Feste Werte können die Fähigkeiten eines Laufwerks übersteigen und langsamen Zugriff oder Speicherfehler verursachen.</value></data>
+  <data name="CheckModernStandby" xml:space="preserve"><value>Modern Standby deaktiviert</value></data>
+  <data name="CheckModernStandbyExplain" xml:space="preserve"><value>PlatformAoAcOverride deaktiviert Modern Standby. Auf einem Laptop ohne den älteren S3-Energiesparmodus bleibt so gar kein Energiesparmodus übrig; auf anderen Geräten ist es eine verbreitete persönliche Entscheidung.</value></data>
+  <data name="CheckProgramPriority" xml:space="preserve"><value>Feste Priorität für einzelne Programme</value></data>
+  <data name="CheckProgramPriorityExplain" xml:space="preserve"><value>Windows wendet diese Priorität bei jedem Start des Programms an, auch wenn das Tool, das sie gesetzt hat, längst entfernt ist. Eine niedrige Priorität kann eine App ruckeln lassen; eine hohe kann Audio und Eingabe Zeit wegnehmen.</value></data>
+  <data name="CheckProgramCfg" xml:space="preserve"><value>Ablaufsteuerungsschutz für einzelne Programme deaktiviert</value></data>
+  <data name="CheckProgramCfgExplain" xml:space="preserve"><value>Der Ablaufsteuerungsschutz (Control Flow Guard) erschwert das Ausnutzen von Speicherfehlern. Manche Optimierungsprogramme deaktivieren ihn ungefragt für lange Listen von Spielen, Browsern und Tools.</value></data>
+  <data name="CheckQosPolicies" xml:space="preserve"><value>Markierungen und Limits für Netzwerkverkehr (QoS)</value></data>
+  <data name="CheckQosPoliciesExplain" xml:space="preserve"><value>Diese Richtlinien markieren (DSCP) oder begrenzen den Datenverkehr eines Programms. Heimrouter und Anbieter ignorieren die Markierungen meist, und ein vergessenes Limit bremst Downloads. Auf einem Arbeits-PC können sie von Ihrem Unternehmen stammen.</value></data>
   <data name="ScriptsTitle" xml:space="preserve">
     <value>Skripte von Marius Heier</value>
   </data>

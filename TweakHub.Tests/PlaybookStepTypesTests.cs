@@ -145,8 +145,10 @@ public class PlaybookStepTypesTests
     [Test]
     public void AllowListsMatchWhatTheServicesProduce()
     {
-        Assert.That(TweakCheckService.Evaluate(_ => null, [], "Normal").Where(check => check.ReadOnlyValues.Count == 0)
+        Assert.That(TweakCheckService.Evaluate(_ => null, new Dictionary<string, string>(), "Normal").Where(check => check.ReadOnlyValues.Count == 0)
             .Select(check => check.Id), Is.EqualTo(TweakCheckService.Ids));
+        Assert.That(TweakCheckService.EvaluateSelectable([], [], []).Select(check => check.Id), Is.EqualTo(TweakCheckService.SelectableIds));
+        Assert.That(TweakCheckService.SelectableIds.Intersect(TweakCheckService.Ids), Is.Empty, "A playbook must not repair entries only the user can choose");
         var failing = SecurityService.ParseSnapshot("""
             {"Defender":{"Mode":"Normal","RealTime":false,"SignatureAge":30},"Firewall":[0,1,1],"EnableLUA":0,"ConsentPrompt":0,
              "Smb1":1,"RdpDenied":0,"BitLocker":2,"SecureBoot":0,"LastUpdateDays":90,"MemoryIntegrity":0}
@@ -158,7 +160,7 @@ public class PlaybookStepTypesTests
     public void DisabledDiagnosticsAndEventLoggingAreDetectedWithoutOfferingRepair()
     {
         var checks = TweakCheckService.Evaluate(name => name.Key.EndsWith(@"\DPS") && name.Value == "Start" ? 4
-            : name.Key.EndsWith(@"\EventLog-System") && name.Value == "Start" ? 0 : null, [], "Normal");
+            : name.Key.EndsWith(@"\EventLog-System") && name.Value == "Start" ? 0 : null, new Dictionary<string, string>(), "Normal");
 
         foreach (var id in new[] { "DiagnosticServices", "SystemEventLogging" })
         {
@@ -197,9 +199,9 @@ public class PlaybookStepTypesTests
     public void TweakCheckPreviewShowsWhatIsReadAndWhatRepairRuns()
     {
         const string dwm = @"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\Dwm";
-        var flagged = TweakCheckService.Evaluate(name => name.Key == dwm && name.Value == "OverlayTestMode" ? 5 : null, [], "Normal")
+        var flagged = TweakCheckService.Evaluate(name => name.Key == dwm && name.Value == "OverlayTestMode" ? 5 : null, new Dictionary<string, string>(), "Normal")
             .Single(check => check.Id == "Mpo");
-        var timers = TweakCheckService.Evaluate(_ => null, ["useplatformclock"], "Normal").Single(check => check.Id == "BcdTimers");
+        var timers = TweakCheckService.Evaluate(_ => null, new Dictionary<string, string> { ["useplatformclock"] = "Yes" }, "Normal").Single(check => check.Id == "BcdTimers");
 
         Assert.Multiple(() =>
         {
@@ -207,7 +209,7 @@ public class PlaybookStepTypesTests
             Assert.That(flagged.Preview, Does.Contain($"reg delete \"{dwm}\" /v \"OverlayTestMode\" /f"));
             Assert.That(timers.Preview, Does.Contain("bcdedit /enum {current}"));
             Assert.That(timers.Preview, Does.Contain("/deletevalue '{current}' useplatformclock"));
-            Assert.That(TweakCheckService.Evaluate(_ => null, [], "Normal").Single(check => check.Id == "Mpo").Preview,
+            Assert.That(TweakCheckService.Evaluate(_ => null, new Dictionary<string, string>(), "Normal").Single(check => check.Id == "Mpo").Preview,
                 Does.Not.Contain("reg delete"), "A check at the Windows default changes nothing");
         });
     }
