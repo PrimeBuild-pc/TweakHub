@@ -42,14 +42,14 @@
   <data name="TurnOnHibernation" xml:space="preserve"><value>Turn on hibernation</value></data>
   <data name="HibernationConfirm" xml:space="preserve"><value>Windows creates the hiberfil.sys file on the system drive, usually around 40% of the installed memory. Administrator approval is required.</value></data>
   <data name="LimitTitle" xml:space="preserve"><value>Charge limit</value></data>
-  <data name="LimitDescription" xml:space="preserve"><value>Stops charging before 100%, which slows battery aging. The laptop's firmware applies it, so it also works when TweakHub is closed.</value></data>
+  <data name="LimitDescription" xml:space="preserve"><value>Stops charging before 100%, which slows battery aging. It also works when TweakHub is closed.</value></data>
   <data name="LimitCurrent" xml:space="preserve"><value>Current mode: {0}</value></data>
   <data name="LimitCurrentUnknown" xml:space="preserve"><value>The firmware does not report the current mode. Choose one to set it.</value></data>
   <data name="LimitNeedsAdministrator" xml:space="preserve"><value>Reading the charge limit on this laptop requires administrator approval.</value></data>
   <data name="LimitPassword" xml:space="preserve"><value>The BIOS is protected by an administrator password. Change the charge limit in the BIOS, or ask whoever manages this PC.</value></data>
   <data name="LimitUnsupported" xml:space="preserve"><value>TweakHub cannot set a charge limit on this model. Look for it in the manufacturer's app or in the BIOS, or use the reminder below.</value></data>
   <data name="LimitNotConfirmed" xml:space="preserve"><value>The firmware accepted the request but still reports the previous mode. Restart the PC and check again.</value></data>
-  <data name="LimitConfirm" xml:space="preserve"><value>TweakHub will change this firmware setting to: {0}. The original mode is saved so you can restore it. Administrator approval is required.</value></data>
+  <data name="LimitConfirm" xml:space="preserve"><value>TweakHub will change the charge limit to: {0}. The original mode is saved so you can restore it. Administrator approval is required.</value></data>
   <data name="CheckAsAdministrator" xml:space="preserve"><value>Check as administrator</value></data>
   <data name="ModeWindow" xml:space="preserve"><value>Charge between {0}% and {1}%</value></data>
   <data name="ModeStop" xml:space="preserve"><value>Stop at {0}%</value></data>
@@ -58,12 +58,12 @@
   <data name="ModeFull" xml:space="preserve"><value>Charge to 100%</value></data>
   <data name="ReminderTitle" xml:space="preserve"><value>Charging reminder</value></data>
   <data name="ReminderDescription" xml:space="preserve"><value>A notification tells you when to plug in and when to unplug, on any laptop. It runs as a Windows scheduled task, so it keeps working when TweakHub is closed or removed.</value></data>
-  <data name="ReminderWindow" xml:space="preserve"><value>Windows notifications are turned off on this PC, so the reminder opens a small window that closes by itself.</value></data>
   <data name="ReminderLow" xml:space="preserve"><value>Plug in at</value></data>
   <data name="ReminderHigh" xml:space="preserve"><value>Unplug at</value></data>
-  <data name="ToastPlugIn" xml:space="preserve"><value>Time to plug in the charger</value></data>
-  <data name="ToastUnplug" xml:space="preserve"><value>You can unplug the charger</value></data>
-  <data name="ToastLevel" xml:space="preserve"><value>The battery is at {0}%.</value></data>
+  <data name="CardPlugIn" xml:space="preserve"><value>Plug in the charger</value></data>
+  <data name="CardPlugInText" xml:space="preserve"><value>Charging from here wears the battery less than letting it run down.</value></data>
+  <data name="CardUnplug" xml:space="preserve"><value>Unplug the charger</value></data>
+  <data name="CardUnplugText" xml:space="preserve"><value>Stopping here instead of at 100% makes the battery last longer.</value></data>
   <data name="SaversTitle" xml:space="preserve"><value>Savings on battery</value></data>
   <data name="SaversDescription" xml:space="preserve"><value>These change the active power plan only for battery use; nothing changes when plugged in. Turning a switch off restores the previous value.</value></data>
   <data name="AlreadySet" xml:space="preserve"><value>Already set this way on this PC.</value></data>
@@ -129,4 +129,6 @@
   <data name="ColumnOnBattery" xml:space="preserve"><value>In use on battery</value></data>
   <data name="ColumnPluggedIn" xml:space="preserve"><value>Plugged in</value></data>
   <data name="ReportFooter" xml:space="preserve"><value>Created by TweakHub from Windows battery data. Capacity is estimated by the battery's own electronics and can vary by a few points.</value></data>
+  <data name="ModeHpHealth" xml:space="preserve"><value>HP health mode (about 80%, not enforced on every model)</value></data>
+  <data name="LimitHpNote" xml:space="preserve"><value>A Windows task pauses charging at the limit and resumes it below, even without TweakHub. While the PC is asleep or off, the limit may not hold.</value></data>
 </root>

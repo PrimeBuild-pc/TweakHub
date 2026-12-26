@@ -171,6 +171,54 @@ public class BatteryTests
     public void BiosPasswordBlocksChanges() => Assert.That(ChargeLimitService.Interpret(LaptopVendor.Hp,
         Hp("Minimize Battery Health Management").Replace("\"password\":false", "\"password\":true")).Status, Is.EqualTo(ChargeLimitStatus.PasswordSet));
 
+    private static string HpPause(string current) => Hp(current).Replace("\"raw\":null", "\"raw\":null,\"pause\":true");
+
+    [Test]
+    public void HpOffersLevelsWhenTheFirmwareCanPause()
+    {
+        var bios = ChargeLimitService.Interpret(LaptopVendor.Hp, HpPause("Let HP Manage My Battery Health"));
+        var task = ChargeLimitService.Interpret(LaptopVendor.Hp, HpPause("Custom:50-77"));
+        // The pause needs no BIOS password, and consumer models have no BIOS setting at all.
+        var locked = ChargeLimitService.Interpret(LaptopVendor.Hp, HpPause("Let HP Manage My Battery Health").Replace("\"password\":false", "\"password\":true"));
+        var consumer = ChargeLimitService.Interpret(LaptopVendor.Hp, """{"status":"ok","modes":[],"current":null,"pause":true}""");
+        Assert.Multiple(() =>
+        {
+            Assert.That(bios.Modes, Has.Count.EqualTo(7));
+            Assert.That(bios.Modes[0].Label, Does.Contain("75").And.Contain("80"));
+            Assert.That(bios.Current!.Id, Does.StartWith("Let HP"));
+            Assert.That((task.Current!.Id, task.Current.Limits), Is.EqualTo(("Custom:50-77", true)));
+            foreach (var state in new[] { locked, consumer })
+                Assert.That((state.Status, state.Modes.Count, state.Current!.Id), Is.EqualTo((ChargeLimitStatus.Supported, 5, "100")));
+        });
+    }
+
+    [Test]
+    public async Task HpPauseKeepsItsStateBetweenTheTwoLevels()
+    {
+        (int Percent, bool PluggedIn, bool Paused, bool Expected)[] cases =
+        [
+            (80, true, false, true), (79, true, false, false), (79, true, true, true), (76, true, true, true), (75, true, true, false),
+            (90, false, false, false), (90, false, true, true), (40, false, true, false), (100, true, false, true), (255, true, false, false), (255, true, true, true)
+        ];
+        var result = await PowerShellService.Instance.ExecuteScriptAsync("$start=75;$stop=80;" + HpChargePause.WantFunction + "\n@("
+            + string.Join(",", cases.Select(item => $"(Want {item.Percent} ${item.PluggedIn} ${item.Paused})")) + ") -join ','");
+        Assert.That(result.Output.Trim(), Is.EqualTo(string.Join(",", cases.Select(item => item.Expected))), result.Error);
+    }
+
+    [Test]
+    public void HpPauseTaskNeedsNoFileAndLeavingItRemovesIt()
+    {
+        var script = HpChargePause.BuildScript(75, 80);
+        Assert.Multiple(() =>
+        {
+            Assert.That(script, Does.Not.Contain('"').And.Not.Contain("\n").And.EndWith("Set-Pause $false"));
+            Assert.That(ScheduledTaskXml.Build("x", null, ScheduledTaskXml.PowerShellArguments(script)), Does.Contain("S-1-5-18").And.Contain("BootTrigger"));
+            Assert.That(ChargeLimitService.BuildWriteScript(LaptopVendor.Hp, "Let HP Manage My Battery Health", null), Does.Contain("DeleteTask").And.Contain("SetBIOSSetting"));
+            Assert.That(ChargeLimitService.BuildWriteScript(LaptopVendor.Hp, "100", null), Does.Contain("DeleteTask").And.Not.Contain("SetBIOSSetting"));
+            Assert.That(() => HpChargePause.Install(20, 30), Throws.InstanceOf<ArgumentOutOfRangeException>());
+        });
+    }
+
     [Test]
     public void DellKeepsAWindowChosenElsewhereAndWritesInASafeOrder()
     {
@@ -257,10 +305,11 @@ public class BatteryTests
     {
         var scripts = new[]
         {
-            (LaptopVendor.Hp, "Maximize Battery Health Management"), (LaptopVendor.Dell, "Custom:50-80"), (LaptopVendor.Dell, "Adaptive"),
+            (LaptopVendor.Hp, "Maximize Battery Health Management"), (LaptopVendor.Hp, "Custom:75-80"), (LaptopVendor.Hp, "100"), (LaptopVendor.Dell, "Custom:50-80"), (LaptopVendor.Dell, "Adaptive"),
             (LaptopVendor.Asus, "80"), (LaptopVendor.Lenovo, "Conservation")
         }.Select(item => ChargeLimitService.BuildWriteScript(item.Item1, item.Item2, null) + "\n" + ChargeLimitService.BuildReadScript(item.Item1)).ToList();
         for (var index = 0; index < scripts.Count; index++) await File.WriteAllTextAsync(Path.Combine(_folder, $"{index}.txt"), scripts[index]);
+        await File.WriteAllTextAsync(Path.Combine(_folder, "pause.txt"), HpChargePause.BuildScript(75, 80));
         await AssertScriptsParseAsync();
     }
 
@@ -380,6 +429,16 @@ public class BatteryTests
     }
 
     // Reminder
+
+    [TestCase(1, 0, true)]
+    [TestCase(0, 0, false)]
+    [TestCase(1, 1, false, Description = "A desktop with a USB UPS")]
+    public void OnlyALongTermBatteryMakesALaptop(byte present, byte shortTerm, bool expected)
+    {
+        var capabilities = new byte[76];
+        (capabilities[30], capabilities[31]) = (present, shortTerm);
+        Assert.That(PowerPlanService.IsLaptopBattery(capabilities), Is.EqualTo(expected));
+    }
 
     [Test]
     public async Task ReminderKeepsTheChargeInTheWindow()

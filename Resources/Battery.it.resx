@@ -42,14 +42,14 @@
   <data name="TurnOnHibernation" xml:space="preserve"><value>Attiva ibernazione</value></data>
   <data name="HibernationConfirm" xml:space="preserve"><value>Windows crea il file hiberfil.sys sull’unità di sistema, di solito circa il 40% della memoria installata. Serve l’autorizzazione di un amministratore.</value></data>
   <data name="LimitTitle" xml:space="preserve"><value>Limite di carica</value></data>
-  <data name="LimitDescription" xml:space="preserve"><value>Interrompe la carica prima del 100% e rallenta l’invecchiamento della batteria. Lo applica il firmware del portatile, quindi funziona anche con TweakHub chiuso.</value></data>
+  <data name="LimitDescription" xml:space="preserve"><value>Interrompe la carica prima del 100% e rallenta l’invecchiamento della batteria. Funziona anche con TweakHub chiuso.</value></data>
   <data name="LimitCurrent" xml:space="preserve"><value>Modalità attuale: {0}</value></data>
   <data name="LimitCurrentUnknown" xml:space="preserve"><value>Il firmware non comunica la modalità attuale. Scegline una per impostarla.</value></data>
   <data name="LimitNeedsAdministrator" xml:space="preserve"><value>Su questo portatile la lettura del limite di carica richiede l’autorizzazione di un amministratore.</value></data>
   <data name="LimitPassword" xml:space="preserve"><value>Il BIOS è protetto da una password di amministratore. Cambia il limite di carica dal BIOS o chiedi a chi gestisce il PC.</value></data>
   <data name="LimitUnsupported" xml:space="preserve"><value>TweakHub non può impostare un limite di carica su questo modello. Cercalo nell’app del produttore o nel BIOS, oppure usa il promemoria qui sotto.</value></data>
   <data name="LimitNotConfirmed" xml:space="preserve"><value>Il firmware ha accettato la richiesta ma indica ancora la modalità precedente. Riavvia il PC e ricontrolla.</value></data>
-  <data name="LimitConfirm" xml:space="preserve"><value>TweakHub cambierà questa impostazione del firmware in: {0}. La modalità originale viene salvata e puoi ripristinarla. Serve l’autorizzazione di un amministratore.</value></data>
+  <data name="LimitConfirm" xml:space="preserve"><value>TweakHub cambierà il limite di carica in: {0}. La modalità originale viene salvata e puoi ripristinarla. Serve l’autorizzazione di un amministratore.</value></data>
   <data name="CheckAsAdministrator" xml:space="preserve"><value>Controlla come amministratore</value></data>
   <data name="ModeWindow" xml:space="preserve"><value>Carica tra {0}% e {1}%</value></data>
   <data name="ModeStop" xml:space="preserve"><value>Limite {0}%</value></data>
@@ -58,12 +58,12 @@
   <data name="ModeFull" xml:space="preserve"><value>Carica fino al 100%</value></data>
   <data name="ReminderTitle" xml:space="preserve"><value>Promemoria di carica</value></data>
   <data name="ReminderDescription" xml:space="preserve"><value>Una notifica ti avvisa quando collegare e quando scollegare il caricatore, su qualsiasi portatile. È un’attività pianificata di Windows, quindi continua a funzionare anche se TweakHub è chiuso o viene rimosso.</value></data>
-  <data name="ReminderWindow" xml:space="preserve"><value>Su questo PC le notifiche di Windows sono disattivate: il promemoria apre una piccola finestra che si chiude da sola.</value></data>
   <data name="ReminderLow" xml:space="preserve"><value>Collega al</value></data>
   <data name="ReminderHigh" xml:space="preserve"><value>Scollega al</value></data>
-  <data name="ToastPlugIn" xml:space="preserve"><value>È ora di collegare il caricatore</value></data>
-  <data name="ToastUnplug" xml:space="preserve"><value>Puoi scollegare il caricatore</value></data>
-  <data name="ToastLevel" xml:space="preserve"><value>Livello della batteria: {0}%.</value></data>
+  <data name="CardPlugIn" xml:space="preserve"><value>Collega il caricatore</value></data>
+  <data name="CardPlugInText" xml:space="preserve"><value>Ricaricare adesso usura la batteria meno che lasciarla scaricare del tutto.</value></data>
+  <data name="CardUnplug" xml:space="preserve"><value>Scollega il caricatore</value></data>
+  <data name="CardUnplugText" xml:space="preserve"><value>Fermarsi qui invece che al 100% fa durare di più la batteria.</value></data>
   <data name="SaversTitle" xml:space="preserve"><value>Risparmi a batteria</value></data>
   <data name="SaversDescription" xml:space="preserve"><value>Modificano la combinazione di risparmio energia attiva solo per l’uso a batteria; con il caricatore collegato non cambia nulla. Disattivando un interruttore torna il valore precedente.</value></data>
   <data name="AlreadySet" xml:space="preserve"><value>Già impostato così su questo PC.</value></data>
@@ -129,4 +129,6 @@
   <data name="ColumnOnBattery" xml:space="preserve"><value>In uso a batteria</value></data>
   <data name="ColumnPluggedIn" xml:space="preserve"><value>Collegato</value></data>
   <data name="ReportFooter" xml:space="preserve"><value>Creato da TweakHub con i dati della batteria di Windows. La capacità è stimata dall’elettronica della batteria e può variare di qualche punto.</value></data>
+  <data name="ModeHpHealth" xml:space="preserve"><value>Modalità salute HP (circa 80%, non rispettata su tutti i modelli)</value></data>
+  <data name="LimitHpNote" xml:space="preserve"><value>Un’attività di Windows mette in pausa la carica al limite e la riprende più in basso, anche senza TweakHub. Con il PC sospeso o spento il limite potrebbe non valere.</value></data>
 </root>

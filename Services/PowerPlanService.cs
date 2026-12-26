@@ -41,6 +41,22 @@ public static unsafe class PowerPlanService
     // Read once: the editor asks for every row, and a PC does not gain or lose a battery while the app runs.
     public static bool HasBattery { get; } = GetSystemPowerStatus(out var status) && status.BatteryFlag is not (128 or 255);
 
+    /// <summary>A battery made to work on. A desktop's USB UPS is a battery for Windows too, but it is reported as short term.</summary>
+    public static bool IsLaptop { get; } = HasBattery && ReadCapabilities() is { } capabilities && IsLaptopBattery(capabilities);
+
+    // SYSTEM_POWER_CAPABILITIES: SystemBatteriesPresent at byte 30, BatteriesAreShortTerm at byte 31.
+    internal static bool IsLaptopBattery(byte[] capabilities) => capabilities[30] != 0 && capabilities[31] == 0;
+
+    private static byte[]? ReadCapabilities()
+    {
+        var capabilities = new byte[76];
+        return GetPwrCapabilities(capabilities) ? capabilities : null;
+    }
+
+    [DllImport("powrprof.dll")]
+    [return: MarshalAs(UnmanagedType.U1)]
+    private static extern bool GetPwrCapabilities([Out] byte[] capabilities);
+
     /// <summary>Charge level and charger state; null without a battery or when Windows does not know the level.</summary>
     public static (int Percent, bool PluggedIn)? ReadBattery() =>
         GetSystemPowerStatus(out var status) && status.BatteryFlag is not (128 or 255) && status.BatteryLifePercent <= 100

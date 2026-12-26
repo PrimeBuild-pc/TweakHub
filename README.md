@@ -297,11 +297,11 @@ Review each card's warnings and upstream documentation before using a tool. In p
 <summary><b>🔋 Battery (laptops)</b></summary>
 <br>
 
-The sidebar **Battery** section appears only on PCs with a battery:
+The sidebar **Battery** section appears only on laptops and tablets; a desktop with a USB UPS does not count:
 
 - **Health and PDF report**: capacity left, cycles, real runtime, average draw and standby loss from the Windows battery history, with advice. The report is created on this PC with Microsoft Edge or Chrome and is never uploaded.
-- **Charge limit**: written to the laptop firmware, so it also works while TweakHub is closed. Supported interfaces: HP business models, Dell business models, ASUS, and Lenovo IdeaPad/Legion. The original mode is saved for restore, and a BIOS with an administrator password is left alone.
-- **Charge reminder**: a notification at the levels you choose (30% and 80% by default) on any laptop. It is a Windows scheduled task (`\TweakHub\BatteryReminder-…`) that contains its whole script, so it keeps working when TweakHub is closed, moved or deleted. Switch it off in TweakHub, or delete the task in Task Scheduler.
+- **Charge limit**: also works while TweakHub is closed. It is written to the laptop firmware on Dell business models, ASUS, and Lenovo IdeaPad/Legion. HP firmware can only pause and resume charging, and its own BIOS health mode does not stop at 80% on every model, so there a small Windows task (`TweakHub Charge Limit`, running as SYSTEM) gives the command at the chosen level; it needs neither TweakHub nor any file, and may not hold while the PC is asleep or off. **Restore original** removes the task. The original mode is saved for restore, and a BIOS with an administrator password is left alone.
+- **Charge reminder**: a small card on screen at the levels you choose (30% and 80% by default) on any laptop. It is a Windows scheduled task (`\TweakHub\BatteryReminder-…`) that contains its whole script, so it keeps working when TweakHub is closed, moved or deleted. Switch it off in TweakHub, or delete the task in Task Scheduler.
 - **Savings on battery**: ten power settings changed only for battery use, each with its own backup. Hover a setting to see the equivalent `powercfg` command.
 
 </details>

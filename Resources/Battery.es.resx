@@ -42,14 +42,14 @@
   <data name="TurnOnHibernation" xml:space="preserve"><value>Activar hibernación</value></data>
   <data name="HibernationConfirm" xml:space="preserve"><value>Windows crea el archivo hiberfil.sys en la unidad del sistema, normalmente en torno al 40 % de la memoria instalada. Se necesita la aprobación de un administrador.</value></data>
   <data name="LimitTitle" xml:space="preserve"><value>Límite de carga</value></data>
-  <data name="LimitDescription" xml:space="preserve"><value>Detiene la carga antes del 100 %, lo que frena el envejecimiento de la batería. Lo aplica el firmware del portátil, así que también funciona con TweakHub cerrado.</value></data>
+  <data name="LimitDescription" xml:space="preserve"><value>Detiene la carga antes del 100 % y ralentiza el envejecimiento de la batería. También funciona con TweakHub cerrado.</value></data>
   <data name="LimitCurrent" xml:space="preserve"><value>Modo actual: {0}</value></data>
   <data name="LimitCurrentUnknown" xml:space="preserve"><value>El firmware no indica el modo actual. Elige uno para establecerlo.</value></data>
   <data name="LimitNeedsAdministrator" xml:space="preserve"><value>En este portátil, leer el límite de carga requiere la aprobación de un administrador.</value></data>
   <data name="LimitPassword" xml:space="preserve"><value>La BIOS está protegida con una contraseña de administrador. Cambia el límite de carga en la BIOS o pregunta a quien administra este PC.</value></data>
   <data name="LimitUnsupported" xml:space="preserve"><value>TweakHub no puede establecer un límite de carga en este modelo. Búscalo en la aplicación del fabricante o en la BIOS, o usa el recordatorio de abajo.</value></data>
   <data name="LimitNotConfirmed" xml:space="preserve"><value>El firmware aceptó la solicitud, pero sigue indicando el modo anterior. Reinicia el PC y vuelve a comprobarlo.</value></data>
-  <data name="LimitConfirm" xml:space="preserve"><value>TweakHub cambiará este ajuste del firmware a: {0}. El modo original se guarda para poder restaurarlo. Se necesita la aprobación de un administrador.</value></data>
+  <data name="LimitConfirm" xml:space="preserve"><value>TweakHub cambiará el límite de carga a: {0}. El modo original se guarda para poder restaurarlo. Se necesita la aprobación de un administrador.</value></data>
   <data name="CheckAsAdministrator" xml:space="preserve"><value>Comprobar como administrador</value></data>
   <data name="ModeWindow" xml:space="preserve"><value>Cargar entre {0} % y {1} %</value></data>
   <data name="ModeStop" xml:space="preserve"><value>Detener al {0} %</value></data>
@@ -58,12 +58,12 @@
   <data name="ModeFull" xml:space="preserve"><value>Cargar al 100 %</value></data>
   <data name="ReminderTitle" xml:space="preserve"><value>Recordatorio de carga</value></data>
   <data name="ReminderDescription" xml:space="preserve"><value>Una notificación te avisa de cuándo conectar y desconectar el cargador en cualquier portátil. Es una tarea programada de Windows, así que sigue funcionando aunque TweakHub se cierre o se elimine.</value></data>
-  <data name="ReminderWindow" xml:space="preserve"><value>Las notificaciones de Windows están desactivadas en este PC, así que el recordatorio abre una pequeña ventana que se cierra sola.</value></data>
   <data name="ReminderLow" xml:space="preserve"><value>Conectar al</value></data>
   <data name="ReminderHigh" xml:space="preserve"><value>Desconectar al</value></data>
-  <data name="ToastPlugIn" xml:space="preserve"><value>Es hora de conectar el cargador</value></data>
-  <data name="ToastUnplug" xml:space="preserve"><value>Ya puedes desconectar el cargador</value></data>
-  <data name="ToastLevel" xml:space="preserve"><value>La batería está al {0} %.</value></data>
+  <data name="CardPlugIn" xml:space="preserve"><value>Conecta el cargador</value></data>
+  <data name="CardPlugInText" xml:space="preserve"><value>Cargar ahora desgasta menos la batería que dejar que se agote.</value></data>
+  <data name="CardUnplug" xml:space="preserve"><value>Desconecta el cargador</value></data>
+  <data name="CardUnplugText" xml:space="preserve"><value>Parar aquí en vez de al 100 % alarga la vida de la batería.</value></data>
   <data name="SaversTitle" xml:space="preserve"><value>Ahorros con batería</value></data>
   <data name="SaversDescription" xml:space="preserve"><value>Cambian el plan de energía activo solo para el uso con batería; enchufado no cambia nada. Al desactivar un interruptor vuelve el valor anterior.</value></data>
   <data name="AlreadySet" xml:space="preserve"><value>Ya está configurado así en este PC.</value></data>
@@ -129,4 +129,6 @@
   <data name="ColumnOnBattery" xml:space="preserve"><value>En uso con batería</value></data>
   <data name="ColumnPluggedIn" xml:space="preserve"><value>Enchufado</value></data>
   <data name="ReportFooter" xml:space="preserve"><value>Creado por TweakHub con los datos de batería de Windows. La electrónica de la batería estima la capacidad, que puede variar unos puntos.</value></data>
+  <data name="ModeHpHealth" xml:space="preserve"><value>Modo de salud de HP (alrededor del 80 %, no se aplica en todos los modelos)</value></data>
+  <data name="LimitHpNote" xml:space="preserve"><value>Una tarea de Windows pausa la carga al llegar al límite y la reanuda más abajo, incluso sin TweakHub. Con el PC suspendido o apagado, es posible que el límite no se respete.</value></data>
 </root>

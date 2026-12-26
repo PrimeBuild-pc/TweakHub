@@ -42,14 +42,14 @@
   <data name="TurnOnHibernation" xml:space="preserve"><value>Włącz hibernację</value></data>
   <data name="HibernationConfirm" xml:space="preserve"><value>Windows utworzy na dysku systemowym plik hiberfil.sys, zwykle około 40% zainstalowanej pamięci. Wymagana jest zgoda administratora.</value></data>
   <data name="LimitTitle" xml:space="preserve"><value>Limit ładowania</value></data>
-  <data name="LimitDescription" xml:space="preserve"><value>Kończy ładowanie przed 100%, co spowalnia starzenie baterii. Stosuje go oprogramowanie układowe laptopa, więc działa także po zamknięciu TweakHub.</value></data>
+  <data name="LimitDescription" xml:space="preserve"><value>Zatrzymuje ładowanie przed 100%, co spowalnia starzenie się baterii. Działa także po zamknięciu TweakHub.</value></data>
   <data name="LimitCurrent" xml:space="preserve"><value>Bieżący tryb: {0}</value></data>
   <data name="LimitCurrentUnknown" xml:space="preserve"><value>Oprogramowanie układowe nie podaje bieżącego trybu. Wybierz tryb, aby go ustawić.</value></data>
   <data name="LimitNeedsAdministrator" xml:space="preserve"><value>Odczyt limitu ładowania na tym laptopie wymaga zgody administratora.</value></data>
   <data name="LimitPassword" xml:space="preserve"><value>BIOS jest chroniony hasłem administratora. Zmień limit ładowania w BIOS-ie lub zapytaj osobę zarządzającą tym komputerem.</value></data>
   <data name="LimitUnsupported" xml:space="preserve"><value>TweakHub nie może ustawić limitu ładowania w tym modelu. Poszukaj go w aplikacji producenta lub w BIOS-ie albo użyj przypomnienia poniżej.</value></data>
   <data name="LimitNotConfirmed" xml:space="preserve"><value>Oprogramowanie układowe przyjęło żądanie, ale nadal podaje poprzedni tryb. Uruchom komputer ponownie i sprawdź jeszcze raz.</value></data>
-  <data name="LimitConfirm" xml:space="preserve"><value>TweakHub zmieni to ustawienie oprogramowania układowego na: {0}. Pierwotny tryb zostanie zapisany i można go przywrócić. Wymagana jest zgoda administratora.</value></data>
+  <data name="LimitConfirm" xml:space="preserve"><value>TweakHub zmieni limit ładowania na: {0}. Pierwotny tryb zostanie zapisany, aby można było go przywrócić. Wymagana jest zgoda administratora.</value></data>
   <data name="CheckAsAdministrator" xml:space="preserve"><value>Sprawdź jako administrator</value></data>
   <data name="ModeWindow" xml:space="preserve"><value>Ładuj od {0}% do {1}%</value></data>
   <data name="ModeStop" xml:space="preserve"><value>Zatrzymaj na {0}%</value></data>
@@ -58,12 +58,12 @@
   <data name="ModeFull" xml:space="preserve"><value>Ładuj do 100%</value></data>
   <data name="ReminderTitle" xml:space="preserve"><value>Przypomnienie o ładowaniu</value></data>
   <data name="ReminderDescription" xml:space="preserve"><value>Powiadomienie informuje na każdym laptopie, kiedy podłączyć i odłączyć ładowarkę. Działa jako zaplanowane zadanie systemu Windows, więc nadal działa po zamknięciu lub usunięciu TweakHub.</value></data>
-  <data name="ReminderWindow" xml:space="preserve"><value>Powiadomienia systemu Windows są na tym komputerze wyłączone, dlatego przypomnienie otwiera małe okno, które samo się zamyka.</value></data>
   <data name="ReminderLow" xml:space="preserve"><value>Podłącz przy</value></data>
   <data name="ReminderHigh" xml:space="preserve"><value>Odłącz przy</value></data>
-  <data name="ToastPlugIn" xml:space="preserve"><value>Pora podłączyć ładowarkę</value></data>
-  <data name="ToastUnplug" xml:space="preserve"><value>Możesz odłączyć ładowarkę</value></data>
-  <data name="ToastLevel" xml:space="preserve"><value>Poziom baterii: {0}%.</value></data>
+  <data name="CardPlugIn" xml:space="preserve"><value>Podłącz ładowarkę</value></data>
+  <data name="CardPlugInText" xml:space="preserve"><value>Ładowanie od tego poziomu zużywa baterię mniej niż pełne rozładowanie.</value></data>
+  <data name="CardUnplug" xml:space="preserve"><value>Odłącz ładowarkę</value></data>
+  <data name="CardUnplugText" xml:space="preserve"><value>Zakończenie teraz, a nie przy 100%, wydłuża żywotność baterii.</value></data>
   <data name="SaversTitle" xml:space="preserve"><value>Oszczędności na baterii</value></data>
   <data name="SaversDescription" xml:space="preserve"><value>Zmieniają aktywny plan zasilania tylko dla pracy na baterii; po podłączeniu zasilacza nic się nie zmienia. Wyłączenie przełącznika przywraca poprzednią wartość.</value></data>
   <data name="AlreadySet" xml:space="preserve"><value>Na tym komputerze już tak ustawiono.</value></data>
@@ -129,4 +129,6 @@
   <data name="ColumnOnBattery" xml:space="preserve"><value>Praca na baterii</value></data>
   <data name="ColumnPluggedIn" xml:space="preserve"><value>Podłączony</value></data>
   <data name="ReportFooter" xml:space="preserve"><value>Utworzono w TweakHub na podstawie danych baterii z Windows. Pojemność szacuje elektronika baterii i może się ona różnić o kilka punktów.</value></data>
+  <data name="ModeHpHealth" xml:space="preserve"><value>Tryb ochrony baterii HP (około 80%, nie działa na każdym modelu)</value></data>
+  <data name="LimitHpNote" xml:space="preserve"><value>Zadanie systemu Windows wstrzymuje ładowanie po osiągnięciu limitu i wznawia je poniżej, także bez TweakHub. Gdy komputer jest uśpiony lub wyłączony, limit może nie obowiązywać.</value></data>
 </root>

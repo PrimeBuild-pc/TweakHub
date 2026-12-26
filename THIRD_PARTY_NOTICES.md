@@ -39,7 +39,8 @@ SOFTWARE.
 
 ## Battery charge limit references
 
-The charge limit in `Services/ChargeLimitService.cs` talks to laptop firmware through interfaces documented by these GPL-3.0 projects. No source code was copied, only the control codes and value meanings:
+The charge limit in `Services/ChargeLimitService.cs` (and `HpChargePause.cs`) talks to laptop firmware through interfaces documented by these projects (GPL-3.0, the last one MIT or Apache-2.0). No source code was copied, only the control codes and value meanings:
 
 - [Lenovo Legion Toolkit](https://github.com/BartoszCichecki/LenovoLegionToolkit): `EnergyDrv` battery conservation mode
 - [G-Helper](https://github.com/seerge/g-helper): ASUS WMI charge limit
+- [hp-charge-limit-rs](https://github.com/kralonur/hp-charge-limit-rs): HP BIOS WMI command that pauses charging

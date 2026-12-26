@@ -42,14 +42,14 @@
   <data name="TurnOnHibernation" xml:space="preserve"><value>روشن کردن خواب زمستانی</value></data>
   <data name="HibernationConfirm" xml:space="preserve"><value>Windows پروندهٔ hiberfil.sys را در درایو سیستم می‌سازد که معمولاً حدود ۴۰٪ حافظهٔ نصب‌شده است. تأیید مدیر سیستم لازم است.</value></data>
   <data name="LimitTitle" xml:space="preserve"><value>محدودیت شارژ</value></data>
-  <data name="LimitDescription" xml:space="preserve"><value>شارژ را پیش از ۱۰۰٪ متوقف می‌کند و پیر شدن باتری را کند می‌کند. میان‌افزار لپ‌تاپ آن را اعمال می‌کند، پس با بسته بودن TweakHub هم کار می‌کند.</value></data>
+  <data name="LimitDescription" xml:space="preserve"><value>شارژ را پیش از 100% متوقف می‌کند و فرسودگی باتری را کند می‌کند. با بسته بودن TweakHub هم کار می‌کند.</value></data>
   <data name="LimitCurrent" xml:space="preserve"><value>حالت کنونی: {0}</value></data>
   <data name="LimitCurrentUnknown" xml:space="preserve"><value>میان‌افزار حالت کنونی را گزارش نمی‌کند. برای تنظیم، یکی را انتخاب کنید.</value></data>
   <data name="LimitNeedsAdministrator" xml:space="preserve"><value>خواندن محدودیت شارژ در این لپ‌تاپ به تأیید مدیر سیستم نیاز دارد.</value></data>
   <data name="LimitPassword" xml:space="preserve"><value>BIOS با گذرواژهٔ مدیر محافظت شده است. محدودیت شارژ را در BIOS تغییر دهید یا از مدیر این رایانه بپرسید.</value></data>
   <data name="LimitUnsupported" xml:space="preserve"><value>TweakHub نمی‌تواند در این مدل محدودیت شارژ تعیین کند. آن را در برنامهٔ سازنده یا BIOS پیدا کنید یا از یادآور زیر استفاده کنید.</value></data>
   <data name="LimitNotConfirmed" xml:space="preserve"><value>میان‌افزار درخواست را پذیرفت ولی هنوز حالت پیشین را گزارش می‌کند. رایانه را دوباره راه‌اندازی و باز بررسی کنید.</value></data>
-  <data name="LimitConfirm" xml:space="preserve"><value>TweakHub این تنظیم میان‌افزار را به این حالت تغییر می‌دهد: {0}. حالت اصلی ذخیره می‌شود و قابل بازگرداندن است. تأیید مدیر سیستم لازم است.</value></data>
+  <data name="LimitConfirm" xml:space="preserve"><value>TweakHub حد شارژ را به این مقدار تغییر می‌دهد: {0}. حالت اصلی ذخیره می‌شود و می‌توانید آن را بازیابی کنید. تأیید مدیر سیستم لازم است.</value></data>
   <data name="CheckAsAdministrator" xml:space="preserve"><value>بررسی به‌عنوان مدیر سیستم</value></data>
   <data name="ModeWindow" xml:space="preserve"><value>شارژ بین {0}% و {1}%</value></data>
   <data name="ModeStop" xml:space="preserve"><value>توقف در {0}%</value></data>
@@ -58,12 +58,12 @@
   <data name="ModeFull" xml:space="preserve"><value>شارژ تا ۱۰۰٪</value></data>
   <data name="ReminderTitle" xml:space="preserve"><value>یادآور شارژ</value></data>
   <data name="ReminderDescription" xml:space="preserve"><value>اعلان در هر لپ‌تاپی به شما می‌گوید چه زمانی شارژر را وصل یا جدا کنید. این یک کار زمان‌بندی‌شدهٔ Windows است، پس با بستن یا حذف TweakHub هم به کار ادامه می‌دهد.</value></data>
-  <data name="ReminderWindow" xml:space="preserve"><value>اعلان‌های Windows در این رایانه خاموش است؛ بنابراین یادآور پنجرهٔ کوچکی باز می‌کند که خودش بسته می‌شود.</value></data>
   <data name="ReminderLow" xml:space="preserve"><value>وصل کردن در</value></data>
   <data name="ReminderHigh" xml:space="preserve"><value>جدا کردن در</value></data>
-  <data name="ToastPlugIn" xml:space="preserve"><value>وقت وصل کردن شارژر است</value></data>
-  <data name="ToastUnplug" xml:space="preserve"><value>می‌توانید شارژر را جدا کنید</value></data>
-  <data name="ToastLevel" xml:space="preserve"><value>شارژ باتری {0}% است.</value></data>
+  <data name="CardPlugIn" xml:space="preserve"><value>شارژر را وصل کنید</value></data>
+  <data name="CardPlugInText" xml:space="preserve"><value>شارژ کردن از این سطح، باتری را کمتر از تخلیهٔ کامل فرسوده می‌کند.</value></data>
+  <data name="CardUnplug" xml:space="preserve"><value>شارژر را جدا کنید</value></data>
+  <data name="CardUnplugText" xml:space="preserve"><value>توقف در اینجا به‌جای ۱۰۰٪ عمر باتری را بیشتر می‌کند.</value></data>
   <data name="SaversTitle" xml:space="preserve"><value>صرفه‌جویی با باتری</value></data>
   <data name="SaversDescription" xml:space="preserve"><value>طرح نیروی فعال را فقط برای کار با باتری تغییر می‌دهند؛ هنگام اتصال به برق چیزی تغییر نمی‌کند. خاموش کردن هر کلید مقدار پیشین را برمی‌گرداند.</value></data>
   <data name="AlreadySet" xml:space="preserve"><value>در این رایانه از پیش همین‌طور تنظیم شده است.</value></data>
@@ -129,4 +129,6 @@
   <data name="ColumnOnBattery" xml:space="preserve"><value>کار با باتری</value></data>
   <data name="ColumnPluggedIn" xml:space="preserve"><value>متصل به برق</value></data>
   <data name="ReportFooter" xml:space="preserve"><value>ساختهٔ TweakHub از دادهٔ باتری Windows. ظرفیت را مدار خود باتری برآورد می‌کند و ممکن است چند واحد تفاوت داشته باشد.</value></data>
+  <data name="ModeHpHealth" xml:space="preserve"><value>حالت سلامت باتری HP (حدود 80%، در همه مدل‌ها اعمال نمی‌شود)</value></data>
+  <data name="LimitHpNote" xml:space="preserve"><value>یک وظیفه ویندوز شارژ را در حد تعیین‌شده متوقف می‌کند و در سطح پایین‌تر ادامه می‌دهد، حتی بدون TweakHub. وقتی رایانه در حالت خواب یا خاموش است، ممکن است این حد رعایت نشود.</value></data>
 </root>

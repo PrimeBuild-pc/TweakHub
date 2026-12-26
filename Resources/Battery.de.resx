@@ -42,14 +42,14 @@
   <data name="TurnOnHibernation" xml:space="preserve"><value>Ruhezustand aktivieren</value></data>
   <data name="HibernationConfirm" xml:space="preserve"><value>Windows legt auf dem Systemlaufwerk die Datei hiberfil.sys an, meist etwa 40 % des Arbeitsspeichers. Eine Administratorfreigabe ist erforderlich.</value></data>
   <data name="LimitTitle" xml:space="preserve"><value>Ladelimit</value></data>
-  <data name="LimitDescription" xml:space="preserve"><value>Beendet das Laden vor 100 % und verlangsamt so die Alterung des Akkus. Die Firmware des Laptops setzt es um, daher wirkt es auch, wenn TweakHub geschlossen ist.</value></data>
+  <data name="LimitDescription" xml:space="preserve"><value>Beendet das Laden vor 100 % und verlangsamt so die Alterung des Akkus. Funktioniert auch, wenn TweakHub geschlossen ist.</value></data>
   <data name="LimitCurrent" xml:space="preserve"><value>Aktueller Modus: {0}</value></data>
   <data name="LimitCurrentUnknown" xml:space="preserve"><value>Die Firmware meldet den aktuellen Modus nicht. Wähle einen aus, um ihn festzulegen.</value></data>
   <data name="LimitNeedsAdministrator" xml:space="preserve"><value>Auf diesem Laptop ist zum Lesen des Ladelimits eine Administratorfreigabe nötig.</value></data>
   <data name="LimitPassword" xml:space="preserve"><value>Das BIOS ist durch ein Administratorkennwort geschützt. Ändere das Ladelimit im BIOS oder frage, wer diesen PC verwaltet.</value></data>
   <data name="LimitUnsupported" xml:space="preserve"><value>TweakHub kann bei diesem Modell kein Ladelimit setzen. Suche es in der App des Herstellers oder im BIOS oder nutze die Erinnerung unten.</value></data>
   <data name="LimitNotConfirmed" xml:space="preserve"><value>Die Firmware hat die Anfrage angenommen, meldet aber noch den vorherigen Modus. Starte den PC neu und prüfe erneut.</value></data>
-  <data name="LimitConfirm" xml:space="preserve"><value>TweakHub ändert diese Firmware-Einstellung in: {0}. Der ursprüngliche Modus wird gespeichert und lässt sich wiederherstellen. Eine Administratorfreigabe ist erforderlich.</value></data>
+  <data name="LimitConfirm" xml:space="preserve"><value>TweakHub ändert das Ladelimit in: {0}. Der ursprüngliche Modus wird gespeichert und lässt sich wiederherstellen. Eine Administratorfreigabe ist erforderlich.</value></data>
   <data name="CheckAsAdministrator" xml:space="preserve"><value>Als Administrator prüfen</value></data>
   <data name="ModeWindow" xml:space="preserve"><value>Zwischen {0} % und {1} % laden</value></data>
   <data name="ModeStop" xml:space="preserve"><value>Bei {0} % stoppen</value></data>
@@ -58,12 +58,12 @@
   <data name="ModeFull" xml:space="preserve"><value>Bis 100 % laden</value></data>
   <data name="ReminderTitle" xml:space="preserve"><value>Ladeerinnerung</value></data>
   <data name="ReminderDescription" xml:space="preserve"><value>Eine Benachrichtigung sagt dir auf jedem Laptop, wann du das Ladegerät anschließen und trennen solltest. Sie läuft als geplante Aufgabe von Windows und funktioniert daher weiter, wenn TweakHub geschlossen oder entfernt wird.</value></data>
-  <data name="ReminderWindow" xml:space="preserve"><value>Auf diesem PC sind Windows-Benachrichtigungen ausgeschaltet. Die Erinnerung öffnet daher ein kleines Fenster, das sich von selbst schließt.</value></data>
   <data name="ReminderLow" xml:space="preserve"><value>Anschließen bei</value></data>
   <data name="ReminderHigh" xml:space="preserve"><value>Trennen bei</value></data>
-  <data name="ToastPlugIn" xml:space="preserve"><value>Zeit, das Ladegerät anzuschließen</value></data>
-  <data name="ToastUnplug" xml:space="preserve"><value>Du kannst das Ladegerät trennen</value></data>
-  <data name="ToastLevel" xml:space="preserve"><value>Der Akku steht bei {0} %.</value></data>
+  <data name="CardPlugIn" xml:space="preserve"><value>Ladegerät anschließen</value></data>
+  <data name="CardPlugInText" xml:space="preserve"><value>Jetzt zu laden schont den Akku mehr, als ihn ganz zu entladen.</value></data>
+  <data name="CardUnplug" xml:space="preserve"><value>Ladegerät trennen</value></data>
+  <data name="CardUnplugText" xml:space="preserve"><value>Wer hier statt bei 100 % aufhört, hat länger etwas vom Akku.</value></data>
   <data name="SaversTitle" xml:space="preserve"><value>Einsparungen im Akkubetrieb</value></data>
   <data name="SaversDescription" xml:space="preserve"><value>Sie ändern den aktiven Energiesparplan nur für den Akkubetrieb; mit Netzteil ändert sich nichts. Beim Ausschalten kehrt der vorherige Wert zurück.</value></data>
   <data name="AlreadySet" xml:space="preserve"><value>Auf diesem PC bereits so eingestellt.</value></data>
@@ -129,4 +129,6 @@
   <data name="ColumnOnBattery" xml:space="preserve"><value>Nutzung im Akkubetrieb</value></data>
   <data name="ColumnPluggedIn" xml:space="preserve"><value>Am Netzteil</value></data>
   <data name="ReportFooter" xml:space="preserve"><value>Von TweakHub aus den Akkudaten von Windows erstellt. Die Kapazität schätzt die Elektronik des Akkus; sie kann um einige Punkte schwanken.</value></data>
+  <data name="ModeHpHealth" xml:space="preserve"><value>HP-Akkuschonmodus (etwa 80 %, nicht auf jedem Modell wirksam)</value></data>
+  <data name="LimitHpNote" xml:space="preserve"><value>Eine Windows-Aufgabe pausiert das Laden am Limit und setzt es darunter fort, auch ohne TweakHub. Im Energiesparmodus oder bei ausgeschaltetem PC gilt das Limit möglicherweise nicht.</value></data>
 </root>

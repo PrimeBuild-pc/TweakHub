@@ -178,6 +178,7 @@ public partial class BatteryPage : System.Windows.Controls.Page
         var usable = state.Status == ChargeLimitStatus.Supported;
         LimitPanel.Visibility = usable ? Visibility.Visible : Visibility.Collapsed;
         LimitCheckButton.Visibility = state.Status == ChargeLimitStatus.NeedsAdministrator ? Visibility.Visible : Visibility.Collapsed;
+        LimitNote.Visibility = usable && state.Vendor == LaptopVendor.Hp && state.Modes.Any(mode => mode.Window is not null) ? Visibility.Visible : Visibility.Collapsed;
         LimitBox.ItemsSource = state.Modes;
         LimitBox.SelectedItem = state.Current;
         LimitRestoreButton.Visibility = usable && ChargeLimitService.Instance.HasBackup ? Visibility.Visible : Visibility.Collapsed;
@@ -251,7 +252,6 @@ public partial class BatteryPage : System.Windows.Controls.Page
         LowBox.SelectedItem = settings.Low;
         HighBox.SelectedItem = settings.High;
         ReminderSwitch.IsOn = settings.Enabled;
-        ReminderNote.Visibility = BatteryReminderService.NotificationsOff ? Visibility.Visible : Visibility.Collapsed;
         _updating = false;
     }
 

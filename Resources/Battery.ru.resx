@@ -42,14 +42,14 @@
   <data name="TurnOnHibernation" xml:space="preserve"><value>Включить гибернацию</value></data>
   <data name="HibernationConfirm" xml:space="preserve"><value>Windows создаст на системном диске файл hiberfil.sys, обычно около 40% объёма установленной памяти. Требуется разрешение администратора.</value></data>
   <data name="LimitTitle" xml:space="preserve"><value>Предел зарядки</value></data>
-  <data name="LimitDescription" xml:space="preserve"><value>Останавливает зарядку до 100% и замедляет старение батареи. Предел применяет прошивка ноутбука, поэтому он действует и при закрытом TweakHub.</value></data>
+  <data name="LimitDescription" xml:space="preserve"><value>Останавливает зарядку до 100 %, что замедляет старение батареи. Работает и при закрытом TweakHub.</value></data>
   <data name="LimitCurrent" xml:space="preserve"><value>Текущий режим: {0}</value></data>
   <data name="LimitCurrentUnknown" xml:space="preserve"><value>Прошивка не сообщает текущий режим. Выберите режим, чтобы задать его.</value></data>
   <data name="LimitNeedsAdministrator" xml:space="preserve"><value>На этом ноутбуке для чтения предела зарядки требуется разрешение администратора.</value></data>
   <data name="LimitPassword" xml:space="preserve"><value>BIOS защищён паролем администратора. Измените предел зарядки в BIOS или обратитесь к тому, кто управляет этим ПК.</value></data>
   <data name="LimitUnsupported" xml:space="preserve"><value>TweakHub не может задать предел зарядки на этой модели. Поищите его в приложении производителя или в BIOS либо используйте напоминание ниже.</value></data>
   <data name="LimitNotConfirmed" xml:space="preserve"><value>Прошивка приняла запрос, но всё ещё сообщает прежний режим. Перезагрузите ПК и проверьте снова.</value></data>
-  <data name="LimitConfirm" xml:space="preserve"><value>TweakHub изменит этот параметр прошивки на: {0}. Исходный режим сохраняется, его можно вернуть. Требуется разрешение администратора.</value></data>
+  <data name="LimitConfirm" xml:space="preserve"><value>TweakHub изменит предел зарядки на: {0}. Исходный режим сохраняется, и его можно восстановить. Требуется разрешение администратора.</value></data>
   <data name="CheckAsAdministrator" xml:space="preserve"><value>Проверить от имени администратора</value></data>
   <data name="ModeWindow" xml:space="preserve"><value>Заряжать от {0}% до {1}%</value></data>
   <data name="ModeStop" xml:space="preserve"><value>Остановить на {0}%</value></data>
@@ -58,12 +58,12 @@
   <data name="ModeFull" xml:space="preserve"><value>Заряжать до 100%</value></data>
   <data name="ReminderTitle" xml:space="preserve"><value>Напоминание о зарядке</value></data>
   <data name="ReminderDescription" xml:space="preserve"><value>Уведомление на любом ноутбуке подскажет, когда подключить и когда отключить зарядное устройство. Это запланированная задача Windows, поэтому она продолжает работать, если TweakHub закрыт или удалён.</value></data>
-  <data name="ReminderWindow" xml:space="preserve"><value>Уведомления Windows на этом ПК отключены, поэтому напоминание открывает небольшое окно, которое закрывается само.</value></data>
   <data name="ReminderLow" xml:space="preserve"><value>Подключить при</value></data>
   <data name="ReminderHigh" xml:space="preserve"><value>Отключить при</value></data>
-  <data name="ToastPlugIn" xml:space="preserve"><value>Пора подключить зарядное устройство</value></data>
-  <data name="ToastUnplug" xml:space="preserve"><value>Можно отключить зарядное устройство</value></data>
-  <data name="ToastLevel" xml:space="preserve"><value>Уровень заряда: {0}%.</value></data>
+  <data name="CardPlugIn" xml:space="preserve"><value>Подключите зарядное устройство</value></data>
+  <data name="CardPlugInText" xml:space="preserve"><value>Зарядка с этого уровня изнашивает батарею меньше, чем полный разряд.</value></data>
+  <data name="CardUnplug" xml:space="preserve"><value>Отключите зарядное устройство</value></data>
+  <data name="CardUnplugText" xml:space="preserve"><value>Если остановиться здесь, а не на 100%, батарея прослужит дольше.</value></data>
   <data name="SaversTitle" xml:space="preserve"><value>Экономия при работе от батареи</value></data>
   <data name="SaversDescription" xml:space="preserve"><value>Меняет активную схему питания только для работы от батареи; при питании от сети ничего не меняется. Выключение переключателя возвращает прежнее значение.</value></data>
   <data name="AlreadySet" xml:space="preserve"><value>На этом ПК уже так настроено.</value></data>
@@ -129,4 +129,6 @@
   <data name="ColumnOnBattery" xml:space="preserve"><value>Работа от батареи</value></data>
   <data name="ColumnPluggedIn" xml:space="preserve"><value>От сети</value></data>
   <data name="ReportFooter" xml:space="preserve"><value>Создано в TweakHub по данным батареи из Windows. Ёмкость оценивает электроника батареи, она может отличаться на несколько пунктов.</value></data>
+  <data name="ModeHpHealth" xml:space="preserve"><value>Режим сбережения HP (около 80 %, действует не на всех моделях)</value></data>
+  <data name="LimitHpNote" xml:space="preserve"><value>Задача Windows приостанавливает зарядку на пределе и возобновляет её ниже, даже без TweakHub. Когда ПК спит или выключен, предел может не соблюдаться.</value></data>
 </root>

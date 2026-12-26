@@ -42,14 +42,14 @@
   <data name="TurnOnHibernation" xml:space="preserve"><value>최대 절전 모드 켜기</value></data>
   <data name="HibernationConfirm" xml:space="preserve"><value>Windows가 시스템 드라이브에 hiberfil.sys 파일을 만듭니다. 크기는 보통 설치된 메모리의 약 40%입니다. 관리자 승인이 필요합니다.</value></data>
   <data name="LimitTitle" xml:space="preserve"><value>충전 한도</value></data>
-  <data name="LimitDescription" xml:space="preserve"><value>100%가 되기 전에 충전을 멈춰 배터리 노화를 늦춥니다. 노트북 펌웨어가 적용하므로 TweakHub를 닫아도 작동합니다.</value></data>
+  <data name="LimitDescription" xml:space="preserve"><value>100%가 되기 전에 충전을 멈춰 배터리 노화를 늦춥니다. TweakHub를 닫아도 작동합니다.</value></data>
   <data name="LimitCurrent" xml:space="preserve"><value>현재 모드: {0}</value></data>
   <data name="LimitCurrentUnknown" xml:space="preserve"><value>펌웨어가 현재 모드를 알려 주지 않습니다. 설정할 모드를 선택하세요.</value></data>
   <data name="LimitNeedsAdministrator" xml:space="preserve"><value>이 노트북에서 충전 한도를 읽으려면 관리자 승인이 필요합니다.</value></data>
   <data name="LimitPassword" xml:space="preserve"><value>BIOS가 관리자 암호로 보호되어 있습니다. BIOS에서 충전 한도를 바꾸거나 이 PC의 관리자에게 문의하세요.</value></data>
   <data name="LimitUnsupported" xml:space="preserve"><value>이 모델에서는 TweakHub로 충전 한도를 설정할 수 없습니다. 제조사 앱이나 BIOS에서 찾아보거나 아래 알림을 사용하세요.</value></data>
   <data name="LimitNotConfirmed" xml:space="preserve"><value>펌웨어가 요청을 받았지만 아직 이전 모드를 표시합니다. PC를 다시 시작한 후 다시 확인하세요.</value></data>
-  <data name="LimitConfirm" xml:space="preserve"><value>TweakHub가 이 펌웨어 설정을 다음으로 변경합니다: {0}. 원래 모드는 저장되어 복원할 수 있습니다. 관리자 승인이 필요합니다.</value></data>
+  <data name="LimitConfirm" xml:space="preserve"><value>TweakHub가 충전 한도를 다음으로 변경합니다: {0}. 원래 모드는 저장되므로 복원할 수 있습니다. 관리자 승인이 필요합니다.</value></data>
   <data name="CheckAsAdministrator" xml:space="preserve"><value>관리자 권한으로 확인</value></data>
   <data name="ModeWindow" xml:space="preserve"><value>{0}%와 {1}% 사이에서 충전</value></data>
   <data name="ModeStop" xml:space="preserve"><value>{0}%에서 중지</value></data>
@@ -58,12 +58,12 @@
   <data name="ModeFull" xml:space="preserve"><value>100%까지 충전</value></data>
   <data name="ReminderTitle" xml:space="preserve"><value>충전 알림</value></data>
   <data name="ReminderDescription" xml:space="preserve"><value>모든 노트북에서 충전기를 연결하고 분리할 때를 알림으로 알려 줍니다. Windows 예약 작업으로 실행되므로 TweakHub를 닫거나 삭제해도 계속 작동합니다.</value></data>
-  <data name="ReminderWindow" xml:space="preserve"><value>이 PC에서는 Windows 알림이 꺼져 있어 저절로 닫히는 작은 창으로 알려 줍니다.</value></data>
   <data name="ReminderLow" xml:space="preserve"><value>연결 시점</value></data>
   <data name="ReminderHigh" xml:space="preserve"><value>분리 시점</value></data>
-  <data name="ToastPlugIn" xml:space="preserve"><value>충전기를 연결할 때입니다</value></data>
-  <data name="ToastUnplug" xml:space="preserve"><value>충전기를 분리해도 됩니다</value></data>
-  <data name="ToastLevel" xml:space="preserve"><value>배터리 잔량은 {0}%입니다.</value></data>
+  <data name="CardPlugIn" xml:space="preserve"><value>충전기를 연결하세요</value></data>
+  <data name="CardPlugInText" xml:space="preserve"><value>완전히 방전하는 것보다 지금 충전하는 편이 배터리 노화가 적습니다.</value></data>
+  <data name="CardUnplug" xml:space="preserve"><value>충전기를 분리하세요</value></data>
+  <data name="CardUnplugText" xml:space="preserve"><value>100%까지 채우지 않고 여기서 멈추면 배터리가 더 오래갑니다.</value></data>
   <data name="SaversTitle" xml:space="preserve"><value>배터리 사용 시 절전</value></data>
   <data name="SaversDescription" xml:space="preserve"><value>현재 전원 관리 옵션의 배터리 사용 값만 바꿉니다. 전원에 연결하면 달라지는 것이 없습니다. 스위치를 끄면 이전 값으로 돌아갑니다.</value></data>
   <data name="AlreadySet" xml:space="preserve"><value>이 PC에 이미 설정되어 있습니다.</value></data>
@@ -129,4 +129,6 @@
   <data name="ColumnOnBattery" xml:space="preserve"><value>배터리로 사용</value></data>
   <data name="ColumnPluggedIn" xml:space="preserve"><value>전원 연결</value></data>
   <data name="ReportFooter" xml:space="preserve"><value>TweakHub가 Windows 배터리 데이터로 만들었습니다. 용량은 배터리 자체 회로가 추정하며 몇 포인트 차이가 날 수 있습니다.</value></data>
+  <data name="ModeHpHealth" xml:space="preserve"><value>HP 배터리 보호 모드(약 80%, 일부 모델에서는 적용되지 않음)</value></data>
+  <data name="LimitHpNote" xml:space="preserve"><value>Windows 작업이 한도에서 충전을 일시 중지하고 더 낮아지면 다시 시작합니다. TweakHub가 없어도 작동합니다. PC가 절전 상태이거나 꺼져 있으면 한도가 지켜지지 않을 수 있습니다.</value></data>
 </root>

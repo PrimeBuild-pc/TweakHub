@@ -30,7 +30,7 @@ public sealed record ChargeMode(string Id)
     {
         var mode = new ChargeMode(id);
         if (mode.Window is { } window) return L.Format("Battery:ModeWindow", window.Start, window.Stop);
-        if (mode.IsHpMaximum) return L.Format("Battery:ModeStop", 80);
+        if (mode.IsHpMaximum) return L.Get("Battery:ModeHpHealth");
         if (Percent(id) is < 100 and var percent) return L.Format("Battery:ModeStop", percent);
         if (id == ChargeLimitService.Conservation) return L.Get("Battery:ModeConservation");
         if (id is "100" or "Standard" or ChargeLimitService.Normal || id.StartsWith("Minimize", StringComparison.OrdinalIgnoreCase)) return L.Get("Battery:ModeFull");
@@ -45,7 +45,7 @@ public sealed record ChargeLimitState(LaptopVendor Vendor, ChargeLimitStatus Sta
 /// The charge limit lives in the laptop's firmware and Windows has no common way to set it, so each manufacturer
 /// needs its own interface:
 /// HP business models and Dell expose their BIOS settings through WMI, ASUS a WMI method, Lenovo IdeaPad and Legion
-/// the Energy Management driver. Reads run as the user where the firmware allows it; writes always ask for UAC.
+/// the Energy Management driver. HP's own modes do not always stop at a level, so <see cref="HpChargePause"/> does that. Reads run as the user where the firmware allows it; writes always ask for UAC.
 /// </summary>
 public sealed class ChargeLimitService
 {
@@ -79,7 +79,7 @@ public sealed class ChargeLimitService
 
     public bool HasBackup => JsonStore.Load<Backup>(_path).Original is not null;
 
-    private sealed record Reading(string? Status, string? Current, string[]? Modes, bool Password, uint? Raw);
+    private sealed record Reading(string? Status, string? Current, string[]? Modes, bool Password, uint? Raw, bool Pause = false);
 
     public async Task<ChargeLimitState> ReadAsync(bool elevated = false)
     {
@@ -101,9 +101,13 @@ public sealed class ChargeLimitService
 
         var current = vendor == LaptopVendor.Lenovo ? reading.Raw is { } raw ? DecodeLenovo(raw) : null : reading.Current;
         if (vendor == LaptopVendor.Lenovo && current is null) return new(vendor, ChargeLimitStatus.Unsupported, [], null);
+        // Pausing the charge needs neither the BIOS setting nor its password.
+        var bios = reading.Pause && reading.Password ? [] : reading.Modes ?? [];
+        if (reading.Pause && bios.Length == 0 && (current is null || new ChargeMode(current).Window is null)) current = "100";
         var modes = (vendor switch
         {
-            LaptopVendor.Hp => reading.Modes ?? [],
+            LaptopVendor.Hp when reading.Pause => HpChargePause.Windows.Concat(bios.Length > 0 ? bios : ["100"]),
+            LaptopVendor.Hp => bios,
             LaptopVendor.Dell => new[] { "Custom:50-80", "Custom:50-70", "Custom:50-60" }.Concat(new[] { "Adaptive", "Standard" }.Intersect(reading.Modes ?? [])),
             LaptopVendor.Asus => ["80", "60", "100"],
             _ => [Conservation, Normal]
@@ -112,7 +116,7 @@ public sealed class ChargeLimitService
         // A value chosen in the vendor's own tool stays visible instead of being shown as something else.
         if (!string.IsNullOrEmpty(current) && !modes.Contains(current)) modes.Add(current);
         var list = modes.Select(mode => new ChargeMode(mode)).ToList();
-        return new(vendor, reading.Password ? ChargeLimitStatus.PasswordSet : ChargeLimitStatus.Supported, list,
+        return new(vendor, reading.Password && !reading.Pause ? ChargeLimitStatus.PasswordSet : ChargeLimitStatus.Supported, list,
             list.FirstOrDefault(mode => mode.Id == current));
     }
 
@@ -167,11 +171,14 @@ public sealed class ChargeLimitService
         var body = vendor switch
         {
             LaptopVendor.Hp => $$"""
-                $s = Get-CimInstance -Namespace root/HP/InstrumentedBIOS -ClassName HP_BIOSEnumeration -Filter "Name='{{HpSetting}}'"
-                if (-not $s -or $s.IsReadOnly) { throw 'missing' }
-                $r.current = $s.CurrentValue
-                $r.modes = @($s.PossibleValues)
-                $r.password = [bool](Get-CimInstance -Namespace root/HP/InstrumentedBIOS -ClassName HP_BIOSPassword -Filter "Name='Setup Password'" | Where-Object { $_.IsSet })
+                $s = try { Get-CimInstance -Namespace root/HP/InstrumentedBIOS -ClassName HP_BIOSEnumeration -Filter "Name='{{HpSetting}}'" } catch { $failure = $_ }
+                if ($s -and -not $s.IsReadOnly) {
+                    $r.current = $s.CurrentValue
+                    $r.modes = @($s.PossibleValues)
+                }
+                {{HpChargePause.Read}}
+                if (-not $r.modes -and -not $r.pause) { if ($failure) { throw $failure } else { throw 'missing' } }
+                if ($r.modes) { $r.password = [bool](Get-CimInstance -Namespace root/HP/InstrumentedBIOS -ClassName HP_BIOSPassword -Filter "Name='Setup Password'" | Where-Object { $_.IsSet }) }
                 """,
             LaptopVendor.Dell => """
                 $ns = 'root/dcim/sysman/biosattributes'
@@ -213,8 +220,12 @@ public sealed class ChargeLimitService
     {
         switch (vendor)
         {
+            case LaptopVendor.Hp when new ChargeMode(mode).Window is { } pause:
+                return HpChargePause.Install(pause.Start, pause.Stop);
+            case LaptopVendor.Hp when mode == "100":
+                return HpChargePause.Remove;
             case LaptopVendor.Hp:
-                return $$"""
+                return HpChargePause.Remove + "\n" + $$"""
                     $i = Get-CimInstance -Namespace root/HP/InstrumentedBIOS -ClassName HP_BIOSSettingInterface
                     $code = (Invoke-CimMethod -InputObject $i -MethodName SetBIOSSetting -Arguments @{ Name = '{{HpSetting}}'; Value = {{PowerShellService.Literal(mode)}}; Password = '<utf-16/>' }).Return
                     if ($code -ne 0) { throw "HP BIOS: $code" }

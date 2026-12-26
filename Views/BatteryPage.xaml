@@ -106,6 +106,7 @@
                     </WrapPanel>
                     <Button x:Name="LimitCheckButton" Content="{loc:Loc Battery:CheckAsAdministrator}" Click="LimitCheck_Click" HorizontalAlignment="Left"
                             Style="{StaticResource SecondaryButtonStyle}" Visibility="Collapsed"/>
+                    <TextBlock x:Name="LimitNote" Text="{loc:Loc Battery:LimitHpNote}" Style="{StaticResource HintTextStyle}" Margin="0,0,0,6" Visibility="Collapsed"/>
                     <TextBlock x:Name="LimitStatus" Style="{StaticResource HintTextStyle}" AutomationProperties.LiveSetting="Polite"/>
                 </StackPanel>
             </Border>
@@ -127,8 +128,6 @@
                             <ComboBox x:Name="HighBox" Style="{StaticResource FluentDropDownStyle}" Width="100" ItemStringFormat="{}{0}%"
                                       SelectionChanged="Reminder_Changed" AutomationProperties.Name="{loc:Loc Battery:ReminderHigh}"/>
                         </WrapPanel>
-                        <TextBlock x:Name="ReminderNote" Text="{loc:Loc Battery:ReminderWindow}" Style="{StaticResource HintTextStyle}"
-                                   Foreground="{DynamicResource FluentAccentTextBrush}" Margin="0,8,0,0" Visibility="Collapsed"/>
                     </StackPanel>
                     <ui:ToggleSwitch x:Name="ReminderSwitch" Grid.Column="1" Style="{StaticResource SettingSwitchStyle}" VerticalAlignment="Center"
                                      Toggled="Reminder_Changed" AutomationProperties.Name="{loc:Loc Battery:ReminderTitle}"/>

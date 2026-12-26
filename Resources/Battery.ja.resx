@@ -42,14 +42,14 @@
   <data name="TurnOnHibernation" xml:space="preserve"><value>休止状態を有効にする</value></data>
   <data name="HibernationConfirm" xml:space="preserve"><value>システムドライブに hiberfil.sys が作成されます。通常は搭載メモリの約 40% の大きさです。管理者の承認が必要です。</value></data>
   <data name="LimitTitle" xml:space="preserve"><value>充電上限</value></data>
-  <data name="LimitDescription" xml:space="preserve"><value>100% になる前に充電を止め、バッテリーの劣化を遅らせます。ノート PC のファームウェアが適用するため、TweakHub を閉じても有効です。</value></data>
+  <data name="LimitDescription" xml:space="preserve"><value>100% になる前に充電を止め、バッテリーの劣化を遅らせます。TweakHub を閉じていても機能します。</value></data>
   <data name="LimitCurrent" xml:space="preserve"><value>現在のモード: {0}</value></data>
   <data name="LimitCurrentUnknown" xml:space="preserve"><value>ファームウェアは現在のモードを通知しません。設定するモードを選んでください。</value></data>
   <data name="LimitNeedsAdministrator" xml:space="preserve"><value>このノート PC で充電上限を読み取るには管理者の承認が必要です。</value></data>
   <data name="LimitPassword" xml:space="preserve"><value>BIOS は管理者パスワードで保護されています。BIOS で充電上限を変更するか、この PC の管理者に問い合わせてください。</value></data>
   <data name="LimitUnsupported" xml:space="preserve"><value>この機種では TweakHub から充電上限を設定できません。メーカーのアプリか BIOS で探すか、下のリマインダーを使ってください。</value></data>
   <data name="LimitNotConfirmed" xml:space="preserve"><value>ファームウェアは要求を受け付けましたが、まだ以前のモードを示しています。PC を再起動して再確認してください。</value></data>
-  <data name="LimitConfirm" xml:space="preserve"><value>このファームウェア設定を次に変更します: {0}。元のモードは保存され、いつでも戻せます。管理者の承認が必要です。</value></data>
+  <data name="LimitConfirm" xml:space="preserve"><value>TweakHub は充電の上限を次に変更します: {0}。元のモードは保存され、復元できます。管理者の承認が必要です。</value></data>
   <data name="CheckAsAdministrator" xml:space="preserve"><value>管理者として確認</value></data>
   <data name="ModeWindow" xml:space="preserve"><value>{0}% から {1}% の間で充電</value></data>
   <data name="ModeStop" xml:space="preserve"><value>{0}% で停止</value></data>
@@ -58,12 +58,12 @@
   <data name="ModeFull" xml:space="preserve"><value>100% まで充電</value></data>
   <data name="ReminderTitle" xml:space="preserve"><value>充電リマインダー</value></data>
   <data name="ReminderDescription" xml:space="preserve"><value>充電器を接続するタイミングと外すタイミングを、どのノート PC でも通知します。Windows のスケジュールされたタスクとして動作するため、TweakHub を閉じたり削除したりしても機能します。</value></data>
-  <data name="ReminderWindow" xml:space="preserve"><value>この PC では Windows の通知がオフのため、自動的に閉じる小さなウィンドウでお知らせします。</value></data>
   <data name="ReminderLow" xml:space="preserve"><value>接続する残量</value></data>
   <data name="ReminderHigh" xml:space="preserve"><value>外す残量</value></data>
-  <data name="ToastPlugIn" xml:space="preserve"><value>充電器を接続してください</value></data>
-  <data name="ToastUnplug" xml:space="preserve"><value>充電器を外せます</value></data>
-  <data name="ToastLevel" xml:space="preserve"><value>バッテリー残量は {0}% です。</value></data>
+  <data name="CardPlugIn" xml:space="preserve"><value>充電器を接続してください</value></data>
+  <data name="CardPlugInText" xml:space="preserve"><value>使い切るより、ここで充電するほうが電池の劣化を抑えられます。</value></data>
+  <data name="CardUnplug" xml:space="preserve"><value>充電器を外してください</value></data>
+  <data name="CardUnplugText" xml:space="preserve"><value>100% まで充電せずここで止めると、電池が長持ちします。</value></data>
   <data name="SaversTitle" xml:space="preserve"><value>バッテリー駆動時の省電力</value></data>
   <data name="SaversDescription" xml:space="preserve"><value>現在の電源プランのバッテリー駆動時の値だけを変更します。電源接続時は何も変わりません。スイッチをオフにすると以前の値に戻ります。</value></data>
   <data name="AlreadySet" xml:space="preserve"><value>この PC ではすでに設定済みです。</value></data>
@@ -129,4 +129,6 @@
   <data name="ColumnOnBattery" xml:space="preserve"><value>バッテリーでの使用</value></data>
   <data name="ColumnPluggedIn" xml:space="preserve"><value>電源接続</value></data>
   <data name="ReportFooter" xml:space="preserve"><value>Windows のバッテリーデータをもとに TweakHub が作成しました。容量はバッテリーの電子回路による推定値で、数ポイント変動することがあります。</value></data>
+  <data name="ModeHpHealth" xml:space="preserve"><value>HP のバッテリー保護モード (約 80%、機種によっては適用されません)</value></data>
+  <data name="LimitHpNote" xml:space="preserve"><value>Windows のタスクが上限で充電を一時停止し、下がると再開します。TweakHub がなくても動作します。PC がスリープ中または電源オフのときは、上限が守られない場合があります。</value></data>
 </root>

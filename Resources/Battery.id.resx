@@ -42,14 +42,14 @@
   <data name="TurnOnHibernation" xml:space="preserve"><value>Aktifkan hibernasi</value></data>
   <data name="HibernationConfirm" xml:space="preserve"><value>Windows membuat berkas hiberfil.sys di drive sistem, biasanya sekitar 40% dari memori terpasang. Persetujuan administrator diperlukan.</value></data>
   <data name="LimitTitle" xml:space="preserve"><value>Batas pengisian</value></data>
-  <data name="LimitDescription" xml:space="preserve"><value>Menghentikan pengisian sebelum 100% sehingga baterai menua lebih lambat. Firmware laptop yang menerapkannya, jadi tetap bekerja saat TweakHub ditutup.</value></data>
+  <data name="LimitDescription" xml:space="preserve"><value>Menghentikan pengisian sebelum 100% sehingga penuaan baterai melambat. Tetap berfungsi saat TweakHub ditutup.</value></data>
   <data name="LimitCurrent" xml:space="preserve"><value>Mode saat ini: {0}</value></data>
   <data name="LimitCurrentUnknown" xml:space="preserve"><value>Firmware tidak melaporkan mode saat ini. Pilih salah satu untuk mengaturnya.</value></data>
   <data name="LimitNeedsAdministrator" xml:space="preserve"><value>Membaca batas pengisian di laptop ini memerlukan persetujuan administrator.</value></data>
   <data name="LimitPassword" xml:space="preserve"><value>BIOS dilindungi kata sandi administrator. Ubah batas pengisian di BIOS, atau tanyakan kepada pengelola PC ini.</value></data>
   <data name="LimitUnsupported" xml:space="preserve"><value>TweakHub tidak dapat mengatur batas pengisian pada model ini. Cari di aplikasi pabrikan atau di BIOS, atau gunakan pengingat di bawah.</value></data>
   <data name="LimitNotConfirmed" xml:space="preserve"><value>Firmware menerima permintaan tetapi masih melaporkan mode sebelumnya. Mulai ulang PC dan periksa lagi.</value></data>
-  <data name="LimitConfirm" xml:space="preserve"><value>TweakHub akan mengubah pengaturan firmware ini menjadi: {0}. Mode asli disimpan agar dapat dipulihkan. Persetujuan administrator diperlukan.</value></data>
+  <data name="LimitConfirm" xml:space="preserve"><value>TweakHub akan mengubah batas pengisian menjadi: {0}. Mode asli disimpan agar dapat dipulihkan. Diperlukan persetujuan administrator.</value></data>
   <data name="CheckAsAdministrator" xml:space="preserve"><value>Periksa sebagai administrator</value></data>
   <data name="ModeWindow" xml:space="preserve"><value>Isi antara {0}% dan {1}%</value></data>
   <data name="ModeStop" xml:space="preserve"><value>Berhenti di {0}%</value></data>
@@ -58,12 +58,12 @@
   <data name="ModeFull" xml:space="preserve"><value>Isi hingga 100%</value></data>
   <data name="ReminderTitle" xml:space="preserve"><value>Pengingat pengisian</value></data>
   <data name="ReminderDescription" xml:space="preserve"><value>Notifikasi memberi tahu kapan memasang dan melepas pengisi daya, di laptop apa pun. Ini berjalan sebagai tugas terjadwal Windows, jadi tetap berfungsi saat TweakHub ditutup atau dihapus.</value></data>
-  <data name="ReminderWindow" xml:space="preserve"><value>Notifikasi Windows nonaktif di PC ini, jadi pengingat membuka jendela kecil yang menutup sendiri.</value></data>
   <data name="ReminderLow" xml:space="preserve"><value>Pasang di</value></data>
   <data name="ReminderHigh" xml:space="preserve"><value>Lepas di</value></data>
-  <data name="ToastPlugIn" xml:space="preserve"><value>Saatnya memasang pengisi daya</value></data>
-  <data name="ToastUnplug" xml:space="preserve"><value>Pengisi daya boleh dilepas</value></data>
-  <data name="ToastLevel" xml:space="preserve"><value>Baterai berada di {0}%.</value></data>
+  <data name="CardPlugIn" xml:space="preserve"><value>Pasang pengisi daya</value></data>
+  <data name="CardPlugInText" xml:space="preserve"><value>Mengisi dari sini lebih ringan bagi baterai daripada membiarkannya habis.</value></data>
+  <data name="CardUnplug" xml:space="preserve"><value>Lepas pengisi daya</value></data>
+  <data name="CardUnplugText" xml:space="preserve"><value>Berhenti di sini, bukan di 100%, membuat baterai lebih awet.</value></data>
   <data name="SaversTitle" xml:space="preserve"><value>Penghematan saat memakai baterai</value></data>
   <data name="SaversDescription" xml:space="preserve"><value>Hanya mengubah rencana daya aktif untuk pemakaian baterai; saat tersambung listrik tidak ada yang berubah. Mematikan sakelar mengembalikan nilai sebelumnya.</value></data>
   <data name="AlreadySet" xml:space="preserve"><value>Sudah diatur begini di PC ini.</value></data>
@@ -129,4 +129,6 @@
   <data name="ColumnOnBattery" xml:space="preserve"><value>Dipakai dengan baterai</value></data>
   <data name="ColumnPluggedIn" xml:space="preserve"><value>Tersambung listrik</value></data>
   <data name="ReportFooter" xml:space="preserve"><value>Dibuat oleh TweakHub dari data baterai Windows. Kapasitas diperkirakan oleh elektronik baterai dan dapat berbeda beberapa poin.</value></data>
+  <data name="ModeHpHealth" xml:space="preserve"><value>Mode kesehatan HP (sekitar 80%, tidak berlaku di semua model)</value></data>
+  <data name="LimitHpNote" xml:space="preserve"><value>Tugas Windows menjeda pengisian pada batas dan melanjutkannya di bawah batas, bahkan tanpa TweakHub. Saat PC tidur atau mati, batas mungkin tidak berlaku.</value></data>
 </root>

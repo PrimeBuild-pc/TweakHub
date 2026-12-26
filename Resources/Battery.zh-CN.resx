@@ -42,14 +42,14 @@
   <data name="TurnOnHibernation" xml:space="preserve"><value>启用休眠</value></data>
   <data name="HibernationConfirm" xml:space="preserve"><value>Windows 会在系统盘上创建 hiberfil.sys 文件，通常约为已安装内存的 40%。需要管理员批准。</value></data>
   <data name="LimitTitle" xml:space="preserve"><value>充电上限</value></data>
-  <data name="LimitDescription" xml:space="preserve"><value>在达到 100% 之前停止充电，减缓电池老化。上限由笔记本固件执行，因此关闭 TweakHub 后仍然有效。</value></data>
+  <data name="LimitDescription" xml:space="preserve"><value>在充到 100% 之前停止充电，减缓电池老化。TweakHub 关闭后仍然有效。</value></data>
   <data name="LimitCurrent" xml:space="preserve"><value>当前模式：{0}</value></data>
   <data name="LimitCurrentUnknown" xml:space="preserve"><value>固件不报告当前模式。请选择一个模式进行设置。</value></data>
   <data name="LimitNeedsAdministrator" xml:space="preserve"><value>在此笔记本上读取充电上限需要管理员批准。</value></data>
   <data name="LimitPassword" xml:space="preserve"><value>BIOS 受管理员密码保护。请在 BIOS 中更改充电上限，或联系管理此电脑的人员。</value></data>
   <data name="LimitUnsupported" xml:space="preserve"><value>TweakHub 无法在此型号上设置充电上限。请在制造商的应用或 BIOS 中查找，或使用下方的提醒。</value></data>
   <data name="LimitNotConfirmed" xml:space="preserve"><value>固件已接受请求，但仍报告之前的模式。请重启电脑后再次检查。</value></data>
-  <data name="LimitConfirm" xml:space="preserve"><value>TweakHub 会将此固件设置更改为：{0}。原始模式会被保存，可随时恢复。需要管理员批准。</value></data>
+  <data name="LimitConfirm" xml:space="preserve"><value>TweakHub 将把充电上限更改为：{0}。原始模式会被保存，可随时还原。需要管理员授权。</value></data>
   <data name="CheckAsAdministrator" xml:space="preserve"><value>以管理员身份检查</value></data>
   <data name="ModeWindow" xml:space="preserve"><value>在 {0}% 到 {1}% 之间充电</value></data>
   <data name="ModeStop" xml:space="preserve"><value>充到 {0}% 时停止</value></data>
@@ -58,12 +58,12 @@
   <data name="ModeFull" xml:space="preserve"><value>充到 100%</value></data>
   <data name="ReminderTitle" xml:space="preserve"><value>充电提醒</value></data>
   <data name="ReminderDescription" xml:space="preserve"><value>通过通知告诉你何时接上、何时拔下充电器，适用于任何笔记本。它是 Windows 计划任务，因此关闭或删除 TweakHub 后仍然有效。</value></data>
-  <data name="ReminderWindow" xml:space="preserve"><value>此电脑已关闭 Windows 通知，因此提醒会打开一个自动关闭的小窗口。</value></data>
   <data name="ReminderLow" xml:space="preserve"><value>接上电源于</value></data>
   <data name="ReminderHigh" xml:space="preserve"><value>拔下电源于</value></data>
-  <data name="ToastPlugIn" xml:space="preserve"><value>该接上充电器了</value></data>
-  <data name="ToastUnplug" xml:space="preserve"><value>可以拔下充电器了</value></data>
-  <data name="ToastLevel" xml:space="preserve"><value>电池电量为 {0}%。</value></data>
+  <data name="CardPlugIn" xml:space="preserve"><value>请接上充电器</value></data>
+  <data name="CardPlugInText" xml:space="preserve"><value>现在充电比耗尽电量更能减少电池损耗。</value></data>
+  <data name="CardUnplug" xml:space="preserve"><value>请拔下充电器</value></data>
+  <data name="CardUnplugText" xml:space="preserve"><value>在此停止而不是充到 100%，可延长电池寿命。</value></data>
   <data name="SaversTitle" xml:space="preserve"><value>使用电池时的节能</value></data>
   <data name="SaversDescription" xml:space="preserve"><value>仅更改当前电源计划在使用电池时的设置；接通电源时不变。关闭开关会恢复之前的值。</value></data>
   <data name="AlreadySet" xml:space="preserve"><value>此电脑已是这样设置。</value></data>
@@ -129,4 +129,6 @@
   <data name="ColumnOnBattery" xml:space="preserve"><value>使用电池</value></data>
   <data name="ColumnPluggedIn" xml:space="preserve"><value>接通电源</value></data>
   <data name="ReportFooter" xml:space="preserve"><value>由 TweakHub 根据 Windows 电池数据生成。容量由电池自身的电路估算，可能有几个百分点的偏差。</value></data>
+  <data name="ModeHpHealth" xml:space="preserve"><value>HP 电池保养模式（约 80%，并非所有机型都会执行）</value></data>
+  <data name="LimitHpNote" xml:space="preserve"><value>一个 Windows 任务会在达到上限时暂停充电，降到较低电量后恢复，即使没有 TweakHub 也能运行。电脑睡眠或关机时，上限可能不起作用。</value></data>
 </root>

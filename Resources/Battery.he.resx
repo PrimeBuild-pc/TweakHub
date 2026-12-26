@@ -42,14 +42,14 @@
   <data name="TurnOnHibernation" xml:space="preserve"><value>הפעל מצב תרדמה</value></data>
   <data name="HibernationConfirm" xml:space="preserve"><value>Windows יוצרת את הקובץ hiberfil.sys בכונן המערכת, בדרך כלל כ-40% מהזיכרון המותקן. נדרש אישור מנהל מערכת.</value></data>
   <data name="LimitTitle" xml:space="preserve"><value>מגבלת טעינה</value></data>
-  <data name="LimitDescription" xml:space="preserve"><value>עוצרת את הטעינה לפני 100% ומאטה את הזדקנות הסוללה. קושחת המחשב הנייד מחילה אותה, ולכן היא פועלת גם כש-TweakHub סגורה.</value></data>
+  <data name="LimitDescription" xml:space="preserve"><value>עוצר את הטעינה לפני 100% ומאט את הזדקנות הסוללה. פועל גם כאשר TweakHub סגור.</value></data>
   <data name="LimitCurrent" xml:space="preserve"><value>מצב נוכחי: {0}</value></data>
   <data name="LimitCurrentUnknown" xml:space="preserve"><value>הקושחה אינה מדווחת על המצב הנוכחי. בחר מצב כדי להגדיר אותו.</value></data>
   <data name="LimitNeedsAdministrator" xml:space="preserve"><value>במחשב זה, קריאת מגבלת הטעינה דורשת אישור מנהל מערכת.</value></data>
   <data name="LimitPassword" xml:space="preserve"><value>ה-BIOS מוגן בסיסמת מנהל. שנה את מגבלת הטעינה ב-BIOS או פנה למי שמנהל את המחשב.</value></data>
   <data name="LimitUnsupported" xml:space="preserve"><value>TweakHub לא יכולה להגדיר מגבלת טעינה בדגם זה. חפש אותה ביישום היצרן או ב-BIOS, או השתמש בתזכורת שלמטה.</value></data>
   <data name="LimitNotConfirmed" xml:space="preserve"><value>הקושחה קיבלה את הבקשה אך עדיין מדווחת על המצב הקודם. הפעל מחדש את המחשב ובדוק שוב.</value></data>
-  <data name="LimitConfirm" xml:space="preserve"><value>TweakHub תשנה הגדרת קושחה זו ל: {0}. המצב המקורי נשמר וניתן לשחזור. נדרש אישור מנהל מערכת.</value></data>
+  <data name="LimitConfirm" xml:space="preserve"><value>TweakHub ישנה את מגבלת הטעינה ל: {0}. המצב המקורי נשמר וניתן לשחזר אותו. נדרש אישור מנהל מערכת.</value></data>
   <data name="CheckAsAdministrator" xml:space="preserve"><value>בדוק כמנהל מערכת</value></data>
   <data name="ModeWindow" xml:space="preserve"><value>טען בין {0}% ל-{1}%</value></data>
   <data name="ModeStop" xml:space="preserve"><value>עצור ב-{0}%</value></data>
@@ -58,12 +58,12 @@
   <data name="ModeFull" xml:space="preserve"><value>טען עד 100%</value></data>
   <data name="ReminderTitle" xml:space="preserve"><value>תזכורת טעינה</value></data>
   <data name="ReminderDescription" xml:space="preserve"><value>התראה מודיעה מתי לחבר ומתי לנתק את המטען, בכל מחשב נייד. היא פועלת כמשימה מתוזמנת של Windows, ולכן ממשיכה לפעול גם אם TweakHub נסגרת או מוסרת.</value></data>
-  <data name="ReminderWindow" xml:space="preserve"><value>ההתראות של Windows כבויות במחשב זה, ולכן התזכורת פותחת חלון קטן שנסגר מעצמו.</value></data>
   <data name="ReminderLow" xml:space="preserve"><value>חבר ב-</value></data>
   <data name="ReminderHigh" xml:space="preserve"><value>נתק ב-</value></data>
-  <data name="ToastPlugIn" xml:space="preserve"><value>הגיע הזמן לחבר את המטען</value></data>
-  <data name="ToastUnplug" xml:space="preserve"><value>אפשר לנתק את המטען</value></data>
-  <data name="ToastLevel" xml:space="preserve"><value>הסוללה ב-{0}%.</value></data>
+  <data name="CardPlugIn" xml:space="preserve"><value>חבר את המטען</value></data>
+  <data name="CardPlugInText" xml:space="preserve"><value>טעינה מהרמה הזו שוחקת את הסוללה פחות מאשר פריקה מלאה.</value></data>
+  <data name="CardUnplug" xml:space="preserve"><value>נתק את המטען</value></data>
+  <data name="CardUnplugText" xml:space="preserve"><value>עצירה כאן במקום ב-100% מאריכה את חיי הסוללה.</value></data>
   <data name="SaversTitle" xml:space="preserve"><value>חיסכון על סוללה</value></data>
   <data name="SaversDescription" xml:space="preserve"><value>משנה את תוכנית החשמל הפעילה רק לשימוש בסוללה; בחיבור לחשמל דבר אינו משתנה. כיבוי מתג מחזיר את הערך הקודם.</value></data>
   <data name="AlreadySet" xml:space="preserve"><value>כבר מוגדר כך במחשב זה.</value></data>
@@ -129,4 +129,6 @@
   <data name="ColumnOnBattery" xml:space="preserve"><value>בשימוש על סוללה</value></data>
   <data name="ColumnPluggedIn" xml:space="preserve"><value>מחובר לחשמל</value></data>
   <data name="ReportFooter" xml:space="preserve"><value>נוצר על ידי TweakHub מנתוני הסוללה של Windows. הקיבולת מוערכת על ידי האלקטרוניקה של הסוללה ועשויה להשתנות בכמה נקודות.</value></data>
+  <data name="ModeHpHealth" xml:space="preserve"><value>מצב שמירה על הסוללה של HP (כ-80%, אינו נאכף בכל הדגמים)</value></data>
+  <data name="LimitHpNote" xml:space="preserve"><value>משימת Windows משהה את הטעינה במגבלה ומחדשת אותה מתחתיה, גם בלי TweakHub. כשהמחשב במצב שינה או כבוי, ייתכן שהמגבלה לא תישמר.</value></data>
 </root>
