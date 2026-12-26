@@ -66,7 +66,7 @@
 
 TweakHub is built to live on a USB drive. Extract it once, add your preferred tools, scripts, Registry tweaks, favorites and appearance settings, then carry the complete folder between PCs. Your portable configuration stays with the app instead of being scattered across every machine you maintain.
 
-It runs as the current user and requests administrator privileges only when an operation requires them. Supported tweaks provide previews, backups and restoration. External tools and destructive maintenance scripts can make changes that TweakHub cannot undo.
+For an administrator account it asks for UAC once when it opens; decline it, or use a standard account, and it asks only when an operation needs administrator rights. Supported tweaks provide previews, backups and restoration. External tools and destructive maintenance scripts can make changes that TweakHub cannot undo.
 
 ## How it compares
 
@@ -230,7 +230,7 @@ dotnet .\TweakHub.dll --preview-playbook 'C:\Lab\Setup.tweakhub-playbook.json' >
 $LASTEXITCODE
 ```
 
-You can also use the packaged executable with redirected streams. Start it from an elevated shell if Windows requires elevation for the desktop launcher.
+You can also use the packaged executable with redirected streams. It needs no administrator rights.
 
 ```powershell
 $process = Start-Process -FilePath '.\TweakHub.exe' -Wait -PassThru `
@@ -347,7 +347,9 @@ TweakHub does not touch game processes. It changes Windows settings, like any tw
 <details>
 <summary><b>Does it need administrator rights?</b></summary>
 
-It runs as the current user and asks for administrator privileges only for operations that need them.
+Not to open it. With an administrator account Windows asks once when TweakHub starts, and every operation then runs without further prompts. If you decline, or use a standard account, TweakHub opens anyway and asks for each operation that needs administrator rights.
+
+An installed copy can skip the prompt: **Settings → Administrator rights → Open without the UAC prompt**. It is off by default, because any program you run could then open TweakHub as administrator too, although it could not control its window. How it works, and which actions offer **Undo** instead of asking first, is in [docs/less-friction.md](docs/less-friction.md).
 </details>
 
 <details>
