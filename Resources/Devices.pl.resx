@@ -30,6 +30,42 @@
   <data name="TabChecks" xml:space="preserve">
     <value>Kontrola poprawek</value>
   </data>
+  <data name="NvidiaTitle" xml:space="preserve"><value>Ustawienia sterownika NVIDIA</value></data>
+  <data name="NvidiaDescription" xml:space="preserve"><value>Kilka globalnych ustawień sterownika NVIDIA, tych samych co w Panelu sterowania NVIDIA. Wybierz tylko to, czego potrzebujesz: dotyczą każdego programu bez własnego ustawienia, od jego następnego uruchomienia. Zysk zależy od gry i nie jest gwarantowany.</value></data>
+  <data name="NvidiaApplySelected" xml:space="preserve"><value>Zastosuj zaznaczone</value></data>
+  <data name="NvidiaSelectFirst" xml:space="preserve"><value>Najpierw zaznacz co najmniej jedno ustawienie.</value></data>
+  <data name="NvidiaNow" xml:space="preserve"><value>Teraz: {0}</value></data>
+  <data name="NvidiaSuggested" xml:space="preserve"><value>Sugerowane: {0}</value></data>
+  <data name="NvidiaAlreadySet" xml:space="preserve"><value>Sugerowana wartość jest już ustawiona.</value></data>
+  <data name="NvidiaDriverDefault" xml:space="preserve"><value>{0} (domyślne sterownika)</value></data>
+  <data name="NvidiaDriverDecides" xml:space="preserve"><value>decyduje sterownik</value></data>
+  <data name="NvidiaApplicationDecides" xml:space="preserve"><value>decyduje aplikacja</value></data>
+  <data name="NvidiaUnlimited" xml:space="preserve"><value>bez limitu</value></data>
+  <data name="NvidiaUnsupported" xml:space="preserve"><value>Niedostępne w tej wersji sterownika.</value></data>
+  <data name="NvidiaUnavailable" xml:space="preserve"><value>Niedostępne: sterownik NVIDIA nie jest zainstalowany lub nie odpowiada.</value></data>
+  <data name="NvidiaNeedsAdministrator" xml:space="preserve"><value>Sterownik NVIDIA wymaga uprawnień administratora do tej zmiany. Uruchom TweakHub jako administrator i spróbuj ponownie.</value></data>
+  <data name="NvidiaError" xml:space="preserve"><value>Sterownik NVIDIA zwrócił błąd ({0}).</value></data>
+  <data name="NvidiaVerifyFailed" xml:space="preserve"><value>Sterownik nie zachował nowej wartości. Poprzednia jest zapisana i nadal można ją przywrócić.</value></data>
+  <data name="NvidiaApplyConfirm" xml:space="preserve"><value>Zmienić te globalne ustawienia sterownika? Najpierw zostaną zapisane bieżące wartości.</value></data>
+  <data name="NvidiaRestoreConfirm" xml:space="preserve"><value>Przywrócić wartość sprzed zmiany wprowadzonej przez TweakHub?</value></data>
+  <data name="NvidiaShaderCacheName" xml:space="preserve"><value>Rozmiar pamięci podręcznej modułów cieniujących</value></data>
+  <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>Pozwala sterownikowi przechowywać wszystkie skompilowane shadery, więc gry rzadziej kompilują je ponownie. Kompilacja w trakcie gry może powodować przycinanie. Koszt: więcej miejsca na dysku.</value></data>
+  <data name="NvidiaPowerModeName" xml:space="preserve"><value>Tryb zarządzania zasilaniem</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Utrzymuje wysokie taktowanie karty graficznej, gdy używa jej program, zamiast obniżać je przy małym obciążeniu. Może pomóc, gdy liczba klatek spada razem z taktowaniem. Koszt: więcej prądu, ciepła i hałasu; unikaj na baterii.</value></data>
+  <data name="NvidiaPreRenderedName" xml:space="preserve"><value>Maksymalna liczba wstępnie renderowanych klatek</value></data>
+  <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>Procesor przygotowuje tylko jedną klatkę naprzód, co zmniejsza opóźnienie sterowania, gdy ograniczeniem jest karta graficzna. Gry DirectX 12 i Vulkan decydują same. Koszt: liczba klatek może spaść lub być mniej równa.</value></data>
+  <data name="NvidiaTextureQualityName" xml:space="preserve"><value>Filtrowanie tekstur - Jakość</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>Używa najszybszego filtrowania tekstur. Zysk jest niewielki i liczy się tylko, gdy ograniczeniem jest karta graficzna. Koszt: tekstury widziane pod kątem mogą migotać lub wyglądać mniej ostro.</value></data>
+  <data name="NvidiaPower0" xml:space="preserve"><value>Adaptacyjny</value></data>
+  <data name="NvidiaPower1" xml:space="preserve"><value>Preferuj maksymalną wydajność</value></data>
+  <data name="NvidiaPower2" xml:space="preserve"><value>Sterowany przez sterownik</value></data>
+  <data name="NvidiaPower3" xml:space="preserve"><value>Preferuj stałą wydajność</value></data>
+  <data name="NvidiaPower4" xml:space="preserve"><value>Preferuj minimalne zużycie energii</value></data>
+  <data name="NvidiaPower5" xml:space="preserve"><value>Optymalne zasilanie</value></data>
+  <data name="NvidiaTextureHighQuality" xml:space="preserve"><value>Wysoka jakość</value></data>
+  <data name="NvidiaTextureQuality" xml:space="preserve"><value>Jakość</value></data>
+  <data name="NvidiaTexturePerformance" xml:space="preserve"><value>Wydajność</value></data>
+  <data name="NvidiaTextureHighPerformance" xml:space="preserve"><value>Wysoka wydajność</value></data>
   <data name="TabTools" xml:space="preserve">
     <value>Narzędzia i zasoby</value>
   </data>

@@ -30,6 +30,42 @@
   <data name="TabChecks" xml:space="preserve">
     <value>Vérification des réglages</value>
   </data>
+  <data name="NvidiaTitle" xml:space="preserve"><value>Paramètres du pilote NVIDIA</value></data>
+  <data name="NvidiaDescription" xml:space="preserve"><value>Quelques paramètres globaux du pilote NVIDIA, les mêmes que dans le Panneau de configuration NVIDIA. Ne choisissez que ce dont vous avez besoin : ils s’appliquent à chaque programme sans réglage propre, à son prochain lancement. Le gain dépend du jeu et n’est pas garanti.</value></data>
+  <data name="NvidiaApplySelected" xml:space="preserve"><value>Appliquer la sélection</value></data>
+  <data name="NvidiaSelectFirst" xml:space="preserve"><value>Sélectionnez d’abord au moins un paramètre.</value></data>
+  <data name="NvidiaNow" xml:space="preserve"><value>Actuel : {0}</value></data>
+  <data name="NvidiaSuggested" xml:space="preserve"><value>Suggéré : {0}</value></data>
+  <data name="NvidiaAlreadySet" xml:space="preserve"><value>Déjà réglé sur la valeur suggérée.</value></data>
+  <data name="NvidiaDriverDefault" xml:space="preserve"><value>{0} (valeur par défaut du pilote)</value></data>
+  <data name="NvidiaDriverDecides" xml:space="preserve"><value>le pilote décide</value></data>
+  <data name="NvidiaApplicationDecides" xml:space="preserve"><value>l’application décide</value></data>
+  <data name="NvidiaUnlimited" xml:space="preserve"><value>sans limite</value></data>
+  <data name="NvidiaUnsupported" xml:space="preserve"><value>Non disponible dans cette version du pilote.</value></data>
+  <data name="NvidiaUnavailable" xml:space="preserve"><value>Non disponible : le pilote NVIDIA n’est pas installé ou ne répond pas.</value></data>
+  <data name="NvidiaNeedsAdministrator" xml:space="preserve"><value>Le pilote NVIDIA demande les droits d’administrateur pour cette modification. Lancez TweakHub en tant qu’administrateur et réessayez.</value></data>
+  <data name="NvidiaError" xml:space="preserve"><value>Le pilote NVIDIA a renvoyé une erreur ({0}).</value></data>
+  <data name="NvidiaVerifyFailed" xml:space="preserve"><value>Le pilote n’a pas conservé la nouvelle valeur. La précédente est enregistrée et peut toujours être restaurée.</value></data>
+  <data name="NvidiaApplyConfirm" xml:space="preserve"><value>Modifier ces paramètres globaux du pilote ? Les valeurs actuelles sont d’abord enregistrées.</value></data>
+  <data name="NvidiaRestoreConfirm" xml:space="preserve"><value>Rétablir la valeur d’avant la modification par TweakHub ?</value></data>
+  <data name="NvidiaShaderCacheName" xml:space="preserve"><value>Taille du cache de shaders</value></data>
+  <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>Permet au pilote de conserver tous les shaders compilés : les jeux en recompilent moins. La compilation en cours de jeu peut causer des saccades. Coût : plus d’espace disque.</value></data>
+  <data name="NvidiaPowerModeName" xml:space="preserve"><value>Mode de gestion de l’alimentation</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Maintient des fréquences élevées sur la carte graphique tant qu’un programme l’utilise, au lieu de les baisser à faible charge. Utile quand la fréquence d’images chute avec les fréquences. Coût : plus de consommation, de chaleur et de bruit ; à éviter sur batterie.</value></data>
+  <data name="NvidiaPreRenderedName" xml:space="preserve"><value>Nombre maximal d’images pré-calculées</value></data>
+  <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>Le processeur ne prépare qu’une image à l’avance, pour réduire le délai des commandes quand la carte graphique est la limite. Les jeux DirectX 12 et Vulkan décident eux-mêmes. Coût : la fréquence d’images peut baisser ou devenir moins régulière.</value></data>
+  <data name="NvidiaTextureQualityName" xml:space="preserve"><value>Filtrage des textures - Qualité</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>Utilise le filtrage des textures le plus rapide. Le gain est faible et ne compte que si la carte graphique est la limite. Coût : les textures vues de biais peuvent scintiller ou paraître moins nettes.</value></data>
+  <data name="NvidiaPower0" xml:space="preserve"><value>Adaptatif</value></data>
+  <data name="NvidiaPower1" xml:space="preserve"><value>Privilégier les performances maximales</value></data>
+  <data name="NvidiaPower2" xml:space="preserve"><value>Contrôlé par le pilote</value></data>
+  <data name="NvidiaPower3" xml:space="preserve"><value>Privilégier des performances constantes</value></data>
+  <data name="NvidiaPower4" xml:space="preserve"><value>Privilégier la consommation minimale</value></data>
+  <data name="NvidiaPower5" xml:space="preserve"><value>Alimentation optimale</value></data>
+  <data name="NvidiaTextureHighQuality" xml:space="preserve"><value>Haute qualité</value></data>
+  <data name="NvidiaTextureQuality" xml:space="preserve"><value>Qualité</value></data>
+  <data name="NvidiaTexturePerformance" xml:space="preserve"><value>Performances</value></data>
+  <data name="NvidiaTextureHighPerformance" xml:space="preserve"><value>Hautes performances</value></data>
   <data name="TabTools" xml:space="preserve">
     <value>Outils et ressources</value>
   </data>

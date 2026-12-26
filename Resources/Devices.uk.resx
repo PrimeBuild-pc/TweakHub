@@ -30,6 +30,42 @@
   <data name="TabChecks" xml:space="preserve">
     <value>Перевірка твіків</value>
   </data>
+  <data name="NvidiaTitle" xml:space="preserve"><value>Параметри драйвера NVIDIA</value></data>
+  <data name="NvidiaDescription" xml:space="preserve"><value>Кілька глобальних параметрів драйвера NVIDIA, ті самі, що в Панелі керування NVIDIA. Вибирайте лише потрібне: вони діють на всі програми без власних налаштувань, з наступного запуску. Виграш залежить від гри й не гарантований.</value></data>
+  <data name="NvidiaApplySelected" xml:space="preserve"><value>Застосувати вибрані</value></data>
+  <data name="NvidiaSelectFirst" xml:space="preserve"><value>Спершу виберіть принаймні один параметр.</value></data>
+  <data name="NvidiaNow" xml:space="preserve"><value>Зараз: {0}</value></data>
+  <data name="NvidiaSuggested" xml:space="preserve"><value>Рекомендовано: {0}</value></data>
+  <data name="NvidiaAlreadySet" xml:space="preserve"><value>Уже встановлено рекомендоване значення.</value></data>
+  <data name="NvidiaDriverDefault" xml:space="preserve"><value>{0} (типово в драйвері)</value></data>
+  <data name="NvidiaDriverDecides" xml:space="preserve"><value>вирішує драйвер</value></data>
+  <data name="NvidiaApplicationDecides" xml:space="preserve"><value>вирішує програма</value></data>
+  <data name="NvidiaUnlimited" xml:space="preserve"><value>без обмежень</value></data>
+  <data name="NvidiaUnsupported" xml:space="preserve"><value>Недоступно в цій версії драйвера.</value></data>
+  <data name="NvidiaUnavailable" xml:space="preserve"><value>Недоступно: драйвер NVIDIA не встановлено або він не відповідає.</value></data>
+  <data name="NvidiaNeedsAdministrator" xml:space="preserve"><value>Драйверу NVIDIA для цієї зміни потрібні права адміністратора. Запустіть TweakHub від імені адміністратора й повторіть спробу.</value></data>
+  <data name="NvidiaError" xml:space="preserve"><value>Драйвер NVIDIA повернув помилку ({0}).</value></data>
+  <data name="NvidiaVerifyFailed" xml:space="preserve"><value>Драйвер не зберіг нове значення. Попереднє збережено, і його досі можна відновити.</value></data>
+  <data name="NvidiaApplyConfirm" xml:space="preserve"><value>Змінити ці глобальні параметри драйвера? Спершу буде збережено поточні значення.</value></data>
+  <data name="NvidiaRestoreConfirm" xml:space="preserve"><value>Повернути значення, яке було до зміни в TweakHub?</value></data>
+  <data name="NvidiaShaderCacheName" xml:space="preserve"><value>Розмір кешу шейдерів</value></data>
+  <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>Дозволяє драйверу зберігати всі скомпільовані шейдери, щоб ігри рідше компілювали їх знову. Компіляція під час гри може спричиняти ривки. Ціна: більше місця на диску.</value></data>
+  <data name="NvidiaPowerModeName" xml:space="preserve"><value>Режим керування живленням</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Тримає високі частоти відеокарти, поки програма її використовує, замість знижувати їх за малого навантаження. Може допомогти, коли частота кадрів падає разом із частотами. Ціна: більше енергії, тепла й шуму; уникайте від батареї.</value></data>
+  <data name="NvidiaPreRenderedName" xml:space="preserve"><value>Максимальна кількість заздалегідь підготовлених кадрів</value></data>
+  <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>Процесор готує лише один кадр наперед, щоб зменшити затримку введення, коли все впирається у відеокарту. Ігри DirectX 12 і Vulkan вирішують самі. Ціна: частота кадрів може знизитися або стати менш рівною.</value></data>
+  <data name="NvidiaTextureQualityName" xml:space="preserve"><value>Фільтрація текстур — якість</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>Використовує найшвидшу фільтрацію текстур. Виграш невеликий і помітний лише тоді, коли все впирається у відеокарту. Ціна: текстури під кутом можуть мерехтіти або виглядати менш чіткими.</value></data>
+  <data name="NvidiaPower0" xml:space="preserve"><value>Адаптивний</value></data>
+  <data name="NvidiaPower1" xml:space="preserve"><value>Бажана максимальна продуктивність</value></data>
+  <data name="NvidiaPower2" xml:space="preserve"><value>Під керуванням драйвера</value></data>
+  <data name="NvidiaPower3" xml:space="preserve"><value>Бажана стабільна продуктивність</value></data>
+  <data name="NvidiaPower4" xml:space="preserve"><value>Бажане мінімальне енергоспоживання</value></data>
+  <data name="NvidiaPower5" xml:space="preserve"><value>Оптимальне енергоспоживання</value></data>
+  <data name="NvidiaTextureHighQuality" xml:space="preserve"><value>Висока якість</value></data>
+  <data name="NvidiaTextureQuality" xml:space="preserve"><value>Якість</value></data>
+  <data name="NvidiaTexturePerformance" xml:space="preserve"><value>Продуктивність</value></data>
+  <data name="NvidiaTextureHighPerformance" xml:space="preserve"><value>Висока продуктивність</value></data>
   <data name="TabTools" xml:space="preserve">
     <value>Інструменти та ресурси</value>
   </data>

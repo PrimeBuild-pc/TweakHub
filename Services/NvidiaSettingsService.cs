@@ -1,0 +1,142 @@
+using System.IO;
+using TweakHub.Localization;
+
+namespace TweakHub.Services;
+
+/// <summary>A documented global driver setting (NvApiDriverSettings.h) and the value TweakHub suggests for it.</summary>
+/// <param name="Key">Prefix of its strings: name, explanation and cost.</param>
+internal sealed record NvidiaSetting(uint Id, string Key, uint Target);
+
+/// <summary>What is needed to put a setting back: the user's own value, or null when the driver decided.</summary>
+internal sealed record NvidiaSettingBackup(uint? UserValue, uint Applied);
+
+/// <summary>One row of the page.</summary>
+internal sealed record NvidiaSettingState(NvidiaSetting Setting, bool Supported, DrsValue Current, NvidiaSettingBackup? Backup)
+{
+    public string Name => L.Get($"Devices:{Setting.Key}Name");
+    public string Explanation => L.Get($"Devices:{Setting.Key}Explain");
+    public string CurrentText => !Supported ? L.Get("Devices:NvidiaUnsupported")
+        : L.Format("Devices:NvidiaNow", Current.IsUser ? ValueText(Current.Value) : L.Format("Devices:NvidiaDriverDefault", ValueText(Current.Value)));
+    public string TargetText => IsAtTarget ? L.Get("Devices:NvidiaAlreadySet") : L.Format("Devices:NvidiaSuggested", ValueText(Setting.Target));
+    public bool IsAtTarget => Supported && Current.Value == Setting.Target;
+    public bool CanApply => Supported && !IsAtTarget;
+    public bool CanRestore => Supported && Backup is not null;
+    public bool IsSelected { get; set; }
+
+    /// <summary>What Restore will bring back.</summary>
+    public string PreviousText => Backup?.UserValue is { } value ? ValueText(value) : L.Get("Devices:NvidiaDriverDecides");
+
+    internal string ValueText(uint? value) => value is not { } number ? L.Get("Devices:NvidiaDriverDecides")
+        : Setting.Id switch
+        {
+            NvidiaSettingsService.PowerMode when number <= 5 => L.Get($"Devices:NvidiaPower{number}"),
+            NvidiaSettingsService.TextureQuality when number is 0xfffffff6 or 0 or 0xa or 0x14 => L.Get($"Devices:NvidiaTexture{number switch { 0 => "Quality", 0xa => "Performance", 0x14 => "HighPerformance", _ => "HighQuality" }}"),
+            NvidiaSettingsService.PreRenderedFrames when number == 0 => L.Get("Devices:NvidiaApplicationDecides"),
+            NvidiaSettingsService.ShaderCacheSize when number == uint.MaxValue => L.Get("Devices:NvidiaUnlimited"),
+            _ => number.ToString(L.Culture)
+        };
+}
+
+/// <summary>A small set of global NVIDIA driver settings: read, apply with a backup, verify, restore exactly.</summary>
+internal sealed class NvidiaSettingsService(INvidiaDrs driver, string backupPath)
+{
+    public static NvidiaSettingsService Instance { get; } = new(new NvidiaDrs(), Path.Combine(AppDataPath.UndoPath, "nvidia-driver-settings.json"));
+
+    // Setting ids from NvApiDriverSettings.h: PREFERRED_PSTATE, PRERENDERLIMIT, QUALITY_ENHANCEMENTS, PS_SHADERDISKCACHE_MAX_SIZE.
+    internal const uint PowerMode = 0x1057EB71, PreRenderedFrames = 0x007BA09E, TextureQuality = 0x00CE2691, ShaderCacheSize = 0x00AC8497;
+
+    internal static readonly NvidiaSetting[] Settings =
+    [
+        new(ShaderCacheSize, "NvidiaShaderCache", uint.MaxValue), // PS_SHADERDISKCACHE_MAX_SIZE_MAX
+        new(PowerMode, "NvidiaPowerMode", 1), // PREFERRED_PSTATE_PREFER_MAX
+        new(PreRenderedFrames, "NvidiaPreRendered", 1),
+        new(TextureQuality, "NvidiaTextureQuality", 0x14) // QUALITY_ENHANCEMENTS_HIGHPERFORMANCE
+    ];
+
+    private readonly Lock _lock = new();
+
+    internal static bool HasNvidiaGpu() => DeviceTree.PresentIds().Any(id => id.StartsWith(@"PCI\VEN_10DE&", StringComparison.OrdinalIgnoreCase));
+
+    private Dictionary<uint, NvidiaSettingBackup> LoadBackups() => JsonStore.Load<Dictionary<uint, NvidiaSettingBackup>>(backupPath);
+
+    /// <summary>The current values, or null when there is no NVIDIA driver to ask.</summary>
+    public IReadOnlyList<NvidiaSettingState>? Read()
+    {
+        lock (_lock)
+        {
+            using var session = driver.Open();
+            return session is null ? null : Read(session, LoadBackups());
+        }
+    }
+
+    private static List<NvidiaSettingState> Read(INvidiaDrsSession session, Dictionary<uint, NvidiaSettingBackup> backups) => Settings.Select(setting =>
+    {
+        try
+        {
+            if (session.Supports(setting.Id)) return new NvidiaSettingState(setting, true, session.Read(setting.Id), backups.GetValueOrDefault(setting.Id));
+        }
+        catch (NvidiaDrsException) { } // one setting this driver answers oddly about must not hide the others
+        return new NvidiaSettingState(setting, false, default, null);
+    }).ToList();
+
+    /// <summary>Applies the suggested values. Returns null when all of them were saved and read back, or the reason.</summary>
+    public string? Apply(IReadOnlyCollection<uint> ids) => Change(ids, state => state.CanApply, (session, state) => session.Write(state.Setting.Id, state.Setting.Target),
+        (before, now) => now.Value == before.Setting.Target,
+        (backups, state) =>
+        {
+            // Applied, then changed elsewhere: the newer value is the one to come back to.
+            if (backups.TryGetValue(state.Setting.Id, out var old) && state.Current.Value == old.Applied && state.Current.IsUser) return;
+            backups[state.Setting.Id] = new(state.Current.IsUser ? state.Current.Value : null, state.Setting.Target);
+        }, keepBackup: true);
+
+    /// <summary>Puts back the user's previous value, or lets the driver decide again when there was none.</summary>
+    public string? Restore(IReadOnlyCollection<uint> ids) => Change(ids, state => state.CanRestore, Restore,
+        (before, now) => before.Backup!.UserValue is { } value ? now.IsUser && now.Value == value : !now.IsUser, null, keepBackup: false);
+
+    private static void Restore(INvidiaDrsSession session, NvidiaSettingState state)
+    {
+        if (state.Backup!.UserValue is { } value) session.Write(state.Setting.Id, value);
+        else session.Delete(state.Setting.Id);
+    }
+
+    private string? Change(IReadOnlyCollection<uint> ids, Func<NvidiaSettingState, bool> applies, Action<INvidiaDrsSession, NvidiaSettingState> change,
+        Func<NvidiaSettingState, DrsValue, bool> verified, Action<Dictionary<uint, NvidiaSettingBackup>, NvidiaSettingState>? backUp, bool keepBackup)
+    {
+        lock (_lock)
+        {
+            List<NvidiaSettingState> states;
+            try
+            {
+                var backups = LoadBackups();
+                using (var session = driver.Open())
+                {
+                    if (session is null) return L.Get("Devices:NvidiaUnavailable");
+                    states = Read(session, backups).Where(state => ids.Contains(state.Setting.Id) && applies(state)).ToList();
+                    if (states.Count == 0) return null;
+                    if (backUp is not null)
+                    {
+                        // On disk before the driver changes: a crash in between must not lose the old value.
+                        foreach (var state in states) backUp(backups, state);
+                        JsonStore.Save(backupPath, backups);
+                    }
+                    foreach (var state in states) change(session, state);
+                    session.Save();
+                }
+                // A new session reads what the driver really stored.
+                using var check = driver.Open();
+                if (check is null || !states.All(state => verified(state, check.Read(state.Setting.Id)))) return L.Get("Devices:NvidiaVerifyFailed");
+                if (!keepBackup)
+                {
+                    foreach (var state in states) backups.Remove(state.Setting.Id);
+                    JsonStore.Save(backupPath, backups);
+                }
+                return null;
+            }
+            catch (NvidiaDrsException ex)
+            {
+                return ex.Status == NvidiaDrsException.InvalidUserPrivilege ? L.Get("Devices:NvidiaNeedsAdministrator") : L.Format("Devices:NvidiaError", ex.Message);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return ex.Message; }
+        }
+    }
+}

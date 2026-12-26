@@ -1,0 +1,200 @@
+using System.IO;
+using NUnit.Framework;
+using TweakHub.Localization;
+using TweakHub.Services;
+
+namespace TweakHub.Tests;
+
+public class NvidiaSettingsTests
+{
+    /// <summary>A driver that keeps its settings in memory: changes count only after Save, like the real one.</summary>
+    private sealed class FakeDriver : INvidiaDrs
+    {
+        public Dictionary<uint, uint> User { get; } = [];
+        public Dictionary<uint, uint> Predefined { get; } = new() { [NvidiaSettingsService.PowerMode] = 5 };
+        public HashSet<uint> Unknown { get; } = [];
+        public bool Present = true, IgnoreSaves;
+        public int? SaveError;
+        public uint? Unreadable;
+        public int Saves, OpenSessions;
+        public Action? OnWrite;
+
+        public INvidiaDrsSession? Open() => Present ? new Session(this) : null;
+
+        private sealed class Session : INvidiaDrsSession
+        {
+            private readonly FakeDriver _driver;
+            private readonly Dictionary<uint, uint> _user;
+            public Session(FakeDriver driver) { _driver = driver; _user = new(driver.User); driver.OpenSessions++; }
+            public bool Supports(uint id) => !_driver.Unknown.Contains(id);
+            public DrsValue Read(uint id) => id == _driver.Unreadable ? throw new NvidiaDrsException("NvAPI_DRS_GetSetting", -1) : _user.TryGetValue(id, out var value) ? new(value, true)
+                : _driver.Predefined.TryGetValue(id, out var own) ? new(own, false) : new(null, false);
+            public void Write(uint id, uint value) { _driver.OnWrite?.Invoke(); _user[id] = value; }
+            public void Delete(uint id) => _user.Remove(id);
+            public void Save()
+            {
+                if (_driver.SaveError is { } error) throw new NvidiaDrsException("NvAPI_DRS_SaveSettings", error);
+                _driver.Saves++;
+                if (_driver.IgnoreSaves) return;
+                _driver.User.Clear();
+                foreach (var (id, value) in _user) _driver.User[id] = value;
+            }
+            public void Dispose() => _driver.OpenSessions--;
+        }
+    }
+
+    private const uint Power = NvidiaSettingsService.PowerMode, Cache = NvidiaSettingsService.ShaderCacheSize, Frames = NvidiaSettingsService.PreRenderedFrames;
+    private string _folder = null!;
+    private FakeDriver _driver = null!;
+    private NvidiaSettingsService _service = null!;
+    private string BackupPath => Path.Combine(_folder, "nvidia.json");
+
+    [SetUp]
+    public void SetUp()
+    {
+        _folder = Directory.CreateTempSubdirectory("TweakHub-nvidia-test-").FullName;
+        _driver = new FakeDriver();
+        _service = new NvidiaSettingsService(_driver, BackupPath);
+    }
+
+    [TearDown]
+    public void TearDown()
+    {
+        Assert.That(_driver.OpenSessions, Is.Zero, "Every session is closed, also after an error");
+        Directory.Delete(_folder, true);
+    }
+
+    private NvidiaSettingState State(uint id) => _service.Read()!.Single(state => state.Setting.Id == id);
+
+    [Test]
+    public void RestoreBringsBackTheUsersValueOrTheDriversOwn()
+    {
+        _driver.User[Frames] = 3;
+        uint[] ids = [Power, Cache, Frames];
+        Assert.That(_service.Apply(ids), Is.Null);
+        Assert.That(_driver.User, Is.EquivalentTo(new Dictionary<uint, uint> { [Power] = 1, [Cache] = uint.MaxValue, [Frames] = 1 }));
+
+        // A new service, as after a restart of the app.
+        _service = new NvidiaSettingsService(_driver, BackupPath);
+        Assert.That(State(Power).CanRestore, Is.True);
+        Assert.That(State(Frames).PreviousText, Is.EqualTo("3"));
+        Assert.That(_service.Restore(ids), Is.Null);
+        Assert.That(_driver.User, Is.EquivalentTo(new Dictionary<uint, uint> { [Frames] = 3 }), "Predefined and missing settings are not left behind as user values");
+        Assert.That(_service.Read()!.Any(state => state.CanRestore), Is.False);
+    }
+
+    [Test]
+    public void AUserValueEqualToTheDriversOwnIsStillTheUsers()
+    {
+        _driver.User[Power] = 5;
+        Assert.That(_service.Apply([Power]), Is.Null);
+        Assert.That(_service.Restore([Power]), Is.Null);
+        Assert.That(_driver.User[Power], Is.EqualTo(5));
+    }
+
+    [Test]
+    public void WhatIsAlreadySetIsNotTouchedAndLeavesNoBackup()
+    {
+        _driver.User[Power] = 1;
+        Assert.That(State(Power).CanApply, Is.False);
+        Assert.That(_service.Apply([Power]), Is.Null);
+        Assert.That(_driver.Saves, Is.Zero);
+        Assert.That(File.Exists(BackupPath), Is.False);
+    }
+
+    [Test]
+    public void AValueChangedElsewhereAfterwardsBecomesTheOneToRestore()
+    {
+        _service.Apply([Power]);
+        _driver.User[Power] = 3;
+        _service.Apply([Power]);
+        _service.Restore([Power]);
+        Assert.That(_driver.User[Power], Is.EqualTo(3));
+    }
+
+    [Test]
+    public void TheBackupIsOnDiskBeforeTheDriverChanges()
+    {
+        var saved = false;
+        _driver.OnWrite = () => saved = File.Exists(BackupPath);
+        _service.Apply([Power]);
+        Assert.That(saved, Is.True);
+    }
+
+    [Test]
+    public void FailuresAreReportedAndKeepTheBackup()
+    {
+        _driver.SaveError = NvidiaDrsException.InvalidUserPrivilege;
+        Assert.That(_service.Apply([Power]), Is.EqualTo(L.Get("Devices:NvidiaNeedsAdministrator")));
+        _driver.SaveError = -1;
+        Assert.That(_service.Apply([Power]), Does.Contain("NvAPI_DRS_SaveSettings: -1"));
+        _driver.SaveError = null;
+        _driver.IgnoreSaves = true;
+        Assert.That(_service.Apply([Power]), Is.EqualTo(L.Get("Devices:NvidiaVerifyFailed")));
+        _driver.IgnoreSaves = false;
+        Assert.That(_service.Apply([Power]), Is.Null);
+        _driver.IgnoreSaves = true;
+        Assert.That(_service.Restore([Power]), Is.EqualTo(L.Get("Devices:NvidiaVerifyFailed")));
+        Assert.That(State(Power).CanRestore, Is.True);
+    }
+
+    [Test]
+    public void NoDriverAndUnknownSettingsAreSimplyNotAvailable()
+    {
+        _driver.Unknown.Add(Cache);
+        Assert.That(State(Cache).CanApply, Is.False);
+        Assert.That(State(Cache).CurrentText, Is.EqualTo(L.Get("Devices:NvidiaUnsupported")));
+        Assert.That(_service.Apply([Cache]), Is.Null);
+        Assert.That(_driver.Saves, Is.Zero);
+
+        _driver.Unreadable = Frames;
+        Assert.That(State(Frames).Supported, Is.False);
+        Assert.That(State(Power).Supported, Is.True, "The others stay usable");
+
+        _driver.Present = false;
+        Assert.That(_service.Read(), Is.Null);
+        Assert.That(_service.Apply([Power]), Is.EqualTo(L.Get("Devices:NvidiaUnavailable")));
+    }
+
+    [Test]
+    public void TheRealDriverIsReadOnlyHereAndMayBeMissing()
+    {
+        // On a PC without NVIDIA this proves that a missing nvapi64.dll is handled; with one, that the read works.
+        using var session = new NvidiaDrs().Open();
+        if (session is null) Assert.Pass("No NVIDIA driver");
+        foreach (var setting in NvidiaSettingsService.Settings.Where(setting => session!.Supports(setting.Id))) session!.Read(setting.Id);
+    }
+
+    [Test]
+    public void TheSettingLayoutMatchesThePublicHeader()
+    {
+        var buffer = NvidiaDrs.Layout.ForWrite(0x1057EB71, 7);
+        Assert.Multiple(() =>
+        {
+            Assert.That(buffer, Has.Length.EqualTo(12320));
+            Assert.That(BitConverter.ToUInt32(buffer, 0), Is.EqualTo(0x13020));
+            Assert.That(BitConverter.ToUInt32(buffer, 4100), Is.EqualTo(0x1057EB71));
+            Assert.That(BitConverter.ToUInt32(buffer, 8220), Is.EqualTo(7));
+            Assert.That(NvidiaDrs.Layout.Parse(buffer), Is.EqualTo(new DrsValue(7, true)));
+        });
+        buffer[4112] = 1; // isCurrentPredefined
+        Assert.That(NvidiaDrs.Layout.Parse(buffer)!.Value.IsUser, Is.False);
+        buffer[4112] = 0;
+        buffer[4108] = 3; // NVDRS_DEFAULT_PROFILE_LOCATION
+        Assert.That(NvidiaDrs.Layout.Parse(buffer)!.Value.IsUser, Is.False);
+        buffer[4104] = 3; // NVDRS_WSTRING_TYPE
+        Assert.That(NvidiaDrs.Layout.Parse(buffer), Is.Null);
+    }
+
+    [Test]
+    public void EverySettingAndValueHasItsText()
+    {
+        foreach (var setting in NvidiaSettingsService.Settings)
+        {
+            var state = new NvidiaSettingState(setting, true, new(5, true), null);
+            foreach (var text in new[] { state.Name, state.Explanation, state.CurrentText, state.TargetText, state.ValueText(setting.Target) }) Assert.That(text, Is.Not.Empty.And.Not.Contains("Nvidia"));
+        }
+        var texture = new NvidiaSettingState(NvidiaSettingsService.Settings[3], true, default, null);
+        Assert.That(new uint?[] { 0xfffffff6, 0, 0xa, 0x14, null, 77 }.Select(value => texture.ValueText(value)), Is.Unique);
+    }
+}
