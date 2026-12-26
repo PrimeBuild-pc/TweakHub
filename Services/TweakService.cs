@@ -866,6 +866,9 @@ namespace TweakHub.Services
             new(EdgePolicies, "TyposquattingCheckerEnabled", 1)
         ];
 
+        /// <summary>Empty in the app: lets a test run a whole group on keys of its own.</summary>
+        internal static Dictionary<string, IReadOnlyList<RegistryValueChange>> TestGroups { get; } = [];
+
         internal static IReadOnlyList<RegistryValueChange> GetCompositeRegistryChanges(string id) => id switch
         {
             "power_policy_no_auto_sleep" => NoAutoSleepPolicies,
@@ -889,7 +892,7 @@ namespace TweakHub.Services
             "browser_privacy_policies" => BrowserPrivacyPolicies,
             "browser_no_background" => BrowserBackgroundPolicies,
             "browser_security_policies" => BrowserSecurityPolicies,
-            _ => []
+            _ => TestGroups.GetValueOrDefault(id, [])
         };
 
         private void LoadVisualEffectsPerformanceTweaks()
@@ -946,6 +949,8 @@ namespace TweakHub.Services
         internal async Task<string?> ApplyTweakWithDetailsAsync(PerformanceTweak tweak, bool targetEnabled)
         {
             if (!BuildAllows(tweak, targetEnabled)) return L.Get("Tweaks:WindowsBuildUnavailable");
+            var restoring = !targetEnabled && HasBackup(tweak);
+            var unsaved = restoring ? await UnsavedTargetsAsync(tweak) : [];
             var error = await ApplyCoreAsync(tweak, targetEnabled);
             RefreshBackupState(); // Failed or cancelled mutations can still leave a recovery backup.
             if (error is null)
@@ -953,17 +958,33 @@ namespace TweakHub.Services
                 MarkApplied(tweak.Id, targetEnabled);
                 tweak.IsEnabled = targetEnabled;
                 tweak.IsPartiallyApplied = false;
-                if (tweak.RequiresRestart)
+                // The saved original can be the tweak's own value, when something else had set it first.
+                if (restoring) await RefreshTweakStateAsync(tweak);
+                if (tweak.RequiresRestart && (targetEnabled || restoring && !tweak.IsEnabled))
                 {
                     tweak.IsRestartPending = true;
                     RestartVerificationService.Instance.TrackTweak(tweak.Id, targetEnabled);
                 }
-                return null;
+                return restoring && (tweak.IsEnabled || unsaved.Count > 0)
+                    ? string.Join(Environment.NewLine, unsaved.Select(change => $"{change.KeyPath} · {change.ValueName}").Prepend(L.Get("Tweaks:RestoredButStillOn")))
+                    : null;
             }
 
             var recovery = HasIncompleteRollback(tweak) ? L.Get("Tweaks:RegistryRollbackIncomplete")
                 : !targetEnabled && HasBackup(tweak) ? L.Get("Tweaks:RegistryBackupRetained") : string.Empty;
             return recovery.Length == 0 || recovery == error ? error : error + Environment.NewLine + recovery;
+        }
+
+        /// <summary>Values that already are what the tweak wants without a backup here, so a restore leaves them in effect.</summary>
+        private static async Task<List<RegistryValueChange>> UnsavedTargetsAsync(PerformanceTweak tweak)
+        {
+            var targets = tweak.Id == "disable_windows_ai_policies" ? WindowsAiChanges()
+                : tweak.Type == TweakType.NetworkAdapter
+                    ? NetworkAdapterService.Selected(await ReadAdaptersAsync()).SelectMany(adapter => adapter.Changes)
+                    : GetCompositeRegistryChanges(tweak.Id);
+            var registry = RegistryService.Instance;
+            return targets.Where(change => change.Value is not null && registry.Matches(change)
+                && !registry.HasBackup(change.KeyPath, change.ValueName)).ToList();
         }
 
         internal static bool BuildAllows(PerformanceTweak tweak, bool enable) =>
@@ -1013,17 +1034,22 @@ namespace TweakHub.Services
 
             var registry = RegistryService.Instance;
             if (enable && tweak.Id == "disable_windows_ai_policies") return await ApplyWindowsAiAsync();
+            if (!enable && !HasBackup(tweak))
+            {
+                // Nothing to put back: fine when the tweak is already off, but not when something else turned it on.
+                await Instance.RefreshTweakStateAsync(tweak);
+                // A service set to disabled can still be running until the next restart: its switch is off, its value is not.
+                var service = tweak.Id is "disable_sysmain" or "disable_windows_search" && registry.CheckTweakStatus(tweak);
+                return tweak.IsEnabled || service ? L.Get("Tweaks:NoBackupAvailable") : null;
+            }
             if (tweak.Id == NvidiaMemoryTweak.Id || tweak.Id == "optimize_network_for_gaming")
             {
                 var nvidia = tweak.Id == NvidiaMemoryTweak.Id;
                 var targets = nvidia
                     ? enable ? NvidiaMemoryTweak.Changes() : NvidiaMemoryTweak.BackedUpChanges()
                     : enable ? NetworkAdapterService.PresetChanges() : NetworkAdapterService.BackedUpChanges();
-                if (targets.Count == 0 && (enable || nvidia))
-                {
-                    if (!enable) return L.Get("Tweaks:NoBackupAvailable");
+                if (enable && targets.Count == 0)
                     return L.Get(nvidia ? "Tweaks:NvidiaContiguousMemoryUnavailable" : "Tweaks:NetworkPresetNoSupportedAdapters");
-                }
                 return enable ? await registry.ApplyValuesWithDetailsAsync(targets) : await registry.RestoreValuesWithDetailsAsync(targets);
             }
 
@@ -1031,7 +1057,7 @@ namespace TweakHub.Services
             if (changes.Count > 0)
                 return enable
                     ? await registry.ApplyValuesWithDetailsAsync(changes)
-                    // Values added to a tweak after it was applied were never changed.
+                    // Values added to a tweak after it was applied were never changed; the caller says so if they are still set.
                     : await registry.RestoreValuesWithDetailsAsync(changes
                         .Where(change => registry.HasBackup(change.KeyPath, change.ValueName)).ToList(), changes);
 
@@ -1252,6 +1278,16 @@ namespace TweakHub.Services
             ApplyStates(power, stopped, adapters);
         }
 
+        /// <summary>Reads one tweak's state again, without the slower reads the others need.</summary>
+        internal async Task RefreshTweakStateAsync(PerformanceTweak tweak)
+        {
+            var power = tweak.Id is "disable_cpu_throttling" or "disable_core_parking" or "high_performance_power_plan"
+                ? await ReadPowerStatesAsync() : new(false, false, false);
+            HashSet<string> stopped = tweak.Id is "disable_sysmain" or "disable_windows_search" ? await ReadStoppedServicesAsync() : [];
+            var adapters = tweak.Type == TweakType.NetworkAdapter ? await ReadAdaptersAsync() : [];
+            ApplyStates(power, stopped, adapters, only: tweak);
+        }
+
         // The reads behind the tweak states, one at a time so the splash screen can show each.
         internal static Task<PowerTweakStates> ReadPowerStatesAsync() => Task.Run(PowerService.Instance.GetTweakStates);
         internal static Task<HashSet<string>> ReadStoppedServicesAsync() =>
@@ -1260,9 +1296,9 @@ namespace TweakHub.Services
 
         /// <summary>Sets every tweak's state from the reads above and the registry; reports how many tweaks are done.</summary>
         internal void ApplyStates(PowerTweakStates power, HashSet<string> stopped, IReadOnlyList<NetworkAdapter> adapters,
-            IProgress<(int Done, int Total)>? progress = null)
+            IProgress<(int Done, int Total)>? progress = null, PerformanceTweak? only = null)
         {
-            var tweaks = TweakCategories.SelectMany(category => category.Tweaks).ToList();
+            var tweaks = only is null ? TweakCategories.SelectMany(category => category.Tweaks).ToList() : [only];
             var done = 0;
             foreach (var tweak in tweaks)
             {
@@ -1322,7 +1358,7 @@ namespace TweakHub.Services
             progress?.Report((tweaks.Count, tweaks.Count));
         }
 
-        private static void RefreshNetworkPreset(PerformanceTweak tweak, IReadOnlyList<NetworkAdapter> adapters)
+        internal static void RefreshNetworkPreset(PerformanceTweak tweak, IReadOnlyList<NetworkAdapter> adapters)
         {
             var changes = NetworkAdapterService.Selected(adapters).SelectMany(adapter => adapter.Changes).ToList();
             var matches = changes.Count(change =>

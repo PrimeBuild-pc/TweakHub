@@ -313,6 +313,8 @@ namespace TweakHub.Services
             IReadOnlyCollection<RegistryValueChange> changes, IReadOnlyList<RegistryValueChange>? legacyExpected = null,
             bool presetRestore = false)
         {
+            // Callers pass only the values that have a backup: with none left, nothing would be restored.
+            if (changes.Count == 0) return L.Get("Tweaks:NoBackupAvailable");
             if (!_mutation.Wait(0)) return L.Get("Tweaks:TweakOperationBusy");
             try
             {
