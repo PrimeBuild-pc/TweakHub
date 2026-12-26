@@ -119,6 +119,35 @@ public sealed class ShortcutService
             new ExternalTool { Name = "PresentMon", Description = L.Get("Tools:DescriptionIntelFramePresentationAndPerformanceMonitoring"), Category = "Monitoring & Diagnostics", WingetId = "Intel.PresentMon" },
             new ExternalTool { Name = "Stuttometer", Description = L.Get("Tools:DescriptionStuttometer"), Category = "Monitoring & Diagnostics", DownloadUrl = "https://github.com/xdr0p/stuttometer/releases/latest", LinkActionKey = "Tools:DownloadFromPublisher" },
             new ExternalTool { Name = "GPUView", Description = L.Get("Tools:DescriptionMicrosoftGPUAndCPUPerformanceTraceVisualization"), Category = "Monitoring & Diagnostics", DownloadUrl = "https://learn.microsoft.com/windows-hardware/drivers/display/using-gpuview" },
+            // Vendor-internal tools without a redistribution licence: link to guides only, never to the files.
+            new ExternalTool
+            {
+                Name = "NVIDIA MODS / MATS", Description = L.Get("Tools:DescriptionNvidiaModsMats"), Category = "Monitoring & Diagnostics", LinkActionKey = "Tools:OpenGuides",
+                DownloadUrl = "https://repair.wiki/w/Nvidia_GPU_Memory_Testing_Guide",
+                Guides =
+                [
+                    new("Repair Wiki: Nvidia GPU Memory Testing Guide", "https://repair.wiki/w/Nvidia_GPU_Memory_Testing_Guide"),
+                    new("Repair Wiki: Nvidia Pascal (GTX 1000) GPU Diagnosing Guide", "https://repair.wiki/w/Nvidia_Pascal_(GTX_1000)_GPU_Diagnosing_Guide"),
+                    new("Repair Wiki: Nvidia Turing (RTX 2000) GPU Diagnosing Guide", "https://repair.wiki/w/Nvidia_Turing_(RTX_2000)_GPU_Diagnosing_Guide"),
+                    new("YouTube: Diagnosing memory corruption using MATS", "https://www.youtube.com/watch?v=vP9ja6OYLAY"),
+                    new("Reddit r/GPURepair: GPU memory write errors", "https://www.reddit.com/r/GPURepair/comments/1f5hpec/help_needed_gpu_memory_write_errors_detected_by/"),
+                    new("RupZ: Graphics Card VRAM Chip Replacement Procedure", "https://rupz.me/electronics/graphics-card-vram-chip-replacement-procedure/")
+                ]
+            },
+            new ExternalTool
+            {
+                Name = "AMD TServer / AGT", Description = L.Get("Tools:DescriptionAmdTserverAgt"), Category = "Monitoring & Diagnostics", LinkActionKey = "Tools:OpenGuides",
+                DownloadUrl = "https://repair.wiki/w/AMD_GPU_Memory_Testing_Guide",
+                Guides =
+                [
+                    new("Repair Wiki: AMD GPU Memory Testing Guide", "https://repair.wiki/w/AMD_GPU_Memory_Testing_Guide"),
+                    new("Repair Wiki: AMD Polaris (RX 400/500) GPU Diagnosing Guide", "https://repair.wiki/w/AMD_Polaris_(RX_400/500)_GPU_Diagnosing_Guide"),
+                    new("Repair Wiki: AMD Navi (RX 5000) GPU Diagnosing Guide", "https://repair.wiki/w/AMD_Navi_(RX_5000_series)_GPU_Diagnosing_Guide"),
+                    new("YouTube: TServer, RX 560 (Español)", "https://www.youtube.com/watch?v=rmkeBmspX5Q"),
+                    new("YouTube: TServer (Русский)", "https://www.youtube.com/watch?v=VoZOqfU7Qtw"),
+                    new("RupZ: Graphics Card VRAM Chip Replacement Procedure", "https://rupz.me/electronics/graphics-card-vram-chip-replacement-procedure/")
+                ]
+            },
             new ExternalTool { Name = "PeStudio", Description = L.Get("Tools:DescriptionStaticInspectionOfWindowsExecutablesWithoutRunning"), Category = "Monitoring & Diagnostics", DownloadUrl = "https://www.winitor.com/download" },
             new ExternalTool { Name = "Argus", Description = L.Get("Tools:DescriptionArgus"), Category = "Monitoring & Diagnostics", WingetId = "Ray-lea.Argus" },
             new ExternalTool { Name = "Process Explorer", Description = L.Get("Tools:DescriptionSysinternalsProcessHandleAndDLLDiagnostics"), Category = "Monitoring & Diagnostics", WingetId = "Microsoft.Sysinternals.ProcessExplorer" },
