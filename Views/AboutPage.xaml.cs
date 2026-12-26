@@ -22,6 +22,42 @@ public partial class AboutPage : Page
         if (UserDataService.HasLegacyUndoData(UserDataService.Instance.DataDirectory))
             ProfileResultText.Text = L.Get("UI:LegacyUndoAvailable");
         LoadAppearanceControls();
+        LoadLaunchWithoutUac();
+    }
+
+    private void LoadLaunchWithoutUac()
+    {
+        var state = ElevatedLaunch.State;
+        LaunchWithoutUacToggle.IsEnabled = state == LaunchWithoutUacState.Available;
+        LaunchWithoutUacToggle.IsOn = ElevatedLaunch.IsEnabled;
+        SetLaunchWithoutUacStatus(state switch
+        {
+            LaunchWithoutUacState.UnprotectedFolder => L.Get("UI:LaunchWithoutUacUnprotected"),
+            LaunchWithoutUacState.NeedsAdministrator => L.Get("UI:LaunchWithoutUacNeedsAdministrator"),
+            _ => string.Empty
+        });
+    }
+
+    private void SetLaunchWithoutUacStatus(string message)
+    {
+        LaunchWithoutUacStatus.Text = message;
+        LaunchWithoutUacStatus.Visibility = message.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
+    }
+
+    private void LaunchWithoutUac_Toggled(object sender, RoutedEventArgs e)
+    {
+        // Showing the current state also raises the event.
+        if (LaunchWithoutUacToggle.IsOn == ElevatedLaunch.IsEnabled) return;
+        try
+        {
+            ElevatedLaunch.SetEnabled(LaunchWithoutUacToggle.IsOn);
+            LoadLaunchWithoutUac();
+        }
+        catch (Exception ex)
+        {
+            LoadLaunchWithoutUac(); // what Windows has now
+            SetLaunchWithoutUacStatus(L.Format("UI:LaunchWithoutUacFailed", ex.Message));
+        }
     }
 
     private void Hyperlink_RequestNavigate(object sender, RequestNavigateEventArgs e)
