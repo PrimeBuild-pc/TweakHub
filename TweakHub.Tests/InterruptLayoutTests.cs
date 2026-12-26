@@ -69,6 +69,8 @@ public class InterruptLayoutTests
         var ranked = Cpus(8).Select(cpu => cpu with { SchedulingClass = (byte)(cpu.Core >= 6 ? 3 : cpu.Core == 1 ? 1 : 2) }).ToList();
         var layout = InterruptLayoutPlanner.Plan(ranked, []);
         var equal = InterruptLayoutPlanner.Plan(Cpus(8).Select(cpu => cpu with { SchedulingClass = 2 }).ToList(), []);
+        // Only three cores outside core 0 are not preferred, and four are needed.
+        var crowded = InterruptLayoutPlanner.Plan(Cpus(8).Select(cpu => cpu with { SchedulingClass = (byte)(cpu.Core is >= 1 and <= 4 ? 3 : 2) }).ToList(), []);
         // Lunar Lake: four P-cores, all three candidates are needed anyway.
         var laptop = InterruptLayoutPlanner.Plan(Cpus(8, smt: 1, efficiency: core => (byte)(core < 4 ? 1 : 0))
             .Select(cpu => cpu with { SchedulingClass = (byte)(cpu.Index is 1 or 2 ? 2 : 1) }).ToList(), []);
@@ -79,6 +81,8 @@ public class InterruptLayoutTests
         {
             Assert.That(layout.CpuByRole.Values, Is.EqualTo(new[] { 2, 10, 8, 6 }));
             Assert.That(layout.PreferredCoresLeftFree, Is.True);
+            Assert.That(crowded.CpuByRole.Values, Has.Member(8), "One of the preferred cores is needed");
+            Assert.That(crowded.PreferredCoresLeftFree, Is.False, "so the note must not say that they stay free");
             Assert.That(equal.CpuByRole.Values, Is.EqualTo(new[] { 14, 12, 10, 8 }));
             Assert.That(equal.PreferredCoresLeftFree, Is.False);
             Assert.That(laptop.CpuByRole.Values, Is.EqualTo(new[] { 3, 2, 1, 1 }));
@@ -128,6 +132,11 @@ public class InterruptLayoutTests
             Assert.That(Device("HDC", on: true).CanChangeMsi, Is.False, "Storage is never touched");
             Assert.That(Device(on: true, driverOff: true).CanChangeMsi, Is.True, "What is on can be turned off");
             Assert.That(Device(driverOff: true).CanChangeMsi, Is.False);
+            Assert.That(Device("SCSIAdapter", on: true).AllowsMsi(false), Is.False, "A playbook must not turn it off on storage either");
+            Assert.That(Device("SCSIAdapter", on: true).AllowsMsi(true), Is.True, "Nothing changes");
+            Assert.That(Device(driverOff: true).AllowsMsi(true), Is.False);
+            Assert.That(Device(on: true, driverOff: true).AllowsMsi(false), Is.True);
+            Assert.That(Device().AllowsMsi(true), Is.True);
             Assert.That(Device().HardwareText, Does.StartWith("MSI").And.Contain("16"));
             Assert.That(Device(hardware: PciInterrupts.LineBased).HardwareText, Is.EqualTo(TweakHub.Localization.L.Get("Devices:InterruptLineBased")));
             Assert.That(Device(hardware: null).HardwareText, Is.EqualTo("–"));

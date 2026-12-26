@@ -28,6 +28,8 @@ public sealed record InterruptDevice(string Id, string Name, string Class, bool 
         : MsiOffByDriver ? MsiBlock.Driver : MsiBlock.None;
     /// <summary>MSI can be turned off again even where it is not offered, but storage is never touched: a wrong value can stop Windows from starting.</summary>
     public bool CanChangeMsi => !IsStorage && MsiCapable && (MsiEnabled || MsiBlock == MsiBlock.None);
+    /// <summary>Whether this state can be set here; the state the device already has always can.</summary>
+    internal bool AllowsMsi(bool on) => on == MsiEnabled || CanChangeMsi;
     public string MsiBlockText => MsiBlock switch
     {
         MsiBlock.None => string.Empty,

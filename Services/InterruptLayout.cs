@@ -75,7 +75,9 @@ internal static class InterruptLayoutPlanner
             [InterruptRole.Usb] = candidates[1].Index,
             [InterruptRole.Network] = candidates[2].Index,
             [InterruptRole.Audio] = candidates[shared ? 2 : 3].Index
-        }, hybrid, cacheChosen, shared, PreferredCoresLeftFree: unused.Count > 0 && unused[^1].SchedulingClass > candidates[0].SchedulingClass);
+        }, hybrid, cacheChosen, shared, 
+            // Only when none of the best ranked cores is used.
+            PreferredCoresLeftFree: unused.Count > 0 && unused[^1].SchedulingClass > candidates[shared ? 2 : 3].SchedulingClass);
     }
 
     /// <summary>
