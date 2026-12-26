@@ -166,6 +166,32 @@ public class SecurityTweaksTests
     }
 
     [Test]
+    public void PlaybooksNeitherCopyNorConfirmProtectionsTheUserTurnedOff()
+    {
+        var mine = new TweakCheck("Mitigations", TweakCheckStatus.Review, "", []) { SetByTweakHub = true };
+        var fine = new TweakCheck("Mitigations", TweakCheckStatus.Ok, "", []);
+        Assert.Multiple(() =>
+        {
+            Assert.That(PlaybookService.TweakCheckSteps([mine]), Is.Empty, "The backup belongs to the user's choice, not to a repair");
+            Assert.That(PlaybookService.TweakCheckSteps([fine]).Count(), Is.EqualTo(1));
+            Assert.That(PlaybookService.WithoutRepair(mine), Is.EqualTo((false, mine.Explanation)), "The protections are off, so the step is not done");
+            Assert.That(PlaybookService.WithoutRepair(fine).Success, Is.True);
+        });
+    }
+
+    [Test]
+    public void ProtectionsTurnedOffByAnotherToolAreNotReportedAsBack()
+    {
+        // Without a backup there is nothing to put back, and an empty restore must not look like a success.
+        foreach (var tweak in Catalogue().Where(tweak => tweak.LowersSecurity))
+        {
+            Assert.That(TweakService.MissingBackup(tweak, enable: false, _ => false), Is.EqualTo(L.Get("Tweaks:NoBackupAvailable")), tweak.Id);
+            Assert.That(TweakService.MissingBackup(tweak, enable: false, _ => true), Is.Empty, tweak.Id);
+            Assert.That(TweakService.MissingBackup(tweak, enable: true, _ => false), Is.Empty, tweak.Id);
+        }
+    }
+
+    [Test]
     public void SecurityPageNamesTheUsersOwnChoice()
     {
         const string json = """{"VbsStatus":2,"MemoryIntegrityRunning":false,"MemoryIntegrityConfigured":false}""";

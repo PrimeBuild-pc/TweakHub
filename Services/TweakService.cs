@@ -974,6 +974,10 @@ namespace TweakHub.Services
             tweak.Applicability is not { } support || support.Supports(Environment.OSVersion.Version.Build) ||
             !enable && HasBackup(tweak);
 
+        /// <summary>A protection that another tool turned off has no saved value here: restoring nothing must not look like turning it back on.</summary>
+        internal static string MissingBackup(PerformanceTweak tweak, bool enable, Func<PerformanceTweak, bool> hasBackup) =>
+            tweak.LowersSecurity && !enable && !hasBackup(tweak) ? L.Get("Tweaks:NoBackupAvailable") : string.Empty;
+
         internal static string ConflictReason(PerformanceTweak tweak, bool enable = false)
         {
             if (enable && tweak.Id == "disable_windows_ai_policies" && WindowsAiChanges()[0].Value is null)
@@ -1015,6 +1019,7 @@ namespace TweakHub.Services
         {
             var conflict = ConflictReason(tweak, enable);
             if (conflict.Length > 0) return conflict;
+            if (MissingBackup(tweak, enable, HasBackup) is { Length: > 0 } missing) return missing;
 
             var registry = RegistryService.Instance;
             if (enable && tweak.Id == "disable_windows_ai_policies") return await ApplyWindowsAiAsync();

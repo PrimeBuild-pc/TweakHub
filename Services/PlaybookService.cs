@@ -522,7 +522,8 @@ public sealed class PlaybookService
 
     // Checks where the user picks each entry stay out: a playbook must not decide that, and ValidateStepData refuses them.
     internal static IEnumerable<PlaybookStep> TweakCheckSteps(IEnumerable<TweakCheck> undoable) => undoable
-        .Where(check => TweakCheckService.Ids.Contains(check.Id, StringComparer.Ordinal))
+        // The same goes for a protection the user turned off in Registry Tweaks: its backup is not the trace of a repair.
+        .Where(check => TweakCheckService.Ids.Contains(check.Id, StringComparer.Ordinal) && !check.SetByTweakHub)
         .Select(check => new PlaybookStep { Type = PlaybookStepType.TweakCheck, ReferenceId = check.Id, Name = Trim(check.Title) });
 
     /// <summary>A DNS step named after the preset it matches, or after the servers themselves.</summary>
@@ -781,6 +782,9 @@ public sealed class PlaybookService
     }
 
     /// <summary>Repairs only what this PC actually has: a check already at the Windows default is skipped.</summary>
+    /// <summary>Nothing to repair is fine, except when the user turned the protection off: a playbook leaves that alone but does not call it correct.</summary>
+    internal static (bool Success, string Details) WithoutRepair(TweakCheck check) => check.SetByTweakHub ? (false, check.Explanation) : (true, AlreadyDoneMarker);
+
     private static async Task<bool> ExecuteTweakCheck(PlaybookStep step, Task<IReadOnlyList<TweakCheck>> scan, Action<string> setDetails)
     {
         var check = (await scan).Single(check => check.Id == step.ReferenceId);
@@ -791,8 +795,9 @@ public sealed class PlaybookService
         }
         if (!check.CanRepair)
         {
-            setDetails(AlreadyDoneMarker);
-            return true;
+            var (success, details) = WithoutRepair(check);
+            setDetails(details);
+            return success;
         }
         var result = await TweakCheckService.Instance.RepairAsync(check);
         setDetails(result.Error.Trim());
