@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Pin</value></data>
+  <data name="Description" xml:space="preserve"><value>Tình trạng pin, giới hạn sạc và các mức tiết kiệm chỉ áp dụng khi máy chạy bằng pin.</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Không có</value></data>
+  <data name="Reading" xml:space="preserve"><value>Đang đọc…</value></data>
+  <data name="Apply" xml:space="preserve"><value>Áp dụng</value></data>
+  <data name="RestoreOriginal" xml:space="preserve"><value>Khôi phục ban đầu</value></data>
+  <data name="UnitWh" xml:space="preserve"><value>{0:0.0} Wh</value></data>
+  <data name="UnitWatts" xml:space="preserve"><value>{0:0.0} W</value></data>
+  <data name="UnitPercent" xml:space="preserve"><value>{0:0}%</value></data>
+  <data name="UnitPercentAxis" xml:space="preserve"><value>{0:0}%</value></data>
+  <data name="UnitPercentHour" xml:space="preserve"><value>{0:0.0}% mỗi giờ</value></data>
+  <data name="UnitHours" xml:space="preserve"><value>{0} giờ {1:00} phút</value></data>
+  <data name="UnitHoursAxis" xml:space="preserve"><value>{0:0} giờ</value></data>
+  <data name="Health" xml:space="preserve"><value>Tình trạng pin</value></data>
+  <data name="CapacityOf" xml:space="preserve"><value>Còn {0:0.0} Wh trên {1:0.0} Wh ban đầu</value></data>
+  <data name="Cycles" xml:space="preserve"><value>Chu kỳ sạc</value></data>
+  <data name="Runtime" xml:space="preserve"><value>Thời lượng khi sạc đầy</value></data>
+  <data name="RuntimeNew" xml:space="preserve"><value>Thời lượng với pin mới</value></data>
+  <data name="Consumption" xml:space="preserve"><value>Mức tiêu thụ trung bình</value></data>
+  <data name="StandbyLoss" xml:space="preserve"><value>Hao hụt khi ngủ</value></data>
+  <data name="NearlyFull" xml:space="preserve"><value>Thời gian ở mức 95% trở lên</value></data>
+  <data name="DeepDischarges" xml:space="preserve"><value>Số lần dưới 10%</value></data>
+  <data name="Projection" xml:space="preserve"><value>Dự kiến còn 80% vào</value></data>
+  <data name="ProjectionReached" xml:space="preserve"><value>Đã dưới 80%</value></data>
+  <data name="ProjectionUnknown" xml:space="preserve"><value>Cần thêm lịch sử</value></data>
+  <data name="LiveCharging" xml:space="preserve"><value>Hiện {0}%, đang sạc {1:0.0} W</value></data>
+  <data name="LiveDischarging" xml:space="preserve"><value>Hiện {0}%, đang dùng {1:0.0} W</value></data>
+  <data name="LivePluggedIn" xml:space="preserve"><value>Hiện {0}%, đã cắm nhưng không sạc</value></data>
+  <data name="LiveOnBattery" xml:space="preserve"><value>Hiện {0}%, đang dùng pin</value></data>
+  <data name="CreateReport" xml:space="preserve"><value>Tạo báo cáo PDF</value></data>
+  <data name="CreatingReport" xml:space="preserve"><value>Đang tạo báo cáo…</value></data>
+  <data name="ReportSaved" xml:space="preserve"><value>Đã lưu báo cáo: {0}</value></data>
+  <data name="ReportSavedHtml" xml:space="preserve"><value>Cả Edge và Chrome đều không tạo được PDF. Báo cáo đã được lưu dưới dạng trang web có thể in: {0}</value></data>
+  <data name="ReportUnavailable" xml:space="preserve"><value>Windows không cung cấp dữ liệu pin. Hãy kiểm tra dịch vụ Power có đang chạy không.</value></data>
+  <data name="PdfFilter" xml:space="preserve"><value>Tài liệu PDF (*.pdf)|*.pdf</value></data>
+  <data name="TurnOnHibernation" xml:space="preserve"><value>Bật ngủ đông</value></data>
+  <data name="HibernationConfirm" xml:space="preserve"><value>Windows tạo tệp hiberfil.sys trên ổ hệ thống, thường khoảng 40% dung lượng bộ nhớ. Cần quản trị viên chấp thuận.</value></data>
+  <data name="LimitTitle" xml:space="preserve"><value>Giới hạn sạc</value></data>
+  <data name="LimitDescription" xml:space="preserve"><value>Dừng sạc trước 100% để pin lão hóa chậm hơn. Phần mềm điều khiển của máy áp dụng giới hạn nên vẫn hoạt động khi đã đóng TweakHub.</value></data>
+  <data name="LimitCurrent" xml:space="preserve"><value>Chế độ hiện tại: {0}</value></data>
+  <data name="LimitCurrentUnknown" xml:space="preserve"><value>Phần mềm điều khiển không cho biết chế độ hiện tại. Hãy chọn một chế độ để đặt.</value></data>
+  <data name="LimitNeedsAdministrator" xml:space="preserve"><value>Trên máy này, việc đọc giới hạn sạc cần quản trị viên chấp thuận.</value></data>
+  <data name="LimitPassword" xml:space="preserve"><value>BIOS được bảo vệ bằng mật khẩu quản trị. Hãy đổi giới hạn sạc trong BIOS hoặc hỏi người quản lý máy.</value></data>
+  <data name="LimitUnsupported" xml:space="preserve"><value>TweakHub không đặt được giới hạn sạc trên mẫu máy này. Hãy tìm trong ứng dụng của hãng hoặc BIOS, hoặc dùng lời nhắc bên dưới.</value></data>
+  <data name="LimitNotConfirmed" xml:space="preserve"><value>Phần mềm điều khiển đã nhận yêu cầu nhưng vẫn báo chế độ cũ. Hãy khởi động lại máy rồi kiểm tra lại.</value></data>
+  <data name="LimitConfirm" xml:space="preserve"><value>TweakHub sẽ đổi thiết lập này của phần mềm điều khiển thành: {0}. Chế độ ban đầu được lưu để bạn khôi phục. Cần quản trị viên chấp thuận.</value></data>
+  <data name="CheckAsAdministrator" xml:space="preserve"><value>Kiểm tra với quyền quản trị</value></data>
+  <data name="ModeWindow" xml:space="preserve"><value>Sạc trong khoảng {0}% đến {1}%</value></data>
+  <data name="ModeStop" xml:space="preserve"><value>Dừng ở {0}%</value></data>
+  <data name="ModeAdaptive" xml:space="preserve"><value>Tự động, do hãng quản lý</value></data>
+  <data name="ModeConservation" xml:space="preserve"><value>Chế độ bảo tồn (dừng ở khoảng 60% hoặc 80% tùy mẫu máy)</value></data>
+  <data name="ModeFull" xml:space="preserve"><value>Sạc đến 100%</value></data>
+  <data name="ReminderTitle" xml:space="preserve"><value>Nhắc sạc</value></data>
+  <data name="ReminderDescription" xml:space="preserve"><value>Thông báo cho biết khi nào nên cắm và rút sạc, trên mọi máy xách tay. Đây là tác vụ theo lịch của Windows nên vẫn hoạt động khi TweakHub đã đóng hoặc bị gỡ bỏ.</value></data>
+  <data name="ReminderWindow" xml:space="preserve"><value>Thông báo của Windows đang tắt trên máy này, nên lời nhắc sẽ mở một cửa sổ nhỏ tự đóng lại.</value></data>
+  <data name="ReminderLow" xml:space="preserve"><value>Cắm sạc ở</value></data>
+  <data name="ReminderHigh" xml:space="preserve"><value>Rút sạc ở</value></data>
+  <data name="ToastPlugIn" xml:space="preserve"><value>Đã đến lúc cắm sạc</value></data>
+  <data name="ToastUnplug" xml:space="preserve"><value>Bạn có thể rút sạc</value></data>
+  <data name="ToastLevel" xml:space="preserve"><value>Pin đang ở mức {0}%.</value></data>
+  <data name="SaversTitle" xml:space="preserve"><value>Tiết kiệm khi dùng pin</value></data>
+  <data name="SaversDescription" xml:space="preserve"><value>Chỉ thay đổi gói nguồn đang dùng cho lúc chạy pin; khi cắm điện không có gì thay đổi. Tắt công tắc sẽ trả lại giá trị trước đó.</value></data>
+  <data name="AlreadySet" xml:space="preserve"><value>Máy này đã được đặt như vậy.</value></data>
+  <data name="NeedsHibernation" xml:space="preserve"><value>Cần chế độ ngủ đông, hiện đang tắt trên máy này.</value></data>
+  <data name="Saver_cpu_boost" xml:space="preserve"><value>Tắt tăng tốc CPU</value></data>
+  <data name="Saver_cpu_boost_Text" xml:space="preserve"><value>Bộ xử lý giữ ở xung cơ bản: ít nóng, ít ồn và pin lâu hơn. Chương trình nặng chạy chậm hơn.</value></data>
+  <data name="Saver_cooling" xml:space="preserve"><value>Giảm tốc CPU trước khi tăng tốc quạt</value></data>
+  <data name="Saver_cooling_Text" xml:space="preserve"><value>Dùng làm mát thụ động. Quạt êm hơn, hiệu năng thấp hơn khi tải lâu.</value></data>
+  <data name="Saver_energy_saver" xml:space="preserve"><value>Bật tiết kiệm năng lượng ở 50%</value></data>
+  <data name="Saver_energy_saver_Text" xml:space="preserve"><value>Bình thường Windows đợi đến khi pin gần cạn. Chế độ này giảm độ sáng màn hình và hạn chế hoạt động nền.</value></data>
+  <data name="Saver_pcie" xml:space="preserve"><value>Tiết kiệm PCI Express tối đa</value></data>
+  <data name="Saver_pcie_Text" xml:space="preserve"><value>Cho phép liên kết của SSD, Wi-Fi và card đồ họa ngủ sâu hơn khi rảnh.</value></data>
+  <data name="Saver_wifi" xml:space="preserve"><value>Tiết kiệm điện Wi-Fi</value></data>
+  <data name="Saver_wifi_Text" xml:space="preserve"><value>Card không dây nghỉ giữa các lần truyền. Độ trễ có thể tăng nhẹ.</value></data>
+  <data name="Saver_usb" xml:space="preserve"><value>Tạm ngưng USB có chọn lọc</value></data>
+  <data name="Saver_usb_Text" xml:space="preserve"><value>Tắt nguồn thiết bị USB đang rảnh. Một số chuột hoặc bộ chuyển đổi cũ cần một lúc để thức dậy.</value></data>
+  <data name="Saver_standby_network" xml:space="preserve"><value>Ngắt mạng khi ngủ</value></data>
+  <data name="Saver_standby_network_Text" xml:space="preserve"><value>Máy ngừng tải thư và bản cập nhật khi ngủ, nguyên nhân thường gặp khiến pin cạn trong túi.</value></data>
+  <data name="Saver_wake_timers" xml:space="preserve"><value>Chặn bộ hẹn giờ đánh thức</value></data>
+  <data name="Saver_wake_timers_Text" xml:space="preserve"><value>Tác vụ theo lịch và bản cập nhật không thể đánh thức máy khi đang dùng pin.</value></data>
+  <data name="Saver_hibernate_after" xml:space="preserve"><value>Ngủ đông sau 2 giờ ngủ</value></data>
+  <data name="Saver_hibernate_after_Text" xml:space="preserve"><value>Lưu phiên làm việc vào ổ đĩa rồi tắt máy, nhờ vậy một đêm ngủ không làm cạn pin.</value></data>
+  <data name="Saver_lid" xml:space="preserve"><value>Ngủ đông khi gập máy</value></data>
+  <data name="Saver_lid_Text" xml:space="preserve"><value>Không tiêu thụ điện khi gập máy. Mở lại lâu hơn vài giây so với chế độ ngủ.</value></data>
+  <data name="FindingHealthy" xml:space="preserve"><value>Pin ở tình trạng tốt</value></data>
+  <data name="FindingHealthyText" xml:space="preserve"><value>Pin còn giữ {0:0}% dung lượng ban đầu.</value></data>
+  <data name="FindingWorn" xml:space="preserve"><value>Pin đã hao mòn</value></data>
+  <data name="FindingWornText" xml:space="preserve"><value>Pin còn giữ {0:0}% dung lượng ban đầu. Dưới 80% bạn sẽ thấy thời lượng ngắn đi; hãy tính đến việc thay nếu không đủ dùng.</value></data>
+  <data name="FindingReplace" xml:space="preserve"><value>Nên thay pin</value></data>
+  <data name="FindingReplaceText" xml:space="preserve"><value>Pin chỉ còn giữ {0:0}% dung lượng ban đầu. Máy có thể tắt đột ngột. Nếu vỏ máy hoặc bàn di chuột bị phồng, hãy ngừng dùng pin và đem đi kiểm tra.</value></data>
+  <data name="FindingWearsFast" xml:space="preserve"><value>Dung lượng giảm nhanh hơn dự kiến</value></data>
+  <data name="FindingWearsFastText" xml:space="preserve"><value>Pin đã mất {0:0}% dung lượng sau {1} chu kỳ. Nguyên nhân thường là nhiệt và ở mức 100% quá lâu, nhưng số đo cũng có thể sai: một lần xả cạn rồi sạc đầy sẽ hiệu chỉnh lại. Nếu còn bảo hành, hãy giữ báo cáo này.</value></data>
+  <data name="FindingNearlyFull" xml:space="preserve"><value>Pin gần như luôn đầy</value></data>
+  <data name="FindingNearlyFullText" xml:space="preserve"><value>Trong những ngày qua, {0:0}% thời gian pin ở mức 95% trở lên, mức khiến pin lão hóa nhanh nhất. Hãy đặt giới hạn sạc là 80%.</value></data>
+  <data name="FindingDeepDischarge" xml:space="preserve"><value>Pin thường xuống rất thấp</value></data>
+  <data name="FindingDeepDischargeText" xml:space="preserve"><value>Pin đã xuống dưới 10% {0} lần trong những ngày qua. Sạc khi còn khoảng 30% sẽ đỡ hại pin hơn.</value></data>
+  <data name="FindingStandbyDrain" xml:space="preserve"><value>Tiêu thụ cao khi ngủ</value></data>
+  <data name="FindingStandbyDrainText" xml:space="preserve"><value>Pin mất {0:0.0}% mỗi giờ khi máy ngủ, khoảng {1:0}% mỗi đêm. Hãy ngắt mạng khi ngủ hoặc dùng ngủ đông.</value></data>
+  <data name="FindingHibernationOff" xml:space="preserve"><value>Ngủ đông đang tắt</value></data>
+  <data name="FindingHibernationOffText" xml:space="preserve"><value>Khi ngủ, máy vẫn dùng điện đến khi cạn pin và công việc chưa lưu sẽ mất. Khi bật ngủ đông, Windows lưu phiên làm việc rồi tắt máy.</value></data>
+  <data name="FindingThrottlingOff" xml:space="preserve"><value>Điều tiết năng lượng đang tắt</value></data>
+  <data name="FindingThrottlingOffText" xml:space="preserve"><value>Chương trình nền chạy hết tốc độ cả khi dùng pin. Đây là tinh chỉnh cho máy bàn: hãy tắt “{0}” trong mục {1}.</value></data>
+  <data name="FindingHighMinimumCpu" xml:space="preserve"><value>CPU không bao giờ giảm tốc khi dùng pin</value></data>
+  <data name="FindingHighMinimumCpuText" xml:space="preserve"><value>Trạng thái tối thiểu của bộ xử lý khi dùng pin là 50% trở lên. Hãy đặt thành 5% trong mục {0}.</value></data>
+  <data name="FindingUsbSuspendOff" xml:space="preserve"><value>Thiết bị USB không bao giờ nghỉ khi dùng pin</value></data>
+  <data name="FindingUsbSuspendOffText" xml:space="preserve"><value>Tạm ngưng USB có chọn lọc đang tắt khi dùng pin. Hãy bật trong mục Tiết kiệm khi dùng pin.</value></data>
+  <data name="ReportTitle" xml:space="preserve"><value>Báo cáo pin</value></data>
+  <data name="FindingsTitle" xml:space="preserve"><value>Đánh giá và lời khuyên</value></data>
+  <data name="ChartHealth" xml:space="preserve"><value>Dung lượng theo thời gian</value></data>
+  <data name="ChartHealthNote" xml:space="preserve"><value>Dung lượng khi sạc đầy so với ban đầu. Dưới 80% pin được coi là đã hao mòn.</value></data>
+  <data name="ChartWornLine" xml:space="preserve"><value>Hao mòn {0}%</value></data>
+  <data name="ChartRuntime" xml:space="preserve"><value>Thời lượng khi sạc đầy</value></data>
+  <data name="ChartRuntimeNote" xml:space="preserve"><value>Số giờ ước tính cho từng giai đoạn, dựa trên mức tiêu thụ đo được khi dùng pin.</value></data>
+  <data name="ChartLevel" xml:space="preserve"><value>Mức sạc trong những ngày qua</value></data>
+  <data name="ChartLevelNote" xml:space="preserve"><value>Pin lithium bền nhất khi được giữ trong khoảng 30% đến 80%.</value></data>
+  <data name="BatteryDetails" xml:space="preserve"><value>Chi tiết pin</value></data>
+  <data name="HistoryDetails" xml:space="preserve"><value>Lịch sử</value></data>
+  <data name="ColumnBattery" xml:space="preserve"><value>Pin</value></data>
+  <data name="ColumnChemistry" xml:space="preserve"><value>Loại hóa học</value></data>
+  <data name="ColumnDesign" xml:space="preserve"><value>Dung lượng ban đầu</value></data>
+  <data name="ColumnFull" xml:space="preserve"><value>Mức sạc đầy hiện tại</value></data>
+  <data name="ColumnPeriod" xml:space="preserve"><value>Giai đoạn</value></data>
+  <data name="ColumnOnBattery" xml:space="preserve"><value>Sử dụng bằng pin</value></data>
+  <data name="ColumnPluggedIn" xml:space="preserve"><value>Cắm điện</value></data>
+  <data name="ReportFooter" xml:space="preserve"><value>TweakHub tạo từ dữ liệu pin của Windows. Dung lượng do mạch của pin ước tính và có thể chênh vài điểm.</value></data>
+</root>

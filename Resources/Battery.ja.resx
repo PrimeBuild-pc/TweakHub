@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>バッテリー</value></data>
+  <data name="Description" xml:space="preserve"><value>バッテリーの状態、充電上限、バッテリー駆動時だけに効く省電力設定です。</value></data>
+  <data name="Unknown" xml:space="preserve"><value>利用できません</value></data>
+  <data name="Reading" xml:space="preserve"><value>読み取り中…</value></data>
+  <data name="Apply" xml:space="preserve"><value>適用</value></data>
+  <data name="RestoreOriginal" xml:space="preserve"><value>元に戻す</value></data>
+  <data name="UnitWh" xml:space="preserve"><value>{0:0.0} Wh</value></data>
+  <data name="UnitWatts" xml:space="preserve"><value>{0:0.0} W</value></data>
+  <data name="UnitPercent" xml:space="preserve"><value>{0:0}%</value></data>
+  <data name="UnitPercentAxis" xml:space="preserve"><value>{0:0}%</value></data>
+  <data name="UnitPercentHour" xml:space="preserve"><value>1 時間あたり {0:0.0}%</value></data>
+  <data name="UnitHours" xml:space="preserve"><value>{0} 時間 {1:00} 分</value></data>
+  <data name="UnitHoursAxis" xml:space="preserve"><value>{0:0} 時間</value></data>
+  <data name="Health" xml:space="preserve"><value>バッテリーの状態</value></data>
+  <data name="CapacityOf" xml:space="preserve"><value>元の {1:0.0} Wh のうち {0:0.0} Wh が残存</value></data>
+  <data name="Cycles" xml:space="preserve"><value>充電サイクル</value></data>
+  <data name="Runtime" xml:space="preserve"><value>満充電からの駆動時間</value></data>
+  <data name="RuntimeNew" xml:space="preserve"><value>新品バッテリーでの駆動時間</value></data>
+  <data name="Consumption" xml:space="preserve"><value>平均消費電力</value></data>
+  <data name="StandbyLoss" xml:space="preserve"><value>スリープ中の減少</value></data>
+  <data name="NearlyFull" xml:space="preserve"><value>95% 以上だった時間</value></data>
+  <data name="DeepDischarges" xml:space="preserve"><value>10% 未満になった回数</value></data>
+  <data name="Projection" xml:space="preserve"><value>状態が 80% になる時期</value></data>
+  <data name="ProjectionReached" xml:space="preserve"><value>すでに 80% 未満</value></data>
+  <data name="ProjectionUnknown" xml:space="preserve"><value>履歴が不足</value></data>
+  <data name="LiveCharging" xml:space="preserve"><value>現在 {0}%、{1:0.0} W で充電中</value></data>
+  <data name="LiveDischarging" xml:space="preserve"><value>現在 {0}%、{1:0.0} W を消費中</value></data>
+  <data name="LivePluggedIn" xml:space="preserve"><value>現在 {0}%、電源接続中（充電なし）</value></data>
+  <data name="LiveOnBattery" xml:space="preserve"><value>現在 {0}%、バッテリー駆動</value></data>
+  <data name="CreateReport" xml:space="preserve"><value>PDF レポートを作成</value></data>
+  <data name="CreatingReport" xml:space="preserve"><value>レポートを作成中…</value></data>
+  <data name="ReportSaved" xml:space="preserve"><value>レポートを保存しました: {0}</value></data>
+  <data name="ReportSavedHtml" xml:space="preserve"><value>Edge でも Chrome でも PDF を作成できなかったため、印刷できる Web ページとして保存しました: {0}</value></data>
+  <data name="ReportUnavailable" xml:space="preserve"><value>Windows からバッテリーのデータを取得できませんでした。Power サービスが実行中か確認してください。</value></data>
+  <data name="PdfFilter" xml:space="preserve"><value>PDF ドキュメント (*.pdf)|*.pdf</value></data>
+  <data name="TurnOnHibernation" xml:space="preserve"><value>休止状態を有効にする</value></data>
+  <data name="HibernationConfirm" xml:space="preserve"><value>システムドライブに hiberfil.sys が作成されます。通常は搭載メモリの約 40% の大きさです。管理者の承認が必要です。</value></data>
+  <data name="LimitTitle" xml:space="preserve"><value>充電上限</value></data>
+  <data name="LimitDescription" xml:space="preserve"><value>100% になる前に充電を止め、バッテリーの劣化を遅らせます。ノート PC のファームウェアが適用するため、TweakHub を閉じても有効です。</value></data>
+  <data name="LimitCurrent" xml:space="preserve"><value>現在のモード: {0}</value></data>
+  <data name="LimitCurrentUnknown" xml:space="preserve"><value>ファームウェアは現在のモードを通知しません。設定するモードを選んでください。</value></data>
+  <data name="LimitNeedsAdministrator" xml:space="preserve"><value>このノート PC で充電上限を読み取るには管理者の承認が必要です。</value></data>
+  <data name="LimitPassword" xml:space="preserve"><value>BIOS は管理者パスワードで保護されています。BIOS で充電上限を変更するか、この PC の管理者に問い合わせてください。</value></data>
+  <data name="LimitUnsupported" xml:space="preserve"><value>この機種では TweakHub から充電上限を設定できません。メーカーのアプリか BIOS で探すか、下のリマインダーを使ってください。</value></data>
+  <data name="LimitNotConfirmed" xml:space="preserve"><value>ファームウェアは要求を受け付けましたが、まだ以前のモードを示しています。PC を再起動して再確認してください。</value></data>
+  <data name="LimitConfirm" xml:space="preserve"><value>このファームウェア設定を次に変更します: {0}。元のモードは保存され、いつでも戻せます。管理者の承認が必要です。</value></data>
+  <data name="CheckAsAdministrator" xml:space="preserve"><value>管理者として確認</value></data>
+  <data name="ModeWindow" xml:space="preserve"><value>{0}% から {1}% の間で充電</value></data>
+  <data name="ModeStop" xml:space="preserve"><value>{0}% で停止</value></data>
+  <data name="ModeAdaptive" xml:space="preserve"><value>自動（メーカーが管理）</value></data>
+  <data name="ModeConservation" xml:space="preserve"><value>保全モード（機種により約 60% または 80% で停止）</value></data>
+  <data name="ModeFull" xml:space="preserve"><value>100% まで充電</value></data>
+  <data name="ReminderTitle" xml:space="preserve"><value>充電リマインダー</value></data>
+  <data name="ReminderDescription" xml:space="preserve"><value>充電器を接続するタイミングと外すタイミングを、どのノート PC でも通知します。Windows のスケジュールされたタスクとして動作するため、TweakHub を閉じたり削除したりしても機能します。</value></data>
+  <data name="ReminderWindow" xml:space="preserve"><value>この PC では Windows の通知がオフのため、自動的に閉じる小さなウィンドウでお知らせします。</value></data>
+  <data name="ReminderLow" xml:space="preserve"><value>接続する残量</value></data>
+  <data name="ReminderHigh" xml:space="preserve"><value>外す残量</value></data>
+  <data name="ToastPlugIn" xml:space="preserve"><value>充電器を接続してください</value></data>
+  <data name="ToastUnplug" xml:space="preserve"><value>充電器を外せます</value></data>
+  <data name="ToastLevel" xml:space="preserve"><value>バッテリー残量は {0}% です。</value></data>
+  <data name="SaversTitle" xml:space="preserve"><value>バッテリー駆動時の省電力</value></data>
+  <data name="SaversDescription" xml:space="preserve"><value>現在の電源プランのバッテリー駆動時の値だけを変更します。電源接続時は何も変わりません。スイッチをオフにすると以前の値に戻ります。</value></data>
+  <data name="AlreadySet" xml:space="preserve"><value>この PC ではすでに設定済みです。</value></data>
+  <data name="NeedsHibernation" xml:space="preserve"><value>休止状態が必要ですが、この PC では無効です。</value></data>
+  <data name="Saver_cpu_boost" xml:space="preserve"><value>CPU ブーストをオフにする</value></data>
+  <data name="Saver_cpu_boost_Text" xml:space="preserve"><value>プロセッサは基本周波数にとどまり、発熱と騒音が減って駆動時間が延びます。重いプログラムは遅くなります。</value></data>
+  <data name="Saver_cooling" xml:space="preserve"><value>ファンを速める前に CPU を遅くする</value></data>
+  <data name="Saver_cooling_Text" xml:space="preserve"><value>パッシブ冷却を使います。ファンは静かになりますが、長時間の負荷では性能が下がります。</value></data>
+  <data name="Saver_energy_saver" xml:space="preserve"><value>50% で省エネ機能をオンにする</value></data>
+  <data name="Saver_energy_saver_Text" xml:space="preserve"><value>Windows は通常、残量がわずかになるまで待ちます。省エネ機能は画面を暗くし、バックグラウンドの動作を制限します。</value></data>
+  <data name="Saver_pcie" xml:space="preserve"><value>PCI Express の省電力を最大にする</value></data>
+  <data name="Saver_pcie_Text" xml:space="preserve"><value>SSD、Wi-Fi、グラフィックスカードの接続が、アイドル時により深くスリープします。</value></data>
+  <data name="Saver_wifi" xml:space="preserve"><value>Wi-Fi の省電力</value></data>
+  <data name="Saver_wifi_Text" xml:space="preserve"><value>無線カードが通信の合間に休みます。遅延がわずかに増えることがあります。</value></data>
+  <data name="Saver_usb" xml:space="preserve"><value>USB のセレクティブサスペンド</value></data>
+  <data name="Saver_usb_Text" xml:space="preserve"><value>使っていない USB デバイスの電源を切ります。古いマウスやアダプターは復帰に少し時間がかかることがあります。</value></data>
+  <data name="Saver_standby_network" xml:space="preserve"><value>スリープ中にネットワークを切断する</value></data>
+  <data name="Saver_standby_network_Text" xml:space="preserve"><value>スリープ中のメールや更新のダウンロードを止めます。バッグの中で電池が切れるよくある原因です。</value></data>
+  <data name="Saver_wake_timers" xml:space="preserve"><value>スリープ解除タイマーを禁止する</value></data>
+  <data name="Saver_wake_timers_Text" xml:space="preserve"><value>バッテリー駆動時に、スケジュールされたタスクや更新でノート PC が起動しなくなります。</value></data>
+  <data name="Saver_hibernate_after" xml:space="preserve"><value>スリープの 2 時間後に休止状態にする</value></data>
+  <data name="Saver_hibernate_after_Text" xml:space="preserve"><value>セッションをディスクに保存して電源を切るので、一晩スリープしても電池が切れません。</value></data>
+  <data name="Saver_lid" xml:space="preserve"><value>カバーを閉じたら休止状態にする</value></data>
+  <data name="Saver_lid_Text" xml:space="preserve"><value>閉じている間の消費はゼロです。再開にはスリープより数秒長くかかります。</value></data>
+  <data name="FindingHealthy" xml:space="preserve"><value>バッテリーは良好です</value></data>
+  <data name="FindingHealthyText" xml:space="preserve"><value>元の容量の {0:0}% を保っています。</value></data>
+  <data name="FindingWorn" xml:space="preserve"><value>バッテリーが劣化しています</value></data>
+  <data name="FindingWornText" xml:space="preserve"><value>元の容量の {0:0}% を保っています。80% を下回ると駆動時間の短さが目立ちます。足りない場合は交換を検討してください。</value></data>
+  <data name="FindingReplace" xml:space="preserve"><value>バッテリーの交換が必要です</value></data>
+  <data name="FindingReplaceText" xml:space="preserve"><value>元の容量の {0:0}% しか保っていません。PC の電源が突然切れることがあります。本体やタッチパッドが膨らんでいる場合は使用をやめ、点検を受けてください。</value></data>
+  <data name="FindingWearsFast" xml:space="preserve"><value>容量の低下が想定より速い</value></data>
+  <data name="FindingWearsFastText" xml:space="preserve"><value>{1} サイクルで容量が {0:0}% 低下しました。主な原因は熱と、長時間 100% のままにすることですが、測定値がずれている場合もあります。一度完全に放電して満充電すると補正されます。保証期間内なら、このレポートを保管してください。</value></data>
+  <data name="FindingNearlyFull" xml:space="preserve"><value>バッテリーがほぼ常に満充電です</value></data>
+  <data name="FindingNearlyFullText" xml:space="preserve"><value>ここ数日の {0:0}% の時間が 95% 以上でした。最も劣化が速い状態です。充電上限を 80% に設定してください。</value></data>
+  <data name="FindingDeepDischarge" xml:space="preserve"><value>残量がたびたび非常に低くなります</value></data>
+  <data name="FindingDeepDischargeText" xml:space="preserve"><value>ここ数日で 10% 未満に {0} 回なりました。30% 前後で充電するほうが負担が少なくなります。</value></data>
+  <data name="FindingStandbyDrain" xml:space="preserve"><value>スリープ中の消費が多い</value></data>
+  <data name="FindingStandbyDrainText" xml:space="preserve"><value>スリープ中に 1 時間あたり {0:0.0}%、一晩で約 {1:0}% 減っています。スリープ中のネットワークを切断するか、休止状態を使ってください。</value></data>
+  <data name="FindingHibernationOff" xml:space="preserve"><value>休止状態が無効です</value></data>
+  <data name="FindingHibernationOffText" xml:space="preserve"><value>スリープ中は電池が切れるまで電力を使い続け、保存していない作業は失われます。休止状態が有効なら、Windows はセッションを保存して電源を切ります。</value></data>
+  <data name="FindingThrottlingOff" xml:space="preserve"><value>電力調整が無効です</value></data>
+  <data name="FindingThrottlingOffText" xml:space="preserve"><value>バッテリー駆動時もバックグラウンドのプログラムが全速で動きます。これはデスクトップ PC 向けの調整です。「{1}」で「{0}」をオフにしてください。</value></data>
+  <data name="FindingHighMinimumCpu" xml:space="preserve"><value>バッテリー駆動時に CPU が減速しません</value></data>
+  <data name="FindingHighMinimumCpuText" xml:space="preserve"><value>バッテリー駆動時の最小のプロセッサの状態が 50% 以上です。「{0}」で 5% に設定してください。</value></data>
+  <data name="FindingUsbSuspendOff" xml:space="preserve"><value>バッテリー駆動時に USB デバイスが休みません</value></data>
+  <data name="FindingUsbSuspendOffText" xml:space="preserve"><value>バッテリー駆動時の USB セレクティブサスペンドがオフです。「バッテリー駆動時の省電力」でオンにしてください。</value></data>
+  <data name="ReportTitle" xml:space="preserve"><value>バッテリーレポート</value></data>
+  <data name="FindingsTitle" xml:space="preserve"><value>評価とアドバイス</value></data>
+  <data name="ChartHealth" xml:space="preserve"><value>容量の推移</value></data>
+  <data name="ChartHealthNote" xml:space="preserve"><value>元の容量に対する満充電容量の割合です。80% を下回ると劣化とみなされます。</value></data>
+  <data name="ChartWornLine" xml:space="preserve"><value>劣化 {0}%</value></data>
+  <data name="ChartRuntime" xml:space="preserve"><value>満充電からの駆動時間</value></data>
+  <data name="ChartRuntimeNote" xml:space="preserve"><value>バッテリー駆動中に測定した消費電力から求めた、期間ごとの推定時間です。</value></data>
+  <data name="ChartLevel" xml:space="preserve"><value>ここ数日の残量</value></data>
+  <data name="ChartLevelNote" xml:space="preserve"><value>リチウム電池は 30% から 80% の間に保つと最も長持ちします。</value></data>
+  <data name="BatteryDetails" xml:space="preserve"><value>バッテリーの詳細</value></data>
+  <data name="HistoryDetails" xml:space="preserve"><value>履歴</value></data>
+  <data name="ColumnBattery" xml:space="preserve"><value>バッテリー</value></data>
+  <data name="ColumnChemistry" xml:space="preserve"><value>種類</value></data>
+  <data name="ColumnDesign" xml:space="preserve"><value>元の容量</value></data>
+  <data name="ColumnFull" xml:space="preserve"><value>現在の満充電容量</value></data>
+  <data name="ColumnPeriod" xml:space="preserve"><value>期間</value></data>
+  <data name="ColumnOnBattery" xml:space="preserve"><value>バッテリーでの使用</value></data>
+  <data name="ColumnPluggedIn" xml:space="preserve"><value>電源接続</value></data>
+  <data name="ReportFooter" xml:space="preserve"><value>Windows のバッテリーデータをもとに TweakHub が作成しました。容量はバッテリーの電子回路による推定値で、数ポイント変動することがあります。</value></data>
+</root>

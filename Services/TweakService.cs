@@ -1168,6 +1168,10 @@ namespace TweakHub.Services
                 else failed++;
             }
 
+            var battery = await BatterySaverService.Instance.RestoreAllAsync();
+            restored += battery.Restored;
+            failed += battery.Failed;
+
             if (windowsUpdateRestored)
             {
                 var preset = await windowsUpdate.DetectAsync();
@@ -1347,7 +1351,8 @@ namespace TweakHub.Services
                 or "show_explorer_extensions" or "hide_explorer_history" or NvidiaMemoryTweak.Id);
 
         public void RefreshBackupState() => HasAppliedTweaksThisSession =
-            RegistryService.Instance.BackupCount > 0 || PowerService.Instance.HasAnyBackup || HibernationService.Instance.HasBackup || WindowsUpdatePresetService.Instance.HasBackup;
+            RegistryService.Instance.BackupCount > 0 || PowerService.Instance.HasAnyBackup || HibernationService.Instance.HasBackup || WindowsUpdatePresetService.Instance.HasBackup
+            || BatterySaverService.Instance.HasAnyBackup;
 
         protected virtual void OnPropertyChanged([CallerMemberName] string? propertyName = null)
         {

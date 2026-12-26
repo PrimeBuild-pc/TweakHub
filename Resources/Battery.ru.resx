@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Батарея</value></data>
+  <data name="Description" xml:space="preserve"><value>Состояние батареи, предел зарядки и экономия, которая действует только при работе от батареи.</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Недоступно</value></data>
+  <data name="Reading" xml:space="preserve"><value>Чтение…</value></data>
+  <data name="Apply" xml:space="preserve"><value>Применить</value></data>
+  <data name="RestoreOriginal" xml:space="preserve"><value>Вернуть исходное</value></data>
+  <data name="UnitWh" xml:space="preserve"><value>{0:0.0} Вт·ч</value></data>
+  <data name="UnitWatts" xml:space="preserve"><value>{0:0.0} Вт</value></data>
+  <data name="UnitPercent" xml:space="preserve"><value>{0:0}%</value></data>
+  <data name="UnitPercentAxis" xml:space="preserve"><value>{0:0}%</value></data>
+  <data name="UnitPercentHour" xml:space="preserve"><value>{0:0.0}% в час</value></data>
+  <data name="UnitHours" xml:space="preserve"><value>{0} ч {1:00} мин</value></data>
+  <data name="UnitHoursAxis" xml:space="preserve"><value>{0:0} ч</value></data>
+  <data name="Health" xml:space="preserve"><value>Состояние батареи</value></data>
+  <data name="CapacityOf" xml:space="preserve"><value>Осталось {0:0.0} Вт·ч из исходных {1:0.0} Вт·ч</value></data>
+  <data name="Cycles" xml:space="preserve"><value>Циклы зарядки</value></data>
+  <data name="Runtime" xml:space="preserve"><value>Время работы от полного заряда</value></data>
+  <data name="RuntimeNew" xml:space="preserve"><value>Время работы с новой батареей</value></data>
+  <data name="Consumption" xml:space="preserve"><value>Среднее потребление</value></data>
+  <data name="StandbyLoss" xml:space="preserve"><value>Потери в режиме сна</value></data>
+  <data name="NearlyFull" xml:space="preserve"><value>Время на уровне 95% и выше</value></data>
+  <data name="DeepDischarges" xml:space="preserve"><value>Падения ниже 10%</value></data>
+  <data name="Projection" xml:space="preserve"><value>Ожидаемое снижение до 80%</value></data>
+  <data name="ProjectionReached" xml:space="preserve"><value>Уже ниже 80%</value></data>
+  <data name="ProjectionUnknown" xml:space="preserve"><value>Мало истории</value></data>
+  <data name="LiveCharging" xml:space="preserve"><value>Сейчас {0}%, зарядка {1:0.0} Вт</value></data>
+  <data name="LiveDischarging" xml:space="preserve"><value>Сейчас {0}%, потребление {1:0.0} Вт</value></data>
+  <data name="LivePluggedIn" xml:space="preserve"><value>Сейчас {0}%, подключено, не заряжается</value></data>
+  <data name="LiveOnBattery" xml:space="preserve"><value>Сейчас {0}%, от батареи</value></data>
+  <data name="CreateReport" xml:space="preserve"><value>Создать отчёт PDF</value></data>
+  <data name="CreatingReport" xml:space="preserve"><value>Создание отчёта…</value></data>
+  <data name="ReportSaved" xml:space="preserve"><value>Отчёт сохранён: {0}</value></data>
+  <data name="ReportSavedHtml" xml:space="preserve"><value>Ни Edge, ни Chrome не смогли создать PDF. Отчёт сохранён как веб-страница для печати: {0}</value></data>
+  <data name="ReportUnavailable" xml:space="preserve"><value>Windows не предоставила данные батареи. Проверьте, запущена ли служба «Питание».</value></data>
+  <data name="PdfFilter" xml:space="preserve"><value>Документ PDF (*.pdf)|*.pdf</value></data>
+  <data name="TurnOnHibernation" xml:space="preserve"><value>Включить гибернацию</value></data>
+  <data name="HibernationConfirm" xml:space="preserve"><value>Windows создаст на системном диске файл hiberfil.sys, обычно около 40% объёма установленной памяти. Требуется разрешение администратора.</value></data>
+  <data name="LimitTitle" xml:space="preserve"><value>Предел зарядки</value></data>
+  <data name="LimitDescription" xml:space="preserve"><value>Останавливает зарядку до 100% и замедляет старение батареи. Предел применяет прошивка ноутбука, поэтому он действует и при закрытом TweakHub.</value></data>
+  <data name="LimitCurrent" xml:space="preserve"><value>Текущий режим: {0}</value></data>
+  <data name="LimitCurrentUnknown" xml:space="preserve"><value>Прошивка не сообщает текущий режим. Выберите режим, чтобы задать его.</value></data>
+  <data name="LimitNeedsAdministrator" xml:space="preserve"><value>На этом ноутбуке для чтения предела зарядки требуется разрешение администратора.</value></data>
+  <data name="LimitPassword" xml:space="preserve"><value>BIOS защищён паролем администратора. Измените предел зарядки в BIOS или обратитесь к тому, кто управляет этим ПК.</value></data>
+  <data name="LimitUnsupported" xml:space="preserve"><value>TweakHub не может задать предел зарядки на этой модели. Поищите его в приложении производителя или в BIOS либо используйте напоминание ниже.</value></data>
+  <data name="LimitNotConfirmed" xml:space="preserve"><value>Прошивка приняла запрос, но всё ещё сообщает прежний режим. Перезагрузите ПК и проверьте снова.</value></data>
+  <data name="LimitConfirm" xml:space="preserve"><value>TweakHub изменит этот параметр прошивки на: {0}. Исходный режим сохраняется, его можно вернуть. Требуется разрешение администратора.</value></data>
+  <data name="CheckAsAdministrator" xml:space="preserve"><value>Проверить от имени администратора</value></data>
+  <data name="ModeWindow" xml:space="preserve"><value>Заряжать от {0}% до {1}%</value></data>
+  <data name="ModeStop" xml:space="preserve"><value>Остановить на {0}%</value></data>
+  <data name="ModeAdaptive" xml:space="preserve"><value>Автоматически, управляет производитель</value></data>
+  <data name="ModeConservation" xml:space="preserve"><value>Режим сбережения (останавливается примерно на 60% или 80% в зависимости от модели)</value></data>
+  <data name="ModeFull" xml:space="preserve"><value>Заряжать до 100%</value></data>
+  <data name="ReminderTitle" xml:space="preserve"><value>Напоминание о зарядке</value></data>
+  <data name="ReminderDescription" xml:space="preserve"><value>Уведомление на любом ноутбуке подскажет, когда подключить и когда отключить зарядное устройство. Это запланированная задача Windows, поэтому она продолжает работать, если TweakHub закрыт или удалён.</value></data>
+  <data name="ReminderWindow" xml:space="preserve"><value>Уведомления Windows на этом ПК отключены, поэтому напоминание открывает небольшое окно, которое закрывается само.</value></data>
+  <data name="ReminderLow" xml:space="preserve"><value>Подключить при</value></data>
+  <data name="ReminderHigh" xml:space="preserve"><value>Отключить при</value></data>
+  <data name="ToastPlugIn" xml:space="preserve"><value>Пора подключить зарядное устройство</value></data>
+  <data name="ToastUnplug" xml:space="preserve"><value>Можно отключить зарядное устройство</value></data>
+  <data name="ToastLevel" xml:space="preserve"><value>Уровень заряда: {0}%.</value></data>
+  <data name="SaversTitle" xml:space="preserve"><value>Экономия при работе от батареи</value></data>
+  <data name="SaversDescription" xml:space="preserve"><value>Меняет активную схему питания только для работы от батареи; при питании от сети ничего не меняется. Выключение переключателя возвращает прежнее значение.</value></data>
+  <data name="AlreadySet" xml:space="preserve"><value>На этом ПК уже так настроено.</value></data>
+  <data name="NeedsHibernation" xml:space="preserve"><value>Нужна гибернация, а на этом ПК она отключена.</value></data>
+  <data name="Saver_cpu_boost" xml:space="preserve"><value>Отключить ускорение процессора</value></data>
+  <data name="Saver_cpu_boost_Text" xml:space="preserve"><value>Процессор остаётся на базовой частоте: меньше тепла и шума, дольше работа. Требовательные программы работают медленнее.</value></data>
+  <data name="Saver_cooling" xml:space="preserve"><value>Замедлять процессор до ускорения вентилятора</value></data>
+  <data name="Saver_cooling_Text" xml:space="preserve"><value>Используется пассивное охлаждение. Вентилятор тише, но при долгой нагрузке производительность ниже.</value></data>
+  <data name="Saver_energy_saver" xml:space="preserve"><value>Включать экономию энергии при 50%</value></data>
+  <data name="Saver_energy_saver_Text" xml:space="preserve"><value>Обычно Windows ждёт, пока батарея почти разрядится. Экономия энергии приглушает экран и ограничивает фоновую активность.</value></data>
+  <data name="Saver_pcie" xml:space="preserve"><value>Максимальная экономия PCI Express</value></data>
+  <data name="Saver_pcie_Text" xml:space="preserve"><value>Позволяет каналам SSD, Wi-Fi и видеокарты глубже засыпать при простое.</value></data>
+  <data name="Saver_wifi" xml:space="preserve"><value>Энергосбережение Wi-Fi</value></data>
+  <data name="Saver_wifi_Text" xml:space="preserve"><value>Беспроводной адаптер отдыхает между передачами. Задержка может немного вырасти.</value></data>
+  <data name="Saver_usb" xml:space="preserve"><value>Выборочная приостановка USB</value></data>
+  <data name="Saver_usb_Text" xml:space="preserve"><value>Отключает простаивающие USB-устройства. Некоторым старым мышам и адаптерам нужно мгновение, чтобы проснуться.</value></data>
+  <data name="Saver_standby_network" xml:space="preserve"><value>Отключать сеть в режиме сна</value></data>
+  <data name="Saver_standby_network_Text" xml:space="preserve"><value>Во сне ПК перестаёт загружать почту и обновления — частая причина разряда батареи в сумке.</value></data>
+  <data name="Saver_wake_timers" xml:space="preserve"><value>Блокировать таймеры пробуждения</value></data>
+  <data name="Saver_wake_timers_Text" xml:space="preserve"><value>Запланированные задачи и обновления не разбудят ноутбук при работе от батареи.</value></data>
+  <data name="Saver_hibernate_after" xml:space="preserve"><value>Гибернация после 2 часов сна</value></data>
+  <data name="Saver_hibernate_after_Text" xml:space="preserve"><value>Сохраняет сеанс на диск и выключает ПК, чтобы ночь в режиме сна не разрядила батарею.</value></data>
+  <data name="Saver_lid" xml:space="preserve"><value>Гибернация при закрытии крышки</value></data>
+  <data name="Saver_lid_Text" xml:space="preserve"><value>Нулевое потребление при закрытой крышке. Возобновление занимает на несколько секунд больше, чем из сна.</value></data>
+  <data name="FindingHealthy" xml:space="preserve"><value>Батарея в хорошем состоянии</value></data>
+  <data name="FindingHealthyText" xml:space="preserve"><value>Сохраняет {0:0}% исходной ёмкости.</value></data>
+  <data name="FindingWorn" xml:space="preserve"><value>Батарея изношена</value></data>
+  <data name="FindingWornText" xml:space="preserve"><value>Сохраняет {0:0}% исходной ёмкости. Ниже 80% сокращение времени работы становится заметным; запланируйте замену, если его не хватает.</value></data>
+  <data name="FindingReplace" xml:space="preserve"><value>Батарею следует заменить</value></data>
+  <data name="FindingReplaceText" xml:space="preserve"><value>Сохраняет лишь {0:0}% исходной ёмкости. ПК может внезапно выключиться. Если корпус или тачпад вздулся, прекратите использовать батарею и отдайте её на проверку.</value></data>
+  <data name="FindingWearsFast" xml:space="preserve"><value>Ёмкость падает быстрее ожидаемого</value></data>
+  <data name="FindingWearsFastText" xml:space="preserve"><value>Потеряно ёмкости: {0:0}%, циклов: {1}. Обычно причина в нагреве и долгом пребывании на 100%, но и измерение бывает неточным: его исправит один полный разряд и заряд. Если гарантия ещё действует, сохраните этот отчёт.</value></data>
+  <data name="FindingNearlyFull" xml:space="preserve"><value>Батарея почти всегда полная</value></data>
+  <data name="FindingNearlyFullText" xml:space="preserve"><value>В последние дни {0:0}% времени заряд был 95% или выше — на этом уровне она стареет быстрее всего. Задайте предел зарядки 80%.</value></data>
+  <data name="FindingDeepDischarge" xml:space="preserve"><value>Батарея часто сильно разряжается</value></data>
+  <data name="FindingDeepDischargeText" xml:space="preserve"><value>Падений ниже 10% за последние дни: {0}. Зарядка примерно с 30% меньше её изнашивает.</value></data>
+  <data name="FindingStandbyDrain" xml:space="preserve"><value>Высокое потребление в режиме сна</value></data>
+  <data name="FindingStandbyDrainText" xml:space="preserve"><value>Пока ПК спит, теряется {0:0.0}% в час, около {1:0}% за ночь. Отключайте сеть в режиме сна или используйте гибернацию.</value></data>
+  <data name="FindingHibernationOff" xml:space="preserve"><value>Гибернация отключена</value></data>
+  <data name="FindingHibernationOffText" xml:space="preserve"><value>Во сне ПК расходует заряд до конца, и несохранённая работа теряется. С гибернацией Windows сохраняет сеанс и выключается.</value></data>
+  <data name="FindingThrottlingOff" xml:space="preserve"><value>Регулирование мощности отключено</value></data>
+  <data name="FindingThrottlingOffText" xml:space="preserve"><value>Фоновые программы работают на полной скорости и от батареи. Это настройка для настольных ПК: отключите «{0}» в разделе {1}.</value></data>
+  <data name="FindingHighMinimumCpu" xml:space="preserve"><value>Процессор не замедляется при работе от батареи</value></data>
+  <data name="FindingHighMinimumCpuText" xml:space="preserve"><value>Минимальное состояние процессора от батареи — 50% или выше. Задайте 5% в разделе {0}.</value></data>
+  <data name="FindingUsbSuspendOff" xml:space="preserve"><value>USB-устройства не отдыхают при работе от батареи</value></data>
+  <data name="FindingUsbSuspendOffText" xml:space="preserve"><value>Выборочная приостановка USB от батареи отключена. Включите её в разделе «Экономия при работе от батареи».</value></data>
+  <data name="ReportTitle" xml:space="preserve"><value>Отчёт о батарее</value></data>
+  <data name="FindingsTitle" xml:space="preserve"><value>Оценка и советы</value></data>
+  <data name="ChartHealth" xml:space="preserve"><value>Ёмкость с течением времени</value></data>
+  <data name="ChartHealthNote" xml:space="preserve"><value>Ёмкость при полном заряде относительно исходной. Ниже 80% батарея считается изношенной.</value></data>
+  <data name="ChartWornLine" xml:space="preserve"><value>Износ {0}%</value></data>
+  <data name="ChartRuntime" xml:space="preserve"><value>Время работы от полного заряда</value></data>
+  <data name="ChartRuntimeNote" xml:space="preserve"><value>Расчётные часы за каждый период по потреблению, измеренному при работе от батареи.</value></data>
+  <data name="ChartLevel" xml:space="preserve"><value>Уровень заряда за последние дни</value></data>
+  <data name="ChartLevelNote" xml:space="preserve"><value>Литиевые батареи служат дольше всего, когда заряд остаётся между 30% и 80%.</value></data>
+  <data name="BatteryDetails" xml:space="preserve"><value>Сведения о батарее</value></data>
+  <data name="HistoryDetails" xml:space="preserve"><value>История</value></data>
+  <data name="ColumnBattery" xml:space="preserve"><value>Батарея</value></data>
+  <data name="ColumnChemistry" xml:space="preserve"><value>Химический состав</value></data>
+  <data name="ColumnDesign" xml:space="preserve"><value>Исходная ёмкость</value></data>
+  <data name="ColumnFull" xml:space="preserve"><value>Текущий полный заряд</value></data>
+  <data name="ColumnPeriod" xml:space="preserve"><value>Период</value></data>
+  <data name="ColumnOnBattery" xml:space="preserve"><value>Работа от батареи</value></data>
+  <data name="ColumnPluggedIn" xml:space="preserve"><value>От сети</value></data>
+  <data name="ReportFooter" xml:space="preserve"><value>Создано в TweakHub по данным батареи из Windows. Ёмкость оценивает электроника батареи, она может отличаться на несколько пунктов.</value></data>
+</root>

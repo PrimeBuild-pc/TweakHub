@@ -36,3 +36,10 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Battery charge limit references
+
+The charge limit in `Services/ChargeLimitService.cs` talks to laptop firmware through interfaces documented by these GPL-3.0 projects. No source code was copied, only the control codes and value meanings:
+
+- [Lenovo Legion Toolkit](https://github.com/BartoszCichecki/LenovoLegionToolkit): `EnergyDrv` battery conservation mode
+- [G-Helper](https://github.com/seerge/g-helper): ASUS WMI charge limit

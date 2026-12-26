@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>電池</value></data>
+  <data name="Description" xml:space="preserve"><value>電池健康狀況、充電上限，以及僅在使用電池時生效的省電設定。</value></data>
+  <data name="Unknown" xml:space="preserve"><value>無法使用</value></data>
+  <data name="Reading" xml:space="preserve"><value>正在讀取…</value></data>
+  <data name="Apply" xml:space="preserve"><value>套用</value></data>
+  <data name="RestoreOriginal" xml:space="preserve"><value>還原原始設定</value></data>
+  <data name="UnitWh" xml:space="preserve"><value>{0:0.0} Wh</value></data>
+  <data name="UnitWatts" xml:space="preserve"><value>{0:0.0} W</value></data>
+  <data name="UnitPercent" xml:space="preserve"><value>{0:0}%</value></data>
+  <data name="UnitPercentAxis" xml:space="preserve"><value>{0:0}%</value></data>
+  <data name="UnitPercentHour" xml:space="preserve"><value>每小時 {0:0.0}%</value></data>
+  <data name="UnitHours" xml:space="preserve"><value>{0} 小時 {1:00} 分鐘</value></data>
+  <data name="UnitHoursAxis" xml:space="preserve"><value>{0:0} 小時</value></data>
+  <data name="Health" xml:space="preserve"><value>電池健康度</value></data>
+  <data name="CapacityOf" xml:space="preserve"><value>原始容量 {1:0.0} Wh，現存 {0:0.0} Wh</value></data>
+  <data name="Cycles" xml:space="preserve"><value>充電循環次數</value></data>
+  <data name="Runtime" xml:space="preserve"><value>充飽後的使用時間</value></data>
+  <data name="RuntimeNew" xml:space="preserve"><value>全新電池的使用時間</value></data>
+  <data name="Consumption" xml:space="preserve"><value>平均耗電</value></data>
+  <data name="StandbyLoss" xml:space="preserve"><value>睡眠時的損耗</value></data>
+  <data name="NearlyFull" xml:space="preserve"><value>處於 95% 或以上的時間</value></data>
+  <data name="DeepDischarges" xml:space="preserve"><value>低於 10% 的次數</value></data>
+  <data name="Projection" xml:space="preserve"><value>預計健康度降至 80% 的時間</value></data>
+  <data name="ProjectionReached" xml:space="preserve"><value>已低於 80%</value></data>
+  <data name="ProjectionUnknown" xml:space="preserve"><value>需要更多歷程記錄</value></data>
+  <data name="LiveCharging" xml:space="preserve"><value>目前 {0}%，正以 {1:0.0} W 充電</value></data>
+  <data name="LiveDischarging" xml:space="preserve"><value>目前 {0}%，耗電 {1:0.0} W</value></data>
+  <data name="LivePluggedIn" xml:space="preserve"><value>目前 {0}%，已接上電源但未充電</value></data>
+  <data name="LiveOnBattery" xml:space="preserve"><value>目前 {0}%，正在使用電池</value></data>
+  <data name="CreateReport" xml:space="preserve"><value>建立 PDF 報告</value></data>
+  <data name="CreatingReport" xml:space="preserve"><value>正在建立報告…</value></data>
+  <data name="ReportSaved" xml:space="preserve"><value>報告已儲存：{0}</value></data>
+  <data name="ReportSavedHtml" xml:space="preserve"><value>Edge 和 Chrome 都無法建立 PDF，報告已儲存為可列印的網頁：{0}</value></data>
+  <data name="ReportUnavailable" xml:space="preserve"><value>Windows 未提供電池資料。請檢查「Power」服務是否正在執行。</value></data>
+  <data name="PdfFilter" xml:space="preserve"><value>PDF 文件 (*.pdf)|*.pdf</value></data>
+  <data name="TurnOnHibernation" xml:space="preserve"><value>啟用休眠</value></data>
+  <data name="HibernationConfirm" xml:space="preserve"><value>Windows 會在系統磁碟機上建立 hiberfil.sys 檔案，通常約為已安裝記憶體的 40%。需要系統管理員核准。</value></data>
+  <data name="LimitTitle" xml:space="preserve"><value>充電上限</value></data>
+  <data name="LimitDescription" xml:space="preserve"><value>在達到 100% 之前停止充電，減緩電池老化。上限由筆電韌體執行，因此關閉 TweakHub 後仍然有效。</value></data>
+  <data name="LimitCurrent" xml:space="preserve"><value>目前模式：{0}</value></data>
+  <data name="LimitCurrentUnknown" xml:space="preserve"><value>韌體不會回報目前模式。請選擇一個模式進行設定。</value></data>
+  <data name="LimitNeedsAdministrator" xml:space="preserve"><value>在這台筆電上讀取充電上限需要系統管理員核准。</value></data>
+  <data name="LimitPassword" xml:space="preserve"><value>BIOS 受系統管理員密碼保護。請在 BIOS 中變更充電上限，或詢問管理這台電腦的人員。</value></data>
+  <data name="LimitUnsupported" xml:space="preserve"><value>TweakHub 無法在此機型上設定充電上限。請在製造商的應用程式或 BIOS 中尋找，或使用下方的提醒。</value></data>
+  <data name="LimitNotConfirmed" xml:space="preserve"><value>韌體已接受要求，但仍回報先前的模式。請重新啟動電腦後再檢查一次。</value></data>
+  <data name="LimitConfirm" xml:space="preserve"><value>TweakHub 會將此韌體設定變更為：{0}。原始模式會儲存下來，可隨時還原。需要系統管理員核准。</value></data>
+  <data name="CheckAsAdministrator" xml:space="preserve"><value>以系統管理員身分檢查</value></data>
+  <data name="ModeWindow" xml:space="preserve"><value>在 {0}% 到 {1}% 之間充電</value></data>
+  <data name="ModeStop" xml:space="preserve"><value>充到 {0}% 時停止</value></data>
+  <data name="ModeAdaptive" xml:space="preserve"><value>自動，由製造商管理</value></data>
+  <data name="ModeConservation" xml:space="preserve"><value>保養模式（依機型在約 60% 或 80% 時停止）</value></data>
+  <data name="ModeFull" xml:space="preserve"><value>充到 100%</value></data>
+  <data name="ReminderTitle" xml:space="preserve"><value>充電提醒</value></data>
+  <data name="ReminderDescription" xml:space="preserve"><value>透過通知告訴你何時接上、何時拔下充電器，適用於任何筆電。它是 Windows 排程工作，因此關閉或刪除 TweakHub 後仍然有效。</value></data>
+  <data name="ReminderWindow" xml:space="preserve"><value>這台電腦已關閉 Windows 通知，因此提醒會開啟一個自動關閉的小視窗。</value></data>
+  <data name="ReminderLow" xml:space="preserve"><value>接上電源於</value></data>
+  <data name="ReminderHigh" xml:space="preserve"><value>拔下電源於</value></data>
+  <data name="ToastPlugIn" xml:space="preserve"><value>該接上充電器了</value></data>
+  <data name="ToastUnplug" xml:space="preserve"><value>可以拔下充電器了</value></data>
+  <data name="ToastLevel" xml:space="preserve"><value>電池電量為 {0}%。</value></data>
+  <data name="SaversTitle" xml:space="preserve"><value>使用電池時的省電</value></data>
+  <data name="SaversDescription" xml:space="preserve"><value>僅變更目前電源計劃在使用電池時的設定；接上電源時不變。關閉開關會還原先前的值。</value></data>
+  <data name="AlreadySet" xml:space="preserve"><value>這台電腦已是這樣設定。</value></data>
+  <data name="NeedsHibernation" xml:space="preserve"><value>需要休眠功能，而這台電腦已將其關閉。</value></data>
+  <data name="Saver_cpu_boost" xml:space="preserve"><value>關閉 CPU 加速</value></data>
+  <data name="Saver_cpu_boost_Text" xml:space="preserve"><value>處理器維持基礎頻率：發熱更少、噪音更小、使用時間更長。高負載程式會變慢。</value></data>
+  <data name="Saver_cooling" xml:space="preserve"><value>先降低 CPU 速度，再提高風扇轉速</value></data>
+  <data name="Saver_cooling_Text" xml:space="preserve"><value>使用被動散熱。風扇更安靜，長時間高負載時效能較低。</value></data>
+  <data name="Saver_energy_saver" xml:space="preserve"><value>電量 50% 時開啟省電模式</value></data>
+  <data name="Saver_energy_saver_Text" xml:space="preserve"><value>Windows 通常要等到電池快耗盡。省電模式會調暗螢幕並限制背景活動。</value></data>
+  <data name="Saver_pcie" xml:space="preserve"><value>PCI Express 最大省電</value></data>
+  <data name="Saver_pcie_Text" xml:space="preserve"><value>讓 SSD、Wi-Fi 和顯示卡的連結在閒置時進入更深的睡眠。</value></data>
+  <data name="Saver_wifi" xml:space="preserve"><value>Wi-Fi 省電</value></data>
+  <data name="Saver_wifi_Text" xml:space="preserve"><value>無線網卡在傳輸間隔休息，延遲可能略微增加。</value></data>
+  <data name="Saver_usb" xml:space="preserve"><value>USB 選擇性暫停</value></data>
+  <data name="Saver_usb_Text" xml:space="preserve"><value>關閉閒置的 USB 裝置。部分舊滑鼠或轉接器需要片刻才能喚醒。</value></data>
+  <data name="Saver_standby_network" xml:space="preserve"><value>睡眠時中斷網路</value></data>
+  <data name="Saver_standby_network_Text" xml:space="preserve"><value>電腦睡眠時不再下載郵件和更新，這是筆電在包包裡耗盡電量的常見原因。</value></data>
+  <data name="Saver_wake_timers" xml:space="preserve"><value>封鎖喚醒計時器</value></data>
+  <data name="Saver_wake_timers_Text" xml:space="preserve"><value>使用電池時，排程工作和更新無法喚醒筆電。</value></data>
+  <data name="Saver_hibernate_after" xml:space="preserve"><value>睡眠 2 小時後休眠</value></data>
+  <data name="Saver_hibernate_after_Text" xml:space="preserve"><value>將工作階段儲存到磁碟並關閉電腦，睡眠一夜也不會耗盡電池。</value></data>
+  <data name="Saver_lid" xml:space="preserve"><value>闔上螢幕時休眠</value></data>
+  <data name="Saver_lid_Text" xml:space="preserve"><value>闔上後零耗電。恢復時間比從睡眠恢復多幾秒。</value></data>
+  <data name="FindingHealthy" xml:space="preserve"><value>電池狀況良好</value></data>
+  <data name="FindingHealthyText" xml:space="preserve"><value>仍保有原始容量的 {0:0}%。</value></data>
+  <data name="FindingWorn" xml:space="preserve"><value>電池已老化</value></data>
+  <data name="FindingWornText" xml:space="preserve"><value>保有原始容量的 {0:0}%。低於 80% 時使用時間縮短會比較明顯；如果不夠用，請考慮更換。</value></data>
+  <data name="FindingReplace" xml:space="preserve"><value>應更換電池</value></data>
+  <data name="FindingReplaceText" xml:space="preserve"><value>僅保有原始容量的 {0:0}%。電腦可能會突然關機。如果外殼或觸控板鼓起，請停止使用該電池並送檢。</value></data>
+  <data name="FindingWearsFast" xml:space="preserve"><value>容量下降快於預期</value></data>
+  <data name="FindingWearsFastText" xml:space="preserve"><value>電池在 {1} 次循環中損失了 {0:0}% 的容量。常見原因是高溫和長時間處於 100%，但讀數也可能不準：完全放電再充飽一次即可校正。如果仍在保固期內，請保留此報告。</value></data>
+  <data name="FindingNearlyFull" xml:space="preserve"><value>電池幾乎總是滿電</value></data>
+  <data name="FindingNearlyFullText" xml:space="preserve"><value>最近幾天有 {0:0}% 的時間處於 95% 或以上，這時老化最快。請將充電上限設為 80%。</value></data>
+  <data name="FindingDeepDischarge" xml:space="preserve"><value>電池經常電量過低</value></data>
+  <data name="FindingDeepDischargeText" xml:space="preserve"><value>最近幾天有 {0} 次低於 10%。在約 30% 時充電對電池的損耗較小。</value></data>
+  <data name="FindingStandbyDrain" xml:space="preserve"><value>睡眠時耗電偏高</value></data>
+  <data name="FindingStandbyDrainText" xml:space="preserve"><value>電腦睡眠時每小時損失 {0:0.0}%，一晚約 {1:0}%。請在睡眠時中斷網路或使用休眠。</value></data>
+  <data name="FindingHibernationOff" xml:space="preserve"><value>休眠已關閉</value></data>
+  <data name="FindingHibernationOffText" xml:space="preserve"><value>睡眠時電腦會持續耗電直到電池耗盡，未儲存的工作會遺失。啟用休眠後，Windows 會儲存工作階段並關機。</value></data>
+  <data name="FindingThrottlingOff" xml:space="preserve"><value>電源節流已停用</value></data>
+  <data name="FindingThrottlingOffText" xml:space="preserve"><value>使用電池時背景程式也會全速執行。這是針對桌上型電腦的調整：請在「{1}」中關閉「{0}」。</value></data>
+  <data name="FindingHighMinimumCpu" xml:space="preserve"><value>使用電池時 CPU 從不降速</value></data>
+  <data name="FindingHighMinimumCpuText" xml:space="preserve"><value>使用電池時的最小處理器狀態為 50% 或更高。請在「{0}」中將其設為 5%。</value></data>
+  <data name="FindingUsbSuspendOff" xml:space="preserve"><value>使用電池時 USB 裝置從不休息</value></data>
+  <data name="FindingUsbSuspendOffText" xml:space="preserve"><value>使用電池時 USB 選擇性暫停已關閉。請在「使用電池時的省電」中開啟。</value></data>
+  <data name="ReportTitle" xml:space="preserve"><value>電池報告</value></data>
+  <data name="FindingsTitle" xml:space="preserve"><value>評估與建議</value></data>
+  <data name="ChartHealth" xml:space="preserve"><value>容量變化</value></data>
+  <data name="ChartHealthNote" xml:space="preserve"><value>充飽時的容量與原始容量之比。低於 80% 即視為老化。</value></data>
+  <data name="ChartWornLine" xml:space="preserve"><value>老化 {0}%</value></data>
+  <data name="ChartRuntime" xml:space="preserve"><value>充飽後的使用時間</value></data>
+  <data name="ChartRuntimeNote" xml:space="preserve"><value>根據使用電池時測得的耗電估算的各時段小時數。</value></data>
+  <data name="ChartLevel" xml:space="preserve"><value>最近幾天的電量</value></data>
+  <data name="ChartLevelNote" xml:space="preserve"><value>鋰電池保持在 30% 到 80% 之間時壽命最長。</value></data>
+  <data name="BatteryDetails" xml:space="preserve"><value>電池詳細資料</value></data>
+  <data name="HistoryDetails" xml:space="preserve"><value>歷程記錄</value></data>
+  <data name="ColumnBattery" xml:space="preserve"><value>電池</value></data>
+  <data name="ColumnChemistry" xml:space="preserve"><value>化學類型</value></data>
+  <data name="ColumnDesign" xml:space="preserve"><value>原始容量</value></data>
+  <data name="ColumnFull" xml:space="preserve"><value>目前充飽容量</value></data>
+  <data name="ColumnPeriod" xml:space="preserve"><value>時段</value></data>
+  <data name="ColumnOnBattery" xml:space="preserve"><value>使用電池</value></data>
+  <data name="ColumnPluggedIn" xml:space="preserve"><value>接上電源</value></data>
+  <data name="ReportFooter" xml:space="preserve"><value>由 TweakHub 根據 Windows 電池資料建立。容量由電池本身的電路估算，可能有幾個百分點的偏差。</value></data>
+</root>

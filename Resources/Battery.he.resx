@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>סוללה</value></data>
+  <data name="Description" xml:space="preserve"><value>מצב הסוללה, מגבלת טעינה וחיסכון שפועל רק כשהמחשב הנייד עובד על סוללה.</value></data>
+  <data name="Unknown" xml:space="preserve"><value>לא זמין</value></data>
+  <data name="Reading" xml:space="preserve"><value>קורא…</value></data>
+  <data name="Apply" xml:space="preserve"><value>החל</value></data>
+  <data name="RestoreOriginal" xml:space="preserve"><value>שחזר מקור</value></data>
+  <data name="UnitWh" xml:space="preserve"><value>{0:0.0} Wh</value></data>
+  <data name="UnitWatts" xml:space="preserve"><value>{0:0.0} W</value></data>
+  <data name="UnitPercent" xml:space="preserve"><value>{0:0}%</value></data>
+  <data name="UnitPercentAxis" xml:space="preserve"><value>{0:0}%</value></data>
+  <data name="UnitPercentHour" xml:space="preserve"><value>{0:0.0}% לשעה</value></data>
+  <data name="UnitHours" xml:space="preserve"><value>{0} שע׳ {1:00} דק׳</value></data>
+  <data name="UnitHoursAxis" xml:space="preserve"><value>{0:0} שע׳</value></data>
+  <data name="Health" xml:space="preserve"><value>בריאות הסוללה</value></data>
+  <data name="CapacityOf" xml:space="preserve"><value>נותרו {0:0.0} Wh מתוך {1:0.0} Wh מקוריים</value></data>
+  <data name="Cycles" xml:space="preserve"><value>מחזורי טעינה</value></data>
+  <data name="Runtime" xml:space="preserve"><value>זמן עבודה מטעינה מלאה</value></data>
+  <data name="RuntimeNew" xml:space="preserve"><value>זמן עבודה עם סוללה חדשה</value></data>
+  <data name="Consumption" xml:space="preserve"><value>צריכה ממוצעת</value></data>
+  <data name="StandbyLoss" xml:space="preserve"><value>אובדן במצב שינה</value></data>
+  <data name="NearlyFull" xml:space="preserve"><value>זמן ב-95% ומעלה</value></data>
+  <data name="DeepDischarges" xml:space="preserve"><value>ירידות מתחת ל-10%</value></data>
+  <data name="Projection" xml:space="preserve"><value>צפי להגעה ל-80%</value></data>
+  <data name="ProjectionReached" xml:space="preserve"><value>כבר מתחת ל-80%</value></data>
+  <data name="ProjectionUnknown" xml:space="preserve"><value>נדרשת עוד היסטוריה</value></data>
+  <data name="LiveCharging" xml:space="preserve"><value>כעת {0}%, נטענת ב-{1:0.0} W</value></data>
+  <data name="LiveDischarging" xml:space="preserve"><value>כעת {0}%, צריכה {1:0.0} W</value></data>
+  <data name="LivePluggedIn" xml:space="preserve"><value>כעת {0}%, מחובר ולא נטען</value></data>
+  <data name="LiveOnBattery" xml:space="preserve"><value>כעת {0}%, על סוללה</value></data>
+  <data name="CreateReport" xml:space="preserve"><value>צור דוח PDF</value></data>
+  <data name="CreatingReport" xml:space="preserve"><value>יוצר את הדוח…</value></data>
+  <data name="ReportSaved" xml:space="preserve"><value>הדוח נשמר: {0}</value></data>
+  <data name="ReportSavedHtml" xml:space="preserve"><value>גם Edge וגם Chrome לא הצליחו ליצור את ה-PDF. הדוח נשמר כדף אינטרנט שאפשר להדפיס: {0}</value></data>
+  <data name="ReportUnavailable" xml:space="preserve"><value>Windows לא סיפקה נתוני סוללה. בדוק ששירות Power פועל.</value></data>
+  <data name="PdfFilter" xml:space="preserve"><value>מסמך PDF (*.pdf)|*.pdf</value></data>
+  <data name="TurnOnHibernation" xml:space="preserve"><value>הפעל מצב תרדמה</value></data>
+  <data name="HibernationConfirm" xml:space="preserve"><value>Windows יוצרת את הקובץ hiberfil.sys בכונן המערכת, בדרך כלל כ-40% מהזיכרון המותקן. נדרש אישור מנהל מערכת.</value></data>
+  <data name="LimitTitle" xml:space="preserve"><value>מגבלת טעינה</value></data>
+  <data name="LimitDescription" xml:space="preserve"><value>עוצרת את הטעינה לפני 100% ומאטה את הזדקנות הסוללה. קושחת המחשב הנייד מחילה אותה, ולכן היא פועלת גם כש-TweakHub סגורה.</value></data>
+  <data name="LimitCurrent" xml:space="preserve"><value>מצב נוכחי: {0}</value></data>
+  <data name="LimitCurrentUnknown" xml:space="preserve"><value>הקושחה אינה מדווחת על המצב הנוכחי. בחר מצב כדי להגדיר אותו.</value></data>
+  <data name="LimitNeedsAdministrator" xml:space="preserve"><value>במחשב זה, קריאת מגבלת הטעינה דורשת אישור מנהל מערכת.</value></data>
+  <data name="LimitPassword" xml:space="preserve"><value>ה-BIOS מוגן בסיסמת מנהל. שנה את מגבלת הטעינה ב-BIOS או פנה למי שמנהל את המחשב.</value></data>
+  <data name="LimitUnsupported" xml:space="preserve"><value>TweakHub לא יכולה להגדיר מגבלת טעינה בדגם זה. חפש אותה ביישום היצרן או ב-BIOS, או השתמש בתזכורת שלמטה.</value></data>
+  <data name="LimitNotConfirmed" xml:space="preserve"><value>הקושחה קיבלה את הבקשה אך עדיין מדווחת על המצב הקודם. הפעל מחדש את המחשב ובדוק שוב.</value></data>
+  <data name="LimitConfirm" xml:space="preserve"><value>TweakHub תשנה הגדרת קושחה זו ל: {0}. המצב המקורי נשמר וניתן לשחזור. נדרש אישור מנהל מערכת.</value></data>
+  <data name="CheckAsAdministrator" xml:space="preserve"><value>בדוק כמנהל מערכת</value></data>
+  <data name="ModeWindow" xml:space="preserve"><value>טען בין {0}% ל-{1}%</value></data>
+  <data name="ModeStop" xml:space="preserve"><value>עצור ב-{0}%</value></data>
+  <data name="ModeAdaptive" xml:space="preserve"><value>אוטומטי, בניהול היצרן</value></data>
+  <data name="ModeConservation" xml:space="preserve"><value>מצב שימור (עוצר בסביבות 60% או 80%, לפי הדגם)</value></data>
+  <data name="ModeFull" xml:space="preserve"><value>טען עד 100%</value></data>
+  <data name="ReminderTitle" xml:space="preserve"><value>תזכורת טעינה</value></data>
+  <data name="ReminderDescription" xml:space="preserve"><value>התראה מודיעה מתי לחבר ומתי לנתק את המטען, בכל מחשב נייד. היא פועלת כמשימה מתוזמנת של Windows, ולכן ממשיכה לפעול גם אם TweakHub נסגרת או מוסרת.</value></data>
+  <data name="ReminderWindow" xml:space="preserve"><value>ההתראות של Windows כבויות במחשב זה, ולכן התזכורת פותחת חלון קטן שנסגר מעצמו.</value></data>
+  <data name="ReminderLow" xml:space="preserve"><value>חבר ב-</value></data>
+  <data name="ReminderHigh" xml:space="preserve"><value>נתק ב-</value></data>
+  <data name="ToastPlugIn" xml:space="preserve"><value>הגיע הזמן לחבר את המטען</value></data>
+  <data name="ToastUnplug" xml:space="preserve"><value>אפשר לנתק את המטען</value></data>
+  <data name="ToastLevel" xml:space="preserve"><value>הסוללה ב-{0}%.</value></data>
+  <data name="SaversTitle" xml:space="preserve"><value>חיסכון על סוללה</value></data>
+  <data name="SaversDescription" xml:space="preserve"><value>משנה את תוכנית החשמל הפעילה רק לשימוש בסוללה; בחיבור לחשמל דבר אינו משתנה. כיבוי מתג מחזיר את הערך הקודם.</value></data>
+  <data name="AlreadySet" xml:space="preserve"><value>כבר מוגדר כך במחשב זה.</value></data>
+  <data name="NeedsHibernation" xml:space="preserve"><value>דורש מצב תרדמה, שכבוי במחשב זה.</value></data>
+  <data name="Saver_cpu_boost" xml:space="preserve"><value>כבה האצת מעבד</value></data>
+  <data name="Saver_cpu_boost_Text" xml:space="preserve"><value>המעבד נשאר בתדר הבסיס: פחות חום, פחות רעש וזמן עבודה ארוך יותר. תוכניות תובעניות פועלות לאט יותר.</value></data>
+  <data name="Saver_cooling" xml:space="preserve"><value>האט את המעבד לפני האצת המאוורר</value></data>
+  <data name="Saver_cooling_Text" xml:space="preserve"><value>משתמש בקירור פסיבי. המאוורר שקט יותר, עם ביצועים נמוכים יותר בעומס ממושך.</value></data>
+  <data name="Saver_energy_saver" xml:space="preserve"><value>הפעל חיסכון באנרגיה ב-50%</value></data>
+  <data name="Saver_energy_saver_Text" xml:space="preserve"><value>בדרך כלל Windows מחכה עד שהסוללה כמעט ריקה. החיסכון באנרגיה מעמעם את המסך ומגביל פעילות ברקע.</value></data>
+  <data name="Saver_pcie" xml:space="preserve"><value>חיסכון מרבי ב-PCI Express</value></data>
+  <data name="Saver_pcie_Text" xml:space="preserve"><value>מאפשר לחיבורי ה-SSD, ה-Wi-Fi וכרטיס המסך לישון עמוק יותר בחוסר פעילות.</value></data>
+  <data name="Saver_wifi" xml:space="preserve"><value>חיסכון בחשמל ל-Wi-Fi</value></data>
+  <data name="Saver_wifi_Text" xml:space="preserve"><value>הכרטיס האלחוטי נח בין שידורים. ההשהיה עשויה לעלות מעט.</value></data>
+  <data name="Saver_usb" xml:space="preserve"><value>השהיה סלקטיבית של USB</value></data>
+  <data name="Saver_usb_Text" xml:space="preserve"><value>מכבה התקני USB לא פעילים. לעכברים או מתאמים ישנים מסוימים לוקח רגע להתעורר.</value></data>
+  <data name="Saver_standby_network" xml:space="preserve"><value>נתק את הרשת במצב שינה</value></data>
+  <data name="Saver_standby_network_Text" xml:space="preserve"><value>המחשב מפסיק להוריד דואר ועדכונים בזמן שינה, סיבה נפוצה להתרוקנות הסוללה בתיק.</value></data>
+  <data name="Saver_wake_timers" xml:space="preserve"><value>חסום טיימרים להתעוררות</value></data>
+  <data name="Saver_wake_timers_Text" xml:space="preserve"><value>משימות מתוזמנות ועדכונים לא יכולים להעיר את המחשב כשהוא על סוללה.</value></data>
+  <data name="Saver_hibernate_after" xml:space="preserve"><value>תרדמה אחרי שעתיים של שינה</value></data>
+  <data name="Saver_hibernate_after_Text" xml:space="preserve"><value>שומר את ההפעלה בדיסק ומכבה את המחשב, כך שלילה במצב שינה לא מרוקן את הסוללה.</value></data>
+  <data name="Saver_lid" xml:space="preserve"><value>תרדמה בסגירת המכסה</value></data>
+  <data name="Saver_lid_Text" xml:space="preserve"><value>אפס צריכה כשהמכסה סגור. החזרה אורכת כמה שניות יותר מאשר ממצב שינה.</value></data>
+  <data name="FindingHealthy" xml:space="preserve"><value>הסוללה במצב טוב</value></data>
+  <data name="FindingHealthyText" xml:space="preserve"><value>היא שומרת על {0:0}% מהקיבולת המקורית.</value></data>
+  <data name="FindingWorn" xml:space="preserve"><value>הסוללה שחוקה</value></data>
+  <data name="FindingWornText" xml:space="preserve"><value>היא שומרת על {0:0}% מהקיבולת המקורית. מתחת ל-80% קיצור זמן העבודה מורגש; תכנן החלפה אם הוא לא מספיק לך.</value></data>
+  <data name="FindingReplace" xml:space="preserve"><value>יש להחליף את הסוללה</value></data>
+  <data name="FindingReplaceText" xml:space="preserve"><value>היא שומרת רק על {0:0}% מהקיבולת המקורית. המחשב עלול להיכבות פתאום. אם המארז או משטח המגע נפוחים, הפסק להשתמש בסוללה ומסור אותה לבדיקה.</value></data>
+  <data name="FindingWearsFast" xml:space="preserve"><value>הקיבולת יורדת מהר מהצפוי</value></data>
+  <data name="FindingWearsFastText" xml:space="preserve"><value>הסוללה איבדה {0:0}% מהקיבולת ב-{1} מחזורים. הגורמים הנפוצים הם חום ושהייה ארוכה ב-100%, אך גם המדידה עלולה להיות לא מדויקת: פריקה וטעינה מלאות מתקנות אותה. אם האחריות עדיין בתוקף, שמור דוח זה.</value></data>
+  <data name="FindingNearlyFull" xml:space="preserve"><value>הסוללה כמעט תמיד מלאה</value></data>
+  <data name="FindingNearlyFullText" xml:space="preserve"><value>היא הייתה ב-95% ומעלה במשך {0:0}% מהימים האחרונים, הרמה שבה היא מזדקנת הכי מהר. הגדר את מגבלת הטעינה ל-80%.</value></data>
+  <data name="FindingDeepDischarge" xml:space="preserve"><value>הסוללה מתרוקנת לעיתים קרובות</value></data>
+  <data name="FindingDeepDischargeText" xml:space="preserve"><value>היא ירדה מתחת ל-10% {0} פעמים בימים האחרונים. טעינה בסביבות 30% מעמיסה עליה פחות.</value></data>
+  <data name="FindingStandbyDrain" xml:space="preserve"><value>צריכה גבוהה במצב שינה</value></data>
+  <data name="FindingStandbyDrainText" xml:space="preserve"><value>היא מאבדת {0:0.0}% לשעה בזמן שהמחשב ישן, כ-{1:0}% בלילה. נתק את הרשת במצב שינה או השתמש בתרדמה.</value></data>
+  <data name="FindingHibernationOff" xml:space="preserve"><value>מצב תרדמה כבוי</value></data>
+  <data name="FindingHibernationOffText" xml:space="preserve"><value>במצב שינה המחשב צורך חשמל עד שהסוללה מתרוקנת, ועבודה שלא נשמרה אובדת. עם תרדמה, Windows שומרת את ההפעלה ונכבית.</value></data>
+  <data name="FindingThrottlingOff" xml:space="preserve"><value>ויסות הצריכה מושבת</value></data>
+  <data name="FindingThrottlingOffText" xml:space="preserve"><value>תוכניות רקע פועלות במהירות מלאה גם על סוללה. זהו כוונון למחשבים נייחים: כבה את ”{0}” במקטע {1}.</value></data>
+  <data name="FindingHighMinimumCpu" xml:space="preserve"><value>המעבד אף פעם לא מאט על סוללה</value></data>
+  <data name="FindingHighMinimumCpuText" xml:space="preserve"><value>מצב המעבד המינימלי על סוללה הוא 50% או יותר. הגדר אותו ל-5% במקטע {0}.</value></data>
+  <data name="FindingUsbSuspendOff" xml:space="preserve"><value>התקני USB אף פעם לא נחים על סוללה</value></data>
+  <data name="FindingUsbSuspendOffText" xml:space="preserve"><value>ההשהיה הסלקטיבית של USB כבויה על סוללה. הפעל אותה תחת ”חיסכון על סוללה”.</value></data>
+  <data name="ReportTitle" xml:space="preserve"><value>דוח סוללה</value></data>
+  <data name="FindingsTitle" xml:space="preserve"><value>הערכה והמלצות</value></data>
+  <data name="ChartHealth" xml:space="preserve"><value>קיבולת לאורך זמן</value></data>
+  <data name="ChartHealthNote" xml:space="preserve"><value>קיבולת בטעינה מלאה ביחס למקור. מתחת ל-80% סוללה נחשבת שחוקה.</value></data>
+  <data name="ChartWornLine" xml:space="preserve"><value>שחוקה {0}%</value></data>
+  <data name="ChartRuntime" xml:space="preserve"><value>זמן עבודה מטעינה מלאה</value></data>
+  <data name="ChartRuntimeNote" xml:space="preserve"><value>שעות משוערות לכל תקופה, לפי הצריכה שנמדדה בשימוש על סוללה.</value></data>
+  <data name="ChartLevel" xml:space="preserve"><value>רמת הטעינה בימים האחרונים</value></data>
+  <data name="ChartLevelNote" xml:space="preserve"><value>סוללות ליתיום מחזיקות הכי הרבה כשהן נשארות בין 30% ל-80%.</value></data>
+  <data name="BatteryDetails" xml:space="preserve"><value>פרטי הסוללה</value></data>
+  <data name="HistoryDetails" xml:space="preserve"><value>היסטוריה</value></data>
+  <data name="ColumnBattery" xml:space="preserve"><value>סוללה</value></data>
+  <data name="ColumnChemistry" xml:space="preserve"><value>כימיה</value></data>
+  <data name="ColumnDesign" xml:space="preserve"><value>קיבולת מקורית</value></data>
+  <data name="ColumnFull" xml:space="preserve"><value>טעינה מלאה נוכחית</value></data>
+  <data name="ColumnPeriod" xml:space="preserve"><value>תקופה</value></data>
+  <data name="ColumnOnBattery" xml:space="preserve"><value>בשימוש על סוללה</value></data>
+  <data name="ColumnPluggedIn" xml:space="preserve"><value>מחובר לחשמל</value></data>
+  <data name="ReportFooter" xml:space="preserve"><value>נוצר על ידי TweakHub מנתוני הסוללה של Windows. הקיבולת מוערכת על ידי האלקטרוניקה של הסוללה ועשויה להשתנות בכמה נקודות.</value></data>
+</root>

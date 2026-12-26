@@ -1,0 +1,147 @@
+<Page x:Class="TweakHub.Views.BatteryPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:loc="clr-namespace:TweakHub.Localization"
+      xmlns:ui="http://schemas.modernwpf.com/2019"
+      Title="{loc:Loc Battery:Title}" Background="Transparent">
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="SectionStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <Style x:Key="CardBorderStyle" TargetType="Border" BasedOn="{StaticResource SettingsCardStyle}">
+                <Setter Property="Margin" Value="0,0,0,12"/>
+            </Style>
+            <Style x:Key="HintTextStyle" TargetType="TextBlock" BasedOn="{StaticResource ValueTextStyle}">
+                <Setter Property="FontSize" Value="12"/>
+                <Setter Property="Margin" Value="0,2,0,0"/>
+                <Setter Property="Foreground" Value="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                <Style.Triggers>
+                    <Trigger Property="Text" Value="">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+            <DataTemplate x:Key="SaverTemplate">
+                <Grid Margin="0,0,0,14">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Margin="0,0,20,0" Background="Transparent" ToolTip="{Binding Command}">
+                        <TextBlock Text="{Binding Name}" Style="{StaticResource ValueTextStyle}" FontSize="14"/>
+                        <TextBlock Text="{Binding Description}" Style="{StaticResource HintTextStyle}"/>
+                        <TextBlock Text="{Binding Note}" Style="{StaticResource HintTextStyle}" Foreground="{DynamicResource FluentAccentTextBrush}"/>
+                    </StackPanel>
+                    <ui:ToggleSwitch Grid.Column="1" IsOn="{Binding Active, Mode=OneWay}" IsEnabled="{Binding CanToggle}" Tag="{Binding}"
+                                     Style="{StaticResource SettingSwitchStyle}" VerticalAlignment="Center"
+                                     AutomationProperties.Name="{Binding Name}" AutomationProperties.HelpText="{Binding Description}"
+                                     Toggled="Saver_Toggled"/>
+                </Grid>
+            </DataTemplate>
+        </ResourceDictionary>
+    </Page.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="32,24,24,16">
+            <TextBlock Text="{loc:Loc Battery:Title}" Style="{StaticResource PageHeadingTextStyle}"/>
+            <TextBlock Text="{loc:Loc Battery:Description}" Style="{StaticResource PageSubtitleTextStyle}" Margin="0,6,0,20"/>
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel>
+                    <TextBlock Text="{loc:Loc Battery:Health}" Style="{StaticResource SectionTitleStyle}"/>
+                    <TextBlock x:Name="LiveText" Style="{StaticResource ValueTextStyle}" Margin="0,0,0,10"/>
+                    <ItemsControl x:Name="Tiles" Focusable="False">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Width="190" Margin="0,0,12,12">
+                                    <TextBlock Text="{Binding Value}" Style="{StaticResource TileValueStyle}"/>
+                                    <TextBlock Text="{Binding Label}" Style="{StaticResource LabelTextStyle}" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <ItemsControl x:Name="FindingList" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,4,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="32"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Style="{StaticResource IconTextStyle}" FontSize="16" VerticalAlignment="Top" Margin="0,2,0,0"
+                                               Text="{Binding Glyph}" Foreground="{Binding Brush}"/>
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="{Binding Title}" Style="{StaticResource ValueTextStyle}" FontWeight="SemiBold"/>
+                                        <TextBlock Text="{Binding Text}" Style="{StaticResource HintTextStyle}"/>
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <WrapPanel Margin="0,6,0,0">
+                        <Button x:Name="ReportButton" Content="{loc:Loc Battery:CreateReport}" Click="Report_Click" IsEnabled="False"
+                                Margin="0,0,10,0" Style="{StaticResource ModernButtonStyle}"/>
+                        <Button x:Name="HibernationButton" Content="{loc:Loc Battery:TurnOnHibernation}" Click="Hibernation_Click"
+                                Style="{StaticResource SecondaryButtonStyle}" Visibility="Collapsed"/>
+                    </WrapPanel>
+                    <TextBlock x:Name="ReportStatus" Style="{StaticResource HintTextStyle}" Margin="0,8,0,0" AutomationProperties.LiveSetting="Polite"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel>
+                    <TextBlock Text="{loc:Loc Battery:LimitTitle}" Style="{StaticResource SectionTitleStyle}"/>
+                    <TextBlock Text="{loc:Loc Battery:LimitDescription}" Style="{StaticResource HintTextStyle}" Margin="0,0,0,10"/>
+                    <WrapPanel x:Name="LimitPanel" Visibility="Collapsed">
+                        <ComboBox x:Name="LimitBox" Style="{StaticResource FluentDropDownStyle}" Width="340" Margin="0,0,10,8"
+                                  DisplayMemberPath="Label" SelectionChanged="Limit_SelectionChanged"
+                                  AutomationProperties.Name="{loc:Loc Battery:LimitTitle}"/>
+                        <Button x:Name="LimitApplyButton" Content="{loc:Loc Battery:Apply}" Click="LimitApply_Click" IsEnabled="False"
+                                Margin="0,0,10,8" Style="{StaticResource ModernButtonStyle}"/>
+                        <Button x:Name="LimitRestoreButton" Content="{loc:Loc Battery:RestoreOriginal}" Click="LimitRestore_Click"
+                                Margin="0,0,0,8" Style="{StaticResource SecondaryButtonStyle}" Visibility="Collapsed"/>
+                    </WrapPanel>
+                    <Button x:Name="LimitCheckButton" Content="{loc:Loc Battery:CheckAsAdministrator}" Click="LimitCheck_Click" HorizontalAlignment="Left"
+                            Style="{StaticResource SecondaryButtonStyle}" Visibility="Collapsed"/>
+                    <TextBlock x:Name="LimitStatus" Style="{StaticResource HintTextStyle}" AutomationProperties.LiveSetting="Polite"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Margin="0,0,20,0">
+                        <TextBlock Text="{loc:Loc Battery:ReminderTitle}" Style="{StaticResource SectionTitleStyle}"/>
+                        <TextBlock Text="{loc:Loc Battery:ReminderDescription}" Style="{StaticResource HintTextStyle}" Margin="0,0,0,10"/>
+                        <WrapPanel x:Name="ReminderPanel">
+                            <TextBlock Text="{loc:Loc Battery:ReminderLow}" Style="{StaticResource ValueTextStyle}" Margin="0,0,8,0"/>
+                            <ComboBox x:Name="LowBox" Style="{StaticResource FluentDropDownStyle}" Width="100" Margin="0,0,20,0" ItemStringFormat="{}{0}%"
+                                      SelectionChanged="Reminder_Changed" AutomationProperties.Name="{loc:Loc Battery:ReminderLow}"/>
+                            <TextBlock Text="{loc:Loc Battery:ReminderHigh}" Style="{StaticResource ValueTextStyle}" Margin="0,0,8,0"/>
+                            <ComboBox x:Name="HighBox" Style="{StaticResource FluentDropDownStyle}" Width="100" ItemStringFormat="{}{0}%"
+                                      SelectionChanged="Reminder_Changed" AutomationProperties.Name="{loc:Loc Battery:ReminderHigh}"/>
+                        </WrapPanel>
+                        <TextBlock x:Name="ReminderNote" Text="{loc:Loc Battery:ReminderWindow}" Style="{StaticResource HintTextStyle}"
+                                   Foreground="{DynamicResource FluentAccentTextBrush}" Margin="0,8,0,0" Visibility="Collapsed"/>
+                    </StackPanel>
+                    <ui:ToggleSwitch x:Name="ReminderSwitch" Grid.Column="1" Style="{StaticResource SettingSwitchStyle}" VerticalAlignment="Center"
+                                     Toggled="Reminder_Changed" AutomationProperties.Name="{loc:Loc Battery:ReminderTitle}"/>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel>
+                    <TextBlock Text="{loc:Loc Battery:SaversTitle}" Style="{StaticResource SectionTitleStyle}"/>
+                    <TextBlock Text="{loc:Loc Battery:SaversDescription}" Style="{StaticResource HintTextStyle}" Margin="0,0,0,14"/>
+                    <ItemsControl x:Name="SaverList" Focusable="False" ItemTemplate="{StaticResource SaverTemplate}"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

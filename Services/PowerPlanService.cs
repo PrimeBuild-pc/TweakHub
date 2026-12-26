@@ -41,6 +41,12 @@ public static unsafe class PowerPlanService
     // Read once: the editor asks for every row, and a PC does not gain or lose a battery while the app runs.
     public static bool HasBattery { get; } = GetSystemPowerStatus(out var status) && status.BatteryFlag is not (128 or 255);
 
+    /// <summary>Charge level and charger state; null without a battery or when Windows does not know the level.</summary>
+    public static (int Percent, bool PluggedIn)? ReadBattery() =>
+        GetSystemPowerStatus(out var status) && status.BatteryFlag is not (128 or 255) && status.BatteryLifePercent <= 100
+            ? (status.BatteryLifePercent, status.AcLineStatus == 1)
+            : null;
+
     public static IReadOnlyList<PowerPlan> GetPlans()
     {
         var active = ActiveScheme();
