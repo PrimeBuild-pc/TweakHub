@@ -869,6 +869,18 @@ La configuration actuelle est enregistrée la première fois pour pouvoir la res
   <data name="StartupCategoryTasks" xml:space="preserve">
     <value>Tâches planifiées</value>
   </data>
+  <data name="StartupCategoryElevatedTasks" xml:space="preserve"><value>Tâches avec droits d’administrateur</value></data>
+  <data name="ColumnTaskAuthor" xml:space="preserve"><value>Auteur (tel que déclaré)</value></data>
+  <data name="TaskFactsIntro" xml:space="preserve"><value>Ce que fait cette tâche. Ce sont des faits, pas un verdict : des programmes normaux font de même, vérifiez donc l’auteur et la commande avant de décider.</value></data>
+  <data name="TaskFactSystem" xml:space="preserve"><value>S’exécute en tant que SYSTEM, le compte disposant du plus de droits sur ce PC.</value></data>
+  <data name="TaskFactHighest" xml:space="preserve"><value>S’exécute avec les droits d’administrateur et sans demande de confirmation.</value></data>
+  <data name="TaskFactPolicy" xml:space="preserve"><value>Lance PowerShell et lui demande d’ignorer la stratégie d’exécution des scripts.</value></data>
+  <data name="TaskFactEncoded" xml:space="preserve"><value>La commande PowerShell est encodée : son texte ne peut pas être lu ici.</value></data>
+  <data name="TaskFactWindow" xml:space="preserve"><value>S’exécute dans une fenêtre masquée.</value></data>
+  <data name="TaskFactFolder" xml:space="preserve"><value>Utilise un fichier situé dans un dossier où des programmes sans droits d’administrateur peuvent souvent écrire : {0}</value></data>
+  <data name="TaskFactHidden" xml:space="preserve"><value>Marquée comme masquée : le Planificateur de tâches ne l’affiche que si « Afficher les tâches masquées » est activé.</value></data>
+  <data name="StartupDeleteTaskConfirm" xml:space="preserve"><value>Supprimer la tâche planifiée « {0} » ? Sa définition complète est d’abord enregistrée et peut être restaurée depuis Entrées supprimées. Le programme ou le script qu’elle lance reste sur le disque. En cas de doute, désactivez-la plutôt.</value></data>
+  <data name="StartupDeleteTaskPassword" xml:space="preserve"><value>Cette tâche a été enregistrée avec le mot de passe d’un compte. Windows ne l’exporte pas, TweakHub ne pourra donc pas restaurer la tâche après sa suppression. La désactiver est le choix sûr.</value></data>
   <data name="StartupCategoryServices" xml:space="preserve">
     <value>Services</value>
   </data>

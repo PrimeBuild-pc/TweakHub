@@ -869,6 +869,18 @@ TweakHub виконає цю команду від імені адміністр
   <data name="StartupCategoryTasks" xml:space="preserve">
     <value>Заплановані завдання</value>
   </data>
+  <data name="StartupCategoryElevatedTasks" xml:space="preserve"><value>Завдання з правами адміністратора</value></data>
+  <data name="ColumnTaskAuthor" xml:space="preserve"><value>Автор (як заявлено)</value></data>
+  <data name="TaskFactsIntro" xml:space="preserve"><value>Що робить це завдання. Це факти, а не вердикт: звичайні програми роблять те саме, тож перед рішенням перевірте автора та команду.</value></data>
+  <data name="TaskFactSystem" xml:space="preserve"><value>Виконується від імені SYSTEM — облікового запису з найбільшими правами на цьому ПК.</value></data>
+  <data name="TaskFactHighest" xml:space="preserve"><value>Виконується з правами адміністратора та без запиту підтвердження.</value></data>
+  <data name="TaskFactPolicy" xml:space="preserve"><value>Запускає PowerShell і наказує йому ігнорувати політику виконання скриптів.</value></data>
+  <data name="TaskFactEncoded" xml:space="preserve"><value>Команду PowerShell закодовано, тому прочитати її текст тут неможливо.</value></data>
+  <data name="TaskFactWindow" xml:space="preserve"><value>Виконується у прихованому вікні.</value></data>
+  <data name="TaskFactFolder" xml:space="preserve"><value>Використовує файл у теці, куди програми без прав адміністратора часто можуть записувати: {0}</value></data>
+  <data name="TaskFactHidden" xml:space="preserve"><value>Позначене як приховане: Планувальник завдань показує його лише з увімкненим параметром «Відображати приховані завдання».</value></data>
+  <data name="StartupDeleteTaskConfirm" xml:space="preserve"><value>Видалити заплановане завдання «{0}»? Спершу зберігається його повне визначення, яке можна відновити з «Видалених». Програма чи скрипт, які воно запускає, лишаються на диску. Якщо не впевнені, краще вимкніть його.</value></data>
+  <data name="StartupDeleteTaskPassword" xml:space="preserve"><value>Це завдання збережено з паролем облікового запису. Windows не експортує його, тому після видалення TweakHub не зможе відновити завдання. Безпечніше вимкнути його.</value></data>
   <data name="StartupCategoryServices" xml:space="preserve">
     <value>Служби</value>
   </data>

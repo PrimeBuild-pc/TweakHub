@@ -869,6 +869,18 @@ La configuración actual se guarda la primera vez para poder restaurarla.</value
   <data name="StartupCategoryTasks" xml:space="preserve">
     <value>Tareas programadas</value>
   </data>
+  <data name="StartupCategoryElevatedTasks" xml:space="preserve"><value>Tareas con derechos de administrador</value></data>
+  <data name="ColumnTaskAuthor" xml:space="preserve"><value>Autor (según se declara)</value></data>
+  <data name="TaskFactsIntro" xml:space="preserve"><value>Qué hace esta tarea. Son hechos, no un veredicto: los programas normales hacen lo mismo, así que comprueba el autor y el comando antes de decidir.</value></data>
+  <data name="TaskFactSystem" xml:space="preserve"><value>Se ejecuta como SYSTEM, la cuenta con más derechos en este PC.</value></data>
+  <data name="TaskFactHighest" xml:space="preserve"><value>Se ejecuta con derechos de administrador y sin pedir confirmación.</value></data>
+  <data name="TaskFactPolicy" xml:space="preserve"><value>Inicia PowerShell y le indica que ignore la directiva de ejecución de scripts.</value></data>
+  <data name="TaskFactEncoded" xml:space="preserve"><value>El comando de PowerShell está codificado, así que aquí no se puede leer su texto.</value></data>
+  <data name="TaskFactWindow" xml:space="preserve"><value>Se ejecuta en una ventana oculta.</value></data>
+  <data name="TaskFactFolder" xml:space="preserve"><value>Usa un archivo de una carpeta en la que a menudo pueden escribir programas sin derechos de administrador: {0}</value></data>
+  <data name="TaskFactHidden" xml:space="preserve"><value>Marcada como oculta: el Programador de tareas solo la muestra con «Mostrar tareas ocultas» activado.</value></data>
+  <data name="StartupDeleteTaskConfirm" xml:space="preserve"><value>¿Eliminar la tarea programada «{0}»? Antes se guarda su definición completa, que se puede restaurar desde Entradas eliminadas. El programa o script que inicia permanece en el disco. Si no estás seguro, desactívala.</value></data>
+  <data name="StartupDeleteTaskPassword" xml:space="preserve"><value>Esta tarea se guardó con la contraseña de una cuenta. Windows no la exporta, así que TweakHub no podrá restaurar la tarea después de eliminarla. Desactivarla es la opción segura.</value></data>
   <data name="StartupCategoryServices" xml:space="preserve">
     <value>Servicios</value>
   </data>

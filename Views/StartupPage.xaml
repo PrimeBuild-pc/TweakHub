@@ -125,6 +125,17 @@
                                 </Border>
                                 <StackPanel Margin="10,5,8,5" VerticalAlignment="Center">
                                     <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Text="{Binding TaskSummary}" FontSize="11" Opacity="0.75" TextTrimming="CharacterEllipsis">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding TaskSummary}" Value="">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
                                     <TextBlock Text="{loc:Loc Security:StartupFileMissing}" FontSize="11"
                                                ToolTip="{loc:Loc Security:StartupFileMissingHint}"
                                                Visibility="{Binding IsMissing, Converter={StaticResource Visible}}"/>
@@ -177,7 +188,29 @@
                         </Style>
                     </TextBlock.Style>
                 </TextBlock>
-                <Expander Header="{loc:Loc Tweaks:RegistryTweaksPageDetails}" Margin="0,4,0,0">
+                <TextBlock Text="{Binding TaskCommand}" Margin="0,2,0,4" TextWrapping="Wrap" MaxHeight="64" TextTrimming="CharacterEllipsis">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock" BasedOn="{StaticResource ValueTextStyle}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding TaskCommand}" Value="">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+                <TextBlock Text="{Binding TaskFactsText}" Margin="0,2,0,0">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock" BasedOn="{StaticResource DescriptionTextStyle}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding TaskFactsText}" Value="">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+                <Expander x:Name="EntryExpander" Header="{loc:Loc Tweaks:RegistryTweaksPageDetails}" Margin="0,4,0,0">
                     <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="112">
                         <ItemsControl x:Name="EntryDetails" Margin="0,4,8,0">
                             <ItemsControl.ItemTemplate>
