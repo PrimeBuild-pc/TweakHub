@@ -30,6 +30,42 @@
   <data name="TabChecks" xml:space="preserve">
     <value>Verifica tweak</value>
   </data>
+  <data name="NvidiaTitle" xml:space="preserve"><value>Impostazioni del driver NVIDIA</value></data>
+  <data name="NvidiaDescription" xml:space="preserve"><value>Alcune impostazioni globali del driver NVIDIA, le stesse del Pannello di controllo NVIDIA. Scegli solo quelle che ti servono: valgono per ogni programma senza una propria impostazione, dal suo prossimo avvio. Il vantaggio dipende dal gioco e non è garantito.</value></data>
+  <data name="NvidiaApplySelected" xml:space="preserve"><value>Applica selezionate</value></data>
+  <data name="NvidiaSelectFirst" xml:space="preserve"><value>Seleziona prima almeno un'impostazione.</value></data>
+  <data name="NvidiaNow" xml:space="preserve"><value>Ora: {0}</value></data>
+  <data name="NvidiaSuggested" xml:space="preserve"><value>Consigliato: {0}</value></data>
+  <data name="NvidiaAlreadySet" xml:space="preserve"><value>Già impostato sul valore consigliato.</value></data>
+  <data name="NvidiaDriverDefault" xml:space="preserve"><value>{0} (predefinito del driver)</value></data>
+  <data name="NvidiaDriverDecides" xml:space="preserve"><value>decide il driver</value></data>
+  <data name="NvidiaApplicationDecides" xml:space="preserve"><value>decide l'applicazione</value></data>
+  <data name="NvidiaUnlimited" xml:space="preserve"><value>senza limite</value></data>
+  <data name="NvidiaUnsupported" xml:space="preserve"><value>Non disponibile in questa versione del driver.</value></data>
+  <data name="NvidiaUnavailable" xml:space="preserve"><value>Non disponibile: il driver NVIDIA non è installato o non risponde.</value></data>
+  <data name="NvidiaNeedsAdministrator" xml:space="preserve"><value>Il driver NVIDIA richiede i diritti di amministratore per questa modifica. Avvia TweakHub come amministratore e riprova.</value></data>
+  <data name="NvidiaError" xml:space="preserve"><value>Il driver NVIDIA ha restituito un errore ({0}).</value></data>
+  <data name="NvidiaVerifyFailed" xml:space="preserve"><value>Il driver non ha mantenuto il nuovo valore. Quello precedente è salvato e si può ancora ripristinare.</value></data>
+  <data name="NvidiaApplyConfirm" xml:space="preserve"><value>Modificare queste impostazioni globali del driver? I valori attuali vengono prima salvati.</value></data>
+  <data name="NvidiaRestoreConfirm" xml:space="preserve"><value>Ripristinare il valore precedente alla modifica di TweakHub?</value></data>
+  <data name="NvidiaShaderCacheName" xml:space="preserve"><value>Dimensione della cache degli shader</value></data>
+  <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>Permette al driver di conservare tutti gli shader compilati: i giochi ne ricompilano meno, operazione che può causare scatti. Costo: più spazio su disco.</value></data>
+  <data name="NvidiaPowerModeName" xml:space="preserve"><value>Modalità di gestione dell'alimentazione</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Mantiene alte le frequenze della scheda video mentre un programma la usa, invece di abbassarle con carichi leggeri. Può aiutare se i fotogrammi calano insieme alle frequenze. Costo: più consumo, calore e rumore; da evitare a batteria.</value></data>
+  <data name="NvidiaPreRenderedName" xml:space="preserve"><value>Numero massimo di fotogrammi pre-renderizzati</value></data>
+  <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>Il processore prepara un solo fotogramma in anticipo, per ridurre il ritardo dei comandi quando il limite è la scheda video. I giochi DirectX 12 e Vulkan decidono da soli. Costo: può ridurre i fotogrammi al secondo o renderli meno regolari.</value></data>
+  <data name="NvidiaTextureQualityName" xml:space="preserve"><value>Qualità del filtro texture</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>Usa il filtro texture più veloce. Il vantaggio è piccolo e conta solo quando il limite è la scheda video. Costo: le texture viste di taglio possono sfarfallare o apparire meno nitide.</value></data>
+  <data name="NvidiaPower0" xml:space="preserve"><value>Adattiva</value></data>
+  <data name="NvidiaPower1" xml:space="preserve"><value>Preferisci le prestazioni massime</value></data>
+  <data name="NvidiaPower2" xml:space="preserve"><value>Controllata dal driver</value></data>
+  <data name="NvidiaPower3" xml:space="preserve"><value>Preferisci prestazioni costanti</value></data>
+  <data name="NvidiaPower4" xml:space="preserve"><value>Preferisci il consumo minimo</value></data>
+  <data name="NvidiaPower5" xml:space="preserve"><value>Consumo ottimale</value></data>
+  <data name="NvidiaTextureHighQuality" xml:space="preserve"><value>Alta qualità</value></data>
+  <data name="NvidiaTextureQuality" xml:space="preserve"><value>Qualità</value></data>
+  <data name="NvidiaTexturePerformance" xml:space="preserve"><value>Prestazioni</value></data>
+  <data name="NvidiaTextureHighPerformance" xml:space="preserve"><value>Prestazioni elevate</value></data>
   <data name="TabTools" xml:space="preserve">
     <value>Strumenti e risorse</value>
   </data>

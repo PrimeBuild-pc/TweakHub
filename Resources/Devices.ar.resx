@@ -30,6 +30,42 @@
   <data name="TabChecks" xml:space="preserve">
     <value>فحص التعديلات</value>
   </data>
+  <data name="NvidiaTitle" xml:space="preserve"><value>إعدادات برنامج تشغيل NVIDIA</value></data>
+  <data name="NvidiaDescription" xml:space="preserve"><value>بضعة إعدادات عامة لبرنامج تشغيل NVIDIA، وهي نفسها الموجودة في لوحة تحكم NVIDIA. اختر ما تحتاجه فقط: تنطبق على كل برنامج ليس له إعداد خاص، عند بدئه في المرة التالية. يعتمد المكسب على اللعبة وهو غير مضمون.</value></data>
+  <data name="NvidiaApplySelected" xml:space="preserve"><value>تطبيق المحدد</value></data>
+  <data name="NvidiaSelectFirst" xml:space="preserve"><value>حدّد إعدادًا واحدًا على الأقل أولًا.</value></data>
+  <data name="NvidiaNow" xml:space="preserve"><value>الحالي: {0}</value></data>
+  <data name="NvidiaSuggested" xml:space="preserve"><value>المقترح: {0}</value></data>
+  <data name="NvidiaAlreadySet" xml:space="preserve"><value>مضبوط بالفعل على القيمة المقترحة.</value></data>
+  <data name="NvidiaDriverDefault" xml:space="preserve"><value>{0} (الافتراضي لبرنامج التشغيل)</value></data>
+  <data name="NvidiaDriverDecides" xml:space="preserve"><value>برنامج التشغيل يقرر</value></data>
+  <data name="NvidiaApplicationDecides" xml:space="preserve"><value>التطبيق يقرر</value></data>
+  <data name="NvidiaUnlimited" xml:space="preserve"><value>بلا حد</value></data>
+  <data name="NvidiaUnsupported" xml:space="preserve"><value>غير متوفر في إصدار برنامج التشغيل هذا.</value></data>
+  <data name="NvidiaUnavailable" xml:space="preserve"><value>غير متوفر: برنامج تشغيل NVIDIA غير مثبت أو لا يستجيب.</value></data>
+  <data name="NvidiaNeedsAdministrator" xml:space="preserve"><value>يطلب برنامج تشغيل NVIDIA صلاحيات المسؤول لهذا التغيير. ابدأ TweakHub كمسؤول وحاول مرة أخرى.</value></data>
+  <data name="NvidiaError" xml:space="preserve"><value>أعاد برنامج تشغيل NVIDIA خطأ ({0}).</value></data>
+  <data name="NvidiaVerifyFailed" xml:space="preserve"><value>لم يحتفظ برنامج التشغيل بالقيمة الجديدة. القيمة السابقة محفوظة ولا يزال من الممكن استعادتها.</value></data>
+  <data name="NvidiaApplyConfirm" xml:space="preserve"><value>هل تريد تغيير هذه الإعدادات العامة لبرنامج التشغيل؟ تُحفظ القيم الحالية أولًا.</value></data>
+  <data name="NvidiaRestoreConfirm" xml:space="preserve"><value>هل تريد استعادة القيمة التي كانت قبل أن يغيّرها TweakHub؟</value></data>
+  <data name="NvidiaShaderCacheName" xml:space="preserve"><value>حجم ذاكرة التظليل المؤقتة</value></data>
+  <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>يتيح لبرنامج التشغيل الاحتفاظ بكل برامج التظليل المترجمة، فتعيد الألعاب ترجمة عدد أقل منها، وهي عملية قد تسبب تقطعًا. التكلفة: مساحة أكبر على القرص.</value></data>
+  <data name="NvidiaPowerModeName" xml:space="preserve"><value>وضع إدارة الطاقة</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>يبقي ترددات بطاقة الرسومات مرتفعة أثناء استخدام برنامج لها بدلًا من خفضها مع الحمل الخفيف. قد يفيد عندما ينخفض معدل الإطارات مع انخفاض الترددات. التكلفة: طاقة وحرارة وضجيج أكثر؛ تجنبه عند العمل على البطارية.</value></data>
+  <data name="NvidiaPreRenderedName" xml:space="preserve"><value>الحد الأقصى للإطارات المعدّة مسبقًا</value></data>
+  <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>يعدّ المعالج إطارًا واحدًا فقط مقدمًا، لتقليل تأخر الإدخال عندما تكون بطاقة الرسومات هي الحد. تقرر ألعاب DirectX 12 وVulkan بنفسها. التكلفة: قد ينخفض معدل الإطارات أو يصبح أقل انتظامًا.</value></data>
+  <data name="NvidiaTextureQualityName" xml:space="preserve"><value>جودة ترشيح المواد</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>يستخدم أسرع ترشيح للمواد. المكسب صغير ولا يُحتسب إلا عندما تكون بطاقة الرسومات هي الحد. التكلفة: قد تتلألأ المواد المرئية بزاوية أو تبدو أقل حدة.</value></data>
+  <data name="NvidiaPower0" xml:space="preserve"><value>متكيف</value></data>
+  <data name="NvidiaPower1" xml:space="preserve"><value>تفضيل الأداء الأقصى</value></data>
+  <data name="NvidiaPower2" xml:space="preserve"><value>يتحكم به برنامج التشغيل</value></data>
+  <data name="NvidiaPower3" xml:space="preserve"><value>تفضيل الأداء المتسق</value></data>
+  <data name="NvidiaPower4" xml:space="preserve"><value>تفضيل الحد الأدنى من الطاقة</value></data>
+  <data name="NvidiaPower5" xml:space="preserve"><value>الطاقة المثلى</value></data>
+  <data name="NvidiaTextureHighQuality" xml:space="preserve"><value>جودة عالية</value></data>
+  <data name="NvidiaTextureQuality" xml:space="preserve"><value>الجودة</value></data>
+  <data name="NvidiaTexturePerformance" xml:space="preserve"><value>الأداء</value></data>
+  <data name="NvidiaTextureHighPerformance" xml:space="preserve"><value>أداء عالٍ</value></data>
   <data name="TabTools" xml:space="preserve">
     <value>الأدوات والموارد</value>
   </data>

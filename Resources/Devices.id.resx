@@ -30,6 +30,42 @@
   <data name="TabChecks" xml:space="preserve">
     <value>Periksa tweak</value>
   </data>
+  <data name="NvidiaTitle" xml:space="preserve"><value>Pengaturan driver NVIDIA</value></data>
+  <data name="NvidiaDescription" xml:space="preserve"><value>Beberapa pengaturan global driver NVIDIA, sama seperti di Panel Kontrol NVIDIA. Pilih hanya yang Anda perlukan: berlaku untuk setiap program tanpa pengaturan sendiri, saat dimulai berikutnya. Peningkatannya bergantung pada game dan tidak dijamin.</value></data>
+  <data name="NvidiaApplySelected" xml:space="preserve"><value>Terapkan yang dipilih</value></data>
+  <data name="NvidiaSelectFirst" xml:space="preserve"><value>Pilih setidaknya satu pengaturan terlebih dahulu.</value></data>
+  <data name="NvidiaNow" xml:space="preserve"><value>Saat ini: {0}</value></data>
+  <data name="NvidiaSuggested" xml:space="preserve"><value>Disarankan: {0}</value></data>
+  <data name="NvidiaAlreadySet" xml:space="preserve"><value>Sudah diatur ke nilai yang disarankan.</value></data>
+  <data name="NvidiaDriverDefault" xml:space="preserve"><value>{0} (default driver)</value></data>
+  <data name="NvidiaDriverDecides" xml:space="preserve"><value>driver yang menentukan</value></data>
+  <data name="NvidiaApplicationDecides" xml:space="preserve"><value>aplikasi yang menentukan</value></data>
+  <data name="NvidiaUnlimited" xml:space="preserve"><value>tanpa batas</value></data>
+  <data name="NvidiaUnsupported" xml:space="preserve"><value>Tidak tersedia di versi driver ini.</value></data>
+  <data name="NvidiaUnavailable" xml:space="preserve"><value>Tidak tersedia: driver NVIDIA tidak terpasang atau tidak merespons.</value></data>
+  <data name="NvidiaNeedsAdministrator" xml:space="preserve"><value>Driver NVIDIA meminta hak administrator untuk perubahan ini. Jalankan TweakHub sebagai administrator lalu coba lagi.</value></data>
+  <data name="NvidiaError" xml:space="preserve"><value>Driver NVIDIA mengembalikan kesalahan ({0}).</value></data>
+  <data name="NvidiaVerifyFailed" xml:space="preserve"><value>Driver tidak mempertahankan nilai baru. Nilai sebelumnya tersimpan dan masih dapat dipulihkan.</value></data>
+  <data name="NvidiaApplyConfirm" xml:space="preserve"><value>Ubah pengaturan global driver ini? Nilai saat ini disimpan terlebih dahulu.</value></data>
+  <data name="NvidiaRestoreConfirm" xml:space="preserve"><value>Kembalikan nilai sebelum diubah oleh TweakHub?</value></data>
+  <data name="NvidiaShaderCacheName" xml:space="preserve"><value>Ukuran cache shader</value></data>
+  <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>Membuat driver menyimpan semua shader yang dikompilasi, sehingga game lebih jarang mengompilasi ulang. Kompilasi saat bermain dapat menyebabkan tersendat. Biaya: ruang disk lebih banyak.</value></data>
+  <data name="NvidiaPowerModeName" xml:space="preserve"><value>Mode manajemen daya</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Menjaga clock kartu grafis tetap tinggi saat dipakai program, alih-alih menurunkannya pada beban ringan. Dapat membantu jika frame rate turun karena clock turun. Biaya: daya, panas, dan kebisingan lebih besar; hindari saat memakai baterai.</value></data>
+  <data name="NvidiaPreRenderedName" xml:space="preserve"><value>Jumlah maksimum frame pra-render</value></data>
+  <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>Prosesor hanya menyiapkan satu frame di muka, sehingga jeda input berkurang saat kartu grafis menjadi batasnya. Game DirectX 12 dan Vulkan menentukan sendiri. Biaya: frame rate bisa turun atau kurang stabil.</value></data>
+  <data name="NvidiaTextureQualityName" xml:space="preserve"><value>Kualitas pemfilteran tekstur</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>Memakai pemfilteran tekstur tercepat. Peningkatannya kecil dan hanya berarti saat kartu grafis menjadi batasnya. Biaya: tekstur yang dilihat menyudut dapat berkedip atau kurang tajam.</value></data>
+  <data name="NvidiaPower0" xml:space="preserve"><value>Adaptif</value></data>
+  <data name="NvidiaPower1" xml:space="preserve"><value>Utamakan performa maksimum</value></data>
+  <data name="NvidiaPower2" xml:space="preserve"><value>Dikendalikan driver</value></data>
+  <data name="NvidiaPower3" xml:space="preserve"><value>Utamakan performa konsisten</value></data>
+  <data name="NvidiaPower4" xml:space="preserve"><value>Utamakan daya minimum</value></data>
+  <data name="NvidiaPower5" xml:space="preserve"><value>Daya optimal</value></data>
+  <data name="NvidiaTextureHighQuality" xml:space="preserve"><value>Kualitas tinggi</value></data>
+  <data name="NvidiaTextureQuality" xml:space="preserve"><value>Kualitas</value></data>
+  <data name="NvidiaTexturePerformance" xml:space="preserve"><value>Performa</value></data>
+  <data name="NvidiaTextureHighPerformance" xml:space="preserve"><value>Performa tinggi</value></data>
   <data name="TabTools" xml:space="preserve">
     <value>Alat dan sumber daya</value>
   </data>

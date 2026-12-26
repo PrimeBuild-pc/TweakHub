@@ -30,6 +30,42 @@
   <data name="TabChecks" xml:space="preserve">
     <value>Finomhangolás-ellenőrzés</value>
   </data>
+  <data name="NvidiaTitle" xml:space="preserve"><value>NVIDIA illesztőprogram beállításai</value></data>
+  <data name="NvidiaDescription" xml:space="preserve"><value>Az NVIDIA illesztőprogram néhány globális beállítása, ugyanazok, mint az NVIDIA Vezérlőpultban. Csak azt válassza, amire szüksége van: minden saját beállítás nélküli programra érvényesek, a következő indításuktól. A nyereség a játéktól függ, és nem garantált.</value></data>
+  <data name="NvidiaApplySelected" xml:space="preserve"><value>Kijelöltek alkalmazása</value></data>
+  <data name="NvidiaSelectFirst" xml:space="preserve"><value>Először jelöljön ki legalább egy beállítást.</value></data>
+  <data name="NvidiaNow" xml:space="preserve"><value>Jelenleg: {0}</value></data>
+  <data name="NvidiaSuggested" xml:space="preserve"><value>Javasolt: {0}</value></data>
+  <data name="NvidiaAlreadySet" xml:space="preserve"><value>Már a javasolt értékre van állítva.</value></data>
+  <data name="NvidiaDriverDefault" xml:space="preserve"><value>{0} (az illesztőprogram alapértéke)</value></data>
+  <data name="NvidiaDriverDecides" xml:space="preserve"><value>az illesztőprogram dönt</value></data>
+  <data name="NvidiaApplicationDecides" xml:space="preserve"><value>az alkalmazás dönt</value></data>
+  <data name="NvidiaUnlimited" xml:space="preserve"><value>korlátlan</value></data>
+  <data name="NvidiaUnsupported" xml:space="preserve"><value>Ebben az illesztőprogram-verzióban nem érhető el.</value></data>
+  <data name="NvidiaUnavailable" xml:space="preserve"><value>Nem érhető el: az NVIDIA illesztőprogram nincs telepítve vagy nem válaszol.</value></data>
+  <data name="NvidiaNeedsAdministrator" xml:space="preserve"><value>Az NVIDIA illesztőprogram rendszergazdai jogot kér ehhez a módosításhoz. Indítsa a TweakHubot rendszergazdaként, és próbálja újra.</value></data>
+  <data name="NvidiaError" xml:space="preserve"><value>Az NVIDIA illesztőprogram hibát adott vissza ({0}).</value></data>
+  <data name="NvidiaVerifyFailed" xml:space="preserve"><value>Az illesztőprogram nem tartotta meg az új értéket. Az előző mentve van, és továbbra is visszaállítható.</value></data>
+  <data name="NvidiaApplyConfirm" xml:space="preserve"><value>Módosítja ezeket a globális illesztőprogram-beállításokat? A jelenlegi értékek előbb mentésre kerülnek.</value></data>
+  <data name="NvidiaRestoreConfirm" xml:space="preserve"><value>Visszaállítja a TweakHub módosítása előtti értéket?</value></data>
+  <data name="NvidiaShaderCacheName" xml:space="preserve"><value>Árnyékoló-gyorsítótár mérete</value></data>
+  <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>Lehetővé teszi, hogy az illesztőprogram minden lefordított árnyékolót megtartson, így a játékok kevesebbet fordítanak újra. A játék közbeni fordítás akadozást okozhat. Ára: több lemezterület.</value></data>
+  <data name="NvidiaPowerModeName" xml:space="preserve"><value>Energiagazdálkodási mód</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Magas órajelen tartja a videokártyát, amíg egy program használja, ahelyett hogy kis terhelésnél csökkentené. Segíthet, ha a képkockaszám az órajellel együtt esik. Ára: több fogyasztás, hő és zaj; akkumulátorról kerülje.</value></data>
+  <data name="NvidiaPreRenderedName" xml:space="preserve"><value>Előre renderelt képkockák maximális száma</value></data>
+  <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>A processzor csak egy képkockát készít elő előre, így kisebb a beviteli késés, ha a videokártya a korlát. A DirectX 12 és Vulkan játékok maguk döntenek. Ára: csökkenhet a képkockaszám, vagy kevésbé lehet egyenletes.</value></data>
+  <data name="NvidiaTextureQualityName" xml:space="preserve"><value>Textúraszűrés - minőség</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>A leggyorsabb textúraszűrést használja. A nyereség kicsi, és csak akkor számít, ha a videokártya a korlát. Ára: a ferdén látott textúrák vibrálhatnak vagy kevésbé élesek.</value></data>
+  <data name="NvidiaPower0" xml:space="preserve"><value>Adaptív</value></data>
+  <data name="NvidiaPower1" xml:space="preserve"><value>Maximális teljesítmény előnyben részesítése</value></data>
+  <data name="NvidiaPower2" xml:space="preserve"><value>Illesztőprogram által vezérelt</value></data>
+  <data name="NvidiaPower3" xml:space="preserve"><value>Egyenletes teljesítmény előnyben részesítése</value></data>
+  <data name="NvidiaPower4" xml:space="preserve"><value>Minimális fogyasztás előnyben részesítése</value></data>
+  <data name="NvidiaPower5" xml:space="preserve"><value>Optimális energiafogyasztás</value></data>
+  <data name="NvidiaTextureHighQuality" xml:space="preserve"><value>Kiváló minőség</value></data>
+  <data name="NvidiaTextureQuality" xml:space="preserve"><value>Minőség</value></data>
+  <data name="NvidiaTexturePerformance" xml:space="preserve"><value>Teljesítmény</value></data>
+  <data name="NvidiaTextureHighPerformance" xml:space="preserve"><value>Nagy teljesítmény</value></data>
   <data name="TabTools" xml:space="preserve">
     <value>Eszközök és források</value>
   </data>

@@ -30,6 +30,42 @@
   <data name="TabChecks" xml:space="preserve">
     <value>Comprobación de ajustes</value>
   </data>
+  <data name="NvidiaTitle" xml:space="preserve"><value>Ajustes del controlador NVIDIA</value></data>
+  <data name="NvidiaDescription" xml:space="preserve"><value>Algunos ajustes globales del controlador NVIDIA, los mismos que encuentras en el Panel de control de NVIDIA. Elige solo lo que necesites: se aplican a todos los programas sin ajuste propio, la próxima vez que se inicien. La mejora depende del juego y no está garantizada.</value></data>
+  <data name="NvidiaApplySelected" xml:space="preserve"><value>Aplicar seleccionados</value></data>
+  <data name="NvidiaSelectFirst" xml:space="preserve"><value>Primero selecciona al menos un ajuste.</value></data>
+  <data name="NvidiaNow" xml:space="preserve"><value>Ahora: {0}</value></data>
+  <data name="NvidiaSuggested" xml:space="preserve"><value>Sugerido: {0}</value></data>
+  <data name="NvidiaAlreadySet" xml:space="preserve"><value>Ya tiene el valor sugerido.</value></data>
+  <data name="NvidiaDriverDefault" xml:space="preserve"><value>{0} (predeterminado del controlador)</value></data>
+  <data name="NvidiaDriverDecides" xml:space="preserve"><value>decide el controlador</value></data>
+  <data name="NvidiaApplicationDecides" xml:space="preserve"><value>decide la aplicación</value></data>
+  <data name="NvidiaUnlimited" xml:space="preserve"><value>sin límite</value></data>
+  <data name="NvidiaUnsupported" xml:space="preserve"><value>No disponible en esta versión del controlador.</value></data>
+  <data name="NvidiaUnavailable" xml:space="preserve"><value>No disponible: el controlador NVIDIA no está instalado o no responde.</value></data>
+  <data name="NvidiaNeedsAdministrator" xml:space="preserve"><value>El controlador NVIDIA pide derechos de administrador para este cambio. Inicia TweakHub como administrador e inténtalo de nuevo.</value></data>
+  <data name="NvidiaError" xml:space="preserve"><value>El controlador NVIDIA ha devuelto un error ({0}).</value></data>
+  <data name="NvidiaVerifyFailed" xml:space="preserve"><value>El controlador no ha conservado el nuevo valor. El anterior está guardado y aún se puede restaurar.</value></data>
+  <data name="NvidiaApplyConfirm" xml:space="preserve"><value>¿Cambiar estos ajustes globales del controlador? Antes se guardan los valores actuales.</value></data>
+  <data name="NvidiaRestoreConfirm" xml:space="preserve"><value>¿Recuperar el valor que había antes de que TweakHub lo cambiara?</value></data>
+  <data name="NvidiaShaderCacheName" xml:space="preserve"><value>Tamaño de caché del sombreador</value></data>
+  <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>Permite que el controlador conserve todos los sombreadores compilados, así los juegos vuelven a compilar menos. Compilar durante la partida puede causar tirones. Coste: más espacio en disco.</value></data>
+  <data name="NvidiaPowerModeName" xml:space="preserve"><value>Modo de control de energía</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Mantiene altas las frecuencias de la tarjeta gráfica mientras un programa la usa, en lugar de bajarlas con poca carga. Puede ayudar si los fotogramas caen porque bajan las frecuencias. Coste: más consumo, calor y ruido; evítalo con batería.</value></data>
+  <data name="NvidiaPreRenderedName" xml:space="preserve"><value>Máximo de fotogramas renderizados previamente</value></data>
+  <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>El procesador prepara solo un fotograma por adelantado, para reducir el retraso de los controles cuando el límite es la tarjeta gráfica. Los juegos de DirectX 12 y Vulkan deciden por sí mismos. Coste: puede bajar los fotogramas por segundo o hacerlos menos regulares.</value></data>
+  <data name="NvidiaTextureQualityName" xml:space="preserve"><value>Filtrado de texturas - Calidad</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>Usa el filtrado de texturas más rápido. La mejora es pequeña y solo cuenta cuando el límite es la tarjeta gráfica. Coste: las texturas vistas en ángulo pueden parpadear o verse menos nítidas.</value></data>
+  <data name="NvidiaPower0" xml:space="preserve"><value>Adaptable</value></data>
+  <data name="NvidiaPower1" xml:space="preserve"><value>Preferir rendimiento máximo</value></data>
+  <data name="NvidiaPower2" xml:space="preserve"><value>Controlado por el controlador</value></data>
+  <data name="NvidiaPower3" xml:space="preserve"><value>Preferir rendimiento constante</value></data>
+  <data name="NvidiaPower4" xml:space="preserve"><value>Preferir consumo mínimo</value></data>
+  <data name="NvidiaPower5" xml:space="preserve"><value>Energía óptima</value></data>
+  <data name="NvidiaTextureHighQuality" xml:space="preserve"><value>Alta calidad</value></data>
+  <data name="NvidiaTextureQuality" xml:space="preserve"><value>Calidad</value></data>
+  <data name="NvidiaTexturePerformance" xml:space="preserve"><value>Rendimiento</value></data>
+  <data name="NvidiaTextureHighPerformance" xml:space="preserve"><value>Alto rendimiento</value></data>
   <data name="TabTools" xml:space="preserve">
     <value>Herramientas y recursos</value>
   </data>
