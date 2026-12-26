@@ -157,6 +157,19 @@ public class PlaybookStepTypesTests
     }
 
     [Test]
+    public void CapturedTweakChecksAreAlwaysAValidPlaybook()
+    {
+        // One step that cannot be validated makes the whole captured playbook impossible to preview or import.
+        var steps = PlaybookService.TweakCheckSteps(TweakCheckService.Evaluate(_ => null, new Dictionary<string, string>(), "Normal")
+            .Concat(TweakCheckService.EvaluateSelectable([], [], []))).ToList();
+        Assert.Multiple(() =>
+        {
+            foreach (var step in steps) Assert.That(() => PlaybookService.ValidateStepData(step), Throws.Nothing, step.ReferenceId);
+            Assert.That(steps.Select(step => step.ReferenceId), Is.EqualTo(TweakCheckService.Ids));
+        });
+    }
+
+    [Test]
     public void DisabledDiagnosticsAndEventLoggingAreDetectedWithoutOfferingRepair()
     {
         var checks = TweakCheckService.Evaluate(name => name.Key.EndsWith(@"\DPS") && name.Value == "Start" ? 4
