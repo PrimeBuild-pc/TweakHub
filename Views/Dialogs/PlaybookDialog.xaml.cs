@@ -107,7 +107,7 @@ public partial class PlaybookDialog : Window
     private static List<AddChoice> TweakChoices()
     {
         if (TweakService.Instance.TweakCategories.Count == 0) TweakService.Instance.LoadTweaks();
-        return TweakService.Instance.TweakCategories.SelectMany(category => category.Tweaks)
+        return TweakService.Instance.TweakCategories.SelectMany(category => category.Tweaks).Where(tweak => !tweak.LowersSecurity)
             .Select(tweak => new AddChoice(tweak.Name, $"builtin:{tweak.Id}", string.Empty))
             .Concat(UserDataService.Instance.LoadCustomTweaks().Select(tweak => new AddChoice(tweak.Name, $"custom:{tweak.Id}", string.Empty)))
             .OrderBy(choice => choice.Name).ToList();

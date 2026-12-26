@@ -87,6 +87,7 @@ namespace TweakHub.Views
             {
                 LoadCustomTweaks();
                 LoadFavoriteTweaks();
+                RefreshCfgPrograms(); // Tweak check can hand a program back to Windows.
                 await _tweakService.RefreshTweakStatesAsync();
                 NotifyMainWindowBadgeUpdate();
                 return;
@@ -154,6 +155,47 @@ namespace TweakHub.Views
             TweakCategoriesControl.ItemsSource = categories;
             RiskFilterCount.Text = filter == "All" ? string.Empty
                 : L.Format("Tweaks:RiskFilterCount", categories.Sum(category => category.Tweaks.Count));
+            CfgCard.Visibility = filter is "All" or "Danger" ? Visibility.Visible : Visibility.Collapsed;
+            RefreshCfgPrograms();
+        }
+
+        private void RefreshCfgPrograms() => CfgProgramsList.ItemsSource = SecurityTweaks.CfgPrograms();
+
+        private async void CfgChoose_Click(object sender, RoutedEventArgs e)
+        {
+            var owner = Window.GetWindow(this);
+            var title = L.Get("Tweaks:CfgOffName");
+            var dialog = new OpenFileDialog { Filter = L.Get("Tweaks:CfgFileFilter") };
+            if (dialog.ShowDialog(owner) != true) return;
+            if (SecurityTweaks.CfgProgram(dialog.FileName, System.IO.File.Exists) is not { } program)
+            {
+                await AppDialog.ShowErrorAsync(owner, title, L.Get("Tweaks:CfgWindowsProgram"));
+                return;
+            }
+            if (!await AppDialog.ConfirmAsync(owner, title, L.Format("Tweaks:CfgConfirm", program) + "\n\n" + L.Get("Tweaks:LowerSecurityConfirm"),
+                    L.Get("Tweaks:LowerSecurityApply"), L.Get("Tweaks:Cancel"), DialogKind.Warning)) return;
+            await ChangeCfgAsync(() => SecurityTweaks.TurnCfgOffAsync(program));
+        }
+
+        private async void CfgRestore_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is Button { DataContext: string program }) await ChangeCfgAsync(() => SecurityTweaks.RestoreCfgAsync(program));
+        }
+
+        private async Task ChangeCfgAsync(Func<Task<string?>> change)
+        {
+            CfgCard.IsEnabled = false;
+            try
+            {
+                if (await change() is { } error) await AppDialog.ShowErrorAsync(Window.GetWindow(this), L.Get("Tweaks:CfgOffName"), error);
+            }
+            catch (Exception ex) { await AppDialog.ShowErrorAsync(Window.GetWindow(this), L.Get("Tweaks:CfgOffName"), ex.Message); }
+            finally
+            {
+                CfgCard.IsEnabled = true;
+                _tweakService.RefreshBackupState();
+                RefreshCfgPrograms();
+            }
         }
 
         internal static List<TweakCategory> FilterByRisk(IEnumerable<TweakCategory> categories, string filter) => categories
@@ -542,11 +584,19 @@ namespace TweakHub.Views
                 return;
             }
 
+            var lowersSecurity = targetState && tweak.LowersSecurity;
+            if (lowersSecurity && !await AppDialog.ConfirmAsync(Window.GetWindow(this), tweak.Name, SecurityTweaks.Confirmation(tweak),
+                    L.Get("Tweaks:LowerSecurityApply"), L.Get("Tweaks:Cancel"), DialogKind.Warning))
+            {
+                RevertToggle(toggle, tweak, false);
+                return;
+            }
+
             toggle.IsEnabled = false;
             tweak.OperationState = TweakOperationState.Applying;
             try
             {
-                var error = await _tweakService.ApplyTweakWithDetailsAsync(tweak, targetState);
+                var error = await _tweakService.ApplyTweakWithDetailsAsync(tweak, targetState, securityConfirmed: lowersSecurity);
                 if (error is null)
                 {
                     tweak.OperationState = TweakOperationState.Idle;

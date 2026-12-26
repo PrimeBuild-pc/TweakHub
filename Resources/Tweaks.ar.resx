@@ -875,6 +875,35 @@
   <data name="RiskCautionHint" xml:space="preserve">
     <value>قد يعطّل ميزات أو حمايات في Windows: طبّقه فقط إن كنت تعلم أنك بحاجة إليه.</value>
   </data>
+  <data name="RiskDanger" xml:space="preserve"><value>يقلل الأمان</value></data>
+  <data name="RiskDangerHint" xml:space="preserve"><value>يوقف إحدى حمايات Windows. لا تطبقه الإعدادات المسبقة ولا أدلة التشغيل ولا الإجراءات الجماعية أبدًا: أنت وحدك من يمكنه تشغيله، واحدًا تلو الآخر.</value></data>
+  <data name="LowerSecurityName" xml:space="preserve"><value>تقليل الأمان (على مسؤوليتك)</value></data>
+  <data name="LowerSecurityDescription" xml:space="preserve"><value>يوقف كل من هذه العناصر إحدى حمايات Windows مقابل مكسب محتمل في السرعة أو التوافق. وهي متوقفة افتراضيًا ولا يستخدمها أي إعداد مسبق. إذا لم تكن متأكدًا، فاتركها متوقفة.</value></data>
+  <data name="LowerSecurityConfirm" xml:space="preserve"><value>الفائدة غير مضمونة: قِس قبل التغيير وبعده. يحفظ TweakHub القيمة الحالية أولًا، ويمكنك استعادتها من هنا.</value></data>
+  <data name="LowerSecurityAntiCheat" xml:space="preserve"><value>ترفض بعض أنظمة مكافحة الغش تشغيل اللعبة عندما تكون هذه الحماية متوقفة.</value></data>
+  <data name="LowerSecurityApply" xml:space="preserve"><value>تقليل الأمان</value></data>
+  <data name="LowerSecurityOnlyByHand" xml:space="preserve"><value>يقلل هذا التعديل الأمان، لذا لا يمكن تشغيله إلا يدويًا من «تعديلات السجل».</value></data>
+  <data name="LowerSecurityUefiLock" xml:space="preserve"><value>هذه الحماية مقفلة في البرنامج الثابت للكمبيوتر (قفل UEFI)، لذا لن يكون لتغيير السجل أي أثر. تتطلب إزالة القفل إجراء Microsoft الخاص، مع وجود شخص أمام الكمبيوتر.</value></data>
+  <data name="LowerSecurityPolicy" xml:space="preserve"><value>يفرض نهج على هذا الكمبيوتر أو لدى مؤسستك هذه الحماية وسيعيد تشغيلها.</value></data>
+  <data name="MemoryIntegrityOffName" xml:space="preserve"><value>إيقاف تكامل الذاكرة</value></data>
+  <data name="MemoryIntegrityOffDescription" xml:space="preserve"><value>يوقف تكامل الذاكرة (HVCI)، وهو الفحص الذي لا يسمح إلا للتعليمات البرمجية المتحقق منها بالعمل في نواة Windows. قد يكلف بعض الأداء في الألعاب، خصوصًا على المعالجات الأقدم، ويحظر بعض برامج التشغيل القديمة.</value></data>
+  <data name="MemoryIntegrityOffLost" xml:space="preserve"><value>ما تخسره: يستطيع برنامج ضار بصلاحيات المسؤول تشغيل تعليماته البرمجية داخل نواة Windows بسهولة أكبر، مثلًا عبر برنامج تشغيل به ثغرة.</value></data>
+  <data name="VbsOffName" xml:space="preserve"><value>إيقاف الأمان المستند إلى المحاكاة الافتراضية (VBS)</value></data>
+  <data name="VbsOffDescription" xml:space="preserve"><value>يمنع Windows من بدء الأمان المستند إلى المحاكاة الافتراضية عند الإقلاع. لا تزال ميزات أخرى مثل Credential Guard أو Hyper-V قادرة على بدئه. تعرض صفحة الأمان ما يعمل فعلًا بعد إعادة التشغيل.</value></data>
+  <data name="VbsOffLost" xml:space="preserve"><value>ما تخسره: المنطقة المعزولة التي تحمي أسرار تسجيل الدخول وفحوص النواة من برنامج ضار يتحكم في Windows بالفعل. لا يمكن لتكامل الذاكرة أن يعمل من دونها.</value></data>
+  <data name="VbsMemoryIntegrityFirst" xml:space="preserve"><value>أوقف تكامل الذاكرة أولًا: ما دام مشغّلًا فهو يبدأ VBS من تلقاء نفسه.</value></data>
+  <data name="CpuMitigationsOffName" xml:space="preserve"><value>إيقاف إجراءات تخفيف مخاطر المعالج (Spectre، Meltdown)</value></data>
+  <data name="CpuMitigationsOffDescription" xml:space="preserve"><value>يوقف حمايات Windows من ثغرات المعالج Spectre v2 وMeltdown وSpeculative Store Bypass. تصلح المعالجات الحديثة جزءًا منها في العتاد، لذا يكون المكسب فيها قريبًا من الصفر غالبًا.</value></data>
+  <data name="CpuMitigationsOffLost" xml:space="preserve"><value>ما تخسره: قد يتمكن برنامج، أو صفحة ويب في بعض الحالات، من قراءة بيانات برامج أخرى أو بيانات Windows، ومنها كلمات المرور.</value></data>
+  <data name="SmbSigningOptionalName" xml:space="preserve"><value>عدم اشتراط توقيع SMB للمجلدات المشتركة</value></data>
+  <data name="SmbSigningOptionalDescription" xml:space="preserve"><value>يتيح لهذا الكمبيوتر الاتصال بالمجلدات المشتركة وأجهزة NAS التي لا توقّع حركة بياناتها، وقد يسرّع النسخ الكبير. ينطبق على الاتصالات التي يفتحها هذا الكمبيوتر؛ ولا يزال بإمكان الجهاز الآخر طلب التوقيع. قد يعيد نهج المؤسسة فرض هذا الشرط.</value></data>
+  <data name="SmbSigningOptionalLost" xml:space="preserve"><value>ما تخسره: يصبح أسهل على شخص في الشبكة نفسها تعديل الملفات أثناء نقلها أو انتحال صفة الخادم.</value></data>
+  <data name="CfgOffName" xml:space="preserve"><value>إيقاف Control Flow Guard لبرنامج واحد</value></data>
+  <data name="CfgOffDescription" xml:space="preserve"><value>لبرنامج تختاره فقط، مثل لعبة متقطعة ربطت مشكلتها بهذه الحماية. يسري التغيير عند بدء البرنامج في المرة التالية. يطبقه Windows حسب اسم الملف، لذا يشمل كل البرامج التي تحمل الاسم نفسه.</value></data>
+  <data name="CfgChoose" xml:space="preserve"><value>اختيار برنامج…</value></data>
+  <data name="CfgFileFilter" xml:space="preserve"><value>البرامج (*.exe)|*.exe</value></data>
+  <data name="CfgConfirm" xml:space="preserve"><value>هل تريد إيقاف Control Flow Guard لـ {0}؟ ما تخسره: يصبح استغلال أي ثغرة في هذا البرنامج أسهل. تجنب ذلك للمتصفحات وللبرامج التي تفتح ملفات من الإنترنت. قد ترفضه بعض أنظمة مكافحة الغش.</value></data>
+  <data name="CfgWindowsProgram" xml:space="preserve"><value>هذا الملف جزء من Windows أو يحمل اسم أحد برامج Windows. إيقاف الحماية سيضعف Windows نفسه، لذا لم يتغير شيء.</value></data>
   <data name="RiskLabel" xml:space="preserve">
     <value>مستوى الخطورة</value>
   </data>

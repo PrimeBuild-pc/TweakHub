@@ -875,6 +875,35 @@ Su Home puoi comunque sospendere gli aggiornamenti fino a 5 settimane da Imposta
   <data name="RiskCautionHint" xml:space="preserve">
     <value>Può disattivare funzioni o protezioni di Windows: applicalo solo se sai che ti serve.</value>
   </data>
+  <data name="RiskDanger" xml:space="preserve"><value>Riduce la sicurezza</value></data>
+  <data name="RiskDangerHint" xml:space="preserve"><value>Disattiva una protezione di Windows. Preset, playbook e azioni di gruppo non la applicano mai: puoi attivarla solo tu, una alla volta.</value></data>
+  <data name="LowerSecurityName" xml:space="preserve"><value>Riduci la sicurezza (a tuo rischio)</value></data>
+  <data name="LowerSecurityDescription" xml:space="preserve"><value>Ognuna di queste voci disattiva una protezione di Windows in cambio di un possibile vantaggio in velocità o compatibilità. Sono disattivate per impostazione predefinita e nessun preset le usa. Se non sei sicuro, lasciale così.</value></data>
+  <data name="LowerSecurityConfirm" xml:space="preserve"><value>Il vantaggio non è garantito: misura prima e dopo. TweakHub salva prima il valore attuale e puoi ripristinarlo da qui.</value></data>
+  <data name="LowerSecurityAntiCheat" xml:space="preserve"><value>Alcuni sistemi anti-cheat non avviano il gioco se questa protezione è disattivata.</value></data>
+  <data name="LowerSecurityApply" xml:space="preserve"><value>Riduci la sicurezza</value></data>
+  <data name="LowerSecurityOnlyByHand" xml:space="preserve"><value>Questa modifica riduce la sicurezza, quindi si può attivare solo a mano nelle modifiche al registro.</value></data>
+  <data name="LowerSecurityUefiLock" xml:space="preserve"><value>Questa protezione è bloccata nel firmware del PC (blocco UEFI), quindi una modifica al registro non avrebbe effetto. Per togliere il blocco serve la procedura di Microsoft, con una persona davanti al PC.</value></data>
+  <data name="LowerSecurityPolicy" xml:space="preserve"><value>Un criterio di questo PC o della tua organizzazione richiede questa protezione e la riattiverebbe.</value></data>
+  <data name="MemoryIntegrityOffName" xml:space="preserve"><value>Disattiva l'integrità della memoria</value></data>
+  <data name="MemoryIntegrityOffDescription" xml:space="preserve"><value>Disattiva l'integrità della memoria (HVCI), il controllo che lascia eseguire nel kernel di Windows solo codice verificato. Può costare un po' di prestazioni nei giochi, soprattutto sui processori più vecchi, e blocca alcuni driver datati.</value></data>
+  <data name="MemoryIntegrityOffLost" xml:space="preserve"><value>Cosa perdi: un malware con diritti di amministratore può eseguire più facilmente il proprio codice nel kernel di Windows, per esempio tramite un driver vulnerabile.</value></data>
+  <data name="VbsOffName" xml:space="preserve"><value>Disattiva la sicurezza basata sulla virtualizzazione (VBS)</value></data>
+  <data name="VbsOffDescription" xml:space="preserve"><value>Windows non avvia più la sicurezza basata sulla virtualizzazione all'accensione. Altre funzioni, come Credential Guard o Hyper-V, possono comunque avviarla. Dopo il riavvio la pagina Sicurezza mostra cosa è davvero in esecuzione.</value></data>
+  <data name="VbsOffLost" xml:space="preserve"><value>Cosa perdi: l'area isolata che protegge i segreti di accesso e i controlli del kernel da un malware che controlla già Windows. Senza di essa l'integrità della memoria non può funzionare.</value></data>
+  <data name="VbsMemoryIntegrityFirst" xml:space="preserve"><value>Disattiva prima l'integrità della memoria: finché è attiva, avvia la VBS da sola.</value></data>
+  <data name="CpuMitigationsOffName" xml:space="preserve"><value>Disattiva le mitigazioni della CPU (Spectre, Meltdown)</value></data>
+  <data name="CpuMitigationsOffDescription" xml:space="preserve"><value>Disattiva le protezioni di Windows contro le falle dei processori Spectre v2, Meltdown e Speculative Store Bypass. I processori recenti ne correggono una parte nell'hardware, quindi lì il vantaggio è spesso quasi nullo.</value></data>
+  <data name="CpuMitigationsOffLost" xml:space="preserve"><value>Cosa perdi: un programma, o in certi casi una pagina web, potrebbe leggere dati di altri programmi o di Windows, comprese le password.</value></data>
+  <data name="SmbSigningOptionalName" xml:space="preserve"><value>Non richiedere la firma SMB per le cartelle condivise</value></data>
+  <data name="SmbSigningOptionalDescription" xml:space="preserve"><value>Permette a questo PC di collegarsi a cartelle condivise e NAS che non firmano il traffico, e può velocizzare le copie di file grandi. Vale per le connessioni aperte da questo PC; l'altro dispositivo può comunque chiedere la firma. Un criterio aziendale può riattivare l'obbligo.</value></data>
+  <data name="SmbSigningOptionalLost" xml:space="preserve"><value>Cosa perdi: chi si trova sulla stessa rete può modificare più facilmente i file in transito o fingersi il server.</value></data>
+  <data name="CfgOffName" xml:space="preserve"><value>Disattiva Control Flow Guard per un programma</value></data>
+  <data name="CfgOffDescription" xml:space="preserve"><value>Solo per un programma scelto da te, per esempio un gioco con scatti che hai collegato a questa protezione. Ha effetto al prossimo avvio del programma. Windows la applica in base al nome del file, quindi vale per tutti i programmi con lo stesso nome.</value></data>
+  <data name="CfgChoose" xml:space="preserve"><value>Scegli un programma…</value></data>
+  <data name="CfgFileFilter" xml:space="preserve"><value>Programmi (*.exe)|*.exe</value></data>
+  <data name="CfgConfirm" xml:space="preserve"><value>Disattivare Control Flow Guard per {0}? Cosa perdi: una falla in questo programma diventa più facile da sfruttare. Evitalo per i browser e per i programmi che aprono file da internet. Alcuni sistemi anti-cheat potrebbero non accettarlo.</value></data>
+  <data name="CfgWindowsProgram" xml:space="preserve"><value>Questo file fa parte di Windows o ha lo stesso nome di un programma di Windows. Disattivare la protezione indebolirebbe Windows stesso, quindi non è stato modificato nulla.</value></data>
   <data name="RiskLabel" xml:space="preserve">
     <value>Livello di rischio</value>
   </data>

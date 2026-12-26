@@ -875,6 +875,35 @@ Di Home Anda tetap dapat menjeda pembaruan hingga 5 minggu di Pengaturan &gt; Wi
   <data name="RiskCautionHint" xml:space="preserve">
     <value>Dapat menonaktifkan fitur atau perlindungan Windows: terapkan hanya jika Anda tahu memerlukannya.</value>
   </data>
+  <data name="RiskDanger" xml:space="preserve"><value>Menurunkan keamanan</value></data>
+  <data name="RiskDangerHint" xml:space="preserve"><value>Mematikan satu perlindungan Windows. Tidak pernah diterapkan oleh preset, playbook, atau tindakan massal: hanya Anda yang dapat mengaktifkannya, satu per satu.</value></data>
+  <data name="LowerSecurityName" xml:space="preserve"><value>Turunkan keamanan (risiko ditanggung sendiri)</value></data>
+  <data name="LowerSecurityDescription" xml:space="preserve"><value>Masing-masing mematikan satu perlindungan Windows demi kemungkinan peningkatan kecepatan atau kompatibilitas. Semuanya nonaktif secara default dan tidak ada preset yang memakainya. Jika ragu, biarkan nonaktif.</value></data>
+  <data name="LowerSecurityConfirm" xml:space="preserve"><value>Manfaatnya tidak dijamin: ukur sebelum dan sesudah. TweakHub menyimpan nilai saat ini lebih dulu, dan Anda dapat memulihkannya di sini.</value></data>
+  <data name="LowerSecurityAntiCheat" xml:space="preserve"><value>Beberapa sistem anti-cheat menolak memulai game saat perlindungan ini mati.</value></data>
+  <data name="LowerSecurityApply" xml:space="preserve"><value>Turunkan keamanan</value></data>
+  <data name="LowerSecurityOnlyByHand" xml:space="preserve"><value>Tweak ini menurunkan keamanan, sehingga hanya dapat diaktifkan secara manual di Tweak Registry.</value></data>
+  <data name="LowerSecurityUefiLock" xml:space="preserve"><value>Perlindungan ini dikunci di firmware PC (kunci UEFI), sehingga perubahan registry tidak akan berpengaruh. Melepas kunci memerlukan prosedur resmi Microsoft, dengan seseorang di depan PC.</value></data>
+  <data name="LowerSecurityPolicy" xml:space="preserve"><value>Kebijakan PC ini atau organisasi Anda mewajibkan perlindungan ini dan akan mengaktifkannya kembali.</value></data>
+  <data name="MemoryIntegrityOffName" xml:space="preserve"><value>Matikan integritas memori</value></data>
+  <data name="MemoryIntegrityOffDescription" xml:space="preserve"><value>Mematikan integritas memori (HVCI), pemeriksaan yang hanya mengizinkan kode terverifikasi berjalan di kernel Windows. Fitur ini bisa mengurangi sedikit performa dalam game, terutama pada prosesor lama, dan memblokir beberapa driver lama.</value></data>
+  <data name="MemoryIntegrityOffLost" xml:space="preserve"><value>Yang Anda hilangkan: malware dengan hak administrator dapat lebih mudah menjalankan kodenya sendiri di kernel Windows, misalnya lewat driver yang rentan.</value></data>
+  <data name="VbsOffName" xml:space="preserve"><value>Matikan keamanan berbasis virtualisasi (VBS)</value></data>
+  <data name="VbsOffDescription" xml:space="preserve"><value>Menghentikan Windows memulai keamanan berbasis virtualisasi saat boot. Fitur lain, seperti Credential Guard atau Hyper-V, masih dapat memulainya. Halaman Keamanan menampilkan apa yang benar-benar berjalan setelah restart.</value></data>
+  <data name="VbsOffLost" xml:space="preserve"><value>Yang Anda hilangkan: area terisolasi yang melindungi rahasia masuk dan pemeriksaan kernel dari malware yang sudah mengendalikan Windows. Integritas memori tidak dapat bekerja tanpanya.</value></data>
+  <data name="VbsMemoryIntegrityFirst" xml:space="preserve"><value>Matikan dulu integritas memori: selama aktif, fitur itu memulai VBS dengan sendirinya.</value></data>
+  <data name="CpuMitigationsOffName" xml:space="preserve"><value>Matikan mitigasi CPU (Spectre, Meltdown)</value></data>
+  <data name="CpuMitigationsOffDescription" xml:space="preserve"><value>Mematikan perlindungan Windows terhadap celah prosesor Spectre v2, Meltdown, dan Speculative Store Bypass. Prosesor baru memperbaiki sebagian di perangkat keras, sehingga peningkatannya sering mendekati nol.</value></data>
+  <data name="CpuMitigationsOffLost" xml:space="preserve"><value>Yang Anda hilangkan: sebuah program, atau dalam beberapa kasus halaman web, mungkin dapat membaca data program lain atau Windows, termasuk kata sandi.</value></data>
+  <data name="SmbSigningOptionalName" xml:space="preserve"><value>Jangan wajibkan penandatanganan SMB untuk folder bersama</value></data>
+  <data name="SmbSigningOptionalDescription" xml:space="preserve"><value>Memungkinkan PC ini terhubung ke folder bersama dan perangkat NAS yang tidak menandatangani lalu lintasnya, dan dapat mempercepat penyalinan besar. Berlaku untuk koneksi yang dibuka PC ini; perangkat lain tetap dapat meminta penandatanganan. Kebijakan organisasi dapat mengaktifkan kembali kewajiban ini.</value></data>
+  <data name="SmbSigningOptionalLost" xml:space="preserve"><value>Yang Anda hilangkan: seseorang di jaringan yang sama dapat lebih mudah mengubah file yang sedang dikirim atau menyamar sebagai server.</value></data>
+  <data name="CfgOffName" xml:space="preserve"><value>Matikan Control Flow Guard untuk satu program</value></data>
+  <data name="CfgOffDescription" xml:space="preserve"><value>Hanya untuk program yang Anda pilih, misalnya game tersendat yang sudah Anda kaitkan dengan perlindungan ini. Perubahan berlaku saat program dimulai berikutnya. Windows menerapkannya menurut nama file, sehingga mencakup semua program dengan nama sama.</value></data>
+  <data name="CfgChoose" xml:space="preserve"><value>Pilih program…</value></data>
+  <data name="CfgFileFilter" xml:space="preserve"><value>Program (*.exe)|*.exe</value></data>
+  <data name="CfgConfirm" xml:space="preserve"><value>Matikan Control Flow Guard untuk {0}? Yang Anda hilangkan: celah di program ini menjadi lebih mudah dieksploitasi. Hindari untuk browser dan program yang membuka file dari internet. Beberapa sistem anti-cheat mungkin menolaknya.</value></data>
+  <data name="CfgWindowsProgram" xml:space="preserve"><value>File ini bagian dari Windows atau bernama sama dengan program Windows. Mematikan perlindungan akan melemahkan Windows sendiri, jadi tidak ada yang diubah.</value></data>
   <data name="RiskLabel" xml:space="preserve">
     <value>Tingkat risiko</value>
   </data>

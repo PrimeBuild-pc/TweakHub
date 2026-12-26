@@ -875,6 +875,35 @@ Unter Home können Sie Updates weiterhin in Einstellungen &gt; Windows Update bi
   <data name="RiskCautionHint" xml:space="preserve">
     <value>Kann Windows-Funktionen oder Schutzmechanismen deaktivieren: nur anwenden, wenn Sie wissen, dass Sie es brauchen.</value>
   </data>
+  <data name="RiskDanger" xml:space="preserve"><value>Verringert die Sicherheit</value></data>
+  <data name="RiskDangerHint" xml:space="preserve"><value>Schaltet einen Windows-Schutz ab. Wird nie durch Voreinstellungen, Playbooks oder Sammelaktionen angewendet: Nur Sie können es einschalten, einzeln.</value></data>
+  <data name="LowerSecurityName" xml:space="preserve"><value>Sicherheit verringern (auf eigenes Risiko)</value></data>
+  <data name="LowerSecurityDescription" xml:space="preserve"><value>Jeder dieser Einträge schaltet einen Windows-Schutz ab, im Tausch gegen einen möglichen Gewinn an Geschwindigkeit oder Kompatibilität. Sie sind standardmäßig aus und keine Voreinstellung verwendet sie. Wenn Sie unsicher sind, lassen Sie sie aus.</value></data>
+  <data name="LowerSecurityConfirm" xml:space="preserve"><value>Ein Vorteil ist nicht garantiert: Messen Sie vorher und nachher. TweakHub speichert zuerst den aktuellen Wert, und Sie können ihn hier wiederherstellen.</value></data>
+  <data name="LowerSecurityAntiCheat" xml:space="preserve"><value>Manche Anti-Cheat-Systeme starten ein Spiel nicht, wenn dieser Schutz ausgeschaltet ist.</value></data>
+  <data name="LowerSecurityApply" xml:space="preserve"><value>Sicherheit verringern</value></data>
+  <data name="LowerSecurityOnlyByHand" xml:space="preserve"><value>Dieser Tweak verringert die Sicherheit und kann daher nur von Hand unter Registrierungs-Tweaks eingeschaltet werden.</value></data>
+  <data name="LowerSecurityUefiLock" xml:space="preserve"><value>Dieser Schutz ist in der Firmware des PCs gesperrt (UEFI-Sperre), eine Registrierungsänderung hätte daher keine Wirkung. Um die Sperre zu entfernen, ist Microsofts eigenes Verfahren nötig, mit einer Person am PC.</value></data>
+  <data name="LowerSecurityPolicy" xml:space="preserve"><value>Eine Richtlinie dieses PCs oder Ihrer Organisation verlangt diesen Schutz und würde ihn wieder einschalten.</value></data>
+  <data name="MemoryIntegrityOffName" xml:space="preserve"><value>Speicherintegrität ausschalten</value></data>
+  <data name="MemoryIntegrityOffDescription" xml:space="preserve"><value>Schaltet die Speicherintegrität (HVCI) aus, die Prüfung, die nur verifizierten Code im Windows-Kernel ausführen lässt. Sie kann in Spielen etwas Leistung kosten, vor allem auf älteren Prozessoren, und blockiert manche alte Treiber.</value></data>
+  <data name="MemoryIntegrityOffLost" xml:space="preserve"><value>Was Sie verlieren: Schadsoftware mit Administratorrechten kann leichter eigenen Code im Windows-Kernel ausführen, zum Beispiel über einen anfälligen Treiber.</value></data>
+  <data name="VbsOffName" xml:space="preserve"><value>Virtualisierungsbasierte Sicherheit (VBS) ausschalten</value></data>
+  <data name="VbsOffDescription" xml:space="preserve"><value>Verhindert, dass Windows die virtualisierungsbasierte Sicherheit beim Start aktiviert. Andere Funktionen wie Credential Guard oder Hyper-V können sie trotzdem starten. Die Seite Sicherheit zeigt nach einem Neustart, was tatsächlich läuft.</value></data>
+  <data name="VbsOffLost" xml:space="preserve"><value>Was Sie verlieren: den isolierten Bereich, der Anmeldegeheimnisse und Kernelprüfungen vor Schadsoftware schützt, die Windows bereits kontrolliert. Ohne ihn kann die Speicherintegrität nicht funktionieren.</value></data>
+  <data name="VbsMemoryIntegrityFirst" xml:space="preserve"><value>Schalten Sie zuerst die Speicherintegrität aus: Solange sie an ist, startet sie VBS selbst.</value></data>
+  <data name="CpuMitigationsOffName" xml:space="preserve"><value>CPU-Schutzmaßnahmen ausschalten (Spectre, Meltdown)</value></data>
+  <data name="CpuMitigationsOffDescription" xml:space="preserve"><value>Schaltet die Windows-Schutzmaßnahmen gegen die Prozessorschwachstellen Spectre v2, Meltdown und Speculative Store Bypass aus. Neuere Prozessoren beheben einen Teil davon in der Hardware, dort ist der Gewinn daher oft nahezu null.</value></data>
+  <data name="CpuMitigationsOffLost" xml:space="preserve"><value>Was Sie verlieren: Ein Programm, in manchen Fällen auch eine Webseite, kann möglicherweise Daten anderer Programme oder von Windows lesen, darunter Kennwörter.</value></data>
+  <data name="SmbSigningOptionalName" xml:space="preserve"><value>SMB-Signierung für freigegebene Ordner nicht verlangen</value></data>
+  <data name="SmbSigningOptionalDescription" xml:space="preserve"><value>Erlaubt diesem PC, sich mit freigegebenen Ordnern und NAS-Geräten zu verbinden, die ihren Datenverkehr nicht signieren, und kann große Kopiervorgänge beschleunigen. Gilt für die Verbindungen, die dieser PC aufbaut; das andere Gerät kann weiterhin eine Signierung verlangen. Eine Organisationsrichtlinie kann die Pflicht wieder einschalten.</value></data>
+  <data name="SmbSigningOptionalLost" xml:space="preserve"><value>Was Sie verlieren: Jemand im selben Netzwerk kann leichter Dateien während der Übertragung verändern oder sich als Server ausgeben.</value></data>
+  <data name="CfgOffName" xml:space="preserve"><value>Control Flow Guard für ein Programm ausschalten</value></data>
+  <data name="CfgOffDescription" xml:space="preserve"><value>Nur für ein von Ihnen gewähltes Programm, zum Beispiel ein ruckelndes Spiel, bei dem Sie diesen Schutz als Ursache erkannt haben. Die Änderung wirkt beim nächsten Start des Programms. Windows wendet sie nach Dateiname an, sie gilt also für jedes Programm mit demselben Namen.</value></data>
+  <data name="CfgChoose" xml:space="preserve"><value>Programm auswählen…</value></data>
+  <data name="CfgFileFilter" xml:space="preserve"><value>Programme (*.exe)|*.exe</value></data>
+  <data name="CfgConfirm" xml:space="preserve"><value>Control Flow Guard für {0} ausschalten? Was Sie verlieren: Eine Schwachstelle in diesem Programm lässt sich leichter ausnutzen. Vermeiden Sie dies bei Browsern und bei Programmen, die Dateien aus dem Internet öffnen. Manche Anti-Cheat-Systeme akzeptieren es möglicherweise nicht.</value></data>
+  <data name="CfgWindowsProgram" xml:space="preserve"><value>Diese Datei gehört zu Windows oder hat denselben Namen wie ein Windows-Programm. Den Schutz auszuschalten würde Windows selbst schwächen, daher wurde nichts geändert.</value></data>
   <data name="RiskLabel" xml:space="preserve">
     <value>Risikostufe</value>
   </data>

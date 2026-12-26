@@ -449,7 +449,7 @@ public sealed class PlaybookService
         // (or switch to High performance), and the step already carries every setting they touch.
         var hasPlan = steps.Count > 0;
         steps.AddRange(TweakService.Instance.TweakCategories.SelectMany(category => category.Tweaks)
-            .Where(tweak => tweak.IsEnabled && !(hasPlan && tweak.Type == TweakType.Power && tweak.Id != "disable_hibernation"))
+            .Where(tweak => tweak.IsEnabled && !tweak.LowersSecurity && !(hasPlan && tweak.Type == TweakType.Power && tweak.Id != "disable_hibernation"))
             .Select(tweak => new PlaybookStep { Type = PlaybookStepType.Tweak, ReferenceId = $"builtin:{tweak.Id}", Name = Trim(tweak.Name) }));
         steps.AddRange(UserDataService.Instance.LoadCustomTweaks().Where(IsApplied)
             .Select(tweak => new PlaybookStep { Type = PlaybookStepType.Tweak, ReferenceId = $"custom:{tweak.Id}", Name = Trim(tweak.Name) }));
@@ -727,7 +727,8 @@ public sealed class PlaybookService
     private static Dictionary<string, PerformanceTweak> BuiltInTweaks()
     {
         if (TweakService.Instance.TweakCategories.Count == 0) TweakService.Instance.LoadTweaks();
-        return TweakService.Instance.TweakCategories.SelectMany(category => category.Tweaks)
+        // Tweaks that lower security are never part of a playbook, so a shared file cannot switch protections off.
+        return TweakService.Instance.TweakCategories.SelectMany(category => category.Tweaks).Where(tweak => !tweak.LowersSecurity)
             .ToDictionary(tweak => tweak.Id, StringComparer.OrdinalIgnoreCase);
     }
 

@@ -827,6 +827,35 @@ TweakHub восстанавливает захваченное исходное 
   <data name="RiskCautionHint" xml:space="preserve">
     <value>Может отключить функции или защиту Windows: применяйте, только если это действительно нужно.</value>
   </data>
+  <data name="RiskDanger" xml:space="preserve"><value>Снижает безопасность</value></data>
+  <data name="RiskDangerHint" xml:space="preserve"><value>Отключает защиту Windows. Предустановки, сценарии и массовые действия никогда это не применяют: включить можете только вы, по одному.</value></data>
+  <data name="LowerSecurityName" xml:space="preserve"><value>Снизить безопасность (на свой риск)</value></data>
+  <data name="LowerSecurityDescription" xml:space="preserve"><value>Каждый из этих пунктов отключает защиту Windows ради возможного выигрыша в скорости или совместимости. По умолчанию они выключены, и ни одна предустановка их не использует. Если не уверены, оставьте их выключенными.</value></data>
+  <data name="LowerSecurityConfirm" xml:space="preserve"><value>Выигрыш не гарантирован: измерьте до и после. TweakHub сначала сохраняет текущее значение, и здесь его можно восстановить.</value></data>
+  <data name="LowerSecurityAntiCheat" xml:space="preserve"><value>Некоторые античит-системы не запускают игру, когда эта защита отключена.</value></data>
+  <data name="LowerSecurityApply" xml:space="preserve"><value>Снизить безопасность</value></data>
+  <data name="LowerSecurityOnlyByHand" xml:space="preserve"><value>Этот твик снижает безопасность, поэтому включить его можно только вручную в разделе «Настройки реестра».</value></data>
+  <data name="LowerSecurityUefiLock" xml:space="preserve"><value>Эта защита заблокирована в прошивке ПК (блокировка UEFI), поэтому изменение реестра не даст эффекта. Для снятия блокировки нужна процедура Microsoft и человек за компьютером.</value></data>
+  <data name="LowerSecurityPolicy" xml:space="preserve"><value>Политика этого ПК или вашей организации требует эту защиту и включит её снова.</value></data>
+  <data name="MemoryIntegrityOffName" xml:space="preserve"><value>Отключить целостность памяти</value></data>
+  <data name="MemoryIntegrityOffDescription" xml:space="preserve"><value>Отключает целостность памяти (HVCI) — проверку, позволяющую выполнять в ядре Windows только проверенный код. Она может немного снижать производительность в играх, в основном на старых процессорах, и блокирует некоторые старые драйверы.</value></data>
+  <data name="MemoryIntegrityOffLost" xml:space="preserve"><value>Что вы теряете: вредоносной программе с правами администратора будет проще выполнить собственный код в ядре Windows, например через уязвимый драйвер.</value></data>
+  <data name="VbsOffName" xml:space="preserve"><value>Отключить безопасность на основе виртуализации (VBS)</value></data>
+  <data name="VbsOffDescription" xml:space="preserve"><value>Windows не будет запускать безопасность на основе виртуализации при загрузке. Другие функции, например Credential Guard или Hyper-V, всё равно могут её запустить. Страница «Безопасность» после перезагрузки показывает, что действительно работает.</value></data>
+  <data name="VbsOffLost" xml:space="preserve"><value>Что вы теряете: изолированную область, которая защищает секреты входа и проверки ядра от вредоносной программы, уже управляющей Windows. Без неё целостность памяти не может работать.</value></data>
+  <data name="VbsMemoryIntegrityFirst" xml:space="preserve"><value>Сначала отключите целостность памяти: пока она включена, она сама запускает VBS.</value></data>
+  <data name="CpuMitigationsOffName" xml:space="preserve"><value>Отключить защиту от уязвимостей процессора (Spectre, Meltdown)</value></data>
+  <data name="CpuMitigationsOffDescription" xml:space="preserve"><value>Отключает защиту Windows от уязвимостей процессоров Spectre v2, Meltdown и Speculative Store Bypass. Новые процессоры исправляют часть из них аппаратно, поэтому там выигрыш часто близок к нулю.</value></data>
+  <data name="CpuMitigationsOffLost" xml:space="preserve"><value>Что вы теряете: программа, а в некоторых случаях и веб-страница, сможет читать данные других программ или Windows, включая пароли.</value></data>
+  <data name="SmbSigningOptionalName" xml:space="preserve"><value>Не требовать подписывание SMB для общих папок</value></data>
+  <data name="SmbSigningOptionalDescription" xml:space="preserve"><value>Позволяет этому ПК подключаться к общим папкам и устройствам NAS, которые не подписывают трафик, и может ускорить копирование больших объёмов. Действует для подключений, открываемых этим ПК; другое устройство по-прежнему может требовать подпись. Политика организации может снова включить требование.</value></data>
+  <data name="SmbSigningOptionalLost" xml:space="preserve"><value>Что вы теряете: кому-то в той же сети будет проще изменить файлы при передаче или выдать себя за сервер.</value></data>
+  <data name="CfgOffName" xml:space="preserve"><value>Отключить Control Flow Guard для одной программы</value></data>
+  <data name="CfgOffDescription" xml:space="preserve"><value>Только для выбранной вами программы, например игры с рывками, которые вы связали с этой защитой. Изменение вступит в силу при следующем запуске программы. Windows применяет его по имени файла, поэтому оно распространяется на все программы с таким же именем.</value></data>
+  <data name="CfgChoose" xml:space="preserve"><value>Выбрать программу…</value></data>
+  <data name="CfgFileFilter" xml:space="preserve"><value>Программы (*.exe)|*.exe</value></data>
+  <data name="CfgConfirm" xml:space="preserve"><value>Отключить Control Flow Guard для {0}? Что вы теряете: уязвимость в этой программе станет проще использовать. Не делайте этого для браузеров и программ, открывающих файлы из интернета. Некоторые античит-системы могут это не принять.</value></data>
+  <data name="CfgWindowsProgram" xml:space="preserve"><value>Этот файл является частью Windows или называется так же, как программа Windows. Отключение защиты ослабило бы саму Windows, поэтому ничего не изменено.</value></data>
   <data name="RiskLabel" xml:space="preserve">
     <value>Уровень риска</value>
   </data>

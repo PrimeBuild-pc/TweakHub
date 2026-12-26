@@ -72,8 +72,15 @@
                         </Grid.ColumnDefinitions>
                         <TextBlock VerticalAlignment="Center" Margin="0,0,16,0" FontSize="14" TextWrapping="Wrap">
                             <Run Text="{Binding Name, Mode=OneWay}"/><Run Text="  ·&#x00A0;"/><Hyperlink
-                                Style="{StaticResource RiskExplanationLinkStyle}" FontSize="12" ToolTip="{Binding RiskHint}"
-                                Click="RiskExplanation_Click"><Run Text="{Binding RiskText, Mode=OneWay}"/></Hyperlink>
+                                FontSize="12" ToolTip="{Binding RiskHint}" Click="RiskExplanation_Click"><Hyperlink.Style>
+                                    <Style TargetType="Hyperlink" BasedOn="{StaticResource RiskExplanationLinkStyle}">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding LowersSecurity}" Value="True">
+                                                <Setter Property="Foreground" Value="{DynamicResource DangerBrush}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Hyperlink.Style><Run Text="{Binding RiskText, Mode=OneWay}"/></Hyperlink>
                         </TextBlock>
                         <StackPanel x:Name="RowActions" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                             <TextBlock Text="&#xE814;" FontFamily="{StaticResource FluentIconFont}" FontSize="14" VerticalAlignment="Center"
@@ -386,6 +393,7 @@
                                     <ComboBoxItem Content="{loc:Loc Tweaks:RiskCosmetic}" Tag="Cosmetic"/>
                                     <ComboBoxItem Content="{loc:Loc Tweaks:RiskModerate}" Tag="Moderate"/>
                                     <ComboBoxItem Content="{loc:Loc Tweaks:RiskCaution}" Tag="Caution"/>
+                                    <ComboBoxItem Content="{loc:Loc Tweaks:RiskDanger}" Tag="Danger"/>
                                 </ComboBox>
                                 <TextBlock x:Name="RiskFilterCount" VerticalAlignment="Center" Margin="12,0,0,0" FontSize="12"
                                            Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
@@ -408,6 +416,35 @@
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                             </ItemsControl>
+                            <!-- Belongs to the "Lower security" group, which is always the last category. -->
+                            <Border x:Name="CfgCard" Style="{StaticResource TweakItemStyle}" Margin="0,-24,0,32" Visibility="Collapsed">
+                                <StackPanel>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock VerticalAlignment="Center" Margin="0,0,16,0" FontSize="14" TextWrapping="Wrap">
+                                            <Run Text="{loc:Loc Tweaks:CfgOffName}"/><Run Text="  ·&#x00A0;"/><Run FontSize="12" Text="{loc:Loc Tweaks:RiskDanger}"
+                                                Foreground="{DynamicResource DangerBrush}"/>
+                                        </TextBlock>
+                                        <Button Grid.Column="1" Content="{loc:Loc Tweaks:CfgChoose}" Click="CfgChoose_Click"
+                                                Style="{StaticResource SecondaryButtonStyle}"/>
+                                    </Grid>
+                                    <TextBlock Text="{loc:Loc Tweaks:CfgOffDescription}" Style="{StaticResource TweakDescriptionStyle}"/>
+                                    <ItemsControl x:Name="CfgProgramsList">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <DockPanel Margin="0,4,0,0">
+                                                    <Button DockPanel.Dock="Right" Content="{loc:Loc Tweaks:Restore}" Click="CfgRestore_Click"
+                                                            Style="{StaticResource SecondaryButtonStyle}"/>
+                                                    <TextBlock Text="{Binding}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                                </DockPanel>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
                         </StackPanel>
                     </ScrollViewer>
                 </TabItem>

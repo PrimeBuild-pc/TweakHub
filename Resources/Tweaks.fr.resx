@@ -875,6 +875,35 @@ Sur Famille, vous pouvez toujours suspendre les mises à jour jusqu’à 5 semai
   <data name="RiskCautionHint" xml:space="preserve">
     <value>Peut désactiver des fonctions ou protections de Windows : à appliquer seulement si vous en avez besoin.</value>
   </data>
+  <data name="RiskDanger" xml:space="preserve"><value>Réduit la sécurité</value></data>
+  <data name="RiskDangerHint" xml:space="preserve"><value>Désactive une protection de Windows. Les préréglages, les playbooks et les actions groupées ne l’appliquent jamais : vous seul pouvez l’activer, une à la fois.</value></data>
+  <data name="LowerSecurityName" xml:space="preserve"><value>Réduire la sécurité (à vos risques)</value></data>
+  <data name="LowerSecurityDescription" xml:space="preserve"><value>Chacune de ces options désactive une protection de Windows en échange d’un éventuel gain de vitesse ou de compatibilité. Elles sont désactivées par défaut et aucun préréglage ne les utilise. En cas de doute, laissez-les désactivées.</value></data>
+  <data name="LowerSecurityConfirm" xml:space="preserve"><value>Aucun gain n’est garanti : mesurez avant et après. TweakHub enregistre d’abord la valeur actuelle, et vous pouvez la restaurer ici.</value></data>
+  <data name="LowerSecurityAntiCheat" xml:space="preserve"><value>Certains systèmes anti-triche refusent de lancer un jeu quand cette protection est désactivée.</value></data>
+  <data name="LowerSecurityApply" xml:space="preserve"><value>Réduire la sécurité</value></data>
+  <data name="LowerSecurityOnlyByHand" xml:space="preserve"><value>Ce réglage réduit la sécurité : il ne peut être activé qu’à la main dans Réglages du Registre.</value></data>
+  <data name="LowerSecurityUefiLock" xml:space="preserve"><value>Cette protection est verrouillée dans le microprogramme du PC (verrou UEFI) : une modification du Registre n’aurait aucun effet. Retirer le verrou exige la procédure de Microsoft, avec une personne devant le PC.</value></data>
+  <data name="LowerSecurityPolicy" xml:space="preserve"><value>Une stratégie de ce PC ou de votre organisation impose cette protection et la réactiverait.</value></data>
+  <data name="MemoryIntegrityOffName" xml:space="preserve"><value>Désactiver l’intégrité de la mémoire</value></data>
+  <data name="MemoryIntegrityOffDescription" xml:space="preserve"><value>Désactive l’intégrité de la mémoire (HVCI), le contrôle qui ne laisse s’exécuter dans le noyau Windows que du code vérifié. Elle peut coûter un peu de performances dans les jeux, surtout sur les processeurs anciens, et bloque certains vieux pilotes.</value></data>
+  <data name="MemoryIntegrityOffLost" xml:space="preserve"><value>Ce que vous perdez : un logiciel malveillant disposant des droits d’administrateur peut plus facilement exécuter son propre code dans le noyau Windows, par exemple via un pilote vulnérable.</value></data>
+  <data name="VbsOffName" xml:space="preserve"><value>Désactiver la sécurité basée sur la virtualisation (VBS)</value></data>
+  <data name="VbsOffDescription" xml:space="preserve"><value>Empêche Windows de démarrer la sécurité basée sur la virtualisation au démarrage. D’autres fonctionnalités, comme Credential Guard ou Hyper-V, peuvent tout de même la démarrer. La page Sécurité indique ce qui s’exécute réellement après un redémarrage.</value></data>
+  <data name="VbsOffLost" xml:space="preserve"><value>Ce que vous perdez : la zone isolée qui protège les secrets de connexion et les contrôles du noyau contre un logiciel malveillant qui contrôle déjà Windows. L’intégrité de la mémoire ne peut pas fonctionner sans elle.</value></data>
+  <data name="VbsMemoryIntegrityFirst" xml:space="preserve"><value>Désactivez d’abord l’intégrité de la mémoire : tant qu’elle est activée, elle démarre elle-même VBS.</value></data>
+  <data name="CpuMitigationsOffName" xml:space="preserve"><value>Désactiver les atténuations du processeur (Spectre, Meltdown)</value></data>
+  <data name="CpuMitigationsOffDescription" xml:space="preserve"><value>Désactive les protections de Windows contre les failles de processeur Spectre v2, Meltdown et Speculative Store Bypass. Les processeurs récents en corrigent une partie au niveau matériel, où le gain est donc souvent proche de zéro.</value></data>
+  <data name="CpuMitigationsOffLost" xml:space="preserve"><value>Ce que vous perdez : un programme, voire dans certains cas une page web, peut lire des données d’autres programmes ou de Windows, y compris des mots de passe.</value></data>
+  <data name="SmbSigningOptionalName" xml:space="preserve"><value>Ne pas exiger la signature SMB pour les dossiers partagés</value></data>
+  <data name="SmbSigningOptionalDescription" xml:space="preserve"><value>Permet à ce PC de se connecter à des dossiers partagés et à des NAS qui ne signent pas leur trafic, et peut accélérer les copies volumineuses. S’applique aux connexions ouvertes par ce PC ; l’autre appareil peut toujours exiger la signature. Une stratégie d’organisation peut rétablir l’obligation.</value></data>
+  <data name="SmbSigningOptionalLost" xml:space="preserve"><value>Ce que vous perdez : une personne sur le même réseau peut plus facilement modifier des fichiers en transit ou se faire passer pour le serveur.</value></data>
+  <data name="CfgOffName" xml:space="preserve"><value>Désactiver Control Flow Guard pour un programme</value></data>
+  <data name="CfgOffDescription" xml:space="preserve"><value>Uniquement pour un programme que vous choisissez, par exemple un jeu saccadé dont vous avez relié le problème à cette protection. La modification prend effet au prochain lancement du programme. Windows l’applique d’après le nom du fichier : elle vaut donc pour tous les programmes portant le même nom.</value></data>
+  <data name="CfgChoose" xml:space="preserve"><value>Choisir un programme…</value></data>
+  <data name="CfgFileFilter" xml:space="preserve"><value>Programmes (*.exe)|*.exe</value></data>
+  <data name="CfgConfirm" xml:space="preserve"><value>Désactiver Control Flow Guard pour {0} ? Ce que vous perdez : une faille dans ce programme devient plus facile à exploiter. Évitez-le pour les navigateurs et les programmes qui ouvrent des fichiers venant d’internet. Certains systèmes anti-triche peuvent le refuser.</value></data>
+  <data name="CfgWindowsProgram" xml:space="preserve"><value>Ce fichier fait partie de Windows ou porte le même nom qu’un programme de Windows. Désactiver la protection affaiblirait Windows lui-même : rien n’a donc été modifié.</value></data>
   <data name="RiskLabel" xml:space="preserve">
     <value>Niveau de risque</value>
   </data>

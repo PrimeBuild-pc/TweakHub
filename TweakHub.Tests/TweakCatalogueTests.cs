@@ -82,7 +82,11 @@ public class TweakCatalogueTests
             "disable_automatic_driver_updates",
             "disable_animations",
             "disable_transparency",
-            "optimize_visual_effects"
+            "optimize_visual_effects",
+            SecurityTweaks.MemoryIntegrityId,
+            SecurityTweaks.VbsId,
+            SecurityTweaks.CpuMitigationsId,
+            SecurityTweaks.SmbSigningId
         }));
         Assert.That(
             tweaks.Where(tweak => new[]
@@ -171,7 +175,8 @@ public class TweakCatalogueTests
 
         Assert.That(TweakService.RecommendedWindowsUpdatePreset, Is.EqualTo(WindowsUpdatePreset.Security));
         var exceptions = new[] { "disable_sysmain", "disable_prefetch", "disable_fullscreen_optimizations", "optimize_network_for_gaming",
-            "disable_hibernation", "disable_power_throttling", "power_policy_disable_sleep", "show_explorer_extensions", "hide_explorer_history", NvidiaMemoryTweak.Id };
+            "disable_hibernation", "disable_power_throttling", "power_policy_disable_sleep", "show_explorer_extensions", "hide_explorer_history", NvidiaMemoryTweak.Id,
+            SecurityTweaks.MemoryIntegrityId, SecurityTweaks.VbsId, SecurityTweaks.CpuMitigationsId, SecurityTweaks.SmbSigningId };
         Assert.That(tweaks.Where(tweak => !exceptions.Contains(tweak.Id)),
             Has.All.Matches<TweakHub.Models.PerformanceTweak>(TweakService.IsRecommended));
         Assert.That(tweaks.Where(tweak => exceptions.Contains(tweak.Id)),

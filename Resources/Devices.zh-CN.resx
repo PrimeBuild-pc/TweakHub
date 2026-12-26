@@ -538,6 +538,8 @@
     <value>某个优化工具降低了 Windows 允许的最小处理器状态上限（通常为 100%）。该设置会卡在这个值，电源计划编辑器无法调高它，CPU 节流优化也可能失败。修复会恢复 Windows 的 100% 上限。</value>
   </data>
   <data name="CheckStatusReview" xml:space="preserve"><value>不是 Windows 默认值，可能是有意设置</value></data>
+  <data name="CheckSetByTweakHub" xml:space="preserve"><value>这是你在 TweakHub 中关闭的（注册表调整 › 降低安全性），因此是你的选择，而不是其他工具留下的损坏。“撤销”可还原之前的值。</value></data>
+  <data name="CheckItemSetByTweakHub" xml:space="preserve"><value>由你在 TweakHub 中设置</value></data>
   <data name="ChecksReviewSummary" xml:space="preserve"><value>{0} 项待查看：它们可能是有意设置的。</value></data>
   <data name="CheckItemsHint" xml:space="preserve"><value>这些值可能是你或其他程序（例如 ThreadPilot）有意设置的。仅选择要恢复为 Windows 默认值的项目。</value></data>
   <data name="CheckSelectFirst" xml:space="preserve"><value>请先至少选择一个条目。</value></data>

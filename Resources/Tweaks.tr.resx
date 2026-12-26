@@ -875,6 +875,35 @@ Home'da güncellemeleri Ayarlar &gt; Windows Update bölümünden yine 5 haftaya
   <data name="RiskCautionHint" xml:space="preserve">
     <value>Windows özelliklerini veya korumalarını devre dışı bırakabilir: yalnızca gerektiğini biliyorsanız uygulayın.</value>
   </data>
+  <data name="RiskDanger" xml:space="preserve"><value>Güvenliği azaltır</value></data>
+  <data name="RiskDangerHint" xml:space="preserve"><value>Bir Windows korumasını kapatır. Ön ayarlar, playbook'lar ve toplu işlemler bunu asla uygulamaz: yalnızca siz, teker teker açabilirsiniz.</value></data>
+  <data name="LowerSecurityName" xml:space="preserve"><value>Güvenliği azalt (riski size ait)</value></data>
+  <data name="LowerSecurityDescription" xml:space="preserve"><value>Bunların her biri, olası bir hız veya uyumluluk kazancı karşılığında bir Windows korumasını kapatır. Varsayılan olarak kapalıdırlar ve hiçbir ön ayar kullanmaz. Emin değilseniz kapalı bırakın.</value></data>
+  <data name="LowerSecurityConfirm" xml:space="preserve"><value>Kazanç garanti değildir: önce ve sonra ölçün. TweakHub önce geçerli değeri kaydeder ve buradan geri yükleyebilirsiniz.</value></data>
+  <data name="LowerSecurityAntiCheat" xml:space="preserve"><value>Bazı hile önleme sistemleri bu koruma kapalıyken oyunu başlatmaz.</value></data>
+  <data name="LowerSecurityApply" xml:space="preserve"><value>Güvenliği azalt</value></data>
+  <data name="LowerSecurityOnlyByHand" xml:space="preserve"><value>Bu ayar güvenliği azaltır, bu nedenle yalnızca Kayıt Defteri Ayarları sayfasından elle açılabilir.</value></data>
+  <data name="LowerSecurityUefiLock" xml:space="preserve"><value>Bu koruma bilgisayarın aygıt yazılımında kilitlidir (UEFI kilidi), bu yüzden kayıt defteri değişikliğinin etkisi olmaz. Kilidi kaldırmak için Microsoft'un kendi yordamı ve bilgisayarın başında biri gerekir.</value></data>
+  <data name="LowerSecurityPolicy" xml:space="preserve"><value>Bu bilgisayarın veya kuruluşunuzun bir ilkesi bu korumayı zorunlu tutuyor ve yeniden açar.</value></data>
+  <data name="MemoryIntegrityOffName" xml:space="preserve"><value>Bellek bütünlüğünü kapat</value></data>
+  <data name="MemoryIntegrityOffDescription" xml:space="preserve"><value>Windows çekirdeğinde yalnızca doğrulanmış kodun çalışmasına izin veren denetim olan bellek bütünlüğünü (HVCI) kapatır. Özellikle eski işlemcilerde oyunlarda bir miktar performansa mal olabilir ve bazı eski sürücüleri engeller.</value></data>
+  <data name="MemoryIntegrityOffLost" xml:space="preserve"><value>Kaybettiğiniz: yönetici haklarına sahip kötü amaçlı yazılım, örneğin savunmasız bir sürücü aracılığıyla kendi kodunu Windows çekirdeğinde daha kolay çalıştırabilir.</value></data>
+  <data name="VbsOffName" xml:space="preserve"><value>Sanallaştırma tabanlı güvenliği (VBS) kapat</value></data>
+  <data name="VbsOffDescription" xml:space="preserve"><value>Windows'un açılışta sanallaştırma tabanlı güvenliği başlatmasını engeller. Credential Guard veya Hyper-V gibi başka özellikler yine de başlatabilir. Güvenlik sayfası yeniden başlatmadan sonra gerçekte neyin çalıştığını gösterir.</value></data>
+  <data name="VbsOffLost" xml:space="preserve"><value>Kaybettiğiniz: oturum açma sırlarını ve çekirdek denetimlerini, Windows'u zaten denetleyen kötü amaçlı yazılımdan koruyan yalıtılmış alan. Bellek bütünlüğü onsuz çalışamaz.</value></data>
+  <data name="VbsMemoryIntegrityFirst" xml:space="preserve"><value>Önce bellek bütünlüğünü kapatın: açık olduğu sürece VBS'yi kendisi başlatır.</value></data>
+  <data name="CpuMitigationsOffName" xml:space="preserve"><value>İşlemci risk azaltma önlemlerini kapat (Spectre, Meltdown)</value></data>
+  <data name="CpuMitigationsOffDescription" xml:space="preserve"><value>Windows'un Spectre v2, Meltdown ve Speculative Store Bypass işlemci açıklarına karşı korumalarını kapatır. Yeni işlemciler bunların bir kısmını donanımda giderir, bu yüzden oralarda kazanç çoğu zaman sıfıra yakındır.</value></data>
+  <data name="CpuMitigationsOffLost" xml:space="preserve"><value>Kaybettiğiniz: bir program, bazı durumlarda bir web sayfası, parolalar dahil diğer programların veya Windows'un verilerini okuyabilir.</value></data>
+  <data name="SmbSigningOptionalName" xml:space="preserve"><value>Paylaşılan klasörler için SMB imzalamayı zorunlu tutma</value></data>
+  <data name="SmbSigningOptionalDescription" xml:space="preserve"><value>Bu bilgisayarın, trafiğini imzalamayan paylaşılan klasörlere ve NAS aygıtlarına bağlanmasını sağlar ve büyük kopyalamaları hızlandırabilir. Bu bilgisayarın açtığı bağlantılar için geçerlidir; diğer aygıt yine de imzalama isteyebilir. Kuruluş ilkesi zorunluluğu yeniden açabilir.</value></data>
+  <data name="SmbSigningOptionalLost" xml:space="preserve"><value>Kaybettiğiniz: aynı ağdaki biri aktarım sırasındaki dosyaları değiştirebilir veya sunucu gibi davranabilir; bu daha kolay hâle gelir.</value></data>
+  <data name="CfgOffName" xml:space="preserve"><value>Bir program için Control Flow Guard'ı kapat</value></data>
+  <data name="CfgOffDescription" xml:space="preserve"><value>Yalnızca sizin seçtiğiniz bir program içindir, örneğin takılmalarını bu korumayla ilişkilendirdiğiniz bir oyun. Değişiklik programın bir sonraki başlatılışında geçerli olur. Windows bunu dosya adına göre uygular, bu nedenle aynı adlı tüm programları kapsar.</value></data>
+  <data name="CfgChoose" xml:space="preserve"><value>Program seçin…</value></data>
+  <data name="CfgFileFilter" xml:space="preserve"><value>Programlar (*.exe)|*.exe</value></data>
+  <data name="CfgConfirm" xml:space="preserve"><value>{0} için Control Flow Guard kapatılsın mı? Kaybettiğiniz: bu programdaki bir açıktan yararlanmak kolaylaşır. Tarayıcılarda ve internetten gelen dosyaları açan programlarda kaçının. Bazı hile önleme sistemleri kabul etmeyebilir.</value></data>
+  <data name="CfgWindowsProgram" xml:space="preserve"><value>Bu dosya Windows'un parçası veya bir Windows programıyla aynı ada sahip. Korumayı kapatmak Windows'un kendisini zayıflatacağından hiçbir şey değiştirilmedi.</value></data>
   <data name="RiskLabel" xml:space="preserve">
     <value>Risk düzeyi</value>
   </data>

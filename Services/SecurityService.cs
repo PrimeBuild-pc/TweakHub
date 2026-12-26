@@ -111,10 +111,10 @@ public sealed class SecurityService
     {
         var result = await PowerShellService.Instance.ExecuteScriptAsync(StatusScript, timeout: TimeSpan.FromMinutes(1));
         if (!result.Success) throw new InvalidOperationException(result.Error);
-        return ParseSnapshot(result.Output, Environment.OSVersion.Version.Build);
+        return ParseSnapshot(result.Output, Environment.OSVersion.Version.Build, SecurityTweaks.MemoryIntegrityOffByTweakHub());
     }
 
-    internal static SecuritySnapshot ParseSnapshot(string json, int build = 26200)
+    internal static SecuritySnapshot ParseSnapshot(string json, int build = 26200, bool integrityOffByTweakHub = false)
     {
         using var document = JsonDocument.Parse(json);
         var root = document.RootElement;
@@ -210,7 +210,7 @@ public sealed class SecurityService
                         1 => L.Get("Security:DeviceGuardLocked"),
                         2 => L.Get("Security:DeviceGuardUnlocked"),
                         _ => Toggle(null)
-                    }))
+                    }) + (integrityOffByTweakHub ? "\n" + L.Get("Security:MemoryIntegrityOffByTweakHub") : string.Empty))
         };
         return new SecuritySnapshot(checks, defender)
         {
