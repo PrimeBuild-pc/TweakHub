@@ -159,6 +159,12 @@
   <data name="network_reset_CompletionNote" xml:space="preserve">
     <value>Khởi động lại Windows trước khi thử kết nối.</value>
   </data>
+  <data name="network_services_repair_Name" xml:space="preserve"><value>Sửa các dịch vụ mạng bị chặn</value></data>
+  <data name="network_services_repair_Description" xml:space="preserve"><value>Bật lại các dịch vụ mạng Windows đã bị công cụ khác tắt và gỡ các khóa chặn trong registry khiến Windows không quản lý được chúng. Mọi thứ khác được giữ nguyên.</value></data>
+  <data name="network_services_repair_Confirmation" xml:space="preserve"><value>TweakHub kiểm tra 16 dịch vụ mạng. Với mỗi dịch vụ bị tắt hoặc bị chặn, công cụ lưu trạng thái hiện tại, chỉ xóa các mục chặn Windows và đặt lại kiểu khởi động mặc định. Các dịch vụ đang hoạt động không bị thay đổi. Bạn có thể hoàn tác bằng «Hoàn tác việc sửa dịch vụ mạng». Sau đó hãy khởi động lại Windows.</value></data>
+  <data name="network_services_undo_Name" xml:space="preserve"><value>Hoàn tác việc sửa dịch vụ mạng</value></data>
+  <data name="network_services_undo_Description" xml:space="preserve"><value>Khôi phục kiểu khởi động và các khóa chặn registry đã được «Sửa các dịch vụ mạng bị chặn» lưu lại.</value></data>
+  <data name="network_services_undo_Confirmation" xml:space="preserve"><value>Các dịch vụ đã lưu trở về như trước khi sửa: bị tắt và bị chặn. Mạng có thể ngừng hoạt động sau khi khởi động lại. Nếu chưa lưu gì thì không có gì thay đổi.</value></data>
   <data name="windows_update_reset_Name" xml:space="preserve">
     <value>Đặt lại thành phần Windows Update</value>
   </data>

@@ -198,6 +198,8 @@
   <data name="Check_NetworkDns" xml:space="preserve">
     <value>Resolusi nama (DNS)</value>
   </data>
+  <data name="Check_NetworkServices" xml:space="preserve"><value>Layanan jaringan Windows</value></data>
+  <data name="Check_NetworkAdapters" xml:space="preserve"><value>Penyiapan adaptor jaringan</value></data>
   <data name="Check_UpdateHistory" xml:space="preserve">
     <value>Pembaruan gagal</value>
   </data>
@@ -297,6 +299,12 @@
   <data name="Find_NoNetworkDns" xml:space="preserve">
     <value>Nama uji berhasil diresolusi.</value>
   </data>
+  <data name="Find_NetworkServices" xml:space="preserve"><value>Layanan yang dibutuhkan jaringan dinonaktifkan: {0}. Tweak atau alat lain mungkin telah mematikannya.</value></data>
+  <data name="Find_NetworkServicesLocked" xml:space="preserve"><value>Windows tidak dapat mengubah pengaturan layanan jaringan ini: {0}. Alat lain telah mengunci kunci registrynya, sehingga atur ulang jaringan biasa dan Windows Update tidak dapat memperbaikinya.</value></data>
+  <data name="Find_NetworkServicesOptional" xml:space="preserve"><value>Layanan jaringan opsional dinonaktifkan: {0}. Jaringan dapat bekerja tanpanya, tetapi Wi-Fi, peta jaringan, penggunaan data, atau penangkapan paket mungkin tidak ada. Bisa jadi ini disengaja.</value></data>
+  <data name="Find_NoNetworkServices" xml:space="preserve"><value>Layanan jaringan aktif dan Windows dapat mengelolanya.</value></data>
+  <data name="Find_NetworkAdapters" xml:space="preserve"><value>Windows belum selesai menyiapkan {0} adaptor jaringan (kode 56). Ini bisa sementara: mulai ulang dulu. Jika masih ada, periksa layanan jaringan di atas, hapus program VPN atau filter jaringan lama, lalu gunakan Atur ulang jaringan di Pengaturan Windows.</value></data>
+  <data name="Find_NoNetworkAdapters" xml:space="preserve"><value>Tidak ada adaptor jaringan yang macet dalam penyiapan (kode 56).</value></data>
   <data name="Find_Services" xml:space="preserve">
     <value>Layanan yang dibutuhkan di sini dinonaktifkan: {0}. Tweak atau alat lain mungkin mematikannya.</value>
   </data>
@@ -336,6 +344,7 @@
   <data name="Undo_No" xml:space="preserve">
     <value>Tidak bisa dibatalkan</value>
   </data>
+  <data name="Undo_Saved" xml:space="preserve"><value>Dapat dibatalkan dari Skrip Otomatis</value></data>
   <data name="Open" xml:space="preserve">
     <value>Buka</value>
   </data>

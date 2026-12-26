@@ -198,6 +198,8 @@
   <data name="Check_NetworkDns" xml:space="preserve">
     <value>Résolution des noms (DNS)</value>
   </data>
+  <data name="Check_NetworkServices" xml:space="preserve"><value>Services réseau de Windows</value></data>
+  <data name="Check_NetworkAdapters" xml:space="preserve"><value>Configuration des cartes réseau</value></data>
   <data name="Check_UpdateHistory" xml:space="preserve">
     <value>Mises à jour en échec</value>
   </data>
@@ -297,6 +299,12 @@
   <data name="Find_NoNetworkDns" xml:space="preserve">
     <value>Un nom de test a été résolu correctement.</value>
   </data>
+  <data name="Find_NetworkServices" xml:space="preserve"><value>Des services nécessaires au réseau sont désactivés : {0}. Un réglage ou un autre outil les a peut-être désactivés.</value></data>
+  <data name="Find_NetworkServicesLocked" xml:space="preserve"><value>Windows ne peut pas modifier les paramètres de ces services réseau : {0}. Un autre outil a verrouillé leurs clés de Registre, si bien qu’une réinitialisation du réseau classique et Windows Update ne peuvent pas les réparer.</value></data>
+  <data name="Find_NetworkServicesOptional" xml:space="preserve"><value>Des services réseau facultatifs sont désactivés : {0}. Le réseau peut fonctionner sans eux, mais le Wi-Fi, la carte du réseau, l’utilisation des données ou la capture de paquets peuvent manquer. C’est peut-être volontaire.</value></data>
+  <data name="Find_NoNetworkServices" xml:space="preserve"><value>Les services réseau sont activés et Windows peut les gérer.</value></data>
+  <data name="Find_NetworkAdapters" xml:space="preserve"><value>Windows n’a pas terminé la configuration de {0} cartes réseau (code 56). Cela peut être temporaire : redémarrez d’abord. Si le problème persiste, vérifiez les services réseau ci-dessus, supprimez les anciens programmes VPN ou de filtrage réseau, puis utilisez Réinitialisation du réseau dans les Paramètres de Windows.</value></data>
+  <data name="Find_NoNetworkAdapters" xml:space="preserve"><value>Aucune carte réseau n’est bloquée en cours de configuration (code 56).</value></data>
   <data name="Find_Services" xml:space="preserve">
     <value>Des services nécessaires ici sont désactivés : {0}. Un réglage ou un autre outil les a peut-être désactivés.</value>
   </data>
@@ -336,6 +344,7 @@
   <data name="Undo_No" xml:space="preserve">
     <value>Irréversible</value>
   </data>
+  <data name="Undo_Saved" xml:space="preserve"><value>Annulable depuis Scripts automatisés</value></data>
   <data name="Open" xml:space="preserve">
     <value>Ouvrir</value>
   </data>

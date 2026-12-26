@@ -159,6 +159,12 @@
   <data name="network_reset_CompletionNote" xml:space="preserve">
     <value>Starten Sie Windows neu, bevor Sie die Verbindung testen.</value>
   </data>
+  <data name="network_services_repair_Name" xml:space="preserve"><value>Blockierte Netzwerkdienste reparieren</value></data>
+  <data name="network_services_repair_Description" xml:space="preserve"><value>Aktiviert die Windows-Netzwerkdienste, die ein anderes Tool deaktiviert hat, und entfernt die Registrierungssperren, die Windows daran hindern, sie zu verwalten. Alles andere bleibt unverändert.</value></data>
+  <data name="network_services_repair_Confirmation" xml:space="preserve"><value>TweakHub prüft 16 Netzwerkdienste. Bei jedem deaktivierten oder blockierten Dienst speichert es den aktuellen Zustand, entfernt nur die Einträge, die Windows blockieren, und stellt den Standardstarttyp wieder her. Bereits funktionierende Dienste werden nicht geändert. Sie können dies mit „Reparatur der Netzwerkdienste rückgängig machen“ rückgängig machen. Starten Sie Windows anschließend neu.</value></data>
+  <data name="network_services_undo_Name" xml:space="preserve"><value>Reparatur der Netzwerkdienste rückgängig machen</value></data>
+  <data name="network_services_undo_Description" xml:space="preserve"><value>Stellt die Starttypen und Registrierungssperren wieder her, die von „Blockierte Netzwerkdienste reparieren“ gespeichert wurden.</value></data>
+  <data name="network_services_undo_Confirmation" xml:space="preserve"><value>Die gespeicherten Dienste werden wieder so wie vor der Reparatur: deaktiviert und blockiert. Das Netzwerk funktioniert nach dem Neustart möglicherweise nicht mehr. Wenn nichts gespeichert wurde, ändert sich nichts.</value></data>
   <data name="windows_update_reset_Name" xml:space="preserve">
     <value>Windows-Update-Komponenten zurücksetzen</value>
   </data>

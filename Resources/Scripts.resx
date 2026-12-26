@@ -159,6 +159,12 @@
   <data name="network_reset_CompletionNote" xml:space="preserve">
     <value>Restart Windows before testing the connection.</value>
   </data>
+  <data name="network_services_repair_Name" xml:space="preserve"><value>Repair blocked network services</value></data>
+  <data name="network_services_repair_Description" xml:space="preserve"><value>Enables the Windows network services that another tool disabled and removes the registry blocks that stop Windows from managing them. It leaves everything else as it is.</value></data>
+  <data name="network_services_repair_Confirmation" xml:space="preserve"><value>TweakHub checks 16 network services. For each one that is disabled or blocked, it saves the current state, removes only the entries that block Windows and puts the default start type back. Services that already work are not changed. You can undo this with Undo the network service repair. Restart Windows afterwards.</value></data>
+  <data name="network_services_undo_Name" xml:space="preserve"><value>Undo the network service repair</value></data>
+  <data name="network_services_undo_Description" xml:space="preserve"><value>Puts back the start types and the registry blocks saved by Repair blocked network services.</value></data>
+  <data name="network_services_undo_Confirmation" xml:space="preserve"><value>The saved services go back to how they were before the repair, disabled and blocked. The network may stop working after the restart. If nothing was saved, nothing changes.</value></data>
   <data name="windows_update_reset_Name" xml:space="preserve">
     <value>Windows Update Components Reset</value>
   </data>

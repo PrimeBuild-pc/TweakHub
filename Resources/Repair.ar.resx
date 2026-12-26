@@ -198,6 +198,8 @@
   <data name="Check_NetworkDns" xml:space="preserve">
     <value>تحليل الأسماء (DNS)</value>
   </data>
+  <data name="Check_NetworkServices" xml:space="preserve"><value>خدمات شبكة Windows</value></data>
+  <data name="Check_NetworkAdapters" xml:space="preserve"><value>إعداد محولات الشبكة</value></data>
   <data name="Check_UpdateHistory" xml:space="preserve">
     <value>تحديثات فاشلة</value>
   </data>
@@ -297,6 +299,12 @@
   <data name="Find_NoNetworkDns" xml:space="preserve">
     <value>تم تحليل الاسم التجريبي بنجاح.</value>
   </data>
+  <data name="Find_NetworkServices" xml:space="preserve"><value>الخدمات التي تحتاجها الشبكة معطلة: {0}. ربما أوقفها تعديل أو أداة أخرى.</value></data>
+  <data name="Find_NetworkServicesLocked" xml:space="preserve"><value>لا يستطيع Windows تغيير إعدادات خدمات الشبكة هذه: {0}. قفلت أداة أخرى مفاتيح التسجيل الخاصة بها، لذا لا يمكن لإعادة تعيين الشبكة العادية ولا لـ Windows Update إصلاحها.</value></data>
+  <data name="Find_NetworkServicesOptional" xml:space="preserve"><value>خدمات الشبكة الاختيارية معطلة: {0}. يمكن للشبكة أن تعمل بدونها، لكن قد تغيب Wi-Fi أو خريطة الشبكة أو استخدام البيانات أو التقاط الحزم. ربما حدث ذلك عن قصد.</value></data>
+  <data name="Find_NoNetworkServices" xml:space="preserve"><value>خدمات الشبكة ممكّنة ويستطيع Windows إدارتها.</value></data>
+  <data name="Find_NetworkAdapters" xml:space="preserve"><value>لم يكمل Windows إعداد {0} من محولات الشبكة (الرمز 56). قد يكون ذلك مؤقتًا: أعد التشغيل أولًا. إذا استمر، فافحص خدمات الشبكة أعلاه، وأزل برامج VPN أو تصفية الشبكة القديمة، ثم استخدم «إعادة تعيين الشبكة» في إعدادات Windows.</value></data>
+  <data name="Find_NoNetworkAdapters" xml:space="preserve"><value>لا يوجد محول شبكة عالق في الإعداد (الرمز 56).</value></data>
   <data name="Find_Services" xml:space="preserve">
     <value>خدمات لازمة هنا معطلة: {0}. ربما أوقفها تعديل أو أداة أخرى.</value>
   </data>
@@ -336,6 +344,7 @@
   <data name="Undo_No" xml:space="preserve">
     <value>لا يمكن التراجع عنه</value>
   </data>
+  <data name="Undo_Saved" xml:space="preserve"><value>يمكن التراجع عنه من «السكربتات المؤتمتة»</value></data>
   <data name="Open" xml:space="preserve">
     <value>فتح</value>
   </data>

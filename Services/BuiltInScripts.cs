@@ -26,6 +26,8 @@ namespace TweakHub.Services
                 ["driver-backup"] = (true, 30, true),
                 ["driver-restore"] = (true, 30, false),
                 ["network-reset"] = (true, 15, false),
+                ["network-services-repair"] = (true, 10, false),
+                ["network-services-undo"] = (true, 10, false),
                 ["windows-update-reset"] = (true, 20, false),
                 ["microsoft-store-repair"] = (false, 20, false),
                 ["gaming-services-repair"] = (true, 30, false),
@@ -211,6 +213,8 @@ if ($LASTEXITCODE -ne 0) { throw ""Winsock reset failed with exit code $LASTEXIT
 & netsh.exe int ip reset
 if ($LASTEXITCODE -ne 0) { throw ""TCP/IP reset failed with exit code $LASTEXITCODE"" }
 ",
+            "network-services-repair" => NetworkServices.RepairScript(),
+            "network-services-undo" => NetworkServices.UndoScript(),
             "windows-update-reset" => @"
 $services = 'bits', 'wuauserv', 'cryptsvc'
 $stamp = Get-Date -Format yyyyMMddHHmmss

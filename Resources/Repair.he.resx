@@ -198,6 +198,8 @@
   <data name="Check_NetworkDns" xml:space="preserve">
     <value>תרגום שמות (DNS)</value>
   </data>
+  <data name="Check_NetworkServices" xml:space="preserve"><value>שירותי הרשת של Windows</value></data>
+  <data name="Check_NetworkAdapters" xml:space="preserve"><value>הגדרת מתאמי הרשת</value></data>
   <data name="Check_UpdateHistory" xml:space="preserve">
     <value>עדכונים שנכשלו</value>
   </data>
@@ -297,6 +299,12 @@
   <data name="Find_NoNetworkDns" xml:space="preserve">
     <value>שם הבדיקה תורגם כהלכה.</value>
   </data>
+  <data name="Find_NetworkServices" xml:space="preserve"><value>שירותים שהרשת צריכה מושבתים: {0}. ייתכן שכוונון או כלי אחר כיבו אותם.</value></data>
+  <data name="Find_NetworkServicesLocked" xml:space="preserve"><value>Windows אינו יכול לשנות את ההגדרות של שירותי הרשת האלה: {0}. כלי אחר נעל את מפתחות הרישום שלהם, ולכן איפוס רשת רגיל ו-Windows Update אינם יכולים לתקן אותם.</value></data>
+  <data name="Find_NetworkServicesOptional" xml:space="preserve"><value>שירותי רשת אופציונליים מושבתים: {0}. הרשת יכולה לפעול בלעדיהם, אך ייתכן שיחסרו Wi-Fi, מפת הרשת, נתוני שימוש או לכידת מנות. ייתכן שזה נעשה בכוונה.</value></data>
+  <data name="Find_NoNetworkServices" xml:space="preserve"><value>שירותי הרשת מופעלים ו-Windows יכול לנהל אותם.</value></data>
+  <data name="Find_NetworkAdapters" xml:space="preserve"><value>Windows לא סיים להגדיר {0} מתאמי רשת (קוד 56). ייתכן שזה זמני: הפעילו מחדש תחילה. אם זה נמשך, בדקו את שירותי הרשת שלמעלה, הסירו תוכנות VPN או מסנני רשת ישנים, ואז השתמשו ב«איפוס רשת» בהגדרות Windows.</value></data>
+  <data name="Find_NoNetworkAdapters" xml:space="preserve"><value>אף מתאם רשת לא תקוע בהגדרה (קוד 56).</value></data>
   <data name="Find_Services" xml:space="preserve">
     <value>שירותים שנדרשים כאן מושבתים: {0}. ייתכן שכוונון או כלי אחר כיבה אותם.</value>
   </data>
@@ -336,6 +344,7 @@
   <data name="Undo_No" xml:space="preserve">
     <value>לא ניתן לביטול</value>
   </data>
+  <data name="Undo_Saved" xml:space="preserve"><value>ניתן לביטול מתוך «סקריפטים אוטומטיים»</value></data>
   <data name="Open" xml:space="preserve">
     <value>פתיחה</value>
   </data>

@@ -198,6 +198,8 @@
   <data name="Check_NetworkDns" xml:space="preserve">
     <value>Розпізнавання імен (DNS)</value>
   </data>
+  <data name="Check_NetworkServices" xml:space="preserve"><value>Мережеві служби Windows</value></data>
+  <data name="Check_NetworkAdapters" xml:space="preserve"><value>Налаштування мережевих адаптерів</value></data>
   <data name="Check_UpdateHistory" xml:space="preserve">
     <value>Невдалі оновлення</value>
   </data>
@@ -297,6 +299,12 @@
   <data name="Find_NoNetworkDns" xml:space="preserve">
     <value>Тестове ім'я успішно розпізнано.</value>
   </data>
+  <data name="Find_NetworkServices" xml:space="preserve"><value>Вимкнено служби, потрібні для роботи мережі: {0}. Можливо, їх вимкнув твік або інша програма.</value></data>
+  <data name="Find_NetworkServicesLocked" xml:space="preserve"><value>Windows не може змінити параметри цих мережевих служб: {0}. Інша програма заблокувала їхні розділи реєстру, тому звичайне скидання мережі та Windows Update не можуть їх виправити.</value></data>
+  <data name="Find_NetworkServicesOptional" xml:space="preserve"><value>Вимкнено необов’язкові мережеві служби: {0}. Мережа може працювати й без них, але можуть бути відсутні Wi-Fi, карта мережі, відомості про використання даних або захоплення пакетів. Можливо, це зроблено навмисно.</value></data>
+  <data name="Find_NoNetworkServices" xml:space="preserve"><value>Мережеві служби ввімкнено, і Windows може ними керувати.</value></data>
+  <data name="Find_NetworkAdapters" xml:space="preserve"><value>Windows не завершила налаштування мережевих адаптерів: {0} (код 56). Це може бути тимчасовим: спершу перезавантажте комп’ютер. Якщо проблема лишається, перевірте мережеві служби вище, видаліть старі VPN-програми або мережеві фільтри, а потім скористайтеся «Скиданням мережі» в параметрах Windows.</value></data>
+  <data name="Find_NoNetworkAdapters" xml:space="preserve"><value>Жоден мережевий адаптер не застряг на етапі налаштування (код 56).</value></data>
   <data name="Find_Services" xml:space="preserve">
     <value>Потрібні тут служби вимкнені: {0}. Їх міг вимкнути твік або інший інструмент.</value>
   </data>
@@ -336,6 +344,7 @@
   <data name="Undo_No" xml:space="preserve">
     <value>Неможливо скасувати</value>
   </data>
+  <data name="Undo_Saved" xml:space="preserve"><value>Можна скасувати в «Автоматизованих скриптах»</value></data>
   <data name="Open" xml:space="preserve">
     <value>Відкрити</value>
   </data>

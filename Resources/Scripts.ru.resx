@@ -159,6 +159,12 @@
   <data name="network_reset_CompletionNote" xml:space="preserve">
     <value>Перезагрузите Windows перед проверкой соединения.</value>
   </data>
+  <data name="network_services_repair_Name" xml:space="preserve"><value>Восстановить заблокированные сетевые службы</value></data>
+  <data name="network_services_repair_Description" xml:space="preserve"><value>Включает сетевые службы Windows, отключённые другой программой, и снимает блокировки в реестре, не дающие Windows управлять ими. Всё остальное остаётся без изменений.</value></data>
+  <data name="network_services_repair_Confirmation" xml:space="preserve"><value>TweakHub проверяет 16 сетевых служб. Для каждой отключённой или заблокированной он сохраняет текущее состояние, удаляет только записи, блокирующие Windows, и возвращает тип запуска по умолчанию. Уже работающие службы не изменяются. Отменить это можно с помощью «Отменить восстановление сетевых служб». После этого перезагрузите Windows.</value></data>
+  <data name="network_services_undo_Name" xml:space="preserve"><value>Отменить восстановление сетевых служб</value></data>
+  <data name="network_services_undo_Description" xml:space="preserve"><value>Возвращает типы запуска и блокировки в реестре, сохранённые действием «Восстановить заблокированные сетевые службы».</value></data>
+  <data name="network_services_undo_Confirmation" xml:space="preserve"><value>Сохранённые службы вернутся в состояние до восстановления: отключённые и заблокированные. После перезагрузки сеть может перестать работать. Если ничего не было сохранено, ничего не изменится.</value></data>
   <data name="windows_update_reset_Name" xml:space="preserve">
     <value>Сброс компонентов обновления Windows</value>
   </data>

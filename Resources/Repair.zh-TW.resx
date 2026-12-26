@@ -198,6 +198,8 @@
   <data name="Check_NetworkDns" xml:space="preserve">
     <value>名稱解析 (DNS)</value>
   </data>
+  <data name="Check_NetworkServices" xml:space="preserve"><value>Windows 網路服務</value></data>
+  <data name="Check_NetworkAdapters" xml:space="preserve"><value>網路介面卡設定</value></data>
   <data name="Check_UpdateHistory" xml:space="preserve">
     <value>失敗的更新</value>
   </data>
@@ -297,6 +299,12 @@
   <data name="Find_NoNetworkDns" xml:space="preserve">
     <value>測試名稱解析正常。</value>
   </data>
+  <data name="Find_NetworkServices" xml:space="preserve"><value>網路所需的服務已停用：{0}。可能是某項調整或其他工具將其關閉。</value></data>
+  <data name="Find_NetworkServicesLocked" xml:space="preserve"><value>Windows 無法變更這些網路服務的設定：{0}。其他工具鎖定了它們的登錄機碼，因此一般的網路重設和 Windows Update 都無法修復。</value></data>
+  <data name="Find_NetworkServicesOptional" xml:space="preserve"><value>選用的網路服務已停用：{0}。沒有它們網路仍可運作，但可能缺少 Wi-Fi、網路對應、資料使用量或封包擷取功能。這可能是刻意的。</value></data>
+  <data name="Find_NoNetworkServices" xml:space="preserve"><value>網路服務已啟用，Windows 可以管理它們。</value></data>
+  <data name="Find_NetworkAdapters" xml:space="preserve"><value>Windows 尚未完成 {0} 張網路介面卡的設定（代碼 56）。這可能是暫時的：請先重新啟動。如果仍然存在，請檢查上方的網路服務，移除舊的 VPN 或網路篩選程式，然後在 Windows 設定中使用「網路重設」。</value></data>
+  <data name="Find_NoNetworkAdapters" xml:space="preserve"><value>沒有網路介面卡卡在設定階段（代碼 56）。</value></data>
   <data name="Find_Services" xml:space="preserve">
     <value>此處需要的服務已停用：{0}。可能是某項調整或其他工具將其關閉。</value>
   </data>
@@ -336,6 +344,7 @@
   <data name="Undo_No" xml:space="preserve">
     <value>無法復原</value>
   </data>
+  <data name="Undo_Saved" xml:space="preserve"><value>可從「自動化腳本」中復原</value></data>
   <data name="Open" xml:space="preserve">
     <value>開啟</value>
   </data>

@@ -198,6 +198,8 @@
   <data name="Check_NetworkDns" xml:space="preserve">
     <value>Resolução de nomes (DNS)</value>
   </data>
+  <data name="Check_NetworkServices" xml:space="preserve"><value>Serviços de rede do Windows</value></data>
+  <data name="Check_NetworkAdapters" xml:space="preserve"><value>Configuração dos adaptadores de rede</value></data>
   <data name="Check_UpdateHistory" xml:space="preserve">
     <value>Atualizações com falha</value>
   </data>
@@ -297,6 +299,12 @@
   <data name="Find_NoNetworkDns" xml:space="preserve">
     <value>Um nome de teste foi resolvido corretamente.</value>
   </data>
+  <data name="Find_NetworkServices" xml:space="preserve"><value>Serviços necessários para a rede estão desativados: {0}. Um ajuste ou outra ferramenta pode tê-los desligado.</value></data>
+  <data name="Find_NetworkServicesLocked" xml:space="preserve"><value>O Windows não consegue alterar as configurações destes serviços de rede: {0}. Outra ferramenta bloqueou as chaves do Registro deles, então uma redefinição de rede comum e o Windows Update não conseguem corrigi-los.</value></data>
+  <data name="Find_NetworkServicesOptional" xml:space="preserve"><value>Serviços de rede opcionais estão desativados: {0}. A rede pode funcionar sem eles, mas Wi-Fi, mapa de rede, uso de dados ou captura de pacotes podem faltar. Pode ter sido feito de propósito.</value></data>
+  <data name="Find_NoNetworkServices" xml:space="preserve"><value>Os serviços de rede estão ativados e o Windows consegue gerenciá-los.</value></data>
+  <data name="Find_NetworkAdapters" xml:space="preserve"><value>O Windows não terminou de configurar {0} adaptadores de rede (código 56). Pode ser temporário: primeiro reinicie. Se persistir, verifique os serviços de rede acima, remova programas antigos de VPN ou de filtro de rede e depois use Redefinição de rede nas Configurações do Windows.</value></data>
+  <data name="Find_NoNetworkAdapters" xml:space="preserve"><value>Nenhum adaptador de rede está preso na configuração (código 56).</value></data>
   <data name="Find_Services" xml:space="preserve">
     <value>Serviços necessários aqui estão desativados: {0}. Um ajuste ou outra ferramenta pode tê-los desligado.</value>
   </data>
@@ -336,6 +344,7 @@
   <data name="Undo_No" xml:space="preserve">
     <value>Não pode ser desfeito</value>
   </data>
+  <data name="Undo_Saved" xml:space="preserve"><value>Pode ser desfeito em Scripts automatizados</value></data>
   <data name="Open" xml:space="preserve">
     <value>Abrir</value>
   </data>

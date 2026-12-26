@@ -98,6 +98,8 @@
   <data name="Check_FreeSpace" xml:space="preserve"><value>Wolne miejsce na dysku systemowym</value></data>
   <data name="Check_NetworkLink" xml:space="preserve"><value>Połączenie sieciowe</value></data>
   <data name="Check_NetworkDns" xml:space="preserve"><value>Rozpoznawanie nazw (DNS)</value></data>
+  <data name="Check_NetworkServices" xml:space="preserve"><value>Usługi sieciowe Windows</value></data>
+  <data name="Check_NetworkAdapters" xml:space="preserve"><value>Konfiguracja kart sieciowych</value></data>
   <data name="Check_UpdateHistory" xml:space="preserve"><value>Nieudane aktualizacje</value></data>
   <data name="Check_Services" xml:space="preserve"><value>Wyłączone usługi Windows</value></data>
   <data name="Find_BlueScreens" xml:space="preserve"><value>System Windows zarejestrował {0} niebieskich ekranów w ciągu ostatnich {1} dni. Zapis nie wskazuje przyczyny.</value></data>
@@ -131,6 +133,12 @@
   <data name="Find_NoNetworkLink" xml:space="preserve"><value>Karta sieciowa jest połączona.</value></data>
   <data name="Find_NetworkDns" xml:space="preserve"><value>Jest połączenie, ale nie udało się rozpoznać nazwy testowej. Przyczyną może być serwer DNS, router lub filtr.</value></data>
   <data name="Find_NoNetworkDns" xml:space="preserve"><value>Nazwa testowa została poprawnie rozpoznana.</value></data>
+  <data name="Find_NetworkServices" xml:space="preserve"><value>Usługi potrzebne sieci są wyłączone: {0}. Mógł je wyłączyć tweak lub inne narzędzie.</value></data>
+  <data name="Find_NetworkServicesLocked" xml:space="preserve"><value>Windows nie może zmienić ustawień tych usług sieciowych: {0}. Inne narzędzie zablokowało ich klucze rejestru, więc zwykłe resetowanie sieci i Windows Update nie mogą ich naprawić.</value></data>
+  <data name="Find_NetworkServicesOptional" xml:space="preserve"><value>Opcjonalne usługi sieciowe są wyłączone: {0}. Sieć może działać bez nich, ale może brakować Wi-Fi, mapy sieci, informacji o użyciu danych lub przechwytywania pakietów. Mogło to zostać zrobione celowo.</value></data>
+  <data name="Find_NoNetworkServices" xml:space="preserve"><value>Usługi sieciowe są włączone i Windows może nimi zarządzać.</value></data>
+  <data name="Find_NetworkAdapters" xml:space="preserve"><value>Windows nie dokończył konfiguracji kart sieciowych: {0} (kod 56). To może być chwilowe: najpierw uruchom ponownie komputer. Jeśli problem pozostanie, sprawdź powyższe usługi sieciowe, usuń stare programy VPN lub filtry sieciowe, a potem użyj funkcji Resetowanie sieci w Ustawieniach Windows.</value></data>
+  <data name="Find_NoNetworkAdapters" xml:space="preserve"><value>Żadna karta sieciowa nie utknęła w konfiguracji (kod 56).</value></data>
   <data name="Find_Services" xml:space="preserve"><value>Potrzebne usługi są wyłączone: {0}. Mogła je wyłączyć optymalizacja lub inne narzędzie.</value></data>
   <data name="Find_NoServices" xml:space="preserve"><value>Powiązane usługi Windows nie są wyłączone.</value></data>
   <data name="WhatToDo" xml:space="preserve"><value>Co możesz zrobić</value></data>
@@ -144,6 +152,7 @@
   <data name="Undo_NothingChanges" xml:space="preserve"><value>Samo w sobie nic nie zmienia</value></data>
   <data name="Undo_Partly" xml:space="preserve"><value>Można cofnąć tylko częściowo</value></data>
   <data name="Undo_No" xml:space="preserve"><value>Nie można cofnąć</value></data>
+  <data name="Undo_Saved" xml:space="preserve"><value>Można cofnąć w Automatycznych skryptach</value></data>
   <data name="Open" xml:space="preserve"><value>Otwórz</value></data>
   <data name="ShowRecording" xml:space="preserve"><value>Pokaż nagrywanie</value></data>
   <data name="Run" xml:space="preserve"><value>Uruchom…</value></data>

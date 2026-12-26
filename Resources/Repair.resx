@@ -98,6 +98,8 @@
   <data name="Check_FreeSpace" xml:space="preserve"><value>Free space on the Windows drive</value></data>
   <data name="Check_NetworkLink" xml:space="preserve"><value>Network connection</value></data>
   <data name="Check_NetworkDns" xml:space="preserve"><value>Name resolution (DNS)</value></data>
+  <data name="Check_NetworkServices" xml:space="preserve"><value>Windows network services</value></data>
+  <data name="Check_NetworkAdapters" xml:space="preserve"><value>Network adapter setup</value></data>
   <data name="Check_UpdateHistory" xml:space="preserve"><value>Failed updates</value></data>
   <data name="Check_Services" xml:space="preserve"><value>Disabled Windows services</value></data>
   <data name="Find_BlueScreens" xml:space="preserve"><value>Windows recorded {0} blue screens in the last {1} days. The record does not say what caused them.</value></data>
@@ -131,6 +133,12 @@
   <data name="Find_NoNetworkLink" xml:space="preserve"><value>A network adapter is connected.</value></data>
   <data name="Find_NetworkDns" xml:space="preserve"><value>Connected, but a test name could not be resolved. The DNS server, the router or a filter may be the reason.</value></data>
   <data name="Find_NoNetworkDns" xml:space="preserve"><value>A test name was resolved correctly.</value></data>
+  <data name="Find_NetworkServices" xml:space="preserve"><value>Services the network needs are disabled: {0}. A tweak or another tool may have turned them off.</value></data>
+  <data name="Find_NetworkServicesLocked" xml:space="preserve"><value>Windows cannot change the settings of these network services: {0}. Another tool has blocked their registry keys, so a normal network reset and Windows Update cannot fix them.</value></data>
+  <data name="Find_NetworkServicesOptional" xml:space="preserve"><value>Optional network services are disabled: {0}. The network can work without them, but Wi-Fi, the network map, data usage or packet capture may be missing. It may have been done on purpose.</value></data>
+  <data name="Find_NoNetworkServices" xml:space="preserve"><value>The network services are enabled and Windows can manage them.</value></data>
+  <data name="Find_NetworkAdapters" xml:space="preserve"><value>Windows has not finished setting up {0} network adapters (code 56). It can be temporary: restart first. If it stays, check the network services above, remove old VPN or network filter programs, then use Network reset in Windows Settings.</value></data>
+  <data name="Find_NoNetworkAdapters" xml:space="preserve"><value>No network adapter is stuck in setup (code 56).</value></data>
   <data name="Find_Services" xml:space="preserve"><value>Services needed here are disabled: {0}. A tweak or another tool may have turned them off.</value></data>
   <data name="Find_NoServices" xml:space="preserve"><value>The Windows services involved are not disabled.</value></data>
   <data name="WhatToDo" xml:space="preserve"><value>What you can do</value></data>
@@ -144,6 +152,7 @@
   <data name="Undo_NothingChanges" xml:space="preserve"><value>Changes nothing by itself</value></data>
   <data name="Undo_Partly" xml:space="preserve"><value>Only partly reversible</value></data>
   <data name="Undo_No" xml:space="preserve"><value>Cannot be undone</value></data>
+  <data name="Undo_Saved" xml:space="preserve"><value>Can be undone from Automated Scripts</value></data>
   <data name="Open" xml:space="preserve"><value>Open</value></data>
   <data name="ShowRecording" xml:space="preserve"><value>Show the recording</value></data>
   <data name="Run" xml:space="preserve"><value>Run…</value></data>

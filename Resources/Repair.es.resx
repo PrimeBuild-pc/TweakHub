@@ -98,6 +98,8 @@
   <data name="Check_FreeSpace" xml:space="preserve"><value>Espacio libre en la unidad de Windows</value></data>
   <data name="Check_NetworkLink" xml:space="preserve"><value>Conexión de red</value></data>
   <data name="Check_NetworkDns" xml:space="preserve"><value>Resolución de nombres (DNS)</value></data>
+  <data name="Check_NetworkServices" xml:space="preserve"><value>Servicios de red de Windows</value></data>
+  <data name="Check_NetworkAdapters" xml:space="preserve"><value>Configuración de los adaptadores de red</value></data>
   <data name="Check_UpdateHistory" xml:space="preserve"><value>Actualizaciones fallidas</value></data>
   <data name="Check_Services" xml:space="preserve"><value>Servicios de Windows deshabilitados</value></data>
   <data name="Find_BlueScreens" xml:space="preserve"><value>Windows ha registrado {0} pantallazos azules en los últimos {1} días. El registro no indica la causa.</value></data>
@@ -131,6 +133,12 @@
   <data name="Find_NoNetworkLink" xml:space="preserve"><value>Hay un adaptador de red conectado.</value></data>
   <data name="Find_NetworkDns" xml:space="preserve"><value>Hay conexión, pero no se pudo resolver un nombre de prueba. Puede deberse al servidor DNS, al router o a un filtro.</value></data>
   <data name="Find_NoNetworkDns" xml:space="preserve"><value>Un nombre de prueba se ha resuelto correctamente.</value></data>
+  <data name="Find_NetworkServices" xml:space="preserve"><value>Hay servicios necesarios para la red deshabilitados: {0}. Puede que un ajuste u otra herramienta los haya desactivado.</value></data>
+  <data name="Find_NetworkServicesLocked" xml:space="preserve"><value>Windows no puede cambiar la configuración de estos servicios de red: {0}. Otra herramienta ha bloqueado sus claves del Registro, así que un restablecimiento de red normal y Windows Update no pueden corregirlos.</value></data>
+  <data name="Find_NetworkServicesOptional" xml:space="preserve"><value>Hay servicios de red opcionales deshabilitados: {0}. La red puede funcionar sin ellos, pero es posible que falten Wi-Fi, el mapa de red, el uso de datos o la captura de paquetes. Puede que se haya hecho a propósito.</value></data>
+  <data name="Find_NoNetworkServices" xml:space="preserve"><value>Los servicios de red están habilitados y Windows puede administrarlos.</value></data>
+  <data name="Find_NetworkAdapters" xml:space="preserve"><value>Windows no ha terminado de configurar {0} adaptadores de red (código 56). Puede ser temporal: reinicia primero. Si persiste, comprueba los servicios de red de arriba, elimina programas antiguos de VPN o de filtrado de red y después usa Restablecimiento de red en Configuración de Windows.</value></data>
+  <data name="Find_NoNetworkAdapters" xml:space="preserve"><value>Ningún adaptador de red está atascado en la configuración (código 56).</value></data>
   <data name="Find_Services" xml:space="preserve"><value>Hay servicios necesarios deshabilitados: {0}. Puede haberlos desactivado un ajuste u otra herramienta.</value></data>
   <data name="Find_NoServices" xml:space="preserve"><value>Los servicios de Windows implicados no están deshabilitados.</value></data>
   <data name="WhatToDo" xml:space="preserve"><value>Qué puedes hacer</value></data>
@@ -144,6 +152,7 @@
   <data name="Undo_NothingChanges" xml:space="preserve"><value>No cambia nada por sí solo</value></data>
   <data name="Undo_Partly" xml:space="preserve"><value>Solo se puede deshacer en parte</value></data>
   <data name="Undo_No" xml:space="preserve"><value>No se puede deshacer</value></data>
+  <data name="Undo_Saved" xml:space="preserve"><value>Se puede deshacer desde Scripts automatizados</value></data>
   <data name="Open" xml:space="preserve"><value>Abrir</value></data>
   <data name="ShowRecording" xml:space="preserve"><value>Ver la grabación</value></data>
   <data name="Run" xml:space="preserve"><value>Ejecutar…</value></data>
