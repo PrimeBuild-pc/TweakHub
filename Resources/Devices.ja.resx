@@ -537,6 +537,35 @@
   <data name="CheckProcessorStateRangeExplain" xml:space="preserve">
     <value>チューニングツールが、最小のプロセッサの状態に Windows が許可する上限値（通常は 100%）を下げています。設定はその値に固定され、電源プランエディターでは上げられず、CPU スロットリングの調整が失敗する場合があります。修復すると Windows の上限 100% に戻ります。</value>
   </data>
+  <data name="CheckStatusReview" xml:space="preserve"><value>Windows の既定値と異なります（意図的かもしれません）</value></data>
+  <data name="ChecksReviewSummary" xml:space="preserve"><value>確認対象: {0} 件。意図的に設定された可能性があります。</value></data>
+  <data name="CheckItemsHint" xml:space="preserve"><value>ご自身または他のプログラム (ThreadPilot など) が意図的に設定した可能性があります。Windows の既定値に戻す項目だけを選んでください。</value></data>
+  <data name="CheckSelectFirst" xml:space="preserve"><value>まず 1 つ以上の項目を選択してください。</value></data>
+  <data name="RepairBitLockerNote" xml:space="preserve"><value>この操作はブート オプションを変更します。BitLocker が有効な場合は回復キーを手元に用意してください。次回の再起動時に Windows が入力を求めることがあります。</value></data>
+  <data name="CheckBcdHardware" xml:space="preserve"><value>プロセッサと PCI の強制ブート オプション</value></data>
+  <data name="CheckBcdHardwareExplain" xml:space="preserve"><value>x2apicpolicy、usephysicaldestination、configaccesspolicy、usefirmwarepcisettings、xsavedisable は、Windows が自動で検出する内容を上書きします。PC が起動しなくなることがあり、xsavedisable は多くのゲームに必要な AVX を無効にします。</value></data>
+  <data name="CheckBcdLimits" xml:space="preserve"><value>起動時にプロセッサまたはメモリが制限されています</value></data>
+  <data name="CheckBcdLimitsExplain" xml:space="preserve"><value>numproc、truncatememory、removememory は、PC に搭載されているより少ないプロセッサやメモリを Windows に使わせます。テスト用のオプションで、msconfig で誤って設定されることがよくあります。</value></data>
+  <data name="CheckBcdSecurity" xml:space="preserve"><value>ブート保護が無効です</value></data>
+  <data name="CheckBcdSecurityExplain" xml:space="preserve"><value>nointegritychecks はドライバー署名の確認を省略し、disableelamdrivers は早期起動のウイルス対策ドライバーを省略し、nx AlwaysOff はデータ実行防止を無効にします。どれも PC を速くしません。</value></data>
+  <data name="CheckBcdHypervisor" xml:space="preserve"><value>Windows ハイパーバイザーが無効です</value></data>
+  <data name="CheckBcdHypervisorExplain" xml:space="preserve"><value>hypervisorlaunchtype が off の場合、メモリ整合性、WSL 2、Windows サンドボックス、Hyper-V は動作しません。他の仮想マシン ソフトのためにこうする人もいます。これらの機能が必要なら元に戻してください。</value></data>
+  <data name="CheckSystemMitigations" xml:space="preserve"><value>システム全体で悪用対策が無効です</value></data>
+  <data name="CheckSystemMitigationsExplain" xml:space="preserve"><value>Control Flow Guard、メモリ配置のランダム化 (ASLR)、ヒープの検査、または SEHOP がすべてのプログラムで無効になっています。どのアプリの脆弱性も悪用されやすくなります。</value></data>
+  <data name="CheckDpcSettings" xml:space="preserve"><value>ドライバーの処理キューと監視機能</value></data>
+  <data name="CheckDpcSettingsExplain" xml:space="preserve"><value>これらの値は、Windows がドライバーの遅延処理 (DPC) を実行するタイミングと、停止したドライバーを打ち切るタイミングを変えます。クリーンな Windows には定義されていません。監視がないと、不具合のあるドライバーが PC をフリーズさせ、エラー レポートも残りません。</value></data>
+  <data name="CheckGpuTimeout" xml:space="preserve"><value>グラフィック ドライバーの回復</value></data>
+  <data name="CheckGpuTimeoutExplain" xml:space="preserve"><value>TdrLevel は、応答しなくなったグラフィック ドライバーを Windows が再起動するのを止めるため、短い停止が画面のフリーズやクラッシュになります。Microsoft はドライバーのテスト用としてのみ文書化しています。</value></data>
+  <data name="CheckNvmeDriver" xml:space="preserve"><value>強制された NVMe キュー</value></data>
+  <data name="CheckNvmeDriverExplain" xml:space="preserve"><value>キューの数と深さ、割り込みのまとめ方は、通常 Windows と各 SSD の間で調整されます。固定値はドライブの対応範囲を超え、アクセスの低下やストレージ エラーを引き起こすことがあります。</value></data>
+  <data name="CheckModernStandby" xml:space="preserve"><value>Modern Standby が無効です</value></data>
+  <data name="CheckModernStandbyExplain" xml:space="preserve"><value>PlatformAoAcOverride は Modern Standby を無効にします。従来の S3 スリープがないノート PC ではスリープ モードがなくなります。その他の PC では個人の好みでよく使われます。</value></data>
+  <data name="CheckProgramPriority" xml:space="preserve"><value>個別のプログラムの固定優先度</value></data>
+  <data name="CheckProgramPriorityExplain" xml:space="preserve"><value>Windows は、設定したツールがなくなった後でも、プログラムの起動のたびにこの優先度を適用します。低い優先度はアプリのカクつきの原因になり、高い優先度は音声や入力の処理時間を奪うことがあります。</value></data>
+  <data name="CheckProgramCfg" xml:space="preserve"><value>個別のプログラムで Control Flow Guard が無効です</value></data>
+  <data name="CheckProgramCfgExplain" xml:space="preserve"><value>Control Flow Guard はメモリのバグを悪用されにくくします。一部の最適化ツールは、ゲーム、ブラウザー、ツールの長い一覧に対して、知らせずに無効にします。</value></data>
+  <data name="CheckQosPolicies" xml:space="preserve"><value>ネットワーク通信のマーキングと制限 (QoS)</value></data>
+  <data name="CheckQosPoliciesExplain" xml:space="preserve"><value>これらのポリシーは、プログラムの通信にマーク (DSCP) を付けたり制限したりします。家庭用ルーターやプロバイダーは通常マークを無視し、消し忘れた制限はダウンロードを遅くします。仕事用 PC では会社が設定した可能性があります。</value></data>
   <data name="ScriptsTitle" xml:space="preserve">
     <value>Marius Heier のスクリプト</value>
   </data>

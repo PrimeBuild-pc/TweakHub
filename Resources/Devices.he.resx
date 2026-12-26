@@ -537,6 +537,35 @@
   <data name="CheckProcessorStateRangeExplain" xml:space="preserve">
     <value>כלי כוונון הוריד את הערך הגבוה ביותר ש-Windows מתיר למצב המעבד המינימלי (בדרך כלל 100%). ההגדרה נתקעת בערך הזה, עורך תוכנית החשמל אינו יכול להעלות אותה וכוונון ויסות ה-CPU עלול להיכשל. התיקון מחזיר את מגבלת Windows של 100%.</value>
   </data>
+  <data name="CheckStatusReview" xml:space="preserve"><value>לא ברירת המחדל של Windows, אולי בכוונה</value></data>
+  <data name="ChecksReviewSummary" xml:space="preserve"><value>{0} לבדיקה: ייתכן שהוגדרו בכוונה.</value></data>
+  <data name="CheckItemsHint" xml:space="preserve"><value>ייתכן שאתם או תוכנה אחרת (למשל ThreadPilot) הגדרתם אותם בכוונה. בחרו רק את אלה שיש להחזיר לברירת המחדל של Windows.</value></data>
+  <data name="CheckSelectFirst" xml:space="preserve"><value>בחרו קודם לפחות רשומה אחת.</value></data>
+  <data name="RepairBitLockerNote" xml:space="preserve"><value>פעולה זו משנה אפשרות אתחול. אם BitLocker פעיל, החזיקו את מפתח השחזור בהישג יד: Windows עשוי לבקש אותו בהפעלה מחדש הבאה.</value></data>
+  <data name="CheckBcdHardware" xml:space="preserve"><value>אפשרויות אתחול כפויות למעבד ול-PCI</value></data>
+  <data name="CheckBcdHardwareExplain" xml:space="preserve"><value>x2apicpolicy, usephysicaldestination, configaccesspolicy, usefirmwarepcisettings ו-xsavedisable עוקפים את מה ש-Windows מזהה בעצמו. הם עלולים למנוע מהמחשב לעלות, ו-xsavedisable מכבה את AVX שמשחקים רבים צריכים.</value></data>
+  <data name="CheckBcdLimits" xml:space="preserve"><value>המעבד או הזיכרון מוגבלים בעת ההפעלה</value></data>
+  <data name="CheckBcdLimitsExplain" xml:space="preserve"><value>numproc, truncatememory ו-removememory גורמים ל-Windows להשתמש בפחות מעבדים או בפחות זיכרון ממה שיש במחשב. אלה אפשרויות בדיקה, שלעתים קרובות מוגדרות בטעות ב-msconfig.</value></data>
+  <data name="CheckBcdSecurity" xml:space="preserve"><value>הגנות האתחול כבויות</value></data>
+  <data name="CheckBcdSecurityExplain" xml:space="preserve"><value>nointegritychecks מדלג על בדיקת חתימות מנהלי ההתקנים, disableelamdrivers מדלג על מנהל האנטי-וירוס המוקדם ו-nx AlwaysOff מכבה את מניעת ביצוע נתונים. אף אחד מהם לא מאיץ את המחשב.</value></data>
+  <data name="CheckBcdHypervisor" xml:space="preserve"><value>ה-hypervisor של Windows כבוי</value></data>
+  <data name="CheckBcdHypervisorExplain" xml:space="preserve"><value>כאשר hypervisorlaunchtype במצב off, תקינות הזיכרון, WSL 2, Windows Sandbox ו-Hyper-V אינם יכולים לפעול. יש מי שבוחרים בכך עבור תוכנות אחרות למכונות וירטואליות; שחזרו אם אתם צריכים את התכונות האלה.</value></data>
+  <data name="CheckSystemMitigations" xml:space="preserve"><value>ההגנות מפני ניצול פרצות כבויות בכל המערכת</value></data>
+  <data name="CheckSystemMitigationsExplain" xml:space="preserve"><value>Control Flow Guard, אקראיות בזיכרון (ASLR), בדיקות ה-heap או SEHOP כבויים עבור כל התוכניות. כך קל יותר לנצל פגיעות בכל יישום.</value></data>
+  <data name="CheckDpcSettings" xml:space="preserve"><value>תור העבודה של מנהלי התקנים וכלב השמירה</value></data>
+  <data name="CheckDpcSettingsExplain" xml:space="preserve"><value>ערכים אלה משנים מתי Windows מריץ עבודה דחויה של מנהלי התקנים (DPC) ומתי הוא עוצר מנהל התקן תקוע. Windows נקי אינו מגדיר אותם; ללא כלב השמירה, מנהל התקן פגום מקפיא את המחשב ולא משאיר דוח שגיאה.</value></data>
+  <data name="CheckGpuTimeout" xml:space="preserve"><value>התאוששות מנהל התקן הגרפיקה</value></data>
+  <data name="CheckGpuTimeoutExplain" xml:space="preserve"><value>TdrLevel מונע מ-Windows להפעיל מחדש מנהל התקן גרפי שהפסיק להגיב, כך שתקיעה קצרה הופכת למסך קפוא או לקריסה. Microsoft מתעדת אותו לבדיקת מנהלי התקנים בלבד.</value></data>
+  <data name="CheckNvmeDriver" xml:space="preserve"><value>תורי NVMe כפויים</value></data>
+  <data name="CheckNvmeDriverExplain" xml:space="preserve"><value>מספר התורים, עומקם וקיבוץ הפסיקות מוסכמים בדרך כלל בין Windows לבין כל SSD. ערכים קבועים עלולים לחרוג ממה שהכונן תומך בו ולגרום לגישה איטית או לשגיאות אחסון.</value></data>
+  <data name="CheckModernStandby" xml:space="preserve"><value>Modern Standby כבוי</value></data>
+  <data name="CheckModernStandbyExplain" xml:space="preserve"><value>PlatformAoAcOverride מכבה את Modern Standby. במחשב נייד ללא מצב השינה הישן S3 לא נשאר כל מצב שינה; במחשבים אחרים זו בחירה אישית נפוצה.</value></data>
+  <data name="CheckProgramPriority" xml:space="preserve"><value>עדיפות קבועה לתוכניות מסוימות</value></data>
+  <data name="CheckProgramPriorityExplain" xml:space="preserve"><value>Windows מחיל עדיפות זו בכל הפעלה של התוכנית, גם לאחר שהכלי שהגדיר אותה כבר איננו. עדיפות נמוכה עלולה לגרום לגמגום ביישום; גבוהה עלולה לגזול זמן מהשמע ומהקלט.</value></data>
+  <data name="CheckProgramCfg" xml:space="preserve"><value>Control Flow Guard כבוי לתוכניות מסוימות</value></data>
+  <data name="CheckProgramCfgExplain" xml:space="preserve"><value>Control Flow Guard מקשה על ניצול באגים בזיכרון. חלק מתוכנות הייעול מכבות אותו בלי להודיע עבור רשימות ארוכות של משחקים, דפדפנים וכלים.</value></data>
+  <data name="CheckQosPolicies" xml:space="preserve"><value>סימונים ומגבלות לתעבורת הרשת (QoS)</value></data>
+  <data name="CheckQosPoliciesExplain" xml:space="preserve"><value>מדיניות זו מסמנת (DSCP) או מגבילה את התעבורה של תוכנית. נתבים ביתיים וספקים בדרך כלל מתעלמים מהסימונים, ומגבלה שנשכחה מאטה הורדות. במחשב עבודה היא עשויה להגיע מהארגון שלכם.</value></data>
   <data name="ScriptsTitle" xml:space="preserve">
     <value>הסקריפטים של Marius Heier</value>
   </data>

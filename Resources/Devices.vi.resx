@@ -537,6 +537,35 @@
   <data name="CheckProcessorStateRangeExplain" xml:space="preserve">
     <value>Một công cụ tinh chỉnh đã hạ giá trị cao nhất Windows cho phép cho trạng thái bộ xử lý tối thiểu (bình thường 100%). Cài đặt kẹt ở giá trị đó, trình sửa gói nguồn không nâng được và tinh chỉnh giảm xung CPU có thể thất bại. Bản sửa đưa lại giới hạn 100% của Windows.</value>
   </data>
+  <data name="CheckStatusReview" xml:space="preserve"><value>Khác mặc định Windows, có thể là cố ý</value></data>
+  <data name="ChecksReviewSummary" xml:space="preserve"><value>{0} mục cần xem lại: có thể chúng được đặt có chủ ý.</value></data>
+  <data name="CheckItemsHint" xml:space="preserve"><value>Bạn hoặc một chương trình khác (ví dụ ThreadPilot) có thể đã cố ý đặt các giá trị này. Chỉ chọn những mục muốn đưa về mặc định Windows.</value></data>
+  <data name="CheckSelectFirst" xml:space="preserve"><value>Trước tiên hãy chọn ít nhất một mục.</value></data>
+  <data name="RepairBitLockerNote" xml:space="preserve"><value>Thao tác này thay đổi một tùy chọn khởi động. Nếu BitLocker đang bật, hãy chuẩn bị sẵn khóa khôi phục: Windows có thể yêu cầu khóa ở lần khởi động lại tiếp theo.</value></data>
+  <data name="CheckBcdHardware" xml:space="preserve"><value>Tùy chọn khởi động bị ép cho bộ xử lý và PCI</value></data>
+  <data name="CheckBcdHardwareExplain" xml:space="preserve"><value>x2apicpolicy, usephysicaldestination, configaccesspolicy, usefirmwarepcisettings và xsavedisable ghi đè những gì Windows tự phát hiện. Chúng có thể khiến PC không khởi động được, và xsavedisable tắt AVX mà nhiều trò chơi cần.</value></data>
+  <data name="CheckBcdLimits" xml:space="preserve"><value>Bộ xử lý hoặc bộ nhớ bị giới hạn khi khởi động</value></data>
+  <data name="CheckBcdLimitsExplain" xml:space="preserve"><value>numproc, truncatememory và removememory khiến Windows dùng ít bộ xử lý hoặc ít bộ nhớ hơn mức PC có. Đây là tùy chọn thử nghiệm, thường bị đặt nhầm trong msconfig.</value></data>
+  <data name="CheckBcdSecurity" xml:space="preserve"><value>Các lớp bảo vệ khởi động đã tắt</value></data>
+  <data name="CheckBcdSecurityExplain" xml:space="preserve"><value>nointegritychecks bỏ qua kiểm tra chữ ký trình điều khiển, disableelamdrivers bỏ qua trình điều khiển chống virus khởi chạy sớm và nx AlwaysOff tắt tính năng Ngăn thực thi dữ liệu. Không tùy chọn nào làm PC nhanh hơn.</value></data>
+  <data name="CheckBcdHypervisor" xml:space="preserve"><value>Hypervisor của Windows đã tắt</value></data>
+  <data name="CheckBcdHypervisorExplain" xml:space="preserve"><value>Khi hypervisorlaunchtype là off, tính toàn vẹn bộ nhớ, WSL 2, Windows Sandbox và Hyper-V không chạy được. Một số người chọn vậy để dùng phần mềm máy ảo khác; hãy khôi phục nếu bạn cần các tính năng này.</value></data>
+  <data name="CheckSystemMitigations" xml:space="preserve"><value>Bảo vệ chống khai thác lỗ hổng đã tắt cho toàn hệ thống</value></data>
+  <data name="CheckSystemMitigationsExplain" xml:space="preserve"><value>Control Flow Guard, ngẫu nhiên hóa bộ nhớ (ASLR), kiểm tra heap hoặc SEHOP bị tắt cho mọi chương trình. Điều này khiến lỗ hổng trong bất kỳ ứng dụng nào dễ bị khai thác hơn.</value></data>
+  <data name="CheckDpcSettings" xml:space="preserve"><value>Hàng đợi công việc và bộ giám sát trình điều khiển</value></data>
+  <data name="CheckDpcSettingsExplain" xml:space="preserve"><value>Các giá trị này thay đổi thời điểm Windows chạy công việc hoãn lại của trình điều khiển (DPC) và thời điểm dừng trình điều khiển bị treo. Windows sạch không định nghĩa chúng; thiếu bộ giám sát, trình điều khiển lỗi sẽ làm PC đơ mà không để lại báo cáo lỗi.</value></data>
+  <data name="CheckGpuTimeout" xml:space="preserve"><value>Khôi phục trình điều khiển đồ họa</value></data>
+  <data name="CheckGpuTimeoutExplain" xml:space="preserve"><value>TdrLevel ngăn Windows khởi động lại trình điều khiển đồ họa không còn phản hồi, nên một lần treo ngắn thành màn hình đơ hoặc sự cố sập. Microsoft chỉ ghi tài liệu cho việc thử nghiệm trình điều khiển.</value></data>
+  <data name="CheckNvmeDriver" xml:space="preserve"><value>Hàng đợi NVMe bị ép</value></data>
+  <data name="CheckNvmeDriverExplain" xml:space="preserve"><value>Số hàng đợi, độ sâu và cách gộp ngắt thường do Windows và từng SSD thỏa thuận. Giá trị cố định có thể vượt quá khả năng của ổ và gây truy cập chậm hoặc lỗi lưu trữ.</value></data>
+  <data name="CheckModernStandby" xml:space="preserve"><value>Modern Standby đã tắt</value></data>
+  <data name="CheckModernStandbyExplain" xml:space="preserve"><value>PlatformAoAcOverride tắt Modern Standby. Trên máy tính xách tay không có chế độ ngủ S3 cũ, máy sẽ không còn chế độ ngủ nào; trên máy khác đây là lựa chọn cá nhân phổ biến.</value></data>
+  <data name="CheckProgramPriority" xml:space="preserve"><value>Mức ưu tiên cố định cho từng chương trình</value></data>
+  <data name="CheckProgramPriorityExplain" xml:space="preserve"><value>Windows áp dụng mức ưu tiên này mỗi khi chương trình khởi động, kể cả khi công cụ đã đặt nó không còn. Ưu tiên thấp có thể làm ứng dụng giật; ưu tiên cao có thể lấy mất thời gian của âm thanh và thiết bị nhập.</value></data>
+  <data name="CheckProgramCfg" xml:space="preserve"><value>Control Flow Guard đã tắt cho một số chương trình</value></data>
+  <data name="CheckProgramCfgExplain" xml:space="preserve"><value>Control Flow Guard làm lỗi bộ nhớ khó bị khai thác hơn. Một số phần mềm tối ưu âm thầm tắt nó cho danh sách dài gồm trò chơi, trình duyệt và công cụ.</value></data>
+  <data name="CheckQosPolicies" xml:space="preserve"><value>Đánh dấu và giới hạn lưu lượng mạng (QoS)</value></data>
+  <data name="CheckQosPoliciesExplain" xml:space="preserve"><value>Các chính sách này đánh dấu (DSCP) hoặc giới hạn lưu lượng của một chương trình. Bộ định tuyến gia đình và nhà mạng thường bỏ qua dấu, còn giới hạn bị quên làm tải xuống chậm. Trên PC cơ quan, chúng có thể do công ty bạn đặt.</value></data>
   <data name="ScriptsTitle" xml:space="preserve">
     <value>Tập lệnh Marius Heier</value>
   </data>

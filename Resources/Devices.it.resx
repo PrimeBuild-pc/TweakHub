@@ -537,6 +537,35 @@
   <data name="CheckProcessorStateRangeExplain" xml:space="preserve">
     <value>Un tool di tweak ha abbassato il valore massimo che Windows consente per lo stato minimo del processore (normalmente 100%). L'impostazione resta bloccata su quel valore, l'editor del piano non può alzarla e il tweak sul throttling della CPU può fallire. La correzione ripristina il limite di Windows al 100%.</value>
   </data>
+  <data name="CheckStatusReview" xml:space="preserve"><value>Diverso dal predefinito di Windows, forse di proposito</value></data>
+  <data name="ChecksReviewSummary" xml:space="preserve"><value>{0} da valutare: potrebbero essere stati impostati di proposito.</value></data>
+  <data name="CheckItemsHint" xml:space="preserve"><value>Potresti averli impostati di proposito tu o un altro programma (per esempio ThreadPilot). Seleziona solo quelli da riportare al valore predefinito di Windows.</value></data>
+  <data name="CheckSelectFirst" xml:space="preserve"><value>Seleziona prima almeno una voce.</value></data>
+  <data name="RepairBitLockerNote" xml:space="preserve"><value>Questa correzione cambia un'opzione di avvio. Se BitLocker è attivo, tieni a portata di mano la chiave di ripristino: Windows potrebbe chiederla al prossimo riavvio.</value></data>
+  <data name="CheckBcdHardware" xml:space="preserve"><value>Opzioni di avvio forzate per processore e PCI</value></data>
+  <data name="CheckBcdHardwareExplain" xml:space="preserve"><value>x2apicpolicy, usephysicaldestination, configaccesspolicy, usefirmwarepcisettings e xsavedisable scavalcano ciò che Windows rileva da solo. Possono impedire l'avvio del PC e xsavedisable disattiva AVX, richiesto da molti giochi.</value></data>
+  <data name="CheckBcdLimits" xml:space="preserve"><value>Processore o memoria limitati all'avvio</value></data>
+  <data name="CheckBcdLimitsExplain" xml:space="preserve"><value>numproc, truncatememory e removememory fanno usare a Windows meno processori o meno memoria di quelli presenti. Sono opzioni di prova, spesso impostate per errore in msconfig.</value></data>
+  <data name="CheckBcdSecurity" xml:space="preserve"><value>Protezioni di avvio disattivate</value></data>
+  <data name="CheckBcdSecurityExplain" xml:space="preserve"><value>nointegritychecks salta il controllo delle firme dei driver, disableelamdrivers salta il driver antivirus caricato per primo e nx AlwaysOff disattiva Protezione esecuzione programmi. Nessuna di queste opzioni rende il PC più veloce.</value></data>
+  <data name="CheckBcdHypervisor" xml:space="preserve"><value>Hypervisor di Windows disattivato</value></data>
+  <data name="CheckBcdHypervisorExplain" xml:space="preserve"><value>Con hypervisorlaunchtype su off non funzionano integrità della memoria, WSL 2, Windows Sandbox e Hyper-V. C'è chi lo sceglie per usare altri programmi di macchine virtuali; ripristinalo se ti servono queste funzioni.</value></data>
+  <data name="CheckSystemMitigations" xml:space="preserve"><value>Protezioni dagli exploit disattivate per tutto il sistema</value></data>
+  <data name="CheckSystemMitigationsExplain" xml:space="preserve"><value>Control Flow Guard, disposizione casuale della memoria (ASLR), controlli dell'heap o SEHOP sono disattivati per tutti i programmi. Così una vulnerabilità in qualsiasi app è più facile da sfruttare.</value></data>
+  <data name="CheckDpcSettings" xml:space="preserve"><value>Coda di lavoro e controllo di blocco dei driver</value></data>
+  <data name="CheckDpcSettingsExplain" xml:space="preserve"><value>Questi valori cambiano quando Windows esegue il lavoro differito dei driver (DPC) e quando ferma un driver bloccato. Un Windows pulito non li definisce; senza il controllo, un driver difettoso blocca il PC senza lasciare un rapporto di errore.</value></data>
+  <data name="CheckGpuTimeout" xml:space="preserve"><value>Recupero del driver grafico</value></data>
+  <data name="CheckGpuTimeoutExplain" xml:space="preserve"><value>TdrLevel impedisce a Windows di riavviare un driver grafico che non risponde, così un breve blocco diventa uno schermo congelato o un arresto anomalo. Microsoft lo documenta solo per provare i driver.</value></data>
+  <data name="CheckNvmeDriver" xml:space="preserve"><value>Code NVMe forzate</value></data>
+  <data name="CheckNvmeDriverExplain" xml:space="preserve"><value>Numero di code, profondità e raggruppamento degli interrupt vengono normalmente concordati tra Windows e ogni SSD. Valori fissi possono superare ciò che l'unità supporta e causare lentezza o errori di archiviazione.</value></data>
+  <data name="CheckModernStandby" xml:space="preserve"><value>Modern Standby disattivato</value></data>
+  <data name="CheckModernStandbyExplain" xml:space="preserve"><value>PlatformAoAcOverride disattiva Modern Standby. Su un portatile senza la vecchia sospensione S3 non rimane alcuna modalità di sospensione; su altri è una scelta personale diffusa.</value></data>
+  <data name="CheckProgramPriority" xml:space="preserve"><value>Priorità fissa per singoli programmi</value></data>
+  <data name="CheckProgramPriorityExplain" xml:space="preserve"><value>Windows applica questa priorità a ogni avvio del programma, anche dopo aver rimosso lo strumento che l'ha impostata. Una priorità bassa può causare scatti nell'app; una alta può togliere tempo ad audio e input.</value></data>
+  <data name="CheckProgramCfg" xml:space="preserve"><value>Control Flow Guard disattivato per singoli programmi</value></data>
+  <data name="CheckProgramCfgExplain" xml:space="preserve"><value>Control Flow Guard rende più difficile sfruttare gli errori di memoria. Alcuni ottimizzatori lo disattivano senza dirlo per lunghi elenchi di giochi, browser e strumenti.</value></data>
+  <data name="CheckQosPolicies" xml:space="preserve"><value>Contrassegni e limiti del traffico di rete (QoS)</value></data>
+  <data name="CheckQosPoliciesExplain" xml:space="preserve"><value>Questi criteri contrassegnano (DSCP) o limitano il traffico di un programma. Router domestici e provider di solito ignorano i contrassegni, e un limite dimenticato rallenta la rete. Su un PC aziendale possono arrivare dall'azienda.</value></data>
   <data name="ScriptsTitle" xml:space="preserve">
     <value>Script di Marius Heier</value>
   </data>

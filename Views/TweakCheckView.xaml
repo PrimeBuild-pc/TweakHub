@@ -18,6 +18,10 @@
                         <Setter Property="Text" Value="&#xE7BA;"/>
                         <Setter Property="Foreground" Value="{DynamicResource WarningBrush}"/>
                     </DataTrigger>
+                    <DataTrigger Binding="{Binding Status}" Value="Review">
+                        <Setter Property="Text" Value="&#xE946;"/>
+                        <Setter Property="Foreground" Value="{DynamicResource IconBrush}"/>
+                    </DataTrigger>
                     <DataTrigger Binding="{Binding Status}" Value="NeedsAdministrator">
                         <Setter Property="Text" Value="&#xEA18;"/>
                         <Setter Property="Foreground" Value="{DynamicResource IconSecondaryBrush}"/>
@@ -107,6 +111,27 @@
                                     </Button>
                                 </StackPanel>
                             </Grid>
+                            <StackPanel Margin="34,10,0,0">
+                                <StackPanel.Visibility>
+                                    <Binding Path="HasItems">
+                                        <Binding.Converter><BooleanToVisibilityConverter/></Binding.Converter>
+                                    </Binding>
+                                </StackPanel.Visibility>
+                                <TextBlock Text="{loc:Loc Devices:CheckItemsHint}" Style="{StaticResource DescriptionTextStyle}" FontSize="11" Margin="0,0,0,4"/>
+                                <ItemsControl ItemsSource="{Binding Items}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}" AutomationProperties.Name="{Binding Name}" Margin="0,2">
+                                                <StackPanel FlowDirection="LeftToRight">
+                                                    <TextBlock Text="{Binding Name}" TextWrapping="Wrap"/>
+                                                    <TextBlock Text="{Binding Detail}" FontSize="11" FontFamily="Cascadia Mono, Consolas" TextWrapping="Wrap"
+                                                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                                                </StackPanel>
+                                            </CheckBox>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
                             <Border Margin="0,12,0,0" CornerRadius="8" BorderThickness="1"
                                     BorderBrush="{DynamicResource SystemControlBorderBaseLowBrush}"
                                     Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}">

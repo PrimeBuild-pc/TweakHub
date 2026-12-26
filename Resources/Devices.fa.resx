@@ -537,6 +537,35 @@
   <data name="CheckProcessorStateRangeExplain" xml:space="preserve">
     <value>یک ابزار توییک بیشترین مقداری را که Windows برای «حداقل وضعیت پردازنده» اجازه می‌دهد پایین آورده (معمولاً 100%). تنظیم در آن مقدار گیر کرده، ویرایشگر طرح برق نمی‌تواند بالاترش ببرد و توییک CPU throttling ممکن است ناموفق شود. تعمیر، حد 100% ویندوز را برمی‌گرداند.</value>
   </data>
+  <data name="CheckStatusReview" xml:space="preserve"><value>پیش‌فرض Windows نیست، شاید عمدی باشد</value></data>
+  <data name="ChecksReviewSummary" xml:space="preserve"><value>{0} مورد برای بازبینی: ممکن است عمداً تنظیم شده باشند.</value></data>
+  <data name="CheckItemsHint" xml:space="preserve"><value>ممکن است شما یا برنامه دیگری (مثلاً ThreadPilot) این‌ها را عمداً تنظیم کرده باشید. فقط مواردی را انتخاب کنید که می‌خواهید به پیش‌فرض Windows برگردند.</value></data>
+  <data name="CheckSelectFirst" xml:space="preserve"><value>ابتدا دست‌کم یک مورد را انتخاب کنید.</value></data>
+  <data name="RepairBitLockerNote" xml:space="preserve"><value>این کار یک گزینه بوت را تغییر می‌دهد. اگر BitLocker روشن است، کلید بازیابی را در دسترس داشته باشید: Windows ممکن است در راه‌اندازی مجدد بعدی آن را بخواهد.</value></data>
+  <data name="CheckBcdHardware" xml:space="preserve"><value>گزینه‌های بوت تحمیلی پردازنده و PCI</value></data>
+  <data name="CheckBcdHardwareExplain" xml:space="preserve"><value>x2apicpolicy، usephysicaldestination، configaccesspolicy، usefirmwarepcisettings و xsavedisable آنچه Windows خودش تشخیص می‌دهد را نادیده می‌گیرند. ممکن است مانع روشن شدن رایانه شوند و xsavedisable دستورهای AVX را که بسیاری از بازی‌ها لازم دارند خاموش می‌کند.</value></data>
+  <data name="CheckBcdLimits" xml:space="preserve"><value>پردازنده یا حافظه هنگام راه‌اندازی محدود شده</value></data>
+  <data name="CheckBcdLimitsExplain" xml:space="preserve"><value>numproc، truncatememory و removememory باعث می‌شوند Windows از پردازنده یا حافظه‌ای کمتر از آنچه رایانه دارد استفاده کند. این‌ها گزینه‌های آزمایشی هستند که اغلب به‌اشتباه در msconfig تنظیم می‌شوند.</value></data>
+  <data name="CheckBcdSecurity" xml:space="preserve"><value>محافظت‌های بوت خاموش است</value></data>
+  <data name="CheckBcdSecurityExplain" xml:space="preserve"><value>nointegritychecks بررسی امضای درایورها را رد می‌کند، disableelamdrivers درایور آنتی‌ویروس زودهنگام را رد می‌کند و nx AlwaysOff جلوگیری از اجرای داده را خاموش می‌کند. هیچ‌کدام رایانه را سریع‌تر نمی‌کند.</value></data>
+  <data name="CheckBcdHypervisor" xml:space="preserve"><value>هایپروایزر Windows خاموش است</value></data>
+  <data name="CheckBcdHypervisorExplain" xml:space="preserve"><value>وقتی hypervisorlaunchtype روی off باشد، یکپارچگی حافظه، WSL 2، Windows Sandbox و Hyper-V اجرا نمی‌شوند. برخی این را برای برنامه‌های ماشین مجازی دیگر انتخاب می‌کنند؛ اگر به این قابلیت‌ها نیاز دارید آن را برگردانید.</value></data>
+  <data name="CheckSystemMitigations" xml:space="preserve"><value>محافظت در برابر اکسپلویت برای کل سیستم خاموش است</value></data>
+  <data name="CheckSystemMitigationsExplain" xml:space="preserve"><value>Control Flow Guard، تصادفی‌سازی حافظه (ASLR)، بررسی‌های heap یا SEHOP برای همه برنامه‌ها خاموش است. این کار بهره‌برداری از آسیب‌پذیری هر برنامه‌ای را آسان‌تر می‌کند.</value></data>
+  <data name="CheckDpcSettings" xml:space="preserve"><value>صف کار درایورها و نگهبان</value></data>
+  <data name="CheckDpcSettingsExplain" xml:space="preserve"><value>این مقادیر زمان اجرای کارهای معوق درایور (DPC) و زمان توقف درایور گیرکرده توسط Windows را تغییر می‌دهند. Windows تمیز آن‌ها را تعریف نمی‌کند؛ بدون نگهبان، درایور معیوب رایانه را قفل می‌کند و گزارش خطایی باقی نمی‌گذارد.</value></data>
+  <data name="CheckGpuTimeout" xml:space="preserve"><value>بازیابی درایور گرافیک</value></data>
+  <data name="CheckGpuTimeoutExplain" xml:space="preserve"><value>TdrLevel مانع می‌شود Windows درایور گرافیکی را که دیگر پاسخ نمی‌دهد دوباره راه‌اندازی کند، پس یک مکث کوتاه به صفحه قفل‌شده یا خرابی تبدیل می‌شود. Microsoft آن را فقط برای آزمایش درایور مستند کرده است.</value></data>
+  <data name="CheckNvmeDriver" xml:space="preserve"><value>صف‌های NVMe تحمیلی</value></data>
+  <data name="CheckNvmeDriverExplain" xml:space="preserve"><value>تعداد و عمق صف‌ها و گروه‌بندی وقفه‌ها معمولاً میان Windows و هر SSD توافق می‌شود. مقادیر ثابت می‌توانند از توان درایو بیشتر باشند و باعث کندی دسترسی یا خطای ذخیره‌سازی شوند.</value></data>
+  <data name="CheckModernStandby" xml:space="preserve"><value>Modern Standby خاموش است</value></data>
+  <data name="CheckModernStandbyExplain" xml:space="preserve"><value>PlatformAoAcOverride قابلیت Modern Standby را خاموش می‌کند. در لپ‌تاپی بدون حالت خواب قدیمی S3 هیچ حالت خوابی باقی نمی‌ماند؛ در دیگر دستگاه‌ها انتخاب شخصی رایجی است.</value></data>
+  <data name="CheckProgramPriority" xml:space="preserve"><value>اولویت ثابت برای برنامه‌های خاص</value></data>
+  <data name="CheckProgramPriorityExplain" xml:space="preserve"><value>Windows این اولویت را هر بار که برنامه اجرا می‌شود اعمال می‌کند، حتی پس از حذف ابزاری که آن را تنظیم کرده. اولویت پایین می‌تواند باعث لکنت برنامه شود؛ اولویت بالا می‌تواند از صدا و ورودی زمان بگیرد.</value></data>
+  <data name="CheckProgramCfg" xml:space="preserve"><value>Control Flow Guard برای برنامه‌های خاص خاموش است</value></data>
+  <data name="CheckProgramCfgExplain" xml:space="preserve"><value>Control Flow Guard بهره‌برداری از اشکال‌های حافظه را سخت‌تر می‌کند. برخی بهینه‌سازها بی‌خبر آن را برای فهرست‌های بلندی از بازی‌ها، مرورگرها و ابزارها خاموش می‌کنند.</value></data>
+  <data name="CheckQosPolicies" xml:space="preserve"><value>نشانه‌گذاری و محدودیت ترافیک شبکه (QoS)</value></data>
+  <data name="CheckQosPoliciesExplain" xml:space="preserve"><value>این سیاست‌ها ترافیک یک برنامه را نشانه‌گذاری (DSCP) یا محدود می‌کنند. روترهای خانگی و ارائه‌دهندگان معمولاً نشانه‌ها را نادیده می‌گیرند و محدودیتِ فراموش‌شده دانلودها را کند می‌کند. در رایانه کاری ممکن است از طرف شرکت شما باشند.</value></data>
   <data name="ScriptsTitle" xml:space="preserve">
     <value>اسکریپت‌های Marius Heier</value>
   </data>

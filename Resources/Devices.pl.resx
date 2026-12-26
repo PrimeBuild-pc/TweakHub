@@ -537,6 +537,35 @@
   <data name="CheckProcessorStateRangeExplain" xml:space="preserve">
     <value>Narzędzie do modyfikowania ustawień obniżyło górny limit minimalnego stanu procesora do wartości niższej niż dopuszczana przez Windows (zwykle 100%). Ustawienie pozostaje zablokowane na tej wartości, edytor planu zasilania nie może jej podnieść, a poprawka ograniczania taktowania procesora może nie zadziałać. Naprawa przywraca limit Windows wynoszący 100%.</value>
   </data>
+  <data name="CheckStatusReview" xml:space="preserve"><value>Inne niż domyślne w Windows, być może celowo</value></data>
+  <data name="ChecksReviewSummary" xml:space="preserve"><value>{0} do sprawdzenia: mogły zostać ustawione celowo.</value></data>
+  <data name="CheckItemsHint" xml:space="preserve"><value>Ty lub inny program (na przykład ThreadPilot) mogliście ustawić te wartości celowo. Zaznacz tylko te, które mają wrócić do wartości domyślnych Windows.</value></data>
+  <data name="CheckSelectFirst" xml:space="preserve"><value>Najpierw zaznacz co najmniej jedną pozycję.</value></data>
+  <data name="RepairBitLockerNote" xml:space="preserve"><value>To zmienia opcję rozruchu. Jeśli BitLocker jest włączony, miej pod ręką klucz odzyskiwania: Windows może o niego poprosić przy następnym uruchomieniu.</value></data>
+  <data name="CheckBcdHardware" xml:space="preserve"><value>Wymuszone opcje rozruchu procesora i PCI</value></data>
+  <data name="CheckBcdHardwareExplain" xml:space="preserve"><value>x2apicpolicy, usephysicaldestination, configaccesspolicy, usefirmwarepcisettings i xsavedisable nadpisują to, co Windows wykrywa samodzielnie. Mogą uniemożliwić uruchomienie komputera, a xsavedisable wyłącza AVX, którego wymaga wiele gier.</value></data>
+  <data name="CheckBcdLimits" xml:space="preserve"><value>Ograniczony procesor lub pamięć przy starcie</value></data>
+  <data name="CheckBcdLimitsExplain" xml:space="preserve"><value>numproc, truncatememory i removememory sprawiają, że Windows używa mniej procesorów lub mniej pamięci, niż ma komputer. To opcje testowe, często ustawiane przez pomyłkę w msconfig.</value></data>
+  <data name="CheckBcdSecurity" xml:space="preserve"><value>Zabezpieczenia rozruchu wyłączone</value></data>
+  <data name="CheckBcdSecurityExplain" xml:space="preserve"><value>nointegritychecks pomija sprawdzanie podpisów sterowników, disableelamdrivers pomija sterownik antywirusowy ładowany na początku rozruchu, a nx AlwaysOff wyłącza funkcję zapobiegania wykonywaniu danych. Żadna z tych opcji nie przyspiesza komputera.</value></data>
+  <data name="CheckBcdHypervisor" xml:space="preserve"><value>Hiperwizor Windows wyłączony</value></data>
+  <data name="CheckBcdHypervisorExplain" xml:space="preserve"><value>Gdy hypervisorlaunchtype ma wartość off, nie działają integralność pamięci, WSL 2, Piaskownica systemu Windows ani Hyper-V. Niektórzy wybierają to z myślą o innych programach do maszyn wirtualnych; przywróć to ustawienie, jeśli potrzebujesz tych funkcji.</value></data>
+  <data name="CheckSystemMitigations" xml:space="preserve"><value>Ochrona przed exploitami wyłączona w całym systemie</value></data>
+  <data name="CheckSystemMitigationsExplain" xml:space="preserve"><value>Ochrona przepływu sterowania (Control Flow Guard), losowy układ pamięci (ASLR), kontrole sterty lub SEHOP są wyłączone dla wszystkich programów. Ułatwia to wykorzystanie luki w dowolnej aplikacji.</value></data>
+  <data name="CheckDpcSettings" xml:space="preserve"><value>Kolejka zadań sterowników i nadzór</value></data>
+  <data name="CheckDpcSettingsExplain" xml:space="preserve"><value>Te wartości zmieniają, kiedy Windows wykonuje odroczoną pracę sterowników (DPC) i kiedy zatrzymuje zawieszony sterownik. Czysty Windows ich nie definiuje; bez nadzoru wadliwy sterownik zawiesza komputer i nie zostawia raportu o błędzie.</value></data>
+  <data name="CheckGpuTimeout" xml:space="preserve"><value>Odzyskiwanie sterownika graficznego</value></data>
+  <data name="CheckGpuTimeoutExplain" xml:space="preserve"><value>TdrLevel nie pozwala Windows ponownie uruchomić sterownika graficznego, który przestał odpowiadać, więc krótkie zawieszenie zmienia się w zamrożony ekran lub awarię. Microsoft opisuje tę wartość tylko na potrzeby testowania sterowników.</value></data>
+  <data name="CheckNvmeDriver" xml:space="preserve"><value>Wymuszone kolejki NVMe</value></data>
+  <data name="CheckNvmeDriverExplain" xml:space="preserve"><value>Liczba i głębokość kolejek oraz grupowanie przerwań są zwykle uzgadniane między Windows a każdym dyskiem SSD. Sztywne wartości mogą przekraczać możliwości dysku i powodować wolny dostęp lub błędy pamięci masowej.</value></data>
+  <data name="CheckModernStandby" xml:space="preserve"><value>Modern Standby wyłączone</value></data>
+  <data name="CheckModernStandbyExplain" xml:space="preserve"><value>PlatformAoAcOverride wyłącza Modern Standby. Na laptopie bez starszego trybu uśpienia S3 nie zostaje wtedy żaden tryb uśpienia; na innych to częsty osobisty wybór.</value></data>
+  <data name="CheckProgramPriority" xml:space="preserve"><value>Stały priorytet dla wybranych programów</value></data>
+  <data name="CheckProgramPriorityExplain" xml:space="preserve"><value>Windows stosuje ten priorytet przy każdym uruchomieniu programu, nawet po usunięciu narzędzia, które go ustawiło. Niski priorytet może powodować przycinanie aplikacji; wysoki może zabierać czas dźwiękowi i urządzeniom wejściowym.</value></data>
+  <data name="CheckProgramCfg" xml:space="preserve"><value>Ochrona przepływu sterowania wyłączona dla wybranych programów</value></data>
+  <data name="CheckProgramCfgExplain" xml:space="preserve"><value>Ochrona przepływu sterowania (Control Flow Guard) utrudnia wykorzystanie błędów pamięci. Niektóre optymalizatory wyłączają ją bez informowania dla długich list gier, przeglądarek i narzędzi.</value></data>
+  <data name="CheckQosPolicies" xml:space="preserve"><value>Oznaczenia i limity ruchu sieciowego (QoS)</value></data>
+  <data name="CheckQosPoliciesExplain" xml:space="preserve"><value>Te zasady oznaczają (DSCP) lub ograniczają ruch programu. Routery domowe i dostawcy zwykle ignorują oznaczenia, a zapomniany limit spowalnia pobieranie. Na komputerze służbowym mogą pochodzić z Twojej firmy.</value></data>
   <data name="ScriptsTitle" xml:space="preserve">
     <value>Skrypty Mariusa Heiera</value>
   </data>

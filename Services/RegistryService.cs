@@ -883,7 +883,13 @@ namespace TweakHub.Services
         /// <summary>The equivalent reg.exe command, shown in previews so every change is visible before it runs.</summary>
         public string ToRegCommand() => Value is null
             ? $"reg delete \"{KeyPath}\" /v \"{ValueName}\" /f"
-            : $"reg add \"{KeyPath}\" /v \"{ValueName}\" /t {(Kind == RegistryValueKind.String ? "REG_SZ" : "REG_DWORD")} /d {Value} /f";
+            : $"reg add \"{KeyPath}\" /v \"{ValueName}\" /t {Kind switch
+            {
+                RegistryValueKind.String => "REG_SZ",
+                RegistryValueKind.QWord => "REG_QWORD",
+                RegistryValueKind.Binary => "REG_BINARY",
+                _ => "REG_DWORD"
+            }} /d {(Value is byte[] bytes ? Convert.ToHexString(bytes) : Value)} /f";
     }
 
     internal sealed class RegistryBackup

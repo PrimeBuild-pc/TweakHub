@@ -537,6 +537,35 @@
   <data name="CheckProcessorStateRangeExplain" xml:space="preserve">
     <value>Una herramienta de ajustes redujo el valor más alto que Windows permite para el estado mínimo del procesador (normalmente 100 %). La configuración queda fija en ese valor, el editor del plan no puede subirla y el ajuste de limitación de la CPU puede fallar. La reparación restablece el límite de Windows del 100 %.</value>
   </data>
+  <data name="CheckStatusReview" xml:space="preserve"><value>No es el valor de Windows, quizá a propósito</value></data>
+  <data name="ChecksReviewSummary" xml:space="preserve"><value>{0} por revisar: puede que se hayan configurado a propósito.</value></data>
+  <data name="CheckItemsHint" xml:space="preserve"><value>Puede que estos valores se hayan configurado a propósito, por ti o por otro programa (por ejemplo, ThreadPilot). Selecciona solo los que quieras devolver al valor predeterminado de Windows.</value></data>
+  <data name="CheckSelectFirst" xml:space="preserve"><value>Primero selecciona al menos una entrada.</value></data>
+  <data name="RepairBitLockerNote" xml:space="preserve"><value>Esto cambia una opción de arranque. Si BitLocker está activado, ten a mano la clave de recuperación: Windows puede pedirla en el próximo reinicio.</value></data>
+  <data name="CheckBcdHardware" xml:space="preserve"><value>Opciones de arranque forzadas de procesador y PCI</value></data>
+  <data name="CheckBcdHardwareExplain" xml:space="preserve"><value>x2apicpolicy, usephysicaldestination, configaccesspolicy, usefirmwarepcisettings y xsavedisable anulan lo que Windows detecta por sí mismo. Pueden impedir que el PC arranque, y xsavedisable desactiva AVX, que muchos juegos necesitan.</value></data>
+  <data name="CheckBcdLimits" xml:space="preserve"><value>Procesador o memoria limitados en el arranque</value></data>
+  <data name="CheckBcdLimitsExplain" xml:space="preserve"><value>numproc, truncatememory y removememory hacen que Windows use menos procesadores o menos memoria de los que tiene el PC. Son opciones de prueba, a menudo activadas por error en msconfig.</value></data>
+  <data name="CheckBcdSecurity" xml:space="preserve"><value>Protecciones de arranque desactivadas</value></data>
+  <data name="CheckBcdSecurityExplain" xml:space="preserve"><value>nointegritychecks omite la comprobación de firmas de controladores, disableelamdrivers omite el controlador antivirus de inicio temprano y nx AlwaysOff desactiva la Prevención de ejecución de datos. Ninguna de ellas hace más rápido el PC.</value></data>
+  <data name="CheckBcdHypervisor" xml:space="preserve"><value>Hipervisor de Windows desactivado</value></data>
+  <data name="CheckBcdHypervisorExplain" xml:space="preserve"><value>Con hypervisorlaunchtype en off no pueden funcionar la integridad de memoria, WSL 2, Espacio aislado de Windows ni Hyper-V. Algunas personas lo eligen para usar otros programas de máquinas virtuales; restáuralo si necesitas esas funciones.</value></data>
+  <data name="CheckSystemMitigations" xml:space="preserve"><value>Protecciones contra exploits desactivadas en todo el sistema</value></data>
+  <data name="CheckSystemMitigationsExplain" xml:space="preserve"><value>Protección de flujo de control, la aleatorización de memoria (ASLR), las comprobaciones del montón o SEHOP están desactivadas para todos los programas. Así es más fácil explotar una vulnerabilidad en cualquier aplicación.</value></data>
+  <data name="CheckDpcSettings" xml:space="preserve"><value>Cola de trabajo de controladores y vigilancia</value></data>
+  <data name="CheckDpcSettingsExplain" xml:space="preserve"><value>Estos valores cambian cuándo Windows ejecuta el trabajo diferido de los controladores (DPC) y cuándo detiene un controlador bloqueado. Un Windows limpio no los define; sin la vigilancia, un controlador defectuoso congela el PC y no deja informe de errores.</value></data>
+  <data name="CheckGpuTimeout" xml:space="preserve"><value>Recuperación del controlador gráfico</value></data>
+  <data name="CheckGpuTimeoutExplain" xml:space="preserve"><value>TdrLevel impide que Windows reinicie un controlador gráfico que ya no responde, de modo que un bloqueo breve se convierte en una pantalla congelada o un fallo. Microsoft lo documenta solo para probar controladores.</value></data>
+  <data name="CheckNvmeDriver" xml:space="preserve"><value>Colas NVMe forzadas</value></data>
+  <data name="CheckNvmeDriverExplain" xml:space="preserve"><value>El número de colas, su profundidad y la agrupación de interrupciones normalmente se acuerdan entre Windows y cada SSD. Los valores fijos pueden superar lo que admite la unidad y causar lentitud o errores de almacenamiento.</value></data>
+  <data name="CheckModernStandby" xml:space="preserve"><value>Modern Standby desactivado</value></data>
+  <data name="CheckModernStandbyExplain" xml:space="preserve"><value>PlatformAoAcOverride desactiva Modern Standby. En un portátil sin la antigua suspensión S3 no queda ningún modo de suspensión; en otros es una elección personal habitual.</value></data>
+  <data name="CheckProgramPriority" xml:space="preserve"><value>Prioridad fija para programas concretos</value></data>
+  <data name="CheckProgramPriorityExplain" xml:space="preserve"><value>Windows aplica esta prioridad cada vez que se inicia el programa, incluso después de quitar la herramienta que la configuró. Una prioridad baja puede causar tirones en una aplicación; una alta puede restar tiempo al audio y a la entrada.</value></data>
+  <data name="CheckProgramCfg" xml:space="preserve"><value>Protección de flujo de control desactivada para programas concretos</value></data>
+  <data name="CheckProgramCfgExplain" xml:space="preserve"><value>Protección de flujo de control dificulta explotar errores de memoria. Algunos optimizadores la desactivan sin avisar para largas listas de juegos, navegadores y herramientas.</value></data>
+  <data name="CheckQosPolicies" xml:space="preserve"><value>Marcas y límites del tráfico de red (QoS)</value></data>
+  <data name="CheckQosPoliciesExplain" xml:space="preserve"><value>Estas directivas marcan (DSCP) o limitan el tráfico de un programa. Los routers domésticos y los proveedores suelen ignorar las marcas, y un límite olvidado ralentiza las descargas. En un PC de trabajo pueden venir de tu empresa.</value></data>
   <data name="ScriptsTitle" xml:space="preserve">
     <value>Scripts de Marius Heier</value>
   </data>
