@@ -67,6 +67,7 @@ Jalankan dengan hak tinggi di konsol terlihat dengan disclaimer-nya sendiri. Arg
   <data name="LayoutRoleAudio" xml:space="preserve"><value>Audio</value></data>
   <data name="LayoutNoteHybrid" xml:space="preserve"><value>CPU hibrida: hanya P-core yang dipakai.</value></data>
   <data name="LayoutNoteCache" xml:space="preserve"><value>CPU dengan beberapa cache L3 (CCD): perangkat ditempatkan di CCD tanpa 3D V-Cache, atau di CCD tanpa CPU 0 jika cache sama.</value></data>
+  <data name="LayoutNotePreferred" xml:space="preserve"><value>Windows memeringkat beberapa inti CPU ini di atas yang lain: tata letak membiarkannya bebas jika bisa. Ini urutan pilihan, bukan peningkatan yang terbukti.</value></data>
   <data name="LayoutNoteShared" xml:space="preserve"><value>CPU ini punya 6 core atau kurang: jaringan dan audio berbagi satu core.</value></data>
   <data name="LayoutRss" xml:space="preserve"><value>RSS jaringan tidak diubah: memindahkan awalnya membuat Windows juga mengubah antrean dan prosesor, yang tidak dapat dipulihkan persis.</value></data>
   <data name="LayoutUnavailable" xml:space="preserve"><value>Tidak ada tata letak yang dapat disarankan di PC ini: beberapa grup prosesor, terlalu sedikit core, atau topologi tidak terbaca.</value></data>

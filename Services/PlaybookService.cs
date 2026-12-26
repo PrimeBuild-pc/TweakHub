@@ -868,6 +868,14 @@ public sealed class PlaybookService
                 return false;
             }
         }
+        // The same rule as the editor: a playbook made on another PC must not turn MSI on where this device or its driver has it off.
+        if (changes.Any(change => change is { ValueName: "MSISupported", Value: int and not 0 })
+            && await Task.Run(InterruptService.ReadDevices) is { } devices
+            && devices.FirstOrDefault(item => item.Id.Equals(step.ReferenceId, StringComparison.OrdinalIgnoreCase)) is { MsiEnabled: false, MsiBlock: not MsiBlock.None } blocked)
+        {
+            setDetails(blocked.MsiBlockText);
+            return false;
+        }
         var error = await RegistryService.Instance.ApplyValuesWithDetailsAsync(changes);
         if (error is not null) setDetails(error);
         return error is null;

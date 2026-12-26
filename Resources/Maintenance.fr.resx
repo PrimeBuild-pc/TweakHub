@@ -67,6 +67,7 @@ Lancement avec élévation dans une console visible avec son propre avertissemen
   <data name="LayoutRoleAudio" xml:space="preserve"><value>Audio</value></data>
   <data name="LayoutNoteHybrid" xml:space="preserve"><value>CPU hybride : seuls les P-cores sont utilisés.</value></data>
   <data name="LayoutNoteCache" xml:space="preserve"><value>CPU avec plusieurs caches L3 (CCD) : les périphériques vont sur le CCD sans 3D V-Cache, ou sur celui sans CPU 0 quand les caches sont égaux.</value></data>
+  <data name="LayoutNotePreferred" xml:space="preserve"><value>Windows classe certains cœurs de ce CPU au-dessus des autres : la répartition les laisse libres quand c’est possible. C’est un ordre de choix, pas un gain prouvé.</value></data>
   <data name="LayoutNoteShared" xml:space="preserve"><value>Ce CPU a 6 cœurs ou moins : réseau et audio partagent un cœur.</value></data>
   <data name="LayoutRss" xml:space="preserve"><value>Le RSS réseau n’est pas modifié : déplacer son début fait aussi changer à Windows les files et processeurs, sans restauration exacte possible.</value></data>
   <data name="LayoutUnavailable" xml:space="preserve"><value>Aucune disposition possible sur ce PC : plusieurs groupes de processeurs, trop peu de cœurs ou topologie illisible.</value></data>

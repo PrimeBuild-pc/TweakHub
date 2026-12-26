@@ -63,6 +63,95 @@ public class InterruptLayoutTests
     }
 
     [Test]
+    public void LowestSchedulingClassGoesFirstAndEqualOnesKeepTheOldOrder()
+    {
+        // Eight cores where Windows prefers cores 6 and 7 (CPU 12-15).
+        var ranked = Cpus(8).Select(cpu => cpu with { SchedulingClass = (byte)(cpu.Core >= 6 ? 3 : cpu.Core == 1 ? 1 : 2) }).ToList();
+        var layout = InterruptLayoutPlanner.Plan(ranked, []);
+        var equal = InterruptLayoutPlanner.Plan(Cpus(8).Select(cpu => cpu with { SchedulingClass = 2 }).ToList(), []);
+        // Lunar Lake: four P-cores, all three candidates are needed anyway.
+        var laptop = InterruptLayoutPlanner.Plan(Cpus(8, smt: 1, efficiency: core => (byte)(core < 4 ? 1 : 0))
+            .Select(cpu => cpu with { SchedulingClass = (byte)(cpu.Index is 1 or 2 ? 2 : 1) }).ToList(), []);
+        // A favoured core outside the allowed set never matters: the CCD and P-core rules come first.
+        var cached = InterruptLayoutPlanner.Plan(Cpus(16).Select(cpu => cpu with { SchedulingClass = (byte)(cpu.Index >= 16 ? 9 : 1) }).ToList(),
+            [new(Mask(0, 16), 96 << 20), new(Mask(16, 16), 32 << 20)]);
+        Assert.Multiple(() =>
+        {
+            Assert.That(layout.CpuByRole.Values, Is.EqualTo(new[] { 2, 10, 8, 6 }));
+            Assert.That(layout.PreferredCoresLeftFree, Is.True);
+            Assert.That(equal.CpuByRole.Values, Is.EqualTo(new[] { 14, 12, 10, 8 }));
+            Assert.That(equal.PreferredCoresLeftFree, Is.False);
+            Assert.That(laptop.CpuByRole.Values, Is.EqualTo(new[] { 3, 2, 1, 1 }));
+            Assert.That(laptop.PreferredCoresLeftFree, Is.False, "Nothing is left free, so nothing is claimed");
+            Assert.That(cached.CpuByRole.Values, Has.All.GreaterThanOrEqualTo(16));
+        });
+    }
+
+    [Test]
+    public void SchedulingClassesAreReadFromTheCpuSetsOrNotAtAll()
+    {
+        static byte[] Set(int cpu, byte schedulingClass, int type = 0, int size = 32)
+        {
+            var bytes = new byte[size];
+            BitConverter.GetBytes(size).CopyTo(bytes, 0);
+            BitConverter.GetBytes(type).CopyTo(bytes, 4);
+            bytes[14] = (byte)cpu;
+            bytes[20] = schedulingClass;
+            return bytes;
+        }
+        var cpus = Cpus(2, smt: 1);
+        byte[] Classes(params byte[][] sets) => CpuTopology.WithSchedulingClasses(cpus, sets.SelectMany(set => set).ToArray()).Select(cpu => cpu.SchedulingClass).ToArray();
+        Assert.Multiple(() =>
+        {
+            Assert.That(Classes(Set(1, 4), Set(0, 2)), Is.EqualTo(new byte[] { 2, 4 }));
+            Assert.That(Classes(Set(0, 2), Set(9, 9, type: 7, size: 40), Set(1, 4)), Is.EqualTo(new byte[] { 2, 4 }), "Unknown entries are skipped");
+            Assert.That(Classes(Set(0, 2)), Is.EqualTo(new byte[] { 0, 0 }), "A partial list ranks nothing");
+            Assert.That(Classes(), Is.EqualTo(new byte[] { 0, 0 }));
+            Assert.That(Classes(Set(0, 2), [255, 0, 0, 0, 0, 0, 0, 0]), Is.EqualTo(new byte[] { 0, 0 }), "Bad data ranks nothing");
+        });
+    }
+
+    [Test]
+    public void MsiIsOfferedOnlyWhereHardwareAndDriverAllowIt()
+    {
+        static InterruptDevice Device(string cls = "Display", bool key = true, bool on = false, PciInterrupts? hardware = PciInterrupts.LineBased | PciInterrupts.Msi, bool driverOff = false) =>
+            new(@"PCI\X", "X", cls, key, on, null, InterruptPriority.Undefined, 0, 0) { Hardware = hardware, MaxMessages = 16, MsiOffByDriver = driverOff };
+        Assert.Multiple(() =>
+        {
+            Assert.That(Device().MsiBlock, Is.EqualTo(MsiBlock.None));
+            Assert.That(Device(hardware: PciInterrupts.MsiX).MsiBlock, Is.EqualTo(MsiBlock.None));
+            Assert.That(Device(hardware: null).MsiBlock, Is.EqualTo(MsiBlock.None), "Windows does not say: the driver's key decides, as before");
+            Assert.That(Device(hardware: PciInterrupts.LineBased).MsiBlock, Is.EqualTo(MsiBlock.Hardware));
+            Assert.That(Device(driverOff: true).MsiBlock, Is.EqualTo(MsiBlock.Driver));
+            Assert.That(Device(key: false).MsiBlock, Is.EqualTo(MsiBlock.NoDriverKey));
+            Assert.That(Device("SCSIAdapter").MsiBlock, Is.EqualTo(MsiBlock.Storage));
+            Assert.That(Device("HDC", on: true).CanChangeMsi, Is.False, "Storage is never touched");
+            Assert.That(Device(on: true, driverOff: true).CanChangeMsi, Is.True, "What is on can be turned off");
+            Assert.That(Device(driverOff: true).CanChangeMsi, Is.False);
+            Assert.That(Device().HardwareText, Does.StartWith("MSI").And.Contain("16"));
+            Assert.That(Device(hardware: PciInterrupts.LineBased).HardwareText, Is.EqualTo(TweakHub.Localization.L.Get("Devices:InterruptLineBased")));
+            Assert.That(Device(hardware: null).HardwareText, Is.EqualTo("–"));
+            Assert.That(InterruptLayoutPlanner.MsiCandidates(new[] { Device(), Device(driverOff: true), Device(hardware: PciInterrupts.LineBased), Device(on: true) }
+                .Select(device => new InterruptLayoutRow(device, InterruptRole.Gpu, 2, 4, false))), Has.Count.EqualTo(1));
+        });
+    }
+
+    [Test]
+    public void AnMsiZeroIsTheDriversUnlessItsInfOnlyTurnsMsiOn()
+    {
+        const string key = @"HKR,""Interrupt Management\MessageSignaledInterruptProperties"",";
+        Assert.Multiple(() =>
+        {
+            Assert.That(InterruptService.IsOffByDriver(key + "MSISupported,0x00010001,0"), Is.True);
+            Assert.That(InterruptService.IsOffByDriver(key + "MSISupported,0x00010001,0x0"), Is.True);
+            Assert.That(InterruptService.IsOffByDriver("[x]\r\n" + key + "\"MSISupported\", %REG_DWORD%, 1 ; on\r\n"), Is.False);
+            Assert.That(InterruptService.IsOffByDriver(key + "MSISupported,0x00010001,1\r\n; " + key + "MSISupported,0x00010001,0"), Is.False, "Comments do not count");
+            Assert.That(InterruptService.IsOffByDriver(key + "MSISupported,0x00010001,1\r\n" + key + "MSISupported,0x00010001,0"), Is.True, "Both: respect the 0");
+            Assert.That(InterruptService.IsOffByDriver("[Version]"), Is.True);
+        });
+    }
+
+    [Test]
     public void RolesComeFromTheClassAndHdAudioFromTheClassCode()
     {
         static InterruptDevice Device(string cls, bool hdAudio = false, int policy = 0, ulong mask = 0) =>

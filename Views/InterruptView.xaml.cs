@@ -27,7 +27,7 @@ public partial class InterruptView : UserControl
             ModeLabel.Visibility = MsiCheckBox.Visibility = PriorityLabel.Visibility = PriorityBox.Visibility = MsiChartPanel.Visibility = value ? Visibility.Collapsed : Visibility.Visible;
             AffinityLabel.Visibility = AffinityEditor.Visibility = value ? Visibility.Visible : Visibility.Collapsed;
             LayoutButton.Visibility = value && _canSetAffinity ? Visibility.Visible : Visibility.Collapsed;
-            foreach (var index in new[] { 2, 3, 4 }) DevicesGrid.Columns[index].Visibility = value ? Visibility.Collapsed : Visibility.Visible;
+            foreach (var index in new[] { 2, 3, 4, 5 }) DevicesGrid.Columns[index].Visibility = value ? Visibility.Collapsed : Visibility.Visible;
         }
     }
 
@@ -124,9 +124,10 @@ public partial class InterruptView : UserControl
         }
         EditorCard.Visibility = Visibility.Visible;
         EditorTitle.Text = device.Name;
-        MsiCheckBox.IsEnabled = device.MsiCapable;
+        MsiCheckBox.IsEnabled = device.CanChangeMsi;
         MsiCheckBox.IsChecked = device.MsiEnabled;
-        MsiCheckBox.ToolTip = device.MsiCapable ? null : L.Get("Devices:MsiNotSupported");
+        MsiBlockText.Text = device.MsiBlockText;
+        MsiBlockText.Visibility = !AffinityOnly && device.MsiBlock != MsiBlock.None ? Visibility.Visible : Visibility.Collapsed;
         PriorityBox.SelectedIndex = (int)device.Priority;
         foreach (var button in _cpuButtons)
             button.IsChecked = device.HasAffinity && (device.AffinityMask >> (int)button.Tag & 1) == 1;
@@ -144,7 +145,7 @@ public partial class InterruptView : UserControl
     {
         if (DevicesGrid.SelectedItem is not InterruptDevice device) return;
         var mask = _cpuButtons.Where(button => button.IsChecked == true).Aggregate(0UL, (value, button) => value | 1UL << (int)button.Tag);
-        bool? msi = !AffinityOnly && device.MsiCapable && MsiCheckBox.IsChecked != device.MsiEnabled ? MsiCheckBox.IsChecked == true : null;
+        bool? msi = !AffinityOnly && device.CanChangeMsi && MsiCheckBox.IsChecked != device.MsiEnabled ? MsiCheckBox.IsChecked == true : null;
         InterruptPriority? priority = !AffinityOnly && (PriorityBox.SelectedItem as ComboBoxItem)?.Tag is InterruptPriority level && level != device.Priority ? level : null;
         if (AffinityOnly && AutomaticAffinity.IsChecked != true && (!_canSetAffinity || mask == 0))
         {
@@ -235,6 +236,7 @@ public partial class InterruptView : UserControl
             lines.Add(L.Format("Maintenance:LayoutFrontJack", names.GetValueOrDefault(@"SWD\MMDEVAPI\" + endpoint.Id) ?? endpoint.Id));
         if (layout.HybridPerformanceOnly) lines.Add(L.Get("Maintenance:LayoutNoteHybrid"));
         if (layout.CacheGroupChosen) lines.Add(L.Get("Maintenance:LayoutNoteCache"));
+        if (layout.PreferredCoresLeftFree) lines.Add(L.Get("Maintenance:LayoutNotePreferred"));
         if (layout.SharedNetworkAudio) lines.Add(L.Get("Maintenance:LayoutNoteShared"));
         if (rows.Any(row => row.Role == InterruptRole.Network)) lines.Add(L.Get("Maintenance:LayoutRss"));
         // Set in the registry is not the same as in use: the interrupts Windows allocated in this boot tell.

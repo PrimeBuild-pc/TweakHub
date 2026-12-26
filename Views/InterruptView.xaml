@@ -84,6 +84,7 @@
                             <DataGridTextColumn Header="{loc:Loc Security:ColumnName}" Binding="{Binding Name}" Width="3*"/>
                             <DataGridTextColumn Header="{loc:Loc Devices:ColumnClass}" Binding="{Binding Class}" Width="*"/>
                             <DataGridTextColumn Header="{loc:Loc Devices:ColumnMode}" Binding="{Binding ModeText}" Width="*"/>
+                            <DataGridTextColumn Header="{loc:Loc Devices:ColumnHardware}" Binding="{Binding HardwareText}" Width="*"/>
                             <DataGridTextColumn Header="{loc:Loc Devices:ColumnLimit}" Binding="{Binding LimitText}" Width="Auto"/>
                             <DataGridTextColumn Header="{loc:Loc Devices:ColumnPriority}" Binding="{Binding PriorityText}" Width="*"/>
                             <DataGridTextColumn Header="{loc:Loc Devices:ColumnAffinity}" Binding="{Binding AffinityText}" Width="2*"/>
@@ -107,7 +108,10 @@
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
                         <TextBlock x:Name="ModeLabel" Text="{loc:Loc Devices:ColumnMode}" Style="{StaticResource LabelTextStyle}" Margin="0,0,0,10"/>
-                        <CheckBox x:Name="MsiCheckBox" Grid.Column="1" Content="{loc:Loc Devices:UseMsi}" Margin="0,0,0,10"/>
+                        <StackPanel Grid.Column="1" Margin="0,0,0,10">
+                            <CheckBox x:Name="MsiCheckBox" Content="{loc:Loc Devices:UseMsi}"/>
+                            <TextBlock x:Name="MsiBlockText" Style="{StaticResource DescriptionTextStyle}" FontSize="11" Margin="0,4,0,0" Visibility="Collapsed"/>
+                        </StackPanel>
                         <TextBlock x:Name="PriorityLabel" Grid.Row="1" Text="{loc:Loc Devices:ColumnPriority}" Style="{StaticResource LabelTextStyle}" Margin="0,0,0,10"/>
                         <ComboBox x:Name="PriorityBox" Style="{StaticResource FluentDropDownStyle}" Grid.Row="1" Grid.Column="1" Width="200" HorizontalAlignment="Left" Margin="0,0,0,10"
                                   AutomationProperties.Name="{loc:Loc Devices:ColumnPriority}"/>

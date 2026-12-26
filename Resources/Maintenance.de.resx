@@ -67,6 +67,7 @@ Start mit erhöhten Rechten in einer sichtbaren Konsole mit eigenem Haftungsauss
   <data name="LayoutRoleAudio" xml:space="preserve"><value>Audio</value></data>
   <data name="LayoutNoteHybrid" xml:space="preserve"><value>Hybride CPU: Es werden nur P-Kerne verwendet.</value></data>
   <data name="LayoutNoteCache" xml:space="preserve"><value>CPU mit mehreren L3-Caches (CCDs): Die Geräte kommen auf das CCD ohne 3D V-Cache oder bei gleichen Caches auf das ohne CPU 0.</value></data>
+  <data name="LayoutNotePreferred" xml:space="preserve"><value>Windows stuft einige Kerne dieser CPU höher ein als die anderen: Die Verteilung lässt diese nach Möglichkeit frei. Es ist eine Auswahlreihenfolge, kein nachgewiesener Gewinn.</value></data>
   <data name="LayoutNoteShared" xml:space="preserve"><value>Diese CPU hat höchstens 6 Kerne: Netzwerk und Audio teilen sich einen Kern.</value></data>
   <data name="LayoutRss" xml:space="preserve"><value>Netzwerk-RSS wird nicht geändert: Verschiebt man seinen Start, ändert Windows auch Warteschlangen und Prozessoren, was sich nicht exakt wiederherstellen lässt.</value></data>
   <data name="LayoutUnavailable" xml:space="preserve"><value>Auf diesem PC kann keine Verteilung vorgeschlagen werden: mehrere Prozessorgruppen, zu wenige Kerne oder nicht lesbare Topologie.</value></data>

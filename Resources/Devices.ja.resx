@@ -168,6 +168,11 @@
   <data name="MsiNotSupported" xml:space="preserve">
     <value>このデバイスのドライバーは MSI 対応を宣言していません。</value>
   </data>
+  <data name="ColumnHardware" xml:space="preserve"><value>ハードウェア対応</value></data>
+  <data name="MsiHardwareMaximum" xml:space="preserve"><value>{0} (最大 {1})</value></data>
+  <data name="MsiBlockedStorage" xml:space="preserve"><value>ストレージ コントローラーは Windows の設定のままにします。ここで誤った値を設定すると、PC が起動しなくなることがあります。</value></data>
+  <data name="MsiBlockedHardware" xml:space="preserve"><value>このデバイスはハードウェアが MSI に対応していないため、オンにすると動作しなくなる可能性があります。</value></data>
+  <data name="MsiBlockedDriver" xml:space="preserve"><value>このデバイスのドライバーは MSI をオフにしているため、TweakHub は強制しません。</value></data>
   <data name="AffinityHint" xml:space="preserve">
     <value>このデバイスの割り込みを処理できる CPU を選びます。すべてオフにすると現在の設定を維持します。自動に戻すには「元に戻す」を使います。</value>
   </data>

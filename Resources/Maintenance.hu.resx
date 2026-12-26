@@ -67,6 +67,7 @@ Indítás emelt jogosultsággal látható konzolban, saját felelősségkizáró
   <data name="LayoutRoleAudio" xml:space="preserve"><value>Hang</value></data>
   <data name="LayoutNoteHybrid" xml:space="preserve"><value>Hibrid CPU: csak a P-magokat használjuk.</value></data>
   <data name="LayoutNoteCache" xml:space="preserve"><value>Több L3 gyorsítótáras (CCD-s) CPU: az eszközök a 3D V-Cache nélküli CCD-re kerülnek, vagy egyenlő gyorsítótárak esetén arra, amelyiken nincs a CPU 0.</value></data>
+  <data name="LayoutNotePreferred" xml:space="preserve"><value>A Windows ennek a CPU-nak egyes magjait a többi fölé rangsorolja: az elrendezés ezeket lehetőség szerint szabadon hagyja. Ez választási sorrend, nem bizonyított nyereség.</value></data>
   <data name="LayoutNoteShared" xml:space="preserve"><value>Ennek a CPU-nak 6 vagy kevesebb magja van: a hálózat és a hang egy magon osztozik.</value></data>
   <data name="LayoutRss" xml:space="preserve"><value>A hálózati RSS nem változik: a kezdőpontjának áthelyezése miatt a Windows a sorokat és a processzorokat is módosítaná, amit nem lehet pontosan visszaállítani.</value></data>
   <data name="LayoutUnavailable" xml:space="preserve"><value>Ezen a gépen nem javasolható elrendezés: több processzorcsoport, túl kevés mag vagy olvashatatlan topológia.</value></data>
