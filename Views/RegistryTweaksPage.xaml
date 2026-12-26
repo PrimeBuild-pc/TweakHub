@@ -260,7 +260,8 @@
                        VerticalAlignment="Top" Margin="0,6,0,0"/>
         </Grid>
 
-        <WrapPanel x:Name="RegistryActions" Grid.Row="1" Margin="0,0,0,10">
+        <StackPanel Grid.Row="1">
+        <WrapPanel x:Name="RegistryActions" Margin="0,0,0,10">
             <Button x:Name="RefreshButton" Style="{StaticResource SecondaryButtonStyle}"
                     AutomationProperties.Name="{loc:Loc Tweaks:RegistryTweaksPageRefreshStatus}"
                     Click="RefreshButton_Click" Margin="0,0,8,6">
@@ -279,6 +280,7 @@
             </Button>
             <Button x:Name="CreateRestorePointButton" Style="{StaticResource SecondaryButtonStyle}"
                     AutomationProperties.Name="{loc:Loc Tweaks:RegistryTweaksPageCreateRestorePoint}"
+                    ToolTip="{loc:Loc Tweaks:CreateRestorePointMessage}"
                     Click="CreateRestorePointButton_Click" Margin="0,0,8,6">
                 <StackPanel Orientation="Horizontal">
                     <Path Data="{StaticResource RestorePointIconGeometry}" Style="{StaticResource ToolbarIconStyle}"/>
@@ -302,6 +304,8 @@
                 </StackPanel>
             </Button>
         </WrapPanel>
+        <controls:UndoBar x:Name="Undo"/>
+        </StackPanel>
 
         <Grid Grid.Row="2">
             <TabControl x:Name="RegistryTabs" Style="{StaticResource PaddedTabControl}" ItemContainerStyle="{StaticResource FluentTabItemStyle}">

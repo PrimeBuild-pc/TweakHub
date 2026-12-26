@@ -1033,7 +1033,6 @@ La suppression ne peut pas être annulée depuis TweakHub. Un périphérique ret
   <data name="PresetHint" xml:space="preserve"><value>Standard ne recommande que les périphériques clairement inutilisés. Jeu recommande aussi les cartes réseau sans câble et les fonctions audio inutilisées.</value></data>
   <data name="UndoLast" xml:space="preserve"><value>Annuler la dernière désactivation</value></data>
   <data name="UndoLastHint" xml:space="preserve"><value>Réactive ce que la dernière exécution de « Désactiver l’inutilisé » a désactivé, même si elle s’est arrêtée à mi-chemin ou avant un redémarrage.</value></data>
-  <data name="UndoLastConfirm" xml:space="preserve"><value>Réactiver les périphériques désactivés lors de la dernière exécution ?</value></data>
   <data name="PlanExcludedState" xml:space="preserve"><value>Pas en état de fonctionnement.</value></data>
   <data name="PlanExcludedAvoid" xml:space="preserve"><value>Désactivation non recommandée.</value></data>
   <data name="PlanExcludedClass" xml:space="preserve"><value>Classe de périphérique essentielle : jamais proposée.</value></data>
@@ -1118,4 +1117,7 @@ La suppression ne peut pas être annulée depuis TweakHub. Un périphérique ret
   <data name="InventoryAppImpactSolitaire" xml:space="preserve"><value>Vous perdez l’accès aux jeux et défis de cette collection.</value></data>
   <data name="InventoryAppImpactFeedback" xml:space="preserve"><value>Vous perdez l’appli d’envoi et de suivi des commentaires Windows.</value></data>
   <data name="InventoryAppReinstallHint" xml:space="preserve"><value>Vous pouvez réinstaller ces applications depuis le Microsoft Store via la liste dans TweakHub.</value></data>
+  <data name="EnableAllDone" xml:space="preserve">
+    <value>Périphériques réactivés : {0}</value>
+  </data>
 </root>

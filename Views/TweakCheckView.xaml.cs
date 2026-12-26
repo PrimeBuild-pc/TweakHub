@@ -72,7 +72,9 @@ public partial class TweakCheckView : UserControl
         if (sender is not Button { DataContext: TweakCheck check } button) return;
         var message = L.Format("Devices:RepairConfirmMessage", check.Title);
         if (check.Repair.Count == 0) message += "\n\n" + L.Get("Devices:RepairNoUndo");
-        if (!await AppDialog.ConfirmAsync(Window.GetWindow(this), L.Get("Devices:RepairConfirmTitle"), message,
+        // Undo appears in the row right after the repair, and is exact when no older backup exists.
+        var undoable = check.Repair.Count > 0 && !check.CanUndo;
+        if (!undoable && !await AppDialog.ConfirmAsync(Window.GetWindow(this), L.Get("Devices:RepairConfirmTitle"), message,
                 L.Get("Devices:Repair"), L.Get("Tools:Cancel"))) return;
 
         button.IsEnabled = false;
