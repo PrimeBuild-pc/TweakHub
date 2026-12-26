@@ -215,6 +215,80 @@ public class SystemTriageServiceTests
         });
     }
 
+    private static StartupEntry TaskEntry(string location, string command, TrustState trust, string signer = "") =>
+        new("Task", "Job", command, location, SystemTriageService.ExtractExecutable(command)) { Trust = trust, Signer = signer };
+
+    private static string[] Facts(StartupEntry entry) => entry.TaskFacts.Select(fact => fact.Key).ToArray();
+
+    [Test]
+    public void ElevatedTasksThatAreNotPartOfWindowsHaveTheirOwnView()
+    {
+        var reg = "\"" + Path.Combine(System32, "reg.exe") + "\" add HKLM\\X /f";
+        Assert.Multiple(() =>
+        {
+            var system = TaskEntry("\\", reg, TrustState.Signed, "Microsoft Windows") with { RunsAsSystem = true };
+            Assert.That(system.IsElevatedTask, Is.True);
+            Assert.That(system.IsMicrosoft, Is.False, "somebody else's task that starts a Windows tool stays visible");
+            Assert.That(system.CanDelete, Is.True);
+            Assert.That((system with { RunsAsSystem = false, HighestPrivileges = true }).IsElevatedTask, Is.True);
+            Assert.That((system with { RunsAsSystem = false }).IsElevatedTask, Is.False, "a task with the user's own rights is not elevated");
+            Assert.That((system with { Location = @"\Microsoft\Windows\Defrag\" }).IsElevatedTask, Is.False, "Windows' own tasks are not listed");
+            Assert.That((system with { Kind = "Service" }).IsElevatedTask, Is.False);
+            Assert.That((TaskEntry(@"\Microsoft\Windows\Windows Defender\", "\"C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\4\\MpCmdRun.exe\"",
+                TrustState.Signed, "Microsoft Windows Publisher") with { RunsAsSystem = true }).IsElevatedTask, Is.False, "Defender's own tasks run from ProgramData");
+            Assert.That(TaskEntry("\\", "\"C:\\Program Files\\Microsoft OneDrive\\Updater.exe\"", TrustState.Signed, "Microsoft Corporation").IsMicrosoft, Is.True);
+        });
+    }
+
+    [Test]
+    public void ATaskIsPartOfWindowsOnlyWhenEveryActionIs()
+    {
+        var tool = "\"%windir%\\system32\\compattelrunner.exe\"";
+        var windows = TaskEntry(@"\Microsoft\Windows\Application Experience\", tool + " -m:aeinv.dll ; " + tool + " -m:aemarebackup.dll",
+            TrustState.Signed, "Microsoft Windows") with { SeveralActions = true, RunsAsSystem = true };
+        var planted = windows with { Command = tool + " ; \"C:\\ProgramData\\x\\evil.exe\"" };
+        Assert.Multiple(() =>
+        {
+            Assert.That(windows.IsWindowsComponent, Is.True);
+            Assert.That(Facts(windows), Is.Empty);
+            Assert.That(planted.IsWindowsComponent, Is.False);
+            Assert.That(planted.IsMicrosoft, Is.False);
+            Assert.That(planted.IsElevatedTask, Is.True);
+            Assert.That(Facts(planted), Is.EqualTo(new[] { "System", "Folder" }));
+        });
+    }
+
+    [TestCase("powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\ProgramData\\A b\\guard.ps1\"", "Policy,Window,Folder")]
+    [TestCase("pwsh -ep:Unrestricted -w 1 -File C:\\Tools\\a.ps1", "Policy,Window")]
+    [TestCase("powershell -enc SQBFAFgAIABoAGUAbABsAG8A", "Encoded")]
+    [TestCase("powershell -ExecutionPolicy RemoteSigned -File C:\\Tools\\a.ps1", "")]
+    [TestCase("powershell -Command Get-Date -Encoding utf8", "")]
+    [TestCase("\"C:\\Tools\\app.exe\" -ep bypass -w hidden", "")]
+    [TestCase("\"%PROGRAMDATA%\\Vendor\\update.exe\"", "Folder")]
+    [TestCase("\"C:\\Program Files\\Vendor\\update.exe\"", "")]
+    public void TaskFactsDescribeTheCommandLine(string command, string expected) =>
+        Assert.That(string.Join(",", Facts(TaskEntry("\\", command, TrustState.Unknown))), Is.EqualTo(expected));
+
+    [Test]
+    public void ParseInventoryReadsWhoATaskRunsAs()
+    {
+        var tasks = SystemTriageService.ParseInventory("""
+            {"Startup":[
+              {"Kind":"Task","Name":"Guard","Command":"x","Location":"\\","Triggers":[8,6],"User":"SYSTEM","Author":"PC\\me","System":true,"Highest":true,"Hidden":true,"Password":true,"Several":true},
+              {"Kind":"Task","Name":"Plain","Command":"x","Location":"\\"}]}
+            """).Startup;
+        Assert.Multiple(() =>
+        {
+            Assert.That(tasks[0], Has.Property("RunsAsSystem").True.And.Property("HighestPrivileges").True.And.Property("HiddenTask").True
+                .And.Property("StoresPassword").True.And.Property("SeveralActions").True.And.Property("Author").EqualTo("PC\\me"));
+            Assert.That(tasks[0].TaskSummary, Does.StartWith("SYSTEM · "));
+            Assert.That(Facts(tasks[0]), Is.EqualTo(new[] { "System", "Hidden" }));
+            Assert.That(tasks[0].TaskFactsText, Does.StartWith(TweakHub.Localization.L.Get("Security:TaskFactsIntro")));
+            Assert.That(tasks[1].RunsAsSystem || tasks[1].HighestPrivileges || tasks[1].StoresPassword, Is.False);
+            Assert.That(tasks[1].TaskFactsText, Is.Empty);
+        });
+    }
+
     private const string HkcuRun = @"HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Run";
     private static readonly string UserStartup = Environment.GetFolderPath(Environment.SpecialFolder.Startup);
     private static readonly string CommonStartup = Environment.GetFolderPath(Environment.SpecialFolder.CommonStartup);
@@ -541,7 +615,10 @@ public class SystemTriageServiceTests
 
             Assert.That(code, Is.Zero, error);
             var json = output.Split('\n').Select(line => line.TrimEnd('\r')).Last(line => line.StartsWith('{'));
-            Assert.That(SystemTriageService.ParseInventory(json).Startup.Any(entry => entry.Kind == "Task"), Is.True);
+            var tasks = SystemTriageService.ParseInventory(json).Startup.Where(entry => entry.Kind == "Task").ToList();
+            Assert.That(tasks, Is.Not.Empty);
+            Assert.That(tasks.Any(task => task.RunsAsSystem), Is.True, "Windows always has readable SYSTEM tasks");
+            Assert.That(tasks.All(task => !task.Author.StartsWith("$(@", StringComparison.Ordinal)), Is.True);
         }
         finally { folder.Delete(true); }
     }

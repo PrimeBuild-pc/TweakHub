@@ -869,6 +869,18 @@ The current configuration is saved the first time so you can restore it.</value>
   <data name="StartupCategoryTasks" xml:space="preserve">
     <value>Scheduled tasks</value>
   </data>
+  <data name="StartupCategoryElevatedTasks" xml:space="preserve"><value>Tasks with administrator rights</value></data>
+  <data name="ColumnTaskAuthor" xml:space="preserve"><value>Author (as declared)</value></data>
+  <data name="TaskFactsIntro" xml:space="preserve"><value>What this task does. These are facts, not a verdict: normal programs do the same, so check the author and the command before you decide.</value></data>
+  <data name="TaskFactSystem" xml:space="preserve"><value>Runs as SYSTEM, the account with the most rights on this PC.</value></data>
+  <data name="TaskFactHighest" xml:space="preserve"><value>Runs with administrator rights and no confirmation prompt.</value></data>
+  <data name="TaskFactPolicy" xml:space="preserve"><value>Starts PowerShell and tells it to ignore the script execution policy.</value></data>
+  <data name="TaskFactEncoded" xml:space="preserve"><value>The PowerShell command is encoded, so its text cannot be read here.</value></data>
+  <data name="TaskFactWindow" xml:space="preserve"><value>Runs in a hidden window.</value></data>
+  <data name="TaskFactFolder" xml:space="preserve"><value>Uses a file in a folder where programs without administrator rights can often write: {0}</value></data>
+  <data name="TaskFactHidden" xml:space="preserve"><value>Marked as hidden: Task Scheduler lists it only with Show Hidden Tasks on.</value></data>
+  <data name="StartupDeleteTaskConfirm" xml:space="preserve"><value>Delete the scheduled task "{0}"? Its full definition is saved first and can be restored from Deleted entries. The program or script it starts stays on the disk. If you are not sure, disable it instead.</value></data>
+  <data name="StartupDeleteTaskPassword" xml:space="preserve"><value>This task was saved with an account password. Windows does not export it, so TweakHub cannot restore this task after deleting it. Disabling it is the safe choice.</value></data>
   <data name="StartupCategoryServices" xml:space="preserve">
     <value>Services</value>
   </data>

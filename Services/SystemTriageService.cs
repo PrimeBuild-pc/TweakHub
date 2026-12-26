@@ -37,6 +37,16 @@ public sealed record StartupEntry(string Kind, string Name, string Command, stri
     public string User { get; init; } = string.Empty;
     internal string TaskUserSid { get; init; } = string.Empty;
     internal string TaskDefinition { get; init; } = string.Empty;
+    /// <summary>Who the task says created it: any text its creator chose, not a verified identity.</summary>
+    public string Author { get; init; } = string.Empty;
+    public bool RunsAsSystem { get; init; }
+    /// <summary>"Run with highest privileges" is on.</summary>
+    public bool HighestPrivileges { get; init; }
+    public bool HiddenTask { get; init; }
+    /// <summary>Windows keeps the account's password with the task; the exported XML does not hold it.</summary>
+    public bool StoresPassword { get; init; }
+    /// <summary>The task has more than one action; Command holds them all, separated by " ; ".</summary>
+    public bool SeveralActions { get; init; }
     public DateTimeOffset? LastRun { get; init; }
     public DateTimeOffset? NextRun { get; init; }
     /// <summary>The program the entry starts no longer exists: an orphan, safe to delete.</summary>
@@ -64,6 +74,8 @@ public sealed record StartupEntry(string Kind, string Name, string Command, stri
         // The default Windows subscription only writes to the event log.
         "Wmi" => Name == "SCM Event Log Consumer" && Command == "NTEventLogEventConsumer",
         // Windows' own tasks often start rundll32 or cmd: then what they run decides, not the launcher.
+        // Path is only the first action's program, so a task with several actions is judged by all of them.
+        "Task" when SeveralActions && !RunsOnlyWindowsFiles => false,
         "Task" => Location.StartsWith(@"\Microsoft\", StringComparison.OrdinalIgnoreCase) && (Path.Length == 0 || WindowsImage
             || Trust == TrustState.ScriptHost && Path.StartsWith(WindowsDirectory, StringComparison.OrdinalIgnoreCase) && RunsOnlyWindowsFiles),
         "Winlogon" => false,
@@ -88,8 +100,62 @@ public sealed record StartupEntry(string Kind, string Name, string Command, stri
         }
     }
 
-    /// <summary>Hidden by the default filter, like Autoruns' "Hide Microsoft entries".</summary>
-    public bool IsMicrosoft => IsWindowsComponent || Trust == TrustState.Signed && Signer.Contains("Microsoft", StringComparison.OrdinalIgnoreCase);
+    /// <summary>
+    /// Hidden by the default filter, like Autoruns' "Hide Microsoft entries". A task outside the Microsoft folders that
+    /// starts a Windows tool (reg.exe, sc.exe) is somebody else's task, whoever signed the tool.
+    /// </summary>
+    public bool IsMicrosoft => IsWindowsComponent || Trust == TrustState.Signed && Signer.Contains("Microsoft", StringComparison.OrdinalIgnoreCase)
+        && !(Kind == "Task" && (SeveralActions || Path.StartsWith(WindowsDirectory, StringComparison.OrdinalIgnoreCase)));
+
+    /// <summary>A task that is not Microsoft's (Defender, OneDrive and Office have elevated ones too) and runs as SYSTEM or with administrator rights.</summary>
+    public bool IsElevatedTask => Kind == "Task" && (RunsAsSystem || HighestPrivileges) && !IsMicrosoft;
+
+    private const RegexOptions Loose = RegexOptions.IgnoreCase | RegexOptions.CultureInvariant;
+    private static readonly Regex PowerShellHost = new(@"\b(?:powershell|pwsh)(?:\.exe)?\b", Loose);
+    private static readonly Regex PolicyBypass = new(@"\s[-/](?:ep|ex\w*)[\s:]+[""']?(?:bypass|unrestricted)\b", Loose);
+    private static readonly Regex EncodedCommand = new(@"\s[-/]e(?:c|n\w*)?[\s:]+[""']?[A-Za-z0-9+/=]{16,}", Loose);
+    private static readonly Regex HiddenWindow = new(@"\s[-/]w(?:i\w*)?[\s:]+[""']?(?:hidden|1)\b", Loose);
+
+    private static readonly string[] WritableRoots = new[]
+        {
+            Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData),
+            System.IO.Path.GetDirectoryName(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)) ?? string.Empty,
+            System.IO.Path.Combine(WindowsDirectory, "Temp")
+        }.Where(root => root.Length > 0).Select(root => root.TrimEnd('\\') + "\\").ToArray();
+
+    /// <summary>Files of the task under ProgramData, a user profile or Windows\Temp, where programs without administrator rights can often write.</summary>
+    private IEnumerable<string> FilesInWritableFolders => FileArgument.Matches(Environment.ExpandEnvironmentVariables(Command))
+        .Select(match => match.Value).Append(Path)
+        .Where(file => WritableRoots.Any(root => file.StartsWith(root, StringComparison.OrdinalIgnoreCase)))
+        .Distinct(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>What is worth knowing about a task before deciding (Security:TaskFact*). Facts, never a verdict: ordinary programs do all of this.</summary>
+    internal IReadOnlyList<(string Key, string Detail)> TaskFacts
+    {
+        get
+        {
+            if (Kind != "Task" || IsWindowsComponent) return [];
+            var facts = new List<(string, string)>();
+            if (RunsAsSystem) facts.Add(("System", ""));
+            else if (HighestPrivileges) facts.Add(("Highest", ""));
+            if (PowerShellHost.IsMatch(Command))
+            {
+                if (PolicyBypass.IsMatch(Command)) facts.Add(("Policy", ""));
+                if (EncodedCommand.IsMatch(Command)) facts.Add(("Encoded", ""));
+                if (HiddenWindow.IsMatch(Command)) facts.Add(("Window", ""));
+            }
+            facts.AddRange(FilesInWritableFolders.Select(file => ("Folder", file)));
+            if (HiddenTask) facts.Add(("Hidden", ""));
+            return facts;
+        }
+    }
+    public string TaskFactsText => TaskFacts is { Count: > 0 } facts
+        ? string.Join("\n", facts.Select(fact => "• " + L.Format($"Security:TaskFact{fact.Key}", fact.Detail)).Prepend(L.Get("Security:TaskFactsIntro")))
+        : string.Empty;
+    /// <summary>What a task runs, shown without opening the details.</summary>
+    public string TaskCommand => Kind == "Task" ? Command : string.Empty;
+    /// <summary>Second line of a task row: the account and what starts it.</summary>
+    public string TaskSummary => Kind == "Task" ? string.Join(" · ", new[] { User, TriggerText }.Where(text => text.Length > 0)) : string.Empty;
 
     /// <summary>Why the entry can never be deleted (Security:StartupProtected*), empty when it can.</summary>
     public string Protection => Kind switch
@@ -209,6 +275,14 @@ public sealed class SystemTriageService
                 if ($dll) { return [string]$dll } }
             ''
         }
+        # COM gives the account name in the Windows language, so SYSTEM is compared by SID.
+        $systemNames = @{ 'S-1-5-18' = $true; 'SYSTEM' = $true }
+        function IsSystem($name) {
+            if (-not $name) { return $false }
+            if (-not $systemNames.ContainsKey($name)) {
+                $systemNames[$name] = try { [Security.Principal.NTAccount]::new($name).Translate([Security.Principal.SecurityIdentifier]).Value -eq 'S-1-5-18' } catch { $false } }
+            $systemNames[$name]
+        }
         # Task Scheduler reports "never" as a date in 1899 or 1999.
         function RunTime($value) { if ($value -and $value.Year -gt 2000) { $value.ToString('o') } else { '' } }
         function Tasks($folder) {
@@ -221,10 +295,17 @@ public sealed class SystemTriageService
                 $image = ''; $command = ''
                 if ($action.Type -eq 0) { $command = ('"{0}" {1}' -f $action.Path, $action.Arguments).Trim(); $image = $null }
                 elseif ($action.Type -eq 5) { $command = [string]$action.ClassId; $image = Clsid $action.ClassId }
+                for ($number = 2; $number -le $actions.Count; $number++) {
+                    $next = $actions.Item($number)
+                    $command += ' ; ' + $(if ($next.Type -eq 0) { ('"{0}" {1}' -f $next.Path, $next.Arguments).Trim() } else { [string]$next.ClassId }) }
+                # Windows' own tasks name a text resource instead of an author.
+                $author = [string]$definition.RegistrationInfo.Author; if ($author.StartsWith('$(@')) { $author = '' }
                 $user = if ($definition.Principal.UserId) { [string]$definition.Principal.UserId } else { [string]$definition.Principal.GroupId }
                 $identity = try { if ($actions.Count -eq 1 -and $action.Type -eq 0) { ReadTaskIdentity $task } } catch { }
                 [pscustomobject]@{ Kind = 'Task'; Name = [string]$task.Name; Command = $command; Image = $image; Location = $location
                     Enabled = [bool]$task.Enabled; Triggers = @(foreach ($trigger in $definition.Triggers) { [int]$trigger.Type }); User = $user
+                    Author = $author; System = IsSystem ([string]$definition.Principal.UserId); Highest = $definition.Principal.RunLevel -eq 1
+                    Hidden = [bool]$definition.Settings.Hidden; Password = $definition.Principal.LogonType -eq 1; Several = $actions.Count -gt 1
                     TaskUserSid = [string]$identity.Sid; TaskDefinition = [string]$identity.Definition
                     LastRun = RunTime $task.LastRunTime; NextRun = RunTime $task.NextRunTime }
             } catch { } }
@@ -369,6 +450,12 @@ public sealed class SystemTriageService
                     ? string.Join(", ", JsonRead.Items(item, "Triggers").Select(type => TriggerName(type.TryGetInt32(out var number) ? number : -1)).Distinct())
                     : Text(item, "Trigger"),
                 User = Text(item, "User"),
+                Author = Text(item, "Author"),
+                RunsAsSystem = JsonRead.Bool(item, "System"),
+                HighestPrivileges = JsonRead.Bool(item, "Highest"),
+                HiddenTask = JsonRead.Bool(item, "Hidden"),
+                StoresPassword = JsonRead.Bool(item, "Password"),
+                SeveralActions = JsonRead.Bool(item, "Several"),
                 TaskUserSid = Text(item, "TaskUserSid"),
                 TaskDefinition = Text(item, "TaskDefinition"),
                 LastRun = DateTimeOffset.TryParse(Text(item, "LastRun"), CultureInfo.InvariantCulture, DateTimeStyles.None, out var last) ? last : null,
@@ -857,11 +944,11 @@ public sealed class SystemTriageService
     public static string ToCsv(SystemTriage triage)
     {
         var builder = new StringBuilder();
-        builder.AppendLine("Section,Type,Name,PID,Local,Remote,State,Command,Path,Trust,Signer,Enabled");
+        builder.AppendLine("Section,Type,Name,PID,Local,Remote,State,Command,Path,Trust,Signer,Enabled,User,Trigger,Author");
         foreach (var c in triage.Connections)
-            builder.AppendLine(Csv.Row("Connection", c.Protocol, c.Process, c.Pid, c.LocalText, c.RemoteText, c.State, "", c.Path, c.Trust, c.Signer, ""));
+            builder.AppendLine(Csv.Row("Connection", c.Protocol, c.Process, c.Pid, c.LocalText, c.RemoteText, c.State, "", c.Path, c.Trust, c.Signer, "", "", "", ""));
         foreach (var s in triage.Startup)
-            builder.AppendLine(Csv.Row("Startup", s.Kind, s.Name, "", "", "", s.Location, s.Command, s.Path, s.Trust, s.Signer, s.Enabled));
+            builder.AppendLine(Csv.Row("Startup", s.Kind, s.Name, "", "", "", s.Location, s.Command, s.Path, s.Trust, s.Signer, s.Enabled, s.User, s.Trigger, s.Author));
         return builder.ToString();
     }
 }

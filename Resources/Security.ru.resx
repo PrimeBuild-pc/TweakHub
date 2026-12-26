@@ -869,6 +869,18 @@ TweakHub выполнит эту команду от имени админист
   <data name="StartupCategoryTasks" xml:space="preserve">
     <value>Задачи планировщика</value>
   </data>
+  <data name="StartupCategoryElevatedTasks" xml:space="preserve"><value>Задачи с правами администратора</value></data>
+  <data name="ColumnTaskAuthor" xml:space="preserve"><value>Автор (как указано)</value></data>
+  <data name="TaskFactsIntro" xml:space="preserve"><value>Что делает эта задача. Это факты, а не оценка: обычные программы делают то же самое, поэтому перед решением проверьте автора и команду.</value></data>
+  <data name="TaskFactSystem" xml:space="preserve"><value>Выполняется от имени SYSTEM — учётной записи с наибольшими правами на этом ПК.</value></data>
+  <data name="TaskFactHighest" xml:space="preserve"><value>Выполняется с правами администратора и без запроса подтверждения.</value></data>
+  <data name="TaskFactPolicy" xml:space="preserve"><value>Запускает PowerShell и указывает ему игнорировать политику выполнения сценариев.</value></data>
+  <data name="TaskFactEncoded" xml:space="preserve"><value>Команда PowerShell закодирована, поэтому прочитать её текст здесь нельзя.</value></data>
+  <data name="TaskFactWindow" xml:space="preserve"><value>Выполняется в скрытом окне.</value></data>
+  <data name="TaskFactFolder" xml:space="preserve"><value>Использует файл в папке, куда программы без прав администратора часто могут записывать: {0}</value></data>
+  <data name="TaskFactHidden" xml:space="preserve"><value>Помечена как скрытая: планировщик заданий показывает её только при включённом параметре «Отображать скрытые задачи».</value></data>
+  <data name="StartupDeleteTaskConfirm" xml:space="preserve"><value>Удалить задачу планировщика «{0}»? Сначала сохраняется её полное определение, его можно восстановить в разделе «Удалённые записи». Программа или сценарий, которые она запускает, остаются на диске. Если вы не уверены, лучше отключите её.</value></data>
+  <data name="StartupDeleteTaskPassword" xml:space="preserve"><value>Эта задача сохранена с паролем учётной записи. Windows не экспортирует его, поэтому после удаления TweakHub не сможет восстановить задачу. Безопаснее её отключить.</value></data>
   <data name="StartupCategoryServices" xml:space="preserve">
     <value>Службы</value>
   </data>

@@ -869,6 +869,18 @@ TweakHub 將以系統管理員身份執行此命令：
   <data name="StartupCategoryTasks" xml:space="preserve">
     <value>計劃任務</value>
   </data>
+  <data name="StartupCategoryElevatedTasks" xml:space="preserve"><value>具有系統管理員權限的工作</value></data>
+  <data name="ColumnTaskAuthor" xml:space="preserve"><value>作者（宣告值）</value></data>
+  <data name="TaskFactsIntro" xml:space="preserve"><value>此工作所做的事。這些是事實而非判定：一般程式也會這樣做，因此決定前請檢查作者和命令。</value></data>
+  <data name="TaskFactSystem" xml:space="preserve"><value>以 SYSTEM 身分執行，這是本機權限最高的帳戶。</value></data>
+  <data name="TaskFactHighest" xml:space="preserve"><value>以系統管理員權限執行，且不顯示確認提示。</value></data>
+  <data name="TaskFactPolicy" xml:space="preserve"><value>啟動 PowerShell 並要求它忽略指令碼執行原則。</value></data>
+  <data name="TaskFactEncoded" xml:space="preserve"><value>PowerShell 命令經過編碼，因此無法在此讀取其內容。</value></data>
+  <data name="TaskFactWindow" xml:space="preserve"><value>在隱藏視窗中執行。</value></data>
+  <data name="TaskFactFolder" xml:space="preserve"><value>使用某個資料夾中的檔案，而沒有系統管理員權限的程式通常也能寫入該資料夾：{0}</value></data>
+  <data name="TaskFactHidden" xml:space="preserve"><value>標記為隱藏：只有啟用「顯示隱藏的工作」時，工作排程器才會列出它。</value></data>
+  <data name="StartupDeleteTaskConfirm" xml:space="preserve"><value>刪除計劃任務「{0}」？會先儲存其完整定義，可在「已刪除的條目」中還原。它啟動的程式或指令碼仍保留在磁碟上。如果不確定，請改為停用。</value></data>
+  <data name="StartupDeleteTaskPassword" xml:space="preserve"><value>此工作是使用帳戶密碼儲存的。Windows 不會匯出該密碼，因此刪除後 TweakHub 無法還原此工作。停用是安全的選擇。</value></data>
   <data name="StartupCategoryServices" xml:space="preserve">
     <value>服務</value>
   </data>
