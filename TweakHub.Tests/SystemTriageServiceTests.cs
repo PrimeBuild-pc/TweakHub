@@ -245,8 +245,8 @@ public class SystemTriageServiceTests
     {
         var tool = "\"%windir%\\system32\\compattelrunner.exe\"";
         var windows = TaskEntry(@"\Microsoft\Windows\Application Experience\", tool + " -m:aeinv.dll ; " + tool + " -m:aemarebackup.dll",
-            TrustState.Signed, "Microsoft Windows") with { SeveralActions = true, RunsAsSystem = true };
-        var planted = windows with { Command = tool + " ; \"C:\\ProgramData\\x\\evil.exe\"" };
+            TrustState.Signed, "Microsoft Windows") with { SeveralActions = true, RunsAsSystem = true, ActionFiles = [tool, tool] };
+        var planted = windows with { Command = tool + " ; \"C:\\ProgramData\\x\\evil.exe\"", ActionFiles = [tool, "C:\\ProgramData\\x\\evil.exe"] };
         Assert.Multiple(() =>
         {
             Assert.That(windows.IsWindowsComponent, Is.True);
@@ -255,6 +255,43 @@ public class SystemTriageServiceTests
             Assert.That(planted.IsMicrosoft, Is.False);
             Assert.That(planted.IsElevatedTask, Is.True);
             Assert.That(Facts(planted), Is.EqualTo(new[] { "System", "Folder" }));
+        });
+    }
+
+    [TestCase("0 5w", true)]
+    [TestCase("5w 0", true)]
+    [TestCase("0 5e", false, TestName = "a later COM action that loads somebody else's DLL")]
+    [TestCase("0 0 5e", false, TestName = "the same as third action")]
+    [TestCase("5e 0 0", false, TestName = "a first COM action that loads somebody else's DLL")]
+    [TestCase("0 5x", false, TestName = "a COM action whose DLL has another extension")]
+    [TestCase("0 0 5u", false, TestName = "a COM action that cannot be resolved")]
+    [TestCase("0 0 7", false, TestName = "an action that runs no file")]
+    [TestCase("5u", true, TestName = "Windows has tasks with one COM action that names no DLL")]
+    public async Task EveryActionOfAWindowsTaskIsResolved(string actions, bool windows)
+    {
+        // The real task function, with made-up tasks instead of the scheduler and a table instead of HKCR.
+        var script = SystemTriageService.StartupScript[..SystemTriageService.StartupScript.IndexOf("$startup = @(", StringComparison.Ordinal)]
+            .Replace("__CALLER_SID__", PowerShellService.CurrentUserSid) + """
+
+            function Clsid($id) { [string]@{ '{w}' = 'C:\Windows\System32\fine.dll'; '{e}' = 'C:\ProgramData\x\evil.dll'; '{x}' = 'C:\ProgramData\x\evil.ocx' }[$id] }
+            $list = @(foreach ($code in '__ACTIONS__' -split ' ') {
+                [pscustomobject]@{ Type = [int]$code.Substring(0, 1); Path = '%windir%\system32\compattelrunner.exe'; Arguments = '-m:a.dll'
+                    ClassId = $(if ($code.Length -gt 1) { '{' + $code.Substring(1) + '}' }) } })
+            $all = [pscustomobject]@{ Count = $list.Count; List = $list } | Add-Member ScriptMethod Item { param($number) $this.List[$number - 1] } -PassThru
+            $definition = [pscustomobject]@{ Actions = $all; Triggers = @(); RegistrationInfo = [pscustomobject]@{ Author = '' }
+                Settings = [pscustomobject]@{ Hidden = $false }; Principal = [pscustomobject]@{ UserId = 'S-1-5-18'; RunLevel = 1; LogonType = 5 } }
+            $folder = [pscustomobject]@{ Path = '\Microsoft\Windows\Test'; Task = [pscustomobject]@{ Name = 'T'; Enabled = $true; Definition = $definition } } |
+                Add-Member ScriptMethod GetTasks { param($flags) $this.Task } -PassThru | Add-Member ScriptMethod GetFolders { param($flags) } -PassThru
+            [pscustomobject]@{ Startup = @(Tasks $folder) } | ConvertTo-Json -Depth 5 -Compress
+            """.Replace("__ACTIONS__", actions);
+        var result = await PowerShellService.Instance.ExecuteScriptAsync(script, timeout: TimeSpan.FromMinutes(1));
+        Assert.That(result.Success, Is.True, result.Error);
+        var task = SystemTriageService.ParseInventory(result.Output).Startup.Single() with { Trust = TrustState.Signed, Signer = "Microsoft Windows" };
+        Assert.Multiple(() =>
+        {
+            Assert.That(task.IsWindowsComponent, Is.EqualTo(windows), task.Command);
+            Assert.That(task.CanDelete, Is.EqualTo(!windows));
+            if (actions.Contains("5e")) Assert.That(task.Command, Does.Contain("evil.dll"), "the user sees which DLL it loads");
         });
     }
 

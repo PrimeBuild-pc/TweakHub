@@ -47,6 +47,8 @@ public sealed record StartupEntry(string Kind, string Name, string Command, stri
     public bool StoresPassword { get; init; }
     /// <summary>The task has more than one action; Command holds them all, separated by " ; ".</summary>
     public bool SeveralActions { get; init; }
+    /// <summary>With several actions: the program or COM DLL of each one, empty when an action names no file.</summary>
+    internal IReadOnlyList<string> ActionFiles { get; init; } = [];
     public DateTimeOffset? LastRun { get; init; }
     public DateTimeOffset? NextRun { get; init; }
     /// <summary>The program the entry starts no longer exists: an orphan, safe to delete.</summary>
@@ -75,7 +77,7 @@ public sealed record StartupEntry(string Kind, string Name, string Command, stri
         "Wmi" => Name == "SCM Event Log Consumer" && Command == "NTEventLogEventConsumer",
         // Windows' own tasks often start rundll32 or cmd: then what they run decides, not the launcher.
         // Path is only the first action's program, so a task with several actions is judged by all of them.
-        "Task" when SeveralActions && !RunsOnlyWindowsFiles => false,
+        "Task" when SeveralActions && !(ActionFiles.Count > 0 && ActionFiles.All(IsWindowsFile) && RunsOnlyWindowsFiles) => false,
         "Task" => Location.StartsWith(@"\Microsoft\", StringComparison.OrdinalIgnoreCase) && (Path.Length == 0 || WindowsImage
             || Trust == TrustState.ScriptHost && Path.StartsWith(WindowsDirectory, StringComparison.OrdinalIgnoreCase) && RunsOnlyWindowsFiles),
         "Winlogon" => false,
@@ -94,10 +96,17 @@ public sealed record StartupEntry(string Kind, string Name, string Command, stri
         get
         {
             var files = FileArgument.Matches(Environment.ExpandEnvironmentVariables(Command)).Select(match => match.Value).ToList();
-            return files.Count > 1 && files.All(file => !System.IO.Path.IsPathRooted(file)
-                || System.IO.Path.GetFullPath(file) is var full && full.StartsWith(WindowsDirectory, StringComparison.OrdinalIgnoreCase)
-                    && !UserWritableWindowsFolders.Any(folder => full.StartsWith(System.IO.Path.Combine(WindowsDirectory, folder) + "\\", StringComparison.OrdinalIgnoreCase)));
+            return files.Count > 1 && files.All(IsWindowsFile);
         }
+    }
+
+    private static bool IsWindowsFile(string file)
+    {
+        file = Environment.ExpandEnvironmentVariables(file).Trim().Trim('"');
+        if (!System.IO.Path.IsPathRooted(file)) return file.Length > 0;
+        var full = System.IO.Path.GetFullPath(file);
+        return full.StartsWith(WindowsDirectory, StringComparison.OrdinalIgnoreCase)
+            && !UserWritableWindowsFolders.Any(folder => full.StartsWith(System.IO.Path.Combine(WindowsDirectory, folder) + "\\", StringComparison.OrdinalIgnoreCase));
     }
 
     /// <summary>
@@ -295,9 +304,18 @@ public sealed class SystemTriageService
                 $image = ''; $command = ''
                 if ($action.Type -eq 0) { $command = ('"{0}" {1}' -f $action.Path, $action.Arguments).Trim(); $image = $null }
                 elseif ($action.Type -eq 5) { $command = [string]$action.ClassId; $image = Clsid $action.ClassId }
-                for ($number = 2; $number -le $actions.Count; $number++) {
-                    $next = $actions.Item($number)
-                    $command += ' ; ' + $(if ($next.Type -eq 0) { ('"{0}" {1}' -f $next.Path, $next.Arguments).Trim() } else { [string]$next.ClassId }) }
+                # With several actions each one is listed with its file: a class id alone would hide which DLL it loads.
+                $files = @()
+                if ($actions.Count -gt 1) {
+                    $texts = @()
+                    for ($number = 1; $number -le $actions.Count; $number++) {
+                        $next = $actions.Item($number)
+                        $file = if ($next.Type -eq 0) { [string]$next.Path } elseif ($next.Type -eq 5) { [string](Clsid $next.ClassId) } else { '' }
+                        $files += $file
+                        $texts += if ($next.Type -eq 0) { ('"{0}" {1}' -f $file, $next.Arguments).Trim() } elseif ($file) { '{0} "{1}"' -f $next.ClassId, $file.Trim('"') } else { [string]$next.ClassId }
+                    }
+                    $command = $texts -join ' ; '
+                }
                 # Windows' own tasks name a text resource instead of an author.
                 $author = [string]$definition.RegistrationInfo.Author; if ($author.StartsWith('$(@')) { $author = '' }
                 $user = if ($definition.Principal.UserId) { [string]$definition.Principal.UserId } else { [string]$definition.Principal.GroupId }
@@ -305,7 +323,7 @@ public sealed class SystemTriageService
                 [pscustomobject]@{ Kind = 'Task'; Name = [string]$task.Name; Command = $command; Image = $image; Location = $location
                     Enabled = [bool]$task.Enabled; Triggers = @(foreach ($trigger in $definition.Triggers) { [int]$trigger.Type }); User = $user
                     Author = $author; System = IsSystem ([string]$definition.Principal.UserId); Highest = $definition.Principal.RunLevel -eq 1
-                    Hidden = [bool]$definition.Settings.Hidden; Password = $definition.Principal.LogonType -eq 1; Several = $actions.Count -gt 1
+                    Hidden = [bool]$definition.Settings.Hidden; Password = $definition.Principal.LogonType -eq 1; Several = $actions.Count -gt 1; Files = $files
                     TaskUserSid = [string]$identity.Sid; TaskDefinition = [string]$identity.Definition
                     LastRun = RunTime $task.LastRunTime; NextRun = RunTime $task.NextRunTime }
             } catch { } }
@@ -456,6 +474,7 @@ public sealed class SystemTriageService
                 HiddenTask = JsonRead.Bool(item, "Hidden"),
                 StoresPassword = JsonRead.Bool(item, "Password"),
                 SeveralActions = JsonRead.Bool(item, "Several"),
+                ActionFiles = JsonRead.Items(item, "Files").Select(file => file.ValueKind == JsonValueKind.String ? file.GetString()! : string.Empty).ToArray(),
                 TaskUserSid = Text(item, "TaskUserSid"),
                 TaskDefinition = Text(item, "TaskDefinition"),
                 LastRun = DateTimeOffset.TryParse(Text(item, "LastRun"), CultureInfo.InvariantCulture, DateTimeStyles.None, out var last) ? last : null,
