@@ -875,6 +875,35 @@ TweakHub مقدار اصلی ثبت‌شده را بازیابی می‌کند.<
   <data name="RiskCautionHint" xml:space="preserve">
     <value>می‌تواند قابلیت‌ها یا محافظت‌های Windows را غیرفعال کند: فقط اگر می‌دانید به آن نیاز دارید اعمال کنید.</value>
   </data>
+  <data name="RiskDanger" xml:space="preserve"><value>امنیت را کاهش می‌دهد</value></data>
+  <data name="RiskDangerHint" xml:space="preserve"><value>یک محافظت Windows را خاموش می‌کند. پیش‌تنظیم‌ها، playbookها و اقدام‌های گروهی هرگز آن را اعمال نمی‌کنند: فقط خودتان می‌توانید آن را روشن کنید، یکی‌یکی.</value></data>
+  <data name="LowerSecurityName" xml:space="preserve"><value>کاهش امنیت (با مسئولیت خودتان)</value></data>
+  <data name="LowerSecurityDescription" xml:space="preserve"><value>هر یک از این‌ها یک محافظت Windows را در برابر سود احتمالی در سرعت یا سازگاری خاموش می‌کند. به‌طور پیش‌فرض خاموش‌اند و هیچ پیش‌تنظیمی از آن‌ها استفاده نمی‌کند. اگر مطمئن نیستید، خاموش بگذارید.</value></data>
+  <data name="LowerSecurityConfirm" xml:space="preserve"><value>سود تضمین‌شده نیست: قبل و بعد اندازه بگیرید. TweakHub ابتدا مقدار فعلی را ذخیره می‌کند و می‌توانید آن را از همین‌جا بازیابی کنید.</value></data>
+  <data name="LowerSecurityAntiCheat" xml:space="preserve"><value>برخی سیستم‌های ضدتقلب وقتی این محافظت خاموش است بازی را اجرا نمی‌کنند.</value></data>
+  <data name="LowerSecurityApply" xml:space="preserve"><value>کاهش امنیت</value></data>
+  <data name="LowerSecurityOnlyByHand" xml:space="preserve"><value>این توییک امنیت را کاهش می‌دهد، بنابراین فقط می‌توان آن را دستی در «توییک‌های رجیستری» روشن کرد.</value></data>
+  <data name="LowerSecurityUefiLock" xml:space="preserve"><value>این محافظت در میان‌افزار رایانه قفل شده است (قفل UEFI)، بنابراین تغییر رجیستری اثری ندارد. برداشتن قفل به روال خود Microsoft و حضور فردی پای رایانه نیاز دارد.</value></data>
+  <data name="LowerSecurityPolicy" xml:space="preserve"><value>سیاستی در این رایانه یا سازمان شما این محافظت را الزامی می‌کند و دوباره روشنش می‌کند.</value></data>
+  <data name="MemoryIntegrityOffName" xml:space="preserve"><value>خاموش کردن یکپارچگی حافظه</value></data>
+  <data name="MemoryIntegrityOffDescription" xml:space="preserve"><value>یکپارچگی حافظه (HVCI) را خاموش می‌کند، بررسی‌ای که فقط به کد تأییدشده اجازه اجرا در هسته Windows را می‌دهد. ممکن است در بازی‌ها کمی از کارایی بکاهد، بیشتر روی پردازنده‌های قدیمی‌تر، و برخی درایورهای قدیمی را مسدود می‌کند.</value></data>
+  <data name="MemoryIntegrityOffLost" xml:space="preserve"><value>آنچه از دست می‌دهید: بدافزاری با دسترسی مدیر آسان‌تر می‌تواند کد خود را درون هسته Windows اجرا کند، مثلاً از راه یک درایور آسیب‌پذیر.</value></data>
+  <data name="VbsOffName" xml:space="preserve"><value>خاموش کردن امنیت مبتنی بر مجازی‌سازی (VBS)</value></data>
+  <data name="VbsOffDescription" xml:space="preserve"><value>مانع می‌شود Windows امنیت مبتنی بر مجازی‌سازی را هنگام بوت اجرا کند. قابلیت‌های دیگری مانند Credential Guard یا Hyper-V همچنان می‌توانند آن را اجرا کنند. صفحه امنیت پس از راه‌اندازی مجدد نشان می‌دهد واقعاً چه چیزی در حال اجراست.</value></data>
+  <data name="VbsOffLost" xml:space="preserve"><value>آنچه از دست می‌دهید: ناحیه ایزوله‌ای که اسرار ورود و بررسی‌های هسته را از بدافزاری که از قبل Windows را در اختیار دارد محافظت می‌کند. یکپارچگی حافظه بدون آن کار نمی‌کند.</value></data>
+  <data name="VbsMemoryIntegrityFirst" xml:space="preserve"><value>ابتدا یکپارچگی حافظه را خاموش کنید: تا وقتی روشن است خودش VBS را اجرا می‌کند.</value></data>
+  <data name="CpuMitigationsOffName" xml:space="preserve"><value>خاموش کردن کاهش‌دهنده‌های خطر CPU (Spectre، Meltdown)</value></data>
+  <data name="CpuMitigationsOffDescription" xml:space="preserve"><value>محافظت‌های Windows در برابر نقص‌های پردازنده Spectre v2، Meltdown و Speculative Store Bypass را خاموش می‌کند. پردازنده‌های جدید بخشی از آن‌ها را در سخت‌افزار رفع می‌کنند، پس سود در آن‌ها اغلب نزدیک صفر است.</value></data>
+  <data name="CpuMitigationsOffLost" xml:space="preserve"><value>آنچه از دست می‌دهید: یک برنامه، یا در مواردی یک صفحه وب، ممکن است بتواند داده‌های برنامه‌های دیگر یا Windows، از جمله گذرواژه‌ها را بخواند.</value></data>
+  <data name="SmbSigningOptionalName" xml:space="preserve"><value>امضای SMB برای پوشه‌های اشتراکی الزامی نباشد</value></data>
+  <data name="SmbSigningOptionalDescription" xml:space="preserve"><value>به این رایانه اجازه می‌دهد به پوشه‌های اشتراکی و دستگاه‌های NAS که ترافیک خود را امضا نمی‌کنند وصل شود و می‌تواند کپی‌های بزرگ را سریع‌تر کند. برای اتصال‌هایی است که این رایانه باز می‌کند؛ دستگاه دیگر همچنان می‌تواند امضا بخواهد. سیاست سازمان می‌تواند این الزام را دوباره فعال کند.</value></data>
+  <data name="SmbSigningOptionalLost" xml:space="preserve"><value>آنچه از دست می‌دهید: کسی در همان شبکه آسان‌تر می‌تواند فایل‌ها را حین انتقال تغییر دهد یا خود را به‌جای سرور جا بزند.</value></data>
+  <data name="CfgOffName" xml:space="preserve"><value>خاموش کردن Control Flow Guard برای یک برنامه</value></data>
+  <data name="CfgOffDescription" xml:space="preserve"><value>فقط برای برنامه‌ای که خودتان انتخاب می‌کنید، مثلاً بازی دارای لکنتی که مشکلش را به این محافظت ربط داده‌اید. تغییر از اجرای بعدی برنامه اعمال می‌شود. Windows آن را بر اساس نام فایل اعمال می‌کند، پس همه برنامه‌های هم‌نام را دربر می‌گیرد.</value></data>
+  <data name="CfgChoose" xml:space="preserve"><value>انتخاب برنامه…</value></data>
+  <data name="CfgFileFilter" xml:space="preserve"><value>برنامه‌ها (*.exe)|*.exe</value></data>
+  <data name="CfgConfirm" xml:space="preserve"><value>Control Flow Guard برای {0} خاموش شود؟ آنچه از دست می‌دهید: بهره‌برداری از نقص این برنامه آسان‌تر می‌شود. برای مرورگرها و برنامه‌هایی که فایل‌های اینترنتی را باز می‌کنند از آن بپرهیزید. برخی سیستم‌های ضدتقلب ممکن است آن را نپذیرند.</value></data>
+  <data name="CfgWindowsProgram" xml:space="preserve"><value>این فایل بخشی از Windows است یا هم‌نام یکی از برنامه‌های Windows است. خاموش کردن محافظت خود Windows را ضعیف می‌کند، بنابراین چیزی تغییر نکرد.</value></data>
   <data name="RiskLabel" xml:space="preserve">
     <value>سطح ریسک</value>
   </data>

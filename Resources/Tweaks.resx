@@ -875,6 +875,35 @@ On Home you can still pause updates for up to 5 weeks in Settings &gt; Windows U
   <data name="RiskCautionHint" xml:space="preserve">
     <value>Can disable Windows features or protections: apply only if you know you need it.</value>
   </data>
+  <data name="RiskDanger" xml:space="preserve"><value>Lowers security</value></data>
+  <data name="RiskDangerHint" xml:space="preserve"><value>Switches off a Windows protection. Never applied by presets, playbooks or bulk actions: only you can turn it on, one at a time.</value></data>
+  <data name="LowerSecurityName" xml:space="preserve"><value>Lower security (at your own risk)</value></data>
+  <data name="LowerSecurityDescription" xml:space="preserve"><value>Each of these switches off a Windows protection in exchange for a possible gain in speed or compatibility. They are off by default and no preset uses them. If you are not sure, leave them off.</value></data>
+  <data name="LowerSecurityConfirm" xml:space="preserve"><value>A benefit is not guaranteed: measure before and after. TweakHub saves the current value first, and you can restore it here.</value></data>
+  <data name="LowerSecurityAntiCheat" xml:space="preserve"><value>Some anti-cheat systems refuse to start a game when this protection is off.</value></data>
+  <data name="LowerSecurityApply" xml:space="preserve"><value>Lower security</value></data>
+  <data name="LowerSecurityOnlyByHand" xml:space="preserve"><value>This tweak lowers security, so it can only be turned on by hand in Registry Tweaks.</value></data>
+  <data name="LowerSecurityUefiLock" xml:space="preserve"><value>This protection is locked in the PC's firmware (UEFI lock), so a registry change would have no effect. Removing the lock needs Microsoft's own procedure, with someone at the PC.</value></data>
+  <data name="LowerSecurityPolicy" xml:space="preserve"><value>A policy of this PC or of your organization requires this protection and would turn it back on.</value></data>
+  <data name="MemoryIntegrityOffName" xml:space="preserve"><value>Turn off memory integrity</value></data>
+  <data name="MemoryIntegrityOffDescription" xml:space="preserve"><value>Turns off memory integrity (HVCI), the check that lets only verified code run in the Windows kernel. It can cost some performance in games, mostly on older processors, and blocks some old drivers.</value></data>
+  <data name="MemoryIntegrityOffLost" xml:space="preserve"><value>What you lose: malware with administrator rights can more easily run its own code inside the Windows kernel, for example through a vulnerable driver.</value></data>
+  <data name="VbsOffName" xml:space="preserve"><value>Turn off virtualization-based security (VBS)</value></data>
+  <data name="VbsOffDescription" xml:space="preserve"><value>Stops Windows from starting virtualization-based security at boot. Other features, such as Credential Guard or Hyper-V, can still start it. The Security page shows what is really running after a restart.</value></data>
+  <data name="VbsOffLost" xml:space="preserve"><value>What you lose: the isolated area that protects sign-in secrets and kernel checks from malware that already controls Windows. Memory integrity cannot work without it.</value></data>
+  <data name="VbsMemoryIntegrityFirst" xml:space="preserve"><value>Turn off memory integrity first: while it is on, it starts VBS by itself.</value></data>
+  <data name="CpuMitigationsOffName" xml:space="preserve"><value>Turn off CPU mitigations (Spectre, Meltdown)</value></data>
+  <data name="CpuMitigationsOffDescription" xml:space="preserve"><value>Turns off the Windows protections against the Spectre v2, Meltdown and Speculative Store Bypass processor flaws. Recent processors fix part of them in hardware, so there the gain is often close to zero.</value></data>
+  <data name="CpuMitigationsOffLost" xml:space="preserve"><value>What you lose: a program, or in some cases a web page, may be able to read data of other programs or of Windows, including passwords.</value></data>
+  <data name="SmbSigningOptionalName" xml:space="preserve"><value>Do not require SMB signing for shared folders</value></data>
+  <data name="SmbSigningOptionalDescription" xml:space="preserve"><value>Lets this PC connect to shared folders and NAS devices that do not sign their traffic, and can speed up large copies. It applies to the connections this PC opens; the other device can still ask for signing. An organization policy can turn the requirement back on.</value></data>
+  <data name="SmbSigningOptionalLost" xml:space="preserve"><value>What you lose: someone on the same network can more easily change files in transit or pretend to be the server.</value></data>
+  <data name="CfgOffName" xml:space="preserve"><value>Turn off Control Flow Guard for one program</value></data>
+  <data name="CfgOffDescription" xml:space="preserve"><value>Only for a program you choose, for example a game with stutter that you have linked to this protection. The change takes effect the next time the program starts. Windows applies it by file name, so it covers every program with the same name.</value></data>
+  <data name="CfgChoose" xml:space="preserve"><value>Choose a program…</value></data>
+  <data name="CfgFileFilter" xml:space="preserve"><value>Programs (*.exe)|*.exe</value></data>
+  <data name="CfgConfirm" xml:space="preserve"><value>Turn off Control Flow Guard for {0}? What you lose: a flaw in this program becomes easier to exploit. Avoid it for browsers and for programs that open files from the internet. Some anti-cheat systems may refuse it.</value></data>
+  <data name="CfgWindowsProgram" xml:space="preserve"><value>This file is part of Windows or has the same name as a Windows program. Turning the protection off would weaken Windows itself, so nothing was changed.</value></data>
   <data name="RiskLabel" xml:space="preserve">
     <value>Risk level</value>
   </data>

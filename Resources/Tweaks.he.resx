@@ -875,6 +875,35 @@ TweakHub משחזר את הערך המקורי שנשמר.</value>
   <data name="RiskCautionHint" xml:space="preserve">
     <value>עלול להשבית תכונות או הגנות של Windows: החילו רק אם אתם יודעים שאתם צריכים זאת.</value>
   </data>
+  <data name="RiskDanger" xml:space="preserve"><value>מפחית את האבטחה</value></data>
+  <data name="RiskDangerHint" xml:space="preserve"><value>מכבה הגנה של Windows. לעולם אינו מוחל על ידי הגדרות מוכנות, playbooks או פעולות מרוכזות: רק אתם יכולים להפעיל אותו, אחד בכל פעם.</value></data>
+  <data name="LowerSecurityName" xml:space="preserve"><value>הפחתת האבטחה (על אחריותכם)</value></data>
+  <data name="LowerSecurityDescription" xml:space="preserve"><value>כל אחד מאלה מכבה הגנה של Windows בתמורה לשיפור אפשרי במהירות או בתאימות. הם כבויים כברירת מחדל ואף הגדרה מוכנה אינה משתמשת בהם. אם אינכם בטוחים, השאירו אותם כבויים.</value></data>
+  <data name="LowerSecurityConfirm" xml:space="preserve"><value>התועלת אינה מובטחת: מדדו לפני ואחרי. TweakHub שומר תחילה את הערך הנוכחי, ואפשר לשחזר אותו כאן.</value></data>
+  <data name="LowerSecurityAntiCheat" xml:space="preserve"><value>חלק ממערכות האנטי-צ׳יט מסרבות להפעיל משחק כשההגנה הזו כבויה.</value></data>
+  <data name="LowerSecurityApply" xml:space="preserve"><value>הפחתת האבטחה</value></data>
+  <data name="LowerSecurityOnlyByHand" xml:space="preserve"><value>כוונון זה מפחית את האבטחה, ולכן ניתן להפעיל אותו רק ידנית תחת «כוונוני רישום».</value></data>
+  <data name="LowerSecurityUefiLock" xml:space="preserve"><value>הגנה זו נעולה בקושחת המחשב (נעילת UEFI), ולכן לשינוי ברישום לא תהיה השפעה. הסרת הנעילה מצריכה את ההליך של Microsoft, עם אדם ליד המחשב.</value></data>
+  <data name="LowerSecurityPolicy" xml:space="preserve"><value>מדיניות של מחשב זה או של הארגון שלכם מחייבת הגנה זו ותפעיל אותה מחדש.</value></data>
+  <data name="MemoryIntegrityOffName" xml:space="preserve"><value>כיבוי שלמות הזיכרון</value></data>
+  <data name="MemoryIntegrityOffDescription" xml:space="preserve"><value>מכבה את שלמות הזיכרון (HVCI), הבדיקה שמאפשרת רק לקוד מאומת לפעול בליבת Windows. היא עשויה לעלות במעט ביצועים במשחקים, בעיקר במעבדים ישנים, וחוסמת חלק ממנהלי ההתקנים הישנים.</value></data>
+  <data name="MemoryIntegrityOffLost" xml:space="preserve"><value>מה אתם מאבדים: תוכנה זדונית עם הרשאות מנהל יכולה להריץ בקלות רבה יותר קוד משלה בתוך ליבת Windows, למשל דרך מנהל התקן פגיע.</value></data>
+  <data name="VbsOffName" xml:space="preserve"><value>כיבוי אבטחה מבוססת וירטואליזציה (VBS)</value></data>
+  <data name="VbsOffDescription" xml:space="preserve"><value>מונע מ-Windows להפעיל אבטחה מבוססת וירטואליזציה בעת האתחול. תכונות אחרות, כגון Credential Guard או Hyper-V, עדיין יכולות להפעיל אותה. דף האבטחה מציג מה באמת פועל לאחר הפעלה מחדש.</value></data>
+  <data name="VbsOffLost" xml:space="preserve"><value>מה אתם מאבדים: האזור המבודד שמגן על סודות הכניסה ועל בדיקות הליבה מפני תוכנה זדונית שכבר שולטת ב-Windows. שלמות הזיכרון אינה יכולה לפעול בלעדיו.</value></data>
+  <data name="VbsMemoryIntegrityFirst" xml:space="preserve"><value>כבו תחילה את שלמות הזיכרון: כל עוד היא פעילה, היא מפעילה את VBS בעצמה.</value></data>
+  <data name="CpuMitigationsOffName" xml:space="preserve"><value>כיבוי ההקלות למעבד (Spectre, Meltdown)</value></data>
+  <data name="CpuMitigationsOffDescription" xml:space="preserve"><value>מכבה את ההגנות של Windows מפני פגמי המעבד Spectre v2, Meltdown ו-Speculative Store Bypass. מעבדים חדשים מתקנים חלק מהם בחומרה, ולכן שם הרווח לרוב קרוב לאפס.</value></data>
+  <data name="CpuMitigationsOffLost" xml:space="preserve"><value>מה אתם מאבדים: תוכנית, ובמקרים מסוימים דף אינטרנט, עשויים לקרוא נתונים של תוכניות אחרות או של Windows, כולל סיסמאות.</value></data>
+  <data name="SmbSigningOptionalName" xml:space="preserve"><value>ללא דרישת חתימת SMB לתיקיות משותפות</value></data>
+  <data name="SmbSigningOptionalDescription" xml:space="preserve"><value>מאפשר למחשב זה להתחבר לתיקיות משותפות ולהתקני NAS שאינם חותמים על התעבורה שלהם, ועשוי להאיץ העתקות גדולות. חל על החיבורים שמחשב זה פותח; ההתקן השני עדיין יכול לדרוש חתימה. מדיניות ארגונית יכולה להפעיל את הדרישה מחדש.</value></data>
+  <data name="SmbSigningOptionalLost" xml:space="preserve"><value>מה אתם מאבדים: למישהו באותה רשת קל יותר לשנות קבצים בזמן ההעברה או להתחזות לשרת.</value></data>
+  <data name="CfgOffName" xml:space="preserve"><value>כיבוי Control Flow Guard לתוכנית אחת</value></data>
+  <data name="CfgOffDescription" xml:space="preserve"><value>רק לתוכנית שתבחרו, למשל משחק מגמגם שקישרתם את התקלה בו להגנה זו. השינוי נכנס לתוקף בהפעלה הבאה של התוכנית. Windows מחיל אותו לפי שם הקובץ, ולכן הוא מכסה כל תוכנית באותו שם.</value></data>
+  <data name="CfgChoose" xml:space="preserve"><value>בחירת תוכנית…</value></data>
+  <data name="CfgFileFilter" xml:space="preserve"><value>תוכניות (*.exe)|*.exe</value></data>
+  <data name="CfgConfirm" xml:space="preserve"><value>לכבות את Control Flow Guard עבור {0}? מה אתם מאבדים: קל יותר לנצל פגם בתוכנית זו. הימנעו מכך בדפדפנים ובתוכניות שפותחות קבצים מהאינטרנט. חלק ממערכות האנטי-צ׳יט עלולות לסרב לכך.</value></data>
+  <data name="CfgWindowsProgram" xml:space="preserve"><value>קובץ זה הוא חלק מ-Windows או נושא שם זהה לתוכנית של Windows. כיבוי ההגנה היה מחליש את Windows עצמו, ולכן דבר לא שונה.</value></data>
   <data name="RiskLabel" xml:space="preserve">
     <value>רמת סיכון</value>
   </data>

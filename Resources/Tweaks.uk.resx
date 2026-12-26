@@ -875,6 +875,35 @@ TweakHub відновлює збережене початкове значенн
   <data name="RiskCautionHint" xml:space="preserve">
     <value>Може вимкнути функції чи захист Windows: застосовуйте, лише якщо знаєте, що вам це потрібно.</value>
   </data>
+  <data name="RiskDanger" xml:space="preserve"><value>Знижує безпеку</value></data>
+  <data name="RiskDangerHint" xml:space="preserve"><value>Вимикає захист Windows. Набори налаштувань, сценарії та групові дії ніколи цього не застосовують: увімкнути можете лише ви, по одному.</value></data>
+  <data name="LowerSecurityName" xml:space="preserve"><value>Знизити безпеку (на власний ризик)</value></data>
+  <data name="LowerSecurityDescription" xml:space="preserve"><value>Кожен із цих пунктів вимикає захист Windows заради можливого виграшу у швидкості чи сумісності. Типово вони вимкнені, і жоден набір їх не використовує. Якщо не впевнені, залиште їх вимкненими.</value></data>
+  <data name="LowerSecurityConfirm" xml:space="preserve"><value>Виграш не гарантовано: виміряйте до та після. TweakHub спершу зберігає поточне значення, і тут його можна відновити.</value></data>
+  <data name="LowerSecurityAntiCheat" xml:space="preserve"><value>Деякі античит-системи не запускають гру, коли цей захист вимкнено.</value></data>
+  <data name="LowerSecurityApply" xml:space="preserve"><value>Знизити безпеку</value></data>
+  <data name="LowerSecurityOnlyByHand" xml:space="preserve"><value>Цей твік знижує безпеку, тому увімкнути його можна лише вручну в розділі «Твіки реєстру».</value></data>
+  <data name="LowerSecurityUefiLock" xml:space="preserve"><value>Цей захист заблоковано у прошивці ПК (блокування UEFI), тому зміна реєстру не матиме ефекту. Щоб зняти блокування, потрібна процедура Microsoft і людина біля комп’ютера.</value></data>
+  <data name="LowerSecurityPolicy" xml:space="preserve"><value>Політика цього ПК або вашої організації вимагає цей захист і ввімкне його знову.</value></data>
+  <data name="MemoryIntegrityOffName" xml:space="preserve"><value>Вимкнути цілісність пам’яті</value></data>
+  <data name="MemoryIntegrityOffDescription" xml:space="preserve"><value>Вимикає цілісність пам’яті (HVCI) — перевірку, яка дозволяє виконувати в ядрі Windows лише перевірений код. Вона може трохи знижувати продуктивність в іграх, переважно на старих процесорах, і блокує деякі старі драйвери.</value></data>
+  <data name="MemoryIntegrityOffLost" xml:space="preserve"><value>Що ви втрачаєте: шкідливій програмі з правами адміністратора буде легше виконати власний код у ядрі Windows, наприклад через вразливий драйвер.</value></data>
+  <data name="VbsOffName" xml:space="preserve"><value>Вимкнути безпеку на основі віртуалізації (VBS)</value></data>
+  <data name="VbsOffDescription" xml:space="preserve"><value>Windows не запускатиме безпеку на основі віртуалізації під час завантаження. Інші функції, як-от Credential Guard чи Hyper-V, усе одно можуть її запустити. Сторінка «Безпека» після перезавантаження показує, що справді працює.</value></data>
+  <data name="VbsOffLost" xml:space="preserve"><value>Що ви втрачаєте: ізольовану область, яка захищає секрети входу та перевірки ядра від шкідливої програми, що вже керує Windows. Без неї цілісність пам’яті не може працювати.</value></data>
+  <data name="VbsMemoryIntegrityFirst" xml:space="preserve"><value>Спершу вимкніть цілісність пам’яті: поки її увімкнено, вона сама запускає VBS.</value></data>
+  <data name="CpuMitigationsOffName" xml:space="preserve"><value>Вимкнути захист від вразливостей процесора (Spectre, Meltdown)</value></data>
+  <data name="CpuMitigationsOffDescription" xml:space="preserve"><value>Вимикає захист Windows від вразливостей процесорів Spectre v2, Meltdown і Speculative Store Bypass. Нові процесори виправляють частину з них апаратно, тож там виграш часто близький до нуля.</value></data>
+  <data name="CpuMitigationsOffLost" xml:space="preserve"><value>Що ви втрачаєте: програма, а в деяких випадках і вебсторінка, зможе читати дані інших програм або Windows, зокрема паролі.</value></data>
+  <data name="SmbSigningOptionalName" xml:space="preserve"><value>Не вимагати підписування SMB для спільних тек</value></data>
+  <data name="SmbSigningOptionalDescription" xml:space="preserve"><value>Дозволяє цьому ПК підключатися до спільних тек і пристроїв NAS, які не підписують трафік, і може пришвидшити копіювання великих обсягів. Діє для підключень, які відкриває цей ПК; інший пристрій, як і раніше, може вимагати підпис. Політика організації може знову ввімкнути вимогу.</value></data>
+  <data name="SmbSigningOptionalLost" xml:space="preserve"><value>Що ви втрачаєте: комусь у тій самій мережі буде легше змінити файли під час передавання або видати себе за сервер.</value></data>
+  <data name="CfgOffName" xml:space="preserve"><value>Вимкнути Control Flow Guard для однієї програми</value></data>
+  <data name="CfgOffDescription" xml:space="preserve"><value>Лише для вибраної вами програми, наприклад гри з ривками, які ви пов’язали з цим захистом. Зміна набуде чинності під час наступного запуску програми. Windows застосовує її за іменем файлу, тож вона поширюється на всі програми з такою самою назвою.</value></data>
+  <data name="CfgChoose" xml:space="preserve"><value>Вибрати програму…</value></data>
+  <data name="CfgFileFilter" xml:space="preserve"><value>Програми (*.exe)|*.exe</value></data>
+  <data name="CfgConfirm" xml:space="preserve"><value>Вимкнути Control Flow Guard для {0}? Що ви втрачаєте: вразливість у цій програмі стане легше використати. Не робіть цього для браузерів і програм, що відкривають файли з інтернету. Деякі античит-системи можуть це не прийняти.</value></data>
+  <data name="CfgWindowsProgram" xml:space="preserve"><value>Цей файл є частиною Windows або має таку саму назву, як програма Windows. Вимкнення захисту послабило б саму Windows, тому нічого не змінено.</value></data>
   <data name="RiskLabel" xml:space="preserve">
     <value>Рівень ризику</value>
   </data>

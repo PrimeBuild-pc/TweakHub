@@ -875,6 +875,35 @@ Trên Home bạn vẫn có thể tạm dừng cập nhật tối đa 5 tuần tr
   <data name="RiskCautionHint" xml:space="preserve">
     <value>Có thể tắt tính năng hoặc lớp bảo vệ của Windows: chỉ áp dụng nếu bạn biết mình cần.</value>
   </data>
+  <data name="RiskDanger" xml:space="preserve"><value>Làm giảm bảo mật</value></data>
+  <data name="RiskDangerHint" xml:space="preserve"><value>Tắt một lớp bảo vệ của Windows. Cấu hình sẵn, playbook và thao tác hàng loạt không bao giờ áp dụng mục này: chỉ bạn mới bật được, từng mục một.</value></data>
+  <data name="LowerSecurityName" xml:space="preserve"><value>Giảm bảo mật (tự chịu rủi ro)</value></data>
+  <data name="LowerSecurityDescription" xml:space="preserve"><value>Mỗi mục này tắt một lớp bảo vệ của Windows để đổi lấy khả năng tăng tốc độ hoặc tương thích. Mặc định chúng đang tắt và không cấu hình sẵn nào dùng đến. Nếu không chắc, hãy để tắt.</value></data>
+  <data name="LowerSecurityConfirm" xml:space="preserve"><value>Lợi ích không được bảo đảm: hãy đo trước và sau. TweakHub lưu giá trị hiện tại trước, và bạn có thể khôi phục tại đây.</value></data>
+  <data name="LowerSecurityAntiCheat" xml:space="preserve"><value>Một số hệ thống chống gian lận không cho khởi động trò chơi khi lớp bảo vệ này bị tắt.</value></data>
+  <data name="LowerSecurityApply" xml:space="preserve"><value>Giảm bảo mật</value></data>
+  <data name="LowerSecurityOnlyByHand" xml:space="preserve"><value>Tinh chỉnh này làm giảm bảo mật nên chỉ có thể bật thủ công trong Tinh chỉnh Registry.</value></data>
+  <data name="LowerSecurityUefiLock" xml:space="preserve"><value>Lớp bảo vệ này bị khóa trong firmware của PC (khóa UEFI), nên thay đổi registry sẽ không có tác dụng. Gỡ khóa cần quy trình riêng của Microsoft, có người ngồi trước PC.</value></data>
+  <data name="LowerSecurityPolicy" xml:space="preserve"><value>Một chính sách của PC này hoặc của tổ chức bạn yêu cầu lớp bảo vệ này và sẽ bật lại nó.</value></data>
+  <data name="MemoryIntegrityOffName" xml:space="preserve"><value>Tắt tính toàn vẹn bộ nhớ</value></data>
+  <data name="MemoryIntegrityOffDescription" xml:space="preserve"><value>Tắt tính toàn vẹn bộ nhớ (HVCI), bước kiểm tra chỉ cho mã đã xác minh chạy trong nhân Windows. Nó có thể làm giảm chút hiệu năng trong trò chơi, chủ yếu trên bộ xử lý cũ, và chặn một số trình điều khiển cũ.</value></data>
+  <data name="MemoryIntegrityOffLost" xml:space="preserve"><value>Bạn mất gì: phần mềm độc hại có quyền quản trị viên dễ chạy mã riêng trong nhân Windows hơn, ví dụ thông qua trình điều khiển có lỗ hổng.</value></data>
+  <data name="VbsOffName" xml:space="preserve"><value>Tắt bảo mật dựa trên ảo hóa (VBS)</value></data>
+  <data name="VbsOffDescription" xml:space="preserve"><value>Ngăn Windows khởi chạy bảo mật dựa trên ảo hóa khi khởi động. Các tính năng khác như Credential Guard hoặc Hyper-V vẫn có thể khởi chạy nó. Trang Bảo mật cho biết thực sự đang chạy gì sau khi khởi động lại.</value></data>
+  <data name="VbsOffLost" xml:space="preserve"><value>Bạn mất gì: vùng cách ly bảo vệ thông tin bí mật đăng nhập và các kiểm tra nhân khỏi phần mềm độc hại đã kiểm soát Windows. Tính toàn vẹn bộ nhớ không thể hoạt động nếu thiếu nó.</value></data>
+  <data name="VbsMemoryIntegrityFirst" xml:space="preserve"><value>Hãy tắt tính toàn vẹn bộ nhớ trước: khi còn bật, nó tự khởi chạy VBS.</value></data>
+  <data name="CpuMitigationsOffName" xml:space="preserve"><value>Tắt các biện pháp giảm thiểu của CPU (Spectre, Meltdown)</value></data>
+  <data name="CpuMitigationsOffDescription" xml:space="preserve"><value>Tắt các biện pháp bảo vệ của Windows chống lại lỗ hổng bộ xử lý Spectre v2, Meltdown và Speculative Store Bypass. Bộ xử lý mới khắc phục một phần bằng phần cứng, nên ở đó lợi ích thường gần bằng không.</value></data>
+  <data name="CpuMitigationsOffLost" xml:space="preserve"><value>Bạn mất gì: một chương trình, hoặc đôi khi một trang web, có thể đọc dữ liệu của chương trình khác hoặc của Windows, kể cả mật khẩu.</value></data>
+  <data name="SmbSigningOptionalName" xml:space="preserve"><value>Không yêu cầu ký SMB cho thư mục dùng chung</value></data>
+  <data name="SmbSigningOptionalDescription" xml:space="preserve"><value>Cho phép PC này kết nối với thư mục dùng chung và thiết bị NAS không ký lưu lượng, và có thể tăng tốc sao chép dữ liệu lớn. Áp dụng cho kết nối do PC này mở; thiết bị kia vẫn có thể yêu cầu ký. Chính sách của tổ chức có thể bật lại yêu cầu này.</value></data>
+  <data name="SmbSigningOptionalLost" xml:space="preserve"><value>Bạn mất gì: người cùng mạng dễ sửa tệp đang truyền hoặc giả mạo máy chủ hơn.</value></data>
+  <data name="CfgOffName" xml:space="preserve"><value>Tắt Control Flow Guard cho một chương trình</value></data>
+  <data name="CfgOffDescription" xml:space="preserve"><value>Chỉ dành cho chương trình bạn chọn, ví dụ trò chơi bị giật mà bạn đã xác định liên quan đến lớp bảo vệ này. Thay đổi có hiệu lực ở lần khởi chạy tiếp theo. Windows áp dụng theo tên tệp, nên bao gồm mọi chương trình cùng tên.</value></data>
+  <data name="CfgChoose" xml:space="preserve"><value>Chọn chương trình…</value></data>
+  <data name="CfgFileFilter" xml:space="preserve"><value>Chương trình (*.exe)|*.exe</value></data>
+  <data name="CfgConfirm" xml:space="preserve"><value>Tắt Control Flow Guard cho {0}? Bạn mất gì: lỗ hổng trong chương trình này dễ bị khai thác hơn. Tránh làm vậy với trình duyệt và chương trình mở tệp từ internet. Một số hệ thống chống gian lận có thể không chấp nhận.</value></data>
+  <data name="CfgWindowsProgram" xml:space="preserve"><value>Tệp này thuộc Windows hoặc trùng tên với một chương trình Windows. Tắt bảo vệ sẽ làm yếu chính Windows, nên không có gì được thay đổi.</value></data>
   <data name="RiskLabel" xml:space="preserve">
     <value>Mức rủi ro</value>
   </data>

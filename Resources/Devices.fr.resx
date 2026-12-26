@@ -538,6 +538,8 @@
     <value>Un outil de tweaking a abaissé la valeur maximale que Windows autorise pour l’état minimal du processeur (normalement 100 %). Le réglage reste bloqué à cette valeur, l’éditeur de mode d’alimentation ne peut pas l’augmenter et le réglage de bridage CPU peut échouer. La réparation remet la limite Windows de 100 %.</value>
   </data>
   <data name="CheckStatusReview" xml:space="preserve"><value>Différent de la valeur par défaut de Windows, peut-être volontairement</value></data>
+  <data name="CheckSetByTweakHub" xml:space="preserve"><value>Vous l’avez désactivé dans TweakHub (Réglages du Registre › Réduire la sécurité) : c’est votre choix et non un dégât laissé par un autre outil. « Annuler » restaure la valeur précédente.</value></data>
+  <data name="CheckItemSetByTweakHub" xml:space="preserve"><value>défini par vous dans TweakHub</value></data>
   <data name="ChecksReviewSummary" xml:space="preserve"><value>{0} à examiner : ils ont peut-être été définis volontairement.</value></data>
   <data name="CheckItemsHint" xml:space="preserve"><value>Vous ou un autre programme (par exemple ThreadPilot) les avez peut-être définis volontairement. Sélectionnez uniquement ceux à remettre à la valeur par défaut de Windows.</value></data>
   <data name="CheckSelectFirst" xml:space="preserve"><value>Sélectionnez d’abord au moins une entrée.</value></data>

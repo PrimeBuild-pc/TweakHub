@@ -82,7 +82,11 @@ public class TweakCatalogueTests
             "disable_automatic_driver_updates",
             "disable_animations",
             "disable_transparency",
-            "optimize_visual_effects"
+            "optimize_visual_effects",
+            SecurityTweaks.MemoryIntegrityId,
+            SecurityTweaks.VbsId,
+            SecurityTweaks.CpuMitigationsId,
+            SecurityTweaks.SmbSigningId
         }));
         Assert.That(
             tweaks.Where(tweak => new[]
@@ -167,7 +171,7 @@ public class TweakCatalogueTests
     {
         var service = TweakService.Instance;
         service.LoadTweaks();
-        var tweaks = service.TweakCategories.SelectMany(category => category.Tweaks).ToList();
+        var tweaks = service.TweakCategories.SelectMany(category => category.Tweaks).Where(tweak => !tweak.LowersSecurity).ToList();
 
         Assert.That(TweakService.RecommendedWindowsUpdatePreset, Is.EqualTo(WindowsUpdatePreset.Security));
         var exceptions = new[] { "disable_sysmain", "disable_prefetch", "disable_fullscreen_optimizations", "optimize_network_for_gaming",

@@ -875,6 +875,35 @@ W edycji Home nadal można wstrzymywać aktualizacje na maksymalnie 5 tygodni w 
   <data name="RiskCautionHint" xml:space="preserve">
     <value>Może wyłączyć funkcje lub zabezpieczenia systemu Windows; zastosuj poprawkę tylko wtedy, gdy wiesz, że jej potrzebujesz.</value>
   </data>
+  <data name="RiskDanger" xml:space="preserve"><value>Obniża bezpieczeństwo</value></data>
+  <data name="RiskDangerHint" xml:space="preserve"><value>Wyłącza zabezpieczenie Windows. Ustawienia wstępne, playbooki i działania zbiorcze nigdy tego nie stosują: tylko Ty możesz to włączyć, po jednym.</value></data>
+  <data name="LowerSecurityName" xml:space="preserve"><value>Obniż bezpieczeństwo (na własne ryzyko)</value></data>
+  <data name="LowerSecurityDescription" xml:space="preserve"><value>Każda z tych pozycji wyłącza zabezpieczenie Windows w zamian za możliwy zysk szybkości lub zgodności. Domyślnie są wyłączone i żadne ustawienie wstępne ich nie używa. Jeśli nie masz pewności, zostaw je wyłączone.</value></data>
+  <data name="LowerSecurityConfirm" xml:space="preserve"><value>Korzyść nie jest gwarantowana: zmierz przed i po. TweakHub najpierw zapisuje bieżącą wartość i możesz ją tutaj przywrócić.</value></data>
+  <data name="LowerSecurityAntiCheat" xml:space="preserve"><value>Niektóre systemy anti-cheat nie uruchamiają gry, gdy to zabezpieczenie jest wyłączone.</value></data>
+  <data name="LowerSecurityApply" xml:space="preserve"><value>Obniż bezpieczeństwo</value></data>
+  <data name="LowerSecurityOnlyByHand" xml:space="preserve"><value>Ta modyfikacja obniża bezpieczeństwo, więc można ją włączyć tylko ręcznie w sekcji Zmiany rejestru.</value></data>
+  <data name="LowerSecurityUefiLock" xml:space="preserve"><value>To zabezpieczenie jest zablokowane w oprogramowaniu układowym komputera (blokada UEFI), więc zmiana w rejestrze nie miałaby skutku. Usunięcie blokady wymaga procedury Microsoft i obecności osoby przy komputerze.</value></data>
+  <data name="LowerSecurityPolicy" xml:space="preserve"><value>Zasady tego komputera lub Twojej organizacji wymagają tego zabezpieczenia i włączyłyby je ponownie.</value></data>
+  <data name="MemoryIntegrityOffName" xml:space="preserve"><value>Wyłącz integralność pamięci</value></data>
+  <data name="MemoryIntegrityOffDescription" xml:space="preserve"><value>Wyłącza integralność pamięci (HVCI), kontrolę, która pozwala uruchamiać w jądrze Windows tylko zweryfikowany kod. Może kosztować trochę wydajności w grach, głównie na starszych procesorach, i blokuje niektóre stare sterowniki.</value></data>
+  <data name="MemoryIntegrityOffLost" xml:space="preserve"><value>Co tracisz: złośliwe oprogramowanie z uprawnieniami administratora łatwiej może uruchomić własny kod w jądrze Windows, na przykład przez podatny sterownik.</value></data>
+  <data name="VbsOffName" xml:space="preserve"><value>Wyłącz zabezpieczenia oparte na wirtualizacji (VBS)</value></data>
+  <data name="VbsOffDescription" xml:space="preserve"><value>Sprawia, że Windows nie uruchamia przy starcie zabezpieczeń opartych na wirtualizacji. Inne funkcje, takie jak Credential Guard lub Hyper-V, nadal mogą je uruchomić. Strona Bezpieczeństwo pokazuje po ponownym uruchomieniu, co faktycznie działa.</value></data>
+  <data name="VbsOffLost" xml:space="preserve"><value>Co tracisz: izolowany obszar chroniący dane logowania i kontrole jądra przed złośliwym oprogramowaniem, które już kontroluje Windows. Integralność pamięci nie może bez niego działać.</value></data>
+  <data name="VbsMemoryIntegrityFirst" xml:space="preserve"><value>Najpierw wyłącz integralność pamięci: dopóki jest włączona, sama uruchamia VBS.</value></data>
+  <data name="CpuMitigationsOffName" xml:space="preserve"><value>Wyłącz środki ograniczające ryzyko dla procesora (Spectre, Meltdown)</value></data>
+  <data name="CpuMitigationsOffDescription" xml:space="preserve"><value>Wyłącza zabezpieczenia Windows przed lukami procesorów Spectre v2, Meltdown i Speculative Store Bypass. Nowsze procesory naprawiają część z nich sprzętowo, więc zysk jest tam często bliski zeru.</value></data>
+  <data name="CpuMitigationsOffLost" xml:space="preserve"><value>Co tracisz: program, a w niektórych przypadkach strona internetowa, może odczytać dane innych programów lub Windows, w tym hasła.</value></data>
+  <data name="SmbSigningOptionalName" xml:space="preserve"><value>Nie wymagaj podpisywania SMB dla folderów udostępnionych</value></data>
+  <data name="SmbSigningOptionalDescription" xml:space="preserve"><value>Pozwala temu komputerowi łączyć się z folderami udostępnionymi i urządzeniami NAS, które nie podpisują ruchu, i może przyspieszyć kopiowanie dużych plików. Dotyczy połączeń otwieranych przez ten komputer; drugie urządzenie nadal może żądać podpisywania. Zasady organizacji mogą ponownie włączyć ten wymóg.</value></data>
+  <data name="SmbSigningOptionalLost" xml:space="preserve"><value>Co tracisz: ktoś w tej samej sieci łatwiej może zmienić pliki w trakcie przesyłania lub podszyć się pod serwer.</value></data>
+  <data name="CfgOffName" xml:space="preserve"><value>Wyłącz Control Flow Guard dla jednego programu</value></data>
+  <data name="CfgOffDescription" xml:space="preserve"><value>Tylko dla wybranego przez Ciebie programu, na przykład przycinającej się gry, w której przypadku powiązano problem z tym zabezpieczeniem. Zmiana działa od następnego uruchomienia programu. Windows stosuje ją według nazwy pliku, więc obejmuje wszystkie programy o tej samej nazwie.</value></data>
+  <data name="CfgChoose" xml:space="preserve"><value>Wybierz program…</value></data>
+  <data name="CfgFileFilter" xml:space="preserve"><value>Programy (*.exe)|*.exe</value></data>
+  <data name="CfgConfirm" xml:space="preserve"><value>Wyłączyć Control Flow Guard dla {0}? Co tracisz: lukę w tym programie łatwiej będzie wykorzystać. Unikaj tego dla przeglądarek i programów otwierających pliki z internetu. Niektóre systemy anti-cheat mogą tego nie zaakceptować.</value></data>
+  <data name="CfgWindowsProgram" xml:space="preserve"><value>Ten plik jest częścią Windows lub ma taką samą nazwę jak program Windows. Wyłączenie zabezpieczenia osłabiłoby sam Windows, więc nic nie zmieniono.</value></data>
   <data name="RiskLabel" xml:space="preserve">
     <value>Poziom ryzyka</value>
   </data>

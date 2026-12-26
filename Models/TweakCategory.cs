@@ -77,14 +77,16 @@ namespace TweakHub.Models
         public string RegistryKey { get; set; } = string.Empty;
         public object? EnabledValue { get; set; }
         public int RiskLevel { get; set; } = 1; // 1-5 scale
+        /// <summary>Switches a Windows protection off: only the user's own click on this switch may turn it on, after a confirmation.</summary>
+        public bool LowersSecurity { get; init; }
         internal Services.WindowsApplicability? Applicability { get; set; }
 
         // Tweaks that only change how Windows looks or behaves visually.
         private static readonly HashSet<string> CosmeticIds =
             ["disable_animations", "disable_transparency", "optimize_visual_effects", "reduce_menu_delay", "enable_taskbar_end_task", "detailed_bsod"];
 
-        /// <summary>Badge shown on the card: Safe (risk 1-2), Cosmetic, Moderate (3) or Caution (4-5).</summary>
-        public string RiskClass => CosmeticIds.Contains(Id) ? "Cosmetic" : RiskLevel <= 2 ? "Safe" : RiskLevel == 3 ? "Moderate" : "Caution";
+        /// <summary>Badge shown on the card: Safe (risk 1-2), Cosmetic, Moderate (3), Caution (4-5) or Danger (switches a protection off).</summary>
+        public string RiskClass => LowersSecurity ? "Danger" : CosmeticIds.Contains(Id) ? "Cosmetic" : RiskLevel <= 2 ? "Safe" : RiskLevel == 3 ? "Moderate" : "Caution";
         public string RiskText => TweakHub.Localization.L.Get($"Tweaks:Risk{RiskClass}");
         public string RiskHint => TweakHub.Localization.L.Get($"Tweaks:Risk{RiskClass}Hint");
 

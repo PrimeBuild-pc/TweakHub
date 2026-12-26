@@ -875,6 +875,35 @@ Home rendszeren a Gépház &gt; Windows Update menüben továbbra is legfeljebb 
   <data name="RiskCautionHint" xml:space="preserve">
     <value>Letilthat Windows-funkciókat vagy védelmeket: csak akkor alkalmazza, ha tudja, hogy szüksége van rá.</value>
   </data>
+  <data name="RiskDanger" xml:space="preserve"><value>Csökkenti a biztonságot</value></data>
+  <data name="RiskDangerHint" xml:space="preserve"><value>Kikapcsol egy Windows-védelmet. Az előbeállítások, a playbookok és a csoportos műveletek soha nem alkalmazzák: csak Ön kapcsolhatja be, egyenként.</value></data>
+  <data name="LowerSecurityName" xml:space="preserve"><value>Biztonság csökkentése (saját felelősségre)</value></data>
+  <data name="LowerSecurityDescription" xml:space="preserve"><value>Ezek mindegyike kikapcsol egy Windows-védelmet egy lehetséges sebesség- vagy kompatibilitási előnyért cserébe. Alapértelmezés szerint ki vannak kapcsolva, és egyetlen előbeállítás sem használja őket. Ha nem biztos benne, hagyja őket kikapcsolva.</value></data>
+  <data name="LowerSecurityConfirm" xml:space="preserve"><value>Az előny nem garantált: mérjen előtte és utána. A TweakHub előbb menti a jelenlegi értéket, és itt visszaállíthatja.</value></data>
+  <data name="LowerSecurityAntiCheat" xml:space="preserve"><value>Egyes csalásgátló rendszerek nem indítják el a játékot, ha ez a védelem ki van kapcsolva.</value></data>
+  <data name="LowerSecurityApply" xml:space="preserve"><value>Biztonság csökkentése</value></data>
+  <data name="LowerSecurityOnlyByHand" xml:space="preserve"><value>Ez a módosítás csökkenti a biztonságot, ezért csak kézzel kapcsolható be itt: Registry-beállítások.</value></data>
+  <data name="LowerSecurityUefiLock" xml:space="preserve"><value>Ez a védelem zárolva van a számítógép firmware-ében (UEFI-zár), ezért a beállításjegyzék módosításának nem lenne hatása. A zár eltávolításához a Microsoft saját eljárása szükséges, valakinek a gép előtt ülve.</value></data>
+  <data name="LowerSecurityPolicy" xml:space="preserve"><value>A számítógép vagy a szervezet egyik házirendje megköveteli ezt a védelmet, és újra bekapcsolná.</value></data>
+  <data name="MemoryIntegrityOffName" xml:space="preserve"><value>Memóriaintegritás kikapcsolása</value></data>
+  <data name="MemoryIntegrityOffDescription" xml:space="preserve"><value>Kikapcsolja a memóriaintegritást (HVCI), azt az ellenőrzést, amely csak ellenőrzött kódot enged futni a Windows kernelben. Játékokban kevés teljesítménybe kerülhet, főleg régebbi processzorokon, és letilt néhány régi illesztőprogramot.</value></data>
+  <data name="MemoryIntegrityOffLost" xml:space="preserve"><value>Amit elveszít: a rendszergazdai jogokkal rendelkező kártevő könnyebben futtathatja saját kódját a Windows kernelben, például egy sebezhető illesztőprogramon keresztül.</value></data>
+  <data name="VbsOffName" xml:space="preserve"><value>Virtualizáción alapuló biztonság (VBS) kikapcsolása</value></data>
+  <data name="VbsOffDescription" xml:space="preserve"><value>A Windows nem indítja el rendszerindításkor a virtualizáción alapuló biztonságot. Más funkciók, például a Credential Guard vagy a Hyper-V, ettől még elindíthatják. A Biztonság lap újraindítás után mutatja, mi fut valójában.</value></data>
+  <data name="VbsOffLost" xml:space="preserve"><value>Amit elveszít: az elkülönített területet, amely a bejelentkezési titkokat és a kernelellenőrzéseket védi a Windowst már irányító kártevőtől. A memóriaintegritás nélküle nem működhet.</value></data>
+  <data name="VbsMemoryIntegrityFirst" xml:space="preserve"><value>Előbb kapcsolja ki a memóriaintegritást: amíg be van kapcsolva, maga indítja el a VBS-t.</value></data>
+  <data name="CpuMitigationsOffName" xml:space="preserve"><value>Processzorvédelmi intézkedések kikapcsolása (Spectre, Meltdown)</value></data>
+  <data name="CpuMitigationsOffDescription" xml:space="preserve"><value>Kikapcsolja a Windows védelmét a Spectre v2, Meltdown és Speculative Store Bypass processzorhibák ellen. Az újabb processzorok ezek egy részét hardveresen javítják, így ott a nyereség gyakran közel nulla.</value></data>
+  <data name="CpuMitigationsOffLost" xml:space="preserve"><value>Amit elveszít: egy program, egyes esetekben akár egy weboldal is elolvashatja más programok vagy a Windows adatait, a jelszavakat is beleértve.</value></data>
+  <data name="SmbSigningOptionalName" xml:space="preserve"><value>Ne legyen kötelező az SMB-aláírás a megosztott mappáknál</value></data>
+  <data name="SmbSigningOptionalDescription" xml:space="preserve"><value>Lehetővé teszi, hogy a gép olyan megosztott mappákhoz és NAS eszközökhöz csatlakozzon, amelyek nem írják alá a forgalmukat, és felgyorsíthatja a nagy másolásokat. A gép által indított kapcsolatokra vonatkozik; a másik eszköz továbbra is kérheti az aláírást. A szervezet házirendje visszakapcsolhatja a követelményt.</value></data>
+  <data name="SmbSigningOptionalLost" xml:space="preserve"><value>Amit elveszít: az azonos hálózaton lévő személy könnyebben módosíthatja az átvitel alatt álló fájlokat, vagy kiadhatja magát a kiszolgálónak.</value></data>
+  <data name="CfgOffName" xml:space="preserve"><value>Control Flow Guard kikapcsolása egy programnál</value></data>
+  <data name="CfgOffDescription" xml:space="preserve"><value>Csak egy Ön által választott programhoz, például egy akadozó játékhoz, amelynél a hibát ehhez a védelemhez kötötte. A módosítás a program következő indításakor lép érvénybe. A Windows fájlnév alapján alkalmazza, így minden azonos nevű programra vonatkozik.</value></data>
+  <data name="CfgChoose" xml:space="preserve"><value>Program kiválasztása…</value></data>
+  <data name="CfgFileFilter" xml:space="preserve"><value>Programok (*.exe)|*.exe</value></data>
+  <data name="CfgConfirm" xml:space="preserve"><value>Kikapcsolja a Control Flow Guard védelmet ennél: {0}? Amit elveszít: a program hibája könnyebben kihasználható lesz. Böngészőknél és az internetről származó fájlokat megnyitó programoknál kerülje. Egyes csalásgátló rendszerek elutasíthatják.</value></data>
+  <data name="CfgWindowsProgram" xml:space="preserve"><value>Ez a fájl a Windows része, vagy ugyanaz a neve, mint egy Windows-programnak. A védelem kikapcsolása magát a Windowst gyengítené, ezért semmi sem módosult.</value></data>
   <data name="RiskLabel" xml:space="preserve">
     <value>Kockázati szint</value>
   </data>

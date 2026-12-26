@@ -20,7 +20,9 @@ public sealed record TweakCheck(string Id, TweakCheckStatus Status, string Curre
     string? RepairScript = null, bool RequiresRestart = false) : System.ComponentModel.INotifyPropertyChanged
 {
     public string Title => L.Get($"Devices:Check{Id}");
-    public string Explanation => L.Get($"Devices:Check{Id}Explain");
+    public string Explanation => L.Get($"Devices:Check{Id}Explain") + (SetByTweakHub ? "\n" + L.Get("Devices:CheckSetByTweakHub") : string.Empty);
+    /// <summary>The user turned this on in TweakHub: it is shown as their choice, and Undo brings the original value back.</summary>
+    public bool SetByTweakHub { get; init; }
     public string StatusText => L.Get($"Devices:CheckStatus{Status}");
     public bool CanRepair => Status is TweakCheckStatus.Flagged or TweakCheckStatus.Review
         && (Repair.Count > 0 || RepairScript != null || Items.Count > 0);
@@ -145,8 +147,8 @@ public sealed class TweakCheckService
         var (programs, policies) = await Task.Run(() => (ReadProgramOptions(), ReadQosPolicies()));
         return
         [
-            .. Evaluate(name => RegistryService.Instance.GetRegistryValue(name.Key, name.Value), bcd, JsonRead.Text(root, "AutoTuning")),
-            .. EvaluateSelectable(programs, policies, RegistryService.Instance.BackedUpValues)
+            .. Evaluate(name => RegistryService.Instance.GetRegistryValue(name.Key, name.Value), bcd, JsonRead.Text(root, "AutoTuning"), SecurityTweaks.SetByTweakHub),
+            .. EvaluateSelectable(programs, policies, RegistryService.Instance.BackedUpValues, SecurityTweaks.CfgOffByTweakHub)
         ];
     }
 
@@ -199,8 +201,9 @@ public sealed class TweakCheckService
     /// <summary>Per-program and per-policy entries. They work as intended for whoever set them, so they are listed for review, never as damage.</summary>
     internal static List<TweakCheck> EvaluateSelectable(IReadOnlyList<ProgramOptions> programs,
         IReadOnlyList<(string KeyPath, string Name, string Program, string Dscp, string Throttle)> policies,
-        IReadOnlyList<(string KeyPath, string ValueName)> backups)
+        IReadOnlyList<(string KeyPath, string ValueName)> backups, Func<string, bool>? cfgOffByTweakHub = null)
     {
+        bool Chosen(string keyPath) => cfgOffByTweakHub?.Invoke(keyPath) == true;
         static string Priority(KeyValuePair<string, object> value) => $"{value.Key}={value.Value}";
         static bool Limits(string value) => value.Length > 0 && value != "-1";
         // The csrss entry has its own check above.
@@ -208,7 +211,7 @@ public sealed class TweakCheckService
             .Select(program => new TweakCheckItem(program.Program, string.Join(", ", program.Priorities.Select(Priority)),
                 program.Priorities.Keys.Select(name => new RegistryValueChange(program.KeyPath + @"\PerfOptions", name, null)).ToList()));
         var cfg = programs.Where(program => MitigationOptions.IsOff(program.Mitigations, MitigationOptions.ControlFlowGuard))
-            .Select(program => new TweakCheckItem(program.Program, "CFG=off",
+            .Select(program => new TweakCheckItem(program.Program, "CFG=off" + (Chosen(program.KeyPath) ? " · " + L.Get("Devices:CheckItemSetByTweakHub") : string.Empty),
                 [MitigationOptions.ToDefault(program.KeyPath, program.Mitigations!, MitigationOptions.ControlFlowGuard)]));
         // "-1" is how the policy editor stores "not specified", so the rule stays but stops marking or limiting traffic.
         var qos = policies.Where(policy => Limits(policy.Dscp) || Limits(policy.Throttle))
@@ -231,13 +234,16 @@ public sealed class TweakCheckService
         [
             Check("ProgramPriority", priorities, value => Under(value.KeyPath, ImageOptions)
                 && value.KeyPath.EndsWith(@"\PerfOptions", StringComparison.OrdinalIgnoreCase) && !value.KeyPath.Equals(Csrss, StringComparison.OrdinalIgnoreCase)),
-            Check("ProgramCfg", cfg, value => Under(value.KeyPath, ImageOptions) && value.ValueName.Equals("MitigationOptions", StringComparison.OrdinalIgnoreCase)),
+            Check("ProgramCfg", cfg, value => Under(value.KeyPath, ImageOptions) && value.ValueName.Equals("MitigationOptions", StringComparison.OrdinalIgnoreCase)
+                // Undo is for repairs made here; an exception the user set in Registry Tweaks is undone there.
+                && !Chosen(value.KeyPath)),
             Check("QosPolicies", qos, value => Under(value.KeyPath, QosPolicies), restart: true)
         ];
     }
 
     /// <summary>Pure evaluation so the rules can be tested without touching the registry.</summary>
-    internal static List<TweakCheck> Evaluate(Func<KeyValuePair<string, string>, object?> read, IReadOnlyDictionary<string, string>? bcd, string autoTuning)
+    internal static List<TweakCheck> Evaluate(Func<KeyValuePair<string, string>, object?> read, IReadOnlyDictionary<string, string>? bcd, string autoTuning,
+        Func<string, string, bool>? setByTweakHub = null)
     {
         object? Value(string key, string name) => read(new(key, name));
         bool Exists(string key, string name) => Value(key, name) is not null;
@@ -292,7 +298,10 @@ public sealed class TweakCheckService
         var checks = new List<TweakCheck>
         {
             Boot("BcdTimers", (name, _) => BcdTimerValues.Contains(name, StringComparer.OrdinalIgnoreCase) ? Remove(name) : null),
-            Check("Mitigations", MitigationsRepair(),
+            MitigationsRepair().Count > 0 && setByTweakHub?.Invoke(MemoryManagement, "FeatureSettingsOverride") == true
+                // Undo restores the value from before; a repair would only delete it.
+                ? new("Mitigations", TweakCheckStatus.Review, Show(MemoryManagement, "FeatureSettingsOverride", "FeatureSettingsOverrideMask"), [], RequiresRestart: true) { SetByTweakHub = true }
+                : Check("Mitigations", MitigationsRepair(),
                 Show(MemoryManagement, "FeatureSettingsOverride", "FeatureSettingsOverrideMask"), restart: true),
             autoTuning.Length == 0 || autoTuning.Equals("Normal", StringComparison.OrdinalIgnoreCase)
                 ? new("AutoTuning", TweakCheckStatus.Ok, autoTuning, [])

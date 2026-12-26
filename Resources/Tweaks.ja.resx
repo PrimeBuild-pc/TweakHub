@@ -887,6 +887,35 @@ Home でも、[設定] &gt; [Windows Update] で更新を最大 5 週間一時�
   <data name="RiskCautionHint" xml:space="preserve">
     <value>Windows の機能や保護を無効にすることがあります。必要な場合にのみ適用してください。</value>
   </data>
+  <data name="RiskDanger" xml:space="preserve"><value>セキュリティが低下します</value></data>
+  <data name="RiskDangerHint" xml:space="preserve"><value>Windows の保護機能を 1 つオフにします。プリセット、プレイブック、一括操作で適用されることはありません。オンにできるのはご自身だけで、1 つずつです。</value></data>
+  <data name="LowerSecurityName" xml:space="preserve"><value>セキュリティを下げる (自己責任)</value></data>
+  <data name="LowerSecurityDescription" xml:space="preserve"><value>各項目は、速度や互換性が向上する可能性と引き換えに、Windows の保護機能を 1 つオフにします。既定ではオフで、どのプリセットも使用しません。不明な場合はオフのままにしてください。</value></data>
+  <data name="LowerSecurityConfirm" xml:space="preserve"><value>効果は保証されません。前後で測定してください。TweakHub は先に現在の値を保存するので、ここで元に戻せます。</value></data>
+  <data name="LowerSecurityAntiCheat" xml:space="preserve"><value>一部のアンチチート システムは、この保護がオフだとゲームを起動しません。</value></data>
+  <data name="LowerSecurityApply" xml:space="preserve"><value>セキュリティを下げる</value></data>
+  <data name="LowerSecurityOnlyByHand" xml:space="preserve"><value>この調整はセキュリティを下げるため、「レジストリ調整」で手動でのみオンにできます。</value></data>
+  <data name="LowerSecurityUefiLock" xml:space="preserve"><value>この保護は PC のファームウェアでロックされているため (UEFI ロック)、レジストリを変更しても効果がありません。ロックの解除には Microsoft の手順が必要で、PC の前で人が操作する必要があります。</value></data>
+  <data name="LowerSecurityPolicy" xml:space="preserve"><value>この PC または組織のポリシーがこの保護を必須にしているため、再びオンになります。</value></data>
+  <data name="MemoryIntegrityOffName" xml:space="preserve"><value>メモリ整合性をオフにする</value></data>
+  <data name="MemoryIntegrityOffDescription" xml:space="preserve"><value>メモリ整合性 (HVCI) をオフにします。これは検証済みのコードだけを Windows カーネルで実行させる仕組みです。主に古いプロセッサではゲームの性能が多少下がることがあり、一部の古いドライバーはブロックされます。</value></data>
+  <data name="MemoryIntegrityOffLost" xml:space="preserve"><value>失われるもの: 管理者権限を持つマルウェアが、脆弱なドライバーなどを通じて、Windows カーネル内で独自のコードを実行しやすくなります。</value></data>
+  <data name="VbsOffName" xml:space="preserve"><value>仮想化ベースのセキュリティ (VBS) をオフにする</value></data>
+  <data name="VbsOffDescription" xml:space="preserve"><value>起動時に Windows が仮想化ベースのセキュリティを開始しないようにします。Credential Guard や Hyper-V などの他の機能が開始することはあります。再起動後に実際に動作している内容は「セキュリティ」ページで確認できます。</value></data>
+  <data name="VbsOffLost" xml:space="preserve"><value>失われるもの: すでに Windows を掌握したマルウェアから、サインインの秘密情報とカーネルの検査を守る分離領域です。メモリ整合性はこれがないと動作しません。</value></data>
+  <data name="VbsMemoryIntegrityFirst" xml:space="preserve"><value>先にメモリ整合性をオフにしてください。オンの間はメモリ整合性が VBS を開始します。</value></data>
+  <data name="CpuMitigationsOffName" xml:space="preserve"><value>CPU の緩和策をオフにする (Spectre、Meltdown)</value></data>
+  <data name="CpuMitigationsOffDescription" xml:space="preserve"><value>プロセッサの脆弱性 Spectre v2、Meltdown、Speculative Store Bypass に対する Windows の保護をオフにします。最近のプロセッサは一部をハードウェアで修正しているため、効果はほぼゼロのことが多いです。</value></data>
+  <data name="CpuMitigationsOffLost" xml:space="preserve"><value>失われるもの: プログラム、場合によっては Web ページが、他のプログラムや Windows のデータ (パスワードを含む) を読み取れる可能性があります。</value></data>
+  <data name="SmbSigningOptionalName" xml:space="preserve"><value>共有フォルダーで SMB 署名を必須にしない</value></data>
+  <data name="SmbSigningOptionalDescription" xml:space="preserve"><value>通信に署名しない共有フォルダーや NAS にこの PC が接続できるようになり、大量のコピーが速くなることがあります。この PC から開く接続に適用されます。相手の機器は引き続き署名を要求できます。組織のポリシーで必須に戻ることがあります。</value></data>
+  <data name="SmbSigningOptionalLost" xml:space="preserve"><value>失われるもの: 同じネットワーク上の第三者が、転送中のファイルを改ざんしたり、サーバーになりすましたりしやすくなります。</value></data>
+  <data name="CfgOffName" xml:space="preserve"><value>1 つのプログラムの Control Flow Guard をオフにする</value></data>
+  <data name="CfgOffDescription" xml:space="preserve"><value>選んだプログラムだけが対象です。たとえば、カクつきの原因がこの保護だと分かったゲームです。変更は次回の起動時から有効になります。Windows はファイル名で適用するため、同じ名前のすべてのプログラムが対象になります。</value></data>
+  <data name="CfgChoose" xml:space="preserve"><value>プログラムを選択…</value></data>
+  <data name="CfgFileFilter" xml:space="preserve"><value>プログラム (*.exe)|*.exe</value></data>
+  <data name="CfgConfirm" xml:space="preserve"><value>{0} の Control Flow Guard をオフにしますか？失われるもの: このプログラムの欠陥が悪用されやすくなります。ブラウザーや、インターネットのファイルを開くプログラムでは避けてください。一部のアンチチート システムは受け付けない場合があります。</value></data>
+  <data name="CfgWindowsProgram" xml:space="preserve"><value>このファイルは Windows の一部か、Windows のプログラムと同じ名前です。保護をオフにすると Windows 自体が弱くなるため、何も変更していません。</value></data>
   <data name="RiskLabel" xml:space="preserve">
     <value>リスクレベル</value>
   </data>

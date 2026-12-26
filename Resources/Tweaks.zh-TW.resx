@@ -875,6 +875,35 @@ TweakHub 會恢復捕獲的原始值。</value>
   <data name="RiskCautionHint" xml:space="preserve">
     <value>可能關閉 Windows 功能或保護：僅在確定需要時套用。</value>
   </data>
+  <data name="RiskDanger" xml:space="preserve"><value>降低安全性</value></data>
+  <data name="RiskDangerHint" xml:space="preserve"><value>關閉一項 Windows 保護。預設組合、playbook 和批次動作絕不會套用它：只有你能開啟，且一次一項。</value></data>
+  <data name="LowerSecurityName" xml:space="preserve"><value>降低安全性（風險自負）</value></data>
+  <data name="LowerSecurityDescription" xml:space="preserve"><value>這裡的每一項都會關閉一項 Windows 保護，以換取可能的速度或相容性提升。它們預設為關閉，任何預設組合都不會使用。如果不確定，請保持關閉。</value></data>
+  <data name="LowerSecurityConfirm" xml:space="preserve"><value>效益無法保證：請在變更前後進行量測。TweakHub 會先儲存目前的值，你可以在此處還原。</value></data>
+  <data name="LowerSecurityAntiCheat" xml:space="preserve"><value>某些反作弊系統在此保護關閉時會拒絕啟動遊戲。</value></data>
+  <data name="LowerSecurityApply" xml:space="preserve"><value>降低安全性</value></data>
+  <data name="LowerSecurityOnlyByHand" xml:space="preserve"><value>此調整會降低安全性，因此只能在「登錄檔調整」中手動開啟。</value></data>
+  <data name="LowerSecurityUefiLock" xml:space="preserve"><value>此保護已鎖定在電腦韌體中（UEFI 鎖定），因此修改登錄檔不會生效。解除鎖定需要使用 Microsoft 的專屬程序，並有人在電腦前操作。</value></data>
+  <data name="LowerSecurityPolicy" xml:space="preserve"><value>此電腦或你組織的某項原則要求啟用此保護，並會將其重新開啟。</value></data>
+  <data name="MemoryIntegrityOffName" xml:space="preserve"><value>關閉記憶體完整性</value></data>
+  <data name="MemoryIntegrityOffDescription" xml:space="preserve"><value>關閉記憶體完整性 (HVCI)，即只允許經過驗證的程式碼在 Windows 核心中執行的檢查。它可能在遊戲中損失少許效能（主要是較舊的處理器），並會封鎖一些舊驅動程式。</value></data>
+  <data name="MemoryIntegrityOffLost" xml:space="preserve"><value>你會失去：擁有系統管理員權限的惡意軟體可以更容易在 Windows 核心中執行自己的程式碼，例如透過有弱點的驅動程式。</value></data>
+  <data name="VbsOffName" xml:space="preserve"><value>關閉虛擬化型安全性 (VBS)</value></data>
+  <data name="VbsOffDescription" xml:space="preserve"><value>阻止 Windows 在開機時啟動虛擬化型安全性。Credential Guard 或 Hyper-V 等其他功能仍可能啟動它。重新啟動後，「安全」頁面會顯示實際執行的內容。</value></data>
+  <data name="VbsOffLost" xml:space="preserve"><value>你會失去：用來保護登入機密和核心檢查、使其不受已控制 Windows 的惡意軟體侵害的隔離區域。沒有它，記憶體完整性無法運作。</value></data>
+  <data name="VbsMemoryIntegrityFirst" xml:space="preserve"><value>請先關閉記憶體完整性：它開啟時會自行啟動 VBS。</value></data>
+  <data name="CpuMitigationsOffName" xml:space="preserve"><value>關閉 CPU 緩和措施（Spectre、Meltdown）</value></data>
+  <data name="CpuMitigationsOffDescription" xml:space="preserve"><value>關閉 Windows 針對處理器弱點 Spectre v2、Meltdown 和 Speculative Store Bypass 的防護。較新的處理器已在硬體中修正部分弱點，因此效益通常接近零。</value></data>
+  <data name="CpuMitigationsOffLost" xml:space="preserve"><value>你會失去：某個程式（某些情況下甚至是網頁）可能讀取其他程式或 Windows 的資料，包括密碼。</value></data>
+  <data name="SmbSigningOptionalName" xml:space="preserve"><value>不要求共用資料夾使用 SMB 簽署</value></data>
+  <data name="SmbSigningOptionalDescription" xml:space="preserve"><value>讓此電腦可以連線到不簽署流量的共用資料夾和 NAS 裝置，並可能加快大量複製。適用於此電腦發起的連線；對方裝置仍可要求簽署。組織原則可能重新開啟此要求。</value></data>
+  <data name="SmbSigningOptionalLost" xml:space="preserve"><value>你會失去：同一網路中的人更容易竄改傳輸中的檔案或冒充伺服器。</value></data>
+  <data name="CfgOffName" xml:space="preserve"><value>為一個程式關閉 Control Flow Guard</value></data>
+  <data name="CfgOffDescription" xml:space="preserve"><value>僅用於你選擇的程式，例如已確認卡頓與此保護有關的遊戲。變更會在該程式下次啟動時生效。Windows 依檔案名稱套用此設定，因此會涵蓋所有同名程式。</value></data>
+  <data name="CfgChoose" xml:space="preserve"><value>選擇程式…</value></data>
+  <data name="CfgFileFilter" xml:space="preserve"><value>程式 (*.exe)|*.exe</value></data>
+  <data name="CfgConfirm" xml:space="preserve"><value>要為 {0} 關閉 Control Flow Guard 嗎？你會失去：該程式中的弱點會更容易遭到利用。請避免對瀏覽器和開啟網際網路檔案的程式這麼做。某些反作弊系統可能不接受。</value></data>
+  <data name="CfgWindowsProgram" xml:space="preserve"><value>此檔案屬於 Windows 或與某個 Windows 程式同名。關閉保護會削弱 Windows 本身，因此未做任何變更。</value></data>
   <data name="RiskLabel" xml:space="preserve">
     <value>風險等級</value>
   </data>
