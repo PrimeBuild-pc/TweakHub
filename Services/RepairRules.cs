@@ -213,6 +213,8 @@ internal static class RepairRules
             : new(check, FindingState.Confirmed, "Services", [string.Join(", ", found)], found, found.Length);
     }
 
+    private const string CannotUnlock = " · TweakHub cannot unlock it: ";
+
     private static RepairFinding JudgeNetworkServices(NetworkServiceState[]? services)
     {
         const RepairCheck check = RepairCheck.NetworkServices;
@@ -221,7 +223,11 @@ internal static class RepairRules
         var bad = services.Where(service => service.Disabled || service.Locked).ToArray();
         if (bad.Length == 0) return Fine(check, "NetworkServices");
         var names = string.Join(", ", bad.Select(service => service.Name));
-        var evidence = bad.Select(service => $"{service.Name} · start {service.Start?.ToString() ?? "?"}" + (service.Locked ? " · registry key locked (Deny)" : "")).ToArray();
+        var evidence = bad.Select(service => $"{service.Name} · start {service.Start?.ToString() ?? "?"}" + (service.Locked ? " · registry key locked (Deny)" : "")
+            + (service.Obstacle.Length > 0 ? CannotUnlock + service.Obstacle : "")).ToArray();
+        // Said first: here the repair would fail, and the user needs to know why.
+        if (bad.Where(service => service.Obstacle.Length > 0).Select(service => service.Name).ToArray() is { Length: > 0 } stuck)
+            return new(check, FindingState.Confirmed, "NetworkServicesStuck", [string.Join(", ", stuck)], evidence, bad.Length);
         // A locked key is never a normal setting. Turning off only discovery, capture or Wi-Fi can be somebody's choice.
         if (bad.Any(service => service.Locked)) return new(check, FindingState.Confirmed, "NetworkServicesLocked", [names], evidence, bad.Length);
         return bad.Any(service => TweakHub.Services.NetworkServices.IsCore(service.Name))
@@ -271,7 +277,8 @@ internal static class RepairRules
             Script("windows-update-reset", Found(RepairCheck.UpdateHistory), restart: true, RepairUndo.Partly);
         if (Is(RepairSymptom.Broken, RepairSymptom.Crashes, RepairSymptom.Update)) Script("dism-sfc-chkdsk", Found(RepairCheck.Disks) && !unhealthy);
         // Before the reset: Windows cannot rewrite keys that are still locked.
-        if (Found(RepairCheck.NetworkServices)) Script("network-services-repair", true, restart: true, RepairUndo.Saved);
+        if (findings.Any(finding => finding.Check == RepairCheck.NetworkServices && finding.State is FindingState.Confirmed or FindingState.Suspected
+            && finding.Evidence.Any(line => !line.Contains(CannotUnlock)))) Script("network-services-repair", true, restart: true, RepairUndo.Saved);
         if (Is(RepairSymptom.Network)) Script("network-reset", Found(RepairCheck.NetworkDns), restart: true);
         // A general check has no symptom to justify an attempt: keep what the findings point to, plus the recordings.
         if (symptom == RepairSymptom.General)

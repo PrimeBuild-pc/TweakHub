@@ -301,6 +301,7 @@
   </data>
   <data name="Find_NetworkServices" xml:space="preserve"><value>網路所需的服務已停用：{0}。可能是某項調整或其他工具將其關閉。</value></data>
   <data name="Find_NetworkServicesLocked" xml:space="preserve"><value>Windows 無法變更這些網路服務的設定：{0}。其他工具鎖定了它們的登錄機碼，因此一般的網路重設和 Windows Update 都無法修復。</value></data>
+  <data name="Find_NetworkServicesStuck" xml:space="preserve"><value>TweakHub 無法解除這些網路服務的登錄機碼鎖定：{0}。封鎖來自包含所有服務的機碼，或者連系統管理員也無法變更權限。請用設定它的工具復原，或使用更早的還原點。</value></data>
   <data name="Find_NetworkServicesOptional" xml:space="preserve"><value>選用的網路服務已停用：{0}。沒有它們網路仍可運作，但可能缺少 Wi-Fi、網路對應、資料使用量或封包擷取功能。這可能是刻意的。</value></data>
   <data name="Find_NoNetworkServices" xml:space="preserve"><value>網路服務已啟用，Windows 可以管理它們。</value></data>
   <data name="Find_NetworkAdapters" xml:space="preserve"><value>Windows 尚未完成 {0} 張網路介面卡的設定（代碼 56）。這可能是暫時的：請先重新啟動。如果仍然存在，請檢查上方的網路服務，移除舊的 VPN 或網路篩選程式，然後在 Windows 設定中使用「網路重設」。</value></data>

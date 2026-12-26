@@ -135,6 +135,7 @@
   <data name="Find_NoNetworkDns" xml:space="preserve"><value>测试域名解析正常。</value></data>
   <data name="Find_NetworkServices" xml:space="preserve"><value>网络所需的服务已被禁用：{0}。可能是某项调整或其他工具将其关闭。</value></data>
   <data name="Find_NetworkServicesLocked" xml:space="preserve"><value>Windows 无法更改这些网络服务的设置：{0}。其他工具锁定了它们的注册表项，因此常规的网络重置和 Windows 更新都无法修复。</value></data>
+  <data name="Find_NetworkServicesStuck" xml:space="preserve"><value>TweakHub 无法解锁这些网络服务的注册表项：{0}。阻止来自包含所有服务的项，或者连管理员也无法更改权限。请用设置它的工具撤销，或使用更早的还原点。</value></data>
   <data name="Find_NetworkServicesOptional" xml:space="preserve"><value>可选的网络服务已被禁用：{0}。没有它们网络仍可工作，但可能缺少 Wi-Fi、网络映射、数据使用量或数据包捕获功能。这可能是有意为之。</value></data>
   <data name="Find_NoNetworkServices" xml:space="preserve"><value>网络服务已启用，Windows 可以管理它们。</value></data>
   <data name="Find_NetworkAdapters" xml:space="preserve"><value>Windows 尚未完成 {0} 个网络适配器的设置（代码 56）。这可能是暂时的：请先重启。如果仍然存在，请检查上面的网络服务，删除旧的 VPN 或网络过滤程序，然后在 Windows 设置中使用“网络重置”。</value></data>

@@ -135,6 +135,7 @@
   <data name="Find_NoNetworkDns" xml:space="preserve"><value>テスト用の名前は正しく解決されました。</value></data>
   <data name="Find_NetworkServices" xml:space="preserve"><value>ネットワークに必要なサービスが無効になっています: {0}。調整や他のツールがオフにした可能性があります。</value></data>
   <data name="Find_NetworkServicesLocked" xml:space="preserve"><value>次のネットワーク サービスの設定を Windows が変更できません: {0}。他のツールがレジストリ キーをロックしているため、通常のネットワークのリセットや Windows Update では修復できません。</value></data>
+  <data name="Find_NetworkServicesStuck" xml:space="preserve"><value>TweakHub は次のネットワーク サービスのレジストリ キーのロックを解除できません: {0}。すべてのサービスを含むキーからブロックが継承されているか、管理者によるアクセス許可の変更も禁止されています。ブロックを設定したツールで元に戻すか、それ以前の復元ポイントを使ってください。</value></data>
   <data name="Find_NetworkServicesOptional" xml:space="preserve"><value>省略可能なネットワーク サービスが無効になっています: {0}。これらがなくてもネットワークは動作しますが、Wi-Fi、ネットワーク マップ、データ使用状況、パケット キャプチャが使えないことがあります。意図的な設定かもしれません。</value></data>
   <data name="Find_NoNetworkServices" xml:space="preserve"><value>ネットワーク サービスは有効で、Windows が管理できます。</value></data>
   <data name="Find_NetworkAdapters" xml:space="preserve"><value>Windows は {0} 個のネットワーク アダプターのセットアップを完了していません (コード 56)。一時的な場合があるため、まず再起動してください。解消しない場合は、上のネットワーク サービスを確認し、古い VPN やネットワーク フィルターのプログラムを削除してから、Windows の設定の「ネットワークのリセット」を使用してください。</value></data>

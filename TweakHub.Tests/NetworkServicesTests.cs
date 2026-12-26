@@ -13,6 +13,7 @@ public class NetworkServicesTests
     private const RegistryRights LockedRights = RegistryRights.SetValue | RegistryRights.CreateSubKey | RegistryRights.Delete;
     private static readonly SecurityIdentifier LocalSystem = new(WellKnownSidType.LocalSystemSid, null);
     private static readonly SecurityIdentifier Guests = new(WellKnownSidType.BuiltinGuestsSid, null);
+    private static readonly SecurityIdentifier Users = new(WellKnownSidType.BuiltinUsersSid, null);
     private string _root = "";
     private string Services => _root + @"\Services";
     private string Backup => _root + @"\Backup";
@@ -29,7 +30,36 @@ public class NetworkServicesTests
     }
 
     [TearDown]
-    public void DeleteKeys() => Registry.CurrentUser.DeleteSubKeyTree(_root, false);
+    public void DeleteKeys()
+    {
+        // The owner can always change the permissions, so a test key that denies everything can be opened again.
+        foreach (var path in new[] { Services, Services + @"\Dhcp" })
+        {
+            using var key = Registry.CurrentUser.OpenSubKey(path, RegistryKeyPermissionCheck.ReadWriteSubTree, RegistryRights.ReadPermissions | RegistryRights.ChangePermissions);
+            if (key is null) continue;
+            var security = key.GetAccessControl(AccessControlSections.Access);
+            security.PurgeAccessRules(Users);
+            security.PurgeAccessRules(LocalSystem);
+            key.SetAccessControl(security);
+        }
+        Registry.CurrentUser.DeleteSubKeyTree(_root, false);
+    }
+
+    private void Deny(string path, SecurityIdentifier sid, RegistryRights rights)
+    {
+        using var key = Registry.CurrentUser.OpenSubKey(path, RegistryKeyPermissionCheck.ReadWriteSubTree, RegistryRights.ReadPermissions | RegistryRights.ChangePermissions)!;
+        var security = key.GetAccessControl(AccessControlSections.Access);
+        security.AddAccessRule(new(sid, rights, InheritanceFlags.ContainerInherit, PropagationFlags.None, AccessControlType.Deny));
+        key.SetAccessControl(security);
+    }
+
+    private static async Task<string> RunAndFail(string script)
+    {
+        var result = await PowerShellService.Instance.ExecuteScriptAsync(script, timeout: TimeSpan.FromMinutes(1));
+        Assert.That(result.Success, Is.False, result.Output);
+        Assert.That(result.Output, Does.Not.Contain("VERIFIED"));
+        return result.Error + result.Output;
+    }
 
     private void Create(string name, int start, params SecurityIdentifier[] denied)
     {
@@ -94,6 +124,53 @@ public class NetworkServicesTests
             Assert.That(State(name).Denied, Is.EqualTo(before[name].Denied), name);
         }
         Assert.That(await Run(NetworkServices.UndoScript("CurrentUser", Services, Backup)), Does.Contain("VERIFIED:The saved state of 0"));
+    }
+
+    [Test]
+    public async Task AnInheritedBlockIsReportedAndNeverCalledRepaired()
+    {
+        Deny(Services, LocalSystem, LockedRights);
+        Assert.That(NetworkServices.Read(Registry.CurrentUser, Services).Select(service => (service.Name, service.Obstacle)), Has.Member(("nsi", NetworkServices.InheritedObstacle)));
+
+        var error = await RunAndFail(NetworkServices.RepairScript("CurrentUser", Services, Backup));
+        Assert.Multiple(() =>
+        {
+            Assert.That(error, Does.Contain("nsi: ").And.Contain("inherited"));
+            Assert.That(State("Dhcp").Start, Is.EqualTo(4), "a service that stays blocked is not half repaired");
+            Assert.That(State("NetSetupSvc").Denied.Count(rule => rule.StartsWith(LocalSystem.Value)), Is.EqualTo(2), "its own entry stays too");
+            Assert.That(Registry.CurrentUser.OpenSubKey(Backup), Is.Null, "nothing was changed, so nothing is there to undo");
+        });
+    }
+
+    [Test]
+    public async Task ABlockOnThePermissionsThemselvesIsReportedAndNotOfferedAsRepairable()
+    {
+        Deny(Services + @"\nsi", Users, RegistryRights.ChangePermissions);
+        Deny(Services + @"\Dhcp", Users, RegistryRights.FullControl);
+        var states = NetworkServices.Read(Registry.CurrentUser, Services).ToDictionary(service => service.Name);
+        Assert.Multiple(() =>
+        {
+            Assert.That(states["nsi"], Is.EqualTo(new NetworkServiceState("nsi", 3, true) { Obstacle = NetworkServices.PermissionObstacle }));
+            Assert.That(states["Dhcp"], Is.EqualTo(new NetworkServiceState("Dhcp", null, true) { Obstacle = NetworkServices.PermissionObstacle }), "it cannot even be read");
+            Assert.That(states["lltdio"].Obstacle, Is.Empty, "an entry on the key itself can be removed");
+        });
+        var error = await RunAndFail(NetworkServices.RepairScript("CurrentUser", Services, Backup));
+        Assert.Multiple(() =>
+        {
+            Assert.That(error, Does.Contain("Dhcp: "));
+            Assert.That(State("NetSetupSvc").Start, Is.EqualTo(3), "the services that can be repaired still are");
+        });
+    }
+
+    [Test]
+    public async Task UndoFailsWhenADenyEntryDidNotComeBack()
+    {
+        await Run(NetworkServices.RepairScript("CurrentUser", Services, Backup));
+        // Stands in for anything that lets the write go through without the entry being there afterwards.
+        var script = NetworkServices.UndoScript("CurrentUser", Services, Backup).Replace("$security.AddAccessRule(", "[void](");
+        Assert.That(await RunAndFail(script), Does.Contain("lltdio: "));
+        using var saved = Registry.CurrentUser.OpenSubKey(Backup + @"\lltdio");
+        Assert.That(saved, Is.Not.Null, "the saved state stays for another try");
     }
 
     [Test]

@@ -139,6 +139,9 @@ public class RepairRulesTests
             Assert.That(Judge(new NetworkServiceState("Dhcp", 4, false)).State, Is.EqualTo(FindingState.Confirmed));
             Assert.That(Judge(new NetworkServiceState("lltdio", 4, false)).State, Is.EqualTo(FindingState.Suspected), "turning discovery off can be a choice");
             Assert.That(Judge(new NetworkServiceState("lltdio", 2, true)).Key, Is.EqualTo("NetworkServicesLocked"), "a locked key never is");
+            var stuck = Judge(new NetworkServiceState("Dhcp", 4, true) { Obstacle = NetworkServices.PermissionObstacle }, new NetworkServiceState("nsi", 4, false));
+            Assert.That((stuck.Key, stuck.Args[0]), Is.EqualTo(("NetworkServicesStuck", (object)"Dhcp")));
+            Assert.That(stuck.Evidence[0], Does.Contain(NetworkServices.PermissionObstacle));
             Assert.That(Judge(new NetworkServiceState("Dhcp", 3, false)).State, Is.EqualTo(FindingState.NoIssue), "a different start type still works");
             Assert.That(Judge().State, Is.EqualTo(FindingState.NotChecked), "no service at all was not read");
         });
@@ -153,6 +156,9 @@ public class RepairRulesTests
         {
             Assert.That(Scripts(Healthy), Is.EqualTo(new[] { "network-reset:False" }));
             Assert.That(Scripts(Healthy with { NetworkServices = [new("NetSetupSvc", 4, true)] }), Is.EqualTo(new[] { "network-services-repair:True", "network-reset:False" }));
+            var stuck = new NetworkServiceState("Dhcp", 4, true) { Obstacle = NetworkServices.InheritedObstacle };
+            Assert.That(Scripts(Healthy with { NetworkServices = [stuck] }), Is.EqualTo(new[] { "network-reset:False" }), "a repair that must fail is not offered");
+            Assert.That(Scripts(Healthy with { NetworkServices = [stuck, new("nsi", 4, false)] }), Has.Member("network-services-repair:True"), "the other service can be repaired");
             Assert.That(Scripts(Healthy with { Devices = [new("Ethernet", 56, "PCI\\X")] }), Is.EqualTo(new[] { "network-reset:False" }), "code 56 alone does not say that a service is the reason");
         });
     }
@@ -205,7 +211,7 @@ public class RepairRulesTests
         keys.AddRange(Enum.GetNames<RepairCheck>().Select(name => $"Check_{name}"));
         keys.AddRange(Enum.GetNames<FindingState>().Select(name => $"State_{name}"));
         keys.AddRange(Enum.GetNames<RepairUndo>().Select(name => $"Undo_{name}"));
-        keys.AddRange(new[] { "LogTruncated", "MemoryFull", "PoolLarge", "DiskUnhealthy", "NoDisksNoCounters", "NetworkServicesLocked", "NetworkServicesOptional" }.Select(name => $"Find_{name}"));
+        keys.AddRange(new[] { "LogTruncated", "MemoryFull", "PoolLarge", "DiskUnhealthy", "NoDisksNoCounters", "NetworkServicesLocked", "NetworkServicesStuck", "NetworkServicesOptional" }.Select(name => $"Find_{name}"));
         Assert.That(keys.Distinct().Where(key => L.Get($"Repair:{key}").Contains(key)), Is.Empty);
     }
 }

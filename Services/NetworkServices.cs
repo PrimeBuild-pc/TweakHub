@@ -8,6 +8,8 @@ namespace TweakHub.Services;
 /// <summary>A core network service as the registry describes it. Locked: a Deny entry stops Windows itself from writing the key.</summary>
 internal sealed record NetworkServiceState(string Name, int? Start, bool Locked)
 {
+    /// <summary>Why the repair cannot unlock this key; empty when it can.</summary>
+    public string Obstacle { get; init; } = string.Empty;
     public bool Disabled => Start == 4;
 }
 
@@ -35,6 +37,9 @@ internal static class NetworkServices
     // The accounts Windows uses to manage services. A Deny entry for any other account is not what blocks the key.
     private const string BlockingSid = @"^S-1-(1-0|5-(11|18|19|20|32-544|32-545|80-.+))$";
 
+    internal const string InheritedObstacle = "inherited from the parent key";
+    internal const string PermissionObstacle = "also blocks changing the permissions";
+
     internal static bool IsCore(string name) => Defaults.Any(service => service.Core && service.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
 
     internal static NetworkServiceState[] Read() => Read(Registry.LocalMachine, Root);
@@ -47,33 +52,60 @@ internal static class NetworkServices
             try
             {
                 using var key = hive.OpenSubKey($@"{root}\{name}");
-                if (key is not null) states.Add(new(name, key.GetValue("Start") as int?, IsLocked(key)));
+                if (key is null) continue;
+                var (locked, obstacle) = Lock(key);
+                states.Add(new(name, key.GetValue("Start") as int?, locked) { Obstacle = obstacle });
             }
             // Every account can read these keys on a normal Windows.
-            catch (Exception ex) when (ex is SecurityException or UnauthorizedAccessException) { states.Add(new(name, null, true)); }
+            catch (Exception ex) when (ex is SecurityException or UnauthorizedAccessException) 
+            {
+                states.Add(new(name, null, true) { Obstacle = PermissionObstacle });
+            }
         }
         return [.. states];
     }
 
-    private static bool IsLocked(RegistryKey key) => key.GetAccessControl(AccessControlSections.Access)
-        .GetAccessRules(true, true, typeof(SecurityIdentifier)).Cast<RegistryAccessRule>()
-        .Any(rule => rule.AccessControlType == AccessControlType.Deny
-            && System.Text.RegularExpressions.Regex.IsMatch(rule.IdentityReference.Value, BlockingSid));
+    // The accounts of the administrator who runs the repair.
+    private const string AdministratorSid = "^S-1-(1-0|5-(11|32-544|32-545))$";
 
-    /// <summary>Removes only blocking Deny entries and only touches a start type that says "disabled". The first original state is kept.</summary>
+    private static (bool Locked, string Obstacle) Lock(RegistryKey key)
+    {
+        var security = key.GetAccessControl(AccessControlSections.Access | AccessControlSections.Owner);
+        var deny = security.GetAccessRules(true, true, typeof(SecurityIdentifier)).Cast<RegistryAccessRule>()
+            .Where(rule => rule.AccessControlType == AccessControlType.Deny && Matches(rule, BlockingSid)).ToArray();
+        // An owner can change the permissions whatever they say.
+        var administratorsOwn = security.GetOwner(typeof(SecurityIdentifier)) is SecurityIdentifier owner && owner.IsWellKnown(WellKnownSidType.BuiltinAdministratorsSid);
+        var needed = RegistryRights.QueryValues | (administratorsOwn ? 0 : RegistryRights.ReadPermissions | RegistryRights.ChangePermissions);
+        return (deny.Length > 0,
+            deny.Any(rule => rule.IsInherited) ? InheritedObstacle
+            : deny.Any(rule => Matches(rule, AdministratorSid) && (rule.RegistryRights & needed) != 0) ? PermissionObstacle
+            : string.Empty);
+
+        static bool Matches(RegistryAccessRule rule, string accounts) => System.Text.RegularExpressions.Regex.IsMatch(rule.IdentityReference.Value, accounts);
+    }
+
+    /// <summary>
+    /// Removes only blocking Deny entries and only touches a start type that says "disabled". The first original state is kept.
+    /// Entries it cannot remove safely make it fail for that service, before anything is changed: inherited ones belong to a key that every
+    /// service shares, and ones that deny the permissions themselves would need another owner or a privilege that ignores them.
+    /// </summary>
     internal static string RepairScript(string hive = "LocalMachine", string root = Root, string backup = BackupKey) => $$"""
         {{Shared(hive, root, backup)}}
         $defaults = [ordered]@{ {{string.Join("; ", Defaults.Select(service => $"'{service.Name}' = {service.Start}"))}} }
         $changed = 0; $failed = @()
         foreach ($name in $defaults.Keys) {
             try {
-                $key = $hive.OpenSubKey("$root\$name", 'ReadWriteSubTree', 'ReadPermissions, ChangePermissions, QueryValues')
+                $key = $hive.OpenSubKey("$root\$name")
                 if (-not $key) { continue }
-                $security = $key.GetAccessControl('Access')
-                $deny = @($security.GetAccessRules($true, $false, [Security.Principal.SecurityIdentifier]) |
-                    Where-Object { $_.AccessControlType -eq 'Deny' -and $_.IdentityReference.Value -match $blocking })
-                $start = $key.GetValue('Start')
-                if ($deny.Count -eq 0 -and $start -ne 4) { $key.Close(); continue }
+                $deny = Get-Deny $key; $start = $key.GetValue('Start'); $key.Close()
+                if ($deny.Count -eq 0 -and $start -ne 4) { continue }
+                if (@($deny | Where-Object IsInherited).Count -gt 0) {
+                    throw "a Deny entry is {{InheritedObstacle}}, which all services share. Nothing was changed; remove it there" }
+                if ($deny.Count -gt 0) {
+                    $key = try { $hive.OpenSubKey("$root\$name", 'ReadWriteSubTree', 'ReadPermissions, ChangePermissions') } catch {
+                        throw 'a Deny entry {{PermissionObstacle}}. Nothing was changed' }
+                    $security = $key.GetAccessControl('Access')
+                }
 
                 # Nothing is changed before the original state can be read back.
                 $saved = $hive.CreateSubKey("$backup\$name")
@@ -86,14 +118,12 @@ internal static class NetworkServices
 
                 if ($deny.Count -gt 0) {
                     foreach ($rule in $deny) { $security.RemoveAccessRuleSpecific($rule) }
-                    $key.SetAccessControl($security)
+                    $key.SetAccessControl($security); $key.Close()
                 }
-                $key.Close()
                 if ($start -eq 4) { Set-Start $name $defaults[$name] }
 
                 $key = $hive.OpenSubKey("$root\$name")
-                $left = @($key.GetAccessControl('Access').GetAccessRules($true, $true, [Security.Principal.SecurityIdentifier]) |
-                    Where-Object { $_.AccessControlType -eq 'Deny' -and $_.IdentityReference.Value -match $blocking })
+                $left = Get-Deny $key
                 $now = $key.GetValue('Start'); $key.Close()
                 if ($left.Count -gt 0 -or $now -eq 4) { throw 'the key is still blocked or the service is still disabled' }
                 Write-Output "${name}: start $start -> $now, Deny entries removed: $($deny.Count)"
@@ -119,6 +149,8 @@ internal static class NetworkServices
                 $start = [int]$state.GetValue('Start'); $entries = @($state.GetValue('Deny')); $state.Close()
                 if ($start -lt 0 -or $start -gt 4) { throw 'the saved start type is not valid' }
                 Set-Start $name $start
+                $key = $hive.OpenSubKey("$root\$name"); $now = $key.GetValue('Start'); $key.Close()
+                if ($now -ne $start) { throw 'the start type was not put back' }
                 if ($entries.Count -gt 0) {
                     $key = $hive.OpenSubKey("$root\$name", 'ReadWriteSubTree', 'ReadPermissions, ChangePermissions')
                     $security = $key.GetAccessControl('Access')
@@ -128,10 +160,15 @@ internal static class NetworkServices
                             [Security.AccessControl.RegistryRights][int]$part[1], [Security.AccessControl.InheritanceFlags][int]$part[2],
                             [Security.AccessControl.PropagationFlags][int]$part[3], [Security.AccessControl.AccessControlType]::Deny)))
                     }
-                    $key.SetAccessControl($security); $key.Close()
+                    $key.SetAccessControl($security)
+                    # Windows can merge entries of the same account, so each one only has to be covered.
+                    $back = Get-Deny $key; $key.Close()
+                    foreach ($entry in $entries) {
+                        $part = $entry -split ';'
+                        if (-not ($back | Where-Object { $_.IdentityReference.Value -eq $part[0] -and ([int]$_.RegistryRights -band [int]$part[1]) -eq [int]$part[1] `
+                            -and [int]$_.InheritanceFlags -eq [int]$part[2] -and [int]$_.PropagationFlags -eq [int]$part[3] })) { throw 'a Deny entry was not put back' }
+                    }
                 }
-                $key = $hive.OpenSubKey("$root\$name"); $now = $key.GetValue('Start'); $key.Close()
-                if ($now -ne $start) { throw 'the start type was not put back' }
                 $hive.DeleteSubKeyTree("$backup\$name")
                 Write-Output "${name}: start $start, Deny entries added: $($entries.Count)"
             } catch { $failed += "${name}: $($_.Exception.Message)" }
@@ -145,6 +182,10 @@ internal static class NetworkServices
         $root = {{PowerShellService.Literal(root)}}
         $backup = {{PowerShellService.Literal(backup)}}
         $blocking = {{PowerShellService.Literal(BlockingSid)}}
+        function Get-Deny($key) {
+            , @($key.GetAccessControl('Access').GetAccessRules($true, $true, [Security.Principal.SecurityIdentifier]) |
+                Where-Object { $_.AccessControlType -eq 'Deny' -and $_.IdentityReference.Value -match $blocking })
+        }
         function Set-Start([string]$name, [int]$value) {
             $service = $hive.OpenSubKey("$root\$name", 'ReadWriteSubTree', 'SetValue')
             $service.SetValue('Start', $value, 'DWord'); $service.Close()
