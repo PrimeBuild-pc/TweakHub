@@ -182,9 +182,9 @@ namespace TweakHub.Views
                         var selected = App.StartupPlaybookSelection is { } selection
                             ? PlaybookService.SelectSteps(playbook, selection) : playbook;
                         if (selected is not null && PlaybookService.Fingerprint(selected) == App.StartupPlaybookFingerprint)
-                            await RunPlaybookAsync(selected, confirmed: true);
+                            await RunPlaybookAsync(selected, App.StartupPlaybookRestorePoint);
                         else
-                            await RunPlaybookAsync(playbook, confirmed: false);
+                            await RunPlaybookAsync(playbook);
                     }
                 }
                 finally { (App.StartupPlaybookFingerprint, App.StartupPlaybookSelection) = (null, null); }
@@ -330,14 +330,14 @@ namespace TweakHub.Views
 
         private async void RunPlaybook_Click(object sender, RoutedEventArgs e)
         {
-            if (sender is Button { DataContext: Playbook playbook }) await RunPlaybookAsync(playbook, confirmed: false);
+            if (sender is Button { DataContext: Playbook playbook }) await RunPlaybookAsync(playbook);
         }
 
         private static bool _playbookRunning;
 
-        /// <param name="confirmed">Already confirmed before TweakHub restarted as administrator.</param>
-        private Task RunPlaybookAsync(Playbook playbook, bool confirmed) => RunExclusivePlaybookAsync(
-            () => RunPlaybookCoreAsync(playbook, confirmed),
+        /// <param name="confirmedRestorePoint">The choice made in the review, when that happened before TweakHub restarted as administrator.</param>
+        private Task RunPlaybookAsync(Playbook playbook, bool? confirmedRestorePoint = null) => RunExclusivePlaybookAsync(
+            () => RunPlaybookCoreAsync(playbook, confirmedRestorePoint),
             () => AppDialog.ShowWarningAsync(Window.GetWindow(this), playbook.Name, L.Get("Scripts:PlaybookAlreadyRunning")));
 
         internal static async Task RunExclusivePlaybookAsync(Func<Task> run, Func<Task> busy)
@@ -352,14 +352,17 @@ namespace TweakHub.Views
             finally { _playbookRunning = false; }
         }
 
-        private async Task RunPlaybookCoreAsync(Playbook playbook, bool confirmed)
+        private async Task RunPlaybookCoreAsync(Playbook playbook, bool? confirmedRestorePoint)
         {
+            var confirmed = confirmedRestorePoint.HasValue;
+            var checkpoint = confirmedRestorePoint == true && playbook.Steps.Count > 1;
             var selection = string.Empty;
             if (!confirmed)
             {
                 var review = new PlaybookReviewDialog(playbook) { Owner = Window.GetWindow(this) };
                 if (review.ShowDialog() != true) return;
                 selection = review.Selection;
+                checkpoint = review.CreateRestorePoint;
                 playbook = PlaybookService.SelectSteps(playbook, selection)!;
             }
 
@@ -383,13 +386,11 @@ namespace TweakHub.Views
                     && await AppDialog.ConfirmAsync(Window.GetWindow(this), L.Get("Scripts:PlaybookElevateTitle"),
                         L.Format("Scripts:PlaybookElevateMessage", preflight.AdministratorSteps),
                         L.Get("Scripts:PlaybookElevateRestart"), L.Get("Scripts:PlaybookElevateContinue"), DialogKind.Shield)
-                    && App.RestartElevated("--run-playbook", playbook.Id, PlaybookService.Fingerprint(playbook), selection))
+                    && App.RestartElevated("--run-playbook", playbook.Id, PlaybookService.Fingerprint(playbook), selection,
+                        checkpoint ? App.RestorePointArgument : App.NoRestorePointArgument))
                     return;
             }
 
-            var checkpoint = playbook.Steps.Count > 1 && await AppDialog.ConfirmAsync(Window.GetWindow(this),
-                L.Get("Tweaks:CreateRestorePoint"), L.Get("Scripts:PlaybookRestorePointPrompt"),
-                L.Get("Tweaks:Create"), L.Get("Scripts:PlaybookSkipRestorePoint"));
             var progressWindow = new ProgressWindow(playbook.Name);
             progressWindow.Show();
             var progress = new Progress<string>(message => progressWindow.UpdateStatus(message));
@@ -406,8 +407,6 @@ namespace TweakHub.Views
                         progressWindow.Close();
                         return;
                     }
-                    if (restorePoint.Success)
-                        await AppDialog.ShowAsync(progressWindow, L.Get("Tweaks:RestorePointCreated"), L.Get("Tweaks:RestorePointCreatedMessage"));
                 }
                 var result = await PlaybookService.Instance.ExecuteAsync(playbook, progress);
                 progressWindow.Close();
