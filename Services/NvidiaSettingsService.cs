@@ -111,7 +111,11 @@ internal sealed class NvidiaSettingsService(INvidiaDrs driver, string backupPath
                 using (var session = driver.Open())
                 {
                     if (session is null) return L.Get("Devices:NvidiaUnavailable");
-                    states = Read(session, backups).Where(state => ids.Contains(state.Setting.Id) && applies(state)).ToList();
+                    var chosen = Read(session, backups).Where(state => ids.Contains(state.Setting.Id)).ToList();
+                    // Said before anything changes: leaving one out silently would look like it had worked.
+                    if (chosen.Any(state => !state.Supported)) return L.Get("Devices:NvidiaUnsupported");
+                    if (backUp is null && chosen.Any(state => state.Backup is null)) return L.Get("Tweaks:NoBackupAvailable");
+                    states = chosen.Where(applies).ToList();
                     if (states.Count == 0) return null;
                     if (backUp is not null)
                     {

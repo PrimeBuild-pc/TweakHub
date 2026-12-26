@@ -144,7 +144,8 @@ public class NvidiaSettingsTests
         _driver.Unknown.Add(Cache);
         Assert.That(State(Cache).CanApply, Is.False);
         Assert.That(State(Cache).CurrentText, Is.EqualTo(L.Get("Devices:NvidiaUnsupported")));
-        Assert.That(_service.Apply([Cache]), Is.Null);
+        Assert.That(_service.Apply([Cache]), Is.EqualTo(L.Get("Devices:NvidiaUnsupported")), "Nothing was applied, so it is not a success");
+        Assert.That(_service.Apply([Power, Cache]), Is.EqualTo(L.Get("Devices:NvidiaUnsupported")));
         Assert.That(_driver.Saves, Is.Zero);
 
         _driver.Unreadable = Frames;
@@ -154,6 +155,18 @@ public class NvidiaSettingsTests
         _driver.Present = false;
         Assert.That(_service.Read(), Is.Null);
         Assert.That(_service.Apply([Power]), Is.EqualTo(L.Get("Devices:NvidiaUnavailable")));
+    }
+
+    [Test]
+    public void ARestoreThatCannotRunIsNotReportedAsDone()
+    {
+        Assert.That(_service.Restore([Power]), Is.EqualTo(L.Get("Tweaks:NoBackupAvailable")));
+        _service.Apply([Power]);
+        // For example after a driver update that no longer knows the setting.
+        _driver.Unknown.Add(Power);
+        Assert.That(_service.Restore([Power]), Is.EqualTo(L.Get("Devices:NvidiaUnsupported")));
+        _driver.Unknown.Clear();
+        Assert.That(State(Power).CanRestore, Is.True, "The saved value stays for later");
     }
 
     [Test]

@@ -32,6 +32,7 @@ public partial class NvidiaSettingsView : UserControl
             if (states is null) problem = L.Get("Devices:NvidiaUnavailable");
         }
         catch (NvidiaDrsException ex) { problem = L.Format("Devices:NvidiaError", ex.Message); }
+        catch (Exception ex) when (ex is System.IO.IOException or UnauthorizedAccessException) { problem = ex.Message; } // the saved values cannot be read
         finally { ContentPanel.IsEnabled = true; }
         SettingsList.ItemsSource = states;
         ApplyButton.IsEnabled = states?.Any(state => state.CanApply) == true;
