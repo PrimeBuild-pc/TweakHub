@@ -67,6 +67,7 @@ Launch elevated in a visible console with its own disclaimer. Arguments: -p -spr
   <data name="LayoutRoleAudio" xml:space="preserve"><value>Audio</value></data>
   <data name="LayoutNoteHybrid" xml:space="preserve"><value>Hybrid CPU: only P-cores are used.</value></data>
   <data name="LayoutNoteCache" xml:space="preserve"><value>CPU with several L3 caches (CCDs): devices go to the CCD without 3D V-Cache, or to the one without CPU 0 when the caches are equal.</value></data>
+  <data name="LayoutNotePreferred" xml:space="preserve"><value>Windows ranks some cores of this CPU above the others: the layout leaves those free where it can. It is an order of choice, not a proven gain.</value></data>
   <data name="LayoutNoteShared" xml:space="preserve"><value>This CPU has 6 cores or fewer: network and audio share one core.</value></data>
   <data name="LayoutRss" xml:space="preserve"><value>Network RSS is not changed: moving its start makes Windows also change the queues and processors, which cannot be restored exactly.</value></data>
   <data name="LayoutUnavailable" xml:space="preserve"><value>No layout can be suggested on this PC: several processor groups, too few cores or an unreadable topology.</value></data>

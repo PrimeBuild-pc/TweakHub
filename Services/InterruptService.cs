@@ -5,10 +5,46 @@ namespace TweakHub.Services;
 
 public enum InterruptPriority { Undefined = 0, Low = 1, Normal = 2, High = 3 }
 
+/// <summary>Interrupt types a PCI device supports (DevProp_PciDevice_InterruptType in pciprop.h).</summary>
+[Flags]
+public enum PciInterrupts { None = 0, LineBased = 1, Msi = 2, MsiX = 4 }
+
+/// <summary>Why TweakHub does not offer to turn MSI on for a device.</summary>
+public enum MsiBlock { None, NoDriverKey, Storage, Hardware, Driver }
+
 public sealed record InterruptDevice(string Id, string Name, string Class, bool MsiCapable, bool MsiEnabled, int? MessageLimit,
     InterruptPriority Priority, int Policy, ulong AffinityMask, bool IsHdAudio = false,
     int? Bus = null, int? Address = null, bool AudioInUse = true, bool Working = true, bool? NetConnected = null)
 {
+    /// <summary>What the hardware can do as Windows read it from the device; null when Windows does not say.</summary>
+    public PciInterrupts? Hardware { get; init; }
+    /// <summary>The most messages the device can ask for; 0 when unknown.</summary>
+    public int MaxMessages { get; init; }
+    /// <summary>The driver package itself turns MSI off for this device.</summary>
+    public bool MsiOffByDriver { get; init; }
+    public bool IsStorage => Class is "SCSIAdapter" or "HDC";
+    public MsiBlock MsiBlock => IsStorage ? MsiBlock.Storage : !MsiCapable ? MsiBlock.NoDriverKey
+        : Hardware is { } hardware && (hardware & (PciInterrupts.Msi | PciInterrupts.MsiX)) == 0 ? MsiBlock.Hardware
+        : MsiOffByDriver ? MsiBlock.Driver : MsiBlock.None;
+    /// <summary>MSI can be turned off again even where it is not offered, but storage is never touched: a wrong value can stop Windows from starting.</summary>
+    public bool CanChangeMsi => !IsStorage && MsiCapable && (MsiEnabled || MsiBlock == MsiBlock.None);
+    public string MsiBlockText => MsiBlock switch
+    {
+        MsiBlock.None => string.Empty,
+        MsiBlock.NoDriverKey => L.Get("Devices:MsiNotSupported"),
+        _ => L.Get($"Devices:MsiBlocked{MsiBlock}")
+    };
+    public string HardwareText
+    {
+        get
+        {
+            if (Hardware is not { } hardware || hardware == PciInterrupts.None) return "–";
+            var modes = string.Join(", ", new[] { (PciInterrupts.MsiX, "MSI-X"), (PciInterrupts.Msi, "MSI") }.Where(mode => hardware.HasFlag(mode.Item1)).Select(mode => mode.Item2));
+            return modes.Length == 0 ? L.Get("Devices:InterruptLineBased")
+                : MaxMessages > 0 ? L.Format("Devices:MsiHardwareMaximum", modes, MaxMessages) : modes;
+        }
+    }
+
     // IrqPolicySpecifiedProcessors: the device only interrupts the CPUs in AssignmentSetOverride.
     public const int SpecifiedProcessorsPolicy = 4;
     public bool HasAffinity => Policy == SpecifiedProcessorsPolicy && AffinityMask != 0;
@@ -62,8 +98,37 @@ public sealed class InterruptService
                 (InterruptPriority)Math.Clamp(affinity?.GetValue("DevicePriority") as int? ?? 0, 0, 3), affinity?.GetValue("DevicePolicy") as int? ?? 0,
                 BitConverter.ToUInt64(mask), hd,
                 slot && device.BusNumber >= 0 ? device.BusNumber : null, slot && device.Address >= 0 ? device.Address : null,
-                !hd || working.Contains(device.Id), device.Status == "OK", NetConnected(device.Id, up));
+                !hd || working.Contains(device.Id), device.Status == "OK", NetConnected(device.Id, up))
+            {
+                Hardware = (PciInterrupts?)device.InterruptSupport, MaxMessages = device.MaxInterruptMessages,
+                MsiOffByDriver = IsOffByDriver(device.Id, device.Inf, msi?.GetValue("MSISupported") as int?)
+            };
         }).ToList();
+    }
+
+    private static bool IsOffByDriver(string id, string inf, int? current)
+    {
+        // A change made here says nothing about the driver: look at the value from before.
+        if (RegistryService.Instance.ReadOriginalValue(MsiKey(id), "MSISupported") is { } original) current = original.Value as int?;
+        if (current != 0) return false;
+        try
+        {
+            var path = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "INF", System.IO.Path.GetFileName(inf));
+            return IsOffByDriver(System.IO.File.ReadAllText(path));
+        }
+        catch (Exception ex) when (ex is System.IO.IOException or UnauthorizedAccessException) { return true; }
+    }
+
+    /// <summary>
+    /// A value of 0 is the driver's own choice unless its INF only ever turns MSI on, which means another tool wrote the 0.
+    /// When the INF does not mention it, or has both for different models, the 0 is respected.
+    /// </summary>
+    internal static bool IsOffByDriver(string inf)
+    {
+        var values = System.Text.RegularExpressions.Regex.Matches(inf, @"^[^;\r\n]*\bMSISupported""?\s*,[^,\r\n]*,\s*""?(0x[0-9a-f]+|\d+)",
+            System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.Multiline)
+            .Select(match => match.Groups[1].Value).ToList();
+        return values.Count == 0 || values.Any(value => value.TrimStart('0', 'x', 'X').Length == 0);
     }
 
     /// <summary>Whether the network adapter on this device has a link; null when the device is not a network adapter.</summary>
@@ -113,7 +178,7 @@ public sealed class InterruptService
     internal static bool CanAssign(ulong mask) => mask != 0 && CpuTopology.Supported && (mask & ~CpuTopology.AllowedMask) == 0;
 
     public Task<bool> ApplyAsync(InterruptDevice device, bool? msi, InterruptPriority? priority, ulong? affinityMask) =>
-        affinityMask is > 0 && !CanAssign(affinityMask.Value)
+        affinityMask is > 0 && !CanAssign(affinityMask.Value) || msi is not null && !device.CanChangeMsi
             ? Task.FromResult(false)
             : RegistryService.Instance.ApplyValuesWithBackupAsync(BuildChanges(device, msi, priority, affinityMask));
 
@@ -129,7 +194,7 @@ public sealed class InterruptService
             ? Task.FromResult(false)
             : RegistryService.Instance.ApplyValuesWithBackupAsync(
                 items.SelectMany(item => BuildChanges(item.Device, null, null, item.Mask))
-                    .Concat((enableMsi ?? []).Where(device => device.MsiCapable).SelectMany(device => BuildChanges(device, true, null, null))).ToList());
+                    .Concat((enableMsi ?? []).Where(device => device.MsiBlock is MsiBlock.None).SelectMany(device => BuildChanges(device, true, null, null))).ToList());
 
     /// <summary>
     /// Devices whose layout affinity is back to the original value while TweakHub's backup is still there: a driver update

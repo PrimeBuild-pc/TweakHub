@@ -168,6 +168,11 @@
   <data name="MsiNotSupported" xml:space="preserve">
     <value>该设备的驱动程序未声明支持 MSI。</value>
   </data>
+  <data name="ColumnHardware" xml:space="preserve"><value>硬件支持</value></data>
+  <data name="MsiHardwareMaximum" xml:space="preserve"><value>{0}（最多 {1}）</value></data>
+  <data name="MsiBlockedStorage" xml:space="preserve"><value>存储控制器保持 Windows 的设置：此处的错误值可能导致电脑无法启动。</value></data>
+  <data name="MsiBlockedHardware" xml:space="preserve"><value>此设备的硬件不支持 MSI，开启后可能导致其无法工作。</value></data>
+  <data name="MsiBlockedDriver" xml:space="preserve"><value>此设备的驱动程序关闭了 MSI，因此 TweakHub 不会强制开启。</value></data>
   <data name="AffinityHint" xml:space="preserve">
     <value>选择可处理该设备中断的 CPU。全部不选则保持当前设置；使用“恢复原始设置”可恢复为自动。</value>
   </data>

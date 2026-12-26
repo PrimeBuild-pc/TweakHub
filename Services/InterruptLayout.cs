@@ -8,7 +8,8 @@ internal sealed record InterruptLayout(
     bool HybridPerformanceOnly = false,
     bool CacheGroupChosen = false,
     bool SharedNetworkAudio = false,
-    bool Unavailable = false);
+    bool Unavailable = false,
+    bool PreferredCoresLeftFree = false);
 
 /// <summary>Why a device is left out: disabled or not working, a network card without a link, or audio that is not where gaming audio plays.</summary>
 public enum LayoutSkip { GpuAudio, AudioUnused, Disabled, NetDisconnected }
@@ -39,7 +40,8 @@ internal static class InterruptLayoutPlanner
     /// <summary>
     /// Cores come from the live topology, never from fixed numbers: outside core 0, P-cores only on hybrid CPUs,
     /// and with several L3 caches (dual CCD) the smaller one (no 3D V-Cache), or the one without CPU 0 when equal.
-    /// Up to 6 cores, network and audio share a core. Highest cores first: games favour the lowest ones.
+    /// Up to 6 cores, network and audio share a core. Among the cores left, those Windows ranks lowest come first, so its
+    /// preferred cores stay free; with equal or unknown ranks, highest cores first: games favour the lowest ones.
     /// </summary>
     public static InterruptLayout Plan(IReadOnlyList<LogicalCpu> cpus, IReadOnlyList<CacheGroup> caches)
     {
@@ -63,16 +65,17 @@ internal static class InterruptLayoutPlanner
                 cacheChosen = true;
             }
         }
-        candidates = candidates.OrderByDescending(cpu => cpu.Index).ToList();
+        candidates = candidates.OrderBy(cpu => cpu.SchedulingClass).ThenByDescending(cpu => cpu.Index).ToList();
         if (candidates.Count < 3) return None;
         var shared = cores.Count <= 6 || candidates.Count < 4;
+        var unused = candidates.Skip(shared ? 3 : 4).ToList();
         return new InterruptLayout(new Dictionary<InterruptRole, int>
         {
             [InterruptRole.Gpu] = candidates[0].Index,
             [InterruptRole.Usb] = candidates[1].Index,
             [InterruptRole.Network] = candidates[2].Index,
             [InterruptRole.Audio] = candidates[shared ? 2 : 3].Index
-        }, hybrid, cacheChosen, shared);
+        }, hybrid, cacheChosen, shared, PreferredCoresLeftFree: unused.Count > 0 && unused[^1].SchedulingClass > candidates[0].SchedulingClass);
     }
 
     /// <summary>
@@ -167,9 +170,9 @@ internal static class InterruptLayoutPlanner
         devices.Where(device => device.Class is "SCSIAdapter" or "HDC" && device.HasAffinity
             && System.Numerics.BitOperations.PopCount(device.AffinityMask) == 1).ToList();
 
-    /// <summary>Layout devices that support MSI but have it off; MSI is offered, never forced.</summary>
+    /// <summary>Layout devices that support MSI but have it off for no known reason; MSI is offered, never forced.</summary>
     public static IReadOnlyList<InterruptLayoutRow> MsiCandidates(IEnumerable<InterruptLayoutRow> rows) =>
-        rows.Where(row => row.Skip is null && row.Device.MsiCapable && !row.Device.MsiEnabled).ToList();
+        rows.Where(row => row.Skip is null && !row.Device.MsiEnabled && row.Device.MsiBlock is MsiBlock.None).ToList();
 
     /// <summary>
     /// Whether the affinity a device has in the registry is the one Windows uses now: every allocated interrupt targets

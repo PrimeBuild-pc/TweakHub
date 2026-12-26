@@ -2,7 +2,8 @@ using System.Runtime.InteropServices;
 
 namespace TweakHub.Services;
 
-internal sealed record LogicalCpu(int Index, int Core, byte EfficiencyClass);
+/// <param name="SchedulingClass">Windows' own rank inside an efficiency class (higher = preferred by the scheduler); 0 when unknown.</param>
+internal sealed record LogicalCpu(int Index, int Core, byte EfficiencyClass, byte SchedulingClass = 0);
 
 /// <summary>One level-3 cache: the group-0 CPUs that share it and its size.</summary>
 internal sealed record CacheGroup(ulong Mask, long Bytes);
@@ -15,6 +16,9 @@ internal static class CpuTopology
     private static extern uint GetActiveProcessorCount(ushort group);
     [DllImport("kernel32.dll", SetLastError = true)]
     private static extern bool GetLogicalProcessorInformationEx(int relationship, IntPtr buffer, ref int length);
+
+    [DllImport("kernel32.dll")]
+    private static extern bool GetSystemCpuSetInformation(byte[]? information, int length, out int returned, IntPtr process, uint flags);
 
     // AssignmentSetOverride has no processor-group selector in this editor. Never truncate a multi-group machine.
     public static bool Supported => Environment.Is64BitProcess && GetActiveProcessorGroupCount() == 1;
@@ -33,9 +37,37 @@ internal static class CpuTopology
             if (!GetLogicalProcessorInformationEx(0, pointer, ref length)) return [];
             var bytes = new byte[length];
             Marshal.Copy(pointer, bytes, 0, length);
-            return Parse(bytes);
+            return WithSchedulingClasses(Parse(bytes), ReadCpuSets());
         }
         finally { Marshal.FreeHGlobal(pointer); }
+    }
+
+    private static byte[] ReadCpuSets()
+    {
+        GetSystemCpuSetInformation(null, 0, out var length, IntPtr.Zero, 0);
+        if (length <= 0) return [];
+        var buffer = new byte[length];
+        return GetSystemCpuSetInformation(buffer, length, out var returned, IntPtr.Zero, 0) ? buffer[..Math.Min(returned, length)] : [];
+    }
+
+    /// <summary>
+    /// Adds the SchedulingClass of SYSTEM_CPU_SET_INFORMATION. Microsoft documents the field without a meaning; it is used only
+    /// as an order, so a CPU without one (older Windows, unexpected data) leaves every CPU at 0 and changes nothing.
+    /// </summary>
+    internal static IReadOnlyList<LogicalCpu> WithSchedulingClasses(IReadOnlyList<LogicalCpu> cpus, byte[] cpuSets)
+    {
+        var classes = new Dictionary<int, byte>();
+        for (var offset = 0; offset + 8 <= cpuSets.Length;)
+        {
+            var size = BitConverter.ToInt32(cpuSets, offset);
+            if (size < 8 || size > cpuSets.Length - offset) return cpus;
+            // Type at 4 (0 = CpuSetInformation), Group at 12, LogicalProcessorIndex at 14, SchedulingClass at 20.
+            if (BitConverter.ToInt32(cpuSets, offset + 4) == 0 && size >= 21 && BitConverter.ToUInt16(cpuSets, offset + 12) == 0)
+                classes[cpuSets[offset + 14]] = cpuSets[offset + 20];
+            offset += size;
+        }
+        return cpus.All(cpu => classes.ContainsKey(cpu.Index))
+            ? cpus.Select(cpu => cpu with { SchedulingClass = classes[cpu.Index] }).ToList() : cpus;
     }
 
     /// <summary>Level-3 caches of group 0; several on dual-CCD CPUs, with the 3D V-Cache one larger.</summary>

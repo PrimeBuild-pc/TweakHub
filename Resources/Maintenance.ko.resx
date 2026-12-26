@@ -67,6 +67,7 @@
   <data name="LayoutRoleAudio" xml:space="preserve"><value>오디오</value></data>
   <data name="LayoutNoteHybrid" xml:space="preserve"><value>하이브리드 CPU: P 코어만 사용합니다.</value></data>
   <data name="LayoutNoteCache" xml:space="preserve"><value>L3 캐시(CCD)가 여러 개인 CPU: 장치를 3D V-Cache가 없는 CCD에 배치하며, 캐시가 같으면 CPU 0이 없는 CCD에 배치합니다.</value></data>
+  <data name="LayoutNotePreferred" xml:space="preserve"><value>Windows는 이 CPU의 일부 코어를 다른 코어보다 높게 평가합니다. 배치는 가능한 경우 이 코어를 비워 둡니다. 이는 선택 순서일 뿐 입증된 이득은 아닙니다.</value></data>
   <data name="LayoutNoteShared" xml:space="preserve"><value>이 CPU는 코어가 6개 이하이므로 네트워크와 오디오가 코어 하나를 공유합니다.</value></data>
   <data name="LayoutRss" xml:space="preserve"><value>네트워크 RSS는 변경하지 않습니다. 시작 위치를 옮기면 Windows가 큐와 프로세서도 바꾸며 정확히 복원할 수 없습니다.</value></data>
   <data name="LayoutUnavailable" xml:space="preserve"><value>이 PC에서는 배치를 제안할 수 없습니다. 프로세서 그룹이 여러 개이거나 코어가 너무 적거나 토폴로지를 읽을 수 없습니다.</value></data>
