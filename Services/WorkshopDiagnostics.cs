@@ -149,7 +149,7 @@ internal static class WorkshopDiagnostics
 
     private static async Task<T> ReadJsonAsync<T>(string script, CancellationToken token)
     {
-        var result = await PowerShellService.Instance.ExecuteScriptAsync(script, timeout: TimeSpan.FromSeconds(25), cancellationToken: token);
+        var result = await PowerShellService.Instance.ExecuteScriptAsync(script + PowerShellService.AsciiJson, timeout: TimeSpan.FromSeconds(25), cancellationToken: token);
         token.ThrowIfCancellationRequested();
         if (!result.Success || string.IsNullOrWhiteSpace(result.Output)) throw new InvalidOperationException();
         return JsonSerializer.Deserialize<T>(result.Output, Fields) ?? throw new JsonException();
