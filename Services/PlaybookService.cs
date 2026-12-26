@@ -499,8 +499,7 @@ public sealed class PlaybookService
             catch (Exception ex) when (ex is InvalidOperationException or IOException or JsonException) { }
         }
 
-        await Try(async () => steps.AddRange((await TweakCheckService.Instance.ScanAsync(elevated: false)).Where(check => check.CanUndo)
-            .Select(check => new PlaybookStep { Type = PlaybookStepType.TweakCheck, ReferenceId = check.Id, Name = Trim(check.Title) })));
+        await Try(async () => steps.AddRange(TweakCheckSteps((await TweakCheckService.Instance.ScanAsync(elevated: false)).Where(check => check.CanUndo))));
         await Try(async () => steps.AddRange((await OptionalServicesService.Instance.ScanAsync())
             .Where(service => service.Managed && service.CanChange && service.Start is 3 or 4)
             .Select(service => new PlaybookStep
@@ -520,6 +519,11 @@ public sealed class PlaybookService
             });
         return steps;
     }
+
+    // Checks where the user picks each entry stay out: a playbook must not decide that, and ValidateStepData refuses them.
+    internal static IEnumerable<PlaybookStep> TweakCheckSteps(IEnumerable<TweakCheck> undoable) => undoable
+        .Where(check => TweakCheckService.Ids.Contains(check.Id, StringComparer.Ordinal))
+        .Select(check => new PlaybookStep { Type = PlaybookStepType.TweakCheck, ReferenceId = check.Id, Name = Trim(check.Title) });
 
     /// <summary>A DNS step named after the preset it matches, or after the servers themselves.</summary>
     internal static PlaybookStep DnsStep(string[] servers)
