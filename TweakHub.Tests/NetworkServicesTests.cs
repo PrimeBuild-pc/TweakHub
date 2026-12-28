@@ -45,6 +45,14 @@ public class NetworkServicesTests
         Registry.CurrentUser.DeleteSubKeyTree(_root, false);
     }
 
+    private static void SetOwnerToCurrentUser(string path)
+    {
+        using var key = Registry.CurrentUser.OpenSubKey(path, RegistryKeyPermissionCheck.ReadWriteSubTree, RegistryRights.ReadPermissions | RegistryRights.TakeOwnership)!;
+        var security = key.GetAccessControl(AccessControlSections.Owner);
+        security.SetOwner(System.Security.Principal.WindowsIdentity.GetCurrent().User!);
+        key.SetAccessControl(security);
+    }
+
     private void Deny(string path, SecurityIdentifier sid, RegistryRights rights)
     {
         using var key = Registry.CurrentUser.OpenSubKey(path, RegistryKeyPermissionCheck.ReadWriteSubTree, RegistryRights.ReadPermissions | RegistryRights.ChangePermissions)!;
@@ -145,6 +153,8 @@ public class NetworkServicesTests
     [Test]
     public async Task ABlockOnThePermissionsThemselvesIsReportedAndNotOfferedAsRepairable()
     {
+        // Elevated, as in CI, a new key belongs to Administrators, who can then change its permissions whatever they say.
+        SetOwnerToCurrentUser(Services + @"\nsi");
         Deny(Services + @"\nsi", Users, RegistryRights.ChangePermissions);
         Deny(Services + @"\Dhcp", Users, RegistryRights.FullControl);
         var states = NetworkServices.Read(Registry.CurrentUser, Services).ToDictionary(service => service.Name);
