@@ -47,8 +47,8 @@
   <data name="DifferentDriver" xml:space="preserve"><value>各次采集的 GPU 驱动程序版本不同或缺失。</value></data>
   <data name="MoreRuns" xml:space="preserve"><value>建议每种条件至少记录三次，以检查可重复性。</value></data>
   <data name="DifferentDuration" xml:space="preserve"><value>各次记录的时长相差超过 15%。请检查是否有中断或不匹配的记录。</value></data>
-  <data name="FrameDelta" xml:space="preserve"><value>执行后减执行前，记录平均值 · {0:+0.00;-0.00;0.00} FPS · p95 {1:+0.00;-0.00;0.00} ms · p99 {2:+0.00;-0.00;0.00} ms</value></data>
-  <data name="FrameRun" xml:space="preserve"><value>记录 {0} · {1:N1} 秒 · {2:N0} 帧 · {3:N2} FPS · p50 {4:N2} ms · p95 {5:N2} ms · p99 {6:N2} ms</value></data>
+  <data name="FrameDelta" xml:space="preserve"><value>执行后减执行前，记录平均值 · {0:+0.00;-0.00;0.00} FPS · p95 {1:+0.00;-0.00;0.00} ms · p99 {2:+0.00;-0.00;0.00} ms · 1% Low {3} · 0.1% Low {4}</value></data>
+  <data name="FrameRun" xml:space="preserve"><value>记录 {0} · {1:N1} 秒 · {2:N0} 帧 · {3:N2} FPS · p50 {4:N2} ms · p95 {5:N2} ms · p99 {6:N2} ms · 1% Low {7} · 0.1% Low {8}</value></data>
   <data name="Diagnostics" xml:space="preserve"><value>诊断和故障历史</value></data>
   <data name="Incidents" xml:space="preserve"><value>读取故障历史</value></data>
   <data name="Firmware" xml:space="preserve"><value>固件和主板</value></data>
