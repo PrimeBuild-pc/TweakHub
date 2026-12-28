@@ -73,6 +73,12 @@ public class TweakRestoreTests
         Steps = [new() { Type = PlaybookStepType.Tweak, ReferenceId = "builtin:" + _id, Name = "Test", TargetEnabled = false }]
     };
 
+    [TestCase(true, true, ExpectedResult = true)]
+    [TestCase(true, false, ExpectedResult = false)] // the state is re-read while the tweak is being restored
+    [TestCase(false, true, ExpectedResult = false)]
+    public bool OnlyAnEnabledFocusedSwitchIsAUserToggle(bool hasFocus, bool isEnabled) =>
+        TweakHub.Views.RegistryTweaksPage.IsUserToggle(hasFocus, isEnabled);
+
     [TestCase(true)]
     [TestCase(false)]
     public async Task ATweakSetByAnotherProgramIsNotReportedAsTurnedOff(bool group)
