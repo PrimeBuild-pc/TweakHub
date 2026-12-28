@@ -764,7 +764,10 @@ namespace TweakHub.Views
                 .ToList();
             var updateNeedsChange = await _windowsUpdatePresets.DetectAsync() != TweakService.RecommendedWindowsUpdatePreset;
 
-            if (recommendedTweaks.Count == 0 && !updateNeedsChange)
+            // What the preset sets is not applied again on its own.
+            var singleTweaks = TweakService.NotSetByPreset(recommendedTweaks, TweakService.RecommendedWindowsUpdatePreset);
+
+            if (singleTweaks.Count == 0 && !updateNeedsChange)
             {
                 await AppDialog.ShowAsync(Window.GetWindow(this), L.Get("Tweaks:NoChangesNeeded"),
                     L.Get("Tweaks:RecommendedAlreadyApplied"));
@@ -780,7 +783,7 @@ namespace TweakHub.Views
                     L.Get("Tweaks:Apply"),
                     L.Get("Tweaks:Cancel"))) return;
 
-            var total = recommendedTweaks.Count + (updateNeedsChange ? 1 : 0);
+            var total = singleTweaks.Count + (updateNeedsChange ? 1 : 0);
             if (await RestartElevatedForBulkAsync(total)) return;
             var progressWindow = new ProgressWindow(L.Format("Tweaks:ApplyingRecommended", total));
             progressWindow.Show();
@@ -795,17 +798,28 @@ namespace TweakHub.Views
                 try
                 {
                     var result = await _windowsUpdatePresets.ApplyAsync(TweakService.RecommendedWindowsUpdatePreset);
-                    if (result.Success) { applied++; updateApplied = true; }
+                    if (result.Success)
+                    {
+                        applied++;
+                        updateApplied = true;
+                        await _tweakService.RefreshTweakStatesAsync(); // the switches the preset just turned on
+                    }
                     else failed.Add($"{L.Get("Tweaks:WindowsUpdatePresets")} — {result.Error ?? L.Get("Tweaks:TweakVerificationFailed")}");
                 }
                 catch (Exception ex)
                 {
                     failed.Add($"{L.Get("Tweaks:WindowsUpdatePresets")} — {ex.Message}");
                 }
+                // Without the preset nothing covers its values, so those tweaks are applied on their own after all.
+                if (!updateApplied)
+                {
+                    total += recommendedTweaks.Count - singleTweaks.Count;
+                    singleTweaks = recommendedTweaks;
+                }
                 progressWindow.UpdateProgress((applied + failed.Count) * 100 / total);
             }
 
-            foreach (var tweak in recommendedTweaks)
+            foreach (var tweak in singleTweaks)
             {
                 try
                 {
@@ -859,6 +873,7 @@ namespace TweakHub.Views
                     else restored++;
                     progress.UpdateProgress((restored + failed.Count) * 100 / (tweaks.Count + 1));
                 }
+                if (updatePreset) await _tweakService.RefreshTweakStatesAsync();
                 await RefreshWindowsUpdatePresetAsync();
             }
             finally

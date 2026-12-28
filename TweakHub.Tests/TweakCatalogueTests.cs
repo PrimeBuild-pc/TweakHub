@@ -159,6 +159,24 @@ public class TweakCatalogueTests
             Has.None.Matches<TweakHub.Models.PerformanceTweak>(TweakService.IsRecommended));
     }
 
+    // On a fresh system "Apply recommended" applies the preset first; a tweak writing one of its values would then fail.
+    [Test]
+    public void RecommendedTweaksNeverWriteWhatTheRecommendedPresetOwns()
+    {
+        var service = TweakService.Instance;
+        service.LoadTweaks();
+        var recommended = service.TweakCategories.SelectMany(category => category.Tweaks).Where(TweakService.IsRecommended).ToList();
+        var single = TweakService.NotSetByPreset(recommended, TweakService.RecommendedWindowsUpdatePreset);
+
+        Assert.That(recommended.Except(single).Select(tweak => tweak.Id),
+            Is.EquivalentTo(new[] { "prevent_device_metadata", "disable_automatic_driver_updates" }));
+        Assert.That(single.Where(tweak => WindowsUpdatePresetService.IncludesRegistryValue(tweak.RegistryPath, tweak.RegistryKey) ||
+            TweakService.GetCompositeRegistryChanges(tweak.Id)
+                .Any(change => WindowsUpdatePresetService.IncludesRegistryValue(change.KeyPath, change.ValueName)))
+            .Select(tweak => tweak.Id), Is.Empty);
+        Assert.That(TweakService.NotSetByPreset(recommended, WindowsUpdatePreset.Default), Is.EqualTo(recommended));
+    }
+
     [TestCase("power_policy_no_auto_sleep", 6)]
     [TestCase("power_policy_disable_sleep", 3)]
     public void SleepPoliciesOnlyChangeThePluggedInSettings(string id, int count)
