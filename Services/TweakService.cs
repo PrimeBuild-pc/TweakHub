@@ -42,6 +42,7 @@ namespace TweakHub.Services
             LoadAdvancedTweaks();
             LoadWindowsUpdateTweaks();
             LoadVisualEffectsPerformanceTweaks();
+            TweakCategories.Add(SecurityTweaks.Category());
             var pendingRestarts = RestartVerificationService.Instance.CurrentBootPendingTweakIds();
             foreach (var tweak in TweakCategories.SelectMany(category => category.Tweaks))
                 tweak.IsRestartPending = pendingRestarts.Contains(tweak.Id);
@@ -889,6 +890,7 @@ namespace TweakHub.Services
                 new(@"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer", "ShowFrequent", 0)
             ],
             NvidiaMemoryTweak.Id => NvidiaMemoryTweak.Changes(),
+            SecurityTweaks.CpuMitigationsId => SecurityTweaks.Changes(id),
             "browser_privacy_policies" => BrowserPrivacyPolicies,
             "browser_no_background" => BrowserBackgroundPolicies,
             "browser_security_policies" => BrowserSecurityPolicies,
@@ -946,8 +948,10 @@ namespace TweakHub.Services
         public async Task<bool> ApplyTweakAsync(PerformanceTweak tweak, bool targetEnabled) =>
             await ApplyTweakWithDetailsAsync(tweak, targetEnabled) is null;
 
-        internal async Task<string?> ApplyTweakWithDetailsAsync(PerformanceTweak tweak, bool targetEnabled)
+        /// <param name="securityConfirmed">The user has just confirmed this one tweak; without it a tweak that lowers security is never turned on.</param>
+        internal async Task<string?> ApplyTweakWithDetailsAsync(PerformanceTweak tweak, bool targetEnabled, bool securityConfirmed = false)
         {
+            if (tweak.LowersSecurity && targetEnabled && !securityConfirmed) return L.Get("Tweaks:LowerSecurityOnlyByHand");
             if (!BuildAllows(tweak, targetEnabled)) return L.Get("Tweaks:WindowsBuildUnavailable");
             var restoring = !targetEnabled && HasBackup(tweak);
             var unsaved = restoring ? await UnsavedTargetsAsync(tweak) : [];
@@ -991,10 +995,15 @@ namespace TweakHub.Services
             tweak.Applicability is not { } support || support.Supports(Environment.OSVersion.Version.Build) ||
             !enable && HasBackup(tweak);
 
+        /// <summary>A protection that another tool turned off has no saved value here: restoring nothing must not look like turning it back on.</summary>
+        internal static string MissingBackup(PerformanceTweak tweak, bool enable, Func<PerformanceTweak, bool> hasBackup) =>
+            tweak.LowersSecurity && !enable && !hasBackup(tweak) ? L.Get("Tweaks:NoBackupAvailable") : string.Empty;
+
         internal static string ConflictReason(PerformanceTweak tweak, bool enable = false)
         {
             if (enable && tweak.Id == "disable_windows_ai_policies" && WindowsAiChanges()[0].Value is null)
                 return L.Get("Tweaks:AiVisibilityConflict");
+            if (enable && tweak.LowersSecurity && SecurityTweaks.BlockReason(tweak.Id) is { Length: > 0 } blocked) return blocked;
 
             var registry = RegistryService.Instance;
             if (WindowsUpdatePresetService.IncludesRegistryValue(tweak.RegistryPath, tweak.RegistryKey) &&
@@ -1031,6 +1040,7 @@ namespace TweakHub.Services
         {
             var conflict = ConflictReason(tweak, enable);
             if (conflict.Length > 0) return conflict;
+            if (MissingBackup(tweak, enable, HasBackup) is { Length: > 0 } missing) return missing;
 
             var registry = RegistryService.Instance;
             if (enable && tweak.Id == "disable_windows_ai_policies") return await ApplyWindowsAiAsync();
@@ -1191,6 +1201,10 @@ namespace TweakHub.Services
                 else failed++;
             }
 
+            // The per-program exceptions lower security too, and belong to no tweak in the list.
+            foreach (var program in SecurityTweaks.CfgPrograms())
+                if (await SecurityTweaks.RestoreCfgAsync(program) is null) restored++; else failed++;
+
             if (windowsUpdateRestored)
             {
                 var preset = await windowsUpdate.DetectAsync();
@@ -1244,7 +1258,7 @@ namespace TweakHub.Services
         // A backup alone is not proof: the Backup button and cancelled applies create one too, so the user's own
         // successful apply is recorded. Half-applied groups already show their own warning.
         internal static bool IsReverted(PerformanceTweak tweak, bool appliedByUser, Func<PerformanceTweak, bool> hasBackup) =>
-            appliedByUser && tweak.IsAvailable && !tweak.IsEnabled && !tweak.IsPartiallyApplied && hasBackup(tweak);
+            appliedByUser && !tweak.LowersSecurity && tweak.IsAvailable && !tweak.IsEnabled && !tweak.IsPartiallyApplied && hasBackup(tweak);
 
         internal static string AppliedTweaksPath { get; set; } = Path.Combine(AppDataPath.UndoPath, "applied-tweaks.json");
 
@@ -1311,6 +1325,12 @@ namespace TweakHub.Services
                 if (tweak.Applicability is not null)
                     tweak.UnavailableReason = BuildAllows(tweak, enable: false)
                         ? string.Empty : L.Get("Tweaks:WindowsBuildUnavailable");
+                if (tweak.LowersSecurity)
+                {
+                    // Once changed here it must stay restorable, whatever policy arrives later.
+                    var blocked = HasBackup(tweak) ? string.Empty : SecurityTweaks.BlockReason(tweak.Id);
+                    tweak.UnavailableReason = blocked == L.Get("Tweaks:VbsMemoryIntegrityFirst") ? string.Empty : blocked;
+                }
                 if (tweak.Id == "disable_hibernation")
                 {
                     tweak.UnavailableReason = HibernationService.Instance.UnavailableReason;
@@ -1382,7 +1402,7 @@ namespace TweakHub.Services
         internal static WindowsUpdatePreset RecommendedWindowsUpdatePreset => WindowsUpdatePreset.Security;
 
         // Disabling fullscreen optimizations blocks independent flip on Windows 11; the network preset trades CPU and power for latency.
-        public static bool IsRecommended(PerformanceTweak tweak) =>
+        public static bool IsRecommended(PerformanceTweak tweak) => !tweak.LowersSecurity &&
             tweak.Id is not ("disable_sysmain" or "disable_prefetch" or "disable_fullscreen_optimizations" or "optimize_network_for_gaming"
                 or "disable_hibernation" or "disable_power_throttling" or "power_policy_disable_sleep"
                 or "show_explorer_extensions" or "hide_explorer_history" or NvidiaMemoryTweak.Id);

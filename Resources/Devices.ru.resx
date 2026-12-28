@@ -538,6 +538,8 @@
     <value>Утилита твиков снизила максимальное значение, которое Windows допускает для минимального состояния процессора (обычно 100%). Параметр застревает на этом значении, редактор схемы не может его повысить, а твик троттлинга ЦП может не сработать. Исправление возвращает предел Windows в 100%.</value>
   </data>
   <data name="CheckStatusReview" xml:space="preserve"><value>Отличается от значения Windows, возможно намеренно</value></data>
+  <data name="CheckSetByTweakHub" xml:space="preserve"><value>Вы отключили это в TweakHub (Настройки реестра › Снизить безопасность): это ваш выбор, а не повреждение, оставленное другой программой. «Отменить» восстанавливает прежнее значение.</value></data>
+  <data name="CheckItemSetByTweakHub" xml:space="preserve"><value>задано вами в TweakHub</value></data>
   <data name="ChecksReviewSummary" xml:space="preserve"><value>Требуют проверки: {0}. Возможно, они были заданы намеренно.</value></data>
   <data name="CheckItemsHint" xml:space="preserve"><value>Вы или другая программа (например, ThreadPilot) могли задать эти значения намеренно. Выберите только те, которые нужно вернуть к значениям Windows по умолчанию.</value></data>
   <data name="CheckSelectFirst" xml:space="preserve"><value>Сначала выберите хотя бы одну запись.</value></data>

@@ -267,6 +267,7 @@ Successful built-in script runs and pending reboot verification are machine-spec
 
 The sidebar **Security** section uses built-in Windows features instead of bundling third-party tools:
 
+- **Lower security** (Registry Tweaks): memory integrity off, virtualization-based security off, CPU mitigations off, SMB signing optional, and Control Flow Guard off for one program you pick. Each one is off by default, asks for confirmation and says which protection you lose. They are never part of a preset, playbook, "apply all" or "reapply", and can be restored. A UEFI lock or an organization policy blocks the change.
 - **Overview**: a security score with an interactive ring and ten checks (antivirus, definitions, firewall, UAC, Windows Update, SMBv1, Remote Desktop, BitLocker, Secure Boot, memory integrity). **Fix** runs the shown PowerShell command as administrator after confirmation; BitLocker, Secure Boot and memory integrity only open the relevant Windows settings.
 - **Microsoft Defender**: protection status, definition and scan freshness, quick/full/offline scans, definition updates and detection history. Microsoft Safety Scanner is downloaded from Microsoft, rejected unless it carries a valid Microsoft signature, and started in detection-only mode (`/N`).
 - **System**: active connections and listening ports per process, plus startup and persistence entries (Run keys, Startup folders, non-Microsoft scheduled tasks, automatic services outside the Windows folder, Winlogon changes), each with the file's Authenticode signature. Interactive charts filter the lists; unsigned files and script hosts are listed first; entries can be disabled and re-enabled (Run and Startup folder items through the same StartupApproved switch as Task Manager, scheduled tasks, and services set to Manual with their original start mode restored); a CSV report can be exported. **Scan as administrator** also resolves system process paths.
@@ -341,7 +342,7 @@ Built-in Registry tweaks keep a backup of the original values and each one can b
 <details>
 <summary><b>Can it affect games or anti-cheat?</b></summary>
 
-TweakHub does not touch game processes. It changes Windows settings, like any tweak tool, and we have not tested it against specific anti-cheat systems. It does not change Secure Boot or memory integrity: the Security page only opens the matching Windows settings. Preview each change and keep the **Tweak check** tab in mind: it flags popular tweaks that hurt stability.
+TweakHub does not touch game processes. It changes Windows settings, like any tweak tool, and we have not tested it against specific anti-cheat systems. It never changes Secure Boot. Memory integrity and virtualization-based security change only if you turn them off yourself in **Registry Tweaks › Lower security**; some anti-cheats may then refuse to run. Preview each change and keep the **Tweak check** tab in mind: it flags popular tweaks that hurt stability.
 </details>
 
 <details>

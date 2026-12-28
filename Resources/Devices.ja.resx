@@ -538,6 +538,8 @@
     <value>チューニングツールが、最小のプロセッサの状態に Windows が許可する上限値（通常は 100%）を下げています。設定はその値に固定され、電源プランエディターでは上げられず、CPU スロットリングの調整が失敗する場合があります。修復すると Windows の上限 100% に戻ります。</value>
   </data>
   <data name="CheckStatusReview" xml:space="preserve"><value>Windows の既定値と異なります（意図的かもしれません）</value></data>
+  <data name="CheckSetByTweakHub" xml:space="preserve"><value>これは TweakHub でご自身がオフにしました (レジストリ調整 › セキュリティを下げる)。ご自身の選択であり、他のツールが残した損傷ではありません。「元に戻す」で以前の値に戻ります。</value></data>
+  <data name="CheckItemSetByTweakHub" xml:space="preserve"><value>TweakHub でご自身が設定</value></data>
   <data name="ChecksReviewSummary" xml:space="preserve"><value>確認対象: {0} 件。意図的に設定された可能性があります。</value></data>
   <data name="CheckItemsHint" xml:space="preserve"><value>ご自身または他のプログラム (ThreadPilot など) が意図的に設定した可能性があります。Windows の既定値に戻す項目だけを選んでください。</value></data>
   <data name="CheckSelectFirst" xml:space="preserve"><value>まず 1 つ以上の項目を選択してください。</value></data>

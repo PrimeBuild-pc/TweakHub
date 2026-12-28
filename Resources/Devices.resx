@@ -538,6 +538,8 @@
     <value>A tweaking tool lowered the highest value Windows allows for minimum processor state (normally 100%). The setting stays stuck at that value, the power plan editor cannot raise it and the CPU throttling tweak may fail. The repair puts the Windows limit of 100% back.</value>
   </data>
   <data name="CheckStatusReview" xml:space="preserve"><value>Not the Windows default, possibly on purpose</value></data>
+  <data name="CheckSetByTweakHub" xml:space="preserve"><value>You turned this off in TweakHub (Registry Tweaks › Lower security), so it is your choice and not damage left by another tool. Undo restores the previous value.</value></data>
+  <data name="CheckItemSetByTweakHub" xml:space="preserve"><value>set by you in TweakHub</value></data>
   <data name="ChecksReviewSummary" xml:space="preserve"><value>{0} to review: they may have been set on purpose.</value></data>
   <data name="CheckItemsHint" xml:space="preserve"><value>You or another program (for example ThreadPilot) may have set these on purpose. Select only the ones to put back to the Windows default.</value></data>
   <data name="CheckSelectFirst" xml:space="preserve"><value>Select at least one entry first.</value></data>

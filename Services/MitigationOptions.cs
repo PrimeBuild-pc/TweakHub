@@ -29,6 +29,20 @@ internal static class MitigationOptions
         };
     }
 
+    /// <summary>
+    /// Turns one protection off and leaves every other bit as it is. A new value uses the 24-byte binary form that
+    /// Set-ProcessMitigation writes.
+    /// </summary>
+    internal static RegistryValueChange ToOff(string keyPath, object? value, int protection)
+    {
+        var bytes = value is null ? new byte[24] : Bytes(value) ?? throw new ArgumentException("Unsupported mitigation value.", nameof(value));
+        // An older DWORD value is too short for this protection.
+        if (bytes.Length <= protection / 8) Array.Resize(ref bytes, 24);
+        Write(bytes, protection, AlwaysOff);
+        return value is long ? new(keyPath, ValueName, BitConverter.ToInt64(bytes), RegistryValueKind.QWord)
+            : new(keyPath, ValueName, bytes, RegistryValueKind.Binary);
+    }
+
     private static byte[]? Bytes(object? value) => value switch
     {
         byte[] bytes => (byte[])bytes.Clone(),
