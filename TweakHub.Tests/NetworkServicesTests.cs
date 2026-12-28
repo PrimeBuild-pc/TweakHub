@@ -174,6 +174,18 @@ public class NetworkServicesTests
     }
 
     [Test]
+    public async Task UndoDoesNotInventAStartTypeForAKeyThatHadNone()
+    {
+        using (var key = Registry.CurrentUser.OpenSubKey($@"{Services}\lltdio", writable: true)!) key.DeleteValue("Start");
+
+        await Run(NetworkServices.RepairScript("CurrentUser", Services, Backup));
+        await Run(NetworkServices.UndoScript("CurrentUser", Services, Backup));
+
+        using var after = Registry.CurrentUser.OpenSubKey($@"{Services}\lltdio")!;
+        Assert.That(after.GetValue("Start"), Is.Null);
+    }
+
+    [Test]
     public void EveryCoreServiceInTheTableExistsOnThisWindows() =>
         // Read-only, against the real registry: a misspelled name would otherwise never be found or repaired.
         Assert.That(NetworkServices.Read().Select(service => service.Name),

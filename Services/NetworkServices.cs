@@ -109,11 +109,12 @@ internal static class NetworkServices
 
                 # Nothing is changed before the original state can be read back.
                 $saved = $hive.CreateSubKey("$backup\$name")
-                if ($null -eq $saved.GetValue('Start')) {
+                # A key can have no start type: then none is saved, and undo does not write one (0 would mean "start at boot").
+                if ($null -eq $saved.GetValue('Deny')) {
+                    if ($null -ne $start) { $saved.SetValue('Start', [int]$start, 'DWord') }
                     $saved.SetValue('Deny', [string[]]@($deny | ForEach-Object { "$($_.IdentityReference.Value);$([int]$_.RegistryRights);$([int]$_.InheritanceFlags);$([int]$_.PropagationFlags)" }), 'MultiString')
-                    $saved.SetValue('Start', [int]$start, 'DWord')
                 }
-                if ($null -eq $saved.GetValue('Start') -or $null -eq $saved.GetValue('Deny')) { throw 'the original state could not be saved' }
+                if (($null -ne $start -and $null -eq $saved.GetValue('Start')) -or $null -eq $saved.GetValue('Deny')) { throw 'the original state could not be saved' }
                 $saved.Close()
 
                 if ($deny.Count -gt 0) {
@@ -146,11 +147,13 @@ internal static class NetworkServices
         foreach ($name in $saved) {
             try {
                 $state = $hive.OpenSubKey("$backup\$name")
-                $start = [int]$state.GetValue('Start'); $entries = @($state.GetValue('Deny')); $state.Close()
-                if ($start -lt 0 -or $start -gt 4) { throw 'the saved start type is not valid' }
-                Set-Start $name $start
-                $key = $hive.OpenSubKey("$root\$name"); $now = $key.GetValue('Start'); $key.Close()
-                if ($now -ne $start) { throw 'the start type was not put back' }
+                $start = $state.GetValue('Start'); $entries = @($state.GetValue('Deny')); $state.Close()
+                if ($null -ne $start) {
+                    if ($start -lt 0 -or $start -gt 4) { throw 'the saved start type is not valid' }
+                    Set-Start $name $start
+                    $key = $hive.OpenSubKey("$root\$name"); $now = $key.GetValue('Start'); $key.Close()
+                    if ($now -ne $start) { throw 'the start type was not put back' }
+                }
                 if ($entries.Count -gt 0) {
                     $key = $hive.OpenSubKey("$root\$name", 'ReadWriteSubTree', 'ReadPermissions, ChangePermissions')
                     $security = $key.GetAccessControl('Access')
