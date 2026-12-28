@@ -654,6 +654,9 @@ SHA-256：{3}
   <data name="LinkOkChipset" xml:space="preserve">
     <value>以全部通道和最高速度运行。它经过芯片组，芯片组与 USB、SATA 及其他设备共享一条到 CPU 的链路。</value>
   </data>
+  <data name="LinkLaptopLanes" xml:space="preserve">
+    <value>以 x{0} 运行（最高 x{1}）。笔记本电脑中该卡接口的通道数由制造商决定：无需更改。</value>
+  </data>
   <data name="LinkLanesMissing" xml:space="preserve">
     <value>以 x{0} 而不是 x{1} 运行。通常是插槽较窄，或附近的 M.2 或插槽共享了通道：请查看主板说明书中的通道共享表，或把设备移到全速插槽。</value>
   </data>

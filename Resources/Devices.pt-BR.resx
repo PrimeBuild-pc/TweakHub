@@ -654,6 +654,9 @@ Se você continuar, ele roda com direitos de administrador após um aviso do UAC
   <data name="LinkOkChipset" xml:space="preserve">
     <value>Operando com todas as lanes e em velocidade total. Passa pelo chipset, que compartilha um único link com a CPU entre USB, SATA e os outros dispositivos nele.</value>
   </data>
+  <data name="LinkLaptopLanes" xml:space="preserve">
+    <value>Funcionando em x{0} de x{1}. Em um notebook, o fabricante decide quantas pistas o conector desta placa tem: não há nada a mudar.</value>
+  </data>
   <data name="LinkLanesMissing" xml:space="preserve">
     <value>Operando em x{0} em vez de x{1}. Em geral o slot é mais estreito ou um M.2 ou slot próximo compartilha as lanes dele: consulte a tabela de compartilhamento de lanes no manual da placa-mãe ou mova o dispositivo para um slot de largura total.</value>
   </data>

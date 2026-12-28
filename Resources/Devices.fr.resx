@@ -654,6 +654,9 @@ Si vous continuez, il s’exécute avec les droits d’administrateur après une
   <data name="LinkOkChipset" xml:space="preserve">
     <value>Fonctionne avec toutes les lignes et à pleine vitesse. Il passe par le chipset, qui partage une seule liaison vers le CPU avec l’USB, le SATA et ses autres périphériques.</value>
   </data>
+  <data name="LinkLaptopLanes" xml:space="preserve">
+    <value>Fonctionne en x{0} sur x{1}. Sur un portable, le fabricant décide du nombre de lignes du connecteur de cette carte : il n'y a rien à changer.</value>
+  </data>
   <data name="LinkLanesMissing" xml:space="preserve">
     <value>Fonctionne en x{0} au lieu de x{1}. En général le slot est plus étroit ou un M.2 ou slot voisin partage ses lignes : consultez le tableau de partage des lignes du manuel de la carte mère, ou déplacez le périphérique vers un slot pleine largeur.</value>
   </data>

@@ -654,6 +654,9 @@ Wenn Sie fortfahren, läuft es nach einer UAC-Abfrage mit Administratorrechten, 
   <data name="LinkOkChipset" xml:space="preserve">
     <value>Läuft mit allen Lanes und voller Geschwindigkeit. Es geht über den Chipsatz, der sich eine Verbindung zur CPU mit USB, SATA und den anderen Geräten daran teilt.</value>
   </data>
+  <data name="LinkLaptopLanes" xml:space="preserve">
+    <value>Läuft mit x{0} von x{1}. In einem Notebook legt der Hersteller fest, wie viele Lanes der Anschluss dieser Karte hat: Es gibt nichts zu ändern.</value>
+  </data>
   <data name="LinkLanesMissing" xml:space="preserve">
     <value>Läuft mit x{0} statt x{1}. Meist ist der Steckplatz schmaler, oder ein benachbarter M.2- oder Steckplatz teilt sich die Lanes: Prüfen Sie die Tabelle zur Lane-Aufteilung im Mainboard-Handbuch oder stecken Sie das Gerät in einen Steckplatz mit voller Breite.</value>
   </data>

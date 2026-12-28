@@ -654,6 +654,9 @@ SHA-256: {3}
   <data name="LinkOkChipset" xml:space="preserve">
     <value>すべてのレーンと最高速度で動作しています。チップセット経由のため、CPU へのリンク 1 本を USB、SATA、他のデバイスと共有しています。</value>
   </data>
+  <data name="LinkLaptopLanes" xml:space="preserve">
+    <value>x{1} のうち x{0} で動作しています。ノート PC では、このカードのコネクタのレーン数はメーカーが決めています。変更する必要はありません。</value>
+  </data>
   <data name="LinkLanesMissing" xml:space="preserve">
     <value>x{1} ではなく x{0} で動作しています。スロットが狭いか、近くの M.2 やスロットとレーンを共有していることが多いです。マザーボードのマニュアルにあるレーン共有表を確認するか、フル幅のスロットに移してください。</value>
   </data>
