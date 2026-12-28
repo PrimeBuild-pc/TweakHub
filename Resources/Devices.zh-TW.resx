@@ -685,6 +685,9 @@ SHA-256：{3}
   <data name="LinkOkChipset" xml:space="preserve">
     <value>以全部通道和最高速度執行。它經過晶片組，晶片組與 USB、SATA 及其他裝置共享一條到 CPU 的鏈路。</value>
   </data>
+  <data name="LinkLaptopLanes" xml:space="preserve">
+    <value>以 x{0} 執行（最高 x{1}）。筆記型電腦中這張卡的接頭有幾條通道由製造商決定：不需要變更任何設定。</value>
+  </data>
   <data name="LinkLanesMissing" xml:space="preserve">
     <value>以 x{0} 而不是 x{1} 執行。通常是插槽較窄，或附近的 M.2 或插槽共享了通道：請檢視主板說明書中的通道共享表，或把裝置移到全速插槽。</value>
   </data>
@@ -1072,6 +1075,7 @@ SHA-256：{3}
   <data name="CautionRemoteSession" xml:space="preserve"><value>你正處於遠端桌面會話中：停用此項可能會使連接中斷。</value></data>
   <data name="CautionNicBound" xml:space="preserve"><value>虛擬交換機或網橋正在使用此網路卡（Hyper-V、虛擬機）。</value></data>
   <data name="CautionCable" xml:space="preserve"><value>之後插入的網線在你重新啟用網路卡之前無法工作。</value></data>
+  <data name="CautionWireless" xml:space="preserve"><value>在你重新啟用此裝置之前，其 Wi-Fi 或行動數據無法運作。</value></data>
   <data name="PlanExcludedAudioDefault" xml:space="preserve"><value>Windows 的預設音訊端點依賴此裝置。請在 Windows 聲音設定中更改預設裝置，使其可選。</value></data>
   <data name="OpenSoundSettings" xml:space="preserve"><value>開啟 Windows 聲音設定</value></data>
   <data name="SoundEnhancementsHint" xml:space="preserve"><value>如有音訊增強選項，可在 Windows 聲音設定中選擇輸出裝置或麥克風並關閉音訊增強。這可能影響回聲消除和噪聲抑制。</value></data>

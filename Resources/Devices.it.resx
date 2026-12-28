@@ -685,6 +685,9 @@ Se continui, verrà eseguito con privilegi di amministratore dopo la richiesta U
   <data name="LinkOkChipset" xml:space="preserve">
     <value>Usa tutte le linee e la velocità massima. Passa dal chipset, che divide un solo collegamento con la CPU tra USB, SATA e gli altri dispositivi collegati.</value>
   </data>
+  <data name="LinkLaptopLanes" xml:space="preserve">
+    <value>Funziona a x{0} su x{1}. In un portatile è il produttore a decidere quante linee ha il connettore di questa scheda: non c'è nulla da cambiare.</value>
+  </data>
   <data name="LinkLanesMissing" xml:space="preserve">
     <value>Usa x{0} invece di x{1}. Di solito lo slot è più stretto o un M.2 o uno slot vicino ne condivide le linee: controlla la tabella di condivisione nel manuale della scheda madre o sposta il dispositivo in uno slot completo.</value>
   </data>
@@ -1072,6 +1075,7 @@ La rimozione non si può annullare da TweakHub. Un dispositivo rimosso torna sol
   <data name="CautionRemoteSession" xml:space="preserve"><value>Sei in una sessione Desktop remoto: disabilitarlo può interromperla.</value></data>
   <data name="CautionNicBound" xml:space="preserve"><value>Uno switch virtuale o un bridge usa questa scheda (Hyper-V, macchine virtuali).</value></data>
   <data name="CautionCable" xml:space="preserve"><value>Un cavo collegato in seguito non funzionerà finché non riabiliti la scheda.</value></data>
+  <data name="CautionWireless" xml:space="preserve"><value>Il Wi-Fi o la rete mobile di questo dispositivo non funzionerà finché non lo riabiliti.</value></data>
   <data name="PlanExcludedAudioDefault" xml:space="preserve"><value>Un dispositivo audio predefinito di Windows dipende da questa periferica. Cambia il predefinito nelle impostazioni Audio di Windows per renderla selezionabile.</value></data>
   <data name="OpenSoundSettings" xml:space="preserve"><value>Apri impostazioni Audio di Windows</value></data>
   <data name="SoundEnhancementsHint" xml:space="preserve"><value>Per disattivare i miglioramenti audio dove disponibili, seleziona l’uscita o il microfono nelle impostazioni Audio di Windows. Potresti perdere la cancellazione dell’eco e la soppressione del rumore.</value></data>

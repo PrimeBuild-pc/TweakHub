@@ -685,6 +685,9 @@ Ha folytatja, UAC-kérés után rendszergazdai jogosultsággal fut, és csak add
   <data name="LinkOkChipset" xml:space="preserve">
     <value>Minden sávval és teljes sebességgel fut. A lapkakészleten halad át, amely egyetlen kapcsolaton osztozik a CPU felé az USB, SATA és a többi rajta lévő eszközzel.</value>
   </data>
+  <data name="LinkLaptopLanes" xml:space="preserve">
+    <value>x{0} sávon fut a(z) x{1} helyett. Laptopban a gyártó dönti el, hány sávja van a kártya csatlakozójának: nincs mit módosítani.</value>
+  </data>
   <data name="LinkLanesMissing" xml:space="preserve">
     <value>x{1} helyett x{0} szélességgel fut. Általában a foglalat keskenyebb, vagy egy közeli M.2 vagy foglalat osztozik a sávjain: nézze meg az alaplap kézikönyvének sávmegosztási táblázatát, vagy helyezze az eszközt teljes szélességű foglalatba.</value>
   </data>
@@ -1072,6 +1075,7 @@ Az eltávolítás a TweakHubból nem vonható vissza. Az eltávolított eszköz 
   <data name="CautionRemoteSession" xml:space="preserve"><value>Távoli asztali munkamenetben van: a letiltása megszakíthatja.</value></data>
   <data name="CautionNicBound" xml:space="preserve"><value>Egy virtuális kapcsoló vagy híd használja ezt a kártyát (Hyper-V, virtuális gépek).</value></data>
   <data name="CautionCable" xml:space="preserve"><value>A később bedugott kábel nem fog működni, amíg újra nem engedélyezi a kártyát.</value></data>
+  <data name="CautionWireless" xml:space="preserve"><value>Az eszköz Wi-Fi- vagy mobiladat-kapcsolata nem fog működni, amíg újra nem engedélyezi az eszközt.</value></data>
   <data name="PlanExcludedAudioDefault" xml:space="preserve"><value>Egy aktív Windows-alapértelmezés ezt a hangeszközt használja. A jogosultsághoz módosítsa az alapértelmezést a Windows hangbeállításaiban.</value></data>
   <data name="OpenSoundSettings" xml:space="preserve"><value>Windows hangbeállítások megnyitása</value></data>
   <data name="SoundEnhancementsHint" xml:space="preserve"><value>A hangjavítások kikapcsolásához (ahol elérhető) válassza ki a kimenetet vagy mikrofont a Windows hangbeállításaiban. Ez befolyásolhatja a visszhang- és zajszűrést.</value></data>
