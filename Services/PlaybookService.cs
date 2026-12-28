@@ -885,6 +885,14 @@ public sealed class PlaybookService
                 return false;
             }
         }
+        // The same rule as the editor: a playbook made on another PC must not change MSI where this device does not allow it.
+        if (changes.FirstOrDefault(change => change.ValueName == "MSISupported") is { } msi && await Task.Run(InterruptService.ReadDevices) is { } devices
+            && devices.FirstOrDefault(item => item.Id.Equals(step.ReferenceId, StringComparison.OrdinalIgnoreCase)) is { } target
+            && !target.AllowsMsi(msi.Value is int and not 0))
+        {
+            setDetails(target.MsiBlockText);
+            return false;
+        }
         var error = await RegistryService.Instance.ApplyValuesWithDetailsAsync(changes);
         if (error is not null) setDetails(error);
         return error is null;

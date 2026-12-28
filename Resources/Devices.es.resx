@@ -168,6 +168,11 @@
   <data name="MsiNotSupported" xml:space="preserve">
     <value>El controlador de este dispositivo no declara compatibilidad con MSI.</value>
   </data>
+  <data name="ColumnHardware" xml:space="preserve"><value>Admite el hardware</value></data>
+  <data name="MsiHardwareMaximum" xml:space="preserve"><value>{0} (hasta {1})</value></data>
+  <data name="MsiBlockedStorage" xml:space="preserve"><value>Los controladores de almacenamiento se dejan como los configuró Windows: un valor erróneo aquí puede impedir que el PC arranque.</value></data>
+  <data name="MsiBlockedHardware" xml:space="preserve"><value>El hardware de este dispositivo no admite MSI, así que activarlo podría hacer que deje de funcionar.</value></data>
+  <data name="MsiBlockedDriver" xml:space="preserve"><value>El controlador de este dispositivo desactiva MSI, así que TweakHub no lo fuerza.</value></data>
   <data name="AffinityHint" xml:space="preserve">
     <value>Selecciona las CPU que pueden atender las interrupciones de este dispositivo. Déjalas todas desmarcadas para mantener el ajuste actual; usa Restaurar original para volver a automático.</value>
   </data>

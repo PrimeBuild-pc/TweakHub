@@ -67,6 +67,7 @@
   <data name="LayoutRoleAudio" xml:space="preserve"><value>Звук</value></data>
   <data name="LayoutNoteHybrid" xml:space="preserve"><value>Гібридний ЦП: використовуються лише P-ядра.</value></data>
   <data name="LayoutNoteCache" xml:space="preserve"><value>ЦП з кількома кешами L3 (CCD): пристрої йдуть на CCD без 3D V-Cache або, якщо кеші однакові, на CCD без ЦП 0.</value></data>
+  <data name="LayoutNotePreferred" xml:space="preserve"><value>Windows ставить деякі ядра цього CPU вище за інші: розподіл за можливості лишає їх вільними. Це порядок вибору, а не доведений виграш.</value></data>
   <data name="LayoutNoteShared" xml:space="preserve"><value>Цей ЦП має 6 ядер або менше: мережа та звук ділять одне ядро.</value></data>
   <data name="LayoutRss" xml:space="preserve"><value>RSS мережі не змінюється: зсув його початку змушує Windows міняти також черги та процесори, чого не можна точно відновити.</value></data>
   <data name="LayoutUnavailable" xml:space="preserve"><value>На цьому ПК неможливо запропонувати схему: кілька груп процесорів, замало ядер або топологію не зчитати.</value></data>
