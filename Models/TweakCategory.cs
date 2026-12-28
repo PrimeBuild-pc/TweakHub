@@ -110,6 +110,8 @@ namespace TweakHub.Models
         }
     }
 
+    internal sealed record ToolGuide(string Title, string Url);
+
     public class ExternalTool
     {
         public string Id { get; set; } = string.Empty;
@@ -119,6 +121,8 @@ namespace TweakHub.Models
         public string DownloadUrl { get; set; } = string.Empty;
         internal string? LinkActionKey { get; init; }
         internal string? ReleasesUrl { get; init; }
+        /// <summary>Third-party guides offered in a menu instead of a download.</summary>
+        internal IReadOnlyList<ToolGuide> Guides { get; init; } = [];
         public string WingetId { get; set; } = string.Empty;
         public string PowerShellCommand { get; set; } = string.Empty;
         public bool RequiresAdministrator { get; set; }
