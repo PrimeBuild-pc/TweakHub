@@ -159,6 +159,12 @@
   <data name="network_reset_CompletionNote" xml:space="preserve">
     <value>הפעילו מחדש את Windows לפני בדיקת החיבור.</value>
   </data>
+  <data name="network_services_repair_Name" xml:space="preserve"><value>תיקון שירותי רשת חסומים</value></data>
+  <data name="network_services_repair_Description" xml:space="preserve"><value>מפעיל את שירותי הרשת של Windows שכלי אחר השבית ומסיר את חסימות הרישום שמונעות מ-Windows לנהל אותם. כל השאר נשאר כפי שהוא.</value></data>
+  <data name="network_services_repair_Confirmation" xml:space="preserve"><value>TweakHub בודק 16 שירותי רשת. עבור כל שירות מושבת או חסום הוא שומר את המצב הנוכחי, מסיר רק את הרשומות שחוסמות את Windows ומחזיר את סוג ההפעלה שברירת המחדל. שירותים שכבר פועלים אינם משתנים. אפשר לבטל זאת באמצעות «ביטול תיקון שירותי הרשת». לאחר מכן הפעילו מחדש את Windows.</value></data>
+  <data name="network_services_undo_Name" xml:space="preserve"><value>ביטול תיקון שירותי הרשת</value></data>
+  <data name="network_services_undo_Description" xml:space="preserve"><value>מחזיר את סוגי ההפעלה וחסימות הרישום שנשמרו על ידי «תיקון שירותי רשת חסומים».</value></data>
+  <data name="network_services_undo_Confirmation" xml:space="preserve"><value>השירותים שנשמרו חוזרים למצב שלפני התיקון, מושבתים וחסומים. הרשת עלולה להפסיק לפעול לאחר ההפעלה מחדש. אם לא נשמר דבר, דבר לא משתנה.</value></data>
   <data name="windows_update_reset_Name" xml:space="preserve">
     <value>איפוס רכיבי Windows Update</value>
   </data>
@@ -770,7 +776,6 @@
   <data name="PlaybookAlreadyRunning" xml:space="preserve"><value>ספר פעולות כבר רץ.</value></data>
   <data name="PlaybookStepsCompleted" xml:space="preserve"><value>שלבים שהושלמו: {0} מתוך {1}.</value></data>
   <data name="PlaybookLogError" xml:space="preserve"><value>לא ניתן היה לשמור את יומן ספר הפעולות: {0}</value></data>
-  <data name="PlaybookRestorePointPrompt" xml:space="preserve"><value>ליצור נקודת שחזור של Windows לפני השלב הראשון בספר הפעולות?</value></data>
   <data name="PlaybookSkipRestorePoint" xml:space="preserve"><value>המשך ללא נקודת שחזור</value></data>
   <data name="PlaybookPreviewChange" xml:space="preserve"><value>זוהה שינוי</value></data>
   <data name="PlaybookDnsTarget" xml:space="preserve"><value>מתאמי רשת זמינים</value></data>
@@ -798,4 +803,7 @@
   <data name="PlaybookWingetSearchAdd" xml:space="preserve"><value>הוספה לספר הפעולות</value></data>
   <data name="PlaybookWingetSearchPublisher" xml:space="preserve"><value>מפרסם: {0}</value></data>
   <data name="PlaybookWingetSearchSource" xml:space="preserve"><value>מקור: {0}</value></data>
+  <data name="PlaybookRestorePointOption" xml:space="preserve">
+    <value>צור תחילה נקודת שחזור של Windows (מומלץ)</value>
+  </data>
 </root>

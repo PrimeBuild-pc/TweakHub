@@ -63,7 +63,12 @@
                 <Button x:Name="RunButton" Content="{loc:Loc Scripts:Run}" IsEnabled="False" Click="Run_Click"
                         Style="{StaticResource ModernButtonStyle}"/>
             </StackPanel>
-            <TextBlock x:Name="SelectedCount" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,10,0"/>
+            <StackPanel VerticalAlignment="Center" Margin="0,0,10,0">
+                <CheckBox x:Name="RestorePoint" IsChecked="True" Visibility="Collapsed">
+                    <TextBlock Text="{loc:Loc Scripts:PlaybookRestorePointOption}" TextWrapping="Wrap"/>
+                </CheckBox>
+                <TextBlock x:Name="SelectedCount" TextWrapping="Wrap"/>
+            </StackPanel>
         </DockPanel>
     </Grid>
 </Window>

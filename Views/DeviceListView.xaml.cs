@@ -125,6 +125,7 @@ public partial class DeviceListView : UserControl
                     L.Get("Devices:Disable"), L.Get("Tools:Cancel"))) return;
         }
 
+        Undo.Hide();
         button.IsEnabled = false;
         var result = await DeviceService.Instance.SetEnabledAsync(device, enable);
         if (!result.Success)
@@ -139,19 +140,42 @@ public partial class DeviceListView : UserControl
 
     private async void EnableAll_Click(object sender, RoutedEventArgs e)
     {
-        if (!await AppDialog.ConfirmAsync(Window.GetWindow(this), L.Get("Devices:EnableAll"), L.Get("Devices:EnableAllHint"),
-                L.Get("Devices:Enable"), L.Get("Tools:Cancel"))) return;
+        Undo.Hide();
         EnableAllButton.IsEnabled = false;
-        var result = await DeviceService.Instance.EnableAllTrackedAsync();
-        if (!result.Success)
-            await AppDialog.ShowErrorAsync(Window.GetWindow(this), L.Get("Devices:ToggleFailedTitle"), result.Error.Trim());
+        try
+        {
+            var disabled = (await DeviceService.Instance.GetDevicesAsync()).Where(device => device is { DisabledByTweakHub: true, IsDisabled: true, Present: true }).ToList();
+            var result = await DeviceService.Instance.EnableAllTrackedAsync();
+            if (!result.Success)
+                await AppDialog.ShowErrorAsync(Window.GetWindow(this), L.Get("Devices:ToggleFailedTitle"), result.Error.Trim());
+            else OfferDisableAgain(disabled);
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or System.Text.Json.JsonException or System.IO.IOException or UnauthorizedAccessException)
+        {
+            await AppDialog.ShowErrorAsync(Window.GetWindow(this), L.Get("Devices:ToggleFailedTitle"), ex.Message);
+        }
         await ScanAsync();
+    }
+
+    private void OfferDisableAgain(IReadOnlyList<PnpDeviceInfo> enabled)
+    {
+        if (enabled.Count == 0) return;
+        Undo.Show(L.Format("Devices:EnableAllDone", string.Join(", ", enabled.Select(device => device.DisplayName))), async () =>
+        {
+            try
+            {
+                var outcomes = await DeviceService.Instance.DisableAgainAsync(enabled);
+                if (outcomes.Any(outcome => outcome.Status != OutcomeStatus.Changed)) await ReportAsync(L.Get("Devices:Undo"), outcomes);
+            }
+            finally { await ScanAsync(); }
+        });
     }
 
     private async void DisableUnused_Click(object sender, RoutedEventArgs e)
     {
         if (_disablingUnused) return;
         _disablingUnused = true;
+        Undo.Hide();
         DisableUnusedButton.IsEnabled = false;
         var owner = Window.GetWindow(this);
         var preset = PresetBox.SelectedIndex == 1 ? DevicePreset.Gaming : DevicePreset.Standard;
@@ -195,11 +219,15 @@ public partial class DeviceListView : UserControl
     private async void UndoLast_Click(object sender, RoutedEventArgs e)
     {
         var owner = Window.GetWindow(this);
-        if (!await AppDialog.ConfirmAsync(owner, L.Get("Devices:UndoLast"), L.Get("Devices:UndoLastConfirm"), L.Get("Devices:Enable"), L.Get("Tools:Cancel"))) return;
+        Undo.Hide();
         UndoLastButton.IsEnabled = false;
         try
         {
-            await ReportAsync(L.Get("Devices:UndoLast"), await DeviceService.Instance.UndoLastAsync());
+            var before = DeviceService.ById(await DeviceService.Instance.GetDevicesAsync());
+            var outcomes = await DeviceService.Instance.UndoLastAsync();
+            // The bar says enough when every device is back on; anything else needs its own explanation.
+            if (outcomes.Any(outcome => outcome.Status != OutcomeStatus.Changed)) await ReportAsync(L.Get("Devices:UndoLast"), outcomes);
+            else OfferDisableAgain(outcomes.Select(outcome => before.GetValueOrDefault(outcome.Id)).OfType<PnpDeviceInfo>().Where(device => device.IsDisabled).ToList());
             await ScanAsync();
         }
         catch (Exception ex) when (ex is InvalidOperationException or System.Text.Json.JsonException or System.IO.IOException or UnauthorizedAccessException)
@@ -243,6 +271,7 @@ public partial class DeviceListView : UserControl
         // Disabled for the whole flow (also against a device scan ending meanwhile): a second click would open a second picker.
         if (_removingGhosts) return;
         _removingGhosts = true;
+        Undo.Hide();
         RemoveGhostsButton.IsEnabled = false;
         var owner = Window.GetWindow(this);
         var title = L.Get("Devices:RemoveGhosts");

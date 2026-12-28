@@ -65,6 +65,7 @@ Avvio elevato in una console visibile, con il disclaimer di Tron. Argomenti: -p 
   <data name="LayoutRoleAudio" xml:space="preserve"><value>Audio</value></data>
   <data name="LayoutNoteHybrid" xml:space="preserve"><value>CPU ibrida: si usano solo i P-core.</value></data>
   <data name="LayoutNoteCache" xml:space="preserve"><value>CPU con più cache L3 (CCD): i dispositivi vanno sul CCD senza 3D V-Cache, o su quello senza la CPU 0 se le cache sono uguali.</value></data>
+  <data name="LayoutNotePreferred" xml:space="preserve"><value>Windows considera alcuni core di questa CPU preferiti rispetto agli altri: la disposizione li lascia liberi quando può. È un criterio di scelta, non un vantaggio dimostrato.</value></data>
   <data name="LayoutNoteShared" xml:space="preserve"><value>Questa CPU ha 6 core o meno: rete e audio condividono un core.</value></data>
   <data name="LayoutRss" xml:space="preserve"><value>L'RSS di rete non viene modificato: spostarne l'inizio fa cambiare a Windows anche code e processori, e non si potrebbe ripristinare esattamente.</value></data>
   <data name="LayoutUnavailable" xml:space="preserve"><value>Su questo PC non si può suggerire un layout: più gruppi di processori, troppo pochi core o topologia non leggibile.</value></data>

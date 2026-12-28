@@ -94,7 +94,7 @@ namespace TweakHub.Services
             await ApplyValuesWithDetailsAsync(changes) is null;
 
         internal async Task<string?> ApplyValuesWithDetailsAsync(IReadOnlyCollection<RegistryValueChange> changes,
-            RegistryValueChange? expectedBefore = null, bool direct = false)
+            RegistryValueChange? expectedBefore = null, bool direct = false, bool overPreset = false)
         {
             if (!_mutation.Wait(0)) return L.Get("Tweaks:TweakOperationBusy");
             List<RegistryBackup> before = [];
@@ -102,7 +102,8 @@ namespace TweakHub.Services
             var writeStarted = false;
             try
             {
-                if (changes.Any(IsOwnedByActivePreset)) return L.Get("Tweaks:TogglePresetConflict");
+                // overPreset: the original backup is kept and LastApplied follows the write, so the preset can still be restored.
+                if (!overPreset && changes.Any(IsOwnedByActivePreset)) return L.Get("Tweaks:TogglePresetConflict");
                 var locations = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
                 foreach (var change in changes)
                 {
@@ -313,6 +314,8 @@ namespace TweakHub.Services
             IReadOnlyCollection<RegistryValueChange> changes, IReadOnlyList<RegistryValueChange>? legacyExpected = null,
             bool presetRestore = false)
         {
+            // Callers pass only the values that have a backup: with none left, nothing would be restored.
+            if (changes.Count == 0) return L.Get("Tweaks:NoBackupAvailable");
             if (!_mutation.Wait(0)) return L.Get("Tweaks:TweakOperationBusy");
             try
             {
@@ -475,7 +478,7 @@ namespace TweakHub.Services
         };
 
         public int CreateBackup(IEnumerable<PerformanceTweak> tweaks) => CreateBackupValues(
-            tweaks.Where(tweak => tweak.Type == TweakType.Registry)
+            tweaks.Where(tweak => tweak.Type == TweakType.Registry && tweak.RegistryPath.Length > 0)
                 .Select(tweak => new RegistryValueChange(tweak.RegistryPath, tweak.RegistryKey, tweak.EnabledValue)));
 
         public int CreateBackupValues(IEnumerable<RegistryValueChange> changes)
@@ -883,7 +886,13 @@ namespace TweakHub.Services
         /// <summary>The equivalent reg.exe command, shown in previews so every change is visible before it runs.</summary>
         public string ToRegCommand() => Value is null
             ? $"reg delete \"{KeyPath}\" /v \"{ValueName}\" /f"
-            : $"reg add \"{KeyPath}\" /v \"{ValueName}\" /t {(Kind == RegistryValueKind.String ? "REG_SZ" : "REG_DWORD")} /d {Value} /f";
+            : $"reg add \"{KeyPath}\" /v \"{ValueName}\" /t {Kind switch
+            {
+                RegistryValueKind.String => "REG_SZ",
+                RegistryValueKind.QWord => "REG_QWORD",
+                RegistryValueKind.Binary => "REG_BINARY",
+                _ => "REG_DWORD"
+            }} /d {(Value is byte[] bytes ? Convert.ToHexString(bytes) : Value)} /f";
     }
 
     internal sealed class RegistryBackup

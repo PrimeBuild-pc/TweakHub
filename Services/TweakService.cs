@@ -42,6 +42,7 @@ namespace TweakHub.Services
             LoadAdvancedTweaks();
             LoadWindowsUpdateTweaks();
             LoadVisualEffectsPerformanceTweaks();
+            TweakCategories.Add(SecurityTweaks.Category());
             var pendingRestarts = RestartVerificationService.Instance.CurrentBootPendingTweakIds();
             foreach (var tweak in TweakCategories.SelectMany(category => category.Tweaks))
                 tweak.IsRestartPending = pendingRestarts.Contains(tweak.Id);
@@ -641,8 +642,26 @@ namespace TweakHub.Services
                 RequiresRestart = true
             });
 
+            category.Tweaks.Add(new PerformanceTweak
+            {
+                Id = ManualUpdatesId,
+                Name = L.Get("Tweaks:ManualUpdatesName"),
+                Description = L.Get("Tweaks:ManualUpdatesDescription"),
+                Type = TweakType.Registry,
+                RiskLevel = 3,
+                RequiresRestart = true
+            });
+
             TweakCategories.Add(category);
         }
+
+        // AUOptions 2 = notify before download and install. NoAutoUpdate has to be absent: 1 would silence the notifications too.
+        private static readonly RegistryValueChange[] ManualUpdatePolicies =
+        [
+            new(@"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU", "AUOptions", 2),
+            new(@"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU", "NoAutoRebootWithLoggedOnUsers", 1),
+            new(@"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU", "NoAutoUpdate", null)
+        ];
 
         private static readonly RegistryValueChange[] SecurityUpdatePreset =
         [
@@ -866,12 +885,16 @@ namespace TweakHub.Services
             new(EdgePolicies, "TyposquattingCheckerEnabled", 1)
         ];
 
+        /// <summary>Empty in the app: lets a test run a whole group on keys of its own.</summary>
+        internal static Dictionary<string, IReadOnlyList<RegistryValueChange>> TestGroups { get; } = [];
+
         internal static IReadOnlyList<RegistryValueChange> GetCompositeRegistryChanges(string id) => id switch
         {
             "power_policy_no_auto_sleep" => NoAutoSleepPolicies,
             "power_policy_disable_sleep" => DisableSleepPolicies,
             "disable_mouse_acceleration" => MouseAccelerationOff,
             "windows_update_security_preset" => SecurityUpdatePreset,
+            ManualUpdatesId => ManualUpdatePolicies,
             "disable_windows_ai_policies" => WindowsAiPolicies,
             "disable_device_coinstallers" => DeviceCoInstallerPolicies,
             "disable_notifications_calendar" => NotificationPolicies,
@@ -886,10 +909,11 @@ namespace TweakHub.Services
                 new(@"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer", "ShowFrequent", 0)
             ],
             NvidiaMemoryTweak.Id => NvidiaMemoryTweak.Changes(),
+            SecurityTweaks.CpuMitigationsId => SecurityTweaks.Changes(id),
             "browser_privacy_policies" => BrowserPrivacyPolicies,
             "browser_no_background" => BrowserBackgroundPolicies,
             "browser_security_policies" => BrowserSecurityPolicies,
-            _ => []
+            _ => TestGroups.GetValueOrDefault(id, [])
         };
 
         private void LoadVisualEffectsPerformanceTweaks()
@@ -943,9 +967,13 @@ namespace TweakHub.Services
         public async Task<bool> ApplyTweakAsync(PerformanceTweak tweak, bool targetEnabled) =>
             await ApplyTweakWithDetailsAsync(tweak, targetEnabled) is null;
 
-        internal async Task<string?> ApplyTweakWithDetailsAsync(PerformanceTweak tweak, bool targetEnabled)
+        /// <param name="securityConfirmed">The user has just confirmed this one tweak; without it a tweak that lowers security is never turned on.</param>
+        internal async Task<string?> ApplyTweakWithDetailsAsync(PerformanceTweak tweak, bool targetEnabled, bool securityConfirmed = false)
         {
+            if (tweak.LowersSecurity && targetEnabled && !securityConfirmed) return L.Get("Tweaks:LowerSecurityOnlyByHand");
             if (!BuildAllows(tweak, targetEnabled)) return L.Get("Tweaks:WindowsBuildUnavailable");
+            var restoring = !targetEnabled && HasBackup(tweak);
+            var unsaved = restoring ? await UnsavedTargetsAsync(tweak) : [];
             var error = await ApplyCoreAsync(tweak, targetEnabled);
             RefreshBackupState(); // Failed or cancelled mutations can still leave a recovery backup.
             if (error is null)
@@ -953,12 +981,16 @@ namespace TweakHub.Services
                 MarkApplied(tweak.Id, targetEnabled);
                 tweak.IsEnabled = targetEnabled;
                 tweak.IsPartiallyApplied = false;
-                if (tweak.RequiresRestart)
+                // The saved original can be the tweak's own value, when something else had set it first.
+                if (restoring) await RefreshTweakStateAsync(tweak);
+                if (tweak.RequiresRestart && (targetEnabled || restoring && !tweak.IsEnabled))
                 {
                     tweak.IsRestartPending = true;
                     RestartVerificationService.Instance.TrackTweak(tweak.Id, targetEnabled);
                 }
-                return null;
+                return restoring && (tweak.IsEnabled || unsaved.Count > 0)
+                    ? string.Join(Environment.NewLine, unsaved.Select(change => $"{change.KeyPath} · {change.ValueName}").Prepend(L.Get("Tweaks:RestoredButStillOn")))
+                    : null;
             }
 
             var recovery = HasIncompleteRollback(tweak) ? L.Get("Tweaks:RegistryRollbackIncomplete")
@@ -966,14 +998,31 @@ namespace TweakHub.Services
             return recovery.Length == 0 || recovery == error ? error : error + Environment.NewLine + recovery;
         }
 
+        /// <summary>Values that already are what the tweak wants without a backup here, so a restore leaves them in effect.</summary>
+        private static async Task<List<RegistryValueChange>> UnsavedTargetsAsync(PerformanceTweak tweak)
+        {
+            var targets = tweak.Id == "disable_windows_ai_policies" ? WindowsAiChanges()
+                : tweak.Type == TweakType.NetworkAdapter
+                    ? NetworkAdapterService.Selected(await ReadAdaptersAsync()).SelectMany(adapter => adapter.Changes)
+                    : GetCompositeRegistryChanges(tweak.Id);
+            var registry = RegistryService.Instance;
+            return targets.Where(change => change.Value is not null && registry.Matches(change)
+                && !registry.HasBackup(change.KeyPath, change.ValueName)).ToList();
+        }
+
         internal static bool BuildAllows(PerformanceTweak tweak, bool enable) =>
             tweak.Applicability is not { } support || support.Supports(Environment.OSVersion.Version.Build) ||
             !enable && HasBackup(tweak);
+
+        /// <summary>A protection that another tool turned off has no saved value here: restoring nothing must not look like turning it back on.</summary>
+        internal static string MissingBackup(PerformanceTweak tweak, bool enable, Func<PerformanceTweak, bool> hasBackup) =>
+            tweak.LowersSecurity && !enable && !hasBackup(tweak) ? L.Get("Tweaks:NoBackupAvailable") : string.Empty;
 
         internal static string ConflictReason(PerformanceTweak tweak, bool enable = false)
         {
             if (enable && tweak.Id == "disable_windows_ai_policies" && WindowsAiChanges()[0].Value is null)
                 return L.Get("Tweaks:AiVisibilityConflict");
+            if (enable && tweak.LowersSecurity && SecurityTweaks.BlockReason(tweak.Id) is { Length: > 0 } blocked) return blocked;
 
             var registry = RegistryService.Instance;
             if (WindowsUpdatePresetService.IncludesRegistryValue(tweak.RegistryPath, tweak.RegistryKey) &&
@@ -1010,28 +1059,34 @@ namespace TweakHub.Services
         {
             var conflict = ConflictReason(tweak, enable);
             if (conflict.Length > 0) return conflict;
+            if (MissingBackup(tweak, enable, HasBackup) is { Length: > 0 } missing) return missing;
 
             var registry = RegistryService.Instance;
             if (enable && tweak.Id == "disable_windows_ai_policies") return await ApplyWindowsAiAsync();
+            if (!enable && !HasBackup(tweak))
+            {
+                // Nothing to put back: fine when the tweak is already off, but not when something else turned it on.
+                return await Instance.IsInEffectAsync(tweak) ? L.Get("Tweaks:NoBackupAvailable") : null;
+            }
             if (tweak.Id == NvidiaMemoryTweak.Id || tweak.Id == "optimize_network_for_gaming")
             {
                 var nvidia = tweak.Id == NvidiaMemoryTweak.Id;
                 var targets = nvidia
                     ? enable ? NvidiaMemoryTweak.Changes() : NvidiaMemoryTweak.BackedUpChanges()
                     : enable ? NetworkAdapterService.PresetChanges() : NetworkAdapterService.BackedUpChanges();
-                if (targets.Count == 0 && (enable || nvidia))
-                {
-                    if (!enable) return L.Get("Tweaks:NoBackupAvailable");
+                if (enable && targets.Count == 0)
                     return L.Get(nvidia ? "Tweaks:NvidiaContiguousMemoryUnavailable" : "Tweaks:NetworkPresetNoSupportedAdapters");
-                }
                 return enable ? await registry.ApplyValuesWithDetailsAsync(targets) : await registry.RestoreValuesWithDetailsAsync(targets);
             }
 
             var changes = GetCompositeRegistryChanges(tweak.Id);
+            if (tweak.Id == ManualUpdatesId)
+                return await WindowsUpdatePresetService.Instance.RunExclusiveAsync(
+                    presetSnapshot => SetManualUpdatesAsync(registry, enable, presetSnapshot));
             if (changes.Count > 0)
                 return enable
                     ? await registry.ApplyValuesWithDetailsAsync(changes)
-                    // Values added to a tweak after it was applied were never changed.
+                    // Values added to a tweak after it was applied were never changed; the caller says so if they are still set.
                     : await registry.RestoreValuesWithDetailsAsync(changes
                         .Where(change => registry.HasBackup(change.KeyPath, change.ValueName)).ToList(), changes);
 
@@ -1055,6 +1110,39 @@ namespace TweakHub.Services
             if (tweak.Id == "disable_sysmain") return await ApplyServiceTweakAsync(tweak, "SysMain", enable);
             if (tweak.Id == "disable_windows_search") return await ApplyServiceTweakAsync(tweak, "WSearch", enable);
             return await registry.ApplyTweakWithDetailsAsync(tweak, enable);
+        }
+
+        internal const string ManualUpdatesId = "manual_windows_updates";
+
+        /// <summary>Its values belong to the Windows Update presets too, so it works over an applied preset instead of being blocked by it.</summary>
+        internal static async Task<string?> SetManualUpdatesAsync(RegistryService registry, bool enable, bool presetSnapshot,
+            IReadOnlyList<RegistryValueChange>? changes = null, IReadOnlyList<RegistryValueChange>? disabledMode = null)
+        {
+            // Tests pass their own locations; the app never does.
+            changes ??= ManualUpdatePolicies;
+            disabledMode ??= [.. WindowsUpdatePresetService.ExpectedRegistryValues(WindowsUpdatePreset.Disabled)
+                .Where(change => change.Value is not null)];
+            // Disabled mode also stops the services and tasks: the switch alone could not bring the notifications back.
+            if (disabledMode.All(registry.Matches))
+                return L.Get("Tweaks:ManualUpdatesDisabledMode");
+
+            if (enable) return await registry.ApplyValuesWithDetailsAsync(changes, overPreset: true);
+
+            var originals = changes.Select(change => registry.ReadOriginalValue(change.KeyPath, change.ValueName))
+                .OfType<RegistryValueChange>().ToList();
+            // Without a preset the plain restore is right, unless it would leave the switch on.
+            if (originals.Count == 0) return L.Get("Tweaks:NoBackupAvailable");
+            var originalIsManual = changes.All(change => originals.Any(original =>
+                original.ValueName == change.ValueName && RegistryService.MatchesValue(original, change)));
+            if (!presetSnapshot && !originalIsManual)
+                return await registry.RestoreValuesWithDetailsAsync(changes
+                    .Where(change => registry.HasBackup(change.KeyPath, change.ValueName)).ToList(), changes);
+
+            // With a preset applied a restore would drop backups the preset needs: write the old values and keep them.
+            // If those were already manual, "off" means removing the policy; the backup still brings them back.
+            return await registry.ApplyValuesWithDetailsAsync(
+                originalIsManual ? changes.Select(change => change with { Value = null }).ToList() : originals,
+                overPreset: true);
         }
 
         private static async Task<string?> ApplyServiceTweakAsync(PerformanceTweak tweak, string serviceName, bool disable)
@@ -1115,6 +1203,11 @@ namespace TweakHub.Services
         [System.Runtime.InteropServices.DllImport("advapi32.dll")]
         private static extern bool CloseServiceHandle(IntPtr handle);
 
+        // All of them: the old preset backed up every value it wrote. Some alone belong to single switches,
+        // and restoring the preset over those would only report a failure.
+        internal static bool HasLegacyPresetBackup(RegistryService registry, IReadOnlyList<RegistryValueChange> preset) =>
+            preset.All(change => registry.HasBackup(change.KeyPath, change.ValueName));
+
         public async Task<(int restored, int failed, string? windowsUpdateError)> RestoreAllTweaksAsync()
         {
             var restored = 0;
@@ -1141,7 +1234,7 @@ namespace TweakHub.Services
             else
             {
                 var legacyPreset = GetCompositeRegistryChanges("windows_update_security_preset");
-                if (legacyPreset.Any(change => RegistryService.Instance.HasBackup(change.KeyPath, change.ValueName)))
+                if (HasLegacyPresetBackup(RegistryService.Instance, legacyPreset))
                 {
                     if (await RegistryService.Instance.RestoreValuesAsync(legacyPreset, legacyPreset)) restored++; else failed++;
                 }
@@ -1151,8 +1244,8 @@ namespace TweakHub.Services
                 .Where(tweak => HasBackup(tweak) && ConflictReason(tweak).Length == 0).ToList())
             {
                 if (!HasBackup(tweak)) continue;
-                if (windowsUpdateError is not null &&
-                    WindowsUpdatePresetService.IncludesRegistryValue(tweak.RegistryPath, tweak.RegistryKey))
+                if (windowsUpdateError is not null && (tweak.Id == ManualUpdatesId ||
+                    WindowsUpdatePresetService.IncludesRegistryValue(tweak.RegistryPath, tweak.RegistryKey)))
                     continue;
 
                 if (await ApplyCoreAsync(tweak, false) is null)
@@ -1171,6 +1264,9 @@ namespace TweakHub.Services
             var battery = await BatterySaverService.Instance.RestoreAllAsync();
             restored += battery.Restored;
             failed += battery.Failed;
+            // The per-program exceptions lower security too, and belong to no tweak in the list.
+            foreach (var program in SecurityTweaks.CfgPrograms())
+                if (await SecurityTweaks.RestoreCfgAsync(program) is null) restored++; else failed++;
 
             if (windowsUpdateRestored)
             {
@@ -1225,7 +1321,7 @@ namespace TweakHub.Services
         // A backup alone is not proof: the Backup button and cancelled applies create one too, so the user's own
         // successful apply is recorded. Half-applied groups already show their own warning.
         internal static bool IsReverted(PerformanceTweak tweak, bool appliedByUser, Func<PerformanceTweak, bool> hasBackup) =>
-            appliedByUser && tweak.IsAvailable && !tweak.IsEnabled && !tweak.IsPartiallyApplied && hasBackup(tweak);
+            appliedByUser && !tweak.LowersSecurity && tweak.IsAvailable && !tweak.IsEnabled && !tweak.IsPartiallyApplied && hasBackup(tweak);
 
         internal static string AppliedTweaksPath { get; set; } = Path.Combine(AppDataPath.UndoPath, "applied-tweaks.json");
 
@@ -1256,6 +1352,24 @@ namespace TweakHub.Services
             ApplyStates(power, stopped, adapters);
         }
 
+        /// <summary>Whether Windows has the tweak's values now; also updates its switch.</summary>
+        internal async Task<bool> IsInEffectAsync(PerformanceTweak tweak)
+        {
+            await RefreshTweakStateAsync(tweak);
+            // A service set to disabled can still be running until the next restart: its switch is off, its value is not.
+            return tweak.IsEnabled || tweak.Id is "disable_sysmain" or "disable_windows_search" && RegistryService.Instance.CheckTweakStatus(tweak);
+        }
+
+        /// <summary>Reads one tweak's state again, without the slower reads the others need.</summary>
+        internal async Task RefreshTweakStateAsync(PerformanceTweak tweak)
+        {
+            var power = tweak.Id is "disable_cpu_throttling" or "disable_core_parking" or "high_performance_power_plan"
+                ? await ReadPowerStatesAsync() : new(false, false, false);
+            HashSet<string> stopped = tweak.Id is "disable_sysmain" or "disable_windows_search" ? await ReadStoppedServicesAsync() : [];
+            var adapters = tweak.Type == TweakType.NetworkAdapter ? await ReadAdaptersAsync() : [];
+            ApplyStates(power, stopped, adapters, only: tweak);
+        }
+
         // The reads behind the tweak states, one at a time so the splash screen can show each.
         internal static Task<PowerTweakStates> ReadPowerStatesAsync() => Task.Run(PowerService.Instance.GetTweakStates);
         internal static Task<HashSet<string>> ReadStoppedServicesAsync() =>
@@ -1264,9 +1378,9 @@ namespace TweakHub.Services
 
         /// <summary>Sets every tweak's state from the reads above and the registry; reports how many tweaks are done.</summary>
         internal void ApplyStates(PowerTweakStates power, HashSet<string> stopped, IReadOnlyList<NetworkAdapter> adapters,
-            IProgress<(int Done, int Total)>? progress = null)
+            IProgress<(int Done, int Total)>? progress = null, PerformanceTweak? only = null)
         {
-            var tweaks = TweakCategories.SelectMany(category => category.Tweaks).ToList();
+            var tweaks = only is null ? TweakCategories.SelectMany(category => category.Tweaks).ToList() : [only];
             var done = 0;
             foreach (var tweak in tweaks)
             {
@@ -1274,6 +1388,12 @@ namespace TweakHub.Services
                 if (tweak.Applicability is not null)
                     tweak.UnavailableReason = BuildAllows(tweak, enable: false)
                         ? string.Empty : L.Get("Tweaks:WindowsBuildUnavailable");
+                if (tweak.LowersSecurity)
+                {
+                    // Once changed here it must stay restorable, whatever policy arrives later.
+                    var blocked = HasBackup(tweak) ? string.Empty : SecurityTweaks.BlockReason(tweak.Id);
+                    tweak.UnavailableReason = blocked == L.Get("Tweaks:VbsMemoryIntegrityFirst") ? string.Empty : blocked;
+                }
                 if (tweak.Id == "disable_hibernation")
                 {
                     tweak.UnavailableReason = HibernationService.Instance.UnavailableReason;
@@ -1302,6 +1422,13 @@ namespace TweakHub.Services
                         continue;
                     }
                 }
+                if (tweak.Id == ManualUpdatesId)
+                {
+                    // One of its targets is "value absent", which the count below leaves out.
+                    tweak.IsEnabled = changes.All(RegistryService.Instance.Matches);
+                    tweak.IsPartiallyApplied = false;
+                    continue;
+                }
                 if (changes.Count > 0)
                 {
                     var matches = changes.Count(change => change.Value is not null && RegistryService.Instance.Matches(change));
@@ -1326,7 +1453,7 @@ namespace TweakHub.Services
             progress?.Report((tweaks.Count, tweaks.Count));
         }
 
-        private static void RefreshNetworkPreset(PerformanceTweak tweak, IReadOnlyList<NetworkAdapter> adapters)
+        internal static void RefreshNetworkPreset(PerformanceTweak tweak, IReadOnlyList<NetworkAdapter> adapters)
         {
             var changes = NetworkAdapterService.Selected(adapters).SelectMany(adapter => adapter.Changes).ToList();
             var matches = changes.Count(change =>
@@ -1345,10 +1472,21 @@ namespace TweakHub.Services
         internal static WindowsUpdatePreset RecommendedWindowsUpdatePreset => WindowsUpdatePreset.Security;
 
         // Disabling fullscreen optimizations blocks independent flip on Windows 11; the network preset trades CPU and power for latency.
-        public static bool IsRecommended(PerformanceTweak tweak) =>
+        public static bool IsRecommended(PerformanceTweak tweak) => !tweak.LowersSecurity &&
             tweak.Id is not ("disable_sysmain" or "disable_prefetch" or "disable_fullscreen_optimizations" or "optimize_network_for_gaming"
                 or "disable_hibernation" or "disable_power_throttling" or "power_policy_disable_sleep"
-                or "show_explorer_extensions" or "hide_explorer_history" or NvidiaMemoryTweak.Id);
+                or "show_explorer_extensions" or "hide_explorer_history" or NvidiaMemoryTweak.Id
+                or ManualUpdatesId); // the recommended Security mode already covers it
+
+        /// <summary>The tweaks left to apply one by one over a preset: it owns the values it sets, so writing them again is refused.</summary>
+        internal static List<PerformanceTweak> NotSetByPreset(IEnumerable<PerformanceTweak> tweaks, WindowsUpdatePreset preset)
+        {
+            var set = WindowsUpdatePresetService.ExpectedRegistryValues(preset).Where(change => change.Value is not null)
+                .Select(change => RegistryService.BackupKey(change.KeyPath, change.ValueName))
+                .ToHashSet(StringComparer.OrdinalIgnoreCase);
+            return tweaks.Where(tweak => string.IsNullOrEmpty(tweak.RegistryPath) ||
+                !set.Contains(RegistryService.BackupKey(tweak.RegistryPath, tweak.RegistryKey))).ToList();
+        }
 
         public void RefreshBackupState() => HasAppliedTweaksThisSession =
             RegistryService.Instance.BackupCount > 0 || PowerService.Instance.HasAnyBackup || HibernationService.Instance.HasBackup || WindowsUpdatePresetService.Instance.HasBackup

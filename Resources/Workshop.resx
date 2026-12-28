@@ -47,8 +47,8 @@
   <data name="DifferentDriver" xml:space="preserve"><value>The GPU driver version differs across captures or is missing.</value></data>
   <data name="MoreRuns" xml:space="preserve"><value>Aim for at least three runs per condition to check repeatability.</value></data>
   <data name="DifferentDuration" xml:space="preserve"><value>Run durations vary by more than 15%. Check for interrupted or mismatched runs.</value></data>
-  <data name="FrameDelta" xml:space="preserve"><value>After minus before, mean of runs · {0:+0.00;-0.00;0.00} FPS · p95 {1:+0.00;-0.00;0.00} ms · p99 {2:+0.00;-0.00;0.00} ms</value></data>
-  <data name="FrameRun" xml:space="preserve"><value>Run {0} · {1:N1} s · {2:N0} frames · {3:N2} FPS · p50 {4:N2} ms · p95 {5:N2} ms · p99 {6:N2} ms</value></data>
+  <data name="FrameDelta" xml:space="preserve"><value>After minus before, mean of runs · {0:+0.00;-0.00;0.00} FPS · p95 {1:+0.00;-0.00;0.00} ms · p99 {2:+0.00;-0.00;0.00} ms · 1% low {3} · 0.1% low {4}</value></data>
+  <data name="FrameRun" xml:space="preserve"><value>Run {0} · {1:N1} s · {2:N0} frames · {3:N2} FPS · p50 {4:N2} ms · p95 {5:N2} ms · p99 {6:N2} ms · 1% low {7} · 0.1% low {8}</value></data>
   <data name="Diagnostics" xml:space="preserve"><value>Diagnostics and incident history</value></data>
   <data name="Incidents" xml:space="preserve"><value>Read incident history</value></data>
   <data name="Firmware" xml:space="preserve"><value>Firmware and motherboard</value></data>
@@ -106,7 +106,6 @@
   <data name="RestartRequired" xml:space="preserve"><value>Changes to this tweak require a restart</value></data>
   <data name="NoRestart" xml:space="preserve"><value>No restart recorded for this tweak</value></data>
   <data name="HistorySetting" xml:space="preserve"><value>{0} · {1}&#10;Original {2}&#10;Last verified {3}&#10;Current {4}&#10;</value></data>
-  <data name="ConfirmUndo" xml:space="preserve"><value>Restore the original values for {0}?</value></data>
   <data name="Restored" xml:space="preserve"><value>Original values restored and verified.</value></data>
   <data name="RestoreFailed" xml:space="preserve"><value>Restore could not be verified. The backup was retained if the operation failed or conflicted.</value></data>
   <data name="Absent" xml:space="preserve"><value>Value absent</value></data>

@@ -109,7 +109,6 @@ internal sealed class WorkshopHistoryWindow : WorkshopWindow
         Actions.IsEnabled = false;
         try
         {
-            if (!await AppDialog.ConfirmAsync(this, T("Undo"), F("ConfirmUndo", item.Tweak.Name))) return;
             var latest = await Task.Run(() => ReadTweak(item.Tweak));
             var error = latest?.IsRestorable == true
                 ? await TweakService.Instance.ApplyTweakWithDetailsAsync(item.Tweak, false) : T("HistoryConflict");

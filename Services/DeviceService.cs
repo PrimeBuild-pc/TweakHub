@@ -33,6 +33,9 @@ public sealed record PnpDeviceInfo(string Id, string Name, string Class, string 
     public int LinkWidth { get; init; }
     public int MaxLinkGen { get; init; }
     public int MaxLinkWidth { get; init; }
+    /// <summary>PCI: interrupt types the hardware supports (see <see cref="PciInterrupts"/>), null when Windows does not say, and its message limit.</summary>
+    public int? InterruptSupport { get; init; }
+    public int MaxInterruptMessages { get; init; }
     public DeviceRule? Rule { get; init; }
     public bool DisabledByTweakHub { get; init; }
     /// <summary>Ghosts only: the later of the last arrival and last removal; null when Windows recorded neither.</summary>
@@ -262,11 +265,15 @@ public sealed class DeviceService
         /// <summary>Other HD Audio functions (the built-in sound card) that no default audio device uses.</summary>
         public IReadOnlySet<string> SpareOnboardAudio { get; init; } = new HashSet<string>();
 
-        /// <summary>The connected card to keep: wired before wireless, then the fastest link.</summary>
-        public NicLink? BestNic => Nics.Where(nic => nic.Connected).OrderBy(nic => nic.Wireless).ThenByDescending(nic => nic.Speed).FirstOrDefault();
+        /// <summary>The connected card to keep: wired, then Wi-Fi, a mobile modem last; then the fastest link.</summary>
+        public NicLink? BestNic => Nics.Where(nic => nic.Connected).OrderBy(nic => nic.Cellular).ThenBy(nic => nic.Wireless).ThenByDescending(nic => nic.Speed).FirstOrDefault();
     }
 
-    public sealed record NicLink(string Id, string Name, bool Connected, bool Wireless, long Speed);
+    public sealed record NicLink(string Id, string Name, bool Connected, bool Wireless, long Speed)
+    {
+        /// <summary>A mobile broadband modem (4G/5G).</summary>
+        public bool Cellular { get; init; }
+    }
 
     /// <summary>
     /// Adds the audio functions nobody listens to: an HD Audio function is in use when a default playback or recording
@@ -312,9 +319,9 @@ public sealed class DeviceService
                 if (Test-Path -LiteralPath $pbk) { @(Select-String -LiteralPath $pbk -Pattern '^\[').Count } else { 0 }
             } catch [UnauthorizedAccessException] { -1 } catch { 0 }
             [pscustomobject]@{ User = [string]$name; Entries = [int]$count } })
-        # NdisPhysicalMedium 9 is native 802.11 (Wi-Fi); Speed is the link in bits per second.
+        # NdisPhysicalMedium 9 is native 802.11 (Wi-Fi), 8 mobile broadband; Speed is the link in bits per second.
         $nics = @(Get-NetAdapter -Physical | ForEach-Object { [pscustomobject]@{ Id = [string]$_.PnPDeviceID; Name = [string]$_.InterfaceDescription
-            Connected = [int]$_.MediaConnectionState -eq 1; Wireless = [int]$_.NdisPhysicalMedium -eq 9; Speed = [long]$_.Speed
+            Connected = [int]$_.MediaConnectionState -eq 1; Wireless = [int]$_.NdisPhysicalMedium -eq 9; Cellular = [int]$_.NdisPhysicalMedium -eq 8; Speed = [long]$_.Speed
             Bound = [bool](Get-NetAdapterBinding -Name $_.Name -ComponentID vms_pp,ms_bridge -ErrorAction SilentlyContinue | Where-Object Enabled) } })
         [pscustomobject]@{ RemoteDesktopOff = $rdp -eq 1; DialUpEntries = $entries; Others = $others; Nics = $nics } | ConvertTo-Json -Compress -Depth 3
         """ + PowerShellService.AsciiJson;
@@ -330,7 +337,11 @@ public sealed class DeviceService
     {
         using var document = JsonDocument.Parse(json);
         var root = document.RootElement;
-        var nics = root.TryGetProperty("Nics", out var list) ? JsonRead.Items(list).ToList() : [];
+        // Windows keeps absent copies of an adapter ("Wi-Fi 2") with the PnP id of the real card: one entry per card, and the
+        // copy with a link speaks for it.
+        var adapters = root.TryGetProperty("Nics", out var list) ? JsonRead.Items(list).ToList() : [];
+        var nics = adapters.GroupBy(nic => JsonRead.Text(nic, "Id"), StringComparer.OrdinalIgnoreCase)
+            .Select(copies => copies.OrderByDescending(nic => JsonRead.Bool(nic, "Connected")).First()).ToList();
         var others = root.TryGetProperty("Others", out var users) ? JsonRead.Items(users).ToList() : [];
         List<string> Users(Func<int, bool> entries) => others.Where(user => entries(JsonRead.Int(user, "Entries") ?? -1))
             .Select(user => JsonRead.Text(user, "User")).Where(name => name.Length > 0).ToList();
@@ -339,12 +350,12 @@ public sealed class DeviceService
                 .ToHashSet(StringComparer.OrdinalIgnoreCase),
             nics.Any(nic => JsonRead.Bool(nic, "Connected")))
         {
-            BoundNics = nics.Where(nic => JsonRead.Bool(nic, "Bound")).Select(nic => JsonRead.Text(nic, "Id")).Where(id => id.Length > 0)
+            BoundNics = adapters.Where(nic => JsonRead.Bool(nic, "Bound")).Select(nic => JsonRead.Text(nic, "Id")).Where(id => id.Length > 0)
                 .ToHashSet(StringComparer.OrdinalIgnoreCase),
             OtherVpnUsers = Users(entries => entries > 0),
             UncheckedUsers = Users(entries => entries < 0),
             Nics = nics.Select(nic => new NicLink(JsonRead.Text(nic, "Id"), JsonRead.Text(nic, "Name"), JsonRead.Bool(nic, "Connected"),
-                JsonRead.Bool(nic, "Wireless"), nic.TryGetProperty("Speed", out var speed) && speed.TryGetInt64(out var bits) ? bits : 0))
+                JsonRead.Bool(nic, "Wireless"), nic.TryGetProperty("Speed", out var speed) && speed.TryGetInt64(out var bits) ? bits : 0) { Cellular = JsonRead.Bool(nic, "Cellular") })
                 .Where(nic => nic.Id.Length > 0).ToList()
         };
     }
@@ -566,6 +577,14 @@ public sealed class DeviceService
         var byId = outcomes.ToDictionary(outcome => outcome.Id, StringComparer.OrdinalIgnoreCase);
         return requested.Select(item => byId.GetValueOrDefault(item.Device.Id)
             ?? new DeviceOutcome(item.Device.Id, item.Device.DisplayName, OutcomeStatus.Skipped, "changed")).ToList();
+    });
+
+    /// <summary>Undoes a re-enable: the given devices, read while they were disabled, go back to disabled if they are still the same.</summary>
+    internal Task<IReadOnlyList<DeviceOutcome>> DisableAgainAsync(IReadOnlyList<PnpDeviceInfo> devices) => Serialized(() =>
+    {
+        var operation = Guid.NewGuid().ToString("N");
+        return RunOperationAsync(BuildDisableManyScript(devices.Select(device => (device.Id, device.Class, device.Parent, device.Service)), operation),
+            "disable", operation, devices.Select(device => (device.Id, device.DisplayName)).ToList());
     });
 
     /// <summary>Enables what the last disable left disabled, including after a partial run or before a restart.</summary>

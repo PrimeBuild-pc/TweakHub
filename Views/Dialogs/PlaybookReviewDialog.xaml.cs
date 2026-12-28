@@ -13,6 +13,9 @@ public partial class PlaybookReviewDialog : Window
 
     internal string Selection { get; private set; } = string.Empty;
 
+    /// <summary>Create a restore point before the first step; offered, and on by default, when several steps run.</summary>
+    internal bool CreateRestorePoint => RestorePoint.Visibility == Visibility.Visible && RestorePoint.IsChecked == true;
+
     internal PlaybookReviewDialog(Playbook playbook)
     {
         InitializeComponent();
@@ -70,6 +73,7 @@ public partial class PlaybookReviewDialog : Window
     {
         var included = _rows.Count(row => row.Included);
         RunButton.IsEnabled = included > 0;
+        RestorePoint.Visibility = included > 1 ? Visibility.Visible : Visibility.Collapsed;
         SelectedCount.Text = L.Format("Scripts:PlaybookReviewSelection", included, _rows.Length);
     }
 

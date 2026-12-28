@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Sürücü gecikmesi (DPC/ISR)</value></data>
+  <data name="Description" xml:space="preserve"><value>Her sürücünün ertelenmiş yordam çağrılarında (DPC) ve kesme yordamlarında (ISR) ne kadar işlemci süresi harcadığını ölçer. Oyunu veya ilgilendiğiniz yükü başlatın, sonra ölçün. Sistemde hiçbir şey değiştirilmez.</value></data>
+  <data name="Duration" xml:space="preserve"><value>Süre</value></data>
+  <data name="Seconds" xml:space="preserve"><value>{0} sn</value></data>
+  <data name="Measure" xml:space="preserve"><value>Ölç</value></data>
+  <data name="Measuring" xml:space="preserve"><value>{0} sn boyunca ölçülüyor. Bilgisayarı her zamanki gibi kullanmaya devam edin.</value></data>
+  <data name="NeedsAdmin" xml:space="preserve"><value>Çekirdek izlemesi yönetici hakları gerektirir.</value></data>
+  <data name="NeedsAdminAccount" xml:space="preserve"><value>Çekirdek izlemesi yönetici hakları gerektirir. Kullanmak için bir yönetici hesabıyla oturum açın.</value></data>
+  <data name="RestartAsAdmin" xml:space="preserve"><value>Yönetici olarak yeniden başlat</value></data>
+  <data name="ColumnDriver" xml:space="preserve"><value>Sürücü</value></data>
+  <data name="ColumnProduct" xml:space="preserve"><value>Ürün ve şirket</value></data>
+  <data name="ColumnTotal" xml:space="preserve"><value>Toplam (ms)</value></data>
+  <data name="ColumnShare" xml:space="preserve"><value>CPU (%)</value></data>
+  <data name="ColumnEvents" xml:space="preserve"><value>Olay</value></data>
+  <data name="ColumnLongest" xml:space="preserve"><value>En uzun (µs)</value></data>
+  <data name="ColumnCpus" xml:space="preserve"><value>CPU’lar</value></data>
+  <data name="Summary" xml:space="preserve"><value>Görülen sürücü: {0}. Ölçüm süresi {1:0.#} sn. Toplam DPC ve kesme süresi: {2:0.##} ms.</value></data>
+  <data name="EventsLost" xml:space="preserve"><value>Windows {0} olayı kaçırdı, bu yüzden toplamlar gerçekte olandan düşük.</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>Ölçüm iptal edildi.</value></data>
+  <data name="NoData" xml:space="preserve"><value>Hiç DPC veya kesme kaydedilmedi.</value></data>
+  <data name="Failed" xml:space="preserve"><value>Ölçüm başarısız oldu: {0}</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Bilinmeyen adres</value></data>
+  <data name="Note" xml:space="preserve"><value>Süre, yordamı içeren dosyaya yazılır. Sistem ve çatı dosyaları (ntoskrnl.exe, Wdf01000.sys, ndis.sys, storport.sys) başka sürücüler adına da iş yapar. CPU (%), ölçüm boyunca tüm mantıksal işlemciler içindeki paydır.</value></data>
+</root>

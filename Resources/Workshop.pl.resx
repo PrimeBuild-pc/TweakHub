@@ -47,8 +47,8 @@
   <data name="DifferentDriver" xml:space="preserve"><value>Wersja sterownika GPU różni się między pomiarami lub jej brakuje.</value></data>
   <data name="MoreRuns" xml:space="preserve"><value>Wykonaj co najmniej trzy przebiegi na wariant, aby sprawdzić powtarzalność.</value></data>
   <data name="DifferentDuration" xml:space="preserve"><value>Czasy przebiegów różnią się o ponad 15%. Sprawdź, czy któryś nie został przerwany lub źle dobrany.</value></data>
-  <data name="FrameDelta" xml:space="preserve"><value>Po minus przed, średnia przebiegów · {0:+0.00;-0.00;0.00} FPS · p95 {1:+0.00;-0.00;0.00} ms · p99 {2:+0.00;-0.00;0.00} ms</value></data>
-  <data name="FrameRun" xml:space="preserve"><value>Przebieg {0} · {1:N1} s · klatki: {2:N0} · {3:N2} FPS · p50 {4:N2} ms · p95 {5:N2} ms · p99 {6:N2} ms</value></data>
+  <data name="FrameDelta" xml:space="preserve"><value>Po minus przed, średnia przebiegów · {0:+0.00;-0.00;0.00} FPS · p95 {1:+0.00;-0.00;0.00} ms · p99 {2:+0.00;-0.00;0.00} ms · 1% low {3} · 0,1% low {4}</value></data>
+  <data name="FrameRun" xml:space="preserve"><value>Przebieg {0} · {1:N1} s · klatki: {2:N0} · {3:N2} FPS · p50 {4:N2} ms · p95 {5:N2} ms · p99 {6:N2} ms · 1% low {7} · 0,1% low {8}</value></data>
   <data name="Diagnostics" xml:space="preserve"><value>Diagnostyka i historia incydentów</value></data>
   <data name="Incidents" xml:space="preserve"><value>Odczytaj historię incydentów</value></data>
   <data name="Firmware" xml:space="preserve"><value>Oprogramowanie układowe i płyta główna</value></data>
@@ -106,7 +106,6 @@
   <data name="RestartRequired" xml:space="preserve"><value>Zmiany tej poprawki wymagają ponownego uruchomienia</value></data>
   <data name="NoRestart" xml:space="preserve"><value>Nie zapisano ponownego uruchomienia dla tej poprawki</value></data>
   <data name="HistorySetting" xml:space="preserve"><value>{0} · {1}&#10;Pierwotna {2}&#10;Ostatnio zweryfikowana {3}&#10;Bieżąca {4}&#10;</value></data>
-  <data name="ConfirmUndo" xml:space="preserve"><value>Przywrócić pierwotne wartości dla {0}?</value></data>
   <data name="Restored" xml:space="preserve"><value>Pierwotne wartości przywrócono i zweryfikowano.</value></data>
   <data name="RestoreFailed" xml:space="preserve"><value>Nie udało się zweryfikować przywrócenia. Jeśli operacja się nie powiodła lub wystąpił konflikt, kopia zapasowa została zachowana.</value></data>
   <data name="Absent" xml:space="preserve"><value>Brak wartości</value></data>
