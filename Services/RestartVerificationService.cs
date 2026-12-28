@@ -165,6 +165,11 @@ public sealed class RestartVerificationService
         return _state.Results;
     }
 
+    /// <summary>A protection is only turned off from its own confirmation, so that change is not offered again here.</summary>
+    internal static bool CanRetry(RestartVerificationResult result, IEnumerable<PerformanceTweak> tweaks) =>
+        result.Kind == RestartOperationKind.WindowsUpdate || !result.TargetEnabled
+        || !tweaks.Any(tweak => tweak.LowersSecurity && tweak.Id.Equals(result.TargetId, StringComparison.OrdinalIgnoreCase));
+
     public async Task<bool> RetryAsync(RestartVerificationResult result)
     {
         if (result.Kind == RestartOperationKind.WindowsUpdate)

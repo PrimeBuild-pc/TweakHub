@@ -9,6 +9,25 @@ namespace TweakHub.Tests;
 
 public class AutomatedScriptsPageTests
 {
+    // netsh always ends with this one refusal on current Windows; anything else is a real failure.
+    [TestCase("'Resetting Global, OK!'; $refused", 1, true)]
+    [TestCase("$refused; $refused", 1, false)]
+    [TestCase("'The requested operation requires elevation.'", 1, false)]
+    [TestCase("'Resetting Global, OK!'", 0, true)]
+    public async Task NetworkResetToleratesOnlyTheOneProtectedSetting(string output, int exitCode, bool succeeds)
+    {
+        var body = BuiltInScripts.Body("network-reset").Replace("ipconfig.exe", "Fake-Ipconfig").Replace("netsh.exe", "Fake-Netsh");
+        Assert.That(body, Does.Not.Contain(".exe"), "Nothing may touch the real network");
+        var fakes = "function Fake-Ipconfig { $global:LASTEXITCODE = 0 }\n"
+            + "function Fake-Netsh { if ($args -contains 'winsock') { $global:LASTEXITCODE = 0; return }\n"
+            + "  $refused = (New-Object ComponentModel.Win32Exception 5).Message + '.'\n"
+            + $"  {output}; $global:LASTEXITCODE = {exitCode} }}\n";
+
+        var result = await PowerShellService.Instance.ExecuteScriptAsync(fakes + body);
+
+        Assert.That(result.Success, Is.EqualTo(succeeds), result.Output + result.Error);
+    }
+
     [Test]
     public async Task RejectsOverlappingPlaybooksAndReleasesAfterFailure()
     {
@@ -347,7 +366,7 @@ public class AutomatedScriptsPageTests
         foreach (var id in new[]
         {
             "ctt-winutil", "gaming-runtimes", "dotnet-developer-setup", "change-local-password",
-            "dism-sfc-chkdsk", "component-cleanup", "network-reset", "windows-update-reset",
+            "dism-sfc-chkdsk", "component-cleanup", "network-reset", "network-services-repair", "network-services-undo", "windows-update-reset",
             "winget", "microsoft-store-repair", "gaming-services-repair", "print-spooler-repair",
             "onedrive-repair", "wsl-setup", "empty-standby-list", "remove-windows-ai",
             "adobe-hosts-block", "adobe-hosts-unblock", "battery-health"
