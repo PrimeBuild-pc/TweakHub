@@ -177,6 +177,26 @@ public class TweakRestoreTests
         });
     }
 
+    [Test]
+    public async Task APlaybookPreviewRefusesAServiceThatIsDisabledButStillRunning()
+    {
+        Assume.That(TweakService.IsServiceStopped("SysMain"), Is.False, "Needs a running SysMain; it is only read");
+        foreach (var category in TweakService.Instance.TweakCategories)
+            foreach (var real in category.Tweaks.Where(item => item.Id == "disable_sysmain").ToList()) category.Tweaks.Remove(real);
+        _id = "disable_sysmain"; // the made-up value below stands for the service start type
+        Add(group: false);
+        Write("A");
+
+        var preview = (await PlaybookService.Instance.PreviewAsync(OffPlaybook())).Steps.Single();
+        var result = await PlaybookService.Instance.ExecuteAsync(OffPlaybook());
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(preview.State, Is.EqualTo(PlaybookPreviewState.Unavailable));
+            Assert.That(result.Success, Is.False);
+        });
+    }
+
     [TestCase(true)]
     [TestCase(false)]
     public async Task APlaybookAcceptsATweakThatIsAlreadyOff(bool group)

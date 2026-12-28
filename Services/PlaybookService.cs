@@ -226,9 +226,9 @@ public sealed class PlaybookService
                         if (!step.TargetEnabled && !TweakService.HasBackup(tweak))
                         {
                             // The same answer as the run: already off is fine, turned on by something else cannot be undone here.
-                            await TweakService.Instance.RefreshTweakStateAsync(tweak);
-                            state = tweak.IsEnabled ? PlaybookPreviewState.Unavailable : PlaybookPreviewState.AtTarget;
-                            if (tweak.IsEnabled) detail = L.Get("Scripts:PlaybookPreviewNoBackup");
+                            var inEffect = await TweakService.Instance.IsInEffectAsync(tweak);
+                            state = inEffect ? PlaybookPreviewState.Unavailable : PlaybookPreviewState.AtTarget;
+                            if (inEffect) detail = L.Get("Scripts:PlaybookPreviewNoBackup");
                             break;
                         }
                         if (tweak.Id == NvidiaMemoryTweak.Id)

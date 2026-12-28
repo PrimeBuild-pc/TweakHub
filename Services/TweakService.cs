@@ -1037,10 +1037,7 @@ namespace TweakHub.Services
             if (!enable && !HasBackup(tweak))
             {
                 // Nothing to put back: fine when the tweak is already off, but not when something else turned it on.
-                await Instance.RefreshTweakStateAsync(tweak);
-                // A service set to disabled can still be running until the next restart: its switch is off, its value is not.
-                var service = tweak.Id is "disable_sysmain" or "disable_windows_search" && registry.CheckTweakStatus(tweak);
-                return tweak.IsEnabled || service ? L.Get("Tweaks:NoBackupAvailable") : null;
+                return await Instance.IsInEffectAsync(tweak) ? L.Get("Tweaks:NoBackupAvailable") : null;
             }
             if (tweak.Id == NvidiaMemoryTweak.Id || tweak.Id == "optimize_network_for_gaming")
             {
@@ -1276,6 +1273,14 @@ namespace TweakHub.Services
             var stopped = await ReadStoppedServicesAsync();
             var adapters = await ReadAdaptersAsync();
             ApplyStates(power, stopped, adapters);
+        }
+
+        /// <summary>Whether Windows has the tweak's values now; also updates its switch.</summary>
+        internal async Task<bool> IsInEffectAsync(PerformanceTweak tweak)
+        {
+            await RefreshTweakStateAsync(tweak);
+            // A service set to disabled can still be running until the next restart: its switch is off, its value is not.
+            return tweak.IsEnabled || tweak.Id is "disable_sysmain" or "disable_windows_search" && RegistryService.Instance.CheckTweakStatus(tweak);
         }
 
         /// <summary>Reads one tweak's state again, without the slower reads the others need.</summary>
