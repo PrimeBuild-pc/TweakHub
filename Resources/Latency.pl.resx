@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Opóźnienia sterowników (DPC/ISR)</value></data>
+  <data name="Description" xml:space="preserve"><value>Mierzy, ile czasu procesora każdy sterownik spędza w odroczonych wywołaniach procedur (DPC) i procedurach przerwań (ISR). Uruchom grę lub interesujące Cię obciążenie, a potem zmierz. W systemie nic nie jest zmieniane.</value></data>
+  <data name="Duration" xml:space="preserve"><value>Czas trwania</value></data>
+  <data name="Seconds" xml:space="preserve"><value>{0} s</value></data>
+  <data name="Measure" xml:space="preserve"><value>Zmierz</value></data>
+  <data name="Measuring" xml:space="preserve"><value>Pomiar trwa {0} s. Używaj komputera jak zwykle.</value></data>
+  <data name="NeedsAdmin" xml:space="preserve"><value>Śledzenie jądra wymaga uprawnień administratora.</value></data>
+  <data name="NeedsAdminAccount" xml:space="preserve"><value>Śledzenie jądra wymaga uprawnień administratora. Aby z niego korzystać, zaloguj się na konto administratora.</value></data>
+  <data name="RestartAsAdmin" xml:space="preserve"><value>Uruchom ponownie jako administrator</value></data>
+  <data name="ColumnDriver" xml:space="preserve"><value>Sterownik</value></data>
+  <data name="ColumnProduct" xml:space="preserve"><value>Produkt i firma</value></data>
+  <data name="ColumnTotal" xml:space="preserve"><value>Łącznie (ms)</value></data>
+  <data name="ColumnShare" xml:space="preserve"><value>Procesor (%)</value></data>
+  <data name="ColumnEvents" xml:space="preserve"><value>Zdarzenia</value></data>
+  <data name="ColumnLongest" xml:space="preserve"><value>Najdłuższe (µs)</value></data>
+  <data name="ColumnCpus" xml:space="preserve"><value>Procesory</value></data>
+  <data name="Summary" xml:space="preserve"><value>Wykryte sterowniki: {0}. Czas pomiaru: {1:0.#} s. Łączny czas DPC i przerwań: {2:0.##} ms.</value></data>
+  <data name="EventsLost" xml:space="preserve"><value>System Windows utracił {0} zdarzeń, więc sumy są niższe od rzeczywistych.</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>Pomiar anulowano.</value></data>
+  <data name="NoData" xml:space="preserve"><value>Nie zarejestrowano żadnego DPC ani przerwania.</value></data>
+  <data name="Failed" xml:space="preserve"><value>Pomiar nie powiódł się: {0}</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Nieznany adres</value></data>
+  <data name="Note" xml:space="preserve"><value>Czas jest przypisywany do pliku zawierającego procedurę. Pliki systemowe i struktur sterowników (ntoskrnl.exe, Wdf01000.sys, ndis.sys, storport.sys) wykonują też pracę na rzecz innych sterowników. Procesor (%) to udział we wszystkich procesorach logicznych w trakcie pomiaru.</value></data>
+</root>

@@ -23,7 +23,7 @@ public partial class InterruptView : UserControl
             _affinityOnly = value;
             DescriptionText.Text = L.Get(value ? "Maintenance:AffinityDescription" : "Devices:InterruptsDescription");
             SummaryGrid.Columns = value ? 2 : 3;
-            MsiTile.Visibility = value ? Visibility.Collapsed : Visibility.Visible;
+            MsiTile.Visibility = LatencyView.Visibility = value ? Visibility.Collapsed : Visibility.Visible;
             ModeLabel.Visibility = MsiCheckBox.Visibility = PriorityLabel.Visibility = PriorityBox.Visibility = MsiChartPanel.Visibility = value ? Visibility.Collapsed : Visibility.Visible;
             AffinityLabel.Visibility = AffinityEditor.Visibility = value ? Visibility.Visible : Visibility.Collapsed;
             LayoutButton.Visibility = value && _canSetAffinity ? Visibility.Visible : Visibility.Collapsed;

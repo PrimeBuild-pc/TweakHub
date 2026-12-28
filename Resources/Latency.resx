@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Driver latency (DPC/ISR)</value></data>
+  <data name="Description" xml:space="preserve"><value>Measures how much processor time each driver spends in deferred procedure calls (DPC) and interrupt routines (ISR). Start your game or the load you care about, then measure. Nothing on the system is changed.</value></data>
+  <data name="Duration" xml:space="preserve"><value>Duration</value></data>
+  <data name="Seconds" xml:space="preserve"><value>{0} s</value></data>
+  <data name="Measure" xml:space="preserve"><value>Measure</value></data>
+  <data name="Measuring" xml:space="preserve"><value>Measuring for {0} s. Keep using the PC as usual.</value></data>
+  <data name="NeedsAdmin" xml:space="preserve"><value>The kernel trace needs administrator rights.</value></data>
+  <data name="NeedsAdminAccount" xml:space="preserve"><value>The kernel trace needs administrator rights. Sign in with an administrator account to use it.</value></data>
+  <data name="RestartAsAdmin" xml:space="preserve"><value>Restart as administrator</value></data>
+  <data name="ColumnDriver" xml:space="preserve"><value>Driver</value></data>
+  <data name="ColumnProduct" xml:space="preserve"><value>Product and company</value></data>
+  <data name="ColumnTotal" xml:space="preserve"><value>Total (ms)</value></data>
+  <data name="ColumnShare" xml:space="preserve"><value>CPU (%)</value></data>
+  <data name="ColumnEvents" xml:space="preserve"><value>Events</value></data>
+  <data name="ColumnLongest" xml:space="preserve"><value>Longest (µs)</value></data>
+  <data name="ColumnCpus" xml:space="preserve"><value>CPUs</value></data>
+  <data name="Summary" xml:space="preserve"><value>Drivers seen: {0}. Measured for {1:0.#} s. Total DPC and interrupt time: {2:0.##} ms.</value></data>
+  <data name="EventsLost" xml:space="preserve"><value>Windows dropped {0} events, so the totals are lower than real.</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>Measurement cancelled.</value></data>
+  <data name="NoData" xml:space="preserve"><value>No DPC or interrupt was recorded.</value></data>
+  <data name="Failed" xml:space="preserve"><value>The measurement failed: {0}</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Unknown address</value></data>
+  <data name="Note" xml:space="preserve"><value>Time goes to the file that contains the routine. System and framework files (ntoskrnl.exe, Wdf01000.sys, ndis.sys, storport.sys) also run work on behalf of other drivers. CPU (%) is the share of all logical processors over the measurement.</value></data>
+</root>
