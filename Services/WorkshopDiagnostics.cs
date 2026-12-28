@@ -1,6 +1,7 @@
 using System.Diagnostics.Eventing.Reader;
 using System.IO;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 
 namespace TweakHub.Services;
 
@@ -24,7 +25,8 @@ internal static class WorkshopDiagnostics
         var channel = application ? "Application" : "System";
         var disk = "(Provider[@Name='disk' or @Name='stornvme' or @Name='storahci' or @Name='Microsoft-Windows-StorPort' or @Name='Ntfs' or @Name='Microsoft-Windows-Ntfs' or @Name='iaStorAC' or @Name='iaStorVD'] and (Level=1 or Level=2 or Level=3))";
         var display = "(Provider[@Name='Display' or @Name='nvlddmkm' or @Name='amdkmdag'] and (Level=1 or Level=2 or Level=3))";
-        var hardware = "Provider[@Name='Microsoft-Windows-WHEA-Logger']";
+        // WHEA also logs informational records at start-up, which report no error.
+        var hardware = "(Provider[@Name='Microsoft-Windows-WHEA-Logger'] and (Level=1 or Level=2 or Level=3))";
         var shutdown = "(Provider[@Name='Microsoft-Windows-Kernel-Power'] and EventID=41) or (Provider[@Name='EventLog'] and EventID=6008) or (Provider[@Name='Microsoft-Windows-WER-SystemErrorReporting'] and EventID=1001)";
         var condition = application
             ? "((Provider[@Name='Application Error'] and EventID=1000) or (Provider[@Name='Application Hang'] and EventID=1002))"
@@ -58,6 +60,7 @@ internal static class WorkshopDiagnostics
                         && !name.Any(char.IsControl))
                         component = name;
                 }
+                if (category == "EventDisk") component = DiskNumber(record.Properties.FirstOrDefault()?.Value as string);
                 // Event 20 starts with the HRESULT of the failed installation.
                 if (updates && record.Properties.FirstOrDefault()?.Value is { } code and (int or uint))
                     component = $"0x{code:X8}";
@@ -70,6 +73,9 @@ internal static class WorkshopDiagnostics
         }
         return new(channel, events.ToArray(), false, false);
     }
+
+    /// <summary>"Harddisk2" from "\Device\Harddisk2\DR3": the number Windows gave the drive then, which may since be unplugged.</summary>
+    internal static string DiskNumber(string? device) => Regex.Match(device ?? string.Empty, @"^\\Device\\(Harddisk\d{1,4})\\", RegexOptions.IgnoreCase).Groups[1].Value;
 
     internal static OperationEvent[] ReadOperations(DateTimeOffset cutoff)
     {
