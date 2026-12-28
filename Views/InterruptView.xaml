@@ -82,11 +82,11 @@
                     <DataGrid x:Name="DevicesGrid" Style="{StaticResource TriageGridStyle}" MaxHeight="360" SelectionChanged="Device_SelectionChanged">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="{loc:Loc Security:ColumnName}" Binding="{Binding Name}" Width="3*"/>
-                            <DataGridTextColumn Header="{loc:Loc Devices:ColumnClass}" Binding="{Binding Class}" Width="*"/>
-                            <DataGridTextColumn Header="{loc:Loc Devices:ColumnMode}" Binding="{Binding ModeText}" Width="*"/>
-                            <DataGridTextColumn Header="{loc:Loc Devices:ColumnHardware}" Binding="{Binding HardwareText}" Width="*"/>
+                            <DataGridTextColumn Header="{loc:Loc Devices:ColumnClass}" Binding="{Binding Class}" Width="Auto"/>
+                            <DataGridTextColumn Header="{loc:Loc Devices:ColumnMode}" Binding="{Binding ModeText}" Width="Auto"/>
+                            <DataGridTextColumn Header="{loc:Loc Devices:ColumnHardware}" Binding="{Binding HardwareText}" Width="Auto"/>
                             <DataGridTextColumn Header="{loc:Loc Devices:ColumnLimit}" Binding="{Binding LimitText}" Width="Auto"/>
-                            <DataGridTextColumn Header="{loc:Loc Devices:ColumnPriority}" Binding="{Binding PriorityText}" Width="*"/>
+                            <DataGridTextColumn Header="{loc:Loc Devices:ColumnPriority}" Binding="{Binding PriorityText}" Width="Auto"/>
                             <DataGridTextColumn Header="{loc:Loc Devices:ColumnAffinity}" Binding="{Binding AffinityText}" Width="2*"/>
                         </DataGrid.Columns>
                     </DataGrid>
