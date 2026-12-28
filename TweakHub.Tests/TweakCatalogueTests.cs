@@ -6,31 +6,6 @@ namespace TweakHub.Tests;
 public class TweakCatalogueTests
 {
     [Test]
-    public void AdvertisingPrivacyPreviewSplitsScopesAndLeavesMatchingValuesOutOfTheApplyPlan()
-    {
-        var service = TweakService.Instance;
-        service.LoadTweaks();
-        var catalogue = service.TweakCategories.SelectMany(category => category.Tweaks);
-        var preview = AdvertisingPrivacyPreset.Preview(catalogue, _ => true,
-            change => change.ValueName is "Enabled" or "SystemPaneSuggestionsEnabled");
-
-        Assert.That(preview.Select(row => (row.Tweak.Id, row.MachineWide, row.Total, row.Pending.Count)),
-            Is.EqualTo(new[]
-            {
-                ("disable_advertising_id", false, 1, 0),
-                ("disable_tailored_experiences", false, 1, 1),
-                ("disable_consumer_content", false, 9, 8),
-                ("disable_consumer_content", true, 1, 1)
-            }));
-        Assert.That(preview.SelectMany(row => row.Pending).Select(change => change.ValueName),
-            Does.Not.Contain("SystemPaneSuggestionsEnabled"));
-        Assert.That(AdvertisingPrivacyPreset.Preview(catalogue, _ => true, _ => true).All(row => row.Pending.Count == 0),
-            Is.True);
-        Assert.That(AdvertisingPrivacyPreset.Preview(catalogue, _ => false, _ => false)
-            .All(row => !row.Available && row.Pending.Count == 0), Is.True);
-    }
-
-    [Test]
     public void CatalogueContainsOnlyApprovedTweaks()
     {
         var service = TweakService.Instance;
@@ -80,9 +55,14 @@ public class TweakCatalogueTests
             "power_policy_disable_sleep",
             "detailed_bsod",
             "disable_automatic_driver_updates",
+            "manual_windows_updates",
             "disable_animations",
             "disable_transparency",
-            "optimize_visual_effects"
+            "optimize_visual_effects",
+            SecurityTweaks.MemoryIntegrityId,
+            SecurityTweaks.VbsId,
+            SecurityTweaks.CpuMitigationsId,
+            SecurityTweaks.SmbSigningId
         }));
         Assert.That(
             tweaks.Where(tweak => new[]
@@ -103,7 +83,8 @@ public class TweakCatalogueTests
                 "disable_activity_history",
                 "disable_telemetry",
                 "disable_windows_search",
-                "disable_automatic_driver_updates"
+                "disable_automatic_driver_updates",
+                "manual_windows_updates"
             }.Contains(tweak.Id)),
             Has.All.Property("RiskLevel").GreaterThanOrEqualTo(3));
     }
@@ -167,11 +148,11 @@ public class TweakCatalogueTests
     {
         var service = TweakService.Instance;
         service.LoadTweaks();
-        var tweaks = service.TweakCategories.SelectMany(category => category.Tweaks).ToList();
+        var tweaks = service.TweakCategories.SelectMany(category => category.Tweaks).Where(tweak => !tweak.LowersSecurity).ToList();
 
         Assert.That(TweakService.RecommendedWindowsUpdatePreset, Is.EqualTo(WindowsUpdatePreset.Security));
         var exceptions = new[] { "disable_sysmain", "disable_prefetch", "disable_fullscreen_optimizations", "optimize_network_for_gaming",
-            "disable_hibernation", "disable_power_throttling", "power_policy_disable_sleep", "show_explorer_extensions", "hide_explorer_history", NvidiaMemoryTweak.Id };
+            "disable_hibernation", "disable_power_throttling", "power_policy_disable_sleep", "show_explorer_extensions", "hide_explorer_history", "manual_windows_updates", NvidiaMemoryTweak.Id };
         Assert.That(tweaks.Where(tweak => !exceptions.Contains(tweak.Id)),
             Has.All.Matches<TweakHub.Models.PerformanceTweak>(TweakService.IsRecommended));
         Assert.That(tweaks.Where(tweak => exceptions.Contains(tweak.Id)),

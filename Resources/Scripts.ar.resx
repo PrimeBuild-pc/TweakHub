@@ -159,6 +159,12 @@
   <data name="network_reset_CompletionNote" xml:space="preserve">
     <value>أعد تشغيل Windows قبل اختبار الاتصال.</value>
   </data>
+  <data name="network_services_repair_Name" xml:space="preserve"><value>إصلاح خدمات الشبكة المحظورة</value></data>
+  <data name="network_services_repair_Description" xml:space="preserve"><value>يمكّن خدمات شبكة Windows التي عطلتها أداة أخرى ويزيل أقفال السجل التي تمنع Windows من إدارتها. ويترك كل ما عدا ذلك كما هو.</value></data>
+  <data name="network_services_repair_Confirmation" xml:space="preserve"><value>يفحص TweakHub 16 خدمة شبكة. لكل خدمة معطلة أو محظورة يحفظ الحالة الحالية، ويزيل فقط الإدخالات التي تحظر Windows، ويعيد نوع بدء التشغيل الافتراضي. لا تتغير الخدمات التي تعمل بالفعل. يمكنك التراجع باستخدام «التراجع عن إصلاح خدمات الشبكة». أعد تشغيل Windows بعد ذلك.</value></data>
+  <data name="network_services_undo_Name" xml:space="preserve"><value>التراجع عن إصلاح خدمات الشبكة</value></data>
+  <data name="network_services_undo_Description" xml:space="preserve"><value>يعيد أنواع بدء التشغيل وأقفال السجل التي حفظها «إصلاح خدمات الشبكة المحظورة».</value></data>
+  <data name="network_services_undo_Confirmation" xml:space="preserve"><value>تعود الخدمات المحفوظة إلى ما كانت عليه قبل الإصلاح، معطلة ومحظورة. قد تتوقف الشبكة عن العمل بعد إعادة التشغيل. إذا لم يُحفظ شيء، فلن يتغير شيء.</value></data>
   <data name="windows_update_reset_Name" xml:space="preserve">
     <value>إعادة تعيين مكونات Windows Update</value>
   </data>

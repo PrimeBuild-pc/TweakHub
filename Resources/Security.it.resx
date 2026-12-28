@@ -869,6 +869,18 @@ La configurazione attuale viene salvata la prima volta per poterla ripristinare.
   <data name="StartupCategoryTasks" xml:space="preserve">
     <value>Attività pianificate</value>
   </data>
+  <data name="StartupCategoryElevatedTasks" xml:space="preserve"><value>Attività con diritti di amministratore</value></data>
+  <data name="ColumnTaskAuthor" xml:space="preserve"><value>Autore (dichiarato)</value></data>
+  <data name="TaskFactsIntro" xml:space="preserve"><value>Cosa fa questa attività. Sono fatti, non un giudizio: anche i programmi normali fanno lo stesso, quindi controlla autore e comando prima di decidere.</value></data>
+  <data name="TaskFactSystem" xml:space="preserve"><value>Viene eseguita come SYSTEM, l'account con più diritti su questo PC.</value></data>
+  <data name="TaskFactHighest" xml:space="preserve"><value>Viene eseguita con diritti di amministratore e senza richiesta di conferma.</value></data>
+  <data name="TaskFactPolicy" xml:space="preserve"><value>Avvia PowerShell dicendogli di ignorare i criteri di esecuzione degli script.</value></data>
+  <data name="TaskFactEncoded" xml:space="preserve"><value>Il comando PowerShell è codificato, quindi qui il testo non si può leggere.</value></data>
+  <data name="TaskFactWindow" xml:space="preserve"><value>Viene eseguita in una finestra nascosta.</value></data>
+  <data name="TaskFactFolder" xml:space="preserve"><value>Usa un file in una cartella dove spesso possono scrivere anche i programmi senza diritti di amministratore: {0}</value></data>
+  <data name="TaskFactHidden" xml:space="preserve"><value>Contrassegnata come nascosta: Utilità di pianificazione la elenca solo se è attiva la visualizzazione delle attività nascoste.</value></data>
+  <data name="StartupDeleteTaskConfirm" xml:space="preserve"><value>Eliminare l'attività pianificata "{0}"? Prima viene salvata la definizione completa, che si può ripristinare da Voci eliminate. Il programma o lo script che avvia resta sul disco. Se non sei sicuro, disattivala.</value></data>
+  <data name="StartupDeleteTaskPassword" xml:space="preserve"><value>Questa attività è stata salvata con la password di un account. Windows non la esporta, quindi TweakHub non può ripristinare l'attività dopo l'eliminazione. Disattivarla è la scelta sicura.</value></data>
   <data name="StartupCategoryServices" xml:space="preserve">
     <value>Servizi</value>
   </data>
@@ -1022,6 +1034,7 @@ La configurazione attuale viene salvata la prima volta per poterla ripristinare.
   <data name="DeviceGuardUnlocked" xml:space="preserve">
     <value>Attivo senza blocco UEFI</value>
   </data>
+  <data name="MemoryIntegrityOffByTweakHub" xml:space="preserve"><value>Hai disattivato tu l'integrità della memoria in TweakHub. Per riattivarla: Modifiche al registro › Riduci la sicurezza.</value></data>
   <data name="CheckStatusPassed" xml:space="preserve"><value>Superato</value></data>
   <data name="CheckStatusFailed" xml:space="preserve"><value>Da verificare</value></data>
   <data name="CheckStatusUnknown" xml:space="preserve"><value>Stato non disponibile</value></data>

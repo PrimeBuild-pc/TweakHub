@@ -159,6 +159,12 @@
   <data name="network_reset_CompletionNote" xml:space="preserve">
     <value>在测试连接之前请重启 Windows。</value>
   </data>
+  <data name="network_services_repair_Name" xml:space="preserve"><value>修复被阻止的网络服务</value></data>
+  <data name="network_services_repair_Description" xml:space="preserve"><value>启用被其他工具禁用的 Windows 网络服务，并移除阻止 Windows 管理它们的注册表锁定。其他内容保持不变。</value></data>
+  <data name="network_services_repair_Confirmation" xml:space="preserve"><value>TweakHub 会检查 16 个网络服务。对于每个被禁用或阻止的服务，它会保存当前状态，仅移除阻止 Windows 的条目，并恢复默认启动类型。已正常工作的服务不会更改。你可以通过“撤销网络服务修复”撤销。完成后请重启 Windows。</value></data>
+  <data name="network_services_undo_Name" xml:space="preserve"><value>撤销网络服务修复</value></data>
+  <data name="network_services_undo_Description" xml:space="preserve"><value>恢复由“修复被阻止的网络服务”保存的启动类型和注册表锁定。</value></data>
+  <data name="network_services_undo_Confirmation" xml:space="preserve"><value>已保存的服务将回到修复前的禁用和阻止状态。重启后网络可能无法使用。如果没有保存任何内容，则不会有任何更改。</value></data>
   <data name="windows_update_reset_Name" xml:space="preserve">
     <value>Windows 更新组件重置</value>
   </data>

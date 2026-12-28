@@ -159,6 +159,12 @@
   <data name="network_reset_CompletionNote" xml:space="preserve">
     <value>Mulai ulang Windows sebelum menguji koneksi.</value>
   </data>
+  <data name="network_services_repair_Name" xml:space="preserve"><value>Perbaiki layanan jaringan yang diblokir</value></data>
+  <data name="network_services_repair_Description" xml:space="preserve"><value>Mengaktifkan layanan jaringan Windows yang dinonaktifkan alat lain dan menghapus kunci di registry yang mencegah Windows mengelolanya. Yang lainnya dibiarkan apa adanya.</value></data>
+  <data name="network_services_repair_Confirmation" xml:space="preserve"><value>TweakHub memeriksa 16 layanan jaringan. Untuk setiap layanan yang dinonaktifkan atau diblokir, keadaan saat ini disimpan, hanya entri yang memblokir Windows yang dihapus, dan tipe startup default dikembalikan. Layanan yang sudah berfungsi tidak diubah. Anda dapat membatalkannya dengan “Batalkan perbaikan layanan jaringan”. Mulai ulang Windows setelahnya.</value></data>
+  <data name="network_services_undo_Name" xml:space="preserve"><value>Batalkan perbaikan layanan jaringan</value></data>
+  <data name="network_services_undo_Description" xml:space="preserve"><value>Mengembalikan tipe startup dan kunci registry yang disimpan oleh “Perbaiki layanan jaringan yang diblokir”.</value></data>
+  <data name="network_services_undo_Confirmation" xml:space="preserve"><value>Layanan yang disimpan kembali seperti sebelum perbaikan, dinonaktifkan dan diblokir. Jaringan mungkin berhenti berfungsi setelah mulai ulang. Jika tidak ada yang disimpan, tidak ada yang berubah.</value></data>
   <data name="windows_update_reset_Name" xml:space="preserve">
     <value>Atur Ulang Komponen Windows Update</value>
   </data>

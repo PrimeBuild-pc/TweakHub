@@ -159,6 +159,12 @@
   <data name="network_reset_CompletionNote" xml:space="preserve">
     <value>Redémarrez Windows avant de tester la connexion.</value>
   </data>
+  <data name="network_services_repair_Name" xml:space="preserve"><value>Réparer les services réseau bloqués</value></data>
+  <data name="network_services_repair_Description" xml:space="preserve"><value>Réactive les services réseau de Windows désactivés par un autre outil et supprime les blocages du Registre qui empêchent Windows de les gérer. Tout le reste est laissé tel quel.</value></data>
+  <data name="network_services_repair_Confirmation" xml:space="preserve"><value>TweakHub vérifie 16 services réseau. Pour chacun de ceux qui sont désactivés ou bloqués, il enregistre l’état actuel, supprime uniquement les entrées qui bloquent Windows et rétablit le type de démarrage par défaut. Les services qui fonctionnent déjà ne sont pas modifiés. Vous pouvez annuler avec « Annuler la réparation des services réseau ». Redémarrez ensuite Windows.</value></data>
+  <data name="network_services_undo_Name" xml:space="preserve"><value>Annuler la réparation des services réseau</value></data>
+  <data name="network_services_undo_Description" xml:space="preserve"><value>Rétablit les types de démarrage et les blocages du Registre enregistrés par « Réparer les services réseau bloqués ».</value></data>
+  <data name="network_services_undo_Confirmation" xml:space="preserve"><value>Les services enregistrés reviennent à leur état d’avant la réparation, désactivés et bloqués. Le réseau peut cesser de fonctionner après le redémarrage. Si rien n’a été enregistré, rien ne change.</value></data>
   <data name="windows_update_reset_Name" xml:space="preserve">
     <value>Réinitialisation des composants Windows Update</value>
   </data>

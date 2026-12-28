@@ -159,6 +159,12 @@
   <data name="network_reset_CompletionNote" xml:space="preserve">
     <value>הפעילו מחדש את Windows לפני בדיקת החיבור.</value>
   </data>
+  <data name="network_services_repair_Name" xml:space="preserve"><value>תיקון שירותי רשת חסומים</value></data>
+  <data name="network_services_repair_Description" xml:space="preserve"><value>מפעיל את שירותי הרשת של Windows שכלי אחר השבית ומסיר את חסימות הרישום שמונעות מ-Windows לנהל אותם. כל השאר נשאר כפי שהוא.</value></data>
+  <data name="network_services_repair_Confirmation" xml:space="preserve"><value>TweakHub בודק 16 שירותי רשת. עבור כל שירות מושבת או חסום הוא שומר את המצב הנוכחי, מסיר רק את הרשומות שחוסמות את Windows ומחזיר את סוג ההפעלה שברירת המחדל. שירותים שכבר פועלים אינם משתנים. אפשר לבטל זאת באמצעות «ביטול תיקון שירותי הרשת». לאחר מכן הפעילו מחדש את Windows.</value></data>
+  <data name="network_services_undo_Name" xml:space="preserve"><value>ביטול תיקון שירותי הרשת</value></data>
+  <data name="network_services_undo_Description" xml:space="preserve"><value>מחזיר את סוגי ההפעלה וחסימות הרישום שנשמרו על ידי «תיקון שירותי רשת חסומים».</value></data>
+  <data name="network_services_undo_Confirmation" xml:space="preserve"><value>השירותים שנשמרו חוזרים למצב שלפני התיקון, מושבתים וחסומים. הרשת עלולה להפסיק לפעול לאחר ההפעלה מחדש. אם לא נשמר דבר, דבר לא משתנה.</value></data>
   <data name="windows_update_reset_Name" xml:space="preserve">
     <value>איפוס רכיבי Windows Update</value>
   </data>

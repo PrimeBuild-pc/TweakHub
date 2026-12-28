@@ -83,6 +83,14 @@ internal sealed class WindowsUpdatePresetService
     internal static bool IsSharedToggle(string valueName) =>
         valueName is "ExcludeWUDriversInQualityUpdate" or "PreventDeviceMetadataFromNetwork";
 
+    /// <summary>For the other writers of these values: runs only while no mode is being applied or restored, and never waits.</summary>
+    internal async Task<string?> RunExclusiveAsync(Func<bool, Task<string?>> operation)
+    {
+        if (!_operation.Wait(0)) return L.Get("Tweaks:TweakOperationBusy");
+        try { return await operation(HasAnySnapshot); }
+        finally { _operation.Release(); }
+    }
+
     public async Task<PowerShellResult> ApplyAsync(WindowsUpdatePreset preset)
     {
         if (preset == WindowsUpdatePreset.Custom) throw new ArgumentOutOfRangeException(nameof(preset));

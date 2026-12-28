@@ -537,6 +537,37 @@
   <data name="CheckProcessorStateRangeExplain" xml:space="preserve">
     <value>Інструмент твіків знизив найвище значення, яке Windows дозволяє для мінімального стану процесора (зазвичай 100%). Параметр застряг на цьому значенні, редактор схем живлення не може його підняти, і твік тротлінгу ЦП може не спрацювати. Виправлення повертає обмеження Windows 100%.</value>
   </data>
+  <data name="CheckStatusReview" xml:space="preserve"><value>Відрізняється від типового значення Windows, можливо навмисно</value></data>
+  <data name="CheckSetByTweakHub" xml:space="preserve"><value>Ви вимкнули це в TweakHub (Твіки реєстру › Знизити безпеку): це ваш вибір, а не пошкодження, залишене іншою програмою. «Скасувати» відновлює попереднє значення.</value></data>
+  <data name="CheckItemSetByTweakHub" xml:space="preserve"><value>задано вами в TweakHub</value></data>
+  <data name="ChecksReviewSummary" xml:space="preserve"><value>Потребують перевірки: {0}. Можливо, їх задано навмисно.</value></data>
+  <data name="CheckItemsHint" xml:space="preserve"><value>Ви або інша програма (наприклад, ThreadPilot) могли задати ці значення навмисно. Виберіть лише ті, які треба повернути до типових значень Windows.</value></data>
+  <data name="CheckSelectFirst" xml:space="preserve"><value>Спершу виберіть принаймні один запис.</value></data>
+  <data name="RepairBitLockerNote" xml:space="preserve"><value>Це змінює параметр завантаження. Якщо BitLocker увімкнено, тримайте напоготові ключ відновлення: Windows може запитати його під час наступного перезавантаження.</value></data>
+  <data name="CheckBcdHardware" xml:space="preserve"><value>Примусові параметри завантаження процесора та PCI</value></data>
+  <data name="CheckBcdHardwareExplain" xml:space="preserve"><value>x2apicpolicy, usephysicaldestination, configaccesspolicy, usefirmwarepcisettings і xsavedisable замінюють те, що Windows визначає сама. Вони можуть завадити запуску ПК, а xsavedisable вимикає AVX, потрібний багатьом іграм.</value></data>
+  <data name="CheckBcdLimits" xml:space="preserve"><value>Процесор або пам’ять обмежено під час запуску</value></data>
+  <data name="CheckBcdLimitsExplain" xml:space="preserve"><value>numproc, truncatememory і removememory змушують Windows використовувати менше процесорів або пам’яті, ніж є в ПК. Це тестові параметри, які часто задають помилково в msconfig.</value></data>
+  <data name="CheckBcdSecurity" xml:space="preserve"><value>Захист під час завантаження вимкнено</value></data>
+  <data name="CheckBcdSecurityExplain" xml:space="preserve"><value>nointegritychecks пропускає перевірку підписів драйверів, disableelamdrivers пропускає антивірусний драйвер раннього запуску, а nx AlwaysOff вимикає запобігання виконанню даних. Жоден із цих параметрів не пришвидшує ПК.</value></data>
+  <data name="CheckBcdHypervisor" xml:space="preserve"><value>Гіпервізор Windows вимкнено</value></data>
+  <data name="CheckBcdHypervisorExplain" xml:space="preserve"><value>Коли hypervisorlaunchtype має значення off, не працюють цілісність пам’яті, WSL 2, пісочниця Windows і Hyper-V. Дехто обирає це заради інших програм віртуальних машин; поверніть значення, якщо ці функції вам потрібні.</value></data>
+  <data name="CheckSystemMitigations" xml:space="preserve"><value>Захист від експлойтів вимкнено для всієї системи</value></data>
+  <data name="CheckSystemMitigationsExplain" xml:space="preserve"><value>Захист потоку керування (Control Flow Guard), випадкове розміщення пам’яті (ASLR), перевірки купи або SEHOP вимкнено для всіх програм. Через це вразливість у будь-якому застосунку легше використати.</value></data>
+  <data name="CheckDpcSettings" xml:space="preserve"><value>Черга роботи драйверів і сторожовий контроль</value></data>
+  <data name="CheckDpcSettingsExplain" xml:space="preserve"><value>Ці значення змінюють, коли Windows виконує відкладену роботу драйверів (DPC) і коли зупиняє завислий драйвер. У чистій Windows їх не задано; без контролю несправний драйвер підвішує ПК і не залишає звіту про помилку.</value></data>
+  <data name="CheckGpuTimeout" xml:space="preserve"><value>Відновлення графічного драйвера</value></data>
+  <data name="CheckGpuTimeoutExplain" xml:space="preserve"><value>TdrLevel не дає Windows перезапустити графічний драйвер, який перестав відповідати, тож коротке зависання стає застиглим екраном або збоєм. Microsoft описує цей параметр лише для тестування драйверів.</value></data>
+  <data name="CheckNvmeDriver" xml:space="preserve"><value>Примусові черги NVMe</value></data>
+  <data name="CheckNvmeDriverExplain" xml:space="preserve"><value>Кількість і глибину черг та групування переривань зазвичай узгоджують між Windows і кожним SSD. Фіксовані значення можуть перевищувати можливості накопичувача й спричиняти повільний доступ або помилки сховища.</value></data>
+  <data name="CheckModernStandby" xml:space="preserve"><value>Modern Standby вимкнено</value></data>
+  <data name="CheckModernStandbyExplain" xml:space="preserve"><value>PlatformAoAcOverride вимикає Modern Standby. На ноутбуці без старого режиму сну S3 не лишається жодного режиму сну; на інших це поширений особистий вибір.</value></data>
+  <data name="CheckProgramPriority" xml:space="preserve"><value>Фіксований пріоритет для окремих програм</value></data>
+  <data name="CheckProgramPriorityExplain" xml:space="preserve"><value>Windows застосовує цей пріоритет під час кожного запуску програми, навіть після видалення інструмента, який його задав. Низький пріоритет може спричиняти ривки в застосунку, високий — забирати час у звуку та введення.</value></data>
+  <data name="CheckProgramCfg" xml:space="preserve"><value>Захист потоку керування вимкнено для окремих програм</value></data>
+  <data name="CheckProgramCfgExplain" xml:space="preserve"><value>Захист потоку керування (Control Flow Guard) ускладнює використання помилок пам’яті. Деякі оптимізатори мовчки вимикають його для довгих списків ігор, браузерів та утиліт.</value></data>
+  <data name="CheckQosPolicies" xml:space="preserve"><value>Позначки та обмеження мережевого трафіку (QoS)</value></data>
+  <data name="CheckQosPoliciesExplain" xml:space="preserve"><value>Ці політики позначають (DSCP) або обмежують трафік програми. Домашні маршрутизатори та провайдери зазвичай ігнорують позначки, а забуте обмеження сповільнює завантаження. На робочому ПК їх могла задати ваша компанія.</value></data>
   <data name="ScriptsTitle" xml:space="preserve">
     <value>Скрипти Маріуса Геєра</value>
   </data>
@@ -653,6 +684,9 @@ SHA-256: {3}
   </data>
   <data name="LinkOkChipset" xml:space="preserve">
     <value>Працює на всіх лініях і на повній швидкості. Проходить через чипсет, який ділить одну лінію до ЦП з USB, SATA та іншими пристроями на ньому.</value>
+  </data>
+  <data name="LinkLaptopLanes" xml:space="preserve">
+    <value>Працює на x{0} з x{1}. У ноутбуці кількість ліній роз'єму цієї плати визначає виробник: змінювати нічого не потрібно.</value>
   </data>
   <data name="LinkLanesMissing" xml:space="preserve">
     <value>Працює на x{0} замість x{1}. Зазвичай слот вужчий або сусідній M.2 чи слот ділить його лінії: перевірте таблицю розподілу ліній у посібнику материнської плати або переставте пристрій у слот повної ширини.</value>
@@ -1040,6 +1074,7 @@ SHA-256: {3}
   <data name="CautionRemoteSession" xml:space="preserve"><value>Ви в сеансі віддаленого робочого стола: вимкнення може його обірвати.</value></data>
   <data name="CautionNicBound" xml:space="preserve"><value>Цю карту використовує віртуальний комутатор чи міст (Hyper-V, віртуальні машини).</value></data>
   <data name="CautionCable" xml:space="preserve"><value>Кабель, підключений пізніше, не працюватиме, доки ви знову не ввімкнете карту.</value></data>
+  <data name="CautionWireless" xml:space="preserve"><value>Wi-Fi або мобільний інтернет через цей пристрій не працюватиме, доки ви знову його не ввімкнете.</value></data>
   <data name="PlanExcludedAudioDefault" xml:space="preserve"><value>Цей аудіопристрій використовується як типовий у Windows. Щоб його можна було вибрати, змініть типовий у параметрах звуку Windows.</value></data>
   <data name="OpenSoundSettings" xml:space="preserve"><value>Відкрити параметри звуку Windows</value></data>
   <data name="SoundEnhancementsHint" xml:space="preserve"><value>Щоб вимкнути покращення звуку там, де вони є, виберіть свій вихід або мікрофон у параметрах звуку Windows. Це може вплинути на придушення відлуння та шуму.</value></data>

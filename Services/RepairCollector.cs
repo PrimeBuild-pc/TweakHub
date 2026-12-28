@@ -40,7 +40,7 @@ internal static class RepairCollector
                 RepairCheck.AppCrashes => [Application()],
                 RepairCheck.UpdateHistory => [Updates()],
                 RepairCheck.Disks => [Disks(), System()],
-                RepairCheck.Devices => [Devices()],
+                RepairCheck.Devices or RepairCheck.NetworkAdapters => [Devices()],
                 RepairCheck.NetworkLink or RepairCheck.NetworkDns => [Network()],
                 _ => []
             };
@@ -57,12 +57,13 @@ internal static class RepairCollector
             Application = Has(RepairCheck.AppCrashes) ? await Application() : null,
             Updates = Has(RepairCheck.UpdateHistory) ? await Updates() : null,
             Disks = Has(RepairCheck.Disks) ? await Disks() : null,
-            Devices = Has(RepairCheck.Devices) ? await Devices() : null,
+            Devices = Has(RepairCheck.Devices, RepairCheck.NetworkAdapters) ? await Devices() : null,
             Network = Has(RepairCheck.NetworkLink, RepairCheck.NetworkDns) ? await Network() : null,
             Memory = PoolDiagnostics.Read().Counters,
             PendingRestart = Read(ReadPendingRestart),
             SystemDrive = Read(ReadSystemDrive),
             DisabledServices = Read(ReadDisabledServices),
+            NetworkServices = Has(RepairCheck.NetworkServices) ? Read(NetworkServices.Read) : null,
             Dumps = Has(RepairCheck.BlueScreens) ? Read(CountDumps) : null
         };
     }
