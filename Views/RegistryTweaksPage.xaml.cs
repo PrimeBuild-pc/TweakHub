@@ -842,7 +842,7 @@ namespace TweakHub.Views
             try
             {
                 // The preset first, as in RestoreAllTweaksAsync: single tweaks may share its values.
-                if (updatePreset)
+                if (updatePreset && _windowsUpdatePresets.HasBackup) // not when "Restore all" got there first
                 {
                     var result = await _windowsUpdatePresets.RestoreAsync();
                     if (result.Success) restored++;

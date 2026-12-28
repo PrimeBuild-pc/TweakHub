@@ -150,7 +150,7 @@ public partial class DeviceListView : UserControl
                 await AppDialog.ShowErrorAsync(Window.GetWindow(this), L.Get("Devices:ToggleFailedTitle"), result.Error.Trim());
             else OfferDisableAgain(disabled);
         }
-        catch (Exception ex) when (ex is InvalidOperationException or System.IO.IOException or UnauthorizedAccessException)
+        catch (Exception ex) when (ex is InvalidOperationException or System.Text.Json.JsonException or System.IO.IOException or UnauthorizedAccessException)
         {
             await AppDialog.ShowErrorAsync(Window.GetWindow(this), L.Get("Devices:ToggleFailedTitle"), ex.Message);
         }

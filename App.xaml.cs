@@ -138,6 +138,8 @@ public partial class App : Application
     protected override void OnExit(ExitEventArgs e)
     {
         _exiting = true;
+        // A copy started while this one closes must take over, not find it and leave.
+        _instance?.Dispose();
         try
         {
             SystemEvents.UserPreferenceChanged -= SystemEvents_UserPreferenceChanged;
@@ -152,7 +154,6 @@ public partial class App : Application
         try { base.OnExit(e); }
         finally
         {
-            _instance?.Dispose();
             _dataLock?.Dispose();
         }
     }
