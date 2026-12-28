@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Latence des pilotes (DPC/ISR)</value></data>
+  <data name="Description" xml:space="preserve"><value>Mesure le temps processeur que chaque pilote passe dans les appels de procédure différés (DPC) et les routines d’interruption (ISR). Lancez le jeu ou la charge qui vous intéresse, puis mesurez. Rien n’est modifié sur le système.</value></data>
+  <data name="Duration" xml:space="preserve"><value>Durée</value></data>
+  <data name="Seconds" xml:space="preserve"><value>{0} s</value></data>
+  <data name="Measure" xml:space="preserve"><value>Mesurer</value></data>
+  <data name="Measuring" xml:space="preserve"><value>Mesure en cours pendant {0} s. Continuez à utiliser le PC normalement.</value></data>
+  <data name="NeedsAdmin" xml:space="preserve"><value>La trace du noyau nécessite les droits d’administrateur.</value></data>
+  <data name="NeedsAdminAccount" xml:space="preserve"><value>La trace du noyau nécessite les droits d’administrateur. Connectez-vous avec un compte administrateur pour l’utiliser.</value></data>
+  <data name="RestartAsAdmin" xml:space="preserve"><value>Redémarrer en tant qu’administrateur</value></data>
+  <data name="ColumnDriver" xml:space="preserve"><value>Pilote</value></data>
+  <data name="ColumnProduct" xml:space="preserve"><value>Produit et société</value></data>
+  <data name="ColumnTotal" xml:space="preserve"><value>Total (ms)</value></data>
+  <data name="ColumnShare" xml:space="preserve"><value>Processeur (%)</value></data>
+  <data name="ColumnEvents" xml:space="preserve"><value>Événements</value></data>
+  <data name="ColumnLongest" xml:space="preserve"><value>La plus longue (µs)</value></data>
+  <data name="ColumnCpus" xml:space="preserve"><value>Processeurs</value></data>
+  <data name="Summary" xml:space="preserve"><value>Pilotes détectés : {0}. Mesure de {1:0.#} s. Temps total de DPC et d’interruptions : {2:0.##} ms.</value></data>
+  <data name="EventsLost" xml:space="preserve"><value>Windows a perdu {0} événements ; les totaux sont donc inférieurs à la réalité.</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>Mesure annulée.</value></data>
+  <data name="NoData" xml:space="preserve"><value>Aucune DPC ni interruption n’a été enregistrée.</value></data>
+  <data name="Failed" xml:space="preserve"><value>La mesure a échoué : {0}</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Adresse inconnue</value></data>
+  <data name="Note" xml:space="preserve"><value>Le temps est attribué au fichier qui contient la routine. Les fichiers système et d’infrastructure (ntoskrnl.exe, Wdf01000.sys, ndis.sys, storport.sys) travaillent aussi pour d’autres pilotes. Processeur (%) est la part de l’ensemble des processeurs logiques pendant la mesure.</value></data>
+</root>

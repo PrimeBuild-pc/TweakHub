@@ -159,6 +159,12 @@
   <data name="network_reset_CompletionNote" xml:space="preserve">
     <value>Redémarrez Windows avant de tester la connexion.</value>
   </data>
+  <data name="network_services_repair_Name" xml:space="preserve"><value>Réparer les services réseau bloqués</value></data>
+  <data name="network_services_repair_Description" xml:space="preserve"><value>Réactive les services réseau de Windows désactivés par un autre outil et supprime les blocages du Registre qui empêchent Windows de les gérer. Tout le reste est laissé tel quel.</value></data>
+  <data name="network_services_repair_Confirmation" xml:space="preserve"><value>TweakHub vérifie 16 services réseau. Pour chacun de ceux qui sont désactivés ou bloqués, il enregistre l’état actuel, supprime uniquement les entrées qui bloquent Windows et rétablit le type de démarrage par défaut. Les services qui fonctionnent déjà ne sont pas modifiés. Vous pouvez annuler avec « Annuler la réparation des services réseau ». Redémarrez ensuite Windows.</value></data>
+  <data name="network_services_undo_Name" xml:space="preserve"><value>Annuler la réparation des services réseau</value></data>
+  <data name="network_services_undo_Description" xml:space="preserve"><value>Rétablit les types de démarrage et les blocages du Registre enregistrés par « Réparer les services réseau bloqués ».</value></data>
+  <data name="network_services_undo_Confirmation" xml:space="preserve"><value>Les services enregistrés reviennent à leur état d’avant la réparation, désactivés et bloqués. Le réseau peut cesser de fonctionner après le redémarrage. Si rien n’a été enregistré, rien ne change.</value></data>
   <data name="windows_update_reset_Name" xml:space="preserve">
     <value>Réinitialisation des composants Windows Update</value>
   </data>
@@ -770,7 +776,6 @@ Journal : {2}</value>
   <data name="PlaybookAlreadyRunning" xml:space="preserve"><value>Un playbook est déjà en cours d’exécution.</value></data>
   <data name="PlaybookStepsCompleted" xml:space="preserve"><value>Étapes terminées : {0} sur {1}.</value></data>
   <data name="PlaybookLogError" xml:space="preserve"><value>Impossible d’enregistrer le journal du playbook : {0}</value></data>
-  <data name="PlaybookRestorePointPrompt" xml:space="preserve"><value>Créer un point de restauration Windows avant la première étape du playbook ?</value></data>
   <data name="PlaybookSkipRestorePoint" xml:space="preserve"><value>Continuer sans point de restauration</value></data>
   <data name="PlaybookPreviewChange" xml:space="preserve"><value>Changement détecté</value></data>
   <data name="PlaybookDnsTarget" xml:space="preserve"><value>Cartes réseau disponibles</value></data>
@@ -798,4 +803,7 @@ Journal : {2}</value>
   <data name="PlaybookWingetSearchAdd" xml:space="preserve"><value>Ajouter au playbook</value></data>
   <data name="PlaybookWingetSearchPublisher" xml:space="preserve"><value>Éditeur : {0}</value></data>
   <data name="PlaybookWingetSearchSource" xml:space="preserve"><value>Source : {0}</value></data>
+  <data name="PlaybookRestorePointOption" xml:space="preserve">
+    <value>Créer d’abord un point de restauration Windows (recommandé)</value>
+  </data>
 </root>

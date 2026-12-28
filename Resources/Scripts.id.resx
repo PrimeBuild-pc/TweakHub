@@ -159,6 +159,12 @@
   <data name="network_reset_CompletionNote" xml:space="preserve">
     <value>Mulai ulang Windows sebelum menguji koneksi.</value>
   </data>
+  <data name="network_services_repair_Name" xml:space="preserve"><value>Perbaiki layanan jaringan yang diblokir</value></data>
+  <data name="network_services_repair_Description" xml:space="preserve"><value>Mengaktifkan layanan jaringan Windows yang dinonaktifkan alat lain dan menghapus kunci di registry yang mencegah Windows mengelolanya. Yang lainnya dibiarkan apa adanya.</value></data>
+  <data name="network_services_repair_Confirmation" xml:space="preserve"><value>TweakHub memeriksa 16 layanan jaringan. Untuk setiap layanan yang dinonaktifkan atau diblokir, keadaan saat ini disimpan, hanya entri yang memblokir Windows yang dihapus, dan tipe startup default dikembalikan. Layanan yang sudah berfungsi tidak diubah. Anda dapat membatalkannya dengan “Batalkan perbaikan layanan jaringan”. Mulai ulang Windows setelahnya.</value></data>
+  <data name="network_services_undo_Name" xml:space="preserve"><value>Batalkan perbaikan layanan jaringan</value></data>
+  <data name="network_services_undo_Description" xml:space="preserve"><value>Mengembalikan tipe startup dan kunci registry yang disimpan oleh “Perbaiki layanan jaringan yang diblokir”.</value></data>
+  <data name="network_services_undo_Confirmation" xml:space="preserve"><value>Layanan yang disimpan kembali seperti sebelum perbaikan, dinonaktifkan dan diblokir. Jaringan mungkin berhenti berfungsi setelah mulai ulang. Jika tidak ada yang disimpan, tidak ada yang berubah.</value></data>
   <data name="windows_update_reset_Name" xml:space="preserve">
     <value>Atur Ulang Komponen Windows Update</value>
   </data>
@@ -770,7 +776,6 @@ Log: {2}</value>
   <data name="PlaybookAlreadyRunning" xml:space="preserve"><value>Playbook sudah berjalan.</value></data>
   <data name="PlaybookStepsCompleted" xml:space="preserve"><value>Langkah selesai: {0} dari {1}.</value></data>
   <data name="PlaybookLogError" xml:space="preserve"><value>Tidak dapat menyimpan log playbook: {0}</value></data>
-  <data name="PlaybookRestorePointPrompt" xml:space="preserve"><value>Buat titik pemulihan Windows sebelum langkah playbook pertama?</value></data>
   <data name="PlaybookSkipRestorePoint" xml:space="preserve"><value>Lanjutkan tanpa titik pemulihan</value></data>
   <data name="PlaybookPreviewChange" xml:space="preserve"><value>Perubahan terdeteksi</value></data>
   <data name="PlaybookDnsTarget" xml:space="preserve"><value>Adapter jaringan yang tersedia</value></data>
@@ -798,4 +803,7 @@ Log: {2}</value>
   <data name="PlaybookWingetSearchAdd" xml:space="preserve"><value>Tambahkan ke playbook</value></data>
   <data name="PlaybookWingetSearchPublisher" xml:space="preserve"><value>Penerbit: {0}</value></data>
   <data name="PlaybookWingetSearchSource" xml:space="preserve"><value>Sumber: {0}</value></data>
+  <data name="PlaybookRestorePointOption" xml:space="preserve">
+    <value>Buat titik pemulihan Windows terlebih dahulu (disarankan)</value>
+  </data>
 </root>

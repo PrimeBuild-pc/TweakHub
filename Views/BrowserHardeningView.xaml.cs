@@ -333,11 +333,20 @@ public partial class BrowserHardeningView : UserControl
     private async void RestoreAll_Click(object sender, RoutedEventArgs e) =>
         await ChangeAsync(L.Get("Security:BrowserRestoreAll"), _settings.Where(row => row.Managed).Select(row => row.Setting).ToList(), on: null);
 
+    /// <summary>
+    /// Turning on safe settings that TweakHub has not changed yet: restoring them puts back exactly what is there now.
+    /// Installing extensions, or a setting that can break pages, still asks first.
+    /// </summary>
+    internal static bool CanUndoExactly(bool? on, IEnumerable<BrowserSettingRow> rows, int installs) =>
+        on == true && installs == 0 && rows.All(row => !row.Managed && row.Setting.Risk <= 2);
+
     /// <param name="on">true turns on, false turns off, null restores what was there before TweakHub.</param>
+    /// <param name="undoing">Undo was clicked right after the change: nothing to ask.</param>
     private async Task ChangeAsync(string title, IReadOnlyCollection<BrowserSetting> settings, bool? on,
-        IReadOnlyCollection<BrowserExtensionRow>? extensions = null)
+        IReadOnlyCollection<BrowserExtensionRow>? extensions = null, bool undoing = false)
     {
         var owner = Window.GetWindow(this);
+        Undo.Hide();
         try
         {
             extensions ??= [];
@@ -362,7 +371,8 @@ public partial class BrowserHardeningView : UserControl
                 })).Concat(installs.Select(change => change.ToRegCommand())));
             var names = string.Join("\n", settings.Select(setting => "• " + L.Get($"Security:BrowserSetting_{setting.Id}"))
                 .Concat(extensions.Select(row => $"• {row.Name} ({row.Browser.Name})")));
-            if (!await AppDialog.ConfirmAsync(owner, title,
+            var undoable = CanUndoExactly(on, _settings.Where(row => settings.Contains(row.Setting)), installs.Count);
+            if (!undoable && !undoing && !await AppDialog.ConfirmAsync(owner, title,
                     L.Format(on is null ? "Security:BrowserSettingRestoreConfirm" : "Security:BrowserSettingApplyConfirm", names, preview),
                     L.Get(on is null ? "Devices:RestoreOriginal" : "Tweaks:Apply"), L.Get("UI:Cancel"))) return;
             ContentPanel.IsEnabled = false;
@@ -370,7 +380,11 @@ public partial class BrowserHardeningView : UserControl
                 ? await BrowserSettingsService.RestoreAsync(settings)
                 : await BrowserSettingsService.SetAsync(settings, on.Value, _installed.Keys.ToList(), installs);
             if (!done) await AppDialog.ShowErrorAsync(owner, L.Get("Devices:ApplyFailedTitle"), L.Get("Security:BrowserActionFailed"));
-            else foreach (var row in extensions) BrowserSettingsService.MarkChanged(BrowserSettingsService.IdOf(row.Browser));
+            else
+            {
+                foreach (var row in extensions) BrowserSettingsService.MarkChanged(BrowserSettingsService.IdOf(row.Browser));
+                if (undoable) Undo.Show($"{title}: {L.Get("UI:Applied")}", () => ChangeAsync(title, settings, on: null, undoing: true));
+            }
         }
         catch (Exception ex) { await AppDialog.ShowErrorAsync(owner, L.Get("Devices:ApplyFailedTitle"), ex.Message); }
         finally { await RefreshAsync(); }

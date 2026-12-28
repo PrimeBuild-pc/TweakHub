@@ -531,4 +531,25 @@
   <data name="SplashNetworkDetail" xml:space="preserve">
     <value>· найдено: {0}</value>
   </data>
+  <data name="AdministratorRights" xml:space="preserve">
+    <value>Права администратора</value>
+  </data>
+  <data name="LaunchWithoutUac" xml:space="preserve">
+    <value>Открывать без запроса UAC</value>
+  </data>
+  <data name="LaunchWithoutUacDescription" xml:space="preserve">
+    <value>TweakHub сразу открывается от имени администратора с помощью запланированной задачи, изменить которую могут только администраторы. Любая запущенная вами программа тоже сможет так открыть TweakHub, но не сможет управлять его окном.</value>
+  </data>
+  <data name="LaunchWithoutUacUnprotected" xml:space="preserve">
+    <value>Доступно только для копии, установленной в Program Files: копию в другой папке может подменить любая программа.</value>
+  </data>
+  <data name="LaunchWithoutUacNeedsAdministrator" xml:space="preserve">
+    <value>Чтобы изменить этот параметр, откройте TweakHub от имени администратора.</value>
+  </data>
+  <data name="LaunchWithoutUacFailed" xml:space="preserve">
+    <value>Параметр не изменён: {0}</value>
+  </data>
+  <data name="Dismiss" xml:space="preserve">
+    <value>Скрыть</value>
+  </data>
 </root>

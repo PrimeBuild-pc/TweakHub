@@ -151,6 +151,27 @@ public class RegistryServiceTests
         }
     }
 
+    // Composite tweaks have no path of their own; the toolbar backup used to fail on the first one.
+    [Test]
+    public void BackupOfTheWholeCatalogueSkipsTweaksWithoutAPathOfTheirOwn()
+    {
+        var dataPath = Path.Combine(Path.GetTempPath(), $"TweakHubTests-{Guid.NewGuid():N}");
+        try
+        {
+            TweakService.Instance.LoadTweaks();
+            var service = new RegistryService(dataPath);
+            service.Initialize();
+
+            var count = service.CreateBackup(TweakService.Instance.TweakCategories.SelectMany(category => category.Tweaks));
+
+            Assert.That(count, Is.Positive);
+        }
+        finally
+        {
+            if (Directory.Exists(dataPath)) Directory.Delete(dataPath, true);
+        }
+    }
+
     // HKCU\ and HKEY_CURRENT_USER\ are one value: two backups would remember two different originals.
     // Restoring values that never changed (UAC declined on apply) must succeed and clear the backups.
     [Test]

@@ -204,6 +204,11 @@
   <data name="MsiNotSupported" xml:space="preserve">
     <value>لا يعلن برنامج تشغيل هذا الجهاز دعمه لـ MSI.</value>
   </data>
+  <data name="ColumnHardware" xml:space="preserve"><value>يدعمه العتاد</value></data>
+  <data name="MsiHardwareMaximum" xml:space="preserve"><value>{0} (حتى {1})</value></data>
+  <data name="MsiBlockedStorage" xml:space="preserve"><value>تبقى وحدات تحكم التخزين كما ضبطها Windows: فالقيمة الخاطئة هنا قد تمنع الكمبيوتر من بدء التشغيل.</value></data>
+  <data name="MsiBlockedHardware" xml:space="preserve"><value>لا يدعم عتاد هذا الجهاز MSI، لذا قد يؤدي تشغيله إلى توقف الجهاز عن العمل.</value></data>
+  <data name="MsiBlockedDriver" xml:space="preserve"><value>يوقف برنامج تشغيل هذا الجهاز MSI، لذا لا يفرضه TweakHub.</value></data>
   <data name="AffinityHint" xml:space="preserve">
     <value>حدد المعالجات التي يمكنها معالجة مقاطعات هذا الجهاز. اترك الكل غير محدد للإبقاء على الإعداد الحالي؛ استخدم "استعادة الأصلي" للعودة إلى التلقائي.</value>
   </data>
@@ -573,6 +578,37 @@
   <data name="CheckProcessorStateRangeExplain" xml:space="preserve">
     <value>خفضت أداة تعديل أعلى قيمة يسمح بها Windows للحد الأدنى لحالة المعالج (عادةً 100%). يبقى الإعداد عالقًا عند تلك القيمة، ولا يستطيع محرر خطة الطاقة رفعه، وقد يفشل تعديل خنق المعالج. يعيد الإصلاح حد Windows البالغ 100%.</value>
   </data>
+  <data name="CheckStatusReview" xml:space="preserve"><value>ليس الإعداد الافتراضي لـ Windows، وربما عن قصد</value></data>
+  <data name="CheckSetByTweakHub" xml:space="preserve"><value>أوقفت هذا بنفسك في TweakHub (تعديلات السجل › تقليل الأمان)، فهو اختيارك وليس ضررًا تركته أداة أخرى. يستعيد «تراجع» القيمة السابقة.</value></data>
+  <data name="CheckItemSetByTweakHub" xml:space="preserve"><value>ضبطته أنت في TweakHub</value></data>
+  <data name="ChecksReviewSummary" xml:space="preserve"><value>{0} للمراجعة: ربما ضُبطت عن قصد.</value></data>
+  <data name="CheckItemsHint" xml:space="preserve"><value>ربما ضبطت أنت أو برنامج آخر (مثل ThreadPilot) هذه القيم عن قصد. حدّد فقط ما تريد إعادته إلى إعداد Windows الافتراضي.</value></data>
+  <data name="CheckSelectFirst" xml:space="preserve"><value>حدّد إدخالًا واحدًا على الأقل أولًا.</value></data>
+  <data name="RepairBitLockerNote" xml:space="preserve"><value>يغيّر هذا خيار إقلاع. إذا كان BitLocker مفعّلًا، فاحتفظ بمفتاح الاسترداد في متناول يدك: قد يطلبه Windows عند إعادة التشغيل التالية.</value></data>
+  <data name="CheckBcdHardware" xml:space="preserve"><value>خيارات إقلاع مفروضة للمعالج وPCI</value></data>
+  <data name="CheckBcdHardwareExplain" xml:space="preserve"><value>تتجاوز x2apicpolicy وusephysicaldestination وconfigaccesspolicy وusefirmwarepcisettings وxsavedisable ما يكتشفه Windows بنفسه. قد تمنع الكمبيوتر من بدء التشغيل، ويوقف xsavedisable تعليمات AVX التي تحتاجها ألعاب كثيرة.</value></data>
+  <data name="CheckBcdLimits" xml:space="preserve"><value>المعالج أو الذاكرة مقيّدان عند بدء التشغيل</value></data>
+  <data name="CheckBcdLimitsExplain" xml:space="preserve"><value>تجعل numproc وtruncatememory وremovememory نظام Windows يستخدم معالجات أو ذاكرة أقل مما في الكمبيوتر. إنها خيارات اختبار تُضبط غالبًا بالخطأ في msconfig.</value></data>
+  <data name="CheckBcdSecurity" xml:space="preserve"><value>حمايات الإقلاع متوقفة</value></data>
+  <data name="CheckBcdSecurityExplain" xml:space="preserve"><value>يتخطى nointegritychecks التحقق من تواقيع برامج التشغيل، ويتخطى disableelamdrivers برنامج مكافحة الفيروسات المبكر، ويوقف nx AlwaysOff منع تنفيذ البيانات. ولا يجعل أي منها الكمبيوتر أسرع.</value></data>
+  <data name="CheckBcdHypervisor" xml:space="preserve"><value>مشرف Windows الظاهري متوقف</value></data>
+  <data name="CheckBcdHypervisorExplain" xml:space="preserve"><value>عند ضبط hypervisorlaunchtype على off، لا يمكن تشغيل تكامل الذاكرة وWSL 2 وبيئة اختبار Windows المعزولة وHyper-V. يختار البعض ذلك من أجل برامج أجهزة ظاهرية أخرى؛ أعده إذا كنت تحتاج إلى هذه الميزات.</value></data>
+  <data name="CheckSystemMitigations" xml:space="preserve"><value>الحماية من الاستغلال متوقفة على مستوى النظام كله</value></data>
+  <data name="CheckSystemMitigationsExplain" xml:space="preserve"><value>حماية تدفق التحكم (Control Flow Guard) أو عشوائية الذاكرة (ASLR) أو فحوص الكومة أو SEHOP متوقفة لكل البرامج. وهذا يسهّل استغلال أي ثغرة في أي تطبيق.</value></data>
+  <data name="CheckDpcSettings" xml:space="preserve"><value>قائمة انتظار عمل برامج التشغيل والمراقبة</value></data>
+  <data name="CheckDpcSettingsExplain" xml:space="preserve"><value>تغيّر هذه القيم متى ينفّذ Windows العمل المؤجل لبرامج التشغيل (DPC) ومتى يوقف برنامج تشغيل عالقًا. لا يعرّفها Windows النظيف؛ ومن دون المراقبة يجمّد برنامج التشغيل المعيب الكمبيوتر ولا يترك تقرير خطأ.</value></data>
+  <data name="CheckGpuTimeout" xml:space="preserve"><value>استرداد برنامج تشغيل الرسومات</value></data>
+  <data name="CheckGpuTimeoutExplain" xml:space="preserve"><value>يمنع TdrLevel نظام Windows من إعادة تشغيل برنامج تشغيل رسومات توقف عن الاستجابة، فيتحول التوقف القصير إلى شاشة متجمدة أو تعطل. توثّقه Microsoft لاختبار برامج التشغيل فقط.</value></data>
+  <data name="CheckNvmeDriver" xml:space="preserve"><value>قوائم انتظار NVMe مفروضة</value></data>
+  <data name="CheckNvmeDriverExplain" xml:space="preserve"><value>يُتفق عادةً على عدد قوائم الانتظار وعمقها وتجميع المقاطعات بين Windows وكل SSD. قد تتجاوز القيم الثابتة ما يدعمه محرك الأقراص وتسبب بطء الوصول أو أخطاء التخزين.</value></data>
+  <data name="CheckModernStandby" xml:space="preserve"><value>Modern Standby متوقف</value></data>
+  <data name="CheckModernStandbyExplain" xml:space="preserve"><value>يوقف PlatformAoAcOverride ميزة Modern Standby. على الكمبيوتر المحمول الذي يفتقر إلى وضع السكون S3 الأقدم لا يبقى أي وضع سكون؛ وعلى غيره يُعد خيارًا شخصيًا شائعًا.</value></data>
+  <data name="CheckProgramPriority" xml:space="preserve"><value>أولوية ثابتة لبرامج محددة</value></data>
+  <data name="CheckProgramPriorityExplain" xml:space="preserve"><value>يطبّق Windows هذه الأولوية في كل مرة يبدأ فيها البرنامج، حتى بعد زوال الأداة التي ضبطتها. قد تسبب الأولوية المنخفضة تقطّعًا في التطبيق؛ وقد تسلب العالية وقتًا من الصوت والإدخال.</value></data>
+  <data name="CheckProgramCfg" xml:space="preserve"><value>حماية تدفق التحكم متوقفة لبرامج محددة</value></data>
+  <data name="CheckProgramCfgExplain" xml:space="preserve"><value>تصعّب حماية تدفق التحكم (Control Flow Guard) استغلال أخطاء الذاكرة. توقفها بعض أدوات التحسين دون إعلام لقوائم طويلة من الألعاب والمتصفحات والأدوات.</value></data>
+  <data name="CheckQosPolicies" xml:space="preserve"><value>علامات وحدود حركة مرور الشبكة (QoS)</value></data>
+  <data name="CheckQosPoliciesExplain" xml:space="preserve"><value>تضع هذه النُّهج علامات (DSCP) على حركة مرور برنامج أو تحدّها. تتجاهل أجهزة التوجيه المنزلية ومزودو الخدمة العلامات عادةً، والحد المنسي يبطئ التنزيلات. على كمبيوتر العمل قد تكون من شركتك.</value></data>
   <data name="ScriptsTitle" xml:space="preserve">
     <value>سكربتات Marius Heier</value>
   </data>
@@ -689,6 +725,9 @@ SHA-256: {3}
   </data>
   <data name="LinkOkChipset" xml:space="preserve">
     <value>يعمل بكل المسارات وبالسرعة الكاملة. يمر عبر مجموعة الشرائح التي تشترك في رابط واحد إلى المعالج مع USB وSATA والأجهزة الأخرى عليها.</value>
+  </data>
+  <data name="LinkLaptopLanes" xml:space="preserve">
+    <value>يعمل بمعدل x{0} من x{1}. في الحاسوب المحمول تحدد الشركة المصنّعة عدد المسارات في موصل هذه البطاقة: لا يوجد ما يجب تغييره.</value>
   </data>
   <data name="LinkLanesMissing" xml:space="preserve">
     <value>يعمل بـ x{0} بدلًا من x{1}. عادةً تكون الفتحة أضيق أو تشترك معها في المسارات فتحة M.2 أو فتحة قريبة: راجع جدول مشاركة المسارات في دليل اللوحة الأم، أو انقل الجهاز إلى فتحة كاملة العرض.</value>
@@ -1069,7 +1108,6 @@ SHA-256: {3}
   <data name="PresetHint" xml:space="preserve"><value>يوصي "قياسي" بالأجهزة غير المستخدمة بوضوح فقط. ويوصي "الألعاب" أيضًا ببطاقات الشبكة دون كابل ووظائف الصوت التي لا تستخدمها.</value></data>
   <data name="UndoLast" xml:space="preserve"><value>التراجع عن آخر تعطيل</value></data>
   <data name="UndoLastHint" xml:space="preserve"><value>يعيد تشغيل ما أوقفه آخر تنفيذ لـ "تعطيل غير المستخدَمة"، حتى لو توقف في منتصف الطريق أو قبل إعادة التشغيل.</value></data>
-  <data name="UndoLastConfirm" xml:space="preserve"><value>هل تريد إعادة تمكين الأجهزة التي أوقفها آخر تعطيل؟</value></data>
   <data name="PlanExcludedState" xml:space="preserve"><value>ليس في حالة عمل.</value></data>
   <data name="PlanExcludedAvoid" xml:space="preserve"><value>تعطيله غير مُوصى به.</value></data>
   <data name="PlanExcludedClass" xml:space="preserve"><value>فئة أجهزة أساسية: لا تُعرض أبدًا.</value></data>
@@ -1077,6 +1115,7 @@ SHA-256: {3}
   <data name="CautionRemoteSession" xml:space="preserve"><value>أنت في جلسة سطح مكتب بعيد: قد يؤدي تعطيل هذا إلى قطعها.</value></data>
   <data name="CautionNicBound" xml:space="preserve"><value>يستخدم مبدّل أو جسر افتراضي هذه البطاقة (Hyper-V والأجهزة الافتراضية).</value></data>
   <data name="CautionCable" xml:space="preserve"><value>لن يعمل كابل يُوصَّل لاحقًا حتى تعيد تمكين البطاقة.</value></data>
+  <data name="CautionWireless" xml:space="preserve"><value>لن تعمل شبكة Wi-Fi أو بيانات الجوال على هذا الجهاز حتى تعيد تمكينه.</value></data>
   <data name="PlanExcludedAudioDefault" xml:space="preserve"><value>يستخدم إعداد افتراضي نشط في Windows جهاز الصوت هذا. غيّر الافتراضي في إعدادات الصوت في Windows ليصبح الجهاز مؤهلًا.</value></data>
   <data name="OpenSoundSettings" xml:space="preserve"><value>فتح إعدادات الصوت في Windows</value></data>
   <data name="SoundEnhancementsHint" xml:space="preserve"><value>لإيقاف تحسينات الصوت حيثما توفرت، حدد الإخراج أو الميكروفون في إعدادات الصوت في Windows. قد يؤثر هذا على إلغاء الصدى وكبت الضوضاء.</value></data>
@@ -1154,4 +1193,7 @@ SHA-256: {3}
   <data name="InventoryAppImpactSolitaire" xml:space="preserve"><value>تفقد الوصول إلى الألعاب والتحديات في هذه المجموعة.</value></data>
   <data name="InventoryAppImpactFeedback" xml:space="preserve"><value>تفقد التطبيق المخصص لإرسال ملاحظات Windows ومتابعتها.</value></data>
   <data name="InventoryAppReinstallHint" xml:space="preserve"><value>يمكنك إعادة تثبيت هذه التطبيقات من Microsoft Store باستخدام قائمة التطبيقات في TweakHub.</value></data>
+  <data name="EnableAllDone" xml:space="preserve">
+    <value>الأجهزة التي أُعيد تمكينها: {0}</value>
+  </data>
 </root>

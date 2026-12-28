@@ -306,6 +306,7 @@
   <data name="RegistryValueRestored" xml:space="preserve">
     <value>已恢复原始注册表值。</value>
   </data>
+  <data name="RestoredButStillOn" xml:space="preserve"><value>TweakHub 已恢复其保存的所有值，但此项调整的部分设置仍然生效。这些设置之前就是如此，或由其他程序设置，因此保持不变。</value></data>
   <data name="NoBackupAvailable" xml:space="preserve">
     <value>没有可用的该值备份。</value>
   </data>
@@ -827,6 +828,35 @@ TweakHub 会恢复捕获的原始值。</value>
   <data name="RiskCautionHint" xml:space="preserve">
     <value>可能关闭 Windows 功能或保护：仅在确定需要时应用。</value>
   </data>
+  <data name="RiskDanger" xml:space="preserve"><value>降低安全性</value></data>
+  <data name="RiskDangerHint" xml:space="preserve"><value>关闭一项 Windows 保护。预设、playbook 和批量操作绝不会应用它：只有你能开启，且一次一项。</value></data>
+  <data name="LowerSecurityName" xml:space="preserve"><value>降低安全性（风险自负）</value></data>
+  <data name="LowerSecurityDescription" xml:space="preserve"><value>这里的每一项都会关闭一项 Windows 保护，以换取可能的速度或兼容性提升。它们默认关闭，任何预设都不会使用。如果不确定，请保持关闭。</value></data>
+  <data name="LowerSecurityConfirm" xml:space="preserve"><value>收益无法保证：请在更改前后进行测量。TweakHub 会先保存当前值，你可以在此处还原。</value></data>
+  <data name="LowerSecurityAntiCheat" xml:space="preserve"><value>某些反作弊系统在此保护关闭时会拒绝启动游戏。</value></data>
+  <data name="LowerSecurityApply" xml:space="preserve"><value>降低安全性</value></data>
+  <data name="LowerSecurityOnlyByHand" xml:space="preserve"><value>此调整会降低安全性，因此只能在“注册表调整”中手动开启。</value></data>
+  <data name="LowerSecurityUefiLock" xml:space="preserve"><value>此保护已锁定在电脑固件中（UEFI 锁定），因此修改注册表不会生效。解除锁定需要使用 Microsoft 的专门流程，并且有人在电脑前操作。</value></data>
+  <data name="LowerSecurityPolicy" xml:space="preserve"><value>此电脑或你所在组织的某项策略要求启用此保护，并会将其重新开启。</value></data>
+  <data name="MemoryIntegrityOffName" xml:space="preserve"><value>关闭内存完整性</value></data>
+  <data name="MemoryIntegrityOffDescription" xml:space="preserve"><value>关闭内存完整性 (HVCI)，即只允许经过验证的代码在 Windows 内核中运行的检查。它可能在游戏中损失少量性能（主要是较旧的处理器），并会阻止一些旧驱动程序。</value></data>
+  <data name="MemoryIntegrityOffLost" xml:space="preserve"><value>你将失去：拥有管理员权限的恶意软件可以更容易地在 Windows 内核中运行自己的代码，例如通过有漏洞的驱动程序。</value></data>
+  <data name="VbsOffName" xml:space="preserve"><value>关闭基于虚拟化的安全性 (VBS)</value></data>
+  <data name="VbsOffDescription" xml:space="preserve"><value>阻止 Windows 在启动时开启基于虚拟化的安全性。Credential Guard 或 Hyper-V 等其他功能仍可能启动它。重启后，“安全”页面会显示实际运行的内容。</value></data>
+  <data name="VbsOffLost" xml:space="preserve"><value>你将失去：用于保护登录机密和内核检查、使其免受已控制 Windows 的恶意软件侵害的隔离区域。没有它，内存完整性无法工作。</value></data>
+  <data name="VbsMemoryIntegrityFirst" xml:space="preserve"><value>请先关闭内存完整性：它开启时会自行启动 VBS。</value></data>
+  <data name="CpuMitigationsOffName" xml:space="preserve"><value>关闭 CPU 缓解措施（Spectre、Meltdown）</value></data>
+  <data name="CpuMitigationsOffDescription" xml:space="preserve"><value>关闭 Windows 针对处理器漏洞 Spectre v2、Meltdown 和 Speculative Store Bypass 的防护。较新的处理器已在硬件中修复部分漏洞，因此收益通常接近于零。</value></data>
+  <data name="CpuMitigationsOffLost" xml:space="preserve"><value>你将失去：某个程序（某些情况下甚至是网页）可能读取其他程序或 Windows 的数据，包括密码。</value></data>
+  <data name="SmbSigningOptionalName" xml:space="preserve"><value>不要求共享文件夹使用 SMB 签名</value></data>
+  <data name="SmbSigningOptionalDescription" xml:space="preserve"><value>让此电脑可以连接到不对流量签名的共享文件夹和 NAS 设备，并可能加快大量复制。适用于此电脑发起的连接；对方设备仍可要求签名。组织策略可能会重新开启此要求。</value></data>
+  <data name="SmbSigningOptionalLost" xml:space="preserve"><value>你将失去：同一网络中的人更容易篡改传输中的文件或冒充服务器。</value></data>
+  <data name="CfgOffName" xml:space="preserve"><value>为一个程序关闭 Control Flow Guard</value></data>
+  <data name="CfgOffDescription" xml:space="preserve"><value>仅用于你选择的程序，例如已确认卡顿与此保护有关的游戏。更改在该程序下次启动时生效。Windows 按文件名应用此设置，因此会涵盖所有同名程序。</value></data>
+  <data name="CfgChoose" xml:space="preserve"><value>选择程序…</value></data>
+  <data name="CfgFileFilter" xml:space="preserve"><value>程序 (*.exe)|*.exe</value></data>
+  <data name="CfgConfirm" xml:space="preserve"><value>要为 {0} 关闭 Control Flow Guard 吗？你将失去：该程序中的漏洞会更容易被利用。请避免对浏览器和打开互联网文件的程序这样做。某些反作弊系统可能不接受。</value></data>
+  <data name="CfgWindowsProgram" xml:space="preserve"><value>此文件属于 Windows 或与某个 Windows 程序同名。关闭保护会削弱 Windows 本身，因此未做任何更改。</value></data>
   <data name="RiskLabel" xml:space="preserve">
     <value>风险等级</value>
   </data>
@@ -894,12 +924,6 @@ TweakHub 会恢复捕获的原始值。</value>
   <data name="DetailRestartWindows" xml:space="preserve"><value>请重启 Windows 以完成验证。</value></data>
   <data name="DetailNoRestart" xml:space="preserve"><value>无需重启。</value></data>
   <data name="DetailMicrosoftDocumentation" xml:space="preserve"><value>Microsoft 文档</value></data>
-  <data name="AdvertisingPrivacyPreset" xml:space="preserve"><value>广告和建议</value></data>
-  <data name="AdvertisingPrivacyMachineScope" xml:space="preserve"><value>整台电脑（此策略在 Windows 企业版和教育版生效）</value></data>
-  <data name="AdvertisingPrivacyAlreadyActive" xml:space="preserve"><value>已生效</value></data>
-  <data name="AdvertisingPrivacyWillApply" xml:space="preserve"><value>将应用</value></data>
-  <data name="AdvertisingPrivacyPartiallyActive" xml:space="preserve"><value>已生效：{0} 项，将应用：{1} 项</value></data>
-  <data name="AdvertisingPrivacyApplyFailed" xml:space="preserve"><value>TweakHub 未能完成此预设。请重新打开预览以检查当前设置。</value></data>
   <data name="TweakOperationBusy" xml:space="preserve"><value>另一项操作正在进行。请等待操作完成后重试。</value></data>
   <data name="TweakVerificationFailed" xml:space="preserve"><value>TweakHub 无法验证所请求的状态。请刷新并检查当前状态后重试。</value></data>
   <data name="RegistryChangedBeforeApply" xml:space="preserve"><value>注册表值在准备过程中发生了变化。请刷新预览后重试。</value></data>
@@ -908,4 +932,7 @@ TweakHub 会恢复捕获的原始值。</value>
   <data name="TweakStateFailed" xml:space="preserve"><value>上次更改失败</value></data>
   <data name="TweakStateRestartPending" xml:space="preserve"><value>等待重启 Windows</value></data>
   <data name="NetworkPresetNoSupportedAdapters" xml:space="preserve"><value>所选网卡均不支持此预设。请检查网卡选择后重试。</value></data>
+  <data name="ManualUpdatesName" xml:space="preserve"><value>手动 Windows 更新</value></data>
+  <data name="ManualUpdatesDescription" xml:space="preserve"><value>有可用更新时 Windows 会通知你，在你按下按钮之前不会下载和安装，并且在你登录期间不会自行重启。请自行安装更新：长期搁置更新会带来安全风险。Windows 家庭版可能忽略此设置。</value></data>
+  <data name="ManualUpdatesDisabledMode" xml:space="preserve"><value>Windows 更新处于禁用模式，因此此开关无法生效。请先在本页顶部应用其他模式。未做任何更改。</value></data>
 </root>

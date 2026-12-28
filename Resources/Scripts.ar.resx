@@ -159,6 +159,12 @@
   <data name="network_reset_CompletionNote" xml:space="preserve">
     <value>أعد تشغيل Windows قبل اختبار الاتصال.</value>
   </data>
+  <data name="network_services_repair_Name" xml:space="preserve"><value>إصلاح خدمات الشبكة المحظورة</value></data>
+  <data name="network_services_repair_Description" xml:space="preserve"><value>يمكّن خدمات شبكة Windows التي عطلتها أداة أخرى ويزيل أقفال السجل التي تمنع Windows من إدارتها. ويترك كل ما عدا ذلك كما هو.</value></data>
+  <data name="network_services_repair_Confirmation" xml:space="preserve"><value>يفحص TweakHub 16 خدمة شبكة. لكل خدمة معطلة أو محظورة يحفظ الحالة الحالية، ويزيل فقط الإدخالات التي تحظر Windows، ويعيد نوع بدء التشغيل الافتراضي. لا تتغير الخدمات التي تعمل بالفعل. يمكنك التراجع باستخدام «التراجع عن إصلاح خدمات الشبكة». أعد تشغيل Windows بعد ذلك.</value></data>
+  <data name="network_services_undo_Name" xml:space="preserve"><value>التراجع عن إصلاح خدمات الشبكة</value></data>
+  <data name="network_services_undo_Description" xml:space="preserve"><value>يعيد أنواع بدء التشغيل وأقفال السجل التي حفظها «إصلاح خدمات الشبكة المحظورة».</value></data>
+  <data name="network_services_undo_Confirmation" xml:space="preserve"><value>تعود الخدمات المحفوظة إلى ما كانت عليه قبل الإصلاح، معطلة ومحظورة. قد تتوقف الشبكة عن العمل بعد إعادة التشغيل. إذا لم يُحفظ شيء، فلن يتغير شيء.</value></data>
   <data name="windows_update_reset_Name" xml:space="preserve">
     <value>إعادة تعيين مكونات Windows Update</value>
   </data>
@@ -770,7 +776,6 @@
   <data name="PlaybookAlreadyRunning" xml:space="preserve"><value>يوجد Playbook قيد التشغيل بالفعل.</value></data>
   <data name="PlaybookStepsCompleted" xml:space="preserve"><value>الخطوات المكتملة: {0} من {1}.</value></data>
   <data name="PlaybookLogError" xml:space="preserve"><value>تعذّر حفظ سجل Playbook: {0}</value></data>
-  <data name="PlaybookRestorePointPrompt" xml:space="preserve"><value>هل تريد إنشاء نقطة استعادة Windows قبل أول خطوة في Playbook؟</value></data>
   <data name="PlaybookSkipRestorePoint" xml:space="preserve"><value>المتابعة دون نقطة استعادة</value></data>
   <data name="PlaybookPreviewChange" xml:space="preserve"><value>تم رصد تغيير</value></data>
   <data name="PlaybookDnsTarget" xml:space="preserve"><value>محولات الشبكة المتاحة</value></data>
@@ -798,4 +803,7 @@
   <data name="PlaybookWingetSearchAdd" xml:space="preserve"><value>إضافة إلى Playbook</value></data>
   <data name="PlaybookWingetSearchPublisher" xml:space="preserve"><value>الناشر: {0}</value></data>
   <data name="PlaybookWingetSearchSource" xml:space="preserve"><value>المصدر: {0}</value></data>
+  <data name="PlaybookRestorePointOption" xml:space="preserve">
+    <value>إنشاء نقطة استعادة Windows أولًا (مستحسن)</value>
+  </data>
 </root>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Latência de drivers (DPC/ISR)</value></data>
+  <data name="Description" xml:space="preserve"><value>Mede quanto tempo de processador cada driver gasta em chamadas de procedimento adiadas (DPC) e rotinas de interrupção (ISR). Inicie o jogo ou a carga que interessa e depois meça. Nada é alterado no sistema.</value></data>
+  <data name="Duration" xml:space="preserve"><value>Duração</value></data>
+  <data name="Seconds" xml:space="preserve"><value>{0} s</value></data>
+  <data name="Measure" xml:space="preserve"><value>Medir</value></data>
+  <data name="Measuring" xml:space="preserve"><value>Medindo por {0} s. Continue usando o PC normalmente.</value></data>
+  <data name="NeedsAdmin" xml:space="preserve"><value>O rastreamento do kernel exige direitos de administrador.</value></data>
+  <data name="NeedsAdminAccount" xml:space="preserve"><value>O rastreamento do kernel exige direitos de administrador. Entre com uma conta de administrador para usá-lo.</value></data>
+  <data name="RestartAsAdmin" xml:space="preserve"><value>Reiniciar como administrador</value></data>
+  <data name="ColumnDriver" xml:space="preserve"><value>Driver</value></data>
+  <data name="ColumnProduct" xml:space="preserve"><value>Produto e empresa</value></data>
+  <data name="ColumnTotal" xml:space="preserve"><value>Total (ms)</value></data>
+  <data name="ColumnShare" xml:space="preserve"><value>CPU (%)</value></data>
+  <data name="ColumnEvents" xml:space="preserve"><value>Eventos</value></data>
+  <data name="ColumnLongest" xml:space="preserve"><value>Mais longa (µs)</value></data>
+  <data name="ColumnCpus" xml:space="preserve"><value>CPUs</value></data>
+  <data name="Summary" xml:space="preserve"><value>Drivers detectados: {0}. Medidos por {1:0.#} s. Tempo total de DPC e interrupções: {2:0.##} ms.</value></data>
+  <data name="EventsLost" xml:space="preserve"><value>O Windows descartou {0} eventos, então os totais são menores que os reais.</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>Medição cancelada.</value></data>
+  <data name="NoData" xml:space="preserve"><value>Nenhuma DPC ou interrupção foi registrada.</value></data>
+  <data name="Failed" xml:space="preserve"><value>A medição falhou: {0}</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Endereço desconhecido</value></data>
+  <data name="Note" xml:space="preserve"><value>O tempo é atribuído ao arquivo que contém a rotina. Arquivos do sistema e de estrutura (ntoskrnl.exe, Wdf01000.sys, ndis.sys, storport.sys) também executam trabalho para outros drivers. CPU (%) é a fatia de todos os processadores lógicos durante a medição.</value></data>
+</root>

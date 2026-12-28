@@ -159,6 +159,12 @@
   <data name="network_reset_CompletionNote" xml:space="preserve">
     <value>Uruchom ponownie system Windows przed przetestowaniem połączenia.</value>
   </data>
+  <data name="network_services_repair_Name" xml:space="preserve"><value>Napraw zablokowane usługi sieciowe</value></data>
+  <data name="network_services_repair_Description" xml:space="preserve"><value>Włącza usługi sieciowe Windows wyłączone przez inne narzędzie i usuwa blokady w rejestrze, które uniemożliwiają Windows zarządzanie nimi. Wszystko inne pozostaje bez zmian.</value></data>
+  <data name="network_services_repair_Confirmation" xml:space="preserve"><value>TweakHub sprawdza 16 usług sieciowych. Dla każdej wyłączonej lub zablokowanej zapisuje bieżący stan, usuwa tylko wpisy blokujące Windows i przywraca domyślny typ uruchomienia. Działające usługi nie są zmieniane. Możesz to cofnąć za pomocą „Cofnij naprawę usług sieciowych”. Następnie uruchom ponownie Windows.</value></data>
+  <data name="network_services_undo_Name" xml:space="preserve"><value>Cofnij naprawę usług sieciowych</value></data>
+  <data name="network_services_undo_Description" xml:space="preserve"><value>Przywraca typy uruchomienia i blokady w rejestrze zapisane przez „Napraw zablokowane usługi sieciowe”.</value></data>
+  <data name="network_services_undo_Confirmation" xml:space="preserve"><value>Zapisane usługi wracają do stanu sprzed naprawy: wyłączone i zablokowane. Po ponownym uruchomieniu sieć może przestać działać. Jeśli nic nie zapisano, nic się nie zmieni.</value></data>
   <data name="windows_update_reset_Name" xml:space="preserve">
     <value>Resetowanie składników Windows Update</value>
   </data>
@@ -770,7 +776,6 @@ Dziennik: {2}</value>
   <data name="PlaybookAlreadyRunning" xml:space="preserve"><value>Scenariusz jest już uruchomiony.</value></data>
   <data name="PlaybookStepsCompleted" xml:space="preserve"><value>Ukończono {0} z {1} kroków.</value></data>
   <data name="PlaybookLogError" xml:space="preserve"><value>Nie można zapisać dziennika scenariusza: {0}</value></data>
-  <data name="PlaybookRestorePointPrompt" xml:space="preserve"><value>Utworzyć punkt przywracania Windows przed pierwszym krokiem scenariusza?</value></data>
   <data name="PlaybookSkipRestorePoint" xml:space="preserve"><value>Kontynuuj bez punktu przywracania</value></data>
   <data name="PlaybookPreviewChange" xml:space="preserve"><value>Wykryto zmianę</value></data>
   <data name="PlaybookDnsTarget" xml:space="preserve"><value>Dostępne karty sieciowe</value></data>
@@ -798,4 +803,7 @@ Dziennik: {2}</value>
   <data name="PlaybookWingetSearchAdd" xml:space="preserve"><value>Dodaj do planu</value></data>
   <data name="PlaybookWingetSearchPublisher" xml:space="preserve"><value>Wydawca: {0}</value></data>
   <data name="PlaybookWingetSearchSource" xml:space="preserve"><value>Źródło: {0}</value></data>
+  <data name="PlaybookRestorePointOption" xml:space="preserve">
+    <value>Najpierw utwórz punkt przywracania Windows (zalecane)</value>
+  </data>
 </root>

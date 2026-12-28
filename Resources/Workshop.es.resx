@@ -47,8 +47,8 @@
   <data name="DifferentDriver" xml:space="preserve"><value>La versión del controlador de GPU difiere entre capturas o falta.</value></data>
   <data name="MoreRuns" xml:space="preserve"><value>Procura hacer al menos tres ejecuciones por condición para comprobar la repetibilidad.</value></data>
   <data name="DifferentDuration" xml:space="preserve"><value>La duración de las ejecuciones varía más de un 15 %. Comprueba si hay ejecuciones interrumpidas o que no coinciden.</value></data>
-  <data name="FrameDelta" xml:space="preserve"><value>Después menos antes, media de ejecuciones · {0:+0.00;-0.00;0.00} FPS · p95 {1:+0.00;-0.00;0.00} ms · p99 {2:+0.00;-0.00;0.00} ms</value></data>
-  <data name="FrameRun" xml:space="preserve"><value>Ejecución {0} · {1:N1} s · {2:N0} fotogramas · {3:N2} FPS · p50 {4:N2} ms · p95 {5:N2} ms · p99 {6:N2} ms</value></data>
+  <data name="FrameDelta" xml:space="preserve"><value>Después menos antes, media de ejecuciones · {0:+0.00;-0.00;0.00} FPS · p95 {1:+0.00;-0.00;0.00} ms · p99 {2:+0.00;-0.00;0.00} ms · 1% low {3} · 0,1% low {4}</value></data>
+  <data name="FrameRun" xml:space="preserve"><value>Ejecución {0} · {1:N1} s · {2:N0} fotogramas · {3:N2} FPS · p50 {4:N2} ms · p95 {5:N2} ms · p99 {6:N2} ms · 1% low {7} · 0,1% low {8}</value></data>
   <data name="Diagnostics" xml:space="preserve"><value>Diagnóstico e historial de incidentes</value></data>
   <data name="Incidents" xml:space="preserve"><value>Leer historial de incidentes</value></data>
   <data name="Firmware" xml:space="preserve"><value>Firmware y placa base</value></data>
@@ -106,7 +106,6 @@
   <data name="RestartRequired" xml:space="preserve"><value>Los cambios de este ajuste requieren reiniciar</value></data>
   <data name="NoRestart" xml:space="preserve"><value>No hay ningún reinicio registrado para este ajuste</value></data>
   <data name="HistorySetting" xml:space="preserve"><value>{0} · {1}&#10;Original {2}&#10;Último verificado {3}&#10;Actual {4}&#10;</value></data>
-  <data name="ConfirmUndo" xml:space="preserve"><value>¿Restaurar los valores originales de {0}?</value></data>
   <data name="Restored" xml:space="preserve"><value>Valores originales restaurados y verificados.</value></data>
   <data name="RestoreFailed" xml:space="preserve"><value>No se pudo verificar la restauración. La copia de seguridad se conservó si la operación falló o hubo un conflicto.</value></data>
   <data name="Absent" xml:space="preserve"><value>Valor ausente</value></data>

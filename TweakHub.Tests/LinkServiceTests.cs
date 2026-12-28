@@ -44,6 +44,26 @@ public class LinkServiceTests
     private static LinkCheck Find(LinkReport report, string id) => report.Devices.Single(check => check.Device.Id.EndsWith(id));
 
     [Test]
+    public void ALaptopsNarrowModemConnectorIsNotAFault()
+    {
+        List<PnpDeviceInfo> pc =
+        [
+            Pci(RootComplex, @"HTREE\ROOT\0"),
+            Pci(@"PCI\VEN_8086&DEV_A838\rp", RootComplex, address: 0x1C << 16),
+            Pci(@"PCI\VEN_14C3&DEV_4D75\modem", @"PCI\VEN_8086&DEV_A838\rp", "Net", "HP 5G modem", 1, 0, 3, 1, 3, 2)
+        ];
+        LinkCheck Modem(bool laptop) => Find(LinkService.Evaluate(pc, new Dictionary<string, (int, int)>(), NoUsb, "8CDE", "Intel Core Ultra 7 258V", laptop), "modem");
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(Modem(true).Status, Is.EqualTo(LinkStatus.Ok));
+            Assert.That(Modem(true).Advice, Is.EqualTo("LaptopLanes"));
+            Assert.That(Modem(true).LinkText, Is.EqualTo("PCIe x2 3.0 @ x1 3.0"), "The numbers stay as read");
+            Assert.That(Modem(false).Advice, Is.EqualTo("LanesMissing"), "On a desktop the card can move to another slot");
+        });
+    }
+
+    [Test]
     public void LorenzosX570ReadsCpuChipsetAndRealGpuLink()
     {
         var report = LinkService.Evaluate(X570Pc(), Adlx(4, 16), NoUsb, "MPG X570 GAMING EDGE WIFI (MS-7C37)", "AMD Ryzen 7 5800X3D 8-Core Processor");

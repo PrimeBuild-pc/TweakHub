@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>驱动程序延迟 (DPC/ISR)</value></data>
+  <data name="Description" xml:space="preserve"><value>测量每个驱动程序在延迟过程调用 (DPC) 和中断例程 (ISR) 中占用的处理器时间。先启动游戏或您关心的负载，然后测量。系统不会有任何更改。</value></data>
+  <data name="Duration" xml:space="preserve"><value>时长</value></data>
+  <data name="Seconds" xml:space="preserve"><value>{0} 秒</value></data>
+  <data name="Measure" xml:space="preserve"><value>测量</value></data>
+  <data name="Measuring" xml:space="preserve"><value>正在测量 {0} 秒。请照常使用电脑。</value></data>
+  <data name="NeedsAdmin" xml:space="preserve"><value>内核跟踪需要管理员权限。</value></data>
+  <data name="NeedsAdminAccount" xml:space="preserve"><value>内核跟踪需要管理员权限。请使用管理员帐户登录后再使用。</value></data>
+  <data name="RestartAsAdmin" xml:space="preserve"><value>以管理员身份重启</value></data>
+  <data name="ColumnDriver" xml:space="preserve"><value>驱动程序</value></data>
+  <data name="ColumnProduct" xml:space="preserve"><value>产品和公司</value></data>
+  <data name="ColumnTotal" xml:space="preserve"><value>总计 (ms)</value></data>
+  <data name="ColumnShare" xml:space="preserve"><value>CPU (%)</value></data>
+  <data name="ColumnEvents" xml:space="preserve"><value>事件数</value></data>
+  <data name="ColumnLongest" xml:space="preserve"><value>最长 (µs)</value></data>
+  <data name="ColumnCpus" xml:space="preserve"><value>CPU</value></data>
+  <data name="Summary" xml:space="preserve"><value>检测到的驱动程序：{0}。测量时长 {1:0.#} 秒。DPC 和中断总时间：{2:0.##} ms。</value></data>
+  <data name="EventsLost" xml:space="preserve"><value>Windows 丢失了 {0} 个事件，因此总计低于实际值。</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>测量已取消。</value></data>
+  <data name="NoData" xml:space="preserve"><value>未记录到任何 DPC 或中断。</value></data>
+  <data name="Failed" xml:space="preserve"><value>测量失败：{0}</value></data>
+  <data name="Unknown" xml:space="preserve"><value>未知地址</value></data>
+  <data name="Note" xml:space="preserve"><value>时间计入包含该例程的文件。系统和框架文件（ntoskrnl.exe、Wdf01000.sys、ndis.sys、storport.sys）也会代替其他驱动程序执行工作。CPU (%) 是测量期间占全部逻辑处理器的比例。</value></data>
+</root>

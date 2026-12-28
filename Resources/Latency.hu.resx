@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Illesztőprogram-késleltetés (DPC/ISR)</value></data>
+  <data name="Description" xml:space="preserve"><value>Megméri, mennyi processzoridőt tölt az egyes illesztőprogramok a késleltetett eljáráshívásokban (DPC) és a megszakításkezelőkben (ISR). Indítsd el a játékot vagy a vizsgált terhelést, majd mérj. A rendszeren semmi sem változik.</value></data>
+  <data name="Duration" xml:space="preserve"><value>Időtartam</value></data>
+  <data name="Seconds" xml:space="preserve"><value>{0} mp</value></data>
+  <data name="Measure" xml:space="preserve"><value>Mérés</value></data>
+  <data name="Measuring" xml:space="preserve"><value>Mérés {0} másodpercig. Használd a gépet a szokott módon.</value></data>
+  <data name="NeedsAdmin" xml:space="preserve"><value>A kernelkövetéshez rendszergazdai jogosultság szükséges.</value></data>
+  <data name="NeedsAdminAccount" xml:space="preserve"><value>A kernelkövetéshez rendszergazdai jogosultság szükséges. Használatához jelentkezz be rendszergazdai fiókkal.</value></data>
+  <data name="RestartAsAdmin" xml:space="preserve"><value>Újraindítás rendszergazdaként</value></data>
+  <data name="ColumnDriver" xml:space="preserve"><value>Illesztőprogram</value></data>
+  <data name="ColumnProduct" xml:space="preserve"><value>Termék és cég</value></data>
+  <data name="ColumnTotal" xml:space="preserve"><value>Összesen (ms)</value></data>
+  <data name="ColumnShare" xml:space="preserve"><value>CPU (%)</value></data>
+  <data name="ColumnEvents" xml:space="preserve"><value>Események</value></data>
+  <data name="ColumnLongest" xml:space="preserve"><value>Leghosszabb (µs)</value></data>
+  <data name="ColumnCpus" xml:space="preserve"><value>CPU-k</value></data>
+  <data name="Summary" xml:space="preserve"><value>Észlelt illesztőprogramok: {0}. Mérés hossza: {1:0.#} mp. Összes DPC- és megszakításidő: {2:0.##} ms.</value></data>
+  <data name="EventsLost" xml:space="preserve"><value>A Windows {0} eseményt elveszített, ezért az összegek a valósnál alacsonyabbak.</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>A mérés megszakítva.</value></data>
+  <data name="NoData" xml:space="preserve"><value>Nem rögzült sem DPC, sem megszakítás.</value></data>
+  <data name="Failed" xml:space="preserve"><value>A mérés nem sikerült: {0}</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Ismeretlen cím</value></data>
+  <data name="Note" xml:space="preserve"><value>Az idő az eljárást tartalmazó fájlhoz kerül. A rendszer- és keretrendszerfájlok (ntoskrnl.exe, Wdf01000.sys, ndis.sys, storport.sys) más illesztőprogramok helyett is dolgoznak. A CPU (%) az összes logikai processzorhoz viszonyított arány a mérés alatt.</value></data>
+</root>

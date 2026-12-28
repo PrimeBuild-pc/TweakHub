@@ -50,8 +50,8 @@
   <data name="DifferentDriver" xml:space="preserve"><value>גרסת מנהל התקן ה-GPU שונה בין הלכידות או חסרה.</value></data>
   <data name="MoreRuns" xml:space="preserve"><value>שאפו לפחות לשלוש הרצות לכל תנאי כדי לבדוק חזרתיות.</value></data>
   <data name="DifferentDuration" xml:space="preserve"><value>משכי ההרצות שונים ביותר מ-15%. בדקו אם יש הרצות שנקטעו או שאינן תואמות.</value></data>
-  <data name="FrameDelta" xml:space="preserve"><value>אחרי פחות לפני, ממוצע ההרצות · {0:+0.00;-0.00;0.00} FPS · ‏p95‏ {1:+0.00;-0.00;0.00} ms · ‏p99‏ {2:+0.00;-0.00;0.00} ms</value></data>
-  <data name="FrameRun" xml:space="preserve"><value>הרצה {0} · {1:N1} שניות · {2:N0} פריימים · {3:N2} FPS · ‏p50‏ {4:N2} ms · ‏p95‏ {5:N2} ms · ‏p99‏ {6:N2} ms</value></data>
+  <data name="FrameDelta" xml:space="preserve"><value>אחרי פחות לפני, ממוצע ההרצות · {0:+0.00;-0.00;0.00} FPS · ‏p95‏ {1:+0.00;-0.00;0.00} ms · ‏p99‏ {2:+0.00;-0.00;0.00} ms ‏· ‏1% low {3} ‏· ‏0.1% low {4}</value></data>
+  <data name="FrameRun" xml:space="preserve"><value>הרצה {0} · {1:N1} שניות · {2:N0} פריימים · {3:N2} FPS · ‏p50‏ {4:N2} ms · ‏p95‏ {5:N2} ms · ‏p99‏ {6:N2} ms ‏· ‏1% low {7} ‏· ‏0.1% low {8}</value></data>
   <data name="Diagnostics" xml:space="preserve"><value>אבחון והיסטוריית תקריות</value></data>
   <data name="Incidents" xml:space="preserve"><value>קריאת היסטוריית התקריות</value></data>
   <data name="Firmware" xml:space="preserve"><value>קושחה ולוח אם</value></data>
@@ -114,7 +114,6 @@
 אומת לאחרונה {3}
 נוכחי {4}
 </value></data>
-  <data name="ConfirmUndo" xml:space="preserve"><value>לשחזר את הערכים המקוריים של {0}?</value></data>
   <data name="Restored" xml:space="preserve"><value>הערכים המקוריים שוחזרו ואומתו.</value></data>
   <data name="RestoreFailed" xml:space="preserve"><value>לא ניתן היה לאמת את השחזור. הגיבוי נשמר אם הפעולה נכשלה או התנגשה.</value></data>
   <data name="Absent" xml:space="preserve"><value>הערך חסר</value></data>

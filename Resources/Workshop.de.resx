@@ -50,8 +50,8 @@ Beobachtete Trennungen {7}</value></data>
   <data name="DifferentDriver" xml:space="preserve"><value>Die Version des GPU-Treibers unterscheidet sich zwischen den Aufzeichnungen oder fehlt.</value></data>
   <data name="MoreRuns" xml:space="preserve"><value>Streben Sie mindestens drei Läufe je Bedingung an, um die Wiederholbarkeit zu prüfen.</value></data>
   <data name="DifferentDuration" xml:space="preserve"><value>Die Laufzeiten weichen um mehr als 15 % ab. Prüfen Sie auf unterbrochene oder nicht passende Läufe.</value></data>
-  <data name="FrameDelta" xml:space="preserve"><value>Nachher minus vorher, Mittel der Läufe · {0:+0.00;-0.00;0.00} FPS · p95 {1:+0.00;-0.00;0.00} ms · p99 {2:+0.00;-0.00;0.00} ms</value></data>
-  <data name="FrameRun" xml:space="preserve"><value>Lauf {0} · {1:N1} s · {2:N0} Frames · {3:N2} FPS · p50 {4:N2} ms · p95 {5:N2} ms · p99 {6:N2} ms</value></data>
+  <data name="FrameDelta" xml:space="preserve"><value>Nachher minus vorher, Mittel der Läufe · {0:+0.00;-0.00;0.00} FPS · p95 {1:+0.00;-0.00;0.00} ms · p99 {2:+0.00;-0.00;0.00} ms · 1% Low {3} · 0,1% Low {4}</value></data>
+  <data name="FrameRun" xml:space="preserve"><value>Lauf {0} · {1:N1} s · {2:N0} Frames · {3:N2} FPS · p50 {4:N2} ms · p95 {5:N2} ms · p99 {6:N2} ms · 1% Low {7} · 0,1% Low {8}</value></data>
   <data name="Diagnostics" xml:space="preserve"><value>Diagnose und Vorfallverlauf</value></data>
   <data name="Incidents" xml:space="preserve"><value>Vorfallverlauf lesen</value></data>
   <data name="Firmware" xml:space="preserve"><value>Firmware und Mainboard</value></data>
@@ -114,7 +114,6 @@ Ursprünglich {2}
 Zuletzt geprüft {3}
 Aktuell {4}
 </value></data>
-  <data name="ConfirmUndo" xml:space="preserve"><value>Die ursprünglichen Werte für {0} wiederherstellen?</value></data>
   <data name="Restored" xml:space="preserve"><value>Ursprüngliche Werte wiederhergestellt und geprüft.</value></data>
   <data name="RestoreFailed" xml:space="preserve"><value>Die Wiederherstellung konnte nicht bestätigt werden. Bei Fehlschlag oder Konflikt wurde die Sicherung behalten.</value></data>
   <data name="Absent" xml:space="preserve"><value>Wert nicht vorhanden</value></data>
