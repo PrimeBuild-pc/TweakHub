@@ -159,6 +159,12 @@
   <data name="network_reset_CompletionNote" xml:space="preserve">
     <value>接続をテストする前に Windows を再起動してください。</value>
   </data>
+  <data name="network_services_repair_Name" xml:space="preserve"><value>ブロックされたネットワーク サービスを修復</value></data>
+  <data name="network_services_repair_Description" xml:space="preserve"><value>他のツールが無効にした Windows のネットワーク サービスを有効にし、Windows による管理を妨げるレジストリのロックを解除します。それ以外は変更しません。</value></data>
+  <data name="network_services_repair_Confirmation" xml:space="preserve"><value>TweakHub は 16 個のネットワーク サービスを確認します。無効化またはブロックされたサービスごとに現在の状態を保存し、Windows を妨げる項目だけを削除して、既定のスタートアップの種類に戻します。正常に動作しているサービスは変更しません。「ネットワーク サービスの修復を元に戻す」で元に戻せます。完了後、Windows を再起動してください。</value></data>
+  <data name="network_services_undo_Name" xml:space="preserve"><value>ネットワーク サービスの修復を元に戻す</value></data>
+  <data name="network_services_undo_Description" xml:space="preserve"><value>「ブロックされたネットワーク サービスを修復」が保存したスタートアップの種類とレジストリのロックを元に戻します。</value></data>
+  <data name="network_services_undo_Confirmation" xml:space="preserve"><value>保存したサービスは、修復前の無効化およびブロックされた状態に戻ります。再起動後にネットワークが使えなくなることがあります。何も保存されていなければ、何も変わりません。</value></data>
   <data name="windows_update_reset_Name" xml:space="preserve">
     <value>Windows Update コンポーネントのリセット</value>
   </data>
