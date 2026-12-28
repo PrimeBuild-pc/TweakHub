@@ -683,6 +683,9 @@ If you continue, it runs with administrator rights after a UAC prompt, and only 
   <data name="LinkOkChipset" xml:space="preserve">
     <value>Running with every lane and at full speed. It goes through the chipset, which shares one link to the CPU with USB, SATA and the other devices on it.</value>
   </data>
+  <data name="LinkLaptopLanes" xml:space="preserve">
+    <value>Running at x{0} of x{1}. In a laptop the maker decides how many lanes this card's connector has: there is nothing to change.</value>
+  </data>
   <data name="LinkLanesMissing" xml:space="preserve">
     <value>Running at x{0} instead of x{1}. Usually the slot is narrower or a nearby M.2 or slot shares its lanes: check the lane-sharing table in the motherboard manual, or move the device to a full-width slot.</value>
   </data>
@@ -1070,6 +1073,7 @@ Removal cannot be undone from TweakHub. A removed device comes back only when Wi
   <data name="CautionRemoteSession" xml:space="preserve"><value>You are in a Remote Desktop session: disabling this can cut it off.</value></data>
   <data name="CautionNicBound" xml:space="preserve"><value>A virtual switch or bridge uses this card (Hyper-V, virtual machines).</value></data>
   <data name="CautionCable" xml:space="preserve"><value>A cable plugged in later will not work until you re-enable the card.</value></data>
+  <data name="CautionWireless" xml:space="preserve"><value>Wi-Fi or mobile data on this device will not work until you re-enable it.</value></data>
   <data name="PlanExcludedAudioDefault" xml:space="preserve"><value>An active Windows default uses this audio device. Change the default in Windows Sound settings to make the device eligible.</value></data>
   <data name="OpenSoundSettings" xml:space="preserve"><value>Open Windows Sound settings</value></data>
   <data name="SoundEnhancementsHint" xml:space="preserve"><value>To turn off audio enhancements where available, select your output or microphone in Windows Sound settings. This can affect echo cancellation and noise suppression.</value></data>

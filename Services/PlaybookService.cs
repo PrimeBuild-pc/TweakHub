@@ -223,12 +223,19 @@ public sealed class PlaybookService
                             state = PlaybookPreviewState.Unavailable;
                             break;
                         }
+                        if (!step.TargetEnabled && !TweakService.HasBackup(tweak))
+                        {
+                            // The same answer as the run: already off is fine, turned on by something else cannot be undone here.
+                            var inEffect = await TweakService.Instance.IsInEffectAsync(tweak);
+                            state = inEffect ? PlaybookPreviewState.Unavailable : PlaybookPreviewState.AtTarget;
+                            if (inEffect) detail = L.Get("Scripts:PlaybookPreviewNoBackup");
+                            break;
+                        }
                         if (tweak.Id == NvidiaMemoryTweak.Id)
                         {
                             var targets = step.TargetEnabled ? NvidiaMemoryTweak.Changes() : NvidiaMemoryTweak.BackedUpChanges();
                             state = targets.Count == 0 ? PlaybookPreviewState.Unavailable : CompareRegistry(targets, !step.TargetEnabled);
-                            if (targets.Count == 0) detail = L.Get(step.TargetEnabled
-                                ? "Tweaks:NvidiaContiguousMemoryUnavailable" : "Scripts:PlaybookPreviewNoBackup");
+                            if (targets.Count == 0) detail = L.Get("Tweaks:NvidiaContiguousMemoryUnavailable");
                             break;
                         }
                         var composite = tweak.Id == "disable_windows_ai_policies" && step.TargetEnabled
@@ -237,7 +244,7 @@ public sealed class PlaybookService
                         {
                             var changes = step.TargetEnabled ? composite
                                 : composite.Where(change => registry.HasBackup(change.KeyPath, change.ValueName)).ToArray();
-                            state = changes.Count == 0 ? PlaybookPreviewState.AtTarget : CompareRegistry(changes, !step.TargetEnabled);
+                            state = CompareRegistry(changes, !step.TargetEnabled);
                         }
                         else if (tweak.Type == TweakType.Registry && tweak.Id is not ("disable_hibernation" or "disable_sysmain" or "disable_windows_search"))
                             state = CompareRegistry([new(tweak.RegistryPath, tweak.RegistryKey, tweak.EnabledValue,

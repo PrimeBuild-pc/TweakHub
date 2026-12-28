@@ -78,6 +78,36 @@ public class GitHubToolDownloadServiceTests
         Assert.That(new ExternalToolsPage.ToolItem(tool, _ => { }, null, false).ActionText, Is.EqualTo(TweakHub.Localization.L.Get("Tools:DownloadFromPublisher")));
     }
 
+    [Test]
+    public async Task MemtestVulkanSelectsTheWindowsExecutableForTheExactReleaseTag()
+    {
+        const string repository = "GpuZelenograd/memtest_vulkan";
+        const string api = $"https://api.github.com/repos/{repository}/releases/latest";
+        const string tag = "v0.5.0";
+        const string name = "memtest_vulkan-v0.5.0.exe";
+        const string assetUrl = $"https://github.com/{repository}/releases/download/{tag}/{name}";
+        using var directory = new TestDirectory();
+        using var client = Client((api, Metadata(assetUrl, name, tag)), (assetUrl, Binary(Installer)));
+        var tool = new ExternalTool { DownloadUrl = $"https://github.com/{repository}/releases/latest" };
+        var source = GitHubToolDownloadService.SourceFor(tool, Architecture.X64)!;
+
+        var saved = await new GitHubToolDownloadService(client, () => directory.Path).DownloadAsync(source);
+
+        Assert.That(Path.GetFileName(saved), Is.EqualTo(name));
+    }
+
+    [TestCase("memtest_vulkan")]
+    [TestCase("Video Memory Stress Test")]
+    [TestCase("MemtestCL")]
+    [TestCase("FlexBV Free")]
+    public void DirectDownloadsAreLabelledAsDownloads(string name)
+    {
+        ShortcutService.Instance.Initialize();
+        var tool = ShortcutService.Instance.ExternalTools.Single(entry => entry.Name == name);
+
+        Assert.That(new ExternalToolsPage.ToolItem(tool, _ => { }, null, false).ActionText, Is.EqualTo(TweakHub.Localization.L.Get("Tools:DownloadFromPublisher")));
+    }
+
     [TestCase("https://example.test/installer.exe")]
     [TestCase("https://github.com/fork/Desktop/releases/download/v1.2.3/OpenMouseDesktopSetup.exe")]
     [TestCase(AssetUrl + "?extra")]

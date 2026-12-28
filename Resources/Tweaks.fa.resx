@@ -306,6 +306,7 @@
   <data name="RegistryValueRestored" xml:space="preserve">
     <value>مقدار اصلی رجیستری بازیابی شد.</value>
   </data>
+  <data name="RestoredButStillOn" xml:space="preserve"><value>TweakHub همه مقدارهایی را که ذخیره کرده بود برگرداند، اما تنظیماتی از این بهینه‌سازی هنوز فعال‌اند. آن‌ها از قبل همین‌طور بودند یا برنامه دیگری تنظیمشان کرده است، پس بدون تغییر می‌مانند.</value></data>
   <data name="NoBackupAvailable" xml:space="preserve">
     <value>برای این مقدار نسخه پشتیبانی موجود نیست.</value>
   </data>
@@ -942,12 +943,6 @@ TweakHub مقدار اصلی ثبت‌شده را بازیابی می‌کند.<
   <data name="DetailRestartWindows" xml:space="preserve"><value>برای تکمیل بررسی، Windows را دوباره راه‌اندازی کنید.</value></data>
   <data name="DetailNoRestart" xml:space="preserve"><value>راه‌اندازی مجدد لازم نیست.</value></data>
   <data name="DetailMicrosoftDocumentation" xml:space="preserve"><value>مستندات Microsoft</value></data>
-  <data name="AdvertisingPrivacyPreset" xml:space="preserve"><value>تبلیغات و پیشنهادها</value></data>
-  <data name="AdvertisingPrivacyMachineScope" xml:space="preserve"><value>کل رایانه (این سیاست در Windows Enterprise و Education اثر دارد)</value></data>
-  <data name="AdvertisingPrivacyAlreadyActive" xml:space="preserve"><value>از قبل فعال است</value></data>
-  <data name="AdvertisingPrivacyWillApply" xml:space="preserve"><value>اعمال خواهد شد</value></data>
-  <data name="AdvertisingPrivacyPartiallyActive" xml:space="preserve"><value>{0} فعال، {1} اعمال خواهد شد</value></data>
-  <data name="AdvertisingPrivacyApplyFailed" xml:space="preserve"><value>TweakHub نتوانست پیش‌تنظیم را کامل کند. برای بررسی تنظیمات فعلی، پیش‌نمایش را دوباره باز کنید.</value></data>
   <data name="TweakOperationBusy" xml:space="preserve"><value>عملیات دیگری در حال انجام است. صبر کنید تمام شود و دوباره تلاش کنید.</value></data>
   <data name="TweakVerificationFailed" xml:space="preserve"><value>TweakHub نتوانست وضعیت درخواستی را تأیید کند. پیش از تلاش دوباره، تازه‌سازی و وضعیت فعلی را بررسی کنید.</value></data>
   <data name="RegistryChangedBeforeApply" xml:space="preserve"><value>مقدار رجیستری هنگام آماده‌سازی تغییر کرد. پیش از تلاش دوباره، پیش‌نمایش را تازه کنید.</value></data>

@@ -522,10 +522,16 @@ namespace TweakHub.Views
                 await AppDialog.ShowAsync(Window.GetWindow(this), risk.Item1, risk.Item2);
         }
 
+        /// <summary>
+        /// The switch is disabled while its tweak is applied or restored. A change then comes from re-reading the state
+        /// through the binding, not from the user, and must not start the opposite operation.
+        /// </summary>
+        internal static bool IsUserToggle(bool hasFocus, bool isEnabled) => hasFocus && isEnabled;
+
         private async void TweakToggle_Toggled(object sender, RoutedEventArgs e)
         {
             if (_ignoreToggleEvent || sender is not ToggleSwitch toggle || toggle.Tag is not PerformanceTweak tweak
-                || !toggle.IsKeyboardFocusWithin) return;
+                || !IsUserToggle(toggle.IsKeyboardFocusWithin, toggle.IsEnabled)) return;
 
             var targetState = toggle.IsOn;
             var conflict = TweakService.ConflictReason(tweak, targetState);
@@ -688,59 +694,6 @@ namespace TweakHub.Views
             {
                 await AppDialog.ShowErrorAsync(Window.GetWindow(this), L.Get("Tweaks:BackupFailed"), ex.Message);
             }
-        }
-
-        private async void PreviewAdvertisingPrivacy_Click(object sender, RoutedEventArgs e)
-        {
-            var owner = Window.GetWindow(this);
-            var title = L.Get("Tweaks:AdvertisingPrivacyPreset");
-            AdvertisingPrivacyPreviewButton.IsEnabled = false;
-            try
-            {
-                var tweaks = _tweakService.TweakCategories.SelectMany(category => category.Tweaks).ToArray();
-                var preview = await Task.Run(() => AdvertisingPrivacyPreset.Preview(tweaks,
-                    tweak => TweakService.BuildAllows(tweak, enable: true), _registryService.Matches));
-                var message = string.Join("\n\n", preview.GroupBy(row => row.Tweak).Select(group =>
-                    string.Join("\n", new[] { group.Key.Name, group.Key.Description }
-                        .Concat(group.Select(DescribeAdvertisingPrivacyRow)))));
-
-                if (!preview.Any(row => row.Pending.Count > 0))
-                {
-                    await AppDialog.ShowAsync(owner, title, message);
-                    return;
-                }
-
-                if (!await AppDialog.ConfirmAsync(owner, title, message,
-                        L.Get("Tweaks:Apply"), L.Get("Tweaks:Cancel"))) return;
-
-                var applied = await AdvertisingPrivacyPreset.ApplyAsync(preview, _registryService);
-                _tweakService.RefreshBackupState();
-                await _tweakService.RefreshTweakStatesAsync();
-                NotifyMainWindowBadgeUpdate();
-                if (applied)
-                    await AppDialog.ShowAsync(owner, title, L.Get("Tweaks:TweaksApplied"));
-                else
-                    await AppDialog.ShowErrorAsync(owner, title, L.Get("Tweaks:AdvertisingPrivacyApplyFailed"));
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine(ex);
-                await AppDialog.ShowErrorAsync(owner, title, L.Get("Tweaks:AdvertisingPrivacyApplyFailed"));
-            }
-            finally
-            {
-                AdvertisingPrivacyPreviewButton.IsEnabled = true;
-            }
-        }
-
-        private static string DescribeAdvertisingPrivacyRow(AdvertisingPrivacyPreset.Row row)
-        {
-            var scope = L.Get(row.MachineWide ? "Tweaks:AdvertisingPrivacyMachineScope" : "Scripts:CurrentUser");
-            var state = !row.Available ? L.Get("Tweaks:WindowsBuildUnavailable")
-                : row.Pending.Count == 0 ? L.Get("Tweaks:AdvertisingPrivacyAlreadyActive")
-                : row.Pending.Count == row.Total ? L.Get("Tweaks:AdvertisingPrivacyWillApply")
-                : L.Format("Tweaks:AdvertisingPrivacyPartiallyActive", row.Total - row.Pending.Count, row.Pending.Count);
-            return $"{scope} · {state}";
         }
 
         private async void ApplyAllButton_Click(object sender, RoutedEventArgs e)

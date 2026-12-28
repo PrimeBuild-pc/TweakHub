@@ -683,6 +683,9 @@ SHA-256: ‏{3}
   <data name="LinkOkChipset" xml:space="preserve">
     <value>با همه lane‌ها و سرعت کامل کار می‌کند. از چیپ‌ست می‌گذرد که یک پیوند به CPU را با USB، ‏SATA و دستگاه‌های دیگرش مشترک دارد.</value>
   </data>
+  <data name="LinkLaptopLanes" xml:space="preserve">
+    <value>با x{0} از x{1} کار می‌کند. در لپ‌تاپ تعداد خطوط رابط این کارت را سازنده تعیین می‌کند: چیزی برای تغییر وجود ندارد.</value>
+  </data>
   <data name="LinkLanesMissing" xml:space="preserve">
     <value>با x{0} به‌جای x{1} کار می‌کند. معمولاً اسلات باریک‌تر است یا M.2 یا اسلات نزدیکی lane‌هایش را مشترک دارد: جدول اشتراک lane در دفترچه مادربرد را ببینید، یا دستگاه را به اسلات تمام‌پهنا ببرید.</value>
   </data>
@@ -1070,6 +1073,7 @@ SHA-256: ‏{3}
   <data name="CautionRemoteSession" xml:space="preserve"><value>در نشست Remote Desktop هستید: غیرفعال کردن این می‌تواند آن را قطع کند.</value></data>
   <data name="CautionNicBound" xml:space="preserve"><value>یک سوئیچ یا پل مجازی از این کارت استفاده می‌کند (Hyper-V، ماشین‌های مجازی).</value></data>
   <data name="CautionCable" xml:space="preserve"><value>کابلی که بعداً وصل شود تا کارت را دوباره فعال نکنید کار نمی‌کند.</value></data>
+  <data name="CautionWireless" xml:space="preserve"><value>Wi-Fi یا داده تلفن همراه این دستگاه تا آن را دوباره فعال نکنید کار نمی‌کند.</value></data>
   <data name="PlanExcludedAudioDefault" xml:space="preserve"><value>یک پیش‌فرض فعال Windows از این دستگاه صوتی استفاده می‌کند. برای واجد شرایط شدن دستگاه، پیش‌فرض را در تنظیمات صدای Windows عوض کنید.</value></data>
   <data name="OpenSoundSettings" xml:space="preserve"><value>باز کردن تنظیمات صدای Windows</value></data>
   <data name="SoundEnhancementsHint" xml:space="preserve"><value>برای خاموش کردن بهبودهای صدا در صورت وجود، خروجی یا میکروفون خود را در تنظیمات صدای Windows انتخاب کنید. این می‌تواند بر حذف پژواک و کاهش نویز اثر بگذارد.</value></data>
