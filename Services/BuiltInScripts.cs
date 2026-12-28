@@ -210,8 +210,15 @@ if ($count -eq 0) { throw 'pnputil exported no third-party driver package.' }
 if ($LASTEXITCODE -ne 0) { throw ""ipconfig failed with exit code $LASTEXITCODE"" }
 & netsh.exe winsock reset
 if ($LASTEXITCODE -ne 0) { throw ""Winsock reset failed with exit code $LASTEXITCODE"" }
-& netsh.exe int ip reset
-if ($LASTEXITCODE -ne 0) { throw ""TCP/IP reset failed with exit code $LASTEXITCODE"" }
+$reset = @(& netsh.exe int ip reset)
+$reset
+if ($LASTEXITCODE -ne 0) {
+    # Windows keeps one of its own registry keys that netsh may not rewrite, even as administrator, and netsh then
+    # reports failure after resetting everything else. That single refusal, in the system language, is not one.
+    $denied = (New-Object ComponentModel.Win32Exception 5).Message.TrimEnd('.')
+    if (@($reset | Where-Object { $_.Trim().TrimEnd('.') -eq $denied }).Count -ne 1) { throw ""TCP/IP reset failed with exit code $LASTEXITCODE"" }
+    'One protected Windows setting cannot be rewritten (access denied). All other TCP/IP components were reset.'
+}
 ",
             "network-services-repair" => NetworkServices.RepairScript(),
             "network-services-undo" => NetworkServices.UndoScript(),

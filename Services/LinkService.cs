@@ -212,7 +212,7 @@ public static class LinkService
     }
 
     public static LinkReport Evaluate(IReadOnlyList<PnpDeviceInfo> devices, IReadOnlyDictionary<string, (int Gen, int Width)> vendorLinks,
-        IReadOnlyDictionary<(string Hub, int Port), UsbPortSpeed> usbSpeeds, string board, string cpu)
+        IReadOnlyDictionary<(string Hub, int Port), UsbPortSpeed> usbSpeeds, string board, string cpu, bool laptop = false)
     {
         var byId = devices.GroupBy(device => device.Id, StringComparer.OrdinalIgnoreCase)
             .ToDictionary(group => group.Key, group => group.First(), StringComparer.OrdinalIgnoreCase);
@@ -224,7 +224,7 @@ public static class LinkService
             var (attach, root) = Classify(device, byId);
             var disk = kind == LinkKind.Nvme ? devices.FirstOrDefault(child => child.Present && child.Class == "DiskDrive"
                 && child.Parent.Equals(device.Id, StringComparison.OrdinalIgnoreCase)) : null;
-            checks.Add(Check(device, kind, attach, root, byId, vendorLinks) with { Name = disk?.DisplayName ?? device.DisplayName });
+            checks.Add(Check(device, kind, attach, root, byId, vendorLinks, laptop) with { Name = disk?.DisplayName ?? device.DisplayName });
         }
 
         var boardInfo = BoardCatalog.Find(board);
@@ -344,7 +344,7 @@ public static class LinkService
     }
 
     private static LinkCheck Check(PnpDeviceInfo device, LinkKind kind, LinkAttach attach, PnpDeviceInfo? root,
-        IReadOnlyDictionary<string, PnpDeviceInfo> byId, IReadOnlyDictionary<string, (int Gen, int Width)> vendorLinks)
+        IReadOnlyDictionary<string, PnpDeviceInfo> byId, IReadOnlyDictionary<string, (int Gen, int Width)> vendorLinks, bool laptop)
     {
         int gen = device.LinkGen, width = device.LinkWidth, maxGen = device.MaxLinkGen, maxWidth = device.MaxLinkWidth;
         var (vendor, id) = Ids(device.Id);
@@ -361,8 +361,11 @@ public static class LinkService
 
         if (gen == 0) return Result(LinkStatus.Unknown, "Hidden");
         if (kind == LinkKind.Gpu && attach == LinkAttach.Chipset) return Result(LinkStatus.Bad, "GpuOnChipset");
-        if (width < maxWidth) return Result(LinkStatus.Bad, "LanesMissing", width, maxWidth);
+        // A laptop's Wi-Fi, modem and card reader sit on connectors its maker wired: fewer lanes there is the design.
+        var wired = laptop && kind is LinkKind.Network or LinkKind.Other;
+        if (width < maxWidth && !wired) return Result(LinkStatus.Bad, "LanesMissing", width, maxWidth);
         if (gen < maxGen) return Result(LinkStatus.Check, kind == LinkKind.Gpu ? "GpuGenLower" : "GenLower", GenText(gen), GenText(maxGen));
+        if (width < maxWidth) return Result(LinkStatus.Ok, "LaptopLanes", width, maxWidth);
         return Result(LinkStatus.Ok, attach == LinkAttach.Chipset && kind is LinkKind.Gpu or LinkKind.Nvme ? "OkChipset" : "Ok");
     }
 
@@ -374,6 +377,6 @@ public static class LinkService
         var usbSpeeds = await Task.Run(() => UsbSpeedService.Read(UsbPortDevices(devices, byId).Select(device => (device.Parent, device.Address, device.Id)).ToList()));
         var board = RegistryService.Instance.GetRegistryValue(@"HKEY_LOCAL_MACHINE\HARDWARE\DESCRIPTION\System\BIOS", "BaseBoardProduct") as string ?? string.Empty;
         var cpu = RegistryService.Instance.GetRegistryValue(@"HKEY_LOCAL_MACHINE\HARDWARE\DESCRIPTION\System\CentralProcessor\0", "ProcessorNameString") as string ?? string.Empty;
-        return Evaluate(devices, vendorLinks, usbSpeeds, board.Trim(), cpu.Trim());
+        return Evaluate(devices, vendorLinks, usbSpeeds, board.Trim(), cpu.Trim(), PowerPlanService.HasBattery);
     }
 }

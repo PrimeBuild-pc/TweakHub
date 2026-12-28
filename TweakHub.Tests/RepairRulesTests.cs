@@ -100,6 +100,17 @@ public class RepairRulesTests
         });
     }
 
+    [TestCase(@"\Device\Harddisk2\DR3", "Harddisk2")]
+    [TestCase(@"\Device\RaidPort0", "")]
+    [TestCase(null, "")]
+    public void ADiskEventNamesItsDrive(string? device, string expected)
+    {
+        Assert.That(WorkshopDiagnostics.DiskNumber(device), Is.EqualTo(expected));
+        // The evidence shows the drive, so an error of an unplugged USB stick is not mistaken for one of the PC's own drives.
+        var facts = Healthy with { System = Channel(Event("EventDisk", "disk", expected)) };
+        Assert.That(Finding(facts, RepairCheck.Disks).Evidence, Has.Some.Contains("disk").And.Some.Contains(expected));
+    }
+
     [Test]
     public void DiskWithoutHealthIsNotCalledHealthy() =>
         Assert.That(Finding(Healthy with { Disks = [Disk("Unknown")] }, RepairCheck.Disks).State, Is.EqualTo(FindingState.NotChecked));
