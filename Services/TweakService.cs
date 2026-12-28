@@ -1170,6 +1170,11 @@ namespace TweakHub.Services
         [System.Runtime.InteropServices.DllImport("advapi32.dll")]
         private static extern bool CloseServiceHandle(IntPtr handle);
 
+        // All of them: the old preset backed up every value it wrote. Some alone belong to single switches,
+        // and restoring the preset over those would only report a failure.
+        internal static bool HasLegacyPresetBackup(RegistryService registry, IReadOnlyList<RegistryValueChange> preset) =>
+            preset.All(change => registry.HasBackup(change.KeyPath, change.ValueName));
+
         public async Task<(int restored, int failed, string? windowsUpdateError)> RestoreAllTweaksAsync()
         {
             var restored = 0;
@@ -1196,7 +1201,7 @@ namespace TweakHub.Services
             else
             {
                 var legacyPreset = GetCompositeRegistryChanges("windows_update_security_preset");
-                if (legacyPreset.Any(change => RegistryService.Instance.HasBackup(change.KeyPath, change.ValueName)))
+                if (HasLegacyPresetBackup(RegistryService.Instance, legacyPreset))
                 {
                     if (await RegistryService.Instance.RestoreValuesAsync(legacyPreset, legacyPreset)) restored++; else failed++;
                 }

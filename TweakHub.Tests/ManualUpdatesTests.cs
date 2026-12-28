@@ -135,6 +135,19 @@ public class ManualUpdatesTests
         Assert.That(Read(), Is.EqualTo(new object?[] { 2, 1, null }));
     }
 
+    [Test]
+    public async Task RestoreAllDoesNotTakeTheSwitchBackupsForAnOldPreset()
+    {
+        RegistryValueChange[] preset = [.. TweakService.GetCompositeRegistryChanges("windows_update_security_preset")
+            .Select(change => change with { KeyPath = $@"HKCU\{_subKey}" })];
+        Write(3, null, 0);
+        Assert.That(await Set(true, presetSnapshot: false), Is.Null);
+        Assert.That(TweakService.HasLegacyPresetBackup(_registry, preset), Is.False);
+
+        _registry.CreateBackupValues(preset);
+        Assert.That(TweakService.HasLegacyPresetBackup(_registry, preset), Is.True);
+    }
+
     private Task<string?> Set(bool enable, bool presetSnapshot) =>
         TweakService.SetManualUpdatesAsync(_registry, enable, presetSnapshot, _switch,
             [_switch[0] with { Value = 1 }, _switch[2] with { Value = 1 }]);
