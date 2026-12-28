@@ -1232,6 +1232,15 @@ Cela peut venir d’autorisations insuffisantes ou d’une application cible ind
   <data name="DescriptionWiretap" xml:space="preserve">
     <value>Surveillance du trafic du réseau local. L’installateur Windows de capture nécessite Npcap.</value>
   </data>
+  <data name="OpenGuides" xml:space="preserve">
+    <value>Tutoriels</value>
+  </data>
+  <data name="DescriptionNvidiaModsMats" xml:space="preserve">
+    <value>Diagnostic interne NVIDIA : MATS teste la mémoire vidéo par canal et par puce, MODS toute la carte graphique</value>
+  </data>
+  <data name="DescriptionAmdTserverAgt" xml:space="preserve">
+    <value>Diagnostic interne AMD : TServer teste la mémoire vidéo par canal, AGT lit et contrôle le GPU</value>
+  </data>
   <data name="OpenWebsite" xml:space="preserve">
     <value>Ouvrir le site web</value>
   </data>
@@ -1410,5 +1419,17 @@ Vous aurez ensuite {2} secondes pour confirmer qu’il fonctionne toujours. Sans
   </data>
   <data name="DescriptionStuttometer" xml:space="preserve">
     <value>Indique la cause probable de chaque saccade dans un jeu : compilation des shaders, mémoire vidéo, pilotes, disque ou autres processus occupant le processeur. Portable et open source (GPL-3.0) ; nécessite les droits d’administrateur.</value>
+  </data>
+  <data name="DescriptionVideoMemoryStressTest" xml:space="preserve">
+    <value>Test DirectX qui recherche les erreurs de la mémoire de la carte graphique</value>
+  </data>
+  <data name="DescriptionMemtestCL" xml:space="preserve">
+    <value>Test OpenCL en ligne de commande des erreurs de mémoire et de logique du GPU</value>
+  </data>
+  <data name="DescriptionFlexBVFree" xml:space="preserve">
+    <value>Visionneuse de boardviews pour la réparation de cartes au niveau des composants, édition gratuite</value>
+  </data>
+  <data name="DescriptionAMDVBFlashModded" xml:space="preserve">
+    <value>AMDVBFlash modifié pour Radeon RX 9000 (RDNA4) ; fichiers joints au premier message</value>
   </data>
 </root>

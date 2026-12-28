@@ -10,7 +10,11 @@ public enum GamingItemKind { Service, Login, Task }
 public enum GamingOutcome { StoppedNow, StartupChanged, AlreadyConfigured, Skipped, Failed, Restored, AlreadyRestored, Conflict }
 
 /// <summary>One thing the profile may switch off. Identity is exact: names alone never select an entry.</summary>
-public sealed record GamingCatalogItem(string Id, GamingItemKind Kind, string Identity, string Image, string Signer, bool UserScope, bool LiveStop, bool Prefix = false);
+public sealed record GamingCatalogItem(string Id, GamingItemKind Kind, string Identity, string Image, string Signer, bool UserScope, bool LiveStop, bool Prefix = false)
+{
+    /// <summary>The one trigger list, as Windows writes it, accepted for this task besides the usual schedules.</summary>
+    public string? ExactTriggers { get; init; }
+}
 
 /// <summary>Preset null means eligible; otherwise the outcome it already has and the GamingReason key explaining it.</summary>
 public sealed record GamingPlanItem(GamingCatalogItem Catalog, string Key, string DisplayName, GamingOutcome? Preset, string Reason,
@@ -34,9 +38,11 @@ public sealed record GamingReport(IReadOnlyList<GamingResult> Results, int Proce
 /// <summary>Reversible "Gaming setup": switches off a fixed catalog of background services, logon entries and tasks, never stops anything else.</summary>
 public sealed class GamingProfileService
 {
-    internal const string CatalogVersion = "2026-12-19";
+    internal const string CatalogVersion = "2026-12-26";
     private const string RunKey = @"HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Run";
     private const string ApprovedRunKey = @"HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run";
+
+    private const string TaskNamespace = "http://schemas.microsoft.com/windows/2004/02/mit/task";
 
     internal static readonly IReadOnlyList<GamingCatalogItem> Catalog =
     [
@@ -48,8 +54,10 @@ public sealed class GamingProfileService
         new("EpicGamesLauncher", GamingItemKind.Login, "EpicGamesLauncher", "EpicGamesLauncher.exe", "Epic Games", true, false),
         new("EdgeAutoLaunch", GamingItemKind.Login, "MicrosoftEdgeAutoLaunch_", "msedge.exe", "Microsoft", true, false, true),
         new("CeipConsolidator", GamingItemKind.Task, @"\Microsoft\Windows\Customer Experience Improvement Program\Consolidator", "wsqmcons.exe", "Microsoft", false, false),
-        new("FeedbackDmClient", GamingItemKind.Task, @"\Microsoft\Windows\Feedback\Siuf\DmClient", "dmclient.exe", "Microsoft", false, false),
-        new("FeedbackDmClientScenario", GamingItemKind.Task, @"\Microsoft\Windows\Feedback\Siuf\DmClientOnScenarioDownload", "dmclient.exe", "Microsoft", false, false),
+        new("FeedbackDmClient", GamingItemKind.Task, @"\Microsoft\Windows\Feedback\Siuf\DmClient", "dmclient.exe", "Microsoft", false, false)
+            { ExactTriggers = $"<Triggers xmlns=\"{TaskNamespace}\" />" },
+        new("FeedbackDmClientScenario", GamingItemKind.Task, @"\Microsoft\Windows\Feedback\Siuf\DmClientOnScenarioDownload", "dmclient.exe", "Microsoft", false, false)
+            { ExactTriggers = $"<Triggers xmlns=\"{TaskNamespace}\"><WnfStateChangeTrigger><StateName>7518BEA3390B8A41</StateName></WnfStateChangeTrigger></Triggers>" },
         new("ChromePehDaily", GamingItemKind.Task, @"\GoogleUserPEH\RunPlatformExperienceHelper_Daily", "platform_experience_helper.exe", "Google", true, false),
         new("ChromePehMetrics", GamingItemKind.Task, @"\GoogleUserPEH\RunPlatformExperienceHelper_Metrics", "platform_experience_helper.exe", "Google", true, false),
     ];
@@ -131,8 +139,9 @@ public sealed class GamingProfileService
         {
             if (!string.Equals(entry.TaskUserSid, TaskSid(item, userSid), StringComparison.OrdinalIgnoreCase))
                 return Plan(GamingOutcome.Skipped, "OtherAccount");
-            if (entry.TaskDefinition.Length == 0 || !entry.Trigger.Split(", ").All(trigger =>
-                trigger is "Time" or "Daily" or "Weekly" or "Monthly" or "Logon"))
+            var scheduled = entry.Trigger.Split(", ").All(trigger => trigger is "Time" or "Daily" or "Weekly" or "Monthly" or "Logon");
+            var exact = item.ExactTriggers is { } triggers && entry.TaskDefinition.Contains(triggers, StringComparison.Ordinal);
+            if (entry.TaskDefinition.Length == 0 || !scheduled && !exact)
                 return Plan(GamingOutcome.Skipped, "Unverified");
         }
         if (!entry.Enabled) return Plan(GamingOutcome.AlreadyConfigured);
