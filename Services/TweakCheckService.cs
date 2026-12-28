@@ -121,6 +121,11 @@ public sealed class TweakCheckService
     internal static readonly string[] BcdTimerValues = ["useplatformclock", "disabledynamictick", "useplatformtick", "tscsyncpolicy"];
     private static readonly string[] RawMouseThrottleValues = ["RawMouseThrottleEnabled", "RawMouseThrottleForced", "RawMouseThrottleDuration", "RawMouseThrottleLeeway"];
 
+    private static readonly HashSet<string> LocalizedNo = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "No", "Nein", "Non", "Não", "Nej", "Nee", "Nei", "Nie", "Ne", "Nu", "Nem", "Ei", "Нет", "Ні", "Не", "Όχι", "Hayır", "לא", "لا", "いいえ", "아니요", "否"
+    };
+
     // bcdedit needs administrator rights; without them the timer check reports NeedsAdministrator.
     private const string ScanScript = """
         $ErrorActionPreference = 'SilentlyContinue'
@@ -277,6 +282,8 @@ public sealed class TweakCheckService
         }
         static string Remove(string name) => $"& bcdedit.exe /deletevalue '{{current}}' {name}";
         static bool Is(string left, string right) => left.Equals(right, StringComparison.OrdinalIgnoreCase);
+        // bcdedit writes Yes and No in the Windows language, so a boot option counts as on unless it reads as a "No".
+        static bool On(string value) => !LocalizedNo.Contains(value);
         List<RegistryValueChange> MitigationsRepair()
         {
             // Microsoft uses the same value to turn extra protections on: keep those bits and only clear the ones that switch them off.
@@ -333,14 +340,14 @@ public sealed class TweakCheckService
             Boot("BcdHardware", (name, value) => name.ToLowerInvariant() switch
             {
                 "x2apicpolicy" or "configaccesspolicy" when !Is(value, "Default") => Remove(name),
-                "usephysicaldestination" or "usefirmwarepcisettings" when Is(value, "Yes") => Remove(name),
+                "usephysicaldestination" or "usefirmwarepcisettings" when On(value) => Remove(name),
                 "xsavedisable" when value != "0" => Remove(name),
                 _ => null
             }),
             Boot("BcdLimits", (name, _) => name.ToLowerInvariant() is "numproc" or "truncatememory" or "removememory" ? Remove(name) : null),
             Boot("BcdSecurity", (name, value) => name.ToLowerInvariant() switch
             {
-                "nointegritychecks" or "disableelamdrivers" when Is(value, "Yes") => Remove(name),
+                "nointegritychecks" or "disableelamdrivers" when On(value) => Remove(name),
                 "nx" when Is(value, "AlwaysOff") => "& bcdedit.exe /set '{current}' nx OptIn",
                 _ => null
             }),
@@ -396,8 +403,12 @@ public sealed class TweakCheckService
             var success = await RegistryService.Instance.ApplyValuesWithBackupAsync(changes);
             return new PowerShellResult { Success = success, Error = success ? string.Empty : L.Get("Devices:RepairVerifyFailed") };
         }
-        return await PowerShellService.Instance.ExecuteScriptAsync(check.RepairScript ?? string.Empty, requireAdministrator: true, TimeSpan.FromMinutes(2));
+        return await PowerShellService.Instance.ExecuteScriptAsync(StopOnFailure(check.RepairScript ?? string.Empty), requireAdministrator: true, TimeSpan.FromMinutes(2));
     }
+
+    // The script's exit code is only the last command's: a command that fails must not be hidden by the next one.
+    internal static string StopOnFailure(string script) =>
+        string.Join("\n", script.Split('\n').Select(command => command + "\nif ($LASTEXITCODE) { exit $LASTEXITCODE }"));
 
     public Task<bool> UndoAsync(TweakCheck check) =>
         RegistryService.Instance.RestoreValuesAsync(check.Managed

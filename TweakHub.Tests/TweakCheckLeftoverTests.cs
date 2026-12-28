@@ -48,6 +48,20 @@ public class TweakCheckLeftoverTests
         });
     }
 
+    [TestCase("Sì", TweakCheckStatus.Flagged)]
+    [TestCase("Ja", TweakCheckStatus.Flagged)]
+    [TestCase("Nein", TweakCheckStatus.Ok)]
+    [TestCase("No", TweakCheckStatus.Ok)]
+    public void BootSwitchesAreReadInTheWindowsLanguage(string value, TweakCheckStatus expected)
+    {
+        var checks = Evaluate(bcd: new() { ["nointegritychecks"] = value, ["usephysicaldestination"] = value });
+        Assert.That((checks["BcdSecurity"].Status, checks["BcdHardware"].Status), Is.EqualTo((expected, expected)));
+    }
+
+    [Test]
+    public void AFailedRepairCommandStopsTheScript() =>
+        Assert.That(TweakCheckService.StopOnFailure("a\nb"), Is.EqualTo("a\nif ($LASTEXITCODE) { exit $LASTEXITCODE }\nb\nif ($LASTEXITCODE) { exit $LASTEXITCODE }"));
+
     [Test]
     public void BootOptionsThatWereNotReadAreNotReportedAsDefault()
     {
