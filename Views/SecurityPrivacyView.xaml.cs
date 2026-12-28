@@ -170,10 +170,14 @@ public partial class SecurityPrivacyView : UserControl
         if (!restore && !TryGetSelectedServers(out servers)) return;
         var custom = SelectedPreset == "Custom";
         _dnsBusy = true;
+        DnsUndo.Hide();
         UpdateDnsButtons();
         try
         {
             PowerShellResult result;
+            // The backup keeps the servers from before the first change: only that change can be undone exactly.
+            // Servers typed by hand are shown once more, together with the note about local ones.
+            var undoable = !restore && !custom && !PrivacyService.HasDnsBackup;
             if (restore)
             {
                 result = await PrivacyService.Instance.RestoreDnsAsync();
@@ -187,12 +191,18 @@ public partial class SecurityPrivacyView : UserControl
                 var target = servers is null ? L.Get("Security:DnsAutomatic") : string.Join(", ", servers);
                 var message = L.Format("Security:DnsConfirmMessage", string.Join(", ", adapters.Select(adapter => adapter.Alias)), target);
                 if (custom) message += "\n\n" + L.Get("Security:DnsPiholeNote");
-                if (!await AppDialog.ConfirmAsync(Window.GetWindow(this), L.Get("Security:DnsConfirmTitle"), message, L.Get("Security:DnsApply"), L.Get("Tools:Cancel")))
+                if (!undoable && !await AppDialog.ConfirmAsync(Window.GetWindow(this), L.Get("Security:DnsConfirmTitle"), message, L.Get("Security:DnsApply"), L.Get("Tools:Cancel")))
                     return;
                 result = await PrivacyService.Instance.ApplyDnsAsync(adapters, servers);
             }
 
             await RefreshDnsAsync(showStatus: false);
+            if (result.Success && undoable)
+            {
+                DnsStatusText.Text = string.Empty;
+                DnsUndo.Show(L.Get("Security:DnsApplied"), () => ChangeDnsAsync(restore: true));
+                return;
+            }
             DnsStatusText.Text = !result.Success ? L.Format("Security:DnsFailed", result.Error.Trim())
                 : !restore ? L.Get("Security:DnsApplied")
                 : L.Get(PrivacyService.HasDnsBackup ? "Security:DnsRestorePartial" : "Security:DnsRestored");

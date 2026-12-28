@@ -33,6 +33,9 @@ public sealed record PnpDeviceInfo(string Id, string Name, string Class, string 
     public int LinkWidth { get; init; }
     public int MaxLinkGen { get; init; }
     public int MaxLinkWidth { get; init; }
+    /// <summary>PCI: interrupt types the hardware supports (see <see cref="PciInterrupts"/>), null when Windows does not say, and its message limit.</summary>
+    public int? InterruptSupport { get; init; }
+    public int MaxInterruptMessages { get; init; }
     public DeviceRule? Rule { get; init; }
     public bool DisabledByTweakHub { get; init; }
     /// <summary>Ghosts only: the later of the last arrival and last removal; null when Windows recorded neither.</summary>
@@ -574,6 +577,14 @@ public sealed class DeviceService
         var byId = outcomes.ToDictionary(outcome => outcome.Id, StringComparer.OrdinalIgnoreCase);
         return requested.Select(item => byId.GetValueOrDefault(item.Device.Id)
             ?? new DeviceOutcome(item.Device.Id, item.Device.DisplayName, OutcomeStatus.Skipped, "changed")).ToList();
+    });
+
+    /// <summary>Undoes a re-enable: the given devices, read while they were disabled, go back to disabled if they are still the same.</summary>
+    internal Task<IReadOnlyList<DeviceOutcome>> DisableAgainAsync(IReadOnlyList<PnpDeviceInfo> devices) => Serialized(() =>
+    {
+        var operation = Guid.NewGuid().ToString("N");
+        return RunOperationAsync(BuildDisableManyScript(devices.Select(device => (device.Id, device.Class, device.Parent, device.Service)), operation),
+            "disable", operation, devices.Select(device => (device.Id, device.DisplayName)).ToList());
     });
 
     /// <summary>Enables what the last disable left disabled, including after a partial run or before a restart.</summary>

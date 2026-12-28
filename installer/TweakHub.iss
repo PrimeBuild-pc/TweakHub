@@ -133,12 +133,36 @@ begin
     Result := MsgBox(CustomMessage('RemoveData'), mbConfirmation, MB_OKCANCEL or MB_DEFBUTTON2) = IDOK;
 end;
 
+// "Open without the UAC prompt" registers one task per account. Same prefix as ElevatedLaunch.TaskPrefix.
+procedure RemoveLaunchTasks();
+var
+  Service, Folder, Tasks: Variant;
+  Name: String;
+  I: Integer;
+begin
+  try
+    Service := CreateOleObject('Schedule.Service');
+    Service.Connect();
+    Folder := Service.GetFolder('\');
+    Tasks := Folder.GetTasks(1); // 1: hidden tasks too
+    for I := Tasks.Count downto 1 do
+    begin
+      Name := Tasks.Item(I).Name;
+      if Pos('TweakHub_Launch_', Name) = 1 then
+        Folder.DeleteTask(Name, 0);
+    end;
+  except
+    Log('Launch tasks not removed: ' + GetExceptionMessage);
+  end;
+end;
+
 // [UninstallDelete] expands {userappdata} and {localappdata} at install time, so it would clean the account
 // that installed TweakHub. Expanding them here cleans the account that runs the uninstaller instead.
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 var
   Local: String;
 begin
+  if CurUninstallStep = usUninstall then RemoveLaunchTasks();
   if CurUninstallStep <> usPostUninstall then Exit;
   DelTree(ExpandConstant('{userappdata}\TweakHub'), True, True, True);
   Local := ExpandConstant('{localappdata}\TweakHub');

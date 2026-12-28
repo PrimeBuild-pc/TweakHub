@@ -14,6 +14,9 @@ internal static class Program
             return PlaybookPreviewCli.RunAsync(args[1..], Console.Out, Console.Error).GetAwaiter().GetResult();
         }
 
+        if (args is [ElevatedLaunch.BrokerArgument, var userSid]) return ElevatedLaunch.RunBroker(userSid);
+        if (ElevatedLaunch.HandOver(args)) return 0;
+
         var app = new App();
         app.InitializeComponent();
         return app.Run();

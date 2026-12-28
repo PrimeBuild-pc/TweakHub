@@ -168,6 +168,11 @@
   <data name="MsiNotSupported" xml:space="preserve">
     <value>Le pilote de ce périphérique ne déclare pas la prise en charge de MSI.</value>
   </data>
+  <data name="ColumnHardware" xml:space="preserve"><value>Pris en charge par le matériel</value></data>
+  <data name="MsiHardwareMaximum" xml:space="preserve"><value>{0} (jusqu’à {1})</value></data>
+  <data name="MsiBlockedStorage" xml:space="preserve"><value>Les contrôleurs de stockage restent tels que Windows les a réglés : une valeur incorrecte ici peut empêcher le PC de démarrer.</value></data>
+  <data name="MsiBlockedHardware" xml:space="preserve"><value>Le matériel de ce périphérique ne prend pas en charge MSI : l’activer pourrait l’empêcher de fonctionner.</value></data>
+  <data name="MsiBlockedDriver" xml:space="preserve"><value>Le pilote de ce périphérique désactive MSI : TweakHub ne le force donc pas.</value></data>
   <data name="AffinityHint" xml:space="preserve">
     <value>Sélectionnez les CPU pouvant traiter les interruptions de ce périphérique. Tout décoché conserve le réglage actuel ; utilisez Restaurer l’original pour revenir à l’automatique.</value>
   </data>
@@ -538,6 +543,8 @@
     <value>Un outil de tweaking a abaissé la valeur maximale que Windows autorise pour l’état minimal du processeur (normalement 100 %). Le réglage reste bloqué à cette valeur, l’éditeur de mode d’alimentation ne peut pas l’augmenter et le réglage de bridage CPU peut échouer. La réparation remet la limite Windows de 100 %.</value>
   </data>
   <data name="CheckStatusReview" xml:space="preserve"><value>Différent de la valeur par défaut de Windows, peut-être volontairement</value></data>
+  <data name="CheckSetByTweakHub" xml:space="preserve"><value>Vous l’avez désactivé dans TweakHub (Réglages du Registre › Réduire la sécurité) : c’est votre choix et non un dégât laissé par un autre outil. « Annuler » restaure la valeur précédente.</value></data>
+  <data name="CheckItemSetByTweakHub" xml:space="preserve"><value>défini par vous dans TweakHub</value></data>
   <data name="ChecksReviewSummary" xml:space="preserve"><value>{0} à examiner : ils ont peut-être été définis volontairement.</value></data>
   <data name="CheckItemsHint" xml:space="preserve"><value>Vous ou un autre programme (par exemple ThreadPilot) les avez peut-être définis volontairement. Sélectionnez uniquement ceux à remettre à la valeur par défaut de Windows.</value></data>
   <data name="CheckSelectFirst" xml:space="preserve"><value>Sélectionnez d’abord au moins une entrée.</value></data>
@@ -1065,7 +1072,6 @@ La suppression ne peut pas être annulée depuis TweakHub. Un périphérique ret
   <data name="PresetHint" xml:space="preserve"><value>Standard ne recommande que les périphériques clairement inutilisés. Jeu recommande aussi les cartes réseau sans câble et les fonctions audio inutilisées.</value></data>
   <data name="UndoLast" xml:space="preserve"><value>Annuler la dernière désactivation</value></data>
   <data name="UndoLastHint" xml:space="preserve"><value>Réactive ce que la dernière exécution de « Désactiver l’inutilisé » a désactivé, même si elle s’est arrêtée à mi-chemin ou avant un redémarrage.</value></data>
-  <data name="UndoLastConfirm" xml:space="preserve"><value>Réactiver les périphériques désactivés lors de la dernière exécution ?</value></data>
   <data name="PlanExcludedState" xml:space="preserve"><value>Pas en état de fonctionnement.</value></data>
   <data name="PlanExcludedAvoid" xml:space="preserve"><value>Désactivation non recommandée.</value></data>
   <data name="PlanExcludedClass" xml:space="preserve"><value>Classe de périphérique essentielle : jamais proposée.</value></data>
@@ -1151,4 +1157,7 @@ La suppression ne peut pas être annulée depuis TweakHub. Un périphérique ret
   <data name="InventoryAppImpactSolitaire" xml:space="preserve"><value>Vous perdez l’accès aux jeux et défis de cette collection.</value></data>
   <data name="InventoryAppImpactFeedback" xml:space="preserve"><value>Vous perdez l’appli d’envoi et de suivi des commentaires Windows.</value></data>
   <data name="InventoryAppReinstallHint" xml:space="preserve"><value>Vous pouvez réinstaller ces applications depuis le Microsoft Store via la liste dans TweakHub.</value></data>
+  <data name="EnableAllDone" xml:space="preserve">
+    <value>Périphériques réactivés : {0}</value>
+  </data>
 </root>

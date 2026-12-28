@@ -168,6 +168,11 @@
   <data name="MsiNotSupported" xml:space="preserve">
     <value>該裝置的驅動程式未聲明支援 MSI。</value>
   </data>
+  <data name="ColumnHardware" xml:space="preserve"><value>硬體支援</value></data>
+  <data name="MsiHardwareMaximum" xml:space="preserve"><value>{0}（最多 {1}）</value></data>
+  <data name="MsiBlockedStorage" xml:space="preserve"><value>儲存控制器維持 Windows 的設定：此處的錯誤值可能導致電腦無法啟動。</value></data>
+  <data name="MsiBlockedHardware" xml:space="preserve"><value>此裝置的硬體不支援 MSI，開啟後可能導致它無法運作。</value></data>
+  <data name="MsiBlockedDriver" xml:space="preserve"><value>此裝置的驅動程式關閉了 MSI，因此 TweakHub 不會強制開啟。</value></data>
   <data name="AffinityHint" xml:space="preserve">
     <value>選擇可處理該裝置中斷的 CPU。全部不選則保持目前設定；使用「恢復原始設定」可恢復為自動。</value>
   </data>
@@ -538,6 +543,8 @@
     <value>某個最佳化工具降低了 Windows 允許的最小處理器狀態上限（通常為 100%）。該設定會卡在這個值，電源計劃編輯器無法調高它，CPU 節流最佳化也可能失敗。修復會恢復 Windows 的 100% 上限。</value>
   </data>
   <data name="CheckStatusReview" xml:space="preserve"><value>不是 Windows 預設值，可能是刻意設定</value></data>
+  <data name="CheckSetByTweakHub" xml:space="preserve"><value>這是你在 TweakHub 中關閉的（登錄檔調整 › 降低安全性），因此是你的選擇，而不是其他工具留下的損壞。「復原」可還原先前的值。</value></data>
+  <data name="CheckItemSetByTweakHub" xml:space="preserve"><value>由你在 TweakHub 中設定</value></data>
   <data name="ChecksReviewSummary" xml:space="preserve"><value>{0} 項待檢視：它們可能是刻意設定的。</value></data>
   <data name="CheckItemsHint" xml:space="preserve"><value>這些值可能是你或其他程式（例如 ThreadPilot）刻意設定的。僅選取要恢復為 Windows 預設值的項目。</value></data>
   <data name="CheckSelectFirst" xml:space="preserve"><value>請先至少選取一個項目。</value></data>
@@ -1065,7 +1072,6 @@ SHA-256：{3}
   <data name="PresetHint" xml:space="preserve"><value>「標準」僅推薦明顯未使用的裝置。「遊戲」還會推薦未接網線的網路卡和你不使用的音訊功能。</value></data>
   <data name="UndoLast" xml:space="preserve"><value>復原上次停用</value></data>
   <data name="UndoLastHint" xml:space="preserve"><value>重新啟用上次「停用未使用的裝置」所停用的項目，即使它中途停止或在重新啟動之前也可以。</value></data>
-  <data name="UndoLastConfirm" xml:space="preserve"><value>要重新啟用上次停用所關閉的裝置嗎？</value></data>
   <data name="PlanExcludedState" xml:space="preserve"><value>不處於正常工作狀態。</value></data>
   <data name="PlanExcludedAvoid" xml:space="preserve"><value>不建議停用。</value></data>
   <data name="PlanExcludedClass" xml:space="preserve"><value>核心裝置類別：從不提供。</value></data>
@@ -1151,4 +1157,7 @@ SHA-256：{3}
   <data name="InventoryAppImpactSolitaire" xml:space="preserve"><value>你將無法使用此合集中的遊戲和挑戰。</value></data>
   <data name="InventoryAppImpactFeedback" xml:space="preserve"><value>你將無法透過此套用提交和跟蹤 Windows 反饋。</value></data>
   <data name="InventoryAppReinstallHint" xml:space="preserve"><value>可以在 TweakHub 的套用清單中開啟 Microsoft Store 並重新安裝這些套用。</value></data>
+  <data name="EnableAllDone" xml:space="preserve">
+    <value>已重新啟用的裝置：{0}</value>
+  </data>
 </root>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Độ trễ trình điều khiển (DPC/ISR)</value></data>
+  <data name="Description" xml:space="preserve"><value>Đo thời gian bộ xử lý mà mỗi trình điều khiển dùng cho các lệnh gọi thủ tục trì hoãn (DPC) và các thủ tục ngắt (ISR). Hãy mở trò chơi hoặc tải bạn quan tâm rồi đo. Không có gì trên hệ thống bị thay đổi.</value></data>
+  <data name="Duration" xml:space="preserve"><value>Thời lượng</value></data>
+  <data name="Seconds" xml:space="preserve"><value>{0} giây</value></data>
+  <data name="Measure" xml:space="preserve"><value>Đo</value></data>
+  <data name="Measuring" xml:space="preserve"><value>Đang đo trong {0} giây. Cứ dùng máy như bình thường.</value></data>
+  <data name="NeedsAdmin" xml:space="preserve"><value>Theo dõi nhân cần quyền quản trị viên.</value></data>
+  <data name="NeedsAdminAccount" xml:space="preserve"><value>Theo dõi nhân cần quyền quản trị viên. Hãy đăng nhập bằng tài khoản quản trị viên để sử dụng.</value></data>
+  <data name="RestartAsAdmin" xml:space="preserve"><value>Khởi động lại với quyền quản trị viên</value></data>
+  <data name="ColumnDriver" xml:space="preserve"><value>Trình điều khiển</value></data>
+  <data name="ColumnProduct" xml:space="preserve"><value>Sản phẩm và công ty</value></data>
+  <data name="ColumnTotal" xml:space="preserve"><value>Tổng (ms)</value></data>
+  <data name="ColumnShare" xml:space="preserve"><value>CPU (%)</value></data>
+  <data name="ColumnEvents" xml:space="preserve"><value>Sự kiện</value></data>
+  <data name="ColumnLongest" xml:space="preserve"><value>Dài nhất (µs)</value></data>
+  <data name="ColumnCpus" xml:space="preserve"><value>CPU</value></data>
+  <data name="Summary" xml:space="preserve"><value>Số trình điều khiển ghi nhận: {0}. Đo trong {1:0.#} giây. Tổng thời gian DPC và ngắt: {2:0.##} ms.</value></data>
+  <data name="EventsLost" xml:space="preserve"><value>Windows đã mất {0} sự kiện nên tổng số thấp hơn thực tế.</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>Đã hủy phép đo.</value></data>
+  <data name="NoData" xml:space="preserve"><value>Không ghi nhận được DPC hay ngắt nào.</value></data>
+  <data name="Failed" xml:space="preserve"><value>Đo thất bại: {0}</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Địa chỉ không xác định</value></data>
+  <data name="Note" xml:space="preserve"><value>Thời gian được tính cho tệp chứa thủ tục. Các tệp hệ thống và khung (ntoskrnl.exe, Wdf01000.sys, ndis.sys, storport.sys) cũng xử lý công việc thay cho trình điều khiển khác. CPU (%) là tỷ lệ trên toàn bộ bộ xử lý logic trong thời gian đo.</value></data>
+</root>

@@ -168,6 +168,11 @@
   <data name="MsiNotSupported" xml:space="preserve">
     <value>لا يعلن برنامج تشغيل هذا الجهاز دعمه لـ MSI.</value>
   </data>
+  <data name="ColumnHardware" xml:space="preserve"><value>يدعمه العتاد</value></data>
+  <data name="MsiHardwareMaximum" xml:space="preserve"><value>{0} (حتى {1})</value></data>
+  <data name="MsiBlockedStorage" xml:space="preserve"><value>تبقى وحدات تحكم التخزين كما ضبطها Windows: فالقيمة الخاطئة هنا قد تمنع الكمبيوتر من بدء التشغيل.</value></data>
+  <data name="MsiBlockedHardware" xml:space="preserve"><value>لا يدعم عتاد هذا الجهاز MSI، لذا قد يؤدي تشغيله إلى توقف الجهاز عن العمل.</value></data>
+  <data name="MsiBlockedDriver" xml:space="preserve"><value>يوقف برنامج تشغيل هذا الجهاز MSI، لذا لا يفرضه TweakHub.</value></data>
   <data name="AffinityHint" xml:space="preserve">
     <value>حدد المعالجات التي يمكنها معالجة مقاطعات هذا الجهاز. اترك الكل غير محدد للإبقاء على الإعداد الحالي؛ استخدم "استعادة الأصلي" للعودة إلى التلقائي.</value>
   </data>
@@ -538,6 +543,8 @@
     <value>خفضت أداة تعديل أعلى قيمة يسمح بها Windows للحد الأدنى لحالة المعالج (عادةً 100%). يبقى الإعداد عالقًا عند تلك القيمة، ولا يستطيع محرر خطة الطاقة رفعه، وقد يفشل تعديل خنق المعالج. يعيد الإصلاح حد Windows البالغ 100%.</value>
   </data>
   <data name="CheckStatusReview" xml:space="preserve"><value>ليس الإعداد الافتراضي لـ Windows، وربما عن قصد</value></data>
+  <data name="CheckSetByTweakHub" xml:space="preserve"><value>أوقفت هذا بنفسك في TweakHub (تعديلات السجل › تقليل الأمان)، فهو اختيارك وليس ضررًا تركته أداة أخرى. يستعيد «تراجع» القيمة السابقة.</value></data>
+  <data name="CheckItemSetByTweakHub" xml:space="preserve"><value>ضبطته أنت في TweakHub</value></data>
   <data name="ChecksReviewSummary" xml:space="preserve"><value>{0} للمراجعة: ربما ضُبطت عن قصد.</value></data>
   <data name="CheckItemsHint" xml:space="preserve"><value>ربما ضبطت أنت أو برنامج آخر (مثل ThreadPilot) هذه القيم عن قصد. حدّد فقط ما تريد إعادته إلى إعداد Windows الافتراضي.</value></data>
   <data name="CheckSelectFirst" xml:space="preserve"><value>حدّد إدخالًا واحدًا على الأقل أولًا.</value></data>
@@ -1065,7 +1072,6 @@ SHA-256: {3}
   <data name="PresetHint" xml:space="preserve"><value>يوصي "قياسي" بالأجهزة غير المستخدمة بوضوح فقط. ويوصي "الألعاب" أيضًا ببطاقات الشبكة دون كابل ووظائف الصوت التي لا تستخدمها.</value></data>
   <data name="UndoLast" xml:space="preserve"><value>التراجع عن آخر تعطيل</value></data>
   <data name="UndoLastHint" xml:space="preserve"><value>يعيد تشغيل ما أوقفه آخر تنفيذ لـ "تعطيل غير المستخدَمة"، حتى لو توقف في منتصف الطريق أو قبل إعادة التشغيل.</value></data>
-  <data name="UndoLastConfirm" xml:space="preserve"><value>هل تريد إعادة تمكين الأجهزة التي أوقفها آخر تعطيل؟</value></data>
   <data name="PlanExcludedState" xml:space="preserve"><value>ليس في حالة عمل.</value></data>
   <data name="PlanExcludedAvoid" xml:space="preserve"><value>تعطيله غير مُوصى به.</value></data>
   <data name="PlanExcludedClass" xml:space="preserve"><value>فئة أجهزة أساسية: لا تُعرض أبدًا.</value></data>
@@ -1151,4 +1157,7 @@ SHA-256: {3}
   <data name="InventoryAppImpactSolitaire" xml:space="preserve"><value>تفقد الوصول إلى الألعاب والتحديات في هذه المجموعة.</value></data>
   <data name="InventoryAppImpactFeedback" xml:space="preserve"><value>تفقد التطبيق المخصص لإرسال ملاحظات Windows ومتابعتها.</value></data>
   <data name="InventoryAppReinstallHint" xml:space="preserve"><value>يمكنك إعادة تثبيت هذه التطبيقات من Microsoft Store باستخدام قائمة التطبيقات في TweakHub.</value></data>
+  <data name="EnableAllDone" xml:space="preserve">
+    <value>الأجهزة التي أُعيد تمكينها: {0}</value>
+  </data>
 </root>

@@ -74,6 +74,13 @@ public sealed class OptionalServicesService
                 JsonRead.Int(item, "Delayed"), JsonRead.Text(item, "Status"), JsonRead.Bool(item, "Exists"))).ToList();
     }
 
+    /// <summary>
+    /// How to put a change back exactly: the mode to set, or null to restore the saved original. Not exact when the
+    /// original was saved earlier and somebody has set the service back to automatic since.
+    /// </summary>
+    internal static (bool Exact, int? Mode) UndoOf(OptionalService now, int? change, bool managed, bool canChange) =>
+        change is not null && !managed ? (now.Start is 2 or 3 or 4, null) : (canChange && now.Start is 3 or 4, now.Start);
+
     public Task<IReadOnlyList<OptionalService>> ScanAsync() => _scan();
 
     private static async Task<IReadOnlyList<OptionalService>> ScanLiveAsync()

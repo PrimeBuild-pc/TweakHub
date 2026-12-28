@@ -168,6 +168,11 @@
   <data name="MsiNotSupported" xml:space="preserve">
     <value>Der Treiber dieses Geräts meldet keine MSI-Unterstützung.</value>
   </data>
+  <data name="ColumnHardware" xml:space="preserve"><value>Hardware unterstützt</value></data>
+  <data name="MsiHardwareMaximum" xml:space="preserve"><value>{0} (bis zu {1})</value></data>
+  <data name="MsiBlockedStorage" xml:space="preserve"><value>Speichercontroller bleiben so, wie Windows sie eingestellt hat: Ein falscher Wert kann hier den Start des PCs verhindern.</value></data>
+  <data name="MsiBlockedHardware" xml:space="preserve"><value>Dieses Gerät hat keine MSI-Unterstützung in der Hardware, das Einschalten könnte es daher außer Funktion setzen.</value></data>
+  <data name="MsiBlockedDriver" xml:space="preserve"><value>Der Treiber dieses Geräts schaltet MSI aus, daher erzwingt TweakHub es nicht.</value></data>
   <data name="AffinityHint" xml:space="preserve">
     <value>Wählen Sie die CPUs, die die Interrupts dieses Geräts bearbeiten dürfen. Lassen Sie alle aus, um die aktuelle Einstellung zu behalten; mit „Original wiederherstellen“ kehren Sie zu automatisch zurück.</value>
   </data>
@@ -538,6 +543,8 @@
     <value>Ein Tuning-Tool hat den höchsten Wert gesenkt, den Windows für den minimalen Prozessorzustand zulässt (normal 100 %). Die Einstellung bleibt auf diesem Wert hängen, der Energieplan-Editor kann sie nicht erhöhen und der Tweak zur CPU-Drosselung kann fehlschlagen. Die Reparatur setzt die Windows-Grenze von 100 % zurück.</value>
   </data>
   <data name="CheckStatusReview" xml:space="preserve"><value>Nicht der Windows-Standard, möglicherweise gewollt</value></data>
+  <data name="CheckSetByTweakHub" xml:space="preserve"><value>Sie haben dies in TweakHub ausgeschaltet (Registrierungs-Tweaks › Sicherheit verringern): Es ist also Ihre Entscheidung und kein Schaden, den ein anderes Tool hinterlassen hat. „Rückgängig“ stellt den vorherigen Wert wieder her.</value></data>
+  <data name="CheckItemSetByTweakHub" xml:space="preserve"><value>von Ihnen in TweakHub festgelegt</value></data>
   <data name="ChecksReviewSummary" xml:space="preserve"><value>{0} zu überprüfen: Sie wurden möglicherweise absichtlich so eingestellt.</value></data>
   <data name="CheckItemsHint" xml:space="preserve"><value>Sie oder ein anderes Programm (zum Beispiel ThreadPilot) haben diese Werte möglicherweise absichtlich gesetzt. Wählen Sie nur die aus, die auf den Windows-Standard zurückgesetzt werden sollen.</value></data>
   <data name="CheckSelectFirst" xml:space="preserve"><value>Wählen Sie zuerst mindestens einen Eintrag aus.</value></data>
@@ -1065,7 +1072,6 @@ Das Entfernen kann in TweakHub nicht rückgängig gemacht werden. Ein entferntes
   <data name="PresetHint" xml:space="preserve"><value>„Standard“ empfiehlt nur eindeutig ungenutzte Geräte. „Gaming“ empfiehlt zusätzlich Netzwerkkarten ohne Kabel und Audiofunktionen, die Sie nicht nutzen.</value></data>
   <data name="UndoLast" xml:space="preserve"><value>Letztes Deaktivieren rückgängig</value></data>
   <data name="UndoLastHint" xml:space="preserve"><value>Schaltet wieder ein, was der letzte Lauf von „Ungenutzte deaktivieren“ abgeschaltet hat, auch wenn er auf halbem Weg oder vor einem Neustart abgebrochen ist.</value></data>
-  <data name="UndoLastConfirm" xml:space="preserve"><value>Die beim letzten Lauf deaktivierten Geräte wieder aktivieren?</value></data>
   <data name="PlanExcludedState" xml:space="preserve"><value>Nicht funktionsfähig.</value></data>
   <data name="PlanExcludedAvoid" xml:space="preserve"><value>Deaktivieren wird nicht empfohlen.</value></data>
   <data name="PlanExcludedClass" xml:space="preserve"><value>Zentrale Geräteklasse: wird nie angeboten.</value></data>
@@ -1151,4 +1157,7 @@ Das Entfernen kann in TweakHub nicht rückgängig gemacht werden. Ein entferntes
   <data name="InventoryAppImpactSolitaire" xml:space="preserve"><value>Sie verlieren den Zugriff auf die Spiele und Herausforderungen dieser Sammlung.</value></data>
   <data name="InventoryAppImpactFeedback" xml:space="preserve"><value>Sie verlieren die App zum Senden und Verfolgen von Windows-Feedback.</value></data>
   <data name="InventoryAppReinstallHint" xml:space="preserve"><value>Sie können diese Apps über die App-Liste in TweakHub aus dem Microsoft Store neu installieren.</value></data>
+  <data name="EnableAllDone" xml:space="preserve">
+    <value>Wieder aktivierte Geräte: {0}</value>
+  </data>
 </root>

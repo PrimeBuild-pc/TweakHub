@@ -168,6 +168,11 @@
   <data name="MsiNotSupported" xml:space="preserve">
     <value>Az eszköz illesztőprogramja nem deklarál MSI-támogatást.</value>
   </data>
+  <data name="ColumnHardware" xml:space="preserve"><value>Hardveres támogatás</value></data>
+  <data name="MsiHardwareMaximum" xml:space="preserve"><value>{0} (legfeljebb {1})</value></data>
+  <data name="MsiBlockedStorage" xml:space="preserve"><value>A tárolóvezérlők úgy maradnak, ahogy a Windows beállította őket: egy rossz érték itt megakadályozhatja a számítógép elindulását.</value></data>
+  <data name="MsiBlockedHardware" xml:space="preserve"><value>Ennek az eszköznek a hardvere nem támogatja az MSI-t, ezért a bekapcsolása működésképtelenné teheti.</value></data>
+  <data name="MsiBlockedDriver" xml:space="preserve"><value>Az eszköz illesztőprogramja kikapcsolja az MSI-t, ezért a TweakHub nem kényszeríti ki.</value></data>
   <data name="AffinityHint" xml:space="preserve">
     <value>Jelölje ki az eszköz megszakításait kezelhető CPU-kat. Az aktuális beállítás megtartásához hagyja mindet kikapcsolva; az automatikushoz az „Eredeti visszaállítása” gombot használja.</value>
   </data>
@@ -538,6 +543,8 @@
     <value>Egy finomhangoló eszköz lecsökkentette a minimális processzorállapot Windows által engedett legnagyobb értékét (normál esetben 100%). A beállítás ezen az értéken ragad, az energiaséma-szerkesztő nem tudja emelni, és a CPU-visszafogás finomhangolás sikertelen lehet. A javítás visszaállítja a Windows 100%-os korlátját.</value>
   </data>
   <data name="CheckStatusReview" xml:space="preserve"><value>Nem a Windows alapértéke, talán szándékosan</value></data>
+  <data name="CheckSetByTweakHub" xml:space="preserve"><value>Ezt Ön kapcsolta ki a TweakHubban (Registry-beállítások › Biztonság csökkentése): ez az Ön döntése, nem egy másik eszköz által hagyott kár. A „Visszavonás” visszaállítja az előző értéket.</value></data>
+  <data name="CheckItemSetByTweakHub" xml:space="preserve"><value>Ön állította be a TweakHubban</value></data>
   <data name="ChecksReviewSummary" xml:space="preserve"><value>{0} átnézendő: lehet, hogy szándékosan állították be őket.</value></data>
   <data name="CheckItemsHint" xml:space="preserve"><value>Ezeket Ön vagy egy másik program (például a ThreadPilot) szándékosan is beállíthatta. Csak azokat jelölje ki, amelyeket vissza szeretne állítani a Windows alapértelmezésére.</value></data>
   <data name="CheckSelectFirst" xml:space="preserve"><value>Először jelöljön ki legalább egy bejegyzést.</value></data>
@@ -1065,7 +1072,6 @@ Az eltávolítás a TweakHubból nem vonható vissza. Az eltávolított eszköz 
   <data name="PresetHint" xml:space="preserve"><value>A Normál csak a nyilvánvalóan nem használt eszközöket javasolja. A Játék a kábel nélküli hálózati kártyákat és a nem használt hangfunkciókat is.</value></data>
   <data name="UndoLast" xml:space="preserve"><value>Utolsó letiltás visszavonása</value></data>
   <data name="UndoLastHint" xml:space="preserve"><value>Visszakapcsolja, amit az utolsó „Nem használtak letiltása” futtatás kikapcsolt, akkor is, ha félúton vagy újraindítás előtt megállt.</value></data>
-  <data name="UndoLastConfirm" xml:space="preserve"><value>Újraengedélyezi az utolsó letiltáskor kikapcsolt eszközöket?</value></data>
   <data name="PlanExcludedState" xml:space="preserve"><value>Nincs működő állapotban.</value></data>
   <data name="PlanExcludedAvoid" xml:space="preserve"><value>A letiltása nem ajánlott.</value></data>
   <data name="PlanExcludedClass" xml:space="preserve"><value>Alapvető eszközosztály: soha nem ajánljuk fel.</value></data>
@@ -1151,4 +1157,7 @@ Az eltávolítás a TweakHubból nem vonható vissza. Az eltávolított eszköz 
   <data name="InventoryAppImpactSolitaire" xml:space="preserve"><value>Elveszíti a hozzáférést a gyűjtemény játékaihoz és kihívásaihoz.</value></data>
   <data name="InventoryAppImpactFeedback" xml:space="preserve"><value>Elveszíti a Windows-visszajelzések beküldésére és követésére szolgáló alkalmazást.</value></data>
   <data name="InventoryAppReinstallHint" xml:space="preserve"><value>Ezeket az alkalmazásokat a Microsoft Store-ból telepítheti újra a TweakHub alkalmazáslistájával.</value></data>
+  <data name="EnableAllDone" xml:space="preserve">
+    <value>Újra engedélyezett eszközök: {0}</value>
+  </data>
 </root>

@@ -168,6 +168,11 @@
   <data name="MsiNotSupported" xml:space="preserve">
     <value>このデバイスのドライバーは MSI 対応を宣言していません。</value>
   </data>
+  <data name="ColumnHardware" xml:space="preserve"><value>ハードウェア対応</value></data>
+  <data name="MsiHardwareMaximum" xml:space="preserve"><value>{0} (最大 {1})</value></data>
+  <data name="MsiBlockedStorage" xml:space="preserve"><value>ストレージ コントローラーは Windows の設定のままにします。ここで誤った値を設定すると、PC が起動しなくなることがあります。</value></data>
+  <data name="MsiBlockedHardware" xml:space="preserve"><value>このデバイスはハードウェアが MSI に対応していないため、オンにすると動作しなくなる可能性があります。</value></data>
+  <data name="MsiBlockedDriver" xml:space="preserve"><value>このデバイスのドライバーは MSI をオフにしているため、TweakHub は強制しません。</value></data>
   <data name="AffinityHint" xml:space="preserve">
     <value>このデバイスの割り込みを処理できる CPU を選びます。すべてオフにすると現在の設定を維持します。自動に戻すには「元に戻す」を使います。</value>
   </data>
@@ -538,6 +543,8 @@
     <value>チューニングツールが、最小のプロセッサの状態に Windows が許可する上限値（通常は 100%）を下げています。設定はその値に固定され、電源プランエディターでは上げられず、CPU スロットリングの調整が失敗する場合があります。修復すると Windows の上限 100% に戻ります。</value>
   </data>
   <data name="CheckStatusReview" xml:space="preserve"><value>Windows の既定値と異なります（意図的かもしれません）</value></data>
+  <data name="CheckSetByTweakHub" xml:space="preserve"><value>これは TweakHub でご自身がオフにしました (レジストリ調整 › セキュリティを下げる)。ご自身の選択であり、他のツールが残した損傷ではありません。「元に戻す」で以前の値に戻ります。</value></data>
+  <data name="CheckItemSetByTweakHub" xml:space="preserve"><value>TweakHub でご自身が設定</value></data>
   <data name="ChecksReviewSummary" xml:space="preserve"><value>確認対象: {0} 件。意図的に設定された可能性があります。</value></data>
   <data name="CheckItemsHint" xml:space="preserve"><value>ご自身または他のプログラム (ThreadPilot など) が意図的に設定した可能性があります。Windows の既定値に戻す項目だけを選んでください。</value></data>
   <data name="CheckSelectFirst" xml:space="preserve"><value>まず 1 つ以上の項目を選択してください。</value></data>
@@ -1065,7 +1072,6 @@ SHA-256: {3}
   <data name="PresetHint" xml:space="preserve"><value>スタンダードは、明らかに使われていないデバイスのみを推奨します。ゲーミングは、ケーブル未接続のネットワーク カードや使っていないオーディオ機能も推奨します。</value></data>
   <data name="UndoLast" xml:space="preserve"><value>前回の無効化を元に戻す</value></data>
   <data name="UndoLastHint" xml:space="preserve"><value>前回の「未使用を無効化」で無効にしたものを、途中で止まった場合や再起動前でも再び有効にします。</value></data>
-  <data name="UndoLastConfirm" xml:space="preserve"><value>前回の無効化で無効にしたデバイスを再有効化しますか?</value></data>
   <data name="PlanExcludedState" xml:space="preserve"><value>正常な状態ではありません。</value></data>
   <data name="PlanExcludedAvoid" xml:space="preserve"><value>無効にすることは推奨されません。</value></data>
   <data name="PlanExcludedClass" xml:space="preserve"><value>主要なデバイス クラス: 表示されません。</value></data>
@@ -1149,4 +1155,7 @@ SHA-256: {3}
   <data name="InventoryAppImpactSolitaire" xml:space="preserve"><value>このコレクションのゲームやチャレンジを利用できなくなります。</value></data>
   <data name="InventoryAppImpactFeedback" xml:space="preserve"><value>Windows のフィードバックを送信したり追跡したりするアプリを利用できなくなります。</value></data>
   <data name="InventoryAppReinstallHint" xml:space="preserve"><value>TweakHub のアプリ一覧から Microsoft Store を開いて、これらのアプリを再インストールできます。</value></data>
+  <data name="EnableAllDone" xml:space="preserve">
+    <value>再び有効にしたデバイス: {0}</value>
+  </data>
 </root>

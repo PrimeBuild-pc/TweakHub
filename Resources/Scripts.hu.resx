@@ -159,6 +159,12 @@
   <data name="network_reset_CompletionNote" xml:space="preserve">
     <value>A kapcsolat tesztelése előtt indítsa újra a Windowst.</value>
   </data>
+  <data name="network_services_repair_Name" xml:space="preserve"><value>Zárolt hálózati szolgáltatások javítása</value></data>
+  <data name="network_services_repair_Description" xml:space="preserve"><value>Engedélyezi a más eszköz által letiltott Windows hálózati szolgáltatásokat, és eltávolítja a beállításjegyzék zárolásait, amelyek megakadályozzák, hogy a Windows kezelje őket. Minden mást változatlanul hagy.</value></data>
+  <data name="network_services_repair_Confirmation" xml:space="preserve"><value>A TweakHub 16 hálózati szolgáltatást ellenőriz. Minden letiltott vagy zárolt szolgáltatásnál menti a jelenlegi állapotot, csak a Windowst akadályozó bejegyzéseket törli, és visszaállítja az alapértelmezett indítási típust. A már működő szolgáltatások nem változnak. Ezt a „Hálózati szolgáltatások javításának visszavonása” művelettel vonhatja vissza. Utána indítsa újra a Windowst.</value></data>
+  <data name="network_services_undo_Name" xml:space="preserve"><value>Hálózati szolgáltatások javításának visszavonása</value></data>
+  <data name="network_services_undo_Description" xml:space="preserve"><value>Visszaállítja a(z) „Zárolt hálózati szolgáltatások javítása” által mentett indítási típusokat és beállításjegyzék-zárolásokat.</value></data>
+  <data name="network_services_undo_Confirmation" xml:space="preserve"><value>A mentett szolgáltatások visszaállnak a javítás előtti állapotba, letiltva és zárolva. A hálózat az újraindítás után leállhat. Ha semmi sem lett mentve, semmi sem változik.</value></data>
   <data name="windows_update_reset_Name" xml:space="preserve">
     <value>Windows Update-összetevők alaphelyzetbe állítása</value>
   </data>
@@ -770,7 +776,6 @@ Napló: {2}</value>
   <data name="PlaybookAlreadyRunning" xml:space="preserve"><value>Már fut egy playbook.</value></data>
   <data name="PlaybookStepsCompleted" xml:space="preserve"><value>Befejezett lépések: {1} közül {0}.</value></data>
   <data name="PlaybookLogError" xml:space="preserve"><value>A playbook naplója nem menthető: {0}</value></data>
-  <data name="PlaybookRestorePointPrompt" xml:space="preserve"><value>Létrehoz Windows visszaállítási pontot a playbook első lépése előtt?</value></data>
   <data name="PlaybookSkipRestorePoint" xml:space="preserve"><value>Folytatás visszaállítási pont nélkül</value></data>
   <data name="PlaybookPreviewChange" xml:space="preserve"><value>Változás észlelve</value></data>
   <data name="PlaybookDnsTarget" xml:space="preserve"><value>Elérhető hálózati adapterek</value></data>
@@ -798,4 +803,7 @@ Napló: {2}</value>
   <data name="PlaybookWingetSearchAdd" xml:space="preserve"><value>Hozzáadás a playbookhoz</value></data>
   <data name="PlaybookWingetSearchPublisher" xml:space="preserve"><value>Kiadó: {0}</value></data>
   <data name="PlaybookWingetSearchSource" xml:space="preserve"><value>Forrás: {0}</value></data>
+  <data name="PlaybookRestorePointOption" xml:space="preserve">
+    <value>Előbb Windows visszaállítási pont létrehozása (ajánlott)</value>
+  </data>
 </root>

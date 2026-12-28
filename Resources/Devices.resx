@@ -168,6 +168,11 @@
   <data name="MsiNotSupported" xml:space="preserve">
     <value>The driver of this device does not declare MSI support.</value>
   </data>
+  <data name="ColumnHardware" xml:space="preserve"><value>Hardware supports</value></data>
+  <data name="MsiHardwareMaximum" xml:space="preserve"><value>{0} (up to {1})</value></data>
+  <data name="MsiBlockedStorage" xml:space="preserve"><value>Storage controllers are left as Windows set them: a wrong value here can stop the PC from starting.</value></data>
+  <data name="MsiBlockedHardware" xml:space="preserve"><value>This device has no MSI support in its hardware, so turning it on could stop it from working.</value></data>
+  <data name="MsiBlockedDriver" xml:space="preserve"><value>The driver of this device turns MSI off, so TweakHub does not force it.</value></data>
   <data name="AffinityHint" xml:space="preserve">
     <value>Select the CPUs that may handle this device's interrupts. Leave all off to keep the current setting; use Restore original to go back to automatic.</value>
   </data>
@@ -538,6 +543,8 @@
     <value>A tweaking tool lowered the highest value Windows allows for minimum processor state (normally 100%). The setting stays stuck at that value, the power plan editor cannot raise it and the CPU throttling tweak may fail. The repair puts the Windows limit of 100% back.</value>
   </data>
   <data name="CheckStatusReview" xml:space="preserve"><value>Not the Windows default, possibly on purpose</value></data>
+  <data name="CheckSetByTweakHub" xml:space="preserve"><value>You turned this off in TweakHub (Registry Tweaks › Lower security), so it is your choice and not damage left by another tool. Undo restores the previous value.</value></data>
+  <data name="CheckItemSetByTweakHub" xml:space="preserve"><value>set by you in TweakHub</value></data>
   <data name="ChecksReviewSummary" xml:space="preserve"><value>{0} to review: they may have been set on purpose.</value></data>
   <data name="CheckItemsHint" xml:space="preserve"><value>You or another program (for example ThreadPilot) may have set these on purpose. Select only the ones to put back to the Windows default.</value></data>
   <data name="CheckSelectFirst" xml:space="preserve"><value>Select at least one entry first.</value></data>
@@ -1065,7 +1072,6 @@ Removal cannot be undone from TweakHub. A removed device comes back only when Wi
   <data name="PresetHint" xml:space="preserve"><value>Standard recommends only devices that are clearly unused. Gaming also recommends network cards without a cable and audio functions you do not use.</value></data>
   <data name="UndoLast" xml:space="preserve"><value>Undo last disable</value></data>
   <data name="UndoLastHint" xml:space="preserve"><value>Turns back on what the last &quot;Disable unused&quot; run turned off, even if it stopped halfway or before a restart.</value></data>
-  <data name="UndoLastConfirm" xml:space="preserve"><value>Re-enable the devices the last disable run turned off?</value></data>
   <data name="PlanExcludedState" xml:space="preserve"><value>Not in a working state.</value></data>
   <data name="PlanExcludedAvoid" xml:space="preserve"><value>Disabling it is not recommended.</value></data>
   <data name="PlanExcludedClass" xml:space="preserve"><value>Core device class: never offered.</value></data>
@@ -1149,4 +1155,7 @@ Removal cannot be undone from TweakHub. A removed device comes back only when Wi
   <data name="InventoryAppImpactSolitaire" xml:space="preserve"><value>You lose access to the games and challenges in this collection.</value></data>
   <data name="InventoryAppImpactFeedback" xml:space="preserve"><value>You lose the app for submitting and following Windows feedback.</value></data>
   <data name="InventoryAppReinstallHint" xml:space="preserve"><value>You can reinstall these apps from Microsoft Store using the app list in TweakHub.</value></data>
+  <data name="EnableAllDone" xml:space="preserve">
+    <value>Devices re-enabled: {0}</value>
+  </data>
 </root>

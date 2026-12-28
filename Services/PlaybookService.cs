@@ -456,7 +456,7 @@ public sealed class PlaybookService
         // (or switch to High performance), and the step already carries every setting they touch.
         var hasPlan = steps.Count > 0;
         steps.AddRange(TweakService.Instance.TweakCategories.SelectMany(category => category.Tweaks)
-            .Where(tweak => tweak.IsEnabled && !(hasPlan && tweak.Type == TweakType.Power && tweak.Id != "disable_hibernation"))
+            .Where(tweak => tweak.IsEnabled && !tweak.LowersSecurity && !(hasPlan && tweak.Type == TweakType.Power && tweak.Id != "disable_hibernation"))
             .Select(tweak => new PlaybookStep { Type = PlaybookStepType.Tweak, ReferenceId = $"builtin:{tweak.Id}", Name = Trim(tweak.Name) }));
         steps.AddRange(UserDataService.Instance.LoadCustomTweaks().Where(IsApplied)
             .Select(tweak => new PlaybookStep { Type = PlaybookStepType.Tweak, ReferenceId = $"custom:{tweak.Id}", Name = Trim(tweak.Name) }));
@@ -529,7 +529,8 @@ public sealed class PlaybookService
 
     // Checks where the user picks each entry stay out: a playbook must not decide that, and ValidateStepData refuses them.
     internal static IEnumerable<PlaybookStep> TweakCheckSteps(IEnumerable<TweakCheck> undoable) => undoable
-        .Where(check => TweakCheckService.Ids.Contains(check.Id, StringComparer.Ordinal))
+        // The same goes for a protection the user turned off in Registry Tweaks: its backup is not the trace of a repair.
+        .Where(check => TweakCheckService.Ids.Contains(check.Id, StringComparer.Ordinal) && !check.SetByTweakHub)
         .Select(check => new PlaybookStep { Type = PlaybookStepType.TweakCheck, ReferenceId = check.Id, Name = Trim(check.Title) });
 
     /// <summary>A DNS step named after the preset it matches, or after the servers themselves.</summary>
@@ -738,7 +739,8 @@ public sealed class PlaybookService
     private static Dictionary<string, PerformanceTweak> BuiltInTweaks()
     {
         if (TweakService.Instance.TweakCategories.Count == 0) TweakService.Instance.LoadTweaks();
-        return TweakService.Instance.TweakCategories.SelectMany(category => category.Tweaks)
+        // Tweaks that lower security are never part of a playbook, so a shared file cannot switch protections off.
+        return TweakService.Instance.TweakCategories.SelectMany(category => category.Tweaks).Where(tweak => !tweak.LowersSecurity)
             .ToDictionary(tweak => tweak.Id, StringComparer.OrdinalIgnoreCase);
     }
 
@@ -786,6 +788,9 @@ public sealed class PlaybookService
         return result.Success;
     }
 
+    /// <summary>Nothing to repair is fine, except when the user turned the protection off: a playbook leaves that alone but does not call it correct.</summary>
+    internal static (bool Success, string Details) WithoutRepair(TweakCheck check) => check.SetByTweakHub ? (false, check.Explanation) : (true, AlreadyDoneMarker);
+
     /// <summary>Repairs only what this PC actually has: a check already at the Windows default is skipped.</summary>
     private static async Task<bool> ExecuteTweakCheck(PlaybookStep step, Task<IReadOnlyList<TweakCheck>> scan, Action<string> setDetails)
     {
@@ -797,8 +802,9 @@ public sealed class PlaybookService
         }
         if (!check.CanRepair)
         {
-            setDetails(AlreadyDoneMarker);
-            return true;
+            var (success, details) = WithoutRepair(check);
+            setDetails(details);
+            return success;
         }
         var result = await TweakCheckService.Instance.RepairAsync(check);
         setDetails(result.Error.Trim());
@@ -878,6 +884,14 @@ public sealed class PlaybookService
                 setDetails(L.Get("Maintenance:AffinitySelectionRequired"));
                 return false;
             }
+        }
+        // The same rule as the editor: a playbook made on another PC must not change MSI where this device does not allow it.
+        if (changes.FirstOrDefault(change => change.ValueName == "MSISupported") is { } msi && await Task.Run(InterruptService.ReadDevices) is { } devices
+            && devices.FirstOrDefault(item => item.Id.Equals(step.ReferenceId, StringComparison.OrdinalIgnoreCase)) is { } target
+            && !target.AllowsMsi(msi.Value is int and not 0))
+        {
+            setDetails(target.MsiBlockText);
+            return false;
         }
         var error = await RegistryService.Instance.ApplyValuesWithDetailsAsync(changes);
         if (error is not null) setDetails(error);

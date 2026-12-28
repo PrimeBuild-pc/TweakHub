@@ -66,7 +66,7 @@
 
 TweakHub is built to live on a USB drive. Extract it once, add your preferred tools, scripts, Registry tweaks, favorites and appearance settings, then carry the complete folder between PCs. Your portable configuration stays with the app instead of being scattered across every machine you maintain.
 
-It runs as the current user and requests administrator privileges only when an operation requires them. Supported tweaks provide previews, backups and restoration. External tools and destructive maintenance scripts can make changes that TweakHub cannot undo.
+For an administrator account it asks for UAC once when it opens; decline it, or use a standard account, and it asks only when an operation needs administrator rights. Supported tweaks provide previews, backups and restoration. External tools and destructive maintenance scripts can make changes that TweakHub cannot undo.
 
 ## How it compares
 
@@ -230,7 +230,7 @@ dotnet .\TweakHub.dll --preview-playbook 'C:\Lab\Setup.tweakhub-playbook.json' >
 $LASTEXITCODE
 ```
 
-You can also use the packaged executable with redirected streams. Start it from an elevated shell if Windows requires elevation for the desktop launcher.
+You can also use the packaged executable with redirected streams. It needs no administrator rights.
 
 ```powershell
 $process = Start-Process -FilePath '.\TweakHub.exe' -Wait -PassThru `
@@ -267,13 +267,14 @@ Successful built-in script runs and pending reboot verification are machine-spec
 
 The sidebar **Security** section uses built-in Windows features instead of bundling third-party tools:
 
+- **Lower security** (Registry Tweaks): memory integrity off, virtualization-based security off, CPU mitigations off, SMB signing optional, and Control Flow Guard off for one program you pick. Each one is off by default, asks for confirmation and says which protection you lose. They are never part of a preset, playbook, "apply all" or "reapply", and can be restored. A UEFI lock or an organization policy blocks the change.
 - **Overview**: a security score with an interactive ring and ten checks (antivirus, definitions, firewall, UAC, Windows Update, SMBv1, Remote Desktop, BitLocker, Secure Boot, memory integrity). **Fix** runs the shown PowerShell command as administrator after confirmation; BitLocker, Secure Boot and memory integrity only open the relevant Windows settings.
 - **Microsoft Defender**: protection status, definition and scan freshness, quick/full/offline scans, definition updates and detection history. Microsoft Safety Scanner is downloaded from Microsoft, rejected unless it carries a valid Microsoft signature, and started in detection-only mode (`/N`).
 - **System**: active connections and listening ports per process, plus startup and persistence entries (Run keys, Startup folders, non-Microsoft scheduled tasks, automatic services outside the Windows folder, Winlogon changes), each with the file's Authenticode signature. Interactive charts filter the lists; unsigned files and script hosts are listed first; entries can be disabled and re-enabled (Run and Startup folder items through the same StartupApproved switch as Task Manager, scheduled tasks, and services set to Manual with their original start mode restored); a CSV report can be exported. **Scan as administrator** also resolves system process paths.
 - **File analysis**: SHA-256/SHA-1/MD5, Authenticode signature and version information are computed locally. VirusTotal and Triage searches open the browser with the hash only; files are never uploaded.
 - **Privacy and accounts**: breached password check through Have I Been Pwned with k-anonymity (only the first five SHA-1 characters are sent); account deletion links from the JustDeleteMe directory (MIT), downloaded from GitHub only on request; filtering DNS presets (Quad9, Cloudflare, AdGuard) or a Pi-hole on every connected adapter, with the original configuration (including static IPv6 servers) saved for restore and detection of networks that intercept DNS; photo and document metadata viewing and removal with ExifTool (installed with winget, original kept as `_original`).
 - **Outbound, Policies and services**: an opt-in **Outbound** tab blocks outbound connections with Windows Firewall except Windows essentials and the apps you allow (it reverts after 60 seconds unless you confirm); **Policies** lists policies forced by other tools and resets them with a backup; optional services get individual startup-mode changes that can be restored.
-- **Startup** (sidebar): an Autoruns-style view of everything that starts with Windows (Run keys, startup folders, scheduled tasks, services, drivers, Explorer extensions, Winlogon, IFEO, WMI) with signatures and missing-file badges; entries can be disabled or deleted with a backup and restored, and Windows-critical entries are protected.
+- **Startup** (sidebar): an Autoruns-style view of everything that starts with Windows (Run keys, startup folders, scheduled tasks, services, drivers, Explorer extensions, Winlogon, IFEO, WMI) with signatures and missing-file badges; entries can be disabled or deleted with a backup and restored, and Windows-critical entries are protected. **Tasks with administrator rights** lists the non-Microsoft scheduled tasks that run as SYSTEM or elevated, with their triggers, declared author, full command line and plain facts (execution policy ignored, encoded command, file in a writable folder); nothing is judged or preselected, and the task definition is saved before a deletion.
 - **Tron** is downloaded, checked against the publisher's SHA-256 list, extracted to an administrator-only folder and launched in separate confirmed steps. It can make irreversible changes, and TweakHub never adds antivirus exclusions.
 - **Tools and resources**: the **OSINT & Security** catalog with section-scoped search and favorites. Sigcheck, privacy.sexy, ungoogled-chromium, TapMap and ffuf install with winget; the other references (WPD, SecurityToolkit, EmailOSINT, Microsoft Safety Scanner, Follow the White Rabbit, Triage, User Scanner, Awesome Privacy, Pi-hole, Big-Ass Data Broker Opt-Out List, F*ck Data Brokers, JustDeleteMe, Personal Security Checklist, Xalgorix and hackingtool) only open the official HTTPS page. torlink (needs Node.js 22 or newer) and Wiretap (x64; packet capture needs Npcap) can be installed from their cards when TweakHub is not running as administrator. No email address is collected or transmitted by TweakHub. mVolt and Sparkle are in the main **External Tools** catalog.
 
@@ -286,7 +287,7 @@ Review each card's warnings and upstream documentation before using a tool. In p
 <br>
 
 - **Cleanup**: one scan shows what can be freed on each drive, and one button removes what you select: temporary files, Windows Update and Delivery Optimization downloads, the Recycle Bin, shader and browser caches (never cookies, history, passwords or extensions), developer caches (NuGet, npm, pnpm, Yarn, pip, Gradle, Cargo, Docker), build folders that git does not track, installers and duplicate files. Installers and duplicates are never preselected and go to the Recycle Bin.
-- **Repair**: choose the problem (games stutter, crashes, a device drops out, a slow PC, broken Windows apps, network, Windows Update, printing, OneDrive or Gaming Services, or a general check). TweakHub checks the PC without changing anything, explains what it found and proposes actions, safest first. Memory and device recordings capture a problem while it happens.
+- **Repair**: choose the problem (games stutter, crashes, a device drops out, a slow PC, broken Windows apps, network, Windows Update, printing, OneDrive or Gaming Services, or a general check). TweakHub checks the PC without changing anything, explains what it found and proposes actions, safest first. For network problems it also finds core Windows services that another tool disabled or whose registry keys it locked, which a normal network reset cannot fix; the repair saves the previous state and can be undone from Automated Scripts. Memory and device recordings capture a problem while it happens.
 - **Gaming setup** (Startup page): switches off a short, fixed list of background services, sign-in apps and scheduled tasks. You choose the items in a preview, nothing is uninstalled, and **Restore gaming setup** puts them back.
 
 </details>
@@ -298,7 +299,7 @@ Review each card's warnings and upstream documentation before using a tool. In p
 The sidebar **Devices & latency** section brings the useful parts of popular latency tools into TweakHub, with backups instead of one-way scripts:
 
 - **Devices**: Plug and Play inventory (working, not present, disabled, problems, buses without children) with notes on devices latency guides often disable, what stops working if you do, and which ones to leave alone (for example HPET and SMBus). Devices can be disabled and re-enabled; everything TweakHub disabled can be re-enabled at once. Inspired by Device-Analyzer v1. **Disable unused** suggests devices this PC does not use and disables the ones you tick; ghost devices show whether they are disconnected and when they were last used before removal.
-- **Interrupts & MSI**: MSI mode, interrupt priority and CPU affinity per PCI device, as in GoInterruptPolicy, written through the registry backup used by Registry Tweaks and restorable per device. The **suggested interrupt layout** gives graphics, USB, network and audio one physical core each outside core 0, chosen from the CPU topology. Changes apply after a restart.
+- **Interrupts & MSI**: MSI mode, interrupt priority and CPU affinity per PCI device, as in GoInterruptPolicy, written through the registry backup used by Registry Tweaks and restorable per device. The list shows which interrupt types the hardware supports and how many messages it can use; MSI is not offered when the hardware lacks it, when the driver turns it off, or on storage controllers. The **suggested interrupt layout** gives graphics, USB, network and audio one physical core each outside core 0, chosen from the CPU topology; among the cores that fit, those Windows prefers least come first. Changes apply after a restart.
 - **USB & input**: the path from each mouse, keyboard and controller through external hubs to its USB controller (with the controller's MSI state), USB selective suspend in the active plan and per device, a local raw-input mouse polling test with a distribution chart, and a controller test that shows the report rate, median interval, jitter and 99th percentile of Xbox (XInput) and HID pads such as DualShock 4 and DualSense. It measures report timing, not button-to-screen latency. A button opens the external DualShock Tools site for calibration. Inspired by Marius Heier's USB Latency Analyzer and DeepPoll.
 - **System drive, Graphics and Windows apps**: inventories of the Windows drive (CompactOS, free space, TRIM, reserved storage, disk health), the detected graphics adapters, and the packaged apps of your account, with removal of the supported ones; apps staged for new users are listed separately.
 - **Connections**: read-only link diagnostics. The maximum and current PCIe link of the GPU, NVMe drives and PCIe cards (`PCIe x16 4.0 @ x16 4.0`, as in GPU-Z; Radeon cards are read through AMD ADLX from the installed driver), whether each device is wired to the CPU or the chipset, the CPU–chipset uplink with a warning when fast devices behind the chipset add up to more than it carries, and the negotiated speed of every USB port (USB 3 devices running at USB 2, input devices behind hubs, drives sharing one hub). A table of more than 180 AM4, AM5 and Intel 400–800 series motherboards, taken from the manufacturers' manuals and spec pages, explains M.2 and slot wiring and lane sharing. Move a device to another slot or port, then press **Scan** again.
@@ -341,13 +342,15 @@ Built-in Registry tweaks keep a backup of the original values and each one can b
 <details>
 <summary><b>Can it affect games or anti-cheat?</b></summary>
 
-TweakHub does not touch game processes. It changes Windows settings, like any tweak tool, and we have not tested it against specific anti-cheat systems. It does not change Secure Boot or memory integrity: the Security page only opens the matching Windows settings. Preview each change and keep the **Tweak check** tab in mind: it flags popular tweaks that hurt stability.
+TweakHub does not touch game processes. It changes Windows settings, like any tweak tool, and we have not tested it against specific anti-cheat systems. It never changes Secure Boot. Memory integrity and virtualization-based security change only if you turn them off yourself in **Registry Tweaks › Lower security**; some anti-cheats may then refuse to run. Preview each change and keep the **Tweak check** tab in mind: it flags popular tweaks that hurt stability.
 </details>
 
 <details>
 <summary><b>Does it need administrator rights?</b></summary>
 
-It runs as the current user and asks for administrator privileges only for operations that need them.
+Not to open it. With an administrator account Windows asks once when TweakHub starts, and every operation then runs without further prompts. If you decline, or use a standard account, TweakHub opens anyway and asks for each operation that needs administrator rights.
+
+An installed copy can skip the prompt: **Settings → Administrator rights → Open without the UAC prompt**. It is off by default, because any program you run could then open TweakHub as administrator too, although it could not control its window. How it works, and which actions offer **Undo** instead of asking first, is in [docs/less-friction.md](docs/less-friction.md).
 </details>
 
 <details>

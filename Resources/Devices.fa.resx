@@ -168,6 +168,11 @@
   <data name="MsiNotSupported" xml:space="preserve">
     <value>درایور این دستگاه پشتیبانی MSI را اعلام نکرده است.</value>
   </data>
+  <data name="ColumnHardware" xml:space="preserve"><value>پشتیبانی سخت‌افزار</value></data>
+  <data name="MsiHardwareMaximum" xml:space="preserve"><value>{0} (تا {1})</value></data>
+  <data name="MsiBlockedStorage" xml:space="preserve"><value>کنترلرهای ذخیره‌سازی همان‌طور که Windows تنظیم کرده باقی می‌مانند: مقدار نادرست در اینجا می‌تواند مانع روشن شدن رایانه شود.</value></data>
+  <data name="MsiBlockedHardware" xml:space="preserve"><value>سخت‌افزار این دستگاه از MSI پشتیبانی نمی‌کند، بنابراین روشن کردن آن ممکن است دستگاه را از کار بیندازد.</value></data>
+  <data name="MsiBlockedDriver" xml:space="preserve"><value>درایور این دستگاه MSI را خاموش می‌کند، بنابراین TweakHub آن را تحمیل نمی‌کند.</value></data>
   <data name="AffinityHint" xml:space="preserve">
     <value>CPUهایی را که می‌توانند وقفه‌های این دستگاه را پردازش کنند انتخاب کنید. برای حفظ تنظیم فعلی همه را خاموش بگذارید؛ برای بازگشت به حالت خودکار «بازیابی اصلی» را بزنید.</value>
   </data>
@@ -538,6 +543,8 @@
     <value>یک ابزار توییک بیشترین مقداری را که Windows برای «حداقل وضعیت پردازنده» اجازه می‌دهد پایین آورده (معمولاً 100%). تنظیم در آن مقدار گیر کرده، ویرایشگر طرح برق نمی‌تواند بالاترش ببرد و توییک CPU throttling ممکن است ناموفق شود. تعمیر، حد 100% ویندوز را برمی‌گرداند.</value>
   </data>
   <data name="CheckStatusReview" xml:space="preserve"><value>پیش‌فرض Windows نیست، شاید عمدی باشد</value></data>
+  <data name="CheckSetByTweakHub" xml:space="preserve"><value>شما خودتان این را در TweakHub خاموش کرده‌اید (توییک‌های رجیستری › کاهش امنیت)؛ پس انتخاب شماست، نه آسیبی که ابزار دیگری به‌جا گذاشته باشد. «واگرد» مقدار قبلی را برمی‌گرداند.</value></data>
+  <data name="CheckItemSetByTweakHub" xml:space="preserve"><value>توسط شما در TweakHub تنظیم شده</value></data>
   <data name="ChecksReviewSummary" xml:space="preserve"><value>{0} مورد برای بازبینی: ممکن است عمداً تنظیم شده باشند.</value></data>
   <data name="CheckItemsHint" xml:space="preserve"><value>ممکن است شما یا برنامه دیگری (مثلاً ThreadPilot) این‌ها را عمداً تنظیم کرده باشید. فقط مواردی را انتخاب کنید که می‌خواهید به پیش‌فرض Windows برگردند.</value></data>
   <data name="CheckSelectFirst" xml:space="preserve"><value>ابتدا دست‌کم یک مورد را انتخاب کنید.</value></data>
@@ -1065,7 +1072,6 @@ SHA-256: ‏{3}
   <data name="PresetHint" xml:space="preserve"><value>«استاندارد» فقط دستگاه‌هایی را پیشنهاد می‌کند که آشکارا بی‌استفاده‌اند. «بازی» کارت‌های شبکه بدون کابل و قابلیت‌های صوتی استفاده‌نشده را هم پیشنهاد می‌کند.</value></data>
   <data name="UndoLast" xml:space="preserve"><value>واگرد آخرین غیرفعال‌سازی</value></data>
   <data name="UndoLastHint" xml:space="preserve"><value>آنچه آخرین اجرای «غیرفعال کردن موارد بی‌استفاده» خاموش کرده دوباره روشن می‌شود، حتی اگر نیمه‌کاره یا پیش از راه‌اندازی مجدد متوقف شده باشد.</value></data>
-  <data name="UndoLastConfirm" xml:space="preserve"><value>دستگاه‌هایی که آخرین غیرفعال‌سازی خاموش کرده دوباره فعال شوند؟</value></data>
   <data name="PlanExcludedState" xml:space="preserve"><value>در وضعیت کاری نیست.</value></data>
   <data name="PlanExcludedAvoid" xml:space="preserve"><value>غیرفعال کردنش توصیه نمی‌شود.</value></data>
   <data name="PlanExcludedClass" xml:space="preserve"><value>کلاس دستگاه اصلی: هرگز پیشنهاد نمی‌شود.</value></data>
@@ -1151,4 +1157,7 @@ SHA-256: ‏{3}
   <data name="InventoryAppImpactSolitaire" xml:space="preserve"><value>دسترسی به بازی‌ها و چالش‌های این مجموعه را از دست می‌دهید.</value></data>
   <data name="InventoryAppImpactFeedback" xml:space="preserve"><value>برنامه ارسال و پیگیری بازخورد Windows را از دست می‌دهید.</value></data>
   <data name="InventoryAppReinstallHint" xml:space="preserve"><value>می‌توانید این برنامه‌ها را از طریق فهرست برنامه‌های TweakHub از Microsoft Store دوباره نصب کنید.</value></data>
+  <data name="EnableAllDone" xml:space="preserve">
+    <value>دستگاه‌های دوباره فعال‌شده: {0}</value>
+  </data>
 </root>

@@ -168,6 +168,11 @@
   <data name="MsiNotSupported" xml:space="preserve">
     <value>Il driver di questo dispositivo non dichiara il supporto MSI.</value>
   </data>
+  <data name="ColumnHardware" xml:space="preserve"><value>Supporto hardware</value></data>
+  <data name="MsiHardwareMaximum" xml:space="preserve"><value>{0} (fino a {1})</value></data>
+  <data name="MsiBlockedStorage" xml:space="preserve"><value>I controller di archiviazione restano come li ha impostati Windows: un valore sbagliato qui può impedire l'avvio del PC.</value></data>
+  <data name="MsiBlockedHardware" xml:space="preserve"><value>L'hardware di questo dispositivo non supporta l'MSI: attivarlo potrebbe impedirgli di funzionare.</value></data>
+  <data name="MsiBlockedDriver" xml:space="preserve"><value>Il driver di questo dispositivo disattiva l'MSI, quindi TweakHub non lo forza.</value></data>
   <data name="AffinityHint" xml:space="preserve">
     <value>Seleziona le CPU che possono gestire gli interrupt del dispositivo. Lasciale tutte spente per mantenere l'impostazione attuale; usa Ripristina originale per tornare all'automatico.</value>
   </data>
@@ -538,6 +543,8 @@
     <value>Un tool di tweak ha abbassato il valore massimo che Windows consente per lo stato minimo del processore (normalmente 100%). L'impostazione resta bloccata su quel valore, l'editor del piano non può alzarla e il tweak sul throttling della CPU può fallire. La correzione ripristina il limite di Windows al 100%.</value>
   </data>
   <data name="CheckStatusReview" xml:space="preserve"><value>Diverso dal predefinito di Windows, forse di proposito</value></data>
+  <data name="CheckSetByTweakHub" xml:space="preserve"><value>L'hai disattivato tu in TweakHub (Modifiche al registro › Riduci la sicurezza): è una tua scelta, non un danno lasciato da un altro strumento. Annulla ripristina il valore precedente.</value></data>
+  <data name="CheckItemSetByTweakHub" xml:space="preserve"><value>impostato da te in TweakHub</value></data>
   <data name="ChecksReviewSummary" xml:space="preserve"><value>{0} da valutare: potrebbero essere stati impostati di proposito.</value></data>
   <data name="CheckItemsHint" xml:space="preserve"><value>Potresti averli impostati di proposito tu o un altro programma (per esempio ThreadPilot). Seleziona solo quelli da riportare al valore predefinito di Windows.</value></data>
   <data name="CheckSelectFirst" xml:space="preserve"><value>Seleziona prima almeno una voce.</value></data>
@@ -1065,7 +1072,6 @@ La rimozione non si può annullare da TweakHub. Un dispositivo rimosso torna sol
   <data name="PresetHint" xml:space="preserve"><value>Standard consiglia solo i dispositivi chiaramente inutilizzati. Gaming consiglia anche le schede di rete senza cavo e le funzioni audio che non usi.</value></data>
   <data name="UndoLast" xml:space="preserve"><value>Annulla ultima disabilitazione</value></data>
   <data name="UndoLastHint" xml:space="preserve"><value>Riattiva ciò che l&apos;ultima esecuzione di &quot;Disabilita inutilizzati&quot; ha spento, anche se si è fermata a metà o prima di un riavvio.</value></data>
-  <data name="UndoLastConfirm" xml:space="preserve"><value>Riabilitare i dispositivi disattivati dall&apos;ultima esecuzione?</value></data>
   <data name="PlanExcludedState" xml:space="preserve"><value>Non è in uno stato funzionante.</value></data>
   <data name="PlanExcludedAvoid" xml:space="preserve"><value>Disabilitarlo è sconsigliato.</value></data>
   <data name="PlanExcludedClass" xml:space="preserve"><value>Classe di dispositivi essenziale: mai proposta.</value></data>
@@ -1149,4 +1155,7 @@ La rimozione non si può annullare da TweakHub. Un dispositivo rimosso torna sol
   <data name="InventoryAppImpactSolitaire" xml:space="preserve"><value>Perdi l’accesso ai giochi e alle sfide di questa raccolta.</value></data>
   <data name="InventoryAppImpactFeedback" xml:space="preserve"><value>Perdi l’app per inviare e seguire i feedback su Windows.</value></data>
   <data name="InventoryAppReinstallHint" xml:space="preserve"><value>Puoi reinstallare queste app dal Microsoft Store usando l’elenco delle app in TweakHub.</value></data>
+  <data name="EnableAllDone" xml:space="preserve">
+    <value>Dispositivi riattivati: {0}</value>
+  </data>
 </root>

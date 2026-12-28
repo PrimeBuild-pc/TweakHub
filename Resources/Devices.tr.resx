@@ -168,6 +168,11 @@
   <data name="MsiNotSupported" xml:space="preserve">
     <value>Bu aygıtın sürücüsü MSI desteği bildirmiyor.</value>
   </data>
+  <data name="ColumnHardware" xml:space="preserve"><value>Donanım desteği</value></data>
+  <data name="MsiHardwareMaximum" xml:space="preserve"><value>{0} (en fazla {1})</value></data>
+  <data name="MsiBlockedStorage" xml:space="preserve"><value>Depolama denetleyicileri Windows'un ayarladığı gibi bırakılır: burada yanlış bir değer bilgisayarın açılmasını engelleyebilir.</value></data>
+  <data name="MsiBlockedHardware" xml:space="preserve"><value>Bu aygıtın donanımında MSI desteği yok; açmak aygıtın çalışmamasına neden olabilir.</value></data>
+  <data name="MsiBlockedDriver" xml:space="preserve"><value>Bu aygıtın sürücüsü MSI'yı kapatıyor, bu yüzden TweakHub zorla açmaz.</value></data>
   <data name="AffinityHint" xml:space="preserve">
     <value>Bu aygıtın kesmelerini işleyebilecek CPU'ları seçin. Geçerli ayarı korumak için hepsini kapalı bırakın; otomatiğe dönmek için Özgünü geri yükle'yi kullanın.</value>
   </data>
@@ -538,6 +543,8 @@
     <value>Bir ayar aracı, Windows'un en düşük işlemci durumu için izin verdiği en yüksek değeri (normalde %100) düşürmüş. Ayar o değerde takılı kalır, güç planı düzenleyicisi onu yükseltemez ve CPU kısıtlama ayarı başarısız olabilir. Onarım, Windows'un %100 sınırını geri koyar.</value>
   </data>
   <data name="CheckStatusReview" xml:space="preserve"><value>Windows varsayılanı değil, belki bilerek ayarlanmış</value></data>
+  <data name="CheckSetByTweakHub" xml:space="preserve"><value>Bunu TweakHub'da siz kapattınız (Kayıt Defteri Ayarları › Güvenliği azalt): bu sizin tercihiniz, başka bir aracın bıraktığı bir hasar değil. “Geri al” önceki değeri geri yükler.</value></data>
+  <data name="CheckItemSetByTweakHub" xml:space="preserve"><value>TweakHub'da sizin tarafınızdan ayarlandı</value></data>
   <data name="ChecksReviewSummary" xml:space="preserve"><value>Gözden geçirilecek {0} öğe var: bilerek ayarlanmış olabilirler.</value></data>
   <data name="CheckItemsHint" xml:space="preserve"><value>Bunları siz veya başka bir program (örneğin ThreadPilot) bilerek ayarlamış olabilir. Yalnızca Windows varsayılanına döndürmek istediklerinizi seçin.</value></data>
   <data name="CheckSelectFirst" xml:space="preserve"><value>Önce en az bir girdi seçin.</value></data>
@@ -1065,7 +1072,6 @@ Kaldırma TweakHub'dan geri alınamaz. Kaldırılan bir aygıt yalnızca Windows
   <data name="PresetHint" xml:space="preserve"><value>Standart yalnızca açıkça kullanılmayan aygıtları önerir. Oyun ayrıca kablosuz ağ kartlarını ve kullanmadığınız ses işlevlerini de önerir.</value></data>
   <data name="UndoLast" xml:space="preserve"><value>Son devre dışı bırakmayı geri al</value></data>
   <data name="UndoLastHint" xml:space="preserve"><value>Son "Kullanılmayanları devre dışı bırak" çalıştırmasının kapattıklarını, yarıda kalmış veya yeniden başlatmadan önce olsa bile, geri açar.</value></data>
-  <data name="UndoLastConfirm" xml:space="preserve"><value>Son devre dışı bırakma çalıştırmasının kapattığı aygıtlar yeniden etkinleştirilsin mi?</value></data>
   <data name="PlanExcludedState" xml:space="preserve"><value>Çalışır durumda değil.</value></data>
   <data name="PlanExcludedAvoid" xml:space="preserve"><value>Devre dışı bırakılması önerilmez.</value></data>
   <data name="PlanExcludedClass" xml:space="preserve"><value>Çekirdek aygıt sınıfı: asla önerilmez.</value></data>
@@ -1151,4 +1157,7 @@ Kaldırma TweakHub'dan geri alınamaz. Kaldırılan bir aygıt yalnızca Windows
   <data name="InventoryAppImpactSolitaire" xml:space="preserve"><value>Bu koleksiyondaki oyunlara ve meydan okumalara erişiminizi kaybedersiniz.</value></data>
   <data name="InventoryAppImpactFeedback" xml:space="preserve"><value>Windows geri bildirimi göndermeye ve takip etmeye yarayan uygulamayı kaybedersiniz.</value></data>
   <data name="InventoryAppReinstallHint" xml:space="preserve"><value>Bu uygulamaları TweakHub'daki uygulama listesini kullanarak Microsoft Store'dan yeniden yükleyebilirsiniz.</value></data>
+  <data name="EnableAllDone" xml:space="preserve">
+    <value>Yeniden etkinleştirilen aygıtlar: {0}</value>
+  </data>
 </root>

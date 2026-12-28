@@ -168,6 +168,11 @@
   <data name="MsiNotSupported" xml:space="preserve">
     <value>Драйвер этого устройства не заявляет поддержку MSI.</value>
   </data>
+  <data name="ColumnHardware" xml:space="preserve"><value>Поддержка оборудования</value></data>
+  <data name="MsiHardwareMaximum" xml:space="preserve"><value>{0} (до {1})</value></data>
+  <data name="MsiBlockedStorage" xml:space="preserve"><value>Контроллеры накопителей остаются так, как их настроила Windows: неверное значение здесь может помешать запуску ПК.</value></data>
+  <data name="MsiBlockedHardware" xml:space="preserve"><value>Оборудование этого устройства не поддерживает MSI, поэтому включение может нарушить его работу.</value></data>
+  <data name="MsiBlockedDriver" xml:space="preserve"><value>Драйвер этого устройства отключает MSI, поэтому TweakHub не включает его принудительно.</value></data>
   <data name="AffinityHint" xml:space="preserve">
     <value>Выберите ЦП, которые могут обрабатывать прерывания этого устройства. Оставьте все выключенными, чтобы сохранить текущую настройку; «Восстановить исходные» вернёт автоматический режим.</value>
   </data>
@@ -538,6 +543,8 @@
     <value>Утилита твиков снизила максимальное значение, которое Windows допускает для минимального состояния процессора (обычно 100%). Параметр застревает на этом значении, редактор схемы не может его повысить, а твик троттлинга ЦП может не сработать. Исправление возвращает предел Windows в 100%.</value>
   </data>
   <data name="CheckStatusReview" xml:space="preserve"><value>Отличается от значения Windows, возможно намеренно</value></data>
+  <data name="CheckSetByTweakHub" xml:space="preserve"><value>Вы отключили это в TweakHub (Настройки реестра › Снизить безопасность): это ваш выбор, а не повреждение, оставленное другой программой. «Отменить» восстанавливает прежнее значение.</value></data>
+  <data name="CheckItemSetByTweakHub" xml:space="preserve"><value>задано вами в TweakHub</value></data>
   <data name="ChecksReviewSummary" xml:space="preserve"><value>Требуют проверки: {0}. Возможно, они были заданы намеренно.</value></data>
   <data name="CheckItemsHint" xml:space="preserve"><value>Вы или другая программа (например, ThreadPilot) могли задать эти значения намеренно. Выберите только те, которые нужно вернуть к значениям Windows по умолчанию.</value></data>
   <data name="CheckSelectFirst" xml:space="preserve"><value>Сначала выберите хотя бы одну запись.</value></data>
@@ -1065,7 +1072,6 @@ SHA-256: {3}
   <data name="PresetHint" xml:space="preserve"><value>«Стандартный» рекомендует только явно неиспользуемые устройства. «Игровой» дополнительно рекомендует сетевые карты без кабеля и неиспользуемые аудиофункции.</value></data>
   <data name="UndoLast" xml:space="preserve"><value>Отменить последнее отключение</value></data>
   <data name="UndoLastHint" xml:space="preserve"><value>Снова включает то, что отключил последний запуск «Отключить неиспользуемые», даже если он прервался на середине или до перезагрузки.</value></data>
-  <data name="UndoLastConfirm" xml:space="preserve"><value>Включить снова устройства, отключённые последним запуском?</value></data>
   <data name="PlanExcludedState" xml:space="preserve"><value>Не находится в рабочем состоянии.</value></data>
   <data name="PlanExcludedAvoid" xml:space="preserve"><value>Отключать не рекомендуется.</value></data>
   <data name="PlanExcludedClass" xml:space="preserve"><value>Основной класс устройств: никогда не предлагается.</value></data>
@@ -1149,4 +1155,7 @@ SHA-256: {3}
   <data name="InventoryAppImpactSolitaire" xml:space="preserve"><value>Вы потеряете доступ к играм и испытаниям этой коллекции.</value></data>
   <data name="InventoryAppImpactFeedback" xml:space="preserve"><value>Приложение для отправки и отслеживания отзывов о Windows станет недоступно.</value></data>
   <data name="InventoryAppReinstallHint" xml:space="preserve"><value>Эти приложения можно снова установить из Microsoft Store через список приложений TweakHub.</value></data>
+  <data name="EnableAllDone" xml:space="preserve">
+    <value>Снова включено устройств: {0}</value>
+  </data>
 </root>

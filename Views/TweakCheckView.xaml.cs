@@ -81,7 +81,10 @@ public partial class TweakCheckView : UserControl
         if (check.Items.Count > 0) message += "\n\n" + string.Join("\n", check.Items.Where(item => item.IsSelected).Select(item => $"• {item.Name}"));
         else if (check.Repair.Count == 0) message += "\n\n" + L.Get("Devices:RepairNoUndo");
         if (check.ChangesBootOptions) message += "\n\n" + L.Get("Devices:RepairBitLockerNote");
-        if (!await AppDialog.ConfirmAsync(Window.GetWindow(this), L.Get("Devices:RepairConfirmTitle"), message,
+        // Undo appears in the row right after the repair, and is exact when no older backup exists.
+        // A list of items or a change to the boot options is always confirmed first.
+        var undoable = check.Items.Count == 0 && !check.ChangesBootOptions && check.Repair.Count > 0 && !check.CanUndo;
+        if (!undoable && !await AppDialog.ConfirmAsync(Window.GetWindow(this), L.Get("Devices:RepairConfirmTitle"), message,
                 L.Get("Devices:Repair"), L.Get("Tools:Cancel"))) return;
 
         button.IsEnabled = false;

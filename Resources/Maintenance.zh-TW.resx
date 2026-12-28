@@ -67,6 +67,7 @@
   <data name="LayoutRoleAudio" xml:space="preserve"><value>音訊</value></data>
   <data name="LayoutNoteHybrid" xml:space="preserve"><value>混合架構 CPU：只使用 P 核。</value></data>
   <data name="LayoutNoteCache" xml:space="preserve"><value>具有多個 L3 快取（CCD）的 CPU：裝置分配到沒有 3D V-Cache 的 CCD；快取相同時，分配到不含 CPU 0 的 CCD。</value></data>
+  <data name="LayoutNotePreferred" xml:space="preserve"><value>Windows 將此 CPU 的某些核心排在其他核心之上：配置會盡可能讓它們保持閒置。這是選擇順序，而非經過驗證的效益。</value></data>
   <data name="LayoutNoteShared" xml:space="preserve"><value>此 CPU 只有 6 個或更少核心：網路和音訊共用一個核心。</value></data>
   <data name="LayoutRss" xml:space="preserve"><value>不會更改網路 RSS：移動其起始位置會讓 Windows 同時更改佇列和處理器，無法精確還原。</value></data>
   <data name="LayoutUnavailable" xml:space="preserve"><value>無法在此電腦上建議版面配置：存在多個處理器組、核心太少或無法讀取拓撲。</value></data>

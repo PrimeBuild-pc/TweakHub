@@ -168,6 +168,11 @@
   <data name="MsiNotSupported" xml:space="preserve">
     <value>Trình điều khiển của thiết bị này không khai báo hỗ trợ MSI.</value>
   </data>
+  <data name="ColumnHardware" xml:space="preserve"><value>Phần cứng hỗ trợ</value></data>
+  <data name="MsiHardwareMaximum" xml:space="preserve"><value>{0} (tối đa {1})</value></data>
+  <data name="MsiBlockedStorage" xml:space="preserve"><value>Bộ điều khiển lưu trữ được giữ nguyên như Windows đã đặt: giá trị sai ở đây có thể khiến PC không khởi động được.</value></data>
+  <data name="MsiBlockedHardware" xml:space="preserve"><value>Phần cứng của thiết bị này không hỗ trợ MSI, nên bật lên có thể khiến thiết bị ngừng hoạt động.</value></data>
+  <data name="MsiBlockedDriver" xml:space="preserve"><value>Trình điều khiển của thiết bị này tắt MSI, nên TweakHub không ép bật.</value></data>
   <data name="AffinityHint" xml:space="preserve">
     <value>Chọn CPU được xử lý ngắt của thiết bị này. Để trống tất cả để giữ cài đặt hiện tại; dùng Khôi phục gốc để về tự động.</value>
   </data>
@@ -538,6 +543,8 @@
     <value>Một công cụ tinh chỉnh đã hạ giá trị cao nhất Windows cho phép cho trạng thái bộ xử lý tối thiểu (bình thường 100%). Cài đặt kẹt ở giá trị đó, trình sửa gói nguồn không nâng được và tinh chỉnh giảm xung CPU có thể thất bại. Bản sửa đưa lại giới hạn 100% của Windows.</value>
   </data>
   <data name="CheckStatusReview" xml:space="preserve"><value>Khác mặc định Windows, có thể là cố ý</value></data>
+  <data name="CheckSetByTweakHub" xml:space="preserve"><value>Bạn đã tắt mục này trong TweakHub (Tinh chỉnh Registry › Giảm bảo mật): đó là lựa chọn của bạn, không phải hư hại do công cụ khác để lại. “Hoàn tác” khôi phục giá trị trước đó.</value></data>
+  <data name="CheckItemSetByTweakHub" xml:space="preserve"><value>do bạn đặt trong TweakHub</value></data>
   <data name="ChecksReviewSummary" xml:space="preserve"><value>{0} mục cần xem lại: có thể chúng được đặt có chủ ý.</value></data>
   <data name="CheckItemsHint" xml:space="preserve"><value>Bạn hoặc một chương trình khác (ví dụ ThreadPilot) có thể đã cố ý đặt các giá trị này. Chỉ chọn những mục muốn đưa về mặc định Windows.</value></data>
   <data name="CheckSelectFirst" xml:space="preserve"><value>Trước tiên hãy chọn ít nhất một mục.</value></data>
@@ -1065,7 +1072,6 @@ Không hoàn tác việc xóa được từ TweakHub. Thiết bị đã xóa ch�
   <data name="PresetHint" xml:space="preserve"><value>Tiêu chuẩn chỉ đề xuất thiết bị rõ ràng không dùng. Chơi game đề xuất thêm card mạng không cắm cáp và chức năng âm thanh bạn không dùng.</value></data>
   <data name="UndoLast" xml:space="preserve"><value>Hoàn tác lần tắt gần nhất</value></data>
   <data name="UndoLastHint" xml:space="preserve"><value>Bật lại những gì lần chạy "Tắt thiết bị không dùng" gần nhất đã tắt, kể cả khi nó dừng giữa chừng hoặc trước khi khởi động lại.</value></data>
-  <data name="UndoLastConfirm" xml:space="preserve"><value>Bật lại các thiết bị mà lần tắt gần nhất đã tắt?</value></data>
   <data name="PlanExcludedState" xml:space="preserve"><value>Không ở trạng thái hoạt động.</value></data>
   <data name="PlanExcludedAvoid" xml:space="preserve"><value>Không khuyến nghị tắt.</value></data>
   <data name="PlanExcludedClass" xml:space="preserve"><value>Lớp thiết bị lõi: không bao giờ đề xuất.</value></data>
@@ -1151,4 +1157,7 @@ Không hoàn tác việc xóa được từ TweakHub. Thiết bị đã xóa ch�
   <data name="InventoryAppImpactSolitaire" xml:space="preserve"><value>Bạn mất quyền chơi game và thử thách trong bộ sưu tập này.</value></data>
   <data name="InventoryAppImpactFeedback" xml:space="preserve"><value>Bạn mất ứng dụng gửi và theo dõi phản hồi Windows.</value></data>
   <data name="InventoryAppReinstallHint" xml:space="preserve"><value>Bạn cài lại được các ứng dụng này từ Microsoft Store bằng danh sách ứng dụng trong TweakHub.</value></data>
+  <data name="EnableAllDone" xml:space="preserve">
+    <value>Thiết bị đã bật lại: {0}</value>
+  </data>
 </root>
