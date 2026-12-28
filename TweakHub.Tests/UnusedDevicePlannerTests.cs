@@ -244,6 +244,22 @@ public class UnusedDevicePlannerTests
         });
     }
 
+    // Windows uses the modem only when nothing else is there, whatever speed it reports.
+    [Test]
+    public void AConnectedModemIsNotPreferredToWiFi()
+    {
+        var context = DeviceService.ParseUsageContext("""
+            {"RemoteDesktopOff":true,"DialUpEntries":0,"Nics":[
+              {"Id":"PCI\\MODEM","Name":"5G","Connected":true,"Cellular":true,"Speed":2000000000},
+              {"Id":"PCI\\WIFI","Name":"Wi-Fi","Connected":true,"Wireless":true,"Speed":432000000}]}
+            """);
+        Assert.Multiple(() =>
+        {
+            Assert.That(context.BestNic?.Id, Is.EqualTo(@"PCI\WIFI"));
+            Assert.That(DeviceService.UnusedReason(D(@"PCI\WIFI", "Wi-Fi", "Net"), context), Is.Null);
+        });
+    }
+
     [Test]
     public void WirelessCardsAndModemsGetTheirOwnCaution()
     {

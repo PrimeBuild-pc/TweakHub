@@ -262,8 +262,8 @@ public sealed class DeviceService
         /// <summary>Other HD Audio functions (the built-in sound card) that no default audio device uses.</summary>
         public IReadOnlySet<string> SpareOnboardAudio { get; init; } = new HashSet<string>();
 
-        /// <summary>The connected card to keep: wired before wireless, then the fastest link.</summary>
-        public NicLink? BestNic => Nics.Where(nic => nic.Connected).OrderBy(nic => nic.Wireless).ThenByDescending(nic => nic.Speed).FirstOrDefault();
+        /// <summary>The connected card to keep: wired, then Wi-Fi, a mobile modem last; then the fastest link.</summary>
+        public NicLink? BestNic => Nics.Where(nic => nic.Connected).OrderBy(nic => nic.Cellular).ThenBy(nic => nic.Wireless).ThenByDescending(nic => nic.Speed).FirstOrDefault();
     }
 
     public sealed record NicLink(string Id, string Name, bool Connected, bool Wireless, long Speed)
