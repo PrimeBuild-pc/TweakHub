@@ -223,12 +223,19 @@ public sealed class PlaybookService
                             state = PlaybookPreviewState.Unavailable;
                             break;
                         }
+                        if (!step.TargetEnabled && !TweakService.HasBackup(tweak))
+                        {
+                            // The same answer as the run: already off is fine, turned on by something else cannot be undone here.
+                            var inEffect = await TweakService.Instance.IsInEffectAsync(tweak);
+                            state = inEffect ? PlaybookPreviewState.Unavailable : PlaybookPreviewState.AtTarget;
+                            if (inEffect) detail = L.Get("Scripts:PlaybookPreviewNoBackup");
+                            break;
+                        }
                         if (tweak.Id == NvidiaMemoryTweak.Id)
                         {
                             var targets = step.TargetEnabled ? NvidiaMemoryTweak.Changes() : NvidiaMemoryTweak.BackedUpChanges();
                             state = targets.Count == 0 ? PlaybookPreviewState.Unavailable : CompareRegistry(targets, !step.TargetEnabled);
-                            if (targets.Count == 0) detail = L.Get(step.TargetEnabled
-                                ? "Tweaks:NvidiaContiguousMemoryUnavailable" : "Scripts:PlaybookPreviewNoBackup");
+                            if (targets.Count == 0) detail = L.Get("Tweaks:NvidiaContiguousMemoryUnavailable");
                             break;
                         }
                         var composite = tweak.Id == "disable_windows_ai_policies" && step.TargetEnabled
@@ -237,7 +244,7 @@ public sealed class PlaybookService
                         {
                             var changes = step.TargetEnabled ? composite
                                 : composite.Where(change => registry.HasBackup(change.KeyPath, change.ValueName)).ToArray();
-                            state = changes.Count == 0 ? PlaybookPreviewState.AtTarget : CompareRegistry(changes, !step.TargetEnabled);
+                            state = CompareRegistry(changes, !step.TargetEnabled);
                         }
                         else if (tweak.Type == TweakType.Registry && tweak.Id is not ("disable_hibernation" or "disable_sysmain" or "disable_windows_search"))
                             state = CompareRegistry([new(tweak.RegistryPath, tweak.RegistryKey, tweak.EnabledValue,
@@ -449,7 +456,7 @@ public sealed class PlaybookService
         // (or switch to High performance), and the step already carries every setting they touch.
         var hasPlan = steps.Count > 0;
         steps.AddRange(TweakService.Instance.TweakCategories.SelectMany(category => category.Tweaks)
-            .Where(tweak => tweak.IsEnabled && !(hasPlan && tweak.Type == TweakType.Power && tweak.Id != "disable_hibernation"))
+            .Where(tweak => tweak.IsEnabled && !tweak.LowersSecurity && !(hasPlan && tweak.Type == TweakType.Power && tweak.Id != "disable_hibernation"))
             .Select(tweak => new PlaybookStep { Type = PlaybookStepType.Tweak, ReferenceId = $"builtin:{tweak.Id}", Name = Trim(tweak.Name) }));
         steps.AddRange(UserDataService.Instance.LoadCustomTweaks().Where(IsApplied)
             .Select(tweak => new PlaybookStep { Type = PlaybookStepType.Tweak, ReferenceId = $"custom:{tweak.Id}", Name = Trim(tweak.Name) }));
@@ -499,8 +506,7 @@ public sealed class PlaybookService
             catch (Exception ex) when (ex is InvalidOperationException or IOException or JsonException) { }
         }
 
-        await Try(async () => steps.AddRange((await TweakCheckService.Instance.ScanAsync(elevated: false)).Where(check => check.CanUndo)
-            .Select(check => new PlaybookStep { Type = PlaybookStepType.TweakCheck, ReferenceId = check.Id, Name = Trim(check.Title) })));
+        await Try(async () => steps.AddRange(TweakCheckSteps((await TweakCheckService.Instance.ScanAsync(elevated: false)).Where(check => check.CanUndo))));
         await Try(async () => steps.AddRange((await OptionalServicesService.Instance.ScanAsync())
             .Where(service => service.Managed && service.CanChange && service.Start is 3 or 4)
             .Select(service => new PlaybookStep
@@ -520,6 +526,12 @@ public sealed class PlaybookService
             });
         return steps;
     }
+
+    // Checks where the user picks each entry stay out: a playbook must not decide that, and ValidateStepData refuses them.
+    internal static IEnumerable<PlaybookStep> TweakCheckSteps(IEnumerable<TweakCheck> undoable) => undoable
+        // The same goes for a protection the user turned off in Registry Tweaks: its backup is not the trace of a repair.
+        .Where(check => TweakCheckService.Ids.Contains(check.Id, StringComparer.Ordinal) && !check.SetByTweakHub)
+        .Select(check => new PlaybookStep { Type = PlaybookStepType.TweakCheck, ReferenceId = check.Id, Name = Trim(check.Title) });
 
     /// <summary>A DNS step named after the preset it matches, or after the servers themselves.</summary>
     internal static PlaybookStep DnsStep(string[] servers)
@@ -727,7 +739,8 @@ public sealed class PlaybookService
     private static Dictionary<string, PerformanceTweak> BuiltInTweaks()
     {
         if (TweakService.Instance.TweakCategories.Count == 0) TweakService.Instance.LoadTweaks();
-        return TweakService.Instance.TweakCategories.SelectMany(category => category.Tweaks)
+        // Tweaks that lower security are never part of a playbook, so a shared file cannot switch protections off.
+        return TweakService.Instance.TweakCategories.SelectMany(category => category.Tweaks).Where(tweak => !tweak.LowersSecurity)
             .ToDictionary(tweak => tweak.Id, StringComparer.OrdinalIgnoreCase);
     }
 
@@ -775,6 +788,9 @@ public sealed class PlaybookService
         return result.Success;
     }
 
+    /// <summary>Nothing to repair is fine, except when the user turned the protection off: a playbook leaves that alone but does not call it correct.</summary>
+    internal static (bool Success, string Details) WithoutRepair(TweakCheck check) => check.SetByTweakHub ? (false, check.Explanation) : (true, AlreadyDoneMarker);
+
     /// <summary>Repairs only what this PC actually has: a check already at the Windows default is skipped.</summary>
     private static async Task<bool> ExecuteTweakCheck(PlaybookStep step, Task<IReadOnlyList<TweakCheck>> scan, Action<string> setDetails)
     {
@@ -786,8 +802,9 @@ public sealed class PlaybookService
         }
         if (!check.CanRepair)
         {
-            setDetails(AlreadyDoneMarker);
-            return true;
+            var (success, details) = WithoutRepair(check);
+            setDetails(details);
+            return success;
         }
         var result = await TweakCheckService.Instance.RepairAsync(check);
         setDetails(result.Error.Trim());

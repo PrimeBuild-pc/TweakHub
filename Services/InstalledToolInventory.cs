@@ -62,7 +62,7 @@ internal sealed class InstalledToolInventory
             )
             ConvertTo-Json -Compress -InputObject $entries
             """;
-        var result = await PowerShellService.Instance.ExecuteScriptAsync(script, timeout: TimeSpan.FromSeconds(30));
+        var result = await PowerShellService.Instance.ExecuteScriptAsync(script + PowerShellService.AsciiJson, timeout: TimeSpan.FromSeconds(30));
         if (!result.Success) return [];
         try { return JsonSerializer.Deserialize<Entry[]>(result.Output) ?? []; }
         catch (JsonException) { return []; }

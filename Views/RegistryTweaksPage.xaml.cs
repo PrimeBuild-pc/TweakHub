@@ -87,6 +87,7 @@ namespace TweakHub.Views
             {
                 LoadCustomTweaks();
                 LoadFavoriteTweaks();
+                RefreshCfgPrograms(); // Tweak check can hand a program back to Windows.
                 await _tweakService.RefreshTweakStatesAsync();
                 NotifyMainWindowBadgeUpdate();
                 return;
@@ -154,6 +155,47 @@ namespace TweakHub.Views
             TweakCategoriesControl.ItemsSource = categories;
             RiskFilterCount.Text = filter == "All" ? string.Empty
                 : L.Format("Tweaks:RiskFilterCount", categories.Sum(category => category.Tweaks.Count));
+            CfgCard.Visibility = filter is "All" or "Danger" ? Visibility.Visible : Visibility.Collapsed;
+            RefreshCfgPrograms();
+        }
+
+        private void RefreshCfgPrograms() => CfgProgramsList.ItemsSource = SecurityTweaks.CfgPrograms();
+
+        private async void CfgChoose_Click(object sender, RoutedEventArgs e)
+        {
+            var owner = Window.GetWindow(this);
+            var title = L.Get("Tweaks:CfgOffName");
+            var dialog = new OpenFileDialog { Filter = L.Get("Tweaks:CfgFileFilter") };
+            if (dialog.ShowDialog(owner) != true) return;
+            if (SecurityTweaks.CfgProgram(dialog.FileName, System.IO.File.Exists) is not { } program)
+            {
+                await AppDialog.ShowErrorAsync(owner, title, L.Get("Tweaks:CfgWindowsProgram"));
+                return;
+            }
+            if (!await AppDialog.ConfirmAsync(owner, title, L.Format("Tweaks:CfgConfirm", program) + "\n\n" + L.Get("Tweaks:LowerSecurityConfirm"),
+                    L.Get("Tweaks:LowerSecurityApply"), L.Get("Tweaks:Cancel"), DialogKind.Warning)) return;
+            await ChangeCfgAsync(() => SecurityTweaks.TurnCfgOffAsync(program));
+        }
+
+        private async void CfgRestore_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is Button { DataContext: string program }) await ChangeCfgAsync(() => SecurityTweaks.RestoreCfgAsync(program));
+        }
+
+        private async Task ChangeCfgAsync(Func<Task<string?>> change)
+        {
+            CfgCard.IsEnabled = false;
+            try
+            {
+                if (await change() is { } error) await AppDialog.ShowErrorAsync(Window.GetWindow(this), L.Get("Tweaks:CfgOffName"), error);
+            }
+            catch (Exception ex) { await AppDialog.ShowErrorAsync(Window.GetWindow(this), L.Get("Tweaks:CfgOffName"), ex.Message); }
+            finally
+            {
+                CfgCard.IsEnabled = true;
+                _tweakService.RefreshBackupState();
+                RefreshCfgPrograms();
+            }
         }
 
         internal static List<TweakCategory> FilterByRisk(IEnumerable<TweakCategory> categories, string filter) => categories
@@ -522,10 +564,16 @@ namespace TweakHub.Views
                 await AppDialog.ShowAsync(Window.GetWindow(this), risk.Item1, risk.Item2);
         }
 
+        /// <summary>
+        /// The switch is disabled while its tweak is applied or restored. A change then comes from re-reading the state
+        /// through the binding, not from the user, and must not start the opposite operation.
+        /// </summary>
+        internal static bool IsUserToggle(bool hasFocus, bool isEnabled) => hasFocus && isEnabled;
+
         private async void TweakToggle_Toggled(object sender, RoutedEventArgs e)
         {
             if (_ignoreToggleEvent || sender is not ToggleSwitch toggle || toggle.Tag is not PerformanceTweak tweak
-                || !toggle.IsKeyboardFocusWithin) return;
+                || !IsUserToggle(toggle.IsKeyboardFocusWithin, toggle.IsEnabled)) return;
 
             var targetState = toggle.IsOn;
             var conflict = TweakService.ConflictReason(tweak, targetState);
@@ -542,11 +590,19 @@ namespace TweakHub.Views
                 return;
             }
 
+            var lowersSecurity = targetState && tweak.LowersSecurity;
+            if (lowersSecurity && !await AppDialog.ConfirmAsync(Window.GetWindow(this), tweak.Name, SecurityTweaks.Confirmation(tweak),
+                    L.Get("Tweaks:LowerSecurityApply"), L.Get("Tweaks:Cancel"), DialogKind.Warning))
+            {
+                RevertToggle(toggle, tweak, false);
+                return;
+            }
+
             toggle.IsEnabled = false;
             tweak.OperationState = TweakOperationState.Applying;
             try
             {
-                var error = await _tweakService.ApplyTweakWithDetailsAsync(tweak, targetState);
+                var error = await _tweakService.ApplyTweakWithDetailsAsync(tweak, targetState, securityConfirmed: lowersSecurity);
                 if (error is null)
                 {
                     tweak.OperationState = TweakOperationState.Idle;
@@ -568,6 +624,7 @@ namespace TweakHub.Views
             finally
             {
                 toggle.IsEnabled = true;
+                if (tweak.Id == TweakService.ManualUpdatesId) await RefreshWindowsUpdatePresetAsync();
             }
         }
 
@@ -690,88 +747,50 @@ namespace TweakHub.Views
             }
         }
 
-        private async void PreviewAdvertisingPrivacy_Click(object sender, RoutedEventArgs e)
-        {
-            var owner = Window.GetWindow(this);
-            var title = L.Get("Tweaks:AdvertisingPrivacyPreset");
-            AdvertisingPrivacyPreviewButton.IsEnabled = false;
-            try
-            {
-                var tweaks = _tweakService.TweakCategories.SelectMany(category => category.Tweaks).ToArray();
-                var preview = await Task.Run(() => AdvertisingPrivacyPreset.Preview(tweaks,
-                    tweak => TweakService.BuildAllows(tweak, enable: true), _registryService.Matches));
-                var message = string.Join("\n\n", preview.GroupBy(row => row.Tweak).Select(group =>
-                    string.Join("\n", new[] { group.Key.Name, group.Key.Description }
-                        .Concat(group.Select(DescribeAdvertisingPrivacyRow)))));
-
-                if (!preview.Any(row => row.Pending.Count > 0))
-                {
-                    await AppDialog.ShowAsync(owner, title, message);
-                    return;
-                }
-
-                if (!await AppDialog.ConfirmAsync(owner, title, message,
-                        L.Get("Tweaks:Apply"), L.Get("Tweaks:Cancel"))) return;
-
-                var applied = await AdvertisingPrivacyPreset.ApplyAsync(preview, _registryService);
-                _tweakService.RefreshBackupState();
-                await _tweakService.RefreshTweakStatesAsync();
-                NotifyMainWindowBadgeUpdate();
-                if (applied)
-                    await AppDialog.ShowAsync(owner, title, L.Get("Tweaks:TweaksApplied"));
-                else
-                    await AppDialog.ShowErrorAsync(owner, title, L.Get("Tweaks:AdvertisingPrivacyApplyFailed"));
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine(ex);
-                await AppDialog.ShowErrorAsync(owner, title, L.Get("Tweaks:AdvertisingPrivacyApplyFailed"));
-            }
-            finally
-            {
-                AdvertisingPrivacyPreviewButton.IsEnabled = true;
-            }
-        }
-
-        private static string DescribeAdvertisingPrivacyRow(AdvertisingPrivacyPreset.Row row)
-        {
-            var scope = L.Get(row.MachineWide ? "Tweaks:AdvertisingPrivacyMachineScope" : "Scripts:CurrentUser");
-            var state = !row.Available ? L.Get("Tweaks:WindowsBuildUnavailable")
-                : row.Pending.Count == 0 ? L.Get("Tweaks:AdvertisingPrivacyAlreadyActive")
-                : row.Pending.Count == row.Total ? L.Get("Tweaks:AdvertisingPrivacyWillApply")
-                : L.Format("Tweaks:AdvertisingPrivacyPartiallyActive", row.Total - row.Pending.Count, row.Pending.Count);
-            return $"{scope} · {state}";
-        }
-
+        // No question holds the page any more, so the toolbar is what stops a second click.
         private async void ApplyAllButton_Click(object sender, RoutedEventArgs e)
         {
-            if (!await AppDialog.ConfirmAsync(
-                    Window.GetWindow(this),
-                    L.Get("Tweaks:ApplyAllRecommended"),
-                    L.Get("Tweaks:ApplyAllRecommendedMessage"),
-                    L.Get("Tweaks:Apply"),
-                    L.Get("Tweaks:Cancel"))) return;
+            RegistryActions.IsEnabled = false;
+            try { await ApplyRecommendedAsync(); }
+            finally { RegistryActions.IsEnabled = true; }
+        }
 
-
+        private async Task ApplyRecommendedAsync()
+        {
+            Undo.Hide();
             var recommendedTweaks = _tweakService.TweakCategories
                 .SelectMany(c => c.Tweaks)
                 .Where(t => TweakService.IsRecommended(t) && !t.IsEnabled)
                 .ToList();
             var updateNeedsChange = await _windowsUpdatePresets.DetectAsync() != TweakService.RecommendedWindowsUpdatePreset;
 
-            if (recommendedTweaks.Count == 0 && !updateNeedsChange)
+            // What the preset sets is not applied again on its own.
+            var singleTweaks = TweakService.NotSetByPreset(recommendedTweaks, TweakService.RecommendedWindowsUpdatePreset);
+
+            if (singleTweaks.Count == 0 && !updateNeedsChange)
             {
                 await AppDialog.ShowAsync(Window.GetWindow(this), L.Get("Tweaks:NoChangesNeeded"),
                     L.Get("Tweaks:RecommendedAlreadyApplied"));
                 return;
             }
 
-            var total = recommendedTweaks.Count + (updateNeedsChange ? 1 : 0);
+            // A backup holds the value from before the first change, so with an older one Undo would go back too far.
+            var undoable = !recommendedTweaks.Any(TweakService.HasBackup) && !(updateNeedsChange && _windowsUpdatePresets.HasBackup);
+            if (!undoable && !await AppDialog.ConfirmAsync(
+                    Window.GetWindow(this),
+                    L.Get("Tweaks:ApplyAllRecommended"),
+                    L.Get("Tweaks:ApplyAllRecommendedMessage"),
+                    L.Get("Tweaks:Apply"),
+                    L.Get("Tweaks:Cancel"))) return;
+
+            var total = singleTweaks.Count + (updateNeedsChange ? 1 : 0);
             if (await RestartElevatedForBulkAsync(total)) return;
             var progressWindow = new ProgressWindow(L.Format("Tweaks:ApplyingRecommended", total));
             progressWindow.Show();
 
             var applied = 0;
+            var appliedTweaks = new List<PerformanceTweak>();
+            var updateApplied = false;
             var failed = new List<string>();
 
             if (updateNeedsChange)
@@ -779,22 +798,33 @@ namespace TweakHub.Views
                 try
                 {
                     var result = await _windowsUpdatePresets.ApplyAsync(TweakService.RecommendedWindowsUpdatePreset);
-                    if (result.Success) applied++;
+                    if (result.Success)
+                    {
+                        applied++;
+                        updateApplied = true;
+                        await _tweakService.RefreshTweakStatesAsync(); // the switches the preset just turned on
+                    }
                     else failed.Add($"{L.Get("Tweaks:WindowsUpdatePresets")} — {result.Error ?? L.Get("Tweaks:TweakVerificationFailed")}");
                 }
                 catch (Exception ex)
                 {
                     failed.Add($"{L.Get("Tweaks:WindowsUpdatePresets")} — {ex.Message}");
                 }
+                // Without the preset nothing covers its values, so those tweaks are applied on their own after all.
+                if (!updateApplied)
+                {
+                    total += recommendedTweaks.Count - singleTweaks.Count;
+                    singleTweaks = recommendedTweaks;
+                }
                 progressWindow.UpdateProgress((applied + failed.Count) * 100 / total);
             }
 
-            foreach (var tweak in recommendedTweaks)
+            foreach (var tweak in singleTweaks)
             {
                 try
                 {
                     var error = await _tweakService.ApplyTweakWithDetailsAsync(tweak, true);
-                    if (error is null) applied++;
+                    if (error is null) { applied++; appliedTweaks.Add(tweak); }
                     else failed.Add($"{tweak.Name} — {error}");
                 }
                 catch (Exception ex)
@@ -810,18 +840,58 @@ namespace TweakHub.Views
             progressWindow.Close();
 
             var message = L.Format("Tweaks:AppliedCount", applied);
+            if (undoable && applied > 0) Undo.Show(message, () => UndoRecommendedAsync(appliedTweaks, updateApplied));
             if (failed.Count > 0)
                 message += "\n" + L.Format("Tweaks:FailedCount", failed.Count) + "\n\n" + string.Join("\n\n", failed);
 
-            await AppDialog.ShowAsync(Window.GetWindow(this), L.Get("Tweaks:TweaksApplied"), message);
+            if (failed.Count > 0 || !undoable)
+                await AppDialog.ShowAsync(Window.GetWindow(this), L.Get("Tweaks:TweaksApplied"), message);
             NotifyMainWindowBadgeUpdate();
+        }
+
+        /// <summary>Restores only what the last run applied; earlier changes are for "Restore all changes".</summary>
+        private async Task UndoRecommendedAsync(IReadOnlyList<PerformanceTweak> tweaks, bool updatePreset)
+        {
+            RegistryActions.IsEnabled = false;
+            var progress = new ProgressWindow(L.Get("Tweaks:Restoring"));
+            progress.Show();
+            var restored = 0;
+            var failed = new List<string>();
+            try
+            {
+                // The preset first, as in RestoreAllTweaksAsync: single tweaks may share its values.
+                if (updatePreset && _windowsUpdatePresets.HasBackup) // not when "Restore all" got there first
+                {
+                    var result = await _windowsUpdatePresets.RestoreAsync();
+                    if (result.Success) restored++;
+                    else failed.Add($"{L.Get("Tweaks:WindowsUpdatePresets")} — {result.Error}");
+                }
+                foreach (var tweak in tweaks)
+                {
+                    if (!TweakService.HasBackup(tweak)) continue; // already restored from its own row
+                    if (await _tweakService.ApplyTweakWithDetailsAsync(tweak, false) is { } error) failed.Add($"{tweak.Name} — {error}");
+                    else restored++;
+                    progress.UpdateProgress((restored + failed.Count) * 100 / (tweaks.Count + 1));
+                }
+                if (updatePreset) await _tweakService.RefreshTweakStatesAsync();
+                await RefreshWindowsUpdatePresetAsync();
+            }
+            finally
+            {
+                progress.Close();
+                RegistryActions.IsEnabled = true;
+            }
+            NotifyMainWindowBadgeUpdate();
+            var message = L.Format("Tweaks:RestoredCount", restored);
+            Undo.Show(message, undo: null);
+            if (failed.Count > 0)
+                await AppDialog.ShowErrorAsync(Window.GetWindow(this), L.Get("Tweaks:RestoreFailed"),
+                    message + "\n" + L.Format("Tweaks:RestoreFailedCount", failed.Count) + "\n\n" + string.Join("\n\n", failed));
         }
 
         private async void CreateRestorePointButton_Click(object sender, RoutedEventArgs e)
         {
-            var info = L.Get("Tweaks:CreateRestorePointMessage");
-            if (!await AppDialog.ConfirmAsync(Window.GetWindow(this), L.Get("Tweaks:CreateRestorePoint"), info, L.Get("Tweaks:Create"), L.Get("Tweaks:Cancel"))) return;
-
+            RegistryActions.IsEnabled = false;
             var progress = new ProgressWindow(L.Get("Tweaks:CreatingRestorePoint"));
             progress.Show();
 
@@ -849,6 +919,7 @@ namespace TweakHub.Views
                 progress.Close();
                 await AppDialog.ShowErrorAsync(Window.GetWindow(this), L.Get("Tweaks:RestorePointFailed"), ex.Message);
             }
+            finally { RegistryActions.IsEnabled = true; }
         }
 
 

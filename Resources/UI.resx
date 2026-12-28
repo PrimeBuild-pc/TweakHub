@@ -531,4 +531,25 @@ TweakHub will now restart.</value>
   <data name="SplashNetworkDetail" xml:space="preserve">
     <value>· {0} found</value>
   </data>
+  <data name="AdministratorRights" xml:space="preserve">
+    <value>Administrator rights</value>
+  </data>
+  <data name="LaunchWithoutUac" xml:space="preserve">
+    <value>Open without the UAC prompt</value>
+  </data>
+  <data name="LaunchWithoutUacDescription" xml:space="preserve">
+    <value>TweakHub opens as administrator straight away, through a scheduled task that only administrators can change. Any program you run could open TweakHub this way too, but could not control its window.</value>
+  </data>
+  <data name="LaunchWithoutUacUnprotected" xml:space="preserve">
+    <value>Available only for the copy installed in Program Files: any program could replace a copy in another folder.</value>
+  </data>
+  <data name="LaunchWithoutUacNeedsAdministrator" xml:space="preserve">
+    <value>Open TweakHub as administrator to change this setting.</value>
+  </data>
+  <data name="LaunchWithoutUacFailed" xml:space="preserve">
+    <value>The setting was not changed: {0}</value>
+  </data>
+  <data name="Dismiss" xml:space="preserve">
+    <value>Dismiss</value>
+  </data>
 </root>

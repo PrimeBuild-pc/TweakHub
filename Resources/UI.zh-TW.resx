@@ -534,4 +534,25 @@ TweakHub 現在將重新啟動。</value>
   <data name="SplashNetworkDetail" xml:space="preserve">
     <value>· 找到 {0} 個</value>
   </data>
+  <data name="AdministratorRights" xml:space="preserve">
+    <value>系統管理員權限</value>
+  </data>
+  <data name="LaunchWithoutUac" xml:space="preserve">
+    <value>開啟時不顯示 UAC 提示</value>
+  </data>
+  <data name="LaunchWithoutUacDescription" xml:space="preserve">
+    <value>TweakHub 透過只有系統管理員才能變更的排程工作，直接以系統管理員身分開啟。您執行的任何程式也能以這種方式開啟 TweakHub，但無法控制它的視窗。</value>
+  </data>
+  <data name="LaunchWithoutUacUnprotected" xml:space="preserve">
+    <value>僅適用於安裝在 Program Files 中的複本：其他資料夾中的複本可能被任何程式取代。</value>
+  </data>
+  <data name="LaunchWithoutUacNeedsAdministrator" xml:space="preserve">
+    <value>請以系統管理員身分開啟 TweakHub 以變更此設定。</value>
+  </data>
+  <data name="LaunchWithoutUacFailed" xml:space="preserve">
+    <value>設定未變更：{0}</value>
+  </data>
+  <data name="Dismiss" xml:space="preserve">
+    <value>關閉</value>
+  </data>
 </root>

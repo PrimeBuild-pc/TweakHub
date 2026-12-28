@@ -542,6 +542,37 @@
   <data name="CheckProcessorStateRangeExplain" xml:space="preserve">
     <value>Un outil de tweaking a abaissé la valeur maximale que Windows autorise pour l’état minimal du processeur (normalement 100 %). Le réglage reste bloqué à cette valeur, l’éditeur de mode d’alimentation ne peut pas l’augmenter et le réglage de bridage CPU peut échouer. La réparation remet la limite Windows de 100 %.</value>
   </data>
+  <data name="CheckStatusReview" xml:space="preserve"><value>Différent de la valeur par défaut de Windows, peut-être volontairement</value></data>
+  <data name="CheckSetByTweakHub" xml:space="preserve"><value>Vous l’avez désactivé dans TweakHub (Réglages du Registre › Réduire la sécurité) : c’est votre choix et non un dégât laissé par un autre outil. « Annuler » restaure la valeur précédente.</value></data>
+  <data name="CheckItemSetByTweakHub" xml:space="preserve"><value>défini par vous dans TweakHub</value></data>
+  <data name="ChecksReviewSummary" xml:space="preserve"><value>{0} à examiner : ils ont peut-être été définis volontairement.</value></data>
+  <data name="CheckItemsHint" xml:space="preserve"><value>Vous ou un autre programme (par exemple ThreadPilot) les avez peut-être définis volontairement. Sélectionnez uniquement ceux à remettre à la valeur par défaut de Windows.</value></data>
+  <data name="CheckSelectFirst" xml:space="preserve"><value>Sélectionnez d’abord au moins une entrée.</value></data>
+  <data name="RepairBitLockerNote" xml:space="preserve"><value>Ceci modifie une option de démarrage. Si BitLocker est activé, gardez la clé de récupération à portée de main : Windows peut la demander au prochain redémarrage.</value></data>
+  <data name="CheckBcdHardware" xml:space="preserve"><value>Options de démarrage forcées pour le processeur et le PCI</value></data>
+  <data name="CheckBcdHardwareExplain" xml:space="preserve"><value>x2apicpolicy, usephysicaldestination, configaccesspolicy, usefirmwarepcisettings et xsavedisable remplacent ce que Windows détecte lui-même. Elles peuvent empêcher le PC de démarrer, et xsavedisable désactive AVX, nécessaire à de nombreux jeux.</value></data>
+  <data name="CheckBcdLimits" xml:space="preserve"><value>Processeur ou mémoire limités au démarrage</value></data>
+  <data name="CheckBcdLimitsExplain" xml:space="preserve"><value>numproc, truncatememory et removememory font utiliser à Windows moins de processeurs ou moins de mémoire que le PC n’en possède. Ce sont des options de test, souvent activées par erreur dans msconfig.</value></data>
+  <data name="CheckBcdSecurity" xml:space="preserve"><value>Protections au démarrage désactivées</value></data>
+  <data name="CheckBcdSecurityExplain" xml:space="preserve"><value>nointegritychecks ignore la vérification des signatures de pilotes, disableelamdrivers ignore le pilote antivirus à lancement anticipé et nx AlwaysOff désactive la prévention de l’exécution des données. Aucune ne rend le PC plus rapide.</value></data>
+  <data name="CheckBcdHypervisor" xml:space="preserve"><value>Hyperviseur Windows désactivé</value></data>
+  <data name="CheckBcdHypervisorExplain" xml:space="preserve"><value>Avec hypervisorlaunchtype sur off, l’intégrité de la mémoire, WSL 2, le Bac à sable Windows et Hyper-V ne peuvent pas fonctionner. Certains le choisissent pour d’autres logiciels de machines virtuelles ; rétablissez-le si vous avez besoin de ces fonctionnalités.</value></data>
+  <data name="CheckSystemMitigations" xml:space="preserve"><value>Protections contre les exploits désactivées pour tout le système</value></data>
+  <data name="CheckSystemMitigationsExplain" xml:space="preserve"><value>La protection du flux de contrôle, la randomisation de la mémoire (ASLR), les vérifications du tas ou SEHOP sont désactivés pour tous les programmes. Une vulnérabilité dans n’importe quelle application devient alors plus facile à exploiter.</value></data>
+  <data name="CheckDpcSettings" xml:space="preserve"><value>File de travail des pilotes et surveillance</value></data>
+  <data name="CheckDpcSettingsExplain" xml:space="preserve"><value>Ces valeurs modifient le moment où Windows exécute le travail différé des pilotes (DPC) et celui où il arrête un pilote bloqué. Un Windows propre ne les définit pas ; sans la surveillance, un pilote défectueux fige le PC sans laisser de rapport d’erreur.</value></data>
+  <data name="CheckGpuTimeout" xml:space="preserve"><value>Récupération du pilote graphique</value></data>
+  <data name="CheckGpuTimeoutExplain" xml:space="preserve"><value>TdrLevel empêche Windows de redémarrer un pilote graphique qui ne répond plus : un bref blocage devient alors un écran figé ou un plantage. Microsoft ne le documente que pour le test des pilotes.</value></data>
+  <data name="CheckNvmeDriver" xml:space="preserve"><value>Files NVMe forcées</value></data>
+  <data name="CheckNvmeDriverExplain" xml:space="preserve"><value>Le nombre de files, leur profondeur et le regroupement des interruptions sont normalement convenus entre Windows et chaque SSD. Des valeurs fixes peuvent dépasser ce que le disque prend en charge et provoquer des lenteurs ou des erreurs de stockage.</value></data>
+  <data name="CheckModernStandby" xml:space="preserve"><value>Modern Standby désactivé</value></data>
+  <data name="CheckModernStandbyExplain" xml:space="preserve"><value>PlatformAoAcOverride désactive Modern Standby. Sur un portable sans l’ancienne veille S3, il ne reste aucun mode veille ; sur d’autres, c’est un choix personnel courant.</value></data>
+  <data name="CheckProgramPriority" xml:space="preserve"><value>Priorité fixe pour certains programmes</value></data>
+  <data name="CheckProgramPriorityExplain" xml:space="preserve"><value>Windows applique cette priorité à chaque lancement du programme, même après la disparition de l’outil qui l’a définie. Une priorité basse peut faire saccader une application ; une priorité haute peut prendre du temps à l’audio et aux entrées.</value></data>
+  <data name="CheckProgramCfg" xml:space="preserve"><value>Protection du flux de contrôle désactivée pour certains programmes</value></data>
+  <data name="CheckProgramCfgExplain" xml:space="preserve"><value>La protection du flux de contrôle rend les erreurs de mémoire plus difficiles à exploiter. Certains optimiseurs la désactivent sans le dire pour de longues listes de jeux, de navigateurs et d’outils.</value></data>
+  <data name="CheckQosPolicies" xml:space="preserve"><value>Marquages et limites du trafic réseau (QoS)</value></data>
+  <data name="CheckQosPoliciesExplain" xml:space="preserve"><value>Ces stratégies marquent (DSCP) ou limitent le trafic d’un programme. Les routeurs domestiques et les fournisseurs ignorent généralement les marquages, et une limite oubliée ralentit les téléchargements. Sur un PC professionnel, elles peuvent venir de votre entreprise.</value></data>
   <data name="ScriptsTitle" xml:space="preserve">
     <value>Scripts de Marius Heier</value>
   </data>
@@ -658,6 +689,9 @@ Si vous continuez, il s’exécute avec les droits d’administrateur après une
   </data>
   <data name="LinkOkChipset" xml:space="preserve">
     <value>Fonctionne avec toutes les lignes et à pleine vitesse. Il passe par le chipset, qui partage une seule liaison vers le CPU avec l’USB, le SATA et ses autres périphériques.</value>
+  </data>
+  <data name="LinkLaptopLanes" xml:space="preserve">
+    <value>Fonctionne en x{0} sur x{1}. Sur un portable, le fabricant décide du nombre de lignes du connecteur de cette carte : il n'y a rien à changer.</value>
   </data>
   <data name="LinkLanesMissing" xml:space="preserve">
     <value>Fonctionne en x{0} au lieu de x{1}. En général le slot est plus étroit ou un M.2 ou slot voisin partage ses lignes : consultez le tableau de partage des lignes du manuel de la carte mère, ou déplacez le périphérique vers un slot pleine largeur.</value>
@@ -1038,7 +1072,6 @@ La suppression ne peut pas être annulée depuis TweakHub. Un périphérique ret
   <data name="PresetHint" xml:space="preserve"><value>Standard ne recommande que les périphériques clairement inutilisés. Jeu recommande aussi les cartes réseau sans câble et les fonctions audio inutilisées.</value></data>
   <data name="UndoLast" xml:space="preserve"><value>Annuler la dernière désactivation</value></data>
   <data name="UndoLastHint" xml:space="preserve"><value>Réactive ce que la dernière exécution de « Désactiver l’inutilisé » a désactivé, même si elle s’est arrêtée à mi-chemin ou avant un redémarrage.</value></data>
-  <data name="UndoLastConfirm" xml:space="preserve"><value>Réactiver les périphériques désactivés lors de la dernière exécution ?</value></data>
   <data name="PlanExcludedState" xml:space="preserve"><value>Pas en état de fonctionnement.</value></data>
   <data name="PlanExcludedAvoid" xml:space="preserve"><value>Désactivation non recommandée.</value></data>
   <data name="PlanExcludedClass" xml:space="preserve"><value>Classe de périphérique essentielle : jamais proposée.</value></data>
@@ -1046,6 +1079,7 @@ La suppression ne peut pas être annulée depuis TweakHub. Un périphérique ret
   <data name="CautionRemoteSession" xml:space="preserve"><value>Vous êtes dans une session Bureau à distance : le désactiver peut la couper.</value></data>
   <data name="CautionNicBound" xml:space="preserve"><value>Un commutateur virtuel ou un pont utilise cette carte (Hyper-V, machines virtuelles).</value></data>
   <data name="CautionCable" xml:space="preserve"><value>Un câble branché plus tard ne fonctionnera pas tant que vous ne réactivez pas la carte.</value></data>
+  <data name="CautionWireless" xml:space="preserve"><value>Le Wi-Fi ou les données mobiles de ce périphérique ne fonctionneront pas tant que vous ne le réactivez pas.</value></data>
   <data name="PlanExcludedAudioDefault" xml:space="preserve"><value>Un périphérique par défaut de Windows l’utilise. Changez le défaut dans les paramètres Son de Windows pour le rendre éligible.</value></data>
   <data name="OpenSoundSettings" xml:space="preserve"><value>Ouvrir les paramètres Son de Windows</value></data>
   <data name="SoundEnhancementsHint" xml:space="preserve"><value>Pour couper les améliorations audio quand c’est possible, sélectionnez votre sortie ou micro dans les paramètres Son de Windows. Cela peut affecter l’annulation d’écho et la réduction du bruit.</value></data>
@@ -1123,4 +1157,7 @@ La suppression ne peut pas être annulée depuis TweakHub. Un périphérique ret
   <data name="InventoryAppImpactSolitaire" xml:space="preserve"><value>Vous perdez l’accès aux jeux et défis de cette collection.</value></data>
   <data name="InventoryAppImpactFeedback" xml:space="preserve"><value>Vous perdez l’appli d’envoi et de suivi des commentaires Windows.</value></data>
   <data name="InventoryAppReinstallHint" xml:space="preserve"><value>Vous pouvez réinstaller ces applications depuis le Microsoft Store via la liste dans TweakHub.</value></data>
+  <data name="EnableAllDone" xml:space="preserve">
+    <value>Périphériques réactivés : {0}</value>
+  </data>
 </root>

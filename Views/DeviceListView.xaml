@@ -108,6 +108,7 @@
                 </WrapPanel>
             </StackPanel>
 
+            <controls:UndoBar x:Name="Undo" Margin="4,0"/>
             <TextBlock x:Name="ErrorText" Foreground="{DynamicResource DangerBrush}" TextWrapping="Wrap" Margin="4,0,4,8" Visibility="Collapsed"/>
 
             <UniformGrid Columns="4">
