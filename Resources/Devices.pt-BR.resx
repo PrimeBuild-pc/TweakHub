@@ -537,6 +537,35 @@
   <data name="CheckProcessorStateRangeExplain" xml:space="preserve">
     <value>Uma ferramenta de ajuste reduziu o valor máximo que o Windows permite para o estado mínimo do processador (normalmente 100%). A configuração fica presa nesse valor, o editor de planos de energia não consegue aumentá-la e o ajuste de limitação da CPU pode falhar. O reparo devolve o limite de 100% do Windows.</value>
   </data>
+  <data name="CheckStatusReview" xml:space="preserve"><value>Diferente do padrão do Windows, talvez de propósito</value></data>
+  <data name="ChecksReviewSummary" xml:space="preserve"><value>{0} para analisar: podem ter sido definidos de propósito.</value></data>
+  <data name="CheckItemsHint" xml:space="preserve"><value>Você ou outro programa (por exemplo, o ThreadPilot) pode ter definido estes itens de propósito. Selecione apenas os que devem voltar ao padrão do Windows.</value></data>
+  <data name="CheckSelectFirst" xml:space="preserve"><value>Primeiro selecione pelo menos uma entrada.</value></data>
+  <data name="RepairBitLockerNote" xml:space="preserve"><value>Isso altera uma opção de inicialização. Se o BitLocker estiver ativado, tenha a chave de recuperação em mãos: o Windows pode pedi-la na próxima reinicialização.</value></data>
+  <data name="CheckBcdHardware" xml:space="preserve"><value>Opções de inicialização forçadas de processador e PCI</value></data>
+  <data name="CheckBcdHardwareExplain" xml:space="preserve"><value>x2apicpolicy, usephysicaldestination, configaccesspolicy, usefirmwarepcisettings e xsavedisable substituem o que o Windows detecta sozinho. Elas podem impedir o PC de iniciar, e xsavedisable desativa o AVX, necessário para muitos jogos.</value></data>
+  <data name="CheckBcdLimits" xml:space="preserve"><value>Processador ou memória limitados na inicialização</value></data>
+  <data name="CheckBcdLimitsExplain" xml:space="preserve"><value>numproc, truncatememory e removememory fazem o Windows usar menos processadores ou menos memória do que o PC tem. São opções de teste, muitas vezes definidas por engano no msconfig.</value></data>
+  <data name="CheckBcdSecurity" xml:space="preserve"><value>Proteções de inicialização desativadas</value></data>
+  <data name="CheckBcdSecurityExplain" xml:space="preserve"><value>nointegritychecks ignora a verificação de assinaturas de drivers, disableelamdrivers ignora o driver antivírus de inicialização antecipada e nx AlwaysOff desativa a Prevenção de Execução de Dados. Nenhuma delas deixa o PC mais rápido.</value></data>
+  <data name="CheckBcdHypervisor" xml:space="preserve"><value>Hipervisor do Windows desativado</value></data>
+  <data name="CheckBcdHypervisorExplain" xml:space="preserve"><value>Com hypervisorlaunchtype em off, a integridade da memória, o WSL 2, o Windows Sandbox e o Hyper-V não funcionam. Algumas pessoas fazem isso para usar outros programas de máquinas virtuais; restaure se precisar desses recursos.</value></data>
+  <data name="CheckSystemMitigations" xml:space="preserve"><value>Proteções contra exploits desativadas em todo o sistema</value></data>
+  <data name="CheckSystemMitigationsExplain" xml:space="preserve"><value>A Proteção de Fluxo de Controle, a randomização de memória (ASLR), as verificações de heap ou o SEHOP estão desativados para todos os programas. Isso facilita explorar uma vulnerabilidade em qualquer aplicativo.</value></data>
+  <data name="CheckDpcSettings" xml:space="preserve"><value>Fila de trabalho de drivers e watchdog</value></data>
+  <data name="CheckDpcSettingsExplain" xml:space="preserve"><value>Esses valores mudam quando o Windows executa o trabalho adiado dos drivers (DPC) e quando interrompe um driver travado. Um Windows limpo não os define; sem o watchdog, um driver com defeito congela o PC e não deixa relatório de erro.</value></data>
+  <data name="CheckGpuTimeout" xml:space="preserve"><value>Recuperação do driver gráfico</value></data>
+  <data name="CheckGpuTimeoutExplain" xml:space="preserve"><value>TdrLevel impede o Windows de reiniciar um driver gráfico que parou de responder, então uma travada curta vira uma tela congelada ou uma falha. A Microsoft o documenta apenas para testes de drivers.</value></data>
+  <data name="CheckNvmeDriver" xml:space="preserve"><value>Filas NVMe forçadas</value></data>
+  <data name="CheckNvmeDriverExplain" xml:space="preserve"><value>A quantidade e a profundidade das filas e o agrupamento de interrupções normalmente são acordados entre o Windows e cada SSD. Valores fixos podem exceder o que a unidade suporta e causar lentidão ou erros de armazenamento.</value></data>
+  <data name="CheckModernStandby" xml:space="preserve"><value>Modern Standby desativado</value></data>
+  <data name="CheckModernStandbyExplain" xml:space="preserve"><value>PlatformAoAcOverride desativa o Modern Standby. Em um notebook sem a antiga suspensão S3, não sobra nenhum modo de suspensão; em outros, é uma escolha pessoal comum.</value></data>
+  <data name="CheckProgramPriority" xml:space="preserve"><value>Prioridade fixa para programas específicos</value></data>
+  <data name="CheckProgramPriorityExplain" xml:space="preserve"><value>O Windows aplica essa prioridade sempre que o programa inicia, mesmo depois que a ferramenta que a definiu foi removida. Uma prioridade baixa pode fazer um aplicativo engasgar; uma alta pode tirar tempo do áudio e da entrada.</value></data>
+  <data name="CheckProgramCfg" xml:space="preserve"><value>Proteção de Fluxo de Controle desativada para programas específicos</value></data>
+  <data name="CheckProgramCfgExplain" xml:space="preserve"><value>A Proteção de Fluxo de Controle dificulta a exploração de erros de memória. Alguns otimizadores a desativam sem avisar para longas listas de jogos, navegadores e ferramentas.</value></data>
+  <data name="CheckQosPolicies" xml:space="preserve"><value>Marcações e limites de tráfego de rede (QoS)</value></data>
+  <data name="CheckQosPoliciesExplain" xml:space="preserve"><value>Essas políticas marcam (DSCP) ou limitam o tráfego de um programa. Roteadores domésticos e provedores geralmente ignoram as marcações, e um limite esquecido deixa os downloads lentos. Em um PC de trabalho, elas podem vir da sua empresa.</value></data>
   <data name="ScriptsTitle" xml:space="preserve">
     <value>Scripts de Marius Heier</value>
   </data>

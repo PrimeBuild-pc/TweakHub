@@ -537,6 +537,35 @@
   <data name="CheckProcessorStateRangeExplain" xml:space="preserve">
     <value>Bir ayar aracı, Windows'un en düşük işlemci durumu için izin verdiği en yüksek değeri (normalde %100) düşürmüş. Ayar o değerde takılı kalır, güç planı düzenleyicisi onu yükseltemez ve CPU kısıtlama ayarı başarısız olabilir. Onarım, Windows'un %100 sınırını geri koyar.</value>
   </data>
+  <data name="CheckStatusReview" xml:space="preserve"><value>Windows varsayılanı değil, belki bilerek ayarlanmış</value></data>
+  <data name="ChecksReviewSummary" xml:space="preserve"><value>Gözden geçirilecek {0} öğe var: bilerek ayarlanmış olabilirler.</value></data>
+  <data name="CheckItemsHint" xml:space="preserve"><value>Bunları siz veya başka bir program (örneğin ThreadPilot) bilerek ayarlamış olabilir. Yalnızca Windows varsayılanına döndürmek istediklerinizi seçin.</value></data>
+  <data name="CheckSelectFirst" xml:space="preserve"><value>Önce en az bir girdi seçin.</value></data>
+  <data name="RepairBitLockerNote" xml:space="preserve"><value>Bu, bir önyükleme seçeneğini değiştirir. BitLocker açıksa kurtarma anahtarını hazır bulundurun: Windows sonraki yeniden başlatmada isteyebilir.</value></data>
+  <data name="CheckBcdHardware" xml:space="preserve"><value>Zorlanmış işlemci ve PCI önyükleme seçenekleri</value></data>
+  <data name="CheckBcdHardwareExplain" xml:space="preserve"><value>x2apicpolicy, usephysicaldestination, configaccesspolicy, usefirmwarepcisettings ve xsavedisable, Windows'un kendi algıladıklarını geçersiz kılar. Bilgisayarın açılmasını engelleyebilirler; xsavedisable ise birçok oyunun gerektirdiği AVX'i kapatır.</value></data>
+  <data name="CheckBcdLimits" xml:space="preserve"><value>Başlangıçta işlemci veya bellek sınırlanmış</value></data>
+  <data name="CheckBcdLimitsExplain" xml:space="preserve"><value>numproc, truncatememory ve removememory, Windows'un bilgisayarda olandan daha az işlemci veya bellek kullanmasına neden olur. Bunlar test seçenekleridir ve çoğu zaman msconfig içinde yanlışlıkla ayarlanır.</value></data>
+  <data name="CheckBcdSecurity" xml:space="preserve"><value>Önyükleme korumaları kapalı</value></data>
+  <data name="CheckBcdSecurityExplain" xml:space="preserve"><value>nointegritychecks sürücü imzası denetimlerini atlar, disableelamdrivers erken başlatılan virüsten koruma sürücüsünü atlar, nx AlwaysOff ise Veri Yürütme Engellemesi'ni kapatır. Hiçbiri bilgisayarı hızlandırmaz.</value></data>
+  <data name="CheckBcdHypervisor" xml:space="preserve"><value>Windows hiper yöneticisi kapalı</value></data>
+  <data name="CheckBcdHypervisorExplain" xml:space="preserve"><value>hypervisorlaunchtype off olduğunda bellek bütünlüğü, WSL 2, Windows Korumalı Alanı ve Hyper-V çalışamaz. Bazıları bunu başka sanal makine programları için seçer; bu özelliklere ihtiyacınız varsa geri yükleyin.</value></data>
+  <data name="CheckSystemMitigations" xml:space="preserve"><value>Açıklardan yararlanma korumaları tüm sistemde kapalı</value></data>
+  <data name="CheckSystemMitigationsExplain" xml:space="preserve"><value>Denetim Akışı Koruması (Control Flow Guard), bellek rastgeleleştirme (ASLR), yığın denetimleri veya SEHOP tüm programlar için kapalı. Bu, herhangi bir uygulamadaki güvenlik açığından yararlanmayı kolaylaştırır.</value></data>
+  <data name="CheckDpcSettings" xml:space="preserve"><value>Sürücü iş kuyruğu ve gözetleyici</value></data>
+  <data name="CheckDpcSettingsExplain" xml:space="preserve"><value>Bu değerler, Windows'un ertelenmiş sürücü işlerini (DPC) ne zaman çalıştırdığını ve takılan bir sürücüyü ne zaman durdurduğunu değiştirir. Temiz bir Windows bunları tanımlamaz; gözetleyici olmadan hatalı bir sürücü bilgisayarı dondurur ve hata raporu bırakmaz.</value></data>
+  <data name="CheckGpuTimeout" xml:space="preserve"><value>Grafik sürücüsü kurtarma</value></data>
+  <data name="CheckGpuTimeoutExplain" xml:space="preserve"><value>TdrLevel, Windows'un yanıt vermeyen bir grafik sürücüsünü yeniden başlatmasını engeller; böylece kısa bir takılma donmuş ekrana veya çökmeye dönüşür. Microsoft bunu yalnızca sürücü testi için belgeler.</value></data>
+  <data name="CheckNvmeDriver" xml:space="preserve"><value>Zorlanmış NVMe kuyrukları</value></data>
+  <data name="CheckNvmeDriverExplain" xml:space="preserve"><value>Kuyruk sayısı, derinliği ve kesme gruplaması normalde Windows ile her SSD arasında belirlenir. Sabit değerler sürücünün desteklediğini aşabilir ve yavaş erişime veya depolama hatalarına yol açabilir.</value></data>
+  <data name="CheckModernStandby" xml:space="preserve"><value>Modern Standby kapalı</value></data>
+  <data name="CheckModernStandbyExplain" xml:space="preserve"><value>PlatformAoAcOverride, Modern Standby özelliğini kapatır. Eski S3 uykusu olmayan bir dizüstünde bu, hiçbir uyku modu bırakmaz; diğerlerinde yaygın bir kişisel tercihtir.</value></data>
+  <data name="CheckProgramPriority" xml:space="preserve"><value>Tek tek programlar için sabit öncelik</value></data>
+  <data name="CheckProgramPriorityExplain" xml:space="preserve"><value>Windows bu önceliği, onu ayarlayan araç kaldırılmış olsa bile program her başladığında uygular. Düşük öncelik uygulamada takılmalara yol açabilir; yüksek öncelik ses ve girişten zaman çalabilir.</value></data>
+  <data name="CheckProgramCfg" xml:space="preserve"><value>Denetim Akışı Koruması bazı programlarda kapalı</value></data>
+  <data name="CheckProgramCfgExplain" xml:space="preserve"><value>Denetim Akışı Koruması (Control Flow Guard), bellek hatalarından yararlanmayı zorlaştırır. Bazı iyileştirme araçları bunu uzun oyun, tarayıcı ve araç listeleri için haber vermeden kapatır.</value></data>
+  <data name="CheckQosPolicies" xml:space="preserve"><value>Ağ trafiği işaretleri ve sınırları (QoS)</value></data>
+  <data name="CheckQosPoliciesExplain" xml:space="preserve"><value>Bu ilkeler bir programın trafiğini işaretler (DSCP) veya sınırlar. Ev yönlendiricileri ve sağlayıcılar işaretleri genellikle yok sayar; unutulmuş bir sınır ise indirmeleri yavaşlatır. İş bilgisayarında bunlar şirketinizden gelebilir.</value></data>
   <data name="ScriptsTitle" xml:space="preserve">
     <value>Marius Heier betikleri</value>
   </data>

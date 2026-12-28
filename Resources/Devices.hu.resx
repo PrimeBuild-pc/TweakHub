@@ -537,6 +537,35 @@
   <data name="CheckProcessorStateRangeExplain" xml:space="preserve">
     <value>Egy finomhangoló eszköz lecsökkentette a minimális processzorállapot Windows által engedett legnagyobb értékét (normál esetben 100%). A beállítás ezen az értéken ragad, az energiaséma-szerkesztő nem tudja emelni, és a CPU-visszafogás finomhangolás sikertelen lehet. A javítás visszaállítja a Windows 100%-os korlátját.</value>
   </data>
+  <data name="CheckStatusReview" xml:space="preserve"><value>Nem a Windows alapértéke, talán szándékosan</value></data>
+  <data name="ChecksReviewSummary" xml:space="preserve"><value>{0} átnézendő: lehet, hogy szándékosan állították be őket.</value></data>
+  <data name="CheckItemsHint" xml:space="preserve"><value>Ezeket Ön vagy egy másik program (például a ThreadPilot) szándékosan is beállíthatta. Csak azokat jelölje ki, amelyeket vissza szeretne állítani a Windows alapértelmezésére.</value></data>
+  <data name="CheckSelectFirst" xml:space="preserve"><value>Először jelöljön ki legalább egy bejegyzést.</value></data>
+  <data name="RepairBitLockerNote" xml:space="preserve"><value>Ez egy rendszerindítási beállítást módosít. Ha a BitLocker be van kapcsolva, tartsa kéznél a helyreállítási kulcsot: a Windows a következő újraindításkor kérheti.</value></data>
+  <data name="CheckBcdHardware" xml:space="preserve"><value>Kényszerített processzor- és PCI-indítási beállítások</value></data>
+  <data name="CheckBcdHardwareExplain" xml:space="preserve"><value>Az x2apicpolicy, usephysicaldestination, configaccesspolicy, usefirmwarepcisettings és xsavedisable felülírja, amit a Windows magától észlel. Megakadályozhatják a számítógép elindulását, az xsavedisable pedig kikapcsolja az AVX-et, amelyre sok játéknak szüksége van.</value></data>
+  <data name="CheckBcdLimits" xml:space="preserve"><value>Korlátozott processzor vagy memória indításkor</value></data>
+  <data name="CheckBcdLimitsExplain" xml:space="preserve"><value>A numproc, truncatememory és removememory hatására a Windows kevesebb processzort vagy memóriát használ, mint amennyi a gépben van. Ezek tesztbeállítások, amelyeket gyakran tévedésből állítanak be az msconfigban.</value></data>
+  <data name="CheckBcdSecurity" xml:space="preserve"><value>Indítási védelmek kikapcsolva</value></data>
+  <data name="CheckBcdSecurityExplain" xml:space="preserve"><value>A nointegritychecks kihagyja az illesztőprogram-aláírások ellenőrzését, a disableelamdrivers kihagyja a korán induló víruskereső illesztőprogramot, az nx AlwaysOff pedig kikapcsolja az adatvégrehajtás megakadályozását. Egyik sem teszi gyorsabbá a gépet.</value></data>
+  <data name="CheckBcdHypervisor" xml:space="preserve"><value>Windows hipervizor kikapcsolva</value></data>
+  <data name="CheckBcdHypervisorExplain" xml:space="preserve"><value>Ha a hypervisorlaunchtype értéke off, a memóriaintegritás, a WSL 2, a Windows Sandbox és a Hyper-V nem futhat. Van, aki más virtuálisgép-programok miatt választja ezt; ha szüksége van ezekre a funkciókra, állítsa vissza.</value></data>
+  <data name="CheckSystemMitigations" xml:space="preserve"><value>Exploitvédelmek kikapcsolva az egész rendszeren</value></data>
+  <data name="CheckSystemMitigationsExplain" xml:space="preserve"><value>A vezérlésiforgalom-védelem (Control Flow Guard), a memória véletlenszerű elrendezése (ASLR), a halomellenőrzés vagy a SEHOP minden programnál ki van kapcsolva. Így bármely alkalmazás sebezhetősége könnyebben kihasználható.</value></data>
+  <data name="CheckDpcSettings" xml:space="preserve"><value>Illesztőprogramok munkasora és felügyelete</value></data>
+  <data name="CheckDpcSettingsExplain" xml:space="preserve"><value>Ezek az értékek megváltoztatják, mikor futtatja a Windows az illesztőprogramok késleltetett feladatait (DPC), és mikor állítja le az elakadt illesztőprogramot. A tiszta Windows nem határozza meg őket; felügyelet nélkül egy hibás illesztőprogram lefagyasztja a gépet, és nem marad hibajelentés.</value></data>
+  <data name="CheckGpuTimeout" xml:space="preserve"><value>Grafikus illesztőprogram helyreállítása</value></data>
+  <data name="CheckGpuTimeoutExplain" xml:space="preserve"><value>A TdrLevel megakadályozza, hogy a Windows újraindítsa a nem válaszoló grafikus illesztőprogramot, így egy rövid akadás lefagyott képernyővé vagy összeomlássá válik. A Microsoft csak illesztőprogram-teszteléshez dokumentálja.</value></data>
+  <data name="CheckNvmeDriver" xml:space="preserve"><value>Kényszerített NVMe-sorok</value></data>
+  <data name="CheckNvmeDriverExplain" xml:space="preserve"><value>A sorok számát, mélységét és a megszakítások csoportosítását általában a Windows és az egyes SSD-k egyeztetik. A rögzített értékek meghaladhatják a meghajtó képességeit, és lassú elérést vagy tárolási hibákat okozhatnak.</value></data>
+  <data name="CheckModernStandby" xml:space="preserve"><value>Modern Standby kikapcsolva</value></data>
+  <data name="CheckModernStandbyExplain" xml:space="preserve"><value>A PlatformAoAcOverride kikapcsolja a Modern Standby funkciót. A régebbi S3 alvó állapot nélküli laptopon így nem marad alvó mód; más gépeken ez gyakori személyes döntés.</value></data>
+  <data name="CheckProgramPriority" xml:space="preserve"><value>Rögzített prioritás egyes programokhoz</value></data>
+  <data name="CheckProgramPriorityExplain" xml:space="preserve"><value>A Windows ezt a prioritást a program minden indításakor alkalmazza, akkor is, ha a beállító eszköz már nincs meg. Az alacsony prioritás akadozást okozhat az alkalmazásban; a magas időt vehet el a hangtól és a beviteltől.</value></data>
+  <data name="CheckProgramCfg" xml:space="preserve"><value>Vezérlésiforgalom-védelem kikapcsolva egyes programoknál</value></data>
+  <data name="CheckProgramCfgExplain" xml:space="preserve"><value>A vezérlésiforgalom-védelem (Control Flow Guard) megnehezíti a memóriahibák kihasználását. Egyes optimalizálók szó nélkül kikapcsolják játékok, böngészők és eszközök hosszú listáinál.</value></data>
+  <data name="CheckQosPolicies" xml:space="preserve"><value>Hálózati forgalom jelölései és korlátai (QoS)</value></data>
+  <data name="CheckQosPoliciesExplain" xml:space="preserve"><value>Ezek a házirendek megjelölik (DSCP) vagy korlátozzák egy program forgalmát. Az otthoni útválasztók és a szolgáltatók általában figyelmen kívül hagyják a jelöléseket, egy elfelejtett korlát pedig lassítja a letöltéseket. Munkahelyi gépen a cégétől is származhatnak.</value></data>
   <data name="ScriptsTitle" xml:space="preserve">
     <value>Marius Heier szkriptjei</value>
   </data>

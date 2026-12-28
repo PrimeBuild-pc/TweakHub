@@ -537,6 +537,35 @@
   <data name="CheckProcessorStateRangeExplain" xml:space="preserve">
     <value>Sebuah alat tweak menurunkan nilai tertinggi yang diizinkan Windows untuk status prosesor minimum (normalnya 100%). Pengaturan tetap macet di nilai itu, editor rencana daya tidak dapat menaikkannya, dan tweak throttling CPU bisa gagal. Perbaikan mengembalikan batas Windows 100%.</value>
   </data>
+  <data name="CheckStatusReview" xml:space="preserve"><value>Bukan default Windows, mungkin disengaja</value></data>
+  <data name="ChecksReviewSummary" xml:space="preserve"><value>{0} untuk ditinjau: mungkin diatur dengan sengaja.</value></data>
+  <data name="CheckItemsHint" xml:space="preserve"><value>Anda atau program lain (misalnya ThreadPilot) mungkin sengaja mengaturnya. Pilih hanya yang ingin dikembalikan ke default Windows.</value></data>
+  <data name="CheckSelectFirst" xml:space="preserve"><value>Pilih setidaknya satu entri terlebih dahulu.</value></data>
+  <data name="RepairBitLockerNote" xml:space="preserve"><value>Ini mengubah opsi boot. Jika BitLocker aktif, siapkan kunci pemulihan: Windows mungkin memintanya saat restart berikutnya.</value></data>
+  <data name="CheckBcdHardware" xml:space="preserve"><value>Opsi boot prosesor dan PCI yang dipaksakan</value></data>
+  <data name="CheckBcdHardwareExplain" xml:space="preserve"><value>x2apicpolicy, usephysicaldestination, configaccesspolicy, usefirmwarepcisettings, dan xsavedisable menimpa hal yang dideteksi sendiri oleh Windows. Opsi ini dapat membuat PC gagal menyala, dan xsavedisable mematikan AVX yang dibutuhkan banyak game.</value></data>
+  <data name="CheckBcdLimits" xml:space="preserve"><value>Prosesor atau memori dibatasi saat startup</value></data>
+  <data name="CheckBcdLimitsExplain" xml:space="preserve"><value>numproc, truncatememory, dan removememory membuat Windows memakai lebih sedikit prosesor atau memori daripada yang dimiliki PC. Ini opsi pengujian yang sering diatur tanpa sengaja di msconfig.</value></data>
+  <data name="CheckBcdSecurity" xml:space="preserve"><value>Perlindungan boot dimatikan</value></data>
+  <data name="CheckBcdSecurityExplain" xml:space="preserve"><value>nointegritychecks melewati pemeriksaan tanda tangan driver, disableelamdrivers melewati driver antivirus yang dimuat awal, dan nx AlwaysOff mematikan Pencegahan Eksekusi Data. Tidak satu pun membuat PC lebih cepat.</value></data>
+  <data name="CheckBcdHypervisor" xml:space="preserve"><value>Hypervisor Windows dimatikan</value></data>
+  <data name="CheckBcdHypervisorExplain" xml:space="preserve"><value>Dengan hypervisorlaunchtype bernilai off, integritas memori, WSL 2, Windows Sandbox, dan Hyper-V tidak dapat berjalan. Sebagian orang memilihnya demi program mesin virtual lain; kembalikan jika Anda memerlukan fitur tersebut.</value></data>
+  <data name="CheckSystemMitigations" xml:space="preserve"><value>Perlindungan eksploit dimatikan untuk seluruh sistem</value></data>
+  <data name="CheckSystemMitigationsExplain" xml:space="preserve"><value>Control Flow Guard, pengacakan memori (ASLR), pemeriksaan heap, atau SEHOP dimatikan untuk semua program. Ini membuat kerentanan di aplikasi mana pun lebih mudah dieksploitasi.</value></data>
+  <data name="CheckDpcSettings" xml:space="preserve"><value>Antrean kerja dan pengawas driver</value></data>
+  <data name="CheckDpcSettingsExplain" xml:space="preserve"><value>Nilai ini mengubah kapan Windows menjalankan pekerjaan driver yang ditunda (DPC) dan kapan menghentikan driver yang macet. Windows bersih tidak mendefinisikannya; tanpa pengawas, driver rusak membekukan PC tanpa meninggalkan laporan kesalahan.</value></data>
+  <data name="CheckGpuTimeout" xml:space="preserve"><value>Pemulihan driver grafis</value></data>
+  <data name="CheckGpuTimeoutExplain" xml:space="preserve"><value>TdrLevel mencegah Windows memulai ulang driver grafis yang tidak lagi merespons, sehingga macet singkat menjadi layar beku atau crash. Microsoft mendokumentasikannya hanya untuk pengujian driver.</value></data>
+  <data name="CheckNvmeDriver" xml:space="preserve"><value>Antrean NVMe dipaksakan</value></data>
+  <data name="CheckNvmeDriverExplain" xml:space="preserve"><value>Jumlah antrean, kedalaman, dan pengelompokan interrupt biasanya disepakati antara Windows dan setiap SSD. Nilai tetap dapat melebihi kemampuan drive dan menyebabkan akses lambat atau kesalahan penyimpanan.</value></data>
+  <data name="CheckModernStandby" xml:space="preserve"><value>Modern Standby dimatikan</value></data>
+  <data name="CheckModernStandbyExplain" xml:space="preserve"><value>PlatformAoAcOverride mematikan Modern Standby. Pada laptop tanpa mode tidur S3 lama, tidak ada mode tidur yang tersisa; pada perangkat lain, ini pilihan pribadi yang umum.</value></data>
+  <data name="CheckProgramPriority" xml:space="preserve"><value>Prioritas tetap untuk program tertentu</value></data>
+  <data name="CheckProgramPriorityExplain" xml:space="preserve"><value>Windows menerapkan prioritas ini setiap kali program dimulai, bahkan setelah alat yang mengaturnya sudah tidak ada. Prioritas rendah dapat membuat aplikasi tersendat; prioritas tinggi dapat menyita waktu dari audio dan input.</value></data>
+  <data name="CheckProgramCfg" xml:space="preserve"><value>Control Flow Guard dimatikan untuk program tertentu</value></data>
+  <data name="CheckProgramCfgExplain" xml:space="preserve"><value>Control Flow Guard membuat bug memori lebih sulit dieksploitasi. Sebagian pengoptimal mematikannya diam-diam untuk daftar panjang game, browser, dan alat.</value></data>
+  <data name="CheckQosPolicies" xml:space="preserve"><value>Penandaan dan batas lalu lintas jaringan (QoS)</value></data>
+  <data name="CheckQosPoliciesExplain" xml:space="preserve"><value>Kebijakan ini menandai (DSCP) atau membatasi lalu lintas sebuah program. Router rumahan dan penyedia biasanya mengabaikan tanda tersebut, dan batas yang terlupakan memperlambat unduhan. Pada PC kantor, kebijakan ini mungkin berasal dari perusahaan Anda.</value></data>
   <data name="ScriptsTitle" xml:space="preserve">
     <value>Skrip Marius Heier</value>
   </data>

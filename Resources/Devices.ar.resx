@@ -537,6 +537,35 @@
   <data name="CheckProcessorStateRangeExplain" xml:space="preserve">
     <value>خفضت أداة تعديل أعلى قيمة يسمح بها Windows للحد الأدنى لحالة المعالج (عادةً 100%). يبقى الإعداد عالقًا عند تلك القيمة، ولا يستطيع محرر خطة الطاقة رفعه، وقد يفشل تعديل خنق المعالج. يعيد الإصلاح حد Windows البالغ 100%.</value>
   </data>
+  <data name="CheckStatusReview" xml:space="preserve"><value>ليس الإعداد الافتراضي لـ Windows، وربما عن قصد</value></data>
+  <data name="ChecksReviewSummary" xml:space="preserve"><value>{0} للمراجعة: ربما ضُبطت عن قصد.</value></data>
+  <data name="CheckItemsHint" xml:space="preserve"><value>ربما ضبطت أنت أو برنامج آخر (مثل ThreadPilot) هذه القيم عن قصد. حدّد فقط ما تريد إعادته إلى إعداد Windows الافتراضي.</value></data>
+  <data name="CheckSelectFirst" xml:space="preserve"><value>حدّد إدخالًا واحدًا على الأقل أولًا.</value></data>
+  <data name="RepairBitLockerNote" xml:space="preserve"><value>يغيّر هذا خيار إقلاع. إذا كان BitLocker مفعّلًا، فاحتفظ بمفتاح الاسترداد في متناول يدك: قد يطلبه Windows عند إعادة التشغيل التالية.</value></data>
+  <data name="CheckBcdHardware" xml:space="preserve"><value>خيارات إقلاع مفروضة للمعالج وPCI</value></data>
+  <data name="CheckBcdHardwareExplain" xml:space="preserve"><value>تتجاوز x2apicpolicy وusephysicaldestination وconfigaccesspolicy وusefirmwarepcisettings وxsavedisable ما يكتشفه Windows بنفسه. قد تمنع الكمبيوتر من بدء التشغيل، ويوقف xsavedisable تعليمات AVX التي تحتاجها ألعاب كثيرة.</value></data>
+  <data name="CheckBcdLimits" xml:space="preserve"><value>المعالج أو الذاكرة مقيّدان عند بدء التشغيل</value></data>
+  <data name="CheckBcdLimitsExplain" xml:space="preserve"><value>تجعل numproc وtruncatememory وremovememory نظام Windows يستخدم معالجات أو ذاكرة أقل مما في الكمبيوتر. إنها خيارات اختبار تُضبط غالبًا بالخطأ في msconfig.</value></data>
+  <data name="CheckBcdSecurity" xml:space="preserve"><value>حمايات الإقلاع متوقفة</value></data>
+  <data name="CheckBcdSecurityExplain" xml:space="preserve"><value>يتخطى nointegritychecks التحقق من تواقيع برامج التشغيل، ويتخطى disableelamdrivers برنامج مكافحة الفيروسات المبكر، ويوقف nx AlwaysOff منع تنفيذ البيانات. ولا يجعل أي منها الكمبيوتر أسرع.</value></data>
+  <data name="CheckBcdHypervisor" xml:space="preserve"><value>مشرف Windows الظاهري متوقف</value></data>
+  <data name="CheckBcdHypervisorExplain" xml:space="preserve"><value>عند ضبط hypervisorlaunchtype على off، لا يمكن تشغيل تكامل الذاكرة وWSL 2 وبيئة اختبار Windows المعزولة وHyper-V. يختار البعض ذلك من أجل برامج أجهزة ظاهرية أخرى؛ أعده إذا كنت تحتاج إلى هذه الميزات.</value></data>
+  <data name="CheckSystemMitigations" xml:space="preserve"><value>الحماية من الاستغلال متوقفة على مستوى النظام كله</value></data>
+  <data name="CheckSystemMitigationsExplain" xml:space="preserve"><value>حماية تدفق التحكم (Control Flow Guard) أو عشوائية الذاكرة (ASLR) أو فحوص الكومة أو SEHOP متوقفة لكل البرامج. وهذا يسهّل استغلال أي ثغرة في أي تطبيق.</value></data>
+  <data name="CheckDpcSettings" xml:space="preserve"><value>قائمة انتظار عمل برامج التشغيل والمراقبة</value></data>
+  <data name="CheckDpcSettingsExplain" xml:space="preserve"><value>تغيّر هذه القيم متى ينفّذ Windows العمل المؤجل لبرامج التشغيل (DPC) ومتى يوقف برنامج تشغيل عالقًا. لا يعرّفها Windows النظيف؛ ومن دون المراقبة يجمّد برنامج التشغيل المعيب الكمبيوتر ولا يترك تقرير خطأ.</value></data>
+  <data name="CheckGpuTimeout" xml:space="preserve"><value>استرداد برنامج تشغيل الرسومات</value></data>
+  <data name="CheckGpuTimeoutExplain" xml:space="preserve"><value>يمنع TdrLevel نظام Windows من إعادة تشغيل برنامج تشغيل رسومات توقف عن الاستجابة، فيتحول التوقف القصير إلى شاشة متجمدة أو تعطل. توثّقه Microsoft لاختبار برامج التشغيل فقط.</value></data>
+  <data name="CheckNvmeDriver" xml:space="preserve"><value>قوائم انتظار NVMe مفروضة</value></data>
+  <data name="CheckNvmeDriverExplain" xml:space="preserve"><value>يُتفق عادةً على عدد قوائم الانتظار وعمقها وتجميع المقاطعات بين Windows وكل SSD. قد تتجاوز القيم الثابتة ما يدعمه محرك الأقراص وتسبب بطء الوصول أو أخطاء التخزين.</value></data>
+  <data name="CheckModernStandby" xml:space="preserve"><value>Modern Standby متوقف</value></data>
+  <data name="CheckModernStandbyExplain" xml:space="preserve"><value>يوقف PlatformAoAcOverride ميزة Modern Standby. على الكمبيوتر المحمول الذي يفتقر إلى وضع السكون S3 الأقدم لا يبقى أي وضع سكون؛ وعلى غيره يُعد خيارًا شخصيًا شائعًا.</value></data>
+  <data name="CheckProgramPriority" xml:space="preserve"><value>أولوية ثابتة لبرامج محددة</value></data>
+  <data name="CheckProgramPriorityExplain" xml:space="preserve"><value>يطبّق Windows هذه الأولوية في كل مرة يبدأ فيها البرنامج، حتى بعد زوال الأداة التي ضبطتها. قد تسبب الأولوية المنخفضة تقطّعًا في التطبيق؛ وقد تسلب العالية وقتًا من الصوت والإدخال.</value></data>
+  <data name="CheckProgramCfg" xml:space="preserve"><value>حماية تدفق التحكم متوقفة لبرامج محددة</value></data>
+  <data name="CheckProgramCfgExplain" xml:space="preserve"><value>تصعّب حماية تدفق التحكم (Control Flow Guard) استغلال أخطاء الذاكرة. توقفها بعض أدوات التحسين دون إعلام لقوائم طويلة من الألعاب والمتصفحات والأدوات.</value></data>
+  <data name="CheckQosPolicies" xml:space="preserve"><value>علامات وحدود حركة مرور الشبكة (QoS)</value></data>
+  <data name="CheckQosPoliciesExplain" xml:space="preserve"><value>تضع هذه النُّهج علامات (DSCP) على حركة مرور برنامج أو تحدّها. تتجاهل أجهزة التوجيه المنزلية ومزودو الخدمة العلامات عادةً، والحد المنسي يبطئ التنزيلات. على كمبيوتر العمل قد تكون من شركتك.</value></data>
   <data name="ScriptsTitle" xml:space="preserve">
     <value>سكربتات Marius Heier</value>
   </data>
