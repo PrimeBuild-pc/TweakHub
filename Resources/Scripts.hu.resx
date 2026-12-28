@@ -159,6 +159,12 @@
   <data name="network_reset_CompletionNote" xml:space="preserve">
     <value>A kapcsolat tesztelése előtt indítsa újra a Windowst.</value>
   </data>
+  <data name="network_services_repair_Name" xml:space="preserve"><value>Zárolt hálózati szolgáltatások javítása</value></data>
+  <data name="network_services_repair_Description" xml:space="preserve"><value>Engedélyezi a más eszköz által letiltott Windows hálózati szolgáltatásokat, és eltávolítja a beállításjegyzék zárolásait, amelyek megakadályozzák, hogy a Windows kezelje őket. Minden mást változatlanul hagy.</value></data>
+  <data name="network_services_repair_Confirmation" xml:space="preserve"><value>A TweakHub 16 hálózati szolgáltatást ellenőriz. Minden letiltott vagy zárolt szolgáltatásnál menti a jelenlegi állapotot, csak a Windowst akadályozó bejegyzéseket törli, és visszaállítja az alapértelmezett indítási típust. A már működő szolgáltatások nem változnak. Ezt a „Hálózati szolgáltatások javításának visszavonása” művelettel vonhatja vissza. Utána indítsa újra a Windowst.</value></data>
+  <data name="network_services_undo_Name" xml:space="preserve"><value>Hálózati szolgáltatások javításának visszavonása</value></data>
+  <data name="network_services_undo_Description" xml:space="preserve"><value>Visszaállítja a(z) „Zárolt hálózati szolgáltatások javítása” által mentett indítási típusokat és beállításjegyzék-zárolásokat.</value></data>
+  <data name="network_services_undo_Confirmation" xml:space="preserve"><value>A mentett szolgáltatások visszaállnak a javítás előtti állapotba, letiltva és zárolva. A hálózat az újraindítás után leállhat. Ha semmi sem lett mentve, semmi sem változik.</value></data>
   <data name="windows_update_reset_Name" xml:space="preserve">
     <value>Windows Update-összetevők alaphelyzetbe állítása</value>
   </data>
