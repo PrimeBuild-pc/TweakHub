@@ -654,6 +654,9 @@ Nếu tiếp tục, nó chạy với quyền quản trị viên sau lời nhắc
   <data name="LinkOkChipset" xml:space="preserve">
     <value>Chạy đủ làn và đủ tốc độ. Đi qua chipset, nơi chia sẻ một liên kết tới CPU với USB, SATA và thiết bị khác.</value>
   </data>
+  <data name="LinkLaptopLanes" xml:space="preserve">
+    <value>Đang chạy ở x{0} trên x{1}. Trên máy tính xách tay, nhà sản xuất quyết định số làn của đầu nối thẻ này: không cần thay đổi gì.</value>
+  </data>
   <data name="LinkLanesMissing" xml:space="preserve">
     <value>Chạy x{0} thay vì x{1}. Thường do khe hẹp hơn hoặc M.2 hay khe lân cận dùng chung làn: xem bảng chia làn trong sách hướng dẫn bo mạch chủ, hoặc chuyển thiết bị sang khe đủ độ rộng.</value>
   </data>
@@ -1041,6 +1044,7 @@ Không hoàn tác việc xóa được từ TweakHub. Thiết bị đã xóa ch�
   <data name="CautionRemoteSession" xml:space="preserve"><value>Bạn đang trong phiên Remote Desktop: tắt mục này có thể làm đứt phiên.</value></data>
   <data name="CautionNicBound" xml:space="preserve"><value>Một switch ảo hoặc bridge đang dùng card này (Hyper-V, máy ảo).</value></data>
   <data name="CautionCable" xml:space="preserve"><value>Cáp cắm sau sẽ không hoạt động cho đến khi bạn bật lại card.</value></data>
+  <data name="CautionWireless" xml:space="preserve"><value>Wi-Fi hoặc dữ liệu di động trên thiết bị này sẽ không hoạt động cho đến khi bạn bật lại thiết bị.</value></data>
   <data name="PlanExcludedAudioDefault" xml:space="preserve"><value>Một mặc định đang hoạt động của Windows dùng thiết bị âm thanh này. Đổi mặc định trong cài đặt Âm thanh của Windows để thiết bị đủ điều kiện.</value></data>
   <data name="OpenSoundSettings" xml:space="preserve"><value>Mở cài đặt Âm thanh Windows</value></data>
   <data name="SoundEnhancementsHint" xml:space="preserve"><value>Để tắt tăng cường âm thanh khi có, chọn đầu ra hoặc micro trong cài đặt Âm thanh Windows. Việc này có thể ảnh hưởng khử tiếng vọng và giảm ồn.</value></data>

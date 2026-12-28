@@ -522,10 +522,16 @@ namespace TweakHub.Views
                 await AppDialog.ShowAsync(Window.GetWindow(this), risk.Item1, risk.Item2);
         }
 
+        /// <summary>
+        /// The switch is disabled while its tweak is applied or restored. A change then comes from re-reading the state
+        /// through the binding, not from the user, and must not start the opposite operation.
+        /// </summary>
+        internal static bool IsUserToggle(bool hasFocus, bool isEnabled) => hasFocus && isEnabled;
+
         private async void TweakToggle_Toggled(object sender, RoutedEventArgs e)
         {
             if (_ignoreToggleEvent || sender is not ToggleSwitch toggle || toggle.Tag is not PerformanceTweak tweak
-                || !toggle.IsKeyboardFocusWithin) return;
+                || !IsUserToggle(toggle.IsKeyboardFocusWithin, toggle.IsEnabled)) return;
 
             var targetState = toggle.IsOn;
             var conflict = TweakService.ConflictReason(tweak, targetState);
