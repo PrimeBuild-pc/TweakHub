@@ -65,6 +65,7 @@
   <data name="LayoutRoleAudio" xml:space="preserve"><value>音频</value></data>
   <data name="LayoutNoteHybrid" xml:space="preserve"><value>混合架构 CPU：只使用 P 核。</value></data>
   <data name="LayoutNoteCache" xml:space="preserve"><value>具有多个 L3 缓存（CCD）的 CPU：设备分配到没有 3D V-Cache 的 CCD；缓存相同时，分配到不含 CPU 0 的 CCD。</value></data>
+  <data name="LayoutNotePreferred" xml:space="preserve"><value>Windows 将此 CPU 的某些核心排在其他核心之上：布局会尽可能让它们保持空闲。这是选择顺序，而非经过验证的收益。</value></data>
   <data name="LayoutNoteShared" xml:space="preserve"><value>此 CPU 只有 6 个或更少核心：网络和音频共用一个核心。</value></data>
   <data name="LayoutRss" xml:space="preserve"><value>不会更改网络 RSS：移动其起始位置会让 Windows 同时更改队列和处理器，无法精确还原。</value></data>
   <data name="LayoutUnavailable" xml:space="preserve"><value>无法在此电脑上建议布局：存在多个处理器组、核心太少或无法读取拓扑。</value></data>

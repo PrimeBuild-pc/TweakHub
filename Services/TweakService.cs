@@ -1475,6 +1475,16 @@ namespace TweakHub.Services
                 or "show_explorer_extensions" or "hide_explorer_history" or NvidiaMemoryTweak.Id
                 or ManualUpdatesId); // the recommended Security mode already covers it
 
+        /// <summary>The tweaks left to apply one by one over a preset: it owns the values it sets, so writing them again is refused.</summary>
+        internal static List<PerformanceTweak> NotSetByPreset(IEnumerable<PerformanceTweak> tweaks, WindowsUpdatePreset preset)
+        {
+            var set = WindowsUpdatePresetService.ExpectedRegistryValues(preset).Where(change => change.Value is not null)
+                .Select(change => RegistryService.BackupKey(change.KeyPath, change.ValueName))
+                .ToHashSet(StringComparer.OrdinalIgnoreCase);
+            return tweaks.Where(tweak => string.IsNullOrEmpty(tweak.RegistryPath) ||
+                !set.Contains(RegistryService.BackupKey(tweak.RegistryPath, tweak.RegistryKey))).ToList();
+        }
+
         public void RefreshBackupState() => HasAppliedTweaksThisSession =
             RegistryService.Instance.BackupCount > 0 || PowerService.Instance.HasAnyBackup || HibernationService.Instance.HasBackup || WindowsUpdatePresetService.Instance.HasBackup;
 

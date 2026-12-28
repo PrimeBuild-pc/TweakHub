@@ -168,6 +168,11 @@
   <data name="MsiNotSupported" xml:space="preserve">
     <value>لا يعلن برنامج تشغيل هذا الجهاز دعمه لـ MSI.</value>
   </data>
+  <data name="ColumnHardware" xml:space="preserve"><value>يدعمه العتاد</value></data>
+  <data name="MsiHardwareMaximum" xml:space="preserve"><value>{0} (حتى {1})</value></data>
+  <data name="MsiBlockedStorage" xml:space="preserve"><value>تبقى وحدات تحكم التخزين كما ضبطها Windows: فالقيمة الخاطئة هنا قد تمنع الكمبيوتر من بدء التشغيل.</value></data>
+  <data name="MsiBlockedHardware" xml:space="preserve"><value>لا يدعم عتاد هذا الجهاز MSI، لذا قد يؤدي تشغيله إلى توقف الجهاز عن العمل.</value></data>
+  <data name="MsiBlockedDriver" xml:space="preserve"><value>يوقف برنامج تشغيل هذا الجهاز MSI، لذا لا يفرضه TweakHub.</value></data>
   <data name="AffinityHint" xml:space="preserve">
     <value>حدد المعالجات التي يمكنها معالجة مقاطعات هذا الجهاز. اترك الكل غير محدد للإبقاء على الإعداد الحالي؛ استخدم "استعادة الأصلي" للعودة إلى التلقائي.</value>
   </data>

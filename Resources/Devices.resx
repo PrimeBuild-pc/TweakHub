@@ -168,6 +168,11 @@
   <data name="MsiNotSupported" xml:space="preserve">
     <value>The driver of this device does not declare MSI support.</value>
   </data>
+  <data name="ColumnHardware" xml:space="preserve"><value>Hardware supports</value></data>
+  <data name="MsiHardwareMaximum" xml:space="preserve"><value>{0} (up to {1})</value></data>
+  <data name="MsiBlockedStorage" xml:space="preserve"><value>Storage controllers are left as Windows set them: a wrong value here can stop the PC from starting.</value></data>
+  <data name="MsiBlockedHardware" xml:space="preserve"><value>This device has no MSI support in its hardware, so turning it on could stop it from working.</value></data>
+  <data name="MsiBlockedDriver" xml:space="preserve"><value>The driver of this device turns MSI off, so TweakHub does not force it.</value></data>
   <data name="AffinityHint" xml:space="preserve">
     <value>Select the CPUs that may handle this device's interrupts. Leave all off to keep the current setting; use Restore original to go back to automatic.</value>
   </data>

@@ -33,6 +33,9 @@ public sealed record PnpDeviceInfo(string Id, string Name, string Class, string 
     public int LinkWidth { get; init; }
     public int MaxLinkGen { get; init; }
     public int MaxLinkWidth { get; init; }
+    /// <summary>PCI: interrupt types the hardware supports (see <see cref="PciInterrupts"/>), null when Windows does not say, and its message limit.</summary>
+    public int? InterruptSupport { get; init; }
+    public int MaxInterruptMessages { get; init; }
     public DeviceRule? Rule { get; init; }
     public bool DisabledByTweakHub { get; init; }
     /// <summary>Ghosts only: the later of the last arrival and last removal; null when Windows recorded neither.</summary>

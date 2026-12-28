@@ -168,6 +168,11 @@
   <data name="MsiNotSupported" xml:space="preserve">
     <value>Le pilote de ce périphérique ne déclare pas la prise en charge de MSI.</value>
   </data>
+  <data name="ColumnHardware" xml:space="preserve"><value>Pris en charge par le matériel</value></data>
+  <data name="MsiHardwareMaximum" xml:space="preserve"><value>{0} (jusqu’à {1})</value></data>
+  <data name="MsiBlockedStorage" xml:space="preserve"><value>Les contrôleurs de stockage restent tels que Windows les a réglés : une valeur incorrecte ici peut empêcher le PC de démarrer.</value></data>
+  <data name="MsiBlockedHardware" xml:space="preserve"><value>Le matériel de ce périphérique ne prend pas en charge MSI : l’activer pourrait l’empêcher de fonctionner.</value></data>
+  <data name="MsiBlockedDriver" xml:space="preserve"><value>Le pilote de ce périphérique désactive MSI : TweakHub ne le force donc pas.</value></data>
   <data name="AffinityHint" xml:space="preserve">
     <value>Sélectionnez les CPU pouvant traiter les interruptions de ce périphérique. Tout décoché conserve le réglage actuel ; utilisez Restaurer l’original pour revenir à l’automatique.</value>
   </data>

@@ -168,6 +168,11 @@
   <data name="MsiNotSupported" xml:space="preserve">
     <value>Драйвер этого устройства не заявляет поддержку MSI.</value>
   </data>
+  <data name="ColumnHardware" xml:space="preserve"><value>Поддержка оборудования</value></data>
+  <data name="MsiHardwareMaximum" xml:space="preserve"><value>{0} (до {1})</value></data>
+  <data name="MsiBlockedStorage" xml:space="preserve"><value>Контроллеры накопителей остаются так, как их настроила Windows: неверное значение здесь может помешать запуску ПК.</value></data>
+  <data name="MsiBlockedHardware" xml:space="preserve"><value>Оборудование этого устройства не поддерживает MSI, поэтому включение может нарушить его работу.</value></data>
+  <data name="MsiBlockedDriver" xml:space="preserve"><value>Драйвер этого устройства отключает MSI, поэтому TweakHub не включает его принудительно.</value></data>
   <data name="AffinityHint" xml:space="preserve">
     <value>Выберите ЦП, которые могут обрабатывать прерывания этого устройства. Оставьте все выключенными, чтобы сохранить текущую настройку; «Восстановить исходные» вернёт автоматический режим.</value>
   </data>

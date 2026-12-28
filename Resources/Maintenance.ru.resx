@@ -65,6 +65,7 @@
   <data name="LayoutRoleAudio" xml:space="preserve"><value>Звук</value></data>
   <data name="LayoutNoteHybrid" xml:space="preserve"><value>Гибридный процессор: используются только P-ядра.</value></data>
   <data name="LayoutNoteCache" xml:space="preserve"><value>Процессор с несколькими кэшами L3 (CCD): устройства назначаются на CCD без 3D V-Cache или, при равных кэшах, на CCD без CPU 0.</value></data>
+  <data name="LayoutNotePreferred" xml:space="preserve"><value>Windows ставит некоторые ядра этого CPU выше остальных: распределение по возможности оставляет их свободными. Это порядок выбора, а не доказанный выигрыш.</value></data>
   <data name="LayoutNoteShared" xml:space="preserve"><value>У этого процессора 6 ядер или меньше: сеть и звук делят одно ядро.</value></data>
   <data name="LayoutRss" xml:space="preserve"><value>RSS сети не меняется: при переносе начала Windows меняет и очереди, и процессоры, а точно вернуть это нельзя.</value></data>
   <data name="LayoutUnavailable" xml:space="preserve"><value>На этом ПК нельзя предложить раскладку: несколько групп процессоров, слишком мало ядер или нечитаемая топология.</value></data>
