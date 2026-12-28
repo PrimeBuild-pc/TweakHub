@@ -781,10 +781,10 @@ public sealed class PlaybookService
         return result.Success;
     }
 
-    /// <summary>Repairs only what this PC actually has: a check already at the Windows default is skipped.</summary>
     /// <summary>Nothing to repair is fine, except when the user turned the protection off: a playbook leaves that alone but does not call it correct.</summary>
     internal static (bool Success, string Details) WithoutRepair(TweakCheck check) => check.SetByTweakHub ? (false, check.Explanation) : (true, AlreadyDoneMarker);
 
+    /// <summary>Repairs only what this PC actually has: a check already at the Windows default is skipped.</summary>
     private static async Task<bool> ExecuteTweakCheck(PlaybookStep step, Task<IReadOnlyList<TweakCheck>> scan, Action<string> setDetails)
     {
         var check = (await scan).Single(check => check.Id == step.ReferenceId);

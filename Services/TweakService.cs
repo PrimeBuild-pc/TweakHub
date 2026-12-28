@@ -1178,6 +1178,10 @@ namespace TweakHub.Services
                 else failed++;
             }
 
+            // The per-program exceptions lower security too, and belong to no tweak in the list.
+            foreach (var program in SecurityTweaks.CfgPrograms())
+                if (await SecurityTweaks.RestoreCfgAsync(program) is null) restored++; else failed++;
+
             if (windowsUpdateRestored)
             {
                 var preset = await windowsUpdate.DetectAsync();

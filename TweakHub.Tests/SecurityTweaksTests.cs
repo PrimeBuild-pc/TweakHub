@@ -59,6 +59,20 @@ public class SecurityTweaksTests
     }
 
     [Test]
+    public void AfterARestartOnlyTheWayBackIsOfferedAgain()
+    {
+        var all = Catalogue();
+        bool CanRetry(string id, bool enabled) =>
+            RestartVerificationService.CanRetry(new() { TargetId = id, TargetEnabled = enabled }, all);
+        Assert.Multiple(() =>
+        {
+            Assert.That(CanRetry(SecurityTweaks.CpuMitigationsId, true), Is.False);
+            Assert.That(CanRetry(SecurityTweaks.CpuMitigationsId, false), Is.True);
+            Assert.That(CanRetry(all.First(tweak => !tweak.LowersSecurity).Id, true), Is.True);
+        });
+    }
+
+    [Test]
     public void PlaybooksCannotNameThem()
     {
         Catalogue();
