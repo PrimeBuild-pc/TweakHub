@@ -25,7 +25,7 @@ concurrency:
 jobs:
   build:
     if: github.repository == 'PrimeBuild-pc/TweakHub' && github.actor_id == '162145141' && github.triggering_actor == github.repository_owner
-    runs-on: windows-2022
+    runs-on: windows-2025
     timeout-minutes: 100
     permissions:
       actions: read
@@ -128,7 +128,7 @@ jobs:
         run: dotnet build ./TweakHub.sln -c ${{ env.CONFIGURATION }} --no-restore
 
       - name: Test
-        run: dotnet test ./TweakHub.Tests/TweakHub.Tests.csproj -c ${{ env.CONFIGURATION }} --no-build --no-restore
+        run: dotnet test ./TweakHub.Tests/TweakHub.Tests.csproj -c ${{ env.CONFIGURATION }} --no-build --no-restore -- RunConfiguration.TreatNoTestsAsError=true
 
       - name: Publish portable (self-contained)
         run: |
