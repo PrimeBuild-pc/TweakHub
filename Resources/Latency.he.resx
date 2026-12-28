@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>השהיית מנהלי התקנים (DPC/ISR)</value></data>
+  <data name="Description" xml:space="preserve"><value>מודד כמה זמן מעבד כל מנהל התקן מבלה בקריאות לפרוצדורות דחויות (DPC) ובשגרות פסיקה (ISR). הפעל את המשחק או את העומס שמעניין אותך ואז מדוד. דבר במערכת אינו משתנה.</value></data>
+  <data name="Duration" xml:space="preserve"><value>משך</value></data>
+  <data name="Seconds" xml:space="preserve"><value>{0} שנ׳</value></data>
+  <data name="Measure" xml:space="preserve"><value>מדידה</value></data>
+  <data name="Measuring" xml:space="preserve"><value>המדידה נמשכת {0} שנ׳. המשך להשתמש במחשב כרגיל.</value></data>
+  <data name="NeedsAdmin" xml:space="preserve"><value>מעקב הליבה דורש הרשאות מנהל מערכת.</value></data>
+  <data name="NeedsAdminAccount" xml:space="preserve"><value>מעקב הליבה דורש הרשאות מנהל מערכת. כדי להשתמש בו, היכנס עם חשבון מנהל.</value></data>
+  <data name="RestartAsAdmin" xml:space="preserve"><value>הפעלה מחדש כמנהל מערכת</value></data>
+  <data name="ColumnDriver" xml:space="preserve"><value>מנהל התקן</value></data>
+  <data name="ColumnProduct" xml:space="preserve"><value>מוצר וחברה</value></data>
+  <data name="ColumnTotal" xml:space="preserve"><value>סה״כ (מ״ש)</value></data>
+  <data name="ColumnShare" xml:space="preserve"><value>מעבד (%)</value></data>
+  <data name="ColumnEvents" xml:space="preserve"><value>אירועים</value></data>
+  <data name="ColumnLongest" xml:space="preserve"><value>הארוכה ביותר (µs)</value></data>
+  <data name="ColumnCpus" xml:space="preserve"><value>מעבדים</value></data>
+  <data name="Summary" xml:space="preserve"><value>מנהלי התקנים שנמצאו: {0}. משך המדידה: {1:0.#} שנ׳. זמן DPC ופסיקות כולל: {2:0.##} מ״ש.</value></data>
+  <data name="EventsLost" xml:space="preserve"><value>Windows איבדה {0} אירועים, ולכן הסכומים נמוכים מהאמת.</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>המדידה בוטלה.</value></data>
+  <data name="NoData" xml:space="preserve"><value>לא נרשמו DPC או פסיקות.</value></data>
+  <data name="Failed" xml:space="preserve"><value>המדידה נכשלה: {0}</value></data>
+  <data name="Unknown" xml:space="preserve"><value>כתובת לא ידועה</value></data>
+  <data name="Note" xml:space="preserve"><value>הזמן נזקף לקובץ שמכיל את השגרה. קובצי מערכת ותשתית (ntoskrnl.exe, Wdf01000.sys, ndis.sys, storport.sys) מבצעים עבודה גם עבור מנהלי התקנים אחרים. מעבד (%) הוא החלק מכלל המעבדים הלוגיים במהלך המדידה.</value></data>
+</root>

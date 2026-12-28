@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Latencia de controladores (DPC/ISR)</value></data>
+  <data name="Description" xml:space="preserve"><value>Mide cuánto tiempo de procesador dedica cada controlador a las llamadas a procedimientos diferidos (DPC) y a las rutinas de interrupción (ISR). Inicia el juego o la carga que te interese y luego mide. No se cambia nada en el sistema.</value></data>
+  <data name="Duration" xml:space="preserve"><value>Duración</value></data>
+  <data name="Seconds" xml:space="preserve"><value>{0} s</value></data>
+  <data name="Measure" xml:space="preserve"><value>Medir</value></data>
+  <data name="Measuring" xml:space="preserve"><value>Midiendo durante {0} s. Sigue usando el equipo con normalidad.</value></data>
+  <data name="NeedsAdmin" xml:space="preserve"><value>El seguimiento del kernel necesita derechos de administrador.</value></data>
+  <data name="NeedsAdminAccount" xml:space="preserve"><value>El seguimiento del kernel necesita derechos de administrador. Inicia sesión con una cuenta de administrador para usarlo.</value></data>
+  <data name="RestartAsAdmin" xml:space="preserve"><value>Reiniciar como administrador</value></data>
+  <data name="ColumnDriver" xml:space="preserve"><value>Controlador</value></data>
+  <data name="ColumnProduct" xml:space="preserve"><value>Producto y empresa</value></data>
+  <data name="ColumnTotal" xml:space="preserve"><value>Total (ms)</value></data>
+  <data name="ColumnShare" xml:space="preserve"><value>CPU (%)</value></data>
+  <data name="ColumnEvents" xml:space="preserve"><value>Eventos</value></data>
+  <data name="ColumnLongest" xml:space="preserve"><value>Más larga (µs)</value></data>
+  <data name="ColumnCpus" xml:space="preserve"><value>CPU</value></data>
+  <data name="Summary" xml:space="preserve"><value>Controladores detectados: {0}. Medidos durante {1:0.#} s. Tiempo total de DPC e interrupciones: {2:0.##} ms.</value></data>
+  <data name="EventsLost" xml:space="preserve"><value>Windows descartó {0} eventos, por lo que los totales son inferiores a los reales.</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>Medición cancelada.</value></data>
+  <data name="NoData" xml:space="preserve"><value>No se registró ninguna DPC ni interrupción.</value></data>
+  <data name="Failed" xml:space="preserve"><value>La medición falló: {0}</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Dirección desconocida</value></data>
+  <data name="Note" xml:space="preserve"><value>El tiempo se asigna al archivo que contiene la rutina. Los archivos del sistema y de marcos (ntoskrnl.exe, Wdf01000.sys, ndis.sys, storport.sys) también trabajan para otros controladores. CPU (%) es la cuota de todos los procesadores lógicos durante la medición.</value></data>
+</root>

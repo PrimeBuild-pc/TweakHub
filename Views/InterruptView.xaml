@@ -3,7 +3,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:loc="clr-namespace:TweakHub.Localization"
              xmlns:ui="http://schemas.modernwpf.com/2019"
-             xmlns:controls="clr-namespace:TweakHub.Views.Controls">
+             xmlns:controls="clr-namespace:TweakHub.Views.Controls"
+             xmlns:local="clr-namespace:TweakHub.Views">
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -68,6 +69,8 @@
                     </StackPanel>
                 </Border>
             </UniformGrid>
+
+            <local:DriverLatencyView x:Name="LatencyView"/>
 
             <Border Style="{StaticResource CardStyle}">
                 <StackPanel>

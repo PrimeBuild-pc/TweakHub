@@ -95,6 +95,9 @@ public partial class App : Application
             return;
         }
 
+        // A TweakHub killed during a latency measurement leaves its kernel trace running.
+        if (Elevation.IsAdministrator) _ = Task.Run(LatencyTraceService.StopStale);
+
         if (arguments is ["--run-playbook", var playbookId, var fingerprint])
             (StartupPlaybookId, StartupPlaybookFingerprint) = (playbookId, fingerprint);
         else if (restarting && arguments is ["--run-playbook", var selectedId, var selectedFingerprint, var selection])
@@ -138,6 +141,7 @@ public partial class App : Application
     protected override void OnExit(ExitEventArgs e)
     {
         _exiting = true;
+        LatencyTraceService.StopActive();
         // A copy started while this one closes must take over, not find it and leave.
         _instance?.Dispose();
         try
