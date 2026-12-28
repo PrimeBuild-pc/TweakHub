@@ -1067,7 +1067,6 @@ SHA-256: {3}
   <data name="PresetHint" xml:space="preserve"><value>«Стандартный» рекомендует только явно неиспользуемые устройства. «Игровой» дополнительно рекомендует сетевые карты без кабеля и неиспользуемые аудиофункции.</value></data>
   <data name="UndoLast" xml:space="preserve"><value>Отменить последнее отключение</value></data>
   <data name="UndoLastHint" xml:space="preserve"><value>Снова включает то, что отключил последний запуск «Отключить неиспользуемые», даже если он прервался на середине или до перезагрузки.</value></data>
-  <data name="UndoLastConfirm" xml:space="preserve"><value>Включить снова устройства, отключённые последним запуском?</value></data>
   <data name="PlanExcludedState" xml:space="preserve"><value>Не находится в рабочем состоянии.</value></data>
   <data name="PlanExcludedAvoid" xml:space="preserve"><value>Отключать не рекомендуется.</value></data>
   <data name="PlanExcludedClass" xml:space="preserve"><value>Основной класс устройств: никогда не предлагается.</value></data>
@@ -1151,4 +1150,7 @@ SHA-256: {3}
   <data name="InventoryAppImpactSolitaire" xml:space="preserve"><value>Вы потеряете доступ к играм и испытаниям этой коллекции.</value></data>
   <data name="InventoryAppImpactFeedback" xml:space="preserve"><value>Приложение для отправки и отслеживания отзывов о Windows станет недоступно.</value></data>
   <data name="InventoryAppReinstallHint" xml:space="preserve"><value>Эти приложения можно снова установить из Microsoft Store через список приложений TweakHub.</value></data>
+  <data name="EnableAllDone" xml:space="preserve">
+    <value>Снова включено устройств: {0}</value>
+  </data>
 </root>

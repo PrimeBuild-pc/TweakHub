@@ -531,4 +531,25 @@ TweakHub を再起動します。</value>
   <data name="SplashNetworkDetail" xml:space="preserve">
     <value>· {0} 個検出</value>
   </data>
+  <data name="AdministratorRights" xml:space="preserve">
+    <value>管理者権限</value>
+  </data>
+  <data name="LaunchWithoutUac" xml:space="preserve">
+    <value>UAC の確認なしで開く</value>
+  </data>
+  <data name="LaunchWithoutUacDescription" xml:space="preserve">
+    <value>管理者だけが変更できるスケジュール済みタスクを使い、TweakHub をすぐに管理者として開きます。実行中のほかのプログラムも同じ方法で TweakHub を開けますが、ウィンドウを操作することはできません。</value>
+  </data>
+  <data name="LaunchWithoutUacUnprotected" xml:space="preserve">
+    <value>Program Files にインストールしたコピーでのみ使用できます。ほかのフォルダーにあるコピーは、どのプログラムでも置き換えられるためです。</value>
+  </data>
+  <data name="LaunchWithoutUacNeedsAdministrator" xml:space="preserve">
+    <value>この設定を変更するには、TweakHub を管理者として開いてください。</value>
+  </data>
+  <data name="LaunchWithoutUacFailed" xml:space="preserve">
+    <value>設定は変更されませんでした: {0}</value>
+  </data>
+  <data name="Dismiss" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
 </root>

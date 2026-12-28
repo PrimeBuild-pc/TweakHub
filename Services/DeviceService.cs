@@ -576,6 +576,14 @@ public sealed class DeviceService
             ?? new DeviceOutcome(item.Device.Id, item.Device.DisplayName, OutcomeStatus.Skipped, "changed")).ToList();
     });
 
+    /// <summary>Undoes a re-enable: the given devices, read while they were disabled, go back to disabled if they are still the same.</summary>
+    internal Task<IReadOnlyList<DeviceOutcome>> DisableAgainAsync(IReadOnlyList<PnpDeviceInfo> devices) => Serialized(() =>
+    {
+        var operation = Guid.NewGuid().ToString("N");
+        return RunOperationAsync(BuildDisableManyScript(devices.Select(device => (device.Id, device.Class, device.Parent, device.Service)), operation),
+            "disable", operation, devices.Select(device => (device.Id, device.DisplayName)).ToList());
+    });
+
     /// <summary>Enables what the last disable left disabled, including after a partial run or before a restart.</summary>
     public Task<IReadOnlyList<DeviceOutcome>> UndoLastAsync() => Serialized<IReadOnlyList<DeviceOutcome>>(async () =>
     {

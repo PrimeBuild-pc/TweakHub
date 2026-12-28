@@ -1067,7 +1067,6 @@ Removal cannot be undone from TweakHub. A removed device comes back only when Wi
   <data name="PresetHint" xml:space="preserve"><value>Standard recommends only devices that are clearly unused. Gaming also recommends network cards without a cable and audio functions you do not use.</value></data>
   <data name="UndoLast" xml:space="preserve"><value>Undo last disable</value></data>
   <data name="UndoLastHint" xml:space="preserve"><value>Turns back on what the last &quot;Disable unused&quot; run turned off, even if it stopped halfway or before a restart.</value></data>
-  <data name="UndoLastConfirm" xml:space="preserve"><value>Re-enable the devices the last disable run turned off?</value></data>
   <data name="PlanExcludedState" xml:space="preserve"><value>Not in a working state.</value></data>
   <data name="PlanExcludedAvoid" xml:space="preserve"><value>Disabling it is not recommended.</value></data>
   <data name="PlanExcludedClass" xml:space="preserve"><value>Core device class: never offered.</value></data>
@@ -1151,4 +1150,7 @@ Removal cannot be undone from TweakHub. A removed device comes back only when Wi
   <data name="InventoryAppImpactSolitaire" xml:space="preserve"><value>You lose access to the games and challenges in this collection.</value></data>
   <data name="InventoryAppImpactFeedback" xml:space="preserve"><value>You lose the app for submitting and following Windows feedback.</value></data>
   <data name="InventoryAppReinstallHint" xml:space="preserve"><value>You can reinstall these apps from Microsoft Store using the app list in TweakHub.</value></data>
+  <data name="EnableAllDone" xml:space="preserve">
+    <value>Devices re-enabled: {0}</value>
+  </data>
 </root>

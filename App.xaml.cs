@@ -16,8 +16,9 @@ namespace TweakHub;
 /// </summary>
 public partial class App : Application
 {
-    private const string RestartArgument = "--restart";
+    internal const string RestartArgument = "--restart";
     private FileStream? _dataLock;
+    private RunningInstance? _instance;
     private bool _exiting;
 
     /// <summary>Playbook to run once the elevated restart has opened the main window.</summary>
@@ -26,6 +27,11 @@ public partial class App : Application
     /// <summary>Fingerprint of the playbook the user confirmed before the restart; a different one is confirmed again.</summary>
     public static string? StartupPlaybookFingerprint { get; set; }
     internal static string? StartupPlaybookSelection { get; set; }
+
+    /// <summary>The restore-point choice made in the review; without one the safe answer is to create it.</summary>
+    internal static bool StartupPlaybookRestorePoint { get; set; } = true;
+    internal const string RestorePointArgument = "restore-point";
+    internal const string NoRestorePointArgument = "no-restore-point";
 
     /// <summary>Starts TweakHub again as administrator and closes this instance; false when UAC is declined.</summary>
     public static bool RestartElevated(params string[] arguments)
@@ -54,23 +60,28 @@ public partial class App : Application
     protected override async void OnStartup(StartupEventArgs e)
     {
         var restarting = e.Args is [RestartArgument, ..];
-        var arguments = restarting ? e.Args[1..] : e.Args;
+        var arguments = restarting || e.Args is [ElevatedLaunch.ElevatedArgument, ..] ? e.Args[1..] : e.Args;
         try
         {
-            // A launched replacement may reach startup before the old process finishes closing.
-            _dataLock = await DataDirectoryLock.AcquireAsync(AppDataPath.BasePath,
-                restarting ? TimeSpan.FromSeconds(10) : TimeSpan.Zero);
-            if (_dataLock is null)
+            // A launched replacement may reach startup before the old process finishes closing. Any other copy finds the
+            // lock taken when the icon is clicked again: it brings the open window forward, or takes over if that one closes.
+            for (var attempt = 0; attempt < 100 && _dataLock is null; attempt++)
             {
-                // Clicking the icon again while TweakHub opens (slow first start) or sits behind other windows.
-                if (!restarting && await ActivateRunningInstanceAsync())
+                _dataLock = await DataDirectoryLock.AcquireAsync(AppDataPath.BasePath, TimeSpan.Zero);
+                if (_dataLock is not null) break;
+                if (!restarting && RunningInstance.Activate(AppDataPath.BasePath))
                 {
                     Shutdown();
                     return;
                 }
+                await Task.Delay(100);
+            }
+            if (_dataLock is null)
+            {
                 ShowStartupFailure("UI:DataDirectoryInUse");
                 return;
             }
+            _instance = RunningInstance.Listen(AppDataPath.BasePath, () => Dispatcher.BeginInvoke(BringToFront));
             L.Initialize(UserDataService.Instance.LoadAppearance().Language);
             L.ApplyFlowDirection();
             var backups = Stopwatch.StartNew();
@@ -88,6 +99,9 @@ public partial class App : Application
             (StartupPlaybookId, StartupPlaybookFingerprint) = (playbookId, fingerprint);
         else if (restarting && arguments is ["--run-playbook", var selectedId, var selectedFingerprint, var selection])
             (StartupPlaybookId, StartupPlaybookFingerprint, StartupPlaybookSelection) = (selectedId, selectedFingerprint, selection);
+        else if (restarting && arguments is ["--run-playbook", var reviewedId, var reviewedFingerprint, var reviewedSelection, var restorePoint])
+            (StartupPlaybookId, StartupPlaybookFingerprint, StartupPlaybookSelection, StartupPlaybookRestorePoint) =
+                (reviewedId, reviewedFingerprint, reviewedSelection, restorePoint != NoRestorePointArgument);
         if (Environment.OSVersion.Version.Build < 22000)
         {
             MessageBox.Show(L.Get("UI:WindowsVersionMessage"), L.Get("UI:WindowsVersionTitle"), MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, L.MessageBoxOptions);
@@ -106,30 +120,13 @@ public partial class App : Application
         new Views.SplashWindow().Show();
     }
 
-    /// <summary>Brings the TweakHub that holds the data folder to the front; true when one is running.</summary>
-    // shortcut: matches by process name, not data folder; two TweakHub copies with different folders open at once may raise the other one.
-    private static async Task<bool> ActivateRunningInstanceAsync()
+    /// <summary>Another copy was started: show this one, with the dialog that is open on top if there is one.</summary>
+    private void BringToFront()
     {
-        // A first start on a slow PC can take seconds before the other instance has a window to raise.
-        for (var attempt = 0; attempt < 50; attempt++)
-        {
-            foreach (var other in Process.GetProcessesByName(Process.GetCurrentProcess().ProcessName))
-                using (other)
-                {
-                    var window = other.Id == Environment.ProcessId ? IntPtr.Zero : other.MainWindowHandle;
-                    if (window == IntPtr.Zero) continue;
-                    if (IsIconic(window)) ShowWindow(window, 9 /* SW_RESTORE */);
-                    SetForegroundWindow(window);
-                    return true;
-                }
-            await Task.Delay(200);
-        }
-        return false;
+        if (_exiting || MainWindow is not { IsLoaded: true } main) return;
+        if (main.WindowState == WindowState.Minimized) main.WindowState = WindowState.Normal;
+        (Windows.OfType<Window>().LastOrDefault(window => window.IsVisible && window.IsEnabled) ?? main).Activate();
     }
-
-    [DllImport("user32.dll")] private static extern bool SetForegroundWindow(IntPtr window);
-    [DllImport("user32.dll")] private static extern bool ShowWindow(IntPtr window, int command);
-    [DllImport("user32.dll")] private static extern bool IsIconic(IntPtr window);
 
     private void ShowStartupFailure(string message)
     {
@@ -141,6 +138,8 @@ public partial class App : Application
     protected override void OnExit(ExitEventArgs e)
     {
         _exiting = true;
+        // A copy started while this one closes must take over, not find it and leave.
+        _instance?.Dispose();
         try
         {
             SystemEvents.UserPreferenceChanged -= SystemEvents_UserPreferenceChanged;
@@ -153,7 +152,10 @@ public partial class App : Application
             // Ignore unhook errors
         }
         try { base.OnExit(e); }
-        finally { _dataLock?.Dispose(); }
+        finally
+        {
+            _dataLock?.Dispose();
+        }
     }
 
     private void SystemEvents_UserPreferenceChanged(object sender, UserPreferenceChangedEventArgs e)

@@ -2,7 +2,8 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:loc="clr-namespace:TweakHub.Localization"
-             xmlns:ui="http://schemas.modernwpf.com/2019">
+             xmlns:ui="http://schemas.modernwpf.com/2019"
+             xmlns:controls="clr-namespace:TweakHub.Views.Controls">
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -102,6 +103,7 @@
                             </StackPanel>
                         </Button>
                     </WrapPanel>
+                    <controls:UndoBar x:Name="DnsUndo"/>
                     <TextBlock x:Name="DnsStatusText" AutomationProperties.LiveSetting="Polite" Style="{StaticResource DescriptionTextStyle}"/>
                 </StackPanel>
             </Border>

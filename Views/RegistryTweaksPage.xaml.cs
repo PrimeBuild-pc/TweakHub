@@ -747,16 +747,17 @@ namespace TweakHub.Views
             }
         }
 
+        // No question holds the page any more, so the toolbar is what stops a second click.
         private async void ApplyAllButton_Click(object sender, RoutedEventArgs e)
         {
-            if (!await AppDialog.ConfirmAsync(
-                    Window.GetWindow(this),
-                    L.Get("Tweaks:ApplyAllRecommended"),
-                    L.Get("Tweaks:ApplyAllRecommendedMessage"),
-                    L.Get("Tweaks:Apply"),
-                    L.Get("Tweaks:Cancel"))) return;
+            RegistryActions.IsEnabled = false;
+            try { await ApplyRecommendedAsync(); }
+            finally { RegistryActions.IsEnabled = true; }
+        }
 
-
+        private async Task ApplyRecommendedAsync()
+        {
+            Undo.Hide();
             var recommendedTweaks = _tweakService.TweakCategories
                 .SelectMany(c => c.Tweaks)
                 .Where(t => TweakService.IsRecommended(t) && !t.IsEnabled)
@@ -770,12 +771,23 @@ namespace TweakHub.Views
                 return;
             }
 
+            // A backup holds the value from before the first change, so with an older one Undo would go back too far.
+            var undoable = !recommendedTweaks.Any(TweakService.HasBackup) && !(updateNeedsChange && _windowsUpdatePresets.HasBackup);
+            if (!undoable && !await AppDialog.ConfirmAsync(
+                    Window.GetWindow(this),
+                    L.Get("Tweaks:ApplyAllRecommended"),
+                    L.Get("Tweaks:ApplyAllRecommendedMessage"),
+                    L.Get("Tweaks:Apply"),
+                    L.Get("Tweaks:Cancel"))) return;
+
             var total = recommendedTweaks.Count + (updateNeedsChange ? 1 : 0);
             if (await RestartElevatedForBulkAsync(total)) return;
             var progressWindow = new ProgressWindow(L.Format("Tweaks:ApplyingRecommended", total));
             progressWindow.Show();
 
             var applied = 0;
+            var appliedTweaks = new List<PerformanceTweak>();
+            var updateApplied = false;
             var failed = new List<string>();
 
             if (updateNeedsChange)
@@ -783,7 +795,7 @@ namespace TweakHub.Views
                 try
                 {
                     var result = await _windowsUpdatePresets.ApplyAsync(TweakService.RecommendedWindowsUpdatePreset);
-                    if (result.Success) applied++;
+                    if (result.Success) { applied++; updateApplied = true; }
                     else failed.Add($"{L.Get("Tweaks:WindowsUpdatePresets")} — {result.Error ?? L.Get("Tweaks:TweakVerificationFailed")}");
                 }
                 catch (Exception ex)
@@ -798,7 +810,7 @@ namespace TweakHub.Views
                 try
                 {
                     var error = await _tweakService.ApplyTweakWithDetailsAsync(tweak, true);
-                    if (error is null) applied++;
+                    if (error is null) { applied++; appliedTweaks.Add(tweak); }
                     else failed.Add($"{tweak.Name} — {error}");
                 }
                 catch (Exception ex)
@@ -814,18 +826,57 @@ namespace TweakHub.Views
             progressWindow.Close();
 
             var message = L.Format("Tweaks:AppliedCount", applied);
+            if (undoable && applied > 0) Undo.Show(message, () => UndoRecommendedAsync(appliedTweaks, updateApplied));
             if (failed.Count > 0)
                 message += "\n" + L.Format("Tweaks:FailedCount", failed.Count) + "\n\n" + string.Join("\n\n", failed);
 
-            await AppDialog.ShowAsync(Window.GetWindow(this), L.Get("Tweaks:TweaksApplied"), message);
+            if (failed.Count > 0 || !undoable)
+                await AppDialog.ShowAsync(Window.GetWindow(this), L.Get("Tweaks:TweaksApplied"), message);
             NotifyMainWindowBadgeUpdate();
+        }
+
+        /// <summary>Restores only what the last run applied; earlier changes are for "Restore all changes".</summary>
+        private async Task UndoRecommendedAsync(IReadOnlyList<PerformanceTweak> tweaks, bool updatePreset)
+        {
+            RegistryActions.IsEnabled = false;
+            var progress = new ProgressWindow(L.Get("Tweaks:Restoring"));
+            progress.Show();
+            var restored = 0;
+            var failed = new List<string>();
+            try
+            {
+                // The preset first, as in RestoreAllTweaksAsync: single tweaks may share its values.
+                if (updatePreset && _windowsUpdatePresets.HasBackup) // not when "Restore all" got there first
+                {
+                    var result = await _windowsUpdatePresets.RestoreAsync();
+                    if (result.Success) restored++;
+                    else failed.Add($"{L.Get("Tweaks:WindowsUpdatePresets")} — {result.Error}");
+                }
+                foreach (var tweak in tweaks)
+                {
+                    if (!TweakService.HasBackup(tweak)) continue; // already restored from its own row
+                    if (await _tweakService.ApplyTweakWithDetailsAsync(tweak, false) is { } error) failed.Add($"{tweak.Name} — {error}");
+                    else restored++;
+                    progress.UpdateProgress((restored + failed.Count) * 100 / (tweaks.Count + 1));
+                }
+                await RefreshWindowsUpdatePresetAsync();
+            }
+            finally
+            {
+                progress.Close();
+                RegistryActions.IsEnabled = true;
+            }
+            NotifyMainWindowBadgeUpdate();
+            var message = L.Format("Tweaks:RestoredCount", restored);
+            Undo.Show(message, undo: null);
+            if (failed.Count > 0)
+                await AppDialog.ShowErrorAsync(Window.GetWindow(this), L.Get("Tweaks:RestoreFailed"),
+                    message + "\n" + L.Format("Tweaks:RestoreFailedCount", failed.Count) + "\n\n" + string.Join("\n\n", failed));
         }
 
         private async void CreateRestorePointButton_Click(object sender, RoutedEventArgs e)
         {
-            var info = L.Get("Tweaks:CreateRestorePointMessage");
-            if (!await AppDialog.ConfirmAsync(Window.GetWindow(this), L.Get("Tweaks:CreateRestorePoint"), info, L.Get("Tweaks:Create"), L.Get("Tweaks:Cancel"))) return;
-
+            RegistryActions.IsEnabled = false;
             var progress = new ProgressWindow(L.Get("Tweaks:CreatingRestorePoint"));
             progress.Show();
 
@@ -853,6 +904,7 @@ namespace TweakHub.Views
                 progress.Close();
                 await AppDialog.ShowErrorAsync(Window.GetWindow(this), L.Get("Tweaks:RestorePointFailed"), ex.Message);
             }
+            finally { RegistryActions.IsEnabled = true; }
         }
 
 
