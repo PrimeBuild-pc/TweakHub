@@ -7,6 +7,21 @@ namespace TweakHub.Tests;
 
 public class WorkshopTests
 {
+    // The script joins number and model with "·", which a console code page such as 850 turns into an invalid byte.
+    [Test]
+    public async Task DriveNamesSurviveTheConsoleCodePage()
+    {
+        // PowerShell gets a console of its own, so the two sides only disagree when this one is not on the same code page.
+        var encoding = Console.OutputEncoding;
+        Console.OutputEncoding = System.Text.Encoding.UTF8;
+        try
+        {
+            var disks = await WorkshopDiagnostics.DisksAsync(CancellationToken.None);
+            Assert.That(disks.Select(disk => disk.Name), Has.All.Contains(" · "));
+        }
+        finally { Console.OutputEncoding = encoding; }
+    }
+
     [Test]
     public void ReadsCapFrameXRunsIndividuallyAndDropsInvalidSamples()
     {

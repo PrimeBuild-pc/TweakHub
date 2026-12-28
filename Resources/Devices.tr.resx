@@ -654,6 +654,9 @@ Devam ederseniz UAC isteminden sonra yönetici haklarıyla çalışır ve yalnı
   <data name="LinkOkChipset" xml:space="preserve">
     <value>Tüm şeritlerle ve tam hızda çalışıyor. Yonga setinden geçer; yonga seti CPU'ya giden tek bağlantıyı USB, SATA ve üzerindeki diğer aygıtlarla paylaşır.</value>
   </data>
+  <data name="LinkLaptopLanes" xml:space="preserve">
+    <value>x{1} yerine x{0} hızında çalışıyor. Dizüstü bilgisayarda bu kartın konektöründe kaç şerit olacağına üretici karar verir: değiştirilecek bir şey yok.</value>
+  </data>
   <data name="LinkLanesMissing" xml:space="preserve">
     <value>x{1} yerine x{0} olarak çalışıyor. Genellikle yuva daha dardır veya yakındaki bir M.2 ya da yuva şeritlerini paylaşıyordur: anakart kılavuzundaki şerit paylaşım tablosuna bakın veya aygıtı tam genişlikte bir yuvaya taşıyın.</value>
   </data>
@@ -1041,6 +1044,7 @@ Kaldırma TweakHub'dan geri alınamaz. Kaldırılan bir aygıt yalnızca Windows
   <data name="CautionRemoteSession" xml:space="preserve"><value>Uzak Masaüstü oturumundasınız: bunu devre dışı bırakmak bağlantıyı kesebilir.</value></data>
   <data name="CautionNicBound" xml:space="preserve"><value>Bir sanal anahtar veya köprü bu kartı kullanıyor (Hyper-V, sanal makineler).</value></data>
   <data name="CautionCable" xml:space="preserve"><value>Sonradan takılan bir kablo, kartı yeniden etkinleştirene kadar çalışmaz.</value></data>
+  <data name="CautionWireless" xml:space="preserve"><value>Bu cihazdaki Wi-Fi veya mobil veri, cihazı yeniden etkinleştirene kadar çalışmaz.</value></data>
   <data name="PlanExcludedAudioDefault" xml:space="preserve"><value>Etkin bir Windows varsayılanı bu ses aygıtını kullanıyor. Aygıtı uygun hale getirmek için Windows Ses ayarlarında varsayılanı değiştirin.</value></data>
   <data name="OpenSoundSettings" xml:space="preserve"><value>Windows Ses ayarlarını aç</value></data>
   <data name="SoundEnhancementsHint" xml:space="preserve"><value>Varsa ses geliştirmelerini kapatmak için Windows Ses ayarlarında çıkışınızı veya mikrofonunuzu seçin. Bu, yankı giderme ve gürültü bastırmayı etkileyebilir.</value></data>

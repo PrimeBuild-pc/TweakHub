@@ -472,7 +472,7 @@ namespace TweakHub.Views
                     await AppDialog.ShowErrorAsync(owner, tool.Name, L.Format("Devices:DriverOpenManually", tool.Name));
                     return;
                 }
-                var script = $"ConvertTo-Json -Compress -InputObject @(Get-StartApps | Where-Object Name -eq {PowerShellService.Literal(tool.Name)} | Select-Object -ExpandProperty AppID)";
+                var script = $"ConvertTo-Json -Compress -InputObject @(Get-StartApps | Where-Object Name -eq {PowerShellService.Literal(tool.Name)} | Select-Object -ExpandProperty AppID)" + PowerShellService.AsciiJson;
                 var response = await PowerShellService.Instance.ExecuteScriptAsync(script, timeout: TimeSpan.FromSeconds(30));
                 var id = response.Success ? UniqueLauncher(JsonSerializer.Deserialize<string[]>(response.Output) ?? []) : null;
                 if (id is null) { await AppDialog.ShowErrorAsync(owner, tool.Name, L.Format("Devices:DriverOpenManually", tool.Name)); return; }
