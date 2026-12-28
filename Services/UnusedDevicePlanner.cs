@@ -82,8 +82,12 @@ public static class UnusedDevicePlanner
             case "Devices:UnusedRemoteDesktop":
                 return context.LocalSession ? (PlanDecision.Recommended, null) : (PlanDecision.Review, "Devices:CautionRemoteSession");
             case "Devices:UnusedNic":
+                var nic = context.Nics.FirstOrDefault(item => item.Id.Equals(device.Id, StringComparison.OrdinalIgnoreCase));
                 return context.BoundNics.Contains(device.Id) ? (PlanDecision.Review, "Devices:CautionNicBound")
-                    : gaming ? (PlanDecision.Recommended, "Devices:CautionCable") : (PlanDecision.Review, null);
+                    // A modem is the way online when Wi-Fi is missing: the user decides.
+                    : nic?.Cellular == true ? (PlanDecision.Review, "Devices:CautionWireless")
+                    : gaming ? (PlanDecision.Recommended, nic?.Wireless == true ? "Devices:CautionWireless" : "Devices:CautionCable")
+                    : (PlanDecision.Review, null);
             case "Devices:UnusedGpuAudio" or "Devices:UnusedOnboardAudio":
                 return (gaming ? PlanDecision.Recommended : PlanDecision.Review, null);
             case "Devices:UnusedAlways" or "Devices:UnusedVpn":
@@ -133,9 +137,19 @@ public static class UnusedDevicePlanner
         // A Bluetooth headset also sits below the adapter's USB device, so Bluetooth is checked first.
         if (chain.Any(id => id.StartsWith(@"BTHENUM\", StringComparison.OrdinalIgnoreCase) || id.StartsWith(@"BTHLE\", StringComparison.OrdinalIgnoreCase))) return "Bluetooth";
         if (chain.Any(id => id.StartsWith(@"USB\", StringComparison.OrdinalIgnoreCase))) return "USB";
+        if (chain.FirstOrDefault(id => id.StartsWith(@"INTELAUDIO\", StringComparison.OrdinalIgnoreCase)) is { } smartSound) return SmartSoundLabel(smartSound);
         if (chain.FirstOrDefault(id => id.StartsWith(@"HDAUDIO\", StringComparison.OrdinalIgnoreCase)) is not { } function) return string.Empty;
         return byId.GetValueOrDefault(function) is { } found && byId.GetValueOrDefault(found.Parent) is { } controller && DeviceService.OnGpu(devices, controller)
             ? "HDMI/DP" : L.Get("Devices:BusIntegrated");
+    }
+
+    // Intel Smart Sound (recent laptops) puts its own bus in place of HDAUDIO: FUNC_ is a codec, Intel's own being the HDMI/DP one,
+    // and LINKTYPE_ the link it drives: 02 built-in microphones, 03 Bluetooth, 06 USB. Any other link stays unnamed.
+    private static string SmartSoundLabel(string id)
+    {
+        bool Has(string part) => id.Contains(part, StringComparison.OrdinalIgnoreCase);
+        return Has("&LINKTYPE_03&") ? "Bluetooth" : Has("&LINKTYPE_06&") ? "USB" : Has(@"\FUNC_") && Has("&VEN_8086") ? "HDMI/DP"
+            : Has(@"\FUNC_") || Has("&LINKTYPE_02&") ? L.Get("Devices:BusIntegrated") : string.Empty;
     }
 
     /// <summary>"Name (bus)" for the pair shown in the dialogs; the "none" text when no endpoint is chosen.</summary>

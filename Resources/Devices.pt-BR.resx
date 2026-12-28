@@ -654,6 +654,9 @@ Se você continuar, ele roda com direitos de administrador após um aviso do UAC
   <data name="LinkOkChipset" xml:space="preserve">
     <value>Operando com todas as lanes e em velocidade total. Passa pelo chipset, que compartilha um único link com a CPU entre USB, SATA e os outros dispositivos nele.</value>
   </data>
+  <data name="LinkLaptopLanes" xml:space="preserve">
+    <value>Funcionando em x{0} de x{1}. Em um notebook, o fabricante decide quantas pistas o conector desta placa tem: não há nada a mudar.</value>
+  </data>
   <data name="LinkLanesMissing" xml:space="preserve">
     <value>Operando em x{0} em vez de x{1}. Em geral o slot é mais estreito ou um M.2 ou slot próximo compartilha as lanes dele: consulte a tabela de compartilhamento de lanes no manual da placa-mãe ou mova o dispositivo para um slot de largura total.</value>
   </data>
@@ -1041,6 +1044,7 @@ A remoção não pode ser desfeita pelo TweakHub. Um dispositivo removido só vo
   <data name="CautionRemoteSession" xml:space="preserve"><value>Você está em uma sessão de Área de Trabalho Remota: desativar isto pode encerrá-la.</value></data>
   <data name="CautionNicBound" xml:space="preserve"><value>Um switch ou ponte virtual usa esta placa (Hyper-V, máquinas virtuais).</value></data>
   <data name="CautionCable" xml:space="preserve"><value>Um cabo conectado depois não funcionará até você reativar a placa.</value></data>
+  <data name="CautionWireless" xml:space="preserve"><value>O Wi-Fi ou os dados móveis deste dispositivo não funcionarão até você reativá-lo.</value></data>
   <data name="PlanExcludedAudioDefault" xml:space="preserve"><value>Um padrão ativo do Windows usa este dispositivo de áudio. Mude o padrão nas configurações de Som do Windows para tornar o dispositivo elegível.</value></data>
   <data name="OpenSoundSettings" xml:space="preserve"><value>Abrir configurações de Som do Windows</value></data>
   <data name="SoundEnhancementsHint" xml:space="preserve"><value>Para desativar os aprimoramentos de áudio onde houver, selecione sua saída ou microfone nas configurações de Som do Windows. Isso pode afetar o cancelamento de eco e a supressão de ruído.</value></data>
