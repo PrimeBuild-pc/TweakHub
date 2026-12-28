@@ -475,7 +475,7 @@ namespace TweakHub.Services
         };
 
         public int CreateBackup(IEnumerable<PerformanceTweak> tweaks) => CreateBackupValues(
-            tweaks.Where(tweak => tweak.Type == TweakType.Registry)
+            tweaks.Where(tweak => tweak.Type == TweakType.Registry && tweak.RegistryPath.Length > 0)
                 .Select(tweak => new RegistryValueChange(tweak.RegistryPath, tweak.RegistryKey, tweak.EnabledValue)));
 
         public int CreateBackupValues(IEnumerable<RegistryValueChange> changes)
