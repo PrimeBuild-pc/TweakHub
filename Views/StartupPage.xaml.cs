@@ -17,7 +17,7 @@ public partial class StartupPage : Page
 {
     private sealed record EntryDetail(string Label, string Value);
 
-    private static readonly string[] Categories = ["All", "Logon", "Tasks", "Services", "Drivers", "Explorer", "Hijacks", "Wmi"];
+    private static readonly string[] Categories = ["All", "Logon", "Tasks", "ElevatedTasks", "Services", "Drivers", "Explorer", "Hijacks", "Wmi"];
     private SystemTriage? _triage;
 
     public StartupPage()
@@ -73,11 +73,18 @@ public partial class StartupPage : Page
         foreach (ComboBoxItem item in CategoryBox.Items)
         {
             var category = (string)item.Tag;
-            var count = _triage?.Startup.Count(entry => category == "All" || entry.Category == category);
+            var count = _triage?.Startup.Count(entry => InCategory(entry, category));
             var text = L.Get($"Security:StartupCategory{category}");
             item.Content = count is null ? text : $"{text} ({count})";
         }
     }
+
+    private static bool InCategory(StartupEntry entry, string category) => category switch
+    {
+        "All" => true,
+        "ElevatedTasks" => entry.IsElevatedTask,
+        _ => entry.Category == category
+    };
 
     private void Filter_Changed(object sender, RoutedEventArgs e) => ApplyFilter();
 
@@ -95,6 +102,7 @@ public partial class StartupPage : Page
             ("ColumnSigner", entry.TrustText),
             ("ColumnTrigger", entry.TriggerText),
             ("ColumnUser", entry.User),
+            ("ColumnTaskAuthor", entry.Author),
             ("ColumnLastRun", entry.LastRunText),
             ("ColumnNextRun", entry.NextRunText),
             ("ColumnImage", entry.Path),
@@ -112,11 +120,11 @@ public partial class StartupPage : Page
         var category = (CategoryBox.SelectedItem as ComboBoxItem)?.Tag as string ?? "All";
         var query = SearchBox.Text.Trim();
         StartupGrid.ItemsSource = _triage.Startup
-            .Where(entry => category == "All" || entry.Category == category)
+            .Where(entry => InCategory(entry, category))
             .Where(entry => HideMicrosoft.IsChecked != true || !entry.IsMicrosoft)
             .Where(entry => UnsignedOnly.IsChecked != true || entry.Trust is TrustState.Unsigned or TrustState.ScriptHost)
             .Where(entry => MissingOnly.IsChecked != true || entry.IsMissing)
-            .Where(entry => query.Length == 0 || new[] { entry.Name, entry.Command, entry.Location, entry.Signer, entry.Path, entry.Trigger }
+            .Where(entry => query.Length == 0 || new[] { entry.Name, entry.Command, entry.Location, entry.Signer, entry.Path, entry.Trigger, entry.User, entry.Author }
                 .Any(field => field.Contains(query, StringComparison.OrdinalIgnoreCase)))
             .OrderBy(entry => Array.IndexOf(Categories, entry.Category))
             .ThenBy(entry => entry.IsMissing || entry.Trust is TrustState.Unsigned or TrustState.ScriptHost ? 0 : 1)
@@ -174,8 +182,14 @@ public partial class StartupPage : Page
     {
         if (sender is not Button { DataContext: StartupEntry { CanDelete: true } entry } button) return;
         var owner = Window.GetWindow(this);
-        if (!await AppDialog.ConfirmAsync(owner, L.Get("Security:StartupDeleteTitle"),
-                L.Format(entry.Kind == "Service" ? "Security:StartupDeleteServiceConfirm" : "Security:StartupDeleteConfirm", entry.Name),
+        var message = L.Format(entry.Kind switch
+        {
+            "Service" => "Security:StartupDeleteServiceConfirm",
+            "Task" => "Security:StartupDeleteTaskConfirm",
+            _ => "Security:StartupDeleteConfirm"
+        }, entry.Name);
+        if (entry.StoresPassword) message += "\n\n" + L.Get("Security:StartupDeleteTaskPassword");
+        if (!await AppDialog.ConfirmAsync(owner, L.Get("Security:StartupDeleteTitle"), message,
                 L.Get("Security:StartupDelete"), L.Get("UI:Cancel"), DialogKind.Warning))
             return;
         button.IsEnabled = false;

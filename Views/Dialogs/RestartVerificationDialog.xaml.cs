@@ -13,8 +13,10 @@ public partial class RestartVerificationDialog : Window
             ? L.Get($"Tweaks:WindowsUpdatePreset{Result.TargetPreset}")
             : L.Get(Result.TargetEnabled ? "Scripts:PlaybookEnable" : "Scripts:PlaybookRestore"));
         public string StatusText => L.Get($"Tweaks:RestartVerification{Result.Status}");
-        public bool CanRetry => Result.Status is RestartVerificationStatus.Failed or RestartVerificationStatus.Partial;
-        public bool CanRestore => CanRetry && RestartVerificationService.Instance.CanRestore(Result);
+        public bool Unresolved => Result.Status is RestartVerificationStatus.Failed or RestartVerificationStatus.Partial;
+        public bool CanRetry => Unresolved && RestartVerificationService.CanRetry(Result,
+            TweakService.Instance.TweakCategories.SelectMany(category => category.Tweaks));
+        public bool CanRestore => Unresolved && RestartVerificationService.Instance.CanRestore(Result);
     }
 
     public RestartVerificationDialog(IEnumerable<RestartVerificationResult> results)
@@ -48,7 +50,7 @@ public partial class RestartVerificationDialog : Window
     protected override void OnClosed(EventArgs e)
     {
         base.OnClosed(e);
-        if (((IEnumerable<Item>)ResultsList.ItemsSource).All(item => !item.CanRetry))
+        if (((IEnumerable<Item>)ResultsList.ItemsSource).All(item => !item.Unresolved))
             RestartVerificationService.Instance.AcknowledgeResults();
     }
 }

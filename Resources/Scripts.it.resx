@@ -159,6 +159,12 @@
   <data name="network_reset_CompletionNote" xml:space="preserve">
     <value>Riavvia Windows prima di testare la connessione.</value>
   </data>
+  <data name="network_services_repair_Name" xml:space="preserve"><value>Ripara i servizi di rete bloccati</value></data>
+  <data name="network_services_repair_Description" xml:space="preserve"><value>Riabilita i servizi di rete di Windows disattivati da un altro programma e rimuove i blocchi nel registro che impediscono a Windows di gestirli. Tutto il resto rimane com'è.</value></data>
+  <data name="network_services_repair_Confirmation" xml:space="preserve"><value>TweakHub controlla 16 servizi di rete. Per ognuno disabilitato o bloccato salva lo stato attuale, rimuove solo le voci che bloccano Windows e ripristina il tipo di avvio predefinito. I servizi che funzionano già non vengono modificati. Puoi annullare con Annulla la riparazione dei servizi di rete. Al termine riavvia Windows.</value></data>
+  <data name="network_services_undo_Name" xml:space="preserve"><value>Annulla la riparazione dei servizi di rete</value></data>
+  <data name="network_services_undo_Description" xml:space="preserve"><value>Rimette i tipi di avvio e i blocchi nel registro salvati da Ripara i servizi di rete bloccati.</value></data>
+  <data name="network_services_undo_Confirmation" xml:space="preserve"><value>I servizi salvati tornano com'erano prima della riparazione, disabilitati e bloccati. La rete potrebbe smettere di funzionare dopo il riavvio. Se non è stato salvato nulla, non cambia nulla.</value></data>
   <data name="windows_update_reset_Name" xml:space="preserve">
     <value>Reimpostazione dei componenti di Windows Update</value>
   </data>
