@@ -47,8 +47,8 @@
   <data name="DifferentDriver" xml:space="preserve"><value>The GPU driver version differs across captures or is missing.</value></data>
   <data name="MoreRuns" xml:space="preserve"><value>Aim for at least three runs per condition to check repeatability.</value></data>
   <data name="DifferentDuration" xml:space="preserve"><value>Run durations vary by more than 15%. Check for interrupted or mismatched runs.</value></data>
-  <data name="FrameDelta" xml:space="preserve"><value>After minus before, mean of runs · {0:+0.00;-0.00;0.00} FPS · p95 {1:+0.00;-0.00;0.00} ms · p99 {2:+0.00;-0.00;0.00} ms</value></data>
-  <data name="FrameRun" xml:space="preserve"><value>Run {0} · {1:N1} s · {2:N0} frames · {3:N2} FPS · p50 {4:N2} ms · p95 {5:N2} ms · p99 {6:N2} ms</value></data>
+  <data name="FrameDelta" xml:space="preserve"><value>After minus before, mean of runs · {0:+0.00;-0.00;0.00} FPS · p95 {1:+0.00;-0.00;0.00} ms · p99 {2:+0.00;-0.00;0.00} ms · 1% low {3} · 0.1% low {4}</value></data>
+  <data name="FrameRun" xml:space="preserve"><value>Run {0} · {1:N1} s · {2:N0} frames · {3:N2} FPS · p50 {4:N2} ms · p95 {5:N2} ms · p99 {6:N2} ms · 1% low {7} · 0.1% low {8}</value></data>
   <data name="Diagnostics" xml:space="preserve"><value>Diagnostics and incident history</value></data>
   <data name="Incidents" xml:space="preserve"><value>Read incident history</value></data>
   <data name="Firmware" xml:space="preserve"><value>Firmware and motherboard</value></data>
