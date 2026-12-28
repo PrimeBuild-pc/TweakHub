@@ -869,6 +869,18 @@ A configuração atual é salva na primeira vez para que você possa restaurá-l
   <data name="StartupCategoryTasks" xml:space="preserve">
     <value>Tarefas agendadas</value>
   </data>
+  <data name="StartupCategoryElevatedTasks" xml:space="preserve"><value>Tarefas com direitos de administrador</value></data>
+  <data name="ColumnTaskAuthor" xml:space="preserve"><value>Autor (conforme declarado)</value></data>
+  <data name="TaskFactsIntro" xml:space="preserve"><value>O que esta tarefa faz. São fatos, não um veredito: programas normais fazem o mesmo, então verifique o autor e o comando antes de decidir.</value></data>
+  <data name="TaskFactSystem" xml:space="preserve"><value>É executada como SYSTEM, a conta com mais direitos neste PC.</value></data>
+  <data name="TaskFactHighest" xml:space="preserve"><value>É executada com direitos de administrador e sem pedir confirmação.</value></data>
+  <data name="TaskFactPolicy" xml:space="preserve"><value>Inicia o PowerShell e manda ignorar a política de execução de scripts.</value></data>
+  <data name="TaskFactEncoded" xml:space="preserve"><value>O comando do PowerShell está codificado, então o texto não pode ser lido aqui.</value></data>
+  <data name="TaskFactWindow" xml:space="preserve"><value>É executada em uma janela oculta.</value></data>
+  <data name="TaskFactFolder" xml:space="preserve"><value>Usa um arquivo em uma pasta onde programas sem direitos de administrador geralmente conseguem gravar: {0}</value></data>
+  <data name="TaskFactHidden" xml:space="preserve"><value>Marcada como oculta: o Agendador de Tarefas só a lista com “Mostrar Tarefas Ocultas” ativado.</value></data>
+  <data name="StartupDeleteTaskConfirm" xml:space="preserve"><value>Excluir a tarefa agendada “{0}”? A definição completa é salva antes e pode ser restaurada em Itens excluídos. O programa ou script que ela inicia continua no disco. Se não tiver certeza, desative-a.</value></data>
+  <data name="StartupDeleteTaskPassword" xml:space="preserve"><value>Esta tarefa foi salva com a senha de uma conta. O Windows não a exporta, então o TweakHub não poderá restaurar a tarefa depois de excluí-la. Desativá-la é a escolha segura.</value></data>
   <data name="StartupCategoryServices" xml:space="preserve">
     <value>Serviços</value>
   </data>

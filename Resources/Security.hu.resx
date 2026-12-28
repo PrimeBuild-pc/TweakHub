@@ -869,6 +869,18 @@ Az első alkalommal mentődik a jelenlegi konfiguráció, hogy visszaállíthass
   <data name="StartupCategoryTasks" xml:space="preserve">
     <value>Ütemezett feladatok</value>
   </data>
+  <data name="StartupCategoryElevatedTasks" xml:space="preserve"><value>Rendszergazdai jogokkal futó feladatok</value></data>
+  <data name="ColumnTaskAuthor" xml:space="preserve"><value>Szerző (a megadott adat szerint)</value></data>
+  <data name="TaskFactsIntro" xml:space="preserve"><value>Mit csinál ez a feladat. Ezek tények, nem ítélet: a normál programok ugyanezt teszik, ezért döntés előtt ellenőrizze a szerzőt és a parancsot.</value></data>
+  <data name="TaskFactSystem" xml:space="preserve"><value>SYSTEM néven fut, ez a gép legtöbb jogosultsággal rendelkező fiókja.</value></data>
+  <data name="TaskFactHighest" xml:space="preserve"><value>Rendszergazdai jogokkal, megerősítő kérdés nélkül fut.</value></data>
+  <data name="TaskFactPolicy" xml:space="preserve"><value>Elindítja a PowerShellt, és utasítja, hogy hagyja figyelmen kívül a szkript-végrehajtási házirendet.</value></data>
+  <data name="TaskFactEncoded" xml:space="preserve"><value>A PowerShell-parancs kódolt, ezért a szövege itt nem olvasható.</value></data>
+  <data name="TaskFactWindow" xml:space="preserve"><value>Rejtett ablakban fut.</value></data>
+  <data name="TaskFactFolder" xml:space="preserve"><value>Olyan mappában lévő fájlt használ, ahová gyakran a rendszergazdai jog nélküli programok is írhatnak: {0}</value></data>
+  <data name="TaskFactHidden" xml:space="preserve"><value>Rejtettként van megjelölve: a Feladatütemező csak bekapcsolt „Rejtett feladatok megjelenítése” mellett listázza.</value></data>
+  <data name="StartupDeleteTaskConfirm" xml:space="preserve"><value>Törli a(z) „{0}” ütemezett feladatot? Előbb a teljes definíciója mentésre kerül, és a Törölt bejegyzésekből visszaállítható. Az általa indított program vagy szkript a lemezen marad. Ha nem biztos benne, inkább tiltsa le.</value></data>
+  <data name="StartupDeleteTaskPassword" xml:space="preserve"><value>Ezt a feladatot egy fiók jelszavával mentették. A Windows ezt nem exportálja, ezért a TweakHub törlés után nem tudja visszaállítani a feladatot. A letiltás a biztonságos választás.</value></data>
   <data name="StartupCategoryServices" xml:space="preserve">
     <value>Szolgáltatások</value>
   </data>

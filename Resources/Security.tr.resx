@@ -869,6 +869,18 @@ Geri yükleyebilmeniz için geçerli yapılandırma ilk seferde kaydedilir.</val
   <data name="StartupCategoryTasks" xml:space="preserve">
     <value>Zamanlanmış görevler</value>
   </data>
+  <data name="StartupCategoryElevatedTasks" xml:space="preserve"><value>Yönetici haklarına sahip görevler</value></data>
+  <data name="ColumnTaskAuthor" xml:space="preserve"><value>Yazar (beyan edilen)</value></data>
+  <data name="TaskFactsIntro" xml:space="preserve"><value>Bu görevin yaptıkları. Bunlar yargı değil, olgudur: normal programlar da aynısını yapar, bu yüzden karar vermeden önce yazarı ve komutu denetleyin.</value></data>
+  <data name="TaskFactSystem" xml:space="preserve"><value>Bu bilgisayarda en çok hakka sahip hesap olan SYSTEM olarak çalışır.</value></data>
+  <data name="TaskFactHighest" xml:space="preserve"><value>Yönetici haklarıyla ve onay istemi olmadan çalışır.</value></data>
+  <data name="TaskFactPolicy" xml:space="preserve"><value>PowerShell'i başlatır ve betik yürütme ilkesini yok saymasını söyler.</value></data>
+  <data name="TaskFactEncoded" xml:space="preserve"><value>PowerShell komutu kodlanmış olduğundan metni burada okunamaz.</value></data>
+  <data name="TaskFactWindow" xml:space="preserve"><value>Gizli bir pencerede çalışır.</value></data>
+  <data name="TaskFactFolder" xml:space="preserve"><value>Yönetici hakları olmayan programların çoğu zaman yazabildiği bir klasördeki dosyayı kullanır: {0}</value></data>
+  <data name="TaskFactHidden" xml:space="preserve"><value>Gizli olarak işaretli: Görev Zamanlayıcı onu yalnızca “Gizli Görevleri Göster” açıkken listeler.</value></data>
+  <data name="StartupDeleteTaskConfirm" xml:space="preserve"><value>“{0}” zamanlanmış görevi silinsin mi? Önce tam tanımı kaydedilir ve Silinen girişler bölümünden geri yüklenebilir. Başlattığı program veya betik diskte kalır. Emin değilseniz bunun yerine devre dışı bırakın.</value></data>
+  <data name="StartupDeleteTaskPassword" xml:space="preserve"><value>Bu görev bir hesap parolasıyla kaydedilmiş. Windows parolayı dışa aktarmaz, bu nedenle TweakHub silindikten sonra görevi geri yükleyemez. Güvenli seçim devre dışı bırakmaktır.</value></data>
   <data name="StartupCategoryServices" xml:space="preserve">
     <value>Hizmetler</value>
   </data>

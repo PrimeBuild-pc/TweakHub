@@ -869,6 +869,18 @@ Konfigurasi saat ini disimpan pada kali pertama agar Anda dapat memulihkannya.</
   <data name="StartupCategoryTasks" xml:space="preserve">
     <value>Tugas terjadwal</value>
   </data>
+  <data name="StartupCategoryElevatedTasks" xml:space="preserve"><value>Tugas dengan hak administrator</value></data>
+  <data name="ColumnTaskAuthor" xml:space="preserve"><value>Pembuat (sesuai yang dinyatakan)</value></data>
+  <data name="TaskFactsIntro" xml:space="preserve"><value>Yang dilakukan tugas ini. Ini fakta, bukan vonis: program normal juga melakukan hal yang sama, jadi periksa pembuat dan perintahnya sebelum memutuskan.</value></data>
+  <data name="TaskFactSystem" xml:space="preserve"><value>Berjalan sebagai SYSTEM, akun dengan hak terbanyak di PC ini.</value></data>
+  <data name="TaskFactHighest" xml:space="preserve"><value>Berjalan dengan hak administrator dan tanpa permintaan konfirmasi.</value></data>
+  <data name="TaskFactPolicy" xml:space="preserve"><value>Memulai PowerShell dan menyuruhnya mengabaikan kebijakan eksekusi skrip.</value></data>
+  <data name="TaskFactEncoded" xml:space="preserve"><value>Perintah PowerShell dikodekan, sehingga teksnya tidak dapat dibaca di sini.</value></data>
+  <data name="TaskFactWindow" xml:space="preserve"><value>Berjalan di jendela tersembunyi.</value></data>
+  <data name="TaskFactFolder" xml:space="preserve"><value>Memakai file di folder yang sering kali dapat ditulisi program tanpa hak administrator: {0}</value></data>
+  <data name="TaskFactHidden" xml:space="preserve"><value>Ditandai tersembunyi: Penjadwal Tugas hanya menampilkannya jika “Tampilkan Tugas Tersembunyi” aktif.</value></data>
+  <data name="StartupDeleteTaskConfirm" xml:space="preserve"><value>Hapus tugas terjadwal “{0}”? Definisi lengkapnya disimpan dulu dan dapat dipulihkan dari Entri yang dihapus. Program atau skrip yang dijalankannya tetap ada di disk. Jika ragu, nonaktifkan saja.</value></data>
+  <data name="StartupDeleteTaskPassword" xml:space="preserve"><value>Tugas ini disimpan dengan kata sandi akun. Windows tidak mengekspornya, sehingga TweakHub tidak dapat memulihkan tugas ini setelah dihapus. Menonaktifkannya adalah pilihan aman.</value></data>
   <data name="StartupCategoryServices" xml:space="preserve">
     <value>Layanan</value>
   </data>

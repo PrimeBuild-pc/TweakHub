@@ -869,6 +869,18 @@ Cấu hình hiện tại được lưu ở lần đầu để bạn khôi phục
   <data name="StartupCategoryTasks" xml:space="preserve">
     <value>Tác vụ theo lịch</value>
   </data>
+  <data name="StartupCategoryElevatedTasks" xml:space="preserve"><value>Tác vụ có quyền quản trị viên</value></data>
+  <data name="ColumnTaskAuthor" xml:space="preserve"><value>Tác giả (theo khai báo)</value></data>
+  <data name="TaskFactsIntro" xml:space="preserve"><value>Tác vụ này làm gì. Đây là các sự kiện, không phải phán quyết: chương trình bình thường cũng làm như vậy, nên hãy kiểm tra tác giả và lệnh trước khi quyết định.</value></data>
+  <data name="TaskFactSystem" xml:space="preserve"><value>Chạy dưới tài khoản SYSTEM, tài khoản có nhiều quyền nhất trên PC này.</value></data>
+  <data name="TaskFactHighest" xml:space="preserve"><value>Chạy với quyền quản trị viên và không hỏi xác nhận.</value></data>
+  <data name="TaskFactPolicy" xml:space="preserve"><value>Khởi chạy PowerShell và yêu cầu nó bỏ qua chính sách thực thi tập lệnh.</value></data>
+  <data name="TaskFactEncoded" xml:space="preserve"><value>Lệnh PowerShell đã được mã hóa nên không đọc được nội dung tại đây.</value></data>
+  <data name="TaskFactWindow" xml:space="preserve"><value>Chạy trong cửa sổ ẩn.</value></data>
+  <data name="TaskFactFolder" xml:space="preserve"><value>Dùng một tệp trong thư mục mà chương trình không có quyền quản trị viên thường ghi được: {0}</value></data>
+  <data name="TaskFactHidden" xml:space="preserve"><value>Được đánh dấu là ẩn: Trình lập lịch tác vụ chỉ liệt kê khi bật “Hiện tác vụ ẩn”.</value></data>
+  <data name="StartupDeleteTaskConfirm" xml:space="preserve"><value>Xóa tác vụ theo lịch “{0}”? Định nghĩa đầy đủ được lưu trước và có thể khôi phục từ Mục đã xóa. Chương trình hoặc tập lệnh mà nó khởi chạy vẫn còn trên đĩa. Nếu không chắc, hãy tắt tác vụ thay vì xóa.</value></data>
+  <data name="StartupDeleteTaskPassword" xml:space="preserve"><value>Tác vụ này được lưu kèm mật khẩu tài khoản. Windows không xuất mật khẩu, nên TweakHub không thể khôi phục tác vụ sau khi xóa. Tắt tác vụ là lựa chọn an toàn.</value></data>
   <data name="StartupCategoryServices" xml:space="preserve">
     <value>Dịch vụ</value>
   </data>

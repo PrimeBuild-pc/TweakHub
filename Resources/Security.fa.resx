@@ -869,6 +869,18 @@ DNS جدید: {1}
   <data name="StartupCategoryTasks" xml:space="preserve">
     <value>وظایف زمان‌بندی‌شده</value>
   </data>
+  <data name="StartupCategoryElevatedTasks" xml:space="preserve"><value>وظایف با دسترسی مدیر</value></data>
+  <data name="ColumnTaskAuthor" xml:space="preserve"><value>نویسنده (طبق اعلام)</value></data>
+  <data name="TaskFactsIntro" xml:space="preserve"><value>کاری که این وظیفه انجام می‌دهد. این‌ها واقعیت‌اند، نه حکم: برنامه‌های عادی هم همین کار را می‌کنند، پس پیش از تصمیم‌گیری نویسنده و فرمان را بررسی کنید.</value></data>
+  <data name="TaskFactSystem" xml:space="preserve"><value>با حساب SYSTEM اجرا می‌شود، حسابی با بیشترین دسترسی روی این رایانه.</value></data>
+  <data name="TaskFactHighest" xml:space="preserve"><value>با دسترسی مدیر و بدون درخواست تأیید اجرا می‌شود.</value></data>
+  <data name="TaskFactPolicy" xml:space="preserve"><value>PowerShell را اجرا می‌کند و به آن می‌گوید سیاست اجرای اسکریپت را نادیده بگیرد.</value></data>
+  <data name="TaskFactEncoded" xml:space="preserve"><value>فرمان PowerShell رمزگذاری شده است، بنابراین متن آن اینجا خوانده نمی‌شود.</value></data>
+  <data name="TaskFactWindow" xml:space="preserve"><value>در پنجره‌ای پنهان اجرا می‌شود.</value></data>
+  <data name="TaskFactFolder" xml:space="preserve"><value>از فایلی در پوشه‌ای استفاده می‌کند که برنامه‌های بدون دسترسی مدیر اغلب می‌توانند در آن بنویسند: {0}</value></data>
+  <data name="TaskFactHidden" xml:space="preserve"><value>به‌عنوان پنهان علامت خورده است: «زمان‌بندی وظایف» آن را فقط وقتی «نمایش وظایف پنهان» روشن باشد فهرست می‌کند.</value></data>
+  <data name="StartupDeleteTaskConfirm" xml:space="preserve"><value>وظیفه زمان‌بندی‌شده «{0}» حذف شود؟ ابتدا تعریف کامل آن ذخیره می‌شود و می‌توان آن را از «ورودی‌های حذف‌شده» بازیابی کرد. برنامه یا اسکریپتی که اجرا می‌کند روی دیسک می‌ماند. اگر مطمئن نیستید، به‌جای حذف غیرفعالش کنید.</value></data>
+  <data name="StartupDeleteTaskPassword" xml:space="preserve"><value>این وظیفه با گذرواژه یک حساب ذخیره شده است. Windows آن را صادر نمی‌کند، بنابراین TweakHub پس از حذف نمی‌تواند وظیفه را بازیابی کند. غیرفعال کردن آن انتخاب امن است.</value></data>
   <data name="StartupCategoryServices" xml:space="preserve">
     <value>سرویس‌ها</value>
   </data>

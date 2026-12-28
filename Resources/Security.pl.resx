@@ -869,6 +869,18 @@ Bieżąca konfiguracja jest zapisywana za pierwszym razem, więc możesz ją prz
   <data name="StartupCategoryTasks" xml:space="preserve">
     <value>Zadania zaplanowane</value>
   </data>
+  <data name="StartupCategoryElevatedTasks" xml:space="preserve"><value>Zadania z uprawnieniami administratora</value></data>
+  <data name="ColumnTaskAuthor" xml:space="preserve"><value>Autor (zadeklarowany)</value></data>
+  <data name="TaskFactsIntro" xml:space="preserve"><value>Co robi to zadanie. To fakty, nie werdykt: zwykłe programy robią to samo, więc przed podjęciem decyzji sprawdź autora i polecenie.</value></data>
+  <data name="TaskFactSystem" xml:space="preserve"><value>Działa jako SYSTEM, konto z największymi uprawnieniami na tym komputerze.</value></data>
+  <data name="TaskFactHighest" xml:space="preserve"><value>Działa z uprawnieniami administratora i bez monitu o potwierdzenie.</value></data>
+  <data name="TaskFactPolicy" xml:space="preserve"><value>Uruchamia PowerShell i każe mu zignorować zasady wykonywania skryptów.</value></data>
+  <data name="TaskFactEncoded" xml:space="preserve"><value>Polecenie PowerShell jest zakodowane, więc nie można tu odczytać jego treści.</value></data>
+  <data name="TaskFactWindow" xml:space="preserve"><value>Działa w ukrytym oknie.</value></data>
+  <data name="TaskFactFolder" xml:space="preserve"><value>Używa pliku w folderze, w którym często mogą zapisywać programy bez uprawnień administratora: {0}</value></data>
+  <data name="TaskFactHidden" xml:space="preserve"><value>Oznaczone jako ukryte: Harmonogram zadań pokazuje je tylko po włączeniu opcji „Pokaż ukryte zadania”.</value></data>
+  <data name="StartupDeleteTaskConfirm" xml:space="preserve"><value>Usunąć zaplanowane zadanie „{0}”? Najpierw zapisywana jest jego pełna definicja, którą można przywrócić w sekcji Usunięte wpisy. Program lub skrypt, który uruchamia, pozostaje na dysku. Jeśli nie masz pewności, lepiej je wyłącz.</value></data>
+  <data name="StartupDeleteTaskPassword" xml:space="preserve"><value>To zadanie zapisano z hasłem konta. Windows go nie eksportuje, więc TweakHub nie przywróci zadania po usunięciu. Bezpiecznym wyborem jest wyłączenie.</value></data>
   <data name="StartupCategoryServices" xml:space="preserve">
     <value>Usługi</value>
   </data>

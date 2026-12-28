@@ -869,6 +869,18 @@ DNS الجديد: {1}
   <data name="StartupCategoryTasks" xml:space="preserve">
     <value>المهام المجدولة</value>
   </data>
+  <data name="StartupCategoryElevatedTasks" xml:space="preserve"><value>مهام بصلاحيات المسؤول</value></data>
+  <data name="ColumnTaskAuthor" xml:space="preserve"><value>الكاتب (حسب المصرَّح به)</value></data>
+  <data name="TaskFactsIntro" xml:space="preserve"><value>ما تفعله هذه المهمة. هذه حقائق وليست حكمًا: تفعل البرامج العادية الشيء نفسه، لذا تحقق من الكاتب والأمر قبل أن تقرر.</value></data>
+  <data name="TaskFactSystem" xml:space="preserve"><value>تعمل باسم SYSTEM، وهو الحساب صاحب أكبر الصلاحيات على هذا الكمبيوتر.</value></data>
+  <data name="TaskFactHighest" xml:space="preserve"><value>تعمل بصلاحيات المسؤول ودون مطالبة بالتأكيد.</value></data>
+  <data name="TaskFactPolicy" xml:space="preserve"><value>تشغّل PowerShell وتطلب منه تجاهل سياسة تنفيذ البرامج النصية.</value></data>
+  <data name="TaskFactEncoded" xml:space="preserve"><value>أمر PowerShell مشفّر، لذا لا يمكن قراءة نصه هنا.</value></data>
+  <data name="TaskFactWindow" xml:space="preserve"><value>تعمل في نافذة مخفية.</value></data>
+  <data name="TaskFactFolder" xml:space="preserve"><value>تستخدم ملفًا في مجلد يمكن للبرامج التي لا تملك صلاحيات المسؤول الكتابة فيه غالبًا: {0}</value></data>
+  <data name="TaskFactHidden" xml:space="preserve"><value>معلَّمة بأنها مخفية: لا تعرضها «جدولة المهام» إلا عند تشغيل «إظهار المهام المخفية».</value></data>
+  <data name="StartupDeleteTaskConfirm" xml:space="preserve"><value>هل تريد حذف المهمة المجدولة «{0}»؟ يُحفظ تعريفها الكامل أولًا ويمكن استعادته من «العناصر المحذوفة». يبقى البرنامج أو البرنامج النصي الذي تشغّله على القرص. إذا لم تكن متأكدًا، فعطّلها بدلًا من ذلك.</value></data>
+  <data name="StartupDeleteTaskPassword" xml:space="preserve"><value>حُفظت هذه المهمة بكلمة مرور حساب. لا يصدّرها Windows، لذا لا يستطيع TweakHub استعادة المهمة بعد حذفها. تعطيلها هو الخيار الآمن.</value></data>
   <data name="StartupCategoryServices" xml:space="preserve">
     <value>الخدمات</value>
   </data>

@@ -869,6 +869,18 @@ Die aktuelle Konfiguration wird beim ersten Mal gespeichert, damit Sie sie wiede
   <data name="StartupCategoryTasks" xml:space="preserve">
     <value>Geplante Aufgaben</value>
   </data>
+  <data name="StartupCategoryElevatedTasks" xml:space="preserve"><value>Aufgaben mit Administratorrechten</value></data>
+  <data name="ColumnTaskAuthor" xml:space="preserve"><value>Autor (laut Angabe)</value></data>
+  <data name="TaskFactsIntro" xml:space="preserve"><value>Das macht diese Aufgabe. Dies sind Fakten, kein Urteil: Normale Programme tun dasselbe, prüfen Sie daher Autor und Befehl, bevor Sie entscheiden.</value></data>
+  <data name="TaskFactSystem" xml:space="preserve"><value>Wird als SYSTEM ausgeführt, dem Konto mit den meisten Rechten auf diesem PC.</value></data>
+  <data name="TaskFactHighest" xml:space="preserve"><value>Wird mit Administratorrechten und ohne Bestätigungsaufforderung ausgeführt.</value></data>
+  <data name="TaskFactPolicy" xml:space="preserve"><value>Startet PowerShell und weist es an, die Skriptausführungsrichtlinie zu ignorieren.</value></data>
+  <data name="TaskFactEncoded" xml:space="preserve"><value>Der PowerShell-Befehl ist codiert, daher kann sein Text hier nicht gelesen werden.</value></data>
+  <data name="TaskFactWindow" xml:space="preserve"><value>Wird in einem ausgeblendeten Fenster ausgeführt.</value></data>
+  <data name="TaskFactFolder" xml:space="preserve"><value>Verwendet eine Datei in einem Ordner, in den Programme ohne Administratorrechte oft schreiben können: {0}</value></data>
+  <data name="TaskFactHidden" xml:space="preserve"><value>Als ausgeblendet markiert: Die Aufgabenplanung zeigt sie nur an, wenn „Ausgeblendete Aufgaben einblenden“ aktiviert ist.</value></data>
+  <data name="StartupDeleteTaskConfirm" xml:space="preserve"><value>Die geplante Aufgabe „{0}“ löschen? Zuerst wird ihre vollständige Definition gespeichert, die unter „Gelöschte Einträge“ wiederhergestellt werden kann. Das Programm oder Skript, das sie startet, bleibt auf dem Datenträger. Wenn Sie unsicher sind, deaktivieren Sie sie stattdessen.</value></data>
+  <data name="StartupDeleteTaskPassword" xml:space="preserve"><value>Diese Aufgabe wurde mit einem Kontokennwort gespeichert. Windows exportiert es nicht, daher kann TweakHub die Aufgabe nach dem Löschen nicht wiederherstellen. Deaktivieren ist die sichere Wahl.</value></data>
   <data name="StartupCategoryServices" xml:space="preserve">
     <value>Dienste</value>
   </data>

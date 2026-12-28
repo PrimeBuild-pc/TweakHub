@@ -869,6 +869,18 @@ TweakHub は次のコマンドを管理者として実行します:
   <data name="StartupCategoryTasks" xml:space="preserve">
     <value>タスク</value>
   </data>
+  <data name="StartupCategoryElevatedTasks" xml:space="preserve"><value>管理者権限を持つタスク</value></data>
+  <data name="ColumnTaskAuthor" xml:space="preserve"><value>作成者 (申告値)</value></data>
+  <data name="TaskFactsIntro" xml:space="preserve"><value>このタスクの動作です。これは事実であって判定ではありません。通常のプログラムも同じことをするため、判断する前に作成者とコマンドを確認してください。</value></data>
+  <data name="TaskFactSystem" xml:space="preserve"><value>この PC で最も強い権限を持つアカウント SYSTEM として実行されます。</value></data>
+  <data name="TaskFactHighest" xml:space="preserve"><value>管理者権限で、確認画面なしに実行されます。</value></data>
+  <data name="TaskFactPolicy" xml:space="preserve"><value>PowerShell を起動し、スクリプト実行ポリシーを無視するよう指示します。</value></data>
+  <data name="TaskFactEncoded" xml:space="preserve"><value>PowerShell コマンドはエンコードされているため、ここでは内容を読めません。</value></data>
+  <data name="TaskFactWindow" xml:space="preserve"><value>非表示のウィンドウで実行されます。</value></data>
+  <data name="TaskFactFolder" xml:space="preserve"><value>管理者権限のないプログラムでも書き込めることが多いフォルダーのファイルを使用します: {0}</value></data>
+  <data name="TaskFactHidden" xml:space="preserve"><value>非表示に設定されています。タスク スケジューラでは「非表示のタスクの表示」がオンの場合にのみ一覧に表示されます。</value></data>
+  <data name="StartupDeleteTaskConfirm" xml:space="preserve"><value>スケジュール タスク「{0}」を削除しますか？先に完全な定義が保存され、「削除した項目」から復元できます。タスクが起動するプログラムやスクリプトはディスクに残ります。不明な場合は、代わりに無効にしてください。</value></data>
+  <data name="StartupDeleteTaskPassword" xml:space="preserve"><value>このタスクはアカウントのパスワードを使って保存されています。Windows はパスワードをエクスポートしないため、削除すると TweakHub では復元できません。無効にするのが安全です。</value></data>
   <data name="StartupCategoryServices" xml:space="preserve">
     <value>サービス</value>
   </data>

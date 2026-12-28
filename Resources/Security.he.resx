@@ -869,6 +869,18 @@ DNS חדש: {1}
   <data name="StartupCategoryTasks" xml:space="preserve">
     <value>משימות מתוזמנות</value>
   </data>
+  <data name="StartupCategoryElevatedTasks" xml:space="preserve"><value>משימות עם הרשאות מנהל</value></data>
+  <data name="ColumnTaskAuthor" xml:space="preserve"><value>מחבר (כפי שהוצהר)</value></data>
+  <data name="TaskFactsIntro" xml:space="preserve"><value>מה המשימה הזו עושה. אלה עובדות ולא פסק דין: תוכניות רגילות עושות אותו דבר, לכן בדקו את המחבר ואת הפקודה לפני שתחליטו.</value></data>
+  <data name="TaskFactSystem" xml:space="preserve"><value>פועלת כ-SYSTEM, החשבון עם ההרשאות הרבות ביותר במחשב זה.</value></data>
+  <data name="TaskFactHighest" xml:space="preserve"><value>פועלת עם הרשאות מנהל וללא בקשת אישור.</value></data>
+  <data name="TaskFactPolicy" xml:space="preserve"><value>מפעילה את PowerShell ומורה לו להתעלם ממדיניות הפעלת הסקריפטים.</value></data>
+  <data name="TaskFactEncoded" xml:space="preserve"><value>פקודת PowerShell מקודדת, ולכן לא ניתן לקרוא כאן את הטקסט שלה.</value></data>
+  <data name="TaskFactWindow" xml:space="preserve"><value>פועלת בחלון מוסתר.</value></data>
+  <data name="TaskFactFolder" xml:space="preserve"><value>משתמשת בקובץ בתיקייה שלעתים קרובות גם תוכניות ללא הרשאות מנהל יכולות לכתוב אליה: {0}</value></data>
+  <data name="TaskFactHidden" xml:space="preserve"><value>מסומנת כמוסתרת: מתזמן המשימות מציג אותה רק כאשר «הצג משימות מוסתרות» מופעל.</value></data>
+  <data name="StartupDeleteTaskConfirm" xml:space="preserve"><value>למחוק את המשימה המתוזמנת «{0}»? תחילה נשמרת ההגדרה המלאה שלה, וניתן לשחזר אותה מ«פריטים שנמחקו». התוכנית או הסקריפט שהיא מפעילה נשארים בדיסק. אם אינכם בטוחים, השביתו אותה במקום זאת.</value></data>
+  <data name="StartupDeleteTaskPassword" xml:space="preserve"><value>משימה זו נשמרה עם סיסמת חשבון. Windows אינו מייצא אותה, ולכן TweakHub לא יוכל לשחזר את המשימה לאחר מחיקתה. השבתה היא הבחירה הבטוחה.</value></data>
   <data name="StartupCategoryServices" xml:space="preserve">
     <value>שירותים</value>
   </data>
