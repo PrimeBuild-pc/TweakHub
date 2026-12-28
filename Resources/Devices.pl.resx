@@ -654,6 +654,9 @@ Jeśli kontynuujesz i plik nadal ma tę sumę kontrolną, po potwierdzeniu monit
   <data name="LinkOkChipset" xml:space="preserve">
     <value>Wykorzystuje wszystkie linie i działa z pełną prędkością. Połączenie przebiega przez chipset, którego łącze z procesorem jest współdzielone z urządzeniami USB, SATA i innymi podłączonymi do chipsetu.</value>
   </data>
+  <data name="LinkLaptopLanes" xml:space="preserve">
+    <value>Działa z x{0} z x{1}. W laptopie to producent decyduje, ile linii ma złącze tej karty: nie ma nic do zmiany.</value>
+  </data>
   <data name="LinkLanesMissing" xml:space="preserve">
     <value>Łącze pracuje w trybie x{0}, zamiast x{1}. Przyczyną może być węższe gniazdo albo współdzielenie linii z pobliskim gniazdem M.2 lub PCIe. Sprawdź tabelę podziału linii w instrukcji płyty głównej lub przełóż urządzenie do gniazda o pełnej szerokości.</value>
   </data>
