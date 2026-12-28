@@ -323,7 +323,7 @@ public sealed class SystemTriageService
                 [pscustomobject]@{ Kind = 'Task'; Name = [string]$task.Name; Command = $command; Image = $image; Location = $location
                     Enabled = [bool]$task.Enabled; Triggers = @(foreach ($trigger in $definition.Triggers) { [int]$trigger.Type }); User = $user
                     Author = $author; System = IsSystem ([string]$definition.Principal.UserId); Highest = $definition.Principal.RunLevel -eq 1
-                    Hidden = [bool]$definition.Settings.Hidden; Password = $definition.Principal.LogonType -eq 1; Several = $actions.Count -gt 1; Files = $files
+                    Hidden = [bool]$definition.Settings.Hidden; Password = $definition.Principal.LogonType -in 1, 6; Several = $actions.Count -gt 1; Files = $files
                     TaskUserSid = [string]$identity.Sid; TaskDefinition = [string]$identity.Definition
                     LastRun = RunTime $task.LastRunTime; NextRun = RunTime $task.NextRunTime }
             } catch { } }
