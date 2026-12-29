@@ -49,6 +49,7 @@ A question is skipped only when **Undo puts back exactly what was there a moment
 
 - **Create Restore Point** only adds something. The explanation is now the button's tooltip.
 - **"Done" messages** after applying or restoring a custom registry tweak and after creating, editing or deleting a user script: the row or list already shows the result. Errors still appear.
+- **Install** of a winget tool: the button is the request, and Uninstall removes it. A driver tool still asks whether to open it afterwards.
 - **Restore selected tweak** in the history window is itself an undo and still checks for conflicts first.
 - **Playbooks:** the restore-point question is a checkbox in the review, on by default when several steps run. The message saying that it was created is gone. If it cannot be created, TweakHub still asks before going on.
 
