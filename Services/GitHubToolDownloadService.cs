@@ -19,6 +19,7 @@ internal sealed class GitHubToolDownloadService(HttpClient client, Func<string> 
     private static readonly ReleaseSource TestMemory = new("jlpetz/Test-Memory-R", null);
     private static readonly ReleaseSource Stuttometer = new("xdr0p/stuttometer", "stuttometer_gui.exe");
     private static readonly ReleaseSource MemtestVulkan = new("GpuZelenograd/memtest_vulkan", "memtest_vulkan-{tag}.exe");
+    private static readonly ReleaseSource HpChargeLimit = new("kralonur/hp-charge-limit-rs", "hp-charge-limit-desktop-{tag}-x86_64-setup.exe");
 
     internal static GitHubToolDownloadService Instance { get; } =
         new(new HttpClient(new HttpClientHandler { AllowAutoRedirect = false })
@@ -54,6 +55,7 @@ internal sealed class GitHubToolDownloadService(HttpClient client, Func<string> 
         if (tool.DownloadUrl == TestMemory.LatestRelease.AbsoluteUri) return TestMemory;
         if (tool.DownloadUrl == Stuttometer.LatestRelease.AbsoluteUri) return Stuttometer;
         if (tool.DownloadUrl == MemtestVulkan.LatestRelease.AbsoluteUri) return MemtestVulkan;
+        if (tool.DownloadUrl == HpChargeLimit.LatestRelease.AbsoluteUri) return HpChargeLimit;
         return null;
     }
 
