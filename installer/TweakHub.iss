@@ -120,6 +120,10 @@ Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: de
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchApp}"; Flags: nowait postinstall skipifsilent
 
+[UninstallRun]
+; Removes the HP charge limit task and lets the battery charge normally again. Same argument as App.UninstallCleanupArgument.
+Filename: "{app}\{#MyAppExeName}"; Parameters: "--uninstall-cleanup"; Flags: runhidden waituntilterminated; RunOnceId: "Cleanup"
+
 [UninstallDelete]
 Type: filesandordirs; Name: "{app}\Apps"
 Type: files; Name: "{win}\Temp\TweakHub-Installed-????????????????????????????????.ps1"
@@ -156,13 +160,42 @@ begin
   end;
 end;
 
+// Battery reminders, one task per account. They would start a TweakHub that is no longer there.
+procedure RemoveReminderTasks();
+var
+  Service, Folder, Tasks: Variant;
+  Name: String;
+  I: Integer;
+begin
+  try
+    Service := CreateOleObject('Schedule.Service');
+    Service.Connect();
+    Folder := Service.GetFolder('\TweakHub');
+    Tasks := Folder.GetTasks(1);
+    for I := Tasks.Count downto 1 do
+    begin
+      Name := Tasks.Item(I).Name;
+      if Pos('BatteryReminder-', Name) = 1 then
+        Folder.DeleteTask(Name, 0);
+    end;
+    if (Folder.GetTasks(1).Count = 0) and (Folder.GetFolders(0).Count = 0) then
+      Service.GetFolder('\').DeleteFolder('TweakHub', 0);
+  except
+    Log('Reminder tasks not removed: ' + GetExceptionMessage);
+  end;
+end;
+
 // [UninstallDelete] expands {userappdata} and {localappdata} at install time, so it would clean the account
 // that installed TweakHub. Expanding them here cleans the account that runs the uninstaller instead.
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 var
   Local: String;
 begin
-  if CurUninstallStep = usUninstall then RemoveLaunchTasks();
+  if CurUninstallStep = usUninstall then
+  begin
+    RemoveLaunchTasks();
+    RemoveReminderTasks();
+  end;
   if CurUninstallStep <> usPostUninstall then Exit;
   DelTree(ExpandConstant('{userappdata}\TweakHub'), True, True, True);
   Local := ExpandConstant('{localappdata}\TweakHub');
