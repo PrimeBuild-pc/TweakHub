@@ -57,6 +57,10 @@ public static unsafe class PowerPlanService
     [return: MarshalAs(UnmanagedType.U1)]
     private static extern bool GetPwrCapabilities([Out] byte[] capabilities);
 
+    /// <summary>What to write after an edit: the side the user left alone keeps the value it has now, not the one read when the page opened.</summary>
+    internal static (uint Ac, uint Dc) KeepUnedited((uint Ac, uint Dc) original, (uint Ac, uint Dc) edited, (uint Ac, uint Dc)? now) =>
+        now is { } current ? (edited.Ac == original.Ac ? current.Ac : edited.Ac, edited.Dc == original.Dc ? current.Dc : edited.Dc) : edited;
+
     /// <summary>Charge level and charger state; null without a battery or when Windows does not know the level.</summary>
     public static (int Percent, bool PluggedIn)? ReadBattery() =>
         GetSystemPowerStatus(out var status) && status.BatteryFlag is not (128 or 255) && status.BatteryLifePercent <= 100

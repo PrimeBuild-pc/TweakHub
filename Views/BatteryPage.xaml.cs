@@ -46,7 +46,11 @@ public partial class BatteryPage : System.Windows.Controls.Page
             RefreshLive();
             _live.Start();
             RefreshSavers();
-            if (_loaded) return;
+            if (_loaded)
+            {
+                ShowFindings(); // Other sections change the settings the advice is about.
+                return;
+            }
             _loaded = true;
             LoadReminder();
             ReportStatus.Text = L.Get("Battery:Reading");
@@ -227,7 +231,9 @@ public partial class BatteryPage : System.Windows.Controls.Page
         if (state is not null) ShowLimit(state);
         else
         {
-            ShowLimit(_limit!);
+            // A failed change can still have removed the previous limit.
+            var current = await ChargeLimitService.Instance.ReadAsync();
+            ShowLimit(current.Status == ChargeLimitStatus.Supported ? current : _limit!);
             await AppDialog.ShowErrorAsync(Window.GetWindow(this), L.Get("Battery:LimitTitle"), error ?? string.Empty);
         }
         ShowFindings();
@@ -240,7 +246,7 @@ public partial class BatteryPage : System.Windows.Controls.Page
         var service = BatteryReminderService.Instance;
         var settings = service.Read();
         // The notification texts live in the task: write it again after an update or a change of language.
-        if (service.IsOutdated(settings)) service.Apply(settings);
+        if (service.IsOutdated(settings) && service.Apply(settings) is not null) settings = service.Read();
         ShowReminder(settings);
     }
 

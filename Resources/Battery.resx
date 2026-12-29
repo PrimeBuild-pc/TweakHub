@@ -130,5 +130,5 @@
   <data name="ColumnPluggedIn" xml:space="preserve"><value>Plugged in</value></data>
   <data name="ReportFooter" xml:space="preserve"><value>Created by TweakHub from Windows battery data. Capacity is estimated by the battery's own electronics and can vary by a few points.</value></data>
   <data name="ModeHpHealth" xml:space="preserve"><value>HP health mode (about 80%, not enforced on every model)</value></data>
-  <data name="LimitHpNote" xml:space="preserve"><value>A Windows task pauses charging at the limit and resumes it below, even without TweakHub. While the PC is asleep or off, the limit may not hold.</value></data>
+  <data name="LimitHpNote" xml:space="preserve"><value>A Windows task pauses charging at the limit and resumes it below, even without TweakHub. The PC stays awake until the limit is reached; the screen can turn off. If you close the lid or choose Sleep before that, charging pauses at the current level and continues after the PC wakes up. The limit may not hold while the PC is off, or if you connect the charger while it is asleep.</value></data>
 </root>

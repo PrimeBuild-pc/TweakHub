@@ -21,9 +21,17 @@ public static class BatteryReportDocument
     {
         var html = BuildHtml(report, findings);
         if (FindBrowser() is { } browser && await PrintAsync(browser, html, pdfPath)) return pdfPath;
-        var fallback = Path.ChangeExtension(pdfPath, ".html");
+        var fallback = FallbackPath(pdfPath);
         await File.WriteAllTextAsync(fallback, html, new UTF8Encoding(false));
         return fallback;
+    }
+
+    // The save dialog only asked about the PDF: a page with the same name may be something else.
+    internal static string FallbackPath(string pdfPath)
+    {
+        var path = Path.ChangeExtension(pdfPath, ".html");
+        for (var number = 2; File.Exists(path); number++) path = $"{Path.ChangeExtension(pdfPath, null)} ({number}).html";
+        return path;
     }
 
     internal static string? FindBrowser()
@@ -242,11 +250,12 @@ public static class BatteryReportDocument
         var (first, last) = (samples[0].Start, samples[^1].End);
         var span = Math.Max(1, (last - first).TotalHours);
         double X(DateTime date) => PlotLeft + PlotWidth * (date - first).TotalHours / span;
-        var points = string.Join('L', samples.Select(sample => $"{N(X(sample.Start))} {N(Y(sample.Level, 0, 100))}"));
+        var points = string.Join('L', samples.Select(sample => $"{N(X(sample.Start))} {N(Y(sample.Level, 0, 100))}")
+            .Append($"{N(X(last))} {N(Y(samples[^1].EndLevel, 0, 100))}"));
         var floor = N(Y(0, 0, 100));
         Reference(svg, Y(80, 0, 100), PercentLabel(80));
         Reference(svg, Y(30, 0, 100), PercentLabel(30));
-        svg.Append($"""<path fill="#257de0" fill-opacity=".1" d="M{N(X(first))} {floor}L{points}L{N(X(samples[^1].Start))} {floor}Z"/><path fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" d="M{points}"/>""");
+        svg.Append($"""<path fill="#257de0" fill-opacity=".1" d="M{N(X(first))} {floor}L{points}L{N(X(last))} {floor}Z"/><path fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" d="M{points}"/>""");
         TimeAxis(svg, first, last);
         return svg.Append("</svg>").ToString();
     }

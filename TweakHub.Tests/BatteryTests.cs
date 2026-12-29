@@ -87,6 +87,29 @@ public class BatteryTests
     }
 
     [Test]
+    public void DischargingFromFullCountsOnlyTheTimeNearTheTop()
+    {
+        // 100% to 50% in 30 hours on battery: the first tenth of it is at 95% or more.
+        var report = Parse(usage: Usage("2026-12-20T00:00:00", 50000) + Usage("2026-12-21T06:00:00", 25000))!;
+        Assert.That(report.TimeNearlyFull, Is.EqualTo(10).Within(0.01));
+    }
+
+    [Test]
+    public void LatestLevelIsPartOfTheReport()
+    {
+        var report = Parse(usage: Usage("2026-12-20T00:00:00", 25000) + Usage("2026-12-21T00:00:00", 2000))!;
+        Assert.That((report.Samples[^1].EndLevel, report.DeepDischarges), Is.EqualTo((4.0, 1)));
+    }
+
+    [Test]
+    public void HtmlFallbackNeverReplacesAnotherFile()
+    {
+        var pdf = Path.Combine(_folder, "laptop.pdf");
+        File.WriteAllText(Path.Combine(_folder, "laptop.html"), "mine");
+        Assert.That(BatteryReportDocument.FallbackPath(pdf), Is.EqualTo(Path.Combine(_folder, "laptop (2).html")));
+    }
+
+    [Test]
     public void FindingsAdviseALimitOnlyWhenNoneIsActive()
     {
         var report = Parse(usage: Usage("2026-12-20T00:00:00", 50000, 1) + Usage("2026-12-22T00:00:00", 50000, 1))!;
@@ -200,9 +223,200 @@ public class BatteryTests
             (80, true, false, true), (79, true, false, false), (79, true, true, true), (76, true, true, true), (75, true, true, false),
             (90, false, false, false), (90, false, true, true), (40, false, true, false), (100, true, false, true), (255, true, false, false), (255, true, true, true)
         ];
-        var result = await PowerShellService.Instance.ExecuteScriptAsync("$start=75;$stop=80;" + HpChargePause.WantFunction + "\n@("
-            + string.Join(",", cases.Select(item => $"(Want {item.Percent} ${item.PluggedIn} ${item.Paused})")) + ") -join ','");
-        Assert.That(result.Output.Trim(), Is.EqualTo(string.Join(",", cases.Select(item => item.Expected))), result.Error);
+        await AssertHpDecisions(cases.Select(item => ($"Want {item.Percent} ${item.PluggedIn} ${item.Paused} $false", item.Expected)));
+    }
+
+    private static async Task AssertHpDecisions(IEnumerable<(string Call, bool Expected)> cases)
+    {
+        var list = cases.ToList();
+        var result = await PowerShellService.Instance.ExecuteScriptAsync("$start=75;$stop=80;" + HpChargePause.WantFunction
+            + "\n@(" + string.Join(",", list.Select(item => $"({item.Call})")) + ") -join ','");
+        Assert.That(result.Output.Trim(), Is.EqualTo(string.Join(",", list.Select(item => item.Expected))), result.Error);
+    }
+
+    [Test]
+    public Task HpPausesAtAnyLevelForASleepThatStartedOnTheCharger() => AssertHpDecisions(
+    [
+        // Level, plugged in, paused, held for sleep.
+        ("Want 40 $true $false $true", true), ("Want 78 $true $true $true", true), ("Want 255 $true $false $true", true),
+        ("Want 40 $false $true $true", false), ("Want 78 $false $false $true", false)
+    ]);
+
+    // One turn of the task: level, charger, what happens first ("sleep", "wake", "forget" the pause, "error" from the firmware),
+    // then whether charging is paused and whether Windows is kept awake.
+    private static async Task AssertHpTurns(params (int Percent, bool PluggedIn, string Event, bool Paused, bool Awake)[] turns)
+    {
+        var script = "$start=75;$stop=80;" + HpChargePause.WantFunction + HpChargePause.TurnFunction + """
+            $global:fw = $false; $global:fail = $false; $sleep = $false; $out = @()
+            function Test-Pause { if ($global:fail) { throw 'firmware' }; $global:fw }
+            function Set-Pause($on) { $global:fw = [bool]$on }
+
+            """ + string.Join("\n", turns.Select(turn => $$"""
+            switch ('{{turn.Event}}') { 'sleep' { $sleep = $true } 'wake' { $sleep = $false } 'forget' { $global:fw = $false } }
+            $global:fail = '{{turn.Event}}' -like '*error'; if ('{{turn.Event}}' -eq 'wake error') { $sleep = $false }
+            $awake = Stay {{turn.Percent}} ${{turn.PluggedIn}} (${{turn.PluggedIn}} -and -not $global:fw) $sleep
+            $out += "$($global:fw)/$awake"
+            """)) + "\n$out -join ','";
+        var result = await PowerShellService.Instance.ExecuteScriptAsync(script);
+        Assert.That(result.Output.Trim(), Is.EqualTo(string.Join(",", turns.Select(turn => $"{turn.Paused}/{turn.Awake}"))), result.Error);
+    }
+
+    [Test]
+    public Task HpKeepsWindowsAwakeUntilTheLimitOrUntilTheChargerLeaves() => AssertHpTurns(
+        (40, true, "", false, true), (79, true, "", false, true), (80, true, "", true, false), (77, true, "", true, false),
+        (75, true, "", false, false), (76, true, "", false, true), (76, false, "", false, false), (255, true, "", false, false));
+
+    [TestCase(40)]
+    [TestCase(77)]
+    public Task HpPausesForASleepAndChargesOnAfterIt(int level) => AssertHpTurns(
+        (level, true, "", false, true), (level, true, "sleep", true, false), (level, true, "", true, false), (level, true, "wake", false, false), (level, true, "", false, true));
+
+    // Without the memory of the sleep, 77% would look like the ordinary pause between the two levels and last until 75%.
+    [Test]
+    public Task HpChargesOnAfterTheFirmwareFailedOnWaking() => AssertHpTurns(
+        (77, true, "", false, true), (77, true, "sleep", true, false), (77, true, "wake error", true, false), (77, true, "", false, false),
+        (60, true, "sleep", true, false), (60, true, "wake error", true, false), (60, true, "sleep", true, false));
+
+    [Test]
+    public Task HpStaysPausedAfterASleepThatBeganAtTheLimit() => AssertHpTurns(
+        (80, true, "", true, false), (79, true, "sleep", true, false), (78, true, "wake", true, false));
+
+    // The firmware is asked again: what it was told before may be forgotten.
+    [Test]
+    public Task HpPausesForASleepWhenTheFirmwareForgotTheLimit() => AssertHpTurns(
+        (80, true, "", true, false), (79, false, "", true, false), (78, false, "forget", false, false), (78, true, "sleep", true, false));
+
+    // Plugging in a sleeping PC must charge it, however empty it is.
+    [Test]
+    public Task HpChargesAPcThatIsPluggedInWhileAsleep() => AssertHpTurns(
+        (10, false, "sleep", false, false), (10, true, "", false, true), (10, true, "wake", false, true));
+
+    [Test]
+    public Task HpReleasesTheSleepPauseWhenTheChargerLeaves() => AssertHpTurns(
+        (50, true, "sleep", true, false), (50, false, "", false, false), (50, true, "", false, true));
+
+    // One failed call must not let the PC fall asleep half charged; a firmware that never answers must not keep it awake.
+    [Test]
+    public Task HpStaysAwakeThroughAFewFirmwareErrors() => AssertHpTurns(
+        (50, true, "", false, true), (50, true, "error", false, true), (51, true, "", false, true),
+        (51, true, "error", false, true), (51, true, "error", false, true), (51, true, "error", false, true), (51, true, "error", false, false));
+
+    [Test]
+    public Task HpDoesNotStayAwakeForAFirmwareThatNeverAnswers() => AssertHpTurns((50, true, "error", false, false), (50, true, "error", false, false));
+
+    // Stands in for the firmware and the task scheduler, so the real scripts run without touching this PC.
+    private const string FakeHp = """
+        $global:level = 5; $global:task = $null; $global:log = @(); $global:refuse = ''; $global:state = 4
+        function New-CimInstance { param($Namespace, $ClassName, [switch]$ClientOnly, $Property) [pscustomobject]$Property }
+        function Get-CimClass { [pscustomobject]@{} }
+        function Get-CimInstance { param($ClassName, $Namespace, $Filter)
+            if ($ClassName -eq 'HP_BIOSEnumeration') {
+                if ($global:refuse -eq 'read') { throw (New-Object UnauthorizedAccessException) }
+                return [pscustomobject]@{ IsReadOnly = 0; CurrentValue = 'Let HP Manage My Battery Health'; PossibleValues = @('Let HP Manage My Battery Health') }
+            }
+            if ($Filter -like 'ProcessId=*') { return [pscustomobject]@{ ParentProcessId = (Start-Process ping.exe '-n 3 127.0.0.1' -WindowStyle Hidden -PassThru).Id } }
+            if ($ClassName -in 'hpqBIntM', 'HP_BIOSSettingInterface') { [pscustomobject]@{} } }
+        function Invoke-CimMethod { param($InputObject, $MethodName, $Arguments)
+            if ($MethodName -eq 'SetBIOSSetting') { $global:log += 'bios'; return [pscustomobject]@{ Return = $(if ($global:refuse -eq 'bios') { 6 } else { 0 }) } }
+            if ($MethodName -eq 'hpqBIOSInt0') { $global:level = $Arguments.InData.hpqBData[1]; $global:log += "pause $($global:level)" }
+            [pscustomobject]@{ OutData = [pscustomobject]@{ rwReturnCode = 0; Data = [byte[]]($global:level, 0, 0, 0) } } }
+        function Start-Sleep { }
+        function New-FakeTask($xml) {
+            [pscustomobject]@{ Xml = $xml; State = $global:state } |
+                Add-Member -PassThru ScriptMethod Stop { $global:log += 'stop' } | Add-Member -PassThru ScriptMethod Run { $global:log += 'run' } }
+        function New-Object { param($TypeName, $ArgumentList, $ComObject)
+            if (-not $ComObject) { return Microsoft.PowerShell.Utility\New-Object $TypeName $ArgumentList }
+            $folder = [pscustomobject]@{} |
+                Add-Member -PassThru ScriptMethod GetTask { if ($global:task) { $global:task.State = $global:state; $global:task } else { throw 'no task' } } |
+                Add-Member -PassThru ScriptMethod DeleteTask { $global:task = $null; $global:log += 'delete' } |
+                Add-Member -PassThru ScriptMethod RegisterTask { $global:log += 'register'; $global:task = New-FakeTask $args[1]; $global:task }
+            [pscustomobject]@{} | Add-Member -PassThru ScriptMethod Connect { } | Add-Member -PassThru ScriptMethod GetFolder { $folder }.GetNewClosure() }
+
+        """;
+
+    private const string FakeResult = "\n\"task=$([bool]$global:task) level=$($global:level) log=$($global:log -join ',')\"";
+
+    private static async Task<string> RunFakeHp(string setup, string script)
+    {
+        var result = await PowerShellService.Instance.ExecuteScriptAsync(
+            FakeHp + setup + "\ntry {\n" + script + "\n} catch { \"failed: $_\" }" + FakeResult);
+        Assert.That(result.Success, Is.True, result.Error);
+        return result.Output.Trim();
+    }
+
+    private const string ExistingTask = "$global:task = New-FakeTask '$start=75;$stop=80;';";
+
+    [Test]
+    public async Task HpKeepsTheLimitWhenTheBiosRefusesTheNewMode() => Assert.That(
+        await RunFakeHp(ExistingTask + "$global:refuse='bios'", ChargeLimitService.BuildWriteScript(LaptopVendor.Hp, "Let HP Manage My Battery Health", null)),
+        Does.Contain("failed: HP BIOS: 6").And.Contain("task=True level=5"));
+
+    [Test]
+    public async Task HpInstallThatDoesNotStartLeavesNothingBehind() => Assert.That(
+        await RunFakeHp("$global:state = 3", HpChargePause.Install(75, 80)), Does.Contain("failed: ").And.Contain("task=False level=0"));
+
+    [Test]
+    public async Task HpInstallThatStartsKeepsTheTask() => Assert.That(
+        await RunFakeHp("", HpChargePause.Install(75, 80)), Does.Not.Contain("failed").And.Contain("task=True"));
+
+    // The task can be deleted in Task Scheduler or in TweakHub's Startup page while its pause is still active.
+    [Test]
+    public async Task HpRemoveResumesChargingEvenWithoutTheTask() => Assert.That(
+        await RunFakeHp("", HpChargePause.Remove), Does.Contain("task=False level=0").And.Not.Contain("failed"));
+
+    // The whole task script, C# included, until the console it belongs to ends.
+    [Test]
+    public async Task HpTaskRunsAndResumesChargingWhenItEnds() => Assert.That(
+        await RunFakeHp("$Error.Clear()", HpChargePause.BuildScript(75, 80) + ";\"errors=$($Error.Count) sleeping=$([Sleep]::Now)\""),
+        Does.Contain("errors=0 sleeping=False").And.Contain("level=0").And.Contain("pause 0").And.Not.Contain("failed"));
+
+    // Modern Standby does not tell session 0 that the PC sleeps; the Kernel-Power 566 event does. Sessions: 0 is on, 1 only the
+    // screen off, 2 asleep, 3 hibernated. 2 to 1 is a short activity, not a wake; neither is
+    // reason 5, the five seconds of screen when a charger is connected (201, 011 and 121 here, with 1 for reason 5).
+    [Test]
+    public async Task HpTaskKnowsFromTheEventLogThatModernStandbyBegins()
+    {
+        const string states = """
+            ;$seen = foreach ($step in "000", "010", "120", "210", "120", "230", "310", "120", "201", "011", "121", "201", "010", "120", "200", "020", "200") {
+                $null = [Sleep]::Changed.WaitOne(0)
+                $null = [Sleep]::Session("<EventData><Data Name='Reason'>$(if ($step[2] -eq '1') { 5 } else { 15 })</Data><Data Name='PreviousSessionType'>$($step[0])</Data><Data Name='NextSessionType'>$($step[1])</Data><Data Name='PowerStateAc'>true</Data></EventData>")
+                "$step=$([Sleep]::Now)$(if (-not [Sleep]::Changed.WaitOne(0)) { ' missed' })"
+            }
+            "seen=$seen"
+            """;
+        Assert.That(await RunFakeHp("", HpChargePause.BuildScript(75, 80) + states),
+            Does.Contain("seen=000=False 010=False 120=True 210=True 120=True 230=True 310=False 120=True 201=True 011=True 121=True 201=True 010=False 120=True 200=False 020=True 200=False"));
+    }
+
+    [TestCase(4, "Custom:75-80")]
+    [TestCase(1, "Let HP Manage My Battery Health", Description = "Disabled")]
+    [TestCase(3, "Let HP Manage My Battery Health", Description = "Not running")]
+    public async Task HpShowsTheLimitOnlyWhileItsTaskRuns(int state, string expected)
+    {
+        var output = await RunFakeHp(ExistingTask + $"$global:state = {state}", ChargeLimitService.BuildReadScript(LaptopVendor.Hp));
+        Assert.That(ChargeLimitService.Interpret(LaptopVendor.Hp, output.Split('\n')[0]).Current!.Id, Is.EqualTo(expected), output);
+    }
+
+    [Test]
+    public async Task HpShowsItsRunningLimitEvenWhenTheBiosReadIsDenied()
+    {
+        var output = await RunFakeHp(ExistingTask + "$global:refuse='read'", ChargeLimitService.BuildReadScript(LaptopVendor.Hp));
+        Assert.That(ChargeLimitService.Interpret(LaptopVendor.Hp, output.Split('\n')[0]).Current?.Id, Is.EqualTo("Custom:75-80"), output);
+    }
+
+    [Test]
+    public async Task HpAsksForAdministratorWhenOnlyTheBiosReadIsDenied()
+    {
+        var output = await RunFakeHp("$global:refuse='read'", ChargeLimitService.BuildReadScript(LaptopVendor.Hp));
+        Assert.That(ChargeLimitService.Interpret(LaptopVendor.Hp, output.Split('\n')[0]).Status, Is.EqualTo(ChargeLimitStatus.NeedsAdministrator), output);
+    }
+
+    [Test]
+    public async Task DeclinedAdministratorReadCanBeTriedAgain()
+    {
+        var service = new ChargeLimitService(_folder, LaptopVendor.Hp, (_, _) => Task.FromResult(new PowerShellResult { Success = false, Error = "declined" }));
+        Assert.That(((await service.ReadAsync(elevated: true)).Status, (await service.ReadAsync()).Status),
+            Is.EqualTo((ChargeLimitStatus.NeedsAdministrator, ChargeLimitStatus.Unsupported)));
     }
 
     [Test]
@@ -364,6 +578,18 @@ public class BatteryTests
         // A second instance reads the backup from disk, as after a restart.
         Assert.That(await plans.Service(_folder).RestoreAllAsync(), Is.EqualTo((1, 0)));
         Assert.That((plans.Values[key], service.HasAnyBackup), Is.EqualTo(((2u, 3u), false)));
+    }
+
+    // The plan editor stays open while the Battery page or a driver changes the other side of the same setting.
+    [Test]
+    public void EditingOneSideOfASettingKeepsTheOtherAsItIsNow()
+    {
+        Assert.Multiple(() =>
+        {
+            Assert.That(PowerPlanService.KeepUnedited(original: (2, 2), edited: (3, 2), now: (2, 0)), Is.EqualTo((3u, 0u)));
+            Assert.That(PowerPlanService.KeepUnedited(original: (2, 2), edited: (2, 1), now: (4, 2)), Is.EqualTo((4u, 1u)));
+            Assert.That(PowerPlanService.KeepUnedited(original: (2, 2), edited: (3, 2), now: null), Is.EqualTo((3u, 2u)));
+        });
     }
 
     [Test]

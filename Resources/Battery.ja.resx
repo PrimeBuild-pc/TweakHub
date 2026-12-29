@@ -130,5 +130,5 @@
   <data name="ColumnPluggedIn" xml:space="preserve"><value>電源接続</value></data>
   <data name="ReportFooter" xml:space="preserve"><value>Windows のバッテリーデータをもとに TweakHub が作成しました。容量はバッテリーの電子回路による推定値で、数ポイント変動することがあります。</value></data>
   <data name="ModeHpHealth" xml:space="preserve"><value>HP のバッテリー保護モード (約 80%、機種によっては適用されません)</value></data>
-  <data name="LimitHpNote" xml:space="preserve"><value>Windows のタスクが上限で充電を一時停止し、下がると再開します。TweakHub がなくても動作します。PC がスリープ中または電源オフのときは、上限が守られない場合があります。</value></data>
+  <data name="LimitHpNote" xml:space="preserve"><value>Windows のタスクが上限で充電を一時停止し、下がると再開します。TweakHub がなくても動作します。上限に達するまで PC はスリープしません。画面はオフになることがあります。その前にカバーを閉じるかスリープを選ぶと、充電は現在のレベルで一時停止し、PC の復帰後に続きます。PC の電源がオフのときや、スリープ中に充電器を接続したときは、上限が守られない場合があります。</value></data>
 </root>

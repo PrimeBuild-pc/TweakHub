@@ -24,7 +24,7 @@ public sealed record BatteryPeriod(DateTime Start, DateTime End, int DesignCapac
 }
 
 /// <summary>The charge level between two power events of the last days.</summary>
-public sealed record BatterySample(DateTime Start, DateTime End, bool PluggedIn, double Level);
+public sealed record BatterySample(DateTime Start, DateTime End, bool PluggedIn, double Level, double EndLevel);
 
 /// <summary>Windows settings that decide how long a laptop lasts away from the charger.</summary>
 public sealed record BatterySettings(bool HibernationOff, bool PowerThrottlingOff, bool HighMinimumCpu, bool UsbSuspendOff);
@@ -65,7 +65,14 @@ public sealed class BatteryReport
     public double? StandbyPercentPerHour => StandbyWatts is { } watts ? watts * 100_000 / FullCapacity : null;
 
     /// <summary>Share of the last days spent at 95% or more, where lithium cells age fastest.</summary>
-    public double? TimeNearlyFull => Share(sample => sample.Level >= 95);
+    public double? TimeNearlyFull => Share(sample => sample.PluggedIn && sample.Level >= 95 ? 1 : ShareAbove(95, sample.Level, sample.EndLevel));
+
+    // The level is only known at both ends, so it is taken to change evenly in between.
+    private static double ShareAbove(double limit, double start, double end)
+    {
+        var (low, high) = (Math.Min(start, end), Math.Max(start, end));
+        return low >= limit ? 1 : high <= limit ? 0 : (high - limit) / (high - low);
+    }
 
     public int DeepDischarges
     {
@@ -73,10 +80,10 @@ public sealed class BatteryReport
         {
             var count = 0;
             var low = false;
-            foreach (var sample in Samples)
+            foreach (var level in Samples.Select(sample => sample.Level).Concat(Samples.TakeLast(1).Select(sample => sample.EndLevel)))
             {
-                if (sample.Level < 10 && !low) count++;
-                low = sample.Level < 10;
+                if (level < 10 && !low) count++;
+                low = level < 10;
             }
             return count;
         }
@@ -84,10 +91,10 @@ public sealed class BatteryReport
 
     private static double? Average(long milliwattHours, double hours) => hours >= 1 && milliwattHours > 0 ? milliwattHours / 1000.0 / hours : null;
 
-    private double? Share(Func<BatterySample, bool> matches)
+    private double? Share(Func<BatterySample, double> part)
     {
         var total = Samples.Sum(sample => (sample.End - sample.Start).TotalHours);
-        return total < 24 ? null : 100 * Samples.Where(matches).Sum(sample => (sample.End - sample.Start).TotalHours) / total;
+        return total < 24 ? null : 100 * Samples.Sum(sample => part(sample) * (sample.End - sample.Start).TotalHours) / total;
     }
 
     /// <summary>When the capacity reaches 80% at the measured pace; null without enough history or a clear decline.</summary>
@@ -196,7 +203,7 @@ public sealed class BatteryReport
                 Charge: Int(Value(entry, "ChargeCapacity")), Full: Int(Value(entry, "FullChargeCapacity"))))
             .Where(entry => entry.Full > 0 && entry.Time > DateTime.MinValue).OrderBy(entry => entry.Time).ToList();
         var samples = usage.Zip(usage.Skip(1), (entry, next) =>
-                new BatterySample(entry.Time, next.Time, entry.Ac, Math.Clamp(100.0 * entry.Charge / entry.Full, 0, 100)))
+                new BatterySample(entry.Time, next.Time, entry.Ac, Math.Clamp(100.0 * entry.Charge / entry.Full, 0, 100), Math.Clamp(100.0 * next.Charge / next.Full, 0, 100)))
             .Where(sample => sample.End > sample.Start).ToList();
 
         var system = root.Element(ns + "SystemInformation");

@@ -130,5 +130,5 @@
   <data name="ColumnPluggedIn" xml:space="preserve"><value>接上電源</value></data>
   <data name="ReportFooter" xml:space="preserve"><value>由 TweakHub 根據 Windows 電池資料建立。容量由電池本身的電路估算，可能有幾個百分點的偏差。</value></data>
   <data name="ModeHpHealth" xml:space="preserve"><value>HP 電池保養模式（約 80%，並非所有機型都會執行）</value></data>
-  <data name="LimitHpNote" xml:space="preserve"><value>一個 Windows 工作會在達到上限時暫停充電，降到較低電量後恢復，即使沒有 TweakHub 也能運作。電腦睡眠或關機時，上限可能不起作用。</value></data>
+  <data name="LimitHpNote" xml:space="preserve"><value>一個 Windows 工作會在達到上限時暫停充電，降到較低電量後恢復，即使沒有 TweakHub 也能運作。達到上限之前電腦會保持喚醒，螢幕可以關閉。如果在此之前闔上螢幕或選擇睡眠，充電會在目前電量暫停，並在電腦喚醒後繼續。電腦關機時，或在睡眠期間接上充電器時，上限可能不起作用。</value></data>
 </root>

@@ -51,7 +51,9 @@ public sealed partial class BatteryReminderService
             dynamic folder;
             try { folder = scheduler.GetFolder(FolderPath); }
             catch (Exception ex) when (IsMissing(ex)) { folder = scheduler.GetFolder(@"\").CreateFolder(FolderPath); }
-            folder.RegisterTask(_name, BuildXml(settings), CreateOrUpdate, null, null, InteractiveToken).Run(null);
+            folder.RegisterTask(_name, BuildXml(settings), CreateOrUpdate, null, null, InteractiveToken,
+                // Made by an elevated TweakHub, the task would otherwise be out of reach for the same user without elevation.
+                $"D:P(A;;FA;;;SY)(A;;FA;;;BA)(A;;FA;;;{_user})").Run(null);
             return Parse(ReadXml() ?? string.Empty) == settings ? null : L.Get("Tweaks:TweakVerificationFailed");
         }
         catch (Exception ex) when (ex is COMException or UnauthorizedAccessException or IOException)
@@ -70,7 +72,9 @@ public sealed partial class BatteryReminderService
             folder.DeleteTask(_name, 0);
         }
         catch (Exception ex) when (IsMissing(ex)) { return; }
-        if (folder.GetTasks(1).Count == 0 && folder.GetFolders(0).Count == 0) scheduler.GetFolder(@"\").DeleteFolder(FolderPath, 0);
+        // The folder may belong to an administrator, or hold the reminder of another user this one cannot see.
+        try { if (folder.GetTasks(1).Count == 0 && folder.GetFolders(0).Count == 0) scheduler.GetFolder(@"\").DeleteFolder(FolderPath, 0); }
+        catch (Exception ex) when (ex is COMException or UnauthorizedAccessException or IOException) { Debug.WriteLine(ex); }
     }
 
     private string? ReadXml()

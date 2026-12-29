@@ -130,5 +130,5 @@
   <data name="ColumnPluggedIn" xml:space="preserve"><value>接通电源</value></data>
   <data name="ReportFooter" xml:space="preserve"><value>由 TweakHub 根据 Windows 电池数据生成。容量由电池自身的电路估算，可能有几个百分点的偏差。</value></data>
   <data name="ModeHpHealth" xml:space="preserve"><value>HP 电池保养模式（约 80%，并非所有机型都会执行）</value></data>
-  <data name="LimitHpNote" xml:space="preserve"><value>一个 Windows 任务会在达到上限时暂停充电，降到较低电量后恢复，即使没有 TweakHub 也能运行。电脑睡眠或关机时，上限可能不起作用。</value></data>
+  <data name="LimitHpNote" xml:space="preserve"><value>一个 Windows 任务会在达到上限时暂停充电，降到较低电量后恢复，即使没有 TweakHub 也能运行。达到上限之前电脑保持唤醒，屏幕可以关闭。如果在此之前合上盖子或选择睡眠，充电会在当前电量暂停，并在电脑唤醒后继续。电脑关机时，或在睡眠期间接上充电器时，上限可能不起作用。</value></data>
 </root>

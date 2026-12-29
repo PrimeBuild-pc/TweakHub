@@ -85,7 +85,8 @@ public sealed class ChargeLimitService
     {
         if (Vendor == LaptopVendor.Other) return Unsupported;
         var result = await _run(BuildReadScript(Vendor), elevated);
-        return result.Success ? Interpret(Vendor, result.Output) : Unsupported;
+        // Asked for administrator and refused: the check can be tried again.
+        return result.Success ? Interpret(Vendor, result.Output) : elevated ? Unsupported with { Status = ChargeLimitStatus.NeedsAdministrator } : Unsupported;
     }
 
     private ChargeLimitState Unsupported => new(Vendor, ChargeLimitStatus.Unsupported, [], null);
@@ -177,6 +178,8 @@ public sealed class ChargeLimitService
                     $r.modes = @($s.PossibleValues)
                 }
                 {{HpChargePause.Read}}
+                # Without the BIOS mode the wrong original would be saved, so a denied read is not skipped.
+                if (-not $r.current -and $failure -and ($failure.Exception.GetBaseException() -is [UnauthorizedAccessException] -or "$($failure.Exception.GetBaseException().NativeErrorCode)" -eq 'AccessDenied')) { throw $failure }
                 if (-not $r.modes -and -not $r.pause) { if ($failure) { throw $failure } else { throw 'missing' } }
                 if ($r.modes) { $r.password = [bool](Get-CimInstance -Namespace root/HP/InstrumentedBIOS -ClassName HP_BIOSPassword -Filter "Name='Setup Password'" | Where-Object { $_.IsSet }) }
                 """,
@@ -225,11 +228,13 @@ public sealed class ChargeLimitService
             case LaptopVendor.Hp when mode == "100":
                 return HpChargePause.Remove;
             case LaptopVendor.Hp:
-                return HpChargePause.Remove + "\n" + $$"""
+                // The BIOS first: when it refuses, the limit in use stays.
+                return $$"""
                     $i = Get-CimInstance -Namespace root/HP/InstrumentedBIOS -ClassName HP_BIOSSettingInterface
                     $code = (Invoke-CimMethod -InputObject $i -MethodName SetBIOSSetting -Arguments @{ Name = '{{HpSetting}}'; Value = {{PowerShellService.Literal(mode)}}; Password = '<utf-16/>' }).Return
                     if ($code -ne 0) { throw "HP BIOS: $code" }
-                    """;
+
+                    """ + HpChargePause.Remove;
             case LaptopVendor.Dell:
                 // 50 is the lowest start the BIOS accepts, so it never collides with the stop value while both change.
                 var values = new ChargeMode(mode).Window is { } window
