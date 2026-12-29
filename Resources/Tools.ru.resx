@@ -948,7 +948,7 @@
     <value>Бесплатная аварийная среда на базе Windows 11 с инструментами для диагностики, сброса паролей, работы с разделами, резервного копирования и восстановления данных. Запишите ISO на USB с помощью Rufus или Ventoy, предварительно проверив контрольную сумму. Открывает только официальный сайт.</value>
   </data>
   <data name="DescriptionSCSKiller" xml:space="preserve">
-    <value>Заранее компилирует шейдеры игр в кэш драйвера NVIDIA или AMD, чтобы уменьшить фризы из-за компиляции шейдеров. Обновление драйвера очищает кэш, поэтому после него повторите прогрев. GPL-3.0; официальные загрузки — только релизы на GitHub, которые и открываются.</value>
+    <value>Заранее компилирует шейдеры игр в кэш драйвера NVIDIA или AMD, чтобы уменьшить фризы из-за компиляции шейдеров. Обновление драйвера очищает кэш, поэтому после него повторите прогрев. GPL-3.0. Необязательный модуль записи добавляет DLL в папку игры: не используйте его в играх с античитом.</value>
   </data>
   <data name="DescriptionOpenBoardView" xml:space="preserve">
     <value>Просмотрщик с открытым кодом для файлов .brd и других форматов boardview, используемых при компонентном ремонте материнских плат и видеокарт. Файлы boardview поступают от третьих лиц: открывайте только файлы из надёжных источников. Открывает только официальную страницу релизов.</value>
@@ -1232,6 +1232,15 @@
   <data name="DescriptionWiretap" xml:space="preserve">
     <value>Локальный мониторинг сетевого трафика. Для захвата в Windows нужен Npcap.</value>
   </data>
+  <data name="OpenGuides" xml:space="preserve">
+    <value>Руководства</value>
+  </data>
+  <data name="DescriptionNvidiaModsMats" xml:space="preserve">
+    <value>Внутренняя диагностика NVIDIA: MATS проверяет видеопамять по каналам и чипам, MODS — всю видеокарту</value>
+  </data>
+  <data name="DescriptionAmdTserverAgt" xml:space="preserve">
+    <value>Внутренняя диагностика AMD: TServer проверяет видеопамять по каналам, AGT считывает данные GPU и управляет им</value>
+  </data>
   <data name="OpenWebsite" xml:space="preserve">
     <value>Открыть сайт</value>
   </data>
@@ -1407,5 +1416,23 @@ TweakHub скачивает версию, которая не изменяет W
   </data>
   <data name="DescriptionRevoUninstaller" xml:space="preserve">
     <value>Удаляет программы и оставшиеся после них данные</value>
+  </data>
+  <data name="DescriptionStuttometer" xml:space="preserve">
+    <value>Показывает вероятную причину каждого фриза в игре: компиляция шейдеров, видеопамять, драйверы, диск или другие процессы, занимающие процессор. Портативная программа с открытым кодом (GPL-3.0); нужны права администратора.</value>
+  </data>
+  <data name="DescriptionVideoMemoryStressTest" xml:space="preserve">
+    <value>Тест DirectX для поиска ошибок памяти видеокарты</value>
+  </data>
+  <data name="DescriptionMemtestCL" xml:space="preserve">
+    <value>Тест OpenCL в командной строке для поиска ошибок памяти и логики GPU</value>
+  </data>
+  <data name="DescriptionFlexBVFree" xml:space="preserve">
+    <value>Просмотр файлов boardview для покомпонентного ремонта плат, бесплатная версия</value>
+  </data>
+  <data name="DescriptionAMDVBFlashModded" xml:space="preserve">
+    <value>Модифицированный AMDVBFlash для Radeon RX 9000 (RDNA4); файлы приложены к первому сообщению</value>
+  </data>
+  <data name="DescriptionHPChargeLimit" xml:space="preserve">
+    <value>Не даёт ноутбукам HP заряжаться выше выбранного предела, замедляя износ батареи. Неофициальная, только HP, без подписи: сначала проверьте свою модель.</value>
   </data>
 </root>

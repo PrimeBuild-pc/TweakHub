@@ -948,7 +948,7 @@ Isso pode ocorrer por falta de permissões ou porque o aplicativo de destino nã
     <value>Ambiente de resgate gratuito baseado no Windows 11 com ferramentas de diagnóstico, redefinição de senha, particionamento, backup e recuperação de dados. Grave a ISO em um USB com Rufus ou Ventoy e verifique a soma de verificação antes. Abre apenas o site oficial.</value>
   </data>
   <data name="DescriptionSCSKiller" xml:space="preserve">
-    <value>Pré-compila shaders de jogos no cache do driver NVIDIA ou AMD antes de você jogar, para reduzir engasgos de compilação de shaders. Atualizações de driver limpam o cache, então aqueça-o de novo depois. GPL-3.0; os downloads oficiais são apenas as versões no GitHub, que este item abre.</value>
+    <value>Pré-compila shaders de jogos no cache do driver NVIDIA ou AMD antes de você jogar, para reduzir engasgos de compilação de shaders. Atualizações de driver limpam o cache, então aqueça-o de novo depois. GPL-3.0. O gravador opcional adiciona uma DLL à pasta do jogo: não o use em jogos com anti-cheat.</value>
   </data>
   <data name="DescriptionOpenBoardView" xml:space="preserve">
     <value>Visualizador de código aberto para arquivos .brd e outros boardview usados no reparo de placas-mãe e GPUs em nível de componente. Arquivos boardview vêm de terceiros; abra apenas arquivos de fontes em que você confia. Abre apenas a página oficial de versões.</value>
@@ -1232,6 +1232,15 @@ Isso pode ocorrer por falta de permissões ou porque o aplicativo de destino nã
   <data name="DescriptionWiretap" xml:space="preserve">
     <value>Monitoramento local de tráfego de rede. O instalador de captura no Windows exige o Npcap.</value>
   </data>
+  <data name="OpenGuides" xml:space="preserve">
+    <value>Guias</value>
+  </data>
+  <data name="DescriptionNvidiaModsMats" xml:space="preserve">
+    <value>Diagnóstico interno da NVIDIA: o MATS testa a memória de vídeo por canal e chip, o MODS a placa de vídeo inteira</value>
+  </data>
+  <data name="DescriptionAmdTserverAgt" xml:space="preserve">
+    <value>Diagnóstico interno da AMD: o TServer testa a memória de vídeo por canal, o AGT lê e controla a GPU</value>
+  </data>
   <data name="OpenWebsite" xml:space="preserve">
     <value>Abrir site</value>
   </data>
@@ -1407,5 +1416,23 @@ Depois você terá {2} segundos para confirmar que ele continua funcionando. Sem
   </data>
   <data name="DescriptionRevoUninstaller" xml:space="preserve">
     <value>Desinstala programas e remove o que eles deixam para trás</value>
+  </data>
+  <data name="DescriptionStuttometer" xml:space="preserve">
+    <value>Mostra a causa provável de cada engasgo em um jogo: compilação de shaders, memória de vídeo, drivers, disco ou outros processos ocupando a CPU. Portátil e de código aberto (GPL-3.0); requer direitos de administrador.</value>
+  </data>
+  <data name="DescriptionVideoMemoryStressTest" xml:space="preserve">
+    <value>Teste DirectX que verifica erros na memória da placa de vídeo</value>
+  </data>
+  <data name="DescriptionMemtestCL" xml:space="preserve">
+    <value>Teste OpenCL de linha de comando para erros de memória e lógica da GPU</value>
+  </data>
+  <data name="DescriptionFlexBVFree" xml:space="preserve">
+    <value>Visualizador de boardview para reparo de placas em nível de componente, edição gratuita</value>
+  </data>
+  <data name="DescriptionAMDVBFlashModded" xml:space="preserve">
+    <value>AMDVBFlash modificado para Radeon RX 9000 (RDNA4); arquivos anexados à primeira mensagem</value>
+  </data>
+  <data name="DescriptionHPChargeLimit" xml:space="preserve">
+    <value>Impede que notebooks HP carreguem além do limite escolhido, para reduzir o desgaste da bateria. Não oficial, somente HP, sem assinatura: teste seu modelo antes.</value>
   </data>
 </root>

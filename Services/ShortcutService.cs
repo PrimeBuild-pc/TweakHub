@@ -111,13 +111,44 @@ public sealed class ShortcutService
 
             // Monitoring and diagnostics
             new ExternalTool { Name = "OpenBoardView", Description = L.Get("Tools:DescriptionOpenBoardView"), Category = "Monitoring & Diagnostics", DownloadUrl = "https://github.com/OpenBoardView/OpenBoardView/releases/latest" },
+            new ExternalTool { Name = "FlexBV Free", Description = L.Get("Tools:DescriptionFlexBVFree"), Category = "Monitoring & Diagnostics", DownloadUrl = "https://pldaniels.com/flexbv6/releases/flexbv-free-6.0554-win64.zip", LinkActionKey = "Tools:DownloadFromPublisher" },
             new ExternalTool { Name = "HWiNFO", Description = L.Get("Tools:DescriptionDetailedHardwareInformationAndSensorMonitoring"), Category = "Monitoring & Diagnostics", DownloadUrl = "https://www.hwinfo.com/download/" },
             new ExternalTool { Name = "HWMonitor", Description = L.Get("Tools:DescriptionCPUIDHardwareTemperatureVoltageAndFanMonitoring"), Category = "Monitoring & Diagnostics", WingetId = "CPUID.HWMonitor" },
             new ExternalTool { Name = "RAMMap", Description = L.Get("Tools:DescriptionMicrosoftSysinternalsPhysicalMemoryAnalyzer"), Category = "Monitoring & Diagnostics", WingetId = "Microsoft.Sysinternals.RAMMap" },
             new ExternalTool { Name = "LatencyMon", Description = L.Get("Tools:DescriptionAnalyzeRealTimeAudioAndDPCLatency"), Category = "Monitoring & Diagnostics", WingetId = "Resplendence.LatencyMon" },
             new ExternalTool { Name = "Fan Control", Description = L.Get("Tools:DescriptionOpenSourceFanCurveAndSensorControl"), Category = "Monitoring & Diagnostics", WingetId = "Rem0o.FanControl" },
             new ExternalTool { Name = "PresentMon", Description = L.Get("Tools:DescriptionIntelFramePresentationAndPerformanceMonitoring"), Category = "Monitoring & Diagnostics", WingetId = "Intel.PresentMon" },
+            new ExternalTool { Name = "Stuttometer", Description = L.Get("Tools:DescriptionStuttometer"), Category = "Monitoring & Diagnostics", DownloadUrl = "https://github.com/xdr0p/stuttometer/releases/latest", LinkActionKey = "Tools:DownloadFromPublisher" },
             new ExternalTool { Name = "GPUView", Description = L.Get("Tools:DescriptionMicrosoftGPUAndCPUPerformanceTraceVisualization"), Category = "Monitoring & Diagnostics", DownloadUrl = "https://learn.microsoft.com/windows-hardware/drivers/display/using-gpuview" },
+            // Vendor-internal tools without a redistribution licence: link to guides only, never to the files.
+            new ExternalTool
+            {
+                Name = "NVIDIA MODS / MATS", Description = L.Get("Tools:DescriptionNvidiaModsMats"), Category = "Monitoring & Diagnostics", LinkActionKey = "Tools:OpenGuides",
+                DownloadUrl = "https://repair.wiki/w/Nvidia_GPU_Memory_Testing_Guide",
+                Guides =
+                [
+                    new("Repair Wiki: Nvidia GPU Memory Testing Guide", "https://repair.wiki/w/Nvidia_GPU_Memory_Testing_Guide"),
+                    new("Repair Wiki: Nvidia Pascal (GTX 1000) GPU Diagnosing Guide", "https://repair.wiki/w/Nvidia_Pascal_(GTX_1000)_GPU_Diagnosing_Guide"),
+                    new("Repair Wiki: Nvidia Turing (RTX 2000) GPU Diagnosing Guide", "https://repair.wiki/w/Nvidia_Turing_(RTX_2000)_GPU_Diagnosing_Guide"),
+                    new("YouTube: Diagnosing memory corruption using MATS", "https://www.youtube.com/watch?v=vP9ja6OYLAY"),
+                    new("Reddit r/GPURepair: GPU memory write errors", "https://www.reddit.com/r/GPURepair/comments/1f5hpec/help_needed_gpu_memory_write_errors_detected_by/"),
+                    new("RupZ: Graphics Card VRAM Chip Replacement Procedure", "https://rupz.me/electronics/graphics-card-vram-chip-replacement-procedure/")
+                ]
+            },
+            new ExternalTool
+            {
+                Name = "AMD TServer / AGT", Description = L.Get("Tools:DescriptionAmdTserverAgt"), Category = "Monitoring & Diagnostics", LinkActionKey = "Tools:OpenGuides",
+                DownloadUrl = "https://repair.wiki/w/AMD_GPU_Memory_Testing_Guide",
+                Guides =
+                [
+                    new("Repair Wiki: AMD GPU Memory Testing Guide", "https://repair.wiki/w/AMD_GPU_Memory_Testing_Guide"),
+                    new("Repair Wiki: AMD Polaris (RX 400/500) GPU Diagnosing Guide", "https://repair.wiki/w/AMD_Polaris_(RX_400/500)_GPU_Diagnosing_Guide"),
+                    new("Repair Wiki: AMD Navi (RX 5000) GPU Diagnosing Guide", "https://repair.wiki/w/AMD_Navi_(RX_5000_series)_GPU_Diagnosing_Guide"),
+                    new("YouTube: TServer, RX 560 (Español)", "https://www.youtube.com/watch?v=rmkeBmspX5Q"),
+                    new("YouTube: TServer (Русский)", "https://www.youtube.com/watch?v=VoZOqfU7Qtw"),
+                    new("RupZ: Graphics Card VRAM Chip Replacement Procedure", "https://rupz.me/electronics/graphics-card-vram-chip-replacement-procedure/")
+                ]
+            },
             new ExternalTool { Name = "PeStudio", Description = L.Get("Tools:DescriptionStaticInspectionOfWindowsExecutablesWithoutRunning"), Category = "Monitoring & Diagnostics", DownloadUrl = "https://www.winitor.com/download" },
             new ExternalTool { Name = "Argus", Description = L.Get("Tools:DescriptionArgus"), Category = "Monitoring & Diagnostics", WingetId = "Ray-lea.Argus" },
             new ExternalTool { Name = "Process Explorer", Description = L.Get("Tools:DescriptionSysinternalsProcessHandleAndDLLDiagnostics"), Category = "Monitoring & Diagnostics", WingetId = "Microsoft.Sysinternals.ProcessExplorer" },
@@ -147,6 +178,7 @@ public sealed class ShortcutService
             new ExternalTool { Name = "Display Driver Uninstaller", Description = L.Get("Tools:DescriptionCompletelyRemoveGraphicsDriversBeforeReinstalling"), Category = "GPU & Display", WingetId = "Wagnardsoft.DisplayDriverUninstaller" },
             new ExternalTool { Name = "NVFlash", Description = L.Get("Tools:DescriptionAdvancedNVIDIAGraphicsCardFirmwareUtility"), Category = "GPU & Display", DownloadUrl = "https://www.techpowerup.com/download/nvidia-nvflash/" },
             new ExternalTool { Name = "AMD VBFlash", Description = L.Get("Tools:DescriptionAdvancedAMDGraphicsCardFirmwareUtilityFormerly"), Category = "GPU & Display", DownloadUrl = "https://www.techpowerup.com/download/ati-atiflash/" },
+            new ExternalTool { Name = "AMD VBFlash (modded)", Description = L.Get("Tools:DescriptionAMDVBFlashModded"), Category = "GPU & Display", DownloadUrl = "https://www.overclock.net/threads/amdvbflash-modded.1817620/", LinkActionKey = "Tools:OpenWebsite" },
             new ExternalTool { Name = "MPO GPU Fix", Description = L.Get("Tools:DescriptionCommunityTroubleshootingUtilityForMultiplaneOverlayIssues"), Category = "GPU & Display", DownloadUrl = "https://github.com/RedDot-3ND7355/MPO-GPU-FIX" },
             new ExternalTool { Name = "Custom Resolution Utility", Description = L.Get("Tools:DescriptionInspectAndEditDisplayResolutionsAndEDID"), Category = "GPU & Display", DownloadUrl = "https://www.monitortests.com/forum/Thread-Custom-Resolution-Utility-CRU" },
             new ExternalTool { Name = "VibranceGUI", Description = L.Get("Tools:DescriptionAutomateNVIDIADigitalVibranceAndAMDSaturation"), Category = "GPU & Display", DownloadUrl = "https://vibrancegui.com/" },
@@ -157,6 +189,7 @@ public sealed class ShortcutService
             new ExternalTool { Name = "SCEWIN GUI Better", Description = L.Get("Tools:DescriptionUnofficialGUIForAdvancedAMIFirmwareVariable"), Category = "Firmware & Power", DownloadUrl = "https://github.com/loko8002/SCEWIN-GUI-BETTER1" },
             new ExternalTool { Name = "SCEHUB", Description = L.Get("Tools:DescriptionCommunitySCEWINBinariesAndTroubleshootingFirmwareChanges"), Category = "Firmware & Power", DownloadUrl = "https://github.com/ab3lkaizen/SCEHUB" },
             new ExternalTool { Name = "Power Settings Explorer", Description = L.Get("Tools:DescriptionInspectHiddenWindowsPowerPlanSettingsOpens"), Category = "Firmware & Power", DownloadUrl = "https://www.mediafire.com/file/wt37sbsejk7iepm/PowerSettingsExplorer.zip/file" },
+            new ExternalTool { Name = "HP Charge Limit", Description = L.Get("Tools:DescriptionHPChargeLimit"), Category = "Firmware & Power", DownloadUrl = "https://github.com/kralonur/hp-charge-limit-rs/releases/latest" },
             new ExternalTool { Name = "UEFITool", Description = L.Get("Tools:DescriptionUEFIFirmwareImageViewerAndEditor"), Category = "Firmware & Power", WingetId = "LongSoft.UEFITool" },
 
             // Gaming and input
@@ -216,7 +249,9 @@ public sealed class ShortcutService
             new ExternalTool { Name = "FurMark 2", Description = L.Get("Tools:DescriptionGPUStressTestAndOpenGLVulkanBenchmark"), Category = "Benchmarks & Stability", WingetId = "Geeks3D.FurMark.2" },
             new ExternalTool { Name = "MSI Kombustor", Description = L.Get("Tools:DescriptionMSIGPUStressTestAndOpenGLVulkan"), Category = "Benchmarks & Stability", DownloadUrl = "https://msikombustor.com/#download" },
             new ExternalTool { Name = "y-cruncher", Description = L.Get("Tools:DescriptionHeavyCPURAMAndMemoryControllerBenchmark"), Category = "Benchmarks & Stability", DownloadUrl = "https://www.numberworld.org/y-cruncher/" },
-            new ExternalTool { Name = "memtest_vulkan", Description = L.Get("Tools:DescriptionVulkanBasedGPUMemoryStabilityAndError"), Category = "Benchmarks & Stability", DownloadUrl = "https://github.com/GpuZelenograd/memtest_vulkan" },
+            new ExternalTool { Name = "memtest_vulkan", Description = L.Get("Tools:DescriptionVulkanBasedGPUMemoryStabilityAndError"), Category = "Benchmarks & Stability", DownloadUrl = "https://github.com/GpuZelenograd/memtest_vulkan/releases/latest", LinkActionKey = "Tools:DownloadFromPublisher" },
+            new ExternalTool { Name = "Video Memory Stress Test", Description = L.Get("Tools:DescriptionVideoMemoryStressTest"), Category = "Benchmarks & Stability", DownloadUrl = "https://downloads.sourceforge.net/project/vmst/vmt.bin.1.7.116.zip", LinkActionKey = "Tools:DownloadFromPublisher" },
+            new ExternalTool { Name = "MemtestCL", Description = L.Get("Tools:DescriptionMemtestCL"), Category = "Benchmarks & Stability", DownloadUrl = "https://github.com/ihaque/memtestCL/raw/932d8a29137b811c4e8a0d701e90b781fbdabf00/binaries/memtestCL.exe", LinkActionKey = "Tools:DownloadFromPublisher" },
             new ExternalTool { Name = "Superposition Benchmark", Description = L.Get("Tools:DescriptionModernUnigineGPUBenchmarkAndStabilityTest"), Category = "Benchmarks & Stability", WingetId = "Unigine.SuperpositionBenchmark" },
             new ExternalTool { Name = "3DMark", Description = L.Get("Tools:DescriptionIndustryStandardGamingCPUAndGPUBenchmark"), Category = "Benchmarks & Stability", DownloadUrl = "https://benchmarks.ul.com/3dmark" },
             new ExternalTool { Name = "Blender Benchmark", Description = L.Get("Tools:DescriptionRealWorldCPUAndGPURenderingBenchmark"), Category = "Benchmarks & Stability", DownloadUrl = "https://opendata.blender.org/" },

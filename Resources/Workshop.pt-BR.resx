@@ -50,8 +50,8 @@ Desconexões observadas {7}</value></data>
   <data name="DifferentDriver" xml:space="preserve"><value>A versão do driver da GPU difere entre as capturas ou está ausente.</value></data>
   <data name="MoreRuns" xml:space="preserve"><value>Procure ter pelo menos três execuções por condição para verificar a repetibilidade.</value></data>
   <data name="DifferentDuration" xml:space="preserve"><value>A duração das execuções varia mais de 15%. Verifique se há execuções interrompidas ou incompatíveis.</value></data>
-  <data name="FrameDelta" xml:space="preserve"><value>Depois menos antes, média das execuções · {0:+0.00;-0.00;0.00} FPS · p95 {1:+0.00;-0.00;0.00} ms · p99 {2:+0.00;-0.00;0.00} ms</value></data>
-  <data name="FrameRun" xml:space="preserve"><value>Execução {0} · {1:N1} s · {2:N0} quadros · {3:N2} FPS · p50 {4:N2} ms · p95 {5:N2} ms · p99 {6:N2} ms</value></data>
+  <data name="FrameDelta" xml:space="preserve"><value>Depois menos antes, média das execuções · {0:+0.00;-0.00;0.00} FPS · p95 {1:+0.00;-0.00;0.00} ms · p99 {2:+0.00;-0.00;0.00} ms · 1% low {3} · 0,1% low {4}</value></data>
+  <data name="FrameRun" xml:space="preserve"><value>Execução {0} · {1:N1} s · {2:N0} quadros · {3:N2} FPS · p50 {4:N2} ms · p95 {5:N2} ms · p99 {6:N2} ms · 1% low {7} · 0,1% low {8}</value></data>
   <data name="Diagnostics" xml:space="preserve"><value>Diagnóstico e histórico de incidentes</value></data>
   <data name="Incidents" xml:space="preserve"><value>Ler histórico de incidentes</value></data>
   <data name="Firmware" xml:space="preserve"><value>Firmware e placa-mãe</value></data>
@@ -114,7 +114,6 @@ Original {2}
 Último verificado {3}
 Atual {4}
 </value></data>
-  <data name="ConfirmUndo" xml:space="preserve"><value>Restaurar os valores originais de {0}?</value></data>
   <data name="Restored" xml:space="preserve"><value>Valores originais restaurados e verificados.</value></data>
   <data name="RestoreFailed" xml:space="preserve"><value>Não foi possível verificar a restauração. O backup foi mantido se a operação falhou ou entrou em conflito.</value></data>
   <data name="Absent" xml:space="preserve"><value>Valor ausente</value></data>

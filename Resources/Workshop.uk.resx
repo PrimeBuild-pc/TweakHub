@@ -50,8 +50,8 @@
   <data name="DifferentDriver" xml:space="preserve"><value>Версія драйвера GPU у захопленнях різна або відсутня.</value></data>
   <data name="MoreRuns" xml:space="preserve"><value>Для перевірки повторюваності зробіть щонайменше три прогони для кожної умови.</value></data>
   <data name="DifferentDuration" xml:space="preserve"><value>Тривалість прогонів відрізняється більш ніж на 15%. Перевірте, чи немає перерваних або невідповідних прогонів.</value></data>
-  <data name="FrameDelta" xml:space="preserve"><value>Після мінус до, середнє прогонів · {0:+0.00;-0.00;0.00} FPS · p95 {1:+0.00;-0.00;0.00} мс · p99 {2:+0.00;-0.00;0.00} мс</value></data>
-  <data name="FrameRun" xml:space="preserve"><value>Прогін {0} · {1:N1} с · кадрів: {2:N0} · {3:N2} FPS · p50 {4:N2} мс · p95 {5:N2} мс · p99 {6:N2} мс</value></data>
+  <data name="FrameDelta" xml:space="preserve"><value>Після мінус до, середнє прогонів · {0:+0.00;-0.00;0.00} FPS · p95 {1:+0.00;-0.00;0.00} мс · p99 {2:+0.00;-0.00;0.00} мс · 1% low {3} · 0,1% low {4}</value></data>
+  <data name="FrameRun" xml:space="preserve"><value>Прогін {0} · {1:N1} с · кадрів: {2:N0} · {3:N2} FPS · p50 {4:N2} мс · p95 {5:N2} мс · p99 {6:N2} мс · 1% low {7} · 0,1% low {8}</value></data>
   <data name="Diagnostics" xml:space="preserve"><value>Діагностика та історія інцидентів</value></data>
   <data name="Incidents" xml:space="preserve"><value>Зчитати історію інцидентів</value></data>
   <data name="Firmware" xml:space="preserve"><value>Прошивка та материнська плата</value></data>
@@ -114,7 +114,6 @@
 Останнє перевірене {3}
 Поточне {4}
 </value></data>
-  <data name="ConfirmUndo" xml:space="preserve"><value>Відновити початкові значення для {0}?</value></data>
   <data name="Restored" xml:space="preserve"><value>Початкові значення відновлено й перевірено.</value></data>
   <data name="RestoreFailed" xml:space="preserve"><value>Відновлення не вдалося перевірити. Якщо операція не вдалася чи виник конфлікт, копію збережено.</value></data>
   <data name="Absent" xml:space="preserve"><value>Значення відсутнє</value></data>

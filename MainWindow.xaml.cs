@@ -15,6 +15,7 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        if (!PowerPlanService.IsLaptop) Navigation.MenuItems.Remove(BatteryItem);
         // 1400x900 is taller than a 1366x768 laptop screen: centred, the title bar would open above the screen edge.
         // shortcut: fits the primary monitor's work area, where CenterScreen usually opens it.
         Width = Math.Min(Width, SystemParameters.WorkArea.Width);
@@ -182,6 +183,7 @@ public partial class MainWindow : Window
                 "devices" => new DevicesPage(),
                 "repair" => new RepairPage(),
                 "power" => new PowerPlanPage(),
+                "battery" => new BatteryPage(),
                 "cleanup" => new CleanupPage(),
                 "scripts" => new AutomatedScriptsPage(),
                 "quick" => new QuickAccessPage(),

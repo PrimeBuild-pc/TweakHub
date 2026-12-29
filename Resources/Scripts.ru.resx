@@ -159,6 +159,12 @@
   <data name="network_reset_CompletionNote" xml:space="preserve">
     <value>Перезагрузите Windows перед проверкой соединения.</value>
   </data>
+  <data name="network_services_repair_Name" xml:space="preserve"><value>Восстановить заблокированные сетевые службы</value></data>
+  <data name="network_services_repair_Description" xml:space="preserve"><value>Включает сетевые службы Windows, отключённые другой программой, и снимает блокировки в реестре, не дающие Windows управлять ими. Всё остальное остаётся без изменений.</value></data>
+  <data name="network_services_repair_Confirmation" xml:space="preserve"><value>TweakHub проверяет 16 сетевых служб. Для каждой отключённой или заблокированной он сохраняет текущее состояние, удаляет только записи, блокирующие Windows, и возвращает тип запуска по умолчанию. Уже работающие службы не изменяются. Отменить это можно с помощью «Отменить восстановление сетевых служб». После этого перезагрузите Windows.</value></data>
+  <data name="network_services_undo_Name" xml:space="preserve"><value>Отменить восстановление сетевых служб</value></data>
+  <data name="network_services_undo_Description" xml:space="preserve"><value>Возвращает типы запуска и блокировки в реестре, сохранённые действием «Восстановить заблокированные сетевые службы».</value></data>
+  <data name="network_services_undo_Confirmation" xml:space="preserve"><value>Сохранённые службы вернутся в состояние до восстановления: отключённые и заблокированные. После перезагрузки сеть может перестать работать. Если ничего не было сохранено, ничего не изменится.</value></data>
   <data name="windows_update_reset_Name" xml:space="preserve">
     <value>Сброс компонентов обновления Windows</value>
   </data>
@@ -306,18 +312,6 @@
   <data name="NameRequired" xml:space="preserve">
     <value>Требуется имя.</value>
   </data>
-  <data name="ScriptCreated" xml:space="preserve">
-    <value>Сценарий создан</value>
-  </data>
-  <data name="ScriptUpdated" xml:space="preserve">
-    <value>Сценарий обновлён</value>
-  </data>
-  <data name="ScriptCreatedMessage" xml:space="preserve">
-    <value>Сценарий '{0}' успешно создан.</value>
-  </data>
-  <data name="ScriptUpdatedMessage" xml:space="preserve">
-    <value>Сценарий '{0}' успешно обновлен.</value>
-  </data>
   <data name="ScriptRunning" xml:space="preserve">
     <value>Сценарий выполняется</value>
   </data>
@@ -331,12 +325,6 @@
     <value>Вы уверены, что хотите удалить сценарий «{0}»?
 
 Это действие невозможно отменить.</value>
-  </data>
-  <data name="ScriptDeleted" xml:space="preserve">
-    <value>Сценарий удален</value>
-  </data>
-  <data name="ScriptDeletedMessage" xml:space="preserve">
-    <value>Сценарий '{0}' удалён.</value>
   </data>
   <data name="ScriptLoadError" xml:space="preserve">
     <value># Ошибка загрузки сценария:
@@ -770,7 +758,6 @@
   <data name="PlaybookAlreadyRunning" xml:space="preserve"><value>Один сценарий уже выполняется.</value></data>
   <data name="PlaybookStepsCompleted" xml:space="preserve"><value>Выполнено шагов: {0} из {1}.</value></data>
   <data name="PlaybookLogError" xml:space="preserve"><value>Не удалось сохранить журнал сценария: {0}</value></data>
-  <data name="PlaybookRestorePointPrompt" xml:space="preserve"><value>Создать точку восстановления Windows перед первым шагом сценария?</value></data>
   <data name="PlaybookSkipRestorePoint" xml:space="preserve"><value>Продолжить без точки восстановления</value></data>
   <data name="PlaybookPreviewChange" xml:space="preserve"><value>Обнаружено изменение</value></data>
   <data name="PlaybookDnsTarget" xml:space="preserve"><value>Доступные сетевые адаптеры</value></data>
@@ -798,4 +785,7 @@
   <data name="PlaybookWingetSearchAdd" xml:space="preserve"><value>Добавить в сценарий</value></data>
   <data name="PlaybookWingetSearchPublisher" xml:space="preserve"><value>Издатель: {0}</value></data>
   <data name="PlaybookWingetSearchSource" xml:space="preserve"><value>Источник: {0}</value></data>
+  <data name="PlaybookRestorePointOption" xml:space="preserve">
+    <value>Сначала создать точку восстановления Windows (рекомендуется)</value>
+  </data>
 </root>

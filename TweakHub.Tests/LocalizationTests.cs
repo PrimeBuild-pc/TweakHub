@@ -9,7 +9,7 @@ namespace TweakHub.Tests;
 
 public class LocalizationTests
 {
-    private static readonly string[] Domains = ["UI", "Tweaks", "Tools", "Scripts", "Security", "Devices", "Maintenance", "Repair", "Cleanup", "Workshop"];
+    private static readonly string[] Domains = ["UI", "Tweaks", "Tools", "Scripts", "Security", "Devices", "Maintenance", "Repair", "Cleanup", "Workshop", "Latency", "Battery"];
     private static readonly string[] Cultures = L.Languages.Select(language => language.Code).Where(code => code != "en").ToArray();
 
     [TestCase("pl-PL", "pl")]
@@ -89,7 +89,9 @@ public class LocalizationTests
         "id/Tools:EditQuickAccess", "id/Tools:EditToolNamed", "id/Tweaks:RegistryTweaksPageEdit", "pt/Devices:ColumnCategory", "pt/Devices:DriverStatusColumn",
         "pt/Devices:InputMouse", "pt/Devices:PriorityNormal", "pt/Devices:TabDrivers", "pt/Maintenance:Manual", "pt/Scripts:ImportFilter",
         "pt/Scripts:Playbooks", "pt/Scripts:PlaybookTypeScript", "pt/Security:StartupCategoryDrivers", "pt/Security:StartupCategoryLogon", "pt/Security:StartupDriver",
-        "pt/UI:SplashInterface", "tr/Devices:PlatformTitle", "tr/Devices:PriorityNormal", "uk/Scripts:Playbooks", "vi/Security:CheckSecureBoot"
+        "pt/UI:SplashInterface", "tr/Devices:PlatformTitle", "tr/Devices:PriorityNormal", "uk/Scripts:Playbooks", "vi/Security:CheckSecureBoot",
+        "it/Latency:ColumnDriver", "pt/Latency:ColumnDriver",
+        "fr/Latency:ColumnTotal", "es/Latency:ColumnTotal", "pt/Latency:ColumnTotal", "de/Latency:ColumnCpus", "pt/Latency:ColumnCpus"
     ];
 
     [TestCaseSource(nameof(ResourceCases))]

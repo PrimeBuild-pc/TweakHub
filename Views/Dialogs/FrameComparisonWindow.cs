@@ -3,6 +3,7 @@ using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
 using Microsoft.Win32;
+using TweakHub.Localization;
 using TweakHub.Models;
 using TweakHub.Services;
 
@@ -136,7 +137,9 @@ internal sealed class FrameComparisonWindow : WorkshopWindow
             else
             {
                 lines.Add(F("FrameDelta", after.Average(r => r.Fps) - before.Average(r => r.Fps),
-                    after.Average(r => r.P95) - before.Average(r => r.P95), after.Average(r => r.P99) - before.Average(r => r.P99)));
+                    after.Average(r => r.P95) - before.Average(r => r.P95), after.Average(r => r.P99) - before.Average(r => r.P99),
+                    Low(FrameCaptureService.LowDelta(before, after, r => r.Low1), "+0.00;-0.00;0.00"),
+                    Low(FrameCaptureService.LowDelta(before, after, r => r.Low01), "+0.00;-0.00;0.00")));
             }
             if (drivers.Length != 1 || string.IsNullOrWhiteSpace(drivers[0])) lines.Add(T("DifferentDriver"));
             if (before.Length < 3 || after.Length < 3) lines.Add(T("MoreRuns"));
@@ -146,6 +149,9 @@ internal sealed class FrameComparisonWindow : WorkshopWindow
         }
         Report.Text = string.Join("\n", lines);
 
+        static string Low(double? fps, string format) =>
+            fps is { } value ? $"{value.ToString(format, L.Culture)} FPS" : T("Unavailable");
+
         void Append(string key, FrameCapture[] captures)
         {
             lines.Add($"\n{T(key)}");
@@ -154,7 +160,7 @@ internal sealed class FrameComparisonWindow : WorkshopWindow
             {
                 lines.Add($"{capture.Name} · {capture.Process} · {capture.Driver}");
                 lines.AddRange(capture.Runs.Select((run, i) => F("FrameRun", i + 1, run.Seconds, run.Frames,
-                    run.Fps, run.Median, run.P95, run.P99)));
+                    run.Fps, run.Median, run.P95, run.P99, Low(run.Low1, "N2"), Low(run.Low01, "N2"))));
             }
         }
     }

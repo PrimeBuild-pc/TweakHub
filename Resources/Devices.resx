@@ -30,6 +30,42 @@
   <data name="TabChecks" xml:space="preserve">
     <value>Tweak check</value>
   </data>
+  <data name="NvidiaTitle" xml:space="preserve"><value>NVIDIA driver settings</value></data>
+  <data name="NvidiaDescription" xml:space="preserve"><value>A few global settings of the NVIDIA driver, the same ones you find in the NVIDIA Control Panel. Pick only what you need: they apply to every program that has no setting of its own, the next time it starts. The gain depends on the game and is not guaranteed.</value></data>
+  <data name="NvidiaApplySelected" xml:space="preserve"><value>Apply selected</value></data>
+  <data name="NvidiaSelectFirst" xml:space="preserve"><value>Select at least one setting first.</value></data>
+  <data name="NvidiaNow" xml:space="preserve"><value>Now: {0}</value></data>
+  <data name="NvidiaSuggested" xml:space="preserve"><value>Suggested: {0}</value></data>
+  <data name="NvidiaAlreadySet" xml:space="preserve"><value>Already set to the suggested value.</value></data>
+  <data name="NvidiaDriverDefault" xml:space="preserve"><value>{0} (driver default)</value></data>
+  <data name="NvidiaDriverDecides" xml:space="preserve"><value>the driver decides</value></data>
+  <data name="NvidiaApplicationDecides" xml:space="preserve"><value>the application decides</value></data>
+  <data name="NvidiaUnlimited" xml:space="preserve"><value>unlimited</value></data>
+  <data name="NvidiaUnsupported" xml:space="preserve"><value>Not available in this driver version.</value></data>
+  <data name="NvidiaUnavailable" xml:space="preserve"><value>Not available: the NVIDIA driver is not installed or does not answer.</value></data>
+  <data name="NvidiaNeedsAdministrator" xml:space="preserve"><value>The NVIDIA driver asks for administrator rights for this change. Start TweakHub as administrator and try again.</value></data>
+  <data name="NvidiaError" xml:space="preserve"><value>The NVIDIA driver returned an error ({0}).</value></data>
+  <data name="NvidiaVerifyFailed" xml:space="preserve"><value>The driver did not keep the new value. The previous one is saved and can still be restored.</value></data>
+  <data name="NvidiaApplyConfirm" xml:space="preserve"><value>Change these global driver settings? The current values are saved first.</value></data>
+  <data name="NvidiaRestoreConfirm" xml:space="preserve"><value>Put back the value from before TweakHub changed it?</value></data>
+  <data name="NvidiaShaderCacheName" xml:space="preserve"><value>Shader cache size</value></data>
+  <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>Lets the driver keep every compiled shader, so games have to compile fewer of them again. Compiling while you play can cause stutter. Cost: more disk space.</value></data>
+  <data name="NvidiaPowerModeName" xml:space="preserve"><value>Power management mode</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Keeps the graphics card at high clocks while a program uses it, instead of lowering them under light load. It can help where the frame rate drops because the clocks do. Cost: more power, heat and noise; avoid it on battery.</value></data>
+  <data name="NvidiaPreRenderedName" xml:space="preserve"><value>Maximum pre-rendered frames</value></data>
+  <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>Lets the processor prepare only one frame ahead, for less input delay when the graphics card is the limit. DirectX 12 and Vulkan games decide by themselves. Cost: it can lower the frame rate or make it less regular.</value></data>
+  <data name="NvidiaTextureQualityName" xml:space="preserve"><value>Texture filtering quality</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>Uses the fastest texture filtering. The gain is small and only counts when the graphics card is the limit. Cost: textures seen at an angle can shimmer or look less sharp.</value></data>
+  <data name="NvidiaPower0" xml:space="preserve"><value>Adaptive</value></data>
+  <data name="NvidiaPower1" xml:space="preserve"><value>Prefer maximum performance</value></data>
+  <data name="NvidiaPower2" xml:space="preserve"><value>Driver controlled</value></data>
+  <data name="NvidiaPower3" xml:space="preserve"><value>Prefer consistent performance</value></data>
+  <data name="NvidiaPower4" xml:space="preserve"><value>Prefer minimum power</value></data>
+  <data name="NvidiaPower5" xml:space="preserve"><value>Optimal power</value></data>
+  <data name="NvidiaTextureHighQuality" xml:space="preserve"><value>High quality</value></data>
+  <data name="NvidiaTextureQuality" xml:space="preserve"><value>Quality</value></data>
+  <data name="NvidiaTexturePerformance" xml:space="preserve"><value>Performance</value></data>
+  <data name="NvidiaTextureHighPerformance" xml:space="preserve"><value>High performance</value></data>
   <data name="TabTools" xml:space="preserve">
     <value>Tools and resources</value>
   </data>
@@ -168,6 +204,11 @@
   <data name="MsiNotSupported" xml:space="preserve">
     <value>The driver of this device does not declare MSI support.</value>
   </data>
+  <data name="ColumnHardware" xml:space="preserve"><value>Hardware supports</value></data>
+  <data name="MsiHardwareMaximum" xml:space="preserve"><value>{0} (up to {1})</value></data>
+  <data name="MsiBlockedStorage" xml:space="preserve"><value>Storage controllers are left as Windows set them: a wrong value here can stop the PC from starting.</value></data>
+  <data name="MsiBlockedHardware" xml:space="preserve"><value>This device has no MSI support in its hardware, so turning it on could stop it from working.</value></data>
+  <data name="MsiBlockedDriver" xml:space="preserve"><value>The driver of this device turns MSI off, so TweakHub does not force it.</value></data>
   <data name="AffinityHint" xml:space="preserve">
     <value>Select the CPUs that may handle this device's interrupts. Leave all off to keep the current setting; use Restore original to go back to automatic.</value>
   </data>
@@ -537,6 +578,37 @@
   <data name="CheckProcessorStateRangeExplain" xml:space="preserve">
     <value>A tweaking tool lowered the highest value Windows allows for minimum processor state (normally 100%). The setting stays stuck at that value, the power plan editor cannot raise it and the CPU throttling tweak may fail. The repair puts the Windows limit of 100% back.</value>
   </data>
+  <data name="CheckStatusReview" xml:space="preserve"><value>Not the Windows default, possibly on purpose</value></data>
+  <data name="CheckSetByTweakHub" xml:space="preserve"><value>You turned this off in TweakHub (Registry Tweaks › Lower security), so it is your choice and not damage left by another tool. Undo restores the previous value.</value></data>
+  <data name="CheckItemSetByTweakHub" xml:space="preserve"><value>set by you in TweakHub</value></data>
+  <data name="ChecksReviewSummary" xml:space="preserve"><value>{0} to review: they may have been set on purpose.</value></data>
+  <data name="CheckItemsHint" xml:space="preserve"><value>You or another program (for example ThreadPilot) may have set these on purpose. Select only the ones to put back to the Windows default.</value></data>
+  <data name="CheckSelectFirst" xml:space="preserve"><value>Select at least one entry first.</value></data>
+  <data name="RepairBitLockerNote" xml:space="preserve"><value>This changes a boot option. If BitLocker is on, have the recovery key at hand: Windows may ask for it at the next restart.</value></data>
+  <data name="CheckBcdHardware" xml:space="preserve"><value>Forced processor and PCI boot options</value></data>
+  <data name="CheckBcdHardwareExplain" xml:space="preserve"><value>x2apicpolicy, usephysicaldestination, configaccesspolicy, usefirmwarepcisettings and xsavedisable override what Windows detects by itself. They can stop the PC from starting, and xsavedisable turns off AVX, which many games need.</value></data>
+  <data name="CheckBcdLimits" xml:space="preserve"><value>Processor or memory limited at startup</value></data>
+  <data name="CheckBcdLimitsExplain" xml:space="preserve"><value>numproc, truncatememory and removememory make Windows use fewer processors or less memory than the PC has. They are test options, often set by mistake in msconfig.</value></data>
+  <data name="CheckBcdSecurity" xml:space="preserve"><value>Boot protections turned off</value></data>
+  <data name="CheckBcdSecurityExplain" xml:space="preserve"><value>nointegritychecks skips driver signature checks, disableelamdrivers skips the early antivirus driver and nx AlwaysOff turns off Data Execution Prevention. None of them makes the PC faster.</value></data>
+  <data name="CheckBcdHypervisor" xml:space="preserve"><value>Windows hypervisor turned off</value></data>
+  <data name="CheckBcdHypervisorExplain" xml:space="preserve"><value>With hypervisorlaunchtype off, memory integrity, WSL 2, Windows Sandbox and Hyper-V cannot run. Some people choose it for other virtual machine programs; put it back if you need those features.</value></data>
+  <data name="CheckSystemMitigations" xml:space="preserve"><value>Exploit protections turned off for the whole system</value></data>
+  <data name="CheckSystemMitigationsExplain" xml:space="preserve"><value>Control Flow Guard, memory randomization (ASLR), heap checks or SEHOP are turned off for every program. This makes a vulnerability in any app easier to exploit.</value></data>
+  <data name="CheckDpcSettings" xml:space="preserve"><value>Driver work queue and watchdog</value></data>
+  <data name="CheckDpcSettingsExplain" xml:space="preserve"><value>These values change when Windows runs deferred driver work (DPC) and when it stops a stuck driver. A clean Windows does not define them; without the watchdog a faulty driver freezes the PC and leaves no error report.</value></data>
+  <data name="CheckGpuTimeout" xml:space="preserve"><value>Graphics driver recovery</value></data>
+  <data name="CheckGpuTimeoutExplain" xml:space="preserve"><value>TdrLevel stops Windows from restarting a graphics driver that no longer responds, so a short hang becomes a frozen screen or a crash. Microsoft documents it for driver testing only.</value></data>
+  <data name="CheckNvmeDriver" xml:space="preserve"><value>Forced NVMe queues</value></data>
+  <data name="CheckNvmeDriverExplain" xml:space="preserve"><value>Queue counts, depth and interrupt grouping are normally agreed between Windows and each SSD. Fixed values can exceed what a drive supports and cause slow access or storage errors.</value></data>
+  <data name="CheckModernStandby" xml:space="preserve"><value>Modern Standby turned off</value></data>
+  <data name="CheckModernStandbyExplain" xml:space="preserve"><value>PlatformAoAcOverride turns off Modern Standby. On a laptop without the older S3 sleep this leaves no sleep mode at all; on others it is a common personal choice.</value></data>
+  <data name="CheckProgramPriority" xml:space="preserve"><value>Fixed priority for single programs</value></data>
+  <data name="CheckProgramPriorityExplain" xml:space="preserve"><value>Windows applies this priority every time the program starts, even after the tool that set it is gone. A low priority can make an app stutter; a high one can take time from audio and input.</value></data>
+  <data name="CheckProgramCfg" xml:space="preserve"><value>Control Flow Guard off for single programs</value></data>
+  <data name="CheckProgramCfgExplain" xml:space="preserve"><value>Control Flow Guard makes memory bugs harder to exploit. Some optimizers turn it off for long lists of games, browsers and tools without saying so.</value></data>
+  <data name="CheckQosPolicies" xml:space="preserve"><value>Network traffic marks and limits (QoS)</value></data>
+  <data name="CheckQosPoliciesExplain" xml:space="preserve"><value>These policies mark (DSCP) or limit the traffic of a program. Home routers and providers usually ignore the marks, and a forgotten limit slows downloads. On a work PC they may come from your company.</value></data>
   <data name="ScriptsTitle" xml:space="preserve">
     <value>Marius Heier scripts</value>
   </data>
@@ -653,6 +725,9 @@ If you continue, it runs with administrator rights after a UAC prompt, and only 
   </data>
   <data name="LinkOkChipset" xml:space="preserve">
     <value>Running with every lane and at full speed. It goes through the chipset, which shares one link to the CPU with USB, SATA and the other devices on it.</value>
+  </data>
+  <data name="LinkLaptopLanes" xml:space="preserve">
+    <value>Running at x{0} of x{1}. In a laptop the maker decides how many lanes this card's connector has: there is nothing to change.</value>
   </data>
   <data name="LinkLanesMissing" xml:space="preserve">
     <value>Running at x{0} instead of x{1}. Usually the slot is narrower or a nearby M.2 or slot shares its lanes: check the lane-sharing table in the motherboard manual, or move the device to a full-width slot.</value>
@@ -1033,7 +1108,6 @@ Removal cannot be undone from TweakHub. A removed device comes back only when Wi
   <data name="PresetHint" xml:space="preserve"><value>Standard recommends only devices that are clearly unused. Gaming also recommends network cards without a cable and audio functions you do not use.</value></data>
   <data name="UndoLast" xml:space="preserve"><value>Undo last disable</value></data>
   <data name="UndoLastHint" xml:space="preserve"><value>Turns back on what the last &quot;Disable unused&quot; run turned off, even if it stopped halfway or before a restart.</value></data>
-  <data name="UndoLastConfirm" xml:space="preserve"><value>Re-enable the devices the last disable run turned off?</value></data>
   <data name="PlanExcludedState" xml:space="preserve"><value>Not in a working state.</value></data>
   <data name="PlanExcludedAvoid" xml:space="preserve"><value>Disabling it is not recommended.</value></data>
   <data name="PlanExcludedClass" xml:space="preserve"><value>Core device class: never offered.</value></data>
@@ -1041,6 +1115,7 @@ Removal cannot be undone from TweakHub. A removed device comes back only when Wi
   <data name="CautionRemoteSession" xml:space="preserve"><value>You are in a Remote Desktop session: disabling this can cut it off.</value></data>
   <data name="CautionNicBound" xml:space="preserve"><value>A virtual switch or bridge uses this card (Hyper-V, virtual machines).</value></data>
   <data name="CautionCable" xml:space="preserve"><value>A cable plugged in later will not work until you re-enable the card.</value></data>
+  <data name="CautionWireless" xml:space="preserve"><value>Wi-Fi or mobile data on this device will not work until you re-enable it.</value></data>
   <data name="PlanExcludedAudioDefault" xml:space="preserve"><value>An active Windows default uses this audio device. Change the default in Windows Sound settings to make the device eligible.</value></data>
   <data name="OpenSoundSettings" xml:space="preserve"><value>Open Windows Sound settings</value></data>
   <data name="SoundEnhancementsHint" xml:space="preserve"><value>To turn off audio enhancements where available, select your output or microphone in Windows Sound settings. This can affect echo cancellation and noise suppression.</value></data>
@@ -1116,4 +1191,7 @@ Removal cannot be undone from TweakHub. A removed device comes back only when Wi
   <data name="InventoryAppImpactSolitaire" xml:space="preserve"><value>You lose access to the games and challenges in this collection.</value></data>
   <data name="InventoryAppImpactFeedback" xml:space="preserve"><value>You lose the app for submitting and following Windows feedback.</value></data>
   <data name="InventoryAppReinstallHint" xml:space="preserve"><value>You can reinstall these apps from Microsoft Store using the app list in TweakHub.</value></data>
+  <data name="EnableAllDone" xml:space="preserve">
+    <value>Devices re-enabled: {0}</value>
+  </data>
 </root>

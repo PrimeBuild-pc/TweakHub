@@ -159,6 +159,12 @@
   <data name="network_reset_CompletionNote" xml:space="preserve">
     <value>在測試連接之前請重新啟動 Windows。</value>
   </data>
+  <data name="network_services_repair_Name" xml:space="preserve"><value>修復遭封鎖的網路服務</value></data>
+  <data name="network_services_repair_Description" xml:space="preserve"><value>啟用被其他工具停用的 Windows 網路服務，並移除阻止 Windows 管理它們的登錄檔鎖定。其他內容維持不變。</value></data>
+  <data name="network_services_repair_Confirmation" xml:space="preserve"><value>TweakHub 會檢查 16 個網路服務。對於每個停用或遭封鎖的服務，它會儲存目前狀態，僅移除封鎖 Windows 的項目，並還原預設啟動類型。已正常運作的服務不會變更。你可以透過「復原網路服務修復」復原。完成後請重新啟動 Windows。</value></data>
+  <data name="network_services_undo_Name" xml:space="preserve"><value>復原網路服務修復</value></data>
+  <data name="network_services_undo_Description" xml:space="preserve"><value>還原由「修復遭封鎖的網路服務」儲存的啟動類型和登錄檔鎖定。</value></data>
+  <data name="network_services_undo_Confirmation" xml:space="preserve"><value>已儲存的服務會回到修復前的停用與封鎖狀態。重新啟動後網路可能無法使用。如果沒有儲存任何內容，就不會有任何變更。</value></data>
   <data name="windows_update_reset_Name" xml:space="preserve">
     <value>Windows 更新元件重設</value>
   </data>
@@ -306,18 +312,6 @@
   <data name="NameRequired" xml:space="preserve">
     <value>名稱是必填項。</value>
   </data>
-  <data name="ScriptCreated" xml:space="preserve">
-    <value>腳本已建立</value>
-  </data>
-  <data name="ScriptUpdated" xml:space="preserve">
-    <value>腳本已更新</value>
-  </data>
-  <data name="ScriptCreatedMessage" xml:space="preserve">
-    <value>腳本 '{0}' 建立成功。</value>
-  </data>
-  <data name="ScriptUpdatedMessage" xml:space="preserve">
-    <value>腳本 '{0}' 更新成功。</value>
-  </data>
   <data name="ScriptRunning" xml:space="preserve">
     <value>腳本執行中</value>
   </data>
@@ -331,12 +325,6 @@
     <value>您確定要刪除腳本 '{0}' 嗎？
 
 此操作無法復原。</value>
-  </data>
-  <data name="ScriptDeleted" xml:space="preserve">
-    <value>腳本已刪除</value>
-  </data>
-  <data name="ScriptDeletedMessage" xml:space="preserve">
-    <value>腳本 '{0}' 已被刪除。</value>
   </data>
   <data name="ScriptLoadError" xml:space="preserve">
     <value># 載入腳本時出錯：
@@ -770,7 +758,6 @@
   <data name="PlaybookAlreadyRunning" xml:space="preserve"><value>已有一個操作手冊正在執行。</value></data>
   <data name="PlaybookStepsCompleted" xml:space="preserve"><value>已完成 {0}/{1} 個步驟。</value></data>
   <data name="PlaybookLogError" xml:space="preserve"><value>無法儲存操作手冊記錄檔：{0}</value></data>
-  <data name="PlaybookRestorePointPrompt" xml:space="preserve"><value>在執行劇本的第一步前建立 Windows 還原點？</value></data>
   <data name="PlaybookSkipRestorePoint" xml:space="preserve"><value>不建立還原點並繼續</value></data>
   <data name="PlaybookPreviewChange" xml:space="preserve"><value>檢測到更改</value></data>
   <data name="PlaybookDnsTarget" xml:space="preserve"><value>可用網路介面卡</value></data>
@@ -798,4 +785,7 @@
   <data name="PlaybookWingetSearchAdd" xml:space="preserve"><value>新增到劇本</value></data>
   <data name="PlaybookWingetSearchPublisher" xml:space="preserve"><value>發佈者：{0}</value></data>
   <data name="PlaybookWingetSearchSource" xml:space="preserve"><value>源：{0}</value></data>
+  <data name="PlaybookRestorePointOption" xml:space="preserve">
+    <value>先建立 Windows 還原點（建議）</value>
+  </data>
 </root>

@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Batteria</value></data>
+  <data name="Description" xml:space="preserve"><value>Salute della batteria, limite di carica e risparmi attivi solo quando il portatile va a batteria.</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Non disponibile</value></data>
+  <data name="Reading" xml:space="preserve"><value>Lettura in corso…</value></data>
+  <data name="Apply" xml:space="preserve"><value>Applica</value></data>
+  <data name="RestoreOriginal" xml:space="preserve"><value>Ripristina originale</value></data>
+  <data name="UnitWh" xml:space="preserve"><value>{0:0.0} Wh</value></data>
+  <data name="UnitWatts" xml:space="preserve"><value>{0:0.0} W</value></data>
+  <data name="UnitPercent" xml:space="preserve"><value>{0:0}%</value></data>
+  <data name="UnitPercentAxis" xml:space="preserve"><value>{0:0}%</value></data>
+  <data name="UnitPercentHour" xml:space="preserve"><value>{0:0.0}% all’ora</value></data>
+  <data name="UnitHours" xml:space="preserve"><value>{0} h {1:00} min</value></data>
+  <data name="UnitHoursAxis" xml:space="preserve"><value>{0:0} h</value></data>
+  <data name="Health" xml:space="preserve"><value>Salute della batteria</value></data>
+  <data name="CapacityOf" xml:space="preserve"><value>{0:0.0} Wh rimasti sui {1:0.0} Wh originali</value></data>
+  <data name="Cycles" xml:space="preserve"><value>Cicli di carica</value></data>
+  <data name="Runtime" xml:space="preserve"><value>Autonomia con carica completa</value></data>
+  <data name="RuntimeNew" xml:space="preserve"><value>Autonomia con batteria nuova</value></data>
+  <data name="Consumption" xml:space="preserve"><value>Consumo medio</value></data>
+  <data name="StandbyLoss" xml:space="preserve"><value>Perdita in standby</value></data>
+  <data name="NearlyFull" xml:space="preserve"><value>Tempo al 95% o più</value></data>
+  <data name="DeepDischarges" xml:space="preserve"><value>Discese sotto il 10%</value></data>
+  <data name="Projection" xml:space="preserve"><value>Data prevista per l’80% di salute</value></data>
+  <data name="ProjectionReached" xml:space="preserve"><value>Già sotto l’80%</value></data>
+  <data name="ProjectionUnknown" xml:space="preserve"><value>Serve più storico</value></data>
+  <data name="LiveCharging" xml:space="preserve"><value>Ora {0}%, in carica a {1:0.0} W</value></data>
+  <data name="LiveDischarging" xml:space="preserve"><value>Ora {0}%, consumo {1:0.0} W</value></data>
+  <data name="LivePluggedIn" xml:space="preserve"><value>Ora {0}%, collegato ma non in carica</value></data>
+  <data name="LiveOnBattery" xml:space="preserve"><value>Ora {0}%, a batteria</value></data>
+  <data name="CreateReport" xml:space="preserve"><value>Crea report PDF</value></data>
+  <data name="CreatingReport" xml:space="preserve"><value>Creazione del report…</value></data>
+  <data name="ReportSaved" xml:space="preserve"><value>Report salvato: {0}</value></data>
+  <data name="ReportSavedHtml" xml:space="preserve"><value>Né Edge né Chrome sono riusciti a creare il PDF: il report è stato salvato come pagina web stampabile: {0}</value></data>
+  <data name="ReportUnavailable" xml:space="preserve"><value>Windows non ha fornito i dati della batteria. Controlla che il servizio Alimentazione sia in esecuzione.</value></data>
+  <data name="PdfFilter" xml:space="preserve"><value>Documento PDF (*.pdf)|*.pdf</value></data>
+  <data name="TurnOnHibernation" xml:space="preserve"><value>Attiva ibernazione</value></data>
+  <data name="HibernationConfirm" xml:space="preserve"><value>Windows crea il file hiberfil.sys sull’unità di sistema, di solito circa il 40% della memoria installata. Serve l’autorizzazione di un amministratore.</value></data>
+  <data name="LimitTitle" xml:space="preserve"><value>Limite di carica</value></data>
+  <data name="LimitDescription" xml:space="preserve"><value>Interrompe la carica prima del 100% e rallenta l’invecchiamento della batteria. Funziona anche con TweakHub chiuso.</value></data>
+  <data name="LimitCurrent" xml:space="preserve"><value>Modalità attuale: {0}</value></data>
+  <data name="LimitCurrentUnknown" xml:space="preserve"><value>Il firmware non comunica la modalità attuale. Scegline una per impostarla.</value></data>
+  <data name="LimitNeedsAdministrator" xml:space="preserve"><value>Su questo portatile la lettura del limite di carica richiede l’autorizzazione di un amministratore.</value></data>
+  <data name="LimitPassword" xml:space="preserve"><value>Il BIOS è protetto da una password di amministratore. Cambia il limite di carica dal BIOS o chiedi a chi gestisce il PC.</value></data>
+  <data name="LimitUnsupported" xml:space="preserve"><value>TweakHub non può impostare un limite di carica su questo modello. Cercalo nell’app del produttore o nel BIOS, oppure usa il promemoria qui sotto.</value></data>
+  <data name="LimitNotConfirmed" xml:space="preserve"><value>Il firmware ha accettato la richiesta ma indica ancora la modalità precedente. Riavvia il PC e ricontrolla.</value></data>
+  <data name="LimitConfirm" xml:space="preserve"><value>TweakHub cambierà il limite di carica in: {0}. La modalità originale viene salvata e puoi ripristinarla. Serve l’autorizzazione di un amministratore.</value></data>
+  <data name="CheckAsAdministrator" xml:space="preserve"><value>Controlla come amministratore</value></data>
+  <data name="ModeWindow" xml:space="preserve"><value>Carica tra {0}% e {1}%</value></data>
+  <data name="ModeStop" xml:space="preserve"><value>Limite {0}%</value></data>
+  <data name="ModeAdaptive" xml:space="preserve"><value>Automatico, gestito dal produttore</value></data>
+  <data name="ModeConservation" xml:space="preserve"><value>Modalità conservazione (si ferma a circa 60% o 80%, secondo il modello)</value></data>
+  <data name="ModeFull" xml:space="preserve"><value>Carica fino al 100%</value></data>
+  <data name="ReminderTitle" xml:space="preserve"><value>Promemoria di carica</value></data>
+  <data name="ReminderDescription" xml:space="preserve"><value>Una notifica ti avvisa quando collegare e quando scollegare il caricatore, su qualsiasi portatile. È un’attività pianificata di Windows, quindi continua a funzionare anche se TweakHub è chiuso o viene rimosso.</value></data>
+  <data name="ReminderLow" xml:space="preserve"><value>Collega al</value></data>
+  <data name="ReminderHigh" xml:space="preserve"><value>Scollega al</value></data>
+  <data name="CardPlugIn" xml:space="preserve"><value>Collega il caricatore</value></data>
+  <data name="CardPlugInText" xml:space="preserve"><value>Ricaricare adesso usura la batteria meno che lasciarla scaricare del tutto.</value></data>
+  <data name="CardUnplug" xml:space="preserve"><value>Scollega il caricatore</value></data>
+  <data name="CardUnplugText" xml:space="preserve"><value>Fermarsi qui invece che al 100% fa durare di più la batteria.</value></data>
+  <data name="SaversTitle" xml:space="preserve"><value>Risparmi a batteria</value></data>
+  <data name="SaversDescription" xml:space="preserve"><value>Modificano la combinazione di risparmio energia attiva solo per l’uso a batteria; con il caricatore collegato non cambia nulla. Disattivando un interruttore torna il valore precedente.</value></data>
+  <data name="AlreadySet" xml:space="preserve"><value>Già impostato così su questo PC.</value></data>
+  <data name="NeedsHibernation" xml:space="preserve"><value>Richiede l’ibernazione, che su questo PC è disattivata.</value></data>
+  <data name="Saver_cpu_boost" xml:space="preserve"><value>Disattiva il boost della CPU</value></data>
+  <data name="Saver_cpu_boost_Text" xml:space="preserve"><value>Il processore resta alla frequenza base: meno calore, meno rumore e più autonomia. I programmi pesanti vanno più lenti.</value></data>
+  <data name="Saver_cooling" xml:space="preserve"><value>Rallenta la CPU prima di accelerare la ventola</value></data>
+  <data name="Saver_cooling_Text" xml:space="preserve"><value>Usa il raffreddamento passivo. La ventola resta più silenziosa, con prestazioni inferiori nei carichi lunghi.</value></data>
+  <data name="Saver_energy_saver" xml:space="preserve"><value>Attiva Risparmio energetico al 50%</value></data>
+  <data name="Saver_energy_saver_Text" xml:space="preserve"><value>Di norma Windows aspetta che la batteria sia quasi scarica. Il risparmio energetico abbassa la luminosità e limita le attività in background.</value></data>
+  <data name="Saver_pcie" xml:space="preserve"><value>Massimo risparmio PCI Express</value></data>
+  <data name="Saver_pcie_Text" xml:space="preserve"><value>Permette ai collegamenti di SSD, Wi-Fi e scheda video di dormire più a fondo quando sono inattivi.</value></data>
+  <data name="Saver_wifi" xml:space="preserve"><value>Risparmio energetico Wi-Fi</value></data>
+  <data name="Saver_wifi_Text" xml:space="preserve"><value>La scheda wireless riposa tra una trasmissione e l’altra. La latenza può salire leggermente.</value></data>
+  <data name="Saver_usb" xml:space="preserve"><value>Sospensione selettiva USB</value></data>
+  <data name="Saver_usb_Text" xml:space="preserve"><value>Spegne i dispositivi USB inattivi. Alcuni mouse o adattatori vecchi impiegano un attimo a riattivarsi.</value></data>
+  <data name="Saver_standby_network" xml:space="preserve"><value>Disconnetti la rete in standby</value></data>
+  <data name="Saver_standby_network_Text" xml:space="preserve"><value>Il PC smette di scaricare posta e aggiornamenti mentre dorme, causa comune di batteria scarica nello zaino.</value></data>
+  <data name="Saver_wake_timers" xml:space="preserve"><value>Blocca i timer di riattivazione</value></data>
+  <data name="Saver_wake_timers_Text" xml:space="preserve"><value>Attività pianificate e aggiornamenti non possono svegliare il portatile mentre è a batteria.</value></data>
+  <data name="Saver_hibernate_after" xml:space="preserve"><value>Iberna dopo 2 ore di standby</value></data>
+  <data name="Saver_hibernate_after_Text" xml:space="preserve"><value>Salva la sessione su disco e spegne il PC, così una notte in standby non svuota la batteria.</value></data>
+  <data name="Saver_lid" xml:space="preserve"><value>Iberna alla chiusura del coperchio</value></data>
+  <data name="Saver_lid_Text" xml:space="preserve"><value>Consumo zero a coperchio chiuso. La ripresa richiede qualche secondo in più rispetto allo standby.</value></data>
+  <data name="FindingHealthy" xml:space="preserve"><value>La batteria è in buone condizioni</value></data>
+  <data name="FindingHealthyText" xml:space="preserve"><value>Capacità residua: {0:0}% di quella originale.</value></data>
+  <data name="FindingWorn" xml:space="preserve"><value>La batteria è usurata</value></data>
+  <data name="FindingWornText" xml:space="preserve"><value>Capacità residua: {0:0}% di quella originale. Sotto l’80% la minore autonomia si nota; valuta la sostituzione se non ti basta.</value></data>
+  <data name="FindingReplace" xml:space="preserve"><value>La batteria è da sostituire</value></data>
+  <data name="FindingReplaceText" xml:space="preserve"><value>Capacità residua: solo {0:0}% di quella originale. Il PC può spegnersi all’improvviso. Se la scocca o il touchpad sono gonfi, smetti di usare la batteria e falla controllare.</value></data>
+  <data name="FindingWearsFast" xml:space="preserve"><value>La capacità cala più in fretta del previsto</value></data>
+  <data name="FindingWearsFastText" xml:space="preserve"><value>Capacità persa: {0:0}% in {1} cicli. Di solito dipende dal calore o da lunghi periodi al 100%, ma anche la misura può essere imprecisa: una scarica e una ricarica complete la correggono. Se la garanzia è ancora valida, conserva questo report.</value></data>
+  <data name="FindingNearlyFull" xml:space="preserve"><value>La batteria è quasi sempre piena</value></data>
+  <data name="FindingNearlyFullText" xml:space="preserve"><value>Tempo passato al 95% o più negli ultimi giorni: {0:0}%. È il livello a cui invecchia più in fretta. Imposta il limite di carica all’80%.</value></data>
+  <data name="FindingDeepDischarge" xml:space="preserve"><value>La batteria si scarica spesso troppo</value></data>
+  <data name="FindingDeepDischargeText" xml:space="preserve"><value>Negli ultimi giorni è scesa sotto il 10% {0} volte. Ricaricarla intorno al 30% la affatica meno.</value></data>
+  <data name="FindingStandbyDrain" xml:space="preserve"><value>Consumo elevato in standby</value></data>
+  <data name="FindingStandbyDrainText" xml:space="preserve"><value>Perdita mentre il PC dorme: {0:0.0}% all’ora, circa {1:0}% in una notte. Disconnetti la rete in standby o usa l’ibernazione.</value></data>
+  <data name="FindingHibernationOff" xml:space="preserve"><value>L’ibernazione è disattivata</value></data>
+  <data name="FindingHibernationOffText" xml:space="preserve"><value>In standby il PC continua a consumare finché la batteria è vuota e il lavoro non salvato va perso. Con l’ibernazione attiva Windows salva la sessione e si spegne.</value></data>
+  <data name="FindingThrottlingOff" xml:space="preserve"><value>La limitazione del consumo è disattivata</value></data>
+  <data name="FindingThrottlingOffText" xml:space="preserve"><value>I programmi in background vanno al massimo anche a batteria. È una modifica da PC fisso: disattiva “{0}” nella sezione {1}.</value></data>
+  <data name="FindingHighMinimumCpu" xml:space="preserve"><value>A batteria la CPU non rallenta mai</value></data>
+  <data name="FindingHighMinimumCpuText" xml:space="preserve"><value>Lo stato minimo del processore a batteria è 50% o più. Impostalo al 5% nella sezione {0}.</value></data>
+  <data name="FindingUsbSuspendOff" xml:space="preserve"><value>A batteria i dispositivi USB non riposano mai</value></data>
+  <data name="FindingUsbSuspendOffText" xml:space="preserve"><value>La sospensione selettiva USB è disattivata a batteria. Attivala in Risparmi a batteria.</value></data>
+  <data name="ReportTitle" xml:space="preserve"><value>Report della batteria</value></data>
+  <data name="FindingsTitle" xml:space="preserve"><value>Valutazione e consigli</value></data>
+  <data name="ChartHealth" xml:space="preserve"><value>Capacità nel tempo</value></data>
+  <data name="ChartHealthNote" xml:space="preserve"><value>Capacità a carica completa rispetto a quella originale. Sotto l’80% una batteria si considera usurata.</value></data>
+  <data name="ChartWornLine" xml:space="preserve"><value>Usurata {0}%</value></data>
+  <data name="ChartRuntime" xml:space="preserve"><value>Autonomia con carica completa</value></data>
+  <data name="ChartRuntimeNote" xml:space="preserve"><value>Ore stimate per ogni periodo, dal consumo misurato durante l’uso a batteria.</value></data>
+  <data name="ChartLevel" xml:space="preserve"><value>Livello di carica negli ultimi giorni</value></data>
+  <data name="ChartLevelNote" xml:space="preserve"><value>Le batterie al litio durano di più se restano tra il 30% e l’80%.</value></data>
+  <data name="BatteryDetails" xml:space="preserve"><value>Dettagli della batteria</value></data>
+  <data name="HistoryDetails" xml:space="preserve"><value>Storico</value></data>
+  <data name="ColumnBattery" xml:space="preserve"><value>Batteria</value></data>
+  <data name="ColumnChemistry" xml:space="preserve"><value>Chimica</value></data>
+  <data name="ColumnDesign" xml:space="preserve"><value>Capacità originale</value></data>
+  <data name="ColumnFull" xml:space="preserve"><value>Carica completa attuale</value></data>
+  <data name="ColumnPeriod" xml:space="preserve"><value>Periodo</value></data>
+  <data name="ColumnOnBattery" xml:space="preserve"><value>In uso a batteria</value></data>
+  <data name="ColumnPluggedIn" xml:space="preserve"><value>Collegato</value></data>
+  <data name="ReportFooter" xml:space="preserve"><value>Creato da TweakHub con i dati della batteria di Windows. La capacità è stimata dall’elettronica della batteria e può variare di qualche punto.</value></data>
+  <data name="ModeHpHealth" xml:space="preserve"><value>Modalità salute HP (circa 80%, non rispettata su tutti i modelli)</value></data>
+  <data name="LimitHpNote" xml:space="preserve"><value>Un’attività di Windows mette in pausa la carica al limite e la riprende più in basso, anche senza TweakHub. Il PC resta attivo fino al limite; lo schermo può spegnersi. Se prima chiudi il coperchio o scegli Sospendi, la carica si ferma al livello attuale e continua al risveglio del PC. Il limite potrebbe non valere con il PC spento, o se colleghi il caricatore mentre è sospeso.</value></data>
+</root>

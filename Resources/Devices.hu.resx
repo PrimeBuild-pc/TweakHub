@@ -30,6 +30,42 @@
   <data name="TabChecks" xml:space="preserve">
     <value>Finomhangolás-ellenőrzés</value>
   </data>
+  <data name="NvidiaTitle" xml:space="preserve"><value>NVIDIA illesztőprogram beállításai</value></data>
+  <data name="NvidiaDescription" xml:space="preserve"><value>Az NVIDIA illesztőprogram néhány globális beállítása, ugyanazok, mint az NVIDIA Vezérlőpultban. Csak azt válassza, amire szüksége van: minden saját beállítás nélküli programra érvényesek, a következő indításuktól. A nyereség a játéktól függ, és nem garantált.</value></data>
+  <data name="NvidiaApplySelected" xml:space="preserve"><value>Kijelöltek alkalmazása</value></data>
+  <data name="NvidiaSelectFirst" xml:space="preserve"><value>Először jelöljön ki legalább egy beállítást.</value></data>
+  <data name="NvidiaNow" xml:space="preserve"><value>Jelenleg: {0}</value></data>
+  <data name="NvidiaSuggested" xml:space="preserve"><value>Javasolt: {0}</value></data>
+  <data name="NvidiaAlreadySet" xml:space="preserve"><value>Már a javasolt értékre van állítva.</value></data>
+  <data name="NvidiaDriverDefault" xml:space="preserve"><value>{0} (az illesztőprogram alapértéke)</value></data>
+  <data name="NvidiaDriverDecides" xml:space="preserve"><value>az illesztőprogram dönt</value></data>
+  <data name="NvidiaApplicationDecides" xml:space="preserve"><value>az alkalmazás dönt</value></data>
+  <data name="NvidiaUnlimited" xml:space="preserve"><value>korlátlan</value></data>
+  <data name="NvidiaUnsupported" xml:space="preserve"><value>Ebben az illesztőprogram-verzióban nem érhető el.</value></data>
+  <data name="NvidiaUnavailable" xml:space="preserve"><value>Nem érhető el: az NVIDIA illesztőprogram nincs telepítve vagy nem válaszol.</value></data>
+  <data name="NvidiaNeedsAdministrator" xml:space="preserve"><value>Az NVIDIA illesztőprogram rendszergazdai jogot kér ehhez a módosításhoz. Indítsa a TweakHubot rendszergazdaként, és próbálja újra.</value></data>
+  <data name="NvidiaError" xml:space="preserve"><value>Az NVIDIA illesztőprogram hibát adott vissza ({0}).</value></data>
+  <data name="NvidiaVerifyFailed" xml:space="preserve"><value>Az illesztőprogram nem tartotta meg az új értéket. Az előző mentve van, és továbbra is visszaállítható.</value></data>
+  <data name="NvidiaApplyConfirm" xml:space="preserve"><value>Módosítja ezeket a globális illesztőprogram-beállításokat? A jelenlegi értékek előbb mentésre kerülnek.</value></data>
+  <data name="NvidiaRestoreConfirm" xml:space="preserve"><value>Visszaállítja a TweakHub módosítása előtti értéket?</value></data>
+  <data name="NvidiaShaderCacheName" xml:space="preserve"><value>Árnyékoló-gyorsítótár mérete</value></data>
+  <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>Lehetővé teszi, hogy az illesztőprogram minden lefordított árnyékolót megtartson, így a játékok kevesebbet fordítanak újra. A játék közbeni fordítás akadozást okozhat. Ára: több lemezterület.</value></data>
+  <data name="NvidiaPowerModeName" xml:space="preserve"><value>Energiagazdálkodási mód</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Magas órajelen tartja a videokártyát, amíg egy program használja, ahelyett hogy kis terhelésnél csökkentené. Segíthet, ha a képkockaszám az órajellel együtt esik. Ára: több fogyasztás, hő és zaj; akkumulátorról kerülje.</value></data>
+  <data name="NvidiaPreRenderedName" xml:space="preserve"><value>Előre renderelt képkockák maximális száma</value></data>
+  <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>A processzor csak egy képkockát készít elő előre, így kisebb a beviteli késés, ha a videokártya a korlát. A DirectX 12 és Vulkan játékok maguk döntenek. Ára: csökkenhet a képkockaszám, vagy kevésbé lehet egyenletes.</value></data>
+  <data name="NvidiaTextureQualityName" xml:space="preserve"><value>Textúraszűrés - minőség</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>A leggyorsabb textúraszűrést használja. A nyereség kicsi, és csak akkor számít, ha a videokártya a korlát. Ára: a ferdén látott textúrák vibrálhatnak vagy kevésbé élesek.</value></data>
+  <data name="NvidiaPower0" xml:space="preserve"><value>Adaptív</value></data>
+  <data name="NvidiaPower1" xml:space="preserve"><value>Maximális teljesítmény előnyben részesítése</value></data>
+  <data name="NvidiaPower2" xml:space="preserve"><value>Illesztőprogram által vezérelt</value></data>
+  <data name="NvidiaPower3" xml:space="preserve"><value>Egyenletes teljesítmény előnyben részesítése</value></data>
+  <data name="NvidiaPower4" xml:space="preserve"><value>Minimális fogyasztás előnyben részesítése</value></data>
+  <data name="NvidiaPower5" xml:space="preserve"><value>Optimális energiafogyasztás</value></data>
+  <data name="NvidiaTextureHighQuality" xml:space="preserve"><value>Kiváló minőség</value></data>
+  <data name="NvidiaTextureQuality" xml:space="preserve"><value>Minőség</value></data>
+  <data name="NvidiaTexturePerformance" xml:space="preserve"><value>Teljesítmény</value></data>
+  <data name="NvidiaTextureHighPerformance" xml:space="preserve"><value>Nagy teljesítmény</value></data>
   <data name="TabTools" xml:space="preserve">
     <value>Eszközök és források</value>
   </data>
@@ -168,6 +204,11 @@
   <data name="MsiNotSupported" xml:space="preserve">
     <value>Az eszköz illesztőprogramja nem deklarál MSI-támogatást.</value>
   </data>
+  <data name="ColumnHardware" xml:space="preserve"><value>Hardveres támogatás</value></data>
+  <data name="MsiHardwareMaximum" xml:space="preserve"><value>{0} (legfeljebb {1})</value></data>
+  <data name="MsiBlockedStorage" xml:space="preserve"><value>A tárolóvezérlők úgy maradnak, ahogy a Windows beállította őket: egy rossz érték itt megakadályozhatja a számítógép elindulását.</value></data>
+  <data name="MsiBlockedHardware" xml:space="preserve"><value>Ennek az eszköznek a hardvere nem támogatja az MSI-t, ezért a bekapcsolása működésképtelenné teheti.</value></data>
+  <data name="MsiBlockedDriver" xml:space="preserve"><value>Az eszköz illesztőprogramja kikapcsolja az MSI-t, ezért a TweakHub nem kényszeríti ki.</value></data>
   <data name="AffinityHint" xml:space="preserve">
     <value>Jelölje ki az eszköz megszakításait kezelhető CPU-kat. Az aktuális beállítás megtartásához hagyja mindet kikapcsolva; az automatikushoz az „Eredeti visszaállítása” gombot használja.</value>
   </data>
@@ -537,6 +578,37 @@
   <data name="CheckProcessorStateRangeExplain" xml:space="preserve">
     <value>Egy finomhangoló eszköz lecsökkentette a minimális processzorállapot Windows által engedett legnagyobb értékét (normál esetben 100%). A beállítás ezen az értéken ragad, az energiaséma-szerkesztő nem tudja emelni, és a CPU-visszafogás finomhangolás sikertelen lehet. A javítás visszaállítja a Windows 100%-os korlátját.</value>
   </data>
+  <data name="CheckStatusReview" xml:space="preserve"><value>Nem a Windows alapértéke, talán szándékosan</value></data>
+  <data name="CheckSetByTweakHub" xml:space="preserve"><value>Ezt Ön kapcsolta ki a TweakHubban (Registry-beállítások › Biztonság csökkentése): ez az Ön döntése, nem egy másik eszköz által hagyott kár. A „Visszavonás” visszaállítja az előző értéket.</value></data>
+  <data name="CheckItemSetByTweakHub" xml:space="preserve"><value>Ön állította be a TweakHubban</value></data>
+  <data name="ChecksReviewSummary" xml:space="preserve"><value>{0} átnézendő: lehet, hogy szándékosan állították be őket.</value></data>
+  <data name="CheckItemsHint" xml:space="preserve"><value>Ezeket Ön vagy egy másik program (például a ThreadPilot) szándékosan is beállíthatta. Csak azokat jelölje ki, amelyeket vissza szeretne állítani a Windows alapértelmezésére.</value></data>
+  <data name="CheckSelectFirst" xml:space="preserve"><value>Először jelöljön ki legalább egy bejegyzést.</value></data>
+  <data name="RepairBitLockerNote" xml:space="preserve"><value>Ez egy rendszerindítási beállítást módosít. Ha a BitLocker be van kapcsolva, tartsa kéznél a helyreállítási kulcsot: a Windows a következő újraindításkor kérheti.</value></data>
+  <data name="CheckBcdHardware" xml:space="preserve"><value>Kényszerített processzor- és PCI-indítási beállítások</value></data>
+  <data name="CheckBcdHardwareExplain" xml:space="preserve"><value>Az x2apicpolicy, usephysicaldestination, configaccesspolicy, usefirmwarepcisettings és xsavedisable felülírja, amit a Windows magától észlel. Megakadályozhatják a számítógép elindulását, az xsavedisable pedig kikapcsolja az AVX-et, amelyre sok játéknak szüksége van.</value></data>
+  <data name="CheckBcdLimits" xml:space="preserve"><value>Korlátozott processzor vagy memória indításkor</value></data>
+  <data name="CheckBcdLimitsExplain" xml:space="preserve"><value>A numproc, truncatememory és removememory hatására a Windows kevesebb processzort vagy memóriát használ, mint amennyi a gépben van. Ezek tesztbeállítások, amelyeket gyakran tévedésből állítanak be az msconfigban.</value></data>
+  <data name="CheckBcdSecurity" xml:space="preserve"><value>Indítási védelmek kikapcsolva</value></data>
+  <data name="CheckBcdSecurityExplain" xml:space="preserve"><value>A nointegritychecks kihagyja az illesztőprogram-aláírások ellenőrzését, a disableelamdrivers kihagyja a korán induló víruskereső illesztőprogramot, az nx AlwaysOff pedig kikapcsolja az adatvégrehajtás megakadályozását. Egyik sem teszi gyorsabbá a gépet.</value></data>
+  <data name="CheckBcdHypervisor" xml:space="preserve"><value>Windows hipervizor kikapcsolva</value></data>
+  <data name="CheckBcdHypervisorExplain" xml:space="preserve"><value>Ha a hypervisorlaunchtype értéke off, a memóriaintegritás, a WSL 2, a Windows Sandbox és a Hyper-V nem futhat. Van, aki más virtuálisgép-programok miatt választja ezt; ha szüksége van ezekre a funkciókra, állítsa vissza.</value></data>
+  <data name="CheckSystemMitigations" xml:space="preserve"><value>Exploitvédelmek kikapcsolva az egész rendszeren</value></data>
+  <data name="CheckSystemMitigationsExplain" xml:space="preserve"><value>A vezérlésiforgalom-védelem (Control Flow Guard), a memória véletlenszerű elrendezése (ASLR), a halomellenőrzés vagy a SEHOP minden programnál ki van kapcsolva. Így bármely alkalmazás sebezhetősége könnyebben kihasználható.</value></data>
+  <data name="CheckDpcSettings" xml:space="preserve"><value>Illesztőprogramok munkasora és felügyelete</value></data>
+  <data name="CheckDpcSettingsExplain" xml:space="preserve"><value>Ezek az értékek megváltoztatják, mikor futtatja a Windows az illesztőprogramok késleltetett feladatait (DPC), és mikor állítja le az elakadt illesztőprogramot. A tiszta Windows nem határozza meg őket; felügyelet nélkül egy hibás illesztőprogram lefagyasztja a gépet, és nem marad hibajelentés.</value></data>
+  <data name="CheckGpuTimeout" xml:space="preserve"><value>Grafikus illesztőprogram helyreállítása</value></data>
+  <data name="CheckGpuTimeoutExplain" xml:space="preserve"><value>A TdrLevel megakadályozza, hogy a Windows újraindítsa a nem válaszoló grafikus illesztőprogramot, így egy rövid akadás lefagyott képernyővé vagy összeomlássá válik. A Microsoft csak illesztőprogram-teszteléshez dokumentálja.</value></data>
+  <data name="CheckNvmeDriver" xml:space="preserve"><value>Kényszerített NVMe-sorok</value></data>
+  <data name="CheckNvmeDriverExplain" xml:space="preserve"><value>A sorok számát, mélységét és a megszakítások csoportosítását általában a Windows és az egyes SSD-k egyeztetik. A rögzített értékek meghaladhatják a meghajtó képességeit, és lassú elérést vagy tárolási hibákat okozhatnak.</value></data>
+  <data name="CheckModernStandby" xml:space="preserve"><value>Modern Standby kikapcsolva</value></data>
+  <data name="CheckModernStandbyExplain" xml:space="preserve"><value>A PlatformAoAcOverride kikapcsolja a Modern Standby funkciót. A régebbi S3 alvó állapot nélküli laptopon így nem marad alvó mód; más gépeken ez gyakori személyes döntés.</value></data>
+  <data name="CheckProgramPriority" xml:space="preserve"><value>Rögzített prioritás egyes programokhoz</value></data>
+  <data name="CheckProgramPriorityExplain" xml:space="preserve"><value>A Windows ezt a prioritást a program minden indításakor alkalmazza, akkor is, ha a beállító eszköz már nincs meg. Az alacsony prioritás akadozást okozhat az alkalmazásban; a magas időt vehet el a hangtól és a beviteltől.</value></data>
+  <data name="CheckProgramCfg" xml:space="preserve"><value>Vezérlésiforgalom-védelem kikapcsolva egyes programoknál</value></data>
+  <data name="CheckProgramCfgExplain" xml:space="preserve"><value>A vezérlésiforgalom-védelem (Control Flow Guard) megnehezíti a memóriahibák kihasználását. Egyes optimalizálók szó nélkül kikapcsolják játékok, böngészők és eszközök hosszú listáinál.</value></data>
+  <data name="CheckQosPolicies" xml:space="preserve"><value>Hálózati forgalom jelölései és korlátai (QoS)</value></data>
+  <data name="CheckQosPoliciesExplain" xml:space="preserve"><value>Ezek a házirendek megjelölik (DSCP) vagy korlátozzák egy program forgalmát. Az otthoni útválasztók és a szolgáltatók általában figyelmen kívül hagyják a jelöléseket, egy elfelejtett korlát pedig lassítja a letöltéseket. Munkahelyi gépen a cégétől is származhatnak.</value></data>
   <data name="ScriptsTitle" xml:space="preserve">
     <value>Marius Heier szkriptjei</value>
   </data>
@@ -653,6 +725,9 @@ Ha folytatja, UAC-kérés után rendszergazdai jogosultsággal fut, és csak add
   </data>
   <data name="LinkOkChipset" xml:space="preserve">
     <value>Minden sávval és teljes sebességgel fut. A lapkakészleten halad át, amely egyetlen kapcsolaton osztozik a CPU felé az USB, SATA és a többi rajta lévő eszközzel.</value>
+  </data>
+  <data name="LinkLaptopLanes" xml:space="preserve">
+    <value>x{0} sávon fut a(z) x{1} helyett. Laptopban a gyártó dönti el, hány sávja van a kártya csatlakozójának: nincs mit módosítani.</value>
   </data>
   <data name="LinkLanesMissing" xml:space="preserve">
     <value>x{1} helyett x{0} szélességgel fut. Általában a foglalat keskenyebb, vagy egy közeli M.2 vagy foglalat osztozik a sávjain: nézze meg az alaplap kézikönyvének sávmegosztási táblázatát, vagy helyezze az eszközt teljes szélességű foglalatba.</value>
@@ -1033,7 +1108,6 @@ Az eltávolítás a TweakHubból nem vonható vissza. Az eltávolított eszköz 
   <data name="PresetHint" xml:space="preserve"><value>A Normál csak a nyilvánvalóan nem használt eszközöket javasolja. A Játék a kábel nélküli hálózati kártyákat és a nem használt hangfunkciókat is.</value></data>
   <data name="UndoLast" xml:space="preserve"><value>Utolsó letiltás visszavonása</value></data>
   <data name="UndoLastHint" xml:space="preserve"><value>Visszakapcsolja, amit az utolsó „Nem használtak letiltása” futtatás kikapcsolt, akkor is, ha félúton vagy újraindítás előtt megállt.</value></data>
-  <data name="UndoLastConfirm" xml:space="preserve"><value>Újraengedélyezi az utolsó letiltáskor kikapcsolt eszközöket?</value></data>
   <data name="PlanExcludedState" xml:space="preserve"><value>Nincs működő állapotban.</value></data>
   <data name="PlanExcludedAvoid" xml:space="preserve"><value>A letiltása nem ajánlott.</value></data>
   <data name="PlanExcludedClass" xml:space="preserve"><value>Alapvető eszközosztály: soha nem ajánljuk fel.</value></data>
@@ -1041,6 +1115,7 @@ Az eltávolítás a TweakHubból nem vonható vissza. Az eltávolított eszköz 
   <data name="CautionRemoteSession" xml:space="preserve"><value>Távoli asztali munkamenetben van: a letiltása megszakíthatja.</value></data>
   <data name="CautionNicBound" xml:space="preserve"><value>Egy virtuális kapcsoló vagy híd használja ezt a kártyát (Hyper-V, virtuális gépek).</value></data>
   <data name="CautionCable" xml:space="preserve"><value>A később bedugott kábel nem fog működni, amíg újra nem engedélyezi a kártyát.</value></data>
+  <data name="CautionWireless" xml:space="preserve"><value>Az eszköz Wi-Fi- vagy mobiladat-kapcsolata nem fog működni, amíg újra nem engedélyezi az eszközt.</value></data>
   <data name="PlanExcludedAudioDefault" xml:space="preserve"><value>Egy aktív Windows-alapértelmezés ezt a hangeszközt használja. A jogosultsághoz módosítsa az alapértelmezést a Windows hangbeállításaiban.</value></data>
   <data name="OpenSoundSettings" xml:space="preserve"><value>Windows hangbeállítások megnyitása</value></data>
   <data name="SoundEnhancementsHint" xml:space="preserve"><value>A hangjavítások kikapcsolásához (ahol elérhető) válassza ki a kimenetet vagy mikrofont a Windows hangbeállításaiban. Ez befolyásolhatja a visszhang- és zajszűrést.</value></data>
@@ -1118,4 +1193,7 @@ Az eltávolítás a TweakHubból nem vonható vissza. Az eltávolított eszköz 
   <data name="InventoryAppImpactSolitaire" xml:space="preserve"><value>Elveszíti a hozzáférést a gyűjtemény játékaihoz és kihívásaihoz.</value></data>
   <data name="InventoryAppImpactFeedback" xml:space="preserve"><value>Elveszíti a Windows-visszajelzések beküldésére és követésére szolgáló alkalmazást.</value></data>
   <data name="InventoryAppReinstallHint" xml:space="preserve"><value>Ezeket az alkalmazásokat a Microsoft Store-ból telepítheti újra a TweakHub alkalmazáslistájával.</value></data>
+  <data name="EnableAllDone" xml:space="preserve">
+    <value>Újra engedélyezett eszközök: {0}</value>
+  </data>
 </root>

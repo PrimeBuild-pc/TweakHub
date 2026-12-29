@@ -948,7 +948,7 @@ Có thể do thiếu quyền hoặc ứng dụng đích không khả dụng.</va
     <value>Môi trường cứu hộ miễn phí dựa trên Windows 11, có công cụ chẩn đoán, đặt lại mật khẩu, phân vùng, sao lưu và cứu dữ liệu. Ghi ISO vào USB bằng Rufus hoặc Ventoy và xác minh mã kiểm tra trước. Chỉ mở trang chính thức.</value>
   </data>
   <data name="DescriptionSCSKiller" xml:space="preserve">
-    <value>Biên dịch trước shader của game vào bộ đệm trình điều khiển NVIDIA hoặc AMD trước khi chơi để giảm giật do biên dịch shader. Cập nhật trình điều khiển sẽ xóa bộ đệm, nên hãy làm nóng lại sau đó. GPL-3.0; bản tải chính thức chỉ là các bản phát hành GitHub mà mục này mở.</value>
+    <value>Biên dịch trước shader của game vào bộ đệm trình điều khiển NVIDIA hoặc AMD trước khi chơi để giảm giật do biên dịch shader. Cập nhật trình điều khiển sẽ xóa bộ đệm, nên hãy làm nóng lại sau đó. GPL-3.0. Trình ghi tùy chọn thêm một tệp DLL vào thư mục game: không dùng với game có chống gian lận.</value>
   </data>
   <data name="DescriptionOpenBoardView" xml:space="preserve">
     <value>Trình xem mã nguồn mở cho tệp .brd và các tệp boardview khác dùng khi sửa bo mạch chủ và GPU ở mức linh kiện. Tệp boardview đến từ bên thứ ba; chỉ mở tệp từ nguồn bạn tin cậy. Chỉ mở trang bản phát hành chính thức.</value>
@@ -1232,6 +1232,15 @@ Có thể do thiếu quyền hoặc ứng dụng đích không khả dụng.</va
   <data name="DescriptionWiretap" xml:space="preserve">
     <value>Theo dõi lưu lượng mạng cục bộ. Trình cài đặt bắt gói trên Windows cần Npcap.</value>
   </data>
+  <data name="OpenGuides" xml:space="preserve">
+    <value>Hướng dẫn</value>
+  </data>
+  <data name="DescriptionNvidiaModsMats" xml:space="preserve">
+    <value>Công cụ chẩn đoán nội bộ của NVIDIA: MATS kiểm tra bộ nhớ video theo kênh và chip, MODS kiểm tra toàn bộ card đồ họa</value>
+  </data>
+  <data name="DescriptionAmdTserverAgt" xml:space="preserve">
+    <value>Công cụ chẩn đoán nội bộ của AMD: TServer kiểm tra bộ nhớ video theo kênh, AGT đọc và điều khiển GPU</value>
+  </data>
   <data name="OpenWebsite" xml:space="preserve">
     <value>Mở website</value>
   </data>
@@ -1407,5 +1416,23 @@ Sau đó bạn có {2} giây để xác nhận thiết bị vẫn hoạt động
   </data>
   <data name="DescriptionRevoUninstaller" xml:space="preserve">
     <value>Gỡ chương trình và xóa những gì chúng để lại</value>
+  </data>
+  <data name="DescriptionStuttometer" xml:space="preserve">
+    <value>Cho biết nguyên nhân có khả năng gây ra từng lần giật trong game: biên dịch shader, bộ nhớ đồ họa, trình điều khiển, ổ đĩa hoặc tiến trình khác chiếm CPU. Không cần cài đặt, mã nguồn mở (GPL-3.0); cần quyền quản trị viên.</value>
+  </data>
+  <data name="DescriptionVideoMemoryStressTest" xml:space="preserve">
+    <value>Bài kiểm tra DirectX tìm lỗi bộ nhớ card đồ họa</value>
+  </data>
+  <data name="DescriptionMemtestCL" xml:space="preserve">
+    <value>Bài kiểm tra OpenCL bằng dòng lệnh tìm lỗi bộ nhớ và logic của GPU</value>
+  </data>
+  <data name="DescriptionFlexBVFree" xml:space="preserve">
+    <value>Trình xem boardview để sửa bo mạch ở cấp linh kiện, bản miễn phí</value>
+  </data>
+  <data name="DescriptionAMDVBFlashModded" xml:space="preserve">
+    <value>AMDVBFlash đã chỉnh sửa cho Radeon RX 9000 (RDNA4); tệp đính kèm ở bài đầu tiên</value>
+  </data>
+  <data name="DescriptionHPChargeLimit" xml:space="preserve">
+    <value>Ngăn laptop HP sạc quá mức bạn chọn để làm chậm chai pin. Không chính thức, chỉ cho HP, chưa ký số: hãy thử trên máy của bạn trước.</value>
   </data>
 </root>

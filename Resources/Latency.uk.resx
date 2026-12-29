@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Затримки драйверів (DPC/ISR)</value></data>
+  <data name="Description" xml:space="preserve"><value>Вимірює, скільки процесорного часу кожен драйвер витрачає на відкладені виклики процедур (DPC) та обробники переривань (ISR). Запустіть гру або потрібне навантаження, а потім виміряйте. У системі нічого не змінюється.</value></data>
+  <data name="Duration" xml:space="preserve"><value>Тривалість</value></data>
+  <data name="Seconds" xml:space="preserve"><value>{0} с</value></data>
+  <data name="Measure" xml:space="preserve"><value>Виміряти</value></data>
+  <data name="Measuring" xml:space="preserve"><value>Триває вимірювання, {0} с. Користуйтеся комп’ютером як зазвичай.</value></data>
+  <data name="NeedsAdmin" xml:space="preserve"><value>Для трасування ядра потрібні права адміністратора.</value></data>
+  <data name="NeedsAdminAccount" xml:space="preserve"><value>Для трасування ядра потрібні права адміністратора. Увійдіть в обліковий запис адміністратора, щоб скористатися ним.</value></data>
+  <data name="RestartAsAdmin" xml:space="preserve"><value>Перезапустити від імені адміністратора</value></data>
+  <data name="ColumnDriver" xml:space="preserve"><value>Драйвер</value></data>
+  <data name="ColumnProduct" xml:space="preserve"><value>Продукт і компанія</value></data>
+  <data name="ColumnTotal" xml:space="preserve"><value>Усього (мс)</value></data>
+  <data name="ColumnShare" xml:space="preserve"><value>ЦП (%)</value></data>
+  <data name="ColumnEvents" xml:space="preserve"><value>Події</value></data>
+  <data name="ColumnLongest" xml:space="preserve"><value>Найдовший (мкс)</value></data>
+  <data name="ColumnCpus" xml:space="preserve"><value>ЦП</value></data>
+  <data name="Summary" xml:space="preserve"><value>Виявлено драйверів: {0}. Тривалість вимірювання: {1:0.#} с. Загальний час DPC і переривань: {2:0.##} мс.</value></data>
+  <data name="EventsLost" xml:space="preserve"><value>Windows втратила подій: {0}, тому підсумки нижчі за реальні.</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>Вимірювання скасовано.</value></data>
+  <data name="NoData" xml:space="preserve"><value>Не зафіксовано жодного DPC чи переривання.</value></data>
+  <data name="Failed" xml:space="preserve"><value>Не вдалося виконати вимірювання: {0}</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Невідома адреса</value></data>
+  <data name="Note" xml:space="preserve"><value>Час зараховується файлу, що містить процедуру. Системні та каркасні файли (ntoskrnl.exe, Wdf01000.sys, ndis.sys, storport.sys) виконують роботу й за інші драйвери. ЦП (%) — частка від усіх логічних процесорів за час вимірювання.</value></data>
+</root>

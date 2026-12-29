@@ -159,6 +159,12 @@
   <data name="network_reset_CompletionNote" xml:space="preserve">
     <value>Reinicia Windows antes de probar la conexión.</value>
   </data>
+  <data name="network_services_repair_Name" xml:space="preserve"><value>Reparar los servicios de red bloqueados</value></data>
+  <data name="network_services_repair_Description" xml:space="preserve"><value>Habilita los servicios de red de Windows que otra herramienta deshabilitó y quita los bloqueos del Registro que impiden a Windows administrarlos. Todo lo demás queda como está.</value></data>
+  <data name="network_services_repair_Confirmation" xml:space="preserve"><value>TweakHub comprueba 16 servicios de red. Para cada uno deshabilitado o bloqueado, guarda el estado actual, quita solo las entradas que bloquean a Windows y restablece el tipo de inicio predeterminado. Los servicios que ya funcionan no se modifican. Puedes deshacerlo con «Deshacer la reparación de los servicios de red». Reinicia Windows al terminar.</value></data>
+  <data name="network_services_undo_Name" xml:space="preserve"><value>Deshacer la reparación de los servicios de red</value></data>
+  <data name="network_services_undo_Description" xml:space="preserve"><value>Recupera los tipos de inicio y los bloqueos del Registro guardados por «Reparar los servicios de red bloqueados».</value></data>
+  <data name="network_services_undo_Confirmation" xml:space="preserve"><value>Los servicios guardados vuelven a como estaban antes de la reparación, deshabilitados y bloqueados. La red puede dejar de funcionar tras el reinicio. Si no se guardó nada, no cambia nada.</value></data>
   <data name="windows_update_reset_Name" xml:space="preserve">
     <value>Restablecimiento de componentes de Windows Update</value>
   </data>
@@ -306,18 +312,6 @@
   <data name="NameRequired" xml:space="preserve">
     <value>Nombre requerido.</value>
   </data>
-  <data name="ScriptCreated" xml:space="preserve">
-    <value>Script creado</value>
-  </data>
-  <data name="ScriptUpdated" xml:space="preserve">
-    <value>Script actualizado</value>
-  </data>
-  <data name="ScriptCreatedMessage" xml:space="preserve">
-    <value>El script '{0}' se creó con éxito.</value>
-  </data>
-  <data name="ScriptUpdatedMessage" xml:space="preserve">
-    <value>El script '{0}' se actualizó con éxito.</value>
-  </data>
   <data name="ScriptRunning" xml:space="preserve">
     <value>Script en ejecución</value>
   </data>
@@ -331,12 +325,6 @@
     <value>¿Estás seguro de que deseas eliminar el script '{0}'?
 
 Esta acción no se puede deshacer.</value>
-  </data>
-  <data name="ScriptDeleted" xml:space="preserve">
-    <value>Script eliminado</value>
-  </data>
-  <data name="ScriptDeletedMessage" xml:space="preserve">
-    <value>El script '{0}' fue eliminado.</value>
   </data>
   <data name="ScriptLoadError" xml:space="preserve">
     <value># Error al cargar el script:
@@ -770,7 +758,6 @@ Registro: {2}</value>
   <data name="PlaybookAlreadyRunning" xml:space="preserve"><value>Ya hay un playbook en ejecución.</value></data>
   <data name="PlaybookStepsCompleted" xml:space="preserve"><value>Pasos completados: {0} de {1}.</value></data>
   <data name="PlaybookLogError" xml:space="preserve"><value>No se pudo guardar el registro del playbook: {0}</value></data>
-  <data name="PlaybookRestorePointPrompt" xml:space="preserve"><value>¿Crear un punto de restauración de Windows antes del primer paso de la secuencia?</value></data>
   <data name="PlaybookSkipRestorePoint" xml:space="preserve"><value>Continuar sin punto de restauración</value></data>
   <data name="PlaybookPreviewChange" xml:space="preserve"><value>Se detectó un cambio</value></data>
   <data name="PlaybookDnsTarget" xml:space="preserve"><value>Adaptadores de red disponibles</value></data>
@@ -798,4 +785,7 @@ Registro: {2}</value>
   <data name="PlaybookWingetSearchAdd" xml:space="preserve"><value>Añadir al playbook</value></data>
   <data name="PlaybookWingetSearchPublisher" xml:space="preserve"><value>Editor: {0}</value></data>
   <data name="PlaybookWingetSearchSource" xml:space="preserve"><value>Origen: {0}</value></data>
+  <data name="PlaybookRestorePointOption" xml:space="preserve">
+    <value>Crear antes un punto de restauración de Windows (recomendado)</value>
+  </data>
 </root>

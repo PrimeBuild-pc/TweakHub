@@ -30,7 +30,8 @@ internal static class DeviceTree
     private static readonly DevPropKey InfPathKey = new(new("a8b865dd-2e3d-4094-ad97-e593a70c75d6"), 5);
     private static readonly Guid PciKeys = new("3ab22e31-8264-4b4e-9af5-a8d2d8e33e62");
     private static readonly DevPropKey LinkSpeedKey = new(PciKeys, 9), LinkWidthKey = new(PciKeys, 10),
-        MaxLinkSpeedKey = new(PciKeys, 11), MaxLinkWidthKey = new(PciKeys, 12);
+        MaxLinkSpeedKey = new(PciKeys, 11), MaxLinkWidthKey = new(PciKeys, 12),
+        InterruptSupportKey = new(PciKeys, 14), InterruptMessageMaximumKey = new(PciKeys, 15);
 
     [DllImport("cfgmgr32.dll", CharSet = CharSet.Unicode)]
     private static extern int CM_Get_Device_ID_List_SizeW(out int length, string? filter, int flags);
@@ -181,7 +182,8 @@ internal static class DeviceTree
                 BusName = Text(node, BusReportedDescKey) ?? string.Empty,
                 BusNumber = Number(node, BusNumberKey) ?? -1, Address = Number(node, AddressKey) ?? -1,
                 LinkGen = Number(node, LinkSpeedKey) ?? 0, LinkWidth = Number(node, LinkWidthKey) ?? 0,
-                MaxLinkGen = Number(node, MaxLinkSpeedKey) ?? 0, MaxLinkWidth = Number(node, MaxLinkWidthKey) ?? 0
+                MaxLinkGen = Number(node, MaxLinkSpeedKey) ?? 0, MaxLinkWidth = Number(node, MaxLinkWidthKey) ?? 0,
+                InterruptSupport = Number(node, InterruptSupportKey), MaxInterruptMessages = Number(node, InterruptMessageMaximumKey) ?? 0
             });
         }
         return devices;

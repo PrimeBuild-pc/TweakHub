@@ -67,6 +67,7 @@ Iniciar com elevação em um console visível com o próprio aviso legal. Os arg
   <data name="LayoutRoleAudio" xml:space="preserve"><value>Áudio</value></data>
   <data name="LayoutNoteHybrid" xml:space="preserve"><value>CPU híbrida: apenas P-cores são usados.</value></data>
   <data name="LayoutNoteCache" xml:space="preserve"><value>CPU com vários caches L3 (CCDs): os dispositivos vão para o CCD sem 3D V-Cache, ou para o que não tem a CPU 0 quando os caches são iguais.</value></data>
+  <data name="LayoutNotePreferred" xml:space="preserve"><value>O Windows classifica alguns núcleos deste CPU acima dos outros: a distribuição os deixa livres quando possível. É uma ordem de escolha, não um ganho comprovado.</value></data>
   <data name="LayoutNoteShared" xml:space="preserve"><value>Esta CPU tem 6 núcleos ou menos: rede e áudio dividem um núcleo.</value></data>
   <data name="LayoutRss" xml:space="preserve"><value>O RSS da rede não é alterado: mover o início dele faz o Windows mudar também as filas e os processadores, o que não pode ser restaurado com exatidão.</value></data>
   <data name="LayoutUnavailable" xml:space="preserve"><value>Nenhuma disposição pode ser sugerida neste PC: vários grupos de processadores, poucos núcleos ou topologia ilegível.</value></data>

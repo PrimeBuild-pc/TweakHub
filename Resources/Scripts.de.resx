@@ -159,6 +159,12 @@
   <data name="network_reset_CompletionNote" xml:space="preserve">
     <value>Starten Sie Windows neu, bevor Sie die Verbindung testen.</value>
   </data>
+  <data name="network_services_repair_Name" xml:space="preserve"><value>Blockierte Netzwerkdienste reparieren</value></data>
+  <data name="network_services_repair_Description" xml:space="preserve"><value>Aktiviert die Windows-Netzwerkdienste, die ein anderes Tool deaktiviert hat, und entfernt die Registrierungssperren, die Windows daran hindern, sie zu verwalten. Alles andere bleibt unverändert.</value></data>
+  <data name="network_services_repair_Confirmation" xml:space="preserve"><value>TweakHub prüft 16 Netzwerkdienste. Bei jedem deaktivierten oder blockierten Dienst speichert es den aktuellen Zustand, entfernt nur die Einträge, die Windows blockieren, und stellt den Standardstarttyp wieder her. Bereits funktionierende Dienste werden nicht geändert. Sie können dies mit „Reparatur der Netzwerkdienste rückgängig machen“ rückgängig machen. Starten Sie Windows anschließend neu.</value></data>
+  <data name="network_services_undo_Name" xml:space="preserve"><value>Reparatur der Netzwerkdienste rückgängig machen</value></data>
+  <data name="network_services_undo_Description" xml:space="preserve"><value>Stellt die Starttypen und Registrierungssperren wieder her, die von „Blockierte Netzwerkdienste reparieren“ gespeichert wurden.</value></data>
+  <data name="network_services_undo_Confirmation" xml:space="preserve"><value>Die gespeicherten Dienste werden wieder so wie vor der Reparatur: deaktiviert und blockiert. Das Netzwerk funktioniert nach dem Neustart möglicherweise nicht mehr. Wenn nichts gespeichert wurde, ändert sich nichts.</value></data>
   <data name="windows_update_reset_Name" xml:space="preserve">
     <value>Windows-Update-Komponenten zurücksetzen</value>
   </data>
@@ -306,18 +312,6 @@
   <data name="NameRequired" xml:space="preserve">
     <value>Name erforderlich.</value>
   </data>
-  <data name="ScriptCreated" xml:space="preserve">
-    <value>Skript erstellt</value>
-  </data>
-  <data name="ScriptUpdated" xml:space="preserve">
-    <value>Skript aktualisiert</value>
-  </data>
-  <data name="ScriptCreatedMessage" xml:space="preserve">
-    <value>Skript „{0}“ wurde erstellt.</value>
-  </data>
-  <data name="ScriptUpdatedMessage" xml:space="preserve">
-    <value>Skript „{0}“ wurde aktualisiert.</value>
-  </data>
   <data name="ScriptRunning" xml:space="preserve">
     <value>Skript läuft</value>
   </data>
@@ -331,12 +325,6 @@
     <value>Möchten Sie das Skript „{0}“ wirklich löschen?
 
 Diese Aktion kann nicht rückgängig gemacht werden.</value>
-  </data>
-  <data name="ScriptDeleted" xml:space="preserve">
-    <value>Skript gelöscht</value>
-  </data>
-  <data name="ScriptDeletedMessage" xml:space="preserve">
-    <value>Skript „{0}“ wurde gelöscht.</value>
   </data>
   <data name="ScriptLoadError" xml:space="preserve">
     <value># Fehler beim Laden des Skripts:
@@ -770,7 +758,6 @@ Protokoll: {2}</value>
   <data name="PlaybookAlreadyRunning" xml:space="preserve"><value>Es läuft bereits ein Playbook.</value></data>
   <data name="PlaybookStepsCompleted" xml:space="preserve"><value>Abgeschlossene Schritte: {0} von {1}.</value></data>
   <data name="PlaybookLogError" xml:space="preserve"><value>Das Playbook-Protokoll konnte nicht gespeichert werden: {0}</value></data>
-  <data name="PlaybookRestorePointPrompt" xml:space="preserve"><value>Vor dem ersten Playbook-Schritt einen Windows-Wiederherstellungspunkt erstellen?</value></data>
   <data name="PlaybookSkipRestorePoint" xml:space="preserve"><value>Ohne Wiederherstellungspunkt fortfahren</value></data>
   <data name="PlaybookPreviewChange" xml:space="preserve"><value>Änderung erkannt</value></data>
   <data name="PlaybookDnsTarget" xml:space="preserve"><value>Verfügbare Netzwerkadapter</value></data>
@@ -798,4 +785,7 @@ Protokoll: {2}</value>
   <data name="PlaybookWingetSearchAdd" xml:space="preserve"><value>Zum Playbook hinzufügen</value></data>
   <data name="PlaybookWingetSearchPublisher" xml:space="preserve"><value>Herausgeber: {0}</value></data>
   <data name="PlaybookWingetSearchSource" xml:space="preserve"><value>Quelle: {0}</value></data>
+  <data name="PlaybookRestorePointOption" xml:space="preserve">
+    <value>Zuerst einen Windows-Wiederherstellungspunkt erstellen (empfohlen)</value>
+  </data>
 </root>

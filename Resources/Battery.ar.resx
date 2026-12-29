@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>البطارية</value></data>
+  <data name="Description" xml:space="preserve"><value>صحة البطارية وحد الشحن وإعدادات توفير لا تعمل إلا عند استخدام البطارية.</value></data>
+  <data name="Unknown" xml:space="preserve"><value>غير متاح</value></data>
+  <data name="Reading" xml:space="preserve"><value>جارٍ القراءة…</value></data>
+  <data name="Apply" xml:space="preserve"><value>تطبيق</value></data>
+  <data name="RestoreOriginal" xml:space="preserve"><value>استعادة الأصل</value></data>
+  <data name="UnitWh" xml:space="preserve"><value>{0:0.0} Wh</value></data>
+  <data name="UnitWatts" xml:space="preserve"><value>{0:0.0} W</value></data>
+  <data name="UnitPercent" xml:space="preserve"><value>{0:0}%</value></data>
+  <data name="UnitPercentAxis" xml:space="preserve"><value>{0:0}%</value></data>
+  <data name="UnitPercentHour" xml:space="preserve"><value>{0:0.0}% في الساعة</value></data>
+  <data name="UnitHours" xml:space="preserve"><value>{0} س {1:00} د</value></data>
+  <data name="UnitHoursAxis" xml:space="preserve"><value>{0:0} س</value></data>
+  <data name="Health" xml:space="preserve"><value>صحة البطارية</value></data>
+  <data name="CapacityOf" xml:space="preserve"><value>المتبقي {0:0.0} Wh من أصل {1:0.0} Wh</value></data>
+  <data name="Cycles" xml:space="preserve"><value>دورات الشحن</value></data>
+  <data name="Runtime" xml:space="preserve"><value>مدة العمل بشحنة كاملة</value></data>
+  <data name="RuntimeNew" xml:space="preserve"><value>مدة العمل ببطارية جديدة</value></data>
+  <data name="Consumption" xml:space="preserve"><value>متوسط الاستهلاك</value></data>
+  <data name="StandbyLoss" xml:space="preserve"><value>الفقد أثناء السكون</value></data>
+  <data name="NearlyFull" xml:space="preserve"><value>الوقت عند 95% أو أكثر</value></data>
+  <data name="DeepDischarges" xml:space="preserve"><value>مرات الهبوط دون 10%</value></data>
+  <data name="Projection" xml:space="preserve"><value>الموعد المتوقع لبلوغ 80%</value></data>
+  <data name="ProjectionReached" xml:space="preserve"><value>أقل من 80% بالفعل</value></data>
+  <data name="ProjectionUnknown" xml:space="preserve"><value>يلزم سجل أطول</value></data>
+  <data name="LiveCharging" xml:space="preserve"><value>الآن {0}%، يشحن بقدرة {1:0.0} W</value></data>
+  <data name="LiveDischarging" xml:space="preserve"><value>الآن {0}%، يستهلك {1:0.0} W</value></data>
+  <data name="LivePluggedIn" xml:space="preserve"><value>الآن {0}%، موصول ولا يشحن</value></data>
+  <data name="LiveOnBattery" xml:space="preserve"><value>الآن {0}%، على البطارية</value></data>
+  <data name="CreateReport" xml:space="preserve"><value>إنشاء تقرير PDF</value></data>
+  <data name="CreatingReport" xml:space="preserve"><value>جارٍ إنشاء التقرير…</value></data>
+  <data name="ReportSaved" xml:space="preserve"><value>حُفظ التقرير: {0}</value></data>
+  <data name="ReportSavedHtml" xml:space="preserve"><value>تعذر على Edge وChrome إنشاء ملف PDF، فحُفظ التقرير كصفحة ويب قابلة للطباعة: {0}</value></data>
+  <data name="ReportUnavailable" xml:space="preserve"><value>لم يوفر Windows بيانات البطارية. تأكد من أن خدمة Power تعمل.</value></data>
+  <data name="PdfFilter" xml:space="preserve"><value>مستند PDF (*.pdf)|*.pdf</value></data>
+  <data name="TurnOnHibernation" xml:space="preserve"><value>تشغيل الإسبات</value></data>
+  <data name="HibernationConfirm" xml:space="preserve"><value>ينشئ Windows الملف hiberfil.sys على محرك أقراص النظام، ويبلغ عادةً نحو 40% من الذاكرة المثبتة. يلزم موافقة المسؤول.</value></data>
+  <data name="LimitTitle" xml:space="preserve"><value>حد الشحن</value></data>
+  <data name="LimitDescription" xml:space="preserve"><value>يوقف الشحن قبل 100% فيبطئ تقادم البطارية. يعمل أيضًا عند إغلاق TweakHub.</value></data>
+  <data name="LimitCurrent" xml:space="preserve"><value>الوضع الحالي: {0}</value></data>
+  <data name="LimitCurrentUnknown" xml:space="preserve"><value>لا تبلغ البرامج الثابتة عن الوضع الحالي. اختر وضعًا لتعيينه.</value></data>
+  <data name="LimitNeedsAdministrator" xml:space="preserve"><value>تتطلب قراءة حد الشحن على هذا الحاسوب موافقة المسؤول.</value></data>
+  <data name="LimitPassword" xml:space="preserve"><value>إعدادات BIOS محمية بكلمة مرور المسؤول. غيّر حد الشحن من BIOS أو اسأل من يدير هذا الحاسوب.</value></data>
+  <data name="LimitUnsupported" xml:space="preserve"><value>لا يستطيع TweakHub تعيين حد شحن لهذا الطراز. ابحث عنه في تطبيق الشركة المصنعة أو في BIOS، أو استخدم التذكير أدناه.</value></data>
+  <data name="LimitNotConfirmed" xml:space="preserve"><value>قبلت البرامج الثابتة الطلب لكنها ما زالت تعرض الوضع السابق. أعد تشغيل الحاسوب وتحقق مرة أخرى.</value></data>
+  <data name="LimitConfirm" xml:space="preserve"><value>سيغيّر TweakHub حد الشحن إلى: {0}. يُحفظ الوضع الأصلي ويمكنك استعادته. تلزم موافقة المسؤول.</value></data>
+  <data name="CheckAsAdministrator" xml:space="preserve"><value>التحقق كمسؤول</value></data>
+  <data name="ModeWindow" xml:space="preserve"><value>الشحن بين {0}% و{1}%</value></data>
+  <data name="ModeStop" xml:space="preserve"><value>التوقف عند {0}%</value></data>
+  <data name="ModeAdaptive" xml:space="preserve"><value>تلقائي، تديره الشركة المصنعة</value></data>
+  <data name="ModeConservation" xml:space="preserve"><value>وضع الحفاظ (يتوقف عند نحو 60% أو 80% حسب الطراز)</value></data>
+  <data name="ModeFull" xml:space="preserve"><value>الشحن حتى 100%</value></data>
+  <data name="ReminderTitle" xml:space="preserve"><value>تذكير الشحن</value></data>
+  <data name="ReminderDescription" xml:space="preserve"><value>يخبرك إشعار متى توصل الشاحن ومتى تفصله، على أي حاسوب محمول. يعمل كمهمة مجدولة في Windows، لذا يستمر حتى بعد إغلاق TweakHub أو إزالته.</value></data>
+  <data name="ReminderLow" xml:space="preserve"><value>التوصيل عند</value></data>
+  <data name="ReminderHigh" xml:space="preserve"><value>الفصل عند</value></data>
+  <data name="CardPlugIn" xml:space="preserve"><value>وصّل الشاحن</value></data>
+  <data name="CardPlugInText" xml:space="preserve"><value>الشحن من هذا المستوى أقل إجهادًا للبطارية من تفريغها بالكامل.</value></data>
+  <data name="CardUnplug" xml:space="preserve"><value>افصل الشاحن</value></data>
+  <data name="CardUnplugText" xml:space="preserve"><value>التوقف هنا بدلًا من 100% يطيل عمر البطارية.</value></data>
+  <data name="SaversTitle" xml:space="preserve"><value>التوفير على البطارية</value></data>
+  <data name="SaversDescription" xml:space="preserve"><value>تغيّر خطة الطاقة النشطة لاستخدام البطارية فقط؛ ولا يتغير شيء عند التوصيل بالكهرباء. إيقاف المفتاح يعيد القيمة السابقة.</value></data>
+  <data name="AlreadySet" xml:space="preserve"><value>مضبوط هكذا بالفعل على هذا الحاسوب.</value></data>
+  <data name="NeedsHibernation" xml:space="preserve"><value>يتطلب الإسبات، وهو متوقف على هذا الحاسوب.</value></data>
+  <data name="Saver_cpu_boost" xml:space="preserve"><value>إيقاف تعزيز المعالج</value></data>
+  <data name="Saver_cpu_boost_Text" xml:space="preserve"><value>يبقى المعالج على تردده الأساسي: حرارة وضجيج أقل ومدة عمل أطول. تعمل البرامج الثقيلة ببطء أكبر.</value></data>
+  <data name="Saver_cooling" xml:space="preserve"><value>إبطاء المعالج قبل تسريع المروحة</value></data>
+  <data name="Saver_cooling_Text" xml:space="preserve"><value>يستخدم التبريد السلبي. تبقى المروحة أهدأ مع أداء أقل عند الحمل الطويل.</value></data>
+  <data name="Saver_energy_saver" xml:space="preserve"><value>تشغيل موفر الطاقة عند 50%</value></data>
+  <data name="Saver_energy_saver_Text" xml:space="preserve"><value>ينتظر Windows عادةً حتى تكاد البطارية تفرغ. يخفت موفر الطاقة الشاشة ويحد من نشاط الخلفية.</value></data>
+  <data name="Saver_pcie" xml:space="preserve"><value>أقصى توفير لـ PCI Express</value></data>
+  <data name="Saver_pcie_Text" xml:space="preserve"><value>يتيح لوصلات SSD وWi-Fi وبطاقة الرسومات سكونًا أعمق عند الخمول.</value></data>
+  <data name="Saver_wifi" xml:space="preserve"><value>توفير طاقة Wi-Fi</value></data>
+  <data name="Saver_wifi_Text" xml:space="preserve"><value>ترتاح البطاقة اللاسلكية بين عمليات الإرسال. قد يرتفع زمن الاستجابة قليلًا.</value></data>
+  <data name="Saver_usb" xml:space="preserve"><value>التعليق الانتقائي لـ USB</value></data>
+  <data name="Saver_usb_Text" xml:space="preserve"><value>يوقف أجهزة USB الخاملة. تحتاج بعض الفأرات أو المحولات القديمة إلى لحظة لتستيقظ.</value></data>
+  <data name="Saver_standby_network" xml:space="preserve"><value>فصل الشبكة أثناء السكون</value></data>
+  <data name="Saver_standby_network_Text" xml:space="preserve"><value>يتوقف الحاسوب عن تنزيل البريد والتحديثات أثناء السكون، وهو سبب شائع لنفاد البطارية في الحقيبة.</value></data>
+  <data name="Saver_wake_timers" xml:space="preserve"><value>حظر مؤقتات التنبيه</value></data>
+  <data name="Saver_wake_timers_Text" xml:space="preserve"><value>لا تستطيع المهام المجدولة والتحديثات إيقاظ الحاسوب وهو على البطارية.</value></data>
+  <data name="Saver_hibernate_after" xml:space="preserve"><value>الإسبات بعد ساعتين من السكون</value></data>
+  <data name="Saver_hibernate_after_Text" xml:space="preserve"><value>يحفظ الجلسة على القرص ويطفئ الحاسوب، فلا تفرغ البطارية بعد ليلة من السكون.</value></data>
+  <data name="Saver_lid" xml:space="preserve"><value>الإسبات عند إغلاق الغطاء</value></data>
+  <data name="Saver_lid_Text" xml:space="preserve"><value>لا استهلاك والغطاء مغلق. يستغرق الاستئناف بضع ثوانٍ أكثر من السكون.</value></data>
+  <data name="FindingHealthy" xml:space="preserve"><value>البطارية بحالة جيدة</value></data>
+  <data name="FindingHealthyText" xml:space="preserve"><value>ما زالت تحتفظ بنسبة {0:0}% من سعتها الأصلية.</value></data>
+  <data name="FindingWorn" xml:space="preserve"><value>البطارية مستهلكة</value></data>
+  <data name="FindingWornText" xml:space="preserve"><value>تحتفظ بنسبة {0:0}% من سعتها الأصلية. دون 80% يصبح قصر مدة العمل ملحوظًا؛ خطط لاستبدالها إن لم تعد تكفيك.</value></data>
+  <data name="FindingReplace" xml:space="preserve"><value>ينبغي استبدال البطارية</value></data>
+  <data name="FindingReplaceText" xml:space="preserve"><value>تحتفظ بنسبة {0:0}% فقط من سعتها الأصلية. قد ينطفئ الحاسوب فجأة. إذا كان الهيكل أو لوحة اللمس منتفخًا فتوقف عن استخدام البطارية واطلب فحصها.</value></data>
+  <data name="FindingWearsFast" xml:space="preserve"><value>السعة تنخفض أسرع من المتوقع</value></data>
+  <data name="FindingWearsFastText" xml:space="preserve"><value>فقدت البطارية {0:0}% من سعتها خلال {1} دورة. الأسباب المعتادة هي الحرارة والبقاء طويلًا عند 100%، لكن القياس قد يكون غير دقيق أيضًا: تفريغ كامل ثم شحن كامل يصححه. احتفظ بهذا التقرير إن كان الضمان ساريًا.</value></data>
+  <data name="FindingNearlyFull" xml:space="preserve"><value>البطارية ممتلئة دائمًا تقريبًا</value></data>
+  <data name="FindingNearlyFullText" xml:space="preserve"><value>قضت {0:0}% من الأيام الأخيرة عند 95% أو أكثر، وهو المستوى الذي تتقادم فيه أسرع. اضبط حد الشحن على 80%.</value></data>
+  <data name="FindingDeepDischarge" xml:space="preserve"><value>تنخفض البطارية كثيرًا</value></data>
+  <data name="FindingDeepDischargeText" xml:space="preserve"><value>هبطت دون 10% في الأيام الأخيرة بعدد مرات: {0}. إعادة الشحن عند نحو 30% أقل إجهادًا لها.</value></data>
+  <data name="FindingStandbyDrain" xml:space="preserve"><value>استهلاك مرتفع أثناء السكون</value></data>
+  <data name="FindingStandbyDrainText" xml:space="preserve"><value>تفقد {0:0.0}% في الساعة أثناء سكون الحاسوب، أي نحو {1:0}% في الليلة. افصل الشبكة أثناء السكون أو استخدم الإسبات.</value></data>
+  <data name="FindingHibernationOff" xml:space="preserve"><value>الإسبات متوقف</value></data>
+  <data name="FindingHibernationOffText" xml:space="preserve"><value>أثناء السكون يستمر الاستهلاك حتى تفرغ البطارية ويضيع العمل غير المحفوظ. مع الإسبات يحفظ Windows الجلسة ثم ينطفئ.</value></data>
+  <data name="FindingThrottlingOff" xml:space="preserve"><value>تقييد الطاقة معطل</value></data>
+  <data name="FindingThrottlingOffText" xml:space="preserve"><value>تعمل برامج الخلفية بأقصى سرعة حتى على البطارية. هذا ضبط للحواسيب المكتبية: أوقف «{0}» في قسم {1}.</value></data>
+  <data name="FindingHighMinimumCpu" xml:space="preserve"><value>لا يبطئ المعالج أبدًا على البطارية</value></data>
+  <data name="FindingHighMinimumCpuText" xml:space="preserve"><value>الحد الأدنى لحالة المعالج على البطارية 50% أو أكثر. اضبطه على 5% في قسم {0}.</value></data>
+  <data name="FindingUsbSuspendOff" xml:space="preserve"><value>أجهزة USB لا ترتاح أبدًا على البطارية</value></data>
+  <data name="FindingUsbSuspendOffText" xml:space="preserve"><value>التعليق الانتقائي لـ USB متوقف على البطارية. شغّله ضمن «التوفير على البطارية».</value></data>
+  <data name="ReportTitle" xml:space="preserve"><value>تقرير البطارية</value></data>
+  <data name="FindingsTitle" xml:space="preserve"><value>التقييم والنصائح</value></data>
+  <data name="ChartHealth" xml:space="preserve"><value>السعة عبر الزمن</value></data>
+  <data name="ChartHealthNote" xml:space="preserve"><value>سعة الشحن الكامل مقارنةً بالأصلية. تُعد البطارية مستهلكة دون 80%.</value></data>
+  <data name="ChartWornLine" xml:space="preserve"><value>مستهلكة {0}%</value></data>
+  <data name="ChartRuntime" xml:space="preserve"><value>مدة العمل بشحنة كاملة</value></data>
+  <data name="ChartRuntimeNote" xml:space="preserve"><value>الساعات المقدرة لكل فترة، من الاستهلاك المقيس أثناء الاستخدام على البطارية.</value></data>
+  <data name="ChartLevel" xml:space="preserve"><value>مستوى الشحن في الأيام الأخيرة</value></data>
+  <data name="ChartLevelNote" xml:space="preserve"><value>تدوم بطاريات الليثيوم أطول عندما تبقى بين 30% و80%.</value></data>
+  <data name="BatteryDetails" xml:space="preserve"><value>تفاصيل البطارية</value></data>
+  <data name="HistoryDetails" xml:space="preserve"><value>السجل</value></data>
+  <data name="ColumnBattery" xml:space="preserve"><value>البطارية</value></data>
+  <data name="ColumnChemistry" xml:space="preserve"><value>الكيمياء</value></data>
+  <data name="ColumnDesign" xml:space="preserve"><value>السعة الأصلية</value></data>
+  <data name="ColumnFull" xml:space="preserve"><value>الشحن الكامل الحالي</value></data>
+  <data name="ColumnPeriod" xml:space="preserve"><value>الفترة</value></data>
+  <data name="ColumnOnBattery" xml:space="preserve"><value>الاستخدام على البطارية</value></data>
+  <data name="ColumnPluggedIn" xml:space="preserve"><value>موصول بالكهرباء</value></data>
+  <data name="ReportFooter" xml:space="preserve"><value>أنشأه TweakHub من بيانات بطارية Windows. تقدّر إلكترونيات البطارية السعة وقد تختلف ببضع نقاط.</value></data>
+  <data name="ModeHpHealth" xml:space="preserve"><value>وضع الحفاظ على البطارية من HP (نحو 80%، ولا يُطبَّق على كل الطرازات)</value></data>
+  <data name="LimitHpNote" xml:space="preserve"><value>تعمل مهمة في Windows على إيقاف الشحن مؤقتًا عند الحد واستئنافه عند مستوى أدنى، حتى من دون TweakHub. يبقى الحاسوب نشطًا حتى بلوغ الحد، ويمكن أن تنطفئ الشاشة. إذا أغلقت الغطاء أو اخترت السكون قبل ذلك، يتوقف الشحن مؤقتًا عند المستوى الحالي ويستمر بعد إيقاظ الحاسوب. قد لا يسري الحد عندما يكون الحاسوب مطفأً، أو إذا وصلت الشاحن أثناء السكون.</value></data>
+</root>

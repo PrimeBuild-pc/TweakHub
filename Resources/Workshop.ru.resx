@@ -47,8 +47,8 @@
   <data name="DifferentDriver" xml:space="preserve"><value>Версия драйвера GPU в замерах различается или не указана.</value></data>
   <data name="MoreRuns" xml:space="preserve"><value>Для проверки повторяемости сделайте не менее трёх замеров на каждое условие.</value></data>
   <data name="DifferentDuration" xml:space="preserve"><value>Длительность замеров отличается более чем на 15 %. Проверьте, нет ли прерванных или несовпадающих замеров.</value></data>
-  <data name="FrameDelta" xml:space="preserve"><value>После минус до, среднее по замерам · {0:+0.00;-0.00;0.00} FPS · p95 {1:+0.00;-0.00;0.00} мс · p99 {2:+0.00;-0.00;0.00} мс</value></data>
-  <data name="FrameRun" xml:space="preserve"><value>Замер {0} · {1:N1} с · кадров: {2:N0} · {3:N2} FPS · p50 {4:N2} мс · p95 {5:N2} мс · p99 {6:N2} мс</value></data>
+  <data name="FrameDelta" xml:space="preserve"><value>После минус до, среднее по замерам · {0:+0.00;-0.00;0.00} FPS · p95 {1:+0.00;-0.00;0.00} мс · p99 {2:+0.00;-0.00;0.00} мс · 1% low {3} · 0,1% low {4}</value></data>
+  <data name="FrameRun" xml:space="preserve"><value>Замер {0} · {1:N1} с · кадров: {2:N0} · {3:N2} FPS · p50 {4:N2} мс · p95 {5:N2} мс · p99 {6:N2} мс · 1% low {7} · 0,1% low {8}</value></data>
   <data name="Diagnostics" xml:space="preserve"><value>Диагностика и история сбоев</value></data>
   <data name="Incidents" xml:space="preserve"><value>Прочитать историю сбоев</value></data>
   <data name="Firmware" xml:space="preserve"><value>Прошивка и материнская плата</value></data>
@@ -106,7 +106,6 @@
   <data name="RestartRequired" xml:space="preserve"><value>Для изменений этого твика нужна перезагрузка</value></data>
   <data name="NoRestart" xml:space="preserve"><value>Для этого твика перезагрузка не зафиксирована</value></data>
   <data name="HistorySetting" xml:space="preserve"><value>{0} · {1}&#10;Исходное {2}&#10;Последнее проверенное {3}&#10;Текущее {4}&#10;</value></data>
-  <data name="ConfirmUndo" xml:space="preserve"><value>Восстановить исходные значения для {0}?</value></data>
   <data name="Restored" xml:space="preserve"><value>Исходные значения восстановлены и проверены.</value></data>
   <data name="RestoreFailed" xml:space="preserve"><value>Не удалось проверить восстановление. При ошибке или конфликте резервная копия сохранена.</value></data>
   <data name="Absent" xml:space="preserve"><value>Значение отсутствует</value></data>

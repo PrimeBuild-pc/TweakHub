@@ -30,6 +30,42 @@
   <data name="TabChecks" xml:space="preserve">
     <value>Verifica tweak</value>
   </data>
+  <data name="NvidiaTitle" xml:space="preserve"><value>Impostazioni del driver NVIDIA</value></data>
+  <data name="NvidiaDescription" xml:space="preserve"><value>Alcune impostazioni globali del driver NVIDIA, le stesse del Pannello di controllo NVIDIA. Scegli solo quelle che ti servono: valgono per ogni programma senza una propria impostazione, dal suo prossimo avvio. Il vantaggio dipende dal gioco e non è garantito.</value></data>
+  <data name="NvidiaApplySelected" xml:space="preserve"><value>Applica selezionate</value></data>
+  <data name="NvidiaSelectFirst" xml:space="preserve"><value>Seleziona prima almeno un'impostazione.</value></data>
+  <data name="NvidiaNow" xml:space="preserve"><value>Ora: {0}</value></data>
+  <data name="NvidiaSuggested" xml:space="preserve"><value>Consigliato: {0}</value></data>
+  <data name="NvidiaAlreadySet" xml:space="preserve"><value>Già impostato sul valore consigliato.</value></data>
+  <data name="NvidiaDriverDefault" xml:space="preserve"><value>{0} (predefinito del driver)</value></data>
+  <data name="NvidiaDriverDecides" xml:space="preserve"><value>decide il driver</value></data>
+  <data name="NvidiaApplicationDecides" xml:space="preserve"><value>decide l'applicazione</value></data>
+  <data name="NvidiaUnlimited" xml:space="preserve"><value>senza limite</value></data>
+  <data name="NvidiaUnsupported" xml:space="preserve"><value>Non disponibile in questa versione del driver.</value></data>
+  <data name="NvidiaUnavailable" xml:space="preserve"><value>Non disponibile: il driver NVIDIA non è installato o non risponde.</value></data>
+  <data name="NvidiaNeedsAdministrator" xml:space="preserve"><value>Il driver NVIDIA richiede i diritti di amministratore per questa modifica. Avvia TweakHub come amministratore e riprova.</value></data>
+  <data name="NvidiaError" xml:space="preserve"><value>Il driver NVIDIA ha restituito un errore ({0}).</value></data>
+  <data name="NvidiaVerifyFailed" xml:space="preserve"><value>Il driver non ha mantenuto il nuovo valore. Quello precedente è salvato e si può ancora ripristinare.</value></data>
+  <data name="NvidiaApplyConfirm" xml:space="preserve"><value>Modificare queste impostazioni globali del driver? I valori attuali vengono prima salvati.</value></data>
+  <data name="NvidiaRestoreConfirm" xml:space="preserve"><value>Ripristinare il valore precedente alla modifica di TweakHub?</value></data>
+  <data name="NvidiaShaderCacheName" xml:space="preserve"><value>Dimensione della cache degli shader</value></data>
+  <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>Permette al driver di conservare tutti gli shader compilati: i giochi ne ricompilano meno, operazione che può causare scatti. Costo: più spazio su disco.</value></data>
+  <data name="NvidiaPowerModeName" xml:space="preserve"><value>Modalità di gestione dell'alimentazione</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Mantiene alte le frequenze della scheda video mentre un programma la usa, invece di abbassarle con carichi leggeri. Può aiutare se i fotogrammi calano insieme alle frequenze. Costo: più consumo, calore e rumore; da evitare a batteria.</value></data>
+  <data name="NvidiaPreRenderedName" xml:space="preserve"><value>Numero massimo di fotogrammi pre-renderizzati</value></data>
+  <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>Il processore prepara un solo fotogramma in anticipo, per ridurre il ritardo dei comandi quando il limite è la scheda video. I giochi DirectX 12 e Vulkan decidono da soli. Costo: può ridurre i fotogrammi al secondo o renderli meno regolari.</value></data>
+  <data name="NvidiaTextureQualityName" xml:space="preserve"><value>Qualità del filtro texture</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>Usa il filtro texture più veloce. Il vantaggio è piccolo e conta solo quando il limite è la scheda video. Costo: le texture viste di taglio possono sfarfallare o apparire meno nitide.</value></data>
+  <data name="NvidiaPower0" xml:space="preserve"><value>Adattiva</value></data>
+  <data name="NvidiaPower1" xml:space="preserve"><value>Preferisci le prestazioni massime</value></data>
+  <data name="NvidiaPower2" xml:space="preserve"><value>Controllata dal driver</value></data>
+  <data name="NvidiaPower3" xml:space="preserve"><value>Preferisci prestazioni costanti</value></data>
+  <data name="NvidiaPower4" xml:space="preserve"><value>Preferisci il consumo minimo</value></data>
+  <data name="NvidiaPower5" xml:space="preserve"><value>Consumo ottimale</value></data>
+  <data name="NvidiaTextureHighQuality" xml:space="preserve"><value>Alta qualità</value></data>
+  <data name="NvidiaTextureQuality" xml:space="preserve"><value>Qualità</value></data>
+  <data name="NvidiaTexturePerformance" xml:space="preserve"><value>Prestazioni</value></data>
+  <data name="NvidiaTextureHighPerformance" xml:space="preserve"><value>Prestazioni elevate</value></data>
   <data name="TabTools" xml:space="preserve">
     <value>Strumenti e risorse</value>
   </data>
@@ -168,6 +204,11 @@
   <data name="MsiNotSupported" xml:space="preserve">
     <value>Il driver di questo dispositivo non dichiara il supporto MSI.</value>
   </data>
+  <data name="ColumnHardware" xml:space="preserve"><value>Supporto hardware</value></data>
+  <data name="MsiHardwareMaximum" xml:space="preserve"><value>{0} (fino a {1})</value></data>
+  <data name="MsiBlockedStorage" xml:space="preserve"><value>I controller di archiviazione restano come li ha impostati Windows: un valore sbagliato qui può impedire l'avvio del PC.</value></data>
+  <data name="MsiBlockedHardware" xml:space="preserve"><value>L'hardware di questo dispositivo non supporta l'MSI: attivarlo potrebbe impedirgli di funzionare.</value></data>
+  <data name="MsiBlockedDriver" xml:space="preserve"><value>Il driver di questo dispositivo disattiva l'MSI, quindi TweakHub non lo forza.</value></data>
   <data name="AffinityHint" xml:space="preserve">
     <value>Seleziona le CPU che possono gestire gli interrupt del dispositivo. Lasciale tutte spente per mantenere l'impostazione attuale; usa Ripristina originale per tornare all'automatico.</value>
   </data>
@@ -537,6 +578,37 @@
   <data name="CheckProcessorStateRangeExplain" xml:space="preserve">
     <value>Un tool di tweak ha abbassato il valore massimo che Windows consente per lo stato minimo del processore (normalmente 100%). L'impostazione resta bloccata su quel valore, l'editor del piano non può alzarla e il tweak sul throttling della CPU può fallire. La correzione ripristina il limite di Windows al 100%.</value>
   </data>
+  <data name="CheckStatusReview" xml:space="preserve"><value>Diverso dal predefinito di Windows, forse di proposito</value></data>
+  <data name="CheckSetByTweakHub" xml:space="preserve"><value>L'hai disattivato tu in TweakHub (Modifiche al registro › Riduci la sicurezza): è una tua scelta, non un danno lasciato da un altro strumento. Annulla ripristina il valore precedente.</value></data>
+  <data name="CheckItemSetByTweakHub" xml:space="preserve"><value>impostato da te in TweakHub</value></data>
+  <data name="ChecksReviewSummary" xml:space="preserve"><value>{0} da valutare: potrebbero essere stati impostati di proposito.</value></data>
+  <data name="CheckItemsHint" xml:space="preserve"><value>Potresti averli impostati di proposito tu o un altro programma (per esempio ThreadPilot). Seleziona solo quelli da riportare al valore predefinito di Windows.</value></data>
+  <data name="CheckSelectFirst" xml:space="preserve"><value>Seleziona prima almeno una voce.</value></data>
+  <data name="RepairBitLockerNote" xml:space="preserve"><value>Questa correzione cambia un'opzione di avvio. Se BitLocker è attivo, tieni a portata di mano la chiave di ripristino: Windows potrebbe chiederla al prossimo riavvio.</value></data>
+  <data name="CheckBcdHardware" xml:space="preserve"><value>Opzioni di avvio forzate per processore e PCI</value></data>
+  <data name="CheckBcdHardwareExplain" xml:space="preserve"><value>x2apicpolicy, usephysicaldestination, configaccesspolicy, usefirmwarepcisettings e xsavedisable scavalcano ciò che Windows rileva da solo. Possono impedire l'avvio del PC e xsavedisable disattiva AVX, richiesto da molti giochi.</value></data>
+  <data name="CheckBcdLimits" xml:space="preserve"><value>Processore o memoria limitati all'avvio</value></data>
+  <data name="CheckBcdLimitsExplain" xml:space="preserve"><value>numproc, truncatememory e removememory fanno usare a Windows meno processori o meno memoria di quelli presenti. Sono opzioni di prova, spesso impostate per errore in msconfig.</value></data>
+  <data name="CheckBcdSecurity" xml:space="preserve"><value>Protezioni di avvio disattivate</value></data>
+  <data name="CheckBcdSecurityExplain" xml:space="preserve"><value>nointegritychecks salta il controllo delle firme dei driver, disableelamdrivers salta il driver antivirus caricato per primo e nx AlwaysOff disattiva Protezione esecuzione programmi. Nessuna di queste opzioni rende il PC più veloce.</value></data>
+  <data name="CheckBcdHypervisor" xml:space="preserve"><value>Hypervisor di Windows disattivato</value></data>
+  <data name="CheckBcdHypervisorExplain" xml:space="preserve"><value>Con hypervisorlaunchtype su off non funzionano integrità della memoria, WSL 2, Windows Sandbox e Hyper-V. C'è chi lo sceglie per usare altri programmi di macchine virtuali; ripristinalo se ti servono queste funzioni.</value></data>
+  <data name="CheckSystemMitigations" xml:space="preserve"><value>Protezioni dagli exploit disattivate per tutto il sistema</value></data>
+  <data name="CheckSystemMitigationsExplain" xml:space="preserve"><value>Control Flow Guard, disposizione casuale della memoria (ASLR), controlli dell'heap o SEHOP sono disattivati per tutti i programmi. Così una vulnerabilità in qualsiasi app è più facile da sfruttare.</value></data>
+  <data name="CheckDpcSettings" xml:space="preserve"><value>Coda di lavoro e controllo di blocco dei driver</value></data>
+  <data name="CheckDpcSettingsExplain" xml:space="preserve"><value>Questi valori cambiano quando Windows esegue il lavoro differito dei driver (DPC) e quando ferma un driver bloccato. Un Windows pulito non li definisce; senza il controllo, un driver difettoso blocca il PC senza lasciare un rapporto di errore.</value></data>
+  <data name="CheckGpuTimeout" xml:space="preserve"><value>Recupero del driver grafico</value></data>
+  <data name="CheckGpuTimeoutExplain" xml:space="preserve"><value>TdrLevel impedisce a Windows di riavviare un driver grafico che non risponde, così un breve blocco diventa uno schermo congelato o un arresto anomalo. Microsoft lo documenta solo per provare i driver.</value></data>
+  <data name="CheckNvmeDriver" xml:space="preserve"><value>Code NVMe forzate</value></data>
+  <data name="CheckNvmeDriverExplain" xml:space="preserve"><value>Numero di code, profondità e raggruppamento degli interrupt vengono normalmente concordati tra Windows e ogni SSD. Valori fissi possono superare ciò che l'unità supporta e causare lentezza o errori di archiviazione.</value></data>
+  <data name="CheckModernStandby" xml:space="preserve"><value>Modern Standby disattivato</value></data>
+  <data name="CheckModernStandbyExplain" xml:space="preserve"><value>PlatformAoAcOverride disattiva Modern Standby. Su un portatile senza la vecchia sospensione S3 non rimane alcuna modalità di sospensione; su altri è una scelta personale diffusa.</value></data>
+  <data name="CheckProgramPriority" xml:space="preserve"><value>Priorità fissa per singoli programmi</value></data>
+  <data name="CheckProgramPriorityExplain" xml:space="preserve"><value>Windows applica questa priorità a ogni avvio del programma, anche dopo aver rimosso lo strumento che l'ha impostata. Una priorità bassa può causare scatti nell'app; una alta può togliere tempo ad audio e input.</value></data>
+  <data name="CheckProgramCfg" xml:space="preserve"><value>Control Flow Guard disattivato per singoli programmi</value></data>
+  <data name="CheckProgramCfgExplain" xml:space="preserve"><value>Control Flow Guard rende più difficile sfruttare gli errori di memoria. Alcuni ottimizzatori lo disattivano senza dirlo per lunghi elenchi di giochi, browser e strumenti.</value></data>
+  <data name="CheckQosPolicies" xml:space="preserve"><value>Contrassegni e limiti del traffico di rete (QoS)</value></data>
+  <data name="CheckQosPoliciesExplain" xml:space="preserve"><value>Questi criteri contrassegnano (DSCP) o limitano il traffico di un programma. Router domestici e provider di solito ignorano i contrassegni, e un limite dimenticato rallenta la rete. Su un PC aziendale possono arrivare dall'azienda.</value></data>
   <data name="ScriptsTitle" xml:space="preserve">
     <value>Script di Marius Heier</value>
   </data>
@@ -653,6 +725,9 @@ Se continui, verrà eseguito con privilegi di amministratore dopo la richiesta U
   </data>
   <data name="LinkOkChipset" xml:space="preserve">
     <value>Usa tutte le linee e la velocità massima. Passa dal chipset, che divide un solo collegamento con la CPU tra USB, SATA e gli altri dispositivi collegati.</value>
+  </data>
+  <data name="LinkLaptopLanes" xml:space="preserve">
+    <value>Funziona a x{0} su x{1}. In un portatile è il produttore a decidere quante linee ha il connettore di questa scheda: non c'è nulla da cambiare.</value>
   </data>
   <data name="LinkLanesMissing" xml:space="preserve">
     <value>Usa x{0} invece di x{1}. Di solito lo slot è più stretto o un M.2 o uno slot vicino ne condivide le linee: controlla la tabella di condivisione nel manuale della scheda madre o sposta il dispositivo in uno slot completo.</value>
@@ -1033,7 +1108,6 @@ La rimozione non si può annullare da TweakHub. Un dispositivo rimosso torna sol
   <data name="PresetHint" xml:space="preserve"><value>Standard consiglia solo i dispositivi chiaramente inutilizzati. Gaming consiglia anche le schede di rete senza cavo e le funzioni audio che non usi.</value></data>
   <data name="UndoLast" xml:space="preserve"><value>Annulla ultima disabilitazione</value></data>
   <data name="UndoLastHint" xml:space="preserve"><value>Riattiva ciò che l&apos;ultima esecuzione di &quot;Disabilita inutilizzati&quot; ha spento, anche se si è fermata a metà o prima di un riavvio.</value></data>
-  <data name="UndoLastConfirm" xml:space="preserve"><value>Riabilitare i dispositivi disattivati dall&apos;ultima esecuzione?</value></data>
   <data name="PlanExcludedState" xml:space="preserve"><value>Non è in uno stato funzionante.</value></data>
   <data name="PlanExcludedAvoid" xml:space="preserve"><value>Disabilitarlo è sconsigliato.</value></data>
   <data name="PlanExcludedClass" xml:space="preserve"><value>Classe di dispositivi essenziale: mai proposta.</value></data>
@@ -1041,6 +1115,7 @@ La rimozione non si può annullare da TweakHub. Un dispositivo rimosso torna sol
   <data name="CautionRemoteSession" xml:space="preserve"><value>Sei in una sessione Desktop remoto: disabilitarlo può interromperla.</value></data>
   <data name="CautionNicBound" xml:space="preserve"><value>Uno switch virtuale o un bridge usa questa scheda (Hyper-V, macchine virtuali).</value></data>
   <data name="CautionCable" xml:space="preserve"><value>Un cavo collegato in seguito non funzionerà finché non riabiliti la scheda.</value></data>
+  <data name="CautionWireless" xml:space="preserve"><value>Il Wi-Fi o la rete mobile di questo dispositivo non funzionerà finché non lo riabiliti.</value></data>
   <data name="PlanExcludedAudioDefault" xml:space="preserve"><value>Un dispositivo audio predefinito di Windows dipende da questa periferica. Cambia il predefinito nelle impostazioni Audio di Windows per renderla selezionabile.</value></data>
   <data name="OpenSoundSettings" xml:space="preserve"><value>Apri impostazioni Audio di Windows</value></data>
   <data name="SoundEnhancementsHint" xml:space="preserve"><value>Per disattivare i miglioramenti audio dove disponibili, seleziona l’uscita o il microfono nelle impostazioni Audio di Windows. Potresti perdere la cancellazione dell’eco e la soppressione del rumore.</value></data>
@@ -1116,4 +1191,7 @@ La rimozione non si può annullare da TweakHub. Un dispositivo rimosso torna sol
   <data name="InventoryAppImpactSolitaire" xml:space="preserve"><value>Perdi l’accesso ai giochi e alle sfide di questa raccolta.</value></data>
   <data name="InventoryAppImpactFeedback" xml:space="preserve"><value>Perdi l’app per inviare e seguire i feedback su Windows.</value></data>
   <data name="InventoryAppReinstallHint" xml:space="preserve"><value>Puoi reinstallare queste app dal Microsoft Store usando l’elenco delle app in TweakHub.</value></data>
+  <data name="EnableAllDone" xml:space="preserve">
+    <value>Dispositivi riattivati: {0}</value>
+  </data>
 </root>

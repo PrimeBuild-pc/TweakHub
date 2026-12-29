@@ -159,6 +159,12 @@
   <data name="network_reset_CompletionNote" xml:space="preserve">
     <value>Reinicie o Windows antes de testar a conexão.</value>
   </data>
+  <data name="network_services_repair_Name" xml:space="preserve"><value>Reparar serviços de rede bloqueados</value></data>
+  <data name="network_services_repair_Description" xml:space="preserve"><value>Ativa os serviços de rede do Windows que outra ferramenta desativou e remove os bloqueios no Registro que impedem o Windows de gerenciá-los. Todo o resto permanece como está.</value></data>
+  <data name="network_services_repair_Confirmation" xml:space="preserve"><value>O TweakHub verifica 16 serviços de rede. Para cada um desativado ou bloqueado, salva o estado atual, remove apenas as entradas que bloqueiam o Windows e restaura o tipo de inicialização padrão. Serviços que já funcionam não são alterados. Você pode desfazer com “Desfazer o reparo dos serviços de rede”. Reinicie o Windows depois.</value></data>
+  <data name="network_services_undo_Name" xml:space="preserve"><value>Desfazer o reparo dos serviços de rede</value></data>
+  <data name="network_services_undo_Description" xml:space="preserve"><value>Restaura os tipos de inicialização e os bloqueios no Registro salvos por “Reparar serviços de rede bloqueados”.</value></data>
+  <data name="network_services_undo_Confirmation" xml:space="preserve"><value>Os serviços salvos voltam a como estavam antes do reparo, desativados e bloqueados. A rede pode parar de funcionar após a reinicialização. Se nada foi salvo, nada muda.</value></data>
   <data name="windows_update_reset_Name" xml:space="preserve">
     <value>Redefinição dos componentes do Windows Update</value>
   </data>
@@ -306,18 +312,6 @@
   <data name="NameRequired" xml:space="preserve">
     <value>O nome é obrigatório.</value>
   </data>
-  <data name="ScriptCreated" xml:space="preserve">
-    <value>Script criado</value>
-  </data>
-  <data name="ScriptUpdated" xml:space="preserve">
-    <value>Script atualizado</value>
-  </data>
-  <data name="ScriptCreatedMessage" xml:space="preserve">
-    <value>O script '{0}' foi criado com sucesso.</value>
-  </data>
-  <data name="ScriptUpdatedMessage" xml:space="preserve">
-    <value>O script '{0}' foi atualizado com sucesso.</value>
-  </data>
   <data name="ScriptRunning" xml:space="preserve">
     <value>Script em execução</value>
   </data>
@@ -331,12 +325,6 @@
     <value>Tem certeza de que deseja excluir o script '{0}'?
 
 Esta ação não pode ser desfeita.</value>
-  </data>
-  <data name="ScriptDeleted" xml:space="preserve">
-    <value>Script excluído</value>
-  </data>
-  <data name="ScriptDeletedMessage" xml:space="preserve">
-    <value>O script '{0}' foi excluído.</value>
   </data>
   <data name="ScriptLoadError" xml:space="preserve">
     <value># Erro ao carregar o script:
@@ -770,7 +758,6 @@ Log: {2}</value>
   <data name="PlaybookAlreadyRunning" xml:space="preserve"><value>Um playbook já está em execução.</value></data>
   <data name="PlaybookStepsCompleted" xml:space="preserve"><value>Passos concluídos: {0} de {1}.</value></data>
   <data name="PlaybookLogError" xml:space="preserve"><value>Não foi possível salvar o log do playbook: {0}</value></data>
-  <data name="PlaybookRestorePointPrompt" xml:space="preserve"><value>Criar um ponto de restauração do Windows antes do primeiro passo do playbook?</value></data>
   <data name="PlaybookSkipRestorePoint" xml:space="preserve"><value>Continuar sem ponto de restauração</value></data>
   <data name="PlaybookPreviewChange" xml:space="preserve"><value>Alteração detectada</value></data>
   <data name="PlaybookDnsTarget" xml:space="preserve"><value>Adaptadores de rede disponíveis</value></data>
@@ -798,4 +785,7 @@ Log: {2}</value>
   <data name="PlaybookWingetSearchAdd" xml:space="preserve"><value>Adicionar ao playbook</value></data>
   <data name="PlaybookWingetSearchPublisher" xml:space="preserve"><value>Editor: {0}</value></data>
   <data name="PlaybookWingetSearchSource" xml:space="preserve"><value>Fonte: {0}</value></data>
+  <data name="PlaybookRestorePointOption" xml:space="preserve">
+    <value>Criar antes um ponto de restauração do Windows (recomendado)</value>
+  </data>
 </root>

@@ -159,6 +159,12 @@
   <data name="network_reset_CompletionNote" xml:space="preserve">
     <value>Перезавантажте Windows, перш ніж перевіряти підключення.</value>
   </data>
+  <data name="network_services_repair_Name" xml:space="preserve"><value>Відновити заблоковані мережеві служби</value></data>
+  <data name="network_services_repair_Description" xml:space="preserve"><value>Вмикає мережеві служби Windows, вимкнені іншою програмою, і знімає блокування в реєстрі, які не дають Windows ними керувати. Усе інше лишається без змін.</value></data>
+  <data name="network_services_repair_Confirmation" xml:space="preserve"><value>TweakHub перевіряє 16 мережевих служб. Для кожної вимкненої або заблокованої він зберігає поточний стан, видаляє лише записи, що блокують Windows, і повертає типовий тип запуску. Служби, які вже працюють, не змінюються. Скасувати це можна за допомогою «Скасувати відновлення мережевих служб». Після цього перезавантажте Windows.</value></data>
+  <data name="network_services_undo_Name" xml:space="preserve"><value>Скасувати відновлення мережевих служб</value></data>
+  <data name="network_services_undo_Description" xml:space="preserve"><value>Повертає типи запуску та блокування в реєстрі, збережені дією «Відновити заблоковані мережеві служби».</value></data>
+  <data name="network_services_undo_Confirmation" xml:space="preserve"><value>Збережені служби повернуться до стану перед відновленням: вимкнені та заблоковані. Після перезавантаження мережа може перестати працювати. Якщо нічого не збережено, нічого не зміниться.</value></data>
   <data name="windows_update_reset_Name" xml:space="preserve">
     <value>Скидання компонентів Windows Update</value>
   </data>
@@ -306,18 +312,6 @@
   <data name="NameRequired" xml:space="preserve">
     <value>Потрібна назва.</value>
   </data>
-  <data name="ScriptCreated" xml:space="preserve">
-    <value>Скрипт створено</value>
-  </data>
-  <data name="ScriptUpdated" xml:space="preserve">
-    <value>Скрипт оновлено</value>
-  </data>
-  <data name="ScriptCreatedMessage" xml:space="preserve">
-    <value>Скрипт «{0}» успішно створено.</value>
-  </data>
-  <data name="ScriptUpdatedMessage" xml:space="preserve">
-    <value>Скрипт «{0}» успішно оновлено.</value>
-  </data>
   <data name="ScriptRunning" xml:space="preserve">
     <value>Скрипт виконується</value>
   </data>
@@ -331,12 +325,6 @@
     <value>Справді видалити скрипт «{0}»?
 
 Цю дію не можна скасувати.</value>
-  </data>
-  <data name="ScriptDeleted" xml:space="preserve">
-    <value>Скрипт видалено</value>
-  </data>
-  <data name="ScriptDeletedMessage" xml:space="preserve">
-    <value>Скрипт «{0}» видалено.</value>
   </data>
   <data name="ScriptLoadError" xml:space="preserve">
     <value># Помилка завантаження скрипту:
@@ -770,7 +758,6 @@
   <data name="PlaybookAlreadyRunning" xml:space="preserve"><value>Playbook уже виконується.</value></data>
   <data name="PlaybookStepsCompleted" xml:space="preserve"><value>Виконано кроків: {0} з {1}.</value></data>
   <data name="PlaybookLogError" xml:space="preserve"><value>Не вдалося зберегти журнал playbook: {0}</value></data>
-  <data name="PlaybookRestorePointPrompt" xml:space="preserve"><value>Створити точку відновлення Windows перед першим кроком playbook?</value></data>
   <data name="PlaybookSkipRestorePoint" xml:space="preserve"><value>Продовжити без точки відновлення</value></data>
   <data name="PlaybookPreviewChange" xml:space="preserve"><value>Виявлено зміну</value></data>
   <data name="PlaybookDnsTarget" xml:space="preserve"><value>Доступні мережеві адаптери</value></data>
@@ -798,4 +785,7 @@
   <data name="PlaybookWingetSearchAdd" xml:space="preserve"><value>Додати в playbook</value></data>
   <data name="PlaybookWingetSearchPublisher" xml:space="preserve"><value>Видавець: {0}</value></data>
   <data name="PlaybookWingetSearchSource" xml:space="preserve"><value>Джерело: {0}</value></data>
+  <data name="PlaybookRestorePointOption" xml:space="preserve">
+    <value>Спочатку створити точку відновлення Windows (рекомендовано)</value>
+  </data>
 </root>

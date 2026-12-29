@@ -948,7 +948,7 @@ Bunun nedeni yetersiz izinler veya hedef uygulamanın bulunmaması olabilir.</va
     <value>Tanılama, parola sıfırlama, bölümleme, yedekleme ve veri kurtarma araçları içeren Windows 11 tabanlı ücretsiz kurtarma ortamı. ISO'yu Rufus veya Ventoy ile USB'ye yazın ve önce sağlama toplamını doğrulayın. Yalnızca resmî siteyi açar.</value>
   </data>
   <data name="DescriptionSCSKiller" xml:space="preserve">
-    <value>Gölgelendirici derleme takılmalarını azaltmak için oyun gölgelendiricilerini oynamadan önce NVIDIA veya AMD sürücü önbelleğine derler. Sürücü güncellemeleri önbelleği temizler; ardından yeniden ısıtın. GPL-3.0; resmî indirmeler yalnızca bunun açtığı GitHub sürümleridir.</value>
+    <value>Gölgelendirici derleme takılmalarını azaltmak için oyun gölgelendiricilerini oynamadan önce NVIDIA veya AMD sürücü önbelleğine derler. Sürücü güncellemeleri önbelleği temizler; ardından yeniden ısıtın. GPL-3.0. İsteğe bağlı kaydedici oyun klasörüne bir DLL ekler: hile korumalı oyunlarda kullanmayın.</value>
   </data>
   <data name="DescriptionOpenBoardView" xml:space="preserve">
     <value>Anakart ve GPU bileşen düzeyi onarımda kullanılan .brd ve diğer boardview dosyaları için açık kaynaklı görüntüleyici. Boardview dosyaları üçüncü taraflardan gelir; yalnızca güvendiğiniz kaynaklardaki dosyaları açın. Yalnızca resmî sürümler sayfasını açar.</value>
@@ -1232,6 +1232,15 @@ Bunun nedeni yetersiz izinler veya hedef uygulamanın bulunmaması olabilir.</va
   <data name="DescriptionWiretap" xml:space="preserve">
     <value>Yerel ağ trafiği izleme. Windows yakalama yükleyicisi Npcap gerektirir.</value>
   </data>
+  <data name="OpenGuides" xml:space="preserve">
+    <value>Kılavuzlar</value>
+  </data>
+  <data name="DescriptionNvidiaModsMats" xml:space="preserve">
+    <value>NVIDIA'nın dahili tanılama araçları: MATS video belleğini kanal ve yonga bazında, MODS tüm ekran kartını test eder</value>
+  </data>
+  <data name="DescriptionAmdTserverAgt" xml:space="preserve">
+    <value>AMD'nin dahili tanılama araçları: TServer video belleğini kanal bazında test eder, AGT GPU'yu okur ve denetler</value>
+  </data>
   <data name="OpenWebsite" xml:space="preserve">
     <value>Web sitesini aç</value>
   </data>
@@ -1407,5 +1416,23 @@ Ardından hâlâ çalıştığını onaylamak için {2} saniyeniz olur. Onay ver
   </data>
   <data name="DescriptionRevoUninstaller" xml:space="preserve">
     <value>Programları kaldırır ve geride bıraktıklarını temizler</value>
+  </data>
+  <data name="DescriptionStuttometer" xml:space="preserve">
+    <value>Oyundaki her takılmanın olası nedenini gösterir: gölgelendirici derleme, ekran kartı belleği, sürücüler, disk veya CPU'yu kullanan diğer işlemler. Taşınabilir ve açık kaynaklı (GPL-3.0); yönetici hakları gerektirir.</value>
+  </data>
+  <data name="DescriptionVideoMemoryStressTest" xml:space="preserve">
+    <value>Ekran kartı belleğindeki hataları denetleyen DirectX testi</value>
+  </data>
+  <data name="DescriptionMemtestCL" xml:space="preserve">
+    <value>GPU bellek ve mantık hataları için OpenCL komut satırı testi</value>
+  </data>
+  <data name="DescriptionFlexBVFree" xml:space="preserve">
+    <value>Bileşen düzeyinde kart onarımı için boardview görüntüleyici, ücretsiz sürüm</value>
+  </data>
+  <data name="DescriptionAMDVBFlashModded" xml:space="preserve">
+    <value>Radeon RX 9000 (RDNA4) için değiştirilmiş AMDVBFlash; dosyalar ilk mesaja ekli</value>
+  </data>
+  <data name="DescriptionHPChargeLimit" xml:space="preserve">
+    <value>Pil yıpranmasını yavaşlatmak için HP dizüstü bilgisayarların seçtiğiniz sınırın üzerinde şarj olmasını engeller. Resmi değil, yalnızca HP, imzasız: önce modelinizi test edin.</value>
   </data>
 </root>

@@ -948,7 +948,7 @@
     <value>診断、パスワード リセット、パーティション操作、バックアップ、データ復旧のツールを備えた、Windows 11 ベースの無料レスキュー環境。Rufus または Ventoy で ISO を USB に書き込み、事前にチェックサムを確認してください。公式サイトのみを開きます。</value>
   </data>
   <data name="DescriptionSCSKiller" xml:space="preserve">
-    <value>プレイ前にゲームのシェーダーを NVIDIA または AMD ドライバーのキャッシュへ事前コンパイルし、シェーダー コンパイルによるカクつきを減らします。ドライバー更新でキャッシュが消えるため、その後に再度実行してください。GPL-3.0。公式ダウンロードは GitHub のリリースのみで、そのページを開きます。</value>
+    <value>プレイ前にゲームのシェーダーを NVIDIA または AMD ドライバーのキャッシュへ事前コンパイルし、シェーダー コンパイルによるカクつきを減らします。ドライバー更新でキャッシュが消えるため、その後に再度実行してください。GPL-3.0。オプションのレコーダーはゲームのフォルダーに DLL を追加します。アンチチート搭載ゲームでは使用しないでください。</value>
   </data>
   <data name="DescriptionOpenBoardView" xml:space="preserve">
     <value>マザーボードや GPU の部品レベル修理で使う .brd などのボードビュー ファイルを表示するオープンソース ビューアー。ボードビュー ファイルは第三者が提供するものなので、信頼できる入手元のファイルのみを開いてください。公式リリース ページのみを開きます。</value>
@@ -1232,6 +1232,15 @@
   <data name="DescriptionWiretap" xml:space="preserve">
     <value>ローカルのネットワーク通信を監視します。Windows でキャプチャするには Npcap が必要です。</value>
   </data>
+  <data name="OpenGuides" xml:space="preserve">
+    <value>ガイド</value>
+  </data>
+  <data name="DescriptionNvidiaModsMats" xml:space="preserve">
+    <value>NVIDIA の内部診断ツール。MATS はビデオメモリをチャネルとチップごとに、MODS はグラフィックスカード全体をテスト</value>
+  </data>
+  <data name="DescriptionAmdTserverAgt" xml:space="preserve">
+    <value>AMD の内部診断ツール。TServer はビデオメモリをチャネルごとにテストし、AGT は GPU の読み取りと制御を行う</value>
+  </data>
   <data name="OpenWebsite" xml:space="preserve">
     <value>サイトを開く</value>
   </data>
@@ -1407,5 +1416,23 @@ TweakHub は Windows を改変しない版をダウンロードし、SHA-256 を
   </data>
   <data name="DescriptionRevoUninstaller" xml:space="preserve">
     <value>プログラムをアンインストールし、残ったデータを削除します</value>
+  </data>
+  <data name="DescriptionStuttometer" xml:space="preserve">
+    <value>ゲームのカクつきごとに、考えられる原因（シェーダーのコンパイル、ビデオメモリ、ドライバー、ディスク、CPU を占有する他のプロセス）を表示します。インストール不要のオープンソース（GPL-3.0）。管理者権限が必要です。</value>
+  </data>
+  <data name="DescriptionVideoMemoryStressTest" xml:space="preserve">
+    <value>グラフィックス カードのメモリ エラーを検出する DirectX テスト</value>
+  </data>
+  <data name="DescriptionMemtestCL" xml:space="preserve">
+    <value>GPU のメモリと論理回路のエラーを調べる OpenCL コマンドライン テスト</value>
+  </data>
+  <data name="DescriptionFlexBVFree" xml:space="preserve">
+    <value>部品レベルの基板修理向けボードビュー ビューアー（無料版）</value>
+  </data>
+  <data name="DescriptionAMDVBFlashModded" xml:space="preserve">
+    <value>Radeon RX 9000（RDNA4）向け改造版 AMDVBFlash。ファイルは最初の投稿に添付</value>
+  </data>
+  <data name="DescriptionHPChargeLimit" xml:space="preserve">
+    <value>HPノートPCの充電を指定した上限で止め、バッテリーの劣化を抑えます。非公式、HP専用、未署名です。まずお使いの機種で確認してください。</value>
   </data>
 </root>

@@ -17,6 +17,9 @@ internal sealed class GitHubToolDownloadService(HttpClient client, Func<string> 
     private static readonly Guid DownloadsFolderId = new("374DE290-123F-4565-9164-39C4925E467B");
     private static readonly ReleaseSource OpenMouse = new("OpenMouse-Project/Desktop", "OpenMouseDesktopSetup.exe");
     private static readonly ReleaseSource TestMemory = new("jlpetz/Test-Memory-R", null);
+    private static readonly ReleaseSource Stuttometer = new("xdr0p/stuttometer", "stuttometer_gui.exe");
+    private static readonly ReleaseSource MemtestVulkan = new("GpuZelenograd/memtest_vulkan", "memtest_vulkan-{tag}.exe");
+    private static readonly ReleaseSource HpChargeLimit = new("kralonur/hp-charge-limit-rs", "hp-charge-limit-desktop-{tag}-x86_64-setup.exe");
 
     internal static GitHubToolDownloadService Instance { get; } =
         new(new HttpClient(new HttpClientHandler { AllowAutoRedirect = false })
@@ -50,6 +53,9 @@ internal sealed class GitHubToolDownloadService(HttpClient client, Func<string> 
 
         if (tool.DownloadUrl == OpenMouse.LatestRelease.AbsoluteUri) return OpenMouse;
         if (tool.DownloadUrl == TestMemory.LatestRelease.AbsoluteUri) return TestMemory;
+        if (tool.DownloadUrl == Stuttometer.LatestRelease.AbsoluteUri) return Stuttometer;
+        if (tool.DownloadUrl == MemtestVulkan.LatestRelease.AbsoluteUri) return MemtestVulkan;
+        if (tool.DownloadUrl == HpChargeLimit.LatestRelease.AbsoluteUri) return HpChargeLimit;
         return null;
     }
 
@@ -73,7 +79,7 @@ internal sealed class GitHubToolDownloadService(HttpClient client, Func<string> 
             !Regex.IsMatch(tag, @"\Av[0-9]+\.[0-9]+\.[0-9]+(?:[.-][a-zA-Z0-9_-]+)*\z"))
             throw new InvalidDataException("Invalid GitHub release.");
 
-        var name = source.InstallerName ?? $"tmr-{tag[1..]}-setup.exe";
+        var name = source.InstallerName?.Replace("{tag}", tag) ?? $"tmr-{tag[1..]}-setup.exe";
         var url = $"https://github.com/{source.Repository}/releases/download/{tag}/{name}";
         var matches = release.Assets.Where(asset => asset?.Name == name).ToArray();
         if (matches.Length != 1 || matches[0] is not { State: "uploaded", Size: > 0 and <= MaxInstallerSize } asset ||

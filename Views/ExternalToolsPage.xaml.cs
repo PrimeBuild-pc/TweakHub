@@ -472,7 +472,7 @@ namespace TweakHub.Views
                     await AppDialog.ShowErrorAsync(owner, tool.Name, L.Format("Devices:DriverOpenManually", tool.Name));
                     return;
                 }
-                var script = $"ConvertTo-Json -Compress -InputObject @(Get-StartApps | Where-Object Name -eq {PowerShellService.Literal(tool.Name)} | Select-Object -ExpandProperty AppID)";
+                var script = $"ConvertTo-Json -Compress -InputObject @(Get-StartApps | Where-Object Name -eq {PowerShellService.Literal(tool.Name)} | Select-Object -ExpandProperty AppID)" + PowerShellService.AsciiJson;
                 var response = await PowerShellService.Instance.ExecuteScriptAsync(script, timeout: TimeSpan.FromSeconds(30));
                 var id = response.Success ? UniqueLauncher(JsonSerializer.Deserialize<string[]>(response.Output) ?? []) : null;
                 if (id is null) { await AppDialog.ShowErrorAsync(owner, tool.Name, L.Format("Devices:DriverOpenManually", tool.Name)); return; }
@@ -487,11 +487,11 @@ namespace TweakHub.Views
         private async Task InstallToolAsync(ToolItem item, Window? owner)
         {
             var tool = item.Tool;
+            // The Install button is the consent; only a driver tool has a real choice left, whether to open it afterwards.
             var label = L.Get("Tools:Install");
-            var message = $"{tool.Name} · {tool.WingetId}";
             bool? open = item.HasDriverLauncher
-                ? await AppDialog.ConfirmWithAlternativeAsync(owner, label, message, label, L.Get("Devices:DriverInstallAndOpen"))
-                : await AppDialog.ConfirmAsync(owner, label, message, label, L.Get("UI:Cancel")) ? false : null;
+                ? await AppDialog.ConfirmWithAlternativeAsync(owner, label, $"{tool.Name} · {tool.WingetId}", label, L.Get("Devices:DriverInstallAndOpen"))
+                : false;
             if (open is null || !await RunPackageOperationAsync(() => _downloadService.InstallWithWinget(tool, _progress))) return;
 
             var location = item.LocalInstallation?.Location;
@@ -530,8 +530,25 @@ namespace TweakHub.Views
         private async void ToolAction_Click(object sender, RoutedEventArgs e)
         {
             e.Handled = true;
-            if (sender is Button { DataContext: ToolItem { CanRunAction: true } item, Tag: Border card })
-                await RunToolAsync(card, item);
+            if (sender is not Button { DataContext: ToolItem { CanRunAction: true } item, Tag: Border card } button) return;
+            if (item.Tool.Guides.Count > 0) ShowGuides(button, item.Tool);
+            else await RunToolAsync(card, item);
+        }
+
+        private void ShowGuides(Button button, ExternalTool tool)
+        {
+            var menu = new ContextMenu { PlacementTarget = button, Placement = PlacementMode.Bottom };
+            foreach (var guide in tool.Guides)
+            {
+                var entry = new MenuItem { Header = guide.Title, ToolTip = guide.Url };
+                entry.Click += async (_, _) =>
+                {
+                    try { Process.Start(new ProcessStartInfo(guide.Url) { UseShellExecute = true })?.Dispose(); }
+                    catch (Win32Exception ex) { await AppDialog.ShowErrorAsync(Window.GetWindow(this), tool.Name, ex.Message); }
+                };
+                menu.Items.Add(entry);
+            }
+            menu.IsOpen = true;
         }
 
         private async Task RunToolAsync(Border card, ToolItem item)
@@ -799,16 +816,16 @@ namespace TweakHub.Views
         }
 
         private static string GetDownloadIcon(ExternalTool tool) =>
-            !string.IsNullOrWhiteSpace(tool.WingetId) || GitHubToolDownloadService.SourceFor(tool) is not null ? "\uE896" : "\uE774";
+            tool.Guides.Count > 0 ? "\uE71B" : !string.IsNullOrWhiteSpace(tool.WingetId) || GitHubToolDownloadService.SourceFor(tool) is not null ? "\uE896" : "\uE774";
 
         private static string GetActionText(ExternalTool tool)
         {
             if (!string.IsNullOrWhiteSpace(tool.WingetId))
                 return L.Get("Tools:Install");
-            if (GitHubToolDownloadService.SourceFor(tool) is not null)
-                return L.Get("Tools:DownloadInstaller");
             if (tool.LinkActionKey is { } key)
                 return L.Get(key);
+            if (GitHubToolDownloadService.SourceFor(tool) is not null)
+                return L.Get("Tools:DownloadInstaller");
             if (!string.IsNullOrEmpty(tool.DownloadUrl) && tool.DownloadUrl.Contains("github.com"))
                 return "GitHub";
             if (!string.IsNullOrEmpty(tool.DownloadUrl))

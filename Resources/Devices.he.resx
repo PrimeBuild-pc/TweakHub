@@ -30,6 +30,42 @@
   <data name="TabChecks" xml:space="preserve">
     <value>בדיקת כוונונים</value>
   </data>
+  <data name="NvidiaTitle" xml:space="preserve"><value>הגדרות מנהל ההתקן של NVIDIA</value></data>
+  <data name="NvidiaDescription" xml:space="preserve"><value>כמה הגדרות כלליות של מנהל ההתקן של NVIDIA, אותן הגדרות שבלוח הבקרה של NVIDIA. בחרו רק את מה שאתם צריכים: הן חלות על כל תוכנית ללא הגדרה משלה, בהפעלה הבאה שלה. השיפור תלוי במשחק ואינו מובטח.</value></data>
+  <data name="NvidiaApplySelected" xml:space="preserve"><value>החלת הנבחרות</value></data>
+  <data name="NvidiaSelectFirst" xml:space="preserve"><value>בחרו קודם לפחות הגדרה אחת.</value></data>
+  <data name="NvidiaNow" xml:space="preserve"><value>כעת: {0}</value></data>
+  <data name="NvidiaSuggested" xml:space="preserve"><value>מומלץ: {0}</value></data>
+  <data name="NvidiaAlreadySet" xml:space="preserve"><value>כבר מוגדר לערך המומלץ.</value></data>
+  <data name="NvidiaDriverDefault" xml:space="preserve"><value>{0} (ברירת המחדל של מנהל ההתקן)</value></data>
+  <data name="NvidiaDriverDecides" xml:space="preserve"><value>מנהל ההתקן מחליט</value></data>
+  <data name="NvidiaApplicationDecides" xml:space="preserve"><value>היישום מחליט</value></data>
+  <data name="NvidiaUnlimited" xml:space="preserve"><value>ללא הגבלה</value></data>
+  <data name="NvidiaUnsupported" xml:space="preserve"><value>לא זמין בגרסה זו של מנהל ההתקן.</value></data>
+  <data name="NvidiaUnavailable" xml:space="preserve"><value>לא זמין: מנהל ההתקן של NVIDIA אינו מותקן או אינו מגיב.</value></data>
+  <data name="NvidiaNeedsAdministrator" xml:space="preserve"><value>מנהל ההתקן של NVIDIA דורש הרשאות מנהל לשינוי זה. הפעילו את TweakHub כמנהל ונסו שוב.</value></data>
+  <data name="NvidiaError" xml:space="preserve"><value>מנהל ההתקן של NVIDIA החזיר שגיאה ({0}).</value></data>
+  <data name="NvidiaVerifyFailed" xml:space="preserve"><value>מנהל ההתקן לא שמר על הערך החדש. הערך הקודם שמור ועדיין אפשר לשחזר אותו.</value></data>
+  <data name="NvidiaApplyConfirm" xml:space="preserve"><value>לשנות את ההגדרות הכלליות האלה של מנהל ההתקן? תחילה נשמרים הערכים הנוכחיים.</value></data>
+  <data name="NvidiaRestoreConfirm" xml:space="preserve"><value>להחזיר את הערך שהיה לפני ש-TweakHub שינה אותו?</value></data>
+  <data name="NvidiaShaderCacheName" xml:space="preserve"><value>גודל מטמון ה-shader</value></data>
+  <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>מאפשר למנהל ההתקן לשמור כל shader שעבר הידור, כך שמשחקים מהדרים פחות מהם מחדש, פעולה שעלולה לגרום לגמגום. העלות: יותר מקום בדיסק.</value></data>
+  <data name="NvidiaPowerModeName" xml:space="preserve"><value>מצב ניהול צריכת חשמל</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>משאיר את תדרי כרטיס המסך גבוהים כשתוכנית משתמשת בו, במקום להוריד אותם בעומס קל. יכול לעזור כשקצב הפריימים יורד יחד עם התדרים. העלות: יותר חשמל, חום ורעש; הימנעו בעבודה על סוללה.</value></data>
+  <data name="NvidiaPreRenderedName" xml:space="preserve"><value>מספר מרבי של פריימים מעובדים מראש</value></data>
+  <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>המעבד מכין רק פריים אחד מראש, לפחות השהיית קלט כשכרטיס המסך הוא המגבלה. משחקי DirectX 12 ו-Vulkan מחליטים בעצמם. העלות: קצב הפריימים עלול לרדת או להיות פחות אחיד.</value></data>
+  <data name="NvidiaTextureQualityName" xml:space="preserve"><value>איכות סינון מרקמים</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>משתמש בסינון המרקמים המהיר ביותר. השיפור קטן ונחשב רק כשכרטיס המסך הוא המגבלה. העלות: מרקמים הנראים בזווית עלולים להבהב או להיראות פחות חדים.</value></data>
+  <data name="NvidiaPower0" xml:space="preserve"><value>מסתגל</value></data>
+  <data name="NvidiaPower1" xml:space="preserve"><value>העדפת ביצועים מרביים</value></data>
+  <data name="NvidiaPower2" xml:space="preserve"><value>בשליטת מנהל ההתקן</value></data>
+  <data name="NvidiaPower3" xml:space="preserve"><value>העדפת ביצועים עקביים</value></data>
+  <data name="NvidiaPower4" xml:space="preserve"><value>העדפת צריכת חשמל מזערית</value></data>
+  <data name="NvidiaPower5" xml:space="preserve"><value>צריכת חשמל מיטבית</value></data>
+  <data name="NvidiaTextureHighQuality" xml:space="preserve"><value>איכות גבוהה</value></data>
+  <data name="NvidiaTextureQuality" xml:space="preserve"><value>איכות</value></data>
+  <data name="NvidiaTexturePerformance" xml:space="preserve"><value>ביצועים</value></data>
+  <data name="NvidiaTextureHighPerformance" xml:space="preserve"><value>ביצועים גבוהים</value></data>
   <data name="TabTools" xml:space="preserve">
     <value>כלים ומשאבים</value>
   </data>
@@ -168,6 +204,11 @@
   <data name="MsiNotSupported" xml:space="preserve">
     <value>מנהל ההתקן של התקן זה אינו מצהיר על תמיכה ב-MSI.</value>
   </data>
+  <data name="ColumnHardware" xml:space="preserve"><value>תמיכת החומרה</value></data>
+  <data name="MsiHardwareMaximum" xml:space="preserve"><value>{0} (עד {1})</value></data>
+  <data name="MsiBlockedStorage" xml:space="preserve"><value>בקרי אחסון נשארים כפי ש-Windows הגדיר אותם: ערך שגוי כאן עלול למנוע מהמחשב לעלות.</value></data>
+  <data name="MsiBlockedHardware" xml:space="preserve"><value>לחומרה של התקן זה אין תמיכה ב-MSI, ולכן הפעלתו עלולה לגרום לו להפסיק לפעול.</value></data>
+  <data name="MsiBlockedDriver" xml:space="preserve"><value>מנהל ההתקן של התקן זה מכבה את MSI, ולכן TweakHub אינו כופה אותו.</value></data>
   <data name="AffinityHint" xml:space="preserve">
     <value>בחרו את המעבדים שרשאים לטפל בפסיקות של התקן זה. השאירו הכול כבוי כדי לשמור על ההגדרה הנוכחית; השתמשו ב״שחזור המקור״ כדי לחזור לאוטומטי.</value>
   </data>
@@ -537,6 +578,37 @@
   <data name="CheckProcessorStateRangeExplain" xml:space="preserve">
     <value>כלי כוונון הוריד את הערך הגבוה ביותר ש-Windows מתיר למצב המעבד המינימלי (בדרך כלל 100%). ההגדרה נתקעת בערך הזה, עורך תוכנית החשמל אינו יכול להעלות אותה וכוונון ויסות ה-CPU עלול להיכשל. התיקון מחזיר את מגבלת Windows של 100%.</value>
   </data>
+  <data name="CheckStatusReview" xml:space="preserve"><value>לא ברירת המחדל של Windows, אולי בכוונה</value></data>
+  <data name="CheckSetByTweakHub" xml:space="preserve"><value>כיביתם זאת ב-TweakHub (כוונוני רישום › הפחתת האבטחה), כך שזו בחירתכם ולא נזק שהשאיר כלי אחר. «ביטול» משחזר את הערך הקודם.</value></data>
+  <data name="CheckItemSetByTweakHub" xml:space="preserve"><value>הוגדר על ידכם ב-TweakHub</value></data>
+  <data name="ChecksReviewSummary" xml:space="preserve"><value>{0} לבדיקה: ייתכן שהוגדרו בכוונה.</value></data>
+  <data name="CheckItemsHint" xml:space="preserve"><value>ייתכן שאתם או תוכנה אחרת (למשל ThreadPilot) הגדרתם אותם בכוונה. בחרו רק את אלה שיש להחזיר לברירת המחדל של Windows.</value></data>
+  <data name="CheckSelectFirst" xml:space="preserve"><value>בחרו קודם לפחות רשומה אחת.</value></data>
+  <data name="RepairBitLockerNote" xml:space="preserve"><value>פעולה זו משנה אפשרות אתחול. אם BitLocker פעיל, החזיקו את מפתח השחזור בהישג יד: Windows עשוי לבקש אותו בהפעלה מחדש הבאה.</value></data>
+  <data name="CheckBcdHardware" xml:space="preserve"><value>אפשרויות אתחול כפויות למעבד ול-PCI</value></data>
+  <data name="CheckBcdHardwareExplain" xml:space="preserve"><value>x2apicpolicy, usephysicaldestination, configaccesspolicy, usefirmwarepcisettings ו-xsavedisable עוקפים את מה ש-Windows מזהה בעצמו. הם עלולים למנוע מהמחשב לעלות, ו-xsavedisable מכבה את AVX שמשחקים רבים צריכים.</value></data>
+  <data name="CheckBcdLimits" xml:space="preserve"><value>המעבד או הזיכרון מוגבלים בעת ההפעלה</value></data>
+  <data name="CheckBcdLimitsExplain" xml:space="preserve"><value>numproc, truncatememory ו-removememory גורמים ל-Windows להשתמש בפחות מעבדים או בפחות זיכרון ממה שיש במחשב. אלה אפשרויות בדיקה, שלעתים קרובות מוגדרות בטעות ב-msconfig.</value></data>
+  <data name="CheckBcdSecurity" xml:space="preserve"><value>הגנות האתחול כבויות</value></data>
+  <data name="CheckBcdSecurityExplain" xml:space="preserve"><value>nointegritychecks מדלג על בדיקת חתימות מנהלי ההתקנים, disableelamdrivers מדלג על מנהל האנטי-וירוס המוקדם ו-nx AlwaysOff מכבה את מניעת ביצוע נתונים. אף אחד מהם לא מאיץ את המחשב.</value></data>
+  <data name="CheckBcdHypervisor" xml:space="preserve"><value>ה-hypervisor של Windows כבוי</value></data>
+  <data name="CheckBcdHypervisorExplain" xml:space="preserve"><value>כאשר hypervisorlaunchtype במצב off, תקינות הזיכרון, WSL 2, Windows Sandbox ו-Hyper-V אינם יכולים לפעול. יש מי שבוחרים בכך עבור תוכנות אחרות למכונות וירטואליות; שחזרו אם אתם צריכים את התכונות האלה.</value></data>
+  <data name="CheckSystemMitigations" xml:space="preserve"><value>ההגנות מפני ניצול פרצות כבויות בכל המערכת</value></data>
+  <data name="CheckSystemMitigationsExplain" xml:space="preserve"><value>Control Flow Guard, אקראיות בזיכרון (ASLR), בדיקות ה-heap או SEHOP כבויים עבור כל התוכניות. כך קל יותר לנצל פגיעות בכל יישום.</value></data>
+  <data name="CheckDpcSettings" xml:space="preserve"><value>תור העבודה של מנהלי התקנים וכלב השמירה</value></data>
+  <data name="CheckDpcSettingsExplain" xml:space="preserve"><value>ערכים אלה משנים מתי Windows מריץ עבודה דחויה של מנהלי התקנים (DPC) ומתי הוא עוצר מנהל התקן תקוע. Windows נקי אינו מגדיר אותם; ללא כלב השמירה, מנהל התקן פגום מקפיא את המחשב ולא משאיר דוח שגיאה.</value></data>
+  <data name="CheckGpuTimeout" xml:space="preserve"><value>התאוששות מנהל התקן הגרפיקה</value></data>
+  <data name="CheckGpuTimeoutExplain" xml:space="preserve"><value>TdrLevel מונע מ-Windows להפעיל מחדש מנהל התקן גרפי שהפסיק להגיב, כך שתקיעה קצרה הופכת למסך קפוא או לקריסה. Microsoft מתעדת אותו לבדיקת מנהלי התקנים בלבד.</value></data>
+  <data name="CheckNvmeDriver" xml:space="preserve"><value>תורי NVMe כפויים</value></data>
+  <data name="CheckNvmeDriverExplain" xml:space="preserve"><value>מספר התורים, עומקם וקיבוץ הפסיקות מוסכמים בדרך כלל בין Windows לבין כל SSD. ערכים קבועים עלולים לחרוג ממה שהכונן תומך בו ולגרום לגישה איטית או לשגיאות אחסון.</value></data>
+  <data name="CheckModernStandby" xml:space="preserve"><value>Modern Standby כבוי</value></data>
+  <data name="CheckModernStandbyExplain" xml:space="preserve"><value>PlatformAoAcOverride מכבה את Modern Standby. במחשב נייד ללא מצב השינה הישן S3 לא נשאר כל מצב שינה; במחשבים אחרים זו בחירה אישית נפוצה.</value></data>
+  <data name="CheckProgramPriority" xml:space="preserve"><value>עדיפות קבועה לתוכניות מסוימות</value></data>
+  <data name="CheckProgramPriorityExplain" xml:space="preserve"><value>Windows מחיל עדיפות זו בכל הפעלה של התוכנית, גם לאחר שהכלי שהגדיר אותה כבר איננו. עדיפות נמוכה עלולה לגרום לגמגום ביישום; גבוהה עלולה לגזול זמן מהשמע ומהקלט.</value></data>
+  <data name="CheckProgramCfg" xml:space="preserve"><value>Control Flow Guard כבוי לתוכניות מסוימות</value></data>
+  <data name="CheckProgramCfgExplain" xml:space="preserve"><value>Control Flow Guard מקשה על ניצול באגים בזיכרון. חלק מתוכנות הייעול מכבות אותו בלי להודיע עבור רשימות ארוכות של משחקים, דפדפנים וכלים.</value></data>
+  <data name="CheckQosPolicies" xml:space="preserve"><value>סימונים ומגבלות לתעבורת הרשת (QoS)</value></data>
+  <data name="CheckQosPoliciesExplain" xml:space="preserve"><value>מדיניות זו מסמנת (DSCP) או מגבילה את התעבורה של תוכנית. נתבים ביתיים וספקים בדרך כלל מתעלמים מהסימונים, ומגבלה שנשכחה מאטה הורדות. במחשב עבודה היא עשויה להגיע מהארגון שלכם.</value></data>
   <data name="ScriptsTitle" xml:space="preserve">
     <value>הסקריפטים של Marius Heier</value>
   </data>
@@ -653,6 +725,9 @@ SHA-256‏: {3}
   </data>
   <data name="LinkOkChipset" xml:space="preserve">
     <value>רץ עם כל הנתיבים ובמהירות מלאה. הוא עובר דרך ערכת השבבים, שחולקת קישור אחד למעבד עם USB, ‏SATA ושאר ההתקנים עליה.</value>
+  </data>
+  <data name="LinkLaptopLanes" xml:space="preserve">
+    <value>פועל ב-x{0} מתוך x{1}. במחשב נייד היצרן קובע כמה נתיבים יש למחבר של הכרטיס הזה: אין מה לשנות.</value>
   </data>
   <data name="LinkLanesMissing" xml:space="preserve">
     <value>רץ ב-x{0} במקום x{1}. בדרך כלל החריץ צר יותר, או ש-M.2 או חריץ סמוך חולק את הנתיבים שלו: בדקו את טבלת חלוקת הנתיבים במדריך לוח האם, או העבירו את ההתקן לחריץ ברוחב מלא.</value>
@@ -1033,7 +1108,6 @@ SHA-256‏: {3}
   <data name="PresetHint" xml:space="preserve"><value>״רגיל״ ממליץ רק על התקנים שבבירור אינם בשימוש. ״גיימינג״ ממליץ גם על כרטיסי רשת ללא כבל ופונקציות שמע שאינכם משתמשים בהן.</value></data>
   <data name="UndoLast" xml:space="preserve"><value>ביטול ההשבתה האחרונה</value></data>
   <data name="UndoLastHint" xml:space="preserve"><value>מפעיל מחדש את מה שההרצה האחרונה של ״השבתת לא בשימוש״ כיבתה, גם אם נעצרה באמצע או לפני הפעלה מחדש.</value></data>
-  <data name="UndoLastConfirm" xml:space="preserve"><value>להפעיל מחדש את ההתקנים שהרצת ההשבתה האחרונה כיבתה?</value></data>
   <data name="PlanExcludedState" xml:space="preserve"><value>לא במצב תקין.</value></data>
   <data name="PlanExcludedAvoid" xml:space="preserve"><value>השבתתו אינה מומלצת.</value></data>
   <data name="PlanExcludedClass" xml:space="preserve"><value>מחלקת התקנים ליבתית: לעולם אינה מוצעת.</value></data>
@@ -1041,6 +1115,7 @@ SHA-256‏: {3}
   <data name="CautionRemoteSession" xml:space="preserve"><value>אתם בהפעלת שולחן עבודה מרוחק: השבתה של זה עלולה לנתק אותה.</value></data>
   <data name="CautionNicBound" xml:space="preserve"><value>מתג או גשר וירטואלי משתמשים בכרטיס זה (Hyper-V, מכונות וירטואליות).</value></data>
   <data name="CautionCable" xml:space="preserve"><value>כבל שיחובר בהמשך לא יעבוד עד שתפעילו מחדש את הכרטיס.</value></data>
+  <data name="CautionWireless" xml:space="preserve"><value>ה-Wi-Fi או הנתונים הסלולריים בהתקן זה לא יעבדו עד שתפעילו אותו מחדש.</value></data>
   <data name="PlanExcludedAudioDefault" xml:space="preserve"><value>ברירת מחדל פעילה של Windows משתמשת בהתקן שמע זה. שנו את ברירת המחדל בהגדרות הקול של Windows כדי שההתקן יהיה זמין להשבתה.</value></data>
   <data name="OpenSoundSettings" xml:space="preserve"><value>פתיחת הגדרות הקול של Windows</value></data>
   <data name="SoundEnhancementsHint" xml:space="preserve"><value>כדי לכבות שיפורי שמע כשאפשר, בחרו את הפלט או המיקרופון בהגדרות הקול של Windows. זה עלול להשפיע על ביטול הד ודיכוי רעשים.</value></data>
@@ -1118,4 +1193,7 @@ SHA-256‏: {3}
   <data name="InventoryAppImpactSolitaire" xml:space="preserve"><value>תאבדו את הגישה למשחקים ולאתגרים באוסף זה.</value></data>
   <data name="InventoryAppImpactFeedback" xml:space="preserve"><value>תאבדו את היישום לשליחת משוב על Windows ולמעקב אחריו.</value></data>
   <data name="InventoryAppReinstallHint" xml:space="preserve"><value>אפשר להתקין מחדש יישומים אלה מ-Microsoft Store באמצעות רשימת היישומים ב-TweakHub.</value></data>
+  <data name="EnableAllDone" xml:space="preserve">
+    <value>התקנים שהופעלו מחדש: {0}</value>
+  </data>
 </root>

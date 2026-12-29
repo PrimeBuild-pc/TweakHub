@@ -50,8 +50,8 @@ Gözlenen bağlantı kopmaları {7}</value></data>
   <data name="DifferentDriver" xml:space="preserve"><value>GPU sürücüsü sürümü yakalamalar arasında farklı veya eksik.</value></data>
   <data name="MoreRuns" xml:space="preserve"><value>Tekrarlanabilirliği denetlemek için koşul başına en az üç çalıştırma hedefleyin.</value></data>
   <data name="DifferentDuration" xml:space="preserve"><value>Çalıştırma süreleri %15'ten fazla değişiyor. Kesintiye uğrayan veya uyuşmayan çalıştırmaları denetleyin.</value></data>
-  <data name="FrameDelta" xml:space="preserve"><value>Sonra eksi önce, çalıştırma ortalaması · {0:+0.00;-0.00;0.00} FPS · p95 {1:+0.00;-0.00;0.00} ms · p99 {2:+0.00;-0.00;0.00} ms</value></data>
-  <data name="FrameRun" xml:space="preserve"><value>Çalıştırma {0} · {1:N1} sn · {2:N0} kare · {3:N2} FPS · p50 {4:N2} ms · p95 {5:N2} ms · p99 {6:N2} ms</value></data>
+  <data name="FrameDelta" xml:space="preserve"><value>Sonra eksi önce, çalıştırma ortalaması · {0:+0.00;-0.00;0.00} FPS · p95 {1:+0.00;-0.00;0.00} ms · p99 {2:+0.00;-0.00;0.00} ms · %1 low {3} · %0,1 low {4}</value></data>
+  <data name="FrameRun" xml:space="preserve"><value>Çalıştırma {0} · {1:N1} sn · {2:N0} kare · {3:N2} FPS · p50 {4:N2} ms · p95 {5:N2} ms · p99 {6:N2} ms · %1 low {7} · %0,1 low {8}</value></data>
   <data name="Diagnostics" xml:space="preserve"><value>Tanılama ve olay geçmişi</value></data>
   <data name="Incidents" xml:space="preserve"><value>Olay geçmişini oku</value></data>
   <data name="Firmware" xml:space="preserve"><value>Ürün yazılımı ve anakart</value></data>
@@ -114,7 +114,6 @@ Okuma hataları {3}, düzeltilemeyen {5} · yazma hataları {4}, düzeltilemeyen
 Son doğrulanan {3}
 Güncel {4}
 </value></data>
-  <data name="ConfirmUndo" xml:space="preserve"><value>{0} için özgün değerler geri yüklensin mi?</value></data>
   <data name="Restored" xml:space="preserve"><value>Özgün değerler geri yüklendi ve doğrulandı.</value></data>
   <data name="RestoreFailed" xml:space="preserve"><value>Geri yükleme doğrulanamadı. İşlem başarısız olduysa veya çakıştıysa yedek korundu.</value></data>
   <data name="Absent" xml:space="preserve"><value>Değer yok</value></data>

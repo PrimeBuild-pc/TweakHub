@@ -30,6 +30,42 @@
   <data name="TabChecks" xml:space="preserve">
     <value>بررسی توییک</value>
   </data>
+  <data name="NvidiaTitle" xml:space="preserve"><value>تنظیمات درایور NVIDIA</value></data>
+  <data name="NvidiaDescription" xml:space="preserve"><value>چند تنظیم سراسری درایور NVIDIA، همان‌هایی که در کنترل پنل NVIDIA می‌بینید. فقط آنچه لازم دارید انتخاب کنید: برای هر برنامه‌ای که تنظیم خودش را ندارد، از اجرای بعدی آن اعمال می‌شود. سود به بازی بستگی دارد و تضمین‌شده نیست.</value></data>
+  <data name="NvidiaApplySelected" xml:space="preserve"><value>اعمال موارد انتخاب‌شده</value></data>
+  <data name="NvidiaSelectFirst" xml:space="preserve"><value>ابتدا دست‌کم یک تنظیم را انتخاب کنید.</value></data>
+  <data name="NvidiaNow" xml:space="preserve"><value>اکنون: {0}</value></data>
+  <data name="NvidiaSuggested" xml:space="preserve"><value>پیشنهادی: {0}</value></data>
+  <data name="NvidiaAlreadySet" xml:space="preserve"><value>از قبل روی مقدار پیشنهادی است.</value></data>
+  <data name="NvidiaDriverDefault" xml:space="preserve"><value>{0} (پیش‌فرض درایور)</value></data>
+  <data name="NvidiaDriverDecides" xml:space="preserve"><value>درایور تصمیم می‌گیرد</value></data>
+  <data name="NvidiaApplicationDecides" xml:space="preserve"><value>برنامه تصمیم می‌گیرد</value></data>
+  <data name="NvidiaUnlimited" xml:space="preserve"><value>بدون محدودیت</value></data>
+  <data name="NvidiaUnsupported" xml:space="preserve"><value>در این نسخه درایور موجود نیست.</value></data>
+  <data name="NvidiaUnavailable" xml:space="preserve"><value>موجود نیست: درایور NVIDIA نصب نیست یا پاسخ نمی‌دهد.</value></data>
+  <data name="NvidiaNeedsAdministrator" xml:space="preserve"><value>درایور NVIDIA برای این تغییر دسترسی مدیر می‌خواهد. TweakHub را با دسترسی مدیر اجرا کنید و دوباره امتحان کنید.</value></data>
+  <data name="NvidiaError" xml:space="preserve"><value>درایور NVIDIA خطا برگرداند ({0}).</value></data>
+  <data name="NvidiaVerifyFailed" xml:space="preserve"><value>درایور مقدار جدید را نگه نداشت. مقدار قبلی ذخیره شده و همچنان قابل بازیابی است.</value></data>
+  <data name="NvidiaApplyConfirm" xml:space="preserve"><value>این تنظیمات سراسری درایور تغییر کنند؟ ابتدا مقادیر فعلی ذخیره می‌شوند.</value></data>
+  <data name="NvidiaRestoreConfirm" xml:space="preserve"><value>مقدار پیش از تغییر توسط TweakHub برگردانده شود؟</value></data>
+  <data name="NvidiaShaderCacheName" xml:space="preserve"><value>اندازه حافظه نهان شیدر</value></data>
+  <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>به درایور اجازه می‌دهد همه شیدرهای کامپایل‌شده را نگه دارد تا بازی‌ها کمتر دوباره کامپایل کنند، کاری که می‌تواند لکنت ایجاد کند. هزینه: فضای دیسک بیشتر.</value></data>
+  <data name="NvidiaPowerModeName" xml:space="preserve"><value>حالت مدیریت توان</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>فرکانس کارت گرافیک را هنگام استفاده برنامه بالا نگه می‌دارد، به‌جای اینکه در بار سبک کاهش دهد. وقتی نرخ فریم همراه فرکانس افت می‌کند می‌تواند کمک کند. هزینه: مصرف، گرما و صدای بیشتر؛ روی باتری از آن بپرهیزید.</value></data>
+  <data name="NvidiaPreRenderedName" xml:space="preserve"><value>بیشینه فریم‌های ازپیش‌رندرشده</value></data>
+  <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>پردازنده فقط یک فریم جلوتر آماده می‌کند تا وقتی کارت گرافیک محدودکننده است تأخیر ورودی کمتر شود. بازی‌های DirectX 12 و Vulkan خودشان تصمیم می‌گیرند. هزینه: ممکن است نرخ فریم کاهش یابد یا نامنظم‌تر شود.</value></data>
+  <data name="NvidiaTextureQualityName" xml:space="preserve"><value>کیفیت فیلتر بافت</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>سریع‌ترین فیلتر بافت را به کار می‌برد. سود اندک است و فقط وقتی کارت گرافیک محدودکننده باشد اهمیت دارد. هزینه: بافت‌هایی که از زاویه دیده می‌شوند ممکن است سوسو بزنند یا کمتر واضح باشند.</value></data>
+  <data name="NvidiaPower0" xml:space="preserve"><value>تطبیقی</value></data>
+  <data name="NvidiaPower1" xml:space="preserve"><value>ترجیح بیشینه کارایی</value></data>
+  <data name="NvidiaPower2" xml:space="preserve"><value>تحت کنترل درایور</value></data>
+  <data name="NvidiaPower3" xml:space="preserve"><value>ترجیح کارایی یکنواخت</value></data>
+  <data name="NvidiaPower4" xml:space="preserve"><value>ترجیح کمینه مصرف</value></data>
+  <data name="NvidiaPower5" xml:space="preserve"><value>توان بهینه</value></data>
+  <data name="NvidiaTextureHighQuality" xml:space="preserve"><value>کیفیت بالا</value></data>
+  <data name="NvidiaTextureQuality" xml:space="preserve"><value>کیفیت</value></data>
+  <data name="NvidiaTexturePerformance" xml:space="preserve"><value>کارایی</value></data>
+  <data name="NvidiaTextureHighPerformance" xml:space="preserve"><value>کارایی بالا</value></data>
   <data name="TabTools" xml:space="preserve">
     <value>ابزارها و منابع</value>
   </data>
@@ -168,6 +204,11 @@
   <data name="MsiNotSupported" xml:space="preserve">
     <value>درایور این دستگاه پشتیبانی MSI را اعلام نکرده است.</value>
   </data>
+  <data name="ColumnHardware" xml:space="preserve"><value>پشتیبانی سخت‌افزار</value></data>
+  <data name="MsiHardwareMaximum" xml:space="preserve"><value>{0} (تا {1})</value></data>
+  <data name="MsiBlockedStorage" xml:space="preserve"><value>کنترلرهای ذخیره‌سازی همان‌طور که Windows تنظیم کرده باقی می‌مانند: مقدار نادرست در اینجا می‌تواند مانع روشن شدن رایانه شود.</value></data>
+  <data name="MsiBlockedHardware" xml:space="preserve"><value>سخت‌افزار این دستگاه از MSI پشتیبانی نمی‌کند، بنابراین روشن کردن آن ممکن است دستگاه را از کار بیندازد.</value></data>
+  <data name="MsiBlockedDriver" xml:space="preserve"><value>درایور این دستگاه MSI را خاموش می‌کند، بنابراین TweakHub آن را تحمیل نمی‌کند.</value></data>
   <data name="AffinityHint" xml:space="preserve">
     <value>CPUهایی را که می‌توانند وقفه‌های این دستگاه را پردازش کنند انتخاب کنید. برای حفظ تنظیم فعلی همه را خاموش بگذارید؛ برای بازگشت به حالت خودکار «بازیابی اصلی» را بزنید.</value>
   </data>
@@ -537,6 +578,37 @@
   <data name="CheckProcessorStateRangeExplain" xml:space="preserve">
     <value>یک ابزار توییک بیشترین مقداری را که Windows برای «حداقل وضعیت پردازنده» اجازه می‌دهد پایین آورده (معمولاً 100%). تنظیم در آن مقدار گیر کرده، ویرایشگر طرح برق نمی‌تواند بالاترش ببرد و توییک CPU throttling ممکن است ناموفق شود. تعمیر، حد 100% ویندوز را برمی‌گرداند.</value>
   </data>
+  <data name="CheckStatusReview" xml:space="preserve"><value>پیش‌فرض Windows نیست، شاید عمدی باشد</value></data>
+  <data name="CheckSetByTweakHub" xml:space="preserve"><value>شما خودتان این را در TweakHub خاموش کرده‌اید (توییک‌های رجیستری › کاهش امنیت)؛ پس انتخاب شماست، نه آسیبی که ابزار دیگری به‌جا گذاشته باشد. «واگرد» مقدار قبلی را برمی‌گرداند.</value></data>
+  <data name="CheckItemSetByTweakHub" xml:space="preserve"><value>توسط شما در TweakHub تنظیم شده</value></data>
+  <data name="ChecksReviewSummary" xml:space="preserve"><value>{0} مورد برای بازبینی: ممکن است عمداً تنظیم شده باشند.</value></data>
+  <data name="CheckItemsHint" xml:space="preserve"><value>ممکن است شما یا برنامه دیگری (مثلاً ThreadPilot) این‌ها را عمداً تنظیم کرده باشید. فقط مواردی را انتخاب کنید که می‌خواهید به پیش‌فرض Windows برگردند.</value></data>
+  <data name="CheckSelectFirst" xml:space="preserve"><value>ابتدا دست‌کم یک مورد را انتخاب کنید.</value></data>
+  <data name="RepairBitLockerNote" xml:space="preserve"><value>این کار یک گزینه بوت را تغییر می‌دهد. اگر BitLocker روشن است، کلید بازیابی را در دسترس داشته باشید: Windows ممکن است در راه‌اندازی مجدد بعدی آن را بخواهد.</value></data>
+  <data name="CheckBcdHardware" xml:space="preserve"><value>گزینه‌های بوت تحمیلی پردازنده و PCI</value></data>
+  <data name="CheckBcdHardwareExplain" xml:space="preserve"><value>x2apicpolicy، usephysicaldestination، configaccesspolicy، usefirmwarepcisettings و xsavedisable آنچه Windows خودش تشخیص می‌دهد را نادیده می‌گیرند. ممکن است مانع روشن شدن رایانه شوند و xsavedisable دستورهای AVX را که بسیاری از بازی‌ها لازم دارند خاموش می‌کند.</value></data>
+  <data name="CheckBcdLimits" xml:space="preserve"><value>پردازنده یا حافظه هنگام راه‌اندازی محدود شده</value></data>
+  <data name="CheckBcdLimitsExplain" xml:space="preserve"><value>numproc، truncatememory و removememory باعث می‌شوند Windows از پردازنده یا حافظه‌ای کمتر از آنچه رایانه دارد استفاده کند. این‌ها گزینه‌های آزمایشی هستند که اغلب به‌اشتباه در msconfig تنظیم می‌شوند.</value></data>
+  <data name="CheckBcdSecurity" xml:space="preserve"><value>محافظت‌های بوت خاموش است</value></data>
+  <data name="CheckBcdSecurityExplain" xml:space="preserve"><value>nointegritychecks بررسی امضای درایورها را رد می‌کند، disableelamdrivers درایور آنتی‌ویروس زودهنگام را رد می‌کند و nx AlwaysOff جلوگیری از اجرای داده را خاموش می‌کند. هیچ‌کدام رایانه را سریع‌تر نمی‌کند.</value></data>
+  <data name="CheckBcdHypervisor" xml:space="preserve"><value>هایپروایزر Windows خاموش است</value></data>
+  <data name="CheckBcdHypervisorExplain" xml:space="preserve"><value>وقتی hypervisorlaunchtype روی off باشد، یکپارچگی حافظه، WSL 2، Windows Sandbox و Hyper-V اجرا نمی‌شوند. برخی این را برای برنامه‌های ماشین مجازی دیگر انتخاب می‌کنند؛ اگر به این قابلیت‌ها نیاز دارید آن را برگردانید.</value></data>
+  <data name="CheckSystemMitigations" xml:space="preserve"><value>محافظت در برابر اکسپلویت برای کل سیستم خاموش است</value></data>
+  <data name="CheckSystemMitigationsExplain" xml:space="preserve"><value>Control Flow Guard، تصادفی‌سازی حافظه (ASLR)، بررسی‌های heap یا SEHOP برای همه برنامه‌ها خاموش است. این کار بهره‌برداری از آسیب‌پذیری هر برنامه‌ای را آسان‌تر می‌کند.</value></data>
+  <data name="CheckDpcSettings" xml:space="preserve"><value>صف کار درایورها و نگهبان</value></data>
+  <data name="CheckDpcSettingsExplain" xml:space="preserve"><value>این مقادیر زمان اجرای کارهای معوق درایور (DPC) و زمان توقف درایور گیرکرده توسط Windows را تغییر می‌دهند. Windows تمیز آن‌ها را تعریف نمی‌کند؛ بدون نگهبان، درایور معیوب رایانه را قفل می‌کند و گزارش خطایی باقی نمی‌گذارد.</value></data>
+  <data name="CheckGpuTimeout" xml:space="preserve"><value>بازیابی درایور گرافیک</value></data>
+  <data name="CheckGpuTimeoutExplain" xml:space="preserve"><value>TdrLevel مانع می‌شود Windows درایور گرافیکی را که دیگر پاسخ نمی‌دهد دوباره راه‌اندازی کند، پس یک مکث کوتاه به صفحه قفل‌شده یا خرابی تبدیل می‌شود. Microsoft آن را فقط برای آزمایش درایور مستند کرده است.</value></data>
+  <data name="CheckNvmeDriver" xml:space="preserve"><value>صف‌های NVMe تحمیلی</value></data>
+  <data name="CheckNvmeDriverExplain" xml:space="preserve"><value>تعداد و عمق صف‌ها و گروه‌بندی وقفه‌ها معمولاً میان Windows و هر SSD توافق می‌شود. مقادیر ثابت می‌توانند از توان درایو بیشتر باشند و باعث کندی دسترسی یا خطای ذخیره‌سازی شوند.</value></data>
+  <data name="CheckModernStandby" xml:space="preserve"><value>Modern Standby خاموش است</value></data>
+  <data name="CheckModernStandbyExplain" xml:space="preserve"><value>PlatformAoAcOverride قابلیت Modern Standby را خاموش می‌کند. در لپ‌تاپی بدون حالت خواب قدیمی S3 هیچ حالت خوابی باقی نمی‌ماند؛ در دیگر دستگاه‌ها انتخاب شخصی رایجی است.</value></data>
+  <data name="CheckProgramPriority" xml:space="preserve"><value>اولویت ثابت برای برنامه‌های خاص</value></data>
+  <data name="CheckProgramPriorityExplain" xml:space="preserve"><value>Windows این اولویت را هر بار که برنامه اجرا می‌شود اعمال می‌کند، حتی پس از حذف ابزاری که آن را تنظیم کرده. اولویت پایین می‌تواند باعث لکنت برنامه شود؛ اولویت بالا می‌تواند از صدا و ورودی زمان بگیرد.</value></data>
+  <data name="CheckProgramCfg" xml:space="preserve"><value>Control Flow Guard برای برنامه‌های خاص خاموش است</value></data>
+  <data name="CheckProgramCfgExplain" xml:space="preserve"><value>Control Flow Guard بهره‌برداری از اشکال‌های حافظه را سخت‌تر می‌کند. برخی بهینه‌سازها بی‌خبر آن را برای فهرست‌های بلندی از بازی‌ها، مرورگرها و ابزارها خاموش می‌کنند.</value></data>
+  <data name="CheckQosPolicies" xml:space="preserve"><value>نشانه‌گذاری و محدودیت ترافیک شبکه (QoS)</value></data>
+  <data name="CheckQosPoliciesExplain" xml:space="preserve"><value>این سیاست‌ها ترافیک یک برنامه را نشانه‌گذاری (DSCP) یا محدود می‌کنند. روترهای خانگی و ارائه‌دهندگان معمولاً نشانه‌ها را نادیده می‌گیرند و محدودیتِ فراموش‌شده دانلودها را کند می‌کند. در رایانه کاری ممکن است از طرف شرکت شما باشند.</value></data>
   <data name="ScriptsTitle" xml:space="preserve">
     <value>اسکریپت‌های Marius Heier</value>
   </data>
@@ -653,6 +725,9 @@ SHA-256: ‏{3}
   </data>
   <data name="LinkOkChipset" xml:space="preserve">
     <value>با همه lane‌ها و سرعت کامل کار می‌کند. از چیپ‌ست می‌گذرد که یک پیوند به CPU را با USB، ‏SATA و دستگاه‌های دیگرش مشترک دارد.</value>
+  </data>
+  <data name="LinkLaptopLanes" xml:space="preserve">
+    <value>با x{0} از x{1} کار می‌کند. در لپ‌تاپ تعداد خطوط رابط این کارت را سازنده تعیین می‌کند: چیزی برای تغییر وجود ندارد.</value>
   </data>
   <data name="LinkLanesMissing" xml:space="preserve">
     <value>با x{0} به‌جای x{1} کار می‌کند. معمولاً اسلات باریک‌تر است یا M.2 یا اسلات نزدیکی lane‌هایش را مشترک دارد: جدول اشتراک lane در دفترچه مادربرد را ببینید، یا دستگاه را به اسلات تمام‌پهنا ببرید.</value>
@@ -1033,7 +1108,6 @@ SHA-256: ‏{3}
   <data name="PresetHint" xml:space="preserve"><value>«استاندارد» فقط دستگاه‌هایی را پیشنهاد می‌کند که آشکارا بی‌استفاده‌اند. «بازی» کارت‌های شبکه بدون کابل و قابلیت‌های صوتی استفاده‌نشده را هم پیشنهاد می‌کند.</value></data>
   <data name="UndoLast" xml:space="preserve"><value>واگرد آخرین غیرفعال‌سازی</value></data>
   <data name="UndoLastHint" xml:space="preserve"><value>آنچه آخرین اجرای «غیرفعال کردن موارد بی‌استفاده» خاموش کرده دوباره روشن می‌شود، حتی اگر نیمه‌کاره یا پیش از راه‌اندازی مجدد متوقف شده باشد.</value></data>
-  <data name="UndoLastConfirm" xml:space="preserve"><value>دستگاه‌هایی که آخرین غیرفعال‌سازی خاموش کرده دوباره فعال شوند؟</value></data>
   <data name="PlanExcludedState" xml:space="preserve"><value>در وضعیت کاری نیست.</value></data>
   <data name="PlanExcludedAvoid" xml:space="preserve"><value>غیرفعال کردنش توصیه نمی‌شود.</value></data>
   <data name="PlanExcludedClass" xml:space="preserve"><value>کلاس دستگاه اصلی: هرگز پیشنهاد نمی‌شود.</value></data>
@@ -1041,6 +1115,7 @@ SHA-256: ‏{3}
   <data name="CautionRemoteSession" xml:space="preserve"><value>در نشست Remote Desktop هستید: غیرفعال کردن این می‌تواند آن را قطع کند.</value></data>
   <data name="CautionNicBound" xml:space="preserve"><value>یک سوئیچ یا پل مجازی از این کارت استفاده می‌کند (Hyper-V، ماشین‌های مجازی).</value></data>
   <data name="CautionCable" xml:space="preserve"><value>کابلی که بعداً وصل شود تا کارت را دوباره فعال نکنید کار نمی‌کند.</value></data>
+  <data name="CautionWireless" xml:space="preserve"><value>Wi-Fi یا داده تلفن همراه این دستگاه تا آن را دوباره فعال نکنید کار نمی‌کند.</value></data>
   <data name="PlanExcludedAudioDefault" xml:space="preserve"><value>یک پیش‌فرض فعال Windows از این دستگاه صوتی استفاده می‌کند. برای واجد شرایط شدن دستگاه، پیش‌فرض را در تنظیمات صدای Windows عوض کنید.</value></data>
   <data name="OpenSoundSettings" xml:space="preserve"><value>باز کردن تنظیمات صدای Windows</value></data>
   <data name="SoundEnhancementsHint" xml:space="preserve"><value>برای خاموش کردن بهبودهای صدا در صورت وجود، خروجی یا میکروفون خود را در تنظیمات صدای Windows انتخاب کنید. این می‌تواند بر حذف پژواک و کاهش نویز اثر بگذارد.</value></data>
@@ -1118,4 +1193,7 @@ SHA-256: ‏{3}
   <data name="InventoryAppImpactSolitaire" xml:space="preserve"><value>دسترسی به بازی‌ها و چالش‌های این مجموعه را از دست می‌دهید.</value></data>
   <data name="InventoryAppImpactFeedback" xml:space="preserve"><value>برنامه ارسال و پیگیری بازخورد Windows را از دست می‌دهید.</value></data>
   <data name="InventoryAppReinstallHint" xml:space="preserve"><value>می‌توانید این برنامه‌ها را از طریق فهرست برنامه‌های TweakHub از Microsoft Store دوباره نصب کنید.</value></data>
+  <data name="EnableAllDone" xml:space="preserve">
+    <value>دستگاه‌های دوباره فعال‌شده: {0}</value>
+  </data>
 </root>

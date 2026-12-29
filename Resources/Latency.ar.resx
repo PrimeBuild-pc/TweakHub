@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>زمن انتقال برامج التشغيل (DPC/ISR)</value></data>
+  <data name="Description" xml:space="preserve"><value>يقيس مقدار وقت المعالج الذي يقضيه كل برنامج تشغيل في استدعاءات الإجراءات المؤجلة (DPC) وإجراءات المقاطعة (ISR). شغّل اللعبة أو الحمل الذي يهمك ثم ابدأ القياس. لا يتم تغيير أي شيء في النظام.</value></data>
+  <data name="Duration" xml:space="preserve"><value>المدة</value></data>
+  <data name="Seconds" xml:space="preserve"><value>{0} ث</value></data>
+  <data name="Measure" xml:space="preserve"><value>قياس</value></data>
+  <data name="Measuring" xml:space="preserve"><value>يجري القياس لمدة {0} ث. استمر في استخدام الكمبيوتر كالمعتاد.</value></data>
+  <data name="NeedsAdmin" xml:space="preserve"><value>يتطلب تتبع النواة صلاحيات المسؤول.</value></data>
+  <data name="NeedsAdminAccount" xml:space="preserve"><value>يتطلب تتبع النواة صلاحيات المسؤول. سجّل الدخول بحساب مسؤول لاستخدامه.</value></data>
+  <data name="RestartAsAdmin" xml:space="preserve"><value>إعادة التشغيل كمسؤول</value></data>
+  <data name="ColumnDriver" xml:space="preserve"><value>برنامج التشغيل</value></data>
+  <data name="ColumnProduct" xml:space="preserve"><value>المنتج والشركة</value></data>
+  <data name="ColumnTotal" xml:space="preserve"><value>الإجمالي (مللي ثانية)</value></data>
+  <data name="ColumnShare" xml:space="preserve"><value>المعالج (%)</value></data>
+  <data name="ColumnEvents" xml:space="preserve"><value>الأحداث</value></data>
+  <data name="ColumnLongest" xml:space="preserve"><value>الأطول (µs)</value></data>
+  <data name="ColumnCpus" xml:space="preserve"><value>المعالجات</value></data>
+  <data name="Summary" xml:space="preserve"><value>برامج التشغيل المرصودة: {0}. مدة القياس {1:0.#} ث. إجمالي وقت DPC والمقاطعات: {2:0.##} مللي ثانية.</value></data>
+  <data name="EventsLost" xml:space="preserve"><value>فقد Windows من الأحداث {0}، لذا فإن المجاميع أقل من الحقيقية.</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>تم إلغاء القياس.</value></data>
+  <data name="NoData" xml:space="preserve"><value>لم يتم تسجيل أي DPC أو مقاطعة.</value></data>
+  <data name="Failed" xml:space="preserve"><value>فشل القياس: {0}</value></data>
+  <data name="Unknown" xml:space="preserve"><value>عنوان غير معروف</value></data>
+  <data name="Note" xml:space="preserve"><value>يُحتسب الوقت للملف الذي يحتوي على الإجراء. تنفّذ ملفات النظام والأطر (ntoskrnl.exe وWdf01000.sys وndis.sys وstorport.sys) أعمالاً نيابةً عن برامج تشغيل أخرى أيضًا. المعالج (%) هو الحصة من جميع المعالجات المنطقية خلال القياس.</value></data>
+</root>

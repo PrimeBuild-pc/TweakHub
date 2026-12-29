@@ -159,6 +159,12 @@
   <data name="network_reset_CompletionNote" xml:space="preserve">
     <value>Khởi động lại Windows trước khi thử kết nối.</value>
   </data>
+  <data name="network_services_repair_Name" xml:space="preserve"><value>Sửa các dịch vụ mạng bị chặn</value></data>
+  <data name="network_services_repair_Description" xml:space="preserve"><value>Bật lại các dịch vụ mạng Windows đã bị công cụ khác tắt và gỡ các khóa chặn trong registry khiến Windows không quản lý được chúng. Mọi thứ khác được giữ nguyên.</value></data>
+  <data name="network_services_repair_Confirmation" xml:space="preserve"><value>TweakHub kiểm tra 16 dịch vụ mạng. Với mỗi dịch vụ bị tắt hoặc bị chặn, công cụ lưu trạng thái hiện tại, chỉ xóa các mục chặn Windows và đặt lại kiểu khởi động mặc định. Các dịch vụ đang hoạt động không bị thay đổi. Bạn có thể hoàn tác bằng «Hoàn tác việc sửa dịch vụ mạng». Sau đó hãy khởi động lại Windows.</value></data>
+  <data name="network_services_undo_Name" xml:space="preserve"><value>Hoàn tác việc sửa dịch vụ mạng</value></data>
+  <data name="network_services_undo_Description" xml:space="preserve"><value>Khôi phục kiểu khởi động và các khóa chặn registry đã được «Sửa các dịch vụ mạng bị chặn» lưu lại.</value></data>
+  <data name="network_services_undo_Confirmation" xml:space="preserve"><value>Các dịch vụ đã lưu trở về như trước khi sửa: bị tắt và bị chặn. Mạng có thể ngừng hoạt động sau khi khởi động lại. Nếu chưa lưu gì thì không có gì thay đổi.</value></data>
   <data name="windows_update_reset_Name" xml:space="preserve">
     <value>Đặt lại thành phần Windows Update</value>
   </data>
@@ -306,18 +312,6 @@
   <data name="NameRequired" xml:space="preserve">
     <value>Cần nhập tên.</value>
   </data>
-  <data name="ScriptCreated" xml:space="preserve">
-    <value>Đã tạo tập lệnh</value>
-  </data>
-  <data name="ScriptUpdated" xml:space="preserve">
-    <value>Đã cập nhật tập lệnh</value>
-  </data>
-  <data name="ScriptCreatedMessage" xml:space="preserve">
-    <value>Đã tạo tập lệnh '{0}' thành công.</value>
-  </data>
-  <data name="ScriptUpdatedMessage" xml:space="preserve">
-    <value>Đã cập nhật tập lệnh '{0}' thành công.</value>
-  </data>
   <data name="ScriptRunning" xml:space="preserve">
     <value>Tập lệnh đang chạy</value>
   </data>
@@ -331,12 +325,6 @@
     <value>Bạn có chắc muốn xóa tập lệnh '{0}'?
 
 Không thể hoàn tác thao tác này.</value>
-  </data>
-  <data name="ScriptDeleted" xml:space="preserve">
-    <value>Đã xóa tập lệnh</value>
-  </data>
-  <data name="ScriptDeletedMessage" xml:space="preserve">
-    <value>Đã xóa tập lệnh '{0}'.</value>
   </data>
   <data name="ScriptLoadError" xml:space="preserve">
     <value># Lỗi khi tải tập lệnh:
@@ -770,7 +758,6 @@ Nhật ký: {2}</value>
   <data name="PlaybookAlreadyRunning" xml:space="preserve"><value>Một playbook đang chạy.</value></data>
   <data name="PlaybookStepsCompleted" xml:space="preserve"><value>Bước đã hoàn tất: {0} trong {1}.</value></data>
   <data name="PlaybookLogError" xml:space="preserve"><value>Không lưu được nhật ký playbook: {0}</value></data>
-  <data name="PlaybookRestorePointPrompt" xml:space="preserve"><value>Tạo điểm khôi phục Windows trước bước playbook đầu tiên?</value></data>
   <data name="PlaybookSkipRestorePoint" xml:space="preserve"><value>Tiếp tục không có điểm khôi phục</value></data>
   <data name="PlaybookPreviewChange" xml:space="preserve"><value>Phát hiện thay đổi</value></data>
   <data name="PlaybookDnsTarget" xml:space="preserve"><value>Bộ điều hợp mạng khả dụng</value></data>
@@ -798,4 +785,7 @@ Nhật ký: {2}</value>
   <data name="PlaybookWingetSearchAdd" xml:space="preserve"><value>Thêm vào playbook</value></data>
   <data name="PlaybookWingetSearchPublisher" xml:space="preserve"><value>Nhà phát hành: {0}</value></data>
   <data name="PlaybookWingetSearchSource" xml:space="preserve"><value>Nguồn: {0}</value></data>
+  <data name="PlaybookRestorePointOption" xml:space="preserve">
+    <value>Tạo điểm khôi phục Windows trước (khuyên dùng)</value>
+  </data>
 </root>

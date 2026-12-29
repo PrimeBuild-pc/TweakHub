@@ -272,6 +272,7 @@ public class ShortcutServiceTests
     [TestCase("Battle Beaver controller overclocking", "https://battlebeavercustoms.com/pages/overclocking", "Latency & Input")]
     [TestCase("PowerPlanSettingsEditor", "https://github.com/zoicware/PowerPlanSettingsEditor", "Latency & Input")]
     [TestCase("Advanced Power Options guide", "https://github.com/IRedDragonICY/Advanced-Power-Option-Windows", "Latency & Input")]
+    [TestCase("HP Charge Limit", "https://github.com/kralonur/hp-charge-limit-rs/releases/latest", "Firmware & Power")]
     [TestCase("RepairBadTweaks", "https://github.com/zoicware/RepairBadTweaks", "Latency & Input")]
     [TestCase("Follow the White Rabbit", "https://start.me/p/aNrBJX/follow-the-white-rabbit", "OSINT & Security")]
     [TestCase("Triage", "https://tria.ge/", "OSINT & Security")]
@@ -300,6 +301,11 @@ public class ShortcutServiceTests
     [TestCase("Canarytokens", "https://canarytokens.org/", "OSINT & Security")]
     [TestCase("scrcpy", "", "System Utilities", "Genymobile.scrcpy")]
     [TestCase("TMR (Test Memory R)", "https://github.com/jlpetz/Test-Memory-R/releases/latest", "CPU & Memory")]
+    [TestCase("Stuttometer", "https://github.com/xdr0p/stuttometer/releases/latest", "Monitoring & Diagnostics")]
+    [TestCase("memtest_vulkan", "https://github.com/GpuZelenograd/memtest_vulkan/releases/latest", "Benchmarks & Stability")]
+    [TestCase("Video Memory Stress Test", "https://downloads.sourceforge.net/project/vmst/vmt.bin.1.7.116.zip", "Benchmarks & Stability")]
+    [TestCase("MemtestCL", "https://github.com/ihaque/memtestCL/raw/932d8a29137b811c4e8a0d701e90b781fbdabf00/binaries/memtestCL.exe", "Benchmarks & Stability")]
+    [TestCase("FlexBV Free", "https://pldaniels.com/flexbv6/releases/flexbv-free-6.0554-win64.zip", "Monitoring & Diagnostics")]
     [TestCase("Zeyh DRAM Tweaker", "https://github.com/zeyhcrazy/ZeyhDramTweaker", "CPU & Memory")]
     [TestCase("Ryzen LoopFmax", "https://skatterbencher.com/ryzen-loopfmax/", "CPU & Memory")]
     [TestCase("CCBoot", "https://www.ccboot.com/download.htm", "Deployment & PXE")]
@@ -339,6 +345,28 @@ public class ShortcutServiceTests
             Assert.That(item.ActionText, Is.EqualTo(TweakHub.Localization.L.Get(managed ? "Tools:InstallAndOpen" : "Tools:OpenProject")));
             Assert.That(item.SecondaryAction, Is.EqualTo(TweakHub.Localization.L.Get(managed ? "Tools:OpenProject" : "Tools:OpenReleases")));
             Assert.That(item.HasManagedReleaseLink, Is.EqualTo(managed));
+        });
+    }
+
+    [TestCase("NVIDIA MODS / MATS")]
+    [TestCase("AMD TServer / AGT")]
+    public void VendorDiagnosticsOfferGuidesInsteadOfFiles(string name)
+    {
+        ShortcutService.Instance.Initialize();
+        var tool = ShortcutService.Instance.ExternalTools.Single(entry => entry.Name == name);
+        var item = new ExternalToolsPage.ToolItem(tool, _ => { }, null, false);
+        string[] hosts = ["repair.wiki", "www.youtube.com", "www.reddit.com", "rupz.me"];
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(tool.Description, Is.Not.Empty.And.Not.StartWith("Description"));
+            Assert.That(tool.Guides, Has.Count.GreaterThan(1));
+            Assert.That(tool.Guides.Select(guide => guide.Url), Is.Unique.And.Contains(tool.DownloadUrl));
+            Assert.That(tool.Guides.Select(guide => new Uri(guide.Url).Scheme), Is.All.EqualTo("https"));
+            Assert.That(tool.Guides.Select(guide => new Uri(guide.Url).Host).Distinct(), Is.SubsetOf(hosts));
+            Assert.That(item.ActionText, Is.EqualTo(TweakHub.Localization.L.Get("Tools:OpenGuides")));
+            Assert.That(item.ActionIcon, Is.EqualTo("\uE71B"));
+            Assert.That(item.CanSelect, Is.False);
         });
     }
 

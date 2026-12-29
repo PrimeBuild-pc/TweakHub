@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Battery</value></data>
+  <data name="Description" xml:space="preserve"><value>Battery health, charge limit and savings that apply only when the laptop runs on battery.</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Not available</value></data>
+  <data name="Reading" xml:space="preserve"><value>Reading…</value></data>
+  <data name="Apply" xml:space="preserve"><value>Apply</value></data>
+  <data name="RestoreOriginal" xml:space="preserve"><value>Restore original</value></data>
+  <data name="UnitWh" xml:space="preserve"><value>{0:0.0} Wh</value></data>
+  <data name="UnitWatts" xml:space="preserve"><value>{0:0.0} W</value></data>
+  <data name="UnitPercent" xml:space="preserve"><value>{0:0}%</value></data>
+  <data name="UnitPercentAxis" xml:space="preserve"><value>{0:0}%</value></data>
+  <data name="UnitPercentHour" xml:space="preserve"><value>{0:0.0}% per hour</value></data>
+  <data name="UnitHours" xml:space="preserve"><value>{0} h {1:00} min</value></data>
+  <data name="UnitHoursAxis" xml:space="preserve"><value>{0:0} h</value></data>
+  <data name="Health" xml:space="preserve"><value>Battery health</value></data>
+  <data name="CapacityOf" xml:space="preserve"><value>{0:0.0} Wh left of the original {1:0.0} Wh</value></data>
+  <data name="Cycles" xml:space="preserve"><value>Charge cycles</value></data>
+  <data name="Runtime" xml:space="preserve"><value>Runtime from a full charge</value></data>
+  <data name="RuntimeNew" xml:space="preserve"><value>Runtime with a new battery</value></data>
+  <data name="Consumption" xml:space="preserve"><value>Average consumption</value></data>
+  <data name="StandbyLoss" xml:space="preserve"><value>Lost in standby</value></data>
+  <data name="NearlyFull" xml:space="preserve"><value>Time at 95% or more</value></data>
+  <data name="DeepDischarges" xml:space="preserve"><value>Drops below 10%</value></data>
+  <data name="Projection" xml:space="preserve"><value>Expected to reach 80% health</value></data>
+  <data name="ProjectionReached" xml:space="preserve"><value>Already below 80%</value></data>
+  <data name="ProjectionUnknown" xml:space="preserve"><value>Needs more history</value></data>
+  <data name="LiveCharging" xml:space="preserve"><value>Now {0}%, charging at {1:0.0} W</value></data>
+  <data name="LiveDischarging" xml:space="preserve"><value>Now {0}%, using {1:0.0} W</value></data>
+  <data name="LivePluggedIn" xml:space="preserve"><value>Now {0}%, plugged in and not charging</value></data>
+  <data name="LiveOnBattery" xml:space="preserve"><value>Now {0}%, on battery</value></data>
+  <data name="CreateReport" xml:space="preserve"><value>Create PDF report</value></data>
+  <data name="CreatingReport" xml:space="preserve"><value>Creating the report…</value></data>
+  <data name="ReportSaved" xml:space="preserve"><value>Report saved: {0}</value></data>
+  <data name="ReportSavedHtml" xml:space="preserve"><value>Neither Edge nor Chrome could create the PDF, so the report was saved as a web page you can print: {0}</value></data>
+  <data name="ReportUnavailable" xml:space="preserve"><value>Windows did not provide battery data. Check that the Power service is running.</value></data>
+  <data name="PdfFilter" xml:space="preserve"><value>PDF document (*.pdf)|*.pdf</value></data>
+  <data name="TurnOnHibernation" xml:space="preserve"><value>Turn on hibernation</value></data>
+  <data name="HibernationConfirm" xml:space="preserve"><value>Windows creates the hiberfil.sys file on the system drive, usually around 40% of the installed memory. Administrator approval is required.</value></data>
+  <data name="LimitTitle" xml:space="preserve"><value>Charge limit</value></data>
+  <data name="LimitDescription" xml:space="preserve"><value>Stops charging before 100%, which slows battery aging. It also works when TweakHub is closed.</value></data>
+  <data name="LimitCurrent" xml:space="preserve"><value>Current mode: {0}</value></data>
+  <data name="LimitCurrentUnknown" xml:space="preserve"><value>The firmware does not report the current mode. Choose one to set it.</value></data>
+  <data name="LimitNeedsAdministrator" xml:space="preserve"><value>Reading the charge limit on this laptop requires administrator approval.</value></data>
+  <data name="LimitPassword" xml:space="preserve"><value>The BIOS is protected by an administrator password. Change the charge limit in the BIOS, or ask whoever manages this PC.</value></data>
+  <data name="LimitUnsupported" xml:space="preserve"><value>TweakHub cannot set a charge limit on this model. Look for it in the manufacturer's app or in the BIOS, or use the reminder below.</value></data>
+  <data name="LimitNotConfirmed" xml:space="preserve"><value>The firmware accepted the request but still reports the previous mode. Restart the PC and check again.</value></data>
+  <data name="LimitConfirm" xml:space="preserve"><value>TweakHub will change the charge limit to: {0}. The original mode is saved so you can restore it. Administrator approval is required.</value></data>
+  <data name="CheckAsAdministrator" xml:space="preserve"><value>Check as administrator</value></data>
+  <data name="ModeWindow" xml:space="preserve"><value>Charge between {0}% and {1}%</value></data>
+  <data name="ModeStop" xml:space="preserve"><value>Stop at {0}%</value></data>
+  <data name="ModeAdaptive" xml:space="preserve"><value>Automatic, managed by the manufacturer</value></data>
+  <data name="ModeConservation" xml:space="preserve"><value>Conservation mode (stops at about 60% or 80%, depending on the model)</value></data>
+  <data name="ModeFull" xml:space="preserve"><value>Charge to 100%</value></data>
+  <data name="ReminderTitle" xml:space="preserve"><value>Charging reminder</value></data>
+  <data name="ReminderDescription" xml:space="preserve"><value>A notification tells you when to plug in and when to unplug, on any laptop. It runs as a Windows scheduled task, so it keeps working when TweakHub is closed or removed.</value></data>
+  <data name="ReminderLow" xml:space="preserve"><value>Plug in at</value></data>
+  <data name="ReminderHigh" xml:space="preserve"><value>Unplug at</value></data>
+  <data name="CardPlugIn" xml:space="preserve"><value>Plug in the charger</value></data>
+  <data name="CardPlugInText" xml:space="preserve"><value>Charging from here wears the battery less than letting it run down.</value></data>
+  <data name="CardUnplug" xml:space="preserve"><value>Unplug the charger</value></data>
+  <data name="CardUnplugText" xml:space="preserve"><value>Stopping here instead of at 100% makes the battery last longer.</value></data>
+  <data name="SaversTitle" xml:space="preserve"><value>Savings on battery</value></data>
+  <data name="SaversDescription" xml:space="preserve"><value>These change the active power plan only for battery use; nothing changes when plugged in. Turning a switch off restores the previous value.</value></data>
+  <data name="AlreadySet" xml:space="preserve"><value>Already set this way on this PC.</value></data>
+  <data name="NeedsHibernation" xml:space="preserve"><value>Requires hibernation, which is off on this PC.</value></data>
+  <data name="Saver_cpu_boost" xml:space="preserve"><value>Turn off CPU boost</value></data>
+  <data name="Saver_cpu_boost_Text" xml:space="preserve"><value>The processor stays at its base frequency: less heat, less noise and longer runtime. Demanding programs run slower.</value></data>
+  <data name="Saver_cooling" xml:space="preserve"><value>Slow the CPU before raising the fan speed</value></data>
+  <data name="Saver_cooling_Text" xml:space="preserve"><value>Uses passive cooling. The fan stays quieter, with lower performance under long loads.</value></data>
+  <data name="Saver_energy_saver" xml:space="preserve"><value>Turn on Energy Saver at 50%</value></data>
+  <data name="Saver_energy_saver_Text" xml:space="preserve"><value>Windows normally waits until the battery is almost empty. Energy Saver dims the screen and limits background activity.</value></data>
+  <data name="Saver_pcie" xml:space="preserve"><value>Maximum PCI Express power saving</value></data>
+  <data name="Saver_pcie_Text" xml:space="preserve"><value>Lets the links to the SSD, Wi-Fi and graphics card sleep more deeply when idle.</value></data>
+  <data name="Saver_wifi" xml:space="preserve"><value>Wi-Fi power saving</value></data>
+  <data name="Saver_wifi_Text" xml:space="preserve"><value>The wireless card rests between transmissions. Latency can rise slightly.</value></data>
+  <data name="Saver_usb" xml:space="preserve"><value>USB selective suspend</value></data>
+  <data name="Saver_usb_Text" xml:space="preserve"><value>Powers down idle USB devices. Some older mice or adapters take a moment to wake up.</value></data>
+  <data name="Saver_standby_network" xml:space="preserve"><value>Disconnect the network in standby</value></data>
+  <data name="Saver_standby_network_Text" xml:space="preserve"><value>The PC stops downloading mail and updates while it sleeps, a common cause of battery drain in a bag.</value></data>
+  <data name="Saver_wake_timers" xml:space="preserve"><value>Block wake timers</value></data>
+  <data name="Saver_wake_timers_Text" xml:space="preserve"><value>Scheduled tasks and updates cannot wake the laptop while it is on battery.</value></data>
+  <data name="Saver_hibernate_after" xml:space="preserve"><value>Hibernate after 2 hours in standby</value></data>
+  <data name="Saver_hibernate_after_Text" xml:space="preserve"><value>Saves the session to disk and switches the PC off, so a night in standby does not empty the battery.</value></data>
+  <data name="Saver_lid" xml:space="preserve"><value>Hibernate when the lid is closed</value></data>
+  <data name="Saver_lid_Text" xml:space="preserve"><value>Zero consumption with the lid closed. Resuming takes a few seconds longer than from standby.</value></data>
+  <data name="FindingHealthy" xml:space="preserve"><value>The battery is in good condition</value></data>
+  <data name="FindingHealthyText" xml:space="preserve"><value>It still holds {0:0}% of its original capacity.</value></data>
+  <data name="FindingWorn" xml:space="preserve"><value>The battery is worn</value></data>
+  <data name="FindingWornText" xml:space="preserve"><value>It holds {0:0}% of its original capacity. Below 80% the shorter runtime becomes noticeable; plan a replacement if it is not enough for you.</value></data>
+  <data name="FindingReplace" xml:space="preserve"><value>The battery should be replaced</value></data>
+  <data name="FindingReplaceText" xml:space="preserve"><value>It holds only {0:0}% of its original capacity. The PC may switch off suddenly. If the case or touchpad is swollen, stop using the battery and have it checked.</value></data>
+  <data name="FindingWearsFast" xml:space="preserve"><value>Capacity is falling faster than expected</value></data>
+  <data name="FindingWearsFastText" xml:space="preserve"><value>The battery has lost {0:0}% of its capacity in {1} cycles. Heat and long periods at 100% are the usual causes, but the reading can also be off: one full discharge and recharge corrects it. If the warranty is still valid, keep this report.</value></data>
+  <data name="FindingNearlyFull" xml:space="preserve"><value>The battery is almost always full</value></data>
+  <data name="FindingNearlyFullText" xml:space="preserve"><value>It spent {0:0}% of the last days at 95% or more, the level at which it ages fastest. Set the charge limit to 80%.</value></data>
+  <data name="FindingDeepDischarge" xml:space="preserve"><value>The battery often runs very low</value></data>
+  <data name="FindingDeepDischargeText" xml:space="preserve"><value>It dropped below 10% {0} times in the last days. Recharging at around 30% puts less stress on it.</value></data>
+  <data name="FindingStandbyDrain" xml:space="preserve"><value>High consumption in standby</value></data>
+  <data name="FindingStandbyDrainText" xml:space="preserve"><value>It loses {0:0.0}% per hour while the PC sleeps, about {1:0}% in a night. Disconnect the network in standby or use hibernation.</value></data>
+  <data name="FindingHibernationOff" xml:space="preserve"><value>Hibernation is off</value></data>
+  <data name="FindingHibernationOffText" xml:space="preserve"><value>In standby the PC keeps using power until the battery is empty, and unsaved work is lost. With hibernation on, Windows saves the session and switches off.</value></data>
+  <data name="FindingThrottlingOff" xml:space="preserve"><value>Power throttling is disabled</value></data>
+  <data name="FindingThrottlingOffText" xml:space="preserve"><value>Background programs run at full speed on battery too. This is a desktop tweak: turn off “{0}” in the {1} section.</value></data>
+  <data name="FindingHighMinimumCpu" xml:space="preserve"><value>The CPU never slows down on battery</value></data>
+  <data name="FindingHighMinimumCpuText" xml:space="preserve"><value>The minimum processor state on battery is 50% or more. Set it to 5% in the {0} section.</value></data>
+  <data name="FindingUsbSuspendOff" xml:space="preserve"><value>USB devices never rest on battery</value></data>
+  <data name="FindingUsbSuspendOffText" xml:space="preserve"><value>USB selective suspend is off on battery. Turn it on under Savings on battery.</value></data>
+  <data name="ReportTitle" xml:space="preserve"><value>Battery report</value></data>
+  <data name="FindingsTitle" xml:space="preserve"><value>Assessment and advice</value></data>
+  <data name="ChartHealth" xml:space="preserve"><value>Capacity over time</value></data>
+  <data name="ChartHealthNote" xml:space="preserve"><value>Full-charge capacity as a share of the original. Below 80% a battery is considered worn.</value></data>
+  <data name="ChartWornLine" xml:space="preserve"><value>Worn {0}%</value></data>
+  <data name="ChartRuntime" xml:space="preserve"><value>Runtime from a full charge</value></data>
+  <data name="ChartRuntimeNote" xml:space="preserve"><value>Estimated hours for each period, from the consumption measured while the PC was in use on battery.</value></data>
+  <data name="ChartLevel" xml:space="preserve"><value>Charge level in the last days</value></data>
+  <data name="ChartLevelNote" xml:space="preserve"><value>Lithium batteries last longest when they stay between 30% and 80%.</value></data>
+  <data name="BatteryDetails" xml:space="preserve"><value>Battery details</value></data>
+  <data name="HistoryDetails" xml:space="preserve"><value>History</value></data>
+  <data name="ColumnBattery" xml:space="preserve"><value>Battery</value></data>
+  <data name="ColumnChemistry" xml:space="preserve"><value>Chemistry</value></data>
+  <data name="ColumnDesign" xml:space="preserve"><value>Original capacity</value></data>
+  <data name="ColumnFull" xml:space="preserve"><value>Current full charge</value></data>
+  <data name="ColumnPeriod" xml:space="preserve"><value>Period</value></data>
+  <data name="ColumnOnBattery" xml:space="preserve"><value>In use on battery</value></data>
+  <data name="ColumnPluggedIn" xml:space="preserve"><value>Plugged in</value></data>
+  <data name="ReportFooter" xml:space="preserve"><value>Created by TweakHub from Windows battery data. Capacity is estimated by the battery's own electronics and can vary by a few points.</value></data>
+  <data name="ModeHpHealth" xml:space="preserve"><value>HP health mode (about 80%, not enforced on every model)</value></data>
+  <data name="LimitHpNote" xml:space="preserve"><value>A Windows task pauses charging at the limit and resumes it below, even without TweakHub. The PC stays awake until the limit is reached; the screen can turn off. If you close the lid or choose Sleep before that, charging pauses at the current level and continues after the PC wakes up. The limit may not hold while the PC is off, or if you connect the charger while it is asleep.</value></data>
+</root>

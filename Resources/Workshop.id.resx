@@ -50,8 +50,8 @@ Pemutusan teramati {7}</value></data>
   <data name="DifferentDriver" xml:space="preserve"><value>Versi driver GPU berbeda antar tangkapan atau tidak ada.</value></data>
   <data name="MoreRuns" xml:space="preserve"><value>Usahakan setidaknya tiga run per kondisi untuk memeriksa keterulangan.</value></data>
   <data name="DifferentDuration" xml:space="preserve"><value>Durasi run berbeda lebih dari 15%. Periksa apakah ada run yang terputus atau tidak cocok.</value></data>
-  <data name="FrameDelta" xml:space="preserve"><value>Sesudah dikurangi sebelum, rata-rata run · {0:+0.00;-0.00;0.00} FPS · p95 {1:+0.00;-0.00;0.00} ms · p99 {2:+0.00;-0.00;0.00} ms</value></data>
-  <data name="FrameRun" xml:space="preserve"><value>Run {0} · {1:N1} dtk · {2:N0} frame · {3:N2} FPS · p50 {4:N2} ms · p95 {5:N2} ms · p99 {6:N2} ms</value></data>
+  <data name="FrameDelta" xml:space="preserve"><value>Sesudah dikurangi sebelum, rata-rata run · {0:+0.00;-0.00;0.00} FPS · p95 {1:+0.00;-0.00;0.00} ms · p99 {2:+0.00;-0.00;0.00} ms · 1% low {3} · 0,1% low {4}</value></data>
+  <data name="FrameRun" xml:space="preserve"><value>Run {0} · {1:N1} dtk · {2:N0} frame · {3:N2} FPS · p50 {4:N2} ms · p95 {5:N2} ms · p99 {6:N2} ms · 1% low {7} · 0,1% low {8}</value></data>
   <data name="Diagnostics" xml:space="preserve"><value>Diagnostik dan riwayat insiden</value></data>
   <data name="Incidents" xml:space="preserve"><value>Baca riwayat insiden</value></data>
   <data name="Firmware" xml:space="preserve"><value>Firmware dan motherboard</value></data>
@@ -114,7 +114,6 @@ Asli {2}
 Terakhir diverifikasi {3}
 Saat ini {4}
 </value></data>
-  <data name="ConfirmUndo" xml:space="preserve"><value>Pulihkan nilai asli untuk {0}?</value></data>
   <data name="Restored" xml:space="preserve"><value>Nilai asli dipulihkan dan diverifikasi.</value></data>
   <data name="RestoreFailed" xml:space="preserve"><value>Pemulihan tidak dapat diverifikasi. Cadangan dipertahankan jika operasi gagal atau berkonflik.</value></data>
   <data name="Absent" xml:space="preserve"><value>Nilai tidak ada</value></data>

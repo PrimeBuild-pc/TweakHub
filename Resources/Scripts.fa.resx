@@ -159,6 +159,12 @@
   <data name="network_reset_CompletionNote" xml:space="preserve">
     <value>پیش از آزمودن اتصال، Windows را دوباره راه‌اندازی کنید.</value>
   </data>
+  <data name="network_services_repair_Name" xml:space="preserve"><value>تعمیر سرویس‌های شبکه مسدودشده</value></data>
+  <data name="network_services_repair_Description" xml:space="preserve"><value>سرویس‌های شبکه Windows را که ابزار دیگری غیرفعال کرده فعال می‌کند و قفل‌های رجیستری را که مانع مدیریت آن‌ها توسط Windows می‌شوند برمی‌دارد. بقیه چیزها دست‌نخورده می‌ماند.</value></data>
+  <data name="network_services_repair_Confirmation" xml:space="preserve"><value>TweakHub 16 سرویس شبکه را بررسی می‌کند. برای هر سرویس غیرفعال یا مسدود، وضعیت فعلی را ذخیره می‌کند، فقط ورودی‌هایی را که Windows را مسدود می‌کنند حذف می‌کند و نوع شروع پیش‌فرض را برمی‌گرداند. سرویس‌هایی که کار می‌کنند تغییری نمی‌کنند. می‌توانید این کار را با «بازگرداندن تعمیر سرویس‌های شبکه» برگردانید. سپس Windows را دوباره راه‌اندازی کنید.</value></data>
+  <data name="network_services_undo_Name" xml:space="preserve"><value>بازگرداندن تعمیر سرویس‌های شبکه</value></data>
+  <data name="network_services_undo_Description" xml:space="preserve"><value>نوع‌های شروع و قفل‌های رجیستری ذخیره‌شده توسط «تعمیر سرویس‌های شبکه مسدودشده» را برمی‌گرداند.</value></data>
+  <data name="network_services_undo_Confirmation" xml:space="preserve"><value>سرویس‌های ذخیره‌شده به وضعیت پیش از تعمیر برمی‌گردند: غیرفعال و مسدود. ممکن است شبکه پس از راه‌اندازی مجدد از کار بیفتد. اگر چیزی ذخیره نشده باشد، چیزی تغییر نمی‌کند.</value></data>
   <data name="windows_update_reset_Name" xml:space="preserve">
     <value>بازنشانی اجزای Windows Update</value>
   </data>
@@ -306,18 +312,6 @@
   <data name="NameRequired" xml:space="preserve">
     <value>نام لازم است.</value>
   </data>
-  <data name="ScriptCreated" xml:space="preserve">
-    <value>اسکریپت ساخته شد</value>
-  </data>
-  <data name="ScriptUpdated" xml:space="preserve">
-    <value>اسکریپت به‌روز شد</value>
-  </data>
-  <data name="ScriptCreatedMessage" xml:space="preserve">
-    <value>اسکریپت '{0}' با موفقیت ساخته شد.</value>
-  </data>
-  <data name="ScriptUpdatedMessage" xml:space="preserve">
-    <value>اسکریپت '{0}' با موفقیت به‌روز شد.</value>
-  </data>
   <data name="ScriptRunning" xml:space="preserve">
     <value>اسکریپت در حال اجراست</value>
   </data>
@@ -331,12 +325,6 @@
     <value>آیا مطمئنید می‌خواهید اسکریپت '{0}' را حذف کنید؟
 
 این عمل برگشت‌پذیر نیست.</value>
-  </data>
-  <data name="ScriptDeleted" xml:space="preserve">
-    <value>اسکریپت حذف شد</value>
-  </data>
-  <data name="ScriptDeletedMessage" xml:space="preserve">
-    <value>اسکریپت '{0}' حذف شد.</value>
   </data>
   <data name="ScriptLoadError" xml:space="preserve">
     <value># خطا در بارگیری اسکریپت:
@@ -770,7 +758,6 @@
   <data name="PlaybookAlreadyRunning" xml:space="preserve"><value>یک پلی‌بوک از قبل در حال اجراست.</value></data>
   <data name="PlaybookStepsCompleted" xml:space="preserve"><value>مراحل کامل‌شده: {0} از {1}.</value></data>
   <data name="PlaybookLogError" xml:space="preserve"><value>گزارش پلی‌بوک ذخیره نشد: {0}</value></data>
-  <data name="PlaybookRestorePointPrompt" xml:space="preserve"><value>پیش از نخستین مرحله پلی‌بوک یک نقطه بازیابی Windows ساخته شود؟</value></data>
   <data name="PlaybookSkipRestorePoint" xml:space="preserve"><value>ادامه بدون نقطه بازیابی</value></data>
   <data name="PlaybookPreviewChange" xml:space="preserve"><value>تغییر شناسایی شد</value></data>
   <data name="PlaybookDnsTarget" xml:space="preserve"><value>کارت‌های شبکه موجود</value></data>
@@ -798,4 +785,7 @@
   <data name="PlaybookWingetSearchAdd" xml:space="preserve"><value>افزودن به پلی‌بوک</value></data>
   <data name="PlaybookWingetSearchPublisher" xml:space="preserve"><value>ناشر: {0}</value></data>
   <data name="PlaybookWingetSearchSource" xml:space="preserve"><value>منبع: {0}</value></data>
+  <data name="PlaybookRestorePointOption" xml:space="preserve">
+    <value>ابتدا یک نقطه بازیابی Windows ساخته شود (توصیه می‌شود)</value>
+  </data>
 </root>

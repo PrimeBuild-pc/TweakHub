@@ -159,6 +159,12 @@
   <data name="network_reset_CompletionNote" xml:space="preserve">
     <value>在测试连接之前请重启 Windows。</value>
   </data>
+  <data name="network_services_repair_Name" xml:space="preserve"><value>修复被阻止的网络服务</value></data>
+  <data name="network_services_repair_Description" xml:space="preserve"><value>启用被其他工具禁用的 Windows 网络服务，并移除阻止 Windows 管理它们的注册表锁定。其他内容保持不变。</value></data>
+  <data name="network_services_repair_Confirmation" xml:space="preserve"><value>TweakHub 会检查 16 个网络服务。对于每个被禁用或阻止的服务，它会保存当前状态，仅移除阻止 Windows 的条目，并恢复默认启动类型。已正常工作的服务不会更改。你可以通过“撤销网络服务修复”撤销。完成后请重启 Windows。</value></data>
+  <data name="network_services_undo_Name" xml:space="preserve"><value>撤销网络服务修复</value></data>
+  <data name="network_services_undo_Description" xml:space="preserve"><value>恢复由“修复被阻止的网络服务”保存的启动类型和注册表锁定。</value></data>
+  <data name="network_services_undo_Confirmation" xml:space="preserve"><value>已保存的服务将回到修复前的禁用和阻止状态。重启后网络可能无法使用。如果没有保存任何内容，则不会有任何更改。</value></data>
   <data name="windows_update_reset_Name" xml:space="preserve">
     <value>Windows 更新组件重置</value>
   </data>
@@ -306,18 +312,6 @@
   <data name="NameRequired" xml:space="preserve">
     <value>名称是必填项。</value>
   </data>
-  <data name="ScriptCreated" xml:space="preserve">
-    <value>脚本已创建</value>
-  </data>
-  <data name="ScriptUpdated" xml:space="preserve">
-    <value>脚本已更新</value>
-  </data>
-  <data name="ScriptCreatedMessage" xml:space="preserve">
-    <value>脚本 '{0}' 创建成功。</value>
-  </data>
-  <data name="ScriptUpdatedMessage" xml:space="preserve">
-    <value>脚本 '{0}' 更新成功。</value>
-  </data>
   <data name="ScriptRunning" xml:space="preserve">
     <value>脚本运行中</value>
   </data>
@@ -331,12 +325,6 @@
     <value>您确定要删除脚本 '{0}' 吗？
 
 此操作无法撤销。</value>
-  </data>
-  <data name="ScriptDeleted" xml:space="preserve">
-    <value>脚本已删除</value>
-  </data>
-  <data name="ScriptDeletedMessage" xml:space="preserve">
-    <value>脚本 '{0}' 已被删除。</value>
   </data>
   <data name="ScriptLoadError" xml:space="preserve">
     <value># 加载脚本时出错：
@@ -770,7 +758,6 @@
   <data name="PlaybookAlreadyRunning" xml:space="preserve"><value>已有一个操作手册正在运行。</value></data>
   <data name="PlaybookStepsCompleted" xml:space="preserve"><value>已完成 {0}/{1} 个步骤。</value></data>
   <data name="PlaybookLogError" xml:space="preserve"><value>无法保存操作手册日志：{0}</value></data>
-  <data name="PlaybookRestorePointPrompt" xml:space="preserve"><value>在运行剧本的第一步前创建 Windows 还原点？</value></data>
   <data name="PlaybookSkipRestorePoint" xml:space="preserve"><value>不创建还原点并继续</value></data>
   <data name="PlaybookPreviewChange" xml:space="preserve"><value>检测到更改</value></data>
   <data name="PlaybookDnsTarget" xml:space="preserve"><value>可用网络适配器</value></data>
@@ -798,4 +785,7 @@
   <data name="PlaybookWingetSearchAdd" xml:space="preserve"><value>添加到剧本</value></data>
   <data name="PlaybookWingetSearchPublisher" xml:space="preserve"><value>发布者：{0}</value></data>
   <data name="PlaybookWingetSearchSource" xml:space="preserve"><value>源：{0}</value></data>
+  <data name="PlaybookRestorePointOption" xml:space="preserve">
+    <value>先创建 Windows 还原点（推荐）</value>
+  </data>
 </root>

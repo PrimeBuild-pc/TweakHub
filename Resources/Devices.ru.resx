@@ -30,6 +30,42 @@
   <data name="TabChecks" xml:space="preserve">
     <value>Проверка твиков</value>
   </data>
+  <data name="NvidiaTitle" xml:space="preserve"><value>Параметры драйвера NVIDIA</value></data>
+  <data name="NvidiaDescription" xml:space="preserve"><value>Несколько глобальных параметров драйвера NVIDIA, те же, что в Панели управления NVIDIA. Выбирайте только нужное: они действуют на все программы без собственных настроек, со следующего запуска. Выигрыш зависит от игры и не гарантирован.</value></data>
+  <data name="NvidiaApplySelected" xml:space="preserve"><value>Применить выбранные</value></data>
+  <data name="NvidiaSelectFirst" xml:space="preserve"><value>Сначала выберите хотя бы один параметр.</value></data>
+  <data name="NvidiaNow" xml:space="preserve"><value>Сейчас: {0}</value></data>
+  <data name="NvidiaSuggested" xml:space="preserve"><value>Рекомендуется: {0}</value></data>
+  <data name="NvidiaAlreadySet" xml:space="preserve"><value>Уже установлено рекомендуемое значение.</value></data>
+  <data name="NvidiaDriverDefault" xml:space="preserve"><value>{0} (по умолчанию в драйвере)</value></data>
+  <data name="NvidiaDriverDecides" xml:space="preserve"><value>решает драйвер</value></data>
+  <data name="NvidiaApplicationDecides" xml:space="preserve"><value>решает приложение</value></data>
+  <data name="NvidiaUnlimited" xml:space="preserve"><value>без ограничений</value></data>
+  <data name="NvidiaUnsupported" xml:space="preserve"><value>Недоступно в этой версии драйвера.</value></data>
+  <data name="NvidiaUnavailable" xml:space="preserve"><value>Недоступно: драйвер NVIDIA не установлен или не отвечает.</value></data>
+  <data name="NvidiaNeedsAdministrator" xml:space="preserve"><value>Драйверу NVIDIA для этого изменения нужны права администратора. Запустите TweakHub от имени администратора и повторите попытку.</value></data>
+  <data name="NvidiaError" xml:space="preserve"><value>Драйвер NVIDIA вернул ошибку ({0}).</value></data>
+  <data name="NvidiaVerifyFailed" xml:space="preserve"><value>Драйвер не сохранил новое значение. Прежнее сохранено, и его всё ещё можно восстановить.</value></data>
+  <data name="NvidiaApplyConfirm" xml:space="preserve"><value>Изменить эти глобальные параметры драйвера? Сначала будут сохранены текущие значения.</value></data>
+  <data name="NvidiaRestoreConfirm" xml:space="preserve"><value>Вернуть значение, которое было до изменения в TweakHub?</value></data>
+  <data name="NvidiaShaderCacheName" xml:space="preserve"><value>Размер кэша шейдеров</value></data>
+  <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>Позволяет драйверу хранить все скомпилированные шейдеры, чтобы игры реже компилировали их заново. Компиляция во время игры может вызывать рывки. Цена: больше места на диске.</value></data>
+  <data name="NvidiaPowerModeName" xml:space="preserve"><value>Режим управления электропитанием</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Держит высокие частоты видеокарты, пока программа её использует, вместо их снижения при малой нагрузке. Может помочь, когда частота кадров падает вместе с частотами. Цена: больше энергии, тепла и шума; не используйте от батареи.</value></data>
+  <data name="NvidiaPreRenderedName" xml:space="preserve"><value>Максимальное количество заранее подготовленных кадров</value></data>
+  <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>Процессор готовит лишь один кадр заранее, чтобы снизить задержку ввода, когда всё упирается в видеокарту. Игры DirectX 12 и Vulkan решают сами. Цена: частота кадров может снизиться или стать менее ровной.</value></data>
+  <data name="NvidiaTextureQualityName" xml:space="preserve"><value>Фильтрация текстур — качество</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>Использует самую быструю фильтрацию текстур. Выигрыш невелик и заметен, только когда всё упирается в видеокарту. Цена: текстуры под углом могут мерцать или выглядеть менее чёткими.</value></data>
+  <data name="NvidiaPower0" xml:space="preserve"><value>Адаптивный</value></data>
+  <data name="NvidiaPower1" xml:space="preserve"><value>Предпочтителен режим максимальной производительности</value></data>
+  <data name="NvidiaPower2" xml:space="preserve"><value>Под управлением драйвера</value></data>
+  <data name="NvidiaPower3" xml:space="preserve"><value>Предпочтительна стабильная производительность</value></data>
+  <data name="NvidiaPower4" xml:space="preserve"><value>Предпочтительно минимальное энергопотребление</value></data>
+  <data name="NvidiaPower5" xml:space="preserve"><value>Оптимальное энергопотребление</value></data>
+  <data name="NvidiaTextureHighQuality" xml:space="preserve"><value>Высокое качество</value></data>
+  <data name="NvidiaTextureQuality" xml:space="preserve"><value>Качество</value></data>
+  <data name="NvidiaTexturePerformance" xml:space="preserve"><value>Производительность</value></data>
+  <data name="NvidiaTextureHighPerformance" xml:space="preserve"><value>Высокая производительность</value></data>
   <data name="TabTools" xml:space="preserve">
     <value>Инструменты и ресурсы</value>
   </data>
@@ -168,6 +204,11 @@
   <data name="MsiNotSupported" xml:space="preserve">
     <value>Драйвер этого устройства не заявляет поддержку MSI.</value>
   </data>
+  <data name="ColumnHardware" xml:space="preserve"><value>Поддержка оборудования</value></data>
+  <data name="MsiHardwareMaximum" xml:space="preserve"><value>{0} (до {1})</value></data>
+  <data name="MsiBlockedStorage" xml:space="preserve"><value>Контроллеры накопителей остаются так, как их настроила Windows: неверное значение здесь может помешать запуску ПК.</value></data>
+  <data name="MsiBlockedHardware" xml:space="preserve"><value>Оборудование этого устройства не поддерживает MSI, поэтому включение может нарушить его работу.</value></data>
+  <data name="MsiBlockedDriver" xml:space="preserve"><value>Драйвер этого устройства отключает MSI, поэтому TweakHub не включает его принудительно.</value></data>
   <data name="AffinityHint" xml:space="preserve">
     <value>Выберите ЦП, которые могут обрабатывать прерывания этого устройства. Оставьте все выключенными, чтобы сохранить текущую настройку; «Восстановить исходные» вернёт автоматический режим.</value>
   </data>
@@ -537,6 +578,37 @@
   <data name="CheckProcessorStateRangeExplain" xml:space="preserve">
     <value>Утилита твиков снизила максимальное значение, которое Windows допускает для минимального состояния процессора (обычно 100%). Параметр застревает на этом значении, редактор схемы не может его повысить, а твик троттлинга ЦП может не сработать. Исправление возвращает предел Windows в 100%.</value>
   </data>
+  <data name="CheckStatusReview" xml:space="preserve"><value>Отличается от значения Windows, возможно намеренно</value></data>
+  <data name="CheckSetByTweakHub" xml:space="preserve"><value>Вы отключили это в TweakHub (Настройки реестра › Снизить безопасность): это ваш выбор, а не повреждение, оставленное другой программой. «Отменить» восстанавливает прежнее значение.</value></data>
+  <data name="CheckItemSetByTweakHub" xml:space="preserve"><value>задано вами в TweakHub</value></data>
+  <data name="ChecksReviewSummary" xml:space="preserve"><value>Требуют проверки: {0}. Возможно, они были заданы намеренно.</value></data>
+  <data name="CheckItemsHint" xml:space="preserve"><value>Вы или другая программа (например, ThreadPilot) могли задать эти значения намеренно. Выберите только те, которые нужно вернуть к значениям Windows по умолчанию.</value></data>
+  <data name="CheckSelectFirst" xml:space="preserve"><value>Сначала выберите хотя бы одну запись.</value></data>
+  <data name="RepairBitLockerNote" xml:space="preserve"><value>Это меняет параметр загрузки. Если BitLocker включён, держите под рукой ключ восстановления: Windows может запросить его при следующей перезагрузке.</value></data>
+  <data name="CheckBcdHardware" xml:space="preserve"><value>Принудительные параметры загрузки процессора и PCI</value></data>
+  <data name="CheckBcdHardwareExplain" xml:space="preserve"><value>x2apicpolicy, usephysicaldestination, configaccesspolicy, usefirmwarepcisettings и xsavedisable заменяют то, что Windows определяет сама. Они могут помешать запуску ПК, а xsavedisable отключает AVX, необходимый многим играм.</value></data>
+  <data name="CheckBcdLimits" xml:space="preserve"><value>Процессор или память ограничены при запуске</value></data>
+  <data name="CheckBcdLimitsExplain" xml:space="preserve"><value>numproc, truncatememory и removememory заставляют Windows использовать меньше процессоров или памяти, чем есть в ПК. Это тестовые параметры, их часто задают по ошибке в msconfig.</value></data>
+  <data name="CheckBcdSecurity" xml:space="preserve"><value>Защита при загрузке отключена</value></data>
+  <data name="CheckBcdSecurityExplain" xml:space="preserve"><value>nointegritychecks пропускает проверку подписей драйверов, disableelamdrivers пропускает антивирусный драйвер раннего запуска, а nx AlwaysOff отключает предотвращение выполнения данных. Ни один из этих параметров не ускоряет ПК.</value></data>
+  <data name="CheckBcdHypervisor" xml:space="preserve"><value>Гипервизор Windows отключён</value></data>
+  <data name="CheckBcdHypervisorExplain" xml:space="preserve"><value>Когда hypervisorlaunchtype имеет значение off, не работают целостность памяти, WSL 2, песочница Windows и Hyper-V. Некоторые выбирают это ради других программ виртуальных машин; верните значение, если эти функции вам нужны.</value></data>
+  <data name="CheckSystemMitigations" xml:space="preserve"><value>Защита от эксплойтов отключена для всей системы</value></data>
+  <data name="CheckSystemMitigationsExplain" xml:space="preserve"><value>Защита потока управления (Control Flow Guard), случайное распределение памяти (ASLR), проверки кучи или SEHOP отключены для всех программ. Из-за этого уязвимость в любом приложении проще использовать.</value></data>
+  <data name="CheckDpcSettings" xml:space="preserve"><value>Очередь работы драйверов и сторожевой контроль</value></data>
+  <data name="CheckDpcSettingsExplain" xml:space="preserve"><value>Эти значения меняют, когда Windows выполняет отложенную работу драйверов (DPC) и когда останавливает зависший драйвер. В чистой Windows они не заданы; без контроля неисправный драйвер подвешивает ПК и не оставляет отчёта об ошибке.</value></data>
+  <data name="CheckGpuTimeout" xml:space="preserve"><value>Восстановление графического драйвера</value></data>
+  <data name="CheckGpuTimeoutExplain" xml:space="preserve"><value>TdrLevel не даёт Windows перезапустить графический драйвер, переставший отвечать, и короткое зависание превращается в застывший экран или сбой. Microsoft описывает этот параметр только для тестирования драйверов.</value></data>
+  <data name="CheckNvmeDriver" xml:space="preserve"><value>Принудительные очереди NVMe</value></data>
+  <data name="CheckNvmeDriverExplain" xml:space="preserve"><value>Число и глубина очередей и группировка прерываний обычно согласуются между Windows и каждым SSD. Фиксированные значения могут превышать возможности накопителя и вызывать медленный доступ или ошибки хранилища.</value></data>
+  <data name="CheckModernStandby" xml:space="preserve"><value>Modern Standby отключён</value></data>
+  <data name="CheckModernStandbyExplain" xml:space="preserve"><value>PlatformAoAcOverride отключает Modern Standby. На ноутбуке без старого режима сна S3 не остаётся ни одного режима сна; на других это распространённый личный выбор.</value></data>
+  <data name="CheckProgramPriority" xml:space="preserve"><value>Фиксированный приоритет для отдельных программ</value></data>
+  <data name="CheckProgramPriorityExplain" xml:space="preserve"><value>Windows применяет этот приоритет при каждом запуске программы, даже после удаления инструмента, который его задал. Низкий приоритет может вызывать рывки в приложении, высокий — отнимать время у звука и ввода.</value></data>
+  <data name="CheckProgramCfg" xml:space="preserve"><value>Защита потока управления отключена для отдельных программ</value></data>
+  <data name="CheckProgramCfgExplain" xml:space="preserve"><value>Защита потока управления (Control Flow Guard) затрудняет использование ошибок памяти. Некоторые оптимизаторы молча отключают её для длинных списков игр, браузеров и утилит.</value></data>
+  <data name="CheckQosPolicies" xml:space="preserve"><value>Метки и ограничения сетевого трафика (QoS)</value></data>
+  <data name="CheckQosPoliciesExplain" xml:space="preserve"><value>Эти политики помечают (DSCP) или ограничивают трафик программы. Домашние маршрутизаторы и провайдеры обычно игнорируют метки, а забытое ограничение замедляет загрузки. На рабочем ПК они могут быть заданы вашей компанией.</value></data>
   <data name="ScriptsTitle" xml:space="preserve">
     <value>Скрипты Marius Heier</value>
   </data>
@@ -653,6 +725,9 @@ SHA-256: {3}
   </data>
   <data name="LinkOkChipset" xml:space="preserve">
     <value>Работает на всех линиях и на максимальной скорости. Подключено через чипсет, который делит одно соединение с процессором между USB, SATA и другими устройствами.</value>
+  </data>
+  <data name="LinkLaptopLanes" xml:space="preserve">
+    <value>Работает на x{0} из x{1}. В ноутбуке число линий разъёма этой карты определяет производитель: менять ничего не нужно.</value>
   </data>
   <data name="LinkLanesMissing" xml:space="preserve">
     <value>Работает в режиме x{0} вместо x{1}. Обычно слот уже или соседний M.2 либо слот делит с ним линии: проверьте таблицу разделения линий в руководстве к материнской плате или переставьте устройство в полноценный слот.</value>
@@ -1033,7 +1108,6 @@ SHA-256: {3}
   <data name="PresetHint" xml:space="preserve"><value>«Стандартный» рекомендует только явно неиспользуемые устройства. «Игровой» дополнительно рекомендует сетевые карты без кабеля и неиспользуемые аудиофункции.</value></data>
   <data name="UndoLast" xml:space="preserve"><value>Отменить последнее отключение</value></data>
   <data name="UndoLastHint" xml:space="preserve"><value>Снова включает то, что отключил последний запуск «Отключить неиспользуемые», даже если он прервался на середине или до перезагрузки.</value></data>
-  <data name="UndoLastConfirm" xml:space="preserve"><value>Включить снова устройства, отключённые последним запуском?</value></data>
   <data name="PlanExcludedState" xml:space="preserve"><value>Не находится в рабочем состоянии.</value></data>
   <data name="PlanExcludedAvoid" xml:space="preserve"><value>Отключать не рекомендуется.</value></data>
   <data name="PlanExcludedClass" xml:space="preserve"><value>Основной класс устройств: никогда не предлагается.</value></data>
@@ -1041,6 +1115,7 @@ SHA-256: {3}
   <data name="CautionRemoteSession" xml:space="preserve"><value>Вы в сеансе удалённого рабочего стола: отключение может его оборвать.</value></data>
   <data name="CautionNicBound" xml:space="preserve"><value>Эту карту использует виртуальный коммутатор или мост (Hyper-V, виртуальные машины).</value></data>
   <data name="CautionCable" xml:space="preserve"><value>Кабель, подключённый позже, не заработает, пока вы снова не включите карту.</value></data>
+  <data name="CautionWireless" xml:space="preserve"><value>Wi-Fi или мобильный интернет через это устройство не заработает, пока вы снова его не включите.</value></data>
   <data name="PlanExcludedAudioDefault" xml:space="preserve"><value>Это устройство используется для звука по умолчанию в Windows. Чтобы его можно было выбрать, измените устройство по умолчанию в параметрах звука Windows.</value></data>
   <data name="OpenSoundSettings" xml:space="preserve"><value>Открыть параметры звука Windows</value></data>
   <data name="SoundEnhancementsHint" xml:space="preserve"><value>Чтобы отключить доступные улучшения звука, выберите устройство вывода или микрофон в параметрах звука Windows. Это может повлиять на подавление эха и шума.</value></data>
@@ -1116,4 +1191,7 @@ SHA-256: {3}
   <data name="InventoryAppImpactSolitaire" xml:space="preserve"><value>Вы потеряете доступ к играм и испытаниям этой коллекции.</value></data>
   <data name="InventoryAppImpactFeedback" xml:space="preserve"><value>Приложение для отправки и отслеживания отзывов о Windows станет недоступно.</value></data>
   <data name="InventoryAppReinstallHint" xml:space="preserve"><value>Эти приложения можно снова установить из Microsoft Store через список приложений TweakHub.</value></data>
+  <data name="EnableAllDone" xml:space="preserve">
+    <value>Снова включено устройств: {0}</value>
+  </data>
 </root>

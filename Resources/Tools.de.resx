@@ -948,7 +948,7 @@ Mögliche Ursache sind fehlende Berechtigungen oder eine nicht verfügbare Ziela
     <value>Kostenlose Rettungsumgebung auf Basis von Windows 11 mit Tools für Diagnose, Kennwortzurücksetzung, Partitionierung, Sicherung und Datenrettung. Schreiben Sie das ISO mit Rufus oder Ventoy auf USB und prüfen Sie zuerst die Prüfsumme. Öffnet nur die offizielle Website.</value>
   </data>
   <data name="DescriptionSCSKiller" xml:space="preserve">
-    <value>Kompiliert Spiele-Shader vor dem Spielen in den NVIDIA- oder AMD-Treibercache, um Ruckler durch Shader-Kompilierung zu verringern. Treiberupdates leeren den Cache, füllen Sie ihn danach also erneut. GPL-3.0; offizielle Downloads gibt es nur als GitHub-Releases, die hier geöffnet werden.</value>
+    <value>Kompiliert Spiele-Shader vor dem Spielen in den NVIDIA- oder AMD-Treibercache, um Ruckler durch Shader-Kompilierung zu verringern. Treiberupdates leeren den Cache, füllen Sie ihn danach also erneut. GPL-3.0. Der optionale Rekorder legt eine DLL im Spielordner ab: Verwenden Sie ihn nicht bei Spielen mit Anti-Cheat.</value>
   </data>
   <data name="DescriptionOpenBoardView" xml:space="preserve">
     <value>Quelloffener Betrachter für .brd- und andere Boardview-Dateien zur Reparatur von Mainboards und GPUs auf Bauteilebene. Boardview-Dateien stammen von Dritten; öffnen Sie nur Dateien aus vertrauenswürdigen Quellen. Öffnet nur die offizielle Releases-Seite.</value>
@@ -1232,6 +1232,15 @@ Mögliche Ursache sind fehlende Berechtigungen oder eine nicht verfügbare Ziela
   <data name="DescriptionWiretap" xml:space="preserve">
     <value>Überwachung des lokalen Netzwerkverkehrs. Der Aufzeichnungs-Installer für Windows benötigt Npcap.</value>
   </data>
+  <data name="OpenGuides" xml:space="preserve">
+    <value>Anleitungen</value>
+  </data>
+  <data name="DescriptionNvidiaModsMats" xml:space="preserve">
+    <value>Interne NVIDIA-Diagnose: MATS prüft den Videospeicher nach Kanal und Chip, MODS die gesamte Grafikkarte</value>
+  </data>
+  <data name="DescriptionAmdTserverAgt" xml:space="preserve">
+    <value>Interne AMD-Diagnose: TServer prüft den Videospeicher nach Kanal, AGT liest und steuert die GPU</value>
+  </data>
   <data name="OpenWebsite" xml:space="preserve">
     <value>Website öffnen</value>
   </data>
@@ -1407,5 +1416,23 @@ Danach haben Sie {2} Sekunden, um zu bestätigen, dass es noch funktioniert. Ohn
   </data>
   <data name="DescriptionRevoUninstaller" xml:space="preserve">
     <value>Programme deinstallieren und ihre Überreste entfernen</value>
+  </data>
+  <data name="DescriptionStuttometer" xml:space="preserve">
+    <value>Zeigt die wahrscheinliche Ursache jedes Rucklers in einem Spiel: Shader-Kompilierung, Grafikspeicher, Treiber, Datenträger oder andere Prozesse, die die CPU belegen. Portabel und quelloffen (GPL-3.0); benötigt Administratorrechte.</value>
+  </data>
+  <data name="DescriptionVideoMemoryStressTest" xml:space="preserve">
+    <value>DirectX-Test, der den Grafikspeicher auf Fehler prüft</value>
+  </data>
+  <data name="DescriptionMemtestCL" xml:space="preserve">
+    <value>OpenCL-Befehlszeilentest für Speicher- und Logikfehler der GPU</value>
+  </data>
+  <data name="DescriptionFlexBVFree" xml:space="preserve">
+    <value>Boardview-Betrachter für Platinenreparaturen auf Bauteilebene, kostenlose Edition</value>
+  </data>
+  <data name="DescriptionAMDVBFlashModded" xml:space="preserve">
+    <value>Modifiziertes AMDVBFlash für Radeon RX 9000 (RDNA4); Dateien hängen am ersten Beitrag</value>
+  </data>
+  <data name="DescriptionHPChargeLimit" xml:space="preserve">
+    <value>Verhindert, dass HP-Notebooks über ein gewähltes Limit hinaus laden, um den Akkuverschleiß zu verlangsamen. Inoffiziell, nur HP, unsigniert: zuerst das eigene Modell testen.</value>
   </data>
 </root>

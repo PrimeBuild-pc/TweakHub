@@ -228,7 +228,7 @@ public class PowerService
         }
     }
 
-    private static async Task<ProcessResult> RunAsync(params string[] arguments)
+    internal static async Task<ProcessResult> RunAsync(params string[] arguments)
     {
         try
         {

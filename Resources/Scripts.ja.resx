@@ -159,6 +159,12 @@
   <data name="network_reset_CompletionNote" xml:space="preserve">
     <value>接続をテストする前に Windows を再起動してください。</value>
   </data>
+  <data name="network_services_repair_Name" xml:space="preserve"><value>ブロックされたネットワーク サービスを修復</value></data>
+  <data name="network_services_repair_Description" xml:space="preserve"><value>他のツールが無効にした Windows のネットワーク サービスを有効にし、Windows による管理を妨げるレジストリのロックを解除します。それ以外は変更しません。</value></data>
+  <data name="network_services_repair_Confirmation" xml:space="preserve"><value>TweakHub は 16 個のネットワーク サービスを確認します。無効化またはブロックされたサービスごとに現在の状態を保存し、Windows を妨げる項目だけを削除して、既定のスタートアップの種類に戻します。正常に動作しているサービスは変更しません。「ネットワーク サービスの修復を元に戻す」で元に戻せます。完了後、Windows を再起動してください。</value></data>
+  <data name="network_services_undo_Name" xml:space="preserve"><value>ネットワーク サービスの修復を元に戻す</value></data>
+  <data name="network_services_undo_Description" xml:space="preserve"><value>「ブロックされたネットワーク サービスを修復」が保存したスタートアップの種類とレジストリのロックを元に戻します。</value></data>
+  <data name="network_services_undo_Confirmation" xml:space="preserve"><value>保存したサービスは、修復前の無効化およびブロックされた状態に戻ります。再起動後にネットワークが使えなくなることがあります。何も保存されていなければ、何も変わりません。</value></data>
   <data name="windows_update_reset_Name" xml:space="preserve">
     <value>Windows Update コンポーネントのリセット</value>
   </data>
@@ -306,18 +312,6 @@
   <data name="NameRequired" xml:space="preserve">
     <value>名前は必須です。</value>
   </data>
-  <data name="ScriptCreated" xml:space="preserve">
-    <value>スクリプトを作成しました</value>
-  </data>
-  <data name="ScriptUpdated" xml:space="preserve">
-    <value>スクリプトを更新しました</value>
-  </data>
-  <data name="ScriptCreatedMessage" xml:space="preserve">
-    <value>スクリプト '{0}' を作成しました。</value>
-  </data>
-  <data name="ScriptUpdatedMessage" xml:space="preserve">
-    <value>スクリプト '{0}' を更新しました。</value>
-  </data>
   <data name="ScriptRunning" xml:space="preserve">
     <value>スクリプトを実行中</value>
   </data>
@@ -331,12 +325,6 @@
     <value>スクリプト '{0}' を削除しますか?
 
 この操作は元に戻せません。</value>
-  </data>
-  <data name="ScriptDeleted" xml:space="preserve">
-    <value>スクリプトを削除しました</value>
-  </data>
-  <data name="ScriptDeletedMessage" xml:space="preserve">
-    <value>スクリプト '{0}' を削除しました。</value>
   </data>
   <data name="ScriptLoadError" xml:space="preserve">
     <value># スクリプトの読み込みエラー:
@@ -770,7 +758,6 @@
   <data name="PlaybookAlreadyRunning" xml:space="preserve"><value>プレイブックはすでに実行中です。</value></data>
   <data name="PlaybookStepsCompleted" xml:space="preserve"><value>完了した手順: {0}/{1}。</value></data>
   <data name="PlaybookLogError" xml:space="preserve"><value>プレイブックのログを保存できませんでした: {0}</value></data>
-  <data name="PlaybookRestorePointPrompt" xml:space="preserve"><value>プレイブックの最初の手順の前に Windows の復元ポイントを作成しますか？</value></data>
   <data name="PlaybookSkipRestorePoint" xml:space="preserve"><value>復元ポイントなしで続行</value></data>
   <data name="PlaybookPreviewChange" xml:space="preserve"><value>変更あり</value></data>
   <data name="PlaybookDnsTarget" xml:space="preserve"><value>使用可能なネットワークアダプター</value></data>
@@ -798,4 +785,7 @@
   <data name="PlaybookWingetSearchAdd" xml:space="preserve"><value>プレイブックに追加</value></data>
   <data name="PlaybookWingetSearchPublisher" xml:space="preserve"><value>発行元: {0}</value></data>
   <data name="PlaybookWingetSearchSource" xml:space="preserve"><value>ソース: {0}</value></data>
+  <data name="PlaybookRestorePointOption" xml:space="preserve">
+    <value>最初に Windows の復元ポイントを作成する（推奨）</value>
+  </data>
 </root>

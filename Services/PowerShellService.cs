@@ -177,12 +177,16 @@ namespace TweakHub.Services
         internal const string SystemModulesOnly =
             "$env:PSModulePath = (Join-Path $env:windir 'System32\\WindowsPowerShell\\v1.0\\Modules') + ';' + (Join-Path $env:ProgramFiles 'WindowsPowerShell\\Modules')";
 
+        // Opened without UAC, TweakHub has only the machine's PATH (see ElevatedLaunch); the user's scripts expect theirs too.
+        private const string UserPath =
+            "$env:Path = (@($env:Path, [Environment]::GetEnvironmentVariable('Path', 'User')) | Where-Object { $_ }) -join ';'";
+
         internal static string BuildScriptContext(string script, bool userModules = false)
         {
             return $$"""
                 $ErrorActionPreference = 'Stop'
                 {{SystemFolders}}
-                {{(userModules ? string.Empty : SystemModulesOnly)}}
+                {{(userModules ? UserPath : SystemModulesOnly)}}
                 $env:TWEAKHUB_ROOT = {{Literal(AppDataPath.RootPath)}}
                 $env:TWEAKHUB_APPS = {{Literal(AppDataPath.AppsPath)}}
                 Set-Location -LiteralPath $env:TWEAKHUB_ROOT

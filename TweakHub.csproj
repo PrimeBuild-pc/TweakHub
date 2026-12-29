@@ -27,7 +27,14 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Microsoft.Diagnostics.Tracing.TraceEvent" Version="4.0.2" />
     <PackageReference Include="ModernWpfUI" Version="0.9.6" />
+  </ItemGroup>
+
+  <!-- TraceEvent copies native helpers for symbol reading and trace merging; the live kernel trace uses neither. -->
+  <ItemGroup>
+    <None Remove="@(None-&gt;WithMetadataValue('Filename', 'msdia140'))" />
+    <None Remove="@(None-&gt;WithMetadataValue('Filename', 'KernelTraceControl'))" />
   </ItemGroup>
 
   <ItemGroup>

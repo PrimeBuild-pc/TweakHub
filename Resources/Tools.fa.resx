@@ -948,7 +948,7 @@
     <value>محیط نجات رایگان بر پایه Windows 11 با ابزارهای تشخیص، بازنشانی گذرواژه، پارتیشن‌بندی، پشتیبان‌گیری و بازیابی داده. ISO را با Rufus یا Ventoy روی USB بنویسید و اول checksum آن را بررسی کنید. فقط سایت رسمی را باز می‌کند.</value>
   </data>
   <data name="DescriptionSCSKiller" xml:space="preserve">
-    <value>شیدرهای بازی را پیش از بازی در کش درایور NVIDIA یا AMD پیش‌کامپایل می‌کند تا لکنت ناشی از کامپایل شیدر کم شود. به‌روزرسانی درایور کش را پاک می‌کند، پس دوباره گرمش کنید. GPL-3.0؛ تنها دانلود رسمی، انتشارهای GitHub است که همین را باز می‌کند.</value>
+    <value>شیدرهای بازی را پیش از بازی در کش درایور NVIDIA یا AMD پیش‌کامپایل می‌کند تا لکنت ناشی از کامپایل شیدر کم شود. به‌روزرسانی درایور کش را پاک می‌کند، پس دوباره گرمش کنید. GPL-3.0. ضبط‌کنندهٔ اختیاری یک DLL به پوشهٔ بازی اضافه می‌کند: در بازی‌های دارای ضدتقلب از آن استفاده نکنید.</value>
   </data>
   <data name="DescriptionOpenBoardView" xml:space="preserve">
     <value>نمایشگر متن‌باز برای فایل‌های ‎.brd و دیگر فایل‌های boardview که در تعمیر قطعه‌ای مادربرد و GPU به کار می‌روند. فایل‌های boardview از اشخاص ثالث می‌آیند؛ فقط فایل منابع مورد اعتماد را باز کنید. فقط صفحه انتشارهای رسمی را باز می‌کند.</value>
@@ -1232,6 +1232,15 @@
   <data name="DescriptionWiretap" xml:space="preserve">
     <value>پایش محلی ترافیک شبکه. نصب‌کننده ضبط در Windows به Npcap نیاز دارد.</value>
   </data>
+  <data name="OpenGuides" xml:space="preserve">
+    <value>راهنماها</value>
+  </data>
+  <data name="DescriptionNvidiaModsMats" xml:space="preserve">
+    <value>ابزارهای عیب‌یابی داخلی NVIDIA: ‏MATS حافظه ویدیو را بر اساس کانال و تراشه و MODS کل کارت گرافیک را آزمایش می‌کند</value>
+  </data>
+  <data name="DescriptionAmdTserverAgt" xml:space="preserve">
+    <value>ابزارهای عیب‌یابی داخلی AMD: ‏TServer حافظه ویدیو را بر اساس کانال آزمایش می‌کند و AGT اطلاعات GPU را می‌خواند و آن را کنترل می‌کند</value>
+  </data>
   <data name="OpenWebsite" xml:space="preserve">
     <value>باز کردن وب‌سایت</value>
   </data>
@@ -1407,5 +1416,23 @@
   </data>
   <data name="DescriptionRevoUninstaller" xml:space="preserve">
     <value>برنامه‌ها را حذف و باقی‌مانده‌هایشان را پاک می‌کند</value>
+  </data>
+  <data name="DescriptionStuttometer" xml:space="preserve">
+    <value>علت احتمالی هر لکنت در بازی را نشان می‌دهد: کامپایل شیدر، حافظهٔ گرافیکی، درایورها، دیسک یا فرایندهای دیگری که CPU را اشغال می‌کنند. قابل‌حمل و متن‌باز (GPL-3.0)؛ به دسترسی مدیر نیاز دارد.</value>
+  </data>
+  <data name="DescriptionVideoMemoryStressTest" xml:space="preserve">
+    <value>آزمون DirectX برای یافتن خطاهای حافظهٔ کارت گرافیک</value>
+  </data>
+  <data name="DescriptionMemtestCL" xml:space="preserve">
+    <value>آزمون خط فرمان OpenCL برای خطاهای حافظه و منطق GPU</value>
+  </data>
+  <data name="DescriptionFlexBVFree" xml:space="preserve">
+    <value>نمایشگر boardview برای تعمیر برد در سطح قطعه، نسخهٔ رایگان</value>
+  </data>
+  <data name="DescriptionAMDVBFlashModded" xml:space="preserve">
+    <value>نسخه تغییریافته AMDVBFlash برای Radeon RX 9000‏ (RDNA4)؛ فایل‌ها پیوست پست اول هستند</value>
+  </data>
+  <data name="DescriptionHPChargeLimit" xml:space="preserve">
+    <value>برای کاهش فرسودگی باتری، شارژ لپ‌تاپ‌های HP را در حد انتخابی شما متوقف می‌کند. غیررسمی، فقط HP و بدون امضا: ابتدا مدل خود را آزمایش کنید.</value>
   </data>
 </root>
