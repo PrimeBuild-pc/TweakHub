@@ -79,6 +79,15 @@ public class GitHubToolDownloadServiceTests
     }
 
     [Test]
+    public void HpChargeLimitDownloadsTheDesktopInstallerOfTheLatestRelease()
+    {
+        var tool = ShortcutService.Instance.ExternalTools.Single(entry => entry.Name == "HP Charge Limit");
+        var source = GitHubToolDownloadService.SourceFor(tool, Architecture.X64);
+        Assert.That(source?.Repository, Is.EqualTo("kralonur/hp-charge-limit-rs"));
+        Assert.That(source?.InstallerName, Is.EqualTo("hp-charge-limit-desktop-{tag}-x86_64-setup.exe"));
+    }
+
+    [Test]
     public async Task MemtestVulkanSelectsTheWindowsExecutableForTheExactReleaseTag()
     {
         const string repository = "GpuZelenograd/memtest_vulkan";
