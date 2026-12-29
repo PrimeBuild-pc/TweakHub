@@ -30,6 +30,42 @@
   <data name="TabChecks" xml:space="preserve">
     <value>بررسی توییک</value>
   </data>
+  <data name="NvidiaTitle" xml:space="preserve"><value>تنظیمات درایور NVIDIA</value></data>
+  <data name="NvidiaDescription" xml:space="preserve"><value>چند تنظیم سراسری درایور NVIDIA، همان‌هایی که در کنترل پنل NVIDIA می‌بینید. فقط آنچه لازم دارید انتخاب کنید: برای هر برنامه‌ای که تنظیم خودش را ندارد، از اجرای بعدی آن اعمال می‌شود. سود به بازی بستگی دارد و تضمین‌شده نیست.</value></data>
+  <data name="NvidiaApplySelected" xml:space="preserve"><value>اعمال موارد انتخاب‌شده</value></data>
+  <data name="NvidiaSelectFirst" xml:space="preserve"><value>ابتدا دست‌کم یک تنظیم را انتخاب کنید.</value></data>
+  <data name="NvidiaNow" xml:space="preserve"><value>اکنون: {0}</value></data>
+  <data name="NvidiaSuggested" xml:space="preserve"><value>پیشنهادی: {0}</value></data>
+  <data name="NvidiaAlreadySet" xml:space="preserve"><value>از قبل روی مقدار پیشنهادی است.</value></data>
+  <data name="NvidiaDriverDefault" xml:space="preserve"><value>{0} (پیش‌فرض درایور)</value></data>
+  <data name="NvidiaDriverDecides" xml:space="preserve"><value>درایور تصمیم می‌گیرد</value></data>
+  <data name="NvidiaApplicationDecides" xml:space="preserve"><value>برنامه تصمیم می‌گیرد</value></data>
+  <data name="NvidiaUnlimited" xml:space="preserve"><value>بدون محدودیت</value></data>
+  <data name="NvidiaUnsupported" xml:space="preserve"><value>در این نسخه درایور موجود نیست.</value></data>
+  <data name="NvidiaUnavailable" xml:space="preserve"><value>موجود نیست: درایور NVIDIA نصب نیست یا پاسخ نمی‌دهد.</value></data>
+  <data name="NvidiaNeedsAdministrator" xml:space="preserve"><value>درایور NVIDIA برای این تغییر دسترسی مدیر می‌خواهد. TweakHub را با دسترسی مدیر اجرا کنید و دوباره امتحان کنید.</value></data>
+  <data name="NvidiaError" xml:space="preserve"><value>درایور NVIDIA خطا برگرداند ({0}).</value></data>
+  <data name="NvidiaVerifyFailed" xml:space="preserve"><value>درایور مقدار جدید را نگه نداشت. مقدار قبلی ذخیره شده و همچنان قابل بازیابی است.</value></data>
+  <data name="NvidiaApplyConfirm" xml:space="preserve"><value>این تنظیمات سراسری درایور تغییر کنند؟ ابتدا مقادیر فعلی ذخیره می‌شوند.</value></data>
+  <data name="NvidiaRestoreConfirm" xml:space="preserve"><value>مقدار پیش از تغییر توسط TweakHub برگردانده شود؟</value></data>
+  <data name="NvidiaShaderCacheName" xml:space="preserve"><value>اندازه حافظه نهان شیدر</value></data>
+  <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>به درایور اجازه می‌دهد همه شیدرهای کامپایل‌شده را نگه دارد تا بازی‌ها کمتر دوباره کامپایل کنند، کاری که می‌تواند لکنت ایجاد کند. هزینه: فضای دیسک بیشتر.</value></data>
+  <data name="NvidiaPowerModeName" xml:space="preserve"><value>حالت مدیریت توان</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>فرکانس کارت گرافیک را هنگام استفاده برنامه بالا نگه می‌دارد، به‌جای اینکه در بار سبک کاهش دهد. وقتی نرخ فریم همراه فرکانس افت می‌کند می‌تواند کمک کند. هزینه: مصرف، گرما و صدای بیشتر؛ روی باتری از آن بپرهیزید.</value></data>
+  <data name="NvidiaPreRenderedName" xml:space="preserve"><value>بیشینه فریم‌های ازپیش‌رندرشده</value></data>
+  <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>پردازنده فقط یک فریم جلوتر آماده می‌کند تا وقتی کارت گرافیک محدودکننده است تأخیر ورودی کمتر شود. بازی‌های DirectX 12 و Vulkan خودشان تصمیم می‌گیرند. هزینه: ممکن است نرخ فریم کاهش یابد یا نامنظم‌تر شود.</value></data>
+  <data name="NvidiaTextureQualityName" xml:space="preserve"><value>کیفیت فیلتر بافت</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>سریع‌ترین فیلتر بافت را به کار می‌برد. سود اندک است و فقط وقتی کارت گرافیک محدودکننده باشد اهمیت دارد. هزینه: بافت‌هایی که از زاویه دیده می‌شوند ممکن است سوسو بزنند یا کمتر واضح باشند.</value></data>
+  <data name="NvidiaPower0" xml:space="preserve"><value>تطبیقی</value></data>
+  <data name="NvidiaPower1" xml:space="preserve"><value>ترجیح بیشینه کارایی</value></data>
+  <data name="NvidiaPower2" xml:space="preserve"><value>تحت کنترل درایور</value></data>
+  <data name="NvidiaPower3" xml:space="preserve"><value>ترجیح کارایی یکنواخت</value></data>
+  <data name="NvidiaPower4" xml:space="preserve"><value>ترجیح کمینه مصرف</value></data>
+  <data name="NvidiaPower5" xml:space="preserve"><value>توان بهینه</value></data>
+  <data name="NvidiaTextureHighQuality" xml:space="preserve"><value>کیفیت بالا</value></data>
+  <data name="NvidiaTextureQuality" xml:space="preserve"><value>کیفیت</value></data>
+  <data name="NvidiaTexturePerformance" xml:space="preserve"><value>کارایی</value></data>
+  <data name="NvidiaTextureHighPerformance" xml:space="preserve"><value>کارایی بالا</value></data>
   <data name="TabTools" xml:space="preserve">
     <value>ابزارها و منابع</value>
   </data>

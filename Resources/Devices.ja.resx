@@ -30,6 +30,42 @@
   <data name="TabChecks" xml:space="preserve">
     <value>調整チェック</value>
   </data>
+  <data name="NvidiaTitle" xml:space="preserve"><value>NVIDIA ドライバーの設定</value></data>
+  <data name="NvidiaDescription" xml:space="preserve"><value>NVIDIA コントロール パネルにあるものと同じ、NVIDIA ドライバーのグローバル設定の一部です。必要なものだけを選んでください。独自の設定がないすべてのプログラムに、次回の起動時から適用されます。効果はゲームによって異なり、保証されません。</value></data>
+  <data name="NvidiaApplySelected" xml:space="preserve"><value>選択項目を適用</value></data>
+  <data name="NvidiaSelectFirst" xml:space="preserve"><value>まず 1 つ以上の設定を選択してください。</value></data>
+  <data name="NvidiaNow" xml:space="preserve"><value>現在: {0}</value></data>
+  <data name="NvidiaSuggested" xml:space="preserve"><value>推奨: {0}</value></data>
+  <data name="NvidiaAlreadySet" xml:space="preserve"><value>すでに推奨値に設定されています。</value></data>
+  <data name="NvidiaDriverDefault" xml:space="preserve"><value>{0} (ドライバーの既定)</value></data>
+  <data name="NvidiaDriverDecides" xml:space="preserve"><value>ドライバーが決定</value></data>
+  <data name="NvidiaApplicationDecides" xml:space="preserve"><value>アプリケーションが決定</value></data>
+  <data name="NvidiaUnlimited" xml:space="preserve"><value>無制限</value></data>
+  <data name="NvidiaUnsupported" xml:space="preserve"><value>このドライバー バージョンでは使用できません。</value></data>
+  <data name="NvidiaUnavailable" xml:space="preserve"><value>使用できません: NVIDIA ドライバーがインストールされていないか、応答していません。</value></data>
+  <data name="NvidiaNeedsAdministrator" xml:space="preserve"><value>この変更には NVIDIA ドライバーが管理者権限を必要とします。TweakHub を管理者として起動して、もう一度お試しください。</value></data>
+  <data name="NvidiaError" xml:space="preserve"><value>NVIDIA ドライバーがエラーを返しました ({0})。</value></data>
+  <data name="NvidiaVerifyFailed" xml:space="preserve"><value>ドライバーが新しい値を保持しませんでした。以前の値は保存されており、引き続き復元できます。</value></data>
+  <data name="NvidiaApplyConfirm" xml:space="preserve"><value>これらのドライバーのグローバル設定を変更しますか？先に現在の値が保存されます。</value></data>
+  <data name="NvidiaRestoreConfirm" xml:space="preserve"><value>TweakHub が変更する前の値に戻しますか？</value></data>
+  <data name="NvidiaShaderCacheName" xml:space="preserve"><value>シェーダー キャッシュ サイズ</value></data>
+  <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>コンパイル済みのシェーダーをすべてドライバーが保持できるようにし、カクつきの原因になる再コンパイルをゲームで減らします。代償: ディスク使用量が増えます。</value></data>
+  <data name="NvidiaPowerModeName" xml:space="preserve"><value>電源管理モード</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>軽い負荷でクロックを下げず、プログラムが使用している間はグラフィックス カードを高クロックに保ちます。クロック低下でフレームレートが落ちる場合に役立ちます。代償: 消費電力、発熱、騒音が増えます。バッテリー使用時は避けてください。</value></data>
+  <data name="NvidiaPreRenderedName" xml:space="preserve"><value>レンダリング前最大フレーム数</value></data>
+  <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>プロセッサが先に準備するフレームを 1 つだけにし、グラフィックス カードが限界の場合の入力遅延を減らします。DirectX 12 と Vulkan のゲームは自身で決定します。代償: フレームレートが下がるか、不安定になることがあります。</value></data>
+  <data name="NvidiaTextureQualityName" xml:space="preserve"><value>テクスチャ フィルタリング - クオリティ</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>最も高速なテクスチャ フィルタリングを使います。効果は小さく、グラフィックス カードが限界の場合のみ意味があります。代償: 斜めから見たテクスチャがちらついたり、鮮明さが落ちたりすることがあります。</value></data>
+  <data name="NvidiaPower0" xml:space="preserve"><value>適応</value></data>
+  <data name="NvidiaPower1" xml:space="preserve"><value>パフォーマンス最大化を優先</value></data>
+  <data name="NvidiaPower2" xml:space="preserve"><value>ドライバー制御</value></data>
+  <data name="NvidiaPower3" xml:space="preserve"><value>安定したパフォーマンスを優先</value></data>
+  <data name="NvidiaPower4" xml:space="preserve"><value>最小電力を優先</value></data>
+  <data name="NvidiaPower5" xml:space="preserve"><value>最適電力</value></data>
+  <data name="NvidiaTextureHighQuality" xml:space="preserve"><value>ハイ クオリティ</value></data>
+  <data name="NvidiaTextureQuality" xml:space="preserve"><value>クオリティ</value></data>
+  <data name="NvidiaTexturePerformance" xml:space="preserve"><value>パフォーマンス</value></data>
+  <data name="NvidiaTextureHighPerformance" xml:space="preserve"><value>ハイ パフォーマンス</value></data>
   <data name="TabTools" xml:space="preserve">
     <value>ツールとリソース</value>
   </data>

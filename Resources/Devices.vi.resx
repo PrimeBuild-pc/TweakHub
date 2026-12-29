@@ -30,6 +30,42 @@
   <data name="TabChecks" xml:space="preserve">
     <value>Kiểm tra tinh chỉnh</value>
   </data>
+  <data name="NvidiaTitle" xml:space="preserve"><value>Cài đặt trình điều khiển NVIDIA</value></data>
+  <data name="NvidiaDescription" xml:space="preserve"><value>Một vài cài đặt chung của trình điều khiển NVIDIA, giống như trong Bảng điều khiển NVIDIA. Chỉ chọn mục bạn cần: chúng áp dụng cho mọi chương trình không có cài đặt riêng, từ lần khởi chạy tiếp theo. Lợi ích tùy trò chơi và không được bảo đảm.</value></data>
+  <data name="NvidiaApplySelected" xml:space="preserve"><value>Áp dụng mục đã chọn</value></data>
+  <data name="NvidiaSelectFirst" xml:space="preserve"><value>Trước tiên hãy chọn ít nhất một cài đặt.</value></data>
+  <data name="NvidiaNow" xml:space="preserve"><value>Hiện tại: {0}</value></data>
+  <data name="NvidiaSuggested" xml:space="preserve"><value>Đề xuất: {0}</value></data>
+  <data name="NvidiaAlreadySet" xml:space="preserve"><value>Đã đặt đúng giá trị đề xuất.</value></data>
+  <data name="NvidiaDriverDefault" xml:space="preserve"><value>{0} (mặc định của trình điều khiển)</value></data>
+  <data name="NvidiaDriverDecides" xml:space="preserve"><value>trình điều khiển quyết định</value></data>
+  <data name="NvidiaApplicationDecides" xml:space="preserve"><value>ứng dụng quyết định</value></data>
+  <data name="NvidiaUnlimited" xml:space="preserve"><value>không giới hạn</value></data>
+  <data name="NvidiaUnsupported" xml:space="preserve"><value>Không có trong phiên bản trình điều khiển này.</value></data>
+  <data name="NvidiaUnavailable" xml:space="preserve"><value>Không khả dụng: trình điều khiển NVIDIA chưa được cài đặt hoặc không phản hồi.</value></data>
+  <data name="NvidiaNeedsAdministrator" xml:space="preserve"><value>Trình điều khiển NVIDIA yêu cầu quyền quản trị viên cho thay đổi này. Hãy chạy TweakHub với quyền quản trị viên rồi thử lại.</value></data>
+  <data name="NvidiaError" xml:space="preserve"><value>Trình điều khiển NVIDIA trả về lỗi ({0}).</value></data>
+  <data name="NvidiaVerifyFailed" xml:space="preserve"><value>Trình điều khiển không giữ giá trị mới. Giá trị trước đó đã được lưu và vẫn có thể khôi phục.</value></data>
+  <data name="NvidiaApplyConfirm" xml:space="preserve"><value>Thay đổi các cài đặt chung này của trình điều khiển? Giá trị hiện tại được lưu trước.</value></data>
+  <data name="NvidiaRestoreConfirm" xml:space="preserve"><value>Đưa lại giá trị trước khi TweakHub thay đổi?</value></data>
+  <data name="NvidiaShaderCacheName" xml:space="preserve"><value>Kích thước bộ đệm shader</value></data>
+  <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>Cho phép trình điều khiển giữ mọi shader đã biên dịch, nhờ đó trò chơi ít phải biên dịch lại, vốn có thể gây giật. Đổi lại: tốn thêm dung lượng đĩa.</value></data>
+  <data name="NvidiaPowerModeName" xml:space="preserve"><value>Chế độ quản lý nguồn điện</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Giữ xung nhịp card đồ họa ở mức cao khi một chương trình đang dùng, thay vì hạ xuống khi tải nhẹ. Có thể giúp khi tốc độ khung hình giảm theo xung nhịp. Đổi lại: tốn điện, nóng và ồn hơn; tránh dùng khi chạy pin.</value></data>
+  <data name="NvidiaPreRenderedName" xml:space="preserve"><value>Số khung hình kết xuất trước tối đa</value></data>
+  <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>Bộ xử lý chỉ chuẩn bị trước một khung hình, giảm độ trễ điều khiển khi card đồ họa là giới hạn. Trò chơi DirectX 12 và Vulkan tự quyết định. Đổi lại: tốc độ khung hình có thể giảm hoặc kém đều hơn.</value></data>
+  <data name="NvidiaTextureQualityName" xml:space="preserve"><value>Chất lượng lọc kết cấu</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>Dùng kiểu lọc kết cấu nhanh nhất. Lợi ích nhỏ và chỉ đáng kể khi card đồ họa là giới hạn. Đổi lại: kết cấu nhìn nghiêng có thể nhấp nháy hoặc kém sắc nét.</value></data>
+  <data name="NvidiaPower0" xml:space="preserve"><value>Thích ứng</value></data>
+  <data name="NvidiaPower1" xml:space="preserve"><value>Ưu tiên hiệu năng tối đa</value></data>
+  <data name="NvidiaPower2" xml:space="preserve"><value>Do trình điều khiển kiểm soát</value></data>
+  <data name="NvidiaPower3" xml:space="preserve"><value>Ưu tiên hiệu năng ổn định</value></data>
+  <data name="NvidiaPower4" xml:space="preserve"><value>Ưu tiên tiêu thụ điện tối thiểu</value></data>
+  <data name="NvidiaPower5" xml:space="preserve"><value>Nguồn điện tối ưu</value></data>
+  <data name="NvidiaTextureHighQuality" xml:space="preserve"><value>Chất lượng cao</value></data>
+  <data name="NvidiaTextureQuality" xml:space="preserve"><value>Chất lượng</value></data>
+  <data name="NvidiaTexturePerformance" xml:space="preserve"><value>Hiệu năng</value></data>
+  <data name="NvidiaTextureHighPerformance" xml:space="preserve"><value>Hiệu năng cao</value></data>
   <data name="TabTools" xml:space="preserve">
     <value>Công cụ và tài nguyên</value>
   </data>
