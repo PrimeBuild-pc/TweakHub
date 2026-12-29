@@ -272,6 +272,7 @@ public class ShortcutServiceTests
     [TestCase("Battle Beaver controller overclocking", "https://battlebeavercustoms.com/pages/overclocking", "Latency & Input")]
     [TestCase("PowerPlanSettingsEditor", "https://github.com/zoicware/PowerPlanSettingsEditor", "Latency & Input")]
     [TestCase("Advanced Power Options guide", "https://github.com/IRedDragonICY/Advanced-Power-Option-Windows", "Latency & Input")]
+    [TestCase("HP Charge Limit", "https://github.com/kralonur/hp-charge-limit-rs/releases/latest", "Firmware & Power")]
     [TestCase("RepairBadTweaks", "https://github.com/zoicware/RepairBadTweaks", "Latency & Input")]
     [TestCase("Follow the White Rabbit", "https://start.me/p/aNrBJX/follow-the-white-rabbit", "OSINT & Security")]
     [TestCase("Triage", "https://tria.ge/", "OSINT & Security")]
