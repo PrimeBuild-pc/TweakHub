@@ -1261,6 +1261,9 @@ namespace TweakHub.Services
                 else failed++;
             }
 
+            var battery = await BatterySaverService.Instance.RestoreAllAsync();
+            restored += battery.Restored;
+            failed += battery.Failed;
             // The per-program exceptions lower security too, and belong to no tweak in the list.
             foreach (var program in SecurityTweaks.CfgPrograms())
                 if (await SecurityTweaks.RestoreCfgAsync(program) is null) restored++; else failed++;
@@ -1486,7 +1489,8 @@ namespace TweakHub.Services
         }
 
         public void RefreshBackupState() => HasAppliedTweaksThisSession =
-            RegistryService.Instance.BackupCount > 0 || PowerService.Instance.HasAnyBackup || HibernationService.Instance.HasBackup || WindowsUpdatePresetService.Instance.HasBackup;
+            RegistryService.Instance.BackupCount > 0 || PowerService.Instance.HasAnyBackup || HibernationService.Instance.HasBackup || WindowsUpdatePresetService.Instance.HasBackup
+            || BatterySaverService.Instance.HasAnyBackup;
 
         protected virtual void OnPropertyChanged([CallerMemberName] string? propertyName = null)
         {

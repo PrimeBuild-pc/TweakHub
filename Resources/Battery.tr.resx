@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Pil</value></data>
+  <data name="Description" xml:space="preserve"><value>Pil sağlığı, şarj sınırı ve yalnızca dizüstü pille çalışırken uygulanan tasarruflar.</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Kullanılamıyor</value></data>
+  <data name="Reading" xml:space="preserve"><value>Okunuyor…</value></data>
+  <data name="Apply" xml:space="preserve"><value>Uygula</value></data>
+  <data name="RestoreOriginal" xml:space="preserve"><value>Özgün ayara dön</value></data>
+  <data name="UnitWh" xml:space="preserve"><value>{0:0.0} Wh</value></data>
+  <data name="UnitWatts" xml:space="preserve"><value>{0:0.0} W</value></data>
+  <data name="UnitPercent" xml:space="preserve"><value>%{0:0}</value></data>
+  <data name="UnitPercentAxis" xml:space="preserve"><value>%{0:0}</value></data>
+  <data name="UnitPercentHour" xml:space="preserve"><value>Saatte %{0:0.0}</value></data>
+  <data name="UnitHours" xml:space="preserve"><value>{0} sa {1:00} dk</value></data>
+  <data name="UnitHoursAxis" xml:space="preserve"><value>{0:0} sa</value></data>
+  <data name="Health" xml:space="preserve"><value>Pil sağlığı</value></data>
+  <data name="CapacityOf" xml:space="preserve"><value>Özgün {1:0.0} Wh kapasiteden {0:0.0} Wh kaldı</value></data>
+  <data name="Cycles" xml:space="preserve"><value>Şarj döngüsü</value></data>
+  <data name="Runtime" xml:space="preserve"><value>Tam şarjla çalışma süresi</value></data>
+  <data name="RuntimeNew" xml:space="preserve"><value>Yeni pille çalışma süresi</value></data>
+  <data name="Consumption" xml:space="preserve"><value>Ortalama tüketim</value></data>
+  <data name="StandbyLoss" xml:space="preserve"><value>Uykudaki kayıp</value></data>
+  <data name="NearlyFull" xml:space="preserve"><value>%95 veya üzerinde geçen süre</value></data>
+  <data name="DeepDischarges" xml:space="preserve"><value>%10’un altına düşüşler</value></data>
+  <data name="Projection" xml:space="preserve"><value>%80 sağlığa ulaşması beklenen tarih</value></data>
+  <data name="ProjectionReached" xml:space="preserve"><value>Zaten %80’in altında</value></data>
+  <data name="ProjectionUnknown" xml:space="preserve"><value>Daha fazla geçmiş gerekli</value></data>
+  <data name="LiveCharging" xml:space="preserve"><value>Şu an %{0}, {1:0.0} W ile şarj oluyor</value></data>
+  <data name="LiveDischarging" xml:space="preserve"><value>Şu an %{0}, {1:0.0} W tüketiyor</value></data>
+  <data name="LivePluggedIn" xml:space="preserve"><value>Şu an %{0}, takılı ama şarj olmuyor</value></data>
+  <data name="LiveOnBattery" xml:space="preserve"><value>Şu an %{0}, pille çalışıyor</value></data>
+  <data name="CreateReport" xml:space="preserve"><value>PDF raporu oluştur</value></data>
+  <data name="CreatingReport" xml:space="preserve"><value>Rapor oluşturuluyor…</value></data>
+  <data name="ReportSaved" xml:space="preserve"><value>Rapor kaydedildi: {0}</value></data>
+  <data name="ReportSavedHtml" xml:space="preserve"><value>Edge de Chrome da PDF’yi oluşturamadı. Rapor, yazdırılabilir bir web sayfası olarak kaydedildi: {0}</value></data>
+  <data name="ReportUnavailable" xml:space="preserve"><value>Windows pil verilerini sağlamadı. Güç hizmetinin çalıştığını denetleyin.</value></data>
+  <data name="PdfFilter" xml:space="preserve"><value>PDF belgesi (*.pdf)|*.pdf</value></data>
+  <data name="TurnOnHibernation" xml:space="preserve"><value>Hazırda bekletmeyi aç</value></data>
+  <data name="HibernationConfirm" xml:space="preserve"><value>Windows, sistem sürücüsünde hiberfil.sys dosyasını oluşturur; boyutu genellikle yüklü belleğin yaklaşık %40’ıdır. Yönetici onayı gerekir.</value></data>
+  <data name="LimitTitle" xml:space="preserve"><value>Şarj sınırı</value></data>
+  <data name="LimitDescription" xml:space="preserve"><value>Şarjı %100’den önce durdurur ve pilin yaşlanmasını yavaşlatır. TweakHub kapalıyken de çalışır.</value></data>
+  <data name="LimitCurrent" xml:space="preserve"><value>Geçerli mod: {0}</value></data>
+  <data name="LimitCurrentUnknown" xml:space="preserve"><value>Üretici yazılımı geçerli modu bildirmiyor. Ayarlamak için bir mod seçin.</value></data>
+  <data name="LimitNeedsAdministrator" xml:space="preserve"><value>Bu dizüstünde şarj sınırını okumak için yönetici onayı gerekir.</value></data>
+  <data name="LimitPassword" xml:space="preserve"><value>BIOS bir yönetici parolasıyla korunuyor. Şarj sınırını BIOS’tan değiştirin veya bu bilgisayarı yöneten kişiye danışın.</value></data>
+  <data name="LimitUnsupported" xml:space="preserve"><value>TweakHub bu modelde şarj sınırı ayarlayamıyor. Üreticinin uygulamasına veya BIOS’a bakın ya da aşağıdaki hatırlatıcıyı kullanın.</value></data>
+  <data name="LimitNotConfirmed" xml:space="preserve"><value>Üretici yazılımı isteği kabul etti ancak hâlâ önceki modu bildiriyor. Bilgisayarı yeniden başlatıp tekrar denetleyin.</value></data>
+  <data name="LimitConfirm" xml:space="preserve"><value>TweakHub şarj sınırını şu şekilde değiştirecek: {0}. Özgün mod kaydedilir ve geri yüklenebilir. Yönetici onayı gerekir.</value></data>
+  <data name="CheckAsAdministrator" xml:space="preserve"><value>Yönetici olarak denetle</value></data>
+  <data name="ModeWindow" xml:space="preserve"><value>%{0} ile %{1} arasında şarj et</value></data>
+  <data name="ModeStop" xml:space="preserve"><value>%{0} düzeyinde durdur</value></data>
+  <data name="ModeAdaptive" xml:space="preserve"><value>Otomatik, üretici yönetir</value></data>
+  <data name="ModeConservation" xml:space="preserve"><value>Koruma modu (modele göre yaklaşık %60 veya %80’de durur)</value></data>
+  <data name="ModeFull" xml:space="preserve"><value>%100’e kadar şarj et</value></data>
+  <data name="ReminderTitle" xml:space="preserve"><value>Şarj hatırlatıcısı</value></data>
+  <data name="ReminderDescription" xml:space="preserve"><value>Her dizüstünde şarj aletini ne zaman takıp çıkaracağınızı bir bildirim söyler. Windows zamanlanmış görevi olarak çalışır; TweakHub kapatılsa veya kaldırılsa da çalışmaya devam eder.</value></data>
+  <data name="ReminderLow" xml:space="preserve"><value>Tak</value></data>
+  <data name="ReminderHigh" xml:space="preserve"><value>Çıkar</value></data>
+  <data name="CardPlugIn" xml:space="preserve"><value>Şarj aletini takın</value></data>
+  <data name="CardPlugInText" xml:space="preserve"><value>Şimdi şarj etmek, pili tamamen bitirmekten daha az yıpratır.</value></data>
+  <data name="CardUnplug" xml:space="preserve"><value>Şarj aletini çıkarın</value></data>
+  <data name="CardUnplugText" xml:space="preserve"><value>%100 yerine burada durmak pilin ömrünü uzatır.</value></data>
+  <data name="SaversTitle" xml:space="preserve"><value>Pilde tasarruf</value></data>
+  <data name="SaversDescription" xml:space="preserve"><value>Etkin güç planını yalnızca pil kullanımı için değiştirir; prize takılıyken hiçbir şey değişmez. Bir anahtarı kapatmak önceki değeri geri getirir.</value></data>
+  <data name="AlreadySet" xml:space="preserve"><value>Bu bilgisayarda zaten böyle ayarlı.</value></data>
+  <data name="NeedsHibernation" xml:space="preserve"><value>Bu bilgisayarda kapalı olan hazırda bekletmeyi gerektirir.</value></data>
+  <data name="Saver_cpu_boost" xml:space="preserve"><value>İşlemci hızlandırmasını kapat</value></data>
+  <data name="Saver_cpu_boost_Text" xml:space="preserve"><value>İşlemci temel frekansında kalır: daha az ısı ve gürültü, daha uzun süre. Ağır programlar daha yavaş çalışır.</value></data>
+  <data name="Saver_cooling" xml:space="preserve"><value>Fanı hızlandırmadan önce işlemciyi yavaşlat</value></data>
+  <data name="Saver_cooling_Text" xml:space="preserve"><value>Pasif soğutma kullanır. Fan daha sessizdir, uzun yüklerde performans düşer.</value></data>
+  <data name="Saver_energy_saver" xml:space="preserve"><value>Enerji tasarrufunu %50’de aç</value></data>
+  <data name="Saver_energy_saver_Text" xml:space="preserve"><value>Windows normalde pil neredeyse bitene kadar bekler. Enerji tasarrufu ekranı karartır ve arka plan etkinliğini sınırlar.</value></data>
+  <data name="Saver_pcie" xml:space="preserve"><value>En yüksek PCI Express tasarrufu</value></data>
+  <data name="Saver_pcie_Text" xml:space="preserve"><value>SSD, Wi-Fi ve ekran kartı bağlantılarının boştayken daha derin uyumasını sağlar.</value></data>
+  <data name="Saver_wifi" xml:space="preserve"><value>Wi-Fi güç tasarrufu</value></data>
+  <data name="Saver_wifi_Text" xml:space="preserve"><value>Kablosuz kart iletimler arasında dinlenir. Gecikme biraz artabilir.</value></data>
+  <data name="Saver_usb" xml:space="preserve"><value>USB seçmeli askıya alma</value></data>
+  <data name="Saver_usb_Text" xml:space="preserve"><value>Boştaki USB aygıtlarını kapatır. Bazı eski fare veya bağdaştırıcıların uyanması biraz sürer.</value></data>
+  <data name="Saver_standby_network" xml:space="preserve"><value>Uykuda ağ bağlantısını kes</value></data>
+  <data name="Saver_standby_network_Text" xml:space="preserve"><value>Bilgisayar uyurken posta ve güncelleme indirmeyi bırakır; çantada pil bitmesinin yaygın nedeni budur.</value></data>
+  <data name="Saver_wake_timers" xml:space="preserve"><value>Uyandırma zamanlayıcılarını engelle</value></data>
+  <data name="Saver_wake_timers_Text" xml:space="preserve"><value>Zamanlanmış görevler ve güncellemeler pille çalışan dizüstünü uyandıramaz.</value></data>
+  <data name="Saver_hibernate_after" xml:space="preserve"><value>2 saat uykudan sonra hazırda beklet</value></data>
+  <data name="Saver_hibernate_after_Text" xml:space="preserve"><value>Oturumu diske kaydedip bilgisayarı kapatır; böylece bir gecelik uyku pili bitirmez.</value></data>
+  <data name="Saver_lid" xml:space="preserve"><value>Kapak kapanınca hazırda beklet</value></data>
+  <data name="Saver_lid_Text" xml:space="preserve"><value>Kapak kapalıyken sıfır tüketim. Devam etmek uykudan dönmeye göre birkaç saniye uzun sürer.</value></data>
+  <data name="FindingHealthy" xml:space="preserve"><value>Pil iyi durumda</value></data>
+  <data name="FindingHealthyText" xml:space="preserve"><value>Özgün kapasitesinin %{0:0} kadarını koruyor.</value></data>
+  <data name="FindingWorn" xml:space="preserve"><value>Pil yıpranmış</value></data>
+  <data name="FindingWornText" xml:space="preserve"><value>Özgün kapasitesinin %{0:0} kadarını koruyor. %80’in altında kısalan süre fark edilir; size yetmiyorsa değişimi planlayın.</value></data>
+  <data name="FindingReplace" xml:space="preserve"><value>Pil değiştirilmeli</value></data>
+  <data name="FindingReplaceText" xml:space="preserve"><value>Özgün kapasitesinin yalnızca %{0:0} kadarını koruyor. Bilgisayar aniden kapanabilir. Kasa veya dokunmatik yüzey şişmişse pili kullanmayı bırakıp kontrol ettirin.</value></data>
+  <data name="FindingWearsFast" xml:space="preserve"><value>Kapasite beklenenden hızlı düşüyor</value></data>
+  <data name="FindingWearsFastText" xml:space="preserve"><value>Pil {1} döngüde kapasitesinin %{0:0} kadarını kaybetti. Genelde nedeni ısı ve uzun süre %100’de kalmaktır, ancak ölçüm de yanılabilir: bir kez tam boşaltıp doldurmak bunu düzeltir. Garanti sürüyorsa bu raporu saklayın.</value></data>
+  <data name="FindingNearlyFull" xml:space="preserve"><value>Pil neredeyse hep dolu</value></data>
+  <data name="FindingNearlyFullText" xml:space="preserve"><value>Son günlerin %{0:0} kadarını %95 veya üzerinde geçirdi; en hızlı bu düzeyde yaşlanır. Şarj sınırını %80 yapın.</value></data>
+  <data name="FindingDeepDischarge" xml:space="preserve"><value>Pil sık sık çok azalıyor</value></data>
+  <data name="FindingDeepDischargeText" xml:space="preserve"><value>Son günlerde {0} kez %10’un altına düştü. %30 civarında şarj etmek pili daha az yorar.</value></data>
+  <data name="FindingStandbyDrain" xml:space="preserve"><value>Uykuda yüksek tüketim</value></data>
+  <data name="FindingStandbyDrainText" xml:space="preserve"><value>Bilgisayar uyurken saatte %{0:0.0}, bir gecede yaklaşık %{1:0} kaybediyor. Uykuda ağ bağlantısını kesin veya hazırda bekletmeyi kullanın.</value></data>
+  <data name="FindingHibernationOff" xml:space="preserve"><value>Hazırda bekletme kapalı</value></data>
+  <data name="FindingHibernationOffText" xml:space="preserve"><value>Uykuda bilgisayar pil bitene kadar güç harcar ve kaydedilmemiş işler kaybolur. Hazırda bekletme açıkken Windows oturumu kaydedip kapanır.</value></data>
+  <data name="FindingThrottlingOff" xml:space="preserve"><value>Güç kısıtlama devre dışı</value></data>
+  <data name="FindingThrottlingOffText" xml:space="preserve"><value>Arka plan programları pilde de tam hızda çalışır. Bu, masaüstü bilgisayarlara yönelik bir ayardır: {1} bölümünde “{0}” öğesini kapatın.</value></data>
+  <data name="FindingHighMinimumCpu" xml:space="preserve"><value>İşlemci pilde hiç yavaşlamıyor</value></data>
+  <data name="FindingHighMinimumCpuText" xml:space="preserve"><value>Pildeki en düşük işlemci durumu %50 veya üzeri. {0} bölümünde %5 yapın.</value></data>
+  <data name="FindingUsbSuspendOff" xml:space="preserve"><value>USB aygıtları pilde hiç dinlenmiyor</value></data>
+  <data name="FindingUsbSuspendOffText" xml:space="preserve"><value>USB seçmeli askıya alma pilde kapalı. Pilde tasarruf altında açın.</value></data>
+  <data name="ReportTitle" xml:space="preserve"><value>Pil raporu</value></data>
+  <data name="FindingsTitle" xml:space="preserve"><value>Değerlendirme ve öneriler</value></data>
+  <data name="ChartHealth" xml:space="preserve"><value>Zaman içinde kapasite</value></data>
+  <data name="ChartHealthNote" xml:space="preserve"><value>Tam şarj kapasitesinin özgün kapasiteye oranı. %80’in altındaki pil yıpranmış sayılır.</value></data>
+  <data name="ChartWornLine" xml:space="preserve"><value>Yıpranmış %{0}</value></data>
+  <data name="ChartRuntime" xml:space="preserve"><value>Tam şarjla çalışma süresi</value></data>
+  <data name="ChartRuntimeNote" xml:space="preserve"><value>Pille kullanımda ölçülen tüketime göre her dönem için tahmini saatler.</value></data>
+  <data name="ChartLevel" xml:space="preserve"><value>Son günlerdeki şarj düzeyi</value></data>
+  <data name="ChartLevelNote" xml:space="preserve"><value>Lityum piller en uzun %30 ile %80 arasında kaldıklarında dayanır.</value></data>
+  <data name="BatteryDetails" xml:space="preserve"><value>Pil ayrıntıları</value></data>
+  <data name="HistoryDetails" xml:space="preserve"><value>Geçmiş</value></data>
+  <data name="ColumnBattery" xml:space="preserve"><value>Pil</value></data>
+  <data name="ColumnChemistry" xml:space="preserve"><value>Kimya</value></data>
+  <data name="ColumnDesign" xml:space="preserve"><value>Özgün kapasite</value></data>
+  <data name="ColumnFull" xml:space="preserve"><value>Şimdiki tam şarj</value></data>
+  <data name="ColumnPeriod" xml:space="preserve"><value>Dönem</value></data>
+  <data name="ColumnOnBattery" xml:space="preserve"><value>Pille kullanım</value></data>
+  <data name="ColumnPluggedIn" xml:space="preserve"><value>Prize takılı</value></data>
+  <data name="ReportFooter" xml:space="preserve"><value>TweakHub tarafından Windows pil verilerinden oluşturuldu. Kapasiteyi pilin kendi elektroniği tahmin eder; birkaç puan değişebilir.</value></data>
+  <data name="ModeHpHealth" xml:space="preserve"><value>HP pil sağlığı modu (yaklaşık %80, her modelde uygulanmaz)</value></data>
+  <data name="LimitHpNote" xml:space="preserve"><value>Bir Windows görevi şarjı sınırda duraklatır ve daha düşük düzeyde sürdürür; TweakHub olmadan da çalışır. Sınıra ulaşılana kadar bilgisayar uyanık kalır; ekran kapanabilir. Bundan önce kapağı kapatırsanız veya Uyku’yu seçerseniz şarj mevcut düzeyde duraklar ve bilgisayar uyandığında devam eder. Bilgisayar kapalıyken veya şarj aletini bilgisayar uykudayken bağlarsanız sınır geçerli olmayabilir.</value></data>
+</root>

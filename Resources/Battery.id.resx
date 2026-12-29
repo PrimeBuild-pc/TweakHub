@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Baterai</value></data>
+  <data name="Description" xml:space="preserve"><value>Kesehatan baterai, batas pengisian, dan penghematan yang hanya berlaku saat laptop memakai baterai.</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Tidak tersedia</value></data>
+  <data name="Reading" xml:space="preserve"><value>Membaca…</value></data>
+  <data name="Apply" xml:space="preserve"><value>Terapkan</value></data>
+  <data name="RestoreOriginal" xml:space="preserve"><value>Pulihkan asli</value></data>
+  <data name="UnitWh" xml:space="preserve"><value>{0:0.0} Wh</value></data>
+  <data name="UnitWatts" xml:space="preserve"><value>{0:0.0} W</value></data>
+  <data name="UnitPercent" xml:space="preserve"><value>{0:0}%</value></data>
+  <data name="UnitPercentAxis" xml:space="preserve"><value>{0:0}%</value></data>
+  <data name="UnitPercentHour" xml:space="preserve"><value>{0:0.0}% per jam</value></data>
+  <data name="UnitHours" xml:space="preserve"><value>{0} jam {1:00} mnt</value></data>
+  <data name="UnitHoursAxis" xml:space="preserve"><value>{0:0} jam</value></data>
+  <data name="Health" xml:space="preserve"><value>Kesehatan baterai</value></data>
+  <data name="CapacityOf" xml:space="preserve"><value>Tersisa {0:0.0} Wh dari {1:0.0} Wh semula</value></data>
+  <data name="Cycles" xml:space="preserve"><value>Siklus pengisian</value></data>
+  <data name="Runtime" xml:space="preserve"><value>Daya tahan dari pengisian penuh</value></data>
+  <data name="RuntimeNew" xml:space="preserve"><value>Daya tahan dengan baterai baru</value></data>
+  <data name="Consumption" xml:space="preserve"><value>Konsumsi rata-rata</value></data>
+  <data name="StandbyLoss" xml:space="preserve"><value>Berkurang saat tidur</value></data>
+  <data name="NearlyFull" xml:space="preserve"><value>Waktu pada 95% atau lebih</value></data>
+  <data name="DeepDischarges" xml:space="preserve"><value>Turun di bawah 10%</value></data>
+  <data name="Projection" xml:space="preserve"><value>Perkiraan mencapai 80%</value></data>
+  <data name="ProjectionReached" xml:space="preserve"><value>Sudah di bawah 80%</value></data>
+  <data name="ProjectionUnknown" xml:space="preserve"><value>Perlu lebih banyak riwayat</value></data>
+  <data name="LiveCharging" xml:space="preserve"><value>Sekarang {0}%, mengisi pada {1:0.0} W</value></data>
+  <data name="LiveDischarging" xml:space="preserve"><value>Sekarang {0}%, memakai {1:0.0} W</value></data>
+  <data name="LivePluggedIn" xml:space="preserve"><value>Sekarang {0}%, tersambung dan tidak mengisi</value></data>
+  <data name="LiveOnBattery" xml:space="preserve"><value>Sekarang {0}%, memakai baterai</value></data>
+  <data name="CreateReport" xml:space="preserve"><value>Buat laporan PDF</value></data>
+  <data name="CreatingReport" xml:space="preserve"><value>Membuat laporan…</value></data>
+  <data name="ReportSaved" xml:space="preserve"><value>Laporan disimpan: {0}</value></data>
+  <data name="ReportSavedHtml" xml:space="preserve"><value>Edge maupun Chrome tidak dapat membuat PDF. Laporan disimpan sebagai halaman web yang dapat dicetak: {0}</value></data>
+  <data name="ReportUnavailable" xml:space="preserve"><value>Windows tidak memberikan data baterai. Periksa apakah layanan Power berjalan.</value></data>
+  <data name="PdfFilter" xml:space="preserve"><value>Dokumen PDF (*.pdf)|*.pdf</value></data>
+  <data name="TurnOnHibernation" xml:space="preserve"><value>Aktifkan hibernasi</value></data>
+  <data name="HibernationConfirm" xml:space="preserve"><value>Windows membuat berkas hiberfil.sys di drive sistem, biasanya sekitar 40% dari memori terpasang. Persetujuan administrator diperlukan.</value></data>
+  <data name="LimitTitle" xml:space="preserve"><value>Batas pengisian</value></data>
+  <data name="LimitDescription" xml:space="preserve"><value>Menghentikan pengisian sebelum 100% sehingga penuaan baterai melambat. Tetap berfungsi saat TweakHub ditutup.</value></data>
+  <data name="LimitCurrent" xml:space="preserve"><value>Mode saat ini: {0}</value></data>
+  <data name="LimitCurrentUnknown" xml:space="preserve"><value>Firmware tidak melaporkan mode saat ini. Pilih salah satu untuk mengaturnya.</value></data>
+  <data name="LimitNeedsAdministrator" xml:space="preserve"><value>Membaca batas pengisian di laptop ini memerlukan persetujuan administrator.</value></data>
+  <data name="LimitPassword" xml:space="preserve"><value>BIOS dilindungi kata sandi administrator. Ubah batas pengisian di BIOS, atau tanyakan kepada pengelola PC ini.</value></data>
+  <data name="LimitUnsupported" xml:space="preserve"><value>TweakHub tidak dapat mengatur batas pengisian pada model ini. Cari di aplikasi pabrikan atau di BIOS, atau gunakan pengingat di bawah.</value></data>
+  <data name="LimitNotConfirmed" xml:space="preserve"><value>Firmware menerima permintaan tetapi masih melaporkan mode sebelumnya. Mulai ulang PC dan periksa lagi.</value></data>
+  <data name="LimitConfirm" xml:space="preserve"><value>TweakHub akan mengubah batas pengisian menjadi: {0}. Mode asli disimpan agar dapat dipulihkan. Diperlukan persetujuan administrator.</value></data>
+  <data name="CheckAsAdministrator" xml:space="preserve"><value>Periksa sebagai administrator</value></data>
+  <data name="ModeWindow" xml:space="preserve"><value>Isi antara {0}% dan {1}%</value></data>
+  <data name="ModeStop" xml:space="preserve"><value>Berhenti di {0}%</value></data>
+  <data name="ModeAdaptive" xml:space="preserve"><value>Otomatis, dikelola pabrikan</value></data>
+  <data name="ModeConservation" xml:space="preserve"><value>Mode konservasi (berhenti di sekitar 60% atau 80%, tergantung model)</value></data>
+  <data name="ModeFull" xml:space="preserve"><value>Isi hingga 100%</value></data>
+  <data name="ReminderTitle" xml:space="preserve"><value>Pengingat pengisian</value></data>
+  <data name="ReminderDescription" xml:space="preserve"><value>Notifikasi memberi tahu kapan memasang dan melepas pengisi daya, di laptop apa pun. Ini berjalan sebagai tugas terjadwal Windows, jadi tetap berfungsi saat TweakHub ditutup atau dihapus.</value></data>
+  <data name="ReminderLow" xml:space="preserve"><value>Pasang di</value></data>
+  <data name="ReminderHigh" xml:space="preserve"><value>Lepas di</value></data>
+  <data name="CardPlugIn" xml:space="preserve"><value>Pasang pengisi daya</value></data>
+  <data name="CardPlugInText" xml:space="preserve"><value>Mengisi dari sini lebih ringan bagi baterai daripada membiarkannya habis.</value></data>
+  <data name="CardUnplug" xml:space="preserve"><value>Lepas pengisi daya</value></data>
+  <data name="CardUnplugText" xml:space="preserve"><value>Berhenti di sini, bukan di 100%, membuat baterai lebih awet.</value></data>
+  <data name="SaversTitle" xml:space="preserve"><value>Penghematan saat memakai baterai</value></data>
+  <data name="SaversDescription" xml:space="preserve"><value>Hanya mengubah rencana daya aktif untuk pemakaian baterai; saat tersambung listrik tidak ada yang berubah. Mematikan sakelar mengembalikan nilai sebelumnya.</value></data>
+  <data name="AlreadySet" xml:space="preserve"><value>Sudah diatur begini di PC ini.</value></data>
+  <data name="NeedsHibernation" xml:space="preserve"><value>Memerlukan hibernasi, yang nonaktif di PC ini.</value></data>
+  <data name="Saver_cpu_boost" xml:space="preserve"><value>Matikan boost CPU</value></data>
+  <data name="Saver_cpu_boost_Text" xml:space="preserve"><value>Prosesor tetap pada frekuensi dasar: lebih dingin, lebih senyap, dan lebih tahan lama. Program berat berjalan lebih lambat.</value></data>
+  <data name="Saver_cooling" xml:space="preserve"><value>Perlambat CPU sebelum mempercepat kipas</value></data>
+  <data name="Saver_cooling_Text" xml:space="preserve"><value>Menggunakan pendinginan pasif. Kipas lebih senyap, dengan performa lebih rendah pada beban lama.</value></data>
+  <data name="Saver_energy_saver" xml:space="preserve"><value>Aktifkan penghemat energi di 50%</value></data>
+  <data name="Saver_energy_saver_Text" xml:space="preserve"><value>Biasanya Windows menunggu sampai baterai hampir habis. Penghemat energi meredupkan layar dan membatasi aktivitas latar belakang.</value></data>
+  <data name="Saver_pcie" xml:space="preserve"><value>Penghematan PCI Express maksimum</value></data>
+  <data name="Saver_pcie_Text" xml:space="preserve"><value>Membuat tautan ke SSD, Wi-Fi, dan kartu grafis tidur lebih dalam saat menganggur.</value></data>
+  <data name="Saver_wifi" xml:space="preserve"><value>Hemat daya Wi-Fi</value></data>
+  <data name="Saver_wifi_Text" xml:space="preserve"><value>Kartu nirkabel beristirahat di antara transmisi. Latensi bisa sedikit naik.</value></data>
+  <data name="Saver_usb" xml:space="preserve"><value>Penangguhan selektif USB</value></data>
+  <data name="Saver_usb_Text" xml:space="preserve"><value>Mematikan perangkat USB yang menganggur. Beberapa mouse atau adaptor lama perlu sesaat untuk bangun.</value></data>
+  <data name="Saver_standby_network" xml:space="preserve"><value>Putuskan jaringan saat tidur</value></data>
+  <data name="Saver_standby_network_Text" xml:space="preserve"><value>PC berhenti mengunduh surel dan pembaruan saat tidur, penyebab umum baterai habis di dalam tas.</value></data>
+  <data name="Saver_wake_timers" xml:space="preserve"><value>Blokir pewaktu bangun</value></data>
+  <data name="Saver_wake_timers_Text" xml:space="preserve"><value>Tugas terjadwal dan pembaruan tidak dapat membangunkan laptop saat memakai baterai.</value></data>
+  <data name="Saver_hibernate_after" xml:space="preserve"><value>Hibernasi setelah 2 jam tidur</value></data>
+  <data name="Saver_hibernate_after_Text" xml:space="preserve"><value>Menyimpan sesi ke disk dan mematikan PC, sehingga semalam tidur tidak menghabiskan baterai.</value></data>
+  <data name="Saver_lid" xml:space="preserve"><value>Hibernasi saat layar ditutup</value></data>
+  <data name="Saver_lid_Text" xml:space="preserve"><value>Tanpa konsumsi saat laptop tertutup. Melanjutkan perlu beberapa detik lebih lama daripada dari tidur.</value></data>
+  <data name="FindingHealthy" xml:space="preserve"><value>Baterai dalam kondisi baik</value></data>
+  <data name="FindingHealthyText" xml:space="preserve"><value>Baterai masih menyimpan {0:0}% dari kapasitas asli.</value></data>
+  <data name="FindingWorn" xml:space="preserve"><value>Baterai sudah aus</value></data>
+  <data name="FindingWornText" xml:space="preserve"><value>Baterai menyimpan {0:0}% dari kapasitas asli. Di bawah 80% daya tahan yang lebih pendek mulai terasa; rencanakan penggantian jika tidak cukup.</value></data>
+  <data name="FindingReplace" xml:space="preserve"><value>Baterai perlu diganti</value></data>
+  <data name="FindingReplaceText" xml:space="preserve"><value>Baterai hanya menyimpan {0:0}% dari kapasitas asli. PC bisa mati mendadak. Jika casing atau touchpad menggembung, berhentilah memakai baterai dan periksakan.</value></data>
+  <data name="FindingWearsFast" xml:space="preserve"><value>Kapasitas turun lebih cepat dari perkiraan</value></data>
+  <data name="FindingWearsFastText" xml:space="preserve"><value>Baterai kehilangan {0:0}% kapasitas dalam {1} siklus. Penyebab umumnya panas dan terlalu lama di 100%, tetapi pembacaan juga bisa meleset: satu kali pengosongan dan pengisian penuh akan memperbaikinya. Jika garansi masih berlaku, simpan laporan ini.</value></data>
+  <data name="FindingNearlyFull" xml:space="preserve"><value>Baterai hampir selalu penuh</value></data>
+  <data name="FindingNearlyFullText" xml:space="preserve"><value>Selama {0:0}% dari beberapa hari terakhir baterai berada di 95% atau lebih, tingkat yang paling cepat membuatnya menua. Atur batas pengisian ke 80%.</value></data>
+  <data name="FindingDeepDischarge" xml:space="preserve"><value>Baterai sering sangat rendah</value></data>
+  <data name="FindingDeepDischargeText" xml:space="preserve"><value>Baterai turun di bawah 10% sebanyak {0} kali dalam beberapa hari terakhir. Mengisi ulang di sekitar 30% lebih ringan baginya.</value></data>
+  <data name="FindingStandbyDrain" xml:space="preserve"><value>Konsumsi tinggi saat tidur</value></data>
+  <data name="FindingStandbyDrainText" xml:space="preserve"><value>Baterai berkurang {0:0.0}% per jam saat PC tidur, sekitar {1:0}% dalam semalam. Putuskan jaringan saat tidur atau gunakan hibernasi.</value></data>
+  <data name="FindingHibernationOff" xml:space="preserve"><value>Hibernasi nonaktif</value></data>
+  <data name="FindingHibernationOffText" xml:space="preserve"><value>Saat tidur PC terus memakai daya sampai baterai habis, dan pekerjaan yang belum disimpan hilang. Dengan hibernasi, Windows menyimpan sesi lalu mati.</value></data>
+  <data name="FindingThrottlingOff" xml:space="preserve"><value>Pembatasan daya dinonaktifkan</value></data>
+  <data name="FindingThrottlingOffText" xml:space="preserve"><value>Program latar belakang berjalan dengan kecepatan penuh juga saat memakai baterai. Ini penyesuaian untuk PC desktop: matikan “{0}” di bagian {1}.</value></data>
+  <data name="FindingHighMinimumCpu" xml:space="preserve"><value>CPU tidak pernah melambat saat memakai baterai</value></data>
+  <data name="FindingHighMinimumCpuText" xml:space="preserve"><value>Status prosesor minimum saat memakai baterai adalah 50% atau lebih. Atur ke 5% di bagian {0}.</value></data>
+  <data name="FindingUsbSuspendOff" xml:space="preserve"><value>Perangkat USB tidak pernah beristirahat saat memakai baterai</value></data>
+  <data name="FindingUsbSuspendOffText" xml:space="preserve"><value>Penangguhan selektif USB nonaktif saat memakai baterai. Aktifkan di Penghematan saat memakai baterai.</value></data>
+  <data name="ReportTitle" xml:space="preserve"><value>Laporan baterai</value></data>
+  <data name="FindingsTitle" xml:space="preserve"><value>Penilaian dan saran</value></data>
+  <data name="ChartHealth" xml:space="preserve"><value>Kapasitas dari waktu ke waktu</value></data>
+  <data name="ChartHealthNote" xml:space="preserve"><value>Kapasitas pengisian penuh dibandingkan dengan aslinya. Di bawah 80% baterai dianggap aus.</value></data>
+  <data name="ChartWornLine" xml:space="preserve"><value>Aus {0}%</value></data>
+  <data name="ChartRuntime" xml:space="preserve"><value>Daya tahan dari pengisian penuh</value></data>
+  <data name="ChartRuntimeNote" xml:space="preserve"><value>Perkiraan jam untuk setiap periode, dari konsumsi yang diukur saat memakai baterai.</value></data>
+  <data name="ChartLevel" xml:space="preserve"><value>Tingkat daya beberapa hari terakhir</value></data>
+  <data name="ChartLevelNote" xml:space="preserve"><value>Baterai litium paling awet bila dijaga antara 30% dan 80%.</value></data>
+  <data name="BatteryDetails" xml:space="preserve"><value>Detail baterai</value></data>
+  <data name="HistoryDetails" xml:space="preserve"><value>Riwayat</value></data>
+  <data name="ColumnBattery" xml:space="preserve"><value>Baterai</value></data>
+  <data name="ColumnChemistry" xml:space="preserve"><value>Kimia</value></data>
+  <data name="ColumnDesign" xml:space="preserve"><value>Kapasitas asli</value></data>
+  <data name="ColumnFull" xml:space="preserve"><value>Pengisian penuh saat ini</value></data>
+  <data name="ColumnPeriod" xml:space="preserve"><value>Periode</value></data>
+  <data name="ColumnOnBattery" xml:space="preserve"><value>Dipakai dengan baterai</value></data>
+  <data name="ColumnPluggedIn" xml:space="preserve"><value>Tersambung listrik</value></data>
+  <data name="ReportFooter" xml:space="preserve"><value>Dibuat oleh TweakHub dari data baterai Windows. Kapasitas diperkirakan oleh elektronik baterai dan dapat berbeda beberapa poin.</value></data>
+  <data name="ModeHpHealth" xml:space="preserve"><value>Mode kesehatan HP (sekitar 80%, tidak berlaku di semua model)</value></data>
+  <data name="LimitHpNote" xml:space="preserve"><value>Tugas Windows menjeda pengisian pada batas dan melanjutkannya di bawah batas, bahkan tanpa TweakHub. PC tetap aktif hingga batas tercapai; layar dapat mati. Jika Anda menutup layar laptop atau memilih Tidur sebelum itu, pengisian dijeda pada tingkat saat ini dan dilanjutkan setelah PC aktif kembali. Saat PC mati, atau jika Anda menghubungkan pengisi daya saat PC tidur, batas mungkin tidak berlaku.</value></data>
+</root>

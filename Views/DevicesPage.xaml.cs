@@ -10,6 +10,8 @@ public partial class DevicesPage : Page
         InitializeComponent();
         Loaded += async (_, _) =>
         {
+            // The driver settings make sense only with an NVIDIA graphics card.
+            if (await Task.Run(Services.NvidiaSettingsService.HasNvidiaGpu)) NvidiaTab.Visibility = Visibility.Visible;
             if (!DeviceList.HasScanned) await DeviceList.ScanAsync();
         };
     }
@@ -48,6 +50,10 @@ public partial class DevicesPage : Page
                 var links = new LinkCheckView();
                 tab.Content = links;
                 await links.ScanAsync();
+                break;
+            case nameof(NvidiaTab):
+                // Read again on every visit: the NVIDIA Control Panel can change the same settings.
+                await ((NvidiaSettingsView)(tab.Content ??= new NvidiaSettingsView())).ScanAsync();
                 break;
             case nameof(ChecksTab) when tab.Content is null:
                 var checks = new TweakCheckView();

@@ -30,6 +30,42 @@
   <data name="TabChecks" xml:space="preserve">
     <value>调整检查</value>
   </data>
+  <data name="NvidiaTitle" xml:space="preserve"><value>NVIDIA 驱动程序设置</value></data>
+  <data name="NvidiaDescription" xml:space="preserve"><value>NVIDIA 驱动程序的几项全局设置，与 NVIDIA 控制面板中的相同。仅选择你需要的项目：它们适用于所有没有单独设置的程序，下次启动时生效。收益取决于游戏，无法保证。</value></data>
+  <data name="NvidiaApplySelected" xml:space="preserve"><value>应用所选项</value></data>
+  <data name="NvidiaSelectFirst" xml:space="preserve"><value>请先至少选择一项设置。</value></data>
+  <data name="NvidiaNow" xml:space="preserve"><value>当前：{0}</value></data>
+  <data name="NvidiaSuggested" xml:space="preserve"><value>建议：{0}</value></data>
+  <data name="NvidiaAlreadySet" xml:space="preserve"><value>已设为建议值。</value></data>
+  <data name="NvidiaDriverDefault" xml:space="preserve"><value>{0}（驱动程序默认值）</value></data>
+  <data name="NvidiaDriverDecides" xml:space="preserve"><value>由驱动程序决定</value></data>
+  <data name="NvidiaApplicationDecides" xml:space="preserve"><value>由应用程序决定</value></data>
+  <data name="NvidiaUnlimited" xml:space="preserve"><value>无限制</value></data>
+  <data name="NvidiaUnsupported" xml:space="preserve"><value>此驱动程序版本中不可用。</value></data>
+  <data name="NvidiaUnavailable" xml:space="preserve"><value>不可用：NVIDIA 驱动程序未安装或没有响应。</value></data>
+  <data name="NvidiaNeedsAdministrator" xml:space="preserve"><value>NVIDIA 驱动程序要求管理员权限才能进行此更改。请以管理员身份启动 TweakHub 后重试。</value></data>
+  <data name="NvidiaError" xml:space="preserve"><value>NVIDIA 驱动程序返回了错误（{0}）。</value></data>
+  <data name="NvidiaVerifyFailed" xml:space="preserve"><value>驱动程序未保留新值。之前的值已保存，仍可还原。</value></data>
+  <data name="NvidiaApplyConfirm" xml:space="preserve"><value>要更改这些驱动程序全局设置吗？会先保存当前值。</value></data>
+  <data name="NvidiaRestoreConfirm" xml:space="preserve"><value>要恢复 TweakHub 更改之前的值吗？</value></data>
+  <data name="NvidiaShaderCacheName" xml:space="preserve"><value>着色器缓存大小</value></data>
+  <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>让驱动程序保留所有已编译的着色器，使游戏减少重新编译（这可能导致卡顿）。代价：占用更多磁盘空间。</value></data>
+  <data name="NvidiaPowerModeName" xml:space="preserve"><value>电源管理模式</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>当程序使用显卡时保持高频率，而不是在轻负载下降频。当帧率随频率下降时可能有帮助。代价：功耗、发热和噪音增加；使用电池时请避免。</value></data>
+  <data name="NvidiaPreRenderedName" xml:space="preserve"><value>最大预渲染帧数</value></data>
+  <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>处理器只提前准备一帧，在显卡成为瓶颈时减少输入延迟。DirectX 12 和 Vulkan 游戏自行决定。代价：帧率可能降低或变得不太稳定。</value></data>
+  <data name="NvidiaTextureQualityName" xml:space="preserve"><value>纹理过滤 - 质量</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>使用最快的纹理过滤。收益很小，仅在显卡成为瓶颈时有意义。代价：从斜角观看的纹理可能闪烁或不够清晰。</value></data>
+  <data name="NvidiaPower0" xml:space="preserve"><value>自适应</value></data>
+  <data name="NvidiaPower1" xml:space="preserve"><value>最高性能优先</value></data>
+  <data name="NvidiaPower2" xml:space="preserve"><value>由驱动程序控制</value></data>
+  <data name="NvidiaPower3" xml:space="preserve"><value>稳定性能优先</value></data>
+  <data name="NvidiaPower4" xml:space="preserve"><value>最低功耗优先</value></data>
+  <data name="NvidiaPower5" xml:space="preserve"><value>最佳功率</value></data>
+  <data name="NvidiaTextureHighQuality" xml:space="preserve"><value>高质量</value></data>
+  <data name="NvidiaTextureQuality" xml:space="preserve"><value>质量</value></data>
+  <data name="NvidiaTexturePerformance" xml:space="preserve"><value>性能</value></data>
+  <data name="NvidiaTextureHighPerformance" xml:space="preserve"><value>高性能</value></data>
   <data name="TabTools" xml:space="preserve">
     <value>工具与资源</value>
   </data>

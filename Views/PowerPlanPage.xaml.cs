@@ -213,10 +213,11 @@ public partial class PowerPlanPage : Page
     {
         if (_suppressPlanChange) return;
         // Edited values survive a change of comparison plan.
-        var edits = _rows.Where(row => row.IsModified).ToDictionary(row => row.Definition.Id, row => (row.Ac, row.Dc));
+        var edits = _rows.Where(row => row.IsModified).ToDictionary(row => row.Definition.Id, row => (Original: (row.OriginalAc, row.OriginalDc), Edited: (row.Ac, row.Dc)));
         LoadRows();
         foreach (var row in _rows)
-            if (edits.TryGetValue(row.Definition.Id, out var edit)) (row.Ac, row.Dc) = edit;
+            if (edits.TryGetValue(row.Definition.Id, out var edit))
+                (row.Ac, row.Dc) = PowerPlanService.KeepUnedited(edit.Original, edit.Edited, (row.OriginalAc, row.OriginalDc));
     }
 
     private void UseCompare_Click(object sender, RoutedEventArgs e)
@@ -229,8 +230,12 @@ public partial class PowerPlanPage : Page
     private async void Apply_Click(object sender, RoutedEventArgs e)
     {
         if (_editedPlan is not { } plan) return;
-        var changes = _rows.Where(row => row.IsModified)
-            .Select(row => new PowerSettingValue(row.Definition.Subgroup, row.Definition.Id, row.Ac, row.Dc)).ToList();
+        var changes = _rows.Where(row => row.IsModified).Select(row =>
+        {
+            var (ac, dc) = PowerPlanService.KeepUnedited((row.OriginalAc, row.OriginalDc), (row.Ac, row.Dc),
+                PowerPlanService.ReadValue(plan.Id, row.Definition.Subgroup, row.Definition.Id));
+            return new PowerSettingValue(row.Definition.Subgroup, row.Definition.Id, ac, dc);
+        }).ToList();
         ApplyButton.IsEnabled = false;
         var failed = await Task.Run(() => PowerPlanService.WriteValues(plan.Id, changes));
         // Some settings are locked to administrators: retry only those, in one UAC prompt.

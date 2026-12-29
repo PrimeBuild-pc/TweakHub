@@ -114,6 +114,12 @@
                     <ui:FontIcon Glyph="&#xE7E8;" FontFamily="{StaticResource FluentIconFont}" FontSize="18"/>
                 </ui:NavigationViewItem.Icon>
             </ui:NavigationViewItem>
+            <ui:NavigationViewItem x:Name="BatteryItem" Content="{loc:Loc Battery:Title}" Tag="battery"
+                                   AutomationProperties.Name="{loc:Loc Battery:Title}">
+                <ui:NavigationViewItem.Icon>
+                    <ui:FontIcon Glyph="&#xE83F;" FontFamily="{StaticResource FluentIconFont}" FontSize="18"/>
+                </ui:NavigationViewItem.Icon>
+            </ui:NavigationViewItem>
             <ui:NavigationViewItem Content="{loc:Loc Cleanup:Title}" Tag="cleanup">
                 <ui:NavigationViewItem.Icon>
                     <ui:FontIcon Glyph="&#xE74D;" FontFamily="{StaticResource FluentIconFont}" FontSize="18"/>

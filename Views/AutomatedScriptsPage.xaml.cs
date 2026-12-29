@@ -171,7 +171,7 @@ namespace TweakHub.Views
             _powerShellService = PowerShellService.Instance;
             _userDataService = UserDataService.Instance;
             // The battery test only makes sense where there is a battery: desktops never see the card.
-            BuiltInScriptsControl.ItemsSource = _builtInScripts.Where(script => script.Id != "battery-health" || PowerPlanService.HasBattery).ToArray();
+            BuiltInScriptsControl.ItemsSource = _builtInScripts.Where(script => script.Id != "battery-health" || PowerPlanService.IsLaptop).ToArray();
             CustomScriptsControl.ItemsSource = _customScripts;
             PlaybooksControl.ItemsSource = _playbooks;
             try { AppDataPath.EnsureAppsDirectory(); } catch { }
