@@ -473,9 +473,7 @@ namespace TweakHub.Views
                 var value = RegistryService.ParseData(tweak.ValueType, tweak.Data, out var kind);
                 var error = await _registryService.ApplyValueWithDetailsAsync(new(tweak.RegistryPath, tweak.RegistryKey, value, kind));
                 RefreshCustomTweakState(tweak);
-                if (error is null)
-                    await AppDialog.ShowAsync(Window.GetWindow(this), tweak.Name, L.Get("Tweaks:RegistryTweakApplied"));
-                else
+                if (error is not null) // the row already shows the new state
                     await AppDialog.ShowErrorAsync(Window.GetWindow(this), tweak.Name, error);
             }
             catch (Exception ex)
@@ -493,9 +491,7 @@ namespace TweakHub.Views
                 var change = new RegistryValueChange(tweak.RegistryPath, tweak.RegistryKey, value, kind);
                 var error = await _registryService.RestoreValuesWithDetailsAsync([change], [change]);
                 RefreshCustomTweakState(tweak);
-                if (error is null)
-                    await AppDialog.ShowAsync(Window.GetWindow(this), tweak.Name, L.Get("Tweaks:RegistryValueRestored"));
-                else
+                if (error is not null) // the row already shows the new state
                     await AppDialog.ShowWarningAsync(Window.GetWindow(this), tweak.Name, error);
             }
             catch (Exception ex) when (ex is ArgumentException or FormatException or OverflowException)

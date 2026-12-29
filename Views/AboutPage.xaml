@@ -150,6 +150,9 @@
                             <TextBlock Text="{loc:Loc UI:LaunchWithoutUacDescription}" Style="{StaticResource DescriptionTextStyle}"/>
                             <TextBlock x:Name="LaunchWithoutUacStatus" AutomationProperties.LiveSetting="Polite" Visibility="Collapsed"
                                        Style="{StaticResource DescriptionTextStyle}" Margin="0,4,0,0"/>
+                            <Button x:Name="RestartElevatedButton" Content="{loc:Loc Scripts:PlaybookElevateRestart}" Visibility="Collapsed"
+                                    Style="{StaticResource ModernButtonStyle}" HorizontalAlignment="Left" Margin="0,8,0,0"
+                                    Click="RestartElevated_Click"/>
                         </StackPanel>
                         <ui:ToggleSwitch x:Name="LaunchWithoutUacToggle" Grid.Column="1" Style="{StaticResource SettingSwitchStyle}"
                                          AutomationProperties.LabeledBy="{Binding ElementName=LaunchWithoutUacLabel}"

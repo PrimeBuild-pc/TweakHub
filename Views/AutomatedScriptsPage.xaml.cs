@@ -619,8 +619,6 @@ namespace TweakHub.Views
                     : _customScripts.Select(item => item == script ? saved : item));
                 if (isNew) _customScripts.Add(saved);
                 else _customScripts[index] = saved;
-                await AppDialog.ShowAsync(owner, L.Get(isNew ? "Scripts:ScriptCreated" : "Scripts:ScriptUpdated"),
-                    L.Format(isNew ? "Scripts:ScriptCreatedMessage" : "Scripts:ScriptUpdatedMessage", saved.Name));
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
@@ -648,11 +646,6 @@ namespace TweakHub.Views
                 _userDataService.SaveCustomScripts(_customScripts);
                 _favoriteScriptKeys.Remove(FavoriteKey(toRemove));
                 _userDataService.SaveFavoriteScripts(_favoriteScriptKeys);
-
-                await AppDialog.ShowAsync(
-                    owner,
-                    L.Get("Scripts:ScriptDeleted"),
-                    L.Format("Scripts:ScriptDeletedMessage", script.Name));
             }
         }
 

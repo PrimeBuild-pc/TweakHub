@@ -487,11 +487,11 @@ namespace TweakHub.Views
         private async Task InstallToolAsync(ToolItem item, Window? owner)
         {
             var tool = item.Tool;
+            // The Install button is the consent; only a driver tool has a real choice left, whether to open it afterwards.
             var label = L.Get("Tools:Install");
-            var message = $"{tool.Name} · {tool.WingetId}";
             bool? open = item.HasDriverLauncher
-                ? await AppDialog.ConfirmWithAlternativeAsync(owner, label, message, label, L.Get("Devices:DriverInstallAndOpen"))
-                : await AppDialog.ConfirmAsync(owner, label, message, label, L.Get("UI:Cancel")) ? false : null;
+                ? await AppDialog.ConfirmWithAlternativeAsync(owner, label, $"{tool.Name} · {tool.WingetId}", label, L.Get("Devices:DriverInstallAndOpen"))
+                : false;
             if (open is null || !await RunPackageOperationAsync(() => _downloadService.InstallWithWinget(tool, _progress))) return;
 
             var location = item.LocalInstallation?.Location;

@@ -11,6 +11,8 @@ Two changes: an opt-in way to open TweakHub without the UAC prompt, and **Undo**
 3. Otherwise one UAC prompt, as before.
 4. If the prompt is declined, TweakHub opens without administrator rights and asks for each operation. Before, it did not open.
 
+After a declined prompt, Settings → Administrator rights has **Restart as administrator**, so one prompt replaces one per change.
+
 A copy started with `--elevated` or `--restart` never tries again, so there is no loop. Standard users, and PCs with Administrator Protection, where the elevated token belongs to another account, skip the hand-over or go through UAC.
 
 ### Why the task runs as SYSTEM
@@ -46,6 +48,8 @@ A question is skipped only when **Undo puts back exactly what was there a moment
 ### Removed, nothing to undo
 
 - **Create Restore Point** only adds something. The explanation is now the button's tooltip.
+- **"Done" messages** after applying or restoring a custom registry tweak and after creating, editing or deleting a user script: the row or list already shows the result. Errors still appear.
+- **Install** of a winget tool: the button is the request, and Uninstall removes it. A driver tool still asks whether to open it afterwards.
 - **Restore selected tweak** in the history window is itself an undo and still checks for conflicts first.
 - **Playbooks:** the restore-point question is a checkbox in the review, on by default when several steps run. The message saying that it was created is gone. If it cannot be created, TweakHub still asks before going on.
 
