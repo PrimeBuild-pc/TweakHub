@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Akkumulátor</value></data>
+  <data name="Description" xml:space="preserve"><value>Akkumulátorállapot, töltési korlát és csak akkumulátoros használatkor érvényes megtakarítások.</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Nem érhető el</value></data>
+  <data name="Reading" xml:space="preserve"><value>Olvasás…</value></data>
+  <data name="Apply" xml:space="preserve"><value>Alkalmazás</value></data>
+  <data name="RestoreOriginal" xml:space="preserve"><value>Eredeti visszaállítása</value></data>
+  <data name="UnitWh" xml:space="preserve"><value>{0:0.0} Wh</value></data>
+  <data name="UnitWatts" xml:space="preserve"><value>{0:0.0} W</value></data>
+  <data name="UnitPercent" xml:space="preserve"><value>{0:0}%</value></data>
+  <data name="UnitPercentAxis" xml:space="preserve"><value>{0:0}%</value></data>
+  <data name="UnitPercentHour" xml:space="preserve"><value>{0:0.0}% óránként</value></data>
+  <data name="UnitHours" xml:space="preserve"><value>{0} ó {1:00} p</value></data>
+  <data name="UnitHoursAxis" xml:space="preserve"><value>{0:0} ó</value></data>
+  <data name="Health" xml:space="preserve"><value>Akkumulátor állapota</value></data>
+  <data name="CapacityOf" xml:space="preserve"><value>{0:0.0} Wh maradt az eredeti {1:0.0} Wh-ból</value></data>
+  <data name="Cycles" xml:space="preserve"><value>Töltési ciklusok</value></data>
+  <data name="Runtime" xml:space="preserve"><value>Üzemidő teljes töltéssel</value></data>
+  <data name="RuntimeNew" xml:space="preserve"><value>Üzemidő új akkumulátorral</value></data>
+  <data name="Consumption" xml:space="preserve"><value>Átlagos fogyasztás</value></data>
+  <data name="StandbyLoss" xml:space="preserve"><value>Veszteség alvó módban</value></data>
+  <data name="NearlyFull" xml:space="preserve"><value>Idő 95%-on vagy felette</value></data>
+  <data name="DeepDischarges" xml:space="preserve"><value>Esések 10% alá</value></data>
+  <data name="Projection" xml:space="preserve"><value>80%-os állapot várható ideje</value></data>
+  <data name="ProjectionReached" xml:space="preserve"><value>Már 80% alatt</value></data>
+  <data name="ProjectionUnknown" xml:space="preserve"><value>Több előzmény kell</value></data>
+  <data name="LiveCharging" xml:space="preserve"><value>Most {0}%, töltés {1:0.0} W-tal</value></data>
+  <data name="LiveDischarging" xml:space="preserve"><value>Most {0}%, fogyasztás {1:0.0} W</value></data>
+  <data name="LivePluggedIn" xml:space="preserve"><value>Most {0}%, csatlakoztatva, nem tölt</value></data>
+  <data name="LiveOnBattery" xml:space="preserve"><value>Most {0}%, akkumulátorról</value></data>
+  <data name="CreateReport" xml:space="preserve"><value>PDF-jelentés készítése</value></data>
+  <data name="CreatingReport" xml:space="preserve"><value>Jelentés készítése…</value></data>
+  <data name="ReportSaved" xml:space="preserve"><value>Jelentés mentve: {0}</value></data>
+  <data name="ReportSavedHtml" xml:space="preserve"><value>Sem az Edge, sem a Chrome nem tudta elkészíteni a PDF-et. A jelentés nyomtatható weblapként lett mentve: {0}</value></data>
+  <data name="ReportUnavailable" xml:space="preserve"><value>A Windows nem adott akkumulátoradatokat. Ellenőrizd, hogy fut-e az Energiaellátás szolgáltatás.</value></data>
+  <data name="PdfFilter" xml:space="preserve"><value>PDF-dokumentum (*.pdf)|*.pdf</value></data>
+  <data name="TurnOnHibernation" xml:space="preserve"><value>Hibernálás bekapcsolása</value></data>
+  <data name="HibernationConfirm" xml:space="preserve"><value>A Windows létrehozza a hiberfil.sys fájlt a rendszermeghajtón, ez általában a memória kb. 40%-a. Rendszergazdai jóváhagyás szükséges.</value></data>
+  <data name="LimitTitle" xml:space="preserve"><value>Töltési korlát</value></data>
+  <data name="LimitDescription" xml:space="preserve"><value>100% előtt leállítja a töltést, ami lassítja az akkumulátor öregedését. Bezárt TweakHub mellett is működik.</value></data>
+  <data name="LimitCurrent" xml:space="preserve"><value>Jelenlegi mód: {0}</value></data>
+  <data name="LimitCurrentUnknown" xml:space="preserve"><value>A belső vezérlőprogram nem közli a jelenlegi módot. Válassz egyet a beállításához.</value></data>
+  <data name="LimitNeedsAdministrator" xml:space="preserve"><value>Ezen a laptopon a töltési korlát olvasásához rendszergazdai jóváhagyás kell.</value></data>
+  <data name="LimitPassword" xml:space="preserve"><value>A BIOS-t rendszergazdai jelszó védi. Módosítsd a töltési korlátot a BIOS-ban, vagy kérdezd meg a gép kezelőjét.</value></data>
+  <data name="LimitUnsupported" xml:space="preserve"><value>A TweakHub ezen a modellen nem tud töltési korlátot beállítani. Keresd a gyártó alkalmazásában vagy a BIOS-ban, vagy használd az alábbi emlékeztetőt.</value></data>
+  <data name="LimitNotConfirmed" xml:space="preserve"><value>A belső vezérlőprogram elfogadta a kérést, de még az előző módot jelzi. Indítsd újra a gépet, és ellenőrizd ismét.</value></data>
+  <data name="LimitConfirm" xml:space="preserve"><value>A TweakHub erre módosítja a töltési korlátot: {0}. Az eredeti módot elmenti, így visszaállítható. Rendszergazdai jóváhagyás szükséges.</value></data>
+  <data name="CheckAsAdministrator" xml:space="preserve"><value>Ellenőrzés rendszergazdaként</value></data>
+  <data name="ModeWindow" xml:space="preserve"><value>Töltés {0}% és {1}% között</value></data>
+  <data name="ModeStop" xml:space="preserve"><value>Leállítás {0}%-nál</value></data>
+  <data name="ModeAdaptive" xml:space="preserve"><value>Automatikus, a gyártó kezeli</value></data>
+  <data name="ModeConservation" xml:space="preserve"><value>Kímélő mód (modelltől függően kb. 60%-nál vagy 80%-nál áll le)</value></data>
+  <data name="ModeFull" xml:space="preserve"><value>Töltés 100%-ig</value></data>
+  <data name="ReminderTitle" xml:space="preserve"><value>Töltési emlékeztető</value></data>
+  <data name="ReminderDescription" xml:space="preserve"><value>Értesítés jelzi bármely laptopon, mikor csatlakoztasd és mikor húzd ki a töltőt. A Windows ütemezett feladataként fut, ezért a TweakHub bezárása vagy eltávolítása után is működik.</value></data>
+  <data name="ReminderLow" xml:space="preserve"><value>Csatlakoztatás</value></data>
+  <data name="ReminderHigh" xml:space="preserve"><value>Kihúzás</value></data>
+  <data name="CardPlugIn" xml:space="preserve"><value>Csatlakoztasd a töltőt</value></data>
+  <data name="CardPlugInText" xml:space="preserve"><value>Az innen indított töltés jobban kíméli az akkumulátort, mint a teljes lemerítés.</value></data>
+  <data name="CardUnplug" xml:space="preserve"><value>Húzd ki a töltőt</value></data>
+  <data name="CardUnplugText" xml:space="preserve"><value>Ha itt állsz meg 100% helyett, tovább tart az akkumulátor élettartama.</value></data>
+  <data name="SaversTitle" xml:space="preserve"><value>Megtakarítások akkumulátorról</value></data>
+  <data name="SaversDescription" xml:space="preserve"><value>Az aktív energiasémát csak akkumulátoros használatra módosítják; hálózatról semmi sem változik. Kikapcsoláskor visszatér az előző érték.</value></data>
+  <data name="AlreadySet" xml:space="preserve"><value>Ezen a gépen már így van beállítva.</value></data>
+  <data name="NeedsHibernation" xml:space="preserve"><value>Hibernálás kell hozzá, amely ezen a gépen ki van kapcsolva.</value></data>
+  <data name="Saver_cpu_boost" xml:space="preserve"><value>Processzorgyorsítás kikapcsolása</value></data>
+  <data name="Saver_cpu_boost_Text" xml:space="preserve"><value>A processzor alapórajelen marad: kevesebb hő és zaj, hosszabb üzemidő. Az igényes programok lassabbak.</value></data>
+  <data name="Saver_cooling" xml:space="preserve"><value>Processzor lassítása a ventilátor gyorsítása előtt</value></data>
+  <data name="Saver_cooling_Text" xml:space="preserve"><value>Passzív hűtést használ. A ventilátor halkabb, tartós terhelésnél kisebb a teljesítmény.</value></data>
+  <data name="Saver_energy_saver" xml:space="preserve"><value>Energiatakarékos mód 50%-nál</value></data>
+  <data name="Saver_energy_saver_Text" xml:space="preserve"><value>A Windows általában megvárja, amíg az akkumulátor majdnem lemerül. Az energiatakarékos mód halványítja a képernyőt, és korlátozza a háttérműveleteket.</value></data>
+  <data name="Saver_pcie" xml:space="preserve"><value>Legnagyobb PCI Express-megtakarítás</value></data>
+  <data name="Saver_pcie_Text" xml:space="preserve"><value>Tétlenségkor mélyebben alhatnak az SSD, a Wi-Fi és a videokártya kapcsolatai.</value></data>
+  <data name="Saver_wifi" xml:space="preserve"><value>Wi-Fi-energiatakarékosság</value></data>
+  <data name="Saver_wifi_Text" xml:space="preserve"><value>A vezeték nélküli kártya pihen az adatátvitelek között. A késleltetés kissé nőhet.</value></data>
+  <data name="Saver_usb" xml:space="preserve"><value>Szelektív USB-felfüggesztés</value></data>
+  <data name="Saver_usb_Text" xml:space="preserve"><value>Lekapcsolja a tétlen USB-eszközöket. Néhány régebbi egér vagy adapter lassabban ébred.</value></data>
+  <data name="Saver_standby_network" xml:space="preserve"><value>Hálózat bontása alvó módban</value></data>
+  <data name="Saver_standby_network_Text" xml:space="preserve"><value>Alvás közben a gép nem tölt le leveleket és frissítéseket, ami gyakran meríti le az akkumulátort a táskában.</value></data>
+  <data name="Saver_wake_timers" xml:space="preserve"><value>Ébresztési időzítők tiltása</value></data>
+  <data name="Saver_wake_timers_Text" xml:space="preserve"><value>Ütemezett feladatok és frissítések nem ébreszthetik fel a laptopot akkumulátorról.</value></data>
+  <data name="Saver_hibernate_after" xml:space="preserve"><value>Hibernálás 2 óra alvás után</value></data>
+  <data name="Saver_hibernate_after_Text" xml:space="preserve"><value>Lemezre menti a munkamenetet és kikapcsolja a gépet, így egy éjszaka alvás nem meríti le az akkumulátort.</value></data>
+  <data name="Saver_lid" xml:space="preserve"><value>Hibernálás a fedél lecsukásakor</value></data>
+  <data name="Saver_lid_Text" xml:space="preserve"><value>Nulla fogyasztás lecsukott fedéllel. A folytatás néhány másodperccel tovább tart, mint alvó módból.</value></data>
+  <data name="FindingHealthy" xml:space="preserve"><value>Az akkumulátor jó állapotú</value></data>
+  <data name="FindingHealthyText" xml:space="preserve"><value>Eredeti kapacitásának {0:0}%-át tartja.</value></data>
+  <data name="FindingWorn" xml:space="preserve"><value>Az akkumulátor elhasználódott</value></data>
+  <data name="FindingWornText" xml:space="preserve"><value>Eredeti kapacitásának {0:0}%-át tartja. 80% alatt már érezhető a rövidebb üzemidő; tervezd be a cserét, ha nem elég.</value></data>
+  <data name="FindingReplace" xml:space="preserve"><value>Az akkumulátort ki kell cserélni</value></data>
+  <data name="FindingReplaceText" xml:space="preserve"><value>Eredeti kapacitásának csak {0:0}%-át tartja. A gép váratlanul kikapcsolhat. Ha a ház vagy az érintőpad felpúposodott, ne használd tovább az akkumulátort, és vizsgáltasd meg.</value></data>
+  <data name="FindingWearsFast" xml:space="preserve"><value>A kapacitás a vártnál gyorsabban csökken</value></data>
+  <data name="FindingWearsFastText" xml:space="preserve"><value>Az akkumulátor {1} ciklus alatt kapacitásának {0:0}%-át vesztette el. Ennek oka többnyire a hő és a hosszú ideig tartó 100%, de a mérés is lehet pontatlan: egy teljes lemerítés és feltöltés helyreállítja. Ha még él a garancia, őrizd meg ezt a jelentést.</value></data>
+  <data name="FindingNearlyFull" xml:space="preserve"><value>Az akkumulátor szinte mindig tele van</value></data>
+  <data name="FindingNearlyFullText" xml:space="preserve"><value>Az elmúlt napok {0:0}%-ában 95%-on vagy felette volt, ahol a leggyorsabban öregszik. Állítsd a töltési korlátot 80%-ra.</value></data>
+  <data name="FindingDeepDischarge" xml:space="preserve"><value>Az akkumulátor gyakran nagyon lemerül</value></data>
+  <data name="FindingDeepDischargeText" xml:space="preserve"><value>Az elmúlt napokban {0} alkalommal esett 10% alá. A 30% körüli töltés jobban kíméli.</value></data>
+  <data name="FindingStandbyDrain" xml:space="preserve"><value>Magas fogyasztás alvó módban</value></data>
+  <data name="FindingStandbyDrainText" xml:space="preserve"><value>Alvás közben óránként {0:0.0}%-ot veszít, egy éjszaka alatt kb. {1:0}%-ot. Bontsd a hálózatot alvó módban, vagy használj hibernálást.</value></data>
+  <data name="FindingHibernationOff" xml:space="preserve"><value>A hibernálás ki van kapcsolva</value></data>
+  <data name="FindingHibernationOffText" xml:space="preserve"><value>Alvó módban a gép addig fogyaszt, amíg az akkumulátor lemerül, és a nem mentett munka elvész. Hibernálással a Windows menti a munkamenetet és kikapcsol.</value></data>
+  <data name="FindingThrottlingOff" xml:space="preserve"><value>Az energiakorlátozás ki van kapcsolva</value></data>
+  <data name="FindingThrottlingOffText" xml:space="preserve"><value>A háttérprogramok akkumulátorról is teljes sebességgel futnak. Ez asztali gépekre való beállítás: kapcsold ki a(z) „{0}” elemet itt: {1}.</value></data>
+  <data name="FindingHighMinimumCpu" xml:space="preserve"><value>A processzor akkumulátorról sosem lassul</value></data>
+  <data name="FindingHighMinimumCpuText" xml:space="preserve"><value>A processzor minimális állapota akkumulátorról 50% vagy több. Állítsd 5%-ra itt: {0}.</value></data>
+  <data name="FindingUsbSuspendOff" xml:space="preserve"><value>Az USB-eszközök akkumulátorról sosem pihennek</value></data>
+  <data name="FindingUsbSuspendOffText" xml:space="preserve"><value>A szelektív USB-felfüggesztés akkumulátorról ki van kapcsolva. Kapcsold be a Megtakarítások akkumulátorról részben.</value></data>
+  <data name="ReportTitle" xml:space="preserve"><value>Akkumulátorjelentés</value></data>
+  <data name="FindingsTitle" xml:space="preserve"><value>Értékelés és tanácsok</value></data>
+  <data name="ChartHealth" xml:space="preserve"><value>Kapacitás az idő során</value></data>
+  <data name="ChartHealthNote" xml:space="preserve"><value>Teljes töltésű kapacitás az eredetihez képest. 80% alatt az akkumulátor elhasználódottnak számít.</value></data>
+  <data name="ChartWornLine" xml:space="preserve"><value>Elhasznált {0}%</value></data>
+  <data name="ChartRuntime" xml:space="preserve"><value>Üzemidő teljes töltéssel</value></data>
+  <data name="ChartRuntimeNote" xml:space="preserve"><value>Becsült órák időszakonként, az akkumulátoros használat közben mért fogyasztásból.</value></data>
+  <data name="ChartLevel" xml:space="preserve"><value>Töltöttség az elmúlt napokban</value></data>
+  <data name="ChartLevelNote" xml:space="preserve"><value>A lítium akkumulátorok 30% és 80% között tartva élnek a legtovább.</value></data>
+  <data name="BatteryDetails" xml:space="preserve"><value>Akkumulátor részletei</value></data>
+  <data name="HistoryDetails" xml:space="preserve"><value>Előzmények</value></data>
+  <data name="ColumnBattery" xml:space="preserve"><value>Akkumulátor</value></data>
+  <data name="ColumnChemistry" xml:space="preserve"><value>Kémia</value></data>
+  <data name="ColumnDesign" xml:space="preserve"><value>Eredeti kapacitás</value></data>
+  <data name="ColumnFull" xml:space="preserve"><value>Jelenlegi teljes töltés</value></data>
+  <data name="ColumnPeriod" xml:space="preserve"><value>Időszak</value></data>
+  <data name="ColumnOnBattery" xml:space="preserve"><value>Használat akkumulátorról</value></data>
+  <data name="ColumnPluggedIn" xml:space="preserve"><value>Hálózatról</value></data>
+  <data name="ReportFooter" xml:space="preserve"><value>A TweakHub készítette a Windows akkumulátoradataiból. A kapacitást az akkumulátor elektronikája becsli, néhány ponttal eltérhet.</value></data>
+  <data name="ModeHpHealth" xml:space="preserve"><value>HP akkumulátorkímélő mód (körülbelül 80%, nem minden modellen érvényesül)</value></data>
+  <data name="LimitHpNote" xml:space="preserve"><value>Egy Windows-feladat a korlátnál szünetelteti a töltést, alacsonyabb szinten pedig folytatja, TweakHub nélkül is. A gép a korlát eléréséig ébren marad; a képernyő kikapcsolhat. Ha előbb lecsukod a fedelet vagy az Alvó állapotot választod, a töltés az aktuális szinten szünetel, és a gép ébredése után folytatódik. Kikapcsolt gépnél, vagy ha alvó módban csatlakoztatod a töltőt, a korlát nem biztos, hogy érvényesül.</value></data>
+</root>

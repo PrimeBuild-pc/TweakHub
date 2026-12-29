@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Akku</value></data>
+  <data name="Description" xml:space="preserve"><value>Akkuzustand, Ladelimit und Einsparungen, die nur im Akkubetrieb gelten.</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Nicht verfügbar</value></data>
+  <data name="Reading" xml:space="preserve"><value>Wird gelesen…</value></data>
+  <data name="Apply" xml:space="preserve"><value>Anwenden</value></data>
+  <data name="RestoreOriginal" xml:space="preserve"><value>Original wiederherstellen</value></data>
+  <data name="UnitWh" xml:space="preserve"><value>{0:0.0} Wh</value></data>
+  <data name="UnitWatts" xml:space="preserve"><value>{0:0.0} W</value></data>
+  <data name="UnitPercent" xml:space="preserve"><value>{0:0} %</value></data>
+  <data name="UnitPercentAxis" xml:space="preserve"><value>{0:0} %</value></data>
+  <data name="UnitPercentHour" xml:space="preserve"><value>{0:0.0} % pro Stunde</value></data>
+  <data name="UnitHours" xml:space="preserve"><value>{0} h {1:00} min</value></data>
+  <data name="UnitHoursAxis" xml:space="preserve"><value>{0:0} h</value></data>
+  <data name="Health" xml:space="preserve"><value>Akkuzustand</value></data>
+  <data name="CapacityOf" xml:space="preserve"><value>{0:0.0} Wh von ursprünglich {1:0.0} Wh übrig</value></data>
+  <data name="Cycles" xml:space="preserve"><value>Ladezyklen</value></data>
+  <data name="Runtime" xml:space="preserve"><value>Laufzeit mit voller Ladung</value></data>
+  <data name="RuntimeNew" xml:space="preserve"><value>Laufzeit mit neuem Akku</value></data>
+  <data name="Consumption" xml:space="preserve"><value>Durchschnittsverbrauch</value></data>
+  <data name="StandbyLoss" xml:space="preserve"><value>Verlust im Standby</value></data>
+  <data name="NearlyFull" xml:space="preserve"><value>Zeit bei 95 % oder mehr</value></data>
+  <data name="DeepDischarges" xml:space="preserve"><value>Abfälle unter 10 %</value></data>
+  <data name="Projection" xml:space="preserve"><value>80 % Zustand voraussichtlich erreicht</value></data>
+  <data name="ProjectionReached" xml:space="preserve"><value>Bereits unter 80 %</value></data>
+  <data name="ProjectionUnknown" xml:space="preserve"><value>Mehr Verlauf nötig</value></data>
+  <data name="LiveCharging" xml:space="preserve"><value>Jetzt {0} %, lädt mit {1:0.0} W</value></data>
+  <data name="LiveDischarging" xml:space="preserve"><value>Jetzt {0} %, verbraucht {1:0.0} W</value></data>
+  <data name="LivePluggedIn" xml:space="preserve"><value>Jetzt {0} %, angeschlossen, lädt nicht</value></data>
+  <data name="LiveOnBattery" xml:space="preserve"><value>Jetzt {0} %, im Akkubetrieb</value></data>
+  <data name="CreateReport" xml:space="preserve"><value>PDF-Bericht erstellen</value></data>
+  <data name="CreatingReport" xml:space="preserve"><value>Bericht wird erstellt…</value></data>
+  <data name="ReportSaved" xml:space="preserve"><value>Bericht gespeichert: {0}</value></data>
+  <data name="ReportSavedHtml" xml:space="preserve"><value>Weder Edge noch Chrome konnte das PDF erstellen. Der Bericht wurde als druckbare Webseite gespeichert: {0}</value></data>
+  <data name="ReportUnavailable" xml:space="preserve"><value>Windows hat keine Akkudaten geliefert. Prüfe, ob der Dienst „Stromversorgung“ läuft.</value></data>
+  <data name="PdfFilter" xml:space="preserve"><value>PDF-Dokument (*.pdf)|*.pdf</value></data>
+  <data name="TurnOnHibernation" xml:space="preserve"><value>Ruhezustand aktivieren</value></data>
+  <data name="HibernationConfirm" xml:space="preserve"><value>Windows legt auf dem Systemlaufwerk die Datei hiberfil.sys an, meist etwa 40 % des Arbeitsspeichers. Eine Administratorfreigabe ist erforderlich.</value></data>
+  <data name="LimitTitle" xml:space="preserve"><value>Ladelimit</value></data>
+  <data name="LimitDescription" xml:space="preserve"><value>Beendet das Laden vor 100 % und verlangsamt so die Alterung des Akkus. Funktioniert auch, wenn TweakHub geschlossen ist.</value></data>
+  <data name="LimitCurrent" xml:space="preserve"><value>Aktueller Modus: {0}</value></data>
+  <data name="LimitCurrentUnknown" xml:space="preserve"><value>Die Firmware meldet den aktuellen Modus nicht. Wähle einen aus, um ihn festzulegen.</value></data>
+  <data name="LimitNeedsAdministrator" xml:space="preserve"><value>Auf diesem Laptop ist zum Lesen des Ladelimits eine Administratorfreigabe nötig.</value></data>
+  <data name="LimitPassword" xml:space="preserve"><value>Das BIOS ist durch ein Administratorkennwort geschützt. Ändere das Ladelimit im BIOS oder frage, wer diesen PC verwaltet.</value></data>
+  <data name="LimitUnsupported" xml:space="preserve"><value>TweakHub kann bei diesem Modell kein Ladelimit setzen. Suche es in der App des Herstellers oder im BIOS oder nutze die Erinnerung unten.</value></data>
+  <data name="LimitNotConfirmed" xml:space="preserve"><value>Die Firmware hat die Anfrage angenommen, meldet aber noch den vorherigen Modus. Starte den PC neu und prüfe erneut.</value></data>
+  <data name="LimitConfirm" xml:space="preserve"><value>TweakHub ändert das Ladelimit in: {0}. Der ursprüngliche Modus wird gespeichert und lässt sich wiederherstellen. Eine Administratorfreigabe ist erforderlich.</value></data>
+  <data name="CheckAsAdministrator" xml:space="preserve"><value>Als Administrator prüfen</value></data>
+  <data name="ModeWindow" xml:space="preserve"><value>Zwischen {0} % und {1} % laden</value></data>
+  <data name="ModeStop" xml:space="preserve"><value>Bei {0} % stoppen</value></data>
+  <data name="ModeAdaptive" xml:space="preserve"><value>Automatisch, vom Hersteller verwaltet</value></data>
+  <data name="ModeConservation" xml:space="preserve"><value>Erhaltungsmodus (stoppt je nach Modell bei etwa 60 % oder 80 %)</value></data>
+  <data name="ModeFull" xml:space="preserve"><value>Bis 100 % laden</value></data>
+  <data name="ReminderTitle" xml:space="preserve"><value>Ladeerinnerung</value></data>
+  <data name="ReminderDescription" xml:space="preserve"><value>Eine Benachrichtigung sagt dir auf jedem Laptop, wann du das Ladegerät anschließen und trennen solltest. Sie läuft als geplante Aufgabe von Windows und funktioniert daher weiter, wenn TweakHub geschlossen oder entfernt wird.</value></data>
+  <data name="ReminderLow" xml:space="preserve"><value>Anschließen bei</value></data>
+  <data name="ReminderHigh" xml:space="preserve"><value>Trennen bei</value></data>
+  <data name="CardPlugIn" xml:space="preserve"><value>Ladegerät anschließen</value></data>
+  <data name="CardPlugInText" xml:space="preserve"><value>Jetzt zu laden schont den Akku mehr, als ihn ganz zu entladen.</value></data>
+  <data name="CardUnplug" xml:space="preserve"><value>Ladegerät trennen</value></data>
+  <data name="CardUnplugText" xml:space="preserve"><value>Wer hier statt bei 100 % aufhört, hat länger etwas vom Akku.</value></data>
+  <data name="SaversTitle" xml:space="preserve"><value>Einsparungen im Akkubetrieb</value></data>
+  <data name="SaversDescription" xml:space="preserve"><value>Sie ändern den aktiven Energiesparplan nur für den Akkubetrieb; mit Netzteil ändert sich nichts. Beim Ausschalten kehrt der vorherige Wert zurück.</value></data>
+  <data name="AlreadySet" xml:space="preserve"><value>Auf diesem PC bereits so eingestellt.</value></data>
+  <data name="NeedsHibernation" xml:space="preserve"><value>Benötigt den Ruhezustand, der auf diesem PC deaktiviert ist.</value></data>
+  <data name="Saver_cpu_boost" xml:space="preserve"><value>CPU-Boost ausschalten</value></data>
+  <data name="Saver_cpu_boost_Text" xml:space="preserve"><value>Der Prozessor bleibt beim Basistakt: weniger Wärme, weniger Lärm, längere Laufzeit. Anspruchsvolle Programme laufen langsamer.</value></data>
+  <data name="Saver_cooling" xml:space="preserve"><value>CPU drosseln, bevor der Lüfter schneller dreht</value></data>
+  <data name="Saver_cooling_Text" xml:space="preserve"><value>Nutzt passive Kühlung. Der Lüfter bleibt leiser, bei langer Last sinkt die Leistung.</value></data>
+  <data name="Saver_energy_saver" xml:space="preserve"><value>Energiesparmodus ab 50 % einschalten</value></data>
+  <data name="Saver_energy_saver_Text" xml:space="preserve"><value>Normalerweise wartet Windows, bis der Akku fast leer ist. Der Energiesparmodus dimmt den Bildschirm und begrenzt Hintergrundaktivität.</value></data>
+  <data name="Saver_pcie" xml:space="preserve"><value>Maximales Energiesparen für PCI Express</value></data>
+  <data name="Saver_pcie_Text" xml:space="preserve"><value>Lässt die Verbindungen zu SSD, WLAN und Grafikkarte im Leerlauf tiefer schlafen.</value></data>
+  <data name="Saver_wifi" xml:space="preserve"><value>WLAN-Energiesparen</value></data>
+  <data name="Saver_wifi_Text" xml:space="preserve"><value>Die WLAN-Karte ruht zwischen den Übertragungen. Die Latenz kann leicht steigen.</value></data>
+  <data name="Saver_usb" xml:space="preserve"><value>Selektives USB-Energiesparen</value></data>
+  <data name="Saver_usb_Text" xml:space="preserve"><value>Schaltet untätige USB-Geräte ab. Manche ältere Mäuse oder Adapter brauchen einen Moment zum Aufwachen.</value></data>
+  <data name="Saver_standby_network" xml:space="preserve"><value>Netzwerk im Standby trennen</value></data>
+  <data name="Saver_standby_network_Text" xml:space="preserve"><value>Der PC lädt im Schlaf keine Mails und Updates mehr, eine häufige Ursache für einen leeren Akku in der Tasche.</value></data>
+  <data name="Saver_wake_timers" xml:space="preserve"><value>Zeitgeber zur Aktivierung blockieren</value></data>
+  <data name="Saver_wake_timers_Text" xml:space="preserve"><value>Geplante Aufgaben und Updates können den Laptop im Akkubetrieb nicht aufwecken.</value></data>
+  <data name="Saver_hibernate_after" xml:space="preserve"><value>Nach 2 Stunden Standby in den Ruhezustand</value></data>
+  <data name="Saver_hibernate_after_Text" xml:space="preserve"><value>Speichert die Sitzung auf dem Datenträger und schaltet den PC aus, sodass eine Nacht im Standby den Akku nicht leert.</value></data>
+  <data name="Saver_lid" xml:space="preserve"><value>Ruhezustand beim Zuklappen</value></data>
+  <data name="Saver_lid_Text" xml:space="preserve"><value>Kein Verbrauch bei geschlossenem Deckel. Das Fortsetzen dauert einige Sekunden länger als aus dem Standby.</value></data>
+  <data name="FindingHealthy" xml:space="preserve"><value>Der Akku ist in gutem Zustand</value></data>
+  <data name="FindingHealthyText" xml:space="preserve"><value>Er hält noch {0:0} % seiner ursprünglichen Kapazität.</value></data>
+  <data name="FindingWorn" xml:space="preserve"><value>Der Akku ist abgenutzt</value></data>
+  <data name="FindingWornText" xml:space="preserve"><value>Er hält {0:0} % seiner ursprünglichen Kapazität. Unter 80 % wird die kürzere Laufzeit spürbar; plane einen Austausch, wenn sie dir nicht reicht.</value></data>
+  <data name="FindingReplace" xml:space="preserve"><value>Der Akku sollte ersetzt werden</value></data>
+  <data name="FindingReplaceText" xml:space="preserve"><value>Er hält nur noch {0:0} % seiner ursprünglichen Kapazität. Der PC kann plötzlich ausgehen. Sind Gehäuse oder Touchpad aufgebläht, nutze den Akku nicht weiter und lass ihn prüfen.</value></data>
+  <data name="FindingWearsFast" xml:space="preserve"><value>Die Kapazität sinkt schneller als erwartet</value></data>
+  <data name="FindingWearsFastText" xml:space="preserve"><value>Der Akku hat in {1} Zyklen {0:0} % seiner Kapazität verloren. Meist liegt das an Wärme oder langen Zeiten bei 100 %, aber auch die Messung kann ungenau sein: Einmal vollständig entladen und laden korrigiert sie. Bewahre diesen Bericht auf, falls noch Garantie besteht.</value></data>
+  <data name="FindingNearlyFull" xml:space="preserve"><value>Der Akku ist fast immer voll</value></data>
+  <data name="FindingNearlyFullText" xml:space="preserve"><value>In den letzten Tagen lag er {0:0} % der Zeit bei 95 % oder mehr, dem Bereich, in dem er am schnellsten altert. Setze das Ladelimit auf 80 %.</value></data>
+  <data name="FindingDeepDischarge" xml:space="preserve"><value>Der Akku wird oft sehr leer</value></data>
+  <data name="FindingDeepDischargeText" xml:space="preserve"><value>Er fiel in den letzten Tagen {0}-mal unter 10 %. Laden ab etwa 30 % belastet ihn weniger.</value></data>
+  <data name="FindingStandbyDrain" xml:space="preserve"><value>Hoher Verbrauch im Standby</value></data>
+  <data name="FindingStandbyDrainText" xml:space="preserve"><value>Er verliert {0:0.0} % pro Stunde, während der PC schläft, etwa {1:0} % in einer Nacht. Trenne das Netzwerk im Standby oder nutze den Ruhezustand.</value></data>
+  <data name="FindingHibernationOff" xml:space="preserve"><value>Der Ruhezustand ist deaktiviert</value></data>
+  <data name="FindingHibernationOffText" xml:space="preserve"><value>Im Standby verbraucht der PC Strom, bis der Akku leer ist, und nicht gespeicherte Arbeit geht verloren. Mit Ruhezustand speichert Windows die Sitzung und schaltet ab.</value></data>
+  <data name="FindingThrottlingOff" xml:space="preserve"><value>Die Leistungsdrosselung ist deaktiviert</value></data>
+  <data name="FindingThrottlingOffText" xml:space="preserve"><value>Hintergrundprogramme laufen auch im Akkubetrieb mit voller Geschwindigkeit. Das ist eine Anpassung für Desktop-PCs: Schalte „{0}“ im Bereich {1} aus.</value></data>
+  <data name="FindingHighMinimumCpu" xml:space="preserve"><value>Die CPU wird im Akkubetrieb nie langsamer</value></data>
+  <data name="FindingHighMinimumCpuText" xml:space="preserve"><value>Der minimale Leistungszustand des Prozessors liegt im Akkubetrieb bei 50 % oder mehr. Setze ihn im Bereich {0} auf 5 %.</value></data>
+  <data name="FindingUsbSuspendOff" xml:space="preserve"><value>USB-Geräte ruhen im Akkubetrieb nie</value></data>
+  <data name="FindingUsbSuspendOffText" xml:space="preserve"><value>Das selektive USB-Energiesparen ist im Akkubetrieb aus. Schalte es unter „Einsparungen im Akkubetrieb“ ein.</value></data>
+  <data name="ReportTitle" xml:space="preserve"><value>Akkubericht</value></data>
+  <data name="FindingsTitle" xml:space="preserve"><value>Bewertung und Empfehlungen</value></data>
+  <data name="ChartHealth" xml:space="preserve"><value>Kapazität im Zeitverlauf</value></data>
+  <data name="ChartHealthNote" xml:space="preserve"><value>Kapazität bei voller Ladung im Verhältnis zum Original. Unter 80 % gilt ein Akku als abgenutzt.</value></data>
+  <data name="ChartWornLine" xml:space="preserve"><value>Abgenutzt {0} %</value></data>
+  <data name="ChartRuntime" xml:space="preserve"><value>Laufzeit mit voller Ladung</value></data>
+  <data name="ChartRuntimeNote" xml:space="preserve"><value>Geschätzte Stunden je Zeitraum, aus dem gemessenen Verbrauch im Akkubetrieb.</value></data>
+  <data name="ChartLevel" xml:space="preserve"><value>Ladestand der letzten Tage</value></data>
+  <data name="ChartLevelNote" xml:space="preserve"><value>Lithium-Akkus halten am längsten, wenn sie zwischen 30 % und 80 % bleiben.</value></data>
+  <data name="BatteryDetails" xml:space="preserve"><value>Akkudetails</value></data>
+  <data name="HistoryDetails" xml:space="preserve"><value>Verlauf</value></data>
+  <data name="ColumnBattery" xml:space="preserve"><value>Akku</value></data>
+  <data name="ColumnChemistry" xml:space="preserve"><value>Chemie</value></data>
+  <data name="ColumnDesign" xml:space="preserve"><value>Ursprüngliche Kapazität</value></data>
+  <data name="ColumnFull" xml:space="preserve"><value>Aktuelle volle Ladung</value></data>
+  <data name="ColumnPeriod" xml:space="preserve"><value>Zeitraum</value></data>
+  <data name="ColumnOnBattery" xml:space="preserve"><value>Nutzung im Akkubetrieb</value></data>
+  <data name="ColumnPluggedIn" xml:space="preserve"><value>Am Netzteil</value></data>
+  <data name="ReportFooter" xml:space="preserve"><value>Von TweakHub aus den Akkudaten von Windows erstellt. Die Kapazität schätzt die Elektronik des Akkus; sie kann um einige Punkte schwanken.</value></data>
+  <data name="ModeHpHealth" xml:space="preserve"><value>HP-Akkuschonmodus (etwa 80 %, nicht auf jedem Modell wirksam)</value></data>
+  <data name="LimitHpNote" xml:space="preserve"><value>Eine Windows-Aufgabe pausiert das Laden am Limit und setzt es darunter fort, auch ohne TweakHub. Der PC bleibt wach, bis das Limit erreicht ist; der Bildschirm kann sich ausschalten. Wenn du vorher den Deckel schließt oder „Energie sparen“ wählst, pausiert das Laden beim aktuellen Stand und läuft nach dem Aufwachen weiter. Bei ausgeschaltetem PC, oder wenn du das Ladegerät im Standby anschließt, gilt das Limit möglicherweise nicht.</value></data>
+</root>

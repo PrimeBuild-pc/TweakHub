@@ -107,7 +107,7 @@ Start with TweakHub when setting up, tuning or maintaining a Windows 11 PC. It b
     </td>
     <td valign="top">
       <h3>🤖 Automation &amp; repair</h3>
-      Playbooks that capture this PC's configuration and apply it again elsewhere, built-in maintenance scripts, disk cleanup, repair that starts from the problem you have, a battery health test for laptops and portable PowerShell/CMD scripts with preview, elevation, timeout and cancellation.
+      Playbooks that capture this PC's configuration and apply it again elsewhere, built-in maintenance scripts, disk cleanup, repair that starts from the problem you have, a battery page with charge limit and PDF report for laptops, a battery health test and portable PowerShell/CMD scripts with preview, elevation, timeout and cancellation.
     </td>
   </tr>
   <tr>
@@ -182,6 +182,8 @@ Use **Settings → Portable configuration** to export or import the complete use
 |---|---|
 | `registry-backup.json` | Original Registry values waiting to be restored |
 | `power-backup.json` | Original power settings, active power plan and the performance plan chosen in Registry Tweaks |
+| `battery-saver-backup.json` | Original on-battery power values waiting to be restored |
+| `charge-limit-backup.json` | Original battery charge mode of the laptop firmware |
 | `nvidia-driver-settings.json` | NVIDIA driver settings from before TweakHub changed them |
 | `windows-update-backup.json` (legacy) | Older Windows Update service and task snapshot, kept for manual review |
 | `operations.jsonl` | Registry and power operation audit log |
@@ -290,6 +292,19 @@ Review each card's warnings and upstream documentation before using a tool. In p
 - **Cleanup**: one scan shows what can be freed on each drive, and one button removes what you select: temporary files, Windows Update and Delivery Optimization downloads, the Recycle Bin, shader and browser caches (never cookies, history, passwords or extensions), developer caches (NuGet, npm, pnpm, Yarn, pip, Gradle, Cargo, Docker), build folders that git does not track, installers and duplicate files. Installers and duplicates are never preselected and go to the Recycle Bin.
 - **Repair**: choose the problem (games stutter, crashes, a device drops out, a slow PC, broken Windows apps, network, Windows Update, printing, OneDrive or Gaming Services, or a general check). TweakHub checks the PC without changing anything, explains what it found and proposes actions, safest first. For network problems it also finds core Windows services that another tool disabled or whose registry keys it locked, which a normal network reset cannot fix; the repair saves the previous state and can be undone from Automated Scripts. Memory and device recordings capture a problem while it happens.
 - **Gaming setup** (Startup page): switches off a short, fixed list of background services, sign-in apps and scheduled tasks. You choose the items in a preview, nothing is uninstalled, and **Restore gaming setup** puts them back.
+
+</details>
+
+<details>
+<summary><b>🔋 Battery (laptops)</b></summary>
+<br>
+
+The sidebar **Battery** section appears only on laptops and tablets; a desktop with a USB UPS does not count:
+
+- **Health and PDF report**: capacity left, cycles, real runtime, average draw and standby loss from the Windows battery history, with advice. The report is created on this PC with Microsoft Edge or Chrome and is never uploaded.
+- **Charge limit**: also works while TweakHub is closed. It is written to the laptop firmware on Dell business models, ASUS, and Lenovo IdeaPad/Legion. HP firmware can only pause and resume charging, and its own BIOS health mode does not stop at 80% on every model, so there a small Windows task (`TweakHub Charge Limit`, running as SYSTEM) gives the command at the chosen level; it needs neither TweakHub nor any file, and may not hold while the PC is off, or if the charger is connected while it is asleep. Sleep would stop the task, so it keeps Windows awake until the limit is reached (the screen can turn off), and when you close the lid or choose Sleep earlier it pauses the charge at the current level until the PC wakes up. **Restore original** removes the task. The original mode is saved for restore, and a BIOS with an administrator password is left alone.
+- **Charge reminder**: a small card on screen at the levels you choose (30% and 80% by default) on any laptop. It is a Windows scheduled task (`\TweakHub\BatteryReminder-…`) that contains its whole script, so it keeps working when TweakHub is closed, moved or deleted. Switch it off in TweakHub, or delete the task in Task Scheduler.
+- **Savings on battery**: ten power settings changed only for battery use, each with its own backup. Hover a setting to see the equivalent `powercfg` command.
 
 </details>
 

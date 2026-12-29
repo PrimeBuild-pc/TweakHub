@@ -9,7 +9,7 @@ namespace TweakHub.Tests;
 
 public class LocalizationTests
 {
-    private static readonly string[] Domains = ["UI", "Tweaks", "Tools", "Scripts", "Security", "Devices", "Maintenance", "Repair", "Cleanup", "Workshop", "Latency"];
+    private static readonly string[] Domains = ["UI", "Tweaks", "Tools", "Scripts", "Security", "Devices", "Maintenance", "Repair", "Cleanup", "Workshop", "Latency", "Battery"];
     private static readonly string[] Cultures = L.Languages.Select(language => language.Code).Where(code => code != "en").ToArray();
 
     [TestCase("pl-PL", "pl")]
