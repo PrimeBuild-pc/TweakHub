@@ -30,6 +30,42 @@
   <data name="TabChecks" xml:space="preserve">
     <value>트윅 검사</value>
   </data>
+  <data name="NvidiaTitle" xml:space="preserve"><value>NVIDIA 드라이버 설정</value></data>
+  <data name="NvidiaDescription" xml:space="preserve"><value>NVIDIA 제어판에 있는 것과 같은 NVIDIA 드라이버의 전역 설정 일부입니다. 필요한 것만 선택하세요. 자체 설정이 없는 모든 프로그램에 다음 시작 시부터 적용됩니다. 효과는 게임에 따라 다르며 보장되지 않습니다.</value></data>
+  <data name="NvidiaApplySelected" xml:space="preserve"><value>선택 항목 적용</value></data>
+  <data name="NvidiaSelectFirst" xml:space="preserve"><value>먼저 설정을 하나 이상 선택하세요.</value></data>
+  <data name="NvidiaNow" xml:space="preserve"><value>현재: {0}</value></data>
+  <data name="NvidiaSuggested" xml:space="preserve"><value>권장: {0}</value></data>
+  <data name="NvidiaAlreadySet" xml:space="preserve"><value>이미 권장 값으로 설정되어 있습니다.</value></data>
+  <data name="NvidiaDriverDefault" xml:space="preserve"><value>{0}(드라이버 기본값)</value></data>
+  <data name="NvidiaDriverDecides" xml:space="preserve"><value>드라이버가 결정</value></data>
+  <data name="NvidiaApplicationDecides" xml:space="preserve"><value>응용 프로그램이 결정</value></data>
+  <data name="NvidiaUnlimited" xml:space="preserve"><value>무제한</value></data>
+  <data name="NvidiaUnsupported" xml:space="preserve"><value>이 드라이버 버전에서는 사용할 수 없습니다.</value></data>
+  <data name="NvidiaUnavailable" xml:space="preserve"><value>사용할 수 없음: NVIDIA 드라이버가 설치되어 있지 않거나 응답하지 않습니다.</value></data>
+  <data name="NvidiaNeedsAdministrator" xml:space="preserve"><value>이 변경에는 NVIDIA 드라이버가 관리자 권한을 요구합니다. TweakHub를 관리자 권한으로 시작한 후 다시 시도하세요.</value></data>
+  <data name="NvidiaError" xml:space="preserve"><value>NVIDIA 드라이버가 오류를 반환했습니다({0}).</value></data>
+  <data name="NvidiaVerifyFailed" xml:space="preserve"><value>드라이버가 새 값을 유지하지 않았습니다. 이전 값은 저장되어 있으며 계속 복원할 수 있습니다.</value></data>
+  <data name="NvidiaApplyConfirm" xml:space="preserve"><value>이 드라이버 전역 설정을 변경할까요? 현재 값을 먼저 저장합니다.</value></data>
+  <data name="NvidiaRestoreConfirm" xml:space="preserve"><value>TweakHub가 변경하기 전의 값으로 되돌릴까요?</value></data>
+  <data name="NvidiaShaderCacheName" xml:space="preserve"><value>셰이더 캐시 크기</value></data>
+  <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>드라이버가 컴파일된 셰이더를 모두 보관하게 하여, 끊김을 유발할 수 있는 게임의 재컴파일을 줄입니다. 대가: 디스크 공간이 더 필요합니다.</value></data>
+  <data name="NvidiaPowerModeName" xml:space="preserve"><value>전원 관리 모드</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>부하가 가벼울 때 클럭을 낮추지 않고, 프로그램이 사용하는 동안 그래픽 카드를 높은 클럭으로 유지합니다. 클럭 저하로 프레임 속도가 떨어질 때 도움이 될 수 있습니다. 대가: 전력, 발열, 소음이 늘어납니다. 배터리 사용 시에는 피하세요.</value></data>
+  <data name="NvidiaPreRenderedName" xml:space="preserve"><value>최대 사전 렌더링 프레임 수</value></data>
+  <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>프로세서가 한 프레임만 미리 준비하여, 그래픽 카드가 한계일 때 입력 지연을 줄입니다. DirectX 12 및 Vulkan 게임은 스스로 결정합니다. 대가: 프레임 속도가 낮아지거나 덜 고르게 될 수 있습니다.</value></data>
+  <data name="NvidiaTextureQualityName" xml:space="preserve"><value>텍스처 필터링 - 품질</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>가장 빠른 텍스처 필터링을 사용합니다. 이득은 작으며 그래픽 카드가 한계일 때만 의미가 있습니다. 대가: 비스듬히 본 텍스처가 반짝이거나 덜 선명해 보일 수 있습니다.</value></data>
+  <data name="NvidiaPower0" xml:space="preserve"><value>적응</value></data>
+  <data name="NvidiaPower1" xml:space="preserve"><value>최대 성능 선호</value></data>
+  <data name="NvidiaPower2" xml:space="preserve"><value>드라이버 제어</value></data>
+  <data name="NvidiaPower3" xml:space="preserve"><value>일관된 성능 선호</value></data>
+  <data name="NvidiaPower4" xml:space="preserve"><value>최소 전력 선호</value></data>
+  <data name="NvidiaPower5" xml:space="preserve"><value>최적 전원</value></data>
+  <data name="NvidiaTextureHighQuality" xml:space="preserve"><value>고품질</value></data>
+  <data name="NvidiaTextureQuality" xml:space="preserve"><value>품질</value></data>
+  <data name="NvidiaTexturePerformance" xml:space="preserve"><value>성능</value></data>
+  <data name="NvidiaTextureHighPerformance" xml:space="preserve"><value>고성능</value></data>
   <data name="TabTools" xml:space="preserve">
     <value>도구 및 자료</value>
   </data>

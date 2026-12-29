@@ -30,6 +30,42 @@
   <data name="TabChecks" xml:space="preserve">
     <value>Ayar denetimi</value>
   </data>
+  <data name="NvidiaTitle" xml:space="preserve"><value>NVIDIA sürücü ayarları</value></data>
+  <data name="NvidiaDescription" xml:space="preserve"><value>NVIDIA sürücüsünün birkaç genel ayarı; NVIDIA Denetim Masası'nda bulduklarınızla aynı. Yalnızca ihtiyacınız olanı seçin: kendi ayarı olmayan her programa, bir sonraki başlatılışından itibaren uygulanır. Kazanç oyuna bağlıdır ve garanti değildir.</value></data>
+  <data name="NvidiaApplySelected" xml:space="preserve"><value>Seçilenleri uygula</value></data>
+  <data name="NvidiaSelectFirst" xml:space="preserve"><value>Önce en az bir ayar seçin.</value></data>
+  <data name="NvidiaNow" xml:space="preserve"><value>Şu an: {0}</value></data>
+  <data name="NvidiaSuggested" xml:space="preserve"><value>Önerilen: {0}</value></data>
+  <data name="NvidiaAlreadySet" xml:space="preserve"><value>Zaten önerilen değere ayarlı.</value></data>
+  <data name="NvidiaDriverDefault" xml:space="preserve"><value>{0} (sürücü varsayılanı)</value></data>
+  <data name="NvidiaDriverDecides" xml:space="preserve"><value>sürücü karar verir</value></data>
+  <data name="NvidiaApplicationDecides" xml:space="preserve"><value>uygulama karar verir</value></data>
+  <data name="NvidiaUnlimited" xml:space="preserve"><value>sınırsız</value></data>
+  <data name="NvidiaUnsupported" xml:space="preserve"><value>Bu sürücü sürümünde kullanılamıyor.</value></data>
+  <data name="NvidiaUnavailable" xml:space="preserve"><value>Kullanılamıyor: NVIDIA sürücüsü yüklü değil veya yanıt vermiyor.</value></data>
+  <data name="NvidiaNeedsAdministrator" xml:space="preserve"><value>NVIDIA sürücüsü bu değişiklik için yönetici hakları istiyor. TweakHub'ı yönetici olarak başlatıp yeniden deneyin.</value></data>
+  <data name="NvidiaError" xml:space="preserve"><value>NVIDIA sürücüsü bir hata döndürdü ({0}).</value></data>
+  <data name="NvidiaVerifyFailed" xml:space="preserve"><value>Sürücü yeni değeri korumadı. Önceki değer kayıtlı ve hâlâ geri yüklenebilir.</value></data>
+  <data name="NvidiaApplyConfirm" xml:space="preserve"><value>Bu genel sürücü ayarları değiştirilsin mi? Önce geçerli değerler kaydedilir.</value></data>
+  <data name="NvidiaRestoreConfirm" xml:space="preserve"><value>TweakHub değiştirmeden önceki değer geri getirilsin mi?</value></data>
+  <data name="NvidiaShaderCacheName" xml:space="preserve"><value>Gölgelendirici önbellek boyutu</value></data>
+  <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>Sürücünün derlenen her gölgelendiriciyi saklamasını sağlar; böylece oyunlar takılmaya yol açabilen yeniden derlemeyi daha az yapar. Bedeli: daha fazla disk alanı.</value></data>
+  <data name="NvidiaPowerModeName" xml:space="preserve"><value>Güç yönetim modu</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Bir program ekran kartını kullanırken hafif yükte saat hızlarını düşürmek yerine yüksek tutar. Kare hızı saat hızlarıyla birlikte düşüyorsa yardımcı olabilir. Bedeli: daha fazla güç, ısı ve gürültü; pilde kaçının.</value></data>
+  <data name="NvidiaPreRenderedName" xml:space="preserve"><value>Maksimum önceden işlenmiş kare sayısı</value></data>
+  <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>İşlemci yalnızca bir kare önceden hazırlar; sınır ekran kartı olduğunda giriş gecikmesi azalır. DirectX 12 ve Vulkan oyunları kendileri karar verir. Bedeli: kare hızı düşebilir veya daha az düzenli olabilir.</value></data>
+  <data name="NvidiaTextureQualityName" xml:space="preserve"><value>Doku filtreleme - Kalite</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>En hızlı doku filtrelemeyi kullanır. Kazanç küçüktür ve yalnızca sınır ekran kartı olduğunda önem taşır. Bedeli: açılı görülen dokular titreşebilir veya daha az net görünebilir.</value></data>
+  <data name="NvidiaPower0" xml:space="preserve"><value>Uyarlanabilir</value></data>
+  <data name="NvidiaPower1" xml:space="preserve"><value>Maksimum performansı tercih et</value></data>
+  <data name="NvidiaPower2" xml:space="preserve"><value>Sürücü denetiminde</value></data>
+  <data name="NvidiaPower3" xml:space="preserve"><value>Tutarlı performansı tercih et</value></data>
+  <data name="NvidiaPower4" xml:space="preserve"><value>Minimum güç tüketimini tercih et</value></data>
+  <data name="NvidiaPower5" xml:space="preserve"><value>Optimum güç</value></data>
+  <data name="NvidiaTextureHighQuality" xml:space="preserve"><value>Yüksek kalite</value></data>
+  <data name="NvidiaTextureQuality" xml:space="preserve"><value>Kalite</value></data>
+  <data name="NvidiaTexturePerformance" xml:space="preserve"><value>Performans</value></data>
+  <data name="NvidiaTextureHighPerformance" xml:space="preserve"><value>Yüksek performans</value></data>
   <data name="TabTools" xml:space="preserve">
     <value>Araçlar ve kaynaklar</value>
   </data>

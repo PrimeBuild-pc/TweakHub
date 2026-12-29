@@ -30,6 +30,42 @@
   <data name="TabChecks" xml:space="preserve">
     <value>בדיקת כוונונים</value>
   </data>
+  <data name="NvidiaTitle" xml:space="preserve"><value>הגדרות מנהל ההתקן של NVIDIA</value></data>
+  <data name="NvidiaDescription" xml:space="preserve"><value>כמה הגדרות כלליות של מנהל ההתקן של NVIDIA, אותן הגדרות שבלוח הבקרה של NVIDIA. בחרו רק את מה שאתם צריכים: הן חלות על כל תוכנית ללא הגדרה משלה, בהפעלה הבאה שלה. השיפור תלוי במשחק ואינו מובטח.</value></data>
+  <data name="NvidiaApplySelected" xml:space="preserve"><value>החלת הנבחרות</value></data>
+  <data name="NvidiaSelectFirst" xml:space="preserve"><value>בחרו קודם לפחות הגדרה אחת.</value></data>
+  <data name="NvidiaNow" xml:space="preserve"><value>כעת: {0}</value></data>
+  <data name="NvidiaSuggested" xml:space="preserve"><value>מומלץ: {0}</value></data>
+  <data name="NvidiaAlreadySet" xml:space="preserve"><value>כבר מוגדר לערך המומלץ.</value></data>
+  <data name="NvidiaDriverDefault" xml:space="preserve"><value>{0} (ברירת המחדל של מנהל ההתקן)</value></data>
+  <data name="NvidiaDriverDecides" xml:space="preserve"><value>מנהל ההתקן מחליט</value></data>
+  <data name="NvidiaApplicationDecides" xml:space="preserve"><value>היישום מחליט</value></data>
+  <data name="NvidiaUnlimited" xml:space="preserve"><value>ללא הגבלה</value></data>
+  <data name="NvidiaUnsupported" xml:space="preserve"><value>לא זמין בגרסה זו של מנהל ההתקן.</value></data>
+  <data name="NvidiaUnavailable" xml:space="preserve"><value>לא זמין: מנהל ההתקן של NVIDIA אינו מותקן או אינו מגיב.</value></data>
+  <data name="NvidiaNeedsAdministrator" xml:space="preserve"><value>מנהל ההתקן של NVIDIA דורש הרשאות מנהל לשינוי זה. הפעילו את TweakHub כמנהל ונסו שוב.</value></data>
+  <data name="NvidiaError" xml:space="preserve"><value>מנהל ההתקן של NVIDIA החזיר שגיאה ({0}).</value></data>
+  <data name="NvidiaVerifyFailed" xml:space="preserve"><value>מנהל ההתקן לא שמר על הערך החדש. הערך הקודם שמור ועדיין אפשר לשחזר אותו.</value></data>
+  <data name="NvidiaApplyConfirm" xml:space="preserve"><value>לשנות את ההגדרות הכלליות האלה של מנהל ההתקן? תחילה נשמרים הערכים הנוכחיים.</value></data>
+  <data name="NvidiaRestoreConfirm" xml:space="preserve"><value>להחזיר את הערך שהיה לפני ש-TweakHub שינה אותו?</value></data>
+  <data name="NvidiaShaderCacheName" xml:space="preserve"><value>גודל מטמון ה-shader</value></data>
+  <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>מאפשר למנהל ההתקן לשמור כל shader שעבר הידור, כך שמשחקים מהדרים פחות מהם מחדש, פעולה שעלולה לגרום לגמגום. העלות: יותר מקום בדיסק.</value></data>
+  <data name="NvidiaPowerModeName" xml:space="preserve"><value>מצב ניהול צריכת חשמל</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>משאיר את תדרי כרטיס המסך גבוהים כשתוכנית משתמשת בו, במקום להוריד אותם בעומס קל. יכול לעזור כשקצב הפריימים יורד יחד עם התדרים. העלות: יותר חשמל, חום ורעש; הימנעו בעבודה על סוללה.</value></data>
+  <data name="NvidiaPreRenderedName" xml:space="preserve"><value>מספר מרבי של פריימים מעובדים מראש</value></data>
+  <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>המעבד מכין רק פריים אחד מראש, לפחות השהיית קלט כשכרטיס המסך הוא המגבלה. משחקי DirectX 12 ו-Vulkan מחליטים בעצמם. העלות: קצב הפריימים עלול לרדת או להיות פחות אחיד.</value></data>
+  <data name="NvidiaTextureQualityName" xml:space="preserve"><value>איכות סינון מרקמים</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>משתמש בסינון המרקמים המהיר ביותר. השיפור קטן ונחשב רק כשכרטיס המסך הוא המגבלה. העלות: מרקמים הנראים בזווית עלולים להבהב או להיראות פחות חדים.</value></data>
+  <data name="NvidiaPower0" xml:space="preserve"><value>מסתגל</value></data>
+  <data name="NvidiaPower1" xml:space="preserve"><value>העדפת ביצועים מרביים</value></data>
+  <data name="NvidiaPower2" xml:space="preserve"><value>בשליטת מנהל ההתקן</value></data>
+  <data name="NvidiaPower3" xml:space="preserve"><value>העדפת ביצועים עקביים</value></data>
+  <data name="NvidiaPower4" xml:space="preserve"><value>העדפת צריכת חשמל מזערית</value></data>
+  <data name="NvidiaPower5" xml:space="preserve"><value>צריכת חשמל מיטבית</value></data>
+  <data name="NvidiaTextureHighQuality" xml:space="preserve"><value>איכות גבוהה</value></data>
+  <data name="NvidiaTextureQuality" xml:space="preserve"><value>איכות</value></data>
+  <data name="NvidiaTexturePerformance" xml:space="preserve"><value>ביצועים</value></data>
+  <data name="NvidiaTextureHighPerformance" xml:space="preserve"><value>ביצועים גבוהים</value></data>
   <data name="TabTools" xml:space="preserve">
     <value>כלים ומשאבים</value>
   </data>

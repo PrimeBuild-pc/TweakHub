@@ -24,7 +24,7 @@ The project has a single maintainer, who holds all three roles and uses multi-fa
 
 ## Rules
 
-- TweakHub is open source (MIT) and contains no malware or potentially unwanted software.
+- TweakHub is open source (GPL-3.0-only) and contains no malware or potentially unwanted software.
 - It changes only what the user asks for, with a preview, a confirmation or an immediate Undo, and keeps backups to restore it (see the [README](../README.md)).
 - Every release asset has a SHA-256 file.
 - If a signed build is found to violate this policy, the certificate use is stopped and the incident is disclosed.

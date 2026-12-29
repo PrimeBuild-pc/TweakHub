@@ -30,6 +30,42 @@
   <data name="TabChecks" xml:space="preserve">
     <value>Tweak-Prüfung</value>
   </data>
+  <data name="NvidiaTitle" xml:space="preserve"><value>NVIDIA-Treibereinstellungen</value></data>
+  <data name="NvidiaDescription" xml:space="preserve"><value>Einige globale Einstellungen des NVIDIA-Treibers, dieselben wie in der NVIDIA Systemsteuerung. Wählen Sie nur, was Sie brauchen: Sie gelten für jedes Programm ohne eigene Einstellung, ab seinem nächsten Start. Der Gewinn hängt vom Spiel ab und ist nicht garantiert.</value></data>
+  <data name="NvidiaApplySelected" xml:space="preserve"><value>Ausgewählte anwenden</value></data>
+  <data name="NvidiaSelectFirst" xml:space="preserve"><value>Wählen Sie zuerst mindestens eine Einstellung aus.</value></data>
+  <data name="NvidiaNow" xml:space="preserve"><value>Aktuell: {0}</value></data>
+  <data name="NvidiaSuggested" xml:space="preserve"><value>Empfohlen: {0}</value></data>
+  <data name="NvidiaAlreadySet" xml:space="preserve"><value>Bereits auf den empfohlenen Wert gesetzt.</value></data>
+  <data name="NvidiaDriverDefault" xml:space="preserve"><value>{0} (Treiberstandard)</value></data>
+  <data name="NvidiaDriverDecides" xml:space="preserve"><value>der Treiber entscheidet</value></data>
+  <data name="NvidiaApplicationDecides" xml:space="preserve"><value>die Anwendung entscheidet</value></data>
+  <data name="NvidiaUnlimited" xml:space="preserve"><value>unbegrenzt</value></data>
+  <data name="NvidiaUnsupported" xml:space="preserve"><value>In dieser Treiberversion nicht verfügbar.</value></data>
+  <data name="NvidiaUnavailable" xml:space="preserve"><value>Nicht verfügbar: Der NVIDIA-Treiber ist nicht installiert oder antwortet nicht.</value></data>
+  <data name="NvidiaNeedsAdministrator" xml:space="preserve"><value>Der NVIDIA-Treiber verlangt für diese Änderung Administratorrechte. Starten Sie TweakHub als Administrator und versuchen Sie es erneut.</value></data>
+  <data name="NvidiaError" xml:space="preserve"><value>Der NVIDIA-Treiber hat einen Fehler zurückgegeben ({0}).</value></data>
+  <data name="NvidiaVerifyFailed" xml:space="preserve"><value>Der Treiber hat den neuen Wert nicht beibehalten. Der vorherige ist gespeichert und kann weiterhin wiederhergestellt werden.</value></data>
+  <data name="NvidiaApplyConfirm" xml:space="preserve"><value>Diese globalen Treibereinstellungen ändern? Die aktuellen Werte werden zuerst gespeichert.</value></data>
+  <data name="NvidiaRestoreConfirm" xml:space="preserve"><value>Den Wert wiederherstellen, der vor der Änderung durch TweakHub galt?</value></data>
+  <data name="NvidiaShaderCacheName" xml:space="preserve"><value>Shader-Cache-Größe</value></data>
+  <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>Lässt den Treiber jeden kompilierten Shader behalten, sodass Spiele weniger davon erneut kompilieren müssen. Das Kompilieren während des Spiels kann Ruckler verursachen. Preis: mehr Speicherplatz.</value></data>
+  <data name="NvidiaPowerModeName" xml:space="preserve"><value>Energieverwaltungsmodus</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Hält die Grafikkarte auf hohen Taktraten, solange ein Programm sie nutzt, statt sie bei geringer Last zu senken. Kann helfen, wenn die Bildrate zusammen mit dem Takt sinkt. Preis: mehr Strom, Wärme und Lärm; im Akkubetrieb vermeiden.</value></data>
+  <data name="NvidiaPreRenderedName" xml:space="preserve"><value>Maximale Anzahl der vorgerenderten Einzelbilder</value></data>
+  <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>Der Prozessor bereitet nur ein Bild im Voraus vor, für weniger Eingabeverzögerung, wenn die Grafikkarte die Grenze ist. DirectX 12- und Vulkan-Spiele entscheiden selbst. Preis: Die Bildrate kann sinken oder ungleichmäßiger werden.</value></data>
+  <data name="NvidiaTextureQualityName" xml:space="preserve"><value>Texturfilterung - Qualität</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>Verwendet die schnellste Texturfilterung. Der Gewinn ist klein und zählt nur, wenn die Grafikkarte die Grenze ist. Preis: Schräg betrachtete Texturen können flimmern oder weniger scharf wirken.</value></data>
+  <data name="NvidiaPower0" xml:space="preserve"><value>Adaptiv</value></data>
+  <data name="NvidiaPower1" xml:space="preserve"><value>Maximale Leistung bevorzugen</value></data>
+  <data name="NvidiaPower2" xml:space="preserve"><value>Treibergesteuert</value></data>
+  <data name="NvidiaPower3" xml:space="preserve"><value>Gleichbleibende Leistung bevorzugen</value></data>
+  <data name="NvidiaPower4" xml:space="preserve"><value>Minimalen Stromverbrauch bevorzugen</value></data>
+  <data name="NvidiaPower5" xml:space="preserve"><value>Optimale Leistung</value></data>
+  <data name="NvidiaTextureHighQuality" xml:space="preserve"><value>Hohe Qualität</value></data>
+  <data name="NvidiaTextureQuality" xml:space="preserve"><value>Qualität</value></data>
+  <data name="NvidiaTexturePerformance" xml:space="preserve"><value>Leistungsorientiert</value></data>
+  <data name="NvidiaTextureHighPerformance" xml:space="preserve"><value>Hohe Leistung</value></data>
   <data name="TabTools" xml:space="preserve">
     <value>Tools und Ressourcen</value>
   </data>
