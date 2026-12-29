@@ -36,7 +36,11 @@ public partial class AboutPage : Page
             LaunchWithoutUacState.NeedsAdministrator => L.Get("UI:LaunchWithoutUacNeedsAdministrator"),
             _ => string.Empty
         });
+        // Only after a declined prompt at launch: one restart instead of a prompt for every change.
+        RestartElevatedButton.Visibility = Elevation.CanRestartElevated ? Visibility.Visible : Visibility.Collapsed;
     }
+
+    private void RestartElevated_Click(object sender, RoutedEventArgs e) => App.RestartElevated();
 
     private void SetLaunchWithoutUacStatus(string message)
     {
