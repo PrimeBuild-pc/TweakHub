@@ -205,7 +205,7 @@ public class ShortcutServiceTests
         var categories = new[]
         {
             "System Utilities", "CPU & Memory", "Firmware & Power", "Monitoring & Diagnostics",
-            "GPU & Display", "Gaming & Input", "Storage & USB", "Network", "Audio",
+            "GPU & Display", "Gaming & Input", "Upscaling & Frame Generation", "Storage & USB", "Network", "Audio",
             "Benchmarks & Stability", "AI Tools", "Development & DevOps", "Recovery & Forensics",
             "OSINT & Security", "Latency & Input", "Deployment & PXE", "Endpoint Management",
             "Backup & Diagnostics"
@@ -258,6 +258,10 @@ public class ShortcutServiceTests
     [TestCase("Sergei Strelec WinPE", "https://sergeistrelec.name/winpe-10-8-sergei-strelec-english/", "Recovery & Forensics")]
     [TestCase("Hiren's BootCD PE", "https://www.hirensbootcd.org/", "Recovery & Forensics")]
     [TestCase("SCSKiller", "", "Gaming & Input", "BlueHeisenberg.SCSKiller", "https://github.com/BlueHeisenberg/SCSKiller/releases")]
+    [TestCase("AMDNR", "https://github.com/3zwr1/AMD-NR---OptiScaler/releases/latest", "Upscaling & Frame Generation")]
+    [TestCase("Optimizer", "https://github.com/hellzerg/optimizer/releases/latest", "System Utilities")]
+    [TestCase("optimizerDuck", "https://github.com/itsfatduck/optimizerDuck/releases/latest", "System Utilities")]
+    [TestCase("Platinum Optimizer", "https://github.com/beltraminoalessio/platinum-optimizer/releases/latest", "System Utilities")]
     [TestCase("OpenBoardView", "https://github.com/OpenBoardView/OpenBoardView/releases/latest", "Monitoring & Diagnostics")]
     [TestCase("GoInterruptPolicy", "https://github.com/spddl/GoInterruptPolicy", "Latency & Input")]
     [TestCase("USB Latency Analyzer (CPU Direct)", "https://tools.mariusheier.com/cpudirect.html", "Latency & Input")]
