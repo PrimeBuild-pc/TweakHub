@@ -51,7 +51,7 @@
   <data name="NvidiaShaderCacheName" xml:space="preserve"><value>着色器缓存大小</value></data>
   <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>让驱动程序保留所有已编译的着色器，使游戏减少重新编译（这可能导致卡顿）。代价：占用更多磁盘空间。</value></data>
   <data name="NvidiaPowerModeName" xml:space="preserve"><value>电源管理模式</value></data>
-  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>当程序使用显卡时保持高频率，而不是在轻负载下降频。当帧率随频率下降时可能有帮助。代价：功耗、发热和噪音增加；使用电池时请避免。</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>“最佳功率”是驱动程序的默认值，在游戏不需要时让显卡降频。“最高性能优先”则保持高频率：当帧率随频率下降时可能有帮助，但功耗、发热和噪音会增加。</value></data>
   <data name="NvidiaPreRenderedName" xml:space="preserve"><value>最大预渲染帧数</value></data>
   <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>处理器只提前准备一帧，在显卡成为瓶颈时减少输入延迟。DirectX 12 和 Vulkan 游戏自行决定。代价：帧率可能降低或变得不太稳定。</value></data>
   <data name="NvidiaTextureQualityName" xml:space="preserve"><value>纹理过滤 - 质量</value></data>

@@ -51,7 +51,7 @@
   <data name="NvidiaShaderCacheName" xml:space="preserve"><value>Размер кэша шейдеров</value></data>
   <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>Позволяет драйверу хранить все скомпилированные шейдеры, чтобы игры реже компилировали их заново. Компиляция во время игры может вызывать рывки. Цена: больше места на диске.</value></data>
   <data name="NvidiaPowerModeName" xml:space="preserve"><value>Режим управления электропитанием</value></data>
-  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Держит высокие частоты видеокарты, пока программа её использует, вместо их снижения при малой нагрузке. Может помочь, когда частота кадров падает вместе с частотами. Цена: больше энергии, тепла и шума; не используйте от батареи.</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Оптимальное энергопотребление, значение самого драйвера, позволяет видеокарте снижать частоты, когда игре они не нужны. Предпочтителен режим максимальной производительности держит их высокими: это может помочь, когда частота кадров падает вместе с частотами, но стоит больше энергии, тепла и шума.</value></data>
   <data name="NvidiaPreRenderedName" xml:space="preserve"><value>Максимальное количество заранее подготовленных кадров</value></data>
   <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>Процессор готовит лишь один кадр заранее, чтобы снизить задержку ввода, когда всё упирается в видеокарту. Игры DirectX 12 и Vulkan решают сами. Цена: частота кадров может снизиться или стать менее ровной.</value></data>
   <data name="NvidiaTextureQualityName" xml:space="preserve"><value>Фильтрация текстур — качество</value></data>

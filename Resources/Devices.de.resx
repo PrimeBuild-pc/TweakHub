@@ -51,7 +51,7 @@
   <data name="NvidiaShaderCacheName" xml:space="preserve"><value>Shader-Cache-Größe</value></data>
   <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>Lässt den Treiber jeden kompilierten Shader behalten, sodass Spiele weniger davon erneut kompilieren müssen. Das Kompilieren während des Spiels kann Ruckler verursachen. Preis: mehr Speicherplatz.</value></data>
   <data name="NvidiaPowerModeName" xml:space="preserve"><value>Energieverwaltungsmodus</value></data>
-  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Hält die Grafikkarte auf hohen Taktraten, solange ein Programm sie nutzt, statt sie bei geringer Last zu senken. Kann helfen, wenn die Bildrate zusammen mit dem Takt sinkt. Preis: mehr Strom, Wärme und Lärm; im Akkubetrieb vermeiden.</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Optimale Leistung, der Wert des Treibers, lässt die Grafikkarte den Takt senken, wenn ein Spiel ihn nicht braucht. Maximale Leistung bevorzugen hält ihn hoch: Das kann helfen, wenn die Bildrate zusammen mit dem Takt sinkt, kostet aber mehr Strom, Wärme und Lärm.</value></data>
   <data name="NvidiaPreRenderedName" xml:space="preserve"><value>Maximale Anzahl der vorgerenderten Einzelbilder</value></data>
   <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>Der Prozessor bereitet nur ein Bild im Voraus vor, für weniger Eingabeverzögerung, wenn die Grafikkarte die Grenze ist. DirectX 12- und Vulkan-Spiele entscheiden selbst. Preis: Die Bildrate kann sinken oder ungleichmäßiger werden.</value></data>
   <data name="NvidiaTextureQualityName" xml:space="preserve"><value>Texturfilterung - Qualität</value></data>

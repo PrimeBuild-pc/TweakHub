@@ -57,7 +57,7 @@ internal sealed class NvidiaSettingsService(INvidiaDrs driver, string backupPath
     internal static readonly NvidiaSetting[] Settings =
     [
         new(ShaderCacheSize, "NvidiaShaderCache", uint.MaxValue), // PS_SHADERDISKCACHE_MAX_SIZE_MAX
-        new(PowerMode, "NvidiaPowerMode", 1, 5), // PREFERRED_PSTATE_PREFER_MAX, or the driver's default OPTIMAL_POWER
+        new(PowerMode, "NvidiaPowerMode", 5, 1), // PREFERRED_PSTATE_OPTIMAL_POWER (the driver's default), or PREFER_MAX for who wants it
         new(PreRenderedFrames, "NvidiaPreRendered", 1),
         new(TextureQuality, "NvidiaTextureQuality", 0x14), // QUALITY_ENHANCEMENTS_HIGHPERFORMANCE
         new(AnisoSampleOptimization, "NvidiaAnisoOptimization", 1),

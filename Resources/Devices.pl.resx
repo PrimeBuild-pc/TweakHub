@@ -51,7 +51,7 @@
   <data name="NvidiaShaderCacheName" xml:space="preserve"><value>Rozmiar pamięci podręcznej modułów cieniujących</value></data>
   <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>Pozwala sterownikowi przechowywać wszystkie skompilowane shadery, więc gry rzadziej kompilują je ponownie. Kompilacja w trakcie gry może powodować przycinanie. Koszt: więcej miejsca na dysku.</value></data>
   <data name="NvidiaPowerModeName" xml:space="preserve"><value>Tryb zarządzania zasilaniem</value></data>
-  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Utrzymuje wysokie taktowanie karty graficznej, gdy używa jej program, zamiast obniżać je przy małym obciążeniu. Może pomóc, gdy liczba klatek spada razem z taktowaniem. Koszt: więcej prądu, ciepła i hałasu; unikaj na baterii.</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Optymalne zasilanie, wartość sterownika, pozwala karcie graficznej obniżać taktowanie, gdy gra go nie potrzebuje. Preferuj maksymalną wydajność utrzymuje je wysoko: może pomóc, gdy liczba klatek spada razem z taktowaniem, kosztem większego poboru prądu, ciepła i hałasu.</value></data>
   <data name="NvidiaPreRenderedName" xml:space="preserve"><value>Maksymalna liczba wstępnie renderowanych klatek</value></data>
   <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>Procesor przygotowuje tylko jedną klatkę naprzód, co zmniejsza opóźnienie sterowania, gdy ograniczeniem jest karta graficzna. Gry DirectX 12 i Vulkan decydują same. Koszt: liczba klatek może spaść lub być mniej równa.</value></data>
   <data name="NvidiaTextureQualityName" xml:space="preserve"><value>Filtrowanie tekstur - Jakość</value></data>

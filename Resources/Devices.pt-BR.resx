@@ -51,7 +51,7 @@
   <data name="NvidiaShaderCacheName" xml:space="preserve"><value>Tamanho do cache de sombreamento</value></data>
   <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>Permite que o driver guarde todos os shaders compilados, assim os jogos recompilam menos deles. Compilar durante o jogo pode causar engasgos. Custo: mais espaço em disco.</value></data>
   <data name="NvidiaPowerModeName" xml:space="preserve"><value>Modo de gerenciamento de energia</value></data>
-  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Mantém a placa de vídeo em frequências altas enquanto um programa a usa, em vez de reduzi-las com carga leve. Pode ajudar quando a taxa de quadros cai junto com as frequências. Custo: mais consumo, calor e ruído; evite na bateria.</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Energia ideal, o valor do driver, deixa a placa de vídeo reduzir as frequências quando um jogo não precisa delas. Preferir desempenho máximo as mantém altas: pode ajudar quando a taxa de quadros cai junto com as frequências, ao custo de mais consumo, calor e ruído.</value></data>
   <data name="NvidiaPreRenderedName" xml:space="preserve"><value>Máximo de quadros pré-renderizados</value></data>
   <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>O processador prepara apenas um quadro por vez à frente, para menos atraso nos comandos quando o limite é a placa de vídeo. Jogos DirectX 12 e Vulkan decidem sozinhos. Custo: pode reduzir a taxa de quadros ou torná-la menos regular.</value></data>
   <data name="NvidiaTextureQualityName" xml:space="preserve"><value>Filtragem de textura - Qualidade</value></data>

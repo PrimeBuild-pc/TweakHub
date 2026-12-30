@@ -51,7 +51,7 @@
   <data name="NvidiaShaderCacheName" xml:space="preserve"><value>Shader cache size</value></data>
   <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>Lets the driver keep every compiled shader, so games have to compile fewer of them again. Compiling while you play can cause stutter. Cost: more disk space.</value></data>
   <data name="NvidiaPowerModeName" xml:space="preserve"><value>Power management mode</value></data>
-  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Keeps the graphics card at high clocks while a program uses it, instead of lowering them under light load. It can help where the frame rate drops because the clocks do. Cost: more power, heat and noise; avoid it on battery.</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Optimal power, the driver's own value, lets the graphics card lower its clocks when a game does not need them. Prefer maximum performance keeps them high: it can help where the frame rate drops because the clocks do, at the cost of more power, heat and noise.</value></data>
   <data name="NvidiaPreRenderedName" xml:space="preserve"><value>Maximum pre-rendered frames</value></data>
   <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>Lets the processor prepare only one frame ahead, for less input delay when the graphics card is the limit. DirectX 12 and Vulkan games decide by themselves. Cost: it can lower the frame rate or make it less regular.</value></data>
   <data name="NvidiaTextureQualityName" xml:space="preserve"><value>Texture filtering quality</value></data>

@@ -51,7 +51,7 @@
   <data name="NvidiaShaderCacheName" xml:space="preserve"><value>Ukuran cache shader</value></data>
   <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>Membuat driver menyimpan semua shader yang dikompilasi, sehingga game lebih jarang mengompilasi ulang. Kompilasi saat bermain dapat menyebabkan tersendat. Biaya: ruang disk lebih banyak.</value></data>
   <data name="NvidiaPowerModeName" xml:space="preserve"><value>Mode manajemen daya</value></data>
-  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Menjaga clock kartu grafis tetap tinggi saat dipakai program, alih-alih menurunkannya pada beban ringan. Dapat membantu jika frame rate turun karena clock turun. Biaya: daya, panas, dan kebisingan lebih besar; hindari saat memakai baterai.</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Daya optimal, nilai bawaan driver, membiarkan kartu grafis menurunkan clock saat game tidak membutuhkannya. Utamakan performa maksimum menjaganya tetap tinggi: dapat membantu jika frame rate turun karena clock turun, dengan biaya daya, panas, dan kebisingan lebih besar.</value></data>
   <data name="NvidiaPreRenderedName" xml:space="preserve"><value>Jumlah maksimum frame pra-render</value></data>
   <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>Prosesor hanya menyiapkan satu frame di muka, sehingga jeda input berkurang saat kartu grafis menjadi batasnya. Game DirectX 12 dan Vulkan menentukan sendiri. Biaya: frame rate bisa turun atau kurang stabil.</value></data>
   <data name="NvidiaTextureQualityName" xml:space="preserve"><value>Kualitas pemfilteran tekstur</value></data>

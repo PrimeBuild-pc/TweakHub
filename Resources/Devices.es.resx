@@ -51,7 +51,7 @@
   <data name="NvidiaShaderCacheName" xml:space="preserve"><value>Tamaño de caché del sombreador</value></data>
   <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>Permite que el controlador conserve todos los sombreadores compilados, así los juegos vuelven a compilar menos. Compilar durante la partida puede causar tirones. Coste: más espacio en disco.</value></data>
   <data name="NvidiaPowerModeName" xml:space="preserve"><value>Modo de control de energía</value></data>
-  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Mantiene altas las frecuencias de la tarjeta gráfica mientras un programa la usa, en lugar de bajarlas con poca carga. Puede ayudar si los fotogramas caen porque bajan las frecuencias. Coste: más consumo, calor y ruido; evítalo con batería.</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Energía óptima, el valor del controlador, deja que la tarjeta gráfica baje las frecuencias cuando un juego no las necesita. Preferir rendimiento máximo las mantiene altas: puede ayudar si los fotogramas caen porque bajan las frecuencias, a cambio de más consumo, calor y ruido.</value></data>
   <data name="NvidiaPreRenderedName" xml:space="preserve"><value>Máximo de fotogramas renderizados previamente</value></data>
   <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>El procesador prepara solo un fotograma por adelantado, para reducir el retraso de los controles cuando el límite es la tarjeta gráfica. Los juegos de DirectX 12 y Vulkan deciden por sí mismos. Coste: puede bajar los fotogramas por segundo o hacerlos menos regulares.</value></data>
   <data name="NvidiaTextureQualityName" xml:space="preserve"><value>Filtrado de texturas - Calidad</value></data>

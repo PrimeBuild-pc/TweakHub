@@ -51,7 +51,7 @@
   <data name="NvidiaShaderCacheName" xml:space="preserve"><value>셰이더 캐시 크기</value></data>
   <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>드라이버가 컴파일된 셰이더를 모두 보관하게 하여, 끊김을 유발할 수 있는 게임의 재컴파일을 줄입니다. 대가: 디스크 공간이 더 필요합니다.</value></data>
   <data name="NvidiaPowerModeName" xml:space="preserve"><value>전원 관리 모드</value></data>
-  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>부하가 가벼울 때 클럭을 낮추지 않고, 프로그램이 사용하는 동안 그래픽 카드를 높은 클럭으로 유지합니다. 클럭 저하로 프레임 속도가 떨어질 때 도움이 될 수 있습니다. 대가: 전력, 발열, 소음이 늘어납니다. 배터리 사용 시에는 피하세요.</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>드라이버 기본값인 '최적 전원'은 게임에 필요하지 않을 때 그래픽 카드가 클럭을 낮추게 합니다. '최대 성능 선호'는 클럭을 높게 유지합니다. 클럭 저하로 프레임 속도가 떨어질 때 도움이 될 수 있지만 전력, 발열, 소음이 늘어납니다.</value></data>
   <data name="NvidiaPreRenderedName" xml:space="preserve"><value>최대 사전 렌더링 프레임 수</value></data>
   <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>프로세서가 한 프레임만 미리 준비하여, 그래픽 카드가 한계일 때 입력 지연을 줄입니다. DirectX 12 및 Vulkan 게임은 스스로 결정합니다. 대가: 프레임 속도가 낮아지거나 덜 고르게 될 수 있습니다.</value></data>
   <data name="NvidiaTextureQualityName" xml:space="preserve"><value>텍스처 필터링 - 품질</value></data>

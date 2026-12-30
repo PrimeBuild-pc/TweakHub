@@ -51,7 +51,7 @@
   <data name="NvidiaShaderCacheName" xml:space="preserve"><value>Taille du cache de shaders</value></data>
   <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>Permet au pilote de conserver tous les shaders compilés : les jeux en recompilent moins. La compilation en cours de jeu peut causer des saccades. Coût : plus d’espace disque.</value></data>
   <data name="NvidiaPowerModeName" xml:space="preserve"><value>Mode de gestion de l’alimentation</value></data>
-  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Maintient des fréquences élevées sur la carte graphique tant qu’un programme l’utilise, au lieu de les baisser à faible charge. Utile quand la fréquence d’images chute avec les fréquences. Coût : plus de consommation, de chaleur et de bruit ; à éviter sur batterie.</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Alimentation optimale, la valeur du pilote, laisse la carte graphique baisser ses fréquences quand un jeu n’en a pas besoin. Privilégier les performances maximales les maintient élevées : utile quand la fréquence d’images chute avec les fréquences, au prix de plus de consommation, de chaleur et de bruit.</value></data>
   <data name="NvidiaPreRenderedName" xml:space="preserve"><value>Nombre maximal d’images pré-calculées</value></data>
   <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>Le processeur ne prépare qu’une image à l’avance, pour réduire le délai des commandes quand la carte graphique est la limite. Les jeux DirectX 12 et Vulkan décident eux-mêmes. Coût : la fréquence d’images peut baisser ou devenir moins régulière.</value></data>
   <data name="NvidiaTextureQualityName" xml:space="preserve"><value>Filtrage des textures - Qualité</value></data>

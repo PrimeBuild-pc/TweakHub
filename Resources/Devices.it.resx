@@ -51,7 +51,7 @@
   <data name="NvidiaShaderCacheName" xml:space="preserve"><value>Dimensione della cache degli shader</value></data>
   <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>Permette al driver di conservare tutti gli shader compilati: i giochi ne ricompilano meno, operazione che può causare scatti. Costo: più spazio su disco.</value></data>
   <data name="NvidiaPowerModeName" xml:space="preserve"><value>Modalità di gestione dell'alimentazione</value></data>
-  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Mantiene alte le frequenze della scheda video mentre un programma la usa, invece di abbassarle con carichi leggeri. Può aiutare se i fotogrammi calano insieme alle frequenze. Costo: più consumo, calore e rumore; da evitare a batteria.</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Consumo ottimale, il valore del driver, lascia che la scheda video abbassi le frequenze quando un gioco non ne ha bisogno. Preferisci le prestazioni massime le tiene alte: può aiutare se i fotogrammi calano insieme alle frequenze, al costo di più consumo, calore e rumore.</value></data>
   <data name="NvidiaPreRenderedName" xml:space="preserve"><value>Numero massimo di fotogrammi pre-renderizzati</value></data>
   <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>Il processore prepara un solo fotogramma in anticipo, per ridurre il ritardo dei comandi quando il limite è la scheda video. I giochi DirectX 12 e Vulkan decidono da soli. Costo: può ridurre i fotogrammi al secondo o renderli meno regolari.</value></data>
   <data name="NvidiaTextureQualityName" xml:space="preserve"><value>Qualità del filtro texture</value></data>

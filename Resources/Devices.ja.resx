@@ -51,7 +51,7 @@
   <data name="NvidiaShaderCacheName" xml:space="preserve"><value>シェーダー キャッシュ サイズ</value></data>
   <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>コンパイル済みのシェーダーをすべてドライバーが保持できるようにし、カクつきの原因になる再コンパイルをゲームで減らします。代償: ディスク使用量が増えます。</value></data>
   <data name="NvidiaPowerModeName" xml:space="preserve"><value>電源管理モード</value></data>
-  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>軽い負荷でクロックを下げず、プログラムが使用している間はグラフィックス カードを高クロックに保ちます。クロック低下でフレームレートが落ちる場合に役立ちます。代償: 消費電力、発熱、騒音が増えます。バッテリー使用時は避けてください。</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>ドライバー本来の値である「最適電力」では、ゲームが必要としないときにグラフィックス カードがクロックを下げます。「パフォーマンス最大化を優先」は高クロックを保ちます。クロック低下でフレームレートが落ちる場合に役立ちますが、消費電力、発熱、騒音が増えます。</value></data>
   <data name="NvidiaPreRenderedName" xml:space="preserve"><value>レンダリング前最大フレーム数</value></data>
   <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>プロセッサが先に準備するフレームを 1 つだけにし、グラフィックス カードが限界の場合の入力遅延を減らします。DirectX 12 と Vulkan のゲームは自身で決定します。代償: フレームレートが下がるか、不安定になることがあります。</value></data>
   <data name="NvidiaTextureQualityName" xml:space="preserve"><value>テクスチャ フィルタリング - クオリティ</value></data>

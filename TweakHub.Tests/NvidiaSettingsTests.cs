@@ -11,7 +11,7 @@ public class NvidiaSettingsTests
     private sealed class FakeDriver : INvidiaDrs
     {
         public Dictionary<uint, uint> User { get; } = [];
-        public Dictionary<uint, uint> Predefined { get; } = new() { [NvidiaSettingsService.PowerMode] = 5 };
+        public Dictionary<uint, uint> Predefined { get; } = new() { [NvidiaSettingsService.PowerMode] = 0 };
         public HashSet<uint> Unknown { get; } = [];
         public bool Present = true, IgnoreSaves;
         public int? SaveError;
@@ -72,7 +72,7 @@ public class NvidiaSettingsTests
         _driver.User[Frames] = 3;
         uint[] ids = [Power, Cache, Frames];
         Assert.That(_service.Apply(ids), Is.Null);
-        Assert.That(_driver.User, Is.EquivalentTo(new Dictionary<uint, uint> { [Power] = 1, [Cache] = uint.MaxValue, [Frames] = 1 }));
+        Assert.That(_driver.User, Is.EquivalentTo(new Dictionary<uint, uint> { [Power] = 5, [Cache] = uint.MaxValue, [Frames] = 1 }));
 
         // A new service, as after a restart of the app.
         _service = new NvidiaSettingsService(_driver, BackupPath);
@@ -86,16 +86,16 @@ public class NvidiaSettingsTests
     [Test]
     public void AUserValueEqualToTheDriversOwnIsStillTheUsers()
     {
-        _driver.User[Power] = 5;
+        _driver.User[Power] = 0;
         Assert.That(_service.Apply([Power]), Is.Null);
         Assert.That(_service.Restore([Power]), Is.Null);
-        Assert.That(_driver.User[Power], Is.EqualTo(5));
+        Assert.That(_driver.User[Power], Is.Zero);
     }
 
     [Test]
     public void WhatIsAlreadySetIsNotTouchedAndLeavesNoBackup()
     {
-        _driver.User[Power] = 1;
+        _driver.User[Power] = 5;
         Assert.That(State(Power).CanApply, Is.False);
         Assert.That(_service.Apply([Power]), Is.Null);
         Assert.That(_driver.Saves, Is.Zero);
@@ -105,11 +105,10 @@ public class NvidiaSettingsTests
     [Test]
     public void TheAlternativeValueCanBeAppliedAndUndone()
     {
-        Assert.That(State(Power).CanUseAlternative, Is.False, "The driver's own value is already the alternative");
         _service.Apply([Power]);
-        Assert.That(State(Power).CanUseAlternative, Is.True);
         Assert.That(_service.ApplyAlternative(Power), Is.Null);
-        Assert.That(_driver.User[Power], Is.EqualTo(5));
+        Assert.That(_driver.User[Power], Is.EqualTo(1));
+        Assert.That(State(Power).CanUseAlternative, Is.False, "Already on the alternative");
         Assert.That(_service.Restore([Power]), Is.Null);
         Assert.That(_driver.User, Is.Empty, "Back to the driver's own value, not to the suggestion applied first");
     }

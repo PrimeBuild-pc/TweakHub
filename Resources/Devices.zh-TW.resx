@@ -51,7 +51,7 @@
   <data name="NvidiaShaderCacheName" xml:space="preserve"><value>著色器快取大小</value></data>
   <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>讓驅動程式保留所有已編譯的著色器，使遊戲減少重新編譯（這可能造成卡頓）。代價：佔用更多磁碟空間。</value></data>
   <data name="NvidiaPowerModeName" xml:space="preserve"><value>電源管理模式</value></data>
-  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>當程式使用顯示卡時維持高時脈，而不是在輕負載時降頻。當影格率隨時脈下降時可能有幫助。代價：耗電、發熱和噪音增加；使用電池時請避免。</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>「最佳電源」是驅動程式的預設值，會在遊戲不需要時讓顯示卡降頻。「偏好最高效能」則維持高時脈：當影格率隨時脈下降時可能有幫助，但耗電、發熱和噪音會增加。</value></data>
   <data name="NvidiaPreRenderedName" xml:space="preserve"><value>預先渲染影格最大數量</value></data>
   <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>處理器只提前準備一個影格，在顯示卡成為瓶頸時減少輸入延遲。DirectX 12 和 Vulkan 遊戲自行決定。代價：影格率可能降低或變得較不穩定。</value></data>
   <data name="NvidiaTextureQualityName" xml:space="preserve"><value>紋理過濾 - 品質</value></data>
