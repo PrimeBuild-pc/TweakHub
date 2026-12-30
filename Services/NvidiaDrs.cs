@@ -9,6 +9,8 @@ internal readonly record struct DrsValue(uint? Value, bool IsUser);
 /// <summary>One open copy of the NVIDIA driver settings. Nothing reaches the driver before <see cref="Save"/>.</summary>
 internal interface INvidiaDrsSession : IDisposable
 {
+    /// <summary>The first NVIDIA card's name, empty when the driver does not say.</summary>
+    string GpuName { get; }
     /// <summary>Whether this driver knows the setting.</summary>
     bool Supports(uint id);
     DrsValue Read(uint id);
@@ -41,7 +43,7 @@ internal sealed unsafe class NvidiaDrs : INvidiaDrs
     [DefaultDllImportSearchPaths(DllImportSearchPath.System32)] // the driver installs it there; never load one from another folder
     private static extern IntPtr QueryInterface(uint id);
 
-    private const int Ok = 0, SettingNotFound = -160;
+    private const int Ok = 0, NotSupported = -104, SettingNotFound = -160;
 
     private static IntPtr Function(uint id, string name) =>
         QueryInterface(id) is var pointer && pointer != IntPtr.Zero ? pointer : throw new NvidiaDrsException(name, -3); // NVAPI_NO_IMPLEMENTATION
@@ -147,10 +149,32 @@ internal sealed unsafe class NvidiaDrs : INvidiaDrs
             return Layout.Parse(buffer) ?? throw new NvidiaDrsException(name, SettingNotFound);
         }
 
+        public string GpuName
+        {
+            get
+            {
+                if (QueryInterface(0xe5ac921f) is var enumerate && enumerate == IntPtr.Zero) return string.Empty; // NvAPI_EnumPhysicalGPUs
+                if (QueryInterface(0xceee8e9f) is var fullName && fullName == IntPtr.Zero) return string.Empty; // NvAPI_GPU_GetFullName
+                IntPtr* cards = stackalloc IntPtr[64];
+                int count;
+                if (((delegate* unmanaged[Cdecl]<IntPtr*, int*, int>)enumerate)(cards, &count) != Ok || count < 1) return string.Empty;
+                byte* name = stackalloc byte[64];
+                return ((delegate* unmanaged[Cdecl]<IntPtr, byte*, int>)fullName)(cards[0], name) == Ok
+                    ? Marshal.PtrToStringAnsi((IntPtr)name) ?? string.Empty : string.Empty;
+            }
+        }
+
         public void Write(uint id, uint value)
         {
             fixed (byte* pointer = Layout.ForWrite(id, value))
-                Check(((delegate* unmanaged[Cdecl]<IntPtr, IntPtr, byte*, int>)Function(0x577dd202, "NvAPI_DRS_SetSetting"))(_session, _profile, pointer), "NvAPI_DRS_SetSetting");
+            {
+                var status = ((delegate* unmanaged[Cdecl]<IntPtr, IntPtr, byte*, int>)Function(0x577dd202, "NvAPI_DRS_SetSetting"))(_session, _profile, pointer);
+                // Driver 616 refuses some settings (Ansel) here but stores them through the newer entry point that
+                // NVIDIA Profile Inspector calls. It is not in the public headers, so it is only the second try.
+                if (status == NotSupported && QueryInterface(0x8a2cf5f5) is var newer && newer != IntPtr.Zero)
+                    status = ((delegate* unmanaged[Cdecl]<IntPtr, IntPtr, byte*, uint, uint, int>)newer)(_session, _profile, pointer, 0, 0);
+                Check(status, "NvAPI_DRS_SetSetting");
+            }
         }
 
         public void Delete(uint id)

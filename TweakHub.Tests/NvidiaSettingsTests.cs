@@ -18,6 +18,7 @@ public class NvidiaSettingsTests
         public uint? Unreadable;
         public int Saves, OpenSessions;
         public Action? OnWrite;
+        public string Gpu = "NVIDIA GeForce RTX 5060 Ti";
 
         public INvidiaDrsSession? Open() => Present ? new Session(this) : null;
 
@@ -26,6 +27,7 @@ public class NvidiaSettingsTests
             private readonly FakeDriver _driver;
             private readonly Dictionary<uint, uint> _user;
             public Session(FakeDriver driver) { _driver = driver; _user = new(driver.User); driver.OpenSessions++; }
+            public string GpuName => _driver.Gpu;
             public bool Supports(uint id) => !_driver.Unknown.Contains(id);
             public DrsValue Read(uint id) => id == _driver.Unreadable ? throw new NvidiaDrsException("NvAPI_DRS_GetSetting", -1) : _user.TryGetValue(id, out var value) ? new(value, true)
                 : _driver.Predefined.TryGetValue(id, out var own) ? new(own, false) : new(null, false);
@@ -121,6 +123,36 @@ public class NvidiaSettingsTests
         _service.Apply([Power]);
         Assert.That(_service.Restore([Power]), Is.Null);
         Assert.That(_driver.User, Is.Empty, "The driver decided before, not the alternative");
+    }
+
+    [Test]
+    public void TheDlssPresetIsAppliedWithItsOverrideSwitchedOn()
+    {
+        const uint preset = NvidiaSettingsService.DlssPreset, overrideOn = NvidiaSettingsService.DlssOverride;
+        // The preset alone does nothing, so it does not count as set.
+        _driver.User[preset] = NvidiaSettingsService.DlssPresetLatest;
+        Assert.That(State(preset).CanApply, Is.True);
+        Assert.That(_service.Apply([preset]), Is.Null);
+        Assert.That(_driver.User[overrideOn], Is.EqualTo(1));
+        Assert.That(_service.ApplyAlternative(preset), Is.Null);
+        Assert.That(_service.Restore([preset]), Is.Null);
+        Assert.That(_driver.User, Is.EquivalentTo(new Dictionary<uint, uint> { [preset] = NvidiaSettingsService.DlssPresetLatest }));
+    }
+
+    [TestCase("NVIDIA GeForce RTX 2060", true)]
+    [TestCase("NVIDIA GeForce RTX 3080 Ti Laptop GPU", true)]
+    [TestCase("NVIDIA RTX A4000", true)]
+    [TestCase("Quadro RTX 5000", true)]
+    [TestCase("NVIDIA GeForce RTX 4090", false)]
+    [TestCase("NVIDIA GeForce RTX 5060 Ti", false)]
+    [TestCase("NVIDIA RTX 2000 Ada Generation", false)]
+    [TestCase("", false)]
+    public void TheSuggestedDlssPresetDependsOnTheCard(string gpu, bool older)
+    {
+        _driver.Gpu = gpu;
+        var setting = State(NvidiaSettingsService.DlssPreset).Setting;
+        Assert.That(setting.Target, Is.EqualTo(older ? 11u : NvidiaSettingsService.DlssPresetLatest));
+        Assert.That(setting.Alternative, Is.EqualTo(older ? NvidiaSettingsService.DlssPresetLatest : 11u));
     }
 
     [Test]
