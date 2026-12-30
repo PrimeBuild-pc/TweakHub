@@ -46,6 +46,8 @@
     <td align="center"><a href="assets/screenshots/usb-input.png"><img src="assets/screenshots/usb-input.png" alt="USB and input" width="440"></a><br><sub><b>Devices · USB &amp; input</b></sub></td>
     <td align="center"><a href="assets/screenshots/usb-topology.png"><img src="assets/screenshots/usb-topology.png" alt="USB controllers, hubs and logical ports" width="440"></a><br><sub><b>Devices · USB topology</b></sub></td>
     <td align="center"><a href="assets/screenshots/tweak-check.png"><img src="assets/screenshots/tweak-check.png" alt="Tweak check" width="440"></a><br><sub><b>Devices · Tweak check</b></sub></td>
+    <td align="center"><a href="assets/screenshots/repair.png"><img src="assets/screenshots/repair.png" alt="Repair section asking what is happening" width="440"></a><br><sub><b>Repair</b></sub></td>
+    <td align="center"><a href="assets/screenshots/cleanup.png"><img src="assets/screenshots/cleanup.png" alt="Cleanup section with space per drive and files safe to remove" width="440"></a><br><sub><b>Cleanup</b></sub></td>
     <td align="center"><a href="assets/screenshots/power-plan.png"><img src="assets/screenshots/power-plan.png" alt="Power plan editor" width="440"></a><br><sub><b>Power plan</b></sub></td>
     <td align="center"><a href="assets/screenshots/automated-scripts.png"><img src="assets/screenshots/automated-scripts.png" alt="Automated scripts and playbooks" width="440"></a><br><sub><b>Automated Scripts</b></sub></td>
     <td align="center"><a href="assets/screenshots/external-tools.png"><img src="assets/screenshots/external-tools.png" alt="External tools" width="440"></a><br><sub><b>External Tools</b></sub></td>
