@@ -72,7 +72,7 @@ For an administrator account it asks for UAC once when it opens; decline it, or 
 
 Start with TweakHub when setting up, tuning or maintaining a Windows 11 PC. It brings together your tools and workflows in one place. [WinUtil](https://github.com/ChrisTitusTech/winutil), [Winaero Tweaker](https://winaero.com/winaero-tweaker/) and the other dedicated apps still handle their specialist jobs.
 
-- **Build your toolkit.** Find tools for stability testing, overclocking, firmware and repair in External Tools. Install supported packages through WinGet, including in batches, or open the tool's official page.
+- **Build your toolkit.** Find tools for stability testing, overclocking, GPU memory testing, firmware and board repair in External Tools. Install supported packages through WinGet, including in batches, or open the tool's official page.
 - **Use the advanced tools built in.** Inspect devices and interrupt settings, edit power plans, review security and startup entries, and preview and restore supported Registry tweaks.
 - **Bring your own workflow.** Import PowerShell and CMD scripts, add custom Registry tweaks and tool cards, and organize repeatable tasks into playbooks.
 - **Carry it from PC to PC.** Keep your scripts, favorites and settings in the portable folder. Rollback records are kept locally and scoped to the PC and Windows account that created them.
@@ -83,7 +83,7 @@ Start with TweakHub when setting up, tuning or maintaining a Windows 11 PC. It b
   <tr>
     <td width="50%" valign="top">
       <h3>⚡ Registry tweaks</h3>
-      Curated Windows 11 tweaks for CPU scheduling, network latency, privacy, telemetry, Windows AI and browser policies (Chrome, Edge, Brave, Firefox), each with a preview, automatic backup, verification and rollback. Includes a Windows Update mode selector, an advertising and suggestions privacy preset, and an optional low-latency network preset per adapter.
+      Curated Windows 11 tweaks for CPU scheduling, network latency, privacy, telemetry, Windows AI and browser policies (Chrome, Edge, Brave, Firefox), each with a preview, automatic backup, verification and rollback. Includes a Windows Update mode selector and a switch for manual updates, an advertising and suggestions privacy preset, and an optional low-latency network preset per adapter.
     </td>
     <td width="50%" valign="top">
       <h3>🛡️ Security</h3>
@@ -93,7 +93,7 @@ Start with TweakHub when setting up, tuning or maintaining a Windows 11 PC. It b
   <tr>
     <td valign="top">
       <h3>🖱️ Devices &amp; latency</h3>
-      Device inventory with notes on what is safe to disable, MSI mode and interrupt priority per PCI device, the USB path of every mouse and keyboard, mouse and controller report-rate tests and a check that undoes popular tweaks that hurt stability.
+      Device inventory with notes on what is safe to disable, MSI mode and interrupt priority per PCI device, DPC and interrupt time per driver, the USB path of every mouse and keyboard, mouse and controller report-rate tests and a check that undoes popular tweaks that hurt stability.
     </td>
     <td valign="top">
       <h3>🔌 Connections</h3>
@@ -315,7 +315,7 @@ The sidebar **Battery** section appears only on laptops and tablets; a desktop w
 The sidebar **Devices & latency** section brings the useful parts of popular latency tools into TweakHub, with backups instead of one-way scripts:
 
 - **Devices**: Plug and Play inventory (working, not present, disabled, problems, buses without children) with notes on devices latency guides often disable, what stops working if you do, and which ones to leave alone (for example HPET and SMBus). Devices can be disabled and re-enabled; everything TweakHub disabled can be re-enabled at once. Inspired by Device-Analyzer v1. **Disable unused** suggests devices this PC does not use and disables the ones you tick; ghost devices show whether they are disconnected and when they were last used before removal.
-- **Interrupts & MSI**: MSI mode, interrupt priority and CPU affinity per PCI device, as in GoInterruptPolicy, written through the registry backup used by Registry Tweaks and restorable per device. The list shows which interrupt types the hardware supports and how many messages it can use; MSI is not offered when the hardware lacks it, when the driver turns it off, or on storage controllers. The **suggested interrupt layout** gives graphics, USB, network and audio one physical core each outside core 0, chosen from the CPU topology; among the cores that fit, those Windows prefers least come first. Changes apply after a restart.
+- **Interrupts & MSI**: MSI mode, interrupt priority and CPU affinity per PCI device, as in GoInterruptPolicy, written through the registry backup used by Registry Tweaks and restorable per device. The list shows which interrupt types the hardware supports and how many messages it can use; MSI is not offered when the hardware lacks it, when the driver turns it off, or on storage controllers. The **suggested interrupt layout** gives graphics, USB, network and audio one physical core each outside core 0, chosen from the CPU topology; among the cores that fit, those Windows prefers least come first. Changes apply after a restart. As administrator, a read-only recording of 5 to 60 seconds shows the DPC and interrupt time of each driver.
 - **USB & input**: the path from each mouse, keyboard and controller through external hubs to its USB controller (with the controller's MSI state), USB selective suspend in the active plan and per device, a local raw-input mouse polling test with a distribution chart, and a controller test that shows the report rate, median interval, jitter and 99th percentile of Xbox (XInput) and HID pads such as DualShock 4 and DualSense. It measures report timing, not button-to-screen latency. A button opens the external DualShock Tools site for calibration. Inspired by Marius Heier's USB Latency Analyzer and DeepPoll.
 - **System drive, Graphics and Windows apps**: inventories of the Windows drive (CompactOS, free space, TRIM, reserved storage, disk health), the detected graphics adapters, and the packaged apps of your account, with removal of the supported ones; apps staged for new users are listed separately.
 - **NVIDIA** (only with an NVIDIA graphics card): four global driver settings with their current and suggested value: shader cache size, power management mode, pre-rendered frames and texture filtering quality. Nothing is preselected. TweakHub uses NVIDIA's public NVAPI, saves the previous value first, reads the result back and can restore each setting, including "the driver decides".
