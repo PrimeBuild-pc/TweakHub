@@ -114,6 +114,27 @@ public class NvidiaSettingsTests
     }
 
     [Test]
+    public void SwitchingBetweenOurTwoValuesKeepsTheOriginalOne()
+    {
+        _service.Apply([Power]);
+        _service.ApplyAlternative(Power);
+        _service.Apply([Power]);
+        Assert.That(_service.Restore([Power]), Is.Null);
+        Assert.That(_driver.User, Is.Empty, "The driver decided before, not the alternative");
+    }
+
+    [Test]
+    public void ARefusedWriteLeavesNothingToRestore()
+    {
+        _service.Apply([Power]);
+        _driver.OnWrite = () => throw new NvidiaDrsException("NvAPI_DRS_SetSetting", -104);
+        Assert.That(_service.Apply([Cache, Frames]), Does.Contain("NvAPI_DRS_SetSetting: -104"));
+        Assert.That(State(Cache).CanRestore, Is.False);
+        Assert.That(State(Frames).CanRestore, Is.False);
+        Assert.That(State(Power).CanRestore, Is.True, "An earlier change stays restorable");
+    }
+
+    [Test]
     public void AValueChangedElsewhereAfterwardsBecomesTheOneToRestore()
     {
         _service.Apply([Power]);

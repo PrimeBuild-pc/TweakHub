@@ -104,8 +104,9 @@ internal sealed class NvidiaSettingsService(INvidiaDrs driver, string backupPath
         (backups, state) =>
         {
             // Applied, then changed elsewhere: the newer value is the one to come back to.
-            if (backups.TryGetValue(state.Setting.Id, out var old) && state.Current.Value == old.Applied && state.Current.IsUser) return;
-            backups[state.Setting.Id] = new(state.Current.IsUser ? state.Current.Value : null, target(state.Setting));
+            var ours = backups.TryGetValue(state.Setting.Id, out var old) && state.Current.Value == old.Applied && state.Current.IsUser;
+            // Applied follows every write, so switching between our own two values never replaces the original one.
+            backups[state.Setting.Id] = new(ours ? old!.UserValue : state.Current.IsUser ? state.Current.Value : null, target(state.Setting));
         }, keepBackup: true);
 
     /// <summary>Puts back the user's previous value, or lets the driver decide again when there was none.</summary>
@@ -136,14 +137,24 @@ internal sealed class NvidiaSettingsService(INvidiaDrs driver, string backupPath
                     if (backUp is null && chosen.Any(state => state.Backup is null)) return L.Get("Tweaks:NoBackupAvailable");
                     states = chosen.Where(applies).ToList();
                     if (states.Count == 0) return null;
+                    var previous = new Dictionary<uint, NvidiaSettingBackup>(backups);
                     if (backUp is not null)
                     {
                         // On disk before the driver changes: a crash in between must not lose the old value.
                         foreach (var state in states) backUp(backups, state);
                         JsonStore.Save(backupPath, backups);
                     }
-                    foreach (var state in states) change(session, state);
-                    session.Save();
+                    try
+                    {
+                        foreach (var state in states) change(session, state);
+                        session.Save();
+                    }
+                    catch (NvidiaDrsException) when (backUp is not null)
+                    {
+                        // The driver stored nothing, so there is nothing new to restore.
+                        JsonStore.Save(backupPath, previous);
+                        throw;
+                    }
                 }
                 // A new session reads what the driver really stored.
                 using var check = driver.Open();
