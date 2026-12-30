@@ -3,20 +3,24 @@
   <h1>TweakHub</h1>
   <p><strong>Start here when setting up a Windows 11 PC. Find and install specialist tools, use built-in controls, and bring your own scripts in one portable hub.</strong><br>For advanced users and technicians who configure, rebuild and maintain PCs. Free and open source (GPL-3.0).</p>
   <p>
-    <a href="https://github.com/PrimeBuild-pc/TweakHub/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/PrimeBuild-pc/TweakHub?style=plastic&amp;logo=git&amp;logoColor=white"></a>
-    <a href="https://github.com/PrimeBuild-pc/TweakHub/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/PrimeBuild-pc/TweakHub?style=plastic&amp;logo=github"></a>
-    <a href="https://github.com/PrimeBuild-pc/TweakHub/issues"><img alt="Open issues" src="https://img.shields.io/github/issues/PrimeBuild-pc/TweakHub?style=plastic&amp;logo=github"></a>
-    <a href="https://discord.gg/FCKQz3yXA4"><img alt="Join the Prime Build Discord" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdiscord.com%2Fapi%2Fv10%2Finvites%2FFCKQz3yXA4%3Fwith_counts%3Dtrue&amp;query=%24.approximate_presence_count&amp;suffix=%20online&amp;label=Discord&amp;style=plastic&amp;logo=discord&amp;logoColor=white&amp;color=5865F2"></a>
+    <a href="https://github.com/PrimeBuild-pc/TweakHub/releases/latest/download/TweakHub-Installer.exe"><img src="assets/download.svg" alt="Download TweakHub for Windows (latest installer)" width="300" height="60"></a><br>
+    <sub><a href="https://github.com/PrimeBuild-pc/TweakHub/releases/latest">Portable ZIP, release notes and SHA-256 checksums</a></sub>
   </p>
   <p>
-    <a href="https://github.com/PrimeBuild-pc/TweakHub/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/PrimeBuild-pc/TweakHub/ci.yml?branch=main&amp;style=plastic&amp;logo=githubactions&amp;label=CI"></a>
-    <a href="https://github.com/PrimeBuild-pc/TweakHub/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/PrimeBuild-pc/TweakHub?style=plastic&amp;logo=github"></a>
-    <a href="https://github.com/PrimeBuild-pc/TweakHub/releases"><img alt="Pre-release" src="https://img.shields.io/github/v/release/PrimeBuild-pc/TweakHub?include_prereleases&amp;style=plastic&amp;logo=github&amp;label=pre-release&amp;color=orange"></a>
-    <a href="https://github.com/PrimeBuild-pc/TweakHub/releases"><img alt="Total downloads" src="https://img.shields.io/github/downloads/PrimeBuild-pc/TweakHub/total?style=plastic&amp;logo=github&amp;label=downloads&amp;color=2ea44f"></a>
-    <img alt="Windows 11" src="https://img.shields.io/badge/Windows-11-0078D4?style=plastic&amp;logo=windows&amp;logoColor=white">
-    <img alt=".NET 10" src="https://img.shields.io/badge/.NET-10-512BD4?style=plastic&amp;logo=dotnet&amp;logoColor=white">
-    <a href="#languages"><img alt="Twenty interface languages" src="https://img.shields.io/badge/UI%20languages-20-5B5FC7?style=plastic&amp;logo=googletranslate&amp;logoColor=white"></a>
-    <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/PrimeBuild-pc/TweakHub?style=plastic"></a>
+    <a href="https://github.com/PrimeBuild-pc/TweakHub/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/PrimeBuild-pc/TweakHub?style=flat-square&amp;labelColor=0b121c&amp;logo=git&amp;color=182334&amp;logoColor=4ea8ff"></a>
+    <a href="https://github.com/PrimeBuild-pc/TweakHub/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/PrimeBuild-pc/TweakHub?style=flat-square&amp;labelColor=0b121c&amp;logo=github&amp;color=182334&amp;logoColor=4ea8ff"></a>
+    <a href="https://github.com/PrimeBuild-pc/TweakHub/issues"><img alt="Open issues" src="https://img.shields.io/github/issues/PrimeBuild-pc/TweakHub?style=flat-square&amp;labelColor=0b121c&amp;logo=github&amp;color=182334&amp;logoColor=4ea8ff"></a>
+    <a href="https://discord.gg/FCKQz3yXA4"><img alt="Join the Prime Build Discord" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdiscord.com%2Fapi%2Fv10%2Finvites%2FFCKQz3yXA4%3Fwith_counts%3Dtrue&amp;query=%24.approximate_presence_count&amp;suffix=%20online&amp;label=Discord&amp;style=flat-square&amp;labelColor=0b121c&amp;logo=discord&amp;color=182334&amp;logoColor=4ea8ff"></a>
+  </p>
+  <p>
+    <a href="https://github.com/PrimeBuild-pc/TweakHub/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/PrimeBuild-pc/TweakHub/ci.yml?branch=main&amp;style=flat-square&amp;labelColor=0b121c&amp;logo=githubactions&amp;label=CI&amp;logoColor=4ea8ff"></a>
+    <a href="https://github.com/PrimeBuild-pc/TweakHub/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/PrimeBuild-pc/TweakHub?style=flat-square&amp;labelColor=0b121c&amp;logo=github&amp;color=182334&amp;logoColor=4ea8ff"></a>
+    <a href="https://github.com/PrimeBuild-pc/TweakHub/releases"><img alt="Pre-release" src="https://img.shields.io/github/v/release/PrimeBuild-pc/TweakHub?include_prereleases&amp;style=flat-square&amp;labelColor=0b121c&amp;logo=github&amp;label=pre-release&amp;color=182334&amp;logoColor=4ea8ff"></a>
+    <a href="https://github.com/PrimeBuild-pc/TweakHub/releases"><img alt="Total downloads" src="https://img.shields.io/github/downloads/PrimeBuild-pc/TweakHub/total?style=flat-square&amp;labelColor=0b121c&amp;logo=github&amp;label=downloads&amp;color=182334&amp;logoColor=4ea8ff"></a>
+    <img alt="Windows 11" src="https://img.shields.io/badge/Windows-11-0078D4?style=flat-square&amp;labelColor=0b121c&amp;logo=windows&amp;color=182334&amp;logoColor=4ea8ff">
+    <img alt=".NET 10" src="https://img.shields.io/badge/.NET-10-512BD4?style=flat-square&amp;labelColor=0b121c&amp;logo=dotnet&amp;color=182334&amp;logoColor=4ea8ff">
+    <a href="#languages"><img alt="Twenty interface languages" src="https://img.shields.io/badge/UI%20languages-20-5B5FC7?style=flat-square&amp;labelColor=0b121c&amp;logo=googletranslate&amp;color=182334&amp;logoColor=4ea8ff"></a>
+    <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/PrimeBuild-pc/TweakHub?style=flat-square&amp;labelColor=0b121c&amp;color=182334"></a>
   </p>
   <p>
     <a href="#features"><b>Features</b></a> ·
