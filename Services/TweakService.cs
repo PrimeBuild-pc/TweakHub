@@ -673,6 +673,7 @@ namespace TweakHub.Services
 
         private const string ExplorerPolicies = @"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer";
         private const string AiSettingsPage = "aicomponents";
+        private const string PaintPolicies = @"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Paint";
 
         private static readonly RegistryValueChange[] WindowsAiPolicies =
         [
@@ -681,7 +682,10 @@ namespace TweakHub.Services
             new(@"HKEY_CURRENT_USER\Software\Policies\Microsoft\Windows\WindowsCopilot", "TurnOffWindowsCopilot", 1),
             new(@"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsAI", "DisableAIDataAnalysis", 1),
             new(@"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsAI", "AllowRecallEnablement", 0),
-            new(@"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsAI", "DisableClickToDo", 1)
+            new(@"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsAI", "DisableClickToDo", 1),
+            new(PaintPolicies, "DisableCocreator", 1),
+            new(PaintPolicies, "DisableGenerativeFill", 1),
+            new(PaintPolicies, "DisableImageCreator", 1)
         ];
 
         internal static string? WithAiSettingsPageHidden(object? current)
