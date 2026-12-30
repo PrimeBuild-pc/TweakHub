@@ -49,6 +49,7 @@
     <td align="center"><a href="assets/screenshots/repair.png"><img src="assets/screenshots/repair.png" alt="Repair section asking what is happening" width="440"></a><br><sub><b>Repair</b></sub></td>
     <td align="center"><a href="assets/screenshots/cleanup.png"><img src="assets/screenshots/cleanup.png" alt="Cleanup section with space per drive and files safe to remove" width="440"></a><br><sub><b>Cleanup</b></sub></td>
     <td align="center"><a href="assets/screenshots/power-plan.png"><img src="assets/screenshots/power-plan.png" alt="Power plan editor" width="440"></a><br><sub><b>Power plan</b></sub></td>
+    <td align="center"><a href="assets/screenshots/battery.png"><img src="assets/screenshots/battery.png" alt="Battery section with health, cycles, standby loss and charge limit" width="440"></a><br><sub><b>Battery (laptops)</b></sub></td>
     <td align="center"><a href="assets/screenshots/automated-scripts.png"><img src="assets/screenshots/automated-scripts.png" alt="Automated scripts and playbooks" width="440"></a><br><sub><b>Automated Scripts</b></sub></td>
     <td align="center"><a href="assets/screenshots/external-tools.png"><img src="assets/screenshots/external-tools.png" alt="External tools" width="440"></a><br><sub><b>External Tools</b></sub></td>
     <td align="center"><a href="assets/screenshots/quick-access.png"><img src="assets/screenshots/quick-access.png" alt="Quick access" width="440"></a><br><sub><b>Quick Access</b></sub></td>
