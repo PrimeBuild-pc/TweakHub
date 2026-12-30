@@ -5,6 +5,7 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using TweakHub.Localization;
 using TweakHub.Models;
+using TweakHub.Views;
 
 namespace TweakHub.Services;
 
@@ -24,7 +25,7 @@ public sealed class UserDataService
 {
     private static readonly string[] ProfileFiles =
         ["favorites.json", "favorite-tweaks.json", "favorite-scripts.json", "custom-scripts.json",
-         "custom-tweaks.json", "custom-tools.json", "appearance.json", "playbooks.json", "browser-settings.json"];
+         "custom-tweaks.json", "custom-tools.json", "appearance.json", "playbooks.json", "browser-settings.json", "quick-access.json"];
     // A matching PC and account are required for these files.
     private static readonly string[] UndoDataFiles =
         ["registry-backup.json", "power-backup.json", "dns-backup.json",
@@ -46,6 +47,7 @@ public sealed class UserDataService
     private readonly string _playbooksFile;
     private readonly string _browserSettingsFile;
     private readonly string _pendingRestartsFile;
+    private readonly string _quickAccessFile;
 
     public static UserDataService Instance { get; } = new();
     public string DataDirectory { get; }
@@ -68,6 +70,7 @@ public sealed class UserDataService
         _playbooksFile = Path.Combine(dataDirectory, "playbooks.json");
         _browserSettingsFile = Path.Combine(dataDirectory, "browser-settings.json");
         _pendingRestartsFile = Path.Combine(dataDirectory, "pending-restarts.json");
+        _quickAccessFile = Path.Combine(dataDirectory, "quick-access.json");
     }
 
     public HashSet<string> LoadFavoriteTools() => Load<HashSet<string>>(_favoritesFile).ToHashSet(StringComparer.OrdinalIgnoreCase);
@@ -132,7 +135,9 @@ public sealed class UserDataService
             FavoriteTweaks = Read<HashSet<string>>(_favoriteTweaksFile).ToHashSet(StringComparer.OrdinalIgnoreCase),
             FavoriteScripts = Read<HashSet<string>>(_favoriteScriptsFile).ToHashSet(StringComparer.OrdinalIgnoreCase),
             Appearance = Read<AppearanceSettings>(_appearanceFile),
-            BrowserSettings = Read<List<string>>(_browserSettingsFile)
+            BrowserSettings = Read<List<string>>(_browserSettingsFile),
+            // Absent means the default pins: nothing to carry over.
+            QuickAccess = File.Exists(_quickAccessFile) ? Read<QuickAccessPage.Preferences>(_quickAccessFile) : null
         };
     }
 
@@ -162,6 +167,7 @@ public sealed class UserDataService
         AddProfileFile(_favoriteScriptsFile, profile.FavoriteScripts);
         AddProfileFile(_appearanceFile, profile.Appearance);
         AddProfileFile(_browserSettingsFile, BrowserSettingsService.Normalize(profile.BrowserSettings));
+        if (profile.QuickAccess is not null) AddProfileFile(_quickAccessFile, profile.QuickAccess);
         foreach (var (path, write) in writes) profileWrites.Add(path, write);
         ReplaceAll(profileWrites);
 
@@ -401,7 +407,7 @@ public sealed class UserDataService
             || profile.Appearance.AccentColor.Length > 0 && !Regex.IsMatch(profile.Appearance.AccentColor, "^#[0-9A-Fa-f]{6}$")
             || profile.Appearance.Language is null || L.Normalize(profile.Appearance.Language) != profile.Appearance.Language
             || profile.FavoriteTools.Concat(profile.FavoriteTweaks).Concat(profile.FavoriteScripts)
-                .Concat(profile.BrowserSettings).Any(value => string.IsNullOrWhiteSpace(value) || value.Length > 200))
+                .Concat(profile.BrowserSettings).Concat(profile.QuickAccess?.Pinned ?? []).Any(value => string.IsNullOrWhiteSpace(value) || value.Length > 200))
             throw new InvalidDataException(L.Get("UI:ProfileInvalid"));
     }
 
@@ -532,5 +538,6 @@ public sealed class UserDataService
         public HashSet<string> FavoriteScripts { get; set; } = [];
         public AppearanceSettings Appearance { get; set; } = new();
         public List<string> BrowserSettings { get; set; } = [];
+        public QuickAccessPage.Preferences? QuickAccess { get; set; } // absent in older profiles
     }
 }
