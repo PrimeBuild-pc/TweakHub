@@ -197,11 +197,11 @@ public sealed class DeviceService
         JsonStore.Save(DisabledPath, disabled);
     }
 
-    /// <summary>After a failed disable: keeps the record unless Windows confirms the device is not disabled (problem code 22) or the device is gone. An unreadable state keeps it.</summary>
+    /// <summary>After a failed disable: keeps the record unless Windows confirms the device is not disabled, now (problem code 22) or at the next boot (CONFIGFLAG_DISABLED, reported as 22), or the device is gone. An unreadable state keeps it.</summary>
     internal static bool ParseStillDisabled(PowerShellResult check) => !check.Success || check.Output.Trim() == "22";
 
     private static async Task<bool> IsStillDisabledAsync(string id) => ParseStillDisabled(await PowerShellService.Instance.ExecuteScriptAsync(
-        $"if (Get-PnpDevice -InstanceId {PowerShellService.Literal(id)} -ErrorAction SilentlyContinue) {{ (Get-PnpDeviceProperty -InstanceId {PowerShellService.Literal(id)} -KeyName DEVPKEY_Device_ProblemCode -ErrorAction Stop).Data }} else {{ 'GONE' }}",
+        $"if (Get-PnpDevice -InstanceId {PowerShellService.Literal(id)} -ErrorAction SilentlyContinue) {{ if ((Get-PnpDeviceProperty -InstanceId {PowerShellService.Literal(id)} -KeyName DEVPKEY_Device_ConfigFlags -ErrorAction SilentlyContinue).Data -band 1) {{ 22 }} else {{ (Get-PnpDeviceProperty -InstanceId {PowerShellService.Literal(id)} -KeyName DEVPKEY_Device_ProblemCode -ErrorAction Stop).Data }} }} else {{ 'GONE' }}",
         timeout: TimeSpan.FromMinutes(1)));
 
     /// <summary>
@@ -411,7 +411,8 @@ public sealed class DeviceService
                 return $true
             } catch {
                 $now = (Get-PnpDeviceProperty -InstanceId $id -KeyName DEVPKEY_Device_ProblemCode -ErrorAction SilentlyContinue).Data
-                if ($null -ne $now -and $now -ne 22) { $journal.DeleteValue($id, $false) }
+                $flags = (Get-PnpDeviceProperty -InstanceId $id -KeyName DEVPKEY_Device_ConfigFlags -ErrorAction SilentlyContinue).Data
+                if ($null -ne $now -and $now -ne 22 -and -not ($flags -band 1)) { $journal.DeleteValue($id, $false) }
                 throw
             }
         }
@@ -439,7 +440,8 @@ public sealed class DeviceService
                 Disable-PnpDevice -InstanceId $id -Confirm:$false -ErrorAction Stop | Out-Null
             } catch {
                 $now = (Get-PnpDeviceProperty -InstanceId $id -KeyName DEVPKEY_Device_ProblemCode -ErrorAction SilentlyContinue).Data
-                if ($null -ne $now -and $now -ne 22) { foreach ($key in $journal, $last) { $key.DeleteValue($id, $false) } }
+                $flags = (Get-PnpDeviceProperty -InstanceId $id -KeyName DEVPKEY_Device_ConfigFlags -ErrorAction SilentlyContinue).Data
+                if ($null -ne $now -and $now -ne 22 -and -not ($flags -band 1)) { foreach ($key in $journal, $last) { $key.DeleteValue($id, $false) } }
                 throw
             }
             foreach ($key in $journal, $last) { $key.SetValue($id, 1) }

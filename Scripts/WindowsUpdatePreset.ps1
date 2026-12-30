@@ -130,8 +130,9 @@ function Restore-Backup {
         foreach ($item in $backup.Tasks) {
             $task = $tasks[$item.TaskPath + $item.TaskName]
             if ($task -and [bool]$task.Settings.Enabled -ne $item.Enabled) {
-                if ($item.Enabled) { $task | Enable-ScheduledTask | Out-Null }
-                else { $task | Disable-ScheduledTask | Out-Null }
+                # Some UpdateOrchestrator tasks deny administrators: that must not keep the policies applied.
+                if ($item.Enabled) { $task | Enable-ScheduledTask -ErrorAction SilentlyContinue | Out-Null }
+                else { $task | Disable-ScheduledTask -ErrorAction SilentlyContinue | Out-Null }
             }
         }
 
