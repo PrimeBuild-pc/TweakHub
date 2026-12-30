@@ -124,14 +124,16 @@ function Restore-Backup {
             }
             if ($service.State -ne $item.State) {
                 if ($item.State -eq 'Running') { Start-Service -Name $item.Name }
-                else { Stop-Service -Name $item.Name -Force }
+                # Windows can refuse to stop UsoSvc just after it started: the policies and tasks must still be restored.
+                else { Stop-Service -Name $item.Name -Force -ErrorAction SilentlyContinue }
             }
         }
         foreach ($item in $backup.Tasks) {
             $task = $tasks[$item.TaskPath + $item.TaskName]
             if ($task -and [bool]$task.Settings.Enabled -ne $item.Enabled) {
-                if ($item.Enabled) { $task | Enable-ScheduledTask | Out-Null }
-                else { $task | Disable-ScheduledTask | Out-Null }
+                # Some UpdateOrchestrator tasks deny administrators: that must not keep the policies applied.
+                if ($item.Enabled) { $task | Enable-ScheduledTask -ErrorAction SilentlyContinue | Out-Null }
+                else { $task | Disable-ScheduledTask -ErrorAction SilentlyContinue | Out-Null }
             }
         }
 

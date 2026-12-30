@@ -129,6 +129,7 @@ public class MaintenanceTests
         File.WriteAllText(Path.Combine(sourceUndo, "hibernation-backup.json"), """{"Original":{"Enabled":1,"Type":2,"Size":75}}""");
         File.WriteAllText(Path.Combine(sourceUndo, "optional-services.json"), """{"RetailDemo":{"Name":"RetailDemo","Start":2,"Delayed":1,"Status":"Running","Exists":true}}""");
         File.WriteAllText(Path.Combine(sourceUndo, "applied-tweaks.json"), """["disable_game_bar"]""");
+        File.WriteAllText(Path.Combine(sourceUndo, "gaming-profile.json"), """{"MapsBroker":{}}""");
         Directory.CreateDirectory(Path.Combine(sourceUndo, "startup-backups"));
         File.WriteAllText(Path.Combine(sourceUndo, "startup-backups", "abc.json"), "{}");
         var otherScope = Path.Combine(source, "Undo", "another-pc");
@@ -136,10 +137,10 @@ public class MaintenanceTests
         File.WriteAllText(Path.Combine(otherScope, "disabled-devices.json"), "{}");
         var destination = new UserDataService(Path.Combine(_directory, "new"));
         var result = destination.ImportPreviousData(source, Path.Combine(_directory, "Apps"));
-        Assert.That(result.UndoFiles, Is.EqualTo(4));
+        Assert.That(result.UndoFiles, Is.EqualTo(5));
         Assert.That(File.Exists(Path.Combine(destination.UndoDirectory, "startup-backups", "abc.json")), Is.True);
         Assert.That(File.Exists(Path.Combine(destination.UndoDirectory, "disabled-devices.json")), Is.False);
-        foreach (var name in new[] { "hibernation-backup.json", "optional-services.json" })
+        foreach (var name in new[] { "hibernation-backup.json", "optional-services.json", "gaming-profile.json" })
             Assert.That(File.ReadAllText(Path.Combine(destination.UndoDirectory, name)), Is.EqualTo(File.ReadAllText(Path.Combine(sourceUndo, name))));
     }
 

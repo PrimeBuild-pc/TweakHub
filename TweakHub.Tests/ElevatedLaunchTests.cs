@@ -169,6 +169,8 @@ public class ElevatedLaunchTests
             // highestAvailable would ask before any code could use the task.
             Assert.That(File.ReadAllText(Path.Combine(root, "app.manifest")), Does.Contain("level=\"asInvoker\""));
             Assert.That(File.ReadAllText(Path.Combine(root, "installer", "TweakHub.iss")), Does.Contain($"Pos('{ElevatedLaunch.TaskPrefix}', Name) = 1"));
+            Assert.That(File.ReadAllText(Path.Combine(root, "installer", "TweakHub.iss")),
+                Does.Contain($"Parameters: \"{App.UninstallCleanupArgument}\""));
         });
     }
 }

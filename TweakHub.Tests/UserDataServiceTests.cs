@@ -8,6 +8,29 @@ namespace TweakHub.Tests;
 public class UserDataServiceTests
 {
     [Test]
+    public void QuickAccessPinsTravelWithTheProfile()
+    {
+        var root = Path.Combine(Path.GetTempPath(), $"tweakhub-pins-{Guid.NewGuid():N}");
+        try
+        {
+            var source = new UserDataService(Path.Combine(root, "source"));
+            var target = new UserDataService(Path.Combine(root, "target"));
+            var profile = Path.Combine(root, "profile.json");
+            var pins = Path.Combine(target.DataDirectory, "quick-access.json");
+
+            source.ExportProfile(profile);
+            target.ImportProfile(profile);
+            Assert.That(File.Exists(pins), Is.False); // no pins saved: the target keeps its own
+
+            File.WriteAllText(Path.Combine(source.DataDirectory, "quick-access.json"), """{ "Pinned": ["ncpa.cpl"] }""");
+            source.ExportProfile(profile);
+            target.ImportProfile(profile);
+            Assert.That(File.ReadAllText(pins), Does.Contain("ncpa.cpl"));
+        }
+        finally { Directory.Delete(root, recursive: true); }
+    }
+
+    [Test]
     public void ProfileV2RoundTripIncludesEveryTransferableCollection()
     {
         var root = Path.Combine(Path.GetTempPath(), $"TweakHubProfile-{Guid.NewGuid():N}");

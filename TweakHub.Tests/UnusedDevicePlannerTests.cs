@@ -334,7 +334,8 @@ public class UnusedDevicePlannerTests
         Assert.That(DeviceService.BuildToggleScript(["A"], enable: false), Does.Not.Contain("$last"));
         var disable = DeviceService.BuildDisableManyScript([(@"USB\it's", "Net", "parent", "service"), (@"USB\IT's", "Net", "", "")], "op");
         Assert.That(disable, Does.Contain(@"'USB\it''s' = @{ Class = 'Net'; Parent = 'parent'; Service = 'service' }")
-            .And.Contain("DEVPKEY_Device_ProblemCode").And.Contain("DEVPKEY_Device_Parent").And.Contain("DEVPKEY_Device_Service"));
+            .And.Contain("DEVPKEY_Device_ProblemCode").And.Contain("DEVPKEY_Device_Parent").And.Contain("DEVPKEY_Device_Service")
+            .And.Contain("DEVPKEY_Device_ConfigFlags"));
         Assert.That(disable.IndexOf("return \"SKIP|changed|$id\"", StringComparison.Ordinal),
             Is.LessThan(disable.IndexOf("DeleteSubKeyTree('LastOperation'", StringComparison.Ordinal)), "skipped candidates must leave the previous undo intact");
         Assert.That(disable.Split("'USB").Length, Is.EqualTo(2), "one entry per instance id");
