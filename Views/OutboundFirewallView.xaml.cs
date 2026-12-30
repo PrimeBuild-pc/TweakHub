@@ -15,8 +15,8 @@ public partial class OutboundFirewallView : UserControl
     public OutboundFirewallView()
     {
         InitializeComponent();
-        // Loaded fires on every tab switch: read once; Refresh reads fresh data.
-        Loaded += async (_, _) => { if (_state is null) await RefreshAsync(); };
+        // Reading needs administrator rights: only once the tab is really on screen, then on Refresh.
+        IsVisibleChanged += async (_, e) => { if ((bool)e.NewValue && _state is null) await RefreshAsync(); };
     }
 
     private Window? Owner => Window.GetWindow(this);

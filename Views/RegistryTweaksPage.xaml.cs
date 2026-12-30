@@ -862,7 +862,8 @@ namespace TweakHub.Views
                     if (result.Success) restored++;
                     else failed.Add($"{L.Get("Tweaks:WindowsUpdatePresets")} — {result.Error}");
                 }
-                foreach (var tweak in tweaks)
+                // Last applied first: a power setting is restored before the power plan that holds it changes.
+                foreach (var tweak in tweaks.Reverse())
                 {
                     if (!TweakService.HasBackup(tweak)) continue; // already restored from its own row
                     if (await _tweakService.ApplyTweakWithDetailsAsync(tweak, false) is { } error) failed.Add($"{tweak.Name} — {error}");

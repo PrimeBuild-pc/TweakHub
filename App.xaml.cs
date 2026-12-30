@@ -17,6 +17,8 @@ namespace TweakHub;
 public partial class App : Application
 {
     internal const string RestartArgument = "--restart";
+    /// <summary>The uninstaller runs TweakHub with this to undo what would outlive it.</summary>
+    internal const string UninstallCleanupArgument = "--uninstall-cleanup";
     private FileStream? _dataLock;
     private RunningInstance? _instance;
     private bool _exiting;
@@ -59,6 +61,13 @@ public partial class App : Application
 
     protected override async void OnStartup(StartupEventArgs e)
     {
+        if (e.Args is [UninstallCleanupArgument])
+        {
+            // The HP charge limit is a SYSTEM task that carries its own script: it would keep running without TweakHub.
+            if (Elevation.IsAdministrator) await PowerShellService.Instance.ExecuteScriptAsync(HpChargePause.Remove, true, TimeSpan.FromMinutes(1));
+            Shutdown();
+            return;
+        }
         var restarting = e.Args is [RestartArgument, ..];
         var arguments = restarting || e.Args is [ElevatedLaunch.ElevatedArgument, ..] ? e.Args[1..] : e.Args;
         try
