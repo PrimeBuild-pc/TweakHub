@@ -1207,6 +1207,29 @@ SHA-256‏: {3}
   <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>מכבה את NVIDIA Ansel, תכונת מנהל ההתקן שעליה מבוססים מצב הצילום ומסנני המשחק. המחיר: כשהיא כבויה, שניהם אינם פועלים.</value></data>
   <data name="NvidiaDlssPresetName" xml:space="preserve"><value>הגדרה קבועה למודל DLSS</value></data>
   <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>גורם למשחקים המשתמשים ב-DLSS להפעיל את הגדרת המודל שנבחרה כאן. אין השפעה אם גרסת ה-DLSS במשחק אינה כוללת אותה. לפי NVIDIA, המודלים החדשים כבדים יותר בכרטיסי RTX 20 ו-30, ושם ייתכן שהגדרה K עדיפה. ההגדרה המוגדרת מראש העדכנית פועלת כמו "Recommended" ב-NVIDIA App: ‏K במצבי איכות ומאוזן, M במצב ביצועים ו-L במצב ביצועים מרביים.</value></data>
+  <data name="NvidiaDlssModeName" xml:space="preserve"><value>מצב DLSS Super Resolution</value></data>
+  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>גורם למשחקי DLSS להיות מעובדים ברמת האיכות שנבחרה כאן במקום זו שבמשחק, אם המשחק מאפשר. „איכות” חדה יותר מ„ביצועים” אך נותנת פחות פריימים.</value></data>
+  <data name="NvidiaRayPresetName" xml:space="preserve"><value>הגדרה קבועה של DLSS Ray Reconstruction</value></data>
+  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>משחקים עם DLSS Ray Reconstruction ישתמשו במודל החדש ביותר שמציע מנהל ההתקן. מודל חדש יותר עלול לעלות בפריימים או לשנות את מראה התמונה.</value></data>
+  <data name="NvidiaLowLatencyName" xml:space="preserve"><value>מצב השהיה נמוכה</value></data>
+  <data name="NvidiaLowLatencyExplain" xml:space="preserve"><value>„אולטרה” מעביר כל פריים לכרטיס המסך בדיוק בזמן ומקטין את השהיית הקלט במשחקים ללא Reflex כשהכרטיס הוא המגבלה. המחיר: פחות פריימים או גמגום; להשתמש עם פריים אחד מעובד מראש.</value></data>
+  <data name="NvidiaFrameLimitName" xml:space="preserve"><value>קצב פריימים מרבי</value></data>
+  <data name="NvidiaFrameLimitExplain" xml:space="preserve"><value>מגביל כל משחק מעט מתחת לקצב הרענון של המסך, כך ש-G-SYNC נשאר פעיל ויש פחות חום ורעש. המחיר: אף משחק לא עובר את המגבלה, ובלי G-SYNC קצב גבוה יותר היה מגיב מהר יותר.</value></data>
+  <data name="NvidiaVsyncName" xml:space="preserve"><value>סנכרון אנכי</value></data>
+  <data name="NvidiaVsyncExplain" xml:space="preserve"><value>כבוי נותן את ההשהיה הנמוכה ביותר, אך התמונה עלולה להיקרע. כפיית הפעלה מונעת קריעה (נפוץ עם G-SYNC) במחיר מעט השהיה וקצב פריימים הקשור למסך.</value></data>
+  <data name="NvidiaThreadedName" xml:space="preserve"><value>אופטימיזציה מרובת הליכים</value></data>
+  <data name="NvidiaThreadedExplain" xml:space="preserve"><value>מאפשר למנהל ההתקן לפזר את עבודתו על כמה ליבות, בעיקר במשחקי OpenGL. עוזר כשהמעבד הוא המגבלה; כמה משחקים ישנים מגמגמים או קורסים.</value></data>
+  <data name="NvidiaRebarName" xml:space="preserve"><value>Resizable BAR</value></data>
+  <data name="NvidiaRebarExplain" xml:space="preserve"><value>NVIDIA מפעילה Resizable BAR לכל משחק לאחר בדיקה. כפייה בכל המשחקים עלולה להוריד ביצועים או להקריס חלקם, והיא פועלת רק כש-Resizable BAR מופעל ב-BIOS.</value></data>
+  <data name="NvidiaLatencyUltra" xml:space="preserve"><value>אולטרה</value></data>
+  <data name="NvidiaFps" xml:space="preserve"><value>{0} FPS</value></data>
+  <data name="NvidiaVsyncFast" xml:space="preserve"><value>מהיר</value></data>
+  <data name="NvidiaAutomatic" xml:space="preserve"><value>אוטומטי</value></data>
+  <data name="NvidiaDlssMode0" xml:space="preserve"><value>ביצועים</value></data>
+  <data name="NvidiaDlssMode1" xml:space="preserve"><value>מאוזן</value></data>
+  <data name="NvidiaDlssMode2" xml:space="preserve"><value>איכות</value></data>
+  <data name="NvidiaDlssMode5" xml:space="preserve"><value>ביצועים אולטרה</value></data>
+  <data name="NvidiaDlssMode6" xml:space="preserve"><value>מותאם אישית</value></data>
   <data name="CheckPowerPlan" xml:space="preserve"><value>תוכנית צריכת חשמל של ביצועים גבוהים</value></data>
   <data name="CheckPowerPlanExplain" xml:space="preserve"><value>תוכנית „ביצועים גבוהים” או „ביצועים אולטימטיביים” פעילה. TweakHub ממליץ כברירת מחדל על „מאוזן”, כי אין לו דרך להעריך כל מעבד; זו לא בהכרח טעות. אפשר להחליף תוכנית תחת „תוכנית חשמל”.</value></data>
   <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>פלטפורמת המחשב הווירטואלי מופעלת</value></data>

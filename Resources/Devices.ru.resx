@@ -1205,6 +1205,29 @@ SHA-256: {3}
   <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>Отключает NVIDIA Ansel — функцию драйвера, на которой работают фоторежим и игровые фильтры. Цена: пока она отключена, они не работают.</value></data>
   <data name="NvidiaDlssPresetName" xml:space="preserve"><value>Пресет модели DLSS</value></data>
   <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>Игры с DLSS используют выбранный здесь пресет модели. Не действует, если в версии DLSS игры его нет. NVIDIA отмечает, что новейшие модели сильнее нагружают карты RTX 20 и 30, для них может подойти пресет K. Самый новый пресет работает как «Рекомендуемый» в NVIDIA App: K в режимах «Качество» и «Баланс», M в режиме «Производительность», L в режиме «Ультрапроизводительность».</value></data>
+  <data name="NvidiaDlssModeName" xml:space="preserve"><value>Режим DLSS Super Resolution</value></data>
+  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>Игры с DLSS рендерятся с выбранным здесь уровнем качества вместо заданного в игре, если игра это позволяет. «Качество» чётче «Производительности», но даёт меньше кадров.</value></data>
+  <data name="NvidiaRayPresetName" xml:space="preserve"><value>Пресет DLSS Ray Reconstruction</value></data>
+  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>Игры с DLSS Ray Reconstruction используют самую новую модель, которую предлагает драйвер. Новая модель может стоить кадров или изменить картинку.</value></data>
+  <data name="NvidiaLowLatencyName" xml:space="preserve"><value>Режим низкой задержки</value></data>
+  <data name="NvidiaLowLatencyExplain" xml:space="preserve"><value>«Ультра» передаёт каждый кадр видеокарте точно в срок и снижает задержку ввода в играх без Reflex, когда всё упирается в карту. Цена: меньше кадров или рывки; используйте с 1 заранее подготовленным кадром.</value></data>
+  <data name="NvidiaFrameLimitName" xml:space="preserve"><value>Максимальная частота кадров</value></data>
+  <data name="NvidiaFrameLimitExplain" xml:space="preserve"><value>Ограничивает каждую игру чуть ниже частоты экрана: G-SYNC остаётся активным, меньше нагрев и шум. Цена: выше лимита не будет, а без G-SYNC больше кадров давали бы более быстрый отклик.</value></data>
+  <data name="NvidiaVsyncName" xml:space="preserve"><value>Вертикальная синхронизация</value></data>
+  <data name="NvidiaVsyncExplain" xml:space="preserve"><value>Выключена — задержка минимальна, но картинка может разрываться. Принудительное включение убирает разрывы (обычно с G-SYNC) ценой задержки и привязки кадров к экрану.</value></data>
+  <data name="NvidiaThreadedName" xml:space="preserve"><value>Потоковая оптимизация</value></data>
+  <data name="NvidiaThreadedExplain" xml:space="preserve"><value>Позволяет драйверу распределять свою работу по нескольким ядрам, в основном в играх на OpenGL. Помогает, когда всё упирается в процессор; некоторые старые игры дёргаются или вылетают.</value></data>
+  <data name="NvidiaRebarName" xml:space="preserve"><value>Resizable BAR</value></data>
+  <data name="NvidiaRebarExplain" xml:space="preserve"><value>NVIDIA включает Resizable BAR для каждой игры после проверки. Принудительное включение везде может снизить производительность или вызвать вылеты; работает только при включённом Resizable BAR в BIOS.</value></data>
+  <data name="NvidiaLatencyUltra" xml:space="preserve"><value>Ультра</value></data>
+  <data name="NvidiaFps" xml:space="preserve"><value>{0} FPS</value></data>
+  <data name="NvidiaVsyncFast" xml:space="preserve"><value>Быстрая</value></data>
+  <data name="NvidiaAutomatic" xml:space="preserve"><value>автоматически</value></data>
+  <data name="NvidiaDlssMode0" xml:space="preserve"><value>Производительность</value></data>
+  <data name="NvidiaDlssMode1" xml:space="preserve"><value>Баланс</value></data>
+  <data name="NvidiaDlssMode2" xml:space="preserve"><value>Качество</value></data>
+  <data name="NvidiaDlssMode5" xml:space="preserve"><value>Ультрапроизводительность</value></data>
+  <data name="NvidiaDlssMode6" xml:space="preserve"><value>Пользовательский</value></data>
   <data name="CheckPowerPlan" xml:space="preserve"><value>Схема высокой производительности</value></data>
   <data name="CheckPowerPlanExplain" xml:space="preserve"><value>Активна схема «Высокая производительность» или «Максимальная производительность». TweakHub по умолчанию рекомендует «Сбалансированную», так как не может оценить каждый процессор; это не обязательно ошибка. Схему можно сменить в разделе «Электропитание».</value></data>
   <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>Платформа виртуальной машины включена</value></data>

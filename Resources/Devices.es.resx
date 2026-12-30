@@ -1205,6 +1205,29 @@ La eliminación no se puede deshacer desde TweakHub. Un dispositivo quitado solo
   <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>Desactiva NVIDIA Ansel, la función del controlador que usan el modo foto y los filtros de juego. Coste: ninguno funciona mientras esté desactivado.</value></data>
   <data name="NvidiaDlssPresetName" xml:space="preserve"><value>Preajuste del modelo DLSS</value></data>
   <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>Hace que los juegos con DLSS usen el preajuste de modelo elegido aquí. No tiene efecto si la versión de DLSS del juego no lo incluye. NVIDIA indica que los modelos más nuevos cuestan más rendimiento en las RTX 20 y 30, que pueden preferir el preajuste K. El ajuste preestablecido más reciente actúa como "Recomendado" de NVIDIA App: K en Calidad y Equilibrado, M en Rendimiento, L en Ultra rendimiento.</value></data>
+  <data name="NvidiaDlssModeName" xml:space="preserve"><value>Modo de DLSS Super Resolution</value></data>
+  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>Hace que los juegos con DLSS se rendericen con el nivel de calidad elegido aquí en lugar del ajustado en el juego, si este lo permite. Calidad es más nítido que Rendimiento pero da menos fotogramas.</value></data>
+  <data name="NvidiaRayPresetName" xml:space="preserve"><value>Preajuste de DLSS Ray Reconstruction</value></data>
+  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>Los juegos con DLSS Ray Reconstruction usan el modelo más reciente que ofrece el controlador. Un modelo más nuevo puede costar fotogramas o cambiar el aspecto de la imagen.</value></data>
+  <data name="NvidiaLowLatencyName" xml:space="preserve"><value>Modo de baja latencia</value></data>
+  <data name="NvidiaLowLatencyExplain" xml:space="preserve"><value>Ultra entrega cada fotograma a la tarjeta gráfica justo a tiempo y reduce el retraso de los controles en juegos sin Reflex cuando la tarjeta es el límite. Coste: menos fotogramas o tirones; úsalo con 1 fotograma prerrenderizado.</value></data>
+  <data name="NvidiaFrameLimitName" xml:space="preserve"><value>Velocidad de fotogramas máxima</value></data>
+  <data name="NvidiaFrameLimitExplain" xml:space="preserve"><value>Limita cada juego justo por debajo de la frecuencia de la pantalla, así G-SYNC sigue activo y bajan el calor y el ruido. Coste: ningún juego supera el límite, y sin G-SYNC más fotogramas responderían antes.</value></data>
+  <data name="NvidiaVsyncName" xml:space="preserve"><value>Sincronización vertical</value></data>
+  <data name="NvidiaVsyncExplain" xml:space="preserve"><value>Desactivada da el menor retraso, pero la imagen puede partirse. Forzarla evita el desgarro (habitual con G-SYNC) a cambio de algo de retraso y fotogramas ligados a la pantalla.</value></data>
+  <data name="NvidiaThreadedName" xml:space="preserve"><value>Optimización de subprocesos</value></data>
+  <data name="NvidiaThreadedExplain" xml:space="preserve"><value>Permite al controlador repartir su propio trabajo entre varios núcleos, sobre todo en juegos OpenGL. Ayuda si el límite es el procesador; algunos juegos antiguos dan tirones o se cierran.</value></data>
+  <data name="NvidiaRebarName" xml:space="preserve"><value>Resizable BAR</value></data>
+  <data name="NvidiaRebarExplain" xml:space="preserve"><value>NVIDIA activa Resizable BAR juego a juego tras probarlo. Forzarlo en todos puede bajar el rendimiento o cerrar algunos juegos, y solo funciona con Resizable BAR activado en la BIOS.</value></data>
+  <data name="NvidiaLatencyUltra" xml:space="preserve"><value>Ultra</value></data>
+  <data name="NvidiaFps" xml:space="preserve"><value>{0} FPS</value></data>
+  <data name="NvidiaVsyncFast" xml:space="preserve"><value>Rápida</value></data>
+  <data name="NvidiaAutomatic" xml:space="preserve"><value>automático</value></data>
+  <data name="NvidiaDlssMode0" xml:space="preserve"><value>Rendimiento</value></data>
+  <data name="NvidiaDlssMode1" xml:space="preserve"><value>Equilibrado</value></data>
+  <data name="NvidiaDlssMode2" xml:space="preserve"><value>Calidad</value></data>
+  <data name="NvidiaDlssMode5" xml:space="preserve"><value>Ultra rendimiento</value></data>
+  <data name="NvidiaDlssMode6" xml:space="preserve"><value>Personalizado</value></data>
   <data name="CheckPowerPlan" xml:space="preserve"><value>Plan de energía de alto rendimiento</value></data>
   <data name="CheckPowerPlanExplain" xml:space="preserve"><value>Hay activo un plan de Alto rendimiento o Máximo rendimiento. TweakHub recomienda de forma predeterminada Equilibrado, porque no puede valorar cada procesador; no es necesariamente un error. Puedes cambiar el plan en «Plan de energía».</value></data>
   <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>Plataforma de máquina virtual activada</value></data>

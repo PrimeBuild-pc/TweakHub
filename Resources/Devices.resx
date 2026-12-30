@@ -1205,6 +1205,29 @@ Removal cannot be undone from TweakHub. A removed device comes back only when Wi
   <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>Turns off NVIDIA Ansel, the driver feature behind photo mode and game filters. Cost: neither works while it is off.</value></data>
   <data name="NvidiaDlssPresetName" xml:space="preserve"><value>DLSS model preset</value></data>
   <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>Makes games that use DLSS run the model preset chosen here. It has no effect where the game's DLSS version lacks that preset. NVIDIA notes that the newest models cost more performance on RTX 20 and 30 cards, which may prefer preset K. The latest preset works like "Recommended" in the NVIDIA App: K in Quality and Balanced, M in Performance, L in Ultra Performance.</value></data>
+  <data name="NvidiaDlssModeName" xml:space="preserve"><value>DLSS Super Resolution mode</value></data>
+  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>Makes DLSS games render at the quality level chosen here instead of the one set in the game, where the game allows it. Quality looks sharper than Performance but gives fewer frames.</value></data>
+  <data name="NvidiaRayPresetName" xml:space="preserve"><value>DLSS Ray Reconstruction preset</value></data>
+  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>Makes games that use DLSS Ray Reconstruction run the newest model the driver offers. A newer model can cost some frames or change how the picture looks.</value></data>
+  <data name="NvidiaLowLatencyName" xml:space="preserve"><value>Low Latency Mode</value></data>
+  <data name="NvidiaLowLatencyExplain" xml:space="preserve"><value>Ultra hands each frame to the graphics card just in time, which cuts input lag in games without Reflex when the card is the limit. Cost: it can lower the frame rate or cause stutter; use it with maximum pre-rendered frames at 1.</value></data>
+  <data name="NvidiaFrameLimitName" xml:space="preserve"><value>Maximum frame rate</value></data>
+  <data name="NvidiaFrameLimitExplain" xml:space="preserve"><value>Caps every game just below the screen's refresh rate, which keeps G-SYNC active and lowers heat and noise. Cost: no game goes above the limit, so without G-SYNC a higher frame rate would respond sooner.</value></data>
+  <data name="NvidiaVsyncName" xml:space="preserve"><value>Vertical sync</value></data>
+  <data name="NvidiaVsyncExplain" xml:space="preserve"><value>Off gives the lowest input lag, but the picture can tear. Forcing it on stops tearing (usual with G-SYNC) at the cost of some lag and a frame rate tied to the screen.</value></data>
+  <data name="NvidiaThreadedName" xml:space="preserve"><value>Threaded optimization</value></data>
+  <data name="NvidiaThreadedExplain" xml:space="preserve"><value>Lets the driver spread its own work over several processor cores, mainly in OpenGL games. It can help when the processor is the limit; a few older games stutter or crash with it.</value></data>
+  <data name="NvidiaRebarName" xml:space="preserve"><value>Resizable BAR</value></data>
+  <data name="NvidiaRebarExplain" xml:space="preserve"><value>NVIDIA enables Resizable BAR game by game after testing it. Forcing it in every game can lower performance or crash some of them, and it works only with Resizable BAR enabled in the BIOS.</value></data>
+  <data name="NvidiaLatencyUltra" xml:space="preserve"><value>Ultra</value></data>
+  <data name="NvidiaFps" xml:space="preserve"><value>{0} FPS</value></data>
+  <data name="NvidiaVsyncFast" xml:space="preserve"><value>Fast</value></data>
+  <data name="NvidiaAutomatic" xml:space="preserve"><value>automatic</value></data>
+  <data name="NvidiaDlssMode0" xml:space="preserve"><value>Performance</value></data>
+  <data name="NvidiaDlssMode1" xml:space="preserve"><value>Balanced</value></data>
+  <data name="NvidiaDlssMode2" xml:space="preserve"><value>Quality</value></data>
+  <data name="NvidiaDlssMode5" xml:space="preserve"><value>Ultra Performance</value></data>
+  <data name="NvidiaDlssMode6" xml:space="preserve"><value>Custom</value></data>
   <data name="CheckPowerPlan" xml:space="preserve"><value>High performance power plan</value></data>
   <data name="CheckPowerPlanExplain" xml:space="preserve"><value>A High performance or Ultimate performance plan is active. TweakHub recommends Balanced by default, because it cannot judge every processor; this is not necessarily wrong. You can change the plan in “Power plan”.</value></data>
   <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>Virtual Machine Platform turned on</value></data>

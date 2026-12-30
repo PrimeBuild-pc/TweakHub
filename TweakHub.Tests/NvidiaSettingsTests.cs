@@ -56,8 +56,10 @@ public class NvidiaSettingsTests
     {
         _folder = Directory.CreateTempSubdirectory("TweakHub-nvidia-test-").FullName;
         _driver = new FakeDriver();
-        _service = new NvidiaSettingsService(_driver, BackupPath);
+        _service = NewService();
     }
+
+    private NvidiaSettingsService NewService(int refreshRate = 144) => new(_driver, BackupPath, () => refreshRate);
 
     [TearDown]
     public void TearDown()
@@ -77,7 +79,7 @@ public class NvidiaSettingsTests
         Assert.That(_driver.User, Is.EquivalentTo(new Dictionary<uint, uint> { [Power] = 5, [Cache] = uint.MaxValue, [Frames] = 1 }));
 
         // A new service, as after a restart of the app.
-        _service = new NvidiaSettingsService(_driver, BackupPath);
+        _service = NewService();
         Assert.That(State(Power).CanRestore, Is.True);
         Assert.That(State(Frames).PreviousText, Is.EqualTo("3"));
         Assert.That(_service.Restore(ids), Is.Null);
@@ -153,6 +155,63 @@ public class NvidiaSettingsTests
         var setting = State(NvidiaSettingsService.DlssPreset).Setting;
         Assert.That(setting.Target, Is.EqualTo(older ? 11u : NvidiaSettingsService.DlssPresetLatest));
         Assert.That(setting.Alternative, Is.EqualTo(older ? NvidiaSettingsService.DlssPresetLatest : 11u));
+    }
+
+    [Test]
+    public void LowLatencyUltraWritesWhatTheControlPanelShowsAndPutsBothBack()
+    {
+        const uint ultra = NvidiaSettingsService.LowLatency, shown = NvidiaSettingsService.LowLatencyShown;
+        _driver.User[shown] = 1; // "On" chosen in the Control Panel before
+        Assert.That(_service.Apply([ultra]), Is.Null);
+        Assert.That(_driver.User, Is.EquivalentTo(new Dictionary<uint, uint> { [ultra] = 1, [shown] = 2 }));
+        Assert.That(State(ultra).IsAtTarget, Is.True);
+        Assert.That(_service.Restore([ultra]), Is.Null);
+        Assert.That(_driver.User, Is.EquivalentTo(new Dictionary<uint, uint> { [shown] = 1 }));
+    }
+
+    [Test]
+    public void TheRayReconstructionPresetIsAppliedWithItsOwnOverride()
+    {
+        const uint preset = NvidiaSettingsService.RayPreset;
+        Assert.That(_service.Apply([preset]), Is.Null);
+        Assert.That(_driver.User, Is.EquivalentTo(new Dictionary<uint, uint>
+            { [preset] = NvidiaSettingsService.DlssPresetLatest, [NvidiaSettingsService.RayOverride] = 1 }));
+        Assert.That(_service.Restore([preset]), Is.Null);
+        Assert.That(_driver.User, Is.Empty);
+    }
+
+    [TestCase(NvidiaSettingsService.DlssMode, 2u, 0u)]
+    [TestCase(NvidiaSettingsService.FrameRateLimit, 141u, 60u)]
+    [TestCase(NvidiaSettingsService.VSync, NvidiaSettingsService.VSyncOff, NvidiaSettingsService.VSyncOn)]
+    [TestCase(NvidiaSettingsService.ThreadedOptimization, 1u, 2u)]
+    [TestCase(NvidiaSettingsService.ResizableBar, 1u, 0u)]
+    public void ASingleValueSettingWritesOnlyItselfAndIsRestored(uint id, uint target, uint alternative)
+    {
+        Assert.That(_service.Apply([id]), Is.Null);
+        Assert.That(_driver.User, Is.EquivalentTo(new Dictionary<uint, uint> { [id] = target }));
+        Assert.That(_service.ApplyAlternative(id), Is.Null);
+        Assert.That(_driver.User, Is.EquivalentTo(new Dictionary<uint, uint> { [id] = alternative }));
+        Assert.That(_service.Restore([id]), Is.Null);
+        Assert.That(_driver.User, Is.Empty);
+    }
+
+    [TestCase(0, 60u, null)]
+    [TestCase(60, 60u, null)]
+    [TestCase(165, 162u, 60u)]
+    [TestCase(2000, 1023u, 60u)]
+    public void TheSuggestedFrameLimitDependsOnTheScreen(int refreshRate, uint target, uint? alternative)
+    {
+        _service = NewService(refreshRate);
+        var setting = State(NvidiaSettingsService.FrameRateLimit).Setting;
+        Assert.That((setting.Target, setting.Alternative), Is.EqualTo((target, alternative)));
+    }
+
+    [Test]
+    public void UnpublishedSettingsDoNotNeedTheDriverToNameThem()
+    {
+        _driver.Unknown.UnionWith([NvidiaSettingsService.LowLatency, NvidiaSettingsService.LowLatencyShown, NvidiaSettingsService.ResizableBar]);
+        Assert.That(State(NvidiaSettingsService.LowLatency).CanApply, Is.True);
+        Assert.That(State(NvidiaSettingsService.ResizableBar).CanApply, Is.True);
     }
 
     [Test]

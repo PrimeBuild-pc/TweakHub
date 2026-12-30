@@ -1207,6 +1207,29 @@ Penghapusan tidak dapat diurungkan dari TweakHub. Perangkat yang dihapus hanya k
   <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>Mematikan NVIDIA Ansel, fitur driver di balik mode foto dan filter game. Biaya: keduanya tidak berfungsi selama dimatikan.</value></data>
   <data name="NvidiaDlssPresetName" xml:space="preserve"><value>Preset model DLSS</value></data>
   <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>Membuat game yang memakai DLSS menggunakan preset model pilihan di sini. Tidak berpengaruh jika versi DLSS game tidak memilikinya. NVIDIA mencatat model terbaru lebih berat pada kartu RTX 20 dan 30, yang mungkin lebih cocok dengan preset K. Preset terbaru bekerja seperti "Recommended" di NVIDIA App: K pada Quality dan Balanced, M pada Performance, L pada Ultra Performance.</value></data>
+  <data name="NvidiaDlssModeName" xml:space="preserve"><value>Mode DLSS Super Resolution</value></data>
+  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>Membuat game DLSS dirender pada tingkat kualitas yang dipilih di sini, bukan yang diatur di game, jika game mengizinkan. Kualitas lebih tajam daripada Performa tetapi menghasilkan lebih sedikit frame.</value></data>
+  <data name="NvidiaRayPresetName" xml:space="preserve"><value>Preset DLSS Ray Reconstruction</value></data>
+  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>Game dengan DLSS Ray Reconstruction memakai model terbaru yang ditawarkan driver. Model yang lebih baru bisa mengurangi frame atau mengubah tampilan gambar.</value></data>
+  <data name="NvidiaLowLatencyName" xml:space="preserve"><value>Mode latensi rendah</value></data>
+  <data name="NvidiaLowLatencyExplain" xml:space="preserve"><value>Ultra menyerahkan setiap frame ke kartu grafis tepat waktu sehingga jeda input berkurang di game tanpa Reflex saat kartu menjadi batas. Biaya: frame bisa turun atau tersendat; gunakan dengan 1 frame pra-render.</value></data>
+  <data name="NvidiaFrameLimitName" xml:space="preserve"><value>Laju frame maksimum</value></data>
+  <data name="NvidiaFrameLimitExplain" xml:space="preserve"><value>Membatasi setiap game sedikit di bawah refresh rate layar agar G-SYNC tetap aktif serta panas dan bising berkurang. Biaya: tidak ada game yang melewati batas; tanpa G-SYNC, frame lebih tinggi akan merespons lebih cepat.</value></data>
+  <data name="NvidiaVsyncName" xml:space="preserve"><value>Sinkronisasi vertikal</value></data>
+  <data name="NvidiaVsyncExplain" xml:space="preserve"><value>Mati memberi jeda input terkecil, tetapi gambar bisa robek. Memaksanya aktif menghentikan robekan (lazim dengan G-SYNC) dengan sedikit jeda dan frame yang terikat pada layar.</value></data>
+  <data name="NvidiaThreadedName" xml:space="preserve"><value>Optimasi multithread</value></data>
+  <data name="NvidiaThreadedExplain" xml:space="preserve"><value>Membiarkan driver membagi pekerjaannya ke beberapa inti prosesor, terutama di game OpenGL. Membantu saat prosesor menjadi batas; beberapa game lama tersendat atau tertutup.</value></data>
+  <data name="NvidiaRebarName" xml:space="preserve"><value>Resizable BAR</value></data>
+  <data name="NvidiaRebarExplain" xml:space="preserve"><value>NVIDIA mengaktifkan Resizable BAR per game setelah diuji. Memaksanya di semua game bisa menurunkan performa atau membuat sebagian crash, dan hanya bekerja jika Resizable BAR aktif di BIOS.</value></data>
+  <data name="NvidiaLatencyUltra" xml:space="preserve"><value>Ultra</value></data>
+  <data name="NvidiaFps" xml:space="preserve"><value>{0} FPS</value></data>
+  <data name="NvidiaVsyncFast" xml:space="preserve"><value>Cepat</value></data>
+  <data name="NvidiaAutomatic" xml:space="preserve"><value>otomatis</value></data>
+  <data name="NvidiaDlssMode0" xml:space="preserve"><value>Performa</value></data>
+  <data name="NvidiaDlssMode1" xml:space="preserve"><value>Seimbang</value></data>
+  <data name="NvidiaDlssMode2" xml:space="preserve"><value>Kualitas</value></data>
+  <data name="NvidiaDlssMode5" xml:space="preserve"><value>Performa ultra</value></data>
+  <data name="NvidiaDlssMode6" xml:space="preserve"><value>Kustom</value></data>
   <data name="CheckPowerPlan" xml:space="preserve"><value>Paket daya Performa tinggi</value></data>
   <data name="CheckPowerPlanExplain" xml:space="preserve"><value>Paket Performa tinggi atau Performa maksimal sedang aktif. TweakHub secara bawaan menyarankan Seimbang karena tidak dapat menilai setiap prosesor; ini belum tentu salah. Paket dapat diganti di “Rencana daya”.</value></data>
   <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>Platform Mesin Virtual aktif</value></data>

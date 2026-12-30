@@ -1207,6 +1207,29 @@ A remoção não pode ser desfeita pelo TweakHub. Um dispositivo removido só vo
   <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>Desativa o NVIDIA Ansel, o recurso do driver usado pelo modo foto e pelos filtros de jogo. Custo: nenhum dos dois funciona enquanto estiver desativado.</value></data>
   <data name="NvidiaDlssPresetName" xml:space="preserve"><value>Predefinição do modelo DLSS</value></data>
   <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>Faz os jogos com DLSS usarem a predefinição de modelo escolhida aqui. Sem efeito se a versão do DLSS do jogo não a tiver. A NVIDIA observa que os modelos mais novos custam mais desempenho nas RTX 20 e 30, que podem preferir a predefinição K. A predefinição mais recente funciona como "Recomendado" no NVIDIA App: K em Qualidade e Equilibrado, M em Desempenho, L em Ultradesempenho.</value></data>
+  <data name="NvidiaDlssModeName" xml:space="preserve"><value>Modo do DLSS Super Resolution</value></data>
+  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>Faz os jogos com DLSS renderizarem no nível de qualidade escolhido aqui em vez do definido no jogo, quando o jogo permite. Qualidade é mais nítida que Desempenho, mas gera menos quadros.</value></data>
+  <data name="NvidiaRayPresetName" xml:space="preserve"><value>Predefinição do DLSS Ray Reconstruction</value></data>
+  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>Jogos com DLSS Ray Reconstruction passam a usar o modelo mais recente oferecido pelo driver. Um modelo mais novo pode custar quadros ou mudar a aparência da imagem.</value></data>
+  <data name="NvidiaLowLatencyName" xml:space="preserve"><value>Modo de baixa latência</value></data>
+  <data name="NvidiaLowLatencyExplain" xml:space="preserve"><value>Ultra entrega cada quadro à placa de vídeo na hora exata e reduz o atraso dos comandos em jogos sem Reflex quando a placa é o limite. Custo: menos quadros ou engasgos; use com 1 quadro pré-renderizado.</value></data>
+  <data name="NvidiaFrameLimitName" xml:space="preserve"><value>Taxa máxima de quadros</value></data>
+  <data name="NvidiaFrameLimitExplain" xml:space="preserve"><value>Limita cada jogo pouco abaixo da taxa da tela, mantendo o G-SYNC ativo e reduzindo calor e ruído. Custo: nenhum jogo passa do limite, e sem G-SYNC mais quadros responderiam antes.</value></data>
+  <data name="NvidiaVsyncName" xml:space="preserve"><value>Sincronização vertical</value></data>
+  <data name="NvidiaVsyncExplain" xml:space="preserve"><value>Desligada tem o menor atraso, mas a imagem pode rasgar. Forçar ligada evita o rasgo (comum com G-SYNC) ao custo de algum atraso e de quadros presos à tela.</value></data>
+  <data name="NvidiaThreadedName" xml:space="preserve"><value>Otimização encadeada</value></data>
+  <data name="NvidiaThreadedExplain" xml:space="preserve"><value>Deixa o driver dividir o próprio trabalho entre vários núcleos, principalmente em jogos OpenGL. Ajuda quando o processador é o limite; alguns jogos antigos engasgam ou fecham.</value></data>
+  <data name="NvidiaRebarName" xml:space="preserve"><value>Resizable BAR</value></data>
+  <data name="NvidiaRebarExplain" xml:space="preserve"><value>A NVIDIA ativa o Resizable BAR jogo a jogo depois de testar. Forçar em todos pode reduzir o desempenho ou fechar alguns jogos, e só funciona com o Resizable BAR ativado na BIOS.</value></data>
+  <data name="NvidiaLatencyUltra" xml:space="preserve"><value>Ultra</value></data>
+  <data name="NvidiaFps" xml:space="preserve"><value>{0} FPS</value></data>
+  <data name="NvidiaVsyncFast" xml:space="preserve"><value>Rápida</value></data>
+  <data name="NvidiaAutomatic" xml:space="preserve"><value>automático</value></data>
+  <data name="NvidiaDlssMode0" xml:space="preserve"><value>Desempenho</value></data>
+  <data name="NvidiaDlssMode1" xml:space="preserve"><value>Equilibrado</value></data>
+  <data name="NvidiaDlssMode2" xml:space="preserve"><value>Qualidade</value></data>
+  <data name="NvidiaDlssMode5" xml:space="preserve"><value>Ultradesempenho</value></data>
+  <data name="NvidiaDlssMode6" xml:space="preserve"><value>Personalizado</value></data>
   <data name="CheckPowerPlan" xml:space="preserve"><value>Plano de energia de alto desempenho</value></data>
   <data name="CheckPowerPlanExplain" xml:space="preserve"><value>Um plano de Alto desempenho ou Desempenho máximo está ativo. O TweakHub recomenda por padrão o Equilibrado, porque não consegue avaliar cada processador; isso não está necessariamente errado. Você pode trocar o plano em “Plano de energia”.</value></data>
   <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>Plataforma de Máquina Virtual ativada</value></data>
