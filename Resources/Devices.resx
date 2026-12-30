@@ -1213,4 +1213,27 @@ Removal cannot be undone from TweakHub. A removed device comes back only when Wi
   <data name="CheckNvidiaPowerModeExplain" xml:space="preserve"><value>The graphics card is kept at high clocks even when a game does not need them. The NVIDIA tab on this page can set optimal power and undo the change.</value></data>
   <data name="CheckNvidiaAnsel" xml:space="preserve"><value>NVIDIA Ansel turned on</value></data>
   <data name="CheckNvidiaAnselExplain" xml:space="preserve"><value>Ansel is NVIDIA's photo mode and in-game filters, and it is on by default. Turning it off is recommended if you do not use it; the NVIDIA tab on this page does it and can undo it.</value></data>
+  <data name="NipTitle" xml:space="preserve"><value>NVIDIA Profile Inspector files (.nip)</value></data>
+  <data name="NipDescription" xml:space="preserve"><value>Saves the settings you changed in the global driver profile to a file, or loads such a file. Importing changes only the settings listed in the file and can be undone. Per-game profiles are not imported.</value></data>
+  <data name="NipImport" xml:space="preserve"><value>Import file…</value></data>
+  <data name="NipExport" xml:space="preserve"><value>Export to file…</value></data>
+  <data name="NipUndo" xml:space="preserve"><value>Undo last import</value></data>
+  <data name="NipExported" xml:space="preserve"><value>Settings exported: {0}</value></data>
+  <data name="NipImportConfirm" xml:space="preserve"><value>These values will be written to the global profile. The current ones are saved first.</value></data>
+  <data name="NipUndoConfirm" xml:space="preserve"><value>These settings go back to what they were before the last import.</value></data>
+  <data name="NipChanges" xml:space="preserve"><value>Settings to change: {0}. Already set: {1}.</value></data>
+  <data name="NipImported" xml:space="preserve"><value>Settings changed: {0}</value></data>
+  <data name="NipRefused" xml:space="preserve"><value>The driver refused these settings: {0}</value></data>
+  <data name="NipSkippedHeader" xml:space="preserve"><value>Not imported:</value></data>
+  <data name="NipSkipPerGameProfile" xml:space="preserve"><value>{0}: per-game profile (settings: {1})</value></data>
+  <data name="NipSkipInvalidId" xml:space="preserve"><value>{0}: invalid setting ID</value></data>
+  <data name="NipSkipUnsupportedType" xml:space="preserve"><value>{0}: unsupported value type</value></data>
+  <data name="NipSkipInvalidValue" xml:space="preserve"><value>{0}: invalid value</value></data>
+  <data name="NipSkipDuplicate" xml:space="preserve"><value>{0}: listed twice, the first value is used</value></data>
+  <data name="NipSkipTooMany" xml:space="preserve"><value>{0}: too many settings in the file</value></data>
+  <data name="NipSkipUnknownToDriver" xml:space="preserve"><value>{0}: this driver does not know the setting</value></data>
+  <data name="NipSkipTypeMismatch" xml:space="preserve"><value>{0}: the driver uses another value type for it</value></data>
+  <data name="NipSkipCannotBackUp" xml:space="preserve"><value>{0}: the current value cannot be saved, so it is left alone</value></data>
+  <data name="NipInvalidFile" xml:space="preserve"><value>This is not a readable .nip file: {0}</value></data>
+  <data name="NipBinary" xml:space="preserve"><value>binary data, {0} bytes</value></data>
 </root>

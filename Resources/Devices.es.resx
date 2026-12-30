@@ -1213,4 +1213,27 @@ La eliminación no se puede deshacer desde TweakHub. Un dispositivo quitado solo
   <data name="CheckNvidiaPowerModeExplain" xml:space="preserve"><value>La tarjeta gráfica se mantiene a frecuencias altas aunque un juego no las necesite. La pestaña NVIDIA de esta página puede poner la energía óptima y deshacer el cambio.</value></data>
   <data name="CheckNvidiaAnsel" xml:space="preserve"><value>NVIDIA Ansel activado</value></data>
   <data name="CheckNvidiaAnselExplain" xml:space="preserve"><value>Ansel es el modo foto y los filtros de juego de NVIDIA, y viene activado. Si no lo usas, se recomienda desactivarlo; la pestaña NVIDIA de esta página lo hace y puede deshacerlo.</value></data>
+  <data name="NipTitle" xml:space="preserve"><value>Archivos de NVIDIA Profile Inspector (.nip)</value></data>
+  <data name="NipDescription" xml:space="preserve"><value>Guarda en un archivo los ajustes que has cambiado en el perfil global del controlador, o carga un archivo así. La importación cambia solo los ajustes que figuran en el archivo y se puede deshacer. Los perfiles de cada juego no se importan.</value></data>
+  <data name="NipImport" xml:space="preserve"><value>Importar archivo…</value></data>
+  <data name="NipExport" xml:space="preserve"><value>Exportar a archivo…</value></data>
+  <data name="NipUndo" xml:space="preserve"><value>Deshacer la última importación</value></data>
+  <data name="NipExported" xml:space="preserve"><value>Ajustes exportados: {0}</value></data>
+  <data name="NipImportConfirm" xml:space="preserve"><value>Estos valores se escribirán en el perfil global. Antes se guardan los actuales.</value></data>
+  <data name="NipUndoConfirm" xml:space="preserve"><value>Estos ajustes vuelven a como estaban antes de la última importación.</value></data>
+  <data name="NipChanges" xml:space="preserve"><value>Ajustes que cambiarán: {0}. Ya establecidos: {1}.</value></data>
+  <data name="NipImported" xml:space="preserve"><value>Ajustes cambiados: {0}</value></data>
+  <data name="NipRefused" xml:space="preserve"><value>El controlador rechazó estos ajustes: {0}</value></data>
+  <data name="NipSkippedHeader" xml:space="preserve"><value>No importado:</value></data>
+  <data name="NipSkipPerGameProfile" xml:space="preserve"><value>{0}: perfil de un juego (ajustes: {1})</value></data>
+  <data name="NipSkipInvalidId" xml:space="preserve"><value>{0}: ID de ajuste no válido</value></data>
+  <data name="NipSkipUnsupportedType" xml:space="preserve"><value>{0}: tipo de valor no admitido</value></data>
+  <data name="NipSkipInvalidValue" xml:space="preserve"><value>{0}: valor no válido</value></data>
+  <data name="NipSkipDuplicate" xml:space="preserve"><value>{0}: aparece dos veces, se usa el primer valor</value></data>
+  <data name="NipSkipTooMany" xml:space="preserve"><value>{0}: demasiados ajustes en el archivo</value></data>
+  <data name="NipSkipUnknownToDriver" xml:space="preserve"><value>{0}: este controlador no conoce el ajuste</value></data>
+  <data name="NipSkipTypeMismatch" xml:space="preserve"><value>{0}: el controlador usa otro tipo de valor</value></data>
+  <data name="NipSkipCannotBackUp" xml:space="preserve"><value>{0}: el valor actual no se puede guardar, así que no se toca</value></data>
+  <data name="NipInvalidFile" xml:space="preserve"><value>Este archivo .nip no se puede leer: {0}</value></data>
+  <data name="NipBinary" xml:space="preserve"><value>datos binarios, {0} bytes</value></data>
 </root>

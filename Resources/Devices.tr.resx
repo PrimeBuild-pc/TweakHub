@@ -1215,4 +1215,27 @@ Kaldırma TweakHub'dan geri alınamaz. Kaldırılan bir aygıt yalnızca Windows
   <data name="CheckNvidiaPowerModeExplain" xml:space="preserve"><value>Ekran kartı, oyun gerektirmese de yüksek hızlarda tutulur. Bu sayfadaki NVIDIA sekmesi en uygun güç ayarını seçebilir ve değişikliği geri alabilir.</value></data>
   <data name="CheckNvidiaAnsel" xml:space="preserve"><value>NVIDIA Ansel açık</value></data>
   <data name="CheckNvidiaAnselExplain" xml:space="preserve"><value>Ansel, NVIDIA'nın fotoğraf modu ve oyun içi filtreleridir ve varsayılan olarak açıktır. Kullanmıyorsanız kapatmanız önerilir; bu sayfadaki NVIDIA sekmesi bunu yapar ve geri alabilir.</value></data>
+  <data name="NipTitle" xml:space="preserve"><value>NVIDIA Profile Inspector dosyaları (.nip)</value></data>
+  <data name="NipDescription" xml:space="preserve"><value>Genel sürücü profilinde değiştirdiğiniz ayarları bir dosyaya kaydeder veya böyle bir dosyayı yükler. İçe aktarma yalnızca dosyada listelenen ayarları değiştirir ve geri alınabilir. Oyuna özel profiller içe aktarılmaz.</value></data>
+  <data name="NipImport" xml:space="preserve"><value>Dosya içe aktar…</value></data>
+  <data name="NipExport" xml:space="preserve"><value>Dosyaya aktar…</value></data>
+  <data name="NipUndo" xml:space="preserve"><value>Son içe aktarmayı geri al</value></data>
+  <data name="NipExported" xml:space="preserve"><value>Dışa aktarılan ayarlar: {0}</value></data>
+  <data name="NipImportConfirm" xml:space="preserve"><value>Bu değerler genel profile yazılacak. Önce mevcut değerler kaydedilir.</value></data>
+  <data name="NipUndoConfirm" xml:space="preserve"><value>Bu ayarlar son içe aktarmadan önceki haline döner.</value></data>
+  <data name="NipChanges" xml:space="preserve"><value>Değiştirilecek ayarlar: {0}. Zaten ayarlı: {1}.</value></data>
+  <data name="NipImported" xml:space="preserve"><value>Değiştirilen ayarlar: {0}</value></data>
+  <data name="NipRefused" xml:space="preserve"><value>Sürücü şu ayarları reddetti: {0}</value></data>
+  <data name="NipSkippedHeader" xml:space="preserve"><value>İçe aktarılmayanlar:</value></data>
+  <data name="NipSkipPerGameProfile" xml:space="preserve"><value>{0}: oyuna özel profil (ayar sayısı: {1})</value></data>
+  <data name="NipSkipInvalidId" xml:space="preserve"><value>{0}: geçersiz ayar kimliği</value></data>
+  <data name="NipSkipUnsupportedType" xml:space="preserve"><value>{0}: desteklenmeyen değer türü</value></data>
+  <data name="NipSkipInvalidValue" xml:space="preserve"><value>{0}: geçersiz değer</value></data>
+  <data name="NipSkipDuplicate" xml:space="preserve"><value>{0}: iki kez listelenmiş, ilk değer kullanılır</value></data>
+  <data name="NipSkipTooMany" xml:space="preserve"><value>{0}: dosyada çok fazla ayar var</value></data>
+  <data name="NipSkipUnknownToDriver" xml:space="preserve"><value>{0}: bu sürücü ayarı tanımıyor</value></data>
+  <data name="NipSkipTypeMismatch" xml:space="preserve"><value>{0}: sürücü bunun için başka bir değer türü kullanıyor</value></data>
+  <data name="NipSkipCannotBackUp" xml:space="preserve"><value>{0}: mevcut değer kaydedilemediği için olduğu gibi bırakılır</value></data>
+  <data name="NipInvalidFile" xml:space="preserve"><value>Bu, okunabilir bir .nip dosyası değil: {0}</value></data>
+  <data name="NipBinary" xml:space="preserve"><value>ikili veri, {0} bayt</value></data>
 </root>

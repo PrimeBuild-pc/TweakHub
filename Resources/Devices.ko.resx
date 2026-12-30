@@ -1215,4 +1215,27 @@ SHA-256: {3}
   <data name="CheckNvidiaPowerModeExplain" xml:space="preserve"><value>게임에 필요 없을 때도 그래픽 카드가 높은 클럭을 유지합니다. 이 페이지의 NVIDIA 탭에서 최적 전원으로 설정하고 되돌릴 수 있습니다.</value></data>
   <data name="CheckNvidiaAnsel" xml:space="preserve"><value>NVIDIA Ansel 켜짐</value></data>
   <data name="CheckNvidiaAnselExplain" xml:space="preserve"><value>Ansel은 NVIDIA의 사진 모드와 게임 내 필터이며 기본으로 켜져 있습니다. 사용하지 않는다면 끄는 것을 권장합니다. 이 페이지의 NVIDIA 탭에서 끄고 되돌릴 수 있습니다.</value></data>
+  <data name="NipTitle" xml:space="preserve"><value>NVIDIA Profile Inspector 파일(.nip)</value></data>
+  <data name="NipDescription" xml:space="preserve"><value>드라이버의 전역 프로필에서 변경한 설정을 파일로 저장하거나 그런 파일을 불러옵니다. 가져오기는 파일에 있는 설정만 바꾸며 되돌릴 수 있습니다. 게임별 프로필은 가져오지 않습니다.</value></data>
+  <data name="NipImport" xml:space="preserve"><value>파일 가져오기…</value></data>
+  <data name="NipExport" xml:space="preserve"><value>파일로 내보내기…</value></data>
+  <data name="NipUndo" xml:space="preserve"><value>마지막 가져오기 취소</value></data>
+  <data name="NipExported" xml:space="preserve"><value>내보낸 설정: {0}</value></data>
+  <data name="NipImportConfirm" xml:space="preserve"><value>이 값들이 전역 프로필에 기록됩니다. 현재 값은 먼저 저장됩니다.</value></data>
+  <data name="NipUndoConfirm" xml:space="preserve"><value>이 설정들을 마지막 가져오기 이전 상태로 되돌립니다.</value></data>
+  <data name="NipChanges" xml:space="preserve"><value>변경할 설정: {0}. 이미 설정됨: {1}.</value></data>
+  <data name="NipImported" xml:space="preserve"><value>변경한 설정: {0}</value></data>
+  <data name="NipRefused" xml:space="preserve"><value>드라이버가 다음 설정을 거부했습니다: {0}</value></data>
+  <data name="NipSkippedHeader" xml:space="preserve"><value>가져오지 않은 항목:</value></data>
+  <data name="NipSkipPerGameProfile" xml:space="preserve"><value>{0}: 게임별 프로필(설정 수: {1})</value></data>
+  <data name="NipSkipInvalidId" xml:space="preserve"><value>{0}: 잘못된 설정 ID</value></data>
+  <data name="NipSkipUnsupportedType" xml:space="preserve"><value>{0}: 지원하지 않는 값 형식</value></data>
+  <data name="NipSkipInvalidValue" xml:space="preserve"><value>{0}: 잘못된 값</value></data>
+  <data name="NipSkipDuplicate" xml:space="preserve"><value>{0}: 두 번 있어 첫 번째 값을 사용합니다</value></data>
+  <data name="NipSkipTooMany" xml:space="preserve"><value>{0}: 파일에 설정이 너무 많습니다</value></data>
+  <data name="NipSkipUnknownToDriver" xml:space="preserve"><value>{0}: 이 드라이버가 모르는 설정입니다</value></data>
+  <data name="NipSkipTypeMismatch" xml:space="preserve"><value>{0}: 드라이버가 다른 값 형식을 사용합니다</value></data>
+  <data name="NipSkipCannotBackUp" xml:space="preserve"><value>{0}: 현재 값을 저장할 수 없어 그대로 둡니다</value></data>
+  <data name="NipInvalidFile" xml:space="preserve"><value>읽을 수 있는 .nip 파일이 아닙니다: {0}</value></data>
+  <data name="NipBinary" xml:space="preserve"><value>이진 데이터, {0}바이트</value></data>
 </root>

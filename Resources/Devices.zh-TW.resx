@@ -1215,4 +1215,27 @@ SHA-256：{3}
   <data name="CheckNvidiaPowerModeExplain" xml:space="preserve"><value>即使遊戲並不需要，顯示卡也會維持高時脈。本頁的 NVIDIA 索引標籤可以設為最佳電源並復原變更。</value></data>
   <data name="CheckNvidiaAnsel" xml:space="preserve"><value>NVIDIA Ansel 已開啟</value></data>
   <data name="CheckNvidiaAnselExplain" xml:space="preserve"><value>Ansel 是 NVIDIA 的拍照模式與遊戲內濾鏡，預設開啟。如果不使用，建議關閉；本頁的 NVIDIA 索引標籤可以關閉並復原。</value></data>
+  <data name="NipTitle" xml:space="preserve"><value>NVIDIA Profile Inspector 檔案 (.nip)</value></data>
+  <data name="NipDescription" xml:space="preserve"><value>將你在驅動程式全域設定檔中變更過的設定儲存到檔案，或載入這類檔案。匯入只會變更檔案中列出的設定，而且可以復原。不會匯入個別遊戲的設定檔。</value></data>
+  <data name="NipImport" xml:space="preserve"><value>匯入檔案…</value></data>
+  <data name="NipExport" xml:space="preserve"><value>匯出至檔案…</value></data>
+  <data name="NipUndo" xml:space="preserve"><value>復原上次匯入</value></data>
+  <data name="NipExported" xml:space="preserve"><value>已匯出的設定：{0}</value></data>
+  <data name="NipImportConfirm" xml:space="preserve"><value>這些值會寫入全域設定檔。會先儲存目前的值。</value></data>
+  <data name="NipUndoConfirm" xml:space="preserve"><value>這些設定會回到上次匯入之前的狀態。</value></data>
+  <data name="NipChanges" xml:space="preserve"><value>將變更的設定：{0}。已設定：{1}。</value></data>
+  <data name="NipImported" xml:space="preserve"><value>已變更的設定：{0}</value></data>
+  <data name="NipRefused" xml:space="preserve"><value>驅動程式拒絕了下列設定：{0}</value></data>
+  <data name="NipSkippedHeader" xml:space="preserve"><value>未匯入：</value></data>
+  <data name="NipSkipPerGameProfile" xml:space="preserve"><value>{0}：個別遊戲的設定檔（設定數：{1}）</value></data>
+  <data name="NipSkipInvalidId" xml:space="preserve"><value>{0}：設定 ID 無效</value></data>
+  <data name="NipSkipUnsupportedType" xml:space="preserve"><value>{0}：不支援的值類型</value></data>
+  <data name="NipSkipInvalidValue" xml:space="preserve"><value>{0}：值無效</value></data>
+  <data name="NipSkipDuplicate" xml:space="preserve"><value>{0}：重複出現，使用第一個值</value></data>
+  <data name="NipSkipTooMany" xml:space="preserve"><value>{0}：檔案中的設定過多</value></data>
+  <data name="NipSkipUnknownToDriver" xml:space="preserve"><value>{0}：此驅動程式不認得這個設定</value></data>
+  <data name="NipSkipTypeMismatch" xml:space="preserve"><value>{0}：驅動程式對它使用另一種值類型</value></data>
+  <data name="NipSkipCannotBackUp" xml:space="preserve"><value>{0}：無法儲存目前的值，因此保持不變</value></data>
+  <data name="NipInvalidFile" xml:space="preserve"><value>這不是可讀取的 .nip 檔案：{0}</value></data>
+  <data name="NipBinary" xml:space="preserve"><value>二進位資料，{0} 位元組</value></data>
 </root>
