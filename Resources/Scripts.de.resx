@@ -788,4 +788,11 @@ Protokoll: {2}</value>
   <data name="PlaybookRestorePointOption" xml:space="preserve">
     <value>Zuerst einen Windows-Wiederherstellungspunkt erstellen (empfohlen)</value>
   </data>
+  <data name="vmp_disable_Name" xml:space="preserve"><value>VM-Plattform deaktivieren</value></data>
+  <data name="vmp_disable_Description" xml:space="preserve"><value>Deaktiviert das Windows-Feature, auf dem virtuelle Computer aufbauen. Manche Spiele laufen besser; ein Gewinn ist nicht garantiert.</value></data>
+  <data name="vmp_disable_Confirmation" xml:space="preserve"><value>WSL 2, Android-Emulatoren und manche VM-Programme funktionieren nicht mehr, bis Sie das Feature wieder aktivieren. Fortfahren?</value></data>
+  <data name="vmp_enable_Name" xml:space="preserve"><value>VM-Plattform aktivieren</value></data>
+  <data name="vmp_enable_Description" xml:space="preserve"><value>Schaltet das Windows-Feature wieder ein, für WSL 2, Android-Emulatoren und virtuelle Computer.</value></data>
+  <data name="vmp_enable_Confirmation" xml:space="preserve"><value>Das Windows-Feature VM-Plattform wird aktiviert. Fortfahren?</value></data>
+  <data name="vmp_CompletionNote" xml:space="preserve"><value>Starten Sie Windows neu, um die Änderung zu übernehmen.</value></data>
 </root>

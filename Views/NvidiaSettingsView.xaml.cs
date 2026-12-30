@@ -51,6 +51,13 @@ public partial class NvidiaSettingsView : UserControl
         await ChangeAsync(chosen, L.Get("Devices:NvidiaApplyConfirm"), state => $"{state.ValueText(state.Current.Value)} → {state.ValueText(state.Setting.Target)}", _service.Apply);
     }
 
+    private async void Alternative_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is Button { DataContext: NvidiaSettingState state })
+            await ChangeAsync([state], L.Get("Devices:NvidiaApplyConfirm"), item => $"{item.ValueText(item.Current.Value)} → {item.ValueText(item.Setting.Alternative)}",
+                ids => _service.ApplyAlternative(ids.Single()));
+    }
+
     private async void Restore_Click(object sender, RoutedEventArgs e)
     {
         if (sender is Button { DataContext: NvidiaSettingState state })

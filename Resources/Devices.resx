@@ -1194,4 +1194,15 @@ Removal cannot be undone from TweakHub. A removed device comes back only when Wi
   <data name="EnableAllDone" xml:space="preserve">
     <value>Devices re-enabled: {0}</value>
   </data>
+  <data name="NvidiaUseValue" xml:space="preserve"><value>Use: {0}</value></data>
+  <data name="NvidiaOn" xml:space="preserve"><value>On</value></data>
+  <data name="NvidiaOff" xml:space="preserve"><value>Off</value></data>
+  <data name="NvidiaPresetLatest" xml:space="preserve"><value>the latest the driver offers</value></data>
+  <data name="NvidiaPreset" xml:space="preserve"><value>Preset {0}</value></data>
+  <data name="NvidiaAnisoOptimizationName" xml:space="preserve"><value>Anisotropic sample optimization</value></data>
+  <data name="NvidiaAnisoOptimizationExplain" xml:space="preserve"><value>Lets the driver take fewer texture samples for surfaces seen at an angle. The gain is small. Cost: textures can shimmer slightly.</value></data>
+  <data name="NvidiaGameFiltersName" xml:space="preserve"><value>Game filters and photo mode (Ansel)</value></data>
+  <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>Turns off NVIDIA Ansel, the driver feature behind photo mode and game filters. Cost: neither works while it is off.</value></data>
+  <data name="NvidiaDlssPresetName" xml:space="preserve"><value>DLSS model preset</value></data>
+  <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>Makes games that use DLSS run the model preset chosen here. It has no effect where the game's DLSS version lacks that preset. NVIDIA notes that the newest models cost more performance on RTX 20 and 30 cards, which may prefer preset K.</value></data>
 </root>

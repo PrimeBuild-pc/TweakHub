@@ -1196,4 +1196,15 @@ La suppression ne peut pas être annulée depuis TweakHub. Un périphérique ret
   <data name="EnableAllDone" xml:space="preserve">
     <value>Périphériques réactivés : {0}</value>
   </data>
+  <data name="NvidiaUseValue" xml:space="preserve"><value>Utiliser : {0}</value></data>
+  <data name="NvidiaOn" xml:space="preserve"><value>Activé</value></data>
+  <data name="NvidiaOff" xml:space="preserve"><value>Désactivé</value></data>
+  <data name="NvidiaPresetLatest" xml:space="preserve"><value>le plus récent proposé par le pilote</value></data>
+  <data name="NvidiaPreset" xml:space="preserve"><value>Préréglage {0}</value></data>
+  <data name="NvidiaAnisoOptimizationName" xml:space="preserve"><value>Optimisation des échantillons anisotropes</value></data>
+  <data name="NvidiaAnisoOptimizationExplain" xml:space="preserve"><value>Le pilote prend moins d’échantillons sur les textures vues en biais. Le gain est faible. Coût : les textures peuvent légèrement scintiller.</value></data>
+  <data name="NvidiaGameFiltersName" xml:space="preserve"><value>Filtres de jeu et mode photo (Ansel)</value></data>
+  <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>Désactive NVIDIA Ansel, la fonction du pilote utilisée par le mode photo et les filtres de jeu. Coût : aucun des deux ne fonctionne tant qu’il est désactivé.</value></data>
+  <data name="NvidiaDlssPresetName" xml:space="preserve"><value>Préréglage du modèle DLSS</value></data>
+  <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>Les jeux utilisant DLSS emploient le préréglage de modèle choisi ici. Sans effet si la version DLSS du jeu ne le contient pas. NVIDIA signale que les modèles les plus récents coûtent plus de performances sur les RTX 20 et 30, qui peuvent préférer le préréglage K.</value></data>
 </root>

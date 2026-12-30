@@ -103,6 +103,18 @@ public class NvidiaSettingsTests
     }
 
     [Test]
+    public void TheAlternativeValueCanBeAppliedAndUndone()
+    {
+        Assert.That(State(Power).CanUseAlternative, Is.False, "The driver's own value is already the alternative");
+        _service.Apply([Power]);
+        Assert.That(State(Power).CanUseAlternative, Is.True);
+        Assert.That(_service.ApplyAlternative(Power), Is.Null);
+        Assert.That(_driver.User[Power], Is.EqualTo(5));
+        Assert.That(_service.Restore([Power]), Is.Null);
+        Assert.That(_driver.User, Is.Empty, "Back to the driver's own value, not to the suggestion applied first");
+    }
+
+    [Test]
     public void AValueChangedElsewhereAfterwardsBecomesTheOneToRestore()
     {
         _service.Apply([Power]);

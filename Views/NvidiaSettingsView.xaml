@@ -40,8 +40,12 @@
                                     <TextBlock Text="{Binding TargetText}" Style="{StaticResource DescriptionTextStyle}"
                                                Visibility="{Binding Supported, Converter={StaticResource BoolToVis}}"/>
                                 </StackPanel>
-                                <Button Grid.Column="1" Click="Restore_Click" Content="{loc:Loc Devices:RestoreOriginal}" Style="{StaticResource SecondaryButtonStyle}"
-                                        VerticalAlignment="Center" Margin="12,0,0,0" Visibility="{Binding CanRestore, Converter={StaticResource BoolToVis}}"/>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="12,0,0,0">
+                                    <Button Click="Alternative_Click" Content="{Binding AlternativeText}" Style="{StaticResource SecondaryButtonStyle}"
+                                            Visibility="{Binding CanUseAlternative, Converter={StaticResource BoolToVis}}"/>
+                                    <Button Click="Restore_Click" Content="{loc:Loc Devices:RestoreOriginal}" Style="{StaticResource SecondaryButtonStyle}"
+                                            Margin="0,8,0,0" Visibility="{Binding CanRestore, Converter={StaticResource BoolToVis}}"/>
+                                </StackPanel>
                             </Grid>
                         </Border>
                     </DataTemplate>

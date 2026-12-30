@@ -1196,4 +1196,15 @@ SHA-256：{3}
   <data name="EnableAllDone" xml:space="preserve">
     <value>已重新啟用的裝置：{0}</value>
   </data>
+  <data name="NvidiaUseValue" xml:space="preserve"><value>使用：{0}</value></data>
+  <data name="NvidiaOn" xml:space="preserve"><value>開</value></data>
+  <data name="NvidiaOff" xml:space="preserve"><value>關</value></data>
+  <data name="NvidiaPresetLatest" xml:space="preserve"><value>驅動程式提供的最新版本</value></data>
+  <data name="NvidiaPreset" xml:space="preserve"><value>預設集 {0}</value></data>
+  <data name="NvidiaAnisoOptimizationName" xml:space="preserve"><value>非等向性取樣最佳化</value></data>
+  <data name="NvidiaAnisoOptimizationExplain" xml:space="preserve"><value>驅動程式對斜角檢視的材質減少取樣。提升很小。代價：材質可能輕微閃爍。</value></data>
+  <data name="NvidiaGameFiltersName" xml:space="preserve"><value>遊戲濾鏡與拍照模式（Ansel）</value></data>
+  <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>關閉 NVIDIA Ansel，即拍照模式與遊戲濾鏡所依賴的驅動功能。代價：關閉期間兩者都無法使用。</value></data>
+  <data name="NvidiaDlssPresetName" xml:space="preserve"><value>DLSS 模型預設集</value></data>
+  <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>讓使用 DLSS 的遊戲採用此處選擇的模型預設集。若遊戲的 DLSS 版本沒有該預設集，則沒有效果。NVIDIA 指出，最新模型在 RTX 20 與 30 系列顯示卡上效能開銷較大，這些顯示卡可能較適合預設集 K。</value></data>
 </root>

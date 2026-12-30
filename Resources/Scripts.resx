@@ -788,4 +788,11 @@ Log: {2}</value>
   <data name="PlaybookRestorePointOption" xml:space="preserve">
     <value>Create a Windows restore point first (recommended)</value>
   </data>
+  <data name="vmp_disable_Name" xml:space="preserve"><value>Turn off Virtual Machine Platform</value></data>
+  <data name="vmp_disable_Description" xml:space="preserve"><value>Turns off the Windows feature that virtual machines rely on. Some see better game performance; the gain is not guaranteed.</value></data>
+  <data name="vmp_disable_Confirmation" xml:space="preserve"><value>WSL 2, Android emulators and some virtual machine programs will stop working until you turn this feature on again. Continue?</value></data>
+  <data name="vmp_enable_Name" xml:space="preserve"><value>Turn on Virtual Machine Platform</value></data>
+  <data name="vmp_enable_Description" xml:space="preserve"><value>Turns the Windows feature back on, for WSL 2, Android emulators and virtual machines.</value></data>
+  <data name="vmp_enable_Confirmation" xml:space="preserve"><value>This enables the Virtual Machine Platform Windows feature. Continue?</value></data>
+  <data name="vmp_CompletionNote" xml:space="preserve"><value>Restart Windows to apply the change.</value></data>
 </root>

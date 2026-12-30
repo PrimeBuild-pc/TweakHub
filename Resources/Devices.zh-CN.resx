@@ -1194,4 +1194,15 @@ SHA-256：{3}
   <data name="EnableAllDone" xml:space="preserve">
     <value>已重新启用的设备：{0}</value>
   </data>
+  <data name="NvidiaUseValue" xml:space="preserve"><value>使用：{0}</value></data>
+  <data name="NvidiaOn" xml:space="preserve"><value>开</value></data>
+  <data name="NvidiaOff" xml:space="preserve"><value>关</value></data>
+  <data name="NvidiaPresetLatest" xml:space="preserve"><value>驱动提供的最新版本</value></data>
+  <data name="NvidiaPreset" xml:space="preserve"><value>预设 {0}</value></data>
+  <data name="NvidiaAnisoOptimizationName" xml:space="preserve"><value>各向异性采样优化</value></data>
+  <data name="NvidiaAnisoOptimizationExplain" xml:space="preserve"><value>驱动对斜视角纹理减少采样次数。提升很小。代价：纹理可能轻微闪烁。</value></data>
+  <data name="NvidiaGameFiltersName" xml:space="preserve"><value>游戏滤镜和拍照模式（Ansel）</value></data>
+  <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>关闭 NVIDIA Ansel，即拍照模式和游戏滤镜所依赖的驱动功能。代价：关闭期间两者均无法使用。</value></data>
+  <data name="NvidiaDlssPresetName" xml:space="preserve"><value>DLSS 模型预设</value></data>
+  <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>让使用 DLSS 的游戏采用此处选择的模型预设。如果游戏的 DLSS 版本没有该预设，则无效果。NVIDIA 指出，最新模型在 RTX 20 和 30 系列显卡上性能开销更大，这些显卡可能更适合预设 K。</value></data>
 </root>

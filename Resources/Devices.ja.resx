@@ -1194,4 +1194,15 @@ SHA-256: {3}
   <data name="EnableAllDone" xml:space="preserve">
     <value>再び有効にしたデバイス: {0}</value>
   </data>
+  <data name="NvidiaUseValue" xml:space="preserve"><value>使用: {0}</value></data>
+  <data name="NvidiaOn" xml:space="preserve"><value>オン</value></data>
+  <data name="NvidiaOff" xml:space="preserve"><value>オフ</value></data>
+  <data name="NvidiaPresetLatest" xml:space="preserve"><value>ドライバーが提供する最新版</value></data>
+  <data name="NvidiaPreset" xml:space="preserve"><value>プリセット {0}</value></data>
+  <data name="NvidiaAnisoOptimizationName" xml:space="preserve"><value>異方性サンプル最適化</value></data>
+  <data name="NvidiaAnisoOptimizationExplain" xml:space="preserve"><value>斜めから見たテクスチャのサンプル数をドライバーが減らします。効果は小さめです。代償: テクスチャがわずかにちらつくことがあります。</value></data>
+  <data name="NvidiaGameFiltersName" xml:space="preserve"><value>ゲームフィルターとフォトモード (Ansel)</value></data>
+  <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>フォトモードとゲームフィルターを支えるドライバー機能 NVIDIA Ansel をオフにします。代償: オフの間はどちらも使えません。</value></data>
+  <data name="NvidiaDlssPresetName" xml:space="preserve"><value>DLSS モデルプリセット</value></data>
+  <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>DLSS 対応ゲームがここで選んだモデルプリセットを使います。ゲームの DLSS バージョンにそのプリセットがない場合は効果がありません。NVIDIA によると、最新モデルは RTX 20 / 30 シリーズでは負荷が大きく、プリセット K が適することがあります。</value></data>
 </root>
