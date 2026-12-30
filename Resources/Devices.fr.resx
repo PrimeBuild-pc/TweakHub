@@ -1207,4 +1207,12 @@ La suppression ne peut pas être annulée depuis TweakHub. Un périphérique ret
   <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>Désactive NVIDIA Ansel, la fonction du pilote utilisée par le mode photo et les filtres de jeu. Coût : aucun des deux ne fonctionne tant qu’il est désactivé.</value></data>
   <data name="NvidiaDlssPresetName" xml:space="preserve"><value>Préréglage du modèle DLSS</value></data>
   <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>Les jeux utilisant DLSS emploient le préréglage de modèle choisi ici. Sans effet si la version DLSS du jeu ne le contient pas. NVIDIA signale que les modèles les plus récents coûtent plus de performances sur les RTX 20 et 30, qui peuvent préférer le préréglage K.</value></data>
+  <data name="CheckPowerPlan" xml:space="preserve"><value>Mode de gestion Performances élevées</value></data>
+  <data name="CheckPowerPlanExplain" xml:space="preserve"><value>Un mode Performances élevées ou Performances optimales est actif. TweakHub recommande par défaut le mode Équilibré, car il ne peut pas évaluer chaque processeur ; ce n’est pas forcément une erreur. Vous pouvez changer de mode dans « Mode d’alimentation ».</value></data>
+  <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>Plateforme de machine virtuelle activée</value></data>
+  <data name="CheckVirtualMachinePlatformExplain" xml:space="preserve"><value>Si vous ne l’utilisez pas, il est recommandé de la désactiver : sans elle, WSL 2, les émulateurs Android et certains logiciels de machines virtuelles cessent de fonctionner. Le script de « Scripts automatisés » la désactive et un autre la réactive.</value></data>
+  <data name="CheckNvidiaPowerMode" xml:space="preserve"><value>NVIDIA privilégie les performances maximales</value></data>
+  <data name="CheckNvidiaPowerModeExplain" xml:space="preserve"><value>La carte graphique reste à des fréquences élevées même quand un jeu n’en a pas besoin. L’onglet NVIDIA de cette page peut choisir la puissance optimale et annuler le changement.</value></data>
+  <data name="CheckNvidiaAnsel" xml:space="preserve"><value>NVIDIA Ansel activé</value></data>
+  <data name="CheckNvidiaAnselExplain" xml:space="preserve"><value>Ansel est le mode photo et les filtres de jeu de NVIDIA, activé par défaut. Si vous ne l’utilisez pas, il est recommandé de le désactiver ; l’onglet NVIDIA de cette page le fait et peut l’annuler.</value></data>
 </root>

@@ -1205,4 +1205,12 @@ Tej czynności nie można cofnąć w TweakHub. Usunięte urządzenie pojawi się
   <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>Wyłącza NVIDIA Ansel, funkcję sterownika używaną przez tryb foto i filtry gier. Koszt: dopóki jest wyłączona, nie działają.</value></data>
   <data name="NvidiaDlssPresetName" xml:space="preserve"><value>Preset modelu DLSS</value></data>
   <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>Gry korzystające z DLSS używają wybranego tu presetu modelu. Bez efektu, jeśli wersja DLSS w grze go nie zawiera. NVIDIA zaznacza, że najnowsze modele bardziej obciążają karty RTX 20 i 30, dla których lepszy może być preset K.</value></data>
+  <data name="CheckPowerPlan" xml:space="preserve"><value>Plan zasilania Wysoka wydajność</value></data>
+  <data name="CheckPowerPlanExplain" xml:space="preserve"><value>Aktywny jest plan Wysoka wydajność lub Najwyższa wydajność. TweakHub domyślnie zaleca plan Zrównoważony, bo nie potrafi ocenić każdego procesora; to niekoniecznie błąd. Plan można zmienić w sekcji „Plan zasilania”.</value></data>
+  <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>Platforma maszyny wirtualnej włączona</value></data>
+  <data name="CheckVirtualMachinePlatformExplain" xml:space="preserve"><value>Jeśli jej nie używasz, zaleca się ją wyłączyć: bez niej przestają działać WSL 2, emulatory Androida i niektóre programy do maszyn wirtualnych. Skrypt w sekcji „Automatyczne skrypty” ją wyłącza, a inny włącza ponownie.</value></data>
+  <data name="CheckNvidiaPowerMode" xml:space="preserve"><value>NVIDIA preferuje maksymalną wydajność</value></data>
+  <data name="CheckNvidiaPowerModeExplain" xml:space="preserve"><value>Karta graficzna utrzymuje wysokie taktowanie, nawet gdy gra go nie potrzebuje. Karta NVIDIA na tej stronie może ustawić optymalne zasilanie i cofnąć zmianę.</value></data>
+  <data name="CheckNvidiaAnsel" xml:space="preserve"><value>NVIDIA Ansel włączony</value></data>
+  <data name="CheckNvidiaAnselExplain" xml:space="preserve"><value>Ansel to tryb fotograficzny i filtry w grach od NVIDIA, domyślnie włączony. Jeśli go nie używasz, zaleca się go wyłączyć; karta NVIDIA na tej stronie zrobi to i pozwala cofnąć.</value></data>
 </root>

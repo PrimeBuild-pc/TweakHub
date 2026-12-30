@@ -1207,4 +1207,12 @@ Az eltávolítás a TweakHubból nem vonható vissza. Az eltávolított eszköz 
   <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>Kikapcsolja az NVIDIA Anselt, a fotómód és a játékszűrők mögötti funkciót. Ára: kikapcsolva egyik sem működik.</value></data>
   <data name="NvidiaDlssPresetName" xml:space="preserve"><value>DLSS modell-előbeállítás</value></data>
   <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>A DLSS-t használó játékok az itt választott modell-előbeállítást használják. Nincs hatása, ha a játék DLSS-verziója nem tartalmazza. Az NVIDIA szerint a legújabb modellek az RTX 20 és 30 kártyákon több teljesítménybe kerülnek, ezeknek a K előbeállítás jobb lehet.</value></data>
+  <data name="CheckPowerPlan" xml:space="preserve"><value>Nagy teljesítményű energiaséma</value></data>
+  <data name="CheckPowerPlanExplain" xml:space="preserve"><value>Nagy teljesítményű vagy Maximális teljesítményű séma aktív. A TweakHub alapesetben a Kiegyensúlyozott sémát ajánlja, mert nem tud minden processzort megítélni; ez nem feltétlenül hiba. A sémát itt módosíthatja: „Energiaséma”.</value></data>
+  <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>A Virtuálisgép-platform be van kapcsolva</value></data>
+  <data name="CheckVirtualMachinePlatformExplain" xml:space="preserve"><value>Ha nem használja, ajánlott kikapcsolni: nélküle a WSL 2, az Android-emulátorok és egyes virtuálisgép-programok nem működnek. A(z) „Automatizált szkriptek” oldalon egy parancsfájl kikapcsolja, egy másik visszakapcsolja.</value></data>
+  <data name="CheckNvidiaPowerMode" xml:space="preserve"><value>Az NVIDIA a maximális teljesítményt részesíti előnyben</value></data>
+  <data name="CheckNvidiaPowerModeExplain" xml:space="preserve"><value>A videokártya magas órajelen marad akkor is, ha a játéknak nincs rá szüksége. Az oldal NVIDIA lapja beállíthatja az optimális energiagazdálkodást, és visszavonhatja a módosítást.</value></data>
+  <data name="CheckNvidiaAnsel" xml:space="preserve"><value>Az NVIDIA Ansel be van kapcsolva</value></data>
+  <data name="CheckNvidiaAnselExplain" xml:space="preserve"><value>Az Ansel az NVIDIA fotómódja és játékon belüli szűrői, alapból be van kapcsolva. Ha nem használja, ajánlott kikapcsolni; az oldal NVIDIA lapja megteszi, és vissza is vonhatja.</value></data>
 </root>

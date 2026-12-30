@@ -1207,4 +1207,12 @@ SHA-256: {3}
   <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>사진 모드와 게임 필터에 쓰이는 드라이버 기능 NVIDIA Ansel을 끕니다. 단점: 꺼져 있는 동안 둘 다 작동하지 않습니다.</value></data>
   <data name="NvidiaDlssPresetName" xml:space="preserve"><value>DLSS 모델 프리셋</value></data>
   <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>DLSS를 사용하는 게임이 여기서 고른 모델 프리셋을 사용합니다. 게임의 DLSS 버전에 해당 프리셋이 없으면 효과가 없습니다. NVIDIA는 최신 모델이 RTX 20 및 30 카드에서 성능 부담이 더 크며 이 경우 프리셋 K가 나을 수 있다고 안내합니다.</value></data>
+  <data name="CheckPowerPlan" xml:space="preserve"><value>고성능 전원 관리 옵션</value></data>
+  <data name="CheckPowerPlanExplain" xml:space="preserve"><value>고성능 또는 최고의 성능 전원 관리 옵션이 사용 중입니다. TweakHub는 모든 프로세서를 판단할 수 없어 기본적으로 균형 조정을 권장합니다. 반드시 잘못된 것은 아닙니다. “전원 관리 옵션”에서 변경할 수 있습니다.</value></data>
+  <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>가상 머신 플랫폼 켜짐</value></data>
+  <data name="CheckVirtualMachinePlatformExplain" xml:space="preserve"><value>사용하지 않는다면 끄는 것을 권장합니다. 끄면 WSL 2, Android 에뮬레이터, 일부 가상 머신 프로그램이 작동하지 않습니다. “자동화 스크립트”의 스크립트로 끄고 다른 스크립트로 다시 켤 수 있습니다.</value></data>
+  <data name="CheckNvidiaPowerMode" xml:space="preserve"><value>NVIDIA가 최대 성능을 우선함</value></data>
+  <data name="CheckNvidiaPowerModeExplain" xml:space="preserve"><value>게임에 필요 없을 때도 그래픽 카드가 높은 클럭을 유지합니다. 이 페이지의 NVIDIA 탭에서 최적 전원으로 설정하고 되돌릴 수 있습니다.</value></data>
+  <data name="CheckNvidiaAnsel" xml:space="preserve"><value>NVIDIA Ansel 켜짐</value></data>
+  <data name="CheckNvidiaAnselExplain" xml:space="preserve"><value>Ansel은 NVIDIA의 사진 모드와 게임 내 필터이며 기본으로 켜져 있습니다. 사용하지 않는다면 끄는 것을 권장합니다. 이 페이지의 NVIDIA 탭에서 끄고 되돌릴 수 있습니다.</value></data>
 </root>

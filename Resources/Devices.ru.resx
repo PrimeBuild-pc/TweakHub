@@ -1205,4 +1205,12 @@ SHA-256: {3}
   <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>Отключает NVIDIA Ansel — функцию драйвера, на которой работают фоторежим и игровые фильтры. Цена: пока она отключена, они не работают.</value></data>
   <data name="NvidiaDlssPresetName" xml:space="preserve"><value>Пресет модели DLSS</value></data>
   <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>Игры с DLSS используют выбранный здесь пресет модели. Не действует, если в версии DLSS игры его нет. NVIDIA отмечает, что новейшие модели сильнее нагружают карты RTX 20 и 30, для них может подойти пресет K.</value></data>
+  <data name="CheckPowerPlan" xml:space="preserve"><value>Схема высокой производительности</value></data>
+  <data name="CheckPowerPlanExplain" xml:space="preserve"><value>Активна схема «Высокая производительность» или «Максимальная производительность». TweakHub по умолчанию рекомендует «Сбалансированную», так как не может оценить каждый процессор; это не обязательно ошибка. Схему можно сменить в разделе «Электропитание».</value></data>
+  <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>Платформа виртуальной машины включена</value></data>
+  <data name="CheckVirtualMachinePlatformExplain" xml:space="preserve"><value>Если вы ею не пользуетесь, рекомендуется отключить: без неё перестают работать WSL 2, эмуляторы Android и некоторые программы виртуальных машин. Сценарий в разделе «Автоматические сценарии» отключает её, другой включает снова.</value></data>
+  <data name="CheckNvidiaPowerMode" xml:space="preserve"><value>NVIDIA: режим максимальной производительности</value></data>
+  <data name="CheckNvidiaPowerModeExplain" xml:space="preserve"><value>Видеокарта держит высокие частоты, даже когда игре они не нужны. Вкладка NVIDIA на этой странице может выбрать оптимальное энергопотребление и отменить изменение.</value></data>
+  <data name="CheckNvidiaAnsel" xml:space="preserve"><value>NVIDIA Ansel включён</value></data>
+  <data name="CheckNvidiaAnselExplain" xml:space="preserve"><value>Ansel — это фоторежим и игровые фильтры NVIDIA, включён по умолчанию. Если вы им не пользуетесь, рекомендуется отключить; вкладка NVIDIA на этой странице делает это и умеет отменять.</value></data>
 </root>

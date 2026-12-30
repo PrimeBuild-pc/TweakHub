@@ -1207,4 +1207,12 @@ SHA-256：{3}
   <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>關閉 NVIDIA Ansel，即拍照模式與遊戲濾鏡所依賴的驅動功能。代價：關閉期間兩者都無法使用。</value></data>
   <data name="NvidiaDlssPresetName" xml:space="preserve"><value>DLSS 模型預設集</value></data>
   <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>讓使用 DLSS 的遊戲採用此處選擇的模型預設集。若遊戲的 DLSS 版本沒有該預設集，則沒有效果。NVIDIA 指出，最新模型在 RTX 20 與 30 系列顯示卡上效能開銷較大，這些顯示卡可能較適合預設集 K。</value></data>
+  <data name="CheckPowerPlan" xml:space="preserve"><value>高效能電源計畫</value></data>
+  <data name="CheckPowerPlanExplain" xml:space="preserve"><value>目前啟用的是「高效能」或「終極效能」計畫。TweakHub 預設建議使用「平衡」，因為它無法判斷每一款處理器；這不一定是錯誤。可在「電源計劃」中變更計畫。</value></data>
+  <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>虛擬機器平台已開啟</value></data>
+  <data name="CheckVirtualMachinePlatformExplain" xml:space="preserve"><value>如果不使用，建議關閉：關閉後 WSL 2、Android 模擬器和部分虛擬機器軟體將無法運作。「自動化腳本」中的指令碼可將其關閉，另一個指令碼可重新開啟。</value></data>
+  <data name="CheckNvidiaPowerMode" xml:space="preserve"><value>NVIDIA 偏好最高效能</value></data>
+  <data name="CheckNvidiaPowerModeExplain" xml:space="preserve"><value>即使遊戲並不需要，顯示卡也會維持高時脈。本頁的 NVIDIA 索引標籤可以設為最佳電源並復原變更。</value></data>
+  <data name="CheckNvidiaAnsel" xml:space="preserve"><value>NVIDIA Ansel 已開啟</value></data>
+  <data name="CheckNvidiaAnselExplain" xml:space="preserve"><value>Ansel 是 NVIDIA 的拍照模式與遊戲內濾鏡，預設開啟。如果不使用，建議關閉；本頁的 NVIDIA 索引標籤可以關閉並復原。</value></data>
 </root>

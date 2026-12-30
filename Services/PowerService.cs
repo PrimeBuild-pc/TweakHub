@@ -94,6 +94,8 @@ public class PowerService
 
     public string? PreferredScheme => _backup.PreferredScheme;
 
+    internal static bool IsBuiltInPerformancePlan(Guid scheme) => scheme.ToString() is HighPerformanceScheme or UltimatePerformanceScheme;
+
     public static IReadOnlyList<PowerScheme> GetSchemes() =>
         PowerPlanService.GetPlans().Select(plan => new PowerScheme(plan.Id.ToString(), plan.Name, plan.Active)).ToList();
 

@@ -1207,4 +1207,12 @@ Kaldırma TweakHub'dan geri alınamaz. Kaldırılan bir aygıt yalnızca Windows
   <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>Fotoğraf modu ile oyun filtrelerinin kullandığı sürücü özelliği NVIDIA Ansel’i kapatır. Bedeli: kapalıyken ikisi de çalışmaz.</value></data>
   <data name="NvidiaDlssPresetName" xml:space="preserve"><value>DLSS model ön ayarı</value></data>
   <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>DLSS kullanan oyunlar burada seçilen model ön ayarını kullanır. Oyunun DLSS sürümünde bu ön ayar yoksa etkisi olmaz. NVIDIA, en yeni modellerin RTX 20 ve 30 kartlarda daha fazla performans harcadığını, bunların K ön ayarını tercih edebileceğini belirtir.</value></data>
+  <data name="CheckPowerPlan" xml:space="preserve"><value>Yüksek performans güç planı</value></data>
+  <data name="CheckPowerPlanExplain" xml:space="preserve"><value>Yüksek performans veya Nihai performans planı etkin. TweakHub her işlemciyi değerlendiremediği için varsayılan olarak Dengeli planı önerir; bu mutlaka yanlış değildir. Planı “Güç planı” bölümünden değiştirebilirsiniz.</value></data>
+  <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>Sanal Makine Platformu açık</value></data>
+  <data name="CheckVirtualMachinePlatformExplain" xml:space="preserve"><value>Kullanmıyorsanız kapatmanız önerilir: o olmadan WSL 2, Android öykünücüleri ve bazı sanal makine programları çalışmaz. “Otomatik Betikler” bölümündeki betik onu kapatır, bir başkası yeniden açar.</value></data>
+  <data name="CheckNvidiaPowerMode" xml:space="preserve"><value>NVIDIA en yüksek performansı tercih ediyor</value></data>
+  <data name="CheckNvidiaPowerModeExplain" xml:space="preserve"><value>Ekran kartı, oyun gerektirmese de yüksek hızlarda tutulur. Bu sayfadaki NVIDIA sekmesi en uygun güç ayarını seçebilir ve değişikliği geri alabilir.</value></data>
+  <data name="CheckNvidiaAnsel" xml:space="preserve"><value>NVIDIA Ansel açık</value></data>
+  <data name="CheckNvidiaAnselExplain" xml:space="preserve"><value>Ansel, NVIDIA'nın fotoğraf modu ve oyun içi filtreleridir ve varsayılan olarak açıktır. Kullanmıyorsanız kapatmanız önerilir; bu sayfadaki NVIDIA sekmesi bunu yapar ve geri alabilir.</value></data>
 </root>

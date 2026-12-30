@@ -1207,4 +1207,12 @@ SHA-256: {3}
   <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>Вимикає NVIDIA Ansel — функцію драйвера, на якій працюють фоторежим та ігрові фільтри. Ціна: доки її вимкнено, вони не працюють.</value></data>
   <data name="NvidiaDlssPresetName" xml:space="preserve"><value>Пресет моделі DLSS</value></data>
   <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>Ігри з DLSS використовують вибраний тут пресет моделі. Не діє, якщо у версії DLSS гри його немає. NVIDIA зазначає, що найновіші моделі сильніше навантажують карти RTX 20 і 30, для них може підійти пресет K.</value></data>
+  <data name="CheckPowerPlan" xml:space="preserve"><value>Схема високої продуктивності</value></data>
+  <data name="CheckPowerPlanExplain" xml:space="preserve"><value>Активна схема «Висока продуктивність» або «Максимальна продуктивність». TweakHub типово радить «Збалансовану», бо не може оцінити кожен процесор; це не обов’язково помилка. Схему можна змінити в розділі «Схема живлення».</value></data>
+  <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>Платформу віртуальної машини увімкнено</value></data>
+  <data name="CheckVirtualMachinePlatformExplain" xml:space="preserve"><value>Якщо ви нею не користуєтеся, радимо вимкнути: без неї перестають працювати WSL 2, емулятори Android і деякі програми віртуальних машин. Сценарій у розділі «Автоматизовані скрипти» вимикає її, інший вмикає знову.</value></data>
+  <data name="CheckNvidiaPowerMode" xml:space="preserve"><value>NVIDIA: режим максимальної продуктивності</value></data>
+  <data name="CheckNvidiaPowerModeExplain" xml:space="preserve"><value>Відеокарта тримає високі частоти, навіть коли грі вони не потрібні. Вкладка NVIDIA на цій сторінці може вибрати оптимальне енергоспоживання та скасувати зміну.</value></data>
+  <data name="CheckNvidiaAnsel" xml:space="preserve"><value>NVIDIA Ansel увімкнено</value></data>
+  <data name="CheckNvidiaAnselExplain" xml:space="preserve"><value>Ansel — це фоторежим та ігрові фільтри NVIDIA, типово ввімкнений. Якщо ви ним не користуєтеся, радимо вимкнути; вкладка NVIDIA на цій сторінці робить це й уміє скасовувати.</value></data>
 </root>

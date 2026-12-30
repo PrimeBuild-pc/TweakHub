@@ -1207,4 +1207,12 @@ Penghapusan tidak dapat diurungkan dari TweakHub. Perangkat yang dihapus hanya k
   <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>Mematikan NVIDIA Ansel, fitur driver di balik mode foto dan filter game. Biaya: keduanya tidak berfungsi selama dimatikan.</value></data>
   <data name="NvidiaDlssPresetName" xml:space="preserve"><value>Preset model DLSS</value></data>
   <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>Membuat game yang memakai DLSS menggunakan preset model pilihan di sini. Tidak berpengaruh jika versi DLSS game tidak memilikinya. NVIDIA mencatat model terbaru lebih berat pada kartu RTX 20 dan 30, yang mungkin lebih cocok dengan preset K.</value></data>
+  <data name="CheckPowerPlan" xml:space="preserve"><value>Paket daya Performa tinggi</value></data>
+  <data name="CheckPowerPlanExplain" xml:space="preserve"><value>Paket Performa tinggi atau Performa maksimal sedang aktif. TweakHub secara bawaan menyarankan Seimbang karena tidak dapat menilai setiap prosesor; ini belum tentu salah. Paket dapat diganti di “Rencana daya”.</value></data>
+  <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>Platform Mesin Virtual aktif</value></data>
+  <data name="CheckVirtualMachinePlatformExplain" xml:space="preserve"><value>Jika tidak dipakai, disarankan untuk mematikannya: tanpanya WSL 2, emulator Android, dan sebagian program mesin virtual berhenti berfungsi. Skrip di “Skrip Otomatis” mematikannya dan skrip lain menyalakannya kembali.</value></data>
+  <data name="CheckNvidiaPowerMode" xml:space="preserve"><value>NVIDIA mengutamakan performa maksimum</value></data>
+  <data name="CheckNvidiaPowerModeExplain" xml:space="preserve"><value>Kartu grafis ditahan pada kecepatan tinggi meski gim tidak membutuhkannya. Tab NVIDIA di halaman ini dapat memilih daya optimal dan membatalkan perubahan.</value></data>
+  <data name="CheckNvidiaAnsel" xml:space="preserve"><value>NVIDIA Ansel aktif</value></data>
+  <data name="CheckNvidiaAnselExplain" xml:space="preserve"><value>Ansel adalah mode foto dan filter dalam gim dari NVIDIA, aktif secara bawaan. Jika tidak dipakai, disarankan untuk mematikannya; tab NVIDIA di halaman ini melakukannya dan dapat membatalkannya.</value></data>
 </root>

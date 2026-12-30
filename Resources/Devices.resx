@@ -1205,4 +1205,12 @@ Removal cannot be undone from TweakHub. A removed device comes back only when Wi
   <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>Turns off NVIDIA Ansel, the driver feature behind photo mode and game filters. Cost: neither works while it is off.</value></data>
   <data name="NvidiaDlssPresetName" xml:space="preserve"><value>DLSS model preset</value></data>
   <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>Makes games that use DLSS run the model preset chosen here. It has no effect where the game's DLSS version lacks that preset. NVIDIA notes that the newest models cost more performance on RTX 20 and 30 cards, which may prefer preset K.</value></data>
+  <data name="CheckPowerPlan" xml:space="preserve"><value>High performance power plan</value></data>
+  <data name="CheckPowerPlanExplain" xml:space="preserve"><value>A High performance or Ultimate performance plan is active. TweakHub recommends Balanced by default, because it cannot judge every processor; this is not necessarily wrong. You can change the plan in “Power plan”.</value></data>
+  <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>Virtual Machine Platform turned on</value></data>
+  <data name="CheckVirtualMachinePlatformExplain" xml:space="preserve"><value>Turning it off is recommended if you do not use it: WSL 2, Android emulators and some virtual machine programs stop working without it. The script in “Automated Scripts” turns it off and another one turns it back on.</value></data>
+  <data name="CheckNvidiaPowerMode" xml:space="preserve"><value>NVIDIA prefers maximum performance</value></data>
+  <data name="CheckNvidiaPowerModeExplain" xml:space="preserve"><value>The graphics card is kept at high clocks even when a game does not need them. The NVIDIA tab on this page can set optimal power and undo the change.</value></data>
+  <data name="CheckNvidiaAnsel" xml:space="preserve"><value>NVIDIA Ansel turned on</value></data>
+  <data name="CheckNvidiaAnselExplain" xml:space="preserve"><value>Ansel is NVIDIA's photo mode and in-game filters, and it is on by default. Turning it off is recommended if you do not use it; the NVIDIA tab on this page does it and can undo it.</value></data>
 </root>

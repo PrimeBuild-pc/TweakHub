@@ -1,4 +1,4 @@
-using System.Text.Json;
+﻿using System.Text.Json;
 using Microsoft.Win32;
 using TweakHub.Localization;
 
@@ -44,6 +44,10 @@ public sealed record TweakCheck(string Id, TweakCheckStatus Status, string Curre
             "ProgramPriority" => [$"reg query \"{TweakCheckService.ImageOptions}\" /s /f PerfOptions /k"],
             "ProgramCfg" => [$"reg query \"{TweakCheckService.ImageOptions}\" /s /v MitigationOptions"],
             "QosPolicies" => [$"reg query \"{TweakCheckService.QosPolicies}\" /s"],
+            "PowerPlan" => ["powercfg /getactivescheme"],
+            "VirtualMachinePlatform" => ["Get-CimInstance Win32_OptionalFeature -Filter \"Name='VirtualMachinePlatform'\""],
+            "NvidiaPowerMode" => ["NVAPI DRS: PREFERRED_PSTATE"],
+            "NvidiaAnsel" => ["NVAPI DRS: ANSEL_ENABLE"],
             _ => (ReadOnlyValues.Count > 0 ? ReadOnlyValues : Managed)
                 .Select(change => $"reg query \"{change.KeyPath}\" /v \"{change.ValueName}\"")
         })
@@ -138,7 +142,8 @@ public sealed class TweakCheckService
         if ($LASTEXITCODE -eq 0) {
             $bcd = @($output | ForEach-Object { if ($_ -match '^(\w+)\s+(\S.*?)\s*$') { [pscustomobject]@{ Name = $Matches[1]; Value = $Matches[2] } } })
         }
-        [pscustomobject]@{ Bcd = $bcd; BcdRead = $null -ne $bcd; AutoTuning = [string](Get-NetTCPSetting -SettingName Internet).AutoTuningLevelLocal } | ConvertTo-Json -Compress
+        $vmp = (Get-CimInstance -ClassName Win32_OptionalFeature -Filter "Name='VirtualMachinePlatform'").InstallState
+        [pscustomobject]@{ Bcd = $bcd; BcdRead = $null -ne $bcd; AutoTuning = [string](Get-NetTCPSetting -SettingName Internet).AutoTuningLevelLocal; Vmp = $vmp } | ConvertTo-Json -Compress
         """ + PowerShellService.AsciiJson;
 
     public async Task<IReadOnlyList<TweakCheck>> ScanAsync(bool elevated)
@@ -153,12 +158,46 @@ public sealed class TweakCheckService
             bcd = new(StringComparer.OrdinalIgnoreCase);
             foreach (var option in JsonRead.Items(root, "Bcd")) bcd[JsonRead.Text(option, "Name")] = JsonRead.Text(option, "Value");
         }
-        var (programs, policies) = await Task.Run(() => (ReadProgramOptions(), ReadQosPolicies()));
+        var (programs, policies, plan, nvidia) = await Task.Run(() => (ReadProgramOptions(), ReadQosPolicies(), ReadPowerPlan(), NvidiaSettingsService.Instance.Read()));
+        // Win32_OptionalFeature: 1 is enabled, 2 disabled.
+        var vmp = JsonRead.Int(root, "Vmp");
         return
         [
             .. Evaluate(name => RegistryService.Instance.GetRegistryValue(name.Key, name.Value), bcd, JsonRead.Text(root, "AutoTuning"), SecurityTweaks.SetByTweakHub),
-            .. EvaluateSelectable(programs, policies, RegistryService.Instance.BackedUpValues, SecurityTweaks.CfgOffByTweakHub)
+            .. EvaluateSelectable(programs, policies, RegistryService.Instance.BackedUpValues, SecurityTweaks.CfgOffByTweakHub),
+            .. EvaluateChoices(plan, vmp is null ? null : vmp == 1, nvidia)
         ];
+    }
+
+    private static (Guid Id, string Name, uint? Personality)? ReadPowerPlan()
+    {
+        if (PowerPlanService.GetPlans().FirstOrDefault(plan => plan.Active) is not { } active) return null;
+        return (active.Id, active.Name, PowerPlanService.ReadValue(active.Id, PowerPlanService.NoSubgroup, PowerPlanService.Personality)?.Ac);
+    }
+
+    /// <summary>
+    /// Settings that are a legitimate choice but not what TweakHub recommends: listed for review and changed on the page that owns them,
+    /// which can also undo the change. A state that could not be read is left out.
+    /// </summary>
+    internal static List<TweakCheck> EvaluateChoices((Guid Id, string Name, uint? Personality)? plan, bool? virtualMachinePlatform,
+        IReadOnlyList<NvidiaSettingState>? nvidia)
+    {
+        static TweakCheck Choice(string id, bool deviates, string current) =>
+            new(id, deviates ? TweakCheckStatus.Review : TweakCheckStatus.Ok, current, []);
+        var checks = new List<TweakCheck>();
+        // Personality 1 is "High performance": Ultimate performance and most copies of both keep it.
+        if (plan is { } active)
+            checks.Add(Choice("PowerPlan", active.Personality == 1 || PowerService.IsBuiltInPerformancePlan(active.Id), active.Name));
+        if (virtualMachinePlatform is { } enabled)
+            checks.Add(Choice("VirtualMachinePlatform", enabled, L.Get(enabled ? "Devices:NvidiaOn" : "Devices:NvidiaOff")));
+        NvidiaSettingState? Nvidia(uint id) => nvidia?.FirstOrDefault(state => state.Setting.Id == id && state.Supported);
+        if (Nvidia(NvidiaSettingsService.PowerMode) is { } power)
+            // 1 is PREFERRED_PSTATE_PREFER_MAX.
+            checks.Add(Choice("NvidiaPowerMode", power.Current.Value == 1, power.CurrentText));
+        if (Nvidia(NvidiaSettingsService.GameFilters) is { } ansel)
+            // ANSEL_ENABLE is on unless it was set to off.
+            checks.Add(Choice("NvidiaAnsel", ansel.Current.Value != 0, ansel.CurrentText));
+        return checks;
     }
 
     private static List<ProgramOptions> ReadProgramOptions()

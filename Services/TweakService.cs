@@ -1480,6 +1480,7 @@ namespace TweakHub.Services
             tweak.Id is not ("disable_sysmain" or "disable_prefetch" or "disable_fullscreen_optimizations" or "optimize_network_for_gaming"
                 or "disable_hibernation" or "disable_power_throttling" or "power_policy_disable_sleep"
                 or "show_explorer_extensions" or "hide_explorer_history" or NvidiaMemoryTweak.Id
+            or "high_performance_power_plan" // Balanced is the recommendation: the app cannot judge the processor
                 or ManualUpdatesId); // the recommended Security mode already covers it
 
         /// <summary>The tweaks left to apply one by one over a preset: it owns the values it sets, so writing them again is refused.</summary>

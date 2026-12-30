@@ -1205,4 +1205,12 @@ SHA-256: {3}
   <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>フォトモードとゲームフィルターを支えるドライバー機能 NVIDIA Ansel をオフにします。代償: オフの間はどちらも使えません。</value></data>
   <data name="NvidiaDlssPresetName" xml:space="preserve"><value>DLSS モデルプリセット</value></data>
   <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>DLSS 対応ゲームがここで選んだモデルプリセットを使います。ゲームの DLSS バージョンにそのプリセットがない場合は効果がありません。NVIDIA によると、最新モデルは RTX 20 / 30 シリーズでは負荷が大きく、プリセット K が適することがあります。</value></data>
+  <data name="CheckPowerPlan" xml:space="preserve"><value>高パフォーマンスの電源プラン</value></data>
+  <data name="CheckPowerPlanExplain" xml:space="preserve"><value>「高パフォーマンス」または「究極のパフォーマンス」のプランが有効です。TweakHub はすべてのプロセッサを判断できないため、標準では「バランス」を推奨します。必ずしも誤りではありません。プランは「電源プラン」で変更できます。</value></data>
+  <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>仮想マシン プラットフォームが有効</value></data>
+  <data name="CheckVirtualMachinePlatformExplain" xml:space="preserve"><value>使わない場合は無効にすることを推奨します。無効にすると WSL 2、Android エミュレーター、一部の仮想マシン ソフトは動作しなくなります。「自動スクリプト」のスクリプトで無効化でき、別のスクリプトで再び有効にできます。</value></data>
+  <data name="CheckNvidiaPowerMode" xml:space="preserve"><value>NVIDIA が最大パフォーマンス優先</value></data>
+  <data name="CheckNvidiaPowerModeExplain" xml:space="preserve"><value>ゲームに必要がなくても、グラフィックス カードが高いクロックに保たれます。このページの NVIDIA タブで最適な電力に設定でき、元に戻すこともできます。</value></data>
+  <data name="CheckNvidiaAnsel" xml:space="preserve"><value>NVIDIA Ansel が有効</value></data>
+  <data name="CheckNvidiaAnselExplain" xml:space="preserve"><value>Ansel は NVIDIA のフォトモードとゲーム内フィルターで、標準で有効です。使わない場合は無効にすることを推奨します。このページの NVIDIA タブで無効化でき、元に戻せます。</value></data>
 </root>
