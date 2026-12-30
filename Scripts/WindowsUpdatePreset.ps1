@@ -124,7 +124,8 @@ function Restore-Backup {
             }
             if ($service.State -ne $item.State) {
                 if ($item.State -eq 'Running') { Start-Service -Name $item.Name }
-                else { Stop-Service -Name $item.Name -Force }
+                # Windows can refuse to stop UsoSvc just after it started: the policies and tasks must still be restored.
+                else { Stop-Service -Name $item.Name -Force -ErrorAction SilentlyContinue }
             }
         }
         foreach ($item in $backup.Tasks) {
