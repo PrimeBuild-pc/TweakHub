@@ -3,7 +3,7 @@
   <h1>TweakHub</h1>
   <p><strong>Start here when setting up a Windows 11 PC. Find and install specialist tools, use built-in controls, and bring your own scripts in one portable hub.</strong><br>For advanced users and technicians who configure, rebuild and maintain PCs. Free and open source (GPL-3.0).</p>
   <p>
-    <a href="https://github.com/PrimeBuild-pc/TweakHub/releases/latest/download/TweakHub-Installer.exe"><img src="assets/download.svg" alt="Download TweakHub for Windows (latest installer)" width="300" height="60"></a><br>
+    <a href="https://github.com/PrimeBuild-pc/TweakHub/releases/latest"><img src="assets/download.svg" alt="Download TweakHub for Windows (latest release)" width="300" height="60"></a><br>
     <sub><a href="https://github.com/PrimeBuild-pc/TweakHub/releases/latest">Portable ZIP, release notes and SHA-256 checksums</a></sub>
   </p>
   <p>
