@@ -309,7 +309,9 @@ jobs:
           } finally {
             $archive.Dispose()
           }
-          $files = @(Get-Item $zip) + @(Get-Item -LiteralPath "dist/TweakHub-Setup-$env:VERSION.exe")
+          # Fixed name for the README download link; without "Setup" the updater and WinGet skip it.
+          Copy-Item -LiteralPath "dist/TweakHub-Setup-$env:VERSION.exe" -Destination dist/TweakHub-Installer.exe
+          $files = @(Get-Item $zip) + @(Get-Item -LiteralPath "dist/TweakHub-Setup-$env:VERSION.exe", "dist/TweakHub-Installer.exe")
           foreach ($file in $files) {
             $hash = (Get-FileHash $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
             "$hash  $($file.Name)" | Set-Content "$($file.FullName).sha256" -Encoding ascii
@@ -346,7 +348,7 @@ jobs:
           if ($LASTEXITCODE -or !$rows) { throw 'Could not resolve the release tag.' }
           $commit = ($rows | Select-Object -Last 1).Split("`t")[0]
           if ($commit -cne $env:BUILT_COMMIT) { throw 'The release tag moved after the build.' }
-          $files = @("TweakHub-$env:TAG-win-x64-portable.zip", "TweakHub-Setup-$($env:TAG.Substring(1)).exe")
+          $files = @("TweakHub-$env:TAG-win-x64-portable.zip", "TweakHub-Setup-$($env:TAG.Substring(1)).exe", "TweakHub-Installer.exe")
           $digests = @{}
           $assets = foreach ($file in $files) {
             $path = "dist/$file"
