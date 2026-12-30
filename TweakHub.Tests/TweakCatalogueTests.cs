@@ -127,7 +127,7 @@ public class TweakCatalogueTests
         Assert.Multiple(() =>
         {
             Assert.That(TweakService.GetCompositeRegistryChanges("disable_windows_ai_policies").Select(change => change.ValueName),
-                Is.EquivalentTo(new[] { "SettingsPageVisibility", "DisableAIFeatures", "TurnOffWindowsCopilot", "DisableAIDataAnalysis", "AllowRecallEnablement", "DisableClickToDo" }));
+                Is.EquivalentTo(new[] { "SettingsPageVisibility", "DisableAIFeatures", "TurnOffWindowsCopilot", "DisableAIDataAnalysis", "AllowRecallEnablement", "DisableClickToDo", "DisableCocreator", "DisableGenerativeFill", "DisableImageCreator" }));
             Assert.That(TweakService.GetCompositeRegistryChanges("disable_telemetry").Select(change => change.ValueName),
                 Is.EquivalentTo(new[] { "AllowTelemetry", "DoNotShowFeedbackNotifications", "NumberOfSIUFInPeriod", "Start" }));
             Assert.That(TweakService.GetCompositeRegistryChanges("disable_bing_search").Select(change => change.ValueName),

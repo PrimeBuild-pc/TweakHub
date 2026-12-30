@@ -495,6 +495,11 @@ if ($null -eq $visibility) {
 $notepadPath = 'HKLM:\SOFTWARE\Policies\WindowsNotepad'
 if (-not (Test-Path $notepadPath)) { New-Item $notepadPath -Force | Out-Null }
 New-ItemProperty $notepadPath -Name DisableAIFeatures -PropertyType DWord -Value 1 -Force | Out-Null
+$paintPath = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Paint'
+if (-not (Test-Path $paintPath)) { New-Item $paintPath -Force | Out-Null }
+foreach ($name in 'DisableCocreator', 'DisableGenerativeFill', 'DisableImageCreator') {
+    New-ItemProperty $paintPath -Name $name -PropertyType DWord -Value 1 -Force | Out-Null
+}
 Get-AppxPackage -AllUsers '*Copilot*' | ForEach-Object { Remove-AppxPackage -Package $_.PackageFullName -AllUsers }
 Get-AppxPackage -AllUsers Microsoft.MicrosoftOfficeHub | ForEach-Object { Remove-AppxPackage -Package $_.PackageFullName -AllUsers }
 Get-AppxPackage MicrosoftWindows.Client.CoreAI | ForEach-Object { Remove-AppxPackage -Package $_.PackageFullName }
