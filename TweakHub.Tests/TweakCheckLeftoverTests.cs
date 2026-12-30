@@ -17,6 +17,64 @@ public class TweakCheckLeftoverTests
     private static ProgramOptions Program(string name, object? mitigations = null, params (string Name, object Value)[] priorities) =>
         new($@"{TweakCheckService.ImageOptions}\{name}", name, mitigations, priorities.ToDictionary(item => item.Name, item => item.Value));
 
+    private const string Keyboard = @"HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\kbdclass\Parameters";
+    private const string Mouse = @"HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\mouclass\Parameters";
+    private const string Csrss = TweakCheckService.ImageOptions + @"\csrss.exe\PerfOptions";
+    private const string Dwm = @"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\Dwm";
+    private const string Wer = @"SOFTWARE\Microsoft\Windows\Windows Error Reporting";
+    private const string WerPolicy = @"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting";
+
+    // Read from a clean Windows 11 25H2 (Windows Sandbox), plus values a tool may write that mean the same as no value.
+    [Test]
+    public void CleanDefaultsAndValuesThatChangeNothingAreNotReported()
+    {
+        var checks = Evaluate(new()
+        {
+            [(Keyboard, "KeyboardDataQueueSize")] = 100,
+            [(Mouse, "MouseDataQueueSize")] = 200,
+            [(Control, "SvcHostSplitThresholdInKB")] = 0,
+            [(Memory, "DisablePagingExecutive")] = 0,
+            [(Memory, "LargeSystemCache")] = 0,
+            [(Memory, "IoPageLockLimit")] = 0,
+            [(Memory, "CacheUnmapBehindLengthInMB")] = 0,
+            [(Kernel, "ThreadDpcEnable")] = 1,
+            [(Kernel, "GlobalTimerResolutionRequests")] = 0,
+            [(Dwm, "OverlayTestMode")] = 0,
+            [(WerPolicy, "Disabled")] = 0
+        }, new() { ["useplatformclock"] = "No", ["disabledynamictick"] = "Nein", ["useplatformtick"] = "Nē", ["tscsyncpolicy"] = "Default" });
+
+        Assert.That(checks.Values.Where(check => check.Status != TweakCheckStatus.Ok).Select(check => check.Id), Is.Empty);
+    }
+
+    [Test]
+    public void TheHarmfulFormsAreStillReported()
+    {
+        var checks = Evaluate(new()
+        {
+            [(Keyboard, "KeyboardDataQueueSize")] = 16,
+            [(Mouse, "MouseDataQueueSize")] = 50,
+            [(Control, "SvcHostSplitThresholdInKB")] = -1,
+            [(Kernel, "ThreadDpcEnable")] = 0,
+            [(Kernel, "GlobalTimerResolutionRequests")] = 1,
+            [(Dwm, "OverlayTestMode")] = 5,
+            [(Csrss, "PagePriority")] = 5,
+            [(@"HKEY_LOCAL_MACHINE\" + Wer, "Disabled")] = 1,
+            [(@"HKEY_CURRENT_USER\" + Wer, "Disabled")] = 1
+        }, new() { ["useplatformclock"] = "Yes", ["tscsyncpolicy"] = "Legacy" });
+
+        Assert.Multiple(() =>
+        {
+            foreach (var id in new[] { "InputQueues", "SvcHostSplit", "ThreadDpc", "GlobalTimer", "Mpo", "CsrssPriority", "ErrorReporting", "BcdTimers" })
+                Assert.That(checks[id].Status, Is.EqualTo(TweakCheckStatus.Flagged), id);
+            Assert.That(checks["InputQueues"].Repair, Has.Count.EqualTo(2));
+            Assert.That(checks["ErrorReporting"].Repair, Has.Count.EqualTo(2));
+            Assert.That(checks["ErrorReporting"].Current, Is.EqualTo("HKEY_LOCAL_MACHINE: Disabled=1, HKEY_CURRENT_USER: Disabled=1"));
+            Assert.That(checks["ErrorReporting"].Managed, Has.Count.EqualTo(3));
+        });
+        Assert.That(Evaluate(new() { [(WerPolicy, "Disabled")] = 1 })["ErrorReporting"].Status, Is.EqualTo(TweakCheckStatus.Review),
+            "A company policy is not damage");
+    }
+
     [Test]
     public void HarmfulBootOptionsAreFlaggedAndDefaultsAreNot()
     {

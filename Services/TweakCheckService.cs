@@ -118,12 +118,16 @@ public sealed class TweakCheckService
     private const string MinProcessorState = Control + @"\Power\PowerSettings\54533251-82be-4824-96c1-47b60b740d00\893dee8e-2bef-41e0-89c6-b55d0929964c";
     internal const int DefaultProcessorStateMax = 100;
     internal const int DefaultSvcHostSplitThreshold = 0x380000;
+    // A clean Windows 11 stores this value for the keyboard; the mouse driver uses it without storing it.
+    internal const int DefaultInputQueueSize = 100;
+    private const string WerMachine = @"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\Windows Error Reporting";
+    private const string WerUser = @"HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\Windows Error Reporting";
     internal static readonly string[] BcdTimerValues = ["useplatformclock", "disabledynamictick", "useplatformtick", "tscsyncpolicy"];
     private static readonly string[] RawMouseThrottleValues = ["RawMouseThrottleEnabled", "RawMouseThrottleForced", "RawMouseThrottleDuration", "RawMouseThrottleLeeway"];
 
     private static readonly HashSet<string> LocalizedNo = new(StringComparer.OrdinalIgnoreCase)
     {
-        "No", "Nein", "Non", "Não", "Nej", "Nee", "Nei", "Nie", "Ne", "Nu", "Nem", "Ei", "Нет", "Ні", "Не", "Όχι", "Hayır", "לא", "لا", "いいえ", "아니요", "否"
+        "No", "Nein", "Non", "Não", "Nej", "Nee", "Nei", "Nie", "Ne", "Nu", "Nem", "Ei", "Нет", "Ні", "Не", "Όχι", "Hayır", "לא", "لا", "いいえ", "아니요", "否", "Nē", "ไม่ใช่"
     };
 
     // bcdedit needs administrator rights; without them the timer check reports NeedsAdministrator.
@@ -135,7 +139,7 @@ public sealed class TweakCheckService
             $bcd = @($output | ForEach-Object { if ($_ -match '^(\w+)\s+(\S.*?)\s*$') { [pscustomobject]@{ Name = $Matches[1]; Value = $Matches[2] } } })
         }
         [pscustomobject]@{ Bcd = $bcd; BcdRead = $null -ne $bcd; AutoTuning = [string](Get-NetTCPSetting -SettingName Internet).AutoTuningLevelLocal } | ConvertTo-Json -Compress
-        """;
+        """ + PowerShellService.AsciiJson;
 
     public async Task<IReadOnlyList<TweakCheck>> ScanAsync(bool elevated)
     {
@@ -255,6 +259,15 @@ public sealed class TweakCheckService
         RegistryValueChange Delete(string key, string name) => new(key, name, null);
         List<RegistryValueChange> DeleteExisting(string key, params string[] names) =>
             names.Where(name => Exists(key, name)).Select(name => Delete(key, name)).ToList();
+        // For values where 0 is what Windows does without them.
+        List<RegistryValueChange> DeleteNonZero(string key, params string[] names) =>
+            names.Where(name => Value(key, name) is { } value && value is not 0).Select(name => Delete(key, name)).ToList();
+        // A queue smaller than the default can drop input; the default itself and larger ones are not reported.
+        List<RegistryValueChange> Shrunk(string key, string name) =>
+            Value(key, name) is int size && (uint)size < DefaultInputQueueSize ? [Delete(key, name)] : [];
+        // A policy can come from the company that manages the PC, so on its own it is listed for review.
+        List<RegistryValueChange> errorReportingOff = new[] { Wer, WerMachine, WerUser }
+            .Where(key => Value(key, "Disabled") is int and 1).Select(key => Delete(key, "Disabled")).ToList();
         TweakCheck Check(string id, IReadOnlyList<RegistryValueChange> repair, string current, bool restart = false,
             TweakCheckStatus found = TweakCheckStatus.Flagged) =>
             new(id, repair.Count > 0 ? found : TweakCheckStatus.Ok, current, repair, RequiresRestart: restart);
@@ -304,7 +317,9 @@ public sealed class TweakCheckService
 
         var checks = new List<TweakCheck>
         {
-            Boot("BcdTimers", (name, _) => BcdTimerValues.Contains(name, StringComparer.OrdinalIgnoreCase) ? Remove(name) : null),
+            // "No" and "Default" are what Windows does when the option is absent.
+            Boot("BcdTimers", (name, value) => BcdTimerValues.Contains(name, StringComparer.OrdinalIgnoreCase)
+                && (Is(name, "tscsyncpolicy") ? !Is(value, "Default") : On(value)) ? Remove(name) : null),
             MitigationsRepair().Count > 0 && setByTweakHub?.Invoke(MemoryManagement, "FeatureSettingsOverride") == true
                 // Undo restores the value from before; a repair would only delete it.
                 ? new("Mitigations", TweakCheckStatus.Review, Show(MemoryManagement, "FeatureSettingsOverride", "FeatureSettingsOverrideMask"), [], RequiresRestart: true) { SetByTweakHub = true }
@@ -314,25 +329,28 @@ public sealed class TweakCheckService
                 ? new("AutoTuning", TweakCheckStatus.Ok, autoTuning, [])
                 : new("AutoTuning", TweakCheckStatus.Flagged, autoTuning, [], "& netsh.exe interface tcp set global autotuninglevel=normal"),
             Check("SvcHostSplit",
-                Value(Control, "SvcHostSplitThresholdInKB") is int split && split != DefaultSvcHostSplitThreshold
+                // Only a raised threshold groups services; tools write values above 2 GB that read as negative numbers.
+                Value(Control, "SvcHostSplitThresholdInKB") is int split && (uint)split > DefaultSvcHostSplitThreshold
                     ? [new(Control, "SvcHostSplitThresholdInKB", DefaultSvcHostSplitThreshold)] : [],
                 Show(Control, "SvcHostSplitThresholdInKB"), restart: true),
-            Check("ThreadDpc", DeleteExisting(Kernel, "ThreadDpcEnable"), Show(Kernel, "ThreadDpcEnable"), restart: true),
-            Check("ErrorReporting", Value(Wer, "Disabled") is int and 1 ? [Delete(Wer, "Disabled")] : [], Show(Wer, "Disabled")),
-            Check("InputQueues", [.. DeleteExisting(KeyboardClass, "KeyboardDataQueueSize"), .. DeleteExisting(MouseClass, "MouseDataQueueSize")],
+            Check("ThreadDpc", Value(Kernel, "ThreadDpcEnable") is 0 ? [Delete(Kernel, "ThreadDpcEnable")] : [], Show(Kernel, "ThreadDpcEnable"), restart: true),
+            Check("ErrorReporting", errorReportingOff,
+                string.Join(", ", errorReportingOff.Select(change => $"{change.KeyPath[..change.KeyPath.IndexOf('\\')]}: Disabled=1")),
+                found: errorReportingOff.All(change => change.KeyPath == Wer) ? TweakCheckStatus.Review : TweakCheckStatus.Flagged),
+            Check("InputQueues", [.. Shrunk(KeyboardClass, "KeyboardDataQueueSize"), .. Shrunk(MouseClass, "MouseDataQueueSize")],
                 string.Join(", ", new[] { Show(KeyboardClass, "KeyboardDataQueueSize"), Show(MouseClass, "MouseDataQueueSize") }.Where(text => text.Length > 0)),
                 restart: true),
-            Check("CsrssPriority", DeleteExisting(Csrss, "CpuPriorityClass", "IoPriority"), Show(Csrss, "CpuPriorityClass", "IoPriority"), restart: true),
-            Check("Mpo", DeleteExisting(Dwm, "OverlayTestMode"), Show(Dwm, "OverlayTestMode"), restart: true),
+            Check("CsrssPriority", DeleteExisting(Csrss, PriorityValues), Show(Csrss, PriorityValues), restart: true),
+            Check("Mpo", DeleteNonZero(Dwm, "OverlayTestMode"), Show(Dwm, "OverlayTestMode"), restart: true),
             Check("MemoryManagement",
                 [
                     .. Value(MemoryManagement, "DisablePagingExecutive") is int and 1 ? [new RegistryValueChange(MemoryManagement, "DisablePagingExecutive", 0)] : Array.Empty<RegistryValueChange>(),
                     .. Value(MemoryManagement, "LargeSystemCache") is int and 1 ? [new RegistryValueChange(MemoryManagement, "LargeSystemCache", 0)] : Array.Empty<RegistryValueChange>(),
-                    .. DeleteExisting(MemoryManagement, "IoPageLockLimit", "CacheUnmapBehindLengthInMB")
+                    .. DeleteNonZero(MemoryManagement, "IoPageLockLimit", "CacheUnmapBehindLengthInMB")
                 ],
                 Show(MemoryManagement, "DisablePagingExecutive", "LargeSystemCache", "IoPageLockLimit", "CacheUnmapBehindLengthInMB"), restart: true),
             Check("RawMouseThrottle", DeleteExisting(Mouse, RawMouseThrottleValues), Show(Mouse, RawMouseThrottleValues)),
-            Check("GlobalTimer", DeleteExisting(Kernel, "GlobalTimerResolutionRequests"), Show(Kernel, "GlobalTimerResolutionRequests"), restart: true),
+            Check("GlobalTimer", DeleteNonZero(Kernel, "GlobalTimerResolutionRequests"), Show(Kernel, "GlobalTimerResolutionRequests"), restart: true),
             Check("ProcessorStateRange",
                 Value(MinProcessorState, "ValueMax") is int max && max < DefaultProcessorStateMax
                     ? [new(MinProcessorState, "ValueMax", DefaultProcessorStateMax)] : [],
@@ -377,9 +395,9 @@ public sealed class TweakCheckService
             "Mitigations" => Values(MemoryManagement, "FeatureSettingsOverride", "FeatureSettingsOverrideMask"),
             "SvcHostSplit" => Values(Control, "SvcHostSplitThresholdInKB"),
             "ThreadDpc" => Values(Kernel, "ThreadDpcEnable"),
-            "ErrorReporting" => Values(Wer, "Disabled"),
+            "ErrorReporting" => [.. Values(Wer, "Disabled"), .. Values(WerMachine, "Disabled"), .. Values(WerUser, "Disabled")],
             "InputQueues" => [.. Values(KeyboardClass, "KeyboardDataQueueSize"), .. Values(MouseClass, "MouseDataQueueSize")],
-            "CsrssPriority" => Values(Csrss, "CpuPriorityClass", "IoPriority"),
+            "CsrssPriority" => Values(Csrss, PriorityValues),
             "Mpo" => Values(Dwm, "OverlayTestMode"),
             "MemoryManagement" => Values(MemoryManagement, "DisablePagingExecutive", "LargeSystemCache", "IoPageLockLimit", "CacheUnmapBehindLengthInMB"),
             "RawMouseThrottle" => Values(Mouse, RawMouseThrottleValues),
