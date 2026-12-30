@@ -119,6 +119,8 @@ Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: de
 
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchApp}"; Flags: nowait postinstall skipifsilent
+; The in-app updater installs silently, which skips the entry above. It passes /RESTARTAPPLICATIONS, so reopen the app then and only then.
+Filename: "{app}\{#MyAppExeName}"; Flags: nowait skipifnotsilent runasoriginaluser; Check: RestartRequested
 
 [UninstallRun]
 ; Removes the HP charge limit task and lets the battery charge normally again. Same argument as App.UninstallCleanupArgument.
@@ -130,6 +132,15 @@ Type: files; Name: "{win}\Temp\TweakHub-Installed-??????????????????????????????
 Type: files; Name: "{win}\Temp\TweakHub-Installed-????????????????????????????????.cmd"
 
 [Code]
+function RestartRequested(): Boolean;
+var
+  I: Integer;
+begin
+  Result := False;
+  for I := 1 to ParamCount do
+    if CompareText(ParamStr(I), '/RESTARTAPPLICATIONS') = 0 then Result := True;
+end;
+
 function InitializeUninstall(): Boolean;
 begin
   Result := True;
