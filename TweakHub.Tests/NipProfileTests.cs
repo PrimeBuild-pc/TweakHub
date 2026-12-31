@@ -214,6 +214,15 @@ public class NipProfileTests
     }
 
     [Test]
+    public void ASettingWithABlankNameIsListedByItsId()
+    {
+        var content = NipFile.Parse("<ArrayOfProfile><Profile><ProfileName>Base Profile</ProfileName><Settings><ProfileSetting>"
+            + "<SettingNameInfo> </SettingNameInfo><SettingID>6505105</SettingID><SettingValue>1</SettingValue><ValueType>Dword</ValueType>"
+            + "</ProfileSetting></Settings></Profile></ArrayOfProfile>", "Base Profile");
+        Assert.That(content.Settings.Single().Name, Is.EqualTo("6505105"));
+    }
+
+    [Test]
     public void AHugeFileIsRefused()
     {
         File.WriteAllBytes(NipPath, new byte[NipFile.MaxBytes + 1]);

@@ -72,7 +72,7 @@ internal static class NipFile
             }
             foreach (var entry in entries)
             {
-                var label = (string?)entry.Element("SettingNameInfo") is { Length: > 0 } info ? info : (string?)entry.Element("SettingID") ?? "?";
+                var label = (string?)entry.Element("SettingNameInfo") is { } info && !string.IsNullOrWhiteSpace(info) ? info : (string?)entry.Element("SettingID") ?? "?";
                 label = Short(label);
                 if (!uint.TryParse((string?)entry.Element("SettingID"), NumberStyles.None, CultureInfo.InvariantCulture, out var id) || id == 0)
                     skipped.Add(new(label, NipSkipReason.InvalidId));

@@ -219,7 +219,9 @@ internal sealed unsafe class NvidiaDrs : INvidiaDrs
         {
             const string name = "NvAPI_DRS_EnumSettings";
             const int page = 32;
-            var enumerate = (delegate* unmanaged[Cdecl]<IntPtr, IntPtr, uint, uint*, byte*, int>)Function(0xae3039da, name);
+            // The newer entry point, the one NVIDIA Profile Inspector calls: driver 616 leaves some stored settings out of the public one.
+            var enumerate = (delegate* unmanaged[Cdecl]<IntPtr, IntPtr, uint, uint*, byte*, int>)(QueryInterface(0xcfd6983e) is var newer && newer != IntPtr.Zero
+                ? newer : Function(0xae3039da, name));
             var entries = new List<DrsEntry>();
             var buffer = new byte[page * Layout.Size];
             fixed (byte* pointer = buffer)
@@ -252,7 +254,17 @@ internal sealed unsafe class NvidiaDrs : INvidiaDrs
             fixed (byte* pointer = buffer)
             {
                 var status = ((delegate* unmanaged[Cdecl]<IntPtr, IntPtr, uint, byte*, int>)Function(0x73bf8338, name))(_session, _profile, id, pointer);
-                if (status == SettingNotFound) return false;
+                // The public entry point does not see the settings left out above; the newer one takes the same structure.
+                if (status == SettingNotFound)
+                {
+                    if (QueryInterface(0xea99498d) is var newer && newer != IntPtr.Zero)
+                    {
+                        BitConverter.TryWriteBytes(buffer, Layout.Version); // the failed call above clears the buffer
+                        uint unused = 0;
+                        if (((delegate* unmanaged[Cdecl]<IntPtr, IntPtr, uint, byte*, uint*, int>)newer)(_session, _profile, id, pointer, &unused) == Ok) return true;
+                    }
+                    return false;
+                }
                 Check(status, name);
                 return true;
             }
@@ -289,10 +301,13 @@ internal sealed unsafe class NvidiaDrs : INvidiaDrs
             fixed (byte* pointer = setting)
             {
                 var status = ((delegate* unmanaged[Cdecl]<IntPtr, IntPtr, byte*, int>)Function(0x577dd202, "NvAPI_DRS_SetSetting"))(_session, _profile, pointer);
-                // Driver 616 refuses some settings (Ansel) here but stores them through the newer entry point that
-                // NVIDIA Profile Inspector calls. It is not in the public headers, so it is only the second try.
-                if (status == NotSupported && QueryInterface(0x8a2cf5f5) is var newer && newer != IntPtr.Zero)
+                // Driver 616 refuses some settings here (Ansel: not supported; the hidden ones: not found) but stores them through
+                // the newer entry point that NVIDIA Profile Inspector calls. It is not in the public headers, so it is only the second try.
+                if (status is NotSupported or SettingNotFound && QueryInterface(0x8a2cf5f5) is var newer && newer != IntPtr.Zero)
+                {
+                    BitConverter.TryWriteBytes(setting, Layout.Version);
                     status = ((delegate* unmanaged[Cdecl]<IntPtr, IntPtr, byte*, uint, uint, int>)newer)(_session, _profile, pointer, 0, 0);
+                }
                 Check(status, "NvAPI_DRS_SetSetting");
             }
         }
@@ -301,6 +316,9 @@ internal sealed unsafe class NvidiaDrs : INvidiaDrs
         {
             const string name = "NvAPI_DRS_DeleteProfileSetting";
             var status = ((delegate* unmanaged[Cdecl]<IntPtr, IntPtr, uint, int>)Function(0xe4a26362, name))(_session, _profile, id);
+            // The hidden settings are not found here; the newer entry point removes them.
+            if (status == SettingNotFound && QueryInterface(0xd20d29df) is var newer && newer != IntPtr.Zero)
+                status = ((delegate* unmanaged[Cdecl]<IntPtr, IntPtr, uint, int>)newer)(_session, _profile, id);
             if (status != SettingNotFound) Check(status, name); // not stored: already the driver's own value
         }
 

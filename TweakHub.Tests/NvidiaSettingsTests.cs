@@ -184,6 +184,47 @@ public class NvidiaSettingsTests
         Assert.That((_driver.User[mode], _driver.User[request]), Is.EqualTo((1u, 0u)), "Each gets its own value back");
     }
 
+    [Test]
+    public void GsyncTurnedOffInNvidiasToolsIsTurnedOnAgainAndPutBack()
+    {
+        const uint mode = NvidiaSettingsService.GsyncMode, request = NvidiaSettingsService.GsyncRequest;
+        const uint feature = NvidiaSettingsService.GsyncFeature, app = NvidiaSettingsService.GsyncAppOverride;
+        // What NVIDIA App 11 stores for "G-SYNC: Off".
+        var off = new Dictionary<uint, uint> { [mode] = 0, [request] = 0, [feature] = 0, [app] = 4 };
+        foreach (var (id, value) in off) _driver.User[id] = value;
+
+        Assert.That(_service.Apply([mode]), Is.Null);
+        Assert.That(_driver.User, Is.EquivalentTo(new Dictionary<uint, uint> { [mode] = 1, [request] = 1, [feature] = 1, [app] = 0 }));
+        Assert.That(State(mode).IsAtTarget, Is.True);
+        Assert.That(State(mode).PreviousText, Is.EqualTo(L.Get("Devices:NvidiaOff")));
+        Assert.That(_service.ApplyAlternative(mode), Is.Null);
+        Assert.That(_service.Restore([mode]), Is.Null);
+        Assert.That(_driver.User, Is.EquivalentTo(off));
+    }
+
+    [Test]
+    public void AModeThatAnotherSettingBlocksShowsAsOffAndCanBeApplied()
+    {
+        _driver.User[NvidiaSettingsService.GsyncMode] = 1;
+        _driver.User[NvidiaSettingsService.GsyncRequest] = 1;
+        _driver.User[NvidiaSettingsService.GsyncFeature] = 0;
+        var state = State(NvidiaSettingsService.GsyncMode);
+        Assert.That(state.CanApply, Is.True);
+        Assert.That(state.CurrentText, Is.EqualTo(L.Format("Devices:NvidiaNow", L.Get("Devices:NvidiaOff"))));
+        Assert.That(_service.Apply([NvidiaSettingsService.GsyncMode]), Is.Null);
+        Assert.That(_service.Restore([NvidiaSettingsService.GsyncMode]), Is.Null);
+        Assert.That(_driver.User[NvidiaSettingsService.GsyncFeature], Is.Zero);
+        Assert.That(_driver.User.ContainsKey(NvidiaSettingsService.GsyncAppOverride), Is.False, "It was not stored before");
+    }
+
+    [Test]
+    public void EveryPresetValueNvidiaWritesHasAName()
+    {
+        var state = State(NvidiaSettingsService.FramePreset);
+        Assert.That(state.ValueText(NvidiaSettingsService.DlssPresetDefault), Is.EqualTo(L.Get("Devices:NvidiaPresetDefault")));
+        Assert.That(state.CurrentText, Is.EqualTo(L.Format("Devices:NvidiaNow", L.Get("Devices:NvidiaDriverDecides"))), "Said once, not twice");
+    }
+
     [TestCase(NvidiaSettingsService.TextureQuality, 0u, 0x14u)]
     [TestCase(NvidiaSettingsService.DlssMode, 2u, 0u)]
     [TestCase(NvidiaSettingsService.FrameRateLimit, 141u, 60u)]
