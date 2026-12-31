@@ -79,6 +79,16 @@ public class GitHubToolDownloadServiceTests
     }
 
     [Test]
+    public void OnlyWinRustStartsItsInstallerAfterTheDownload()
+    {
+        var tool = new ExternalTool { DownloadUrl = "https://github.com/HuhDept/WinRust/releases/latest" };
+        var source = GitHubToolDownloadService.SourceFor(tool, Architecture.X64);
+        Assert.That(source?.InstallerName, Is.EqualTo("WinRust.exe"));
+        Assert.That(source?.Install, Is.True);
+        Assert.That(GitHubToolDownloadService.SourceFor(new ExternalTool { DownloadUrl = ReleasePage }, Architecture.X64)!.Install, Is.False);
+    }
+
+    [Test]
     public void HpChargeLimitDownloadsTheDesktopInstallerOfTheLatestRelease()
     {
         var tool = ShortcutService.Instance.ExternalTools.Single(entry => entry.Name == "HP Charge Limit");

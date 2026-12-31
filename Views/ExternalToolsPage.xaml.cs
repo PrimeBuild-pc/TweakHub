@@ -716,6 +716,9 @@ namespace TweakHub.Views
 
         private async Task DownloadGitHubInstallerAsync(ExternalTool tool, GitHubToolDownloadService.ReleaseSource source, Window? owner)
         {
+            if (source.Install && !await AppDialog.ConfirmAsync(owner, tool.Name, L.Get("Tools:WinRustInstallDetails"),
+                    L.Get("Tools:ManagedConfirmInstall"), L.Get("Tools:Cancel")))
+                return;
             _progress.Report(new ToolProgress(tool.Name, 0, L.Get("Tools:ExternalToolsPageDownloading")));
             string path;
             try
@@ -735,6 +738,16 @@ namespace TweakHub.Views
 
             var message = L.Format("Tools:InstallerSaved", Path.GetFileName(path));
             _progress.Report(new ToolProgress(tool.Name, 100, message, IsCompleted: true, Success: true));
+            if (source.Install)
+            {
+                // The verified installer picks its own components; SmartScreen still checks it (unsigned download).
+                try
+                {
+                    Process.Start(new ProcessStartInfo(path) { UseShellExecute = true, Verb = "runas" })?.Dispose();
+                    return;
+                }
+                catch (Win32Exception ex) { await AppDialog.ShowErrorAsync(owner, tool.Name, $"{ex.Message}\n{path}"); }
+            }
             var explorer = new ProcessStartInfo(SystemTools.Explorer) { UseShellExecute = false };
             explorer.ArgumentList.Add(Path.GetDirectoryName(path)!);
             try { Process.Start(explorer)?.Dispose(); }

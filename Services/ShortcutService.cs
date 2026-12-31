@@ -103,6 +103,7 @@ public sealed class ShortcutService
             new ExternalTool { Name = "TranslucentTB", Description = L.Get("Tools:DescriptionTranslucentTB"), Category = "System Utilities", WingetId = "CharlesMilette.TranslucentTB" },
             new ExternalTool { Name = "Rainmeter", Description = L.Get("Tools:DescriptionRainmeter"), Category = "System Utilities", WingetId = "Rainmeter.Rainmeter" },
             new ExternalTool { Name = "AutoHotkey", Description = L.Get("Tools:DescriptionAutoHotkey"), Category = "System Utilities", WingetId = "AutoHotkey.AutoHotkey" },
+            new ExternalTool { Name = "WinRust", Description = L.Get("Tools:DescriptionWinRust"), Category = "System Utilities", DownloadUrl = "https://github.com/HuhDept/WinRust/releases/latest" },
             new ExternalTool { Name = "Windhawk", Description = L.Get("Tools:DescriptionWindhawk"), Category = "System Utilities", WingetId = "RamenSoftware.Windhawk" },
 
             // Web browsers
