@@ -1238,4 +1238,27 @@ Penghapusan tidak dapat diurungkan dari TweakHub. Perangkat yang dihapus hanya k
   <data name="CheckNvidiaPowerModeExplain" xml:space="preserve"><value>Kartu grafis ditahan pada kecepatan tinggi meski gim tidak membutuhkannya. Tab NVIDIA di halaman ini dapat memilih daya optimal dan membatalkan perubahan.</value></data>
   <data name="CheckNvidiaAnsel" xml:space="preserve"><value>NVIDIA Ansel aktif</value></data>
   <data name="CheckNvidiaAnselExplain" xml:space="preserve"><value>Ansel adalah mode foto dan filter dalam gim dari NVIDIA, aktif secara bawaan. Jika tidak dipakai, disarankan untuk mematikannya; tab NVIDIA di halaman ini melakukannya dan dapat membatalkannya.</value></data>
+  <data name="NipTitle" xml:space="preserve"><value>Berkas NVIDIA Profile Inspector (.nip)</value></data>
+  <data name="NipDescription" xml:space="preserve"><value>Menyimpan pengaturan yang Anda ubah di profil global driver ke sebuah berkas, atau memuat berkas seperti itu. Impor hanya mengubah pengaturan yang tercantum di berkas dan dapat dibatalkan. Profil per game tidak diimpor.</value></data>
+  <data name="NipImport" xml:space="preserve"><value>Impor berkas…</value></data>
+  <data name="NipExport" xml:space="preserve"><value>Ekspor ke berkas…</value></data>
+  <data name="NipUndo" xml:space="preserve"><value>Batalkan impor terakhir</value></data>
+  <data name="NipExported" xml:space="preserve"><value>Pengaturan yang diekspor: {0}</value></data>
+  <data name="NipImportConfirm" xml:space="preserve"><value>Nilai-nilai ini akan ditulis ke profil global. Nilai saat ini disimpan lebih dulu.</value></data>
+  <data name="NipUndoConfirm" xml:space="preserve"><value>Pengaturan ini kembali seperti sebelum impor terakhir.</value></data>
+  <data name="NipChanges" xml:space="preserve"><value>Pengaturan yang akan diubah: {0}. Sudah disetel: {1}.</value></data>
+  <data name="NipImported" xml:space="preserve"><value>Pengaturan yang diubah: {0}</value></data>
+  <data name="NipRefused" xml:space="preserve"><value>Driver menolak pengaturan berikut: {0}</value></data>
+  <data name="NipSkippedHeader" xml:space="preserve"><value>Tidak diimpor:</value></data>
+  <data name="NipSkipPerGameProfile" xml:space="preserve"><value>{0}: profil per game (pengaturan: {1})</value></data>
+  <data name="NipSkipInvalidId" xml:space="preserve"><value>{0}: ID pengaturan tidak valid</value></data>
+  <data name="NipSkipUnsupportedType" xml:space="preserve"><value>{0}: jenis nilai tidak didukung</value></data>
+  <data name="NipSkipInvalidValue" xml:space="preserve"><value>{0}: nilai tidak valid</value></data>
+  <data name="NipSkipDuplicate" xml:space="preserve"><value>{0}: tercantum dua kali, nilai pertama yang dipakai</value></data>
+  <data name="NipSkipTooMany" xml:space="preserve"><value>{0}: terlalu banyak pengaturan di berkas</value></data>
+  <data name="NipSkipUnknownToDriver" xml:space="preserve"><value>{0}: driver ini tidak mengenal pengaturan tersebut</value></data>
+  <data name="NipSkipTypeMismatch" xml:space="preserve"><value>{0}: driver memakai jenis nilai lain untuk ini</value></data>
+  <data name="NipSkipCannotBackUp" xml:space="preserve"><value>{0}: nilai saat ini tidak dapat disimpan, jadi dibiarkan</value></data>
+  <data name="NipInvalidFile" xml:space="preserve"><value>Ini bukan berkas .nip yang dapat dibaca: {0}</value></data>
+  <data name="NipBinary" xml:space="preserve"><value>data biner, {0} bita</value></data>
 </root>

@@ -1238,4 +1238,27 @@ SHA-256: {3}
   <data name="CheckNvidiaPowerModeExplain" xml:space="preserve"><value>تبقى بطاقة الرسومات على ترددات عالية حتى عندما لا تحتاجها اللعبة. يمكن لعلامة تبويب NVIDIA في هذه الصفحة اختيار الطاقة المثلى والتراجع عن التغيير.</value></data>
   <data name="CheckNvidiaAnsel" xml:space="preserve"><value>NVIDIA Ansel قيد التشغيل</value></data>
   <data name="CheckNvidiaAnselExplain" xml:space="preserve"><value>‏Ansel هو وضع التصوير ومرشحات الألعاب من NVIDIA، وهو مُشغّل افتراضيًا. إذا كنت لا تستخدمه فيُنصح بإيقافه؛ تقوم علامة تبويب NVIDIA في هذه الصفحة بذلك ويمكنها التراجع.</value></data>
+  <data name="NipTitle" xml:space="preserve"><value>ملفات NVIDIA Profile Inspector (‎.nip)</value></data>
+  <data name="NipDescription" xml:space="preserve"><value>يحفظ في ملف الإعدادات التي غيّرتها في ملف التعريف العام لبرنامج التشغيل، أو يحمّل ملفًا من هذا النوع. لا يغيّر الاستيراد إلا الإعدادات المذكورة في الملف ويمكن التراجع عنه. لا تُستورد ملفات تعريف الألعاب.</value></data>
+  <data name="NipImport" xml:space="preserve"><value>استيراد ملف…</value></data>
+  <data name="NipExport" xml:space="preserve"><value>تصدير إلى ملف…</value></data>
+  <data name="NipUndo" xml:space="preserve"><value>التراجع عن آخر استيراد</value></data>
+  <data name="NipExported" xml:space="preserve"><value>الإعدادات المصدَّرة: {0}</value></data>
+  <data name="NipImportConfirm" xml:space="preserve"><value>ستُكتب هذه القيم في ملف التعريف العام. تُحفظ القيم الحالية أولًا.</value></data>
+  <data name="NipUndoConfirm" xml:space="preserve"><value>تعود هذه الإعدادات إلى ما كانت عليه قبل آخر استيراد.</value></data>
+  <data name="NipChanges" xml:space="preserve"><value>الإعدادات التي ستتغير: {0}. المضبوطة مسبقًا: {1}.</value></data>
+  <data name="NipImported" xml:space="preserve"><value>الإعدادات التي تغيرت: {0}</value></data>
+  <data name="NipRefused" xml:space="preserve"><value>رفض برنامج التشغيل هذه الإعدادات: {0}</value></data>
+  <data name="NipSkippedHeader" xml:space="preserve"><value>لم يُستورد:</value></data>
+  <data name="NipSkipPerGameProfile" xml:space="preserve"><value>{0}: ملف تعريف لعبة (عدد الإعدادات: {1})</value></data>
+  <data name="NipSkipInvalidId" xml:space="preserve"><value>{0}: معرّف الإعداد غير صالح</value></data>
+  <data name="NipSkipUnsupportedType" xml:space="preserve"><value>{0}: نوع القيمة غير مدعوم</value></data>
+  <data name="NipSkipInvalidValue" xml:space="preserve"><value>{0}: القيمة غير صالحة</value></data>
+  <data name="NipSkipDuplicate" xml:space="preserve"><value>{0}: مذكور مرتين، وتُستخدم القيمة الأولى</value></data>
+  <data name="NipSkipTooMany" xml:space="preserve"><value>{0}: عدد الإعدادات في الملف كبير جدًا</value></data>
+  <data name="NipSkipUnknownToDriver" xml:space="preserve"><value>{0}: برنامج التشغيل هذا لا يعرف الإعداد</value></data>
+  <data name="NipSkipTypeMismatch" xml:space="preserve"><value>{0}: يستخدم برنامج التشغيل نوع قيمة آخر له</value></data>
+  <data name="NipSkipCannotBackUp" xml:space="preserve"><value>{0}: لا يمكن حفظ القيمة الحالية، لذا تُترك كما هي</value></data>
+  <data name="NipInvalidFile" xml:space="preserve"><value>هذا ليس ملف ‎.nip قابلًا للقراءة: {0}</value></data>
+  <data name="NipBinary" xml:space="preserve"><value>بيانات ثنائية، {0} بايت</value></data>
 </root>

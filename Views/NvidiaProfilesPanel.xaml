@@ -1,0 +1,20 @@
+<UserControl x:Class="TweakHub.Views.NvidiaProfilesPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="clr-namespace:TweakHub.Localization">
+    <UserControl.Resources>
+        <ResourceDictionary Source="SectionStyles.xaml"/>
+    </UserControl.Resources>
+    <Border Style="{StaticResource CardStyle}">
+        <StackPanel x:Name="ContentPanel">
+            <TextBlock Text="{loc:Loc Devices:NipTitle}" Style="{StaticResource SectionTitleStyle}"/>
+            <TextBlock Text="{loc:Loc Devices:NipDescription}" Style="{StaticResource DescriptionTextStyle}"/>
+            <TextBlock x:Name="StatusText" TextWrapping="Wrap" Margin="0,8,0,0" Visibility="Collapsed" AutomationProperties.LiveSetting="Polite"/>
+            <WrapPanel Margin="0,12,0,0">
+                <Button Click="Import_Click" Content="{loc:Loc Devices:NipImport}" Style="{StaticResource ModernButtonStyle}" Margin="0,0,8,0"/>
+                <Button Click="Export_Click" Content="{loc:Loc Devices:NipExport}" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,0"/>
+                <Button x:Name="UndoButton" Click="Undo_Click" Content="{loc:Loc Devices:NipUndo}" Style="{StaticResource SecondaryButtonStyle}"/>
+            </WrapPanel>
+        </StackPanel>
+    </Border>
+</UserControl>
