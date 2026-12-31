@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using TweakHub.Localization;
 using TweakHub.Services;
 
 namespace TweakHub.Tests;
@@ -303,12 +304,69 @@ public class InterruptLayoutTests
     }
 
     [Test]
-    public void ResetCheckFindsTheDeviceOfAnAffinityKey()
+    public void DriftCheckFindsTheDeviceOfAnInterruptKey()
     {
-        Assert.That(InterruptService.AffinityKeyDevice(
+        Assert.That(InterruptService.InterruptKeyDevice(
+            @"HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\PCI\VEN_10DE&DEV_2684\4&1&0&0008\Device Parameters\Interrupt Management\MessageSignaledInterruptProperties"),
+            Is.EqualTo(@"PCI\VEN_10DE&DEV_2684\4&1&0&0008"));
+        Assert.That(InterruptService.InterruptKeyDevice(
             @"HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\PCI\VEN_1002&DEV_73A5&SUBSYS_05041043&REV_C0\6&e5c6fd0&0&00000019\Device Parameters\Interrupt Management\Affinity Policy"),
             Is.EqualTo(@"PCI\VEN_1002&DEV_73A5&SUBSYS_05041043&REV_C0\6&e5c6fd0&0&00000019"));
-        Assert.That(InterruptService.AffinityKeyDevice(@"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\X"), Is.Null);
+        Assert.That(InterruptService.InterruptKeyDevice(@"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\X"), Is.Null);
+    }
+
+    // Every value the service manages, as if TweakHub had written it.
+    private static Func<string, string, RegistryValueChange?> Written(InterruptDevice device, bool? msi, InterruptPriority? priority, ulong? mask)
+    {
+        var writes = InterruptService.BuildChanges(device, msi, priority, mask);
+        return (key, name) => writes.FirstOrDefault(change => change.KeyPath == key && change.ValueName == name);
+    }
+
+    [Test]
+    public void DriftIsAnySettingThatDiffersFromTheLastWrite()
+    {
+        if (!CpuTopology.Supported) Assert.Ignore("Needs at most 64 logical processors.");
+        var cpu = CpuTopology.AllowedMask & (~CpuTopology.AllowedMask + 1);
+        InterruptDevice Now(bool msi, InterruptPriority priority, int policy, ulong mask, string type = "Net", bool capable = true) =>
+            new(@"PCI\VEN_1&DEV_2\3", "Adapter", type, capable, msi, null, priority, policy, mask);
+        InterruptDrift? Drift(InterruptDevice now, bool? msi = true, InterruptPriority? priority = InterruptPriority.High, ulong? mask = null) =>
+            InterruptService.Drift(now, Written(now, msi, priority, mask ?? cpu));
+
+        var kept = Now(true, InterruptPriority.High, 4, cpu);
+        Assert.Multiple(() =>
+        {
+            Assert.That(Drift(kept), Is.Null, "still in effect");
+            Assert.That(InterruptService.Drift(kept, (_, _) => null), Is.Null, "never written by TweakHub");
+
+            var original = Drift(Now(false, InterruptPriority.Undefined, 0, 0))!;
+            Assert.That((original.Msi, original.Priority, original.AffinityMask), Is.EqualTo(((bool?)true, (InterruptPriority?)InterruptPriority.High, (ulong?)cpu)), "back at the original");
+
+            var other = Drift(Now(true, InterruptPriority.Low, 4, cpu << 1))!;
+            Assert.That((other.Msi, other.Priority, other.AffinityMask), Is.EqualTo(((bool?)null, (InterruptPriority?)InterruptPriority.High, (ulong?)cpu)), "changed to another value");
+
+            var partial = Drift(Now(false, InterruptPriority.High, 4, cpu))!;
+            Assert.That((partial.Msi, partial.Priority, partial.AffinityMask), Is.EqualTo(((bool?)true, (InterruptPriority?)null, (ulong?)null)), "only MSI is gone");
+
+            // Automatic affinity writes "no policy": the driver's own policy is fine, another fixed choice is not.
+            Assert.That(Drift(Now(true, InterruptPriority.High, 0, 0), mask: 0), Is.Null);
+            Assert.That(Drift(Now(true, InterruptPriority.High, 3, 0), mask: 0), Is.Null);
+            Assert.That(Drift(Now(true, InterruptPriority.High, 4, cpu), mask: 0)!.AffinityMask, Is.Zero);
+
+            // The guards of a normal apply also hold here.
+            Assert.That(Drift(Now(false, InterruptPriority.High, 4, cpu, "SCSIAdapter")), Is.Null, "MSI of storage is never written");
+            Assert.That(Drift(Now(false, InterruptPriority.High, 4, cpu, capable: false)), Is.Null, "the driver no longer declares MSI");
+            if (CpuTopology.AllowedMask != ulong.MaxValue)
+                Assert.That(Drift(Now(true, InterruptPriority.High, 0, 0), mask: ~CpuTopology.AllowedMask), Is.Null, "processors this PC no longer has");
+        });
+    }
+
+    [Test]
+    public void DriftTextNamesOnlyTheSettingsThatChanged()
+    {
+        var device = new InterruptDevice(@"PCI\A\1", "Adapter", "Net", true, false, null, InterruptPriority.Undefined, 0, 0);
+        Assert.That(new InterruptDrift(device, true, null, null).Text, Is.EqualTo($"Adapter · {L.Get("Devices:InterruptMsi")}"));
+        Assert.That(new InterruptDrift(device with { Name = "" }, null, InterruptPriority.High, 1).Text,
+            Is.EqualTo($@"PCI\A\1 · {L.Get("Devices:ColumnPriority")}, {L.Get("Devices:ColumnAffinity")}"));
     }
 
     [Test]

@@ -92,9 +92,9 @@
   <data name="LayoutStoragePinned" xml:space="preserve"><value>{0} は {1} のみに固定されています。複数のキューを持つストレージ コントローラーは Windows 既定の分散のほうが高速です。復元ボタンまたはエディターでアフィニティをリセットしてください。</value></data>
   <data name="LayoutActive" xml:space="preserve"><value>現在有効: {0}</value></data>
   <data name="LayoutPendingRestart" xml:space="preserve"><value>設定済みですが、再起動するまで Windows は以前のコアを使います: {0}</value></data>
-  <data name="LayoutResetTitle" xml:space="preserve"><value>割り込みレイアウトがリセットされました</value></data>
-  <data name="LayoutResetMessage" xml:space="preserve"><value>推奨した割り込みアフィニティがこれらのデバイスから消えています。通常はドライバーの更新後です:
+  <data name="LayoutResetTitle" xml:space="preserve"><value>有効でなくなった割り込み設定</value></data>
+  <data name="LayoutResetMessage" xml:space="preserve"><value>TweakHub が適用した次の割り込み設定は、その後変わっています:
 {0}
 
-[デバイス] → [アフィニティ] を開き、推奨レイアウトをもう一度適用してください。</value></data>
+再適用しても元のバックアップは残るため、[復元] で元の値に戻せます。再起動が必要です。</value></data>
 </root>

@@ -94,9 +94,9 @@ Start mit erhöhten Rechten in einer sichtbaren Konsole mit eigenem Haftungsauss
   <data name="LayoutStoragePinned" xml:space="preserve"><value>{0} ist nur an {1} gebunden: Speichercontroller mit mehreren Warteschlangen sind mit der Standardverteilung von Windows schneller. Setzen Sie die Affinität mit der Wiederherstellungsschaltfläche oder im Editor zurück.</value></data>
   <data name="LayoutActive" xml:space="preserve"><value>Jetzt aktiv: {0}</value></data>
   <data name="LayoutPendingRestart" xml:space="preserve"><value>Gesetzt, aber Windows nutzt bis zu einem Neustart noch die alten Kerne: {0}</value></data>
-  <data name="LayoutResetTitle" xml:space="preserve"><value>Interrupt-Verteilung zurückgesetzt</value></data>
-  <data name="LayoutResetMessage" xml:space="preserve"><value>Die vorgeschlagene Interrupt-Affinität ist bei diesen Geräten verschwunden, meist nach einem Treiberupdate:
+  <data name="LayoutResetTitle" xml:space="preserve"><value>Interrupt-Einstellungen nicht mehr wirksam</value></data>
+  <data name="LayoutResetMessage" xml:space="preserve"><value>TweakHub hat diese Interrupt-Einstellungen angewendet, aber sie haben sich seitdem geändert:
 {0}
 
-Öffnen Sie Geräte → Affinität und wenden Sie die vorgeschlagene Verteilung erneut an.</value></data>
+Beim erneuten Anwenden bleibt Ihre ursprüngliche Sicherung erhalten; Wiederherstellen setzt weiterhin die Originalwerte. Ein Neustart ist erforderlich.</value></data>
 </root>

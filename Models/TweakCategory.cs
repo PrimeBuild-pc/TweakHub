@@ -64,6 +64,8 @@ namespace TweakHub.Models
             get => _isPartiallyApplied;
             set { _isPartiallyApplied = value; OnPropertyChanged(nameof(IsPartiallyApplied)); }
         }
+        /// <summary>Partially applied because values TweakHub wrote for this tweak have changed since.</summary>
+        internal bool IsPartiallyReverted { get; set; }
         public bool RequiresRestart { get; set; }
         public string RestartRequirement => RequiresRestart
             ? TweakHub.Localization.L.Get("Tweaks:DetailRestartWindows")

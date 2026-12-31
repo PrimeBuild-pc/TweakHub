@@ -94,9 +94,9 @@ Lancement avec élévation dans une console visible avec son propre avertissemen
   <data name="LayoutStoragePinned" xml:space="preserve"><value>{0} est lié au seul {1} : les contrôleurs de stockage à plusieurs files sont plus rapides avec la répartition par défaut de Windows. Utilisez le bouton de restauration ou l’éditeur pour réinitialiser son affinité.</value></data>
   <data name="LayoutActive" xml:space="preserve"><value>Actif : {0}</value></data>
   <data name="LayoutPendingRestart" xml:space="preserve"><value>Défini, mais Windows utilise encore les anciens cœurs jusqu’à un redémarrage : {0}</value></data>
-  <data name="LayoutResetTitle" xml:space="preserve"><value>Disposition d’interruptions réinitialisée</value></data>
-  <data name="LayoutResetMessage" xml:space="preserve"><value>L’affinité d’interruptions suggérée a disparu sur ces périphériques, généralement après une mise à jour de pilote :
+  <data name="LayoutResetTitle" xml:space="preserve"><value>Paramètres d’interruption qui ne sont plus actifs</value></data>
+  <data name="LayoutResetMessage" xml:space="preserve"><value>TweakHub a appliqué ces paramètres d’interruption, mais ils ont changé depuis :
 {0}
 
-Ouvrez Périphériques → Affinité et réappliquez la disposition suggérée.</value></data>
+Les réappliquer conserve la sauvegarde d’origine : Restaurer rétablit toujours les valeurs d’origine. Un redémarrage est nécessaire.</value></data>
 </root>

@@ -246,6 +246,47 @@ public class RegistryServiceTests
     }
 
     [Test]
+    public async Task ValuesChangedAfterAnApplyAreFoundAndReapplyingKeepsTheFirstBackup()
+    {
+        var id = Guid.NewGuid().ToString("N");
+        var subKey = $@"Software\TweakHubTests\{id}";
+        var path = $@"HKCU\{subKey}";
+        var dataPath = Path.Combine(Path.GetTempPath(), $"TweakHubTests-{id}");
+        try
+        {
+            using var key = Registry.CurrentUser.CreateSubKey(subKey);
+            key!.SetValue("A", 1, RegistryValueKind.DWord);
+            var service = new RegistryService(dataPath);
+            service.Initialize();
+            RegistryValueChange[] group = [new(path, "A", 5), new(path, "B", 6)];
+            bool[] Gone() => group.Select(change => TweakService.IsWrittenValueGone(change, service)).ToArray();
+
+            key.SetValue("B", 9, RegistryValueKind.DWord);
+            Assert.That(Gone(), Is.EqualTo(new[] { false, false }), "never written by TweakHub");
+            Assert.That(await service.ApplyValuesWithBackupAsync(group), Is.True);
+            Assert.That(Gone(), Is.EqualTo(new[] { false, false }), "still in effect");
+
+            key.SetValue("A", 1, RegistryValueKind.DWord);
+            Assert.That(Gone(), Is.EqualTo(new[] { true, false }), "one value back at the original");
+            key.SetValue("B", 77, RegistryValueKind.DWord);
+            Assert.That(Gone(), Is.EqualTo(new[] { true, true }), "the other changed to something else");
+
+            Assert.That(await service.ApplyValuesWithBackupAsync(group), Is.True);
+            Assert.That(Gone(), Is.EqualTo(new[] { false, false }));
+            Assert.That(await service.ApplyValuesWithBackupAsync([new(path, "A", 8)]), Is.True);
+            Assert.That(Gone(), Is.EqualTo(new[] { false, false }), "taken over by another TweakHub change");
+
+            Assert.That(await service.RestoreValuesAsync(group), Is.True);
+            Assert.That((key.GetValue("A"), key.GetValue("B")), Is.EqualTo(((object)1, (object)9)), "the values from before the first apply");
+        }
+        finally
+        {
+            Registry.CurrentUser.DeleteSubKeyTree(subKey, false);
+            if (Directory.Exists(dataPath)) Directory.Delete(dataPath, true);
+        }
+    }
+
+    [Test]
     public async Task FailedGroupWriteKeepsAnEarlierSuccessfulApply()
     {
         var id = Guid.NewGuid().ToString("N");
