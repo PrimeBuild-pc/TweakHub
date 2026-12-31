@@ -13,7 +13,7 @@
     <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,8,12,0">
         <StackPanel>
             <WrapPanel Margin="4,0,4,4">
-                <Button Click="Profiles_Click" Content="{loc:Loc Devices:NvidiaFindProfiles}" Margin="0,0,8,4"/>
+                <Button Click="Profiles_Click" Content="{loc:Loc Devices:NvidiaFindProfiles}" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,4"/>
                 <TextBlock VerticalAlignment="Center" Margin="0,0,16,4">
                     <Hyperlink Click="JoinDiscord_Click"><Run Text="{loc:Loc Devices:NvidiaJoinDiscord}"/></Hyperlink>
                 </TextBlock>
