@@ -94,9 +94,9 @@ Launch elevated in a visible console with its own disclaimer. Arguments: -p -spr
   <data name="LayoutStoragePinned" xml:space="preserve"><value>{0} is tied to {1} only: storage controllers with several queues are faster with Windows' default spread. Use the restore button or the editor to reset its affinity.</value></data>
   <data name="LayoutActive" xml:space="preserve"><value>Active now: {0}</value></data>
   <data name="LayoutPendingRestart" xml:space="preserve"><value>Set, but Windows still uses the old cores until a restart: {0}</value></data>
-  <data name="LayoutResetTitle" xml:space="preserve"><value>Interrupt layout reset</value></data>
-  <data name="LayoutResetMessage" xml:space="preserve"><value>The suggested interrupt affinity is gone on these devices, usually after a driver update:
+  <data name="LayoutResetTitle" xml:space="preserve"><value>Interrupt settings no longer in effect</value></data>
+  <data name="LayoutResetMessage" xml:space="preserve"><value>TweakHub applied these interrupt settings, but they have changed since:
 {0}
 
-Open Devices → Affinity and apply the suggested layout again.</value></data>
+Reapplying keeps your original backup, so Restore still returns the original values. A restart is needed.</value></data>
 </root>

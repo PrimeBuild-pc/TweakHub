@@ -58,6 +58,17 @@ public sealed record InterruptDevice(string Id, string Name, string Class, bool 
     public bool HasAffinityChanges => InterruptService.ManagedValues(Id).Skip(2).Any(change => RegistryService.Instance.HasBackup(change.KeyPath, change.ValueName));
 }
 
+/// <summary>The interrupt settings TweakHub applied to a device that are no longer in effect; null means still in effect.</summary>
+public sealed record InterruptDrift(InterruptDevice Device, bool? Msi, InterruptPriority? Priority, ulong? AffinityMask)
+{
+    public string Text => $"{(Device.Name.Length > 0 ? Device.Name : Device.Id)} · " + string.Join(", ", new[]
+    {
+        Msi is null ? null : L.Get("Devices:InterruptMsi"),
+        Priority is null ? null : L.Get("Devices:ColumnPriority"),
+        AffinityMask is null ? null : L.Get("Devices:ColumnAffinity")
+    }.OfType<string>());
+}
+
 public sealed class InterruptService
 {
     public static InterruptService Instance { get; } = new();
@@ -86,19 +97,10 @@ public sealed class InterruptService
             using var affinity = Registry.LocalMachine.OpenSubKey(root + @"\Affinity Policy");
             var hd = DeviceTree.CompatibleIds(device.Id).Any(id => id.Contains("&CC_0403", StringComparison.OrdinalIgnoreCase));
             var slot = hd || device.Class.Equals("Display", StringComparison.OrdinalIgnoreCase);
-            // Other tools sometimes write the mask as a QWORD instead of binary.
-            var mask = affinity?.GetValue("AssignmentSetOverride") switch
-            {
-                byte[] bytes => bytes,
-                long number => BitConverter.GetBytes(number),
-                int number => BitConverter.GetBytes(number),
-                _ => []
-            };
-            Array.Resize(ref mask, 8);
             return new InterruptDevice(device.Id, device.Name, device.Class,
                 msi is not null, msi?.GetValue("MSISupported") is 1, msi?.GetValue("MessageNumberLimit") as int?,
                 (InterruptPriority)Math.Clamp(affinity?.GetValue("DevicePriority") as int? ?? 0, 0, 3), affinity?.GetValue("DevicePolicy") as int? ?? 0,
-                BitConverter.ToUInt64(mask), hd,
+                ReadMask(affinity?.GetValue("AssignmentSetOverride")), hd,
                 slot && device.BusNumber >= 0 ? device.BusNumber : null, slot && device.Address >= 0 ? device.Address : null,
                 !hd || working.Contains(device.Id), device.Status == "OK", NetConnected(device.Id, up))
             {
@@ -106,6 +108,20 @@ public sealed class InterruptService
                 MsiOffByDriver = IsOffByDriver(device.Id, device.Inf, msi?.GetValue("MSISupported") as int?)
             };
         }).ToList();
+    }
+
+    private static ulong ReadMask(object? value)
+    {
+        // Other tools sometimes write the mask as a QWORD instead of binary.
+        var mask = value switch
+        {
+            byte[] bytes => bytes,
+            long number => BitConverter.GetBytes(number),
+            int number => BitConverter.GetBytes(number),
+            _ => []
+        };
+        Array.Resize(ref mask, 8);
+        return BitConverter.ToUInt64(mask);
     }
 
     private static bool IsOffByDriver(string id, string inf, int? current)
@@ -198,31 +214,46 @@ public sealed class InterruptService
                 items.SelectMany(item => BuildChanges(item.Device, null, null, item.Mask))
                     .Concat((enableMsi ?? []).Where(device => device.MsiBlock is MsiBlock.None).SelectMany(device => BuildChanges(device, true, null, null))).ToList());
 
-    /// <summary>
-    /// Devices whose layout affinity is back to the original value while TweakHub's backup is still there: a driver update
-    /// (often the GPU one) recreated the device key. Only present PCI devices, by display name.
-    /// </summary>
-    internal static IReadOnlyList<string> ResetAffinityDevices()
+    /// <summary>Present devices that no longer have the interrupt settings TweakHub last wrote.</summary>
+    internal static IReadOnlyList<InterruptDrift> DriftedDevices()
     {
-        var backedUp = RegistryService.Instance.BackedUpValues
-            .Where(value => value.ValueName == "DevicePolicy")
-            .Select(value => (value.KeyPath, Id: AffinityKeyDevice(value.KeyPath)))
-            .Where(item => item.Id is not null)
-            .ToList();
-        if (backedUp.Count == 0) return [];
-
-        var present = DeviceTree.Read().DistinctBy(node => node.Id, StringComparer.OrdinalIgnoreCase)
-            .ToDictionary(node => node.Id, node => node.Name, StringComparer.OrdinalIgnoreCase);
-        return backedUp
-            .Where(item => present.ContainsKey(item.Id!) && RegistryService.Instance.IsAtOriginal(item.KeyPath, "DevicePolicy") == true)
-            .Select(item => present[item.Id!] is { Length: > 0 } name ? name : item.Id!)
-            .ToList();
+        var changed = RegistryService.Instance.BackedUpValues.Select(value => InterruptKeyDevice(value.KeyPath))
+            .OfType<string>().ToHashSet(StringComparer.OrdinalIgnoreCase);
+        return changed.Count == 0 ? [] : ReadDevices().Where(device => changed.Contains(device.Id))
+            .Select(device => Drift(device, RegistryService.Instance.LastVerifiedWrite)).OfType<InterruptDrift>().ToList();
     }
 
-    internal static string? AffinityKeyDevice(string keyPath)
+    /// <summary>
+    /// The settings of one device that differ from TweakHub's last write, whatever they are now; null when none does.
+    /// A setting this PC no longer allows is left out, because it could not be applied again.
+    /// </summary>
+    internal static InterruptDrift? Drift(InterruptDevice device, Func<string, string, RegistryValueChange?> lastWrite)
+    {
+        var affinityKey = AffinityKey(device.Id);
+        bool? msi = lastWrite(MsiKey(device.Id), "MSISupported")?.Value is int on && (on == 1) != device.MsiEnabled && device.CanChangeMsi
+            ? on == 1 : null;
+        InterruptPriority? priority = lastWrite(affinityKey, "DevicePriority")?.Value is int level && level != (int)device.Priority
+            ? (InterruptPriority)level : null;
+        ulong? affinity = null;
+        if (lastWrite(affinityKey, "DevicePolicy") is { } policy)
+        {
+            var wanted = policy.Value is InterruptDevice.SpecifiedProcessorsPolicy ? ReadMask(lastWrite(affinityKey, "AssignmentSetOverride")?.Value) : 0;
+            // No policy written means "automatic": only another fixed choice of processors contradicts it.
+            if (policy.Value is null ? device.Policy == InterruptDevice.SpecifiedProcessorsPolicy
+                : CanAssign(wanted) && (!device.HasAffinity || device.AffinityMask != wanted)) affinity = wanted;
+        }
+        return msi is null && priority is null && affinity is null ? null : new(device, msi, priority, affinity);
+    }
+
+    /// <summary>Writes the drifted settings again with one elevation; the first backup stays, so Restore still returns the original.</summary>
+    public Task<bool> ReapplyAsync(IReadOnlyCollection<InterruptDrift> drifts) =>
+        RegistryService.Instance.ApplyValuesWithBackupAsync(
+            drifts.SelectMany(drift => BuildChanges(drift.Device, drift.Msi, drift.Priority, drift.AffinityMask)).ToList());
+
+    internal static string? InterruptKeyDevice(string keyPath)
     {
         var match = System.Text.RegularExpressions.Regex.Match(keyPath,
-            @"^HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Enum\\(PCI\\[^\\]+\\[^\\]+)\\Device Parameters\\Interrupt Management\\Affinity Policy$",
+            @"^HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Enum\\(PCI\\[^\\]+\\[^\\]+)\\Device Parameters\\Interrupt Management\\(?:Affinity Policy|MessageSignaledInterruptProperties)$",
             System.Text.RegularExpressions.RegexOptions.IgnoreCase);
         return match.Success ? match.Groups[1].Value : null;
     }

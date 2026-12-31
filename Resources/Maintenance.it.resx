@@ -92,9 +92,9 @@ Avvio elevato in una console visibile, con il disclaimer di Tron. Argomenti: -p 
   <data name="LayoutStoragePinned" xml:space="preserve"><value>{0} è legato solo a {1}: i controller di archiviazione con più code vanno meglio con la distribuzione predefinita di Windows. Usa il pulsante di ripristino o l'editor per azzerare la sua affinità.</value></data>
   <data name="LayoutActive" xml:space="preserve"><value>Attivo ora: {0}</value></data>
   <data name="LayoutPendingRestart" xml:space="preserve"><value>Impostato, ma Windows usa i core precedenti fino al riavvio: {0}</value></data>
-  <data name="LayoutResetTitle" xml:space="preserve"><value>Layout degli interrupt azzerato</value></data>
-  <data name="LayoutResetMessage" xml:space="preserve"><value>L'affinità degli interrupt suggerita non c'è più su questi dispositivi, di solito dopo un aggiornamento dei driver:
+  <data name="LayoutResetTitle" xml:space="preserve"><value>Impostazioni degli interrupt non più attive</value></data>
+  <data name="LayoutResetMessage" xml:space="preserve"><value>TweakHub ha applicato queste impostazioni degli interrupt, ma da allora sono cambiate:
 {0}
 
-Apri Dispositivi → Affinità e applica di nuovo il layout suggerito.</value></data>
+Se le riapplichi, il backup originale resta: Ripristina riporta sempre i valori originali. Serve un riavvio.</value></data>
 </root>

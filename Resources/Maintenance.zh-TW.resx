@@ -94,9 +94,9 @@
   <data name="LayoutStoragePinned" xml:space="preserve"><value>{0} 僅綁定到 {1}：多佇列儲存控制器使用 Windows 預設分佈更快。請用還原按鈕或編輯器重設其親和性。</value></data>
   <data name="LayoutActive" xml:space="preserve"><value>目前生效：{0}</value></data>
   <data name="LayoutPendingRestart" xml:space="preserve"><value>已設定，但重新啟動前 Windows 仍使用之前的核心：{0}</value></data>
-  <data name="LayoutResetTitle" xml:space="preserve"><value>中斷版面配置已被重設</value></data>
-  <data name="LayoutResetMessage" xml:space="preserve"><value>這些裝置上建議的中斷親和性已消失，通常是在驅動更新之後：
+  <data name="LayoutResetTitle" xml:space="preserve"><value>中斷設定不再生效</value></data>
+  <data name="LayoutResetMessage" xml:space="preserve"><value>TweakHub 已套用這些中斷設定，但此後它們有所變更：
 {0}
 
-請開啟「裝置」→「親和性」，再次套用建議的版面配置。</value></data>
+重新套用會保留原始備份，因此「還原」仍會恢復原始值。需要重新啟動。</value></data>
 </root>

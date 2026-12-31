@@ -92,9 +92,9 @@ Se abre una consola elevada con su aviso. -p -spr -m -sor -se -scs conservan ene
   <data name="LayoutStoragePinned" xml:space="preserve"><value>{0} está ligado solo a {1}: los controladores de almacenamiento con varias colas van mejor con el reparto predeterminado de Windows. Usa el botón de restaurar o el editor para quitar su afinidad.</value></data>
   <data name="LayoutActive" xml:space="preserve"><value>Activo ahora: {0}</value></data>
   <data name="LayoutPendingRestart" xml:space="preserve"><value>Configurado, pero Windows usa los núcleos anteriores hasta reiniciar: {0}</value></data>
-  <data name="LayoutResetTitle" xml:space="preserve"><value>Diseño de interrupciones restablecido</value></data>
-  <data name="LayoutResetMessage" xml:space="preserve"><value>La afinidad de interrupciones sugerida ya no está en estos dispositivos, normalmente tras actualizar un controlador:
+  <data name="LayoutResetTitle" xml:space="preserve"><value>Configuración de interrupciones ya no activa</value></data>
+  <data name="LayoutResetMessage" xml:space="preserve"><value>TweakHub aplicó esta configuración de interrupciones, pero ha cambiado desde entonces:
 {0}
 
-Abre Dispositivos → Afinidad y vuelve a aplicar el diseño sugerido.</value></data>
+Al volver a aplicarla se conserva la copia original, así que Restaurar sigue devolviendo los valores originales. Es necesario reiniciar.</value></data>
 </root>

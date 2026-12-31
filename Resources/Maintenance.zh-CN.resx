@@ -92,9 +92,9 @@
   <data name="LayoutStoragePinned" xml:space="preserve"><value>{0} 仅绑定到 {1}：多队列存储控制器使用 Windows 默认分布更快。请用还原按钮或编辑器重置其亲和性。</value></data>
   <data name="LayoutActive" xml:space="preserve"><value>当前生效：{0}</value></data>
   <data name="LayoutPendingRestart" xml:space="preserve"><value>已设置，但重启前 Windows 仍使用之前的核心：{0}</value></data>
-  <data name="LayoutResetTitle" xml:space="preserve"><value>中断布局已被重置</value></data>
-  <data name="LayoutResetMessage" xml:space="preserve"><value>这些设备上建议的中断亲和性已消失，通常是在驱动更新之后：
+  <data name="LayoutResetTitle" xml:space="preserve"><value>中断设置不再生效</value></data>
+  <data name="LayoutResetMessage" xml:space="preserve"><value>TweakHub 已应用这些中断设置，但此后它们发生了变化：
 {0}
 
-请打开“设备”→“亲和性”，再次应用建议的布局。</value></data>
+重新应用会保留原始备份，因此“还原”仍会恢复原始值。需要重启。</value></data>
 </root>

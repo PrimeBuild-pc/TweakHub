@@ -94,9 +94,9 @@ Iniciar com elevação em um console visível com o próprio aviso legal. Os arg
   <data name="LayoutStoragePinned" xml:space="preserve"><value>{0} está preso só à {1}: controladoras de armazenamento com várias filas são mais rápidas com a distribuição padrão do Windows. Use o botão de restaurar ou o editor para redefinir a afinidade.</value></data>
   <data name="LayoutActive" xml:space="preserve"><value>Ativo agora: {0}</value></data>
   <data name="LayoutPendingRestart" xml:space="preserve"><value>Definido, mas o Windows ainda usa os núcleos antigos até reiniciar: {0}</value></data>
-  <data name="LayoutResetTitle" xml:space="preserve"><value>Disposição de interrupções redefinida</value></data>
-  <data name="LayoutResetMessage" xml:space="preserve"><value>A afinidade de interrupções sugerida sumiu nestes dispositivos, em geral após uma atualização de driver:
+  <data name="LayoutResetTitle" xml:space="preserve"><value>Configurações de interrupção que não estão mais em vigor</value></data>
+  <data name="LayoutResetMessage" xml:space="preserve"><value>O TweakHub aplicou estas configurações de interrupção, mas elas mudaram desde então:
 {0}
 
-Abra Dispositivos → Afinidade e aplique a disposição sugerida de novo.</value></data>
+Reaplicar mantém o backup original, então Restaurar ainda devolve os valores originais. É necessário reiniciar.</value></data>
 </root>

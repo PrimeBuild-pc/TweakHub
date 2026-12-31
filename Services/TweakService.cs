@@ -1401,8 +1401,8 @@ namespace TweakHub.Services
         }
 
         /// <summary>
-        /// Tweaks TweakHub applied (their undo backup is still there) that are no longer in effect: a Windows update or
-        /// another tool put the values back. Reapplying keeps the first backup, so restoring still returns the original.
+        /// Tweaks TweakHub applied (their undo backup is still there) that are no longer fully in effect, whoever changed
+        /// the values. Reapplying keeps the first backup, so restoring still returns the original.
         /// </summary>
         public List<PerformanceTweak> RevertedTweaks()
         {
@@ -1412,9 +1412,18 @@ namespace TweakHub.Services
         }
 
         // A backup alone is not proof: the Backup button and cancelled applies create one too, so the user's own
-        // successful apply is recorded. Half-applied groups already show their own warning.
+        // successful apply is recorded.
         internal static bool IsReverted(PerformanceTweak tweak, bool appliedByUser, Func<PerformanceTweak, bool> hasBackup) =>
-            appliedByUser && !tweak.LowersSecurity && tweak.IsAvailable && !tweak.IsEnabled && !tweak.IsPartiallyApplied && hasBackup(tweak);
+            appliedByUser && !tweak.LowersSecurity && tweak.IsAvailable && !tweak.IsEnabled
+            && (!tweak.IsPartiallyApplied || tweak.IsPartiallyReverted) && hasBackup(tweak);
+
+        /// <summary>
+        /// Whether a target TweakHub wrote last is gone. Without this a group is also half applied when a new version adds
+        /// a value to it, a second adapter is plugged in, or another tweak took over a shared value.
+        /// </summary>
+        internal static bool IsWrittenValueGone(RegistryValueChange target, RegistryService registry) =>
+            registry.LastVerifiedWrite(target.KeyPath, target.ValueName) is { } last
+            && RegistryService.MatchesValue(last, target) && !registry.Matches(target);
 
         internal static string AppliedTweaksPath { get; set; } = Path.Combine(AppDataPath.UndoPath, "applied-tweaks.json");
 
@@ -1529,6 +1538,7 @@ namespace TweakHub.Services
                     // Some targets are also Windows defaults (the GameDVR values of the flip tweak are 0 out of the box):
                     // only a group TweakHub changed and still has a backup for can be half applied.
                     tweak.IsPartiallyApplied = matches > 0 && matches < changes.Count && HasBackup(tweak);
+                    tweak.IsPartiallyReverted = tweak.IsPartiallyApplied && changes.Any(change => IsWrittenValueGone(change, RegistryService.Instance));
                     continue;
                 }
 
@@ -1554,6 +1564,7 @@ namespace TweakHub.Services
             var hasBackups = NetworkAdapterService.BackedUpChanges().Count > 0;
             tweak.IsEnabled = changes.Count > 0 && matches == changes.Count;
             tweak.IsPartiallyApplied = matches > 0 && matches < changes.Count && hasBackups;
+            tweak.IsPartiallyReverted = tweak.IsPartiallyApplied && changes.Any(change => IsWrittenValueGone(change, RegistryService.Instance));
             // Values changed on an adapter that is gone or no longer supported must stay restorable.
             tweak.UnavailableReason = changes.Count > 0 || hasBackups
                 ? string.Empty

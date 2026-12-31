@@ -157,12 +157,18 @@ public partial class MainWindow : Window
         await Task.Delay(1000);
         if (!IsVisible) return;
         await UpdateService.Instance.CheckAndPromptAsync(this, showNoUpdate: false);
-        // A driver update (often the GPU one) recreates the device key and drops the suggested layout without a word.
+        // A driver update (often the GPU one) recreates the device key and drops the interrupt settings without a word.
         if (!IsVisible) return;
-        var reset = await Task.Run(InterruptService.ResetAffinityDevices);
-        if (IsVisible && reset.Count > 0)
-            await Views.Dialogs.AppDialog.ShowWarningAsync(this, L.Get("Maintenance:LayoutResetTitle"),
-                L.Format("Maintenance:LayoutResetMessage", string.Join("\n", reset)));
+        var drifted = await Task.Run(InterruptService.DriftedDevices);
+        if (!IsVisible || drifted.Count == 0) return;
+        var devices = string.Join("\n", drifted.Select(drift => drift.Text));
+        if (!await Views.Dialogs.AppDialog.ConfirmAsync(this, L.Get("Maintenance:LayoutResetTitle"),
+                L.Format("Maintenance:LayoutResetMessage", devices), L.Get("Tweaks:RevertedTweaksReapply"), L.Get("UI:Later"),
+                Views.Dialogs.DialogKind.Warning)) return;
+        if (await InterruptService.Instance.ReapplyAsync(drifted))
+            await Views.Dialogs.AppDialog.ShowRestartRequiredAsync(this, devices);
+        else
+            await Views.Dialogs.AppDialog.ShowErrorAsync(this, L.Get("Devices:ApplyFailedTitle"), L.Get("Devices:ApplyFailedMessage"));
     }
 
     private void Navigation_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
