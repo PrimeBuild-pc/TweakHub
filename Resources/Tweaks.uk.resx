@@ -409,7 +409,7 @@ TweakHub відновлює збережене початкове значенн
     <value>Застосувати всі рекомендовані твіки</value>
   </data>
   <data name="ApplyAllRecommendedMessage" xml:space="preserve">
-    <value>Застосовує набір для продуктивності й максимальної конфіденційності, а також режим Windows Update «Безпека». Він містить політики конфіденційності з великим впливом, які можуть вимкнути функції Windows або інтеграції пристроїв. SysMain, Prefetch і повноекранні оптимізації не змінюються, бо їх вимкнення може знизити продуктивність; мережевий пресет низької затримки залишено на ваш розсуд.
+    <value>Застосовує налаштування з перевіреним джерелом і малими втратами або без них, а також режим Windows Update «Безпека». Деякі політики конфіденційності вимикають функції Windows, як-от Copilot і Recall. Решта налаштувань залишається на ваш розсуд.
 
 Перед застосуванням змін автоматично буде створено резервну копію.</value>
   </data>
@@ -965,7 +965,7 @@ TweakHub відновлює збережене початкове значенн
   <data name="DetailHibernation" xml:space="preserve"><value>Ноутбук більше не зможе зберегти сеанс на диск перед повним розрядженням. Залиште гібернацію, якщо покладаєтеся на неї для відновлення роботи.</value></data>
   <data name="DetailRestartWindows" xml:space="preserve"><value>Перезавантажте Windows, щоб завершити перевірку.</value></data>
   <data name="DetailNoRestart" xml:space="preserve"><value>Перезавантаження не потрібне.</value></data>
-  <data name="DetailMicrosoftDocumentation" xml:space="preserve"><value>Документація Microsoft</value></data>
+  <data name="DetailDocumentation" xml:space="preserve"><value>Документація</value></data>
   <data name="TweakOperationBusy" xml:space="preserve"><value>Триває інша операція. Дочекайтеся її завершення й повторіть спробу.</value></data>
   <data name="TweakVerificationFailed" xml:space="preserve"><value>TweakHub не вдалося перевірити потрібний стан. Оновіть і перевірте поточний стан перед повторною спробою.</value></data>
   <data name="RegistryChangedBeforeApply" xml:space="preserve"><value>Значення реєстру змінилося під час підготовки. Оновіть попередній перегляд перед повторною спробою.</value></data>
@@ -977,4 +977,16 @@ TweakHub відновлює збережене початкове значенн
   <data name="ManualUpdatesName" xml:space="preserve"><value>Ручне оновлення Windows</value></data>
   <data name="ManualUpdatesDescription" xml:space="preserve"><value>Windows повідомляє про доступні оновлення та чекає натискання кнопки, перш ніж завантажувати й установлювати їх, і не перезавантажується сама, поки ви в системі. Установлюйте оновлення самостійно: відкладене оновлення — це ризик для безпеки. Windows Home може ігнорувати цей параметр.</value></data>
   <data name="ManualUpdatesDisabledMode" xml:space="preserve"><value>Windows Update у режимі «Вимкнено», тому цей перемикач не може працювати. Спочатку застосуйте інший режим угорі цієї сторінки. Нічого не змінено.</value></data>
+  <data name="EvidenceMeasured" xml:space="preserve"><value>Виміряно</value></data>
+  <data name="EvidenceMeasuredHint" xml:space="preserve"><value>Проєкт TweakHub сам виміряв цей ефект.</value></data>
+  <data name="EvidenceDocumented" xml:space="preserve"><value>Задокументовано</value></data>
+  <data name="EvidenceDocumentedHint" xml:space="preserve"><value>Перевірене нами джерело, посилання на яке є в подробицях, описує цей параметр і його дію. Воно не обіцяє швидшого ПК.</value></data>
+  <data name="EvidenceAnecdotal" xml:space="preserve"><value>Не підтверджено</value></data>
+  <data name="EvidenceAnecdotalHint" xml:space="preserve"><value>Надійних джерел, що підтверджують ефект, немає, є лише відгуки користувачів. Ніколи не входить до рекомендованого набору.</value></data>
+  <data name="CostFree" xml:space="preserve"><value>Без втрат</value></data>
+  <data name="CostFreeHint" xml:space="preserve"><value>Ви не втрачаєте нічого, що зазвичай помітно.</value></data>
+  <data name="CostSmall" xml:space="preserve"><value>Малі втрати</value></data>
+  <data name="CostSmallHint" xml:space="preserve"><value>Ви втрачаєте другорядну функцію або трохи ресурсів.</value></data>
+  <data name="CostHigh" xml:space="preserve"><value>Великі втрати</value></data>
+  <data name="CostHighHint" xml:space="preserve"><value>Ви втрачаєте важливу функцію чи захист або помітно збільшуєте енергоспоживання. Ніколи не входить до рекомендованого набору.</value></data>
 </root>

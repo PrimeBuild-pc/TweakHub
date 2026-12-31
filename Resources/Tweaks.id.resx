@@ -409,7 +409,7 @@ Lokasi cadangan: {1}</value>
     <value>Terapkan Semua Tweak yang Disarankan</value>
   </data>
   <data name="ApplyAllRecommendedMessage" xml:space="preserve">
-    <value>Ini menerapkan set performa dan privasi maksimum ditambah mode Windows Update Keamanan. Termasuk kebijakan privasi berdampak besar yang dapat menonaktifkan fitur Windows atau integrasi perangkat. SysMain, Prefetch, dan pengoptimalan layar penuh tidak diubah karena menonaktifkannya dapat menurunkan performa; preset jaringan latensi rendah diserahkan kepada Anda.
+    <value>Ini menerapkan tweak yang sumbernya sudah diperiksa dan kerugiannya kecil atau tidak ada, ditambah mode Windows Update Keamanan. Beberapa kebijakan privasi mematikan fitur Windows seperti Copilot dan Recall. Semua tweak lainnya terserah Anda.
 
 Cadangan akan dibuat otomatis sebelum perubahan diterapkan.</value>
   </data>
@@ -965,7 +965,7 @@ Di Home Anda tetap dapat menjeda pembaruan hingga 5 minggu di Pengaturan &gt; Wi
   <data name="DetailHibernation" xml:space="preserve"><value>Laptop tidak lagi dapat menyimpan sesi ke disk sebelum baterai habis. Biarkan hibernasi tersedia jika Anda mengandalkannya untuk melanjutkan pekerjaan.</value></data>
   <data name="DetailRestartWindows" xml:space="preserve"><value>Mulai ulang Windows untuk menyelesaikan verifikasi.</value></data>
   <data name="DetailNoRestart" xml:space="preserve"><value>Tidak perlu mulai ulang.</value></data>
-  <data name="DetailMicrosoftDocumentation" xml:space="preserve"><value>Dokumentasi Microsoft</value></data>
+  <data name="DetailDocumentation" xml:space="preserve"><value>Dokumentasi</value></data>
   <data name="TweakOperationBusy" xml:space="preserve"><value>Operasi lain sedang berlangsung. Tunggu hingga selesai, lalu coba lagi.</value></data>
   <data name="TweakVerificationFailed" xml:space="preserve"><value>TweakHub tidak dapat memverifikasi status yang diminta. Segarkan dan periksa status saat ini sebelum mencoba lagi.</value></data>
   <data name="RegistryChangedBeforeApply" xml:space="preserve"><value>Nilai Registry berubah selama persiapan. Segarkan pratinjau sebelum mencoba lagi.</value></data>
@@ -977,4 +977,16 @@ Di Home Anda tetap dapat menjeda pembaruan hingga 5 minggu di Pengaturan &gt; Wi
   <data name="ManualUpdatesName" xml:space="preserve"><value>Pembaruan Windows Manual</value></data>
   <data name="ManualUpdatesDescription" xml:space="preserve"><value>Windows memberi tahu saat ada pembaruan dan menunggu Anda menekan tombol sebelum mengunduh dan memasangnya, serta tidak memulai ulang sendiri selama Anda masuk. Pasang sendiri: pembaruan yang dibiarkan tertunda adalah risiko keamanan. Windows Home mungkin mengabaikan pengaturan ini.</value></data>
   <data name="ManualUpdatesDisabledMode" xml:space="preserve"><value>Windows Update sedang dalam mode Dinonaktifkan, sehingga sakelar ini tidak bisa bekerja. Terapkan mode lain di bagian atas halaman ini dulu. Tidak ada yang diubah.</value></data>
+  <data name="EvidenceMeasured" xml:space="preserve"><value>Terukur</value></data>
+  <data name="EvidenceMeasuredHint" xml:space="preserve"><value>Proyek TweakHub sendiri yang mengukur efek ini.</value></data>
+  <data name="EvidenceDocumented" xml:space="preserve"><value>Terdokumentasi</value></data>
+  <data name="EvidenceDocumentedHint" xml:space="preserve"><value>Sumber yang sudah kami periksa, tertaut di bagian detail, menjelaskan pengaturan ini dan fungsinya. Sumber itu tidak menjanjikan PC yang lebih cepat.</value></data>
+  <data name="EvidenceAnecdotal" xml:space="preserve"><value>Belum terbukti</value></data>
+  <data name="EvidenceAnecdotalHint" xml:space="preserve"><value>Tidak ada sumber tepercaya yang memastikan efeknya, hanya laporan pengguna. Tidak pernah masuk set yang disarankan.</value></data>
+  <data name="CostFree" xml:space="preserve"><value>Tanpa kerugian</value></data>
+  <data name="CostFreeHint" xml:space="preserve"><value>Anda tidak kehilangan apa pun yang biasanya terasa.</value></data>
+  <data name="CostSmall" xml:space="preserve"><value>Kerugian kecil</value></data>
+  <data name="CostSmallHint" xml:space="preserve"><value>Anda kehilangan fitur kecil atau sedikit sumber daya.</value></data>
+  <data name="CostHigh" xml:space="preserve"><value>Kerugian besar</value></data>
+  <data name="CostHighHint" xml:space="preserve"><value>Anda kehilangan fitur atau perlindungan penting, atau memakai daya jauh lebih banyak. Tidak pernah masuk set yang disarankan.</value></data>
 </root>

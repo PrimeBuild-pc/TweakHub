@@ -409,7 +409,7 @@ Local do backup: {1}</value>
     <value>Aplicar todos os ajustes recomendados</value>
   </data>
   <data name="ApplyAllRecommendedMessage" xml:space="preserve">
-    <value>Isso aplica o conjunto de desempenho e privacidade máxima, além do modo Segurança do Windows Update. Inclui políticas de privacidade de alto impacto que podem desativar recursos do Windows ou integrações de dispositivos. SysMain, Prefetch e otimizações de tela inteira não mudam, pois desativá-los pode reduzir o desempenho; o predefinido de rede de baixa latência fica a seu critério.
+    <value>Isso aplica os ajustes com fonte verificada e custo nulo ou baixo, além do modo Segurança do Windows Update. Algumas políticas de privacidade desativam recursos do Windows, como Copilot e Recall. Todos os outros ajustes ficam a seu critério.
 
 Um backup será criado automaticamente antes de aplicar as alterações.</value>
   </data>
@@ -965,7 +965,7 @@ No Home você ainda pode pausar atualizações por até 5 semanas em Configuraç
   <data name="DetailHibernation" xml:space="preserve"><value>Um notebook não consegue mais salvar a sessão em disco antes de ficar sem bateria. Mantenha a hibernação disponível se você depende dela para retomar o trabalho.</value></data>
   <data name="DetailRestartWindows" xml:space="preserve"><value>Reinicie o Windows para concluir a verificação.</value></data>
   <data name="DetailNoRestart" xml:space="preserve"><value>Não é necessário reiniciar.</value></data>
-  <data name="DetailMicrosoftDocumentation" xml:space="preserve"><value>Documentação da Microsoft</value></data>
+  <data name="DetailDocumentation" xml:space="preserve"><value>Documentação</value></data>
   <data name="TweakOperationBusy" xml:space="preserve"><value>Outra operação está em andamento. Aguarde terminar e tente de novo.</value></data>
   <data name="TweakVerificationFailed" xml:space="preserve"><value>O TweakHub não conseguiu verificar o estado solicitado. Atualize e confira o estado atual antes de tentar de novo.</value></data>
   <data name="RegistryChangedBeforeApply" xml:space="preserve"><value>O valor do Registro mudou durante a preparação. Atualize a visualização antes de tentar de novo.</value></data>
@@ -977,4 +977,16 @@ No Home você ainda pode pausar atualizações por até 5 semanas em Configuraç
   <data name="ManualUpdatesName" xml:space="preserve"><value>Atualizações manuais do Windows</value></data>
   <data name="ManualUpdatesDescription" xml:space="preserve"><value>O Windows avisa quando há atualizações e espera você pressionar o botão antes de baixá-las e instalá-las, sem reiniciar sozinho enquanto você estiver conectado. Instale-as você mesmo: uma atualização pendente é um risco de segurança. O Windows Home pode ignorar esta configuração.</value></data>
   <data name="ManualUpdatesDisabledMode" xml:space="preserve"><value>O Windows Update está no modo Desativado, por isso esta chave não pode funcionar. Aplique antes outro modo no topo desta página. Nada foi alterado.</value></data>
+  <data name="EvidenceMeasured" xml:space="preserve"><value>Medido</value></data>
+  <data name="EvidenceMeasuredHint" xml:space="preserve"><value>O próprio projeto TweakHub mediu este efeito.</value></data>
+  <data name="EvidenceDocumented" xml:space="preserve"><value>Documentado</value></data>
+  <data name="EvidenceDocumentedHint" xml:space="preserve"><value>Uma fonte que verificamos, com link nos detalhes, descreve esta configuração e o que ela faz. Ela não promete um PC mais rápido.</value></data>
+  <data name="EvidenceAnecdotal" xml:space="preserve"><value>Relatos</value></data>
+  <data name="EvidenceAnecdotalHint" xml:space="preserve"><value>Nenhuma fonte confiável confirma o efeito, apenas relatos de usuários. Nunca faz parte do conjunto recomendado.</value></data>
+  <data name="CostFree" xml:space="preserve"><value>Sem custo</value></data>
+  <data name="CostFreeHint" xml:space="preserve"><value>Você não abre mão de nada que normalmente notaria.</value></data>
+  <data name="CostSmall" xml:space="preserve"><value>Custo baixo</value></data>
+  <data name="CostSmallHint" xml:space="preserve"><value>Você abre mão de um recurso secundário ou de poucos recursos do sistema.</value></data>
+  <data name="CostHigh" xml:space="preserve"><value>Custo alto</value></data>
+  <data name="CostHighHint" xml:space="preserve"><value>Você abre mão de um recurso ou proteção importante, ou consome bem mais energia. Nunca faz parte do conjunto recomendado.</value></data>
 </root>

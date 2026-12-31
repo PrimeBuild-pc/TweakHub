@@ -409,7 +409,7 @@ TweakHub 會恢復捕獲的原始值。</value>
     <value>套用所有推薦的最佳化</value>
   </data>
   <data name="ApplyAllRecommendedMessage" xml:space="preserve">
-    <value>將套用效能與最高隱私設定以及 Windows 更新安全模式。其中包含可能停用 Windows 功能或裝置集成的高影響隱私策略。SysMain、預讀取和全螢幕最佳化保持不變，因為停用它們可能降低效能；低延遲網路預設由你自行決定是否套用。
+    <value>將套用來源已查證且代價很小或沒有代價的調整，以及 Windows 更新安全模式。部分隱私原則會關閉 Copilot 和 Recall 等 Windows 功能。其他調整由你自行決定。
 
 套用更改前會自動建立備份。</value>
   </data>
@@ -965,7 +965,7 @@ TweakHub 會恢復捕獲的原始值。</value>
   <data name="DetailHibernation" xml:space="preserve"><value>筆記型電腦在電池耗盡前將無法把會話儲存到磁碟。如果需要利用休眠恢復工作，請保留休眠功能。</value></data>
   <data name="DetailRestartWindows" xml:space="preserve"><value>請重新啟動 Windows 以完成驗證。</value></data>
   <data name="DetailNoRestart" xml:space="preserve"><value>無需重新啟動。</value></data>
-  <data name="DetailMicrosoftDocumentation" xml:space="preserve"><value>Microsoft 文檔</value></data>
+  <data name="DetailDocumentation" xml:space="preserve"><value>文件</value></data>
   <data name="TweakOperationBusy" xml:space="preserve"><value>另一項操作正在進行。請等待操作完成後重試。</value></data>
   <data name="TweakVerificationFailed" xml:space="preserve"><value>TweakHub 無法驗證所請求的狀態。請重新整理並檢查目前狀態後重試。</value></data>
   <data name="RegistryChangedBeforeApply" xml:space="preserve"><value>登錄檔值在準備過程中發生了變化。請重新整理預覽後重試。</value></data>
@@ -977,4 +977,16 @@ TweakHub 會恢復捕獲的原始值。</value>
   <data name="ManualUpdatesName" xml:space="preserve"><value>手動 Windows 更新</value></data>
   <data name="ManualUpdatesDescription" xml:space="preserve"><value>有可用更新時 Windows 會通知您，在您按下按鈕之前不會下載和安裝，且在您登入期間不會自行重新啟動。請自行安裝更新：長期擱置更新會帶來安全風險。Windows 家用版可能會忽略此設定。</value></data>
   <data name="ManualUpdatesDisabledMode" xml:space="preserve"><value>Windows 更新處於停用模式，因此此開關無法運作。請先在本頁頂端套用其他模式。未做任何變更。</value></data>
+  <data name="EvidenceMeasured" xml:space="preserve"><value>已測量</value></data>
+  <data name="EvidenceMeasuredHint" xml:space="preserve"><value>TweakHub 專案親自測量過此效果。</value></data>
+  <data name="EvidenceDocumented" xml:space="preserve"><value>有文件</value></data>
+  <data name="EvidenceDocumentedHint" xml:space="preserve"><value>我們查證過的來源（連結在詳細資料中）說明了此設定及其作用，但並不保證電腦會變快。</value></data>
+  <data name="EvidenceAnecdotal" xml:space="preserve"><value>未經證實</value></data>
+  <data name="EvidenceAnecdotalHint" xml:space="preserve"><value>沒有可靠來源證實其效果，只有使用者回報。絕不會列入建議組合。</value></data>
+  <data name="CostFree" xml:space="preserve"><value>無代價</value></data>
+  <data name="CostFreeHint" xml:space="preserve"><value>不會失去平時能察覺到的任何東西。</value></data>
+  <data name="CostSmall" xml:space="preserve"><value>代價較小</value></data>
+  <data name="CostSmallHint" xml:space="preserve"><value>會失去次要功能或少量資源。</value></data>
+  <data name="CostHigh" xml:space="preserve"><value>代價較大</value></data>
+  <data name="CostHighHint" xml:space="preserve"><value>會失去重要功能或保護，或明顯增加耗電。絕不會列入建議組合。</value></data>
 </root>

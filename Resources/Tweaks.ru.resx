@@ -409,7 +409,7 @@ TweakHub восстанавливает захваченное исходное 
     <value>Применить все рекомендуемые настройки</value>
   </data>
   <data name="ApplyAllRecommendedMessage" xml:space="preserve">
-    <value>Будут применены настройки производительности и максимальной конфиденциальности, а также режим безопасности Центра обновления Windows. Набор включает политики конфиденциальности, способные отключить функции Windows или интеграцию устройств. SysMain, Prefetch и полноэкранная оптимизация останутся без изменений, поскольку их отключение может снизить производительность; сетевой пресет с низкой задержкой включается по вашему выбору.
+    <value>Будут применены настройки с проверенным источником и малыми потерями или без них, а также режим безопасности Центра обновления Windows. Некоторые политики конфиденциальности отключают функции Windows, например Copilot и Recall. Остальные настройки остаются на ваше усмотрение.
 
 Перед изменениями будет автоматически создана резервная копия.</value>
   </data>
@@ -917,7 +917,7 @@ TweakHub восстанавливает захваченное исходное 
   <data name="DetailHibernation" xml:space="preserve"><value>Ноутбук больше не сможет сохранить сеанс на диск перед разрядкой батареи. Оставьте гибернацию включённой, если она нужна для продолжения работы.</value></data>
   <data name="DetailRestartWindows" xml:space="preserve"><value>Перезагрузите Windows для завершения проверки.</value></data>
   <data name="DetailNoRestart" xml:space="preserve"><value>Перезагрузка не требуется.</value></data>
-  <data name="DetailMicrosoftDocumentation" xml:space="preserve"><value>Документация Microsoft</value></data>
+  <data name="DetailDocumentation" xml:space="preserve"><value>Документация</value></data>
   <data name="TweakOperationBusy" xml:space="preserve"><value>Выполняется другая операция. Дождитесь её завершения и повторите попытку.</value></data>
   <data name="TweakVerificationFailed" xml:space="preserve"><value>TweakHub не удалось подтвердить запрошенное состояние. Обновите список и проверьте текущее состояние перед повторной попыткой.</value></data>
   <data name="RegistryChangedBeforeApply" xml:space="preserve"><value>Значение реестра изменилось во время подготовки. Обновите предварительный просмотр перед повторной попыткой.</value></data>
@@ -929,4 +929,16 @@ TweakHub восстанавливает захваченное исходное 
   <data name="ManualUpdatesName" xml:space="preserve"><value>Ручное обновление Windows</value></data>
   <data name="ManualUpdatesDescription" xml:space="preserve"><value>Windows сообщает о доступных обновлениях и ждёт нажатия кнопки, прежде чем загружать и устанавливать их, и не перезагружается сама, пока вы вошли в систему. Устанавливайте обновления сами: отложенное обновление — угроза безопасности. Windows Home может игнорировать этот параметр.</value></data>
   <data name="ManualUpdatesDisabledMode" xml:space="preserve"><value>Центр обновления Windows в режиме «Отключено», поэтому этот переключатель не может работать. Сначала примените другой режим вверху этой страницы. Ничего не изменено.</value></data>
+  <data name="EvidenceMeasured" xml:space="preserve"><value>Измерено</value></data>
+  <data name="EvidenceMeasuredHint" xml:space="preserve"><value>Проект TweakHub сам измерил этот эффект.</value></data>
+  <data name="EvidenceDocumented" xml:space="preserve"><value>Документировано</value></data>
+  <data name="EvidenceDocumentedHint" xml:space="preserve"><value>Проверенный нами источник, ссылка на который есть в подробностях, описывает этот параметр и его действие. Он не обещает ускорения ПК.</value></data>
+  <data name="EvidenceAnecdotal" xml:space="preserve"><value>Не подтверждено</value></data>
+  <data name="EvidenceAnecdotalHint" xml:space="preserve"><value>Надёжных источников, подтверждающих эффект, нет, есть только отзывы пользователей. Никогда не входит в рекомендуемый набор.</value></data>
+  <data name="CostFree" xml:space="preserve"><value>Без потерь</value></data>
+  <data name="CostFreeHint" xml:space="preserve"><value>Вы не теряете ничего, что обычно заметно.</value></data>
+  <data name="CostSmall" xml:space="preserve"><value>Малые потери</value></data>
+  <data name="CostSmallHint" xml:space="preserve"><value>Вы теряете второстепенную функцию или немного ресурсов.</value></data>
+  <data name="CostHigh" xml:space="preserve"><value>Большие потери</value></data>
+  <data name="CostHighHint" xml:space="preserve"><value>Вы теряете важную функцию или защиту либо заметно увеличиваете энергопотребление. Никогда не входит в рекомендуемый набор.</value></data>
 </root>

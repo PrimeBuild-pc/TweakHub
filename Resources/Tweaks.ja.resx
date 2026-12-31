@@ -409,7 +409,7 @@ TweakHub は記録した元の値を復元します。</value>
     <value>すべての推奨調整を適用</value>
   </data>
   <data name="ApplyAllRecommendedMessage" xml:space="preserve">
-    <value>パフォーマンス設定と最大プライバシー設定に加え、セキュリティ Windows Update モードを適用します。Windows の機能やデバイス連携を無効にする可能性がある、影響の大きいプライバシー ポリシーが含まれます。SysMain、Prefetch、全画面表示の最適化は、無効にするとパフォーマンスが低下する可能性があるため変更しません。低遅延ネットワーク プリセットは任意で適用してください。
+    <value>情報源を確認済みで、代償がないか小さい調整と、セキュリティ Windows Update モードを適用します。一部のプライバシー ポリシーは、Copilot や Recall などの Windows の機能を無効にします。その他の調整はご自身で選択してください。
 
 変更を適用する前にバックアップを自動作成します。</value>
   </data>
@@ -977,7 +977,7 @@ Home でも、[設定] &gt; [Windows Update] で更新を最大 5 週間一時�
   <data name="DetailHibernation" xml:space="preserve"><value>ノート PC はバッテリーが切れる前にセッションをディスクに保存できなくなります。作業の再開に休止状態を使う場合は、有効のままにしてください。</value></data>
   <data name="DetailRestartWindows" xml:space="preserve"><value>Windows を再起動して検証を完了してください。</value></data>
   <data name="DetailNoRestart" xml:space="preserve"><value>再起動は不要です。</value></data>
-  <data name="DetailMicrosoftDocumentation" xml:space="preserve"><value>Microsoft のドキュメント</value></data>
+  <data name="DetailDocumentation" xml:space="preserve"><value>ドキュメント</value></data>
   <data name="TweakOperationBusy" xml:space="preserve"><value>別の操作が進行中です。完了を待ってから、もう一度お試しください。</value></data>
   <data name="TweakVerificationFailed" xml:space="preserve"><value>TweakHub は指定された状態を確認できませんでした。表示を更新して現在の状態を確認してから、もう一度お試しください。</value></data>
   <data name="RegistryChangedBeforeApply" xml:space="preserve"><value>準備中にレジストリの値が変更されました。プレビューを更新してから、もう一度お試しください。</value></data>
@@ -989,4 +989,16 @@ Home でも、[設定] &gt; [Windows Update] で更新を最大 5 週間一時�
   <data name="ManualUpdatesName" xml:space="preserve"><value>Windows 更新の手動化</value></data>
   <data name="ManualUpdatesDescription" xml:space="preserve"><value>更新プログラムがあると Windows が通知し、ボタンを押すまでダウンロードもインストールもしません。サインイン中に自動で再起動することもありません。更新は自分でインストールしてください。未適用のまま放置するとセキュリティ上の危険があります。Windows Home ではこの設定が無視される場合があります。</value></data>
   <data name="ManualUpdatesDisabledMode" xml:space="preserve"><value>Windows Update が無効モードのため、このスイッチは機能しません。先にこのページ上部で別のモードを適用してください。何も変更されていません。</value></data>
+  <data name="EvidenceMeasured" xml:space="preserve"><value>測定済み</value></data>
+  <data name="EvidenceMeasuredHint" xml:space="preserve"><value>この効果は TweakHub プロジェクト自身が測定しました。</value></data>
+  <data name="EvidenceDocumented" xml:space="preserve"><value>文書あり</value></data>
+  <data name="EvidenceDocumentedHint" xml:space="preserve"><value>確認済みの情報源（詳細にリンクがあります）が、この設定とその動作を説明しています。PC の高速化を約束するものではありません。</value></data>
+  <data name="EvidenceAnecdotal" xml:space="preserve"><value>未確認</value></data>
+  <data name="EvidenceAnecdotalHint" xml:space="preserve"><value>効果を裏付ける信頼できる情報源はなく、ユーザーの報告だけです。推奨セットには含まれません。</value></data>
+  <data name="CostFree" xml:space="preserve"><value>代償なし</value></data>
+  <data name="CostFreeHint" xml:space="preserve"><value>通常気付くような機能は失われません。</value></data>
+  <data name="CostSmall" xml:space="preserve"><value>代償は小</value></data>
+  <data name="CostSmallHint" xml:space="preserve"><value>小さな機能やわずかなリソースを失います。</value></data>
+  <data name="CostHigh" xml:space="preserve"><value>代償は大</value></data>
+  <data name="CostHighHint" xml:space="preserve"><value>重要な機能や保護を失うか、消費電力が目に見えて増えます。推奨セットには含まれません。</value></data>
 </root>

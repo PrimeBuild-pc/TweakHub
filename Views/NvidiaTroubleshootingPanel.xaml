@@ -51,6 +51,27 @@
                             <TextBlock Text="{Binding Description}" Style="{StaticResource DescriptionTextStyle}" Margin="0,4,0,0"/>
                             <TextBlock Text="{Binding TradeOff}" Style="{StaticResource DescriptionTextStyle}" Margin="0,4,0,0"/>
                             <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                <TextBlock Style="{StaticResource DescriptionTextStyle}">
+                                    <Run Text="{Binding EvidenceText, Mode=OneWay}" ToolTip="{Binding EvidenceHint}"/><Run Text="  ·&#x00A0;"/><Run
+                                        Text="{Binding CostText, Mode=OneWay}" ToolTip="{Binding CostHint}"/>
+                                </TextBlock>
+                                <TextBlock FontSize="12" Margin="12,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding DocumentationUri}" Value="{x:Null}">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                    <Hyperlink NavigateUri="{Binding DocumentationUri}" RequestNavigate="Documentation_RequestNavigate"
+                                               Foreground="{DynamicResource FluentAccentTextBrush}">
+                                        <Run Text="{loc:Loc Tweaks:DetailDocumentation}"/>
+                                    </Hyperlink>
+                                </TextBlock>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
                                 <TextBlock Text="&#xE823;" FontFamily="{StaticResource FluentIconFont}" FontSize="12" VerticalAlignment="Center"
                                            Margin="0,0,6,0" Foreground="{DynamicResource IconSecondaryBrush}"/>
                                 <TextBlock Text="{Binding RestartRequirement}" Style="{StaticResource DescriptionTextStyle}"/>

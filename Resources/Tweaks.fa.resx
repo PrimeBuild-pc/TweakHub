@@ -409,7 +409,7 @@ TweakHub مقدار اصلی ثبت‌شده را بازیابی می‌کند.<
     <value>اعمال همه توییک‌های پیشنهادی</value>
   </data>
   <data name="ApplyAllRecommendedMessage" xml:space="preserve">
-    <value>این کار مجموعه عملکرد و حداکثر حریم خصوصی را همراه با حالت Security در Windows Update اعمال می‌کند. شامل سیاست‌های حریم خصوصی پراثری است که می‌توانند قابلیت‌های Windows یا یکپارچه‌سازی دستگاه‌ها را غیرفعال کنند. SysMain،‏ Prefetch و بهینه‌سازی‌های تمام‌صفحه بدون تغییر می‌مانند، چون غیرفعال کردنشان می‌تواند عملکرد را کم کند؛ پیش‌تنظیم شبکه کم‌تأخیر به انتخاب خودتان است.
+    <value>این کار تنظیم‌هایی را که منبع بررسی‌شده و هزینه کم یا صفر دارند، همراه با حالت Security در Windows Update اعمال می‌کند. برخی سیاست‌های حریم خصوصی قابلیت‌هایی از Windows مانند Copilot و Recall را خاموش می‌کنند. تصمیم درباره بقیه تنظیم‌ها با شماست.
 
 پیش از اعمال تغییرات، یک نسخه پشتیبان به‌صورت خودکار ساخته می‌شود.</value>
   </data>
@@ -965,7 +965,7 @@ TweakHub مقدار اصلی ثبت‌شده را بازیابی می‌کند.<
   <data name="DetailHibernation" xml:space="preserve"><value>لپ‌تاپ دیگر نمی‌تواند پیش از تمام شدن باتری، نشست را روی دیسک ذخیره کند. اگر برای ادامه کارتان به آن تکیه می‌کنید، hibernation را در دسترس نگه دارید.</value></data>
   <data name="DetailRestartWindows" xml:space="preserve"><value>برای تکمیل بررسی، Windows را دوباره راه‌اندازی کنید.</value></data>
   <data name="DetailNoRestart" xml:space="preserve"><value>راه‌اندازی مجدد لازم نیست.</value></data>
-  <data name="DetailMicrosoftDocumentation" xml:space="preserve"><value>مستندات Microsoft</value></data>
+  <data name="DetailDocumentation" xml:space="preserve"><value>مستندات</value></data>
   <data name="TweakOperationBusy" xml:space="preserve"><value>عملیات دیگری در حال انجام است. صبر کنید تمام شود و دوباره تلاش کنید.</value></data>
   <data name="TweakVerificationFailed" xml:space="preserve"><value>TweakHub نتوانست وضعیت درخواستی را تأیید کند. پیش از تلاش دوباره، تازه‌سازی و وضعیت فعلی را بررسی کنید.</value></data>
   <data name="RegistryChangedBeforeApply" xml:space="preserve"><value>مقدار رجیستری هنگام آماده‌سازی تغییر کرد. پیش از تلاش دوباره، پیش‌نمایش را تازه کنید.</value></data>
@@ -977,4 +977,16 @@ TweakHub مقدار اصلی ثبت‌شده را بازیابی می‌کند.<
   <data name="ManualUpdatesName" xml:space="preserve"><value>به‌روزرسانی دستی Windows</value></data>
   <data name="ManualUpdatesDescription" xml:space="preserve"><value>Windows در صورت وجود به‌روزرسانی به شما خبر می‌دهد و تا دکمه را نزنید آن را دانلود و نصب نمی‌کند و تا وقتی وارد حساب خود هستید خودبه‌خود راه‌اندازی مجدد نمی‌شود. خودتان آن‌ها را نصب کنید: به‌روزرسانیِ معطل‌مانده یک خطر امنیتی است. ممکن است Windows Home این تنظیم را نادیده بگیرد.</value></data>
   <data name="ManualUpdatesDisabledMode" xml:space="preserve"><value>Windows Update در حالت غیرفعال است، بنابراین این کلید نمی‌تواند کار کند. ابتدا از بالای همین صفحه حالت دیگری را اعمال کنید. چیزی تغییر نکرد.</value></data>
+  <data name="EvidenceMeasured" xml:space="preserve"><value>اندازه‌گیری‌شده</value></data>
+  <data name="EvidenceMeasuredHint" xml:space="preserve"><value>پروژه TweakHub خودش این اثر را اندازه‌گیری کرده است.</value></data>
+  <data name="EvidenceDocumented" xml:space="preserve"><value>مستند</value></data>
+  <data name="EvidenceDocumentedHint" xml:space="preserve"><value>منبعی که بررسی کرده‌ایم و پیوندش در جزئیات آمده، این تنظیم و کار آن را توضیح می‌دهد. این منبع وعده رایانه سریع‌تر نمی‌دهد.</value></data>
+  <data name="EvidenceAnecdotal" xml:space="preserve"><value>تأییدنشده</value></data>
+  <data name="EvidenceAnecdotalHint" xml:space="preserve"><value>هیچ منبع معتبری این اثر را تأیید نمی‌کند و فقط گزارش کاربران وجود دارد. هرگز جزو مجموعه پیشنهادی نیست.</value></data>
+  <data name="CostFree" xml:space="preserve"><value>بدون هزینه</value></data>
+  <data name="CostFreeHint" xml:space="preserve"><value>چیزی را که معمولاً متوجهش شوید از دست نمی‌دهید.</value></data>
+  <data name="CostSmall" xml:space="preserve"><value>هزینه کم</value></data>
+  <data name="CostSmallHint" xml:space="preserve"><value>یک قابلیت جزئی یا اندکی از منابع را از دست می‌دهید.</value></data>
+  <data name="CostHigh" xml:space="preserve"><value>هزینه زیاد</value></data>
+  <data name="CostHighHint" xml:space="preserve"><value>یک قابلیت یا محافظت مهم را از دست می‌دهید یا مصرف برق به‌طور محسوسی بیشتر می‌شود. هرگز جزو مجموعه پیشنهادی نیست.</value></data>
 </root>

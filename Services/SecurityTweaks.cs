@@ -35,7 +35,7 @@ internal static class SecurityTweaks
         static PerformanceTweak Tweak(string id, string text, string path, string name, string documentation) => new()
         {
             Id = id, Name = L.Get($"Tweaks:{text}Name"), Description = L.Get($"Tweaks:{text}Description"), TradeOff = L.Get($"Tweaks:{text}Lost"),
-            DocumentationUri = new(documentation), Type = TweakType.Registry, RegistryPath = path, RegistryKey = name, EnabledValue = 0,
+            DocumentationUri = new(documentation), Evidence = TweakEvidence.Documented, Cost = TweakCost.High, Type = TweakType.Registry, RegistryPath = path, RegistryKey = name, EnabledValue = 0,
             RiskLevel = 5, LowersSecurity = true, RequiresRestart = true
         };
         const string codeIntegrity = "https://learn.microsoft.com/en-us/windows/security/hardware-security/enable-virtualization-based-protection-of-code-integrity";

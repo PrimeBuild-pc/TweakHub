@@ -18,14 +18,17 @@ internal static class TroubleshootingFixes
 
     internal static IReadOnlyList<PerformanceTweak> Create() =>
     [
-        Fix("troubleshoot_mpo", "Mpo", Dwm, "OverlayTestMode", 5),
-        Fix("troubleshoot_overlays", "Overlays", GraphicsDrivers, "DisableOverlays", 1),
-        Fix("troubleshoot_overlay_min_fps", "OverlayFps", Dwm, "OverlayMinFPS", 0),
-        Fix("troubleshoot_tdr_delay", "Tdr", GraphicsDrivers, "TdrDelay", 10),
-        Fix(HagsOffId, "Hags", GraphicsDrivers, HwSchMode, 1)
+        Fix("troubleshoot_mpo", "Mpo", Dwm, "OverlayTestMode", 5, TweakCost.Small),
+        Fix("troubleshoot_overlays", "Overlays", GraphicsDrivers, "DisableOverlays", 1, TweakCost.Small),
+        Fix("troubleshoot_overlay_min_fps", "OverlayFps", Dwm, "OverlayMinFPS", 0, TweakCost.Small,
+            "https://learn.microsoft.com/en-us/windows/win32/dwm/registry-values"),
+        Fix("troubleshoot_tdr_delay", "Tdr", GraphicsDrivers, "TdrDelay", 10, TweakCost.Small,
+            "https://learn.microsoft.com/en-us/windows-hardware/drivers/display/tdr-registry-keys"),
+        Fix(HagsOffId, "Hags", GraphicsDrivers, HwSchMode, 1, TweakCost.High)
     ];
 
-    private static PerformanceTweak Fix(string id, string key, string path, string valueName, int value) => new()
+    private static PerformanceTweak Fix(string id, string key, string path, string valueName, int value,
+        TweakCost cost, string? documentation = null) => new()
     {
         Id = id,
         Name = L.Get($"Devices:Troubleshooting{key}Name"),
@@ -36,6 +39,9 @@ internal static class TroubleshootingFixes
         RegistryKey = valueName,
         EnabledValue = value,
         RiskLevel = 3,
+        Evidence = documentation is null ? TweakEvidence.Anecdotal : TweakEvidence.Documented,
+        Cost = cost,
+        DocumentationUri = documentation is null ? null : new(documentation),
         RequiresRestart = true
     };
 

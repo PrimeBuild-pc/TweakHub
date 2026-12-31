@@ -32,6 +32,20 @@ public partial class NvidiaTroubleshootingPanel : UserControl
         }
     }
 
+    private async void Documentation_RequestNavigate(object sender, System.Windows.Navigation.RequestNavigateEventArgs e)
+    {
+        e.Handled = true;
+        try
+        {
+            using var _ = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(e.Uri.AbsoluteUri) { UseShellExecute = true });
+        }
+        catch (System.ComponentModel.Win32Exception)
+        {
+            await AppDialog.ShowErrorAsync(Window.GetWindow(this), Localization.L.Get("Tweaks:DetailDocumentation"),
+                Localization.L.Format("Repair:LinkError", e.Uri.AbsoluteUri));
+        }
+    }
+
     private async void Fix_Toggled(object sender, RoutedEventArgs e)
     {
         if (sender is not ToggleSwitch toggle || toggle.Tag is not PerformanceTweak fix
