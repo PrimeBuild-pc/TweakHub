@@ -299,6 +299,7 @@ public sealed class ShortcutService
 
             // Upscaling and frame generation
             new ExternalTool { Name = "DLSS Swapper", Description = L.Get("Tools:DescriptionManageDLSSVersionsInSupportedGames"), Category = "Upscaling & Frame Generation", WingetId = "beeradmoore.dlss-swapper" },
+            new ExternalTool { Name = "ANR", Description = L.Get("Tools:DescriptionANR"), Category = "Upscaling & Frame Generation", DownloadUrl = "https://github.com/apex-compute/ANR" },
             new ExternalTool { Name = "AMDNR", Description = L.Get("Tools:DescriptionAMDNR"), Category = "Upscaling & Frame Generation", DownloadUrl = "https://github.com/3zwr1/AMD-NR---OptiScaler/releases/latest" },
             new ExternalTool { Name = "OptiScaler", Description = L.Get("Tools:DescriptionUpscalerInjectionAndCompatibilityLayerForSupported"), Category = "Upscaling & Frame Generation", DownloadUrl = "https://github.com/optiscaler/OptiScaler" },
             new ExternalTool { Name = "OptiScaler Client", Description = L.Get("Tools:DescriptionUpscalerInjectionAndCompatibilityLayerForSupported"), Category = "Upscaling & Frame Generation", DownloadUrl = "https://github.com/Agustinm28/Optiscaler-Client" },

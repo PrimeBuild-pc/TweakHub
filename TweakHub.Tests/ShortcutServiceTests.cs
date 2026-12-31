@@ -316,6 +316,7 @@ public class ShortcutServiceTests
     [TestCase("CCBoot", "https://www.ccboot.com/download.htm", "Deployment & PXE")]
     [TestCase("Microsoft Intune", "https://intune.microsoft.com/", "Endpoint Management")]
     [TestCase("WinDbg", "", "Backup & Diagnostics", "Microsoft.WinDbg")]
+    [TestCase("ANR", "https://github.com/apex-compute/ANR", "Upscaling & Frame Generation")]
     [TestCase("Magpie", "", "Upscaling & Frame Generation", "Blinue.Magpie")]
     [TestCase("Lossless Scaling", "https://store.steampowered.com/app/993090/Lossless_Scaling/", "Upscaling & Frame Generation")]
     [TestCase("RenoDX", "https://github.com/clshortfuse/renodx", "Upscaling & Frame Generation")]

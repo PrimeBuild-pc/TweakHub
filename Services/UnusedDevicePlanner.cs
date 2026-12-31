@@ -88,7 +88,7 @@ public static class UnusedDevicePlanner
                     : nic?.Cellular == true ? (PlanDecision.Review, "Devices:CautionWireless")
                     : gaming ? (PlanDecision.Recommended, nic?.Wireless == true ? "Devices:CautionWireless" : "Devices:CautionCable")
                     : (PlanDecision.Review, null);
-            case "Devices:UnusedGpuAudio" or "Devices:UnusedOnboardAudio":
+            case "Devices:UnusedGpuAudio" or "Devices:UnusedAmdStreamingAudio" or "Devices:UnusedOnboardAudio":
                 return (gaming ? PlanDecision.Recommended : PlanDecision.Review, null);
             case "Devices:UnusedAlways" or "Devices:UnusedVpn":
                 return (PlanDecision.Recommended, null);

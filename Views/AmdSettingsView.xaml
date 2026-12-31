@@ -15,6 +15,17 @@
             <views:DriverSettingsCards x:Name="Cards"/>
             <Border Style="{StaticResource CardStyle}">
                 <StackPanel>
+                    <TextBlock Text="{loc:Loc Devices:AmdQuietTitle}" Style="{StaticResource SectionTitleStyle}"/>
+                    <TextBlock Text="{loc:Loc Devices:AmdQuietDescription}" Style="{StaticResource DescriptionTextStyle}"/>
+                    <WrapPanel Margin="0,8,0,0">
+                        <Button x:Name="QuietButton" Click="Quiet_Click" Content="{loc:Loc Devices:AmdQuietApply}" Style="{StaticResource ModernButtonStyle}" Margin="0,0,8,4"/>
+                        <Button x:Name="QuietRestoreButton" Click="QuietRestore_Click" Content="{loc:Loc Devices:RestoreOriginal}" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,0,4"/>
+                    </WrapPanel>
+                    <TextBlock x:Name="QuietStatus" TextWrapping="Wrap" Margin="0,8,0,0" Visibility="Collapsed"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel>
                     <TextBlock Text="{loc:Loc Devices:AmdSoftwareTitle}" Style="{StaticResource SectionTitleStyle}"/>
                     <TextBlock Text="{loc:Loc Devices:AmdSoftwareDescription}" Style="{StaticResource DescriptionTextStyle}"/>
                     <WrapPanel Margin="0,8,0,0">

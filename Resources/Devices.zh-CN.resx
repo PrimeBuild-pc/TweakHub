@@ -1451,4 +1451,14 @@ SHA-256：{3}
   <data name="AmdOpenSlimmer" xml:space="preserve">
     <value>“外部工具”中的 Radeon Software Slimmer</value>
   </data>
+  <data name="RuleAmdStreamingAudio" xml:space="preserve"><value>AMD Software 的虚拟音频设备，供 AMD Noise Suppression 和直播使用。</value></data>
+  <data name="RuleAmdStreamingAudioBreaks" xml:space="preserve"><value>AMD Noise Suppression，以及 AMD Link 的声音或经由它的录音。</value></data>
+  <data name="UnusedAmdStreamingAudio" xml:space="preserve"><value>AMD Software 的虚拟音频设备，不是默认的播放或录音设备。如使用 AMD Noise Suppression，请保留。</value></data>
+  <data name="AmdQuietTitle" xml:space="preserve"><value>AMD Software 附加功能</value></data>
+  <data name="AmdQuietDescription" xml:space="preserve"><value>关闭 Adrenalin 的叠加层、内置浏览器、托盘菜单、广告、通知、教程、动画、热键和问题检测，将更新改为手动，并在下次检查更新前隐藏 AMD Privacy View 推荐。</value></data>
+  <data name="AmdQuietApply" xml:space="preserve"><value>全部关闭</value></data>
+  <data name="AmdQuietConfirm" xml:space="preserve"><value>要关闭这些 AMD Software 附加功能和自动更新吗？会先关闭 AMD Software。</value></data>
+  <data name="AmdQuietRestoreConfirm" xml:space="preserve"><value>要恢复 TweakHub 更改之前的设置吗？会先关闭 AMD Software。</value></data>
+  <data name="AmdQuietDone" xml:space="preserve"><value>完成。需要时请重新打开 AMD Software：Super Resolution 和 Fluid Motion Frames 仅在其运行时可用。</value></data>
+  <data name="AmdQuietRestored" xml:space="preserve"><value>已恢复之前的设置。</value></data>
 </root>
