@@ -58,7 +58,7 @@
   <data name="NvidiaPreRenderedName" xml:space="preserve"><value>Előre renderelt képkockák maximális száma</value></data>
   <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>A processzor csak egy képkockát készít elő előre, így kisebb a beviteli késés, ha a videokártya a korlát. A DirectX 12 és Vulkan játékok maguk döntenek. Ára: csökkenhet a képkockaszám, vagy kevésbé lehet egyenletes.</value></data>
   <data name="NvidiaTextureQualityName" xml:space="preserve"><value>Textúraszűrés - minőség</value></data>
-  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>A leggyorsabb textúraszűrést használja. A nyereség kicsi, és csak akkor számít, ha a videokártya a korlát. Ára: a ferdén látott textúrák vibrálhatnak vagy kevésbé élesek.</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>A Minőség, az illesztőprogram saját értéke, a legtöbb játékhoz megfelel. A Nagy teljesítmény a leggyorsabb szűrést használja: a nyereség kicsi, és csak akkor számít, ha a videokártya a korlát, a ferdén látott textúrák pedig vibrálhatnak vagy kevésbé élesek lehetnek.</value></data>
   <data name="NvidiaPower0" xml:space="preserve"><value>Adaptív</value></data>
   <data name="NvidiaPower1" xml:space="preserve"><value>Maximális teljesítmény előnyben részesítése</value></data>
   <data name="NvidiaPower2" xml:space="preserve"><value>Illesztőprogram által vezérelt</value></data>
@@ -1275,11 +1275,11 @@ Az eltávolítás a TweakHubból nem vonható vissza. Az eltávolított eszköz 
   <data name="NvidiaGameFiltersName" xml:space="preserve"><value>Játékszűrők és fotómód (Ansel)</value></data>
   <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>Kikapcsolja az NVIDIA Anselt, a fotómód és a játékszűrők mögötti funkciót. Ára: kikapcsolva egyik sem működik.</value></data>
   <data name="NvidiaDlssPresetName" xml:space="preserve"><value>DLSS modell-előbeállítás</value></data>
-  <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>A DLSS-t használó játékok az itt választott modell-előbeállítást használják. Nincs hatása, ha a játék DLSS-verziója nem tartalmazza. Az NVIDIA szerint a legújabb modellek az RTX 20 és 30 kártyákon több teljesítménybe kerülnek, ezeknek a K előbeállítás jobb lehet. A legújabb előbeállítás úgy működik, mint az NVIDIA App „Ajánlott” lehetősége: K Minőség és Kiegyensúlyozott, M Teljesítmény, L Ultra teljesítmény módban.</value></data>
+  <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>A DLSS-t használó játékok az itt választott modell-előbeállítást használják. Nincs hatása, ha a játék DLSS-verziója nem tartalmazza. Az NVIDIA szerint a legújabb modellek az RTX 20 és 30 kártyákon több teljesítménybe kerülnek, ezeknek a K előbeállítás jobb lehet. A legújabb előbeállítás úgy működik, mint az NVIDIA App „Ajánlott” lehetősége: K Minőség és Kiegyensúlyozott, M Teljesítmény, L Ultra teljesítmény módban. Csalás elleni védelmet használó játékoknál (például Call of Duty online) jobb mellőzni: néhány játékos kitiltásról számolt be, bár ez nem bizonyított.</value></data>
   <data name="NvidiaDlssModeName" xml:space="preserve"><value>DLSS Super Resolution mód</value></data>
-  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>A DLSS-es játékok a játékban beállított helyett az itt választott minőségi szinten renderelnek, ha a játék engedi. A Minőség élesebb a Teljesítménynél, de kevesebb képkockát ad.</value></data>
+  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>A DLSS-es játékok a játékban beállított helyett az itt választott minőségi szinten renderelnek, ha a játék engedi. A Minőség élesebb a Teljesítménynél, de kevesebb képkockát ad. Csalás elleni védelmet használó játékoknál (például Call of Duty online) jobb mellőzni: néhány játékos kitiltásról számolt be, bár ez nem bizonyított.</value></data>
   <data name="NvidiaRayPresetName" xml:space="preserve"><value>DLSS Ray Reconstruction előbeállítás</value></data>
-  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>A DLSS Ray Reconstructiont használó játékok az illesztőprogram legújabb modelljét futtatják. Az újabb modell képkockákba kerülhet vagy megváltoztathatja a képet.</value></data>
+  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>A DLSS Ray Reconstructiont használó játékok az illesztőprogram legújabb modelljét futtatják. Az újabb modell képkockákba kerülhet vagy megváltoztathatja a képet. Csalás elleni védelmet használó játékoknál (például Call of Duty online) jobb mellőzni: néhány játékos kitiltásról számolt be, bár ez nem bizonyított.</value></data>
   <data name="NvidiaFrameLimitName" xml:space="preserve"><value>Legnagyobb képkockasebesség</value></data>
   <data name="NvidiaFrameLimitExplain" xml:space="preserve"><value>Minden játékot kissé a képernyő frissítése alatt korlátoz, így a G-SYNC aktív marad, kevesebb a hő és a zaj. Ára: egy játék sem lépi túl, pedig G-SYNC nélkül a több képkocka gyorsabban reagálna.</value></data>
   <data name="NvidiaVsyncName" xml:space="preserve"><value>Függőleges szinkron</value></data>
@@ -1296,6 +1296,12 @@ Az eltávolítás a TweakHubból nem vonható vissza. Az eltávolított eszköz 
   <data name="NvidiaDlssMode2" xml:space="preserve"><value>Minőség</value></data>
   <data name="NvidiaDlssMode5" xml:space="preserve"><value>Ultra teljesítmény</value></data>
   <data name="NvidiaDlssMode6" xml:space="preserve"><value>Egyéni</value></data>
+  <data name="NvidiaGsyncName" xml:space="preserve"><value>G-SYNC (változó frissítési frekvencia)</value></data>
+  <data name="NvidiaGsyncExplain" xml:space="preserve"><value>A kijelző követi a játék képkockasebességét, így nem törik a kép. A teljes képernyő, az illesztőprogram saját értéke, a teljes képernyős játékokra vonatkozik; az ablakos mód az ablakban futókat is bevonja, de egyes programok villoghatnak. G-SYNC vagy G-SYNC Compatible kijelző kell, a kijelző saját menüjében is bekapcsolt G-SYNC vagy FreeSync funkcióval.</value></data>
+  <data name="NvidiaGsyncFullscreen" xml:space="preserve"><value>Teljes képernyő</value></data>
+  <data name="NvidiaGsyncWindowed" xml:space="preserve"><value>Teljes képernyő és ablakos</value></data>
+  <data name="NvidiaFramePresetName" xml:space="preserve"><value>DLSS Frame Generation modell</value></data>
+  <data name="NvidiaFramePresetExplain" xml:space="preserve"><value>A DLSS Frame Generationt használó játékok a saját modelljük helyett az illesztőprogram legújabb modelljét futtatják. RTX 40 vagy újabb kártya kell hozzá, és egy újabb modell megváltoztathatja a képet. Csalás elleni védelmet használó játékoknál (például Call of Duty online) jobb mellőzni: néhány játékos kitiltásról számolt be, bár ez nem bizonyított.</value></data>
   <data name="CheckPowerPlan" xml:space="preserve"><value>Nagy teljesítményű energiaséma</value></data>
   <data name="CheckPowerPlanExplain" xml:space="preserve"><value>Nagy teljesítményű vagy Maximális teljesítményű séma aktív. A TweakHub alapesetben a Kiegyensúlyozott sémát ajánlja, mert nem tud minden processzort megítélni; ez nem feltétlenül hiba. A sémát itt módosíthatja: „Energiaséma”.</value></data>
   <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>A Virtuálisgép-platform be van kapcsolva</value></data>

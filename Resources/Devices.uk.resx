@@ -58,7 +58,7 @@
   <data name="NvidiaPreRenderedName" xml:space="preserve"><value>Максимальна кількість заздалегідь підготовлених кадрів</value></data>
   <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>Процесор готує лише один кадр наперед, щоб зменшити затримку введення, коли все впирається у відеокарту. Ігри DirectX 12 і Vulkan вирішують самі. Ціна: частота кадрів може знизитися або стати менш рівною.</value></data>
   <data name="NvidiaTextureQualityName" xml:space="preserve"><value>Фільтрація текстур — якість</value></data>
-  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>Використовує найшвидшу фільтрацію текстур. Виграш невеликий і помітний лише тоді, коли все впирається у відеокарту. Ціна: текстури під кутом можуть мерехтіти або виглядати менш чіткими.</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>«Якість», значення самого драйвера, підходить більшості ігор. «Висока продуктивність» вмикає найшвидшу фільтрацію: виграш невеликий і помітний лише коли все впирається у відеокарту, а текстури під кутом можуть мерехтіти або виглядати менш чіткими.</value></data>
   <data name="NvidiaPower0" xml:space="preserve"><value>Адаптивний</value></data>
   <data name="NvidiaPower1" xml:space="preserve"><value>Бажана максимальна продуктивність</value></data>
   <data name="NvidiaPower2" xml:space="preserve"><value>Під керуванням драйвера</value></data>
@@ -1275,11 +1275,11 @@ SHA-256: {3}
   <data name="NvidiaGameFiltersName" xml:space="preserve"><value>Ігрові фільтри та фоторежим (Ansel)</value></data>
   <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>Вимикає NVIDIA Ansel — функцію драйвера, на якій працюють фоторежим та ігрові фільтри. Ціна: доки її вимкнено, вони не працюють.</value></data>
   <data name="NvidiaDlssPresetName" xml:space="preserve"><value>Пресет моделі DLSS</value></data>
-  <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>Ігри з DLSS використовують вибраний тут пресет моделі. Не діє, якщо у версії DLSS гри його немає. NVIDIA зазначає, що найновіші моделі сильніше навантажують карти RTX 20 і 30, для них може підійти пресет K. Найновіший пресет працює як «Рекомендований» у NVIDIA App: K у режимах «Якість» і «Баланс», M у режимі «Продуктивність», L у режимі «Ультрапродуктивність».</value></data>
+  <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>Ігри з DLSS використовують вибраний тут пресет моделі. Не діє, якщо у версії DLSS гри його немає. NVIDIA зазначає, що найновіші моделі сильніше навантажують карти RTX 20 і 30, для них може підійти пресет K. Найновіший пресет працює як «Рекомендований» у NVIDIA App: K у режимах «Якість» і «Баланс», M у режимі «Продуктивність», L у режимі «Ультрапродуктивність». В іграх з античитом (наприклад, Call of Duty online) краще це не використовувати: деякі гравці повідомляли про бани, хоча це не доведено.</value></data>
   <data name="NvidiaDlssModeName" xml:space="preserve"><value>Режим DLSS Super Resolution</value></data>
-  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>Ігри з DLSS рендеряться з вибраним тут рівнем якості замість заданого в грі, якщо гра це дозволяє. «Якість» чіткіша за «Продуктивність», але дає менше кадрів.</value></data>
+  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>Ігри з DLSS рендеряться з вибраним тут рівнем якості замість заданого в грі, якщо гра це дозволяє. «Якість» чіткіша за «Продуктивність», але дає менше кадрів. В іграх з античитом (наприклад, Call of Duty online) краще це не використовувати: деякі гравці повідомляли про бани, хоча це не доведено.</value></data>
   <data name="NvidiaRayPresetName" xml:space="preserve"><value>Пресет DLSS Ray Reconstruction</value></data>
-  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>Ігри з DLSS Ray Reconstruction використовують найновішу модель, яку пропонує драйвер. Новіша модель може коштувати кадрів або змінити зображення.</value></data>
+  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>Ігри з DLSS Ray Reconstruction використовують найновішу модель, яку пропонує драйвер. Новіша модель може коштувати кадрів або змінити зображення. В іграх з античитом (наприклад, Call of Duty online) краще це не використовувати: деякі гравці повідомляли про бани, хоча це не доведено.</value></data>
   <data name="NvidiaFrameLimitName" xml:space="preserve"><value>Максимальна частота кадрів</value></data>
   <data name="NvidiaFrameLimitExplain" xml:space="preserve"><value>Обмежує кожну гру трохи нижче частоти екрана: G-SYNC лишається активним, менше нагрівання й шуму. Ціна: вище ліміту не буде, а без G-SYNC більше кадрів реагували б швидше.</value></data>
   <data name="NvidiaVsyncName" xml:space="preserve"><value>Вертикальна синхронізація</value></data>
@@ -1296,6 +1296,12 @@ SHA-256: {3}
   <data name="NvidiaDlssMode2" xml:space="preserve"><value>Якість</value></data>
   <data name="NvidiaDlssMode5" xml:space="preserve"><value>Ультрапродуктивність</value></data>
   <data name="NvidiaDlssMode6" xml:space="preserve"><value>Власний</value></data>
+  <data name="NvidiaGsyncName" xml:space="preserve"><value>G-SYNC (змінна частота оновлення)</value></data>
+  <data name="NvidiaGsyncExplain" xml:space="preserve"><value>Екран підлаштовується під частоту кадрів гри, тож розривів зображення немає. Повноекранний режим, значення самого драйвера, діє в повноекранних іграх; віконний додає ігри у вікні, але деякі програми тоді можуть мерехтіти. Потрібен монітор G-SYNC або G-SYNC Compatible, причому G-SYNC чи FreeSync має бути ввімкнений і в меню самого монітора.</value></data>
+  <data name="NvidiaGsyncFullscreen" xml:space="preserve"><value>Повноекранний режим</value></data>
+  <data name="NvidiaGsyncWindowed" xml:space="preserve"><value>Повноекранний і віконний режими</value></data>
+  <data name="NvidiaFramePresetName" xml:space="preserve"><value>Модель DLSS Frame Generation</value></data>
+  <data name="NvidiaFramePresetExplain" xml:space="preserve"><value>Ігри з DLSS Frame Generation використовують найновішу модель із драйвера замість власної. Потрібна відеокарта RTX 40 або новіша, і новіша модель може змінити картинку. В іграх з античитом (наприклад, Call of Duty online) краще це не використовувати: деякі гравці повідомляли про бани, хоча це не доведено.</value></data>
   <data name="CheckPowerPlan" xml:space="preserve"><value>Схема високої продуктивності</value></data>
   <data name="CheckPowerPlanExplain" xml:space="preserve"><value>Активна схема «Висока продуктивність» або «Максимальна продуктивність». TweakHub типово радить «Збалансовану», бо не може оцінити кожен процесор; це не обов’язково помилка. Схему можна змінити в розділі «Схема живлення».</value></data>
   <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>Платформу віртуальної машини увімкнено</value></data>

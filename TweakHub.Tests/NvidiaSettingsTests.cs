@@ -157,22 +157,39 @@ public class NvidiaSettingsTests
         Assert.That(setting.Alternative, Is.EqualTo(older ? NvidiaSettingsService.DlssPresetLatest : 11u));
     }
 
-    [Test]
-    public void TheRayReconstructionPresetIsAppliedWithItsOwnOverride()
+    [TestCase(NvidiaSettingsService.RayPreset, NvidiaSettingsService.RayOverride)]
+    [TestCase(NvidiaSettingsService.FramePreset, NvidiaSettingsService.FrameOverride)]
+    public void APresetIsAppliedWithItsOwnOverride(uint preset, uint overrideOn)
     {
-        const uint preset = NvidiaSettingsService.RayPreset;
         Assert.That(_service.Apply([preset]), Is.Null);
         Assert.That(_driver.User, Is.EquivalentTo(new Dictionary<uint, uint>
-            { [preset] = NvidiaSettingsService.DlssPresetLatest, [NvidiaSettingsService.RayOverride] = 1 }));
+            { [preset] = NvidiaSettingsService.DlssPresetLatest, [overrideOn] = 1 }));
         Assert.That(_service.Restore([preset]), Is.Null);
         Assert.That(_driver.User, Is.Empty);
     }
 
+    [Test]
+    public void TheGsyncModeIsWrittenToBothItsSettings()
+    {
+        const uint mode = NvidiaSettingsService.GsyncMode, request = NvidiaSettingsService.GsyncRequest;
+        _driver.User[mode] = 1;
+        _driver.User[request] = 0;
+        Assert.That(State(mode).CanApply, Is.True, "Both have to agree");
+        Assert.That(_service.Apply([mode]), Is.Null);
+        Assert.That((_driver.User[mode], _driver.User[request]), Is.EqualTo((1u, 1u)));
+        Assert.That(_service.ApplyAlternative(mode), Is.Null);
+        Assert.That((_driver.User[mode], _driver.User[request]), Is.EqualTo((2u, 2u)));
+        Assert.That(State(mode).CanUseAlternative, Is.False);
+        Assert.That(_service.Restore([mode]), Is.Null);
+        Assert.That((_driver.User[mode], _driver.User[request]), Is.EqualTo((1u, 0u)), "Each gets its own value back");
+    }
+
+    [TestCase(NvidiaSettingsService.TextureQuality, 0u, 0x14u)]
     [TestCase(NvidiaSettingsService.DlssMode, 2u, 0u)]
     [TestCase(NvidiaSettingsService.FrameRateLimit, 141u, 60u)]
     [TestCase(NvidiaSettingsService.VSync, NvidiaSettingsService.VSyncOff, NvidiaSettingsService.VSyncOn)]
     [TestCase(NvidiaSettingsService.ThreadedOptimization, 1u, 2u)]
-    [TestCase(NvidiaSettingsService.ResizableBar, 1u, 0u)]
+    [TestCase(NvidiaSettingsService.ResizableBar, 0u, 1u)]
     public void ASingleValueSettingWritesOnlyItselfAndIsRestored(uint id, uint target, uint alternative)
     {
         Assert.That(_service.Apply([id]), Is.Null);

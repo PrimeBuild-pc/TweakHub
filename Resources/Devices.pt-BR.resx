@@ -58,7 +58,7 @@
   <data name="NvidiaPreRenderedName" xml:space="preserve"><value>Máximo de quadros pré-renderizados</value></data>
   <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>O processador prepara apenas um quadro por vez à frente, para menos atraso nos comandos quando o limite é a placa de vídeo. Jogos DirectX 12 e Vulkan decidem sozinhos. Custo: pode reduzir a taxa de quadros ou torná-la menos regular.</value></data>
   <data name="NvidiaTextureQualityName" xml:space="preserve"><value>Filtragem de textura - Qualidade</value></data>
-  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>Usa a filtragem de textura mais rápida. O ganho é pequeno e só conta quando o limite é a placa de vídeo. Custo: texturas vistas em ângulo podem tremeluzir ou parecer menos nítidas.</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>Qualidade, o valor do próprio driver, serve para a maioria dos jogos. Alto desempenho usa a filtragem mais rápida: o ganho é pequeno e só conta quando o limite é a placa de vídeo, e texturas vistas em ângulo podem tremeluzir ou parecer menos nítidas.</value></data>
   <data name="NvidiaPower0" xml:space="preserve"><value>Adaptável</value></data>
   <data name="NvidiaPower1" xml:space="preserve"><value>Preferir desempenho máximo</value></data>
   <data name="NvidiaPower2" xml:space="preserve"><value>Controlado pelo driver</value></data>
@@ -1275,11 +1275,11 @@ A remoção não pode ser desfeita pelo TweakHub. Um dispositivo removido só vo
   <data name="NvidiaGameFiltersName" xml:space="preserve"><value>Filtros de jogo e modo foto (Ansel)</value></data>
   <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>Desativa o NVIDIA Ansel, o recurso do driver usado pelo modo foto e pelos filtros de jogo. Custo: nenhum dos dois funciona enquanto estiver desativado.</value></data>
   <data name="NvidiaDlssPresetName" xml:space="preserve"><value>Predefinição do modelo DLSS</value></data>
-  <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>Faz os jogos com DLSS usarem a predefinição de modelo escolhida aqui. Sem efeito se a versão do DLSS do jogo não a tiver. A NVIDIA observa que os modelos mais novos custam mais desempenho nas RTX 20 e 30, que podem preferir a predefinição K. A predefinição mais recente funciona como "Recomendado" no NVIDIA App: K em Qualidade e Equilibrado, M em Desempenho, L em Ultradesempenho.</value></data>
+  <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>Faz os jogos com DLSS usarem a predefinição de modelo escolhida aqui. Sem efeito se a versão do DLSS do jogo não a tiver. A NVIDIA observa que os modelos mais novos custam mais desempenho nas RTX 20 e 30, que podem preferir a predefinição K. A predefinição mais recente funciona como "Recomendado" no NVIDIA App: K em Qualidade e Equilibrado, M em Desempenho, L em Ultradesempenho. Em jogos com anti-cheat (por exemplo, Call of Duty online) é melhor não usar: alguns jogadores relataram banimentos, embora isso não esteja comprovado.</value></data>
   <data name="NvidiaDlssModeName" xml:space="preserve"><value>Modo do DLSS Super Resolution</value></data>
-  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>Faz os jogos com DLSS renderizarem no nível de qualidade escolhido aqui em vez do definido no jogo, quando o jogo permite. Qualidade é mais nítida que Desempenho, mas gera menos quadros.</value></data>
+  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>Faz os jogos com DLSS renderizarem no nível de qualidade escolhido aqui em vez do definido no jogo, quando o jogo permite. Qualidade é mais nítida que Desempenho, mas gera menos quadros. Em jogos com anti-cheat (por exemplo, Call of Duty online) é melhor não usar: alguns jogadores relataram banimentos, embora isso não esteja comprovado.</value></data>
   <data name="NvidiaRayPresetName" xml:space="preserve"><value>Predefinição do DLSS Ray Reconstruction</value></data>
-  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>Jogos com DLSS Ray Reconstruction passam a usar o modelo mais recente oferecido pelo driver. Um modelo mais novo pode custar quadros ou mudar a aparência da imagem.</value></data>
+  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>Jogos com DLSS Ray Reconstruction passam a usar o modelo mais recente oferecido pelo driver. Um modelo mais novo pode custar quadros ou mudar a aparência da imagem. Em jogos com anti-cheat (por exemplo, Call of Duty online) é melhor não usar: alguns jogadores relataram banimentos, embora isso não esteja comprovado.</value></data>
   <data name="NvidiaFrameLimitName" xml:space="preserve"><value>Taxa máxima de quadros</value></data>
   <data name="NvidiaFrameLimitExplain" xml:space="preserve"><value>Limita cada jogo pouco abaixo da taxa da tela, mantendo o G-SYNC ativo e reduzindo calor e ruído. Custo: nenhum jogo passa do limite, e sem G-SYNC mais quadros responderiam antes.</value></data>
   <data name="NvidiaVsyncName" xml:space="preserve"><value>Sincronização vertical</value></data>
@@ -1296,6 +1296,12 @@ A remoção não pode ser desfeita pelo TweakHub. Um dispositivo removido só vo
   <data name="NvidiaDlssMode2" xml:space="preserve"><value>Qualidade</value></data>
   <data name="NvidiaDlssMode5" xml:space="preserve"><value>Ultradesempenho</value></data>
   <data name="NvidiaDlssMode6" xml:space="preserve"><value>Personalizado</value></data>
+  <data name="NvidiaGsyncName" xml:space="preserve"><value>G-SYNC (taxa de atualização variável)</value></data>
+  <data name="NvidiaGsyncExplain" xml:space="preserve"><value>A tela acompanha os quadros do jogo, o que evita o rasgo. Tela cheia, o valor do driver, vale para jogos em tela cheia; em janela inclui os jogos em janela, mas alguns programas podem piscar. Requer uma tela G-SYNC ou G-SYNC Compatible, com G-SYNC ou FreeSync ativado também no menu da própria tela.</value></data>
+  <data name="NvidiaGsyncFullscreen" xml:space="preserve"><value>Tela cheia</value></data>
+  <data name="NvidiaGsyncWindowed" xml:space="preserve"><value>Tela cheia e em janela</value></data>
+  <data name="NvidiaFramePresetName" xml:space="preserve"><value>Modelo do DLSS Frame Generation</value></data>
+  <data name="NvidiaFramePresetExplain" xml:space="preserve"><value>Jogos com DLSS Frame Generation passam a usar o modelo mais recente do driver no lugar do próprio. Requer uma placa RTX 40 ou mais nova, e um modelo mais novo pode mudar a aparência da imagem. Em jogos com anti-cheat (por exemplo, Call of Duty online) é melhor não usar: alguns jogadores relataram banimentos, embora isso não esteja comprovado.</value></data>
   <data name="CheckPowerPlan" xml:space="preserve"><value>Plano de energia de alto desempenho</value></data>
   <data name="CheckPowerPlanExplain" xml:space="preserve"><value>Um plano de Alto desempenho ou Desempenho máximo está ativo. O TweakHub recomenda por padrão o Equilibrado, porque não consegue avaliar cada processador; isso não está necessariamente errado. Você pode trocar o plano em “Plano de energia”.</value></data>
   <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>Plataforma de Máquina Virtual ativada</value></data>

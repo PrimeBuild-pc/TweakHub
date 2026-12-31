@@ -58,7 +58,7 @@
   <data name="NvidiaPreRenderedName" xml:space="preserve"><value>最大预渲染帧数</value></data>
   <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>处理器只提前准备一帧，在显卡成为瓶颈时减少输入延迟。DirectX 12 和 Vulkan 游戏自行决定。代价：帧率可能降低或变得不太稳定。</value></data>
   <data name="NvidiaTextureQualityName" xml:space="preserve"><value>纹理过滤 - 质量</value></data>
-  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>使用最快的纹理过滤。收益很小，仅在显卡成为瓶颈时有意义。代价：从斜角观看的纹理可能闪烁或不够清晰。</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>驱动默认的“质量”适合大多数游戏。“高性能”使用最快的过滤方式：提升很小，仅在显卡成为瓶颈时才有意义，斜向观察的纹理可能闪烁或不够清晰。</value></data>
   <data name="NvidiaPower0" xml:space="preserve"><value>自适应</value></data>
   <data name="NvidiaPower1" xml:space="preserve"><value>最高性能优先</value></data>
   <data name="NvidiaPower2" xml:space="preserve"><value>由驱动程序控制</value></data>
@@ -1273,11 +1273,11 @@ SHA-256：{3}
   <data name="NvidiaGameFiltersName" xml:space="preserve"><value>游戏滤镜和拍照模式（Ansel）</value></data>
   <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>关闭 NVIDIA Ansel，即拍照模式和游戏滤镜所依赖的驱动功能。代价：关闭期间两者均无法使用。</value></data>
   <data name="NvidiaDlssPresetName" xml:space="preserve"><value>DLSS 模型预设</value></data>
-  <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>让使用 DLSS 的游戏采用此处选择的模型预设。如果游戏的 DLSS 版本没有该预设，则无效果。NVIDIA 指出，最新模型在 RTX 20 和 30 系列显卡上性能开销更大，这些显卡可能更适合预设 K。最新预设的行为与 NVIDIA App 中的“推荐”相同：质量和平衡模式用 K，性能模式用 M，超级性能模式用 L。</value></data>
+  <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>让使用 DLSS 的游戏采用此处选择的模型预设。如果游戏的 DLSS 版本没有该预设，则无效果。NVIDIA 指出，最新模型在 RTX 20 和 30 系列显卡上性能开销更大，这些显卡可能更适合预设 K。最新预设的行为与 NVIDIA App 中的“推荐”相同：质量和平衡模式用 K，性能模式用 M，超级性能模式用 L。带反作弊的游戏（例如《使命召唤》联机）最好不要使用：有玩家反映被封号，但尚未得到证实。</value></data>
   <data name="NvidiaDlssModeName" xml:space="preserve"><value>DLSS 超分辨率模式</value></data>
-  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>在游戏允许时，让 DLSS 游戏按此处选择的质量级别渲染，而不是游戏内的设置。质量模式比性能模式清晰，但帧数更少。</value></data>
+  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>在游戏允许时，让 DLSS 游戏按此处选择的质量级别渲染，而不是游戏内的设置。质量模式比性能模式清晰，但帧数更少。带反作弊的游戏（例如《使命召唤》联机）最好不要使用：有玩家反映被封号，但尚未得到证实。</value></data>
   <data name="NvidiaRayPresetName" xml:space="preserve"><value>DLSS 光线重建预设</value></data>
-  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>让使用 DLSS 光线重建的游戏运行驱动提供的最新模型。新模型可能损失一些帧数或改变画面观感。</value></data>
+  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>让使用 DLSS 光线重建的游戏运行驱动提供的最新模型。新模型可能损失一些帧数或改变画面观感。带反作弊的游戏（例如《使命召唤》联机）最好不要使用：有玩家反映被封号，但尚未得到证实。</value></data>
   <data name="NvidiaFrameLimitName" xml:space="preserve"><value>最大帧速率</value></data>
   <data name="NvidiaFrameLimitExplain" xml:space="preserve"><value>将所有游戏限制在略低于屏幕刷新率，使 G-SYNC 保持生效并减少发热和噪音。代价：任何游戏都无法超过上限，没有 G-SYNC 时更高帧数响应更快。</value></data>
   <data name="NvidiaVsyncName" xml:space="preserve"><value>垂直同步</value></data>
@@ -1294,6 +1294,12 @@ SHA-256：{3}
   <data name="NvidiaDlssMode2" xml:space="preserve"><value>质量</value></data>
   <data name="NvidiaDlssMode5" xml:space="preserve"><value>超级性能</value></data>
   <data name="NvidiaDlssMode6" xml:space="preserve"><value>自定义</value></data>
+  <data name="NvidiaGsyncName" xml:space="preserve"><value>G-SYNC（可变刷新率）</value></data>
+  <data name="NvidiaGsyncExplain" xml:space="preserve"><value>让屏幕跟随游戏帧率，消除画面撕裂。驱动默认的“全屏”只作用于全屏游戏；加上窗口模式后窗口化游戏也生效，但部分程序可能闪烁。需要 G-SYNC 或 G-SYNC Compatible 显示器，并在显示器自身菜单中同时开启 G-SYNC 或 FreeSync。</value></data>
+  <data name="NvidiaGsyncFullscreen" xml:space="preserve"><value>全屏模式</value></data>
+  <data name="NvidiaGsyncWindowed" xml:space="preserve"><value>全屏和窗口模式</value></data>
+  <data name="NvidiaFramePresetName" xml:space="preserve"><value>DLSS 帧生成模型</value></data>
+  <data name="NvidiaFramePresetExplain" xml:space="preserve"><value>让使用 DLSS 帧生成的游戏改用驱动提供的最新模型，而不是游戏自带的模型。需要 RTX 40 或更新的显卡，较新的模型可能改变画面观感。带反作弊的游戏（例如《使命召唤》联机）最好不要使用：有玩家反映被封号，但尚未得到证实。</value></data>
   <data name="CheckPowerPlan" xml:space="preserve"><value>高性能电源计划</value></data>
   <data name="CheckPowerPlanExplain" xml:space="preserve"><value>当前启用的是“高性能”或“卓越性能”计划。TweakHub 默认建议使用“平衡”，因为它无法判断每一款处理器；这不一定是错误。可在“电源计划”中更改计划。</value></data>
   <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>虚拟机平台已开启</value></data>

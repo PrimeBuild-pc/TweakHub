@@ -58,7 +58,7 @@
   <data name="NvidiaPreRenderedName" xml:space="preserve"><value>Maksymalna liczba wstępnie renderowanych klatek</value></data>
   <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>Procesor przygotowuje tylko jedną klatkę naprzód, co zmniejsza opóźnienie sterowania, gdy ograniczeniem jest karta graficzna. Gry DirectX 12 i Vulkan decydują same. Koszt: liczba klatek może spaść lub być mniej równa.</value></data>
   <data name="NvidiaTextureQualityName" xml:space="preserve"><value>Filtrowanie tekstur - Jakość</value></data>
-  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>Używa najszybszego filtrowania tekstur. Zysk jest niewielki i liczy się tylko, gdy ograniczeniem jest karta graficzna. Koszt: tekstury widziane pod kątem mogą migotać lub wyglądać mniej ostro.</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>Jakość, wartość domyślna sterownika, pasuje do większości gier. Wysoka wydajność używa najszybszego filtrowania: zysk jest mały i liczy się tylko, gdy ograniczeniem jest karta graficzna, a tekstury widziane pod kątem mogą migotać lub być mniej ostre.</value></data>
   <data name="NvidiaPower0" xml:space="preserve"><value>Adaptacyjny</value></data>
   <data name="NvidiaPower1" xml:space="preserve"><value>Preferuj maksymalną wydajność</value></data>
   <data name="NvidiaPower2" xml:space="preserve"><value>Sterowany przez sterownik</value></data>
@@ -1273,11 +1273,11 @@ Tej czynności nie można cofnąć w TweakHub. Usunięte urządzenie pojawi się
   <data name="NvidiaGameFiltersName" xml:space="preserve"><value>Filtry gier i tryb foto (Ansel)</value></data>
   <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>Wyłącza NVIDIA Ansel, funkcję sterownika używaną przez tryb foto i filtry gier. Koszt: dopóki jest wyłączona, nie działają.</value></data>
   <data name="NvidiaDlssPresetName" xml:space="preserve"><value>Preset modelu DLSS</value></data>
-  <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>Gry korzystające z DLSS używają wybranego tu presetu modelu. Bez efektu, jeśli wersja DLSS w grze go nie zawiera. NVIDIA zaznacza, że najnowsze modele bardziej obciążają karty RTX 20 i 30, dla których lepszy może być preset K. Najnowsze ustawienie działa jak „Zalecane” w NVIDIA App: K w trybach Jakość i Zrównoważony, M w trybie Wydajność, L w trybie Ultra wydajność.</value></data>
+  <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>Gry korzystające z DLSS używają wybranego tu presetu modelu. Bez efektu, jeśli wersja DLSS w grze go nie zawiera. NVIDIA zaznacza, że najnowsze modele bardziej obciążają karty RTX 20 i 30, dla których lepszy może być preset K. Najnowsze ustawienie działa jak „Zalecane” w NVIDIA App: K w trybach Jakość i Zrównoważony, M w trybie Wydajność, L w trybie Ultra wydajność. W grach z systemem anti-cheat (na przykład Call of Duty online) lepiej z tego nie korzystać: część graczy zgłaszała bany, choć nie jest to udowodnione.</value></data>
   <data name="NvidiaDlssModeName" xml:space="preserve"><value>Tryb DLSS Super Resolution</value></data>
-  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>Gry z DLSS renderują na wybranym tutaj poziomie jakości zamiast ustawionego w grze, o ile gra na to pozwala. Jakość jest ostrzejsza niż Wydajność, ale daje mniej klatek.</value></data>
+  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>Gry z DLSS renderują na wybranym tutaj poziomie jakości zamiast ustawionego w grze, o ile gra na to pozwala. Jakość jest ostrzejsza niż Wydajność, ale daje mniej klatek. W grach z systemem anti-cheat (na przykład Call of Duty online) lepiej z tego nie korzystać: część graczy zgłaszała bany, choć nie jest to udowodnione.</value></data>
   <data name="NvidiaRayPresetName" xml:space="preserve"><value>Ustawienie wstępne DLSS Ray Reconstruction</value></data>
-  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>Gry z DLSS Ray Reconstruction używają najnowszego modelu oferowanego przez sterownik. Nowszy model może kosztować klatki lub zmienić wygląd obrazu.</value></data>
+  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>Gry z DLSS Ray Reconstruction używają najnowszego modelu oferowanego przez sterownik. Nowszy model może kosztować klatki lub zmienić wygląd obrazu. W grach z systemem anti-cheat (na przykład Call of Duty online) lepiej z tego nie korzystać: część graczy zgłaszała bany, choć nie jest to udowodnione.</value></data>
   <data name="NvidiaFrameLimitName" xml:space="preserve"><value>Maksymalna liczba klatek</value></data>
   <data name="NvidiaFrameLimitExplain" xml:space="preserve"><value>Ogranicza każdą grę tuż poniżej częstotliwości ekranu, dzięki czemu G-SYNC działa, a ciepła i hałasu jest mniej. Koszt: żadna gra nie przekroczy limitu, a bez G-SYNC więcej klatek reagowałoby szybciej.</value></data>
   <data name="NvidiaVsyncName" xml:space="preserve"><value>Synchronizacja pionowa</value></data>
@@ -1294,6 +1294,12 @@ Tej czynności nie można cofnąć w TweakHub. Usunięte urządzenie pojawi się
   <data name="NvidiaDlssMode2" xml:space="preserve"><value>Jakość</value></data>
   <data name="NvidiaDlssMode5" xml:space="preserve"><value>Ultrawydajność</value></data>
   <data name="NvidiaDlssMode6" xml:space="preserve"><value>Niestandardowy</value></data>
+  <data name="NvidiaGsyncName" xml:space="preserve"><value>G-SYNC (zmienna częstotliwość odświeżania)</value></data>
+  <data name="NvidiaGsyncExplain" xml:space="preserve"><value>Ekran dopasowuje się do liczby klatek gry, co usuwa rozrywanie obrazu. Pełny ekran, wartość domyślna sterownika, dotyczy gier na pełnym ekranie; tryb okna obejmuje też gry w oknie, ale niektóre programy mogą wtedy migotać. Wymaga ekranu G-SYNC lub G-SYNC Compatible z włączonym G-SYNC lub FreeSync także w menu samego ekranu.</value></data>
+  <data name="NvidiaGsyncFullscreen" xml:space="preserve"><value>Pełny ekran</value></data>
+  <data name="NvidiaGsyncWindowed" xml:space="preserve"><value>Pełny ekran i okno</value></data>
+  <data name="NvidiaFramePresetName" xml:space="preserve"><value>Model DLSS Frame Generation</value></data>
+  <data name="NvidiaFramePresetExplain" xml:space="preserve"><value>Gry z DLSS Frame Generation używają najnowszego modelu ze sterownika zamiast własnego. Wymaga karty RTX 40 lub nowszej, a nowszy model może zmienić wygląd obrazu. W grach z systemem anti-cheat (na przykład Call of Duty online) lepiej z tego nie korzystać: część graczy zgłaszała bany, choć nie jest to udowodnione.</value></data>
   <data name="CheckPowerPlan" xml:space="preserve"><value>Plan zasilania Wysoka wydajność</value></data>
   <data name="CheckPowerPlanExplain" xml:space="preserve"><value>Aktywny jest plan Wysoka wydajność lub Najwyższa wydajność. TweakHub domyślnie zaleca plan Zrównoważony, bo nie potrafi ocenić każdego procesora; to niekoniecznie błąd. Plan można zmienić w sekcji „Plan zasilania”.</value></data>
   <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>Platforma maszyny wirtualnej włączona</value></data>
