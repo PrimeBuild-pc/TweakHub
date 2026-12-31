@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.IO;
 using System.Security;
 using TweakHub.Localization;
@@ -12,14 +13,15 @@ internal sealed record AmdSideEffect(int[] Before, int[] After);
 
 internal sealed record AmdBackup(int[] Before, int[] Applied, Dictionary<AmdOption, AmdSideEffect> Others);
 
-internal sealed record AmdSettingState(AmdSetting Setting, int[]? Raw, AmdBackup? Backup) : IDriverSettingState
+internal sealed record AmdSettingState(AmdSetting Setting, int[]? Raw, AmdBackup? Backup, bool NeedsSoftware = false) : IDriverSettingState
 {
     private int Current => Raw is null ? 0 : AmdSettingsService.Value(Setting.Option, Raw);
     public uint Id => (uint)Setting.Option;
     public bool Supported => Raw is not null;
     public string Name => L.Get($"Devices:Amd{Setting.Option}Name");
     public string Explanation => L.Get($"Devices:Amd{Setting.Option}Explain");
-    public string CurrentText => Supported ? L.Format("Devices:NvidiaNow", Text(Current)) : L.Get("Devices:AmdUnsupported");
+    public string CurrentText => Supported ? L.Format("Devices:NvidiaNow", Text(Current)) : Unavailable;
+    public string Unavailable => L.Get(NeedsSoftware ? "Devices:AmdNeedsSoftware" : "Devices:AmdUnsupported");
     public string TargetText => CanApply ? L.Format("Devices:NvidiaSuggested", Text(Setting.Target)) : L.Get("Devices:NvidiaAlreadySet");
     public string AlternativeText => Setting.Alternative is { } value ? L.Format("Devices:NvidiaUseValue", Text(value)) : string.Empty;
     public bool CanApply => Supported && Current != Setting.Target;
@@ -48,7 +50,7 @@ internal sealed record AmdSettingState(AmdSetting Setting, int[]? Raw, AmdBackup
 
 /// <summary>A small set of global AMD driver settings: read, apply with a backup, read back, restore.</summary>
 /// <param name="settle">How long the driver gets to report a new value.</param>
-internal sealed class AmdSettingsService(IAmdDriver driver, string backupPath, Func<int>? refreshRate = null, TimeSpan? settle = null) : IDriverSettings
+internal sealed class AmdSettingsService(IAmdDriver driver, string backupPath, Func<int>? refreshRate = null, TimeSpan? settle = null, Func<bool>? softwareRunning = null) : IDriverSettings
 {
     public static AmdSettingsService Instance { get; } = new(new AmdDriver(), Path.Combine(AppDataPath.UndoPath, "amd-driver-settings.json"));
 
@@ -70,6 +72,12 @@ internal sealed class AmdSettingsService(IAmdDriver driver, string backupPath, F
         new(AmdOption.FluidMotion, 0, 1),
         new(AmdOption.Ulps, 1, 0)
     ];
+
+    /// <summary>The driver offers Super Resolution and Fluid Motion Frames only while AMD Software runs (seen on an RX 6950 XT).</summary>
+    private bool SoftwareMissing(AmdOption option) =>
+        option is AmdOption.SuperResolution or AmdOption.FluidMotion && !(softwareRunning ?? IsAmdSoftwareRunning)();
+
+    private static bool IsAmdSoftwareRunning() => Process.GetProcessesByName("RadeonSoftware").Length > 0;
 
     private readonly Lock _lock = new();
     private string? _gpuName;
@@ -122,7 +130,8 @@ internal sealed class AmdSettingsService(IAmdDriver driver, string backupPath, F
         try { range = session.FrameLimitRange; }
         catch (AdlxException) { }
         return SettingsFor((refreshRate ?? NvidiaSettingsService.ScreenRefreshRate)(), range)
-            .Select(setting => new AmdSettingState(setting, TryRead(session, setting.Option), backups.GetValueOrDefault(Key(session, setting.Option)))).ToList();
+            .Select(setting => new AmdSettingState(setting, TryRead(session, setting.Option), backups.GetValueOrDefault(Key(session, setting.Option)),
+                SoftwareMissing(setting.Option))).ToList();
     }
 
     public (IReadOnlyList<IDriverSettingState> States, string? Problem) Scan()
@@ -143,7 +152,7 @@ internal sealed class AmdSettingsService(IAmdDriver driver, string backupPath, F
     private string? Apply(IReadOnlyCollection<uint> ids, Func<AmdSettingState, bool> applies, Func<AmdSetting, int> target) => Guard(session =>
     {
         var chosen = Read(session, LoadBackups()).Where(state => ids.Contains(state.Id)).ToList();
-        if (chosen.Any(state => !state.Supported)) return L.Get("Devices:AmdUnsupported");
+        if (chosen.FirstOrDefault(state => !state.Supported) is { } missing) return missing.Unavailable;
         foreach (var state in chosen.Where(applies))
         {
             var option = state.Setting.Option;
@@ -164,12 +173,13 @@ internal sealed class AmdSettingsService(IAmdDriver driver, string backupPath, F
             backups[key] = backup;
             JsonStore.Save(backupPath, backups);
             try { session.Write(option, wanted); }
-            catch when (TryRead(session, option) is { } now && Value(option, now) == Value(option, current))
+            catch (Exception ex) when (TryRead(session, option) is { } now && Value(option, now) == Value(option, current))
             {
                 // Nothing changed, so there is nothing new to restore.
                 if (old is null) backups.Remove(key);
                 else backups[key] = old;
                 JsonStore.Save(backupPath, backups);
+                if (ex is AdlxException && SoftwareMissing(option)) return $"{state.Name}: {L.Get("Devices:AmdNeedsSoftware")}";
                 throw;
             }
             var kept = Settles(() => TryRead(session, option) is { } now && Value(option, now) == value);
@@ -188,12 +198,13 @@ internal sealed class AmdSettingsService(IAmdDriver driver, string backupPath, F
     {
         var chosen = Read(session, LoadBackups()).Where(state => ids.Contains(state.Id)).ToList();
         if (chosen.Any(state => state.Backup is null)) return L.Get("Tweaks:NoBackupAvailable");
-        if (chosen.Any(state => !state.Supported)) return L.Get("Devices:AmdUnsupported");
+        if (chosen.FirstOrDefault(state => !state.Supported) is { } missing) return missing.Unavailable;
         foreach (var state in chosen)
         {
             var option = state.Setting.Option;
             var expected = new Dictionary<AmdOption, int> { [option] = Value(option, state.Backup!.Before) };
-            session.Write(option, state.Backup.Before);
+            try { session.Write(option, state.Backup.Before); }
+            catch (AdlxException) when (SoftwareMissing(option)) { return $"{state.Name}: {L.Get("Devices:AmdNeedsSoftware")}"; }
             foreach (var (other, effect) in state.Backup.Others)
             {
                 // What the user has changed since then stays.

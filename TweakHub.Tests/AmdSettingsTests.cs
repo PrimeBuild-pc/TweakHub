@@ -17,7 +17,7 @@ public class AmdSettingsTests
             [AmdOption.EnhancedSync] = [0], [AmdOption.Vsync] = [1], [AmdOption.FrameLimit] = [0, 90], [AmdOption.Tessellation] = [0, 64],
             [AmdOption.SuperResolution] = [0], [AmdOption.ShaderCache] = [1], [AmdOption.Ulps] = [1, 1] // no Fluid Motion Frames
         };
-        public bool Present = true, IgnoreWrites;
+        public bool Present = true, IgnoreWrites, SoftwareRunning = true;
         public Exception? Error;
         public int Sessions;
 
@@ -63,7 +63,7 @@ public class AmdSettingsTests
         Directory.Delete(_folder, true);
     }
 
-    private AmdSettingsService NewService() => new(_driver, Path.Combine(_folder, "amd.json"), () => 144, TimeSpan.Zero);
+    private AmdSettingsService NewService() => new(_driver, Path.Combine(_folder, "amd.json"), () => 144, TimeSpan.Zero, () => _driver.SoftwareRunning);
     private IDriverSettingState State(AmdOption option) => _service.Scan().States.Single(state => state.Id == (uint)option);
     private static uint[] Ids(params AmdOption[] options) => options.Select(option => (uint)option).ToArray();
 
@@ -129,6 +129,18 @@ public class AmdSettingsTests
         Assert.That(_driver.States[AmdOption.AntiLag], Is.EqualTo(new[] { 0 }));
         _driver.Present = false;
         Assert.That(_service.Scan().Problem, Is.EqualTo(L.Get("Devices:AmdUnavailable")));
+    }
+
+    [Test]
+    public void WithoutAmdSoftwareThePageSaysWhatIsMissing()
+    {
+        _driver.SoftwareRunning = false;
+        var needed = L.Get("Devices:AmdNeedsSoftware");
+        Assert.That(State(AmdOption.FluidMotion).CurrentText, Is.EqualTo(needed));
+        _driver.Error = new AdlxException("SetEnabled", 3);
+        Assert.That(_service.ApplyAlternative((uint)AmdOption.SuperResolution), Does.Contain(needed));
+        Assert.That(_service.Apply(Ids(AmdOption.AntiLag)), Does.Contain("SetEnabled: 3"));
+        Assert.That(_service.Scan().States.Any(state => state.CanRestore), Is.False);
     }
 
     [Test]
