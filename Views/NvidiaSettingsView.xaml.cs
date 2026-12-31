@@ -48,6 +48,7 @@ public partial class NvidiaSettingsView : UserControl
     }
 
     private async void Refresh_Click(object sender, RoutedEventArgs e) => await ScanAsync();
+    private async void Profiles_SettingsChanged(object? sender, EventArgs e) => await ScanAsync();
 
     public async Task ScanAsync()
     {
