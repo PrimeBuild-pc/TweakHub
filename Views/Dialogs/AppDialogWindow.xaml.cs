@@ -43,7 +43,7 @@ public partial class AppDialogWindow : Window
         }
         Loaded += (_, _) =>
         {
-            if (ReviewDetails.Content is not null) SecondaryButton.Focus();
+            if (ReviewDetails.Content is not null || !PrimaryButton.IsDefault && secondaryText is not null) SecondaryButton.Focus();
             else if (input is null) PrimaryButton.Focus();
             else
             {
@@ -63,6 +63,20 @@ public partial class AppDialogWindow : Window
         ReviewDetails.Content = details;
         ReviewDetails.Visibility = Visibility.Visible;
         PrimaryButton.IsDefault = false;
+    }
+
+    /// <summary>Closes the dialog as refused after <paramref name="seconds"/>; Enter does not accept, the screen may be blank.</summary>
+    internal void SetCountdown(int seconds, Func<int, string> message)
+    {
+        PrimaryButton.IsDefault = false;
+        var timer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
+        timer.Tick += (_, _) =>
+        {
+            if (--seconds > 0) MessageText.Text = message(seconds);
+            else if (IsVisible) DialogResult = false;
+        };
+        Loaded += (_, _) => timer.Start();
+        Closed += (_, _) => timer.Stop();
     }
 
     internal void SetCopied(string value, string label)

@@ -557,6 +557,25 @@
   <data name="CheckMpoExplain" xml:space="preserve">
     <value>OverlayTestMode turns off MPO. Keep it only if it fixes flickering on your GPU; otherwise MPO lowers latency in windowed games.</value>
   </data>
+  <data name="DisplayPanelTitle" xml:space="preserve"><value>Display</value></data>
+  <data name="DisplayPanelDescription" xml:space="preserve"><value>Refresh rate of each screen and, on screens driven by an NVIDIA card, the colour signal. A wrong choice can leave a screen black: a change is undone by itself unless you confirm it. Choose limited range only for a TV that expects it.</value></data>
+  <data name="DisplayPanelScreen" xml:space="preserve"><value>Screen {0}: {1} × {2}</value></data>
+  <data name="DisplayPanelMain" xml:space="preserve"><value>main</value></data>
+  <data name="DisplayPanelRefresh" xml:space="preserve"><value>Refresh rate: {0} Hz. Highest at this resolution: {1} Hz.</value></data>
+  <data name="DisplayPanelSwitch" xml:space="preserve"><value>Switch to {0} Hz</value></data>
+  <data name="DisplayPanelRestoreRefresh" xml:space="preserve"><value>Back to {0} Hz</value></data>
+  <data name="DisplayPanelColorNow" xml:space="preserve"><value>Output colour: {0}</value></data>
+  <data name="DisplayPanelColorChoice" xml:space="preserve"><value>Output colour</value></data>
+  <data name="DisplayPanelApply" xml:space="preserve"><value>Apply</value></data>
+  <data name="DisplayPanelRestoreColor" xml:space="preserve"><value>Restore previous colour</value></data>
+  <data name="DisplayPanelFull" xml:space="preserve"><value>full range</value></data>
+  <data name="DisplayPanelLimited" xml:space="preserve"><value>limited range</value></data>
+  <data name="DisplayPanelAutomatic" xml:space="preserve"><value>automatic range</value></data>
+  <data name="DisplayPanelKeepQuestion" xml:space="preserve"><value>Keep this setting? The previous one comes back in {0} seconds.</value></data>
+  <data name="DisplayPanelKeep" xml:space="preserve"><value>Keep</value></data>
+  <data name="DisplayPanelRevert" xml:space="preserve"><value>Undo</value></data>
+  <data name="DisplayPanelRefused" xml:space="preserve"><value>Windows or the driver refused this mode. Nothing was changed.</value></data>
+  <data name="DisplayPanelNotKept" xml:space="preserve"><value>The driver did not keep the new colour setting. The previous one is back.</value></data>
   <data name="TroubleshootingTitle" xml:space="preserve">
     <value>Troubleshooting</value>
   </data>
