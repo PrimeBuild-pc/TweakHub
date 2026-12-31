@@ -15,7 +15,7 @@ public partial class RestartVerificationDialog : Window
         public string StatusText => L.Get($"Tweaks:RestartVerification{Result.Status}");
         public bool Unresolved => Result.Status is RestartVerificationStatus.Failed or RestartVerificationStatus.Partial;
         public bool CanRetry => Unresolved && RestartVerificationService.CanRetry(Result,
-            TweakService.Instance.TweakCategories.SelectMany(category => category.Tweaks));
+            TweakService.Instance.ManagedTweaks);
         public bool CanRestore => Unresolved && RestartVerificationService.Instance.CanRestore(Result);
     }
 

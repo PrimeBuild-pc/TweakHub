@@ -554,6 +554,63 @@
   <data name="CheckMpoExplain" xml:space="preserve">
     <value>OverlayTestMode désactive MPO. Gardez-le seulement s’il corrige des scintillements sur votre GPU ; sinon MPO réduit la latence des jeux fenêtrés.</value>
   </data>
+  <data name="TroubleshootingTitle" xml:space="preserve">
+    <value>Dépannage</value>
+  </data>
+  <data name="TroubleshootingDescription" xml:space="preserve">
+    <value>Ce sont des correctifs pour ceux qui ont le problème, pas des optimisations. N’en activez un que si vous voyez son symptôme, redémarrez et désactivez-le s’il n’aide pas : la valeur précédente revient.</value>
+  </data>
+  <data name="TroubleshootingMpoName" xml:space="preserve">
+    <value>Désactiver le Multiplane Overlay (MPO)</value>
+  </data>
+  <data name="TroubleshootingMpoSymptom" xml:space="preserve">
+    <value>Pour les scintillements, flashs noirs ou saccades dans les navigateurs, vidéos ou jeux, souvent avec plusieurs écrans.</value>
+  </data>
+  <data name="TroubleshootingMpoSideEffect" xml:space="preserve">
+    <value>Effet secondaire : les jeux en fenêtre et les vidéos peuvent solliciter davantage le GPU et avoir plus de latence.</value>
+  </data>
+  <data name="TroubleshootingOverlaysName" xml:space="preserve">
+    <value>Désactiver les overlays d’affichage</value>
+  </data>
+  <data name="TroubleshootingOverlaysSymptom" xml:space="preserve">
+    <value>Pour les scintillements ou saccades qui persistent sans MPO, surtout sous Windows 11 24H2 ou plus récent.</value>
+  </data>
+  <data name="TroubleshootingOverlaysSideEffect" xml:space="preserve">
+    <value>Effet secondaire : certains jeux DirectX 12 peuvent mal fonctionner, et les correctifs MPO et fréquence des overlays ne comptent plus. Valeur communautaire non documentée par Microsoft.</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsName" xml:space="preserve">
+    <value>Supprimer la fréquence d’images minimale des overlays</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSymptom" xml:space="preserve">
+    <value>Pour les jeux bloqués à 60 FPS ou peu fluides quand un overlay ou une vidéo est à l’écran.</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSideEffect" xml:space="preserve">
+    <value>Effet secondaire : le contenu lent continue aussi d’utiliser les overlays, ce qui peut faire revenir le scintillement. Microsoft indique pouvoir supprimer cette valeur.</value>
+  </data>
+  <data name="TroubleshootingTdrName" xml:space="preserve">
+    <value>Attendre plus avant de réinitialiser le pilote graphique</value>
+  </data>
+  <data name="TroubleshootingTdrSymptom" xml:space="preserve">
+    <value>Pour « le pilote d’affichage a cessé de répondre » ou les programmes qui se ferment pendant un rendu ou un calcul intensif. Attend 10 secondes au lieu de 2.</value>
+  </data>
+  <data name="TroubleshootingTdrSideEffect" xml:space="preserve">
+    <value>Effet secondaire : un vrai blocage du GPU fige l’écran plus longtemps. Microsoft réserve cette valeur aux tests de pilotes ; elle ne corrige ni un matériel ni un overclocking instable.</value>
+  </data>
+  <data name="TroubleshootingHagsName" xml:space="preserve">
+    <value>Désactiver la planification GPU à accélération matérielle</value>
+  </data>
+  <data name="TroubleshootingHagsSymptom" xml:space="preserve">
+    <value>Pour les saccades, plantages ou problèmes de capture apparus avec la planification GPU activée.</value>
+  </data>
+  <data name="TroubleshootingHagsSideEffect" xml:space="preserve">
+    <value>Effet secondaire : les fonctions qui en ont besoin, comme DLSS Frame Generation, ne marchent plus.</value>
+  </data>
+  <data name="TroubleshootingHagsConflict" xml:space="preserve">
+    <value>La planification GPU est déjà définie par un autre interrupteur de TweakHub. Désactivez d’abord « {0} » ou le correctif de planification GPU, celui qui est actif.</value>
+  </data>
+  <data name="CheckMpoSetByTweakHub" xml:space="preserve">
+    <value>Vous avez désactivé le MPO dans TweakHub (dépannage NVIDIA) : c’est votre choix, pas un dégât laissé par un autre outil. Annuler rétablit la valeur précédente.</value>
+  </data>
   <data name="CheckMemoryManagement" xml:space="preserve">
     <value>Paramètres du gestionnaire de mémoire</value>
   </data>

@@ -554,6 +554,63 @@
   <data name="CheckMpoExplain" xml:space="preserve">
     <value>OverlayTestMode は MPO を無効にします。GPU のちらつきが直る場合のみ維持してください。それ以外では MPO がウィンドウ表示のゲームのレイテンシーを下げます。</value>
   </data>
+  <data name="TroubleshootingTitle" xml:space="preserve">
+    <value>トラブルシューティング</value>
+  </data>
+  <data name="TroubleshootingDescription" xml:space="preserve">
+    <value>これは最適化ではなく、問題が起きている人向けの修正です。該当する症状があるときだけオンにして再起動し、効果がなければオフにしてください。以前の値に戻ります。</value>
+  </data>
+  <data name="TroubleshootingMpoName" xml:space="preserve">
+    <value>Multiplane Overlay (MPO) を無効にする</value>
+  </data>
+  <data name="TroubleshootingMpoSymptom" xml:space="preserve">
+    <value>ブラウザー、動画、ゲームでのちらつき、黒い点滅、カクつきに。複数モニターでよく起こります。</value>
+  </data>
+  <data name="TroubleshootingMpoSideEffect" xml:space="preserve">
+    <value>副作用: ウィンドウ表示のゲームや動画で GPU の負荷と遅延が増えることがあります。</value>
+  </data>
+  <data name="TroubleshootingOverlaysName" xml:space="preserve">
+    <value>表示オーバーレイを無効にする</value>
+  </data>
+  <data name="TroubleshootingOverlaysSymptom" xml:space="preserve">
+    <value>MPO を無効にしても残るちらつきやカクつきに。主に Windows 11 24H2 以降です。</value>
+  </data>
+  <data name="TroubleshootingOverlaysSideEffect" xml:space="preserve">
+    <value>副作用: 一部の DirectX 12 ゲームで不具合が出ることがあり、MPO とオーバーレイのフレームレートの修正は意味がなくなります。Microsoft が文書化していない、コミュニティ発の値です。</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsName" xml:space="preserve">
+    <value>オーバーレイの最低フレームレートをなくす</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSymptom" xml:space="preserve">
+    <value>オーバーレイや動画の表示中に 60 FPS に制限される、または動作が悪くなるゲーム向けです。</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSideEffect" xml:space="preserve">
+    <value>副作用: 低速なコンテンツもオーバーレイを使い続けるため、ちらつきが再発することがあります。Microsoft はこの値を削除する可能性があるとしています。</value>
+  </data>
+  <data name="TroubleshootingTdrName" xml:space="preserve">
+    <value>グラフィックドライバーをリセットするまでの時間を延ばす</value>
+  </data>
+  <data name="TroubleshootingTdrSymptom" xml:space="preserve">
+    <value>「ディスプレイドライバーの応答停止」や、重いレンダリングや計算中にプログラムが終了する場合に。2 秒ではなく 10 秒待ちます。</value>
+  </data>
+  <data name="TroubleshootingTdrSideEffect" xml:space="preserve">
+    <value>副作用: GPU が実際に固まると、画面の停止が長くなります。Microsoft はこの値をドライバーのテスト用としています。不安定なハードウェアやオーバークロックは直りません。</value>
+  </data>
+  <data name="TroubleshootingHagsName" xml:space="preserve">
+    <value>ハードウェア アクセラレータによる GPU スケジューリングをオフにする</value>
+  </data>
+  <data name="TroubleshootingHagsSymptom" xml:space="preserve">
+    <value>GPU スケジューリングをオンにしてから起きたカクつき、クラッシュ、録画の問題に。</value>
+  </data>
+  <data name="TroubleshootingHagsSideEffect" xml:space="preserve">
+    <value>副作用: DLSS Frame Generation など、これを必要とする機能が使えなくなります。</value>
+  </data>
+  <data name="TroubleshootingHagsConflict" xml:space="preserve">
+    <value>GPU スケジューリングは TweakHub の別のスイッチですでに設定されています。先に「{0}」か GPU スケジューリングの修正のうち、オンの方をオフにしてください。</value>
+  </data>
+  <data name="CheckMpoSetByTweakHub" xml:space="preserve">
+    <value>TweakHub (NVIDIA のトラブルシューティング) で MPO を無効にしています。他のツールによる損傷ではなく、ご自身の選択です。元に戻すと以前の値が復元されます。</value>
+  </data>
   <data name="CheckMemoryManagement" xml:space="preserve">
     <value>メモリ マネージャーの設定</value>
   </data>

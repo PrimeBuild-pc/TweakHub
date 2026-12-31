@@ -13,6 +13,13 @@ namespace TweakHub.Services
 
         public ObservableCollection<TweakCategory> TweakCategories { get; } = new();
 
+        /// <summary>Fixes for specific problems, listed apart from the optimizations: see <see cref="TroubleshootingFixes"/>.</summary>
+        public IReadOnlyList<PerformanceTweak> TroubleshootingTweaks { get; private set; } = [];
+
+        /// <summary>Everything that can be applied and so must be found again to verify or restore it.</summary>
+        public IEnumerable<PerformanceTweak> ManagedTweaks =>
+            TweakCategories.SelectMany(category => category.Tweaks).Concat(TroubleshootingTweaks);
+
         private bool _hasAppliedTweaksThisSession;
         public bool HasAppliedTweaksThisSession
         {
@@ -43,8 +50,9 @@ namespace TweakHub.Services
             LoadWindowsUpdateTweaks();
             LoadVisualEffectsPerformanceTweaks();
             TweakCategories.Add(SecurityTweaks.Category());
+            TroubleshootingTweaks = TroubleshootingFixes.Create();
             var pendingRestarts = RestartVerificationService.Instance.CurrentBootPendingTweakIds();
-            foreach (var tweak in TweakCategories.SelectMany(category => category.Tweaks))
+            foreach (var tweak in ManagedTweaks)
                 tweak.IsRestartPending = pendingRestarts.Contains(tweak.Id);
             RefreshBackupState();
         }
@@ -1029,6 +1037,10 @@ namespace TweakHub.Services
             if (enable && tweak.LowersSecurity && SecurityTweaks.BlockReason(tweak.Id) is { Length: > 0 } blocked) return blocked;
 
             var registry = RegistryService.Instance;
+            var graphics = TroubleshootingFixes.GraphicsDrivers;
+            if (enable && (tweak.Id == TroubleshootingFixes.HagsOffId || tweak.Id == "optimize_flip_model")
+                && TroubleshootingFixes.HwSchModeTaken(tweak.Id, graphics, "HwSchMode"))
+                return L.Format("Devices:TroubleshootingHagsConflict", L.Get("Tweaks:CategoryOrTweakNameOptimizeFlipModel"));
             if (WindowsUpdatePresetService.IncludesRegistryValue(tweak.RegistryPath, tweak.RegistryKey) &&
                 WindowsUpdatePresetService.Instance.HasAnySnapshot)
                 return L.Get("Tweaks:TogglePresetConflict");
@@ -1244,7 +1256,7 @@ namespace TweakHub.Services
                 }
             }
 
-            foreach (var tweak in TweakCategories.SelectMany(category => category.Tweaks)
+            foreach (var tweak in ManagedTweaks
                 .Where(tweak => HasBackup(tweak) && ConflictReason(tweak).Length == 0).ToList())
             {
                 if (!HasBackup(tweak)) continue;
@@ -1299,7 +1311,8 @@ namespace TweakHub.Services
             if (tweak.Id == NvidiaMemoryTweak.Id) return NvidiaMemoryTweak.BackedUpChanges().Count > 0;
             var changes = GetCompositeRegistryChanges(tweak.Id);
             if (changes.Count > 0)
-                return changes.Any(change => RegistryService.Instance.HasBackup(change.KeyPath, change.ValueName));
+                return changes.Any(change => RegistryService.Instance.HasBackup(change.KeyPath, change.ValueName)
+                    && !TroubleshootingFixes.HwSchModeTaken(tweak.Id, change.KeyPath, change.ValueName));
 
             return tweak.Id switch
             {
@@ -1308,6 +1321,7 @@ namespace TweakHub.Services
                 "disable_hibernation" => HibernationService.Instance.HasBackup,
                 "optimize_network_for_gaming" => NetworkAdapterService.BackedUpChanges().Count > 0,
                 _ => RegistryService.Instance.HasBackup(tweak.RegistryPath, tweak.RegistryKey)
+                    && !TroubleshootingFixes.HwSchModeTaken(tweak.Id, tweak.RegistryPath, tweak.RegistryKey)
             };
         }
 
@@ -1384,7 +1398,7 @@ namespace TweakHub.Services
         internal void ApplyStates(PowerTweakStates power, HashSet<string> stopped, IReadOnlyList<NetworkAdapter> adapters,
             IProgress<(int Done, int Total)>? progress = null, PerformanceTweak? only = null)
         {
-            var tweaks = only is null ? TweakCategories.SelectMany(category => category.Tweaks).ToList() : [only];
+            var tweaks = only is null ? ManagedTweaks.ToList() : [only];
             var done = 0;
             foreach (var tweak in tweaks)
             {

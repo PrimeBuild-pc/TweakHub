@@ -554,6 +554,63 @@
   <data name="CheckMpoExplain" xml:space="preserve">
     <value>OverlayTestMode tắt MPO. Chỉ giữ nếu nó sửa nhấp nháy trên GPU của bạn; nếu không, MPO giảm độ trễ trong game chạy cửa sổ.</value>
   </data>
+  <data name="TroubleshootingTitle" xml:space="preserve">
+    <value>Khắc phục sự cố</value>
+  </data>
+  <data name="TroubleshootingDescription" xml:space="preserve">
+    <value>Đây là cách sửa cho người đang gặp lỗi, không phải tối ưu hóa. Chỉ bật khi bạn thấy đúng triệu chứng, khởi động lại, và tắt nếu không giúp ích: giá trị trước đó sẽ được khôi phục.</value>
+  </data>
+  <data name="TroubleshootingMpoName" xml:space="preserve">
+    <value>Tắt Multiplane Overlay (MPO)</value>
+  </data>
+  <data name="TroubleshootingMpoSymptom" xml:space="preserve">
+    <value>Dành cho hiện tượng nhấp nháy, chớp đen hoặc giật trong trình duyệt, video hay game, thường khi dùng nhiều màn hình.</value>
+  </data>
+  <data name="TroubleshootingMpoSideEffect" xml:space="preserve">
+    <value>Tác dụng phụ: game chạy cửa sổ và video có thể dùng GPU nhiều hơn và có độ trễ cao hơn.</value>
+  </data>
+  <data name="TroubleshootingOverlaysName" xml:space="preserve">
+    <value>Tắt lớp phủ hiển thị</value>
+  </data>
+  <data name="TroubleshootingOverlaysSymptom" xml:space="preserve">
+    <value>Dành cho nhấp nháy hoặc giật vẫn còn khi đã tắt MPO, chủ yếu trên Windows 11 24H2 trở lên.</value>
+  </data>
+  <data name="TroubleshootingOverlaysSideEffect" xml:space="preserve">
+    <value>Tác dụng phụ: một số game DirectX 12 có thể lỗi, và các cách sửa MPO, tốc độ khung hình lớp phủ không còn tác dụng. Giá trị do cộng đồng tìm ra, Microsoft không ghi tài liệu.</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsName" xml:space="preserve">
+    <value>Bỏ tốc độ khung hình tối thiểu của lớp phủ</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSymptom" xml:space="preserve">
+    <value>Dành cho game bị giới hạn 60 FPS hoặc chạy kém khi trên màn hình có lớp phủ hay video.</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSideEffect" xml:space="preserve">
+    <value>Tác dụng phụ: nội dung chậm cũng tiếp tục dùng lớp phủ, nên có thể nhấp nháy trở lại. Microsoft cho biết có thể bỏ giá trị này.</value>
+  </data>
+  <data name="TroubleshootingTdrName" xml:space="preserve">
+    <value>Chờ lâu hơn trước khi đặt lại trình điều khiển đồ họa</value>
+  </data>
+  <data name="TroubleshootingTdrSymptom" xml:space="preserve">
+    <value>Dành cho lỗi “trình điều khiển màn hình ngừng phản hồi” hoặc chương trình bị đóng khi kết xuất, tính toán nặng. Chờ 10 giây thay vì 2.</value>
+  </data>
+  <data name="TroubleshootingTdrSideEffect" xml:space="preserve">
+    <value>Tác dụng phụ: khi GPU thật sự treo, màn hình đứng lâu hơn. Microsoft dành giá trị này cho việc thử trình điều khiển; nó không sửa phần cứng hay ép xung không ổn định.</value>
+  </data>
+  <data name="TroubleshootingHagsName" xml:space="preserve">
+    <value>Tắt lập lịch GPU tăng tốc bằng phần cứng</value>
+  </data>
+  <data name="TroubleshootingHagsSymptom" xml:space="preserve">
+    <value>Dành cho giật, sập hoặc lỗi ghi hình bắt đầu khi bật lập lịch GPU.</value>
+  </data>
+  <data name="TroubleshootingHagsSideEffect" xml:space="preserve">
+    <value>Tác dụng phụ: các tính năng cần nó, như DLSS Frame Generation, ngừng hoạt động.</value>
+  </data>
+  <data name="TroubleshootingHagsConflict" xml:space="preserve">
+    <value>Lập lịch GPU đã được một công tắc khác trong TweakHub đặt. Hãy tắt “{0}” hoặc cách sửa lập lịch GPU (cái đang bật) trước.</value>
+  </data>
+  <data name="CheckMpoSetByTweakHub" xml:space="preserve">
+    <value>Bạn đã tắt MPO trong TweakHub (khắc phục sự cố NVIDIA), nên đây là lựa chọn của bạn chứ không phải hỏng hóc do công cụ khác. Hoàn tác sẽ khôi phục giá trị trước đó.</value>
+  </data>
   <data name="CheckMemoryManagement" xml:space="preserve">
     <value>Cài đặt trình quản lý bộ nhớ</value>
   </data>
