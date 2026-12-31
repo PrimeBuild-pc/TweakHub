@@ -1278,8 +1278,6 @@ Removal cannot be undone from TweakHub. A removed device comes back only when Wi
   <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>Makes DLSS games render at the quality level chosen here instead of the one set in the game, where the game allows it. Quality looks sharper than Performance but gives fewer frames.</value></data>
   <data name="NvidiaRayPresetName" xml:space="preserve"><value>DLSS Ray Reconstruction preset</value></data>
   <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>Makes games that use DLSS Ray Reconstruction run the newest model the driver offers. A newer model can cost some frames or change how the picture looks.</value></data>
-  <data name="NvidiaLowLatencyName" xml:space="preserve"><value>Low Latency Mode</value></data>
-  <data name="NvidiaLowLatencyExplain" xml:space="preserve"><value>Ultra hands each frame to the graphics card just in time, which cuts input lag in games without Reflex when the card is the limit. Cost: it can lower the frame rate or cause stutter; use it with maximum pre-rendered frames at 1.</value></data>
   <data name="NvidiaFrameLimitName" xml:space="preserve"><value>Maximum frame rate</value></data>
   <data name="NvidiaFrameLimitExplain" xml:space="preserve"><value>Caps every game just below the screen's refresh rate, which keeps G-SYNC active and lowers heat and noise. Cost: no game goes above the limit, so without G-SYNC a higher frame rate would respond sooner.</value></data>
   <data name="NvidiaVsyncName" xml:space="preserve"><value>Vertical sync</value></data>
@@ -1288,7 +1286,6 @@ Removal cannot be undone from TweakHub. A removed device comes back only when Wi
   <data name="NvidiaThreadedExplain" xml:space="preserve"><value>Lets the driver spread its own work over several processor cores, mainly in OpenGL games. It can help when the processor is the limit; a few older games stutter or crash with it.</value></data>
   <data name="NvidiaRebarName" xml:space="preserve"><value>Resizable BAR</value></data>
   <data name="NvidiaRebarExplain" xml:space="preserve"><value>NVIDIA enables Resizable BAR game by game after testing it. Forcing it in every game can lower performance or crash some of them, and it works only with Resizable BAR enabled in the BIOS.</value></data>
-  <data name="NvidiaLatencyUltra" xml:space="preserve"><value>Ultra</value></data>
   <data name="NvidiaFps" xml:space="preserve"><value>{0} FPS</value></data>
   <data name="NvidiaVsyncFast" xml:space="preserve"><value>Fast</value></data>
   <data name="NvidiaAutomatic" xml:space="preserve"><value>automatic</value></data>

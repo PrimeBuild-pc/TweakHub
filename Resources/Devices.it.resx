@@ -1278,8 +1278,6 @@ La rimozione non si può annullare da TweakHub. Un dispositivo rimosso torna sol
   <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>Fa renderizzare i giochi con DLSS al livello di qualità scelto qui invece di quello impostato nel gioco, dove il gioco lo consente. Qualità è più nitida di Prestazioni ma dà meno fotogrammi.</value></data>
   <data name="NvidiaRayPresetName" xml:space="preserve"><value>Preset DLSS Ray Reconstruction</value></data>
   <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>Fa usare ai giochi con DLSS Ray Reconstruction il modello più recente offerto dal driver. Un modello più nuovo può costare qualche fotogramma o cambiare la resa dell'immagine.</value></data>
-  <data name="NvidiaLowLatencyName" xml:space="preserve"><value>Modalità a bassa latenza</value></data>
-  <data name="NvidiaLowLatencyExplain" xml:space="preserve"><value>Ultra consegna ogni fotogramma alla scheda video appena in tempo e riduce il ritardo dei comandi nei giochi senza Reflex quando il limite è la scheda. Costo: può abbassare i fotogrammi o causare scatti; va usata con i fotogrammi pre-renderizzati a 1.</value></data>
   <data name="NvidiaFrameLimitName" xml:space="preserve"><value>Frequenza fotogrammi massima</value></data>
   <data name="NvidiaFrameLimitExplain" xml:space="preserve"><value>Limita ogni gioco poco sotto la frequenza dello schermo, così G-SYNC resta attivo e calano calore e rumore. Costo: nessun gioco supera il limite, e senza G-SYNC più fotogrammi risponderebbero prima.</value></data>
   <data name="NvidiaVsyncName" xml:space="preserve"><value>Sincronizzazione verticale</value></data>
@@ -1288,7 +1286,6 @@ La rimozione non si può annullare da TweakHub. Un dispositivo rimosso torna sol
   <data name="NvidiaThreadedExplain" xml:space="preserve"><value>Permette al driver di distribuire il proprio lavoro su più core del processore, soprattutto nei giochi OpenGL. Aiuta se il limite è il processore; alcuni giochi vecchi scattano o si chiudono.</value></data>
   <data name="NvidiaRebarName" xml:space="preserve"><value>Resizable BAR</value></data>
   <data name="NvidiaRebarExplain" xml:space="preserve"><value>NVIDIA attiva Resizable BAR gioco per gioco dopo averlo provato. Forzarlo in tutti i giochi può ridurre le prestazioni o farne chiudere alcuni, e funziona solo con Resizable BAR attivo nel BIOS.</value></data>
-  <data name="NvidiaLatencyUltra" xml:space="preserve"><value>Ultra</value></data>
   <data name="NvidiaFps" xml:space="preserve"><value>{0} FPS</value></data>
   <data name="NvidiaVsyncFast" xml:space="preserve"><value>Rapida</value></data>
   <data name="NvidiaAutomatic" xml:space="preserve"><value>automatico</value></data>

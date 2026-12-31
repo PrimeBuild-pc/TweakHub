@@ -9,9 +9,8 @@ namespace TweakHub.Services;
 /// <param name="Key">Prefix of its strings: name, explanation and cost.</param>
 /// <param name="Alternative">A second documented value offered on its own button, for users the suggestion does not suit.</param>
 /// <param name="Switch">A second setting written together with this one, without which it does not count as set.</param>
-/// <param name="SwitchValue">What the second setting is written to.</param>
 /// <param name="Unlisted">Not in NVIDIA's public header: the driver stores it but has no name for it, so it cannot be asked whether it knows it.</param>
-internal sealed record NvidiaSetting(uint Id, string Key, uint Target, uint? Alternative = null, uint? Switch = null, uint SwitchValue = 1, bool Unlisted = false);
+internal sealed record NvidiaSetting(uint Id, string Key, uint Target, uint? Alternative = null, uint? Switch = null, bool Unlisted = false);
 
 /// <summary>What is needed to put a setting back: the user's own value, or null when the driver decided.</summary>
 internal sealed record NvidiaSettingBackup(uint? UserValue, uint Applied, bool WroteSwitch = false, uint? SwitchUserValue = null);
@@ -20,7 +19,7 @@ internal sealed record NvidiaSettingBackup(uint? UserValue, uint Applied, bool W
 internal sealed record NvidiaSettingState(NvidiaSetting Setting, bool Supported, DrsValue Current, NvidiaSettingBackup? Backup)
 {
     public DrsValue Switch { get; init; }
-    private bool SwitchedOn => Setting.Switch is null || Switch.Value == Setting.SwitchValue;
+    private bool SwitchedOn => Setting.Switch is null || Switch.Value == 1;
     public string Name => L.Get($"Devices:{Setting.Key}Name");
     public string Explanation => L.Get($"Devices:{Setting.Key}Explain");
     public string CurrentText => !Supported ? L.Get("Devices:NvidiaUnsupported")
@@ -47,7 +46,6 @@ internal sealed record NvidiaSettingState(NvidiaSetting Setting, bool Supported,
             NvidiaSettingsService.DlssPreset or NvidiaSettingsService.RayPreset when number == 0 => L.Get("Devices:NvidiaApplicationDecides"),
             NvidiaSettingsService.DlssPreset or NvidiaSettingsService.RayPreset when number == NvidiaSettingsService.DlssPresetLatest => L.Get("Devices:NvidiaPresetLatest"),
             NvidiaSettingsService.DlssPreset or NvidiaSettingsService.RayPreset when number <= 15 => L.Format("Devices:NvidiaPreset", (char)('A' + number - 1)),
-            NvidiaSettingsService.LowLatency when number <= 1 => L.Get(number == 0 ? "Devices:NvidiaOff" : "Devices:NvidiaLatencyUltra"),
             NvidiaSettingsService.FrameRateLimit when number == 0 => L.Get("Devices:NvidiaOff"),
             NvidiaSettingsService.FrameRateLimit when number <= 1023 => L.Format("Devices:NvidiaFps", number), // FRL_FPS_MAX
             NvidiaSettingsService.VSync when number == NvidiaSettingsService.VSyncApplication => L.Get("Devices:NvidiaApplicationDecides"),
@@ -80,9 +78,9 @@ internal sealed class NvidiaSettingsService(INvidiaDrs driver, string backupPath
     internal const uint FrameRateLimit = 0x10835002, VSync = 0x00A879CF, ThreadedOptimization = 0x20C1221E;
     internal const uint DlssMode = 0x10AFB768, RayPreset = 0x10E41DF7, RayOverride = 0x10E41E02;
     internal const uint VSyncApplication = 0x60925292, VSyncOff = 0x08416747, VSyncOn = 0x47814940;
-    // Not in the header, from NVIDIA Profile Inspector's CustomSettingNames.xml: "Ultra Low Latency - Enabled" and "- CPL State"
-    // (what the Control Panel shows, 2 = Ultra), and "rBAR - Enable", which NVIDIA's own game profiles use.
-    internal const uint LowLatency = 0x10835000, LowLatencyShown = 0x0005F543, ResizableBar = 0x000F00BA;
+    // Not in the header: "rBAR - Enable" from NVIDIA Profile Inspector, the one NVIDIA's own game profiles use.
+    // Its Ultra Low Latency settings are left out: driver 616.64 refuses them (-160), elevated too.
+    internal const uint ResizableBar = 0x000F00BA;
 
     internal static readonly NvidiaSetting[] Settings =
     [
@@ -96,7 +94,6 @@ internal sealed class NvidiaSettingsService(INvidiaDrs driver, string backupPath
         new(DlssPreset, "NvidiaDlssPreset", DlssPresetLatest, 11, DlssOverride),
         new(DlssMode, "NvidiaDlssMode", 2, 0), // quality, or performance
         new(RayPreset, "NvidiaRayPreset", DlssPresetLatest, Switch: RayOverride),
-        new(LowLatency, "NvidiaLowLatency", 1, Switch: LowLatencyShown, SwitchValue: 2, Unlisted: true),
         new(FrameRateLimit, "NvidiaFrameLimit", 60), // SettingsFor raises it to suit the screen
         new(VSync, "NvidiaVsync", VSyncOff, VSyncOn),
         new(ThreadedOptimization, "NvidiaThreaded", 1, 2), // OGL_THREAD_CONTROL_ENABLE, or DISABLE
@@ -172,17 +169,17 @@ internal sealed class NvidiaSettingsService(INvidiaDrs driver, string backupPath
         (session, state) =>
         {
             session.Write(state.Setting.Id, target(state.Setting));
-            if (state.Setting.Switch is { } id) session.Write(id, state.Setting.SwitchValue);
+            if (state.Setting.Switch is { } id) session.Write(id, 1);
         },
         (session, state) => session.Read(state.Setting.Id).Value == target(state.Setting)
-            && (state.Setting.Switch is not { } id || session.Read(id).Value == state.Setting.SwitchValue),
+            && (state.Setting.Switch is not { } id || session.Read(id).Value == 1),
         (backups, state) =>
         {
             var old = backups.GetValueOrDefault(state.Setting.Id);
             static uint? User(DrsValue value) => value.IsUser ? value.Value : null;
             // Applied follows every write, so switching between our own two values never replaces the original one.
             var value = old is not null && state.Current.IsUser && state.Current.Value == old.Applied ? old.UserValue : User(state.Current);
-            var switchValue = old is { WroteSwitch: true } && state.Switch.Value == state.Setting.SwitchValue ? old.SwitchUserValue : User(state.Switch);
+            var switchValue = old is { WroteSwitch: true } && state.Switch.Value == 1 ? old.SwitchUserValue : User(state.Switch);
             backups[state.Setting.Id] = new(value, target(state.Setting), state.Setting.Switch is not null, switchValue);
         }, keepBackup: true);
 

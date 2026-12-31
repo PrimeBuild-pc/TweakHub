@@ -1280,8 +1280,6 @@ SHA-256: {3}
   <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>게임이 허용하면 게임 설정 대신 여기서 고른 품질 수준으로 DLSS를 렌더링합니다. 품질은 성능보다 선명하지만 프레임이 적습니다.</value></data>
   <data name="NvidiaRayPresetName" xml:space="preserve"><value>DLSS Ray Reconstruction 프리셋</value></data>
   <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>DLSS Ray Reconstruction을 쓰는 게임이 드라이버의 최신 모델을 사용합니다. 새 모델은 프레임이 줄거나 화면이 달라 보일 수 있습니다.</value></data>
-  <data name="NvidiaLowLatencyName" xml:space="preserve"><value>저지연 모드</value></data>
-  <data name="NvidiaLowLatencyExplain" xml:space="preserve"><value>울트라는 각 프레임을 제때 직전에 그래픽 카드로 보내, 카드가 한계일 때 Reflex 없는 게임의 입력 지연을 줄입니다. 대신 프레임 저하나 끊김이 생길 수 있으며 사전 렌더링 프레임 1과 함께 쓰세요.</value></data>
   <data name="NvidiaFrameLimitName" xml:space="preserve"><value>최대 프레임 속도</value></data>
   <data name="NvidiaFrameLimitExplain" xml:space="preserve"><value>모든 게임을 화면 주사율 바로 아래로 제한해 G-SYNC를 유지하고 발열과 소음을 줄입니다. 대신 제한을 넘지 못하며, G-SYNC가 없으면 더 높은 프레임이 더 빨리 반응합니다.</value></data>
   <data name="NvidiaVsyncName" xml:space="preserve"><value>수직 동기</value></data>
@@ -1290,7 +1288,6 @@ SHA-256: {3}
   <data name="NvidiaThreadedExplain" xml:space="preserve"><value>주로 OpenGL 게임에서 드라이버 작업을 여러 CPU 코어에 나눕니다. CPU가 한계일 때 도움이 되지만 일부 오래된 게임은 끊기거나 종료됩니다.</value></data>
   <data name="NvidiaRebarName" xml:space="preserve"><value>Resizable BAR</value></data>
   <data name="NvidiaRebarExplain" xml:space="preserve"><value>NVIDIA는 테스트한 게임별로 Resizable BAR를 켭니다. 모든 게임에 강제하면 성능이 떨어지거나 일부가 충돌할 수 있고, BIOS에서 Resizable BAR를 켜야 작동합니다.</value></data>
-  <data name="NvidiaLatencyUltra" xml:space="preserve"><value>울트라</value></data>
   <data name="NvidiaFps" xml:space="preserve"><value>{0} FPS</value></data>
   <data name="NvidiaVsyncFast" xml:space="preserve"><value>빠름</value></data>
   <data name="NvidiaAutomatic" xml:space="preserve"><value>자동</value></data>

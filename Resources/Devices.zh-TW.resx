@@ -1280,8 +1280,6 @@ SHA-256：{3}
   <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>在遊戲允許時，讓 DLSS 遊戲以此處選擇的品質等級算繪，而非遊戲內的設定。品質模式比效能模式清晰，但幀數較少。</value></data>
   <data name="NvidiaRayPresetName" xml:space="preserve"><value>DLSS 光線重建預設</value></data>
   <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>讓使用 DLSS 光線重建的遊戲執行驅動程式提供的最新模型。新模型可能損失一些幀數或改變畫面觀感。</value></data>
-  <data name="NvidiaLowLatencyName" xml:space="preserve"><value>低延遲模式</value></data>
-  <data name="NvidiaLowLatencyExplain" xml:space="preserve"><value>超高模式在最後一刻才將每個畫面交給顯示卡，當顯示卡是瓶頸時可降低無 Reflex 遊戲的輸入延遲。代價：可能掉幀或卡頓；請搭配預先算繪畫面 1 使用。</value></data>
   <data name="NvidiaFrameLimitName" xml:space="preserve"><value>最大畫面播放速率</value></data>
   <data name="NvidiaFrameLimitExplain" xml:space="preserve"><value>將所有遊戲限制在略低於螢幕更新率，讓 G-SYNC 保持運作並減少發熱與噪音。代價：任何遊戲都無法超過上限，沒有 G-SYNC 時較高幀數反應較快。</value></data>
   <data name="NvidiaVsyncName" xml:space="preserve"><value>垂直同步</value></data>
@@ -1290,7 +1288,6 @@ SHA-256：{3}
   <data name="NvidiaThreadedExplain" xml:space="preserve"><value>讓驅動程式將自身工作分散到多個處理器核心，主要影響 OpenGL 遊戲。處理器是瓶頸時有幫助；少數舊遊戲會卡頓或當機。</value></data>
   <data name="NvidiaRebarName" xml:space="preserve"><value>Resizable BAR</value></data>
   <data name="NvidiaRebarExplain" xml:space="preserve"><value>NVIDIA 經測試後逐一為遊戲啟用 Resizable BAR。在所有遊戲中強制啟用可能降低效能或使部分遊戲當機，且需在 BIOS 中開啟 Resizable BAR 才有效。</value></data>
-  <data name="NvidiaLatencyUltra" xml:space="preserve"><value>超高</value></data>
   <data name="NvidiaFps" xml:space="preserve"><value>{0} FPS</value></data>
   <data name="NvidiaVsyncFast" xml:space="preserve"><value>快速</value></data>
   <data name="NvidiaAutomatic" xml:space="preserve"><value>自動</value></data>

@@ -158,18 +158,6 @@ public class NvidiaSettingsTests
     }
 
     [Test]
-    public void LowLatencyUltraWritesWhatTheControlPanelShowsAndPutsBothBack()
-    {
-        const uint ultra = NvidiaSettingsService.LowLatency, shown = NvidiaSettingsService.LowLatencyShown;
-        _driver.User[shown] = 1; // "On" chosen in the Control Panel before
-        Assert.That(_service.Apply([ultra]), Is.Null);
-        Assert.That(_driver.User, Is.EquivalentTo(new Dictionary<uint, uint> { [ultra] = 1, [shown] = 2 }));
-        Assert.That(State(ultra).IsAtTarget, Is.True);
-        Assert.That(_service.Restore([ultra]), Is.Null);
-        Assert.That(_driver.User, Is.EquivalentTo(new Dictionary<uint, uint> { [shown] = 1 }));
-    }
-
-    [Test]
     public void TheRayReconstructionPresetIsAppliedWithItsOwnOverride()
     {
         const uint preset = NvidiaSettingsService.RayPreset;
@@ -209,8 +197,7 @@ public class NvidiaSettingsTests
     [Test]
     public void UnpublishedSettingsDoNotNeedTheDriverToNameThem()
     {
-        _driver.Unknown.UnionWith([NvidiaSettingsService.LowLatency, NvidiaSettingsService.LowLatencyShown, NvidiaSettingsService.ResizableBar]);
-        Assert.That(State(NvidiaSettingsService.LowLatency).CanApply, Is.True);
+        _driver.Unknown.Add(NvidiaSettingsService.ResizableBar);
         Assert.That(State(NvidiaSettingsService.ResizableBar).CanApply, Is.True);
     }
 

@@ -92,7 +92,7 @@ public class LocalizationTests
         "pt/UI:SplashInterface", "tr/Devices:PlatformTitle", "tr/Devices:PriorityNormal", "uk/Scripts:Playbooks", "vi/Security:CheckSecureBoot",
         "it/Latency:ColumnDriver", "pt/Latency:ColumnDriver",
         "de/Devices:NvidiaPreset", "id/Devices:NvidiaPreset", "it/Devices:NvidiaPreset", "pl/Devices:NvidiaPreset",
-        "Devices:NvidiaRebarName", "Devices:NvidiaLatencyUltra",
+        "Devices:NvidiaRebarName",
         "fr/Latency:ColumnTotal", "es/Latency:ColumnTotal", "pt/Latency:ColumnTotal", "de/Latency:ColumnCpus", "pt/Latency:ColumnCpus"
     ];
 

@@ -1278,8 +1278,6 @@ SHA-256: {3}
   <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>Игры с DLSS рендерятся с выбранным здесь уровнем качества вместо заданного в игре, если игра это позволяет. «Качество» чётче «Производительности», но даёт меньше кадров.</value></data>
   <data name="NvidiaRayPresetName" xml:space="preserve"><value>Пресет DLSS Ray Reconstruction</value></data>
   <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>Игры с DLSS Ray Reconstruction используют самую новую модель, которую предлагает драйвер. Новая модель может стоить кадров или изменить картинку.</value></data>
-  <data name="NvidiaLowLatencyName" xml:space="preserve"><value>Режим низкой задержки</value></data>
-  <data name="NvidiaLowLatencyExplain" xml:space="preserve"><value>«Ультра» передаёт каждый кадр видеокарте точно в срок и снижает задержку ввода в играх без Reflex, когда всё упирается в карту. Цена: меньше кадров или рывки; используйте с 1 заранее подготовленным кадром.</value></data>
   <data name="NvidiaFrameLimitName" xml:space="preserve"><value>Максимальная частота кадров</value></data>
   <data name="NvidiaFrameLimitExplain" xml:space="preserve"><value>Ограничивает каждую игру чуть ниже частоты экрана: G-SYNC остаётся активным, меньше нагрев и шум. Цена: выше лимита не будет, а без G-SYNC больше кадров давали бы более быстрый отклик.</value></data>
   <data name="NvidiaVsyncName" xml:space="preserve"><value>Вертикальная синхронизация</value></data>
@@ -1288,7 +1286,6 @@ SHA-256: {3}
   <data name="NvidiaThreadedExplain" xml:space="preserve"><value>Позволяет драйверу распределять свою работу по нескольким ядрам, в основном в играх на OpenGL. Помогает, когда всё упирается в процессор; некоторые старые игры дёргаются или вылетают.</value></data>
   <data name="NvidiaRebarName" xml:space="preserve"><value>Resizable BAR</value></data>
   <data name="NvidiaRebarExplain" xml:space="preserve"><value>NVIDIA включает Resizable BAR для каждой игры после проверки. Принудительное включение везде может снизить производительность или вызвать вылеты; работает только при включённом Resizable BAR в BIOS.</value></data>
-  <data name="NvidiaLatencyUltra" xml:space="preserve"><value>Ультра</value></data>
   <data name="NvidiaFps" xml:space="preserve"><value>{0} FPS</value></data>
   <data name="NvidiaVsyncFast" xml:space="preserve"><value>Быстрая</value></data>
   <data name="NvidiaAutomatic" xml:space="preserve"><value>автоматически</value></data>

@@ -1280,8 +1280,6 @@ SHA-256: {3}
   <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>يجعل ألعاب DLSS تُعرَض بمستوى الجودة المختار هنا بدلًا من المحدد داخل اللعبة، إذا سمحت اللعبة. «الجودة» أوضح من «الأداء» لكنها تعطي إطارات أقل.</value></data>
   <data name="NvidiaRayPresetName" xml:space="preserve"><value>إعداد DLSS Ray Reconstruction المسبق</value></data>
   <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>تستخدم الألعاب التي تعتمد DLSS Ray Reconstruction أحدث نموذج يوفره برنامج التشغيل. قد يكلف النموذج الأحدث بعض الإطارات أو يغيّر مظهر الصورة.</value></data>
-  <data name="NvidiaLowLatencyName" xml:space="preserve"><value>وضع زمن الانتقال المنخفض</value></data>
-  <data name="NvidiaLowLatencyExplain" xml:space="preserve"><value>يسلّم «فائق» كل إطار لبطاقة الرسومات في اللحظة المناسبة فيقلل تأخر الإدخال في الألعاب دون Reflex عندما تكون البطاقة هي الحد. الكلفة: إطارات أقل أو تقطّع؛ استخدمه مع إطار واحد مُعد مسبقًا.</value></data>
   <data name="NvidiaFrameLimitName" xml:space="preserve"><value>الحد الأقصى لمعدل الإطارات</value></data>
   <data name="NvidiaFrameLimitExplain" xml:space="preserve"><value>يحدّ كل لعبة بأقل قليلًا من معدل تحديث الشاشة ليبقى G-SYNC نشطًا وتقل الحرارة والضجيج. الكلفة: لا تتجاوز أي لعبة الحد، ودون G-SYNC تستجيب الإطارات الأعلى أسرع.</value></data>
   <data name="NvidiaVsyncName" xml:space="preserve"><value>المزامنة العمودية</value></data>
@@ -1290,7 +1288,6 @@ SHA-256: {3}
   <data name="NvidiaThreadedExplain" xml:space="preserve"><value>يسمح لبرنامج التشغيل بتوزيع عمله على عدة أنوية، خصوصًا في ألعاب OpenGL. يفيد عندما يكون المعالج هو الحد؛ وبعض الألعاب القديمة تتقطع أو تتعطل.</value></data>
   <data name="NvidiaRebarName" xml:space="preserve"><value>Resizable BAR</value></data>
   <data name="NvidiaRebarExplain" xml:space="preserve"><value>تفعّل NVIDIA ميزة Resizable BAR لكل لعبة بعد اختبارها. فرضها في كل الألعاب قد يخفض الأداء أو يعطل بعضها، ولا تعمل إلا بتفعيل Resizable BAR في BIOS.</value></data>
-  <data name="NvidiaLatencyUltra" xml:space="preserve"><value>فائق</value></data>
   <data name="NvidiaFps" xml:space="preserve"><value>{0} FPS</value></data>
   <data name="NvidiaVsyncFast" xml:space="preserve"><value>سريعة</value></data>
   <data name="NvidiaAutomatic" xml:space="preserve"><value>تلقائي</value></data>
