@@ -215,6 +215,7 @@ internal sealed class NvidiaSettingsService(INvidiaDrs driver, string backupPath
         lock (_lock)
         {
             List<NvidiaSettingState> states;
+            string? writing = null; // the setting at hand, so a refusal can name it
             try
             {
                 var backups = LoadBackups();
@@ -236,7 +237,12 @@ internal sealed class NvidiaSettingsService(INvidiaDrs driver, string backupPath
                     }
                     try
                     {
-                        foreach (var state in states) change(session, state);
+                        foreach (var state in states)
+                        {
+                            writing = state.Name;
+                            change(session, state);
+                        }
+                        writing = null;
                         session.Save();
                     }
                     catch (NvidiaDrsException) when (backUp is not null)
@@ -258,7 +264,7 @@ internal sealed class NvidiaSettingsService(INvidiaDrs driver, string backupPath
             }
             catch (NvidiaDrsException ex)
             {
-                return ex.Status == NvidiaDrsException.InvalidUserPrivilege ? L.Get("Devices:NvidiaNeedsAdministrator") : L.Format("Devices:NvidiaError", ex.Message);
+                return ex.Status == NvidiaDrsException.InvalidUserPrivilege ? L.Get("Devices:NvidiaNeedsAdministrator") : L.Format("Devices:NvidiaError", writing is null ? ex.Message : $"{writing}: {ex.Message}");
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return ex.Message; }
         }

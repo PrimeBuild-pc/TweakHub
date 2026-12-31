@@ -12,8 +12,9 @@ namespace TweakHub.Views;
 /// <summary>Switches for the NVIDIA App's overlay and automatic features; hidden where there is nothing to switch.</summary>
 public partial class NvidiaAppPanel : UserControl
 {
-    internal sealed record Option(NvidiaAppFeature Feature, bool IsOn)
+    internal sealed record Option(NvidiaAppFeature Feature)
     {
+        public bool IsOn { get; set; }
         public string Name => L.Get($"Devices:NvidiaApp{Feature}Name");
         public string Description => L.Get($"Devices:NvidiaApp{Feature}Explain");
     }
@@ -36,7 +37,7 @@ public partial class NvidiaAppPanel : UserControl
             var options = await Task.Run(() => Enum.GetValues<NvidiaAppFeature>()
                 .Select(feature => (feature, on: _service.Read(feature)))
                 .Where(item => item.on is not null)
-                .Select(item => new Option(item.feature, item.on!.Value)).ToList());
+                .Select(item => new Option(item.feature) { IsOn = item.on!.Value }).ToList());
             OptionList.ItemsSource = options;
             Visibility = options.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
         }
@@ -53,12 +54,14 @@ public partial class NvidiaAppPanel : UserControl
         try
         {
             _service.Write(option.Feature, toggle.IsOn);
+            // The list is not rebuilt after a change that worked: the switch keeps the keyboard focus.
+            option.IsOn = toggle.IsOn;
             RestartText.Visibility = Visibility.Visible;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or SecurityException)
         {
             await AppDialog.ShowErrorAsync(Window.GetWindow(this), L.Get("Devices:NvidiaAppTitle"), ex.Message);
+            await ShowAsync();
         }
-        await ShowAsync();
     }
 }
