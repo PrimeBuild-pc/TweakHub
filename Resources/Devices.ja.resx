@@ -557,6 +557,25 @@
   <data name="CheckMpoExplain" xml:space="preserve">
     <value>OverlayTestMode は MPO を無効にします。GPU のちらつきが直る場合のみ維持してください。それ以外では MPO がウィンドウ表示のゲームのレイテンシーを下げます。</value>
   </data>
+  <data name="DisplayPanelTitle" xml:space="preserve"><value>ディスプレイ</value></data>
+  <data name="DisplayPanelDescription" xml:space="preserve"><value>各画面のリフレッシュレートと、NVIDIA カードで表示している画面の色信号です。誤った選択をすると画面が真っ黒になることがあります。確認しなければ変更は自動的に元に戻ります。制限レンジは、それを必要とするテレビの場合にのみ選んでください。</value></data>
+  <data name="DisplayPanelScreen" xml:space="preserve"><value>画面 {0}: {1} × {2}</value></data>
+  <data name="DisplayPanelMain" xml:space="preserve"><value>メイン</value></data>
+  <data name="DisplayPanelRefresh" xml:space="preserve"><value>リフレッシュレート: {0} Hz。この解像度の最大値: {1} Hz。</value></data>
+  <data name="DisplayPanelSwitch" xml:space="preserve"><value>{0} Hz に切り替える</value></data>
+  <data name="DisplayPanelRestoreRefresh" xml:space="preserve"><value>{0} Hz に戻す</value></data>
+  <data name="DisplayPanelColorNow" xml:space="preserve"><value>出力カラー: {0}</value></data>
+  <data name="DisplayPanelColorChoice" xml:space="preserve"><value>出力カラー</value></data>
+  <data name="DisplayPanelApply" xml:space="preserve"><value>適用</value></data>
+  <data name="DisplayPanelRestoreColor" xml:space="preserve"><value>以前のカラーに戻す</value></data>
+  <data name="DisplayPanelFull" xml:space="preserve"><value>フルレンジ</value></data>
+  <data name="DisplayPanelLimited" xml:space="preserve"><value>制限レンジ</value></data>
+  <data name="DisplayPanelAutomatic" xml:space="preserve"><value>自動レンジ</value></data>
+  <data name="DisplayPanelKeepQuestion" xml:space="preserve"><value>この設定を維持しますか？{0} 秒後に以前の設定に戻ります。</value></data>
+  <data name="DisplayPanelKeep" xml:space="preserve"><value>維持</value></data>
+  <data name="DisplayPanelRevert" xml:space="preserve"><value>元に戻す</value></data>
+  <data name="DisplayPanelRefused" xml:space="preserve"><value>Windows またはドライバーがこのモードを拒否しました。何も変更されていません。</value></data>
+  <data name="DisplayPanelNotKept" xml:space="preserve"><value>ドライバーが新しいカラー設定を保持しませんでした。以前の設定に戻しました。</value></data>
   <data name="TroubleshootingTitle" xml:space="preserve">
     <value>トラブルシューティング</value>
   </data>

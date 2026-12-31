@@ -24,6 +24,14 @@ public static class AppDialog
         bool topmost = false) =>
         Task.FromResult(Show(owner, title, message, primaryButtonText ?? L.Get("UI:Yes"), secondaryButtonText ?? L.Get("UI:No"), kind, topmost));
 
+    /// <summary>Asks whether to keep a change already made; no answer within <paramref name="seconds"/> means no.</summary>
+    internal static Task<bool> ConfirmKeepAsync(Window? owner, string title, Func<int, string> message, int seconds, string keep, string revert)
+    {
+        var dialog = new AppDialogWindow(title, message(seconds), keep, revert, DialogKind.Warning) { Topmost = true };
+        dialog.SetCountdown(seconds, message);
+        return Task.FromResult(Show(owner, dialog));
+    }
+
     public static Task ShowRestartRequiredAsync(Window? owner, string message) => ShowAsync(owner, L.Get("UI:RestartRequired"), message);
 
     internal static Task<bool?> ConfirmWithAlternativeAsync(Window? owner, string title, string message, string primary, string alternative)
