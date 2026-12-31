@@ -1207,6 +1207,29 @@ Az eltávolítás a TweakHubból nem vonható vissza. Az eltávolított eszköz 
   <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>Kikapcsolja az NVIDIA Anselt, a fotómód és a játékszűrők mögötti funkciót. Ára: kikapcsolva egyik sem működik.</value></data>
   <data name="NvidiaDlssPresetName" xml:space="preserve"><value>DLSS modell-előbeállítás</value></data>
   <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>A DLSS-t használó játékok az itt választott modell-előbeállítást használják. Nincs hatása, ha a játék DLSS-verziója nem tartalmazza. Az NVIDIA szerint a legújabb modellek az RTX 20 és 30 kártyákon több teljesítménybe kerülnek, ezeknek a K előbeállítás jobb lehet. A legújabb előbeállítás úgy működik, mint az NVIDIA App „Ajánlott” lehetősége: K Minőség és Kiegyensúlyozott, M Teljesítmény, L Ultra teljesítmény módban.</value></data>
+  <data name="NvidiaDlssModeName" xml:space="preserve"><value>DLSS Super Resolution mód</value></data>
+  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>A DLSS-es játékok a játékban beállított helyett az itt választott minőségi szinten renderelnek, ha a játék engedi. A Minőség élesebb a Teljesítménynél, de kevesebb képkockát ad.</value></data>
+  <data name="NvidiaRayPresetName" xml:space="preserve"><value>DLSS Ray Reconstruction előbeállítás</value></data>
+  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>A DLSS Ray Reconstructiont használó játékok az illesztőprogram legújabb modelljét futtatják. Az újabb modell képkockákba kerülhet vagy megváltoztathatja a képet.</value></data>
+  <data name="NvidiaLowLatencyName" xml:space="preserve"><value>Alacsony késleltetésű mód</value></data>
+  <data name="NvidiaLowLatencyExplain" xml:space="preserve"><value>Az Ultra minden képkockát éppen időben ad át a videokártyának, és Reflex nélküli játékokban csökkenti a bemeneti késést, ha a kártya a korlát. Ára: kevesebb képkocka vagy akadás; 1 előre renderelt képkockával használd.</value></data>
+  <data name="NvidiaFrameLimitName" xml:space="preserve"><value>Legnagyobb képkockasebesség</value></data>
+  <data name="NvidiaFrameLimitExplain" xml:space="preserve"><value>Minden játékot kissé a képernyő frissítése alatt korlátoz, így a G-SYNC aktív marad, kevesebb a hő és a zaj. Ára: egy játék sem lépi túl, pedig G-SYNC nélkül a több képkocka gyorsabban reagálna.</value></data>
+  <data name="NvidiaVsyncName" xml:space="preserve"><value>Függőleges szinkron</value></data>
+  <data name="NvidiaVsyncExplain" xml:space="preserve"><value>Kikapcsolva a legkisebb a késés, de a kép széttörhet. Kényszerítve megszűnik a törés (G-SYNC mellett szokásos), némi késés és a képernyőhöz kötött képkockaszám árán.</value></data>
+  <data name="NvidiaThreadedName" xml:space="preserve"><value>Szálas optimalizálás</value></data>
+  <data name="NvidiaThreadedExplain" xml:space="preserve"><value>Az illesztőprogram több processzormagra oszthatja a saját munkáját, főleg OpenGL-játékokban. Segít, ha a processzor a korlát; néhány régebbi játék akadozik vagy összeomlik.</value></data>
+  <data name="NvidiaRebarName" xml:space="preserve"><value>Resizable BAR</value></data>
+  <data name="NvidiaRebarExplain" xml:space="preserve"><value>Az NVIDIA tesztelés után játékonként kapcsolja be a Resizable BAR-t. Minden játékban kényszerítve csökkentheti a teljesítményt vagy összeomlást okozhat, és csak a BIOS-ban engedélyezve működik.</value></data>
+  <data name="NvidiaLatencyUltra" xml:space="preserve"><value>Ultra</value></data>
+  <data name="NvidiaFps" xml:space="preserve"><value>{0} FPS</value></data>
+  <data name="NvidiaVsyncFast" xml:space="preserve"><value>Gyors</value></data>
+  <data name="NvidiaAutomatic" xml:space="preserve"><value>automatikus</value></data>
+  <data name="NvidiaDlssMode0" xml:space="preserve"><value>Teljesítmény</value></data>
+  <data name="NvidiaDlssMode1" xml:space="preserve"><value>Kiegyensúlyozott</value></data>
+  <data name="NvidiaDlssMode2" xml:space="preserve"><value>Minőség</value></data>
+  <data name="NvidiaDlssMode5" xml:space="preserve"><value>Ultra teljesítmény</value></data>
+  <data name="NvidiaDlssMode6" xml:space="preserve"><value>Egyéni</value></data>
   <data name="CheckPowerPlan" xml:space="preserve"><value>Nagy teljesítményű energiaséma</value></data>
   <data name="CheckPowerPlanExplain" xml:space="preserve"><value>Nagy teljesítményű vagy Maximális teljesítményű séma aktív. A TweakHub alapesetben a Kiegyensúlyozott sémát ajánlja, mert nem tud minden processzort megítélni; ez nem feltétlenül hiba. A sémát itt módosíthatja: „Energiaséma”.</value></data>
   <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>A Virtuálisgép-platform be van kapcsolva</value></data>

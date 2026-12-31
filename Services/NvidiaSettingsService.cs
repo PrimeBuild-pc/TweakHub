@@ -1,14 +1,17 @@
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using TweakHub.Localization;
 
 namespace TweakHub.Services;
 
-/// <summary>A documented global driver setting (NvApiDriverSettings.h) and the value TweakHub suggests for it.</summary>
+/// <summary>A global driver setting (NvApiDriverSettings.h or NVIDIA Profile Inspector) and the value TweakHub suggests for it.</summary>
 /// <param name="Key">Prefix of its strings: name, explanation and cost.</param>
 /// <param name="Alternative">A second documented value offered on its own button, for users the suggestion does not suit.</param>
-/// <param name="Switch">A second setting the driver needs at 1 before it uses this one.</param>
-internal sealed record NvidiaSetting(uint Id, string Key, uint Target, uint? Alternative = null, uint? Switch = null);
+/// <param name="Switch">A second setting written together with this one, without which it does not count as set.</param>
+/// <param name="SwitchValue">What the second setting is written to.</param>
+/// <param name="Unlisted">Not in NVIDIA's public header: the driver stores it but has no name for it, so it cannot be asked whether it knows it.</param>
+internal sealed record NvidiaSetting(uint Id, string Key, uint Target, uint? Alternative = null, uint? Switch = null, uint SwitchValue = 1, bool Unlisted = false);
 
 /// <summary>What is needed to put a setting back: the user's own value, or null when the driver decided.</summary>
 internal sealed record NvidiaSettingBackup(uint? UserValue, uint Applied, bool WroteSwitch = false, uint? SwitchUserValue = null);
@@ -17,7 +20,7 @@ internal sealed record NvidiaSettingBackup(uint? UserValue, uint Applied, bool W
 internal sealed record NvidiaSettingState(NvidiaSetting Setting, bool Supported, DrsValue Current, NvidiaSettingBackup? Backup)
 {
     public DrsValue Switch { get; init; }
-    private bool SwitchedOn => Setting.Switch is null || Switch.Value == 1;
+    private bool SwitchedOn => Setting.Switch is null || Switch.Value == Setting.SwitchValue;
     public string Name => L.Get($"Devices:{Setting.Key}Name");
     public string Explanation => L.Get($"Devices:{Setting.Key}Explain");
     public string CurrentText => !Supported ? L.Get("Devices:NvidiaUnsupported")
@@ -41,15 +44,30 @@ internal sealed record NvidiaSettingState(NvidiaSetting Setting, bool Supported,
             NvidiaSettingsService.PreRenderedFrames when number == 0 => L.Get("Devices:NvidiaApplicationDecides"),
             NvidiaSettingsService.ShaderCacheSize when number == uint.MaxValue => L.Get("Devices:NvidiaUnlimited"),
             NvidiaSettingsService.AnisoSampleOptimization or NvidiaSettingsService.GameFilters when number <= 1 => L.Get(number == 0 ? "Devices:NvidiaOff" : "Devices:NvidiaOn"),
-            NvidiaSettingsService.DlssPreset when number == 0 => L.Get("Devices:NvidiaApplicationDecides"),
-            NvidiaSettingsService.DlssPreset when number == NvidiaSettingsService.DlssPresetLatest => L.Get("Devices:NvidiaPresetLatest"),
-            NvidiaSettingsService.DlssPreset when number <= 15 => L.Format("Devices:NvidiaPreset", (char)('A' + number - 1)),
+            NvidiaSettingsService.DlssPreset or NvidiaSettingsService.RayPreset when number == 0 => L.Get("Devices:NvidiaApplicationDecides"),
+            NvidiaSettingsService.DlssPreset or NvidiaSettingsService.RayPreset when number == NvidiaSettingsService.DlssPresetLatest => L.Get("Devices:NvidiaPresetLatest"),
+            NvidiaSettingsService.DlssPreset or NvidiaSettingsService.RayPreset when number <= 15 => L.Format("Devices:NvidiaPreset", (char)('A' + number - 1)),
+            NvidiaSettingsService.LowLatency when number <= 1 => L.Get(number == 0 ? "Devices:NvidiaOff" : "Devices:NvidiaLatencyUltra"),
+            NvidiaSettingsService.FrameRateLimit when number == 0 => L.Get("Devices:NvidiaOff"),
+            NvidiaSettingsService.FrameRateLimit when number <= 1023 => L.Format("Devices:NvidiaFps", number), // FRL_FPS_MAX
+            NvidiaSettingsService.VSync when number == NvidiaSettingsService.VSyncApplication => L.Get("Devices:NvidiaApplicationDecides"),
+            NvidiaSettingsService.VSync when number == NvidiaSettingsService.VSyncOff => L.Get("Devices:NvidiaOff"),
+            NvidiaSettingsService.VSync when number == NvidiaSettingsService.VSyncOn => L.Get("Devices:NvidiaOn"),
+            NvidiaSettingsService.VSync when number == 0x18888888 => L.Get("Devices:NvidiaVsyncFast"), // VSYNCMODE_VIRTUAL
+            NvidiaSettingsService.VSync when number == 0x32610244 => "1/2",
+            NvidiaSettingsService.VSync when number == 0x71271021 => "1/3",
+            NvidiaSettingsService.VSync when number == 0x13245256 => "1/4",
+            NvidiaSettingsService.ThreadedOptimization when number <= 2 => L.Get(number switch { 0 => "Devices:NvidiaAutomatic", 1 => "Devices:NvidiaOn", _ => "Devices:NvidiaOff" }),
+            NvidiaSettingsService.DlssMode when number == 3 => L.Get("Devices:NvidiaApplicationDecides"),
+            NvidiaSettingsService.DlssMode when number == 4 => "DLAA",
+            NvidiaSettingsService.DlssMode when number <= 6 => L.Get($"Devices:NvidiaDlssMode{number}"),
+            NvidiaSettingsService.ResizableBar when number <= 1 => L.Get(number == 0 ? "Devices:NvidiaOff" : "Devices:NvidiaOn"),
             _ => number.ToString(L.Culture)
         };
 }
 
 /// <summary>A small set of global NVIDIA driver settings: read, apply with a backup, verify, restore exactly.</summary>
-internal sealed class NvidiaSettingsService(INvidiaDrs driver, string backupPath)
+internal sealed class NvidiaSettingsService(INvidiaDrs driver, string backupPath, Func<int>? refreshRate = null)
 {
     public static NvidiaSettingsService Instance { get; } = new(new NvidiaDrs(), Path.Combine(AppDataPath.UndoPath, "nvidia-driver-settings.json"));
 
@@ -57,6 +75,14 @@ internal sealed class NvidiaSettingsService(INvidiaDrs driver, string backupPath
     // PS_TEXFILTER_ANISO_OPTS2, ANSEL_ENABLE, NGX_DLSS_SR_OVERRIDE_RENDER_PRESET_SELECTION, NGX_DLSS_SR_OVERRIDE.
     internal const uint PowerMode = 0x1057EB71, PreRenderedFrames = 0x007BA09E, TextureQuality = 0x00CE2691, ShaderCacheSize = 0x00AC8497;
     internal const uint AnisoSampleOptimization = 0x00E73211, GameFilters = 0x1075D972, DlssPreset = 0x10E41DF3, DlssPresetLatest = 0x00FFFFFF, DlssOverride = 0x10E41E01;
+
+    // Also in the header: FRL_FPS, VSYNCMODE, OGL_THREAD_CONTROL, NGX_DLSS_SR_MODE, NGX_DLSS_RR_OVERRIDE_RENDER_PRESET_SELECTION, NGX_DLSS_RR_OVERRIDE.
+    internal const uint FrameRateLimit = 0x10835002, VSync = 0x00A879CF, ThreadedOptimization = 0x20C1221E;
+    internal const uint DlssMode = 0x10AFB768, RayPreset = 0x10E41DF7, RayOverride = 0x10E41E02;
+    internal const uint VSyncApplication = 0x60925292, VSyncOff = 0x08416747, VSyncOn = 0x47814940;
+    // Not in the header, from NVIDIA Profile Inspector's CustomSettingNames.xml: "Ultra Low Latency - Enabled" and "- CPL State"
+    // (what the Control Panel shows, 2 = Ultra), and "rBAR - Enable", which NVIDIA's own game profiles use.
+    internal const uint LowLatency = 0x10835000, LowLatencyShown = 0x0005F543, ResizableBar = 0x000F00BA;
 
     internal static readonly NvidiaSetting[] Settings =
     [
@@ -67,13 +93,40 @@ internal sealed class NvidiaSettingsService(INvidiaDrs driver, string backupPath
         new(AnisoSampleOptimization, "NvidiaAnisoOptimization", 1),
         new(GameFilters, "NvidiaGameFilters", 0),
         // Latest with the override on is what the NVIDIA App writes for "Recommended": the model follows the DLSS mode.
-        new(DlssPreset, "NvidiaDlssPreset", DlssPresetLatest, 11, DlssOverride)
+        new(DlssPreset, "NvidiaDlssPreset", DlssPresetLatest, 11, DlssOverride),
+        new(DlssMode, "NvidiaDlssMode", 2, 0), // quality, or performance
+        new(RayPreset, "NvidiaRayPreset", DlssPresetLatest, Switch: RayOverride),
+        new(LowLatency, "NvidiaLowLatency", 1, Switch: LowLatencyShown, SwitchValue: 2, Unlisted: true),
+        new(FrameRateLimit, "NvidiaFrameLimit", 60), // SettingsFor raises it to suit the screen
+        new(VSync, "NvidiaVsync", VSyncOff, VSyncOn),
+        new(ThreadedOptimization, "NvidiaThreaded", 1, 2), // OGL_THREAD_CONTROL_ENABLE, or DISABLE
+        new(ResizableBar, "NvidiaRebar", 1, 0, Unlisted: true)
     ];
 
-    /// <summary>The same list with the values suggested for this card.</summary>
-    internal static IEnumerable<NvidiaSetting> SettingsFor(string gpu) => !IsRtx20Or30(gpu) ? Settings
+    /// <summary>The same list with the values suggested for this card and screen.</summary>
+    internal static IEnumerable<NvidiaSetting> SettingsFor(string gpu, int refreshRate) => Settings.Select(setting => setting.Id switch
+    {
         // NVIDIA notes that RTX 20 and 30 cards pay more for the newest models and may prefer preset K (11).
-        : Settings.Select(setting => setting.Id == DlssPreset ? setting with { Target = 11, Alternative = DlssPresetLatest } : setting);
+        DlssPreset when IsRtx20Or30(gpu) => setting with { Target = 11, Alternative = DlssPresetLatest },
+        // Just under the refresh rate keeps a G-SYNC screen inside its range; 60 stays on offer for less heat and noise.
+        FrameRateLimit when refreshRate > 63 => setting with { Target = (uint)Math.Min(refreshRate - 3, 1023), Alternative = 60 },
+        _ => setting
+    });
+
+    private const int VerticalRefresh = 116; // VREFRESH
+
+    [DllImport("user32.dll")] private static extern IntPtr GetDC(IntPtr window);
+    [DllImport("user32.dll")] private static extern int ReleaseDC(IntPtr window, IntPtr context);
+    [DllImport("gdi32.dll")] private static extern int GetDeviceCaps(IntPtr context, int index);
+
+    /// <summary>The main screen's refresh rate in Hz; 0 or 1 when Windows does not say.</summary>
+    private static int ScreenRefreshRate()
+    {
+        var context = GetDC(IntPtr.Zero);
+        if (context == IntPtr.Zero) return 0;
+        try { return GetDeviceCaps(context, VerticalRefresh); }
+        finally { _ = ReleaseDC(IntPtr.Zero, context); }
+    }
 
     // Turing and Ampere, desktop, laptop and workstation names. "RTX 2000 Ada" is newer and must not match.
     internal static bool IsRtx20Or30(string gpu) =>
@@ -95,11 +148,11 @@ internal sealed class NvidiaSettingsService(INvidiaDrs driver, string backupPath
         }
     }
 
-    private static List<NvidiaSettingState> Read(INvidiaDrsSession session, Dictionary<uint, NvidiaSettingBackup> backups) => SettingsFor(session.GpuName).Select(setting =>
+    private List<NvidiaSettingState> Read(INvidiaDrsSession session, Dictionary<uint, NvidiaSettingBackup> backups) => SettingsFor(session.GpuName, (refreshRate ?? ScreenRefreshRate)()).Select(setting =>
     {
         try
         {
-            if (session.Supports(setting.Id) && (setting.Switch is not { } id || session.Supports(id)))
+            if (setting.Unlisted || session.Supports(setting.Id) && (setting.Switch is not { } id || session.Supports(id)))
                 return new NvidiaSettingState(setting, true, session.Read(setting.Id), backups.GetValueOrDefault(setting.Id))
                 {
                     Switch = setting.Switch is { } other ? session.Read(other) : default
@@ -119,17 +172,17 @@ internal sealed class NvidiaSettingsService(INvidiaDrs driver, string backupPath
         (session, state) =>
         {
             session.Write(state.Setting.Id, target(state.Setting));
-            if (state.Setting.Switch is { } id) session.Write(id, 1);
+            if (state.Setting.Switch is { } id) session.Write(id, state.Setting.SwitchValue);
         },
         (session, state) => session.Read(state.Setting.Id).Value == target(state.Setting)
-            && (state.Setting.Switch is not { } id || session.Read(id).Value == 1),
+            && (state.Setting.Switch is not { } id || session.Read(id).Value == state.Setting.SwitchValue),
         (backups, state) =>
         {
             var old = backups.GetValueOrDefault(state.Setting.Id);
             static uint? User(DrsValue value) => value.IsUser ? value.Value : null;
             // Applied follows every write, so switching between our own two values never replaces the original one.
             var value = old is not null && state.Current.IsUser && state.Current.Value == old.Applied ? old.UserValue : User(state.Current);
-            var switchValue = old is { WroteSwitch: true } && state.Switch.Value == 1 ? old.SwitchUserValue : User(state.Switch);
+            var switchValue = old is { WroteSwitch: true } && state.Switch.Value == state.Setting.SwitchValue ? old.SwitchUserValue : User(state.Switch);
             backups[state.Setting.Id] = new(value, target(state.Setting), state.Setting.Switch is not null, switchValue);
         }, keepBackup: true);
 

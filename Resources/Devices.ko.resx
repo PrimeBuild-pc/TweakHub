@@ -1207,6 +1207,29 @@ SHA-256: {3}
   <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>사진 모드와 게임 필터에 쓰이는 드라이버 기능 NVIDIA Ansel을 끕니다. 단점: 꺼져 있는 동안 둘 다 작동하지 않습니다.</value></data>
   <data name="NvidiaDlssPresetName" xml:space="preserve"><value>DLSS 모델 프리셋</value></data>
   <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>DLSS를 사용하는 게임이 여기서 고른 모델 프리셋을 사용합니다. 게임의 DLSS 버전에 해당 프리셋이 없으면 효과가 없습니다. NVIDIA는 최신 모델이 RTX 20 및 30 카드에서 성능 부담이 더 크며 이 경우 프리셋 K가 나을 수 있다고 안내합니다. 최신 프리셋은 NVIDIA App의 "권장"처럼 작동합니다. 품질과 균형에서는 K, 성능에서는 M, 울트라 성능에서는 L입니다.</value></data>
+  <data name="NvidiaDlssModeName" xml:space="preserve"><value>DLSS Super Resolution 모드</value></data>
+  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>게임이 허용하면 게임 설정 대신 여기서 고른 품질 수준으로 DLSS를 렌더링합니다. 품질은 성능보다 선명하지만 프레임이 적습니다.</value></data>
+  <data name="NvidiaRayPresetName" xml:space="preserve"><value>DLSS Ray Reconstruction 프리셋</value></data>
+  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>DLSS Ray Reconstruction을 쓰는 게임이 드라이버의 최신 모델을 사용합니다. 새 모델은 프레임이 줄거나 화면이 달라 보일 수 있습니다.</value></data>
+  <data name="NvidiaLowLatencyName" xml:space="preserve"><value>저지연 모드</value></data>
+  <data name="NvidiaLowLatencyExplain" xml:space="preserve"><value>울트라는 각 프레임을 제때 직전에 그래픽 카드로 보내, 카드가 한계일 때 Reflex 없는 게임의 입력 지연을 줄입니다. 대신 프레임 저하나 끊김이 생길 수 있으며 사전 렌더링 프레임 1과 함께 쓰세요.</value></data>
+  <data name="NvidiaFrameLimitName" xml:space="preserve"><value>최대 프레임 속도</value></data>
+  <data name="NvidiaFrameLimitExplain" xml:space="preserve"><value>모든 게임을 화면 주사율 바로 아래로 제한해 G-SYNC를 유지하고 발열과 소음을 줄입니다. 대신 제한을 넘지 못하며, G-SYNC가 없으면 더 높은 프레임이 더 빨리 반응합니다.</value></data>
+  <data name="NvidiaVsyncName" xml:space="preserve"><value>수직 동기</value></data>
+  <data name="NvidiaVsyncExplain" xml:space="preserve"><value>끄면 입력 지연이 가장 낮지만 화면이 찢어질 수 있습니다. 강제로 켜면 찢김이 사라지지만(G-SYNC에서 흔함) 지연이 조금 늘고 프레임이 화면에 묶입니다.</value></data>
+  <data name="NvidiaThreadedName" xml:space="preserve"><value>스레드 최적화</value></data>
+  <data name="NvidiaThreadedExplain" xml:space="preserve"><value>주로 OpenGL 게임에서 드라이버 작업을 여러 CPU 코어에 나눕니다. CPU가 한계일 때 도움이 되지만 일부 오래된 게임은 끊기거나 종료됩니다.</value></data>
+  <data name="NvidiaRebarName" xml:space="preserve"><value>Resizable BAR</value></data>
+  <data name="NvidiaRebarExplain" xml:space="preserve"><value>NVIDIA는 테스트한 게임별로 Resizable BAR를 켭니다. 모든 게임에 강제하면 성능이 떨어지거나 일부가 충돌할 수 있고, BIOS에서 Resizable BAR를 켜야 작동합니다.</value></data>
+  <data name="NvidiaLatencyUltra" xml:space="preserve"><value>울트라</value></data>
+  <data name="NvidiaFps" xml:space="preserve"><value>{0} FPS</value></data>
+  <data name="NvidiaVsyncFast" xml:space="preserve"><value>빠름</value></data>
+  <data name="NvidiaAutomatic" xml:space="preserve"><value>자동</value></data>
+  <data name="NvidiaDlssMode0" xml:space="preserve"><value>성능</value></data>
+  <data name="NvidiaDlssMode1" xml:space="preserve"><value>균형</value></data>
+  <data name="NvidiaDlssMode2" xml:space="preserve"><value>품질</value></data>
+  <data name="NvidiaDlssMode5" xml:space="preserve"><value>울트라 성능</value></data>
+  <data name="NvidiaDlssMode6" xml:space="preserve"><value>사용자 지정</value></data>
   <data name="CheckPowerPlan" xml:space="preserve"><value>고성능 전원 관리 옵션</value></data>
   <data name="CheckPowerPlanExplain" xml:space="preserve"><value>고성능 또는 최고의 성능 전원 관리 옵션이 사용 중입니다. TweakHub는 모든 프로세서를 판단할 수 없어 기본적으로 균형 조정을 권장합니다. 반드시 잘못된 것은 아닙니다. “전원 관리 옵션”에서 변경할 수 있습니다.</value></data>
   <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>가상 머신 플랫폼 켜짐</value></data>

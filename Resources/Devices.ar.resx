@@ -1207,6 +1207,29 @@ SHA-256: {3}
   <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>يوقف NVIDIA Ansel، ميزة برنامج التشغيل التي يعتمد عليها وضع الصور ومرشحات الألعاب. الثمن: لا يعمل أي منهما أثناء إيقافه.</value></data>
   <data name="NvidiaDlssPresetName" xml:space="preserve"><value>الإعداد المسبق لنموذج DLSS</value></data>
   <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>يجعل الألعاب التي تستخدم DLSS تعمل بالإعداد المسبق المختار هنا. لا أثر له إذا كان إصدار DLSS في اللعبة لا يتضمنه. تشير NVIDIA إلى أن أحدث النماذج أثقل على بطاقات RTX 20 و30، وقد يناسبها الإعداد K. يعمل أحدث إعداد مسبق مثل خيار "Recommended" في NVIDIA App: ‏K في وضعي الجودة والمتوازن، وM في وضع الأداء، وL في وضع الأداء الفائق.</value></data>
+  <data name="NvidiaDlssModeName" xml:space="preserve"><value>وضع DLSS Super Resolution</value></data>
+  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>يجعل ألعاب DLSS تُعرَض بمستوى الجودة المختار هنا بدلًا من المحدد داخل اللعبة، إذا سمحت اللعبة. «الجودة» أوضح من «الأداء» لكنها تعطي إطارات أقل.</value></data>
+  <data name="NvidiaRayPresetName" xml:space="preserve"><value>إعداد DLSS Ray Reconstruction المسبق</value></data>
+  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>تستخدم الألعاب التي تعتمد DLSS Ray Reconstruction أحدث نموذج يوفره برنامج التشغيل. قد يكلف النموذج الأحدث بعض الإطارات أو يغيّر مظهر الصورة.</value></data>
+  <data name="NvidiaLowLatencyName" xml:space="preserve"><value>وضع زمن الانتقال المنخفض</value></data>
+  <data name="NvidiaLowLatencyExplain" xml:space="preserve"><value>يسلّم «فائق» كل إطار لبطاقة الرسومات في اللحظة المناسبة فيقلل تأخر الإدخال في الألعاب دون Reflex عندما تكون البطاقة هي الحد. الكلفة: إطارات أقل أو تقطّع؛ استخدمه مع إطار واحد مُعد مسبقًا.</value></data>
+  <data name="NvidiaFrameLimitName" xml:space="preserve"><value>الحد الأقصى لمعدل الإطارات</value></data>
+  <data name="NvidiaFrameLimitExplain" xml:space="preserve"><value>يحدّ كل لعبة بأقل قليلًا من معدل تحديث الشاشة ليبقى G-SYNC نشطًا وتقل الحرارة والضجيج. الكلفة: لا تتجاوز أي لعبة الحد، ودون G-SYNC تستجيب الإطارات الأعلى أسرع.</value></data>
+  <data name="NvidiaVsyncName" xml:space="preserve"><value>المزامنة العمودية</value></data>
+  <data name="NvidiaVsyncExplain" xml:space="preserve"><value>إيقافها يعطي أقل تأخر لكن الصورة قد تتمزق. فرض تشغيلها يمنع التمزق (شائع مع G-SYNC) مقابل بعض التأخر وربط الإطارات بالشاشة.</value></data>
+  <data name="NvidiaThreadedName" xml:space="preserve"><value>التحسين متعدد مؤشرات الترابط</value></data>
+  <data name="NvidiaThreadedExplain" xml:space="preserve"><value>يسمح لبرنامج التشغيل بتوزيع عمله على عدة أنوية، خصوصًا في ألعاب OpenGL. يفيد عندما يكون المعالج هو الحد؛ وبعض الألعاب القديمة تتقطع أو تتعطل.</value></data>
+  <data name="NvidiaRebarName" xml:space="preserve"><value>Resizable BAR</value></data>
+  <data name="NvidiaRebarExplain" xml:space="preserve"><value>تفعّل NVIDIA ميزة Resizable BAR لكل لعبة بعد اختبارها. فرضها في كل الألعاب قد يخفض الأداء أو يعطل بعضها، ولا تعمل إلا بتفعيل Resizable BAR في BIOS.</value></data>
+  <data name="NvidiaLatencyUltra" xml:space="preserve"><value>فائق</value></data>
+  <data name="NvidiaFps" xml:space="preserve"><value>{0} FPS</value></data>
+  <data name="NvidiaVsyncFast" xml:space="preserve"><value>سريعة</value></data>
+  <data name="NvidiaAutomatic" xml:space="preserve"><value>تلقائي</value></data>
+  <data name="NvidiaDlssMode0" xml:space="preserve"><value>الأداء</value></data>
+  <data name="NvidiaDlssMode1" xml:space="preserve"><value>متوازن</value></data>
+  <data name="NvidiaDlssMode2" xml:space="preserve"><value>الجودة</value></data>
+  <data name="NvidiaDlssMode5" xml:space="preserve"><value>أداء فائق</value></data>
+  <data name="NvidiaDlssMode6" xml:space="preserve"><value>مخصص</value></data>
   <data name="CheckPowerPlan" xml:space="preserve"><value>مخطط طاقة الأداء العالي</value></data>
   <data name="CheckPowerPlanExplain" xml:space="preserve"><value>مخطط «الأداء العالي» أو «الأداء الأقصى» نشط. يوصي TweakHub افتراضيًا بالمخطط «المتوازن» لأنه لا يستطيع تقييم كل معالج؛ وليس هذا خطأً بالضرورة. يمكنك تغيير المخطط من «خطة الطاقة».</value></data>
   <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>النظام الأساسي للجهاز الظاهري قيد التشغيل</value></data>
