@@ -208,7 +208,8 @@ public class ShortcutServiceTests
             "GPU & Display", "Gaming & Input", "Upscaling & Frame Generation", "Storage & USB", "Network", "Audio",
             "Benchmarks & Stability", "AI Tools", "Development & DevOps", "Recovery & Forensics",
             "OSINT & Security", "Latency & Input", "Deployment & PXE", "Endpoint Management",
-            "Backup & Diagnostics"
+            "Backup & Diagnostics", "Web Browsers", "Documents & Notes", "Multimedia & Creation", "Communication",
+            "Privacy & Passwords", "Game Launchers"
         };
 
         Assert.That(tools, Has.Count.GreaterThanOrEqualTo(100));
@@ -315,6 +316,19 @@ public class ShortcutServiceTests
     [TestCase("CCBoot", "https://www.ccboot.com/download.htm", "Deployment & PXE")]
     [TestCase("Microsoft Intune", "https://intune.microsoft.com/", "Endpoint Management")]
     [TestCase("WinDbg", "", "Backup & Diagnostics", "Microsoft.WinDbg")]
+    [TestCase("Magpie", "", "Upscaling & Frame Generation", "Blinue.Magpie")]
+    [TestCase("Lossless Scaling", "https://store.steampowered.com/app/993090/Lossless_Scaling/", "Upscaling & Frame Generation")]
+    [TestCase("RenoDX", "https://github.com/clshortfuse/renodx", "Upscaling & Frame Generation")]
+    [TestCase("DLSSTweaks", "https://github.com/emoose/DLSSTweaks", "Upscaling & Frame Generation")]
+    [TestCase("dlssg-to-fsr3", "https://github.com/Nukem9/dlssg-to-fsr3", "Upscaling & Frame Generation")]
+    [TestCase("ReShade", "", "Upscaling & Frame Generation", "Reshade.Setup")]
+    [TestCase("Display Commander", "https://github.com/pmnoxx/display-commander", "Upscaling & Frame Generation")]
+    [TestCase("Radeon Software Slimmer", "https://github.com/GSDragoon/RadeonSoftwareSlimmer/releases/latest", "GPU & Display")]
+    [TestCase("nv-uefi-unlocker", "https://github.com/physicsdolphin/nv-uefi-unlocker", "Firmware & Power")]
+    [TestCase("Epic Games Launcher", "https://store.epicgames.com/download", "Game Launchers")]
+    [TestCase("GIMP", "", "Multimedia & Creation", "GIMP.GIMP.3")]
+    [TestCase("mpv.net", "", "Multimedia & Creation", "mpv.net")]
+    [TestCase("HWiNFO", "", "Monitoring & Diagnostics", "REALiX.HWiNFO")]
     public void NewReferencesAreUniqueAndNeverRunScripts(string name, string url, string category, string wingetId = "", string? releasesUrl = null)
     {
         var service = ShortcutService.Instance;

@@ -388,7 +388,7 @@
     <value>إدارة إصدارات DLSS في الألعاب المدعومة</value>
   </data>
   <data name="DescriptionUpscalerInjectionAndCompatibilityLayerForSupported" xml:space="preserve">
-    <value>طبقة حقن وتوافق لرفع الدقة في الألعاب المدعومة</value>
+    <value>طبقة حقن وتوافق لرفع الدقة في الألعاب المدعومة. للعب الفردي فقط: قد تُحظر في الألعاب المحمية ضد الغش.</value>
   </data>
   <data name="DescriptionCommunityDirectX12UpscalerAndFrameGeneration" xml:space="preserve">
     <value>تعديل توافق مجتمعي لرفع الدقة وتوليد الإطارات في DirectX 12</value>
@@ -1449,5 +1449,320 @@
   </data>
   <data name="DescriptionPlatinumOptimizer" xml:space="preserve">
     <value>سكربت PowerShell مفتوح المصدر لتأخر الإدخال وأزمنة الإطارات وإزالة الزوائد والقياس عن بُعد. يغيّر إعدادات كثيرة: اقرأه وأنشئ نقطة استعادة أولاً؛ لا يستطيع TweakHub التراجع عنها.</value>
+  </data>
+  <data name="DescriptionMagpie" xml:space="preserve">
+    <value>أداة مفتوحة المصدر لرفع الدقة تكبّر نافذة أو لعبة تعمل في نافذة إلى ملء الشاشة باستخدام FSR وAnime4K ومرشحات أخرى.</value>
+  </data>
+  <data name="DescriptionLosslessScaling" xml:space="preserve">
+    <value>تطبيق مدفوع على Steam يرفع دقة الألعاب التي تعمل في نافذة ويضيف توليد الإطارات على أي بطاقة رسومات. تبدو الإطارات المولَّدة أكثر سلاسة لكنها تزيد تأخر الإدخال.</value>
+  </data>
+  <data name="DescriptionRenoDX" xml:space="preserve">
+    <value>تعديلات مفتوحة المصدر تضيف HDR أو تحسّنه في ألعاب DirectX محددة. تحتاج إلى إصدار ReShade الداعم للإضافات. للعب الفردي فقط: قد تُحظر في الألعاب المحمية ضد الغش.</value>
+  </data>
+  <data name="DescriptionRadeonSoftwareSlimmer" xml:space="preserve">
+    <value>أداة مفتوحة المصدر تقلّص AMD Radeon Software: مكونات المثبِّت والخدمات والمهام المجدولة. أنشئ نقطة استعادة أولاً: لا يستطيع TweakHub التراجع عن تغييراتها.</value>
+  </data>
+  <data name="DescriptionDLSSTweaks" xml:space="preserve">
+    <value>يغيّر طريقة عمل DLSS في كل لعبة على حدة: DLAA ونسب رفع الدقة والإعدادات المسبقة. تحتوي صفحة المشروع على رابط التنزيل من Nexus Mods. للعب الفردي فقط: قد تُحظر في الألعاب المحمية ضد الغش.</value>
+  </data>
+  <data name="DescriptionDlssgToFsr3" xml:space="preserve">
+    <value>يستبدل DLSS Frame Generation بـ AMD FSR 3 Frame Generation في الألعاب التي تتضمنه. للعب الفردي فقط: قد تُحظر في الألعاب المحمية ضد الغش.</value>
+  </data>
+  <data name="DescriptionReShade" xml:space="preserve">
+    <value>يضيف إلى الألعاب مؤثرات بصرية مثل زيادة الحدة وتصحيح الألوان. هذا هو الإصدار العادي؛ أما RenoDX فيحتاج إلى الإصدار الداعم للإضافات من reshade.me.</value>
+  </data>
+  <data name="DescriptionDisplayCommander" xml:space="preserve">
+    <value>أداة لتحديد معدل الإطارات وإدارة النوافذ تعمل كإضافة لـ ReShade. للعب الفردي فقط: قد تُحظر في الألعاب المحمية ضد الغش.</value>
+  </data>
+  <data name="DescriptionNvUefiUnlocker" xml:space="preserve">
+    <value>خطِر وللخبراء فقط: برنامج UEFI يغيّر حدود بطاقات رسومات NVIDIA قبل بدء Windows. قد يسبب شاشة سوداء أو أعطالاً في برنامج التشغيل. غير رسمي وغير تابع لشركة NVIDIA؛ اقرأ وثائق المشروع أولاً. يكتفي TweakHub بفتح صفحته.</value>
+  </data>
+  <data name="DescriptionFirefox" xml:space="preserve">
+    <value>متصفح مستقل مزوّد بحماية من التتبع وإضافات كثيرة.</value>
+  </data>
+  <data name="DescriptionBrave" xml:space="preserve">
+    <value>متصفح مبني على Chromium يحظر الإعلانات وأدوات التتبع افتراضيًا.</value>
+  </data>
+  <data name="DescriptionChrome" xml:space="preserve">
+    <value>متصفح Google، وهو المتصفح الذي تُختبر عليه معظم المواقع.</value>
+  </data>
+  <data name="DescriptionVivaldi" xml:space="preserve">
+    <value>متصفح مبني على Chromium بواجهة قابلة للتخصيص إلى حد كبير. مجاني، وليس مفتوح المصدر.</value>
+  </data>
+  <data name="DescriptionOpera" xml:space="preserve">
+    <value>متصفح مبني على Chromium يضم ميزات مدمجة كثيرة. مجاني، وليس مفتوح المصدر.</value>
+  </data>
+  <data name="DescriptionLibreWolf" xml:space="preserve">
+    <value>متصفح Firefox بإعدادات خصوصية أكثر صرامة ودون قياس عن بُعد.</value>
+  </data>
+  <data name="DescriptionMullvadBrowser" xml:space="preserve">
+    <value>متصفح للخصوصية طُوِّر مع Tor Project لمقاومة أخذ بصمة المتصفح. يعمل على أفضل وجه مع VPN.</value>
+  </data>
+  <data name="DescriptionTorBrowser" xml:space="preserve">
+    <value>يتصفح الويب عبر شبكة Tor لإخفاء الهوية. أبطأ من غيره، وتحظره بعض المواقع.</value>
+  </data>
+  <data name="DescriptionZenBrowser" xml:space="preserve">
+    <value>متصفح مبني على Firefox بواجهة حديثة وعلامات تبويب عمودية ومساحات عمل.</value>
+  </data>
+  <data name="DescriptionFloorp" xml:space="preserve">
+    <value>متصفح مبني على Firefox بواجهة قابلة للتخصيص.</value>
+  </data>
+  <data name="DescriptionWaterfox" xml:space="preserve">
+    <value>متصفح خفيف مبني على Firefox يركّز على الخصوصية.</value>
+  </data>
+  <data name="DescriptionThorium" xml:space="preserve">
+    <value>إصدار من Chromium محسَّن للسرعة. قد تصل تحديثات الأمان متأخرة مقارنةً بـ Chrome.</value>
+  </data>
+  <data name="DescriptionLibreOffice" xml:space="preserve">
+    <value>حزمة مكتبية مجانية للمستندات وجداول البيانات والعروض التقديمية؛ تفتح أيضًا ملفات Microsoft Office.</value>
+  </data>
+  <data name="DescriptionOnlyOffice" xml:space="preserve">
+    <value>حزمة مكتبية بواجهة تشبه Microsoft Office وتوافق جيد مع ملفاته.</value>
+  </data>
+  <data name="DescriptionSumatraPDF" xml:space="preserve">
+    <value>قارئ صغير وسريع لملفات PDF والكتب الإلكترونية والقصص المصورة.</value>
+  </data>
+  <data name="DescriptionPDFsam" xml:space="preserve">
+    <value>يقسّم ملفات PDF ويدمجها ويدوّرها.</value>
+  </data>
+  <data name="DescriptionNAPS2" xml:space="preserve">
+    <value>يمسح المستندات ضوئيًا إلى PDF ويمكنه التعرف على نصها.</value>
+  </data>
+  <data name="DescriptionNotepadPlusPlus" xml:space="preserve">
+    <value>محرر سريع للنصوص والأكواد مع علامات تبويب.</value>
+  </data>
+  <data name="DescriptionVSCodium" xml:space="preserve">
+    <value>برنامج Visual Studio Code دون القياس عن بُعد من Microsoft ودون علامتها التجارية.</value>
+  </data>
+  <data name="DescriptionJoplin" xml:space="preserve">
+    <value>ملاحظات وقوائم مهام مع المزامنة والتشفير.</value>
+  </data>
+  <data name="DescriptionLogseq" xml:space="preserve">
+    <value>ملاحظات منظَّمة في مخططات مترابطة ومحفوظة على حاسوبك.</value>
+  </data>
+  <data name="DescriptionObsidian" xml:space="preserve">
+    <value>ملاحظات مترابطة محفوظة كملفات Markdown على حاسوبك. مجاني، وليس مفتوح المصدر.</value>
+  </data>
+  <data name="DescriptionCalibre" xml:space="preserve">
+    <value>ينظّم الكتب الإلكترونية ويحوّلها ويعرضها للقراءة.</value>
+  </data>
+  <data name="DescriptionThunderbird" xml:space="preserve">
+    <value>بريد إلكتروني وتقويم وجهات اتصال مع أي مزوّد خدمة.</value>
+  </data>
+  <data name="DescriptionPDF24" xml:space="preserve">
+    <value>مجموعة أدوات لإنشاء ملفات PDF ودمجها وضغطها وتحريرها على حاسوبك. مجاني، وليس مفتوح المصدر.</value>
+  </data>
+  <data name="DescriptionNanaZip" xml:space="preserve">
+    <value>إصدار حديث من 7-Zip مدمج في قائمة السياق في Windows 11.</value>
+  </data>
+  <data name="Description7Zip" xml:space="preserve">
+    <value>يضغط الملفات ويفتح الأرشيفات، بنسبة ضغط عالية.</value>
+  </data>
+  <data name="DescriptionPeaZip" xml:space="preserve">
+    <value>مدير أرشيفات يفتح عددًا كبيرًا جدًا من الصيغ.</value>
+  </data>
+  <data name="DescriptionBleachBit" xml:space="preserve">
+    <value>يوفّر مساحة بحذف ذاكرات التخزين المؤقت وملفات تعريف الارتباط والملفات المؤقتة. راجع المعاينة أولاً: ما يحذفه لا يمكن استرداده.</value>
+  </data>
+  <data name="DescriptionCzkawka" xml:space="preserve">
+    <value>يعثر على الملفات المكررة والصور المتشابهة والمجلدات الفارغة.</value>
+  </data>
+  <data name="DescriptionKopiaUI" xml:space="preserve">
+    <value>نسخ احتياطية مشفَّرة دون بيانات مكررة، إلى قرص أو خادم أو السحابة.</value>
+  </data>
+  <data name="DescriptionDuplicati" xml:space="preserve">
+    <value>نسخ احتياطية مجدولة ومشفَّرة إلى العديد من الخدمات السحابية.</value>
+  </data>
+  <data name="DescriptionVLC" xml:space="preserve">
+    <value>يشغّل أي ملف فيديو أو صوت تقريبًا دون برامج ترميز إضافية.</value>
+  </data>
+  <data name="DescriptionMpcHc" xml:space="preserve">
+    <value>مشغّل فيديو خفيف بواجهة Windows كلاسيكية.</value>
+  </data>
+  <data name="DescriptionMpv" xml:space="preserve">
+    <value>مشغّل فيديو بسيط وعالي الجودة، يُتحكَّم فيه غالبًا من لوحة المفاتيح.</value>
+  </data>
+  <data name="DescriptionMpvNet" xml:space="preserve">
+    <value>مشغّل الفيديو mpv مع قوائم وإعدادات بأسلوب Windows.</value>
+  </data>
+  <data name="DescriptionImageGlass" xml:space="preserve">
+    <value>عارض صور أنيق وسريع يدعم صيغًا كثيرة.</value>
+  </data>
+  <data name="DescriptionNomacs" xml:space="preserve">
+    <value>عارض صور خفيف يمكنه مقارنة الصور جنبًا إلى جنب.</value>
+  </data>
+  <data name="DescriptionGIMP" xml:space="preserve">
+    <value>تحرير متقدم للصور وتنقيحها.</value>
+  </data>
+  <data name="DescriptionKrita" xml:space="preserve">
+    <value>الرسم والتلوين الرقمي.</value>
+  </data>
+  <data name="DescriptionInkscape" xml:space="preserve">
+    <value>محرر رسومات متجهة للشعارات والأيقونات والرسوم.</value>
+  </data>
+  <data name="DescriptionPaintNet" xml:space="preserve">
+    <value>محرر صور سهل مع طبقات ومؤثرات. مجاني، وليس مفتوح المصدر.</value>
+  </data>
+  <data name="DescriptionAudacity" xml:space="preserve">
+    <value>يسجّل الصوت ويحرّره على مسارات متعددة.</value>
+  </data>
+  <data name="DescriptionKdenlive" xml:space="preserve">
+    <value>محرر فيديو متعدد المسارات.</value>
+  </data>
+  <data name="DescriptionOBSStudio" xml:space="preserve">
+    <value>يسجّل الشاشة ويبث مباشرةً.</value>
+  </data>
+  <data name="DescriptionHandBrake" xml:space="preserve">
+    <value>يحوّل مقاطع الفيديو ويضغطها.</value>
+  </data>
+  <data name="DescriptionFoobar2000" xml:space="preserve">
+    <value>مشغّل موسيقى خفيف وقابل للتخصيص. مجاني، وليس مفتوح المصدر.</value>
+  </data>
+  <data name="DescriptionAIMP" xml:space="preserve">
+    <value>مشغّل موسيقى مع قوائم تشغيل ومعادل صوت. مجاني، وليس مفتوح المصدر.</value>
+  </data>
+  <data name="DescriptionKeePassXC" xml:space="preserve">
+    <value>مدير كلمات مرور يحفظ كل شيء في ملف مشفَّر واحد على حاسوبك. احتفظ بنسخة من هذا الملف.</value>
+  </data>
+  <data name="DescriptionBitwarden" xml:space="preserve">
+    <value>مدير كلمات مرور يتزامن بين أجهزتك.</value>
+  </data>
+  <data name="DescriptionCryptomator" xml:space="preserve">
+    <value>يشفّر ملفاتك قبل رفعها إلى السحابة.</value>
+  </data>
+  <data name="DescriptionVeraCrypt" xml:space="preserve">
+    <value>يشفّر الأقراص والحاويات. من دون كلمة المرور لا يمكن استرداد البيانات.</value>
+  </data>
+  <data name="DescriptionLocalSend" xml:space="preserve">
+    <value>يرسل الملفات بين الأجهزة القريبة عبر الشبكة المحلية، دون إنترنت.</value>
+  </data>
+  <data name="DescriptionSyncthing" xml:space="preserve">
+    <value>يبقي المجلدات متزامنة مباشرةً بين أجهزتك، دون سحابة. تتم إدارته من المتصفح.</value>
+  </data>
+  <data name="DescriptionWireGuard" xml:space="preserve">
+    <value>عميل VPN سريع وبسيط. يحتاج إلى ملف تهيئة من خادمك أو مزوّد الخدمة.</value>
+  </data>
+  <data name="DescriptionProtonVPN" xml:space="preserve">
+    <value>تطبيق VPN بخطة مجانية، من مطوّري Proton Mail.</value>
+  </data>
+  <data name="DescriptionPortmaster" xml:space="preserve">
+    <value>جدار حماية يعرض اتصالات كل تطبيق ويحظرها. لا تستخدمه مع مدير جدار حماية آخر.</value>
+  </data>
+  <data name="DescriptionSandboxiePlus" xml:space="preserve">
+    <value>يشغّل البرامج في بيئة معزولة، فتبقى تغييراتها منفصلة عن النظام.</value>
+  </data>
+  <data name="DescriptionSignal" xml:space="preserve">
+    <value>رسائل ومكالمات مشفَّرة من طرف إلى طرف، مرتبطة بهاتفك.</value>
+  </data>
+  <data name="DescriptionTelegram" xml:space="preserve">
+    <value>مراسلة سحابية على جميع أجهزتك. الدردشات العادية ليست مشفَّرة من طرف إلى طرف.</value>
+  </data>
+  <data name="DescriptionDiscord" xml:space="preserve">
+    <value>دردشة صوتية ومرئية ونصية للألعاب والمجتمعات. مجاني، وليس مفتوح المصدر.</value>
+  </data>
+  <data name="DescriptionVesktop" xml:space="preserve">
+    <value>تطبيق Discord غير رسمي يتضمن Vencord. لا تسمح شروط Discord بالتطبيقات المعدَّلة.</value>
+  </data>
+  <data name="DescriptionElement" xml:space="preserve">
+    <value>دردشة مشفَّرة على شبكة Matrix اللامركزية.</value>
+  </data>
+  <data name="DescriptionEarTrumpet" xml:space="preserve">
+    <value>التحكم في مستوى صوت كل تطبيق من شريط المهام.</value>
+  </data>
+  <data name="DescriptionDitto" xml:space="preserve">
+    <value>يحتفظ بسجل قابل للبحث لما تنسخه.</value>
+  </data>
+  <data name="DescriptionQuickLook" xml:space="preserve">
+    <value>يعرض معاينة للملف عند الضغط على مفتاح المسافة.</value>
+  </data>
+  <data name="DescriptionFlameshot" xml:space="preserve">
+    <value>يلتقط لقطات الشاشة ويضيف إليها التعليقات.</value>
+  </data>
+  <data name="DescriptionGreenshot" xml:space="preserve">
+    <value>أداة خفيفة للقطات الشاشة مع محرر بسيط.</value>
+  </data>
+  <data name="DescriptionTranslucentTB" xml:space="preserve">
+    <value>يجعل شريط المهام شفافًا.</value>
+  </data>
+  <data name="DescriptionRainmeter" xml:space="preserve">
+    <value>أدوات مصغّرة قابلة للتخصيص لسطح المكتب.</value>
+  </data>
+  <data name="DescriptionAutoHotkey" xml:space="preserve">
+    <value>اختصارات لوحة المفاتيح وأتمتة المهام عبر السكربتات. بعض الألعاب عبر الإنترنت لا تسمح به.</value>
+  </data>
+  <data name="DescriptionWindhawk" xml:space="preserve">
+    <value>تعديلات تخصّص شريط المهام وقائمة ابدأ وأجزاء أخرى من Windows.</value>
+  </data>
+  <data name="DescriptionSteam" xml:space="preserve">
+    <value>متجر ألعاب Valve ومكتبتها.</value>
+  </data>
+  <data name="DescriptionHeroic" xml:space="preserve">
+    <value>مشغّل مفتوح المصدر لألعاب Epic وGOG وAmazon.</value>
+  </data>
+  <data name="DescriptionPlaynite" xml:space="preserve">
+    <value>مكتبة واحدة لألعاب جميع المشغّلات لديك.</value>
+  </data>
+  <data name="DescriptionGOGGalaxy" xml:space="preserve">
+    <value>متجر ومكتبة لألعاب GOG الخالية من DRM.</value>
+  </data>
+  <data name="DescriptionEpicGames" xml:space="preserve">
+    <value>متجر ألعاب Epic ومكتبتها. يفتح الصفحة الرسمية.</value>
+  </data>
+  <data name="DescriptionPrismLauncher" xml:space="preserve">
+    <value>مشغّل Minecraft يبقي النسخ والتعديلات منفصلة.</value>
+  </data>
+  <data name="DescriptionLibreHardwareMonitor" xml:space="preserve">
+    <value>أداة مفتوحة المصدر لمراقبة درجات الحرارة والمراوح والجهود الكهربائية وسرعات التردد.</value>
+  </data>
+  <data name="CategoryBrowsers" xml:space="preserve">
+    <value>متصفحات الويب</value>
+  </data>
+  <data name="CategoryDocuments" xml:space="preserve">
+    <value>المستندات والملاحظات</value>
+  </data>
+  <data name="CategoryMultimedia" xml:space="preserve">
+    <value>الوسائط المتعددة والإبداع</value>
+  </data>
+  <data name="CategoryCommunication" xml:space="preserve">
+    <value>الدردشة والمكالمات</value>
+  </data>
+  <data name="CategoryPrivacyPasswords" xml:space="preserve">
+    <value>الخصوصية وكلمات المرور</value>
+  </data>
+  <data name="CategoryLaunchers" xml:space="preserve">
+    <value>مشغّلات الألعاب</value>
+  </data>
+  <data name="PresetEssential" xml:space="preserve">
+    <value>التطبيقات الأساسية</value>
+  </data>
+  <data name="PresetPrivacy" xml:space="preserve">
+    <value>خصوصية أكبر</value>
+  </data>
+  <data name="PresetGaming" xml:space="preserve">
+    <value>حاسوب للألعاب</value>
+  </data>
+  <data name="SetupTitle" xml:space="preserve">
+    <value>الإعداد الأول</value>
+  </data>
+  <data name="SetupDescription" xml:space="preserve">
+    <value>اختر إعدادًا مسبقًا، وراجع التطبيقات المحددة في القائمة، ثم ثبّتها. لن يُثبَّت أي شيء حتى تؤكد.</value>
+  </data>
+  <data name="RecommendedTitle" xml:space="preserve">
+    <value>موصى به لهذا الحاسوب</value>
+  </data>
+  <data name="ReasonNvidia" xml:space="preserve">
+    <value>عُثر على بطاقة رسومات NVIDIA</value>
+  </data>
+  <data name="ReasonAmd" xml:space="preserve">
+    <value>عُثر على بطاقة رسومات AMD</value>
+  </data>
+  <data name="ReasonRadeon6000" xml:space="preserve">
+    <value>عُثر على Radeon RX 6000 أو أحدث</value>
+  </data>
+  <data name="ReasonLaptop" xml:space="preserve">
+    <value>هذا الحاسوب محمول</value>
+  </data>
+  <data name="ReasonDesktop" xml:space="preserve">
+    <value>هذا الحاسوب مكتبي</value>
   </data>
 </root>

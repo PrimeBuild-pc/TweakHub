@@ -388,7 +388,7 @@
     <value>مدیریت نسخه‌های DLSS در بازی‌های پشتیبانی‌شده</value>
   </data>
   <data name="DescriptionUpscalerInjectionAndCompatibilityLayerForSupported" xml:space="preserve">
-    <value>تزریق ارتقادهنده و لایه سازگاری برای بازی‌های پشتیبانی‌شده</value>
+    <value>تزریق ارتقادهنده و لایه سازگاری برای بازی‌های پشتیبانی‌شده. فقط تک‌نفره: در بازی‌های دارای ضدتقلب ممکن است مسدود شوید.</value>
   </data>
   <data name="DescriptionCommunityDirectX12UpscalerAndFrameGeneration" xml:space="preserve">
     <value>مد سازگاری ارتقادهنده و تولید فریم DirectX 12 ساخت جامعه</value>
@@ -1449,5 +1449,320 @@
   </data>
   <data name="DescriptionPlatinumOptimizer" xml:space="preserve">
     <value>اسکریپت متن‌باز PowerShell برای تأخیر ورودی، زمان فریم، حذف اضافات و تله‌متری. تنظیمات زیادی را تغییر می‌دهد: آن را بخوانید و ابتدا نقطه بازیابی بسازید؛ TweakHub نمی‌تواند برگرداند.</value>
+  </data>
+  <data name="DescriptionMagpie" xml:space="preserve">
+    <value>ابزار متن‌باز افزایش وضوح که یک پنجره یا بازی پنجره‌ای را با FSR، Anime4K و فیلترهای دیگر تمام‌صفحه می‌کند.</value>
+  </data>
+  <data name="DescriptionLosslessScaling" xml:space="preserve">
+    <value>برنامه پولی Steam که وضوح بازی‌های پنجره‌ای را افزایش می‌دهد و تولید فریم را روی هر کارت گرافیکی اضافه می‌کند. فریم‌های تولیدشده روان‌تر به نظر می‌رسند اما تأخیر ورودی را بیشتر می‌کنند.</value>
+  </data>
+  <data name="DescriptionRenoDX" xml:space="preserve">
+    <value>مادهای متن‌باز که HDR را به برخی بازی‌های DirectX اضافه می‌کنند یا آن را بهبود می‌دهند. به نسخه‌ای از ReShade با پشتیبانی از افزونه نیاز دارد. فقط تک‌نفره: در بازی‌های دارای ضدتقلب ممکن است مسدود شوید.</value>
+  </data>
+  <data name="DescriptionRadeonSoftwareSlimmer" xml:space="preserve">
+    <value>ابزار متن‌بازی که AMD Radeon Software را سبک می‌کند: اجزای نصب‌کننده، سرویس‌ها و کارهای زمان‌بندی‌شده. ابتدا نقطه بازیابی بسازید: TweakHub نمی‌تواند تغییرات آن را برگرداند.</value>
+  </data>
+  <data name="DescriptionDLSSTweaks" xml:space="preserve">
+    <value>نحوه کار DLSS را در هر بازی تغییر می‌دهد: DLAA، نسبت‌های مقیاس و پیش‌تنظیم‌ها. صفحه پروژه به دانلود در Nexus Mods پیوند دارد. فقط تک‌نفره: در بازی‌های دارای ضدتقلب ممکن است مسدود شوید.</value>
+  </data>
+  <data name="DescriptionDlssgToFsr3" xml:space="preserve">
+    <value>در بازی‌هایی که DLSS Frame Generation دارند، آن را با AMD FSR 3 Frame Generation جایگزین می‌کند. فقط تک‌نفره: در بازی‌های دارای ضدتقلب ممکن است مسدود شوید.</value>
+  </data>
+  <data name="DescriptionReShade" xml:space="preserve">
+    <value>جلوه‌های تصویری مانند افزایش شفافیت لبه‌ها و تصحیح رنگ را به بازی‌ها اضافه می‌کند. این نسخه استاندارد است؛ RenoDX به نسخه دارای پشتیبانی از افزونه از reshade.me نیاز دارد.</value>
+  </data>
+  <data name="DescriptionDisplayCommander" xml:space="preserve">
+    <value>محدودکننده نرخ فریم و مدیر پنجره که به‌صورت افزونه ReShade اجرا می‌شود. فقط تک‌نفره: در بازی‌های دارای ضدتقلب ممکن است مسدود شوید.</value>
+  </data>
+  <data name="DescriptionNvUefiUnlocker" xml:space="preserve">
+    <value>پرخطر و فقط برای متخصصان: برنامه‌ای UEFI که محدودیت‌های کارت‌های گرافیک NVIDIA را پیش از شروع Windows تغییر می‌دهد. ممکن است باعث صفحه سیاه یا ازکارافتادن درایور شود. غیررسمی و بدون وابستگی به NVIDIA؛ ابتدا مستندات پروژه را بخوانید. TweakHub فقط صفحه آن را باز می‌کند.</value>
+  </data>
+  <data name="DescriptionFirefox" xml:space="preserve">
+    <value>مرورگر مستقل با محافظت در برابر ردیابی و افزونه‌های فراوان.</value>
+  </data>
+  <data name="DescriptionBrave" xml:space="preserve">
+    <value>مرورگری بر پایه Chromium که تبلیغات و ردیاب‌ها را به‌طور پیش‌فرض مسدود می‌کند.</value>
+  </data>
+  <data name="DescriptionChrome" xml:space="preserve">
+    <value>مرورگر Google؛ همان که بیشتر وب‌سایت‌ها با آن آزمایش می‌شوند.</value>
+  </data>
+  <data name="DescriptionVivaldi" xml:space="preserve">
+    <value>مرورگری بر پایه Chromium با رابط کاربری بسیار سفارشی‌پذیر. رایگان است، اما متن‌باز نیست.</value>
+  </data>
+  <data name="DescriptionOpera" xml:space="preserve">
+    <value>مرورگری بر پایه Chromium با قابلیت‌های داخلی فراوان. رایگان است، اما متن‌باز نیست.</value>
+  </data>
+  <data name="DescriptionLibreWolf" xml:space="preserve">
+    <value>Firefox با تنظیمات سخت‌گیرانه‌تر حریم خصوصی و بدون دورسنجی.</value>
+  </data>
+  <data name="DescriptionMullvadBrowser" xml:space="preserve">
+    <value>مرورگر حریم خصوصی که با همکاری Tor Project برای مقابله با انگشت‌نگاری مرورگر ساخته شده است. با VPN بهترین کارایی را دارد.</value>
+  </data>
+  <data name="DescriptionTorBrowser" xml:space="preserve">
+    <value>برای ناشناس ماندن، از طریق شبکه Tor وب‌گردی می‌کند. کندتر است و برخی وب‌سایت‌ها آن را مسدود می‌کنند.</value>
+  </data>
+  <data name="DescriptionZenBrowser" xml:space="preserve">
+    <value>مرورگری بر پایه Firefox با رابط کاربری مدرن، زبانه‌های عمودی و فضاهای کاری.</value>
+  </data>
+  <data name="DescriptionFloorp" xml:space="preserve">
+    <value>مرورگری بر پایه Firefox با رابط کاربری سفارشی‌پذیر.</value>
+  </data>
+  <data name="DescriptionWaterfox" xml:space="preserve">
+    <value>مرورگر سبک بر پایه Firefox با تمرکز بر حریم خصوصی.</value>
+  </data>
+  <data name="DescriptionThorium" xml:space="preserve">
+    <value>نسخه‌ای از Chromium که برای سرعت بهینه شده است. به‌روزرسانی‌های امنیتی ممکن است دیرتر از Chrome برسند.</value>
+  </data>
+  <data name="DescriptionLibreOffice" xml:space="preserve">
+    <value>مجموعه اداری رایگان برای سند، صفحه‌گسترده و ارائه؛ فایل‌های Microsoft Office را هم باز می‌کند.</value>
+  </data>
+  <data name="DescriptionOnlyOffice" xml:space="preserve">
+    <value>مجموعه اداری با رابطی شبیه Microsoft Office و سازگاری خوب با فایل‌های آن.</value>
+  </data>
+  <data name="DescriptionSumatraPDF" xml:space="preserve">
+    <value>برنامه‌ای کوچک و سریع برای خواندن فایل‌های PDF، کتاب‌های الکترونیکی و کمیک.</value>
+  </data>
+  <data name="DescriptionPDFsam" xml:space="preserve">
+    <value>فایل‌های PDF را تقسیم و ادغام می‌کند و می‌چرخاند.</value>
+  </data>
+  <data name="DescriptionNAPS2" xml:space="preserve">
+    <value>سندها را به PDF اسکن می‌کند و می‌تواند متن آن‌ها را تشخیص دهد.</value>
+  </data>
+  <data name="DescriptionNotepadPlusPlus" xml:space="preserve">
+    <value>ویرایشگر سریع متن و کد با زبانه‌ها.</value>
+  </data>
+  <data name="DescriptionVSCodium" xml:space="preserve">
+    <value>Visual Studio Code بدون دورسنجی و نشان تجاری Microsoft.</value>
+  </data>
+  <data name="DescriptionJoplin" xml:space="preserve">
+    <value>یادداشت و فهرست کارها با همگام‌سازی و رمزگذاری.</value>
+  </data>
+  <data name="DescriptionLogseq" xml:space="preserve">
+    <value>یادداشت‌هایی به شکل طرح‌های کلی پیوندخورده که روی رایانه شما ذخیره می‌شوند.</value>
+  </data>
+  <data name="DescriptionObsidian" xml:space="preserve">
+    <value>یادداشت‌های پیوندخورده که به‌صورت فایل Markdown روی رایانه شما ذخیره می‌شوند. رایگان است، اما متن‌باز نیست.</value>
+  </data>
+  <data name="DescriptionCalibre" xml:space="preserve">
+    <value>کتاب‌های الکترونیکی را مرتب و تبدیل می‌کند و برای خواندن باز می‌کند.</value>
+  </data>
+  <data name="DescriptionThunderbird" xml:space="preserve">
+    <value>ایمیل، تقویم و مخاطبان برای هر ارائه‌دهنده‌ای.</value>
+  </data>
+  <data name="DescriptionPDF24" xml:space="preserve">
+    <value>جعبه‌ابزاری برای ساخت، ادغام، فشرده‌سازی و ویرایش فایل‌های PDF روی رایانه شما. رایگان است، اما متن‌باز نیست.</value>
+  </data>
+  <data name="DescriptionNanaZip" xml:space="preserve">
+    <value>نسخه مدرن 7-Zip که در منوی راست‌کلیک Windows 11 جای گرفته است.</value>
+  </data>
+  <data name="Description7Zip" xml:space="preserve">
+    <value>فایل‌ها را با نسبت فشرده‌سازی بالا فشرده می‌کند و بایگانی‌ها را باز می‌کند.</value>
+  </data>
+  <data name="DescriptionPeaZip" xml:space="preserve">
+    <value>مدیر بایگانی که قالب‌های بسیار زیادی را باز می‌کند.</value>
+  </data>
+  <data name="DescriptionBleachBit" xml:space="preserve">
+    <value>با حذف حافظه‌های پنهان، کوکی‌ها و فایل‌های موقت فضا آزاد می‌کند. ابتدا پیش‌نمایش را بررسی کنید: آنچه حذف می‌کند قابل بازیابی نیست.</value>
+  </data>
+  <data name="DescriptionCzkawka" xml:space="preserve">
+    <value>فایل‌های تکراری، تصویرهای مشابه و پوشه‌های خالی را پیدا می‌کند.</value>
+  </data>
+  <data name="DescriptionKopiaUI" xml:space="preserve">
+    <value>پشتیبان‌گیری رمزگذاری‌شده بدون داده تکراری، روی دیسک، سرور یا فضای ابری.</value>
+  </data>
+  <data name="DescriptionDuplicati" xml:space="preserve">
+    <value>پشتیبان‌گیری زمان‌بندی‌شده و رمزگذاری‌شده در بسیاری از سرویس‌های ابری.</value>
+  </data>
+  <data name="DescriptionVLC" xml:space="preserve">
+    <value>تقریباً هر فایل ویدیویی یا صوتی را بدون کدک اضافی پخش می‌کند.</value>
+  </data>
+  <data name="DescriptionMpcHc" xml:space="preserve">
+    <value>پخش‌کننده ویدیوی سبک با رابط کلاسیک Windows.</value>
+  </data>
+  <data name="DescriptionMpv" xml:space="preserve">
+    <value>پخش‌کننده ویدیوی ساده و باکیفیت که بیشتر با صفحه‌کلید کنترل می‌شود.</value>
+  </data>
+  <data name="DescriptionMpvNet" xml:space="preserve">
+    <value>پخش‌کننده ویدیوی mpv با منوها و تنظیمات Windows.</value>
+  </data>
+  <data name="DescriptionImageGlass" xml:space="preserve">
+    <value>نمایشگر تصویر ساده و سریع که از قالب‌های زیادی پشتیبانی می‌کند.</value>
+  </data>
+  <data name="DescriptionNomacs" xml:space="preserve">
+    <value>نمایشگر تصویر سبک که می‌تواند عکس‌ها را کنار هم مقایسه کند.</value>
+  </data>
+  <data name="DescriptionGIMP" xml:space="preserve">
+    <value>ویرایش و روتوش پیشرفته عکس.</value>
+  </data>
+  <data name="DescriptionKrita" xml:space="preserve">
+    <value>نقاشی و تصویرسازی دیجیتال.</value>
+  </data>
+  <data name="DescriptionInkscape" xml:space="preserve">
+    <value>ویرایشگر گرافیک برداری برای لوگو، نماد و طراحی.</value>
+  </data>
+  <data name="DescriptionPaintNet" xml:space="preserve">
+    <value>ویرایشگر تصویر آسان با لایه‌ها و جلوه‌ها. رایگان است، اما متن‌باز نیست.</value>
+  </data>
+  <data name="DescriptionAudacity" xml:space="preserve">
+    <value>صدا را در چند شیار ضبط و ویرایش می‌کند.</value>
+  </data>
+  <data name="DescriptionKdenlive" xml:space="preserve">
+    <value>ویرایشگر ویدیوی چندشیاره.</value>
+  </data>
+  <data name="DescriptionOBSStudio" xml:space="preserve">
+    <value>صفحه را ضبط می‌کند و پخش زنده انجام می‌دهد.</value>
+  </data>
+  <data name="DescriptionHandBrake" xml:space="preserve">
+    <value>ویدیوها را تبدیل و فشرده می‌کند.</value>
+  </data>
+  <data name="DescriptionFoobar2000" xml:space="preserve">
+    <value>پخش‌کننده موسیقی سبک و سفارشی‌پذیر. رایگان است، اما متن‌باز نیست.</value>
+  </data>
+  <data name="DescriptionAIMP" xml:space="preserve">
+    <value>پخش‌کننده موسیقی با فهرست پخش و اکولایزر. رایگان است، اما متن‌باز نیست.</value>
+  </data>
+  <data name="DescriptionKeePassXC" xml:space="preserve">
+    <value>مدیر گذرواژه که همه‌چیز را در یک فایل رمزگذاری‌شده روی رایانه شما نگه می‌دارد. یک نسخه از آن فایل را نگه دارید.</value>
+  </data>
+  <data name="DescriptionBitwarden" xml:space="preserve">
+    <value>مدیر گذرواژه که بین دستگاه‌های شما همگام می‌شود.</value>
+  </data>
+  <data name="DescriptionCryptomator" xml:space="preserve">
+    <value>فایل‌های شما را پیش از بارگذاری در فضای ابری رمزگذاری می‌کند.</value>
+  </data>
+  <data name="DescriptionVeraCrypt" xml:space="preserve">
+    <value>درایوها و محفظه‌ها را رمزگذاری می‌کند. بدون گذرواژه، داده‌ها قابل بازیابی نیستند.</value>
+  </data>
+  <data name="DescriptionLocalSend" xml:space="preserve">
+    <value>فایل‌ها را از طریق شبکه محلی و بدون اینترنت بین دستگاه‌های نزدیک می‌فرستد.</value>
+  </data>
+  <data name="DescriptionSyncthing" xml:space="preserve">
+    <value>پوشه‌ها را مستقیماً بین دستگاه‌های شما و بدون فضای ابری همگام نگه می‌دارد. از طریق مرورگر مدیریت می‌شود.</value>
+  </data>
+  <data name="DescriptionWireGuard" xml:space="preserve">
+    <value>کلاینت VPN سریع و ساده. به پیکربندی از سرور یا ارائه‌دهنده شما نیاز دارد.</value>
+  </data>
+  <data name="DescriptionProtonVPN" xml:space="preserve">
+    <value>برنامه VPN با طرح رایگان، از سازندگان Proton Mail.</value>
+  </data>
+  <data name="DescriptionPortmaster" xml:space="preserve">
+    <value>دیوار آتشی که اتصال‌های هر برنامه را نشان می‌دهد و مسدود می‌کند. آن را همراه با مدیر دیوار آتش دیگری استفاده نکنید.</value>
+  </data>
+  <data name="DescriptionSandboxiePlus" xml:space="preserve">
+    <value>برنامه‌ها را در محیطی جداگانه اجرا می‌کند تا تغییراتشان از سیستم جدا بماند.</value>
+  </data>
+  <data name="DescriptionSignal" xml:space="preserve">
+    <value>پیام و تماس با رمزگذاری سرتاسری، متصل به تلفن شما.</value>
+  </data>
+  <data name="DescriptionTelegram" xml:space="preserve">
+    <value>پیام‌رسانی ابری روی همه دستگاه‌های شما. گفتگوهای عادی رمزگذاری سرتاسری ندارند.</value>
+  </data>
+  <data name="DescriptionDiscord" xml:space="preserve">
+    <value>گفتگوی صوتی، تصویری و متنی برای بازی‌ها و انجمن‌ها. رایگان است، اما متن‌باز نیست.</value>
+  </data>
+  <data name="DescriptionVesktop" xml:space="preserve">
+    <value>برنامه غیررسمی Discord با Vencord داخلی. شرایط استفاده Discord کلاینت‌های تغییریافته را مجاز نمی‌داند.</value>
+  </data>
+  <data name="DescriptionElement" xml:space="preserve">
+    <value>گفتگوی رمزگذاری‌شده در شبکه غیرمتمرکز Matrix.</value>
+  </data>
+  <data name="DescriptionEarTrumpet" xml:space="preserve">
+    <value>کنترل بلندی صدای هر برنامه از نوار وظیفه.</value>
+  </data>
+  <data name="DescriptionDitto" xml:space="preserve">
+    <value>تاریخچه‌ای قابل جستجو از آنچه کپی می‌کنید نگه می‌دارد.</value>
+  </data>
+  <data name="DescriptionQuickLook" xml:space="preserve">
+    <value>با فشردن کلید فاصله، پیش‌نمایش فایل را نشان می‌دهد.</value>
+  </data>
+  <data name="DescriptionFlameshot" xml:space="preserve">
+    <value>از صفحه عکس می‌گیرد و امکان یادداشت‌گذاری روی آن را می‌دهد.</value>
+  </data>
+  <data name="DescriptionGreenshot" xml:space="preserve">
+    <value>ابزار سبک عکس گرفتن از صفحه با ویرایشگری ساده.</value>
+  </data>
+  <data name="DescriptionTranslucentTB" xml:space="preserve">
+    <value>نوار وظیفه را شفاف می‌کند.</value>
+  </data>
+  <data name="DescriptionRainmeter" xml:space="preserve">
+    <value>ابزارک‌های سفارشی‌پذیر برای میز کار.</value>
+  </data>
+  <data name="DescriptionAutoHotkey" xml:space="preserve">
+    <value>میان‌برهای صفحه‌کلید و خودکارسازی با اسکریپت. برخی بازی‌های آنلاین اجازه استفاده از آن را نمی‌دهند.</value>
+  </data>
+  <data name="DescriptionWindhawk" xml:space="preserve">
+    <value>مادهایی که نوار وظیفه، منوی شروع و بخش‌های دیگر Windows را سفارشی می‌کنند.</value>
+  </data>
+  <data name="DescriptionSteam" xml:space="preserve">
+    <value>فروشگاه و کتابخانه بازی Valve.</value>
+  </data>
+  <data name="DescriptionHeroic" xml:space="preserve">
+    <value>لانچر متن‌باز برای بازی‌های Epic، GOG و Amazon.</value>
+  </data>
+  <data name="DescriptionPlaynite" xml:space="preserve">
+    <value>یک کتابخانه برای بازی‌های همه لانچرهای شما.</value>
+  </data>
+  <data name="DescriptionGOGGalaxy" xml:space="preserve">
+    <value>فروشگاه و کتابخانه بازی‌های GOG که DRM ندارند.</value>
+  </data>
+  <data name="DescriptionEpicGames" xml:space="preserve">
+    <value>فروشگاه و کتابخانه بازی Epic. صفحه رسمی را باز می‌کند.</value>
+  </data>
+  <data name="DescriptionPrismLauncher" xml:space="preserve">
+    <value>لانچر Minecraft که نمونه‌ها و مادها را جدا از هم نگه می‌دارد.</value>
+  </data>
+  <data name="DescriptionLibreHardwareMonitor" xml:space="preserve">
+    <value>پایشگر متن‌باز دما، فن‌ها، ولتاژها و سرعت کلاک.</value>
+  </data>
+  <data name="CategoryBrowsers" xml:space="preserve">
+    <value>مرورگرهای وب</value>
+  </data>
+  <data name="CategoryDocuments" xml:space="preserve">
+    <value>اسناد و یادداشت‌ها</value>
+  </data>
+  <data name="CategoryMultimedia" xml:space="preserve">
+    <value>چندرسانه‌ای و تولید محتوا</value>
+  </data>
+  <data name="CategoryCommunication" xml:space="preserve">
+    <value>گفتگو و تماس</value>
+  </data>
+  <data name="CategoryPrivacyPasswords" xml:space="preserve">
+    <value>حریم خصوصی و گذرواژه‌ها</value>
+  </data>
+  <data name="CategoryLaunchers" xml:space="preserve">
+    <value>لانچرهای بازی</value>
+  </data>
+  <data name="PresetEssential" xml:space="preserve">
+    <value>برنامه‌های ضروری</value>
+  </data>
+  <data name="PresetPrivacy" xml:space="preserve">
+    <value>حریم خصوصی بیشتر</value>
+  </data>
+  <data name="PresetGaming" xml:space="preserve">
+    <value>رایانه بازی</value>
+  </data>
+  <data name="SetupTitle" xml:space="preserve">
+    <value>راه‌اندازی اولیه</value>
+  </data>
+  <data name="SetupDescription" xml:space="preserve">
+    <value>یک پیش‌تنظیم انتخاب کنید، برنامه‌های انتخاب‌شده را در فهرست بررسی کنید و سپس نصب کنید. تا تأیید نکنید چیزی نصب نمی‌شود.</value>
+  </data>
+  <data name="RecommendedTitle" xml:space="preserve">
+    <value>پیشنهادی برای این رایانه</value>
+  </data>
+  <data name="ReasonNvidia" xml:space="preserve">
+    <value>کارت گرافیک NVIDIA پیدا شد</value>
+  </data>
+  <data name="ReasonAmd" xml:space="preserve">
+    <value>کارت گرافیک AMD پیدا شد</value>
+  </data>
+  <data name="ReasonRadeon6000" xml:space="preserve">
+    <value>Radeon RX 6000 یا جدیدتر پیدا شد</value>
+  </data>
+  <data name="ReasonLaptop" xml:space="preserve">
+    <value>این رایانه لپ‌تاپ است</value>
+  </data>
+  <data name="ReasonDesktop" xml:space="preserve">
+    <value>این رایانه رومیزی است</value>
   </data>
 </root>

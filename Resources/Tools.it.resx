@@ -388,7 +388,7 @@
     <value>Gestisci le versioni DLSS nei giochi supportati</value>
   </data>
   <data name="DescriptionUpscalerInjectionAndCompatibilityLayerForSupported" xml:space="preserve">
-    <value>Iniezione upscaler e layer di compatibilità per giochi supportati</value>
+    <value>Iniezione upscaler e layer di compatibilità per giochi supportati. Solo giochi in singolo: con gli anti-cheat rischi il ban.</value>
   </data>
   <data name="DescriptionCommunityDirectX12UpscalerAndFrameGeneration" xml:space="preserve">
     <value>Mod di compatibilità upscaler e generazione frame DirectX 12 della community</value>
@@ -1449,5 +1449,320 @@ Avrai poi {2} secondi per confermare che funziona ancora. Senza conferma TweakHu
   </data>
   <data name="DescriptionPlatinumOptimizer" xml:space="preserve">
     <value>Script PowerShell open source per input delay, frame time, debloat e telemetria. Cambia molte impostazioni di sistema: leggilo e crea prima un punto di ripristino; TweakHub non può annullare le sue modifiche.</value>
+  </data>
+  <data name="DescriptionMagpie" xml:space="preserve">
+    <value>Upscaler open source che ingrandisce a schermo intero una finestra o un gioco in finestra con FSR, Anime4K e altri filtri.</value>
+  </data>
+  <data name="DescriptionLosslessScaling" xml:space="preserve">
+    <value>App Steam a pagamento che ingrandisce i giochi in finestra e aggiunge la generazione di fotogrammi su qualsiasi scheda grafica. I fotogrammi generati rendono l'immagine più fluida ma aumentano il ritardo dei comandi.</value>
+  </data>
+  <data name="DescriptionRenoDX" xml:space="preserve">
+    <value>Mod open source che aggiungono o migliorano l'HDR in singoli giochi DirectX. Richiede la versione di ReShade con supporto agli add-on. Solo giochi in singolo: con gli anti-cheat rischi il ban.</value>
+  </data>
+  <data name="DescriptionRadeonSoftwareSlimmer" xml:space="preserve">
+    <value>Strumento open source che alleggerisce AMD Radeon Software: componenti del programma di installazione, servizi e attività pianificate. Crea prima un punto di ripristino: TweakHub non può annullare le sue modifiche.</value>
+  </data>
+  <data name="DescriptionDLSSTweaks" xml:space="preserve">
+    <value>Modifica il funzionamento di DLSS nei singoli giochi: DLAA, rapporti di scala e preset. La pagina del progetto rimanda al download su Nexus Mods. Solo giochi in singolo: con gli anti-cheat rischi il ban.</value>
+  </data>
+  <data name="DescriptionDlssgToFsr3" xml:space="preserve">
+    <value>Sostituisce DLSS Frame Generation con AMD FSR 3 Frame Generation nei giochi che la includono. Solo giochi in singolo: con gli anti-cheat rischi il ban.</value>
+  </data>
+  <data name="DescriptionReShade" xml:space="preserve">
+    <value>Aggiunge ai giochi effetti visivi come nitidezza e correzione del colore. Questa è la versione standard; RenoDX richiede quella con supporto agli add-on, da reshade.me.</value>
+  </data>
+  <data name="DescriptionDisplayCommander" xml:space="preserve">
+    <value>Limitatore di fotogrammi e gestore di finestre che funziona come add-on di ReShade. Solo giochi in singolo: con gli anti-cheat rischi il ban.</value>
+  </data>
+  <data name="DescriptionNvUefiUnlocker" xml:space="preserve">
+    <value>Rischioso, solo per esperti: un programma UEFI che modifica i limiti delle schede grafiche NVIDIA prima dell'avvio di Windows. Può causare una schermata nera o arresti anomali del driver. Non ufficiale, non affiliato a NVIDIA; leggi prima la documentazione del progetto. TweakHub ne apre solo la pagina.</value>
+  </data>
+  <data name="DescriptionFirefox" xml:space="preserve">
+    <value>Browser indipendente con protezione antitracciamento e molte estensioni.</value>
+  </data>
+  <data name="DescriptionBrave" xml:space="preserve">
+    <value>Browser basato su Chromium che blocca annunci e tracker per impostazione predefinita.</value>
+  </data>
+  <data name="DescriptionChrome" xml:space="preserve">
+    <value>Il browser di Google, quello con cui viene testata la maggior parte dei siti.</value>
+  </data>
+  <data name="DescriptionVivaldi" xml:space="preserve">
+    <value>Browser basato su Chromium con un'interfaccia molto personalizzabile. Gratuito, non open source.</value>
+  </data>
+  <data name="DescriptionOpera" xml:space="preserve">
+    <value>Browser basato su Chromium con molte funzioni integrate. Gratuito, non open source.</value>
+  </data>
+  <data name="DescriptionLibreWolf" xml:space="preserve">
+    <value>Firefox con impostazioni di privacy più rigide e senza telemetria.</value>
+  </data>
+  <data name="DescriptionMullvadBrowser" xml:space="preserve">
+    <value>Browser per la privacy creato con il Tor Project per contrastare il fingerprinting. Funziona al meglio con una VPN.</value>
+  </data>
+  <data name="DescriptionTorBrowser" xml:space="preserve">
+    <value>Naviga attraverso la rete Tor per l'anonimato. È più lento e alcuni siti lo bloccano.</value>
+  </data>
+  <data name="DescriptionZenBrowser" xml:space="preserve">
+    <value>Browser basato su Firefox con interfaccia moderna, schede verticali e aree di lavoro.</value>
+  </data>
+  <data name="DescriptionFloorp" xml:space="preserve">
+    <value>Browser basato su Firefox con un'interfaccia personalizzabile.</value>
+  </data>
+  <data name="DescriptionWaterfox" xml:space="preserve">
+    <value>Browser leggero basato su Firefox e attento alla privacy.</value>
+  </data>
+  <data name="DescriptionThorium" xml:space="preserve">
+    <value>Chromium ottimizzato per la velocità. Gli aggiornamenti di sicurezza possono arrivare più tardi che in Chrome.</value>
+  </data>
+  <data name="DescriptionLibreOffice" xml:space="preserve">
+    <value>Suite per ufficio gratuita per documenti, fogli di calcolo e presentazioni; apre anche i file di Microsoft Office.</value>
+  </data>
+  <data name="DescriptionOnlyOffice" xml:space="preserve">
+    <value>Suite per ufficio con un'interfaccia simile a Microsoft Office e una buona compatibilità con i suoi file.</value>
+  </data>
+  <data name="DescriptionSumatraPDF" xml:space="preserve">
+    <value>Lettore piccolo e veloce per file PDF, e-book e fumetti.</value>
+  </data>
+  <data name="DescriptionPDFsam" xml:space="preserve">
+    <value>Divide, unisce e ruota i file PDF.</value>
+  </data>
+  <data name="DescriptionNAPS2" xml:space="preserve">
+    <value>Scansiona documenti in PDF e può riconoscerne il testo.</value>
+  </data>
+  <data name="DescriptionNotepadPlusPlus" xml:space="preserve">
+    <value>Editor di testo e codice veloce, con schede.</value>
+  </data>
+  <data name="DescriptionVSCodium" xml:space="preserve">
+    <value>Visual Studio Code senza la telemetria e il marchio di Microsoft.</value>
+  </data>
+  <data name="DescriptionJoplin" xml:space="preserve">
+    <value>Note ed elenchi di cose da fare con sincronizzazione e crittografia.</value>
+  </data>
+  <data name="DescriptionLogseq" xml:space="preserve">
+    <value>Note organizzate in elenchi strutturati e collegati, salvate sul tuo PC.</value>
+  </data>
+  <data name="DescriptionObsidian" xml:space="preserve">
+    <value>Note collegate tra loro, salvate come file Markdown sul tuo PC. Gratuito, non open source.</value>
+  </data>
+  <data name="DescriptionCalibre" xml:space="preserve">
+    <value>Organizza, converte e legge gli e-book.</value>
+  </data>
+  <data name="DescriptionThunderbird" xml:space="preserve">
+    <value>Email, calendario e contatti per qualsiasi provider.</value>
+  </data>
+  <data name="DescriptionPDF24" xml:space="preserve">
+    <value>Raccolta di strumenti per creare, unire, comprimere e modificare file PDF sul tuo PC. Gratuito, non open source.</value>
+  </data>
+  <data name="DescriptionNanaZip" xml:space="preserve">
+    <value>Versione moderna di 7-Zip, integrata nel menu contestuale di Windows 11.</value>
+  </data>
+  <data name="Description7Zip" xml:space="preserve">
+    <value>Comprime e apre archivi, con un alto rapporto di compressione.</value>
+  </data>
+  <data name="DescriptionPeaZip" xml:space="preserve">
+    <value>Gestore di archivi che apre un numero molto elevato di formati.</value>
+  </data>
+  <data name="DescriptionBleachBit" xml:space="preserve">
+    <value>Libera spazio eliminando cache, cookie e file temporanei. Controlla prima l'anteprima: ciò che elimina non si può recuperare.</value>
+  </data>
+  <data name="DescriptionCzkawka" xml:space="preserve">
+    <value>Trova file duplicati, immagini simili e cartelle vuote.</value>
+  </data>
+  <data name="DescriptionKopiaUI" xml:space="preserve">
+    <value>Backup crittografati senza dati duplicati, su un disco, un server o il cloud.</value>
+  </data>
+  <data name="DescriptionDuplicati" xml:space="preserve">
+    <value>Backup pianificati e crittografati su molti servizi cloud.</value>
+  </data>
+  <data name="DescriptionVLC" xml:space="preserve">
+    <value>Riproduce quasi ogni file video o audio senza codec aggiuntivi.</value>
+  </data>
+  <data name="DescriptionMpcHc" xml:space="preserve">
+    <value>Lettore video leggero con un'interfaccia Windows classica.</value>
+  </data>
+  <data name="DescriptionMpv" xml:space="preserve">
+    <value>Lettore video minimale e di alta qualità, controllato soprattutto da tastiera.</value>
+  </data>
+  <data name="DescriptionMpvNet" xml:space="preserve">
+    <value>Il lettore video mpv con menu e impostazioni in stile Windows.</value>
+  </data>
+  <data name="DescriptionImageGlass" xml:space="preserve">
+    <value>Visualizzatore di immagini pulito e veloce che supporta molti formati.</value>
+  </data>
+  <data name="DescriptionNomacs" xml:space="preserve">
+    <value>Visualizzatore di immagini leggero che può confrontare le foto fianco a fianco.</value>
+  </data>
+  <data name="DescriptionGIMP" xml:space="preserve">
+    <value>Fotoritocco e modifica avanzata delle foto.</value>
+  </data>
+  <data name="DescriptionKrita" xml:space="preserve">
+    <value>Pittura digitale e illustrazione.</value>
+  </data>
+  <data name="DescriptionInkscape" xml:space="preserve">
+    <value>Editor di grafica vettoriale per loghi, icone e disegni.</value>
+  </data>
+  <data name="DescriptionPaintNet" xml:space="preserve">
+    <value>Editor di immagini facile, con livelli ed effetti. Gratuito, non open source.</value>
+  </data>
+  <data name="DescriptionAudacity" xml:space="preserve">
+    <value>Registra e modifica l'audio su più tracce.</value>
+  </data>
+  <data name="DescriptionKdenlive" xml:space="preserve">
+    <value>Editor video multitraccia.</value>
+  </data>
+  <data name="DescriptionOBSStudio" xml:space="preserve">
+    <value>Registra lo schermo e trasmette in diretta.</value>
+  </data>
+  <data name="DescriptionHandBrake" xml:space="preserve">
+    <value>Converte e comprime i video.</value>
+  </data>
+  <data name="DescriptionFoobar2000" xml:space="preserve">
+    <value>Lettore musicale leggero e personalizzabile. Gratuito, non open source.</value>
+  </data>
+  <data name="DescriptionAIMP" xml:space="preserve">
+    <value>Lettore musicale con playlist ed equalizzatore. Gratuito, non open source.</value>
+  </data>
+  <data name="DescriptionKeePassXC" xml:space="preserve">
+    <value>Gestore di password che conserva tutto in un unico file crittografato sul tuo PC. Tieni una copia di quel file.</value>
+  </data>
+  <data name="DescriptionBitwarden" xml:space="preserve">
+    <value>Gestore di password che si sincronizza tra i tuoi dispositivi.</value>
+  </data>
+  <data name="DescriptionCryptomator" xml:space="preserve">
+    <value>Crittografa i tuoi file prima che vengano caricati sul cloud.</value>
+  </data>
+  <data name="DescriptionVeraCrypt" xml:space="preserve">
+    <value>Crittografa unità e contenitori. Senza la password, i dati non si possono recuperare.</value>
+  </data>
+  <data name="DescriptionLocalSend" xml:space="preserve">
+    <value>Invia file tra dispositivi vicini tramite la rete locale, senza Internet.</value>
+  </data>
+  <data name="DescriptionSyncthing" xml:space="preserve">
+    <value>Mantiene sincronizzate le cartelle direttamente tra i tuoi dispositivi, senza cloud. Si gestisce dal browser.</value>
+  </data>
+  <data name="DescriptionWireGuard" xml:space="preserve">
+    <value>Client VPN semplice e veloce. Richiede una configurazione dal tuo server o provider.</value>
+  </data>
+  <data name="DescriptionProtonVPN" xml:space="preserve">
+    <value>App VPN con un piano gratuito, dai creatori di Proton Mail.</value>
+  </data>
+  <data name="DescriptionPortmaster" xml:space="preserve">
+    <value>Firewall che mostra e blocca le connessioni di ogni app. Non usarlo insieme a un altro gestore di firewall.</value>
+  </data>
+  <data name="DescriptionSandboxiePlus" xml:space="preserve">
+    <value>Esegue i programmi in isolamento, così le loro modifiche restano separate dal sistema.</value>
+  </data>
+  <data name="DescriptionSignal" xml:space="preserve">
+    <value>Messaggi e chiamate con crittografia end-to-end, collegati al tuo telefono.</value>
+  </data>
+  <data name="DescriptionTelegram" xml:space="preserve">
+    <value>Messaggistica cloud su tutti i tuoi dispositivi. Le chat normali non hanno la crittografia end-to-end.</value>
+  </data>
+  <data name="DescriptionDiscord" xml:space="preserve">
+    <value>Chat vocale, video e testuale per giochi e community. Gratuito, non open source.</value>
+  </data>
+  <data name="DescriptionVesktop" xml:space="preserve">
+    <value>App Discord non ufficiale con Vencord integrato. I termini di Discord non consentono client modificati.</value>
+  </data>
+  <data name="DescriptionElement" xml:space="preserve">
+    <value>Chat crittografata sulla rete decentralizzata Matrix.</value>
+  </data>
+  <data name="DescriptionEarTrumpet" xml:space="preserve">
+    <value>Controllo del volume per ogni app, dalla barra delle applicazioni.</value>
+  </data>
+  <data name="DescriptionDitto" xml:space="preserve">
+    <value>Conserva una cronologia ricercabile di ciò che copi.</value>
+  </data>
+  <data name="DescriptionQuickLook" xml:space="preserve">
+    <value>Mostra l'anteprima di un file quando premi la barra spaziatrice.</value>
+  </data>
+  <data name="DescriptionFlameshot" xml:space="preserve">
+    <value>Cattura e annota schermate.</value>
+  </data>
+  <data name="DescriptionGreenshot" xml:space="preserve">
+    <value>Strumento leggero per catturare schermate, con un editor semplice.</value>
+  </data>
+  <data name="DescriptionTranslucentTB" xml:space="preserve">
+    <value>Rende trasparente la barra delle applicazioni.</value>
+  </data>
+  <data name="DescriptionRainmeter" xml:space="preserve">
+    <value>Widget personalizzabili per il desktop.</value>
+  </data>
+  <data name="DescriptionAutoHotkey" xml:space="preserve">
+    <value>Scorciatoie da tastiera e automazione tramite script. Alcuni giochi online non lo consentono.</value>
+  </data>
+  <data name="DescriptionWindhawk" xml:space="preserve">
+    <value>Mod che personalizzano la barra delle applicazioni, il menu Start e altre parti di Windows.</value>
+  </data>
+  <data name="DescriptionSteam" xml:space="preserve">
+    <value>Il negozio e la libreria di giochi di Valve.</value>
+  </data>
+  <data name="DescriptionHeroic" xml:space="preserve">
+    <value>Launcher open source per i giochi Epic, GOG e Amazon.</value>
+  </data>
+  <data name="DescriptionPlaynite" xml:space="preserve">
+    <value>Un'unica libreria per i giochi di tutti i tuoi launcher.</value>
+  </data>
+  <data name="DescriptionGOGGalaxy" xml:space="preserve">
+    <value>Negozio e libreria per i giochi GOG, che sono senza DRM.</value>
+  </data>
+  <data name="DescriptionEpicGames" xml:space="preserve">
+    <value>Il negozio e la libreria di giochi di Epic. Apre la pagina ufficiale.</value>
+  </data>
+  <data name="DescriptionPrismLauncher" xml:space="preserve">
+    <value>Launcher di Minecraft che tiene separate istanze e mod.</value>
+  </data>
+  <data name="DescriptionLibreHardwareMonitor" xml:space="preserve">
+    <value>Monitor open source per temperature, ventole, tensioni e frequenze.</value>
+  </data>
+  <data name="CategoryBrowsers" xml:space="preserve">
+    <value>Browser web</value>
+  </data>
+  <data name="CategoryDocuments" xml:space="preserve">
+    <value>Documenti e note</value>
+  </data>
+  <data name="CategoryMultimedia" xml:space="preserve">
+    <value>Multimedia e creatività</value>
+  </data>
+  <data name="CategoryCommunication" xml:space="preserve">
+    <value>Chat e chiamate</value>
+  </data>
+  <data name="CategoryPrivacyPasswords" xml:space="preserve">
+    <value>Privacy e password</value>
+  </data>
+  <data name="CategoryLaunchers" xml:space="preserve">
+    <value>Launcher di giochi</value>
+  </data>
+  <data name="PresetEssential" xml:space="preserve">
+    <value>App essenziali</value>
+  </data>
+  <data name="PresetPrivacy" xml:space="preserve">
+    <value>Più privacy</value>
+  </data>
+  <data name="PresetGaming" xml:space="preserve">
+    <value>PC da gioco</value>
+  </data>
+  <data name="SetupTitle" xml:space="preserve">
+    <value>Prima configurazione</value>
+  </data>
+  <data name="SetupDescription" xml:space="preserve">
+    <value>Scegli un preset, controlla le app selezionate nell'elenco, poi installa. Non viene installato nulla finché non confermi.</value>
+  </data>
+  <data name="RecommendedTitle" xml:space="preserve">
+    <value>Consigliati per questo PC</value>
+  </data>
+  <data name="ReasonNvidia" xml:space="preserve">
+    <value>Rilevata una scheda grafica NVIDIA</value>
+  </data>
+  <data name="ReasonAmd" xml:space="preserve">
+    <value>Rilevata una scheda grafica AMD</value>
+  </data>
+  <data name="ReasonRadeon6000" xml:space="preserve">
+    <value>Rilevata una Radeon RX 6000 o successiva</value>
+  </data>
+  <data name="ReasonLaptop" xml:space="preserve">
+    <value>Questo PC è un portatile</value>
+  </data>
+  <data name="ReasonDesktop" xml:space="preserve">
+    <value>Questo PC è un desktop</value>
   </data>
 </root>

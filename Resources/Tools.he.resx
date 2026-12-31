@@ -388,7 +388,7 @@
     <value>ניהול גרסאות DLSS במשחקים נתמכים</value>
   </data>
   <data name="DescriptionUpscalerInjectionAndCompatibilityLayerForSupported" xml:space="preserve">
-    <value>הזרקת upscaler ושכבת תאימות למשחקים נתמכים</value>
+    <value>הזרקת upscaler ושכבת תאימות למשחקים נתמכים. למשחק יחיד בלבד: במשחקים עם אנטי-צ'יט אפשר להיחסם.</value>
   </data>
   <data name="DescriptionCommunityDirectX12UpscalerAndFrameGeneration" xml:space="preserve">
     <value>מוד תאימות קהילתי ל-upscaler ולייצור פריימים ב-DirectX 12</value>
@@ -1449,5 +1449,320 @@ TweakHub מוריד את הגרסה שאינה מטליאה את Windows, בוד
   </data>
   <data name="DescriptionPlatinumOptimizer" xml:space="preserve">
     <value>סקריפט PowerShell בקוד פתוח להשהיית קלט, זמני פריים, ניקוי וטלמטריה. משנה הגדרות מערכת רבות: קראו אותו וצרו קודם נקודת שחזור; TweakHub לא יכול לבטל את השינויים.</value>
+  </data>
+  <data name="DescriptionMagpie" xml:space="preserve">
+    <value>כלי קוד פתוח להגדלת רזולוציה, שמגדיל חלון או משחק בחלון למסך מלא עם FSR, Anime4K ומסננים נוספים.</value>
+  </data>
+  <data name="DescriptionLosslessScaling" xml:space="preserve">
+    <value>אפליקציה בתשלום ב-Steam שמגדילה את הרזולוציה של משחקים בחלון ומוסיפה יצירת פריימים בכל כרטיס מסך. הפריימים שנוצרים נראים חלקים יותר אך מוסיפים השהיית קלט.</value>
+  </data>
+  <data name="DescriptionRenoDX" xml:space="preserve">
+    <value>מודים בקוד פתוח שמוסיפים או משפרים HDR במשחקי DirectX מסוימים. נדרשת גרסת ReShade עם תמיכה בתוספים. למשחק יחיד בלבד: במשחקים עם אנטי-צ'יט אפשר להיחסם.</value>
+  </data>
+  <data name="DescriptionRadeonSoftwareSlimmer" xml:space="preserve">
+    <value>כלי קוד פתוח שמצמצם את AMD Radeon Software: רכיבי התקנה, שירותים ומשימות מתוזמנות. צרו קודם נקודת שחזור: TweakHub לא יכול לבטל את השינויים שלו.</value>
+  </data>
+  <data name="DescriptionDLSSTweaks" xml:space="preserve">
+    <value>משנה את אופן הפעולה של DLSS במשחקים בודדים: DLAA, יחסי הגדלה וערכות הגדרות. בדף הפרויקט יש קישור להורדה ב-Nexus Mods. למשחק יחיד בלבד: במשחקים עם אנטי-צ'יט אפשר להיחסם.</value>
+  </data>
+  <data name="DescriptionDlssgToFsr3" xml:space="preserve">
+    <value>מחליף את DLSS Frame Generation ב-AMD FSR 3 Frame Generation במשחקים שכוללים אותו. למשחק יחיד בלבד: במשחקים עם אנטי-צ'יט אפשר להיחסם.</value>
+  </data>
+  <data name="DescriptionReShade" xml:space="preserve">
+    <value>מוסיף למשחקים אפקטים חזותיים כמו חידוד ותיקון צבע. זו הגרסה הרגילה; RenoDX צריך את הגרסה עם תמיכה בתוספים מ-reshade.me.</value>
+  </data>
+  <data name="DescriptionDisplayCommander" xml:space="preserve">
+    <value>מגביל קצב פריימים ומנהל חלונות שפועל כתוסף ReShade. למשחק יחיד בלבד: במשחקים עם אנטי-צ'יט אפשר להיחסם.</value>
+  </data>
+  <data name="DescriptionNvUefiUnlocker" xml:space="preserve">
+    <value>מסוכן, למומחים בלבד: תוכנית UEFI שמשנה את המגבלות של כרטיסי מסך של NVIDIA לפני ש-Windows עולה. עלולה לגרום למסך שחור או לקריסות של מנהל ההתקן. לא רשמית ואינה קשורה ל-NVIDIA; קראו קודם את תיעוד הפרויקט. TweakHub רק פותח את הדף שלה.</value>
+  </data>
+  <data name="DescriptionFirefox" xml:space="preserve">
+    <value>דפדפן עצמאי עם הגנה מפני מעקב והרבה הרחבות.</value>
+  </data>
+  <data name="DescriptionBrave" xml:space="preserve">
+    <value>דפדפן מבוסס Chromium שחוסם פרסומות ורכיבי מעקב כברירת מחדל.</value>
+  </data>
+  <data name="DescriptionChrome" xml:space="preserve">
+    <value>הדפדפן של Google, זה שרוב האתרים נבדקים בו.</value>
+  </data>
+  <data name="DescriptionVivaldi" xml:space="preserve">
+    <value>דפדפן מבוסס Chromium עם ממשק שניתן להתאמה אישית נרחבת. חינמי, לא בקוד פתוח.</value>
+  </data>
+  <data name="DescriptionOpera" xml:space="preserve">
+    <value>דפדפן מבוסס Chromium עם הרבה תכונות מובנות. חינמי, לא בקוד פתוח.</value>
+  </data>
+  <data name="DescriptionLibreWolf" xml:space="preserve">
+    <value>גרסת Firefox עם הגדרות פרטיות מחמירות יותר וללא טלמטריה.</value>
+  </data>
+  <data name="DescriptionMullvadBrowser" xml:space="preserve">
+    <value>דפדפן פרטיות שפותח עם Tor Project כדי להקשות על זיהוי לפי טביעת אצבע דיגיטלית. עובד הכי טוב עם VPN.</value>
+  </data>
+  <data name="DescriptionTorBrowser" xml:space="preserve">
+    <value>גולש דרך רשת Tor לשמירה על אנונימיות. איטי יותר, וחלק מהאתרים חוסמים אותו.</value>
+  </data>
+  <data name="DescriptionZenBrowser" xml:space="preserve">
+    <value>דפדפן מבוסס Firefox עם ממשק מודרני, כרטיסיות אנכיות וסביבות עבודה.</value>
+  </data>
+  <data name="DescriptionFloorp" xml:space="preserve">
+    <value>דפדפן מבוסס Firefox עם ממשק שניתן להתאמה אישית.</value>
+  </data>
+  <data name="DescriptionWaterfox" xml:space="preserve">
+    <value>דפדפן קל מבוסס Firefox שמתמקד בפרטיות.</value>
+  </data>
+  <data name="DescriptionThorium" xml:space="preserve">
+    <value>גרסת Chromium שמותאמת למהירות. עדכוני אבטחה עשויים להגיע מאוחר יותר מאשר ב-Chrome.</value>
+  </data>
+  <data name="DescriptionLibreOffice" xml:space="preserve">
+    <value>חבילת אופיס חינמית למסמכים, גיליונות אלקטרוניים ומצגות; פותחת גם קובצי Microsoft Office.</value>
+  </data>
+  <data name="DescriptionOnlyOffice" xml:space="preserve">
+    <value>חבילת אופיס עם ממשק דומה ל-Microsoft Office ותאימות טובה לקבצים שלו.</value>
+  </data>
+  <data name="DescriptionSumatraPDF" xml:space="preserve">
+    <value>קורא קטן ומהיר לקובצי PDF, ספרים אלקטרוניים וקומיקס.</value>
+  </data>
+  <data name="DescriptionPDFsam" xml:space="preserve">
+    <value>מפצל, ממזג ומסובב קובצי PDF.</value>
+  </data>
+  <data name="DescriptionNAPS2" xml:space="preserve">
+    <value>סורק מסמכים ל-PDF ויכול לזהות את הטקסט שבהם.</value>
+  </data>
+  <data name="DescriptionNotepadPlusPlus" xml:space="preserve">
+    <value>עורך טקסט וקוד מהיר עם כרטיסיות.</value>
+  </data>
+  <data name="DescriptionVSCodium" xml:space="preserve">
+    <value>תוכנת Visual Studio Code ללא הטלמטריה והמיתוג של Microsoft.</value>
+  </data>
+  <data name="DescriptionJoplin" xml:space="preserve">
+    <value>פתקים ורשימות מטלות עם סנכרון והצפנה.</value>
+  </data>
+  <data name="DescriptionLogseq" xml:space="preserve">
+    <value>פתקים שמאורגנים כראשי פרקים מקושרים ונשמרים במחשב שלכם.</value>
+  </data>
+  <data name="DescriptionObsidian" xml:space="preserve">
+    <value>פתקים מקושרים שנשמרים כקובצי Markdown במחשב שלכם. חינמי, לא בקוד פתוח.</value>
+  </data>
+  <data name="DescriptionCalibre" xml:space="preserve">
+    <value>מארגן, ממיר וקורא ספרים אלקטרוניים.</value>
+  </data>
+  <data name="DescriptionThunderbird" xml:space="preserve">
+    <value>דוא"ל, יומן ואנשי קשר לכל ספק.</value>
+  </data>
+  <data name="DescriptionPDF24" xml:space="preserve">
+    <value>ארגז כלים ליצירה, מיזוג, דחיסה ועריכה של קובצי PDF במחשב שלכם. חינמי, לא בקוד פתוח.</value>
+  </data>
+  <data name="DescriptionNanaZip" xml:space="preserve">
+    <value>גרסה מודרנית של 7-Zip, משולבת בתפריט ההקשר של Windows 11.</value>
+  </data>
+  <data name="Description7Zip" xml:space="preserve">
+    <value>דוחס ופותח קובצי ארכיון, עם יחס דחיסה גבוה.</value>
+  </data>
+  <data name="DescriptionPeaZip" xml:space="preserve">
+    <value>מנהל ארכיונים שפותח מספר גדול מאוד של פורמטים.</value>
+  </data>
+  <data name="DescriptionBleachBit" xml:space="preserve">
+    <value>מפנה מקום על ידי מחיקת קובצי מטמון, קובצי Cookie וקבצים זמניים. בדקו קודם את התצוגה המקדימה: אי אפשר לשחזר את מה שנמחק.</value>
+  </data>
+  <data name="DescriptionCzkawka" xml:space="preserve">
+    <value>מוצא קבצים כפולים, תמונות דומות ותיקיות ריקות.</value>
+  </data>
+  <data name="DescriptionKopiaUI" xml:space="preserve">
+    <value>גיבויים מוצפנים ללא נתונים כפולים, לדיסק, לשרת או לענן.</value>
+  </data>
+  <data name="DescriptionDuplicati" xml:space="preserve">
+    <value>גיבויים מתוזמנים ומוצפנים לשירותי ענן רבים.</value>
+  </data>
+  <data name="DescriptionVLC" xml:space="preserve">
+    <value>מנגן כמעט כל קובץ וידאו או שמע ללא מקודדים נוספים.</value>
+  </data>
+  <data name="DescriptionMpcHc" xml:space="preserve">
+    <value>נגן וידאו קל עם ממשק Windows קלאסי.</value>
+  </data>
+  <data name="DescriptionMpv" xml:space="preserve">
+    <value>נגן וידאו מינימלי ואיכותי, שנשלט בעיקר מהמקלדת.</value>
+  </data>
+  <data name="DescriptionMpvNet" xml:space="preserve">
+    <value>נגן הווידאו mpv עם תפריטים והגדרות של Windows.</value>
+  </data>
+  <data name="DescriptionImageGlass" xml:space="preserve">
+    <value>מציג תמונות נקי ומהיר שתומך בפורמטים רבים.</value>
+  </data>
+  <data name="DescriptionNomacs" xml:space="preserve">
+    <value>מציג תמונות קל שיכול להשוות תמונות זו לצד זו.</value>
+  </data>
+  <data name="DescriptionGIMP" xml:space="preserve">
+    <value>עריכה וריטוש מתקדמים של תמונות.</value>
+  </data>
+  <data name="DescriptionKrita" xml:space="preserve">
+    <value>ציור ואיור דיגיטליים.</value>
+  </data>
+  <data name="DescriptionInkscape" xml:space="preserve">
+    <value>עורך גרפיקה וקטורית ללוגואים, סמלים וציורים.</value>
+  </data>
+  <data name="DescriptionPaintNet" xml:space="preserve">
+    <value>עורך תמונות פשוט עם שכבות ואפקטים. חינמי, לא בקוד פתוח.</value>
+  </data>
+  <data name="DescriptionAudacity" xml:space="preserve">
+    <value>מקליט ועורך שמע בכמה ערוצים.</value>
+  </data>
+  <data name="DescriptionKdenlive" xml:space="preserve">
+    <value>עורך וידאו רב-ערוצי.</value>
+  </data>
+  <data name="DescriptionOBSStudio" xml:space="preserve">
+    <value>מקליט את המסך ומשדר בשידור חי.</value>
+  </data>
+  <data name="DescriptionHandBrake" xml:space="preserve">
+    <value>ממיר ודוחס סרטוני וידאו.</value>
+  </data>
+  <data name="DescriptionFoobar2000" xml:space="preserve">
+    <value>נגן מוזיקה קל שניתן להתאמה אישית. חינמי, לא בקוד פתוח.</value>
+  </data>
+  <data name="DescriptionAIMP" xml:space="preserve">
+    <value>נגן מוזיקה עם רשימות השמעה ואקולייזר. חינמי, לא בקוד פתוח.</value>
+  </data>
+  <data name="DescriptionKeePassXC" xml:space="preserve">
+    <value>מנהל סיסמאות ששומר הכול בקובץ מוצפן אחד במחשב שלכם. שמרו עותק של הקובץ הזה.</value>
+  </data>
+  <data name="DescriptionBitwarden" xml:space="preserve">
+    <value>מנהל סיסמאות שמסתנכרן בין המכשירים שלכם.</value>
+  </data>
+  <data name="DescriptionCryptomator" xml:space="preserve">
+    <value>מצפין את הקבצים שלכם לפני שהם עולים לענן.</value>
+  </data>
+  <data name="DescriptionVeraCrypt" xml:space="preserve">
+    <value>מצפין כוננים ומכולות קבצים. ללא הסיסמה אי אפשר לשחזר את הנתונים.</value>
+  </data>
+  <data name="DescriptionLocalSend" xml:space="preserve">
+    <value>שולח קבצים בין מכשירים קרובים דרך הרשת המקומית, ללא אינטרנט.</value>
+  </data>
+  <data name="DescriptionSyncthing" xml:space="preserve">
+    <value>שומר על תיקיות מסונכרנות ישירות בין המכשירים שלכם, ללא ענן. מנוהל מהדפדפן.</value>
+  </data>
+  <data name="DescriptionWireGuard" xml:space="preserve">
+    <value>לקוח VPN מהיר ופשוט. נדרשת תצורה מהשרת או מהספק שלכם.</value>
+  </data>
+  <data name="DescriptionProtonVPN" xml:space="preserve">
+    <value>אפליקציית VPN עם תוכנית חינמית, מהיוצרים של Proton Mail.</value>
+  </data>
+  <data name="DescriptionPortmaster" xml:space="preserve">
+    <value>חומת אש שמציגה וחוסמת את החיבורים של כל אפליקציה. אל תשתמשו בה יחד עם מנהל חומת אש אחר.</value>
+  </data>
+  <data name="DescriptionSandboxiePlus" xml:space="preserve">
+    <value>מריץ תוכנות בסביבה מבודדת, כך שהשינויים שלהן נשארים נפרדים מהמערכת.</value>
+  </data>
+  <data name="DescriptionSignal" xml:space="preserve">
+    <value>הודעות ושיחות בהצפנה מקצה לקצה, מקושרות לטלפון שלכם.</value>
+  </data>
+  <data name="DescriptionTelegram" xml:space="preserve">
+    <value>הודעות בענן בכל המכשירים שלכם. צ'אטים רגילים אינם מוצפנים מקצה לקצה.</value>
+  </data>
+  <data name="DescriptionDiscord" xml:space="preserve">
+    <value>צ'אט קולי, וידאו וטקסט למשחקים ולקהילות. חינמי, לא בקוד פתוח.</value>
+  </data>
+  <data name="DescriptionVesktop" xml:space="preserve">
+    <value>אפליקציית Discord לא רשמית עם Vencord מובנה. התנאים של Discord אינם מתירים לקוחות ששונו.</value>
+  </data>
+  <data name="DescriptionElement" xml:space="preserve">
+    <value>צ'אט מוצפן ברשת המבוזרת Matrix.</value>
+  </data>
+  <data name="DescriptionEarTrumpet" xml:space="preserve">
+    <value>בקרת עוצמת קול לכל אפליקציה, משורת המשימות.</value>
+  </data>
+  <data name="DescriptionDitto" xml:space="preserve">
+    <value>שומר היסטוריה של מה שאתם מעתיקים, עם אפשרות חיפוש.</value>
+  </data>
+  <data name="DescriptionQuickLook" xml:space="preserve">
+    <value>מציג תצוגה מקדימה של קובץ בלחיצה על מקש הרווח.</value>
+  </data>
+  <data name="DescriptionFlameshot" xml:space="preserve">
+    <value>מצלם את המסך ומאפשר להוסיף הערות לצילומים.</value>
+  </data>
+  <data name="DescriptionGreenshot" xml:space="preserve">
+    <value>כלי קל לצילום מסך עם עורך פשוט.</value>
+  </data>
+  <data name="DescriptionTranslucentTB" xml:space="preserve">
+    <value>הופך את שורת המשימות לשקופה.</value>
+  </data>
+  <data name="DescriptionRainmeter" xml:space="preserve">
+    <value>יישומונים לשולחן העבודה שניתנים להתאמה אישית.</value>
+  </data>
+  <data name="DescriptionAutoHotkey" xml:space="preserve">
+    <value>קיצורי מקלדת ואוטומציה באמצעות סקריפטים. חלק מהמשחקים המקוונים לא מתירים זאת.</value>
+  </data>
+  <data name="DescriptionWindhawk" xml:space="preserve">
+    <value>מודים שמתאימים אישית את שורת המשימות, תפריט התחל וחלקים נוספים של Windows.</value>
+  </data>
+  <data name="DescriptionSteam" xml:space="preserve">
+    <value>חנות המשחקים והספרייה של Valve.</value>
+  </data>
+  <data name="DescriptionHeroic" xml:space="preserve">
+    <value>משגר בקוד פתוח למשחקי Epic, GOG ו-Amazon.</value>
+  </data>
+  <data name="DescriptionPlaynite" xml:space="preserve">
+    <value>ספרייה אחת למשחקים מכל המשגרים שלכם.</value>
+  </data>
+  <data name="DescriptionGOGGalaxy" xml:space="preserve">
+    <value>חנות וספרייה למשחקי GOG, שאין בהם DRM.</value>
+  </data>
+  <data name="DescriptionEpicGames" xml:space="preserve">
+    <value>חנות המשחקים והספרייה של Epic. פותח את הדף הרשמי.</value>
+  </data>
+  <data name="DescriptionPrismLauncher" xml:space="preserve">
+    <value>משגר Minecraft ששומר מופעים ומודים בנפרד.</value>
+  </data>
+  <data name="DescriptionLibreHardwareMonitor" xml:space="preserve">
+    <value>כלי קוד פתוח לניטור טמפרטורות, מאווררים, מתחים ומהירויות שעון.</value>
+  </data>
+  <data name="CategoryBrowsers" xml:space="preserve">
+    <value>דפדפני אינטרנט</value>
+  </data>
+  <data name="CategoryDocuments" xml:space="preserve">
+    <value>מסמכים ופתקים</value>
+  </data>
+  <data name="CategoryMultimedia" xml:space="preserve">
+    <value>מולטימדיה ויצירה</value>
+  </data>
+  <data name="CategoryCommunication" xml:space="preserve">
+    <value>צ'אט ושיחות</value>
+  </data>
+  <data name="CategoryPrivacyPasswords" xml:space="preserve">
+    <value>פרטיות וסיסמאות</value>
+  </data>
+  <data name="CategoryLaunchers" xml:space="preserve">
+    <value>משגרי משחקים</value>
+  </data>
+  <data name="PresetEssential" xml:space="preserve">
+    <value>אפליקציות חיוניות</value>
+  </data>
+  <data name="PresetPrivacy" xml:space="preserve">
+    <value>יותר פרטיות</value>
+  </data>
+  <data name="PresetGaming" xml:space="preserve">
+    <value>מחשב גיימינג</value>
+  </data>
+  <data name="SetupTitle" xml:space="preserve">
+    <value>הגדרה ראשונה</value>
+  </data>
+  <data name="SetupDescription" xml:space="preserve">
+    <value>בחרו ערכה מוכנה, בדקו את האפליקציות שנבחרו ברשימה ואז התקינו. שום דבר לא מותקן עד שתאשרו.</value>
+  </data>
+  <data name="RecommendedTitle" xml:space="preserve">
+    <value>מומלץ למחשב הזה</value>
+  </data>
+  <data name="ReasonNvidia" xml:space="preserve">
+    <value>נמצא כרטיס מסך של NVIDIA</value>
+  </data>
+  <data name="ReasonAmd" xml:space="preserve">
+    <value>נמצא כרטיס מסך של AMD</value>
+  </data>
+  <data name="ReasonRadeon6000" xml:space="preserve">
+    <value>נמצא Radeon RX 6000 ומעלה</value>
+  </data>
+  <data name="ReasonLaptop" xml:space="preserve">
+    <value>המחשב הזה הוא נייד</value>
+  </data>
+  <data name="ReasonDesktop" xml:space="preserve">
+    <value>המחשב הזה הוא נייח</value>
   </data>
 </root>

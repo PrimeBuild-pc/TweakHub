@@ -388,7 +388,7 @@
     <value>在支持的游戏中管理 DLSS 版本</value>
   </data>
   <data name="DescriptionUpscalerInjectionAndCompatibilityLayerForSupported" xml:space="preserve">
-    <value>支持游戏的上采样注入和兼容层</value>
+    <value>支持游戏的上采样注入和兼容层。仅限单人游戏：带反作弊的游戏可能导致封号。</value>
   </data>
   <data name="DescriptionCommunityDirectX12UpscalerAndFrameGeneration" xml:space="preserve">
     <value>社区版 DirectX 12 上采样和帧生成兼容性修改</value>
@@ -1449,5 +1449,320 @@ TweakHub 会下载不修改 Windows 的版本，核对其 SHA-256 并加载一�
   </data>
   <data name="DescriptionPlatinumOptimizer" xml:space="preserve">
     <value>开源 PowerShell 脚本，针对输入延迟、帧时间、精简和遥测。它会修改许多系统设置：请先阅读并创建还原点；TweakHub 无法撤销其更改。</value>
+  </data>
+  <data name="DescriptionMagpie" xml:space="preserve">
+    <value>开源放大工具，使用 FSR、Anime4K 等滤镜将窗口或窗口化游戏放大到全屏。</value>
+  </data>
+  <data name="DescriptionLosslessScaling" xml:space="preserve">
+    <value>Steam 付费应用，可放大窗口化游戏，并在任何显卡上添加帧生成。生成的帧看起来更流畅，但会增加输入延迟。</value>
+  </data>
+  <data name="DescriptionRenoDX" xml:space="preserve">
+    <value>开源模组，为个别 DirectX 游戏添加或改进 HDR。需要支持插件的 ReShade 版本。仅限单人游戏：带反作弊的游戏可能导致封号。</value>
+  </data>
+  <data name="DescriptionRadeonSoftwareSlimmer" xml:space="preserve">
+    <value>开源工具，用于精简 AMD Radeon Software 的安装组件、服务和计划任务。请先创建还原点：TweakHub 无法撤销它的更改。</value>
+  </data>
+  <data name="DescriptionDLSSTweaks" xml:space="preserve">
+    <value>更改 DLSS 在个别游戏中的工作方式：DLAA、缩放比例和预设。项目页面提供 Nexus Mods 下载链接。仅限单人游戏：带反作弊的游戏可能导致封号。</value>
+  </data>
+  <data name="DescriptionDlssgToFsr3" xml:space="preserve">
+    <value>在带有 DLSS Frame Generation 的游戏中，将其替换为 AMD FSR 3 Frame Generation。仅限单人游戏：带反作弊的游戏可能导致封号。</value>
+  </data>
+  <data name="DescriptionReShade" xml:space="preserve">
+    <value>为游戏添加锐化、色彩校正等视觉效果。这是标准版；RenoDX 需要 reshade.me 上支持插件的版本。</value>
+  </data>
+  <data name="DescriptionDisplayCommander" xml:space="preserve">
+    <value>作为 ReShade 插件运行的帧率限制和窗口管理工具。仅限单人游戏：带反作弊的游戏可能导致封号。</value>
+  </data>
+  <data name="DescriptionNvUefiUnlocker" xml:space="preserve">
+    <value>有风险，仅限专家使用：在 Windows 启动前更改 NVIDIA 显卡限制的 UEFI 程序。可能导致黑屏或驱动崩溃。非官方，与 NVIDIA 无关；请先阅读项目文档。TweakHub 仅打开其页面。</value>
+  </data>
+  <data name="DescriptionFirefox" xml:space="preserve">
+    <value>独立浏览器，具有跟踪保护和丰富的扩展。</value>
+  </data>
+  <data name="DescriptionBrave" xml:space="preserve">
+    <value>基于 Chromium 的浏览器，默认拦截广告和跟踪器。</value>
+  </data>
+  <data name="DescriptionChrome" xml:space="preserve">
+    <value>Google 的浏览器，大多数网站都用它进行测试。</value>
+  </data>
+  <data name="DescriptionVivaldi" xml:space="preserve">
+    <value>基于 Chromium 的浏览器，界面可高度自定义。免费，但不开源。</value>
+  </data>
+  <data name="DescriptionOpera" xml:space="preserve">
+    <value>基于 Chromium 的浏览器，内置许多功能。免费，但不开源。</value>
+  </data>
+  <data name="DescriptionLibreWolf" xml:space="preserve">
+    <value>隐私设置更严格且没有遥测的 Firefox。</value>
+  </data>
+  <data name="DescriptionMullvadBrowser" xml:space="preserve">
+    <value>与 Tor Project 合作开发的隐私浏览器，可抵御指纹识别。搭配 VPN 使用效果最佳。</value>
+  </data>
+  <data name="DescriptionTorBrowser" xml:space="preserve">
+    <value>通过 Tor 网络匿名浏览。速度较慢，部分网站会屏蔽它。</value>
+  </data>
+  <data name="DescriptionZenBrowser" xml:space="preserve">
+    <value>基于 Firefox 的浏览器，具有现代界面、垂直标签页和工作区。</value>
+  </data>
+  <data name="DescriptionFloorp" xml:space="preserve">
+    <value>基于 Firefox 的浏览器，界面可自定义。</value>
+  </data>
+  <data name="DescriptionWaterfox" xml:space="preserve">
+    <value>基于 Firefox 的轻量级浏览器，注重隐私。</value>
+  </data>
+  <data name="DescriptionThorium" xml:space="preserve">
+    <value>针对速度优化的 Chromium。安全更新可能比 Chrome 晚。</value>
+  </data>
+  <data name="DescriptionLibreOffice" xml:space="preserve">
+    <value>免费办公套件，用于文档、电子表格和演示文稿；也能打开 Microsoft Office 文件。</value>
+  </data>
+  <data name="DescriptionOnlyOffice" xml:space="preserve">
+    <value>办公套件，界面与 Microsoft Office 相似，并与其文件有良好的兼容性。</value>
+  </data>
+  <data name="DescriptionSumatraPDF" xml:space="preserve">
+    <value>小巧快速的 PDF、电子书和漫画阅读器。</value>
+  </data>
+  <data name="DescriptionPDFsam" xml:space="preserve">
+    <value>拆分、合并和旋转 PDF 文件。</value>
+  </data>
+  <data name="DescriptionNAPS2" xml:space="preserve">
+    <value>将文档扫描为 PDF，并可识别其中的文字。</value>
+  </data>
+  <data name="DescriptionNotepadPlusPlus" xml:space="preserve">
+    <value>支持标签页的快速文本和代码编辑器。</value>
+  </data>
+  <data name="DescriptionVSCodium" xml:space="preserve">
+    <value>去除 Microsoft 遥测和品牌标识的 Visual Studio Code。</value>
+  </data>
+  <data name="DescriptionJoplin" xml:space="preserve">
+    <value>支持同步和加密的笔记与待办清单。</value>
+  </data>
+  <data name="DescriptionLogseq" xml:space="preserve">
+    <value>以相互链接的大纲组织笔记，保存在你的电脑上。</value>
+  </data>
+  <data name="DescriptionObsidian" xml:space="preserve">
+    <value>相互链接的笔记，以 Markdown 文件形式保存在你的电脑上。免费，但不开源。</value>
+  </data>
+  <data name="DescriptionCalibre" xml:space="preserve">
+    <value>整理、转换和阅读电子书。</value>
+  </data>
+  <data name="DescriptionThunderbird" xml:space="preserve">
+    <value>适用于任何服务商的电子邮件、日历和联系人应用。</value>
+  </data>
+  <data name="DescriptionPDF24" xml:space="preserve">
+    <value>在电脑上创建、合并、压缩和编辑 PDF 文件的工具箱。免费，但不开源。</value>
+  </data>
+  <data name="DescriptionNanaZip" xml:space="preserve">
+    <value>7-Zip 的现代版本，集成到 Windows 11 右键菜单中。</value>
+  </data>
+  <data name="Description7Zip" xml:space="preserve">
+    <value>压缩文件和打开压缩包，压缩率高。</value>
+  </data>
+  <data name="DescriptionPeaZip" xml:space="preserve">
+    <value>可打开极多格式的压缩包管理器。</value>
+  </data>
+  <data name="DescriptionBleachBit" xml:space="preserve">
+    <value>删除缓存、Cookie 和临时文件以释放空间。请先查看预览：删除的内容无法恢复。</value>
+  </data>
+  <data name="DescriptionCzkawka" xml:space="preserve">
+    <value>查找重复文件、相似图片和空文件夹。</value>
+  </data>
+  <data name="DescriptionKopiaUI" xml:space="preserve">
+    <value>不含重复数据的加密备份，可保存到磁盘、服务器或云端。</value>
+  </data>
+  <data name="DescriptionDuplicati" xml:space="preserve">
+    <value>按计划将加密备份保存到多种云服务。</value>
+  </data>
+  <data name="DescriptionVLC" xml:space="preserve">
+    <value>无需额外编解码器即可播放几乎所有视频和音频文件。</value>
+  </data>
+  <data name="DescriptionMpcHc" xml:space="preserve">
+    <value>采用经典 Windows 界面的轻量级视频播放器。</value>
+  </data>
+  <data name="DescriptionMpv" xml:space="preserve">
+    <value>简约的高质量视频播放器，主要通过键盘控制。</value>
+  </data>
+  <data name="DescriptionMpvNet" xml:space="preserve">
+    <value>带有 Windows 菜单和设置的 mpv 视频播放器。</value>
+  </data>
+  <data name="DescriptionImageGlass" xml:space="preserve">
+    <value>简洁快速的图片查看器，支持多种格式。</value>
+  </data>
+  <data name="DescriptionNomacs" xml:space="preserve">
+    <value>轻量级图片查看器，可并排比较图片。</value>
+  </data>
+  <data name="DescriptionGIMP" xml:space="preserve">
+    <value>高级照片编辑和修饰。</value>
+  </data>
+  <data name="DescriptionKrita" xml:space="preserve">
+    <value>数字绘画和插画创作。</value>
+  </data>
+  <data name="DescriptionInkscape" xml:space="preserve">
+    <value>用于制作徽标、图标和绘图的矢量图形编辑器。</value>
+  </data>
+  <data name="DescriptionPaintNet" xml:space="preserve">
+    <value>简单易用的图片编辑器，支持图层和特效。免费，但不开源。</value>
+  </data>
+  <data name="DescriptionAudacity" xml:space="preserve">
+    <value>录制和编辑多轨音频。</value>
+  </data>
+  <data name="DescriptionKdenlive" xml:space="preserve">
+    <value>多轨视频编辑器。</value>
+  </data>
+  <data name="DescriptionOBSStudio" xml:space="preserve">
+    <value>录制屏幕和进行直播。</value>
+  </data>
+  <data name="DescriptionHandBrake" xml:space="preserve">
+    <value>转换和压缩视频。</value>
+  </data>
+  <data name="DescriptionFoobar2000" xml:space="preserve">
+    <value>轻量级、可自定义的音乐播放器。免费，但不开源。</value>
+  </data>
+  <data name="DescriptionAIMP" xml:space="preserve">
+    <value>带有播放列表和均衡器的音乐播放器。免费，但不开源。</value>
+  </data>
+  <data name="DescriptionKeePassXC" xml:space="preserve">
+    <value>密码管理器，将所有内容保存在电脑上的一个加密文件中。请保留该文件的副本。</value>
+  </data>
+  <data name="DescriptionBitwarden" xml:space="preserve">
+    <value>可在你的各个设备间同步的密码管理器。</value>
+  </data>
+  <data name="DescriptionCryptomator" xml:space="preserve">
+    <value>在文件上传到云端之前对其加密。</value>
+  </data>
+  <data name="DescriptionVeraCrypt" xml:space="preserve">
+    <value>加密驱动器和容器。没有密码，数据将无法恢复。</value>
+  </data>
+  <data name="DescriptionLocalSend" xml:space="preserve">
+    <value>通过本地网络在附近设备之间发送文件，无需互联网。</value>
+  </data>
+  <data name="DescriptionSyncthing" xml:space="preserve">
+    <value>在你的设备之间直接同步文件夹，无需云端。通过浏览器管理。</value>
+  </data>
+  <data name="DescriptionWireGuard" xml:space="preserve">
+    <value>快速简单的 VPN 客户端。需要服务器或服务商提供的配置。</value>
+  </data>
+  <data name="DescriptionProtonVPN" xml:space="preserve">
+    <value>Proton Mail 开发团队推出的 VPN 应用，提供免费方案。</value>
+  </data>
+  <data name="DescriptionPortmaster" xml:space="preserve">
+    <value>可显示并阻止每个应用连接的防火墙。请勿与其他防火墙管理工具同时使用。</value>
+  </data>
+  <data name="DescriptionSandboxiePlus" xml:space="preserve">
+    <value>在隔离环境中运行程序，使其更改与系统分开。</value>
+  </data>
+  <data name="DescriptionSignal" xml:space="preserve">
+    <value>端到端加密的消息和通话，与你的手机关联。</value>
+  </data>
+  <data name="DescriptionTelegram" xml:space="preserve">
+    <value>可在你所有设备上使用的云端消息应用。普通聊天没有端到端加密。</value>
+  </data>
+  <data name="DescriptionDiscord" xml:space="preserve">
+    <value>面向游戏和社区的语音、视频和文字聊天。免费，但不开源。</value>
+  </data>
+  <data name="DescriptionVesktop" xml:space="preserve">
+    <value>内置 Vencord 的非官方 Discord 应用。Discord 的条款不允许使用修改版客户端。</value>
+  </data>
+  <data name="DescriptionElement" xml:space="preserve">
+    <value>基于去中心化 Matrix 网络的加密聊天。</value>
+  </data>
+  <data name="DescriptionEarTrumpet" xml:space="preserve">
+    <value>在任务栏中单独控制每个应用的音量。</value>
+  </data>
+  <data name="DescriptionDitto" xml:space="preserve">
+    <value>保存你复制内容的历史记录，并可搜索。</value>
+  </data>
+  <data name="DescriptionQuickLook" xml:space="preserve">
+    <value>按空格键即可预览文件。</value>
+  </data>
+  <data name="DescriptionFlameshot" xml:space="preserve">
+    <value>截取屏幕并添加标注。</value>
+  </data>
+  <data name="DescriptionGreenshot" xml:space="preserve">
+    <value>带有简单编辑器的轻量级截图工具。</value>
+  </data>
+  <data name="DescriptionTranslucentTB" xml:space="preserve">
+    <value>使任务栏变为透明。</value>
+  </data>
+  <data name="DescriptionRainmeter" xml:space="preserve">
+    <value>可自定义的桌面小组件。</value>
+  </data>
+  <data name="DescriptionAutoHotkey" xml:space="preserve">
+    <value>通过脚本实现键盘快捷键和自动化。部分在线游戏不允许使用。</value>
+  </data>
+  <data name="DescriptionWindhawk" xml:space="preserve">
+    <value>用于自定义任务栏、“开始”菜单和 Windows 其他部分的模组。</value>
+  </data>
+  <data name="DescriptionSteam" xml:space="preserve">
+    <value>Valve 的游戏商店和游戏库。</value>
+  </data>
+  <data name="DescriptionHeroic" xml:space="preserve">
+    <value>适用于 Epic、GOG 和 Amazon 游戏的开源启动器。</value>
+  </data>
+  <data name="DescriptionPlaynite" xml:space="preserve">
+    <value>将所有启动器中的游戏汇集到一个游戏库。</value>
+  </data>
+  <data name="DescriptionGOGGalaxy" xml:space="preserve">
+    <value>GOG 游戏的商店和游戏库，这些游戏没有 DRM。</value>
+  </data>
+  <data name="DescriptionEpicGames" xml:space="preserve">
+    <value>Epic 的游戏商店和游戏库。打开官方页面。</value>
+  </data>
+  <data name="DescriptionPrismLauncher" xml:space="preserve">
+    <value>Minecraft 启动器，可分开管理各个实例和模组。</value>
+  </data>
+  <data name="DescriptionLibreHardwareMonitor" xml:space="preserve">
+    <value>开源监控工具，可查看温度、风扇、电压和时钟频率。</value>
+  </data>
+  <data name="CategoryBrowsers" xml:space="preserve">
+    <value>网页浏览器</value>
+  </data>
+  <data name="CategoryDocuments" xml:space="preserve">
+    <value>文档与笔记</value>
+  </data>
+  <data name="CategoryMultimedia" xml:space="preserve">
+    <value>多媒体与创作</value>
+  </data>
+  <data name="CategoryCommunication" xml:space="preserve">
+    <value>聊天与通话</value>
+  </data>
+  <data name="CategoryPrivacyPasswords" xml:space="preserve">
+    <value>隐私与密码</value>
+  </data>
+  <data name="CategoryLaunchers" xml:space="preserve">
+    <value>游戏启动器</value>
+  </data>
+  <data name="PresetEssential" xml:space="preserve">
+    <value>必备应用</value>
+  </data>
+  <data name="PresetPrivacy" xml:space="preserve">
+    <value>更多隐私</value>
+  </data>
+  <data name="PresetGaming" xml:space="preserve">
+    <value>游戏电脑</value>
+  </data>
+  <data name="SetupTitle" xml:space="preserve">
+    <value>首次设置</value>
+  </data>
+  <data name="SetupDescription" xml:space="preserve">
+    <value>选择一个预设，在列表中检查所选应用，然后安装。在你确认之前不会安装任何内容。</value>
+  </data>
+  <data name="RecommendedTitle" xml:space="preserve">
+    <value>为此电脑推荐</value>
+  </data>
+  <data name="ReasonNvidia" xml:space="preserve">
+    <value>检测到 NVIDIA 显卡</value>
+  </data>
+  <data name="ReasonAmd" xml:space="preserve">
+    <value>检测到 AMD 显卡</value>
+  </data>
+  <data name="ReasonRadeon6000" xml:space="preserve">
+    <value>检测到 Radeon RX 6000 或更新显卡</value>
+  </data>
+  <data name="ReasonLaptop" xml:space="preserve">
+    <value>此电脑是笔记本电脑</value>
+  </data>
+  <data name="ReasonDesktop" xml:space="preserve">
+    <value>此电脑是台式机</value>
   </data>
 </root>
