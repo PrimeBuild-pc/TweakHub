@@ -114,6 +114,9 @@ public partial class StartupPage : Page
             .Select(detail => new EntryDetail(L.Get($"Security:{detail.Key}"), detail.Value));
     }
 
+    /// <summary>Shows only the entries that mention the text.</summary>
+    internal void Find(string text) => SearchBox.Text = text;
+
     private void ApplyFilter()
     {
         if (_triage is null || StartupGrid is null) return;

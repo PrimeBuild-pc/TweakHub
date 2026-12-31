@@ -1327,4 +1327,127 @@ Penghapusan tidak dapat diurungkan dari TweakHub. Perangkat yang dihapus hanya k
   <data name="NipSkipCannotBackUp" xml:space="preserve"><value>{0}: nilai saat ini tidak dapat disimpan, jadi dibiarkan</value></data>
   <data name="NipInvalidFile" xml:space="preserve"><value>Ini bukan berkas .nip yang dapat dibaca: {0}</value></data>
   <data name="NipBinary" xml:space="preserve"><value>data biner, {0} bita</value></data>
+  <data name="AmdTitle" xml:space="preserve">
+    <value>Pengaturan driver AMD</value>
+  </data>
+  <data name="AmdDescription" xml:space="preserve">
+    <value>Pengaturan grafis global driver AMD, sama seperti yang ada di AMD Software: Adrenalin Edition. Profil game di AMD Software dapat menimpanya. Pilih hanya yang Anda perlukan: peningkatannya bergantung pada game dan tidak dijamin.</value>
+  </data>
+  <data name="AmdCard" xml:space="preserve">
+    <value>Kartu grafis: {0}</value>
+  </data>
+  <data name="AmdUnavailable" xml:space="preserve">
+    <value>Tidak tersedia: driver AMD tidak terpasang atau tidak merespons.</value>
+  </data>
+  <data name="AmdUnsupported" xml:space="preserve">
+    <value>Tidak tersedia dengan kartu grafis atau versi driver ini.</value>
+  </data>
+  <data name="AmdNeedsAdministrator" xml:space="preserve">
+    <value>Windows meminta hak administrator untuk perubahan ini. Jalankan TweakHub sebagai administrator lalu coba lagi.</value>
+  </data>
+  <data name="AmdError" xml:space="preserve">
+    <value>Driver AMD mengembalikan kesalahan ({0}).</value>
+  </data>
+  <data name="AmdAntiLagName" xml:space="preserve">
+    <value>Radeon Anti-Lag (latensi)</value>
+  </data>
+  <data name="AmdAntiLagExplain" xml:space="preserve">
+    <value>Mencegah prosesor berjalan terlalu jauh di depan kartu grafis, sehingga mouse dan keyboard bereaksi lebih cepat saat kartu grafis menjadi batasnya. Tidak dapat bekerja bersama Radeon Chill: menyalakan salah satu akan mematikan yang lain.</value>
+  </data>
+  <data name="AmdChillName" xml:space="preserve">
+    <value>Radeon Chill (hemat)</value>
+  </data>
+  <data name="AmdChillExplain" xml:space="preserve">
+    <value>Menurunkan frame rate saat hanya sedikit yang bergerak di layar, sehingga panas dan kebisingan berkurang. Frame rate jadi terus berubah, jadi biarkan mati untuk game kompetitif. Tidak dapat bekerja bersama Anti-Lag atau Radeon Boost.</value>
+  </data>
+  <data name="AmdBoostName" xml:space="preserve">
+    <value>Radeon Boost (percepatan)</value>
+  </data>
+  <data name="AmdBoostExplain" xml:space="preserve">
+    <value>Menurunkan resolusi saat gambar bergerak cepat, sehingga frame per detik lebih banyak. Gambar menjadi kurang tajam pada saat itu. Hanya bekerja di game yang didukung.</value>
+  </data>
+  <data name="AmdSharpeningName" xml:space="preserve">
+    <value>Radeon Image Sharpening (penajaman)</value>
+  </data>
+  <data name="AmdSharpeningExplain" xml:space="preserve">
+    <value>Membuat gambar tampak lebih tajam, berguna dengan upscaling atau anti-aliasing yang buram. Sebagian orang melihat halo di sekitar tepi, jadi ini soal selera.</value>
+  </data>
+  <data name="AmdEnhancedSyncName" xml:space="preserve">
+    <value>Radeon Enhanced Sync (sinkronisasi)</value>
+  </data>
+  <data name="AmdEnhancedSyncExplain" xml:space="preserve">
+    <value>Mengurangi robekan gambar tanpa membatasi frame rate sesuai layar. Matikan jika game tersendat atau layar menjadi hitam. Tidak dapat bekerja bersama sinkronisasi vertikal.</value>
+  </data>
+  <data name="AmdVsyncName" xml:space="preserve">
+    <value>Tunggu penyegaran vertikal</value>
+  </data>
+  <data name="AmdVsyncExplain" xml:space="preserve">
+    <value>Sinkronisasi vertikal menghilangkan robekan tetapi menambah jeda input. Nilai yang disarankan membiarkan setiap game menentukan. Selalu mati dapat membantu jika game tidak punya opsi tersebut.</value>
+  </data>
+  <data name="AmdFrameLimitName" xml:space="preserve">
+    <value>Frame Rate Target Control (batas frame)</value>
+  </data>
+  <data name="AmdFrameLimitExplain" xml:space="preserve">
+    <value>Membatasi frame rate di setiap game layar penuh. Nilai sedikit di bawah refresh rate menjaga layar FreeSync tetap dalam rentangnya; 60 berarti panas dan kebisingan lebih sedikit.</value>
+  </data>
+  <data name="AmdTessellationName" xml:space="preserve">
+    <value>Tesselasi</value>
+  </data>
+  <data name="AmdTessellationExplain" xml:space="preserve">
+    <value>Seberapa banyak detail yang boleh ditambahkan game pada permukaan. Nilai yang disarankan membiarkan driver AMD menentukan. Batas 16x dapat membantu game lama dengan tesselasi ekstrem, dengan sedikit perbedaan yang terlihat.</value>
+  </data>
+  <data name="AmdSuperResolutionName" xml:space="preserve">
+    <value>Radeon Super Resolution (upscaling)</value>
+  </data>
+  <data name="AmdSuperResolutionExplain" xml:space="preserve">
+    <value>Melakukan upscaling pada game layar penuh yang berjalan di bawah resolusi layar, sehingga frame per detik lebih banyak. Driver juga menyalakan penskalaan GPU. Jika game memiliki FSR, gunakan itu saja: hasilnya lebih bagus.</value>
+  </data>
+  <data name="AmdFluidMotionName" xml:space="preserve">
+    <value>AMD Fluid Motion Frames (frame buatan)</value>
+  </data>
+  <data name="AmdFluidMotionExplain" xml:space="preserve">
+    <value>Driver menyisipkan frame buatan di antara frame asli. Gerakan tampak lebih mulus tetapi jeda input bertambah, sehingga cocok untuk game yang lebih lambat dan sudah berjalan baik.</value>
+  </data>
+  <data name="AmdShaderCacheName" xml:space="preserve">
+    <value>Cache shader</value>
+  </data>
+  <data name="AmdShaderCacheExplain" xml:space="preserve">
+    <value>Menyimpan shader yang dikompilasi di disk, sehingga game tidak perlu menyiapkannya lagi dan tersendat. Selalu nyala melakukannya untuk setiap program dan memakai lebih banyak ruang disk. Mulai ulang Windows setelahnya. Pembaruan driver dapat mengembalikannya ke awal.</value>
+  </data>
+  <data name="AmdUlpsName" xml:space="preserve">
+    <value>Status daya sangat rendah (ULPS)</value>
+  </data>
+  <data name="AmdUlpsExplain" xml:space="preserve">
+    <value>Membiarkan kartu grafis yang menganggur mati hampir sepenuhnya. Biarkan nyala, kecuali kartu menyebabkan layar hitam atau crash saat bangun, atau alat pemantau tidak dapat membacanya. Jika mati, daya saat menganggur lebih besar. Mulai ulang Windows setelahnya.</value>
+  </data>
+  <data name="AmdVsyncAppOff" xml:space="preserve">
+    <value>mati, kecuali game memintanya</value>
+  </data>
+  <data name="AmdVsyncAppOn" xml:space="preserve">
+    <value>nyala, kecuali game meminta lain</value>
+  </data>
+  <data name="AmdOptimized" xml:space="preserve">
+    <value>dipilih oleh driver AMD</value>
+  </data>
+  <data name="AmdAppSettings" xml:space="preserve">
+    <value>game yang menentukan</value>
+  </data>
+  <data name="AmdLimit" xml:space="preserve">
+    <value>maksimal {0}x</value>
+  </data>
+  <data name="AmdAlwaysOn" xml:space="preserve">
+    <value>selalu nyala</value>
+  </data>
+  <data name="AmdSoftwareTitle" xml:space="preserve">
+    <value>Perangkat lunak AMD di latar belakang</value>
+  </data>
+  <data name="AmdSoftwareDescription" xml:space="preserve">
+    <value>Driver AMD juga memasang layanan dan tugas terjadwal. Anda dapat mematikan dan menyalakannya kembali di halaman Startup. Biarkan "AMD External Events Utility" nyala jika Anda memakai FreeSync. Untuk menghapus seluruh bagian AMD Software, tersedia Radeon Software Slimmer di Alat Eksternal.</value>
+  </data>
+  <data name="AmdOpenStartup" xml:space="preserve">
+    <value>Tampilkan entri AMD di halaman Startup</value>
+  </data>
+  <data name="AmdOpenSlimmer" xml:space="preserve">
+    <value>Radeon Software Slimmer di Alat Eksternal</value>
+  </data>
 </root>

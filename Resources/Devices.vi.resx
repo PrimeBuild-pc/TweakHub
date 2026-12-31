@@ -1327,4 +1327,127 @@ Không hoàn tác việc xóa được từ TweakHub. Thiết bị đã xóa ch�
   <data name="NipSkipCannotBackUp" xml:space="preserve"><value>{0}: không lưu được giá trị hiện tại nên giữ nguyên</value></data>
   <data name="NipInvalidFile" xml:space="preserve"><value>Đây không phải tệp .nip đọc được: {0}</value></data>
   <data name="NipBinary" xml:space="preserve"><value>dữ liệu nhị phân, {0} byte</value></data>
+  <data name="AmdTitle" xml:space="preserve">
+    <value>Cài đặt trình điều khiển AMD</value>
+  </data>
+  <data name="AmdDescription" xml:space="preserve">
+    <value>Các cài đặt đồ họa chung của trình điều khiển AMD, giống như trong AMD Software: Adrenalin Edition. Hồ sơ trò chơi trong AMD Software có thể ghi đè chúng. Chỉ chọn mục bạn cần: lợi ích tùy trò chơi và không được bảo đảm.</value>
+  </data>
+  <data name="AmdCard" xml:space="preserve">
+    <value>Card đồ họa: {0}</value>
+  </data>
+  <data name="AmdUnavailable" xml:space="preserve">
+    <value>Không khả dụng: trình điều khiển AMD chưa được cài đặt hoặc không phản hồi.</value>
+  </data>
+  <data name="AmdUnsupported" xml:space="preserve">
+    <value>Không khả dụng với card đồ họa hoặc phiên bản trình điều khiển này.</value>
+  </data>
+  <data name="AmdNeedsAdministrator" xml:space="preserve">
+    <value>Windows yêu cầu quyền quản trị viên cho thay đổi này. Hãy chạy TweakHub với quyền quản trị viên rồi thử lại.</value>
+  </data>
+  <data name="AmdError" xml:space="preserve">
+    <value>Trình điều khiển AMD trả về lỗi ({0}).</value>
+  </data>
+  <data name="AmdAntiLagName" xml:space="preserve">
+    <value>Radeon Anti-Lag (giảm độ trễ)</value>
+  </data>
+  <data name="AmdAntiLagExplain" xml:space="preserve">
+    <value>Không để bộ xử lý chạy quá xa trước card đồ họa, nhờ đó chuột và bàn phím phản hồi nhanh hơn khi card đồ họa là điểm giới hạn. Không dùng cùng Radeon Chill được: bật cái này sẽ tắt cái kia.</value>
+  </data>
+  <data name="AmdChillName" xml:space="preserve">
+    <value>Radeon Chill (tiết kiệm)</value>
+  </data>
+  <data name="AmdChillExplain" xml:space="preserve">
+    <value>Giảm tốc độ khung hình khi màn hình ít chuyển động, để bớt nóng và ồn. Khi đó tốc độ khung hình thay đổi liên tục, nên hãy tắt với trò chơi thi đấu. Không dùng cùng Anti-Lag hoặc Radeon Boost được.</value>
+  </data>
+  <data name="AmdBoostName" xml:space="preserve">
+    <value>Radeon Boost (tăng tốc)</value>
+  </data>
+  <data name="AmdBoostExplain" xml:space="preserve">
+    <value>Giảm độ phân giải khi hình chuyển động nhanh, để có thêm khung hình mỗi giây. Lúc đó hình kém sắc nét hơn. Chỉ hoạt động trong trò chơi được hỗ trợ.</value>
+  </data>
+  <data name="AmdSharpeningName" xml:space="preserve">
+    <value>Radeon Image Sharpening (làm nét)</value>
+  </data>
+  <data name="AmdSharpeningExplain" xml:space="preserve">
+    <value>Làm hình trông sắc nét hơn, hữu ích khi dùng nâng cấp độ phân giải hoặc khử răng cưa bị mờ. Một số người thấy quầng sáng quanh các cạnh, nên tùy sở thích mỗi người.</value>
+  </data>
+  <data name="AmdEnhancedSyncName" xml:space="preserve">
+    <value>Radeon Enhanced Sync (đồng bộ)</value>
+  </data>
+  <data name="AmdEnhancedSyncExplain" xml:space="preserve">
+    <value>Giảm xé hình mà không giới hạn tốc độ khung hình theo màn hình. Hãy tắt nếu trò chơi bị giật hoặc màn hình bị đen. Không dùng cùng đồng bộ dọc được.</value>
+  </data>
+  <data name="AmdVsyncName" xml:space="preserve">
+    <value>Chờ làm tươi dọc</value>
+  </data>
+  <data name="AmdVsyncExplain" xml:space="preserve">
+    <value>Đồng bộ dọc loại bỏ xé hình nhưng làm tăng độ trễ đầu vào. Giá trị đề xuất để từng trò chơi quyết định. Luôn tắt có thể hữu ích khi trò chơi không có tùy chọn này.</value>
+  </data>
+  <data name="AmdFrameLimitName" xml:space="preserve">
+    <value>Frame Rate Target Control (giới hạn khung hình)</value>
+  </data>
+  <data name="AmdFrameLimitExplain" xml:space="preserve">
+    <value>Giới hạn tốc độ khung hình trong mọi trò chơi toàn màn hình. Giá trị hơi thấp hơn tần số quét giữ màn hình FreeSync trong dải hoạt động của nó; 60 nghĩa là bớt nóng và ồn.</value>
+  </data>
+  <data name="AmdTessellationName" xml:space="preserve">
+    <value>Chia lưới bề mặt (tessellation)</value>
+  </data>
+  <data name="AmdTessellationExplain" xml:space="preserve">
+    <value>Mức chi tiết mà trò chơi được thêm vào các bề mặt. Giá trị đề xuất để trình điều khiển AMD quyết định. Giới hạn 16x có thể giúp các trò chơi cũ dùng tessellation quá mức, với khác biệt khó nhận ra.</value>
+  </data>
+  <data name="AmdSuperResolutionName" xml:space="preserve">
+    <value>Radeon Super Resolution (nâng độ phân giải)</value>
+  </data>
+  <data name="AmdSuperResolutionExplain" xml:space="preserve">
+    <value>Nâng độ phân giải cho trò chơi toàn màn hình chạy dưới độ phân giải màn hình, để có thêm khung hình mỗi giây. Trình điều khiển cũng bật chia tỷ lệ bằng GPU. Nếu trò chơi có FSR, hãy dùng FSR: hình đẹp hơn.</value>
+  </data>
+  <data name="AmdFluidMotionName" xml:space="preserve">
+    <value>AMD Fluid Motion Frames (tạo khung hình)</value>
+  </data>
+  <data name="AmdFluidMotionExplain" xml:space="preserve">
+    <value>Trình điều khiển chèn các khung hình được tạo ra vào giữa các khung hình thật. Chuyển động trông mượt hơn nhưng độ trễ đầu vào tăng, nên phù hợp với trò chơi nhịp chậm vốn đã chạy tốt.</value>
+  </data>
+  <data name="AmdShaderCacheName" xml:space="preserve">
+    <value>Bộ nhớ đệm shader</value>
+  </data>
+  <data name="AmdShaderCacheExplain" xml:space="preserve">
+    <value>Lưu các shader đã biên dịch trên ổ đĩa, để trò chơi không phải chuẩn bị lại và bị giật. Luôn bật làm việc này cho mọi chương trình và tốn thêm dung lượng đĩa. Sau đó hãy khởi động lại Windows. Cập nhật trình điều khiển có thể đặt lại cài đặt này.</value>
+  </data>
+  <data name="AmdUlpsName" xml:space="preserve">
+    <value>Trạng thái điện năng siêu thấp (ULPS)</value>
+  </data>
+  <data name="AmdUlpsExplain" xml:space="preserve">
+    <value>Cho phép card đồ họa đang rảnh tắt gần như hoàn toàn. Hãy để bật, trừ khi card gây màn hình đen hoặc treo máy lúc thức dậy, hoặc công cụ giám sát không đọc được card. Tắt sẽ tốn điện hơn khi rảnh. Sau đó hãy khởi động lại Windows.</value>
+  </data>
+  <data name="AmdVsyncAppOff" xml:space="preserve">
+    <value>tắt, trừ khi trò chơi yêu cầu</value>
+  </data>
+  <data name="AmdVsyncAppOn" xml:space="preserve">
+    <value>bật, trừ khi trò chơi yêu cầu khác</value>
+  </data>
+  <data name="AmdOptimized" xml:space="preserve">
+    <value>do trình điều khiển AMD chọn</value>
+  </data>
+  <data name="AmdAppSettings" xml:space="preserve">
+    <value>trò chơi quyết định</value>
+  </data>
+  <data name="AmdLimit" xml:space="preserve">
+    <value>tối đa {0}x</value>
+  </data>
+  <data name="AmdAlwaysOn" xml:space="preserve">
+    <value>luôn bật</value>
+  </data>
+  <data name="AmdSoftwareTitle" xml:space="preserve">
+    <value>Phần mềm AMD chạy nền</value>
+  </data>
+  <data name="AmdSoftwareDescription" xml:space="preserve">
+    <value>Trình điều khiển AMD cũng cài các dịch vụ và tác vụ theo lịch. Bạn có thể tắt rồi bật lại chúng ở trang Khởi động. Hãy giữ "AMD External Events Utility" bật nếu bạn dùng FreeSync. Để gỡ hẳn từng phần của AMD Software, có Radeon Software Slimmer trong Công cụ bên ngoài.</value>
+  </data>
+  <data name="AmdOpenStartup" xml:space="preserve">
+    <value>Hiện các mục AMD ở trang Khởi động</value>
+  </data>
+  <data name="AmdOpenSlimmer" xml:space="preserve">
+    <value>Radeon Software Slimmer trong Công cụ bên ngoài</value>
+  </data>
 </root>

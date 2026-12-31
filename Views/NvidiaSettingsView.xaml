@@ -1,7 +1,6 @@
 <UserControl x:Class="TweakHub.Views.NvidiaSettingsView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:controls="clr-namespace:TweakHub.Views.Controls"
              xmlns:loc="clr-namespace:TweakHub.Localization"
              xmlns:views="clr-namespace:TweakHub.Views">
     <UserControl.Resources>
@@ -9,83 +8,6 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="SectionStyles.xaml"/>
             </ResourceDictionary.MergedDictionaries>
-            <BooleanToVisibilityConverter x:Key="BoolToVis"/>
-
-            <!-- The whole card body opens it; the checkbox stays a separate control beside it. -->
-            <Style x:Key="CardHeaderStyle" TargetType="ToggleButton">
-                <Setter Property="Foreground" Value="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
-                <Setter Property="Cursor" Value="Hand"/>
-                <Setter Property="FocusVisualStyle" Value="{DynamicResource {x:Static SystemParameters.FocusVisualStyleKey}}"/>
-                <Setter Property="Template">
-                    <Setter.Value>
-                        <ControlTemplate TargetType="ToggleButton">
-                            <Border x:Name="Root" Background="Transparent" CornerRadius="4" Padding="6,4">
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-                                    <ContentPresenter VerticalAlignment="Center"/>
-                                    <TextBlock x:Name="Chevron" Grid.Column="1" Text="&#xE70D;" Style="{StaticResource IconTextStyle}"
-                                               FontSize="10" Margin="8,0,0,0"/>
-                                </Grid>
-                            </Border>
-                            <ControlTemplate.Triggers>
-                                <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter TargetName="Root" Property="Background" Value="{DynamicResource SubtleFillBrush}"/>
-                                </Trigger>
-                                <Trigger Property="IsChecked" Value="True">
-                                    <Setter TargetName="Chevron" Property="Text" Value="&#xE70E;"/>
-                                </Trigger>
-                            </ControlTemplate.Triggers>
-                        </ControlTemplate>
-                    </Setter.Value>
-                </Setter>
-            </Style>
-
-            <DataTemplate x:Key="CardTemplate">
-                <Border x:Name="Card" Style="{StaticResource CardStyle}" Padding="12,8,6,8">
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-                        <CheckBox IsChecked="{Binding State.IsSelected}" IsEnabled="{Binding State.CanApply}" MinWidth="0" VerticalAlignment="Center"
-                                  AutomationProperties.Name="{Binding State.Name}"/>
-                        <ToggleButton Grid.Column="1" Style="{StaticResource CardHeaderStyle}" IsChecked="{Binding IsOpen}"
-                                      AutomationProperties.Name="{Binding HeaderName}">
-                            <StackPanel>
-                                <TextBlock Text="{Binding State.Name}" FontSize="14" TextWrapping="Wrap"/>
-                                <TextBlock Text="{Binding State.CurrentText}" Style="{StaticResource DescriptionTextStyle}" Margin="0,2,0,0"/>
-                            </StackPanel>
-                        </ToggleButton>
-                    </Grid>
-                </Border>
-                <DataTemplate.Triggers>
-                    <DataTrigger Binding="{Binding IsOpen}" Value="True">
-                        <Setter TargetName="Card" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
-                    </DataTrigger>
-                </DataTemplate.Triggers>
-            </DataTemplate>
-
-            <DataTemplate x:Key="DetailsTemplate">
-                <Border Style="{StaticResource CardStyle}" BorderBrush="{DynamicResource AccentBrush}">
-                    <StackPanel>
-                        <TextBlock Text="{Binding State.Name}" Style="{StaticResource SectionTitleStyle}"/>
-                        <TextBlock Text="{Binding State.Explanation}" Style="{StaticResource DescriptionTextStyle}"/>
-                        <TextBlock Text="{Binding State.TargetText}" Style="{StaticResource DescriptionTextStyle}" Margin="0,6,0,0"
-                                   Visibility="{Binding State.Supported, Converter={StaticResource BoolToVis}}"/>
-                        <WrapPanel>
-                            <Button Click="Alternative_Click" Content="{Binding State.AlternativeText}" Style="{StaticResource SecondaryButtonStyle}"
-                                    Margin="0,10,8,0" Visibility="{Binding State.CanUseAlternative, Converter={StaticResource BoolToVis}}"
-                                    AutomationProperties.HelpText="{Binding State.Name}"/>
-                            <Button Click="Restore_Click" Content="{loc:Loc Devices:RestoreOriginal}" Style="{StaticResource SecondaryButtonStyle}"
-                                    Margin="0,10,0,0" Visibility="{Binding State.CanRestore, Converter={StaticResource BoolToVis}}"
-                                    AutomationProperties.HelpText="{Binding State.Name}"/>
-                        </WrapPanel>
-                    </StackPanel>
-                </Border>
-            </DataTemplate>
         </ResourceDictionary>
     </UserControl.Resources>
     <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,8,12,0">
@@ -97,21 +19,8 @@
                 </TextBlock>
                 <Button Click="Inspector_Click" Content="{loc:Loc Devices:NvidiaOpenInspector}" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,0,4"/>
             </WrapPanel>
-            <StackPanel x:Name="ContentPanel">
-                <Border Style="{StaticResource CardStyle}">
-                    <StackPanel>
-                        <TextBlock Text="{loc:Loc Devices:NvidiaTitle}" Style="{StaticResource SectionTitleStyle}"/>
-                        <TextBlock Text="{loc:Loc Devices:NvidiaDescription}" Style="{StaticResource DescriptionTextStyle}"/>
-                        <TextBlock x:Name="StatusText" Foreground="{DynamicResource WarningBrush}" TextWrapping="Wrap" Margin="0,8,0,0" Visibility="Collapsed"/>
-                        <WrapPanel Margin="0,12,0,0">
-                            <Button x:Name="ApplyButton" Click="Apply_Click" Content="{loc:Loc Devices:NvidiaApplySelected}" Style="{StaticResource ModernButtonStyle}" Margin="0,0,8,0"/>
-                            <Button Click="Refresh_Click" Content="{loc:Loc Security:Refresh}" Style="{StaticResource SecondaryButtonStyle}"/>
-                        </WrapPanel>
-                    </StackPanel>
-                </Border>
-                <controls:CardRowsPanel x:Name="SettingsPanel"/>
-            </StackPanel>
-            <!-- Further panels of this tab (profiles, troubleshooting) go here: outside ContentPanel, a rescan does not disable them. -->
+            <views:DriverSettingsCards x:Name="Cards"/>
+            <!-- Further panels of this tab (profiles, troubleshooting) go here: outside the cards, a rescan does not disable them. -->
             <StackPanel x:Name="ExtraPanels">
                 <views:NvidiaProfilesPanel SettingsChanged="Profiles_SettingsChanged"/>
                 <views:NvidiaAppPanel/>

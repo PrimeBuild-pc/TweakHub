@@ -16,8 +16,9 @@ internal sealed record NvidiaSetting(uint Id, string Key, uint Target, uint? Alt
 internal sealed record NvidiaSettingBackup(uint? UserValue, uint Applied, bool WroteSwitch = false, uint? SwitchUserValue = null);
 
 /// <summary>One row of the page.</summary>
-internal sealed record NvidiaSettingState(NvidiaSetting Setting, bool Supported, DrsValue Current, NvidiaSettingBackup? Backup)
+internal sealed record NvidiaSettingState(NvidiaSetting Setting, bool Supported, DrsValue Current, NvidiaSettingBackup? Backup) : IDriverSettingState
 {
+    public uint Id => Setting.Id;
     public DrsValue Switch { get; init; }
     private bool SwitchedOn => Setting.Switch is null || Switch.Value == 1;
     public string Name => L.Get($"Devices:{Setting.Key}Name");
@@ -34,6 +35,10 @@ internal sealed record NvidiaSettingState(NvidiaSetting Setting, bool Supported,
 
     /// <summary>What Restore will bring back.</summary>
     public string PreviousText => Backup?.UserValue is { } value ? ValueText(value) : L.Get("Devices:NvidiaDriverDecides");
+
+    public string ApplyChange => $"{ValueText(Current.Value)} → {ValueText(Setting.Target)}";
+    public string AlternativeChange => $"{ValueText(Current.Value)} → {ValueText(Setting.Alternative)}";
+    public string RestoreChange => $"{ValueText(Current.Value)} → {PreviousText}";
 
     internal string ValueText(uint? value) => value is not { } number ? L.Get("Devices:NvidiaDriverDecides")
         : Setting.Id switch
@@ -65,7 +70,7 @@ internal sealed record NvidiaSettingState(NvidiaSetting Setting, bool Supported,
 }
 
 /// <summary>A small set of global NVIDIA driver settings: read, apply with a backup, verify, restore exactly.</summary>
-internal sealed class NvidiaSettingsService(INvidiaDrs driver, string backupPath, Func<int>? refreshRate = null)
+internal sealed class NvidiaSettingsService(INvidiaDrs driver, string backupPath, Func<int>? refreshRate = null) : IDriverSettings
 {
     public static NvidiaSettingsService Instance { get; } = new(new NvidiaDrs(), Path.Combine(AppDataPath.UndoPath, "nvidia-driver-settings.json"));
 
@@ -117,7 +122,7 @@ internal sealed class NvidiaSettingsService(INvidiaDrs driver, string backupPath
     [DllImport("gdi32.dll")] private static extern int GetDeviceCaps(IntPtr context, int index);
 
     /// <summary>The main screen's refresh rate in Hz; 0 or 1 when Windows does not say.</summary>
-    private static int ScreenRefreshRate()
+    internal static int ScreenRefreshRate()
     {
         var context = GetDC(IntPtr.Zero);
         if (context == IntPtr.Zero) return 0;
@@ -134,6 +139,17 @@ internal sealed class NvidiaSettingsService(INvidiaDrs driver, string backupPath
     internal static bool HasNvidiaGpu() => DeviceTree.PresentIds().Any(id => id.StartsWith(@"PCI\VEN_10DE&", StringComparison.OrdinalIgnoreCase));
 
     private Dictionary<uint, NvidiaSettingBackup> LoadBackups() => JsonStore.Load<Dictionary<uint, NvidiaSettingBackup>>(backupPath);
+
+    public string Title => L.Get("Devices:NvidiaTitle");
+    public string Description => L.Get("Devices:NvidiaDescription");
+    public string? Detail => null;
+
+    public (IReadOnlyList<IDriverSettingState> States, string? Problem) Scan()
+    {
+        try { return Read() is { } states ? (states, null) : ([], L.Get("Devices:NvidiaUnavailable")); }
+        catch (NvidiaDrsException ex) { return ([], L.Format("Devices:NvidiaError", ex.Message)); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return ([], ex.Message); } // the saved values cannot be read
+    }
 
     /// <summary>The current values, or null when there is no NVIDIA driver to ask.</summary>
     public IReadOnlyList<NvidiaSettingState>? Read()

@@ -1327,4 +1327,127 @@ SHA-256: {3}
   <data name="NipSkipCannotBackUp" xml:space="preserve"><value>{0}: 현재 값을 저장할 수 없어 그대로 둡니다</value></data>
   <data name="NipInvalidFile" xml:space="preserve"><value>읽을 수 있는 .nip 파일이 아닙니다: {0}</value></data>
   <data name="NipBinary" xml:space="preserve"><value>이진 데이터, {0}바이트</value></data>
+  <data name="AmdTitle" xml:space="preserve">
+    <value>AMD 드라이버 설정</value>
+  </data>
+  <data name="AmdDescription" xml:space="preserve">
+    <value>AMD Software: Adrenalin Edition에 있는 것과 같은 AMD 드라이버의 전역 그래픽 설정입니다. AMD Software의 게임 프로필이 이 설정을 덮어쓸 수 있습니다. 필요한 것만 선택하세요. 효과는 게임에 따라 다르며 보장되지 않습니다.</value>
+  </data>
+  <data name="AmdCard" xml:space="preserve">
+    <value>그래픽 카드: {0}</value>
+  </data>
+  <data name="AmdUnavailable" xml:space="preserve">
+    <value>사용할 수 없음: AMD 드라이버가 설치되어 있지 않거나 응답하지 않습니다.</value>
+  </data>
+  <data name="AmdUnsupported" xml:space="preserve">
+    <value>이 그래픽 카드 또는 드라이버 버전에서는 사용할 수 없습니다.</value>
+  </data>
+  <data name="AmdNeedsAdministrator" xml:space="preserve">
+    <value>이 변경에는 Windows가 관리자 권한을 요구합니다. TweakHub를 관리자 권한으로 시작한 후 다시 시도하세요.</value>
+  </data>
+  <data name="AmdError" xml:space="preserve">
+    <value>AMD 드라이버가 오류를 반환했습니다({0}).</value>
+  </data>
+  <data name="AmdAntiLagName" xml:space="preserve">
+    <value>Radeon Anti-Lag(지연 감소)</value>
+  </data>
+  <data name="AmdAntiLagExplain" xml:space="preserve">
+    <value>프로세서가 그래픽 카드보다 너무 앞서 나가지 않게 하여, 그래픽 카드가 한계일 때 마우스와 키보드가 더 빨리 반응합니다. Radeon Chill과 함께 사용할 수 없으며, 하나를 켜면 다른 하나는 꺼집니다.</value>
+  </data>
+  <data name="AmdChillName" xml:space="preserve">
+    <value>Radeon Chill(절전)</value>
+  </data>
+  <data name="AmdChillExplain" xml:space="preserve">
+    <value>화면의 움직임이 적을 때 프레임 속도를 낮춰 발열과 소음을 줄입니다. 이때 프레임 속도가 계속 바뀌므로 경쟁 게임에서는 꺼 두세요. Anti-Lag 또는 Radeon Boost와 함께 사용할 수 없습니다.</value>
+  </data>
+  <data name="AmdBoostName" xml:space="preserve">
+    <value>Radeon Boost(가속)</value>
+  </data>
+  <data name="AmdBoostExplain" xml:space="preserve">
+    <value>화면이 빠르게 움직이는 동안 해상도를 낮춰 초당 프레임 수를 늘립니다. 그 순간에는 화면이 덜 선명해집니다. 지원되는 게임에서만 작동합니다.</value>
+  </data>
+  <data name="AmdSharpeningName" xml:space="preserve">
+    <value>Radeon Image Sharpening(선명화)</value>
+  </data>
+  <data name="AmdSharpeningExplain" xml:space="preserve">
+    <value>화면을 더 선명하게 보이게 하며, 업스케일링이나 흐릿한 안티앨리어싱에 유용합니다. 가장자리 주변에 후광이 보이는 사람도 있으므로 취향에 따라 다릅니다.</value>
+  </data>
+  <data name="AmdEnhancedSyncName" xml:space="preserve">
+    <value>Radeon Enhanced Sync(동기화)</value>
+  </data>
+  <data name="AmdEnhancedSyncExplain" xml:space="preserve">
+    <value>프레임 속도를 화면에 맞춰 제한하지 않고 화면 찢김을 줄입니다. 게임이 끊기거나 화면이 검게 되면 끄세요. 수직 동기와 함께 사용할 수 없습니다.</value>
+  </data>
+  <data name="AmdVsyncName" xml:space="preserve">
+    <value>수직 새로 고침 대기</value>
+  </data>
+  <data name="AmdVsyncExplain" xml:space="preserve">
+    <value>수직 동기는 화면 찢김을 없애지만 입력 지연이 늘어납니다. 권장 값은 게임마다 스스로 결정하게 합니다. 항상 끄기는 게임에 이런 옵션이 없을 때 도움이 될 수 있습니다.</value>
+  </data>
+  <data name="AmdFrameLimitName" xml:space="preserve">
+    <value>Frame Rate Target Control(프레임 제한)</value>
+  </data>
+  <data name="AmdFrameLimitExplain" xml:space="preserve">
+    <value>모든 전체 화면 게임의 프레임 속도를 제한합니다. 새로 고침 빈도보다 약간 낮은 값은 FreeSync 화면을 지원 범위 안에 유지합니다. 60은 발열과 소음이 줄어듭니다.</value>
+  </data>
+  <data name="AmdTessellationName" xml:space="preserve">
+    <value>테셀레이션</value>
+  </data>
+  <data name="AmdTessellationExplain" xml:space="preserve">
+    <value>게임이 표면에 더할 수 있는 디테일의 양입니다. 권장 값은 AMD 드라이버가 결정하게 합니다. 16x 제한은 테셀레이션이 극단적인 오래된 게임에 도움이 될 수 있으며, 눈에 띄는 차이는 거의 없습니다.</value>
+  </data>
+  <data name="AmdSuperResolutionName" xml:space="preserve">
+    <value>Radeon Super Resolution(초해상도)</value>
+  </data>
+  <data name="AmdSuperResolutionExplain" xml:space="preserve">
+    <value>화면 해상도보다 낮게 실행되는 전체 화면 게임을 업스케일링하여 초당 프레임 수를 늘립니다. 드라이버가 GPU 스케일링도 켭니다. 게임에 FSR이 있으면 그것을 사용하세요. 화질이 더 좋습니다.</value>
+  </data>
+  <data name="AmdFluidMotionName" xml:space="preserve">
+    <value>AMD Fluid Motion Frames(프레임 생성)</value>
+  </data>
+  <data name="AmdFluidMotionExplain" xml:space="preserve">
+    <value>드라이버가 실제 프레임 사이에 생성된 프레임을 넣습니다. 움직임은 더 부드러워 보이지만 입력 지연이 늘어나므로, 이미 잘 실행되는 느린 게임에 적합합니다.</value>
+  </data>
+  <data name="AmdShaderCacheName" xml:space="preserve">
+    <value>셰이더 캐시</value>
+  </data>
+  <data name="AmdShaderCacheExplain" xml:space="preserve">
+    <value>컴파일된 셰이더를 디스크에 보관하여, 게임이 다시 준비하느라 끊기지 않게 합니다. 항상 켜기는 모든 프로그램에 적용하며 디스크 공간을 더 사용합니다. 그 후 Windows를 다시 시작하세요. 드라이버 업데이트 시 초기화될 수 있습니다.</value>
+  </data>
+  <data name="AmdUlpsName" xml:space="preserve">
+    <value>초저전력 상태(ULPS)</value>
+  </data>
+  <data name="AmdUlpsExplain" xml:space="preserve">
+    <value>유휴 상태의 그래픽 카드가 거의 완전히 꺼질 수 있게 합니다. 카드가 깨어날 때 검은 화면이나 충돌을 일으키거나 모니터링 도구가 카드를 읽지 못하는 경우가 아니라면 켜 두세요. 끄면 유휴 시 전력을 더 사용합니다. 그 후 Windows를 다시 시작하세요.</value>
+  </data>
+  <data name="AmdVsyncAppOff" xml:space="preserve">
+    <value>게임이 요청하지 않으면 끄기</value>
+  </data>
+  <data name="AmdVsyncAppOn" xml:space="preserve">
+    <value>게임이 달리 요청하지 않으면 켜기</value>
+  </data>
+  <data name="AmdOptimized" xml:space="preserve">
+    <value>AMD 드라이버가 선택</value>
+  </data>
+  <data name="AmdAppSettings" xml:space="preserve">
+    <value>게임이 결정</value>
+  </data>
+  <data name="AmdLimit" xml:space="preserve">
+    <value>최대 {0}x</value>
+  </data>
+  <data name="AmdAlwaysOn" xml:space="preserve">
+    <value>항상 켜기</value>
+  </data>
+  <data name="AmdSoftwareTitle" xml:space="preserve">
+    <value>백그라운드의 AMD 소프트웨어</value>
+  </data>
+  <data name="AmdSoftwareDescription" xml:space="preserve">
+    <value>AMD 드라이버는 서비스와 예약된 작업도 설치합니다. 시작 프로그램 페이지에서 끄고 다시 켤 수 있습니다. FreeSync를 사용한다면 "AMD External Events Utility"를 켜 두세요. AMD Software의 구성 요소를 통째로 제거하려면 외부 도구에 Radeon Software Slimmer가 있습니다.</value>
+  </data>
+  <data name="AmdOpenStartup" xml:space="preserve">
+    <value>시작 프로그램 페이지에서 AMD 항목 표시</value>
+  </data>
+  <data name="AmdOpenSlimmer" xml:space="preserve">
+    <value>외부 도구의 Radeon Software Slimmer</value>
+  </data>
 </root>

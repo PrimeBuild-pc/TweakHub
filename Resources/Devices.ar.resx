@@ -1327,4 +1327,127 @@ SHA-256: {3}
   <data name="NipSkipCannotBackUp" xml:space="preserve"><value>{0}: لا يمكن حفظ القيمة الحالية، لذا تُترك كما هي</value></data>
   <data name="NipInvalidFile" xml:space="preserve"><value>هذا ليس ملف ‎.nip قابلًا للقراءة: {0}</value></data>
   <data name="NipBinary" xml:space="preserve"><value>بيانات ثنائية، {0} بايت</value></data>
+  <data name="AmdTitle" xml:space="preserve">
+    <value>إعدادات برنامج تشغيل AMD</value>
+  </data>
+  <data name="AmdDescription" xml:space="preserve">
+    <value>إعدادات الرسومات العامة لبرنامج تشغيل AMD، وهي نفسها الموجودة في AMD Software: Adrenalin Edition. يمكن لملف تعريف لعبة في AMD Software أن يتجاوزها. اختر ما تحتاجه فقط: يعتمد المكسب على اللعبة وهو غير مضمون.</value>
+  </data>
+  <data name="AmdCard" xml:space="preserve">
+    <value>بطاقة الرسومات: {0}</value>
+  </data>
+  <data name="AmdUnavailable" xml:space="preserve">
+    <value>غير متاح: برنامج تشغيل AMD غير مثبت أو لا يستجيب.</value>
+  </data>
+  <data name="AmdUnsupported" xml:space="preserve">
+    <value>غير متاح مع بطاقة الرسومات هذه أو مع إصدار برنامج التشغيل هذا.</value>
+  </data>
+  <data name="AmdNeedsAdministrator" xml:space="preserve">
+    <value>يطلب Windows صلاحيات المسؤول لهذا التغيير. ابدأ TweakHub كمسؤول وحاول مرة أخرى.</value>
+  </data>
+  <data name="AmdError" xml:space="preserve">
+    <value>أعاد برنامج تشغيل AMD خطأ ({0}).</value>
+  </data>
+  <data name="AmdAntiLagName" xml:space="preserve">
+    <value>Radeon Anti-Lag (التأخر)</value>
+  </data>
+  <data name="AmdAntiLagExplain" xml:space="preserve">
+    <value>يمنع المعالج من أن يسبق بطاقة الرسومات كثيرًا، فتستجيب الفأرة ولوحة المفاتيح أسرع عندما تكون بطاقة الرسومات هي ما يحد الأداء. لا يمكنه العمل مع Radeon Chill: تشغيل أحدهما يوقف الآخر.</value>
+  </data>
+  <data name="AmdChillName" xml:space="preserve">
+    <value>Radeon Chill (التبريد)</value>
+  </data>
+  <data name="AmdChillExplain" xml:space="preserve">
+    <value>يخفض معدل الإطارات عندما تقل الحركة على الشاشة، لتقليل الحرارة والضجيج. عندها يبقى معدل الإطارات متغيرًا، لذا اتركه متوقفًا في الألعاب التنافسية. لا يمكنه العمل مع Anti-Lag أو Radeon Boost.</value>
+  </data>
+  <data name="AmdBoostName" xml:space="preserve">
+    <value>Radeon Boost (تعزيز)</value>
+  </data>
+  <data name="AmdBoostExplain" xml:space="preserve">
+    <value>يخفض دقة العرض أثناء الحركة السريعة للصورة، للحصول على إطارات أكثر في الثانية. تصبح الصورة أقل حدة في تلك اللحظات. يعمل فقط في الألعاب المدعومة.</value>
+  </data>
+  <data name="AmdSharpeningName" xml:space="preserve">
+    <value>Radeon Image Sharpening (حدة الصورة)</value>
+  </data>
+  <data name="AmdSharpeningExplain" xml:space="preserve">
+    <value>يجعل الصورة تبدو أكثر حدة، وهو مفيد مع رفع الدقة أو مع تنعيم حواف يسبب ضبابية. يرى بعض الأشخاص هالات حول الحواف، فالأمر مسألة ذوق.</value>
+  </data>
+  <data name="AmdEnhancedSyncName" xml:space="preserve">
+    <value>Radeon Enhanced Sync (مزامنة)</value>
+  </data>
+  <data name="AmdEnhancedSyncExplain" xml:space="preserve">
+    <value>يقلل تمزق الصورة دون ربط معدل الإطارات بحد الشاشة. أوقفه إذا تقطعت اللعبة أو اسودت الشاشة. لا يمكنه العمل مع المزامنة العمودية.</value>
+  </data>
+  <data name="AmdVsyncName" xml:space="preserve">
+    <value>انتظار التحديث العمودي</value>
+  </data>
+  <data name="AmdVsyncExplain" xml:space="preserve">
+    <value>تزيل المزامنة العمودية تمزق الصورة لكنها تضيف تأخرًا في الإدخال. القيمة المقترحة تترك القرار لكل لعبة. خيار الإيقاف دائمًا قد يفيد عندما لا تتيح اللعبة خيارًا كهذا.</value>
+  </data>
+  <data name="AmdFrameLimitName" xml:space="preserve">
+    <value>Frame Rate Target Control (حد الإطارات)</value>
+  </data>
+  <data name="AmdFrameLimitExplain" xml:space="preserve">
+    <value>يحد معدل الإطارات في كل لعبة بملء الشاشة. قيمة أقل بقليل من معدل التحديث تبقي شاشة FreeSync ضمن نطاقها؛ و60 تعني حرارة وضجيجًا أقل.</value>
+  </data>
+  <data name="AmdTessellationName" xml:space="preserve">
+    <value>التغطية الفسيفسائية (Tessellation)</value>
+  </data>
+  <data name="AmdTessellationExplain" xml:space="preserve">
+    <value>مقدار التفاصيل التي يمكن للألعاب إضافتها إلى الأسطح. القيمة المقترحة تترك القرار لبرنامج تشغيل AMD. حد 16x قد يفيد الألعاب القديمة ذات التغطية الفسيفسائية المفرطة، مع فرق مرئي ضئيل.</value>
+  </data>
+  <data name="AmdSuperResolutionName" xml:space="preserve">
+    <value>Radeon Super Resolution (رفع الدقة)</value>
+  </data>
+  <data name="AmdSuperResolutionExplain" xml:space="preserve">
+    <value>يرفع دقة الألعاب بملء الشاشة التي تعمل بدقة أقل من دقة الشاشة، للحصول على إطارات أكثر في الثانية. يشغّل برنامج التشغيل أيضًا تحجيم GPU. إذا كانت اللعبة تدعم FSR فاستخدمه بدلًا من ذلك: صورته أفضل.</value>
+  </data>
+  <data name="AmdFluidMotionName" xml:space="preserve">
+    <value>AMD Fluid Motion Frames (توليد الإطارات)</value>
+  </data>
+  <data name="AmdFluidMotionExplain" xml:space="preserve">
+    <value>يدرج برنامج التشغيل إطارات مولَّدة بين الإطارات الحقيقية. تبدو الحركة أكثر سلاسة لكن تأخر الإدخال يزداد، لذا يناسب الألعاب الأبطأ التي تعمل جيدًا أصلًا.</value>
+  </data>
+  <data name="AmdShaderCacheName" xml:space="preserve">
+    <value>ذاكرة التظليل المؤقتة</value>
+  </data>
+  <data name="AmdShaderCacheExplain" xml:space="preserve">
+    <value>تحتفظ ببرامج التظليل المترجمة على القرص، كي لا تضطر الألعاب إلى تجهيزها من جديد فتتقطع. خيار التشغيل دائمًا يفعل ذلك لكل البرامج ويستهلك مساحة أكبر على القرص. أعد تشغيل Windows بعد ذلك. قد تعيد تحديثات برنامج التشغيل ضبطها.</value>
+  </data>
+  <data name="AmdUlpsName" xml:space="preserve">
+    <value>حالة الطاقة المنخفضة جدًا (ULPS)</value>
+  </data>
+  <data name="AmdUlpsExplain" xml:space="preserve">
+    <value>تتيح لبطاقة الرسومات الخاملة أن تنطفئ بالكامل تقريبًا. اتركها مشغلة، إلا إذا كانت البطاقة تسبب شاشات سوداء أو أعطالًا عند استيقاظها، أو تعذر على أداة مراقبة قراءتها. إيقافها يستهلك طاقة أكثر في الخمول. أعد تشغيل Windows بعد ذلك.</value>
+  </data>
+  <data name="AmdVsyncAppOff" xml:space="preserve">
+    <value>متوقفة، ما لم تطلبها اللعبة</value>
+  </data>
+  <data name="AmdVsyncAppOn" xml:space="preserve">
+    <value>مشغلة، ما لم تطلب اللعبة غير ذلك</value>
+  </data>
+  <data name="AmdOptimized" xml:space="preserve">
+    <value>يختارها برنامج تشغيل AMD</value>
+  </data>
+  <data name="AmdAppSettings" xml:space="preserve">
+    <value>اللعبة تقرر</value>
+  </data>
+  <data name="AmdLimit" xml:space="preserve">
+    <value>{0}x على الأكثر</value>
+  </data>
+  <data name="AmdAlwaysOn" xml:space="preserve">
+    <value>مشغلة دائمًا</value>
+  </data>
+  <data name="AmdSoftwareTitle" xml:space="preserve">
+    <value>برامج AMD في الخلفية</value>
+  </data>
+  <data name="AmdSoftwareDescription" xml:space="preserve">
+    <value>يثبّت برنامج تشغيل AMD أيضًا خدمات ومهامًا مجدولة. يمكنك إيقافها وتشغيلها مجددًا من صفحة بدء التشغيل. أبقِ "AMD External Events Utility" مشغلة إذا كنت تستخدم FreeSync. لإزالة أجزاء كاملة من AMD Software، يوجد Radeon Software Slimmer في الأدوات الخارجية.</value>
+  </data>
+  <data name="AmdOpenStartup" xml:space="preserve">
+    <value>عرض عناصر AMD في صفحة بدء التشغيل</value>
+  </data>
+  <data name="AmdOpenSlimmer" xml:space="preserve">
+    <value>Radeon Software Slimmer في الأدوات الخارجية</value>
+  </data>
 </root>

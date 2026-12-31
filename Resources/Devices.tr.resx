@@ -1327,4 +1327,127 @@ Kaldırma TweakHub'dan geri alınamaz. Kaldırılan bir aygıt yalnızca Windows
   <data name="NipSkipCannotBackUp" xml:space="preserve"><value>{0}: mevcut değer kaydedilemediği için olduğu gibi bırakılır</value></data>
   <data name="NipInvalidFile" xml:space="preserve"><value>Bu, okunabilir bir .nip dosyası değil: {0}</value></data>
   <data name="NipBinary" xml:space="preserve"><value>ikili veri, {0} bayt</value></data>
+  <data name="AmdTitle" xml:space="preserve">
+    <value>AMD sürücü ayarları</value>
+  </data>
+  <data name="AmdDescription" xml:space="preserve">
+    <value>AMD sürücüsünün genel grafik ayarları; AMD Software: Adrenalin Edition içinde bulduklarınızla aynı. AMD Software'deki bir oyun profili bunları geçersiz kılabilir. Yalnızca ihtiyacınız olanı seçin: kazanç oyuna bağlıdır ve garanti değildir.</value>
+  </data>
+  <data name="AmdCard" xml:space="preserve">
+    <value>Ekran kartı: {0}</value>
+  </data>
+  <data name="AmdUnavailable" xml:space="preserve">
+    <value>Kullanılamıyor: AMD sürücüsü yüklü değil veya yanıt vermiyor.</value>
+  </data>
+  <data name="AmdUnsupported" xml:space="preserve">
+    <value>Bu ekran kartı veya sürücü sürümüyle kullanılamıyor.</value>
+  </data>
+  <data name="AmdNeedsAdministrator" xml:space="preserve">
+    <value>Windows bu değişiklik için yönetici hakları istiyor. TweakHub'ı yönetici olarak başlatıp yeniden deneyin.</value>
+  </data>
+  <data name="AmdError" xml:space="preserve">
+    <value>AMD sürücüsü bir hata döndürdü ({0}).</value>
+  </data>
+  <data name="AmdAntiLagName" xml:space="preserve">
+    <value>Radeon Anti-Lag (gecikme azaltma)</value>
+  </data>
+  <data name="AmdAntiLagExplain" xml:space="preserve">
+    <value>İşlemcinin ekran kartının çok önünden gitmesini engeller; böylece sınırlayan ekran kartı olduğunda fare ve klavye daha hızlı tepki verir. Radeon Chill ile birlikte çalışmaz: birini açmak diğerini kapatır.</value>
+  </data>
+  <data name="AmdChillName" xml:space="preserve">
+    <value>Radeon Chill (tasarruf)</value>
+  </data>
+  <data name="AmdChillExplain" xml:space="preserve">
+    <value>Ekranda az hareket varken kare hızını düşürür; ısı ve gürültü azalır. Kare hızı bu durumda sürekli değişir, bu yüzden rekabetçi oyunlarda kapalı tutun. Anti-Lag veya Radeon Boost ile birlikte çalışmaz.</value>
+  </data>
+  <data name="AmdBoostName" xml:space="preserve">
+    <value>Radeon Boost (hızlandırma)</value>
+  </data>
+  <data name="AmdBoostExplain" xml:space="preserve">
+    <value>Görüntü hızlı hareket ederken çözünürlüğü düşürür; saniyedeki kare sayısı artar. Bu anlarda görüntü daha az keskin olur. Yalnızca desteklenen oyunlarda çalışır.</value>
+  </data>
+  <data name="AmdSharpeningName" xml:space="preserve">
+    <value>Radeon Image Sharpening (keskinleştirme)</value>
+  </data>
+  <data name="AmdSharpeningExplain" xml:space="preserve">
+    <value>Görüntüyü daha keskin gösterir; yükseltme veya bulanık bir kenar yumuşatma kullanırken işe yarar. Bazı kişiler kenarların çevresinde hale görür, yani bu bir zevk meselesidir.</value>
+  </data>
+  <data name="AmdEnhancedSyncName" xml:space="preserve">
+    <value>Radeon Enhanced Sync (eşitleme)</value>
+  </data>
+  <data name="AmdEnhancedSyncExplain" xml:space="preserve">
+    <value>Kare hızını ekranla sınırlamadan görüntü yırtılmasını azaltır. Bir oyun takılırsa veya ekran kararırsa kapatın. Dikey eşitlemeyle birlikte çalışmaz.</value>
+  </data>
+  <data name="AmdVsyncName" xml:space="preserve">
+    <value>Dikey yenilemeyi bekle</value>
+  </data>
+  <data name="AmdVsyncExplain" xml:space="preserve">
+    <value>Dikey eşitleme yırtılmayı giderir ama giriş gecikmesi ekler. Önerilen değer kararı her oyuna bırakır. Bir oyunda böyle bir seçenek yoksa Her zaman kapalı yardımcı olabilir.</value>
+  </data>
+  <data name="AmdFrameLimitName" xml:space="preserve">
+    <value>Frame Rate Target Control (kare sınırı)</value>
+  </data>
+  <data name="AmdFrameLimitExplain" xml:space="preserve">
+    <value>Tüm tam ekran oyunlarda kare hızını sınırlar. Yenileme hızının biraz altındaki bir değer, FreeSync ekranı kendi aralığında tutar; 60 ise daha az ısı ve gürültü demektir.</value>
+  </data>
+  <data name="AmdTessellationName" xml:space="preserve">
+    <value>Mozaikleme</value>
+  </data>
+  <data name="AmdTessellationExplain" xml:space="preserve">
+    <value>Oyunların yüzeylere ne kadar ayrıntı ekleyebileceği. Önerilen değer kararı AMD sürücüsüne bırakır. 16x sınırı, aşırı mozaikleme kullanan eski oyunlarda, gözle pek fark edilmeden yardımcı olabilir.</value>
+  </data>
+  <data name="AmdSuperResolutionName" xml:space="preserve">
+    <value>Radeon Super Resolution (yükseltme)</value>
+  </data>
+  <data name="AmdSuperResolutionExplain" xml:space="preserve">
+    <value>Ekran çözünürlüğünün altında çalışan tam ekran oyunların görüntüsünü yükseltir; saniyedeki kare sayısı artar. Sürücü GPU ölçeklemeyi de açar. Oyunda FSR varsa onun yerine onu kullanın: daha iyi görünür.</value>
+  </data>
+  <data name="AmdFluidMotionName" xml:space="preserve">
+    <value>AMD Fluid Motion Frames (kare üretimi)</value>
+  </data>
+  <data name="AmdFluidMotionExplain" xml:space="preserve">
+    <value>Sürücü gerçek karelerin arasına üretilmiş kareler ekler. Hareket daha akıcı görünür ama giriş gecikmesi artar; bu yüzden zaten iyi çalışan, yavaş tempolu oyunlara uygundur.</value>
+  </data>
+  <data name="AmdShaderCacheName" xml:space="preserve">
+    <value>Gölgelendirici önbelleği</value>
+  </data>
+  <data name="AmdShaderCacheExplain" xml:space="preserve">
+    <value>Derlenmiş gölgelendiricileri diskte tutar; böylece oyunlar bunları yeniden hazırlayıp takılmak zorunda kalmaz. Her zaman açık bunu her program için yapar ve daha fazla disk alanı kullanır. Sonrasında Windows'u yeniden başlatın. Sürücü güncellemeleri bu ayarı sıfırlayabilir.</value>
+  </data>
+  <data name="AmdUlpsName" xml:space="preserve">
+    <value>Ultra Düşük Güç Durumu (ULPS)</value>
+  </data>
+  <data name="AmdUlpsExplain" xml:space="preserve">
+    <value>Boştaki bir ekran kartının neredeyse tamamen kapanmasını sağlar. Kart uyanırken siyah ekrana veya çökmelere yol açmıyorsa ya da bir izleme aracı onu okuyamıyor değilse açık bırakın. Kapalıyken boşta daha fazla güç harcanır. Sonrasında Windows'u yeniden başlatın.</value>
+  </data>
+  <data name="AmdVsyncAppOff" xml:space="preserve">
+    <value>oyun istemedikçe kapalı</value>
+  </data>
+  <data name="AmdVsyncAppOn" xml:space="preserve">
+    <value>oyun aksini istemedikçe açık</value>
+  </data>
+  <data name="AmdOptimized" xml:space="preserve">
+    <value>AMD sürücüsü seçer</value>
+  </data>
+  <data name="AmdAppSettings" xml:space="preserve">
+    <value>oyun karar verir</value>
+  </data>
+  <data name="AmdLimit" xml:space="preserve">
+    <value>en fazla {0}x</value>
+  </data>
+  <data name="AmdAlwaysOn" xml:space="preserve">
+    <value>her zaman açık</value>
+  </data>
+  <data name="AmdSoftwareTitle" xml:space="preserve">
+    <value>Arka plandaki AMD yazılımı</value>
+  </data>
+  <data name="AmdSoftwareDescription" xml:space="preserve">
+    <value>AMD sürücüsü ayrıca hizmetler ve zamanlanmış görevler kurar. Bunları Başlangıç sayfasında kapatıp yeniden açabilirsiniz. FreeSync kullanıyorsanız "AMD External Events Utility" hizmetini açık tutun. AMD Software'in bazı bölümlerini tümüyle kaldırmak için Harici Araçlar'da Radeon Software Slimmer vardır.</value>
+  </data>
+  <data name="AmdOpenStartup" xml:space="preserve">
+    <value>AMD girdilerini Başlangıç sayfasında göster</value>
+  </data>
+  <data name="AmdOpenSlimmer" xml:space="preserve">
+    <value>Harici Araçlar'da Radeon Software Slimmer</value>
+  </data>
 </root>

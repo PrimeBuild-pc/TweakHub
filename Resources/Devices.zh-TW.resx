@@ -1327,4 +1327,127 @@ SHA-256：{3}
   <data name="NipSkipCannotBackUp" xml:space="preserve"><value>{0}：無法儲存目前的值，因此保持不變</value></data>
   <data name="NipInvalidFile" xml:space="preserve"><value>這不是可讀取的 .nip 檔案：{0}</value></data>
   <data name="NipBinary" xml:space="preserve"><value>二進位資料，{0} 位元組</value></data>
+  <data name="AmdTitle" xml:space="preserve">
+    <value>AMD 驅動程式設定</value>
+  </data>
+  <data name="AmdDescription" xml:space="preserve">
+    <value>AMD 驅動程式的全域圖形設定，與 AMD Software: Adrenalin Edition 中的相同。AMD Software 中的遊戲設定檔可能會覆寫它們。僅選取你需要的項目：效益取決於遊戲，無法保證。</value>
+  </data>
+  <data name="AmdCard" xml:space="preserve">
+    <value>顯示卡：{0}</value>
+  </data>
+  <data name="AmdUnavailable" xml:space="preserve">
+    <value>無法使用：AMD 驅動程式未安裝或沒有回應。</value>
+  </data>
+  <data name="AmdUnsupported" xml:space="preserve">
+    <value>此顯示卡或驅動程式版本不支援。</value>
+  </data>
+  <data name="AmdNeedsAdministrator" xml:space="preserve">
+    <value>Windows 要求系統管理員權限才能進行此變更。請以系統管理員身分啟動 TweakHub 後再試一次。</value>
+  </data>
+  <data name="AmdError" xml:space="preserve">
+    <value>AMD 驅動程式傳回錯誤（{0}）。</value>
+  </data>
+  <data name="AmdAntiLagName" xml:space="preserve">
+    <value>Radeon Anti-Lag（降低延遲）</value>
+  </data>
+  <data name="AmdAntiLagExplain" xml:space="preserve">
+    <value>避免處理器超前顯示卡太多，因此當顯示卡是瓶頸時，滑鼠和鍵盤反應更快。它無法與 Radeon Chill 同時使用：開啟其中一個會關閉另一個。</value>
+  </data>
+  <data name="AmdChillName" xml:space="preserve">
+    <value>Radeon Chill（節能）</value>
+  </data>
+  <data name="AmdChillExplain" xml:space="preserve">
+    <value>畫面變動很少時降低影格率，減少發熱和噪音。影格率會因此不斷變化，所以玩競技遊戲時請保持關閉。它無法與 Anti-Lag 或 Radeon Boost 同時使用。</value>
+  </data>
+  <data name="AmdBoostName" xml:space="preserve">
+    <value>Radeon Boost（加速）</value>
+  </data>
+  <data name="AmdBoostExplain" xml:space="preserve">
+    <value>畫面快速移動時降低解析度，以獲得更高影格率。此時畫面清晰度會下降。僅在支援的遊戲中有效。</value>
+  </data>
+  <data name="AmdSharpeningName" xml:space="preserve">
+    <value>Radeon Image Sharpening（銳化）</value>
+  </data>
+  <data name="AmdSharpeningExplain" xml:space="preserve">
+    <value>讓畫面看起來更銳利，適合搭配升頻或模糊的反鋸齒使用。有些人會看到邊緣出現光暈，因此是否使用看個人喜好。</value>
+  </data>
+  <data name="AmdEnhancedSyncName" xml:space="preserve">
+    <value>Radeon Enhanced Sync（同步）</value>
+  </data>
+  <data name="AmdEnhancedSyncExplain" xml:space="preserve">
+    <value>減少畫面撕裂，同時不將影格率限制為螢幕更新率。如果遊戲卡頓或螢幕變黑，請關閉。它無法與垂直同步同時使用。</value>
+  </data>
+  <data name="AmdVsyncName" xml:space="preserve">
+    <value>等待垂直更新</value>
+  </data>
+  <data name="AmdVsyncExplain" xml:space="preserve">
+    <value>垂直同步可消除撕裂，但會增加輸入延遲。建議值由各個遊戲決定。當遊戲沒有此選項時，「一律關閉」可能有幫助。</value>
+  </data>
+  <data name="AmdFrameLimitName" xml:space="preserve">
+    <value>Frame Rate Target Control（影格率限制）</value>
+  </data>
+  <data name="AmdFrameLimitExplain" xml:space="preserve">
+    <value>限制所有全螢幕遊戲的影格率。略低於更新率的數值可讓 FreeSync 螢幕維持在其運作範圍內；60 則代表更少的發熱和噪音。</value>
+  </data>
+  <data name="AmdTessellationName" xml:space="preserve">
+    <value>曲面細分</value>
+  </data>
+  <data name="AmdTessellationExplain" xml:space="preserve">
+    <value>遊戲可為表面增加多少細節。建議值由 AMD 驅動程式決定。16x 上限可幫助曲面細分過度的舊遊戲，且看不出多少差異。</value>
+  </data>
+  <data name="AmdSuperResolutionName" xml:space="preserve">
+    <value>Radeon Super Resolution（超解析度）</value>
+  </data>
+  <data name="AmdSuperResolutionExplain" xml:space="preserve">
+    <value>將以低於螢幕解析度執行的全螢幕遊戲升頻，以獲得更高影格率。驅動程式也會開啟 GPU 縮放。如果遊戲支援 FSR，請改用 FSR：畫質更好。</value>
+  </data>
+  <data name="AmdFluidMotionName" xml:space="preserve">
+    <value>AMD Fluid Motion Frames（影格生成）</value>
+  </data>
+  <data name="AmdFluidMotionExplain" xml:space="preserve">
+    <value>驅動程式在真實影格之間插入生成的影格。動作看起來更流暢，但輸入延遲會增加，因此適合本來就執行順暢的慢節奏遊戲。</value>
+  </data>
+  <data name="AmdShaderCacheName" xml:space="preserve">
+    <value>著色器快取</value>
+  </data>
+  <data name="AmdShaderCacheExplain" xml:space="preserve">
+    <value>將編譯好的著色器保存在磁碟上，遊戲不必重新準備，避免卡頓。「一律開啟」會對所有程式這樣做，並占用更多磁碟空間。之後請重新啟動 Windows。驅動程式更新可能會重設此設定。</value>
+  </data>
+  <data name="AmdUlpsName" xml:space="preserve">
+    <value>超低功耗狀態（ULPS）</value>
+  </data>
+  <data name="AmdUlpsExplain" xml:space="preserve">
+    <value>讓閒置的顯示卡幾乎完全關閉。請保持開啟，除非顯示卡在喚醒時造成黑畫面或當機，或監控工具無法讀取它。關閉後閒置時耗電較高。之後請重新啟動 Windows。</value>
+  </data>
+  <data name="AmdVsyncAppOff" xml:space="preserve">
+    <value>關閉，除非遊戲要求開啟</value>
+  </data>
+  <data name="AmdVsyncAppOn" xml:space="preserve">
+    <value>開啟，除非遊戲另有要求</value>
+  </data>
+  <data name="AmdOptimized" xml:space="preserve">
+    <value>由 AMD 驅動程式選擇</value>
+  </data>
+  <data name="AmdAppSettings" xml:space="preserve">
+    <value>由遊戲決定</value>
+  </data>
+  <data name="AmdLimit" xml:space="preserve">
+    <value>最高 {0}x</value>
+  </data>
+  <data name="AmdAlwaysOn" xml:space="preserve">
+    <value>一律開啟</value>
+  </data>
+  <data name="AmdSoftwareTitle" xml:space="preserve">
+    <value>在背景執行的 AMD 軟體</value>
+  </data>
+  <data name="AmdSoftwareDescription" xml:space="preserve">
+    <value>AMD 驅動程式也會安裝服務和排定的工作。你可以在「啟動項」頁面將它們關閉或重新開啟。如果使用 FreeSync，請保持 "AMD External Events Utility" 開啟。要移除 AMD Software 的整個元件，可使用「外部工具」中的 Radeon Software Slimmer。</value>
+  </data>
+  <data name="AmdOpenStartup" xml:space="preserve">
+    <value>在「啟動項」頁面顯示 AMD 項目</value>
+  </data>
+  <data name="AmdOpenSlimmer" xml:space="preserve">
+    <value>「外部工具」中的 Radeon Software Slimmer</value>
+  </data>
 </root>

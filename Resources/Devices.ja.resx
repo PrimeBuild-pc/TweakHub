@@ -1325,4 +1325,127 @@ SHA-256: {3}
   <data name="NipSkipCannotBackUp" xml:space="preserve"><value>{0}: 現在の値を保存できないため変更しません</value></data>
   <data name="NipInvalidFile" xml:space="preserve"><value>読み取れる .nip ファイルではありません: {0}</value></data>
   <data name="NipBinary" xml:space="preserve"><value>バイナリ データ、{0} バイト</value></data>
+  <data name="AmdTitle" xml:space="preserve">
+    <value>AMD ドライバーの設定</value>
+  </data>
+  <data name="AmdDescription" xml:space="preserve">
+    <value>AMD Software: Adrenalin Edition にあるものと同じ、AMD ドライバーのグローバル グラフィックス設定です。AMD Software のゲーム プロファイルで上書きされることがあります。必要なものだけを選んでください。効果はゲームによって異なり、保証されません。</value>
+  </data>
+  <data name="AmdCard" xml:space="preserve">
+    <value>グラフィックス カード: {0}</value>
+  </data>
+  <data name="AmdUnavailable" xml:space="preserve">
+    <value>使用できません: AMD ドライバーがインストールされていないか、応答していません。</value>
+  </data>
+  <data name="AmdUnsupported" xml:space="preserve">
+    <value>このグラフィックス カードまたはドライバー バージョンでは使用できません。</value>
+  </data>
+  <data name="AmdNeedsAdministrator" xml:space="preserve">
+    <value>この変更には Windows が管理者権限を必要とします。TweakHub を管理者として起動して、もう一度お試しください。</value>
+  </data>
+  <data name="AmdError" xml:space="preserve">
+    <value>AMD ドライバーがエラーを返しました ({0})。</value>
+  </data>
+  <data name="AmdAntiLagName" xml:space="preserve">
+    <value>Radeon Anti-Lag（遅延低減）</value>
+  </data>
+  <data name="AmdAntiLagExplain" xml:space="preserve">
+    <value>プロセッサがグラフィックス カードより先に進みすぎないようにし、グラフィックス カードが限界の場合にマウスとキーボードの反応を速くします。Radeon Chill とは併用できず、一方をオンにするともう一方はオフになります。</value>
+  </data>
+  <data name="AmdChillName" xml:space="preserve">
+    <value>Radeon Chill（省電力）</value>
+  </data>
+  <data name="AmdChillExplain" xml:space="preserve">
+    <value>画面の動きが少ないときにフレームレートを下げ、発熱と騒音を抑えます。フレームレートが変動し続けるため、対戦ゲームではオフのままにしてください。Anti-Lag や Radeon Boost とは併用できません。</value>
+  </data>
+  <data name="AmdBoostName" xml:space="preserve">
+    <value>Radeon Boost（高速化）</value>
+  </data>
+  <data name="AmdBoostExplain" xml:space="preserve">
+    <value>映像が速く動く間は解像度を下げ、1 秒あたりのフレーム数を増やします。その間は画像の鮮明さが下がります。対応ゲームでのみ機能します。</value>
+  </data>
+  <data name="AmdSharpeningName" xml:space="preserve">
+    <value>Radeon Image Sharpening（鮮鋭化）</value>
+  </data>
+  <data name="AmdSharpeningExplain" xml:space="preserve">
+    <value>画像をより鮮明に見せます。アップスケーリングや、ぼやけるアンチエイリアスと併用すると便利です。輪郭の周りに光の縁が見える人もいるため、好みによります。</value>
+  </data>
+  <data name="AmdEnhancedSyncName" xml:space="preserve">
+    <value>Radeon Enhanced Sync（同期）</value>
+  </data>
+  <data name="AmdEnhancedSyncExplain" xml:space="preserve">
+    <value>フレームレートを画面に合わせて制限せずに、画面のずれを減らします。ゲームがカクついたり画面が黒くなったりする場合はオフにしてください。垂直同期とは併用できません。</value>
+  </data>
+  <data name="AmdVsyncName" xml:space="preserve">
+    <value>垂直リフレッシュを待つ</value>
+  </data>
+  <data name="AmdVsyncExplain" xml:space="preserve">
+    <value>垂直同期は画面のずれをなくしますが、入力遅延が増えます。推奨値では各ゲームが決定します。「常にオフ」は、ゲームにこのオプションがない場合に役立ちます。</value>
+  </data>
+  <data name="AmdFrameLimitName" xml:space="preserve">
+    <value>Frame Rate Target Control（フレーム上限）</value>
+  </data>
+  <data name="AmdFrameLimitExplain" xml:space="preserve">
+    <value>すべての全画面ゲームでフレームレートを制限します。リフレッシュ レートより少し低い値にすると、FreeSync 画面が対応範囲内に保たれます。60 なら発熱と騒音が減ります。</value>
+  </data>
+  <data name="AmdTessellationName" xml:space="preserve">
+    <value>テッセレーション</value>
+  </data>
+  <data name="AmdTessellationExplain" xml:space="preserve">
+    <value>ゲームが表面に追加できるディテールの量です。推奨値では AMD ドライバーが決定します。16x の制限は、極端なテッセレーションを使う古いゲームに役立つことがあり、見た目の差はわずかです。</value>
+  </data>
+  <data name="AmdSuperResolutionName" xml:space="preserve">
+    <value>Radeon Super Resolution（超解像）</value>
+  </data>
+  <data name="AmdSuperResolutionExplain" xml:space="preserve">
+    <value>画面解像度より低い解像度で動く全画面ゲームをアップスケーリングし、1 秒あたりのフレーム数を増やします。ドライバーは GPU スケーリングもオンにします。ゲームに FSR がある場合は、そちらを使ってください。見た目がより良くなります。</value>
+  </data>
+  <data name="AmdFluidMotionName" xml:space="preserve">
+    <value>AMD Fluid Motion Frames（フレーム生成）</value>
+  </data>
+  <data name="AmdFluidMotionExplain" xml:space="preserve">
+    <value>ドライバーが実際のフレームの間に生成フレームを挿入します。動きは滑らかに見えますが入力遅延が増えるため、すでに快適に動く、動きの遅いゲームに向いています。</value>
+  </data>
+  <data name="AmdShaderCacheName" xml:space="preserve">
+    <value>シェーダー キャッシュ</value>
+  </data>
+  <data name="AmdShaderCacheExplain" xml:space="preserve">
+    <value>コンパイル済みのシェーダーをディスクに保持し、ゲームが再び準備してカクつくことがないようにします。「常にオン」はすべてのプログラムで保持し、ディスク使用量が増えます。変更後は Windows を再起動してください。ドライバーの更新でリセットされることがあります。</value>
+  </data>
+  <data name="AmdUlpsName" xml:space="preserve">
+    <value>超低電力状態 (ULPS)</value>
+  </data>
+  <data name="AmdUlpsExplain" xml:space="preserve">
+    <value>アイドル状態のグラフィックス カードがほぼ完全にオフになれるようにします。復帰時にカードが黒い画面やクラッシュを起こす場合や、監視ツールがカードを読み取れない場合を除き、オンのままにしてください。オフにするとアイドル時の消費電力が増えます。変更後は Windows を再起動してください。</value>
+  </data>
+  <data name="AmdVsyncAppOff" xml:space="preserve">
+    <value>ゲームが要求しない限りオフ</value>
+  </data>
+  <data name="AmdVsyncAppOn" xml:space="preserve">
+    <value>ゲームが別の指定をしない限りオン</value>
+  </data>
+  <data name="AmdOptimized" xml:space="preserve">
+    <value>AMD ドライバーが選択</value>
+  </data>
+  <data name="AmdAppSettings" xml:space="preserve">
+    <value>ゲームが決定</value>
+  </data>
+  <data name="AmdLimit" xml:space="preserve">
+    <value>最大 {0}x</value>
+  </data>
+  <data name="AmdAlwaysOn" xml:space="preserve">
+    <value>常にオン</value>
+  </data>
+  <data name="AmdSoftwareTitle" xml:space="preserve">
+    <value>バックグラウンドの AMD ソフトウェア</value>
+  </data>
+  <data name="AmdSoftwareDescription" xml:space="preserve">
+    <value>AMD ドライバーはサービスとスケジュールされたタスクもインストールします。これらはスタートアップ ページでオフにしたり、再びオンにしたりできます。FreeSync を使う場合は "AMD External Events Utility" をオンのままにしてください。AMD Software の一部を丸ごと削除するには、外部ツールに Radeon Software Slimmer があります。</value>
+  </data>
+  <data name="AmdOpenStartup" xml:space="preserve">
+    <value>スタートアップ ページで AMD の項目を表示</value>
+  </data>
+  <data name="AmdOpenSlimmer" xml:space="preserve">
+    <value>外部ツールの Radeon Software Slimmer</value>
+  </data>
 </root>

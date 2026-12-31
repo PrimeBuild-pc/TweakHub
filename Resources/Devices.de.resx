@@ -1327,4 +1327,127 @@ Das Entfernen kann in TweakHub nicht rückgängig gemacht werden. Ein entferntes
   <data name="NipSkipCannotBackUp" xml:space="preserve"><value>{0}: der aktuelle Wert kann nicht gesichert werden und bleibt unverändert</value></data>
   <data name="NipInvalidFile" xml:space="preserve"><value>Dies ist keine lesbare .nip-Datei: {0}</value></data>
   <data name="NipBinary" xml:space="preserve"><value>Binärdaten, {0} Byte</value></data>
+  <data name="AmdTitle" xml:space="preserve">
+    <value>Einstellungen des AMD-Treibers</value>
+  </data>
+  <data name="AmdDescription" xml:space="preserve">
+    <value>Globale Grafikeinstellungen des AMD-Treibers, dieselben wie in AMD Software: Adrenalin Edition. Ein Spielprofil in AMD Software kann sie überschreiben. Wählen Sie nur, was Sie brauchen: Der Gewinn hängt vom Spiel ab und ist nicht garantiert.</value>
+  </data>
+  <data name="AmdCard" xml:space="preserve">
+    <value>Grafikkarte: {0}</value>
+  </data>
+  <data name="AmdUnavailable" xml:space="preserve">
+    <value>Nicht verfügbar: Der AMD-Treiber ist nicht installiert oder antwortet nicht.</value>
+  </data>
+  <data name="AmdUnsupported" xml:space="preserve">
+    <value>Mit dieser Grafikkarte oder Treiberversion nicht verfügbar.</value>
+  </data>
+  <data name="AmdNeedsAdministrator" xml:space="preserve">
+    <value>Windows verlangt für diese Änderung Administratorrechte. Starten Sie TweakHub als Administrator und versuchen Sie es erneut.</value>
+  </data>
+  <data name="AmdError" xml:space="preserve">
+    <value>Der AMD-Treiber hat einen Fehler zurückgegeben ({0}).</value>
+  </data>
+  <data name="AmdAntiLagName" xml:space="preserve">
+    <value>Radeon Anti-Lag (Latenz)</value>
+  </data>
+  <data name="AmdAntiLagExplain" xml:space="preserve">
+    <value>Verhindert, dass der Prozessor der Grafikkarte zu weit vorausläuft, sodass Maus und Tastatur schneller reagieren, wenn die Grafikkarte die Grenze ist. Funktioniert nicht zusammen mit Radeon Chill: Wird eines eingeschaltet, wird das andere ausgeschaltet.</value>
+  </data>
+  <data name="AmdChillName" xml:space="preserve">
+    <value>Radeon Chill (Kühlung)</value>
+  </data>
+  <data name="AmdChillExplain" xml:space="preserve">
+    <value>Senkt die Bildrate, wenn sich auf dem Bildschirm wenig bewegt, für weniger Wärme und Lärm. Die Bildrate schwankt dann ständig, lassen Sie es daher bei kompetitiven Spielen aus. Funktioniert nicht zusammen mit Anti-Lag oder Radeon Boost.</value>
+  </data>
+  <data name="AmdBoostName" xml:space="preserve">
+    <value>Radeon Boost (Leistungsschub)</value>
+  </data>
+  <data name="AmdBoostExplain" xml:space="preserve">
+    <value>Senkt die Auflösung, während sich das Bild schnell bewegt, für mehr Bilder pro Sekunde. Das Bild wird in diesen Momenten weniger scharf. Funktioniert nur in unterstützten Spielen.</value>
+  </data>
+  <data name="AmdSharpeningName" xml:space="preserve">
+    <value>Radeon Image Sharpening (Bildschärfe)</value>
+  </data>
+  <data name="AmdSharpeningExplain" xml:space="preserve">
+    <value>Lässt das Bild schärfer wirken, nützlich bei Hochskalierung oder unscharfer Kantenglättung. Manche sehen Lichtsäume an Kanten, es ist also Geschmackssache.</value>
+  </data>
+  <data name="AmdEnhancedSyncName" xml:space="preserve">
+    <value>Radeon Enhanced Sync (Synchronisation)</value>
+  </data>
+  <data name="AmdEnhancedSyncExplain" xml:space="preserve">
+    <value>Verringert das Bildreißen, ohne die Bildrate auf den Bildschirm zu begrenzen. Schalten Sie es aus, wenn ein Spiel ruckelt oder der Bildschirm schwarz wird. Funktioniert nicht zusammen mit der vertikalen Synchronisation.</value>
+  </data>
+  <data name="AmdVsyncName" xml:space="preserve">
+    <value>Auf vertikale Aktualisierung warten</value>
+  </data>
+  <data name="AmdVsyncExplain" xml:space="preserve">
+    <value>Die vertikale Synchronisation beseitigt Bildreißen, erhöht aber die Eingabeverzögerung. Der vorgeschlagene Wert lässt jedes Spiel entscheiden. Immer aus kann helfen, wenn ein Spiel keine solche Option hat.</value>
+  </data>
+  <data name="AmdFrameLimitName" xml:space="preserve">
+    <value>Frame Rate Target Control (Bildratenlimit)</value>
+  </data>
+  <data name="AmdFrameLimitExplain" xml:space="preserve">
+    <value>Begrenzt die Bildrate in jedem Vollbildspiel. Ein Wert knapp unter der Bildwiederholrate hält einen FreeSync-Bildschirm in seinem Bereich; 60 bedeutet weniger Wärme und Lärm.</value>
+  </data>
+  <data name="AmdTessellationName" xml:space="preserve">
+    <value>Tessellierung</value>
+  </data>
+  <data name="AmdTessellationExplain" xml:space="preserve">
+    <value>Wie viele Details Spiele auf Oberflächen hinzufügen dürfen. Beim vorgeschlagenen Wert entscheidet der AMD-Treiber. Ein Limit von 16x kann älteren Spielen mit extremer Tessellierung helfen, bei kaum sichtbarem Unterschied.</value>
+  </data>
+  <data name="AmdSuperResolutionName" xml:space="preserve">
+    <value>Radeon Super Resolution (Hochskalierung)</value>
+  </data>
+  <data name="AmdSuperResolutionExplain" xml:space="preserve">
+    <value>Skaliert Vollbildspiele hoch, die unter der Bildschirmauflösung laufen, für mehr Bilder pro Sekunde. Der Treiber schaltet auch die GPU-Skalierung ein. Wenn das Spiel FSR bietet, nutzen Sie stattdessen das: Es sieht besser aus.</value>
+  </data>
+  <data name="AmdFluidMotionName" xml:space="preserve">
+    <value>AMD Fluid Motion Frames (Zwischenbilder)</value>
+  </data>
+  <data name="AmdFluidMotionExplain" xml:space="preserve">
+    <value>Der Treiber fügt erzeugte Bilder zwischen die echten ein. Bewegungen wirken flüssiger, aber die Eingabeverzögerung steigt, daher eignet es sich für langsamere Spiele, die bereits gut laufen.</value>
+  </data>
+  <data name="AmdShaderCacheName" xml:space="preserve">
+    <value>Shader-Cache</value>
+  </data>
+  <data name="AmdShaderCacheExplain" xml:space="preserve">
+    <value>Speichert kompilierte Shader auf dem Datenträger, damit Spiele sie nicht erneut vorbereiten müssen und ruckeln. Immer ein tut das für jedes Programm und braucht mehr Speicherplatz. Starten Sie Windows danach neu. Treiberupdates können die Einstellung zurücksetzen.</value>
+  </data>
+  <data name="AmdUlpsName" xml:space="preserve">
+    <value>Extrem niedriger Energiezustand (ULPS)</value>
+  </data>
+  <data name="AmdUlpsExplain" xml:space="preserve">
+    <value>Lässt eine unbeschäftigte Grafikkarte fast vollständig abschalten. Lassen Sie es eingeschaltet, außer die Karte verursacht beim Aufwachen schwarze Bildschirme oder Abstürze oder ein Überwachungstool kann sie nicht auslesen. Aus verbraucht im Leerlauf mehr Strom. Starten Sie Windows danach neu.</value>
+  </data>
+  <data name="AmdVsyncAppOff" xml:space="preserve">
+    <value>aus, außer das Spiel verlangt es</value>
+  </data>
+  <data name="AmdVsyncAppOn" xml:space="preserve">
+    <value>ein, außer das Spiel verlangt etwas anderes</value>
+  </data>
+  <data name="AmdOptimized" xml:space="preserve">
+    <value>vom AMD-Treiber gewählt</value>
+  </data>
+  <data name="AmdAppSettings" xml:space="preserve">
+    <value>das Spiel entscheidet</value>
+  </data>
+  <data name="AmdLimit" xml:space="preserve">
+    <value>höchstens {0}x</value>
+  </data>
+  <data name="AmdAlwaysOn" xml:space="preserve">
+    <value>immer ein</value>
+  </data>
+  <data name="AmdSoftwareTitle" xml:space="preserve">
+    <value>AMD-Software im Hintergrund</value>
+  </data>
+  <data name="AmdSoftwareDescription" xml:space="preserve">
+    <value>Der AMD-Treiber installiert auch Dienste und geplante Aufgaben. Sie können sie auf der Seite Autostart aus- und wieder einschalten. Lassen Sie "AMD External Events Utility" eingeschaltet, wenn Sie FreeSync nutzen. Um ganze Teile von AMD Software zu entfernen, gibt es Radeon Software Slimmer unter Externe Tools.</value>
+  </data>
+  <data name="AmdOpenStartup" xml:space="preserve">
+    <value>AMD-Einträge auf der Seite Autostart anzeigen</value>
+  </data>
+  <data name="AmdOpenSlimmer" xml:space="preserve">
+    <value>Radeon Software Slimmer unter Externe Tools</value>
+  </data>
 </root>

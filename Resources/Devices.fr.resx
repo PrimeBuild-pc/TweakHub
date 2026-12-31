@@ -1327,4 +1327,127 @@ La suppression ne peut pas être annulée depuis TweakHub. Un périphérique ret
   <data name="NipSkipCannotBackUp" xml:space="preserve"><value>{0} : la valeur actuelle ne peut pas être sauvegardée, elle reste inchangée</value></data>
   <data name="NipInvalidFile" xml:space="preserve"><value>Ce fichier .nip est illisible : {0}</value></data>
   <data name="NipBinary" xml:space="preserve"><value>données binaires, {0} octets</value></data>
+  <data name="AmdTitle" xml:space="preserve">
+    <value>Paramètres du pilote AMD</value>
+  </data>
+  <data name="AmdDescription" xml:space="preserve">
+    <value>Paramètres graphiques globaux du pilote AMD, les mêmes que dans AMD Software: Adrenalin Edition. Un profil de jeu dans AMD Software peut les remplacer. Ne choisissez que ce dont vous avez besoin : le gain dépend du jeu et n’est pas garanti.</value>
+  </data>
+  <data name="AmdCard" xml:space="preserve">
+    <value>Carte graphique : {0}</value>
+  </data>
+  <data name="AmdUnavailable" xml:space="preserve">
+    <value>Indisponible : le pilote AMD n’est pas installé ou ne répond pas.</value>
+  </data>
+  <data name="AmdUnsupported" xml:space="preserve">
+    <value>Indisponible avec cette carte graphique ou cette version du pilote.</value>
+  </data>
+  <data name="AmdNeedsAdministrator" xml:space="preserve">
+    <value>Windows demande les droits d’administrateur pour cette modification. Lancez TweakHub en tant qu’administrateur et réessayez.</value>
+  </data>
+  <data name="AmdError" xml:space="preserve">
+    <value>Le pilote AMD a renvoyé une erreur ({0}).</value>
+  </data>
+  <data name="AmdAntiLagName" xml:space="preserve">
+    <value>Radeon Anti-Lag (latence)</value>
+  </data>
+  <data name="AmdAntiLagExplain" xml:space="preserve">
+    <value>Empêche le processeur de prendre trop d’avance sur la carte graphique : la souris et le clavier réagissent plus vite quand la carte graphique est la limite. Il ne peut pas fonctionner avec Radeon Chill : activer l’un désactive l’autre.</value>
+  </data>
+  <data name="AmdChillName" xml:space="preserve">
+    <value>Radeon Chill (fraîcheur)</value>
+  </data>
+  <data name="AmdChillExplain" xml:space="preserve">
+    <value>Baisse la fréquence d’images quand peu de choses bougent à l’écran, pour moins de chaleur et de bruit. La fréquence d’images varie alors sans cesse : laissez-le désactivé pour les jeux compétitifs. Il ne peut pas fonctionner avec Anti-Lag ni Radeon Boost.</value>
+  </data>
+  <data name="AmdBoostName" xml:space="preserve">
+    <value>Radeon Boost (accélération)</value>
+  </data>
+  <data name="AmdBoostExplain" xml:space="preserve">
+    <value>Baisse la résolution quand l’image bouge vite, pour plus d’images par seconde. L’image est moins nette à ces moments-là. Fonctionne uniquement dans les jeux compatibles.</value>
+  </data>
+  <data name="AmdSharpeningName" xml:space="preserve">
+    <value>Radeon Image Sharpening (netteté)</value>
+  </data>
+  <data name="AmdSharpeningExplain" xml:space="preserve">
+    <value>Rend l’image plus nette, utile avec la mise à l’échelle ou un anticrénelage flou. Certaines personnes voient des halos autour des contours : c’est une question de goût.</value>
+  </data>
+  <data name="AmdEnhancedSyncName" xml:space="preserve">
+    <value>Radeon Enhanced Sync (synchronisation)</value>
+  </data>
+  <data name="AmdEnhancedSyncExplain" xml:space="preserve">
+    <value>Réduit la déchirure sans limiter la fréquence d’images à celle de l’écran. Désactivez-le si un jeu saccade ou si l’écran devient noir. Il ne peut pas fonctionner avec la synchronisation verticale.</value>
+  </data>
+  <data name="AmdVsyncName" xml:space="preserve">
+    <value>Attendre l’actualisation verticale</value>
+  </data>
+  <data name="AmdVsyncExplain" xml:space="preserve">
+    <value>La synchronisation verticale supprime la déchirure mais ajoute du délai d’entrée. La valeur suggérée laisse chaque jeu décider. Toujours désactivée peut aider quand un jeu n’a pas cette option.</value>
+  </data>
+  <data name="AmdFrameLimitName" xml:space="preserve">
+    <value>Frame Rate Target Control (limite d’images)</value>
+  </data>
+  <data name="AmdFrameLimitExplain" xml:space="preserve">
+    <value>Limite la fréquence d’images dans tous les jeux en plein écran. Une valeur juste sous la fréquence d’actualisation garde un écran FreeSync dans sa plage ; 60 signifie moins de chaleur et de bruit.</value>
+  </data>
+  <data name="AmdTessellationName" xml:space="preserve">
+    <value>Niveau de tessellation</value>
+  </data>
+  <data name="AmdTessellationExplain" xml:space="preserve">
+    <value>Quantité de détails que les jeux peuvent ajouter aux surfaces. La valeur suggérée laisse le pilote AMD décider. Une limite de 16x peut aider les anciens jeux à tessellation extrême, avec peu de différence visible.</value>
+  </data>
+  <data name="AmdSuperResolutionName" xml:space="preserve">
+    <value>Radeon Super Resolution (mise à l’échelle)</value>
+  </data>
+  <data name="AmdSuperResolutionExplain" xml:space="preserve">
+    <value>Met à l’échelle les jeux en plein écran qui tournent sous la résolution de l’écran, pour plus d’images par seconde. Le pilote active aussi la mise à l’échelle GPU. Si le jeu propose FSR, utilisez-le plutôt : le rendu est meilleur.</value>
+  </data>
+  <data name="AmdFluidMotionName" xml:space="preserve">
+    <value>AMD Fluid Motion Frames (fluidité)</value>
+  </data>
+  <data name="AmdFluidMotionExplain" xml:space="preserve">
+    <value>Le pilote insère des images générées entre les vraies. Le mouvement paraît plus fluide mais le délai d’entrée augmente : cela convient aux jeux plus lents qui tournent déjà bien.</value>
+  </data>
+  <data name="AmdShaderCacheName" xml:space="preserve">
+    <value>Cache des shaders</value>
+  </data>
+  <data name="AmdShaderCacheExplain" xml:space="preserve">
+    <value>Conserve les shaders compilés sur le disque, pour que les jeux n’aient pas à les préparer de nouveau et à saccader. Toujours activé le fait pour tous les programmes et prend plus d’espace disque. Redémarrez Windows ensuite. Les mises à jour du pilote peuvent le réinitialiser.</value>
+  </data>
+  <data name="AmdUlpsName" xml:space="preserve">
+    <value>État de très basse consommation (ULPS)</value>
+  </data>
+  <data name="AmdUlpsExplain" xml:space="preserve">
+    <value>Permet à une carte graphique inactive de s’éteindre presque complètement. Laissez-le activé, sauf si la carte provoque des écrans noirs ou des plantages à son réveil, ou si un outil de surveillance ne peut pas la lire. Désactivé, la consommation au repos augmente. Redémarrez Windows ensuite.</value>
+  </data>
+  <data name="AmdVsyncAppOff" xml:space="preserve">
+    <value>désactivée, sauf si le jeu la demande</value>
+  </data>
+  <data name="AmdVsyncAppOn" xml:space="preserve">
+    <value>activée, sauf si le jeu demande autre chose</value>
+  </data>
+  <data name="AmdOptimized" xml:space="preserve">
+    <value>choisi par le pilote AMD</value>
+  </data>
+  <data name="AmdAppSettings" xml:space="preserve">
+    <value>le jeu décide</value>
+  </data>
+  <data name="AmdLimit" xml:space="preserve">
+    <value>au maximum {0}x</value>
+  </data>
+  <data name="AmdAlwaysOn" xml:space="preserve">
+    <value>toujours activé</value>
+  </data>
+  <data name="AmdSoftwareTitle" xml:space="preserve">
+    <value>Logiciels AMD en arrière-plan</value>
+  </data>
+  <data name="AmdSoftwareDescription" xml:space="preserve">
+    <value>Le pilote AMD installe aussi des services et des tâches planifiées. Vous pouvez les désactiver et les réactiver sur la page Démarrage. Laissez "AMD External Events Utility" activé si vous utilisez FreeSync. Pour supprimer des parties entières d’AMD Software, il y a Radeon Software Slimmer dans Outils externes.</value>
+  </data>
+  <data name="AmdOpenStartup" xml:space="preserve">
+    <value>Afficher les entrées AMD sur la page Démarrage</value>
+  </data>
+  <data name="AmdOpenSlimmer" xml:space="preserve">
+    <value>Radeon Software Slimmer dans Outils externes</value>
+  </data>
 </root>

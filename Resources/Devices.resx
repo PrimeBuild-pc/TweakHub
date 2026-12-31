@@ -1325,4 +1325,127 @@ Removal cannot be undone from TweakHub. A removed device comes back only when Wi
   <data name="NipSkipCannotBackUp" xml:space="preserve"><value>{0}: the current value cannot be saved, so it is left alone</value></data>
   <data name="NipInvalidFile" xml:space="preserve"><value>This is not a readable .nip file: {0}</value></data>
   <data name="NipBinary" xml:space="preserve"><value>binary data, {0} bytes</value></data>
+  <data name="AmdTitle" xml:space="preserve">
+    <value>AMD driver settings</value>
+  </data>
+  <data name="AmdDescription" xml:space="preserve">
+    <value>Global graphics settings of the AMD driver, the same ones you find in AMD Software: Adrenalin Edition. A game profile in AMD Software can override them. Pick only what you need: the gain depends on the game and is not guaranteed.</value>
+  </data>
+  <data name="AmdCard" xml:space="preserve">
+    <value>Graphics card: {0}</value>
+  </data>
+  <data name="AmdUnavailable" xml:space="preserve">
+    <value>Not available: the AMD driver is not installed or does not answer.</value>
+  </data>
+  <data name="AmdUnsupported" xml:space="preserve">
+    <value>Not available with this graphics card or driver version.</value>
+  </data>
+  <data name="AmdNeedsAdministrator" xml:space="preserve">
+    <value>Windows asks for administrator rights for this change. Start TweakHub as administrator and try again.</value>
+  </data>
+  <data name="AmdError" xml:space="preserve">
+    <value>The AMD driver returned an error ({0}).</value>
+  </data>
+  <data name="AmdAntiLagName" xml:space="preserve">
+    <value>Radeon Anti-Lag</value>
+  </data>
+  <data name="AmdAntiLagExplain" xml:space="preserve">
+    <value>Keeps the processor from running too far ahead of the graphics card, so mouse and keyboard react sooner when the graphics card is the limit. It cannot work together with Radeon Chill: turning one on turns the other off.</value>
+  </data>
+  <data name="AmdChillName" xml:space="preserve">
+    <value>Radeon Chill</value>
+  </data>
+  <data name="AmdChillExplain" xml:space="preserve">
+    <value>Lowers the frame rate when little moves on screen, for less heat and noise. The frame rate then keeps changing, so leave it off for competitive games. It cannot work together with Anti-Lag or Radeon Boost.</value>
+  </data>
+  <data name="AmdBoostName" xml:space="preserve">
+    <value>Radeon Boost</value>
+  </data>
+  <data name="AmdBoostExplain" xml:space="preserve">
+    <value>Lowers the resolution while the image moves quickly, for more frames per second. The image gets less sharp in those moments. It works only in supported games.</value>
+  </data>
+  <data name="AmdSharpeningName" xml:space="preserve">
+    <value>Radeon Image Sharpening</value>
+  </data>
+  <data name="AmdSharpeningExplain" xml:space="preserve">
+    <value>Makes the image look sharper, useful with upscaling or a blurry anti-aliasing. Some people see halos around edges, so it is a matter of taste.</value>
+  </data>
+  <data name="AmdEnhancedSyncName" xml:space="preserve">
+    <value>Radeon Enhanced Sync</value>
+  </data>
+  <data name="AmdEnhancedSyncExplain" xml:space="preserve">
+    <value>Reduces tearing without limiting the frame rate to the screen. Turn it off if a game stutters or the screen goes black. It cannot work together with vertical sync.</value>
+  </data>
+  <data name="AmdVsyncName" xml:space="preserve">
+    <value>Wait for vertical refresh</value>
+  </data>
+  <data name="AmdVsyncExplain" xml:space="preserve">
+    <value>Vertical sync removes tearing but adds input delay. The suggested value lets each game decide. Always off can help when a game has no such option.</value>
+  </data>
+  <data name="AmdFrameLimitName" xml:space="preserve">
+    <value>Frame Rate Target Control</value>
+  </data>
+  <data name="AmdFrameLimitExplain" xml:space="preserve">
+    <value>Limits the frame rate in every full-screen game. A value just under the refresh rate keeps a FreeSync screen inside its range; 60 means less heat and noise.</value>
+  </data>
+  <data name="AmdTessellationName" xml:space="preserve">
+    <value>Tessellation</value>
+  </data>
+  <data name="AmdTessellationExplain" xml:space="preserve">
+    <value>How much detail games may add to surfaces. The suggested value lets the AMD driver decide. A 16x limit can help older games with extreme tessellation, with little visible difference.</value>
+  </data>
+  <data name="AmdSuperResolutionName" xml:space="preserve">
+    <value>Radeon Super Resolution</value>
+  </data>
+  <data name="AmdSuperResolutionExplain" xml:space="preserve">
+    <value>Upscales full-screen games that run below the screen resolution, for more frames per second. The driver also turns on GPU scaling. If the game has FSR, use that instead: it looks better.</value>
+  </data>
+  <data name="AmdFluidMotionName" xml:space="preserve">
+    <value>AMD Fluid Motion Frames</value>
+  </data>
+  <data name="AmdFluidMotionExplain" xml:space="preserve">
+    <value>The driver inserts generated frames between the real ones. Motion looks smoother but input delay goes up, so it suits slower games that already run well.</value>
+  </data>
+  <data name="AmdShaderCacheName" xml:space="preserve">
+    <value>Shader cache</value>
+  </data>
+  <data name="AmdShaderCacheExplain" xml:space="preserve">
+    <value>Keeps compiled shaders on disk, so games do not have to prepare them again and stutter. Always on does it for every program and uses more disk space. Restart Windows afterwards. Driver updates can reset it.</value>
+  </data>
+  <data name="AmdUlpsName" xml:space="preserve">
+    <value>Ultra Low Power State (ULPS)</value>
+  </data>
+  <data name="AmdUlpsExplain" xml:space="preserve">
+    <value>Lets an idle graphics card switch off almost completely. Leave it on, unless the card causes black screens or crashes when it wakes up, or a monitoring tool cannot read it. Off uses more power at idle. Restart Windows afterwards.</value>
+  </data>
+  <data name="AmdVsyncAppOff" xml:space="preserve">
+    <value>off, unless the game asks for it</value>
+  </data>
+  <data name="AmdVsyncAppOn" xml:space="preserve">
+    <value>on, unless the game asks otherwise</value>
+  </data>
+  <data name="AmdOptimized" xml:space="preserve">
+    <value>chosen by the AMD driver</value>
+  </data>
+  <data name="AmdAppSettings" xml:space="preserve">
+    <value>the game decides</value>
+  </data>
+  <data name="AmdLimit" xml:space="preserve">
+    <value>at most {0}x</value>
+  </data>
+  <data name="AmdAlwaysOn" xml:space="preserve">
+    <value>always on</value>
+  </data>
+  <data name="AmdSoftwareTitle" xml:space="preserve">
+    <value>AMD software in the background</value>
+  </data>
+  <data name="AmdSoftwareDescription" xml:space="preserve">
+    <value>The AMD driver also installs services and scheduled tasks. You can turn them off and on again on the Startup page. Keep "AMD External Events Utility" on if you use FreeSync. To remove whole parts of AMD Software, there is Radeon Software Slimmer in External Tools.</value>
+  </data>
+  <data name="AmdOpenStartup" xml:space="preserve">
+    <value>Show AMD entries on the Startup page</value>
+  </data>
+  <data name="AmdOpenSlimmer" xml:space="preserve">
+    <value>Radeon Software Slimmer in External Tools</value>
+  </data>
 </root>

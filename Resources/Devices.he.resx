@@ -1327,4 +1327,127 @@ SHA-256‏: {3}
   <data name="NipSkipCannotBackUp" xml:space="preserve"><value>{0}: לא ניתן לשמור את הערך הנוכחי ולכן הוא לא ישתנה</value></data>
   <data name="NipInvalidFile" xml:space="preserve"><value>זה אינו קובץ ‎.nip קריא: {0}</value></data>
   <data name="NipBinary" xml:space="preserve"><value>נתונים בינאריים, {0} בתים</value></data>
+  <data name="AmdTitle" xml:space="preserve">
+    <value>הגדרות מנהל ההתקן של AMD</value>
+  </data>
+  <data name="AmdDescription" xml:space="preserve">
+    <value>הגדרות גרפיקה כלליות של מנהל ההתקן של AMD, אותן הגדרות שב-AMD Software: Adrenalin Edition. פרופיל משחק ב-AMD Software יכול לעקוף אותן. בחרו רק את מה שאתם צריכים: השיפור תלוי במשחק ואינו מובטח.</value>
+  </data>
+  <data name="AmdCard" xml:space="preserve">
+    <value>כרטיס מסך: {0}</value>
+  </data>
+  <data name="AmdUnavailable" xml:space="preserve">
+    <value>לא זמין: מנהל ההתקן של AMD אינו מותקן או אינו מגיב.</value>
+  </data>
+  <data name="AmdUnsupported" xml:space="preserve">
+    <value>לא זמין עם כרטיס המסך או גרסת מנהל ההתקן הזו.</value>
+  </data>
+  <data name="AmdNeedsAdministrator" xml:space="preserve">
+    <value>Windows דורש הרשאות מנהל לשינוי זה. הפעילו את TweakHub כמנהל ונסו שוב.</value>
+  </data>
+  <data name="AmdError" xml:space="preserve">
+    <value>מנהל ההתקן של AMD החזיר שגיאה ({0}).</value>
+  </data>
+  <data name="AmdAntiLagName" xml:space="preserve">
+    <value>Radeon Anti-Lag (השהיה)</value>
+  </data>
+  <data name="AmdAntiLagExplain" xml:space="preserve">
+    <value>מונע מהמעבד להקדים מדי את כרטיס המסך, כך שהעכבר והמקלדת מגיבים מהר יותר כשכרטיס המסך הוא צוואר הבקבוק. אינו יכול לפעול יחד עם Radeon Chill: הפעלת אחד מכבה את השני.</value>
+  </data>
+  <data name="AmdChillName" xml:space="preserve">
+    <value>Radeon Chill (קירור)</value>
+  </data>
+  <data name="AmdChillExplain" xml:space="preserve">
+    <value>מוריד את קצב הפריימים כשיש מעט תנועה על המסך, לפחות חום ורעש. קצב הפריימים משתנה אז כל הזמן, לכן השאירו אותו כבוי במשחקים תחרותיים. אינו יכול לפעול יחד עם Anti-Lag או Radeon Boost.</value>
+  </data>
+  <data name="AmdBoostName" xml:space="preserve">
+    <value>Radeon Boost (האצה)</value>
+  </data>
+  <data name="AmdBoostExplain" xml:space="preserve">
+    <value>מוריד את הרזולוציה כשהתמונה זזה מהר, ליותר פריימים בשנייה. התמונה פחות חדה ברגעים האלה. פועל רק במשחקים נתמכים.</value>
+  </data>
+  <data name="AmdSharpeningName" xml:space="preserve">
+    <value>Radeon Image Sharpening (חידוד)</value>
+  </data>
+  <data name="AmdSharpeningExplain" xml:space="preserve">
+    <value>גורם לתמונה להיראות חדה יותר, שימושי עם הגדלת רזולוציה או החלקת קצוות מטושטשת. יש אנשים שרואים הילות סביב קצוות, כך שזה עניין של טעם.</value>
+  </data>
+  <data name="AmdEnhancedSyncName" xml:space="preserve">
+    <value>Radeon Enhanced Sync (סנכרון)</value>
+  </data>
+  <data name="AmdEnhancedSyncExplain" xml:space="preserve">
+    <value>מפחית קריעת תמונה בלי להגביל את קצב הפריימים לקצב המסך. כבו אותו אם משחק מגמגם או שהמסך משחיר. אינו יכול לפעול יחד עם סנכרון אנכי.</value>
+  </data>
+  <data name="AmdVsyncName" xml:space="preserve">
+    <value>המתנה לרענון אנכי</value>
+  </data>
+  <data name="AmdVsyncExplain" xml:space="preserve">
+    <value>סנכרון אנכי מסיר קריעת תמונה אך מוסיף השהיית קלט. הערך המוצע משאיר את ההחלטה לכל משחק. כבוי תמיד יכול לעזור כשלמשחק אין אפשרות כזו.</value>
+  </data>
+  <data name="AmdFrameLimitName" xml:space="preserve">
+    <value>Frame Rate Target Control (מגבלת פריימים)</value>
+  </data>
+  <data name="AmdFrameLimitExplain" xml:space="preserve">
+    <value>מגביל את קצב הפריימים בכל משחק במסך מלא. ערך מעט מתחת לקצב הרענון שומר על מסך FreeSync בתוך הטווח שלו; 60 פירושו פחות חום ורעש.</value>
+  </data>
+  <data name="AmdTessellationName" xml:space="preserve">
+    <value>ריצוף משטחים (Tessellation)</value>
+  </data>
+  <data name="AmdTessellationExplain" xml:space="preserve">
+    <value>כמה פירוט משחקים יכולים להוסיף למשטחים. הערך המוצע משאיר את ההחלטה למנהל ההתקן של AMD. מגבלה של 16x יכולה לעזור למשחקים ישנים עם ריצוף קיצוני, בהבדל נראה לעין קטן.</value>
+  </data>
+  <data name="AmdSuperResolutionName" xml:space="preserve">
+    <value>Radeon Super Resolution (הגדלת רזולוציה)</value>
+  </data>
+  <data name="AmdSuperResolutionExplain" xml:space="preserve">
+    <value>מגדיל משחקים במסך מלא שרצים מתחת לרזולוציית המסך, ליותר פריימים בשנייה. מנהל ההתקן מפעיל גם שינוי קנה מידה ב-GPU. אם במשחק יש FSR, השתמשו בו במקום: הוא נראה טוב יותר.</value>
+  </data>
+  <data name="AmdFluidMotionName" xml:space="preserve">
+    <value>AMD Fluid Motion Frames (יצירת פריימים)</value>
+  </data>
+  <data name="AmdFluidMotionExplain" xml:space="preserve">
+    <value>מנהל ההתקן מוסיף פריימים מלאכותיים בין האמיתיים. התנועה נראית חלקה יותר אך השהיית הקלט עולה, לכן זה מתאים למשחקים איטיים יותר שכבר רצים היטב.</value>
+  </data>
+  <data name="AmdShaderCacheName" xml:space="preserve">
+    <value>מטמון הצללות</value>
+  </data>
+  <data name="AmdShaderCacheExplain" xml:space="preserve">
+    <value>שומר בדיסק הצללות מהודרות, כדי שמשחקים לא יצטרכו להכין אותן שוב ולגמגם. מופעל תמיד עושה זאת לכל תוכנית ותופס יותר מקום בדיסק. הפעילו מחדש את Windows לאחר מכן. עדכוני מנהל ההתקן עלולים לאפס זאת.</value>
+  </data>
+  <data name="AmdUlpsName" xml:space="preserve">
+    <value>מצב צריכת חשמל נמוכה במיוחד (ULPS)</value>
+  </data>
+  <data name="AmdUlpsExplain" xml:space="preserve">
+    <value>מאפשר לכרטיס מסך לא פעיל להיכבות כמעט לגמרי. השאירו אותו פעיל, אלא אם הכרטיס גורם למסכים שחורים או לקריסות כשהוא מתעורר, או שכלי ניטור אינו מצליח לקרוא אותו. כשהוא כבוי נצרך יותר חשמל במצב סרק. הפעילו מחדש את Windows לאחר מכן.</value>
+  </data>
+  <data name="AmdVsyncAppOff" xml:space="preserve">
+    <value>כבוי, אלא אם המשחק מבקש</value>
+  </data>
+  <data name="AmdVsyncAppOn" xml:space="preserve">
+    <value>פעיל, אלא אם המשחק מבקש אחרת</value>
+  </data>
+  <data name="AmdOptimized" xml:space="preserve">
+    <value>לפי בחירת מנהל ההתקן של AMD</value>
+  </data>
+  <data name="AmdAppSettings" xml:space="preserve">
+    <value>המשחק מחליט</value>
+  </data>
+  <data name="AmdLimit" xml:space="preserve">
+    <value>לכל היותר {0}x</value>
+  </data>
+  <data name="AmdAlwaysOn" xml:space="preserve">
+    <value>פעיל תמיד</value>
+  </data>
+  <data name="AmdSoftwareTitle" xml:space="preserve">
+    <value>תוכנות AMD ברקע</value>
+  </data>
+  <data name="AmdSoftwareDescription" xml:space="preserve">
+    <value>מנהל ההתקן של AMD מתקין גם שירותים ומשימות מתוזמנות. אפשר לכבות אותם ולהפעיל אותם שוב בדף ההפעלה האוטומטית. השאירו את "AMD External Events Utility" פעיל אם אתם משתמשים ב-FreeSync. להסרת חלקים שלמים של AMD Software, יש את Radeon Software Slimmer בכלים חיצוניים.</value>
+  </data>
+  <data name="AmdOpenStartup" xml:space="preserve">
+    <value>הצגת פריטי AMD בדף ההפעלה האוטומטית</value>
+  </data>
+  <data name="AmdOpenSlimmer" xml:space="preserve">
+    <value>Radeon Software Slimmer בכלים חיצוניים</value>
+  </data>
 </root>

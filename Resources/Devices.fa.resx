@@ -1327,4 +1327,127 @@ SHA-256: ‏{3}
   <data name="NipSkipCannotBackUp" xml:space="preserve"><value>{0}: مقدار کنونی قابل ذخیره نیست، پس دست‌نخورده می‌ماند</value></data>
   <data name="NipInvalidFile" xml:space="preserve"><value>این یک پرونده .nip خواندنی نیست: {0}</value></data>
   <data name="NipBinary" xml:space="preserve"><value>داده دودویی، {0} بایت</value></data>
+  <data name="AmdTitle" xml:space="preserve">
+    <value>تنظیمات درایور AMD</value>
+  </data>
+  <data name="AmdDescription" xml:space="preserve">
+    <value>تنظیمات سراسری گرافیک درایور AMD، همان‌هایی که در AMD Software: Adrenalin Edition می‌بینید. نمایه بازی در AMD Software می‌تواند آن‌ها را نادیده بگیرد. فقط آنچه لازم دارید انتخاب کنید: سود به بازی بستگی دارد و تضمین‌شده نیست.</value>
+  </data>
+  <data name="AmdCard" xml:space="preserve">
+    <value>کارت گرافیک: {0}</value>
+  </data>
+  <data name="AmdUnavailable" xml:space="preserve">
+    <value>در دسترس نیست: درایور AMD نصب نشده یا پاسخ نمی‌دهد.</value>
+  </data>
+  <data name="AmdUnsupported" xml:space="preserve">
+    <value>با این کارت گرافیک یا نسخه درایور در دسترس نیست.</value>
+  </data>
+  <data name="AmdNeedsAdministrator" xml:space="preserve">
+    <value>Windows برای این تغییر دسترسی مدیر می‌خواهد. TweakHub را با دسترسی مدیر اجرا کنید و دوباره امتحان کنید.</value>
+  </data>
+  <data name="AmdError" xml:space="preserve">
+    <value>درایور AMD خطا برگرداند ({0}).</value>
+  </data>
+  <data name="AmdAntiLagName" xml:space="preserve">
+    <value>Radeon Anti-Lag (تأخیر)</value>
+  </data>
+  <data name="AmdAntiLagExplain" xml:space="preserve">
+    <value>نمی‌گذارد پردازنده خیلی از کارت گرافیک جلو بیفتد، تا وقتی کارت گرافیک عامل محدودکننده است ماوس و صفحه‌کلید زودتر واکنش نشان دهند. همراه Radeon Chill کار نمی‌کند: روشن کردن یکی دیگری را خاموش می‌کند.</value>
+  </data>
+  <data name="AmdChillName" xml:space="preserve">
+    <value>Radeon Chill (خنک‌سازی)</value>
+  </data>
+  <data name="AmdChillExplain" xml:space="preserve">
+    <value>وقتی حرکت روی صفحه کم است نرخ فریم را پایین می‌آورد تا گرما و صدا کمتر شود. در این حالت نرخ فریم مدام تغییر می‌کند، پس در بازی‌های رقابتی خاموشش بگذارید. همراه Anti-Lag یا Radeon Boost کار نمی‌کند.</value>
+  </data>
+  <data name="AmdBoostName" xml:space="preserve">
+    <value>Radeon Boost (تقویت)</value>
+  </data>
+  <data name="AmdBoostExplain" xml:space="preserve">
+    <value>هنگام حرکت سریع تصویر وضوح را پایین می‌آورد تا فریم بیشتری در ثانیه داشته باشید. تصویر در آن لحظه‌ها کمتر واضح است. فقط در بازی‌های پشتیبانی‌شده کار می‌کند.</value>
+  </data>
+  <data name="AmdSharpeningName" xml:space="preserve">
+    <value>Radeon Image Sharpening (وضوح تصویر)</value>
+  </data>
+  <data name="AmdSharpeningExplain" xml:space="preserve">
+    <value>تصویر را تیزتر نشان می‌دهد و همراه بزرگ‌نمایی وضوح یا ضدپلگی تار مفید است. برخی افراد دور لبه‌ها هاله می‌بینند، پس سلیقه‌ای است.</value>
+  </data>
+  <data name="AmdEnhancedSyncName" xml:space="preserve">
+    <value>Radeon Enhanced Sync (همگام‌سازی)</value>
+  </data>
+  <data name="AmdEnhancedSyncExplain" xml:space="preserve">
+    <value>پارگی تصویر را کم می‌کند بدون اینکه نرخ فریم را به صفحه محدود کند. اگر بازی گیر کرد یا صفحه سیاه شد خاموشش کنید. همراه همگام‌سازی عمودی کار نمی‌کند.</value>
+  </data>
+  <data name="AmdVsyncName" xml:space="preserve">
+    <value>انتظار برای تازه‌سازی عمودی</value>
+  </data>
+  <data name="AmdVsyncExplain" xml:space="preserve">
+    <value>همگام‌سازی عمودی پارگی را از بین می‌برد اما تأخیر ورودی اضافه می‌کند. مقدار پیشنهادی تصمیم را به هر بازی می‌سپارد. همیشه خاموش وقتی بازی چنین گزینه‌ای ندارد می‌تواند کمک کند.</value>
+  </data>
+  <data name="AmdFrameLimitName" xml:space="preserve">
+    <value>Frame Rate Target Control (سقف نرخ فریم)</value>
+  </data>
+  <data name="AmdFrameLimitExplain" xml:space="preserve">
+    <value>نرخ فریم را در همه بازی‌های تمام‌صفحه محدود می‌کند. مقداری کمی پایین‌تر از نرخ تازه‌سازی، صفحه FreeSync را در بازه خود نگه می‌دارد؛ 60 یعنی گرما و صدای کمتر.</value>
+  </data>
+  <data name="AmdTessellationName" xml:space="preserve">
+    <value>کاشی‌کاری سطوح (Tessellation)</value>
+  </data>
+  <data name="AmdTessellationExplain" xml:space="preserve">
+    <value>میزان جزئیاتی که بازی‌ها می‌توانند به سطوح اضافه کنند. مقدار پیشنهادی تصمیم را به درایور AMD می‌سپارد. سقف 16x می‌تواند به بازی‌های قدیمی با کاشی‌کاری افراطی کمک کند، با تفاوت دیداری ناچیز.</value>
+  </data>
+  <data name="AmdSuperResolutionName" xml:space="preserve">
+    <value>Radeon Super Resolution (بزرگ‌نمایی وضوح)</value>
+  </data>
+  <data name="AmdSuperResolutionExplain" xml:space="preserve">
+    <value>بازی‌های تمام‌صفحه‌ای را که با وضوحی کمتر از وضوح صفحه اجرا می‌شوند بزرگ‌نمایی می‌کند تا فریم بیشتری در ثانیه داشته باشید. درایور مقیاس‌بندی GPU را هم روشن می‌کند. اگر بازی FSR دارد، به‌جای این از آن استفاده کنید: ظاهر بهتری دارد.</value>
+  </data>
+  <data name="AmdFluidMotionName" xml:space="preserve">
+    <value>AMD Fluid Motion Frames (تولید فریم)</value>
+  </data>
+  <data name="AmdFluidMotionExplain" xml:space="preserve">
+    <value>درایور میان فریم‌های واقعی فریم‌های ساخته‌شده قرار می‌دهد. حرکت روان‌تر به نظر می‌رسد اما تأخیر ورودی بیشتر می‌شود، پس برای بازی‌های کندتری مناسب است که از قبل خوب اجرا می‌شوند.</value>
+  </data>
+  <data name="AmdShaderCacheName" xml:space="preserve">
+    <value>حافظه نهان سایه‌زن</value>
+  </data>
+  <data name="AmdShaderCacheExplain" xml:space="preserve">
+    <value>سایه‌زن‌های کامپایل‌شده را روی دیسک نگه می‌دارد تا بازی‌ها مجبور نباشند دوباره آماده‌شان کنند و گیر کنند. همیشه روشن این کار را برای همه برنامه‌ها می‌کند و فضای دیسک بیشتری می‌گیرد. پس از آن Windows را دوباره راه‌اندازی کنید. به‌روزرسانی درایور می‌تواند آن را بازنشانی کند.</value>
+  </data>
+  <data name="AmdUlpsName" xml:space="preserve">
+    <value>حالت توان فوق‌العاده کم (ULPS)</value>
+  </data>
+  <data name="AmdUlpsExplain" xml:space="preserve">
+    <value>می‌گذارد کارت گرافیک بیکار تقریباً کاملاً خاموش شود. روشنش بگذارید، مگر اینکه کارت هنگام بیدار شدن صفحه سیاه یا خرابی ایجاد کند، یا ابزار پایش نتواند آن را بخواند. حالت خاموش در بیکاری توان بیشتری مصرف می‌کند. پس از آن Windows را دوباره راه‌اندازی کنید.</value>
+  </data>
+  <data name="AmdVsyncAppOff" xml:space="preserve">
+    <value>خاموش، مگر اینکه بازی آن را بخواهد</value>
+  </data>
+  <data name="AmdVsyncAppOn" xml:space="preserve">
+    <value>روشن، مگر اینکه بازی چیز دیگری بخواهد</value>
+  </data>
+  <data name="AmdOptimized" xml:space="preserve">
+    <value>به انتخاب درایور AMD</value>
+  </data>
+  <data name="AmdAppSettings" xml:space="preserve">
+    <value>بازی تصمیم می‌گیرد</value>
+  </data>
+  <data name="AmdLimit" xml:space="preserve">
+    <value>حداکثر {0}x</value>
+  </data>
+  <data name="AmdAlwaysOn" xml:space="preserve">
+    <value>همیشه روشن</value>
+  </data>
+  <data name="AmdSoftwareTitle" xml:space="preserve">
+    <value>نرم‌افزارهای AMD در پس‌زمینه</value>
+  </data>
+  <data name="AmdSoftwareDescription" xml:space="preserve">
+    <value>درایور AMD سرویس‌ها و وظایف زمان‌بندی‌شده هم نصب می‌کند. می‌توانید آن‌ها را در صفحه راه‌اندازی خاموش و دوباره روشن کنید. اگر از FreeSync استفاده می‌کنید "AMD External Events Utility" را روشن نگه دارید. برای حذف بخش‌های کامل AMD Software، ابزار Radeon Software Slimmer در ابزارهای خارجی هست.</value>
+  </data>
+  <data name="AmdOpenStartup" xml:space="preserve">
+    <value>نمایش موارد AMD در صفحه راه‌اندازی</value>
+  </data>
+  <data name="AmdOpenSlimmer" xml:space="preserve">
+    <value>Radeon Software Slimmer در ابزارهای خارجی</value>
+  </data>
 </root>

@@ -1327,4 +1327,127 @@ Az eltávolítás a TweakHubból nem vonható vissza. Az eltávolított eszköz 
   <data name="NipSkipCannotBackUp" xml:space="preserve"><value>{0}: a jelenlegi érték nem menthető, ezért változatlan marad</value></data>
   <data name="NipInvalidFile" xml:space="preserve"><value>Ez nem olvasható .nip-fájl: {0}</value></data>
   <data name="NipBinary" xml:space="preserve"><value>bináris adat, {0} bájt</value></data>
+  <data name="AmdTitle" xml:space="preserve">
+    <value>AMD illesztőprogram-beállítások</value>
+  </data>
+  <data name="AmdDescription" xml:space="preserve">
+    <value>Az AMD illesztőprogram globális grafikus beállításai, ugyanazok, mint az AMD Software: Adrenalin Editionben. Az AMD Software játékprofilja felülbírálhatja őket. Csak azt válassza, amire szüksége van: a nyereség a játéktól függ, és nem garantált.</value>
+  </data>
+  <data name="AmdCard" xml:space="preserve">
+    <value>Videokártya: {0}</value>
+  </data>
+  <data name="AmdUnavailable" xml:space="preserve">
+    <value>Nem érhető el: az AMD illesztőprogram nincs telepítve vagy nem válaszol.</value>
+  </data>
+  <data name="AmdUnsupported" xml:space="preserve">
+    <value>Ezzel a videokártyával vagy illesztőprogram-verzióval nem érhető el.</value>
+  </data>
+  <data name="AmdNeedsAdministrator" xml:space="preserve">
+    <value>A Windows rendszergazdai jogot kér ehhez a módosításhoz. Indítsa a TweakHubot rendszergazdaként, és próbálja újra.</value>
+  </data>
+  <data name="AmdError" xml:space="preserve">
+    <value>Az AMD illesztőprogram hibát adott vissza ({0}).</value>
+  </data>
+  <data name="AmdAntiLagName" xml:space="preserve">
+    <value>Radeon Anti-Lag (késleltetés)</value>
+  </data>
+  <data name="AmdAntiLagExplain" xml:space="preserve">
+    <value>Megakadályozza, hogy a processzor túlságosan a videokártya előtt járjon, így az egér és a billentyűzet hamarabb reagál, ha a videokártya a korlát. Nem működik együtt a Radeon Chill funkcióval: az egyik bekapcsolása kikapcsolja a másikat.</value>
+  </data>
+  <data name="AmdChillName" xml:space="preserve">
+    <value>Radeon Chill (takarékos)</value>
+  </data>
+  <data name="AmdChillExplain" xml:space="preserve">
+    <value>Csökkenti a képkockaszámot, amikor kevés dolog mozog a képernyőn, így kisebb a hő és a zaj. A képkockaszám ilyenkor folyton változik, ezért versenyjátékokhoz hagyja kikapcsolva. Nem működik együtt az Anti-Lag és a Radeon Boost funkcióval.</value>
+  </data>
+  <data name="AmdBoostName" xml:space="preserve">
+    <value>Radeon Boost (gyorsítás)</value>
+  </data>
+  <data name="AmdBoostExplain" xml:space="preserve">
+    <value>Csökkenti a felbontást, amíg a kép gyorsan mozog, így több képkocka jut másodpercenként. Ezekben a pillanatokban a kép kevésbé éles. Csak támogatott játékokban működik.</value>
+  </data>
+  <data name="AmdSharpeningName" xml:space="preserve">
+    <value>Radeon Image Sharpening (élesítés)</value>
+  </data>
+  <data name="AmdSharpeningExplain" xml:space="preserve">
+    <value>Élesebbé teszi a képet, ami felskálázás vagy elmosódott élsimítás mellett hasznos. Egyesek fényudvart látnak az élek körül, ezért ízlés dolga.</value>
+  </data>
+  <data name="AmdEnhancedSyncName" xml:space="preserve">
+    <value>Radeon Enhanced Sync (szinkron)</value>
+  </data>
+  <data name="AmdEnhancedSyncExplain" xml:space="preserve">
+    <value>Csökkenti a képtörést anélkül, hogy a képkockaszámot a képernyőhöz kötné. Kapcsolja ki, ha a játék akadozik vagy a képernyő elfeketedik. Nem működik együtt a függőleges szinkronnal.</value>
+  </data>
+  <data name="AmdVsyncName" xml:space="preserve">
+    <value>Várakozás a függőleges frissítésre</value>
+  </data>
+  <data name="AmdVsyncExplain" xml:space="preserve">
+    <value>A függőleges szinkron megszünteti a képtörést, de növeli a beviteli késést. A javasolt érték minden játékra rábízza a döntést. A Mindig ki segíthet, ha egy játékban nincs ilyen beállítás.</value>
+  </data>
+  <data name="AmdFrameLimitName" xml:space="preserve">
+    <value>Frame Rate Target Control (képkockakorlát)</value>
+  </data>
+  <data name="AmdFrameLimitExplain" xml:space="preserve">
+    <value>Korlátozza a képkockaszámot minden teljes képernyős játékban. A frissítési gyakoriságnál kicsit alacsonyabb érték a FreeSync képernyőt a tartományán belül tartja; a 60 kevesebb hőt és zajt jelent.</value>
+  </data>
+  <data name="AmdTessellationName" xml:space="preserve">
+    <value>Tesszelláció</value>
+  </data>
+  <data name="AmdTessellationExplain" xml:space="preserve">
+    <value>Mennyi részletet adhatnak a játékok a felületekhez. A javasolt érték az AMD illesztőprogramra bízza a döntést. A 16x korlát segíthet a szélsőséges tesszellációt használó régebbi játékokban, alig látható különbséggel.</value>
+  </data>
+  <data name="AmdSuperResolutionName" xml:space="preserve">
+    <value>Radeon Super Resolution (felskálázás)</value>
+  </data>
+  <data name="AmdSuperResolutionExplain" xml:space="preserve">
+    <value>Felskálázza a képernyő felbontása alatt futó teljes képernyős játékokat, így több képkocka jut másodpercenként. Az illesztőprogram a GPU-skálázást is bekapcsolja. Ha a játékban van FSR, inkább azt használja: szebb képet ad.</value>
+  </data>
+  <data name="AmdFluidMotionName" xml:space="preserve">
+    <value>AMD Fluid Motion Frames (képkockák)</value>
+  </data>
+  <data name="AmdFluidMotionExplain" xml:space="preserve">
+    <value>Az illesztőprogram generált képkockákat szúr be a valódiak közé. A mozgás folyamatosabbnak tűnik, de nő a beviteli késés, ezért a lassabb, már jól futó játékokhoz illik.</value>
+  </data>
+  <data name="AmdShaderCacheName" xml:space="preserve">
+    <value>Árnyékoló-gyorsítótár</value>
+  </data>
+  <data name="AmdShaderCacheExplain" xml:space="preserve">
+    <value>A lefordított árnyékolókat a lemezen tartja, így a játékoknak nem kell újra előkészíteniük őket, és nem akadoznak. A Mindig be minden programnál ezt teszi, és több lemezterületet használ. Utána indítsa újra a Windowst. Az illesztőprogram frissítése visszaállíthatja.</value>
+  </data>
+  <data name="AmdUlpsName" xml:space="preserve">
+    <value>Rendkívül alacsony energiájú állapot (ULPS)</value>
+  </data>
+  <data name="AmdUlpsExplain" xml:space="preserve">
+    <value>Lehetővé teszi, hogy a tétlen videokártya szinte teljesen kikapcsoljon. Hagyja bekapcsolva, kivéve, ha a kártya fekete képernyőt vagy összeomlást okoz felébredéskor, vagy egy megfigyelőeszköz nem tudja kiolvasni. Kikapcsolva tétlenül több energiát fogyaszt. Utána indítsa újra a Windowst.</value>
+  </data>
+  <data name="AmdVsyncAppOff" xml:space="preserve">
+    <value>ki, hacsak a játék nem kéri</value>
+  </data>
+  <data name="AmdVsyncAppOn" xml:space="preserve">
+    <value>be, hacsak a játék mást nem kér</value>
+  </data>
+  <data name="AmdOptimized" xml:space="preserve">
+    <value>az AMD illesztőprogram választja</value>
+  </data>
+  <data name="AmdAppSettings" xml:space="preserve">
+    <value>a játék dönt</value>
+  </data>
+  <data name="AmdLimit" xml:space="preserve">
+    <value>legfeljebb {0}x</value>
+  </data>
+  <data name="AmdAlwaysOn" xml:space="preserve">
+    <value>mindig be</value>
+  </data>
+  <data name="AmdSoftwareTitle" xml:space="preserve">
+    <value>AMD szoftver a háttérben</value>
+  </data>
+  <data name="AmdSoftwareDescription" xml:space="preserve">
+    <value>Az AMD illesztőprogram szolgáltatásokat és ütemezett feladatokat is telepít. Ezeket az Indítás oldalon kapcsolhatja ki és újra be. Ha FreeSync funkciót használ, hagyja bekapcsolva az "AMD External Events Utility" szolgáltatást. Az AMD Software teljes részeinek eltávolításához a Külső eszközök között ott a Radeon Software Slimmer.</value>
+  </data>
+  <data name="AmdOpenStartup" xml:space="preserve">
+    <value>AMD bejegyzések megjelenítése az Indítás oldalon</value>
+  </data>
+  <data name="AmdOpenSlimmer" xml:space="preserve">
+    <value>Radeon Software Slimmer a Külső eszközökben</value>
+  </data>
 </root>

@@ -1325,4 +1325,127 @@ SHA-256: {3}
   <data name="NipSkipCannotBackUp" xml:space="preserve"><value>{0}: текущее значение нельзя сохранить, поэтому оно не меняется</value></data>
   <data name="NipInvalidFile" xml:space="preserve"><value>Это не читаемый файл .nip: {0}</value></data>
   <data name="NipBinary" xml:space="preserve"><value>двоичные данные, байт: {0}</value></data>
+  <data name="AmdTitle" xml:space="preserve">
+    <value>Настройки драйвера AMD</value>
+  </data>
+  <data name="AmdDescription" xml:space="preserve">
+    <value>Глобальные параметры графики драйвера AMD, те же, что в AMD Software: Adrenalin Edition. Игровой профиль в AMD Software может их переопределить. Выбирайте только нужное: выигрыш зависит от игры и не гарантирован.</value>
+  </data>
+  <data name="AmdCard" xml:space="preserve">
+    <value>Видеокарта: {0}</value>
+  </data>
+  <data name="AmdUnavailable" xml:space="preserve">
+    <value>Недоступно: драйвер AMD не установлен или не отвечает.</value>
+  </data>
+  <data name="AmdUnsupported" xml:space="preserve">
+    <value>Недоступно с этой видеокартой или версией драйвера.</value>
+  </data>
+  <data name="AmdNeedsAdministrator" xml:space="preserve">
+    <value>Windows требует права администратора для этого изменения. Запустите TweakHub от имени администратора и повторите попытку.</value>
+  </data>
+  <data name="AmdError" xml:space="preserve">
+    <value>Драйвер AMD вернул ошибку ({0}).</value>
+  </data>
+  <data name="AmdAntiLagName" xml:space="preserve">
+    <value>Radeon Anti-Lag (снижение задержки)</value>
+  </data>
+  <data name="AmdAntiLagExplain" xml:space="preserve">
+    <value>Не даёт процессору слишком опережать видеокарту, поэтому мышь и клавиатура реагируют быстрее, когда всё упирается в видеокарту. Не работает вместе с Radeon Chill: включение одного выключает другое.</value>
+  </data>
+  <data name="AmdChillName" xml:space="preserve">
+    <value>Radeon Chill (экономия)</value>
+  </data>
+  <data name="AmdChillExplain" xml:space="preserve">
+    <value>Снижает частоту кадров, когда на экране мало движения, чтобы было меньше нагрева и шума. Частота кадров при этом постоянно меняется, поэтому не включайте это для соревновательных игр. Не работает вместе с Anti-Lag и Radeon Boost.</value>
+  </data>
+  <data name="AmdBoostName" xml:space="preserve">
+    <value>Radeon Boost (ускорение)</value>
+  </data>
+  <data name="AmdBoostExplain" xml:space="preserve">
+    <value>Снижает разрешение, пока изображение быстро движется, ради большего числа кадров в секунду. В эти моменты картинка менее чёткая. Работает только в поддерживаемых играх.</value>
+  </data>
+  <data name="AmdSharpeningName" xml:space="preserve">
+    <value>Radeon Image Sharpening (резкость)</value>
+  </data>
+  <data name="AmdSharpeningExplain" xml:space="preserve">
+    <value>Делает изображение чётче; полезно при масштабировании или размытом сглаживании. Некоторые видят ореолы вокруг краёв, так что это дело вкуса.</value>
+  </data>
+  <data name="AmdEnhancedSyncName" xml:space="preserve">
+    <value>Radeon Enhanced Sync (синхронизация)</value>
+  </data>
+  <data name="AmdEnhancedSyncExplain" xml:space="preserve">
+    <value>Уменьшает разрывы изображения, не ограничивая частоту кадров частотой экрана. Выключите, если игра подтормаживает или экран становится чёрным. Не работает вместе с вертикальной синхронизацией.</value>
+  </data>
+  <data name="AmdVsyncName" xml:space="preserve">
+    <value>Ждать вертикального обновления</value>
+  </data>
+  <data name="AmdVsyncExplain" xml:space="preserve">
+    <value>Вертикальная синхронизация убирает разрывы, но увеличивает задержку ввода. При рекомендуемом значении решает каждая игра. «Всегда выключено» может помочь, когда в игре нет такой настройки.</value>
+  </data>
+  <data name="AmdFrameLimitName" xml:space="preserve">
+    <value>Frame Rate Target Control (лимит кадров)</value>
+  </data>
+  <data name="AmdFrameLimitExplain" xml:space="preserve">
+    <value>Ограничивает частоту кадров во всех полноэкранных играх. Значение чуть ниже частоты обновления удерживает экран с FreeSync в его диапазоне; 60 означает меньше нагрева и шума.</value>
+  </data>
+  <data name="AmdTessellationName" xml:space="preserve">
+    <value>Тесселяция</value>
+  </data>
+  <data name="AmdTessellationExplain" xml:space="preserve">
+    <value>Сколько деталей игры могут добавлять к поверхностям. При рекомендуемом значении решает драйвер AMD. Ограничение 16x может помочь старым играм с чрезмерной тесселяцией при едва заметной разнице.</value>
+  </data>
+  <data name="AmdSuperResolutionName" xml:space="preserve">
+    <value>Radeon Super Resolution (масштабирование)</value>
+  </data>
+  <data name="AmdSuperResolutionExplain" xml:space="preserve">
+    <value>Масштабирует полноэкранные игры, работающие в разрешении ниже экранного, ради большего числа кадров в секунду. Драйвер также включает масштабирование на GPU. Если в игре есть FSR, используйте его: он выглядит лучше.</value>
+  </data>
+  <data name="AmdFluidMotionName" xml:space="preserve">
+    <value>AMD Fluid Motion Frames (генерация кадров)</value>
+  </data>
+  <data name="AmdFluidMotionExplain" xml:space="preserve">
+    <value>Драйвер вставляет сгенерированные кадры между настоящими. Движение выглядит плавнее, но задержка ввода растёт, поэтому это подходит неторопливым играм, которые и так работают хорошо.</value>
+  </data>
+  <data name="AmdShaderCacheName" xml:space="preserve">
+    <value>Кэш шейдеров</value>
+  </data>
+  <data name="AmdShaderCacheExplain" xml:space="preserve">
+    <value>Хранит скомпилированные шейдеры на диске, чтобы играм не приходилось готовить их заново и подтормаживать. «Всегда включено» делает это для всех программ и занимает больше места на диске. После этого перезагрузите Windows. Обновления драйвера могут сбросить эту настройку.</value>
+  </data>
+  <data name="AmdUlpsName" xml:space="preserve">
+    <value>Режим сверхнизкого энергопотребления (ULPS)</value>
+  </data>
+  <data name="AmdUlpsExplain" xml:space="preserve">
+    <value>Позволяет простаивающей видеокарте почти полностью отключаться. Оставьте включённым, если только из-за этого при пробуждении карты не появляется чёрный экран или сбои либо программа мониторинга не может её прочитать. Если выключить, в простое расходуется больше энергии. После этого перезагрузите Windows.</value>
+  </data>
+  <data name="AmdVsyncAppOff" xml:space="preserve">
+    <value>выключено, если игра не запросит</value>
+  </data>
+  <data name="AmdVsyncAppOn" xml:space="preserve">
+    <value>включено, если игра не запросит иное</value>
+  </data>
+  <data name="AmdOptimized" xml:space="preserve">
+    <value>выбирает драйвер AMD</value>
+  </data>
+  <data name="AmdAppSettings" xml:space="preserve">
+    <value>решает игра</value>
+  </data>
+  <data name="AmdLimit" xml:space="preserve">
+    <value>не более {0}x</value>
+  </data>
+  <data name="AmdAlwaysOn" xml:space="preserve">
+    <value>всегда включено</value>
+  </data>
+  <data name="AmdSoftwareTitle" xml:space="preserve">
+    <value>Программы AMD в фоновом режиме</value>
+  </data>
+  <data name="AmdSoftwareDescription" xml:space="preserve">
+    <value>Драйвер AMD также устанавливает службы и задания по расписанию. Их можно выключать и снова включать на странице «Автозапуск». Оставьте "AMD External Events Utility" включённой, если пользуетесь FreeSync. Чтобы удалить целые части AMD Software, есть Radeon Software Slimmer во «Внешних инструментах».</value>
+  </data>
+  <data name="AmdOpenStartup" xml:space="preserve">
+    <value>Показать записи AMD на странице «Автозапуск»</value>
+  </data>
+  <data name="AmdOpenSlimmer" xml:space="preserve">
+    <value>Radeon Software Slimmer во «Внешних инструментах»</value>
+  </data>
 </root>
