@@ -1,0 +1,40 @@
+<UserControl x:Class="TweakHub.Views.NvidiaAppPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="clr-namespace:TweakHub.Localization"
+             xmlns:ui="http://schemas.modernwpf.com/2019">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="SectionStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Border Style="{StaticResource CardStyle}">
+        <StackPanel>
+            <TextBlock Text="{loc:Loc Devices:NvidiaAppTitle}" Style="{StaticResource SectionTitleStyle}"/>
+            <TextBlock Text="{loc:Loc Devices:NvidiaAppDescription}" Style="{StaticResource DescriptionTextStyle}"/>
+            <ItemsControl x:Name="OptionList">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Margin="0,10,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding Description}" Style="{StaticResource DescriptionTextStyle}" Margin="0,2,0,0"/>
+                            </StackPanel>
+                            <ui:ToggleSwitch Grid.Column="1" Margin="12,0,0,0" IsOn="{Binding IsOn, Mode=OneWay}" Tag="{Binding}"
+                                             Style="{StaticResource SettingSwitchStyle}" VerticalAlignment="Center"
+                                             AutomationProperties.Name="{Binding Name}" Toggled="Option_Toggled"/>
+                        </Grid>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock x:Name="RestartText" Text="{loc:Loc Devices:NvidiaAppRestart}" Foreground="{DynamicResource WarningBrush}"
+                       TextWrapping="Wrap" Margin="0,10,0,0" Visibility="Collapsed"/>
+        </StackPanel>
+    </Border>
+</UserControl>

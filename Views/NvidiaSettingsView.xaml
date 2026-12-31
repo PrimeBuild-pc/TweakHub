@@ -114,6 +114,7 @@
             <!-- Further panels of this tab (profiles, troubleshooting) go here: outside ContentPanel, a rescan does not disable them. -->
             <StackPanel x:Name="ExtraPanels">
                 <views:NvidiaProfilesPanel SettingsChanged="Profiles_SettingsChanged"/>
+                <views:NvidiaAppPanel/>
                 <views:NvidiaTroubleshootingPanel/>
             </StackPanel>
         </StackPanel>
