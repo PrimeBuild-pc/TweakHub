@@ -58,7 +58,7 @@
   <data name="NvidiaPreRenderedName" xml:space="preserve"><value>الحد الأقصى للإطارات المعدّة مسبقًا</value></data>
   <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>يعدّ المعالج إطارًا واحدًا فقط مقدمًا، لتقليل تأخر الإدخال عندما تكون بطاقة الرسومات هي الحد. تقرر ألعاب DirectX 12 وVulkan بنفسها. التكلفة: قد ينخفض معدل الإطارات أو يصبح أقل انتظامًا.</value></data>
   <data name="NvidiaTextureQualityName" xml:space="preserve"><value>جودة ترشيح المواد</value></data>
-  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>يستخدم أسرع ترشيح للمواد. المكسب صغير ولا يُحتسب إلا عندما تكون بطاقة الرسومات هي الحد. التكلفة: قد تتلألأ المواد المرئية بزاوية أو تبدو أقل حدة.</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>«الجودة»، وهي قيمة برنامج التشغيل نفسه، تناسب معظم الألعاب. «الأداء العالي» يستخدم أسرع ترشيح: المكسب صغير ولا يهم إلا حين تكون بطاقة الرسوميات هي الحد، وقد تومض الخامات المنظورة بزاوية أو تبدو أقل حدة.</value></data>
   <data name="NvidiaPower0" xml:space="preserve"><value>متكيف</value></data>
   <data name="NvidiaPower1" xml:space="preserve"><value>تفضيل الأداء الأقصى</value></data>
   <data name="NvidiaPower2" xml:space="preserve"><value>يتحكم به برنامج التشغيل</value></data>
@@ -1275,11 +1275,11 @@ SHA-256: {3}
   <data name="NvidiaGameFiltersName" xml:space="preserve"><value>مرشحات الألعاب ووضع الصور (Ansel)</value></data>
   <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>يوقف NVIDIA Ansel، ميزة برنامج التشغيل التي يعتمد عليها وضع الصور ومرشحات الألعاب. الثمن: لا يعمل أي منهما أثناء إيقافه.</value></data>
   <data name="NvidiaDlssPresetName" xml:space="preserve"><value>الإعداد المسبق لنموذج DLSS</value></data>
-  <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>يجعل الألعاب التي تستخدم DLSS تعمل بالإعداد المسبق المختار هنا. لا أثر له إذا كان إصدار DLSS في اللعبة لا يتضمنه. تشير NVIDIA إلى أن أحدث النماذج أثقل على بطاقات RTX 20 و30، وقد يناسبها الإعداد K. يعمل أحدث إعداد مسبق مثل خيار "Recommended" في NVIDIA App: ‏K في وضعي الجودة والمتوازن، وM في وضع الأداء، وL في وضع الأداء الفائق.</value></data>
+  <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>يجعل الألعاب التي تستخدم DLSS تعمل بالإعداد المسبق المختار هنا. لا أثر له إذا كان إصدار DLSS في اللعبة لا يتضمنه. تشير NVIDIA إلى أن أحدث النماذج أثقل على بطاقات RTX 20 و30، وقد يناسبها الإعداد K. يعمل أحدث إعداد مسبق مثل خيار "Recommended" في NVIDIA App: ‏K في وضعي الجودة والمتوازن، وM في وضع الأداء، وL في وضع الأداء الفائق. يُستحسن تجنّب ذلك في الألعاب المزوّدة بأنظمة مكافحة الغش (مثل Call of Duty على الإنترنت): أبلغ بعض اللاعبين عن حظر حساباتهم، وإن لم يثبت ذلك.</value></data>
   <data name="NvidiaDlssModeName" xml:space="preserve"><value>وضع DLSS Super Resolution</value></data>
-  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>يجعل ألعاب DLSS تُعرَض بمستوى الجودة المختار هنا بدلًا من المحدد داخل اللعبة، إذا سمحت اللعبة. «الجودة» أوضح من «الأداء» لكنها تعطي إطارات أقل.</value></data>
+  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>يجعل ألعاب DLSS تُعرَض بمستوى الجودة المختار هنا بدلًا من المحدد داخل اللعبة، إذا سمحت اللعبة. «الجودة» أوضح من «الأداء» لكنها تعطي إطارات أقل. يُستحسن تجنّب ذلك في الألعاب المزوّدة بأنظمة مكافحة الغش (مثل Call of Duty على الإنترنت): أبلغ بعض اللاعبين عن حظر حساباتهم، وإن لم يثبت ذلك.</value></data>
   <data name="NvidiaRayPresetName" xml:space="preserve"><value>إعداد DLSS Ray Reconstruction المسبق</value></data>
-  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>تستخدم الألعاب التي تعتمد DLSS Ray Reconstruction أحدث نموذج يوفره برنامج التشغيل. قد يكلف النموذج الأحدث بعض الإطارات أو يغيّر مظهر الصورة.</value></data>
+  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>تستخدم الألعاب التي تعتمد DLSS Ray Reconstruction أحدث نموذج يوفره برنامج التشغيل. قد يكلف النموذج الأحدث بعض الإطارات أو يغيّر مظهر الصورة. يُستحسن تجنّب ذلك في الألعاب المزوّدة بأنظمة مكافحة الغش (مثل Call of Duty على الإنترنت): أبلغ بعض اللاعبين عن حظر حساباتهم، وإن لم يثبت ذلك.</value></data>
   <data name="NvidiaFrameLimitName" xml:space="preserve"><value>الحد الأقصى لمعدل الإطارات</value></data>
   <data name="NvidiaFrameLimitExplain" xml:space="preserve"><value>يحدّ كل لعبة بأقل قليلًا من معدل تحديث الشاشة ليبقى G-SYNC نشطًا وتقل الحرارة والضجيج. الكلفة: لا تتجاوز أي لعبة الحد، ودون G-SYNC تستجيب الإطارات الأعلى أسرع.</value></data>
   <data name="NvidiaVsyncName" xml:space="preserve"><value>المزامنة العمودية</value></data>
@@ -1296,6 +1296,12 @@ SHA-256: {3}
   <data name="NvidiaDlssMode2" xml:space="preserve"><value>الجودة</value></data>
   <data name="NvidiaDlssMode5" xml:space="preserve"><value>أداء فائق</value></data>
   <data name="NvidiaDlssMode6" xml:space="preserve"><value>مخصص</value></data>
+  <data name="NvidiaGsyncName" xml:space="preserve"><value>G-SYNC (معدل تحديث متغير)</value></data>
+  <data name="NvidiaGsyncExplain" xml:space="preserve"><value>تتبع الشاشة معدل إطارات اللعبة فيختفي تمزق الصورة. «ملء الشاشة»، وهي قيمة برنامج التشغيل، تشمل ألعاب ملء الشاشة؛ وخيار النوافذ يضيف الألعاب داخل نافذة، لكن قد تومض بعض البرامج. يلزم وجود شاشة G-SYNC أو G-SYNC Compatible مع تفعيل G-SYNC أو FreeSync من قائمة الشاشة نفسها أيضًا.</value></data>
+  <data name="NvidiaGsyncFullscreen" xml:space="preserve"><value>ملء الشاشة</value></data>
+  <data name="NvidiaGsyncWindowed" xml:space="preserve"><value>ملء الشاشة والنوافذ</value></data>
+  <data name="NvidiaFramePresetName" xml:space="preserve"><value>نموذج DLSS Frame Generation</value></data>
+  <data name="NvidiaFramePresetExplain" xml:space="preserve"><value>تجعل الألعاب التي تستخدم DLSS Frame Generation تشغّل أحدث نموذج يوفره برنامج التشغيل بدلًا من نموذجها. تحتاج إلى بطاقة RTX 40 أو أحدث، وقد يغيّر النموذج الأحدث مظهر الصورة. يُستحسن تجنّب ذلك في الألعاب المزوّدة بأنظمة مكافحة الغش (مثل Call of Duty على الإنترنت): أبلغ بعض اللاعبين عن حظر حساباتهم، وإن لم يثبت ذلك.</value></data>
   <data name="CheckPowerPlan" xml:space="preserve"><value>مخطط طاقة الأداء العالي</value></data>
   <data name="CheckPowerPlanExplain" xml:space="preserve"><value>مخطط «الأداء العالي» أو «الأداء الأقصى» نشط. يوصي TweakHub افتراضيًا بالمخطط «المتوازن» لأنه لا يستطيع تقييم كل معالج؛ وليس هذا خطأً بالضرورة. يمكنك تغيير المخطط من «خطة الطاقة».</value></data>
   <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>النظام الأساسي للجهاز الظاهري قيد التشغيل</value></data>

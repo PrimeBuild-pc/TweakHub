@@ -58,7 +58,7 @@
   <data name="NvidiaPreRenderedName" xml:space="preserve"><value>預先渲染影格最大數量</value></data>
   <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>處理器只提前準備一個影格，在顯示卡成為瓶頸時減少輸入延遲。DirectX 12 和 Vulkan 遊戲自行決定。代價：影格率可能降低或變得較不穩定。</value></data>
   <data name="NvidiaTextureQualityName" xml:space="preserve"><value>紋理過濾 - 品質</value></data>
-  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>使用最快的紋理過濾。效益很小，僅在顯示卡成為瓶頸時有意義。代價：從斜角觀看的紋理可能閃爍或不夠清晰。</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>驅動程式預設的「品質」適合大多數遊戲。「高效能」使用最快的過濾方式：提升很小，只有在顯示卡成為瓶頸時才有意義，斜向觀看的材質可能閃爍或較不清晰。</value></data>
   <data name="NvidiaPower0" xml:space="preserve"><value>自適應</value></data>
   <data name="NvidiaPower1" xml:space="preserve"><value>偏好最高效能</value></data>
   <data name="NvidiaPower2" xml:space="preserve"><value>由驅動程式控制</value></data>
@@ -1275,11 +1275,11 @@ SHA-256：{3}
   <data name="NvidiaGameFiltersName" xml:space="preserve"><value>遊戲濾鏡與拍照模式（Ansel）</value></data>
   <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>關閉 NVIDIA Ansel，即拍照模式與遊戲濾鏡所依賴的驅動功能。代價：關閉期間兩者都無法使用。</value></data>
   <data name="NvidiaDlssPresetName" xml:space="preserve"><value>DLSS 模型預設集</value></data>
-  <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>讓使用 DLSS 的遊戲採用此處選擇的模型預設集。若遊戲的 DLSS 版本沒有該預設集，則沒有效果。NVIDIA 指出，最新模型在 RTX 20 與 30 系列顯示卡上效能開銷較大，這些顯示卡可能較適合預設集 K。最新預設的行為與 NVIDIA App 中的「建議」相同：品質和平衡模式使用 K，效能模式使用 M，超高效能模式使用 L。</value></data>
+  <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>讓使用 DLSS 的遊戲採用此處選擇的模型預設集。若遊戲的 DLSS 版本沒有該預設集，則沒有效果。NVIDIA 指出，最新模型在 RTX 20 與 30 系列顯示卡上效能開銷較大，這些顯示卡可能較適合預設集 K。最新預設的行為與 NVIDIA App 中的「建議」相同：品質和平衡模式使用 K，效能模式使用 M，超高效能模式使用 L。有反作弊機制的遊戲（例如《決勝時刻》連線）最好不要使用：有玩家回報遭停權，但尚未獲得證實。</value></data>
   <data name="NvidiaDlssModeName" xml:space="preserve"><value>DLSS 超解析度模式</value></data>
-  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>在遊戲允許時，讓 DLSS 遊戲以此處選擇的品質等級算繪，而非遊戲內的設定。品質模式比效能模式清晰，但幀數較少。</value></data>
+  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>在遊戲允許時，讓 DLSS 遊戲以此處選擇的品質等級算繪，而非遊戲內的設定。品質模式比效能模式清晰，但幀數較少。有反作弊機制的遊戲（例如《決勝時刻》連線）最好不要使用：有玩家回報遭停權，但尚未獲得證實。</value></data>
   <data name="NvidiaRayPresetName" xml:space="preserve"><value>DLSS 光線重建預設</value></data>
-  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>讓使用 DLSS 光線重建的遊戲執行驅動程式提供的最新模型。新模型可能損失一些幀數或改變畫面觀感。</value></data>
+  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>讓使用 DLSS 光線重建的遊戲執行驅動程式提供的最新模型。新模型可能損失一些幀數或改變畫面觀感。有反作弊機制的遊戲（例如《決勝時刻》連線）最好不要使用：有玩家回報遭停權，但尚未獲得證實。</value></data>
   <data name="NvidiaFrameLimitName" xml:space="preserve"><value>最大畫面播放速率</value></data>
   <data name="NvidiaFrameLimitExplain" xml:space="preserve"><value>將所有遊戲限制在略低於螢幕更新率，讓 G-SYNC 保持運作並減少發熱與噪音。代價：任何遊戲都無法超過上限，沒有 G-SYNC 時較高幀數反應較快。</value></data>
   <data name="NvidiaVsyncName" xml:space="preserve"><value>垂直同步</value></data>
@@ -1296,6 +1296,12 @@ SHA-256：{3}
   <data name="NvidiaDlssMode2" xml:space="preserve"><value>品質</value></data>
   <data name="NvidiaDlssMode5" xml:space="preserve"><value>超高效能</value></data>
   <data name="NvidiaDlssMode6" xml:space="preserve"><value>自訂</value></data>
+  <data name="NvidiaGsyncName" xml:space="preserve"><value>G-SYNC（可變更新頻率）</value></data>
+  <data name="NvidiaGsyncExplain" xml:space="preserve"><value>讓螢幕跟隨遊戲的畫格速率，消除畫面撕裂。驅動程式預設的「全螢幕」只作用於全螢幕遊戲；加上視窗模式後視窗化遊戲也生效，但部分程式可能閃爍。需要 G-SYNC 或 G-SYNC Compatible 螢幕，並在螢幕本身的選單中同時開啟 G-SYNC 或 FreeSync。</value></data>
+  <data name="NvidiaGsyncFullscreen" xml:space="preserve"><value>全螢幕</value></data>
+  <data name="NvidiaGsyncWindowed" xml:space="preserve"><value>全螢幕與視窗</value></data>
+  <data name="NvidiaFramePresetName" xml:space="preserve"><value>DLSS 畫格生成模型</value></data>
+  <data name="NvidiaFramePresetExplain" xml:space="preserve"><value>讓使用 DLSS 畫格生成的遊戲改用驅動程式提供的最新模型，而非遊戲內建的模型。需要 RTX 40 或更新的顯示卡，較新的模型可能改變畫面觀感。有反作弊機制的遊戲（例如《決勝時刻》連線）最好不要使用：有玩家回報遭停權，但尚未獲得證實。</value></data>
   <data name="CheckPowerPlan" xml:space="preserve"><value>高效能電源計畫</value></data>
   <data name="CheckPowerPlanExplain" xml:space="preserve"><value>目前啟用的是「高效能」或「終極效能」計畫。TweakHub 預設建議使用「平衡」，因為它無法判斷每一款處理器；這不一定是錯誤。可在「電源計劃」中變更計畫。</value></data>
   <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>虛擬機器平台已開啟</value></data>

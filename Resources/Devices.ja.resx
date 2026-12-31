@@ -58,7 +58,7 @@
   <data name="NvidiaPreRenderedName" xml:space="preserve"><value>レンダリング前最大フレーム数</value></data>
   <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>プロセッサが先に準備するフレームを 1 つだけにし、グラフィックス カードが限界の場合の入力遅延を減らします。DirectX 12 と Vulkan のゲームは自身で決定します。代償: フレームレートが下がるか、不安定になることがあります。</value></data>
   <data name="NvidiaTextureQualityName" xml:space="preserve"><value>テクスチャ フィルタリング - クオリティ</value></data>
-  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>最も高速なテクスチャ フィルタリングを使います。効果は小さく、グラフィックス カードが限界の場合のみ意味があります。代償: 斜めから見たテクスチャがちらついたり、鮮明さが落ちたりすることがあります。</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>ドライバー標準の「クオリティ」はほとんどのゲームに適しています。「ハイパフォーマンス」は最速のフィルタリングを使いますが、効果は小さく、グラフィックカードが限界の場合にしか意味がありません。斜めから見たテクスチャがちらついたり、ぼやけて見えたりすることがあります。</value></data>
   <data name="NvidiaPower0" xml:space="preserve"><value>適応</value></data>
   <data name="NvidiaPower1" xml:space="preserve"><value>パフォーマンス最大化を優先</value></data>
   <data name="NvidiaPower2" xml:space="preserve"><value>ドライバー制御</value></data>
@@ -1273,11 +1273,11 @@ SHA-256: {3}
   <data name="NvidiaGameFiltersName" xml:space="preserve"><value>ゲームフィルターとフォトモード (Ansel)</value></data>
   <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>フォトモードとゲームフィルターを支えるドライバー機能 NVIDIA Ansel をオフにします。代償: オフの間はどちらも使えません。</value></data>
   <data name="NvidiaDlssPresetName" xml:space="preserve"><value>DLSS モデルプリセット</value></data>
-  <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>DLSS 対応ゲームがここで選んだモデルプリセットを使います。ゲームの DLSS バージョンにそのプリセットがない場合は効果がありません。NVIDIA によると、最新モデルは RTX 20 / 30 シリーズでは負荷が大きく、プリセット K が適することがあります。最新のプリセットは NVIDIA App の「推奨」と同じように動作します。品質とバランスでは K、パフォーマンスでは M、ウルトラパフォーマンスでは L です。</value></data>
+  <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>DLSS 対応ゲームがここで選んだモデルプリセットを使います。ゲームの DLSS バージョンにそのプリセットがない場合は効果がありません。NVIDIA によると、最新モデルは RTX 20 / 30 シリーズでは負荷が大きく、プリセット K が適することがあります。最新のプリセットは NVIDIA App の「推奨」と同じように動作します。品質とバランスでは K、パフォーマンスでは M、ウルトラパフォーマンスでは L です。アンチチート搭載ゲーム（Call of Duty のオンラインなど）では使わないのが無難です。BAN されたという報告がありますが、立証はされていません。</value></data>
   <data name="NvidiaDlssModeName" xml:space="preserve"><value>DLSS Super Resolution のモード</value></data>
-  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>ゲームが許可する場合、ゲーム内の設定ではなくここで選んだ品質レベルで DLSS を描画します。品質はパフォーマンスより鮮明ですが、フレーム数は少なくなります。</value></data>
+  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>ゲームが許可する場合、ゲーム内の設定ではなくここで選んだ品質レベルで DLSS を描画します。品質はパフォーマンスより鮮明ですが、フレーム数は少なくなります。アンチチート搭載ゲーム（Call of Duty のオンラインなど）では使わないのが無難です。BAN されたという報告がありますが、立証はされていません。</value></data>
   <data name="NvidiaRayPresetName" xml:space="preserve"><value>DLSS Ray Reconstruction のプリセット</value></data>
-  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>DLSS Ray Reconstruction を使うゲームで、ドライバーが提供する最新モデルを使います。新しいモデルはフレーム数が下がったり、見え方が変わったりすることがあります。</value></data>
+  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>DLSS Ray Reconstruction を使うゲームで、ドライバーが提供する最新モデルを使います。新しいモデルはフレーム数が下がったり、見え方が変わったりすることがあります。アンチチート搭載ゲーム（Call of Duty のオンラインなど）では使わないのが無難です。BAN されたという報告がありますが、立証はされていません。</value></data>
   <data name="NvidiaFrameLimitName" xml:space="preserve"><value>最大フレームレート</value></data>
   <data name="NvidiaFrameLimitExplain" xml:space="preserve"><value>全ゲームを画面のリフレッシュレートよりわずかに低く制限し、G-SYNC を維持して発熱と騒音を抑えます。上限は超えられないため、G-SYNC がない場合は高いフレームレートのほうが反応は速くなります。</value></data>
   <data name="NvidiaVsyncName" xml:space="preserve"><value>垂直同期</value></data>
@@ -1294,6 +1294,12 @@ SHA-256: {3}
   <data name="NvidiaDlssMode2" xml:space="preserve"><value>品質</value></data>
   <data name="NvidiaDlssMode5" xml:space="preserve"><value>ウルトラ パフォーマンス</value></data>
   <data name="NvidiaDlssMode6" xml:space="preserve"><value>カスタム</value></data>
+  <data name="NvidiaGsyncName" xml:space="preserve"><value>G-SYNC（可変リフレッシュレート）</value></data>
+  <data name="NvidiaGsyncExplain" xml:space="preserve"><value>画面がゲームのフレームレートに追従し、ティアリングがなくなります。ドライバー標準の「全画面表示」は全画面のゲームが対象です。ウィンドウ表示も含めるとウィンドウ内のゲームにも効きますが、一部のアプリがちらつくことがあります。G-SYNC または G-SYNC Compatible 対応の画面が必要で、画面本体のメニューでも G-SYNC か FreeSync を有効にしてください。</value></data>
+  <data name="NvidiaGsyncFullscreen" xml:space="preserve"><value>全画面表示</value></data>
+  <data name="NvidiaGsyncWindowed" xml:space="preserve"><value>全画面表示とウィンドウ表示</value></data>
+  <data name="NvidiaFramePresetName" xml:space="preserve"><value>DLSS Frame Generation のモデル</value></data>
+  <data name="NvidiaFramePresetExplain" xml:space="preserve"><value>DLSS Frame Generation 対応ゲームで、ゲーム付属のモデルの代わりにドライバーの最新モデルを使います。RTX 40 以降が必要で、新しいモデルは画質の見え方が変わることがあります。アンチチート搭載ゲーム（Call of Duty のオンラインなど）では使わないのが無難です。BAN されたという報告がありますが、立証はされていません。</value></data>
   <data name="CheckPowerPlan" xml:space="preserve"><value>高パフォーマンスの電源プラン</value></data>
   <data name="CheckPowerPlanExplain" xml:space="preserve"><value>「高パフォーマンス」または「究極のパフォーマンス」のプランが有効です。TweakHub はすべてのプロセッサを判断できないため、標準では「バランス」を推奨します。必ずしも誤りではありません。プランは「電源プラン」で変更できます。</value></data>
   <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>仮想マシン プラットフォームが有効</value></data>

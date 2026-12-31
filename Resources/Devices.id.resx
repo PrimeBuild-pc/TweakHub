@@ -58,7 +58,7 @@
   <data name="NvidiaPreRenderedName" xml:space="preserve"><value>Jumlah maksimum frame pra-render</value></data>
   <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>Prosesor hanya menyiapkan satu frame di muka, sehingga jeda input berkurang saat kartu grafis menjadi batasnya. Game DirectX 12 dan Vulkan menentukan sendiri. Biaya: frame rate bisa turun atau kurang stabil.</value></data>
   <data name="NvidiaTextureQualityName" xml:space="preserve"><value>Kualitas pemfilteran tekstur</value></data>
-  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>Memakai pemfilteran tekstur tercepat. Peningkatannya kecil dan hanya berarti saat kartu grafis menjadi batasnya. Biaya: tekstur yang dilihat menyudut dapat berkedip atau kurang tajam.</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>Kualitas, nilai bawaan driver, cocok untuk sebagian besar gim. Kinerja tinggi memakai pemfilteran tercepat: keuntungannya kecil dan hanya berarti jika kartu grafis menjadi batasnya, dan tekstur yang dilihat menyudut bisa berkedip atau tampak kurang tajam.</value></data>
   <data name="NvidiaPower0" xml:space="preserve"><value>Adaptif</value></data>
   <data name="NvidiaPower1" xml:space="preserve"><value>Utamakan performa maksimum</value></data>
   <data name="NvidiaPower2" xml:space="preserve"><value>Dikendalikan driver</value></data>
@@ -1275,11 +1275,11 @@ Penghapusan tidak dapat diurungkan dari TweakHub. Perangkat yang dihapus hanya k
   <data name="NvidiaGameFiltersName" xml:space="preserve"><value>Filter game dan mode foto (Ansel)</value></data>
   <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>Mematikan NVIDIA Ansel, fitur driver di balik mode foto dan filter game. Biaya: keduanya tidak berfungsi selama dimatikan.</value></data>
   <data name="NvidiaDlssPresetName" xml:space="preserve"><value>Preset model DLSS</value></data>
-  <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>Membuat game yang memakai DLSS menggunakan preset model pilihan di sini. Tidak berpengaruh jika versi DLSS game tidak memilikinya. NVIDIA mencatat model terbaru lebih berat pada kartu RTX 20 dan 30, yang mungkin lebih cocok dengan preset K. Preset terbaru bekerja seperti "Recommended" di NVIDIA App: K pada Quality dan Balanced, M pada Performance, L pada Ultra Performance.</value></data>
+  <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>Membuat game yang memakai DLSS menggunakan preset model pilihan di sini. Tidak berpengaruh jika versi DLSS game tidak memilikinya. NVIDIA mencatat model terbaru lebih berat pada kartu RTX 20 dan 30, yang mungkin lebih cocok dengan preset K. Preset terbaru bekerja seperti "Recommended" di NVIDIA App: K pada Quality dan Balanced, M pada Performance, L pada Ultra Performance. Untuk gim dengan anti-cheat (misalnya Call of Duty online) sebaiknya jangan dipakai: beberapa pemain melaporkan kena ban, meski hal ini belum terbukti.</value></data>
   <data name="NvidiaDlssModeName" xml:space="preserve"><value>Mode DLSS Super Resolution</value></data>
-  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>Membuat game DLSS dirender pada tingkat kualitas yang dipilih di sini, bukan yang diatur di game, jika game mengizinkan. Kualitas lebih tajam daripada Performa tetapi menghasilkan lebih sedikit frame.</value></data>
+  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>Membuat game DLSS dirender pada tingkat kualitas yang dipilih di sini, bukan yang diatur di game, jika game mengizinkan. Kualitas lebih tajam daripada Performa tetapi menghasilkan lebih sedikit frame. Untuk gim dengan anti-cheat (misalnya Call of Duty online) sebaiknya jangan dipakai: beberapa pemain melaporkan kena ban, meski hal ini belum terbukti.</value></data>
   <data name="NvidiaRayPresetName" xml:space="preserve"><value>Preset DLSS Ray Reconstruction</value></data>
-  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>Game dengan DLSS Ray Reconstruction memakai model terbaru yang ditawarkan driver. Model yang lebih baru bisa mengurangi frame atau mengubah tampilan gambar.</value></data>
+  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>Game dengan DLSS Ray Reconstruction memakai model terbaru yang ditawarkan driver. Model yang lebih baru bisa mengurangi frame atau mengubah tampilan gambar. Untuk gim dengan anti-cheat (misalnya Call of Duty online) sebaiknya jangan dipakai: beberapa pemain melaporkan kena ban, meski hal ini belum terbukti.</value></data>
   <data name="NvidiaFrameLimitName" xml:space="preserve"><value>Laju frame maksimum</value></data>
   <data name="NvidiaFrameLimitExplain" xml:space="preserve"><value>Membatasi setiap game sedikit di bawah refresh rate layar agar G-SYNC tetap aktif serta panas dan bising berkurang. Biaya: tidak ada game yang melewati batas; tanpa G-SYNC, frame lebih tinggi akan merespons lebih cepat.</value></data>
   <data name="NvidiaVsyncName" xml:space="preserve"><value>Sinkronisasi vertikal</value></data>
@@ -1296,6 +1296,12 @@ Penghapusan tidak dapat diurungkan dari TweakHub. Perangkat yang dihapus hanya k
   <data name="NvidiaDlssMode2" xml:space="preserve"><value>Kualitas</value></data>
   <data name="NvidiaDlssMode5" xml:space="preserve"><value>Performa ultra</value></data>
   <data name="NvidiaDlssMode6" xml:space="preserve"><value>Kustom</value></data>
+  <data name="NvidiaGsyncName" xml:space="preserve"><value>G-SYNC (refresh rate variabel)</value></data>
+  <data name="NvidiaGsyncExplain" xml:space="preserve"><value>Layar mengikuti frame rate gim sehingga gambar tidak sobek. Layar penuh, nilai bawaan driver, berlaku untuk gim layar penuh; mode jendela menambahkan gim dalam jendela, tetapi beberapa program bisa berkedip. Perlu layar G-SYNC atau G-SYNC Compatible, dengan G-SYNC atau FreeSync juga diaktifkan di menu layar.</value></data>
+  <data name="NvidiaGsyncFullscreen" xml:space="preserve"><value>Layar penuh</value></data>
+  <data name="NvidiaGsyncWindowed" xml:space="preserve"><value>Layar penuh dan jendela</value></data>
+  <data name="NvidiaFramePresetName" xml:space="preserve"><value>Model DLSS Frame Generation</value></data>
+  <data name="NvidiaFramePresetExplain" xml:space="preserve"><value>Gim yang memakai DLSS Frame Generation menjalankan model terbaru dari driver, bukan model bawaannya. Perlu kartu RTX 40 atau lebih baru, dan model yang lebih baru bisa mengubah tampilan gambar. Untuk gim dengan anti-cheat (misalnya Call of Duty online) sebaiknya jangan dipakai: beberapa pemain melaporkan kena ban, meski hal ini belum terbukti.</value></data>
   <data name="CheckPowerPlan" xml:space="preserve"><value>Paket daya Performa tinggi</value></data>
   <data name="CheckPowerPlanExplain" xml:space="preserve"><value>Paket Performa tinggi atau Performa maksimal sedang aktif. TweakHub secara bawaan menyarankan Seimbang karena tidak dapat menilai setiap prosesor; ini belum tentu salah. Paket dapat diganti di “Rencana daya”.</value></data>
   <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>Platform Mesin Virtual aktif</value></data>

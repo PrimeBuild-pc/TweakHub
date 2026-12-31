@@ -58,7 +58,7 @@
   <data name="NvidiaPreRenderedName" xml:space="preserve"><value>최대 사전 렌더링 프레임 수</value></data>
   <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>프로세서가 한 프레임만 미리 준비하여, 그래픽 카드가 한계일 때 입력 지연을 줄입니다. DirectX 12 및 Vulkan 게임은 스스로 결정합니다. 대가: 프레임 속도가 낮아지거나 덜 고르게 될 수 있습니다.</value></data>
   <data name="NvidiaTextureQualityName" xml:space="preserve"><value>텍스처 필터링 - 품질</value></data>
-  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>가장 빠른 텍스처 필터링을 사용합니다. 이득은 작으며 그래픽 카드가 한계일 때만 의미가 있습니다. 대가: 비스듬히 본 텍스처가 반짝이거나 덜 선명해 보일 수 있습니다.</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>드라이버 기본값인 '품질'은 대부분의 게임에 적합합니다. '고성능'은 가장 빠른 필터링을 사용합니다. 이득은 작고 그래픽 카드가 한계일 때만 의미가 있으며, 비스듬히 보이는 텍스처가 깜빡이거나 덜 선명해 보일 수 있습니다.</value></data>
   <data name="NvidiaPower0" xml:space="preserve"><value>적응</value></data>
   <data name="NvidiaPower1" xml:space="preserve"><value>최대 성능 선호</value></data>
   <data name="NvidiaPower2" xml:space="preserve"><value>드라이버 제어</value></data>
@@ -1275,11 +1275,11 @@ SHA-256: {3}
   <data name="NvidiaGameFiltersName" xml:space="preserve"><value>게임 필터 및 사진 모드(Ansel)</value></data>
   <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>사진 모드와 게임 필터에 쓰이는 드라이버 기능 NVIDIA Ansel을 끕니다. 단점: 꺼져 있는 동안 둘 다 작동하지 않습니다.</value></data>
   <data name="NvidiaDlssPresetName" xml:space="preserve"><value>DLSS 모델 프리셋</value></data>
-  <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>DLSS를 사용하는 게임이 여기서 고른 모델 프리셋을 사용합니다. 게임의 DLSS 버전에 해당 프리셋이 없으면 효과가 없습니다. NVIDIA는 최신 모델이 RTX 20 및 30 카드에서 성능 부담이 더 크며 이 경우 프리셋 K가 나을 수 있다고 안내합니다. 최신 프리셋은 NVIDIA App의 "권장"처럼 작동합니다. 품질과 균형에서는 K, 성능에서는 M, 울트라 성능에서는 L입니다.</value></data>
+  <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>DLSS를 사용하는 게임이 여기서 고른 모델 프리셋을 사용합니다. 게임의 DLSS 버전에 해당 프리셋이 없으면 효과가 없습니다. NVIDIA는 최신 모델이 RTX 20 및 30 카드에서 성능 부담이 더 크며 이 경우 프리셋 K가 나을 수 있다고 안내합니다. 최신 프리셋은 NVIDIA App의 "권장"처럼 작동합니다. 품질과 균형에서는 K, 성능에서는 M, 울트라 성능에서는 L입니다. 안티 치트가 있는 게임(예: Call of Duty 온라인)에서는 사용하지 않는 것이 좋습니다. 차단되었다는 일부 보고가 있지만 입증되지는 않았습니다.</value></data>
   <data name="NvidiaDlssModeName" xml:space="preserve"><value>DLSS Super Resolution 모드</value></data>
-  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>게임이 허용하면 게임 설정 대신 여기서 고른 품질 수준으로 DLSS를 렌더링합니다. 품질은 성능보다 선명하지만 프레임이 적습니다.</value></data>
+  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>게임이 허용하면 게임 설정 대신 여기서 고른 품질 수준으로 DLSS를 렌더링합니다. 품질은 성능보다 선명하지만 프레임이 적습니다. 안티 치트가 있는 게임(예: Call of Duty 온라인)에서는 사용하지 않는 것이 좋습니다. 차단되었다는 일부 보고가 있지만 입증되지는 않았습니다.</value></data>
   <data name="NvidiaRayPresetName" xml:space="preserve"><value>DLSS Ray Reconstruction 프리셋</value></data>
-  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>DLSS Ray Reconstruction을 쓰는 게임이 드라이버의 최신 모델을 사용합니다. 새 모델은 프레임이 줄거나 화면이 달라 보일 수 있습니다.</value></data>
+  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>DLSS Ray Reconstruction을 쓰는 게임이 드라이버의 최신 모델을 사용합니다. 새 모델은 프레임이 줄거나 화면이 달라 보일 수 있습니다. 안티 치트가 있는 게임(예: Call of Duty 온라인)에서는 사용하지 않는 것이 좋습니다. 차단되었다는 일부 보고가 있지만 입증되지는 않았습니다.</value></data>
   <data name="NvidiaFrameLimitName" xml:space="preserve"><value>최대 프레임 속도</value></data>
   <data name="NvidiaFrameLimitExplain" xml:space="preserve"><value>모든 게임을 화면 주사율 바로 아래로 제한해 G-SYNC를 유지하고 발열과 소음을 줄입니다. 대신 제한을 넘지 못하며, G-SYNC가 없으면 더 높은 프레임이 더 빨리 반응합니다.</value></data>
   <data name="NvidiaVsyncName" xml:space="preserve"><value>수직 동기</value></data>
@@ -1296,6 +1296,12 @@ SHA-256: {3}
   <data name="NvidiaDlssMode2" xml:space="preserve"><value>품질</value></data>
   <data name="NvidiaDlssMode5" xml:space="preserve"><value>울트라 성능</value></data>
   <data name="NvidiaDlssMode6" xml:space="preserve"><value>사용자 지정</value></data>
+  <data name="NvidiaGsyncName" xml:space="preserve"><value>G-SYNC(가변 주사율)</value></data>
+  <data name="NvidiaGsyncExplain" xml:space="preserve"><value>화면이 게임의 프레임 속도를 따라가 화면 찢김이 없어집니다. 드라이버 기본값인 '전체 화면'은 전체 화면 게임에 적용되고, 창 모드를 더하면 창에서 실행하는 게임에도 적용되지만 일부 프로그램이 깜빡일 수 있습니다. G-SYNC 또는 G-SYNC Compatible 화면이 필요하며, 화면 자체 메뉴에서도 G-SYNC나 FreeSync를 켜야 합니다.</value></data>
+  <data name="NvidiaGsyncFullscreen" xml:space="preserve"><value>전체 화면</value></data>
+  <data name="NvidiaGsyncWindowed" xml:space="preserve"><value>전체 화면 및 창 모드</value></data>
+  <data name="NvidiaFramePresetName" xml:space="preserve"><value>DLSS Frame Generation 모델</value></data>
+  <data name="NvidiaFramePresetExplain" xml:space="preserve"><value>DLSS Frame Generation을 쓰는 게임이 자체 모델 대신 드라이버의 최신 모델을 사용합니다. RTX 40 이상 카드가 필요하며, 새 모델은 화면 모습을 바꿀 수 있습니다. 안티 치트가 있는 게임(예: Call of Duty 온라인)에서는 사용하지 않는 것이 좋습니다. 차단되었다는 일부 보고가 있지만 입증되지는 않았습니다.</value></data>
   <data name="CheckPowerPlan" xml:space="preserve"><value>고성능 전원 관리 옵션</value></data>
   <data name="CheckPowerPlanExplain" xml:space="preserve"><value>고성능 또는 최고의 성능 전원 관리 옵션이 사용 중입니다. TweakHub는 모든 프로세서를 판단할 수 없어 기본적으로 균형 조정을 권장합니다. 반드시 잘못된 것은 아닙니다. “전원 관리 옵션”에서 변경할 수 있습니다.</value></data>
   <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>가상 머신 플랫폼 켜짐</value></data>

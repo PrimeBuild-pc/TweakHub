@@ -58,7 +58,7 @@
   <data name="NvidiaPreRenderedName" xml:space="preserve"><value>بیشینه فریم‌های ازپیش‌رندرشده</value></data>
   <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>پردازنده فقط یک فریم جلوتر آماده می‌کند تا وقتی کارت گرافیک محدودکننده است تأخیر ورودی کمتر شود. بازی‌های DirectX 12 و Vulkan خودشان تصمیم می‌گیرند. هزینه: ممکن است نرخ فریم کاهش یابد یا نامنظم‌تر شود.</value></data>
   <data name="NvidiaTextureQualityName" xml:space="preserve"><value>کیفیت فیلتر بافت</value></data>
-  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>سریع‌ترین فیلتر بافت را به کار می‌برد. سود اندک است و فقط وقتی کارت گرافیک محدودکننده باشد اهمیت دارد. هزینه: بافت‌هایی که از زاویه دیده می‌شوند ممکن است سوسو بزنند یا کمتر واضح باشند.</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>«کیفیت»، مقدار خود درایور، برای بیشتر بازی‌ها مناسب است. «کارایی بالا» سریع‌ترین پالایش را به کار می‌برد: سود آن کم است و فقط وقتی اهمیت دارد که کارت گرافیک عامل محدودکننده باشد، و بافت‌هایی که از زاویه دیده می‌شوند ممکن است سوسو بزنند یا کمتر واضح باشند.</value></data>
   <data name="NvidiaPower0" xml:space="preserve"><value>تطبیقی</value></data>
   <data name="NvidiaPower1" xml:space="preserve"><value>ترجیح بیشینه کارایی</value></data>
   <data name="NvidiaPower2" xml:space="preserve"><value>تحت کنترل درایور</value></data>
@@ -1275,11 +1275,11 @@ SHA-256: ‏{3}
   <data name="NvidiaGameFiltersName" xml:space="preserve"><value>فیلترهای بازی و حالت عکاسی (Ansel)</value></data>
   <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>NVIDIA Ansel را خاموش می‌کند؛ قابلیتی از راه‌انداز که حالت عکاسی و فیلترهای بازی به آن متکی‌اند. هزینه: تا وقتی خاموش است هیچ‌کدام کار نمی‌کنند.</value></data>
   <data name="NvidiaDlssPresetName" xml:space="preserve"><value>پیش‌تنظیم مدل DLSS</value></data>
-  <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>بازی‌هایی که از DLSS استفاده می‌کنند با پیش‌تنظیم انتخاب‌شده در اینجا اجرا می‌شوند. اگر نسخهٔ DLSS بازی آن را نداشته باشد اثری ندارد. به گفتهٔ NVIDIA مدل‌های تازه‌تر روی کارت‌های RTX 20 و 30 سنگین‌ترند و پیش‌تنظیم K ممکن است مناسب‌تر باشد. جدیدترین پیش‌تنظیم مانند گزینه "Recommended" در NVIDIA App عمل می‌کند: ‏K در حالت کیفیت و متعادل، M در حالت کارایی و L در حالت کارایی فوق‌العاده.</value></data>
+  <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>بازی‌هایی که از DLSS استفاده می‌کنند با پیش‌تنظیم انتخاب‌شده در اینجا اجرا می‌شوند. اگر نسخهٔ DLSS بازی آن را نداشته باشد اثری ندارد. به گفتهٔ NVIDIA مدل‌های تازه‌تر روی کارت‌های RTX 20 و 30 سنگین‌ترند و پیش‌تنظیم K ممکن است مناسب‌تر باشد. جدیدترین پیش‌تنظیم مانند گزینه "Recommended" در NVIDIA App عمل می‌کند: ‏K در حالت کیفیت و متعادل، M در حالت کارایی و L در حالت کارایی فوق‌العاده. در بازی‌های دارای ضدتقلب (مثلاً Call of Duty آنلاین) بهتر است استفاده نشود: برخی بازیکنان از مسدود شدن خبر داده‌اند، هرچند ثابت نشده است.</value></data>
   <data name="NvidiaDlssModeName" xml:space="preserve"><value>حالت DLSS Super Resolution</value></data>
-  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>بازی‌های DLSS را اگر بازی اجازه دهد، با سطح کیفیت انتخابی اینجا به‌جای تنظیم داخل بازی رندر می‌کند. «کیفیت» از «کارایی» واضح‌تر است اما فریم کمتری می‌دهد.</value></data>
+  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>بازی‌های DLSS را اگر بازی اجازه دهد، با سطح کیفیت انتخابی اینجا به‌جای تنظیم داخل بازی رندر می‌کند. «کیفیت» از «کارایی» واضح‌تر است اما فریم کمتری می‌دهد. در بازی‌های دارای ضدتقلب (مثلاً Call of Duty آنلاین) بهتر است استفاده نشود: برخی بازیکنان از مسدود شدن خبر داده‌اند، هرچند ثابت نشده است.</value></data>
   <data name="NvidiaRayPresetName" xml:space="preserve"><value>پیش‌تنظیم DLSS Ray Reconstruction</value></data>
-  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>بازی‌های دارای DLSS Ray Reconstruction از تازه‌ترین مدل موجود در درایور استفاده می‌کنند. مدل جدیدتر ممکن است کمی فریم بکاهد یا ظاهر تصویر را تغییر دهد.</value></data>
+  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>بازی‌های دارای DLSS Ray Reconstruction از تازه‌ترین مدل موجود در درایور استفاده می‌کنند. مدل جدیدتر ممکن است کمی فریم بکاهد یا ظاهر تصویر را تغییر دهد. در بازی‌های دارای ضدتقلب (مثلاً Call of Duty آنلاین) بهتر است استفاده نشود: برخی بازیکنان از مسدود شدن خبر داده‌اند، هرچند ثابت نشده است.</value></data>
   <data name="NvidiaFrameLimitName" xml:space="preserve"><value>بیشینهٔ نرخ فریم</value></data>
   <data name="NvidiaFrameLimitExplain" xml:space="preserve"><value>هر بازی را کمی زیر نرخ نوسازی صفحه محدود می‌کند تا G-SYNC فعال بماند و گرما و صدا کم شود. هزینه: هیچ بازی از حد بالاتر نمی‌رود، و بدون G-SYNC فریم بیشتر سریع‌تر پاسخ می‌دهد.</value></data>
   <data name="NvidiaVsyncName" xml:space="preserve"><value>همگام‌سازی عمودی</value></data>
@@ -1296,6 +1296,12 @@ SHA-256: ‏{3}
   <data name="NvidiaDlssMode2" xml:space="preserve"><value>کیفیت</value></data>
   <data name="NvidiaDlssMode5" xml:space="preserve"><value>کارایی فوق‌العاده</value></data>
   <data name="NvidiaDlssMode6" xml:space="preserve"><value>سفارشی</value></data>
+  <data name="NvidiaGsyncName" xml:space="preserve"><value>G-SYNC (نرخ نوسازی متغیر)</value></data>
+  <data name="NvidiaGsyncExplain" xml:space="preserve"><value>نمایشگر از نرخ فریم بازی پیروی می‌کند و پارگی تصویر از بین می‌رود. «تمام‌صفحه»، مقدار خود درایور، برای بازی‌های تمام‌صفحه است؛ حالت پنجره‌ای بازی‌های درون پنجره را هم اضافه می‌کند، اما ممکن است برخی برنامه‌ها سوسو بزنند. نمایشگر G-SYNC یا G-SYNC Compatible لازم است و G-SYNC یا FreeSync باید در منوی خود نمایشگر هم روشن باشد.</value></data>
+  <data name="NvidiaGsyncFullscreen" xml:space="preserve"><value>تمام‌صفحه</value></data>
+  <data name="NvidiaGsyncWindowed" xml:space="preserve"><value>تمام‌صفحه و پنجره‌ای</value></data>
+  <data name="NvidiaFramePresetName" xml:space="preserve"><value>مدل DLSS Frame Generation</value></data>
+  <data name="NvidiaFramePresetExplain" xml:space="preserve"><value>بازی‌های دارای DLSS Frame Generation به جای مدل خودشان جدیدترین مدل درایور را اجرا می‌کنند. کارت RTX 40 یا جدیدتر لازم است و مدل تازه‌تر می‌تواند ظاهر تصویر را تغییر دهد. در بازی‌های دارای ضدتقلب (مثلاً Call of Duty آنلاین) بهتر است استفاده نشود: برخی بازیکنان از مسدود شدن خبر داده‌اند، هرچند ثابت نشده است.</value></data>
   <data name="CheckPowerPlan" xml:space="preserve"><value>طرح انرژی کارایی بالا</value></data>
   <data name="CheckPowerPlanExplain" xml:space="preserve"><value>طرح «کارایی بالا» یا «کارایی نهایی» فعال است. TweakHub به‌طور پیش‌فرض طرح «متعادل» را پیشنهاد می‌کند، چون نمی‌تواند هر پردازنده‌ای را ارزیابی کند؛ این لزوماً اشتباه نیست. می‌توانید طرح را در «طرح مصرف برق» تغییر دهید.</value></data>
   <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>Virtual Machine Platform روشن است</value></data>

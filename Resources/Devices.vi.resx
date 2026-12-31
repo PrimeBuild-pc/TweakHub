@@ -58,7 +58,7 @@
   <data name="NvidiaPreRenderedName" xml:space="preserve"><value>Số khung hình kết xuất trước tối đa</value></data>
   <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>Bộ xử lý chỉ chuẩn bị trước một khung hình, giảm độ trễ điều khiển khi card đồ họa là giới hạn. Trò chơi DirectX 12 và Vulkan tự quyết định. Đổi lại: tốc độ khung hình có thể giảm hoặc kém đều hơn.</value></data>
   <data name="NvidiaTextureQualityName" xml:space="preserve"><value>Chất lượng lọc kết cấu</value></data>
-  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>Dùng kiểu lọc kết cấu nhanh nhất. Lợi ích nhỏ và chỉ đáng kể khi card đồ họa là giới hạn. Đổi lại: kết cấu nhìn nghiêng có thể nhấp nháy hoặc kém sắc nét.</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>Chất lượng, giá trị mặc định của trình điều khiển, phù hợp với hầu hết trò chơi. Hiệu năng cao dùng kiểu lọc nhanh nhất: mức tăng nhỏ và chỉ đáng kể khi card đồ họa là giới hạn, còn họa tiết nhìn nghiêng có thể nhấp nháy hoặc kém sắc nét.</value></data>
   <data name="NvidiaPower0" xml:space="preserve"><value>Thích ứng</value></data>
   <data name="NvidiaPower1" xml:space="preserve"><value>Ưu tiên hiệu năng tối đa</value></data>
   <data name="NvidiaPower2" xml:space="preserve"><value>Do trình điều khiển kiểm soát</value></data>
@@ -1275,11 +1275,11 @@ Không hoàn tác việc xóa được từ TweakHub. Thiết bị đã xóa ch�
   <data name="NvidiaGameFiltersName" xml:space="preserve"><value>Bộ lọc game và chế độ ảnh (Ansel)</value></data>
   <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>Tắt NVIDIA Ansel, tính năng của trình điều khiển đứng sau chế độ ảnh và bộ lọc game. Đổi lại: cả hai không hoạt động khi đã tắt.</value></data>
   <data name="NvidiaDlssPresetName" xml:space="preserve"><value>Cấu hình mô hình DLSS</value></data>
-  <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>Khiến game dùng DLSS chạy cấu hình mô hình chọn tại đây. Không có tác dụng nếu phiên bản DLSS của game không có cấu hình đó. NVIDIA lưu ý các mô hình mới nhất tốn hiệu năng hơn trên card RTX 20 và 30, các card này có thể hợp với cấu hình K. Preset mới nhất hoạt động như "Recommended" trong NVIDIA App: K ở chế độ Chất lượng và Cân bằng, M ở chế độ Hiệu năng, L ở chế độ Siêu hiệu năng.</value></data>
+  <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>Khiến game dùng DLSS chạy cấu hình mô hình chọn tại đây. Không có tác dụng nếu phiên bản DLSS của game không có cấu hình đó. NVIDIA lưu ý các mô hình mới nhất tốn hiệu năng hơn trên card RTX 20 và 30, các card này có thể hợp với cấu hình K. Preset mới nhất hoạt động như "Recommended" trong NVIDIA App: K ở chế độ Chất lượng và Cân bằng, M ở chế độ Hiệu năng, L ở chế độ Siêu hiệu năng. Với trò chơi có chống gian lận (ví dụ Call of Duty trực tuyến) thì không nên dùng: một số người chơi cho biết bị cấm tài khoản, tuy điều này chưa được chứng minh.</value></data>
   <data name="NvidiaDlssModeName" xml:space="preserve"><value>Chế độ DLSS Super Resolution</value></data>
-  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>Cho game DLSS dựng hình ở mức chất lượng chọn tại đây thay vì mức đặt trong game, nếu game cho phép. Chất lượng sắc nét hơn Hiệu năng nhưng cho ít khung hình hơn.</value></data>
+  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>Cho game DLSS dựng hình ở mức chất lượng chọn tại đây thay vì mức đặt trong game, nếu game cho phép. Chất lượng sắc nét hơn Hiệu năng nhưng cho ít khung hình hơn. Với trò chơi có chống gian lận (ví dụ Call of Duty trực tuyến) thì không nên dùng: một số người chơi cho biết bị cấm tài khoản, tuy điều này chưa được chứng minh.</value></data>
   <data name="NvidiaRayPresetName" xml:space="preserve"><value>Cấu hình DLSS Ray Reconstruction</value></data>
-  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>Game dùng DLSS Ray Reconstruction sẽ chạy mô hình mới nhất mà trình điều khiển cung cấp. Mô hình mới hơn có thể làm giảm khung hình hoặc đổi cách hiển thị.</value></data>
+  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>Game dùng DLSS Ray Reconstruction sẽ chạy mô hình mới nhất mà trình điều khiển cung cấp. Mô hình mới hơn có thể làm giảm khung hình hoặc đổi cách hiển thị. Với trò chơi có chống gian lận (ví dụ Call of Duty trực tuyến) thì không nên dùng: một số người chơi cho biết bị cấm tài khoản, tuy điều này chưa được chứng minh.</value></data>
   <data name="NvidiaFrameLimitName" xml:space="preserve"><value>Tốc độ khung hình tối đa</value></data>
   <data name="NvidiaFrameLimitExplain" xml:space="preserve"><value>Giới hạn mọi game ngay dưới tần số quét màn hình để G-SYNC luôn hoạt động, bớt nóng và ồn. Đổi lại: không game nào vượt giới hạn, trong khi không có G-SYNC thì nhiều khung hình hơn sẽ phản hồi nhanh hơn.</value></data>
   <data name="NvidiaVsyncName" xml:space="preserve"><value>Đồng bộ dọc</value></data>
@@ -1296,6 +1296,12 @@ Không hoàn tác việc xóa được từ TweakHub. Thiết bị đã xóa ch�
   <data name="NvidiaDlssMode2" xml:space="preserve"><value>Chất lượng</value></data>
   <data name="NvidiaDlssMode5" xml:space="preserve"><value>Siêu hiệu năng</value></data>
   <data name="NvidiaDlssMode6" xml:space="preserve"><value>Tùy chỉnh</value></data>
+  <data name="NvidiaGsyncName" xml:space="preserve"><value>G-SYNC (tần số quét biến thiên)</value></data>
+  <data name="NvidiaGsyncExplain" xml:space="preserve"><value>Màn hình bám theo tốc độ khung hình của trò chơi nên không bị xé hình. Toàn màn hình, giá trị mặc định của trình điều khiển, áp dụng cho trò chơi toàn màn hình; chế độ cửa sổ thêm cả trò chơi trong cửa sổ, nhưng một số chương trình có thể nhấp nháy. Cần màn hình G-SYNC hoặc G-SYNC Compatible, và G-SYNC hoặc FreeSync cũng phải được bật trong menu của màn hình.</value></data>
+  <data name="NvidiaGsyncFullscreen" xml:space="preserve"><value>Toàn màn hình</value></data>
+  <data name="NvidiaGsyncWindowed" xml:space="preserve"><value>Toàn màn hình và cửa sổ</value></data>
+  <data name="NvidiaFramePresetName" xml:space="preserve"><value>Mô hình DLSS Frame Generation</value></data>
+  <data name="NvidiaFramePresetExplain" xml:space="preserve"><value>Trò chơi dùng DLSS Frame Generation chạy mô hình mới nhất của trình điều khiển thay cho mô hình đi kèm. Cần card RTX 40 trở lên, và mô hình mới hơn có thể làm hình ảnh khác đi. Với trò chơi có chống gian lận (ví dụ Call of Duty trực tuyến) thì không nên dùng: một số người chơi cho biết bị cấm tài khoản, tuy điều này chưa được chứng minh.</value></data>
   <data name="CheckPowerPlan" xml:space="preserve"><value>Chế độ nguồn hiệu năng cao</value></data>
   <data name="CheckPowerPlanExplain" xml:space="preserve"><value>Đang dùng chế độ Hiệu năng cao hoặc Hiệu năng tối đa. TweakHub mặc định khuyên dùng Cân bằng vì không thể đánh giá mọi bộ xử lý; điều này không hẳn là sai. Bạn có thể đổi chế độ trong “Sơ đồ nguồn”.</value></data>
   <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>Nền tảng Máy ảo đang bật</value></data>

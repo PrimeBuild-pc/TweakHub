@@ -58,7 +58,7 @@
   <data name="NvidiaPreRenderedName" xml:space="preserve"><value>מספר מרבי של פריימים מעובדים מראש</value></data>
   <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>המעבד מכין רק פריים אחד מראש, לפחות השהיית קלט כשכרטיס המסך הוא המגבלה. משחקי DirectX 12 ו-Vulkan מחליטים בעצמם. העלות: קצב הפריימים עלול לרדת או להיות פחות אחיד.</value></data>
   <data name="NvidiaTextureQualityName" xml:space="preserve"><value>איכות סינון מרקמים</value></data>
-  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>משתמש בסינון המרקמים המהיר ביותר. השיפור קטן ונחשב רק כשכרטיס המסך הוא המגבלה. העלות: מרקמים הנראים בזווית עלולים להבהב או להיראות פחות חדים.</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>״איכות״, הערך של מנהל ההתקן עצמו, מתאים לרוב המשחקים. ״ביצועים גבוהים״ משתמש בסינון המהיר ביותר: הרווח קטן ומשנה רק כשכרטיס המסך הוא המגבלה, ומרקמים הנראים בזווית עלולים להבהב או להיראות פחות חדים.</value></data>
   <data name="NvidiaPower0" xml:space="preserve"><value>מסתגל</value></data>
   <data name="NvidiaPower1" xml:space="preserve"><value>העדפת ביצועים מרביים</value></data>
   <data name="NvidiaPower2" xml:space="preserve"><value>בשליטת מנהל ההתקן</value></data>
@@ -1275,11 +1275,11 @@ SHA-256‏: {3}
   <data name="NvidiaGameFiltersName" xml:space="preserve"><value>מסנני משחק ומצב צילום (Ansel)</value></data>
   <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>מכבה את NVIDIA Ansel, תכונת מנהל ההתקן שעליה מבוססים מצב הצילום ומסנני המשחק. המחיר: כשהיא כבויה, שניהם אינם פועלים.</value></data>
   <data name="NvidiaDlssPresetName" xml:space="preserve"><value>הגדרה קבועה למודל DLSS</value></data>
-  <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>גורם למשחקים המשתמשים ב-DLSS להפעיל את הגדרת המודל שנבחרה כאן. אין השפעה אם גרסת ה-DLSS במשחק אינה כוללת אותה. לפי NVIDIA, המודלים החדשים כבדים יותר בכרטיסי RTX 20 ו-30, ושם ייתכן שהגדרה K עדיפה. ההגדרה המוגדרת מראש העדכנית פועלת כמו "Recommended" ב-NVIDIA App: ‏K במצבי איכות ומאוזן, M במצב ביצועים ו-L במצב ביצועים מרביים.</value></data>
+  <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>גורם למשחקים המשתמשים ב-DLSS להפעיל את הגדרת המודל שנבחרה כאן. אין השפעה אם גרסת ה-DLSS במשחק אינה כוללת אותה. לפי NVIDIA, המודלים החדשים כבדים יותר בכרטיסי RTX 20 ו-30, ושם ייתכן שהגדרה K עדיפה. ההגדרה המוגדרת מראש העדכנית פועלת כמו "Recommended" ב-NVIDIA App: ‏K במצבי איכות ומאוזן, M במצב ביצועים ו-L במצב ביצועים מרביים. במשחקים עם מנגנון נגד רמאות (למשל Call of Duty ברשת) עדיף להימנע: חלק מהשחקנים דיווחו על חסימות, אם כי זה לא הוכח.</value></data>
   <data name="NvidiaDlssModeName" xml:space="preserve"><value>מצב DLSS Super Resolution</value></data>
-  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>גורם למשחקי DLSS להיות מעובדים ברמת האיכות שנבחרה כאן במקום זו שבמשחק, אם המשחק מאפשר. „איכות” חדה יותר מ„ביצועים” אך נותנת פחות פריימים.</value></data>
+  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>גורם למשחקי DLSS להיות מעובדים ברמת האיכות שנבחרה כאן במקום זו שבמשחק, אם המשחק מאפשר. „איכות” חדה יותר מ„ביצועים” אך נותנת פחות פריימים. במשחקים עם מנגנון נגד רמאות (למשל Call of Duty ברשת) עדיף להימנע: חלק מהשחקנים דיווחו על חסימות, אם כי זה לא הוכח.</value></data>
   <data name="NvidiaRayPresetName" xml:space="preserve"><value>הגדרה קבועה של DLSS Ray Reconstruction</value></data>
-  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>משחקים עם DLSS Ray Reconstruction ישתמשו במודל החדש ביותר שמציע מנהל ההתקן. מודל חדש יותר עלול לעלות בפריימים או לשנות את מראה התמונה.</value></data>
+  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>משחקים עם DLSS Ray Reconstruction ישתמשו במודל החדש ביותר שמציע מנהל ההתקן. מודל חדש יותר עלול לעלות בפריימים או לשנות את מראה התמונה. במשחקים עם מנגנון נגד רמאות (למשל Call of Duty ברשת) עדיף להימנע: חלק מהשחקנים דיווחו על חסימות, אם כי זה לא הוכח.</value></data>
   <data name="NvidiaFrameLimitName" xml:space="preserve"><value>קצב פריימים מרבי</value></data>
   <data name="NvidiaFrameLimitExplain" xml:space="preserve"><value>מגביל כל משחק מעט מתחת לקצב הרענון של המסך, כך ש-G-SYNC נשאר פעיל ויש פחות חום ורעש. המחיר: אף משחק לא עובר את המגבלה, ובלי G-SYNC קצב גבוה יותר היה מגיב מהר יותר.</value></data>
   <data name="NvidiaVsyncName" xml:space="preserve"><value>סנכרון אנכי</value></data>
@@ -1296,6 +1296,12 @@ SHA-256‏: {3}
   <data name="NvidiaDlssMode2" xml:space="preserve"><value>איכות</value></data>
   <data name="NvidiaDlssMode5" xml:space="preserve"><value>ביצועים אולטרה</value></data>
   <data name="NvidiaDlssMode6" xml:space="preserve"><value>מותאם אישית</value></data>
+  <data name="NvidiaGsyncName" xml:space="preserve"><value>G-SYNC (קצב רענון משתנה)</value></data>
+  <data name="NvidiaGsyncExplain" xml:space="preserve"><value>המסך עוקב אחר קצב הפריימים של המשחק, כך שאין קריעת תמונה. ״מסך מלא״, הערך של מנהל ההתקן, חל על משחקים במסך מלא; מצב חלונות מוסיף משחקים בחלון, אך חלק מהתוכנות עלולות להבהב. נדרש מסך G-SYNC או G-SYNC Compatible, כאשר G-SYNC או FreeSync מופעל גם בתפריט של המסך עצמו.</value></data>
+  <data name="NvidiaGsyncFullscreen" xml:space="preserve"><value>מסך מלא</value></data>
+  <data name="NvidiaGsyncWindowed" xml:space="preserve"><value>מסך מלא וחלונות</value></data>
+  <data name="NvidiaFramePresetName" xml:space="preserve"><value>מודל DLSS Frame Generation</value></data>
+  <data name="NvidiaFramePresetExplain" xml:space="preserve"><value>משחקים עם DLSS Frame Generation מריצים את המודל העדכני ביותר של מנהל ההתקן במקום המודל שלהם. נדרש כרטיס RTX 40 ומעלה, ומודל חדש יותר עלול לשנות את מראה התמונה. במשחקים עם מנגנון נגד רמאות (למשל Call of Duty ברשת) עדיף להימנע: חלק מהשחקנים דיווחו על חסימות, אם כי זה לא הוכח.</value></data>
   <data name="CheckPowerPlan" xml:space="preserve"><value>תוכנית צריכת חשמל של ביצועים גבוהים</value></data>
   <data name="CheckPowerPlanExplain" xml:space="preserve"><value>תוכנית „ביצועים גבוהים” או „ביצועים אולטימטיביים” פעילה. TweakHub ממליץ כברירת מחדל על „מאוזן”, כי אין לו דרך להעריך כל מעבד; זו לא בהכרח טעות. אפשר להחליף תוכנית תחת „תוכנית חשמל”.</value></data>
   <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>פלטפורמת המחשב הווירטואלי מופעלת</value></data>
