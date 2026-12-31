@@ -554,6 +554,63 @@
   <data name="CheckMpoExplain" xml:space="preserve">
     <value>OverlayTestMode מכבה את MPO. השאירו אותו רק אם הוא מתקן הבהוב ב-GPU שלכם; אחרת MPO מפחית שיהוי במשחקים בחלון.</value>
   </data>
+  <data name="TroubleshootingTitle" xml:space="preserve">
+    <value>פתרון בעיות</value>
+  </data>
+  <data name="TroubleshootingDescription" xml:space="preserve">
+    <value>אלה תיקונים למי שיש לו את הבעיה, לא אופטימיזציות. יש להפעיל תיקון רק כשרואים את התסמין שלו, להפעיל מחדש, ולכבות אם לא עזר: הערך הקודם חוזר.</value>
+  </data>
+  <data name="TroubleshootingMpoName" xml:space="preserve">
+    <value>כיבוי Multiplane Overlay (MPO)</value>
+  </data>
+  <data name="TroubleshootingMpoSymptom" xml:space="preserve">
+    <value>להבהובים, הבזקים שחורים או גמגומים בדפדפנים, בווידאו או במשחקים, לרוב עם כמה מסכים.</value>
+  </data>
+  <data name="TroubleshootingMpoSideEffect" xml:space="preserve">
+    <value>תופעת לוואי: משחקים בחלון ווידאו עלולים להעמיס יותר על ה-GPU ולסבול מהשהיה גבוהה יותר.</value>
+  </data>
+  <data name="TroubleshootingOverlaysName" xml:space="preserve">
+    <value>כיבוי שכבות העל של התצוגה</value>
+  </data>
+  <data name="TroubleshootingOverlaysSymptom" xml:space="preserve">
+    <value>להבהובים או גמגומים שנשארים גם כש-MPO כבוי, בעיקר ב-Windows 11 24H2 ומעלה.</value>
+  </data>
+  <data name="TroubleshootingOverlaysSideEffect" xml:space="preserve">
+    <value>תופעת לוואי: חלק ממשחקי DirectX 12 עלולים להשתבש, ותיקוני MPO וקצב הפריימים של שכבות העל כבר לא משנים. ערך מהקהילה ש-Microsoft לא מתעדת.</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsName" xml:space="preserve">
+    <value>הסרת קצב הפריימים המינימלי של שכבות העל</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSymptom" xml:space="preserve">
+    <value>למשחקים שמוגבלים ל-60 FPS או רצים גרוע כשיש על המסך שכבת על או וידאו.</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSideEffect" xml:space="preserve">
+    <value>תופעת לוואי: גם תוכן איטי ממשיך להשתמש בשכבות על, וההבהוב עלול לחזור. Microsoft מציינת שהיא עשויה להסיר את הערך.</value>
+  </data>
+  <data name="TroubleshootingTdrName" xml:space="preserve">
+    <value>המתנה ארוכה יותר לפני איפוס מנהל ההתקן הגרפי</value>
+  </data>
+  <data name="TroubleshootingTdrSymptom" xml:space="preserve">
+    <value>לשגיאה "מנהל התקן התצוגה הפסיק להגיב" או לתוכנות שנסגרות בזמן רינדור או חישוב כבדים. ממתין 10 שניות במקום 2.</value>
+  </data>
+  <data name="TroubleshootingTdrSideEffect" xml:space="preserve">
+    <value>תופעת לוואי: כש-GPU באמת נתקע, המסך קפוא זמן רב יותר. Microsoft מייעדת את הערך לבדיקת מנהלי התקנים, והוא לא מתקן חומרה או אוברקלוק לא יציבים.</value>
+  </data>
+  <data name="TroubleshootingHagsName" xml:space="preserve">
+    <value>כיבוי תזמון GPU מואץ חומרה</value>
+  </data>
+  <data name="TroubleshootingHagsSymptom" xml:space="preserve">
+    <value>לגמגומים, קריסות או בעיות הקלטה שהתחילו כשתזמון ה-GPU פעל.</value>
+  </data>
+  <data name="TroubleshootingHagsSideEffect" xml:space="preserve">
+    <value>תופעת לוואי: תכונות שזקוקות לו, כגון DLSS Frame Generation, מפסיקות לפעול.</value>
+  </data>
+  <data name="TroubleshootingHagsConflict" xml:space="preserve">
+    <value>תזמון ה-GPU כבר הוגדר על ידי מתג אחר ב-TweakHub. יש לכבות קודם את "{0}" או את תיקון תזמון ה-GPU, מה שפעיל.</value>
+  </data>
+  <data name="CheckMpoSetByTweakHub" xml:space="preserve">
+    <value>כיבית את MPO ב-TweakHub (פתרון בעיות NVIDIA), כך שזו הבחירה שלך ולא נזק שהשאיר כלי אחר. ביטול משחזר את הערך הקודם.</value>
+  </data>
   <data name="CheckMemoryManagement" xml:space="preserve">
     <value>הגדרות מנהל הזיכרון</value>
   </data>

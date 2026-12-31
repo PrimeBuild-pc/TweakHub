@@ -554,6 +554,63 @@
   <data name="CheckMpoExplain" xml:space="preserve">
     <value>OverlayTestMode turns off MPO. Keep it only if it fixes flickering on your GPU; otherwise MPO lowers latency in windowed games.</value>
   </data>
+  <data name="TroubleshootingTitle" xml:space="preserve">
+    <value>Troubleshooting</value>
+  </data>
+  <data name="TroubleshootingDescription" xml:space="preserve">
+    <value>These are fixes for people who have the problem, not optimizations. Turn one on only if you see its symptom, restart, and turn it off if it does not help: that puts the previous value back.</value>
+  </data>
+  <data name="TroubleshootingMpoName" xml:space="preserve">
+    <value>Turn off Multiplane Overlay (MPO)</value>
+  </data>
+  <data name="TroubleshootingMpoSymptom" xml:space="preserve">
+    <value>For flickering, black flashes or stutter in browsers, video or games, often with several monitors.</value>
+  </data>
+  <data name="TroubleshootingMpoSideEffect" xml:space="preserve">
+    <value>Side effect: windowed games and video can use more GPU power and have more latency.</value>
+  </data>
+  <data name="TroubleshootingOverlaysName" xml:space="preserve">
+    <value>Turn off display overlays</value>
+  </data>
+  <data name="TroubleshootingOverlaysSymptom" xml:space="preserve">
+    <value>For flickering or stutter that stays with MPO turned off, mostly on Windows 11 24H2 or newer.</value>
+  </data>
+  <data name="TroubleshootingOverlaysSideEffect" xml:space="preserve">
+    <value>Side effect: some DirectX 12 games can misbehave, and the MPO and overlay frame rate fixes no longer matter. A community value that Microsoft does not document.</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsName" xml:space="preserve">
+    <value>Remove the overlay minimum frame rate</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSymptom" xml:space="preserve">
+    <value>For games capped at 60 FPS or running badly while an overlay or a video is on screen.</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSideEffect" xml:space="preserve">
+    <value>Side effect: slow content keeps using overlays too, which can bring flickering back. Microsoft says it may remove this value.</value>
+  </data>
+  <data name="TroubleshootingTdrName" xml:space="preserve">
+    <value>Wait longer before resetting the graphics driver</value>
+  </data>
+  <data name="TroubleshootingTdrSymptom" xml:space="preserve">
+    <value>For “display driver stopped responding” or programs closing during heavy rendering or computing. Waits 10 seconds instead of 2.</value>
+  </data>
+  <data name="TroubleshootingTdrSideEffect" xml:space="preserve">
+    <value>Side effect: a real GPU hang freezes the screen for longer. Microsoft intends this value for driver testing, and it does not fix unstable hardware or overclocks.</value>
+  </data>
+  <data name="TroubleshootingHagsName" xml:space="preserve">
+    <value>Turn off hardware-accelerated GPU scheduling</value>
+  </data>
+  <data name="TroubleshootingHagsSymptom" xml:space="preserve">
+    <value>For stutter, crashes or capture problems that started with GPU scheduling on.</value>
+  </data>
+  <data name="TroubleshootingHagsSideEffect" xml:space="preserve">
+    <value>Side effect: features that need it, such as DLSS Frame Generation, stop working.</value>
+  </data>
+  <data name="TroubleshootingHagsConflict" xml:space="preserve">
+    <value>GPU scheduling is already set by another switch in TweakHub. Turn off “{0}” or the GPU scheduling fix, whichever is on, first.</value>
+  </data>
+  <data name="CheckMpoSetByTweakHub" xml:space="preserve">
+    <value>You turned MPO off in TweakHub (NVIDIA troubleshooting), so it is your choice and not damage left by another tool. Undo restores the previous value.</value>
+  </data>
   <data name="CheckMemoryManagement" xml:space="preserve">
     <value>Memory manager settings</value>
   </data>

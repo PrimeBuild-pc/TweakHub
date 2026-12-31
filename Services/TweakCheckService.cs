@@ -20,7 +20,9 @@ public sealed record TweakCheck(string Id, TweakCheckStatus Status, string Curre
     string? RepairScript = null, bool RequiresRestart = false) : System.ComponentModel.INotifyPropertyChanged
 {
     public string Title => L.Get($"Devices:Check{Id}");
-    public string Explanation => L.Get($"Devices:Check{Id}Explain") + (SetByTweakHub ? "\n" + L.Get("Devices:CheckSetByTweakHub") : string.Empty);
+    public string Explanation => L.Get($"Devices:Check{Id}Explain") + (SetByTweakHub
+        // MPO is turned off by a troubleshooting fix, everything else by a tweak that lowers security.
+        ? "\n" + L.Get(Id == "Mpo" ? "Devices:CheckMpoSetByTweakHub" : "Devices:CheckSetByTweakHub") : string.Empty);
     /// <summary>The user turned this on in TweakHub: it is shown as their choice, and Undo brings the original value back.</summary>
     public bool SetByTweakHub { get; init; }
     public string StatusText => L.Get($"Devices:CheckStatus{Status}");
@@ -380,7 +382,9 @@ public sealed class TweakCheckService
                 string.Join(", ", new[] { Show(KeyboardClass, "KeyboardDataQueueSize"), Show(MouseClass, "MouseDataQueueSize") }.Where(text => text.Length > 0)),
                 restart: true),
             Check("CsrssPriority", DeleteExisting(Csrss, PriorityValues), Show(Csrss, PriorityValues), restart: true),
-            Check("Mpo", DeleteNonZero(Dwm, "OverlayTestMode"), Show(Dwm, "OverlayTestMode"), restart: true),
+            DeleteNonZero(Dwm, "OverlayTestMode").Count > 0 && setByTweakHub?.Invoke(Dwm, "OverlayTestMode") == true
+                ? new("Mpo", TweakCheckStatus.Review, Show(Dwm, "OverlayTestMode"), [], RequiresRestart: true) { SetByTweakHub = true }
+                : Check("Mpo", DeleteNonZero(Dwm, "OverlayTestMode"), Show(Dwm, "OverlayTestMode"), restart: true),
             Check("MemoryManagement",
                 [
                     .. Value(MemoryManagement, "DisablePagingExecutive") is int and 1 ? [new RegistryValueChange(MemoryManagement, "DisablePagingExecutive", 0)] : Array.Empty<RegistryValueChange>(),

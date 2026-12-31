@@ -554,6 +554,63 @@
   <data name="CheckMpoExplain" xml:space="preserve">
     <value>OverlayTestMode schaltet MPO ab. Behalten Sie es nur, wenn es Flackern auf Ihrer GPU behebt; sonst senkt MPO die Latenz in Spielen im Fenstermodus.</value>
   </data>
+  <data name="TroubleshootingTitle" xml:space="preserve">
+    <value>Problembehandlung</value>
+  </data>
+  <data name="TroubleshootingDescription" xml:space="preserve">
+    <value>Das sind Korrekturen für alle, die das Problem haben, keine Optimierungen. Schalte eine nur ein, wenn du ihr Symptom siehst, starte neu und schalte sie wieder aus, wenn sie nicht hilft: Dann kommt der vorherige Wert zurück.</value>
+  </data>
+  <data name="TroubleshootingMpoName" xml:space="preserve">
+    <value>Multiplane Overlay (MPO) ausschalten</value>
+  </data>
+  <data name="TroubleshootingMpoSymptom" xml:space="preserve">
+    <value>Bei Flackern, schwarzen Blitzen oder Rucklern in Browsern, Videos oder Spielen, oft mit mehreren Monitoren.</value>
+  </data>
+  <data name="TroubleshootingMpoSideEffect" xml:space="preserve">
+    <value>Nebenwirkung: Spiele im Fenster und Videos können die GPU stärker belasten und mehr Latenz haben.</value>
+  </data>
+  <data name="TroubleshootingOverlaysName" xml:space="preserve">
+    <value>Anzeige-Overlays ausschalten</value>
+  </data>
+  <data name="TroubleshootingOverlaysSymptom" xml:space="preserve">
+    <value>Bei Flackern oder Rucklern, die trotz ausgeschaltetem MPO bleiben, meist ab Windows 11 24H2.</value>
+  </data>
+  <data name="TroubleshootingOverlaysSideEffect" xml:space="preserve">
+    <value>Nebenwirkung: Manche DirectX-12-Spiele können Probleme machen, und die Korrekturen für MPO und Overlay-Bildrate spielen dann keine Rolle mehr. Ein Wert aus der Community, den Microsoft nicht dokumentiert.</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsName" xml:space="preserve">
+    <value>Mindestbildrate für Overlays entfernen</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSymptom" xml:space="preserve">
+    <value>Für Spiele, die bei 60 FPS festhängen oder schlecht laufen, während ein Overlay oder Video zu sehen ist.</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSideEffect" xml:space="preserve">
+    <value>Nebenwirkung: Auch langsame Inhalte nutzen weiter Overlays, wodurch das Flackern zurückkommen kann. Microsoft kann diesen Wert entfernen.</value>
+  </data>
+  <data name="TroubleshootingTdrName" xml:space="preserve">
+    <value>Länger warten, bevor der Grafiktreiber zurückgesetzt wird</value>
+  </data>
+  <data name="TroubleshootingTdrSymptom" xml:space="preserve">
+    <value>Bei „Der Anzeigetreiber reagiert nicht mehr“ oder Programmen, die beim Rendern oder Rechnen abstürzen. Wartet 10 statt 2 Sekunden.</value>
+  </data>
+  <data name="TroubleshootingTdrSideEffect" xml:space="preserve">
+    <value>Nebenwirkung: Hängt die GPU wirklich, bleibt das Bild länger stehen. Microsoft sieht den Wert für Treibertests vor; instabile Hardware oder Übertaktung behebt er nicht.</value>
+  </data>
+  <data name="TroubleshootingHagsName" xml:space="preserve">
+    <value>Hardwarebeschleunigte GPU-Planung ausschalten</value>
+  </data>
+  <data name="TroubleshootingHagsSymptom" xml:space="preserve">
+    <value>Bei Rucklern, Abstürzen oder Aufnahmeproblemen, die mit eingeschalteter GPU-Planung begannen.</value>
+  </data>
+  <data name="TroubleshootingHagsSideEffect" xml:space="preserve">
+    <value>Nebenwirkung: Funktionen, die sie brauchen, etwa DLSS Frame Generation, funktionieren nicht mehr.</value>
+  </data>
+  <data name="TroubleshootingHagsConflict" xml:space="preserve">
+    <value>Die GPU-Planung ist bereits durch einen anderen Schalter in TweakHub gesetzt. Schalte zuerst „{0}“ oder die Korrektur zur GPU-Planung aus, je nachdem, was aktiv ist.</value>
+  </data>
+  <data name="CheckMpoSetByTweakHub" xml:space="preserve">
+    <value>Du hast MPO in TweakHub ausgeschaltet (NVIDIA-Problembehandlung): Das ist deine Wahl und kein Schaden durch ein anderes Programm. Rückgängig stellt den vorherigen Wert wieder her.</value>
+  </data>
   <data name="CheckMemoryManagement" xml:space="preserve">
     <value>Einstellungen der Speicherverwaltung</value>
   </data>

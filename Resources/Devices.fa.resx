@@ -554,6 +554,63 @@
   <data name="CheckMpoExplain" xml:space="preserve">
     <value>‏OverlayTestMode، ‏MPO را خاموش می‌کند. فقط اگر سوسو زدن GPU شما را برطرف می‌کند نگهش دارید؛ در غیر این صورت MPO تأخیر را در بازی‌های پنجره‌ای کم می‌کند.</value>
   </data>
+  <data name="TroubleshootingTitle" xml:space="preserve">
+    <value>عیب‌یابی</value>
+  </data>
+  <data name="TroubleshootingDescription" xml:space="preserve">
+    <value>این‌ها رفع اشکال برای کسانی است که مشکل دارند، نه بهینه‌سازی. فقط وقتی نشانه‌اش را می‌بینید یکی را روشن کنید، دوباره راه‌اندازی کنید و اگر کمکی نکرد خاموشش کنید: مقدار قبلی برمی‌گردد.</value>
+  </data>
+  <data name="TroubleshootingMpoName" xml:space="preserve">
+    <value>خاموش کردن Multiplane Overlay (MPO)</value>
+  </data>
+  <data name="TroubleshootingMpoSymptom" xml:space="preserve">
+    <value>برای پرپر زدن، چشمک سیاه یا لگ در مرورگر، ویدیو یا بازی، بیشتر با چند نمایشگر.</value>
+  </data>
+  <data name="TroubleshootingMpoSideEffect" xml:space="preserve">
+    <value>عارضه: بازی‌های پنجره‌ای و ویدیو ممکن است پردازنده گرافیکی را بیشتر به کار بگیرند و تأخیر بیشتری داشته باشند.</value>
+  </data>
+  <data name="TroubleshootingOverlaysName" xml:space="preserve">
+    <value>خاموش کردن لایه‌های رویی نمایشگر</value>
+  </data>
+  <data name="TroubleshootingOverlaysSymptom" xml:space="preserve">
+    <value>برای پرپر زدن یا لگی که با خاموش بودن MPO هم می‌ماند، بیشتر در Windows 11 24H2 یا جدیدتر.</value>
+  </data>
+  <data name="TroubleshootingOverlaysSideEffect" xml:space="preserve">
+    <value>عارضه: برخی بازی‌های DirectX 12 ممکن است دچار مشکل شوند و رفع اشکال‌های MPO و نرخ فریم لایه‌ها دیگر اثری ندارند. مقداری از جامعه کاربران که Microsoft مستند نکرده است.</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsName" xml:space="preserve">
+    <value>حذف حداقل نرخ فریم لایه‌ها</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSymptom" xml:space="preserve">
+    <value>برای بازی‌هایی که هنگام وجود لایه یا ویدیو روی صفحه در 60 FPS محدود می‌شوند یا بد اجرا می‌شوند.</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSideEffect" xml:space="preserve">
+    <value>عارضه: محتوای کند هم همچنان از لایه استفاده می‌کند و پرپر زدن ممکن است برگردد. Microsoft می‌گوید شاید این مقدار را حذف کند.</value>
+  </data>
+  <data name="TroubleshootingTdrName" xml:space="preserve">
+    <value>انتظار بیشتر پیش از بازنشانی درایور گرافیک</value>
+  </data>
+  <data name="TroubleshootingTdrSymptom" xml:space="preserve">
+    <value>برای پیام «درایور نمایشگر پاسخ نمی‌دهد» یا بسته شدن برنامه‌ها هنگام رندر یا محاسبه سنگین. به جای ۲ ثانیه، ۱۰ ثانیه صبر می‌کند.</value>
+  </data>
+  <data name="TroubleshootingTdrSideEffect" xml:space="preserve">
+    <value>عارضه: اگر پردازنده گرافیکی واقعاً گیر کند، صفحه مدت بیشتری ثابت می‌ماند. Microsoft این مقدار را برای آزمایش درایور در نظر گرفته و سخت‌افزار یا اورکلاک ناپایدار را درست نمی‌کند.</value>
+  </data>
+  <data name="TroubleshootingHagsName" xml:space="preserve">
+    <value>خاموش کردن زمان‌بندی GPU با شتاب سخت‌افزاری</value>
+  </data>
+  <data name="TroubleshootingHagsSymptom" xml:space="preserve">
+    <value>برای لگ، خرابی یا مشکل ضبطی که با روشن بودن زمان‌بندی GPU شروع شده است.</value>
+  </data>
+  <data name="TroubleshootingHagsSideEffect" xml:space="preserve">
+    <value>عارضه: قابلیت‌هایی که به آن نیاز دارند، مانند DLSS Frame Generation، کار نمی‌کنند.</value>
+  </data>
+  <data name="TroubleshootingHagsConflict" xml:space="preserve">
+    <value>زمان‌بندی GPU را کلید دیگری در TweakHub تنظیم کرده است. ابتدا «{0}» یا رفع اشکال زمان‌بندی GPU، هرکدام روشن است، را خاموش کنید.</value>
+  </data>
+  <data name="CheckMpoSetByTweakHub" xml:space="preserve">
+    <value>شما MPO را در TweakHub (عیب‌یابی NVIDIA) خاموش کرده‌اید؛ این انتخاب خودتان است، نه آسیبی که ابزار دیگری گذاشته. واگرد مقدار قبلی را بازمی‌گرداند.</value>
+  </data>
   <data name="CheckMemoryManagement" xml:space="preserve">
     <value>تنظیمات مدیر حافظه</value>
   </data>

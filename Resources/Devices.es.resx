@@ -554,6 +554,63 @@
   <data name="CheckMpoExplain" xml:space="preserve">
     <value>OverlayTestMode desactiva MPO. Mantenlo solo si corrige parpadeos en tu GPU; si no, MPO reduce la latencia en juegos en ventana.</value>
   </data>
+  <data name="TroubleshootingTitle" xml:space="preserve">
+    <value>Solución de problemas</value>
+  </data>
+  <data name="TroubleshootingDescription" xml:space="preserve">
+    <value>Son arreglos para quien tiene el problema, no optimizaciones. Activa uno solo si ves su síntoma, reinicia y desactívalo si no ayuda: vuelve el valor anterior.</value>
+  </data>
+  <data name="TroubleshootingMpoName" xml:space="preserve">
+    <value>Desactivar Multiplane Overlay (MPO)</value>
+  </data>
+  <data name="TroubleshootingMpoSymptom" xml:space="preserve">
+    <value>Para parpadeos, destellos negros o tirones en navegadores, vídeos o juegos, a menudo con varios monitores.</value>
+  </data>
+  <data name="TroubleshootingMpoSideEffect" xml:space="preserve">
+    <value>Efecto secundario: los juegos en ventana y los vídeos pueden usar más GPU y tener más latencia.</value>
+  </data>
+  <data name="TroubleshootingOverlaysName" xml:space="preserve">
+    <value>Desactivar las superposiciones de pantalla</value>
+  </data>
+  <data name="TroubleshootingOverlaysSymptom" xml:space="preserve">
+    <value>Para parpadeos o tirones que siguen con MPO desactivado, sobre todo en Windows 11 24H2 o posterior.</value>
+  </data>
+  <data name="TroubleshootingOverlaysSideEffect" xml:space="preserve">
+    <value>Efecto secundario: algunos juegos DirectX 12 pueden fallar, y los arreglos de MPO y de la frecuencia de las superposiciones dejan de importar. Valor de la comunidad que Microsoft no documenta.</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsName" xml:space="preserve">
+    <value>Quitar la frecuencia mínima de las superposiciones</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSymptom" xml:space="preserve">
+    <value>Para juegos limitados a 60 FPS o que van mal mientras hay una superposición o un vídeo en pantalla.</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSideEffect" xml:space="preserve">
+    <value>Efecto secundario: el contenido lento también sigue usando superposiciones y puede volver el parpadeo. Microsoft advierte que puede eliminar este valor.</value>
+  </data>
+  <data name="TroubleshootingTdrName" xml:space="preserve">
+    <value>Esperar más antes de restablecer el controlador gráfico</value>
+  </data>
+  <data name="TroubleshootingTdrSymptom" xml:space="preserve">
+    <value>Para «el controlador de pantalla dejó de responder» o programas que se cierran al renderizar o calcular mucho. Espera 10 segundos en vez de 2.</value>
+  </data>
+  <data name="TroubleshootingTdrSideEffect" xml:space="preserve">
+    <value>Efecto secundario: un bloqueo real de la GPU congela la pantalla más tiempo. Microsoft prevé este valor para probar controladores, y no arregla hardware ni overclock inestables.</value>
+  </data>
+  <data name="TroubleshootingHagsName" xml:space="preserve">
+    <value>Desactivar la programación de GPU acelerada por hardware</value>
+  </data>
+  <data name="TroubleshootingHagsSymptom" xml:space="preserve">
+    <value>Para tirones, cierres o problemas de captura que empezaron con la programación de GPU activada.</value>
+  </data>
+  <data name="TroubleshootingHagsSideEffect" xml:space="preserve">
+    <value>Efecto secundario: dejan de funcionar las funciones que la necesitan, como DLSS Frame Generation.</value>
+  </data>
+  <data name="TroubleshootingHagsConflict" xml:space="preserve">
+    <value>Otro interruptor de TweakHub ya ha configurado la programación de GPU. Desactiva antes «{0}» o el arreglo de programación de GPU, el que esté activo.</value>
+  </data>
+  <data name="CheckMpoSetByTweakHub" xml:space="preserve">
+    <value>Desactivaste MPO en TweakHub (solución de problemas de NVIDIA): es tu elección y no un daño de otra herramienta. Deshacer restaura el valor anterior.</value>
+  </data>
   <data name="CheckMemoryManagement" xml:space="preserve">
     <value>Ajustes del administrador de memoria</value>
   </data>

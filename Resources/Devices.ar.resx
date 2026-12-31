@@ -554,6 +554,63 @@
   <data name="CheckMpoExplain" xml:space="preserve">
     <value>يوقف OverlayTestMode ‏MPO. أبقه فقط إذا كان يصلح الوميض على معالج الرسومات لديك؛ وإلا فإن MPO يخفض زمن الاستجابة في الألعاب ضمن نوافذ.</value>
   </data>
+  <data name="TroubleshootingTitle" xml:space="preserve">
+    <value>استكشاف الأخطاء وإصلاحها</value>
+  </data>
+  <data name="TroubleshootingDescription" xml:space="preserve">
+    <value>هذه إصلاحات لمن لديه المشكلة، وليست تحسينات. فعّل أحدها فقط إذا ظهر العَرَض الخاص به، ثم أعد التشغيل، وأوقفه إذا لم يفد: تعود القيمة السابقة.</value>
+  </data>
+  <data name="TroubleshootingMpoName" xml:space="preserve">
+    <value>إيقاف Multiplane Overlay (MPO)</value>
+  </data>
+  <data name="TroubleshootingMpoSymptom" xml:space="preserve">
+    <value>للوميض أو الومضات السوداء أو التقطّع في المتصفحات أو الفيديو أو الألعاب، وغالبًا مع عدة شاشات.</value>
+  </data>
+  <data name="TroubleshootingMpoSideEffect" xml:space="preserve">
+    <value>أثر جانبي: قد تستهلك الألعاب في نافذة والفيديو المعالج الرسومي أكثر وبزمن استجابة أعلى.</value>
+  </data>
+  <data name="TroubleshootingOverlaysName" xml:space="preserve">
+    <value>إيقاف طبقات العرض المتراكبة</value>
+  </data>
+  <data name="TroubleshootingOverlaysSymptom" xml:space="preserve">
+    <value>للوميض أو التقطّع الذي يستمر مع إيقاف MPO، غالبًا في Windows 11 24H2 أو أحدث.</value>
+  </data>
+  <data name="TroubleshootingOverlaysSideEffect" xml:space="preserve">
+    <value>أثر جانبي: قد تختل بعض ألعاب DirectX 12، ولا يعود لإصلاحي MPO ومعدل إطارات التراكب أي أثر. قيمة من المجتمع لا توثّقها Microsoft.</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsName" xml:space="preserve">
+    <value>إزالة الحد الأدنى لمعدل إطارات التراكب</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSymptom" xml:space="preserve">
+    <value>للألعاب المقيّدة عند 60 إطارًا أو سيئة الأداء أثناء ظهور طبقة متراكبة أو فيديو.</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSideEffect" xml:space="preserve">
+    <value>أثر جانبي: يستمر المحتوى البطيء أيضًا في استخدام التراكب، وقد يعود الوميض. تقول Microsoft إنها قد تزيل هذه القيمة.</value>
+  </data>
+  <data name="TroubleshootingTdrName" xml:space="preserve">
+    <value>الانتظار مدة أطول قبل إعادة ضبط برنامج تشغيل الرسوميات</value>
+  </data>
+  <data name="TroubleshootingTdrSymptom" xml:space="preserve">
+    <value>لرسالة «توقف برنامج تشغيل العرض عن الاستجابة» أو إغلاق البرامج أثناء التصيير أو الحساب الثقيل. ينتظر 10 ثوانٍ بدلًا من ثانيتين.</value>
+  </data>
+  <data name="TroubleshootingTdrSideEffect" xml:space="preserve">
+    <value>أثر جانبي: عند تعليق المعالج الرسومي فعلًا تتجمد الشاشة مدة أطول. تخصص Microsoft هذه القيمة لاختبار برامج التشغيل، وهي لا تصلح عتادًا أو كسر سرعة غير مستقر.</value>
+  </data>
+  <data name="TroubleshootingHagsName" xml:space="preserve">
+    <value>إيقاف جدولة المعالج الرسومي المسرَّعة بالعتاد</value>
+  </data>
+  <data name="TroubleshootingHagsSymptom" xml:space="preserve">
+    <value>للتقطّع أو الانهيارات أو مشاكل التسجيل التي بدأت مع تشغيل جدولة المعالج الرسومي.</value>
+  </data>
+  <data name="TroubleshootingHagsSideEffect" xml:space="preserve">
+    <value>أثر جانبي: تتوقف الميزات التي تحتاجها، مثل DLSS Frame Generation.</value>
+  </data>
+  <data name="TroubleshootingHagsConflict" xml:space="preserve">
+    <value>ضُبطت جدولة المعالج الرسومي بالفعل بمفتاح آخر في TweakHub. أوقف أولًا «{0}» أو إصلاح الجدولة، أيهما مفعّل.</value>
+  </data>
+  <data name="CheckMpoSetByTweakHub" xml:space="preserve">
+    <value>أنت أوقفت MPO في TweakHub (استكشاف أخطاء NVIDIA)، فهذا اختيارك وليس ضررًا تركته أداة أخرى. يعيد التراجع القيمة السابقة.</value>
+  </data>
   <data name="CheckMemoryManagement" xml:space="preserve">
     <value>إعدادات مدير الذاكرة</value>
   </data>

@@ -554,6 +554,63 @@
   <data name="CheckMpoExplain" xml:space="preserve">
     <value>OverlayTestMode mematikan MPO. Pertahankan hanya jika itu memperbaiki kedipan pada GPU Anda; jika tidak, MPO menurunkan latensi di game berjendela.</value>
   </data>
+  <data name="TroubleshootingTitle" xml:space="preserve">
+    <value>Pemecahan masalah</value>
+  </data>
+  <data name="TroubleshootingDescription" xml:space="preserve">
+    <value>Ini perbaikan untuk yang mengalami masalahnya, bukan pengoptimalan. Aktifkan hanya jika Anda melihat gejalanya, mulai ulang, dan matikan jika tidak membantu: nilai sebelumnya dikembalikan.</value>
+  </data>
+  <data name="TroubleshootingMpoName" xml:space="preserve">
+    <value>Matikan Multiplane Overlay (MPO)</value>
+  </data>
+  <data name="TroubleshootingMpoSymptom" xml:space="preserve">
+    <value>Untuk kedipan, kilatan hitam, atau tersendat di browser, video, atau game, sering dengan beberapa monitor.</value>
+  </data>
+  <data name="TroubleshootingMpoSideEffect" xml:space="preserve">
+    <value>Efek samping: game berjendela dan video bisa memakai GPU lebih banyak dan memiliki latensi lebih tinggi.</value>
+  </data>
+  <data name="TroubleshootingOverlaysName" xml:space="preserve">
+    <value>Matikan overlay tampilan</value>
+  </data>
+  <data name="TroubleshootingOverlaysSymptom" xml:space="preserve">
+    <value>Untuk kedipan atau tersendat yang tetap ada saat MPO dimatikan, terutama di Windows 11 24H2 atau lebih baru.</value>
+  </data>
+  <data name="TroubleshootingOverlaysSideEffect" xml:space="preserve">
+    <value>Efek samping: beberapa game DirectX 12 bisa bermasalah, dan perbaikan MPO serta frame rate overlay tidak lagi berpengaruh. Nilai dari komunitas yang tidak didokumentasikan Microsoft.</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsName" xml:space="preserve">
+    <value>Hapus frame rate minimum overlay</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSymptom" xml:space="preserve">
+    <value>Untuk game yang terbatas di 60 FPS atau berjalan buruk saat ada overlay atau video di layar.</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSideEffect" xml:space="preserve">
+    <value>Efek samping: konten lambat juga tetap memakai overlay, sehingga kedipan bisa muncul lagi. Microsoft menyatakan nilai ini dapat dihapus.</value>
+  </data>
+  <data name="TroubleshootingTdrName" xml:space="preserve">
+    <value>Tunggu lebih lama sebelum mengatur ulang driver grafis</value>
+  </data>
+  <data name="TroubleshootingTdrSymptom" xml:space="preserve">
+    <value>Untuk “driver tampilan berhenti merespons” atau program yang tertutup saat rendering atau komputasi berat. Menunggu 10 detik, bukan 2.</value>
+  </data>
+  <data name="TroubleshootingTdrSideEffect" xml:space="preserve">
+    <value>Efek samping: GPU yang benar-benar macet membekukan layar lebih lama. Microsoft memaksudkan nilai ini untuk pengujian driver, dan tidak memperbaiki perangkat keras atau overclock yang tidak stabil.</value>
+  </data>
+  <data name="TroubleshootingHagsName" xml:space="preserve">
+    <value>Matikan penjadwalan GPU dengan akselerasi perangkat keras</value>
+  </data>
+  <data name="TroubleshootingHagsSymptom" xml:space="preserve">
+    <value>Untuk tersendat, crash, atau masalah perekaman yang muncul saat penjadwalan GPU aktif.</value>
+  </data>
+  <data name="TroubleshootingHagsSideEffect" xml:space="preserve">
+    <value>Efek samping: fitur yang memerlukannya, seperti DLSS Frame Generation, berhenti berfungsi.</value>
+  </data>
+  <data name="TroubleshootingHagsConflict" xml:space="preserve">
+    <value>Penjadwalan GPU sudah diatur oleh sakelar lain di TweakHub. Matikan dulu “{0}” atau perbaikan penjadwalan GPU, mana pun yang aktif.</value>
+  </data>
+  <data name="CheckMpoSetByTweakHub" xml:space="preserve">
+    <value>Anda mematikan MPO di TweakHub (pemecahan masalah NVIDIA), jadi ini pilihan Anda, bukan kerusakan dari alat lain. Urungkan mengembalikan nilai sebelumnya.</value>
+  </data>
   <data name="CheckMemoryManagement" xml:space="preserve">
     <value>Pengaturan pengelola memori</value>
   </data>

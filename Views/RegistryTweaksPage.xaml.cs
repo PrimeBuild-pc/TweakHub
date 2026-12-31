@@ -937,7 +937,7 @@ namespace TweakHub.Views
                     L.Get("Tweaks:RestoreAllMessage"),
                     L.Get("Tweaks:Restore"),
                     L.Get("Tweaks:Cancel"))) return;
-            var steps = _tweakService.TweakCategories.SelectMany(category => category.Tweaks).Count(TweakService.HasBackup)
+            var steps = _tweakService.ManagedTweaks.Count(TweakService.HasBackup)
                         + (_windowsUpdatePresets.HasBackup ? 1 : 0);
             if (await RestartElevatedForBulkAsync(steps)) return;
 

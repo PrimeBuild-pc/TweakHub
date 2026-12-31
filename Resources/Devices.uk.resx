@@ -554,6 +554,63 @@
   <data name="CheckMpoExplain" xml:space="preserve">
     <value>OverlayTestMode вимикає MPO. Залишайте, лише якщо це прибирає мерехтіння на вашому GPU; інакше MPO зменшує затримку у віконних іграх.</value>
   </data>
+  <data name="TroubleshootingTitle" xml:space="preserve">
+    <value>Усунення несправностей</value>
+  </data>
+  <data name="TroubleshootingDescription" xml:space="preserve">
+    <value>Це виправлення для тих, хто має проблему, а не оптимізації. Вмикайте лише за відповідного симптому, перезавантажте комп’ютер і вимкніть, якщо не допомогло: повернеться попереднє значення.</value>
+  </data>
+  <data name="TroubleshootingMpoName" xml:space="preserve">
+    <value>Вимкнути Multiplane Overlay (MPO)</value>
+  </data>
+  <data name="TroubleshootingMpoSymptom" xml:space="preserve">
+    <value>Для мерехтіння, чорних спалахів або ривків у браузерах, відео чи іграх, часто з кількома моніторами.</value>
+  </data>
+  <data name="TroubleshootingMpoSideEffect" xml:space="preserve">
+    <value>Побічний ефект: ігри у вікні та відео можуть більше навантажувати GPU й мати більшу затримку.</value>
+  </data>
+  <data name="TroubleshootingOverlaysName" xml:space="preserve">
+    <value>Вимкнути екранні оверлеї</value>
+  </data>
+  <data name="TroubleshootingOverlaysSymptom" xml:space="preserve">
+    <value>Для мерехтіння або ривків, що лишаються з вимкненим MPO, переважно у Windows 11 24H2 і новіших.</value>
+  </data>
+  <data name="TroubleshootingOverlaysSideEffect" xml:space="preserve">
+    <value>Побічний ефект: деякі ігри DirectX 12 можуть працювати з помилками, а виправлення MPO та частоти кадрів оверлеїв більше не мають значення. Значення від спільноти, Microsoft його не документує.</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsName" xml:space="preserve">
+    <value>Прибрати мінімальну частоту кадрів оверлеїв</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSymptom" xml:space="preserve">
+    <value>Для ігор, обмежених 60 FPS або повільних, поки на екрані є оверлей чи відео.</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSideEffect" xml:space="preserve">
+    <value>Побічний ефект: повільний вміст теж і далі використовує оверлеї, тож мерехтіння може повернутися. Microsoft попереджає, що може прибрати це значення.</value>
+  </data>
+  <data name="TroubleshootingTdrName" xml:space="preserve">
+    <value>Довше чекати перед скиданням графічного драйвера</value>
+  </data>
+  <data name="TroubleshootingTdrSymptom" xml:space="preserve">
+    <value>Для помилки «відеодрайвер перестав відповідати» або закриття програм під час важкого рендерингу й обчислень. Чекає 10 секунд замість 2.</value>
+  </data>
+  <data name="TroubleshootingTdrSideEffect" xml:space="preserve">
+    <value>Побічний ефект: під час справжнього зависання GPU екран завмирає довше. Microsoft призначає це значення для тестування драйверів; нестабільне залізо чи розгін воно не виправляє.</value>
+  </data>
+  <data name="TroubleshootingHagsName" xml:space="preserve">
+    <value>Вимкнути апаратне планування GPU</value>
+  </data>
+  <data name="TroubleshootingHagsSymptom" xml:space="preserve">
+    <value>Для ривків, збоїв або проблем із записом, що почалися з увімкненим плануванням GPU.</value>
+  </data>
+  <data name="TroubleshootingHagsSideEffect" xml:space="preserve">
+    <value>Побічний ефект: перестають працювати функції, яким воно потрібне, наприклад DLSS Frame Generation.</value>
+  </data>
+  <data name="TroubleshootingHagsConflict" xml:space="preserve">
+    <value>Планування GPU вже задано іншим перемикачем TweakHub. Спершу вимкніть «{0}» або виправлення планування GPU — те, що увімкнене.</value>
+  </data>
+  <data name="CheckMpoSetByTweakHub" xml:space="preserve">
+    <value>Ви вимкнули MPO в TweakHub (усунення несправностей NVIDIA): це ваш вибір, а не наслідок іншої програми. «Скасувати» поверне попереднє значення.</value>
+  </data>
   <data name="CheckMemoryManagement" xml:space="preserve">
     <value>Параметри диспетчера пам’яті</value>
   </data>

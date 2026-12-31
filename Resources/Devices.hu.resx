@@ -554,6 +554,63 @@
   <data name="CheckMpoExplain" xml:space="preserve">
     <value>Az OverlayTestMode kikapcsolja az MPO-t. Csak akkor tartsa meg, ha a GPU-ján villódzást javít; egyébként az MPO csökkenti a késleltetést ablakos játékoknál.</value>
   </data>
+  <data name="TroubleshootingTitle" xml:space="preserve">
+    <value>Hibaelhárítás</value>
+  </data>
+  <data name="TroubleshootingDescription" xml:space="preserve">
+    <value>Ezek azoknak szóló javítások, akiknél a hiba jelentkezik, nem optimalizálások. Csak akkor kapcsold be valamelyiket, ha látod a tünetét, indítsd újra a gépet, és ha nem segít, kapcsold ki: visszaáll a korábbi érték.</value>
+  </data>
+  <data name="TroubleshootingMpoName" xml:space="preserve">
+    <value>Multiplane Overlay (MPO) kikapcsolása</value>
+  </data>
+  <data name="TroubleshootingMpoSymptom" xml:space="preserve">
+    <value>Villogás, fekete felvillanások vagy akadozás esetén böngészőben, videóban vagy játékban, gyakran több monitorral.</value>
+  </data>
+  <data name="TroubleshootingMpoSideEffect" xml:space="preserve">
+    <value>Mellékhatás: az ablakos játékok és videók jobban terhelhetik a GPU-t, és nagyobb lehet a késleltetés.</value>
+  </data>
+  <data name="TroubleshootingOverlaysName" xml:space="preserve">
+    <value>Kijelző-átfedések kikapcsolása</value>
+  </data>
+  <data name="TroubleshootingOverlaysSymptom" xml:space="preserve">
+    <value>Olyan villogásra vagy akadozásra, amely kikapcsolt MPO mellett is megmarad, főleg Windows 11 24H2-n vagy újabbon.</value>
+  </data>
+  <data name="TroubleshootingOverlaysSideEffect" xml:space="preserve">
+    <value>Mellékhatás: egyes DirectX 12 játékok hibásan működhetnek, és az MPO- meg az átfedési képkockaszám-javítás már nem számít. Közösségi érték, a Microsoft nem dokumentálja.</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsName" xml:space="preserve">
+    <value>Az átfedések minimális képkockaszámának eltávolítása</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSymptom" xml:space="preserve">
+    <value>Olyan játékokhoz, amelyek 60 FPS-re korlátozódnak vagy rosszul futnak, míg átfedés vagy videó látható.</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSideEffect" xml:space="preserve">
+    <value>Mellékhatás: a lassú tartalom is átfedést használ tovább, így visszatérhet a villogás. A Microsoft szerint ezt az értéket eltávolíthatja.</value>
+  </data>
+  <data name="TroubleshootingTdrName" xml:space="preserve">
+    <value>Hosszabb várakozás a grafikus illesztőprogram visszaállítása előtt</value>
+  </data>
+  <data name="TroubleshootingTdrSymptom" xml:space="preserve">
+    <value>„A képernyő-illesztőprogram nem válaszolt” hibára vagy nehéz renderelés, számítás közben bezáródó programokra. 2 helyett 10 másodpercet vár.</value>
+  </data>
+  <data name="TroubleshootingTdrSideEffect" xml:space="preserve">
+    <value>Mellékhatás: valódi GPU-lefagyásnál tovább áll a kép. A Microsoft illesztőprogram-teszteléshez szánja ezt az értéket, és nem javítja az instabil hardvert vagy túlhajtást.</value>
+  </data>
+  <data name="TroubleshootingHagsName" xml:space="preserve">
+    <value>Hardveresen gyorsított GPU-ütemezés kikapcsolása</value>
+  </data>
+  <data name="TroubleshootingHagsSymptom" xml:space="preserve">
+    <value>Akadozásra, összeomlásra vagy felvételi hibákra, amelyek bekapcsolt GPU-ütemezéssel kezdődtek.</value>
+  </data>
+  <data name="TroubleshootingHagsSideEffect" xml:space="preserve">
+    <value>Mellékhatás: az ezt igénylő funkciók, például a DLSS Frame Generation, nem működnek.</value>
+  </data>
+  <data name="TroubleshootingHagsConflict" xml:space="preserve">
+    <value>A GPU-ütemezést már a TweakHub másik kapcsolója állította be. Előbb kapcsold ki a(z) „{0}” beállítást vagy a GPU-ütemezési javítást, amelyik aktív.</value>
+  </data>
+  <data name="CheckMpoSetByTweakHub" xml:space="preserve">
+    <value>Te kapcsoltad ki az MPO-t a TweakHubban (NVIDIA hibaelhárítás), tehát ez a te döntésed, nem más eszköz által hagyott kár. A Visszavonás visszaállítja a korábbi értéket.</value>
+  </data>
   <data name="CheckMemoryManagement" xml:space="preserve">
     <value>Memóriakezelő beállításai</value>
   </data>

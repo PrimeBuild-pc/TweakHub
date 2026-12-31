@@ -554,6 +554,63 @@
   <data name="CheckMpoExplain" xml:space="preserve">
     <value>OverlayTestMode는 MPO를 끕니다. GPU의 깜빡임이 해결될 때에만 유지하세요. 그렇지 않으면 MPO가 창 모드 게임의 지연 시간을 낮춥니다.</value>
   </data>
+  <data name="TroubleshootingTitle" xml:space="preserve">
+    <value>문제 해결</value>
+  </data>
+  <data name="TroubleshootingDescription" xml:space="preserve">
+    <value>최적화가 아니라 문제가 있는 사람을 위한 수정입니다. 해당 증상이 있을 때만 켜고 다시 시작한 뒤, 도움이 안 되면 끄세요. 이전 값이 복원됩니다.</value>
+  </data>
+  <data name="TroubleshootingMpoName" xml:space="preserve">
+    <value>Multiplane Overlay(MPO) 끄기</value>
+  </data>
+  <data name="TroubleshootingMpoSymptom" xml:space="preserve">
+    <value>브라우저, 동영상, 게임의 깜박임, 검은 화면 번쩍임, 끊김용입니다. 모니터가 여러 대일 때 자주 생깁니다.</value>
+  </data>
+  <data name="TroubleshootingMpoSideEffect" xml:space="preserve">
+    <value>부작용: 창 모드 게임과 동영상에서 GPU 사용량과 지연이 늘 수 있습니다.</value>
+  </data>
+  <data name="TroubleshootingOverlaysName" xml:space="preserve">
+    <value>디스플레이 오버레이 끄기</value>
+  </data>
+  <data name="TroubleshootingOverlaysSymptom" xml:space="preserve">
+    <value>MPO를 꺼도 남는 깜박임이나 끊김용이며, 주로 Windows 11 24H2 이상에서 나타납니다.</value>
+  </data>
+  <data name="TroubleshootingOverlaysSideEffect" xml:space="preserve">
+    <value>부작용: 일부 DirectX 12 게임에 문제가 생길 수 있고, MPO 및 오버레이 프레임 속도 수정은 의미가 없어집니다. Microsoft가 문서화하지 않은 커뮤니티 값입니다.</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsName" xml:space="preserve">
+    <value>오버레이 최소 프레임 속도 제거</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSymptom" xml:space="preserve">
+    <value>오버레이나 동영상이 화면에 있을 때 60 FPS로 제한되거나 성능이 나쁜 게임용입니다.</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSideEffect" xml:space="preserve">
+    <value>부작용: 느린 콘텐츠도 계속 오버레이를 사용해 깜박임이 다시 생길 수 있습니다. Microsoft는 이 값을 없앨 수 있다고 밝혔습니다.</value>
+  </data>
+  <data name="TroubleshootingTdrName" xml:space="preserve">
+    <value>그래픽 드라이버를 재설정하기 전에 더 오래 기다리기</value>
+  </data>
+  <data name="TroubleshootingTdrSymptom" xml:space="preserve">
+    <value>"디스플레이 드라이버가 응답을 중지했습니다" 오류나 무거운 렌더링·연산 중 프로그램이 종료될 때 사용합니다. 2초 대신 10초를 기다립니다.</value>
+  </data>
+  <data name="TroubleshootingTdrSideEffect" xml:space="preserve">
+    <value>부작용: GPU가 실제로 멈추면 화면이 더 오래 정지합니다. Microsoft는 이 값을 드라이버 테스트용으로 두며, 불안정한 하드웨어나 오버클럭은 고치지 못합니다.</value>
+  </data>
+  <data name="TroubleshootingHagsName" xml:space="preserve">
+    <value>하드웨어 가속 GPU 일정 예약 끄기</value>
+  </data>
+  <data name="TroubleshootingHagsSymptom" xml:space="preserve">
+    <value>GPU 일정 예약을 켠 뒤 시작된 끊김, 충돌, 녹화 문제용입니다.</value>
+  </data>
+  <data name="TroubleshootingHagsSideEffect" xml:space="preserve">
+    <value>부작용: DLSS Frame Generation처럼 이 기능이 필요한 기능이 작동하지 않습니다.</value>
+  </data>
+  <data name="TroubleshootingHagsConflict" xml:space="preserve">
+    <value>GPU 일정 예약은 TweakHub의 다른 스위치가 이미 설정했습니다. 먼저 "{0}" 또는 GPU 일정 예약 수정 중 켜져 있는 것을 끄세요.</value>
+  </data>
+  <data name="CheckMpoSetByTweakHub" xml:space="preserve">
+    <value>TweakHub(NVIDIA 문제 해결)에서 MPO를 껐습니다. 다른 도구가 남긴 손상이 아니라 직접 선택한 것입니다. 실행 취소하면 이전 값이 복원됩니다.</value>
+  </data>
   <data name="CheckMemoryManagement" xml:space="preserve">
     <value>메모리 관리자 설정</value>
   </data>

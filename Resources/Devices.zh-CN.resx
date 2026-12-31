@@ -554,6 +554,63 @@
   <data name="CheckMpoExplain" xml:space="preserve">
     <value>OverlayTestMode 会关闭 MPO。仅当它能修复你的 GPU 闪烁时才保留；否则 MPO 可降低窗口化游戏的延迟。</value>
   </data>
+  <data name="TroubleshootingTitle" xml:space="preserve">
+    <value>故障排除</value>
+  </data>
+  <data name="TroubleshootingDescription" xml:space="preserve">
+    <value>这些是给遇到问题的人用的修复，不是优化。仅在出现对应症状时开启并重启；如果没有帮助，请关闭，之前的值会恢复。</value>
+  </data>
+  <data name="TroubleshootingMpoName" xml:space="preserve">
+    <value>关闭多平面叠加 (MPO)</value>
+  </data>
+  <data name="TroubleshootingMpoSymptom" xml:space="preserve">
+    <value>用于浏览器、视频或游戏中的闪烁、黑屏闪动或卡顿，常见于多显示器。</value>
+  </data>
+  <data name="TroubleshootingMpoSideEffect" xml:space="preserve">
+    <value>副作用：窗口化游戏和视频可能占用更多 GPU，延迟更高。</value>
+  </data>
+  <data name="TroubleshootingOverlaysName" xml:space="preserve">
+    <value>关闭显示叠加层</value>
+  </data>
+  <data name="TroubleshootingOverlaysSymptom" xml:space="preserve">
+    <value>用于关闭 MPO 后仍然存在的闪烁或卡顿，主要出现在 Windows 11 24H2 及更新版本。</value>
+  </data>
+  <data name="TroubleshootingOverlaysSideEffect" xml:space="preserve">
+    <value>副作用：部分 DirectX 12 游戏可能异常，MPO 和叠加层帧率修复也不再起作用。这是社区发现的值，Microsoft 没有相关文档。</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsName" xml:space="preserve">
+    <value>取消叠加层最低帧率</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSymptom" xml:space="preserve">
+    <value>用于屏幕上有叠加层或视频时被限制在 60 FPS 或运行不佳的游戏。</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSideEffect" xml:space="preserve">
+    <value>副作用：低帧率内容也会继续使用叠加层，闪烁可能重新出现。Microsoft 表示可能移除此值。</value>
+  </data>
+  <data name="TroubleshootingTdrName" xml:space="preserve">
+    <value>延长重置显卡驱动前的等待时间</value>
+  </data>
+  <data name="TroubleshootingTdrSymptom" xml:space="preserve">
+    <value>用于“显示驱动程序已停止响应”，或在大量渲染、计算时程序退出。等待 10 秒而不是 2 秒。</value>
+  </data>
+  <data name="TroubleshootingTdrSideEffect" xml:space="preserve">
+    <value>副作用：GPU 真正卡死时，画面冻结时间更长。Microsoft 将此值用于驱动测试；它无法修复不稳定的硬件或超频。</value>
+  </data>
+  <data name="TroubleshootingHagsName" xml:space="preserve">
+    <value>关闭硬件加速 GPU 计划</value>
+  </data>
+  <data name="TroubleshootingHagsSymptom" xml:space="preserve">
+    <value>用于开启 GPU 计划后出现的卡顿、崩溃或录制问题。</value>
+  </data>
+  <data name="TroubleshootingHagsSideEffect" xml:space="preserve">
+    <value>副作用：依赖它的功能（如 DLSS Frame Generation）将无法使用。</value>
+  </data>
+  <data name="TroubleshootingHagsConflict" xml:space="preserve">
+    <value>GPU 计划已由 TweakHub 的另一个开关设置。请先关闭“{0}”或 GPU 计划修复中已开启的那一个。</value>
+  </data>
+  <data name="CheckMpoSetByTweakHub" xml:space="preserve">
+    <value>你在 TweakHub（NVIDIA 故障排除）中关闭了 MPO，这是你的选择，而不是其他工具造成的损坏。撤消可恢复之前的值。</value>
+  </data>
   <data name="CheckMemoryManagement" xml:space="preserve">
     <value>内存管理器设置</value>
   </data>
