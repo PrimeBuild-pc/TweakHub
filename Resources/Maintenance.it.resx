@@ -82,6 +82,8 @@ Avvio elevato in una console visibile, con il disclaimer di Tron. Argomenti: -p 
   <data name="LayoutUsbAudio" xml:space="preserve"><value>audio: {0}</value></data>
   <data name="LayoutUsbNothing" xml:space="preserve"><value>nessun mouse, tastiera, webcam o dispositivo audio predefinito</value></data>
   <data name="LayoutUsbAudioShared" xml:space="preserve"><value>{0} condivide il controller USB con il mouse o la tastiera, quindi resta sul core USB. Per dargli un core tutto suo, collegalo a una porta di un controller senza mouse e tastiera (vedi l'elenco sopra), poi riapri questo layout.</value></data>
+  <data name="LayoutUsbAudioSharedOnly" xml:space="preserve"><value>{0} condivide il controller USB con il mouse o la tastiera, quindi resta sul core USB. Questo PC non ha un altro controller USB funzionante su cui spostarlo.</value></data>
+  <data name="LayoutUsbMouseFirst" xml:space="preserve"><value>Il core USB è riservato ai controller con il mouse o la tastiera. Gli altri controller USB usano il core della rete, così non interrompono il mouse.</value></data>
   <data name="LayoutFrontJack" xml:space="preserve"><value>{0} è collegato a un jack frontale del case: quel cavo passa dentro il case e prende spesso disturbi. Per giocare usa il jack sul retro della scheda madre.</value></data>
   <data name="LayoutLoadTitle" xml:space="preserve"><value>Carico misurato ora per 2 secondi (mentre gira un gioco è diverso):</value></data>
   <data name="LayoutLoadCpu" xml:space="preserve"><value>CPU {0}: occupata al {1:0}%, {2:0.0}% interrupt e DPC, {3:0} interrupt/s</value></data>

@@ -84,6 +84,8 @@
   <data name="LayoutUsbAudio" xml:space="preserve"><value>звук: {0}</value></data>
   <data name="LayoutUsbNothing" xml:space="preserve"><value>немає миші, клавіатури, камери чи типового аудіопристрою</value></data>
   <data name="LayoutUsbAudioShared" xml:space="preserve"><value>{0} ділить USB-контролер із мишею чи клавіатурою, тому лишається на ядрі USB. Щоб дати власне ядро, підключіть його до порту контролера без миші й клавіатури (див. список вище), а потім відкрийте цю схему знову.</value></data>
+  <data name="LayoutUsbAudioSharedOnly" xml:space="preserve"><value>{0} використовує спільний USB-контролер із мишею або клавіатурою, тому залишається на ядрі USB. На цьому ПК немає іншого справного USB-контролера, до якого можна під’єднати цей пристрій.</value></data>
+  <data name="LayoutUsbMouseFirst" xml:space="preserve"><value>Ядро USB відведено контролерам із мишею або клавіатурою. Інші USB-контролери використовують ядро мережі й не переривають роботу миші.</value></data>
   <data name="LayoutFrontJack" xml:space="preserve"><value>{0} підключено до роз’єму на передній панелі корпусу: цей кабель іде всередині корпусу й часто ловить шум. Для ігор користуйтеся роз’ємом на задній панелі материнської плати.</value></data>
   <data name="LayoutLoadTitle" xml:space="preserve"><value>Навантаження виміряно зараз за 2 секунди (під час гри воно інше):</value></data>
   <data name="LayoutLoadCpu" xml:space="preserve"><value>ЦП {0}: зайнятий на {1:0}%, {2:0.0}% переривань і DPC, переривань за секунду: {3:0}</value></data>

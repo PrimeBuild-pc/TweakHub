@@ -228,8 +228,10 @@ public partial class InterruptView : UserControl
                 parts.Count > 0 ? string.Join(", ", parts) : L.Get("Maintenance:LayoutUsbNothing")));
         }
         var sharedAudio = usbNumbers.Keys.Select(id => usb.GetValueOrDefault(id)).Where(use => use is { Audio.Count: > 0, HasInput: true }).ToList();
-        if (sharedAudio.Count > 0 && usbNumbers.Keys.Any(id => usb.GetValueOrDefault(id) is not { HasInput: true }))
-            lines.AddRange(sharedAudio.SelectMany(use => use!.Audio).Distinct().Select(device => L.Format("Maintenance:LayoutUsbAudioShared", device)));
+        var sharedText = InterruptLayoutPlanner.HasUsbWithoutInput(rows, usb) ? "Maintenance:LayoutUsbAudioShared" : "Maintenance:LayoutUsbAudioSharedOnly";
+        lines.AddRange(sharedAudio.SelectMany(use => use!.Audio).Distinct().Select(device => L.Format(sharedText, device)));
+        if (rows.Any(row => row.Role == InterruptRole.Usb && row.Skip is null && row.Cpu != layout.CpuByRole[InterruptRole.Usb]))
+            lines.Add(L.Get("Maintenance:LayoutUsbMouseFirst"));
         var names = nodes.DistinctBy(node => node.Id, StringComparer.OrdinalIgnoreCase)
             .ToDictionary(node => node.Id, node => node.Name, StringComparer.OrdinalIgnoreCase);
         foreach (var endpoint in endpoints.Where(endpoint => endpoint.FrontJack))

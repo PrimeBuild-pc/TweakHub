@@ -48,6 +48,28 @@ public class InterruptLayoutTests
     }
 
     [Test]
+    public void OnHybridCpusOnlyCachesWithPerformanceCoresCount()
+    {
+        // Four P-cores with SMT and eight compact cores with a smaller L3 of their own (Ryzen AI 300).
+        var compact = InterruptLayoutPlanner.Plan(Cpus(12, efficiency: core => (byte)(core < 4 ? 1 : 0)),
+            [new(Mask(0, 8), 16 << 20), new(Mask(8, 16), 8 << 20)]);
+        // Six P-cores, eight E-cores and two low-power E-cores, if Windows gives the last two a cache group of their own.
+        var lowPower = InterruptLayoutPlanner.Plan(Cpus(16, smt: 1, efficiency: core => (byte)(core < 6 ? 2 : core < 14 ? 1 : 0)),
+            [new(Mask(0, 14), 24 << 20), new(Mask(14, 2), 2 << 20)]);
+        // P-cores in both groups: the choice between them still applies.
+        var both = InterruptLayoutPlanner.Plan(Cpus(16, smt: 1, efficiency: core => (byte)(core % 8 < 5 ? 1 : 0)),
+            [new(Mask(0, 8), 32 << 20), new(Mask(8, 8), 32 << 20)]);
+        Assert.Multiple(() =>
+        {
+            Assert.That(compact.CpuByRole.Values, Is.EqualTo(new[] { 6, 4, 2, 2 }));
+            Assert.That(compact.CacheGroupChosen, Is.False, "nothing was chosen, so nothing is claimed");
+            Assert.That(lowPower.CpuByRole.Values, Is.EqualTo(new[] { 5, 4, 3, 2 }));
+            Assert.That(both.CpuByRole.Values, Is.EqualTo(new[] { 12, 11, 10, 9 }));
+            Assert.That(both.CacheGroupChosen, Is.True);
+        });
+    }
+
+    [Test]
     public void DualCcdPicksTheCcdWithoutVCacheOrWithoutCpuZero()
     {
         var x3d = InterruptLayoutPlanner.Plan(Cpus(16), [new(Mask(0, 16), 96 << 20), new(Mask(16, 16), 32 << 20)]);
@@ -270,6 +292,44 @@ public class InterruptLayoutTests
         var shared = InterruptLayoutPlanner.Rows(layout, [Controller(@"PCI\USB1")],
             new Dictionary<string, UsbControllerUse> { [@"PCI\USB1"] = new(true, false, false, ["Headphones (DAC)"]) });
         Assert.That(shared[0].Role, Is.EqualTo(InterruptRole.Usb));
+    }
+
+    [Test]
+    public void TheUsbControllerWithTheMouseKeepsItsCoreForInput()
+    {
+        static InterruptDevice Controller(string id, bool working = true) =>
+            new(id, "xHCI", "USB", true, true, 8, InterruptPriority.Undefined, 0, 0, Working: working);
+        var layout = InterruptLayoutPlanner.Plan(Cpus(8), []);
+        int usbCore = layout.CpuByRole[InterruptRole.Usb], other = layout.CpuByRole[InterruptRole.Network], audio = layout.CpuByRole[InterruptRole.Audio];
+        var usb = new Dictionary<string, UsbControllerUse>
+        {
+            ["CAMERA"] = new(false, false, true, []), ["MOUSE"] = new(true, false, false, []),
+            ["KEYBOARD"] = new(false, true, false, []), ["DAC"] = new(false, false, false, ["DAC"])
+        };
+        IEnumerable<int> CpusOf(params InterruptDevice[] devices) => InterruptLayoutPlanner.Rows(layout, devices, usb).Select(row => row.Cpu);
+        Assert.Multiple(() =>
+        {
+            Assert.That(CpusOf(Controller("CAMERA"), Controller("MOUSE"), Controller("KEYBOARD"), Controller("DAC"), Controller("EMPTY")),
+                Is.EqualTo(new[] { other, usbCore, usbCore, audio, other }));
+            Assert.That(CpusOf(Controller("CAMERA"), Controller("EMPTY")), Is.EqualTo(new[] { usbCore, usbCore }), "no mouse found: as before");
+            Assert.That(CpusOf(Controller("CAMERA"), Controller("MOUSE", working: false)), Is.EqualTo(new[] { usbCore, usbCore }), "a disabled controller has no precedence");
+        });
+    }
+
+    [Test]
+    public void ADacCanOnlyMoveToAWorkingControllerWithoutInput()
+    {
+        static InterruptDevice Controller(string id, bool working = true) =>
+            new(id, "xHCI", "USB", true, true, 8, InterruptPriority.Undefined, 0, 0, Working: working);
+        var layout = InterruptLayoutPlanner.Plan(Cpus(8), []);
+        var usb = new Dictionary<string, UsbControllerUse> { ["SHARED"] = new(true, false, false, ["DAC"]), ["KEYBOARD"] = new(false, true, false, []) };
+        bool Free(params InterruptDevice[] devices) => InterruptLayoutPlanner.HasUsbWithoutInput(InterruptLayoutPlanner.Rows(layout, devices, usb), usb);
+        Assert.Multiple(() =>
+        {
+            Assert.That(Free(Controller("SHARED"), Controller("KEYBOARD")), Is.False);
+            Assert.That(Free(Controller("SHARED"), Controller("EMPTY", working: false)), Is.False);
+            Assert.That(Free(Controller("SHARED"), Controller("EMPTY")), Is.True);
+        });
     }
 
     [Test]
