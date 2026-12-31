@@ -84,6 +84,8 @@ Jalankan dengan hak tinggi di konsol terlihat dengan disclaimer-nya sendiri. Arg
   <data name="LayoutUsbAudio" xml:space="preserve"><value>audio: {0}</value></data>
   <data name="LayoutUsbNothing" xml:space="preserve"><value>tidak ada mouse, keyboard, kamera, atau perangkat audio default</value></data>
   <data name="LayoutUsbAudioShared" xml:space="preserve"><value>{0} berbagi kontroler USB dengan mouse atau keyboard, jadi tetap di core USB. Agar mendapat core sendiri, colokkan ke port kontroler tanpa mouse dan keyboard (lihat daftar di atas), lalu buka tata letak ini lagi.</value></data>
+  <data name="LayoutUsbAudioSharedOnly" xml:space="preserve"><value>{0} berbagi pengontrol USB dengan mouse atau keyboard, jadi tetap di inti USB. PC ini tidak memiliki pengontrol USB lain yang berfungsi untuk memindahkannya.</value></data>
+  <data name="LayoutUsbMouseFirst" xml:space="preserve"><value>Inti USB dikhususkan bagi pengontrol dengan mouse atau keyboard. Pengontrol USB lainnya memakai inti jaringan sehingga tidak mengganggu mouse.</value></data>
   <data name="LayoutFrontJack" xml:space="preserve"><value>{0} dicolokkan ke jack panel depan casing: kabel itu berjalan di dalam casing dan sering menangkap derau. Untuk gaming, gunakan jack di belakang motherboard.</value></data>
   <data name="LayoutLoadTitle" xml:space="preserve"><value>Beban yang diukur sekarang selama 2 detik (berbeda saat game berjalan):</value></data>
   <data name="LayoutLoadCpu" xml:space="preserve"><value>CPU {0}: {1:0}% sibuk, {2:0.0}% interrupt dan DPC, {3:0} interrupt/dtk</value></data>

@@ -84,6 +84,8 @@ Iniciar com elevação em um console visível com o próprio aviso legal. Os arg
   <data name="LayoutUsbAudio" xml:space="preserve"><value>áudio: {0}</value></data>
   <data name="LayoutUsbNothing" xml:space="preserve"><value>sem mouse, teclado, câmera ou dispositivo de áudio padrão</value></data>
   <data name="LayoutUsbAudioShared" xml:space="preserve"><value>{0} divide a controladora USB com o mouse ou o teclado, então fica no núcleo USB. Para dar a ele um núcleo próprio, conecte-o a uma porta de uma controladora sem mouse e teclado (veja a lista acima) e abra esta disposição de novo.</value></data>
+  <data name="LayoutUsbAudioSharedOnly" xml:space="preserve"><value>{0} compartilha o controlador USB com o mouse ou o teclado, por isso fica no núcleo USB. Este PC não tem outro controlador USB funcionando para onde movê-lo.</value></data>
+  <data name="LayoutUsbMouseFirst" xml:space="preserve"><value>O núcleo USB fica reservado aos controladores com o mouse ou o teclado. Os outros controladores USB usam o núcleo da rede e assim não interrompem o mouse.</value></data>
   <data name="LayoutFrontJack" xml:space="preserve"><value>{0} está conectado em uma entrada do painel frontal do gabinete: esse cabo passa por dentro do gabinete e costuma captar ruído. Para jogar, use a entrada na traseira da placa-mãe.</value></data>
   <data name="LayoutLoadTitle" xml:space="preserve"><value>Carga medida agora ao longo de 2 segundos (é diferente com um jogo rodando):</value></data>
   <data name="LayoutLoadCpu" xml:space="preserve"><value>CPU {0}: {1:0}% ocupada, {2:0.0}% interrupções e DPC, {3:0} interrupções/s</value></data>

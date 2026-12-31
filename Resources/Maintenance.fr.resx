@@ -84,6 +84,8 @@ Lancement avec élévation dans une console visible avec son propre avertissemen
   <data name="LayoutUsbAudio" xml:space="preserve"><value>audio : {0}</value></data>
   <data name="LayoutUsbNothing" xml:space="preserve"><value>aucune souris, clavier, caméra ou périphérique audio par défaut</value></data>
   <data name="LayoutUsbAudioShared" xml:space="preserve"><value>{0} partage son contrôleur USB avec la souris ou le clavier et reste donc sur le cœur USB. Pour lui donner son cœur, branchez-le sur un port d’un contrôleur sans souris ni clavier (voir la liste ci-dessus), puis rouvrez cette disposition.</value></data>
+  <data name="LayoutUsbAudioSharedOnly" xml:space="preserve"><value>{0} partage son contrôleur USB avec la souris ou le clavier et reste donc sur le cœur USB. Ce PC n’a aucun autre contrôleur USB fonctionnel où le déplacer.</value></data>
+  <data name="LayoutUsbMouseFirst" xml:space="preserve"><value>Le cœur USB est réservé aux contrôleurs avec la souris ou le clavier. Les autres contrôleurs USB utilisent le cœur réseau et n’interrompent donc pas la souris.</value></data>
   <data name="LayoutFrontJack" xml:space="preserve"><value>{0} est branché sur une prise en façade du boîtier : ce câble passe à l’intérieur et capte souvent des parasites. Pour le jeu, utilisez la prise à l’arrière de la carte mère.</value></data>
   <data name="LayoutLoadTitle" xml:space="preserve"><value>Charge mesurée maintenant sur 2 secondes (elle diffère pendant un jeu) :</value></data>
   <data name="LayoutLoadCpu" xml:space="preserve"><value>CPU {0} : {1:0} % occupé, {2:0.0} % interruptions et DPC, {3:0} interruptions/s</value></data>

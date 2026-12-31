@@ -84,6 +84,8 @@ Start mit erhöhten Rechten in einer sichtbaren Konsole mit eigenem Haftungsauss
   <data name="LayoutUsbAudio" xml:space="preserve"><value>Audio: {0}</value></data>
   <data name="LayoutUsbNothing" xml:space="preserve"><value>keine Maus, Tastatur, Kamera oder kein Standardaudiogerät</value></data>
   <data name="LayoutUsbAudioShared" xml:space="preserve"><value>{0} teilt sich den USB-Controller mit Maus oder Tastatur und bleibt daher auf dem USB-Kern. Für einen eigenen Kern schließen Sie das Gerät an einen Anschluss eines Controllers ohne Maus und Tastatur an (siehe Liste oben) und öffnen Sie diese Verteilung erneut.</value></data>
+  <data name="LayoutUsbAudioSharedOnly" xml:space="preserve"><value>{0} teilt sich den USB-Controller mit Maus oder Tastatur und bleibt daher auf dem USB-Kern. Dieser PC hat keinen anderen funktionierenden USB-Controller, an den es umgesteckt werden könnte.</value></data>
+  <data name="LayoutUsbMouseFirst" xml:space="preserve"><value>Der USB-Kern bleibt den Controllern mit Maus oder Tastatur vorbehalten. Die anderen USB-Controller nutzen den Netzwerkkern und unterbrechen so die Maus nicht.</value></data>
   <data name="LayoutFrontJack" xml:space="preserve"><value>{0} steckt in einer Frontblenden-Buchse des Gehäuses: Dieses Kabel verläuft im Gehäuse und fängt oft Störgeräusche ein. Nutzen Sie zum Spielen die Buchse an der Rückseite des Mainboards.</value></data>
   <data name="LayoutLoadTitle" xml:space="preserve"><value>Jetzt über 2 Sekunden gemessene Last (während eines Spiels ist sie anders):</value></data>
   <data name="LayoutLoadCpu" xml:space="preserve"><value>CPU {0}: {1:0} % ausgelastet, {2:0.0} % Interrupts und DPC, {3:0} Interrupts/s</value></data>

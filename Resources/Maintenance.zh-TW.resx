@@ -84,6 +84,8 @@
   <data name="LayoutUsbAudio" xml:space="preserve"><value>音訊：{0}</value></data>
   <data name="LayoutUsbNothing" xml:space="preserve"><value>沒有滑鼠、鍵盤、攝影機或預設音訊裝置</value></data>
   <data name="LayoutUsbAudioShared" xml:space="preserve"><value>{0} 與滑鼠或鍵盤共用 USB 控制器，因此留在 USB 核心上。若要為它分配獨立核心，請將其插入沒有滑鼠和鍵盤的控制器連接埠（見上面的清單），然後重新開啟此版面配置。</value></data>
+  <data name="LayoutUsbAudioSharedOnly" xml:space="preserve"><value>{0} 與滑鼠或鍵盤共用 USB 控制器，因此仍使用 USB 核心。這台電腦沒有其他正常運作的 USB 控制器可供改接。</value></data>
+  <data name="LayoutUsbMouseFirst" xml:space="preserve"><value>USB 核心保留給連接滑鼠或鍵盤的控制器。其他 USB 控制器使用網路核心，因此不會打斷滑鼠。</value></data>
   <data name="LayoutFrontJack" xml:space="preserve"><value>{0} 插在機箱前面板的插孔上：該線纜經過機箱內部，容易受到干擾。玩遊戲時請使用主板背面的插孔。</value></data>
   <data name="LayoutLoadTitle" xml:space="preserve"><value>目前測量 2 秒的負載（遊戲執行時會不同）：</value></data>
   <data name="LayoutLoadCpu" xml:space="preserve"><value>CPU {0}：佔用 {1:0}%，中斷和 DPC {2:0.0}%，每秒 {3:0} 次中斷</value></data>

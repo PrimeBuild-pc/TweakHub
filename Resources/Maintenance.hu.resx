@@ -84,6 +84,8 @@ Indítás emelt jogosultsággal látható konzolban, saját felelősségkizáró
   <data name="LayoutUsbAudio" xml:space="preserve"><value>hang: {0}</value></data>
   <data name="LayoutUsbNothing" xml:space="preserve"><value>nincs egér, billentyűzet, kamera vagy alapértelmezett hangeszköz</value></data>
   <data name="LayoutUsbAudioShared" xml:space="preserve"><value>{0} az egérrel vagy billentyűzettel osztozik az USB-vezérlőn, ezért az USB-magon marad. Ha saját magot szeretne neki, csatlakoztassa egy olyan vezérlő portjába, amelyen nincs egér és billentyűzet (lásd a fenti listát), majd nyissa meg újra ezt az elrendezést.</value></data>
+  <data name="LayoutUsbAudioSharedOnly" xml:space="preserve"><value>A(z) {0} közös USB-vezérlőn van az egérrel vagy a billentyűzettel, ezért az USB-magon marad. Ebben a gépben nincs másik működő USB-vezérlő, amelyre át lehetne tenni.</value></data>
+  <data name="LayoutUsbMouseFirst" xml:space="preserve"><value>Az USB-mag az egeret vagy billentyűzetet kiszolgáló vezérlőké. A többi USB-vezérlő a hálózati magot használja, így nem szakítja meg az egeret.</value></data>
   <data name="LayoutFrontJack" xml:space="preserve"><value>{0} a gépház előlapi csatlakozójába van dugva: ez a kábel a házon belül fut, és gyakran zajt szed fel. Játékhoz az alaplap hátsó csatlakozóját használja.</value></data>
   <data name="LayoutLoadTitle" xml:space="preserve"><value>Most, 2 másodperc alatt mért terhelés (játék futása közben más):</value></data>
   <data name="LayoutLoadCpu" xml:space="preserve"><value>CPU {0}: {1:0}% foglalt, {2:0.0}% megszakítás és DPC, {3:0} megszakítás/s</value></data>
