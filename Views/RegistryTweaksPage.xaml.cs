@@ -550,8 +550,11 @@ namespace TweakHub.Views
 
         private async void RiskExplanation_Click(object sender, RoutedEventArgs e)
         {
-            var risk = (sender as Hyperlink)?.DataContext switch
+            var link = sender as Hyperlink;
+            var risk = link?.DataContext switch
             {
+                PerformanceTweak tweak when link.Tag is "Evidence" => (tweak.EvidenceText, tweak.EvidenceHint),
+                PerformanceTweak tweak when link.Tag is "Cost" => (tweak.CostText, tweak.CostHint),
                 PerformanceTweak tweak => (tweak.RiskText, tweak.RiskHint),
                 CustomRegistryTweak tweak => (tweak.RiskText, tweak.RiskHint),
                 _ => default
@@ -685,7 +688,7 @@ namespace TweakHub.Views
             }
             catch (Win32Exception)
             {
-                await AppDialog.ShowErrorAsync(Window.GetWindow(this), L.Get("Tweaks:DetailMicrosoftDocumentation"),
+                await AppDialog.ShowErrorAsync(Window.GetWindow(this), L.Get("Tweaks:DetailDocumentation"),
                     L.Format("Repair:LinkError", e.Uri.AbsoluteUri));
             }
         }

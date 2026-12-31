@@ -20,6 +20,21 @@ namespace TweakHub.Models
         public override string ToString() => Name;
     }
 
+    /// <summary>What backs the claim a tweak makes. A new tweak starts unclassified, which is never recommended and fails the tests.</summary>
+    public enum TweakEvidence
+    {
+        Unclassified,
+        /// <summary>Only third parties report it, or the exact value written has no source.</summary>
+        Anecdotal,
+        /// <summary><see cref="PerformanceTweak.DocumentationUri"/> was read and supports the claim.</summary>
+        Documented,
+        /// <summary>Measured by this project.</summary>
+        Measured
+    }
+
+    /// <summary>What the user gives up; separate from <see cref="PerformanceTweak.RiskLevel"/>, which is about breaking something.</summary>
+    public enum TweakCost { Unclassified, Free, Small, High }
+
     public enum TweakOperationState { Idle, Applying, Failed }
 
     public class PerformanceTweak : System.ComponentModel.INotifyPropertyChanged
@@ -43,6 +58,8 @@ namespace TweakHub.Models
         public TweakType Type { get; set; }
         public string TradeOff { get; init; } = string.Empty;
         public Uri? DocumentationUri { get; init; }
+        public TweakEvidence Evidence { get; init; }
+        public TweakCost Cost { get; init; }
         public override string ToString() => Name;
         public bool IsEnabled
         {
@@ -67,7 +84,7 @@ namespace TweakHub.Models
         public bool RequiresRestart { get; set; }
         public string RestartRequirement => RequiresRestart
             ? TweakHub.Localization.L.Get("Tweaks:DetailRestartWindows")
-            : DocumentationUri is not null ? TweakHub.Localization.L.Get("Tweaks:DetailNoRestart") : string.Empty;
+            : Type == TweakType.Power ? TweakHub.Localization.L.Get("Tweaks:DetailNoRestart") : string.Empty;
         public bool IsRestartPending
         {
             get => _isRestartPending;
@@ -89,6 +106,10 @@ namespace TweakHub.Models
         public string RiskClass => LowersSecurity ? "Danger" : CosmeticIds.Contains(Id) ? "Cosmetic" : RiskLevel <= 2 ? "Safe" : RiskLevel == 3 ? "Moderate" : "Caution";
         public string RiskText => TweakHub.Localization.L.Get($"Tweaks:Risk{RiskClass}");
         public string RiskHint => TweakHub.Localization.L.Get($"Tweaks:Risk{RiskClass}Hint");
+        public string EvidenceText => Evidence == TweakEvidence.Unclassified ? string.Empty : TweakHub.Localization.L.Get($"Tweaks:Evidence{Evidence}");
+        public string EvidenceHint => Evidence == TweakEvidence.Unclassified ? string.Empty : TweakHub.Localization.L.Get($"Tweaks:Evidence{Evidence}Hint");
+        public string CostText => Cost == TweakCost.Unclassified ? string.Empty : TweakHub.Localization.L.Get($"Tweaks:Cost{Cost}");
+        public string CostHint => Cost == TweakCost.Unclassified ? string.Empty : TweakHub.Localization.L.Get($"Tweaks:Cost{Cost}Hint");
 
         /// <summary>Why this PC cannot use the tweak; empty when it can.</summary>
         public string UnavailableReason

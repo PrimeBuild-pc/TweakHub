@@ -2,6 +2,7 @@ using System.IO;
 using Microsoft.Win32;
 using NUnit.Framework;
 using TweakHub.Localization;
+using TweakHub.Models;
 using TweakHub.Services;
 
 namespace TweakHub.Tests;
@@ -47,7 +48,7 @@ public class ManualUpdatesTests
         Assert.That(ReadsAsOn(WindowsUpdatePreset.Security), Is.True);
         Assert.That(ReadsAsOn(WindowsUpdatePreset.Default), Is.False);
         Assert.That(ReadsAsOn(WindowsUpdatePreset.Disabled), Is.False);
-        Assert.That(TweakService.IsRecommended(new() { Id = "manual_windows_updates" }), Is.False);
+        Assert.That(TweakService.IsRecommended(new() { Id = "manual_windows_updates", Evidence = TweakEvidence.Documented, Cost = TweakCost.Small }), Is.False);
     }
 
     [Test]

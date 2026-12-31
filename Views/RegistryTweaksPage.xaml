@@ -80,7 +80,11 @@
                                             </DataTrigger>
                                         </Style.Triggers>
                                     </Style>
-                                </Hyperlink.Style><Run Text="{Binding RiskText, Mode=OneWay}"/></Hyperlink>
+                                </Hyperlink.Style><Run Text="{Binding RiskText, Mode=OneWay}"/></Hyperlink><Run Text="  ·&#x00A0;"/><Hyperlink
+                                FontSize="12" ToolTip="{Binding EvidenceHint}" Tag="Evidence" Click="RiskExplanation_Click"
+                                Style="{StaticResource RiskExplanationLinkStyle}"><Run Text="{Binding EvidenceText, Mode=OneWay}"/></Hyperlink><Run Text="  ·&#x00A0;"/><Hyperlink
+                                FontSize="12" ToolTip="{Binding CostHint}" Tag="Cost" Click="RiskExplanation_Click"
+                                Style="{StaticResource RiskExplanationLinkStyle}"><Run Text="{Binding CostText, Mode=OneWay}"/></Hyperlink>
                         </TextBlock>
                         <StackPanel x:Name="RowActions" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                             <TextBlock Text="&#xE814;" FontFamily="{StaticResource FluentIconFont}" FontSize="14" VerticalAlignment="Center"
@@ -169,7 +173,7 @@
                             </TextBlock.Style>
                             <Hyperlink NavigateUri="{Binding DocumentationUri}" RequestNavigate="Documentation_RequestNavigate"
                                        Style="{StaticResource RiskExplanationLinkStyle}">
-                                <Run Text="{loc:Loc Tweaks:DetailMicrosoftDocumentation}"/>
+                                <Run Text="{loc:Loc Tweaks:DetailDocumentation}"/>
                             </Hyperlink>
                         </TextBlock>
                         <Border Style="{StaticResource TweakCommandSurfaceStyle}">

@@ -409,7 +409,7 @@ Speicherort: {1}</value>
     <value>Alle empfohlenen Tweaks anwenden</value>
   </data>
   <data name="ApplyAllRecommendedMessage" xml:space="preserve">
-    <value>Dies wendet das Leistungs- und Maximal-Datenschutz-Paket sowie den Windows-Update-Modus „Sicherheit“ an. Es enthält eingreifende Datenschutzrichtlinien, die Windows-Funktionen oder Geräteintegrationen deaktivieren können. SysMain, Prefetch und Vollbildoptimierungen bleiben unverändert, da ihr Deaktivieren die Leistung mindern kann; die Netzwerkvorgabe für niedrige Latenz bleibt Ihnen überlassen.
+    <value>Dies wendet die Tweaks mit geprüfter Quelle und keinem oder kleinem Nachteil sowie den Windows-Update-Modus „Sicherheit“ an. Einige Datenschutzrichtlinien schalten Windows-Funktionen wie Copilot und Recall ab. Alle anderen Tweaks bleiben Ihnen überlassen.
 
 Vor den Änderungen wird automatisch eine Sicherung erstellt.</value>
   </data>
@@ -965,7 +965,7 @@ Unter Home können Sie Updates weiterhin in Einstellungen &gt; Windows Update bi
   <data name="DetailHibernation" xml:space="preserve"><value>Ein Laptop kann die Sitzung dann nicht mehr auf den Datenträger sichern, bevor der Akku leer ist. Lassen Sie den Ruhezustand verfügbar, wenn Sie sich zum Fortsetzen Ihrer Arbeit darauf verlassen.</value></data>
   <data name="DetailRestartWindows" xml:space="preserve"><value>Starten Sie Windows neu, um die Prüfung abzuschließen.</value></data>
   <data name="DetailNoRestart" xml:space="preserve"><value>Kein Neustart erforderlich.</value></data>
-  <data name="DetailMicrosoftDocumentation" xml:space="preserve"><value>Microsoft-Dokumentation</value></data>
+  <data name="DetailDocumentation" xml:space="preserve"><value>Dokumentation</value></data>
   <data name="TweakOperationBusy" xml:space="preserve"><value>Ein anderer Vorgang läuft. Warten Sie, bis er beendet ist, und versuchen Sie es erneut.</value></data>
   <data name="TweakVerificationFailed" xml:space="preserve"><value>TweakHub konnte den angeforderten Zustand nicht bestätigen. Aktualisieren Sie und prüfen Sie den aktuellen Zustand, bevor Sie es erneut versuchen.</value></data>
   <data name="RegistryChangedBeforeApply" xml:space="preserve"><value>Der Registrierungswert hat sich während der Vorbereitung geändert. Aktualisieren Sie die Vorschau, bevor Sie es erneut versuchen.</value></data>
@@ -977,4 +977,16 @@ Unter Home können Sie Updates weiterhin in Einstellungen &gt; Windows Update bi
   <data name="ManualUpdatesName" xml:space="preserve"><value>Manuelle Windows-Updates</value></data>
   <data name="ManualUpdatesDescription" xml:space="preserve"><value>Windows meldet verfügbare Updates und wartet, bis Sie die Schaltfläche drücken, bevor es sie herunterlädt und installiert. Solange Sie angemeldet sind, startet es nicht von selbst neu. Installieren Sie die Updates selbst: Ein aufgeschobenes Update ist ein Sicherheitsrisiko. Windows Home ignoriert diese Einstellung möglicherweise.</value></data>
   <data name="ManualUpdatesDisabledMode" xml:space="preserve"><value>Windows Update ist im Modus „Deaktiviert“, daher kann dieser Schalter nicht wirken. Wenden Sie zuerst oben auf dieser Seite einen anderen Modus an. Es wurde nichts geändert.</value></data>
+  <data name="EvidenceMeasured" xml:space="preserve"><value>Gemessen</value></data>
+  <data name="EvidenceMeasuredHint" xml:space="preserve"><value>Das TweakHub-Projekt hat diese Wirkung selbst gemessen.</value></data>
+  <data name="EvidenceDocumented" xml:space="preserve"><value>Dokumentiert</value></data>
+  <data name="EvidenceDocumentedHint" xml:space="preserve"><value>Eine von uns geprüfte Quelle, in den Details verlinkt, beschreibt diese Einstellung und ihre Wirkung. Sie verspricht keinen schnelleren PC.</value></data>
+  <data name="EvidenceAnecdotal" xml:space="preserve"><value>Nur Berichte</value></data>
+  <data name="EvidenceAnecdotalHint" xml:space="preserve"><value>Keine verlässliche Quelle bestätigt die Wirkung, nur Berichte von Benutzern. Nie Teil der empfohlenen Auswahl.</value></data>
+  <data name="CostFree" xml:space="preserve"><value>Kein Nachteil</value></data>
+  <data name="CostFreeHint" xml:space="preserve"><value>Sie verzichten auf nichts, was Ihnen normalerweise auffallen würde.</value></data>
+  <data name="CostSmall" xml:space="preserve"><value>Kleiner Nachteil</value></data>
+  <data name="CostSmallHint" xml:space="preserve"><value>Sie verzichten auf eine Nebenfunktion oder wenige Ressourcen.</value></data>
+  <data name="CostHigh" xml:space="preserve"><value>Großer Nachteil</value></data>
+  <data name="CostHighHint" xml:space="preserve"><value>Sie verzichten auf eine wichtige Funktion oder einen Schutz oder verbrauchen deutlich mehr Strom. Nie Teil der empfohlenen Auswahl.</value></data>
 </root>
