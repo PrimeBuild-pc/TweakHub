@@ -38,6 +38,21 @@ public class InterruptLayoutTests
     }
 
     [Test]
+    public void TheSharedCoreNoteIsAlsoTrueOnHybridCpusWithMoreThanSixCores()
+    {
+        // Core Ultra 7 258V: 4 P-cores (CPU 0-3) and 4 LP E-cores, so 8 cores but only 3 to choose from.
+        Assert.That(InterruptLayoutPlanner.Plan(Cpus(8, smt: 1, efficiency: core => (byte)(core < 4 ? 1 : 0)), []).SharedNetworkAudio, Is.True);
+
+        var manager = new System.Resources.ResourceManager("TweakHub.Resources.Maintenance", typeof(L).Assembly);
+        Assert.Multiple(() =>
+        {
+            foreach (var (code, _) in L.Languages)
+                Assert.That(manager.GetString("LayoutNoteShared", new System.Globalization.CultureInfo(code)),
+                    Does.Not.Contain("6").And.Not.Contain("شش"), code);
+        });
+    }
+
+    [Test]
     public void HybridUsesOnlyPerformanceCores()
     {
         // 8 P-cores with SMT (CPU 0-15, class 1), then 16 E-cores (class 0).
