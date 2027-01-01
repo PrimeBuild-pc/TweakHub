@@ -96,7 +96,7 @@ internal static class InterruptLayoutPlanner
         var all = devices.ToList();
         var mouseKnown = all.Any(device => device.Working && RoleOf(device) == InterruptRole.Usb && usb?.GetValueOrDefault(device.Id)?.Mouse == true);
         return all.Select(device => (Device: device, Role: RoleOf(device)))
-            .Where(item => item.Role is { } role && layout.CpuByRole.ContainsKey(role))
+            .Where(item => item.Role is { } role && layout.CpuByRole.ContainsKey(role) && item.Device.Policy != InterruptDevice.SpreadMessagesPolicy)
             .Select(item =>
             {
                 var role = item.Role!.Value;

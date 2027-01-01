@@ -49,6 +49,8 @@ public sealed record InterruptDevice(string Id, string Name, string Class, bool 
 
     // IrqPolicySpecifiedProcessors: the device only interrupts the CPUs in AssignmentSetOverride.
     public const int SpecifiedProcessorsPolicy = 4;
+    // IrqPolicySpreadMessagesAcrossAllProcessors: the driver asked Windows to use every CPU, so the layout leaves it alone.
+    public const int SpreadMessagesPolicy = 5;
     public bool HasAffinity => Policy == SpecifiedProcessorsPolicy && AffinityMask != 0;
     public string ModeText => L.Get(!MsiCapable ? "Devices:InterruptLineBased" : MsiEnabled ? "Devices:InterruptMsi" : "Devices:InterruptLineBased");
     public string PriorityText => L.Get($"Devices:Priority{Priority}");
@@ -235,7 +237,8 @@ public sealed class InterruptService
         InterruptPriority? priority = lastWrite(affinityKey, "DevicePriority")?.Value is int level && level != (int)device.Priority
             ? (InterruptPriority)level : null;
         ulong? affinity = null;
-        if (lastWrite(affinityKey, "DevicePolicy") is { } policy)
+        // A spread policy that came back is the driver's own choice, for example after an update.
+        if (device.Policy != InterruptDevice.SpreadMessagesPolicy && lastWrite(affinityKey, "DevicePolicy") is { } policy)
         {
             var wanted = policy.Value is InterruptDevice.SpecifiedProcessorsPolicy ? ReadMask(lastWrite(affinityKey, "AssignmentSetOverride")?.Value) : 0;
             // No policy written means "automatic": only another fixed choice of processors contradicts it.
