@@ -436,6 +436,22 @@ public class InterruptLayoutTests
     }
 
     [Test]
+    public void DevicesWhoseDriverSpreadsInterruptsAreLeftAlone()
+    {
+        var device = new InterruptDevice(@"PCI\NET\1", "Network", "Net", true, true, 8, InterruptPriority.Undefined, InterruptDevice.SpreadMessagesPolicy, 0);
+        var layout = InterruptLayoutPlanner.Plan(Cpus(8), []);
+        RegistryValueChange? Written(string key, string name) =>
+            InterruptService.BuildChanges(device, null, null, CpuTopology.AllowedMask & (~CpuTopology.AllowedMask + 1)).FirstOrDefault(change => change.KeyPath == key && change.ValueName == name);
+        Assert.Multiple(() =>
+        {
+            Assert.That(InterruptLayoutPlanner.Rows(layout, [device]), Is.Empty);
+            Assert.That(InterruptLayoutPlanner.Rows(layout, [device with { Policy = 0 }]), Has.Count.EqualTo(1));
+            Assert.That(InterruptService.Drift(device, Written), Is.Null, "the driver's choice is not reported as a change to undo");
+            Assert.That(InterruptService.Drift(device with { Policy = 0 }, Written), Is.Not.Null);
+        });
+    }
+
+    [Test]
     public void DriftTextNamesOnlyTheSettingsThatChanged()
     {
         var device = new InterruptDevice(@"PCI\A\1", "Adapter", "Net", true, false, null, InterruptPriority.Undefined, 0, 0);
