@@ -1787,4 +1787,64 @@ The address is already copied. Open {0}, click the address bar, press Ctrl+V and
   <data name="GamingImpactChromePehMetrics" xml:space="preserve">
     <value>Chrome's helper no longer sends its usage metrics.</value>
   </data>
+  <data name="CheckTitle" xml:space="preserve">
+    <value>Programs worth checking</value>
+  </data>
+  <data name="CheckDescription" xml:space="preserve">
+    <value>Crosses connections, startup entries and digital signatures and lists only the programs where several signals come together. It is not an antivirus and changes nothing.</value>
+  </data>
+  <data name="CheckButton" xml:space="preserve">
+    <value>Check programs</value>
+  </data>
+  <data name="CheckRunning" xml:space="preserve">
+    <value>Checking connections, startup entries and signatures…</value>
+  </data>
+  <data name="CheckFound" xml:space="preserve">
+    <value>Programs worth checking: {0}. A reason is a fact to verify, not proof of malware.</value>
+  </data>
+  <data name="CheckEmpty" xml:space="preserve">
+    <value>Nothing worth checking was found. This does not mean the PC is clean.</value>
+  </data>
+  <data name="CheckPartial" xml:space="preserve">
+    <value>This check ran without administrator rights: some processes could not be read.</value>
+  </data>
+  <data name="CheckLevelWarning" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="CheckLevelCheck" xml:space="preserve">
+    <value>Worth checking</value>
+  </data>
+  <data name="CheckConnections" xml:space="preserve">
+    <value>Public connections</value>
+  </data>
+  <data name="CheckStartup" xml:space="preserve">
+    <value>Automatic start</value>
+  </data>
+  <data name="CheckReasonSystemName" xml:space="preserve">
+    <value>Uses the name of a Windows process but does not run from {0}</value>
+  </data>
+  <data name="CheckReasonBadSignature" xml:space="preserve">
+    <value>It is signed, but the file no longer matches its signature</value>
+  </data>
+  <data name="CheckReasonRecycleBin" xml:space="preserve">
+    <value>Runs from the Recycle Bin</value>
+  </data>
+  <data name="CheckReasonDoubleExtension" xml:space="preserve">
+    <value>The file name has two extensions and looks like a document</value>
+  </data>
+  <data name="CheckReasonUnsignedTemp" xml:space="preserve">
+    <value>Unsigned, in a temporary folder</value>
+  </data>
+  <data name="CheckReasonUnsignedNetwork" xml:space="preserve">
+    <value>Unsigned, in a folder you can write to, and connected to the internet</value>
+  </data>
+  <data name="CheckReasonUnsignedStartup" xml:space="preserve">
+    <value>Unsigned, in a folder you can write to, and starts automatically</value>
+  </data>
+  <data name="CheckReasonScriptPath" xml:space="preserve">
+    <value>The startup entry “{0}” runs a script or library from Temp or AppData</value>
+  </data>
+  <data name="CheckReasonScriptEncoded" xml:space="preserve">
+    <value>The startup entry “{0}” runs an encoded command</value>
+  </data>
 </root>

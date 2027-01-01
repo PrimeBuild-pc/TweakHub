@@ -1787,4 +1787,64 @@ Adres jest już skopiowany. Otwórz {0}, kliknij pasek adresu, naciśnij Ctrl+V,
   <data name="GamingImpactChromePehMetrics" xml:space="preserve">
     <value>Pomocnik Chrome nie wysyła już metryk użycia.</value>
   </data>
+  <data name="CheckTitle" xml:space="preserve">
+    <value>Programy warte sprawdzenia</value>
+  </data>
+  <data name="CheckDescription" xml:space="preserve">
+    <value>Zestawia połączenia, wpisy autostartu i podpisy cyfrowe i pokazuje tylko programy, w których zbiega się kilka sygnałów. To nie jest antywirus i niczego nie zmienia.</value>
+  </data>
+  <data name="CheckButton" xml:space="preserve">
+    <value>Sprawdź programy</value>
+  </data>
+  <data name="CheckRunning" xml:space="preserve">
+    <value>Sprawdzanie połączeń, wpisów autostartu i podpisów…</value>
+  </data>
+  <data name="CheckFound" xml:space="preserve">
+    <value>Programy warte sprawdzenia: {0}. Powód to fakt do zweryfikowania, a nie dowód na złośliwe oprogramowanie.</value>
+  </data>
+  <data name="CheckEmpty" xml:space="preserve">
+    <value>Nie znaleziono niczego do sprawdzenia. Nie oznacza to, że komputer jest czysty.</value>
+  </data>
+  <data name="CheckPartial" xml:space="preserve">
+    <value>Sprawdzenie wykonano bez uprawnień administratora: części procesów nie udało się odczytać.</value>
+  </data>
+  <data name="CheckLevelWarning" xml:space="preserve">
+    <value>Ostrzeżenie</value>
+  </data>
+  <data name="CheckLevelCheck" xml:space="preserve">
+    <value>Do sprawdzenia</value>
+  </data>
+  <data name="CheckConnections" xml:space="preserve">
+    <value>Połączenia publiczne</value>
+  </data>
+  <data name="CheckStartup" xml:space="preserve">
+    <value>Uruchamianie automatyczne</value>
+  </data>
+  <data name="CheckReasonSystemName" xml:space="preserve">
+    <value>Używa nazwy procesu systemu Windows, ale nie działa z folderu {0}</value>
+  </data>
+  <data name="CheckReasonBadSignature" xml:space="preserve">
+    <value>Jest podpisany, ale plik nie zgadza się już z podpisem</value>
+  </data>
+  <data name="CheckReasonRecycleBin" xml:space="preserve">
+    <value>Uruchamia się z Kosza</value>
+  </data>
+  <data name="CheckReasonDoubleExtension" xml:space="preserve">
+    <value>Nazwa ma dwa rozszerzenia i wygląda jak dokument</value>
+  </data>
+  <data name="CheckReasonUnsignedTemp" xml:space="preserve">
+    <value>Bez podpisu, w folderze tymczasowym</value>
+  </data>
+  <data name="CheckReasonUnsignedNetwork" xml:space="preserve">
+    <value>Bez podpisu, w folderze zapisywalnym przez użytkownika i połączony z Internetem</value>
+  </data>
+  <data name="CheckReasonUnsignedStartup" xml:space="preserve">
+    <value>Bez podpisu, w folderze zapisywalnym przez użytkownika i uruchamia się automatycznie</value>
+  </data>
+  <data name="CheckReasonScriptPath" xml:space="preserve">
+    <value>Wpis autostartu „{0}” uruchamia skrypt lub bibliotekę z Temp albo AppData</value>
+  </data>
+  <data name="CheckReasonScriptEncoded" xml:space="preserve">
+    <value>Wpis autostartu „{0}” uruchamia zakodowane polecenie</value>
+  </data>
 </root>

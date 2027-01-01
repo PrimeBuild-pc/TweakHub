@@ -1787,4 +1787,64 @@ L’adresse est déjà copiée. Ouvrez {0}, cliquez dans la barre d’adresse, a
   <data name="GamingImpactChromePehMetrics" xml:space="preserve">
     <value>L’assistant de Chrome n’envoie plus ses statistiques d’utilisation.</value>
   </data>
+  <data name="CheckTitle" xml:space="preserve">
+    <value>Programmes à vérifier</value>
+  </data>
+  <data name="CheckDescription" xml:space="preserve">
+    <value>Croise les connexions, les entrées de démarrage et les signatures numériques et ne liste que les programmes où plusieurs signaux se cumulent. Ce n’est pas un antivirus et rien n’est modifié.</value>
+  </data>
+  <data name="CheckButton" xml:space="preserve">
+    <value>Vérifier les programmes</value>
+  </data>
+  <data name="CheckRunning" xml:space="preserve">
+    <value>Vérification des connexions, des entrées de démarrage et des signatures…</value>
+  </data>
+  <data name="CheckFound" xml:space="preserve">
+    <value>Programmes à vérifier : {0}. Un motif est un fait à contrôler, pas la preuve d’un logiciel malveillant.</value>
+  </data>
+  <data name="CheckEmpty" xml:space="preserve">
+    <value>Rien à vérifier n’a été trouvé. Cela ne signifie pas que le PC est sain.</value>
+  </data>
+  <data name="CheckPartial" xml:space="preserve">
+    <value>Cette vérification a été effectuée sans droits d’administrateur : certains processus n’ont pas pu être lus.</value>
+  </data>
+  <data name="CheckLevelWarning" xml:space="preserve">
+    <value>Avertissement</value>
+  </data>
+  <data name="CheckLevelCheck" xml:space="preserve">
+    <value>À vérifier</value>
+  </data>
+  <data name="CheckConnections" xml:space="preserve">
+    <value>Connexions publiques</value>
+  </data>
+  <data name="CheckStartup" xml:space="preserve">
+    <value>Démarrage automatique</value>
+  </data>
+  <data name="CheckReasonSystemName" xml:space="preserve">
+    <value>Porte le nom d’un processus Windows mais ne s’exécute pas depuis {0}</value>
+  </data>
+  <data name="CheckReasonBadSignature" xml:space="preserve">
+    <value>Signé, mais le fichier ne correspond plus à sa signature</value>
+  </data>
+  <data name="CheckReasonRecycleBin" xml:space="preserve">
+    <value>S’exécute depuis la Corbeille</value>
+  </data>
+  <data name="CheckReasonDoubleExtension" xml:space="preserve">
+    <value>Le nom comporte deux extensions et ressemble à un document</value>
+  </data>
+  <data name="CheckReasonUnsignedTemp" xml:space="preserve">
+    <value>Non signé, dans un dossier temporaire</value>
+  </data>
+  <data name="CheckReasonUnsignedNetwork" xml:space="preserve">
+    <value>Non signé, dans un dossier accessible en écriture et connecté à Internet</value>
+  </data>
+  <data name="CheckReasonUnsignedStartup" xml:space="preserve">
+    <value>Non signé, dans un dossier accessible en écriture et démarre automatiquement</value>
+  </data>
+  <data name="CheckReasonScriptPath" xml:space="preserve">
+    <value>L’entrée de démarrage « {0} » exécute un script ou une bibliothèque depuis Temp ou AppData</value>
+  </data>
+  <data name="CheckReasonScriptEncoded" xml:space="preserve">
+    <value>L’entrée de démarrage « {0} » exécute une commande encodée</value>
+  </data>
 </root>

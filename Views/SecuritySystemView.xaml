@@ -9,6 +9,7 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="SectionStyles.xaml"/>
             </ResourceDictionary.MergedDictionaries>
+            <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
         </ResourceDictionary>
     </UserControl.Resources>
 
@@ -75,6 +76,92 @@
                     </StackPanel>
                 </Border>
             </UniformGrid>
+
+            <!-- Programs worth checking: on demand, read-only, several signals crossed. -->
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="{loc:Loc Security:CheckTitle}" Style="{StaticResource SectionTitleStyle}" Margin="0,0,0,4"/>
+                            <TextBlock Text="{loc:Loc Security:CheckDescription}" Style="{StaticResource DescriptionTextStyle}" TextWrapping="Wrap"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
+                            <Button x:Name="CheckCancelButton" Content="{loc:Loc Tools:Cancel}" Click="CancelCheck_Click" Visibility="Collapsed"
+                                    Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,0"/>
+                            <Button x:Name="CheckButton" Click="CheckPrograms_Click" Style="{StaticResource ModernButtonStyle}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE721;" Style="{StaticResource IconTextStyle}" Margin="0,0,6,0"/>
+                                    <TextBlock Text="{loc:Loc Security:CheckButton}"/>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                    <StackPanel x:Name="CheckProgress" Margin="0,12,0,0" Visibility="Collapsed">
+                        <ProgressBar IsIndeterminate="True"/>
+                        <TextBlock Text="{loc:Loc Security:CheckRunning}" Style="{StaticResource DescriptionTextStyle}" Margin="0,6,0,0"/>
+                    </StackPanel>
+                    <TextBlock x:Name="CheckSummary" Style="{StaticResource DescriptionTextStyle}" TextWrapping="Wrap" Margin="0,12,0,0" Visibility="Collapsed"/>
+                    <ItemsControl x:Name="ProgramsList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderThickness="0,1,0,0" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}" Padding="0,10" Margin="0,4,0,0">
+                                    <StackPanel>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="&#xE7BA;" Margin="0,0,8,0">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock" BasedOn="{StaticResource IconTextStyle}">
+                                                        <Setter Property="Foreground" Value="{DynamicResource WarningBrush}"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsWarning}" Value="True">
+                                                                <Setter Property="Foreground" Value="{DynamicResource DangerBrush}"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Margin="0,0,8,0"/>
+                                            <TextBlock Text="{Binding LevelText}"/>
+                                        </StackPanel>
+                                        <TextBlock Text="{Binding Path}" Style="{StaticResource DescriptionTextStyle}" TextWrapping="Wrap"/>
+                                        <TextBlock Text="{Binding TrustText}" Style="{StaticResource DescriptionTextStyle}" FontSize="11"/>
+                                        <TextBlock Text="{Binding ReasonsText}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                                        <StackPanel Margin="0,6,0,0" Visibility="{Binding HasConnections, Converter={StaticResource BoolToVisibility}}">
+                                            <TextBlock Text="{loc:Loc Security:CheckConnections}" Style="{StaticResource LabelTextStyle}"/>
+                                            <ItemsControl ItemsSource="{Binding PublicConnections}">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <TextBlock Text="{Binding RemoteText}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                                            <Button Click="CheckRemoteAddress_Click" Style="{StaticResource SmallIconButtonStyle}"
+                                                                    ToolTip="{loc:Loc Security:CheckRemoteAddress}" AutomationProperties.Name="{loc:Loc Security:CheckRemoteAddress}">
+                                                                <TextBlock Text="&#xE774;" Style="{StaticResource IconTextStyle}" FontSize="12"/>
+                                                            </Button>
+                                                        </StackPanel>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </StackPanel>
+                                        <StackPanel Margin="0,6,0,0" Visibility="{Binding HasStartup, Converter={StaticResource BoolToVisibility}}">
+                                            <TextBlock Text="{loc:Loc Security:CheckStartup}" Style="{StaticResource LabelTextStyle}"/>
+                                            <TextBlock Text="{Binding StartupText}" TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                        <WrapPanel Margin="0,8,0,0">
+                                            <Button Content="{loc:Loc Security:OpenLocation}" Click="OpenLocation_Click" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,4"/>
+                                            <Button Content="{loc:Loc Security:AnalyzeFile}" Click="AnalyzeFile_Click" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,4"/>
+                                            <Button Content="{loc:Loc Security:StartupOpenPage}" Click="OpenStartup_Click" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,4"
+                                                    Visibility="{Binding HasStartup, Converter={StaticResource BoolToVisibility}}"/>
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
 
             <!-- Connections -->
             <Border Style="{StaticResource CardStyle}">
