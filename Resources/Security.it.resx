@@ -1787,4 +1787,64 @@ L'indirizzo è già copiato. Apri {0}, fai clic sulla barra degli indirizzi, pre
   <data name="GamingImpactChromePehMetrics" xml:space="preserve">
     <value>L'assistente di Chrome non invia più le metriche d'uso.</value>
   </data>
+  <data name="CheckTitle" xml:space="preserve">
+    <value>Programmi da controllare</value>
+  </data>
+  <data name="CheckDescription" xml:space="preserve">
+    <value>Incrocia connessioni, voci di avvio e firme digitali ed elenca solo i programmi in cui più segnali si sommano. Non è un antivirus e non modifica nulla.</value>
+  </data>
+  <data name="CheckButton" xml:space="preserve">
+    <value>Controlla programmi</value>
+  </data>
+  <data name="CheckRunning" xml:space="preserve">
+    <value>Controllo di connessioni, voci di avvio e firme…</value>
+  </data>
+  <data name="CheckFound" xml:space="preserve">
+    <value>Programmi da controllare: {0}. Un motivo è un fatto da verificare, non la prova che sia malware.</value>
+  </data>
+  <data name="CheckEmpty" xml:space="preserve">
+    <value>Nessun elemento da controllare. Non significa che il PC sia pulito.</value>
+  </data>
+  <data name="CheckPartial" xml:space="preserve">
+    <value>Il controllo è stato eseguito senza diritti di amministratore: alcuni processi non sono leggibili.</value>
+  </data>
+  <data name="CheckLevelWarning" xml:space="preserve">
+    <value>Avviso</value>
+  </data>
+  <data name="CheckLevelCheck" xml:space="preserve">
+    <value>Da controllare</value>
+  </data>
+  <data name="CheckConnections" xml:space="preserve">
+    <value>Connessioni pubbliche</value>
+  </data>
+  <data name="CheckStartup" xml:space="preserve">
+    <value>Avvio automatico</value>
+  </data>
+  <data name="CheckReasonSystemName" xml:space="preserve">
+    <value>Usa il nome di un processo di Windows ma non si trova in {0}</value>
+  </data>
+  <data name="CheckReasonBadSignature" xml:space="preserve">
+    <value>È firmato, ma il file non corrisponde più alla firma</value>
+  </data>
+  <data name="CheckReasonRecycleBin" xml:space="preserve">
+    <value>Si avvia dal Cestino</value>
+  </data>
+  <data name="CheckReasonDoubleExtension" xml:space="preserve">
+    <value>Il nome ha due estensioni e sembra un documento</value>
+  </data>
+  <data name="CheckReasonUnsignedTemp" xml:space="preserve">
+    <value>Senza firma, in una cartella temporanea</value>
+  </data>
+  <data name="CheckReasonUnsignedNetwork" xml:space="preserve">
+    <value>Senza firma, in una cartella scrivibile dall'utente, e connesso a Internet</value>
+  </data>
+  <data name="CheckReasonUnsignedStartup" xml:space="preserve">
+    <value>Senza firma, in una cartella scrivibile dall'utente, e si avvia automaticamente</value>
+  </data>
+  <data name="CheckReasonScriptPath" xml:space="preserve">
+    <value>La voce di avvio «{0}» esegue uno script o una libreria da Temp o AppData</value>
+  </data>
+  <data name="CheckReasonScriptEncoded" xml:space="preserve">
+    <value>La voce di avvio «{0}» esegue un comando codificato</value>
+  </data>
 </root>

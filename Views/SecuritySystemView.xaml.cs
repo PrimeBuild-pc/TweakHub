@@ -12,6 +12,8 @@ public partial class SecuritySystemView : UserControl
 {
     private SystemTriage? _triage;
     private string? _processFilter;
+    private IReadOnlyList<SuspiciousProgram>? _programs;
+    private CancellationTokenSource? _check;
 
     public event Action<string>? AnalyzeFileRequested;
 
@@ -28,13 +30,15 @@ public partial class SecuritySystemView : UserControl
 
     public async Task ScanAsync(bool elevated)
     {
-        ScanButton.IsEnabled = ElevatedScanButton.IsEnabled = ExportButton.IsEnabled = false;
+        ScanButton.IsEnabled = ElevatedScanButton.IsEnabled = ExportButton.IsEnabled = CheckButton.IsEnabled = false;
         Loading.Show(L.Get("Security:SystemScanning"));
         ErrorText.Visibility = Visibility.Collapsed;
         try
         {
             _triage = await SystemTriageService.Instance.CollectAsync(elevated);
             _processFilter = null;
+            // The list belongs to the data it was made from.
+            ShowPrograms(null);
             Render();
             StatusText.Text = L.Format(_triage.Elevated ? "Security:SystemScannedElevated" : "Security:SystemScannedPartial",
                 DateTime.Now.ToString("t", L.Culture));
@@ -48,9 +52,63 @@ public partial class SecuritySystemView : UserControl
         finally
         {
             Loading.Hide();
-            ScanButton.IsEnabled = ElevatedScanButton.IsEnabled = true;
+            ScanButton.IsEnabled = ElevatedScanButton.IsEnabled = CheckButton.IsEnabled = true;
             ExportButton.IsEnabled = _triage != null;
         }
+    }
+
+    // Connections and startup entries together, then only the combinations worth a look. Read-only.
+    private async void CheckPrograms_Click(object sender, RoutedEventArgs e)
+    {
+        ScanButton.IsEnabled = ElevatedScanButton.IsEnabled = ExportButton.IsEnabled = CheckButton.IsEnabled = false;
+        CheckCancelButton.Visibility = CheckProgress.Visibility = Visibility.Visible;
+        ErrorText.Visibility = Visibility.Collapsed;
+        ShowPrograms(null);
+        using var check = _check = new CancellationTokenSource();
+        try
+        {
+            var (triage, programs) = await Task.Run(async () =>
+            {
+                var service = SystemTriageService.Instance;
+                var connections = await service.CollectAsync(false, cancellationToken: check.Token);
+                var startup = await service.CollectAsync(false, startupOnly: true, cancellationToken: check.Token);
+                var both = connections with { Startup = startup.Startup };
+                return (both, SuspiciousProgramRules.Evaluate(both));
+            }, check.Token);
+            check.Token.ThrowIfCancellationRequested();
+            _triage = triage;
+            _processFilter = null;
+            Render();
+            ShowPrograms(programs);
+            StatusText.Text = L.Format(triage.Elevated ? "Security:SystemScannedElevated" : "Security:SystemScannedPartial",
+                DateTime.Now.ToString("t", L.Culture));
+        }
+        catch (OperationCanceledException) when (check.IsCancellationRequested) { }
+        catch (Exception ex)
+        {
+            ErrorText.Text = L.Format("Security:SystemScanFailed", ex.Message);
+            ErrorText.Visibility = Visibility.Visible;
+        }
+        finally
+        {
+            _check = null;
+            CheckCancelButton.Visibility = CheckProgress.Visibility = Visibility.Collapsed;
+            ScanButton.IsEnabled = ElevatedScanButton.IsEnabled = CheckButton.IsEnabled = true;
+            ExportButton.IsEnabled = _triage != null;
+        }
+    }
+
+    private void CancelCheck_Click(object sender, RoutedEventArgs e) => _check?.Cancel();
+
+    private void ShowPrograms(IReadOnlyList<SuspiciousProgram>? programs)
+    {
+        _programs = programs;
+        ProgramsList.ItemsSource = programs;
+        CheckSummary.Visibility = programs is null ? Visibility.Collapsed : Visibility.Visible;
+        if (programs is null) return;
+        var lines = new List<string> { programs.Count == 0 ? L.Get("Security:CheckEmpty") : L.Format("Security:CheckFound", programs.Count) };
+        if (_triage is { Elevated: false }) lines.Add(L.Get("Security:CheckPartial"));
+        CheckSummary.Text = string.Join("\n", lines);
     }
 
     private static bool NeedsReview(TrustState trust) => trust is TrustState.Unsigned or TrustState.ScriptHost or TrustState.Missing;
@@ -118,6 +176,7 @@ public partial class SecuritySystemView : UserControl
     private static string? PathOf(object sender) => sender is FrameworkElement { DataContext: var item } ? item switch
     {
         NetworkConnection c => c.Path,
+        SuspiciousProgram p => p.Path,
         _ => null
     } : null;
 
@@ -148,6 +207,6 @@ public partial class SecuritySystemView : UserControl
 
     private async void Export_Click(object sender, RoutedEventArgs e)
     {
-        if (_triage is not null) await CsvExport.SaveAsync(this, $"TweakHub-security-{DateTime.Now:yyyyMMdd-HHmm}.csv", SystemTriageService.ToCsv(_triage));
+        if (_triage is not null) await CsvExport.SaveAsync(this, $"TweakHub-security-{DateTime.Now:yyyyMMdd-HHmm}.csv", SystemTriageService.ToCsv(_triage, _programs));
     }
 }

@@ -1787,4 +1787,64 @@ Die Adresse ist bereits kopiert. Öffnen Sie {0}, klicken Sie in die Adressleist
   <data name="GamingImpactChromePehMetrics" xml:space="preserve">
     <value>Das Hilfsprogramm von Chrome sendet seine Nutzungsmesswerte nicht mehr.</value>
   </data>
+  <data name="CheckTitle" xml:space="preserve">
+    <value>Zu prüfende Programme</value>
+  </data>
+  <data name="CheckDescription" xml:space="preserve">
+    <value>Gleicht Verbindungen, Autostarteinträge und digitale Signaturen ab und listet nur Programme auf, bei denen mehrere Anzeichen zusammenkommen. Kein Virenschutz; es wird nichts geändert.</value>
+  </data>
+  <data name="CheckButton" xml:space="preserve">
+    <value>Programme prüfen</value>
+  </data>
+  <data name="CheckRunning" xml:space="preserve">
+    <value>Verbindungen, Autostarteinträge und Signaturen werden geprüft…</value>
+  </data>
+  <data name="CheckFound" xml:space="preserve">
+    <value>Zu prüfende Programme: {0}. Ein Grund ist eine zu prüfende Tatsache, kein Beweis für Schadsoftware.</value>
+  </data>
+  <data name="CheckEmpty" xml:space="preserve">
+    <value>Nichts Auffälliges gefunden. Das bedeutet nicht, dass der PC sauber ist.</value>
+  </data>
+  <data name="CheckPartial" xml:space="preserve">
+    <value>Diese Prüfung lief ohne Administratorrechte: Einige Prozesse konnten nicht gelesen werden.</value>
+  </data>
+  <data name="CheckLevelWarning" xml:space="preserve">
+    <value>Warnung</value>
+  </data>
+  <data name="CheckLevelCheck" xml:space="preserve">
+    <value>Zu prüfen</value>
+  </data>
+  <data name="CheckConnections" xml:space="preserve">
+    <value>Öffentliche Verbindungen</value>
+  </data>
+  <data name="CheckStartup" xml:space="preserve">
+    <value>Automatischer Start</value>
+  </data>
+  <data name="CheckReasonSystemName" xml:space="preserve">
+    <value>Trägt den Namen eines Windows-Prozesses, läuft aber nicht aus {0}</value>
+  </data>
+  <data name="CheckReasonBadSignature" xml:space="preserve">
+    <value>Signiert, aber die Datei passt nicht mehr zur Signatur</value>
+  </data>
+  <data name="CheckReasonRecycleBin" xml:space="preserve">
+    <value>Wird aus dem Papierkorb ausgeführt</value>
+  </data>
+  <data name="CheckReasonDoubleExtension" xml:space="preserve">
+    <value>Der Dateiname hat zwei Endungen und sieht wie ein Dokument aus</value>
+  </data>
+  <data name="CheckReasonUnsignedTemp" xml:space="preserve">
+    <value>Nicht signiert, in einem temporären Ordner</value>
+  </data>
+  <data name="CheckReasonUnsignedNetwork" xml:space="preserve">
+    <value>Nicht signiert, in einem vom Benutzer beschreibbaren Ordner und mit dem Internet verbunden</value>
+  </data>
+  <data name="CheckReasonUnsignedStartup" xml:space="preserve">
+    <value>Nicht signiert, in einem vom Benutzer beschreibbaren Ordner und startet automatisch</value>
+  </data>
+  <data name="CheckReasonScriptPath" xml:space="preserve">
+    <value>Der Autostarteintrag „{0}“ führt ein Skript oder eine Bibliothek aus Temp oder AppData aus</value>
+  </data>
+  <data name="CheckReasonScriptEncoded" xml:space="preserve">
+    <value>Der Autostarteintrag „{0}“ führt einen kodierten Befehl aus</value>
+  </data>
 </root>

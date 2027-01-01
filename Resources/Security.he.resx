@@ -1787,4 +1787,64 @@ TweakHub מוסיף את ערך המדיניות הזה:
   <data name="GamingImpactChromePehMetrics" xml:space="preserve">
     <value>כלי העזר של Chrome כבר לא שולח את מדדי השימוש שלו.</value>
   </data>
+  <data name="CheckTitle" xml:space="preserve">
+    <value>תוכנות שכדאי לבדוק</value>
+  </data>
+  <data name="CheckDescription" xml:space="preserve">
+    <value>מצליב בין חיבורים, פריטי אתחול וחתימות דיגיטליות, ומציג רק תוכנות שבהן מצטברים כמה סימנים. זו אינה תוכנת אנטי-וירוס והיא לא משנה דבר.</value>
+  </data>
+  <data name="CheckButton" xml:space="preserve">
+    <value>בדיקת תוכנות</value>
+  </data>
+  <data name="CheckRunning" xml:space="preserve">
+    <value>בודק חיבורים, פריטי אתחול וחתימות…</value>
+  </data>
+  <data name="CheckFound" xml:space="preserve">
+    <value>תוכנות שכדאי לבדוק: {0}. סיבה היא עובדה שיש לאמת, לא הוכחה לנוזקה.</value>
+  </data>
+  <data name="CheckEmpty" xml:space="preserve">
+    <value>לא נמצא דבר לבדיקה. אין פירוש הדבר שהמחשב נקי.</value>
+  </data>
+  <data name="CheckPartial" xml:space="preserve">
+    <value>הבדיקה רצה ללא הרשאות מנהל: לא ניתן היה לקרוא חלק מהתהליכים.</value>
+  </data>
+  <data name="CheckLevelWarning" xml:space="preserve">
+    <value>אזהרה</value>
+  </data>
+  <data name="CheckLevelCheck" xml:space="preserve">
+    <value>לבדיקה</value>
+  </data>
+  <data name="CheckConnections" xml:space="preserve">
+    <value>חיבורים ציבוריים</value>
+  </data>
+  <data name="CheckStartup" xml:space="preserve">
+    <value>הפעלה אוטומטית</value>
+  </data>
+  <data name="CheckReasonSystemName" xml:space="preserve">
+    <value>משתמש בשם של תהליך Windows אך אינו רץ מתוך {0}</value>
+  </data>
+  <data name="CheckReasonBadSignature" xml:space="preserve">
+    <value>הקובץ חתום, אך כבר אינו תואם לחתימה</value>
+  </data>
+  <data name="CheckReasonRecycleBin" xml:space="preserve">
+    <value>רץ מסל המיחזור</value>
+  </data>
+  <data name="CheckReasonDoubleExtension" xml:space="preserve">
+    <value>לשם הקובץ יש שתי סיומות והוא נראה כמו מסמך</value>
+  </data>
+  <data name="CheckReasonUnsignedTemp" xml:space="preserve">
+    <value>ללא חתימה, בתיקייה זמנית</value>
+  </data>
+  <data name="CheckReasonUnsignedNetwork" xml:space="preserve">
+    <value>ללא חתימה, בתיקייה שהמשתמש יכול לכתוב אליה, ומחובר לאינטרנט</value>
+  </data>
+  <data name="CheckReasonUnsignedStartup" xml:space="preserve">
+    <value>ללא חתימה, בתיקייה שהמשתמש יכול לכתוב אליה, ומופעל אוטומטית</value>
+  </data>
+  <data name="CheckReasonScriptPath" xml:space="preserve">
+    <value>פריט האתחול „{0}“ מריץ סקריפט או ספרייה מתוך Temp או AppData</value>
+  </data>
+  <data name="CheckReasonScriptEncoded" xml:space="preserve">
+    <value>פריט האתחול „{0}“ מריץ פקודה מקודדת</value>
+  </data>
 </root>

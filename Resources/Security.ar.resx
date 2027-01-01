@@ -1787,4 +1787,64 @@ DNS الجديد: {1}
   <data name="GamingImpactChromePehMetrics" xml:space="preserve">
     <value>لم يعد مساعد Chrome يرسل قياسات استخدامه.</value>
   </data>
+  <data name="CheckTitle" xml:space="preserve">
+    <value>برامج تستحق الفحص</value>
+  </data>
+  <data name="CheckDescription" xml:space="preserve">
+    <value>يقاطع الاتصالات وعناصر بدء التشغيل والتوقيعات الرقمية، ولا يعرض إلا البرامج التي تجتمع فيها عدة مؤشرات. ليس برنامج مكافحة فيروسات ولا يغيّر شيئًا.</value>
+  </data>
+  <data name="CheckButton" xml:space="preserve">
+    <value>فحص البرامج</value>
+  </data>
+  <data name="CheckRunning" xml:space="preserve">
+    <value>جارٍ فحص الاتصالات وعناصر بدء التشغيل والتوقيعات…</value>
+  </data>
+  <data name="CheckFound" xml:space="preserve">
+    <value>برامج تستحق الفحص: {0}. السبب حقيقة ينبغي التحقق منها، وليس دليلًا على برنامج ضار.</value>
+  </data>
+  <data name="CheckEmpty" xml:space="preserve">
+    <value>لم يُعثر على ما يستحق الفحص. هذا لا يعني أن الحاسوب نظيف.</value>
+  </data>
+  <data name="CheckPartial" xml:space="preserve">
+    <value>أُجري هذا الفحص دون صلاحيات المسؤول: تعذّرت قراءة بعض العمليات.</value>
+  </data>
+  <data name="CheckLevelWarning" xml:space="preserve">
+    <value>تحذير</value>
+  </data>
+  <data name="CheckLevelCheck" xml:space="preserve">
+    <value>يستحق الفحص</value>
+  </data>
+  <data name="CheckConnections" xml:space="preserve">
+    <value>اتصالات عامة</value>
+  </data>
+  <data name="CheckStartup" xml:space="preserve">
+    <value>التشغيل التلقائي</value>
+  </data>
+  <data name="CheckReasonSystemName" xml:space="preserve">
+    <value>يستخدم اسم عملية من Windows لكنه لا يعمل من {0}</value>
+  </data>
+  <data name="CheckReasonBadSignature" xml:space="preserve">
+    <value>موقّع، لكن الملف لم يعد مطابقًا لتوقيعه</value>
+  </data>
+  <data name="CheckReasonRecycleBin" xml:space="preserve">
+    <value>يعمل من سلة المحذوفات</value>
+  </data>
+  <data name="CheckReasonDoubleExtension" xml:space="preserve">
+    <value>لاسم الملف امتدادان ويبدو كأنه مستند</value>
+  </data>
+  <data name="CheckReasonUnsignedTemp" xml:space="preserve">
+    <value>غير موقّع، في مجلد مؤقت</value>
+  </data>
+  <data name="CheckReasonUnsignedNetwork" xml:space="preserve">
+    <value>غير موقّع، في مجلد يمكن للمستخدم الكتابة فيه، ومتصل بالإنترنت</value>
+  </data>
+  <data name="CheckReasonUnsignedStartup" xml:space="preserve">
+    <value>غير موقّع، في مجلد يمكن للمستخدم الكتابة فيه، ويبدأ تلقائيًا</value>
+  </data>
+  <data name="CheckReasonScriptPath" xml:space="preserve">
+    <value>عنصر بدء التشغيل «{0}» يشغّل برنامجًا نصيًا أو مكتبة من Temp أو AppData</value>
+  </data>
+  <data name="CheckReasonScriptEncoded" xml:space="preserve">
+    <value>عنصر بدء التشغيل «{0}» ينفّذ أمرًا مشفّرًا</value>
+  </data>
 </root>

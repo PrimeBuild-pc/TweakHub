@@ -1787,4 +1787,64 @@ La dirección ya está copiada. Abre {0}, haz clic en la barra de direcciones, p
   <data name="GamingImpactChromePehMetrics" xml:space="preserve">
     <value>El asistente de Chrome deja de enviar sus métricas de uso.</value>
   </data>
+  <data name="CheckTitle" xml:space="preserve">
+    <value>Programas que conviene revisar</value>
+  </data>
+  <data name="CheckDescription" xml:space="preserve">
+    <value>Cruza conexiones, entradas de inicio y firmas digitales y muestra solo los programas en los que coinciden varias señales. No es un antivirus y no cambia nada.</value>
+  </data>
+  <data name="CheckButton" xml:space="preserve">
+    <value>Revisar programas</value>
+  </data>
+  <data name="CheckRunning" xml:space="preserve">
+    <value>Revisando conexiones, entradas de inicio y firmas…</value>
+  </data>
+  <data name="CheckFound" xml:space="preserve">
+    <value>Programas que conviene revisar: {0}. Un motivo es un hecho que comprobar, no una prueba de malware.</value>
+  </data>
+  <data name="CheckEmpty" xml:space="preserve">
+    <value>No se ha encontrado nada que revisar. Esto no significa que el PC esté limpio.</value>
+  </data>
+  <data name="CheckPartial" xml:space="preserve">
+    <value>Esta revisión se ejecutó sin permisos de administrador: no se pudieron leer algunos procesos.</value>
+  </data>
+  <data name="CheckLevelWarning" xml:space="preserve">
+    <value>Advertencia</value>
+  </data>
+  <data name="CheckLevelCheck" xml:space="preserve">
+    <value>Por revisar</value>
+  </data>
+  <data name="CheckConnections" xml:space="preserve">
+    <value>Conexiones públicas</value>
+  </data>
+  <data name="CheckStartup" xml:space="preserve">
+    <value>Inicio automático</value>
+  </data>
+  <data name="CheckReasonSystemName" xml:space="preserve">
+    <value>Usa el nombre de un proceso de Windows pero no se ejecuta desde {0}</value>
+  </data>
+  <data name="CheckReasonBadSignature" xml:space="preserve">
+    <value>Está firmado, pero el archivo ya no coincide con la firma</value>
+  </data>
+  <data name="CheckReasonRecycleBin" xml:space="preserve">
+    <value>Se ejecuta desde la Papelera de reciclaje</value>
+  </data>
+  <data name="CheckReasonDoubleExtension" xml:space="preserve">
+    <value>El nombre tiene dos extensiones y parece un documento</value>
+  </data>
+  <data name="CheckReasonUnsignedTemp" xml:space="preserve">
+    <value>Sin firma, en una carpeta temporal</value>
+  </data>
+  <data name="CheckReasonUnsignedNetwork" xml:space="preserve">
+    <value>Sin firma, en una carpeta donde el usuario puede escribir y conectado a Internet</value>
+  </data>
+  <data name="CheckReasonUnsignedStartup" xml:space="preserve">
+    <value>Sin firma, en una carpeta donde el usuario puede escribir y se inicia automáticamente</value>
+  </data>
+  <data name="CheckReasonScriptPath" xml:space="preserve">
+    <value>La entrada de inicio «{0}» ejecuta un script o una biblioteca desde Temp o AppData</value>
+  </data>
+  <data name="CheckReasonScriptEncoded" xml:space="preserve">
+    <value>La entrada de inicio «{0}» ejecuta un comando codificado</value>
+  </data>
 </root>
