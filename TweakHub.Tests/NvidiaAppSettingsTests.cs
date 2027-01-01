@@ -7,18 +7,16 @@ namespace TweakHub.Tests;
 public class NvidiaAppSettingsTests
 {
     private const string Config = "<Settings>\r\n  <Setting name='EnableAutomaticDriverDownload' value='0' />\r\n  <Setting name='EnableAutomaticApplyOPS' value='1' />\r\n</Settings>";
-    private readonly Dictionary<string, int> _registry = [];
     private string _path = string.Empty, _account = string.Empty;
     private NvidiaAppSettingsService _service = null!;
 
     [SetUp]
     public void SetUp()
     {
-        _registry.Clear();
         _path = Path.Combine(Path.GetTempPath(), Guid.NewGuid() + ".xml");
         File.WriteAllText(_path, Config);
         _account = _path + ".json";
-        _service = new(_path, _account, name => _registry.TryGetValue(name, out var value) ? value : null, (name, value) => _registry[name] = value);
+        _service = new(_path, _account);
     }
 
     [TearDown]
@@ -37,15 +35,6 @@ public class NvidiaAppSettingsTests
         _service.Write(NvidiaAppFeature.GameOptimization, true);
         Assert.That(File.ReadAllText(_path), Is.EqualTo(Config));
         Assert.That(_service.Read(NvidiaAppFeature.DriverDownload), Is.False);
-    }
-
-    [Test]
-    public void TheOverlayNeedsBothItsValuesAndIsHiddenWithoutThem()
-    {
-        Assert.That(_service.Read(NvidiaAppFeature.Overlay), Is.Null);
-        _service.Write(NvidiaAppFeature.Overlay, true);
-        Assert.That(_registry, Is.EquivalentTo(new Dictionary<string, int> { ["IsShadowPlayEnabled"] = 1, ["IsShadowPlayEnabledUser"] = 1 }));
-        Assert.That(_service.Read(NvidiaAppFeature.Overlay), Is.True);
     }
 
     [Test]

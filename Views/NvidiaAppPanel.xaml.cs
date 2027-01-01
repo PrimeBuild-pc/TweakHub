@@ -9,7 +9,7 @@ using TweakHub.Views.Dialogs;
 
 namespace TweakHub.Views;
 
-/// <summary>Switches for the NVIDIA App's overlay and automatic features; hidden where there is nothing to switch.</summary>
+/// <summary>Switches for the NVIDIA App's automatic features and usage data; hidden where there is nothing to switch.</summary>
 public partial class NvidiaAppPanel : UserControl
 {
     internal sealed record Option(NvidiaAppFeature Feature)
