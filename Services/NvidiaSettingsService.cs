@@ -158,8 +158,6 @@ internal sealed class NvidiaSettingsService(INvidiaDrs driver, string backupPath
 
     private readonly Lock _lock = new();
 
-    internal static bool HasNvidiaGpu() => DeviceTree.PresentIds().Any(id => id.StartsWith(@"PCI\VEN_10DE&", StringComparison.OrdinalIgnoreCase));
-
     private Dictionary<uint, NvidiaSettingBackup> LoadBackups() => JsonStore.Load<Dictionary<uint, NvidiaSettingBackup>>(backupPath);
 
     public string Title => L.Get("Devices:NvidiaTitle");

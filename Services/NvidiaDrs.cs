@@ -63,7 +63,7 @@ internal sealed unsafe class NvidiaDrs : INvidiaDrs
 {
     [DllImport("nvapi64.dll", EntryPoint = "nvapi_QueryInterface", CallingConvention = CallingConvention.Cdecl)]
     [DefaultDllImportSearchPaths(DllImportSearchPath.System32)] // the driver installs it there; never load one from another folder
-    private static extern IntPtr QueryInterface(uint id);
+    internal static extern IntPtr QueryInterface(uint id);
 
     private const int Ok = 0, NotSupported = -104, EndEnumeration = -7, SettingNotFound = -160;
 

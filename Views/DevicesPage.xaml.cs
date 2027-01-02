@@ -11,8 +11,9 @@ public partial class DevicesPage : Page
         Loaded += async (_, _) =>
         {
             // The driver settings make sense only with that maker's graphics card.
-            if (await Task.Run(Services.NvidiaSettingsService.HasNvidiaGpu)) NvidiaTab.Visibility = Visibility.Visible;
-            if ((await Task.Run(() => Services.SetupHardware.Current)).Amd) AmdTab.Visibility = Visibility.Visible;
+            var hardware = await Task.Run(() => Services.SetupHardware.Current);
+            if (hardware.Nvidia) NvidiaTab.Visibility = Visibility.Visible;
+            if (hardware.Amd) AmdTab.Visibility = Visibility.Visible;
             if (!DeviceList.HasScanned) await DeviceList.ScanAsync();
         };
     }

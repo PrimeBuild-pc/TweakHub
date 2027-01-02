@@ -347,11 +347,4 @@ internal sealed record CleanupScope(string Identity, string? UserLocal, string W
         return CleanupService.ReadVolumes().Where(volume => includeAllFixedVolumes || affected.Contains(volume.Name))
             .ToDictionary(volume => volume.Name, volume => volume.Free, StringComparer.OrdinalIgnoreCase);
     }
-
-    internal Dictionary<string, long> FreeSpaceForComponents()
-    {
-        var root = Path.GetPathRoot(Windows);
-        return FreeSpace().Where(item => string.Equals(item.Key, root, StringComparison.OrdinalIgnoreCase))
-            .ToDictionary(StringComparer.OrdinalIgnoreCase);
-    }
 }
