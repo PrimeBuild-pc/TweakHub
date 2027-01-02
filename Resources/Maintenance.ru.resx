@@ -8,7 +8,7 @@
   <data name="DisableHibernationDescription" xml:space="preserve"><value>Удаляет файл гибернации через powercfg для освобождения места, не для роста FPS. Также отключает быстрый запуск и гибридный сон. Сохраняет исходные тип и размер. Нужны права администратора. Изменение остаётся после закрытия portable-приложения: сохраните Data для отмены.</value></data>
   <data name="HibernationUnavailable" xml:space="preserve"><value>Гибернация уже отключена без копии TweakHub либо тип/размер нельзя безопасно прочитать. Используйте настройки Windows; предположительные значения не записываются.</value></data>
   <data name="ServicesTitle" xml:space="preserve"><value>Необязательные службы</value></data>
-  <data name="ServicesDescription" xml:space="preserve"><value>Меняйте только службы неиспользуемых функций. Вручную разрешает запуск по запросу/триггеру; Отключено запрещает его. Автоматического выбора нет. SysMain и телеметрия остаются в существующих настройках; отчёты об ошибках сохраняются для диагностики. Без обещаний роста FPS.</value></data>
+  <data name="ServicesDescription" xml:space="preserve"><value>Меняйте только службы неиспользуемых функций. Вручную разрешает запуск по запросу/триггеру; Отключено запрещает его. Автоматического выбора нет. SysMain и телеметрия остаются в существующих настройках. Без обещаний роста FPS.</value></data>
   <data name="ServicesNoStop" xml:space="preserve"><value>Только тип запуска: работающие службы не останавливаются, зависимости и триггеры сохраняются. Может понадобиться перезагрузка Windows. Сохраните Data этой копии для восстановления.</value></data>
   <data name="ServiceConfirm" xml:space="preserve"><value>Изменить запуск службы {0}: {2}?
 
@@ -23,7 +23,7 @@
   <data name="ServiceDiagTrack" xml:space="preserve"><value>Взаимодействие с пользователем и телеметрия. Уже охвачено настройкой телеметрии; может уменьшить диагностические данные. Без дублирования.</value></data>
   <data name="Servicedmwappushservice" xml:space="preserve"><value>Маршрутизация WAP push для управления устройством, не просто телеметрия. Оставьте на корпоративных/MDM-устройствах: отключение может нарушить сообщения управления.</value></data>
   <data name="ServiceWbioSrvc" xml:space="preserve"><value>Биометрия Windows. Не отключайте при входе по отпечатку или лицу: эти способы могут перестать работать.</value></data>
-  <data name="ServiceWerSvc" xml:space="preserve"><value>Отчёты об ошибках Windows помогают диагностировать сбои. Служба сохраняется, это не настройка производительности.</value></data>
+  <data name="ServiceWerSvc" xml:space="preserve"><value>Отчёты об ошибках Windows. После отключения сбои не отправляются в Microsoft, а Windows собирает меньше данных для диагностики.</value></data>
   <data name="ServicePcaSvc" xml:space="preserve"><value>Помощник совместимости программ. Нужен некоторым старым приложениям и установщикам; отключение убирает эту помощь.</value></data>
   <data name="Missing" xml:space="preserve"><value>Не установлена</value></data>
   <data name="DelayedAuto" xml:space="preserve"><value>Автоматически (отложенный)</value></data>
@@ -104,4 +104,23 @@
   <data name="TronDownloadFirst" xml:space="preserve"><value>Сначала скачайте Tron.</value></data>
   <data name="TronExtractFailed" xml:space="preserve"><value>Не удалось распаковать Tron.</value></data>
   <data name="TronRejected" xml:space="preserve"><value>Проверка Tron не пройдена, пакет отклонён.</value></data>
+  <data name="ServiceSpooler" xml:space="preserve"><value>Печать. Если отключить, ничего не печатается: не работают локальные и сетевые принтеры, «Печать в PDF», XPS и факс, нельзя добавить принтер, а приложения выдают ошибки при печати. Отключайте, только если на этом ПК никогда не печатают. Служба работает до перезагрузки Windows.</value></data>
+  <data name="ServiceWSearch" xml:space="preserve"><value>Индексирование поиска. Если отключить, поиск в меню «Пуск», Проводнике, «Параметрах» и Outlook станет медленнее или будет неполным. Это то же изменение, что и твик Windows Search: восстановить можно здесь или там.</value></data>
+  <data name="ServiceConfirmSearch" xml:space="preserve"><value>Отключить Windows Search?
+
+{0}
+
+Требуются права администратора. Служба будет остановлена сейчас, а исходный тип запуска сохранён для восстановления.</value></data>
+  <data name="ServiceSuggested" xml:space="preserve"><value>Рекомендуется отключить: {0}</value></data>
+  <data name="ServiceUnusedPrinter" xml:space="preserve"><value>для этой учётной записи не установлено ни одного физического принтера.</value></data>
+  <data name="ServiceUnusedFax" xml:space="preserve"><value>факс-модем отсутствует.</value></data>
+  <data name="ServiceUnusedMaps" xml:space="preserve"><value>приложение «Карты Windows» не установлено для этой учётной записи.</value></data>
+  <data name="ServiceUnusedDemo" xml:space="preserve"><value>на этом ПК не запущен демонстрационный режим магазина.</value></data>
+  <data name="ServiceUnusedBiometric" xml:space="preserve"><value>нет сканера отпечатков и камеры распознавания лиц.</value></data>
+  <data name="ServiceUnusedSensor" xml:space="preserve"><value>датчики отсутствуют.</value></data>
+  <data name="ServiceUnusedReports" xml:space="preserve"><value>служба только собирает и отправляет отчёты о сбоях.</value></data>
+  <data name="ServiceFax" xml:space="preserve"><value>Факс Windows. После отключения этот ПК не сможет отправлять и получать факсы.</value></data>
+  <data name="ServiceSensorService" xml:space="preserve"><value>Служба датчиков. Управляет датчиками освещённости и ориентации; без неё не работают автояркость и поворот экрана.</value></data>
+  <data name="ServiceSensrSvc" xml:space="preserve"><value>Служба наблюдения за датчиками. Подстраивает систему под показания; без неё не работает адаптивная яркость.</value></data>
+  <data name="ServiceSensorDataService" xml:space="preserve"><value>Служба данных датчиков. Передаёт данные приложениям; без неё приложения не получают показаний.</value></data>
 </root>

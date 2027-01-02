@@ -10,7 +10,7 @@
   <data name="DisableHibernationDescription" xml:space="preserve"><value>Використовує powercfg, щоб видалити файл глибокого сну та звільнити місце на диску, а не підняти FPS. Також робить недоступними швидкий запуск і гібридний сон. Зберігає початковий тип і розмір для відновлення. Потрібні права адміністратора. Зміни лишаються після закриття портативної версії: збережіть її папку Data, щоб не втратити дані для скасування.</value></data>
   <data name="HibernationUnavailable" xml:space="preserve"><value>Глибокий сон уже вимкнено без копії TweakHub, або його початковий тип чи розмір не вдається надійно зчитати. Скористайтеся параметрами живлення Windows; вгадана конфігурація не записуватиметься.</value></data>
   <data name="ServicesTitle" xml:space="preserve"><value>Необов’язкові служби</value></data>
-  <data name="ServicesDescription" xml:space="preserve"><value>Змінюйте лише служби, функціями яких не користуєтеся. «Вручну» дозволяє запуск на вимогу чи за тригером; «Вимкнено» забороняє його. Нічого не вибирається й не змінюється автоматично. SysMain і телеметрія використовують наявні твіки; звіти про помилки залишено для діагностики. Жодних загальних обіцянок щодо FPS.</value></data>
+  <data name="ServicesDescription" xml:space="preserve"><value>Змінюйте лише служби, функціями яких не користуєтеся. «Вручну» дозволяє запуск на вимогу чи за тригером; «Вимкнено» забороняє його. Нічого не вибирається й не змінюється автоматично. SysMain і телеметрія використовують наявні твіки. Жодних загальних обіцянок щодо FPS.</value></data>
   <data name="ServicesNoStop" xml:space="preserve"><value>Лише конфігурація запуску: запущені служби не зупиняються, залежності й тригери зберігаються. Для ефекту може знадобитися перезавантаження Windows. Збережіть папку Data цієї копії, щоб відновити початкову конфігурацію.</value></data>
   <data name="ServiceConfirm" xml:space="preserve"><value>Змінити конфігурацію запуску {0}: {2}?
 
@@ -25,7 +25,7 @@
   <data name="ServiceDiagTrack" xml:space="preserve"><value>Функціональні можливості для підключених користувачів і телеметрія. Уже охоплено твіком телеметрії; зміна може зменшити обсяг діагностичних даних. Тут дубльованого керування немає.</value></data>
   <data name="Servicedmwappushservice" xml:space="preserve"><value>Маршрутизація WAP push для керування пристроями, а не просто телеметрія. Залиште увімкненою на пристроях під керуванням організації чи MDM. Вимкнення може перервати повідомлення керування.</value></data>
   <data name="ServiceWbioSrvc" xml:space="preserve"><value>Біометрія Windows. Не вимикайте, якщо користуєтеся відбитком пальця чи розпізнаванням обличчя: ці способи входу можуть перестати працювати.</value></data>
-  <data name="ServiceWerSvc" xml:space="preserve"><value>Звіти про помилки Windows допомагають діагностувати збої. Залишено, не пропонується як твік продуктивності.</value></data>
+  <data name="ServiceWerSvc" xml:space="preserve"><value>Звітування про помилки Windows. Після вимкнення про збої не повідомляється Microsoft, а Windows збирає менше даних для діагностики.</value></data>
   <data name="ServicePcaSvc" xml:space="preserve"><value>Помічник із сумісності програм. Може допомагати старим застосункам та інсталяторам; вимкнення прибирає допомогу із сумісністю.</value></data>
   <data name="Missing" xml:space="preserve"><value>Не встановлено</value></data>
   <data name="DelayedAuto" xml:space="preserve"><value>Автоматично (із затримкою)</value></data>
@@ -106,4 +106,23 @@
   <data name="TronDownloadFirst" xml:space="preserve"><value>Спочатку завантажте Tron.</value></data>
   <data name="TronExtractFailed" xml:space="preserve"><value>Не вдалося розпакувати Tron.</value></data>
   <data name="TronRejected" xml:space="preserve"><value>Перевірку Tron не пройдено, пакет відхилено.</value></data>
+  <data name="ServiceSpooler" xml:space="preserve"><value>Друк. Якщо вимкнути, нічого не друкується: не працюють локальні та мережеві принтери, «Друк у PDF», XPS і факс, не можна додати принтер, а програми видають помилки під час друку. Вимикайте, лише якщо на цьому ПК ніколи не друкують. Служба працює до перезапуску Windows.</value></data>
+  <data name="ServiceWSearch" xml:space="preserve"><value>Індексування пошуку. Якщо вимкнути, пошук у меню «Пуск», Провіднику, «Параметрах» і Outlook стане повільнішим або неповним. Це та сама зміна, що й твік Windows Search: відновити можна тут або там.</value></data>
+  <data name="ServiceConfirmSearch" xml:space="preserve"><value>Вимкнути Windows Search?
+
+{0}
+
+Потрібні права адміністратора. Службу буде зупинено зараз, а початковий тип запуску збережено для відновлення.</value></data>
+  <data name="ServiceSuggested" xml:space="preserve"><value>Радимо вимкнути: {0}</value></data>
+  <data name="ServiceUnusedPrinter" xml:space="preserve"><value>для цього облікового запису не встановлено жодного фізичного принтера.</value></data>
+  <data name="ServiceUnusedFax" xml:space="preserve"><value>факс-модем відсутній.</value></data>
+  <data name="ServiceUnusedMaps" xml:space="preserve"><value>застосунок «Карти Windows» не встановлено для цього облікового запису.</value></data>
+  <data name="ServiceUnusedDemo" xml:space="preserve"><value>на цьому ПК не запущено демонстраційний режим магазину.</value></data>
+  <data name="ServiceUnusedBiometric" xml:space="preserve"><value>немає сканера відбитків і камери розпізнавання обличчя.</value></data>
+  <data name="ServiceUnusedSensor" xml:space="preserve"><value>датчиків немає.</value></data>
+  <data name="ServiceUnusedReports" xml:space="preserve"><value>служба лише збирає та надсилає звіти про збої.</value></data>
+  <data name="ServiceFax" xml:space="preserve"><value>Факс Windows. Після вимкнення цей ПК не зможе надсилати й отримувати факси.</value></data>
+  <data name="ServiceSensorService" xml:space="preserve"><value>Служба датчиків. Керує датчиками освітлення й орієнтації; без неї не працюють автояскравість і поворот екрана.</value></data>
+  <data name="ServiceSensrSvc" xml:space="preserve"><value>Служба спостереження за датчиками. Підлаштовує систему під покази; без неї не працює адаптивна яскравість.</value></data>
+  <data name="ServiceSensorDataService" xml:space="preserve"><value>Служба даних датчиків. Передає дані застосункам; без неї застосунки не отримують показів.</value></data>
 </root>

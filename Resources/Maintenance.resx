@@ -10,7 +10,7 @@
   <data name="DisableHibernationDescription" xml:space="preserve"><value>Uses powercfg to remove the hibernation file and reclaim disk space, not increase FPS. Also makes Fast Startup and hybrid sleep unavailable. Saves the original hibernation type and size for restoration. Administrator rights required. Changes persist after closing the portable app: keep its Data folder to retain undo information.</value></data>
   <data name="HibernationUnavailable" xml:space="preserve"><value>Hibernation is already disabled without a TweakHub backup, or its original type/size cannot be read safely. Use Windows power settings; no guessed configuration will be written.</value></data>
   <data name="ServicesTitle" xml:space="preserve"><value>Optional services</value></data>
-  <data name="ServicesDescription" xml:space="preserve"><value>Change only services whose features you do not use. Manual allows on-demand/triggered starts; Disabled prevents them. Nothing is selected or changed automatically. SysMain and telemetry use their existing tweaks; error reporting is retained for diagnostics. No generic FPS promises.</value></data>
+  <data name="ServicesDescription" xml:space="preserve"><value>Change only services whose features you do not use. Manual allows on-demand/triggered starts; Disabled prevents them. Nothing is selected or changed automatically. SysMain and telemetry use their existing tweaks. No generic FPS promises.</value></data>
   <data name="ServicesNoStop" xml:space="preserve"><value>Startup configuration only: running services are not stopped, dependencies and triggers are preserved. Effects may require restarting Windows. Keep this copy's Data folder to restore the original configuration.</value></data>
   <data name="ServiceConfirm" xml:space="preserve"><value>Change startup configuration for {0}: {2}?
 
@@ -25,7 +25,7 @@ Administrator rights required. This does not stop the service now. A backup is s
   <data name="ServiceDiagTrack" xml:space="preserve"><value>Connected user experiences and telemetry. Already covered by the telemetry tweak; changing it can reduce diagnostic data. No duplicate control here.</value></data>
   <data name="Servicedmwappushservice" xml:space="preserve"><value>Device-management WAP push routing, not simply telemetry. Leave enabled on organization/MDM-managed devices. Disabling may interrupt management messages.</value></data>
   <data name="ServiceWbioSrvc" xml:space="preserve"><value>Windows biometrics. Do not disable if you use fingerprint or facial recognition; those sign-in features may stop working.</value></data>
-  <data name="ServiceWerSvc" xml:space="preserve"><value>Windows Error Reporting supports crash diagnostics. Retained, not offered as a performance tweak.</value></data>
+  <data name="ServiceWerSvc" xml:space="preserve"><value>Windows Error Reporting. Disabled, crashes are no longer reported to Microsoft and Windows collects less to diagnose them.</value></data>
   <data name="ServicePcaSvc" xml:space="preserve"><value>Program Compatibility Assistant. May help older applications and installers; disabling can remove compatibility assistance.</value></data>
   <data name="Missing" xml:space="preserve"><value>Not installed</value></data>
   <data name="DelayedAuto" xml:space="preserve"><value>Automatic (delayed)</value></data>
@@ -106,4 +106,23 @@ Reapplying keeps your original backup, so Restore still returns the original val
   <data name="TronDownloadFirst" xml:space="preserve"><value>Download Tron first.</value></data>
   <data name="TronExtractFailed" xml:space="preserve"><value>Tron extraction failed.</value></data>
   <data name="TronRejected" xml:space="preserve"><value>Tron verification failed and the package was rejected.</value></data>
+  <data name="ServiceSpooler" xml:space="preserve"><value>Printing. With it disabled nothing prints: local and network printers, Print to PDF, XPS and fax stop working, printers cannot be added and apps report errors when they print. Disable it only if this PC never prints. It keeps running until you restart Windows.</value></data>
+  <data name="ServiceWSearch" xml:space="preserve"><value>Search indexing. With it disabled, searches in the Start menu, File Explorer, Settings and Outlook are slower or incomplete. This is the same change as the Windows Search tweak: restore it here or there.</value></data>
+  <data name="ServiceConfirmSearch" xml:space="preserve"><value>Disable Windows Search?
+
+{0}
+
+Administrator rights required. The service is stopped now, and the original start type is saved for restoration.</value></data>
+  <data name="ServiceSuggested" xml:space="preserve"><value>Suggested to disable: {0}</value></data>
+  <data name="ServiceUnusedPrinter" xml:space="preserve"><value>no physical printer is installed for this account.</value></data>
+  <data name="ServiceUnusedFax" xml:space="preserve"><value>no fax modem is present.</value></data>
+  <data name="ServiceUnusedMaps" xml:space="preserve"><value>the Windows Maps app is not installed for this account.</value></data>
+  <data name="ServiceUnusedDemo" xml:space="preserve"><value>this PC is not running a store demonstration.</value></data>
+  <data name="ServiceUnusedBiometric" xml:space="preserve"><value>no fingerprint reader or face-recognition camera is present.</value></data>
+  <data name="ServiceUnusedSensor" xml:space="preserve"><value>no sensor is present.</value></data>
+  <data name="ServiceUnusedReports" xml:space="preserve"><value>its only job is collecting and sending crash reports.</value></data>
+  <data name="ServiceFax" xml:space="preserve"><value>Windows Fax. Disabled, this PC cannot send or receive faxes.</value></data>
+  <data name="ServiceSensorService" xml:space="preserve"><value>Sensor Service. Manages sensors such as light and orientation; disabled, automatic brightness and screen rotation stop.</value></data>
+  <data name="ServiceSensrSvc" xml:space="preserve"><value>Sensor Monitoring Service. Adapts the system to sensor readings; disabled, adaptive brightness stops.</value></data>
+  <data name="ServiceSensorDataService" xml:space="preserve"><value>Sensor Data Service. Delivers sensor data to apps; disabled, apps get no sensor readings.</value></data>
 </root>

@@ -10,7 +10,7 @@
   <data name="DisableHibernationDescription" xml:space="preserve"><value>A powercfg segítségével eltávolítja a hibernálási fájlt és lemezterületet szabadít fel, nem az FPS-t növeli. A gyorsindítás és a hibrid alvó állapot is elérhetetlenné válik. Menti az eredeti hibernálási típust és méretet a visszaállításhoz. Rendszergazdai jog kell. A módosítás a hordozható alkalmazás bezárása után is megmarad: a visszavonási adatok megőrzéséhez tartsa meg a Data mappát.</value></data>
   <data name="HibernationUnavailable" xml:space="preserve"><value>A hibernálás már le van tiltva TweakHub-mentés nélkül, vagy az eredeti típusa/mérete nem olvasható biztonságosan. Használja a Windows energiagazdálkodási beállításait; találgatott konfigurációt nem írunk.</value></data>
   <data name="ServicesTitle" xml:space="preserve"><value>Nem kötelező szolgáltatások</value></data>
-  <data name="ServicesDescription" xml:space="preserve"><value>Csak olyan szolgáltatást módosítson, amelynek funkcióit nem használja. A Kézi igény szerinti/eseményre induló indítást enged; a Letiltva megakadályozza. Semmi sem jelölődik ki vagy változik automatikusan. A SysMain és a telemetria a meglévő finomhangolásaikat használja; a hibajelentés a diagnosztikához megmarad. Általános FPS-ígéret nincs.</value></data>
+  <data name="ServicesDescription" xml:space="preserve"><value>Csak olyan szolgáltatást módosítson, amelynek funkcióit nem használja. A Kézi igény szerinti/eseményre induló indítást enged; a Letiltva megakadályozza. Semmi sem jelölődik ki vagy változik automatikusan. A SysMain és a telemetria a meglévő finomhangolásaikat használja. Általános FPS-ígéret nincs.</value></data>
   <data name="ServicesNoStop" xml:space="preserve"><value>Csak az indítási konfiguráció: a futó szolgáltatások nem állnak le, a függőségek és eseményindítók megmaradnak. A hatáshoz a Windows újraindítása lehet szükséges. Az eredeti konfiguráció visszaállításához tartsa meg ennek a példánynak a Data mappáját.</value></data>
   <data name="ServiceConfirm" xml:space="preserve"><value>Módosítja ennek az indítási konfigurációját: {0}, erre: {2}?
 
@@ -25,7 +25,7 @@ Rendszergazdai jog kell. A szolgáltatás most nem áll le. A módosítás előt
   <data name="ServiceDiagTrack" xml:space="preserve"><value>Csatlakoztatott felhasználói élmény és telemetria. A telemetria finomhangolás már lefedi; a módosítása csökkentheti a diagnosztikai adatokat. Itt nincs külön vezérlő.</value></data>
   <data name="Servicedmwappushservice" xml:space="preserve"><value>Eszközfelügyeleti WAP Push útválasztás, nem egyszerűen telemetria. Szervezet/MDM által felügyelt eszközön hagyja bekapcsolva. A letiltása megszakíthatja a felügyeleti üzeneteket.</value></data>
   <data name="ServiceWbioSrvc" xml:space="preserve"><value>Windows biometria. Ne tiltsa le, ha ujjlenyomatot vagy arcfelismerést használ; ezek a bejelentkezési funkciók leállhatnak.</value></data>
-  <data name="ServiceWerSvc" xml:space="preserve"><value>A Windows hibajelentés az összeomlások diagnosztikáját segíti. Megtartva, nem ajánljuk teljesítmény-finomhangolásként.</value></data>
+  <data name="ServiceWerSvc" xml:space="preserve"><value>Windows hibajelentés. Letiltva az összeomlásokat nem jelenti a Microsoftnak, és a Windows kevesebb adatot gyűjt a diagnosztikához.</value></data>
   <data name="ServicePcaSvc" xml:space="preserve"><value>Programkompatibilitási segéd. Segíthet régebbi alkalmazásoknak és telepítőknek; a letiltása megszüntetheti a kompatibilitási segítséget.</value></data>
   <data name="Missing" xml:space="preserve"><value>Nincs telepítve</value></data>
   <data name="DelayedAuto" xml:space="preserve"><value>Automatikus (késleltetett)</value></data>
@@ -106,4 +106,23 @@ Az újbóli alkalmazás megőrzi az eredeti mentést, így a Visszaállítás to
   <data name="TronDownloadFirst" xml:space="preserve"><value>Először töltse le a Tront.</value></data>
   <data name="TronExtractFailed" xml:space="preserve"><value>A Tron kicsomagolása nem sikerült.</value></data>
   <data name="TronRejected" xml:space="preserve"><value>A Tron ellenőrzése nem sikerült, a csomag elutasítva.</value></data>
+  <data name="ServiceSpooler" xml:space="preserve"><value>Nyomtatás. Letiltva semmi sem nyomtatható: a helyi és hálózati nyomtatók, a Nyomtatás PDF-be, az XPS és a fax nem működik, nyomtató nem adható hozzá, és az alkalmazások hibát jeleznek nyomtatáskor. Csak akkor tiltsa le, ha ez a gép soha nem nyomtat. A Windows újraindításáig tovább fut.</value></data>
+  <data name="ServiceWSearch" xml:space="preserve"><value>Keresésindexelés. Letiltva a keresés a Start menüben, a Fájlkezelőben, a Gépházban és az Outlookban lassabb vagy hiányos. Ez ugyanaz a módosítás, mint a Windows Search finomhangolás: itt vagy ott is visszaállítható.</value></data>
+  <data name="ServiceConfirmSearch" xml:space="preserve"><value>Letiltja a Windows Search szolgáltatást?
+
+{0}
+
+Rendszergazdai jogok szükségesek. A szolgáltatás most leáll, és az eredeti indítási típus mentésre kerül a visszaállításhoz.</value></data>
+  <data name="ServiceSuggested" xml:space="preserve"><value>Letiltása javasolt: {0}</value></data>
+  <data name="ServiceUnusedPrinter" xml:space="preserve"><value>ehhez a fiókhoz nincs fizikai nyomtató telepítve.</value></data>
+  <data name="ServiceUnusedFax" xml:space="preserve"><value>nincs faxmodem.</value></data>
+  <data name="ServiceUnusedMaps" xml:space="preserve"><value>a Windows Térképek alkalmazás nincs telepítve ehhez a fiókhoz.</value></data>
+  <data name="ServiceUnusedDemo" xml:space="preserve"><value>ez a gép nem futtat bolti bemutatót.</value></data>
+  <data name="ServiceUnusedBiometric" xml:space="preserve"><value>nincs ujjlenyomat-olvasó vagy arcfelismerő kamera.</value></data>
+  <data name="ServiceUnusedSensor" xml:space="preserve"><value>nincs érzékelő.</value></data>
+  <data name="ServiceUnusedReports" xml:space="preserve"><value>csak az összeomlási jelentések gyűjtésére és küldésére szolgál.</value></data>
+  <data name="ServiceFax" xml:space="preserve"><value>Windows Fax. Letiltva ez a gép nem tud faxot küldeni vagy fogadni.</value></data>
+  <data name="ServiceSensorService" xml:space="preserve"><value>Érzékelőszolgáltatás. A fény- és tájolásérzékelőket kezeli; letiltva nincs automatikus fényerő és képernyőforgatás.</value></data>
+  <data name="ServiceSensrSvc" xml:space="preserve"><value>Érzékelőfigyelő szolgáltatás. A rendszert az érzékelőkhöz igazítja; letiltva nincs adaptív fényerő.</value></data>
+  <data name="ServiceSensorDataService" xml:space="preserve"><value>Érzékelőadat-szolgáltatás. Adatokat ad az alkalmazásoknak; letiltva az alkalmazások nem kapnak mérést.</value></data>
 </root>

@@ -10,7 +10,7 @@
   <data name="DisableHibernationDescription" xml:space="preserve"><value>使用 powercfg 刪除休眠檔案以釋放磁碟空間，而非提高 FPS。快速啟動和混合睡眠也將不可用。儲存原始檔案類型和大小以便恢復。需要系統管理員權限。關閉便攜套用後更改仍存在：請保留 Data 資料夾以便復原。</value></data>
   <data name="HibernationUnavailable" xml:space="preserve"><value>休眠已停用且無 TweakHub 備份，或無法安全讀取原始類型/大小。請使用 Windows 電源設定；不會寫入猜測值。</value></data>
   <data name="ServicesTitle" xml:space="preserve"><value>可選服務</value></data>
-  <data name="ServicesDescription" xml:space="preserve"><value>僅修改你不用的功能所對應的服務。「手動」允許按需或觸發啟動；「停用」則阻止啟動。不會自動選擇或修改。SysMain 和遙測沿用現有選項；保留錯誤報告以便診斷。不承諾提高 FPS。</value></data>
+  <data name="ServicesDescription" xml:space="preserve"><value>僅修改你不用的功能所對應的服務。「手動」允許按需或觸發啟動；「停用」則阻止啟動。不會自動選擇或修改。SysMain 和遙測沿用現有選項。不承諾提高 FPS。</value></data>
   <data name="ServicesNoStop" xml:space="preserve"><value>僅更改啟動設定：不停止正在執行的服務，不修改依賴項或觸發器。可能需要重新啟動 Windows。保留本副本的 Data 資料夾以恢復原始設定。</value></data>
   <data name="ServiceConfirm" xml:space="preserve"><value>更改 {0} 的啟動設定為 {2}？
 
@@ -25,7 +25,7 @@
   <data name="ServiceDiagTrack" xml:space="preserve"><value>連接使用者體驗和遙測。已有遙測選項；修改可能減少診斷資料，此處不提供重復控制。</value></data>
   <data name="Servicedmwappushservice" xml:space="preserve"><value>裝置管理 WAP 推送路由，並非單純遙測。在企業/MDM 管理裝置上保持啟用；停用可能中斷管理消息。</value></data>
   <data name="ServiceWbioSrvc" xml:space="preserve"><value>Windows 生物識別。使用指紋或面部登入時不要停用，否則這些登入方式可能失效。</value></data>
-  <data name="ServiceWerSvc" xml:space="preserve"><value>Windows 錯誤報告用於崩潰診斷。保留此服務，不作為效能調整。</value></data>
+  <data name="ServiceWerSvc" xml:space="preserve"><value>Windows 錯誤報告。停用後，當機不再回報給 Microsoft，Windows 收集的診斷資訊也會減少。</value></data>
   <data name="ServicePcaSvc" xml:space="preserve"><value>程式相容性助手。舊程式或安裝程式可能需要；停用將失去相關相容性幫助。</value></data>
   <data name="Missing" xml:space="preserve"><value>未安裝</value></data>
   <data name="DelayedAuto" xml:space="preserve"><value>自動（延遲啟動）</value></data>
@@ -106,4 +106,23 @@
   <data name="TronDownloadFirst" xml:space="preserve"><value>請先下載 Tron。</value></data>
   <data name="TronExtractFailed" xml:space="preserve"><value>Tron 解壓縮失敗。</value></data>
   <data name="TronRejected" xml:space="preserve"><value>Tron 驗證失敗，套件已遭拒絕。</value></data>
+  <data name="ServiceSpooler" xml:space="preserve"><value>列印。停用後無法列印任何內容：本機與網路印表機、列印成 PDF、XPS 與傳真都會停止運作，無法新增印表機，應用程式列印時會顯示錯誤。僅在此電腦從不列印時才停用。在重新啟動 Windows 之前仍會繼續執行。</value></data>
+  <data name="ServiceWSearch" xml:space="preserve"><value>搜尋索引。停用後，「開始」功能表、檔案總管、設定和 Outlook 的搜尋會變慢或結果不完整。這與 Windows Search 調整是同一項變更：可在此處或該處還原。</value></data>
+  <data name="ServiceConfirmSearch" xml:space="preserve"><value>要停用 Windows Search 嗎？
+
+{0}
+
+需要系統管理員權限。服務會立即停止，原始啟動類型會儲存以供還原。</value></data>
+  <data name="ServiceSuggested" xml:space="preserve"><value>建議停用：{0}</value></data>
+  <data name="ServiceUnusedPrinter" xml:space="preserve"><value>此帳戶未安裝任何實體印表機。</value></data>
+  <data name="ServiceUnusedFax" xml:space="preserve"><value>沒有傳真數據機。</value></data>
+  <data name="ServiceUnusedMaps" xml:space="preserve"><value>此帳戶未安裝 Windows 地圖應用程式。</value></data>
+  <data name="ServiceUnusedDemo" xml:space="preserve"><value>此電腦未執行門市展示。</value></data>
+  <data name="ServiceUnusedBiometric" xml:space="preserve"><value>沒有指紋讀取器或臉部辨識攝影機。</value></data>
+  <data name="ServiceUnusedSensor" xml:space="preserve"><value>沒有任何感應器。</value></data>
+  <data name="ServiceUnusedReports" xml:space="preserve"><value>它只負責收集並傳送當機報告。</value></data>
+  <data name="ServiceFax" xml:space="preserve"><value>Windows 傳真。停用後，此電腦無法收發傳真。</value></data>
+  <data name="ServiceSensorService" xml:space="preserve"><value>感應器服務。管理光線和方向感應器；停用後，自動亮度和螢幕旋轉將停止。</value></data>
+  <data name="ServiceSensrSvc" xml:space="preserve"><value>感應器監視服務。依感應器讀數調整系統；停用後，自適性亮度將停止。</value></data>
+  <data name="ServiceSensorDataService" xml:space="preserve"><value>感應器資料服務。向應用程式提供感應器資料；停用後，應用程式收不到讀數。</value></data>
 </root>

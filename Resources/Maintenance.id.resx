@@ -10,7 +10,7 @@
   <data name="DisableHibernationDescription" xml:space="preserve"><value>Memakai powercfg untuk menghapus file hibernasi dan membebaskan ruang disk, bukan menaikkan FPS. Juga membuat Fast Startup dan hybrid sleep tidak tersedia. Menyimpan jenis dan ukuran hibernasi asli untuk pemulihan. Memerlukan hak administrator. Perubahan tetap ada setelah aplikasi portabel ditutup: simpan folder Data agar informasi urungkan tidak hilang.</value></data>
   <data name="HibernationUnavailable" xml:space="preserve"><value>Hibernasi sudah nonaktif tanpa cadangan TweakHub, atau jenis/ukuran aslinya tidak dapat dibaca dengan aman. Gunakan pengaturan daya Windows; tidak ada konfigurasi tebakan yang akan ditulis.</value></data>
   <data name="ServicesTitle" xml:space="preserve"><value>Layanan opsional</value></data>
-  <data name="ServicesDescription" xml:space="preserve"><value>Ubah hanya layanan yang fiturnya tidak Anda pakai. Manual mengizinkan start sesuai kebutuhan/pemicu; Disabled mencegahnya. Tidak ada yang dipilih atau diubah otomatis. SysMain dan telemetri memakai tweak yang sudah ada; pelaporan kesalahan dipertahankan untuk diagnostik. Tanpa janji FPS umum.</value></data>
+  <data name="ServicesDescription" xml:space="preserve"><value>Ubah hanya layanan yang fiturnya tidak Anda pakai. Manual mengizinkan start sesuai kebutuhan/pemicu; Disabled mencegahnya. Tidak ada yang dipilih atau diubah otomatis. SysMain dan telemetri memakai tweak yang sudah ada. Tanpa janji FPS umum.</value></data>
   <data name="ServicesNoStop" xml:space="preserve"><value>Hanya konfigurasi startup: layanan yang berjalan tidak dihentikan, dependensi dan pemicu dipertahankan. Efeknya mungkin memerlukan mulai ulang Windows. Simpan folder Data salinan ini untuk memulihkan konfigurasi asli.</value></data>
   <data name="ServiceConfirm" xml:space="preserve"><value>Ubah konfigurasi startup {0}: {2}?
 
@@ -25,7 +25,7 @@ Memerlukan hak administrator. Ini tidak menghentikan layanan sekarang. Cadangan 
   <data name="ServiceDiagTrack" xml:space="preserve"><value>Connected user experiences dan telemetri. Sudah dicakup tweak telemetri; mengubahnya dapat mengurangi data diagnostik. Tidak ada kontrol ganda di sini.</value></data>
   <data name="Servicedmwappushservice" xml:space="preserve"><value>Perutean WAP push manajemen perangkat, bukan sekadar telemetri. Biarkan aktif pada perangkat yang dikelola organisasi/MDM. Menonaktifkannya dapat mengganggu pesan manajemen.</value></data>
   <data name="ServiceWbioSrvc" xml:space="preserve"><value>Biometrik Windows. Jangan nonaktifkan jika Anda memakai sidik jari atau pengenalan wajah; fitur masuk tersebut mungkin berhenti berfungsi.</value></data>
-  <data name="ServiceWerSvc" xml:space="preserve"><value>Windows Error Reporting mendukung diagnostik crash. Dipertahankan, tidak ditawarkan sebagai tweak performa.</value></data>
+  <data name="ServiceWerSvc" xml:space="preserve"><value>Pelaporan Kesalahan Windows. Jika dinonaktifkan, crash tidak lagi dilaporkan ke Microsoft dan Windows mengumpulkan lebih sedikit data diagnosis.</value></data>
   <data name="ServicePcaSvc" xml:space="preserve"><value>Program Compatibility Assistant. Dapat membantu aplikasi dan installer lama; menonaktifkannya dapat menghilangkan bantuan kompatibilitas.</value></data>
   <data name="Missing" xml:space="preserve"><value>Tidak terpasang</value></data>
   <data name="DelayedAuto" xml:space="preserve"><value>Otomatis (tertunda)</value></data>
@@ -106,4 +106,23 @@ Menerapkan ulang tetap menyimpan cadangan asli, jadi Pulihkan tetap mengembalika
   <data name="TronDownloadFirst" xml:space="preserve"><value>Unduh Tron terlebih dahulu.</value></data>
   <data name="TronExtractFailed" xml:space="preserve"><value>Ekstraksi Tron gagal.</value></data>
   <data name="TronRejected" xml:space="preserve"><value>Verifikasi Tron gagal dan paket ditolak.</value></data>
+  <data name="ServiceSpooler" xml:space="preserve"><value>Pencetakan. Jika dinonaktifkan, tidak ada yang bisa dicetak: printer lokal dan jaringan, Cetak ke PDF, XPS, dan faks tidak berfungsi, printer tidak bisa ditambahkan, dan aplikasi menampilkan kesalahan saat mencetak. Nonaktifkan hanya jika PC ini tidak pernah mencetak. Layanan tetap berjalan sampai Windows dimulai ulang.</value></data>
+  <data name="ServiceWSearch" xml:space="preserve"><value>Pengindeksan pencarian. Jika dinonaktifkan, pencarian di menu Mulai, File Explorer, Pengaturan, dan Outlook menjadi lebih lambat atau tidak lengkap. Ini perubahan yang sama dengan tweak Windows Search: pulihkan dari sini atau dari sana.</value></data>
+  <data name="ServiceConfirmSearch" xml:space="preserve"><value>Nonaktifkan Windows Search?
+
+{0}
+
+Perlu hak administrator. Layanan dihentikan sekarang, dan jenis startup asli disimpan untuk pemulihan.</value></data>
+  <data name="ServiceSuggested" xml:space="preserve"><value>Disarankan dinonaktifkan: {0}</value></data>
+  <data name="ServiceUnusedPrinter" xml:space="preserve"><value>tidak ada printer fisik yang terpasang untuk akun ini.</value></data>
+  <data name="ServiceUnusedFax" xml:space="preserve"><value>tidak ada modem faks.</value></data>
+  <data name="ServiceUnusedMaps" xml:space="preserve"><value>aplikasi Peta Windows tidak terpasang untuk akun ini.</value></data>
+  <data name="ServiceUnusedDemo" xml:space="preserve"><value>PC ini tidak menjalankan demo toko.</value></data>
+  <data name="ServiceUnusedBiometric" xml:space="preserve"><value>tidak ada pemindai sidik jari atau kamera pengenal wajah.</value></data>
+  <data name="ServiceUnusedSensor" xml:space="preserve"><value>tidak ada sensor.</value></data>
+  <data name="ServiceUnusedReports" xml:space="preserve"><value>tugasnya hanya mengumpulkan dan mengirim laporan crash.</value></data>
+  <data name="ServiceFax" xml:space="preserve"><value>Faks Windows. Jika dinonaktifkan, PC ini tidak dapat mengirim atau menerima faks.</value></data>
+  <data name="ServiceSensorService" xml:space="preserve"><value>Layanan Sensor. Mengelola sensor cahaya dan orientasi; jika dinonaktifkan, kecerahan otomatis dan rotasi layar berhenti.</value></data>
+  <data name="ServiceSensrSvc" xml:space="preserve"><value>Layanan Pemantauan Sensor. Menyesuaikan sistem dengan bacaan sensor; jika dinonaktifkan, kecerahan adaptif berhenti.</value></data>
+  <data name="ServiceSensorDataService" xml:space="preserve"><value>Layanan Data Sensor. Memberikan data sensor ke aplikasi; jika dinonaktifkan, aplikasi tidak menerima bacaan.</value></data>
 </root>

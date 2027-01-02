@@ -10,7 +10,7 @@
   <data name="DisableHibernationDescription" xml:space="preserve"><value>Disk alanı açmak için powercfg ile hazırda bekletme dosyasını kaldırır; FPS'yi artırmaz. Hızlı Başlangıç ve karma uyku da kullanılamaz olur. Geri yükleme için özgün hazırda bekletme türü ve boyutu kaydedilir. Yönetici hakları gerekir. Değişiklikler taşınabilir uygulama kapatıldıktan sonra da sürer: geri alma bilgisini korumak için Data klasörünü saklayın.</value></data>
   <data name="HibernationUnavailable" xml:space="preserve"><value>Hazırda bekletme TweakHub yedeği olmadan zaten devre dışı veya özgün türü/boyutu güvenle okunamıyor. Windows güç ayarlarını kullanın; tahmine dayalı hiçbir yapılandırma yazılmaz.</value></data>
   <data name="ServicesTitle" xml:space="preserve"><value>İsteğe bağlı hizmetler</value></data>
-  <data name="ServicesDescription" xml:space="preserve"><value>Yalnızca özelliklerini kullanmadığınız hizmetleri değiştirin. El ile, istek üzerine/tetiklemeyle başlatmaya izin verir; Devre dışı bunu engeller. Hiçbir şey otomatik seçilmez veya değiştirilmez. SysMain ve telemetri mevcut ayarlarını kullanır; hata bildirimi tanılama için korunur. Genel FPS vaadi yoktur.</value></data>
+  <data name="ServicesDescription" xml:space="preserve"><value>Yalnızca özelliklerini kullanmadığınız hizmetleri değiştirin. El ile, istek üzerine/tetiklemeyle başlatmaya izin verir; Devre dışı bunu engeller. Hiçbir şey otomatik seçilmez veya değiştirilmez. SysMain ve telemetri mevcut ayarlarını kullanır. Genel FPS vaadi yoktur.</value></data>
   <data name="ServicesNoStop" xml:space="preserve"><value>Yalnızca başlangıç yapılandırması: çalışan hizmetler durdurulmaz, bağımlılıklar ve tetikleyiciler korunur. Etkiler için Windows'u yeniden başlatmak gerekebilir. Özgün yapılandırmayı geri yüklemek için bu kopyanın Data klasörünü saklayın.</value></data>
   <data name="ServiceConfirm" xml:space="preserve"><value>{0} için başlangıç yapılandırması {2} olarak değiştirilsin mi?
 
@@ -25,7 +25,7 @@ Yönetici hakları gerekir. Bu, hizmeti şimdi durdurmaz. Değişiklikler uygula
   <data name="ServiceDiagTrack" xml:space="preserve"><value>Bağlı kullanıcı deneyimleri ve telemetri. Telemetri ayarı zaten kapsıyor; değiştirmek tanılama verilerini azaltabilir. Burada yinelenen denetim yok.</value></data>
   <data name="Servicedmwappushservice" xml:space="preserve"><value>Aygıt yönetimi için WAP push yönlendirmesi, yalnızca telemetri değil. Kuruluş/MDM tarafından yönetilen aygıtlarda etkin bırakın. Devre dışı bırakmak yönetim iletilerini kesebilir.</value></data>
   <data name="ServiceWbioSrvc" xml:space="preserve"><value>Windows biyometrisi. Parmak izi veya yüz tanıma kullanıyorsanız devre dışı bırakmayın; bu oturum açma özellikleri çalışmayabilir.</value></data>
-  <data name="ServiceWerSvc" xml:space="preserve"><value>Windows Hata Bildirimi çökme tanılamasını destekler. Korunur, performans ayarı olarak sunulmaz.</value></data>
+  <data name="ServiceWerSvc" xml:space="preserve"><value>Windows Hata Raporlama. Devre dışıyken çökmeler Microsoft'a bildirilmez ve Windows tanılama için daha az veri toplar.</value></data>
   <data name="ServicePcaSvc" xml:space="preserve"><value>Program Uyumluluk Yardımcısı. Eski uygulama ve yükleyicilere yardımcı olabilir; devre dışı bırakmak uyumluluk desteğini kaldırabilir.</value></data>
   <data name="Missing" xml:space="preserve"><value>Yüklü değil</value></data>
   <data name="DelayedAuto" xml:space="preserve"><value>Otomatik (gecikmeli)</value></data>
@@ -106,4 +106,23 @@ Yeniden uygulamak özgün yedeğinizi korur; Geri yükle yine özgün değerleri
   <data name="TronDownloadFirst" xml:space="preserve"><value>Önce Tron'u indirin.</value></data>
   <data name="TronExtractFailed" xml:space="preserve"><value>Tron ayıklanamadı.</value></data>
   <data name="TronRejected" xml:space="preserve"><value>Tron doğrulaması başarısız oldu ve paket reddedildi.</value></data>
+  <data name="ServiceSpooler" xml:space="preserve"><value>Yazdırma. Devre dışıyken hiçbir şey yazdırılmaz: yerel ve ağ yazıcıları, PDF olarak yazdır, XPS ve faks çalışmaz, yazıcı eklenemez ve uygulamalar yazdırırken hata verir. Yalnızca bu bilgisayar hiç yazdırmıyorsa devre dışı bırakın. Windows yeniden başlatılana kadar çalışmaya devam eder.</value></data>
+  <data name="ServiceWSearch" xml:space="preserve"><value>Arama dizini oluşturma. Devre dışıyken Başlat menüsü, Dosya Gezgini, Ayarlar ve Outlook aramaları daha yavaş veya eksik olur. Bu, Windows Search ayarıyla aynı değişikliktir: buradan veya oradan geri yüklenebilir.</value></data>
+  <data name="ServiceConfirmSearch" xml:space="preserve"><value>Windows Search devre dışı bırakılsın mı?
+
+{0}
+
+Yönetici hakları gerekir. Hizmet şimdi durdurulur ve özgün başlangıç türü geri yükleme için kaydedilir.</value></data>
+  <data name="ServiceSuggested" xml:space="preserve"><value>Devre dışı bırakılması önerilir: {0}</value></data>
+  <data name="ServiceUnusedPrinter" xml:space="preserve"><value>bu hesap için yüklü fiziksel yazıcı yok.</value></data>
+  <data name="ServiceUnusedFax" xml:space="preserve"><value>faks modemi yok.</value></data>
+  <data name="ServiceUnusedMaps" xml:space="preserve"><value>Windows Haritalar uygulaması bu hesap için yüklü değil.</value></data>
+  <data name="ServiceUnusedDemo" xml:space="preserve"><value>bu bilgisayar mağaza tanıtımı çalıştırmıyor.</value></data>
+  <data name="ServiceUnusedBiometric" xml:space="preserve"><value>parmak izi okuyucu veya yüz tanıma kamerası yok.</value></data>
+  <data name="ServiceUnusedSensor" xml:space="preserve"><value>hiçbir algılayıcı yok.</value></data>
+  <data name="ServiceUnusedReports" xml:space="preserve"><value>yalnızca çökme raporlarını toplayıp gönderir.</value></data>
+  <data name="ServiceFax" xml:space="preserve"><value>Windows Faks. Devre dışıyken bu bilgisayar faks gönderemez ve alamaz.</value></data>
+  <data name="ServiceSensorService" xml:space="preserve"><value>Algılayıcı Hizmeti. Işık ve yön algılayıcılarını yönetir; devre dışıyken otomatik parlaklık ve ekran döndürme durur.</value></data>
+  <data name="ServiceSensrSvc" xml:space="preserve"><value>Algılayıcı İzleme Hizmeti. Sistemi algılayıcı verilerine uyarlar; devre dışıyken uyarlanabilir parlaklık durur.</value></data>
+  <data name="ServiceSensorDataService" xml:space="preserve"><value>Algılayıcı Veri Hizmeti. Verileri uygulamalara iletir; devre dışıyken uygulamalar ölçüm almaz.</value></data>
 </root>

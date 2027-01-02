@@ -93,6 +93,20 @@ public class GamingProfileServiceTests
         });
     }
 
+    [Test]
+    public void PlanAcceptsTheTwoIdentitiesListedByTheReferenceProject()
+    {
+        var maps = Task_(@"\Microsoft\Windows\Maps\", "MapsUpdateTask", "mapsupdatetask.dll", "Microsoft Windows", "S-1-5-20")
+            with { Trigger = "Time" };
+        var plan = Plan([Login("com.squirrel.Teams.Teams", "Update.exe", "Microsoft Corporation"), maps]);
+        Assert.Multiple(() =>
+        {
+            Assert.That(plan.Single(item => item.Key == "TeamsClassic").Preset, Is.Null);
+            Assert.That(plan.Single(item => item.Key == "MapsUpdate").Preset, Is.Null);
+            Assert.That(Plan([maps with { TaskUserSid = "S-1-5-18" }]).Single(item => item.Key == "MapsUpdate").Reason, Is.EqualTo("OtherAccount"));
+        });
+    }
+
     [TestCase("")]
     [TestCase("Daily, Boot")]
     [TestCase("Event")]
