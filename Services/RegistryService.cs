@@ -112,7 +112,7 @@ namespace TweakHub.Services
                         throw new ArgumentException("A registry operation must specify each value once.");
                     var previous = ReadBackup(change.KeyPath, change.ValueName);
                     if (previous.Existed && previous.Kind == RegistryValueKind.Unknown)
-                        throw new InvalidOperationException("The original registry type cannot be restored.");
+                        throw new InvalidOperationException(L.Get("Tweaks:RegistryTypeUnsupported"));
                     if (expectedBefore is not null && SameLocation(change, expectedBefore) &&
                         !Matches(previous, expectedBefore)) return L.Get("Tweaks:RegistryChangedBeforeApply");
                     before.Add(previous);
@@ -717,7 +717,7 @@ namespace TweakHub.Services
                 var key = BackupKey(original.KeyPath, original.ValueName);
                 if (!saved.TryGetValue(key, out var copy) || !_backups.TryGetValue(key, out var kept) || copy.Existed != kept.Existed
                     || copy.Kind != kept.Kind || copy.Data != kept.Data)
-                    throw new IOException("The registry backup could not be verified on disk; nothing was changed.");
+                    throw new IOException(L.Get("Tweaks:RegistryBackupUnverified"));
             }
         }
 

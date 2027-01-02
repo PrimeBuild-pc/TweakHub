@@ -137,7 +137,7 @@ public sealed class DriverStoreService
                     if ($LASTEXITCODE -ne 0 -or -not (Get-ChildItem -LiteralPath $target -Filter *.inf -Recurse -File)) { throw "export failed ($LASTEXITCODE)" }
                     [IO.File]::WriteAllText((Join-Path $target 'tweakhub.txt'), $entry[1])
                     $null = & $pnputil /delete-driver $inf
-                    if ($LASTEXITCODE -ne 0) { throw "Windows kept the package (pnputil $LASTEXITCODE): a device may still use it." }
+                    if ($LASTEXITCODE -ne 0) { throw "KEPT:$LASTEXITCODE" }
                     "OK|$inf"
                 } catch {
                     Remove-Item -LiteralPath $target -Recurse -Force -ErrorAction SilentlyContinue
@@ -157,10 +157,14 @@ public sealed class DriverStoreService
         var lines = result.Output.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
         var done = lines.Where(line => line.StartsWith("OK|", StringComparison.Ordinal)).Select(line => line[3..]).ToHashSet(StringComparer.OrdinalIgnoreCase);
         var reasons = lines.Where(line => line.StartsWith("FAIL|", StringComparison.Ordinal)).Select(line => line.Split('|', 3))
-            .Where(parts => parts.Length == 3).ToDictionary(parts => parts[1], parts => parts[2], StringComparer.OrdinalIgnoreCase);
+            .Where(parts => parts.Length == 3).ToDictionary(parts => parts[1], parts => Reason(parts[2]), StringComparer.OrdinalIgnoreCase);
         return packages.Where(package => !done.Contains(package.Inf))
             .Select(package => $"{package.Name} {package.Version}: {reasons.GetValueOrDefault(package.Inf, result.Error.Trim())}").ToList();
     }
+
+    // The script reports a code, so the sentence is localized here and not sent through PowerShell's output encoding.
+    internal static string Reason(string reason) =>
+        reason.StartsWith("KEPT:", StringComparison.Ordinal) ? L.Format("Devices:DriversKept", reason[5..]) : reason;
 
     /// <summary>Backups listed from the folder itself (readable without elevation); newest first.</summary>
     public static IReadOnlyList<DriverBackup> LoadBackups(string? root = null)

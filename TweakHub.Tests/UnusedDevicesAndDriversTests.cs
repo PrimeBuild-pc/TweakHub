@@ -175,6 +175,8 @@ public class UnusedDevicesAndDriversTests
         Assert.Throws<ArgumentException>(() => DriverStoreService.BuildRemoveScript([Package("netwtw.inf", "x.inf", "1", "")]));
         var restore = DriverStoreService.BuildRestoreScript(@"C:\ProgramData\TweakHub-DriverBackups\20261027-120000\oem19.inf");
         Assert.That(restore, Does.Contain("Assert-Root").And.Contain("/add-driver").And.Not.Contain("/install"));
+        Assert.That(DriverStoreService.Reason("KEPT:5"), Does.Contain("(pnputil 5)"));
+        Assert.That(DriverStoreService.Reason("export failed (5)"), Is.EqualTo("export failed (5)"));
     }
 
     [Test]

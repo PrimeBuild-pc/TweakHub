@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.IO;
 using System.Text.Json;
+using TweakHub.Localization;
 
 namespace TweakHub.Services;
 
@@ -195,7 +196,7 @@ public class PowerService
     {
         if (!Guid.TryParse(scheme, out var schemeId) || ToGuid(subgroup) is not { } subgroupId || ToGuid(setting) is not { } settingId
             || PowerPlanService.ReadValue(schemeId, subgroupId, settingId) is not { } current)
-            return "Power setting not found";
+            return L.Get("Tweaks:PowerSettingNotFound");
         var value = new PowerSettingValue(subgroupId, settingId, unchecked((uint)acValue), current.Dc);
         var failed = await Task.Run(() => PowerPlanService.WriteValues(schemeId, [value]));
         if (failed.Count == 0) return null;
@@ -222,7 +223,7 @@ public class PowerService
             using var process = Process.Start(startInfo);
             if (process is null) return new ProcessResult(false, string.Empty, "Failed to start powercfg.");
             await process.WaitForExitAsync();
-            return new ProcessResult(process.ExitCode == 0, string.Empty, process.ExitCode == 0 ? string.Empty : $"powercfg exited with {process.ExitCode}.");
+            return new ProcessResult(process.ExitCode == 0, string.Empty, process.ExitCode == 0 ? string.Empty : L.Format("Tweaks:PowercfgExit", process.ExitCode));
         }
         catch (Exception ex)
         {
