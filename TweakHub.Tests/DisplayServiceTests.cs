@@ -52,7 +52,7 @@ public class DisplayServiceTests
     private sealed class Nvidia : INvidiaColor
     {
         public OutputColor Color = new(0, 0, OutputColor.Limited, OutputColor.Bpc8, 1);
-        public bool Missing, Ignores;
+        public bool Missing, Ignores, RefusesSet;
         public int Control(string device, byte[] data)
         {
             if (Missing) return -6;
@@ -60,7 +60,10 @@ public class DisplayServiceTests
             switch (data[NvidiaColorData.Command])
             {
                 case NvidiaColorData.Get: NvidiaColorData.Build(NvidiaColorData.Get, Color).CopyTo(data, 0); return 0;
-                case NvidiaColorData.Set: if (!Ignores) Color = asked; return 0;
+                case NvidiaColorData.Set:
+                    if (RefusesSet) return -104;
+                    if (!Ignores) Color = asked;
+                    return 0;
                 default: return asked.Bpc == OutputColor.Bpc8 ? 0 : -104; // a screen without 10 bpc
             }
         }
@@ -152,6 +155,22 @@ public class DisplayServiceTests
         _nvidia.Ignores = true;
         Assert.Throws<InvalidOperationException>(() => _service.ChangeColor(State.Mode, OutputColor.RgbWith(OutputColor.Full, 2)));
         Assert.That(State.Backup, Is.Null);
+    }
+
+    [Test]
+    public void ARefusedColourKeepsOnlyWhatAnEarlierChangeSaved()
+    {
+        var original = _nvidia.Color;
+        var target = OutputColor.RgbWith(OutputColor.Full, 2);
+        _nvidia.RefusesSet = true;
+        Assert.Throws<NvidiaDrsException>(() => _service.ChangeColor(State.Mode, target));
+        Assert.That(State.Backup, Is.Null);
+
+        _nvidia.RefusesSet = false;
+        _service.ChangeColor(State.Mode, target).Keep();
+        _nvidia.RefusesSet = true;
+        Assert.Throws<NvidiaDrsException>(() => _service.ChangeColor(State.Mode, original));
+        Assert.That(State.Backup?.Color, Is.EqualTo(original));
     }
 
     [Test, Explicit("Reads the screens of this computer; changes nothing.")]

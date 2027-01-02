@@ -122,13 +122,20 @@ internal sealed class DisplayService(IDisplayModes modes, INvidiaColor nvidia, s
         var previous = GetColor(screen.Device) ?? throw new InvalidOperationException(L.Get("Devices:DisplayPanelRefused"));
         var added = Load().GetValueOrDefault(screen.Id)?.Color is null;
         if (added) Update(screen.Id, b => b with { Color = previous }); // saved first: a crash still leaves the way back
+        // Only what this call saved: an original kept by an earlier change stays.
+        void Forget() { if (added) Update(screen.Id, b => b with { Color = null }); }
         void Revert()
         {
             SetColor(screen.Device, previous);
-            if (added) Update(screen.Id, b => b with { Color = null });
+            Forget();
         }
 
-        SetColor(screen.Device, target);
+        try { SetColor(screen.Device, target); }
+        catch (NvidiaDrsException)
+        {
+            Forget(); // refused, so there is nothing to restore
+            throw;
+        }
         if (GetColor(screen.Device) is not { } now || !now.SameSignal(target))
         {
             Revert();

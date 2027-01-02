@@ -38,7 +38,6 @@ public sealed record GamingReport(IReadOnlyList<GamingResult> Results, int Proce
 /// <summary>Reversible "Gaming setup": switches off a fixed catalog of background services, logon entries and tasks, never stops anything else.</summary>
 public sealed class GamingProfileService
 {
-    internal const string CatalogVersion = "2026-12-26";
     private const string RunKey = @"HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Run";
     private const string ApprovedRunKey = @"HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run";
 

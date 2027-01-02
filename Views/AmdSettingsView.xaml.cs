@@ -19,10 +19,11 @@ public partial class AmdSettingsView : UserControl
         Cards.Service = service;
     }
 
-    public Task ScanAsync()
+    public async Task ScanAsync()
     {
-        QuietRestoreButton.IsEnabled = AmdQuietService.CanRestore;
-        return Cards.ScanAsync();
+        // Reads the registry, so not on the UI thread.
+        QuietRestoreButton.IsEnabled = await Task.Run(() => AmdQuietService.CanRestore);
+        await Cards.ScanAsync();
     }
 
     private async void Quiet_Click(object sender, RoutedEventArgs e) =>
