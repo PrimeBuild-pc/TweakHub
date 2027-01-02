@@ -257,6 +257,8 @@ public sealed class DeviceService
         public IReadOnlyList<string> OtherVpnUsers { get; init; } = [];
         public IReadOnlyList<string> UncheckedUsers { get; init; } = [];
         public IReadOnlyList<NicLink> Nics { get; init; } = [];
+        /// <summary>No Bluetooth device node at all, present or not: nothing was ever paired. The planner reads it from the inventory.</summary>
+        public bool NoPairedBluetooth { get; init; }
         /// <summary>False inside a Remote Desktop session: disabling the Remote Desktop bus would cut it off.</summary>
         public bool LocalSession { get; init; } = true;
         /// <summary>Physical cards a Hyper-V switch or network bridge is bound to.</summary>
@@ -385,8 +387,26 @@ public sealed class DeviceService
         if (context.SpareGpuAudio.Contains(device.Id))
             return device.Rule?.Id == "AmdStreamingAudio" ? "Devices:UnusedAmdStreamingAudio" : "Devices:UnusedGpuAudio";
         if (context.SpareOnboardAudio.Contains(device.Id)) return "Devices:UnusedOnboardAudio";
+        if (IsClass(device, "Net") && IsVirtualNic(device) && context.AnyNicConnected
+            // With an external switch or bridge, the host itself is online through its virtual adapter.
+            && (!device.Id.StartsWith(@"ROOT\VMS_MP\", StringComparison.OrdinalIgnoreCase) || context.BoundNics.Count == 0))
+            return "Devices:UnusedVirtualNic";
+        if (IsClass(device, "Ports") && LegacyPort.IsMatch(device.Id)) return "Devices:UnusedLegacyPort";
+        if (IsClass(device, "Bluetooth") && device.Service.Equals("BTHUSB", StringComparison.OrdinalIgnoreCase) && context.NoPairedBluetooth)
+            return "Devices:UnusedBluetooth";
         return null;
     }
+
+    // Motherboard serial (PNP05xx) and parallel (PNP04xx) ports; USB adapters and virtual ports have other ids.
+    private static readonly Regex LegacyPort = new(@"(?i)^ACPI\\PNP0[45][0-9A-F]{2}\\");
+
+    private static bool IsClass(PnpDeviceInfo device, string deviceClass) => device.Class.Equals(deviceClass, StringComparison.OrdinalIgnoreCase);
+
+    // Hyper-V (also Default Switch and WSL), VMware, VirtualBox and Wi-Fi Direct. VPN adapters are left alone.
+    private static bool IsVirtualNic(PnpDeviceInfo device) => device.Rule?.Id == "WifiDirect"
+        || device.Id.StartsWith(@"ROOT\VMS_MP\", StringComparison.OrdinalIgnoreCase)
+        || device.Service.Equals("VMnetAdapter", StringComparison.OrdinalIgnoreCase)
+        || device.Service.StartsWith("VBoxNetAdp", StringComparison.OrdinalIgnoreCase);
 
     /// <summary>The reason shown in the list; for other accounts it names them.</summary>
     public static string UnusedText(string reason, UsageContext context) => reason switch
@@ -401,7 +421,7 @@ public sealed class DeviceService
     public static bool TickedByDefault(string reason) =>
         reason is not ("Devices:UnusedNic" or "Devices:UnusedVpnOtherUser" or "Devices:UnusedVpnUnchecked"
             or "Devices:UnusedNicSlower" or "Devices:UnusedGpuAudio" or "Devices:UnusedAmdStreamingAudio"
-            or "Devices:UnusedOnboardAudio");
+            or "Devices:UnusedOnboardAudio" or "Devices:UnusedVirtualNic" or "Devices:UnusedLegacyPort" or "Devices:UnusedBluetooth");
 
     private const string TrackedDisableFunction = """
         function Disable-TrackedDevice($device) {

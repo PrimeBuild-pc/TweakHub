@@ -303,6 +303,59 @@ public class UnusedDevicePlannerTests
     }
 
     [Test]
+    public void VirtualAdaptersLegacyPortsAndAnUnpairedBluetoothRadioAreOnlyForReview()
+    {
+        const string HyperV = @"ROOT\VMS_MP\0000", Com = @"ACPI\PNP0501\0", Radio = @"USB\VID_8087&PID_0032\5";
+        List<PnpDeviceInfo> devices =
+        [
+            .. Pc(),
+            D(HyperV, "Hyper-V Virtual Ethernet Adapter", "Net"),
+            D(@"ROOT\VMWARE\0000", "VMware Virtual Ethernet Adapter", "Net", service: "VMnetAdapter"),
+            D(@"ROOT\NET\0000", "VirtualBox Host-Only Ethernet Adapter", "Net", service: "VBoxNetAdp6"),
+            D(@"{5D624F94}\VWIFIMP_WFD\1", "Microsoft Wi-Fi Direct Virtual Adapter", "Net"),
+            D(Com, "Communications Port (COM1)", "Ports"),
+            D(@"FTDIBUS\VID_0403\1", "USB Serial Port (COM3)", "Ports"),
+            D(Radio, "Bluetooth adapter", "Bluetooth", service: "BTHUSB")
+        ];
+        var plan = UnusedDevicePlanner.Plan(devices, Context(), DevicePreset.Gaming, null, Realtek);
+        Assert.Multiple(() =>
+        {
+            Assert.That(plan.Select(item => item.Device.Id), Is.EquivalentTo(new[] { HyperV, @"ROOT\VMWARE\0000", @"ROOT\NET\0000", @"{5D624F94}\VWIFIMP_WFD\1", Com, Radio }));
+            Assert.That(plan.Select(item => item.Decision), Is.All.EqualTo(PlanDecision.Review));
+            Assert.That(plan.Select(item => item.ReasonKey).Where(DeviceService.TickedByDefault), Is.Empty);
+            Assert.That(Find(plan, Radio)?.CautionKey, Is.EqualTo("Devices:CautionBluetooth"));
+        });
+
+        var bound = UnusedDevicePlanner.Plan(devices, Context() with { BoundNics = new HashSet<string> { Nic } }, DevicePreset.Gaming, null, Realtek);
+        var offline = UnusedDevicePlanner.Plan(devices, Context() with { AnyNicConnected = false }, DevicePreset.Gaming, null, Realtek);
+        var paired = UnusedDevicePlanner.Plan([.. devices, D(@"BTHLE\DEV_001122334455\7", "Pad", "Bluetooth", present: false)], Context(), DevicePreset.Gaming, null, Realtek);
+        var serialMouse = UnusedDevicePlanner.Plan([.. devices, D(@"SERENUM\MOUSE\1", "Mouse", "Mouse", Com)], Context(), DevicePreset.Gaming, null, Realtek);
+        Assert.Multiple(() =>
+        {
+            Assert.That(Find(bound, HyperV), Is.Null, "the host is online through it");
+            Assert.That(offline.Where(item => item.Device.Class == "Net"), Is.Empty);
+            Assert.That(Find(paired, Radio), Is.Null);
+            Assert.That(Find(serialMouse, Com)?.Decision, Is.EqualTo(PlanDecision.Excluded));
+        });
+    }
+
+    [Test]
+    public void ThePlanReportCarriesNoNamesSerialsOrAddresses()
+    {
+        var headset = D(@"BTHENUM\DEV_001122334455\8&SERIAL", "Mario's headset", "Bluetooth", @"PCI\ROOT");
+        var json = UnusedPlanReport.Build([.. Pc(), headset, Endpoint("{bt}", headset.Id)], Context(Nic), DevicePreset.Gaming,
+            new([.. Audio(AudioRoles.None, AudioRoles.Console).Endpoints, new AudioDevice("{bt}", "Mario's headset", false, 5, AudioRoles.None)]),
+            Realtek, "1.0", "10.0");
+        Assert.Multiple(() =>
+        {
+            Assert.That(json, Does.Not.Contain("Mario").And.Not.Contain("001122334455").And.Not.Contain("SERIAL")
+                .And.Not.Contain("Speakers").And.Not.Contain("Realtek").And.Not.Contain("{rt-out}"));
+            Assert.That(json, Does.Contain("VEN_8086&DEV_125C").And.Contain("\"BTHENUM\"").And.Contain("Devices:UnusedNic"));
+            Assert.That(UnusedPlanReport.HardwareId(@"USB\VID_046D&PID_0A87\SN123"), Is.EqualTo(@"USB\VID_046D&PID_0A87"));
+        });
+    }
+
+    [Test]
     public void TheRestartCheckRunsOnlyAfterANewBoot()
     {
         var boot = new DateTimeOffset(2026, 12, 19, 8, 0, 0, TimeSpan.Zero);
