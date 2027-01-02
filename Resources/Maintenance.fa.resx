@@ -10,7 +10,7 @@
   <data name="DisableHibernationDescription" xml:space="preserve"><value>با powercfg فایل hibernation را حذف می‌کند و فضای دیسک را پس می‌گیرد، FPS را بالا نمی‌برد. Fast Startup و hybrid sleep هم در دسترس نخواهند بود. نوع و اندازه اصلی hibernation برای بازیابی ذخیره می‌شود. دسترسی مدیر لازم است. تغییرات پس از بستن برنامه قابل‌حمل باقی می‌مانند: برای حفظ اطلاعات واگرد، پوشه Data آن را نگه دارید.</value></data>
   <data name="HibernationUnavailable" xml:space="preserve"><value>‏Hibernation بدون پشتیبان TweakHub از قبل غیرفعال است، یا نوع/اندازه اصلی آن با اطمینان خوانده نمی‌شود. از تنظیمات برق Windows استفاده کنید؛ هیچ پیکربندی حدسی نوشته نمی‌شود.</value></data>
   <data name="ServicesTitle" xml:space="preserve"><value>سرویس‌های اختیاری</value></data>
-  <data name="ServicesDescription" xml:space="preserve"><value>فقط سرویس‌هایی را تغییر دهید که قابلیت‌هایشان را استفاده نمی‌کنید. Manual اجرای درخواستی یا با محرک را اجازه می‌دهد؛ Disabled جلویش را می‌گیرد. هیچ چیز خودکار انتخاب یا تغییر نمی‌شود. SysMain و تله‌متری از توییک‌های موجود خود استفاده می‌کنند؛ گزارش خطا برای عیب‌یابی نگه داشته می‌شود. وعده کلی FPS داده نمی‌شود.</value></data>
+  <data name="ServicesDescription" xml:space="preserve"><value>فقط سرویس‌هایی را تغییر دهید که قابلیت‌هایشان را استفاده نمی‌کنید. Manual اجرای درخواستی یا با محرک را اجازه می‌دهد؛ Disabled جلویش را می‌گیرد. هیچ چیز خودکار انتخاب یا تغییر نمی‌شود. SysMain و تله‌متری از توییک‌های موجود خود استفاده می‌کنند. وعده کلی FPS داده نمی‌شود.</value></data>
   <data name="ServicesNoStop" xml:space="preserve"><value>فقط پیکربندی راه‌اندازی: سرویس‌های در حال اجرا متوقف نمی‌شوند، وابستگی‌ها و محرک‌ها حفظ می‌شوند. اثرها ممکن است به راه‌اندازی مجدد Windows نیاز داشته باشند. برای بازیابی پیکربندی اصلی، پوشه Data این نسخه را نگه دارید.</value></data>
   <data name="ServiceConfirm" xml:space="preserve"><value>پیکربندی راه‌اندازی {0} به {2} تغییر کند؟
 
@@ -25,7 +25,7 @@
   <data name="ServiceDiagTrack" xml:space="preserve"><value>تجربه‌های کاربر متصل و تله‌متری. از قبل با توییک تله‌متری پوشش داده شده؛ تغییرش می‌تواند داده‌های تشخیصی را کم کند. اینجا کنترل تکراری نیست.</value></data>
   <data name="Servicedmwappushservice" xml:space="preserve"><value>مسیریابی WAP push مدیریت دستگاه، نه صرفاً تله‌متری. در دستگاه‌های سازمانی/مدیریت‌شده با MDM فعال بماند. غیرفعال کردن ممکن است پیام‌های مدیریتی را قطع کند.</value></data>
   <data name="ServiceWbioSrvc" xml:space="preserve"><value>زیست‌سنجی Windows. اگر از اثر انگشت یا تشخیص چهره استفاده می‌کنید غیرفعال نکنید؛ آن قابلیت‌های ورود ممکن است از کار بیفتند.</value></data>
-  <data name="ServiceWerSvc" xml:space="preserve"><value>‏Windows Error Reporting به تشخیص خرابی‌ها کمک می‌کند. نگه داشته شده و به‌عنوان توییک عملکرد پیشنهاد نمی‌شود.</value></data>
+  <data name="ServiceWerSvc" xml:space="preserve"><value>گزارش خطای Windows. با غیرفعال‌کردن، خرابی‌ها به Microsoft گزارش نمی‌شوند و Windows داده کمتری برای تشخیص گرد می‌آورد.</value></data>
   <data name="ServicePcaSvc" xml:space="preserve"><value>‏Program Compatibility Assistant. ممکن است به برنامه‌ها و نصب‌کننده‌های قدیمی کمک کند؛ غیرفعال کردنش می‌تواند کمک سازگاری را حذف کند.</value></data>
   <data name="Missing" xml:space="preserve"><value>نصب نشده</value></data>
   <data name="DelayedAuto" xml:space="preserve"><value>خودکار (با تأخیر)</value></data>
@@ -113,4 +113,16 @@
 {0}
 
 حقوق سرپرست لازم است. سرویس اکنون متوقف می‌شود و نوع راه‌اندازی اصلی برای بازیابی ذخیره می‌شود.</value></data>
+  <data name="ServiceSuggested" xml:space="preserve"><value>غیرفعال‌کردنش توصیه می‌شود: {0}</value></data>
+  <data name="ServiceUnusedPrinter" xml:space="preserve"><value>برای این حساب هیچ چاپگر فیزیکی نصب نشده است.</value></data>
+  <data name="ServiceUnusedFax" xml:space="preserve"><value>مودم فکس وجود ندارد.</value></data>
+  <data name="ServiceUnusedMaps" xml:space="preserve"><value>برنامه نقشه‌های Windows برای این حساب نصب نیست.</value></data>
+  <data name="ServiceUnusedDemo" xml:space="preserve"><value>این رایانه نمایش فروشگاهی اجرا نمی‌کند.</value></data>
+  <data name="ServiceUnusedBiometric" xml:space="preserve"><value>اثرانگشت‌خوان یا دوربین تشخیص چهره وجود ندارد.</value></data>
+  <data name="ServiceUnusedSensor" xml:space="preserve"><value>هیچ حسگری وجود ندارد.</value></data>
+  <data name="ServiceUnusedReports" xml:space="preserve"><value>کارش فقط گردآوری و ارسال گزارش خرابی است.</value></data>
+  <data name="ServiceFax" xml:space="preserve"><value>فکس Windows. با غیرفعال‌کردن، این رایانه نمی‌تواند فکس بفرستد یا دریافت کند.</value></data>
+  <data name="ServiceSensorService" xml:space="preserve"><value>سرویس حسگر. حسگرهای نور و جهت را مدیریت می‌کند؛ با غیرفعال‌کردن، روشنایی خودکار و چرخش صفحه متوقف می‌شود.</value></data>
+  <data name="ServiceSensrSvc" xml:space="preserve"><value>سرویس پایش حسگر. سیستم را با داده حسگرها تطبیق می‌دهد؛ با غیرفعال‌کردن، روشنایی تطبیقی متوقف می‌شود.</value></data>
+  <data name="ServiceSensorDataService" xml:space="preserve"><value>سرویس داده حسگر. داده‌ها را به برنامه‌ها می‌رساند؛ با غیرفعال‌کردن، برنامه‌ها داده‌ای نمی‌گیرند.</value></data>
 </root>

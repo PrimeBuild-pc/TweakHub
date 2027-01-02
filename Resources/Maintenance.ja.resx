@@ -8,7 +8,7 @@
   <data name="DisableHibernationDescription" xml:space="preserve"><value>powercfg で休止ファイルを削除し空き容量を確保します。FPS 向上ではありません。高速スタートアップとハイブリッドスリープも使えなくなります。元の種類とサイズを保存します。管理者権限が必要。終了後も変更は残るため、復元用に portable 版の Data フォルダーを保管してください。</value></data>
   <data name="HibernationUnavailable" xml:space="preserve"><value>休止状態が既に無効で TweakHub バックアップがないか、元の種類/サイズを安全に読み取れません。Windows 設定を使ってください。推測した構成は書き込みません。</value></data>
   <data name="ServicesTitle" xml:space="preserve"><value>任意のサービス</value></data>
-  <data name="ServicesDescription" xml:space="preserve"><value>使わない機能のサービスだけ変更してください。「手動」は要求/トリガー起動を許可し、「無効」は阻止します。自動選択や変更はありません。SysMain とテレメトリは既存の設定で管理し、エラー報告は診断用に維持します。FPS 向上を約束しません。</value></data>
+  <data name="ServicesDescription" xml:space="preserve"><value>使わない機能のサービスだけ変更してください。「手動」は要求/トリガー起動を許可し、「無効」は阻止します。自動選択や変更はありません。SysMain とテレメトリは既存の設定で管理し。FPS 向上を約束しません。</value></data>
   <data name="ServicesNoStop" xml:space="preserve"><value>起動構成のみ変更し、実行中のサービスは停止しません。依存関係とトリガーも維持します。Windows 再起動が必要な場合があります。復元用にこのコピーの Data を保管してください。</value></data>
   <data name="ServiceConfirm" xml:space="preserve"><value>{0} の起動構成を {2} に変更しますか？
 
@@ -23,7 +23,7 @@
   <data name="ServiceDiagTrack" xml:space="preserve"><value>ユーザーエクスペリエンスとテレメトリ。既存設定で管理しています。診断データが減る可能性があり、ここには重複操作を設けません。</value></data>
   <data name="Servicedmwappushservice" xml:space="preserve"><value>デバイス管理の WAP プッシュ経路で、単なるテレメトリではありません。組織/MDM 管理 PC では維持してください。管理メッセージが届かなくなる場合があります。</value></data>
   <data name="ServiceWbioSrvc" xml:space="preserve"><value>Windows 生体認証。指紋や顔認証を使う場合は無効にしないでください。これらのサインインが使えなくなる可能性があります。</value></data>
-  <data name="ServiceWerSvc" xml:space="preserve"><value>Windows エラー報告はクラッシュ診断に役立ちます。維持し、性能改善設定としては提供しません。</value></data>
+  <data name="ServiceWerSvc" xml:space="preserve"><value>Windows エラー報告。無効にすると、クラッシュは Microsoft に報告されず、診断用の情報収集も減ります。</value></data>
   <data name="ServicePcaSvc" xml:space="preserve"><value>プログラム互換性アシスタント。古いアプリやインストーラーに必要な場合があり、無効化すると支援を失います。</value></data>
   <data name="Missing" xml:space="preserve"><value>未インストール</value></data>
   <data name="DelayedAuto" xml:space="preserve"><value>自動（遅延開始）</value></data>
@@ -111,4 +111,16 @@
 {0}
 
 管理者権限が必要です。サービスは直ちに停止され、元のスタートアップの種類は復元用に保存されます。</value></data>
+  <data name="ServiceSuggested" xml:space="preserve"><value>無効化をおすすめします: {0}</value></data>
+  <data name="ServiceUnusedPrinter" xml:space="preserve"><value>このアカウントには物理プリンターがインストールされていません。</value></data>
+  <data name="ServiceUnusedFax" xml:space="preserve"><value>FAX モデムがありません。</value></data>
+  <data name="ServiceUnusedMaps" xml:space="preserve"><value>このアカウントには Windows マップ アプリがインストールされていません。</value></data>
+  <data name="ServiceUnusedDemo" xml:space="preserve"><value>この PC は店頭デモを実行していません。</value></data>
+  <data name="ServiceUnusedBiometric" xml:space="preserve"><value>指紋リーダーや顔認識カメラがありません。</value></data>
+  <data name="ServiceUnusedSensor" xml:space="preserve"><value>センサーがありません。</value></data>
+  <data name="ServiceUnusedReports" xml:space="preserve"><value>クラッシュ レポートを収集して送信するだけのサービスです。</value></data>
+  <data name="ServiceFax" xml:space="preserve"><value>Windows FAX。無効にすると、この PC では FAX の送受信ができません。</value></data>
+  <data name="ServiceSensorService" xml:space="preserve"><value>センサー サービス。照度や向きのセンサーを管理します。無効にすると明るさの自動調整と画面の回転が止まります。</value></data>
+  <data name="ServiceSensrSvc" xml:space="preserve"><value>センサー監視サービス。センサーの値に合わせてシステムを調整します。無効にすると適応型の明るさが止まります。</value></data>
+  <data name="ServiceSensorDataService" xml:space="preserve"><value>センサー データ サービス。アプリにセンサーの値を渡します。無効にするとアプリは値を受け取れません。</value></data>
 </root>

@@ -27,7 +27,8 @@ public partial class OptionalServicesView : UserControl
         _searchSaved = OptionalServicesService.SearchSaved;
         try
         {
-            ServicesList.ItemsSource = await OptionalServicesService.Instance.ScanAsync();
+            // Suggested ones first.
+            ServicesList.ItemsSource = (await OptionalServicesService.Instance.ScanAsync()).OrderByDescending(service => service.Suggested).ToList();
             StatusText.Text = L.Get("Maintenance:ServicesNoStop");
         }
         catch (Exception ex) { StatusText.Text = ex.Message; }
@@ -47,8 +48,8 @@ public partial class OptionalServicesView : UserControl
             if (service.Start == mode) return;
             if (service.Name == OptionalServicesService.Search) { await ChangeSearchAsync(service, mode); return; }
             var undo = OptionalServicesService.UndoOf(service, mode, service.Managed, service.CanChange);
-            if ((!undo.Exact || (mode == 4 && OptionalServicesService.DisableOnly(service.Name))) && !await ConfirmAsync(
-                    L.Format("Maintenance:ServiceConfirm", service.Name, service.Explanation,
+            if ((!undo.Exact || (mode == 4 && OptionalServicesService.DisableOnly(service.Name)) || (mode is not null && service.Suggested)) && !await ConfirmAsync(
+                    L.Format("Maintenance:ServiceConfirm", service.Name, (service.Explanation + "\n" + service.Suggestion).TrimEnd(),
                         mode is null ? L.Get("Devices:RestoreOriginal") : L.Get(mode == 3 ? "Maintenance:Manual" : "Maintenance:Disabled")))) return;
             if (await SetModeAsync(service, mode) && undo.Exact)
                 Undo.Show(await DescribeAsync(service.Name), async () =>

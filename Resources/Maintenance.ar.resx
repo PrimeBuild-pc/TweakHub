@@ -10,7 +10,7 @@
   <data name="DisableHibernationDescription" xml:space="preserve"><value>يستخدم powercfg لإزالة ملف الإسبات واستعادة مساحة القرص، وليس لزيادة FPS. يجعل أيضًا "بدء التشغيل السريع" والسكون المختلط غير متاحين. يحفظ نوع الإسبات وحجمه الأصليين للاستعادة. تلزم صلاحيات المسؤول. تبقى التغييرات بعد إغلاق التطبيق المحمول: احتفظ بمجلد Data الخاص به للاحتفاظ بمعلومات التراجع.</value></data>
   <data name="HibernationUnavailable" xml:space="preserve"><value>الإسبات معطَّل بالفعل دون نسخة احتياطية من TweakHub، أو تعذّرت قراءة نوعه/حجمه الأصليين بأمان. استخدم إعدادات الطاقة في Windows؛ لن تُكتب أي تهيئة بالتخمين.</value></data>
   <data name="ServicesTitle" xml:space="preserve"><value>خدمات اختيارية</value></data>
-  <data name="ServicesDescription" xml:space="preserve"><value>غيّر فقط الخدمات التي لا تستخدم ميزاتها. يسمح "يدوي" بالتشغيل عند الطلب أو بمشغِّل؛ ويمنعه "معطَّل". لا يُحدَّد شيء ولا يتغير تلقائيًا. تستخدم SysMain والقياس عن بُعد تعديلاتها الحالية؛ ويُبقى على الإبلاغ عن الأخطاء للتشخيص. لا وعود عامة بزيادة FPS.</value></data>
+  <data name="ServicesDescription" xml:space="preserve"><value>غيّر فقط الخدمات التي لا تستخدم ميزاتها. يسمح "يدوي" بالتشغيل عند الطلب أو بمشغِّل؛ ويمنعه "معطَّل". لا يُحدَّد شيء ولا يتغير تلقائيًا. تستخدم SysMain والقياس عن بُعد تعديلاتها الحالية. لا وعود عامة بزيادة FPS.</value></data>
   <data name="ServicesNoStop" xml:space="preserve"><value>تهيئة بدء التشغيل فقط: لا تُوقَف الخدمات قيد التشغيل، وتُحفظ التبعيات والمشغِّلات. قد تتطلب التأثيرات إعادة تشغيل Windows. احتفظ بمجلد Data لهذه النسخة لاستعادة التهيئة الأصلية.</value></data>
   <data name="ServiceConfirm" xml:space="preserve"><value>هل تريد تغيير تهيئة بدء التشغيل لـ {0}: {2}؟
 
@@ -25,7 +25,7 @@
   <data name="ServiceDiagTrack" xml:space="preserve"><value>تجارب المستخدم المتصلة والقياس عن بُعد. يغطيها تعديل القياس عن بُعد بالفعل؛ وقد يقلل تغييرها بيانات التشخيص. لا يوجد عنصر تحكم مكرر هنا.</value></data>
   <data name="Servicedmwappushservice" xml:space="preserve"><value>توجيه رسائل WAP push لإدارة الأجهزة، وليس مجرد قياس عن بُعد. اتركه ممكَّنًا على الأجهزة المُدارة من المؤسسة/MDM. قد يؤدي تعطيله إلى قطع رسائل الإدارة.</value></data>
   <data name="ServiceWbioSrvc" xml:space="preserve"><value>القياسات الحيوية في Windows. لا تعطّلها إذا كنت تستخدم بصمة الإصبع أو التعرف على الوجه؛ فقد تتوقف ميزات تسجيل الدخول تلك عن العمل.</value></data>
-  <data name="ServiceWerSvc" xml:space="preserve"><value>يدعم الإبلاغ عن أخطاء Windows تشخيص الأعطال. يُبقى عليه، ولا يُعرض كتعديل أداء.</value></data>
+  <data name="ServiceWerSvc" xml:space="preserve"><value>الإبلاغ عن أخطاء Windows. عند تعطيله لا تُرسل الأعطال إلى Microsoft ويجمع Windows بيانات أقل لتشخيصها.</value></data>
   <data name="ServicePcaSvc" xml:space="preserve"><value>مساعد توافق البرامج. قد يساعد التطبيقات والمثبّتات القديمة؛ وقد يزيل تعطيله المساعدة في التوافق.</value></data>
   <data name="Missing" xml:space="preserve"><value>غير مثبت</value></data>
   <data name="DelayedAuto" xml:space="preserve"><value>تلقائي (متأخر)</value></data>
@@ -113,4 +113,16 @@
 {0}
 
 يلزم امتلاك حقوق المسؤول. تُوقف الخدمة الآن ويُحفظ نوع بدء التشغيل الأصلي للاستعادة.</value></data>
+  <data name="ServiceSuggested" xml:space="preserve"><value>يُنصح بتعطيلها: {0}</value></data>
+  <data name="ServiceUnusedPrinter" xml:space="preserve"><value>لا توجد طابعة فعلية مثبتة لهذا الحساب.</value></data>
+  <data name="ServiceUnusedFax" xml:space="preserve"><value>لا يوجد مودم فاكس.</value></data>
+  <data name="ServiceUnusedMaps" xml:space="preserve"><value>تطبيق خرائط Windows غير مثبت لهذا الحساب.</value></data>
+  <data name="ServiceUnusedDemo" xml:space="preserve"><value>لا يشغّل هذا الكمبيوتر عرضًا تجريبيًا للمتاجر.</value></data>
+  <data name="ServiceUnusedBiometric" xml:space="preserve"><value>لا يوجد قارئ بصمات ولا كاميرا للتعرف على الوجه.</value></data>
+  <data name="ServiceUnusedSensor" xml:space="preserve"><value>لا يوجد أي مستشعر.</value></data>
+  <data name="ServiceUnusedReports" xml:space="preserve"><value>وظيفتها الوحيدة جمع تقارير الأعطال وإرسالها.</value></data>
+  <data name="ServiceFax" xml:space="preserve"><value>فاكس Windows. عند تعطيله لا يستطيع هذا الكمبيوتر إرسال الفاكسات أو استقبالها.</value></data>
+  <data name="ServiceSensorService" xml:space="preserve"><value>خدمة المستشعرات. تدير مستشعرات الإضاءة والاتجاه؛ عند تعطيلها يتوقف السطوع التلقائي وتدوير الشاشة.</value></data>
+  <data name="ServiceSensrSvc" xml:space="preserve"><value>خدمة مراقبة المستشعرات. تكيّف النظام مع القراءات؛ عند تعطيلها يتوقف السطوع التكيفي.</value></data>
+  <data name="ServiceSensorDataService" xml:space="preserve"><value>خدمة بيانات المستشعرات. توصل البيانات إلى التطبيقات؛ عند تعطيلها لا تتلقى التطبيقات قراءات.</value></data>
 </root>

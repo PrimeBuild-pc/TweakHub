@@ -10,7 +10,7 @@
   <data name="DisableHibernationDescription" xml:space="preserve"><value>Utilise powercfg pour supprimer le fichier de veille prolongée et libérer de l’espace, pas pour gagner des IPS. Rend aussi indisponibles le démarrage rapide et la veille hybride. Enregistre le type et la taille d’origine pour restauration. Droits administrateur requis. Les changements persistent après fermeture de l’appli portable : gardez son dossier Data pour pouvoir annuler.</value></data>
   <data name="HibernationUnavailable" xml:space="preserve"><value>La veille prolongée est déjà désactivée sans sauvegarde TweakHub, ou son type/taille d’origine est illisible. Utilisez les paramètres d’alimentation de Windows ; aucune configuration devinée ne sera écrite.</value></data>
   <data name="ServicesTitle" xml:space="preserve"><value>Services facultatifs</value></data>
-  <data name="ServicesDescription" xml:space="preserve"><value>Ne modifiez que les services dont vous n’utilisez pas les fonctions. Manuel autorise le démarrage à la demande ou par déclencheur ; Désactivé l’empêche. Rien n’est sélectionné ni modifié automatiquement. SysMain et la télémétrie ont leurs réglages ; le rapport d’erreurs est conservé pour le diagnostic. Aucune promesse générique d’IPS.</value></data>
+  <data name="ServicesDescription" xml:space="preserve"><value>Ne modifiez que les services dont vous n’utilisez pas les fonctions. Manuel autorise le démarrage à la demande ou par déclencheur ; Désactivé l’empêche. Rien n’est sélectionné ni modifié automatiquement. SysMain et la télémétrie ont leurs réglages. Aucune promesse générique d’IPS.</value></data>
   <data name="ServicesNoStop" xml:space="preserve"><value>Configuration de démarrage uniquement : les services actifs ne sont pas arrêtés, dépendances et déclencheurs sont préservés. Les effets peuvent exiger un redémarrage de Windows. Gardez le dossier Data de cette copie pour restaurer la configuration d’origine.</value></data>
   <data name="ServiceConfirm" xml:space="preserve"><value>Changer la configuration de démarrage de {0} : {2} ?
 
@@ -25,7 +25,7 @@ Droits administrateur requis. Cela n’arrête pas le service maintenant. Une sa
   <data name="ServiceDiagTrack" xml:space="preserve"><value>Expériences utilisateur connectées et télémétrie. Déjà couvert par le réglage de télémétrie ; le modifier peut réduire les données de diagnostic. Pas de doublon ici.</value></data>
   <data name="Servicedmwappushservice" xml:space="preserve"><value>Routage des messages push WAP de gestion d’appareils, pas simplement de la télémétrie. Laissez activé sur les appareils gérés par une organisation/MDM. Le désactiver peut interrompre les messages de gestion.</value></data>
   <data name="ServiceWbioSrvc" xml:space="preserve"><value>Biométrie Windows. Ne le désactivez pas si vous utilisez la reconnaissance d’empreinte ou faciale ; ces connexions peuvent cesser de fonctionner.</value></data>
-  <data name="ServiceWerSvc" xml:space="preserve"><value>Le Rapport d’erreurs Windows aide au diagnostic des plantages. Conservé, non proposé comme réglage de performance.</value></data>
+  <data name="ServiceWerSvc" xml:space="preserve"><value>Rapport d’erreurs Windows. Désactivé, les plantages ne sont plus signalés à Microsoft et Windows collecte moins d’éléments pour les diagnostiquer.</value></data>
   <data name="ServicePcaSvc" xml:space="preserve"><value>Assistant de compatibilité des programmes. Peut aider les anciennes applis et installateurs ; le désactiver peut retirer l’aide à la compatibilité.</value></data>
   <data name="Missing" xml:space="preserve"><value>Non installé</value></data>
   <data name="DelayedAuto" xml:space="preserve"><value>Automatique (différé)</value></data>
@@ -113,4 +113,16 @@ Les réappliquer conserve la sauvegarde d’origine : Restaurer rétablit toujou
 {0}
 
 Droits d’administrateur requis. Le service est arrêté immédiatement et le type de démarrage d’origine est enregistré pour la restauration.</value></data>
+  <data name="ServiceSuggested" xml:space="preserve"><value>Désactivation conseillée : {0}</value></data>
+  <data name="ServiceUnusedPrinter" xml:space="preserve"><value>aucune imprimante physique n’est installée pour ce compte.</value></data>
+  <data name="ServiceUnusedFax" xml:space="preserve"><value>aucun modem fax n’est présent.</value></data>
+  <data name="ServiceUnusedMaps" xml:space="preserve"><value>l’application Cartes Windows n’est pas installée pour ce compte.</value></data>
+  <data name="ServiceUnusedDemo" xml:space="preserve"><value>ce PC n’exécute pas de démonstration en magasin.</value></data>
+  <data name="ServiceUnusedBiometric" xml:space="preserve"><value>aucun lecteur d’empreintes ni caméra de reconnaissance faciale n’est présent.</value></data>
+  <data name="ServiceUnusedSensor" xml:space="preserve"><value>aucun capteur n’est présent.</value></data>
+  <data name="ServiceUnusedReports" xml:space="preserve"><value>il sert uniquement à collecter et envoyer les rapports de plantage.</value></data>
+  <data name="ServiceFax" xml:space="preserve"><value>Télécopie Windows. Désactivé, ce PC ne peut ni envoyer ni recevoir de fax.</value></data>
+  <data name="ServiceSensorService" xml:space="preserve"><value>Service de capteurs. Gère les capteurs de lumière et d’orientation ; désactivé, la luminosité automatique et la rotation de l’écran s’arrêtent.</value></data>
+  <data name="ServiceSensrSvc" xml:space="preserve"><value>Service de surveillance des capteurs. Adapte le système aux mesures ; désactivé, la luminosité adaptative s’arrête.</value></data>
+  <data name="ServiceSensorDataService" xml:space="preserve"><value>Service de données des capteurs. Fournit les données aux applications ; désactivé, elles ne reçoivent aucune mesure.</value></data>
 </root>

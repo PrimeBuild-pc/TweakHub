@@ -204,7 +204,7 @@ public class MaintenanceTests
     {
         Assert.Multiple(() =>
         {
-            foreach (var name in new[] { "SysMain", "DiagTrack", "WerSvc", "WinDefend", "MapsBroker'; bad" })
+            foreach (var name in new[] { "SysMain", "DiagTrack", "WinDefend", "MapsBroker'; bad" })
                 Assert.Throws<ArgumentException>(() => OptionalServicesService.BuildScript(name, 4, null));
             var manual = OptionalServicesService.BuildScript("MapsBroker", 3, null);
             Assert.That(manual, Does.Contain("start= demand").And.Contain("$LASTEXITCODE").And.Contain("Remove-ItemProperty"));
@@ -233,6 +233,20 @@ public class MaintenanceTests
             // Windows Search belongs to the existing tweak: this page never writes it itself.
             Assert.Throws<ArgumentException>(() => OptionalServicesService.BuildScript(OptionalServicesService.Search, 4, null));
         });
+    }
+
+    [Test]
+    public void ServicesAreSuggestedOnlyOnEvidenceAndOnlyWhileEnabled()
+    {
+        var services = OptionalServicesService.Parse("""
+            [{"Name":"Fax","Exists":true,"Start":3,"Unused":"Fax"},{"Name":"SensrSvc","Exists":true,"Start":4,"Unused":"Sensor"},
+             {"Name":"SensorService","Exists":true,"Start":3,"Unused":null},{"Name":"SysMain","Exists":true,"Start":2,"Unused":"Demo"}]
+            """);
+        Assert.That(services.Where(service => service.Suggested).Select(service => service.Name), Is.EqualTo(new[] { "Fax" }));
+        Assert.That(services[0].Suggestion, Is.Not.Empty.And.Not.Contain("ServiceUnused"));
+        var languagesNeed = new[] { "Printer", "Fax", "Maps", "Demo", "Biometric", "Sensor", "Reports" }.Select(key => $"Maintenance:ServiceUnused{key}")
+            .Concat(OptionalServicesService.Names.Select(name => $"Maintenance:Service{name}"));
+        Assert.That(languagesNeed.Where(key => TweakHub.Localization.L.Get(key).Contains(key)), Is.Empty);
     }
 
     [Test]

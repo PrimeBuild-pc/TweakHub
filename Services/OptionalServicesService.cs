@@ -12,6 +12,10 @@ public sealed record OptionalService(string Name, int Start, int? Delayed, strin
     [JsonIgnore] public bool CanSetManual => CanChange && !OptionalServicesService.DisableOnly(Name);
     [JsonIgnore] public string Explanation => L.Get($"Maintenance:Service{Name}")
         + (OptionalServicesService.LegacyManaged(Name) ? "\n" + L.Get("Maintenance:ServiceManagedElsewhere") : string.Empty);
+    /// <summary>What this PC lacks that makes the service unneeded, as read by the scan; null when nothing says so.</summary>
+    [JsonIgnore] public string? Unused { get; init; }
+    [JsonIgnore] public bool Suggested => Unused is not null && Start is 2 or 3 && CanChange;
+    [JsonIgnore] public string Suggestion => Suggested ? L.Format("Maintenance:ServiceSuggested", L.Get($"Maintenance:ServiceUnused{Unused}")) : string.Empty;
     [JsonIgnore] public string ModeText => !Exists ? L.Get("Maintenance:Missing") : L.Get(Start switch
     {
         2 when Delayed == 1 => "Maintenance:DelayedAuto", 2 => "Maintenance:Automatic",
@@ -23,7 +27,7 @@ public sealed record OptionalService(string Name, int Start, int? Delayed, strin
 public sealed class OptionalServicesService
 {
     public static OptionalServicesService Instance { get; } = new(AppDataPath.UndoPath);
-    internal static readonly string[] Names = ["SysMain", "MapsBroker", "RetailDemo", "DiagTrack", "dmwappushservice", "WbioSrvc", "WerSvc", "PcaSvc", "Spooler", Search];
+    internal static readonly string[] Names = ["SysMain", "MapsBroker", "RetailDemo", "DiagTrack", "dmwappushservice", "WbioSrvc", "WerSvc", "PcaSvc", "Spooler", Search, "Fax", "SensorService", "SensrSvc", "SensorDataService"];
     private readonly string _path;
     private readonly Func<Task<IReadOnlyList<OptionalService>>> _scan;
     private readonly Func<string, Task<PowerShellResult>> _run;
@@ -53,7 +57,7 @@ public sealed class OptionalServicesService
         if (backups.Remove(name)) JsonStore.Save(_path, backups);
     }
     internal static bool CanManage(string name) => Names.Contains(name, StringComparer.Ordinal)
-        && name is not ("SysMain" or "DiagTrack" or "WerSvc" or Search);
+        && name is not ("SysMain" or "DiagTrack" or Search);
     /// <summary>Windows Search belongs to its registry tweak: this list shows it and drives that tweak, with that tweak's backup.</summary>
     internal const string Search = "WSearch";
     internal static bool SearchSaved => RegistryService.Instance.HasBackup(@"HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\" + Search, "Start");
@@ -66,11 +70,26 @@ public sealed class OptionalServicesService
 
     internal const string ScanScript = """
         $ErrorActionPreference = 'Stop'
-        @('SysMain','MapsBroker','RetailDemo','DiagTrack','dmwappushservice','WbioSrvc','WerSvc','PcaSvc','Spooler','WSearch' | ForEach-Object {
+        # Evidence for suggestions: a query that fails suggests nothing.
+        $classes = try { @(Get-CimInstance Win32_PnPEntity -Filter "Present = TRUE" | ForEach-Object PNPClass) } catch { $null }
+        $noPrinter = try { -not @(Get-CimInstance Win32_Printer | Where-Object { $_.PortName -notmatch '^(PORTPROMPT:|SHRFAX:|XPSPort:|nul:|Microsoft\.Office\.OneNote)' }).Count } catch { $false }
+        $noMaps = try { -not (Get-AppxPackage -Name Microsoft.WindowsMaps) } catch { $false }
+        function Unused($name, $status) {
+            switch ($name) {
+                'Spooler' { if ($noPrinter) { 'Printer' } }
+                'Fax' { if ($classes -and $classes -notcontains 'Modem') { 'Fax' } }
+                'MapsBroker' { if ($noMaps) { 'Maps' } }
+                'RetailDemo' { if ($status -ne 'Running') { 'Demo' } }
+                'WbioSrvc' { if ($classes -and $classes -notcontains 'Biometric') { 'Biometric' } }
+                { $_ -in 'SensorService', 'SensrSvc', 'SensorDataService' } { if ($classes -and $classes -notcontains 'Sensor') { 'Sensor' } }
+                'WerSvc' { 'Reports' }
+            }
+        }
+        @('SysMain','MapsBroker','RetailDemo','DiagTrack','dmwappushservice','WbioSrvc','WerSvc','PcaSvc','Spooler','WSearch','Fax','SensorService','SensrSvc','SensorDataService' | ForEach-Object {
             $service = Get-Service -Name $_ -ErrorAction SilentlyContinue
             $key = Get-ItemProperty -LiteralPath "HKLM:\SYSTEM\CurrentControlSet\Services\$_" -ErrorAction SilentlyContinue
             [pscustomobject]@{ Name = $_; Start = $key.Start; Delayed = $key.DelayedAutoStart
-                Status = [string]$service.Status; Exists = $null -ne $service -and $null -ne $key }
+                Status = [string]$service.Status; Exists = $null -ne $service -and $null -ne $key; Unused = Unused $_ ([string]$service.Status) }
         }) | ConvertTo-Json -Compress
         """ + PowerShellService.AsciiJson;
 
@@ -79,7 +98,8 @@ public sealed class OptionalServicesService
         using var document = JsonDocument.Parse(json);
         return JsonRead.Items(document.RootElement).Where(item => Names.Contains(JsonRead.Text(item, "Name")))
             .Select(item => new OptionalService(JsonRead.Text(item, "Name"), JsonRead.Int(item, "Start") ?? -1,
-                JsonRead.Int(item, "Delayed"), JsonRead.Text(item, "Status"), JsonRead.Bool(item, "Exists"))).ToList();
+                JsonRead.Int(item, "Delayed"), JsonRead.Text(item, "Status"), JsonRead.Bool(item, "Exists"))
+                { Unused = JsonRead.Text(item, "Unused") is { Length: > 0 } unused ? unused : null }).ToList();
     }
 
     /// <summary>

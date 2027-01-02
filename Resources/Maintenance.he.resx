@@ -10,7 +10,7 @@
   <data name="DisableHibernationDescription" xml:space="preserve"><value>משתמש ב-powercfg כדי להסיר את קובץ השינה העמוקה (hibernation) ולפנות מקום בדיסק, לא כדי להגדיל FPS. גם הופך את ההפעלה המהירה והשינה ההיברידית לבלתי זמינות. שומר את הסוג והגודל המקוריים לצורך שחזור. נדרשות הרשאות מנהל. השינויים נשארים גם לאחר סגירת היישום הנייד: שמרו את תיקיית Data שלו כדי לשמור את מידע הביטול.</value></data>
   <data name="HibernationUnavailable" xml:space="preserve"><value>השינה העמוקה כבר מושבתת ללא גיבוי של TweakHub, או שלא ניתן לקרוא בבטחה את הסוג והגודל המקוריים. השתמשו בהגדרות החשמל של Windows; לא תיכתב תצורה מנוחשת.</value></data>
   <data name="ServicesTitle" xml:space="preserve"><value>שירותים אופציונליים</value></data>
-  <data name="ServicesDescription" xml:space="preserve"><value>שנו רק שירותים שבתכונות שלהם אינכם משתמשים. ״ידני״ מאפשר הפעלה לפי דרישה או טריגר; ״מושבת״ מונע זאת. דבר לא נבחר או משתנה אוטומטית. SysMain וטלמטריה משתמשים בכוונונים הקיימים שלהם; דיווח השגיאות נשמר לצורכי אבחון. אין הבטחות כלליות ל-FPS.</value></data>
+  <data name="ServicesDescription" xml:space="preserve"><value>שנו רק שירותים שבתכונות שלהם אינכם משתמשים. ״ידני״ מאפשר הפעלה לפי דרישה או טריגר; ״מושבת״ מונע זאת. דבר לא נבחר או משתנה אוטומטית. SysMain וטלמטריה משתמשים בכוונונים הקיימים שלהם. אין הבטחות כלליות ל-FPS.</value></data>
   <data name="ServicesNoStop" xml:space="preserve"><value>תצורת הפעלה בלבד: שירותים פועלים אינם נעצרים, תלויות וטריגרים נשמרים. ההשפעות עשויות לדרוש הפעלה מחדש של Windows. שמרו את תיקיית Data של עותק זה כדי לשחזר את התצורה המקורית.</value></data>
   <data name="ServiceConfirm" xml:space="preserve"><value>לשנות את תצורת ההפעלה של {0}: {2}?
 
@@ -25,7 +25,7 @@
   <data name="ServiceDiagTrack" xml:space="preserve"><value>Connected user experiences and telemetry. כבר מכוסה על ידי כוונון הטלמטריה; שינוי שלו יכול לצמצם נתוני אבחון. אין כאן בקרה כפולה.</value></data>
   <data name="Servicedmwappushservice" xml:space="preserve"><value>ניתוב הודעות WAP push לניהול התקנים, לא רק טלמטריה. השאירו פעיל במכשירים המנוהלים על ידי ארגון/MDM. השבתה עלולה להפריע להודעות ניהול.</value></data>
   <data name="ServiceWbioSrvc" xml:space="preserve"><value>ביומטריה של Windows. אל תשביתו אם אתם משתמשים בטביעת אצבע או בזיהוי פנים; תכונות הכניסה האלה עלולות להפסיק לעבוד.</value></data>
-  <data name="ServiceWerSvc" xml:space="preserve"><value>דיווח השגיאות של Windows תומך באבחון קריסות. נשמר, לא מוצע ככוונון ביצועים.</value></data>
+  <data name="ServiceWerSvc" xml:space="preserve"><value>דיווח שגיאות של Windows. כשהוא מושבת, קריסות לא מדווחות ל-Microsoft ו-Windows אוסף פחות נתונים לאבחון.</value></data>
   <data name="ServicePcaSvc" xml:space="preserve"><value>Program Compatibility Assistant. עשוי לעזור ליישומים ולמתקינים ישנים; השבתה עלולה להסיר סיוע בתאימות.</value></data>
   <data name="Missing" xml:space="preserve"><value>לא מותקן</value></data>
   <data name="DelayedAuto" xml:space="preserve"><value>אוטומטי (מושהה)</value></data>
@@ -113,4 +113,16 @@
 {0}
 
 נדרשות הרשאות מנהל. השירות נעצר כעת, וסוג ההפעלה המקורי נשמר לשחזור.</value></data>
+  <data name="ServiceSuggested" xml:space="preserve"><value>מומלץ להשבית: {0}</value></data>
+  <data name="ServiceUnusedPrinter" xml:space="preserve"><value>לא מותקנת מדפסת פיזית בחשבון הזה.</value></data>
+  <data name="ServiceUnusedFax" xml:space="preserve"><value>אין מודם פקס.</value></data>
+  <data name="ServiceUnusedMaps" xml:space="preserve"><value>אפליקציית המפות של Windows לא מותקנת בחשבון הזה.</value></data>
+  <data name="ServiceUnusedDemo" xml:space="preserve"><value>המחשב הזה לא מריץ הדגמת חנות.</value></data>
+  <data name="ServiceUnusedBiometric" xml:space="preserve"><value>אין קורא טביעות אצבע או מצלמה לזיהוי פנים.</value></data>
+  <data name="ServiceUnusedSensor" xml:space="preserve"><value>אין אף חיישן.</value></data>
+  <data name="ServiceUnusedReports" xml:space="preserve"><value>כל תפקידו לאסוף ולשלוח דוחות קריסה.</value></data>
+  <data name="ServiceFax" xml:space="preserve"><value>פקס של Windows. כשהוא מושבת, המחשב לא יכול לשלוח או לקבל פקסים.</value></data>
+  <data name="ServiceSensorService" xml:space="preserve"><value>שירות חיישנים. מנהל חיישני אור וכיוון; כשהוא מושבת, בהירות אוטומטית וסיבוב מסך מפסיקים.</value></data>
+  <data name="ServiceSensrSvc" xml:space="preserve"><value>שירות ניטור חיישנים. מתאים את המערכת לקריאות; כשהוא מושבת, בהירות אדפטיבית מפסיקה.</value></data>
+  <data name="ServiceSensorDataService" xml:space="preserve"><value>שירות נתוני חיישנים. מעביר נתונים לאפליקציות; כשהוא מושבת, אפליקציות לא מקבלות קריאות.</value></data>
 </root>

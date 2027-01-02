@@ -8,7 +8,7 @@
   <data name="DisableHibernationDescription" xml:space="preserve"><value>Usa powercfg para eliminar el archivo de hibernación y recuperar espacio, no aumentar FPS. También impide el inicio rápido y la suspensión híbrida. Guarda tipo y tamaño originales. Requiere administrador. El cambio persiste al cerrar la app portable: conserva Data para restaurarlo.</value></data>
   <data name="HibernationUnavailable" xml:space="preserve"><value>La hibernación ya está desactivada sin copia de TweakHub, o no se puede leer su tipo/tamaño con seguridad. Usa la configuración de Windows; no se escribirán valores supuestos.</value></data>
   <data name="ServicesTitle" xml:space="preserve"><value>Servicios opcionales</value></data>
-  <data name="ServicesDescription" xml:space="preserve"><value>Cambia solo servicios de funciones que no usas. Manual permite el inicio bajo demanda o por desencadenador; Deshabilitado lo impide. Sin selección ni cambios automáticos. SysMain y telemetría mantienen sus ajustes existentes; se conserva el informe de errores para diagnóstico. Sin promesas de más FPS.</value></data>
+  <data name="ServicesDescription" xml:space="preserve"><value>Cambia solo servicios de funciones que no usas. Manual permite el inicio bajo demanda o por desencadenador; Deshabilitado lo impide. Sin selección ni cambios automáticos. SysMain y telemetría mantienen sus ajustes existentes. Sin promesas de más FPS.</value></data>
   <data name="ServicesNoStop" xml:space="preserve"><value>Solo configuración de inicio: no se detienen servicios activos ni se cambian dependencias o desencadenadores. Puede requerir reiniciar Windows. Conserva Data para restaurar la configuración original.</value></data>
   <data name="ServiceConfirm" xml:space="preserve"><value>¿Cambiar la configuración de inicio de {0}: {2}?
 
@@ -23,7 +23,7 @@ Requiere administrador. No detiene el servicio ahora. Se guarda una copia antes 
   <data name="ServiceDiagTrack" xml:space="preserve"><value>Experiencias de usuario y telemetría. Ya cubierto por su ajuste; puede reducir datos diagnósticos. Sin control duplicado aquí.</value></data>
   <data name="Servicedmwappushservice" xml:space="preserve"><value>Enrutamiento WAP push para gestión de dispositivos, no solo telemetría. Mantener activo en equipos administrados/MDM; desactivarlo puede interrumpir mensajes de gestión.</value></data>
   <data name="ServiceWbioSrvc" xml:space="preserve"><value>Biometría de Windows. No desactivar si usas huella o reconocimiento facial: esos métodos de acceso pueden dejar de funcionar.</value></data>
-  <data name="ServiceWerSvc" xml:space="preserve"><value>Informe de errores de Windows para diagnosticar fallos. Se conserva; no es un ajuste de rendimiento.</value></data>
+  <data name="ServiceWerSvc" xml:space="preserve"><value>Informe de errores de Windows. Desactivado, los fallos ya no se notifican a Microsoft y Windows recopila menos datos para diagnosticarlos.</value></data>
   <data name="ServicePcaSvc" xml:space="preserve"><value>Asistente de compatibilidad. Puede ayudar a programas e instaladores antiguos; desactivarlo elimina esa asistencia.</value></data>
   <data name="Missing" xml:space="preserve"><value>No instalado</value></data>
   <data name="DelayedAuto" xml:space="preserve"><value>Automático (retrasado)</value></data>
@@ -111,4 +111,16 @@ Al volver a aplicarla se conserva la copia original, así que Restaurar sigue de
 {0}
 
 Se requieren derechos de administrador. El servicio se detiene ahora y el tipo de inicio original se guarda para restaurarlo.</value></data>
+  <data name="ServiceSuggested" xml:space="preserve"><value>Se recomienda desactivarlo: {0}</value></data>
+  <data name="ServiceUnusedPrinter" xml:space="preserve"><value>no hay ninguna impresora física instalada para esta cuenta.</value></data>
+  <data name="ServiceUnusedFax" xml:space="preserve"><value>no hay ningún módem de fax.</value></data>
+  <data name="ServiceUnusedMaps" xml:space="preserve"><value>la app Mapas de Windows no está instalada para esta cuenta.</value></data>
+  <data name="ServiceUnusedDemo" xml:space="preserve"><value>este PC no está ejecutando una demostración de tienda.</value></data>
+  <data name="ServiceUnusedBiometric" xml:space="preserve"><value>no hay lector de huellas ni cámara de reconocimiento facial.</value></data>
+  <data name="ServiceUnusedSensor" xml:space="preserve"><value>no hay ningún sensor.</value></data>
+  <data name="ServiceUnusedReports" xml:space="preserve"><value>solo sirve para recopilar y enviar informes de fallos.</value></data>
+  <data name="ServiceFax" xml:space="preserve"><value>Fax de Windows. Desactivado, este PC no puede enviar ni recibir faxes.</value></data>
+  <data name="ServiceSensorService" xml:space="preserve"><value>Servicio de sensores. Gestiona sensores de luz y orientación; desactivado, dejan de funcionar el brillo automático y el giro de pantalla.</value></data>
+  <data name="ServiceSensrSvc" xml:space="preserve"><value>Servicio de supervisión de sensores. Adapta el sistema a las lecturas; desactivado, se detiene el brillo adaptable.</value></data>
+  <data name="ServiceSensorDataService" xml:space="preserve"><value>Servicio de datos de sensores. Entrega los datos a las apps; desactivado, las apps no reciben lecturas.</value></data>
 </root>

@@ -10,7 +10,7 @@
   <data name="DisableHibernationDescription" xml:space="preserve"><value>Używa powercfg do usunięcia pliku hibernacji i odzyskania miejsca na dysku, a nie do zwiększenia FPS. Wyłącza też Szybkie uruchamianie i uśpienie hybrydowe. Zapisuje pierwotny typ i rozmiar hibernacji, aby można je było przywrócić. Wymaga uprawnień administratora. Zmiany pozostają po zamknięciu aplikacji przenośnej: zachowaj folder Data, aby można było cofnąć operację.</value></data>
   <data name="HibernationUnavailable" xml:space="preserve"><value>Hibernacja jest już wyłączona bez kopii zapasowej TweakHub albo nie można bezpiecznie odczytać jej pierwotnego typu lub rozmiaru. Użyj ustawień zasilania systemu Windows; nie zostanie zapisana żadna konfiguracja odgadnięta na ślepo.</value></data>
   <data name="ServicesTitle" xml:space="preserve"><value>Usługi fakultatywne</value></data>
-  <data name="ServicesDescription" xml:space="preserve"><value>Zmieniaj tylko usługi odpowiadające funkcjom, których nie używasz. Tryb Ręczny pozwala uruchamiać usługę na żądanie lub po wyzwalaczu; tryb Wyłączony uniemożliwia jej uruchomienie. Nic nie jest wybierane ani zmieniane automatycznie. SysMain i telemetria pozostają pod kontrolą istniejących poprawek; raportowanie błędów jest zachowane na potrzeby diagnostyki. Bez ogólnych obietnic wzrostu FPS.</value></data>
+  <data name="ServicesDescription" xml:space="preserve"><value>Zmieniaj tylko usługi odpowiadające funkcjom, których nie używasz. Tryb Ręczny pozwala uruchamiać usługę na żądanie lub po wyzwalaczu; tryb Wyłączony uniemożliwia jej uruchomienie. Nic nie jest wybierane ani zmieniane automatycznie. SysMain i telemetria pozostają pod kontrolą istniejących poprawek. Bez ogólnych obietnic wzrostu FPS.</value></data>
   <data name="ServicesNoStop" xml:space="preserve"><value>Zmienia wyłącznie konfigurację uruchamiania: działające usługi nie są zatrzymywane, a zależności i wyzwalacze pozostają zachowane. Zastosowanie zmian może wymagać ponownego uruchomienia Windows. Zachowaj folder Data tej kopii, aby przywrócić pierwotną konfigurację.</value></data>
   <data name="ServiceConfirm" xml:space="preserve"><value>Zmienić konfigurację uruchamiania usługi {0}: {2}?
 
@@ -25,7 +25,7 @@ Wymagane są uprawnienia administratora. Usługa nie zostanie teraz zatrzymana. 
   <data name="ServiceDiagTrack" xml:space="preserve"><value>Połączone środowiska użytkowników i telemetria. Ta usługa jest już objęta poprawką telemetrii; jej zmiana może ograniczyć ilość danych diagnostycznych. Nie ma tu osobnego ustawienia.</value></data>
   <data name="Servicedmwappushservice" xml:space="preserve"><value>Usługa routingu komunikatów WAP Push do zarządzania urządzeniami, a nie tylko telemetria. Pozostaw ją włączoną na urządzeniach zarządzanych przez organizację lub MDM. Wyłączenie może przerwać komunikaty zarządzające.</value></data>
   <data name="ServiceWbioSrvc" xml:space="preserve"><value>Biometria systemu Windows. Nie wyłączaj usługi, jeśli używasz odcisku palca lub rozpoznawania twarzy; te funkcje logowania mogą przestać działać.</value></data>
-  <data name="ServiceWerSvc" xml:space="preserve"><value>Raportowanie błędów systemu Windows pomaga diagnozować awarie. Usługa pozostaje włączona i nie jest oferowana jako poprawka wydajności.</value></data>
+  <data name="ServiceWerSvc" xml:space="preserve"><value>Raportowanie błędów systemu Windows. Po wyłączeniu awarie nie są zgłaszane firmie Microsoft, a system zbiera mniej danych do diagnozy.</value></data>
   <data name="ServicePcaSvc" xml:space="preserve"><value>Asystent kompatybilności programu. Może pomóc starszym aplikacjom i instalatorom; wyłączenie może usunąć pomoc kompatybilności.</value></data>
   <data name="Missing" xml:space="preserve"><value>Niezainstalowane</value></data>
   <data name="DelayedAuto" xml:space="preserve"><value>Automatyczne (opóźnione)</value></data>
@@ -113,4 +113,16 @@ Ponowne zastosowanie zachowuje pierwotną kopię, więc Przywróć nadal przywra
 {0}
 
 Wymagane są uprawnienia administratora. Usługa zostanie zatrzymana od razu, a pierwotny typ uruchamiania zapisany do przywrócenia.</value></data>
+  <data name="ServiceSuggested" xml:space="preserve"><value>Zalecane wyłączenie: {0}</value></data>
+  <data name="ServiceUnusedPrinter" xml:space="preserve"><value>dla tego konta nie zainstalowano żadnej fizycznej drukarki.</value></data>
+  <data name="ServiceUnusedFax" xml:space="preserve"><value>nie ma modemu faksowego.</value></data>
+  <data name="ServiceUnusedMaps" xml:space="preserve"><value>aplikacja Mapy systemu Windows nie jest zainstalowana dla tego konta.</value></data>
+  <data name="ServiceUnusedDemo" xml:space="preserve"><value>ten komputer nie działa w trybie demonstracji sklepowej.</value></data>
+  <data name="ServiceUnusedBiometric" xml:space="preserve"><value>nie ma czytnika linii papilarnych ani kamery rozpoznającej twarz.</value></data>
+  <data name="ServiceUnusedSensor" xml:space="preserve"><value>nie ma żadnego czujnika.</value></data>
+  <data name="ServiceUnusedReports" xml:space="preserve"><value>służy tylko do zbierania i wysyłania raportów o awariach.</value></data>
+  <data name="ServiceFax" xml:space="preserve"><value>Faks systemu Windows. Po wyłączeniu ten komputer nie wysyła ani nie odbiera faksów.</value></data>
+  <data name="ServiceSensorService" xml:space="preserve"><value>Usługa czujników. Zarządza czujnikami światła i orientacji; po wyłączeniu przestają działać automatyczna jasność i obracanie ekranu.</value></data>
+  <data name="ServiceSensrSvc" xml:space="preserve"><value>Usługa monitorowania czujników. Dostosowuje system do odczytów; po wyłączeniu przestaje działać jasność adaptacyjna.</value></data>
+  <data name="ServiceSensorDataService" xml:space="preserve"><value>Usługa danych czujników. Przekazuje dane aplikacjom; po wyłączeniu aplikacje nie otrzymują odczytów.</value></data>
 </root>

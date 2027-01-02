@@ -10,7 +10,7 @@
   <data name="DisableHibernationDescription" xml:space="preserve"><value>Dùng powercfg để xóa tệp hibernation và lấy lại dung lượng đĩa, không tăng FPS. Cũng khiến Fast Startup và hybrid sleep không dùng được. Lưu loại và kích thước hibernation gốc để khôi phục. Cần quyền quản trị viên. Thay đổi vẫn còn sau khi đóng ứng dụng portable: giữ thư mục Data để còn thông tin hoàn tác.</value></data>
   <data name="HibernationUnavailable" xml:space="preserve"><value>Hibernation đã tắt mà không có bản sao lưu TweakHub, hoặc không đọc an toàn được loại/kích thước gốc. Dùng cài đặt nguồn của Windows; sẽ không ghi cấu hình phỏng đoán.</value></data>
   <data name="ServicesTitle" xml:space="preserve"><value>Dịch vụ tùy chọn</value></data>
-  <data name="ServicesDescription" xml:space="preserve"><value>Chỉ đổi dịch vụ có tính năng bạn không dùng. Manual cho phép khởi động theo yêu cầu/trigger; Disabled ngăn lại. Không có gì được chọn hay đổi tự động. SysMain và dữ liệu từ xa dùng tinh chỉnh sẵn có; báo cáo lỗi được giữ để chẩn đoán. Không hứa FPS chung chung.</value></data>
+  <data name="ServicesDescription" xml:space="preserve"><value>Chỉ đổi dịch vụ có tính năng bạn không dùng. Manual cho phép khởi động theo yêu cầu/trigger; Disabled ngăn lại. Không có gì được chọn hay đổi tự động. SysMain và dữ liệu từ xa dùng tinh chỉnh sẵn có. Không hứa FPS chung chung.</value></data>
   <data name="ServicesNoStop" xml:space="preserve"><value>Chỉ cấu hình khởi động: dịch vụ đang chạy không bị dừng, phụ thuộc và trigger được giữ. Hiệu quả có thể cần khởi động lại Windows. Giữ thư mục Data của bản này để khôi phục cấu hình gốc.</value></data>
   <data name="ServiceConfirm" xml:space="preserve"><value>Đổi cấu hình khởi động cho {0}: {2}?
 
@@ -25,7 +25,7 @@ Cần quyền quản trị viên. Thao tác này không dừng dịch vụ ngay.
   <data name="ServiceDiagTrack" xml:space="preserve"><value>Connected User Experiences and Telemetry. Đã có trong tinh chỉnh dữ liệu từ xa; đổi nó có thể giảm dữ liệu chẩn đoán. Không lặp điều khiển tại đây.</value></data>
   <data name="Servicedmwappushservice" xml:space="preserve"><value>Định tuyến WAP push quản lý thiết bị, không chỉ là dữ liệu từ xa. Giữ bật trên thiết bị do tổ chức/MDM quản lý. Tắt có thể làm gián đoạn thông điệp quản lý.</value></data>
   <data name="ServiceWbioSrvc" xml:space="preserve"><value>Sinh trắc học Windows. Đừng tắt nếu bạn dùng vân tay hay nhận diện khuôn mặt; các kiểu đăng nhập đó có thể ngừng hoạt động.</value></data>
-  <data name="ServiceWerSvc" xml:space="preserve"><value>Windows Error Reporting hỗ trợ chẩn đoán sự cố. Được giữ, không đề xuất như tinh chỉnh hiệu năng.</value></data>
+  <data name="ServiceWerSvc" xml:space="preserve"><value>Báo cáo lỗi Windows. Khi tắt, sự cố không còn được báo cho Microsoft và Windows thu thập ít dữ liệu chẩn đoán hơn.</value></data>
   <data name="ServicePcaSvc" xml:space="preserve"><value>Program Compatibility Assistant. Có thể giúp ứng dụng và trình cài đặt cũ; tắt có thể mất hỗ trợ tương thích.</value></data>
   <data name="Missing" xml:space="preserve"><value>Chưa cài</value></data>
   <data name="DelayedAuto" xml:space="preserve"><value>Tự động (trì hoãn)</value></data>
@@ -113,4 +113,16 @@ Khởi chạy nâng quyền trong cửa sổ console hiển thị, có tuyên b�
 {0}
 
 Cần quyền quản trị viên. Dịch vụ được dừng ngay và kiểu khởi động ban đầu được lưu để khôi phục.</value></data>
+  <data name="ServiceSuggested" xml:space="preserve"><value>Nên tắt: {0}</value></data>
+  <data name="ServiceUnusedPrinter" xml:space="preserve"><value>tài khoản này không cài máy in vật lý nào.</value></data>
+  <data name="ServiceUnusedFax" xml:space="preserve"><value>không có modem fax.</value></data>
+  <data name="ServiceUnusedMaps" xml:space="preserve"><value>ứng dụng Bản đồ Windows không được cài cho tài khoản này.</value></data>
+  <data name="ServiceUnusedDemo" xml:space="preserve"><value>máy này không chạy chế độ trưng bày ở cửa hàng.</value></data>
+  <data name="ServiceUnusedBiometric" xml:space="preserve"><value>không có đầu đọc vân tay hay camera nhận diện khuôn mặt.</value></data>
+  <data name="ServiceUnusedSensor" xml:space="preserve"><value>không có cảm biến nào.</value></data>
+  <data name="ServiceUnusedReports" xml:space="preserve"><value>dịch vụ chỉ thu thập và gửi báo cáo sự cố.</value></data>
+  <data name="ServiceFax" xml:space="preserve"><value>Fax Windows. Khi tắt, máy không thể gửi hoặc nhận fax.</value></data>
+  <data name="ServiceSensorService" xml:space="preserve"><value>Dịch vụ cảm biến. Quản lý cảm biến ánh sáng và hướng; khi tắt, độ sáng tự động và xoay màn hình ngừng hoạt động.</value></data>
+  <data name="ServiceSensrSvc" xml:space="preserve"><value>Dịch vụ giám sát cảm biến. Điều chỉnh hệ thống theo cảm biến; khi tắt, độ sáng thích ứng ngừng hoạt động.</value></data>
+  <data name="ServiceSensorDataService" xml:space="preserve"><value>Dịch vụ dữ liệu cảm biến. Cung cấp dữ liệu cho ứng dụng; khi tắt, ứng dụng không nhận được số đo.</value></data>
 </root>
