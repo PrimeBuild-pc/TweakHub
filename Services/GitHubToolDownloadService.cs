@@ -20,7 +20,13 @@ internal sealed class GitHubToolDownloadService(HttpClient client, Func<string> 
     private static readonly ReleaseSource Stuttometer = new("xdr0p/stuttometer", "stuttometer_gui.exe");
     private static readonly ReleaseSource MemtestVulkan = new("GpuZelenograd/memtest_vulkan", "memtest_vulkan-{tag}.exe");
     private static readonly ReleaseSource HpChargeLimit = new("kralonur/hp-charge-limit-rs", "hp-charge-limit-desktop-{tag}-x86_64-setup.exe");
-    private static readonly ReleaseSource WinRust = new("HuhDept/WinRust", "WinRust.exe", Install: true);
+    private static readonly ReleaseSource WinRust = new("HuhDept/WinRust", "WinRust.exe",
+        RunConfirmationKey: "Tools:WinRustInstallDetails", Elevate: true);
+    // Inno Setup installers: their own manifest asks for the rights they need.
+    private static readonly ReleaseSource MfgSuperMotion = new("NODIX-TECH/MFG-SUPER-MOTION", "MFG-SUPER-MOTION-Setup-{tag}.exe",
+        TagPattern: @"[0-9]+\.[0-9]+\.[0-9]+", RunConfirmationKey: "Tools:InstallerRunDetails");
+    private static readonly ReleaseSource Rhi = new("RankFTW/RHI", "RHI-Setup.exe",
+        TagPattern: @"RHI-[0-9]+(?:\.[0-9]+){2,3}", RunConfirmationKey: "Tools:InstallerRunDetails");
 
     internal static GitHubToolDownloadService Instance { get; } =
         new(new HttpClient(new HttpClientHandler { AllowAutoRedirect = false })
@@ -29,7 +35,11 @@ internal sealed class GitHubToolDownloadService(HttpClient client, Func<string> 
             Timeout = TimeSpan.FromMinutes(2)
         }, GetWindowsDownloadsDirectory);
 
-    internal sealed record ReleaseSource(string Repository, string? InstallerName, string? Tag = null, string? Digest = null, bool Install = false)
+    private const string VersionTag = @"v[0-9]+\.[0-9]+\.[0-9]+(?:[.-][a-zA-Z0-9_-]+)*";
+
+    /// <param name="RunConfirmationKey">Set when TweakHub offers to start the installer after verifying it.</param>
+    internal sealed record ReleaseSource(string Repository, string? InstallerName, string? Tag = null, string? Digest = null,
+        string TagPattern = VersionTag, string? RunConfirmationKey = null, bool Elevate = false)
     {
         internal Uri LatestRelease => new($"https://github.com/{Repository}/releases/latest");
     }
@@ -58,6 +68,8 @@ internal sealed class GitHubToolDownloadService(HttpClient client, Func<string> 
         if (tool.DownloadUrl == MemtestVulkan.LatestRelease.AbsoluteUri) return MemtestVulkan;
         if (tool.DownloadUrl == HpChargeLimit.LatestRelease.AbsoluteUri) return HpChargeLimit;
         if (tool.DownloadUrl == WinRust.LatestRelease.AbsoluteUri) return WinRust;
+        if (tool.DownloadUrl == MfgSuperMotion.LatestRelease.AbsoluteUri) return MfgSuperMotion;
+        if (tool.DownloadUrl == Rhi.LatestRelease.AbsoluteUri) return Rhi;
         return null;
     }
 
@@ -78,7 +90,7 @@ internal sealed class GitHubToolDownloadService(HttpClient client, Func<string> 
 
         if (release?.Assets is null || release.Tag is not { Length: > 0 and <= 80 } tag ||
             source.Tag is not null && tag != source.Tag ||
-            !Regex.IsMatch(tag, @"\Av[0-9]+\.[0-9]+\.[0-9]+(?:[.-][a-zA-Z0-9_-]+)*\z"))
+            !Regex.IsMatch(tag, $@"\A(?:{source.TagPattern})\z"))
             throw new InvalidDataException("Invalid GitHub release.");
 
         var name = source.InstallerName?.Replace("{tag}", tag) ?? $"tmr-{tag[1..]}-setup.exe";

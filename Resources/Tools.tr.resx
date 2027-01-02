@@ -1469,7 +1469,7 @@ Ardından hâlâ çalıştığını onaylamak için {2} saniyeniz olur. Onay ver
     <value>DLSS Frame Generation içeren oyunlarda onu AMD FSR 3 Frame Generation ile değiştirir. Yalnızca tek oyunculu: hile korumalı oyunlarda yasaklanabilirsiniz.</value>
   </data>
   <data name="DescriptionReShade" xml:space="preserve">
-    <value>Oyunlara keskinleştirme ve renk düzeltme gibi görsel efektler ekler. Bu standart sürümdür; RenoDX için reshade.me adresindeki eklenti destekli sürüm gerekir.</value>
+    <value>Oyunlara görsel efektler ve ReLimiter ile RenoDX gibi eklentiler ekler. Bu, tam eklenti desteğine sahip sürümdür. Yalnızca tek oyunculu: hile korumalı oyunlar sizi yasaklayabilir.</value>
   </data>
   <data name="DescriptionDisplayCommander" xml:space="preserve">
     <value>ReShade eklentisi olarak çalışan kare hızı sınırlayıcı ve pencere yöneticisi. Yalnızca tek oyunculu: hile korumalı oyunlarda yasaklanabilirsiniz.</value>
@@ -1768,4 +1768,13 @@ Ardından hâlâ çalıştığını onaylamak için {2} saniyeniz olur. Onay ver
   <data name="DescriptionANR" xml:space="preserve"><value>Apex Neural Rendering: DirectX 12 ve Vulkan oyunları için sinirsel ölçekleme, gürültü giderme ve kare üretimi; NVIDIA, AMD ve Intel. Yalnızca tek oyunculu: hile korumalı oyunlar sizi yasaklayabilir.</value></data>
   <data name="DescriptionWinRust" xml:space="preserve"><value>Görev çubuğu, dosya yöneticisi, arama, görev yöneticisi ve disk temizleme için Rust alternatifleri; bileşenleri siz seçersiniz. Gezgin'i ve Windows Search'ü kapatabilir. İmzasız yükleyici.</value></data>
   <data name="WinRustInstallDetails" xml:space="preserve"><value>TweakHub, WinRust'ı resmi GitHub sürümlerinden indirir, SHA-256 değerini denetler ve neyin kurulacağını seçtiğiniz yükleyiciyi başlatır. Görev çubuğunun ve Gezgin'in yerini alabilir, Windows Search'ü kapatabilir. Dosya imzalı olmadığı için Windows uyarı gösterebilir. Önce bir geri yükleme noktası oluşturun.</value></data>
+  <data name="OpenFolder" xml:space="preserve"><value>Klasörü aç</value></data>
+  <data name="InstallerRunDetails" xml:space="preserve"><value>TweakHub {0} uygulamasını resmi GitHub sürümlerinden indirir, boyutunu ve SHA-256 değerini denetler ve yükleyiciyi başlatır. Dosya imzalı olmayabilir; Windows sizi uyarabilir.</value></data>
+  <data name="DescriptionReLimiter" xml:space="preserve"><value>VRR ekranlarda kare zamanlaması ve FPS sınırlama için ReShade eklentisi. NVIDIA Reflex ile 64 bit DirectX 12 üzerinde test edildi. Yükleyicisi yoktur: RHI ile veya elle oyun bazında eklenir. Yalnızca tek oyunculu: hile korumalı oyunlar sizi yasaklayabilir.</value></data>
+  <data name="DescriptionRhi" xml:space="preserve"><value>Oyun kitaplığınızda ReShade, HDR modları, DLSS ve kare sınırlayıcıları yedekleme ve geri alma ile kurup günceller. Virüsten koruma yazılımının yanlışlıkla işaretleyebileceği üçüncü taraf DLL'ler indirir. Yalnızca tek oyunculu: hile korumalı oyunlar sizi yasaklayabilir.</value></data>
+  <data name="DescriptionMfgSuperMotion" xml:space="preserve"><value>Her oyun için ekran yakalamaya dayalı, x12'ye kadar ücretsiz kare üretimi ve ölçeklendirme. Kaynak kodu görülebilir, ticari olmayan kullanım. Harici kare üretimi gecikme ve görüntü bozulması ekleyebilir; çok oyunculuda kullanmadan önce hile koruması kurallarını denetleyin.</value></data>
+  <data name="DescriptionCyberChef" xml:space="preserve"><value>Yeniden kullanılabilir tariflerle veri kodlar, şifre çözer, özet hesaplar ve analiz eder. Tamamen tarayıcıda çalışır: girdiğiniz veriler bilgisayardan çıkmaz.</value></data>
+  <data name="DescriptionGhidra" xml:space="preserve"><value>NSA'nın ayrıştırıcı ve kaynak koda dönüştürücü içeren tersine mühendislik çatısı. JDK 25 gerektiren büyük taşınabilir indirme.</value></data>
+  <data name="DescriptionTruffleHog" xml:space="preserve"><value>Git depolarında ve dosyalarda sızdırılmış parola ve anahtarları bulan ve doğrulayan komut satırı aracı.</value></data>
+  <data name="DescriptionWebCheck" xml:space="preserve"><value>Bir web sitesinin çevrimiçi analizi: DNS, SSL, üstbilgiler, teknolojiler ve saldırı yüzeyi. Girdiğiniz adres hizmete gönderilir.</value></data>
 </root>

@@ -1469,7 +1469,7 @@
     <value>در بازی‌هایی که DLSS Frame Generation دارند، آن را با AMD FSR 3 Frame Generation جایگزین می‌کند. فقط تک‌نفره: در بازی‌های دارای ضدتقلب ممکن است مسدود شوید.</value>
   </data>
   <data name="DescriptionReShade" xml:space="preserve">
-    <value>جلوه‌های تصویری مانند افزایش شفافیت لبه‌ها و تصحیح رنگ را به بازی‌ها اضافه می‌کند. این نسخه استاندارد است؛ RenoDX به نسخه دارای پشتیبانی از افزونه از reshade.me نیاز دارد.</value>
+    <value>جلوه‌های تصویری و افزونه‌هایی مانند ReLimiter و RenoDX را به بازی‌ها اضافه می‌کند. این نسخه پشتیبانی کامل از افزونه‌ها دارد. فقط تک‌نفره: بازی‌های دارای ضدتقلب ممکن است شما را مسدود کنند.</value>
   </data>
   <data name="DescriptionDisplayCommander" xml:space="preserve">
     <value>محدودکننده نرخ فریم و مدیر پنجره که به‌صورت افزونه ReShade اجرا می‌شود. فقط تک‌نفره: در بازی‌های دارای ضدتقلب ممکن است مسدود شوید.</value>
@@ -1768,4 +1768,13 @@
   <data name="DescriptionANR" xml:space="preserve"><value>Apex Neural Rendering: ارتقای وضوح عصبی، حذف نویز و تولید فریم برای بازی‌های DirectX 12 و Vulkan روی NVIDIA، AMD و Intel. فقط تک‌نفره: بازی‌های دارای ضدتقلب ممکن است مسدودتان کنند.</value></data>
   <data name="DescriptionWinRust" xml:space="preserve"><value>جایگزین‌هایی با Rust برای نوار وظیفه، مدیر فایل، جست‌وجو، مدیر وظایف و پاک‌سازی دیسک؛ اجزا را خودتان انتخاب می‌کنید. ممکن است Explorer و Windows Search را خاموش کند. نصب‌کننده امضا نشده است.</value></data>
   <data name="WinRustInstallDetails" xml:space="preserve"><value>TweakHub برنامه WinRust را از انتشارهای رسمی آن در GitHub دانلود می‌کند، SHA-256 آن را بررسی می‌کند و نصب‌کننده را اجرا می‌کند تا آنچه باید نصب شود را انتخاب کنید. می‌تواند نوار وظیفه و Explorer را جایگزین و Windows Search را خاموش کند. فایل امضا نشده است و ممکن است Windows هشدار دهد. ابتدا یک نقطه بازیابی بسازید.</value></data>
+  <data name="OpenFolder" xml:space="preserve"><value>باز کردن پوشه</value></data>
+  <data name="InstallerRunDetails" xml:space="preserve"><value>TweakHub برنامهٔ {0} را از انتشارهای رسمی GitHub دانلود می‌کند، اندازه و SHA-256 آن را بررسی کرده و نصب‌کننده را اجرا می‌کند. ممکن است فایل امضای دیجیتال نداشته باشد و Windows هشدار دهد.</value></data>
+  <data name="DescriptionReLimiter" xml:space="preserve"><value>افزونهٔ ReShade برای تنظیم آهنگ فریم و محدود کردن FPS روی نمایشگرهای VRR. روی DirectX 12 ‏۶۴ بیتی با NVIDIA Reflex آزموده شده است. نصب‌کننده ندارد: برای هر بازی با RHI یا دستی اضافه می‌شود. فقط تک‌نفره: بازی‌های دارای ضدتقلب ممکن است شما را مسدود کنند.</value></data>
+  <data name="DescriptionRhi" xml:space="preserve"><value>ReShade، مادهای HDR، ‏DLSS و محدودکننده‌های فریم را در کتابخانهٔ بازی‌ها نصب و به‌روز می‌کند، با پشتیبان‌گیری و بازگردانی. فایل‌های DLL شخص ثالثی دانلود می‌کند که ضدویروس ممکن است به‌اشتباه علامت بزند. فقط تک‌نفره: بازی‌های دارای ضدتقلب ممکن است شما را مسدود کنند.</value></data>
+  <data name="DescriptionMfgSuperMotion" xml:space="preserve"><value>تولید فریم و ارتقای وضوح رایگان بر پایهٔ ضبط صفحه برای هر بازی، تا x12. کد در دسترس، فقط غیرتجاری. تولید فریم خارجی ممکن است تأخیر و خطای تصویری ایجاد کند؛ پیش از استفاده در بازی چندنفره قوانین ضدتقلب را بررسی کنید.</value></data>
+  <data name="DescriptionCyberChef" xml:space="preserve"><value>داده‌ها را با دستورالعمل‌های قابل استفادهٔ مجدد کدگذاری، رمزگشایی، هش و تحلیل می‌کند. کاملاً در مرورگر اجرا می‌شود: ورودی شما از رایانه خارج نمی‌شود.</value></data>
+  <data name="DescriptionGhidra" xml:space="preserve"><value>چارچوب مهندسی معکوس NSA با دیس‌اسمبلر و دی‌کامپایلر. دانلود قابل حمل و حجیم که به JDK 25 نیاز دارد.</value></data>
+  <data name="DescriptionTruffleHog" xml:space="preserve"><value>ابزار خط فرمان برای یافتن و تأیید گذرواژه‌ها و کلیدهای افشاشده در مخزن‌های Git و فایل‌ها.</value></data>
+  <data name="DescriptionWebCheck" xml:space="preserve"><value>تحلیل برخط یک وب‌سایت: DNS، ‏SSL، سرآیندها، فناوری‌ها و سطح حمله. نشانی واردشده برای سرویس فرستاده می‌شود.</value></data>
 </root>

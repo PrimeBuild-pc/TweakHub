@@ -1469,7 +1469,7 @@ Avrai poi {2} secondi per confermare che funziona ancora. Senza conferma TweakHu
     <value>Sostituisce DLSS Frame Generation con AMD FSR 3 Frame Generation nei giochi che la includono. Solo giochi in singolo: con gli anti-cheat rischi il ban.</value>
   </data>
   <data name="DescriptionReShade" xml:space="preserve">
-    <value>Aggiunge ai giochi effetti visivi come nitidezza e correzione del colore. Questa è la versione standard; RenoDX richiede quella con supporto agli add-on, da reshade.me.</value>
+    <value>Aggiunge ai giochi effetti visivi e add-on come ReLimiter e RenoDX. Questa è la versione con supporto completo agli add-on. Solo giocatore singolo: i giochi con anti-cheat possono bannarti.</value>
   </data>
   <data name="DescriptionDisplayCommander" xml:space="preserve">
     <value>Limitatore di fotogrammi e gestore di finestre che funziona come add-on di ReShade. Solo giochi in singolo: con gli anti-cheat rischi il ban.</value>
@@ -1768,4 +1768,13 @@ Avrai poi {2} secondi per confermare che funziona ancora. Senza conferma TweakHu
   <data name="DescriptionANR" xml:space="preserve"><value>Apex Neural Rendering: upscaling neurale, riduzione del rumore e generazione di fotogrammi per giochi DirectX 12 e Vulkan, su NVIDIA, AMD e Intel. Solo giochi in singolo: con gli anti-cheat rischi il ban.</value></data>
   <data name="DescriptionWinRust" xml:space="preserve"><value>Sostituti in Rust di barra delle applicazioni, gestore file, ricerca, gestione attività e pulizia disco; scegli tu i componenti. Può disattivare Esplora file e Windows Search. Installer non firmato.</value></data>
   <data name="WinRustInstallDetails" xml:space="preserve"><value>TweakHub scarica WinRust dalle release ufficiali su GitHub, ne controlla lo SHA-256 e avvia l'installer, dove scegli cosa installare. Può sostituire la barra delle applicazioni ed Esplora file e disattivare Windows Search. Il file non è firmato, quindi Windows può mostrare un avviso. Crea prima un punto di ripristino.</value></data>
+  <data name="OpenFolder" xml:space="preserve"><value>Apri cartella</value></data>
+  <data name="InstallerRunDetails" xml:space="preserve"><value>TweakHub scarica {0} dalle release ufficiali su GitHub, ne controlla dimensione e SHA-256 e avvia l'installer. Il file potrebbe non essere firmato, quindi Windows potrebbe avvisarti.</value></data>
+  <data name="DescriptionReLimiter" xml:space="preserve"><value>Add-on per ReShade che regola il frame pacing e limita gli FPS sui display VRR. Testato su DirectX 12 a 64 bit con NVIDIA Reflex. Non ha un installer: si aggiunge gioco per gioco con RHI o a mano. Solo giocatore singolo: i giochi con anti-cheat possono bannarti.</value></data>
+  <data name="DescriptionRhi" xml:space="preserve"><value>Installa e aggiorna ReShade, mod HDR, DLSS e limitatori di frame nella tua libreria di giochi, con backup e ripristino. Scarica DLL di terze parti che l'antivirus può segnalare per errore. Solo giocatore singolo: i giochi con anti-cheat possono bannarti.</value></data>
+  <data name="DescriptionMfgSuperMotion" xml:space="preserve"><value>Generazione di frame e upscaling gratuiti per qualsiasi gioco, basati sulla cattura dello schermo, fino a x12. Codice sorgente visibile, solo uso non commerciale. La generazione di frame esterna può aggiungere latenza e artefatti; controlla le regole anti-cheat prima di usarla in multigiocatore.</value></data>
+  <data name="DescriptionCyberChef" xml:space="preserve"><value>Codifica, decifra, calcola hash e analizza dati con ricette riutilizzabili. Funziona interamente nel browser: i dati inseriti non lasciano il PC.</value></data>
+  <data name="DescriptionGhidra" xml:space="preserve"><value>Framework di reverse engineering dell'NSA con disassemblatore e decompilatore. Download portatile di grandi dimensioni che richiede JDK 25.</value></data>
+  <data name="DescriptionTruffleHog" xml:space="preserve"><value>Strumento da riga di comando che trova e verifica password e chiavi esposte in repository Git e file.</value></data>
+  <data name="DescriptionWebCheck" xml:space="preserve"><value>Analisi online di un sito web: DNS, SSL, intestazioni, tecnologie e superficie d'attacco. L'indirizzo inserito viene inviato al servizio.</value></data>
 </root>

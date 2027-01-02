@@ -40,6 +40,32 @@ public class ToolDownloadServiceTests
         finally { Directory.Delete(directory, recursive: true); }
     }
 
+    [TestCase("RHI", "{05342962-55F5-4BA3-BFD3-DBA01D2B8BCB}_is1", "RHI.exe")]
+    [TestCase("MFG SUPER MOTION", "{6B2C3E1A-8D47-4F7B-9C55-2A1E7D90B3F4}_is1", "Mfg Super Motion.exe")]
+    [TestCase("Magpie", "Blinue.Magpie_Microsoft.Winget.Source_8wekyb3d8bbwe", "Magpie.exe")]
+    [TestCase("ReShade", "Reshade.Setup.AddonsSupport_Microsoft.Winget.Source_8wekyb3d8bbwe", "ReShade_Setup_6.9.1_Addon.exe")]
+    public void InstalledUpscalingToolsCanBeOpened(string card, string id, string file)
+    {
+        TweakHub.Services.ShortcutService.Instance.Initialize();
+        var tool = TweakHub.Services.ShortcutService.Instance.ExternalTools.Single(entry => entry.Name == card);
+        var directory = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
+        var executable = Path.Combine(directory, "app", file);
+        Directory.CreateDirectory(Path.GetDirectoryName(executable)!);
+        try
+        {
+            File.WriteAllText(executable, string.Empty);
+            var entries = new InstalledToolInventory.Entry[] { new(id, null, directory + Path.DirectorySeparatorChar, null) };
+
+            var installation = InstalledToolInventory.Find(tool, entries);
+
+            Assert.That(installation, Is.EqualTo(new InstalledTool(Path.GetDirectoryName(executable), executable)));
+            Assert.That(InstalledToolInventory.HasLauncher(tool), Is.True);
+            Assert.That(InstalledToolInventory.Find(tool, [new("unrelated", tool.Name, directory, null)]),
+                string.IsNullOrEmpty(tool.WingetId) ? Is.Null : Is.Not.Null);
+        }
+        finally { Directory.Delete(directory, recursive: true); }
+    }
+
     private sealed class TestWindow : System.Windows.Window
     {
         public bool WouldCancelClose()
