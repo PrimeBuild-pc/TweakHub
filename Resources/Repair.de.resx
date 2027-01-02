@@ -454,4 +454,7 @@
   <data name="DeviceElapsed" xml:space="preserve">
     <value>Vergangen {0} · stoppt von selbst, höchstens {1}</value>
   </data>
+  <data name="PagedNoGrowth" xml:space="preserve"><value>Ausgelagerter Pool: kein anhaltendes Wachstum beobachtet (Änderung {0:+0.0;-0.0;0.0} MiB).</value></data>
+  <data name="PagedSuspectedGrowth" xml:space="preserve"><value>Ausgelagerter Pool: Verdacht auf Wachstum ({0:+0.0;-0.0;0.0} MiB im Leerlauf noch belegt). Die Ursache ist weiterhin unbekannt. Vergleichen Sie die Tags mit PoolMon.</value></data>
+  <data name="PagedInconclusive" xml:space="preserve"><value>Ausgelagerter Pool: kein eindeutiger Trend (Änderung {0:+0.0;-0.0;0.0} MiB).</value></data>
 </root>

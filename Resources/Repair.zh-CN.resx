@@ -190,4 +190,7 @@
   <data name="DeviceStep2" xml:space="preserve"><value>步骤 2：重现断连或卡顿，并在发生的瞬间标记症状。</value></data>
   <data name="DeviceStep3" xml:space="preserve"><value>步骤 3：将标记与下方各行对照。每个样本显示 DPC 和中断时间最高的处理器；采集无法指出导致峰值的驱动。</value></data>
   <data name="DeviceElapsed" xml:space="preserve"><value>已用 {0} · 会自动停止，最长 {1}</value></data>
+  <data name="PagedNoGrowth" xml:space="preserve"><value>分页池：未观察到持续增长（变化 {0:+0.0;-0.0;0.0} MiB）。</value></data>
+  <data name="PagedSuspectedGrowth" xml:space="preserve"><value>分页池：疑似增长（空闲时仍占用 {0:+0.0;-0.0;0.0} MiB）。原因尚不清楚。请用 PoolMon 比较标记。</value></data>
+  <data name="PagedInconclusive" xml:space="preserve"><value>分页池：趋势无法判定（变化 {0:+0.0;-0.0;0.0} MiB）。</value></data>
 </root>

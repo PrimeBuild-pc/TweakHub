@@ -233,12 +233,32 @@ public sealed class PrivacyService
         var (plan, unmatched) = ResolveRestore(saved, indexes);
         if (plan.Count == 0) return new PowerShellResult { Error = L.Get("Security:DnsBackupUnusable") };
         var result = await RunDnsPlanAsync(plan);
-        if (result.Success)
+        if (!result.Success) return result;
+
+        var unverified = UnverifiedRestores(saved.Except(unmatched), ReadStaticDns);
+        var remaining = unmatched.Concat(unverified).ToList();
+        if (remaining.Count == 0) File.Delete(DnsBackupPath);
+        else JsonStore.Save(DnsBackupPath, remaining);
+        return unverified.Count == 0 ? result : new PowerShellResult { Error = L.Get("Tweaks:TweakVerificationFailed") };
+    }
+
+    /// <summary>The adapters whose static DNS is still not the saved one: their backup must stay.</summary>
+    internal static List<DnsAdapter> UnverifiedRestores(IEnumerable<DnsAdapter> restored, Func<Guid, (string V4, string V6)> read)
+    {
+        static string Canonical(string v4, string v6) =>
+            TryParseServers($"{v4},{v6}", out var servers, max: 8) ? string.Join(",", servers) : string.Empty;
+        return restored.Where(adapter =>
         {
-            if (unmatched.Count == 0) File.Delete(DnsBackupPath);
-            else JsonStore.Save(DnsBackupPath, unmatched);
-        }
-        return result;
+            var (v4, v6) = read(Guid.Parse(adapter.Guid));
+            return Canonical(v4, v6) != Canonical(adapter.StaticServers, adapter.StaticServers6);
+        }).ToList();
+    }
+
+    private static (string V4, string V6) ReadStaticDns(Guid id)
+    {
+        string Read(string stack) => Microsoft.Win32.Registry.GetValue(
+            $@"HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\{stack}\Parameters\Interfaces\{id:B}", "NameServer", null) as string ?? string.Empty;
+        return (Read("Tcpip"), Read("Tcpip6"));
     }
 
     private static Task<PowerShellResult> RunDnsPlanAsync(IReadOnlyList<(int Index, Guid Id, string[]? Servers)> plan) =>
