@@ -601,6 +601,8 @@ public class SystemTriageServiceTests
             Assert.That(disableTask, Does.Not.Contain("ScheduledTask "), "the cmdlets match [ ] in names as wildcards");
             Assert.That(SystemTriageService.BuildToggleScript(service, enable: false), Is.EqualTo("Set-Service -Name 'agent' -StartupType Manual"));
             Assert.That(SystemTriageService.BuildToggleScript(service, enable: true, "delayed-auto"), Does.Contain("start= delayed-auto"));
+            Assert.That(SystemTriageService.BuildToggleScript(service, enable: true),
+                Does.Contain(@"Services\agent' -Name Start) -ne 2) { throw"), "restore is verified");
             Assert.That(SystemTriageService.BuildToggleScript(service, enable: true), Does.Contain("start= auto"));
         });
     }

@@ -78,6 +78,21 @@ public class PrivacyServiceTests
     }
 
     [Test]
+    public void DnsRestoreKeepsTheBackupOfAdaptersThatDidNotComeBack()
+    {
+        var back = new DnsAdapter(1, "Back", [], "9.9.9.9,1.1.1.1", "2620:fe::fe", Guid.NewGuid().ToString());
+        var automatic = new DnsAdapter(2, "Automatic", [], "", "", Guid.NewGuid().ToString());
+        var swapped = new DnsAdapter(3, "Swapped", [], "9.9.9.9,1.1.1.1", "", Guid.NewGuid().ToString());
+        var current = new Dictionary<Guid, (string, string)>
+        {
+            [Guid.Parse(back.Guid)] = ("9.9.9.9 1.1.1.1", "2620:FE:0::FE"),
+            [Guid.Parse(automatic.Guid)] = ("", ""),
+            [Guid.Parse(swapped.Guid)] = ("1.1.1.1,9.9.9.9", "")
+        };
+        Assert.That(PrivacyService.UnverifiedRestores([back, automatic, swapped], id => current[id]), Is.EqualTo(new[] { swapped }));
+    }
+
+    [Test]
     public void DnsScriptResetsOrSetsEachAdapter()
     {
         var first = Guid.NewGuid();
