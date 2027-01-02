@@ -1487,4 +1487,10 @@ Removal cannot be undone from TweakHub. A removed device comes back only when Wi
   <data name="NvidiaPresetDefault" xml:space="preserve"><value>NVIDIA's default</value></data>
   <data name="NvidiaAppUsageDataName" xml:space="preserve"><value>Usage data sent to NVIDIA</value></data>
   <data name="NvidiaAppUsageDataExplain" xml:space="preserve"><value>PC configuration and game and app usage that NVIDIA App sends to NVIDIA. The data the App needs to work is still sent.</value></data>
+  <data name="UnusedVirtualNic" xml:space="preserve"><value>Virtual network adapter (virtual machines, WSL, containers or Wi-Fi Direct). TweakHub cannot tell whether something still uses it.</value></data>
+  <data name="CautionVirtualNic" xml:space="preserve"><value>Virtual machines, WSL, containers, the mobile hotspot or wireless display that use this adapter lose that connection.</value></data>
+  <data name="UnusedLegacyPort" xml:space="preserve"><value>Serial (COM) or parallel (LPT) port of the motherboard. TweakHub cannot tell whether something is plugged into it.</value></data>
+  <data name="UnusedBluetooth" xml:space="preserve"><value>Bluetooth adapter with no paired device.</value></data>
+  <data name="CautionBluetooth" xml:space="preserve"><value>You cannot pair or use Bluetooth devices until you re-enable it.</value></data>
+  <data name="PlanReport" xml:space="preserve"><value>Save plan report</value></data>
 </root>

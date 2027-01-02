@@ -1487,4 +1487,10 @@ La rimozione non si può annullare da TweakHub. Un dispositivo rimosso torna sol
   <data name="NvidiaPresetDefault" xml:space="preserve"><value>il predefinito di NVIDIA</value></data>
   <data name="NvidiaAppUsageDataName" xml:space="preserve"><value>Dati di utilizzo inviati a NVIDIA</value></data>
   <data name="NvidiaAppUsageDataExplain" xml:space="preserve"><value>Configurazione del PC e uso di giochi e app che NVIDIA App invia a NVIDIA. I dati necessari al funzionamento dell’app vengono inviati comunque.</value></data>
+  <data name="UnusedVirtualNic" xml:space="preserve"><value>Scheda di rete virtuale (macchine virtuali, WSL, container o Wi-Fi Direct). TweakHub non può sapere se qualcosa la usa ancora.</value></data>
+  <data name="CautionVirtualNic" xml:space="preserve"><value>Macchine virtuali, WSL, container, hotspot mobile o schermo wireless che usano questa scheda perdono quella connessione.</value></data>
+  <data name="UnusedLegacyPort" xml:space="preserve"><value>Porta seriale (COM) o parallela (LPT) della scheda madre. TweakHub non può sapere se vi è collegato qualcosa.</value></data>
+  <data name="UnusedBluetooth" xml:space="preserve"><value>Adattatore Bluetooth senza dispositivi associati.</value></data>
+  <data name="CautionBluetooth" xml:space="preserve"><value>Non potrai associare o usare dispositivi Bluetooth finché non lo riabiliti.</value></data>
+  <data name="PlanReport" xml:space="preserve"><value>Salva il report del piano</value></data>
 </root>

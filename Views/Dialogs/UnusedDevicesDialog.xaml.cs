@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.Diagnostics;
+using System.IO;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
@@ -110,6 +111,25 @@ public partial class UnusedDevicesDialog : Window
         if (dialog.ShowDialog() != true || dialog.Choice is not { } choice) return;
         _choice = choice;
         Build();
+    }
+
+    // The preview is the whole file; nothing is sent, the user attaches it.
+    private async void Report_Click(object sender, RoutedEventArgs e)
+    {
+        var title = L.Get("Devices:PlanReport");
+        try
+        {
+            var json = UnusedPlanReport.Build(_devices, _context, _preset, _audio, _choice, UpdateService.CurrentVersion, Environment.OSVersion.Version.ToString());
+            if (!await AppDialog.ConfirmAsync(this, title, json, title, L.Get("UI:Cancel"))) return;
+            var desktop = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
+            var path = Path.Combine(desktop, $"TweakHub-DevicePlan-{DateTime.Now:yyyyMMdd-HHmmss}.json");
+            await File.WriteAllTextAsync(path, json);
+            await AppDialog.ShowAsync(this, title, L.Format("UI:ReadingReportShare", path));
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
+        {
+            await AppDialog.ShowErrorAsync(this, title, L.Get("UI:ReadingReportFailed"));
+        }
     }
 
     private async void OpenSoundSettings_Click(object sender, RoutedEventArgs e)

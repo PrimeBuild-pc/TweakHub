@@ -1487,4 +1487,10 @@ SHA-256: {3}
   <data name="NvidiaPresetDefault" xml:space="preserve"><value>по умолчанию от NVIDIA</value></data>
   <data name="NvidiaAppUsageDataName" xml:space="preserve"><value>Данные об использовании для NVIDIA</value></data>
   <data name="NvidiaAppUsageDataExplain" xml:space="preserve"><value>Конфигурация ПК и сведения об использовании игр и приложений, которые NVIDIA App отправляет в NVIDIA. Данные, необходимые для работы приложения, отправляются по-прежнему.</value></data>
+  <data name="UnusedVirtualNic" xml:space="preserve"><value>Виртуальный сетевой адаптер (виртуальные машины, WSL, контейнеры или Wi-Fi Direct). TweakHub не может определить, использует ли его что-то.</value></data>
+  <data name="CautionVirtualNic" xml:space="preserve"><value>Виртуальные машины, WSL, контейнеры, мобильный хот-спот или беспроводной дисплей, использующие этот адаптер, потеряют это подключение.</value></data>
+  <data name="UnusedLegacyPort" xml:space="preserve"><value>Последовательный (COM) или параллельный (LPT) порт материнской платы. TweakHub не может определить, подключено ли к нему что-то.</value></data>
+  <data name="UnusedBluetooth" xml:space="preserve"><value>Адаптер Bluetooth без сопряжённых устройств.</value></data>
+  <data name="CautionBluetooth" xml:space="preserve"><value>Пока вы не включите его снова, сопрягать и использовать устройства Bluetooth будет нельзя.</value></data>
+  <data name="PlanReport" xml:space="preserve"><value>Сохранить отчёт о плане</value></data>
 </root>

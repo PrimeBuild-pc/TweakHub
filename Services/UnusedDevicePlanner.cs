@@ -21,6 +21,9 @@ public static class UnusedDevicePlanner
 
     private static readonly Regex UsbComposite = new(@"^USB\\VID_[0-9A-F]{4}&PID_[0-9A-F]{4}\\", RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
+    // A paired device keeps its node even while switched off.
+    private static readonly Regex PairedBluetooth = new(@"^BTH(ENUM|LE)\\DEV_", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
     private static string EndpointNode(string endpointId) => @"SWD\MMDEVAPI\" + endpointId;
 
     /// <summary>The id and its parents up to the root. Bounded and cycle-safe: a corrupt parent loop must not hang the preview.</summary>
@@ -44,7 +47,7 @@ public static class UnusedDevicePlanner
             && (choice.MicId is null || audio.Endpoints.Any(endpoint => endpoint.Capture && endpoint.Id.Equals(choice.MicId, StringComparison.OrdinalIgnoreCase)))
             && chosen.All(IsMapped) && defaults.All(endpoint => IsMapped(endpoint.Id));
         var spared = DeviceService.WithAudio(context with { SpareGpuAudio = new HashSet<string>(), SpareOnboardAudio = new HashSet<string>() },
-            devices, usableAudio ? chosen : []);
+            devices, usableAudio ? chosen : []) with { NoPairedBluetooth = !devices.Any(device => PairedBluetooth.IsMatch(device.Id)) };
 
         var roots = devices.Where(device => device.Present && (device.Class is "DiskDrive" or "Volume" or "Storage" or "Keyboard" or "Mouse" or "HIDClass")).Select(device => device.Id).ToList();
         if (context.BestNic is { } nic) roots.Add(nic.Id);
@@ -90,9 +93,13 @@ public static class UnusedDevicePlanner
                     : (PlanDecision.Review, null);
             case "Devices:UnusedGpuAudio" or "Devices:UnusedAmdStreamingAudio" or "Devices:UnusedOnboardAudio":
                 return (gaming ? PlanDecision.Recommended : PlanDecision.Review, null);
+            case "Devices:UnusedVirtualNic":
+                return (PlanDecision.Review, "Devices:CautionVirtualNic");
+            case "Devices:UnusedBluetooth":
+                return (PlanDecision.Review, "Devices:CautionBluetooth");
             case "Devices:UnusedAlways" or "Devices:UnusedVpn":
                 return (PlanDecision.Recommended, null);
-            default: // another account's VPN, an unreadable profile, a slower second connection
+            default: // another account's VPN, an unreadable profile, a slower second connection, a legacy port
                 return (PlanDecision.Review, null);
         }
     }

@@ -1487,4 +1487,10 @@ SHA-256: {3}
   <data name="NvidiaPresetDefault" xml:space="preserve"><value>NVIDIA の既定</value></data>
   <data name="NvidiaAppUsageDataName" xml:space="preserve"><value>NVIDIA に送信する使用状況データ</value></data>
   <data name="NvidiaAppUsageDataExplain" xml:space="preserve"><value>NVIDIA App が NVIDIA に送信する PC の構成と、ゲームやアプリの使用状況です。アプリの動作に必要なデータは引き続き送信されます。</value></data>
+  <data name="UnusedVirtualNic" xml:space="preserve"><value>仮想ネットワーク アダプター (仮想マシン、WSL、コンテナー、Wi-Fi Direct)。まだ使われているかどうかは TweakHub では判断できません。</value></data>
+  <data name="CautionVirtualNic" xml:space="preserve"><value>このアダプターを使う仮想マシン、WSL、コンテナー、モバイル ホットスポット、ワイヤレス ディスプレイは、その接続を失います。</value></data>
+  <data name="UnusedLegacyPort" xml:space="preserve"><value>マザーボードのシリアル (COM) またはパラレル (LPT) ポート。何か接続されているかは TweakHub では判断できません。</value></data>
+  <data name="UnusedBluetooth" xml:space="preserve"><value>ペアリング済みデバイスのない Bluetooth アダプター。</value></data>
+  <data name="CautionBluetooth" xml:space="preserve"><value>再有効化するまで Bluetooth デバイスのペアリングも使用もできません。</value></data>
+  <data name="PlanReport" xml:space="preserve"><value>プランのレポートを保存</value></data>
 </root>

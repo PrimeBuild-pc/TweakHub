@@ -1489,4 +1489,10 @@ SHA-256：{3}
   <data name="NvidiaPresetDefault" xml:space="preserve"><value>NVIDIA 預設值</value></data>
   <data name="NvidiaAppUsageDataName" xml:space="preserve"><value>傳送給 NVIDIA 的使用資料</value></data>
   <data name="NvidiaAppUsageDataExplain" xml:space="preserve"><value>NVIDIA App 傳送給 NVIDIA 的電腦設定，以及遊戲與應用程式使用情形。應用程式運作所需的資料仍會傳送。</value></data>
+  <data name="UnusedVirtualNic" xml:space="preserve"><value>虛擬網路介面卡（虛擬機器、WSL、容器或 Wi-Fi Direct）。TweakHub 無法判斷是否仍有程式在使用它。</value></data>
+  <data name="CautionVirtualNic" xml:space="preserve"><value>使用此介面卡的虛擬機器、WSL、容器、行動熱點或無線顯示器將失去該連線。</value></data>
+  <data name="UnusedLegacyPort" xml:space="preserve"><value>主機板的序列 (COM) 或平行 (LPT) 連接埠。TweakHub 無法判斷是否有裝置插在上面。</value></data>
+  <data name="UnusedBluetooth" xml:space="preserve"><value>沒有任何已配對裝置的藍牙介面卡。</value></data>
+  <data name="CautionBluetooth" xml:space="preserve"><value>重新啟用之前，無法配對或使用藍牙裝置。</value></data>
+  <data name="PlanReport" xml:space="preserve"><value>儲存方案報告</value></data>
 </root>
