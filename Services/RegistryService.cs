@@ -61,9 +61,6 @@ namespace TweakHub.Services
             lock (_lock) LoadBackups(logErrors: false);
         }
 
-        public bool ApplyTweak(PerformanceTweak tweak, bool enable) =>
-            ApplyTweakWithDetailsAsync(tweak, enable).GetAwaiter().GetResult() is null;
-
         internal Task<string?> ApplyTweakWithDetailsAsync(PerformanceTweak tweak, bool enable)
         {
             if (tweak.Type != TweakType.Registry) return Task.FromResult<string?>(L.Get("Tweaks:TweakVerificationFailed"));
@@ -532,8 +529,6 @@ namespace TweakHub.Services
         {
             lock (_lock) return _backups.ContainsKey(BackupKey(keyPath, valueName));
         }
-
-        internal Task<bool> RestoreValueAsync(RegistryValueChange expected) => RestoreValuesAsync([expected], [expected]);
 
         public bool RestoreRegistryValue(string keyPath, string valueName, object? legacyValue = null)
         {

@@ -507,4 +507,16 @@ public class InterruptLayoutTests
         Assert.That(caches[0], Is.EqualTo(new CacheGroup(0xffff, 32 << 20)));
         Assert.That(caches[1].Bytes, Is.EqualTo(96 << 20));
     }
+
+    [Test]
+    public void AnUnreadablePcSkipsTheStartupDriftWarning()
+    {
+        Exception[] failures =
+        [
+            new System.ComponentModel.Win32Exception(), new System.Net.NetworkInformation.NetworkInformationException(),
+            new System.Security.SecurityException(), new UnauthorizedAccessException(), new System.IO.IOException()
+        ];
+        foreach (var failure in failures)
+            Assert.That(InterruptService.NoneIfUnreadable(() => throw failure), Is.Empty, failure.GetType().Name);
+    }
 }

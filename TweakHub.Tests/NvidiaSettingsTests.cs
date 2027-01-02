@@ -18,9 +18,11 @@ public class NvidiaSettingsTests
         public uint? Unreadable;
         public int Saves, OpenSessions;
         public Action? OnWrite;
+        public bool OpenFails;
         public string Gpu = "NVIDIA GeForce RTX 5060 Ti";
 
-        public INvidiaDrsSession? Open() => Present ? new Session(this) : null;
+        public INvidiaDrsSession? Open() => OpenFails ? throw new NvidiaDrsException("NvAPI_DRS_LoadSettings", -1)
+            : Present ? new Session(this) : null;
 
         private sealed class Session : INvidiaDrsSession
         {
@@ -304,6 +306,18 @@ public class NvidiaSettingsTests
         _driver.IgnoreSaves = true;
         Assert.That(_service.Restore([Power]), Is.EqualTo(L.Get("Devices:NvidiaVerifyFailed")));
         Assert.That(State(Power).CanRestore, Is.True);
+    }
+
+    [Test]
+    public void ADriverThatRefusesToBeReadLeavesTweakCheckWithoutNvidiaRows()
+    {
+        _driver.OpenFails = true;
+
+        var (states, problem) = _service.Scan();
+
+        Assert.That(states, Is.Empty);
+        Assert.That(problem, Is.Not.Null);
+        Assert.That(TweakCheckService.EvaluateChoices(null, null, states.Cast<NvidiaSettingState>().ToList()), Is.Empty);
     }
 
     [Test]

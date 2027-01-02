@@ -236,29 +236,25 @@ internal sealed class WindowsDisplayModes : IDisplayModes
     private static extern int ChangeDisplaySettingsEx(string device, ref DevMode settings, nint window, uint flags, nint parameter);
 }
 
-/// <summary>Function ids from nvapi_interface.h; loaded the way <see cref="NvidiaDrs"/> does it.</summary>
+/// <summary>Function ids from nvapi_interface.h; loaded through <see cref="NvidiaDrs"/>.</summary>
 internal sealed unsafe class NvidiaColor : INvidiaColor
 {
     private const int DeviceNotFound = -6; // NVAPI_NVIDIA_DEVICE_NOT_FOUND
-
-    [DllImport("nvapi64.dll", EntryPoint = "nvapi_QueryInterface", CallingConvention = CallingConvention.Cdecl)]
-    [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
-    private static extern IntPtr QueryInterface(uint id);
 
     public int Control(string device, byte[] data)
     {
         if (!Environment.Is64BitProcess) return DeviceNotFound;
         try
         {
-            var initialize = QueryInterface(0x0150e828); // NvAPI_Initialize
+            var initialize = NvidiaDrs.QueryInterface(0x0150e828); // NvAPI_Initialize
             if (initialize == IntPtr.Zero || ((delegate* unmanaged[Cdecl]<int>)initialize)() != 0) return DeviceNotFound;
         }
         catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException or BadImageFormatException) { return DeviceNotFound; }
         var name = Marshal.StringToHGlobalAnsi(device);
         try
         {
-            var find = QueryInterface(0xae457190); // NvAPI_DISP_GetDisplayIdByDisplayName
-            var control = QueryInterface(0x92f9d80d); // NvAPI_Disp_ColorControl
+            var find = NvidiaDrs.QueryInterface(0xae457190); // NvAPI_DISP_GetDisplayIdByDisplayName
+            var control = NvidiaDrs.QueryInterface(0x92f9d80d); // NvAPI_Disp_ColorControl
             if (find == IntPtr.Zero || control == IntPtr.Zero) return -3; // NVAPI_NO_IMPLEMENTATION
             uint display;
             var status = ((delegate* unmanaged[Cdecl]<IntPtr, uint*, int>)find)(name, &display);
@@ -269,7 +265,7 @@ internal sealed unsafe class NvidiaColor : INvidiaColor
         finally
         {
             Marshal.FreeHGlobal(name);
-            if (QueryInterface(0xd22bdd7e) is var unload && unload != IntPtr.Zero) ((delegate* unmanaged[Cdecl]<int>)unload)(); // NvAPI_Unload
+            if (NvidiaDrs.QueryInterface(0xd22bdd7e) is var unload && unload != IntPtr.Zero) ((delegate* unmanaged[Cdecl]<int>)unload)(); // NvAPI_Unload
         }
     }
 }

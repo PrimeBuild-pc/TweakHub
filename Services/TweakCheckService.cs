@@ -160,7 +160,9 @@ public sealed class TweakCheckService
             bcd = new(StringComparer.OrdinalIgnoreCase);
             foreach (var option in JsonRead.Items(root, "Bcd")) bcd[JsonRead.Text(option, "Name")] = JsonRead.Text(option, "Value");
         }
-        var (programs, policies, plan, nvidia) = await Task.Run(() => (ReadProgramOptions(), ReadQosPolicies(), ReadPowerPlan(), NvidiaSettingsService.Instance.Read()));
+        var (programs, policies, plan, nvidia) = await Task.Run(() => (ReadProgramOptions(), ReadQosPolicies(), ReadPowerPlan(),
+            // Scan, not Read: a driver that refuses must leave the NVIDIA rows out, not end the whole check.
+            NvidiaSettingsService.Instance.Scan().States.Cast<NvidiaSettingState>().ToList()));
         // Win32_OptionalFeature: 1 is enabled, 2 disabled.
         var vmp = JsonRead.Int(root, "Vmp");
         return

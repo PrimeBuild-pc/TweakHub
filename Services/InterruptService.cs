@@ -217,7 +217,18 @@ public sealed class InterruptService
                     .Concat((enableMsi ?? []).Where(device => device.MsiBlock is MsiBlock.None).SelectMany(device => BuildChanges(device, true, null, null))).ToList());
 
     /// <summary>Present devices that no longer have the interrupt settings TweakHub last wrote.</summary>
-    internal static IReadOnlyList<InterruptDrift> DriftedDevices()
+    internal static IReadOnlyList<InterruptDrift> DriftedDevices() => NoneIfUnreadable(ScanDrift);
+
+    /// <summary>The check only advises, at startup: a failed device or registry read skips the warning instead of closing the app.</summary>
+    internal static IReadOnlyList<InterruptDrift> NoneIfUnreadable(Func<IReadOnlyList<InterruptDrift>> scan)
+    {
+        try { return scan(); }
+        // NetworkInformationException is a Win32Exception.
+        catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or System.Security.SecurityException
+            or UnauthorizedAccessException or System.IO.IOException) { return []; }
+    }
+
+    private static IReadOnlyList<InterruptDrift> ScanDrift()
     {
         var changed = RegistryService.Instance.BackedUpValues.Select(value => InterruptKeyDevice(value.KeyPath))
             .OfType<string>().ToHashSet(StringComparer.OrdinalIgnoreCase);
