@@ -632,7 +632,9 @@ public sealed class SystemTriageService
             "Task" => TaskScheduler(entry) + $"$folder.GetTask({Q(entry.Name)}).Enabled = ${(enable ? "true" : "false")}",
             // Manual instead of Disabled: the service can still start when an app needs it.
             "Service" when !enable => $"Set-Service -Name {Q(entry.Location)} -StartupType Manual",
-            "Service" => $"& sc.exe config {Q(entry.Location)} start= {(serviceStartMode == "delayed-auto" ? "delayed-auto" : "auto")} | Out-Null; if ($LASTEXITCODE) {{ exit $LASTEXITCODE }}",
+            "Service" => $"& sc.exe config {Q(entry.Location)} start= {(serviceStartMode == "delayed-auto" ? "delayed-auto" : "auto")} | Out-Null; if ($LASTEXITCODE) {{ exit $LASTEXITCODE }}\n"
+                 // The saved start mode is only forgotten once Windows shows the service as automatic again.
+                 + $"if ((Get-ItemPropertyValue -LiteralPath {Q(@"HKLM:\SYSTEM\CurrentControlSet\Services\" + entry.Location)} -Name Start) -ne 2) {{ throw 'The change was not applied.' }}",
             // Same 12-byte value Task Manager writes. CreateSubKey adds missing parents (a new account has no StartupApproved yet)
             // and opens an existing key as it is; New-Item -Force would wipe its values.
             _ => $"[Microsoft.Win32.RegistryKey]::OpenBaseKey({Q(entry.ApprovedKey.StartsWith("HKLM", StringComparison.OrdinalIgnoreCase) ? "LocalMachine" : "CurrentUser")}, 'Registry64').CreateSubKey({Q(entry.ApprovedKey[(entry.ApprovedKey.IndexOf('\\') + 1)..])}).Close()\n"
@@ -653,7 +655,7 @@ public sealed class SystemTriageService
         if (result.Success && entry.Kind == "Service")
         {
             if (enable) services.Remove(entry.Location);
-            else services[entry.Location] = entry.Delayed ? "delayed-auto" : "auto";
+            else services.TryAdd(entry.Location, entry.Delayed ? "delayed-auto" : "auto"); // first value wins
             SaveDisabledServices(services);
         }
         return result;

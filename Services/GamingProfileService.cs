@@ -330,7 +330,10 @@ public sealed class GamingProfileService
         });
         foreach (var item in work)
         {
-            snapshot[item.Key] = changes[item.Key];
+            // Applying again keeps what only the first run saw: a service it stopped must still be restarted by Restore.
+            snapshot[item.Key] = prior.TryGetValue(item.Key, out var first)
+                ? changes[item.Key] with { WasRunning = first.WasRunning, Stopped = first.Stopped }
+                : changes[item.Key];
             if (item.Service is { } service && _optional.Record(service)) recorded.Add(item.Key);
         }
         JsonStore.Save(_path, snapshot);

@@ -47,6 +47,18 @@ public class WindowsUpdatePresetServiceTests
         Assert.That(shared.Select(change => change.Value), Is.All.EqualTo(preset == WindowsUpdatePreset.Security ? (object)1 : null));
     }
 
+    [TestCase("Enterprise", true)]
+    [TestCase("EnterpriseS", true)]
+    [TestCase("Education", true)]
+    [TestCase("IoTEnterprise", true)]
+    [TestCase("ServerStandard", true)]
+    [TestCase("Professional", false)]
+    [TestCase("ProfessionalEducation", false)]
+    [TestCase("Core", false)]
+    [TestCase(null, false)]
+    public void EnterpriseClassEditionIsRecognizedFromEditionId(string? editionId, bool expected) =>
+        Assert.That(WindowsUpdatePresetService.IsEnterpriseClassEditionId(editionId), Is.EqualTo(expected));
+
     [TestCase("Core", true)]
     [TestCase("CoreN", true)]
     [TestCase("CoreSingleLanguage", true)]

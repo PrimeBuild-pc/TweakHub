@@ -206,6 +206,21 @@ public class GamingProfileServiceTests
     }
 
     [Test]
+    public async Task ApplyingAgainKeepsThatTheFirstRunStoppedTheService()
+    {
+        await _gaming.ApplyAsync(Plan().Where(item => item.Preset is null).ToList());
+        var snapshot = JsonStore.Load<Dictionary<string, GamingChange>>(SnapshotPath);
+        var key = snapshot.Single(item => item.Value.Name == "MapsBroker").Key;
+        snapshot[key] = snapshot[key] with { Stopped = true };
+        JsonStore.Save(SnapshotPath, snapshot);
+        _services[0] = _services[0] with { Start = 2, Status = "Stopped" }; // set back by hand, never started
+
+        await _gaming.ApplyAsync(Plan().Where(item => item.Preset is null).ToList());
+
+        Assert.That(JsonStore.Load<Dictionary<string, GamingChange>>(SnapshotPath)[key].Stopped, Is.True);
+    }
+
+    [Test]
     public async Task RestoreTwiceIsSafe()
     {
         var startup = new[] { Login("Discord", "Update.exe", "Discord Inc."), Task_(@"\GoogleUserPEH\", "RunPlatformExperienceHelper_Daily", "platform_experience_helper.exe", "Google LLC") };
