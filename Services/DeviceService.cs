@@ -171,14 +171,29 @@ public sealed class DeviceService
             $"{(enable ? "Enable" : "Disable")}-PnpDevice -InstanceId {PowerShellService.Literal(id)} -Confirm:$false -ErrorAction Stop" +
             (enable ? $"\nif ($journal) {{ $journal.DeleteValue({PowerShellService.Literal(id)}, $false) }}\nif ($last) {{ $last.DeleteValue({PowerShellService.Literal(id)}, $false) }}" : "")));
 
-    // shortcut: in-process only; a second TweakHub process is not serialized, upgrade to a named mutex if multi-instance is allowed.
     private static readonly SemaphoreSlim Gate = new(1, 1);
+    private static string LockPath => Path.Combine(AppDataPath.UndoPath, "device-operation.lock");
 
+    // The semaphore orders this process; the file orders two TweakHub processes, which share the journals.
     private static async Task<T> Serialized<T>(Func<Task<T>> work)
     {
         await Gate.WaitAsync();
-        try { return await work(); }
+        try
+        {
+            FileStream? held;
+            while ((held = TryLock(LockPath)) is null) await Task.Delay(250);
+            using (held) return await work();
+        }
         finally { Gate.Release(); }
+    }
+
+    /// <summary>The lock file opened for this process alone, or null while another holds it. Windows releases it if that process dies.</summary>
+    internal static FileStream? TryLock(string path)
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        try { return new FileStream(path, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None); }
+        // ERROR_SHARING_VIOLATION and ERROR_LOCK_VIOLATION; any other failure is real.
+        catch (IOException error) when ((error.HResult & 0xFFFF) is 32 or 33) { return null; }
     }
 
     public Task<PowerShellResult> SetEnabledAsync(PnpDeviceInfo device, bool enable) => Serialized(async () =>
@@ -394,8 +409,20 @@ public sealed class DeviceService
         if (IsClass(device, "Ports") && LegacyPort.IsMatch(device.Id)) return "Devices:UnusedLegacyPort";
         if (IsClass(device, "Bluetooth") && device.Service.Equals("BTHUSB", StringComparison.OrdinalIgnoreCase) && context.NoPairedBluetooth)
             return "Devices:UnusedBluetooth";
+        // No signal shows whether these are used: they are listed for the user to decide, never ticked.
+        if (device.Rule?.Id == "VirtualPrinter") return "Devices:UnusedVirtualPrinter";
+        if (IsClass(device, "Camera") || IsClass(device, "Image") && device.Service.Equals("usbvideo", StringComparison.OrdinalIgnoreCase))
+            return "Devices:UnusedCamera";
+        if (IsCardReader(device)) return "Devices:UnusedCardReader";
         return null;
     }
+
+    // SD host controllers, and USB or PCIe readers named as such; a smart card reader is something else.
+    private static bool IsCardReader(PnpDeviceInfo device) => IsClass(device, "SDHost")
+        || (IsClass(device, "USB") || IsClass(device, "MTD") || IsClass(device, "SCSIAdapter"))
+            && CardReaderName.IsMatch(device.Name) && !device.Name.Contains("Smart", StringComparison.OrdinalIgnoreCase);
+
+    private static readonly Regex CardReaderName = new(@"(?i)card ?reader");
 
     // Motherboard serial (PNP05xx) and parallel (PNP04xx) ports; USB adapters and virtual ports have other ids.
     private static readonly Regex LegacyPort = new(@"(?i)^ACPI\\PNP0[45][0-9A-F]{2}\\");
@@ -421,7 +448,8 @@ public sealed class DeviceService
     public static bool TickedByDefault(string reason) =>
         reason is not ("Devices:UnusedNic" or "Devices:UnusedVpnOtherUser" or "Devices:UnusedVpnUnchecked"
             or "Devices:UnusedNicSlower" or "Devices:UnusedGpuAudio" or "Devices:UnusedAmdStreamingAudio"
-            or "Devices:UnusedOnboardAudio" or "Devices:UnusedVirtualNic" or "Devices:UnusedLegacyPort" or "Devices:UnusedBluetooth");
+            or "Devices:UnusedOnboardAudio" or "Devices:UnusedVirtualNic" or "Devices:UnusedLegacyPort" or "Devices:UnusedBluetooth"
+            or "Devices:UnusedVirtualPrinter" or "Devices:UnusedCamera" or "Devices:UnusedCardReader");
 
     private const string TrackedDisableFunction = """
         function Disable-TrackedDevice($device) {
@@ -647,6 +675,9 @@ public sealed class DeviceService
     /// <summary>Checks the last operation once after a restart and marks it verified; empty when there is nothing to report.</summary>
     public static IReadOnlyList<(string Name, bool Ok)> VerifyLastOperation(IReadOnlyList<PnpDeviceInfo> inventory)
     {
+        // An operation running in another TweakHub is about to rewrite the record: check it next time.
+        using var held = TryLock(LockPath);
+        if (held is null) return [];
         var record = JsonStore.Load<OperationRecord>(RecordPath);
         var checks = VerifyAfterRestart(record, inventory, BootTime(), LastOperationIds().Keys.ToList());
         if (checks.Count == 0) return checks;

@@ -1494,6 +1494,19 @@ A remoção não pode ser desfeita pelo TweakHub. Um dispositivo removido só vo
   <data name="UnusedLegacyPort" xml:space="preserve"><value>Porta serial (COM) ou paralela (LPT) da placa-mãe. O TweakHub não consegue saber se há algo conectado.</value></data>
   <data name="UnusedBluetooth" xml:space="preserve"><value>Adaptador Bluetooth sem dispositivos emparelhados.</value></data>
   <data name="CautionBluetooth" xml:space="preserve"><value>Você não poderá emparelhar nem usar dispositivos Bluetooth até reativá-lo.</value></data>
+  <data name="UnusedVirtualPrinter" xml:space="preserve"><value>Impressora virtual (PDF, XPS, Fax ou OneNote). O TweakHub não consegue saber se você imprime nela.</value></data>
+  <data name="CautionVirtualPrinter" xml:space="preserve"><value>Os aplicativos podem não imprimir nela até que você a reative.</value></data>
+  <data name="UnusedCamera" xml:space="preserve"><value>Webcam ou câmera. O TweakHub não consegue saber se você a usa.</value></data>
+  <data name="CautionCamera" xml:space="preserve"><value>Chamadas de vídeo e o login facial do Windows Hello podem parar de funcionar até que você a reative.</value></data>
+  <data name="UnusedCardReader" xml:space="preserve"><value>Leitor de cartão SD ou de memória. O TweakHub não consegue saber se você o usa.</value></data>
+  <data name="CautionCardReader" xml:space="preserve"><value>Os cartões inseridos não serão lidos até que você o reative.</value></data>
+  <data name="EnhancementsOff" xml:space="preserve"><value>Desativar aprimoramentos de áudio</value></data>
+  <data name="EnhancementsRestore" xml:space="preserve"><value>Restaurar aprimoramentos de áudio</value></data>
+  <data name="EnhancementsOffDone" xml:space="preserve"><value>Aprimoramentos de áudio desativados em: {0}. Reinicie os aplicativos que estão reproduzindo ou gravando.</value></data>
+  <data name="EnhancementsUnavailable" xml:space="preserve"><value>Não há aprimoramentos para desativar em: {0}.</value></data>
+  <data name="EnhancementsFailed" xml:space="preserve"><value>Não foi possível desativar os aprimoramentos em: {0}.</value></data>
+  <data name="EnhancementsRestored" xml:space="preserve"><value>Os aprimoramentos de áudio voltaram a ser como antes.</value></data>
+  <data name="EnhancementsRestoreFailed" xml:space="preserve"><value>Não foi possível restaurar alguns dispositivos de áudio.</value></data>
   <data name="PlanReport" xml:space="preserve"><value>Salvar relatório do plano</value></data>
   <data name="DriversKept" xml:space="preserve"><value>O Windows manteve o pacote (pnputil {0}): um dispositivo ainda pode usá-lo.</value></data>
 </root>

@@ -10,7 +10,7 @@
   <data name="DisableHibernationDescription" xml:space="preserve"><value>Usa o powercfg para remover o arquivo de hibernação e liberar espaço em disco, não para aumentar o FPS. Também torna indisponíveis a Inicialização Rápida e a suspensão híbrida. Salva o tipo e o tamanho originais da hibernação para restauração. Exige direitos de administrador. As mudanças persistem após fechar o aplicativo portátil: mantenha a pasta Data dele para preservar os dados de desfazer.</value></data>
   <data name="HibernationUnavailable" xml:space="preserve"><value>A hibernação já está desativada sem backup do TweakHub, ou o tipo/tamanho originais não podem ser lidos com segurança. Use as configurações de energia do Windows; nenhuma configuração presumida será gravada.</value></data>
   <data name="ServicesTitle" xml:space="preserve"><value>Serviços opcionais</value></data>
-  <data name="ServicesDescription" xml:space="preserve"><value>Altere apenas serviços cujos recursos você não usa. Manual permite inícios sob demanda/por gatilho; Desativado os impede. Nada é selecionado ou alterado automaticamente. SysMain e telemetria usam os ajustes já existentes; o relatório de erros é mantido para diagnóstico. Sem promessas genéricas de FPS.</value></data>
+  <data name="ServicesDescription" xml:space="preserve"><value>Altere apenas serviços cujos recursos você não usa. Manual permite inícios sob demanda/por gatilho; Desativado os impede. Nada é selecionado ou alterado automaticamente. SysMain e telemetria usam os ajustes já existentes. Sem promessas genéricas de FPS.</value></data>
   <data name="ServicesNoStop" xml:space="preserve"><value>Apenas a configuração de inicialização: serviços em execução não são parados, dependências e gatilhos são preservados. Os efeitos podem exigir reiniciar o Windows. Mantenha a pasta Data desta cópia para restaurar a configuração original.</value></data>
   <data name="ServiceConfirm" xml:space="preserve"><value>Alterar a configuração de inicialização de {0}: {2}?
 
@@ -25,7 +25,7 @@ Exige direitos de administrador. Isso não para o serviço agora. Um backup é s
   <data name="ServiceDiagTrack" xml:space="preserve"><value>Experiências do usuário conectado e telemetria. Já coberto pelo ajuste de telemetria; alterá-lo pode reduzir os dados de diagnóstico. Sem controle duplicado aqui.</value></data>
   <data name="Servicedmwappushservice" xml:space="preserve"><value>Roteamento de push WAP para gerenciamento de dispositivos, não simplesmente telemetria. Deixe ativado em dispositivos gerenciados por organização/MDM. Desativar pode interromper mensagens de gerenciamento.</value></data>
   <data name="ServiceWbioSrvc" xml:space="preserve"><value>Biometria do Windows. Não desative se usa impressão digital ou reconhecimento facial; esses recursos de entrada podem parar de funcionar.</value></data>
-  <data name="ServiceWerSvc" xml:space="preserve"><value>O Relatório de Erros do Windows apoia o diagnóstico de falhas. Mantido, não oferecido como ajuste de desempenho.</value></data>
+  <data name="ServiceWerSvc" xml:space="preserve"><value>Relatório de Erros do Windows. Desativado, as falhas não são mais relatadas à Microsoft e o Windows coleta menos dados para diagnosticá-las.</value></data>
   <data name="ServicePcaSvc" xml:space="preserve"><value>Auxiliar de Compatibilidade de Programas. Pode ajudar aplicativos e instaladores antigos; desativá-lo pode remover a assistência de compatibilidade.</value></data>
   <data name="Missing" xml:space="preserve"><value>Não instalado</value></data>
   <data name="DelayedAuto" xml:space="preserve"><value>Automático (atrasado)</value></data>
@@ -106,4 +106,23 @@ Reaplicar mantém o backup original, então Restaurar ainda devolve os valores o
   <data name="TronDownloadFirst" xml:space="preserve"><value>Baixe o Tron primeiro.</value></data>
   <data name="TronExtractFailed" xml:space="preserve"><value>Falha ao extrair o Tron.</value></data>
   <data name="TronRejected" xml:space="preserve"><value>A verificação do Tron falhou e o pacote foi rejeitado.</value></data>
+  <data name="ServiceSpooler" xml:space="preserve"><value>Impressão. Desativado, nada é impresso: impressoras locais e de rede, Imprimir em PDF, XPS e fax deixam de funcionar, não é possível adicionar impressoras e os apps mostram erros ao imprimir. Desative somente se este PC nunca imprime. Ele continua em execução até o Windows ser reiniciado.</value></data>
+  <data name="ServiceWSearch" xml:space="preserve"><value>Indexação da pesquisa. Desativada, as pesquisas no menu Iniciar, no Explorador de Arquivos, nas Configurações e no Outlook ficam mais lentas ou incompletas. É a mesma alteração do ajuste do Windows Search: restaure aqui ou lá.</value></data>
+  <data name="ServiceConfirmSearch" xml:space="preserve"><value>Desativar o Windows Search?
+
+{0}
+
+Exige direitos de administrador. O serviço é interrompido agora, e o tipo de inicialização original é salvo para restauração.</value></data>
+  <data name="ServiceSuggested" xml:space="preserve"><value>Recomenda-se desativar: {0}</value></data>
+  <data name="ServiceUnusedPrinter" xml:space="preserve"><value>nenhuma impressora física está instalada para esta conta.</value></data>
+  <data name="ServiceUnusedFax" xml:space="preserve"><value>não há modem de fax.</value></data>
+  <data name="ServiceUnusedMaps" xml:space="preserve"><value>o app Mapas do Windows não está instalado para esta conta.</value></data>
+  <data name="ServiceUnusedDemo" xml:space="preserve"><value>este PC não está executando uma demonstração de loja.</value></data>
+  <data name="ServiceUnusedBiometric" xml:space="preserve"><value>não há leitor de impressão digital nem câmera de reconhecimento facial.</value></data>
+  <data name="ServiceUnusedSensor" xml:space="preserve"><value>não há nenhum sensor.</value></data>
+  <data name="ServiceUnusedReports" xml:space="preserve"><value>serve apenas para coletar e enviar relatórios de falhas.</value></data>
+  <data name="ServiceFax" xml:space="preserve"><value>Fax do Windows. Desativado, este PC não envia nem recebe fax.</value></data>
+  <data name="ServiceSensorService" xml:space="preserve"><value>Serviço de sensores. Gerencia sensores de luz e orientação; desativado, o brilho automático e a rotação da tela param.</value></data>
+  <data name="ServiceSensrSvc" xml:space="preserve"><value>Serviço de monitoramento de sensores. Adapta o sistema às leituras; desativado, o brilho adaptável para.</value></data>
+  <data name="ServiceSensorDataService" xml:space="preserve"><value>Serviço de dados de sensores. Entrega os dados aos apps; desativado, os apps não recebem leituras.</value></data>
 </root>

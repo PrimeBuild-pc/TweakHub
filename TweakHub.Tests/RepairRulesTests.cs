@@ -196,6 +196,21 @@ public class RepairRulesTests
     }
 
     [Test]
+    public void AServiceTheUserDisabledHereIsAChoiceNotAFault()
+    {
+        var chosen = Healthy with { DisabledServices = ["Spooler"], ChosenServices = ["Spooler"] };
+        var findings = RepairRules.Evaluate(RepairSymptom.Features, chosen);
+        var finding = findings.Single(item => item.Check == RepairCheck.Services);
+        Assert.Multiple(() =>
+        {
+            Assert.That(finding.Key, Is.EqualTo("ServicesByChoice"));
+            Assert.That(Finding(chosen, RepairCheck.Services).State, Is.EqualTo(FindingState.NoIssue));
+            Assert.That(RepairRules.Actions(RepairSymptom.Features, findings).Any(action => action.Id == "print-spooler-repair"), Is.False);
+            Assert.That(Finding(chosen with { ChosenServices = [] }, RepairCheck.Services).Key, Is.EqualTo("Services"));
+        });
+    }
+
+    [Test]
     public void EveryKeyThePageBuildsAtRunTimeExists()
     {
         var bad = Healthy with
@@ -211,7 +226,7 @@ public class RepairRulesTests
         {
             keys.Add($"Symptom_{symptom}");
             keys.Add($"Symptom_{symptom}_Hint");
-            foreach (var facts in new[] { Healthy, bad, new RepairFacts() })
+            foreach (var facts in new[] { Healthy, bad, bad with { ChosenServices = ["Spooler"] }, new RepairFacts() })
             {
                 var findings = RepairRules.Evaluate(symptom, facts);
                 keys.AddRange(findings.Select(finding => $"Find_{finding.Key}"));

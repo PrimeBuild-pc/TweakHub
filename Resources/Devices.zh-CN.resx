@@ -1492,6 +1492,19 @@ SHA-256：{3}
   <data name="UnusedLegacyPort" xml:space="preserve"><value>主板的串行 (COM) 或并行 (LPT) 端口。TweakHub 无法判断是否有设备插在上面。</value></data>
   <data name="UnusedBluetooth" xml:space="preserve"><value>没有任何已配对设备的蓝牙适配器。</value></data>
   <data name="CautionBluetooth" xml:space="preserve"><value>重新启用之前，无法配对或使用蓝牙设备。</value></data>
+  <data name="UnusedVirtualPrinter" xml:space="preserve"><value>虚拟打印机（PDF、XPS、传真或 OneNote）。TweakHub 无法判断你是否向它打印。</value></data>
+  <data name="CautionVirtualPrinter" xml:space="preserve"><value>重新启用之前，应用可能无法向它打印。</value></data>
+  <data name="UnusedCamera" xml:space="preserve"><value>网络摄像头或相机。TweakHub 无法判断你是否在使用。</value></data>
+  <data name="CautionCamera" xml:space="preserve"><value>重新启用之前，视频通话和 Windows Hello 人脸登录可能无法使用。</value></data>
+  <data name="UnusedCardReader" xml:space="preserve"><value>SD 或存储卡读卡器。TweakHub 无法判断你是否在使用。</value></data>
+  <data name="CautionCardReader" xml:space="preserve"><value>重新启用之前，无法读取插入的存储卡。</value></data>
+  <data name="EnhancementsOff" xml:space="preserve"><value>关闭音频增强</value></data>
+  <data name="EnhancementsRestore" xml:space="preserve"><value>恢复音频增强</value></data>
+  <data name="EnhancementsOffDone" xml:space="preserve"><value>已关闭以下设备的音频增强：{0}。请重新启动正在播放或录音的应用。</value></data>
+  <data name="EnhancementsUnavailable" xml:space="preserve"><value>以下设备没有可关闭的增强功能：{0}。</value></data>
+  <data name="EnhancementsFailed" xml:space="preserve"><value>无法关闭以下设备的增强功能：{0}。</value></data>
+  <data name="EnhancementsRestored" xml:space="preserve"><value>音频增强已恢复原状。</value></data>
+  <data name="EnhancementsRestoreFailed" xml:space="preserve"><value>部分音频设备无法恢复。</value></data>
   <data name="PlanReport" xml:space="preserve"><value>保存方案报告</value></data>
   <data name="DriversKept" xml:space="preserve"><value>Windows 保留了该驱动包 (pnputil {0})：可能仍有设备在使用它。</value></data>
 </root>

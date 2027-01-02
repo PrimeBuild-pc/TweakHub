@@ -10,7 +10,7 @@
   <data name="DisableHibernationDescription" xml:space="preserve"><value>Entfernt mit powercfg die Ruhezustandsdatei und gibt Speicherplatz frei, erhöht nicht die FPS. Macht auch Schnellstart und hybriden Standbymodus unverfügbar. Speichert ursprünglichen Typ und Größe des Ruhezustands zur Wiederherstellung. Administratorrechte erforderlich. Änderungen bleiben nach dem Schließen der portablen App bestehen: Bewahren Sie ihren Ordner Data auf, um rückgängig machen zu können.</value></data>
   <data name="HibernationUnavailable" xml:space="preserve"><value>Der Ruhezustand ist bereits ohne TweakHub-Sicherung deaktiviert, oder sein ursprünglicher Typ/Größe kann nicht sicher gelesen werden. Verwenden Sie die Windows-Energieeinstellungen; es wird keine geratene Konfiguration geschrieben.</value></data>
   <data name="ServicesTitle" xml:space="preserve"><value>Optionale Dienste</value></data>
-  <data name="ServicesDescription" xml:space="preserve"><value>Ändern Sie nur Dienste, deren Funktionen Sie nicht nutzen. „Manuell“ erlaubt Starts bei Bedarf oder durch Auslöser; „Deaktiviert“ verhindert sie. Nichts wird automatisch ausgewählt oder geändert. SysMain und Telemetrie verwenden ihre vorhandenen Tweaks; die Fehlerberichterstattung bleibt für die Diagnose erhalten. Keine pauschalen FPS-Versprechen.</value></data>
+  <data name="ServicesDescription" xml:space="preserve"><value>Ändern Sie nur Dienste, deren Funktionen Sie nicht nutzen. „Manuell“ erlaubt Starts bei Bedarf oder durch Auslöser; „Deaktiviert“ verhindert sie. Nichts wird automatisch ausgewählt oder geändert. SysMain und Telemetrie verwenden ihre vorhandenen Tweaks. Keine pauschalen FPS-Versprechen.</value></data>
   <data name="ServicesNoStop" xml:space="preserve"><value>Nur die Startkonfiguration: Laufende Dienste werden nicht angehalten, Abhängigkeiten und Auslöser bleiben erhalten. Die Wirkung kann einen Windows-Neustart erfordern. Bewahren Sie den Ordner Data dieser Kopie auf, um die ursprüngliche Konfiguration wiederherzustellen.</value></data>
   <data name="ServiceConfirm" xml:space="preserve"><value>Startkonfiguration für {0} ändern: {2}?
 
@@ -25,7 +25,7 @@ Administratorrechte erforderlich. Dies hält den Dienst jetzt nicht an. Vor den 
   <data name="ServiceDiagTrack" xml:space="preserve"><value>Benutzererfahrung im verbundenen Modus und Telemetrie. Bereits durch den Telemetrie-Tweak abgedeckt; eine Änderung kann Diagnosedaten verringern. Hier kein doppelter Schalter.</value></data>
   <data name="Servicedmwappushservice" xml:space="preserve"><value>Weiterleitung von WAP-Push-Nachrichten zur Geräteverwaltung, nicht einfach Telemetrie. Auf von einer Organisation oder per MDM verwalteten Geräten aktiviert lassen. Das Deaktivieren kann Verwaltungsnachrichten unterbrechen.</value></data>
   <data name="ServiceWbioSrvc" xml:space="preserve"><value>Windows-Biometrie. Nicht deaktivieren, wenn Sie Fingerabdruck oder Gesichtserkennung verwenden; diese Anmeldefunktionen können dann ausfallen.</value></data>
-  <data name="ServiceWerSvc" xml:space="preserve"><value>Die Windows-Fehlerberichterstattung unterstützt die Absturzdiagnose. Bleibt erhalten, wird nicht als Leistungstweak angeboten.</value></data>
+  <data name="ServiceWerSvc" xml:space="preserve"><value>Windows-Fehlerberichterstattung. Deaktiviert werden Abstürze nicht mehr an Microsoft gemeldet und Windows sammelt weniger zur Diagnose.</value></data>
   <data name="ServicePcaSvc" xml:space="preserve"><value>Programmkompatibilitäts-Assistent. Kann älteren Anwendungen und Installationsprogrammen helfen; das Deaktivieren kann die Kompatibilitätshilfe entfernen.</value></data>
   <data name="Missing" xml:space="preserve"><value>Nicht installiert</value></data>
   <data name="DelayedAuto" xml:space="preserve"><value>Automatisch (verzögert)</value></data>
@@ -106,4 +106,23 @@ Beim erneuten Anwenden bleibt Ihre ursprüngliche Sicherung erhalten; Wiederhers
   <data name="TronDownloadFirst" xml:space="preserve"><value>Laden Sie zuerst Tron herunter.</value></data>
   <data name="TronExtractFailed" xml:space="preserve"><value>Das Entpacken von Tron ist fehlgeschlagen.</value></data>
   <data name="TronRejected" xml:space="preserve"><value>Die Überprüfung von Tron ist fehlgeschlagen; das Paket wurde abgelehnt.</value></data>
+  <data name="ServiceSpooler" xml:space="preserve"><value>Drucken. Ist er deaktiviert, wird nichts gedruckt: lokale und Netzwerkdrucker, „Als PDF drucken“, XPS und Fax funktionieren nicht, Drucker lassen sich nicht hinzufügen und Apps melden beim Drucken Fehler. Nur deaktivieren, wenn dieser PC nie druckt. Er läuft bis zum Neustart von Windows weiter.</value></data>
+  <data name="ServiceWSearch" xml:space="preserve"><value>Suchindizierung. Ist sie deaktiviert, sind Suchen im Startmenü, Explorer, in den Einstellungen und in Outlook langsamer oder unvollständig. Dies ist dieselbe Änderung wie der Windows-Search-Tweak: hier oder dort wiederherstellbar.</value></data>
+  <data name="ServiceConfirmSearch" xml:space="preserve"><value>Windows Search deaktivieren?
+
+{0}
+
+Administratorrechte erforderlich. Der Dienst wird sofort beendet und der ursprüngliche Starttyp zur Wiederherstellung gespeichert.</value></data>
+  <data name="ServiceSuggested" xml:space="preserve"><value>Deaktivieren empfohlen: {0}</value></data>
+  <data name="ServiceUnusedPrinter" xml:space="preserve"><value>für dieses Konto ist kein physischer Drucker installiert.</value></data>
+  <data name="ServiceUnusedFax" xml:space="preserve"><value>es ist kein Faxmodem vorhanden.</value></data>
+  <data name="ServiceUnusedMaps" xml:space="preserve"><value>die Windows-Karten-App ist für dieses Konto nicht installiert.</value></data>
+  <data name="ServiceUnusedDemo" xml:space="preserve"><value>auf diesem PC läuft keine Ladendemo.</value></data>
+  <data name="ServiceUnusedBiometric" xml:space="preserve"><value>es ist weder ein Fingerabdruckleser noch eine Gesichtserkennungskamera vorhanden.</value></data>
+  <data name="ServiceUnusedSensor" xml:space="preserve"><value>es ist kein Sensor vorhanden.</value></data>
+  <data name="ServiceUnusedReports" xml:space="preserve"><value>er sammelt und sendet nur Absturzberichte.</value></data>
+  <data name="ServiceFax" xml:space="preserve"><value>Windows-Fax. Deaktiviert kann dieser PC keine Faxe senden oder empfangen.</value></data>
+  <data name="ServiceSensorService" xml:space="preserve"><value>Sensordienst. Verwaltet Sensoren wie Licht und Ausrichtung; deaktiviert entfallen automatische Helligkeit und Bildschirmdrehung.</value></data>
+  <data name="ServiceSensrSvc" xml:space="preserve"><value>Sensorüberwachungsdienst. Passt das System an Sensorwerte an; deaktiviert entfällt die adaptive Helligkeit.</value></data>
+  <data name="ServiceSensorDataService" xml:space="preserve"><value>Sensordatendienst. Liefert Sensordaten an Apps; deaktiviert erhalten Apps keine Werte.</value></data>
 </root>

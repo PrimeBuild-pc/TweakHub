@@ -64,7 +64,10 @@ public partial class UnusedDevicesDialog : Window
         if (_rows.Count == 0)
             RowsPanel.Children.Add(new TextBlock { Text = L.Get("Devices:UnusedNone"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(4, 8, 4, 0) });
         var defaultsProtected = plan.Any(item => item.ReasonKey == "Devices:PlanExcludedAudioDefault");
-        SoundSettingsPanel.Visibility = _preset == DevicePreset.Gaming || defaultsProtected ? Visibility.Visible : Visibility.Collapsed;
+        var canRestore = AudioEnhancements.Instance.HasSaved;
+        SoundSettingsPanel.Visibility = _preset == DevicePreset.Gaming || defaultsProtected || canRestore ? Visibility.Visible : Visibility.Collapsed;
+        EnhancementsOffButton.Visibility = _preset == DevicePreset.Gaming && KeptEndpoints().Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        EnhancementsRestoreButton.Visibility = canRestore ? Visibility.Visible : Visibility.Collapsed;
         var settingsHints = new List<string>();
         if (defaultsProtected) settingsHints.Add(L.Get("Devices:PlanExcludedAudioDefault"));
         if (_preset == DevicePreset.Gaming) settingsHints.Add(L.Get("Devices:SoundEnhancementsHint"));
@@ -139,6 +142,52 @@ public partial class UnusedDevicesDialog : Window
         {
             await AppDialog.ShowErrorAsync(this, L.Get("Devices:OpenSoundSettings"), ex.Message);
         }
+    }
+
+    private List<AudioDevice> KeptEndpoints() => _audio is null || _choice.Skipped ? []
+        : _audio.Endpoints.Where(endpoint => endpoint.Id == _choice.OutputId || endpoint.Id == _choice.MicId).ToList();
+
+    private async void EnhancementsOff_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            var results = KeptEndpoints().Select(endpoint => (endpoint.Name, Result: AudioEnhancements.Instance.TurnOff(endpoint.Id))).ToList();
+            var lines = new List<string>();
+            foreach (var (result, key) in new[]
+            {
+                (EnhancementResult.Off, "Devices:EnhancementsOffDone"), (EnhancementResult.Unavailable, "Devices:EnhancementsUnavailable"),
+                (EnhancementResult.Failed, "Devices:EnhancementsFailed")
+            })
+            {
+                var names = string.Join(", ", results.Where(item => item.Result == result).Select(item => item.Name));
+                if (names.Length > 0) lines.Add(L.Format(key, names));
+            }
+            ShowEnhancements(string.Join("\n", lines));
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException)
+        {
+            await AppDialog.ShowErrorAsync(this, L.Get("Devices:EnhancementsOff"), ex.Message);
+        }
+    }
+
+    private async void EnhancementsRestore_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            var restored = AudioEnhancements.Instance.Restore();
+            ShowEnhancements(L.Get(restored ? "Devices:EnhancementsRestored" : "Devices:EnhancementsRestoreFailed"));
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException)
+        {
+            await AppDialog.ShowErrorAsync(this, L.Get("Devices:EnhancementsRestore"), ex.Message);
+        }
+    }
+
+    private void ShowEnhancements(string status)
+    {
+        Build();
+        EnhancementsStatus.Text = status;
+        EnhancementsStatus.Visibility = Visibility.Visible;
     }
 
     // A click that lands after the dialog closed (queued double click, Enter, UI Automation) would throw.
