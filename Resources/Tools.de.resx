@@ -1469,7 +1469,7 @@ Danach haben Sie {2} Sekunden, um zu bestätigen, dass es noch funktioniert. Ohn
     <value>Ersetzt DLSS Frame Generation durch AMD FSR 3 Frame Generation in Spielen, die sie enthalten. Nur Einzelspieler: Bei Anti-Cheat droht eine Sperre.</value>
   </data>
   <data name="DescriptionReShade" xml:space="preserve">
-    <value>Fügt Spielen visuelle Effekte wie Schärfung und Farbkorrektur hinzu. Dies ist die Standardversion; RenoDX benötigt die Version mit Add-on-Unterstützung von reshade.me.</value>
+    <value>Fügt Spielen visuelle Effekte und Add-ons wie ReLimiter und RenoDX hinzu. Dies ist die Version mit vollständiger Add-on-Unterstützung. Nur Einzelspieler: Spiele mit Anti-Cheat können dich sperren.</value>
   </data>
   <data name="DescriptionDisplayCommander" xml:space="preserve">
     <value>Bildratenbegrenzer und Fensterverwaltung, läuft als ReShade-Add-on. Nur Einzelspieler: Bei Anti-Cheat droht eine Sperre.</value>
@@ -1768,4 +1768,13 @@ Danach haben Sie {2} Sekunden, um zu bestätigen, dass es noch funktioniert. Ohn
   <data name="DescriptionANR" xml:space="preserve"><value>Apex Neural Rendering: neuronales Upscaling, Entrauschen und Zwischenbilder für DirectX-12- und Vulkan-Spiele auf NVIDIA, AMD und Intel. Nur Einzelspieler: Anti-Cheat-Spiele können dich sperren.</value></data>
   <data name="DescriptionWinRust" xml:space="preserve"><value>Rust-Ersatz für Taskleiste, Dateimanager, Suche, Task-Manager und Datenträgerbereinigung; du wählst die Komponenten. Kann Explorer und Windows Search abschalten. Nicht signierter Installer.</value></data>
   <data name="WinRustInstallDetails" xml:space="preserve"><value>TweakHub lädt WinRust aus den offiziellen GitHub-Releases, prüft den SHA-256 und startet das Installationsprogramm, in dem du auswählst, was installiert wird. Es kann Taskleiste und Explorer ersetzen und Windows Search abschalten. Die Datei ist nicht signiert, daher kann Windows warnen. Erstelle vorher einen Wiederherstellungspunkt.</value></data>
+  <data name="OpenFolder" xml:space="preserve"><value>Ordner öffnen</value></data>
+  <data name="InstallerRunDetails" xml:space="preserve"><value>TweakHub lädt {0} aus den offiziellen GitHub-Releases herunter, prüft Größe und SHA-256 und startet das Installationsprogramm. Die Datei ist möglicherweise nicht signiert, daher kann Windows warnen.</value></data>
+  <data name="DescriptionReLimiter" xml:space="preserve"><value>ReShade-Add-on für Frame-Pacing und FPS-Begrenzung auf VRR-Displays. Getestet mit 64-Bit-DirectX 12 und NVIDIA Reflex. Kein Installationsprogramm: pro Spiel mit RHI oder von Hand hinzufügen. Nur Einzelspieler: Spiele mit Anti-Cheat können dich sperren.</value></data>
+  <data name="DescriptionRhi" xml:space="preserve"><value>Installiert und aktualisiert ReShade, HDR-Mods, DLSS und Frame-Limiter in deiner Spielebibliothek, mit Sicherung und Zurücksetzen. Lädt DLLs von Drittanbietern herunter, die Antivirenprogramme fälschlich melden können. Nur Einzelspieler: Spiele mit Anti-Cheat können dich sperren.</value></data>
+  <data name="DescriptionMfgSuperMotion" xml:space="preserve"><value>Kostenlose, aufnahmebasierte Frame-Generierung und Hochskalierung für jedes Spiel, bis x12. Quellcode einsehbar, nur nichtkommerziell. Externe Frame-Generierung kann Latenz und Artefakte verursachen; prüfe vor Mehrspielerpartien die Anti-Cheat-Regeln.</value></data>
+  <data name="DescriptionCyberChef" xml:space="preserve"><value>Kodiert, entschlüsselt, hasht und analysiert Daten mit wiederverwendbaren Rezepten. Läuft vollständig im Browser: Eingaben verlassen den PC nicht.</value></data>
+  <data name="DescriptionGhidra" xml:space="preserve"><value>Reverse-Engineering-Framework der NSA mit Disassembler und Decompiler. Großer portabler Download, der JDK 25 benötigt.</value></data>
+  <data name="DescriptionTruffleHog" xml:space="preserve"><value>Befehlszeilentool, das offengelegte Passwörter und Schlüssel in Git-Repositorys und Dateien findet und überprüft.</value></data>
+  <data name="DescriptionWebCheck" xml:space="preserve"><value>Online-Analyse einer Website: DNS, SSL, Header, Technologien und Angriffsfläche. Die eingegebene Adresse wird an den Dienst gesendet.</value></data>
 </root>

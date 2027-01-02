@@ -291,6 +291,9 @@ public sealed class ShortcutService
             // Gaming and input
             new ExternalTool { Name = "SCSKiller", Description = L.Get("Tools:DescriptionSCSKiller"), Category = "Gaming & Input", WingetId = "BlueHeisenberg.SCSKiller", ReleasesUrl = "https://github.com/BlueHeisenberg/SCSKiller/releases" },
             new ExternalTool { Name = "Special K", Description = L.Get("Tools:DescriptionFrameRateLimitingAndInGamePerformance"), Category = "Gaming & Input", WingetId = "SpecialK.SpecialK" },
+            new ExternalTool { Name = "ReLimiter", Description = L.Get("Tools:DescriptionReLimiter"), Category = "Gaming & Input", DownloadUrl = "https://github.com/RankFTW/ReLimiter/releases" },
+            new ExternalTool { Name = "RHI", Description = L.Get("Tools:DescriptionRhi"), Category = "Gaming & Input", DownloadUrl = "https://github.com/RankFTW/RHI/releases/latest", ReleasesUrl = "https://github.com/RankFTW/RHI/releases" },
+            new ExternalTool { Name = "ReShade", Description = L.Get("Tools:DescriptionReShade"), Category = "Gaming & Input", WingetId = "Reshade.Setup.AddonsSupport" },
             new ExternalTool { Name = "Visual C++ Redistributable Runtimes All-in-One", Description = L.Get("Tools:DescriptionInstallLegacyAndCurrentVisualCRuntimes"), Category = "Gaming & Input", DownloadUrl = "https://www.techpowerup.com/download/visual-c-redistributable-runtime-package-all-in-one/" },
             new ExternalTool { Name = "LightCrosshair", Description = L.Get("Tools:DescriptionLightweightOpenSourceConfigurableCrosshairOverlay"), Category = "Gaming & Input", WingetId = "PrimeBuild.LightCrosshair" },
             new ExternalTool { Name = "Raw Accel", Description = L.Get("Tools:DescriptionOpenSourceMouseAccelerationDriver"), Category = "Gaming & Input", DownloadUrl = "https://github.com/RawAccelOfficial/rawaccel" },
@@ -308,10 +311,10 @@ public sealed class ShortcutService
             new ExternalTool { Name = "Upscale It", Description = L.Get("Tools:DescriptionUpscalerInjectionAndCompatibilityLayerForSupported"), Category = "Upscaling & Frame Generation", DownloadUrl = "https://github.com/NODIX-TECH/UPSCALE-IT" },
             new ExternalTool { Name = "Magpie", Description = L.Get("Tools:DescriptionMagpie"), Category = "Upscaling & Frame Generation", WingetId = "Blinue.Magpie" },
             new ExternalTool { Name = "Lossless Scaling", Description = L.Get("Tools:DescriptionLosslessScaling"), Category = "Upscaling & Frame Generation", DownloadUrl = "https://store.steampowered.com/app/993090/Lossless_Scaling/" },
+            new ExternalTool { Name = "MFG SUPER MOTION", Description = L.Get("Tools:DescriptionMfgSuperMotion"), Category = "Upscaling & Frame Generation", DownloadUrl = "https://github.com/NODIX-TECH/MFG-SUPER-MOTION/releases/latest", ReleasesUrl = "https://github.com/NODIX-TECH/MFG-SUPER-MOTION/releases" },
             new ExternalTool { Name = "RenoDX", Description = L.Get("Tools:DescriptionRenoDX"), Category = "Upscaling & Frame Generation", DownloadUrl = "https://github.com/clshortfuse/renodx" },
             new ExternalTool { Name = "DLSSTweaks", Description = L.Get("Tools:DescriptionDLSSTweaks"), Category = "Upscaling & Frame Generation", DownloadUrl = "https://github.com/emoose/DLSSTweaks" },
             new ExternalTool { Name = "dlssg-to-fsr3", Description = L.Get("Tools:DescriptionDlssgToFsr3"), Category = "Upscaling & Frame Generation", DownloadUrl = "https://github.com/Nukem9/dlssg-to-fsr3" },
-            new ExternalTool { Name = "ReShade", Description = L.Get("Tools:DescriptionReShade"), Category = "Upscaling & Frame Generation", WingetId = "Reshade.Setup" },
             new ExternalTool { Name = "Display Commander", Description = L.Get("Tools:DescriptionDisplayCommander"), Category = "Upscaling & Frame Generation", DownloadUrl = "https://github.com/pmnoxx/display-commander" },
 
             // Storage and USB
@@ -469,6 +472,10 @@ public sealed class ShortcutService
             new ExternalTool { Name = "Cover Your Tracks", Description = L.Get("Tools:DescriptionCoverYourTracks"), Category = "OSINT & Security", DownloadUrl = "https://coveryourtracks.eff.org/" },
             new ExternalTool { Name = "Privacy Guides", Description = L.Get("Tools:DescriptionPrivacyGuides"), Category = "OSINT & Security", DownloadUrl = "https://www.privacyguides.org/" },
             new ExternalTool { Name = "urlscan.io", Description = L.Get("Tools:DescriptionUrlscan"), Category = "OSINT & Security", DownloadUrl = "https://urlscan.io/" },
+            new ExternalTool { Name = "CyberChef", Description = L.Get("Tools:DescriptionCyberChef"), Category = "OSINT & Security", DownloadUrl = "https://gchq.github.io/CyberChef/" },
+            new ExternalTool { Name = "Ghidra", Description = L.Get("Tools:DescriptionGhidra"), Category = "OSINT & Security", DownloadUrl = "https://github.com/NationalSecurityAgency/ghidra/releases" },
+            new ExternalTool { Name = "TruffleHog", Description = L.Get("Tools:DescriptionTruffleHog"), Category = "OSINT & Security", DownloadUrl = "https://github.com/trufflesecurity/trufflehog/releases" },
+            new ExternalTool { Name = "Web-Check", Description = L.Get("Tools:DescriptionWebCheck"), Category = "OSINT & Security", DownloadUrl = "https://web-check.xyz/" },
             new ExternalTool { Name = "Nuclei", Description = L.Get("Tools:DescriptionNuclei"), Category = "OSINT & Security", DownloadUrl = "https://github.com/projectdiscovery/nuclei" },
             new ExternalTool { Name = "simplewall", Description = L.Get("Tools:DescriptionSimplewall"), Category = "OSINT & Security", WingetId = "Henry++.simplewall" },
             new ExternalTool { Name = "TinyWall", Description = L.Get("Tools:DescriptionTinyWall"), Category = "OSINT & Security", DownloadUrl = "https://tinywall.pados.hu/" },

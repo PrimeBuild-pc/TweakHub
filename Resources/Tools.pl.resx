@@ -1469,7 +1469,7 @@ Następnie masz {2} s na potwierdzenie, że nadal działa. Bez potwierdzenia Twe
     <value>Zastępuje DLSS Frame Generation technologią AMD FSR 3 Frame Generation w grach, które ją zawierają. Tylko gry jednoosobowe: z anti-cheatem grozi ban.</value>
   </data>
   <data name="DescriptionReShade" xml:space="preserve">
-    <value>Dodaje do gier efekty wizualne, takie jak wyostrzanie i korekcja kolorów. To wersja standardowa; RenoDX wymaga wersji z obsługą dodatków ze strony reshade.me.</value>
+    <value>Dodaje do gier efekty wizualne i dodatki, takie jak ReLimiter i RenoDX. To wersja z pełną obsługą dodatków. Tylko tryb jednoosobowy: gry z anty-cheatem mogą zablokować konto.</value>
   </data>
   <data name="DescriptionDisplayCommander" xml:space="preserve">
     <value>Ogranicznik liczby klatek i menedżer okien działający jako dodatek do ReShade. Tylko gry jednoosobowe: z anti-cheatem grozi ban.</value>
@@ -1768,4 +1768,13 @@ Następnie masz {2} s na potwierdzenie, że nadal działa. Bez potwierdzenia Twe
   <data name="DescriptionANR" xml:space="preserve"><value>Apex Neural Rendering: neuronowe skalowanie, odszumianie i generowanie klatek w grach DirectX 12 i Vulkan na NVIDIA, AMD i Intel. Tylko gry jednoosobowe: w grach z anty-cheatem grozi ban.</value></data>
   <data name="DescriptionWinRust" xml:space="preserve"><value>Zamienniki w Rust paska zadań, menedżera plików, wyszukiwania, menedżera zadań i oczyszczania dysku; sam wybierasz składniki. Może wyłączyć Eksploratora i Windows Search. Niepodpisany instalator.</value></data>
   <data name="WinRustInstallDetails" xml:space="preserve"><value>TweakHub pobiera WinRust z oficjalnych wydań na GitHubie, sprawdza SHA-256 i uruchamia instalator, w którym wybierasz, co zainstalować. Może zastąpić pasek zadań i Eksploratora oraz wyłączyć Windows Search. Plik nie jest podpisany, więc Windows może wyświetlić ostrzeżenie. Najpierw utwórz punkt przywracania.</value></data>
+  <data name="OpenFolder" xml:space="preserve"><value>Otwórz folder</value></data>
+  <data name="InstallerRunDetails" xml:space="preserve"><value>TweakHub pobiera {0} z oficjalnych wydań na GitHubie, sprawdza rozmiar i SHA-256 i uruchamia instalator. Plik może nie być podpisany, więc Windows może wyświetlić ostrzeżenie.</value></data>
+  <data name="DescriptionReLimiter" xml:space="preserve"><value>Dodatek ReShade do równego tempa klatek i limitu FPS na ekranach VRR. Testowany w 64-bitowym DirectX 12 z NVIDIA Reflex. Bez instalatora: dodaje się go do każdej gry przez RHI lub ręcznie. Tylko tryb jednoosobowy: gry z anty-cheatem mogą zablokować konto.</value></data>
+  <data name="DescriptionRhi" xml:space="preserve"><value>Instaluje i aktualizuje ReShade, mody HDR, DLSS i ograniczniki klatek w bibliotece gier, z kopią zapasową i przywracaniem. Pobiera biblioteki DLL innych firm, które antywirus może błędnie oznaczyć. Tylko tryb jednoosobowy: gry z anty-cheatem mogą zablokować konto.</value></data>
+  <data name="DescriptionMfgSuperMotion" xml:space="preserve"><value>Darmowe generowanie klatek i skalowanie oparte na przechwytywaniu obrazu dla każdej gry, do x12. Kod dostępny, użytek niekomercyjny. Zewnętrzne generowanie klatek może zwiększać opóźnienia i powodować artefakty; przed grą wieloosobową sprawdź zasady anty-cheat.</value></data>
+  <data name="DescriptionCyberChef" xml:space="preserve"><value>Koduje, deszyfruje, oblicza skróty i analizuje dane za pomocą przepisów wielokrotnego użytku. Działa w całości w przeglądarce: dane nie opuszczają komputera.</value></data>
+  <data name="DescriptionGhidra" xml:space="preserve"><value>Platforma inżynierii wstecznej od NSA z deasemblerem i dekompilatorem. Duże przenośne pobranie wymagające JDK 25.</value></data>
+  <data name="DescriptionTruffleHog" xml:space="preserve"><value>Narzędzie wiersza poleceń, które wyszukuje i weryfikuje ujawnione hasła i klucze w repozytoriach Git i plikach.</value></data>
+  <data name="DescriptionWebCheck" xml:space="preserve"><value>Analiza witryny online: DNS, SSL, nagłówki, technologie i powierzchnia ataku. Wpisany adres jest wysyłany do usługi.</value></data>
 </root>

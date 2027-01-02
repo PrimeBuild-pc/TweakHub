@@ -302,7 +302,7 @@ public partial class RepairPage : Page
         _phase = PoolPhase.Baseline;
         _samples.Clear();
         _rows.Clear();
-        Finding.Text = Evidence.Text = Previous.Text = "";
+        Finding.Text = Evidence.Text = PagedFinding.Text = Previous.Text = "";
         StartButton.IsEnabled = DeviceStartButton.IsEnabled = false;
         NextButton.Visibility = MarkButton.Visibility = StopButton.Visibility = Timeline.Visibility = Visibility.Visible;
         _clock.Restart();
@@ -382,6 +382,8 @@ public partial class RepairPage : Page
 
         var assessment = PoolDiagnostics.Assess(_samples);
         Finding.Text = FindingText(assessment.Finding);
+        var paged = PoolDiagnostics.Assess(_samples, paged: true);
+        PagedFinding.Text = paged.RetainedMiB is { } pagedChange ? L.Format($"Repair:Paged{paged.Finding}", pagedChange) : "";
         var available = _samples.Count(sample => sample.Counters is not null);
         SessionStatus.Text = L.Format("Repair:Coverage", available, _samples.Count);
         Evidence.Text = assessment.BaselineMiB is { } baseline && assessment.RetainedMiB is { } retained

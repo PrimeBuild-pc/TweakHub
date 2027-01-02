@@ -1469,7 +1469,7 @@
     <value>يستبدل DLSS Frame Generation بـ AMD FSR 3 Frame Generation في الألعاب التي تتضمنه. للعب الفردي فقط: قد تُحظر في الألعاب المحمية ضد الغش.</value>
   </data>
   <data name="DescriptionReShade" xml:space="preserve">
-    <value>يضيف إلى الألعاب مؤثرات بصرية مثل زيادة الحدة وتصحيح الألوان. هذا هو الإصدار العادي؛ أما RenoDX فيحتاج إلى الإصدار الداعم للإضافات من reshade.me.</value>
+    <value>يضيف إلى الألعاب تأثيرات بصرية وإضافات مثل ReLimiter وRenoDX. هذه هي النسخة ذات الدعم الكامل للإضافات. للعب الفردي فقط: قد تحظرك الألعاب المزودة بمكافحة الغش.</value>
   </data>
   <data name="DescriptionDisplayCommander" xml:space="preserve">
     <value>أداة لتحديد معدل الإطارات وإدارة النوافذ تعمل كإضافة لـ ReShade. للعب الفردي فقط: قد تُحظر في الألعاب المحمية ضد الغش.</value>
@@ -1768,4 +1768,13 @@
   <data name="DescriptionANR" xml:space="preserve"><value>Apex Neural Rendering: رفع دقة عصبي وإزالة تشويش وتوليد إطارات لألعاب DirectX 12 وVulkan على NVIDIA وAMD وIntel. للعب الفردي فقط: قد تحظرك الألعاب المزودة بمكافحة الغش.</value></data>
   <data name="DescriptionWinRust" xml:space="preserve"><value>بدائل بلغة Rust لشريط المهام ومدير الملفات والبحث وإدارة المهام وتنظيف القرص؛ أنت تختار المكوّنات. قد يوقف مستكشف الملفات و Windows Search. المثبّت غير موقّع.</value></data>
   <data name="WinRustInstallDetails" xml:space="preserve"><value>ينزّل TweakHub أداة WinRust من إصداراتها الرسمية على GitHub، ويتحقق من SHA-256، ثم يشغّل المثبّت حيث تختار ما تريد تثبيته. قد يستبدل شريط المهام ومستكشف الملفات ويوقف Windows Search. الملف غير موقّع، لذا قد يحذّرك Windows. أنشئ نقطة استعادة أولاً.</value></data>
+  <data name="OpenFolder" xml:space="preserve"><value>فتح المجلد</value></data>
+  <data name="InstallerRunDetails" xml:space="preserve"><value>ينزّل TweakHub ‏{0} من الإصدارات الرسمية على GitHub، ويتحقق من حجمه وبصمة SHA-256 ثم يشغّل المثبّت. قد لا يكون الملف موقّعًا رقميًا، لذا قد يحذّرك Windows.</value></data>
+  <data name="DescriptionReLimiter" xml:space="preserve"><value>إضافة لـ ReShade لتنظيم إيقاع الإطارات وتحديد FPS على شاشات VRR. اختُبرت على DirectX 12 ‏64 بت مع NVIDIA Reflex. لا يوجد مثبّت: تُضاف لكل لعبة عبر RHI أو يدويًا. للعب الفردي فقط: قد تحظرك الألعاب المزودة بمكافحة الغش.</value></data>
+  <data name="DescriptionRhi" xml:space="preserve"><value>يثبّت ويحدّث ReShade وتعديلات HDR وDLSS ومحددات الإطارات في مكتبة ألعابك، مع النسخ الاحتياطي والتراجع. ينزّل ملفات DLL من جهات خارجية قد يبلّغ عنها مضاد الفيروسات خطأً. للعب الفردي فقط: قد تحظرك الألعاب المزودة بمكافحة الغش.</value></data>
+  <data name="DescriptionMfgSuperMotion" xml:space="preserve"><value>توليد إطارات ورفع دقة مجانيان يعتمدان على التقاط الشاشة لأي لعبة، حتى x12. المصدر متاح للاطلاع، للاستخدام غير التجاري. قد يضيف التوليد الخارجي تأخيرًا وتشوهات؛ راجع قواعد مكافحة الغش قبل استخدامه في اللعب الجماعي.</value></data>
+  <data name="DescriptionCyberChef" xml:space="preserve"><value>يرمّز البيانات ويفك تشفيرها ويحسب بصماتها ويحللها بوصفات قابلة لإعادة الاستخدام. يعمل بالكامل في المتصفح: لا تغادر مدخلاتك الحاسوب.</value></data>
+  <data name="DescriptionGhidra" xml:space="preserve"><value>إطار للهندسة العكسية من وكالة NSA يضم مفككًا ومحوّلًا عكسيًا. تنزيل محمول كبير الحجم يتطلب JDK 25.</value></data>
+  <data name="DescriptionTruffleHog" xml:space="preserve"><value>أداة سطر أوامر تعثر على كلمات المرور والمفاتيح المسربة في مستودعات Git والملفات وتتحقق منها.</value></data>
+  <data name="DescriptionWebCheck" xml:space="preserve"><value>تحليل موقع ويب عبر الإنترنت: DNS وSSL والترويسات والتقنيات وسطح الهجوم. يُرسل العنوان الذي تدخله إلى الخدمة.</value></data>
 </root>

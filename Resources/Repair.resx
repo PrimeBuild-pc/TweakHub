@@ -190,4 +190,7 @@
   <data name="DeviceStep2" xml:space="preserve"><value>Step 2. Reproduce the dropout or stutter and select Mark symptom the moment it happens.</value></data>
   <data name="DeviceStep3" xml:space="preserve"><value>Step 3. Compare your mark with the rows below. Each sample shows the processor with the highest DPC and interrupt time; the capture cannot name the driver behind a spike.</value></data>
   <data name="DeviceElapsed" xml:space="preserve"><value>Elapsed {0} · stops by itself, at most {1}</value></data>
+  <data name="PagedNoGrowth" xml:space="preserve"><value>Paged pool: no sustained growth observed (change {0:+0.0;-0.0;0.0} MiB).</value></data>
+  <data name="PagedSuspectedGrowth" xml:space="preserve"><value>Paged pool: suspected growth ({0:+0.0;-0.0;0.0} MiB still held at idle). The cause remains unknown. Compare tags with PoolMon.</value></data>
+  <data name="PagedInconclusive" xml:space="preserve"><value>Paged pool: inconclusive trend (change {0:+0.0;-0.0;0.0} MiB).</value></data>
 </root>

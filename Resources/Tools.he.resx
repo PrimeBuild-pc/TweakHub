@@ -1469,7 +1469,7 @@ TweakHub מוריד את הגרסה שאינה מטליאה את Windows, בוד
     <value>מחליף את DLSS Frame Generation ב-AMD FSR 3 Frame Generation במשחקים שכוללים אותו. למשחק יחיד בלבד: במשחקים עם אנטי-צ'יט אפשר להיחסם.</value>
   </data>
   <data name="DescriptionReShade" xml:space="preserve">
-    <value>מוסיף למשחקים אפקטים חזותיים כמו חידוד ותיקון צבע. זו הגרסה הרגילה; RenoDX צריך את הגרסה עם תמיכה בתוספים מ-reshade.me.</value>
+    <value>מוסיף למשחקים אפקטים חזותיים ותוספים כמו ReLimiter ו-RenoDX. זו הגרסה עם תמיכה מלאה בתוספים. למשחק יחיד בלבד: משחקים עם אנטי-צ'יט עלולים לחסום אותך.</value>
   </data>
   <data name="DescriptionDisplayCommander" xml:space="preserve">
     <value>מגביל קצב פריימים ומנהל חלונות שפועל כתוסף ReShade. למשחק יחיד בלבד: במשחקים עם אנטי-צ'יט אפשר להיחסם.</value>
@@ -1768,4 +1768,13 @@ TweakHub מוריד את הגרסה שאינה מטליאה את Windows, בוד
   <data name="DescriptionANR" xml:space="preserve"><value>Apex Neural Rendering: הגדלת רזולוציה עצבית, ניקוי רעש ויצירת פריימים למשחקי DirectX 12 ו-Vulkan על NVIDIA, AMD ו-Intel. לשחקן יחיד בלבד: משחקים עם הגנה מפני רמאות עלולים לחסום אותך.</value></data>
   <data name="DescriptionWinRust" xml:space="preserve"><value>תחליפים ב-Rust לשורת המשימות, מנהל הקבצים, החיפוש, מנהל המשימות וניקוי הדיסק; אתם בוחרים את הרכיבים. עלול לכבות את סייר הקבצים ואת Windows Search. תוכנית ההתקנה אינה חתומה.</value></data>
   <data name="WinRustInstallDetails" xml:space="preserve"><value>TweakHub מוריד את WinRust מהגרסאות הרשמיות ב-GitHub, בודק את ה-SHA-256 ומפעיל את תוכנית ההתקנה, שבה בוחרים מה להתקין. הוא עשוי להחליף את שורת המשימות ואת סייר הקבצים ולכבות את Windows Search. הקובץ אינו חתום, ולכן Windows עשוי להזהיר. צרו קודם נקודת שחזור.</value></data>
+  <data name="OpenFolder" xml:space="preserve"><value>פתיחת תיקייה</value></data>
+  <data name="InstallerRunDetails" xml:space="preserve"><value>TweakHub מוריד את {0} מהגרסאות הרשמיות ב-GitHub, בודק את הגודל ואת ה-SHA-256 ומפעיל את תוכנית ההתקנה. ייתכן שהקובץ אינו חתום, ולכן Windows עשוי להזהיר אותך.</value></data>
+  <data name="DescriptionReLimiter" xml:space="preserve"><value>תוסף ReShade לקצב פריימים אחיד ולהגבלת FPS בצגי VRR. נבדק ב-DirectX 12 של 64 סיביות עם NVIDIA Reflex. אין תוכנית התקנה: מוסיפים לכל משחק דרך RHI או ידנית. למשחק יחיד בלבד: משחקים עם אנטי-צ'יט עלולים לחסום אותך.</value></data>
+  <data name="DescriptionRhi" xml:space="preserve"><value>מתקין ומעדכן את ReShade, מודי HDR, ‏DLSS ומגבילי פריימים בספריית המשחקים שלך, עם גיבוי ושחזור. מוריד קובצי DLL של צד שלישי שאנטי-וירוס עלול לסמן בטעות. למשחק יחיד בלבד: משחקים עם אנטי-צ'יט עלולים לחסום אותך.</value></data>
+  <data name="DescriptionMfgSuperMotion" xml:space="preserve"><value>יצירת פריימים והגדלת רזולוציה בחינם המבוססות על לכידת מסך לכל משחק, עד x12. קוד המקור זמין לצפייה, לשימוש לא מסחרי. יצירת פריימים חיצונית עלולה להוסיף השהיה ועיוותים; בדקו את כללי האנטי-צ'יט לפני שימוש במשחק מרובה משתתפים.</value></data>
+  <data name="DescriptionCyberChef" xml:space="preserve"><value>מקודד, מפענח, מחשב גיבובים ומנתח נתונים בעזרת מתכונים לשימוש חוזר. פועל כולו בדפדפן: הקלט שלכם לא יוצא מהמחשב.</value></data>
+  <data name="DescriptionGhidra" xml:space="preserve"><value>מסגרת להנדסה לאחור של ה-NSA עם מפרק ומהדר לאחור. הורדה ניידת גדולה הדורשת JDK 25.</value></data>
+  <data name="DescriptionTruffleHog" xml:space="preserve"><value>כלי שורת פקודה שמוצא ומאמת סיסמאות ומפתחות שדלפו במאגרי Git ובקבצים.</value></data>
+  <data name="DescriptionWebCheck" xml:space="preserve"><value>ניתוח מקוון של אתר: DNS, ‏SSL, כותרות, טכנולוגיות ומשטח תקיפה. הכתובת שתזינו נשלחת לשירות.</value></data>
 </root>

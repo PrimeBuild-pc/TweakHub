@@ -1469,7 +1469,7 @@ TweakHub скачивает версию, которая не изменяет W
     <value>Заменяет DLSS Frame Generation на AMD FSR 3 Frame Generation в играх, где она есть. Только для одиночных игр: с античитом возможен бан.</value>
   </data>
   <data name="DescriptionReShade" xml:space="preserve">
-    <value>Добавляет в игры визуальные эффекты, например резкость и цветокоррекцию. Это стандартная версия; для RenoDX нужна версия с поддержкой дополнений с сайта reshade.me.</value>
+    <value>Добавляет в игры визуальные эффекты и дополнения, такие как ReLimiter и RenoDX. Это версия с полной поддержкой дополнений. Только одиночные игры: игры с античитом могут заблокировать вас.</value>
   </data>
   <data name="DescriptionDisplayCommander" xml:space="preserve">
     <value>Ограничитель частоты кадров и менеджер окон, работающий как дополнение ReShade. Только для одиночных игр: с античитом возможен бан.</value>
@@ -1768,4 +1768,13 @@ TweakHub скачивает версию, которая не изменяет W
   <data name="DescriptionANR" xml:space="preserve"><value>Apex Neural Rendering: нейронный апскейлинг, шумоподавление и генерация кадров в играх DirectX 12 и Vulkan на NVIDIA, AMD и Intel. Только одиночные игры: в играх с античитом возможен бан.</value></data>
   <data name="DescriptionWinRust" xml:space="preserve"><value>Замены на Rust для панели задач, файлового менеджера, поиска, диспетчера задач и очистки диска; компоненты вы выбираете сами. Может отключить Проводник и Windows Search. Установщик не подписан.</value></data>
   <data name="WinRustInstallDetails" xml:space="preserve"><value>TweakHub скачивает WinRust из официальных релизов на GitHub, проверяет SHA-256 и запускает установщик, где вы выбираете, что устанавливать. Он может заменить панель задач и Проводник и отключить Windows Search. Файл не подписан, поэтому Windows может показать предупреждение. Сначала создайте точку восстановления.</value></data>
+  <data name="OpenFolder" xml:space="preserve"><value>Открыть папку</value></data>
+  <data name="InstallerRunDetails" xml:space="preserve"><value>TweakHub скачивает {0} из официальных релизов на GitHub, проверяет размер и SHA-256 и запускает установщик. Файл может быть без цифровой подписи, поэтому Windows может показать предупреждение.</value></data>
+  <data name="DescriptionReLimiter" xml:space="preserve"><value>Дополнение ReShade для равномерной подачи кадров и ограничения FPS на VRR-дисплеях. Проверено на 64-битном DirectX 12 с NVIDIA Reflex. Установщика нет: добавляется в каждую игру через RHI или вручную. Только одиночные игры: игры с античитом могут заблокировать вас.</value></data>
+  <data name="DescriptionRhi" xml:space="preserve"><value>Устанавливает и обновляет ReShade, HDR-моды, DLSS и ограничители кадров в вашей библиотеке игр, с резервной копией и откатом. Скачивает сторонние DLL, которые антивирус может ошибочно пометить. Только одиночные игры: игры с античитом могут заблокировать вас.</value></data>
+  <data name="DescriptionMfgSuperMotion" xml:space="preserve"><value>Бесплатная генерация кадров и масштабирование на основе захвата экрана для любой игры, до x12. Исходный код открыт для просмотра, только некоммерческое использование. Внешняя генерация кадров может добавлять задержку и артефакты; перед сетевой игрой проверьте правила античита.</value></data>
+  <data name="DescriptionCyberChef" xml:space="preserve"><value>Кодирует, расшифровывает, хеширует и анализирует данные с помощью повторно используемых рецептов. Работает целиком в браузере: введённые данные не покидают ПК.</value></data>
+  <data name="DescriptionGhidra" xml:space="preserve"><value>Платформа реверс-инжиниринга от АНБ с дизассемблером и декомпилятором. Большая портативная загрузка, требует JDK 25.</value></data>
+  <data name="DescriptionTruffleHog" xml:space="preserve"><value>Утилита командной строки, которая находит и проверяет утёкшие пароли и ключи в Git-репозиториях и файлах.</value></data>
+  <data name="DescriptionWebCheck" xml:space="preserve"><value>Онлайн-анализ сайта: DNS, SSL, заголовки, технологии и поверхность атаки. Введённый адрес отправляется сервису.</value></data>
 </root>

@@ -1469,7 +1469,7 @@ Ezután {2} másodperce van megerősíteni, hogy továbbra is működik. Megerő
     <value>A DLSS Frame Generationt AMD FSR 3 Frame Generationre cseréli az azt tartalmazó játékokban. Csak egyjátékos módban: csalásgátlóval kitiltás járhat érte.</value>
   </data>
   <data name="DescriptionReShade" xml:space="preserve">
-    <value>Vizuális effekteket, például élesítést és színkorrekciót ad a játékokhoz. Ez a normál változat; a RenoDX-hez a bővítményeket támogató változat kell a reshade.me oldalról.</value>
+    <value>Vizuális effekteket és bővítményeket, például ReLimitert és RenoDX-et ad a játékokhoz. Ez a teljes bővítménytámogatású változat. Csak egyjátékos módban: a csalásvédelmes játékok kitilthatnak.</value>
   </data>
   <data name="DescriptionDisplayCommander" xml:space="preserve">
     <value>Képkockasebesség-korlátozó és ablakkezelő, amely ReShade-bővítményként fut. Csak egyjátékos módban: csalásgátlóval kitiltás járhat érte.</value>
@@ -1768,4 +1768,13 @@ Ezután {2} másodperce van megerősíteni, hogy továbbra is működik. Megerő
   <data name="DescriptionANR" xml:space="preserve"><value>Apex Neural Rendering: neurális felskálázás, zajszűrés és képkocka-generálás DirectX 12 és Vulkan játékokhoz NVIDIA, AMD és Intel kártyákon. Csak egyjátékos módban: a csalásvédelmes játékok kitilthatják.</value></data>
   <data name="DescriptionWinRust" xml:space="preserve"><value>A tálca, a fájlkezelő, a keresés, a Feladatkezelő és a lemezkarbantartó Rust nyelvű helyettesítői; az összetevőket te választod ki. Kikapcsolhatja az Intézőt és a Windows Searchöt. Aláíratlan telepítő.</value></data>
   <data name="WinRustInstallDetails" xml:space="preserve"><value>A TweakHub a hivatalos GitHub-kiadásokból tölti le a WinRustot, ellenőrzi az SHA-256 értékét, és elindítja a telepítőt, ahol kiválaszthatod, mit telepítesz. Lecserélheti a tálcát és az Intézőt, és kikapcsolhatja a Windows Searchöt. A fájl nincs aláírva, ezért a Windows figyelmeztethet. Előbb hozz létre visszaállítási pontot.</value></data>
+  <data name="OpenFolder" xml:space="preserve"><value>Mappa megnyitása</value></data>
+  <data name="InstallerRunDetails" xml:space="preserve"><value>A TweakHub a hivatalos GitHub-kiadásokból tölti le a következőt: {0}, ellenőrzi a méretét és az SHA-256 értékét, majd elindítja a telepítőt. Előfordulhat, hogy a fájl nincs aláírva, ezért a Windows figyelmeztethet.</value></data>
+  <data name="DescriptionReLimiter" xml:space="preserve"><value>ReShade-bővítmény a képkockák ütemezéséhez és az FPS korlátozásához VRR-kijelzőkön. 64 bites DirectX 12 és NVIDIA Reflex mellett tesztelve. Nincs telepítő: játékonként kell hozzáadni az RHI-vel vagy kézzel. Csak egyjátékos módban: a csalásvédelmes játékok kitilthatnak.</value></data>
+  <data name="DescriptionRhi" xml:space="preserve"><value>Telepíti és frissíti a ReShade-et, a HDR-modokat, a DLSS-t és a képkockakorlátozókat a játékkönyvtárában, biztonsági mentéssel és visszaállítással. Harmadik féltől származó DLL-eket tölt le, amelyeket a víruskereső tévesen jelezhet. Csak egyjátékos módban: a csalásvédelmes játékok kitilthatnak.</value></data>
+  <data name="DescriptionMfgSuperMotion" xml:space="preserve"><value>Ingyenes, képernyőrögzítésen alapuló képkocka-generálás és felskálázás bármely játékhoz, akár x12-ig. Megtekinthető forráskód, nem kereskedelmi használatra. A külső képkocka-generálás késleltetést és képhibákat okozhat; többjátékos mód előtt ellenőrizze a csalásvédelem szabályait.</value></data>
+  <data name="DescriptionCyberChef" xml:space="preserve"><value>Adatokat kódol, visszafejt, kivonatol és elemez újrahasznosítható receptekkel. Teljesen a böngészőben fut: a megadott adatok nem hagyják el a gépet.</value></data>
+  <data name="DescriptionGhidra" xml:space="preserve"><value>Az NSA visszafejtő keretrendszere disassemblerrel és dekompilátorral. Nagy hordozható letöltés, JDK 25 szükséges.</value></data>
+  <data name="DescriptionTruffleHog" xml:space="preserve"><value>Parancssori eszköz, amely kiszivárgott jelszavakat és kulcsokat keres és ellenőriz Git-tárolókban és fájlokban.</value></data>
+  <data name="DescriptionWebCheck" xml:space="preserve"><value>Weboldal online elemzése: DNS, SSL, fejlécek, technológiák és támadási felület. A megadott cím elküldésre kerül a szolgáltatásnak.</value></data>
 </root>

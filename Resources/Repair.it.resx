@@ -190,4 +190,7 @@
   <data name="DeviceStep2" xml:space="preserve"><value>Passo 2. Riproduci la disconnessione o lo scatto e premi Segna sintomo nel momento in cui succede.</value></data>
   <data name="DeviceStep3" xml:space="preserve"><value>Passo 3. Confronta il tuo segno con le righe sotto. Ogni campione mostra il processore con più tempo DPC e interrupt; la cattura non può indicare il driver di un picco.</value></data>
   <data name="DeviceElapsed" xml:space="preserve"><value>Trascorsi {0} · si ferma da sola, al massimo {1}</value></data>
+  <data name="PagedNoGrowth" xml:space="preserve"><value>Pool di paging: nessuna crescita persistente osservata (variazione {0:+0.0;-0.0;0.0} MiB).</value></data>
+  <data name="PagedSuspectedGrowth" xml:space="preserve"><value>Pool di paging: crescita sospetta ({0:+0.0;-0.0;0.0} MiB ancora occupati a riposo). La causa resta sconosciuta. Confronta i tag con PoolMon.</value></data>
+  <data name="PagedInconclusive" xml:space="preserve"><value>Pool di paging: andamento non conclusivo (variazione {0:+0.0;-0.0;0.0} MiB).</value></data>
 </root>

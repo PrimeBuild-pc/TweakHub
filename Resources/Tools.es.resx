@@ -1469,7 +1469,7 @@ Después tendrás {2} segundos para confirmar que sigue funcionando. Sin confirm
     <value>Sustituye DLSS Frame Generation por AMD FSR 3 Frame Generation en los juegos que lo incluyen. Solo para un jugador: con anti-trampas puedes ser expulsado.</value>
   </data>
   <data name="DescriptionReShade" xml:space="preserve">
-    <value>Añade a los juegos efectos visuales como nitidez y corrección de color. Esta es la versión estándar; RenoDX necesita la compatible con complementos, de reshade.me.</value>
+    <value>Añade efectos visuales y complementos como ReLimiter y RenoDX a los juegos. Esta es la versión con soporte completo de complementos. Solo un jugador: los juegos con antitrampas pueden expulsarte.</value>
   </data>
   <data name="DescriptionDisplayCommander" xml:space="preserve">
     <value>Limitador de fotogramas y administrador de ventanas que funciona como complemento de ReShade. Solo para un jugador: con anti-trampas puedes ser expulsado.</value>
@@ -1768,4 +1768,13 @@ Después tendrás {2} segundos para confirmar que sigue funcionando. Sin confirm
   <data name="DescriptionANR" xml:space="preserve"><value>Apex Neural Rendering: escalado neuronal, reducción de ruido y generación de fotogramas para juegos DirectX 12 y Vulkan, en NVIDIA, AMD e Intel. Solo un jugador: los juegos con antitrampas pueden expulsarte.</value></data>
   <data name="DescriptionWinRust" xml:space="preserve"><value>Sustitutos en Rust de la barra de tareas, el explorador de archivos, la búsqueda, el administrador de tareas y el liberador de espacio; tú eliges los componentes. Puede desactivar el Explorador y Windows Search. Instalador sin firmar.</value></data>
   <data name="WinRustInstallDetails" xml:space="preserve"><value>TweakHub descarga WinRust de sus releases oficiales en GitHub, comprueba su SHA-256 e inicia el instalador, donde eliges qué instalar. Puede sustituir la barra de tareas y el Explorador y desactivar Windows Search. El archivo no está firmado, así que Windows puede avisarte. Crea antes un punto de restauración.</value></data>
+  <data name="OpenFolder" xml:space="preserve"><value>Abrir carpeta</value></data>
+  <data name="InstallerRunDetails" xml:space="preserve"><value>TweakHub descarga {0} de sus versiones oficiales en GitHub, comprueba el tamaño y el SHA-256 e inicia el instalador. Puede que el archivo no esté firmado, así que Windows podría avisarte.</value></data>
+  <data name="DescriptionReLimiter" xml:space="preserve"><value>Complemento de ReShade para el ritmo de fotogramas y la limitación de FPS en pantallas VRR. Probado en DirectX 12 de 64 bits con NVIDIA Reflex. Sin instalador: se añade juego por juego con RHI o a mano. Solo un jugador: los juegos con antitrampas pueden expulsarte.</value></data>
+  <data name="DescriptionRhi" xml:space="preserve"><value>Instala y actualiza ReShade, mods HDR, DLSS y limitadores de fotogramas en tu biblioteca de juegos, con copia de seguridad y restauración. Descarga DLL de terceros que el antivirus puede marcar por error. Solo un jugador: los juegos con antitrampas pueden expulsarte.</value></data>
+  <data name="DescriptionMfgSuperMotion" xml:space="preserve"><value>Generación de fotogramas y reescalado gratuitos basados en captura para cualquier juego, hasta x12. Código visible, uso no comercial. La generación externa puede añadir latencia y artefactos; revisa las reglas antitrampas antes de usarla en multijugador.</value></data>
+  <data name="DescriptionCyberChef" xml:space="preserve"><value>Codifica, descifra, calcula hashes y analiza datos con recetas reutilizables. Funciona por completo en el navegador: lo que introduces no sale del PC.</value></data>
+  <data name="DescriptionGhidra" xml:space="preserve"><value>Entorno de ingeniería inversa de la NSA con desensamblador y descompilador. Descarga portátil grande que requiere JDK 25.</value></data>
+  <data name="DescriptionTruffleHog" xml:space="preserve"><value>Herramienta de línea de comandos que encuentra y verifica contraseñas y claves filtradas en repositorios Git y archivos.</value></data>
+  <data name="DescriptionWebCheck" xml:space="preserve"><value>Análisis en línea de un sitio web: DNS, SSL, cabeceras, tecnologías y superficie de ataque. La dirección que escribas se envía al servicio.</value></data>
 </root>

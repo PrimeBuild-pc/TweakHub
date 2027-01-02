@@ -1469,7 +1469,7 @@ TweakHub는 Windows를 패치하지 않는 버전을 다운로드하고 SHA-256�
     <value>DLSS Frame Generation이 포함된 게임에서 이를 AMD FSR 3 Frame Generation으로 대체합니다. 싱글 플레이 전용: 안티치트 게임에서는 차단될 수 있습니다.</value>
   </data>
   <data name="DescriptionReShade" xml:space="preserve">
-    <value>게임에 선명도 향상, 색 보정 같은 시각 효과를 추가합니다. 이 버전은 표준 버전이며, RenoDX에는 reshade.me에서 제공하는 애드온 지원 버전이 필요합니다.</value>
+    <value>게임에 시각 효과와 ReLimiter, RenoDX 같은 애드온을 추가합니다. 애드온을 완전히 지원하는 버전입니다. 싱글 플레이 전용: 안티치트 게임에서 차단될 수 있습니다.</value>
   </data>
   <data name="DescriptionDisplayCommander" xml:space="preserve">
     <value>ReShade 애드온으로 실행되는 프레임 속도 제한 및 창 관리 도구입니다. 싱글 플레이 전용: 안티치트 게임에서는 차단될 수 있습니다.</value>
@@ -1768,4 +1768,13 @@ TweakHub는 Windows를 패치하지 않는 버전을 다운로드하고 SHA-256�
   <data name="DescriptionANR" xml:space="preserve"><value>Apex Neural Rendering: DirectX 12 및 Vulkan 게임용 신경망 업스케일링, 노이즈 제거, 프레임 생성. NVIDIA, AMD, Intel 지원. 싱글 플레이 전용: 안티치트 게임에서는 정지될 수 있습니다.</value></data>
   <data name="DescriptionWinRust" xml:space="preserve"><value>작업 표시줄, 파일 관리자, 검색, 작업 관리자, 디스크 정리를 대체하는 Rust 앱이며 구성 요소는 직접 선택합니다. 탐색기와 Windows Search를 끌 수 있습니다. 서명되지 않은 설치 프로그램입니다.</value></data>
   <data name="WinRustInstallDetails" xml:space="preserve"><value>TweakHub가 공식 GitHub 릴리스에서 WinRust를 내려받아 SHA-256을 확인한 뒤 설치 프로그램을 실행하며, 설치할 항목은 거기서 선택합니다. 작업 표시줄과 탐색기를 대체하고 Windows Search를 끌 수 있습니다. 파일이 서명되지 않아 Windows가 경고할 수 있습니다. 먼저 복원 지점을 만드세요.</value></data>
+  <data name="OpenFolder" xml:space="preserve"><value>폴더 열기</value></data>
+  <data name="InstallerRunDetails" xml:space="preserve"><value>TweakHub가 공식 GitHub 릴리스에서 {0}을(를) 다운로드하고 크기와 SHA-256을 확인한 뒤 설치 프로그램을 실행합니다. 파일에 서명이 없을 수 있어 Windows에서 경고할 수 있습니다.</value></data>
+  <data name="DescriptionReLimiter" xml:space="preserve"><value>VRR 디스플레이에서 프레임 페이싱과 FPS 제한을 수행하는 ReShade 애드온입니다. NVIDIA Reflex를 사용하는 64비트 DirectX 12에서 테스트되었습니다. 설치 프로그램은 없으며 RHI나 수동으로 게임마다 추가합니다. 싱글 플레이 전용: 안티치트 게임에서 차단될 수 있습니다.</value></data>
+  <data name="DescriptionRhi" xml:space="preserve"><value>게임 라이브러리 전체에 ReShade, HDR 모드, DLSS, 프레임 제한기를 설치하고 업데이트하며 백업과 롤백을 지원합니다. 백신이 오탐할 수 있는 타사 DLL을 다운로드합니다. 싱글 플레이 전용: 안티치트 게임에서 차단될 수 있습니다.</value></data>
+  <data name="DescriptionMfgSuperMotion" xml:space="preserve"><value>화면 캡처 기반의 무료 프레임 생성 및 업스케일링. 모든 게임에서 최대 x12. 소스 공개, 비상업용. 외부 프레임 생성은 지연과 화면 깨짐을 늘릴 수 있으니 멀티플레이 전에 안티치트 규정을 확인하세요.</value></data>
+  <data name="DescriptionCyberChef" xml:space="preserve"><value>재사용 가능한 레시피로 데이터를 인코딩, 복호화, 해시, 분석합니다. 브라우저에서만 실행되며 입력 내용은 PC를 벗어나지 않습니다.</value></data>
+  <data name="DescriptionGhidra" xml:space="preserve"><value>NSA의 리버스 엔지니어링 프레임워크로 디스어셈블러와 디컴파일러를 제공합니다. 용량이 큰 포터블 다운로드이며 JDK 25가 필요합니다.</value></data>
+  <data name="DescriptionTruffleHog" xml:space="preserve"><value>Git 저장소와 파일에서 유출된 암호와 키를 찾아 검증하는 명령줄 도구입니다.</value></data>
+  <data name="DescriptionWebCheck" xml:space="preserve"><value>웹사이트 온라인 분석: DNS, SSL, 헤더, 기술 스택, 공격 표면. 입력한 주소는 서비스로 전송됩니다.</value></data>
 </root>

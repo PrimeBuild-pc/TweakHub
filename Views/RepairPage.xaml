@@ -191,6 +191,7 @@
                             <TextBlock x:Name="SessionStatus" Style="{StaticResource OptionalTextStyle}" FontWeight="SemiBold"/>
                             <TextBlock x:Name="Finding" Style="{StaticResource OptionalTextStyle}" FontWeight="SemiBold" AutomationProperties.LiveSetting="Polite"/>
                             <TextBlock x:Name="Evidence" Style="{StaticResource OptionalTextStyle}"/>
+                            <TextBlock x:Name="PagedFinding" Style="{StaticResource OptionalTextStyle}"/>
                             <TextBlock x:Name="Previous" Style="{StaticResource OptionalTextStyle}"/>
 
                             <DataGrid x:Name="Timeline" Visibility="Collapsed" Style="{StaticResource TriageGridStyle}" MinHeight="130" MaxHeight="290"
