@@ -11,9 +11,12 @@ public partial class OptionalServicesView : UserControl
     public OptionalServicesView()
     {
         InitializeComponent();
-        // Loaded fires on every tab switch: scan once (again only after a failed scan); Refresh reads fresh data.
-        Loaded += async (_, _) => { if (ServicesList.ItemsSource is null) await RefreshAsync(); };
+        // Loaded fires on every tab switch: scan once (again after a failed scan, or when the Windows Search tweak
+        // was applied or restored elsewhere); Refresh reads fresh data.
+        Loaded += async (_, _) => { if (ServicesList.ItemsSource is null || _searchSaved != OptionalServicesService.SearchSaved) await RefreshAsync(); };
     }
+
+    private bool _searchSaved;
 
     private async void Refresh_Click(object sender, RoutedEventArgs e) => await RefreshAsync();
 
@@ -21,6 +24,7 @@ public partial class OptionalServicesView : UserControl
     {
         ContentPanel.IsEnabled = false;
         StatusText.Text = L.Get("Devices:Scanning");
+        _searchSaved = OptionalServicesService.SearchSaved;
         try
         {
             ServicesList.ItemsSource = await OptionalServicesService.Instance.ScanAsync();
@@ -41,11 +45,11 @@ public partial class OptionalServicesView : UserControl
             // The list may be old: decide on what the service has now.
             service = (await OptionalServicesService.Instance.ScanAsync()).Single(item => item.Name == service.Name);
             if (service.Start == mode) return;
+            if (service.Name == OptionalServicesService.Search) { await ChangeSearchAsync(service, mode); return; }
             var undo = OptionalServicesService.UndoOf(service, mode, service.Managed, service.CanChange);
-            if (!undo.Exact && !await AppDialog.ConfirmAsync(Window.GetWindow(this), L.Get("Maintenance:ServicesTitle"),
+            if ((!undo.Exact || (mode == 4 && OptionalServicesService.DisableOnly(service.Name))) && !await ConfirmAsync(
                     L.Format("Maintenance:ServiceConfirm", service.Name, service.Explanation,
-                        mode is null ? L.Get("Devices:RestoreOriginal") : L.Get(mode == 3 ? "Maintenance:Manual" : "Maintenance:Disabled")),
-                    L.Get("Tweaks:Apply"), L.Get("UI:Cancel"))) return;
+                        mode is null ? L.Get("Devices:RestoreOriginal") : L.Get(mode == 3 ? "Maintenance:Manual" : "Maintenance:Disabled")))) return;
             if (await SetModeAsync(service, mode) && undo.Exact)
                 Undo.Show(await DescribeAsync(service.Name), async () =>
                 {
@@ -59,6 +63,32 @@ public partial class OptionalServicesView : UserControl
             await AppDialog.ShowErrorAsync(Window.GetWindow(this), L.Get("Devices:ApplyFailedTitle"), ex.Message);
         }
         finally { await RefreshAsync(); }
+    }
+
+    private Task<bool> ConfirmAsync(string message) => AppDialog.ConfirmAsync(Window.GetWindow(this),
+        L.Get("Maintenance:ServicesTitle"), message, L.Get("Tweaks:Apply"), L.Get("UI:Cancel"));
+
+    // The same change as the Windows Search tweak, through the tweak: one backup, and both screens agree.
+    private async Task ChangeSearchAsync(OptionalService service, int? mode)
+    {
+        var disable = mode is not null;
+        if (disable ? mode != 4 || !service.CanChange : !service.Managed) return;
+        if (disable && !await ConfirmAsync(L.Format("Maintenance:ServiceConfirmSearch", service.Explanation))) return;
+        if (await ApplySearchAsync(disable) && disable)
+            Undo.Show(await DescribeAsync(service.Name), async () =>
+            {
+                ContentPanel.IsEnabled = false;
+                try { if (await ApplySearchAsync(false)) Undo.Show(await DescribeAsync(service.Name), undo: null); }
+                finally { await RefreshAsync(); }
+            });
+    }
+
+    private async Task<bool> ApplySearchAsync(bool disable)
+    {
+        var tweak = TweakService.Instance.TweakCategories.SelectMany(category => category.Tweaks).Single(item => item.Id == "disable_windows_search");
+        var error = await TweakService.Instance.ApplyTweakWithDetailsAsync(tweak, disable);
+        if (error is not null) await AppDialog.ShowErrorAsync(Window.GetWindow(this), L.Get("Devices:ApplyFailedTitle"), error);
+        return error is null;
     }
 
     private async Task<bool> SetModeAsync(OptionalService service, int? mode)

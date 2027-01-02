@@ -93,7 +93,7 @@ public partial class PlaybookDialog : Window
             PlaybookStepType.SecurityFix => SecurityService.FixableIds.Select(id => new AddChoice(L.Get($"Security:Check{id}"), id, string.Empty)).ToList(),
             PlaybookStepType.WindowsUpdate => PlaybookService.WindowsUpdatePresets
                 .Select(preset => new AddChoice(L.Get($"Tweaks:WindowsUpdatePreset{preset}"), preset, string.Empty)).ToList(),
-            PlaybookStepType.Service => OptionalServicesService.Names.Where(OptionalServicesService.CanManage)
+            PlaybookStepType.Service => OptionalServicesService.Names.Where(OptionalServicesService.InPlaybooks)
                 .SelectMany(name => new[] { ("3", "Maintenance:Manual"), ("4", "Maintenance:Disabled") }
                     .Select(mode => new AddChoice($"{name} — {L.Get(mode.Item2)}", name, string.Empty, mode.Item1, name))).ToList(),
             PlaybookStepType.Dns => PrivacyService.DnsPresets.Select(preset => PlaybookService.DnsStep(preset.Servers))

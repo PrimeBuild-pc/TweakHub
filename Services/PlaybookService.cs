@@ -393,7 +393,7 @@ public sealed class PlaybookService
                 if (!WindowsUpdatePresets.Contains(step.ReferenceId, StringComparer.Ordinal)) throw Invalid();
                 break;
             case PlaybookStepType.Service:
-                if (!OptionalServicesService.CanManage(step.ReferenceId) || step.Data is not ("3" or "4")) throw Invalid();
+                if (!OptionalServicesService.InPlaybooks(step.ReferenceId) || step.Data is not ("3" or "4")) throw Invalid();
                 break;
             case PlaybookStepType.Dns:
                 if (step.Data.Length > 400 || !PrivacyService.TryParseServers(step.Data, out _, max: 8)) throw Invalid();
@@ -508,7 +508,7 @@ public sealed class PlaybookService
 
         await Try(async () => steps.AddRange(TweakCheckSteps((await TweakCheckService.Instance.ScanAsync(elevated: false)).Where(check => check.CanUndo))));
         await Try(async () => steps.AddRange((await OptionalServicesService.Instance.ScanAsync())
-            .Where(service => service.Managed && service.CanChange && service.Start is 3 or 4)
+            .Where(service => OptionalServicesService.InPlaybooks(service.Name) && service.Managed && service.CanChange && service.Start is 3 or 4)
             .Select(service => new PlaybookStep
             {
                 Type = PlaybookStepType.Service, ReferenceId = service.Name, Name = service.Name,

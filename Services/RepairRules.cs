@@ -19,6 +19,8 @@ internal sealed record RepairFacts
     public DriveSpace? SystemDrive { get; init; }
     public NetworkState? Network { get; init; }
     public string[]? DisabledServices { get; init; }
+    /// <summary>Of those, the ones the user turned off in Security > Services: not a fault, and not to be undone.</summary>
+    public string[] ChosenServices { get; init; } = [];
     public NetworkServiceState[]? NetworkServices { get; init; }
     public int? Dumps { get; init; }
 }
@@ -29,7 +31,10 @@ internal sealed record NetworkState(bool Connected, bool? GatewayReplies, bool? 
 
 /// <summary>Key names the explanation in Repair.resx (Find_Key); Evidence holds raw names and codes only.</summary>
 internal sealed record RepairFinding(RepairCheck Check, FindingState State, string Key, object[] Args,
-    string[] Evidence, int Count = 0, DateTimeOffset? Last = null);
+    string[] Evidence, int Count = 0, DateTimeOffset? Last = null)
+{
+    public string[] Chosen { get; init; } = [];
+}
 
 internal enum RepairActionKind { Advice, Section, Recording, Restart, Script }
 internal enum RepairUndo { NothingChanges, Partly, No, Saved }
@@ -108,7 +113,7 @@ internal static class RepairRules
             _ => Fine(check, "NetworkAdapters")
         },
         RepairCheck.UpdateHistory => Events(check, facts.Updates, "EventUpdate", FindingState.Suspected, []),
-        RepairCheck.Services => Services(symptom, facts.DisabledServices),
+        RepairCheck.Services => Services(symptom, facts.DisabledServices, facts.ChosenServices),
         _ => NotChecked(check)
     };
 
@@ -197,7 +202,7 @@ internal static class RepairRules
         return new(check, FindingState.NoIssue, "NoFreeSpace", args, []);
     }
 
-    private static RepairFinding Services(RepairSymptom symptom, string[]? disabled)
+    private static RepairFinding Services(RepairSymptom symptom, string[]? disabled, string[] chosenByUser)
     {
         const RepairCheck check = RepairCheck.Services;
         if (disabled is null) return NotChecked(check);
@@ -208,9 +213,13 @@ internal static class RepairRules
             _ => [.. UpdateServices, .. FeatureServices]
         };
         var found = disabled.Intersect(relevant, StringComparer.OrdinalIgnoreCase).ToArray();
-        return found.Length == 0
-            ? Fine(check, "Services")
-            : new(check, FindingState.Confirmed, "Services", [string.Join(", ", found)], found, found.Length);
+        if (found.Length == 0) return Fine(check, "Services");
+        var chosen = found.Intersect(chosenByUser, StringComparer.OrdinalIgnoreCase).ToArray();
+        var faults = found.Except(chosen).ToArray();
+        // Chosen on purpose still explains a printing problem, so that symptom gets it as its cause.
+        var (state, key, named) = faults.Length > 0 ? (FindingState.Confirmed, "Services", faults)
+            : (symptom == RepairSymptom.Features ? FindingState.Confirmed : FindingState.NoIssue, "ServicesByChoice", chosen);
+        return new(check, state, key, [string.Join(", ", named)], named, named.Length) { Chosen = chosen };
     }
 
     private const string CannotUnlock = " · TweakHub cannot unlock it: ";
@@ -268,7 +277,9 @@ internal static class RepairRules
 
         if (Is(RepairSymptom.Features))
         {
-            Script("print-spooler-repair", findings.Any(finding => finding.Check == RepairCheck.Services && finding.Evidence.Contains("Spooler")));
+            // The script sets the spooler to automatic: never offered against the user's own choice.
+            if (!findings.Any(finding => finding.Chosen.Contains("Spooler")))
+                Script("print-spooler-repair", findings.Any(finding => finding.Check == RepairCheck.Services && finding.Evidence.Contains("Spooler")));
             Script("onedrive-repair", false);
             Script("gaming-services-repair", findings.Any(finding => finding.Check == RepairCheck.Services && finding.Evidence.Contains("GamingServices")));
         }

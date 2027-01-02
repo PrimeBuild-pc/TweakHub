@@ -28,7 +28,7 @@
                                     <Run Text="{Binding ModeText, Mode=OneWay}"/><Run Text=" · "/><Run Text="{Binding Status, Mode=OneWay}"/>
                                 </TextBlock>
                                 <WrapPanel Margin="0,10,0,0">
-                                    <Button Content="{loc:Loc Maintenance:Manual}" Tag="3" Click="Change_Click" IsEnabled="{Binding CanChange}"
+                                    <Button Content="{loc:Loc Maintenance:Manual}" Tag="3" Click="Change_Click" IsEnabled="{Binding CanSetManual}"
                                             Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,6"/>
                                     <Button Content="{loc:Loc Maintenance:Disabled}" Tag="4" Click="Change_Click" IsEnabled="{Binding CanChange}"
                                             Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,6"/>

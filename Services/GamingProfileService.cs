@@ -14,6 +14,8 @@ public sealed record GamingCatalogItem(string Id, GamingItemKind Kind, string Id
 {
     /// <summary>The one trigger list, as Windows writes it, accepted for this task besides the usual schedules.</summary>
     public string? ExactTriggers { get; init; }
+    /// <summary>The account a machine task runs as.</summary>
+    public string TaskAccount { get; init; } = "S-1-5-18";
 }
 
 /// <summary>Preset null means eligible; otherwise the outcome it already has and the GamingReason key explaining it.</summary>
@@ -51,6 +53,10 @@ public sealed class GamingProfileService
         new("Discord", GamingItemKind.Login, "Discord", "Update.exe", "Discord", true, false),
         new("Steam", GamingItemKind.Login, "Steam", "steam.exe", "Valve", true, false),
         new("EpicGamesLauncher", GamingItemKind.Login, "EpicGamesLauncher", "EpicGamesLauncher.exe", "Epic Games", true, false),
+        // Teams classic and the Maps update task: identities as listed by TBOK (see issue #206).
+        new("TeamsClassic", GamingItemKind.Login, "com.squirrel.Teams.Teams", "Update.exe", "Microsoft", true, false),
+        new("MapsUpdate", GamingItemKind.Task, SystemTriageService.MapsUpdateTask, "mapsupdatetask.dll", "Microsoft", false, false)
+            { TaskAccount = "S-1-5-20" },
         new("EdgeAutoLaunch", GamingItemKind.Login, "MicrosoftEdgeAutoLaunch_", "msedge.exe", "Microsoft", true, false, true),
         new("CeipConsolidator", GamingItemKind.Task, @"\Microsoft\Windows\Customer Experience Improvement Program\Consolidator", "wsqmcons.exe", "Microsoft", false, false),
         new("FeedbackDmClient", GamingItemKind.Task, @"\Microsoft\Windows\Feedback\Siuf\DmClient", "dmclient.exe", "Microsoft", false, false)
@@ -147,7 +153,7 @@ public sealed class GamingProfileService
         return entry.CanToggle ? Plan(null) : Plan(GamingOutcome.Skipped, "Unknown");
     }
 
-    private static string TaskSid(GamingCatalogItem item, string userSid) => item.UserScope ? userSid : "S-1-5-18";
+    private static string TaskSid(GamingCatalogItem item, string userSid) => item.UserScope ? userSid : item.TaskAccount;
 
     private static bool Matches(GamingCatalogItem item, StartupEntry entry) => item.Kind == GamingItemKind.Login
         ? entry.Kind == "Run" && entry.Location == RunKey && entry.ApprovedKey.Length > 0 && NameMatches(item, entry.Name)
@@ -227,7 +233,8 @@ public sealed class GamingProfileService
         $actions = $task.Definition.Actions
         if ($actions.Count -eq 1) {
             $action = $actions.Item(1)
-            $match = $action.Type -eq 0 -and ('"{0}" {1}' -f $action.Path, $action.Arguments).Trim() -ceq {{Q(change.Command ?? "")}} -and
+            $command = if ($action.Type -eq 0) { ('"{0}" {1}' -f $action.Path, $action.Arguments).Trim() } elseif ($action.Type -eq 5) { [string]$action.ClassId }
+            $match = $command -ceq {{Q(change.Command ?? "")}} -and
                 $identity.Sid -eq {{Q(TaskSid(catalog, _userSid))}}
             {{(string.IsNullOrEmpty(change.TaskDefinition) ? "" : $"$match = $match -and ($identity.Definition -ceq {Q(change.TaskDefinition)})")}}
         }

@@ -243,6 +243,9 @@ public sealed class SystemTriageService
 
         """;
 
+    /// <summary>The one COM-handler task the gaming catalog knows; other COM tasks get no identity.</summary>
+    internal const string MapsUpdateTask = @"\Microsoft\Windows\Maps\MapsUpdateTask";
+
     internal const string TaskIdentityFunction = """
         function ReadTaskIdentity($task) {
             $principal = [string]$task.Definition.Principal.UserId
@@ -322,7 +325,7 @@ public sealed class SystemTriageService
                 # Windows' own tasks name a text resource instead of an author.
                 $author = [string]$definition.RegistrationInfo.Author; if ($author.StartsWith('$(@')) { $author = '' }
                 $user = if ($definition.Principal.UserId) { [string]$definition.Principal.UserId } else { [string]$definition.Principal.GroupId }
-                $identity = try { if ($actions.Count -eq 1 -and $action.Type -eq 0) { ReadTaskIdentity $task } } catch { }
+                $identity = try { if ($actions.Count -eq 1 -and ($action.Type -eq 0 -or $action.Type -eq 5 -and $location + $task.Name -eq '\Microsoft\Windows\Maps\MapsUpdateTask')) { ReadTaskIdentity $task } } catch { }
                 [pscustomobject]@{ Kind = 'Task'; Name = [string]$task.Name; Command = $command; Image = $image; Location = $location
                     Enabled = [bool]$task.Enabled; Triggers = @(foreach ($trigger in $definition.Triggers) { [int]$trigger.Type }); User = $user
                     Author = $author; System = IsSystem ([string]$definition.Principal.UserId); Highest = $definition.Principal.RunLevel -eq 1

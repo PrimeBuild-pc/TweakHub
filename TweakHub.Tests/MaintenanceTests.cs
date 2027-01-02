@@ -215,6 +215,27 @@ public class MaintenanceTests
     }
 
     [Test]
+    public async Task SpoolerAndSearchCanOnlyBeDisabledAndStayOutOfPlaybooks()
+    {
+        var spooler = new OptionalService("Spooler", 2, 0, "Running", true);
+        var service = new OptionalServicesService(_directory,
+            () => Task.FromResult<IReadOnlyList<OptionalService>>([spooler]),
+            _ => throw new AssertionException("Manual would let Windows start it again"), _ => false);
+        Assert.That(await service.SetModeAsync(spooler, 3), Is.False);
+        Assert.Multiple(() =>
+        {
+            foreach (var name in new[] { "Spooler", OptionalServicesService.Search })
+            {
+                Assert.That(OptionalServicesService.Names, Does.Contain(name));
+                Assert.That(OptionalServicesService.InPlaybooks(name), Is.False);
+            }
+            Assert.That(OptionalServicesService.BuildScript("Spooler", 4, null), Does.Contain("start= disabled").And.Not.Contain("Stop-Service"));
+            // Windows Search belongs to the existing tweak: this page never writes it itself.
+            Assert.Throws<ArgumentException>(() => OptionalServicesService.BuildScript(OptionalServicesService.Search, 4, null));
+        });
+    }
+
+    [Test]
     public async Task OptionalServicesRestoreDelayedStartupWithoutTouchingTheRunningState()
     {
         var original = new OptionalService("RetailDemo", 2, 1, "Running", true);

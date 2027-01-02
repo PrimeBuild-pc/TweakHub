@@ -7,8 +7,9 @@ namespace TweakHub.Services;
 
 public sealed record OptionalService(string Name, int Start, int? Delayed, string Status, bool Exists)
 {
-    [JsonIgnore] public bool Managed => OptionalServicesService.Instance.HasBackup(Name);
-    [JsonIgnore] public bool CanChange => Exists && OptionalServicesService.CanManage(Name) && !OptionalServicesService.LegacyManaged(Name);
+    [JsonIgnore] public bool Managed => Name == OptionalServicesService.Search ? OptionalServicesService.SearchSaved : OptionalServicesService.Instance.HasBackup(Name);
+    [JsonIgnore] public bool CanChange => Exists && (Name == OptionalServicesService.Search || OptionalServicesService.CanManage(Name)) && !OptionalServicesService.LegacyManaged(Name);
+    [JsonIgnore] public bool CanSetManual => CanChange && !OptionalServicesService.DisableOnly(Name);
     [JsonIgnore] public string Explanation => L.Get($"Maintenance:Service{Name}")
         + (OptionalServicesService.LegacyManaged(Name) ? "\n" + L.Get("Maintenance:ServiceManagedElsewhere") : string.Empty);
     [JsonIgnore] public string ModeText => !Exists ? L.Get("Maintenance:Missing") : L.Get(Start switch
@@ -22,7 +23,7 @@ public sealed record OptionalService(string Name, int Start, int? Delayed, strin
 public sealed class OptionalServicesService
 {
     public static OptionalServicesService Instance { get; } = new(AppDataPath.UndoPath);
-    internal static readonly string[] Names = ["SysMain", "MapsBroker", "RetailDemo", "DiagTrack", "dmwappushservice", "WbioSrvc", "WerSvc", "PcaSvc"];
+    internal static readonly string[] Names = ["SysMain", "MapsBroker", "RetailDemo", "DiagTrack", "dmwappushservice", "WbioSrvc", "WerSvc", "PcaSvc", "Spooler", Search];
     private readonly string _path;
     private readonly Func<Task<IReadOnlyList<OptionalService>>> _scan;
     private readonly Func<string, Task<PowerShellResult>> _run;
@@ -52,13 +53,20 @@ public sealed class OptionalServicesService
         if (backups.Remove(name)) JsonStore.Save(_path, backups);
     }
     internal static bool CanManage(string name) => Names.Contains(name, StringComparer.Ordinal)
-        && name is not ("SysMain" or "DiagTrack" or "WerSvc");
+        && name is not ("SysMain" or "DiagTrack" or "WerSvc" or Search);
+    /// <summary>Windows Search belongs to its registry tweak: this list shows it and drives that tweak, with that tweak's backup.</summary>
+    internal const string Search = "WSearch";
+    internal static bool SearchSaved => RegistryService.Instance.HasBackup(@"HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\" + Search, "Start");
+    /// <summary>Only "disabled" does what the warning says: a manual service is started again by whoever needs it.</summary>
+    internal static bool DisableOnly(string name) => name is "Spooler" or Search;
+    /// <summary>Playbooks and gaming profiles apply without this section's warning, so they leave those two alone.</summary>
+    internal static bool InPlaybooks(string name) => CanManage(name) && !DisableOnly(name);
     internal static bool LegacyManaged(string name) => JsonStore.Load<Dictionary<string, string>>(
         Path.Combine(AppDataPath.UndoPath, "disabled-services.json")).ContainsKey(name);
 
     internal const string ScanScript = """
         $ErrorActionPreference = 'Stop'
-        @('SysMain','MapsBroker','RetailDemo','DiagTrack','dmwappushservice','WbioSrvc','WerSvc','PcaSvc' | ForEach-Object {
+        @('SysMain','MapsBroker','RetailDemo','DiagTrack','dmwappushservice','WbioSrvc','WerSvc','PcaSvc','Spooler','WSearch' | ForEach-Object {
             $service = Get-Service -Name $_ -ErrorAction SilentlyContinue
             $key = Get-ItemProperty -LiteralPath "HKLM:\SYSTEM\CurrentControlSet\Services\$_" -ErrorAction SilentlyContinue
             [pscustomobject]@{ Name = $_; Start = $key.Start; Delayed = $key.DelayedAutoStart
@@ -107,7 +115,7 @@ public sealed class OptionalServicesService
 
     public async Task<bool> SetModeAsync(OptionalService selected, int? start)
     {
-        if (!selected.Exists || !CanManage(selected.Name) || (start is not null && _legacyManaged(selected.Name)) || start is not (null or 3 or 4)) return false;
+        if (!selected.Exists || !CanManage(selected.Name) || (start is not null && _legacyManaged(selected.Name)) || start is not (null or 3 or 4) || (start == 3 && DisableOnly(selected.Name))) return false;
         var current = (await ScanAsync()).Single(service => service.Name == selected.Name);
         if (!current.Exists || !CanManage(current.Name) || (start is not null && _legacyManaged(current.Name))
             || current.Start is not (2 or 3 or 4) || current.Delayed is not (null or 0 or 1)) return false;

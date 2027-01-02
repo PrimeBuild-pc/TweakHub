@@ -63,6 +63,7 @@ internal static class RepairCollector
             PendingRestart = Read(ReadPendingRestart),
             SystemDrive = Read(ReadSystemDrive),
             DisabledServices = Read(ReadDisabledServices),
+            ChosenServices = Read(() => OptionalServicesService.Names.Where(OptionalServicesService.Instance.HasBackup).ToArray()) ?? [],
             NetworkServices = Has(RepairCheck.NetworkServices) ? Read(NetworkServices.Read) : null,
             Dumps = Has(RepairCheck.BlueScreens) ? Read(CountDumps) : null
         };
