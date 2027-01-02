@@ -1787,4 +1787,64 @@ TweakHub 更改过的值将恢复原样。他人设置的值保持不变。
   <data name="GamingImpactChromePehMetrics" xml:space="preserve">
     <value>Chrome 辅助程序不再发送使用指标。</value>
   </data>
+  <data name="CheckTitle" xml:space="preserve">
+    <value>值得检查的程序</value>
+  </data>
+  <data name="CheckDescription" xml:space="preserve">
+    <value>交叉比对网络连接、启动项和数字签名，仅列出多项迹象同时出现的程序。它不是杀毒软件，也不会做任何更改。</value>
+  </data>
+  <data name="CheckButton" xml:space="preserve">
+    <value>检查程序</value>
+  </data>
+  <data name="CheckRunning" xml:space="preserve">
+    <value>正在检查连接、启动项和签名…</value>
+  </data>
+  <data name="CheckFound" xml:space="preserve">
+    <value>值得检查的程序：{0}。原因只是有待核实的事实，并不证明是恶意软件。</value>
+  </data>
+  <data name="CheckEmpty" xml:space="preserve">
+    <value>未发现需要检查的项目，但这并不代表电脑是干净的。</value>
+  </data>
+  <data name="CheckPartial" xml:space="preserve">
+    <value>本次检查未使用管理员权限：部分进程无法读取。</value>
+  </data>
+  <data name="CheckLevelWarning" xml:space="preserve">
+    <value>警告</value>
+  </data>
+  <data name="CheckLevelCheck" xml:space="preserve">
+    <value>待检查</value>
+  </data>
+  <data name="CheckConnections" xml:space="preserve">
+    <value>公网连接</value>
+  </data>
+  <data name="CheckStartup" xml:space="preserve">
+    <value>自动启动</value>
+  </data>
+  <data name="CheckReasonSystemName" xml:space="preserve">
+    <value>使用了 Windows 进程的名称，但并非从 {0} 运行</value>
+  </data>
+  <data name="CheckReasonBadSignature" xml:space="preserve">
+    <value>文件带有签名，但内容已与签名不符</value>
+  </data>
+  <data name="CheckReasonRecycleBin" xml:space="preserve">
+    <value>从回收站运行</value>
+  </data>
+  <data name="CheckReasonDoubleExtension" xml:space="preserve">
+    <value>文件名带有两个扩展名，看起来像文档</value>
+  </data>
+  <data name="CheckReasonUnsignedTemp" xml:space="preserve">
+    <value>没有签名，且位于临时文件夹</value>
+  </data>
+  <data name="CheckReasonUnsignedNetwork" xml:space="preserve">
+    <value>没有签名，位于用户可写入的文件夹，并已连接互联网</value>
+  </data>
+  <data name="CheckReasonUnsignedStartup" xml:space="preserve">
+    <value>没有签名，位于用户可写入的文件夹，并会自动启动</value>
+  </data>
+  <data name="CheckReasonScriptPath" xml:space="preserve">
+    <value>启动项“{0}”从 Temp 或 AppData 运行脚本或库</value>
+  </data>
+  <data name="CheckReasonScriptEncoded" xml:space="preserve">
+    <value>启动项“{0}”运行经过编码的命令</value>
+  </data>
 </root>

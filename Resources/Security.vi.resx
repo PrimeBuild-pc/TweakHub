@@ -1787,4 +1787,64 @@ Các giá trị TweakHub đã đổi sẽ được đưa về như cũ. Giá tr�
   <data name="GamingImpactChromePehMetrics" xml:space="preserve">
     <value>Trình phụ của Chrome không còn gửi số liệu sử dụng.</value>
   </data>
+  <data name="CheckTitle" xml:space="preserve">
+    <value>Chương trình nên kiểm tra</value>
+  </data>
+  <data name="CheckDescription" xml:space="preserve">
+    <value>Đối chiếu kết nối, mục khởi động và chữ ký số, chỉ liệt kê những chương trình có nhiều dấu hiệu cùng lúc. Đây không phải phần mềm diệt virus và không thay đổi gì.</value>
+  </data>
+  <data name="CheckButton" xml:space="preserve">
+    <value>Kiểm tra chương trình</value>
+  </data>
+  <data name="CheckRunning" xml:space="preserve">
+    <value>Đang kiểm tra kết nối, mục khởi động và chữ ký…</value>
+  </data>
+  <data name="CheckFound" xml:space="preserve">
+    <value>Số chương trình nên kiểm tra: {0}. Lý do là điều cần xác minh, không phải bằng chứng mã độc.</value>
+  </data>
+  <data name="CheckEmpty" xml:space="preserve">
+    <value>Không tìm thấy gì cần kiểm tra. Điều này không có nghĩa là máy đã sạch.</value>
+  </data>
+  <data name="CheckPartial" xml:space="preserve">
+    <value>Lần kiểm tra này chạy không có quyền quản trị: một số tiến trình không đọc được.</value>
+  </data>
+  <data name="CheckLevelWarning" xml:space="preserve">
+    <value>Cảnh báo</value>
+  </data>
+  <data name="CheckLevelCheck" xml:space="preserve">
+    <value>Nên kiểm tra</value>
+  </data>
+  <data name="CheckConnections" xml:space="preserve">
+    <value>Kết nối công cộng</value>
+  </data>
+  <data name="CheckStartup" xml:space="preserve">
+    <value>Tự khởi động</value>
+  </data>
+  <data name="CheckReasonSystemName" xml:space="preserve">
+    <value>Dùng tên tiến trình của Windows nhưng không chạy từ {0}</value>
+  </data>
+  <data name="CheckReasonBadSignature" xml:space="preserve">
+    <value>Có chữ ký nhưng tệp không còn khớp với chữ ký</value>
+  </data>
+  <data name="CheckReasonRecycleBin" xml:space="preserve">
+    <value>Chạy từ Thùng rác</value>
+  </data>
+  <data name="CheckReasonDoubleExtension" xml:space="preserve">
+    <value>Tên tệp có hai phần mở rộng và trông giống tài liệu</value>
+  </data>
+  <data name="CheckReasonUnsignedTemp" xml:space="preserve">
+    <value>Không có chữ ký, nằm trong thư mục tạm</value>
+  </data>
+  <data name="CheckReasonUnsignedNetwork" xml:space="preserve">
+    <value>Không có chữ ký, nằm trong thư mục người dùng ghi được và đang kết nối Internet</value>
+  </data>
+  <data name="CheckReasonUnsignedStartup" xml:space="preserve">
+    <value>Không có chữ ký, nằm trong thư mục người dùng ghi được và tự khởi động</value>
+  </data>
+  <data name="CheckReasonScriptPath" xml:space="preserve">
+    <value>Mục khởi động “{0}” chạy tập lệnh hoặc thư viện từ Temp hoặc AppData</value>
+  </data>
+  <data name="CheckReasonScriptEncoded" xml:space="preserve">
+    <value>Mục khởi động “{0}” chạy một lệnh đã mã hóa</value>
+  </data>
 </root>

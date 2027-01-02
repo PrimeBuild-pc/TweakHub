@@ -1787,4 +1787,64 @@ TweakHub این مقدار سیاست را اضافه می‌کند:
   <data name="GamingImpactChromePehMetrics" xml:space="preserve">
     <value>کمک‌برنامه Chrome دیگر سنجه‌های استفاده‌اش را نمی‌فرستد.</value>
   </data>
+  <data name="CheckTitle" xml:space="preserve">
+    <value>برنامه‌هایی که ارزش بررسی دارند</value>
+  </data>
+  <data name="CheckDescription" xml:space="preserve">
+    <value>اتصال‌ها، موارد راه‌اندازی و امضاهای دیجیتال را با هم می‌سنجد و فقط برنامه‌هایی را فهرست می‌کند که چند نشانه در آن‌ها جمع شده است. آنتی‌ویروس نیست و چیزی را تغییر نمی‌دهد.</value>
+  </data>
+  <data name="CheckButton" xml:space="preserve">
+    <value>بررسی برنامه‌ها</value>
+  </data>
+  <data name="CheckRunning" xml:space="preserve">
+    <value>در حال بررسی اتصال‌ها، موارد راه‌اندازی و امضاها…</value>
+  </data>
+  <data name="CheckFound" xml:space="preserve">
+    <value>برنامه‌هایی که ارزش بررسی دارند: {0}. دلیل، واقعیتی برای بررسی است، نه اثبات بدافزار بودن.</value>
+  </data>
+  <data name="CheckEmpty" xml:space="preserve">
+    <value>چیزی برای بررسی پیدا نشد. این به معنای پاک بودن رایانه نیست.</value>
+  </data>
+  <data name="CheckPartial" xml:space="preserve">
+    <value>این بررسی بدون دسترسی مدیر اجرا شد: برخی فرایندها قابل خواندن نبودند.</value>
+  </data>
+  <data name="CheckLevelWarning" xml:space="preserve">
+    <value>هشدار</value>
+  </data>
+  <data name="CheckLevelCheck" xml:space="preserve">
+    <value>قابل بررسی</value>
+  </data>
+  <data name="CheckConnections" xml:space="preserve">
+    <value>اتصال‌های عمومی</value>
+  </data>
+  <data name="CheckStartup" xml:space="preserve">
+    <value>شروع خودکار</value>
+  </data>
+  <data name="CheckReasonSystemName" xml:space="preserve">
+    <value>نام یکی از فرایندهای Windows را دارد اما از {0} اجرا نمی‌شود</value>
+  </data>
+  <data name="CheckReasonBadSignature" xml:space="preserve">
+    <value>امضا دارد، اما فایل دیگر با امضا همخوانی ندارد</value>
+  </data>
+  <data name="CheckReasonRecycleBin" xml:space="preserve">
+    <value>از سطل بازیافت اجرا می‌شود</value>
+  </data>
+  <data name="CheckReasonDoubleExtension" xml:space="preserve">
+    <value>نام فایل دو پسوند دارد و شبیه یک سند است</value>
+  </data>
+  <data name="CheckReasonUnsignedTemp" xml:space="preserve">
+    <value>بدون امضا، در پوشهٔ موقت</value>
+  </data>
+  <data name="CheckReasonUnsignedNetwork" xml:space="preserve">
+    <value>بدون امضا، در پوشه‌ای که کاربر می‌تواند در آن بنویسد و متصل به اینترنت</value>
+  </data>
+  <data name="CheckReasonUnsignedStartup" xml:space="preserve">
+    <value>بدون امضا، در پوشه‌ای که کاربر می‌تواند در آن بنویسد و به‌طور خودکار اجرا می‌شود</value>
+  </data>
+  <data name="CheckReasonScriptPath" xml:space="preserve">
+    <value>مورد راه‌اندازی «{0}» اسکریپت یا کتابخانه‌ای را از Temp یا AppData اجرا می‌کند</value>
+  </data>
+  <data name="CheckReasonScriptEncoded" xml:space="preserve">
+    <value>مورد راه‌اندازی «{0}» یک دستور رمزگذاری‌شده را اجرا می‌کند</value>
+  </data>
 </root>

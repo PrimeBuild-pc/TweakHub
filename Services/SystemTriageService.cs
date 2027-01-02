@@ -15,6 +15,8 @@ public sealed record NetworkConnection(
 {
     public TrustState Trust { get; init; } = TrustState.Unknown;
     public string Signer { get; init; } = string.Empty;
+    /// <summary>The raw Get-AuthenticodeSignature status; empty when it was not read.</summary>
+    public string SignatureStatus { get; init; } = string.Empty;
     public bool IsListening => State == "Listen";
     public bool IsLoopback => Remote is "127.0.0.1" or "::1" || Local is "127.0.0.1" or "::1" && IsListening;
     public string LocalText => $"{Local}:{LocalPort}";
@@ -28,6 +30,7 @@ public sealed record StartupEntry(string Kind, string Name, string Command, stri
 {
     public TrustState Trust { get; init; } = TrustState.Unknown;
     public string Signer { get; init; } = string.Empty;
+    public string SignatureStatus { get; init; } = string.Empty;
     public bool Enabled { get; init; } = true;
     /// <summary>StartupApproved key Task Manager uses to switch Run and Startup folder entries off; empty for RunOnce.</summary>
     public string ApprovedKey { get; init; } = string.Empty;
@@ -88,7 +91,7 @@ public sealed record StartupEntry(string Kind, string Name, string Command, stri
         RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
     // Folders under C:\Windows where standard users can create files.
-    private static readonly string[] UserWritableWindowsFolders = ["Temp", "Tasks", "tracing", @"System32\Tasks", @"System32\spool", @"SysWOW64\Tasks"];
+    internal static readonly string[] UserWritableWindowsFolders = ["Temp", "Tasks", "tracing", @"System32\Tasks", @"System32\spool", @"SysWOW64\Tasks"];
 
     // The launcher plus at least one file, each under C:\Windows or a bare name Windows finds in System32.
     private bool RunsOnlyWindowsFiles
@@ -122,10 +125,10 @@ public sealed record StartupEntry(string Kind, string Name, string Command, stri
     private const RegexOptions Loose = RegexOptions.IgnoreCase | RegexOptions.CultureInvariant;
     private static readonly Regex PowerShellHost = new(@"\b(?:powershell|pwsh)(?:\.exe)?\b", Loose);
     private static readonly Regex PolicyBypass = new(@"\s[-/](?:ep|ex\w*)[\s:]+[""']?(?:bypass|unrestricted)\b", Loose);
-    private static readonly Regex EncodedCommand = new(@"\s[-/]e(?:c|n\w*)?[\s:]+[""']?[A-Za-z0-9+/=]{16,}", Loose);
+    internal static readonly Regex EncodedCommand = new(@"\s[-/]e(?:c|n\w*)?[\s:]+[""']?[A-Za-z0-9+/=]{16,}", Loose);
     private static readonly Regex HiddenWindow = new(@"\s[-/]w(?:i\w*)?[\s:]+[""']?(?:hidden|1)\b", Loose);
 
-    private static readonly string[] WritableRoots = new[]
+    internal static readonly string[] WritableRoots = new[]
         {
             Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData),
             System.IO.Path.GetDirectoryName(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)) ?? string.Empty,
@@ -433,13 +436,18 @@ public sealed class SystemTriageService
         if (startupOnly && paths.Count > 0 && signatures.Count == 0) throw new InvalidOperationException("The digital signatures could not be read.");
 
         return new SystemTriage(
-            connections.Select(item => item with { Trust = Classify(item.Path, signatures, out var signer), Signer = signer }).ToList(),
+            connections.Select(item => item with
+            {
+                Trust = Classify(item.Path, signatures, out var signer), Signer = signer, SignatureStatus = StatusOf(item.Path)
+            }).ToList(),
             startup.Select(item => item with
             {
-                Trust = Classify(item.Path, signatures, out var signer), Signer = signer,
+                Trust = Classify(item.Path, signatures, out var signer), Signer = signer, SignatureStatus = StatusOf(item.Path),
                 FileDate = File.Exists(item.Path) ? File.GetLastWriteTime(item.Path) : null
             }).ToList(),
             elevated || Elevation.IsAdministrator);
+
+        string StatusOf(string path) => signatures.TryGetValue(path, out var signature) ? signature.Status : string.Empty;
     }
 
     internal static (List<NetworkConnection> Connections, List<StartupEntry> Startup) ParseInventory(string json)
@@ -960,14 +968,16 @@ public sealed class SystemTriageService
     private static string ErrorText(PowerShellResult result) =>
         string.IsNullOrWhiteSpace(result.Error) ? result.ExitCode.ToString(CultureInfo.InvariantCulture) : result.Error.Trim();
 
-    public static string ToCsv(SystemTriage triage)
+    public static string ToCsv(SystemTriage triage, IReadOnlyList<SuspiciousProgram>? programs = null)
     {
         var builder = new StringBuilder();
-        builder.AppendLine("Section,Type,Name,PID,Local,Remote,State,Command,Path,Trust,Signer,Enabled,User,Trigger,Author");
+        builder.AppendLine("Section,Type,Name,PID,Local,Remote,State,Command,Path,Trust,Signer,Enabled,User,Trigger,Author,Reasons");
         foreach (var c in triage.Connections)
-            builder.AppendLine(Csv.Row("Connection", c.Protocol, c.Process, c.Pid, c.LocalText, c.RemoteText, c.State, "", c.Path, c.Trust, c.Signer, "", "", "", ""));
+            builder.AppendLine(Csv.Row("Connection", c.Protocol, c.Process, c.Pid, c.LocalText, c.RemoteText, c.State, "", c.Path, c.Trust, c.Signer, "", "", "", "", ""));
         foreach (var s in triage.Startup)
-            builder.AppendLine(Csv.Row("Startup", s.Kind, s.Name, "", "", "", s.Location, s.Command, s.Path, s.Trust, s.Signer, s.Enabled, s.User, s.Trigger, s.Author));
+            builder.AppendLine(Csv.Row("Startup", s.Kind, s.Name, "", "", "", s.Location, s.Command, s.Path, s.Trust, s.Signer, s.Enabled, s.User, s.Trigger, s.Author, ""));
+        foreach (var p in programs ?? [])
+            builder.AppendLine(Csv.Row("Check", p.Level, p.Name, "", "", "", "", "", p.Path, p.Trust, p.Signer, "", "", "", "", p.ReasonsText));
         return builder.ToString();
     }
 }

@@ -1787,4 +1787,64 @@ TweakHub 更改過的值將恢復原樣。他人設定的值保持不變。
   <data name="GamingImpactChromePehMetrics" xml:space="preserve">
     <value>Chrome 輔助程式不再發送使用指標。</value>
   </data>
+  <data name="CheckTitle" xml:space="preserve">
+    <value>值得檢查的程式</value>
+  </data>
+  <data name="CheckDescription" xml:space="preserve">
+    <value>交叉比對網路連線、啟動項目與數位簽章，只列出多項跡象同時出現的程式。它不是防毒軟體，也不會做任何變更。</value>
+  </data>
+  <data name="CheckButton" xml:space="preserve">
+    <value>檢查程式</value>
+  </data>
+  <data name="CheckRunning" xml:space="preserve">
+    <value>正在檢查連線、啟動項目與簽章…</value>
+  </data>
+  <data name="CheckFound" xml:space="preserve">
+    <value>值得檢查的程式：{0}。原因只是有待查證的事實，並不代表它是惡意軟體。</value>
+  </data>
+  <data name="CheckEmpty" xml:space="preserve">
+    <value>未發現需要檢查的項目，但這不代表電腦是乾淨的。</value>
+  </data>
+  <data name="CheckPartial" xml:space="preserve">
+    <value>本次檢查未使用系統管理員權限：部分處理程序無法讀取。</value>
+  </data>
+  <data name="CheckLevelWarning" xml:space="preserve">
+    <value>警告</value>
+  </data>
+  <data name="CheckLevelCheck" xml:space="preserve">
+    <value>待檢查</value>
+  </data>
+  <data name="CheckConnections" xml:space="preserve">
+    <value>公用網路連線</value>
+  </data>
+  <data name="CheckStartup" xml:space="preserve">
+    <value>自動啟動</value>
+  </data>
+  <data name="CheckReasonSystemName" xml:space="preserve">
+    <value>使用了 Windows 處理程序的名稱，但並非從 {0} 執行</value>
+  </data>
+  <data name="CheckReasonBadSignature" xml:space="preserve">
+    <value>檔案帶有簽章，但內容已與簽章不符</value>
+  </data>
+  <data name="CheckReasonRecycleBin" xml:space="preserve">
+    <value>從資源回收筒執行</value>
+  </data>
+  <data name="CheckReasonDoubleExtension" xml:space="preserve">
+    <value>檔案名稱有兩個副檔名，看起來像文件</value>
+  </data>
+  <data name="CheckReasonUnsignedTemp" xml:space="preserve">
+    <value>沒有簽章，且位於暫存資料夾</value>
+  </data>
+  <data name="CheckReasonUnsignedNetwork" xml:space="preserve">
+    <value>沒有簽章，位於使用者可寫入的資料夾，並已連線到網際網路</value>
+  </data>
+  <data name="CheckReasonUnsignedStartup" xml:space="preserve">
+    <value>沒有簽章，位於使用者可寫入的資料夾，並會自動啟動</value>
+  </data>
+  <data name="CheckReasonScriptPath" xml:space="preserve">
+    <value>啟動項目「{0}」從 Temp 或 AppData 執行指令碼或程式庫</value>
+  </data>
+  <data name="CheckReasonScriptEncoded" xml:space="preserve">
+    <value>啟動項目「{0}」執行經過編碼的命令</value>
+  </data>
 </root>

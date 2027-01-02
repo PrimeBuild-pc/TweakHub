@@ -1787,4 +1787,64 @@ TweakHub додасть це значення політики:
   <data name="GamingImpactChromePehMetrics" xml:space="preserve">
     <value>Помічник Chrome більше не надсилає метрики використання.</value>
   </data>
+  <data name="CheckTitle" xml:space="preserve">
+    <value>Програми, які варто перевірити</value>
+  </data>
+  <data name="CheckDescription" xml:space="preserve">
+    <value>Зіставляє підключення, записи автозапуску та цифрові підписи й показує лише програми, де збігається кілька ознак. Це не антивірус, і він нічого не змінює.</value>
+  </data>
+  <data name="CheckButton" xml:space="preserve">
+    <value>Перевірити програми</value>
+  </data>
+  <data name="CheckRunning" xml:space="preserve">
+    <value>Перевірка підключень, автозапуску та підписів…</value>
+  </data>
+  <data name="CheckFound" xml:space="preserve">
+    <value>Програм, які варто перевірити: {0}. Причина — це факт для перевірки, а не доказ шкідливості.</value>
+  </data>
+  <data name="CheckEmpty" xml:space="preserve">
+    <value>Нічого підозрілого не знайдено. Це не означає, що комп’ютер чистий.</value>
+  </data>
+  <data name="CheckPartial" xml:space="preserve">
+    <value>Перевірку виконано без прав адміністратора: частину процесів не вдалося прочитати.</value>
+  </data>
+  <data name="CheckLevelWarning" xml:space="preserve">
+    <value>Попередження</value>
+  </data>
+  <data name="CheckLevelCheck" xml:space="preserve">
+    <value>Перевірити</value>
+  </data>
+  <data name="CheckConnections" xml:space="preserve">
+    <value>Зовнішні підключення</value>
+  </data>
+  <data name="CheckStartup" xml:space="preserve">
+    <value>Автоматичний запуск</value>
+  </data>
+  <data name="CheckReasonSystemName" xml:space="preserve">
+    <value>Має назву процесу Windows, але запускається не з {0}</value>
+  </data>
+  <data name="CheckReasonBadSignature" xml:space="preserve">
+    <value>Файл підписано, але він більше не відповідає підпису</value>
+  </data>
+  <data name="CheckReasonRecycleBin" xml:space="preserve">
+    <value>Запускається з Кошика</value>
+  </data>
+  <data name="CheckReasonDoubleExtension" xml:space="preserve">
+    <value>Назва має два розширення, і файл схожий на документ</value>
+  </data>
+  <data name="CheckReasonUnsignedTemp" xml:space="preserve">
+    <value>Без підпису, у тимчасовій теці</value>
+  </data>
+  <data name="CheckReasonUnsignedNetwork" xml:space="preserve">
+    <value>Без підпису, у теці, доступній користувачу для запису, і підключена до Інтернету</value>
+  </data>
+  <data name="CheckReasonUnsignedStartup" xml:space="preserve">
+    <value>Без підпису, у теці, доступній користувачу для запису, і запускається автоматично</value>
+  </data>
+  <data name="CheckReasonScriptPath" xml:space="preserve">
+    <value>Запис автозапуску «{0}» запускає сценарій або бібліотеку з Temp чи AppData</value>
+  </data>
+  <data name="CheckReasonScriptEncoded" xml:space="preserve">
+    <value>Запис автозапуску «{0}» виконує закодовану команду</value>
+  </data>
 </root>

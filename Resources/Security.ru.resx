@@ -1787,4 +1787,64 @@ TweakHub добавит это значение политики:
   <data name="GamingImpactChromePehMetrics" xml:space="preserve">
     <value>Помощник Chrome больше не отправляет метрики использования.</value>
   </data>
+  <data name="CheckTitle" xml:space="preserve">
+    <value>Программы, которые стоит проверить</value>
+  </data>
+  <data name="CheckDescription" xml:space="preserve">
+    <value>Сопоставляет подключения, элементы автозагрузки и цифровые подписи и показывает только программы, где сходится несколько признаков. Это не антивирус, и он ничего не изменяет.</value>
+  </data>
+  <data name="CheckButton" xml:space="preserve">
+    <value>Проверить программы</value>
+  </data>
+  <data name="CheckRunning" xml:space="preserve">
+    <value>Проверка подключений, автозагрузки и подписей…</value>
+  </data>
+  <data name="CheckFound" xml:space="preserve">
+    <value>Программ, которые стоит проверить: {0}. Причина — это факт для проверки, а не доказательство вредоносности.</value>
+  </data>
+  <data name="CheckEmpty" xml:space="preserve">
+    <value>Ничего подозрительного не найдено. Это не значит, что компьютер чист.</value>
+  </data>
+  <data name="CheckPartial" xml:space="preserve">
+    <value>Проверка выполнена без прав администратора: часть процессов прочитать не удалось.</value>
+  </data>
+  <data name="CheckLevelWarning" xml:space="preserve">
+    <value>Предупреждение</value>
+  </data>
+  <data name="CheckLevelCheck" xml:space="preserve">
+    <value>Проверить</value>
+  </data>
+  <data name="CheckConnections" xml:space="preserve">
+    <value>Внешние подключения</value>
+  </data>
+  <data name="CheckStartup" xml:space="preserve">
+    <value>Автоматический запуск</value>
+  </data>
+  <data name="CheckReasonSystemName" xml:space="preserve">
+    <value>Носит имя процесса Windows, но запускается не из {0}</value>
+  </data>
+  <data name="CheckReasonBadSignature" xml:space="preserve">
+    <value>Файл подписан, но больше не соответствует подписи</value>
+  </data>
+  <data name="CheckReasonRecycleBin" xml:space="preserve">
+    <value>Запускается из Корзины</value>
+  </data>
+  <data name="CheckReasonDoubleExtension" xml:space="preserve">
+    <value>В имени два расширения, и файл похож на документ</value>
+  </data>
+  <data name="CheckReasonUnsignedTemp" xml:space="preserve">
+    <value>Без подписи, во временной папке</value>
+  </data>
+  <data name="CheckReasonUnsignedNetwork" xml:space="preserve">
+    <value>Без подписи, в папке, доступной пользователю для записи, и подключён к Интернету</value>
+  </data>
+  <data name="CheckReasonUnsignedStartup" xml:space="preserve">
+    <value>Без подписи, в папке, доступной пользователю для записи, и запускается автоматически</value>
+  </data>
+  <data name="CheckReasonScriptPath" xml:space="preserve">
+    <value>Элемент автозагрузки «{0}» запускает сценарий или библиотеку из Temp или AppData</value>
+  </data>
+  <data name="CheckReasonScriptEncoded" xml:space="preserve">
+    <value>Элемент автозагрузки «{0}» выполняет закодированную команду</value>
+  </data>
 </root>

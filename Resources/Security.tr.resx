@@ -1787,4 +1787,64 @@ Adres zaten kopyalandı. {0} tarayıcısını açın, adres çubuğuna tıklayı
   <data name="GamingImpactChromePehMetrics" xml:space="preserve">
     <value>Chrome'un yardımcısı artık kullanım ölçümlerini göndermez.</value>
   </data>
+  <data name="CheckTitle" xml:space="preserve">
+    <value>Kontrol edilmesi gereken programlar</value>
+  </data>
+  <data name="CheckDescription" xml:space="preserve">
+    <value>Bağlantıları, başlangıç girdilerini ve dijital imzaları karşılaştırır ve yalnızca birden fazla işaretin bir araya geldiği programları listeler. Antivirüs değildir ve hiçbir şeyi değiştirmez.</value>
+  </data>
+  <data name="CheckButton" xml:space="preserve">
+    <value>Programları kontrol et</value>
+  </data>
+  <data name="CheckRunning" xml:space="preserve">
+    <value>Bağlantılar, başlangıç girdileri ve imzalar kontrol ediliyor…</value>
+  </data>
+  <data name="CheckFound" xml:space="preserve">
+    <value>Kontrol edilmesi gereken programlar: {0}. Gerekçe doğrulanacak bir bilgidir, kötü amaçlı yazılım kanıtı değildir.</value>
+  </data>
+  <data name="CheckEmpty" xml:space="preserve">
+    <value>Kontrol edilecek bir şey bulunamadı. Bu, bilgisayarın temiz olduğu anlamına gelmez.</value>
+  </data>
+  <data name="CheckPartial" xml:space="preserve">
+    <value>Bu kontrol yönetici hakları olmadan çalıştı: bazı işlemler okunamadı.</value>
+  </data>
+  <data name="CheckLevelWarning" xml:space="preserve">
+    <value>Uyarı</value>
+  </data>
+  <data name="CheckLevelCheck" xml:space="preserve">
+    <value>İncelenmeli</value>
+  </data>
+  <data name="CheckConnections" xml:space="preserve">
+    <value>Genel ağ bağlantıları</value>
+  </data>
+  <data name="CheckStartup" xml:space="preserve">
+    <value>Otomatik başlatma</value>
+  </data>
+  <data name="CheckReasonSystemName" xml:space="preserve">
+    <value>Bir Windows işleminin adını kullanıyor ancak {0} konumundan çalışmıyor</value>
+  </data>
+  <data name="CheckReasonBadSignature" xml:space="preserve">
+    <value>İmzalı, ancak dosya artık imzasıyla eşleşmiyor</value>
+  </data>
+  <data name="CheckReasonRecycleBin" xml:space="preserve">
+    <value>Geri Dönüşüm Kutusu'ndan çalışıyor</value>
+  </data>
+  <data name="CheckReasonDoubleExtension" xml:space="preserve">
+    <value>Dosya adında iki uzantı var ve belge gibi görünüyor</value>
+  </data>
+  <data name="CheckReasonUnsignedTemp" xml:space="preserve">
+    <value>İmzasız ve geçici bir klasörde</value>
+  </data>
+  <data name="CheckReasonUnsignedNetwork" xml:space="preserve">
+    <value>İmzasız, kullanıcının yazabildiği bir klasörde ve internete bağlı</value>
+  </data>
+  <data name="CheckReasonUnsignedStartup" xml:space="preserve">
+    <value>İmzasız, kullanıcının yazabildiği bir klasörde ve otomatik başlıyor</value>
+  </data>
+  <data name="CheckReasonScriptPath" xml:space="preserve">
+    <value>“{0}” başlangıç girdisi Temp veya AppData'dan bir betik ya da kitaplık çalıştırıyor</value>
+  </data>
+  <data name="CheckReasonScriptEncoded" xml:space="preserve">
+    <value>“{0}” başlangıç girdisi kodlanmış bir komut çalıştırıyor</value>
+  </data>
 </root>

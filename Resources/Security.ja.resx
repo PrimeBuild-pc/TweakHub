@@ -1787,4 +1787,64 @@ TweakHub が変更した値を元に戻します。他で設定された値は�
   <data name="GamingImpactChromePehMetrics" xml:space="preserve">
     <value>Chrome のヘルパーが使用状況メトリクスを送信しなくなります。</value>
   </data>
+  <data name="CheckTitle" xml:space="preserve">
+    <value>確認が必要なプログラム</value>
+  </data>
+  <data name="CheckDescription" xml:space="preserve">
+    <value>接続、スタートアップ項目、デジタル署名を突き合わせ、複数の兆候が重なるプログラムだけを表示します。ウイルス対策ソフトではなく、何も変更しません。</value>
+  </data>
+  <data name="CheckButton" xml:space="preserve">
+    <value>プログラムを確認</value>
+  </data>
+  <data name="CheckRunning" xml:space="preserve">
+    <value>接続、スタートアップ項目、署名を確認しています…</value>
+  </data>
+  <data name="CheckFound" xml:space="preserve">
+    <value>確認が必要なプログラム: {0}。理由は確認すべき事実であり、マルウェアの証拠ではありません。</value>
+  </data>
+  <data name="CheckEmpty" xml:space="preserve">
+    <value>確認が必要なものは見つかりませんでした。PC が安全という意味ではありません。</value>
+  </data>
+  <data name="CheckPartial" xml:space="preserve">
+    <value>この確認は管理者権限なしで実行されたため、一部のプロセスは読み取れませんでした。</value>
+  </data>
+  <data name="CheckLevelWarning" xml:space="preserve">
+    <value>警告</value>
+  </data>
+  <data name="CheckLevelCheck" xml:space="preserve">
+    <value>要確認</value>
+  </data>
+  <data name="CheckConnections" xml:space="preserve">
+    <value>外部との接続</value>
+  </data>
+  <data name="CheckStartup" xml:space="preserve">
+    <value>自動起動</value>
+  </data>
+  <data name="CheckReasonSystemName" xml:space="preserve">
+    <value>Windows のプロセス名を使っていますが、{0} から実行されていません</value>
+  </data>
+  <data name="CheckReasonBadSignature" xml:space="preserve">
+    <value>署名されていますが、ファイルが署名と一致しません</value>
+  </data>
+  <data name="CheckReasonRecycleBin" xml:space="preserve">
+    <value>ごみ箱から実行されています</value>
+  </data>
+  <data name="CheckReasonDoubleExtension" xml:space="preserve">
+    <value>拡張子が二重で、文書のように見えます</value>
+  </data>
+  <data name="CheckReasonUnsignedTemp" xml:space="preserve">
+    <value>署名がなく、一時フォルダーにあります</value>
+  </data>
+  <data name="CheckReasonUnsignedNetwork" xml:space="preserve">
+    <value>署名がなく、ユーザーが書き込めるフォルダーにあり、インターネットに接続しています</value>
+  </data>
+  <data name="CheckReasonUnsignedStartup" xml:space="preserve">
+    <value>署名がなく、ユーザーが書き込めるフォルダーにあり、自動的に起動します</value>
+  </data>
+  <data name="CheckReasonScriptPath" xml:space="preserve">
+    <value>スタートアップ項目「{0}」が Temp または AppData のスクリプトやライブラリを実行します</value>
+  </data>
+  <data name="CheckReasonScriptEncoded" xml:space="preserve">
+    <value>スタートアップ項目「{0}」がエンコードされたコマンドを実行します</value>
+  </data>
 </root>
