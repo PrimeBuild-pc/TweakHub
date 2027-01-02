@@ -53,8 +53,16 @@ internal sealed class WindowsUpdatePresetService
     // Home editions report EditionID Core, CoreN, CoreSingleLanguage or CoreCountrySpecific.
     internal static bool IsHomeEditionId(string? editionId) => editionId?.StartsWith("Core", StringComparison.OrdinalIgnoreCase) == true;
 
-    public static bool IsHomeEdition => IsHomeEditionId(
-        Microsoft.Win32.Registry.GetValue(@"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion", "EditionID", null) as string);
+    public static bool IsHomeEdition => IsHomeEditionId(EditionId);
+
+    // Microsoft documents some policies as honoured only by these editions; Pro, Pro Education and Home ignore them.
+    internal static bool IsEnterpriseClassEditionId(string? editionId) =>
+        new[] { "Enterprise", "Education", "IoTEnterprise", "Server" }.Any(prefix => editionId?.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) == true);
+
+    public static bool IsEnterpriseClassEdition => IsEnterpriseClassEditionId(EditionId);
+
+    private static string? EditionId =>
+        Microsoft.Win32.Registry.GetValue(@"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion", "EditionID", null) as string;
 
     internal WindowsUpdatePresetService(string scriptPath, string legacyBackupPath, Func<bool>? hasMachineBackup = null)
     {
