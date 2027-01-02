@@ -454,4 +454,7 @@
   <data name="DeviceElapsed" xml:space="preserve">
     <value>경과 {0} · 자동으로 멈춤, 최대 {1}</value>
   </data>
+  <data name="PagedNoGrowth" xml:space="preserve"><value>페이징 풀: 지속적인 증가가 관찰되지 않았습니다(변화 {0:+0.0;-0.0;0.0} MiB).</value></data>
+  <data name="PagedSuspectedGrowth" xml:space="preserve"><value>페이징 풀: 증가가 의심됩니다(유휴 상태에서도 {0:+0.0;-0.0;0.0} MiB 유지). 원인은 아직 알 수 없습니다. PoolMon으로 태그를 비교하세요.</value></data>
+  <data name="PagedInconclusive" xml:space="preserve"><value>페이징 풀: 추세를 판단할 수 없습니다(변화 {0:+0.0;-0.0;0.0} MiB).</value></data>
 </root>

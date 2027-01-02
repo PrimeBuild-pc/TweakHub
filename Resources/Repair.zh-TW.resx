@@ -454,4 +454,7 @@
   <data name="DeviceElapsed" xml:space="preserve">
     <value>已經過 {0} · 自動停止，最長 {1}</value>
   </data>
+  <data name="PagedNoGrowth" xml:space="preserve"><value>分頁集區：未觀察到持續成長（變化 {0:+0.0;-0.0;0.0} MiB）。</value></data>
+  <data name="PagedSuspectedGrowth" xml:space="preserve"><value>分頁集區：疑似成長（閒置時仍佔用 {0:+0.0;-0.0;0.0} MiB）。原因仍不清楚。請用 PoolMon 比較標記。</value></data>
+  <data name="PagedInconclusive" xml:space="preserve"><value>分頁集區：趨勢無法判定（變化 {0:+0.0;-0.0;0.0} MiB）。</value></data>
 </root>

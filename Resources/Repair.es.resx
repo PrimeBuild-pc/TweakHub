@@ -190,4 +190,7 @@
   <data name="DeviceStep2" xml:space="preserve"><value>Paso 2. Reproduce la desconexión o el tirón y marca el síntoma en el momento en que ocurra.</value></data>
   <data name="DeviceStep3" xml:space="preserve"><value>Paso 3. Compara tu marca con las filas inferiores. Cada muestra enseña el procesador con más tiempo de DPC e interrupciones; la captura no puede señalar el controlador de un pico.</value></data>
   <data name="DeviceElapsed" xml:space="preserve"><value>Transcurrido {0} · se detiene sola, como máximo {1}</value></data>
+  <data name="PagedNoGrowth" xml:space="preserve"><value>Bloque paginado: no se observó un crecimiento sostenido (cambio {0:+0.0;-0.0;0.0} MiB).</value></data>
+  <data name="PagedSuspectedGrowth" xml:space="preserve"><value>Bloque paginado: posible crecimiento ({0:+0.0;-0.0;0.0} MiB siguen ocupados en reposo). La causa sigue sin conocerse. Compare las etiquetas con PoolMon.</value></data>
+  <data name="PagedInconclusive" xml:space="preserve"><value>Bloque paginado: tendencia no concluyente (cambio {0:+0.0;-0.0;0.0} MiB).</value></data>
 </root>

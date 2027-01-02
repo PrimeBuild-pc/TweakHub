@@ -190,4 +190,7 @@
   <data name="DeviceStep2" xml:space="preserve"><value>手順 2. 切断やカクつきを再現し、起きた瞬間に症状をマークします。</value></data>
   <data name="DeviceStep3" xml:space="preserve"><value>手順 3. マークと下の行を比較します。各サンプルは DPC と割り込み時間が最も高い CPU を示します。原因のドライバーは特定できません。</value></data>
   <data name="DeviceElapsed" xml:space="preserve"><value>経過 {0} · 自動で停止（最長 {1}）</value></data>
+  <data name="PagedNoGrowth" xml:space="preserve"><value>ページ プール: 継続的な増加は観測されませんでした (変化 {0:+0.0;-0.0;0.0} MiB)。</value></data>
+  <data name="PagedSuspectedGrowth" xml:space="preserve"><value>ページ プール: 増加の疑いがあります (アイドル時も {0:+0.0;-0.0;0.0} MiB が保持されています)。原因は不明です。PoolMon でタグを比較してください。</value></data>
+  <data name="PagedInconclusive" xml:space="preserve"><value>ページ プール: 傾向は判断できません (変化 {0:+0.0;-0.0;0.0} MiB)。</value></data>
 </root>

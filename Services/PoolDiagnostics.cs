@@ -46,8 +46,15 @@ internal static class PoolDiagnostics
             info.CommitTotal * pageMiB, info.CommitLimit * pageMiB), 0);
     }
 
-    internal static PoolAssessment Assess(IReadOnlyList<PoolSample> samples)
+    internal static PoolAssessment Assess(IReadOnlyList<PoolSample> samples, bool paged = false)
     {
+        double Level(PoolSample sample) => paged ? sample.Counters!.Value.PagedMiB : sample.Counters!.Value.NonpagedMiB;
+        double Median(IEnumerable<PoolSample> window)
+        {
+            var levels = window.Select(Level).Order().ToArray();
+            return (levels[(levels.Length - 1) / 2] + levels[levels.Length / 2]) / 2;
+        }
+
         if (samples.Count < 2 || samples[0].Counters is null)
             return new(PoolFinding.Incomplete);
 
@@ -90,10 +97,4 @@ internal static class PoolDiagnostics
 
     private static bool Sufficient(PoolSample[] phase, PoolPhase kind) =>
         phase.Length >= 5 && phase[^1].Elapsed - phase[0].Elapsed >= MinimumDuration(kind);
-
-    private static double Median(IEnumerable<PoolSample> samples)
-    {
-        var levels = samples.Select(sample => sample.Counters!.Value.NonpagedMiB).Order().ToArray();
-        return (levels[(levels.Length - 1) / 2] + levels[levels.Length / 2]) / 2;
-    }
 }

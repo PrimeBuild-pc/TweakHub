@@ -190,4 +190,7 @@
   <data name="DeviceStep2" xml:space="preserve"><value>Шаг 2. Воспроизведите отключение или рывок и отметьте симптом в этот момент.</value></data>
   <data name="DeviceStep3" xml:space="preserve"><value>Шаг 3. Сравните метку со строками ниже. Каждый замер показывает процессор с наибольшим временем DPC и прерываний; драйвер, вызвавший всплеск, определить нельзя.</value></data>
   <data name="DeviceElapsed" xml:space="preserve"><value>Прошло {0} · остановится сам, максимум {1}</value></data>
+  <data name="PagedNoGrowth" xml:space="preserve"><value>Выгружаемый пул: устойчивого роста не замечено (изменение {0:+0.0;-0.0;0.0} МиБ).</value></data>
+  <data name="PagedSuspectedGrowth" xml:space="preserve"><value>Выгружаемый пул: подозрение на рост ({0:+0.0;-0.0;0.0} МиБ всё ещё заняты в простое). Причина пока неизвестна. Сравните теги в PoolMon.</value></data>
+  <data name="PagedInconclusive" xml:space="preserve"><value>Выгружаемый пул: тенденция неопределённая (изменение {0:+0.0;-0.0;0.0} МиБ).</value></data>
 </root>
