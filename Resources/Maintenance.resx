@@ -101,4 +101,9 @@ Launch elevated in a visible console with its own disclaimer. Arguments: -p -spr
 {0}
 
 Reapplying keeps your original backup, so Restore still returns the original values. A restart is needed.</value></data>
+  <data name="TronBusy" xml:space="preserve"><value>Another Tron operation is in progress.</value></data>
+  <data name="TronConsoleOpen" xml:space="preserve"><value>Close the existing Tron console before downloading, extracting or launching another copy.</value></data>
+  <data name="TronDownloadFirst" xml:space="preserve"><value>Download Tron first.</value></data>
+  <data name="TronExtractFailed" xml:space="preserve"><value>Tron extraction failed.</value></data>
+  <data name="TronRejected" xml:space="preserve"><value>Tron verification failed and the package was rejected.</value></data>
 </root>

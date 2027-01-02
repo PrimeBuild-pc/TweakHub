@@ -72,7 +72,7 @@ namespace TweakHub.Services
                     return new PowerShellResult
                     {
                         Success = false,
-                        Error = timeoutSource?.IsCancellationRequested == true ? "Script timed out." : "Script cancelled.",
+                        Error = timeoutSource?.IsCancellationRequested == true ? L.Get("ScriptTimedOut") : L.Get("ScriptCancelled"),
                         ExitCode = -1,
                         TimedOut = timeoutSource?.IsCancellationRequested == true,
                         Duration = stopwatch.Elapsed

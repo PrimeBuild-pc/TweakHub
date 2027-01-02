@@ -52,7 +52,7 @@ public sealed class TronService
 
     public async Task<string> DownloadAsync()
     {
-        if (!await _gate.WaitAsync(0)) throw new InvalidOperationException("Another Tron operation is in progress.");
+        if (!await _gate.WaitAsync(0)) throw new InvalidOperationException(Localization.L.Get("Maintenance:TronBusy"));
         try { return await DownloadCoreAsync(); }
         catch (IOException ex) when (IsAntivirusBlock(ex)) { throw new InvalidOperationException(Localization.L.Get("Maintenance:TronBlockedByAntivirus"), ex); }
         finally { _gate.Release(); }
@@ -94,7 +94,7 @@ public sealed class TronService
 
     public async Task ExtractAsync()
     {
-        if (!await _gate.WaitAsync(0)) throw new InvalidOperationException("Another Tron operation is in progress.");
+        if (!await _gate.WaitAsync(0)) throw new InvalidOperationException(Localization.L.Get("Maintenance:TronBusy"));
         try { await ExtractCoreAsync(); }
         catch (IOException ex) when (IsAntivirusBlock(ex)) { throw new InvalidOperationException(Localization.L.Get("Maintenance:TronBlockedByAntivirus"), ex); }
         finally { _gate.Release(); }
@@ -107,7 +107,7 @@ public sealed class TronService
     {
         var state = JsonStore.Load<State>(StatePath);
         EnsureNotRunning(state);
-        var package = state.Package ?? throw new InvalidOperationException("Download Tron first.");
+        var package = state.Package ?? throw new InvalidOperationException(Localization.L.Get("Maintenance:TronDownloadFirst"));
         if (LatestPackage($"{package.Size},{package.Hash},{package.File}") != package) throw new InvalidDataException("Invalid package metadata.");
         var path = Path.Combine(_directory, package.File);
         if (await HashAsync(path) != package.Hash) throw new InvalidDataException("The downloaded Tron package has changed.");
@@ -123,7 +123,7 @@ public sealed class TronService
         state.StartedUtcTicks = process.StartTime.ToUniversalTime().Ticks;
         JsonStore.Save(StatePath, state);
         await process.WaitForExitAsync();
-        if (process.ExitCode != 0) throw new InvalidOperationException("Tron extraction failed.");
+        if (process.ExitCode != 0) throw new InvalidOperationException(Localization.L.Get("Maintenance:TronExtractFailed"));
         var root = FindRoot();
         state.ManifestHash = await HashAsync(CheckedPath(ExtractedPath, Manifest));
         await VerifyFilesAsync(ExtractedPath, root);
@@ -230,14 +230,14 @@ public sealed class TronService
         {
             using var process = Process.GetProcessById(id);
             if (!process.HasExited && process.StartTime.ToUniversalTime().Ticks == state.StartedUtcTicks)
-                throw new InvalidOperationException("Close the existing Tron console before downloading, extracting or launching another copy.");
+                throw new InvalidOperationException(Localization.L.Get("Maintenance:TronConsoleOpen"));
         }
         catch (ArgumentException) { } // Process no longer exists; PID reuse is checked by its start time.
     }
 
     public async Task RunAsync()
     {
-        if (!await _gate.WaitAsync(0)) throw new InvalidOperationException("Another Tron operation is in progress.");
+        if (!await _gate.WaitAsync(0)) throw new InvalidOperationException(Localization.L.Get("Maintenance:TronBusy"));
         try { await RunCoreAsync(); }
         finally { _gate.Release(); }
     }
@@ -255,7 +255,7 @@ public sealed class TronService
             if (!Regex.IsMatch(settings, $@"(?im)^set {flag}=no\s*$")) throw new InvalidDataException("Unsafe or unknown Tron settings; run rejected.");
         if (!Regex.IsMatch(settings, @"(?im)^set AUTO_REBOOT_DELAY=0\s*$")) throw new InvalidDataException("Automatic reboot is not allowed.");
         // package.json is user-writable: the hash the elevated run trusts comes from the publisher again, not from disk.
-        var package = state.Package ?? throw new InvalidOperationException("Download Tron first.");
+        var package = state.Package ?? throw new InvalidOperationException(Localization.L.Get("Maintenance:TronDownloadFirst"));
         if (!ListedPackages(await ManifestAsync()).Contains(package)) throw new InvalidDataException("The package is not in the publisher's SHA-256 manifest.");
         var startInfo = new ProcessStartInfo(SystemTools.PowerShell) { UseShellExecute = true, Verb = "runas" };
         foreach (var argument in new[] { "-NoProfile", "-ExecutionPolicy", "Bypass", "-EncodedCommand" }) startInfo.ArgumentList.Add(argument);

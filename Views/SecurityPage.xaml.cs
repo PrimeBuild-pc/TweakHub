@@ -70,8 +70,10 @@ public partial class SecurityPage : Page
         }
         catch (Exception ex)
         {
-            TronStatus.Text = ex.Message;
-            await AppDialog.ShowErrorAsync(Window.GetWindow(this), "Tron", ex.Message);
+            // Integrity failures keep their technical detail under a localized explanation.
+            var message = ex is System.IO.InvalidDataException ? $"{L.Get("Maintenance:TronRejected")}\n{ex.Message}" : ex.Message;
+            TronStatus.Text = message;
+            await AppDialog.ShowErrorAsync(Window.GetWindow(this), "Tron", message);
         }
         finally { TronPanel.IsEnabled = true; TronProgress.Visibility = Visibility.Collapsed; }
     }
