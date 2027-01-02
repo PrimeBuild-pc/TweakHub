@@ -1492,6 +1492,19 @@ Removal cannot be undone from TweakHub. A removed device comes back only when Wi
   <data name="UnusedLegacyPort" xml:space="preserve"><value>Serial (COM) or parallel (LPT) port of the motherboard. TweakHub cannot tell whether something is plugged into it.</value></data>
   <data name="UnusedBluetooth" xml:space="preserve"><value>Bluetooth adapter with no paired device.</value></data>
   <data name="CautionBluetooth" xml:space="preserve"><value>You cannot pair or use Bluetooth devices until you re-enable it.</value></data>
+  <data name="UnusedVirtualPrinter" xml:space="preserve"><value>Virtual printer (PDF, XPS, Fax or OneNote). TweakHub cannot tell whether you print to it.</value></data>
+  <data name="CautionVirtualPrinter" xml:space="preserve"><value>Apps may no longer print to it until you re-enable it.</value></data>
+  <data name="UnusedCamera" xml:space="preserve"><value>Webcam or camera. TweakHub cannot tell whether you use it.</value></data>
+  <data name="CautionCamera" xml:space="preserve"><value>Video calls and Windows Hello face sign-in may stop working until you re-enable it.</value></data>
+  <data name="UnusedCardReader" xml:space="preserve"><value>SD or memory card reader. TweakHub cannot tell whether you use it.</value></data>
+  <data name="CautionCardReader" xml:space="preserve"><value>Cards inserted in it will not be read until you re-enable it.</value></data>
+  <data name="EnhancementsOff" xml:space="preserve"><value>Turn off audio enhancements</value></data>
+  <data name="EnhancementsRestore" xml:space="preserve"><value>Restore audio enhancements</value></data>
+  <data name="EnhancementsOffDone" xml:space="preserve"><value>Audio enhancements are off for: {0}. Restart apps that are playing or recording.</value></data>
+  <data name="EnhancementsUnavailable" xml:space="preserve"><value>No enhancements to turn off for: {0}.</value></data>
+  <data name="EnhancementsFailed" xml:space="preserve"><value>Could not turn off enhancements for: {0}.</value></data>
+  <data name="EnhancementsRestored" xml:space="preserve"><value>Audio enhancements are back as they were.</value></data>
+  <data name="EnhancementsRestoreFailed" xml:space="preserve"><value>Some audio devices could not be restored.</value></data>
   <data name="PlanReport" xml:space="preserve"><value>Save plan report</value></data>
   <data name="DriversKept" xml:space="preserve"><value>Windows kept the package (pnputil {0}): a device may still use it.</value></data>
 </root>
