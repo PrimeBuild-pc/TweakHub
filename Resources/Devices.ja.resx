@@ -1492,6 +1492,19 @@ SHA-256: {3}
   <data name="UnusedLegacyPort" xml:space="preserve"><value>マザーボードのシリアル (COM) またはパラレル (LPT) ポート。何か接続されているかは TweakHub では判断できません。</value></data>
   <data name="UnusedBluetooth" xml:space="preserve"><value>ペアリング済みデバイスのない Bluetooth アダプター。</value></data>
   <data name="CautionBluetooth" xml:space="preserve"><value>再有効化するまで Bluetooth デバイスのペアリングも使用もできません。</value></data>
+  <data name="UnusedVirtualPrinter" xml:space="preserve"><value>仮想プリンター (PDF、XPS、FAX、OneNote)。ここに印刷しているかどうかは TweakHub では判断できません。</value></data>
+  <data name="CautionVirtualPrinter" xml:space="preserve"><value>再び有効にするまで、アプリから印刷できなくなる可能性があります。</value></data>
+  <data name="UnusedCamera" xml:space="preserve"><value>Web カメラまたはカメラ。使っているかどうかは TweakHub では判断できません。</value></data>
+  <data name="CautionCamera" xml:space="preserve"><value>再び有効にするまで、ビデオ通話や Windows Hello の顔認証が使えなくなる可能性があります。</value></data>
+  <data name="UnusedCardReader" xml:space="preserve"><value>SD / メモリ カード リーダー。使っているかどうかは TweakHub では判断できません。</value></data>
+  <data name="CautionCardReader" xml:space="preserve"><value>再び有効にするまで、挿入したカードは読み取れません。</value></data>
+  <data name="EnhancementsOff" xml:space="preserve"><value>オーディオの拡張機能をオフにする</value></data>
+  <data name="EnhancementsRestore" xml:space="preserve"><value>オーディオの拡張機能を元に戻す</value></data>
+  <data name="EnhancementsOffDone" xml:space="preserve"><value>次のデバイスでオーディオの拡張機能をオフにしました: {0}。再生中または録音中のアプリを再起動してください。</value></data>
+  <data name="EnhancementsUnavailable" xml:space="preserve"><value>オフにする拡張機能はありません: {0}。</value></data>
+  <data name="EnhancementsFailed" xml:space="preserve"><value>拡張機能をオフにできませんでした: {0}。</value></data>
+  <data name="EnhancementsRestored" xml:space="preserve"><value>オーディオの拡張機能を元の状態に戻しました。</value></data>
+  <data name="EnhancementsRestoreFailed" xml:space="preserve"><value>一部のオーディオ デバイスを元に戻せませんでした。</value></data>
   <data name="PlanReport" xml:space="preserve"><value>プランのレポートを保存</value></data>
   <data name="DriversKept" xml:space="preserve"><value>Windows はパッケージを保持しました (pnputil {0})。デバイスがまだ使用している可能性があります。</value></data>
 </root>

@@ -1494,6 +1494,19 @@ Das Entfernen kann in TweakHub nicht rückgängig gemacht werden. Ein entferntes
   <data name="UnusedLegacyPort" xml:space="preserve"><value>Serieller (COM) oder paralleler (LPT) Anschluss des Mainboards. TweakHub kann nicht erkennen, ob daran etwas angeschlossen ist.</value></data>
   <data name="UnusedBluetooth" xml:space="preserve"><value>Bluetooth-Adapter ohne gekoppeltes Gerät.</value></data>
   <data name="CautionBluetooth" xml:space="preserve"><value>Bluetooth-Geräte lassen sich erst wieder koppeln und verwenden, wenn Sie ihn reaktivieren.</value></data>
+  <data name="UnusedVirtualPrinter" xml:space="preserve"><value>Virtueller Drucker (PDF, XPS, Fax oder OneNote). TweakHub kann nicht erkennen, ob Sie darauf drucken.</value></data>
+  <data name="CautionVirtualPrinter" xml:space="preserve"><value>Apps können eventuell erst wieder darauf drucken, wenn Sie ihn reaktivieren.</value></data>
+  <data name="UnusedCamera" xml:space="preserve"><value>Webcam oder Kamera. TweakHub kann nicht erkennen, ob Sie sie verwenden.</value></data>
+  <data name="CautionCamera" xml:space="preserve"><value>Videoanrufe und die Windows Hello-Gesichtsanmeldung funktionieren eventuell erst wieder, wenn Sie sie reaktivieren.</value></data>
+  <data name="UnusedCardReader" xml:space="preserve"><value>SD- oder Speicherkartenleser. TweakHub kann nicht erkennen, ob Sie ihn verwenden.</value></data>
+  <data name="CautionCardReader" xml:space="preserve"><value>Eingelegte Karten werden erst wieder gelesen, wenn Sie ihn reaktivieren.</value></data>
+  <data name="EnhancementsOff" xml:space="preserve"><value>Audioverbesserungen deaktivieren</value></data>
+  <data name="EnhancementsRestore" xml:space="preserve"><value>Audioverbesserungen wiederherstellen</value></data>
+  <data name="EnhancementsOffDone" xml:space="preserve"><value>Audioverbesserungen sind deaktiviert für: {0}. Starten Sie Apps neu, die gerade wiedergeben oder aufnehmen.</value></data>
+  <data name="EnhancementsUnavailable" xml:space="preserve"><value>Keine Verbesserungen zum Deaktivieren für: {0}.</value></data>
+  <data name="EnhancementsFailed" xml:space="preserve"><value>Verbesserungen konnten nicht deaktiviert werden für: {0}.</value></data>
+  <data name="EnhancementsRestored" xml:space="preserve"><value>Die Audioverbesserungen sind wieder wie zuvor.</value></data>
+  <data name="EnhancementsRestoreFailed" xml:space="preserve"><value>Einige Audiogeräte konnten nicht wiederhergestellt werden.</value></data>
   <data name="PlanReport" xml:space="preserve"><value>Planbericht speichern</value></data>
   <data name="DriversKept" xml:space="preserve"><value>Windows hat das Paket behalten (pnputil {0}): Möglicherweise verwendet es noch ein Gerät.</value></data>
 </root>

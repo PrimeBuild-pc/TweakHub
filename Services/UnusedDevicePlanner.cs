@@ -65,7 +65,7 @@ public static class UnusedDevicePlanner
             if (DeviceService.UnusedReason(device with { Present = true, Problem = 0, Status = "OK" }, spared) is not { } reason) continue;
             var excluded = !device.Present || device.Problem != 0 || device.Status != "OK" ? "PlanExcludedState"
                 : device.Rule?.Advice == DeviceAdvice.Avoid || device.Service.StartsWith("USBHUB", StringComparison.OrdinalIgnoreCase) ? "PlanExcludedAvoid"
-                : ExcludedClasses.Contains(device.Class) ? "PlanExcludedClass"
+                : ExcludedClasses.Contains(device.Class) && reason != "Devices:UnusedCardReader" ? "PlanExcludedClass"
                 : protectedIds.Contains(device.Id) ? "PlanExcludedProtected"
                 : defaultHosts.Contains(device.Id) ? "PlanExcludedAudioDefault" : null;
             if (excluded is not null) { plan.Add(new(device, PlanDecision.Excluded, "Devices:" + excluded)); continue; }
@@ -97,6 +97,12 @@ public static class UnusedDevicePlanner
                 return (PlanDecision.Review, "Devices:CautionVirtualNic");
             case "Devices:UnusedBluetooth":
                 return (PlanDecision.Review, "Devices:CautionBluetooth");
+            case "Devices:UnusedVirtualPrinter":
+                return (PlanDecision.Review, "Devices:CautionVirtualPrinter");
+            case "Devices:UnusedCamera":
+                return (PlanDecision.Review, "Devices:CautionCamera");
+            case "Devices:UnusedCardReader":
+                return (PlanDecision.Review, "Devices:CautionCardReader");
             case "Devices:UnusedAlways" or "Devices:UnusedVpn":
                 return (PlanDecision.Recommended, null);
             default: // another account's VPN, an unreadable profile, a slower second connection, a legacy port
