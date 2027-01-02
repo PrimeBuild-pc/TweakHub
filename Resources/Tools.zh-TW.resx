@@ -1469,7 +1469,7 @@ TweakHub 會下載不修補 Windows 的版本，檢查其 SHA-256 並載入一�
     <value>在具有 DLSS Frame Generation 的遊戲中，將其替換為 AMD FSR 3 Frame Generation。僅限單人遊戲：有反作弊的遊戲可能遭停權。</value>
   </data>
   <data name="DescriptionReShade" xml:space="preserve">
-    <value>為遊戲加入銳化、色彩校正等視覺效果。這是標準版；RenoDX 需要 reshade.me 上支援附加元件的版本。</value>
+    <value>為遊戲加入視覺效果以及 ReLimiter、RenoDX 等附加元件。這是完整支援附加元件的版本。僅限單人遊戲：有反作弊的遊戲可能封鎖你。</value>
   </data>
   <data name="DescriptionDisplayCommander" xml:space="preserve">
     <value>以 ReShade 附加元件形式執行的影格率限制與視窗管理工具。僅限單人遊戲：有反作弊的遊戲可能遭停權。</value>
@@ -1768,4 +1768,13 @@ TweakHub 會下載不修補 Windows 的版本，檢查其 SHA-256 並載入一�
   <data name="DescriptionANR" xml:space="preserve"><value>Apex Neural Rendering：適用於 DirectX 12 與 Vulkan 遊戲的神經網路超解析度、降噪與畫格生成，支援 NVIDIA、AMD 與 Intel。僅限單機：有反作弊的遊戲可能停權。</value></data>
   <data name="DescriptionWinRust" xml:space="preserve"><value>以 Rust 撰寫的工作列、檔案總管、搜尋、工作管理員與磁碟清理替代品，元件由你選擇。可能停用檔案總管與 Windows Search。安裝程式未簽署。</value></data>
   <data name="WinRustInstallDetails" xml:space="preserve"><value>TweakHub 會從 WinRust 官方 GitHub 發行頁下載，檢查 SHA-256 後啟動安裝程式，由你選擇要安裝的項目。它可能取代工作列與檔案總管，並停用 Windows Search。此檔案未簽署，Windows 可能會發出警告。請先建立還原點。</value></data>
+  <data name="OpenFolder" xml:space="preserve"><value>開啟資料夾</value></data>
+  <data name="InstallerRunDetails" xml:space="preserve"><value>TweakHub 從官方 GitHub 發行版下載 {0}，檢查大小與 SHA-256 後啟動安裝程式。此檔案可能未經程式碼簽署，Windows 可能會發出警告。</value></data>
+  <data name="DescriptionReLimiter" xml:space="preserve"><value>用於 VRR 螢幕影格節奏控制與 FPS 限制的 ReShade 附加元件。已在搭配 NVIDIA Reflex 的 64 位元 DirectX 12 上測試。沒有安裝程式：需透過 RHI 或手動逐一加入遊戲。僅限單人遊戲：有反作弊的遊戲可能封鎖你。</value></data>
+  <data name="DescriptionRhi" xml:space="preserve"><value>在整個遊戲庫中安裝與更新 ReShade、HDR 模組、DLSS 和影格限制器，支援備份與還原。它會下載可能被防毒軟體誤判的第三方 DLL。僅限單人遊戲：有反作弊的遊戲可能封鎖你。</value></data>
+  <data name="DescriptionMfgSuperMotion" xml:space="preserve"><value>以畫面擷取為基礎的免費影格生成與升頻，適用任何遊戲，最高 x12。原始碼可檢視，僅限非商業用途。外部影格生成可能增加延遲與畫面瑕疵；在多人遊戲中使用前請先確認反作弊規定。</value></data>
+  <data name="DescriptionCyberChef" xml:space="preserve"><value>以可重複使用的配方編碼、解密、雜湊及分析資料。完全在瀏覽器中執行：輸入內容不會離開電腦。</value></data>
+  <data name="DescriptionGhidra" xml:space="preserve"><value>NSA 推出的逆向工程框架，具備反組譯器與反編譯器。可攜版下載容量大，需要 JDK 25。</value></data>
+  <data name="DescriptionTruffleHog" xml:space="preserve"><value>在 Git 存放庫和檔案中尋找並驗證外洩密碼與金鑰的命令列工具。</value></data>
+  <data name="DescriptionWebCheck" xml:space="preserve"><value>線上分析網站：DNS、SSL、標頭、技術堆疊與攻擊面。你輸入的網址會傳送給該服務。</value></data>
 </root>

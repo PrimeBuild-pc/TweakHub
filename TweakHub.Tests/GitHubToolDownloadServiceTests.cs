@@ -79,13 +79,34 @@ public class GitHubToolDownloadServiceTests
     }
 
     [Test]
-    public void OnlyWinRustStartsItsInstallerAfterTheDownload()
+    public void OnlyInstallersAskToRunAndOnlyWinRustElevates()
     {
         var tool = new ExternalTool { DownloadUrl = "https://github.com/HuhDept/WinRust/releases/latest" };
         var source = GitHubToolDownloadService.SourceFor(tool, Architecture.X64);
         Assert.That(source?.InstallerName, Is.EqualTo("WinRust.exe"));
-        Assert.That(source?.Install, Is.True);
-        Assert.That(GitHubToolDownloadService.SourceFor(new ExternalTool { DownloadUrl = ReleasePage }, Architecture.X64)!.Install, Is.False);
+        Assert.That(source?.RunConfirmationKey, Is.Not.Null);
+        Assert.That(source?.Elevate, Is.True);
+        Assert.That(GitHubToolDownloadService.SourceFor(new ExternalTool { DownloadUrl = ReleasePage }, Architecture.X64)!.RunConfirmationKey, Is.Null);
+    }
+
+    [TestCase("RHI", "RankFTW/RHI", "RHI-2.9.7.9", "RHI-Setup.exe")]
+    [TestCase("MFG SUPER MOTION", "NODIX-TECH/MFG-SUPER-MOTION", "1.1.6", "MFG-SUPER-MOTION-Setup-1.1.6.exe")]
+    public async Task UpscalingInstallersAreVerifiedForTheirOwnTagFormat(string card, string repository, string tag, string name)
+    {
+        var api = $"https://api.github.com/repos/{repository}/releases/latest";
+        var assetUrl = $"https://github.com/{repository}/releases/download/{tag}/{name}";
+        ShortcutService.Instance.Initialize();
+        var tool = ShortcutService.Instance.ExternalTools.Single(entry => entry.Name == card);
+        var source = GitHubToolDownloadService.SourceFor(tool, Architecture.X64)!;
+        using var directory = new TestDirectory();
+        using var client = Client((api, Metadata(assetUrl, name, tag)), (assetUrl, Binary(Installer)));
+
+        var saved = await new GitHubToolDownloadService(client, () => directory.Path).DownloadAsync(source);
+
+        Assert.That(Path.GetFileName(saved), Is.EqualTo(name));
+        Assert.That(source.RunConfirmationKey, Is.Not.Null);
+        Assert.That(source.Elevate, Is.False);
+        Assert.That(GitHubToolDownloadService.SourceFor(tool, Architecture.Arm64), Is.Null);
     }
 
     [Test]

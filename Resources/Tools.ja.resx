@@ -1469,7 +1469,7 @@ TweakHub は Windows を改変しない版をダウンロードし、SHA-256 を
     <value>DLSS Frame Generation を搭載したゲームで、それを AMD FSR 3 Frame Generation に置き換えます。シングルプレイ専用：アンチチート対応ゲームでは BAN の恐れがあります。</value>
   </data>
   <data name="DescriptionReShade" xml:space="preserve">
-    <value>シャープ化や色補正などの視覚効果をゲームに追加します。これは標準版です。RenoDX には reshade.me で配布されているアドオン対応版が必要です。</value>
+    <value>ゲームに映像効果と ReLimiter や RenoDX などのアドオンを追加します。これはアドオンを完全サポートする版です。シングルプレイ専用：アンチチート搭載ゲームでは BAN される可能性があります。</value>
   </data>
   <data name="DescriptionDisplayCommander" xml:space="preserve">
     <value>ReShade のアドオンとして動作する、フレームレート制限とウィンドウ管理のツール。シングルプレイ専用：アンチチート対応ゲームでは BAN の恐れがあります。</value>
@@ -1768,4 +1768,13 @@ TweakHub は Windows を改変しない版をダウンロードし、SHA-256 を
   <data name="DescriptionANR" xml:space="preserve"><value>Apex Neural Rendering：DirectX 12 と Vulkan のゲーム向けのニューラル アップスケーリング、ノイズ除去、フレーム生成。NVIDIA、AMD、Intel 対応。シングルプレイ専用：アンチチート搭載ゲームでは BAN される恐れがあります。</value></data>
   <data name="DescriptionWinRust" xml:space="preserve"><value>タスクバー、ファイル管理、検索、タスク マネージャー、ディスク クリーンアップを置き換える Rust 製ツール。コンポーネントは自分で選べます。エクスプローラーと Windows Search を無効にする場合があります。インストーラーは未署名です。</value></data>
   <data name="WinRustInstallDetails" xml:space="preserve"><value>TweakHub は WinRust を公式の GitHub リリースからダウンロードし、SHA-256 を確認してインストーラーを起動します。インストールする内容はそこで選びます。タスクバーやエクスプローラーの置き換え、Windows Search の無効化が行われる場合があります。ファイルは未署名のため、Windows が警告することがあります。先に復元ポイントを作成してください。</value></data>
+  <data name="OpenFolder" xml:space="preserve"><value>フォルダーを開く</value></data>
+  <data name="InstallerRunDetails" xml:space="preserve"><value>TweakHub は {0} を公式の GitHub リリースからダウンロードし、サイズと SHA-256 を確認してインストーラーを起動します。ファイルが署名されていない場合、Windows が警告することがあります。</value></data>
+  <data name="DescriptionReLimiter" xml:space="preserve"><value>VRR ディスプレイ向けのフレームペーシングと FPS 制限を行う ReShade アドオン。NVIDIA Reflex を使う 64 ビット DirectX 12 で検証されています。インストーラーはなく、RHI または手動でゲームごとに追加します。シングルプレイ専用：アンチチート搭載ゲームでは BAN される可能性があります。</value></data>
+  <data name="DescriptionRhi" xml:space="preserve"><value>ゲームライブラリ全体で ReShade、HDR Mod、DLSS、フレームリミッターを導入・更新し、バックアップと復元に対応します。ダウンロードするサードパーティ製 DLL はウイルス対策ソフトに誤検知されることがあります。シングルプレイ専用：アンチチート搭載ゲームでは BAN される可能性があります。</value></data>
+  <data name="DescriptionMfgSuperMotion" xml:space="preserve"><value>画面キャプチャ方式の無料フレーム生成とアップスケーリング。あらゆるゲームで最大 x12。ソース公開・非商用。外部フレーム生成は遅延や映像の乱れを増やすことがあります。マルチプレイで使う前にアンチチートの規約を確認してください。</value></data>
+  <data name="DescriptionCyberChef" xml:space="preserve"><value>再利用できるレシピでデータの変換、復号、ハッシュ計算、解析を行います。すべてブラウザー内で動作し、入力内容は PC の外に送られません。</value></data>
+  <data name="DescriptionGhidra" xml:space="preserve"><value>NSA 製のリバースエンジニアリング基盤。逆アセンブラーと逆コンパイラーを備えます。サイズの大きいポータブル版で、JDK 25 が必要です。</value></data>
+  <data name="DescriptionTruffleHog" xml:space="preserve"><value>Git リポジトリやファイルから漏えいしたパスワードやキーを見つけて検証するコマンドラインツール。</value></data>
+  <data name="DescriptionWebCheck" xml:space="preserve"><value>Web サイトのオンライン解析：DNS、SSL、ヘッダー、使用技術、攻撃対象領域。入力したアドレスはサービスに送信されます。</value></data>
 </root>

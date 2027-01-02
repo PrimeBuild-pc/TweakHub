@@ -1469,7 +1469,7 @@ TweakHub завантажує версію, яка не модифікує Windo
     <value>Замінює DLSS Frame Generation на AMD FSR 3 Frame Generation в іграх, де вона є. Лише для одиночних ігор: з античитом можливий бан.</value>
   </data>
   <data name="DescriptionReShade" xml:space="preserve">
-    <value>Додає в ігри візуальні ефекти, як-от різкість і корекцію кольору. Це стандартна версія; для RenoDX потрібна версія з підтримкою доповнень із reshade.me.</value>
+    <value>Додає в ігри візуальні ефекти й доповнення, як-от ReLimiter і RenoDX. Це версія з повною підтримкою доповнень. Лише одиночні ігри: ігри з античитом можуть заблокувати вас.</value>
   </data>
   <data name="DescriptionDisplayCommander" xml:space="preserve">
     <value>Обмежувач частоти кадрів і менеджер вікон, що працює як доповнення ReShade. Лише для одиночних ігор: з античитом можливий бан.</value>
@@ -1768,4 +1768,13 @@ TweakHub завантажує версію, яка не модифікує Windo
   <data name="DescriptionANR" xml:space="preserve"><value>Apex Neural Rendering: нейронне масштабування, шумозаглушення та генерація кадрів в іграх DirectX 12 і Vulkan на NVIDIA, AMD та Intel. Лише одиночні ігри: в іграх з античитом можливий бан.</value></data>
   <data name="DescriptionWinRust" xml:space="preserve"><value>Заміни на Rust для панелі завдань, файлового менеджера, пошуку, диспетчера завдань і очищення диска; компоненти ви обираєте самі. Може вимкнути Провідник і Windows Search. Інсталятор не підписаний.</value></data>
   <data name="WinRustInstallDetails" xml:space="preserve"><value>TweakHub завантажує WinRust з офіційних релізів на GitHub, перевіряє SHA-256 і запускає інсталятор, де ви обираєте, що встановлювати. Він може замінити панель завдань і Провідник та вимкнути Windows Search. Файл не підписаний, тому Windows може показати попередження. Спершу створіть точку відновлення.</value></data>
+  <data name="OpenFolder" xml:space="preserve"><value>Відкрити папку</value></data>
+  <data name="InstallerRunDetails" xml:space="preserve"><value>TweakHub завантажує {0} з офіційних релізів на GitHub, перевіряє розмір і SHA-256 та запускає інсталятор. Файл може бути без цифрового підпису, тому Windows може показати попередження.</value></data>
+  <data name="DescriptionReLimiter" xml:space="preserve"><value>Доповнення ReShade для рівномірної подачі кадрів і обмеження FPS на VRR-дисплеях. Перевірено на 64-бітному DirectX 12 з NVIDIA Reflex. Інсталятора немає: додається в кожну гру через RHI або вручну. Лише одиночні ігри: ігри з античитом можуть заблокувати вас.</value></data>
+  <data name="DescriptionRhi" xml:space="preserve"><value>Встановлює й оновлює ReShade, HDR-моди, DLSS та обмежувачі кадрів у вашій бібліотеці ігор, з резервною копією та відкатом. Завантажує сторонні DLL, які антивірус може помилково позначити. Лише одиночні ігри: ігри з античитом можуть заблокувати вас.</value></data>
+  <data name="DescriptionMfgSuperMotion" xml:space="preserve"><value>Безкоштовна генерація кадрів і масштабування на основі захоплення екрана для будь-якої гри, до x12. Код доступний для перегляду, лише некомерційне використання. Зовнішня генерація кадрів може додавати затримку й артефакти; перед мережевою грою перевірте правила античиту.</value></data>
+  <data name="DescriptionCyberChef" xml:space="preserve"><value>Кодує, розшифровує, хешує й аналізує дані за допомогою багаторазових рецептів. Працює повністю в браузері: введені дані не залишають ПК.</value></data>
+  <data name="DescriptionGhidra" xml:space="preserve"><value>Платформа реверс-інжинірингу від АНБ з дизасемблером і декомпілятором. Велике портативне завантаження, потребує JDK 25.</value></data>
+  <data name="DescriptionTruffleHog" xml:space="preserve"><value>Інструмент командного рядка, що знаходить і перевіряє витоки паролів і ключів у Git-репозиторіях та файлах.</value></data>
+  <data name="DescriptionWebCheck" xml:space="preserve"><value>Онлайн-аналіз сайту: DNS, SSL, заголовки, технології та поверхня атаки. Введена адреса надсилається сервісу.</value></data>
 </root>

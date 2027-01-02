@@ -1469,7 +1469,7 @@ You then have {2} seconds to confirm that it still works. Without confirmation T
     <value>Replaces DLSS Frame Generation with AMD FSR 3 Frame Generation in games that include it. Single-player only: anti-cheat games can ban you.</value>
   </data>
   <data name="DescriptionReShade" xml:space="preserve">
-    <value>Adds visual effects such as sharpening and color correction to games. This is the standard version; RenoDX needs the one with add-on support from reshade.me.</value>
+    <value>Adds visual effects and add-ons such as ReLimiter and RenoDX to games. This is the version with full add-on support. Single-player only: anti-cheat games can ban you.</value>
   </data>
   <data name="DescriptionDisplayCommander" xml:space="preserve">
     <value>Frame-rate limiter and window manager that runs as a ReShade add-on. Single-player only: anti-cheat games can ban you.</value>
@@ -1768,4 +1768,13 @@ You then have {2} seconds to confirm that it still works. Without confirmation T
   <data name="DescriptionANR" xml:space="preserve"><value>Apex Neural Rendering: neural upscaling, denoising and frame generation for DirectX 12 and Vulkan games, on NVIDIA, AMD and Intel. Single-player only: anti-cheat games can ban you.</value></data>
   <data name="DescriptionWinRust" xml:space="preserve"><value>Rust replacements for the taskbar, file manager, search, task manager and disk cleanup; you pick the components. It can turn off Explorer and Windows Search. Unsigned installer.</value></data>
   <data name="WinRustInstallDetails" xml:space="preserve"><value>TweakHub downloads WinRust from its official GitHub releases, checks its SHA-256 and starts the installer, where you choose what to install. It can replace the taskbar and Explorer and turn off Windows Search. The file is not code-signed, so Windows may warn you. Create a restore point first.</value></data>
+  <data name="OpenFolder" xml:space="preserve"><value>Open folder</value></data>
+  <data name="InstallerRunDetails" xml:space="preserve"><value>TweakHub downloads {0} from its official GitHub releases, checks its size and SHA-256 and starts the installer. The file may not be code-signed, so Windows may warn you.</value></data>
+  <data name="DescriptionReLimiter" xml:space="preserve"><value>ReShade add-on for frame pacing and FPS limiting on VRR displays. Tested on 64-bit DirectX 12 with NVIDIA Reflex. No installer: add it per game with RHI or by hand. Single-player only: anti-cheat games can ban you.</value></data>
+  <data name="DescriptionRhi" xml:space="preserve"><value>Installs and updates ReShade, HDR mods, DLSS and frame limiters across your game library, with backup and rollback. It downloads third-party DLLs that antivirus software may flag by mistake. Single-player only: anti-cheat games can ban you.</value></data>
+  <data name="DescriptionMfgSuperMotion" xml:space="preserve"><value>Free capture-based frame generation and upscaling for any game, up to x12. Source-available, non-commercial. External frame generation can add latency and artifacts; check anti-cheat rules before using it in multiplayer games.</value></data>
+  <data name="DescriptionCyberChef" xml:space="preserve"><value>Encodes, decrypts, hashes and analyzes data with reusable recipes. Runs entirely in your browser: your input never leaves the PC.</value></data>
+  <data name="DescriptionGhidra" xml:space="preserve"><value>Reverse engineering framework by the NSA with disassembler and decompiler. Large portable download that requires JDK 25.</value></data>
+  <data name="DescriptionTruffleHog" xml:space="preserve"><value>Command-line tool that finds and verifies leaked passwords and keys in Git repositories and files.</value></data>
+  <data name="DescriptionWebCheck" xml:space="preserve"><value>Online analysis of a website: DNS, SSL, headers, technologies and attack surface. The address you enter is sent to the service.</value></data>
 </root>

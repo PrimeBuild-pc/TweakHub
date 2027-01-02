@@ -1469,7 +1469,7 @@ Vous aurez ensuite {2} secondes pour confirmer qu’il fonctionne toujours. Sans
     <value>Remplace DLSS Frame Generation par AMD FSR 3 Frame Generation dans les jeux qui l'intègrent. Jeux solo uniquement : avec un anti-triche, risque de bannissement.</value>
   </data>
   <data name="DescriptionReShade" xml:space="preserve">
-    <value>Ajoute aux jeux des effets visuels comme la netteté et la correction des couleurs. Il s'agit de la version standard ; RenoDX nécessite celle qui prend en charge les add-ons, sur reshade.me.</value>
+    <value>Ajoute aux jeux des effets visuels et des modules comme ReLimiter et RenoDX. Il s'agit de la version avec prise en charge complète des modules. Solo uniquement : les jeux avec anti-triche peuvent vous bannir.</value>
   </data>
   <data name="DescriptionDisplayCommander" xml:space="preserve">
     <value>Limiteur d'images par seconde et gestionnaire de fenêtres qui fonctionne comme add-on de ReShade. Jeux solo uniquement : avec un anti-triche, risque de bannissement.</value>
@@ -1768,4 +1768,13 @@ Vous aurez ensuite {2} secondes pour confirmer qu’il fonctionne toujours. Sans
   <data name="DescriptionANR" xml:space="preserve"><value>Apex Neural Rendering : mise à l'échelle neuronale, débruitage et génération d'images pour les jeux DirectX 12 et Vulkan, sur NVIDIA, AMD et Intel. Solo uniquement : les jeux avec anti-triche peuvent vous bannir.</value></data>
   <data name="DescriptionWinRust" xml:space="preserve"><value>Remplacements en Rust de la barre des tâches, du gestionnaire de fichiers, de la recherche, du gestionnaire des tâches et du nettoyage de disque ; vous choisissez les composants. Peut désactiver l’Explorateur et Windows Search. Installateur non signé.</value></data>
   <data name="WinRustInstallDetails" xml:space="preserve"><value>TweakHub télécharge WinRust depuis ses versions officielles sur GitHub, vérifie son SHA-256 et lance l’installateur, où vous choisissez quoi installer. Il peut remplacer la barre des tâches et l’Explorateur et désactiver Windows Search. Le fichier n’est pas signé : Windows peut afficher un avertissement. Créez d’abord un point de restauration.</value></data>
+  <data name="OpenFolder" xml:space="preserve"><value>Ouvrir le dossier</value></data>
+  <data name="InstallerRunDetails" xml:space="preserve"><value>TweakHub télécharge {0} depuis ses versions officielles sur GitHub, vérifie sa taille et son SHA-256, puis lance le programme d'installation. Le fichier n'est peut-être pas signé : Windows peut afficher un avertissement.</value></data>
+  <data name="DescriptionReLimiter" xml:space="preserve"><value>Module ReShade de cadencement d'images et de limitation des FPS sur les écrans VRR. Testé en DirectX 12 64 bits avec NVIDIA Reflex. Pas d'installateur : à ajouter jeu par jeu avec RHI ou à la main. Solo uniquement : les jeux avec anti-triche peuvent vous bannir.</value></data>
+  <data name="DescriptionRhi" xml:space="preserve"><value>Installe et met à jour ReShade, les mods HDR, DLSS et les limiteurs d'images dans votre bibliothèque de jeux, avec sauvegarde et retour arrière. Télécharge des DLL tierces que l'antivirus peut signaler à tort. Solo uniquement : les jeux avec anti-triche peuvent vous bannir.</value></data>
+  <data name="DescriptionMfgSuperMotion" xml:space="preserve"><value>Génération d'images et mise à l'échelle gratuites par capture pour tous les jeux, jusqu'à x12. Code source consultable, usage non commercial. La génération externe peut ajouter de la latence et des artefacts ; vérifiez les règles anti-triche avant de jouer en multijoueur.</value></data>
+  <data name="DescriptionCyberChef" xml:space="preserve"><value>Encode, déchiffre, calcule des empreintes et analyse des données avec des recettes réutilisables. Fonctionne entièrement dans le navigateur : vos données ne quittent pas le PC.</value></data>
+  <data name="DescriptionGhidra" xml:space="preserve"><value>Environnement de rétro-ingénierie de la NSA avec désassembleur et décompilateur. Téléchargement portable volumineux nécessitant JDK 25.</value></data>
+  <data name="DescriptionTruffleHog" xml:space="preserve"><value>Outil en ligne de commande qui trouve et vérifie les mots de passe et clés exposés dans les dépôts Git et les fichiers.</value></data>
+  <data name="DescriptionWebCheck" xml:space="preserve"><value>Analyse en ligne d'un site web : DNS, SSL, en-têtes, technologies et surface d'attaque. L'adresse saisie est envoyée au service.</value></data>
 </root>

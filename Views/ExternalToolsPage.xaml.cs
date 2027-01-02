@@ -39,11 +39,13 @@ namespace TweakHub.Views
                 ThirdPartyScriptService.MariusHeier.FirstOrDefault(script => script.PageUrl == Tool.DownloadUrl);
             public bool HasDriverLauncher => !Tool.IsCustom &&
                 Tool.WingetId is "lostindark.DriverStoreExplorer" or "GlennDelahoy.SnappyDriverInstallerOrigin";
+            public bool HasLauncher => InstalledToolInventory.HasLauncher(Tool);
+            private bool CanOpenFolder => HasLauncher && LocalInstallation is { Executable: null, Location: not null };
             public string? SecondaryAction => Script is not null ? L.Get("Devices:ScriptRun")
                 : IsManagedSecurityTool ? L.Get("Tools:OpenProject")
                 : IsHidusbf ? L.Get("Tools:HidusbfManage")
                 : Tool.ReleasesUrl is not null ? L.Get("Tools:OpenReleases")
-                : HasDriverLauncher && CanUninstall ? L.Get("Devices:DriverOpenTool") : null;
+                : HasLauncher && CanUninstall ? L.Get("Devices:DriverOpenTool") : null;
             public bool CanRunSecondaryAction => SecondaryAction is not null;
             public string SecondaryAutomationName => $"{Tool.Name}. {SecondaryAction}";
             public bool IsManagedSecurityTool => SecurityToolInstaller.CanRunInstallers &&
@@ -53,14 +55,15 @@ namespace TweakHub.Views
             public bool IsWinget => !string.IsNullOrWhiteSpace(Tool.WingetId);
             public InstalledTool? LocalInstallation { get; private set; }
             public bool CanSelect => CanUninstall || IsWinget && _isInstalled == false && LocalInstallation is null;
-            public bool CanRunAction => !IsWinget || CanSelect || LocalInstallation?.Executable is not null;
+            public bool CanRunAction => !IsWinget || CanSelect || LocalInstallation?.Executable is not null || CanOpenFolder;
             public bool CanUninstall => IsWinget && _isInstalled == true;
             public string ActionText => CanUninstall ? $"{L.Get("Tools:Installed")} · {L.Get("Tools:UpdatePackage")}"
+                : CanOpenFolder ? L.Get("Tools:OpenFolder")
                 : LocalInstallation is not null ? L.Get(LocalInstallation.Executable is null ? "Tools:Installed" : "Devices:DriverOpenTool")
                 : IsManagedSecurityTool ? L.Get("Tools:InstallAndOpen")
                 : CanRunAction ? GetActionText(Tool) : L.Get("Maintenance:Unknown");
             public string ActionIcon => !CanUninstall && LocalInstallation is not null
-                ? LocalInstallation.Executable is null ? "\uE73E" : "\uE8A7"
+                ? CanOpenFolder ? "\uE838" : LocalInstallation.Executable is null ? "\uE73E" : "\uE8A7"
                 : IsManagedSecurityTool ? "\uE896" : CanRunAction ? GetDownloadIcon(Tool) : "\uE9CE";
             public string ToolIcon => ShortcutService.CategoryIcon(Tool.Category);
             public string AutomationName => $"{Tool.Name}. {ActionText}";
@@ -502,8 +505,8 @@ namespace TweakHub.Views
                     Process.Start(new ProcessStartInfo(item.Tool.DownloadUrl) { UseShellExecute = true })?.Dispose();
                 else if (item.Tool.ReleasesUrl is { } releasesUrl)
                     Process.Start(new ProcessStartInfo(releasesUrl) { UseShellExecute = true });
-                else if (item.HasDriverLauncher)
-                    await OpenDriverToolAsync(item, owner);
+                else if (item.HasLauncher)
+                    await OpenInstalledToolAsync(item, owner);
             }
             catch (Exception ex) { await AppDialog.ShowErrorAsync(owner, item.Tool.Name, ex.Message); }
             finally { card.IsEnabled = true; }
@@ -517,22 +520,27 @@ namespace TweakHub.Views
             catch (Win32Exception ex) { await AppDialog.ShowErrorAsync(Window.GetWindow(this), item.Tool.Name, ex.Message); }
         }
 
-        private async Task OpenDriverToolAsync(ToolItem item, Window? owner)
+        private async Task OpenInstalledToolAsync(ToolItem item, Window? owner)
         {
             var tool = item.Tool;
             var target = item.LocalInstallation?.Executable;
             if (!File.Exists(target))
             {
-                if (item.IsInstalled != true)
+                target = null;
+                if (item.IsInstalled == true)
+                {
+                    var script = $"ConvertTo-Json -Compress -InputObject @(Get-StartApps | Where-Object Name -eq {PowerShellService.Literal(tool.Name)} | Select-Object -ExpandProperty AppID)" + PowerShellService.AsciiJson;
+                    var response = await PowerShellService.Instance.ExecuteScriptAsync(script, timeout: TimeSpan.FromSeconds(30));
+                    var id = response.Success ? UniqueLauncher(JsonSerializer.Deserialize<string[]>(response.Output) ?? []) : null;
+                    if (id is not null) target = @"shell:AppsFolder\" + id;
+                }
+                // No launcher identified: show the installation folder so it can be started from there.
+                if (target is null && Directory.Exists(item.LocalInstallation?.Location)) target = item.LocalInstallation!.Location;
+                if (target is null)
                 {
                     await AppDialog.ShowErrorAsync(owner, tool.Name, L.Format("Devices:DriverOpenManually", tool.Name));
                     return;
                 }
-                var script = $"ConvertTo-Json -Compress -InputObject @(Get-StartApps | Where-Object Name -eq {PowerShellService.Literal(tool.Name)} | Select-Object -ExpandProperty AppID)" + PowerShellService.AsciiJson;
-                var response = await PowerShellService.Instance.ExecuteScriptAsync(script, timeout: TimeSpan.FromSeconds(30));
-                var id = response.Success ? UniqueLauncher(JsonSerializer.Deserialize<string[]>(response.Output) ?? []) : null;
-                if (id is null) { await AppDialog.ShowErrorAsync(owner, tool.Name, L.Format("Devices:DriverOpenManually", tool.Name)); return; }
-                target = @"shell:AppsFolder\" + id;
             }
 
             var start = new ProcessStartInfo(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe"));
@@ -553,7 +561,7 @@ namespace TweakHub.Views
             var location = item.LocalInstallation?.Location;
             await AppDialog.ShowAsync(owner, tool.Name, location is null
                 ? L.Get("Tools:InstallFolderUnknown") : L.Format("Tools:InstallFolder", location));
-            if (open == true) await OpenDriverToolAsync(item, owner);
+            if (open == true) await OpenInstalledToolAsync(item, owner);
         }
 
         private async Task RunScriptAsync(ThirdPartyScript script)
@@ -620,10 +628,12 @@ namespace TweakHub.Views
                     !await AppDialog.ConfirmAsync(owner, tool.Name, L.Get("Devices:BoosterExternal"))) return;
                 if (item.IsManagedSecurityTool)
                     await RunManagedSecurityToolAsync(item, owner);
+                else if (item.HasLauncher && !item.CanUninstall && item.LocalInstallation is not null)
+                    await OpenInstalledToolAsync(item, owner);
                 else if (item.IsWinget && string.IsNullOrWhiteSpace(tool.PowerShellCommand))
                 {
                     if (item.CanUninstall) await RunPackageOperationAsync(() => InstallOrUpgradeAsync(item));
-                    else if (item.LocalInstallation?.Executable is not null) await OpenDriverToolAsync(item, owner);
+                    else if (item.LocalInstallation?.Executable is not null) await OpenInstalledToolAsync(item, owner);
                     else await InstallToolAsync(item, owner);
                 }
                 else if (GitHubToolDownloadService.SourceFor(tool) is { } source)
@@ -716,7 +726,7 @@ namespace TweakHub.Views
 
         private async Task DownloadGitHubInstallerAsync(ExternalTool tool, GitHubToolDownloadService.ReleaseSource source, Window? owner)
         {
-            if (source.Install && !await AppDialog.ConfirmAsync(owner, tool.Name, L.Get("Tools:WinRustInstallDetails"),
+            if (source.RunConfirmationKey is { } confirmation && !await AppDialog.ConfirmAsync(owner, tool.Name, L.Format(confirmation, tool.Name),
                     L.Get("Tools:ManagedConfirmInstall"), L.Get("Tools:Cancel")))
                 return;
             _progress.Report(new ToolProgress(tool.Name, 0, L.Get("Tools:ExternalToolsPageDownloading")));
@@ -738,12 +748,14 @@ namespace TweakHub.Views
 
             var message = L.Format("Tools:InstallerSaved", Path.GetFileName(path));
             _progress.Report(new ToolProgress(tool.Name, 100, message, IsCompleted: true, Success: true));
-            if (source.Install)
+            if (source.RunConfirmationKey is not null)
             {
                 // The verified installer picks its own components; SmartScreen still checks it (unsigned download).
                 try
                 {
-                    Process.Start(new ProcessStartInfo(path) { UseShellExecute = true, Verb = "runas" })?.Dispose();
+                    using var installer = Process.Start(new ProcessStartInfo(path) { UseShellExecute = true, Verb = source.Elevate ? "runas" : string.Empty });
+                    if (installer is not null) await installer.WaitForExitAsync();
+                    await RefreshInstalledAsync(); // the card turns into Open once the app is registered
                     return;
                 }
                 catch (Win32Exception ex) { await AppDialog.ShowErrorAsync(owner, tool.Name, $"{ex.Message}\n{path}"); }

@@ -1469,7 +1469,7 @@ TweakHub 会下载不修改 Windows 的版本，核对其 SHA-256 并加载一�
     <value>在带有 DLSS Frame Generation 的游戏中，将其替换为 AMD FSR 3 Frame Generation。仅限单人游戏：带反作弊的游戏可能导致封号。</value>
   </data>
   <data name="DescriptionReShade" xml:space="preserve">
-    <value>为游戏添加锐化、色彩校正等视觉效果。这是标准版；RenoDX 需要 reshade.me 上支持插件的版本。</value>
+    <value>为游戏添加画面特效以及 ReLimiter、RenoDX 等插件。这是支持完整插件功能的版本。仅限单人游戏：带反作弊的游戏可能封禁你。</value>
   </data>
   <data name="DescriptionDisplayCommander" xml:space="preserve">
     <value>作为 ReShade 插件运行的帧率限制和窗口管理工具。仅限单人游戏：带反作弊的游戏可能导致封号。</value>
@@ -1768,4 +1768,13 @@ TweakHub 会下载不修改 Windows 的版本，核对其 SHA-256 并加载一�
   <data name="DescriptionANR" xml:space="preserve"><value>Apex Neural Rendering：面向 DirectX 12 和 Vulkan 游戏的神经网络超分、降噪和帧生成，支持 NVIDIA、AMD 和 Intel。仅限单机：带反作弊的游戏可能封号。</value></data>
   <data name="DescriptionWinRust" xml:space="preserve"><value>用 Rust 编写的任务栏、文件管理器、搜索、任务管理器和磁盘清理替代品，组件由你选择。可能关闭资源管理器和 Windows Search。安装程序未签名。</value></data>
   <data name="WinRustInstallDetails" xml:space="preserve"><value>TweakHub 会从 WinRust 官方 GitHub 发布页下载它，校验 SHA-256，然后启动安装程序，由你选择要安装的内容。它可能替换任务栏和资源管理器，并关闭 Windows Search。该文件未签名，Windows 可能会发出警告。请先创建还原点。</value></data>
+  <data name="OpenFolder" xml:space="preserve"><value>打开文件夹</value></data>
+  <data name="InstallerRunDetails" xml:space="preserve"><value>TweakHub 从官方 GitHub 发行版下载 {0}，校验大小和 SHA-256 后启动安装程序。该文件可能未经代码签名，Windows 可能会发出警告。</value></data>
+  <data name="DescriptionReLimiter" xml:space="preserve"><value>用于 VRR 显示器帧节奏控制和 FPS 限制的 ReShade 插件。已在搭配 NVIDIA Reflex 的 64 位 DirectX 12 上测试。没有安装程序：需通过 RHI 或手动逐个游戏添加。仅限单人游戏：带反作弊的游戏可能封禁你。</value></data>
+  <data name="DescriptionRhi" xml:space="preserve"><value>在整个游戏库中安装和更新 ReShade、HDR 模组、DLSS 和帧率限制器，支持备份和回滚。它会下载可能被杀毒软件误报的第三方 DLL。仅限单人游戏：带反作弊的游戏可能封禁你。</value></data>
+  <data name="DescriptionMfgSuperMotion" xml:space="preserve"><value>基于画面捕获的免费帧生成与超分辨率，适用于任何游戏，最高 x12。源码可见，仅限非商业用途。外部帧生成可能增加延迟和画面瑕疵；在多人游戏中使用前请查看反作弊规则。</value></data>
+  <data name="DescriptionCyberChef" xml:space="preserve"><value>用可复用的配方对数据进行编码、解密、哈希和分析。完全在浏览器中运行：输入内容不会离开电脑。</value></data>
+  <data name="DescriptionGhidra" xml:space="preserve"><value>NSA 推出的逆向工程框架，带反汇编器和反编译器。便携版下载体积大，需要 JDK 25。</value></data>
+  <data name="DescriptionTruffleHog" xml:space="preserve"><value>在 Git 仓库和文件中查找并验证泄露的密码和密钥的命令行工具。</value></data>
+  <data name="DescriptionWebCheck" xml:space="preserve"><value>在线分析网站：DNS、SSL、响应头、技术栈和攻击面。你输入的网址会发送给该服务。</value></data>
 </root>

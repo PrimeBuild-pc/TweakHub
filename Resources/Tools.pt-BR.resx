@@ -1469,7 +1469,7 @@ Depois você terá {2} segundos para confirmar que ele continua funcionando. Sem
     <value>Substitui o DLSS Frame Generation pelo AMD FSR 3 Frame Generation nos jogos que o incluem. Só em jogos solo: com anti-cheat há risco de banimento.</value>
   </data>
   <data name="DescriptionReShade" xml:space="preserve">
-    <value>Adiciona aos jogos efeitos visuais como nitidez e correção de cores. Esta é a versão padrão; o RenoDX precisa da versão com suporte a complementos, de reshade.me.</value>
+    <value>Adiciona efeitos visuais e complementos como ReLimiter e RenoDX aos jogos. Esta é a versão com suporte completo a complementos. Somente um jogador: jogos com anti-cheat podem banir você.</value>
   </data>
   <data name="DescriptionDisplayCommander" xml:space="preserve">
     <value>Limitador de quadros e gerenciador de janelas que funciona como complemento do ReShade. Só em jogos solo: com anti-cheat há risco de banimento.</value>
@@ -1768,4 +1768,13 @@ Depois você terá {2} segundos para confirmar que ele continua funcionando. Sem
   <data name="DescriptionANR" xml:space="preserve"><value>Apex Neural Rendering: upscaling neural, redução de ruído e geração de quadros para jogos DirectX 12 e Vulkan, em NVIDIA, AMD e Intel. Somente um jogador: jogos com anticheat podem banir você.</value></data>
   <data name="DescriptionWinRust" xml:space="preserve"><value>Substitutos em Rust para a barra de tarefas, o gerenciador de arquivos, a pesquisa, o gerenciador de tarefas e a limpeza de disco; você escolhe os componentes. Pode desativar o Explorer e o Windows Search. Instalador sem assinatura.</value></data>
   <data name="WinRustInstallDetails" xml:space="preserve"><value>O TweakHub baixa o WinRust das releases oficiais no GitHub, confere o SHA-256 e inicia o instalador, onde você escolhe o que instalar. Ele pode substituir a barra de tarefas e o Explorer e desativar o Windows Search. O arquivo não é assinado, então o Windows pode avisar. Crie antes um ponto de restauração.</value></data>
+  <data name="OpenFolder" xml:space="preserve"><value>Abrir pasta</value></data>
+  <data name="InstallerRunDetails" xml:space="preserve"><value>O TweakHub baixa {0} das versões oficiais no GitHub, confere o tamanho e o SHA-256 e inicia o instalador. O arquivo pode não ser assinado, então o Windows pode exibir um aviso.</value></data>
+  <data name="DescriptionReLimiter" xml:space="preserve"><value>Complemento do ReShade para cadência de quadros e limite de FPS em telas VRR. Testado em DirectX 12 de 64 bits com NVIDIA Reflex. Sem instalador: é adicionado jogo a jogo pelo RHI ou manualmente. Somente um jogador: jogos com anti-cheat podem banir você.</value></data>
+  <data name="DescriptionRhi" xml:space="preserve"><value>Instala e atualiza ReShade, mods HDR, DLSS e limitadores de quadros na sua biblioteca de jogos, com backup e reversão. Baixa DLLs de terceiros que o antivírus pode acusar por engano. Somente um jogador: jogos com anti-cheat podem banir você.</value></data>
+  <data name="DescriptionMfgSuperMotion" xml:space="preserve"><value>Geração de quadros e upscaling gratuitos baseados em captura para qualquer jogo, até x12. Código disponível, uso não comercial. A geração externa pode adicionar latência e artefatos; confira as regras de anti-cheat antes de usar no multijogador.</value></data>
+  <data name="DescriptionCyberChef" xml:space="preserve"><value>Codifica, descriptografa, calcula hashes e analisa dados com receitas reutilizáveis. Roda inteiramente no navegador: o que você digita não sai do PC.</value></data>
+  <data name="DescriptionGhidra" xml:space="preserve"><value>Framework de engenharia reversa da NSA com desmontador e descompilador. Download portátil grande que exige JDK 25.</value></data>
+  <data name="DescriptionTruffleHog" xml:space="preserve"><value>Ferramenta de linha de comando que encontra e verifica senhas e chaves vazadas em repositórios Git e arquivos.</value></data>
+  <data name="DescriptionWebCheck" xml:space="preserve"><value>Análise online de um site: DNS, SSL, cabeçalhos, tecnologias e superfície de ataque. O endereço digitado é enviado ao serviço.</value></data>
 </root>
