@@ -37,6 +37,9 @@
   <data name="NvidiaNow" xml:space="preserve"><value>目前：{0}</value></data>
   <data name="NvidiaSuggested" xml:space="preserve"><value>建議：{0}</value></data>
   <data name="NvidiaAlreadySet" xml:space="preserve"><value>已設為建議值。</value></data>
+  <data name="NvidiaFindProfiles" xml:space="preserve"><value>在找 NVIDIA 設定檔（.nip）嗎？</value></data>
+  <data name="NvidiaJoinDiscord" xml:space="preserve"><value>還不是成員？立即加入</value></data>
+  <data name="NvidiaOpenInspector" xml:space="preserve"><value>在「外部工具」中開啟 NVIDIA Profile Inspector</value></data>
   <data name="NvidiaDriverDefault" xml:space="preserve"><value>{0}（驅動程式預設值）</value></data>
   <data name="NvidiaDriverDecides" xml:space="preserve"><value>由驅動程式決定</value></data>
   <data name="NvidiaApplicationDecides" xml:space="preserve"><value>由應用程式決定</value></data>
@@ -51,11 +54,11 @@
   <data name="NvidiaShaderCacheName" xml:space="preserve"><value>著色器快取大小</value></data>
   <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>讓驅動程式保留所有已編譯的著色器，使遊戲減少重新編譯（這可能造成卡頓）。代價：佔用更多磁碟空間。</value></data>
   <data name="NvidiaPowerModeName" xml:space="preserve"><value>電源管理模式</value></data>
-  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>當程式使用顯示卡時維持高時脈，而不是在輕負載時降頻。當影格率隨時脈下降時可能有幫助。代價：耗電、發熱和噪音增加；使用電池時請避免。</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>「最佳電源」是驅動程式的預設值，會在遊戲不需要時讓顯示卡降頻。「偏好最高效能」則維持高時脈：當影格率隨時脈下降時可能有幫助，但耗電、發熱和噪音會增加。</value></data>
   <data name="NvidiaPreRenderedName" xml:space="preserve"><value>預先渲染影格最大數量</value></data>
   <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>處理器只提前準備一個影格，在顯示卡成為瓶頸時減少輸入延遲。DirectX 12 和 Vulkan 遊戲自行決定。代價：影格率可能降低或變得較不穩定。</value></data>
   <data name="NvidiaTextureQualityName" xml:space="preserve"><value>紋理過濾 - 品質</value></data>
-  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>使用最快的紋理過濾。效益很小，僅在顯示卡成為瓶頸時有意義。代價：從斜角觀看的紋理可能閃爍或不夠清晰。</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>驅動程式預設的「品質」適合大多數遊戲。「高效能」使用最快的過濾方式：提升很小，只有在顯示卡成為瓶頸時才有意義，斜向觀看的材質可能閃爍或較不清晰。</value></data>
   <data name="NvidiaPower0" xml:space="preserve"><value>自適應</value></data>
   <data name="NvidiaPower1" xml:space="preserve"><value>偏好最高效能</value></data>
   <data name="NvidiaPower2" xml:space="preserve"><value>由驅動程式控制</value></data>
@@ -553,6 +556,82 @@
   </data>
   <data name="CheckMpoExplain" xml:space="preserve">
     <value>OverlayTestMode 會關閉 MPO。僅當它能修復你的 GPU 閃爍時才保留；否則 MPO 可降低視窗化遊戲的延遲。</value>
+  </data>
+  <data name="DisplayPanelTitle" xml:space="preserve"><value>顯示</value></data>
+  <data name="DisplayPanelDescription" xml:space="preserve"><value>各螢幕的更新頻率，以及由 NVIDIA 顯示卡驅動之螢幕的色彩訊號。選錯可能導致黑畫面：若未確認，變更會自動復原。只有電視需要時才選擇有限範圍。</value></data>
+  <data name="DisplayPanelScreen" xml:space="preserve"><value>螢幕 {0}：{1} × {2}</value></data>
+  <data name="DisplayPanelMain" xml:space="preserve"><value>主螢幕</value></data>
+  <data name="DisplayPanelRefresh" xml:space="preserve"><value>更新頻率：{0} Hz。此解析度下最高：{1} Hz。</value></data>
+  <data name="DisplayPanelSwitch" xml:space="preserve"><value>切換到 {0} Hz</value></data>
+  <data name="DisplayPanelRestoreRefresh" xml:space="preserve"><value>回到 {0} Hz</value></data>
+  <data name="DisplayPanelColorNow" xml:space="preserve"><value>輸出色彩：{0}</value></data>
+  <data name="DisplayPanelColorChoice" xml:space="preserve"><value>輸出色彩</value></data>
+  <data name="DisplayPanelApply" xml:space="preserve"><value>套用</value></data>
+  <data name="DisplayPanelRestoreColor" xml:space="preserve"><value>還原先前的色彩</value></data>
+  <data name="DisplayPanelFull" xml:space="preserve"><value>完整範圍</value></data>
+  <data name="DisplayPanelLimited" xml:space="preserve"><value>有限範圍</value></data>
+  <data name="DisplayPanelAutomatic" xml:space="preserve"><value>自動範圍</value></data>
+  <data name="DisplayPanelKeepQuestion" xml:space="preserve"><value>保留此設定？{0} 秒後會恢復先前的設定。</value></data>
+  <data name="DisplayPanelKeep" xml:space="preserve"><value>保留</value></data>
+  <data name="DisplayPanelRevert" xml:space="preserve"><value>復原</value></data>
+  <data name="DisplayPanelRefused" xml:space="preserve"><value>Windows 或驅動程式拒絕了此模式。未做任何變更。</value></data>
+  <data name="DisplayPanelNotKept" xml:space="preserve"><value>驅動程式未保留新的色彩設定。已恢復先前的設定。</value></data>
+  <data name="TroubleshootingTitle" xml:space="preserve">
+    <value>疑難排解</value>
+  </data>
+  <data name="TroubleshootingDescription" xml:space="preserve">
+    <value>這些是給遇到問題的人使用的修正，不是最佳化。僅在出現對應症狀時開啟並重新啟動；若沒有幫助，請關閉，先前的值會還原。</value>
+  </data>
+  <data name="TroubleshootingMpoName" xml:space="preserve">
+    <value>關閉多平面疊加 (MPO)</value>
+  </data>
+  <data name="TroubleshootingMpoSymptom" xml:space="preserve">
+    <value>用於瀏覽器、影片或遊戲中的閃爍、黑畫面閃動或卡頓，常見於多螢幕。</value>
+  </data>
+  <data name="TroubleshootingMpoSideEffect" xml:space="preserve">
+    <value>副作用：視窗化遊戲和影片可能佔用更多 GPU，延遲較高。</value>
+  </data>
+  <data name="TroubleshootingOverlaysName" xml:space="preserve">
+    <value>關閉顯示疊加層</value>
+  </data>
+  <data name="TroubleshootingOverlaysSymptom" xml:space="preserve">
+    <value>用於關閉 MPO 後仍存在的閃爍或卡頓，主要出現在 Windows 11 24H2 及更新版本。</value>
+  </data>
+  <data name="TroubleshootingOverlaysSideEffect" xml:space="preserve">
+    <value>副作用：部分 DirectX 12 遊戲可能異常，MPO 與疊加層畫面更新率的修正也不再有作用。這是社群發現的值，Microsoft 沒有相關文件。</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsName" xml:space="preserve">
+    <value>移除疊加層最低畫面更新率</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSymptom" xml:space="preserve">
+    <value>用於畫面上有疊加層或影片時被限制在 60 FPS 或執行不佳的遊戲。</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSideEffect" xml:space="preserve">
+    <value>副作用：低更新率的內容也會繼續使用疊加層，閃爍可能再度出現。Microsoft 表示可能移除此值。</value>
+  </data>
+  <data name="TroubleshootingTdrName" xml:space="preserve">
+    <value>延長重設顯示卡驅動程式前的等待時間</value>
+  </data>
+  <data name="TroubleshootingTdrSymptom" xml:space="preserve">
+    <value>用於「顯示驅動程式已停止回應」，或在大量算繪、運算時程式結束。等待 10 秒而非 2 秒。</value>
+  </data>
+  <data name="TroubleshootingTdrSideEffect" xml:space="preserve">
+    <value>副作用：GPU 真正當機時，畫面凍結時間更長。Microsoft 將此值用於驅動程式測試；它無法修復不穩定的硬體或超頻。</value>
+  </data>
+  <data name="TroubleshootingHagsName" xml:space="preserve">
+    <value>關閉硬體加速 GPU 排程</value>
+  </data>
+  <data name="TroubleshootingHagsSymptom" xml:space="preserve">
+    <value>用於開啟 GPU 排程後出現的卡頓、當機或錄影問題。</value>
+  </data>
+  <data name="TroubleshootingHagsSideEffect" xml:space="preserve">
+    <value>副作用：需要它的功能（例如 DLSS Frame Generation）將無法使用。</value>
+  </data>
+  <data name="TroubleshootingHagsConflict" xml:space="preserve">
+    <value>GPU 排程已由 TweakHub 的另一個開關設定。請先關閉「{0}」或 GPU 排程修正中已開啟的那一個。</value>
+  </data>
+  <data name="CheckMpoSetByTweakHub" xml:space="preserve">
+    <value>你在 TweakHub（NVIDIA 疑難排解）中關閉了 MPO，這是你的選擇，而非其他工具造成的損壞。復原可還原先前的值。</value>
   </data>
   <data name="CheckMemoryManagement" xml:space="preserve">
     <value>記憶體管理器設定</value>
@@ -1196,4 +1275,218 @@ SHA-256：{3}
   <data name="EnableAllDone" xml:space="preserve">
     <value>已重新啟用的裝置：{0}</value>
   </data>
+  <data name="NvidiaAppTitle" xml:space="preserve"><value>NVIDIA App 選項</value></data>
+  <data name="NvidiaAppDescription" xml:space="preserve"><value>與 NVIDIA App 中相同的開關。NVIDIA 未公開其儲存位置，日後的版本可能忽略在此所做的變更。請先關閉 NVIDIA App。</value></data>
+  <data name="NvidiaAppDriverDownloadName" xml:space="preserve"><value>自動下載驅動程式</value></data>
+  <data name="NvidiaAppDriverDownloadExplain" xml:space="preserve"><value>自動下載新的驅動程式，由您選擇安裝時間。</value></data>
+  <data name="NvidiaAppGameOptimizationName" xml:space="preserve"><value>自動最佳化新遊戲</value></data>
+  <data name="NvidiaAppGameOptimizationExplain" xml:space="preserve"><value>將新加入遊戲的圖形設定改為 NVIDIA 的建議值。</value></data>
+  <data name="NvidiaAppRestart" xml:space="preserve"><value>請重新啟動 Windows，讓 NVIDIA App 讀取變更。</value></data>
+  <data name="NvidiaUseValue" xml:space="preserve"><value>使用：{0}</value></data>
+  <data name="NvidiaOn" xml:space="preserve"><value>開</value></data>
+  <data name="NvidiaOff" xml:space="preserve"><value>關</value></data>
+  <data name="NvidiaPresetLatest" xml:space="preserve"><value>驅動程式提供的最新版本</value></data>
+  <data name="NvidiaPreset" xml:space="preserve"><value>預設集 {0}</value></data>
+  <data name="NvidiaAnisoOptimizationName" xml:space="preserve"><value>非等向性取樣最佳化</value></data>
+  <data name="NvidiaAnisoOptimizationExplain" xml:space="preserve"><value>驅動程式對斜角檢視的材質減少取樣。提升很小。代價：材質可能輕微閃爍。</value></data>
+  <data name="NvidiaGameFiltersName" xml:space="preserve"><value>遊戲濾鏡與拍照模式（Ansel）</value></data>
+  <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>關閉 NVIDIA Ansel，即拍照模式與遊戲濾鏡所依賴的驅動功能。代價：關閉期間兩者都無法使用。</value></data>
+  <data name="NvidiaDlssPresetName" xml:space="preserve"><value>DLSS 模型預設集</value></data>
+  <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>讓使用 DLSS 的遊戲採用此處選擇的模型預設集。若遊戲的 DLSS 版本沒有該預設集，則沒有效果。NVIDIA 指出，最新模型在 RTX 20 與 30 系列顯示卡上效能開銷較大，這些顯示卡可能較適合預設集 K。最新預設的行為與 NVIDIA App 中的「建議」相同：品質和平衡模式使用 K，效能模式使用 M，超高效能模式使用 L。有反作弊機制的遊戲（例如《決勝時刻》連線）最好不要使用：有玩家回報遭停權，但尚未獲得證實。</value></data>
+  <data name="NvidiaDlssModeName" xml:space="preserve"><value>DLSS 超解析度模式</value></data>
+  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>在遊戲允許時，讓 DLSS 遊戲以此處選擇的品質等級算繪，而非遊戲內的設定。品質模式比效能模式清晰，但幀數較少。有反作弊機制的遊戲（例如《決勝時刻》連線）最好不要使用：有玩家回報遭停權，但尚未獲得證實。</value></data>
+  <data name="NvidiaRayPresetName" xml:space="preserve"><value>DLSS 光線重建預設</value></data>
+  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>讓使用 DLSS 光線重建的遊戲執行驅動程式提供的最新模型。新模型可能損失一些幀數或改變畫面觀感。有反作弊機制的遊戲（例如《決勝時刻》連線）最好不要使用：有玩家回報遭停權，但尚未獲得證實。</value></data>
+  <data name="NvidiaFrameLimitName" xml:space="preserve"><value>最大畫面播放速率</value></data>
+  <data name="NvidiaFrameLimitExplain" xml:space="preserve"><value>將所有遊戲限制在略低於螢幕更新率，讓 G-SYNC 保持運作並減少發熱與噪音。代價：任何遊戲都無法超過上限，沒有 G-SYNC 時較高幀數反應較快。</value></data>
+  <data name="NvidiaVsyncName" xml:space="preserve"><value>垂直同步</value></data>
+  <data name="NvidiaVsyncExplain" xml:space="preserve"><value>關閉時輸入延遲最低，但畫面可能撕裂。強制開啟可消除撕裂（常與 G-SYNC 搭配），代價是延遲略增且幀數受螢幕限制。</value></data>
+  <data name="NvidiaThreadedName" xml:space="preserve"><value>執行緒最佳化</value></data>
+  <data name="NvidiaThreadedExplain" xml:space="preserve"><value>讓驅動程式將自身工作分散到多個處理器核心，主要影響 OpenGL 遊戲。處理器是瓶頸時有幫助；少數舊遊戲會卡頓或當機。</value></data>
+  <data name="NvidiaRebarName" xml:space="preserve"><value>Resizable BAR</value></data>
+  <data name="NvidiaRebarExplain" xml:space="preserve"><value>NVIDIA 經測試後逐一為遊戲啟用 Resizable BAR。在所有遊戲中強制啟用可能降低效能或使部分遊戲當機，且需在 BIOS 中開啟 Resizable BAR 才有效。</value></data>
+  <data name="NvidiaFps" xml:space="preserve"><value>{0} FPS</value></data>
+  <data name="NvidiaVsyncFast" xml:space="preserve"><value>快速</value></data>
+  <data name="NvidiaAutomatic" xml:space="preserve"><value>自動</value></data>
+  <data name="NvidiaDlssMode0" xml:space="preserve"><value>效能</value></data>
+  <data name="NvidiaDlssMode1" xml:space="preserve"><value>平衡</value></data>
+  <data name="NvidiaDlssMode2" xml:space="preserve"><value>品質</value></data>
+  <data name="NvidiaDlssMode5" xml:space="preserve"><value>超高效能</value></data>
+  <data name="NvidiaDlssMode6" xml:space="preserve"><value>自訂</value></data>
+  <data name="NvidiaGsyncName" xml:space="preserve"><value>G-SYNC（可變更新頻率）</value></data>
+  <data name="NvidiaGsyncExplain" xml:space="preserve"><value>讓螢幕跟隨遊戲的畫格速率，消除畫面撕裂。驅動程式預設的「全螢幕」只作用於全螢幕遊戲；加上視窗模式後視窗化遊戲也生效，但部分程式可能閃爍。需要 G-SYNC 或 G-SYNC Compatible 螢幕，並在螢幕本身的選單中同時開啟 G-SYNC 或 FreeSync。</value></data>
+  <data name="NvidiaGsyncFullscreen" xml:space="preserve"><value>全螢幕</value></data>
+  <data name="NvidiaGsyncWindowed" xml:space="preserve"><value>全螢幕與視窗</value></data>
+  <data name="NvidiaFramePresetName" xml:space="preserve"><value>DLSS 畫格生成模型</value></data>
+  <data name="NvidiaFramePresetExplain" xml:space="preserve"><value>讓使用 DLSS 畫格生成的遊戲改用驅動程式提供的最新模型，而非遊戲內建的模型。需要 RTX 40 或更新的顯示卡，較新的模型可能改變畫面觀感。有反作弊機制的遊戲（例如《決勝時刻》連線）最好不要使用：有玩家回報遭停權，但尚未獲得證實。</value></data>
+  <data name="CheckPowerPlan" xml:space="preserve"><value>高效能電源計畫</value></data>
+  <data name="CheckPowerPlanExplain" xml:space="preserve"><value>目前啟用的是「高效能」或「終極效能」計畫。TweakHub 預設建議使用「平衡」，因為它無法判斷每一款處理器；這不一定是錯誤。可在「電源計劃」中變更計畫。</value></data>
+  <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>虛擬機器平台已開啟</value></data>
+  <data name="CheckVirtualMachinePlatformExplain" xml:space="preserve"><value>如果不使用，建議關閉：關閉後 WSL 2、Android 模擬器和部分虛擬機器軟體將無法運作。「自動化腳本」中的指令碼可將其關閉，另一個指令碼可重新開啟。</value></data>
+  <data name="CheckNvidiaPowerMode" xml:space="preserve"><value>NVIDIA 偏好最高效能</value></data>
+  <data name="CheckNvidiaPowerModeExplain" xml:space="preserve"><value>即使遊戲並不需要，顯示卡也會維持高時脈。本頁的 NVIDIA 索引標籤可以設為最佳電源並復原變更。</value></data>
+  <data name="CheckNvidiaAnsel" xml:space="preserve"><value>NVIDIA Ansel 已開啟</value></data>
+  <data name="CheckNvidiaAnselExplain" xml:space="preserve"><value>Ansel 是 NVIDIA 的拍照模式與遊戲內濾鏡，預設開啟。如果不使用，建議關閉；本頁的 NVIDIA 索引標籤可以關閉並復原。</value></data>
+  <data name="NipTitle" xml:space="preserve"><value>NVIDIA Profile Inspector 檔案 (.nip)</value></data>
+  <data name="NipDescription" xml:space="preserve"><value>將你在驅動程式全域設定檔中變更過的設定儲存到檔案，或載入這類檔案。匯入只會變更檔案中列出的設定，而且可以復原。不會匯入個別遊戲的設定檔。</value></data>
+  <data name="NipImport" xml:space="preserve"><value>匯入檔案…</value></data>
+  <data name="NipExport" xml:space="preserve"><value>匯出至檔案…</value></data>
+  <data name="NipUndo" xml:space="preserve"><value>復原上次匯入</value></data>
+  <data name="NipExported" xml:space="preserve"><value>已匯出的設定：{0}</value></data>
+  <data name="NipImportConfirm" xml:space="preserve"><value>這些值會寫入全域設定檔。會先儲存目前的值。</value></data>
+  <data name="NipUndoConfirm" xml:space="preserve"><value>這些設定會回到上次匯入之前的狀態。</value></data>
+  <data name="NipChanges" xml:space="preserve"><value>將變更的設定：{0}。已設定：{1}。</value></data>
+  <data name="NipImported" xml:space="preserve"><value>已變更的設定：{0}</value></data>
+  <data name="NipRefused" xml:space="preserve"><value>驅動程式拒絕了下列設定：{0}</value></data>
+  <data name="NipSkippedHeader" xml:space="preserve"><value>未匯入：</value></data>
+  <data name="NipSkipPerGameProfile" xml:space="preserve"><value>{0}：個別遊戲的設定檔（設定數：{1}）</value></data>
+  <data name="NipSkipInvalidId" xml:space="preserve"><value>{0}：設定 ID 無效</value></data>
+  <data name="NipSkipUnsupportedType" xml:space="preserve"><value>{0}：不支援的值類型</value></data>
+  <data name="NipSkipInvalidValue" xml:space="preserve"><value>{0}：值無效</value></data>
+  <data name="NipSkipDuplicate" xml:space="preserve"><value>{0}：重複出現，使用第一個值</value></data>
+  <data name="NipSkipTooMany" xml:space="preserve"><value>{0}：檔案中的設定過多</value></data>
+  <data name="NipSkipUnknownToDriver" xml:space="preserve"><value>{0}：此驅動程式不認得這個設定</value></data>
+  <data name="NipSkipTypeMismatch" xml:space="preserve"><value>{0}：驅動程式對它使用另一種值類型</value></data>
+  <data name="NipSkipCannotBackUp" xml:space="preserve"><value>{0}：無法儲存目前的值，因此保持不變</value></data>
+  <data name="NipInvalidFile" xml:space="preserve"><value>這不是可讀取的 .nip 檔案：{0}</value></data>
+  <data name="NipBinary" xml:space="preserve"><value>二進位資料，{0} 位元組</value></data>
+  <data name="AmdTitle" xml:space="preserve">
+    <value>AMD 驅動程式設定</value>
+  </data>
+  <data name="AmdDescription" xml:space="preserve">
+    <value>AMD 驅動程式的全域圖形設定，與 AMD Software: Adrenalin Edition 中的相同。AMD Software 中的遊戲設定檔可能會覆寫它們。僅選取你需要的項目：效益取決於遊戲，無法保證。</value>
+  </data>
+  <data name="AmdCard" xml:space="preserve">
+    <value>顯示卡：{0}</value>
+  </data>
+  <data name="AmdUnavailable" xml:space="preserve">
+    <value>無法使用：AMD 驅動程式未安裝或沒有回應。</value>
+  </data>
+  <data name="AmdUnsupported" xml:space="preserve">
+    <value>此顯示卡或驅動程式版本不支援。</value>
+  </data>
+  <data name="AmdNeedsAdministrator" xml:space="preserve">
+    <value>Windows 要求系統管理員權限才能進行此變更。請以系統管理員身分啟動 TweakHub 後再試一次。</value>
+  </data>
+  <data name="AmdNeedsSoftware" xml:space="preserve">
+    <value>AMD Software 未在執行，驅動程式僅在其執行時提供此設定。請開啟它，然後重新整理本頁。</value>
+  </data>
+  <data name="AmdError" xml:space="preserve">
+    <value>AMD 驅動程式傳回錯誤（{0}）。</value>
+  </data>
+  <data name="AmdAntiLagName" xml:space="preserve">
+    <value>Radeon Anti-Lag（降低延遲）</value>
+  </data>
+  <data name="AmdAntiLagExplain" xml:space="preserve">
+    <value>避免處理器超前顯示卡太多，因此當顯示卡是瓶頸時，滑鼠和鍵盤反應更快。它無法與 Radeon Chill 同時使用：開啟其中一個會關閉另一個。</value>
+  </data>
+  <data name="AmdChillName" xml:space="preserve">
+    <value>Radeon Chill（節能）</value>
+  </data>
+  <data name="AmdChillExplain" xml:space="preserve">
+    <value>畫面變動很少時降低影格率，減少發熱和噪音。影格率會因此不斷變化，所以玩競技遊戲時請保持關閉。它無法與 Anti-Lag 或 Radeon Boost 同時使用。</value>
+  </data>
+  <data name="AmdBoostName" xml:space="preserve">
+    <value>Radeon Boost（加速）</value>
+  </data>
+  <data name="AmdBoostExplain" xml:space="preserve">
+    <value>畫面快速移動時降低解析度，以獲得更高影格率。此時畫面清晰度會下降。僅在支援的遊戲中有效。</value>
+  </data>
+  <data name="AmdSharpeningName" xml:space="preserve">
+    <value>Radeon Image Sharpening（銳化）</value>
+  </data>
+  <data name="AmdSharpeningExplain" xml:space="preserve">
+    <value>讓畫面看起來更銳利，適合搭配升頻或模糊的反鋸齒使用。有些人會看到邊緣出現光暈，因此是否使用看個人喜好。</value>
+  </data>
+  <data name="AmdEnhancedSyncName" xml:space="preserve">
+    <value>Radeon Enhanced Sync（同步）</value>
+  </data>
+  <data name="AmdEnhancedSyncExplain" xml:space="preserve">
+    <value>減少畫面撕裂，同時不將影格率限制為螢幕更新率。如果遊戲卡頓或螢幕變黑，請關閉。它無法與垂直同步同時使用。</value>
+  </data>
+  <data name="AmdVsyncName" xml:space="preserve">
+    <value>等待垂直更新</value>
+  </data>
+  <data name="AmdVsyncExplain" xml:space="preserve">
+    <value>垂直同步可消除撕裂，但會增加輸入延遲。建議值由各個遊戲決定。當遊戲沒有此選項時，「一律關閉」可能有幫助。</value>
+  </data>
+  <data name="AmdFrameLimitName" xml:space="preserve">
+    <value>Frame Rate Target Control（影格率限制）</value>
+  </data>
+  <data name="AmdFrameLimitExplain" xml:space="preserve">
+    <value>限制所有全螢幕遊戲的影格率。略低於更新率的數值可讓 FreeSync 螢幕維持在其運作範圍內；60 則代表更少的發熱和噪音。</value>
+  </data>
+  <data name="AmdTessellationName" xml:space="preserve">
+    <value>曲面細分</value>
+  </data>
+  <data name="AmdTessellationExplain" xml:space="preserve">
+    <value>遊戲可為表面增加多少細節。建議值由 AMD 驅動程式決定。16x 上限可幫助曲面細分過度的舊遊戲，且看不出多少差異。</value>
+  </data>
+  <data name="AmdSuperResolutionName" xml:space="preserve">
+    <value>Radeon Super Resolution（超解析度）</value>
+  </data>
+  <data name="AmdSuperResolutionExplain" xml:space="preserve">
+    <value>將以低於螢幕解析度執行的全螢幕遊戲升頻，以獲得更高影格率。驅動程式也會開啟 GPU 縮放。如果遊戲支援 FSR，請改用 FSR：畫質更好。</value>
+  </data>
+  <data name="AmdFluidMotionName" xml:space="preserve">
+    <value>AMD Fluid Motion Frames（影格生成）</value>
+  </data>
+  <data name="AmdFluidMotionExplain" xml:space="preserve">
+    <value>驅動程式在真實影格之間插入生成的影格。動作看起來更流暢，但輸入延遲會增加，因此適合本來就執行順暢的慢節奏遊戲。</value>
+  </data>
+  <data name="AmdShaderCacheName" xml:space="preserve">
+    <value>著色器快取</value>
+  </data>
+  <data name="AmdShaderCacheExplain" xml:space="preserve">
+    <value>將編譯好的著色器保存在磁碟上，遊戲不必重新準備，避免卡頓。「一律開啟」會對所有程式這樣做，並占用更多磁碟空間。之後請重新啟動 Windows。驅動程式更新可能會重設此設定。</value>
+  </data>
+  <data name="AmdUlpsName" xml:space="preserve">
+    <value>超低功耗狀態（ULPS）</value>
+  </data>
+  <data name="AmdUlpsExplain" xml:space="preserve">
+    <value>讓閒置的顯示卡幾乎完全關閉。請保持開啟，除非顯示卡在喚醒時造成黑畫面或當機，或監控工具無法讀取它。關閉後閒置時耗電較高。之後請重新啟動 Windows。</value>
+  </data>
+  <data name="AmdVsyncAppOff" xml:space="preserve">
+    <value>關閉，除非遊戲要求開啟</value>
+  </data>
+  <data name="AmdVsyncAppOn" xml:space="preserve">
+    <value>開啟，除非遊戲另有要求</value>
+  </data>
+  <data name="AmdOptimized" xml:space="preserve">
+    <value>由 AMD 驅動程式選擇</value>
+  </data>
+  <data name="AmdAppSettings" xml:space="preserve">
+    <value>由遊戲決定</value>
+  </data>
+  <data name="AmdLimit" xml:space="preserve">
+    <value>最高 {0}x</value>
+  </data>
+  <data name="AmdAlwaysOn" xml:space="preserve">
+    <value>一律開啟</value>
+  </data>
+  <data name="AmdSoftwareTitle" xml:space="preserve">
+    <value>在背景執行的 AMD 軟體</value>
+  </data>
+  <data name="AmdSoftwareDescription" xml:space="preserve">
+    <value>AMD 驅動程式也會安裝服務和排定的工作。你可以在「啟動項」頁面將它們關閉或重新開啟。如果使用 FreeSync，請保持 "AMD External Events Utility" 開啟。要移除 AMD Software 的整個元件，可使用「外部工具」中的 Radeon Software Slimmer。</value>
+  </data>
+  <data name="AmdOpenStartup" xml:space="preserve">
+    <value>在「啟動項」頁面顯示 AMD 項目</value>
+  </data>
+  <data name="AmdOpenSlimmer" xml:space="preserve">
+    <value>「外部工具」中的 Radeon Software Slimmer</value>
+  </data>
+  <data name="RuleAmdStreamingAudio" xml:space="preserve"><value>AMD Software 的虛擬音訊裝置，供 AMD Noise Suppression 與直播使用。</value></data>
+  <data name="RuleAmdStreamingAudioBreaks" xml:space="preserve"><value>AMD Noise Suppression，以及 AMD Link 的聲音或經由它的錄音。</value></data>
+  <data name="UnusedAmdStreamingAudio" xml:space="preserve"><value>AMD Software 的虛擬音訊裝置，不是預設的播放或錄音裝置。如使用 AMD Noise Suppression，請保留。</value></data>
+  <data name="AmdQuietTitle" xml:space="preserve"><value>AMD Software 附加功能</value></data>
+  <data name="AmdQuietDescription" xml:space="preserve"><value>關閉 Adrenalin 的覆疊、內建瀏覽器、系統匣選單、廣告、通知、教學、動畫、快速鍵與問題偵測，將更新改為手動，並在下次檢查更新前隱藏 AMD Privacy View 推薦。</value></data>
+  <data name="AmdQuietApply" xml:space="preserve"><value>全部關閉</value></data>
+  <data name="AmdQuietConfirm" xml:space="preserve"><value>要關閉這些 AMD Software 附加功能與自動更新嗎？會先關閉 AMD Software。</value></data>
+  <data name="AmdQuietRestoreConfirm" xml:space="preserve"><value>要還原 TweakHub 變更前的設定嗎？會先關閉 AMD Software。</value></data>
+  <data name="AmdQuietDone" xml:space="preserve"><value>完成。需要時請重新開啟 AMD Software：Super Resolution 與 Fluid Motion Frames 僅在其執行時可用。</value></data>
+  <data name="AmdQuietRestored" xml:space="preserve"><value>已還原先前的設定。</value></data>
+  <data name="NvidiaPresetDefault" xml:space="preserve"><value>NVIDIA 預設值</value></data>
+  <data name="NvidiaAppUsageDataName" xml:space="preserve"><value>傳送給 NVIDIA 的使用資料</value></data>
+  <data name="NvidiaAppUsageDataExplain" xml:space="preserve"><value>NVIDIA App 傳送給 NVIDIA 的電腦設定，以及遊戲與應用程式使用情形。應用程式運作所需的資料仍會傳送。</value></data>
 </root>

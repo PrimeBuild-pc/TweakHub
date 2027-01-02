@@ -20,6 +20,7 @@ internal sealed class GitHubToolDownloadService(HttpClient client, Func<string> 
     private static readonly ReleaseSource Stuttometer = new("xdr0p/stuttometer", "stuttometer_gui.exe");
     private static readonly ReleaseSource MemtestVulkan = new("GpuZelenograd/memtest_vulkan", "memtest_vulkan-{tag}.exe");
     private static readonly ReleaseSource HpChargeLimit = new("kralonur/hp-charge-limit-rs", "hp-charge-limit-desktop-{tag}-x86_64-setup.exe");
+    private static readonly ReleaseSource WinRust = new("HuhDept/WinRust", "WinRust.exe", Install: true);
 
     internal static GitHubToolDownloadService Instance { get; } =
         new(new HttpClient(new HttpClientHandler { AllowAutoRedirect = false })
@@ -28,7 +29,7 @@ internal sealed class GitHubToolDownloadService(HttpClient client, Func<string> 
             Timeout = TimeSpan.FromMinutes(2)
         }, GetWindowsDownloadsDirectory);
 
-    internal sealed record ReleaseSource(string Repository, string? InstallerName, string? Tag = null, string? Digest = null)
+    internal sealed record ReleaseSource(string Repository, string? InstallerName, string? Tag = null, string? Digest = null, bool Install = false)
     {
         internal Uri LatestRelease => new($"https://github.com/{Repository}/releases/latest");
     }
@@ -56,6 +57,7 @@ internal sealed class GitHubToolDownloadService(HttpClient client, Func<string> 
         if (tool.DownloadUrl == Stuttometer.LatestRelease.AbsoluteUri) return Stuttometer;
         if (tool.DownloadUrl == MemtestVulkan.LatestRelease.AbsoluteUri) return MemtestVulkan;
         if (tool.DownloadUrl == HpChargeLimit.LatestRelease.AbsoluteUri) return HpChargeLimit;
+        if (tool.DownloadUrl == WinRust.LatestRelease.AbsoluteUri) return WinRust;
         return null;
     }
 

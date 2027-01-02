@@ -409,7 +409,7 @@
     <value>تطبيق كل التعديلات الموصى بها</value>
   </data>
   <data name="ApplyAllRecommendedMessage" xml:space="preserve">
-    <value>يطبّق هذا مجموعة الأداء وأقصى خصوصية بالإضافة إلى وضع "الأمان" في Windows Update. ويتضمن سياسات خصوصية عالية التأثير قد تعطّل ميزات Windows أو تكامل الأجهزة. تبقى SysMain وPrefetch وتحسينات ملء الشاشة دون تغيير لأن تعطيلها قد يقلل الأداء؛ أما إعداد الشبكة منخفض زمن الاستجابة فمتروك لك.
+    <value>يطبّق هذا التعديلات التي لها مصدر تم التحقق منه وتكلفتها منخفضة أو معدومة، بالإضافة إلى وضع "الأمان" في Windows Update. توقف بعض سياسات الخصوصية ميزات في Windows مثل Copilot وRecall. أما بقية التعديلات فالقرار فيها لك.
 
 ستُنشأ نسخة احتياطية تلقائيًا قبل تطبيق التغييرات.</value>
   </data>
@@ -838,10 +838,10 @@
     <value>متصل</value>
   </data>
   <data name="RevertedTweaksTitle" xml:space="preserve">
-    <value>تعديلات أرجعها Windows</value>
+    <value>تعديلات لم تعد سارية</value>
   </data>
   <data name="RevertedTweaksMessage" xml:space="preserve">
-    <value>طبّق TweakHub هذه التعديلات، لكن إعداداتها عادت إلى القيم السابقة، وعادةً بعد تحديث Windows: {0}. تحتفظ إعادة التطبيق بنسختك الاحتياطية الأصلية، لذا تظل الاستعادة تعيد القيم الأصلية.</value>
+    <value>طبّق TweakHub هذه التعديلات، لكن إعداداتها تغيّرت منذ ذلك الحين كليًا أو جزئيًا: {0}. إعادة التطبيق تُبقي نسختك الاحتياطية الأصلية، لذا تظل الاستعادة تُرجع القيم الأصلية.</value>
   </data>
   <data name="RevertedTweaksReapply" xml:space="preserve">
     <value>إعادة التطبيق</value>
@@ -965,7 +965,7 @@
   <data name="DetailHibernation" xml:space="preserve"><value>لن يتمكن الحاسوب المحمول بعد الآن من حفظ الجلسة على القرص قبل نفاد البطارية. أبقِ الإسبات متاحًا إن كنت تعتمد عليه لاستئناف عملك.</value></data>
   <data name="DetailRestartWindows" xml:space="preserve"><value>أعد تشغيل Windows لإكمال التحقق.</value></data>
   <data name="DetailNoRestart" xml:space="preserve"><value>لا حاجة إلى إعادة التشغيل.</value></data>
-  <data name="DetailMicrosoftDocumentation" xml:space="preserve"><value>توثيق Microsoft</value></data>
+  <data name="DetailDocumentation" xml:space="preserve"><value>التوثيق</value></data>
   <data name="TweakOperationBusy" xml:space="preserve"><value>هناك عملية أخرى قيد التنفيذ. انتظر حتى تنتهي ثم حاول مرة أخرى.</value></data>
   <data name="TweakVerificationFailed" xml:space="preserve"><value>تعذّر على TweakHub التحقق من الحالة المطلوبة. حدّث وتحقق من الحالة الحالية قبل إعادة المحاولة.</value></data>
   <data name="RegistryChangedBeforeApply" xml:space="preserve"><value>تغيرت قيمة السجل أثناء التحضير. حدّث المعاينة قبل إعادة المحاولة.</value></data>
@@ -977,4 +977,16 @@
   <data name="ManualUpdatesName" xml:space="preserve"><value>تحديثات Windows اليدوية</value></data>
   <data name="ManualUpdatesDescription" xml:space="preserve"><value>يُعلمك Windows بتوفر التحديثات وينتظر أن تضغط الزر قبل تنزيلها وتثبيتها، ولا يعيد التشغيل من تلقاء نفسه أثناء تسجيل دخولك. ثبّتها بنفسك: التحديث المتروك قيد الانتظار خطر أمني. قد يتجاهل Windows Home هذا الإعداد.</value></data>
   <data name="ManualUpdatesDisabledMode" xml:space="preserve"><value>Windows Update في وضع التعطيل، لذا لا يمكن لهذا المفتاح أن يعمل. طبّق وضعًا آخر من أعلى هذه الصفحة أولًا. لم يتغيّر شيء.</value></data>
+  <data name="EvidenceMeasured" xml:space="preserve"><value>مُقاس</value></data>
+  <data name="EvidenceMeasuredHint" xml:space="preserve"><value>قاس مشروع TweakHub هذا التأثير بنفسه.</value></data>
+  <data name="EvidenceDocumented" xml:space="preserve"><value>موثّق</value></data>
+  <data name="EvidenceDocumentedHint" xml:space="preserve"><value>يصف مصدر تحققنا منه، ورابطه في التفاصيل، هذا الإعداد وما يفعله. وهو لا يعد بجهاز أسرع.</value></data>
+  <data name="EvidenceAnecdotal" xml:space="preserve"><value>غير مؤكد</value></data>
+  <data name="EvidenceAnecdotalHint" xml:space="preserve"><value>لا يوجد مصدر موثوق يؤكد التأثير، بل تجارب مستخدمين فقط. لا يدخل أبدًا ضمن المجموعة الموصى بها.</value></data>
+  <data name="CostFree" xml:space="preserve"><value>بلا تكلفة</value></data>
+  <data name="CostFreeHint" xml:space="preserve"><value>لا تتخلى عن أي شيء تلاحظه عادةً.</value></data>
+  <data name="CostSmall" xml:space="preserve"><value>تكلفة منخفضة</value></data>
+  <data name="CostSmallHint" xml:space="preserve"><value>تتخلى عن ميزة ثانوية أو عن موارد قليلة.</value></data>
+  <data name="CostHigh" xml:space="preserve"><value>تكلفة مرتفعة</value></data>
+  <data name="CostHighHint" xml:space="preserve"><value>تتخلى عن ميزة أو حماية مهمة، أو تستهلك طاقة أكبر بشكل ملحوظ. لا يدخل أبدًا ضمن المجموعة الموصى بها.</value></data>
 </root>

@@ -409,7 +409,7 @@ Yedek konumu: {1}</value>
     <value>Önerilen Tüm Ayarları Uygula</value>
   </data>
   <data name="ApplyAllRecommendedMessage" xml:space="preserve">
-    <value>Bu, performans ve en yüksek gizlilik kümesini ve Güvenlik Windows Update modunu uygular. Windows özelliklerini veya aygıt entegrasyonlarını devre dışı bırakabilecek, etkisi yüksek gizlilik ilkeleri içerir. SysMain, Prefetch ve tam ekran iyileştirmeleri değişmez, çünkü kapatılmaları performansı düşürebilir; düşük gecikmeli ağ ön ayarı size bırakılır.
+    <value>Bu, kaynağı kontrol edilmiş ve bedeli olmayan ya da düşük olan ayarlarla Güvenlik Windows Update modunu uygular. Bazı gizlilik ilkeleri Copilot ve Recall gibi Windows özelliklerini kapatır. Diğer tüm ayarlar size bırakılır.
 
 Değişiklikler uygulanmadan önce otomatik olarak bir yedek oluşturulur.</value>
   </data>
@@ -838,10 +838,10 @@ Home'da güncellemeleri Ayarlar &gt; Windows Update bölümünden yine 5 haftaya
     <value>bağlı</value>
   </data>
   <data name="RevertedTweaksTitle" xml:space="preserve">
-    <value>Windows'un geri aldığı ayarlar</value>
+    <value>Artık etkin olmayan ayarlar</value>
   </data>
   <data name="RevertedTweaksMessage" xml:space="preserve">
-    <value>TweakHub bu ayarları uygulamıştı, ancak genellikle bir Windows güncellemesinden sonra değerleri eskisine dönmüş: {0}. Yeniden uygulama özgün yedeğinizi korur, bu yüzden Geri yükle yine özgün değerleri döndürür.</value>
+    <value>TweakHub bu ince ayarları uyguladı, ancak ayarlarının tamamı veya bir kısmı o zamandan beri değişti: {0}. Yeniden uygulamak özgün yedeğinizi korur; Geri yükle yine özgün değerleri döndürür.</value>
   </data>
   <data name="RevertedTweaksReapply" xml:space="preserve">
     <value>Yeniden uygula</value>
@@ -965,7 +965,7 @@ Home'da güncellemeleri Ayarlar &gt; Windows Update bölümünden yine 5 haftaya
   <data name="DetailHibernation" xml:space="preserve"><value>Dizüstü bilgisayar artık pil bitmeden önce oturumu diske kaydedemez. Çalışmanıza devam etmek için hazırda bekletmeye güveniyorsanız onu açık tutun.</value></data>
   <data name="DetailRestartWindows" xml:space="preserve"><value>Doğrulamayı tamamlamak için Windows'u yeniden başlatın.</value></data>
   <data name="DetailNoRestart" xml:space="preserve"><value>Yeniden başlatma gerekmiyor.</value></data>
-  <data name="DetailMicrosoftDocumentation" xml:space="preserve"><value>Microsoft belgeleri</value></data>
+  <data name="DetailDocumentation" xml:space="preserve"><value>Belgeler</value></data>
   <data name="TweakOperationBusy" xml:space="preserve"><value>Başka bir işlem sürüyor. Bitmesini bekleyip yeniden deneyin.</value></data>
   <data name="TweakVerificationFailed" xml:space="preserve"><value>TweakHub istenen durumu doğrulayamadı. Yeniden denemeden önce yenileyip geçerli durumu denetleyin.</value></data>
   <data name="RegistryChangedBeforeApply" xml:space="preserve"><value>Kayıt Defteri değeri hazırlık sırasında değişti. Yeniden denemeden önce önizlemeyi yenileyin.</value></data>
@@ -977,4 +977,16 @@ Home'da güncellemeleri Ayarlar &gt; Windows Update bölümünden yine 5 haftaya
   <data name="ManualUpdatesName" xml:space="preserve"><value>Elle Windows Güncelleştirmesi</value></data>
   <data name="ManualUpdatesDescription" xml:space="preserve"><value>Windows güncelleştirme olduğunda size bildirir, indirip yüklemek için düğmeye basmanızı bekler ve oturumunuz açıkken kendiliğinden yeniden başlamaz. Güncelleştirmeleri kendiniz yükleyin: bekletilen güncelleştirme bir güvenlik riskidir. Windows Home bu ayarı yok sayabilir.</value></data>
   <data name="ManualUpdatesDisabledMode" xml:space="preserve"><value>Windows Update devre dışı modunda olduğundan bu anahtar çalışamaz. Önce bu sayfanın üstünden başka bir mod uygulayın. Hiçbir şey değiştirilmedi.</value></data>
+  <data name="EvidenceMeasured" xml:space="preserve"><value>Ölçüldü</value></data>
+  <data name="EvidenceMeasuredHint" xml:space="preserve"><value>Bu etkiyi TweakHub projesi kendisi ölçtü.</value></data>
+  <data name="EvidenceDocumented" xml:space="preserve"><value>Belgelenmiş</value></data>
+  <data name="EvidenceDocumentedHint" xml:space="preserve"><value>Kontrol ettiğimiz ve ayrıntılarda bağlantısı verilen bir kaynak bu ayarı ve ne yaptığını açıklar. Daha hızlı bir bilgisayar vaat etmez.</value></data>
+  <data name="EvidenceAnecdotal" xml:space="preserve"><value>Doğrulanmamış</value></data>
+  <data name="EvidenceAnecdotalHint" xml:space="preserve"><value>Etkiyi doğrulayan güvenilir bir kaynak yok, yalnızca kullanıcı bildirimleri var. Hiçbir zaman önerilen kümede yer almaz.</value></data>
+  <data name="CostFree" xml:space="preserve"><value>Bedelsiz</value></data>
+  <data name="CostFreeHint" xml:space="preserve"><value>Normalde fark edeceğiniz hiçbir şeyden vazgeçmezsiniz.</value></data>
+  <data name="CostSmall" xml:space="preserve"><value>Düşük bedel</value></data>
+  <data name="CostSmallHint" xml:space="preserve"><value>Küçük bir özellikten veya az miktarda kaynaktan vazgeçersiniz.</value></data>
+  <data name="CostHigh" xml:space="preserve"><value>Yüksek bedel</value></data>
+  <data name="CostHighHint" xml:space="preserve"><value>Önemli bir özellikten veya korumadan vazgeçersiniz ya da belirgin biçimde daha çok enerji harcarsınız. Hiçbir zaman önerilen kümede yer almaz.</value></data>
 </root>

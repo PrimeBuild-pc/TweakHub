@@ -409,7 +409,7 @@ Vị trí sao lưu: {1}</value>
     <value>Áp dụng mọi tinh chỉnh đề xuất</value>
   </data>
   <data name="ApplyAllRecommendedMessage" xml:space="preserve">
-    <value>Thao tác này áp dụng bộ hiệu năng và quyền riêng tư tối đa cùng chế độ Windows Update Bảo mật. Bộ này gồm các chính sách quyền riêng tư tác động lớn có thể tắt tính năng Windows hoặc tích hợp thiết bị. SysMain, Prefetch và tối ưu toàn màn hình giữ nguyên vì tắt chúng có thể giảm hiệu năng; thiết lập mạng độ trễ thấp do bạn quyết định.
+    <value>Thao tác này áp dụng các tinh chỉnh có nguồn đã kiểm tra và ít hoặc không phải đánh đổi, cùng chế độ Windows Update Bảo mật. Một số chính sách quyền riêng tư tắt các tính năng của Windows như Copilot và Recall. Mọi tinh chỉnh khác do bạn quyết định.
 
 Bản sao lưu sẽ được tạo tự động trước khi áp dụng thay đổi.</value>
   </data>
@@ -838,10 +838,10 @@ Trên Home bạn vẫn có thể tạm dừng cập nhật tối đa 5 tuần tr
     <value>đã kết nối</value>
   </data>
   <data name="RevertedTweaksTitle" xml:space="preserve">
-    <value>Tinh chỉnh bị Windows hoàn lại</value>
+    <value>Tinh chỉnh không còn hiệu lực</value>
   </data>
   <data name="RevertedTweaksMessage" xml:space="preserve">
-    <value>TweakHub đã áp dụng các tinh chỉnh này, nhưng cài đặt đã trở về giá trị cũ, thường sau một bản cập nhật Windows: {0}. Áp dụng lại vẫn giữ bản sao lưu gốc, nên Khôi phục vẫn trả về giá trị ban đầu.</value>
+    <value>TweakHub đã áp dụng các tinh chỉnh này, nhưng một phần hoặc toàn bộ thiết lập của chúng đã thay đổi từ đó: {0}. Áp dụng lại vẫn giữ bản sao lưu gốc, nên Khôi phục vẫn trả về các giá trị ban đầu.</value>
   </data>
   <data name="RevertedTweaksReapply" xml:space="preserve">
     <value>Áp dụng lại</value>
@@ -965,7 +965,7 @@ Trên Home bạn vẫn có thể tạm dừng cập nhật tối đa 5 tuần tr
   <data name="DetailHibernation" xml:space="preserve"><value>Máy tính xách tay không còn lưu được phiên xuống đĩa trước khi cạn pin. Hãy giữ chế độ ngủ đông nếu bạn dựa vào nó để tiếp tục công việc.</value></data>
   <data name="DetailRestartWindows" xml:space="preserve"><value>Khởi động lại Windows để hoàn tất xác minh.</value></data>
   <data name="DetailNoRestart" xml:space="preserve"><value>Không cần khởi động lại.</value></data>
-  <data name="DetailMicrosoftDocumentation" xml:space="preserve"><value>Tài liệu của Microsoft</value></data>
+  <data name="DetailDocumentation" xml:space="preserve"><value>Tài liệu</value></data>
   <data name="TweakOperationBusy" xml:space="preserve"><value>Một thao tác khác đang chạy. Chờ nó xong rồi thử lại.</value></data>
   <data name="TweakVerificationFailed" xml:space="preserve"><value>TweakHub không xác minh được trạng thái yêu cầu. Làm mới và kiểm tra trạng thái hiện tại trước khi thử lại.</value></data>
   <data name="RegistryChangedBeforeApply" xml:space="preserve"><value>Giá trị Registry đã đổi trong lúc chuẩn bị. Làm mới bản xem trước trước khi thử lại.</value></data>
@@ -977,4 +977,16 @@ Trên Home bạn vẫn có thể tạm dừng cập nhật tối đa 5 tuần tr
   <data name="ManualUpdatesName" xml:space="preserve"><value>Cập nhật Windows thủ công</value></data>
   <data name="ManualUpdatesDescription" xml:space="preserve"><value>Windows báo khi có bản cập nhật và chờ bạn nhấn nút rồi mới tải xuống và cài đặt, không tự khởi động lại khi bạn đang đăng nhập. Hãy tự cài đặt: để bản cập nhật chờ lâu là rủi ro bảo mật. Windows Home có thể bỏ qua cài đặt này.</value></data>
   <data name="ManualUpdatesDisabledMode" xml:space="preserve"><value>Windows Update đang ở chế độ đã tắt nên công tắc này không hoạt động được. Hãy áp dụng chế độ khác ở đầu trang này trước. Không có gì bị thay đổi.</value></data>
+  <data name="EvidenceMeasured" xml:space="preserve"><value>Đã đo</value></data>
+  <data name="EvidenceMeasuredHint" xml:space="preserve"><value>Chính dự án TweakHub đã đo hiệu quả này.</value></data>
+  <data name="EvidenceDocumented" xml:space="preserve"><value>Có tài liệu</value></data>
+  <data name="EvidenceDocumentedHint" xml:space="preserve"><value>Một nguồn chúng tôi đã kiểm tra, có liên kết trong phần chi tiết, mô tả thiết lập này và tác dụng của nó. Nguồn này không hứa hẹn PC nhanh hơn.</value></data>
+  <data name="EvidenceAnecdotal" xml:space="preserve"><value>Chưa kiểm chứng</value></data>
+  <data name="EvidenceAnecdotalHint" xml:space="preserve"><value>Không có nguồn đáng tin cậy nào xác nhận hiệu quả, chỉ có phản hồi của người dùng. Không bao giờ nằm trong bộ được khuyên dùng.</value></data>
+  <data name="CostFree" xml:space="preserve"><value>Không đánh đổi</value></data>
+  <data name="CostFreeHint" xml:space="preserve"><value>Bạn không mất gì mà bình thường có thể nhận thấy.</value></data>
+  <data name="CostSmall" xml:space="preserve"><value>Đánh đổi nhỏ</value></data>
+  <data name="CostSmallHint" xml:space="preserve"><value>Bạn mất một tính năng nhỏ hoặc một ít tài nguyên.</value></data>
+  <data name="CostHigh" xml:space="preserve"><value>Đánh đổi lớn</value></data>
+  <data name="CostHighHint" xml:space="preserve"><value>Bạn mất một tính năng hoặc lớp bảo vệ quan trọng, hoặc tốn điện hơn đáng kể. Không bao giờ nằm trong bộ được khuyên dùng.</value></data>
 </root>

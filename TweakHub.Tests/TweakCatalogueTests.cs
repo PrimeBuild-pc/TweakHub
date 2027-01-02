@@ -1,3 +1,4 @@
+using TweakHub.Models;
 using NUnit.Framework;
 using TweakHub.Services;
 
@@ -144,19 +145,55 @@ public class TweakCatalogueTests
     }
 
     [Test]
-    public void RecommendedSetUsesSecurityUpdatesAndAllTweaksExceptTheDocumentedExceptions()
+    public void RecommendedSetIsWhatWasReviewed()
     {
         var service = TweakService.Instance;
         service.LoadTweaks();
-        var tweaks = service.TweakCategories.SelectMany(category => category.Tweaks).Where(tweak => !tweak.LowersSecurity).ToList();
 
         Assert.That(TweakService.RecommendedWindowsUpdatePreset, Is.EqualTo(WindowsUpdatePreset.Security));
-        var exceptions = new[] { "disable_sysmain", "disable_prefetch", "disable_fullscreen_optimizations", "optimize_network_for_gaming",
-            "disable_hibernation", "disable_power_throttling", "power_policy_disable_sleep", "show_explorer_extensions", "hide_explorer_history", "manual_windows_updates", NvidiaMemoryTweak.Id };
-        Assert.That(tweaks.Where(tweak => !exceptions.Contains(tweak.Id)),
-            Has.All.Matches<TweakHub.Models.PerformanceTweak>(TweakService.IsRecommended));
-        Assert.That(tweaks.Where(tweak => exceptions.Contains(tweak.Id)),
-            Has.None.Matches<TweakHub.Models.PerformanceTweak>(TweakService.IsRecommended));
+        Assert.That(service.TweakCategories.SelectMany(category => category.Tweaks).Where(TweakService.IsRecommended).Select(tweak => tweak.Id),
+            Is.EquivalentTo(new[]
+            {
+                "cpu_priority_separation", "limit_background_updates", "disable_mouse_acceleration", "optimize_flip_model",
+                "reduce_menu_delay", "enable_taskbar_end_task", "disable_windows_ai_policies", "prevent_device_metadata",
+                "disable_advertising_id", "disable_tailored_experiences", "disable_activity_history", "disable_telemetry",
+                "browser_privacy_policies", "browser_no_background", "browser_security_policies", "disable_fast_startup",
+                "detailed_bsod", "disable_automatic_driver_updates", "disable_animations", "disable_transparency"
+            }));
+    }
+
+    [Test]
+    public void EveryTweakIsClassifiedAndDocumentedOnesHaveASource()
+    {
+        var service = TweakService.Instance;
+        service.LoadTweaks();
+        var tweaks = service.ManagedTweaks.ToList();
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(tweaks.Where(tweak => tweak.Evidence == TweakEvidence.Unclassified || tweak.Cost == TweakCost.Unclassified)
+                .Select(tweak => tweak.Id), Is.Empty, "Set Evidence and Cost");
+            Assert.That(tweaks.Where(tweak => tweak.Evidence == TweakEvidence.Documented && tweak.DocumentationUri?.Scheme != Uri.UriSchemeHttps)
+                .Select(tweak => tweak.Id), Is.Empty, "Documented needs a source");
+            Assert.That(tweaks.Where(tweak => TweakService.IsRecommended(tweak)
+                    && (tweak.Evidence == TweakEvidence.Anecdotal || tweak.Cost == TweakCost.High)).Select(tweak => tweak.Id), Is.Empty);
+        });
+    }
+
+    [Test]
+    public void OnlyEvidenceAtLittleCostIsRecommended()
+    {
+        var recommended = from evidence in Enum.GetValues<TweakEvidence>()
+                          from cost in Enum.GetValues<TweakCost>()
+                          where TweakService.IsRecommended(new() { Id = "any", Evidence = evidence, Cost = cost })
+                          select (evidence, cost);
+
+        Assert.That(recommended, Is.EquivalentTo(new[]
+        {
+            (TweakEvidence.Documented, TweakCost.Free), (TweakEvidence.Documented, TweakCost.Small),
+            (TweakEvidence.Measured, TweakCost.Free), (TweakEvidence.Measured, TweakCost.Small)
+        }));
+        Assert.That(TweakService.IsRecommended(new() { Id = "any", Evidence = TweakEvidence.Measured, Cost = TweakCost.Free, LowersSecurity = true }), Is.False);
     }
 
     // On a fresh system "Apply recommended" applies the preset first; a tweak writing one of its values would then fail.

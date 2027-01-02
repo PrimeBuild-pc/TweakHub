@@ -37,6 +37,9 @@
   <data name="NvidiaNow" xml:space="preserve"><value>Jelenleg: {0}</value></data>
   <data name="NvidiaSuggested" xml:space="preserve"><value>Javasolt: {0}</value></data>
   <data name="NvidiaAlreadySet" xml:space="preserve"><value>Már a javasolt értékre van állítva.</value></data>
+  <data name="NvidiaFindProfiles" xml:space="preserve"><value>NVIDIA-profilokat (.nip) keresel?</value></data>
+  <data name="NvidiaJoinDiscord" xml:space="preserve"><value>Még nem vagy tag? Csatlakozz</value></data>
+  <data name="NvidiaOpenInspector" xml:space="preserve"><value>NVIDIA Profile Inspector a Külső eszközök között</value></data>
   <data name="NvidiaDriverDefault" xml:space="preserve"><value>{0} (az illesztőprogram alapértéke)</value></data>
   <data name="NvidiaDriverDecides" xml:space="preserve"><value>az illesztőprogram dönt</value></data>
   <data name="NvidiaApplicationDecides" xml:space="preserve"><value>az alkalmazás dönt</value></data>
@@ -51,11 +54,11 @@
   <data name="NvidiaShaderCacheName" xml:space="preserve"><value>Árnyékoló-gyorsítótár mérete</value></data>
   <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>Lehetővé teszi, hogy az illesztőprogram minden lefordított árnyékolót megtartson, így a játékok kevesebbet fordítanak újra. A játék közbeni fordítás akadozást okozhat. Ára: több lemezterület.</value></data>
   <data name="NvidiaPowerModeName" xml:space="preserve"><value>Energiagazdálkodási mód</value></data>
-  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Magas órajelen tartja a videokártyát, amíg egy program használja, ahelyett hogy kis terhelésnél csökkentené. Segíthet, ha a képkockaszám az órajellel együtt esik. Ára: több fogyasztás, hő és zaj; akkumulátorról kerülje.</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Az Optimális energiafogyasztás, az illesztőprogram saját értéke, hagyja, hogy a videokártya csökkentse az órajelet, amikor egy játéknak nincs rá szüksége. A Maximális teljesítmény előnyben részesítése magasan tartja: segíthet, ha a képkockaszám az órajellel együtt esik, de több fogyasztással, hővel és zajjal jár.</value></data>
   <data name="NvidiaPreRenderedName" xml:space="preserve"><value>Előre renderelt képkockák maximális száma</value></data>
   <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>A processzor csak egy képkockát készít elő előre, így kisebb a beviteli késés, ha a videokártya a korlát. A DirectX 12 és Vulkan játékok maguk döntenek. Ára: csökkenhet a képkockaszám, vagy kevésbé lehet egyenletes.</value></data>
   <data name="NvidiaTextureQualityName" xml:space="preserve"><value>Textúraszűrés - minőség</value></data>
-  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>A leggyorsabb textúraszűrést használja. A nyereség kicsi, és csak akkor számít, ha a videokártya a korlát. Ára: a ferdén látott textúrák vibrálhatnak vagy kevésbé élesek.</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>A Minőség, az illesztőprogram saját értéke, a legtöbb játékhoz megfelel. A Nagy teljesítmény a leggyorsabb szűrést használja: a nyereség kicsi, és csak akkor számít, ha a videokártya a korlát, a ferdén látott textúrák pedig vibrálhatnak vagy kevésbé élesek lehetnek.</value></data>
   <data name="NvidiaPower0" xml:space="preserve"><value>Adaptív</value></data>
   <data name="NvidiaPower1" xml:space="preserve"><value>Maximális teljesítmény előnyben részesítése</value></data>
   <data name="NvidiaPower2" xml:space="preserve"><value>Illesztőprogram által vezérelt</value></data>
@@ -553,6 +556,82 @@
   </data>
   <data name="CheckMpoExplain" xml:space="preserve">
     <value>Az OverlayTestMode kikapcsolja az MPO-t. Csak akkor tartsa meg, ha a GPU-ján villódzást javít; egyébként az MPO csökkenti a késleltetést ablakos játékoknál.</value>
+  </data>
+  <data name="DisplayPanelTitle" xml:space="preserve"><value>Kijelző</value></data>
+  <data name="DisplayPanelDescription" xml:space="preserve"><value>Minden képernyő képfrissítési gyakorisága, az NVIDIA-kártyához csatlakozóknál pedig a színjel is. Rossz választásnál a képernyő fekete maradhat: megerősítés nélkül a módosítás magától visszaáll. Korlátozott tartományt csak olyan tévéhez válassz, amely azt várja.</value></data>
+  <data name="DisplayPanelScreen" xml:space="preserve"><value>{0}. képernyő: {1} × {2}</value></data>
+  <data name="DisplayPanelMain" xml:space="preserve"><value>elsődleges</value></data>
+  <data name="DisplayPanelRefresh" xml:space="preserve"><value>Képfrissítés: {0} Hz. Legmagasabb ennél a felbontásnál: {1} Hz.</value></data>
+  <data name="DisplayPanelSwitch" xml:space="preserve"><value>Váltás {0} Hz-re</value></data>
+  <data name="DisplayPanelRestoreRefresh" xml:space="preserve"><value>Vissza {0} Hz-re</value></data>
+  <data name="DisplayPanelColorNow" xml:space="preserve"><value>Kimeneti szín: {0}</value></data>
+  <data name="DisplayPanelColorChoice" xml:space="preserve"><value>Kimeneti szín</value></data>
+  <data name="DisplayPanelApply" xml:space="preserve"><value>Alkalmaz</value></data>
+  <data name="DisplayPanelRestoreColor" xml:space="preserve"><value>Előző szín visszaállítása</value></data>
+  <data name="DisplayPanelFull" xml:space="preserve"><value>teljes tartomány</value></data>
+  <data name="DisplayPanelLimited" xml:space="preserve"><value>korlátozott tartomány</value></data>
+  <data name="DisplayPanelAutomatic" xml:space="preserve"><value>automatikus tartomány</value></data>
+  <data name="DisplayPanelKeepQuestion" xml:space="preserve"><value>Megtartod ezt a beállítást? Az előző {0} másodperc múlva visszaáll.</value></data>
+  <data name="DisplayPanelKeep" xml:space="preserve"><value>Megtartás</value></data>
+  <data name="DisplayPanelRevert" xml:space="preserve"><value>Visszavonás</value></data>
+  <data name="DisplayPanelRefused" xml:space="preserve"><value>A Windows vagy az illesztőprogram elutasította ezt a módot. Semmi sem változott.</value></data>
+  <data name="DisplayPanelNotKept" xml:space="preserve"><value>Az illesztőprogram nem tartotta meg az új színbeállítást. Az előző visszaállt.</value></data>
+  <data name="TroubleshootingTitle" xml:space="preserve">
+    <value>Hibaelhárítás</value>
+  </data>
+  <data name="TroubleshootingDescription" xml:space="preserve">
+    <value>Ezek azoknak szóló javítások, akiknél a hiba jelentkezik, nem optimalizálások. Csak akkor kapcsold be valamelyiket, ha látod a tünetét, indítsd újra a gépet, és ha nem segít, kapcsold ki: visszaáll a korábbi érték.</value>
+  </data>
+  <data name="TroubleshootingMpoName" xml:space="preserve">
+    <value>Multiplane Overlay (MPO) kikapcsolása</value>
+  </data>
+  <data name="TroubleshootingMpoSymptom" xml:space="preserve">
+    <value>Villogás, fekete felvillanások vagy akadozás esetén böngészőben, videóban vagy játékban, gyakran több monitorral.</value>
+  </data>
+  <data name="TroubleshootingMpoSideEffect" xml:space="preserve">
+    <value>Mellékhatás: az ablakos játékok és videók jobban terhelhetik a GPU-t, és nagyobb lehet a késleltetés.</value>
+  </data>
+  <data name="TroubleshootingOverlaysName" xml:space="preserve">
+    <value>Kijelző-átfedések kikapcsolása</value>
+  </data>
+  <data name="TroubleshootingOverlaysSymptom" xml:space="preserve">
+    <value>Olyan villogásra vagy akadozásra, amely kikapcsolt MPO mellett is megmarad, főleg Windows 11 24H2-n vagy újabbon.</value>
+  </data>
+  <data name="TroubleshootingOverlaysSideEffect" xml:space="preserve">
+    <value>Mellékhatás: egyes DirectX 12 játékok hibásan működhetnek, és az MPO- meg az átfedési képkockaszám-javítás már nem számít. Közösségi érték, a Microsoft nem dokumentálja.</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsName" xml:space="preserve">
+    <value>Az átfedések minimális képkockaszámának eltávolítása</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSymptom" xml:space="preserve">
+    <value>Olyan játékokhoz, amelyek 60 FPS-re korlátozódnak vagy rosszul futnak, míg átfedés vagy videó látható.</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSideEffect" xml:space="preserve">
+    <value>Mellékhatás: a lassú tartalom is átfedést használ tovább, így visszatérhet a villogás. A Microsoft szerint ezt az értéket eltávolíthatja.</value>
+  </data>
+  <data name="TroubleshootingTdrName" xml:space="preserve">
+    <value>Hosszabb várakozás a grafikus illesztőprogram visszaállítása előtt</value>
+  </data>
+  <data name="TroubleshootingTdrSymptom" xml:space="preserve">
+    <value>„A képernyő-illesztőprogram nem válaszolt” hibára vagy nehéz renderelés, számítás közben bezáródó programokra. 2 helyett 10 másodpercet vár.</value>
+  </data>
+  <data name="TroubleshootingTdrSideEffect" xml:space="preserve">
+    <value>Mellékhatás: valódi GPU-lefagyásnál tovább áll a kép. A Microsoft illesztőprogram-teszteléshez szánja ezt az értéket, és nem javítja az instabil hardvert vagy túlhajtást.</value>
+  </data>
+  <data name="TroubleshootingHagsName" xml:space="preserve">
+    <value>Hardveresen gyorsított GPU-ütemezés kikapcsolása</value>
+  </data>
+  <data name="TroubleshootingHagsSymptom" xml:space="preserve">
+    <value>Akadozásra, összeomlásra vagy felvételi hibákra, amelyek bekapcsolt GPU-ütemezéssel kezdődtek.</value>
+  </data>
+  <data name="TroubleshootingHagsSideEffect" xml:space="preserve">
+    <value>Mellékhatás: az ezt igénylő funkciók, például a DLSS Frame Generation, nem működnek.</value>
+  </data>
+  <data name="TroubleshootingHagsConflict" xml:space="preserve">
+    <value>A GPU-ütemezést már a TweakHub másik kapcsolója állította be. Előbb kapcsold ki a(z) „{0}” beállítást vagy a GPU-ütemezési javítást, amelyik aktív.</value>
+  </data>
+  <data name="CheckMpoSetByTweakHub" xml:space="preserve">
+    <value>Te kapcsoltad ki az MPO-t a TweakHubban (NVIDIA hibaelhárítás), tehát ez a te döntésed, nem más eszköz által hagyott kár. A Visszavonás visszaállítja a korábbi értéket.</value>
   </data>
   <data name="CheckMemoryManagement" xml:space="preserve">
     <value>Memóriakezelő beállításai</value>
@@ -1196,4 +1275,218 @@ Az eltávolítás a TweakHubból nem vonható vissza. Az eltávolított eszköz 
   <data name="EnableAllDone" xml:space="preserve">
     <value>Újra engedélyezett eszközök: {0}</value>
   </data>
+  <data name="NvidiaAppTitle" xml:space="preserve"><value>Az NVIDIA App beállításai</value></data>
+  <data name="NvidiaAppDescription" xml:space="preserve"><value>Ugyanazok a kapcsolók, mint az NVIDIA Appban. Az NVIDIA nem dokumentálja a tárolási helyüket, ezért egy későbbi verzió figyelmen kívül hagyhatja az itteni módosítást. Előbb zárja be az NVIDIA Appot.</value></data>
+  <data name="NvidiaAppDriverDownloadName" xml:space="preserve"><value>Illesztőprogramok automatikus letöltése</value></data>
+  <data name="NvidiaAppDriverDownloadExplain" xml:space="preserve"><value>Magától letölti az új illesztőprogramokat, a telepítés idejét Ön választja.</value></data>
+  <data name="NvidiaAppGameOptimizationName" xml:space="preserve"><value>Új játékok automatikus optimalizálása</value></data>
+  <data name="NvidiaAppGameOptimizationExplain" xml:space="preserve"><value>Az újonnan hozzáadott játékok grafikáját az NVIDIA javaslataira állítja.</value></data>
+  <data name="NvidiaAppRestart" xml:space="preserve"><value>Indítsa újra a Windowst, hogy az NVIDIA App átvegye a módosítást.</value></data>
+  <data name="NvidiaUseValue" xml:space="preserve"><value>Használat: {0}</value></data>
+  <data name="NvidiaOn" xml:space="preserve"><value>Be</value></data>
+  <data name="NvidiaOff" xml:space="preserve"><value>Ki</value></data>
+  <data name="NvidiaPresetLatest" xml:space="preserve"><value>az illesztőprogram legújabbja</value></data>
+  <data name="NvidiaPreset" xml:space="preserve"><value>{0} előbeállítás</value></data>
+  <data name="NvidiaAnisoOptimizationName" xml:space="preserve"><value>Anizotróp mintavételezés optimalizálása</value></data>
+  <data name="NvidiaAnisoOptimizationExplain" xml:space="preserve"><value>Az illesztőprogram kevesebb mintát vesz a ferdén látott textúrákból. A nyereség kicsi. Ára: a textúrák enyhén villódzhatnak.</value></data>
+  <data name="NvidiaGameFiltersName" xml:space="preserve"><value>Játékszűrők és fotómód (Ansel)</value></data>
+  <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>Kikapcsolja az NVIDIA Anselt, a fotómód és a játékszűrők mögötti funkciót. Ára: kikapcsolva egyik sem működik.</value></data>
+  <data name="NvidiaDlssPresetName" xml:space="preserve"><value>DLSS modell-előbeállítás</value></data>
+  <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>A DLSS-t használó játékok az itt választott modell-előbeállítást használják. Nincs hatása, ha a játék DLSS-verziója nem tartalmazza. Az NVIDIA szerint a legújabb modellek az RTX 20 és 30 kártyákon több teljesítménybe kerülnek, ezeknek a K előbeállítás jobb lehet. A legújabb előbeállítás úgy működik, mint az NVIDIA App „Ajánlott” lehetősége: K Minőség és Kiegyensúlyozott, M Teljesítmény, L Ultra teljesítmény módban. Csalás elleni védelmet használó játékoknál (például Call of Duty online) jobb mellőzni: néhány játékos kitiltásról számolt be, bár ez nem bizonyított.</value></data>
+  <data name="NvidiaDlssModeName" xml:space="preserve"><value>DLSS Super Resolution mód</value></data>
+  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>A DLSS-es játékok a játékban beállított helyett az itt választott minőségi szinten renderelnek, ha a játék engedi. A Minőség élesebb a Teljesítménynél, de kevesebb képkockát ad. Csalás elleni védelmet használó játékoknál (például Call of Duty online) jobb mellőzni: néhány játékos kitiltásról számolt be, bár ez nem bizonyított.</value></data>
+  <data name="NvidiaRayPresetName" xml:space="preserve"><value>DLSS Ray Reconstruction előbeállítás</value></data>
+  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>A DLSS Ray Reconstructiont használó játékok az illesztőprogram legújabb modelljét futtatják. Az újabb modell képkockákba kerülhet vagy megváltoztathatja a képet. Csalás elleni védelmet használó játékoknál (például Call of Duty online) jobb mellőzni: néhány játékos kitiltásról számolt be, bár ez nem bizonyított.</value></data>
+  <data name="NvidiaFrameLimitName" xml:space="preserve"><value>Legnagyobb képkockasebesség</value></data>
+  <data name="NvidiaFrameLimitExplain" xml:space="preserve"><value>Minden játékot kissé a képernyő frissítése alatt korlátoz, így a G-SYNC aktív marad, kevesebb a hő és a zaj. Ára: egy játék sem lépi túl, pedig G-SYNC nélkül a több képkocka gyorsabban reagálna.</value></data>
+  <data name="NvidiaVsyncName" xml:space="preserve"><value>Függőleges szinkron</value></data>
+  <data name="NvidiaVsyncExplain" xml:space="preserve"><value>Kikapcsolva a legkisebb a késés, de a kép széttörhet. Kényszerítve megszűnik a törés (G-SYNC mellett szokásos), némi késés és a képernyőhöz kötött képkockaszám árán.</value></data>
+  <data name="NvidiaThreadedName" xml:space="preserve"><value>Szálas optimalizálás</value></data>
+  <data name="NvidiaThreadedExplain" xml:space="preserve"><value>Az illesztőprogram több processzormagra oszthatja a saját munkáját, főleg OpenGL-játékokban. Segít, ha a processzor a korlát; néhány régebbi játék akadozik vagy összeomlik.</value></data>
+  <data name="NvidiaRebarName" xml:space="preserve"><value>Resizable BAR</value></data>
+  <data name="NvidiaRebarExplain" xml:space="preserve"><value>Az NVIDIA tesztelés után játékonként kapcsolja be a Resizable BAR-t. Minden játékban kényszerítve csökkentheti a teljesítményt vagy összeomlást okozhat, és csak a BIOS-ban engedélyezve működik.</value></data>
+  <data name="NvidiaFps" xml:space="preserve"><value>{0} FPS</value></data>
+  <data name="NvidiaVsyncFast" xml:space="preserve"><value>Gyors</value></data>
+  <data name="NvidiaAutomatic" xml:space="preserve"><value>automatikus</value></data>
+  <data name="NvidiaDlssMode0" xml:space="preserve"><value>Teljesítmény</value></data>
+  <data name="NvidiaDlssMode1" xml:space="preserve"><value>Kiegyensúlyozott</value></data>
+  <data name="NvidiaDlssMode2" xml:space="preserve"><value>Minőség</value></data>
+  <data name="NvidiaDlssMode5" xml:space="preserve"><value>Ultra teljesítmény</value></data>
+  <data name="NvidiaDlssMode6" xml:space="preserve"><value>Egyéni</value></data>
+  <data name="NvidiaGsyncName" xml:space="preserve"><value>G-SYNC (változó frissítési frekvencia)</value></data>
+  <data name="NvidiaGsyncExplain" xml:space="preserve"><value>A kijelző követi a játék képkockasebességét, így nem törik a kép. A teljes képernyő, az illesztőprogram saját értéke, a teljes képernyős játékokra vonatkozik; az ablakos mód az ablakban futókat is bevonja, de egyes programok villoghatnak. G-SYNC vagy G-SYNC Compatible kijelző kell, a kijelző saját menüjében is bekapcsolt G-SYNC vagy FreeSync funkcióval.</value></data>
+  <data name="NvidiaGsyncFullscreen" xml:space="preserve"><value>Teljes képernyő</value></data>
+  <data name="NvidiaGsyncWindowed" xml:space="preserve"><value>Teljes képernyő és ablakos</value></data>
+  <data name="NvidiaFramePresetName" xml:space="preserve"><value>DLSS Frame Generation modell</value></data>
+  <data name="NvidiaFramePresetExplain" xml:space="preserve"><value>A DLSS Frame Generationt használó játékok a saját modelljük helyett az illesztőprogram legújabb modelljét futtatják. RTX 40 vagy újabb kártya kell hozzá, és egy újabb modell megváltoztathatja a képet. Csalás elleni védelmet használó játékoknál (például Call of Duty online) jobb mellőzni: néhány játékos kitiltásról számolt be, bár ez nem bizonyított.</value></data>
+  <data name="CheckPowerPlan" xml:space="preserve"><value>Nagy teljesítményű energiaséma</value></data>
+  <data name="CheckPowerPlanExplain" xml:space="preserve"><value>Nagy teljesítményű vagy Maximális teljesítményű séma aktív. A TweakHub alapesetben a Kiegyensúlyozott sémát ajánlja, mert nem tud minden processzort megítélni; ez nem feltétlenül hiba. A sémát itt módosíthatja: „Energiaséma”.</value></data>
+  <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>A Virtuálisgép-platform be van kapcsolva</value></data>
+  <data name="CheckVirtualMachinePlatformExplain" xml:space="preserve"><value>Ha nem használja, ajánlott kikapcsolni: nélküle a WSL 2, az Android-emulátorok és egyes virtuálisgép-programok nem működnek. A(z) „Automatizált szkriptek” oldalon egy parancsfájl kikapcsolja, egy másik visszakapcsolja.</value></data>
+  <data name="CheckNvidiaPowerMode" xml:space="preserve"><value>Az NVIDIA a maximális teljesítményt részesíti előnyben</value></data>
+  <data name="CheckNvidiaPowerModeExplain" xml:space="preserve"><value>A videokártya magas órajelen marad akkor is, ha a játéknak nincs rá szüksége. Az oldal NVIDIA lapja beállíthatja az optimális energiagazdálkodást, és visszavonhatja a módosítást.</value></data>
+  <data name="CheckNvidiaAnsel" xml:space="preserve"><value>Az NVIDIA Ansel be van kapcsolva</value></data>
+  <data name="CheckNvidiaAnselExplain" xml:space="preserve"><value>Az Ansel az NVIDIA fotómódja és játékon belüli szűrői, alapból be van kapcsolva. Ha nem használja, ajánlott kikapcsolni; az oldal NVIDIA lapja megteszi, és vissza is vonhatja.</value></data>
+  <data name="NipTitle" xml:space="preserve"><value>NVIDIA Profile Inspector-fájlok (.nip)</value></data>
+  <data name="NipDescription" xml:space="preserve"><value>Fájlba menti az illesztőprogram globális profiljában módosított beállításokat, vagy betölt egy ilyen fájlt. Az importálás csak a fájlban felsorolt beállításokat módosítja, és visszavonható. A játékonkénti profilokat nem importálja.</value></data>
+  <data name="NipImport" xml:space="preserve"><value>Fájl importálása…</value></data>
+  <data name="NipExport" xml:space="preserve"><value>Exportálás fájlba…</value></data>
+  <data name="NipUndo" xml:space="preserve"><value>Utolsó importálás visszavonása</value></data>
+  <data name="NipExported" xml:space="preserve"><value>Exportált beállítások: {0}</value></data>
+  <data name="NipImportConfirm" xml:space="preserve"><value>Ezek az értékek a globális profilba kerülnek. Előtte a jelenlegiek mentésre kerülnek.</value></data>
+  <data name="NipUndoConfirm" xml:space="preserve"><value>Ezek a beállítások visszaállnak az utolsó importálás előtti állapotra.</value></data>
+  <data name="NipChanges" xml:space="preserve"><value>Módosítandó beállítások: {0}. Már beállítva: {1}.</value></data>
+  <data name="NipImported" xml:space="preserve"><value>Módosított beállítások: {0}</value></data>
+  <data name="NipRefused" xml:space="preserve"><value>Az illesztőprogram elutasította ezeket a beállításokat: {0}</value></data>
+  <data name="NipSkippedHeader" xml:space="preserve"><value>Nem importált elemek:</value></data>
+  <data name="NipSkipPerGameProfile" xml:space="preserve"><value>{0}: játékonkénti profil (beállítások: {1})</value></data>
+  <data name="NipSkipInvalidId" xml:space="preserve"><value>{0}: érvénytelen beállításazonosító</value></data>
+  <data name="NipSkipUnsupportedType" xml:space="preserve"><value>{0}: nem támogatott értéktípus</value></data>
+  <data name="NipSkipInvalidValue" xml:space="preserve"><value>{0}: érvénytelen érték</value></data>
+  <data name="NipSkipDuplicate" xml:space="preserve"><value>{0}: kétszer szerepel, az első érték érvényes</value></data>
+  <data name="NipSkipTooMany" xml:space="preserve"><value>{0}: túl sok beállítás van a fájlban</value></data>
+  <data name="NipSkipUnknownToDriver" xml:space="preserve"><value>{0}: ez az illesztőprogram nem ismeri a beállítást</value></data>
+  <data name="NipSkipTypeMismatch" xml:space="preserve"><value>{0}: az illesztőprogram más értéktípust használ hozzá</value></data>
+  <data name="NipSkipCannotBackUp" xml:space="preserve"><value>{0}: a jelenlegi érték nem menthető, ezért változatlan marad</value></data>
+  <data name="NipInvalidFile" xml:space="preserve"><value>Ez nem olvasható .nip-fájl: {0}</value></data>
+  <data name="NipBinary" xml:space="preserve"><value>bináris adat, {0} bájt</value></data>
+  <data name="AmdTitle" xml:space="preserve">
+    <value>AMD illesztőprogram-beállítások</value>
+  </data>
+  <data name="AmdDescription" xml:space="preserve">
+    <value>Az AMD illesztőprogram globális grafikus beállításai, ugyanazok, mint az AMD Software: Adrenalin Editionben. Az AMD Software játékprofilja felülbírálhatja őket. Csak azt válassza, amire szüksége van: a nyereség a játéktól függ, és nem garantált.</value>
+  </data>
+  <data name="AmdCard" xml:space="preserve">
+    <value>Videokártya: {0}</value>
+  </data>
+  <data name="AmdUnavailable" xml:space="preserve">
+    <value>Nem érhető el: az AMD illesztőprogram nincs telepítve vagy nem válaszol.</value>
+  </data>
+  <data name="AmdUnsupported" xml:space="preserve">
+    <value>Ezzel a videokártyával vagy illesztőprogram-verzióval nem érhető el.</value>
+  </data>
+  <data name="AmdNeedsAdministrator" xml:space="preserve">
+    <value>A Windows rendszergazdai jogot kér ehhez a módosításhoz. Indítsa a TweakHubot rendszergazdaként, és próbálja újra.</value>
+  </data>
+  <data name="AmdNeedsSoftware" xml:space="preserve">
+    <value>Az AMD Software nem fut, és az illesztőprogram csak futása közben kínálja ezt a beállítást. Nyissa meg, majd frissítse ezt az oldalt.</value>
+  </data>
+  <data name="AmdError" xml:space="preserve">
+    <value>Az AMD illesztőprogram hibát adott vissza ({0}).</value>
+  </data>
+  <data name="AmdAntiLagName" xml:space="preserve">
+    <value>Radeon Anti-Lag (késleltetés)</value>
+  </data>
+  <data name="AmdAntiLagExplain" xml:space="preserve">
+    <value>Megakadályozza, hogy a processzor túlságosan a videokártya előtt járjon, így az egér és a billentyűzet hamarabb reagál, ha a videokártya a korlát. Nem működik együtt a Radeon Chill funkcióval: az egyik bekapcsolása kikapcsolja a másikat.</value>
+  </data>
+  <data name="AmdChillName" xml:space="preserve">
+    <value>Radeon Chill (takarékos)</value>
+  </data>
+  <data name="AmdChillExplain" xml:space="preserve">
+    <value>Csökkenti a képkockaszámot, amikor kevés dolog mozog a képernyőn, így kisebb a hő és a zaj. A képkockaszám ilyenkor folyton változik, ezért versenyjátékokhoz hagyja kikapcsolva. Nem működik együtt az Anti-Lag és a Radeon Boost funkcióval.</value>
+  </data>
+  <data name="AmdBoostName" xml:space="preserve">
+    <value>Radeon Boost (gyorsítás)</value>
+  </data>
+  <data name="AmdBoostExplain" xml:space="preserve">
+    <value>Csökkenti a felbontást, amíg a kép gyorsan mozog, így több képkocka jut másodpercenként. Ezekben a pillanatokban a kép kevésbé éles. Csak támogatott játékokban működik.</value>
+  </data>
+  <data name="AmdSharpeningName" xml:space="preserve">
+    <value>Radeon Image Sharpening (élesítés)</value>
+  </data>
+  <data name="AmdSharpeningExplain" xml:space="preserve">
+    <value>Élesebbé teszi a képet, ami felskálázás vagy elmosódott élsimítás mellett hasznos. Egyesek fényudvart látnak az élek körül, ezért ízlés dolga.</value>
+  </data>
+  <data name="AmdEnhancedSyncName" xml:space="preserve">
+    <value>Radeon Enhanced Sync (szinkron)</value>
+  </data>
+  <data name="AmdEnhancedSyncExplain" xml:space="preserve">
+    <value>Csökkenti a képtörést anélkül, hogy a képkockaszámot a képernyőhöz kötné. Kapcsolja ki, ha a játék akadozik vagy a képernyő elfeketedik. Nem működik együtt a függőleges szinkronnal.</value>
+  </data>
+  <data name="AmdVsyncName" xml:space="preserve">
+    <value>Várakozás a függőleges frissítésre</value>
+  </data>
+  <data name="AmdVsyncExplain" xml:space="preserve">
+    <value>A függőleges szinkron megszünteti a képtörést, de növeli a beviteli késést. A javasolt érték minden játékra rábízza a döntést. A Mindig ki segíthet, ha egy játékban nincs ilyen beállítás.</value>
+  </data>
+  <data name="AmdFrameLimitName" xml:space="preserve">
+    <value>Frame Rate Target Control (képkockakorlát)</value>
+  </data>
+  <data name="AmdFrameLimitExplain" xml:space="preserve">
+    <value>Korlátozza a képkockaszámot minden teljes képernyős játékban. A frissítési gyakoriságnál kicsit alacsonyabb érték a FreeSync képernyőt a tartományán belül tartja; a 60 kevesebb hőt és zajt jelent.</value>
+  </data>
+  <data name="AmdTessellationName" xml:space="preserve">
+    <value>Tesszelláció</value>
+  </data>
+  <data name="AmdTessellationExplain" xml:space="preserve">
+    <value>Mennyi részletet adhatnak a játékok a felületekhez. A javasolt érték az AMD illesztőprogramra bízza a döntést. A 16x korlát segíthet a szélsőséges tesszellációt használó régebbi játékokban, alig látható különbséggel.</value>
+  </data>
+  <data name="AmdSuperResolutionName" xml:space="preserve">
+    <value>Radeon Super Resolution (felskálázás)</value>
+  </data>
+  <data name="AmdSuperResolutionExplain" xml:space="preserve">
+    <value>Felskálázza a képernyő felbontása alatt futó teljes képernyős játékokat, így több képkocka jut másodpercenként. Az illesztőprogram a GPU-skálázást is bekapcsolja. Ha a játékban van FSR, inkább azt használja: szebb képet ad.</value>
+  </data>
+  <data name="AmdFluidMotionName" xml:space="preserve">
+    <value>AMD Fluid Motion Frames (képkockák)</value>
+  </data>
+  <data name="AmdFluidMotionExplain" xml:space="preserve">
+    <value>Az illesztőprogram generált képkockákat szúr be a valódiak közé. A mozgás folyamatosabbnak tűnik, de nő a beviteli késés, ezért a lassabb, már jól futó játékokhoz illik.</value>
+  </data>
+  <data name="AmdShaderCacheName" xml:space="preserve">
+    <value>Árnyékoló-gyorsítótár</value>
+  </data>
+  <data name="AmdShaderCacheExplain" xml:space="preserve">
+    <value>A lefordított árnyékolókat a lemezen tartja, így a játékoknak nem kell újra előkészíteniük őket, és nem akadoznak. A Mindig be minden programnál ezt teszi, és több lemezterületet használ. Utána indítsa újra a Windowst. Az illesztőprogram frissítése visszaállíthatja.</value>
+  </data>
+  <data name="AmdUlpsName" xml:space="preserve">
+    <value>Rendkívül alacsony energiájú állapot (ULPS)</value>
+  </data>
+  <data name="AmdUlpsExplain" xml:space="preserve">
+    <value>Lehetővé teszi, hogy a tétlen videokártya szinte teljesen kikapcsoljon. Hagyja bekapcsolva, kivéve, ha a kártya fekete képernyőt vagy összeomlást okoz felébredéskor, vagy egy megfigyelőeszköz nem tudja kiolvasni. Kikapcsolva tétlenül több energiát fogyaszt. Utána indítsa újra a Windowst.</value>
+  </data>
+  <data name="AmdVsyncAppOff" xml:space="preserve">
+    <value>ki, hacsak a játék nem kéri</value>
+  </data>
+  <data name="AmdVsyncAppOn" xml:space="preserve">
+    <value>be, hacsak a játék mást nem kér</value>
+  </data>
+  <data name="AmdOptimized" xml:space="preserve">
+    <value>az AMD illesztőprogram választja</value>
+  </data>
+  <data name="AmdAppSettings" xml:space="preserve">
+    <value>a játék dönt</value>
+  </data>
+  <data name="AmdLimit" xml:space="preserve">
+    <value>legfeljebb {0}x</value>
+  </data>
+  <data name="AmdAlwaysOn" xml:space="preserve">
+    <value>mindig be</value>
+  </data>
+  <data name="AmdSoftwareTitle" xml:space="preserve">
+    <value>AMD szoftver a háttérben</value>
+  </data>
+  <data name="AmdSoftwareDescription" xml:space="preserve">
+    <value>Az AMD illesztőprogram szolgáltatásokat és ütemezett feladatokat is telepít. Ezeket az Indítás oldalon kapcsolhatja ki és újra be. Ha FreeSync funkciót használ, hagyja bekapcsolva az "AMD External Events Utility" szolgáltatást. Az AMD Software teljes részeinek eltávolításához a Külső eszközök között ott a Radeon Software Slimmer.</value>
+  </data>
+  <data name="AmdOpenStartup" xml:space="preserve">
+    <value>AMD bejegyzések megjelenítése az Indítás oldalon</value>
+  </data>
+  <data name="AmdOpenSlimmer" xml:space="preserve">
+    <value>Radeon Software Slimmer a Külső eszközökben</value>
+  </data>
+  <data name="RuleAmdStreamingAudio" xml:space="preserve"><value>Az AMD Software virtuális hangeszköze, az AMD Noise Suppression és a közvetítés használja.</value></data>
+  <data name="RuleAmdStreamingAudioBreaks" xml:space="preserve"><value>Az AMD Noise Suppression, valamint az AMD Link hangja és a rajta át készülő felvételek.</value></data>
+  <data name="UnusedAmdStreamingAudio" xml:space="preserve"><value>Az AMD Software virtuális hangeszköze, nem az alapértelmezett lejátszó vagy felvevő eszköz. Tartsa meg, ha AMD Noise Suppression funkciót használ.</value></data>
+  <data name="AmdQuietTitle" xml:space="preserve"><value>Az AMD Software extrái</value></data>
+  <data name="AmdQuietDescription" xml:space="preserve"><value>Kikapcsolja az Adrenalin átfedését, beépített böngészőjét, tálcamenüjét, hirdetéseit, értesítéseit, oktatóit, animációit, gyorsbillentyűit és hibaészlelését, kézire állítja a frissítéseket, és a következő frissítéskeresésig elrejti az AMD Privacy View ajánlatát.</value></data>
+  <data name="AmdQuietApply" xml:space="preserve"><value>Mind kikapcsolása</value></data>
+  <data name="AmdQuietConfirm" xml:space="preserve"><value>Kikapcsolja mindezeket az extrákat és az automatikus frissítést? Előbb az AMD Software bezárul.</value></data>
+  <data name="AmdQuietRestoreConfirm" xml:space="preserve"><value>Visszaállítja a TweakHub módosításai előtti beállításokat? Előbb az AMD Software bezárul.</value></data>
+  <data name="AmdQuietDone" xml:space="preserve"><value>Kész. Nyissa meg újra az AMD Software-t, amikor kell: a Super Resolution és a Fluid Motion Frames csak futás közben működik.</value></data>
+  <data name="AmdQuietRestored" xml:space="preserve"><value>A korábbi beállítások visszaálltak.</value></data>
+  <data name="NvidiaPresetDefault" xml:space="preserve"><value>az NVIDIA alapértelmezése</value></data>
+  <data name="NvidiaAppUsageDataName" xml:space="preserve"><value>Az NVIDIA-nak küldött használati adatok</value></data>
+  <data name="NvidiaAppUsageDataExplain" xml:space="preserve"><value>A számítógép konfigurációja, valamint a játékok és alkalmazások használata, amelyet az NVIDIA App elküld az NVIDIA-nak. A működéshez szükséges adatokat továbbra is elküldi.</value></data>
 </root>

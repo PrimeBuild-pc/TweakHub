@@ -68,7 +68,7 @@ Launch elevated in a visible console with its own disclaimer. Arguments: -p -spr
   <data name="LayoutNoteHybrid" xml:space="preserve"><value>Hybrid CPU: only P-cores are used.</value></data>
   <data name="LayoutNoteCache" xml:space="preserve"><value>CPU with several L3 caches (CCDs): devices go to the CCD without 3D V-Cache, or to the one without CPU 0 when the caches are equal.</value></data>
   <data name="LayoutNotePreferred" xml:space="preserve"><value>Windows ranks some cores of this CPU above the others: the layout leaves those free where it can. It is an order of choice, not a proven gain.</value></data>
-  <data name="LayoutNoteShared" xml:space="preserve"><value>This CPU has 6 cores or fewer: network and audio share one core.</value></data>
+  <data name="LayoutNoteShared" xml:space="preserve"><value>This CPU has few suitable cores: network and audio share one core.</value></data>
   <data name="LayoutRss" xml:space="preserve"><value>Network RSS is not changed: moving its start makes Windows also change the queues and processors, which cannot be restored exactly.</value></data>
   <data name="LayoutUnavailable" xml:space="preserve"><value>No layout can be suggested on this PC: several processor groups, too few cores or an unreadable topology.</value></data>
   <data name="LayoutNothingToDo" xml:space="preserve"><value>Every device already has the suggested affinity.</value></data>
@@ -84,6 +84,8 @@ Launch elevated in a visible console with its own disclaimer. Arguments: -p -spr
   <data name="LayoutUsbAudio" xml:space="preserve"><value>audio: {0}</value></data>
   <data name="LayoutUsbNothing" xml:space="preserve"><value>no mouse, keyboard, camera or default audio device</value></data>
   <data name="LayoutUsbAudioShared" xml:space="preserve"><value>{0} shares its USB controller with the mouse or keyboard, so it stays on the USB core. To give it its own core, plug it into a port of a controller without mouse and keyboard (see the list above), then open this layout again.</value></data>
+  <data name="LayoutUsbAudioSharedOnly" xml:space="preserve"><value>{0} shares its USB controller with the mouse or keyboard, so it stays on the USB core. This PC has no other working USB controller to move it to.</value></data>
+  <data name="LayoutUsbMouseFirst" xml:space="preserve"><value>The USB core is kept for the controllers with the mouse or keyboard. The other USB controllers use the network core, so they do not interrupt the mouse.</value></data>
   <data name="LayoutFrontJack" xml:space="preserve"><value>{0} is plugged into a front-panel jack of the case: that cable runs inside the case and often picks up noise. For gaming, use the jack on the back of the motherboard.</value></data>
   <data name="LayoutLoadTitle" xml:space="preserve"><value>Load measured now over 2 seconds (it is different while a game runs):</value></data>
   <data name="LayoutLoadCpu" xml:space="preserve"><value>CPU {0}: {1:0}% busy, {2:0.0}% interrupts and DPC, {3:0} interrupts/s</value></data>
@@ -94,9 +96,9 @@ Launch elevated in a visible console with its own disclaimer. Arguments: -p -spr
   <data name="LayoutStoragePinned" xml:space="preserve"><value>{0} is tied to {1} only: storage controllers with several queues are faster with Windows' default spread. Use the restore button or the editor to reset its affinity.</value></data>
   <data name="LayoutActive" xml:space="preserve"><value>Active now: {0}</value></data>
   <data name="LayoutPendingRestart" xml:space="preserve"><value>Set, but Windows still uses the old cores until a restart: {0}</value></data>
-  <data name="LayoutResetTitle" xml:space="preserve"><value>Interrupt layout reset</value></data>
-  <data name="LayoutResetMessage" xml:space="preserve"><value>The suggested interrupt affinity is gone on these devices, usually after a driver update:
+  <data name="LayoutResetTitle" xml:space="preserve"><value>Interrupt settings no longer in effect</value></data>
+  <data name="LayoutResetMessage" xml:space="preserve"><value>TweakHub applied these interrupt settings, but they have changed since:
 {0}
 
-Open Devices → Affinity and apply the suggested layout again.</value></data>
+Reapplying keeps your original backup, so Restore still returns the original values. A restart is needed.</value></data>
 </root>

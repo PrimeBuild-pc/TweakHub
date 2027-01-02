@@ -68,7 +68,7 @@ Start mit erhöhten Rechten in einer sichtbaren Konsole mit eigenem Haftungsauss
   <data name="LayoutNoteHybrid" xml:space="preserve"><value>Hybride CPU: Es werden nur P-Kerne verwendet.</value></data>
   <data name="LayoutNoteCache" xml:space="preserve"><value>CPU mit mehreren L3-Caches (CCDs): Die Geräte kommen auf das CCD ohne 3D V-Cache oder bei gleichen Caches auf das ohne CPU 0.</value></data>
   <data name="LayoutNotePreferred" xml:space="preserve"><value>Windows stuft einige Kerne dieser CPU höher ein als die anderen: Die Verteilung lässt diese nach Möglichkeit frei. Es ist eine Auswahlreihenfolge, kein nachgewiesener Gewinn.</value></data>
-  <data name="LayoutNoteShared" xml:space="preserve"><value>Diese CPU hat höchstens 6 Kerne: Netzwerk und Audio teilen sich einen Kern.</value></data>
+  <data name="LayoutNoteShared" xml:space="preserve"><value>Diese CPU hat nur wenige geeignete Kerne: Netzwerk und Audio teilen sich einen Kern.</value></data>
   <data name="LayoutRss" xml:space="preserve"><value>Netzwerk-RSS wird nicht geändert: Verschiebt man seinen Start, ändert Windows auch Warteschlangen und Prozessoren, was sich nicht exakt wiederherstellen lässt.</value></data>
   <data name="LayoutUnavailable" xml:space="preserve"><value>Auf diesem PC kann keine Verteilung vorgeschlagen werden: mehrere Prozessorgruppen, zu wenige Kerne oder nicht lesbare Topologie.</value></data>
   <data name="LayoutNothingToDo" xml:space="preserve"><value>Jedes Gerät hat bereits die vorgeschlagene Affinität.</value></data>
@@ -84,6 +84,8 @@ Start mit erhöhten Rechten in einer sichtbaren Konsole mit eigenem Haftungsauss
   <data name="LayoutUsbAudio" xml:space="preserve"><value>Audio: {0}</value></data>
   <data name="LayoutUsbNothing" xml:space="preserve"><value>keine Maus, Tastatur, Kamera oder kein Standardaudiogerät</value></data>
   <data name="LayoutUsbAudioShared" xml:space="preserve"><value>{0} teilt sich den USB-Controller mit Maus oder Tastatur und bleibt daher auf dem USB-Kern. Für einen eigenen Kern schließen Sie das Gerät an einen Anschluss eines Controllers ohne Maus und Tastatur an (siehe Liste oben) und öffnen Sie diese Verteilung erneut.</value></data>
+  <data name="LayoutUsbAudioSharedOnly" xml:space="preserve"><value>{0} teilt sich den USB-Controller mit Maus oder Tastatur und bleibt daher auf dem USB-Kern. Dieser PC hat keinen anderen funktionierenden USB-Controller, an den es umgesteckt werden könnte.</value></data>
+  <data name="LayoutUsbMouseFirst" xml:space="preserve"><value>Der USB-Kern bleibt den Controllern mit Maus oder Tastatur vorbehalten. Die anderen USB-Controller nutzen den Netzwerkkern und unterbrechen so die Maus nicht.</value></data>
   <data name="LayoutFrontJack" xml:space="preserve"><value>{0} steckt in einer Frontblenden-Buchse des Gehäuses: Dieses Kabel verläuft im Gehäuse und fängt oft Störgeräusche ein. Nutzen Sie zum Spielen die Buchse an der Rückseite des Mainboards.</value></data>
   <data name="LayoutLoadTitle" xml:space="preserve"><value>Jetzt über 2 Sekunden gemessene Last (während eines Spiels ist sie anders):</value></data>
   <data name="LayoutLoadCpu" xml:space="preserve"><value>CPU {0}: {1:0} % ausgelastet, {2:0.0} % Interrupts und DPC, {3:0} Interrupts/s</value></data>
@@ -94,9 +96,9 @@ Start mit erhöhten Rechten in einer sichtbaren Konsole mit eigenem Haftungsauss
   <data name="LayoutStoragePinned" xml:space="preserve"><value>{0} ist nur an {1} gebunden: Speichercontroller mit mehreren Warteschlangen sind mit der Standardverteilung von Windows schneller. Setzen Sie die Affinität mit der Wiederherstellungsschaltfläche oder im Editor zurück.</value></data>
   <data name="LayoutActive" xml:space="preserve"><value>Jetzt aktiv: {0}</value></data>
   <data name="LayoutPendingRestart" xml:space="preserve"><value>Gesetzt, aber Windows nutzt bis zu einem Neustart noch die alten Kerne: {0}</value></data>
-  <data name="LayoutResetTitle" xml:space="preserve"><value>Interrupt-Verteilung zurückgesetzt</value></data>
-  <data name="LayoutResetMessage" xml:space="preserve"><value>Die vorgeschlagene Interrupt-Affinität ist bei diesen Geräten verschwunden, meist nach einem Treiberupdate:
+  <data name="LayoutResetTitle" xml:space="preserve"><value>Interrupt-Einstellungen nicht mehr wirksam</value></data>
+  <data name="LayoutResetMessage" xml:space="preserve"><value>TweakHub hat diese Interrupt-Einstellungen angewendet, aber sie haben sich seitdem geändert:
 {0}
 
-Öffnen Sie Geräte → Affinität und wenden Sie die vorgeschlagene Verteilung erneut an.</value></data>
+Beim erneuten Anwenden bleibt Ihre ursprüngliche Sicherung erhalten; Wiederherstellen setzt weiterhin die Originalwerte. Ein Neustart ist erforderlich.</value></data>
 </root>

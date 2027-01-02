@@ -37,6 +37,9 @@
   <data name="NvidiaNow" xml:space="preserve"><value>Saat ini: {0}</value></data>
   <data name="NvidiaSuggested" xml:space="preserve"><value>Disarankan: {0}</value></data>
   <data name="NvidiaAlreadySet" xml:space="preserve"><value>Sudah diatur ke nilai yang disarankan.</value></data>
+  <data name="NvidiaFindProfiles" xml:space="preserve"><value>Mencari profil NVIDIA (.nip)?</value></data>
+  <data name="NvidiaJoinDiscord" xml:space="preserve"><value>Belum jadi anggota? Gabung</value></data>
+  <data name="NvidiaOpenInspector" xml:space="preserve"><value>NVIDIA Profile Inspector di Alat Eksternal</value></data>
   <data name="NvidiaDriverDefault" xml:space="preserve"><value>{0} (default driver)</value></data>
   <data name="NvidiaDriverDecides" xml:space="preserve"><value>driver yang menentukan</value></data>
   <data name="NvidiaApplicationDecides" xml:space="preserve"><value>aplikasi yang menentukan</value></data>
@@ -51,11 +54,11 @@
   <data name="NvidiaShaderCacheName" xml:space="preserve"><value>Ukuran cache shader</value></data>
   <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>Membuat driver menyimpan semua shader yang dikompilasi, sehingga game lebih jarang mengompilasi ulang. Kompilasi saat bermain dapat menyebabkan tersendat. Biaya: ruang disk lebih banyak.</value></data>
   <data name="NvidiaPowerModeName" xml:space="preserve"><value>Mode manajemen daya</value></data>
-  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Menjaga clock kartu grafis tetap tinggi saat dipakai program, alih-alih menurunkannya pada beban ringan. Dapat membantu jika frame rate turun karena clock turun. Biaya: daya, panas, dan kebisingan lebih besar; hindari saat memakai baterai.</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Daya optimal, nilai bawaan driver, membiarkan kartu grafis menurunkan clock saat game tidak membutuhkannya. Utamakan performa maksimum menjaganya tetap tinggi: dapat membantu jika frame rate turun karena clock turun, dengan biaya daya, panas, dan kebisingan lebih besar.</value></data>
   <data name="NvidiaPreRenderedName" xml:space="preserve"><value>Jumlah maksimum frame pra-render</value></data>
   <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>Prosesor hanya menyiapkan satu frame di muka, sehingga jeda input berkurang saat kartu grafis menjadi batasnya. Game DirectX 12 dan Vulkan menentukan sendiri. Biaya: frame rate bisa turun atau kurang stabil.</value></data>
   <data name="NvidiaTextureQualityName" xml:space="preserve"><value>Kualitas pemfilteran tekstur</value></data>
-  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>Memakai pemfilteran tekstur tercepat. Peningkatannya kecil dan hanya berarti saat kartu grafis menjadi batasnya. Biaya: tekstur yang dilihat menyudut dapat berkedip atau kurang tajam.</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>Kualitas, nilai bawaan driver, cocok untuk sebagian besar gim. Kinerja tinggi memakai pemfilteran tercepat: keuntungannya kecil dan hanya berarti jika kartu grafis menjadi batasnya, dan tekstur yang dilihat menyudut bisa berkedip atau tampak kurang tajam.</value></data>
   <data name="NvidiaPower0" xml:space="preserve"><value>Adaptif</value></data>
   <data name="NvidiaPower1" xml:space="preserve"><value>Utamakan performa maksimum</value></data>
   <data name="NvidiaPower2" xml:space="preserve"><value>Dikendalikan driver</value></data>
@@ -553,6 +556,82 @@
   </data>
   <data name="CheckMpoExplain" xml:space="preserve">
     <value>OverlayTestMode mematikan MPO. Pertahankan hanya jika itu memperbaiki kedipan pada GPU Anda; jika tidak, MPO menurunkan latensi di game berjendela.</value>
+  </data>
+  <data name="DisplayPanelTitle" xml:space="preserve"><value>Tampilan</value></data>
+  <data name="DisplayPanelDescription" xml:space="preserve"><value>Kecepatan refresh tiap layar dan, pada layar yang digerakkan kartu NVIDIA, sinyal warnanya. Pilihan yang salah dapat membuat layar hitam: perubahan dibatalkan sendiri jika tidak Anda konfirmasi. Pilih rentang terbatas hanya untuk TV yang memerlukannya.</value></data>
+  <data name="DisplayPanelScreen" xml:space="preserve"><value>Layar {0}: {1} × {2}</value></data>
+  <data name="DisplayPanelMain" xml:space="preserve"><value>utama</value></data>
+  <data name="DisplayPanelRefresh" xml:space="preserve"><value>Kecepatan refresh: {0} Hz. Tertinggi pada resolusi ini: {1} Hz.</value></data>
+  <data name="DisplayPanelSwitch" xml:space="preserve"><value>Ganti ke {0} Hz</value></data>
+  <data name="DisplayPanelRestoreRefresh" xml:space="preserve"><value>Kembali ke {0} Hz</value></data>
+  <data name="DisplayPanelColorNow" xml:space="preserve"><value>Warna keluaran: {0}</value></data>
+  <data name="DisplayPanelColorChoice" xml:space="preserve"><value>Warna keluaran</value></data>
+  <data name="DisplayPanelApply" xml:space="preserve"><value>Terapkan</value></data>
+  <data name="DisplayPanelRestoreColor" xml:space="preserve"><value>Pulihkan warna sebelumnya</value></data>
+  <data name="DisplayPanelFull" xml:space="preserve"><value>rentang penuh</value></data>
+  <data name="DisplayPanelLimited" xml:space="preserve"><value>rentang terbatas</value></data>
+  <data name="DisplayPanelAutomatic" xml:space="preserve"><value>rentang otomatis</value></data>
+  <data name="DisplayPanelKeepQuestion" xml:space="preserve"><value>Pertahankan pengaturan ini? Yang sebelumnya kembali dalam {0} detik.</value></data>
+  <data name="DisplayPanelKeep" xml:space="preserve"><value>Pertahankan</value></data>
+  <data name="DisplayPanelRevert" xml:space="preserve"><value>Urungkan</value></data>
+  <data name="DisplayPanelRefused" xml:space="preserve"><value>Windows atau driver menolak mode ini. Tidak ada yang diubah.</value></data>
+  <data name="DisplayPanelNotKept" xml:space="preserve"><value>Driver tidak mempertahankan pengaturan warna baru. Yang sebelumnya sudah kembali.</value></data>
+  <data name="TroubleshootingTitle" xml:space="preserve">
+    <value>Pemecahan masalah</value>
+  </data>
+  <data name="TroubleshootingDescription" xml:space="preserve">
+    <value>Ini perbaikan untuk yang mengalami masalahnya, bukan pengoptimalan. Aktifkan hanya jika Anda melihat gejalanya, mulai ulang, dan matikan jika tidak membantu: nilai sebelumnya dikembalikan.</value>
+  </data>
+  <data name="TroubleshootingMpoName" xml:space="preserve">
+    <value>Matikan Multiplane Overlay (MPO)</value>
+  </data>
+  <data name="TroubleshootingMpoSymptom" xml:space="preserve">
+    <value>Untuk kedipan, kilatan hitam, atau tersendat di browser, video, atau game, sering dengan beberapa monitor.</value>
+  </data>
+  <data name="TroubleshootingMpoSideEffect" xml:space="preserve">
+    <value>Efek samping: game berjendela dan video bisa memakai GPU lebih banyak dan memiliki latensi lebih tinggi.</value>
+  </data>
+  <data name="TroubleshootingOverlaysName" xml:space="preserve">
+    <value>Matikan overlay tampilan</value>
+  </data>
+  <data name="TroubleshootingOverlaysSymptom" xml:space="preserve">
+    <value>Untuk kedipan atau tersendat yang tetap ada saat MPO dimatikan, terutama di Windows 11 24H2 atau lebih baru.</value>
+  </data>
+  <data name="TroubleshootingOverlaysSideEffect" xml:space="preserve">
+    <value>Efek samping: beberapa game DirectX 12 bisa bermasalah, dan perbaikan MPO serta frame rate overlay tidak lagi berpengaruh. Nilai dari komunitas yang tidak didokumentasikan Microsoft.</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsName" xml:space="preserve">
+    <value>Hapus frame rate minimum overlay</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSymptom" xml:space="preserve">
+    <value>Untuk game yang terbatas di 60 FPS atau berjalan buruk saat ada overlay atau video di layar.</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSideEffect" xml:space="preserve">
+    <value>Efek samping: konten lambat juga tetap memakai overlay, sehingga kedipan bisa muncul lagi. Microsoft menyatakan nilai ini dapat dihapus.</value>
+  </data>
+  <data name="TroubleshootingTdrName" xml:space="preserve">
+    <value>Tunggu lebih lama sebelum mengatur ulang driver grafis</value>
+  </data>
+  <data name="TroubleshootingTdrSymptom" xml:space="preserve">
+    <value>Untuk “driver tampilan berhenti merespons” atau program yang tertutup saat rendering atau komputasi berat. Menunggu 10 detik, bukan 2.</value>
+  </data>
+  <data name="TroubleshootingTdrSideEffect" xml:space="preserve">
+    <value>Efek samping: GPU yang benar-benar macet membekukan layar lebih lama. Microsoft memaksudkan nilai ini untuk pengujian driver, dan tidak memperbaiki perangkat keras atau overclock yang tidak stabil.</value>
+  </data>
+  <data name="TroubleshootingHagsName" xml:space="preserve">
+    <value>Matikan penjadwalan GPU dengan akselerasi perangkat keras</value>
+  </data>
+  <data name="TroubleshootingHagsSymptom" xml:space="preserve">
+    <value>Untuk tersendat, crash, atau masalah perekaman yang muncul saat penjadwalan GPU aktif.</value>
+  </data>
+  <data name="TroubleshootingHagsSideEffect" xml:space="preserve">
+    <value>Efek samping: fitur yang memerlukannya, seperti DLSS Frame Generation, berhenti berfungsi.</value>
+  </data>
+  <data name="TroubleshootingHagsConflict" xml:space="preserve">
+    <value>Penjadwalan GPU sudah diatur oleh sakelar lain di TweakHub. Matikan dulu “{0}” atau perbaikan penjadwalan GPU, mana pun yang aktif.</value>
+  </data>
+  <data name="CheckMpoSetByTweakHub" xml:space="preserve">
+    <value>Anda mematikan MPO di TweakHub (pemecahan masalah NVIDIA), jadi ini pilihan Anda, bukan kerusakan dari alat lain. Urungkan mengembalikan nilai sebelumnya.</value>
   </data>
   <data name="CheckMemoryManagement" xml:space="preserve">
     <value>Pengaturan pengelola memori</value>
@@ -1196,4 +1275,218 @@ Penghapusan tidak dapat diurungkan dari TweakHub. Perangkat yang dihapus hanya k
   <data name="EnableAllDone" xml:space="preserve">
     <value>Perangkat yang diaktifkan kembali: {0}</value>
   </data>
+  <data name="NvidiaAppTitle" xml:space="preserve"><value>Opsi NVIDIA App</value></data>
+  <data name="NvidiaAppDescription" xml:space="preserve"><value>Sakelar yang sama dengan di NVIDIA App. NVIDIA tidak mendokumentasikan tempat penyimpanannya, jadi versi berikutnya bisa mengabaikan perubahan dari sini. Tutup NVIDIA App terlebih dahulu.</value></data>
+  <data name="NvidiaAppDriverDownloadName" xml:space="preserve"><value>Unduh driver otomatis</value></data>
+  <data name="NvidiaAppDriverDownloadExplain" xml:space="preserve"><value>Mengunduh driver baru sendiri dan membiarkan Anda memilih waktu pemasangannya.</value></data>
+  <data name="NvidiaAppGameOptimizationName" xml:space="preserve"><value>Optimasi otomatis game baru</value></data>
+  <data name="NvidiaAppGameOptimizationExplain" xml:space="preserve"><value>Mengubah setelan grafis game yang baru ditambahkan sesuai saran NVIDIA.</value></data>
+  <data name="NvidiaAppRestart" xml:space="preserve"><value>Mulai ulang Windows agar NVIDIA App membaca perubahannya.</value></data>
+  <data name="NvidiaUseValue" xml:space="preserve"><value>Gunakan: {0}</value></data>
+  <data name="NvidiaOn" xml:space="preserve"><value>Aktif</value></data>
+  <data name="NvidiaOff" xml:space="preserve"><value>Nonaktif</value></data>
+  <data name="NvidiaPresetLatest" xml:space="preserve"><value>yang terbaru dari driver</value></data>
+  <data name="NvidiaPreset" xml:space="preserve"><value>Preset {0}</value></data>
+  <data name="NvidiaAnisoOptimizationName" xml:space="preserve"><value>Optimasi sampel anisotropik</value></data>
+  <data name="NvidiaAnisoOptimizationExplain" xml:space="preserve"><value>Driver mengambil lebih sedikit sampel pada tekstur yang dilihat miring. Peningkatannya kecil. Biaya: tekstur bisa sedikit berkedip.</value></data>
+  <data name="NvidiaGameFiltersName" xml:space="preserve"><value>Filter game dan mode foto (Ansel)</value></data>
+  <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>Mematikan NVIDIA Ansel, fitur driver di balik mode foto dan filter game. Biaya: keduanya tidak berfungsi selama dimatikan.</value></data>
+  <data name="NvidiaDlssPresetName" xml:space="preserve"><value>Preset model DLSS</value></data>
+  <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>Membuat game yang memakai DLSS menggunakan preset model pilihan di sini. Tidak berpengaruh jika versi DLSS game tidak memilikinya. NVIDIA mencatat model terbaru lebih berat pada kartu RTX 20 dan 30, yang mungkin lebih cocok dengan preset K. Preset terbaru bekerja seperti "Recommended" di NVIDIA App: K pada Quality dan Balanced, M pada Performance, L pada Ultra Performance. Untuk gim dengan anti-cheat (misalnya Call of Duty online) sebaiknya jangan dipakai: beberapa pemain melaporkan kena ban, meski hal ini belum terbukti.</value></data>
+  <data name="NvidiaDlssModeName" xml:space="preserve"><value>Mode DLSS Super Resolution</value></data>
+  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>Membuat game DLSS dirender pada tingkat kualitas yang dipilih di sini, bukan yang diatur di game, jika game mengizinkan. Kualitas lebih tajam daripada Performa tetapi menghasilkan lebih sedikit frame. Untuk gim dengan anti-cheat (misalnya Call of Duty online) sebaiknya jangan dipakai: beberapa pemain melaporkan kena ban, meski hal ini belum terbukti.</value></data>
+  <data name="NvidiaRayPresetName" xml:space="preserve"><value>Preset DLSS Ray Reconstruction</value></data>
+  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>Game dengan DLSS Ray Reconstruction memakai model terbaru yang ditawarkan driver. Model yang lebih baru bisa mengurangi frame atau mengubah tampilan gambar. Untuk gim dengan anti-cheat (misalnya Call of Duty online) sebaiknya jangan dipakai: beberapa pemain melaporkan kena ban, meski hal ini belum terbukti.</value></data>
+  <data name="NvidiaFrameLimitName" xml:space="preserve"><value>Laju frame maksimum</value></data>
+  <data name="NvidiaFrameLimitExplain" xml:space="preserve"><value>Membatasi setiap game sedikit di bawah refresh rate layar agar G-SYNC tetap aktif serta panas dan bising berkurang. Biaya: tidak ada game yang melewati batas; tanpa G-SYNC, frame lebih tinggi akan merespons lebih cepat.</value></data>
+  <data name="NvidiaVsyncName" xml:space="preserve"><value>Sinkronisasi vertikal</value></data>
+  <data name="NvidiaVsyncExplain" xml:space="preserve"><value>Mati memberi jeda input terkecil, tetapi gambar bisa robek. Memaksanya aktif menghentikan robekan (lazim dengan G-SYNC) dengan sedikit jeda dan frame yang terikat pada layar.</value></data>
+  <data name="NvidiaThreadedName" xml:space="preserve"><value>Optimasi multithread</value></data>
+  <data name="NvidiaThreadedExplain" xml:space="preserve"><value>Membiarkan driver membagi pekerjaannya ke beberapa inti prosesor, terutama di game OpenGL. Membantu saat prosesor menjadi batas; beberapa game lama tersendat atau tertutup.</value></data>
+  <data name="NvidiaRebarName" xml:space="preserve"><value>Resizable BAR</value></data>
+  <data name="NvidiaRebarExplain" xml:space="preserve"><value>NVIDIA mengaktifkan Resizable BAR per game setelah diuji. Memaksanya di semua game bisa menurunkan performa atau membuat sebagian crash, dan hanya bekerja jika Resizable BAR aktif di BIOS.</value></data>
+  <data name="NvidiaFps" xml:space="preserve"><value>{0} FPS</value></data>
+  <data name="NvidiaVsyncFast" xml:space="preserve"><value>Cepat</value></data>
+  <data name="NvidiaAutomatic" xml:space="preserve"><value>otomatis</value></data>
+  <data name="NvidiaDlssMode0" xml:space="preserve"><value>Performa</value></data>
+  <data name="NvidiaDlssMode1" xml:space="preserve"><value>Seimbang</value></data>
+  <data name="NvidiaDlssMode2" xml:space="preserve"><value>Kualitas</value></data>
+  <data name="NvidiaDlssMode5" xml:space="preserve"><value>Performa ultra</value></data>
+  <data name="NvidiaDlssMode6" xml:space="preserve"><value>Kustom</value></data>
+  <data name="NvidiaGsyncName" xml:space="preserve"><value>G-SYNC (refresh rate variabel)</value></data>
+  <data name="NvidiaGsyncExplain" xml:space="preserve"><value>Layar mengikuti frame rate gim sehingga gambar tidak sobek. Layar penuh, nilai bawaan driver, berlaku untuk gim layar penuh; mode jendela menambahkan gim dalam jendela, tetapi beberapa program bisa berkedip. Perlu layar G-SYNC atau G-SYNC Compatible, dengan G-SYNC atau FreeSync juga diaktifkan di menu layar.</value></data>
+  <data name="NvidiaGsyncFullscreen" xml:space="preserve"><value>Layar penuh</value></data>
+  <data name="NvidiaGsyncWindowed" xml:space="preserve"><value>Layar penuh dan jendela</value></data>
+  <data name="NvidiaFramePresetName" xml:space="preserve"><value>Model DLSS Frame Generation</value></data>
+  <data name="NvidiaFramePresetExplain" xml:space="preserve"><value>Gim yang memakai DLSS Frame Generation menjalankan model terbaru dari driver, bukan model bawaannya. Perlu kartu RTX 40 atau lebih baru, dan model yang lebih baru bisa mengubah tampilan gambar. Untuk gim dengan anti-cheat (misalnya Call of Duty online) sebaiknya jangan dipakai: beberapa pemain melaporkan kena ban, meski hal ini belum terbukti.</value></data>
+  <data name="CheckPowerPlan" xml:space="preserve"><value>Paket daya Performa tinggi</value></data>
+  <data name="CheckPowerPlanExplain" xml:space="preserve"><value>Paket Performa tinggi atau Performa maksimal sedang aktif. TweakHub secara bawaan menyarankan Seimbang karena tidak dapat menilai setiap prosesor; ini belum tentu salah. Paket dapat diganti di “Rencana daya”.</value></data>
+  <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>Platform Mesin Virtual aktif</value></data>
+  <data name="CheckVirtualMachinePlatformExplain" xml:space="preserve"><value>Jika tidak dipakai, disarankan untuk mematikannya: tanpanya WSL 2, emulator Android, dan sebagian program mesin virtual berhenti berfungsi. Skrip di “Skrip Otomatis” mematikannya dan skrip lain menyalakannya kembali.</value></data>
+  <data name="CheckNvidiaPowerMode" xml:space="preserve"><value>NVIDIA mengutamakan performa maksimum</value></data>
+  <data name="CheckNvidiaPowerModeExplain" xml:space="preserve"><value>Kartu grafis ditahan pada kecepatan tinggi meski gim tidak membutuhkannya. Tab NVIDIA di halaman ini dapat memilih daya optimal dan membatalkan perubahan.</value></data>
+  <data name="CheckNvidiaAnsel" xml:space="preserve"><value>NVIDIA Ansel aktif</value></data>
+  <data name="CheckNvidiaAnselExplain" xml:space="preserve"><value>Ansel adalah mode foto dan filter dalam gim dari NVIDIA, aktif secara bawaan. Jika tidak dipakai, disarankan untuk mematikannya; tab NVIDIA di halaman ini melakukannya dan dapat membatalkannya.</value></data>
+  <data name="NipTitle" xml:space="preserve"><value>Berkas NVIDIA Profile Inspector (.nip)</value></data>
+  <data name="NipDescription" xml:space="preserve"><value>Menyimpan pengaturan yang Anda ubah di profil global driver ke sebuah berkas, atau memuat berkas seperti itu. Impor hanya mengubah pengaturan yang tercantum di berkas dan dapat dibatalkan. Profil per game tidak diimpor.</value></data>
+  <data name="NipImport" xml:space="preserve"><value>Impor berkas…</value></data>
+  <data name="NipExport" xml:space="preserve"><value>Ekspor ke berkas…</value></data>
+  <data name="NipUndo" xml:space="preserve"><value>Batalkan impor terakhir</value></data>
+  <data name="NipExported" xml:space="preserve"><value>Pengaturan yang diekspor: {0}</value></data>
+  <data name="NipImportConfirm" xml:space="preserve"><value>Nilai-nilai ini akan ditulis ke profil global. Nilai saat ini disimpan lebih dulu.</value></data>
+  <data name="NipUndoConfirm" xml:space="preserve"><value>Pengaturan ini kembali seperti sebelum impor terakhir.</value></data>
+  <data name="NipChanges" xml:space="preserve"><value>Pengaturan yang akan diubah: {0}. Sudah disetel: {1}.</value></data>
+  <data name="NipImported" xml:space="preserve"><value>Pengaturan yang diubah: {0}</value></data>
+  <data name="NipRefused" xml:space="preserve"><value>Driver menolak pengaturan berikut: {0}</value></data>
+  <data name="NipSkippedHeader" xml:space="preserve"><value>Tidak diimpor:</value></data>
+  <data name="NipSkipPerGameProfile" xml:space="preserve"><value>{0}: profil per game (pengaturan: {1})</value></data>
+  <data name="NipSkipInvalidId" xml:space="preserve"><value>{0}: ID pengaturan tidak valid</value></data>
+  <data name="NipSkipUnsupportedType" xml:space="preserve"><value>{0}: jenis nilai tidak didukung</value></data>
+  <data name="NipSkipInvalidValue" xml:space="preserve"><value>{0}: nilai tidak valid</value></data>
+  <data name="NipSkipDuplicate" xml:space="preserve"><value>{0}: tercantum dua kali, nilai pertama yang dipakai</value></data>
+  <data name="NipSkipTooMany" xml:space="preserve"><value>{0}: terlalu banyak pengaturan di berkas</value></data>
+  <data name="NipSkipUnknownToDriver" xml:space="preserve"><value>{0}: driver ini tidak mengenal pengaturan tersebut</value></data>
+  <data name="NipSkipTypeMismatch" xml:space="preserve"><value>{0}: driver memakai jenis nilai lain untuk ini</value></data>
+  <data name="NipSkipCannotBackUp" xml:space="preserve"><value>{0}: nilai saat ini tidak dapat disimpan, jadi dibiarkan</value></data>
+  <data name="NipInvalidFile" xml:space="preserve"><value>Ini bukan berkas .nip yang dapat dibaca: {0}</value></data>
+  <data name="NipBinary" xml:space="preserve"><value>data biner, {0} bita</value></data>
+  <data name="AmdTitle" xml:space="preserve">
+    <value>Pengaturan driver AMD</value>
+  </data>
+  <data name="AmdDescription" xml:space="preserve">
+    <value>Pengaturan grafis global driver AMD, sama seperti yang ada di AMD Software: Adrenalin Edition. Profil game di AMD Software dapat menimpanya. Pilih hanya yang Anda perlukan: peningkatannya bergantung pada game dan tidak dijamin.</value>
+  </data>
+  <data name="AmdCard" xml:space="preserve">
+    <value>Kartu grafis: {0}</value>
+  </data>
+  <data name="AmdUnavailable" xml:space="preserve">
+    <value>Tidak tersedia: driver AMD tidak terpasang atau tidak merespons.</value>
+  </data>
+  <data name="AmdUnsupported" xml:space="preserve">
+    <value>Tidak tersedia dengan kartu grafis atau versi driver ini.</value>
+  </data>
+  <data name="AmdNeedsAdministrator" xml:space="preserve">
+    <value>Windows meminta hak administrator untuk perubahan ini. Jalankan TweakHub sebagai administrator lalu coba lagi.</value>
+  </data>
+  <data name="AmdNeedsSoftware" xml:space="preserve">
+    <value>AMD Software tidak berjalan, dan driver hanya menyediakan setelan ini saat perangkat lunak tersebut berjalan. Buka, lalu segarkan halaman ini.</value>
+  </data>
+  <data name="AmdError" xml:space="preserve">
+    <value>Driver AMD mengembalikan kesalahan ({0}).</value>
+  </data>
+  <data name="AmdAntiLagName" xml:space="preserve">
+    <value>Radeon Anti-Lag (latensi)</value>
+  </data>
+  <data name="AmdAntiLagExplain" xml:space="preserve">
+    <value>Mencegah prosesor berjalan terlalu jauh di depan kartu grafis, sehingga mouse dan keyboard bereaksi lebih cepat saat kartu grafis menjadi batasnya. Tidak dapat bekerja bersama Radeon Chill: menyalakan salah satu akan mematikan yang lain.</value>
+  </data>
+  <data name="AmdChillName" xml:space="preserve">
+    <value>Radeon Chill (hemat)</value>
+  </data>
+  <data name="AmdChillExplain" xml:space="preserve">
+    <value>Menurunkan frame rate saat hanya sedikit yang bergerak di layar, sehingga panas dan kebisingan berkurang. Frame rate jadi terus berubah, jadi biarkan mati untuk game kompetitif. Tidak dapat bekerja bersama Anti-Lag atau Radeon Boost.</value>
+  </data>
+  <data name="AmdBoostName" xml:space="preserve">
+    <value>Radeon Boost (percepatan)</value>
+  </data>
+  <data name="AmdBoostExplain" xml:space="preserve">
+    <value>Menurunkan resolusi saat gambar bergerak cepat, sehingga frame per detik lebih banyak. Gambar menjadi kurang tajam pada saat itu. Hanya bekerja di game yang didukung.</value>
+  </data>
+  <data name="AmdSharpeningName" xml:space="preserve">
+    <value>Radeon Image Sharpening (penajaman)</value>
+  </data>
+  <data name="AmdSharpeningExplain" xml:space="preserve">
+    <value>Membuat gambar tampak lebih tajam, berguna dengan upscaling atau anti-aliasing yang buram. Sebagian orang melihat halo di sekitar tepi, jadi ini soal selera.</value>
+  </data>
+  <data name="AmdEnhancedSyncName" xml:space="preserve">
+    <value>Radeon Enhanced Sync (sinkronisasi)</value>
+  </data>
+  <data name="AmdEnhancedSyncExplain" xml:space="preserve">
+    <value>Mengurangi robekan gambar tanpa membatasi frame rate sesuai layar. Matikan jika game tersendat atau layar menjadi hitam. Tidak dapat bekerja bersama sinkronisasi vertikal.</value>
+  </data>
+  <data name="AmdVsyncName" xml:space="preserve">
+    <value>Tunggu penyegaran vertikal</value>
+  </data>
+  <data name="AmdVsyncExplain" xml:space="preserve">
+    <value>Sinkronisasi vertikal menghilangkan robekan tetapi menambah jeda input. Nilai yang disarankan membiarkan setiap game menentukan. Selalu mati dapat membantu jika game tidak punya opsi tersebut.</value>
+  </data>
+  <data name="AmdFrameLimitName" xml:space="preserve">
+    <value>Frame Rate Target Control (batas frame)</value>
+  </data>
+  <data name="AmdFrameLimitExplain" xml:space="preserve">
+    <value>Membatasi frame rate di setiap game layar penuh. Nilai sedikit di bawah refresh rate menjaga layar FreeSync tetap dalam rentangnya; 60 berarti panas dan kebisingan lebih sedikit.</value>
+  </data>
+  <data name="AmdTessellationName" xml:space="preserve">
+    <value>Tesselasi</value>
+  </data>
+  <data name="AmdTessellationExplain" xml:space="preserve">
+    <value>Seberapa banyak detail yang boleh ditambahkan game pada permukaan. Nilai yang disarankan membiarkan driver AMD menentukan. Batas 16x dapat membantu game lama dengan tesselasi ekstrem, dengan sedikit perbedaan yang terlihat.</value>
+  </data>
+  <data name="AmdSuperResolutionName" xml:space="preserve">
+    <value>Radeon Super Resolution (upscaling)</value>
+  </data>
+  <data name="AmdSuperResolutionExplain" xml:space="preserve">
+    <value>Melakukan upscaling pada game layar penuh yang berjalan di bawah resolusi layar, sehingga frame per detik lebih banyak. Driver juga menyalakan penskalaan GPU. Jika game memiliki FSR, gunakan itu saja: hasilnya lebih bagus.</value>
+  </data>
+  <data name="AmdFluidMotionName" xml:space="preserve">
+    <value>AMD Fluid Motion Frames (frame buatan)</value>
+  </data>
+  <data name="AmdFluidMotionExplain" xml:space="preserve">
+    <value>Driver menyisipkan frame buatan di antara frame asli. Gerakan tampak lebih mulus tetapi jeda input bertambah, sehingga cocok untuk game yang lebih lambat dan sudah berjalan baik.</value>
+  </data>
+  <data name="AmdShaderCacheName" xml:space="preserve">
+    <value>Cache shader</value>
+  </data>
+  <data name="AmdShaderCacheExplain" xml:space="preserve">
+    <value>Menyimpan shader yang dikompilasi di disk, sehingga game tidak perlu menyiapkannya lagi dan tersendat. Selalu nyala melakukannya untuk setiap program dan memakai lebih banyak ruang disk. Mulai ulang Windows setelahnya. Pembaruan driver dapat mengembalikannya ke awal.</value>
+  </data>
+  <data name="AmdUlpsName" xml:space="preserve">
+    <value>Status daya sangat rendah (ULPS)</value>
+  </data>
+  <data name="AmdUlpsExplain" xml:space="preserve">
+    <value>Membiarkan kartu grafis yang menganggur mati hampir sepenuhnya. Biarkan nyala, kecuali kartu menyebabkan layar hitam atau crash saat bangun, atau alat pemantau tidak dapat membacanya. Jika mati, daya saat menganggur lebih besar. Mulai ulang Windows setelahnya.</value>
+  </data>
+  <data name="AmdVsyncAppOff" xml:space="preserve">
+    <value>mati, kecuali game memintanya</value>
+  </data>
+  <data name="AmdVsyncAppOn" xml:space="preserve">
+    <value>nyala, kecuali game meminta lain</value>
+  </data>
+  <data name="AmdOptimized" xml:space="preserve">
+    <value>dipilih oleh driver AMD</value>
+  </data>
+  <data name="AmdAppSettings" xml:space="preserve">
+    <value>game yang menentukan</value>
+  </data>
+  <data name="AmdLimit" xml:space="preserve">
+    <value>maksimal {0}x</value>
+  </data>
+  <data name="AmdAlwaysOn" xml:space="preserve">
+    <value>selalu nyala</value>
+  </data>
+  <data name="AmdSoftwareTitle" xml:space="preserve">
+    <value>Perangkat lunak AMD di latar belakang</value>
+  </data>
+  <data name="AmdSoftwareDescription" xml:space="preserve">
+    <value>Driver AMD juga memasang layanan dan tugas terjadwal. Anda dapat mematikan dan menyalakannya kembali di halaman Startup. Biarkan "AMD External Events Utility" nyala jika Anda memakai FreeSync. Untuk menghapus seluruh bagian AMD Software, tersedia Radeon Software Slimmer di Alat Eksternal.</value>
+  </data>
+  <data name="AmdOpenStartup" xml:space="preserve">
+    <value>Tampilkan entri AMD di halaman Startup</value>
+  </data>
+  <data name="AmdOpenSlimmer" xml:space="preserve">
+    <value>Radeon Software Slimmer di Alat Eksternal</value>
+  </data>
+  <data name="RuleAmdStreamingAudio" xml:space="preserve"><value>Perangkat audio virtual AMD Software, dipakai AMD Noise Suppression dan streaming.</value></data>
+  <data name="RuleAmdStreamingAudioBreaks" xml:space="preserve"><value>AMD Noise Suppression serta suara AMD Link atau rekaman yang melewatinya.</value></data>
+  <data name="UnusedAmdStreamingAudio" xml:space="preserve"><value>Perangkat audio virtual AMD Software, bukan perangkat pemutaran atau perekaman default Anda. Pertahankan jika memakai AMD Noise Suppression.</value></data>
+  <data name="AmdQuietTitle" xml:space="preserve"><value>Ekstra AMD Software</value></data>
+  <data name="AmdQuietDescription" xml:space="preserve"><value>Mematikan overlay, browser bawaan, menu baki, iklan, notifikasi, tutorial, animasi, tombol pintas, dan deteksi masalah Adrenalin, membuat pembaruan manual, serta menyembunyikan tawaran AMD Privacy View sampai pemeriksaan pembaruan berikutnya.</value></data>
+  <data name="AmdQuietApply" xml:space="preserve"><value>Matikan semua</value></data>
+  <data name="AmdQuietConfirm" xml:space="preserve"><value>Matikan semua ekstra AMD Software ini dan pembaruan otomatis? AMD Software ditutup lebih dulu.</value></data>
+  <data name="AmdQuietRestoreConfirm" xml:space="preserve"><value>Kembalikan pengaturan sebelum diubah TweakHub? AMD Software ditutup lebih dulu.</value></data>
+  <data name="AmdQuietDone" xml:space="preserve"><value>Selesai. Buka lagi AMD Software saat diperlukan: Super Resolution dan Fluid Motion Frames hanya bekerja selagi ia berjalan.</value></data>
+  <data name="AmdQuietRestored" xml:space="preserve"><value>Pengaturan sebelumnya sudah kembali.</value></data>
+  <data name="NvidiaPresetDefault" xml:space="preserve"><value>bawaan NVIDIA</value></data>
+  <data name="NvidiaAppUsageDataName" xml:space="preserve"><value>Data penggunaan yang dikirim ke NVIDIA</value></data>
+  <data name="NvidiaAppUsageDataExplain" xml:space="preserve"><value>Konfigurasi PC serta penggunaan game dan aplikasi yang dikirim NVIDIA App ke NVIDIA. Data yang diperlukan agar aplikasi berfungsi tetap dikirim.</value></data>
 </root>

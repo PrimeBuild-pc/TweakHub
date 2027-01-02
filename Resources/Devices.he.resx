@@ -37,6 +37,9 @@
   <data name="NvidiaNow" xml:space="preserve"><value>כעת: {0}</value></data>
   <data name="NvidiaSuggested" xml:space="preserve"><value>מומלץ: {0}</value></data>
   <data name="NvidiaAlreadySet" xml:space="preserve"><value>כבר מוגדר לערך המומלץ.</value></data>
+  <data name="NvidiaFindProfiles" xml:space="preserve"><value>מחפשים פרופילים של NVIDIA ‏(‎.nip)?</value></data>
+  <data name="NvidiaJoinDiscord" xml:space="preserve"><value>עדיין לא חברים? הצטרפו</value></data>
+  <data name="NvidiaOpenInspector" xml:space="preserve"><value>NVIDIA Profile Inspector בכלים חיצוניים</value></data>
   <data name="NvidiaDriverDefault" xml:space="preserve"><value>{0} (ברירת המחדל של מנהל ההתקן)</value></data>
   <data name="NvidiaDriverDecides" xml:space="preserve"><value>מנהל ההתקן מחליט</value></data>
   <data name="NvidiaApplicationDecides" xml:space="preserve"><value>היישום מחליט</value></data>
@@ -51,11 +54,11 @@
   <data name="NvidiaShaderCacheName" xml:space="preserve"><value>גודל מטמון ה-shader</value></data>
   <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>מאפשר למנהל ההתקן לשמור כל shader שעבר הידור, כך שמשחקים מהדרים פחות מהם מחדש, פעולה שעלולה לגרום לגמגום. העלות: יותר מקום בדיסק.</value></data>
   <data name="NvidiaPowerModeName" xml:space="preserve"><value>מצב ניהול צריכת חשמל</value></data>
-  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>משאיר את תדרי כרטיס המסך גבוהים כשתוכנית משתמשת בו, במקום להוריד אותם בעומס קל. יכול לעזור כשקצב הפריימים יורד יחד עם התדרים. העלות: יותר חשמל, חום ורעש; הימנעו בעבודה על סוללה.</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>צריכת חשמל מיטבית, ערך ברירת המחדל של מנהל ההתקן, מאפשרת לכרטיס המסך להוריד תדרים כשהמשחק לא זקוק להם. העדפת ביצועים מרביים משאירה אותם גבוהים: זה יכול לעזור כשקצב הפריימים יורד יחד עם התדרים, במחיר של יותר חשמל, חום ורעש.</value></data>
   <data name="NvidiaPreRenderedName" xml:space="preserve"><value>מספר מרבי של פריימים מעובדים מראש</value></data>
   <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>המעבד מכין רק פריים אחד מראש, לפחות השהיית קלט כשכרטיס המסך הוא המגבלה. משחקי DirectX 12 ו-Vulkan מחליטים בעצמם. העלות: קצב הפריימים עלול לרדת או להיות פחות אחיד.</value></data>
   <data name="NvidiaTextureQualityName" xml:space="preserve"><value>איכות סינון מרקמים</value></data>
-  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>משתמש בסינון המרקמים המהיר ביותר. השיפור קטן ונחשב רק כשכרטיס המסך הוא המגבלה. העלות: מרקמים הנראים בזווית עלולים להבהב או להיראות פחות חדים.</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>״איכות״, הערך של מנהל ההתקן עצמו, מתאים לרוב המשחקים. ״ביצועים גבוהים״ משתמש בסינון המהיר ביותר: הרווח קטן ומשנה רק כשכרטיס המסך הוא המגבלה, ומרקמים הנראים בזווית עלולים להבהב או להיראות פחות חדים.</value></data>
   <data name="NvidiaPower0" xml:space="preserve"><value>מסתגל</value></data>
   <data name="NvidiaPower1" xml:space="preserve"><value>העדפת ביצועים מרביים</value></data>
   <data name="NvidiaPower2" xml:space="preserve"><value>בשליטת מנהל ההתקן</value></data>
@@ -553,6 +556,82 @@
   </data>
   <data name="CheckMpoExplain" xml:space="preserve">
     <value>OverlayTestMode מכבה את MPO. השאירו אותו רק אם הוא מתקן הבהוב ב-GPU שלכם; אחרת MPO מפחית שיהוי במשחקים בחלון.</value>
+  </data>
+  <data name="DisplayPanelTitle" xml:space="preserve"><value>תצוגה</value></data>
+  <data name="DisplayPanelDescription" xml:space="preserve"><value>קצב הרענון של כל מסך, ובמסכים המופעלים על ידי כרטיס NVIDIA גם אות הצבע. בחירה שגויה עלולה להשאיר מסך שחור: השינוי מתבטל מעצמו אם לא תאשרו אותו. בחרו טווח מוגבל רק לטלוויזיה שדורשת אותו.</value></data>
+  <data name="DisplayPanelScreen" xml:space="preserve"><value>מסך {0}: {1} × {2}</value></data>
+  <data name="DisplayPanelMain" xml:space="preserve"><value>ראשי</value></data>
+  <data name="DisplayPanelRefresh" xml:space="preserve"><value>קצב רענון: {0} Hz. הגבוה ביותר ברזולוציה זו: {1} Hz.</value></data>
+  <data name="DisplayPanelSwitch" xml:space="preserve"><value>מעבר ל-{0} Hz</value></data>
+  <data name="DisplayPanelRestoreRefresh" xml:space="preserve"><value>חזרה ל-{0} Hz</value></data>
+  <data name="DisplayPanelColorNow" xml:space="preserve"><value>צבע פלט: {0}</value></data>
+  <data name="DisplayPanelColorChoice" xml:space="preserve"><value>צבע פלט</value></data>
+  <data name="DisplayPanelApply" xml:space="preserve"><value>החלה</value></data>
+  <data name="DisplayPanelRestoreColor" xml:space="preserve"><value>שחזור הצבע הקודם</value></data>
+  <data name="DisplayPanelFull" xml:space="preserve"><value>טווח מלא</value></data>
+  <data name="DisplayPanelLimited" xml:space="preserve"><value>טווח מוגבל</value></data>
+  <data name="DisplayPanelAutomatic" xml:space="preserve"><value>טווח אוטומטי</value></data>
+  <data name="DisplayPanelKeepQuestion" xml:space="preserve"><value>להשאיר הגדרה זו? ההגדרה הקודמת תחזור בעוד {0} שניות.</value></data>
+  <data name="DisplayPanelKeep" xml:space="preserve"><value>השארה</value></data>
+  <data name="DisplayPanelRevert" xml:space="preserve"><value>ביטול השינוי</value></data>
+  <data name="DisplayPanelRefused" xml:space="preserve"><value>Windows או מנהל ההתקן דחו מצב זה. דבר לא השתנה.</value></data>
+  <data name="DisplayPanelNotKept" xml:space="preserve"><value>מנהל ההתקן לא שמר את הגדרת הצבע החדשה. ההגדרה הקודמת חזרה.</value></data>
+  <data name="TroubleshootingTitle" xml:space="preserve">
+    <value>פתרון בעיות</value>
+  </data>
+  <data name="TroubleshootingDescription" xml:space="preserve">
+    <value>אלה תיקונים למי שיש לו את הבעיה, לא אופטימיזציות. יש להפעיל תיקון רק כשרואים את התסמין שלו, להפעיל מחדש, ולכבות אם לא עזר: הערך הקודם חוזר.</value>
+  </data>
+  <data name="TroubleshootingMpoName" xml:space="preserve">
+    <value>כיבוי Multiplane Overlay (MPO)</value>
+  </data>
+  <data name="TroubleshootingMpoSymptom" xml:space="preserve">
+    <value>להבהובים, הבזקים שחורים או גמגומים בדפדפנים, בווידאו או במשחקים, לרוב עם כמה מסכים.</value>
+  </data>
+  <data name="TroubleshootingMpoSideEffect" xml:space="preserve">
+    <value>תופעת לוואי: משחקים בחלון ווידאו עלולים להעמיס יותר על ה-GPU ולסבול מהשהיה גבוהה יותר.</value>
+  </data>
+  <data name="TroubleshootingOverlaysName" xml:space="preserve">
+    <value>כיבוי שכבות העל של התצוגה</value>
+  </data>
+  <data name="TroubleshootingOverlaysSymptom" xml:space="preserve">
+    <value>להבהובים או גמגומים שנשארים גם כש-MPO כבוי, בעיקר ב-Windows 11 24H2 ומעלה.</value>
+  </data>
+  <data name="TroubleshootingOverlaysSideEffect" xml:space="preserve">
+    <value>תופעת לוואי: חלק ממשחקי DirectX 12 עלולים להשתבש, ותיקוני MPO וקצב הפריימים של שכבות העל כבר לא משנים. ערך מהקהילה ש-Microsoft לא מתעדת.</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsName" xml:space="preserve">
+    <value>הסרת קצב הפריימים המינימלי של שכבות העל</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSymptom" xml:space="preserve">
+    <value>למשחקים שמוגבלים ל-60 FPS או רצים גרוע כשיש על המסך שכבת על או וידאו.</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSideEffect" xml:space="preserve">
+    <value>תופעת לוואי: גם תוכן איטי ממשיך להשתמש בשכבות על, וההבהוב עלול לחזור. Microsoft מציינת שהיא עשויה להסיר את הערך.</value>
+  </data>
+  <data name="TroubleshootingTdrName" xml:space="preserve">
+    <value>המתנה ארוכה יותר לפני איפוס מנהל ההתקן הגרפי</value>
+  </data>
+  <data name="TroubleshootingTdrSymptom" xml:space="preserve">
+    <value>לשגיאה "מנהל התקן התצוגה הפסיק להגיב" או לתוכנות שנסגרות בזמן רינדור או חישוב כבדים. ממתין 10 שניות במקום 2.</value>
+  </data>
+  <data name="TroubleshootingTdrSideEffect" xml:space="preserve">
+    <value>תופעת לוואי: כש-GPU באמת נתקע, המסך קפוא זמן רב יותר. Microsoft מייעדת את הערך לבדיקת מנהלי התקנים, והוא לא מתקן חומרה או אוברקלוק לא יציבים.</value>
+  </data>
+  <data name="TroubleshootingHagsName" xml:space="preserve">
+    <value>כיבוי תזמון GPU מואץ חומרה</value>
+  </data>
+  <data name="TroubleshootingHagsSymptom" xml:space="preserve">
+    <value>לגמגומים, קריסות או בעיות הקלטה שהתחילו כשתזמון ה-GPU פעל.</value>
+  </data>
+  <data name="TroubleshootingHagsSideEffect" xml:space="preserve">
+    <value>תופעת לוואי: תכונות שזקוקות לו, כגון DLSS Frame Generation, מפסיקות לפעול.</value>
+  </data>
+  <data name="TroubleshootingHagsConflict" xml:space="preserve">
+    <value>תזמון ה-GPU כבר הוגדר על ידי מתג אחר ב-TweakHub. יש לכבות קודם את "{0}" או את תיקון תזמון ה-GPU, מה שפעיל.</value>
+  </data>
+  <data name="CheckMpoSetByTweakHub" xml:space="preserve">
+    <value>כיבית את MPO ב-TweakHub (פתרון בעיות NVIDIA), כך שזו הבחירה שלך ולא נזק שהשאיר כלי אחר. ביטול משחזר את הערך הקודם.</value>
   </data>
   <data name="CheckMemoryManagement" xml:space="preserve">
     <value>הגדרות מנהל הזיכרון</value>
@@ -1196,4 +1275,218 @@ SHA-256‏: {3}
   <data name="EnableAllDone" xml:space="preserve">
     <value>התקנים שהופעלו מחדש: {0}</value>
   </data>
+  <data name="NvidiaAppTitle" xml:space="preserve"><value>אפשרויות NVIDIA App</value></data>
+  <data name="NvidiaAppDescription" xml:space="preserve"><value>אותם מתגים שיש ב-NVIDIA App. NVIDIA אינה מתעדת היכן הם נשמרים, ולכן גרסה מאוחרת עלולה להתעלם משינוי שנעשה כאן. סגרו קודם את NVIDIA App.</value></data>
+  <data name="NvidiaAppDriverDownloadName" xml:space="preserve"><value>הורדת מנהלי התקנים אוטומטית</value></data>
+  <data name="NvidiaAppDriverDownloadExplain" xml:space="preserve"><value>מורידה מנהלי התקנים חדשים בעצמה ומאפשרת לבחור מתי להתקין.</value></data>
+  <data name="NvidiaAppGameOptimizationName" xml:space="preserve"><value>מיטוב אוטומטי של משחקים חדשים</value></data>
+  <data name="NvidiaAppGameOptimizationExplain" xml:space="preserve"><value>משנה את הגדרות הגרפיקה של משחקים שנוספו לפי ההצעות של NVIDIA.</value></data>
+  <data name="NvidiaAppRestart" xml:space="preserve"><value>הפעילו מחדש את Windows כדי ש-NVIDIA App תקלוט את השינוי.</value></data>
+  <data name="NvidiaUseValue" xml:space="preserve"><value>שימוש: {0}</value></data>
+  <data name="NvidiaOn" xml:space="preserve"><value>פועל</value></data>
+  <data name="NvidiaOff" xml:space="preserve"><value>כבוי</value></data>
+  <data name="NvidiaPresetLatest" xml:space="preserve"><value>החדש ביותר שהמנהל מציע</value></data>
+  <data name="NvidiaPreset" xml:space="preserve"><value>הגדרה קבועה {0}</value></data>
+  <data name="NvidiaAnisoOptimizationName" xml:space="preserve"><value>מיטוב דגימה אניזוטרופית</value></data>
+  <data name="NvidiaAnisoOptimizationExplain" xml:space="preserve"><value>מנהל ההתקן לוקח פחות דגימות ממרקמים הנראים בזווית. הרווח קטן. המחיר: מרקמים עלולים להבהב מעט.</value></data>
+  <data name="NvidiaGameFiltersName" xml:space="preserve"><value>מסנני משחק ומצב צילום (Ansel)</value></data>
+  <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>מכבה את NVIDIA Ansel, תכונת מנהל ההתקן שעליה מבוססים מצב הצילום ומסנני המשחק. המחיר: כשהיא כבויה, שניהם אינם פועלים.</value></data>
+  <data name="NvidiaDlssPresetName" xml:space="preserve"><value>הגדרה קבועה למודל DLSS</value></data>
+  <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>גורם למשחקים המשתמשים ב-DLSS להפעיל את הגדרת המודל שנבחרה כאן. אין השפעה אם גרסת ה-DLSS במשחק אינה כוללת אותה. לפי NVIDIA, המודלים החדשים כבדים יותר בכרטיסי RTX 20 ו-30, ושם ייתכן שהגדרה K עדיפה. ההגדרה המוגדרת מראש העדכנית פועלת כמו "Recommended" ב-NVIDIA App: ‏K במצבי איכות ומאוזן, M במצב ביצועים ו-L במצב ביצועים מרביים. במשחקים עם מנגנון נגד רמאות (למשל Call of Duty ברשת) עדיף להימנע: חלק מהשחקנים דיווחו על חסימות, אם כי זה לא הוכח.</value></data>
+  <data name="NvidiaDlssModeName" xml:space="preserve"><value>מצב DLSS Super Resolution</value></data>
+  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>גורם למשחקי DLSS להיות מעובדים ברמת האיכות שנבחרה כאן במקום זו שבמשחק, אם המשחק מאפשר. „איכות” חדה יותר מ„ביצועים” אך נותנת פחות פריימים. במשחקים עם מנגנון נגד רמאות (למשל Call of Duty ברשת) עדיף להימנע: חלק מהשחקנים דיווחו על חסימות, אם כי זה לא הוכח.</value></data>
+  <data name="NvidiaRayPresetName" xml:space="preserve"><value>הגדרה קבועה של DLSS Ray Reconstruction</value></data>
+  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>משחקים עם DLSS Ray Reconstruction ישתמשו במודל החדש ביותר שמציע מנהל ההתקן. מודל חדש יותר עלול לעלות בפריימים או לשנות את מראה התמונה. במשחקים עם מנגנון נגד רמאות (למשל Call of Duty ברשת) עדיף להימנע: חלק מהשחקנים דיווחו על חסימות, אם כי זה לא הוכח.</value></data>
+  <data name="NvidiaFrameLimitName" xml:space="preserve"><value>קצב פריימים מרבי</value></data>
+  <data name="NvidiaFrameLimitExplain" xml:space="preserve"><value>מגביל כל משחק מעט מתחת לקצב הרענון של המסך, כך ש-G-SYNC נשאר פעיל ויש פחות חום ורעש. המחיר: אף משחק לא עובר את המגבלה, ובלי G-SYNC קצב גבוה יותר היה מגיב מהר יותר.</value></data>
+  <data name="NvidiaVsyncName" xml:space="preserve"><value>סנכרון אנכי</value></data>
+  <data name="NvidiaVsyncExplain" xml:space="preserve"><value>כבוי נותן את ההשהיה הנמוכה ביותר, אך התמונה עלולה להיקרע. כפיית הפעלה מונעת קריעה (נפוץ עם G-SYNC) במחיר מעט השהיה וקצב פריימים הקשור למסך.</value></data>
+  <data name="NvidiaThreadedName" xml:space="preserve"><value>אופטימיזציה מרובת הליכים</value></data>
+  <data name="NvidiaThreadedExplain" xml:space="preserve"><value>מאפשר למנהל ההתקן לפזר את עבודתו על כמה ליבות, בעיקר במשחקי OpenGL. עוזר כשהמעבד הוא המגבלה; כמה משחקים ישנים מגמגמים או קורסים.</value></data>
+  <data name="NvidiaRebarName" xml:space="preserve"><value>Resizable BAR</value></data>
+  <data name="NvidiaRebarExplain" xml:space="preserve"><value>NVIDIA מפעילה Resizable BAR לכל משחק לאחר בדיקה. כפייה בכל המשחקים עלולה להוריד ביצועים או להקריס חלקם, והיא פועלת רק כש-Resizable BAR מופעל ב-BIOS.</value></data>
+  <data name="NvidiaFps" xml:space="preserve"><value>{0} FPS</value></data>
+  <data name="NvidiaVsyncFast" xml:space="preserve"><value>מהיר</value></data>
+  <data name="NvidiaAutomatic" xml:space="preserve"><value>אוטומטי</value></data>
+  <data name="NvidiaDlssMode0" xml:space="preserve"><value>ביצועים</value></data>
+  <data name="NvidiaDlssMode1" xml:space="preserve"><value>מאוזן</value></data>
+  <data name="NvidiaDlssMode2" xml:space="preserve"><value>איכות</value></data>
+  <data name="NvidiaDlssMode5" xml:space="preserve"><value>ביצועים אולטרה</value></data>
+  <data name="NvidiaDlssMode6" xml:space="preserve"><value>מותאם אישית</value></data>
+  <data name="NvidiaGsyncName" xml:space="preserve"><value>G-SYNC (קצב רענון משתנה)</value></data>
+  <data name="NvidiaGsyncExplain" xml:space="preserve"><value>המסך עוקב אחר קצב הפריימים של המשחק, כך שאין קריעת תמונה. ״מסך מלא״, הערך של מנהל ההתקן, חל על משחקים במסך מלא; מצב חלונות מוסיף משחקים בחלון, אך חלק מהתוכנות עלולות להבהב. נדרש מסך G-SYNC או G-SYNC Compatible, כאשר G-SYNC או FreeSync מופעל גם בתפריט של המסך עצמו.</value></data>
+  <data name="NvidiaGsyncFullscreen" xml:space="preserve"><value>מסך מלא</value></data>
+  <data name="NvidiaGsyncWindowed" xml:space="preserve"><value>מסך מלא וחלונות</value></data>
+  <data name="NvidiaFramePresetName" xml:space="preserve"><value>מודל DLSS Frame Generation</value></data>
+  <data name="NvidiaFramePresetExplain" xml:space="preserve"><value>משחקים עם DLSS Frame Generation מריצים את המודל העדכני ביותר של מנהל ההתקן במקום המודל שלהם. נדרש כרטיס RTX 40 ומעלה, ומודל חדש יותר עלול לשנות את מראה התמונה. במשחקים עם מנגנון נגד רמאות (למשל Call of Duty ברשת) עדיף להימנע: חלק מהשחקנים דיווחו על חסימות, אם כי זה לא הוכח.</value></data>
+  <data name="CheckPowerPlan" xml:space="preserve"><value>תוכנית צריכת חשמל של ביצועים גבוהים</value></data>
+  <data name="CheckPowerPlanExplain" xml:space="preserve"><value>תוכנית „ביצועים גבוהים” או „ביצועים אולטימטיביים” פעילה. TweakHub ממליץ כברירת מחדל על „מאוזן”, כי אין לו דרך להעריך כל מעבד; זו לא בהכרח טעות. אפשר להחליף תוכנית תחת „תוכנית חשמל”.</value></data>
+  <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>פלטפורמת המחשב הווירטואלי מופעלת</value></data>
+  <data name="CheckVirtualMachinePlatformExplain" xml:space="preserve"><value>אם אינך משתמש בה, מומלץ לכבות אותה: בלעדיה WSL 2, אמולטורים של Android וחלק מתוכנות המחשבים הווירטואליים יפסיקו לפעול. הסקריפט תחת „סקריפטים אוטומטיים” מכבה אותה וסקריפט אחר מפעיל אותה שוב.</value></data>
+  <data name="CheckNvidiaPowerMode" xml:space="preserve"><value>NVIDIA מעדיף ביצועים מרביים</value></data>
+  <data name="CheckNvidiaPowerModeExplain" xml:space="preserve"><value>כרטיס המסך נשאר בתדרים גבוהים גם כשהמשחק אינו זקוק להם. לשונית NVIDIA בדף זה יכולה להגדיר צריכת חשמל אופטימלית ולבטל את השינוי.</value></data>
+  <data name="CheckNvidiaAnsel" xml:space="preserve"><value>NVIDIA Ansel מופעל</value></data>
+  <data name="CheckNvidiaAnselExplain" xml:space="preserve"><value>Ansel הוא מצב הצילום ומסנני המשחק של NVIDIA, והוא מופעל כברירת מחדל. אם אינך משתמש בו, מומלץ לכבות אותו; לשונית NVIDIA בדף זה עושה זאת ויכולה לבטל.</value></data>
+  <data name="NipTitle" xml:space="preserve"><value>קובצי NVIDIA Profile Inspector (‎.nip)</value></data>
+  <data name="NipDescription" xml:space="preserve"><value>שומר בקובץ את ההגדרות ששינית בפרופיל הגלובלי של מנהל ההתקן, או טוען קובץ כזה. הייבוא משנה רק את ההגדרות המופיעות בקובץ וניתן לבטל אותו. פרופילים של משחקים אינם מיובאים.</value></data>
+  <data name="NipImport" xml:space="preserve"><value>ייבוא קובץ…</value></data>
+  <data name="NipExport" xml:space="preserve"><value>ייצוא לקובץ…</value></data>
+  <data name="NipUndo" xml:space="preserve"><value>ביטול הייבוא האחרון</value></data>
+  <data name="NipExported" xml:space="preserve"><value>הגדרות שיוצאו: {0}</value></data>
+  <data name="NipImportConfirm" xml:space="preserve"><value>ערכים אלה ייכתבו לפרופיל הגלובלי. הערכים הנוכחיים נשמרים קודם.</value></data>
+  <data name="NipUndoConfirm" xml:space="preserve"><value>הגדרות אלה יחזרו למצבן שלפני הייבוא האחרון.</value></data>
+  <data name="NipChanges" xml:space="preserve"><value>הגדרות שישתנו: {0}. כבר מוגדרות: {1}.</value></data>
+  <data name="NipImported" xml:space="preserve"><value>הגדרות ששונו: {0}</value></data>
+  <data name="NipRefused" xml:space="preserve"><value>מנהל ההתקן דחה את ההגדרות האלה: {0}</value></data>
+  <data name="NipSkippedHeader" xml:space="preserve"><value>לא יובאו:</value></data>
+  <data name="NipSkipPerGameProfile" xml:space="preserve"><value>{0}: פרופיל של משחק (מספר הגדרות: {1})</value></data>
+  <data name="NipSkipInvalidId" xml:space="preserve"><value>{0}: מזהה הגדרה לא חוקי</value></data>
+  <data name="NipSkipUnsupportedType" xml:space="preserve"><value>{0}: סוג ערך שאינו נתמך</value></data>
+  <data name="NipSkipInvalidValue" xml:space="preserve"><value>{0}: ערך לא חוקי</value></data>
+  <data name="NipSkipDuplicate" xml:space="preserve"><value>{0}: מופיע פעמיים, נעשה שימוש בערך הראשון</value></data>
+  <data name="NipSkipTooMany" xml:space="preserve"><value>{0}: יותר מדי הגדרות בקובץ</value></data>
+  <data name="NipSkipUnknownToDriver" xml:space="preserve"><value>{0}: מנהל התקן זה אינו מכיר את ההגדרה</value></data>
+  <data name="NipSkipTypeMismatch" xml:space="preserve"><value>{0}: מנהל ההתקן משתמש בסוג ערך אחר עבורה</value></data>
+  <data name="NipSkipCannotBackUp" xml:space="preserve"><value>{0}: לא ניתן לשמור את הערך הנוכחי ולכן הוא לא ישתנה</value></data>
+  <data name="NipInvalidFile" xml:space="preserve"><value>זה אינו קובץ ‎.nip קריא: {0}</value></data>
+  <data name="NipBinary" xml:space="preserve"><value>נתונים בינאריים, {0} בתים</value></data>
+  <data name="AmdTitle" xml:space="preserve">
+    <value>הגדרות מנהל ההתקן של AMD</value>
+  </data>
+  <data name="AmdDescription" xml:space="preserve">
+    <value>הגדרות גרפיקה כלליות של מנהל ההתקן של AMD, אותן הגדרות שב-AMD Software: Adrenalin Edition. פרופיל משחק ב-AMD Software יכול לעקוף אותן. בחרו רק את מה שאתם צריכים: השיפור תלוי במשחק ואינו מובטח.</value>
+  </data>
+  <data name="AmdCard" xml:space="preserve">
+    <value>כרטיס מסך: {0}</value>
+  </data>
+  <data name="AmdUnavailable" xml:space="preserve">
+    <value>לא זמין: מנהל ההתקן של AMD אינו מותקן או אינו מגיב.</value>
+  </data>
+  <data name="AmdUnsupported" xml:space="preserve">
+    <value>לא זמין עם כרטיס המסך או גרסת מנהל ההתקן הזו.</value>
+  </data>
+  <data name="AmdNeedsAdministrator" xml:space="preserve">
+    <value>Windows דורש הרשאות מנהל לשינוי זה. הפעילו את TweakHub כמנהל ונסו שוב.</value>
+  </data>
+  <data name="AmdNeedsSoftware" xml:space="preserve">
+    <value>AMD Software אינה פועלת, ומנהל ההתקן מציע הגדרה זו רק כשהיא פועלת. פתחו אותה ורעננו את הדף.</value>
+  </data>
+  <data name="AmdError" xml:space="preserve">
+    <value>מנהל ההתקן של AMD החזיר שגיאה ({0}).</value>
+  </data>
+  <data name="AmdAntiLagName" xml:space="preserve">
+    <value>Radeon Anti-Lag (השהיה)</value>
+  </data>
+  <data name="AmdAntiLagExplain" xml:space="preserve">
+    <value>מונע מהמעבד להקדים מדי את כרטיס המסך, כך שהעכבר והמקלדת מגיבים מהר יותר כשכרטיס המסך הוא צוואר הבקבוק. אינו יכול לפעול יחד עם Radeon Chill: הפעלת אחד מכבה את השני.</value>
+  </data>
+  <data name="AmdChillName" xml:space="preserve">
+    <value>Radeon Chill (קירור)</value>
+  </data>
+  <data name="AmdChillExplain" xml:space="preserve">
+    <value>מוריד את קצב הפריימים כשיש מעט תנועה על המסך, לפחות חום ורעש. קצב הפריימים משתנה אז כל הזמן, לכן השאירו אותו כבוי במשחקים תחרותיים. אינו יכול לפעול יחד עם Anti-Lag או Radeon Boost.</value>
+  </data>
+  <data name="AmdBoostName" xml:space="preserve">
+    <value>Radeon Boost (האצה)</value>
+  </data>
+  <data name="AmdBoostExplain" xml:space="preserve">
+    <value>מוריד את הרזולוציה כשהתמונה זזה מהר, ליותר פריימים בשנייה. התמונה פחות חדה ברגעים האלה. פועל רק במשחקים נתמכים.</value>
+  </data>
+  <data name="AmdSharpeningName" xml:space="preserve">
+    <value>Radeon Image Sharpening (חידוד)</value>
+  </data>
+  <data name="AmdSharpeningExplain" xml:space="preserve">
+    <value>גורם לתמונה להיראות חדה יותר, שימושי עם הגדלת רזולוציה או החלקת קצוות מטושטשת. יש אנשים שרואים הילות סביב קצוות, כך שזה עניין של טעם.</value>
+  </data>
+  <data name="AmdEnhancedSyncName" xml:space="preserve">
+    <value>Radeon Enhanced Sync (סנכרון)</value>
+  </data>
+  <data name="AmdEnhancedSyncExplain" xml:space="preserve">
+    <value>מפחית קריעת תמונה בלי להגביל את קצב הפריימים לקצב המסך. כבו אותו אם משחק מגמגם או שהמסך משחיר. אינו יכול לפעול יחד עם סנכרון אנכי.</value>
+  </data>
+  <data name="AmdVsyncName" xml:space="preserve">
+    <value>המתנה לרענון אנכי</value>
+  </data>
+  <data name="AmdVsyncExplain" xml:space="preserve">
+    <value>סנכרון אנכי מסיר קריעת תמונה אך מוסיף השהיית קלט. הערך המוצע משאיר את ההחלטה לכל משחק. כבוי תמיד יכול לעזור כשלמשחק אין אפשרות כזו.</value>
+  </data>
+  <data name="AmdFrameLimitName" xml:space="preserve">
+    <value>Frame Rate Target Control (מגבלת פריימים)</value>
+  </data>
+  <data name="AmdFrameLimitExplain" xml:space="preserve">
+    <value>מגביל את קצב הפריימים בכל משחק במסך מלא. ערך מעט מתחת לקצב הרענון שומר על מסך FreeSync בתוך הטווח שלו; 60 פירושו פחות חום ורעש.</value>
+  </data>
+  <data name="AmdTessellationName" xml:space="preserve">
+    <value>ריצוף משטחים (Tessellation)</value>
+  </data>
+  <data name="AmdTessellationExplain" xml:space="preserve">
+    <value>כמה פירוט משחקים יכולים להוסיף למשטחים. הערך המוצע משאיר את ההחלטה למנהל ההתקן של AMD. מגבלה של 16x יכולה לעזור למשחקים ישנים עם ריצוף קיצוני, בהבדל נראה לעין קטן.</value>
+  </data>
+  <data name="AmdSuperResolutionName" xml:space="preserve">
+    <value>Radeon Super Resolution (הגדלת רזולוציה)</value>
+  </data>
+  <data name="AmdSuperResolutionExplain" xml:space="preserve">
+    <value>מגדיל משחקים במסך מלא שרצים מתחת לרזולוציית המסך, ליותר פריימים בשנייה. מנהל ההתקן מפעיל גם שינוי קנה מידה ב-GPU. אם במשחק יש FSR, השתמשו בו במקום: הוא נראה טוב יותר.</value>
+  </data>
+  <data name="AmdFluidMotionName" xml:space="preserve">
+    <value>AMD Fluid Motion Frames (יצירת פריימים)</value>
+  </data>
+  <data name="AmdFluidMotionExplain" xml:space="preserve">
+    <value>מנהל ההתקן מוסיף פריימים מלאכותיים בין האמיתיים. התנועה נראית חלקה יותר אך השהיית הקלט עולה, לכן זה מתאים למשחקים איטיים יותר שכבר רצים היטב.</value>
+  </data>
+  <data name="AmdShaderCacheName" xml:space="preserve">
+    <value>מטמון הצללות</value>
+  </data>
+  <data name="AmdShaderCacheExplain" xml:space="preserve">
+    <value>שומר בדיסק הצללות מהודרות, כדי שמשחקים לא יצטרכו להכין אותן שוב ולגמגם. מופעל תמיד עושה זאת לכל תוכנית ותופס יותר מקום בדיסק. הפעילו מחדש את Windows לאחר מכן. עדכוני מנהל ההתקן עלולים לאפס זאת.</value>
+  </data>
+  <data name="AmdUlpsName" xml:space="preserve">
+    <value>מצב צריכת חשמל נמוכה במיוחד (ULPS)</value>
+  </data>
+  <data name="AmdUlpsExplain" xml:space="preserve">
+    <value>מאפשר לכרטיס מסך לא פעיל להיכבות כמעט לגמרי. השאירו אותו פעיל, אלא אם הכרטיס גורם למסכים שחורים או לקריסות כשהוא מתעורר, או שכלי ניטור אינו מצליח לקרוא אותו. כשהוא כבוי נצרך יותר חשמל במצב סרק. הפעילו מחדש את Windows לאחר מכן.</value>
+  </data>
+  <data name="AmdVsyncAppOff" xml:space="preserve">
+    <value>כבוי, אלא אם המשחק מבקש</value>
+  </data>
+  <data name="AmdVsyncAppOn" xml:space="preserve">
+    <value>פעיל, אלא אם המשחק מבקש אחרת</value>
+  </data>
+  <data name="AmdOptimized" xml:space="preserve">
+    <value>לפי בחירת מנהל ההתקן של AMD</value>
+  </data>
+  <data name="AmdAppSettings" xml:space="preserve">
+    <value>המשחק מחליט</value>
+  </data>
+  <data name="AmdLimit" xml:space="preserve">
+    <value>לכל היותר {0}x</value>
+  </data>
+  <data name="AmdAlwaysOn" xml:space="preserve">
+    <value>פעיל תמיד</value>
+  </data>
+  <data name="AmdSoftwareTitle" xml:space="preserve">
+    <value>תוכנות AMD ברקע</value>
+  </data>
+  <data name="AmdSoftwareDescription" xml:space="preserve">
+    <value>מנהל ההתקן של AMD מתקין גם שירותים ומשימות מתוזמנות. אפשר לכבות אותם ולהפעיל אותם שוב בדף ההפעלה האוטומטית. השאירו את "AMD External Events Utility" פעיל אם אתם משתמשים ב-FreeSync. להסרת חלקים שלמים של AMD Software, יש את Radeon Software Slimmer בכלים חיצוניים.</value>
+  </data>
+  <data name="AmdOpenStartup" xml:space="preserve">
+    <value>הצגת פריטי AMD בדף ההפעלה האוטומטית</value>
+  </data>
+  <data name="AmdOpenSlimmer" xml:space="preserve">
+    <value>Radeon Software Slimmer בכלים חיצוניים</value>
+  </data>
+  <data name="RuleAmdStreamingAudio" xml:space="preserve"><value>התקן שמע וירטואלי של AMD Software, בשימוש AMD Noise Suppression ובשידורים.</value></data>
+  <data name="RuleAmdStreamingAudioBreaks" xml:space="preserve"><value>AMD Noise Suppression והשמע של AMD Link או הקלטות שעוברות דרכו.</value></data>
+  <data name="UnusedAmdStreamingAudio" xml:space="preserve"><value>התקן שמע וירטואלי של AMD Software, אינו התקן ההשמעה או ההקלטה שלך כברירת מחדל. השאר אותו אם אתה משתמש ב-AMD Noise Suppression.</value></data>
+  <data name="AmdQuietTitle" xml:space="preserve"><value>תוספות של AMD Software</value></data>
+  <data name="AmdQuietDescription" xml:space="preserve"><value>מכבה את שכבת העל, הדפדפן המובנה, תפריט המגש, הפרסומות, ההתראות, ההדרכות, ההנפשות, מקשי הקיצור וזיהוי התקלות של Adrenalin, הופך את העדכונים לידניים ומסתיר את הצעת AMD Privacy View עד לבדיקת העדכונים הבאה.</value></data>
+  <data name="AmdQuietApply" xml:space="preserve"><value>כיבוי הכול</value></data>
+  <data name="AmdQuietConfirm" xml:space="preserve"><value>לכבות את כל התוספות האלה ואת העדכונים האוטומטיים? קודם AMD Software ייסגר.</value></data>
+  <data name="AmdQuietRestoreConfirm" xml:space="preserve"><value>להחזיר את ההגדרות שהיו לפני השינויים של TweakHub? קודם AMD Software ייסגר.</value></data>
+  <data name="AmdQuietDone" xml:space="preserve"><value>בוצע. פתח שוב את AMD Software כשצריך: Super Resolution ו-Fluid Motion Frames פועלים רק כשהוא רץ.</value></data>
+  <data name="AmdQuietRestored" xml:space="preserve"><value>ההגדרות הקודמות הוחזרו.</value></data>
+  <data name="NvidiaPresetDefault" xml:space="preserve"><value>ברירת המחדל של NVIDIA</value></data>
+  <data name="NvidiaAppUsageDataName" xml:space="preserve"><value>נתוני שימוש שנשלחים אל NVIDIA</value></data>
+  <data name="NvidiaAppUsageDataExplain" xml:space="preserve"><value>תצורת המחשב ונתוני השימוש במשחקים וביישומים ש-NVIDIA App שולח אל NVIDIA. הנתונים הנדרשים לפעולת היישום עדיין נשלחים.</value></data>
 </root>

@@ -68,7 +68,7 @@
   <data name="LayoutNoteHybrid" xml:space="preserve"><value>CPU היברידי: משתמשים רק בליבות P.</value></data>
   <data name="LayoutNoteCache" xml:space="preserve"><value>CPU עם כמה מטמוני L3‏ (CCD): ההתקנים עוברים ל-CCD ללא 3D V-Cache, או לזה שאינו מכיל את CPU 0 כשהמטמונים שווים.</value></data>
   <data name="LayoutNotePreferred" xml:space="preserve"><value>Windows מדרג חלק מליבות ה-CPU הזה מעל האחרות: הפריסה משאירה אותן פנויות כשאפשר. זה סדר בחירה, לא שיפור מוכח.</value></data>
-  <data name="LayoutNoteShared" xml:space="preserve"><value>ב-CPU זה יש 6 ליבות או פחות: רשת ושמע חולקים ליבה אחת.</value></data>
+  <data name="LayoutNoteShared" xml:space="preserve"><value>ב-CPU זה יש מעט ליבות מתאימות: רשת ושמע חולקים ליבה אחת.</value></data>
   <data name="LayoutRss" xml:space="preserve"><value>Network RSS אינו משתנה: הזזת נקודת ההתחלה שלו גורמת ל-Windows לשנות גם את התורים והמעבדים, ולא ניתן לשחזר אותם במדויק.</value></data>
   <data name="LayoutUnavailable" xml:space="preserve"><value>לא ניתן להציע פריסה למחשב זה: כמה קבוצות מעבדים, מעט מדי ליבות או טופולוגיה שאינה ניתנת לקריאה.</value></data>
   <data name="LayoutNothingToDo" xml:space="preserve"><value>לכל ההתקנים כבר יש את שיוך המעבדים המוצע.</value></data>
@@ -84,6 +84,8 @@
   <data name="LayoutUsbAudio" xml:space="preserve"><value>שמע: {0}</value></data>
   <data name="LayoutUsbNothing" xml:space="preserve"><value>אין עכבר, מקלדת, מצלמה או התקן שמע ברירת מחדל</value></data>
   <data name="LayoutUsbAudioShared" xml:space="preserve"><value>{0} חולק את בקר ה-USB שלו עם העכבר או המקלדת, ולכן נשאר בליבת ה-USB. כדי לתת לו ליבה משלו, חברו אותו ליציאה של בקר ללא עכבר ומקלדת (ראו את הרשימה למעלה), ואז פתחו את הפריסה הזו שוב.</value></data>
+  <data name="LayoutUsbAudioSharedOnly" xml:space="preserve"><value>{0} חולק את בקר ה-USB עם העכבר או המקלדת, ולכן נשאר בליבת ה-USB. במחשב הזה אין בקר USB תקין אחר להעביר אותו אליו.</value></data>
+  <data name="LayoutUsbMouseFirst" xml:space="preserve"><value>ליבת ה-USB שמורה לבקרים עם העכבר או המקלדת. שאר בקרי ה-USB משתמשים בליבת הרשת, וכך אינם מפריעים לעכבר.</value></data>
   <data name="LayoutFrontJack" xml:space="preserve"><value>{0} מחובר לשקע בלוח הקדמי של המארז: הכבל עובר בתוך המארז ולעיתים קולט רעשים. לגיימינג, השתמשו בשקע בגב לוח האם.</value></data>
   <data name="LayoutLoadTitle" xml:space="preserve"><value>עומס שנמדד כעת לאורך 2 שניות (הוא שונה בזמן שמשחק רץ):</value></data>
   <data name="LayoutLoadCpu" xml:space="preserve"><value>CPU {0}: {1:0}% עסוק, {2:0.0}% פסיקות ו-DPC, {3:0} פסיקות לשנייה</value></data>
@@ -94,9 +96,9 @@
   <data name="LayoutStoragePinned" xml:space="preserve"><value>{0} משויך ל-{1} בלבד: בקרי אחסון עם כמה תורים מהירים יותר עם הפיזור ברירת המחדל של Windows. השתמשו בכפתור השחזור או בעורך כדי לאפס את שיוך המעבדים שלו.</value></data>
   <data name="LayoutActive" xml:space="preserve"><value>פעיל כעת: {0}</value></data>
   <data name="LayoutPendingRestart" xml:space="preserve"><value>הוגדר, אך Windows עדיין משתמש בליבות הישנות עד להפעלה מחדש: {0}</value></data>
-  <data name="LayoutResetTitle" xml:space="preserve"><value>פריסת הפסיקות אופסה</value></data>
-  <data name="LayoutResetMessage" xml:space="preserve"><value>שיוך הפסיקות המוצע נעלם בהתקנים האלה, בדרך כלל לאחר עדכון מנהל התקן:
+  <data name="LayoutResetTitle" xml:space="preserve"><value>הגדרות הפסיקות אינן בתוקף עוד</value></data>
+  <data name="LayoutResetMessage" xml:space="preserve"><value>TweakHub החיל את הגדרות הפסיקות האלה, אבל הן השתנו מאז:
 {0}
 
-פתחו ״התקנים ← שיוך מעבדים״ והחילו שוב את הפריסה המוצעת.</value></data>
+החלה מחדש שומרת את הגיבוי המקורי, כך שהשחזור עדיין מחזיר את הערכים המקוריים. נדרשת הפעלה מחדש.</value></data>
 </root>

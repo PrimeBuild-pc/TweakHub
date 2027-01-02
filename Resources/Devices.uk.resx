@@ -37,6 +37,9 @@
   <data name="NvidiaNow" xml:space="preserve"><value>Зараз: {0}</value></data>
   <data name="NvidiaSuggested" xml:space="preserve"><value>Рекомендовано: {0}</value></data>
   <data name="NvidiaAlreadySet" xml:space="preserve"><value>Уже встановлено рекомендоване значення.</value></data>
+  <data name="NvidiaFindProfiles" xml:space="preserve"><value>Шукаєте профілі NVIDIA (.nip)?</value></data>
+  <data name="NvidiaJoinDiscord" xml:space="preserve"><value>Ще не учасник? Приєднуйтеся</value></data>
+  <data name="NvidiaOpenInspector" xml:space="preserve"><value>NVIDIA Profile Inspector у зовнішніх інструментах</value></data>
   <data name="NvidiaDriverDefault" xml:space="preserve"><value>{0} (типово в драйвері)</value></data>
   <data name="NvidiaDriverDecides" xml:space="preserve"><value>вирішує драйвер</value></data>
   <data name="NvidiaApplicationDecides" xml:space="preserve"><value>вирішує програма</value></data>
@@ -51,11 +54,11 @@
   <data name="NvidiaShaderCacheName" xml:space="preserve"><value>Розмір кешу шейдерів</value></data>
   <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>Дозволяє драйверу зберігати всі скомпільовані шейдери, щоб ігри рідше компілювали їх знову. Компіляція під час гри може спричиняти ривки. Ціна: більше місця на диску.</value></data>
   <data name="NvidiaPowerModeName" xml:space="preserve"><value>Режим керування живленням</value></data>
-  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Тримає високі частоти відеокарти, поки програма її використовує, замість знижувати їх за малого навантаження. Може допомогти, коли частота кадрів падає разом із частотами. Ціна: більше енергії, тепла й шуму; уникайте від батареї.</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Оптимальне енергоспоживання, значення самого драйвера, дає відеокарті знижувати частоти, коли грі вони не потрібні. Бажана максимальна продуктивність тримає їх високими: це може допомогти, коли частота кадрів падає разом із частотами, але коштує більше енергії, тепла й шуму.</value></data>
   <data name="NvidiaPreRenderedName" xml:space="preserve"><value>Максимальна кількість заздалегідь підготовлених кадрів</value></data>
   <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>Процесор готує лише один кадр наперед, щоб зменшити затримку введення, коли все впирається у відеокарту. Ігри DirectX 12 і Vulkan вирішують самі. Ціна: частота кадрів може знизитися або стати менш рівною.</value></data>
   <data name="NvidiaTextureQualityName" xml:space="preserve"><value>Фільтрація текстур — якість</value></data>
-  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>Використовує найшвидшу фільтрацію текстур. Виграш невеликий і помітний лише тоді, коли все впирається у відеокарту. Ціна: текстури під кутом можуть мерехтіти або виглядати менш чіткими.</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>«Якість», значення самого драйвера, підходить більшості ігор. «Висока продуктивність» вмикає найшвидшу фільтрацію: виграш невеликий і помітний лише коли все впирається у відеокарту, а текстури під кутом можуть мерехтіти або виглядати менш чіткими.</value></data>
   <data name="NvidiaPower0" xml:space="preserve"><value>Адаптивний</value></data>
   <data name="NvidiaPower1" xml:space="preserve"><value>Бажана максимальна продуктивність</value></data>
   <data name="NvidiaPower2" xml:space="preserve"><value>Під керуванням драйвера</value></data>
@@ -553,6 +556,82 @@
   </data>
   <data name="CheckMpoExplain" xml:space="preserve">
     <value>OverlayTestMode вимикає MPO. Залишайте, лише якщо це прибирає мерехтіння на вашому GPU; інакше MPO зменшує затримку у віконних іграх.</value>
+  </data>
+  <data name="DisplayPanelTitle" xml:space="preserve"><value>Екран</value></data>
+  <data name="DisplayPanelDescription" xml:space="preserve"><value>Частота оновлення кожного екрана, а для екранів, під'єднаних до відеокарти NVIDIA, ще й колірний сигнал. Хибний вибір може залишити екран чорним: якщо не підтвердити зміну, вона скасується сама. Обмежений діапазон вибирайте лише для телевізора, якому він потрібен.</value></data>
+  <data name="DisplayPanelScreen" xml:space="preserve"><value>Екран {0}: {1} × {2}</value></data>
+  <data name="DisplayPanelMain" xml:space="preserve"><value>основний</value></data>
+  <data name="DisplayPanelRefresh" xml:space="preserve"><value>Частота оновлення: {0} Гц. Найвища за цієї роздільної здатності: {1} Гц.</value></data>
+  <data name="DisplayPanelSwitch" xml:space="preserve"><value>Перемкнути на {0} Гц</value></data>
+  <data name="DisplayPanelRestoreRefresh" xml:space="preserve"><value>Повернути {0} Гц</value></data>
+  <data name="DisplayPanelColorNow" xml:space="preserve"><value>Вихідний колір: {0}</value></data>
+  <data name="DisplayPanelColorChoice" xml:space="preserve"><value>Вихідний колір</value></data>
+  <data name="DisplayPanelApply" xml:space="preserve"><value>Застосувати</value></data>
+  <data name="DisplayPanelRestoreColor" xml:space="preserve"><value>Повернути попередній колір</value></data>
+  <data name="DisplayPanelFull" xml:space="preserve"><value>повний діапазон</value></data>
+  <data name="DisplayPanelLimited" xml:space="preserve"><value>обмежений діапазон</value></data>
+  <data name="DisplayPanelAutomatic" xml:space="preserve"><value>автоматичний діапазон</value></data>
+  <data name="DisplayPanelKeepQuestion" xml:space="preserve"><value>Залишити це налаштування? Попереднє повернеться через {0} с.</value></data>
+  <data name="DisplayPanelKeep" xml:space="preserve"><value>Залишити</value></data>
+  <data name="DisplayPanelRevert" xml:space="preserve"><value>Скасувати зміну</value></data>
+  <data name="DisplayPanelRefused" xml:space="preserve"><value>Windows або драйвер відхилили цей режим. Нічого не змінено.</value></data>
+  <data name="DisplayPanelNotKept" xml:space="preserve"><value>Драйвер не зберіг нове налаштування кольору. Повернуто попереднє.</value></data>
+  <data name="TroubleshootingTitle" xml:space="preserve">
+    <value>Усунення несправностей</value>
+  </data>
+  <data name="TroubleshootingDescription" xml:space="preserve">
+    <value>Це виправлення для тих, хто має проблему, а не оптимізації. Вмикайте лише за відповідного симптому, перезавантажте комп’ютер і вимкніть, якщо не допомогло: повернеться попереднє значення.</value>
+  </data>
+  <data name="TroubleshootingMpoName" xml:space="preserve">
+    <value>Вимкнути Multiplane Overlay (MPO)</value>
+  </data>
+  <data name="TroubleshootingMpoSymptom" xml:space="preserve">
+    <value>Для мерехтіння, чорних спалахів або ривків у браузерах, відео чи іграх, часто з кількома моніторами.</value>
+  </data>
+  <data name="TroubleshootingMpoSideEffect" xml:space="preserve">
+    <value>Побічний ефект: ігри у вікні та відео можуть більше навантажувати GPU й мати більшу затримку.</value>
+  </data>
+  <data name="TroubleshootingOverlaysName" xml:space="preserve">
+    <value>Вимкнути екранні оверлеї</value>
+  </data>
+  <data name="TroubleshootingOverlaysSymptom" xml:space="preserve">
+    <value>Для мерехтіння або ривків, що лишаються з вимкненим MPO, переважно у Windows 11 24H2 і новіших.</value>
+  </data>
+  <data name="TroubleshootingOverlaysSideEffect" xml:space="preserve">
+    <value>Побічний ефект: деякі ігри DirectX 12 можуть працювати з помилками, а виправлення MPO та частоти кадрів оверлеїв більше не мають значення. Значення від спільноти, Microsoft його не документує.</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsName" xml:space="preserve">
+    <value>Прибрати мінімальну частоту кадрів оверлеїв</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSymptom" xml:space="preserve">
+    <value>Для ігор, обмежених 60 FPS або повільних, поки на екрані є оверлей чи відео.</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSideEffect" xml:space="preserve">
+    <value>Побічний ефект: повільний вміст теж і далі використовує оверлеї, тож мерехтіння може повернутися. Microsoft попереджає, що може прибрати це значення.</value>
+  </data>
+  <data name="TroubleshootingTdrName" xml:space="preserve">
+    <value>Довше чекати перед скиданням графічного драйвера</value>
+  </data>
+  <data name="TroubleshootingTdrSymptom" xml:space="preserve">
+    <value>Для помилки «відеодрайвер перестав відповідати» або закриття програм під час важкого рендерингу й обчислень. Чекає 10 секунд замість 2.</value>
+  </data>
+  <data name="TroubleshootingTdrSideEffect" xml:space="preserve">
+    <value>Побічний ефект: під час справжнього зависання GPU екран завмирає довше. Microsoft призначає це значення для тестування драйверів; нестабільне залізо чи розгін воно не виправляє.</value>
+  </data>
+  <data name="TroubleshootingHagsName" xml:space="preserve">
+    <value>Вимкнути апаратне планування GPU</value>
+  </data>
+  <data name="TroubleshootingHagsSymptom" xml:space="preserve">
+    <value>Для ривків, збоїв або проблем із записом, що почалися з увімкненим плануванням GPU.</value>
+  </data>
+  <data name="TroubleshootingHagsSideEffect" xml:space="preserve">
+    <value>Побічний ефект: перестають працювати функції, яким воно потрібне, наприклад DLSS Frame Generation.</value>
+  </data>
+  <data name="TroubleshootingHagsConflict" xml:space="preserve">
+    <value>Планування GPU вже задано іншим перемикачем TweakHub. Спершу вимкніть «{0}» або виправлення планування GPU — те, що увімкнене.</value>
+  </data>
+  <data name="CheckMpoSetByTweakHub" xml:space="preserve">
+    <value>Ви вимкнули MPO в TweakHub (усунення несправностей NVIDIA): це ваш вибір, а не наслідок іншої програми. «Скасувати» поверне попереднє значення.</value>
   </data>
   <data name="CheckMemoryManagement" xml:space="preserve">
     <value>Параметри диспетчера пам’яті</value>
@@ -1196,4 +1275,218 @@ SHA-256: {3}
   <data name="EnableAllDone" xml:space="preserve">
     <value>Знову увімкнено пристроїв: {0}</value>
   </data>
+  <data name="NvidiaAppTitle" xml:space="preserve"><value>Параметри NVIDIA App</value></data>
+  <data name="NvidiaAppDescription" xml:space="preserve"><value>Ті самі перемикачі, що й у NVIDIA App. NVIDIA не документує, де вони зберігаються, тож пізніша версія може проігнорувати зміну, зроблену тут. Спершу закрийте NVIDIA App.</value></data>
+  <data name="NvidiaAppDriverDownloadName" xml:space="preserve"><value>Автоматичне завантаження драйверів</value></data>
+  <data name="NvidiaAppDriverDownloadExplain" xml:space="preserve"><value>Сам завантажує нові драйвери й дає вибрати час встановлення.</value></data>
+  <data name="NvidiaAppGameOptimizationName" xml:space="preserve"><value>Автоматична оптимізація нових ігор</value></data>
+  <data name="NvidiaAppGameOptimizationExplain" xml:space="preserve"><value>Змінює налаштування графіки доданих ігор на рекомендовані NVIDIA.</value></data>
+  <data name="NvidiaAppRestart" xml:space="preserve"><value>Перезавантажте Windows, щоб NVIDIA App врахувала зміну.</value></data>
+  <data name="NvidiaUseValue" xml:space="preserve"><value>Використати: {0}</value></data>
+  <data name="NvidiaOn" xml:space="preserve"><value>Увімк.</value></data>
+  <data name="NvidiaOff" xml:space="preserve"><value>Вимк.</value></data>
+  <data name="NvidiaPresetLatest" xml:space="preserve"><value>найновіший із доступних у драйвері</value></data>
+  <data name="NvidiaPreset" xml:space="preserve"><value>Пресет {0}</value></data>
+  <data name="NvidiaAnisoOptimizationName" xml:space="preserve"><value>Оптимізація анізотропної вибірки</value></data>
+  <data name="NvidiaAnisoOptimizationExplain" xml:space="preserve"><value>Драйвер бере менше вибірок для текстур під кутом. Приріст невеликий. Ціна: текстури можуть трохи мерехтіти.</value></data>
+  <data name="NvidiaGameFiltersName" xml:space="preserve"><value>Ігрові фільтри та фоторежим (Ansel)</value></data>
+  <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>Вимикає NVIDIA Ansel — функцію драйвера, на якій працюють фоторежим та ігрові фільтри. Ціна: доки її вимкнено, вони не працюють.</value></data>
+  <data name="NvidiaDlssPresetName" xml:space="preserve"><value>Пресет моделі DLSS</value></data>
+  <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>Ігри з DLSS використовують вибраний тут пресет моделі. Не діє, якщо у версії DLSS гри його немає. NVIDIA зазначає, що найновіші моделі сильніше навантажують карти RTX 20 і 30, для них може підійти пресет K. Найновіший пресет працює як «Рекомендований» у NVIDIA App: K у режимах «Якість» і «Баланс», M у режимі «Продуктивність», L у режимі «Ультрапродуктивність». В іграх з античитом (наприклад, Call of Duty online) краще це не використовувати: деякі гравці повідомляли про бани, хоча це не доведено.</value></data>
+  <data name="NvidiaDlssModeName" xml:space="preserve"><value>Режим DLSS Super Resolution</value></data>
+  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>Ігри з DLSS рендеряться з вибраним тут рівнем якості замість заданого в грі, якщо гра це дозволяє. «Якість» чіткіша за «Продуктивність», але дає менше кадрів. В іграх з античитом (наприклад, Call of Duty online) краще це не використовувати: деякі гравці повідомляли про бани, хоча це не доведено.</value></data>
+  <data name="NvidiaRayPresetName" xml:space="preserve"><value>Пресет DLSS Ray Reconstruction</value></data>
+  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>Ігри з DLSS Ray Reconstruction використовують найновішу модель, яку пропонує драйвер. Новіша модель може коштувати кадрів або змінити зображення. В іграх з античитом (наприклад, Call of Duty online) краще це не використовувати: деякі гравці повідомляли про бани, хоча це не доведено.</value></data>
+  <data name="NvidiaFrameLimitName" xml:space="preserve"><value>Максимальна частота кадрів</value></data>
+  <data name="NvidiaFrameLimitExplain" xml:space="preserve"><value>Обмежує кожну гру трохи нижче частоти екрана: G-SYNC лишається активним, менше нагрівання й шуму. Ціна: вище ліміту не буде, а без G-SYNC більше кадрів реагували б швидше.</value></data>
+  <data name="NvidiaVsyncName" xml:space="preserve"><value>Вертикальна синхронізація</value></data>
+  <data name="NvidiaVsyncExplain" xml:space="preserve"><value>Вимкнена — затримка найменша, але зображення може розриватися. Примусове ввімкнення прибирає розриви (звично з G-SYNC) ціною затримки та прив'язки кадрів до екрана.</value></data>
+  <data name="NvidiaThreadedName" xml:space="preserve"><value>Потокова оптимізація</value></data>
+  <data name="NvidiaThreadedExplain" xml:space="preserve"><value>Дозволяє драйверу розподіляти власну роботу між кількома ядрами, переважно в іграх на OpenGL. Допомагає, коли все впирається в процесор; деякі старі ігри смикаються або вилітають.</value></data>
+  <data name="NvidiaRebarName" xml:space="preserve"><value>Resizable BAR</value></data>
+  <data name="NvidiaRebarExplain" xml:space="preserve"><value>NVIDIA вмикає Resizable BAR для кожної гри після перевірки. Примусове ввімкнення всюди може знизити продуктивність або спричинити вильоти; працює лише з увімкненим Resizable BAR у BIOS.</value></data>
+  <data name="NvidiaFps" xml:space="preserve"><value>{0} FPS</value></data>
+  <data name="NvidiaVsyncFast" xml:space="preserve"><value>Швидка</value></data>
+  <data name="NvidiaAutomatic" xml:space="preserve"><value>автоматично</value></data>
+  <data name="NvidiaDlssMode0" xml:space="preserve"><value>Продуктивність</value></data>
+  <data name="NvidiaDlssMode1" xml:space="preserve"><value>Баланс</value></data>
+  <data name="NvidiaDlssMode2" xml:space="preserve"><value>Якість</value></data>
+  <data name="NvidiaDlssMode5" xml:space="preserve"><value>Ультрапродуктивність</value></data>
+  <data name="NvidiaDlssMode6" xml:space="preserve"><value>Власний</value></data>
+  <data name="NvidiaGsyncName" xml:space="preserve"><value>G-SYNC (змінна частота оновлення)</value></data>
+  <data name="NvidiaGsyncExplain" xml:space="preserve"><value>Екран підлаштовується під частоту кадрів гри, тож розривів зображення немає. Повноекранний режим, значення самого драйвера, діє в повноекранних іграх; віконний додає ігри у вікні, але деякі програми тоді можуть мерехтіти. Потрібен монітор G-SYNC або G-SYNC Compatible, причому G-SYNC чи FreeSync має бути ввімкнений і в меню самого монітора.</value></data>
+  <data name="NvidiaGsyncFullscreen" xml:space="preserve"><value>Повноекранний режим</value></data>
+  <data name="NvidiaGsyncWindowed" xml:space="preserve"><value>Повноекранний і віконний режими</value></data>
+  <data name="NvidiaFramePresetName" xml:space="preserve"><value>Модель DLSS Frame Generation</value></data>
+  <data name="NvidiaFramePresetExplain" xml:space="preserve"><value>Ігри з DLSS Frame Generation використовують найновішу модель із драйвера замість власної. Потрібна відеокарта RTX 40 або новіша, і новіша модель може змінити картинку. В іграх з античитом (наприклад, Call of Duty online) краще це не використовувати: деякі гравці повідомляли про бани, хоча це не доведено.</value></data>
+  <data name="CheckPowerPlan" xml:space="preserve"><value>Схема високої продуктивності</value></data>
+  <data name="CheckPowerPlanExplain" xml:space="preserve"><value>Активна схема «Висока продуктивність» або «Максимальна продуктивність». TweakHub типово радить «Збалансовану», бо не може оцінити кожен процесор; це не обов’язково помилка. Схему можна змінити в розділі «Схема живлення».</value></data>
+  <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>Платформу віртуальної машини увімкнено</value></data>
+  <data name="CheckVirtualMachinePlatformExplain" xml:space="preserve"><value>Якщо ви нею не користуєтеся, радимо вимкнути: без неї перестають працювати WSL 2, емулятори Android і деякі програми віртуальних машин. Сценарій у розділі «Автоматизовані скрипти» вимикає її, інший вмикає знову.</value></data>
+  <data name="CheckNvidiaPowerMode" xml:space="preserve"><value>NVIDIA: режим максимальної продуктивності</value></data>
+  <data name="CheckNvidiaPowerModeExplain" xml:space="preserve"><value>Відеокарта тримає високі частоти, навіть коли грі вони не потрібні. Вкладка NVIDIA на цій сторінці може вибрати оптимальне енергоспоживання та скасувати зміну.</value></data>
+  <data name="CheckNvidiaAnsel" xml:space="preserve"><value>NVIDIA Ansel увімкнено</value></data>
+  <data name="CheckNvidiaAnselExplain" xml:space="preserve"><value>Ansel — це фоторежим та ігрові фільтри NVIDIA, типово ввімкнений. Якщо ви ним не користуєтеся, радимо вимкнути; вкладка NVIDIA на цій сторінці робить це й уміє скасовувати.</value></data>
+  <data name="NipTitle" xml:space="preserve"><value>Файли NVIDIA Profile Inspector (.nip)</value></data>
+  <data name="NipDescription" xml:space="preserve"><value>Зберігає у файл параметри, які ви змінили в глобальному профілі драйвера, або завантажує такий файл. Імпорт змінює лише параметри, перелічені у файлі, і його можна скасувати. Профілі окремих ігор не імпортуються.</value></data>
+  <data name="NipImport" xml:space="preserve"><value>Імпортувати файл…</value></data>
+  <data name="NipExport" xml:space="preserve"><value>Експортувати у файл…</value></data>
+  <data name="NipUndo" xml:space="preserve"><value>Скасувати останній імпорт</value></data>
+  <data name="NipExported" xml:space="preserve"><value>Експортовано параметрів: {0}</value></data>
+  <data name="NipImportConfirm" xml:space="preserve"><value>Ці значення буде записано в глобальний профіль. Поточні спершу зберігаються.</value></data>
+  <data name="NipUndoConfirm" xml:space="preserve"><value>Ці параметри повернуться до стану перед останнім імпортом.</value></data>
+  <data name="NipChanges" xml:space="preserve"><value>Буде змінено параметрів: {0}. Уже задано: {1}.</value></data>
+  <data name="NipImported" xml:space="preserve"><value>Змінено параметрів: {0}</value></data>
+  <data name="NipRefused" xml:space="preserve"><value>Драйвер відхилив ці параметри: {0}</value></data>
+  <data name="NipSkippedHeader" xml:space="preserve"><value>Не імпортовано:</value></data>
+  <data name="NipSkipPerGameProfile" xml:space="preserve"><value>{0}: профіль окремої гри (параметрів: {1})</value></data>
+  <data name="NipSkipInvalidId" xml:space="preserve"><value>{0}: неприпустимий ідентифікатор параметра</value></data>
+  <data name="NipSkipUnsupportedType" xml:space="preserve"><value>{0}: тип значення не підтримується</value></data>
+  <data name="NipSkipInvalidValue" xml:space="preserve"><value>{0}: неприпустиме значення</value></data>
+  <data name="NipSkipDuplicate" xml:space="preserve"><value>{0}: указано двічі, використовується перше значення</value></data>
+  <data name="NipSkipTooMany" xml:space="preserve"><value>{0}: у файлі забагато параметрів</value></data>
+  <data name="NipSkipUnknownToDriver" xml:space="preserve"><value>{0}: цей драйвер не знає такого параметра</value></data>
+  <data name="NipSkipTypeMismatch" xml:space="preserve"><value>{0}: драйвер використовує для нього інший тип значення</value></data>
+  <data name="NipSkipCannotBackUp" xml:space="preserve"><value>{0}: поточне значення неможливо зберегти, тому воно не змінюється</value></data>
+  <data name="NipInvalidFile" xml:space="preserve"><value>Це не читабельний файл .nip: {0}</value></data>
+  <data name="NipBinary" xml:space="preserve"><value>двійкові дані, байтів: {0}</value></data>
+  <data name="AmdTitle" xml:space="preserve">
+    <value>Налаштування драйвера AMD</value>
+  </data>
+  <data name="AmdDescription" xml:space="preserve">
+    <value>Глобальні параметри графіки драйвера AMD, ті самі, що в AMD Software: Adrenalin Edition. Ігровий профіль в AMD Software може їх перевизначити. Вибирайте лише потрібне: виграш залежить від гри й не гарантований.</value>
+  </data>
+  <data name="AmdCard" xml:space="preserve">
+    <value>Відеокарта: {0}</value>
+  </data>
+  <data name="AmdUnavailable" xml:space="preserve">
+    <value>Недоступно: драйвер AMD не встановлений або не відповідає.</value>
+  </data>
+  <data name="AmdUnsupported" xml:space="preserve">
+    <value>Недоступно з цією відеокартою або версією драйвера.</value>
+  </data>
+  <data name="AmdNeedsAdministrator" xml:space="preserve">
+    <value>Windows вимагає права адміністратора для цієї зміни. Запустіть TweakHub від імені адміністратора й повторіть спробу.</value>
+  </data>
+  <data name="AmdNeedsSoftware" xml:space="preserve">
+    <value>AMD Software не запущено, а драйвер пропонує це налаштування лише під час його роботи. Відкрийте його та оновіть цю сторінку.</value>
+  </data>
+  <data name="AmdError" xml:space="preserve">
+    <value>Драйвер AMD повернув помилку ({0}).</value>
+  </data>
+  <data name="AmdAntiLagName" xml:space="preserve">
+    <value>Radeon Anti-Lag (зменшення затримки)</value>
+  </data>
+  <data name="AmdAntiLagExplain" xml:space="preserve">
+    <value>Не дає процесору надто випереджати відеокарту, тож миша й клавіатура реагують швидше, коли все впирається у відеокарту. Не працює разом із Radeon Chill: увімкнення одного вимикає інше.</value>
+  </data>
+  <data name="AmdChillName" xml:space="preserve">
+    <value>Radeon Chill (економія)</value>
+  </data>
+  <data name="AmdChillExplain" xml:space="preserve">
+    <value>Знижує частоту кадрів, коли на екрані мало руху, щоб було менше нагрівання й шуму. Частота кадрів тоді постійно змінюється, тому не вмикайте це для змагальних ігор. Не працює разом з Anti-Lag і Radeon Boost.</value>
+  </data>
+  <data name="AmdBoostName" xml:space="preserve">
+    <value>Radeon Boost (прискорення)</value>
+  </data>
+  <data name="AmdBoostExplain" xml:space="preserve">
+    <value>Знижує роздільну здатність, поки зображення швидко рухається, заради більшої кількості кадрів за секунду. У ці моменти картинка менш чітка. Працює лише в підтримуваних іграх.</value>
+  </data>
+  <data name="AmdSharpeningName" xml:space="preserve">
+    <value>Radeon Image Sharpening (різкість)</value>
+  </data>
+  <data name="AmdSharpeningExplain" xml:space="preserve">
+    <value>Робить зображення чіткішим; корисно з масштабуванням або розмитим згладжуванням. Дехто бачить ореоли навколо країв, тож це справа смаку.</value>
+  </data>
+  <data name="AmdEnhancedSyncName" xml:space="preserve">
+    <value>Radeon Enhanced Sync (синхронізація)</value>
+  </data>
+  <data name="AmdEnhancedSyncExplain" xml:space="preserve">
+    <value>Зменшує розриви зображення, не обмежуючи частоту кадрів частотою екрана. Вимкніть, якщо гра пригальмовує або екран стає чорним. Не працює разом із вертикальною синхронізацією.</value>
+  </data>
+  <data name="AmdVsyncName" xml:space="preserve">
+    <value>Чекати вертикального оновлення</value>
+  </data>
+  <data name="AmdVsyncExplain" xml:space="preserve">
+    <value>Вертикальна синхронізація прибирає розриви, але збільшує затримку введення. За рекомендованого значення вирішує кожна гра. «Завжди вимкнено» може допомогти, коли в грі немає такого параметра.</value>
+  </data>
+  <data name="AmdFrameLimitName" xml:space="preserve">
+    <value>Frame Rate Target Control (ліміт кадрів)</value>
+  </data>
+  <data name="AmdFrameLimitExplain" xml:space="preserve">
+    <value>Обмежує частоту кадрів у всіх повноекранних іграх. Значення трохи нижче за частоту оновлення утримує екран із FreeSync у його діапазоні; 60 означає менше нагрівання й шуму.</value>
+  </data>
+  <data name="AmdTessellationName" xml:space="preserve">
+    <value>Теселяція</value>
+  </data>
+  <data name="AmdTessellationExplain" xml:space="preserve">
+    <value>Скільки деталей ігри можуть додавати до поверхонь. За рекомендованого значення вирішує драйвер AMD. Обмеження 16x може допомогти старим іграм із надмірною теселяцією за ледь помітної різниці.</value>
+  </data>
+  <data name="AmdSuperResolutionName" xml:space="preserve">
+    <value>Radeon Super Resolution (масштабування)</value>
+  </data>
+  <data name="AmdSuperResolutionExplain" xml:space="preserve">
+    <value>Масштабує повноекранні ігри, що працюють у роздільній здатності, нижчій за екранну, заради більшої кількості кадрів за секунду. Драйвер також вмикає масштабування на GPU. Якщо в грі є FSR, скористайтеся ним: він виглядає краще.</value>
+  </data>
+  <data name="AmdFluidMotionName" xml:space="preserve">
+    <value>AMD Fluid Motion Frames (генерація кадрів)</value>
+  </data>
+  <data name="AmdFluidMotionExplain" xml:space="preserve">
+    <value>Драйвер вставляє згенеровані кадри між справжніми. Рух виглядає плавнішим, але затримка введення зростає, тож це підходить неквапливим іграм, які й так працюють добре.</value>
+  </data>
+  <data name="AmdShaderCacheName" xml:space="preserve">
+    <value>Кеш шейдерів</value>
+  </data>
+  <data name="AmdShaderCacheExplain" xml:space="preserve">
+    <value>Зберігає скомпільовані шейдери на диску, щоб іграм не доводилося готувати їх заново й пригальмовувати. «Завжди ввімкнено» робить це для всіх програм і займає більше місця на диску. Після цього перезавантажте Windows. Оновлення драйвера можуть скинути цей параметр.</value>
+  </data>
+  <data name="AmdUlpsName" xml:space="preserve">
+    <value>Стан наднизького енергоспоживання (ULPS)</value>
+  </data>
+  <data name="AmdUlpsExplain" xml:space="preserve">
+    <value>Дає відеокарті, що простоює, майже повністю вимикатися. Залиште ввімкненим, хіба що карта спричиняє чорний екран або збої під час пробудження чи програма моніторингу не може її зчитати. Якщо вимкнути, у простої витрачається більше енергії. Після цього перезавантажте Windows.</value>
+  </data>
+  <data name="AmdVsyncAppOff" xml:space="preserve">
+    <value>вимкнено, якщо гра не попросить</value>
+  </data>
+  <data name="AmdVsyncAppOn" xml:space="preserve">
+    <value>увімкнено, якщо гра не попросить іншого</value>
+  </data>
+  <data name="AmdOptimized" xml:space="preserve">
+    <value>вибирає драйвер AMD</value>
+  </data>
+  <data name="AmdAppSettings" xml:space="preserve">
+    <value>вирішує гра</value>
+  </data>
+  <data name="AmdLimit" xml:space="preserve">
+    <value>не більше {0}x</value>
+  </data>
+  <data name="AmdAlwaysOn" xml:space="preserve">
+    <value>завжди ввімкнено</value>
+  </data>
+  <data name="AmdSoftwareTitle" xml:space="preserve">
+    <value>Програми AMD у фоновому режимі</value>
+  </data>
+  <data name="AmdSoftwareDescription" xml:space="preserve">
+    <value>Драйвер AMD також встановлює служби та заплановані завдання. Їх можна вимикати й знову вмикати на сторінці «Автозапуск». Залиште "AMD External Events Utility" увімкненою, якщо користуєтеся FreeSync. Щоб видалити цілі частини AMD Software, є Radeon Software Slimmer у «Зовнішніх інструментах».</value>
+  </data>
+  <data name="AmdOpenStartup" xml:space="preserve">
+    <value>Показати записи AMD на сторінці «Автозапуск»</value>
+  </data>
+  <data name="AmdOpenSlimmer" xml:space="preserve">
+    <value>Radeon Software Slimmer у «Зовнішніх інструментах»</value>
+  </data>
+  <data name="RuleAmdStreamingAudio" xml:space="preserve"><value>Віртуальний аудіопристрій AMD Software для AMD Noise Suppression і трансляцій.</value></data>
+  <data name="RuleAmdStreamingAudioBreaks" xml:space="preserve"><value>AMD Noise Suppression і звук AMD Link або записів, що проходять через цей пристрій.</value></data>
+  <data name="UnusedAmdStreamingAudio" xml:space="preserve"><value>Віртуальний аудіопристрій AMD Software, не є пристроєм відтворення чи запису за замовчуванням. Залиште його, якщо користуєтеся AMD Noise Suppression.</value></data>
+  <data name="AmdQuietTitle" xml:space="preserve"><value>Доповнення AMD Software</value></data>
+  <data name="AmdQuietDescription" xml:space="preserve"><value>Вимикає оверлей, вбудований браузер, меню в області сповіщень, рекламу, сповіщення, навчальні підказки, анімацію, гарячі клавіші та виявлення проблем Adrenalin, робить оновлення ручними та приховує пропозицію AMD Privacy View до наступної перевірки оновлень.</value></data>
+  <data name="AmdQuietApply" xml:space="preserve"><value>Вимкнути все</value></data>
+  <data name="AmdQuietConfirm" xml:space="preserve"><value>Вимкнути всі ці доповнення AMD Software й автоматичні оновлення? Спершу AMD Software буде закрито.</value></data>
+  <data name="AmdQuietRestoreConfirm" xml:space="preserve"><value>Повернути налаштування, що були до змін TweakHub? Спершу AMD Software буде закрито.</value></data>
+  <data name="AmdQuietDone" xml:space="preserve"><value>Готово. Відкривайте AMD Software, коли потрібно: Super Resolution і Fluid Motion Frames працюють лише коли він запущений.</value></data>
+  <data name="AmdQuietRestored" xml:space="preserve"><value>Попередні налаштування повернено.</value></data>
+  <data name="NvidiaPresetDefault" xml:space="preserve"><value>типовий від NVIDIA</value></data>
+  <data name="NvidiaAppUsageDataName" xml:space="preserve"><value>Дані про використання для NVIDIA</value></data>
+  <data name="NvidiaAppUsageDataExplain" xml:space="preserve"><value>Конфігурація ПК та відомості про використання ігор і програм, які NVIDIA App надсилає в NVIDIA. Дані, потрібні для роботи програми, надсилаються й надалі.</value></data>
 </root>

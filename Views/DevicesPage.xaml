@@ -61,6 +61,7 @@
                 </TabControl>
             </TabItem>
             <TabItem x:Name="NvidiaTab" Header="NVIDIA" Visibility="Collapsed"/>
+            <TabItem x:Name="AmdTab" Header="AMD" Visibility="Collapsed"/>
             <TabItem x:Name="ChecksTab" Header="{loc:Loc Devices:TabChecks}"/>
         </TabControl>
     </Grid>

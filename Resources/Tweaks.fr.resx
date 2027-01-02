@@ -409,7 +409,7 @@ Emplacement de la sauvegarde : {1}</value>
     <value>Appliquer tous les réglages recommandés</value>
   </data>
   <data name="ApplyAllRecommendedMessage" xml:space="preserve">
-    <value>Applique l’ensemble performances et confidentialité maximale ainsi que le mode Sécurité de Windows Update. Il comprend des stratégies de confidentialité à fort impact pouvant désactiver des fonctions de Windows ou des intégrations de périphériques. SysMain, Prefetch et les optimisations plein écran restent inchangés, car les désactiver peut réduire les performances ; le préréglage réseau à faible latence reste à votre choix.
+    <value>Applique les réglages dont la source a été vérifiée et dont le coût est nul ou faible, ainsi que le mode Sécurité de Windows Update. Certaines stratégies de confidentialité désactivent des fonctions de Windows comme Copilot et Recall. Tous les autres réglages restent votre choix.
 
 Une sauvegarde sera créée automatiquement avant d’appliquer les changements.</value>
   </data>
@@ -838,10 +838,10 @@ Sur Famille, vous pouvez toujours suspendre les mises à jour jusqu’à 5 semai
     <value>connectée</value>
   </data>
   <data name="RevertedTweaksTitle" xml:space="preserve">
-    <value>Réglages annulés par Windows</value>
+    <value>Réglages qui ne sont plus actifs</value>
   </data>
   <data name="RevertedTweaksMessage" xml:space="preserve">
-    <value>TweakHub a appliqué ces réglages, mais ils sont revenus aux valeurs précédentes, généralement après une mise à jour de Windows : {0}. La réapplication conserve votre sauvegarde d’origine, donc Restaurer rend toujours les valeurs d’origine.</value>
+    <value>TweakHub a appliqué ces réglages, mais leurs paramètres ont changé depuis, en tout ou en partie : {0}. Les réappliquer conserve la sauvegarde d’origine : Restaurer rétablit toujours les valeurs d’origine.</value>
   </data>
   <data name="RevertedTweaksReapply" xml:space="preserve">
     <value>Réappliquer</value>
@@ -965,7 +965,7 @@ Sur Famille, vous pouvez toujours suspendre les mises à jour jusqu’à 5 semai
   <data name="DetailHibernation" xml:space="preserve"><value>Un ordinateur portable ne peut plus enregistrer la session sur disque avant d’épuiser la batterie. Gardez la veille prolongée si vous comptez dessus pour reprendre votre travail.</value></data>
   <data name="DetailRestartWindows" xml:space="preserve"><value>Redémarrez Windows pour terminer la vérification.</value></data>
   <data name="DetailNoRestart" xml:space="preserve"><value>Aucun redémarrage requis.</value></data>
-  <data name="DetailMicrosoftDocumentation" xml:space="preserve"><value>Documentation Microsoft</value></data>
+  <data name="DetailDocumentation" xml:space="preserve"><value>Voir la documentation</value></data>
   <data name="TweakOperationBusy" xml:space="preserve"><value>Une autre opération est en cours. Attendez qu’elle se termine, puis réessayez.</value></data>
   <data name="TweakVerificationFailed" xml:space="preserve"><value>TweakHub n’a pas pu vérifier l’état demandé. Actualisez et vérifiez l’état actuel avant de réessayer.</value></data>
   <data name="RegistryChangedBeforeApply" xml:space="preserve"><value>La valeur du Registre a changé pendant la préparation. Actualisez l’aperçu avant de réessayer.</value></data>
@@ -977,4 +977,16 @@ Sur Famille, vous pouvez toujours suspendre les mises à jour jusqu’à 5 semai
   <data name="ManualUpdatesName" xml:space="preserve"><value>Mises à jour Windows manuelles</value></data>
   <data name="ManualUpdatesDescription" xml:space="preserve"><value>Windows vous signale les mises à jour disponibles et attend que vous appuyiez sur le bouton avant de les télécharger et de les installer, sans redémarrer de lui-même tant que vous êtes connecté. Installez-les vous-même : une mise à jour en attente est un risque de sécurité. Windows Famille peut ignorer ce réglage.</value></data>
   <data name="ManualUpdatesDisabledMode" xml:space="preserve"><value>Windows Update est en mode Désactivé : cet interrupteur ne peut donc pas agir. Appliquez d'abord un autre mode en haut de cette page. Rien n'a été modifié.</value></data>
+  <data name="EvidenceMeasured" xml:space="preserve"><value>Mesuré</value></data>
+  <data name="EvidenceMeasuredHint" xml:space="preserve"><value>Le projet TweakHub a mesuré lui-même cet effet.</value></data>
+  <data name="EvidenceDocumented" xml:space="preserve"><value>Documenté</value></data>
+  <data name="EvidenceDocumentedHint" xml:space="preserve"><value>Une source que nous avons vérifiée, liée dans les détails, décrit ce paramètre et son effet. Elle ne promet pas un PC plus rapide.</value></data>
+  <data name="EvidenceAnecdotal" xml:space="preserve"><value>Anecdotique</value></data>
+  <data name="EvidenceAnecdotalHint" xml:space="preserve"><value>Aucune source fiable ne confirme l’effet, seulement des témoignages d’utilisateurs. Ne fait jamais partie de l’ensemble recommandé.</value></data>
+  <data name="CostFree" xml:space="preserve"><value>Sans coût</value></data>
+  <data name="CostFreeHint" xml:space="preserve"><value>Vous ne renoncez à rien de perceptible en temps normal.</value></data>
+  <data name="CostSmall" xml:space="preserve"><value>Coût faible</value></data>
+  <data name="CostSmallHint" xml:space="preserve"><value>Vous renoncez à une fonction mineure ou à quelques ressources.</value></data>
+  <data name="CostHigh" xml:space="preserve"><value>Coût élevé</value></data>
+  <data name="CostHighHint" xml:space="preserve"><value>Vous renoncez à une fonction ou à une protection importante, ou consommez nettement plus d’énergie. Ne fait jamais partie de l’ensemble recommandé.</value></data>
 </root>

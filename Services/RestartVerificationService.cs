@@ -116,7 +116,7 @@ public sealed class RestartVerificationService
         var due = _state.Pending.Where(operation => !SameBoot(operation.BootTimeUtc, currentBoot)).ToList();
         if (due.Count == 0) return _state.Results;
 
-        var tweaks = TweakService.Instance.TweakCategories.SelectMany(category => category.Tweaks)
+        var tweaks = TweakService.Instance.ManagedTweaks
             .ToDictionary(tweak => tweak.Id, StringComparer.OrdinalIgnoreCase);
         var newResults = new List<RestartVerificationResult>();
         foreach (var operation in due)
@@ -184,7 +184,7 @@ public sealed class RestartVerificationService
             return applied.Success;
         }
 
-        var tweak = TweakService.Instance.TweakCategories.SelectMany(category => category.Tweaks)
+        var tweak = TweakService.Instance.ManagedTweaks
             .FirstOrDefault(item => item.Id.Equals(result.TargetId, StringComparison.OrdinalIgnoreCase));
         var success = tweak != null && await TweakService.Instance.ApplyTweakAsync(tweak, result.TargetEnabled);
         if (success) RemoveResult(result.OperationId);
@@ -201,7 +201,7 @@ public sealed class RestartVerificationService
             return restored.Success;
         }
 
-        var tweak = TweakService.Instance.TweakCategories.SelectMany(category => category.Tweaks)
+        var tweak = TweakService.Instance.ManagedTweaks
             .FirstOrDefault(item => item.Id.Equals(result.TargetId, StringComparison.OrdinalIgnoreCase));
         var success = tweak != null && TweakService.HasBackup(tweak)
             && await TweakService.Instance.ApplyTweakAsync(tweak, false);
@@ -212,7 +212,7 @@ public sealed class RestartVerificationService
     public bool CanRestore(RestartVerificationResult result)
     {
         if (result.Kind == RestartOperationKind.WindowsUpdate) return WindowsUpdatePresetService.Instance.HasCompleteBackup;
-        var tweak = TweakService.Instance.TweakCategories.SelectMany(category => category.Tweaks)
+        var tweak = TweakService.Instance.ManagedTweaks
             .FirstOrDefault(item => item.Id.Equals(result.TargetId, StringComparison.OrdinalIgnoreCase));
         return tweak != null && TweakService.HasBackup(tweak);
     }

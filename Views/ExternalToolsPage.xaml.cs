@@ -69,6 +69,9 @@ namespace TweakHub.Views
             public string DeleteAutomationName => L.Format("Tools:DeleteToolNamed", Tool.Name);
             public string UninstallAutomationName => L.Format("Tools:UninstallNamed", Tool.Name);
 
+            /// <summary>Why First setup suggests it on this PC; null when it does not.</summary>
+            public string? Reason { get; set; }
+
             public bool? IsInstalled => _isInstalled;
 
             internal void UpdateInventory(bool? wingetInstalled, InstalledTool? local)
@@ -100,9 +103,20 @@ namespace TweakHub.Views
             }
         }
 
+        internal const string GamingPreset = "Tools:PresetGaming";
+        /// <summary>The first presets of the list, offered as buttons in First setup.</summary>
+        internal const int SetupPresetCount = 3;
+
         // Winget ids per preset, checked against the catalogue by a test.
+        private static readonly string[] EssentialApps =
+            ["TheDocumentFoundation.LibreOffice", "SumatraPDF.SumatraPDF", "Notepad++.Notepad++", "M2Team.NanaZip", "VideoLAN.VLC",
+             "DuongDieuPhap.ImageGlass", "voidtools.Everything", "Microsoft.PowerToys"];
+
         internal static readonly (string NameKey, string[] WingetIds)[] Presets =
         [
+            ("Tools:PresetEssential", ["Mozilla.Firefox", .. EssentialApps]),
+            ("Tools:PresetPrivacy", ["Brave.Brave", .. EssentialApps, "KeePassXCTeam.KeePassXC", "BleachBit.BleachBit", "LocalSend.LocalSend", "OpenWhisperSystems.Signal"]),
+            (GamingPreset, ["Mozilla.Firefox", .. EssentialApps, "Valve.Steam", "Discord.Discord", "Guru3D.RTSS", "Guru3D.Afterburner", "REALiX.HWiNFO"]),
             ("Tools:PresetDiagnostics", ["CPUID.CPU-Z", "CPUID.HWMonitor", "TechPowerUp.GPU-Z", "Microsoft.Sysinternals.ProcessExplorer", "Microsoft.Sysinternals.Autoruns"]),
             ("Tools:PresetLatency", ["Resplendence.LatencyMon", "Microsoft.Sysinternals.RAMMap", "Microsoft.Sysinternals.ProcessMonitor", "Intel.PresentMon", "BitSum.ParkControl"]),
             ("Tools:PresetGpu", ["Guru3D.Afterburner", "Guru3D.RTSS", "TechPowerUp.GPU-Z", "Wagnardsoft.DisplayDriverUninstaller"]),
@@ -116,11 +130,15 @@ namespace TweakHub.Views
             IReadOnlyList<ToolItem> Tools)
         {
             public bool IsExpanded { get; set; } = true;
+            /// <summary>The first group, with the preset buttons above its tools.</summary>
+            public bool IsSetup { get; init; }
         }
 
         private readonly ShortcutService _shortcutService;
         private readonly ToolDownloadService _downloadService;
         private readonly IProgress<ToolProgress> _progress;
+        private SetupHardware? _hardware;
+        private bool _gaming;
         private string _searchQuery = string.Empty;
         private bool _favoritesOnly;
         private bool _expanded = true;
@@ -165,6 +183,7 @@ namespace TweakHub.Views
                 await Dispatcher.Yield(DispatcherPriority.Background);
                 if (!IsLoaded) return;
                 _shortcutService.LoadExternalTools();
+                if (_onlyCategory is null) _hardware = await Task.Run(() => SetupHardware.Current);
                 LoadExternalTools();
                 _ = RefreshInstalledAsync();
             }
@@ -195,6 +214,7 @@ namespace TweakHub.Views
         private IReadOnlyList<ToolGroup> CreateToolGroups()
         {
             var groups = new List<ToolGroup>();
+            foreach (var item in _items.Values) item.Reason = null;
             var tools = FilterTools(_shortcutService.ExternalTools, _searchQuery, _favoritesOnly, _onlyCategory).ToList();
             if (InstalledOnlyCheckBox.IsChecked == true)
                 tools.RemoveAll(tool => IsInstalled(tool) != true && LocalInstallation(tool) is null);
@@ -202,6 +222,21 @@ namespace TweakHub.Views
                 .Where(tool => tool.IsFavorite)
                 .OrderBy(tool => tool.Name)
                 .ToList();
+
+            if (_hardware is not null && !_favoritesOnly && InstalledOnlyCheckBox.IsChecked != true && string.IsNullOrWhiteSpace(_searchQuery))
+            {
+                groups.Add(new(L.Get("Tools:SetupTitle"), "\uE8F1", string.Empty,
+                    SetupHardware.Recommend(_hardware, _gaming)
+                        .Select(item => (item.ReasonKey, Tool: _shortcutService.ExternalTools.FirstOrDefault(tool => !tool.IsCustom && tool.Name == item.Tool)))
+                        .Where(item => item.Tool is not null)
+                        .Select(item =>
+                        {
+                            var row = CreateToolItem(item.Tool!);
+                            row.Reason = L.Get(item.ReasonKey);
+                            return row;
+                        })
+                        .ToList()) { IsSetup = true });
+            }
 
             if (!_favoritesOnly && favorites.Count > 0)
             {
@@ -297,15 +332,36 @@ namespace TweakHub.Views
             foreach (var (nameKey, ids) in Presets)
             {
                 var entry = new MenuItem { Header = L.Get(nameKey) };
-                entry.Click += (_, _) =>
-                {
-                    ClearSelection_Click(this, e);
-                    foreach (var tool in _shortcutService.ExternalTools.Where(tool => ids.Contains(tool.WingetId, StringComparer.OrdinalIgnoreCase)))
-                        CreateToolItem(tool).IsSelected = true;
-                };
+                entry.Click += async (_, _) => await SelectPresetAsync(nameKey, ids);
                 menu.Items.Add(entry);
             }
             menu.IsOpen = true;
+        }
+
+        private async void SetupPreset_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is not Button { Tag: string index } button) return;
+            var (nameKey, ids) = Presets[int.Parse(index)];
+            button.IsEnabled = false;
+            try { await SelectPresetAsync(nameKey, ids); }
+            finally { button.IsEnabled = true; }
+        }
+
+        private async Task SelectPresetAsync(string nameKey, string[] ids)
+        {
+            // Nothing can be selected before WinGet says what is installed.
+            if (_installedIds is null) await RefreshInstalledAsync();
+            if (_installedIds is null)
+            {
+                await AppDialog.ShowErrorAsync(Window.GetWindow(this), L.Get(nameKey), L.Get("Devices:DriverInventoryUnavailable"));
+                return;
+            }
+            ClearSelection_Click(this, new RoutedEventArgs());
+            foreach (var tool in _shortcutService.ExternalTools.Where(tool => ids.Contains(tool.WingetId, StringComparer.OrdinalIgnoreCase)))
+                CreateToolItem(tool).IsSelected = true;
+            if (_gaming == (nameKey == GamingPreset)) return;
+            _gaming = !_gaming; // the gaming preset adds suggestions for this PC
+            LoadExternalTools();
         }
 
         private async void InstallSelected_Click(object sender, RoutedEventArgs e) => await ModifySelectedAsync(false);
@@ -660,6 +716,9 @@ namespace TweakHub.Views
 
         private async Task DownloadGitHubInstallerAsync(ExternalTool tool, GitHubToolDownloadService.ReleaseSource source, Window? owner)
         {
+            if (source.Install && !await AppDialog.ConfirmAsync(owner, tool.Name, L.Get("Tools:WinRustInstallDetails"),
+                    L.Get("Tools:ManagedConfirmInstall"), L.Get("Tools:Cancel")))
+                return;
             _progress.Report(new ToolProgress(tool.Name, 0, L.Get("Tools:ExternalToolsPageDownloading")));
             string path;
             try
@@ -679,6 +738,16 @@ namespace TweakHub.Views
 
             var message = L.Format("Tools:InstallerSaved", Path.GetFileName(path));
             _progress.Report(new ToolProgress(tool.Name, 100, message, IsCompleted: true, Success: true));
+            if (source.Install)
+            {
+                // The verified installer picks its own components; SmartScreen still checks it (unsigned download).
+                try
+                {
+                    Process.Start(new ProcessStartInfo(path) { UseShellExecute = true, Verb = "runas" })?.Dispose();
+                    return;
+                }
+                catch (Win32Exception ex) { await AppDialog.ShowErrorAsync(owner, tool.Name, $"{ex.Message}\n{path}"); }
+            }
             var explorer = new ProcessStartInfo(SystemTools.Explorer) { UseShellExecute = false };
             explorer.ArgumentList.Add(Path.GetDirectoryName(path)!);
             try { Process.Start(explorer)?.Dispose(); }

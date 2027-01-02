@@ -409,7 +409,7 @@ TweakHub משחזר את הערך המקורי שנשמר.</value>
     <value>החלת כל הכוונונים המומלצים</value>
   </data>
   <data name="ApplyAllRecommendedMessage" xml:space="preserve">
-    <value>פעולה זו מחילה את ערכת הביצועים והפרטיות המרבית וכן את מצב האבטחה של Windows Update. היא כוללת מדיניות פרטיות בעלת השפעה רבה שעלולה להשבית תכונות של Windows או שילוב עם התקנים. SysMain, ‏Prefetch ומיטובי מסך מלא נשארים ללא שינוי כי השבתתם עלולה לפגוע בביצועים; ההגדרה הקבועה לרשת בשיהוי נמוך נתונה להחלטתכם.
+    <value>פעולה זו מחילה את ההתאמות שיש להן מקור שנבדק ומחיר נמוך או אפסי, וכן את מצב האבטחה של Windows Update. חלק ממדיניות הפרטיות מכבה תכונות של Windows כגון Copilot ו-Recall. כל שאר ההתאמות נתונות לבחירתך.
 
 גיבוי ייווצר אוטומטית לפני החלת השינויים.</value>
   </data>
@@ -838,10 +838,10 @@ TweakHub משחזר את הערך המקורי שנשמר.</value>
     <value>מחובר</value>
   </data>
   <data name="RevertedTweaksTitle" xml:space="preserve">
-    <value>כוונונים ש-Windows ביטל</value>
+    <value>התאמות שאינן בתוקף עוד</value>
   </data>
   <data name="RevertedTweaksMessage" xml:space="preserve">
-    <value>TweakHub החיל כוונונים אלה, אך ההגדרות שלהם חזרו לערכים הקודמים, בדרך כלל לאחר עדכון Windows: {0}. החלה מחדש שומרת על הגיבוי המקורי, כך ש"שחזור" עדיין מחזיר את הערכים המקוריים.</value>
+    <value>TweakHub החיל את ההתאמות האלה, אבל ההגדרות שלהן השתנו מאז, כולן או חלקן: {0}. החלה מחדש שומרת את הגיבוי המקורי, כך שהשחזור עדיין מחזיר את הערכים המקוריים.</value>
   </data>
   <data name="RevertedTweaksReapply" xml:space="preserve">
     <value>החלה מחדש</value>
@@ -965,7 +965,7 @@ TweakHub משחזר את הערך המקורי שנשמר.</value>
   <data name="DetailHibernation" xml:space="preserve"><value>מחשב נייד כבר לא יוכל לשמור את ההפעלה לדיסק לפני שהסוללה מתרוקנת. השאירו את מצב השינה העמוקה זמין אם אתם מסתמכים עליו להמשך העבודה.</value></data>
   <data name="DetailRestartWindows" xml:space="preserve"><value>הפעילו מחדש את Windows כדי להשלים את האימות.</value></data>
   <data name="DetailNoRestart" xml:space="preserve"><value>לא נדרשת הפעלה מחדש.</value></data>
-  <data name="DetailMicrosoftDocumentation" xml:space="preserve"><value>תיעוד Microsoft</value></data>
+  <data name="DetailDocumentation" xml:space="preserve"><value>תיעוד</value></data>
   <data name="TweakOperationBusy" xml:space="preserve"><value>פעולה אחרת מתבצעת. המתינו לסיומה ונסו שוב.</value></data>
   <data name="TweakVerificationFailed" xml:space="preserve"><value>TweakHub לא הצליח לאמת את המצב המבוקש. רעננו ובדקו את המצב הנוכחי לפני ניסיון חוזר.</value></data>
   <data name="RegistryChangedBeforeApply" xml:space="preserve"><value>ערך הרישום השתנה במהלך ההכנה. רעננו את התצוגה המקדימה לפני ניסיון חוזר.</value></data>
@@ -977,4 +977,16 @@ TweakHub משחזר את הערך המקורי שנשמר.</value>
   <data name="ManualUpdatesName" xml:space="preserve"><value>עדכוני Windows ידניים</value></data>
   <data name="ManualUpdatesDescription" xml:space="preserve"><value>Windows מודיע כשיש עדכונים וממתין ללחיצה שלך על הכפתור לפני ההורדה וההתקנה, ואינו מפעיל את המחשב מחדש מעצמו כל עוד אתם מחוברים. התקינו אותם בעצמכם: עדכון שממתין הוא סיכון אבטחה. ייתכן ש-Windows Home יתעלם מהגדרה זו.</value></data>
   <data name="ManualUpdatesDisabledMode" xml:space="preserve"><value>Windows Update נמצא במצב מושבת, ולכן המתג הזה לא יכול לפעול. החילו תחילה מצב אחר בראש הדף. שום דבר לא השתנה.</value></data>
+  <data name="EvidenceMeasured" xml:space="preserve"><value>נמדד</value></data>
+  <data name="EvidenceMeasuredHint" xml:space="preserve"><value>פרויקט TweakHub מדד את ההשפעה הזו בעצמו.</value></data>
+  <data name="EvidenceDocumented" xml:space="preserve"><value>מתועד</value></data>
+  <data name="EvidenceDocumentedHint" xml:space="preserve"><value>מקור שבדקנו, המקושר בפרטים, מתאר את ההגדרה הזו ואת פעולתה. הוא אינו מבטיח מחשב מהיר יותר.</value></data>
+  <data name="EvidenceAnecdotal" xml:space="preserve"><value>לא מאומת</value></data>
+  <data name="EvidenceAnecdotalHint" xml:space="preserve"><value>אין מקור אמין שמאשר את ההשפעה, רק דיווחי משתמשים. לעולם אינו חלק מהערכה המומלצת.</value></data>
+  <data name="CostFree" xml:space="preserve"><value>ללא מחיר</value></data>
+  <data name="CostFreeHint" xml:space="preserve"><value>אינך מוותר על דבר שבדרך כלל מבחינים בו.</value></data>
+  <data name="CostSmall" xml:space="preserve"><value>מחיר נמוך</value></data>
+  <data name="CostSmallHint" xml:space="preserve"><value>ויתור על תכונה משנית או על מעט משאבים.</value></data>
+  <data name="CostHigh" xml:space="preserve"><value>מחיר גבוה</value></data>
+  <data name="CostHighHint" xml:space="preserve"><value>ויתור על תכונה או הגנה חשובה, או צריכת חשמל גבוהה באופן ניכר. לעולם אינו חלק מהערכה המומלצת.</value></data>
 </root>

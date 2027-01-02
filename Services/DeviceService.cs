@@ -91,6 +91,7 @@ public sealed class DeviceService
         new("SystemSpeaker", DeviceAdvice.Common, new(@"(?i)^ACPI\\PNP0800\\|System speaker")),
         new("WanMiniport", DeviceAdvice.Situational, new(@"(?i)^SWD\\MSRRAS\\|WAN Miniport")),
         new("RdpBus", DeviceAdvice.Situational, new(@"(?i)^ROOT\\RDPBUS\\|Remote Desktop Device Redirector")),
+        new("AmdStreamingAudio", DeviceAdvice.Situational, new(@"(?i)^ROOT\\AMDSAFD|AMD Streaming Audio")),
         new("VirtualDrive", DeviceAdvice.Situational, new(@"(?i)^ROOT\\VDRVROOT\\|Virtual Drive Enumerator")),
         new("NdisVirtual", DeviceAdvice.Situational, new(@"(?i)^ROOT\\NDISVIRTUALBUS\\|NDIS Virtual Network Adapter Enumerator")),
         new("UmBus", DeviceAdvice.Situational, new(@"(?i)^ROOT\\UMBUS\\|UMBus Root Bus Enumerator")),
@@ -290,6 +291,9 @@ public sealed class DeviceService
         var spare = devices.Where(device => device.Id.StartsWith(@"HDAUDIO\", StringComparison.OrdinalIgnoreCase) && device.Present
                 && !device.IsDisabled && !used.Contains(device.Id))
             .Select(device => (device.Id, Gpu: byId.GetValueOrDefault(device.Parent) is { } controller && OnGpu(devices, controller))).ToList();
+        // AMD Software's virtual audio device (noise suppression) counts like the card's own audio when nothing plays through it.
+        spare.AddRange(devices.Where(device => device.Present && !device.IsDisabled && !used.Contains(device.Id)
+            && MatchRule(device.Id, device.Name)?.Id == "AmdStreamingAudio").Select(device => (device.Id, Gpu: true)));
         return context with
         {
             SpareGpuAudio = spare.Where(item => item.Gpu).Select(item => item.Id).ToHashSet(StringComparer.OrdinalIgnoreCase),
@@ -378,7 +382,8 @@ public sealed class DeviceService
         // Two live connections: Windows may route games over the worse one.
         if (context.Nics.Any(nic => nic.Connected && nic.Id.Equals(device.Id, StringComparison.OrdinalIgnoreCase))
             && context.BestNic is { } best && !best.Id.Equals(device.Id, StringComparison.OrdinalIgnoreCase)) return "Devices:UnusedNicSlower";
-        if (context.SpareGpuAudio.Contains(device.Id)) return "Devices:UnusedGpuAudio";
+        if (context.SpareGpuAudio.Contains(device.Id))
+            return device.Rule?.Id == "AmdStreamingAudio" ? "Devices:UnusedAmdStreamingAudio" : "Devices:UnusedGpuAudio";
         if (context.SpareOnboardAudio.Contains(device.Id)) return "Devices:UnusedOnboardAudio";
         return null;
     }
@@ -395,7 +400,8 @@ public sealed class DeviceService
     /// <summary>Ticked in the list unless it may still be needed: a card without a link today, another account's VPN, a second connection, audio.</summary>
     public static bool TickedByDefault(string reason) =>
         reason is not ("Devices:UnusedNic" or "Devices:UnusedVpnOtherUser" or "Devices:UnusedVpnUnchecked"
-            or "Devices:UnusedNicSlower" or "Devices:UnusedGpuAudio" or "Devices:UnusedOnboardAudio");
+            or "Devices:UnusedNicSlower" or "Devices:UnusedGpuAudio" or "Devices:UnusedAmdStreamingAudio"
+            or "Devices:UnusedOnboardAudio");
 
     private const string TrackedDisableFunction = """
         function Disable-TrackedDevice($device) {

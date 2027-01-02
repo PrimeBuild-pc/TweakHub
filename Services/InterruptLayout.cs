@@ -51,7 +51,12 @@ internal static class InterruptLayoutPlanner
         var candidates = cores.Where(cpu => cpu.Core != coreZero).ToList();
         var classes = cpus.Select(cpu => cpu.EfficiencyClass).Distinct().ToList();
         var hybrid = classes.Count > 1;
-        if (hybrid) candidates = candidates.Where(cpu => cpu.EfficiencyClass == classes.Max()).ToList();
+        if (hybrid)
+        {
+            candidates = candidates.Where(cpu => cpu.EfficiencyClass == classes.Max()).ToList();
+            // A group of only compact or low-power cores is not a second CCD: choosing it would leave no core at all.
+            caches = caches.Where(cache => candidates.Any(cpu => (cache.Mask >> cpu.Index & 1) == 1)).ToList();
+        }
         var cacheChosen = false;
         if (caches.Count > 1)
         {
@@ -82,14 +87,16 @@ internal static class InterruptLayoutPlanner
 
     /// <summary>
     /// Rows of the layout. A USB controller that carries the default playback or recording device and no mouse or keyboard
-    /// gets the audio core, so the audio interface or DAC is not interrupted by input polling.
+    /// gets the audio core, so the audio interface or DAC is not interrupted by input polling. The one with the mouse comes
+    /// first: once it is known, the USB core is only for controllers with a mouse or keyboard and the others use the network core.
     /// </summary>
     public static IReadOnlyList<InterruptLayoutRow> Rows(InterruptLayout layout, IEnumerable<InterruptDevice> devices,
         IReadOnlyDictionary<string, UsbControllerUse>? usb = null)
     {
         var all = devices.ToList();
+        var mouseKnown = all.Any(device => device.Working && RoleOf(device) == InterruptRole.Usb && usb?.GetValueOrDefault(device.Id)?.Mouse == true);
         return all.Select(device => (Device: device, Role: RoleOf(device)))
-            .Where(item => item.Role is { } role && layout.CpuByRole.ContainsKey(role))
+            .Where(item => item.Role is { } role && layout.CpuByRole.ContainsKey(role) && item.Device.Policy != InterruptDevice.SpreadMessagesPolicy)
             .Select(item =>
             {
                 var role = item.Role!.Value;
@@ -99,7 +106,8 @@ internal static class InterruptLayoutPlanner
                     role = InterruptRole.Audio;
                     audioDevice = string.Join(", ", use.Audio);
                 }
-                var cpu = layout.CpuByRole[role];
+                var awayFromMouse = role == InterruptRole.Usb && mouseKnown && usb?.GetValueOrDefault(item.Device.Id) is not { HasInput: true };
+                var cpu = layout.CpuByRole[awayFromMouse ? InterruptRole.Network : role];
                 var mask = 1UL << cpu;
                 // The mask is computed only for devices in use: never a disabled one or a card without a link.
                 var skip = !item.Device.Working ? LayoutSkip.Disabled
@@ -181,6 +189,10 @@ internal static class InterruptLayoutPlanner
     /// exactly the mask. Before a restart Windows still reports the old targets (0 means no specific processor).
     /// </summary>
     public static bool IsActive(ulong mask, IReadOnlyList<ulong> allocated) => allocated.Count > 0 && allocated.All(target => target == mask);
+
+    /// <summary>True when a working USB controller has no mouse or keyboard, so a DAC could be moved to it.</summary>
+    public static bool HasUsbWithoutInput(IEnumerable<InterruptLayoutRow> rows, IReadOnlyDictionary<string, UsbControllerUse> usb) =>
+        rows.Any(row => row.Device.Class == "USB" && row.Skip is null && usb.GetValueOrDefault(row.Device.Id) is not { HasInput: true });
 
     /// <summary>True when some audio device will actually get the audio core.</summary>
     public static bool HasAudio(IEnumerable<InterruptLayoutRow> rows) => rows.Any(row => row.Role == InterruptRole.Audio && row.Skip is null);

@@ -34,6 +34,8 @@ namespace TweakHub.Services
                 ["print-spooler-repair"] = (true, 10, false),
                 ["onedrive-repair"] = (false, 15, false),
                 ["wsl-setup"] = (true, 45, true),
+                ["vmp-disable"] = (true, 20, false),
+                ["vmp-enable"] = (true, 20, false),
                 ["empty-standby-list"] = (true, 10, false),
                 ["battery-health"] = (true, 5, false),
                 ["remove-windows-ai"] = (true, 30, true),
@@ -74,6 +76,21 @@ $code = $LASTEXITCODE
 if ($code -notin 0, 259, 3010) { throw ""pnputil failed with exit code $code"" }
 if ($code -eq 3010) { 'VERIFIED:Drivers installed. Restart Windows to finish.' } else { ""VERIFIED:$($packages.Count) driver packages added to Windows."" }
 ";
+
+        private static string VirtualMachinePlatformScript(bool enable)
+        {
+            var (command, wanted, word) = enable ? ("Enable", "'Enabled', 'EnablePending'", "on") : ("Disable", "'Disabled', 'DisablePending'", "off");
+            var all = enable ? " -All" : "";
+            return $@"
+# Source: https://support.microsoft.com/en-us/topic/a255f612-2949-4373-a566-ff6f3f474613
+$ErrorActionPreference = 'Stop'
+$name = 'VirtualMachinePlatform'
+if ((Get-WindowsOptionalFeature -Online -FeatureName $name).State -in {wanted}) {{ Write-Output 'VERIFIED:Virtual Machine Platform is already {word}.'; return }}
+{command}-WindowsOptionalFeature -Online -FeatureName $name{all} -NoRestart | Out-Null
+if ((Get-WindowsOptionalFeature -Online -FeatureName $name).State -notin {wanted}) {{ throw 'Virtual Machine Platform could not be turned {word}.' }}
+Write-Output 'VERIFIED:Virtual Machine Platform is {word}. Restart Windows to finish.'
+";
+        }
 
         /// <summary>The PowerShell a built-in script runs.</summary>
         public static string Body(string id) => id switch
@@ -317,6 +334,8 @@ Start-Sleep -Seconds 8
 if (-not (Get-Process OneDrive -ErrorAction SilentlyContinue)) { throw 'OneDrive was reset but did not restart.' }
 Write-Output 'VERIFIED:OneDrive was reset and restarted. Sync connections will be rebuilt.'
 ",
+            "vmp-disable" => VirtualMachinePlatformScript(enable: false),
+            "vmp-enable" => VirtualMachinePlatformScript(enable: true),
             "wsl-setup" => @"
 # Source: https://learn.microsoft.com/windows/wsl/install
 $features = 'Microsoft-Windows-Subsystem-Linux', 'VirtualMachinePlatform'

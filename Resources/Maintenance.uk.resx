@@ -68,7 +68,7 @@
   <data name="LayoutNoteHybrid" xml:space="preserve"><value>Гібридний ЦП: використовуються лише P-ядра.</value></data>
   <data name="LayoutNoteCache" xml:space="preserve"><value>ЦП з кількома кешами L3 (CCD): пристрої йдуть на CCD без 3D V-Cache або, якщо кеші однакові, на CCD без ЦП 0.</value></data>
   <data name="LayoutNotePreferred" xml:space="preserve"><value>Windows ставить деякі ядра цього CPU вище за інші: розподіл за можливості лишає їх вільними. Це порядок вибору, а не доведений виграш.</value></data>
-  <data name="LayoutNoteShared" xml:space="preserve"><value>Цей ЦП має 6 ядер або менше: мережа та звук ділять одне ядро.</value></data>
+  <data name="LayoutNoteShared" xml:space="preserve"><value>Цей ЦП має мало придатних ядер: мережа та звук ділять одне ядро.</value></data>
   <data name="LayoutRss" xml:space="preserve"><value>RSS мережі не змінюється: зсув його початку змушує Windows міняти також черги та процесори, чого не можна точно відновити.</value></data>
   <data name="LayoutUnavailable" xml:space="preserve"><value>На цьому ПК неможливо запропонувати схему: кілька груп процесорів, замало ядер або топологію не зчитати.</value></data>
   <data name="LayoutNothingToDo" xml:space="preserve"><value>Усі пристрої вже мають рекомендовану прив’язку.</value></data>
@@ -84,6 +84,8 @@
   <data name="LayoutUsbAudio" xml:space="preserve"><value>звук: {0}</value></data>
   <data name="LayoutUsbNothing" xml:space="preserve"><value>немає миші, клавіатури, камери чи типового аудіопристрою</value></data>
   <data name="LayoutUsbAudioShared" xml:space="preserve"><value>{0} ділить USB-контролер із мишею чи клавіатурою, тому лишається на ядрі USB. Щоб дати власне ядро, підключіть його до порту контролера без миші й клавіатури (див. список вище), а потім відкрийте цю схему знову.</value></data>
+  <data name="LayoutUsbAudioSharedOnly" xml:space="preserve"><value>{0} використовує спільний USB-контролер із мишею або клавіатурою, тому залишається на ядрі USB. На цьому ПК немає іншого справного USB-контролера, до якого можна під’єднати цей пристрій.</value></data>
+  <data name="LayoutUsbMouseFirst" xml:space="preserve"><value>Ядро USB відведено контролерам із мишею або клавіатурою. Інші USB-контролери використовують ядро мережі й не переривають роботу миші.</value></data>
   <data name="LayoutFrontJack" xml:space="preserve"><value>{0} підключено до роз’єму на передній панелі корпусу: цей кабель іде всередині корпусу й часто ловить шум. Для ігор користуйтеся роз’ємом на задній панелі материнської плати.</value></data>
   <data name="LayoutLoadTitle" xml:space="preserve"><value>Навантаження виміряно зараз за 2 секунди (під час гри воно інше):</value></data>
   <data name="LayoutLoadCpu" xml:space="preserve"><value>ЦП {0}: зайнятий на {1:0}%, {2:0.0}% переривань і DPC, переривань за секунду: {3:0}</value></data>
@@ -94,9 +96,9 @@
   <data name="LayoutStoragePinned" xml:space="preserve"><value>{0} прив’язано лише до {1}: контролери накопичувачів із кількома чергами швидші за типового розподілу Windows. Скиньте прив’язку кнопкою відновлення чи в редакторі.</value></data>
   <data name="LayoutActive" xml:space="preserve"><value>Активно зараз: {0}</value></data>
   <data name="LayoutPendingRestart" xml:space="preserve"><value>Задано, але Windows використовує старі ядра до перезавантаження: {0}</value></data>
-  <data name="LayoutResetTitle" xml:space="preserve"><value>Схему переривань скинуто</value></data>
-  <data name="LayoutResetMessage" xml:space="preserve"><value>Рекомендована прив’язка переривань зникла на цих пристроях, зазвичай після оновлення драйвера:
+  <data name="LayoutResetTitle" xml:space="preserve"><value>Налаштування переривань більше не діють</value></data>
+  <data name="LayoutResetMessage" xml:space="preserve"><value>TweakHub застосував ці налаштування переривань, але відтоді вони змінилися:
 {0}
 
-Відкрийте «Пристрої» → «Прив’язка» й застосуйте рекомендовану схему знову.</value></data>
+Під час повторного застосування початкова резервна копія зберігається, тож «Відновити» й надалі поверне початкові значення. Потрібен перезапуск.</value></data>
 </root>

@@ -37,6 +37,9 @@
   <data name="NvidiaNow" xml:space="preserve"><value>現在: {0}</value></data>
   <data name="NvidiaSuggested" xml:space="preserve"><value>推奨: {0}</value></data>
   <data name="NvidiaAlreadySet" xml:space="preserve"><value>すでに推奨値に設定されています。</value></data>
+  <data name="NvidiaFindProfiles" xml:space="preserve"><value>NVIDIA のプロファイル（.nip）をお探しですか？</value></data>
+  <data name="NvidiaJoinDiscord" xml:space="preserve"><value>未参加ですか？参加する</value></data>
+  <data name="NvidiaOpenInspector" xml:space="preserve"><value>外部ツールの NVIDIA Profile Inspector</value></data>
   <data name="NvidiaDriverDefault" xml:space="preserve"><value>{0} (ドライバーの既定)</value></data>
   <data name="NvidiaDriverDecides" xml:space="preserve"><value>ドライバーが決定</value></data>
   <data name="NvidiaApplicationDecides" xml:space="preserve"><value>アプリケーションが決定</value></data>
@@ -51,11 +54,11 @@
   <data name="NvidiaShaderCacheName" xml:space="preserve"><value>シェーダー キャッシュ サイズ</value></data>
   <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>コンパイル済みのシェーダーをすべてドライバーが保持できるようにし、カクつきの原因になる再コンパイルをゲームで減らします。代償: ディスク使用量が増えます。</value></data>
   <data name="NvidiaPowerModeName" xml:space="preserve"><value>電源管理モード</value></data>
-  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>軽い負荷でクロックを下げず、プログラムが使用している間はグラフィックス カードを高クロックに保ちます。クロック低下でフレームレートが落ちる場合に役立ちます。代償: 消費電力、発熱、騒音が増えます。バッテリー使用時は避けてください。</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>ドライバー本来の値である「最適電力」では、ゲームが必要としないときにグラフィックス カードがクロックを下げます。「パフォーマンス最大化を優先」は高クロックを保ちます。クロック低下でフレームレートが落ちる場合に役立ちますが、消費電力、発熱、騒音が増えます。</value></data>
   <data name="NvidiaPreRenderedName" xml:space="preserve"><value>レンダリング前最大フレーム数</value></data>
   <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>プロセッサが先に準備するフレームを 1 つだけにし、グラフィックス カードが限界の場合の入力遅延を減らします。DirectX 12 と Vulkan のゲームは自身で決定します。代償: フレームレートが下がるか、不安定になることがあります。</value></data>
   <data name="NvidiaTextureQualityName" xml:space="preserve"><value>テクスチャ フィルタリング - クオリティ</value></data>
-  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>最も高速なテクスチャ フィルタリングを使います。効果は小さく、グラフィックス カードが限界の場合のみ意味があります。代償: 斜めから見たテクスチャがちらついたり、鮮明さが落ちたりすることがあります。</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>ドライバー標準の「クオリティ」はほとんどのゲームに適しています。「ハイパフォーマンス」は最速のフィルタリングを使いますが、効果は小さく、グラフィックカードが限界の場合にしか意味がありません。斜めから見たテクスチャがちらついたり、ぼやけて見えたりすることがあります。</value></data>
   <data name="NvidiaPower0" xml:space="preserve"><value>適応</value></data>
   <data name="NvidiaPower1" xml:space="preserve"><value>パフォーマンス最大化を優先</value></data>
   <data name="NvidiaPower2" xml:space="preserve"><value>ドライバー制御</value></data>
@@ -553,6 +556,82 @@
   </data>
   <data name="CheckMpoExplain" xml:space="preserve">
     <value>OverlayTestMode は MPO を無効にします。GPU のちらつきが直る場合のみ維持してください。それ以外では MPO がウィンドウ表示のゲームのレイテンシーを下げます。</value>
+  </data>
+  <data name="DisplayPanelTitle" xml:space="preserve"><value>ディスプレイ</value></data>
+  <data name="DisplayPanelDescription" xml:space="preserve"><value>各画面のリフレッシュレートと、NVIDIA カードで表示している画面の色信号です。誤った選択をすると画面が真っ黒になることがあります。確認しなければ変更は自動的に元に戻ります。制限レンジは、それを必要とするテレビの場合にのみ選んでください。</value></data>
+  <data name="DisplayPanelScreen" xml:space="preserve"><value>画面 {0}: {1} × {2}</value></data>
+  <data name="DisplayPanelMain" xml:space="preserve"><value>メイン</value></data>
+  <data name="DisplayPanelRefresh" xml:space="preserve"><value>リフレッシュレート: {0} Hz。この解像度の最大値: {1} Hz。</value></data>
+  <data name="DisplayPanelSwitch" xml:space="preserve"><value>{0} Hz に切り替える</value></data>
+  <data name="DisplayPanelRestoreRefresh" xml:space="preserve"><value>{0} Hz に戻す</value></data>
+  <data name="DisplayPanelColorNow" xml:space="preserve"><value>出力カラー: {0}</value></data>
+  <data name="DisplayPanelColorChoice" xml:space="preserve"><value>出力カラー</value></data>
+  <data name="DisplayPanelApply" xml:space="preserve"><value>適用</value></data>
+  <data name="DisplayPanelRestoreColor" xml:space="preserve"><value>以前のカラーに戻す</value></data>
+  <data name="DisplayPanelFull" xml:space="preserve"><value>フルレンジ</value></data>
+  <data name="DisplayPanelLimited" xml:space="preserve"><value>制限レンジ</value></data>
+  <data name="DisplayPanelAutomatic" xml:space="preserve"><value>自動レンジ</value></data>
+  <data name="DisplayPanelKeepQuestion" xml:space="preserve"><value>この設定を維持しますか？{0} 秒後に以前の設定に戻ります。</value></data>
+  <data name="DisplayPanelKeep" xml:space="preserve"><value>維持</value></data>
+  <data name="DisplayPanelRevert" xml:space="preserve"><value>元に戻す</value></data>
+  <data name="DisplayPanelRefused" xml:space="preserve"><value>Windows またはドライバーがこのモードを拒否しました。何も変更されていません。</value></data>
+  <data name="DisplayPanelNotKept" xml:space="preserve"><value>ドライバーが新しいカラー設定を保持しませんでした。以前の設定に戻しました。</value></data>
+  <data name="TroubleshootingTitle" xml:space="preserve">
+    <value>トラブルシューティング</value>
+  </data>
+  <data name="TroubleshootingDescription" xml:space="preserve">
+    <value>これは最適化ではなく、問題が起きている人向けの修正です。該当する症状があるときだけオンにして再起動し、効果がなければオフにしてください。以前の値に戻ります。</value>
+  </data>
+  <data name="TroubleshootingMpoName" xml:space="preserve">
+    <value>Multiplane Overlay (MPO) を無効にする</value>
+  </data>
+  <data name="TroubleshootingMpoSymptom" xml:space="preserve">
+    <value>ブラウザー、動画、ゲームでのちらつき、黒い点滅、カクつきに。複数モニターでよく起こります。</value>
+  </data>
+  <data name="TroubleshootingMpoSideEffect" xml:space="preserve">
+    <value>副作用: ウィンドウ表示のゲームや動画で GPU の負荷と遅延が増えることがあります。</value>
+  </data>
+  <data name="TroubleshootingOverlaysName" xml:space="preserve">
+    <value>表示オーバーレイを無効にする</value>
+  </data>
+  <data name="TroubleshootingOverlaysSymptom" xml:space="preserve">
+    <value>MPO を無効にしても残るちらつきやカクつきに。主に Windows 11 24H2 以降です。</value>
+  </data>
+  <data name="TroubleshootingOverlaysSideEffect" xml:space="preserve">
+    <value>副作用: 一部の DirectX 12 ゲームで不具合が出ることがあり、MPO とオーバーレイのフレームレートの修正は意味がなくなります。Microsoft が文書化していない、コミュニティ発の値です。</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsName" xml:space="preserve">
+    <value>オーバーレイの最低フレームレートをなくす</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSymptom" xml:space="preserve">
+    <value>オーバーレイや動画の表示中に 60 FPS に制限される、または動作が悪くなるゲーム向けです。</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSideEffect" xml:space="preserve">
+    <value>副作用: 低速なコンテンツもオーバーレイを使い続けるため、ちらつきが再発することがあります。Microsoft はこの値を削除する可能性があるとしています。</value>
+  </data>
+  <data name="TroubleshootingTdrName" xml:space="preserve">
+    <value>グラフィックドライバーをリセットするまでの時間を延ばす</value>
+  </data>
+  <data name="TroubleshootingTdrSymptom" xml:space="preserve">
+    <value>「ディスプレイドライバーの応答停止」や、重いレンダリングや計算中にプログラムが終了する場合に。2 秒ではなく 10 秒待ちます。</value>
+  </data>
+  <data name="TroubleshootingTdrSideEffect" xml:space="preserve">
+    <value>副作用: GPU が実際に固まると、画面の停止が長くなります。Microsoft はこの値をドライバーのテスト用としています。不安定なハードウェアやオーバークロックは直りません。</value>
+  </data>
+  <data name="TroubleshootingHagsName" xml:space="preserve">
+    <value>ハードウェア アクセラレータによる GPU スケジューリングをオフにする</value>
+  </data>
+  <data name="TroubleshootingHagsSymptom" xml:space="preserve">
+    <value>GPU スケジューリングをオンにしてから起きたカクつき、クラッシュ、録画の問題に。</value>
+  </data>
+  <data name="TroubleshootingHagsSideEffect" xml:space="preserve">
+    <value>副作用: DLSS Frame Generation など、これを必要とする機能が使えなくなります。</value>
+  </data>
+  <data name="TroubleshootingHagsConflict" xml:space="preserve">
+    <value>GPU スケジューリングは TweakHub の別のスイッチですでに設定されています。先に「{0}」か GPU スケジューリングの修正のうち、オンの方をオフにしてください。</value>
+  </data>
+  <data name="CheckMpoSetByTweakHub" xml:space="preserve">
+    <value>TweakHub (NVIDIA のトラブルシューティング) で MPO を無効にしています。他のツールによる損傷ではなく、ご自身の選択です。元に戻すと以前の値が復元されます。</value>
   </data>
   <data name="CheckMemoryManagement" xml:space="preserve">
     <value>メモリ マネージャーの設定</value>
@@ -1194,4 +1273,218 @@ SHA-256: {3}
   <data name="EnableAllDone" xml:space="preserve">
     <value>再び有効にしたデバイス: {0}</value>
   </data>
+  <data name="NvidiaAppTitle" xml:space="preserve"><value>NVIDIA App の設定</value></data>
+  <data name="NvidiaAppDescription" xml:space="preserve"><value>NVIDIA App と同じスイッチです。保存場所は NVIDIA が公開していないため、今後のバージョンではここでの変更が無視される可能性があります。先に NVIDIA App を閉じてください。</value></data>
+  <data name="NvidiaAppDriverDownloadName" xml:space="preserve"><value>ドライバーの自動ダウンロード</value></data>
+  <data name="NvidiaAppDriverDownloadExplain" xml:space="preserve"><value>新しいドライバーを自動でダウンロードし、インストールの時期は自分で選べます。</value></data>
+  <data name="NvidiaAppGameOptimizationName" xml:space="preserve"><value>新しいゲームの自動最適化</value></data>
+  <data name="NvidiaAppGameOptimizationExplain" xml:space="preserve"><value>新しく追加されたゲームのグラフィック設定を NVIDIA の推奨値に変更します。</value></data>
+  <data name="NvidiaAppRestart" xml:space="preserve"><value>NVIDIA App に変更を反映するには Windows を再起動してください。</value></data>
+  <data name="NvidiaUseValue" xml:space="preserve"><value>使用: {0}</value></data>
+  <data name="NvidiaOn" xml:space="preserve"><value>オン</value></data>
+  <data name="NvidiaOff" xml:space="preserve"><value>オフ</value></data>
+  <data name="NvidiaPresetLatest" xml:space="preserve"><value>ドライバーが提供する最新版</value></data>
+  <data name="NvidiaPreset" xml:space="preserve"><value>プリセット {0}</value></data>
+  <data name="NvidiaAnisoOptimizationName" xml:space="preserve"><value>異方性サンプル最適化</value></data>
+  <data name="NvidiaAnisoOptimizationExplain" xml:space="preserve"><value>斜めから見たテクスチャのサンプル数をドライバーが減らします。効果は小さめです。代償: テクスチャがわずかにちらつくことがあります。</value></data>
+  <data name="NvidiaGameFiltersName" xml:space="preserve"><value>ゲームフィルターとフォトモード (Ansel)</value></data>
+  <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>フォトモードとゲームフィルターを支えるドライバー機能 NVIDIA Ansel をオフにします。代償: オフの間はどちらも使えません。</value></data>
+  <data name="NvidiaDlssPresetName" xml:space="preserve"><value>DLSS モデルプリセット</value></data>
+  <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>DLSS 対応ゲームがここで選んだモデルプリセットを使います。ゲームの DLSS バージョンにそのプリセットがない場合は効果がありません。NVIDIA によると、最新モデルは RTX 20 / 30 シリーズでは負荷が大きく、プリセット K が適することがあります。最新のプリセットは NVIDIA App の「推奨」と同じように動作します。品質とバランスでは K、パフォーマンスでは M、ウルトラパフォーマンスでは L です。アンチチート搭載ゲーム（Call of Duty のオンラインなど）では使わないのが無難です。BAN されたという報告がありますが、立証はされていません。</value></data>
+  <data name="NvidiaDlssModeName" xml:space="preserve"><value>DLSS Super Resolution のモード</value></data>
+  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>ゲームが許可する場合、ゲーム内の設定ではなくここで選んだ品質レベルで DLSS を描画します。品質はパフォーマンスより鮮明ですが、フレーム数は少なくなります。アンチチート搭載ゲーム（Call of Duty のオンラインなど）では使わないのが無難です。BAN されたという報告がありますが、立証はされていません。</value></data>
+  <data name="NvidiaRayPresetName" xml:space="preserve"><value>DLSS Ray Reconstruction のプリセット</value></data>
+  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>DLSS Ray Reconstruction を使うゲームで、ドライバーが提供する最新モデルを使います。新しいモデルはフレーム数が下がったり、見え方が変わったりすることがあります。アンチチート搭載ゲーム（Call of Duty のオンラインなど）では使わないのが無難です。BAN されたという報告がありますが、立証はされていません。</value></data>
+  <data name="NvidiaFrameLimitName" xml:space="preserve"><value>最大フレームレート</value></data>
+  <data name="NvidiaFrameLimitExplain" xml:space="preserve"><value>全ゲームを画面のリフレッシュレートよりわずかに低く制限し、G-SYNC を維持して発熱と騒音を抑えます。上限は超えられないため、G-SYNC がない場合は高いフレームレートのほうが反応は速くなります。</value></data>
+  <data name="NvidiaVsyncName" xml:space="preserve"><value>垂直同期</value></data>
+  <data name="NvidiaVsyncExplain" xml:space="preserve"><value>オフは入力遅延が最小ですが、画面がずれることがあります。強制オンはずれを防ぎます（G-SYNC では一般的）が、遅延が少し増え、フレームレートが画面に合わせられます。</value></data>
+  <data name="NvidiaThreadedName" xml:space="preserve"><value>スレッド最適化</value></data>
+  <data name="NvidiaThreadedExplain" xml:space="preserve"><value>主に OpenGL ゲームで、ドライバーの処理を複数の CPU コアに分散します。CPU が限界のときに有効ですが、一部の古いゲームはカクついたり落ちたりします。</value></data>
+  <data name="NvidiaRebarName" xml:space="preserve"><value>Resizable BAR</value></data>
+  <data name="NvidiaRebarExplain" xml:space="preserve"><value>NVIDIA は検証したゲームごとに Resizable BAR を有効にします。全ゲームで強制すると性能が下がったり一部が落ちたりすることがあり、BIOS で Resizable BAR が有効な場合のみ動作します。</value></data>
+  <data name="NvidiaFps" xml:space="preserve"><value>{0} FPS</value></data>
+  <data name="NvidiaVsyncFast" xml:space="preserve"><value>高速</value></data>
+  <data name="NvidiaAutomatic" xml:space="preserve"><value>自動</value></data>
+  <data name="NvidiaDlssMode0" xml:space="preserve"><value>パフォーマンス</value></data>
+  <data name="NvidiaDlssMode1" xml:space="preserve"><value>バランス</value></data>
+  <data name="NvidiaDlssMode2" xml:space="preserve"><value>品質</value></data>
+  <data name="NvidiaDlssMode5" xml:space="preserve"><value>ウルトラ パフォーマンス</value></data>
+  <data name="NvidiaDlssMode6" xml:space="preserve"><value>カスタム</value></data>
+  <data name="NvidiaGsyncName" xml:space="preserve"><value>G-SYNC（可変リフレッシュレート）</value></data>
+  <data name="NvidiaGsyncExplain" xml:space="preserve"><value>画面がゲームのフレームレートに追従し、ティアリングがなくなります。ドライバー標準の「全画面表示」は全画面のゲームが対象です。ウィンドウ表示も含めるとウィンドウ内のゲームにも効きますが、一部のアプリがちらつくことがあります。G-SYNC または G-SYNC Compatible 対応の画面が必要で、画面本体のメニューでも G-SYNC か FreeSync を有効にしてください。</value></data>
+  <data name="NvidiaGsyncFullscreen" xml:space="preserve"><value>全画面表示</value></data>
+  <data name="NvidiaGsyncWindowed" xml:space="preserve"><value>全画面表示とウィンドウ表示</value></data>
+  <data name="NvidiaFramePresetName" xml:space="preserve"><value>DLSS Frame Generation のモデル</value></data>
+  <data name="NvidiaFramePresetExplain" xml:space="preserve"><value>DLSS Frame Generation 対応ゲームで、ゲーム付属のモデルの代わりにドライバーの最新モデルを使います。RTX 40 以降が必要で、新しいモデルは画質の見え方が変わることがあります。アンチチート搭載ゲーム（Call of Duty のオンラインなど）では使わないのが無難です。BAN されたという報告がありますが、立証はされていません。</value></data>
+  <data name="CheckPowerPlan" xml:space="preserve"><value>高パフォーマンスの電源プラン</value></data>
+  <data name="CheckPowerPlanExplain" xml:space="preserve"><value>「高パフォーマンス」または「究極のパフォーマンス」のプランが有効です。TweakHub はすべてのプロセッサを判断できないため、標準では「バランス」を推奨します。必ずしも誤りではありません。プランは「電源プラン」で変更できます。</value></data>
+  <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>仮想マシン プラットフォームが有効</value></data>
+  <data name="CheckVirtualMachinePlatformExplain" xml:space="preserve"><value>使わない場合は無効にすることを推奨します。無効にすると WSL 2、Android エミュレーター、一部の仮想マシン ソフトは動作しなくなります。「自動スクリプト」のスクリプトで無効化でき、別のスクリプトで再び有効にできます。</value></data>
+  <data name="CheckNvidiaPowerMode" xml:space="preserve"><value>NVIDIA が最大パフォーマンス優先</value></data>
+  <data name="CheckNvidiaPowerModeExplain" xml:space="preserve"><value>ゲームに必要がなくても、グラフィックス カードが高いクロックに保たれます。このページの NVIDIA タブで最適な電力に設定でき、元に戻すこともできます。</value></data>
+  <data name="CheckNvidiaAnsel" xml:space="preserve"><value>NVIDIA Ansel が有効</value></data>
+  <data name="CheckNvidiaAnselExplain" xml:space="preserve"><value>Ansel は NVIDIA のフォトモードとゲーム内フィルターで、標準で有効です。使わない場合は無効にすることを推奨します。このページの NVIDIA タブで無効化でき、元に戻せます。</value></data>
+  <data name="NipTitle" xml:space="preserve"><value>NVIDIA Profile Inspector のファイル (.nip)</value></data>
+  <data name="NipDescription" xml:space="preserve"><value>ドライバーのグローバル プロファイルで変更した設定をファイルに保存するか、そのようなファイルを読み込みます。インポートで変わるのはファイルに記載された設定だけで、元に戻せます。ゲームごとのプロファイルはインポートされません。</value></data>
+  <data name="NipImport" xml:space="preserve"><value>ファイルをインポート…</value></data>
+  <data name="NipExport" xml:space="preserve"><value>ファイルにエクスポート…</value></data>
+  <data name="NipUndo" xml:space="preserve"><value>直前のインポートを元に戻す</value></data>
+  <data name="NipExported" xml:space="preserve"><value>エクスポートした設定: {0}</value></data>
+  <data name="NipImportConfirm" xml:space="preserve"><value>これらの値がグローバル プロファイルに書き込まれます。現在の値は先に保存されます。</value></data>
+  <data name="NipUndoConfirm" xml:space="preserve"><value>これらの設定を直前のインポートより前の状態に戻します。</value></data>
+  <data name="NipChanges" xml:space="preserve"><value>変更する設定: {0}。設定済み: {1}。</value></data>
+  <data name="NipImported" xml:space="preserve"><value>変更した設定: {0}</value></data>
+  <data name="NipRefused" xml:space="preserve"><value>ドライバーが次の設定を拒否しました: {0}</value></data>
+  <data name="NipSkippedHeader" xml:space="preserve"><value>インポートされないもの:</value></data>
+  <data name="NipSkipPerGameProfile" xml:space="preserve"><value>{0}: ゲームごとのプロファイル (設定数: {1})</value></data>
+  <data name="NipSkipInvalidId" xml:space="preserve"><value>{0}: 設定 ID が無効です</value></data>
+  <data name="NipSkipUnsupportedType" xml:space="preserve"><value>{0}: 対応していない値の型です</value></data>
+  <data name="NipSkipInvalidValue" xml:space="preserve"><value>{0}: 値が無効です</value></data>
+  <data name="NipSkipDuplicate" xml:space="preserve"><value>{0}: 重複しているため最初の値を使います</value></data>
+  <data name="NipSkipTooMany" xml:space="preserve"><value>{0}: ファイル内の設定が多すぎます</value></data>
+  <data name="NipSkipUnknownToDriver" xml:space="preserve"><value>{0}: このドライバーにはない設定です</value></data>
+  <data name="NipSkipTypeMismatch" xml:space="preserve"><value>{0}: ドライバーでは別の値の型が使われています</value></data>
+  <data name="NipSkipCannotBackUp" xml:space="preserve"><value>{0}: 現在の値を保存できないため変更しません</value></data>
+  <data name="NipInvalidFile" xml:space="preserve"><value>読み取れる .nip ファイルではありません: {0}</value></data>
+  <data name="NipBinary" xml:space="preserve"><value>バイナリ データ、{0} バイト</value></data>
+  <data name="AmdTitle" xml:space="preserve">
+    <value>AMD ドライバーの設定</value>
+  </data>
+  <data name="AmdDescription" xml:space="preserve">
+    <value>AMD Software: Adrenalin Edition にあるものと同じ、AMD ドライバーのグローバル グラフィックス設定です。AMD Software のゲーム プロファイルで上書きされることがあります。必要なものだけを選んでください。効果はゲームによって異なり、保証されません。</value>
+  </data>
+  <data name="AmdCard" xml:space="preserve">
+    <value>グラフィックス カード: {0}</value>
+  </data>
+  <data name="AmdUnavailable" xml:space="preserve">
+    <value>使用できません: AMD ドライバーがインストールされていないか、応答していません。</value>
+  </data>
+  <data name="AmdUnsupported" xml:space="preserve">
+    <value>このグラフィックス カードまたはドライバー バージョンでは使用できません。</value>
+  </data>
+  <data name="AmdNeedsAdministrator" xml:space="preserve">
+    <value>この変更には Windows が管理者権限を必要とします。TweakHub を管理者として起動して、もう一度お試しください。</value>
+  </data>
+  <data name="AmdNeedsSoftware" xml:space="preserve">
+    <value>AMD Software が実行されていません。ドライバーは実行中にのみこの設定を提供します。起動してから、このページを更新してください。</value>
+  </data>
+  <data name="AmdError" xml:space="preserve">
+    <value>AMD ドライバーがエラーを返しました ({0})。</value>
+  </data>
+  <data name="AmdAntiLagName" xml:space="preserve">
+    <value>Radeon Anti-Lag（遅延低減）</value>
+  </data>
+  <data name="AmdAntiLagExplain" xml:space="preserve">
+    <value>プロセッサがグラフィックス カードより先に進みすぎないようにし、グラフィックス カードが限界の場合にマウスとキーボードの反応を速くします。Radeon Chill とは併用できず、一方をオンにするともう一方はオフになります。</value>
+  </data>
+  <data name="AmdChillName" xml:space="preserve">
+    <value>Radeon Chill（省電力）</value>
+  </data>
+  <data name="AmdChillExplain" xml:space="preserve">
+    <value>画面の動きが少ないときにフレームレートを下げ、発熱と騒音を抑えます。フレームレートが変動し続けるため、対戦ゲームではオフのままにしてください。Anti-Lag や Radeon Boost とは併用できません。</value>
+  </data>
+  <data name="AmdBoostName" xml:space="preserve">
+    <value>Radeon Boost（高速化）</value>
+  </data>
+  <data name="AmdBoostExplain" xml:space="preserve">
+    <value>映像が速く動く間は解像度を下げ、1 秒あたりのフレーム数を増やします。その間は画像の鮮明さが下がります。対応ゲームでのみ機能します。</value>
+  </data>
+  <data name="AmdSharpeningName" xml:space="preserve">
+    <value>Radeon Image Sharpening（鮮鋭化）</value>
+  </data>
+  <data name="AmdSharpeningExplain" xml:space="preserve">
+    <value>画像をより鮮明に見せます。アップスケーリングや、ぼやけるアンチエイリアスと併用すると便利です。輪郭の周りに光の縁が見える人もいるため、好みによります。</value>
+  </data>
+  <data name="AmdEnhancedSyncName" xml:space="preserve">
+    <value>Radeon Enhanced Sync（同期）</value>
+  </data>
+  <data name="AmdEnhancedSyncExplain" xml:space="preserve">
+    <value>フレームレートを画面に合わせて制限せずに、画面のずれを減らします。ゲームがカクついたり画面が黒くなったりする場合はオフにしてください。垂直同期とは併用できません。</value>
+  </data>
+  <data name="AmdVsyncName" xml:space="preserve">
+    <value>垂直リフレッシュを待つ</value>
+  </data>
+  <data name="AmdVsyncExplain" xml:space="preserve">
+    <value>垂直同期は画面のずれをなくしますが、入力遅延が増えます。推奨値では各ゲームが決定します。「常にオフ」は、ゲームにこのオプションがない場合に役立ちます。</value>
+  </data>
+  <data name="AmdFrameLimitName" xml:space="preserve">
+    <value>Frame Rate Target Control（フレーム上限）</value>
+  </data>
+  <data name="AmdFrameLimitExplain" xml:space="preserve">
+    <value>すべての全画面ゲームでフレームレートを制限します。リフレッシュ レートより少し低い値にすると、FreeSync 画面が対応範囲内に保たれます。60 なら発熱と騒音が減ります。</value>
+  </data>
+  <data name="AmdTessellationName" xml:space="preserve">
+    <value>テッセレーション</value>
+  </data>
+  <data name="AmdTessellationExplain" xml:space="preserve">
+    <value>ゲームが表面に追加できるディテールの量です。推奨値では AMD ドライバーが決定します。16x の制限は、極端なテッセレーションを使う古いゲームに役立つことがあり、見た目の差はわずかです。</value>
+  </data>
+  <data name="AmdSuperResolutionName" xml:space="preserve">
+    <value>Radeon Super Resolution（超解像）</value>
+  </data>
+  <data name="AmdSuperResolutionExplain" xml:space="preserve">
+    <value>画面解像度より低い解像度で動く全画面ゲームをアップスケーリングし、1 秒あたりのフレーム数を増やします。ドライバーは GPU スケーリングもオンにします。ゲームに FSR がある場合は、そちらを使ってください。見た目がより良くなります。</value>
+  </data>
+  <data name="AmdFluidMotionName" xml:space="preserve">
+    <value>AMD Fluid Motion Frames（フレーム生成）</value>
+  </data>
+  <data name="AmdFluidMotionExplain" xml:space="preserve">
+    <value>ドライバーが実際のフレームの間に生成フレームを挿入します。動きは滑らかに見えますが入力遅延が増えるため、すでに快適に動く、動きの遅いゲームに向いています。</value>
+  </data>
+  <data name="AmdShaderCacheName" xml:space="preserve">
+    <value>シェーダー キャッシュ</value>
+  </data>
+  <data name="AmdShaderCacheExplain" xml:space="preserve">
+    <value>コンパイル済みのシェーダーをディスクに保持し、ゲームが再び準備してカクつくことがないようにします。「常にオン」はすべてのプログラムで保持し、ディスク使用量が増えます。変更後は Windows を再起動してください。ドライバーの更新でリセットされることがあります。</value>
+  </data>
+  <data name="AmdUlpsName" xml:space="preserve">
+    <value>超低電力状態 (ULPS)</value>
+  </data>
+  <data name="AmdUlpsExplain" xml:space="preserve">
+    <value>アイドル状態のグラフィックス カードがほぼ完全にオフになれるようにします。復帰時にカードが黒い画面やクラッシュを起こす場合や、監視ツールがカードを読み取れない場合を除き、オンのままにしてください。オフにするとアイドル時の消費電力が増えます。変更後は Windows を再起動してください。</value>
+  </data>
+  <data name="AmdVsyncAppOff" xml:space="preserve">
+    <value>ゲームが要求しない限りオフ</value>
+  </data>
+  <data name="AmdVsyncAppOn" xml:space="preserve">
+    <value>ゲームが別の指定をしない限りオン</value>
+  </data>
+  <data name="AmdOptimized" xml:space="preserve">
+    <value>AMD ドライバーが選択</value>
+  </data>
+  <data name="AmdAppSettings" xml:space="preserve">
+    <value>ゲームが決定</value>
+  </data>
+  <data name="AmdLimit" xml:space="preserve">
+    <value>最大 {0}x</value>
+  </data>
+  <data name="AmdAlwaysOn" xml:space="preserve">
+    <value>常にオン</value>
+  </data>
+  <data name="AmdSoftwareTitle" xml:space="preserve">
+    <value>バックグラウンドの AMD ソフトウェア</value>
+  </data>
+  <data name="AmdSoftwareDescription" xml:space="preserve">
+    <value>AMD ドライバーはサービスとスケジュールされたタスクもインストールします。これらはスタートアップ ページでオフにしたり、再びオンにしたりできます。FreeSync を使う場合は "AMD External Events Utility" をオンのままにしてください。AMD Software の一部を丸ごと削除するには、外部ツールに Radeon Software Slimmer があります。</value>
+  </data>
+  <data name="AmdOpenStartup" xml:space="preserve">
+    <value>スタートアップ ページで AMD の項目を表示</value>
+  </data>
+  <data name="AmdOpenSlimmer" xml:space="preserve">
+    <value>外部ツールの Radeon Software Slimmer</value>
+  </data>
+  <data name="RuleAmdStreamingAudio" xml:space="preserve"><value>AMD Software の仮想オーディオ デバイス。AMD Noise Suppression と配信で使われます。</value></data>
+  <data name="RuleAmdStreamingAudioBreaks" xml:space="preserve"><value>AMD Noise Suppression と、AMD Link やこのデバイス経由の録音の音声。</value></data>
+  <data name="UnusedAmdStreamingAudio" xml:space="preserve"><value>AMD Software の仮想オーディオ デバイスで、既定の再生・録音デバイスではありません。AMD Noise Suppression を使う場合は残してください。</value></data>
+  <data name="AmdQuietTitle" xml:space="preserve"><value>AMD Software の追加機能</value></data>
+  <data name="AmdQuietDescription" xml:space="preserve"><value>Adrenalin のオーバーレイ、内蔵ブラウザー、トレイ メニュー、広告、通知、チュートリアル、アニメーション、ホットキー、問題検出をオフにし、更新を手動にして、次の更新確認まで AMD Privacy View の案内を非表示にします。</value></data>
+  <data name="AmdQuietApply" xml:space="preserve"><value>すべてオフにする</value></data>
+  <data name="AmdQuietConfirm" xml:space="preserve"><value>これらの AMD Software の追加機能と自動更新をオフにしますか？ 先に AMD Software を終了します。</value></data>
+  <data name="AmdQuietRestoreConfirm" xml:space="preserve"><value>TweakHub が変更する前の設定に戻しますか？ 先に AMD Software を終了します。</value></data>
+  <data name="AmdQuietDone" xml:space="preserve"><value>完了しました。必要なときに AMD Software を開いてください。Super Resolution と Fluid Motion Frames は起動中のみ動作します。</value></data>
+  <data name="AmdQuietRestored" xml:space="preserve"><value>以前の設定に戻しました。</value></data>
+  <data name="NvidiaPresetDefault" xml:space="preserve"><value>NVIDIA の既定</value></data>
+  <data name="NvidiaAppUsageDataName" xml:space="preserve"><value>NVIDIA に送信する使用状況データ</value></data>
+  <data name="NvidiaAppUsageDataExplain" xml:space="preserve"><value>NVIDIA App が NVIDIA に送信する PC の構成と、ゲームやアプリの使用状況です。アプリの動作に必要なデータは引き続き送信されます。</value></data>
 </root>

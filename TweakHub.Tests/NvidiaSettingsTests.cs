@@ -11,13 +11,14 @@ public class NvidiaSettingsTests
     private sealed class FakeDriver : INvidiaDrs
     {
         public Dictionary<uint, uint> User { get; } = [];
-        public Dictionary<uint, uint> Predefined { get; } = new() { [NvidiaSettingsService.PowerMode] = 5 };
+        public Dictionary<uint, uint> Predefined { get; } = new() { [NvidiaSettingsService.PowerMode] = 0 };
         public HashSet<uint> Unknown { get; } = [];
         public bool Present = true, IgnoreSaves;
         public int? SaveError;
         public uint? Unreadable;
         public int Saves, OpenSessions;
         public Action? OnWrite;
+        public string Gpu = "NVIDIA GeForce RTX 5060 Ti";
 
         public INvidiaDrsSession? Open() => Present ? new Session(this) : null;
 
@@ -26,6 +27,7 @@ public class NvidiaSettingsTests
             private readonly FakeDriver _driver;
             private readonly Dictionary<uint, uint> _user;
             public Session(FakeDriver driver) { _driver = driver; _user = new(driver.User); driver.OpenSessions++; }
+            public string GpuName => _driver.Gpu;
             public bool Supports(uint id) => !_driver.Unknown.Contains(id);
             public DrsValue Read(uint id) => id == _driver.Unreadable ? throw new NvidiaDrsException("NvAPI_DRS_GetSetting", -1) : _user.TryGetValue(id, out var value) ? new(value, true)
                 : _driver.Predefined.TryGetValue(id, out var own) ? new(own, false) : new(null, false);
@@ -54,8 +56,10 @@ public class NvidiaSettingsTests
     {
         _folder = Directory.CreateTempSubdirectory("TweakHub-nvidia-test-").FullName;
         _driver = new FakeDriver();
-        _service = new NvidiaSettingsService(_driver, BackupPath);
+        _service = NewService();
     }
+
+    private NvidiaSettingsService NewService(int refreshRate = 144) => new(_driver, BackupPath, () => refreshRate);
 
     [TearDown]
     public void TearDown()
@@ -72,10 +76,10 @@ public class NvidiaSettingsTests
         _driver.User[Frames] = 3;
         uint[] ids = [Power, Cache, Frames];
         Assert.That(_service.Apply(ids), Is.Null);
-        Assert.That(_driver.User, Is.EquivalentTo(new Dictionary<uint, uint> { [Power] = 1, [Cache] = uint.MaxValue, [Frames] = 1 }));
+        Assert.That(_driver.User, Is.EquivalentTo(new Dictionary<uint, uint> { [Power] = 5, [Cache] = uint.MaxValue, [Frames] = 1 }));
 
         // A new service, as after a restart of the app.
-        _service = new NvidiaSettingsService(_driver, BackupPath);
+        _service = NewService();
         Assert.That(State(Power).CanRestore, Is.True);
         Assert.That(State(Frames).PreviousText, Is.EqualTo("3"));
         Assert.That(_service.Restore(ids), Is.Null);
@@ -86,20 +90,184 @@ public class NvidiaSettingsTests
     [Test]
     public void AUserValueEqualToTheDriversOwnIsStillTheUsers()
     {
-        _driver.User[Power] = 5;
+        _driver.User[Power] = 0;
         Assert.That(_service.Apply([Power]), Is.Null);
         Assert.That(_service.Restore([Power]), Is.Null);
-        Assert.That(_driver.User[Power], Is.EqualTo(5));
+        Assert.That(_driver.User[Power], Is.Zero);
     }
 
     [Test]
     public void WhatIsAlreadySetIsNotTouchedAndLeavesNoBackup()
     {
-        _driver.User[Power] = 1;
+        _driver.User[Power] = 5;
         Assert.That(State(Power).CanApply, Is.False);
         Assert.That(_service.Apply([Power]), Is.Null);
         Assert.That(_driver.Saves, Is.Zero);
         Assert.That(File.Exists(BackupPath), Is.False);
+    }
+
+    [Test]
+    public void TheAlternativeValueCanBeAppliedAndUndone()
+    {
+        _service.Apply([Power]);
+        Assert.That(_service.ApplyAlternative(Power), Is.Null);
+        Assert.That(_driver.User[Power], Is.EqualTo(1));
+        Assert.That(State(Power).CanUseAlternative, Is.False, "Already on the alternative");
+        Assert.That(_service.Restore([Power]), Is.Null);
+        Assert.That(_driver.User, Is.Empty, "Back to the driver's own value, not to the suggestion applied first");
+    }
+
+    [Test]
+    public void SwitchingBetweenOurTwoValuesKeepsTheOriginalOne()
+    {
+        _service.Apply([Power]);
+        _service.ApplyAlternative(Power);
+        _service.Apply([Power]);
+        Assert.That(_service.Restore([Power]), Is.Null);
+        Assert.That(_driver.User, Is.Empty, "The driver decided before, not the alternative");
+    }
+
+    [Test]
+    public void TheDlssPresetIsAppliedWithItsOverrideSwitchedOn()
+    {
+        const uint preset = NvidiaSettingsService.DlssPreset, overrideOn = NvidiaSettingsService.DlssOverride;
+        // The preset alone does nothing, so it does not count as set.
+        _driver.User[preset] = NvidiaSettingsService.DlssPresetLatest;
+        Assert.That(State(preset).CanApply, Is.True);
+        Assert.That(_service.Apply([preset]), Is.Null);
+        Assert.That(_driver.User[overrideOn], Is.EqualTo(1));
+        Assert.That(_service.ApplyAlternative(preset), Is.Null);
+        Assert.That(_service.Restore([preset]), Is.Null);
+        Assert.That(_driver.User, Is.EquivalentTo(new Dictionary<uint, uint> { [preset] = NvidiaSettingsService.DlssPresetLatest }));
+    }
+
+    [TestCase("NVIDIA GeForce RTX 2060", true)]
+    [TestCase("NVIDIA GeForce RTX 3080 Ti Laptop GPU", true)]
+    [TestCase("NVIDIA RTX A4000", true)]
+    [TestCase("Quadro RTX 5000", true)]
+    [TestCase("NVIDIA GeForce RTX 4090", false)]
+    [TestCase("NVIDIA GeForce RTX 5060 Ti", false)]
+    [TestCase("NVIDIA RTX 2000 Ada Generation", false)]
+    [TestCase("", false)]
+    public void TheSuggestedDlssPresetDependsOnTheCard(string gpu, bool older)
+    {
+        _driver.Gpu = gpu;
+        var setting = State(NvidiaSettingsService.DlssPreset).Setting;
+        Assert.That(setting.Target, Is.EqualTo(older ? 11u : NvidiaSettingsService.DlssPresetLatest));
+        Assert.That(setting.Alternative, Is.EqualTo(older ? NvidiaSettingsService.DlssPresetLatest : 11u));
+    }
+
+    [TestCase(NvidiaSettingsService.RayPreset, NvidiaSettingsService.RayOverride)]
+    [TestCase(NvidiaSettingsService.FramePreset, NvidiaSettingsService.FrameOverride)]
+    public void APresetIsAppliedWithItsOwnOverride(uint preset, uint overrideOn)
+    {
+        Assert.That(_service.Apply([preset]), Is.Null);
+        Assert.That(_driver.User, Is.EquivalentTo(new Dictionary<uint, uint>
+            { [preset] = NvidiaSettingsService.DlssPresetLatest, [overrideOn] = 1 }));
+        Assert.That(_service.Restore([preset]), Is.Null);
+        Assert.That(_driver.User, Is.Empty);
+    }
+
+    [Test]
+    public void TheGsyncModeIsWrittenToBothItsSettings()
+    {
+        const uint mode = NvidiaSettingsService.GsyncMode, request = NvidiaSettingsService.GsyncRequest;
+        _driver.User[mode] = 1;
+        _driver.User[request] = 0;
+        Assert.That(State(mode).CanApply, Is.True, "Both have to agree");
+        Assert.That(_service.Apply([mode]), Is.Null);
+        Assert.That((_driver.User[mode], _driver.User[request]), Is.EqualTo((1u, 1u)));
+        Assert.That(_service.ApplyAlternative(mode), Is.Null);
+        Assert.That((_driver.User[mode], _driver.User[request]), Is.EqualTo((2u, 2u)));
+        Assert.That(State(mode).CanUseAlternative, Is.False);
+        Assert.That(_service.Restore([mode]), Is.Null);
+        Assert.That((_driver.User[mode], _driver.User[request]), Is.EqualTo((1u, 0u)), "Each gets its own value back");
+    }
+
+    [Test]
+    public void GsyncTurnedOffInNvidiasToolsIsTurnedOnAgainAndPutBack()
+    {
+        const uint mode = NvidiaSettingsService.GsyncMode, request = NvidiaSettingsService.GsyncRequest;
+        const uint feature = NvidiaSettingsService.GsyncFeature, app = NvidiaSettingsService.GsyncAppOverride;
+        // What NVIDIA App 11 stores for "G-SYNC: Off".
+        var off = new Dictionary<uint, uint> { [mode] = 0, [request] = 0, [feature] = 0, [app] = 4 };
+        foreach (var (id, value) in off) _driver.User[id] = value;
+
+        Assert.That(_service.Apply([mode]), Is.Null);
+        Assert.That(_driver.User, Is.EquivalentTo(new Dictionary<uint, uint> { [mode] = 1, [request] = 1, [feature] = 1, [app] = 0 }));
+        Assert.That(State(mode).IsAtTarget, Is.True);
+        Assert.That(State(mode).PreviousText, Is.EqualTo(L.Get("Devices:NvidiaOff")));
+        Assert.That(_service.ApplyAlternative(mode), Is.Null);
+        Assert.That(_service.Restore([mode]), Is.Null);
+        Assert.That(_driver.User, Is.EquivalentTo(off));
+    }
+
+    [Test]
+    public void AModeThatAnotherSettingBlocksShowsAsOffAndCanBeApplied()
+    {
+        _driver.User[NvidiaSettingsService.GsyncMode] = 1;
+        _driver.User[NvidiaSettingsService.GsyncRequest] = 1;
+        _driver.User[NvidiaSettingsService.GsyncFeature] = 0;
+        var state = State(NvidiaSettingsService.GsyncMode);
+        Assert.That(state.CanApply, Is.True);
+        Assert.That(state.CurrentText, Is.EqualTo(L.Format("Devices:NvidiaNow", L.Get("Devices:NvidiaOff"))));
+        Assert.That(_service.Apply([NvidiaSettingsService.GsyncMode]), Is.Null);
+        Assert.That(_service.Restore([NvidiaSettingsService.GsyncMode]), Is.Null);
+        Assert.That(_driver.User[NvidiaSettingsService.GsyncFeature], Is.Zero);
+        Assert.That(_driver.User.ContainsKey(NvidiaSettingsService.GsyncAppOverride), Is.False, "It was not stored before");
+    }
+
+    [Test]
+    public void EveryPresetValueNvidiaWritesHasAName()
+    {
+        var state = State(NvidiaSettingsService.FramePreset);
+        Assert.That(state.ValueText(NvidiaSettingsService.DlssPresetDefault), Is.EqualTo(L.Get("Devices:NvidiaPresetDefault")));
+        Assert.That(state.CurrentText, Is.EqualTo(L.Format("Devices:NvidiaNow", L.Get("Devices:NvidiaDriverDecides"))), "Said once, not twice");
+    }
+
+    [TestCase(NvidiaSettingsService.TextureQuality, 0u, 0x14u)]
+    [TestCase(NvidiaSettingsService.DlssMode, 2u, 0u)]
+    [TestCase(NvidiaSettingsService.FrameRateLimit, 141u, 60u)]
+    [TestCase(NvidiaSettingsService.VSync, NvidiaSettingsService.VSyncOff, NvidiaSettingsService.VSyncOn)]
+    [TestCase(NvidiaSettingsService.ThreadedOptimization, 1u, 2u)]
+    [TestCase(NvidiaSettingsService.ResizableBar, 0u, 1u)]
+    public void ASingleValueSettingWritesOnlyItselfAndIsRestored(uint id, uint target, uint alternative)
+    {
+        Assert.That(_service.Apply([id]), Is.Null);
+        Assert.That(_driver.User, Is.EquivalentTo(new Dictionary<uint, uint> { [id] = target }));
+        Assert.That(_service.ApplyAlternative(id), Is.Null);
+        Assert.That(_driver.User, Is.EquivalentTo(new Dictionary<uint, uint> { [id] = alternative }));
+        Assert.That(_service.Restore([id]), Is.Null);
+        Assert.That(_driver.User, Is.Empty);
+    }
+
+    [TestCase(0, 60u, null)]
+    [TestCase(60, 60u, null)]
+    [TestCase(165, 162u, 60u)]
+    [TestCase(2000, 1023u, 60u)]
+    public void TheSuggestedFrameLimitDependsOnTheScreen(int refreshRate, uint target, uint? alternative)
+    {
+        _service = NewService(refreshRate);
+        var setting = State(NvidiaSettingsService.FrameRateLimit).Setting;
+        Assert.That((setting.Target, setting.Alternative), Is.EqualTo((target, alternative)));
+    }
+
+    [Test]
+    public void UnpublishedSettingsDoNotNeedTheDriverToNameThem()
+    {
+        _driver.Unknown.Add(NvidiaSettingsService.ResizableBar);
+        Assert.That(State(NvidiaSettingsService.ResizableBar).CanApply, Is.True);
+    }
+
+    [Test]
+    public void ARefusedWriteLeavesNothingToRestore()
+    {
+        _service.Apply([Power]);
+        _driver.OnWrite = () => throw new NvidiaDrsException("NvAPI_DRS_SetSetting", -104);
+        Assert.That(_service.Apply([Cache, Frames]), Does.Contain("NvAPI_DRS_SetSetting: -104"));
+        Assert.That(State(Cache).CanRestore, Is.False);
+        Assert.That(State(Frames).CanRestore, Is.False);
+        Assert.That(State(Power).CanRestore, Is.True, "An earlier change stays restorable");
     }
 
     [Test]

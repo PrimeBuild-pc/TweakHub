@@ -409,7 +409,7 @@ Backup location: {1}</value>
     <value>Apply All Recommended Tweaks</value>
   </data>
   <data name="ApplyAllRecommendedMessage" xml:space="preserve">
-    <value>This applies the performance and maximum-privacy set plus the Security Windows Update mode. It includes high-impact privacy policies that can disable Windows features or device integrations. SysMain, Prefetch and fullscreen optimizations stay unchanged because disabling them can reduce performance; the low-latency network preset is left to you.
+    <value>This applies the tweaks that have a checked source and little or no cost, plus the Security Windows Update mode. Some of the privacy policies turn off Windows features such as Copilot and Recall. All other tweaks are left to you.
 
 A backup will be created automatically before applying changes.</value>
   </data>
@@ -838,10 +838,10 @@ On Home you can still pause updates for up to 5 weeks in Settings &gt; Windows U
     <value>connected</value>
   </data>
   <data name="RevertedTweaksTitle" xml:space="preserve">
-    <value>Tweaks reverted by Windows</value>
+    <value>Tweaks no longer in effect</value>
   </data>
   <data name="RevertedTweaksMessage" xml:space="preserve">
-    <value>TweakHub applied these tweaks, but their settings are back to the previous values, usually after a Windows update: {0}. Reapplying keeps your original backup, so Restore still returns the original values.</value>
+    <value>TweakHub applied these tweaks, but some or all of their settings have changed since: {0}. Reapplying keeps your original backup, so Restore still returns the original values.</value>
   </data>
   <data name="RevertedTweaksReapply" xml:space="preserve">
     <value>Reapply</value>
@@ -965,7 +965,7 @@ On Home you can still pause updates for up to 5 weeks in Settings &gt; Windows U
   <data name="DetailHibernation" xml:space="preserve"><value>A laptop can no longer save the session to disk before running out of battery. Keep hibernation available if you rely on it to resume your work.</value></data>
   <data name="DetailRestartWindows" xml:space="preserve"><value>Restart Windows to complete verification.</value></data>
   <data name="DetailNoRestart" xml:space="preserve"><value>No restart required.</value></data>
-  <data name="DetailMicrosoftDocumentation" xml:space="preserve"><value>Microsoft documentation</value></data>
+  <data name="DetailDocumentation" xml:space="preserve"><value>Documentation</value></data>
   <data name="TweakOperationBusy" xml:space="preserve"><value>Another operation is in progress. Wait for it to finish, then try again.</value></data>
   <data name="TweakVerificationFailed" xml:space="preserve"><value>TweakHub could not verify the requested state. Refresh and check the current state before retrying.</value></data>
   <data name="RegistryChangedBeforeApply" xml:space="preserve"><value>The Registry value changed during preparation. Refresh the preview before retrying.</value></data>
@@ -977,4 +977,16 @@ On Home you can still pause updates for up to 5 weeks in Settings &gt; Windows U
   <data name="ManualUpdatesName" xml:space="preserve"><value>Manual Windows Updates</value></data>
   <data name="ManualUpdatesDescription" xml:space="preserve"><value>Windows notifies you when updates are available and waits for you to press the button before downloading and installing them, without restarting on its own while you are signed in. Install them yourself: an update left waiting is a security risk. Windows Home may ignore this setting.</value></data>
   <data name="ManualUpdatesDisabledMode" xml:space="preserve"><value>Windows Update is in Disabled mode, so this switch cannot work. Apply another mode at the top of this page first. Nothing was changed.</value></data>
+  <data name="EvidenceMeasured" xml:space="preserve"><value>Measured</value></data>
+  <data name="EvidenceMeasuredHint" xml:space="preserve"><value>The TweakHub project measured this effect itself.</value></data>
+  <data name="EvidenceDocumented" xml:space="preserve"><value>Documented</value></data>
+  <data name="EvidenceDocumentedHint" xml:space="preserve"><value>A source we checked, linked in the details, describes this setting and what it does. It does not promise a faster PC.</value></data>
+  <data name="EvidenceAnecdotal" xml:space="preserve"><value>Anecdotal</value></data>
+  <data name="EvidenceAnecdotalHint" xml:space="preserve"><value>No reliable source confirms the effect, only user reports. Never part of the recommended set.</value></data>
+  <data name="CostFree" xml:space="preserve"><value>No cost</value></data>
+  <data name="CostFreeHint" xml:space="preserve"><value>You give up nothing you would normally notice.</value></data>
+  <data name="CostSmall" xml:space="preserve"><value>Small cost</value></data>
+  <data name="CostSmallHint" xml:space="preserve"><value>You give up a minor feature or a few resources.</value></data>
+  <data name="CostHigh" xml:space="preserve"><value>High cost</value></data>
+  <data name="CostHighHint" xml:space="preserve"><value>You give up an important feature or protection, or use noticeably more power. Never part of the recommended set.</value></data>
 </root>

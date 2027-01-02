@@ -68,7 +68,7 @@ Kendi sorumluluk reddiyle görünür bir konsolda yükseltilmiş olarak başlat�
   <data name="LayoutNoteHybrid" xml:space="preserve"><value>Hibrit CPU: yalnızca P çekirdekleri kullanılır.</value></data>
   <data name="LayoutNoteCache" xml:space="preserve"><value>Birden fazla L3 önbelleği (CCD) olan CPU: aygıtlar 3D V-Cache olmayan CCD'ye veya önbellekler eşitse CPU 0 içermeyene gider.</value></data>
   <data name="LayoutNotePreferred" xml:space="preserve"><value>Windows bu CPU'nun bazı çekirdeklerini diğerlerinden üstte sıralar: yerleşim mümkün olduğunda onları boş bırakır. Bu bir seçim sırasıdır, kanıtlanmış bir kazanç değil.</value></data>
-  <data name="LayoutNoteShared" xml:space="preserve"><value>Bu CPU'da 6 veya daha az çekirdek var: ağ ve ses aynı çekirdeği paylaşır.</value></data>
+  <data name="LayoutNoteShared" xml:space="preserve"><value>Bu CPU'da uygun çekirdek sayısı az: ağ ve ses aynı çekirdeği paylaşır.</value></data>
   <data name="LayoutRss" xml:space="preserve"><value>Ağ RSS değiştirilmez: başlangıcını taşımak Windows'un kuyrukları ve işlemcileri de değiştirmesine neden olur ve bunlar tam olarak geri yüklenemez.</value></data>
   <data name="LayoutUnavailable" xml:space="preserve"><value>Bu bilgisayarda düzen önerilemez: birden fazla işlemci grubu, çok az çekirdek veya okunamayan topoloji.</value></data>
   <data name="LayoutNothingToDo" xml:space="preserve"><value>Her aygıt zaten önerilen benzeşime sahip.</value></data>
@@ -84,6 +84,8 @@ Kendi sorumluluk reddiyle görünür bir konsolda yükseltilmiş olarak başlat�
   <data name="LayoutUsbAudio" xml:space="preserve"><value>ses: {0}</value></data>
   <data name="LayoutUsbNothing" xml:space="preserve"><value>fare, klavye, kamera veya varsayılan ses aygıtı yok</value></data>
   <data name="LayoutUsbAudioShared" xml:space="preserve"><value>{0}, USB denetleyicisini fare veya klavyeyle paylaşıyor, bu yüzden USB çekirdeğinde kalıyor. Ona ayrı bir çekirdek vermek için fare ve klavye olmayan bir denetleyicinin bağlantı noktasına takın (yukarıdaki listeye bakın), sonra bu düzeni yeniden açın.</value></data>
+  <data name="LayoutUsbAudioSharedOnly" xml:space="preserve"><value>{0}, USB denetleyicisini fare veya klavyeyle paylaşıyor, bu yüzden USB çekirdeğinde kalır. Bu bilgisayarda onu taşıyabileceğiniz çalışan başka bir USB denetleyicisi yok.</value></data>
+  <data name="LayoutUsbMouseFirst" xml:space="preserve"><value>USB çekirdeği, fare veya klavyenin bağlı olduğu denetleyicilere ayrılır. Diğer USB denetleyicileri ağ çekirdeğini kullanır, böylece fareyi kesintiye uğratmaz.</value></data>
   <data name="LayoutFrontJack" xml:space="preserve"><value>{0}, kasanın ön panel girişine takılı: bu kablo kasanın içinden geçer ve sıklıkla parazit alır. Oyun için anakartın arkasındaki girişi kullanın.</value></data>
   <data name="LayoutLoadTitle" xml:space="preserve"><value>Yük şimdi 2 saniye boyunca ölçüldü (oyun çalışırken farklıdır):</value></data>
   <data name="LayoutLoadCpu" xml:space="preserve"><value>CPU {0}: %{1:0} meşgul, %{2:0.0} kesme ve DPC, saniyede {3:0} kesme</value></data>
@@ -94,9 +96,9 @@ Kendi sorumluluk reddiyle görünür bir konsolda yükseltilmiş olarak başlat�
   <data name="LayoutStoragePinned" xml:space="preserve"><value>{0} yalnızca {1} ile bağlı: birden fazla kuyruğu olan depolama denetleyicileri Windows'un varsayılan dağılımıyla daha hızlıdır. Benzeşimini sıfırlamak için geri yükle düğmesini veya düzenleyiciyi kullanın.</value></data>
   <data name="LayoutActive" xml:space="preserve"><value>Şu an etkin: {0}</value></data>
   <data name="LayoutPendingRestart" xml:space="preserve"><value>Ayarlandı, ancak Windows yeniden başlatılana kadar eski çekirdekleri kullanıyor: {0}</value></data>
-  <data name="LayoutResetTitle" xml:space="preserve"><value>Kesme düzeni sıfırlandı</value></data>
-  <data name="LayoutResetMessage" xml:space="preserve"><value>Önerilen kesme benzeşimi bu aygıtlarda artık yok, genellikle bir sürücü güncellemesinden sonra olur:
+  <data name="LayoutResetTitle" xml:space="preserve"><value>Kesme ayarları artık etkin değil</value></data>
+  <data name="LayoutResetMessage" xml:space="preserve"><value>TweakHub bu kesme ayarlarını uyguladı, ancak o zamandan beri değiştiler:
 {0}
 
-Aygıtlar → Benzeşim'i açıp önerilen düzeni yeniden uygulayın.</value></data>
+Yeniden uygulamak özgün yedeğinizi korur; Geri yükle yine özgün değerleri döndürür. Yeniden başlatma gerekir.</value></data>
 </root>

@@ -788,4 +788,11 @@
   <data name="PlaybookRestorePointOption" xml:space="preserve">
     <value>先建立 Windows 還原點（建議）</value>
   </data>
+  <data name="vmp_disable_Name" xml:space="preserve"><value>關閉虛擬機器平台</value></data>
+  <data name="vmp_disable_Description" xml:space="preserve"><value>關閉虛擬機器所依賴的 Windows 功能。部分遊戲效能可能提升，但不保證。</value></data>
+  <data name="vmp_disable_Confirmation" xml:space="preserve"><value>重新開啟此功能之前，WSL 2、Android 模擬器及部分虛擬機器軟體將無法使用。是否繼續？</value></data>
+  <data name="vmp_enable_Name" xml:space="preserve"><value>開啟虛擬機器平台</value></data>
+  <data name="vmp_enable_Description" xml:space="preserve"><value>為 WSL 2、Android 模擬器與虛擬機器重新開啟該 Windows 功能。</value></data>
+  <data name="vmp_enable_Confirmation" xml:space="preserve"><value>這會啟用 Windows 功能「虛擬機器平台」。是否繼續？</value></data>
+  <data name="vmp_CompletionNote" xml:space="preserve"><value>重新啟動 Windows 以套用變更。</value></data>
 </root>

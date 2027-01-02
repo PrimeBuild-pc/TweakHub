@@ -37,6 +37,9 @@
   <data name="NvidiaNow" xml:space="preserve"><value>Agora: {0}</value></data>
   <data name="NvidiaSuggested" xml:space="preserve"><value>Sugerido: {0}</value></data>
   <data name="NvidiaAlreadySet" xml:space="preserve"><value>Já está no valor sugerido.</value></data>
+  <data name="NvidiaFindProfiles" xml:space="preserve"><value>Procurando perfis da NVIDIA (.nip)?</value></data>
+  <data name="NvidiaJoinDiscord" xml:space="preserve"><value>Ainda não é membro? Entre</value></data>
+  <data name="NvidiaOpenInspector" xml:space="preserve"><value>NVIDIA Profile Inspector em Ferramentas externas</value></data>
   <data name="NvidiaDriverDefault" xml:space="preserve"><value>{0} (padrão do driver)</value></data>
   <data name="NvidiaDriverDecides" xml:space="preserve"><value>o driver decide</value></data>
   <data name="NvidiaApplicationDecides" xml:space="preserve"><value>o aplicativo decide</value></data>
@@ -51,11 +54,11 @@
   <data name="NvidiaShaderCacheName" xml:space="preserve"><value>Tamanho do cache de sombreamento</value></data>
   <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>Permite que o driver guarde todos os shaders compilados, assim os jogos recompilam menos deles. Compilar durante o jogo pode causar engasgos. Custo: mais espaço em disco.</value></data>
   <data name="NvidiaPowerModeName" xml:space="preserve"><value>Modo de gerenciamento de energia</value></data>
-  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Mantém a placa de vídeo em frequências altas enquanto um programa a usa, em vez de reduzi-las com carga leve. Pode ajudar quando a taxa de quadros cai junto com as frequências. Custo: mais consumo, calor e ruído; evite na bateria.</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Energia ideal, o valor do driver, deixa a placa de vídeo reduzir as frequências quando um jogo não precisa delas. Preferir desempenho máximo as mantém altas: pode ajudar quando a taxa de quadros cai junto com as frequências, ao custo de mais consumo, calor e ruído.</value></data>
   <data name="NvidiaPreRenderedName" xml:space="preserve"><value>Máximo de quadros pré-renderizados</value></data>
   <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>O processador prepara apenas um quadro por vez à frente, para menos atraso nos comandos quando o limite é a placa de vídeo. Jogos DirectX 12 e Vulkan decidem sozinhos. Custo: pode reduzir a taxa de quadros ou torná-la menos regular.</value></data>
   <data name="NvidiaTextureQualityName" xml:space="preserve"><value>Filtragem de textura - Qualidade</value></data>
-  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>Usa a filtragem de textura mais rápida. O ganho é pequeno e só conta quando o limite é a placa de vídeo. Custo: texturas vistas em ângulo podem tremeluzir ou parecer menos nítidas.</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>Qualidade, o valor do próprio driver, serve para a maioria dos jogos. Alto desempenho usa a filtragem mais rápida: o ganho é pequeno e só conta quando o limite é a placa de vídeo, e texturas vistas em ângulo podem tremeluzir ou parecer menos nítidas.</value></data>
   <data name="NvidiaPower0" xml:space="preserve"><value>Adaptável</value></data>
   <data name="NvidiaPower1" xml:space="preserve"><value>Preferir desempenho máximo</value></data>
   <data name="NvidiaPower2" xml:space="preserve"><value>Controlado pelo driver</value></data>
@@ -553,6 +556,82 @@
   </data>
   <data name="CheckMpoExplain" xml:space="preserve">
     <value>OverlayTestMode desliga o MPO. Mantenha apenas se corrigir cintilação na sua GPU; caso contrário, o MPO reduz a latência em jogos em janela.</value>
+  </data>
+  <data name="DisplayPanelTitle" xml:space="preserve"><value>Tela</value></data>
+  <data name="DisplayPanelDescription" xml:space="preserve"><value>A taxa de atualização de cada tela e, nas telas ligadas a uma placa NVIDIA, o sinal de cor. Uma escolha errada pode deixar a tela preta: a alteração é desfeita sozinha se você não confirmar. Escolha a faixa limitada apenas para uma TV que a exija.</value></data>
+  <data name="DisplayPanelScreen" xml:space="preserve"><value>Tela {0}: {1} × {2}</value></data>
+  <data name="DisplayPanelMain" xml:space="preserve"><value>principal</value></data>
+  <data name="DisplayPanelRefresh" xml:space="preserve"><value>Taxa de atualização: {0} Hz. Máxima nesta resolução: {1} Hz.</value></data>
+  <data name="DisplayPanelSwitch" xml:space="preserve"><value>Mudar para {0} Hz</value></data>
+  <data name="DisplayPanelRestoreRefresh" xml:space="preserve"><value>Voltar para {0} Hz</value></data>
+  <data name="DisplayPanelColorNow" xml:space="preserve"><value>Cor de saída: {0}</value></data>
+  <data name="DisplayPanelColorChoice" xml:space="preserve"><value>Cor de saída</value></data>
+  <data name="DisplayPanelApply" xml:space="preserve"><value>Aplicar</value></data>
+  <data name="DisplayPanelRestoreColor" xml:space="preserve"><value>Restaurar a cor anterior</value></data>
+  <data name="DisplayPanelFull" xml:space="preserve"><value>faixa completa</value></data>
+  <data name="DisplayPanelLimited" xml:space="preserve"><value>faixa limitada</value></data>
+  <data name="DisplayPanelAutomatic" xml:space="preserve"><value>faixa automática</value></data>
+  <data name="DisplayPanelKeepQuestion" xml:space="preserve"><value>Manter esta configuração? A anterior volta em {0} segundos.</value></data>
+  <data name="DisplayPanelKeep" xml:space="preserve"><value>Manter</value></data>
+  <data name="DisplayPanelRevert" xml:space="preserve"><value>Desfazer</value></data>
+  <data name="DisplayPanelRefused" xml:space="preserve"><value>O Windows ou o driver recusou este modo. Nada foi alterado.</value></data>
+  <data name="DisplayPanelNotKept" xml:space="preserve"><value>O driver não manteve a nova configuração de cor. A anterior voltou.</value></data>
+  <data name="TroubleshootingTitle" xml:space="preserve">
+    <value>Solução de problemas</value>
+  </data>
+  <data name="TroubleshootingDescription" xml:space="preserve">
+    <value>São correções para quem tem o problema, não otimizações. Ative uma só se perceber o sintoma, reinicie e desative se não ajudar: o valor anterior volta.</value>
+  </data>
+  <data name="TroubleshootingMpoName" xml:space="preserve">
+    <value>Desativar o Multiplane Overlay (MPO)</value>
+  </data>
+  <data name="TroubleshootingMpoSymptom" xml:space="preserve">
+    <value>Para cintilação, flashes pretos ou engasgos em navegadores, vídeos ou jogos, muitas vezes com vários monitores.</value>
+  </data>
+  <data name="TroubleshootingMpoSideEffect" xml:space="preserve">
+    <value>Efeito colateral: jogos em janela e vídeos podem usar mais a GPU e ter mais latência.</value>
+  </data>
+  <data name="TroubleshootingOverlaysName" xml:space="preserve">
+    <value>Desativar as sobreposições de tela</value>
+  </data>
+  <data name="TroubleshootingOverlaysSymptom" xml:space="preserve">
+    <value>Para cintilação ou engasgos que continuam com o MPO desativado, principalmente no Windows 11 24H2 ou mais novo.</value>
+  </data>
+  <data name="TroubleshootingOverlaysSideEffect" xml:space="preserve">
+    <value>Efeito colateral: alguns jogos DirectX 12 podem falhar, e as correções de MPO e da taxa das sobreposições deixam de importar. Valor da comunidade que a Microsoft não documenta.</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsName" xml:space="preserve">
+    <value>Remover a taxa mínima das sobreposições</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSymptom" xml:space="preserve">
+    <value>Para jogos limitados a 60 FPS ou ruins enquanto há uma sobreposição ou um vídeo na tela.</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSideEffect" xml:space="preserve">
+    <value>Efeito colateral: conteúdo lento também continua usando sobreposições, e a cintilação pode voltar. A Microsoft avisa que pode remover este valor.</value>
+  </data>
+  <data name="TroubleshootingTdrName" xml:space="preserve">
+    <value>Esperar mais antes de redefinir o driver de vídeo</value>
+  </data>
+  <data name="TroubleshootingTdrSymptom" xml:space="preserve">
+    <value>Para “o driver de vídeo parou de responder” ou programas que fecham em renderizações ou cálculos pesados. Espera 10 segundos em vez de 2.</value>
+  </data>
+  <data name="TroubleshootingTdrSideEffect" xml:space="preserve">
+    <value>Efeito colateral: um travamento real da GPU congela a tela por mais tempo. A Microsoft prevê este valor para testar drivers, e ele não corrige hardware nem overclock instáveis.</value>
+  </data>
+  <data name="TroubleshootingHagsName" xml:space="preserve">
+    <value>Desativar o agendamento de GPU acelerado por hardware</value>
+  </data>
+  <data name="TroubleshootingHagsSymptom" xml:space="preserve">
+    <value>Para engasgos, travamentos ou problemas de captura que começaram com o agendamento de GPU ativado.</value>
+  </data>
+  <data name="TroubleshootingHagsSideEffect" xml:space="preserve">
+    <value>Efeito colateral: recursos que dependem dele, como o DLSS Frame Generation, deixam de funcionar.</value>
+  </data>
+  <data name="TroubleshootingHagsConflict" xml:space="preserve">
+    <value>O agendamento de GPU já foi definido por outra chave do TweakHub. Desative antes “{0}” ou a correção de agendamento de GPU, a que estiver ativa.</value>
+  </data>
+  <data name="CheckMpoSetByTweakHub" xml:space="preserve">
+    <value>Você desativou o MPO no TweakHub (solução de problemas NVIDIA): é uma escolha sua, não um dano de outra ferramenta. Desfazer restaura o valor anterior.</value>
   </data>
   <data name="CheckMemoryManagement" xml:space="preserve">
     <value>Configurações do gerenciador de memória</value>
@@ -1196,4 +1275,218 @@ A remoção não pode ser desfeita pelo TweakHub. Um dispositivo removido só vo
   <data name="EnableAllDone" xml:space="preserve">
     <value>Dispositivos reativados: {0}</value>
   </data>
+  <data name="NvidiaAppTitle" xml:space="preserve"><value>Opções do NVIDIA App</value></data>
+  <data name="NvidiaAppDescription" xml:space="preserve"><value>As mesmas chaves do NVIDIA App. A NVIDIA não documenta onde elas ficam, então uma versão futura pode ignorar uma alteração feita aqui. Feche o NVIDIA App antes.</value></data>
+  <data name="NvidiaAppDriverDownloadName" xml:space="preserve"><value>Download automático de drivers</value></data>
+  <data name="NvidiaAppDriverDownloadExplain" xml:space="preserve"><value>Baixa sozinho os drivers novos e deixa você escolher quando instalar.</value></data>
+  <data name="NvidiaAppGameOptimizationName" xml:space="preserve"><value>Otimização automática de novos jogos</value></data>
+  <data name="NvidiaAppGameOptimizationExplain" xml:space="preserve"><value>Ajusta os gráficos dos jogos recém-adicionados conforme as sugestões da NVIDIA.</value></data>
+  <data name="NvidiaAppRestart" xml:space="preserve"><value>Reinicie o Windows para o NVIDIA App reconhecer a alteração.</value></data>
+  <data name="NvidiaUseValue" xml:space="preserve"><value>Usar: {0}</value></data>
+  <data name="NvidiaOn" xml:space="preserve"><value>Ativado</value></data>
+  <data name="NvidiaOff" xml:space="preserve"><value>Desativado</value></data>
+  <data name="NvidiaPresetLatest" xml:space="preserve"><value>o mais recente oferecido pelo driver</value></data>
+  <data name="NvidiaPreset" xml:space="preserve"><value>Predefinição {0}</value></data>
+  <data name="NvidiaAnisoOptimizationName" xml:space="preserve"><value>Otimização de amostra anisotrópica</value></data>
+  <data name="NvidiaAnisoOptimizationExplain" xml:space="preserve"><value>O driver usa menos amostras em texturas vistas em ângulo. O ganho é pequeno. Custo: as texturas podem cintilar um pouco.</value></data>
+  <data name="NvidiaGameFiltersName" xml:space="preserve"><value>Filtros de jogo e modo foto (Ansel)</value></data>
+  <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>Desativa o NVIDIA Ansel, o recurso do driver usado pelo modo foto e pelos filtros de jogo. Custo: nenhum dos dois funciona enquanto estiver desativado.</value></data>
+  <data name="NvidiaDlssPresetName" xml:space="preserve"><value>Predefinição do modelo DLSS</value></data>
+  <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>Faz os jogos com DLSS usarem a predefinição de modelo escolhida aqui. Sem efeito se a versão do DLSS do jogo não a tiver. A NVIDIA observa que os modelos mais novos custam mais desempenho nas RTX 20 e 30, que podem preferir a predefinição K. A predefinição mais recente funciona como "Recomendado" no NVIDIA App: K em Qualidade e Equilibrado, M em Desempenho, L em Ultradesempenho. Em jogos com anti-cheat (por exemplo, Call of Duty online) é melhor não usar: alguns jogadores relataram banimentos, embora isso não esteja comprovado.</value></data>
+  <data name="NvidiaDlssModeName" xml:space="preserve"><value>Modo do DLSS Super Resolution</value></data>
+  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>Faz os jogos com DLSS renderizarem no nível de qualidade escolhido aqui em vez do definido no jogo, quando o jogo permite. Qualidade é mais nítida que Desempenho, mas gera menos quadros. Em jogos com anti-cheat (por exemplo, Call of Duty online) é melhor não usar: alguns jogadores relataram banimentos, embora isso não esteja comprovado.</value></data>
+  <data name="NvidiaRayPresetName" xml:space="preserve"><value>Predefinição do DLSS Ray Reconstruction</value></data>
+  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>Jogos com DLSS Ray Reconstruction passam a usar o modelo mais recente oferecido pelo driver. Um modelo mais novo pode custar quadros ou mudar a aparência da imagem. Em jogos com anti-cheat (por exemplo, Call of Duty online) é melhor não usar: alguns jogadores relataram banimentos, embora isso não esteja comprovado.</value></data>
+  <data name="NvidiaFrameLimitName" xml:space="preserve"><value>Taxa máxima de quadros</value></data>
+  <data name="NvidiaFrameLimitExplain" xml:space="preserve"><value>Limita cada jogo pouco abaixo da taxa da tela, mantendo o G-SYNC ativo e reduzindo calor e ruído. Custo: nenhum jogo passa do limite, e sem G-SYNC mais quadros responderiam antes.</value></data>
+  <data name="NvidiaVsyncName" xml:space="preserve"><value>Sincronização vertical</value></data>
+  <data name="NvidiaVsyncExplain" xml:space="preserve"><value>Desligada tem o menor atraso, mas a imagem pode rasgar. Forçar ligada evita o rasgo (comum com G-SYNC) ao custo de algum atraso e de quadros presos à tela.</value></data>
+  <data name="NvidiaThreadedName" xml:space="preserve"><value>Otimização encadeada</value></data>
+  <data name="NvidiaThreadedExplain" xml:space="preserve"><value>Deixa o driver dividir o próprio trabalho entre vários núcleos, principalmente em jogos OpenGL. Ajuda quando o processador é o limite; alguns jogos antigos engasgam ou fecham.</value></data>
+  <data name="NvidiaRebarName" xml:space="preserve"><value>Resizable BAR</value></data>
+  <data name="NvidiaRebarExplain" xml:space="preserve"><value>A NVIDIA ativa o Resizable BAR jogo a jogo depois de testar. Forçar em todos pode reduzir o desempenho ou fechar alguns jogos, e só funciona com o Resizable BAR ativado na BIOS.</value></data>
+  <data name="NvidiaFps" xml:space="preserve"><value>{0} FPS</value></data>
+  <data name="NvidiaVsyncFast" xml:space="preserve"><value>Rápida</value></data>
+  <data name="NvidiaAutomatic" xml:space="preserve"><value>automático</value></data>
+  <data name="NvidiaDlssMode0" xml:space="preserve"><value>Desempenho</value></data>
+  <data name="NvidiaDlssMode1" xml:space="preserve"><value>Equilibrado</value></data>
+  <data name="NvidiaDlssMode2" xml:space="preserve"><value>Qualidade</value></data>
+  <data name="NvidiaDlssMode5" xml:space="preserve"><value>Ultradesempenho</value></data>
+  <data name="NvidiaDlssMode6" xml:space="preserve"><value>Personalizado</value></data>
+  <data name="NvidiaGsyncName" xml:space="preserve"><value>G-SYNC (taxa de atualização variável)</value></data>
+  <data name="NvidiaGsyncExplain" xml:space="preserve"><value>A tela acompanha os quadros do jogo, o que evita o rasgo. Tela cheia, o valor do driver, vale para jogos em tela cheia; em janela inclui os jogos em janela, mas alguns programas podem piscar. Requer uma tela G-SYNC ou G-SYNC Compatible, com G-SYNC ou FreeSync ativado também no menu da própria tela.</value></data>
+  <data name="NvidiaGsyncFullscreen" xml:space="preserve"><value>Tela cheia</value></data>
+  <data name="NvidiaGsyncWindowed" xml:space="preserve"><value>Tela cheia e em janela</value></data>
+  <data name="NvidiaFramePresetName" xml:space="preserve"><value>Modelo do DLSS Frame Generation</value></data>
+  <data name="NvidiaFramePresetExplain" xml:space="preserve"><value>Jogos com DLSS Frame Generation passam a usar o modelo mais recente do driver no lugar do próprio. Requer uma placa RTX 40 ou mais nova, e um modelo mais novo pode mudar a aparência da imagem. Em jogos com anti-cheat (por exemplo, Call of Duty online) é melhor não usar: alguns jogadores relataram banimentos, embora isso não esteja comprovado.</value></data>
+  <data name="CheckPowerPlan" xml:space="preserve"><value>Plano de energia de alto desempenho</value></data>
+  <data name="CheckPowerPlanExplain" xml:space="preserve"><value>Um plano de Alto desempenho ou Desempenho máximo está ativo. O TweakHub recomenda por padrão o Equilibrado, porque não consegue avaliar cada processador; isso não está necessariamente errado. Você pode trocar o plano em “Plano de energia”.</value></data>
+  <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>Plataforma de Máquina Virtual ativada</value></data>
+  <data name="CheckVirtualMachinePlatformExplain" xml:space="preserve"><value>Se você não a usa, é recomendado desativá-la: sem ela, o WSL 2, emuladores Android e alguns programas de máquina virtual param de funcionar. O script em “Scripts automatizados” desativa e outro reativa.</value></data>
+  <data name="CheckNvidiaPowerMode" xml:space="preserve"><value>NVIDIA prefere desempenho máximo</value></data>
+  <data name="CheckNvidiaPowerModeExplain" xml:space="preserve"><value>A placa de vídeo fica em frequências altas mesmo quando um jogo não precisa delas. A guia NVIDIA desta página pode usar a energia ideal e desfazer a alteração.</value></data>
+  <data name="CheckNvidiaAnsel" xml:space="preserve"><value>NVIDIA Ansel ativado</value></data>
+  <data name="CheckNvidiaAnselExplain" xml:space="preserve"><value>O Ansel é o modo foto e os filtros de jogo da NVIDIA e vem ativado. Se você não o usa, é recomendado desativar; a guia NVIDIA desta página faz isso e pode desfazer.</value></data>
+  <data name="NipTitle" xml:space="preserve"><value>Arquivos do NVIDIA Profile Inspector (.nip)</value></data>
+  <data name="NipDescription" xml:space="preserve"><value>Salva em um arquivo as configurações que você alterou no perfil global do driver, ou carrega um arquivo desse tipo. A importação altera somente as configurações listadas no arquivo e pode ser desfeita. Perfis de jogos específicos não são importados.</value></data>
+  <data name="NipImport" xml:space="preserve"><value>Importar arquivo…</value></data>
+  <data name="NipExport" xml:space="preserve"><value>Exportar para arquivo…</value></data>
+  <data name="NipUndo" xml:space="preserve"><value>Desfazer a última importação</value></data>
+  <data name="NipExported" xml:space="preserve"><value>Configurações exportadas: {0}</value></data>
+  <data name="NipImportConfirm" xml:space="preserve"><value>Estes valores serão gravados no perfil global. Os atuais são salvos antes.</value></data>
+  <data name="NipUndoConfirm" xml:space="preserve"><value>Estas configurações voltam ao que eram antes da última importação.</value></data>
+  <data name="NipChanges" xml:space="preserve"><value>Configurações a alterar: {0}. Já definidas: {1}.</value></data>
+  <data name="NipImported" xml:space="preserve"><value>Configurações alteradas: {0}</value></data>
+  <data name="NipRefused" xml:space="preserve"><value>O driver recusou estas configurações: {0}</value></data>
+  <data name="NipSkippedHeader" xml:space="preserve"><value>Não importado:</value></data>
+  <data name="NipSkipPerGameProfile" xml:space="preserve"><value>{0}: perfil de um jogo (configurações: {1})</value></data>
+  <data name="NipSkipInvalidId" xml:space="preserve"><value>{0}: ID de configuração inválido</value></data>
+  <data name="NipSkipUnsupportedType" xml:space="preserve"><value>{0}: tipo de valor sem suporte</value></data>
+  <data name="NipSkipInvalidValue" xml:space="preserve"><value>{0}: valor inválido</value></data>
+  <data name="NipSkipDuplicate" xml:space="preserve"><value>{0}: aparece duas vezes, o primeiro valor é usado</value></data>
+  <data name="NipSkipTooMany" xml:space="preserve"><value>{0}: configurações demais no arquivo</value></data>
+  <data name="NipSkipUnknownToDriver" xml:space="preserve"><value>{0}: este driver não conhece a configuração</value></data>
+  <data name="NipSkipTypeMismatch" xml:space="preserve"><value>{0}: o driver usa outro tipo de valor</value></data>
+  <data name="NipSkipCannotBackUp" xml:space="preserve"><value>{0}: o valor atual não pode ser salvo, por isso não é alterado</value></data>
+  <data name="NipInvalidFile" xml:space="preserve"><value>Este não é um arquivo .nip legível: {0}</value></data>
+  <data name="NipBinary" xml:space="preserve"><value>dados binários, {0} bytes</value></data>
+  <data name="AmdTitle" xml:space="preserve">
+    <value>Configurações do driver AMD</value>
+  </data>
+  <data name="AmdDescription" xml:space="preserve">
+    <value>Configurações gráficas globais do driver AMD, as mesmas do AMD Software: Adrenalin Edition. Um perfil de jogo no AMD Software pode substituí-las. Escolha só o que precisar: o ganho depende do jogo e não é garantido.</value>
+  </data>
+  <data name="AmdCard" xml:space="preserve">
+    <value>Placa de vídeo: {0}</value>
+  </data>
+  <data name="AmdUnavailable" xml:space="preserve">
+    <value>Não disponível: o driver AMD não está instalado ou não responde.</value>
+  </data>
+  <data name="AmdUnsupported" xml:space="preserve">
+    <value>Não disponível nesta placa de vídeo ou versão do driver.</value>
+  </data>
+  <data name="AmdNeedsAdministrator" xml:space="preserve">
+    <value>O Windows pede direitos de administrador para esta alteração. Inicie o TweakHub como administrador e tente novamente.</value>
+  </data>
+  <data name="AmdNeedsSoftware" xml:space="preserve">
+    <value>O AMD Software não está em execução, e o driver só oferece esta configuração enquanto ele está. Abra-o e atualize esta página.</value>
+  </data>
+  <data name="AmdError" xml:space="preserve">
+    <value>O driver AMD retornou um erro ({0}).</value>
+  </data>
+  <data name="AmdAntiLagName" xml:space="preserve">
+    <value>Radeon Anti-Lag (redução de atraso)</value>
+  </data>
+  <data name="AmdAntiLagExplain" xml:space="preserve">
+    <value>Impede que o processador se adiante demais em relação à placa de vídeo, para que mouse e teclado respondam mais rápido quando a placa de vídeo é o limite. Não funciona junto com o Radeon Chill: ativar um desativa o outro.</value>
+  </data>
+  <data name="AmdChillName" xml:space="preserve">
+    <value>Radeon Chill (economia)</value>
+  </data>
+  <data name="AmdChillExplain" xml:space="preserve">
+    <value>Reduz a taxa de quadros quando pouca coisa se move na tela, para menos calor e ruído. A taxa de quadros passa a variar o tempo todo, então deixe desativado em jogos competitivos. Não funciona junto com o Anti-Lag nem com o Radeon Boost.</value>
+  </data>
+  <data name="AmdBoostName" xml:space="preserve">
+    <value>Radeon Boost (aceleração)</value>
+  </data>
+  <data name="AmdBoostExplain" xml:space="preserve">
+    <value>Reduz a resolução enquanto a imagem se move rápido, para mais quadros por segundo. A imagem fica menos nítida nesses momentos. Funciona apenas em jogos compatíveis.</value>
+  </data>
+  <data name="AmdSharpeningName" xml:space="preserve">
+    <value>Radeon Image Sharpening (nitidez)</value>
+  </data>
+  <data name="AmdSharpeningExplain" xml:space="preserve">
+    <value>Deixa a imagem mais nítida, útil com upscaling ou um antisserrilhamento borrado. Algumas pessoas veem halos ao redor das bordas, então é questão de gosto.</value>
+  </data>
+  <data name="AmdEnhancedSyncName" xml:space="preserve">
+    <value>Radeon Enhanced Sync (sincronização)</value>
+  </data>
+  <data name="AmdEnhancedSyncExplain" xml:space="preserve">
+    <value>Reduz o rasgo de imagem sem limitar a taxa de quadros à da tela. Desative se um jogo engasgar ou a tela ficar preta. Não funciona junto com a sincronização vertical.</value>
+  </data>
+  <data name="AmdVsyncName" xml:space="preserve">
+    <value>Aguardar atualização vertical</value>
+  </data>
+  <data name="AmdVsyncExplain" xml:space="preserve">
+    <value>A sincronização vertical elimina o rasgo de imagem, mas aumenta o atraso de entrada. O valor sugerido deixa cada jogo decidir. Sempre desativada pode ajudar quando o jogo não tem essa opção.</value>
+  </data>
+  <data name="AmdFrameLimitName" xml:space="preserve">
+    <value>Frame Rate Target Control (limite de quadros)</value>
+  </data>
+  <data name="AmdFrameLimitExplain" xml:space="preserve">
+    <value>Limita a taxa de quadros em todos os jogos em tela cheia. Um valor um pouco abaixo da taxa de atualização mantém uma tela FreeSync dentro da faixa dela; 60 significa menos calor e ruído.</value>
+  </data>
+  <data name="AmdTessellationName" xml:space="preserve">
+    <value>Tesselação</value>
+  </data>
+  <data name="AmdTessellationExplain" xml:space="preserve">
+    <value>Quanto detalhe os jogos podem acrescentar às superfícies. O valor sugerido deixa o driver AMD decidir. Um limite de 16x pode ajudar jogos antigos com tesselação extrema, com pouca diferença visível.</value>
+  </data>
+  <data name="AmdSuperResolutionName" xml:space="preserve">
+    <value>Radeon Super Resolution (upscaling)</value>
+  </data>
+  <data name="AmdSuperResolutionExplain" xml:space="preserve">
+    <value>Amplia a imagem de jogos em tela cheia que rodam abaixo da resolução da tela, para mais quadros por segundo. O driver também ativa o dimensionamento pela GPU. Se o jogo tiver FSR, use-o no lugar: fica melhor.</value>
+  </data>
+  <data name="AmdFluidMotionName" xml:space="preserve">
+    <value>AMD Fluid Motion Frames (geração de quadros)</value>
+  </data>
+  <data name="AmdFluidMotionExplain" xml:space="preserve">
+    <value>O driver insere quadros gerados entre os reais. O movimento parece mais suave, mas o atraso de entrada aumenta, por isso combina com jogos mais lentos que já rodam bem.</value>
+  </data>
+  <data name="AmdShaderCacheName" xml:space="preserve">
+    <value>Cache de sombreamento</value>
+  </data>
+  <data name="AmdShaderCacheExplain" xml:space="preserve">
+    <value>Guarda em disco os shaders compilados, assim os jogos não precisam prepará-los de novo e engasgar. Sempre ativado faz isso para todos os programas e usa mais espaço em disco. Reinicie o Windows depois. Atualizações de driver podem redefini-lo.</value>
+  </data>
+  <data name="AmdUlpsName" xml:space="preserve">
+    <value>Estado de energia ultrabaixa (ULPS)</value>
+  </data>
+  <data name="AmdUlpsExplain" xml:space="preserve">
+    <value>Permite que uma placa de vídeo ociosa se desligue quase por completo. Deixe ativado, a menos que a placa cause telas pretas ou travamentos ao despertar, ou que uma ferramenta de monitoramento não consiga lê-la. Desativado consome mais energia em repouso. Reinicie o Windows depois.</value>
+  </data>
+  <data name="AmdVsyncAppOff" xml:space="preserve">
+    <value>desativada, a menos que o jogo peça</value>
+  </data>
+  <data name="AmdVsyncAppOn" xml:space="preserve">
+    <value>ativada, a menos que o jogo peça o contrário</value>
+  </data>
+  <data name="AmdOptimized" xml:space="preserve">
+    <value>escolhido pelo driver AMD</value>
+  </data>
+  <data name="AmdAppSettings" xml:space="preserve">
+    <value>o jogo decide</value>
+  </data>
+  <data name="AmdLimit" xml:space="preserve">
+    <value>no máximo {0}x</value>
+  </data>
+  <data name="AmdAlwaysOn" xml:space="preserve">
+    <value>sempre ativado</value>
+  </data>
+  <data name="AmdSoftwareTitle" xml:space="preserve">
+    <value>Software da AMD em segundo plano</value>
+  </data>
+  <data name="AmdSoftwareDescription" xml:space="preserve">
+    <value>O driver AMD também instala serviços e tarefas agendadas. Você pode desativá-los e reativá-los na página Inicialização. Mantenha "AMD External Events Utility" ativado se usar FreeSync. Para remover partes inteiras do AMD Software, há o Radeon Software Slimmer em Ferramentas externas.</value>
+  </data>
+  <data name="AmdOpenStartup" xml:space="preserve">
+    <value>Mostrar itens da AMD na página Inicialização</value>
+  </data>
+  <data name="AmdOpenSlimmer" xml:space="preserve">
+    <value>Radeon Software Slimmer em Ferramentas externas</value>
+  </data>
+  <data name="RuleAmdStreamingAudio" xml:space="preserve"><value>Dispositivo de áudio virtual do AMD Software, usado pelo AMD Noise Suppression e por transmissões.</value></data>
+  <data name="RuleAmdStreamingAudioBreaks" xml:space="preserve"><value>O AMD Noise Suppression e o som do AMD Link ou de gravações que passam por ele.</value></data>
+  <data name="UnusedAmdStreamingAudio" xml:space="preserve"><value>Dispositivo de áudio virtual do AMD Software, não é o seu dispositivo padrão de reprodução ou gravação. Mantenha se você usa o AMD Noise Suppression.</value></data>
+  <data name="AmdQuietTitle" xml:space="preserve"><value>Extras do AMD Software</value></data>
+  <data name="AmdQuietDescription" xml:space="preserve"><value>Desliga a sobreposição, o navegador integrado, o menu da bandeja, os anúncios, as notificações, os tutoriais, as animações, as teclas de atalho e a detecção de problemas do Adrenalin, deixa as atualizações manuais e oculta a oferta do AMD Privacy View até a próxima busca por atualizações.</value></data>
+  <data name="AmdQuietApply" xml:space="preserve"><value>Desligar tudo</value></data>
+  <data name="AmdQuietConfirm" xml:space="preserve"><value>Desligar todos esses extras do AMD Software e as atualizações automáticas? O AMD Software é fechado antes.</value></data>
+  <data name="AmdQuietRestoreConfirm" xml:space="preserve"><value>Restaurar as configurações anteriores às mudanças do TweakHub? O AMD Software é fechado antes.</value></data>
+  <data name="AmdQuietDone" xml:space="preserve"><value>Pronto. Abra o AMD Software quando precisar: Super Resolution e Fluid Motion Frames só funcionam com ele aberto.</value></data>
+  <data name="AmdQuietRestored" xml:space="preserve"><value>As configurações anteriores voltaram.</value></data>
+  <data name="NvidiaPresetDefault" xml:space="preserve"><value>o padrão da NVIDIA</value></data>
+  <data name="NvidiaAppUsageDataName" xml:space="preserve"><value>Dados de uso enviados à NVIDIA</value></data>
+  <data name="NvidiaAppUsageDataExplain" xml:space="preserve"><value>Configuração do PC e uso de jogos e apps que o NVIDIA App envia à NVIDIA. Os dados necessários para o app funcionar continuam sendo enviados.</value></data>
 </root>

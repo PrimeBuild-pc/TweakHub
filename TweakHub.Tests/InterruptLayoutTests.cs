@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using TweakHub.Localization;
 using TweakHub.Services;
 
 namespace TweakHub.Tests;
@@ -37,6 +38,21 @@ public class InterruptLayoutTests
     }
 
     [Test]
+    public void TheSharedCoreNoteIsAlsoTrueOnHybridCpusWithMoreThanSixCores()
+    {
+        // Core Ultra 7 258V: 4 P-cores (CPU 0-3) and 4 LP E-cores, so 8 cores but only 3 to choose from.
+        Assert.That(InterruptLayoutPlanner.Plan(Cpus(8, smt: 1, efficiency: core => (byte)(core < 4 ? 1 : 0)), []).SharedNetworkAudio, Is.True);
+
+        var manager = new System.Resources.ResourceManager("TweakHub.Resources.Maintenance", typeof(L).Assembly);
+        Assert.Multiple(() =>
+        {
+            foreach (var (code, _) in L.Languages)
+                Assert.That(manager.GetString("LayoutNoteShared", new System.Globalization.CultureInfo(code)),
+                    Does.Not.Contain("6").And.Not.Contain("شش"), code);
+        });
+    }
+
+    [Test]
     public void HybridUsesOnlyPerformanceCores()
     {
         // 8 P-cores with SMT (CPU 0-15, class 1), then 16 E-cores (class 0).
@@ -45,6 +61,28 @@ public class InterruptLayoutTests
         var layout = InterruptLayoutPlanner.Plan(cpus, []);
         Assert.That(layout.HybridPerformanceOnly, Is.True);
         Assert.That(layout.CpuByRole.Values, Has.All.InRange(2, 15));
+    }
+
+    [Test]
+    public void OnHybridCpusOnlyCachesWithPerformanceCoresCount()
+    {
+        // Four P-cores with SMT and eight compact cores with a smaller L3 of their own (Ryzen AI 300).
+        var compact = InterruptLayoutPlanner.Plan(Cpus(12, efficiency: core => (byte)(core < 4 ? 1 : 0)),
+            [new(Mask(0, 8), 16 << 20), new(Mask(8, 16), 8 << 20)]);
+        // Six P-cores, eight E-cores and two low-power E-cores, if Windows gives the last two a cache group of their own.
+        var lowPower = InterruptLayoutPlanner.Plan(Cpus(16, smt: 1, efficiency: core => (byte)(core < 6 ? 2 : core < 14 ? 1 : 0)),
+            [new(Mask(0, 14), 24 << 20), new(Mask(14, 2), 2 << 20)]);
+        // P-cores in both groups: the choice between them still applies.
+        var both = InterruptLayoutPlanner.Plan(Cpus(16, smt: 1, efficiency: core => (byte)(core % 8 < 5 ? 1 : 0)),
+            [new(Mask(0, 8), 32 << 20), new(Mask(8, 8), 32 << 20)]);
+        Assert.Multiple(() =>
+        {
+            Assert.That(compact.CpuByRole.Values, Is.EqualTo(new[] { 6, 4, 2, 2 }));
+            Assert.That(compact.CacheGroupChosen, Is.False, "nothing was chosen, so nothing is claimed");
+            Assert.That(lowPower.CpuByRole.Values, Is.EqualTo(new[] { 5, 4, 3, 2 }));
+            Assert.That(both.CpuByRole.Values, Is.EqualTo(new[] { 12, 11, 10, 9 }));
+            Assert.That(both.CacheGroupChosen, Is.True);
+        });
     }
 
     [Test]
@@ -273,6 +311,44 @@ public class InterruptLayoutTests
     }
 
     [Test]
+    public void TheUsbControllerWithTheMouseKeepsItsCoreForInput()
+    {
+        static InterruptDevice Controller(string id, bool working = true) =>
+            new(id, "xHCI", "USB", true, true, 8, InterruptPriority.Undefined, 0, 0, Working: working);
+        var layout = InterruptLayoutPlanner.Plan(Cpus(8), []);
+        int usbCore = layout.CpuByRole[InterruptRole.Usb], other = layout.CpuByRole[InterruptRole.Network], audio = layout.CpuByRole[InterruptRole.Audio];
+        var usb = new Dictionary<string, UsbControllerUse>
+        {
+            ["CAMERA"] = new(false, false, true, []), ["MOUSE"] = new(true, false, false, []),
+            ["KEYBOARD"] = new(false, true, false, []), ["DAC"] = new(false, false, false, ["DAC"])
+        };
+        IEnumerable<int> CpusOf(params InterruptDevice[] devices) => InterruptLayoutPlanner.Rows(layout, devices, usb).Select(row => row.Cpu);
+        Assert.Multiple(() =>
+        {
+            Assert.That(CpusOf(Controller("CAMERA"), Controller("MOUSE"), Controller("KEYBOARD"), Controller("DAC"), Controller("EMPTY")),
+                Is.EqualTo(new[] { other, usbCore, usbCore, audio, other }));
+            Assert.That(CpusOf(Controller("CAMERA"), Controller("EMPTY")), Is.EqualTo(new[] { usbCore, usbCore }), "no mouse found: as before");
+            Assert.That(CpusOf(Controller("CAMERA"), Controller("MOUSE", working: false)), Is.EqualTo(new[] { usbCore, usbCore }), "a disabled controller has no precedence");
+        });
+    }
+
+    [Test]
+    public void ADacCanOnlyMoveToAWorkingControllerWithoutInput()
+    {
+        static InterruptDevice Controller(string id, bool working = true) =>
+            new(id, "xHCI", "USB", true, true, 8, InterruptPriority.Undefined, 0, 0, Working: working);
+        var layout = InterruptLayoutPlanner.Plan(Cpus(8), []);
+        var usb = new Dictionary<string, UsbControllerUse> { ["SHARED"] = new(true, false, false, ["DAC"]), ["KEYBOARD"] = new(false, true, false, []) };
+        bool Free(params InterruptDevice[] devices) => InterruptLayoutPlanner.HasUsbWithoutInput(InterruptLayoutPlanner.Rows(layout, devices, usb), usb);
+        Assert.Multiple(() =>
+        {
+            Assert.That(Free(Controller("SHARED"), Controller("KEYBOARD")), Is.False);
+            Assert.That(Free(Controller("SHARED"), Controller("EMPTY", working: false)), Is.False);
+            Assert.That(Free(Controller("SHARED"), Controller("EMPTY")), Is.True);
+        });
+    }
+
+    [Test]
     public void DisabledDevicesAndCardsWithoutALinkGetNoMask()
     {
         static InterruptDevice Nic(string id, bool working = true, bool? link = true) =>
@@ -303,12 +379,85 @@ public class InterruptLayoutTests
     }
 
     [Test]
-    public void ResetCheckFindsTheDeviceOfAnAffinityKey()
+    public void DriftCheckFindsTheDeviceOfAnInterruptKey()
     {
-        Assert.That(InterruptService.AffinityKeyDevice(
+        Assert.That(InterruptService.InterruptKeyDevice(
+            @"HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\PCI\VEN_10DE&DEV_2684\4&1&0&0008\Device Parameters\Interrupt Management\MessageSignaledInterruptProperties"),
+            Is.EqualTo(@"PCI\VEN_10DE&DEV_2684\4&1&0&0008"));
+        Assert.That(InterruptService.InterruptKeyDevice(
             @"HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\PCI\VEN_1002&DEV_73A5&SUBSYS_05041043&REV_C0\6&e5c6fd0&0&00000019\Device Parameters\Interrupt Management\Affinity Policy"),
             Is.EqualTo(@"PCI\VEN_1002&DEV_73A5&SUBSYS_05041043&REV_C0\6&e5c6fd0&0&00000019"));
-        Assert.That(InterruptService.AffinityKeyDevice(@"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\X"), Is.Null);
+        Assert.That(InterruptService.InterruptKeyDevice(@"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\X"), Is.Null);
+    }
+
+    // Every value the service manages, as if TweakHub had written it.
+    private static Func<string, string, RegistryValueChange?> Written(InterruptDevice device, bool? msi, InterruptPriority? priority, ulong? mask)
+    {
+        var writes = InterruptService.BuildChanges(device, msi, priority, mask);
+        return (key, name) => writes.FirstOrDefault(change => change.KeyPath == key && change.ValueName == name);
+    }
+
+    [Test]
+    public void DriftIsAnySettingThatDiffersFromTheLastWrite()
+    {
+        if (!CpuTopology.Supported) Assert.Ignore("Needs at most 64 logical processors.");
+        var cpu = CpuTopology.AllowedMask & (~CpuTopology.AllowedMask + 1);
+        InterruptDevice Now(bool msi, InterruptPriority priority, int policy, ulong mask, string type = "Net", bool capable = true) =>
+            new(@"PCI\VEN_1&DEV_2\3", "Adapter", type, capable, msi, null, priority, policy, mask);
+        InterruptDrift? Drift(InterruptDevice now, bool? msi = true, InterruptPriority? priority = InterruptPriority.High, ulong? mask = null) =>
+            InterruptService.Drift(now, Written(now, msi, priority, mask ?? cpu));
+
+        var kept = Now(true, InterruptPriority.High, 4, cpu);
+        Assert.Multiple(() =>
+        {
+            Assert.That(Drift(kept), Is.Null, "still in effect");
+            Assert.That(InterruptService.Drift(kept, (_, _) => null), Is.Null, "never written by TweakHub");
+
+            var original = Drift(Now(false, InterruptPriority.Undefined, 0, 0))!;
+            Assert.That((original.Msi, original.Priority, original.AffinityMask), Is.EqualTo(((bool?)true, (InterruptPriority?)InterruptPriority.High, (ulong?)cpu)), "back at the original");
+
+            var other = Drift(Now(true, InterruptPriority.Low, 4, cpu << 1))!;
+            Assert.That((other.Msi, other.Priority, other.AffinityMask), Is.EqualTo(((bool?)null, (InterruptPriority?)InterruptPriority.High, (ulong?)cpu)), "changed to another value");
+
+            var partial = Drift(Now(false, InterruptPriority.High, 4, cpu))!;
+            Assert.That((partial.Msi, partial.Priority, partial.AffinityMask), Is.EqualTo(((bool?)true, (InterruptPriority?)null, (ulong?)null)), "only MSI is gone");
+
+            // Automatic affinity writes "no policy": the driver's own policy is fine, another fixed choice is not.
+            Assert.That(Drift(Now(true, InterruptPriority.High, 0, 0), mask: 0), Is.Null);
+            Assert.That(Drift(Now(true, InterruptPriority.High, 3, 0), mask: 0), Is.Null);
+            Assert.That(Drift(Now(true, InterruptPriority.High, 4, cpu), mask: 0)!.AffinityMask, Is.Zero);
+
+            // The guards of a normal apply also hold here.
+            Assert.That(Drift(Now(false, InterruptPriority.High, 4, cpu, "SCSIAdapter")), Is.Null, "MSI of storage is never written");
+            Assert.That(Drift(Now(false, InterruptPriority.High, 4, cpu, capable: false)), Is.Null, "the driver no longer declares MSI");
+            if (CpuTopology.AllowedMask != ulong.MaxValue)
+                Assert.That(Drift(Now(true, InterruptPriority.High, 0, 0), mask: ~CpuTopology.AllowedMask), Is.Null, "processors this PC no longer has");
+        });
+    }
+
+    [Test]
+    public void DevicesWhoseDriverSpreadsInterruptsAreLeftAlone()
+    {
+        var device = new InterruptDevice(@"PCI\NET\1", "Network", "Net", true, true, 8, InterruptPriority.Undefined, InterruptDevice.SpreadMessagesPolicy, 0);
+        var layout = InterruptLayoutPlanner.Plan(Cpus(8), []);
+        RegistryValueChange? Written(string key, string name) =>
+            InterruptService.BuildChanges(device, null, null, CpuTopology.AllowedMask & (~CpuTopology.AllowedMask + 1)).FirstOrDefault(change => change.KeyPath == key && change.ValueName == name);
+        Assert.Multiple(() =>
+        {
+            Assert.That(InterruptLayoutPlanner.Rows(layout, [device]), Is.Empty);
+            Assert.That(InterruptLayoutPlanner.Rows(layout, [device with { Policy = 0 }]), Has.Count.EqualTo(1));
+            Assert.That(InterruptService.Drift(device, Written), Is.Null, "the driver's choice is not reported as a change to undo");
+            Assert.That(InterruptService.Drift(device with { Policy = 0 }, Written), Is.Not.Null);
+        });
+    }
+
+    [Test]
+    public void DriftTextNamesOnlyTheSettingsThatChanged()
+    {
+        var device = new InterruptDevice(@"PCI\A\1", "Adapter", "Net", true, false, null, InterruptPriority.Undefined, 0, 0);
+        Assert.That(new InterruptDrift(device, true, null, null).Text, Is.EqualTo($"Adapter · {L.Get("Devices:InterruptMsi")}"));
+        Assert.That(new InterruptDrift(device with { Name = "" }, null, InterruptPriority.High, 1).Text,
+            Is.EqualTo($@"PCI\A\1 · {L.Get("Devices:ColumnPriority")}, {L.Get("Devices:ColumnAffinity")}"));
     }
 
     [Test]

@@ -409,7 +409,7 @@ Posizione del backup: {1}</value>
     <value>Applica tutte le ottimizzazioni consigliate</value>
   </data>
   <data name="ApplyAllRecommendedMessage" xml:space="preserve">
-    <value>Verranno applicati il set per prestazioni e massima privacy e la modalità Sicurezza di Windows Update. Sono inclusi criteri privacy ad alto impatto che possono disabilitare funzioni di Windows o integrazioni dei dispositivi. SysMain, Prefetch e ottimizzazioni a schermo intero resteranno invariati perché disabilitarli può ridurre le prestazioni; il preset di rete a bassa latenza resta a tua scelta.
+    <value>Verranno applicati i tweak con una fonte verificata e un costo nullo o ridotto, più la modalità Sicurezza di Windows Update. Alcuni criteri per la privacy disattivano funzioni di Windows come Copilot e Recall. Tutti gli altri tweak restano una tua scelta.
 
 Un backup sarà creato automaticamente prima di applicare le modifiche.</value>
   </data>
@@ -838,10 +838,10 @@ Su Home puoi comunque sospendere gli aggiornamenti fino a 5 settimane da Imposta
     <value>connessa</value>
   </data>
   <data name="RevertedTweaksTitle" xml:space="preserve">
-    <value>Tweak annullati da Windows</value>
+    <value>Tweak non più attivi</value>
   </data>
   <data name="RevertedTweaksMessage" xml:space="preserve">
-    <value>TweakHub ha applicato questi tweak, ma le loro impostazioni sono tornate ai valori precedenti, di solito dopo un aggiornamento di Windows: {0}. Riapplicandoli il backup originale resta lo stesso, quindi Ripristina riporta comunque i valori originali.</value>
+    <value>TweakHub ha applicato questi tweak, ma da allora le loro impostazioni sono cambiate, del tutto o in parte: {0}. Se li riapplichi, il backup originale resta: Ripristina riporta sempre i valori originali.</value>
   </data>
   <data name="RevertedTweaksReapply" xml:space="preserve">
     <value>Riapplica</value>
@@ -965,7 +965,7 @@ Su Home puoi comunque sospendere gli aggiornamenti fino a 5 settimane da Imposta
   <data name="DetailHibernation" xml:space="preserve"><value>Un portatile non può più salvare la sessione su disco prima che la batteria si esaurisca. Mantieni l’ibernazione se la usi per riprendere il lavoro.</value></data>
   <data name="DetailRestartWindows" xml:space="preserve"><value>Riavvia Windows per completare la verifica.</value></data>
   <data name="DetailNoRestart" xml:space="preserve"><value>Riavvio non necessario.</value></data>
-  <data name="DetailMicrosoftDocumentation" xml:space="preserve"><value>Documentazione Microsoft</value></data>
+  <data name="DetailDocumentation" xml:space="preserve"><value>Documentazione</value></data>
   <data name="TweakOperationBusy" xml:space="preserve"><value>È in corso un'altra operazione. Attendi che finisca, poi riprova.</value></data>
   <data name="TweakVerificationFailed" xml:space="preserve"><value>TweakHub non ha potuto verificare lo stato richiesto. Aggiorna e controlla lo stato attuale prima di riprovare.</value></data>
   <data name="RegistryChangedBeforeApply" xml:space="preserve"><value>Il valore del Registro è cambiato durante la preparazione. Aggiorna l'anteprima prima di riprovare.</value></data>
@@ -977,4 +977,16 @@ Su Home puoi comunque sospendere gli aggiornamenti fino a 5 settimane da Imposta
   <data name="ManualUpdatesName" xml:space="preserve"><value>Aggiornamenti di Windows manuali</value></data>
   <data name="ManualUpdatesDescription" xml:space="preserve"><value>Windows ti avvisa quando ci sono aggiornamenti e aspetta che premi il pulsante prima di scaricarli e installarli, senza riavviare da solo mentre hai eseguito l'accesso. Installali tu: un aggiornamento lasciato in attesa è un rischio per la sicurezza. Windows Home può ignorare questa impostazione.</value></data>
   <data name="ManualUpdatesDisabledMode" xml:space="preserve"><value>Windows Update è in modalità Disabilitata, quindi questo interruttore non può funzionare. Applica prima un'altra modalità in cima alla pagina. Non è stato modificato nulla.</value></data>
+  <data name="EvidenceMeasured" xml:space="preserve"><value>Misurato</value></data>
+  <data name="EvidenceMeasuredHint" xml:space="preserve"><value>Il progetto TweakHub ha misurato direttamente questo effetto.</value></data>
+  <data name="EvidenceDocumented" xml:space="preserve"><value>Documentato</value></data>
+  <data name="EvidenceDocumentedHint" xml:space="preserve"><value>Una fonte che abbiamo verificato, collegata nei dettagli, descrive questa impostazione e che cosa fa. Non promette un PC più veloce.</value></data>
+  <data name="EvidenceAnecdotal" xml:space="preserve"><value>Aneddotico</value></data>
+  <data name="EvidenceAnecdotalHint" xml:space="preserve"><value>Nessuna fonte affidabile conferma l’effetto, solo segnalazioni di utenti. Non fa mai parte del set consigliato.</value></data>
+  <data name="CostFree" xml:space="preserve"><value>Nessun costo</value></data>
+  <data name="CostFreeHint" xml:space="preserve"><value>Non rinunci a nulla che noteresti normalmente.</value></data>
+  <data name="CostSmall" xml:space="preserve"><value>Costo ridotto</value></data>
+  <data name="CostSmallHint" xml:space="preserve"><value>Rinunci a una funzione secondaria o a poche risorse.</value></data>
+  <data name="CostHigh" xml:space="preserve"><value>Costo elevato</value></data>
+  <data name="CostHighHint" xml:space="preserve"><value>Rinunci a una funzione o protezione importante, oppure consumi sensibilmente più energia. Non fa mai parte del set consigliato.</value></data>
 </root>

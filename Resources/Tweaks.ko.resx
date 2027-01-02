@@ -409,7 +409,7 @@ TweakHub는 저장해 둔 원래 값을 복원합니다.</value>
     <value>권장 트윅 모두 적용</value>
   </data>
   <data name="ApplyAllRecommendedMessage" xml:space="preserve">
-    <value>성능 및 최대 개인정보 보호 세트와 ‘보안’ Windows 업데이트 모드를 적용합니다. Windows 기능이나 장치 연동을 끌 수 있는 영향이 큰 개인정보 정책이 포함됩니다. SysMain, Prefetch, 전체 화면 최적화는 끄면 성능이 떨어질 수 있어 그대로 두며, 저지연 네트워크 프리셋은 직접 선택하도록 남겨 둡니다.
+    <value>출처를 확인했고 손실이 없거나 작은 조정과 ‘보안’ Windows 업데이트 모드를 적용합니다. 일부 개인정보 정책은 Copilot, Recall 같은 Windows 기능을 끕니다. 나머지 조정은 직접 선택하세요.
 
 변경을 적용하기 전에 백업이 자동으로 만들어집니다.</value>
   </data>
@@ -838,10 +838,10 @@ Home에서도 설정 &gt; Windows 업데이트에서 최대 5주까지 업데이
     <value>연결됨</value>
   </data>
   <data name="RevertedTweaksTitle" xml:space="preserve">
-    <value>Windows가 되돌린 트윅</value>
+    <value>더 이상 적용되지 않는 조정</value>
   </data>
   <data name="RevertedTweaksMessage" xml:space="preserve">
-    <value>TweakHub가 적용한 다음 트윅의 설정이 이전 값으로 돌아갔습니다(보통 Windows 업데이트 후): {0}. 다시 적용해도 원래 백업은 유지되므로 ‘복원’은 여전히 원래 값을 되돌립니다.</value>
+    <value>TweakHub에서 적용한 다음 조정의 설정이 이후 일부 또는 전부 변경되었습니다: {0}. 다시 적용해도 원래 백업은 유지되므로 복원하면 원래 값으로 돌아갑니다.</value>
   </data>
   <data name="RevertedTweaksReapply" xml:space="preserve">
     <value>다시 적용</value>
@@ -965,7 +965,7 @@ Home에서도 설정 &gt; Windows 업데이트에서 최대 5주까지 업데이
   <data name="DetailHibernation" xml:space="preserve"><value>노트북은 배터리가 다 떨어지기 전에 세션을 디스크에 저장할 수 없게 됩니다. 작업 재개에 최대 절전 모드를 사용한다면 계속 켜 두세요.</value></data>
   <data name="DetailRestartWindows" xml:space="preserve"><value>확인을 마치려면 Windows를 다시 시작하세요.</value></data>
   <data name="DetailNoRestart" xml:space="preserve"><value>다시 시작할 필요 없음.</value></data>
-  <data name="DetailMicrosoftDocumentation" xml:space="preserve"><value>Microsoft 문서</value></data>
+  <data name="DetailDocumentation" xml:space="preserve"><value>문서</value></data>
   <data name="TweakOperationBusy" xml:space="preserve"><value>다른 작업이 진행 중입니다. 끝날 때까지 기다린 후 다시 시도하세요.</value></data>
   <data name="TweakVerificationFailed" xml:space="preserve"><value>TweakHub가 요청한 상태를 확인하지 못했습니다. 새로 고침하고 현재 상태를 확인한 후 다시 시도하세요.</value></data>
   <data name="RegistryChangedBeforeApply" xml:space="preserve"><value>준비하는 동안 레지스트리 값이 변경되었습니다. 미리 보기를 새로 고친 후 다시 시도하세요.</value></data>
@@ -977,4 +977,16 @@ Home에서도 설정 &gt; Windows 업데이트에서 최대 5주까지 업데이
   <data name="ManualUpdatesName" xml:space="preserve"><value>Windows 업데이트 수동 설치</value></data>
   <data name="ManualUpdatesDescription" xml:space="preserve"><value>업데이트가 있으면 Windows가 알려 주고, 버튼을 누를 때까지 다운로드와 설치를 하지 않으며, 로그인해 있는 동안에는 스스로 다시 시작하지 않습니다. 업데이트는 직접 설치하세요. 미뤄 둔 업데이트는 보안 위험입니다. Windows Home은 이 설정을 무시할 수 있습니다.</value></data>
   <data name="ManualUpdatesDisabledMode" xml:space="preserve"><value>Windows 업데이트가 사용 안 함 모드이므로 이 스위치는 작동할 수 없습니다. 먼저 이 페이지 위쪽에서 다른 모드를 적용하세요. 아무것도 변경되지 않았습니다.</value></data>
+  <data name="EvidenceMeasured" xml:space="preserve"><value>측정됨</value></data>
+  <data name="EvidenceMeasuredHint" xml:space="preserve"><value>TweakHub 프로젝트가 이 효과를 직접 측정했습니다.</value></data>
+  <data name="EvidenceDocumented" xml:space="preserve"><value>문서화됨</value></data>
+  <data name="EvidenceDocumentedHint" xml:space="preserve"><value>확인한 출처(세부 정보에 링크)가 이 설정과 그 동작을 설명합니다. PC가 빨라진다고 보장하지는 않습니다.</value></data>
+  <data name="EvidenceAnecdotal" xml:space="preserve"><value>미확인</value></data>
+  <data name="EvidenceAnecdotalHint" xml:space="preserve"><value>효과를 확인해 주는 신뢰할 수 있는 출처가 없고 사용자 보고만 있습니다. 권장 세트에 포함되지 않습니다.</value></data>
+  <data name="CostFree" xml:space="preserve"><value>손실 없음</value></data>
+  <data name="CostFreeHint" xml:space="preserve"><value>평소에 알아차릴 만한 것을 잃지 않습니다.</value></data>
+  <data name="CostSmall" xml:space="preserve"><value>작은 손실</value></data>
+  <data name="CostSmallHint" xml:space="preserve"><value>사소한 기능이나 약간의 리소스를 포기합니다.</value></data>
+  <data name="CostHigh" xml:space="preserve"><value>큰 손실</value></data>
+  <data name="CostHighHint" xml:space="preserve"><value>중요한 기능이나 보호를 포기하거나 전력을 눈에 띄게 더 사용합니다. 권장 세트에 포함되지 않습니다.</value></data>
 </root>

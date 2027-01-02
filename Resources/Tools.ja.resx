@@ -388,7 +388,7 @@
     <value>対応ゲームの DLSS バージョンを管理</value>
   </data>
   <data name="DescriptionUpscalerInjectionAndCompatibilityLayerForSupported" xml:space="preserve">
-    <value>対応ゲーム用のアップスケーラー挿入、互換レイヤー</value>
+    <value>対応ゲーム用のアップスケーラー挿入、互換レイヤー。シングルプレイ専用：アンチチート対応ゲームでは BAN の恐れがあります。</value>
   </data>
   <data name="DescriptionCommunityDirectX12UpscalerAndFrameGeneration" xml:space="preserve">
     <value>コミュニティ製 DirectX 12 アップスケーラー、フレーム生成互換 MOD</value>
@@ -1450,4 +1450,322 @@ TweakHub は Windows を改変しない版をダウンロードし、SHA-256 を
   <data name="DescriptionPlatinumOptimizer" xml:space="preserve">
     <value>入力遅延、フレームタイム、不要機能削除、テレメトリ向けのオープンソース PowerShell スクリプト。多くの設定を変更します。内容を読み、先に復元ポイントを作成してください。TweakHub では戻せません。</value>
   </data>
+  <data name="DescriptionMagpie" xml:space="preserve">
+    <value>ウィンドウやウィンドウ表示のゲームを、FSR や Anime4K などのフィルターで全画面に拡大するオープンソースのアップスケーラー。</value>
+  </data>
+  <data name="DescriptionLosslessScaling" xml:space="preserve">
+    <value>ウィンドウ表示のゲームをアップスケールし、どのグラフィックカードでもフレーム生成を追加できる Steam の有料アプリ。生成フレームで映像は滑らかに見えますが、入力遅延が増えます。</value>
+  </data>
+  <data name="DescriptionRenoDX" xml:space="preserve">
+    <value>DirectX ゲームごとに HDR を追加または改善するオープンソースの MOD。アドオン対応版の ReShade が必要です。シングルプレイ専用：アンチチート対応ゲームでは BAN の恐れがあります。</value>
+  </data>
+  <data name="DescriptionRadeonSoftwareSlimmer" xml:space="preserve">
+    <value>AMD Radeon Software のインストーラー コンポーネント、サービス、スケジュールされたタスクを削減するオープンソース ツール。先に復元ポイントを作成してください。TweakHub では変更を元に戻せません。</value>
+  </data>
+  <data name="DescriptionDLSSTweaks" xml:space="preserve">
+    <value>DLAA、スケーリング比率、プリセットなど、DLSS の動作をゲームごとに変更します。プロジェクト ページに Nexus Mods のダウンロード先へのリンクがあります。シングルプレイ専用：アンチチート対応ゲームでは BAN の恐れがあります。</value>
+  </data>
+  <data name="DescriptionDlssgToFsr3" xml:space="preserve">
+    <value>DLSS Frame Generation を搭載したゲームで、それを AMD FSR 3 Frame Generation に置き換えます。シングルプレイ専用：アンチチート対応ゲームでは BAN の恐れがあります。</value>
+  </data>
+  <data name="DescriptionReShade" xml:space="preserve">
+    <value>シャープ化や色補正などの視覚効果をゲームに追加します。これは標準版です。RenoDX には reshade.me で配布されているアドオン対応版が必要です。</value>
+  </data>
+  <data name="DescriptionDisplayCommander" xml:space="preserve">
+    <value>ReShade のアドオンとして動作する、フレームレート制限とウィンドウ管理のツール。シングルプレイ専用：アンチチート対応ゲームでは BAN の恐れがあります。</value>
+  </data>
+  <data name="DescriptionNvUefiUnlocker" xml:space="preserve">
+    <value>危険を伴う上級者専用ツール：Windows の起動前に NVIDIA グラフィックカードの制限を変更する UEFI プログラムです。画面が真っ暗になったり、ドライバーがクラッシュしたりすることがあります。非公式で NVIDIA とは無関係です。先にプロジェクトのドキュメントを読んでください。TweakHub はページを開くだけです。</value>
+  </data>
+  <data name="DescriptionFirefox" xml:space="preserve">
+    <value>トラッキング防止機能と豊富な拡張機能を備えた独立系ブラウザー。</value>
+  </data>
+  <data name="DescriptionBrave" xml:space="preserve">
+    <value>広告とトラッカーを標準でブロックする Chromium ベースのブラウザー。</value>
+  </data>
+  <data name="DescriptionChrome" xml:space="preserve">
+    <value>Google のブラウザー。ほとんどの Web サイトがこのブラウザーで動作確認されています。</value>
+  </data>
+  <data name="DescriptionVivaldi" xml:space="preserve">
+    <value>画面を細かくカスタマイズできる Chromium ベースのブラウザー。無料ですが、オープンソースではありません。</value>
+  </data>
+  <data name="DescriptionOpera" xml:space="preserve">
+    <value>多くの機能を内蔵した Chromium ベースのブラウザー。無料ですが、オープンソースではありません。</value>
+  </data>
+  <data name="DescriptionLibreWolf" xml:space="preserve">
+    <value>プライバシー設定を強化し、テレメトリをなくした Firefox。</value>
+  </data>
+  <data name="DescriptionMullvadBrowser" xml:space="preserve">
+    <value>Tor Project と共同開発された、フィンガープリントによる追跡に強いプライバシー重視のブラウザー。VPN との併用が最適です。</value>
+  </data>
+  <data name="DescriptionTorBrowser" xml:space="preserve">
+    <value>Tor ネットワークを経由して匿名で閲覧します。速度は遅くなり、一部の Web サイトではブロックされます。</value>
+  </data>
+  <data name="DescriptionZenBrowser" xml:space="preserve">
+    <value>モダンな画面、垂直タブ、ワークスペースを備えた Firefox ベースのブラウザー。</value>
+  </data>
+  <data name="DescriptionFloorp" xml:space="preserve">
+    <value>画面をカスタマイズできる Firefox ベースのブラウザー。</value>
+  </data>
+  <data name="DescriptionWaterfox" xml:space="preserve">
+    <value>プライバシーを重視した軽量な Firefox ベースのブラウザー。</value>
+  </data>
+  <data name="DescriptionThorium" xml:space="preserve">
+    <value>速度を重視して最適化された Chromium。セキュリティ更新が Chrome より遅れることがあります。</value>
+  </data>
+  <data name="DescriptionLibreOffice" xml:space="preserve">
+    <value>文書、表計算、プレゼンテーション用の無料オフィス スイート。Microsoft Office のファイルも開けます。</value>
+  </data>
+  <data name="DescriptionOnlyOffice" xml:space="preserve">
+    <value>Microsoft Office に似た画面で、そのファイルとの互換性も高いオフィス スイート。</value>
+  </data>
+  <data name="DescriptionSumatraPDF" xml:space="preserve">
+    <value>PDF、電子書籍、コミック用の小さくて高速なリーダー。</value>
+  </data>
+  <data name="DescriptionPDFsam" xml:space="preserve">
+    <value>PDF ファイルを分割、結合、回転します。</value>
+  </data>
+  <data name="DescriptionNAPS2" xml:space="preserve">
+    <value>書類をスキャンして PDF にし、文字認識もできます。</value>
+  </data>
+  <data name="DescriptionNotepadPlusPlus" xml:space="preserve">
+    <value>タブ対応の高速なテキスト・コード エディター。</value>
+  </data>
+  <data name="DescriptionVSCodium" xml:space="preserve">
+    <value>Microsoft のテレメトリとブランド要素を取り除いた Visual Studio Code。</value>
+  </data>
+  <data name="DescriptionJoplin" xml:space="preserve">
+    <value>同期と暗号化に対応したノートと ToDo リスト。</value>
+  </data>
+  <data name="DescriptionLogseq" xml:space="preserve">
+    <value>リンクでつながるアウトライン形式のノート。PC に保存されます。</value>
+  </data>
+  <data name="DescriptionObsidian" xml:space="preserve">
+    <value>リンクでつながるノートを Markdown ファイルとして PC に保存します。無料ですが、オープンソースではありません。</value>
+  </data>
+  <data name="DescriptionCalibre" xml:space="preserve">
+    <value>電子書籍の整理、変換、閲覧ができます。</value>
+  </data>
+  <data name="DescriptionThunderbird" xml:space="preserve">
+    <value>どのプロバイダーでも使えるメール、カレンダー、連絡先アプリ。</value>
+  </data>
+  <data name="DescriptionPDF24" xml:space="preserve">
+    <value>PC 上で PDF ファイルの作成、結合、圧縮、編集ができるツール集。無料ですが、オープンソースではありません。</value>
+  </data>
+  <data name="DescriptionNanaZip" xml:space="preserve">
+    <value>Windows 11 のコンテキスト メニューに組み込まれる、モダンな 7-Zip。</value>
+  </data>
+  <data name="Description7Zip" xml:space="preserve">
+    <value>高い圧縮率でファイルを圧縮し、アーカイブを開きます。</value>
+  </data>
+  <data name="DescriptionPeaZip" xml:space="preserve">
+    <value>非常に多くの形式を開けるアーカイブ管理ソフト。</value>
+  </data>
+  <data name="DescriptionBleachBit" xml:space="preserve">
+    <value>キャッシュ、Cookie、一時ファイルを削除して空き容量を増やします。先にプレビューを確認してください。削除したものは復元できません。</value>
+  </data>
+  <data name="DescriptionCzkawka" xml:space="preserve">
+    <value>重複ファイル、似た画像、空のフォルダーを見つけます。</value>
+  </data>
+  <data name="DescriptionKopiaUI" xml:space="preserve">
+    <value>重複データを省いた暗号化バックアップを、ディスク、サーバー、クラウドに保存します。</value>
+  </data>
+  <data name="DescriptionDuplicati" xml:space="preserve">
+    <value>多くのクラウド サービスに対応した、スケジュール実行できる暗号化バックアップ。</value>
+  </data>
+  <data name="DescriptionVLC" xml:space="preserve">
+    <value>追加のコーデックなしで、ほぼすべての動画と音声ファイルを再生します。</value>
+  </data>
+  <data name="DescriptionMpcHc" xml:space="preserve">
+    <value>昔ながらの Windows 画面を備えた軽量な動画プレーヤー。</value>
+  </data>
+  <data name="DescriptionMpv" xml:space="preserve">
+    <value>主にキーボードで操作する、シンプルで高品質な動画プレーヤー。</value>
+  </data>
+  <data name="DescriptionMpvNet" xml:space="preserve">
+    <value>Windows のメニューと設定画面を備えた mpv 動画プレーヤー。</value>
+  </data>
+  <data name="DescriptionImageGlass" xml:space="preserve">
+    <value>多くの形式に対応した、すっきりとした高速な画像ビューアー。</value>
+  </data>
+  <data name="DescriptionNomacs" xml:space="preserve">
+    <value>画像を並べて比較できる軽量な画像ビューアー。</value>
+  </data>
+  <data name="DescriptionGIMP" xml:space="preserve">
+    <value>高度な写真編集とレタッチ。</value>
+  </data>
+  <data name="DescriptionKrita" xml:space="preserve">
+    <value>デジタル ペイントとイラスト制作。</value>
+  </data>
+  <data name="DescriptionInkscape" xml:space="preserve">
+    <value>ロゴ、アイコン、図を作成するベクター画像エディター。</value>
+  </data>
+  <data name="DescriptionPaintNet" xml:space="preserve">
+    <value>レイヤーと効果を使える簡単な画像エディター。無料ですが、オープンソースではありません。</value>
+  </data>
+  <data name="DescriptionAudacity" xml:space="preserve">
+    <value>複数トラックで音声を録音、編集します。</value>
+  </data>
+  <data name="DescriptionKdenlive" xml:space="preserve">
+    <value>マルチトラック対応の動画エディター。</value>
+  </data>
+  <data name="DescriptionOBSStudio" xml:space="preserve">
+    <value>画面の録画とライブ配信ができます。</value>
+  </data>
+  <data name="DescriptionHandBrake" xml:space="preserve">
+    <value>動画を変換、圧縮します。</value>
+  </data>
+  <data name="DescriptionFoobar2000" xml:space="preserve">
+    <value>カスタマイズできる軽量な音楽プレーヤー。無料ですが、オープンソースではありません。</value>
+  </data>
+  <data name="DescriptionAIMP" xml:space="preserve">
+    <value>プレイリストとイコライザーを備えた音楽プレーヤー。無料ですが、オープンソースではありません。</value>
+  </data>
+  <data name="DescriptionKeePassXC" xml:space="preserve">
+    <value>すべてを PC 上の 1 つの暗号化ファイルに保存するパスワード マネージャー。そのファイルのコピーを保管しておいてください。</value>
+  </data>
+  <data name="DescriptionBitwarden" xml:space="preserve">
+    <value>複数のデバイス間で同期するパスワード マネージャー。</value>
+  </data>
+  <data name="DescriptionCryptomator" xml:space="preserve">
+    <value>クラウドにアップロードする前にファイルを暗号化します。</value>
+  </data>
+  <data name="DescriptionVeraCrypt" xml:space="preserve">
+    <value>ドライブとコンテナーを暗号化します。パスワードがないとデータは復元できません。</value>
+  </data>
+  <data name="DescriptionLocalSend" xml:space="preserve">
+    <value>インターネットを使わず、ローカル ネットワーク経由で近くのデバイスとファイルを送受信します。</value>
+  </data>
+  <data name="DescriptionSyncthing" xml:space="preserve">
+    <value>クラウドを使わず、デバイス間で直接フォルダーを同期します。ブラウザーから管理します。</value>
+  </data>
+  <data name="DescriptionWireGuard" xml:space="preserve">
+    <value>高速でシンプルな VPN クライアント。サーバーまたはプロバイダーの設定が必要です。</value>
+  </data>
+  <data name="DescriptionProtonVPN" xml:space="preserve">
+    <value>Proton Mail の開発元による、無料プランのある VPN アプリ。</value>
+  </data>
+  <data name="DescriptionPortmaster" xml:space="preserve">
+    <value>アプリごとの通信を表示し、ブロックするファイアウォール。ほかのファイアウォール管理ソフトと併用しないでください。</value>
+  </data>
+  <data name="DescriptionSandboxiePlus" xml:space="preserve">
+    <value>プログラムを隔離して実行し、変更をシステムから切り離します。</value>
+  </data>
+  <data name="DescriptionSignal" xml:space="preserve">
+    <value>スマートフォンと連携する、エンドツーエンド暗号化のメッセージと通話。</value>
+  </data>
+  <data name="DescriptionTelegram" xml:space="preserve">
+    <value>すべてのデバイスで使えるクラウド型メッセージ アプリ。通常のチャットはエンドツーエンド暗号化されません。</value>
+  </data>
+  <data name="DescriptionDiscord" xml:space="preserve">
+    <value>ゲームやコミュニティ向けの音声、ビデオ、テキスト チャット。無料ですが、オープンソースではありません。</value>
+  </data>
+  <data name="DescriptionVesktop" xml:space="preserve">
+    <value>Vencord を内蔵した非公式の Discord アプリ。Discord の規約では改造クライアントは認められていません。</value>
+  </data>
+  <data name="DescriptionElement" xml:space="preserve">
+    <value>分散型の Matrix ネットワークを使う暗号化チャット。</value>
+  </data>
+  <data name="DescriptionEarTrumpet" xml:space="preserve">
+    <value>タスクバーからアプリごとに音量を調整できます。</value>
+  </data>
+  <data name="DescriptionDitto" xml:space="preserve">
+    <value>コピーした内容の履歴を保存し、検索できるようにします。</value>
+  </data>
+  <data name="DescriptionQuickLook" xml:space="preserve">
+    <value>スペース キーを押すとファイルをプレビューします。</value>
+  </data>
+  <data name="DescriptionFlameshot" xml:space="preserve">
+    <value>スクリーンショットを撮影し、注釈を付けられます。</value>
+  </data>
+  <data name="DescriptionGreenshot" xml:space="preserve">
+    <value>シンプルなエディターを備えた軽量なスクリーンショット ツール。</value>
+  </data>
+  <data name="DescriptionTranslucentTB" xml:space="preserve">
+    <value>タスクバーを透明にします。</value>
+  </data>
+  <data name="DescriptionRainmeter" xml:space="preserve">
+    <value>デスクトップ用のカスタマイズ可能なウィジェット。</value>
+  </data>
+  <data name="DescriptionAutoHotkey" xml:space="preserve">
+    <value>スクリプトでキーボード ショートカットや自動化を設定します。一部のオンライン ゲームでは使用が認められていません。</value>
+  </data>
+  <data name="DescriptionWindhawk" xml:space="preserve">
+    <value>タスクバー、スタート メニューなど、Windows の各部をカスタマイズする MOD。</value>
+  </data>
+  <data name="DescriptionSteam" xml:space="preserve">
+    <value>Valve のゲーム ストアとライブラリ。</value>
+  </data>
+  <data name="DescriptionHeroic" xml:space="preserve">
+    <value>Epic、GOG、Amazon のゲーム用オープンソース ランチャー。</value>
+  </data>
+  <data name="DescriptionPlaynite" xml:space="preserve">
+    <value>すべてのランチャーのゲームを 1 つのライブラリにまとめます。</value>
+  </data>
+  <data name="DescriptionGOGGalaxy" xml:space="preserve">
+    <value>DRM のない GOG ゲームのストアとライブラリ。</value>
+  </data>
+  <data name="DescriptionEpicGames" xml:space="preserve">
+    <value>Epic のゲーム ストアとライブラリ。公式ページを開きます。</value>
+  </data>
+  <data name="DescriptionPrismLauncher" xml:space="preserve">
+    <value>インスタンスと MOD を個別に管理できる Minecraft ランチャー。</value>
+  </data>
+  <data name="DescriptionLibreHardwareMonitor" xml:space="preserve">
+    <value>温度、ファン、電圧、クロック速度を監視するオープンソース ツール。</value>
+  </data>
+  <data name="CategoryBrowsers" xml:space="preserve">
+    <value>Web ブラウザー</value>
+  </data>
+  <data name="CategoryDocuments" xml:space="preserve">
+    <value>文書とノート</value>
+  </data>
+  <data name="CategoryMultimedia" xml:space="preserve">
+    <value>マルチメディアと制作</value>
+  </data>
+  <data name="CategoryCommunication" xml:space="preserve">
+    <value>チャットと通話</value>
+  </data>
+  <data name="CategoryPrivacyPasswords" xml:space="preserve">
+    <value>プライバシーとパスワード</value>
+  </data>
+  <data name="CategoryLaunchers" xml:space="preserve">
+    <value>ゲーム ランチャー</value>
+  </data>
+  <data name="PresetEssential" xml:space="preserve">
+    <value>必須アプリ</value>
+  </data>
+  <data name="PresetPrivacy" xml:space="preserve">
+    <value>プライバシー強化</value>
+  </data>
+  <data name="PresetGaming" xml:space="preserve">
+    <value>ゲーミング PC</value>
+  </data>
+  <data name="SetupTitle" xml:space="preserve">
+    <value>初回セットアップ</value>
+  </data>
+  <data name="SetupDescription" xml:space="preserve">
+    <value>プリセットを選び、一覧で選択されたアプリを確認してからインストールしてください。確定するまで何もインストールされません。</value>
+  </data>
+  <data name="RecommendedTitle" xml:space="preserve">
+    <value>この PC へのおすすめ</value>
+  </data>
+  <data name="ReasonNvidia" xml:space="preserve">
+    <value>NVIDIA グラフィックカードを検出</value>
+  </data>
+  <data name="ReasonAmd" xml:space="preserve">
+    <value>AMD グラフィックカードを検出</value>
+  </data>
+  <data name="ReasonRadeon6000" xml:space="preserve">
+    <value>Radeon RX 6000 以降を検出</value>
+  </data>
+  <data name="ReasonLaptop" xml:space="preserve">
+    <value>この PC はノート PC です</value>
+  </data>
+  <data name="ReasonDesktop" xml:space="preserve">
+    <value>この PC はデスクトップ PC です</value>
+  </data>
+  <data name="DescriptionANR" xml:space="preserve"><value>Apex Neural Rendering：DirectX 12 と Vulkan のゲーム向けのニューラル アップスケーリング、ノイズ除去、フレーム生成。NVIDIA、AMD、Intel 対応。シングルプレイ専用：アンチチート搭載ゲームでは BAN される恐れがあります。</value></data>
+  <data name="DescriptionWinRust" xml:space="preserve"><value>タスクバー、ファイル管理、検索、タスク マネージャー、ディスク クリーンアップを置き換える Rust 製ツール。コンポーネントは自分で選べます。エクスプローラーと Windows Search を無効にする場合があります。インストーラーは未署名です。</value></data>
+  <data name="WinRustInstallDetails" xml:space="preserve"><value>TweakHub は WinRust を公式の GitHub リリースからダウンロードし、SHA-256 を確認してインストーラーを起動します。インストールする内容はそこで選びます。タスクバーやエクスプローラーの置き換え、Windows Search の無効化が行われる場合があります。ファイルは未署名のため、Windows が警告することがあります。先に復元ポイントを作成してください。</value></data>
 </root>

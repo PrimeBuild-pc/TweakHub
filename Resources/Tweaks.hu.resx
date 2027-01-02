@@ -409,7 +409,7 @@ A mentés helye: {1}</value>
     <value>Minden ajánlott finomhangolás alkalmazása</value>
   </data>
   <data name="ApplyAllRecommendedMessage" xml:space="preserve">
-    <value>Ez alkalmazza a teljesítmény- és a maximális adatvédelmi készletet, valamint a „Biztonság” Windows Update módot. Nagy hatású adatvédelmi szabályzatokat is tartalmaz, amelyek letilthatnak Windows-funkciókat vagy eszközintegrációkat. A SysMain, a Prefetch és a teljes képernyős optimalizálások változatlanok maradnak, mert letiltásuk ronthatja a teljesítményt; az alacsony késleltetésű hálózati előbeállítást Önre bízzuk.
+    <value>Ez az ellenőrzött forrással rendelkező, költség nélküli vagy kis árú beállításokat, valamint a „Biztonság” Windows Update módot alkalmazza. Egyes adatvédelmi házirendek kikapcsolnak olyan Windows-funkciókat, mint a Copilot és a Recall. Minden más beállításról Ön dönt.
 
 A módosítások alkalmazása előtt automatikusan biztonsági mentés készül.</value>
   </data>
@@ -838,10 +838,10 @@ Home rendszeren a Gépház &gt; Windows Update menüben továbbra is legfeljebb 
     <value>csatlakoztatva</value>
   </data>
   <data name="RevertedTweaksTitle" xml:space="preserve">
-    <value>A Windows által visszaállított finomhangolások</value>
+    <value>Már nem érvényes módosítások</value>
   </data>
   <data name="RevertedTweaksMessage" xml:space="preserve">
-    <value>A TweakHub alkalmazta ezeket a finomhangolásokat, de a beállításaik visszaálltak a korábbi értékekre, általában Windows-frissítés után: {0}. Az újbóli alkalmazás megtartja az eredeti mentést, így a visszaállítás továbbra is az eredeti értékeket adja.</value>
+    <value>A TweakHub alkalmazta ezeket a módosításokat, de a beállításaik azóta részben vagy teljesen megváltoztak: {0}. Az újbóli alkalmazás megőrzi az eredeti mentést, így a Visszaállítás továbbra is az eredeti értékeket adja vissza.</value>
   </data>
   <data name="RevertedTweaksReapply" xml:space="preserve">
     <value>Újbóli alkalmazás</value>
@@ -965,7 +965,7 @@ Home rendszeren a Gépház &gt; Windows Update menüben továbbra is legfeljebb 
   <data name="DetailHibernation" xml:space="preserve"><value>A laptop többé nem tudja lemezre menteni a munkamenetet, mielőtt lemerül az akkumulátor. Tartsa meg a hibernálást, ha erre támaszkodik a munka folytatásához.</value></data>
   <data name="DetailRestartWindows" xml:space="preserve"><value>Az ellenőrzés befejezéséhez indítsa újra a Windowst.</value></data>
   <data name="DetailNoRestart" xml:space="preserve"><value>Nincs szükség újraindításra.</value></data>
-  <data name="DetailMicrosoftDocumentation" xml:space="preserve"><value>Microsoft-dokumentáció</value></data>
+  <data name="DetailDocumentation" xml:space="preserve"><value>Dokumentáció</value></data>
   <data name="TweakOperationBusy" xml:space="preserve"><value>Másik művelet van folyamatban. Várja meg a végét, majd próbálja újra.</value></data>
   <data name="TweakVerificationFailed" xml:space="preserve"><value>A TweakHub nem tudta igazolni a kért állapotot. Újrapróbálás előtt frissítsen, és ellenőrizze a jelenlegi állapotot.</value></data>
   <data name="RegistryChangedBeforeApply" xml:space="preserve"><value>A beállításjegyzék értéke az előkészítés közben megváltozott. Újrapróbálás előtt frissítse az előnézetet.</value></data>
@@ -977,4 +977,16 @@ Home rendszeren a Gépház &gt; Windows Update menüben továbbra is legfeljebb 
   <data name="ManualUpdatesName" xml:space="preserve"><value>Kézi Windows-frissítés</value></data>
   <data name="ManualUpdatesDescription" xml:space="preserve"><value>A Windows értesít az elérhető frissítésekről, és a letöltés és telepítés előtt megvárja, hogy megnyomja a gombot; amíg be van jelentkezve, magától nem indul újra. Telepítse őket: a várakozó frissítés biztonsági kockázat. A Windows Home figyelmen kívül hagyhatja ezt a beállítást.</value></data>
   <data name="ManualUpdatesDisabledMode" xml:space="preserve"><value>A Windows Update letiltott módban van, ezért ez a kapcsoló nem működhet. Először alkalmazzon másik módot az oldal tetején. Semmi sem változott.</value></data>
+  <data name="EvidenceMeasured" xml:space="preserve"><value>Mért</value></data>
+  <data name="EvidenceMeasuredHint" xml:space="preserve"><value>A TweakHub projekt maga mérte meg ezt a hatást.</value></data>
+  <data name="EvidenceDocumented" xml:space="preserve"><value>Dokumentált</value></data>
+  <data name="EvidenceDocumentedHint" xml:space="preserve"><value>Egy általunk ellenőrzött, a részleteknél hivatkozott forrás leírja ezt a beállítást és a hatását. Nem ígér gyorsabb számítógépet.</value></data>
+  <data name="EvidenceAnecdotal" xml:space="preserve"><value>Nem igazolt</value></data>
+  <data name="EvidenceAnecdotalHint" xml:space="preserve"><value>Megbízható forrás nem erősíti meg a hatást, csak felhasználói beszámolók. Soha nem része az ajánlott készletnek.</value></data>
+  <data name="CostFree" xml:space="preserve"><value>Nincs ára</value></data>
+  <data name="CostFreeHint" xml:space="preserve"><value>Semmi olyanról nem mond le, amit általában észrevenne.</value></data>
+  <data name="CostSmall" xml:space="preserve"><value>Kis ár</value></data>
+  <data name="CostSmallHint" xml:space="preserve"><value>Egy kisebb funkcióról vagy kevés erőforrásról mond le.</value></data>
+  <data name="CostHigh" xml:space="preserve"><value>Nagy ár</value></data>
+  <data name="CostHighHint" xml:space="preserve"><value>Fontos funkcióról vagy védelemről mond le, vagy érezhetően több energiát használ. Soha nem része az ajánlott készletnek.</value></data>
 </root>

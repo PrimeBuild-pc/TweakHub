@@ -388,7 +388,7 @@
     <value>Керування версіями DLSS у підтримуваних іграх</value>
   </data>
   <data name="DescriptionUpscalerInjectionAndCompatibilityLayerForSupported" xml:space="preserve">
-    <value>Впровадження апскейлерів і шар сумісності для підтримуваних ігор</value>
+    <value>Впровадження апскейлерів і шар сумісності для підтримуваних ігор. Лише для одиночних ігор: з античитом можливий бан.</value>
   </data>
   <data name="DescriptionCommunityDirectX12UpscalerAndFrameGeneration" xml:space="preserve">
     <value>Мод сумісності апскейлера та генерації кадрів DirectX 12 від спільноти</value>
@@ -1450,4 +1450,322 @@ TweakHub завантажує версію, яка не модифікує Windo
   <data name="DescriptionPlatinumOptimizer" xml:space="preserve">
     <value>Скрипт PowerShell з відкритим кодом: затримка введення, час кадру, видалення зайвого й телеметрія. Змінює багато налаштувань: прочитайте його та створіть точку відновлення; TweakHub не скасує зміни.</value>
   </data>
+  <data name="DescriptionMagpie" xml:space="preserve">
+    <value>Апскейлер з відкритим кодом, що збільшує вікно або гру у віконному режимі на весь екран за допомогою FSR, Anime4K та інших фільтрів.</value>
+  </data>
+  <data name="DescriptionLosslessScaling" xml:space="preserve">
+    <value>Платний застосунок зі Steam, що масштабує ігри у віконному режимі й додає генерацію кадрів на будь-якій відеокарті. Згенеровані кадри роблять зображення плавнішим, але збільшують затримку введення.</value>
+  </data>
+  <data name="DescriptionRenoDX" xml:space="preserve">
+    <value>Моди з відкритим кодом, що додають або покращують HDR в окремих іграх DirectX. Потрібна версія ReShade з підтримкою доповнень. Лише для одиночних ігор: з античитом можливий бан.</value>
+  </data>
+  <data name="DescriptionRadeonSoftwareSlimmer" xml:space="preserve">
+    <value>Інструмент з відкритим кодом, що прибирає зайве з AMD Radeon Software: компоненти інсталятора, служби та заплановані завдання. Спочатку створіть точку відновлення: TweakHub не зможе скасувати його зміни.</value>
+  </data>
+  <data name="DescriptionDLSSTweaks" xml:space="preserve">
+    <value>Змінює роботу DLSS в окремих іграх: DLAA, коефіцієнти масштабування та пресети. На сторінці проєкту є посилання на завантаження з Nexus Mods. Лише для одиночних ігор: з античитом можливий бан.</value>
+  </data>
+  <data name="DescriptionDlssgToFsr3" xml:space="preserve">
+    <value>Замінює DLSS Frame Generation на AMD FSR 3 Frame Generation в іграх, де вона є. Лише для одиночних ігор: з античитом можливий бан.</value>
+  </data>
+  <data name="DescriptionReShade" xml:space="preserve">
+    <value>Додає в ігри візуальні ефекти, як-от різкість і корекцію кольору. Це стандартна версія; для RenoDX потрібна версія з підтримкою доповнень із reshade.me.</value>
+  </data>
+  <data name="DescriptionDisplayCommander" xml:space="preserve">
+    <value>Обмежувач частоти кадрів і менеджер вікон, що працює як доповнення ReShade. Лише для одиночних ігор: з античитом можливий бан.</value>
+  </data>
+  <data name="DescriptionNvUefiUnlocker" xml:space="preserve">
+    <value>Ризиковано, лише для експертів: програма UEFI, що змінює обмеження відеокарт NVIDIA до запуску Windows. Може спричинити чорний екран або збої драйвера. Неофіційна, не пов'язана з NVIDIA; спочатку прочитайте документацію проєкту. TweakHub лише відкриває її сторінку.</value>
+  </data>
+  <data name="DescriptionFirefox" xml:space="preserve">
+    <value>Незалежний браузер із захистом від стеження та багатьма розширеннями.</value>
+  </data>
+  <data name="DescriptionBrave" xml:space="preserve">
+    <value>Браузер на основі Chromium, що типово блокує рекламу й трекери.</value>
+  </data>
+  <data name="DescriptionChrome" xml:space="preserve">
+    <value>Браузер від Google, з яким тестують більшість вебсайтів.</value>
+  </data>
+  <data name="DescriptionVivaldi" xml:space="preserve">
+    <value>Браузер на основі Chromium з інтерфейсом, який можна широко налаштувати. Безкоштовний, але не з відкритим кодом.</value>
+  </data>
+  <data name="DescriptionOpera" xml:space="preserve">
+    <value>Браузер на основі Chromium з багатьма вбудованими функціями. Безкоштовний, але не з відкритим кодом.</value>
+  </data>
+  <data name="DescriptionLibreWolf" xml:space="preserve">
+    <value>Firefox із суворішими налаштуваннями приватності й без телеметрії.</value>
+  </data>
+  <data name="DescriptionMullvadBrowser" xml:space="preserve">
+    <value>Приватний браузер, створений разом із Tor Project для протидії відстеженню за цифровим відбитком. Найкраще працює з VPN.</value>
+  </data>
+  <data name="DescriptionTorBrowser" xml:space="preserve">
+    <value>Відкриває сайти через мережу Tor для анонімності. Повільніший, і деякі вебсайти його блокують.</value>
+  </data>
+  <data name="DescriptionZenBrowser" xml:space="preserve">
+    <value>Браузер на основі Firefox із сучасним інтерфейсом, вертикальними вкладками та робочими просторами.</value>
+  </data>
+  <data name="DescriptionFloorp" xml:space="preserve">
+    <value>Браузер на основі Firefox з інтерфейсом, який можна налаштувати.</value>
+  </data>
+  <data name="DescriptionWaterfox" xml:space="preserve">
+    <value>Легкий браузер на основі Firefox, орієнтований на приватність.</value>
+  </data>
+  <data name="DescriptionThorium" xml:space="preserve">
+    <value>Chromium, оптимізований для швидкості. Оновлення безпеки можуть надходити пізніше, ніж у Chrome.</value>
+  </data>
+  <data name="DescriptionLibreOffice" xml:space="preserve">
+    <value>Безкоштовний офісний пакет для документів, таблиць і презентацій; також відкриває файли Microsoft Office.</value>
+  </data>
+  <data name="DescriptionOnlyOffice" xml:space="preserve">
+    <value>Офісний пакет з інтерфейсом, схожим на Microsoft Office, і доброю сумісністю з його файлами.</value>
+  </data>
+  <data name="DescriptionSumatraPDF" xml:space="preserve">
+    <value>Невелика й швидка програма для читання PDF, електронних книг і коміксів.</value>
+  </data>
+  <data name="DescriptionPDFsam" xml:space="preserve">
+    <value>Розділяє, об'єднує та повертає файли PDF.</value>
+  </data>
+  <data name="DescriptionNAPS2" xml:space="preserve">
+    <value>Сканує документи в PDF і може розпізнавати їхній текст.</value>
+  </data>
+  <data name="DescriptionNotepadPlusPlus" xml:space="preserve">
+    <value>Швидкий редактор тексту й коду з вкладками.</value>
+  </data>
+  <data name="DescriptionVSCodium" xml:space="preserve">
+    <value>Visual Studio Code без телеметрії та фірмового оформлення Microsoft.</value>
+  </data>
+  <data name="DescriptionJoplin" xml:space="preserve">
+    <value>Нотатки та списки справ із синхронізацією й шифруванням.</value>
+  </data>
+  <data name="DescriptionLogseq" xml:space="preserve">
+    <value>Нотатки у вигляді пов'язаних структурованих списків, що зберігаються на вашому ПК.</value>
+  </data>
+  <data name="DescriptionObsidian" xml:space="preserve">
+    <value>Пов'язані нотатки, що зберігаються на вашому ПК як файли Markdown. Безкоштовний, але не з відкритим кодом.</value>
+  </data>
+  <data name="DescriptionCalibre" xml:space="preserve">
+    <value>Упорядковує, конвертує та відкриває для читання електронні книги.</value>
+  </data>
+  <data name="DescriptionThunderbird" xml:space="preserve">
+    <value>Пошта, календар і контакти для будь-якого провайдера.</value>
+  </data>
+  <data name="DescriptionPDF24" xml:space="preserve">
+    <value>Набір інструментів для створення, об'єднання, стискання та редагування файлів PDF на вашому ПК. Безкоштовний, але не з відкритим кодом.</value>
+  </data>
+  <data name="DescriptionNanaZip" xml:space="preserve">
+    <value>Сучасна версія 7-Zip, вбудована в контекстне меню Windows 11.</value>
+  </data>
+  <data name="Description7Zip" xml:space="preserve">
+    <value>Стискає та відкриває архіви, з високим ступенем стиснення.</value>
+  </data>
+  <data name="DescriptionPeaZip" xml:space="preserve">
+    <value>Менеджер архівів, що відкриває дуже багато форматів.</value>
+  </data>
+  <data name="DescriptionBleachBit" xml:space="preserve">
+    <value>Звільняє місце, видаляючи кеш, файли cookie та тимчасові файли. Спочатку перегляньте попередній перелік: видалене неможливо відновити.</value>
+  </data>
+  <data name="DescriptionCzkawka" xml:space="preserve">
+    <value>Знаходить дублікати файлів, схожі зображення та порожні папки.</value>
+  </data>
+  <data name="DescriptionKopiaUI" xml:space="preserve">
+    <value>Зашифровані резервні копії без дублювання даних: на диску, сервері або в хмарі.</value>
+  </data>
+  <data name="DescriptionDuplicati" xml:space="preserve">
+    <value>Зашифровані резервні копії за розкладом у багатьох хмарних службах.</value>
+  </data>
+  <data name="DescriptionVLC" xml:space="preserve">
+    <value>Відтворює майже будь-які відео- та аудіофайли без додаткових кодеків.</value>
+  </data>
+  <data name="DescriptionMpcHc" xml:space="preserve">
+    <value>Легкий відеопрогравач із класичним інтерфейсом Windows.</value>
+  </data>
+  <data name="DescriptionMpv" xml:space="preserve">
+    <value>Мінімалістичний високоякісний відеопрогравач, яким керують переважно з клавіатури.</value>
+  </data>
+  <data name="DescriptionMpvNet" xml:space="preserve">
+    <value>Відеопрогравач mpv з меню та налаштуваннями Windows.</value>
+  </data>
+  <data name="DescriptionImageGlass" xml:space="preserve">
+    <value>Зручний і швидкий переглядач зображень без зайвого, що підтримує багато форматів.</value>
+  </data>
+  <data name="DescriptionNomacs" xml:space="preserve">
+    <value>Легкий переглядач зображень, що може порівнювати їх поруч.</value>
+  </data>
+  <data name="DescriptionGIMP" xml:space="preserve">
+    <value>Розширене редагування та ретушування фотографій.</value>
+  </data>
+  <data name="DescriptionKrita" xml:space="preserve">
+    <value>Цифровий живопис та ілюстрація.</value>
+  </data>
+  <data name="DescriptionInkscape" xml:space="preserve">
+    <value>Редактор векторної графіки для логотипів, значків і малюнків.</value>
+  </data>
+  <data name="DescriptionPaintNet" xml:space="preserve">
+    <value>Простий редактор зображень із шарами та ефектами. Безкоштовний, але не з відкритим кодом.</value>
+  </data>
+  <data name="DescriptionAudacity" xml:space="preserve">
+    <value>Записує та редагує звук на кількох доріжках.</value>
+  </data>
+  <data name="DescriptionKdenlive" xml:space="preserve">
+    <value>Багатодоріжковий відеоредактор.</value>
+  </data>
+  <data name="DescriptionOBSStudio" xml:space="preserve">
+    <value>Записує екран і веде прямі трансляції.</value>
+  </data>
+  <data name="DescriptionHandBrake" xml:space="preserve">
+    <value>Конвертує та стискає відео.</value>
+  </data>
+  <data name="DescriptionFoobar2000" xml:space="preserve">
+    <value>Легкий музичний програвач із гнучкими налаштуваннями. Безкоштовний, але не з відкритим кодом.</value>
+  </data>
+  <data name="DescriptionAIMP" xml:space="preserve">
+    <value>Музичний програвач зі списками відтворення та еквалайзером. Безкоштовний, але не з відкритим кодом.</value>
+  </data>
+  <data name="DescriptionKeePassXC" xml:space="preserve">
+    <value>Менеджер паролів, що зберігає все в одному зашифрованому файлі на вашому ПК. Зберігайте копію цього файлу.</value>
+  </data>
+  <data name="DescriptionBitwarden" xml:space="preserve">
+    <value>Менеджер паролів, що синхронізується між вашими пристроями.</value>
+  </data>
+  <data name="DescriptionCryptomator" xml:space="preserve">
+    <value>Шифрує ваші файли перед завантаженням у хмару.</value>
+  </data>
+  <data name="DescriptionVeraCrypt" xml:space="preserve">
+    <value>Шифрує диски та контейнери. Без пароля дані неможливо відновити.</value>
+  </data>
+  <data name="DescriptionLocalSend" xml:space="preserve">
+    <value>Надсилає файли між пристроями поблизу через локальну мережу, без інтернету.</value>
+  </data>
+  <data name="DescriptionSyncthing" xml:space="preserve">
+    <value>Синхронізує папки безпосередньо між вашими пристроями, без хмари. Керування через браузер.</value>
+  </data>
+  <data name="DescriptionWireGuard" xml:space="preserve">
+    <value>Швидкий і простий VPN-клієнт. Потрібна конфігурація від вашого сервера або провайдера.</value>
+  </data>
+  <data name="DescriptionProtonVPN" xml:space="preserve">
+    <value>Застосунок VPN з безкоштовним планом від творців Proton Mail.</value>
+  </data>
+  <data name="DescriptionPortmaster" xml:space="preserve">
+    <value>Брандмауер, що показує та блокує з'єднання кожного застосунку. Не використовуйте його разом з іншим менеджером брандмауера.</value>
+  </data>
+  <data name="DescriptionSandboxiePlus" xml:space="preserve">
+    <value>Запускає програми в ізоляції, тож їхні зміни залишаються окремо від системи.</value>
+  </data>
+  <data name="DescriptionSignal" xml:space="preserve">
+    <value>Повідомлення та дзвінки з наскрізним шифруванням, прив'язані до вашого телефона.</value>
+  </data>
+  <data name="DescriptionTelegram" xml:space="preserve">
+    <value>Хмарний месенджер на всіх ваших пристроях. Звичайні чати не мають наскрізного шифрування.</value>
+  </data>
+  <data name="DescriptionDiscord" xml:space="preserve">
+    <value>Голосовий, відео- та текстовий чат для ігор і спільнот. Безкоштовний, але не з відкритим кодом.</value>
+  </data>
+  <data name="DescriptionVesktop" xml:space="preserve">
+    <value>Неофіційний застосунок Discord із вбудованим Vencord. Умови Discord не дозволяють модифіковані клієнти.</value>
+  </data>
+  <data name="DescriptionElement" xml:space="preserve">
+    <value>Зашифрований чат у децентралізованій мережі Matrix.</value>
+  </data>
+  <data name="DescriptionEarTrumpet" xml:space="preserve">
+    <value>Регулювання гучності кожного застосунку з панелі завдань.</value>
+  </data>
+  <data name="DescriptionDitto" xml:space="preserve">
+    <value>Зберігає історію скопійованого з можливістю пошуку.</value>
+  </data>
+  <data name="DescriptionQuickLook" xml:space="preserve">
+    <value>Показує попередній перегляд файлу після натискання пробілу.</value>
+  </data>
+  <data name="DescriptionFlameshot" xml:space="preserve">
+    <value>Робить знімки екрана та дає змогу додавати до них позначки.</value>
+  </data>
+  <data name="DescriptionGreenshot" xml:space="preserve">
+    <value>Легкий інструмент для знімків екрана з простим редактором.</value>
+  </data>
+  <data name="DescriptionTranslucentTB" xml:space="preserve">
+    <value>Робить панель завдань прозорою.</value>
+  </data>
+  <data name="DescriptionRainmeter" xml:space="preserve">
+    <value>Віджети для робочого стола, які можна налаштувати.</value>
+  </data>
+  <data name="DescriptionAutoHotkey" xml:space="preserve">
+    <value>Сполучення клавіш і автоматизація за допомогою скриптів. Деякі онлайн-ігри цього не дозволяють.</value>
+  </data>
+  <data name="DescriptionWindhawk" xml:space="preserve">
+    <value>Моди, що налаштовують панель завдань, меню «Пуск» та інші частини Windows.</value>
+  </data>
+  <data name="DescriptionSteam" xml:space="preserve">
+    <value>Магазин і бібліотека ігор від Valve.</value>
+  </data>
+  <data name="DescriptionHeroic" xml:space="preserve">
+    <value>Лаунчер з відкритим кодом для ігор Epic, GOG та Amazon.</value>
+  </data>
+  <data name="DescriptionPlaynite" xml:space="preserve">
+    <value>Єдина бібліотека для ігор з усіх ваших лаунчерів.</value>
+  </data>
+  <data name="DescriptionGOGGalaxy" xml:space="preserve">
+    <value>Магазин і бібліотека ігор GOG, які не мають DRM.</value>
+  </data>
+  <data name="DescriptionEpicGames" xml:space="preserve">
+    <value>Магазин і бібліотека ігор від Epic. Відкриває офіційну сторінку.</value>
+  </data>
+  <data name="DescriptionPrismLauncher" xml:space="preserve">
+    <value>Лаунчер Minecraft, що зберігає збірки та моди окремо.</value>
+  </data>
+  <data name="DescriptionLibreHardwareMonitor" xml:space="preserve">
+    <value>Монітор температур, вентиляторів, напруг і тактових частот з відкритим кодом.</value>
+  </data>
+  <data name="CategoryBrowsers" xml:space="preserve">
+    <value>Веббраузери</value>
+  </data>
+  <data name="CategoryDocuments" xml:space="preserve">
+    <value>Документи та нотатки</value>
+  </data>
+  <data name="CategoryMultimedia" xml:space="preserve">
+    <value>Мультимедіа та творчість</value>
+  </data>
+  <data name="CategoryCommunication" xml:space="preserve">
+    <value>Чати та дзвінки</value>
+  </data>
+  <data name="CategoryPrivacyPasswords" xml:space="preserve">
+    <value>Приватність і паролі</value>
+  </data>
+  <data name="CategoryLaunchers" xml:space="preserve">
+    <value>Ігрові лаунчери</value>
+  </data>
+  <data name="PresetEssential" xml:space="preserve">
+    <value>Основні застосунки</value>
+  </data>
+  <data name="PresetPrivacy" xml:space="preserve">
+    <value>Більше приватності</value>
+  </data>
+  <data name="PresetGaming" xml:space="preserve">
+    <value>Ігровий ПК</value>
+  </data>
+  <data name="SetupTitle" xml:space="preserve">
+    <value>Перше налаштування</value>
+  </data>
+  <data name="SetupDescription" xml:space="preserve">
+    <value>Виберіть набір, перевірте вибрані застосунки у списку, а потім установіть їх. Нічого не буде встановлено, доки ви не підтвердите.</value>
+  </data>
+  <data name="RecommendedTitle" xml:space="preserve">
+    <value>Рекомендовано для цього ПК</value>
+  </data>
+  <data name="ReasonNvidia" xml:space="preserve">
+    <value>Знайдено відеокарту NVIDIA</value>
+  </data>
+  <data name="ReasonAmd" xml:space="preserve">
+    <value>Знайдено відеокарту AMD</value>
+  </data>
+  <data name="ReasonRadeon6000" xml:space="preserve">
+    <value>Знайдено Radeon RX 6000 або новішу</value>
+  </data>
+  <data name="ReasonLaptop" xml:space="preserve">
+    <value>Цей ПК — ноутбук</value>
+  </data>
+  <data name="ReasonDesktop" xml:space="preserve">
+    <value>Цей ПК — настільний комп'ютер</value>
+  </data>
+  <data name="DescriptionANR" xml:space="preserve"><value>Apex Neural Rendering: нейронне масштабування, шумозаглушення та генерація кадрів в іграх DirectX 12 і Vulkan на NVIDIA, AMD та Intel. Лише одиночні ігри: в іграх з античитом можливий бан.</value></data>
+  <data name="DescriptionWinRust" xml:space="preserve"><value>Заміни на Rust для панелі завдань, файлового менеджера, пошуку, диспетчера завдань і очищення диска; компоненти ви обираєте самі. Може вимкнути Провідник і Windows Search. Інсталятор не підписаний.</value></data>
+  <data name="WinRustInstallDetails" xml:space="preserve"><value>TweakHub завантажує WinRust з офіційних релізів на GitHub, перевіряє SHA-256 і запускає інсталятор, де ви обираєте, що встановлювати. Він може замінити панель завдань і Провідник та вимкнути Windows Search. Файл не підписаний, тому Windows може показати попередження. Спершу створіть точку відновлення.</value></data>
 </root>

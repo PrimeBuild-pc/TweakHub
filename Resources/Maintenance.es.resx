@@ -66,7 +66,7 @@ Se abre una consola elevada con su aviso. -p -spr -m -sor -se -scs conservan ene
   <data name="LayoutNoteHybrid" xml:space="preserve"><value>CPU híbrida: solo se usan núcleos P.</value></data>
   <data name="LayoutNoteCache" xml:space="preserve"><value>CPU con varias cachés L3 (CCD): los dispositivos van al CCD sin 3D V-Cache, o al que no tiene la CPU 0 si las cachés son iguales.</value></data>
   <data name="LayoutNotePreferred" xml:space="preserve"><value>Windows sitúa algunos núcleos de esta CPU por encima de los demás: la distribución los deja libres cuando puede. Es un orden de elección, no una mejora demostrada.</value></data>
-  <data name="LayoutNoteShared" xml:space="preserve"><value>Esta CPU tiene 6 núcleos o menos: red y audio comparten un núcleo.</value></data>
+  <data name="LayoutNoteShared" xml:space="preserve"><value>Esta CPU tiene pocos núcleos adecuados: red y audio comparten un núcleo.</value></data>
   <data name="LayoutRss" xml:space="preserve"><value>El RSS de red no se modifica: mover su inicio hace que Windows cambie también las colas y los procesadores, y no se puede restaurar con exactitud.</value></data>
   <data name="LayoutUnavailable" xml:space="preserve"><value>No se puede sugerir una distribución en este PC: varios grupos de procesadores, muy pocos núcleos o topología ilegible.</value></data>
   <data name="LayoutNothingToDo" xml:space="preserve"><value>Todos los dispositivos ya tienen la afinidad sugerida.</value></data>
@@ -82,6 +82,8 @@ Se abre una consola elevada con su aviso. -p -spr -m -sor -se -scs conservan ene
   <data name="LayoutUsbAudio" xml:space="preserve"><value>audio: {0}</value></data>
   <data name="LayoutUsbNothing" xml:space="preserve"><value>sin ratón, teclado, cámara ni dispositivo de audio predeterminado</value></data>
   <data name="LayoutUsbAudioShared" xml:space="preserve"><value>{0} comparte el controlador USB con el ratón o el teclado, así que se queda en el núcleo USB. Para darle su propio núcleo, conéctalo a un puerto de un controlador sin ratón ni teclado (mira la lista de arriba) y vuelve a abrir este diseño.</value></data>
+  <data name="LayoutUsbAudioSharedOnly" xml:space="preserve"><value>{0} comparte el controlador USB con el ratón o el teclado, así que se queda en el núcleo USB. Este PC no tiene otro controlador USB en funcionamiento al que moverlo.</value></data>
+  <data name="LayoutUsbMouseFirst" xml:space="preserve"><value>El núcleo USB se reserva para los controladores con el ratón o el teclado. Los demás controladores USB usan el núcleo de red, así no interrumpen al ratón.</value></data>
   <data name="LayoutFrontJack" xml:space="preserve"><value>{0} está conectado a un conector frontal de la caja: ese cable pasa por dentro de la caja y suele captar ruido. Para jugar, usa el conector trasero de la placa base.</value></data>
   <data name="LayoutLoadTitle" xml:space="preserve"><value>Carga medida ahora durante 2 segundos (con un juego en marcha es distinta):</value></data>
   <data name="LayoutLoadCpu" xml:space="preserve"><value>CPU {0}: {1:0}% ocupada, {2:0.0}% interrupciones y DPC, {3:0} interrupciones/s</value></data>
@@ -92,9 +94,9 @@ Se abre una consola elevada con su aviso. -p -spr -m -sor -se -scs conservan ene
   <data name="LayoutStoragePinned" xml:space="preserve"><value>{0} está ligado solo a {1}: los controladores de almacenamiento con varias colas van mejor con el reparto predeterminado de Windows. Usa el botón de restaurar o el editor para quitar su afinidad.</value></data>
   <data name="LayoutActive" xml:space="preserve"><value>Activo ahora: {0}</value></data>
   <data name="LayoutPendingRestart" xml:space="preserve"><value>Configurado, pero Windows usa los núcleos anteriores hasta reiniciar: {0}</value></data>
-  <data name="LayoutResetTitle" xml:space="preserve"><value>Diseño de interrupciones restablecido</value></data>
-  <data name="LayoutResetMessage" xml:space="preserve"><value>La afinidad de interrupciones sugerida ya no está en estos dispositivos, normalmente tras actualizar un controlador:
+  <data name="LayoutResetTitle" xml:space="preserve"><value>Configuración de interrupciones ya no activa</value></data>
+  <data name="LayoutResetMessage" xml:space="preserve"><value>TweakHub aplicó esta configuración de interrupciones, pero ha cambiado desde entonces:
 {0}
 
-Abre Dispositivos → Afinidad y vuelve a aplicar el diseño sugerido.</value></data>
+Al volver a aplicarla se conserva la copia original, así que Restaurar sigue devolviendo los valores originales. Es necesario reiniciar.</value></data>
 </root>

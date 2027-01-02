@@ -154,17 +154,19 @@ public class AutomatedScriptsPageTests
     }
 
     [Test]
-    public void OnlyFullyRevertedTweaksTheUserAppliedAreOfferedForReapply()
+    public void OnlyRevertedTweaksTheUserAppliedAreOfferedForReapply()
     {
-        PerformanceTweak Tweak(bool enabled, bool partial = false, string unavailable = "") =>
-            new() { IsEnabled = enabled, IsPartiallyApplied = partial, UnavailableReason = unavailable };
+        PerformanceTweak Tweak(bool enabled, bool partial = false, string unavailable = "", bool gone = false) =>
+            new() { IsEnabled = enabled, IsPartiallyApplied = partial, IsPartiallyReverted = gone, UnavailableReason = unavailable };
         Assert.Multiple(() =>
         {
             Assert.That(TweakService.IsReverted(Tweak(false), true, _ => true), Is.True, "applied by the user, now off");
             Assert.That(TweakService.IsReverted(Tweak(false), false, _ => true), Is.False, "backup from the Backup button only");
             Assert.That(TweakService.IsReverted(Tweak(true), true, _ => true), Is.False, "still in effect");
             Assert.That(TweakService.IsReverted(Tweak(false), true, _ => false), Is.False, "already restored");
-            Assert.That(TweakService.IsReverted(Tweak(false, partial: true), true, _ => true), Is.False, "half applied keeps its own warning");
+            Assert.That(TweakService.IsReverted(Tweak(false, partial: true), true, _ => true), Is.False, "half applied, but nothing TweakHub wrote is gone");
+            Assert.That(TweakService.IsReverted(Tweak(false, partial: true, gone: true), true, _ => true), Is.True, "only part of it was changed");
+            Assert.That(TweakService.IsReverted(Tweak(false, partial: true, gone: true), false, _ => true), Is.False, "partial, never applied by the user");
             Assert.That(TweakService.IsReverted(Tweak(false, unavailable: "no adapter"), true, _ => true), Is.False, "cannot be reapplied here");
         });
     }
@@ -368,7 +370,7 @@ public class AutomatedScriptsPageTests
             "ctt-winutil", "gaming-runtimes", "dotnet-developer-setup", "change-local-password",
             "dism-sfc-chkdsk", "component-cleanup", "network-reset", "network-services-repair", "network-services-undo", "windows-update-reset",
             "winget", "microsoft-store-repair", "gaming-services-repair", "print-spooler-repair",
-            "onedrive-repair", "wsl-setup", "empty-standby-list", "remove-windows-ai",
+            "onedrive-repair", "wsl-setup", "vmp-disable", "vmp-enable", "empty-standby-list", "remove-windows-ai",
             "adobe-hosts-block", "adobe-hosts-unblock", "battery-health"
         })
         {

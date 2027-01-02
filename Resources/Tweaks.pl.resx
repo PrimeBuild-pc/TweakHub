@@ -409,7 +409,7 @@ Lokalizacja kopii zapasowej: {1}</value>
     <value>Zastosuj wszystkie zalecane poprawki</value>
   </data>
   <data name="ApplyAllRecommendedMessage" xml:space="preserve">
-    <value>Ta operacja zastosuje zestaw wydajności i maksymalnej ochrony prywatności oraz tryb „Bezpieczeństwo” dla Windows Update. Obejmuje zasady prywatności o dużym wpływie, które mogą wyłączyć funkcje systemu Windows lub integracje urządzeń. SysMain, Prefetch i optymalizacje pełnoekranowe pozostaną bez zmian, ponieważ ich wyłączenie może obniżyć wydajność; ustawienie wstępne sieci o niskim opóźnieniu możesz zastosować osobno.
+    <value>Ta operacja zastosuje ustawienia ze sprawdzonym źródłem oraz zerowym lub małym kosztem, a także tryb „Bezpieczeństwo” dla Windows Update. Niektóre zasady prywatności wyłączają funkcje systemu Windows, takie jak Copilot i Recall. O wszystkich pozostałych ustawieniach decydujesz samodzielnie.
 
 Przed zastosowaniem zmian automatycznie zostanie utworzona kopia zapasowa.</value>
   </data>
@@ -838,10 +838,10 @@ W edycji Home nadal można wstrzymywać aktualizacje na maksymalnie 5 tygodni w 
     <value>połączone</value>
   </data>
   <data name="RevertedTweaksTitle" xml:space="preserve">
-    <value>Poprawki cofnięte przez system Windows</value>
+    <value>Ustawienia, które już nie działają</value>
   </data>
   <data name="RevertedTweaksMessage" xml:space="preserve">
-    <value>TweakHub zastosował te poprawki, ale ich ustawienia wróciły do poprzednich wartości, zwykle po aktualizacji systemu Windows: {0}. Ponowne zastosowanie zachowuje pierwotną kopię zapasową, dlatego funkcja Przywróć nadal odtworzy oryginalne wartości.</value>
+    <value>TweakHub zastosował te modyfikacje, ale ich ustawienia od tego czasu zmieniły się w całości lub części: {0}. Ponowne zastosowanie zachowuje pierwotną kopię, więc Przywróć nadal przywraca pierwotne wartości.</value>
   </data>
   <data name="RevertedTweaksReapply" xml:space="preserve">
     <value>Zastosuj ponownie</value>
@@ -965,7 +965,7 @@ W edycji Home nadal można wstrzymywać aktualizacje na maksymalnie 5 tygodni w 
   <data name="DetailHibernation" xml:space="preserve"><value>Laptop nie będzie mógł zapisać sesji na dysku przed rozładowaniem baterii. Zostaw hibernację włączoną, jeśli korzystasz z niej, aby wznowić pracę.</value></data>
   <data name="DetailRestartWindows" xml:space="preserve"><value>Uruchom ponownie Windows, aby zakończyć weryfikację.</value></data>
   <data name="DetailNoRestart" xml:space="preserve"><value>Ponowne uruchomienie nie jest wymagane.</value></data>
-  <data name="DetailMicrosoftDocumentation" xml:space="preserve"><value>Dokumentacja Microsoft</value></data>
+  <data name="DetailDocumentation" xml:space="preserve"><value>Dokumentacja</value></data>
   <data name="TweakOperationBusy" xml:space="preserve"><value>Trwa inna operacja. Poczekaj na jej zakończenie i spróbuj ponownie.</value></data>
   <data name="TweakVerificationFailed" xml:space="preserve"><value>TweakHub nie mógł zweryfikować żądanego stanu. Odśwież widok i sprawdź bieżący stan przed ponowną próbą.</value></data>
   <data name="RegistryChangedBeforeApply" xml:space="preserve"><value>Wartość rejestru zmieniła się podczas przygotowania. Odśwież podgląd przed ponowną próbą.</value></data>
@@ -977,4 +977,16 @@ W edycji Home nadal można wstrzymywać aktualizacje na maksymalnie 5 tygodni w 
   <data name="ManualUpdatesName" xml:space="preserve"><value>Ręczne aktualizacje Windows</value></data>
   <data name="ManualUpdatesDescription" xml:space="preserve"><value>Windows powiadamia o dostępnych aktualizacjach i czeka z ich pobraniem i instalacją, aż naciśniesz przycisk; nie uruchamia się też sam ponownie, gdy jesteś zalogowany. Instaluj je samodzielnie: odkładana aktualizacja to zagrożenie dla bezpieczeństwa. Windows Home może ignorować to ustawienie.</value></data>
   <data name="ManualUpdatesDisabledMode" xml:space="preserve"><value>Windows Update jest w trybie wyłączonym, więc ten przełącznik nie może działać. Najpierw zastosuj inny tryb u góry tej strony. Nic nie zostało zmienione.</value></data>
+  <data name="EvidenceMeasured" xml:space="preserve"><value>Zmierzone</value></data>
+  <data name="EvidenceMeasuredHint" xml:space="preserve"><value>Projekt TweakHub sam zmierzył ten efekt.</value></data>
+  <data name="EvidenceDocumented" xml:space="preserve"><value>Udokumentowane</value></data>
+  <data name="EvidenceDocumentedHint" xml:space="preserve"><value>Sprawdzone przez nas źródło, podlinkowane w szczegółach, opisuje to ustawienie i jego działanie. Nie obiecuje szybszego komputera.</value></data>
+  <data name="EvidenceAnecdotal" xml:space="preserve"><value>Niepotwierdzone</value></data>
+  <data name="EvidenceAnecdotalHint" xml:space="preserve"><value>Żadne wiarygodne źródło nie potwierdza efektu, są tylko relacje użytkowników. Nigdy nie należy do zestawu zalecanego.</value></data>
+  <data name="CostFree" xml:space="preserve"><value>Bez kosztu</value></data>
+  <data name="CostFreeHint" xml:space="preserve"><value>Nie tracisz niczego, co zwykle dałoby się zauważyć.</value></data>
+  <data name="CostSmall" xml:space="preserve"><value>Mały koszt</value></data>
+  <data name="CostSmallHint" xml:space="preserve"><value>Tracisz drobną funkcję lub niewielką ilość zasobów.</value></data>
+  <data name="CostHigh" xml:space="preserve"><value>Duży koszt</value></data>
+  <data name="CostHighHint" xml:space="preserve"><value>Tracisz ważną funkcję lub ochronę albo zużywasz wyraźnie więcej energii. Nigdy nie należy do zestawu zalecanego.</value></data>
 </root>

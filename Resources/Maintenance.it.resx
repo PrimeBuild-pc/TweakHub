@@ -66,7 +66,7 @@ Avvio elevato in una console visibile, con il disclaimer di Tron. Argomenti: -p 
   <data name="LayoutNoteHybrid" xml:space="preserve"><value>CPU ibrida: si usano solo i P-core.</value></data>
   <data name="LayoutNoteCache" xml:space="preserve"><value>CPU con più cache L3 (CCD): i dispositivi vanno sul CCD senza 3D V-Cache, o su quello senza la CPU 0 se le cache sono uguali.</value></data>
   <data name="LayoutNotePreferred" xml:space="preserve"><value>Windows considera alcuni core di questa CPU preferiti rispetto agli altri: la disposizione li lascia liberi quando può. È un criterio di scelta, non un vantaggio dimostrato.</value></data>
-  <data name="LayoutNoteShared" xml:space="preserve"><value>Questa CPU ha 6 core o meno: rete e audio condividono un core.</value></data>
+  <data name="LayoutNoteShared" xml:space="preserve"><value>Questa CPU ha pochi core adatti: rete e audio condividono un core.</value></data>
   <data name="LayoutRss" xml:space="preserve"><value>L'RSS di rete non viene modificato: spostarne l'inizio fa cambiare a Windows anche code e processori, e non si potrebbe ripristinare esattamente.</value></data>
   <data name="LayoutUnavailable" xml:space="preserve"><value>Su questo PC non si può suggerire un layout: più gruppi di processori, troppo pochi core o topologia non leggibile.</value></data>
   <data name="LayoutNothingToDo" xml:space="preserve"><value>Tutti i dispositivi hanno già l'affinità suggerita.</value></data>
@@ -82,6 +82,8 @@ Avvio elevato in una console visibile, con il disclaimer di Tron. Argomenti: -p 
   <data name="LayoutUsbAudio" xml:space="preserve"><value>audio: {0}</value></data>
   <data name="LayoutUsbNothing" xml:space="preserve"><value>nessun mouse, tastiera, webcam o dispositivo audio predefinito</value></data>
   <data name="LayoutUsbAudioShared" xml:space="preserve"><value>{0} condivide il controller USB con il mouse o la tastiera, quindi resta sul core USB. Per dargli un core tutto suo, collegalo a una porta di un controller senza mouse e tastiera (vedi l'elenco sopra), poi riapri questo layout.</value></data>
+  <data name="LayoutUsbAudioSharedOnly" xml:space="preserve"><value>{0} condivide il controller USB con il mouse o la tastiera, quindi resta sul core USB. Questo PC non ha un altro controller USB funzionante su cui spostarlo.</value></data>
+  <data name="LayoutUsbMouseFirst" xml:space="preserve"><value>Il core USB è riservato ai controller con il mouse o la tastiera. Gli altri controller USB usano il core della rete, così non interrompono il mouse.</value></data>
   <data name="LayoutFrontJack" xml:space="preserve"><value>{0} è collegato a un jack frontale del case: quel cavo passa dentro il case e prende spesso disturbi. Per giocare usa il jack sul retro della scheda madre.</value></data>
   <data name="LayoutLoadTitle" xml:space="preserve"><value>Carico misurato ora per 2 secondi (mentre gira un gioco è diverso):</value></data>
   <data name="LayoutLoadCpu" xml:space="preserve"><value>CPU {0}: occupata al {1:0}%, {2:0.0}% interrupt e DPC, {3:0} interrupt/s</value></data>
@@ -92,9 +94,9 @@ Avvio elevato in una console visibile, con il disclaimer di Tron. Argomenti: -p 
   <data name="LayoutStoragePinned" xml:space="preserve"><value>{0} è legato solo a {1}: i controller di archiviazione con più code vanno meglio con la distribuzione predefinita di Windows. Usa il pulsante di ripristino o l'editor per azzerare la sua affinità.</value></data>
   <data name="LayoutActive" xml:space="preserve"><value>Attivo ora: {0}</value></data>
   <data name="LayoutPendingRestart" xml:space="preserve"><value>Impostato, ma Windows usa i core precedenti fino al riavvio: {0}</value></data>
-  <data name="LayoutResetTitle" xml:space="preserve"><value>Layout degli interrupt azzerato</value></data>
-  <data name="LayoutResetMessage" xml:space="preserve"><value>L'affinità degli interrupt suggerita non c'è più su questi dispositivi, di solito dopo un aggiornamento dei driver:
+  <data name="LayoutResetTitle" xml:space="preserve"><value>Impostazioni degli interrupt non più attive</value></data>
+  <data name="LayoutResetMessage" xml:space="preserve"><value>TweakHub ha applicato queste impostazioni degli interrupt, ma da allora sono cambiate:
 {0}
 
-Apri Dispositivi → Affinità e applica di nuovo il layout suggerito.</value></data>
+Se le riapplichi, il backup originale resta: Ripristina riporta sempre i valori originali. Serve un riavvio.</value></data>
 </root>

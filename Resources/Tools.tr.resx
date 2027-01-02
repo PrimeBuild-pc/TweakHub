@@ -388,7 +388,7 @@
     <value>Desteklenen oyunlarda DLSS sürümlerini yönetin</value>
   </data>
   <data name="DescriptionUpscalerInjectionAndCompatibilityLayerForSupported" xml:space="preserve">
-    <value>Desteklenen oyunlar için ölçekleyici ekleme ve uyumluluk katmanı</value>
+    <value>Desteklenen oyunlar için ölçekleyici ekleme ve uyumluluk katmanı. Yalnızca tek oyunculu: hile korumalı oyunlarda yasaklanabilirsiniz.</value>
   </data>
   <data name="DescriptionCommunityDirectX12UpscalerAndFrameGeneration" xml:space="preserve">
     <value>Topluluk yapımı DirectX 12 ölçekleyici ve kare üretimi uyumluluk modu</value>
@@ -1450,4 +1450,322 @@ Ardından hâlâ çalıştığını onaylamak için {2} saniyeniz olur. Onay ver
   <data name="DescriptionPlatinumOptimizer" xml:space="preserve">
     <value>Giriş gecikmesi, kare süreleri, gereksiz yazılım ve telemetri için açık kaynaklı PowerShell betiği. Birçok sistem ayarını değiştirir: okuyun ve önce geri yükleme noktası oluşturun; TweakHub geri alamaz.</value>
   </data>
+  <data name="DescriptionMagpie" xml:space="preserve">
+    <value>Bir pencereyi veya pencere modundaki oyunu FSR, Anime4K ve diğer filtrelerle tam ekrana büyüten açık kaynaklı ölçekleyici.</value>
+  </data>
+  <data name="DescriptionLosslessScaling" xml:space="preserve">
+    <value>Pencere modundaki oyunları ölçekleyen ve her ekran kartında kare üretimi ekleyen ücretli Steam uygulaması. Üretilen kareler daha akıcı görünür ancak giriş gecikmesini artırır.</value>
+  </data>
+  <data name="DescriptionRenoDX" xml:space="preserve">
+    <value>Tek tek DirectX oyunlarına HDR ekleyen veya mevcut HDR'yi iyileştiren açık kaynaklı modlar. ReShade'in eklenti destekli sürümü gerekir. Yalnızca tek oyunculu: hile korumalı oyunlarda yasaklanabilirsiniz.</value>
+  </data>
+  <data name="DescriptionRadeonSoftwareSlimmer" xml:space="preserve">
+    <value>AMD Radeon Software'i hafifleten açık kaynaklı araç: yükleyici bileşenleri, hizmetler ve zamanlanmış görevler. Önce geri yükleme noktası oluşturun: TweakHub değişikliklerini geri alamaz.</value>
+  </data>
+  <data name="DescriptionDLSSTweaks" xml:space="preserve">
+    <value>DLSS'nin tek tek oyunlarda nasıl çalıştığını değiştirir: DLAA, ölçekleme oranları ve ön ayarlar. Proje sayfası, Nexus Mods'daki indirmeye bağlantı verir. Yalnızca tek oyunculu: hile korumalı oyunlarda yasaklanabilirsiniz.</value>
+  </data>
+  <data name="DescriptionDlssgToFsr3" xml:space="preserve">
+    <value>DLSS Frame Generation içeren oyunlarda onu AMD FSR 3 Frame Generation ile değiştirir. Yalnızca tek oyunculu: hile korumalı oyunlarda yasaklanabilirsiniz.</value>
+  </data>
+  <data name="DescriptionReShade" xml:space="preserve">
+    <value>Oyunlara keskinleştirme ve renk düzeltme gibi görsel efektler ekler. Bu standart sürümdür; RenoDX için reshade.me adresindeki eklenti destekli sürüm gerekir.</value>
+  </data>
+  <data name="DescriptionDisplayCommander" xml:space="preserve">
+    <value>ReShade eklentisi olarak çalışan kare hızı sınırlayıcı ve pencere yöneticisi. Yalnızca tek oyunculu: hile korumalı oyunlarda yasaklanabilirsiniz.</value>
+  </data>
+  <data name="DescriptionNvUefiUnlocker" xml:space="preserve">
+    <value>Risklidir, yalnızca uzmanlar içindir: NVIDIA ekran kartlarının sınırlarını Windows başlamadan önce değiştiren bir UEFI programı. Siyah ekrana veya sürücü çökmelerine neden olabilir. Resmî değildir, NVIDIA ile bağlantılı değildir; önce projenin belgelerini okuyun. TweakHub yalnızca sayfasını açar.</value>
+  </data>
+  <data name="DescriptionFirefox" xml:space="preserve">
+    <value>İzlenmeye karşı koruma ve çok sayıda uzantı sunan bağımsız tarayıcı.</value>
+  </data>
+  <data name="DescriptionBrave" xml:space="preserve">
+    <value>Reklamları ve izleyicileri varsayılan olarak engelleyen Chromium tabanlı tarayıcı.</value>
+  </data>
+  <data name="DescriptionChrome" xml:space="preserve">
+    <value>Google'ın tarayıcısı; çoğu web sitesi bununla test edilir.</value>
+  </data>
+  <data name="DescriptionVivaldi" xml:space="preserve">
+    <value>Arayüzü büyük ölçüde özelleştirilebilen Chromium tabanlı tarayıcı. Ücretsizdir, açık kaynaklı değildir.</value>
+  </data>
+  <data name="DescriptionOpera" xml:space="preserve">
+    <value>Birçok yerleşik özelliğe sahip Chromium tabanlı tarayıcı. Ücretsizdir, açık kaynaklı değildir.</value>
+  </data>
+  <data name="DescriptionLibreWolf" xml:space="preserve">
+    <value>Daha sıkı gizlilik ayarlarına sahip, telemetri içermeyen Firefox.</value>
+  </data>
+  <data name="DescriptionMullvadBrowser" xml:space="preserve">
+    <value>Dijital parmak izi takibine direnmek için Tor Project ile birlikte geliştirilen gizlilik tarayıcısı. En iyi VPN ile çalışır.</value>
+  </data>
+  <data name="DescriptionTorBrowser" xml:space="preserve">
+    <value>Anonimlik için Tor ağı üzerinden gezinir. Daha yavaştır ve bazı web siteleri onu engeller.</value>
+  </data>
+  <data name="DescriptionZenBrowser" xml:space="preserve">
+    <value>Modern arayüzlü, dikey sekmeli ve çalışma alanlı Firefox tabanlı tarayıcı.</value>
+  </data>
+  <data name="DescriptionFloorp" xml:space="preserve">
+    <value>Özelleştirilebilir arayüze sahip Firefox tabanlı tarayıcı.</value>
+  </data>
+  <data name="DescriptionWaterfox" xml:space="preserve">
+    <value>Gizliliğe odaklanan, Firefox tabanlı hafif tarayıcı.</value>
+  </data>
+  <data name="DescriptionThorium" xml:space="preserve">
+    <value>Hız için optimize edilmiş Chromium. Güvenlik güncellemeleri Chrome'dakinden daha geç gelebilir.</value>
+  </data>
+  <data name="DescriptionLibreOffice" xml:space="preserve">
+    <value>Belgeler, elektronik tablolar ve sunumlar için ücretsiz ofis paketi; Microsoft Office dosyalarını da açar.</value>
+  </data>
+  <data name="DescriptionOnlyOffice" xml:space="preserve">
+    <value>Microsoft Office'e benzer arayüzü olan ve onun dosyalarıyla iyi uyum sağlayan ofis paketi.</value>
+  </data>
+  <data name="DescriptionSumatraPDF" xml:space="preserve">
+    <value>PDF dosyaları, e-kitaplar ve çizgi romanlar için küçük ve hızlı okuyucu.</value>
+  </data>
+  <data name="DescriptionPDFsam" xml:space="preserve">
+    <value>PDF dosyalarını böler, birleştirir ve döndürür.</value>
+  </data>
+  <data name="DescriptionNAPS2" xml:space="preserve">
+    <value>Belgeleri PDF olarak tarar ve metinlerini tanıyabilir.</value>
+  </data>
+  <data name="DescriptionNotepadPlusPlus" xml:space="preserve">
+    <value>Sekmeli, hızlı metin ve kod düzenleyici.</value>
+  </data>
+  <data name="DescriptionVSCodium" xml:space="preserve">
+    <value>Microsoft'un telemetrisi ve marka öğeleri olmadan Visual Studio Code.</value>
+  </data>
+  <data name="DescriptionJoplin" xml:space="preserve">
+    <value>Eşitleme ve şifreleme özellikli notlar ve yapılacaklar listeleri.</value>
+  </data>
+  <data name="DescriptionLogseq" xml:space="preserve">
+    <value>Bağlantılı ana hatlar hâlinde düzenlenen, bilgisayarınıza kaydedilen notlar.</value>
+  </data>
+  <data name="DescriptionObsidian" xml:space="preserve">
+    <value>Bilgisayarınıza Markdown dosyaları olarak kaydedilen bağlantılı notlar. Ücretsizdir, açık kaynaklı değildir.</value>
+  </data>
+  <data name="DescriptionCalibre" xml:space="preserve">
+    <value>E-kitapları düzenler, dönüştürür ve okumanızı sağlar.</value>
+  </data>
+  <data name="DescriptionThunderbird" xml:space="preserve">
+    <value>Her sağlayıcıyla çalışan e-posta, takvim ve kişiler.</value>
+  </data>
+  <data name="DescriptionPDF24" xml:space="preserve">
+    <value>Bilgisayarınızda PDF dosyaları oluşturmak, birleştirmek, sıkıştırmak ve düzenlemek için araç kutusu. Ücretsizdir, açık kaynaklı değildir.</value>
+  </data>
+  <data name="DescriptionNanaZip" xml:space="preserve">
+    <value>7-Zip'in Windows 11 bağlam menüsüne yerleşik modern sürümü.</value>
+  </data>
+  <data name="Description7Zip" xml:space="preserve">
+    <value>Arşivleri yüksek sıkıştırma oranıyla sıkıştırır ve açar.</value>
+  </data>
+  <data name="DescriptionPeaZip" xml:space="preserve">
+    <value>Çok sayıda biçimi açan arşiv yöneticisi.</value>
+  </data>
+  <data name="DescriptionBleachBit" xml:space="preserve">
+    <value>Önbellekleri, çerezleri ve geçici dosyaları silerek yer açar. Önce önizlemeyi kontrol edin: sildikleri kurtarılamaz.</value>
+  </data>
+  <data name="DescriptionCzkawka" xml:space="preserve">
+    <value>Yinelenen dosyaları, benzer görüntüleri ve boş klasörleri bulur.</value>
+  </data>
+  <data name="DescriptionKopiaUI" xml:space="preserve">
+    <value>Diske, sunucuya veya buluta, yinelenen veri içermeyen şifreli yedekler.</value>
+  </data>
+  <data name="DescriptionDuplicati" xml:space="preserve">
+    <value>Birçok bulut hizmetine zamanlanmış, şifreli yedekler.</value>
+  </data>
+  <data name="DescriptionVLC" xml:space="preserve">
+    <value>Neredeyse her video veya ses dosyasını ek codec gerektirmeden oynatır.</value>
+  </data>
+  <data name="DescriptionMpcHc" xml:space="preserve">
+    <value>Klasik Windows arayüzüne sahip hafif video oynatıcı.</value>
+  </data>
+  <data name="DescriptionMpv" xml:space="preserve">
+    <value>Çoğunlukla klavyeden kontrol edilen, sade ve yüksek kaliteli video oynatıcı.</value>
+  </data>
+  <data name="DescriptionMpvNet" xml:space="preserve">
+    <value>Windows menüleri ve ayarlarıyla mpv video oynatıcısı.</value>
+  </data>
+  <data name="DescriptionImageGlass" xml:space="preserve">
+    <value>Birçok biçimi destekleyen sade ve hızlı görüntü görüntüleyici.</value>
+  </data>
+  <data name="DescriptionNomacs" xml:space="preserve">
+    <value>Resimleri yan yana karşılaştırabilen hafif görüntü görüntüleyici.</value>
+  </data>
+  <data name="DescriptionGIMP" xml:space="preserve">
+    <value>Gelişmiş fotoğraf düzenleme ve rötuş.</value>
+  </data>
+  <data name="DescriptionKrita" xml:space="preserve">
+    <value>Dijital resim ve illüstrasyon.</value>
+  </data>
+  <data name="DescriptionInkscape" xml:space="preserve">
+    <value>Logolar, simgeler ve çizimler için vektör grafik düzenleyici.</value>
+  </data>
+  <data name="DescriptionPaintNet" xml:space="preserve">
+    <value>Katmanlar ve efektler sunan, kullanımı kolay görüntü düzenleyici. Ücretsizdir, açık kaynaklı değildir.</value>
+  </data>
+  <data name="DescriptionAudacity" xml:space="preserve">
+    <value>Birden çok kanalda ses kaydeder ve düzenler.</value>
+  </data>
+  <data name="DescriptionKdenlive" xml:space="preserve">
+    <value>Çok kanallı video düzenleyici.</value>
+  </data>
+  <data name="DescriptionOBSStudio" xml:space="preserve">
+    <value>Ekranı kaydeder ve canlı yayın yapar.</value>
+  </data>
+  <data name="DescriptionHandBrake" xml:space="preserve">
+    <value>Videoları dönüştürür ve sıkıştırır.</value>
+  </data>
+  <data name="DescriptionFoobar2000" xml:space="preserve">
+    <value>Hafif, özelleştirilebilir müzik çalar. Ücretsizdir, açık kaynaklı değildir.</value>
+  </data>
+  <data name="DescriptionAIMP" xml:space="preserve">
+    <value>Çalma listeleri ve ekolayzer sunan müzik çalar. Ücretsizdir, açık kaynaklı değildir.</value>
+  </data>
+  <data name="DescriptionKeePassXC" xml:space="preserve">
+    <value>Her şeyi bilgisayarınızdaki tek bir şifreli dosyada tutan parola yöneticisi. Bu dosyanın bir kopyasını saklayın.</value>
+  </data>
+  <data name="DescriptionBitwarden" xml:space="preserve">
+    <value>Cihazlarınız arasında eşitlenen parola yöneticisi.</value>
+  </data>
+  <data name="DescriptionCryptomator" xml:space="preserve">
+    <value>Dosyalarınızı buluta yüklenmeden önce şifreler.</value>
+  </data>
+  <data name="DescriptionVeraCrypt" xml:space="preserve">
+    <value>Sürücüleri ve kapsayıcıları şifreler. Parola olmadan veriler kurtarılamaz.</value>
+  </data>
+  <data name="DescriptionLocalSend" xml:space="preserve">
+    <value>Yakındaki cihazlar arasında yerel ağ üzerinden, internet olmadan dosya gönderir.</value>
+  </data>
+  <data name="DescriptionSyncthing" xml:space="preserve">
+    <value>Klasörleri bulut olmadan doğrudan cihazlarınız arasında eşitler. Tarayıcıdan yönetilir.</value>
+  </data>
+  <data name="DescriptionWireGuard" xml:space="preserve">
+    <value>Hızlı ve basit VPN istemcisi. Sunucunuzdan veya sağlayıcınızdan alınan bir yapılandırma gerekir.</value>
+  </data>
+  <data name="DescriptionProtonVPN" xml:space="preserve">
+    <value>Proton Mail'in geliştiricilerinden, ücretsiz planı olan VPN uygulaması.</value>
+  </data>
+  <data name="DescriptionPortmaster" xml:space="preserve">
+    <value>Her uygulamanın bağlantılarını gösteren ve engelleyen güvenlik duvarı. Başka bir güvenlik duvarı yöneticisiyle birlikte kullanmayın.</value>
+  </data>
+  <data name="DescriptionSandboxiePlus" xml:space="preserve">
+    <value>Programları yalıtılmış olarak çalıştırır; böylece değişiklikleri sistemden ayrı kalır.</value>
+  </data>
+  <data name="DescriptionSignal" xml:space="preserve">
+    <value>Telefonunuza bağlı, uçtan uca şifreli mesajlar ve aramalar.</value>
+  </data>
+  <data name="DescriptionTelegram" xml:space="preserve">
+    <value>Tüm cihazlarınızda bulut tabanlı mesajlaşma. Normal sohbetler uçtan uca şifreli değildir.</value>
+  </data>
+  <data name="DescriptionDiscord" xml:space="preserve">
+    <value>Oyunlar ve topluluklar için sesli, görüntülü ve yazılı sohbet. Ücretsizdir, açık kaynaklı değildir.</value>
+  </data>
+  <data name="DescriptionVesktop" xml:space="preserve">
+    <value>Vencord'un yerleşik geldiği resmî olmayan Discord uygulaması. Discord'un koşulları değiştirilmiş istemcilere izin vermez.</value>
+  </data>
+  <data name="DescriptionElement" xml:space="preserve">
+    <value>Merkeziyetsiz Matrix ağında şifreli sohbet.</value>
+  </data>
+  <data name="DescriptionEarTrumpet" xml:space="preserve">
+    <value>Görev çubuğundan her uygulama için ses düzeyi denetimi.</value>
+  </data>
+  <data name="DescriptionDitto" xml:space="preserve">
+    <value>Kopyaladıklarınızın aranabilir bir geçmişini tutar.</value>
+  </data>
+  <data name="DescriptionQuickLook" xml:space="preserve">
+    <value>Boşluk çubuğuna bastığınızda dosyanın önizlemesini gösterir.</value>
+  </data>
+  <data name="DescriptionFlameshot" xml:space="preserve">
+    <value>Ekran görüntüsü alır ve üzerine açıklama eklemenizi sağlar.</value>
+  </data>
+  <data name="DescriptionGreenshot" xml:space="preserve">
+    <value>Basit bir düzenleyici içeren hafif ekran görüntüsü aracı.</value>
+  </data>
+  <data name="DescriptionTranslucentTB" xml:space="preserve">
+    <value>Görev çubuğunu saydam yapar.</value>
+  </data>
+  <data name="DescriptionRainmeter" xml:space="preserve">
+    <value>Masaüstü için özelleştirilebilir araçlar (widget).</value>
+  </data>
+  <data name="DescriptionAutoHotkey" xml:space="preserve">
+    <value>Betiklerle klavye kısayolları ve otomasyon. Bazı çevrim içi oyunlar buna izin vermez.</value>
+  </data>
+  <data name="DescriptionWindhawk" xml:space="preserve">
+    <value>Görev çubuğunu, Başlat menüsünü ve Windows'un diğer bölümlerini özelleştiren modlar.</value>
+  </data>
+  <data name="DescriptionSteam" xml:space="preserve">
+    <value>Valve'ın oyun mağazası ve kitaplığı.</value>
+  </data>
+  <data name="DescriptionHeroic" xml:space="preserve">
+    <value>Epic, GOG ve Amazon oyunları için açık kaynaklı başlatıcı.</value>
+  </data>
+  <data name="DescriptionPlaynite" xml:space="preserve">
+    <value>Tüm başlatıcılarınızdaki oyunlar için tek kitaplık.</value>
+  </data>
+  <data name="DescriptionGOGGalaxy" xml:space="preserve">
+    <value>DRM içermeyen GOG oyunları için mağaza ve kitaplık.</value>
+  </data>
+  <data name="DescriptionEpicGames" xml:space="preserve">
+    <value>Epic'in oyun mağazası ve kitaplığı. Resmî sayfayı açar.</value>
+  </data>
+  <data name="DescriptionPrismLauncher" xml:space="preserve">
+    <value>Kurulumları ve modları ayrı tutan Minecraft başlatıcısı.</value>
+  </data>
+  <data name="DescriptionLibreHardwareMonitor" xml:space="preserve">
+    <value>Sıcaklıklar, fanlar, voltajlar ve saat hızları için açık kaynaklı izleme aracı.</value>
+  </data>
+  <data name="CategoryBrowsers" xml:space="preserve">
+    <value>Web tarayıcıları</value>
+  </data>
+  <data name="CategoryDocuments" xml:space="preserve">
+    <value>Belgeler ve notlar</value>
+  </data>
+  <data name="CategoryMultimedia" xml:space="preserve">
+    <value>Multimedya ve içerik oluşturma</value>
+  </data>
+  <data name="CategoryCommunication" xml:space="preserve">
+    <value>Sohbet ve aramalar</value>
+  </data>
+  <data name="CategoryPrivacyPasswords" xml:space="preserve">
+    <value>Gizlilik ve parolalar</value>
+  </data>
+  <data name="CategoryLaunchers" xml:space="preserve">
+    <value>Oyun başlatıcıları</value>
+  </data>
+  <data name="PresetEssential" xml:space="preserve">
+    <value>Temel uygulamalar</value>
+  </data>
+  <data name="PresetPrivacy" xml:space="preserve">
+    <value>Daha fazla gizlilik</value>
+  </data>
+  <data name="PresetGaming" xml:space="preserve">
+    <value>Oyun bilgisayarı</value>
+  </data>
+  <data name="SetupTitle" xml:space="preserve">
+    <value>İlk kurulum</value>
+  </data>
+  <data name="SetupDescription" xml:space="preserve">
+    <value>Bir ön ayar seçin, listede seçili uygulamaları kontrol edin, ardından yükleyin. Siz onaylayana kadar hiçbir şey yüklenmez.</value>
+  </data>
+  <data name="RecommendedTitle" xml:space="preserve">
+    <value>Bu bilgisayar için önerilenler</value>
+  </data>
+  <data name="ReasonNvidia" xml:space="preserve">
+    <value>NVIDIA ekran kartı bulundu</value>
+  </data>
+  <data name="ReasonAmd" xml:space="preserve">
+    <value>AMD ekran kartı bulundu</value>
+  </data>
+  <data name="ReasonRadeon6000" xml:space="preserve">
+    <value>Radeon RX 6000 veya daha yenisi bulundu</value>
+  </data>
+  <data name="ReasonLaptop" xml:space="preserve">
+    <value>Bu bilgisayar bir dizüstü</value>
+  </data>
+  <data name="ReasonDesktop" xml:space="preserve">
+    <value>Bu bilgisayar bir masaüstü</value>
+  </data>
+  <data name="DescriptionANR" xml:space="preserve"><value>Apex Neural Rendering: DirectX 12 ve Vulkan oyunları için sinirsel ölçekleme, gürültü giderme ve kare üretimi; NVIDIA, AMD ve Intel. Yalnızca tek oyunculu: hile korumalı oyunlar sizi yasaklayabilir.</value></data>
+  <data name="DescriptionWinRust" xml:space="preserve"><value>Görev çubuğu, dosya yöneticisi, arama, görev yöneticisi ve disk temizleme için Rust alternatifleri; bileşenleri siz seçersiniz. Gezgin'i ve Windows Search'ü kapatabilir. İmzasız yükleyici.</value></data>
+  <data name="WinRustInstallDetails" xml:space="preserve"><value>TweakHub, WinRust'ı resmi GitHub sürümlerinden indirir, SHA-256 değerini denetler ve neyin kurulacağını seçtiğiniz yükleyiciyi başlatır. Görev çubuğunun ve Gezgin'in yerini alabilir, Windows Search'ü kapatabilir. Dosya imzalı olmadığı için Windows uyarı gösterebilir. Önce bir geri yükleme noktası oluşturun.</value></data>
 </root>

@@ -37,6 +37,9 @@
   <data name="NvidiaNow" xml:space="preserve"><value>Teraz: {0}</value></data>
   <data name="NvidiaSuggested" xml:space="preserve"><value>Sugerowane: {0}</value></data>
   <data name="NvidiaAlreadySet" xml:space="preserve"><value>Sugerowana wartość jest już ustawiona.</value></data>
+  <data name="NvidiaFindProfiles" xml:space="preserve"><value>Szukasz profili NVIDIA (.nip)?</value></data>
+  <data name="NvidiaJoinDiscord" xml:space="preserve"><value>Nie należysz? Dołącz</value></data>
+  <data name="NvidiaOpenInspector" xml:space="preserve"><value>NVIDIA Profile Inspector w Narzędziach zewnętrznych</value></data>
   <data name="NvidiaDriverDefault" xml:space="preserve"><value>{0} (domyślne sterownika)</value></data>
   <data name="NvidiaDriverDecides" xml:space="preserve"><value>decyduje sterownik</value></data>
   <data name="NvidiaApplicationDecides" xml:space="preserve"><value>decyduje aplikacja</value></data>
@@ -51,11 +54,11 @@
   <data name="NvidiaShaderCacheName" xml:space="preserve"><value>Rozmiar pamięci podręcznej modułów cieniujących</value></data>
   <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>Pozwala sterownikowi przechowywać wszystkie skompilowane shadery, więc gry rzadziej kompilują je ponownie. Kompilacja w trakcie gry może powodować przycinanie. Koszt: więcej miejsca na dysku.</value></data>
   <data name="NvidiaPowerModeName" xml:space="preserve"><value>Tryb zarządzania zasilaniem</value></data>
-  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Utrzymuje wysokie taktowanie karty graficznej, gdy używa jej program, zamiast obniżać je przy małym obciążeniu. Może pomóc, gdy liczba klatek spada razem z taktowaniem. Koszt: więcej prądu, ciepła i hałasu; unikaj na baterii.</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Optymalne zasilanie, wartość sterownika, pozwala karcie graficznej obniżać taktowanie, gdy gra go nie potrzebuje. Preferuj maksymalną wydajność utrzymuje je wysoko: może pomóc, gdy liczba klatek spada razem z taktowaniem, kosztem większego poboru prądu, ciepła i hałasu.</value></data>
   <data name="NvidiaPreRenderedName" xml:space="preserve"><value>Maksymalna liczba wstępnie renderowanych klatek</value></data>
   <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>Procesor przygotowuje tylko jedną klatkę naprzód, co zmniejsza opóźnienie sterowania, gdy ograniczeniem jest karta graficzna. Gry DirectX 12 i Vulkan decydują same. Koszt: liczba klatek może spaść lub być mniej równa.</value></data>
   <data name="NvidiaTextureQualityName" xml:space="preserve"><value>Filtrowanie tekstur - Jakość</value></data>
-  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>Używa najszybszego filtrowania tekstur. Zysk jest niewielki i liczy się tylko, gdy ograniczeniem jest karta graficzna. Koszt: tekstury widziane pod kątem mogą migotać lub wyglądać mniej ostro.</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>Jakość, wartość domyślna sterownika, pasuje do większości gier. Wysoka wydajność używa najszybszego filtrowania: zysk jest mały i liczy się tylko, gdy ograniczeniem jest karta graficzna, a tekstury widziane pod kątem mogą migotać lub być mniej ostre.</value></data>
   <data name="NvidiaPower0" xml:space="preserve"><value>Adaptacyjny</value></data>
   <data name="NvidiaPower1" xml:space="preserve"><value>Preferuj maksymalną wydajność</value></data>
   <data name="NvidiaPower2" xml:space="preserve"><value>Sterowany przez sterownik</value></data>
@@ -553,6 +556,82 @@
   </data>
   <data name="CheckMpoExplain" xml:space="preserve">
     <value>OverlayTestMode wyłącza MPO. Zachowaj go tylko wtedy, gdy naprawi migotanie na GPU; w przeciwnym razie MPO obniża opóźnienie w grze z oknami.</value>
+  </data>
+  <data name="DisplayPanelTitle" xml:space="preserve"><value>Ekran</value></data>
+  <data name="DisplayPanelDescription" xml:space="preserve"><value>Częstotliwość odświeżania każdego ekranu, a dla ekranów obsługiwanych przez kartę NVIDIA także sygnał koloru. Zły wybór może zostawić czarny ekran: zmiana cofnie się sama, jeśli jej nie potwierdzisz. Ograniczony zakres wybieraj tylko dla telewizora, który go oczekuje.</value></data>
+  <data name="DisplayPanelScreen" xml:space="preserve"><value>Ekran {0}: {1} × {2}</value></data>
+  <data name="DisplayPanelMain" xml:space="preserve"><value>główny</value></data>
+  <data name="DisplayPanelRefresh" xml:space="preserve"><value>Częstotliwość odświeżania: {0} Hz. Najwyższa w tej rozdzielczości: {1} Hz.</value></data>
+  <data name="DisplayPanelSwitch" xml:space="preserve"><value>Przełącz na {0} Hz</value></data>
+  <data name="DisplayPanelRestoreRefresh" xml:space="preserve"><value>Wróć do {0} Hz</value></data>
+  <data name="DisplayPanelColorNow" xml:space="preserve"><value>Kolor wyjściowy: {0}</value></data>
+  <data name="DisplayPanelColorChoice" xml:space="preserve"><value>Kolor wyjściowy</value></data>
+  <data name="DisplayPanelApply" xml:space="preserve"><value>Zastosuj</value></data>
+  <data name="DisplayPanelRestoreColor" xml:space="preserve"><value>Przywróć poprzedni kolor</value></data>
+  <data name="DisplayPanelFull" xml:space="preserve"><value>pełny zakres</value></data>
+  <data name="DisplayPanelLimited" xml:space="preserve"><value>ograniczony zakres</value></data>
+  <data name="DisplayPanelAutomatic" xml:space="preserve"><value>zakres automatyczny</value></data>
+  <data name="DisplayPanelKeepQuestion" xml:space="preserve"><value>Zachować to ustawienie? Poprzednie wróci za {0} s.</value></data>
+  <data name="DisplayPanelKeep" xml:space="preserve"><value>Zachowaj</value></data>
+  <data name="DisplayPanelRevert" xml:space="preserve"><value>Cofnij</value></data>
+  <data name="DisplayPanelRefused" xml:space="preserve"><value>System Windows lub sterownik odrzucił ten tryb. Nic nie zmieniono.</value></data>
+  <data name="DisplayPanelNotKept" xml:space="preserve"><value>Sterownik nie zachował nowego ustawienia koloru. Przywrócono poprzednie.</value></data>
+  <data name="TroubleshootingTitle" xml:space="preserve">
+    <value>Rozwiązywanie problemów</value>
+  </data>
+  <data name="TroubleshootingDescription" xml:space="preserve">
+    <value>To poprawki dla osób, które mają dany problem, a nie optymalizacje. Włącz którąś tylko, gdy widzisz jej objaw, uruchom ponownie komputer i wyłącz ją, jeśli nie pomaga: wróci poprzednia wartość.</value>
+  </data>
+  <data name="TroubleshootingMpoName" xml:space="preserve">
+    <value>Wyłącz Multiplane Overlay (MPO)</value>
+  </data>
+  <data name="TroubleshootingMpoSymptom" xml:space="preserve">
+    <value>Na migotanie, czarne błyski lub przycinanie w przeglądarkach, filmach lub grach, często przy kilku monitorach.</value>
+  </data>
+  <data name="TroubleshootingMpoSideEffect" xml:space="preserve">
+    <value>Skutek uboczny: gry w oknie i filmy mogą bardziej obciążać GPU i mieć większe opóźnienie.</value>
+  </data>
+  <data name="TroubleshootingOverlaysName" xml:space="preserve">
+    <value>Wyłącz nakładki ekranowe</value>
+  </data>
+  <data name="TroubleshootingOverlaysSymptom" xml:space="preserve">
+    <value>Na migotanie lub przycinanie, które nie znika po wyłączeniu MPO, głównie w Windows 11 24H2 lub nowszym.</value>
+  </data>
+  <data name="TroubleshootingOverlaysSideEffect" xml:space="preserve">
+    <value>Skutek uboczny: niektóre gry DirectX 12 mogą działać źle, a poprawki MPO i liczby klatek nakładek przestają mieć znaczenie. Wartość od społeczności, nieopisana przez Microsoft.</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsName" xml:space="preserve">
+    <value>Usuń minimalną liczbę klatek nakładek</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSymptom" xml:space="preserve">
+    <value>Dla gier ograniczonych do 60 FPS lub działających źle, gdy na ekranie jest nakładka lub film.</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSideEffect" xml:space="preserve">
+    <value>Skutek uboczny: wolne treści też nadal korzystają z nakładek, więc migotanie może wrócić. Microsoft zapowiada, że może usunąć tę wartość.</value>
+  </data>
+  <data name="TroubleshootingTdrName" xml:space="preserve">
+    <value>Czekaj dłużej przed zresetowaniem sterownika grafiki</value>
+  </data>
+  <data name="TroubleshootingTdrSymptom" xml:space="preserve">
+    <value>Na komunikat „sterownik ekranu przestał odpowiadać” lub zamykanie programów przy ciężkim renderowaniu i obliczeniach. Czeka 10 sekund zamiast 2.</value>
+  </data>
+  <data name="TroubleshootingTdrSideEffect" xml:space="preserve">
+    <value>Skutek uboczny: prawdziwe zawieszenie GPU zamraża ekran na dłużej. Microsoft przeznacza tę wartość do testów sterowników; nie naprawia ona niestabilnego sprzętu ani podkręcania.</value>
+  </data>
+  <data name="TroubleshootingHagsName" xml:space="preserve">
+    <value>Wyłącz sprzętową akcelerację planowania GPU</value>
+  </data>
+  <data name="TroubleshootingHagsSymptom" xml:space="preserve">
+    <value>Na przycinanie, awarie lub problemy z nagrywaniem, które zaczęły się przy włączonym planowaniu GPU.</value>
+  </data>
+  <data name="TroubleshootingHagsSideEffect" xml:space="preserve">
+    <value>Skutek uboczny: funkcje, które go wymagają, np. DLSS Frame Generation, przestają działać.</value>
+  </data>
+  <data name="TroubleshootingHagsConflict" xml:space="preserve">
+    <value>Planowanie GPU ustawił już inny przełącznik w TweakHub. Najpierw wyłącz „{0}” lub poprawkę planowania GPU, zależnie od tego, co jest włączone.</value>
+  </data>
+  <data name="CheckMpoSetByTweakHub" xml:space="preserve">
+    <value>MPO zostało wyłączone przez Ciebie w TweakHub (rozwiązywanie problemów NVIDIA): to Twój wybór, a nie szkoda po innym narzędziu. Cofnij przywraca poprzednią wartość.</value>
   </data>
   <data name="CheckMemoryManagement" xml:space="preserve">
     <value>Ustawienia menedżera pamięci</value>
@@ -1194,4 +1273,218 @@ Tej czynności nie można cofnąć w TweakHub. Usunięte urządzenie pojawi się
   <data name="EnableAllDone" xml:space="preserve">
     <value>Ponownie włączone urządzenia: {0}</value>
   </data>
+  <data name="NvidiaAppTitle" xml:space="preserve"><value>Opcje NVIDIA App</value></data>
+  <data name="NvidiaAppDescription" xml:space="preserve"><value>Te same przełączniki co w NVIDIA App. NVIDIA nie dokumentuje miejsca ich zapisu, więc nowsza wersja może zignorować zmianę wprowadzoną tutaj. Najpierw zamknij NVIDIA App.</value></data>
+  <data name="NvidiaAppDriverDownloadName" xml:space="preserve"><value>Automatyczne pobieranie sterowników</value></data>
+  <data name="NvidiaAppDriverDownloadExplain" xml:space="preserve"><value>Samo pobiera nowe sterowniki i pozwala wybrać moment instalacji.</value></data>
+  <data name="NvidiaAppGameOptimizationName" xml:space="preserve"><value>Automatyczna optymalizacja nowych gier</value></data>
+  <data name="NvidiaAppGameOptimizationExplain" xml:space="preserve"><value>Ustawia grafikę nowo dodanych gier według sugestii NVIDIA.</value></data>
+  <data name="NvidiaAppRestart" xml:space="preserve"><value>Uruchom ponownie Windows, aby NVIDIA App przyjęła zmianę.</value></data>
+  <data name="NvidiaUseValue" xml:space="preserve"><value>Użyj: {0}</value></data>
+  <data name="NvidiaOn" xml:space="preserve"><value>Włączone</value></data>
+  <data name="NvidiaOff" xml:space="preserve"><value>Wyłączone</value></data>
+  <data name="NvidiaPresetLatest" xml:space="preserve"><value>najnowszy oferowany przez sterownik</value></data>
+  <data name="NvidiaPreset" xml:space="preserve"><value>Preset {0}</value></data>
+  <data name="NvidiaAnisoOptimizationName" xml:space="preserve"><value>Optymalizacja próbkowania anizotropowego</value></data>
+  <data name="NvidiaAnisoOptimizationExplain" xml:space="preserve"><value>Sterownik pobiera mniej próbek z tekstur widzianych pod kątem. Zysk jest niewielki. Koszt: tekstury mogą lekko migotać.</value></data>
+  <data name="NvidiaGameFiltersName" xml:space="preserve"><value>Filtry gier i tryb foto (Ansel)</value></data>
+  <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>Wyłącza NVIDIA Ansel, funkcję sterownika używaną przez tryb foto i filtry gier. Koszt: dopóki jest wyłączona, nie działają.</value></data>
+  <data name="NvidiaDlssPresetName" xml:space="preserve"><value>Preset modelu DLSS</value></data>
+  <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>Gry korzystające z DLSS używają wybranego tu presetu modelu. Bez efektu, jeśli wersja DLSS w grze go nie zawiera. NVIDIA zaznacza, że najnowsze modele bardziej obciążają karty RTX 20 i 30, dla których lepszy może być preset K. Najnowsze ustawienie działa jak „Zalecane” w NVIDIA App: K w trybach Jakość i Zrównoważony, M w trybie Wydajność, L w trybie Ultra wydajność. W grach z systemem anti-cheat (na przykład Call of Duty online) lepiej z tego nie korzystać: część graczy zgłaszała bany, choć nie jest to udowodnione.</value></data>
+  <data name="NvidiaDlssModeName" xml:space="preserve"><value>Tryb DLSS Super Resolution</value></data>
+  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>Gry z DLSS renderują na wybranym tutaj poziomie jakości zamiast ustawionego w grze, o ile gra na to pozwala. Jakość jest ostrzejsza niż Wydajność, ale daje mniej klatek. W grach z systemem anti-cheat (na przykład Call of Duty online) lepiej z tego nie korzystać: część graczy zgłaszała bany, choć nie jest to udowodnione.</value></data>
+  <data name="NvidiaRayPresetName" xml:space="preserve"><value>Ustawienie wstępne DLSS Ray Reconstruction</value></data>
+  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>Gry z DLSS Ray Reconstruction używają najnowszego modelu oferowanego przez sterownik. Nowszy model może kosztować klatki lub zmienić wygląd obrazu. W grach z systemem anti-cheat (na przykład Call of Duty online) lepiej z tego nie korzystać: część graczy zgłaszała bany, choć nie jest to udowodnione.</value></data>
+  <data name="NvidiaFrameLimitName" xml:space="preserve"><value>Maksymalna liczba klatek</value></data>
+  <data name="NvidiaFrameLimitExplain" xml:space="preserve"><value>Ogranicza każdą grę tuż poniżej częstotliwości ekranu, dzięki czemu G-SYNC działa, a ciepła i hałasu jest mniej. Koszt: żadna gra nie przekroczy limitu, a bez G-SYNC więcej klatek reagowałoby szybciej.</value></data>
+  <data name="NvidiaVsyncName" xml:space="preserve"><value>Synchronizacja pionowa</value></data>
+  <data name="NvidiaVsyncExplain" xml:space="preserve"><value>Wyłączona daje najmniejsze opóźnienie, ale obraz może się rozrywać. Wymuszenie usuwa rozrywanie (typowe z G-SYNC) kosztem opóźnienia i powiązania klatek z ekranem.</value></data>
+  <data name="NvidiaThreadedName" xml:space="preserve"><value>Optymalizacja wątkowa</value></data>
+  <data name="NvidiaThreadedExplain" xml:space="preserve"><value>Pozwala sterownikowi rozłożyć własną pracę na kilka rdzeni, głównie w grach OpenGL. Pomaga, gdy ogranicza procesor; niektóre starsze gry przycinają się lub zamykają.</value></data>
+  <data name="NvidiaRebarName" xml:space="preserve"><value>Resizable BAR</value></data>
+  <data name="NvidiaRebarExplain" xml:space="preserve"><value>NVIDIA włącza Resizable BAR w poszczególnych grach po testach. Wymuszenie we wszystkich może obniżyć wydajność lub zawieszać niektóre gry i działa tylko z Resizable BAR włączonym w BIOS.</value></data>
+  <data name="NvidiaFps" xml:space="preserve"><value>{0} FPS</value></data>
+  <data name="NvidiaVsyncFast" xml:space="preserve"><value>Szybka</value></data>
+  <data name="NvidiaAutomatic" xml:space="preserve"><value>automatycznie</value></data>
+  <data name="NvidiaDlssMode0" xml:space="preserve"><value>Wydajność</value></data>
+  <data name="NvidiaDlssMode1" xml:space="preserve"><value>Zrównoważony</value></data>
+  <data name="NvidiaDlssMode2" xml:space="preserve"><value>Jakość</value></data>
+  <data name="NvidiaDlssMode5" xml:space="preserve"><value>Ultrawydajność</value></data>
+  <data name="NvidiaDlssMode6" xml:space="preserve"><value>Niestandardowy</value></data>
+  <data name="NvidiaGsyncName" xml:space="preserve"><value>G-SYNC (zmienna częstotliwość odświeżania)</value></data>
+  <data name="NvidiaGsyncExplain" xml:space="preserve"><value>Ekran dopasowuje się do liczby klatek gry, co usuwa rozrywanie obrazu. Pełny ekran, wartość domyślna sterownika, dotyczy gier na pełnym ekranie; tryb okna obejmuje też gry w oknie, ale niektóre programy mogą wtedy migotać. Wymaga ekranu G-SYNC lub G-SYNC Compatible z włączonym G-SYNC lub FreeSync także w menu samego ekranu.</value></data>
+  <data name="NvidiaGsyncFullscreen" xml:space="preserve"><value>Pełny ekran</value></data>
+  <data name="NvidiaGsyncWindowed" xml:space="preserve"><value>Pełny ekran i okno</value></data>
+  <data name="NvidiaFramePresetName" xml:space="preserve"><value>Model DLSS Frame Generation</value></data>
+  <data name="NvidiaFramePresetExplain" xml:space="preserve"><value>Gry z DLSS Frame Generation używają najnowszego modelu ze sterownika zamiast własnego. Wymaga karty RTX 40 lub nowszej, a nowszy model może zmienić wygląd obrazu. W grach z systemem anti-cheat (na przykład Call of Duty online) lepiej z tego nie korzystać: część graczy zgłaszała bany, choć nie jest to udowodnione.</value></data>
+  <data name="CheckPowerPlan" xml:space="preserve"><value>Plan zasilania Wysoka wydajność</value></data>
+  <data name="CheckPowerPlanExplain" xml:space="preserve"><value>Aktywny jest plan Wysoka wydajność lub Najwyższa wydajność. TweakHub domyślnie zaleca plan Zrównoważony, bo nie potrafi ocenić każdego procesora; to niekoniecznie błąd. Plan można zmienić w sekcji „Plan zasilania”.</value></data>
+  <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>Platforma maszyny wirtualnej włączona</value></data>
+  <data name="CheckVirtualMachinePlatformExplain" xml:space="preserve"><value>Jeśli jej nie używasz, zaleca się ją wyłączyć: bez niej przestają działać WSL 2, emulatory Androida i niektóre programy do maszyn wirtualnych. Skrypt w sekcji „Automatyczne skrypty” ją wyłącza, a inny włącza ponownie.</value></data>
+  <data name="CheckNvidiaPowerMode" xml:space="preserve"><value>NVIDIA preferuje maksymalną wydajność</value></data>
+  <data name="CheckNvidiaPowerModeExplain" xml:space="preserve"><value>Karta graficzna utrzymuje wysokie taktowanie, nawet gdy gra go nie potrzebuje. Karta NVIDIA na tej stronie może ustawić optymalne zasilanie i cofnąć zmianę.</value></data>
+  <data name="CheckNvidiaAnsel" xml:space="preserve"><value>NVIDIA Ansel włączony</value></data>
+  <data name="CheckNvidiaAnselExplain" xml:space="preserve"><value>Ansel to tryb fotograficzny i filtry w grach od NVIDIA, domyślnie włączony. Jeśli go nie używasz, zaleca się go wyłączyć; karta NVIDIA na tej stronie zrobi to i pozwala cofnąć.</value></data>
+  <data name="NipTitle" xml:space="preserve"><value>Pliki programu NVIDIA Profile Inspector (.nip)</value></data>
+  <data name="NipDescription" xml:space="preserve"><value>Zapisuje do pliku ustawienia zmienione w globalnym profilu sterownika albo wczytuje taki plik. Import zmienia tylko ustawienia wymienione w pliku i można go cofnąć. Profile poszczególnych gier nie są importowane.</value></data>
+  <data name="NipImport" xml:space="preserve"><value>Importuj plik…</value></data>
+  <data name="NipExport" xml:space="preserve"><value>Eksportuj do pliku…</value></data>
+  <data name="NipUndo" xml:space="preserve"><value>Cofnij ostatni import</value></data>
+  <data name="NipExported" xml:space="preserve"><value>Wyeksportowane ustawienia: {0}</value></data>
+  <data name="NipImportConfirm" xml:space="preserve"><value>Te wartości zostaną zapisane w profilu globalnym. Najpierw zostaną zachowane obecne.</value></data>
+  <data name="NipUndoConfirm" xml:space="preserve"><value>Te ustawienia wrócą do stanu sprzed ostatniego importu.</value></data>
+  <data name="NipChanges" xml:space="preserve"><value>Ustawienia do zmiany: {0}. Już ustawione: {1}.</value></data>
+  <data name="NipImported" xml:space="preserve"><value>Zmienione ustawienia: {0}</value></data>
+  <data name="NipRefused" xml:space="preserve"><value>Sterownik odrzucił te ustawienia: {0}</value></data>
+  <data name="NipSkippedHeader" xml:space="preserve"><value>Nie zaimportowano:</value></data>
+  <data name="NipSkipPerGameProfile" xml:space="preserve"><value>{0}: profil gry (liczba ustawień: {1})</value></data>
+  <data name="NipSkipInvalidId" xml:space="preserve"><value>{0}: nieprawidłowy identyfikator ustawienia</value></data>
+  <data name="NipSkipUnsupportedType" xml:space="preserve"><value>{0}: nieobsługiwany typ wartości</value></data>
+  <data name="NipSkipInvalidValue" xml:space="preserve"><value>{0}: nieprawidłowa wartość</value></data>
+  <data name="NipSkipDuplicate" xml:space="preserve"><value>{0}: występuje dwa razy, używana jest pierwsza wartość</value></data>
+  <data name="NipSkipTooMany" xml:space="preserve"><value>{0}: za dużo ustawień w pliku</value></data>
+  <data name="NipSkipUnknownToDriver" xml:space="preserve"><value>{0}: ten sterownik nie zna tego ustawienia</value></data>
+  <data name="NipSkipTypeMismatch" xml:space="preserve"><value>{0}: sterownik używa dla niego innego typu wartości</value></data>
+  <data name="NipSkipCannotBackUp" xml:space="preserve"><value>{0}: nie można zachować obecnej wartości, więc pozostaje bez zmian</value></data>
+  <data name="NipInvalidFile" xml:space="preserve"><value>Nie można odczytać tego pliku .nip: {0}</value></data>
+  <data name="NipBinary" xml:space="preserve"><value>dane binarne, liczba bajtów: {0}</value></data>
+  <data name="AmdTitle" xml:space="preserve">
+    <value>Ustawienia sterownika AMD</value>
+  </data>
+  <data name="AmdDescription" xml:space="preserve">
+    <value>Globalne ustawienia grafiki sterownika AMD, te same, które znajdziesz w AMD Software: Adrenalin Edition. Profil gry w AMD Software może je zastąpić. Wybierz tylko to, czego potrzebujesz: zysk zależy od gry i nie jest gwarantowany.</value>
+  </data>
+  <data name="AmdCard" xml:space="preserve">
+    <value>Karta graficzna: {0}</value>
+  </data>
+  <data name="AmdUnavailable" xml:space="preserve">
+    <value>Niedostępne: sterownik AMD nie jest zainstalowany lub nie odpowiada.</value>
+  </data>
+  <data name="AmdUnsupported" xml:space="preserve">
+    <value>Niedostępne z tą kartą graficzną lub wersją sterownika.</value>
+  </data>
+  <data name="AmdNeedsAdministrator" xml:space="preserve">
+    <value>System Windows wymaga uprawnień administratora do tej zmiany. Uruchom TweakHub jako administrator i spróbuj ponownie.</value>
+  </data>
+  <data name="AmdNeedsSoftware" xml:space="preserve">
+    <value>AMD Software nie jest uruchomiony, a sterownik udostępnia to ustawienie tylko wtedy, gdy działa. Uruchom go, a potem odśwież tę stronę.</value>
+  </data>
+  <data name="AmdError" xml:space="preserve">
+    <value>Sterownik AMD zwrócił błąd ({0}).</value>
+  </data>
+  <data name="AmdAntiLagName" xml:space="preserve">
+    <value>Radeon Anti-Lag (opóźnienie)</value>
+  </data>
+  <data name="AmdAntiLagExplain" xml:space="preserve">
+    <value>Nie pozwala procesorowi zbytnio wyprzedzać karty graficznej, więc mysz i klawiatura reagują szybciej, gdy ograniczeniem jest karta graficzna. Nie może działać razem z Radeon Chill: włączenie jednego wyłącza drugie.</value>
+  </data>
+  <data name="AmdChillName" xml:space="preserve">
+    <value>Radeon Chill (oszczędzanie)</value>
+  </data>
+  <data name="AmdChillExplain" xml:space="preserve">
+    <value>Obniża liczbę klatek, gdy na ekranie niewiele się porusza, dla mniejszego ciepła i hałasu. Liczba klatek stale się wtedy zmienia, więc w grach rywalizacyjnych zostaw tę funkcję wyłączoną. Nie może działać razem z Anti-Lag ani Radeon Boost.</value>
+  </data>
+  <data name="AmdBoostName" xml:space="preserve">
+    <value>Radeon Boost (przyspieszenie)</value>
+  </data>
+  <data name="AmdBoostExplain" xml:space="preserve">
+    <value>Obniża rozdzielczość, gdy obraz szybko się porusza, aby uzyskać więcej klatek na sekundę. W tych chwilach obraz jest mniej ostry. Działa tylko w obsługiwanych grach.</value>
+  </data>
+  <data name="AmdSharpeningName" xml:space="preserve">
+    <value>Radeon Image Sharpening (wyostrzanie)</value>
+  </data>
+  <data name="AmdSharpeningExplain" xml:space="preserve">
+    <value>Sprawia, że obraz wygląda ostrzej, co przydaje się przy skalowaniu w górę lub rozmytym antyaliasingu. Niektórzy widzą poświatę wokół krawędzi, więc to kwestia gustu.</value>
+  </data>
+  <data name="AmdEnhancedSyncName" xml:space="preserve">
+    <value>Radeon Enhanced Sync (synchronizacja)</value>
+  </data>
+  <data name="AmdEnhancedSyncExplain" xml:space="preserve">
+    <value>Zmniejsza rozrywanie obrazu bez ograniczania liczby klatek do możliwości ekranu. Wyłącz, jeśli gra się przycina lub ekran robi się czarny. Nie może działać razem z synchronizacją pionową.</value>
+  </data>
+  <data name="AmdVsyncName" xml:space="preserve">
+    <value>Czekaj na odświeżanie pionowe</value>
+  </data>
+  <data name="AmdVsyncExplain" xml:space="preserve">
+    <value>Synchronizacja pionowa usuwa rozrywanie, ale zwiększa opóźnienie sterowania. Sugerowana wartość pozwala decydować każdej grze. Zawsze wyłączona może pomóc, gdy gra nie ma takiej opcji.</value>
+  </data>
+  <data name="AmdFrameLimitName" xml:space="preserve">
+    <value>Frame Rate Target Control (limit klatek)</value>
+  </data>
+  <data name="AmdFrameLimitExplain" xml:space="preserve">
+    <value>Ogranicza liczbę klatek w każdej grze pełnoekranowej. Wartość tuż poniżej częstotliwości odświeżania utrzymuje ekran FreeSync w jego zakresie; 60 oznacza mniej ciepła i hałasu.</value>
+  </data>
+  <data name="AmdTessellationName" xml:space="preserve">
+    <value>Teselacja</value>
+  </data>
+  <data name="AmdTessellationExplain" xml:space="preserve">
+    <value>Ile szczegółów gry mogą dodawać do powierzchni. Sugerowana wartość pozwala decydować sterownikowi AMD. Limit 16x może pomóc starszym grom z ekstremalną teselacją, przy niewielkiej widocznej różnicy.</value>
+  </data>
+  <data name="AmdSuperResolutionName" xml:space="preserve">
+    <value>Radeon Super Resolution (skalowanie)</value>
+  </data>
+  <data name="AmdSuperResolutionExplain" xml:space="preserve">
+    <value>Skaluje w górę gry pełnoekranowe działające poniżej rozdzielczości ekranu, aby uzyskać więcej klatek na sekundę. Sterownik włącza też skalowanie GPU. Jeśli gra ma FSR, użyj go zamiast tego: wygląda lepiej.</value>
+  </data>
+  <data name="AmdFluidMotionName" xml:space="preserve">
+    <value>AMD Fluid Motion Frames (płynność)</value>
+  </data>
+  <data name="AmdFluidMotionExplain" xml:space="preserve">
+    <value>Sterownik wstawia wygenerowane klatki między prawdziwe. Ruch wygląda płynniej, ale rośnie opóźnienie sterowania, więc pasuje to do wolniejszych gier, które już działają dobrze.</value>
+  </data>
+  <data name="AmdShaderCacheName" xml:space="preserve">
+    <value>Pamięć podręczna shaderów</value>
+  </data>
+  <data name="AmdShaderCacheExplain" xml:space="preserve">
+    <value>Przechowuje skompilowane shadery na dysku, więc gry nie muszą przygotowywać ich ponownie i się przycinać. Zawsze włączona robi to dla każdego programu i zajmuje więcej miejsca na dysku. Potem uruchom ponownie system Windows. Aktualizacje sterownika mogą ją zresetować.</value>
+  </data>
+  <data name="AmdUlpsName" xml:space="preserve">
+    <value>Stan bardzo niskiego poboru energii (ULPS)</value>
+  </data>
+  <data name="AmdUlpsExplain" xml:space="preserve">
+    <value>Pozwala bezczynnej karcie graficznej wyłączyć się niemal całkowicie. Zostaw włączone, chyba że karta powoduje czarne ekrany lub awarie przy wybudzaniu albo narzędzie monitorujące nie może jej odczytać. Po wyłączeniu pobór prądu w bezczynności jest większy. Potem uruchom ponownie system Windows.</value>
+  </data>
+  <data name="AmdVsyncAppOff" xml:space="preserve">
+    <value>wyłączona, chyba że gra o to poprosi</value>
+  </data>
+  <data name="AmdVsyncAppOn" xml:space="preserve">
+    <value>włączona, chyba że gra zażąda inaczej</value>
+  </data>
+  <data name="AmdOptimized" xml:space="preserve">
+    <value>wybiera sterownik AMD</value>
+  </data>
+  <data name="AmdAppSettings" xml:space="preserve">
+    <value>decyduje gra</value>
+  </data>
+  <data name="AmdLimit" xml:space="preserve">
+    <value>maksymalnie {0}x</value>
+  </data>
+  <data name="AmdAlwaysOn" xml:space="preserve">
+    <value>zawsze włączone</value>
+  </data>
+  <data name="AmdSoftwareTitle" xml:space="preserve">
+    <value>Oprogramowanie AMD w tle</value>
+  </data>
+  <data name="AmdSoftwareDescription" xml:space="preserve">
+    <value>Sterownik AMD instaluje też usługi i zaplanowane zadania. Możesz je wyłączać i ponownie włączać na stronie Autostart. Zostaw włączoną usługę "AMD External Events Utility", jeśli używasz FreeSync. Aby usunąć całe części AMD Software, w Narzędziach zewnętrznych jest Radeon Software Slimmer.</value>
+  </data>
+  <data name="AmdOpenStartup" xml:space="preserve">
+    <value>Pokaż wpisy AMD na stronie Autostart</value>
+  </data>
+  <data name="AmdOpenSlimmer" xml:space="preserve">
+    <value>Radeon Software Slimmer w Narzędziach zewnętrznych</value>
+  </data>
+  <data name="RuleAmdStreamingAudio" xml:space="preserve"><value>Wirtualne urządzenie audio AMD Software, używane przez AMD Noise Suppression i streaming.</value></data>
+  <data name="RuleAmdStreamingAudioBreaks" xml:space="preserve"><value>AMD Noise Suppression oraz dźwięk AMD Link i nagrań przechodzących przez to urządzenie.</value></data>
+  <data name="UnusedAmdStreamingAudio" xml:space="preserve"><value>Wirtualne urządzenie audio AMD Software, nie jest domyślnym urządzeniem odtwarzania ani nagrywania. Zostaw je, jeśli używasz AMD Noise Suppression.</value></data>
+  <data name="AmdQuietTitle" xml:space="preserve"><value>Dodatki AMD Software</value></data>
+  <data name="AmdQuietDescription" xml:space="preserve"><value>Wyłącza nakładkę, wbudowaną przeglądarkę, menu w zasobniku, reklamy, powiadomienia, samouczki, animacje, skróty klawiszowe i wykrywanie problemów Adrenalin, ustawia aktualizacje na ręczne i ukrywa ofertę AMD Privacy View do następnego sprawdzenia aktualizacji.</value></data>
+  <data name="AmdQuietApply" xml:space="preserve"><value>Wyłącz wszystko</value></data>
+  <data name="AmdQuietConfirm" xml:space="preserve"><value>Wyłączyć wszystkie te dodatki AMD Software i automatyczne aktualizacje? Najpierw zostanie zamknięty AMD Software.</value></data>
+  <data name="AmdQuietRestoreConfirm" xml:space="preserve"><value>Przywrócić ustawienia sprzed zmian TweakHub? Najpierw zostanie zamknięty AMD Software.</value></data>
+  <data name="AmdQuietDone" xml:space="preserve"><value>Gotowe. Otwórz AMD Software, gdy będzie potrzebny: Super Resolution i Fluid Motion Frames działają tylko, gdy jest uruchomiony.</value></data>
+  <data name="AmdQuietRestored" xml:space="preserve"><value>Przywrócono poprzednie ustawienia.</value></data>
+  <data name="NvidiaPresetDefault" xml:space="preserve"><value>domyślny NVIDIA</value></data>
+  <data name="NvidiaAppUsageDataName" xml:space="preserve"><value>Dane o użytkowaniu wysyłane do NVIDIA</value></data>
+  <data name="NvidiaAppUsageDataExplain" xml:space="preserve"><value>Konfiguracja komputera oraz korzystanie z gier i aplikacji, które NVIDIA App wysyła do NVIDIA. Dane potrzebne do działania aplikacji są nadal wysyłane.</value></data>
 </root>

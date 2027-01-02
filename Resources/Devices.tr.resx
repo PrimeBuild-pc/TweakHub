@@ -37,6 +37,9 @@
   <data name="NvidiaNow" xml:space="preserve"><value>Şu an: {0}</value></data>
   <data name="NvidiaSuggested" xml:space="preserve"><value>Önerilen: {0}</value></data>
   <data name="NvidiaAlreadySet" xml:space="preserve"><value>Zaten önerilen değere ayarlı.</value></data>
+  <data name="NvidiaFindProfiles" xml:space="preserve"><value>NVIDIA profilleri (.nip) mi arıyorsunuz?</value></data>
+  <data name="NvidiaJoinDiscord" xml:space="preserve"><value>Üye değil misiniz? Katılın</value></data>
+  <data name="NvidiaOpenInspector" xml:space="preserve"><value>Harici Araçlar'da NVIDIA Profile Inspector</value></data>
   <data name="NvidiaDriverDefault" xml:space="preserve"><value>{0} (sürücü varsayılanı)</value></data>
   <data name="NvidiaDriverDecides" xml:space="preserve"><value>sürücü karar verir</value></data>
   <data name="NvidiaApplicationDecides" xml:space="preserve"><value>uygulama karar verir</value></data>
@@ -51,11 +54,11 @@
   <data name="NvidiaShaderCacheName" xml:space="preserve"><value>Gölgelendirici önbellek boyutu</value></data>
   <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>Sürücünün derlenen her gölgelendiriciyi saklamasını sağlar; böylece oyunlar takılmaya yol açabilen yeniden derlemeyi daha az yapar. Bedeli: daha fazla disk alanı.</value></data>
   <data name="NvidiaPowerModeName" xml:space="preserve"><value>Güç yönetim modu</value></data>
-  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Bir program ekran kartını kullanırken hafif yükte saat hızlarını düşürmek yerine yüksek tutar. Kare hızı saat hızlarıyla birlikte düşüyorsa yardımcı olabilir. Bedeli: daha fazla güç, ısı ve gürültü; pilde kaçının.</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Sürücünün kendi değeri olan Optimum güç, bir oyun ihtiyaç duymadığında ekran kartının saat hızlarını düşürmesine izin verir. Maksimum performansı tercih et ise onları yüksek tutar: kare hızı saat hızlarıyla birlikte düşüyorsa yardımcı olabilir, bedeli daha fazla güç, ısı ve gürültüdür.</value></data>
   <data name="NvidiaPreRenderedName" xml:space="preserve"><value>Maksimum önceden işlenmiş kare sayısı</value></data>
   <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>İşlemci yalnızca bir kare önceden hazırlar; sınır ekran kartı olduğunda giriş gecikmesi azalır. DirectX 12 ve Vulkan oyunları kendileri karar verir. Bedeli: kare hızı düşebilir veya daha az düzenli olabilir.</value></data>
   <data name="NvidiaTextureQualityName" xml:space="preserve"><value>Doku filtreleme - Kalite</value></data>
-  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>En hızlı doku filtrelemeyi kullanır. Kazanç küçüktür ve yalnızca sınır ekran kartı olduğunda önem taşır. Bedeli: açılı görülen dokular titreşebilir veya daha az net görünebilir.</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>Sürücünün kendi değeri olan Kalite çoğu oyuna uygundur. Yüksek performans en hızlı filtrelemeyi kullanır: kazanç küçüktür ve yalnızca sınır ekran kartıysa önemlidir; açılı görülen dokular titreyebilir veya daha az net görünebilir.</value></data>
   <data name="NvidiaPower0" xml:space="preserve"><value>Uyarlanabilir</value></data>
   <data name="NvidiaPower1" xml:space="preserve"><value>Maksimum performansı tercih et</value></data>
   <data name="NvidiaPower2" xml:space="preserve"><value>Sürücü denetiminde</value></data>
@@ -553,6 +556,82 @@
   </data>
   <data name="CheckMpoExplain" xml:space="preserve">
     <value>OverlayTestMode MPO'yu kapatır. Yalnızca ekran kartınızdaki titremeyi gideriyorsa tutun; aksi halde MPO pencereli oyunlarda gecikmeyi düşürür.</value>
+  </data>
+  <data name="DisplayPanelTitle" xml:space="preserve"><value>Görüntü</value></data>
+  <data name="DisplayPanelDescription" xml:space="preserve"><value>Her ekranın yenileme hızı ve NVIDIA kartına bağlı ekranlarda renk sinyali. Yanlış bir seçim ekranı siyah bırakabilir: onaylamazsanız değişiklik kendiliğinden geri alınır. Sınırlı aralığı yalnızca bunu bekleyen bir televizyon için seçin.</value></data>
+  <data name="DisplayPanelScreen" xml:space="preserve"><value>Ekran {0}: {1} × {2}</value></data>
+  <data name="DisplayPanelMain" xml:space="preserve"><value>ana</value></data>
+  <data name="DisplayPanelRefresh" xml:space="preserve"><value>Yenileme hızı: {0} Hz. Bu çözünürlükte en yüksek: {1} Hz.</value></data>
+  <data name="DisplayPanelSwitch" xml:space="preserve"><value>{0} Hz'e geç</value></data>
+  <data name="DisplayPanelRestoreRefresh" xml:space="preserve"><value>{0} Hz'e dön</value></data>
+  <data name="DisplayPanelColorNow" xml:space="preserve"><value>Çıkış rengi: {0}</value></data>
+  <data name="DisplayPanelColorChoice" xml:space="preserve"><value>Çıkış rengi</value></data>
+  <data name="DisplayPanelApply" xml:space="preserve"><value>Uygula</value></data>
+  <data name="DisplayPanelRestoreColor" xml:space="preserve"><value>Önceki rengi geri yükle</value></data>
+  <data name="DisplayPanelFull" xml:space="preserve"><value>tam aralık</value></data>
+  <data name="DisplayPanelLimited" xml:space="preserve"><value>sınırlı aralık</value></data>
+  <data name="DisplayPanelAutomatic" xml:space="preserve"><value>otomatik aralık</value></data>
+  <data name="DisplayPanelKeepQuestion" xml:space="preserve"><value>Bu ayar kalsın mı? Önceki ayar {0} saniye içinde geri gelir.</value></data>
+  <data name="DisplayPanelKeep" xml:space="preserve"><value>Kalsın</value></data>
+  <data name="DisplayPanelRevert" xml:space="preserve"><value>Geri al</value></data>
+  <data name="DisplayPanelRefused" xml:space="preserve"><value>Windows veya sürücü bu modu reddetti. Hiçbir şey değiştirilmedi.</value></data>
+  <data name="DisplayPanelNotKept" xml:space="preserve"><value>Sürücü yeni renk ayarını korumadı. Önceki ayar geri geldi.</value></data>
+  <data name="TroubleshootingTitle" xml:space="preserve">
+    <value>Sorun giderme</value>
+  </data>
+  <data name="TroubleshootingDescription" xml:space="preserve">
+    <value>Bunlar iyileştirme değil, sorunu yaşayanlar için düzeltmelerdir. Yalnızca belirtisini görüyorsanız birini açın, yeniden başlatın ve işe yaramazsa kapatın: önceki değer geri gelir.</value>
+  </data>
+  <data name="TroubleshootingMpoName" xml:space="preserve">
+    <value>Multiplane Overlay’i (MPO) kapat</value>
+  </data>
+  <data name="TroubleshootingMpoSymptom" xml:space="preserve">
+    <value>Tarayıcı, video veya oyunlarda titreme, siyah parlama ya da takılma için; çoğunlukla birden çok monitörde.</value>
+  </data>
+  <data name="TroubleshootingMpoSideEffect" xml:space="preserve">
+    <value>Yan etki: pencereli oyunlar ve videolar GPU’yu daha çok kullanabilir, gecikme artabilir.</value>
+  </data>
+  <data name="TroubleshootingOverlaysName" xml:space="preserve">
+    <value>Ekran kaplamalarını kapat</value>
+  </data>
+  <data name="TroubleshootingOverlaysSymptom" xml:space="preserve">
+    <value>MPO kapalıyken de süren titreme veya takılma için; çoğunlukla Windows 11 24H2 ve sonrasında.</value>
+  </data>
+  <data name="TroubleshootingOverlaysSideEffect" xml:space="preserve">
+    <value>Yan etki: bazı DirectX 12 oyunları sorun çıkarabilir; MPO ve kaplama kare hızı düzeltmelerinin önemi kalmaz. Microsoft’un belgelemediği bir topluluk değeri.</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsName" xml:space="preserve">
+    <value>Kaplamaların en düşük kare hızını kaldır</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSymptom" xml:space="preserve">
+    <value>Ekranda kaplama veya video varken 60 FPS’ye takılan ya da kötü çalışan oyunlar için.</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSideEffect" xml:space="preserve">
+    <value>Yan etki: yavaş içerik de kaplama kullanmayı sürdürür, titreme geri gelebilir. Microsoft bu değeri kaldırabileceğini belirtiyor.</value>
+  </data>
+  <data name="TroubleshootingTdrName" xml:space="preserve">
+    <value>Ekran sürücüsünü sıfırlamadan önce daha uzun bekle</value>
+  </data>
+  <data name="TroubleshootingTdrSymptom" xml:space="preserve">
+    <value>“Ekran sürücüsü yanıt vermeyi durdurdu” hatası veya ağır işleme sırasında kapanan programlar için. 2 yerine 10 saniye bekler.</value>
+  </data>
+  <data name="TroubleshootingTdrSideEffect" xml:space="preserve">
+    <value>Yan etki: gerçek bir GPU kilitlenmesinde ekran daha uzun donar. Microsoft bu değeri sürücü testi için öngörür; kararsız donanımı veya hız aşırtmayı düzeltmez.</value>
+  </data>
+  <data name="TroubleshootingHagsName" xml:space="preserve">
+    <value>Donanım hızlandırmalı GPU zamanlamasını kapat</value>
+  </data>
+  <data name="TroubleshootingHagsSymptom" xml:space="preserve">
+    <value>GPU zamanlaması açıkken başlayan takılma, çökme veya kayıt sorunları için.</value>
+  </data>
+  <data name="TroubleshootingHagsSideEffect" xml:space="preserve">
+    <value>Yan etki: DLSS Frame Generation gibi bunu gerektiren özellikler çalışmaz.</value>
+  </data>
+  <data name="TroubleshootingHagsConflict" xml:space="preserve">
+    <value>GPU zamanlaması TweakHub’daki başka bir anahtarla zaten ayarlanmış. Önce “{0}” ayarını veya GPU zamanlaması düzeltmesini (açık olanı) kapatın.</value>
+  </data>
+  <data name="CheckMpoSetByTweakHub" xml:space="preserve">
+    <value>MPO’yu TweakHub’da siz kapattınız (NVIDIA sorun giderme); bu sizin tercihiniz, başka bir aracın bıraktığı hasar değil. Geri al önceki değeri geri yükler.</value>
   </data>
   <data name="CheckMemoryManagement" xml:space="preserve">
     <value>Bellek yöneticisi ayarları</value>
@@ -1196,4 +1275,218 @@ Kaldırma TweakHub'dan geri alınamaz. Kaldırılan bir aygıt yalnızca Windows
   <data name="EnableAllDone" xml:space="preserve">
     <value>Yeniden etkinleştirilen aygıtlar: {0}</value>
   </data>
+  <data name="NvidiaAppTitle" xml:space="preserve"><value>NVIDIA App seçenekleri</value></data>
+  <data name="NvidiaAppDescription" xml:space="preserve"><value>NVIDIA App'teki anahtarların aynısı. NVIDIA bunların nerede saklandığını belgelemez; sonraki bir sürüm buradaki değişikliği yok sayabilir. Önce NVIDIA App'i kapatın.</value></data>
+  <data name="NvidiaAppDriverDownloadName" xml:space="preserve"><value>Sürücüleri otomatik indirme</value></data>
+  <data name="NvidiaAppDriverDownloadExplain" xml:space="preserve"><value>Yeni sürücüleri kendisi indirir, kurulum zamanını siz seçersiniz.</value></data>
+  <data name="NvidiaAppGameOptimizationName" xml:space="preserve"><value>Yeni oyunları otomatik iyileştirme</value></data>
+  <data name="NvidiaAppGameOptimizationExplain" xml:space="preserve"><value>Yeni eklenen oyunların grafik ayarlarını NVIDIA önerilerine göre değiştirir.</value></data>
+  <data name="NvidiaAppRestart" xml:space="preserve"><value>NVIDIA App'in değişikliği alması için Windows'u yeniden başlatın.</value></data>
+  <data name="NvidiaUseValue" xml:space="preserve"><value>Kullan: {0}</value></data>
+  <data name="NvidiaOn" xml:space="preserve"><value>Açık</value></data>
+  <data name="NvidiaOff" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="NvidiaPresetLatest" xml:space="preserve"><value>sürücünün sunduğu en yenisi</value></data>
+  <data name="NvidiaPreset" xml:space="preserve"><value>Ön ayar {0}</value></data>
+  <data name="NvidiaAnisoOptimizationName" xml:space="preserve"><value>Anizotropik örnek optimizasyonu</value></data>
+  <data name="NvidiaAnisoOptimizationExplain" xml:space="preserve"><value>Sürücü, açılı görülen dokularda daha az örnek alır. Kazanç küçüktür. Bedeli: dokular hafifçe titreyebilir.</value></data>
+  <data name="NvidiaGameFiltersName" xml:space="preserve"><value>Oyun filtreleri ve fotoğraf modu (Ansel)</value></data>
+  <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>Fotoğraf modu ile oyun filtrelerinin kullandığı sürücü özelliği NVIDIA Ansel’i kapatır. Bedeli: kapalıyken ikisi de çalışmaz.</value></data>
+  <data name="NvidiaDlssPresetName" xml:space="preserve"><value>DLSS model ön ayarı</value></data>
+  <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>DLSS kullanan oyunlar burada seçilen model ön ayarını kullanır. Oyunun DLSS sürümünde bu ön ayar yoksa etkisi olmaz. NVIDIA, en yeni modellerin RTX 20 ve 30 kartlarda daha fazla performans harcadığını, bunların K ön ayarını tercih edebileceğini belirtir. En yeni ön ayar, NVIDIA App'teki "Önerilen" gibi çalışır: Kalite ve Dengeli modlarında K, Performans modunda M, Ultra Performans modunda L. Hile önleme kullanan oyunlarda (örneğin çevrimiçi Call of Duty) kullanmamak en iyisidir: bazı oyuncular yasaklandığını bildirdi, ancak bu kanıtlanmış değil.</value></data>
+  <data name="NvidiaDlssModeName" xml:space="preserve"><value>DLSS Super Resolution modu</value></data>
+  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>DLSS oyunlarını, oyun izin verdiğinde oyundaki ayar yerine burada seçilen kalite düzeyinde işletir. Kalite, Performans'tan daha nettir ama daha az kare verir. Hile önleme kullanan oyunlarda (örneğin çevrimiçi Call of Duty) kullanmamak en iyisidir: bazı oyuncular yasaklandığını bildirdi, ancak bu kanıtlanmış değil.</value></data>
+  <data name="NvidiaRayPresetName" xml:space="preserve"><value>DLSS Ray Reconstruction ön ayarı</value></data>
+  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>DLSS Ray Reconstruction kullanan oyunlar sürücünün sunduğu en yeni modeli kullanır. Daha yeni bir model kare kaybettirebilir veya görüntüyü değiştirebilir. Hile önleme kullanan oyunlarda (örneğin çevrimiçi Call of Duty) kullanmamak en iyisidir: bazı oyuncular yasaklandığını bildirdi, ancak bu kanıtlanmış değil.</value></data>
+  <data name="NvidiaFrameLimitName" xml:space="preserve"><value>En yüksek kare hızı</value></data>
+  <data name="NvidiaFrameLimitExplain" xml:space="preserve"><value>Her oyunu ekranın yenileme hızının hemen altında sınırlar; G-SYNC etkin kalır, ısı ve gürültü azalır. Bedeli: hiçbir oyun sınırı aşamaz; G-SYNC yoksa daha çok kare daha hızlı tepki verirdi.</value></data>
+  <data name="NvidiaVsyncName" xml:space="preserve"><value>Dikey eşitleme</value></data>
+  <data name="NvidiaVsyncExplain" xml:space="preserve"><value>Kapalıyken giriş gecikmesi en azdır ama görüntü yırtılabilir. Zorla açmak yırtılmayı önler (G-SYNC ile yaygın), karşılığında biraz gecikme ve ekrana bağlı kare hızı gelir.</value></data>
+  <data name="NvidiaThreadedName" xml:space="preserve"><value>İş parçacıklı iyileştirme</value></data>
+  <data name="NvidiaThreadedExplain" xml:space="preserve"><value>Sürücünün kendi işini birkaç işlemci çekirdeğine yaymasını sağlar, özellikle OpenGL oyunlarında. Sınır işlemciyse yardımcı olur; bazı eski oyunlar takılır veya kapanır.</value></data>
+  <data name="NvidiaRebarName" xml:space="preserve"><value>Resizable BAR</value></data>
+  <data name="NvidiaRebarExplain" xml:space="preserve"><value>NVIDIA, Resizable BAR'ı test ettikten sonra oyun oyun açar. Her oyunda zorlamak performansı düşürebilir veya bazılarını çökertebilir; yalnızca BIOS'ta Resizable BAR açıksa çalışır.</value></data>
+  <data name="NvidiaFps" xml:space="preserve"><value>{0} FPS</value></data>
+  <data name="NvidiaVsyncFast" xml:space="preserve"><value>Hızlı</value></data>
+  <data name="NvidiaAutomatic" xml:space="preserve"><value>otomatik</value></data>
+  <data name="NvidiaDlssMode0" xml:space="preserve"><value>Performans</value></data>
+  <data name="NvidiaDlssMode1" xml:space="preserve"><value>Dengeli</value></data>
+  <data name="NvidiaDlssMode2" xml:space="preserve"><value>Kalite</value></data>
+  <data name="NvidiaDlssMode5" xml:space="preserve"><value>Ultra Performans</value></data>
+  <data name="NvidiaDlssMode6" xml:space="preserve"><value>Özel</value></data>
+  <data name="NvidiaGsyncName" xml:space="preserve"><value>G-SYNC (değişken yenileme hızı)</value></data>
+  <data name="NvidiaGsyncExplain" xml:space="preserve"><value>Ekran oyunun kare hızını izler, böylece görüntü yırtılmaz. Sürücünün kendi değeri olan tam ekran, tam ekran oyunlar içindir; pencere modu penceredeki oyunları da ekler, ancak bazı programlar titreyebilir. G-SYNC veya G-SYNC Compatible bir ekran gerekir; G-SYNC ya da FreeSync ekranın kendi menüsünden de açık olmalıdır.</value></data>
+  <data name="NvidiaGsyncFullscreen" xml:space="preserve"><value>Tam ekran</value></data>
+  <data name="NvidiaGsyncWindowed" xml:space="preserve"><value>Tam ekran ve pencere</value></data>
+  <data name="NvidiaFramePresetName" xml:space="preserve"><value>DLSS Frame Generation modeli</value></data>
+  <data name="NvidiaFramePresetExplain" xml:space="preserve"><value>DLSS Frame Generation kullanan oyunlar kendi modelleri yerine sürücünün en yeni modelini çalıştırır. RTX 40 veya daha yeni bir kart gerekir ve daha yeni bir model görüntüyü değiştirebilir. Hile önleme kullanan oyunlarda (örneğin çevrimiçi Call of Duty) kullanmamak en iyisidir: bazı oyuncular yasaklandığını bildirdi, ancak bu kanıtlanmış değil.</value></data>
+  <data name="CheckPowerPlan" xml:space="preserve"><value>Yüksek performans güç planı</value></data>
+  <data name="CheckPowerPlanExplain" xml:space="preserve"><value>Yüksek performans veya Nihai performans planı etkin. TweakHub her işlemciyi değerlendiremediği için varsayılan olarak Dengeli planı önerir; bu mutlaka yanlış değildir. Planı “Güç planı” bölümünden değiştirebilirsiniz.</value></data>
+  <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>Sanal Makine Platformu açık</value></data>
+  <data name="CheckVirtualMachinePlatformExplain" xml:space="preserve"><value>Kullanmıyorsanız kapatmanız önerilir: o olmadan WSL 2, Android öykünücüleri ve bazı sanal makine programları çalışmaz. “Otomatik Betikler” bölümündeki betik onu kapatır, bir başkası yeniden açar.</value></data>
+  <data name="CheckNvidiaPowerMode" xml:space="preserve"><value>NVIDIA en yüksek performansı tercih ediyor</value></data>
+  <data name="CheckNvidiaPowerModeExplain" xml:space="preserve"><value>Ekran kartı, oyun gerektirmese de yüksek hızlarda tutulur. Bu sayfadaki NVIDIA sekmesi en uygun güç ayarını seçebilir ve değişikliği geri alabilir.</value></data>
+  <data name="CheckNvidiaAnsel" xml:space="preserve"><value>NVIDIA Ansel açık</value></data>
+  <data name="CheckNvidiaAnselExplain" xml:space="preserve"><value>Ansel, NVIDIA'nın fotoğraf modu ve oyun içi filtreleridir ve varsayılan olarak açıktır. Kullanmıyorsanız kapatmanız önerilir; bu sayfadaki NVIDIA sekmesi bunu yapar ve geri alabilir.</value></data>
+  <data name="NipTitle" xml:space="preserve"><value>NVIDIA Profile Inspector dosyaları (.nip)</value></data>
+  <data name="NipDescription" xml:space="preserve"><value>Genel sürücü profilinde değiştirdiğiniz ayarları bir dosyaya kaydeder veya böyle bir dosyayı yükler. İçe aktarma yalnızca dosyada listelenen ayarları değiştirir ve geri alınabilir. Oyuna özel profiller içe aktarılmaz.</value></data>
+  <data name="NipImport" xml:space="preserve"><value>Dosya içe aktar…</value></data>
+  <data name="NipExport" xml:space="preserve"><value>Dosyaya aktar…</value></data>
+  <data name="NipUndo" xml:space="preserve"><value>Son içe aktarmayı geri al</value></data>
+  <data name="NipExported" xml:space="preserve"><value>Dışa aktarılan ayarlar: {0}</value></data>
+  <data name="NipImportConfirm" xml:space="preserve"><value>Bu değerler genel profile yazılacak. Önce mevcut değerler kaydedilir.</value></data>
+  <data name="NipUndoConfirm" xml:space="preserve"><value>Bu ayarlar son içe aktarmadan önceki haline döner.</value></data>
+  <data name="NipChanges" xml:space="preserve"><value>Değiştirilecek ayarlar: {0}. Zaten ayarlı: {1}.</value></data>
+  <data name="NipImported" xml:space="preserve"><value>Değiştirilen ayarlar: {0}</value></data>
+  <data name="NipRefused" xml:space="preserve"><value>Sürücü şu ayarları reddetti: {0}</value></data>
+  <data name="NipSkippedHeader" xml:space="preserve"><value>İçe aktarılmayanlar:</value></data>
+  <data name="NipSkipPerGameProfile" xml:space="preserve"><value>{0}: oyuna özel profil (ayar sayısı: {1})</value></data>
+  <data name="NipSkipInvalidId" xml:space="preserve"><value>{0}: geçersiz ayar kimliği</value></data>
+  <data name="NipSkipUnsupportedType" xml:space="preserve"><value>{0}: desteklenmeyen değer türü</value></data>
+  <data name="NipSkipInvalidValue" xml:space="preserve"><value>{0}: geçersiz değer</value></data>
+  <data name="NipSkipDuplicate" xml:space="preserve"><value>{0}: iki kez listelenmiş, ilk değer kullanılır</value></data>
+  <data name="NipSkipTooMany" xml:space="preserve"><value>{0}: dosyada çok fazla ayar var</value></data>
+  <data name="NipSkipUnknownToDriver" xml:space="preserve"><value>{0}: bu sürücü ayarı tanımıyor</value></data>
+  <data name="NipSkipTypeMismatch" xml:space="preserve"><value>{0}: sürücü bunun için başka bir değer türü kullanıyor</value></data>
+  <data name="NipSkipCannotBackUp" xml:space="preserve"><value>{0}: mevcut değer kaydedilemediği için olduğu gibi bırakılır</value></data>
+  <data name="NipInvalidFile" xml:space="preserve"><value>Bu, okunabilir bir .nip dosyası değil: {0}</value></data>
+  <data name="NipBinary" xml:space="preserve"><value>ikili veri, {0} bayt</value></data>
+  <data name="AmdTitle" xml:space="preserve">
+    <value>AMD sürücü ayarları</value>
+  </data>
+  <data name="AmdDescription" xml:space="preserve">
+    <value>AMD sürücüsünün genel grafik ayarları; AMD Software: Adrenalin Edition içinde bulduklarınızla aynı. AMD Software'deki bir oyun profili bunları geçersiz kılabilir. Yalnızca ihtiyacınız olanı seçin: kazanç oyuna bağlıdır ve garanti değildir.</value>
+  </data>
+  <data name="AmdCard" xml:space="preserve">
+    <value>Ekran kartı: {0}</value>
+  </data>
+  <data name="AmdUnavailable" xml:space="preserve">
+    <value>Kullanılamıyor: AMD sürücüsü yüklü değil veya yanıt vermiyor.</value>
+  </data>
+  <data name="AmdUnsupported" xml:space="preserve">
+    <value>Bu ekran kartı veya sürücü sürümüyle kullanılamıyor.</value>
+  </data>
+  <data name="AmdNeedsAdministrator" xml:space="preserve">
+    <value>Windows bu değişiklik için yönetici hakları istiyor. TweakHub'ı yönetici olarak başlatıp yeniden deneyin.</value>
+  </data>
+  <data name="AmdNeedsSoftware" xml:space="preserve">
+    <value>AMD Software çalışmıyor ve sürücü bu ayarı yalnızca çalışırken sunuyor. Açın, ardından bu sayfayı yenileyin.</value>
+  </data>
+  <data name="AmdError" xml:space="preserve">
+    <value>AMD sürücüsü bir hata döndürdü ({0}).</value>
+  </data>
+  <data name="AmdAntiLagName" xml:space="preserve">
+    <value>Radeon Anti-Lag (gecikme azaltma)</value>
+  </data>
+  <data name="AmdAntiLagExplain" xml:space="preserve">
+    <value>İşlemcinin ekran kartının çok önünden gitmesini engeller; böylece sınırlayan ekran kartı olduğunda fare ve klavye daha hızlı tepki verir. Radeon Chill ile birlikte çalışmaz: birini açmak diğerini kapatır.</value>
+  </data>
+  <data name="AmdChillName" xml:space="preserve">
+    <value>Radeon Chill (tasarruf)</value>
+  </data>
+  <data name="AmdChillExplain" xml:space="preserve">
+    <value>Ekranda az hareket varken kare hızını düşürür; ısı ve gürültü azalır. Kare hızı bu durumda sürekli değişir, bu yüzden rekabetçi oyunlarda kapalı tutun. Anti-Lag veya Radeon Boost ile birlikte çalışmaz.</value>
+  </data>
+  <data name="AmdBoostName" xml:space="preserve">
+    <value>Radeon Boost (hızlandırma)</value>
+  </data>
+  <data name="AmdBoostExplain" xml:space="preserve">
+    <value>Görüntü hızlı hareket ederken çözünürlüğü düşürür; saniyedeki kare sayısı artar. Bu anlarda görüntü daha az keskin olur. Yalnızca desteklenen oyunlarda çalışır.</value>
+  </data>
+  <data name="AmdSharpeningName" xml:space="preserve">
+    <value>Radeon Image Sharpening (keskinleştirme)</value>
+  </data>
+  <data name="AmdSharpeningExplain" xml:space="preserve">
+    <value>Görüntüyü daha keskin gösterir; yükseltme veya bulanık bir kenar yumuşatma kullanırken işe yarar. Bazı kişiler kenarların çevresinde hale görür, yani bu bir zevk meselesidir.</value>
+  </data>
+  <data name="AmdEnhancedSyncName" xml:space="preserve">
+    <value>Radeon Enhanced Sync (eşitleme)</value>
+  </data>
+  <data name="AmdEnhancedSyncExplain" xml:space="preserve">
+    <value>Kare hızını ekranla sınırlamadan görüntü yırtılmasını azaltır. Bir oyun takılırsa veya ekran kararırsa kapatın. Dikey eşitlemeyle birlikte çalışmaz.</value>
+  </data>
+  <data name="AmdVsyncName" xml:space="preserve">
+    <value>Dikey yenilemeyi bekle</value>
+  </data>
+  <data name="AmdVsyncExplain" xml:space="preserve">
+    <value>Dikey eşitleme yırtılmayı giderir ama giriş gecikmesi ekler. Önerilen değer kararı her oyuna bırakır. Bir oyunda böyle bir seçenek yoksa Her zaman kapalı yardımcı olabilir.</value>
+  </data>
+  <data name="AmdFrameLimitName" xml:space="preserve">
+    <value>Frame Rate Target Control (kare sınırı)</value>
+  </data>
+  <data name="AmdFrameLimitExplain" xml:space="preserve">
+    <value>Tüm tam ekran oyunlarda kare hızını sınırlar. Yenileme hızının biraz altındaki bir değer, FreeSync ekranı kendi aralığında tutar; 60 ise daha az ısı ve gürültü demektir.</value>
+  </data>
+  <data name="AmdTessellationName" xml:space="preserve">
+    <value>Mozaikleme</value>
+  </data>
+  <data name="AmdTessellationExplain" xml:space="preserve">
+    <value>Oyunların yüzeylere ne kadar ayrıntı ekleyebileceği. Önerilen değer kararı AMD sürücüsüne bırakır. 16x sınırı, aşırı mozaikleme kullanan eski oyunlarda, gözle pek fark edilmeden yardımcı olabilir.</value>
+  </data>
+  <data name="AmdSuperResolutionName" xml:space="preserve">
+    <value>Radeon Super Resolution (yükseltme)</value>
+  </data>
+  <data name="AmdSuperResolutionExplain" xml:space="preserve">
+    <value>Ekran çözünürlüğünün altında çalışan tam ekran oyunların görüntüsünü yükseltir; saniyedeki kare sayısı artar. Sürücü GPU ölçeklemeyi de açar. Oyunda FSR varsa onun yerine onu kullanın: daha iyi görünür.</value>
+  </data>
+  <data name="AmdFluidMotionName" xml:space="preserve">
+    <value>AMD Fluid Motion Frames (kare üretimi)</value>
+  </data>
+  <data name="AmdFluidMotionExplain" xml:space="preserve">
+    <value>Sürücü gerçek karelerin arasına üretilmiş kareler ekler. Hareket daha akıcı görünür ama giriş gecikmesi artar; bu yüzden zaten iyi çalışan, yavaş tempolu oyunlara uygundur.</value>
+  </data>
+  <data name="AmdShaderCacheName" xml:space="preserve">
+    <value>Gölgelendirici önbelleği</value>
+  </data>
+  <data name="AmdShaderCacheExplain" xml:space="preserve">
+    <value>Derlenmiş gölgelendiricileri diskte tutar; böylece oyunlar bunları yeniden hazırlayıp takılmak zorunda kalmaz. Her zaman açık bunu her program için yapar ve daha fazla disk alanı kullanır. Sonrasında Windows'u yeniden başlatın. Sürücü güncellemeleri bu ayarı sıfırlayabilir.</value>
+  </data>
+  <data name="AmdUlpsName" xml:space="preserve">
+    <value>Ultra Düşük Güç Durumu (ULPS)</value>
+  </data>
+  <data name="AmdUlpsExplain" xml:space="preserve">
+    <value>Boştaki bir ekran kartının neredeyse tamamen kapanmasını sağlar. Kart uyanırken siyah ekrana veya çökmelere yol açmıyorsa ya da bir izleme aracı onu okuyamıyor değilse açık bırakın. Kapalıyken boşta daha fazla güç harcanır. Sonrasında Windows'u yeniden başlatın.</value>
+  </data>
+  <data name="AmdVsyncAppOff" xml:space="preserve">
+    <value>oyun istemedikçe kapalı</value>
+  </data>
+  <data name="AmdVsyncAppOn" xml:space="preserve">
+    <value>oyun aksini istemedikçe açık</value>
+  </data>
+  <data name="AmdOptimized" xml:space="preserve">
+    <value>AMD sürücüsü seçer</value>
+  </data>
+  <data name="AmdAppSettings" xml:space="preserve">
+    <value>oyun karar verir</value>
+  </data>
+  <data name="AmdLimit" xml:space="preserve">
+    <value>en fazla {0}x</value>
+  </data>
+  <data name="AmdAlwaysOn" xml:space="preserve">
+    <value>her zaman açık</value>
+  </data>
+  <data name="AmdSoftwareTitle" xml:space="preserve">
+    <value>Arka plandaki AMD yazılımı</value>
+  </data>
+  <data name="AmdSoftwareDescription" xml:space="preserve">
+    <value>AMD sürücüsü ayrıca hizmetler ve zamanlanmış görevler kurar. Bunları Başlangıç sayfasında kapatıp yeniden açabilirsiniz. FreeSync kullanıyorsanız "AMD External Events Utility" hizmetini açık tutun. AMD Software'in bazı bölümlerini tümüyle kaldırmak için Harici Araçlar'da Radeon Software Slimmer vardır.</value>
+  </data>
+  <data name="AmdOpenStartup" xml:space="preserve">
+    <value>AMD girdilerini Başlangıç sayfasında göster</value>
+  </data>
+  <data name="AmdOpenSlimmer" xml:space="preserve">
+    <value>Harici Araçlar'da Radeon Software Slimmer</value>
+  </data>
+  <data name="RuleAmdStreamingAudio" xml:space="preserve"><value>AMD Software'in sanal ses aygıtı; AMD Noise Suppression ve yayın için kullanılır.</value></data>
+  <data name="RuleAmdStreamingAudioBreaks" xml:space="preserve"><value>AMD Noise Suppression ile AMD Link sesi veya bu aygıttan geçen kayıtlar.</value></data>
+  <data name="UnusedAmdStreamingAudio" xml:space="preserve"><value>AMD Software'in sanal ses aygıtı; varsayılan oynatma veya kayıt aygıtınız değil. AMD Noise Suppression kullanıyorsanız tutun.</value></data>
+  <data name="AmdQuietTitle" xml:space="preserve"><value>AMD Software ekstraları</value></data>
+  <data name="AmdQuietDescription" xml:space="preserve"><value>Adrenalin'in katmanını, yerleşik tarayıcısını, tepsi menüsünü, reklamlarını, bildirimlerini, eğitimlerini, animasyonlarını, kısayol tuşlarını ve sorun algılamasını kapatır, güncellemeleri elle yapılır hale getirir ve AMD Privacy View teklifini bir sonraki güncelleme denetimine kadar gizler.</value></data>
+  <data name="AmdQuietApply" xml:space="preserve"><value>Hepsini kapat</value></data>
+  <data name="AmdQuietConfirm" xml:space="preserve"><value>Tüm bu AMD Software ekstraları ve otomatik güncellemeler kapatılsın mı? Önce AMD Software kapatılır.</value></data>
+  <data name="AmdQuietRestoreConfirm" xml:space="preserve"><value>TweakHub'ın değiştirmesinden önceki ayarlar geri yüklensin mi? Önce AMD Software kapatılır.</value></data>
+  <data name="AmdQuietDone" xml:space="preserve"><value>Tamam. Gerektiğinde AMD Software'i yeniden açın: Super Resolution ve Fluid Motion Frames yalnızca o çalışırken işler.</value></data>
+  <data name="AmdQuietRestored" xml:space="preserve"><value>Önceki ayarlar geri yüklendi.</value></data>
+  <data name="NvidiaPresetDefault" xml:space="preserve"><value>NVIDIA varsayılanı</value></data>
+  <data name="NvidiaAppUsageDataName" xml:space="preserve"><value>NVIDIA'ya gönderilen kullanım verileri</value></data>
+  <data name="NvidiaAppUsageDataExplain" xml:space="preserve"><value>NVIDIA App'in NVIDIA'ya gönderdiği bilgisayar yapılandırması ile oyun ve uygulama kullanımı. Uygulamanın çalışması için gereken veriler yine gönderilir.</value></data>
 </root>

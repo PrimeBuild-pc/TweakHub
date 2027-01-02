@@ -68,7 +68,7 @@
   <data name="LayoutNoteHybrid" xml:space="preserve"><value>混合架構 CPU：只使用 P 核。</value></data>
   <data name="LayoutNoteCache" xml:space="preserve"><value>具有多個 L3 快取（CCD）的 CPU：裝置分配到沒有 3D V-Cache 的 CCD；快取相同時，分配到不含 CPU 0 的 CCD。</value></data>
   <data name="LayoutNotePreferred" xml:space="preserve"><value>Windows 將此 CPU 的某些核心排在其他核心之上：配置會盡可能讓它們保持閒置。這是選擇順序，而非經過驗證的效益。</value></data>
-  <data name="LayoutNoteShared" xml:space="preserve"><value>此 CPU 只有 6 個或更少核心：網路和音訊共用一個核心。</value></data>
+  <data name="LayoutNoteShared" xml:space="preserve"><value>此 CPU 的合適核心較少：網路和音訊共用一個核心。</value></data>
   <data name="LayoutRss" xml:space="preserve"><value>不會更改網路 RSS：移動其起始位置會讓 Windows 同時更改佇列和處理器，無法精確還原。</value></data>
   <data name="LayoutUnavailable" xml:space="preserve"><value>無法在此電腦上建議版面配置：存在多個處理器組、核心太少或無法讀取拓撲。</value></data>
   <data name="LayoutNothingToDo" xml:space="preserve"><value>所有裝置都已是建議的關聯性。</value></data>
@@ -84,6 +84,8 @@
   <data name="LayoutUsbAudio" xml:space="preserve"><value>音訊：{0}</value></data>
   <data name="LayoutUsbNothing" xml:space="preserve"><value>沒有滑鼠、鍵盤、攝影機或預設音訊裝置</value></data>
   <data name="LayoutUsbAudioShared" xml:space="preserve"><value>{0} 與滑鼠或鍵盤共用 USB 控制器，因此留在 USB 核心上。若要為它分配獨立核心，請將其插入沒有滑鼠和鍵盤的控制器連接埠（見上面的清單），然後重新開啟此版面配置。</value></data>
+  <data name="LayoutUsbAudioSharedOnly" xml:space="preserve"><value>{0} 與滑鼠或鍵盤共用 USB 控制器，因此仍使用 USB 核心。這台電腦沒有其他正常運作的 USB 控制器可供改接。</value></data>
+  <data name="LayoutUsbMouseFirst" xml:space="preserve"><value>USB 核心保留給連接滑鼠或鍵盤的控制器。其他 USB 控制器使用網路核心，因此不會打斷滑鼠。</value></data>
   <data name="LayoutFrontJack" xml:space="preserve"><value>{0} 插在機箱前面板的插孔上：該線纜經過機箱內部，容易受到干擾。玩遊戲時請使用主板背面的插孔。</value></data>
   <data name="LayoutLoadTitle" xml:space="preserve"><value>目前測量 2 秒的負載（遊戲執行時會不同）：</value></data>
   <data name="LayoutLoadCpu" xml:space="preserve"><value>CPU {0}：佔用 {1:0}%，中斷和 DPC {2:0.0}%，每秒 {3:0} 次中斷</value></data>
@@ -94,9 +96,9 @@
   <data name="LayoutStoragePinned" xml:space="preserve"><value>{0} 僅綁定到 {1}：多佇列儲存控制器使用 Windows 預設分佈更快。請用還原按鈕或編輯器重設其親和性。</value></data>
   <data name="LayoutActive" xml:space="preserve"><value>目前生效：{0}</value></data>
   <data name="LayoutPendingRestart" xml:space="preserve"><value>已設定，但重新啟動前 Windows 仍使用之前的核心：{0}</value></data>
-  <data name="LayoutResetTitle" xml:space="preserve"><value>中斷版面配置已被重設</value></data>
-  <data name="LayoutResetMessage" xml:space="preserve"><value>這些裝置上建議的中斷親和性已消失，通常是在驅動更新之後：
+  <data name="LayoutResetTitle" xml:space="preserve"><value>中斷設定不再生效</value></data>
+  <data name="LayoutResetMessage" xml:space="preserve"><value>TweakHub 已套用這些中斷設定，但此後它們有所變更：
 {0}
 
-請開啟「裝置」→「親和性」，再次套用建議的版面配置。</value></data>
+重新套用會保留原始備份，因此「還原」仍會恢復原始值。需要重新啟動。</value></data>
 </root>

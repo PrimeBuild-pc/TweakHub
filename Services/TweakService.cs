@@ -13,6 +13,13 @@ namespace TweakHub.Services
 
         public ObservableCollection<TweakCategory> TweakCategories { get; } = new();
 
+        /// <summary>Fixes for specific problems, listed apart from the optimizations: see <see cref="TroubleshootingFixes"/>.</summary>
+        public IReadOnlyList<PerformanceTweak> TroubleshootingTweaks { get; private set; } = [];
+
+        /// <summary>Everything that can be applied and so must be found again to verify or restore it.</summary>
+        public IEnumerable<PerformanceTweak> ManagedTweaks =>
+            TweakCategories.SelectMany(category => category.Tweaks).Concat(TroubleshootingTweaks);
+
         private bool _hasAppliedTweaksThisSession;
         public bool HasAppliedTweaksThisSession
         {
@@ -43,8 +50,9 @@ namespace TweakHub.Services
             LoadWindowsUpdateTweaks();
             LoadVisualEffectsPerformanceTweaks();
             TweakCategories.Add(SecurityTweaks.Category());
+            TroubleshootingTweaks = TroubleshootingFixes.Create();
             var pendingRestarts = RestartVerificationService.Instance.CurrentBootPendingTweakIds();
-            foreach (var tweak in TweakCategories.SelectMany(category => category.Tweaks))
+            foreach (var tweak in ManagedTweaks)
                 tweak.IsRestartPending = pendingRestarts.Contains(tweak.Id);
             RefreshBackupState();
         }
@@ -61,6 +69,8 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "cpu_priority_separation",
+                Evidence = TweakEvidence.Documented, Cost = TweakCost.Free,
+                DocumentationUri = new("https://learn.microsoft.com/en-us/archive/blogs/embedded/master-your-quantum"),
                 Name = L.Get("Tweaks:CategoryOrTweakNamePrioritizeForegroundPrograms"),
                 Description = L.Get("Tweaks:CategoryOrTweakDescriptionUsesTheWindowsForegroundProgramScheduling"),
                 Type = TweakType.Registry,
@@ -73,6 +83,7 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "disable_cpu_throttling",
+                Evidence = TweakEvidence.Documented, Cost = TweakCost.High,
                 Name = L.Get("Tweaks:CategoryOrTweakNameMaximumCPUPerformanceOnAC"),
                 Description = L.Get("Tweaks:CategoryOrTweakDescriptionSetsTheActivePowerPlanMinimum"),
                 TradeOff = L.Get("Tweaks:DetailMinimumProcessorState"),
@@ -84,6 +95,8 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "disable_core_parking",
+                Evidence = TweakEvidence.Documented, Cost = TweakCost.High,
+                DocumentationUri = new("https://learn.microsoft.com/en-us/windows-hardware/customize/power-settings/options-for-core-parking-cpmincores"),
                 Name = L.Get("Tweaks:CategoryOrTweakNameDisableCPUCoreParking"),
                 Description = L.Get("Tweaks:CategoryOrTweakDescriptionSetsTheActivePowerPlanMinimum2"),
                 Type = TweakType.Power,
@@ -93,6 +106,8 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "high_performance_power_plan",
+                Evidence = TweakEvidence.Documented, Cost = TweakCost.High,
+                DocumentationUri = new("https://learn.microsoft.com/en-us/windows-server/administration/performance-tuning/hardware/power/power-performance-tuning"),
                 Name = L.Get("Tweaks:CategoryOrTweakNameForceHighPerformancePowerPlan"),
                 Description = L.Get("Tweaks:CategoryOrTweakDescriptionActivatesTheWindowsHighPerformancePlan"),
                 Type = TweakType.Power,
@@ -102,6 +117,8 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "disable_power_throttling",
+                Evidence = TweakEvidence.Documented, Cost = TweakCost.High,
+                DocumentationUri = new("https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-power"),
                 Name = L.Get("Maintenance:DisablePowerThrottlingName"),
                 Description = L.Get("Maintenance:DisablePowerThrottlingDescription"),
                 Type = TweakType.Registry,
@@ -123,6 +140,7 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "optimize_network_throttling",
+                Evidence = TweakEvidence.Anecdotal, Cost = TweakCost.Small,
                 Name = L.Get("Tweaks:CategoryOrTweakNameDisableNetworkThrottlingIndex"),
                 Description = L.Get("Tweaks:CategoryOrTweakDescriptionUsesTheDisabledDWORDValueAnd"),
                 Type = TweakType.Registry,
@@ -135,6 +153,8 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "optimize_network_for_gaming",
+                Evidence = TweakEvidence.Documented, Cost = TweakCost.Small,
+                DocumentationUri = new("https://learn.microsoft.com/en-us/windows-server/networking/technologies/network-subsystem/net-sub-performance-tuning-nics"),
                 Name = L.Get("Tweaks:CategoryOrTweakNameOptimizeNetworkForGaming"),
                 Description = L.Get("Tweaks:CategoryOrTweakDescriptionOptimizeNetworkForGaming"),
                 Type = TweakType.NetworkAdapter,
@@ -145,6 +165,8 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "limit_background_updates",
+                Evidence = TweakEvidence.Documented, Cost = TweakCost.Small,
+                DocumentationUri = new("https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-deliveryoptimization"),
                 Name = L.Get("Tweaks:CategoryOrTweakNameLimitBackgroundUpdates"),
                 Description = L.Get("Tweaks:CategoryOrTweakDescriptionLimitBackgroundUpdates"),
                 Type = TweakType.Registry,
@@ -170,6 +192,8 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "disable_mouse_acceleration",
+                Evidence = TweakEvidence.Documented, Cost = TweakCost.Free,
+                DocumentationUri = new("https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-systemparametersinfoa"),
                 Name = L.Get("Tweaks:CategoryOrTweakNameDisableMouseAcceleration"),
                 Description = L.Get("Tweaks:CategoryOrTweakDescriptionChangesMouseSpeedAndBothThresholdValues"),
                 Type = TweakType.Registry,
@@ -182,6 +206,7 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "disable_fullscreen_optimizations",
+                Evidence = TweakEvidence.Anecdotal, Cost = TweakCost.Small,
                 Name = L.Get("Tweaks:CategoryOrTweakNameDisableFullscreenOptimizations"),
                 Description = L.Get("Tweaks:CategoryOrTweakDescriptionDisablesWindowsFullscreenOptimizationsForBetter"),
                 Type = TweakType.Registry,
@@ -194,6 +219,8 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "optimize_flip_model",
+                Evidence = TweakEvidence.Documented, Cost = TweakCost.Small,
+                DocumentationUri = new("https://support.microsoft.com/en-us/windows/hardware/display-graphics/optimizations-for-windowed-games-in-windows-11"),
                 Name = L.Get("Tweaks:CategoryOrTweakNameOptimizeFlipModel"),
                 Description = L.Get("Tweaks:CategoryOrTweakDescriptionOptimizeFlipModel"),
                 Type = TweakType.Registry,
@@ -207,6 +234,7 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = NvidiaMemoryTweak.Id,
+                Evidence = TweakEvidence.Anecdotal, Cost = TweakCost.Small,
                 Name = L.Get("Tweaks:CategoryOrTweakNameNvidiaContiguousMemory"),
                 Description = L.Get("Tweaks:CategoryOrTweakDescriptionNvidiaContiguousMemory"),
                 Type = TweakType.Registry,
@@ -217,6 +245,7 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "disable_game_bar",
+                Evidence = TweakEvidence.Anecdotal, Cost = TweakCost.Small,
                 Applicability = WindowsApplicability.Windows11Baseline,
                 Name = L.Get("Tweaks:CategoryOrTweakNameDisableXboxGameBar"),
                 Description = L.Get("Tweaks:CategoryOrTweakDescriptionDisablesXboxGameBarToReduce"),
@@ -242,6 +271,8 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "reduce_menu_delay",
+                Evidence = TweakEvidence.Documented, Cost = TweakCost.Free,
+                DocumentationUri = new("https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-systemparametersinfoa"),
                 Name = L.Get("Tweaks:CategoryOrTweakNameReduceMenuShowDelay"),
                 Description = L.Get("Tweaks:CategoryOrTweakDescriptionMakesMenusAppearInstantlyForBetter"),
                 Type = TweakType.Registry,
@@ -254,6 +285,7 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "disable_startup_delay",
+                Evidence = TweakEvidence.Anecdotal, Cost = TweakCost.Free,
                 Name = L.Get("Tweaks:CategoryOrTweakNameDisableStartupApplicationDelay"),
                 Description = L.Get("Tweaks:CategoryOrTweakDescriptionRemovesArtificialDelayForStartupApplications"),
                 Type = TweakType.Registry,
@@ -266,6 +298,8 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "enable_taskbar_end_task",
+                Evidence = TweakEvidence.Documented, Cost = TweakCost.Free,
+                DocumentationUri = new("https://learn.microsoft.com/en-us/windows/advanced-settings/"),
                 Name = L.Get("Tweaks:CategoryOrTweakNameEnableTaskbarEndTask"),
                 Description = L.Get("Tweaks:CategoryOrTweakDescriptionEnableTaskbarEndTask"),
                 Type = TweakType.Registry,
@@ -278,6 +312,8 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "show_explorer_extensions",
+                Evidence = TweakEvidence.Documented, Cost = TweakCost.Free,
+                DocumentationUri = new("https://learn.microsoft.com/en-us/windows/advanced-settings/"),
                 Name = L.Get("Tweaks:ShowExplorerExtensions"),
                 Description = L.Get("Tweaks:ShowExplorerExtensionsDescription"),
                 Type = TweakType.Registry,
@@ -290,6 +326,8 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "hide_explorer_history",
+                Evidence = TweakEvidence.Documented, Cost = TweakCost.Small,
+                DocumentationUri = new("https://support.microsoft.com/en-us/windows/experience/fileexplorer/file-explorer-in-windows"),
                 Name = L.Get("Tweaks:HideExplorerHistory"),
                 Description = L.Get("Tweaks:HideExplorerHistoryDescription"),
                 Type = TweakType.Registry,
@@ -314,6 +352,7 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "disable_sysmain",
+                Evidence = TweakEvidence.Anecdotal, Cost = TweakCost.High,
                 Name = L.Get("Tweaks:CategoryOrTweakNameDisableSysMainSuperfetch"),
                 Description = L.Get("Tweaks:CategoryOrTweakDescriptionStopsAndDisablesSysMainUsuallyLeave"),
                 Type = TweakType.Registry,
@@ -327,6 +366,7 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "disable_prefetch",
+                Evidence = TweakEvidence.Anecdotal, Cost = TweakCost.High,
                 Name = L.Get("Tweaks:CategoryOrTweakNameDisablePrefetch"),
                 Description = L.Get("Tweaks:CategoryOrTweakDescriptionDisablesApplicationAndBootPrefetchingUsually"),
                 Type = TweakType.Registry,
@@ -352,6 +392,8 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "disable_windows_ai_policies",
+                Evidence = TweakEvidence.Documented, Cost = TweakCost.Small,
+                DocumentationUri = new("https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-windowsai"),
                 Name = L.Get("Tweaks:CategoryOrTweakNameDisableWindowsAIPolicies"),
                 Description = L.Get("Tweaks:CategoryOrTweakDescriptionHidesTheWindowsAIComponentsSettings"),
                 Type = TweakType.Registry,
@@ -365,6 +407,7 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "disable_wpbt",
+                Evidence = TweakEvidence.Anecdotal, Cost = TweakCost.High,
                 Name = L.Get("Tweaks:CategoryOrTweakNameDisableWindowsPlatformBinaryTableWPBT"),
                 Description = L.Get("Tweaks:CategoryOrTweakDescriptionPreventsFirmwareProvidedWPBTSoftwareFrom"),
                 Type = TweakType.Registry,
@@ -378,6 +421,8 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "prevent_device_metadata",
+                Evidence = TweakEvidence.Documented, Cost = TweakCost.Small,
+                DocumentationUri = new("https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services"),
                 Name = L.Get("Tweaks:CategoryOrTweakNamePreventDeviceCompanionApps"),
                 Description = L.Get("Tweaks:CategoryOrTweakDescriptionPreventsAutomaticDownloadOfApplicationsAnd"),
                 Type = TweakType.Registry,
@@ -390,6 +435,7 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "disable_device_coinstallers",
+                Evidence = TweakEvidence.Anecdotal, Cost = TweakCost.High,
                 Name = L.Get("Tweaks:CategoryOrTweakNameDisableAutomaticDriverSearchAndCo"),
                 Description = L.Get("Tweaks:CategoryOrTweakDescriptionDisablesAutomaticDriverSearchingAndAll"),
                 Type = TweakType.Registry,
@@ -403,6 +449,8 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "disable_notifications_calendar",
+                Evidence = TweakEvidence.Documented, Cost = TweakCost.High,
+                DocumentationUri = new("https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-taskbar"),
                 Name = L.Get("Tweaks:CategoryOrTweakNameDisableNotificationsAndCalendar"),
                 Description = L.Get("Tweaks:CategoryOrTweakDescriptionDisablesNotificationCenterToastNotificationsAnd"),
                 Type = TweakType.Registry,
@@ -416,6 +464,8 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "disable_advertising_id",
+                Evidence = TweakEvidence.Documented, Cost = TweakCost.Free,
+                DocumentationUri = new("https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services"),
                 Name = L.Get("Tweaks:CategoryOrTweakNameDisableAdvertisingId"),
                 Description = L.Get("Tweaks:CategoryOrTweakDescriptionDisableAdvertisingId"),
                 Type = TweakType.Registry,
@@ -428,6 +478,8 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "disable_tailored_experiences",
+                Evidence = TweakEvidence.Documented, Cost = TweakCost.Free,
+                DocumentationUri = new("https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services"),
                 Name = L.Get("Tweaks:CategoryOrTweakNameDisableTailoredExperiences"),
                 Description = L.Get("Tweaks:CategoryOrTweakDescriptionDisableTailoredExperiences"),
                 Type = TweakType.Registry,
@@ -440,6 +492,8 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "disable_activity_history",
+                Evidence = TweakEvidence.Documented, Cost = TweakCost.Small,
+                DocumentationUri = new("https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services"),
                 Name = L.Get("Tweaks:CategoryOrTweakNameDisableActivityHistory"),
                 Description = L.Get("Tweaks:CategoryOrTweakDescriptionDisableActivityHistory"),
                 Type = TweakType.Registry,
@@ -453,6 +507,8 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "disable_telemetry",
+                Evidence = TweakEvidence.Documented, Cost = TweakCost.Small,
+                DocumentationUri = new("https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services"),
                 Name = L.Get("Tweaks:CategoryOrTweakNameDisableTelemetry"),
                 Description = L.Get("Tweaks:CategoryOrTweakDescriptionDisableTelemetry"),
                 Type = TweakType.Registry,
@@ -466,6 +522,7 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "disable_consumer_content",
+                Evidence = TweakEvidence.Anecdotal, Cost = TweakCost.Free,
                 Name = L.Get("Tweaks:CategoryOrTweakNameDisableConsumerContent"),
                 Description = L.Get("Tweaks:CategoryOrTweakDescriptionDisableConsumerContent"),
                 Type = TweakType.Registry,
@@ -478,6 +535,7 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "disable_bing_search",
+                Evidence = TweakEvidence.Anecdotal, Cost = TweakCost.Small,
                 Name = L.Get("Tweaks:CategoryOrTweakNameDisableBingSearch"),
                 Description = L.Get("Tweaks:CategoryOrTweakDescriptionDisableBingSearch"),
                 Type = TweakType.Registry,
@@ -505,6 +563,8 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "browser_privacy_policies",
+                Evidence = TweakEvidence.Documented, Cost = TweakCost.Small,
+                DocumentationUri = new("https://chromeenterprise.google/policies/block-third-party-cookies/"),
                 Name = L.Get("Tweaks:CategoryOrTweakNameBrowserPrivacy"),
                 Description = L.Get("Tweaks:CategoryOrTweakDescriptionBrowserPrivacy"),
                 Type = TweakType.Registry,
@@ -517,6 +577,8 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "browser_no_background",
+                Evidence = TweakEvidence.Documented, Cost = TweakCost.Small,
+                DocumentationUri = new("https://chromeenterprise.google/policies/background-mode-enabled/"),
                 Name = L.Get("Tweaks:CategoryOrTweakNameBrowserNoBackground"),
                 Description = L.Get("Tweaks:CategoryOrTweakDescriptionBrowserNoBackground"),
                 Type = TweakType.Registry,
@@ -529,6 +591,8 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "browser_security_policies",
+                Evidence = TweakEvidence.Documented, Cost = TweakCost.Small,
+                DocumentationUri = new("https://chromeenterprise.google/policies/dns-over-https-mode/"),
                 Name = L.Get("Tweaks:CategoryOrTweakNameBrowserSecurity"),
                 Description = L.Get("Tweaks:CategoryOrTweakDescriptionBrowserSecurity"),
                 Type = TweakType.Registry,
@@ -553,6 +617,7 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "disable_windows_search",
+                Evidence = TweakEvidence.Documented, Cost = TweakCost.High,
                 Name = L.Get("Tweaks:CategoryOrTweakNameDisableWindowsSearchIndexing"),
                 Description = L.Get("Tweaks:CategoryOrTweakDescriptionDisablesWindowsSearchIndexingAndRestores"),
                 TradeOff = L.Get("Tweaks:DetailWindowsSearch"),
@@ -568,6 +633,8 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "disable_fast_startup",
+                Evidence = TweakEvidence.Documented, Cost = TweakCost.Small,
+                DocumentationUri = new("https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/updates-not-install-with-fast-startup"),
                 Name = L.Get("Tweaks:CategoryOrTweakNameDisableFastStartup"),
                 Description = L.Get("Tweaks:CategoryOrTweakDescriptionDisableFastStartup"),
                 Type = TweakType.Registry,
@@ -580,6 +647,7 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "disable_hibernation",
+                Evidence = TweakEvidence.Documented, Cost = TweakCost.High,
                 Name = L.Get("Maintenance:DisableHibernationName"),
                 Description = L.Get("Maintenance:DisableHibernationDescription"),
                 TradeOff = L.Get("Tweaks:DetailHibernation"),
@@ -590,6 +658,8 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "power_policy_no_auto_sleep",
+                Evidence = TweakEvidence.Documented, Cost = TweakCost.High,
+                DocumentationUri = new("https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-power"),
                 Name = L.Get("Maintenance:NoAutoSleepName"),
                 Description = L.Get("Maintenance:NoAutoSleepDescription"),
                 // Windows reads power policies at boot: a policy refresh (gpupdate) does not apply them (checked in a VM).
@@ -599,6 +669,8 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "power_policy_disable_sleep",
+                Evidence = TweakEvidence.Documented, Cost = TweakCost.High,
+                DocumentationUri = new("https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-power"),
                 Name = L.Get("Maintenance:DisableSleepName"),
                 Description = L.Get("Maintenance:DisableSleepDescription"),
                 Type = TweakType.Registry, RiskLevel = 3, RequiresRestart = true
@@ -607,6 +679,8 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "detailed_bsod",
+                Evidence = TweakEvidence.Documented, Cost = TweakCost.Free,
+                DocumentationUri = new("https://support.microsoft.com/en-us/servicing/os/windows-server/2017/01/stop-error-information-isn-t-displayed-on-the-blue-screen-in-windows"),
                 Name = L.Get("Tweaks:CategoryOrTweakNameDetailedBsod"),
                 Description = L.Get("Tweaks:CategoryOrTweakDescriptionDetailedBsod"),
                 Type = TweakType.Registry,
@@ -632,6 +706,8 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "disable_automatic_driver_updates",
+                Evidence = TweakEvidence.Documented, Cost = TweakCost.Small,
+                DocumentationUri = new("https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-update"),
                 Name = L.Get("Tweaks:CategoryOrTweakNameExcludeDriversFromWindowsUpdate"),
                 Description = L.Get("Tweaks:CategoryOrTweakDescriptionPreventsWindowsUpdateQualityUpdatesFrom"),
                 Type = TweakType.Registry,
@@ -645,6 +721,8 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = ManualUpdatesId,
+                Evidence = TweakEvidence.Documented, Cost = TweakCost.High,
+                DocumentationUri = new("https://learn.microsoft.com/en-us/windows/deployment/update/waas-wu-settings"),
                 Name = L.Get("Tweaks:ManualUpdatesName"),
                 Description = L.Get("Tweaks:ManualUpdatesDescription"),
                 Type = TweakType.Registry,
@@ -932,6 +1010,8 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "disable_animations",
+                Evidence = TweakEvidence.Documented, Cost = TweakCost.Free,
+                DocumentationUri = new("https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-systemparametersinfoa"),
                 Name = L.Get("Tweaks:CategoryOrTweakNameDisableWindowAnimations"),
                 Description = L.Get("Tweaks:CategoryOrTweakDescriptionDisablesWindowAnimationsForFasterUI"),
                 Type = TweakType.Registry,
@@ -944,6 +1024,8 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "disable_transparency",
+                Evidence = TweakEvidence.Documented, Cost = TweakCost.Free,
+                DocumentationUri = new("https://learn.microsoft.com/en-us/windows/apps/design/style/acrylic"),
                 Name = L.Get("Tweaks:CategoryOrTweakNameDisableWindowTransparency"),
                 Description = L.Get("Tweaks:CategoryOrTweakDescriptionDisablesWindowTransparencyEffectsToImprove"),
                 Type = TweakType.Registry,
@@ -956,6 +1038,7 @@ namespace TweakHub.Services
             category.Tweaks.Add(new PerformanceTweak
             {
                 Id = "optimize_visual_effects",
+                Evidence = TweakEvidence.Anecdotal, Cost = TweakCost.Small,
                 Name = L.Get("Tweaks:CategoryOrTweakNameOptimizeForPerformance"),
                 Description = L.Get("Tweaks:CategoryOrTweakDescriptionSetsVisualEffectsToAdjustFor"),
                 Type = TweakType.Registry,
@@ -1029,6 +1112,10 @@ namespace TweakHub.Services
             if (enable && tweak.LowersSecurity && SecurityTweaks.BlockReason(tweak.Id) is { Length: > 0 } blocked) return blocked;
 
             var registry = RegistryService.Instance;
+            var graphics = TroubleshootingFixes.GraphicsDrivers;
+            if (enable && (tweak.Id == TroubleshootingFixes.HagsOffId || tweak.Id == "optimize_flip_model")
+                && TroubleshootingFixes.HwSchModeTaken(tweak.Id, graphics, "HwSchMode"))
+                return L.Format("Devices:TroubleshootingHagsConflict", L.Get("Tweaks:CategoryOrTweakNameOptimizeFlipModel"));
             if (WindowsUpdatePresetService.IncludesRegistryValue(tweak.RegistryPath, tweak.RegistryKey) &&
                 WindowsUpdatePresetService.Instance.HasAnySnapshot)
                 return L.Get("Tweaks:TogglePresetConflict");
@@ -1244,7 +1331,7 @@ namespace TweakHub.Services
                 }
             }
 
-            foreach (var tweak in TweakCategories.SelectMany(category => category.Tweaks)
+            foreach (var tweak in ManagedTweaks
                 .Where(tweak => HasBackup(tweak) && ConflictReason(tweak).Length == 0).ToList())
             {
                 if (!HasBackup(tweak)) continue;
@@ -1299,7 +1386,8 @@ namespace TweakHub.Services
             if (tweak.Id == NvidiaMemoryTweak.Id) return NvidiaMemoryTweak.BackedUpChanges().Count > 0;
             var changes = GetCompositeRegistryChanges(tweak.Id);
             if (changes.Count > 0)
-                return changes.Any(change => RegistryService.Instance.HasBackup(change.KeyPath, change.ValueName));
+                return changes.Any(change => RegistryService.Instance.HasBackup(change.KeyPath, change.ValueName)
+                    && !TroubleshootingFixes.HwSchModeTaken(tweak.Id, change.KeyPath, change.ValueName));
 
             return tweak.Id switch
             {
@@ -1308,12 +1396,13 @@ namespace TweakHub.Services
                 "disable_hibernation" => HibernationService.Instance.HasBackup,
                 "optimize_network_for_gaming" => NetworkAdapterService.BackedUpChanges().Count > 0,
                 _ => RegistryService.Instance.HasBackup(tweak.RegistryPath, tweak.RegistryKey)
+                    && !TroubleshootingFixes.HwSchModeTaken(tweak.Id, tweak.RegistryPath, tweak.RegistryKey)
             };
         }
 
         /// <summary>
-        /// Tweaks TweakHub applied (their undo backup is still there) that are no longer in effect: a Windows update or
-        /// another tool put the values back. Reapplying keeps the first backup, so restoring still returns the original.
+        /// Tweaks TweakHub applied (their undo backup is still there) that are no longer fully in effect, whoever changed
+        /// the values. Reapplying keeps the first backup, so restoring still returns the original.
         /// </summary>
         public List<PerformanceTweak> RevertedTweaks()
         {
@@ -1323,9 +1412,18 @@ namespace TweakHub.Services
         }
 
         // A backup alone is not proof: the Backup button and cancelled applies create one too, so the user's own
-        // successful apply is recorded. Half-applied groups already show their own warning.
+        // successful apply is recorded.
         internal static bool IsReverted(PerformanceTweak tweak, bool appliedByUser, Func<PerformanceTweak, bool> hasBackup) =>
-            appliedByUser && !tweak.LowersSecurity && tweak.IsAvailable && !tweak.IsEnabled && !tweak.IsPartiallyApplied && hasBackup(tweak);
+            appliedByUser && !tweak.LowersSecurity && tweak.IsAvailable && !tweak.IsEnabled
+            && (!tweak.IsPartiallyApplied || tweak.IsPartiallyReverted) && hasBackup(tweak);
+
+        /// <summary>
+        /// Whether a target TweakHub wrote last is gone. Without this a group is also half applied when a new version adds
+        /// a value to it, a second adapter is plugged in, or another tweak took over a shared value.
+        /// </summary>
+        internal static bool IsWrittenValueGone(RegistryValueChange target, RegistryService registry) =>
+            registry.LastVerifiedWrite(target.KeyPath, target.ValueName) is { } last
+            && RegistryService.MatchesValue(last, target) && !registry.Matches(target);
 
         internal static string AppliedTweaksPath { get; set; } = Path.Combine(AppDataPath.UndoPath, "applied-tweaks.json");
 
@@ -1384,7 +1482,7 @@ namespace TweakHub.Services
         internal void ApplyStates(PowerTweakStates power, HashSet<string> stopped, IReadOnlyList<NetworkAdapter> adapters,
             IProgress<(int Done, int Total)>? progress = null, PerformanceTweak? only = null)
         {
-            var tweaks = only is null ? TweakCategories.SelectMany(category => category.Tweaks).ToList() : [only];
+            var tweaks = only is null ? ManagedTweaks.ToList() : [only];
             var done = 0;
             foreach (var tweak in tweaks)
             {
@@ -1440,6 +1538,7 @@ namespace TweakHub.Services
                     // Some targets are also Windows defaults (the GameDVR values of the flip tweak are 0 out of the box):
                     // only a group TweakHub changed and still has a backup for can be half applied.
                     tweak.IsPartiallyApplied = matches > 0 && matches < changes.Count && HasBackup(tweak);
+                    tweak.IsPartiallyReverted = tweak.IsPartiallyApplied && changes.Any(change => IsWrittenValueGone(change, RegistryService.Instance));
                     continue;
                 }
 
@@ -1465,6 +1564,7 @@ namespace TweakHub.Services
             var hasBackups = NetworkAdapterService.BackedUpChanges().Count > 0;
             tweak.IsEnabled = changes.Count > 0 && matches == changes.Count;
             tweak.IsPartiallyApplied = matches > 0 && matches < changes.Count && hasBackups;
+            tweak.IsPartiallyReverted = tweak.IsPartiallyApplied && changes.Any(change => IsWrittenValueGone(change, RegistryService.Instance));
             // Values changed on an adapter that is gone or no longer supported must stay restorable.
             tweak.UnavailableReason = changes.Count > 0 || hasBackups
                 ? string.Empty
@@ -1475,11 +1575,12 @@ namespace TweakHub.Services
 
         internal static WindowsUpdatePreset RecommendedWindowsUpdatePreset => WindowsUpdatePreset.Security;
 
-        // Disabling fullscreen optimizations blocks independent flip on Windows 11; the network preset trades CPU and power for latency.
+        /// <summary>A claim with a source or a measurement, at little or no cost, that is neither a security trade nor a matter of taste.</summary>
         public static bool IsRecommended(PerformanceTweak tweak) => !tweak.LowersSecurity &&
-            tweak.Id is not ("disable_sysmain" or "disable_prefetch" or "disable_fullscreen_optimizations" or "optimize_network_for_gaming"
-                or "disable_hibernation" or "disable_power_throttling" or "power_policy_disable_sleep"
-                or "show_explorer_extensions" or "hide_explorer_history" or NvidiaMemoryTweak.Id
+            tweak.Evidence is TweakEvidence.Documented or TweakEvidence.Measured &&
+            tweak.Cost is TweakCost.Free or TweakCost.Small &&
+            tweak.Id is not ("optimize_network_for_gaming" // trades CPU and power for latency
+                or "show_explorer_extensions" or "hide_explorer_history"
                 or ManualUpdatesId); // the recommended Security mode already covers it
 
         /// <summary>The tweaks left to apply one by one over a preset: it owns the values it sets, so writing them again is refused.</summary>

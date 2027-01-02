@@ -788,4 +788,11 @@ Log: {2}</value>
   <data name="PlaybookRestorePointOption" xml:space="preserve">
     <value>Criar antes um ponto de restauração do Windows (recomendado)</value>
   </data>
+  <data name="vmp_disable_Name" xml:space="preserve"><value>Desativar Plataforma de Máquina Virtual</value></data>
+  <data name="vmp_disable_Description" xml:space="preserve"><value>Desativa o recurso do Windows do qual as máquinas virtuais dependem. Alguns jogos podem rodar melhor; o ganho não é garantido.</value></data>
+  <data name="vmp_disable_Confirmation" xml:space="preserve"><value>O WSL 2, emuladores de Android e alguns programas de máquina virtual deixarão de funcionar até você reativar o recurso. Continuar?</value></data>
+  <data name="vmp_enable_Name" xml:space="preserve"><value>Ativar Plataforma de Máquina Virtual</value></data>
+  <data name="vmp_enable_Description" xml:space="preserve"><value>Reativa o recurso do Windows, para WSL 2, emuladores de Android e máquinas virtuais.</value></data>
+  <data name="vmp_enable_Confirmation" xml:space="preserve"><value>Isso habilita o recurso do Windows Plataforma de Máquina Virtual. Continuar?</value></data>
+  <data name="vmp_CompletionNote" xml:space="preserve"><value>Reinicie o Windows para aplicar a alteração.</value></data>
 </root>

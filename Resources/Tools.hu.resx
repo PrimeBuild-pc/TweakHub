@@ -388,7 +388,7 @@
     <value>DLSS-verziók kezelése a támogatott játékokban</value>
   </data>
   <data name="DescriptionUpscalerInjectionAndCompatibilityLayerForSupported" xml:space="preserve">
-    <value>Felskálázó-injektáló és kompatibilitási réteg a támogatott játékokhoz</value>
+    <value>Felskálázó-injektáló és kompatibilitási réteg a támogatott játékokhoz. Csak egyjátékos módban: csalásgátlóval kitiltás járhat érte.</value>
   </data>
   <data name="DescriptionCommunityDirectX12UpscalerAndFrameGeneration" xml:space="preserve">
     <value>Közösségi DirectX 12 felskálázó és képkockagenerálási kompatibilitási mod</value>
@@ -1450,4 +1450,322 @@ Ezután {2} másodperce van megerősíteni, hogy továbbra is működik. Megerő
   <data name="DescriptionPlatinumOptimizer" xml:space="preserve">
     <value>Nyílt forráskódú PowerShell-szkript bemeneti késés, képkockaidők, karcsúsítás és telemetria ellen. Sok rendszerbeállítást módosít: olvassa el, és előbb hozzon létre visszaállítási pontot; a TweakHub nem tudja visszavonni.</value>
   </data>
+  <data name="DescriptionMagpie" xml:space="preserve">
+    <value>Nyílt forráskódú felskálázó, amely FSR, Anime4K és más szűrők segítségével teljes képernyőre nagyít egy ablakot vagy ablakos játékot.</value>
+  </data>
+  <data name="DescriptionLosslessScaling" xml:space="preserve">
+    <value>Fizetős Steam-alkalmazás, amely felskálázza az ablakos játékokat, és bármilyen videokártyán képkocka-generálást ad hozzájuk. A generált képkockákkal simább a kép, de nő a beviteli késleltetés.</value>
+  </data>
+  <data name="DescriptionRenoDX" xml:space="preserve">
+    <value>Nyílt forráskódú modok, amelyek HDR-t adnak egyes DirectX-játékokhoz, vagy javítják azt. A ReShade bővítményeket támogató változata szükséges hozzá. Csak egyjátékos módban: csalásgátlóval kitiltás járhat érte.</value>
+  </data>
+  <data name="DescriptionRadeonSoftwareSlimmer" xml:space="preserve">
+    <value>Nyílt forráskódú eszköz az AMD Radeon Software karcsúsítására: telepítési összetevők, szolgáltatások és ütemezett feladatok. Előbb hozzon létre visszaállítási pontot: a TweakHub nem tudja visszavonni a módosításait.</value>
+  </data>
+  <data name="DescriptionDLSSTweaks" xml:space="preserve">
+    <value>Módosítja a DLSS működését az egyes játékokban: DLAA, skálázási arányok és előbeállítások. A projekt oldala a Nexus Mods letöltésére mutat. Csak egyjátékos módban: csalásgátlóval kitiltás járhat érte.</value>
+  </data>
+  <data name="DescriptionDlssgToFsr3" xml:space="preserve">
+    <value>A DLSS Frame Generationt AMD FSR 3 Frame Generationre cseréli az azt tartalmazó játékokban. Csak egyjátékos módban: csalásgátlóval kitiltás járhat érte.</value>
+  </data>
+  <data name="DescriptionReShade" xml:space="preserve">
+    <value>Vizuális effekteket, például élesítést és színkorrekciót ad a játékokhoz. Ez a normál változat; a RenoDX-hez a bővítményeket támogató változat kell a reshade.me oldalról.</value>
+  </data>
+  <data name="DescriptionDisplayCommander" xml:space="preserve">
+    <value>Képkockasebesség-korlátozó és ablakkezelő, amely ReShade-bővítményként fut. Csak egyjátékos módban: csalásgátlóval kitiltás járhat érte.</value>
+  </data>
+  <data name="DescriptionNvUefiUnlocker" xml:space="preserve">
+    <value>Kockázatos, csak szakértőknek: UEFI-program, amely a Windows indulása előtt módosítja az NVIDIA videokártyák korlátait. Fekete képernyőt vagy illesztőprogram-összeomlást okozhat. Nem hivatalos, nem kapcsolódik az NVIDIA-hoz; előbb olvassa el a projekt dokumentációját. A TweakHub csak az oldalát nyitja meg.</value>
+  </data>
+  <data name="DescriptionFirefox" xml:space="preserve">
+    <value>Független böngésző követés elleni védelemmel és sok bővítménnyel.</value>
+  </data>
+  <data name="DescriptionBrave" xml:space="preserve">
+    <value>Chromium-alapú böngésző, amely alapértelmezés szerint blokkolja a hirdetéseket és a nyomkövetőket.</value>
+  </data>
+  <data name="DescriptionChrome" xml:space="preserve">
+    <value>A Google böngészője, a legtöbb webhelyet ezzel tesztelik.</value>
+  </data>
+  <data name="DescriptionVivaldi" xml:space="preserve">
+    <value>Chromium-alapú böngésző, széles körben testreszabható felülettel. Ingyenes, nem nyílt forráskódú.</value>
+  </data>
+  <data name="DescriptionOpera" xml:space="preserve">
+    <value>Chromium-alapú böngésző sok beépített funkcióval. Ingyenes, nem nyílt forráskódú.</value>
+  </data>
+  <data name="DescriptionLibreWolf" xml:space="preserve">
+    <value>Firefox szigorúbb adatvédelmi beállításokkal, telemetria nélkül.</value>
+  </data>
+  <data name="DescriptionMullvadBrowser" xml:space="preserve">
+    <value>Adatvédelmi böngésző, amely a Tor Projecttel közösen készült a digitális ujjlenyomat-vétel megnehezítésére. VPN-nel működik a legjobban.</value>
+  </data>
+  <data name="DescriptionTorBrowser" xml:space="preserve">
+    <value>A névtelenség érdekében a Tor-hálózaton keresztül böngészik. Lassabb, és egyes webhelyek blokkolják.</value>
+  </data>
+  <data name="DescriptionZenBrowser" xml:space="preserve">
+    <value>Firefox-alapú böngésző modern felülettel, függőleges lapokkal és munkaterületekkel.</value>
+  </data>
+  <data name="DescriptionFloorp" xml:space="preserve">
+    <value>Firefox-alapú böngésző testreszabható felülettel.</value>
+  </data>
+  <data name="DescriptionWaterfox" xml:space="preserve">
+    <value>Könnyű, Firefox-alapú böngésző, középpontban az adatvédelemmel.</value>
+  </data>
+  <data name="DescriptionThorium" xml:space="preserve">
+    <value>Sebességre optimalizált Chromium. A biztonsági frissítések később érkezhetnek, mint a Chrome-ban.</value>
+  </data>
+  <data name="DescriptionLibreOffice" xml:space="preserve">
+    <value>Ingyenes irodai csomag dokumentumokhoz, táblázatokhoz és bemutatókhoz; a Microsoft Office fájljait is megnyitja.</value>
+  </data>
+  <data name="DescriptionOnlyOffice" xml:space="preserve">
+    <value>Irodai csomag a Microsoft Office-hoz hasonló felülettel és jó fájlkompatibilitással.</value>
+  </data>
+  <data name="DescriptionSumatraPDF" xml:space="preserve">
+    <value>Kicsi, gyors olvasó PDF-fájlokhoz, e-könyvekhez és képregényekhez.</value>
+  </data>
+  <data name="DescriptionPDFsam" xml:space="preserve">
+    <value>PDF-fájlokat vág szét, egyesít és forgat.</value>
+  </data>
+  <data name="DescriptionNAPS2" xml:space="preserve">
+    <value>Dokumentumokat olvas be PDF-be, és a szövegüket is fel tudja ismerni.</value>
+  </data>
+  <data name="DescriptionNotepadPlusPlus" xml:space="preserve">
+    <value>Gyors, lapokat kezelő szöveg- és kódszerkesztő.</value>
+  </data>
+  <data name="DescriptionVSCodium" xml:space="preserve">
+    <value>A Visual Studio Code a Microsoft telemetriája és márkajelzései nélkül.</value>
+  </data>
+  <data name="DescriptionJoplin" xml:space="preserve">
+    <value>Jegyzetek és teendőlisták szinkronizálással és titkosítással.</value>
+  </data>
+  <data name="DescriptionLogseq" xml:space="preserve">
+    <value>Összekapcsolt vázlatokba rendezett jegyzetek, a számítógépén tárolva.</value>
+  </data>
+  <data name="DescriptionObsidian" xml:space="preserve">
+    <value>Összekapcsolt jegyzetek, Markdown-fájlként a számítógépén tárolva. Ingyenes, nem nyílt forráskódú.</value>
+  </data>
+  <data name="DescriptionCalibre" xml:space="preserve">
+    <value>E-könyvek rendszerezése, átalakítása és olvasása.</value>
+  </data>
+  <data name="DescriptionThunderbird" xml:space="preserve">
+    <value>E-mail, naptár és névjegyek bármely szolgáltatóhoz.</value>
+  </data>
+  <data name="DescriptionPDF24" xml:space="preserve">
+    <value>Eszköztár PDF-fájlok létrehozásához, egyesítéséhez, tömörítéséhez és szerkesztéséhez a számítógépén. Ingyenes, nem nyílt forráskódú.</value>
+  </data>
+  <data name="DescriptionNanaZip" xml:space="preserve">
+    <value>A 7-Zip modern változata, a Windows 11 helyi menüjébe építve.</value>
+  </data>
+  <data name="Description7Zip" xml:space="preserve">
+    <value>Archívumok tömörítése és megnyitása, magas tömörítési aránnyal.</value>
+  </data>
+  <data name="DescriptionPeaZip" xml:space="preserve">
+    <value>Archívumkezelő, amely rendkívül sok formátumot megnyit.</value>
+  </data>
+  <data name="DescriptionBleachBit" xml:space="preserve">
+    <value>Helyet szabadít fel a gyorsítótárak, a cookie-k és az ideiglenes fájlok törlésével. Előbb ellenőrizze az előnézetet: amit töröl, az nem állítható vissza.</value>
+  </data>
+  <data name="DescriptionCzkawka" xml:space="preserve">
+    <value>Megkeresi az ismétlődő fájlokat, a hasonló képeket és az üres mappákat.</value>
+  </data>
+  <data name="DescriptionKopiaUI" xml:space="preserve">
+    <value>Titkosított biztonsági mentések ismétlődő adatok nélkül, lemezre, kiszolgálóra vagy a felhőbe.</value>
+  </data>
+  <data name="DescriptionDuplicati" xml:space="preserve">
+    <value>Ütemezett, titkosított biztonsági mentések számos felhőszolgáltatásba.</value>
+  </data>
+  <data name="DescriptionVLC" xml:space="preserve">
+    <value>Szinte bármilyen videó- vagy hangfájlt lejátszik további kodekek nélkül.</value>
+  </data>
+  <data name="DescriptionMpcHc" xml:space="preserve">
+    <value>Könnyű videólejátszó klasszikus Windows-felülettel.</value>
+  </data>
+  <data name="DescriptionMpv" xml:space="preserve">
+    <value>Minimalista, kiváló minőségű videólejátszó, amely főleg billentyűzetről vezérelhető.</value>
+  </data>
+  <data name="DescriptionMpvNet" xml:space="preserve">
+    <value>Az mpv videólejátszó Windows-menükkel és -beállításokkal.</value>
+  </data>
+  <data name="DescriptionImageGlass" xml:space="preserve">
+    <value>Letisztult, gyors képnézegető, amely sok formátumot támogat.</value>
+  </data>
+  <data name="DescriptionNomacs" xml:space="preserve">
+    <value>Könnyű képnézegető, amely egymás mellett is össze tudja hasonlítani a képeket.</value>
+  </data>
+  <data name="DescriptionGIMP" xml:space="preserve">
+    <value>Haladó képszerkesztés és retusálás.</value>
+  </data>
+  <data name="DescriptionKrita" xml:space="preserve">
+    <value>Digitális festés és illusztráció.</value>
+  </data>
+  <data name="DescriptionInkscape" xml:space="preserve">
+    <value>Vektorgrafikus szerkesztő logókhoz, ikonokhoz és rajzokhoz.</value>
+  </data>
+  <data name="DescriptionPaintNet" xml:space="preserve">
+    <value>Könnyen használható képszerkesztő rétegekkel és effektekkel. Ingyenes, nem nyílt forráskódú.</value>
+  </data>
+  <data name="DescriptionAudacity" xml:space="preserve">
+    <value>Hangfelvétel és hangszerkesztés több sávon.</value>
+  </data>
+  <data name="DescriptionKdenlive" xml:space="preserve">
+    <value>Többsávos videószerkesztő.</value>
+  </data>
+  <data name="DescriptionOBSStudio" xml:space="preserve">
+    <value>Rögzíti a képernyőt, és élőben közvetít.</value>
+  </data>
+  <data name="DescriptionHandBrake" xml:space="preserve">
+    <value>Videók átalakítása és tömörítése.</value>
+  </data>
+  <data name="DescriptionFoobar2000" xml:space="preserve">
+    <value>Könnyű, testreszabható zenelejátszó. Ingyenes, nem nyílt forráskódú.</value>
+  </data>
+  <data name="DescriptionAIMP" xml:space="preserve">
+    <value>Zenelejátszó lejátszási listákkal és hangszínszabályzóval. Ingyenes, nem nyílt forráskódú.</value>
+  </data>
+  <data name="DescriptionKeePassXC" xml:space="preserve">
+    <value>Jelszókezelő, amely mindent egyetlen titkosított fájlban tárol a számítógépén. Őrizzen meg egy másolatot erről a fájlról.</value>
+  </data>
+  <data name="DescriptionBitwarden" xml:space="preserve">
+    <value>Jelszókezelő, amely szinkronizál az eszközei között.</value>
+  </data>
+  <data name="DescriptionCryptomator" xml:space="preserve">
+    <value>Titkosítja a fájljait, mielőtt azok a felhőbe kerülnének.</value>
+  </data>
+  <data name="DescriptionVeraCrypt" xml:space="preserve">
+    <value>Meghajtókat és tárolókat titkosít. A jelszó nélkül az adatok nem állíthatók helyre.</value>
+  </data>
+  <data name="DescriptionLocalSend" xml:space="preserve">
+    <value>Fájlokat küld a közeli eszközök között a helyi hálózaton, internet nélkül.</value>
+  </data>
+  <data name="DescriptionSyncthing" xml:space="preserve">
+    <value>Közvetlenül az eszközei között tartja szinkronban a mappákat, felhő nélkül. A böngészőből kezelhető.</value>
+  </data>
+  <data name="DescriptionWireGuard" xml:space="preserve">
+    <value>Gyors, egyszerű VPN-kliens. A kiszolgálójától vagy szolgáltatójától kapott konfiguráció szükséges hozzá.</value>
+  </data>
+  <data name="DescriptionProtonVPN" xml:space="preserve">
+    <value>VPN-alkalmazás ingyenes csomaggal, a Proton Mail készítőitől.</value>
+  </data>
+  <data name="DescriptionPortmaster" xml:space="preserve">
+    <value>Tűzfal, amely megmutatja és blokkolja az egyes alkalmazások kapcsolatait. Ne használja más tűzfalkezelővel együtt.</value>
+  </data>
+  <data name="DescriptionSandboxiePlus" xml:space="preserve">
+    <value>Elszigetelten futtatja a programokat, így a módosításaik elkülönülnek a rendszertől.</value>
+  </data>
+  <data name="DescriptionSignal" xml:space="preserve">
+    <value>Végpontok között titkosított üzenetek és hívások, a telefonjához társítva.</value>
+  </data>
+  <data name="DescriptionTelegram" xml:space="preserve">
+    <value>Felhőalapú üzenetküldés az összes eszközén. A normál csevegések nem végpontok között titkosítottak.</value>
+  </data>
+  <data name="DescriptionDiscord" xml:space="preserve">
+    <value>Hang-, videó- és szöveges csevegés játékokhoz és közösségekhez. Ingyenes, nem nyílt forráskódú.</value>
+  </data>
+  <data name="DescriptionVesktop" xml:space="preserve">
+    <value>Nem hivatalos Discord-alkalmazás beépített Vencorddal. A Discord feltételei nem engedélyezik a módosított klienseket.</value>
+  </data>
+  <data name="DescriptionElement" xml:space="preserve">
+    <value>Titkosított csevegés a decentralizált Matrix-hálózaton.</value>
+  </data>
+  <data name="DescriptionEarTrumpet" xml:space="preserve">
+    <value>Hangerő-szabályozás alkalmazásonként, a tálcáról.</value>
+  </data>
+  <data name="DescriptionDitto" xml:space="preserve">
+    <value>Kereshető előzményeket őriz arról, amit másol.</value>
+  </data>
+  <data name="DescriptionQuickLook" xml:space="preserve">
+    <value>A szóköz billentyű lenyomására megjeleníti a fájl előnézetét.</value>
+  </data>
+  <data name="DescriptionFlameshot" xml:space="preserve">
+    <value>Képernyőképeket készít, és jegyzetekkel látja el őket.</value>
+  </data>
+  <data name="DescriptionGreenshot" xml:space="preserve">
+    <value>Könnyű képernyőkép-készítő egyszerű szerkesztővel.</value>
+  </data>
+  <data name="DescriptionTranslucentTB" xml:space="preserve">
+    <value>Átlátszóvá teszi a tálcát.</value>
+  </data>
+  <data name="DescriptionRainmeter" xml:space="preserve">
+    <value>Testreszabható widgetek az asztalra.</value>
+  </data>
+  <data name="DescriptionAutoHotkey" xml:space="preserve">
+    <value>Billentyűparancsok és automatizálás szkriptekkel. Egyes online játékok nem engedélyezik.</value>
+  </data>
+  <data name="DescriptionWindhawk" xml:space="preserve">
+    <value>Modok, amelyek testre szabják a tálcát, a Start menüt és a Windows más részeit.</value>
+  </data>
+  <data name="DescriptionSteam" xml:space="preserve">
+    <value>A Valve játékáruháza és játékkönyvtára.</value>
+  </data>
+  <data name="DescriptionHeroic" xml:space="preserve">
+    <value>Nyílt forráskódú indító az Epic, a GOG és az Amazon játékaihoz.</value>
+  </data>
+  <data name="DescriptionPlaynite" xml:space="preserve">
+    <value>Egyetlen könyvtár az összes indítója játékaihoz.</value>
+  </data>
+  <data name="DescriptionGOGGalaxy" xml:space="preserve">
+    <value>Áruház és könyvtár a DRM-mentes GOG-játékokhoz.</value>
+  </data>
+  <data name="DescriptionEpicGames" xml:space="preserve">
+    <value>Az Epic játékáruháza és játékkönyvtára. A hivatalos oldalt nyitja meg.</value>
+  </data>
+  <data name="DescriptionPrismLauncher" xml:space="preserve">
+    <value>Minecraft-indító, amely külön kezeli a példányokat és a modokat.</value>
+  </data>
+  <data name="DescriptionLibreHardwareMonitor" xml:space="preserve">
+    <value>Nyílt forráskódú figyelő a hőmérsékletekhez, ventilátorokhoz, feszültségekhez és órajelekhez.</value>
+  </data>
+  <data name="CategoryBrowsers" xml:space="preserve">
+    <value>Webböngészők</value>
+  </data>
+  <data name="CategoryDocuments" xml:space="preserve">
+    <value>Dokumentumok és jegyzetek</value>
+  </data>
+  <data name="CategoryMultimedia" xml:space="preserve">
+    <value>Multimédia és alkotás</value>
+  </data>
+  <data name="CategoryCommunication" xml:space="preserve">
+    <value>Csevegés és hívások</value>
+  </data>
+  <data name="CategoryPrivacyPasswords" xml:space="preserve">
+    <value>Adatvédelem és jelszavak</value>
+  </data>
+  <data name="CategoryLaunchers" xml:space="preserve">
+    <value>Játékindítók</value>
+  </data>
+  <data name="PresetEssential" xml:space="preserve">
+    <value>Alapvető alkalmazások</value>
+  </data>
+  <data name="PresetPrivacy" xml:space="preserve">
+    <value>Több adatvédelem</value>
+  </data>
+  <data name="PresetGaming" xml:space="preserve">
+    <value>Játékra szánt PC</value>
+  </data>
+  <data name="SetupTitle" xml:space="preserve">
+    <value>Első beállítás</value>
+  </data>
+  <data name="SetupDescription" xml:space="preserve">
+    <value>Válasszon egy összeállítást, ellenőrizze a kijelölt alkalmazásokat a listában, majd telepítse őket. Semmi sem települ, amíg meg nem erősíti.</value>
+  </data>
+  <data name="RecommendedTitle" xml:space="preserve">
+    <value>Ehhez a PC-hez ajánlott</value>
+  </data>
+  <data name="ReasonNvidia" xml:space="preserve">
+    <value>NVIDIA videokártya található a gépben</value>
+  </data>
+  <data name="ReasonAmd" xml:space="preserve">
+    <value>AMD videokártya található a gépben</value>
+  </data>
+  <data name="ReasonRadeon6000" xml:space="preserve">
+    <value>Radeon RX 6000 vagy újabb kártya található a gépben</value>
+  </data>
+  <data name="ReasonLaptop" xml:space="preserve">
+    <value>Ez a PC egy laptop</value>
+  </data>
+  <data name="ReasonDesktop" xml:space="preserve">
+    <value>Ez a PC egy asztali gép</value>
+  </data>
+  <data name="DescriptionANR" xml:space="preserve"><value>Apex Neural Rendering: neurális felskálázás, zajszűrés és képkocka-generálás DirectX 12 és Vulkan játékokhoz NVIDIA, AMD és Intel kártyákon. Csak egyjátékos módban: a csalásvédelmes játékok kitilthatják.</value></data>
+  <data name="DescriptionWinRust" xml:space="preserve"><value>A tálca, a fájlkezelő, a keresés, a Feladatkezelő és a lemezkarbantartó Rust nyelvű helyettesítői; az összetevőket te választod ki. Kikapcsolhatja az Intézőt és a Windows Searchöt. Aláíratlan telepítő.</value></data>
+  <data name="WinRustInstallDetails" xml:space="preserve"><value>A TweakHub a hivatalos GitHub-kiadásokból tölti le a WinRustot, ellenőrzi az SHA-256 értékét, és elindítja a telepítőt, ahol kiválaszthatod, mit telepítesz. Lecserélheti a tálcát és az Intézőt, és kikapcsolhatja a Windows Searchöt. A fájl nincs aláírva, ezért a Windows figyelmeztethet. Előbb hozz létre visszaállítási pontot.</value></data>
 </root>

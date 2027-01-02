@@ -409,7 +409,7 @@ TweakHub 会恢复捕获的原始值。</value>
     <value>应用所有推荐的优化</value>
   </data>
   <data name="ApplyAllRecommendedMessage" xml:space="preserve">
-    <value>将应用性能与最高隐私设置以及 Windows 更新安全模式。其中包含可能禁用 Windows 功能或设备集成的高影响隐私策略。SysMain、预读取和全屏优化保持不变，因为禁用它们可能降低性能；低延迟网络预设由你自行决定是否应用。
+    <value>将应用来源已核实且代价很小或没有代价的调整，以及 Windows 更新安全模式。部分隐私策略会关闭 Copilot 和 Recall 等 Windows 功能。其他调整由你自行决定。
 
 应用更改前会自动创建备份。</value>
   </data>
@@ -790,10 +790,10 @@ TweakHub 会恢复捕获的原始值。</value>
     <value>已连接</value>
   </data>
   <data name="RevertedTweaksTitle" xml:space="preserve">
-    <value>被 Windows 撤销的调整</value>
+    <value>不再生效的优化项</value>
   </data>
   <data name="RevertedTweaksMessage" xml:space="preserve">
-    <value>TweakHub 已应用这些调整，但其设置已恢复为之前的值，通常是在 Windows 更新之后：{0}。重新应用会保留原始备份，因此“还原”仍会恢复原始值。</value>
+    <value>TweakHub 已应用这些优化项，但此后它们的部分或全部设置发生了变化：{0}。重新应用会保留原始备份，因此“还原”仍会恢复原始值。</value>
   </data>
   <data name="RevertedTweaksReapply" xml:space="preserve">
     <value>重新应用</value>
@@ -917,7 +917,7 @@ TweakHub 会恢复捕获的原始值。</value>
   <data name="DetailHibernation" xml:space="preserve"><value>笔记本电脑在电池耗尽前将无法把会话保存到磁盘。如果需要利用休眠恢复工作，请保留休眠功能。</value></data>
   <data name="DetailRestartWindows" xml:space="preserve"><value>请重启 Windows 以完成验证。</value></data>
   <data name="DetailNoRestart" xml:space="preserve"><value>无需重启。</value></data>
-  <data name="DetailMicrosoftDocumentation" xml:space="preserve"><value>Microsoft 文档</value></data>
+  <data name="DetailDocumentation" xml:space="preserve"><value>文档</value></data>
   <data name="TweakOperationBusy" xml:space="preserve"><value>另一项操作正在进行。请等待操作完成后重试。</value></data>
   <data name="TweakVerificationFailed" xml:space="preserve"><value>TweakHub 无法验证所请求的状态。请刷新并检查当前状态后重试。</value></data>
   <data name="RegistryChangedBeforeApply" xml:space="preserve"><value>注册表值在准备过程中发生了变化。请刷新预览后重试。</value></data>
@@ -929,4 +929,16 @@ TweakHub 会恢复捕获的原始值。</value>
   <data name="ManualUpdatesName" xml:space="preserve"><value>手动 Windows 更新</value></data>
   <data name="ManualUpdatesDescription" xml:space="preserve"><value>有可用更新时 Windows 会通知你，在你按下按钮之前不会下载和安装，并且在你登录期间不会自行重启。请自行安装更新：长期搁置更新会带来安全风险。Windows 家庭版可能忽略此设置。</value></data>
   <data name="ManualUpdatesDisabledMode" xml:space="preserve"><value>Windows 更新处于禁用模式，因此此开关无法生效。请先在本页顶部应用其他模式。未做任何更改。</value></data>
+  <data name="EvidenceMeasured" xml:space="preserve"><value>已测量</value></data>
+  <data name="EvidenceMeasuredHint" xml:space="preserve"><value>TweakHub 项目亲自测量过此效果。</value></data>
+  <data name="EvidenceDocumented" xml:space="preserve"><value>有文档</value></data>
+  <data name="EvidenceDocumentedHint" xml:space="preserve"><value>我们核实过的来源（链接见详细信息）说明了此设置及其作用，但并不保证电脑会变快。</value></data>
+  <data name="EvidenceAnecdotal" xml:space="preserve"><value>未经证实</value></data>
+  <data name="EvidenceAnecdotalHint" xml:space="preserve"><value>没有可靠来源证实其效果，只有用户反馈。绝不会列入推荐组合。</value></data>
+  <data name="CostFree" xml:space="preserve"><value>无代价</value></data>
+  <data name="CostFreeHint" xml:space="preserve"><value>不会失去平时能察觉到的任何东西。</value></data>
+  <data name="CostSmall" xml:space="preserve"><value>代价较小</value></data>
+  <data name="CostSmallHint" xml:space="preserve"><value>会失去次要功能或少量资源。</value></data>
+  <data name="CostHigh" xml:space="preserve"><value>代价较大</value></data>
+  <data name="CostHighHint" xml:space="preserve"><value>会失去重要功能或保护，或明显增加耗电。绝不会列入推荐组合。</value></data>
 </root>

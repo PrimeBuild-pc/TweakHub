@@ -37,6 +37,9 @@
   <data name="NvidiaNow" xml:space="preserve"><value>Hiện tại: {0}</value></data>
   <data name="NvidiaSuggested" xml:space="preserve"><value>Đề xuất: {0}</value></data>
   <data name="NvidiaAlreadySet" xml:space="preserve"><value>Đã đặt đúng giá trị đề xuất.</value></data>
+  <data name="NvidiaFindProfiles" xml:space="preserve"><value>Bạn đang tìm hồ sơ NVIDIA (.nip)?</value></data>
+  <data name="NvidiaJoinDiscord" xml:space="preserve"><value>Chưa là thành viên? Tham gia</value></data>
+  <data name="NvidiaOpenInspector" xml:space="preserve"><value>NVIDIA Profile Inspector trong Công cụ bên ngoài</value></data>
   <data name="NvidiaDriverDefault" xml:space="preserve"><value>{0} (mặc định của trình điều khiển)</value></data>
   <data name="NvidiaDriverDecides" xml:space="preserve"><value>trình điều khiển quyết định</value></data>
   <data name="NvidiaApplicationDecides" xml:space="preserve"><value>ứng dụng quyết định</value></data>
@@ -51,11 +54,11 @@
   <data name="NvidiaShaderCacheName" xml:space="preserve"><value>Kích thước bộ đệm shader</value></data>
   <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>Cho phép trình điều khiển giữ mọi shader đã biên dịch, nhờ đó trò chơi ít phải biên dịch lại, vốn có thể gây giật. Đổi lại: tốn thêm dung lượng đĩa.</value></data>
   <data name="NvidiaPowerModeName" xml:space="preserve"><value>Chế độ quản lý nguồn điện</value></data>
-  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Giữ xung nhịp card đồ họa ở mức cao khi một chương trình đang dùng, thay vì hạ xuống khi tải nhẹ. Có thể giúp khi tốc độ khung hình giảm theo xung nhịp. Đổi lại: tốn điện, nóng và ồn hơn; tránh dùng khi chạy pin.</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Nguồn điện tối ưu, giá trị mặc định của trình điều khiển, cho phép card đồ họa hạ xung nhịp khi trò chơi không cần đến. Ưu tiên hiệu năng tối đa giữ xung nhịp ở mức cao: có thể giúp khi tốc độ khung hình giảm theo xung nhịp, đổi lại tốn điện, nóng và ồn hơn.</value></data>
   <data name="NvidiaPreRenderedName" xml:space="preserve"><value>Số khung hình kết xuất trước tối đa</value></data>
   <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>Bộ xử lý chỉ chuẩn bị trước một khung hình, giảm độ trễ điều khiển khi card đồ họa là giới hạn. Trò chơi DirectX 12 và Vulkan tự quyết định. Đổi lại: tốc độ khung hình có thể giảm hoặc kém đều hơn.</value></data>
   <data name="NvidiaTextureQualityName" xml:space="preserve"><value>Chất lượng lọc kết cấu</value></data>
-  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>Dùng kiểu lọc kết cấu nhanh nhất. Lợi ích nhỏ và chỉ đáng kể khi card đồ họa là giới hạn. Đổi lại: kết cấu nhìn nghiêng có thể nhấp nháy hoặc kém sắc nét.</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>Chất lượng, giá trị mặc định của trình điều khiển, phù hợp với hầu hết trò chơi. Hiệu năng cao dùng kiểu lọc nhanh nhất: mức tăng nhỏ và chỉ đáng kể khi card đồ họa là giới hạn, còn họa tiết nhìn nghiêng có thể nhấp nháy hoặc kém sắc nét.</value></data>
   <data name="NvidiaPower0" xml:space="preserve"><value>Thích ứng</value></data>
   <data name="NvidiaPower1" xml:space="preserve"><value>Ưu tiên hiệu năng tối đa</value></data>
   <data name="NvidiaPower2" xml:space="preserve"><value>Do trình điều khiển kiểm soát</value></data>
@@ -553,6 +556,82 @@
   </data>
   <data name="CheckMpoExplain" xml:space="preserve">
     <value>OverlayTestMode tắt MPO. Chỉ giữ nếu nó sửa nhấp nháy trên GPU của bạn; nếu không, MPO giảm độ trễ trong game chạy cửa sổ.</value>
+  </data>
+  <data name="DisplayPanelTitle" xml:space="preserve"><value>Màn hình</value></data>
+  <data name="DisplayPanelDescription" xml:space="preserve"><value>Tần số quét của từng màn hình và, với màn hình chạy bằng card NVIDIA, tín hiệu màu. Chọn sai có thể làm màn hình đen: thay đổi sẽ tự hoàn tác nếu bạn không xác nhận. Chỉ chọn dải giới hạn cho TV yêu cầu dải này.</value></data>
+  <data name="DisplayPanelScreen" xml:space="preserve"><value>Màn hình {0}: {1} × {2}</value></data>
+  <data name="DisplayPanelMain" xml:space="preserve"><value>chính</value></data>
+  <data name="DisplayPanelRefresh" xml:space="preserve"><value>Tần số quét: {0} Hz. Cao nhất ở độ phân giải này: {1} Hz.</value></data>
+  <data name="DisplayPanelSwitch" xml:space="preserve"><value>Chuyển sang {0} Hz</value></data>
+  <data name="DisplayPanelRestoreRefresh" xml:space="preserve"><value>Về lại {0} Hz</value></data>
+  <data name="DisplayPanelColorNow" xml:space="preserve"><value>Màu đầu ra: {0}</value></data>
+  <data name="DisplayPanelColorChoice" xml:space="preserve"><value>Màu đầu ra</value></data>
+  <data name="DisplayPanelApply" xml:space="preserve"><value>Áp dụng</value></data>
+  <data name="DisplayPanelRestoreColor" xml:space="preserve"><value>Khôi phục màu trước đó</value></data>
+  <data name="DisplayPanelFull" xml:space="preserve"><value>dải đầy đủ</value></data>
+  <data name="DisplayPanelLimited" xml:space="preserve"><value>dải giới hạn</value></data>
+  <data name="DisplayPanelAutomatic" xml:space="preserve"><value>dải tự động</value></data>
+  <data name="DisplayPanelKeepQuestion" xml:space="preserve"><value>Giữ cài đặt này? Cài đặt trước sẽ trở lại sau {0} giây.</value></data>
+  <data name="DisplayPanelKeep" xml:space="preserve"><value>Giữ</value></data>
+  <data name="DisplayPanelRevert" xml:space="preserve"><value>Hoàn tác</value></data>
+  <data name="DisplayPanelRefused" xml:space="preserve"><value>Windows hoặc trình điều khiển từ chối chế độ này. Không có gì thay đổi.</value></data>
+  <data name="DisplayPanelNotKept" xml:space="preserve"><value>Trình điều khiển không giữ cài đặt màu mới. Đã trở lại cài đặt trước.</value></data>
+  <data name="TroubleshootingTitle" xml:space="preserve">
+    <value>Khắc phục sự cố</value>
+  </data>
+  <data name="TroubleshootingDescription" xml:space="preserve">
+    <value>Đây là cách sửa cho người đang gặp lỗi, không phải tối ưu hóa. Chỉ bật khi bạn thấy đúng triệu chứng, khởi động lại, và tắt nếu không giúp ích: giá trị trước đó sẽ được khôi phục.</value>
+  </data>
+  <data name="TroubleshootingMpoName" xml:space="preserve">
+    <value>Tắt Multiplane Overlay (MPO)</value>
+  </data>
+  <data name="TroubleshootingMpoSymptom" xml:space="preserve">
+    <value>Dành cho hiện tượng nhấp nháy, chớp đen hoặc giật trong trình duyệt, video hay game, thường khi dùng nhiều màn hình.</value>
+  </data>
+  <data name="TroubleshootingMpoSideEffect" xml:space="preserve">
+    <value>Tác dụng phụ: game chạy cửa sổ và video có thể dùng GPU nhiều hơn và có độ trễ cao hơn.</value>
+  </data>
+  <data name="TroubleshootingOverlaysName" xml:space="preserve">
+    <value>Tắt lớp phủ hiển thị</value>
+  </data>
+  <data name="TroubleshootingOverlaysSymptom" xml:space="preserve">
+    <value>Dành cho nhấp nháy hoặc giật vẫn còn khi đã tắt MPO, chủ yếu trên Windows 11 24H2 trở lên.</value>
+  </data>
+  <data name="TroubleshootingOverlaysSideEffect" xml:space="preserve">
+    <value>Tác dụng phụ: một số game DirectX 12 có thể lỗi, và các cách sửa MPO, tốc độ khung hình lớp phủ không còn tác dụng. Giá trị do cộng đồng tìm ra, Microsoft không ghi tài liệu.</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsName" xml:space="preserve">
+    <value>Bỏ tốc độ khung hình tối thiểu của lớp phủ</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSymptom" xml:space="preserve">
+    <value>Dành cho game bị giới hạn 60 FPS hoặc chạy kém khi trên màn hình có lớp phủ hay video.</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSideEffect" xml:space="preserve">
+    <value>Tác dụng phụ: nội dung chậm cũng tiếp tục dùng lớp phủ, nên có thể nhấp nháy trở lại. Microsoft cho biết có thể bỏ giá trị này.</value>
+  </data>
+  <data name="TroubleshootingTdrName" xml:space="preserve">
+    <value>Chờ lâu hơn trước khi đặt lại trình điều khiển đồ họa</value>
+  </data>
+  <data name="TroubleshootingTdrSymptom" xml:space="preserve">
+    <value>Dành cho lỗi “trình điều khiển màn hình ngừng phản hồi” hoặc chương trình bị đóng khi kết xuất, tính toán nặng. Chờ 10 giây thay vì 2.</value>
+  </data>
+  <data name="TroubleshootingTdrSideEffect" xml:space="preserve">
+    <value>Tác dụng phụ: khi GPU thật sự treo, màn hình đứng lâu hơn. Microsoft dành giá trị này cho việc thử trình điều khiển; nó không sửa phần cứng hay ép xung không ổn định.</value>
+  </data>
+  <data name="TroubleshootingHagsName" xml:space="preserve">
+    <value>Tắt lập lịch GPU tăng tốc bằng phần cứng</value>
+  </data>
+  <data name="TroubleshootingHagsSymptom" xml:space="preserve">
+    <value>Dành cho giật, sập hoặc lỗi ghi hình bắt đầu khi bật lập lịch GPU.</value>
+  </data>
+  <data name="TroubleshootingHagsSideEffect" xml:space="preserve">
+    <value>Tác dụng phụ: các tính năng cần nó, như DLSS Frame Generation, ngừng hoạt động.</value>
+  </data>
+  <data name="TroubleshootingHagsConflict" xml:space="preserve">
+    <value>Lập lịch GPU đã được một công tắc khác trong TweakHub đặt. Hãy tắt “{0}” hoặc cách sửa lập lịch GPU (cái đang bật) trước.</value>
+  </data>
+  <data name="CheckMpoSetByTweakHub" xml:space="preserve">
+    <value>Bạn đã tắt MPO trong TweakHub (khắc phục sự cố NVIDIA), nên đây là lựa chọn của bạn chứ không phải hỏng hóc do công cụ khác. Hoàn tác sẽ khôi phục giá trị trước đó.</value>
   </data>
   <data name="CheckMemoryManagement" xml:space="preserve">
     <value>Cài đặt trình quản lý bộ nhớ</value>
@@ -1196,4 +1275,218 @@ Không hoàn tác việc xóa được từ TweakHub. Thiết bị đã xóa ch�
   <data name="EnableAllDone" xml:space="preserve">
     <value>Thiết bị đã bật lại: {0}</value>
   </data>
+  <data name="NvidiaAppTitle" xml:space="preserve"><value>Tùy chọn NVIDIA App</value></data>
+  <data name="NvidiaAppDescription" xml:space="preserve"><value>Các công tắc giống trong NVIDIA App. NVIDIA không công bố nơi lưu chúng, nên phiên bản sau có thể bỏ qua thay đổi tại đây. Hãy đóng NVIDIA App trước.</value></data>
+  <data name="NvidiaAppDriverDownloadName" xml:space="preserve"><value>Tự động tải trình điều khiển</value></data>
+  <data name="NvidiaAppDriverDownloadExplain" xml:space="preserve"><value>Tự tải trình điều khiển mới và để bạn chọn thời điểm cài đặt.</value></data>
+  <data name="NvidiaAppGameOptimizationName" xml:space="preserve"><value>Tự động tối ưu game mới</value></data>
+  <data name="NvidiaAppGameOptimizationExplain" xml:space="preserve"><value>Đổi thiết lập đồ họa của game mới thêm theo đề xuất của NVIDIA.</value></data>
+  <data name="NvidiaAppRestart" xml:space="preserve"><value>Khởi động lại Windows để NVIDIA App nhận thay đổi.</value></data>
+  <data name="NvidiaUseValue" xml:space="preserve"><value>Dùng: {0}</value></data>
+  <data name="NvidiaOn" xml:space="preserve"><value>Bật</value></data>
+  <data name="NvidiaOff" xml:space="preserve"><value>Tắt</value></data>
+  <data name="NvidiaPresetLatest" xml:space="preserve"><value>bản mới nhất mà trình điều khiển có</value></data>
+  <data name="NvidiaPreset" xml:space="preserve"><value>Cấu hình {0}</value></data>
+  <data name="NvidiaAnisoOptimizationName" xml:space="preserve"><value>Tối ưu lấy mẫu bất đẳng hướng</value></data>
+  <data name="NvidiaAnisoOptimizationExplain" xml:space="preserve"><value>Trình điều khiển lấy ít mẫu hơn cho bề mặt nhìn nghiêng. Lợi ích nhỏ. Đổi lại: hoạ tiết có thể hơi nhấp nháy.</value></data>
+  <data name="NvidiaGameFiltersName" xml:space="preserve"><value>Bộ lọc game và chế độ ảnh (Ansel)</value></data>
+  <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>Tắt NVIDIA Ansel, tính năng của trình điều khiển đứng sau chế độ ảnh và bộ lọc game. Đổi lại: cả hai không hoạt động khi đã tắt.</value></data>
+  <data name="NvidiaDlssPresetName" xml:space="preserve"><value>Cấu hình mô hình DLSS</value></data>
+  <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>Khiến game dùng DLSS chạy cấu hình mô hình chọn tại đây. Không có tác dụng nếu phiên bản DLSS của game không có cấu hình đó. NVIDIA lưu ý các mô hình mới nhất tốn hiệu năng hơn trên card RTX 20 và 30, các card này có thể hợp với cấu hình K. Preset mới nhất hoạt động như "Recommended" trong NVIDIA App: K ở chế độ Chất lượng và Cân bằng, M ở chế độ Hiệu năng, L ở chế độ Siêu hiệu năng. Với trò chơi có chống gian lận (ví dụ Call of Duty trực tuyến) thì không nên dùng: một số người chơi cho biết bị cấm tài khoản, tuy điều này chưa được chứng minh.</value></data>
+  <data name="NvidiaDlssModeName" xml:space="preserve"><value>Chế độ DLSS Super Resolution</value></data>
+  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>Cho game DLSS dựng hình ở mức chất lượng chọn tại đây thay vì mức đặt trong game, nếu game cho phép. Chất lượng sắc nét hơn Hiệu năng nhưng cho ít khung hình hơn. Với trò chơi có chống gian lận (ví dụ Call of Duty trực tuyến) thì không nên dùng: một số người chơi cho biết bị cấm tài khoản, tuy điều này chưa được chứng minh.</value></data>
+  <data name="NvidiaRayPresetName" xml:space="preserve"><value>Cấu hình DLSS Ray Reconstruction</value></data>
+  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>Game dùng DLSS Ray Reconstruction sẽ chạy mô hình mới nhất mà trình điều khiển cung cấp. Mô hình mới hơn có thể làm giảm khung hình hoặc đổi cách hiển thị. Với trò chơi có chống gian lận (ví dụ Call of Duty trực tuyến) thì không nên dùng: một số người chơi cho biết bị cấm tài khoản, tuy điều này chưa được chứng minh.</value></data>
+  <data name="NvidiaFrameLimitName" xml:space="preserve"><value>Tốc độ khung hình tối đa</value></data>
+  <data name="NvidiaFrameLimitExplain" xml:space="preserve"><value>Giới hạn mọi game ngay dưới tần số quét màn hình để G-SYNC luôn hoạt động, bớt nóng và ồn. Đổi lại: không game nào vượt giới hạn, trong khi không có G-SYNC thì nhiều khung hình hơn sẽ phản hồi nhanh hơn.</value></data>
+  <data name="NvidiaVsyncName" xml:space="preserve"><value>Đồng bộ dọc</value></data>
+  <data name="NvidiaVsyncExplain" xml:space="preserve"><value>Tắt cho độ trễ thấp nhất nhưng hình có thể bị xé. Ép bật hết xé hình (thường dùng với G-SYNC), đổi lại thêm chút độ trễ và khung hình bị buộc theo màn hình.</value></data>
+  <data name="NvidiaThreadedName" xml:space="preserve"><value>Tối ưu hóa đa luồng</value></data>
+  <data name="NvidiaThreadedExplain" xml:space="preserve"><value>Cho trình điều khiển chia việc của nó ra nhiều nhân xử lý, chủ yếu ở game OpenGL. Có ích khi bộ xử lý là giới hạn; vài game cũ bị giật hoặc văng.</value></data>
+  <data name="NvidiaRebarName" xml:space="preserve"><value>Resizable BAR</value></data>
+  <data name="NvidiaRebarExplain" xml:space="preserve"><value>NVIDIA bật Resizable BAR cho từng game sau khi thử nghiệm. Ép bật cho mọi game có thể giảm hiệu năng hoặc làm văng một số game, và chỉ chạy khi Resizable BAR được bật trong BIOS.</value></data>
+  <data name="NvidiaFps" xml:space="preserve"><value>{0} FPS</value></data>
+  <data name="NvidiaVsyncFast" xml:space="preserve"><value>Nhanh</value></data>
+  <data name="NvidiaAutomatic" xml:space="preserve"><value>tự động</value></data>
+  <data name="NvidiaDlssMode0" xml:space="preserve"><value>Hiệu năng</value></data>
+  <data name="NvidiaDlssMode1" xml:space="preserve"><value>Cân bằng</value></data>
+  <data name="NvidiaDlssMode2" xml:space="preserve"><value>Chất lượng</value></data>
+  <data name="NvidiaDlssMode5" xml:space="preserve"><value>Siêu hiệu năng</value></data>
+  <data name="NvidiaDlssMode6" xml:space="preserve"><value>Tùy chỉnh</value></data>
+  <data name="NvidiaGsyncName" xml:space="preserve"><value>G-SYNC (tần số quét biến thiên)</value></data>
+  <data name="NvidiaGsyncExplain" xml:space="preserve"><value>Màn hình bám theo tốc độ khung hình của trò chơi nên không bị xé hình. Toàn màn hình, giá trị mặc định của trình điều khiển, áp dụng cho trò chơi toàn màn hình; chế độ cửa sổ thêm cả trò chơi trong cửa sổ, nhưng một số chương trình có thể nhấp nháy. Cần màn hình G-SYNC hoặc G-SYNC Compatible, và G-SYNC hoặc FreeSync cũng phải được bật trong menu của màn hình.</value></data>
+  <data name="NvidiaGsyncFullscreen" xml:space="preserve"><value>Toàn màn hình</value></data>
+  <data name="NvidiaGsyncWindowed" xml:space="preserve"><value>Toàn màn hình và cửa sổ</value></data>
+  <data name="NvidiaFramePresetName" xml:space="preserve"><value>Mô hình DLSS Frame Generation</value></data>
+  <data name="NvidiaFramePresetExplain" xml:space="preserve"><value>Trò chơi dùng DLSS Frame Generation chạy mô hình mới nhất của trình điều khiển thay cho mô hình đi kèm. Cần card RTX 40 trở lên, và mô hình mới hơn có thể làm hình ảnh khác đi. Với trò chơi có chống gian lận (ví dụ Call of Duty trực tuyến) thì không nên dùng: một số người chơi cho biết bị cấm tài khoản, tuy điều này chưa được chứng minh.</value></data>
+  <data name="CheckPowerPlan" xml:space="preserve"><value>Chế độ nguồn hiệu năng cao</value></data>
+  <data name="CheckPowerPlanExplain" xml:space="preserve"><value>Đang dùng chế độ Hiệu năng cao hoặc Hiệu năng tối đa. TweakHub mặc định khuyên dùng Cân bằng vì không thể đánh giá mọi bộ xử lý; điều này không hẳn là sai. Bạn có thể đổi chế độ trong “Sơ đồ nguồn”.</value></data>
+  <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>Nền tảng Máy ảo đang bật</value></data>
+  <data name="CheckVirtualMachinePlatformExplain" xml:space="preserve"><value>Nếu không dùng thì nên tắt: khi thiếu nó, WSL 2, trình giả lập Android và một số phần mềm máy ảo sẽ ngừng hoạt động. Tập lệnh trong “Tập lệnh tự động” tắt nó và một tập lệnh khác bật lại.</value></data>
+  <data name="CheckNvidiaPowerMode" xml:space="preserve"><value>NVIDIA đang ưu tiên hiệu năng tối đa</value></data>
+  <data name="CheckNvidiaPowerModeExplain" xml:space="preserve"><value>Card đồ họa bị giữ ở xung cao ngay cả khi trò chơi không cần. Thẻ NVIDIA trên trang này có thể chọn mức nguồn tối ưu và hoàn tác thay đổi.</value></data>
+  <data name="CheckNvidiaAnsel" xml:space="preserve"><value>NVIDIA Ansel đang bật</value></data>
+  <data name="CheckNvidiaAnselExplain" xml:space="preserve"><value>Ansel là chế độ chụp ảnh và bộ lọc trong trò chơi của NVIDIA, được bật sẵn. Nếu không dùng thì nên tắt; thẻ NVIDIA trên trang này làm được và có thể hoàn tác.</value></data>
+  <data name="NipTitle" xml:space="preserve"><value>Tệp NVIDIA Profile Inspector (.nip)</value></data>
+  <data name="NipDescription" xml:space="preserve"><value>Lưu vào tệp các thiết đặt bạn đã đổi trong hồ sơ trình điều khiển toàn cục, hoặc nạp một tệp như vậy. Việc nhập chỉ thay đổi các thiết đặt có trong tệp và có thể hoàn tác. Hồ sơ riêng cho từng trò chơi không được nhập.</value></data>
+  <data name="NipImport" xml:space="preserve"><value>Nhập tệp…</value></data>
+  <data name="NipExport" xml:space="preserve"><value>Xuất ra tệp…</value></data>
+  <data name="NipUndo" xml:space="preserve"><value>Hoàn tác lần nhập cuối</value></data>
+  <data name="NipExported" xml:space="preserve"><value>Số thiết đặt đã xuất: {0}</value></data>
+  <data name="NipImportConfirm" xml:space="preserve"><value>Các giá trị này sẽ được ghi vào hồ sơ toàn cục. Giá trị hiện tại được lưu trước.</value></data>
+  <data name="NipUndoConfirm" xml:space="preserve"><value>Các thiết đặt này trở lại như trước lần nhập cuối.</value></data>
+  <data name="NipChanges" xml:space="preserve"><value>Số thiết đặt sẽ đổi: {0}. Đã đặt sẵn: {1}.</value></data>
+  <data name="NipImported" xml:space="preserve"><value>Số thiết đặt đã đổi: {0}</value></data>
+  <data name="NipRefused" xml:space="preserve"><value>Trình điều khiển từ chối các thiết đặt này: {0}</value></data>
+  <data name="NipSkippedHeader" xml:space="preserve"><value>Không được nhập:</value></data>
+  <data name="NipSkipPerGameProfile" xml:space="preserve"><value>{0}: hồ sơ riêng của trò chơi (số thiết đặt: {1})</value></data>
+  <data name="NipSkipInvalidId" xml:space="preserve"><value>{0}: ID thiết đặt không hợp lệ</value></data>
+  <data name="NipSkipUnsupportedType" xml:space="preserve"><value>{0}: kiểu giá trị không được hỗ trợ</value></data>
+  <data name="NipSkipInvalidValue" xml:space="preserve"><value>{0}: giá trị không hợp lệ</value></data>
+  <data name="NipSkipDuplicate" xml:space="preserve"><value>{0}: xuất hiện hai lần, dùng giá trị đầu tiên</value></data>
+  <data name="NipSkipTooMany" xml:space="preserve"><value>{0}: tệp có quá nhiều thiết đặt</value></data>
+  <data name="NipSkipUnknownToDriver" xml:space="preserve"><value>{0}: trình điều khiển này không nhận ra thiết đặt</value></data>
+  <data name="NipSkipTypeMismatch" xml:space="preserve"><value>{0}: trình điều khiển dùng kiểu giá trị khác cho mục này</value></data>
+  <data name="NipSkipCannotBackUp" xml:space="preserve"><value>{0}: không lưu được giá trị hiện tại nên giữ nguyên</value></data>
+  <data name="NipInvalidFile" xml:space="preserve"><value>Đây không phải tệp .nip đọc được: {0}</value></data>
+  <data name="NipBinary" xml:space="preserve"><value>dữ liệu nhị phân, {0} byte</value></data>
+  <data name="AmdTitle" xml:space="preserve">
+    <value>Cài đặt trình điều khiển AMD</value>
+  </data>
+  <data name="AmdDescription" xml:space="preserve">
+    <value>Các cài đặt đồ họa chung của trình điều khiển AMD, giống như trong AMD Software: Adrenalin Edition. Hồ sơ trò chơi trong AMD Software có thể ghi đè chúng. Chỉ chọn mục bạn cần: lợi ích tùy trò chơi và không được bảo đảm.</value>
+  </data>
+  <data name="AmdCard" xml:space="preserve">
+    <value>Card đồ họa: {0}</value>
+  </data>
+  <data name="AmdUnavailable" xml:space="preserve">
+    <value>Không khả dụng: trình điều khiển AMD chưa được cài đặt hoặc không phản hồi.</value>
+  </data>
+  <data name="AmdUnsupported" xml:space="preserve">
+    <value>Không khả dụng với card đồ họa hoặc phiên bản trình điều khiển này.</value>
+  </data>
+  <data name="AmdNeedsAdministrator" xml:space="preserve">
+    <value>Windows yêu cầu quyền quản trị viên cho thay đổi này. Hãy chạy TweakHub với quyền quản trị viên rồi thử lại.</value>
+  </data>
+  <data name="AmdNeedsSoftware" xml:space="preserve">
+    <value>AMD Software không chạy, và trình điều khiển chỉ cung cấp cài đặt này khi phần mềm đang chạy. Hãy mở nó rồi làm mới trang này.</value>
+  </data>
+  <data name="AmdError" xml:space="preserve">
+    <value>Trình điều khiển AMD trả về lỗi ({0}).</value>
+  </data>
+  <data name="AmdAntiLagName" xml:space="preserve">
+    <value>Radeon Anti-Lag (giảm độ trễ)</value>
+  </data>
+  <data name="AmdAntiLagExplain" xml:space="preserve">
+    <value>Không để bộ xử lý chạy quá xa trước card đồ họa, nhờ đó chuột và bàn phím phản hồi nhanh hơn khi card đồ họa là điểm giới hạn. Không dùng cùng Radeon Chill được: bật cái này sẽ tắt cái kia.</value>
+  </data>
+  <data name="AmdChillName" xml:space="preserve">
+    <value>Radeon Chill (tiết kiệm)</value>
+  </data>
+  <data name="AmdChillExplain" xml:space="preserve">
+    <value>Giảm tốc độ khung hình khi màn hình ít chuyển động, để bớt nóng và ồn. Khi đó tốc độ khung hình thay đổi liên tục, nên hãy tắt với trò chơi thi đấu. Không dùng cùng Anti-Lag hoặc Radeon Boost được.</value>
+  </data>
+  <data name="AmdBoostName" xml:space="preserve">
+    <value>Radeon Boost (tăng tốc)</value>
+  </data>
+  <data name="AmdBoostExplain" xml:space="preserve">
+    <value>Giảm độ phân giải khi hình chuyển động nhanh, để có thêm khung hình mỗi giây. Lúc đó hình kém sắc nét hơn. Chỉ hoạt động trong trò chơi được hỗ trợ.</value>
+  </data>
+  <data name="AmdSharpeningName" xml:space="preserve">
+    <value>Radeon Image Sharpening (làm nét)</value>
+  </data>
+  <data name="AmdSharpeningExplain" xml:space="preserve">
+    <value>Làm hình trông sắc nét hơn, hữu ích khi dùng nâng cấp độ phân giải hoặc khử răng cưa bị mờ. Một số người thấy quầng sáng quanh các cạnh, nên tùy sở thích mỗi người.</value>
+  </data>
+  <data name="AmdEnhancedSyncName" xml:space="preserve">
+    <value>Radeon Enhanced Sync (đồng bộ)</value>
+  </data>
+  <data name="AmdEnhancedSyncExplain" xml:space="preserve">
+    <value>Giảm xé hình mà không giới hạn tốc độ khung hình theo màn hình. Hãy tắt nếu trò chơi bị giật hoặc màn hình bị đen. Không dùng cùng đồng bộ dọc được.</value>
+  </data>
+  <data name="AmdVsyncName" xml:space="preserve">
+    <value>Chờ làm tươi dọc</value>
+  </data>
+  <data name="AmdVsyncExplain" xml:space="preserve">
+    <value>Đồng bộ dọc loại bỏ xé hình nhưng làm tăng độ trễ đầu vào. Giá trị đề xuất để từng trò chơi quyết định. Luôn tắt có thể hữu ích khi trò chơi không có tùy chọn này.</value>
+  </data>
+  <data name="AmdFrameLimitName" xml:space="preserve">
+    <value>Frame Rate Target Control (giới hạn khung hình)</value>
+  </data>
+  <data name="AmdFrameLimitExplain" xml:space="preserve">
+    <value>Giới hạn tốc độ khung hình trong mọi trò chơi toàn màn hình. Giá trị hơi thấp hơn tần số quét giữ màn hình FreeSync trong dải hoạt động của nó; 60 nghĩa là bớt nóng và ồn.</value>
+  </data>
+  <data name="AmdTessellationName" xml:space="preserve">
+    <value>Chia lưới bề mặt (tessellation)</value>
+  </data>
+  <data name="AmdTessellationExplain" xml:space="preserve">
+    <value>Mức chi tiết mà trò chơi được thêm vào các bề mặt. Giá trị đề xuất để trình điều khiển AMD quyết định. Giới hạn 16x có thể giúp các trò chơi cũ dùng tessellation quá mức, với khác biệt khó nhận ra.</value>
+  </data>
+  <data name="AmdSuperResolutionName" xml:space="preserve">
+    <value>Radeon Super Resolution (nâng độ phân giải)</value>
+  </data>
+  <data name="AmdSuperResolutionExplain" xml:space="preserve">
+    <value>Nâng độ phân giải cho trò chơi toàn màn hình chạy dưới độ phân giải màn hình, để có thêm khung hình mỗi giây. Trình điều khiển cũng bật chia tỷ lệ bằng GPU. Nếu trò chơi có FSR, hãy dùng FSR: hình đẹp hơn.</value>
+  </data>
+  <data name="AmdFluidMotionName" xml:space="preserve">
+    <value>AMD Fluid Motion Frames (tạo khung hình)</value>
+  </data>
+  <data name="AmdFluidMotionExplain" xml:space="preserve">
+    <value>Trình điều khiển chèn các khung hình được tạo ra vào giữa các khung hình thật. Chuyển động trông mượt hơn nhưng độ trễ đầu vào tăng, nên phù hợp với trò chơi nhịp chậm vốn đã chạy tốt.</value>
+  </data>
+  <data name="AmdShaderCacheName" xml:space="preserve">
+    <value>Bộ nhớ đệm shader</value>
+  </data>
+  <data name="AmdShaderCacheExplain" xml:space="preserve">
+    <value>Lưu các shader đã biên dịch trên ổ đĩa, để trò chơi không phải chuẩn bị lại và bị giật. Luôn bật làm việc này cho mọi chương trình và tốn thêm dung lượng đĩa. Sau đó hãy khởi động lại Windows. Cập nhật trình điều khiển có thể đặt lại cài đặt này.</value>
+  </data>
+  <data name="AmdUlpsName" xml:space="preserve">
+    <value>Trạng thái điện năng siêu thấp (ULPS)</value>
+  </data>
+  <data name="AmdUlpsExplain" xml:space="preserve">
+    <value>Cho phép card đồ họa đang rảnh tắt gần như hoàn toàn. Hãy để bật, trừ khi card gây màn hình đen hoặc treo máy lúc thức dậy, hoặc công cụ giám sát không đọc được card. Tắt sẽ tốn điện hơn khi rảnh. Sau đó hãy khởi động lại Windows.</value>
+  </data>
+  <data name="AmdVsyncAppOff" xml:space="preserve">
+    <value>tắt, trừ khi trò chơi yêu cầu</value>
+  </data>
+  <data name="AmdVsyncAppOn" xml:space="preserve">
+    <value>bật, trừ khi trò chơi yêu cầu khác</value>
+  </data>
+  <data name="AmdOptimized" xml:space="preserve">
+    <value>do trình điều khiển AMD chọn</value>
+  </data>
+  <data name="AmdAppSettings" xml:space="preserve">
+    <value>trò chơi quyết định</value>
+  </data>
+  <data name="AmdLimit" xml:space="preserve">
+    <value>tối đa {0}x</value>
+  </data>
+  <data name="AmdAlwaysOn" xml:space="preserve">
+    <value>luôn bật</value>
+  </data>
+  <data name="AmdSoftwareTitle" xml:space="preserve">
+    <value>Phần mềm AMD chạy nền</value>
+  </data>
+  <data name="AmdSoftwareDescription" xml:space="preserve">
+    <value>Trình điều khiển AMD cũng cài các dịch vụ và tác vụ theo lịch. Bạn có thể tắt rồi bật lại chúng ở trang Khởi động. Hãy giữ "AMD External Events Utility" bật nếu bạn dùng FreeSync. Để gỡ hẳn từng phần của AMD Software, có Radeon Software Slimmer trong Công cụ bên ngoài.</value>
+  </data>
+  <data name="AmdOpenStartup" xml:space="preserve">
+    <value>Hiện các mục AMD ở trang Khởi động</value>
+  </data>
+  <data name="AmdOpenSlimmer" xml:space="preserve">
+    <value>Radeon Software Slimmer trong Công cụ bên ngoài</value>
+  </data>
+  <data name="RuleAmdStreamingAudio" xml:space="preserve"><value>Thiết bị âm thanh ảo của AMD Software, dùng cho AMD Noise Suppression và phát trực tiếp.</value></data>
+  <data name="RuleAmdStreamingAudioBreaks" xml:space="preserve"><value>AMD Noise Suppression và âm thanh của AMD Link hoặc bản ghi đi qua thiết bị này.</value></data>
+  <data name="UnusedAmdStreamingAudio" xml:space="preserve"><value>Thiết bị âm thanh ảo của AMD Software, không phải thiết bị phát hay ghi mặc định của bạn. Giữ lại nếu bạn dùng AMD Noise Suppression.</value></data>
+  <data name="AmdQuietTitle" xml:space="preserve"><value>Tính năng phụ của AMD Software</value></data>
+  <data name="AmdQuietDescription" xml:space="preserve"><value>Tắt lớp phủ, trình duyệt tích hợp, menu khay hệ thống, quảng cáo, thông báo, hướng dẫn, hiệu ứng động, phím tắt và phát hiện sự cố của Adrenalin, chuyển cập nhật sang thủ công và ẩn đề xuất AMD Privacy View đến lần kiểm tra cập nhật tiếp theo.</value></data>
+  <data name="AmdQuietApply" xml:space="preserve"><value>Tắt tất cả</value></data>
+  <data name="AmdQuietConfirm" xml:space="preserve"><value>Tắt tất cả tính năng phụ này và cập nhật tự động? AMD Software sẽ được đóng trước.</value></data>
+  <data name="AmdQuietRestoreConfirm" xml:space="preserve"><value>Khôi phục cài đặt trước khi TweakHub thay đổi? AMD Software sẽ được đóng trước.</value></data>
+  <data name="AmdQuietDone" xml:space="preserve"><value>Xong. Mở lại AMD Software khi cần: Super Resolution và Fluid Motion Frames chỉ hoạt động khi nó đang chạy.</value></data>
+  <data name="AmdQuietRestored" xml:space="preserve"><value>Đã khôi phục cài đặt trước đó.</value></data>
+  <data name="NvidiaPresetDefault" xml:space="preserve"><value>mặc định của NVIDIA</value></data>
+  <data name="NvidiaAppUsageDataName" xml:space="preserve"><value>Dữ liệu sử dụng gửi cho NVIDIA</value></data>
+  <data name="NvidiaAppUsageDataExplain" xml:space="preserve"><value>Cấu hình máy tính và việc dùng trò chơi, ứng dụng mà NVIDIA App gửi cho NVIDIA. Dữ liệu cần để ứng dụng hoạt động vẫn được gửi.</value></data>
 </root>

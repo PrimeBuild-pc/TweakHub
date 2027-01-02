@@ -37,6 +37,9 @@
   <data name="NvidiaNow" xml:space="preserve"><value>Now: {0}</value></data>
   <data name="NvidiaSuggested" xml:space="preserve"><value>Suggested: {0}</value></data>
   <data name="NvidiaAlreadySet" xml:space="preserve"><value>Already set to the suggested value.</value></data>
+  <data name="NvidiaFindProfiles" xml:space="preserve"><value>Looking for NVIDIA profiles (.nip)?</value></data>
+  <data name="NvidiaJoinDiscord" xml:space="preserve"><value>Not a member? Join</value></data>
+  <data name="NvidiaOpenInspector" xml:space="preserve"><value>NVIDIA Profile Inspector in External Tools</value></data>
   <data name="NvidiaDriverDefault" xml:space="preserve"><value>{0} (driver default)</value></data>
   <data name="NvidiaDriverDecides" xml:space="preserve"><value>the driver decides</value></data>
   <data name="NvidiaApplicationDecides" xml:space="preserve"><value>the application decides</value></data>
@@ -51,11 +54,11 @@
   <data name="NvidiaShaderCacheName" xml:space="preserve"><value>Shader cache size</value></data>
   <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>Lets the driver keep every compiled shader, so games have to compile fewer of them again. Compiling while you play can cause stutter. Cost: more disk space.</value></data>
   <data name="NvidiaPowerModeName" xml:space="preserve"><value>Power management mode</value></data>
-  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Keeps the graphics card at high clocks while a program uses it, instead of lowering them under light load. It can help where the frame rate drops because the clocks do. Cost: more power, heat and noise; avoid it on battery.</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>Optimal power, the driver's own value, lets the graphics card lower its clocks when a game does not need them. Prefer maximum performance keeps them high: it can help where the frame rate drops because the clocks do, at the cost of more power, heat and noise.</value></data>
   <data name="NvidiaPreRenderedName" xml:space="preserve"><value>Maximum pre-rendered frames</value></data>
   <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>Lets the processor prepare only one frame ahead, for less input delay when the graphics card is the limit. DirectX 12 and Vulkan games decide by themselves. Cost: it can lower the frame rate or make it less regular.</value></data>
   <data name="NvidiaTextureQualityName" xml:space="preserve"><value>Texture filtering quality</value></data>
-  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>Uses the fastest texture filtering. The gain is small and only counts when the graphics card is the limit. Cost: textures seen at an angle can shimmer or look less sharp.</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>Quality, the driver's own value, suits most games. High performance uses the fastest filtering: the gain is small and only counts when the graphics card is the limit, and textures seen at an angle can shimmer or look less sharp.</value></data>
   <data name="NvidiaPower0" xml:space="preserve"><value>Adaptive</value></data>
   <data name="NvidiaPower1" xml:space="preserve"><value>Prefer maximum performance</value></data>
   <data name="NvidiaPower2" xml:space="preserve"><value>Driver controlled</value></data>
@@ -553,6 +556,82 @@
   </data>
   <data name="CheckMpoExplain" xml:space="preserve">
     <value>OverlayTestMode turns off MPO. Keep it only if it fixes flickering on your GPU; otherwise MPO lowers latency in windowed games.</value>
+  </data>
+  <data name="DisplayPanelTitle" xml:space="preserve"><value>Display</value></data>
+  <data name="DisplayPanelDescription" xml:space="preserve"><value>Refresh rate of each screen and, on screens driven by an NVIDIA card, the colour signal. A wrong choice can leave a screen black: a change is undone by itself unless you confirm it. Choose limited range only for a TV that expects it.</value></data>
+  <data name="DisplayPanelScreen" xml:space="preserve"><value>Screen {0}: {1} × {2}</value></data>
+  <data name="DisplayPanelMain" xml:space="preserve"><value>main</value></data>
+  <data name="DisplayPanelRefresh" xml:space="preserve"><value>Refresh rate: {0} Hz. Highest at this resolution: {1} Hz.</value></data>
+  <data name="DisplayPanelSwitch" xml:space="preserve"><value>Switch to {0} Hz</value></data>
+  <data name="DisplayPanelRestoreRefresh" xml:space="preserve"><value>Back to {0} Hz</value></data>
+  <data name="DisplayPanelColorNow" xml:space="preserve"><value>Output colour: {0}</value></data>
+  <data name="DisplayPanelColorChoice" xml:space="preserve"><value>Output colour</value></data>
+  <data name="DisplayPanelApply" xml:space="preserve"><value>Apply</value></data>
+  <data name="DisplayPanelRestoreColor" xml:space="preserve"><value>Restore previous colour</value></data>
+  <data name="DisplayPanelFull" xml:space="preserve"><value>full range</value></data>
+  <data name="DisplayPanelLimited" xml:space="preserve"><value>limited range</value></data>
+  <data name="DisplayPanelAutomatic" xml:space="preserve"><value>automatic range</value></data>
+  <data name="DisplayPanelKeepQuestion" xml:space="preserve"><value>Keep this setting? The previous one comes back in {0} seconds.</value></data>
+  <data name="DisplayPanelKeep" xml:space="preserve"><value>Keep</value></data>
+  <data name="DisplayPanelRevert" xml:space="preserve"><value>Undo</value></data>
+  <data name="DisplayPanelRefused" xml:space="preserve"><value>Windows or the driver refused this mode. Nothing was changed.</value></data>
+  <data name="DisplayPanelNotKept" xml:space="preserve"><value>The driver did not keep the new colour setting. The previous one is back.</value></data>
+  <data name="TroubleshootingTitle" xml:space="preserve">
+    <value>Troubleshooting</value>
+  </data>
+  <data name="TroubleshootingDescription" xml:space="preserve">
+    <value>These are fixes for people who have the problem, not optimizations. Turn one on only if you see its symptom, restart, and turn it off if it does not help: that puts the previous value back.</value>
+  </data>
+  <data name="TroubleshootingMpoName" xml:space="preserve">
+    <value>Turn off Multiplane Overlay (MPO)</value>
+  </data>
+  <data name="TroubleshootingMpoSymptom" xml:space="preserve">
+    <value>For flickering, black flashes or stutter in browsers, video or games, often with several monitors.</value>
+  </data>
+  <data name="TroubleshootingMpoSideEffect" xml:space="preserve">
+    <value>Side effect: windowed games and video can use more GPU power and have more latency.</value>
+  </data>
+  <data name="TroubleshootingOverlaysName" xml:space="preserve">
+    <value>Turn off display overlays</value>
+  </data>
+  <data name="TroubleshootingOverlaysSymptom" xml:space="preserve">
+    <value>For flickering or stutter that stays with MPO turned off, mostly on Windows 11 24H2 or newer.</value>
+  </data>
+  <data name="TroubleshootingOverlaysSideEffect" xml:space="preserve">
+    <value>Side effect: some DirectX 12 games can misbehave, and the MPO and overlay frame rate fixes no longer matter. A community value that Microsoft does not document.</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsName" xml:space="preserve">
+    <value>Remove the overlay minimum frame rate</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSymptom" xml:space="preserve">
+    <value>For games capped at 60 FPS or running badly while an overlay or a video is on screen.</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSideEffect" xml:space="preserve">
+    <value>Side effect: slow content keeps using overlays too, which can bring flickering back. Microsoft says it may remove this value.</value>
+  </data>
+  <data name="TroubleshootingTdrName" xml:space="preserve">
+    <value>Wait longer before resetting the graphics driver</value>
+  </data>
+  <data name="TroubleshootingTdrSymptom" xml:space="preserve">
+    <value>For “display driver stopped responding” or programs closing during heavy rendering or computing. Waits 10 seconds instead of 2.</value>
+  </data>
+  <data name="TroubleshootingTdrSideEffect" xml:space="preserve">
+    <value>Side effect: a real GPU hang freezes the screen for longer. Microsoft intends this value for driver testing, and it does not fix unstable hardware or overclocks.</value>
+  </data>
+  <data name="TroubleshootingHagsName" xml:space="preserve">
+    <value>Turn off hardware-accelerated GPU scheduling</value>
+  </data>
+  <data name="TroubleshootingHagsSymptom" xml:space="preserve">
+    <value>For stutter, crashes or capture problems that started with GPU scheduling on.</value>
+  </data>
+  <data name="TroubleshootingHagsSideEffect" xml:space="preserve">
+    <value>Side effect: features that need it, such as DLSS Frame Generation, stop working.</value>
+  </data>
+  <data name="TroubleshootingHagsConflict" xml:space="preserve">
+    <value>GPU scheduling is already set by another switch in TweakHub. Turn off “{0}” or the GPU scheduling fix, whichever is on, first.</value>
+  </data>
+  <data name="CheckMpoSetByTweakHub" xml:space="preserve">
+    <value>You turned MPO off in TweakHub (NVIDIA troubleshooting), so it is your choice and not damage left by another tool. Undo restores the previous value.</value>
   </data>
   <data name="CheckMemoryManagement" xml:space="preserve">
     <value>Memory manager settings</value>
@@ -1194,4 +1273,218 @@ Removal cannot be undone from TweakHub. A removed device comes back only when Wi
   <data name="EnableAllDone" xml:space="preserve">
     <value>Devices re-enabled: {0}</value>
   </data>
+  <data name="NvidiaAppTitle" xml:space="preserve"><value>NVIDIA App options</value></data>
+  <data name="NvidiaAppDescription" xml:space="preserve"><value>The same switches the NVIDIA App has. NVIDIA does not document where it stores them, so a later App version may ignore a change made here. Close the NVIDIA App first.</value></data>
+  <data name="NvidiaAppDriverDownloadName" xml:space="preserve"><value>Automatic driver download</value></data>
+  <data name="NvidiaAppDriverDownloadExplain" xml:space="preserve"><value>Downloads new drivers on its own and lets you choose when to install them.</value></data>
+  <data name="NvidiaAppGameOptimizationName" xml:space="preserve"><value>Automatic optimization of new games</value></data>
+  <data name="NvidiaAppGameOptimizationExplain" xml:space="preserve"><value>Changes the graphics settings of newly added games to NVIDIA's suggestions.</value></data>
+  <data name="NvidiaAppRestart" xml:space="preserve"><value>Restart Windows for the NVIDIA App to pick up the change.</value></data>
+  <data name="NvidiaUseValue" xml:space="preserve"><value>Use: {0}</value></data>
+  <data name="NvidiaOn" xml:space="preserve"><value>On</value></data>
+  <data name="NvidiaOff" xml:space="preserve"><value>Off</value></data>
+  <data name="NvidiaPresetLatest" xml:space="preserve"><value>the latest the driver offers</value></data>
+  <data name="NvidiaPreset" xml:space="preserve"><value>Preset {0}</value></data>
+  <data name="NvidiaAnisoOptimizationName" xml:space="preserve"><value>Anisotropic sample optimization</value></data>
+  <data name="NvidiaAnisoOptimizationExplain" xml:space="preserve"><value>Lets the driver take fewer texture samples for surfaces seen at an angle. The gain is small. Cost: textures can shimmer slightly.</value></data>
+  <data name="NvidiaGameFiltersName" xml:space="preserve"><value>Game filters and photo mode (Ansel)</value></data>
+  <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>Turns off NVIDIA Ansel, the driver feature behind photo mode and game filters. Cost: neither works while it is off.</value></data>
+  <data name="NvidiaDlssPresetName" xml:space="preserve"><value>DLSS model preset</value></data>
+  <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>Makes games that use DLSS run the model preset chosen here. It has no effect where the game's DLSS version lacks that preset. NVIDIA notes that the newest models cost more performance on RTX 20 and 30 cards, which may prefer preset K. The latest preset works like "Recommended" in the NVIDIA App: K in Quality and Balanced, M in Performance, L in Ultra Performance. Games with anti-cheat (for example Call of Duty online) are best left alone: some players have reported bans, though this is unproven.</value></data>
+  <data name="NvidiaDlssModeName" xml:space="preserve"><value>DLSS Super Resolution mode</value></data>
+  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>Makes DLSS games render at the quality level chosen here instead of the one set in the game, where the game allows it. Quality looks sharper than Performance but gives fewer frames. Games with anti-cheat (for example Call of Duty online) are best left alone: some players have reported bans, though this is unproven.</value></data>
+  <data name="NvidiaRayPresetName" xml:space="preserve"><value>DLSS Ray Reconstruction preset</value></data>
+  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>Makes games that use DLSS Ray Reconstruction run the newest model the driver offers. A newer model can cost some frames or change how the picture looks. Games with anti-cheat (for example Call of Duty online) are best left alone: some players have reported bans, though this is unproven.</value></data>
+  <data name="NvidiaFrameLimitName" xml:space="preserve"><value>Maximum frame rate</value></data>
+  <data name="NvidiaFrameLimitExplain" xml:space="preserve"><value>Caps every game just below the screen's refresh rate, which keeps G-SYNC active and lowers heat and noise. Cost: no game goes above the limit, so without G-SYNC a higher frame rate would respond sooner.</value></data>
+  <data name="NvidiaVsyncName" xml:space="preserve"><value>Vertical sync</value></data>
+  <data name="NvidiaVsyncExplain" xml:space="preserve"><value>Off gives the lowest input lag, but the picture can tear. Forcing it on stops tearing (usual with G-SYNC) at the cost of some lag and a frame rate tied to the screen.</value></data>
+  <data name="NvidiaThreadedName" xml:space="preserve"><value>Threaded optimization</value></data>
+  <data name="NvidiaThreadedExplain" xml:space="preserve"><value>Lets the driver spread its own work over several processor cores, mainly in OpenGL games. It can help when the processor is the limit; a few older games stutter or crash with it.</value></data>
+  <data name="NvidiaRebarName" xml:space="preserve"><value>Resizable BAR</value></data>
+  <data name="NvidiaRebarExplain" xml:space="preserve"><value>NVIDIA enables Resizable BAR game by game after testing it. Forcing it in every game can lower performance or crash some of them, and it works only with Resizable BAR enabled in the BIOS.</value></data>
+  <data name="NvidiaFps" xml:space="preserve"><value>{0} FPS</value></data>
+  <data name="NvidiaVsyncFast" xml:space="preserve"><value>Fast</value></data>
+  <data name="NvidiaAutomatic" xml:space="preserve"><value>automatic</value></data>
+  <data name="NvidiaDlssMode0" xml:space="preserve"><value>Performance</value></data>
+  <data name="NvidiaDlssMode1" xml:space="preserve"><value>Balanced</value></data>
+  <data name="NvidiaDlssMode2" xml:space="preserve"><value>Quality</value></data>
+  <data name="NvidiaDlssMode5" xml:space="preserve"><value>Ultra Performance</value></data>
+  <data name="NvidiaDlssMode6" xml:space="preserve"><value>Custom</value></data>
+  <data name="NvidiaGsyncName" xml:space="preserve"><value>G-SYNC (variable refresh rate)</value></data>
+  <data name="NvidiaGsyncExplain" xml:space="preserve"><value>Lets the screen follow the game's frame rate, which stops tearing. Full screen, the driver's own value, does it for full-screen games; windowed adds games in a window, but some programs can then flicker. It needs a G-SYNC or G-SYNC Compatible screen, with G-SYNC or FreeSync also enabled in the screen's own menu.</value></data>
+  <data name="NvidiaGsyncFullscreen" xml:space="preserve"><value>Full screen</value></data>
+  <data name="NvidiaGsyncWindowed" xml:space="preserve"><value>Full screen and windowed</value></data>
+  <data name="NvidiaFramePresetName" xml:space="preserve"><value>DLSS Frame Generation model</value></data>
+  <data name="NvidiaFramePresetExplain" xml:space="preserve"><value>Makes games that use DLSS Frame Generation run the latest model the driver offers instead of their own. It needs an RTX 40 card or newer, and a newer model can change how the picture looks. Games with anti-cheat (for example Call of Duty online) are best left alone: some players have reported bans, though this is unproven.</value></data>
+  <data name="CheckPowerPlan" xml:space="preserve"><value>High performance power plan</value></data>
+  <data name="CheckPowerPlanExplain" xml:space="preserve"><value>A High performance or Ultimate performance plan is active. TweakHub recommends Balanced by default, because it cannot judge every processor; this is not necessarily wrong. You can change the plan in “Power plan”.</value></data>
+  <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>Virtual Machine Platform turned on</value></data>
+  <data name="CheckVirtualMachinePlatformExplain" xml:space="preserve"><value>Turning it off is recommended if you do not use it: WSL 2, Android emulators and some virtual machine programs stop working without it. The script in “Automated Scripts” turns it off and another one turns it back on.</value></data>
+  <data name="CheckNvidiaPowerMode" xml:space="preserve"><value>NVIDIA prefers maximum performance</value></data>
+  <data name="CheckNvidiaPowerModeExplain" xml:space="preserve"><value>The graphics card is kept at high clocks even when a game does not need them. The NVIDIA tab on this page can set optimal power and undo the change.</value></data>
+  <data name="CheckNvidiaAnsel" xml:space="preserve"><value>NVIDIA Ansel turned on</value></data>
+  <data name="CheckNvidiaAnselExplain" xml:space="preserve"><value>Ansel is NVIDIA's photo mode and in-game filters, and it is on by default. Turning it off is recommended if you do not use it; the NVIDIA tab on this page does it and can undo it.</value></data>
+  <data name="NipTitle" xml:space="preserve"><value>NVIDIA Profile Inspector files (.nip)</value></data>
+  <data name="NipDescription" xml:space="preserve"><value>Saves the settings you changed in the global driver profile to a file, or loads such a file. Importing changes only the settings listed in the file and can be undone. Per-game profiles are not imported.</value></data>
+  <data name="NipImport" xml:space="preserve"><value>Import file…</value></data>
+  <data name="NipExport" xml:space="preserve"><value>Export to file…</value></data>
+  <data name="NipUndo" xml:space="preserve"><value>Undo last import</value></data>
+  <data name="NipExported" xml:space="preserve"><value>Settings exported: {0}</value></data>
+  <data name="NipImportConfirm" xml:space="preserve"><value>These values will be written to the global profile. The current ones are saved first.</value></data>
+  <data name="NipUndoConfirm" xml:space="preserve"><value>These settings go back to what they were before the last import.</value></data>
+  <data name="NipChanges" xml:space="preserve"><value>Settings to change: {0}. Already set: {1}.</value></data>
+  <data name="NipImported" xml:space="preserve"><value>Settings changed: {0}</value></data>
+  <data name="NipRefused" xml:space="preserve"><value>The driver refused these settings: {0}</value></data>
+  <data name="NipSkippedHeader" xml:space="preserve"><value>Not imported:</value></data>
+  <data name="NipSkipPerGameProfile" xml:space="preserve"><value>{0}: per-game profile (settings: {1})</value></data>
+  <data name="NipSkipInvalidId" xml:space="preserve"><value>{0}: invalid setting ID</value></data>
+  <data name="NipSkipUnsupportedType" xml:space="preserve"><value>{0}: unsupported value type</value></data>
+  <data name="NipSkipInvalidValue" xml:space="preserve"><value>{0}: invalid value</value></data>
+  <data name="NipSkipDuplicate" xml:space="preserve"><value>{0}: listed twice, the first value is used</value></data>
+  <data name="NipSkipTooMany" xml:space="preserve"><value>{0}: too many settings in the file</value></data>
+  <data name="NipSkipUnknownToDriver" xml:space="preserve"><value>{0}: this driver does not know the setting</value></data>
+  <data name="NipSkipTypeMismatch" xml:space="preserve"><value>{0}: the driver uses another value type for it</value></data>
+  <data name="NipSkipCannotBackUp" xml:space="preserve"><value>{0}: the current value cannot be saved, so it is left alone</value></data>
+  <data name="NipInvalidFile" xml:space="preserve"><value>This is not a readable .nip file: {0}</value></data>
+  <data name="NipBinary" xml:space="preserve"><value>binary data, {0} bytes</value></data>
+  <data name="AmdTitle" xml:space="preserve">
+    <value>AMD driver settings</value>
+  </data>
+  <data name="AmdDescription" xml:space="preserve">
+    <value>Global graphics settings of the AMD driver, the same ones you find in AMD Software: Adrenalin Edition. A game profile in AMD Software can override them. Pick only what you need: the gain depends on the game and is not guaranteed.</value>
+  </data>
+  <data name="AmdCard" xml:space="preserve">
+    <value>Graphics card: {0}</value>
+  </data>
+  <data name="AmdUnavailable" xml:space="preserve">
+    <value>Not available: the AMD driver is not installed or does not answer.</value>
+  </data>
+  <data name="AmdUnsupported" xml:space="preserve">
+    <value>Not available with this graphics card or driver version.</value>
+  </data>
+  <data name="AmdNeedsAdministrator" xml:space="preserve">
+    <value>Windows asks for administrator rights for this change. Start TweakHub as administrator and try again.</value>
+  </data>
+  <data name="AmdNeedsSoftware" xml:space="preserve">
+    <value>AMD Software is not running, and the driver offers this setting only while it is. Open it, then refresh this page.</value>
+  </data>
+  <data name="AmdError" xml:space="preserve">
+    <value>The AMD driver returned an error ({0}).</value>
+  </data>
+  <data name="AmdAntiLagName" xml:space="preserve">
+    <value>Radeon Anti-Lag</value>
+  </data>
+  <data name="AmdAntiLagExplain" xml:space="preserve">
+    <value>Keeps the processor from running too far ahead of the graphics card, so mouse and keyboard react sooner when the graphics card is the limit. It cannot work together with Radeon Chill: turning one on turns the other off.</value>
+  </data>
+  <data name="AmdChillName" xml:space="preserve">
+    <value>Radeon Chill</value>
+  </data>
+  <data name="AmdChillExplain" xml:space="preserve">
+    <value>Lowers the frame rate when little moves on screen, for less heat and noise. The frame rate then keeps changing, so leave it off for competitive games. It cannot work together with Anti-Lag or Radeon Boost.</value>
+  </data>
+  <data name="AmdBoostName" xml:space="preserve">
+    <value>Radeon Boost</value>
+  </data>
+  <data name="AmdBoostExplain" xml:space="preserve">
+    <value>Lowers the resolution while the image moves quickly, for more frames per second. The image gets less sharp in those moments. It works only in supported games.</value>
+  </data>
+  <data name="AmdSharpeningName" xml:space="preserve">
+    <value>Radeon Image Sharpening</value>
+  </data>
+  <data name="AmdSharpeningExplain" xml:space="preserve">
+    <value>Makes the image look sharper, useful with upscaling or a blurry anti-aliasing. Some people see halos around edges, so it is a matter of taste.</value>
+  </data>
+  <data name="AmdEnhancedSyncName" xml:space="preserve">
+    <value>Radeon Enhanced Sync</value>
+  </data>
+  <data name="AmdEnhancedSyncExplain" xml:space="preserve">
+    <value>Reduces tearing without limiting the frame rate to the screen. Turn it off if a game stutters or the screen goes black. It cannot work together with vertical sync.</value>
+  </data>
+  <data name="AmdVsyncName" xml:space="preserve">
+    <value>Wait for vertical refresh</value>
+  </data>
+  <data name="AmdVsyncExplain" xml:space="preserve">
+    <value>Vertical sync removes tearing but adds input delay. The suggested value lets each game decide. Always off can help when a game has no such option.</value>
+  </data>
+  <data name="AmdFrameLimitName" xml:space="preserve">
+    <value>Frame Rate Target Control</value>
+  </data>
+  <data name="AmdFrameLimitExplain" xml:space="preserve">
+    <value>Limits the frame rate in every full-screen game. A value just under the refresh rate keeps a FreeSync screen inside its range; 60 means less heat and noise.</value>
+  </data>
+  <data name="AmdTessellationName" xml:space="preserve">
+    <value>Tessellation</value>
+  </data>
+  <data name="AmdTessellationExplain" xml:space="preserve">
+    <value>How much detail games may add to surfaces. The suggested value lets the AMD driver decide. A 16x limit can help older games with extreme tessellation, with little visible difference.</value>
+  </data>
+  <data name="AmdSuperResolutionName" xml:space="preserve">
+    <value>Radeon Super Resolution</value>
+  </data>
+  <data name="AmdSuperResolutionExplain" xml:space="preserve">
+    <value>Upscales full-screen games that run below the screen resolution, for more frames per second. The driver also turns on GPU scaling. If the game has FSR, use that instead: it looks better.</value>
+  </data>
+  <data name="AmdFluidMotionName" xml:space="preserve">
+    <value>AMD Fluid Motion Frames</value>
+  </data>
+  <data name="AmdFluidMotionExplain" xml:space="preserve">
+    <value>The driver inserts generated frames between the real ones. Motion looks smoother but input delay goes up, so it suits slower games that already run well.</value>
+  </data>
+  <data name="AmdShaderCacheName" xml:space="preserve">
+    <value>Shader cache</value>
+  </data>
+  <data name="AmdShaderCacheExplain" xml:space="preserve">
+    <value>Keeps compiled shaders on disk, so games do not have to prepare them again and stutter. Always on does it for every program and uses more disk space. Restart Windows afterwards. Driver updates can reset it.</value>
+  </data>
+  <data name="AmdUlpsName" xml:space="preserve">
+    <value>Ultra Low Power State (ULPS)</value>
+  </data>
+  <data name="AmdUlpsExplain" xml:space="preserve">
+    <value>Lets an idle graphics card switch off almost completely. Leave it on, unless the card causes black screens or crashes when it wakes up, or a monitoring tool cannot read it. Off uses more power at idle. Restart Windows afterwards.</value>
+  </data>
+  <data name="AmdVsyncAppOff" xml:space="preserve">
+    <value>off, unless the game asks for it</value>
+  </data>
+  <data name="AmdVsyncAppOn" xml:space="preserve">
+    <value>on, unless the game asks otherwise</value>
+  </data>
+  <data name="AmdOptimized" xml:space="preserve">
+    <value>chosen by the AMD driver</value>
+  </data>
+  <data name="AmdAppSettings" xml:space="preserve">
+    <value>the game decides</value>
+  </data>
+  <data name="AmdLimit" xml:space="preserve">
+    <value>at most {0}x</value>
+  </data>
+  <data name="AmdAlwaysOn" xml:space="preserve">
+    <value>always on</value>
+  </data>
+  <data name="AmdSoftwareTitle" xml:space="preserve">
+    <value>AMD software in the background</value>
+  </data>
+  <data name="AmdSoftwareDescription" xml:space="preserve">
+    <value>The AMD driver also installs services and scheduled tasks. You can turn them off and on again on the Startup page. Keep "AMD External Events Utility" on if you use FreeSync. To remove whole parts of AMD Software, there is Radeon Software Slimmer in External Tools.</value>
+  </data>
+  <data name="AmdOpenStartup" xml:space="preserve">
+    <value>Show AMD entries on the Startup page</value>
+  </data>
+  <data name="AmdOpenSlimmer" xml:space="preserve">
+    <value>Radeon Software Slimmer in External Tools</value>
+  </data>
+  <data name="RuleAmdStreamingAudio" xml:space="preserve"><value>Virtual audio device of AMD Software, used by AMD Noise Suppression and streaming.</value></data>
+  <data name="RuleAmdStreamingAudioBreaks" xml:space="preserve"><value>AMD Noise Suppression and the sound of AMD Link or recordings made through it.</value></data>
+  <data name="UnusedAmdStreamingAudio" xml:space="preserve"><value>Virtual audio device of AMD Software, not your default playback or recording device. Keep it if you use AMD Noise Suppression.</value></data>
+  <data name="AmdQuietTitle" xml:space="preserve"><value>AMD Software extras</value></data>
+  <data name="AmdQuietDescription" xml:space="preserve"><value>Turns off Adrenalin's overlay, built-in browser, tray menu, ads, notifications, tips, animations, hotkeys and issue detection, makes updates manual and hides the AMD Privacy View offer until the next update check.</value></data>
+  <data name="AmdQuietApply" xml:space="preserve"><value>Turn them all off</value></data>
+  <data name="AmdQuietConfirm" xml:space="preserve"><value>Turn off all these AMD Software extras and automatic updates? AMD Software is closed first.</value></data>
+  <data name="AmdQuietRestoreConfirm" xml:space="preserve"><value>Put back the settings from before TweakHub changed them? AMD Software is closed first.</value></data>
+  <data name="AmdQuietDone" xml:space="preserve"><value>Done. Open AMD Software again when you need it: Super Resolution and Fluid Motion Frames work only while it runs.</value></data>
+  <data name="AmdQuietRestored" xml:space="preserve"><value>The previous settings are back.</value></data>
+  <data name="NvidiaPresetDefault" xml:space="preserve"><value>NVIDIA's default</value></data>
+  <data name="NvidiaAppUsageDataName" xml:space="preserve"><value>Usage data sent to NVIDIA</value></data>
+  <data name="NvidiaAppUsageDataExplain" xml:space="preserve"><value>PC configuration and game and app usage that NVIDIA App sends to NVIDIA. The data the App needs to work is still sent.</value></data>
 </root>

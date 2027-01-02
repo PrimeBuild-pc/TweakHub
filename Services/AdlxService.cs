@@ -9,21 +9,24 @@ namespace TweakHub.Services;
 internal static unsafe class AdlxService
 {
     [DllImport("amdadlx64.dll", CallingConvention = CallingConvention.Cdecl)]
-    private static extern int ADLXQueryFullVersion(out ulong version);
+    internal static extern int ADLXQueryFullVersion(out ulong version);
 
     [DllImport("amdadlx64.dll", CallingConvention = CallingConvention.Cdecl)]
-    private static extern int ADLXInitialize(ulong version, out IntPtr system);
+    internal static extern int ADLXInitialize(ulong version, out IntPtr system);
 
     [DllImport("amdadlx64.dll", CallingConvention = CallingConvention.Cdecl)]
-    private static extern int ADLXTerminate();
+    internal static extern int ADLXTerminate();
+
+    /// <summary>One user at a time: terminating ADLX would pull it away from under another reader.</summary>
+    internal static readonly Lock Gate = new();
 
     // Vtable slots from the ADLX SDK headers (ISystem.h: IADLXSystem, IADLXGPUList, IADLXGPU; ISystem1.h: IADLXGPU1).
-    private const int Release = 1, QueryInterface = 2, SystemGetGpus = 1, ListSize = 3, ListAtGpu = 11, GpuPnpString = 9,
+    internal const int Release = 1, QueryInterface = 2, SystemGetGpus = 1, ListSize = 3, ListAtGpu = 11, GpuPnpString = 9,
         Gpu1BusType = 19, Gpu1LaneWidth = 20;
 
-    private static IntPtr Slot(IntPtr instance, int slot) => Marshal.ReadIntPtr(Marshal.ReadIntPtr(instance), slot * IntPtr.Size);
+    internal static IntPtr Slot(IntPtr instance, int slot) => Marshal.ReadIntPtr(Marshal.ReadIntPtr(instance), slot * IntPtr.Size);
 
-    private static void ReleaseInstance(IntPtr instance)
+    internal static void ReleaseInstance(IntPtr instance)
     {
         if (instance != IntPtr.Zero) ((delegate* unmanaged[Stdcall]<IntPtr, long>)Slot(instance, Release))(instance);
     }
@@ -32,6 +35,7 @@ internal static unsafe class AdlxService
     public static Dictionary<string, (int Gen, int Width)> ReadLinks()
     {
         var links = new Dictionary<string, (int Gen, int Width)>(StringComparer.OrdinalIgnoreCase);
+        using var _ = Gate.EnterScope();
         try
         {
             if (ADLXQueryFullVersion(out var version) != 0 || ADLXInitialize(version, out var system) != 0) return links;

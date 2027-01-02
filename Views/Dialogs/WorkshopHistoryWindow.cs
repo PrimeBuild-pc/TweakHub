@@ -37,7 +37,7 @@ internal sealed class WorkshopHistoryWindow : WorkshopWindow
         Actions.IsEnabled = false;
         try
         {
-            var tweaks = TweakService.Instance.TweakCategories.SelectMany(c => c.Tweaks)
+            var tweaks = TweakService.Instance.ManagedTweaks
                 .Where(t => t.Type == TweakType.Registry && t.Id is not ("disable_sysmain" or "disable_windows_search")).ToArray();
             var snapshots = await Task.Run(() => tweaks.Select(ReadTweak).OfType<ManagedTweak>().ToArray());
             try

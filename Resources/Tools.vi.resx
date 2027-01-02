@@ -388,7 +388,7 @@
     <value>Quản lý phiên bản DLSS trong game được hỗ trợ</value>
   </data>
   <data name="DescriptionUpscalerInjectionAndCompatibilityLayerForSupported" xml:space="preserve">
-    <value>Lớp chèn bộ nâng cấp hình ảnh và tương thích cho game được hỗ trợ</value>
+    <value>Lớp chèn bộ nâng cấp hình ảnh và tương thích cho game được hỗ trợ. Chỉ chơi đơn: game có chống gian lận có thể khóa tài khoản.</value>
   </data>
   <data name="DescriptionCommunityDirectX12UpscalerAndFrameGeneration" xml:space="preserve">
     <value>Bản mod tương thích nâng cấp hình ảnh và tạo khung hình DirectX 12 của cộng đồng</value>
@@ -1450,4 +1450,322 @@ Sau đó bạn có {2} giây để xác nhận thiết bị vẫn hoạt động
   <data name="DescriptionPlatinumOptimizer" xml:space="preserve">
     <value>Tập lệnh PowerShell mã nguồn mở cho độ trễ nhập, thời gian khung hình, gỡ phần thừa và đo từ xa. Nó đổi nhiều thiết lập: hãy đọc và tạo điểm khôi phục trước; TweakHub không thể hoàn tác.</value>
   </data>
+  <data name="DescriptionMagpie" xml:space="preserve">
+    <value>Công cụ nâng độ phân giải mã nguồn mở, phóng to cửa sổ hoặc game chạy trong cửa sổ ra toàn màn hình bằng FSR, Anime4K và các bộ lọc khác.</value>
+  </data>
+  <data name="DescriptionLosslessScaling" xml:space="preserve">
+    <value>Ứng dụng Steam trả phí giúp nâng độ phân giải game chạy trong cửa sổ và thêm tạo khung hình trên mọi card đồ họa. Khung hình được tạo trông mượt hơn nhưng làm tăng độ trễ nhập.</value>
+  </data>
+  <data name="DescriptionRenoDX" xml:space="preserve">
+    <value>Các bản mod mã nguồn mở thêm hoặc cải thiện HDR trong từng game DirectX. Cần phiên bản ReShade có hỗ trợ add-on. Chỉ chơi đơn: game có chống gian lận có thể khóa tài khoản.</value>
+  </data>
+  <data name="DescriptionRadeonSoftwareSlimmer" xml:space="preserve">
+    <value>Công cụ mã nguồn mở giúp tinh gọn AMD Radeon Software: thành phần bộ cài, dịch vụ và tác vụ theo lịch. Hãy tạo điểm khôi phục trước: TweakHub không thể hoàn tác thay đổi của nó.</value>
+  </data>
+  <data name="DescriptionDLSSTweaks" xml:space="preserve">
+    <value>Thay đổi cách DLSS hoạt động trong từng game: DLAA, tỷ lệ nâng độ phân giải và các thiết lập sẵn. Trang dự án có liên kết đến bản tải xuống trên Nexus Mods. Chỉ chơi đơn: game có chống gian lận có thể khóa tài khoản.</value>
+  </data>
+  <data name="DescriptionDlssgToFsr3" xml:space="preserve">
+    <value>Thay DLSS Frame Generation bằng AMD FSR 3 Frame Generation trong các game có tính năng này. Chỉ chơi đơn: game có chống gian lận có thể khóa tài khoản.</value>
+  </data>
+  <data name="DescriptionReShade" xml:space="preserve">
+    <value>Thêm hiệu ứng hình ảnh như làm sắc nét và chỉnh màu cho game. Đây là phiên bản tiêu chuẩn; RenoDX cần phiên bản có hỗ trợ add-on từ reshade.me.</value>
+  </data>
+  <data name="DescriptionDisplayCommander" xml:space="preserve">
+    <value>Công cụ giới hạn tốc độ khung hình và quản lý cửa sổ, chạy dưới dạng add-on của ReShade. Chỉ chơi đơn: game có chống gian lận có thể khóa tài khoản.</value>
+  </data>
+  <data name="DescriptionNvUefiUnlocker" xml:space="preserve">
+    <value>Rủi ro, chỉ dành cho chuyên gia: chương trình UEFI thay đổi các giới hạn của card đồ họa NVIDIA trước khi Windows khởi động. Có thể gây màn hình đen hoặc lỗi sập driver. Không chính thức, không liên kết với NVIDIA; hãy đọc tài liệu của dự án trước. TweakHub chỉ mở trang của nó.</value>
+  </data>
+  <data name="DescriptionFirefox" xml:space="preserve">
+    <value>Trình duyệt độc lập có tính năng chống theo dõi và nhiều tiện ích mở rộng.</value>
+  </data>
+  <data name="DescriptionBrave" xml:space="preserve">
+    <value>Trình duyệt dựa trên Chromium, mặc định chặn quảng cáo và trình theo dõi.</value>
+  </data>
+  <data name="DescriptionChrome" xml:space="preserve">
+    <value>Trình duyệt của Google, được hầu hết trang web dùng để kiểm thử.</value>
+  </data>
+  <data name="DescriptionVivaldi" xml:space="preserve">
+    <value>Trình duyệt dựa trên Chromium với giao diện tùy biến cao. Miễn phí, không phải mã nguồn mở.</value>
+  </data>
+  <data name="DescriptionOpera" xml:space="preserve">
+    <value>Trình duyệt dựa trên Chromium với nhiều tính năng tích hợp sẵn. Miễn phí, không phải mã nguồn mở.</value>
+  </data>
+  <data name="DescriptionLibreWolf" xml:space="preserve">
+    <value>Firefox với thiết lập quyền riêng tư chặt chẽ hơn và không có đo từ xa.</value>
+  </data>
+  <data name="DescriptionMullvadBrowser" xml:space="preserve">
+    <value>Trình duyệt riêng tư được làm cùng Tor Project để chống nhận dạng qua dấu vân tay trình duyệt. Hoạt động tốt nhất khi dùng với VPN.</value>
+  </data>
+  <data name="DescriptionTorBrowser" xml:space="preserve">
+    <value>Duyệt web qua mạng Tor để ẩn danh. Chậm hơn và bị một số trang web chặn.</value>
+  </data>
+  <data name="DescriptionZenBrowser" xml:space="preserve">
+    <value>Trình duyệt dựa trên Firefox với giao diện hiện đại, thẻ dọc và không gian làm việc.</value>
+  </data>
+  <data name="DescriptionFloorp" xml:space="preserve">
+    <value>Trình duyệt dựa trên Firefox với giao diện có thể tùy chỉnh.</value>
+  </data>
+  <data name="DescriptionWaterfox" xml:space="preserve">
+    <value>Trình duyệt nhẹ dựa trên Firefox, tập trung vào quyền riêng tư.</value>
+  </data>
+  <data name="DescriptionThorium" xml:space="preserve">
+    <value>Chromium được tối ưu cho tốc độ. Bản cập nhật bảo mật có thể đến muộn hơn so với Chrome.</value>
+  </data>
+  <data name="DescriptionLibreOffice" xml:space="preserve">
+    <value>Bộ ứng dụng văn phòng miễn phí cho tài liệu, bảng tính và bản trình bày; cũng mở được tệp Microsoft Office.</value>
+  </data>
+  <data name="DescriptionOnlyOffice" xml:space="preserve">
+    <value>Bộ ứng dụng văn phòng có giao diện giống Microsoft Office và tương thích tốt với các tệp của nó.</value>
+  </data>
+  <data name="DescriptionSumatraPDF" xml:space="preserve">
+    <value>Trình đọc nhỏ gọn, nhanh cho tệp PDF, sách điện tử và truyện tranh.</value>
+  </data>
+  <data name="DescriptionPDFsam" xml:space="preserve">
+    <value>Tách, ghép và xoay tệp PDF.</value>
+  </data>
+  <data name="DescriptionNAPS2" xml:space="preserve">
+    <value>Quét tài liệu thành PDF và có thể nhận dạng văn bản trong đó.</value>
+  </data>
+  <data name="DescriptionNotepadPlusPlus" xml:space="preserve">
+    <value>Trình soạn thảo văn bản và mã nhanh, có thẻ.</value>
+  </data>
+  <data name="DescriptionVSCodium" xml:space="preserve">
+    <value>Visual Studio Code không có đo từ xa và thương hiệu của Microsoft.</value>
+  </data>
+  <data name="DescriptionJoplin" xml:space="preserve">
+    <value>Ghi chú và danh sách việc cần làm, có đồng bộ và mã hóa.</value>
+  </data>
+  <data name="DescriptionLogseq" xml:space="preserve">
+    <value>Ghi chú sắp xếp theo dạng dàn ý liên kết với nhau, lưu trên PC của bạn.</value>
+  </data>
+  <data name="DescriptionObsidian" xml:space="preserve">
+    <value>Ghi chú liên kết với nhau, lưu thành tệp Markdown trên PC của bạn. Miễn phí, không phải mã nguồn mở.</value>
+  </data>
+  <data name="DescriptionCalibre" xml:space="preserve">
+    <value>Sắp xếp, chuyển đổi và đọc sách điện tử.</value>
+  </data>
+  <data name="DescriptionThunderbird" xml:space="preserve">
+    <value>Email, lịch và danh bạ cho mọi nhà cung cấp.</value>
+  </data>
+  <data name="DescriptionPDF24" xml:space="preserve">
+    <value>Bộ công cụ để tạo, ghép, nén và chỉnh sửa tệp PDF trên PC của bạn. Miễn phí, không phải mã nguồn mở.</value>
+  </data>
+  <data name="DescriptionNanaZip" xml:space="preserve">
+    <value>Phiên bản hiện đại của 7-Zip, tích hợp vào menu ngữ cảnh của Windows 11.</value>
+  </data>
+  <data name="Description7Zip" xml:space="preserve">
+    <value>Nén và mở tệp lưu trữ, với tỷ lệ nén cao.</value>
+  </data>
+  <data name="DescriptionPeaZip" xml:space="preserve">
+    <value>Trình quản lý tệp nén mở được rất nhiều định dạng.</value>
+  </data>
+  <data name="DescriptionBleachBit" xml:space="preserve">
+    <value>Giải phóng dung lượng bằng cách xóa bộ nhớ đệm, cookie và tệp tạm. Hãy kiểm tra bản xem trước đã: những gì nó xóa không thể khôi phục.</value>
+  </data>
+  <data name="DescriptionCzkawka" xml:space="preserve">
+    <value>Tìm tệp trùng lặp, hình ảnh giống nhau và thư mục trống.</value>
+  </data>
+  <data name="DescriptionKopiaUI" xml:space="preserve">
+    <value>Sao lưu có mã hóa, không trùng lặp dữ liệu, vào ổ đĩa, máy chủ hoặc đám mây.</value>
+  </data>
+  <data name="DescriptionDuplicati" xml:space="preserve">
+    <value>Sao lưu theo lịch, có mã hóa, lên nhiều dịch vụ đám mây.</value>
+  </data>
+  <data name="DescriptionVLC" xml:space="preserve">
+    <value>Phát hầu hết mọi tệp video hoặc âm thanh mà không cần thêm codec.</value>
+  </data>
+  <data name="DescriptionMpcHc" xml:space="preserve">
+    <value>Trình phát video nhẹ với giao diện Windows cổ điển.</value>
+  </data>
+  <data name="DescriptionMpv" xml:space="preserve">
+    <value>Trình phát video tối giản, chất lượng cao, chủ yếu điều khiển bằng bàn phím.</value>
+  </data>
+  <data name="DescriptionMpvNet" xml:space="preserve">
+    <value>Trình phát video mpv với menu và phần cài đặt kiểu Windows.</value>
+  </data>
+  <data name="DescriptionImageGlass" xml:space="preserve">
+    <value>Trình xem ảnh gọn gàng, nhanh, hỗ trợ nhiều định dạng.</value>
+  </data>
+  <data name="DescriptionNomacs" xml:space="preserve">
+    <value>Trình xem ảnh nhẹ, có thể so sánh các ảnh cạnh nhau.</value>
+  </data>
+  <data name="DescriptionGIMP" xml:space="preserve">
+    <value>Chỉnh sửa và làm đẹp ảnh nâng cao.</value>
+  </data>
+  <data name="DescriptionKrita" xml:space="preserve">
+    <value>Vẽ tranh và minh họa kỹ thuật số.</value>
+  </data>
+  <data name="DescriptionInkscape" xml:space="preserve">
+    <value>Trình chỉnh sửa đồ họa vector cho logo, biểu tượng và bản vẽ.</value>
+  </data>
+  <data name="DescriptionPaintNet" xml:space="preserve">
+    <value>Trình chỉnh sửa ảnh dễ dùng, có lớp và hiệu ứng. Miễn phí, không phải mã nguồn mở.</value>
+  </data>
+  <data name="DescriptionAudacity" xml:space="preserve">
+    <value>Thu và chỉnh sửa âm thanh trên nhiều track.</value>
+  </data>
+  <data name="DescriptionKdenlive" xml:space="preserve">
+    <value>Trình chỉnh sửa video nhiều track.</value>
+  </data>
+  <data name="DescriptionOBSStudio" xml:space="preserve">
+    <value>Quay màn hình và phát trực tiếp.</value>
+  </data>
+  <data name="DescriptionHandBrake" xml:space="preserve">
+    <value>Chuyển đổi và nén video.</value>
+  </data>
+  <data name="DescriptionFoobar2000" xml:space="preserve">
+    <value>Trình phát nhạc nhẹ, có thể tùy chỉnh. Miễn phí, không phải mã nguồn mở.</value>
+  </data>
+  <data name="DescriptionAIMP" xml:space="preserve">
+    <value>Trình phát nhạc có danh sách phát và bộ chỉnh âm. Miễn phí, không phải mã nguồn mở.</value>
+  </data>
+  <data name="DescriptionKeePassXC" xml:space="preserve">
+    <value>Trình quản lý mật khẩu lưu mọi thứ trong một tệp mã hóa trên PC của bạn. Hãy giữ một bản sao của tệp đó.</value>
+  </data>
+  <data name="DescriptionBitwarden" xml:space="preserve">
+    <value>Trình quản lý mật khẩu đồng bộ giữa các thiết bị của bạn.</value>
+  </data>
+  <data name="DescriptionCryptomator" xml:space="preserve">
+    <value>Mã hóa tệp của bạn trước khi tải lên đám mây.</value>
+  </data>
+  <data name="DescriptionVeraCrypt" xml:space="preserve">
+    <value>Mã hóa ổ đĩa và vùng chứa. Không có mật khẩu thì không thể khôi phục dữ liệu.</value>
+  </data>
+  <data name="DescriptionLocalSend" xml:space="preserve">
+    <value>Gửi tệp giữa các thiết bị ở gần qua mạng cục bộ, không cần internet.</value>
+  </data>
+  <data name="DescriptionSyncthing" xml:space="preserve">
+    <value>Đồng bộ thư mục trực tiếp giữa các thiết bị của bạn, không qua đám mây. Quản lý từ trình duyệt.</value>
+  </data>
+  <data name="DescriptionWireGuard" xml:space="preserve">
+    <value>Ứng dụng VPN nhanh, đơn giản. Cần cấu hình từ máy chủ hoặc nhà cung cấp của bạn.</value>
+  </data>
+  <data name="DescriptionProtonVPN" xml:space="preserve">
+    <value>Ứng dụng VPN có gói miễn phí, từ nhà phát triển Proton Mail.</value>
+  </data>
+  <data name="DescriptionPortmaster" xml:space="preserve">
+    <value>Tường lửa hiển thị và chặn kết nối của từng ứng dụng. Không dùng cùng trình quản lý tường lửa khác.</value>
+  </data>
+  <data name="DescriptionSandboxiePlus" xml:space="preserve">
+    <value>Chạy chương trình trong môi trường cách ly để thay đổi của chúng tách biệt với hệ thống.</value>
+  </data>
+  <data name="DescriptionSignal" xml:space="preserve">
+    <value>Tin nhắn và cuộc gọi mã hóa đầu cuối, liên kết với điện thoại của bạn.</value>
+  </data>
+  <data name="DescriptionTelegram" xml:space="preserve">
+    <value>Nhắn tin qua đám mây trên mọi thiết bị của bạn. Trò chuyện thông thường không được mã hóa đầu cuối.</value>
+  </data>
+  <data name="DescriptionDiscord" xml:space="preserve">
+    <value>Trò chuyện thoại, video và văn bản cho game và cộng đồng. Miễn phí, không phải mã nguồn mở.</value>
+  </data>
+  <data name="DescriptionVesktop" xml:space="preserve">
+    <value>Ứng dụng Discord không chính thức, tích hợp sẵn Vencord. Điều khoản của Discord không cho phép ứng dụng đã chỉnh sửa.</value>
+  </data>
+  <data name="DescriptionElement" xml:space="preserve">
+    <value>Trò chuyện mã hóa trên mạng phi tập trung Matrix.</value>
+  </data>
+  <data name="DescriptionEarTrumpet" xml:space="preserve">
+    <value>Điều chỉnh âm lượng cho từng ứng dụng, ngay từ thanh tác vụ.</value>
+  </data>
+  <data name="DescriptionDitto" xml:space="preserve">
+    <value>Lưu lịch sử những gì bạn sao chép và cho phép tìm kiếm.</value>
+  </data>
+  <data name="DescriptionQuickLook" xml:space="preserve">
+    <value>Xem trước tệp khi bạn nhấn phím cách.</value>
+  </data>
+  <data name="DescriptionFlameshot" xml:space="preserve">
+    <value>Chụp và chú thích ảnh màn hình.</value>
+  </data>
+  <data name="DescriptionGreenshot" xml:space="preserve">
+    <value>Công cụ chụp màn hình nhẹ với trình chỉnh sửa đơn giản.</value>
+  </data>
+  <data name="DescriptionTranslucentTB" xml:space="preserve">
+    <value>Làm thanh tác vụ trong suốt.</value>
+  </data>
+  <data name="DescriptionRainmeter" xml:space="preserve">
+    <value>Tiện ích có thể tùy chỉnh cho màn hình nền.</value>
+  </data>
+  <data name="DescriptionAutoHotkey" xml:space="preserve">
+    <value>Phím tắt và tự động hóa bằng tập lệnh. Một số game trực tuyến không cho phép dùng.</value>
+  </data>
+  <data name="DescriptionWindhawk" xml:space="preserve">
+    <value>Các bản mod tùy chỉnh thanh tác vụ, menu Start và những phần khác của Windows.</value>
+  </data>
+  <data name="DescriptionSteam" xml:space="preserve">
+    <value>Cửa hàng và thư viện game của Valve.</value>
+  </data>
+  <data name="DescriptionHeroic" xml:space="preserve">
+    <value>Trình khởi chạy mã nguồn mở cho game Epic, GOG và Amazon.</value>
+  </data>
+  <data name="DescriptionPlaynite" xml:space="preserve">
+    <value>Một thư viện chung cho game từ mọi trình khởi chạy của bạn.</value>
+  </data>
+  <data name="DescriptionGOGGalaxy" xml:space="preserve">
+    <value>Cửa hàng và thư viện cho game GOG, vốn không có DRM.</value>
+  </data>
+  <data name="DescriptionEpicGames" xml:space="preserve">
+    <value>Cửa hàng và thư viện game của Epic. Mở trang chính thức.</value>
+  </data>
+  <data name="DescriptionPrismLauncher" xml:space="preserve">
+    <value>Trình khởi chạy Minecraft giữ riêng từng phiên bản cài đặt và mod.</value>
+  </data>
+  <data name="DescriptionLibreHardwareMonitor" xml:space="preserve">
+    <value>Công cụ mã nguồn mở theo dõi nhiệt độ, quạt, điện áp và xung nhịp.</value>
+  </data>
+  <data name="CategoryBrowsers" xml:space="preserve">
+    <value>Trình duyệt web</value>
+  </data>
+  <data name="CategoryDocuments" xml:space="preserve">
+    <value>Tài liệu &amp; ghi chú</value>
+  </data>
+  <data name="CategoryMultimedia" xml:space="preserve">
+    <value>Đa phương tiện &amp; sáng tạo</value>
+  </data>
+  <data name="CategoryCommunication" xml:space="preserve">
+    <value>Trò chuyện &amp; cuộc gọi</value>
+  </data>
+  <data name="CategoryPrivacyPasswords" xml:space="preserve">
+    <value>Quyền riêng tư &amp; mật khẩu</value>
+  </data>
+  <data name="CategoryLaunchers" xml:space="preserve">
+    <value>Trình khởi chạy game</value>
+  </data>
+  <data name="PresetEssential" xml:space="preserve">
+    <value>Ứng dụng thiết yếu</value>
+  </data>
+  <data name="PresetPrivacy" xml:space="preserve">
+    <value>Riêng tư hơn</value>
+  </data>
+  <data name="PresetGaming" xml:space="preserve">
+    <value>PC chơi game</value>
+  </data>
+  <data name="SetupTitle" xml:space="preserve">
+    <value>Thiết lập lần đầu</value>
+  </data>
+  <data name="SetupDescription" xml:space="preserve">
+    <value>Chọn một bộ thiết lập sẵn, kiểm tra các ứng dụng đã chọn trong danh sách, rồi cài đặt. Không có gì được cài cho đến khi bạn xác nhận.</value>
+  </data>
+  <data name="RecommendedTitle" xml:space="preserve">
+    <value>Đề xuất cho PC này</value>
+  </data>
+  <data name="ReasonNvidia" xml:space="preserve">
+    <value>Đã tìm thấy card đồ họa NVIDIA</value>
+  </data>
+  <data name="ReasonAmd" xml:space="preserve">
+    <value>Đã tìm thấy card đồ họa AMD</value>
+  </data>
+  <data name="ReasonRadeon6000" xml:space="preserve">
+    <value>Đã tìm thấy Radeon RX 6000 trở lên</value>
+  </data>
+  <data name="ReasonLaptop" xml:space="preserve">
+    <value>PC này là máy tính xách tay</value>
+  </data>
+  <data name="ReasonDesktop" xml:space="preserve">
+    <value>PC này là máy tính để bàn</value>
+  </data>
+  <data name="DescriptionANR" xml:space="preserve"><value>Apex Neural Rendering: nâng cấp hình ảnh bằng mạng nơ-ron, khử nhiễu và tạo khung hình cho game DirectX 12 và Vulkan trên NVIDIA, AMD và Intel. Chỉ chơi đơn: game có chống gian lận có thể khóa tài khoản.</value></data>
+  <data name="DescriptionWinRust" xml:space="preserve"><value>Bản thay thế viết bằng Rust cho thanh tác vụ, trình quản lý tệp, tìm kiếm, trình quản lý tác vụ và dọn đĩa; bạn chọn thành phần. Có thể tắt Explorer và Windows Search. Trình cài đặt chưa ký.</value></data>
+  <data name="WinRustInstallDetails" xml:space="preserve"><value>TweakHub tải WinRust từ bản phát hành chính thức trên GitHub, kiểm tra SHA-256 rồi mở trình cài đặt để bạn chọn thứ cần cài. Nó có thể thay thanh tác vụ và Explorer, đồng thời tắt Windows Search. Tệp chưa được ký số nên Windows có thể cảnh báo. Hãy tạo điểm khôi phục trước.</value></data>
 </root>

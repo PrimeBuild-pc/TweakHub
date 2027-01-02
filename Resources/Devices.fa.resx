@@ -37,6 +37,9 @@
   <data name="NvidiaNow" xml:space="preserve"><value>اکنون: {0}</value></data>
   <data name="NvidiaSuggested" xml:space="preserve"><value>پیشنهادی: {0}</value></data>
   <data name="NvidiaAlreadySet" xml:space="preserve"><value>از قبل روی مقدار پیشنهادی است.</value></data>
+  <data name="NvidiaFindProfiles" xml:space="preserve"><value>دنبال پروفایل‌های NVIDIA ‏(‎.nip) هستید؟</value></data>
+  <data name="NvidiaJoinDiscord" xml:space="preserve"><value>عضو نیستید؟ بپیوندید</value></data>
+  <data name="NvidiaOpenInspector" xml:space="preserve"><value>NVIDIA Profile Inspector در ابزارهای خارجی</value></data>
   <data name="NvidiaDriverDefault" xml:space="preserve"><value>{0} (پیش‌فرض درایور)</value></data>
   <data name="NvidiaDriverDecides" xml:space="preserve"><value>درایور تصمیم می‌گیرد</value></data>
   <data name="NvidiaApplicationDecides" xml:space="preserve"><value>برنامه تصمیم می‌گیرد</value></data>
@@ -51,11 +54,11 @@
   <data name="NvidiaShaderCacheName" xml:space="preserve"><value>اندازه حافظه نهان شیدر</value></data>
   <data name="NvidiaShaderCacheExplain" xml:space="preserve"><value>به درایور اجازه می‌دهد همه شیدرهای کامپایل‌شده را نگه دارد تا بازی‌ها کمتر دوباره کامپایل کنند، کاری که می‌تواند لکنت ایجاد کند. هزینه: فضای دیسک بیشتر.</value></data>
   <data name="NvidiaPowerModeName" xml:space="preserve"><value>حالت مدیریت توان</value></data>
-  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>فرکانس کارت گرافیک را هنگام استفاده برنامه بالا نگه می‌دارد، به‌جای اینکه در بار سبک کاهش دهد. وقتی نرخ فریم همراه فرکانس افت می‌کند می‌تواند کمک کند. هزینه: مصرف، گرما و صدای بیشتر؛ روی باتری از آن بپرهیزید.</value></data>
+  <data name="NvidiaPowerModeExplain" xml:space="preserve"><value>توان بهینه، مقدار خود درایور، اجازه می‌دهد کارت گرافیک وقتی بازی نیازی ندارد فرکانس را کاهش دهد. ترجیح بیشینه کارایی آن را بالا نگه می‌دارد: وقتی نرخ فریم همراه فرکانس افت می‌کند می‌تواند کمک کند، به بهای مصرف، گرما و صدای بیشتر.</value></data>
   <data name="NvidiaPreRenderedName" xml:space="preserve"><value>بیشینه فریم‌های ازپیش‌رندرشده</value></data>
   <data name="NvidiaPreRenderedExplain" xml:space="preserve"><value>پردازنده فقط یک فریم جلوتر آماده می‌کند تا وقتی کارت گرافیک محدودکننده است تأخیر ورودی کمتر شود. بازی‌های DirectX 12 و Vulkan خودشان تصمیم می‌گیرند. هزینه: ممکن است نرخ فریم کاهش یابد یا نامنظم‌تر شود.</value></data>
   <data name="NvidiaTextureQualityName" xml:space="preserve"><value>کیفیت فیلتر بافت</value></data>
-  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>سریع‌ترین فیلتر بافت را به کار می‌برد. سود اندک است و فقط وقتی کارت گرافیک محدودکننده باشد اهمیت دارد. هزینه: بافت‌هایی که از زاویه دیده می‌شوند ممکن است سوسو بزنند یا کمتر واضح باشند.</value></data>
+  <data name="NvidiaTextureQualityExplain" xml:space="preserve"><value>«کیفیت»، مقدار خود درایور، برای بیشتر بازی‌ها مناسب است. «کارایی بالا» سریع‌ترین پالایش را به کار می‌برد: سود آن کم است و فقط وقتی اهمیت دارد که کارت گرافیک عامل محدودکننده باشد، و بافت‌هایی که از زاویه دیده می‌شوند ممکن است سوسو بزنند یا کمتر واضح باشند.</value></data>
   <data name="NvidiaPower0" xml:space="preserve"><value>تطبیقی</value></data>
   <data name="NvidiaPower1" xml:space="preserve"><value>ترجیح بیشینه کارایی</value></data>
   <data name="NvidiaPower2" xml:space="preserve"><value>تحت کنترل درایور</value></data>
@@ -553,6 +556,82 @@
   </data>
   <data name="CheckMpoExplain" xml:space="preserve">
     <value>‏OverlayTestMode، ‏MPO را خاموش می‌کند. فقط اگر سوسو زدن GPU شما را برطرف می‌کند نگهش دارید؛ در غیر این صورت MPO تأخیر را در بازی‌های پنجره‌ای کم می‌کند.</value>
+  </data>
+  <data name="DisplayPanelTitle" xml:space="preserve"><value>نمایشگر</value></data>
+  <data name="DisplayPanelDescription" xml:space="preserve"><value>نرخ تازه‌سازی هر صفحه‌نمایش و، در صفحه‌هایی که کارت NVIDIA آن‌ها را راه می‌اندازد، سیگنال رنگ. انتخاب نادرست ممکن است صفحه را سیاه کند: اگر تغییر را تأیید نکنید، خودبه‌خود برمی‌گردد. محدوده محدود را فقط برای تلویزیونی انتخاب کنید که به آن نیاز دارد.</value></data>
+  <data name="DisplayPanelScreen" xml:space="preserve"><value>صفحه {0}: {1} × {2}</value></data>
+  <data name="DisplayPanelMain" xml:space="preserve"><value>اصلی</value></data>
+  <data name="DisplayPanelRefresh" xml:space="preserve"><value>نرخ تازه‌سازی: {0} هرتز. بیشترین در این وضوح: {1} هرتز.</value></data>
+  <data name="DisplayPanelSwitch" xml:space="preserve"><value>تغییر به {0} هرتز</value></data>
+  <data name="DisplayPanelRestoreRefresh" xml:space="preserve"><value>بازگشت به {0} هرتز</value></data>
+  <data name="DisplayPanelColorNow" xml:space="preserve"><value>رنگ خروجی: {0}</value></data>
+  <data name="DisplayPanelColorChoice" xml:space="preserve"><value>رنگ خروجی</value></data>
+  <data name="DisplayPanelApply" xml:space="preserve"><value>اعمال</value></data>
+  <data name="DisplayPanelRestoreColor" xml:space="preserve"><value>بازگرداندن رنگ قبلی</value></data>
+  <data name="DisplayPanelFull" xml:space="preserve"><value>محدوده کامل</value></data>
+  <data name="DisplayPanelLimited" xml:space="preserve"><value>محدوده محدود</value></data>
+  <data name="DisplayPanelAutomatic" xml:space="preserve"><value>محدوده خودکار</value></data>
+  <data name="DisplayPanelKeepQuestion" xml:space="preserve"><value>این تنظیم نگه داشته شود؟ تنظیم قبلی تا {0} ثانیه دیگر برمی‌گردد.</value></data>
+  <data name="DisplayPanelKeep" xml:space="preserve"><value>نگه داشتن</value></data>
+  <data name="DisplayPanelRevert" xml:space="preserve"><value>واگرد</value></data>
+  <data name="DisplayPanelRefused" xml:space="preserve"><value>Windows یا راه‌انداز این حالت را رد کرد. چیزی تغییر نکرد.</value></data>
+  <data name="DisplayPanelNotKept" xml:space="preserve"><value>راه‌انداز تنظیم رنگ جدید را نگه نداشت. تنظیم قبلی برگشت.</value></data>
+  <data name="TroubleshootingTitle" xml:space="preserve">
+    <value>عیب‌یابی</value>
+  </data>
+  <data name="TroubleshootingDescription" xml:space="preserve">
+    <value>این‌ها رفع اشکال برای کسانی است که مشکل دارند، نه بهینه‌سازی. فقط وقتی نشانه‌اش را می‌بینید یکی را روشن کنید، دوباره راه‌اندازی کنید و اگر کمکی نکرد خاموشش کنید: مقدار قبلی برمی‌گردد.</value>
+  </data>
+  <data name="TroubleshootingMpoName" xml:space="preserve">
+    <value>خاموش کردن Multiplane Overlay (MPO)</value>
+  </data>
+  <data name="TroubleshootingMpoSymptom" xml:space="preserve">
+    <value>برای پرپر زدن، چشمک سیاه یا لگ در مرورگر، ویدیو یا بازی، بیشتر با چند نمایشگر.</value>
+  </data>
+  <data name="TroubleshootingMpoSideEffect" xml:space="preserve">
+    <value>عارضه: بازی‌های پنجره‌ای و ویدیو ممکن است پردازنده گرافیکی را بیشتر به کار بگیرند و تأخیر بیشتری داشته باشند.</value>
+  </data>
+  <data name="TroubleshootingOverlaysName" xml:space="preserve">
+    <value>خاموش کردن لایه‌های رویی نمایشگر</value>
+  </data>
+  <data name="TroubleshootingOverlaysSymptom" xml:space="preserve">
+    <value>برای پرپر زدن یا لگی که با خاموش بودن MPO هم می‌ماند، بیشتر در Windows 11 24H2 یا جدیدتر.</value>
+  </data>
+  <data name="TroubleshootingOverlaysSideEffect" xml:space="preserve">
+    <value>عارضه: برخی بازی‌های DirectX 12 ممکن است دچار مشکل شوند و رفع اشکال‌های MPO و نرخ فریم لایه‌ها دیگر اثری ندارند. مقداری از جامعه کاربران که Microsoft مستند نکرده است.</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsName" xml:space="preserve">
+    <value>حذف حداقل نرخ فریم لایه‌ها</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSymptom" xml:space="preserve">
+    <value>برای بازی‌هایی که هنگام وجود لایه یا ویدیو روی صفحه در 60 FPS محدود می‌شوند یا بد اجرا می‌شوند.</value>
+  </data>
+  <data name="TroubleshootingOverlayFpsSideEffect" xml:space="preserve">
+    <value>عارضه: محتوای کند هم همچنان از لایه استفاده می‌کند و پرپر زدن ممکن است برگردد. Microsoft می‌گوید شاید این مقدار را حذف کند.</value>
+  </data>
+  <data name="TroubleshootingTdrName" xml:space="preserve">
+    <value>انتظار بیشتر پیش از بازنشانی درایور گرافیک</value>
+  </data>
+  <data name="TroubleshootingTdrSymptom" xml:space="preserve">
+    <value>برای پیام «درایور نمایشگر پاسخ نمی‌دهد» یا بسته شدن برنامه‌ها هنگام رندر یا محاسبه سنگین. به جای ۲ ثانیه، ۱۰ ثانیه صبر می‌کند.</value>
+  </data>
+  <data name="TroubleshootingTdrSideEffect" xml:space="preserve">
+    <value>عارضه: اگر پردازنده گرافیکی واقعاً گیر کند، صفحه مدت بیشتری ثابت می‌ماند. Microsoft این مقدار را برای آزمایش درایور در نظر گرفته و سخت‌افزار یا اورکلاک ناپایدار را درست نمی‌کند.</value>
+  </data>
+  <data name="TroubleshootingHagsName" xml:space="preserve">
+    <value>خاموش کردن زمان‌بندی GPU با شتاب سخت‌افزاری</value>
+  </data>
+  <data name="TroubleshootingHagsSymptom" xml:space="preserve">
+    <value>برای لگ، خرابی یا مشکل ضبطی که با روشن بودن زمان‌بندی GPU شروع شده است.</value>
+  </data>
+  <data name="TroubleshootingHagsSideEffect" xml:space="preserve">
+    <value>عارضه: قابلیت‌هایی که به آن نیاز دارند، مانند DLSS Frame Generation، کار نمی‌کنند.</value>
+  </data>
+  <data name="TroubleshootingHagsConflict" xml:space="preserve">
+    <value>زمان‌بندی GPU را کلید دیگری در TweakHub تنظیم کرده است. ابتدا «{0}» یا رفع اشکال زمان‌بندی GPU، هرکدام روشن است، را خاموش کنید.</value>
+  </data>
+  <data name="CheckMpoSetByTweakHub" xml:space="preserve">
+    <value>شما MPO را در TweakHub (عیب‌یابی NVIDIA) خاموش کرده‌اید؛ این انتخاب خودتان است، نه آسیبی که ابزار دیگری گذاشته. واگرد مقدار قبلی را بازمی‌گرداند.</value>
   </data>
   <data name="CheckMemoryManagement" xml:space="preserve">
     <value>تنظیمات مدیر حافظه</value>
@@ -1196,4 +1275,218 @@ SHA-256: ‏{3}
   <data name="EnableAllDone" xml:space="preserve">
     <value>دستگاه‌های دوباره فعال‌شده: {0}</value>
   </data>
+  <data name="NvidiaAppTitle" xml:space="preserve"><value>گزینه‌های NVIDIA App</value></data>
+  <data name="NvidiaAppDescription" xml:space="preserve"><value>همان کلیدهای NVIDIA App. شرکت NVIDIA محل ذخیره آن‌ها را مستند نکرده است، بنابراین نسخه‌های بعدی ممکن است تغییر انجام‌شده در اینجا را نادیده بگیرند. ابتدا NVIDIA App را ببندید.</value></data>
+  <data name="NvidiaAppDriverDownloadName" xml:space="preserve"><value>دانلود خودکار درایور</value></data>
+  <data name="NvidiaAppDriverDownloadExplain" xml:space="preserve"><value>درایورهای جدید را خودش دانلود می‌کند و زمان نصب را به شما وامی‌گذارد.</value></data>
+  <data name="NvidiaAppGameOptimizationName" xml:space="preserve"><value>بهینه‌سازی خودکار بازی‌های جدید</value></data>
+  <data name="NvidiaAppGameOptimizationExplain" xml:space="preserve"><value>تنظیمات گرافیک بازی‌های تازه‌اضافه‌شده را طبق پیشنهاد NVIDIA تغییر می‌دهد.</value></data>
+  <data name="NvidiaAppRestart" xml:space="preserve"><value>Windows را دوباره راه‌اندازی کنید تا NVIDIA App تغییر را دریافت کند.</value></data>
+  <data name="NvidiaUseValue" xml:space="preserve"><value>استفاده از: {0}</value></data>
+  <data name="NvidiaOn" xml:space="preserve"><value>روشن</value></data>
+  <data name="NvidiaOff" xml:space="preserve"><value>خاموش</value></data>
+  <data name="NvidiaPresetLatest" xml:space="preserve"><value>تازه‌ترین گزینهٔ راه‌انداز</value></data>
+  <data name="NvidiaPreset" xml:space="preserve"><value>پیش‌تنظیم {0}</value></data>
+  <data name="NvidiaAnisoOptimizationName" xml:space="preserve"><value>بهینه‌سازی نمونه‌برداری ناهمسانگرد</value></data>
+  <data name="NvidiaAnisoOptimizationExplain" xml:space="preserve"><value>راه‌انداز برای بافت‌هایی که با زاویه دیده می‌شوند نمونهٔ کمتری می‌گیرد. بهبود اندک است. هزینه: بافت‌ها ممکن است کمی سوسو بزنند.</value></data>
+  <data name="NvidiaGameFiltersName" xml:space="preserve"><value>فیلترهای بازی و حالت عکاسی (Ansel)</value></data>
+  <data name="NvidiaGameFiltersExplain" xml:space="preserve"><value>NVIDIA Ansel را خاموش می‌کند؛ قابلیتی از راه‌انداز که حالت عکاسی و فیلترهای بازی به آن متکی‌اند. هزینه: تا وقتی خاموش است هیچ‌کدام کار نمی‌کنند.</value></data>
+  <data name="NvidiaDlssPresetName" xml:space="preserve"><value>پیش‌تنظیم مدل DLSS</value></data>
+  <data name="NvidiaDlssPresetExplain" xml:space="preserve"><value>بازی‌هایی که از DLSS استفاده می‌کنند با پیش‌تنظیم انتخاب‌شده در اینجا اجرا می‌شوند. اگر نسخهٔ DLSS بازی آن را نداشته باشد اثری ندارد. به گفتهٔ NVIDIA مدل‌های تازه‌تر روی کارت‌های RTX 20 و 30 سنگین‌ترند و پیش‌تنظیم K ممکن است مناسب‌تر باشد. جدیدترین پیش‌تنظیم مانند گزینه "Recommended" در NVIDIA App عمل می‌کند: ‏K در حالت کیفیت و متعادل، M در حالت کارایی و L در حالت کارایی فوق‌العاده. در بازی‌های دارای ضدتقلب (مثلاً Call of Duty آنلاین) بهتر است استفاده نشود: برخی بازیکنان از مسدود شدن خبر داده‌اند، هرچند ثابت نشده است.</value></data>
+  <data name="NvidiaDlssModeName" xml:space="preserve"><value>حالت DLSS Super Resolution</value></data>
+  <data name="NvidiaDlssModeExplain" xml:space="preserve"><value>بازی‌های DLSS را اگر بازی اجازه دهد، با سطح کیفیت انتخابی اینجا به‌جای تنظیم داخل بازی رندر می‌کند. «کیفیت» از «کارایی» واضح‌تر است اما فریم کمتری می‌دهد. در بازی‌های دارای ضدتقلب (مثلاً Call of Duty آنلاین) بهتر است استفاده نشود: برخی بازیکنان از مسدود شدن خبر داده‌اند، هرچند ثابت نشده است.</value></data>
+  <data name="NvidiaRayPresetName" xml:space="preserve"><value>پیش‌تنظیم DLSS Ray Reconstruction</value></data>
+  <data name="NvidiaRayPresetExplain" xml:space="preserve"><value>بازی‌های دارای DLSS Ray Reconstruction از تازه‌ترین مدل موجود در درایور استفاده می‌کنند. مدل جدیدتر ممکن است کمی فریم بکاهد یا ظاهر تصویر را تغییر دهد. در بازی‌های دارای ضدتقلب (مثلاً Call of Duty آنلاین) بهتر است استفاده نشود: برخی بازیکنان از مسدود شدن خبر داده‌اند، هرچند ثابت نشده است.</value></data>
+  <data name="NvidiaFrameLimitName" xml:space="preserve"><value>بیشینهٔ نرخ فریم</value></data>
+  <data name="NvidiaFrameLimitExplain" xml:space="preserve"><value>هر بازی را کمی زیر نرخ نوسازی صفحه محدود می‌کند تا G-SYNC فعال بماند و گرما و صدا کم شود. هزینه: هیچ بازی از حد بالاتر نمی‌رود، و بدون G-SYNC فریم بیشتر سریع‌تر پاسخ می‌دهد.</value></data>
+  <data name="NvidiaVsyncName" xml:space="preserve"><value>همگام‌سازی عمودی</value></data>
+  <data name="NvidiaVsyncExplain" xml:space="preserve"><value>خاموش کمترین تأخیر را دارد اما تصویر ممکن است پاره شود. اجبار به روشن‌بودن پارگی را می‌گیرد (با G-SYNC رایج است) به بهای کمی تأخیر و وابستگی فریم به صفحه.</value></data>
+  <data name="NvidiaThreadedName" xml:space="preserve"><value>بهینه‌سازی چندرشته‌ای</value></data>
+  <data name="NvidiaThreadedExplain" xml:space="preserve"><value>به درایور اجازه می‌دهد کار خود را میان چند هسته پخش کند، بیشتر در بازی‌های OpenGL. وقتی پردازنده محدودکننده است کمک می‌کند؛ برخی بازی‌های قدیمی مکث یا کرش می‌کنند.</value></data>
+  <data name="NvidiaRebarName" xml:space="preserve"><value>Resizable BAR</value></data>
+  <data name="NvidiaRebarExplain" xml:space="preserve"><value>NVIDIA پس از آزمایش، Resizable BAR را بازی‌به‌بازی فعال می‌کند. اجبار آن در همهٔ بازی‌ها ممکن است کارایی را کم کند یا برخی را از کار بیندازد و فقط با فعال بودن آن در BIOS کار می‌کند.</value></data>
+  <data name="NvidiaFps" xml:space="preserve"><value>{0} FPS</value></data>
+  <data name="NvidiaVsyncFast" xml:space="preserve"><value>سریع</value></data>
+  <data name="NvidiaAutomatic" xml:space="preserve"><value>خودکار</value></data>
+  <data name="NvidiaDlssMode0" xml:space="preserve"><value>کارایی</value></data>
+  <data name="NvidiaDlssMode1" xml:space="preserve"><value>متعادل</value></data>
+  <data name="NvidiaDlssMode2" xml:space="preserve"><value>کیفیت</value></data>
+  <data name="NvidiaDlssMode5" xml:space="preserve"><value>کارایی فوق‌العاده</value></data>
+  <data name="NvidiaDlssMode6" xml:space="preserve"><value>سفارشی</value></data>
+  <data name="NvidiaGsyncName" xml:space="preserve"><value>G-SYNC (نرخ نوسازی متغیر)</value></data>
+  <data name="NvidiaGsyncExplain" xml:space="preserve"><value>نمایشگر از نرخ فریم بازی پیروی می‌کند و پارگی تصویر از بین می‌رود. «تمام‌صفحه»، مقدار خود درایور، برای بازی‌های تمام‌صفحه است؛ حالت پنجره‌ای بازی‌های درون پنجره را هم اضافه می‌کند، اما ممکن است برخی برنامه‌ها سوسو بزنند. نمایشگر G-SYNC یا G-SYNC Compatible لازم است و G-SYNC یا FreeSync باید در منوی خود نمایشگر هم روشن باشد.</value></data>
+  <data name="NvidiaGsyncFullscreen" xml:space="preserve"><value>تمام‌صفحه</value></data>
+  <data name="NvidiaGsyncWindowed" xml:space="preserve"><value>تمام‌صفحه و پنجره‌ای</value></data>
+  <data name="NvidiaFramePresetName" xml:space="preserve"><value>مدل DLSS Frame Generation</value></data>
+  <data name="NvidiaFramePresetExplain" xml:space="preserve"><value>بازی‌های دارای DLSS Frame Generation به جای مدل خودشان جدیدترین مدل درایور را اجرا می‌کنند. کارت RTX 40 یا جدیدتر لازم است و مدل تازه‌تر می‌تواند ظاهر تصویر را تغییر دهد. در بازی‌های دارای ضدتقلب (مثلاً Call of Duty آنلاین) بهتر است استفاده نشود: برخی بازیکنان از مسدود شدن خبر داده‌اند، هرچند ثابت نشده است.</value></data>
+  <data name="CheckPowerPlan" xml:space="preserve"><value>طرح انرژی کارایی بالا</value></data>
+  <data name="CheckPowerPlanExplain" xml:space="preserve"><value>طرح «کارایی بالا» یا «کارایی نهایی» فعال است. TweakHub به‌طور پیش‌فرض طرح «متعادل» را پیشنهاد می‌کند، چون نمی‌تواند هر پردازنده‌ای را ارزیابی کند؛ این لزوماً اشتباه نیست. می‌توانید طرح را در «طرح مصرف برق» تغییر دهید.</value></data>
+  <data name="CheckVirtualMachinePlatform" xml:space="preserve"><value>Virtual Machine Platform روشن است</value></data>
+  <data name="CheckVirtualMachinePlatformExplain" xml:space="preserve"><value>اگر از آن استفاده نمی‌کنید، خاموش کردنش توصیه می‌شود: بدون آن WSL 2، شبیه‌سازهای Android و برخی برنامه‌های ماشین مجازی کار نمی‌کنند. اسکریپت موجود در «اسکریپت‌های خودکار» آن را خاموش و اسکریپتی دیگر دوباره روشن می‌کند.</value></data>
+  <data name="CheckNvidiaPowerMode" xml:space="preserve"><value>NVIDIA بیشترین کارایی را ترجیح می‌دهد</value></data>
+  <data name="CheckNvidiaPowerModeExplain" xml:space="preserve"><value>کارت گرافیک حتی وقتی بازی نیاز ندارد در فرکانس بالا می‌ماند. زبانهٔ NVIDIA در این صفحه می‌تواند توان بهینه را تنظیم کند و تغییر را برگرداند.</value></data>
+  <data name="CheckNvidiaAnsel" xml:space="preserve"><value>NVIDIA Ansel روشن است</value></data>
+  <data name="CheckNvidiaAnselExplain" xml:space="preserve"><value>Ansel حالت عکاسی و فیلترهای درون‌بازی NVIDIA است و به‌طور پیش‌فرض روشن است. اگر از آن استفاده نمی‌کنید، خاموش کردنش توصیه می‌شود؛ زبانهٔ NVIDIA در این صفحه این کار را انجام می‌دهد و می‌تواند برگرداند.</value></data>
+  <data name="NipTitle" xml:space="preserve"><value>پرونده‌های NVIDIA Profile Inspector (.nip)</value></data>
+  <data name="NipDescription" xml:space="preserve"><value>تنظیماتی را که در نمایه سراسری راه‌انداز تغییر داده‌اید در یک پرونده ذخیره می‌کند، یا چنین پرونده‌ای را بارگیری می‌کند. درون‌ریزی فقط تنظیمات موجود در پرونده را تغییر می‌دهد و قابل بازگردانی است. نمایه‌های ویژه هر بازی درون‌ریزی نمی‌شوند.</value></data>
+  <data name="NipImport" xml:space="preserve"><value>درون‌ریزی پرونده…</value></data>
+  <data name="NipExport" xml:space="preserve"><value>برون‌بری به پرونده…</value></data>
+  <data name="NipUndo" xml:space="preserve"><value>بازگردانی آخرین درون‌ریزی</value></data>
+  <data name="NipExported" xml:space="preserve"><value>تنظیمات برون‌بری‌شده: {0}</value></data>
+  <data name="NipImportConfirm" xml:space="preserve"><value>این مقدارها در نمایه سراسری نوشته می‌شوند. ابتدا مقدارهای کنونی ذخیره می‌شوند.</value></data>
+  <data name="NipUndoConfirm" xml:space="preserve"><value>این تنظیمات به وضعیت پیش از آخرین درون‌ریزی برمی‌گردند.</value></data>
+  <data name="NipChanges" xml:space="preserve"><value>تنظیماتی که تغییر می‌کنند: {0}. از قبل تنظیم‌شده: {1}.</value></data>
+  <data name="NipImported" xml:space="preserve"><value>تنظیمات تغییرکرده: {0}</value></data>
+  <data name="NipRefused" xml:space="preserve"><value>راه‌انداز این تنظیمات را نپذیرفت: {0}</value></data>
+  <data name="NipSkippedHeader" xml:space="preserve"><value>درون‌ریزی نشد:</value></data>
+  <data name="NipSkipPerGameProfile" xml:space="preserve"><value>{0}: نمایه ویژه یک بازی (تعداد تنظیمات: {1})</value></data>
+  <data name="NipSkipInvalidId" xml:space="preserve"><value>{0}: شناسه تنظیم نامعتبر است</value></data>
+  <data name="NipSkipUnsupportedType" xml:space="preserve"><value>{0}: نوع مقدار پشتیبانی نمی‌شود</value></data>
+  <data name="NipSkipInvalidValue" xml:space="preserve"><value>{0}: مقدار نامعتبر است</value></data>
+  <data name="NipSkipDuplicate" xml:space="preserve"><value>{0}: دو بار آمده است، مقدار نخست به کار می‌رود</value></data>
+  <data name="NipSkipTooMany" xml:space="preserve"><value>{0}: تنظیمات پرونده بیش از اندازه است</value></data>
+  <data name="NipSkipUnknownToDriver" xml:space="preserve"><value>{0}: این راه‌انداز این تنظیم را نمی‌شناسد</value></data>
+  <data name="NipSkipTypeMismatch" xml:space="preserve"><value>{0}: راه‌انداز برای آن نوع مقدار دیگری به کار می‌برد</value></data>
+  <data name="NipSkipCannotBackUp" xml:space="preserve"><value>{0}: مقدار کنونی قابل ذخیره نیست، پس دست‌نخورده می‌ماند</value></data>
+  <data name="NipInvalidFile" xml:space="preserve"><value>این یک پرونده .nip خواندنی نیست: {0}</value></data>
+  <data name="NipBinary" xml:space="preserve"><value>داده دودویی، {0} بایت</value></data>
+  <data name="AmdTitle" xml:space="preserve">
+    <value>تنظیمات درایور AMD</value>
+  </data>
+  <data name="AmdDescription" xml:space="preserve">
+    <value>تنظیمات سراسری گرافیک درایور AMD، همان‌هایی که در AMD Software: Adrenalin Edition می‌بینید. نمایه بازی در AMD Software می‌تواند آن‌ها را نادیده بگیرد. فقط آنچه لازم دارید انتخاب کنید: سود به بازی بستگی دارد و تضمین‌شده نیست.</value>
+  </data>
+  <data name="AmdCard" xml:space="preserve">
+    <value>کارت گرافیک: {0}</value>
+  </data>
+  <data name="AmdUnavailable" xml:space="preserve">
+    <value>در دسترس نیست: درایور AMD نصب نشده یا پاسخ نمی‌دهد.</value>
+  </data>
+  <data name="AmdUnsupported" xml:space="preserve">
+    <value>با این کارت گرافیک یا نسخه درایور در دسترس نیست.</value>
+  </data>
+  <data name="AmdNeedsAdministrator" xml:space="preserve">
+    <value>Windows برای این تغییر دسترسی مدیر می‌خواهد. TweakHub را با دسترسی مدیر اجرا کنید و دوباره امتحان کنید.</value>
+  </data>
+  <data name="AmdNeedsSoftware" xml:space="preserve">
+    <value>AMD Software در حال اجرا نیست و درایور این تنظیم را فقط هنگام اجرای آن ارائه می‌دهد. آن را باز کنید و سپس این صفحه را تازه کنید.</value>
+  </data>
+  <data name="AmdError" xml:space="preserve">
+    <value>درایور AMD خطا برگرداند ({0}).</value>
+  </data>
+  <data name="AmdAntiLagName" xml:space="preserve">
+    <value>Radeon Anti-Lag (تأخیر)</value>
+  </data>
+  <data name="AmdAntiLagExplain" xml:space="preserve">
+    <value>نمی‌گذارد پردازنده خیلی از کارت گرافیک جلو بیفتد، تا وقتی کارت گرافیک عامل محدودکننده است ماوس و صفحه‌کلید زودتر واکنش نشان دهند. همراه Radeon Chill کار نمی‌کند: روشن کردن یکی دیگری را خاموش می‌کند.</value>
+  </data>
+  <data name="AmdChillName" xml:space="preserve">
+    <value>Radeon Chill (خنک‌سازی)</value>
+  </data>
+  <data name="AmdChillExplain" xml:space="preserve">
+    <value>وقتی حرکت روی صفحه کم است نرخ فریم را پایین می‌آورد تا گرما و صدا کمتر شود. در این حالت نرخ فریم مدام تغییر می‌کند، پس در بازی‌های رقابتی خاموشش بگذارید. همراه Anti-Lag یا Radeon Boost کار نمی‌کند.</value>
+  </data>
+  <data name="AmdBoostName" xml:space="preserve">
+    <value>Radeon Boost (تقویت)</value>
+  </data>
+  <data name="AmdBoostExplain" xml:space="preserve">
+    <value>هنگام حرکت سریع تصویر وضوح را پایین می‌آورد تا فریم بیشتری در ثانیه داشته باشید. تصویر در آن لحظه‌ها کمتر واضح است. فقط در بازی‌های پشتیبانی‌شده کار می‌کند.</value>
+  </data>
+  <data name="AmdSharpeningName" xml:space="preserve">
+    <value>Radeon Image Sharpening (وضوح تصویر)</value>
+  </data>
+  <data name="AmdSharpeningExplain" xml:space="preserve">
+    <value>تصویر را تیزتر نشان می‌دهد و همراه بزرگ‌نمایی وضوح یا ضدپلگی تار مفید است. برخی افراد دور لبه‌ها هاله می‌بینند، پس سلیقه‌ای است.</value>
+  </data>
+  <data name="AmdEnhancedSyncName" xml:space="preserve">
+    <value>Radeon Enhanced Sync (همگام‌سازی)</value>
+  </data>
+  <data name="AmdEnhancedSyncExplain" xml:space="preserve">
+    <value>پارگی تصویر را کم می‌کند بدون اینکه نرخ فریم را به صفحه محدود کند. اگر بازی گیر کرد یا صفحه سیاه شد خاموشش کنید. همراه همگام‌سازی عمودی کار نمی‌کند.</value>
+  </data>
+  <data name="AmdVsyncName" xml:space="preserve">
+    <value>انتظار برای تازه‌سازی عمودی</value>
+  </data>
+  <data name="AmdVsyncExplain" xml:space="preserve">
+    <value>همگام‌سازی عمودی پارگی را از بین می‌برد اما تأخیر ورودی اضافه می‌کند. مقدار پیشنهادی تصمیم را به هر بازی می‌سپارد. همیشه خاموش وقتی بازی چنین گزینه‌ای ندارد می‌تواند کمک کند.</value>
+  </data>
+  <data name="AmdFrameLimitName" xml:space="preserve">
+    <value>Frame Rate Target Control (سقف نرخ فریم)</value>
+  </data>
+  <data name="AmdFrameLimitExplain" xml:space="preserve">
+    <value>نرخ فریم را در همه بازی‌های تمام‌صفحه محدود می‌کند. مقداری کمی پایین‌تر از نرخ تازه‌سازی، صفحه FreeSync را در بازه خود نگه می‌دارد؛ 60 یعنی گرما و صدای کمتر.</value>
+  </data>
+  <data name="AmdTessellationName" xml:space="preserve">
+    <value>کاشی‌کاری سطوح (Tessellation)</value>
+  </data>
+  <data name="AmdTessellationExplain" xml:space="preserve">
+    <value>میزان جزئیاتی که بازی‌ها می‌توانند به سطوح اضافه کنند. مقدار پیشنهادی تصمیم را به درایور AMD می‌سپارد. سقف 16x می‌تواند به بازی‌های قدیمی با کاشی‌کاری افراطی کمک کند، با تفاوت دیداری ناچیز.</value>
+  </data>
+  <data name="AmdSuperResolutionName" xml:space="preserve">
+    <value>Radeon Super Resolution (بزرگ‌نمایی وضوح)</value>
+  </data>
+  <data name="AmdSuperResolutionExplain" xml:space="preserve">
+    <value>بازی‌های تمام‌صفحه‌ای را که با وضوحی کمتر از وضوح صفحه اجرا می‌شوند بزرگ‌نمایی می‌کند تا فریم بیشتری در ثانیه داشته باشید. درایور مقیاس‌بندی GPU را هم روشن می‌کند. اگر بازی FSR دارد، به‌جای این از آن استفاده کنید: ظاهر بهتری دارد.</value>
+  </data>
+  <data name="AmdFluidMotionName" xml:space="preserve">
+    <value>AMD Fluid Motion Frames (تولید فریم)</value>
+  </data>
+  <data name="AmdFluidMotionExplain" xml:space="preserve">
+    <value>درایور میان فریم‌های واقعی فریم‌های ساخته‌شده قرار می‌دهد. حرکت روان‌تر به نظر می‌رسد اما تأخیر ورودی بیشتر می‌شود، پس برای بازی‌های کندتری مناسب است که از قبل خوب اجرا می‌شوند.</value>
+  </data>
+  <data name="AmdShaderCacheName" xml:space="preserve">
+    <value>حافظه نهان سایه‌زن</value>
+  </data>
+  <data name="AmdShaderCacheExplain" xml:space="preserve">
+    <value>سایه‌زن‌های کامپایل‌شده را روی دیسک نگه می‌دارد تا بازی‌ها مجبور نباشند دوباره آماده‌شان کنند و گیر کنند. همیشه روشن این کار را برای همه برنامه‌ها می‌کند و فضای دیسک بیشتری می‌گیرد. پس از آن Windows را دوباره راه‌اندازی کنید. به‌روزرسانی درایور می‌تواند آن را بازنشانی کند.</value>
+  </data>
+  <data name="AmdUlpsName" xml:space="preserve">
+    <value>حالت توان فوق‌العاده کم (ULPS)</value>
+  </data>
+  <data name="AmdUlpsExplain" xml:space="preserve">
+    <value>می‌گذارد کارت گرافیک بیکار تقریباً کاملاً خاموش شود. روشنش بگذارید، مگر اینکه کارت هنگام بیدار شدن صفحه سیاه یا خرابی ایجاد کند، یا ابزار پایش نتواند آن را بخواند. حالت خاموش در بیکاری توان بیشتری مصرف می‌کند. پس از آن Windows را دوباره راه‌اندازی کنید.</value>
+  </data>
+  <data name="AmdVsyncAppOff" xml:space="preserve">
+    <value>خاموش، مگر اینکه بازی آن را بخواهد</value>
+  </data>
+  <data name="AmdVsyncAppOn" xml:space="preserve">
+    <value>روشن، مگر اینکه بازی چیز دیگری بخواهد</value>
+  </data>
+  <data name="AmdOptimized" xml:space="preserve">
+    <value>به انتخاب درایور AMD</value>
+  </data>
+  <data name="AmdAppSettings" xml:space="preserve">
+    <value>بازی تصمیم می‌گیرد</value>
+  </data>
+  <data name="AmdLimit" xml:space="preserve">
+    <value>حداکثر {0}x</value>
+  </data>
+  <data name="AmdAlwaysOn" xml:space="preserve">
+    <value>همیشه روشن</value>
+  </data>
+  <data name="AmdSoftwareTitle" xml:space="preserve">
+    <value>نرم‌افزارهای AMD در پس‌زمینه</value>
+  </data>
+  <data name="AmdSoftwareDescription" xml:space="preserve">
+    <value>درایور AMD سرویس‌ها و وظایف زمان‌بندی‌شده هم نصب می‌کند. می‌توانید آن‌ها را در صفحه راه‌اندازی خاموش و دوباره روشن کنید. اگر از FreeSync استفاده می‌کنید "AMD External Events Utility" را روشن نگه دارید. برای حذف بخش‌های کامل AMD Software، ابزار Radeon Software Slimmer در ابزارهای خارجی هست.</value>
+  </data>
+  <data name="AmdOpenStartup" xml:space="preserve">
+    <value>نمایش موارد AMD در صفحه راه‌اندازی</value>
+  </data>
+  <data name="AmdOpenSlimmer" xml:space="preserve">
+    <value>Radeon Software Slimmer در ابزارهای خارجی</value>
+  </data>
+  <data name="RuleAmdStreamingAudio" xml:space="preserve"><value>دستگاه صوتی مجازی AMD Software که AMD Noise Suppression و پخش زنده از آن استفاده می‌کنند.</value></data>
+  <data name="RuleAmdStreamingAudioBreaks" xml:space="preserve"><value>قابلیت AMD Noise Suppression و صدای AMD Link یا ضبط‌هایی که از آن می‌گذرند.</value></data>
+  <data name="UnusedAmdStreamingAudio" xml:space="preserve"><value>دستگاه صوتی مجازی AMD Software است و دستگاه پیش‌فرض پخش یا ضبط شما نیست. اگر از AMD Noise Suppression استفاده می‌کنید نگهش دارید.</value></data>
+  <data name="AmdQuietTitle" xml:space="preserve"><value>افزوده‌های AMD Software</value></data>
+  <data name="AmdQuietDescription" xml:space="preserve"><value>همپوشانی، مرورگر داخلی، منوی سینی سیستم، تبلیغات، اعلان‌ها، آموزش‌ها، پویانمایی‌ها، کلیدهای میان‌بر و تشخیص مشکل Adrenalin را خاموش می‌کند، به‌روزرسانی را دستی می‌کند و پیشنهاد AMD Privacy View را تا بررسی بعدی به‌روزرسانی پنهان می‌کند.</value></data>
+  <data name="AmdQuietApply" xml:space="preserve"><value>همه را خاموش کن</value></data>
+  <data name="AmdQuietConfirm" xml:space="preserve"><value>همه این افزوده‌ها و به‌روزرسانی خودکار خاموش شوند؟ ابتدا AMD Software بسته می‌شود.</value></data>
+  <data name="AmdQuietRestoreConfirm" xml:space="preserve"><value>تنظیمات پیش از تغییرات TweakHub برگردانده شود؟ ابتدا AMD Software بسته می‌شود.</value></data>
+  <data name="AmdQuietDone" xml:space="preserve"><value>انجام شد. هر وقت لازم بود AMD Software را دوباره باز کنید: Super Resolution و Fluid Motion Frames فقط هنگام اجرای آن کار می‌کنند.</value></data>
+  <data name="AmdQuietRestored" xml:space="preserve"><value>تنظیمات قبلی برگشت.</value></data>
+  <data name="NvidiaPresetDefault" xml:space="preserve"><value>پیش‌فرض NVIDIA</value></data>
+  <data name="NvidiaAppUsageDataName" xml:space="preserve"><value>داده‌های استفاده ارسالی به NVIDIA</value></data>
+  <data name="NvidiaAppUsageDataExplain" xml:space="preserve"><value>پیکربندی رایانه و میزان استفاده از بازی‌ها و برنامه‌ها که NVIDIA App به NVIDIA می‌فرستد. داده‌هایی که برنامه برای کارکردن لازم دارد همچنان ارسال می‌شود.</value></data>
 </root>

@@ -28,7 +28,8 @@ public sealed record PowerSettingValue(Guid Subgroup, Guid Setting, uint Ac, uin
 public static unsafe class PowerPlanService
 {
     public static readonly Guid Balanced = new("381b4222-f694-41f0-9685-ff5bb260df2e");
-    private static readonly Guid NoSubgroup = new("fea3413e-7e05-4911-9a71-700331f1c294");
+    internal static readonly Guid NoSubgroup = new("fea3413e-7e05-4911-9a71-700331f1c294");
+    internal static readonly Guid Personality = new("245d8541-3943-4422-b025-13a784f679b7");
     private const uint AccessScheme = 16, AccessSubgroup = 17, AccessIndividualSetting = 18;
     private const uint AttributeHide = 1;
     private const uint ErrorSuccess = 0;
