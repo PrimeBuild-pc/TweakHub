@@ -82,6 +82,20 @@ public class PoolDiagnosticsTests
         });
     }
 
+    [Test]
+    public void PagedPoolIsAssessedOnItsOwnReadings()
+    {
+        var samples = Recording(_ => 400, _ => 405, _ => 402)
+            .Select((sample, index) => sample with { Counters = sample.Counters!.Value with { PagedMiB = 300 + 8 * Math.Min(index, 19) } })
+            .ToArray();
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(PoolDiagnostics.Assess(samples).Finding, Is.EqualTo(PoolFinding.NoGrowth));
+            Assert.That(PoolDiagnostics.Assess(samples, paged: true).RetainedMiB, Is.GreaterThan(0));
+        });
+    }
+
     private static PoolSample[] Recording(Func<int, double> baseline, Func<int, double> workload, Func<int, double> recovery) =>
         Phase(0, PoolPhase.Baseline, 7, baseline)
             .Concat(Phase(35, PoolPhase.Workload, 13, workload))

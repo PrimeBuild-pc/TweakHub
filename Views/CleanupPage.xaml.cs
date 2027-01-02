@@ -19,6 +19,7 @@ public partial class CleanupPage : Page
     private readonly CleanupService _service = new();
     private readonly List<Row> _rows = [];
     private IReadOnlyList<CleanupVolume> _volumes = [];
+    private Dictionary<string, bool> _saved = [];
     private CleanupScope? _scope;
     private CancellationTokenSource? _scan;
     private CancellationTokenSource? _duplicates;
@@ -26,7 +27,12 @@ public partial class CleanupPage : Page
     private DateTime? _analyzedAt;
     private bool _busy;
 
-    public CleanupPage() => InitializeComponent();
+    public CleanupPage()
+    {
+        InitializeComponent();
+        // The page exists from Windows 11 on; earlier builds would only open the Settings home.
+        if (!OperatingSystem.IsWindowsVersionAtLeast(10, 0, 22000)) RecommendationsButton.Visibility = Visibility.Collapsed;
+    }
 
     private bool Working => _busy || _scan is not null || _duplicates is not null;
 
@@ -68,6 +74,7 @@ public partial class CleanupPage : Page
         _scan = source;
         _rows.Clear();
         DuplicatesStatus.Text = string.Empty;
+        _saved = CleanupSelection.Load(CleanupSelection.DefaultPath);
         ShowRows();
         var failed = false;
         try
@@ -82,7 +89,7 @@ public partial class CleanupPage : Page
                 try
                 {
                     var items = await done;
-                    _rows.AddRange(items.Select(item => new Row(item, ShowSummary)));
+                    _rows.AddRange(items.Select(NewRow));
                     ShowRows();
                 }
                 catch (OperationCanceledException) { }
@@ -118,7 +125,7 @@ public partial class CleanupPage : Page
         try
         {
             var items = await new CleanupScanner(_service, scope).DuplicatesAsync(source.Token);
-            _rows.AddRange(items.Select(item => new Row(item, ShowSummary)));
+            _rows.AddRange(items.Select(NewRow));
             DuplicatesStatus.Text = items.Count == 0 ? L.Get("Cleanup:NoDuplicates") : string.Empty;
         }
         catch (OperationCanceledException) { DuplicatesStatus.Text = L.Get("Cleanup:ScanCanceled"); }
@@ -141,6 +148,16 @@ public partial class CleanupPage : Page
     }
 
     // ----- Display -----
+
+    private Row NewRow(CleanupItem item) =>
+        new(item, CleanupSelection.Initial(item, _saved), ShowSummary, Remember);
+
+    private void Remember(Row row)
+    {
+        if (!CleanupSelection.Remembers(row.Item)) return;
+        _saved[row.Item.Id] = row.Selected == true;
+        CleanupSelection.Save(CleanupSelection.DefaultPath, _saved);
+    }
 
     private void ShowRows()
     {
@@ -209,7 +226,8 @@ public partial class CleanupPage : Page
 
     private void SelectOnly(string[] ids)
     {
-        foreach (var row in _rows) row.Selected = ids.Contains(row.Item.Id);
+        // A script's preview is not the user's preference: Choose does not remember it.
+        foreach (var row in _rows) row.Choose(ids.Contains(row.Item.Id));
         ShowSummary();
     }
 
@@ -251,8 +269,7 @@ public partial class CleanupPage : Page
                 }
             }
             var after = await Task.Run(() => scope.FreeSpace(includeAllFixedVolumes: true));
-            var freed = after.Sum(volume => before.TryGetValue(volume.Key, out var free) ? volume.Value - free : 0);
-            ResultText.Text = Describe(results, Math.Max(0, freed));
+            ResultText.Text = Describe(results, VolumeChanges(before, after));
             ResultCard.Visibility = Visibility.Visible;
             ResultCard.BringIntoView();
             _busy = false;
@@ -290,9 +307,17 @@ public partial class CleanupPage : Page
             message, list, L.Get("Cleanup:CleanSelected"));
     }
 
-    private static string Describe(IReadOnlyList<(Row Row, CleanupResult Result)> results, long freed)
+    private static (string Drive, long Change)[] VolumeChanges(Dictionary<string, long> before, Dictionary<string, long> after) =>
+        after.Where(volume => before.ContainsKey(volume.Key))
+            .Select(volume => (volume.Key, volume.Value - before[volume.Key])).OrderBy(volume => volume.Key).ToArray();
+
+    private static string Describe(IReadOnlyList<(Row Row, CleanupResult Result)> results, (string Drive, long Change)[] volumes)
     {
-        var lines = new List<string> { L.Format("Cleanup:ResultFreed", Bytes(freed)) };
+        var lines = new List<string> { L.Format("Cleanup:ResultFreed", Bytes(Math.Max(0, volumes.Sum(volume => volume.Change)))) };
+        // One line per disk only says more than the total when there is more than one disk.
+        if (volumes.Length > 1)
+            lines.AddRange(volumes.Where(volume => Math.Abs(volume.Change) >= 1 << 20).Select(volume => L.Format(
+                "Cleanup:VolumeChange", "\u200E" + volume.Drive, "\u200E" + (volume.Change < 0 ? "−" : "+") + Bytes(Math.Abs(volume.Change)))));
         var recycled = results.Where(item => item.Row.Item.Recycles).Sum(item => item.Result.Counts.Bytes);
         if (recycled > 0) lines.Add(L.Format("Cleanup:ResultRecycled", Bytes(recycled)));
         foreach (var (row, result) in results)
@@ -370,7 +395,13 @@ public partial class CleanupPage : Page
 
     private void Settings_Click(object sender, RoutedEventArgs e)
     {
-        if (((Button)sender).Tag is not Row { Item.SettingsUri: { } uri }) return;
+        if (((Button)sender).Tag is Row { Item.SettingsUri: { } uri }) OpenSettings(uri);
+    }
+
+    private void Recommendations_Click(object sender, RoutedEventArgs e) => OpenSettings("ms-settings:storagerecommendations");
+
+    private void OpenSettings(string uri)
+    {
         try { Process.Start(new ProcessStartInfo(uri) { UseShellExecute = true }); }
         catch (Exception ex)
         {
@@ -401,14 +432,16 @@ public partial class CleanupPage : Page
     private sealed class Row : INotifyPropertyChanged
     {
         private readonly Action _changed;
+        private readonly Action<Row> _remember;
         private bool _selected;
         private string? _warning;
 
-        internal Row(CleanupItem item, Action changed)
+        internal Row(CleanupItem item, bool selected, Action changed, Action<Row> remember)
         {
             Item = item;
             _changed = changed;
-            _selected = !item.PickEntries && item.Preselected && item.Clean is not null;
+            _remember = remember;
+            _selected = selected;
             Entries = item.Entries.Select(entry => new EntryRow(this, entry)).ToArray();
         }
 
@@ -443,15 +476,22 @@ public partial class CleanupPage : Page
             set
             {
                 if (!Enabled) return;
-                if (Item.PickEntries)
-                {
-                    // The first duplicate is the oldest: "all" means every other copy.
-                    for (var index = 0; index < Entries.Count; index++)
-                        Entries[index].Set(value == true && !(IsDuplicate && index == 0));
-                }
-                else _selected = value == true;
-                Refresh();
+                Choose(value == true);
+                _remember(this);
             }
+        }
+
+        internal void Choose(bool value)
+        {
+            if (!Enabled) return;
+            if (Item.PickEntries)
+            {
+                // The first duplicate is the oldest: "all" means every other copy.
+                for (var index = 0; index < Entries.Count; index++)
+                    Entries[index].Set(value && !(IsDuplicate && index == 0));
+            }
+            else _selected = value;
+            Refresh();
         }
 
         internal IReadOnlyList<CleanupEntry> Chosen =>

@@ -210,6 +210,8 @@
             <Border Style="{StaticResource SettingsCardStyle}" Padding="16">
                 <StackPanel>
                     <TextBlock Text="{loc:Loc Cleanup:GoDeeper}" Style="{StaticResource SectionTitleStyle}"/>
+                    <Button x:Name="RecommendationsButton" Content="{loc:Loc Cleanup:Recommendations}" Click="Recommendations_Click"
+                            Style="{StaticResource SecondaryButtonStyle}" HorizontalAlignment="Left" Margin="0,0,0,12"/>
                     <TextBlock Text="{loc:Loc Cleanup:GoDeeperHint}" Style="{StaticResource DescriptionTextStyle}" Margin="0,0,0,8"/>
                     <WrapPanel x:Name="ToolButtons">
                         <Button Content="TreeSize Free" Click="Tool_Click" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,6"/>
